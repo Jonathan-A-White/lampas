@@ -39,8 +39,18 @@ const MARKS: readonly string[] = ['', 'unsure', 'guess'];
  * Whether two lemmas are one name but for a diaeresis: TBESG's Καϊνάν and TAGNT's file's Καινάν (story mw-u2w5klk.19). A choice that names the one is the other's candidate;
  * the lemma written is the candidate's. Any other difference (an accent, a breathing, a letter) stays a different lemma.
  */
-export const sameLemma = (a: string, b: string): boolean => plain(dictionaryLemma(a)) === plain(dictionaryLemma(b));
+export const sameLemma = (a: string, b: string): boolean => plain(dictionaryLemma(a)) === plain(dictionaryLemma(b)) || namedIn(a, b) || namedIn(b, a);
 const plain = (lemma: string): string => lemma.normalize('NFD').replaceAll('\u0308', '');
+
+/**
+ * Whether `one` is a spelling that a name's lemma lists: TAGNT's 'Δαυείδ, Δαυίδ, Δαβίδ' lists three, so a choice that names Δαυείδ (written when the listing also offered Δαυείδ alone, story
+ * mw-u2w5klk.418) still names it. Only a lemma written with a capital: 'ὅς, ἥ' is a lemma with its feminine, not two spellings.
+ */
+export const namedIn = (one: string, listed: string): boolean => {
+  const parts = listed.normalize('NFC').split(', ');
+  const first = [...parts[0]][0] ?? '';
+  return parts.length > 1 && first !== first.toLowerCase() && parts.some((p) => plain(p) === plain(one.normalize('NFC')));
+};
 
 /** The choices of one file, by reference. A malformed line or a reference twice is an error naming the line. */
 export function readChoices(text: string, source = 'choices file'): Map<string, Choice> {
@@ -135,7 +145,8 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     if (hit && pick.mark !== 'guess') {
       chosen.push({
         ref: word.ref,
-        lemma: hit.lemma,
+        // a choice that named one spelling of a name the candidate lists (Δαυείδ for 'Δαυείδ, Δαυίδ, Δαβίδ') ships the lemma it wrote, as it always did
+        lemma: pick.lemma && namedIn(pick.lemma, hit.lemma) ? pick.lemma : hit.lemma,
         morph: possessive ? pick.parsing : hit.morph,
         layer: 3,
         confidence: pick.mark === 'unsure' ? CONFIDENCE_UNSURE : CONFIDENCE_CHOSEN,

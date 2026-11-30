@@ -322,12 +322,23 @@ export function indeclinableNames(rows: readonly TagntRow[], tbesg: readonly Tbe
     add([...s.spellings][0], { lemma, genders: GENDERS.filter((g) => s.genders.has(g)) });
   }
   // TAGNT's evidence of declining beats a line of TBESG's text: Ἰούδας has Ἰούδα, Ἰούδαν and Ἰούδᾳ in the New Testament, and TBESG's entry also says indecl. of its tribe's spelling
-  const declined = new Set([...seen].filter(([, s]) => s.spellings.size > 1).map(([lemma]) => lemma));
+  // (a variant spelling that shares no stem is not declining: Σαούλ has Σαῦλος in a minor edition, and TBESG says indecl. of Σαούλ; only spellings that share three letters with another count)
+  const declined = new Set([...seen].filter(([, s]) => declinesInTagnt(s.spellings)).map(([lemma]) => lemma));
+  // a TAGNT lemma that lists spellings ('Δαυείδ, Δαυίδ, Δαβίδ') is the one name its listed spellings are: TBESG's own entry for each is not a second lemma, and each spelling is read as that name
+  const listed = new Map<string, NameEntry>();
+  for (const [lemma, entry] of names.lemma) for (const part of lemma.split(', ')) if (part !== lemma) listed.set(part.normalize('NFC'), entry);
+  for (const [part, entry] of listed) add(bareOf(part), entry);
   for (const t of tbesg) {
-    if (names.lemma.has(t.lemma) || declined.has(t.lemma)) continue;
+    if (names.lemma.has(t.lemma) || declined.has(t.lemma) || listed.has(t.lemma.normalize('NFC'))) continue;
     add(bareOf(t.lemma), { lemma: t.lemma, genders: t.genders });
   }
   return names;
+}
+
+/** Whether a name's spellings in TAGNT show it declining: two spellings that share their first three letters (Ἰούδα, Ἰούδαν, Ἰούδᾳ), not a variant that is another word (Σαῦλος for Σαούλ). */
+function declinesInTagnt(spellings: ReadonlySet<string>): boolean {
+  const list = [...spellings];
+  return list.some((a, i) => list.some((b, j) => i !== j && commonPrefix(a, b) >= 3));
 }
 
 /**
@@ -367,9 +378,9 @@ export const FORM_NAME_MORPHS: readonly string[] = GENDERS.flatMap((g) => NAME_C
  * The lemma a capitalised form is read as when no lexicon has it, or undefined when its ending is one Greek declines. A name that neither TAGNT nor TBESG has
  * (10,849 words of the 39 books, 4,296 forms: Γαιδάδ, Σελλά, Θόβελ, Εὑειλάτ) is a Hebrew name, and a Hebrew name's form is its lemma where it does not look declined:
  * (1) it ends in a consonant other than ς and ν (Γαιδάδ, Θόβελ, Ἰεροβοάμ); (2) it ends in -ν with the acute or grave on the α or ω before it (Ἰωναθάν, Χεβρών), which the
- * accusative of a Greek name (-ον, -ην, -ιν; Ἰούδαν with the accent earlier; the circumflex -ῶν, -ᾶν) does not; (3) it ends in α, ι, η, ω or υ with the acute or grave on that
- * last vowel (Σελλά, Νεφθαλεί, Ἰερειχώ, Βαναιού), a Greek name's nominative never being accented on its last syllable. Not -ς (Greek's nominative and so many other
- * cases), not -ε or -ο (a vocative, a verb with its enclitic), not an unaccented or circumflex vowel (Μειχαία, Μωσῇ), not a word of fewer than three letters (Ὤ, Ἦ). The lemma is the
+ * accusative of a Greek name (-ον, -ην, -ιν; Ἰούδαν with the accent earlier; the circumflex -ῶν, -ᾶν) does not; (3) it ends in α, ι, η, ο, ω or υ with the acute or grave on that
+ * last vowel (Σελλά, Νεφθαλεί, Ἰερειχώ, Βαναιού, Νοό), a Greek name's nominative never being accented on its last syllable; (4) it ends in -ε after a vowel that is an ε or carries an accent
+ * (Βηρσάβεε, Ἐσθεῖε, Μανῶε; story mw-u2w5klk.418). Not -ς (Greek's nominative and so many other cases), not any other -ε or -ο (a vocative, a verb with its enclitic), not an unaccented or circumflex vowel (Μειχαία, Μωσῇ), not a word of fewer than three letters (Ὤ, Ἦ). The lemma is the
  * form in NFC, its grave an acute (a word's grave in the running text). The accent and breathing are the form's own, which a dictionary may write otherwise (Ζοροβαβέλ for Ζοροβάβελ).
  * Measured on the New Testament's own names (docs/lxx-derivation.md, 'Names no lexicon has').
  */
@@ -386,11 +397,68 @@ export function formNameLemma(form: string): string | undefined {
   const marks = m[2].replaceAll('\u0300', '\u0301');
   const acute = marks.includes('\u0301') && !marks.includes('\u0342') && !marks.includes('\u0345');
   if (m[3] === 'ν') return acute && 'αω'.includes(m[1]) ? lemma : undefined;
-  return acute && 'αιηωυ'.includes(m[1]) ? lemma : undefined;
+  // (4) it ends in ε straight after a vowel that is another ε (Βηρσάβεε, Ζέβεε) or carries an accent (Ἐσθεῖε, Μανῶε, Ἀδωναῖε, Γελβοῦε): Greek has no such ending in a name's place, a vocative or an imperative being accented back
+  if (m[1] === 'ε' && m[3] === '' && hiatus(d)) return lemma;
+  return acute && 'αιηωυο'.includes(m[1]) ? lemma : undefined;
+}
+
+/** Whether a form (NFD, lower case) ends in ε right after a vowel that is an ε, or that has an acute, grave or circumflex on it (a diaeresis is not an accent). */
+function hiatus(d: string): boolean {
+  const units = [...d.matchAll(/(\p{L})([\u0300-\u036f]*)/gu)];
+  const before = units.at(-2);
+  if (!before || units.at(-1)?.[1] !== 'ε' || !'αεηιουω'.includes(before[1])) return false;
+  return before[1] === 'ε' || /[\u0300\u0301\u0342]/.test(before[2]);
 }
 
 /** The readings a name from its form alone is offered: its form as the lemma, in every case of every gender (FORM_NAME_MORPHS). */
 export const formNameCandidates = (lemma: string): Array<{ lemma: string; morph: string }> => FORM_NAME_MORPHS.map((morph) => ({ lemma, morph }));
+
+const acuteOf = (f: string): string => f.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
+
+/**
+ * The readings a capitalised form gives as a name by its own shape (story mw-u2w5klk.418; the one rule the listing's three places share: a word with no candidate, a word the
+ * lexicons read as another word, a word Morpheus alone reads): an ending a Hebrew name has (formNameLemma) or a name in -είν (Σαττείν) is its own lemma in every case of every gender; a
+ * name in -ς is a Greek nominative, masculine or feminine (Μαχμάς, Ἰαβείς). The lemma is the form in NFC, its grave an acute. No reading for a form that is not Greek letters,
+ * has fewer than three, or is written in lower case.
+ */
+export function formNameReadings(form: string): Array<{ lemma: string; morph: string }> {
+  const f = form.normalize('NFC');
+  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 3) return [];
+  const hebrew = formNameLemma(f);
+  if (hebrew) return formNameCandidates(hebrew);
+  if (/[εὲέ][ιὶί]ν$/u.test(f)) return formNameCandidates(acuteOf(f));
+  if (f.endsWith('ς')) return ['N-NSM', 'N-NSF'].map((morph) => ({ lemma: acuteOf(f), morph }));
+  return [];
+}
+
+/**
+ * What a capitalised word that only Morpheus reads is also owed as a name (story mw-u2w5klk.418: Χεβρών read as a Greek noun in the nominative and vocative, Γάλγαλα in the
+ * feminine nominative and vocative, Ἰαβείς as the aorist of ἰάπτω): the readings of its own shape (formNameReadings) it does not have, and, when Morpheus knows it as a feminine
+ * name in -α (a consonant before the α, as in Γάλγαλα, not a Greek -ία) written as its lemma, the other cases of that lemma, a Hebrew name in -α not declining. A word whose Morpheus
+ * lemma has a capital that is not the form's own (Λυδοί, from Λυδός) is a Greek name it reads right, and is offered nothing; a name in -ς is offered only when no lemma has a capital.
+ */
+export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: string; morph: string }>): Array<{ lemma: string; morph: string }> {
+  const owned = new Set(have.map((c) => `${bareOf(c.lemma)}|${c.morph}`));
+  const capitals = have.filter((c) => isCapital(c.lemma));
+  // a lemma with a capital that is not the form (Λυδός for Λυδοί, a Greek name Morpheus declines) or that is the form of no noun (Συριστί, an adverb) is a name Morpheus has right: it keeps what it gives
+  if (capitals.length > 0 && !capitals.some((c) => c.morph.startsWith('N-') && bareOf(c.lemma) === bareOf(form))) return [];
+  const out = formNameReadings(form).filter((c) => !(c.lemma.endsWith('ς') && capitals.length > 0));
+  const f = form.normalize('NFC');
+  const d = f.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '');
+  if (/[^αεηιουω]α$/.test(d)) {
+    for (const c of have) {
+      if (c.morph !== 'N-NSF' || !isCapital(c.lemma) || bareOf(c.lemma) !== bareOf(f)) continue;
+      for (const k of NAME_CASES) out.push({ lemma: c.lemma, morph: `N-${k}SF` });
+    }
+  }
+  const seen = new Set<string>();
+  return out.filter((c) => {
+    const k = `${bareOf(c.lemma)}|${c.morph}`;
+    if (owned.has(k) || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
 
 // ---------------------------------------------------------------- the cases a preposition governs (story mw-u2w5klk.27)
 

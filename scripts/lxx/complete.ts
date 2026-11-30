@@ -23,7 +23,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, type MorpheusCache } from './morpheus';
-import { formNameCandidates, formNameLemma, isCapital, type Candidate, type Parser } from './parser';
+import { formNameReadings, isCapital, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
 
@@ -415,14 +415,9 @@ function fromTheForm(ref: string, form: string, context: CompleteContext): WordC
     return out;
   }
   if (!context.capital?.(ref)) return [];
-  const f = form.normalize('NFC');
-  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 3) return [];
-  const lemma = formNameLemma(f) ?? (/[ςν]$/u.test(f) ? f.normalize('NFD').replaceAll('̀', '́').normalize('NFC') : undefined);
-  if (!lemma) return [];
   const via = [VIA_NAME_FORM];
-  // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender
-  const readings = lemma.endsWith('ς') ? [{ lemma, morph: 'N-NSM' }, { lemma, morph: 'N-NSF' }] : /[εὲέ][ιὶί]ν$/u.test(f) || formNameLemma(f) ? formNameCandidates(lemma) : [];
-  return readings.map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
+  // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender (formNameReadings, the one rule of the three places)
+  return formNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
 }
 const VIA_NAME_FORM = 'a name no lexicon has: the form itself as the lemma, a Greek nominative or a Hebrew name\'s ending';
 

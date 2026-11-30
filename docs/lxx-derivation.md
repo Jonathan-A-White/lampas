@@ -107,7 +107,7 @@ one-word lemmas. The run prints these counts. Letters are compared without accen
   a person or a place, whose every noun row is one spelling (bare letters) in at least two of the nominative, genitive, dative and accusative, and with no plural (a neuter needs the
   genitive or dative among them): Ἀδάμ, Ἐνώχ, Ἰακώβ; not Ἰησοῦς (Ἰησοῦν), not Ἰούδας (Ἰούδαν), not Μαγδαληνή (no name tag); (2) **TBESG**: a row with a capital lemma, a noun's part
   of speech or none, and `indecl.` in its text (or the part of speech N-PRI, the names found only in the Septuagint), for what TAGNT has too rarely: a TBESG row that lists two
-  lemmas (`Καϊνάν, Καϊνάμ`) gives a name for each, and a lemma TAGNT shows declined is left out whatever TBESG's text says. The gender is TAGNT's, else the row's (`N:N-M-P`), else the
+  lemmas (`Καϊνάν, Καϊνάμ`) gives a name for each, and a lemma TAGNT shows declined (two spellings that share their first three letters, Ἰούδα and Ἰούδαν; a variant of another stem in a minor edition, Σαῦλος for Σαούλ, does not make it so) is left out whatever TBESG's text says. A TAGNT lemma that lists spellings (`Δαυείδ, Δαυίδ, Δαβίδ`) is the one name, and TBESG's lemma for each of them is not a second lemma. The gender is TAGNT's, else the row's (`N:N-M-P`), else the
   article before `indecl.` in its text (`ὁ, indecl.`: Ἰωβήλ is masculine though its row gives no part of speech); where no source gives one, all three genders are offered (60 of
   the 209 names, 155 words in the Old Testament). A form that is no spelling of such a name but for which layer 1 or the parser proposed one in one case (Ἰωβέλ read as Ἰωβήλ
   `N-ASF`, by the rule -ελ for -ηλ) gets the same. A name this applies to is **pending** whatever layer settled it: a single case seen in the New Testament, or the parser's one
@@ -193,10 +193,11 @@ its own form as its lemma**: `formNameLemma` and `formNameCandidates` in `parser
 | --- | --- | --- |
 | a consonant other than ς and ν (Γαιδάδ, Θόβελ, Ἰεροβοάμ) | yes: 4,563 words (1,669 forms) | the indeclinable look; Greek has no other word ending so but ρ, ξ, ψ (a capital name in them is a Hebrew one in the Septuagint) |
 | ν, the vowel before it an α or ω with an acute or grave (Ἰωναθάν, Δάν, Χεβρών) | yes: 1,059 words (314 forms) | a Greek name's accusative is -ον, -ην, -ιν, -υν, or has its accent earlier (Ἰούδαν), or a circumflex (-ῶν, -ᾶν); of the New Testament's -ών with an acute 37 of 43 are their own lemma, of -άν 4 of 10 (few: where the Septuagint's already settled -άν names are their own lemma 44%, the rest being Greek words that end so; the model chooses) |
-| α, ι, η, ω or υ with the acute or grave on that last vowel (Σελλά, Νεφθαλεί, Ἰερειχώ, Βαναιού) | yes: 2,154 words (1,199 forms) | a Greek name's nominative is not accented on its last syllable; the New Testament's -ά 73%, -ί 75%, -ώ 100%, -ή 100% |
+| α, ι, η, ο, ω or υ with the acute or grave on that last vowel (Σελλά, Νεφθαλεί, Ἰερειχώ, Βαναιού, Νοό) | yes: 2,154 words (1,199 forms) | a Greek name's nominative is not accented on its last syllable; the New Testament's -ά 73%, -ί 75%, -ώ 100%, -ή 100% |
 | ς | **no**: 1,119 words | Greek declines it: the nominative, but also the genitive of -ις and -ων names (Βαβυλῶνος) and the accusative plural (Ἀσσυρίους); the New Testament: -ας 50%, -ης 57%, -ις 13%, -ως 24% |
 | ν otherwise (-ον, -ην, -ιν, -εν, -υν, an accent earlier or a circumflex) | **no**: 751 words | the accusative of a Greek name (Ἀμορραῖον, Γοδολίαν, Μωσῆν): the New Testament: -ον 1%, with no accent on the vowel 9%, with a circumflex 1% |
-| a vowel with no accent on it, or a circumflex (Μειχαία, Γάλγαλα, Μωσῇ), ε or ο | **no**: 1,144 words | a nominative or a dative or genitive of Greek (-ου, -ῳ, -ῃ), a vocative or a verb |
+| ε straight after an ε, or after a vowel with an acute, grave or circumflex on it (Βηρσάβεε, Ζέβεε, Ἐσθεῖε, Μανῶε; story mw-u2w5klk.418) | yes: 296 words of the 39 books that had no candidate | Greek has no word of that ending but a name's (an imperative or vocative accents back: ἔσθιε); a vocative after a consonant (Ἀχειρὲ) stays out |
+| a vowel with no accent on it, or a circumflex (Μειχαία, Γάλγαλα, Μωσῇ), any other ε or ο | **no**: 1,144 words | a nominative or a dative or genitive of Greek (-ου, -ῳ, -ῃ), a vocative or a verb |
 | a word of fewer than three letters (Ὤ, Ἦ), or of a letter that is not Greek | **no**: 59 words | an interjection |
 
 A word that opens a verse or follows a full stop, a colon, the high point or the question mark (`opensClause`, the rule `lxx:batches --all` has counted names by) is **left as it was**: Swete capitalises it
@@ -256,8 +257,11 @@ their own, is read again, and is a name when either of two things says so:
 
 The word is **pending** with the common candidates kept and the name's added, the note `a capital mid-clause: a name beside the common word its letters spell: for the
 agreement check or the model`, so the agreement check settles it where an article says the case (`τῇ Μαὰν`, 1 Sam 23:24: Μαάν `N-DSF`; 55 words) and the model reads
-the rest. A word settled on a lemma with a capital, pending with a name among its candidates already (an indeclinable name, a name from its form alone), with no candidate
-(the rule above), or with Morpheus's candidates alone, is not touched. On the 39 books the rule touches 843 words (188 forms): 580 that were settled (39 in layer 1, 541
+the rest. A word settled on a lemma with a capital, pending with a name among its candidates already (an indeclinable name, a name from its form alone), or with no candidate
+(the rule above), is not touched. A word with **Morpheus's candidates alone** is given the name its shape gives beside them (story mw-u2w5klk.418, `nameBesideMorpheus` in
+`parser.ts`, built on `formNameReadings`, the one rule of the three places: no candidate, the lexicons' reading, Morpheus's alone): Χεβρών, which Morpheus reads as a Greek noun
+in the nominative and vocative, every case; Ἰαβείς (Morpheus: ἰάπτω) as a nominative in -ς; Γάλγαλα, a feminine in -α after a consonant that Morpheus has as its own lemma, the other
+cases. A word whose Morpheus lemma has a capital that is not its form (Λυδοί from Λυδός) or is no noun (Συριστί) keeps what Morpheus gives. On the 39 books the rule touches 843 words (188 forms): 580 that were settled (39 in layer 1, 541
 in layer 2) and 263 that were pending with common candidates; of a seeded random sample of 30 of them read in their verses, 30 were names (the story's closing comment lists
 them). `npm run lxx:known -- --chapter Jhn.1 --chapter Rom.8` is byte for byte what it was.
 

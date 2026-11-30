@@ -23,7 +23,7 @@ import { RAW_DIR, STEP, SWETE, SWETE_VERSIFICATION, SWETE_WORDS, TAGNT_FILES, fe
 import { AGREEMENT_LAYER, checkAgreement, type AgreementStats } from './agreement';
 import { bareOf, bookOf, hasAccent, hasLower, hasTwoAccents, keyOf, spellings, sweteTokens, type EditorSign, type SweteWord } from './swete';
 import { analysesOf, formIndex, readTagnt, settle, type Analysis, type FormIndex } from './tagnt';
-import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, nameCandidates, parse, settleParsed, trainParser, type Candidate, type Parser } from './parser';
+import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type Parser } from './parser';
 import { TBESG_FILE, lemmaCount, readTbesg, readTbesgNames } from './tbesg';
 
 export const OUT_DIR = join('data', 'lxx');
@@ -323,12 +323,20 @@ const VIA_CAPITAL_FORM = 'a capital mid-clause: the form itself as the lemma (Sw
  * (Κέχρικά σε carries an enclitic's), and its ending is one a Hebrew name has (formNameLemma, the rule of 'Names no lexicon has'), so the form is its own lemma in every
  * case of every gender (support `form`). The word is pending with the common candidates kept and the name's added, the note NOTE_CAPITAL_NAME, for the agreement check or
  * the model. A word that opens a verse or a clause is left as it was: Swete capitalises it whatever it is. A word settled on a name, pending with a name among its
- * candidates (an indeclinable name, a name from its form alone), with no candidate, or with Morpheus's alone, is not touched.
+ * candidates (an indeclinable name, a name from its form alone) or with no candidate is not touched; one with Morpheus's alone is given the name its shape gives beside them (nameBesideMorpheus, story mw-u2w5klk.418).
  */
 function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<DerivedWord | PendingWord>, trained: Trained, parsed: (form: string) => Candidate[]): Array<DerivedWord | PendingWord> {
   return outs.map((out, i) => {
     const word = words[i];
     if (!isCapital(word.form) || (opensClause(words, i) && !isWholeClause(words, i))) return out;
+    // a word only Morpheus reads (Χεβρών as a Greek noun in two cases, Γάλγαλα in the feminine nominative and vocative, Ἰαβείς as the aorist of ἰάπτω) is also owed the name its shape gives (parser.ts nameBesideMorpheus), beside
+    if (!isDerived(out) && out.candidates.length > 0 && out.candidates.every((c) => c.source === 'morpheus')) {
+      if (trained.lowerCase.has(keyOf(word.form))) return out;
+      const owedName = nameBesideMorpheus(word.form, out.candidates);
+      if (owedName.length === 0) return out;
+      const via = [VIA_CAPITAL_FORM];
+      return { ref: out.ref, candidates: [...out.candidates, ...owedName.map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const, beside: true as const }))], notes: [...out.notes, NOTE_CAPITAL_NAME] };
+    }
     if (isDerived(out) ? isCapital(out.lemma) : out.candidates.some((c) => isCapital(c.lemma))) return out;
     if (!out.candidates.some((c) => !c.source)) return out;
     const owned = new Set(out.candidates.map((c) => `${c.lemma}|${c.morph}`));
