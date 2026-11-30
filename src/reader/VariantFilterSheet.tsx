@@ -24,18 +24,16 @@ const labelOf = (def: typeof variantsSetting | typeof variantWitnessesSetting, v
 /** How long the link waits for the sheet's own Back entry to be taken off before it opens Settings (jsdom and a phone both answer well within it). */
 const LEAVE_WAIT_MS = 400;
 
-function Sheet({ onClose }: { onClose: () => void }) {
+function Sheet({ onClose, variants, witnesses }: { onClose: () => void; variants: string; witnesses: string }) {
   const { drag, handle } = useSheetDrag(onClose);
   useEscapeToClose(onClose);
   useSheetBack(onClose);
-  const variants = useSetting(variantsSetting);
-  const witnesses = useSetting(variantWitnessesSetting);
   // z-30, above the Talk sheet (z-10): the ? asks about the two filters as they stand now, in a Talk drawn inside this layer so it stands in front (mw-5r3p30.1124)
   const ask = useSheetTalk({
     name: 'Variants',
     facts: [
-      { label: 'Variants shown', value: labelOf(variantsSetting, variants ?? 'off') },
-      { label: 'Witnesses', value: labelOf(variantWitnessesSetting, witnesses ?? 'ecm') },
+      { label: 'Variants shown', value: labelOf(variantsSetting, variants) },
+      { label: 'Witnesses', value: labelOf(variantWitnessesSetting, witnesses) },
     ],
     suggestions: ['What is the difference between the two filters?', 'Which witnesses should I count?'],
   });
@@ -73,11 +71,11 @@ function Sheet({ onClose }: { onClose: () => void }) {
         </div>
         <p className="pb-2 text-base text-muted">Which places where the manuscripts differ the Reader marks.</p>
         <div className="pb-3">
-          <ChipRow name="Variants" current={variants ?? 'off'} options={labelsOf(variantsSetting, ['english', 'all'])} settingKey="variants" />
+          <ChipRow name="Variants" current={variants} options={labelsOf(variantsSetting, ['english', 'all'])} settingKey="variants" />
         </div>
         <h3 className="pb-1 text-base font-medium">Witnesses</h3>
         <div className="pb-3">
-          <ChipRow name="Witnesses" current={witnesses ?? 'ecm'} options={labelsOf(variantWitnessesSetting, ['byz', 'na', 'ecm'])} settingKey="variantWitnesses" />
+          <ChipRow name="Witnesses" current={witnesses} options={labelsOf(variantWitnessesSetting, ['byz', 'na', 'ecm'])} settingKey="variantWitnesses" />
         </div>
         <h3 className="pb-1 text-base font-medium">Read as</h3>
         <div className="pb-3">
@@ -92,7 +90,10 @@ function Sheet({ onClose }: { onClose: () => void }) {
   );
 }
 
-/** The sheet, drawn over everything (the chip that opens it is in the Reader's header, which slides). */
+/** The sheet, drawn over everything (the chip that opens it is in the Reader's header, which slides). It is drawn once both filters are read, so it never shows a filter as off for a moment that is on. */
 export function VariantFilterSheet(props: { onClose: () => void }) {
-  return createPortal(<Sheet {...props} />, document.body);
+  const variants = useSetting(variantsSetting);
+  const witnesses = useSetting(variantWitnessesSetting);
+  if (variants === undefined || witnesses === undefined) return null;
+  return createPortal(<Sheet {...props} variants={variants} witnesses={witnesses} />, document.body);
 }
