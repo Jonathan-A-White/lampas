@@ -20,7 +20,7 @@ import { useAiAllowed } from '../gate/licenceContext';
 import { AskForPreacher } from './AskForPreacher';
 import { sourceOf } from './index';
 import { refText } from './forTutor';
-import { linkRowOf, linkRowOfHit, openedRow, type LinkRow } from './merge';
+import { openedRow, type LinkRow } from './merge';
 import type { ArchiveRow } from './sources/logos';
 import { plainDate } from './plainDate';
 import { closeSermons, useOpenSermons } from './openSermons';
@@ -29,7 +29,7 @@ import { creditAddress, opensNewTab, OpenWebContext, useOpenWebIn, useReadsAloud
 import { openSermonText } from './sermonText';
 import { topicHeading } from './topicHeading';
 import type { SameTheme, SermonPlace, SermonRow, ThemeRow } from './types';
-import { rankHits, type FoundRankContext } from './foundRank';
+import { buildFound, type FoundRankContext, type FoundThemeState, type OwnRows } from './foundRank';
 import { useArchives, useLatest, usePericope, useServiceSearch, useSermons, useThemeSermons } from './useSermons';
 import { useHiddenThemes, useSameTheme, useThemeChips, useThemes, type ThemeChip } from './useThemes';
 
@@ -276,26 +276,46 @@ function SearchField({ query, onChange, offline }: { query: string; onChange: (v
   );
 }
 
-/** A theme the search found, with the sermons it holds: tapping it lists them right under it, in this sheet. */
-function ThemeHit({ source, id, title, rows, open, onToggle, online }: { source: string; id: string; title: string; rows: LinkRow[]; open: boolean; onToggle: () => void; online: boolean }) {
+/** What a theme's row says under its title (mw-qtu3zvz.241): its real total, that its sermons could not be read, or that it has none (a theme of the verse that holds none is still offered). */
+function themeLine(state: FoundThemeState): string {
+  if (state.status === 'failed') return 'Theme · its sermons could not be read';
+  if (state.status === 'none') return 'No sermons on this theme.';
+  return `Theme · ${state.total === 1 ? '1 sermon' : `${state.total} sermons`} · tap for its sermons`;
+}
+
+/** A theme the search found: with sermons, tapping it lists them right under it, in this sheet; one that could not be read or has none says so, and is no button. */
+function ThemeHit({ source, id, title, state, open, onToggle, online }: { source: string; id: string; title: string; state: FoundThemeState; open: boolean; onToggle: () => void; online: boolean }) {
+  const text = (
+    <span className="min-w-0 flex-1">
+      <span data-sermon-title className="block break-words">
+        {title}
+      </span>
+      <span data-sermon-meta className="block break-words text-sm font-normal text-muted">
+        {themeLine(state)}
+      </span>
+    </span>
+  );
+  if (state.status !== 'has') {
+    return (
+      <div data-found-theme={`${source}:${id}`} data-found-theme-state={state.status}>
+        <div className={`${ROW} text-fg`}>{text}</div>
+      </div>
+    );
+  }
   return (
     <div data-found-theme={`${source}:${id}`}>
       <button type="button" aria-expanded={open} onClick={onToggle} className={ROW}>
-        <span className="min-w-0 flex-1">
-          <span data-sermon-title className="block break-words">
-            {title}
-          </span>
-          <span data-sermon-meta className="block break-words text-sm font-normal text-muted">
-            {`Theme · ${rows.length === 1 ? '1 sermon' : `${rows.length} sermons`} · tap for its sermons`}
-          </span>
-        </span>
+        {text}
         <span aria-hidden="true">{open ? '▾' : '▸'}</span>
       </button>
       {open ? (
         <div className="flex flex-col gap-2 pt-2 pl-3">
-          {once(rows).map((row) => (
+          {once(state.rows).map((row) => (
             <Row key={`${row.source}:${row.id}`} row={row} online={online} />
           ))}
+          {state.total > state.rows.length ? (
+            <p data-found-theme-first className="text-sm text-muted">{`The first ${state.rows.length} are listed.`}</p>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -303,38 +323,33 @@ function ThemeHit({ source, id, title, rows, open, onToggle, online }: { source:
 }
 
 /**
- * 'Found': the search's answer, sermons that open where they live and themes that list their sermons on a tap. A theme is offered only once its sermons are known and number one or more (mw-qtu3zvz.65, PROVISIONAL,
- * the Governor to confirm): one with none, or whose sermons could not be asked, is left out.
+ * 'Found': the search's answer, built once by buildFound (foundRank.ts, mw-qtu3zvz.241): the sermons this sheet already lists that match, then the service's 50, in order of nearness to the open place. A theme is offered once its sermons
+ * are known and number one or more (mw-qtu3zvz.65, the Governor to confirm), with its real total; one that could not be asked says so, and one with none is offered only where it is a theme of the verse.
  */
-function FoundGroup({ query, offline, online, rank }: { query: string; offline: boolean; online: boolean; rank: Omit<FoundRankContext, 'pericope'> }) {
+function FoundGroup({ query, offline, online, rank, own }: { query: string; offline: boolean; online: boolean; rank: Omit<FoundRankContext, 'pericope'>; own: OwnRows }) {
   const found = useServiceSearch(query, !offline);
   const [open, setOpen] = useState<string | null>(null);
   const pericope = usePericope(rank.place, found.status !== 'idle');
   // mw-qtu3zvz.66: what is on the open verse, its pericope, its chapter or a theme of it comes first (PROVISIONAL, the Governor to confirm); the rest stand in the service's order
   // a theme he has hidden (mw-qtu3zvz.91) is not offered, whatever the search found; until the hidden set is read no theme is
   const hidden = useHiddenThemes();
-  const hits = found.status === 'found' ? rankHits(found.hits, { ...rank, pericope }).filter((hit) => hit.kind !== 'theme' || (hidden !== undefined && !isHidden(hit.title, hidden))) : [];
+  const hits = found.status === 'found' ? found.hits.filter((hit) => hit.kind !== 'theme' || (hidden !== undefined && !isHidden(hit.title, hidden))) : [];
   const lists = useThemeSermons(hits.flatMap((hit) => (hit.kind === 'theme' ? [`${hit.source}:${hit.id}`] : [])));
   if (found.status === 'idle') return null;
-  const shown = hits.flatMap((hit) => {
-    const key = `${hit.kind}:${hit.source}:${hit.id}`;
-    if (hit.kind === 'theme') {
-      const themeKey = `${hit.source}:${hit.id}`;
-      const list = lists.get(themeKey);
-      const rows = list?.status === 'found' ? list.rows.flatMap((row) => linkRowOf(row) ?? []) : [];
-      return rows.length === 0 ? [] : [<ThemeHit key={key} source={hit.source} id={hit.id} title={hit.title} rows={rows} open={open === themeKey} onToggle={() => setOpen(open === themeKey ? null : themeKey)} online={online} />];
-    }
-    const row = linkRowOfHit(hit);
-    return row ? [<Row key={key} row={row} online={online} />] : [];
+  // the sheet's own rows are searched too (their titles for the words typed), and come first in their tier
+  const built = buildFound({ hits, own, query, context: { ...rank, pericope }, lists });
+  const shown = built.entries.map((entry) => {
+    if (entry.kind === 'sermon') return <Row key={`sermon:${entry.row.source}:${entry.row.id}`} row={entry.row} online={online} />;
+    const themeKey = `${entry.source}:${entry.id}`;
+    return <ThemeHit key={`theme:${themeKey}`} source={entry.source} id={entry.id} title={entry.title} state={entry.state} open={open === themeKey} onToggle={() => setOpen(open === themeKey ? null : themeKey)} online={online} />;
   });
-  const themesAsking = hits.some((hit) => hit.kind === 'theme' && lists.get(`${hit.source}:${hit.id}`)?.status === 'asking');
   return (
     <div role="group" aria-label="Found" data-sermons-part="found" className="pb-3">
       <h3 className="pb-1 text-base font-semibold">Found</h3>
       {found.status === 'searching' ? <p className="text-sm text-muted">Searching…</p> : null}
       {found.status === 'failed' ? <p role="status" className="text-sm text-muted">Could not reach the sermon index.</p> : null}
-      {found.status === 'found' && shown.length === 0 && !themesAsking ? <p role="status" className="text-sm text-muted">Nothing found.</p> : null}
-      {found.status === 'found' && shown.length === 0 && themesAsking ? <p className="text-sm text-muted">Searching…</p> : null}
+      {found.status === 'found' && shown.length === 0 && !built.asking ? <p role="status" className="text-sm text-muted">Nothing found.</p> : null}
+      {found.status === 'found' && shown.length === 0 && built.asking ? <p className="text-sm text-muted">Searching…</p> : null}
       {found.status === 'found' && shown.length > 0 ? <div className="flex flex-col gap-2">{shown}</div> : null}
     </div>
   );
@@ -502,7 +517,7 @@ function SermonsSheetBody({ place, onClose }: { place: SermonPlace; onClose: () 
         </>
       ) : (
         <>
-        {serviceKnown ? <FoundGroup query={query} offline={offline} online={online} rank={{ place, themes: new Set((themes ?? []).map((theme) => `${theme.source}:${theme.topic}`)), themeSermons: new Set(sameListed.map((row) => `${row.source}:${row.id}`)) }} /> : null}
+        {serviceKnown ? <FoundGroup query={query} offline={offline} online={online} rank={{ place, themes: new Set((themes ?? []).map((theme) => `${theme.source}:${theme.topic}`)), themeSermons: new Set(sameListed.map((row) => `${row.source}:${row.id}`)) }} own={{ here: found?.here ?? [], chapter: found?.chapter ?? [], same: sameListed }} /> : null}
         {found && rows.length === 0 && same && sameRows === 0 ? <p role="status" className="py-2 text-base text-muted">No sermons here.</p> : null}
         {found ? <Group title={passage ? 'On these verses' : 'On this verse'} rows={found.here} online={online} part="here" /> : null}
         {found ? <Group title="In this chapter" rows={found.chapter} online={online} part="chapter" /> : null}

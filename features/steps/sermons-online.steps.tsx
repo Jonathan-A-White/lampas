@@ -69,6 +69,10 @@ const NOTES_ANSWER = { ref: 'Rom.5.8', passage: null, theme: { total: 1, rows: [
 
 interface Service {
   down: boolean;
+  /** mw-qtu3zvz.241: the theme tier answers Atonement with this total (50 rows), or is refused; the search answers a theme alone, or 50 sermons elsewhere */
+  themeTotal?: number;
+  themeDown: boolean;
+  search?: 'theme' | 'elsewhere';
   onByDefault: boolean;
   notes: boolean;
   asked: { url: URL; init: RequestInit | undefined }[];
@@ -80,7 +84,13 @@ const askedFor = (path: string): URL[] => service.asked.filter((a) => a.url.path
 
 async function answer(url: URL): Promise<Response> {
   if (url.pathname === '/v1/sources') return json({ rows: SOURCES.map((s) => (s.id === 'spurgeon-20' ? { ...s, on_by_default: service.onByDefault } : s)) });
-  if (url.pathname === '/v1/search') return json({ q: url.searchParams.get('q'), rows: HITS });
+  if (url.pathname === '/v1/search') return json({ q: url.searchParams.get('q'), rows: service.search === 'theme' ? HITS.filter((h) => h.kind === 'theme' && h.id === 'atonement') : service.search === 'elsewhere' ? ELSEWHERE : HITS });
+  if (url.pathname === '/v1/sermons' && url.searchParams.get('tier') === 'theme-only' && url.searchParams.get('direct') !== 'only' && service.themeDown) return new Response('refused', { status: 500 });
+  if (url.pathname === '/v1/sermons' && url.searchParams.get('tier') === 'theme-only' && url.searchParams.get('direct') !== 'only' && service.themeTotal !== undefined) {
+    const [row] = api['GET /v1/sermons?ref=rom.5.8&tier=theme-only&theme=themes-demo:atonement'].theme.rows;
+    const rows = Array.from({ length: 50 }, (_, i) => ({ ...row, source: 'testsermons', id: `big-${i}`, title: `Atonement ${i + 1}` }));
+    return json({ ref: 'Gen.1.1-Rev.22.21', passage: null, theme: { total: service.themeTotal, rows } });
+  }
   if (url.pathname === '/v1/sermons' && url.searchParams.get('tier') === 'theme-only' && url.searchParams.get('direct') === 'only') return json(service.notes ? NOTES_ANSWER : { ref: 'Rom.5.8', passage: null, theme: { total: 0, rows: [] } });
   // mw-qtu3zvz.65: a theme the search finds that holds no sermon at all (his 'Business Life')
   if (url.pathname === '/v1/sermons' && url.searchParams.get('tier') === 'theme-only' && url.searchParams.get('theme') === 'themes-demo:business-life') return json({ ref: 'Gen.1.1-Rev.22.21', passage: null, theme: { total: 0, rows: [] } });
@@ -98,7 +108,14 @@ async function answer(url: URL): Promise<Response> {
   return new Response('not found', { status: 404 });
 }
 
+/** 50 sermons of the search that stand nowhere near Romans 5 (mw-qtu3zvz.241) */
+const ELSEWHERE: ServiceHit[] = Array.from({ length: 50 }, (_, i) => ({ kind: 'sermon', source: 'testsermons', id: `far-${i}`, title: `Peace in a Far Place ${i + 1}`, ref: 'Gen.1.1', url: `https://far.test/${i}`, rank: 1 }));
+
 interface Phone {
+  /** mw-qtu3zvz.241 */
+  themeTotal?: number;
+  themeDown?: boolean;
+  search?: 'theme' | 'elsewhere';
   down?: boolean;
   onByDefault?: boolean;
   /** the service has a sermon linked from its notes, and the tests' theme source is read */
@@ -124,7 +141,7 @@ async function openOn(title: string, phone: Phone = {}): Promise<void> {
   registerTestMaps();
   stubChapterFetch();
   const chapters = globalThis.fetch;
-  service = { down: phone.down ?? false, onByDefault: phone.onByDefault ?? phone.notes ?? false, notes: phone.notes ?? false, asked: [] };
+  service = { themeTotal: phone.themeTotal, themeDown: phone.themeDown ?? false, search: phone.search, down: phone.down ?? false, onByDefault: phone.onByDefault ?? phone.notes ?? false, notes: phone.notes ?? false, asked: [] };
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
     const text = String(input);
     if (!text.startsWith(BASE)) return chapters(input, init);
@@ -200,6 +217,13 @@ describeFeature(feature, ({ Scenario }) => {
   const holdsFive = (_: unknown, part: string, a: string, b: string, c: string, d: string, e: string) => holds(_, part, a, b, c, d, e);
   const searchesFor = async (_: unknown, words: string) => {
     await user.type(await searchField(), words);
+  };
+  const themeSays = async (_: unknown, title: string, line: string) => {
+    const group = await within(await sheetEl()).findByRole('group', { name: 'Found' });
+    await waitFor(() => {
+      const theme = [...group.querySelectorAll<HTMLElement>('[data-found-theme]')].find((t) => t.querySelector('[data-sermon-title]')?.textContent === title);
+      expect(theme?.querySelector('[data-sermon-meta]')?.textContent).toBe(line);
+    });
   };
   const openSettings = async () => {
     cleanup();
@@ -373,6 +397,40 @@ describeFeature(feature, ({ Scenario }) => {
       });
       expect([...group.querySelectorAll('[data-sermon-title]')].map((t) => t.textContent)).not.toContain(title);
       expect(within(group).queryByText('No sermons on this theme.')).toBeNull();
+    });
+  });
+
+  Scenario('A theme with more sermons than the page says its real total', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on {string} with the sermon index answering a theme of 120 sermons', openedWith({ themeTotal: 120, search: 'theme' }));
+    When('he taps verse {int}', tapVerse);
+    And('he taps {string}', tapDoor);
+    And('he searches the sheet for {string}', searchesFor);
+    Then('the theme {string} says {string}', themeSays);
+  });
+
+  Scenario('A theme whose sermons could not be asked says so, and Found does not say nothing was found', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on {string} with the sermon index refusing the theme asks, the theme the only hit', openedWith({ themeDown: true, search: 'theme' }));
+    When('he taps verse {int}', tapVerse);
+    And('he taps {string}', tapDoor);
+    And('he searches the sheet for {string}', searchesFor);
+    Then('the theme {string} says {string}', themeSays);
+    And('Found does not say {string}', async (_, line: string) => {
+      const group = await within(await sheetEl()).findByRole('group', { name: 'Found' });
+      expect(within(group).queryByText(line)).toBeNull();
+    });
+  });
+
+  Scenario('A sermon the sheet lists that matches comes first in Found, though the service\'s 50 hold none of it', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on {string} with the sermon index answering 50 matches elsewhere', openedWith({ search: 'elsewhere' }));
+    When('he taps verse {int}', tapVerse);
+    And('he taps {string}', tapDoor);
+    And('he searches the sheet for {string}', searchesFor);
+    Then('Found lists {string} first', async (_, title: string) => {
+      await waitFor(async () => {
+        const titles = await partRows('Found');
+        expect(titles).toHaveLength(51);
+        expect(titles[0]).toBe(title);
+      });
     });
   });
 

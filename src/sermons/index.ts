@@ -169,11 +169,21 @@ export async function bundledThemeSermons(theme: Pick<Theme, 'source' | 'topic' 
  * is no https page, or opens a Logos resource he does not own, is left out. [] when no source is On; throws when the service does not answer (2 seconds).
  */
 export async function serviceThemeSermons(source: string, topic: string): Promise<ServiceThemeSermon[]> {
+  return (await serviceThemeAnswer(source, topic)).rows;
+}
+
+/**
+ * serviceThemeSermons with the answer's total (mw-qtu3zvz.241): the page is the first 50 rows, `total` is how many sermons the topic has in the sources asked, less the rows of the page that were left out, so a theme of 409 says 409.
+ * It is never less than the rows given.
+ */
+export async function serviceThemeAnswer(source: string, topic: string): Promise<{ total: number; rows: ServiceThemeSermon[] }> {
   await loadKnownSermonSources();
   const asked = [...new Set([...(await enabledSources()), ...(await enabledServiceSources())].map((s) => s.id))];
-  if (asked.length === 0) return [];
+  if (asked.length === 0) return { total: 0, rows: [] };
   const owned = await ownedResources();
-  return (await fetchThemeSermons(source, topic, 50, asked)).rows.filter((row) => asked.includes(row.source) && addressOffered(row.url, owned));
+  const answer = await fetchThemeSermons(source, topic, 50, asked);
+  const rows = answer.rows.filter((row) => asked.includes(row.source) && addressOffered(row.url, owned));
+  return { total: Math.max(rows.length, answer.total - (answer.rows.length - rows.length)), rows };
 }
 
 /**

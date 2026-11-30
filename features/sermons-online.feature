@@ -94,6 +94,33 @@ Feature: Sermons online (mw-qtu3zvz.5, docs/sermons.md 'When online')
     Then the theme "Atonement" says "Theme · 1 sermon · tap for its sermons"
     And Found offers no theme "Business Life"
 
+  # mw-qtu3zvz.241 (folds .76, .77, .78, .79; the Governor to confirm): a theme row says the answer's real total, not the page it was asked for (50); a theme whose ask failed says so, never 'Nothing found.';
+  # a sermon the sheet already lists that matches comes first, even when the service's 50 hold none of it
+  @uc-sermons @greek
+  Scenario: A theme with more sermons than the page says its real total
+    Given Lampas is opened on "Romans 5" with the sermon index answering a theme of 120 sermons
+    When he taps verse 8
+    And he taps "Sermons · 5"
+    And he searches the sheet for "atonement"
+    Then the theme "Atonement" says "Theme · 120 sermons · tap for its sermons"
+
+  @uc-sermons @greek
+  Scenario: A theme whose sermons could not be asked says so, and Found does not say nothing was found
+    Given Lampas is opened on "Romans 5" with the sermon index refusing the theme asks, the theme the only hit
+    When he taps verse 8
+    And he taps "Sermons · 5"
+    And he searches the sheet for "atonement"
+    Then the theme "Atonement" says "Theme · its sermons could not be read"
+    And Found does not say "Nothing found."
+
+  @uc-sermons @greek
+  Scenario: A sermon the sheet lists that matches comes first in Found, though the service's 50 hold none of it
+    Given Lampas is opened on "Romans 5" with the sermon index answering 50 matches elsewhere
+    When he taps verse 8
+    And he taps "Sermons · 5"
+    And he searches the sheet for "peace"
+    Then Found lists "Peace with God" first
+
   @uc-sermons @greek
   Scenario: Offline the search field is greyed and says it needs the internet
     Given Lampas is opened on "Romans 5" with the sermon index not answering
