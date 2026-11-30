@@ -1,4 +1,4 @@
-// src/settings/extraRows/devotionalSlots.ts — the rows of the Midday and Evening devotional slots (mw-r9xo1pj.21, slice 2 of 3 of mw-r9xo1pj.12; PROVISIONAL, the Governor to confirm). Morning is today's single
+// src/settings/extraRows/devotionalSlots.ts — the rows of the Midday and Evening devotional slots (mw-r9xo1pj.21, slice 2 of 3 of mw-r9xo1pj.12). Morning is today's single
 // devotional, its rows are the settings of src/settings/definitions/daily.ts; Midday and Evening are one JSON record (src/data/daily/dailyStore.ts readKeptSlots, writeKeptSlot), not registry settings,
 // so each is five rows of its own here: the tutor neither reads nor changes them (rows.ts isTalkable: its Settings request is full) and they are found by the Settings search all the same.
 // A slot's On | Off row is `slot.<id>.on`; its choice, draw, order and backup rows hang from it, drawn only while the slot is On (and, as Morning's are, only while its choice has them).
