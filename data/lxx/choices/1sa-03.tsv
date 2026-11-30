@@ -1,0 +1,781 @@
+ref	parsing	lemma	mark	confidence	note
+1Sa.11:1#8	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:1#10	N-NSM	Ἀμμανίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.11:1#14	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:1#15	N-GSF	Γαλαάδ	unsure	0.50	model: unsure
+1Sa.11:1#17	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
+1Sa.11:1#21	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:1#23	N-ASM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:1#25	N-ASM	Ἀμμανίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.11:1#26	V-2AMM-2S	διατίθημι		0.80	
+1Sa.11:1#30	V-FAI-1P	δουλεύω		0.80	
+1Sa.11:2#5	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:2#7	N-NSM	Ἀμμανίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.11:2#14	T-DSN	ὁ		0.80	
+1Sa.11:2#15	V-AAN	ἐξορύσσω		0.80	
+1Sa.11:2#21	V-FMI-1S	τίθημι		0.80	
+1Sa.11:2#22	N-ASN	ὄνειδος		0.80	
+1Sa.11:2#24	N-ASM	Ἰσραήλ	unsure	0.50	model: unsure
+1Sa.11:3#3	P-DSM	αὐτός		0.80	
+1Sa.11:3#6	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:3#7	V-2AAM-2S	ἀνίημι		0.80	
+1Sa.11:3#10	N-APF	ἡμέρα		0.80	
+1Sa.11:3#12	V-FAI-1P	ἀποστέλλω		0.80	
+1Sa.11:3#15	A-ASN	πᾶς		0.80	
+1Sa.11:3#16	N-ASN	ὅριον		0.80	
+1Sa.11:3#17	N-GSM	Ἰσραήλ		0.80	
+1Sa.11:3#24	V-FDI-1P	ἐξέρχομαι		0.80	
+1Sa.11:4#6	N-ASF	Γαβαά		0.80	
+1Sa.11:4#8	N-ASM	Σαούλ		0.80	
+1Sa.11:4#14	T-APN	ὁ		0.80	
+1Sa.11:4#15	N-APN	οὖς		0.80	
+1Sa.11:4#25	P-GPM	αὐτός		0.80	
+1Sa.11:4#27	V-AAI-3P	κλαίω		0.80	
+1Sa.11:5#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:5#4	V-INI-3S	ἔρχομαι		0.80	
+1Sa.11:5#6	T-ASN	ὁ		0.80	
+1Sa.11:5#12	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:5#13	I-ASN	τίς	unsure	0.50	model: unsure
+1Sa.11:5#19	V-PNI-3P	διηγέομαι		0.80	
+1Sa.11:5#20	P-DSM	αὐτός		0.80	
+1Sa.11:5#21	T-APN	ὁ		0.80	
+1Sa.11:5#22	N-APN	ῥῆμα		0.80	
+1Sa.11:5#25	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:6#2	V-ADI-3S	ἐφάλλομαι		0.80	
+1Sa.11:6#3	N-NSN	πνεῦμα		0.80	
+1Sa.11:6#6	N-ASM	Σαούλ		0.80	
+1Sa.11:6#9	T-APN	ὁ		0.80	
+1Sa.11:6#10	N-APN	ῥῆμα		0.80	
+1Sa.11:6#11	D-APN	οὗτος		0.80	
+1Sa.11:6#17	P-GSM	αὐτός		0.80	
+1Sa.11:7#11	A-ASN	πᾶς		0.80	
+1Sa.11:7#12	N-ASN	ὅριον		0.80	
+1Sa.11:7#13	N-GSM	Ἰσραήλ		0.80	
+1Sa.11:7#22	PREP	ὀπίσω		0.80	
+1Sa.11:7#23	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:7#25	PREP	ὀπίσω		0.80	
+1Sa.11:7#26	N-GSM	Σαμουήλ		0.80	
+1Sa.11:7#28	D-APN	ὅδε, ἥδε		0.80	
+1Sa.11:7#32	P-GSM	αὐτός		0.80	
+1Sa.11:7#40	N-GSM	Ἰσραήλ		0.80	
+1Sa.11:7#42	V-AAI-3P	βοάω		0.80	
+1Sa.11:8#4	N-NSM	Ἀβιέζεκ		0.80	
+1Sa.11:8#6	N-DSM	Βαμά		0.80	
+1Sa.11:8#9	N-GSM	Ἰσραήλ		0.80	
+1Sa.11:8#10	A-APF	ἑξακόσιοι		0.80	
+1Sa.11:8#11	N-APF	χιλιάς		0.80	
+1Sa.11:8#14	N-GSM	Ἰούδας		0.80	
+1Sa.11:8#16	N-APF	χιλιάς		0.80	
+1Sa.11:9#7	D-APN	ὅδε, ἥδε		0.80	
+1Sa.11:9#11	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:9#16	V-AAP-GSM	διαθερμαίνω	guess	0.40	guess: the model answered with no candidates
+1Sa.11:9#20	V-2AAI-3P	ἔρχομαι		0.80	
+1Sa.11:9#30	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:9#32	V-API-3P	εὐφραίνω		0.80	
+1Sa.11:10#5	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:10#7	N-ASM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:10#9	N-ASM	Ἀμμανίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.11:10#11	V-FDI-1P	ἐξέρχομαι		0.80	
+1Sa.11:10#17	T-ASN	ὁ		0.80	
+1Sa.11:10#18	A-ASN	ἀγαθός		0.80	
+1Sa.11:11#8	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:11#16	A-ASN	μέσος		0.80	
+1Sa.11:11#27	N-GSM	Ἀμμών		0.80	
+1Sa.11:11#29	V-API-3S	διαθερμαίνω		0.80	
+1Sa.11:11#35	V-RPP-NPM	ὑπολείπω	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:11#41	P-DPM	αὐτός		0.80	
+1Sa.11:11#44	T-ASN	ὁ		0.80	
+1Sa.11:11#45	P-ASN	αὐτός		0.80	
+1Sa.11:12#6	N-ASM	Σαμουήλ		0.80	
+1Sa.11:12#7	I-NSM	τίς		0.80	
+1Sa.11:12#11	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:12#15	V-2AAM-2S	παραδίδωμι		0.80	
+1Sa.11:13#3	N-NSM	Σαμουήλ		0.80	
+1Sa.11:13#17	N-DSM	Ἰσραήλ		0.80	
+1Sa.11:14#3	N-NSM	Σαμουήλ		0.80	
+1Sa.11:14#10	N-APN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:15#7	N-APN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:15#10	N-NSM	Σαμουήλ		0.80	
+1Sa.11:15#19	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.11:15#23	N-APF	θυσία		0.80	
+1Sa.11:15#25	A-APF	εἰρηνικός		0.80	
+1Sa.11:15#29	V-API-3S	εὐφραίνω		0.80	
+1Sa.11:15#30	N-NSM	Σαμουήλ		0.80	
+1Sa.11:15#33	N-NSM	Ἰσραήλ		0.80	
+1Sa.12:1#3	N-NSM	Σαμουήλ		0.80	
+1Sa.12:1#5	A-ASM	πᾶς		0.80	
+1Sa.12:1#6	N-ASM	Ἰσραήλ		0.80	
+1Sa.12:1#12	A-APN	πᾶς		0.80	
+1Sa.12:1#13	K-APN	ὅσος		0.80	
+1Sa.12:1#14	V-2AAM-2P	ἔπω, ἐρῶ, εἶπον		0.80	
+1Sa.12:2#10	V-RAI-1S	γηράσκω		0.80	
+1Sa.12:2#12	V-FDI-1S	κάθημαι		0.80	
+1Sa.12:2#22	V-2RAI-1S	διέρχομαι		0.80	
+1Sa.12:3#5	P-1GS	ἐγώ		0.80	
+1Sa.12:3#10	A-GSM	χριστός		0.80	
+1Sa.12:3#11	P-GSM	αὐτός		0.80	
+1Sa.12:3#13	I-GSM	τίς		0.80	
+1Sa.12:3#16	N-ASM	ὄνος	unsure	0.50	model: unsure
+1Sa.12:3#17	I-GSM	τίς		0.80	
+1Sa.12:3#20	I-ASM	τίς		0.80	
+1Sa.12:3#24	I-ASM	τίς		0.80	
+1Sa.12:3#25	V-AAI-1S	ἐκπιέζω		0.80	
+1Sa.12:3#29	I-GSM	τίς		0.80	
+1Sa.12:3#31	N-ASN	ἐξίλασμα		0.80	
+1Sa.12:3#33	N-ASN	ὑπόδημα		0.80	
+1Sa.12:3#36	P-1GS	ἐγώ		0.80	
+1Sa.12:4#4	N-ASM	Σαμουήλ		0.80	
+1Sa.12:4#13	V-AAI-2S	θλάω		0.80	
+1Sa.12:4#20	A-GSM	οὐδείς		0.80	
+1Sa.12:4#21	A-ASN	οὐδείς		0.80	
+1Sa.12:5#3	N-NSM	Σαμουήλ		0.80	
+1Sa.12:5#13	A-NSM	χριστός		0.80	
+1Sa.12:5#14	P-GSM	αὐτός		0.80	
+1Sa.12:5#26	A-ASN	οὐδείς		0.80	
+1Sa.12:6#3	N-NSM	Σαμουήλ		0.80	
+1Sa.12:6#13	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
+1Sa.12:7#3	V-2AAM-2P	καθίστημι		0.80	
+1Sa.12:7#5	V-FAI-1S	δικάζω	unsure	0.50	model: unsure
+1Sa.12:7#16	R-APN	ὅς, ἥ		0.80	
+1Sa.12:8#3	N-NSM	Ἰακώβ		0.80	
+1Sa.12:8#7	P-GSM	αὐτός		0.80	
+1Sa.12:8#15	V-AAI-3P	βοάω		0.80	
+1Sa.12:8#25	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
+1Sa.12:8#30	V-2AAI-3P	ἐξάγω		0.80	
+1Sa.12:8#42	D-DSM	οὗτος		0.80	
+1Sa.12:9#6	P-GPM	αὐτός		0.80	
+1Sa.12:9#8	V-2AMI-3S	ἀποδίδωμι		0.80	
+1Sa.12:9#12	N-GSM	Σεισαρά		0.80	
+1Sa.12:9#14	N-GSM	Ἰαβίν	guess	0.40	guess: the model chose outside the candidates
+1Sa.12:9#16	N-GSF	Ἁσώρ		0.80	
+1Sa.12:9#20	A-GPM	ἀλλόφυλος		0.80	
+1Sa.12:9#25	N-GSM	Μωάβ		0.80	
+1Sa.12:9#29	P-DPM	αὐτός		0.80	
+1Sa.12:10#2	V-AAI-3P	βοάω		0.80	
+1Sa.12:10#6	V-IAI-3P	λέγω		0.80	
+1Sa.12:10#13	V-AAI-1P	δουλεύω		0.80	
+1Sa.12:10#14	T-DPM	ὁ		0.80	
+1Sa.12:10#15	N-DSM	Βααλείμ	unsure	0.50	model: unsure
+1Sa.12:10#21	V-2AMM-2S	ἐξαιρέω		0.80	
+1Sa.12:10#28	V-FAI-1P	δουλεύω		0.80	
+1Sa.12:11#21	T-GPM	ὁ		0.80	
+1Sa.12:11#24	V-IAI-2P	κατοικέω		0.80	
+1Sa.12:12#4	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.12:12#7	N-GSM	Ἀμμών		0.80	
+1Sa.12:12#12	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον		0.80	
+1Sa.12:14#2	V-AOS-2P	φοβέω		0.80	
+1Sa.12:14#7	P-DSM	αὐτός		0.80	
+1Sa.12:14#12	P-GSM	αὐτός		0.80	
+1Sa.12:14#15	V-AAS-2P	ἐρίζω		0.80	
+1Sa.12:14#20	V-PAS-2P	εἰμί		0.80	
+1Sa.12:14#30	PREP	ὀπίσω		0.80	
+1Sa.12:15#9	V-AAS-2P	ἐρίζω		0.80	
+1Sa.12:16#3	V-2AAM-2P	καθίστημι		0.80	
+1Sa.12:16#6	T-ASN	ὁ		0.80	
+1Sa.12:16#7	N-ASN	ῥῆμα		0.80	
+1Sa.12:16#8	T-ASN	ὁ		0.80	
+1Sa.12:16#9	A-ASN	μέγας		0.80	
+1Sa.12:16#10	D-ASN	οὗτος		0.80	
+1Sa.12:16#11	R-ASN	ὅς, ἥ		0.80	
+1Sa.12:17#3	N-GPM	πυρός		0.80	
+1Sa.12:17#5	V-FDI-1S	ἐπικαλέω	unsure	0.50	model: unsure
+1Sa.12:17#13	V-2AAM-2P	γινώσκω		0.80	
+1Sa.12:17#20	A-NSF	μέγας		0.80	
+1Sa.12:17#26	F-2DPM	ἑαυτοῦ		0.80	
+1Sa.12:18#2	V-ADI-3S	ἐπικαλέω	unsure	0.50	model: unsure
+1Sa.12:18#3	N-NSM	Σαμουήλ		0.80	
+1Sa.12:19#7	N-ASM	Σαμουήλ		0.80	
+1Sa.12:19#22	V-RAI-1P	προστίθημι		0.80	
+1Sa.12:19#30	F-1DPM	ἑαυτοῦ		0.80	
+1Sa.12:20#3	N-NSM	Σαμουήλ		0.80	
+1Sa.12:20#15	CONJ	πλήν		0.80	
+1Sa.12:20#17	V-AAS-2P	ἐκκλίνω	unsure	0.50	model: unsure
+1Sa.12:20#22	V-AAM-2P	δουλεύω		0.80	
+1Sa.12:21#3	V-2AAS-2P	παραβαίνω	guess	0.40	guess: the model chose outside the candidates
+1Sa.12:21#4	PREP	ὀπίσω		0.80	
+1Sa.12:21#5	T-GPM	ὁ		0.80	
+1Sa.12:21#6	A-NSN-N	μηδείς	unsure	0.50	model: unsure
+1Sa.12:21#7	V-PAP-GPM	εἰμί		0.80	
+1Sa.12:21#8	R-NPM	ὅς, ἥ		0.80	
+1Sa.12:21#10	V-FAI-3P	περαίνω		0.80	
+1Sa.12:21#11	A-ASN	οὐδείς		0.80	
+1Sa.12:21#13	R-NPM	ὅς, ἥ		0.80	
+1Sa.12:21#15	V-FMI-3P	ἐξαιρέω		0.80	
+1Sa.12:21#17	A-NSN	οὐδείς		0.80	
+1Sa.12:22#3	V-FDI-3S	ἀπωθέω		0.80	
+1Sa.12:22#7	P-GSM	αὐτός		0.80	
+1Sa.12:22#9	T-ASN	ὁ		0.80	
+1Sa.12:22#10	N-ASN	ὄνομα		0.80	
+1Sa.12:22#11	P-GSM	αὐτός		0.80	
+1Sa.12:22#12	T-ASN	ὁ		0.80	
+1Sa.12:22#13	A-ASN	μέγας		0.80	
+1Sa.12:22#15	ADV	ἐπιεικῶς		0.80	
+1Sa.12:22#19	F-3DSM	αὑτοῦ		0.80	
+1Sa.12:23#4	T-GSN	ὁ		0.80	
+1Sa.12:23#5	V-2AAN	ἁμαρτάνω		0.80	
+1Sa.12:23#8	V-PAN	ἀνίημι		0.80	
+1Sa.12:23#14	V-FAI-1S	δουλεύω		0.80	
+1Sa.12:23#18	V-FAI-1S	δεικνύω		0.80	
+1Sa.12:24#1	CONJ	πλήν		0.80	
+1Sa.12:24#6	V-AAM-2P	δουλεύω		0.80	
+1Sa.12:24#7	P-DSM	αὐτός		0.80	
+1Sa.12:24#17	R-APN	ὅς, ἥ		0.80	
+1Sa.12:24#18	V-AAI-3S	μεγαλύνω		0.80	
+1Sa.12:25#4	V-AAS-2P	κακοποιέω		0.80	
+1Sa.12:25#11	V-FPI-2P	προστίθημι		0.80	
+1Sa.13:2#2	V-PMI-3S	ἐκλέγω		0.80	
+1Sa.13:2#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:2#4	F-3DSM	ἑαυτοῦ		0.80	
+1Sa.13:2#5	A-APF	τρεῖς, τρία		0.80	
+1Sa.13:2#6	N-APF	χιλιάς		0.80	
+1Sa.13:2#11	N-GSM	Ἰσραήλ		0.80	
+1Sa.13:2#15	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:2#18	N-DSF	Μαχεμάς	guess	0.40	guess: the model answered with no candidates
+1Sa.13:2#23	N-GSF	Βαιθήλ		0.80	
+1Sa.13:2#24	A-NPM	χίλιοι		0.80	
+1Sa.13:2#27	N-GSM	Ἰωναθάν		0.80	
+1Sa.13:2#29	N-DSF	Γαβεέ	guess	0.40	guess: the model answered with no candidates
+1Sa.13:2#30	T-GSM	ὁ		0.80	
+1Sa.13:2#31	N-GSM	Βενιαμίν		0.80	
+1Sa.13:2#33	T-ASN	ὁ		0.80	
+1Sa.13:2#34	A-ASN	κατάλοιπος		0.80	
+1Sa.13:2#38	A-ASM	ἕκαστος		0.80	
+1Sa.13:2#40	T-ASN	ὁ		0.80	
+1Sa.13:2#41	N-ASN	σκήνωμα		0.80	
+1Sa.13:2#42	P-GSM	αὐτός		0.80	
+1Sa.13:3#3	N-NSM	Ἰωναθάν		0.80	
+1Sa.13:3#7	A-ASM	ἀλλόφυλος		0.80	
+1Sa.13:3#13	V-PAI-3P	ἀκούω		0.80	
+1Sa.13:3#17	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:3#25	V-RAI-3P	ἀθετέω		0.80	
+1Sa.13:4#3	N-NSM	Ἰσραήλ		0.80	
+1Sa.13:4#5	V-PAP-GPM	λέγω		0.80	
+1Sa.13:4#6	V-RAI-3S	παίω		0.80	
+1Sa.13:4#7	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:4#11	A-ASM	ἀλλόφυλος		0.80	
+1Sa.13:4#13	V-API-3P	αἰσχύνω		0.80	
+1Sa.13:4#14	N-NSM	Ἰσραήλ		0.80	
+1Sa.13:4#16	T-DPM	ὁ		0.80	
+1Sa.13:4#17	A-DPM	ἀλλόφυλος		0.80	
+1Sa.13:4#22	N-GSM	Ἰσραήλ		0.80	
+1Sa.13:4#23	PREP	ὀπίσω		0.80	
+1Sa.13:4#24	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:4#26	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:5#8	N-ASM	Ἰσραήλ		0.80	
+1Sa.13:5#12	N-ASM	Ἰσραήλ		0.80	
+1Sa.13:5#34	V-PAI-3P	παρεμβάλλω		0.80	
+1Sa.13:5#36	N-DSF	Μαχεμάς	guess	0.40	guess: the model answered with no candidates
+1Sa.13:5#39	N-GSF	Βαιθωρών		0.80	
+1Sa.13:6#3	N-GSM	Ἰσραήλ		0.80	
+1Sa.13:6#7	P-DSM	αὐτός		0.80	
+1Sa.13:7#9	N-GSM	Γάδ		0.80	
+1Sa.13:7#11	N-GSF	Γαλαάδ		0.80	
+1Sa.13:7#13	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:7#17	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:7#23	PREP	ὀπίσω		0.80	
+1Sa.13:7#24	P-GSM	αὐτός		0.80	
+1Sa.13:8#4	N-APF	ἡμέρα		0.80	
+1Sa.13:8#9	N-NSM	Σαμουήλ		0.80	
+1Sa.13:8#13	N-NSM	Σαμουήλ		0.80	
+1Sa.13:8#15	N-APN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:8#17	V-2API-3S	διασπείρω		0.80	
+1Sa.13:8#20	P-GSM	αὐτός		0.80	
+1Sa.13:8#22	P-GSM	αὐτός		0.80	
+1Sa.13:9#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:9#4	V-2AAM-2P	προσάγω		0.80	
+1Sa.13:9#6	V-AAS-1S	ποιέω		0.80	
+1Sa.13:9#9	A-APF	εἰρηνικός		0.80	
+1Sa.13:10#9	N-NSM	Σαμουήλ		0.80	
+1Sa.13:10#13	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:10#16	P-DSM	αὐτός		0.80	
+1Sa.13:11#3	N-NSM	Σαμουήλ		0.80	
+1Sa.13:11#4	I-ASN	τίς		0.80	
+1Sa.13:11#5	V-RAI-2S	ποιέω		0.80	
+1Sa.13:11#8	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:11#10	V-2AAI-1S	εἴδω		0.80	
+1Sa.13:11#12	V-2API-3S	διασπείρω		0.80	
+1Sa.13:11#16	P-1GS	ἐγώ		0.80	
+1Sa.13:11#20	V-2ADI-2S	παραγίνομαι		0.80	
+1Sa.13:11#22	V-AMI-2S	διατάσσω		0.80	
+1Sa.13:11#33	N-ASF	Μαχεμάς	guess	0.40	guess: the model answered with no candidates
+1Sa.13:12#10	N-APN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:12#19	V-AMI-1S	ἐν-κρατεύω		0.80	
+1Sa.13:12#21	V-AAI-1S	ἀναφέρω		0.80	
+1Sa.13:13#3	N-NSM	Σαμουήλ		0.80	
+1Sa.13:13#5	N-ASM	Σαούλ		0.80	
+1Sa.13:13#6	V-RPI-3S	ματαιόω		0.80	
+1Sa.13:13#10	V-AAI-2S	φυλάσσω		0.80	
+1Sa.13:13#28	N-ASM	Ἰσραήλ		0.80	
+1Sa.13:14#7	V-FMI-3S	ἵστημι		0.80	
+1Sa.13:14#9	V-FAI-3S	ζητέω		0.80	
+1Sa.13:14#11	F-3DSM	ἑαυτοῦ		0.80	
+1Sa.13:14#16	P-GSM	αὐτός		0.80	
+1Sa.13:14#20	P-DSM	αὐτός		0.80	
+1Sa.13:14#26	P-GSM	αὐτός		0.80	
+1Sa.13:14#29	V-AAI-2S	φυλάσσω		0.80	
+1Sa.13:14#30	R-ASN	ὅς, ἥ		0.80	
+1Sa.13:14#31	X-ASN	τις		0.80	
+1Sa.13:15#3	N-NSM	Σαμουήλ		0.80	
+1Sa.13:15#7	N-GPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:15#10	P-GSM	αὐτός		0.80	
+1Sa.13:15#12	T-NSN	ὁ		0.80	
+1Sa.13:15#13	N-NSN	κατάλειμμα		0.80	
+1Sa.13:15#17	PREP	ὀπίσω		0.80	
+1Sa.13:15#18	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:15#21	PREP	ὀπίσω		0.80	
+1Sa.13:15#26	P-GPM	αὐτός		0.80	
+1Sa.13:15#27	V-2ADP-GPM	παραγίνομαι		0.80	
+1Sa.13:15#29	N-GPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:15#31	N-ASF	Γαβαά		0.80	
+1Sa.13:15#32	N-GSM	Βενιαμίν		0.80	
+1Sa.13:15#35	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:15#41	P-GSM	αὐτός		0.80	
+1Sa.13:16#2	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:16#4	N-NSM	Ἰωναθάν		0.80	
+1Sa.13:16#6	P-GSM	αὐτός		0.80	
+1Sa.13:16#14	P-GPM	αὐτός		0.80	
+1Sa.13:16#17	N-DSF	Γαβεέ	guess	0.40	guess: the model answered with no candidates
+1Sa.13:16#18	N-GSM	Βενιαμίν		0.80	
+1Sa.13:16#20	V-IAI-3P	κλαίω		0.80	
+1Sa.13:16#24	V-LAI-3P	παρεμβάλλω	guess	0.40	guess: the model answered with no candidates
+1Sa.13:16#26	N-ASF	Μαχεμάς	guess	0.40	guess: the model answered with no candidates
+1Sa.13:17#6	A-GPM	ἀλλόφυλος		0.80	
+1Sa.13:17#13	V-PAP-NSF	ἐπιβλέπω		0.80	
+1Sa.13:17#15	N-GSF	Γοφερά		0.80	
+1Sa.13:18#5	V-PAP-NSF	ἐπιβλέπω		0.80	
+1Sa.13:18#7	N-GSF	Βαιθωρών		0.80	
+1Sa.13:18#13	V-PAP-NSF	ἐπιβλέπω		0.80	
+1Sa.13:18#15	N-GSF	Γαβεέ	guess	0.40	guess: the model answered with no candidates
+1Sa.13:18#19	N-ASF	Γαί		0.80	
+1Sa.13:18#21	N-ASF	Σαμείν	guess	0.40	guess: the model answered with no candidates
+1Sa.13:19#5	V-IPI-3S	εὑρίσκω		0.80	
+1Sa.13:19#9	N-GSM	Ἰσραήλ		0.80	
+1Sa.13:19#11	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
+1Sa.13:19#20	N-ASN	δόρυ		0.80	
+1Sa.13:20#2	V-IAI-3P	καταβαίνω		0.80	
+1Sa.13:20#4	N-NSM	Ἰσραήλ		0.80	
+1Sa.13:20#7	A-GPM	ἀλλόφυλος		0.80	
+1Sa.13:20#10	T-ASN	ὁ		0.80	
+1Sa.13:20#11	N-ASN	θέριστρον		0.80	
+1Sa.13:20#12	P-GSM	αὐτός		0.80	
+1Sa.13:20#14	T-ASN	ὁ		0.80	
+1Sa.13:20#15	N-ASN	σκεῦος		0.80	
+1Sa.13:20#20	P-GSM	αὐτός		0.80	
+1Sa.13:20#22	T-ASN	ὁ		0.80	
+1Sa.13:20#23	N-ASN	δρέπανον		0.80	
+1Sa.13:20#24	P-GSM	αὐτός		0.80	
+1Sa.13:21#8	T-NPN	ὁ		0.80	
+1Sa.13:21#10	N-NPN	σκεῦος		0.80	
+1Sa.13:21#12	A-NPM	τρεῖς, τρία		0.80	
+1Sa.13:21#13	N-NPM	σίκλος		0.80	
+1Sa.13:22#8	N-GSF	Μαχεμάς	guess	0.40	guess: the model answered with no candidates
+1Sa.13:22#14	N-NSN	δόρυ		0.80	
+1Sa.13:22#17	A-GSM	πᾶς		0.80	
+1Sa.13:22#20	T-GSM	ὁ		0.80	
+1Sa.13:22#22	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:22#25	N-GSM	Ἰωναθάν		0.80	
+1Sa.13:22#28	T-DSM	ὁ		0.80	
+1Sa.13:22#29	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:22#31	T-DSM	ὁ		0.80	
+1Sa.13:22#32	N-DSM	Ἰωναθάν		0.80	
+1Sa.13:22#34	P-GSM	αὐτός		0.80	
+1Sa.13:23#5	T-GPM	ὁ		0.80	
+1Sa.13:23#6	A-GPM	ἀλλόφυλος		0.80	
+1Sa.13:23#9	T-DSN	ὁ		0.80	
+1Sa.13:23#11	N-GSF	Μαχεμάς	guess	0.40	guess: the model answered with no candidates
+1Sa.13:23#15	P-GSM	αὐτός		0.80	
+1Sa.14:1#6	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:1#8	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:1#13	T-APN	ὁ		0.80	
+1Sa.14:1#14	N-APN	σκεῦος		0.80	
+1Sa.14:1#15	P-GSM	αὐτός		0.80	
+1Sa.14:1#18	V-2AAS-1P	διαβαίνω		0.80	
+1Sa.14:1#20	N-ASF	Μεσσάβ		0.80	
+1Sa.14:1#21	T-GPM	ὁ		0.80	
+1Sa.14:1#22	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:1#25	T-DSN	ὁ		0.80	
+1Sa.14:1#27	D-DSN	ἐκεῖνος		0.80	
+1Sa.14:1#31	P-GSM	αὐτός		0.80	
+1Sa.14:2#2	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:2#13	N-GSF	Μαγών		0.80	
+1Sa.14:2#17	P-GSM	αὐτός		0.80	
+1Sa.14:2#20	N-NPM	ἀνήρ		0.80	
+1Sa.14:3#2	N-NSM	Ἀχιά		0.80	
+1Sa.14:3#4	N-GSM	Ἀχιτώβ		0.80	
+1Sa.14:3#6	N-GSM	Ἰωχαβήλ		0.80	
+1Sa.14:3#8	N-GSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+1Sa.14:3#10	N-GSM	Λευΐ		0.80	
+1Sa.14:3#15	N-DSF	Σηλώμ		0.80	
+1Sa.14:3#17	N-ASN	ἐφούδ		0.80	
+1Sa.14:3#24	V-RNI-3S	πορεύομαι		0.80	
+1Sa.14:3#25	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:4#3	A-ASN	μέσος		0.80	
+1Sa.14:4#6	ADV	οὗ		0.80	
+1Sa.14:4#8	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:4#11	T-GPM	ὁ		0.80	
+1Sa.14:4#12	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:4#14	N-NSN	ἀκρωτήριον	unsure	0.50	model: unsure
+1Sa.14:4#15	N-GSF	πέτρα		0.80	
+1Sa.14:4#18	N-NSN	ἀκρωτήριον	unsure	0.50	model: unsure
+1Sa.14:4#19	N-GSF	πέτρα		0.80	
+1Sa.14:4#22	N-NSM	ὀδούς		0.80	
+1Sa.14:4#23	N-GSF	πέτρα		0.80	
+1Sa.14:4#25	D-GSM	οὗτος	unsure	0.50	model: unsure
+1Sa.14:4#26	N-NSN	ὄνομα		0.80	
+1Sa.14:4#27	T-DSN	ὁ	unsure	0.50	model: unsure
+1Sa.14:4#28	A-DSN	εἷς	unsure	0.50	model: unsure
+1Sa.14:4#29	N-NSM	Βαζές	guess	0.40	guess: the model answered with no candidates
+1Sa.14:4#31	N-NSN	ὄνομα		0.80	
+1Sa.14:4#32	T-DSN	ὁ	unsure	0.50	model: unsure
+1Sa.14:4#33	A-DSN	ἄλλος	unsure	0.50	model: unsure
+1Sa.14:4#34	N-NSM	Σενναάρ		0.80	
+1Sa.14:5#7	V-PNP-DSM	ἔρχομαι		0.80	
+1Sa.14:5#8	N-ASF	Μαχμάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:5#16	V-PNP-DSM	ἔρχομαι		0.80	
+1Sa.14:5#17	N-ASF	Γαβαέ	guess	0.40	guess: the model answered with no candidates
+1Sa.14:6#3	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:6#5	T-ASN	ὁ		0.80	
+1Sa.14:6#6	N-ASN	παιδάριον		0.80	
+1Sa.14:6#7	T-ASN	ὁ		0.80	
+1Sa.14:6#8	V-PAP-ASN	αἴρω		0.80	
+1Sa.14:6#9	T-APN	ὁ		0.80	
+1Sa.14:6#10	N-APN	σκεῦος		0.80	
+1Sa.14:6#11	P-GSM	αὐτός		0.80	
+1Sa.14:6#13	V-2AAS-1P	διαβαίνω		0.80	
+1Sa.14:6#15	N-ASF	Μεσσάφ		0.80	
+1Sa.14:6#16	T-GPM	ὁ		0.80	
+1Sa.14:6#17	A-GPM	ἀπερίτμητος		0.80	
+1Sa.14:6#18	D-GPM	οὗτος		0.80	
+1Sa.14:6#20	X-ASN	τις		0.80	
+1Sa.14:6#29	V-PPP-NSN	συνέχω	unsure	0.50	model: unsure
+1Sa.14:6#32	A-DPM	πολύς		0.80	
+1Sa.14:6#35	A-DPM	ὀλίγος		0.80	
+1Sa.14:7#3	P-DSM	αὐτός		0.80	
+1Sa.14:7#6	T-APN	ὁ		0.80	
+1Sa.14:7#7	N-APN	σκεῦος		0.80	
+1Sa.14:7#8	P-GSM	αὐτός		0.80	
+1Sa.14:7#10	A-ASN	πᾶς		0.80	
+1Sa.14:7#11	R-ASN	ὅς, ἥ		0.80	
+1Sa.14:7#16	V-PAS-3S	ἐκκλίνω	unsure	0.50	model: unsure
+1Sa.14:7#26	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:8#3	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:8#11	V-FPI-1P	κατακυλίνδω		0.80	
+1Sa.14:9#2	D-APN	ὅδε, ἥδε		0.80	
+1Sa.14:9#10	V-AAS-1P	ἀπαγγέλλω		0.80	
+1Sa.14:9#15	F-1DPM	ἑαυτοῦ		0.80	
+1Sa.14:9#19	V-2AAS-1P	ἀναβαίνω		0.80	
+1Sa.14:10#3	D-APN	ὅδε, ἥδε		0.80	
+1Sa.14:10#13	V-RAI-3S	παραδίδωμι		0.80	
+1Sa.14:10#20	D-NSN	οὗτος		0.80	
+1Sa.14:10#22	T-NSN	ὁ		0.80	
+1Sa.14:10#23	N-NSN	σημεῖον		0.80	
+1Sa.14:11#2	V-2AAI-3P	εἰσέρχομαι		0.80	
+1Sa.14:11#5	N-ASF	Μεσσάφ		0.80	
+1Sa.14:11#6	T-GPM	ὁ		0.80	
+1Sa.14:11#7	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:11#19	P-GPM	αὐτός		0.80	
+1Sa.14:11#20	ADV	οὗ		0.80	
+1Sa.14:12#5	N-GSF	Μεσσάφ		0.80	
+1Sa.14:12#7	N-ASM	Ἰωναθάν		0.80	
+1Sa.14:12#12	T-APN	ὁ		0.80	
+1Sa.14:12#13	N-APN	σκεῦος		0.80	
+1Sa.14:12#14	P-GSM	αὐτός		0.80	
+1Sa.14:12#21	V-FAI-1P	γνωρίζω		0.80	
+1Sa.14:12#23	N-ASN	ῥῆμα		0.80	
+1Sa.14:12#26	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:12#30	T-APN	ὁ		0.80	
+1Sa.14:12#31	N-APN	σκεῦος		0.80	
+1Sa.14:12#32	P-GSM	αὐτός		0.80	
+1Sa.14:12#33	V-2AAM-2S	ἀναβαίνω		0.80	
+1Sa.14:12#34	PREP	ὀπίσω		0.80	
+1Sa.14:12#42	N-GSM	Ἰσραήλ		0.80	
+1Sa.14:13#3	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:13#7	P-GSM	αὐτός		0.80	
+1Sa.14:13#12	P-GSM	αὐτός		0.80	
+1Sa.14:13#16	T-APN	ὁ		0.80	
+1Sa.14:13#17	N-APN	σκεῦος		0.80	
+1Sa.14:13#18	P-GSM	αὐτός		0.80	
+1Sa.14:13#20	P-GSM	αὐτός		0.80	
+1Sa.14:13#22	V-AAI-3P	ἐπιβλέπω		0.80	
+1Sa.14:13#24	N-ASN	πρόσωπον		0.80	
+1Sa.14:13#25	N-GSM	Ἰωναθάν		0.80	
+1Sa.14:13#32	T-APN	ὁ		0.80	
+1Sa.14:13#33	N-APN	σκεῦος		0.80	
+1Sa.14:13#34	P-GSM	αὐτός		0.80	
+1Sa.14:13#36	PREP	ὀπίσω		0.80	
+1Sa.14:13#37	P-GSM	αὐτός		0.80	
+1Sa.14:14#6	A-NSF	πρῶτος		0.80	
+1Sa.14:14#9	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:14#13	T-APN	ὁ		0.80	
+1Sa.14:14#14	N-APN	σκεῦος		0.80	
+1Sa.14:14#15	P-GSM	αὐτός		0.80	
+1Sa.14:14#18	N-NPM	ἀνήρ		0.80	
+1Sa.14:14#22	N-DPM	κόχλαξ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:15#16	N-DSF	Μεσσάφ		0.80	
+1Sa.14:15#24	V-IAI-3P	θέλω		0.80	
+1Sa.14:16#2	V-2AAI-3P	εἴδω		0.80	
+1Sa.14:16#5	T-GSM	ὁ		0.80	
+1Sa.14:16#6	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:16#8	N-DSF	Γαβεέ	guess	0.40	guess: the model answered with no candidates
+1Sa.14:16#9	N-GSM	Βενιαμίν		0.80	
+1Sa.14:17#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:17#6	T-DSM	ὁ		0.80	
+1Sa.14:17#8	P-GSM	αὐτός		0.80	
+1Sa.14:17#13	I-NSM	τίς		0.80	
+1Sa.14:17#14	V-RNI-3S	πορεύομαι		0.80	
+1Sa.14:17#18	V-ADI-3P	ἐπισκέπτομαι		0.80	
+1Sa.14:17#22	V-IPI-3S	εὑρίσκω		0.80	
+1Sa.14:17#23	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:17#27	T-APN	ὁ		0.80	
+1Sa.14:17#28	N-APN	σκεῦος		0.80	
+1Sa.14:17#29	P-GSM	αὐτός		0.80	
+1Sa.14:18#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:18#4	T-DSM	ὁ		0.80	
+1Sa.14:18#5	N-DSM	Ἀχειά		0.80	
+1Sa.14:18#7	T-ASN	ὁ		0.80	
+1Sa.14:18#8	N-ASN	ἐφούδ		0.80	
+1Sa.14:18#12	T-ASN	ὁ		0.80	
+1Sa.14:18#13	N-ASN	ἐφούδ		0.80	
+1Sa.14:18#19	N-GSM	Ἰσραήλ		0.80	
+1Sa.14:19#5	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:19#15	T-GPM	ὁ		0.80	
+1Sa.14:19#16	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:19#20	V-IAI-3S	πληθύνω		0.80	
+1Sa.14:19#23	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:20#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:20#10	P-GSM	αὐτός		0.80	
+1Sa.14:20#23	ADV	πλησίον		0.80	
+1Sa.14:20#24	P-GSM	αὐτός		0.80	
+1Sa.14:20#25	N-NSF	σύγχυσις		0.80	
+1Sa.14:20#26	A-NSF	μέγας		0.80	
+1Sa.14:21#6	ADV	ἐχθές		0.80	
+1Sa.14:21#11	T-GPM	ὁ		0.80	
+1Sa.14:21#12	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:21#18	V-2API-3P	ἀναστρέφω		0.80	
+1Sa.14:21#23	N-GSM	Ἰσραήλ		0.80	
+1Sa.14:21#24	T-GPM	ὁ		0.80	
+1Sa.14:21#26	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:21#28	N-GSM	Ἰωναθάν		0.80	
+1Sa.14:22#3	N-NSM	Ἰσραήλ		0.80	
+1Sa.14:22#5	V-PMP-NPM	κρύπτω	unsure	0.50	model: unsure
+1Sa.14:22#9	N-GSM	Ἐφραίμ	unsure	0.50	model: unsure
+1Sa.14:22#13	V-2RAI-3P	φεύγω		0.80	
+1Sa.14:22#14	A-NPM	ἀλλόφυλος		0.80	
+1Sa.14:22#16	V-PAI-3P	συνάπτω		0.80	
+1Sa.14:22#19	PREP	ὀπίσω		0.80	
+1Sa.14:22#20	P-GPM	αὐτός		0.80	
+1Sa.14:23#22	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:23#31	V-RPP-NSM	διασπείρω		0.80	
+1Sa.14:23#38	T-DSN	ὁ		0.80	
+1Sa.14:23#39	N-DSN	Ἐφραίμ	unsure	0.50	model: unsure
+1Sa.14:24#2	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:24#3	V-AAI-3S	ἀγνοέω		0.80	
+1Sa.14:24#11	V-PNI-3S	ἀράομαι		0.80	
+1Sa.14:25#2	N-NSM	Ἰάαλ		0.80	
+1Sa.14:25#3	N-NSM	δρυμός		0.80	
+1Sa.14:25#7	N-ASN	πρόσωπον		0.80	
+1Sa.14:26#19	P-GSM	αὐτός		0.80	
+1Sa.14:26#21	T-ASN	ὁ		0.80	
+1Sa.14:26#22	N-ASN	στόμα		0.80	
+1Sa.14:26#23	P-GSM	αὐτός		0.80	
+1Sa.14:27#2	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:27#10	P-GSM	αὐτός		0.80	
+1Sa.14:27#15	T-ASN	ὁ		0.80	
+1Sa.14:27#16	N-ASN	ἄκρον		0.80	
+1Sa.14:27#19	P-GSM	αὐτός		0.80	
+1Sa.14:27#20	T-GSN	ὁ		0.80	
+1Sa.14:27#24	P-GSM	αὐτός		0.80	
+1Sa.14:27#27	P-ASN	αὐτός		0.80	
+1Sa.14:27#29	T-ASN	ὁ		0.80	
+1Sa.14:27#30	N-ASN	κηρίον		0.80	
+1Sa.14:27#31	T-GSN	ὁ		0.80	
+1Sa.14:27#32	N-GSN	μέλι		0.80	
+1Sa.14:27#37	P-GSM	αὐτός		0.80	
+1Sa.14:27#39	T-ASN	ὁ		0.80	
+1Sa.14:27#40	N-ASN	στόμα		0.80	
+1Sa.14:27#41	P-GSM	αὐτός		0.80	
+1Sa.14:27#46	P-GSM	αὐτός		0.80	
+1Sa.14:29#3	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:29#6	V-2RAI-3S	ἀπαλλάσσω	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:29#12	INJ	ἴδε	unsure	0.50	model: unsure
+1Sa.14:29#14	V-2AAI-3P	εἴδω		0.80	
+1Sa.14:29#19	V-ADI-1S	γεύω		0.80	
+1Sa.14:29#20	A-ASN	βραχύς		0.80	
+1Sa.14:29#21	T-GSN	ὁ		0.80	
+1Sa.14:29#22	N-GSN	μέλι		0.80	
+1Sa.14:29#23	D-GSN	οὗτος		0.80	
+1Sa.14:30#12	P-GPM	αὐτός		0.80	
+1Sa.14:30#13	R-GPN	ὅς, ἥ		0.80	
+1Sa.14:30#18	A-NSF-C	μέγας		0.80	
+1Sa.14:30#23	T-DPM	ὁ		0.80	
+1Sa.14:30#24	A-DPM	ἀλλόφυλος		0.80	
+1Sa.14:31#8	T-GPM	ὁ		0.80	
+1Sa.14:31#9	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:31#11	N-DSF	Μαχεμάς	guess	0.40	guess: the model answered with no candidates
+1Sa.14:32#2	V-API-3S	κλίνω		0.80	
+1Sa.14:32#6	T-APN	ὁ		0.80	
+1Sa.14:32#7	N-APN	σκῦλον		0.80	
+1Sa.14:32#12	N-APN	ποίμνιον		0.80	
+1Sa.14:32#14	N-APN	βουκόλιον		0.80	
+1Sa.14:32#16	N-APN	τέκνον		0.80	
+1Sa.14:32#24	V-IAI-3S	ἐσθίω		0.80	
+1Sa.14:33#3	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:33#16	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:33#18	N-DSF	Γεθθάιμ		0.80	
+1Sa.14:33#19	V-AAM-2P	κυλίω		0.80	
+1Sa.14:34#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:34#4	V-2APM-2P	διασπείρω		0.80	
+1Sa.14:34#9	V-2AAM-2P	ἔπω, ἐρῶ, εἶπον		0.80	
+1Sa.14:34#10	P-DPM	αὐτός		0.80	
+1Sa.14:34#12	ADV	ἐνταῦθα		0.80	
+1Sa.14:34#16	P-GSM	αὐτός		0.80	
+1Sa.14:34#19	T-ASN	ὁ		0.80	
+1Sa.14:34#20	N-ASN	πρόβατον		0.80	
+1Sa.14:34#21	F-3GSM	ἑαυτοῦ		0.80	
+1Sa.14:34#25	D-GSM	οὗτος		0.80	
+1Sa.14:34#38	V-IAI-3S	προσάγω		0.80	
+1Sa.14:34#43	T-ASN	ὁ		0.80	
+1Sa.14:34#47	P-GSM	αὐτός		0.80	
+1Sa.14:34#49	V-IAI-3P	σφάζω		0.80	
+1Sa.14:35#4	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:35#5	N-ASN	θυσιαστήριον		0.80	
+1Sa.14:35#8	D-ASN	οὗτος	unsure	0.50	model: unsure
+1Sa.14:35#10	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:35#12	N-ASN	θυσιαστήριον		0.80	
+1Sa.14:36#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:36#5	PREP	ὀπίσω		0.80	
+1Sa.14:36#6	T-GPM	ὁ		0.80	
+1Sa.14:36#7	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:36#11	V-AAS-1P	διαρπάζω		0.80	
+1Sa.14:36#13	P-DPM	αὐτός		0.80	
+1Sa.14:36#15	V-AAS-3S	διαφαύσκω		0.80	
+1Sa.14:36#21	P-DPM	αὐτός		0.80	
+1Sa.14:36#25	A-ASN	πᾶς		0.80	
+1Sa.14:36#26	T-ASN	ὁ		0.80	
+1Sa.14:36#27	A-ASN	ἀγαθός		0.80	
+1Sa.14:36#35	V-2AAS-1P	προσέρχομαι		0.80	
+1Sa.14:36#36	ADV	ἐνταῦθα		0.80	
+1Sa.14:37#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:37#7	V-2AAS-1S	καταβαίνω		0.80	
+1Sa.14:37#8	PREP	ὀπίσω		0.80	
+1Sa.14:37#9	T-GPM	ὁ		0.80	
+1Sa.14:37#10	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:37#12	V-FAI-2S	παραδίδωμι		0.80	
+1Sa.14:37#16	N-GSM	Ἰσραήλ		0.80	
+1Sa.14:37#20	P-DSM	αὐτός		0.80	
+1Sa.14:38#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:38#4	V-2AAM-2P	προσάγω		0.80	
+1Sa.14:38#5	ADV	ἐνταῦθα		0.80	
+1Sa.14:38#9	T-GSM	ὁ		0.80	
+1Sa.14:38#10	N-GSM	Ἰσραήλ		0.80	
+1Sa.14:38#12	V-2AAM-2P	γινώσκω		0.80	
+1Sa.14:38#16	I-DSM	τίς		0.80	
+1Sa.14:39#12	N-GSM	Ἰωναθάν		0.80	
+1Sa.14:39#22	V-PNP-NSM	ἀποκρίνω		0.80	
+1Sa.14:39#24	A-GSM	πᾶς		0.80	
+1Sa.14:40#3	A-DSM	πᾶς		0.80	
+1Sa.14:40#4	N-DSM	Ἰσραήλ		0.80	
+1Sa.14:40#12	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:40#24	N-ASM	Σαούλ		0.80	
+1Sa.14:40#25	T-ASN	ὁ		0.80	
+1Sa.14:40#26	A-ASN	ἀγαθός		0.80	
+1Sa.14:41#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:41#7	N-GSM	Ἰσραήλ		0.80	
+1Sa.14:41#8	I-ASN	τίς	unsure	0.50	model: unsure
+1Sa.14:41#21	N-DSM	Ἰωναθάν		0.80	
+1Sa.14:41#30	N-GSM	Ἰσραήλ		0.80	
+1Sa.14:41#32	A-APM	δῆλος		0.80	
+1Sa.14:41#35	D-APN	ὅδε, ἥδε		0.80	
+1Sa.14:41#42	N-DSM	Ἰσραήλ		0.80	
+1Sa.14:41#48	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:41#50	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:42#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:42#6	A-ASN	μέσος		0.80	
+1Sa.14:42#7	P-1GS	ἐγώ		0.80	
+1Sa.14:42#10	A-ASN	μέσος		0.80	
+1Sa.14:42#11	N-GSM	Ἰωναθάν		0.80	
+1Sa.14:42#17	V-AMS-3S	κατακληρόω		0.80	
+1Sa.14:42#19	V-2AAM-3S	ἀποθνήσκω		0.80	
+1Sa.14:42#25	N-ASM	Σαούλ		0.80	
+1Sa.14:42#28	T-NSN	ὁ		0.80	
+1Sa.14:42#29	N-NSN	ῥῆμα		0.80	
+1Sa.14:42#30	D-NSN	οὗτος		0.80	
+1Sa.14:42#33	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:42#39	A-ASN	μέσος		0.80	
+1Sa.14:42#40	P-GSM	αὐτός		0.80	
+1Sa.14:42#43	A-ASN	μέσος		0.80	
+1Sa.14:42#44	N-GSM	Ἰωναθάν		0.80	
+1Sa.14:42#47	P-GSM	αὐτός		0.80	
+1Sa.14:42#50	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:43#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:43#5	N-ASM	Ἰωναθάν		0.80	
+1Sa.14:43#8	I-ASN	τίς		0.80	
+1Sa.14:43#9	V-RAI-2S	ποιέω		0.80	
+1Sa.14:43#12	P-DSM	αὐτός		0.80	
+1Sa.14:43#13	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:43#16	V-PNP-NSM	γεύω		0.80	
+1Sa.14:43#17	V-ADI-1S	γεύω		0.80	
+1Sa.14:43#19	A-DSN	ἄκρος		0.80	
+1Sa.14:43#22	T-DSN	ὁ		0.80	
+1Sa.14:43#27	A-ASN	βραχύς		0.80	
+1Sa.14:43#28	N-ASN	μέλι		0.80	
+1Sa.14:43#31	V-PAI-1S	ἀποθνήσκω		0.80	
+1Sa.14:44#3	P-DSM	αὐτός		0.80	
+1Sa.14:44#4	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:44#5	D-APN	ὅδε, ἥδε		0.80	
+1Sa.14:44#11	D-APN	ὅδε, ἥδε		0.80	
+1Sa.14:44#12	V-2AAO-3S	προστίθημι		0.80	
+1Sa.14:44#15	V-FMI-2S	ἀποθνήσκω		0.80	
+1Sa.14:45#6	N-ASM	Σαούλ		0.80	
+1Sa.14:45#18	N-DSM	Ἰσραήλ		0.80	
+1Sa.14:45#26	P-GSM	αὐτός		0.80	
+1Sa.14:45#44	N-GSM	Ἰωναθάν		0.80	
+1Sa.14:46#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:46#6	T-GPM	ὁ		0.80	
+1Sa.14:46#7	A-GPM	ἀλλόφυλος		0.80	
+1Sa.14:46#11	V-2AAI-3P	ἀπέρχομαι		0.80	
+1Sa.14:46#15	P-GPM	αὐτός		0.80	
+1Sa.14:47#2	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:47#7	N-ASN	ἔργον	unsure	0.50	model: unsure
+1Sa.14:47#9	N-ASM	Ἰσραήλ		0.80	
+1Sa.14:47#16	P-GSM	αὐτός		0.80	
+1Sa.14:47#24	N-GSM	Ἀμμών		0.80	
+1Sa.14:47#29	N-GSM	Ἐδώμ		0.80	
+1Sa.14:47#37	N-GSF	Σουβά		0.80	
+1Sa.14:47#42	ADV	οὗ		0.80	
+1Sa.14:47#45	V-IPI-3S	σῴζω		0.80	
+1Sa.14:48#4	N-GSM	αὐνανείν	guess	0.40	guess: the model answered with no candidates
+1Sa.14:48#6	V-AAI-3S	πατάσσω	guess	0.40	guess: the model answered with no candidates
+1Sa.14:48#7	N-ASM	Ἀμαλήκ		0.80	
+1Sa.14:48#14	T-GPM	ὁ		0.80	
+1Sa.14:48#15	V-PAP-GPM	καταπατέω		0.80	
+1Sa.14:49#4	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:49#5	N-NSM	Ἰωναθάν		0.80	
+1Sa.14:49#7	N-NSM	Ἰεσσιούλ		0.80	
+1Sa.14:49#9	N-NSM	Μελχεισά		0.80	
+1Sa.14:49#11	N-NPN	ὄνομα		0.80	
+1Sa.14:49#12	T-GPF	ὁ		0.80	
+1Sa.14:49#15	P-GSM	αὐτός		0.80	
+1Sa.14:49#16	N-NSN	ὄνομα		0.80	
+1Sa.14:49#19	N-NSF	Μερόβ		0.80	
+1Sa.14:49#21	N-NSN	ὄνομα		0.80	
+1Sa.14:49#24	N-NSF	Μελχόλ		0.80	
+1Sa.14:50#2	N-NSN	ὄνομα		0.80	
+1Sa.14:50#5	P-GSM	αὐτός		0.80	
+1Sa.14:50#6	N-NSF	Ἀχινόομ		0.80	
+1Sa.14:50#7	N-NSF	θυγάτηρ		0.80	
+1Sa.14:50#8	N-GSM	Ἀχεινάας	guess	0.40	guess: the model answered with no candidates
+1Sa.14:50#10	N-NSN	ὄνομα		0.80	
+1Sa.14:50#13	N-NSM	Ἀβεννήρ		0.80	
+1Sa.14:50#17	A-GSM	οἰκεῖος		0.80	
+1Sa.14:50#18	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:51#2	N-NSM	Κίς		0.80	
+1Sa.14:51#4	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:51#6	N-NSM	Νήρ		0.80	
+1Sa.14:51#8	N-GSM	Ἀβεννήρ		0.80	
+1Sa.14:51#10	N-GSM	Ἰαμίν	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:51#12	N-GSM	Ἀβειήρ		0.80	
+1Sa.14:52#5	A-NSM	κραταιός		0.80	
+1Sa.14:52#12	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:52#15	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:52#18	A-ASM	δυνατός	guess	0.40	guess: the model chose outside the candidates
