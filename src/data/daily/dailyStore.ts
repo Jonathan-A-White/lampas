@@ -237,10 +237,12 @@ const MORNING_KEYS: readonly string[] = ['dailyDevotional', 'devotional', 'devot
 /** The migration of mw-r9xo1pj.20: a device that holds today's single devotional (any of the five keys of Morning) and has no slots record gets one, Midday and Evening Off with the starting settings. A device with
  *  none of them has nothing to migrate: its Morning is the default and its Midday and Evening read as Off without a record, so it writes nothing (as the other start-up writes do). Morning is not moved or
  *  changed (so a phone on the older version still reads it). Run again it changes nothing: it returns false when the record is there. */
-export function migrateDevotionalSlots(): Promise<boolean> {
+export async function migrateDevotionalSlots(): Promise<boolean> {
+  // looked at first with plain reads: most starts have nothing to move, and an open write transaction on the settings store would hold up every other read of it
+  const nothingToMove = async (): Promise<boolean> => (await db.settings.get(SLOTS_KEY)) !== undefined || (await db.settings.bulkGet([...MORNING_KEYS])).every((row) => row === undefined);
+  if (await nothingToMove()) return false;
   return db.transaction('rw', db.settings, async () => {
-    if ((await db.settings.get(SLOTS_KEY)) !== undefined) return false;
-    if ((await db.settings.bulkGet([...MORNING_KEYS])).every((row) => row === undefined)) return false;
+    if (await nothingToMove()) return false;
     await db.settings.put({ key: SLOTS_KEY, value: JSON.stringify(Object.fromEntries(KEPT_SLOTS.map((id) => [id, startingSlot(false)]))) });
     return true;
   });

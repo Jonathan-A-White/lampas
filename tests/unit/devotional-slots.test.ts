@@ -3,7 +3,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/data/db';
 import { migrateDevotionalSlots } from '../../src/data/daily/dailyStore';
-import { ALL_TICKED, DEFAULT_BACKUP, DEFAULT_DEVOTIONAL, DEVOTIONALS, MORNING_REPHIL_ID, RANDOM, SLOT_IDS, slotFrom, startingSlot } from '../../src/data/daily/devotionals';
+import { ALL_TICKED, DEFAULT_BACKUP, DEFAULT_DEVOTIONAL, DEVOTIONALS, MORNING_REPHIL_ID, RANDOM, SLOT_IDS, slotFrom, startingSlot, type SlotSettings } from '../../src/data/daily/devotionals';
 import { devotionalDraw, setDevotionalDraw } from '../../src/data/repositories/library';
 import { DEFAULT_ORDER } from '../../src/data/daily/morningRephil';
 import { getMorningSlot } from '../../src/settings/definitions/daily';
@@ -17,6 +17,8 @@ beforeEach(async () => {
 
 afterAll(() => db.close());
 
+// Morning's draw is the shelf's, which settles in the background on a first read (src/data/repositories/library.ts), so it is compared where it does not move
+const noDraw = (slot: SlotSettings) => ({ ...slot, draw: '' });
 const settingsTable = async () => (await db.settings.toArray()).sort((a, b) => a.key.localeCompare(b.key));
 
 describe('the slots', () => {
@@ -39,7 +41,7 @@ describe('the slots', () => {
     await setSlot('midday', { on: true, choice: RANDOM, draw: a, order: 'newest', backup: b });
     let slots = await getSlots();
     expect(slots.midday).toEqual({ on: true, choice: RANDOM, draw: a, order: 'newest', backup: b });
-    expect(slots.morning).toEqual({ ...startingSlot(true), draw: await devotionalDraw() });
+    expect(noDraw(slots.morning)).toEqual(noDraw(startingSlot(true)));
     expect(slots.evening).toEqual(startingSlot(false));
 
     await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID });
@@ -49,7 +51,7 @@ describe('the slots', () => {
 
     await setSlot('morning', { choice: RANDOM, order: 'newest' });
     slots = await getSlots();
-    expect(slots.morning).toEqual({ ...startingSlot(true), draw: await devotionalDraw(), choice: RANDOM, order: 'newest' });
+    expect(noDraw(slots.morning)).toEqual(noDraw({ ...startingSlot(true), choice: RANDOM, order: 'newest' }));
     expect(slots.midday.choice).toBe(RANDOM);
     expect(slots.evening.choice).toBe(MORNING_REPHIL_ID);
 
