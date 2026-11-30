@@ -130,9 +130,8 @@ describeFeature(feature, ({ Scenario }) => {
     expect(await fact('sheet-gloss')).toHaveTextContent(meaning);
   };
   const showsStrongs = async (_: unknown, number: string): Promise<void> => {
-    await sheet();
-    // with Strong's on its number is the Study row's link; with it off it is a fact of its own
-    expect(within(await sheet()).getAllByText(number).length).toBeGreaterThan(0);
+    // with Strong's on its number is the Study row's link; with it off it is a fact of its own; the sheet is open before its rows are drawn, so wait for the number
+    expect((await within(await sheet()).findAllByText(number)).length).toBeGreaterThan(0);
   };
   const showsParsing = async (_: unknown, parse: string): Promise<void> => {
     expect(squash((await fact('sheet-parse')).textContent)).toBe(parse);
