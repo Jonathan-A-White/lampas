@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.443
+_2026-11-30_
+- Fixed: the Sermons search now lists a matching sermon of the chapter you are in first, shows a theme's real number of sermons, and says when a theme's sermons could not be read.
+- Fixed: a verse range after "and" or a comma in a tutor's reply, like the 8-9 in "31:8-9", is now part of the link.
+
 ## 0.7.442
 _2026-11-30_
 - Fixed: Conversations now lists your talks on Old Testament chapters, not only the New Testament's.

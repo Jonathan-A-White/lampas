@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.443",
+    "date": "2026-11-30",
+    "story": "mw-qtu3zvz.241",
+    "kind": "fixed",
+    "text": "the Sermons search now lists a matching sermon of the chapter you are in first, shows a theme's real number of sermons, and says when a theme's sermons could not be read."
+  },
+  {
+    "version": "0.7.443",
+    "date": "2026-11-30",
+    "story": "mw-fnvjof.17.368",
+    "kind": "fixed",
+    "text": "a verse range after \"and\" or a comma in a tutor's reply, like the 8-9 in \"31:8-9\", is now part of the link."
+  },
+  {
     "version": "0.7.442",
     "date": "2026-11-30",
     "story": "mw-fnvjof.17.367",
