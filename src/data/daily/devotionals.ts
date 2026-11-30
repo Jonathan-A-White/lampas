@@ -5,6 +5,7 @@
 // while it has an episode he has not heard (src/data/daily/morningRephil.ts).
 import { entriesOf } from '../../resources/catalogue';
 import { isOffered, type Owned } from '../owned';
+import type { EpisodeOrder } from './morningRephil';
 
 export interface Devotional {
   /** the Logos resource id: 'LLS:20.10.1' */
@@ -139,3 +140,37 @@ export function anotherDevotional(current: string, ticked: readonly string[], ra
 /** Whether Another has anything to draw: a devotional other than `current` in the sources that are on (what anotherDevotional would return is not `current`). With Logos Off and only Morning RePhil showing it is
  *  false, so Today offers no Another that would do nothing (mw-r9xo1pj.9). */
 export const canDrawAnother = (current: string, ticked: readonly string[], rephil = false, sources: DrawSources = ALL_SOURCES): boolean => anotherDevotional(current, ticked, () => 0, rephil, sources) !== current;
+
+// --- Devotional slots (mw-r9xo1pj.20, slice 1 of 3 of mw-r9xo1pj.12) -------------------------------------------------------------------------
+
+/** The three times of day a devotional may be set for. PROVISIONAL (the Governor to confirm, mw-r9xo1pj.12). */
+export const SLOT_IDS = ['morning', 'midday', 'evening'] as const;
+export type SlotId = (typeof SLOT_IDS)[number];
+
+/** What one slot holds: whether it is On, which devotional (RANDOM, a Logos id or MORNING_REPHIL_ID), the draw Random uses, and Morning RePhil's order and backup. The same things today's single devotional has. */
+export interface SlotSettings {
+  on: boolean;
+  choice: string;
+  draw: string;
+  order: EpisodeOrder;
+  backup: string;
+}
+
+export type DevotionalSlots = Record<SlotId, SlotSettings>;
+
+/** A slot that has had no setting changed: today's defaults (Morning and Evening, every devotional in the draw, oldest episode first: morningRephil.ts DEFAULT_ORDER, which this file cannot import without a cycle; a test holds them equal). */
+export const startingSlot = (on: boolean): SlotSettings => ({ on, choice: DEFAULT_DEVOTIONAL, draw: ALL_TICKED, order: 'oldest', backup: DEFAULT_BACKUP });
+
+/** One slot from what was kept (anything): each field that is not one the model allows reads as the starting value, so a hand-edited or older record never breaks Today. */
+export function slotFrom(kept: unknown, on = false): SlotSettings {
+  const start = startingSlot(on);
+  if (typeof kept !== 'object' || kept === null || Array.isArray(kept)) return start;
+  const k = kept as Record<string, unknown>;
+  return {
+    on: typeof k.on === 'boolean' ? k.on : start.on,
+    choice: typeof k.choice === 'string' && (k.choice === RANDOM || byId.has(k.choice)) ? k.choice : start.choice,
+    draw: typeof k.draw === 'string' && k.draw !== '' ? tickedText(tickedDevotionals(k.draw)) : start.draw,
+    order: k.order === 'newest' || k.order === 'oldest' ? k.order : start.order,
+    backup: typeof k.backup === 'string' && backupDevotional(k.backup).id === k.backup ? k.backup : start.backup,
+  };
+}

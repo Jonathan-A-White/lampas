@@ -6,10 +6,10 @@
 // that explanation is not shown again (an empty Today then names only where to choose). The day is the LOCAL date, read again when the app comes back to the front; Review's and Memorize's day figures are asked again then too, and at his local midnight (useLatestLiveQuery, mw-indx1x6.58).
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState, type ReactNode } from 'react';
-import { DEFAULT_BACKUP, MORNING_REPHIL_ID, RANDOM, canDrawAnother, tickedDevotionals } from '../data/daily/devotionals';
+import { MORNING_REPHIL_ID, RANDOM, canDrawAnother, tickedDevotionals } from '../data/daily/devotionals';
 import { clearHeard, getDay, getExplained, getHeard, localDate, markHeard, markOpened, markSeen, noteExplained, pickAnotherDevotional, pinEpisode, unmarkSeen, type SeenBefore } from '../data/daily/dailyStore';
 import { useEpisodes } from './useEpisodes';
-import { DEFAULT_ORDER, anotherEpisode, devotionalToday, episodeDate, hasUnheard, serviceHasAnswered, type Episode, type EpisodeOrder, type TodaysDevotional } from '../data/daily/morningRephil';
+import { anotherEpisode, devotionalToday, episodeDate, hasUnheard, serviceHasAnswered, type Episode, type EpisodeOrder, type TodaysDevotional } from '../data/daily/morningRephil';
 import { dailyReadings, heldInLampas } from '../data/daily/psalmsProverbs';
 import { dayProgress, getLogosBibles, markChapterRead, ownedResources, unmarkChaptersRead } from '../data/repositories';
 import { useLatestLiveQuery } from '../data/useLatestLiveQuery';
@@ -32,7 +32,7 @@ import { offeredBibleFor } from '../library/bibleParts';
 import { audibleChapterLabel, audibleListen, audioBibleOf } from '../resources/audioBible';
 import { armFallback } from '../resources/openApp';
 import { HeaderButton, ScreenHeader } from '../ScreenHeader';
-import { dailyDevotionalSetting, dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, devotionalDrawSetting, devotionalSetting, morningRephilBackupSetting, morningRephilOrderSetting } from '../settings/definitions/daily';
+import { dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, useMorningSlot } from '../settings/definitions/daily';
 import { audioBibleSetting } from '../settings/definitions/audioBible';
 import { useDrawSources } from '../settings/devotionalSources';
 import { openSetting } from '../settings/link';
@@ -414,9 +414,7 @@ function RephilEpisode({ ticks, episode, heard, choice, order, onSeen }: { ticks
 }
 
 function DevotionalPiece({ ticks, today, heard, shown }: { ticks: Ticks; today: Date; heard: ReadonlySet<string>; shown: TodaysDevotional }) {
-  const choice = useSetting(devotionalSetting);
-  const draw = useSetting(devotionalDrawSetting);
-  const order = useSetting(morningRephilOrderSetting) ?? DEFAULT_ORDER;
+  const morning = useMorningSlot();
   const sources = useDrawSources();
   const [undo, setUndo] = useState<SeenUndo | undefined>(undefined);
   useEffect(() => {
@@ -424,7 +422,8 @@ function DevotionalPiece({ ticks, today, heard, shown }: { ticks: Ticks; today: 
     const timer = setTimeout(() => setUndo(undefined), UNDO_MS);
     return () => clearTimeout(timer);
   }, [undo]);
-  if (choice === undefined || draw === undefined || sources === undefined) return null;
+  if (morning === undefined || sources === undefined) return null;
+  const { choice, draw, order } = morning;
   const undoRow = undo ? (
     <li className="flex items-center gap-2 px-3 py-1">
       <span className="min-w-0 flex-1 text-base text-muted">{`Seen: ${undo.title}`}</span>
@@ -539,24 +538,20 @@ export function Today() {
   const review = useSetting(dailyReviewSetting);
   const memorize = useSetting(dailyMemorizeSetting);
   const plan = useSetting(dailyPlanSetting);
-  const kept = { psalms: useSetting(dailyPsalmsSetting), devotional: useSetting(dailyDevotionalSetting) };
+  const psalms = useSetting(dailyPsalmsSetting);
   const sources = useDrawSources();
-  const psalms = kept.psalms;
   const tickBoxes = useSetting(dailyTicksSetting);
   const day = useLiveQuery(() => getDay(date), [date]);
   const heard = useLiveQuery(getHeard, []);
-  const devotionalChoice = useSetting(devotionalSetting);
-  const devotionalDraw = useSetting(devotionalDrawSetting);
-  const rephilOrder = useSetting(morningRephilOrderSetting) ?? DEFAULT_ORDER;
-  const rephilBackup = useSetting(morningRephilBackupSetting) ?? DEFAULT_BACKUP;
+  const morning = useMorningSlot();
   const episodes = useEpisodes();
   // the devotional is a Logos book (drawn only while Logos is On, what he set is kept; mw-rfjjzd.23) or Morning RePhil, a web page that needs no Logos (mw-r9xo1pj.2). The Psalms and Proverbs read in Lampas, so Logos does not govern them
   const todays =
-    devotionalChoice === undefined || devotionalDraw === undefined || sources === undefined || day === undefined || heard === undefined
+    morning === undefined || sources === undefined || day === undefined || heard === undefined
       ? undefined
-      : devotionalToday({ choice: devotionalChoice, ticked: tickedDevotionals(devotionalDraw), date: today, pick: day.devotional, kept: day.rephil, heard, order: rephilOrder, backup: rephilBackup, logosOn: sources.logos, rephilOn: sources.rephil, list: episodes });
-  const devotionalRead = kept.devotional !== undefined && devotionalChoice !== undefined && devotionalDraw !== undefined && sources !== undefined && day !== undefined && heard !== undefined;
-  const devotional = !devotionalRead ? undefined : todays === undefined ? 'off' : kept.devotional;
+      : devotionalToday({ choice: morning.choice, ticked: tickedDevotionals(morning.draw), date: today, pick: day.devotional, kept: day.rephil, heard, order: morning.order, backup: morning.backup, logosOn: sources.logos, rephilOn: sources.rephil, list: episodes });
+  const devotionalRead = morning !== undefined && sources !== undefined && day !== undefined && heard !== undefined;
+  const devotional = !devotionalRead ? undefined : todays === undefined ? 'off' : morning.on ? 'on' : 'off';
   const scrollRef = useScrollMemory('today');
   const shown = [review, memorize, plan, psalms, devotional];
   const ready = !shown.includes(undefined) && tickBoxes !== undefined && day !== undefined && heard !== undefined;

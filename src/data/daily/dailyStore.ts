@@ -3,12 +3,13 @@
 // store under 'dailyDone' (like readingPlan.ts), outside the settings registry; no Dexie version. A date is 'YYYY-MM-DD' on the phone's clock, never the UTC one, so
 // a new local date starts empty. A piece is 'review', 'memorize', 'plan', 'devotional' or a passage ('psa.5', 'pro.5'). Nothing ticks by itself: only setTicked writes a tick.
 import { db } from '../db';
-import { MORNING_REPHIL_ID, anotherDevotional, type DrawSources } from './devotionals';
+import { MORNING_REPHIL_ID, anotherDevotional, slotFrom, startingSlot, type DrawSources, type SlotId, type SlotSettings } from './devotionals';
 import { hasUnheard } from './morningRephil';
 
 const KEY = 'dailyDone';
 const EXPLAINED_KEY = 'todayExplained';
 const HEARD_KEY = 'morningRephilHeard';
+const SLOTS_KEY = 'devotionalSlots';
 
 /** How many dates are kept; the oldest are let go. */
 export const KEPT_DAYS = 90;
@@ -197,5 +198,45 @@ export function noteDailyChange(key: string): Promise<void> {
   if (!DAILY_KEYS.includes(key)) return Promise.resolve();
   return db.transaction('rw', db.settings, async () => {
     if ((await getExplained()) === 'shown') await db.settings.put({ key: EXPLAINED_KEY, value: 'done' });
+  });
+}
+
+// --- Devotional slots (mw-r9xo1pj.20) ---------------------------------------------------------------------------------------------------------
+// Morning is today's single devotional: it stays under its own keys (dailyDevotional, devotional, devotionalDraw, morningRephilOrder, morningRephilBackup), read through
+// src/settings/devotionalSlots.ts getMorningSlot. Midday and Evening are kept here: one JSON object under 'devotionalSlots' in the settings store (like dailyDone; no Dexie version).
+
+/** The two slots this store keeps. */
+export type KeptSlotId = Exclude<SlotId, 'morning'>;
+
+const KEPT_SLOTS: readonly KeptSlotId[] = ['midday', 'evening'];
+
+/** Midday and Evening as kept; a slot not kept is Off with the starting settings. */
+export async function readKeptSlots(): Promise<Record<KeptSlotId, SlotSettings>> {
+  let kept: unknown;
+  try {
+    const raw = (await db.settings.get(SLOTS_KEY))?.value;
+    kept = typeof raw === 'string' ? JSON.parse(raw) : undefined;
+  } catch {
+    kept = undefined;
+  }
+  const of = (id: KeptSlotId): unknown => (typeof kept === 'object' && kept !== null ? (kept as Record<string, unknown>)[id] : undefined);
+  return { midday: slotFrom(of('midday')), evening: slotFrom(of('evening')) };
+}
+
+/** Keeps `slot` as Midday or Evening; the other is left as it is. */
+export function writeKeptSlot(id: KeptSlotId, slot: SlotSettings): Promise<void> {
+  return db.transaction('rw', db.settings, async () => {
+    const kept = await readKeptSlots();
+    await db.settings.put({ key: SLOTS_KEY, value: JSON.stringify({ ...kept, [id]: slot }) });
+  });
+}
+
+/** The migration of mw-r9xo1pj.20: a device that has no slots record gets one, Midday and Evening Off with the starting settings. Morning is today's single devotional under its own keys and is
+ *  not moved or changed (so a phone on the older version still reads it). Run again it changes nothing: it returns false when the record is there. */
+export function migrateDevotionalSlots(): Promise<boolean> {
+  return db.transaction('rw', db.settings, async () => {
+    if ((await db.settings.get(SLOTS_KEY)) !== undefined) return false;
+    await db.settings.put({ key: SLOTS_KEY, value: JSON.stringify(Object.fromEntries(KEPT_SLOTS.map((id) => [id, startingSlot(false)]))) });
+    return true;
   });
 }
