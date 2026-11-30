@@ -13,6 +13,7 @@ and a Builder's own session cuts and pairs those ([The model pass](#the-model-pa
 - [The shape](#the-shape)
 - [How a pair is made](#how-a-pair-is-made)
 - [The model pass](#the-model-pass)
+- [Suspect pairs](#suspect-pairs)
 - [A pairing pass](#a-pairing-pass)
 - [The unpaired English](#the-unpaired-english)
 - [What reads the chunks](#what-reads-the-chunks)
@@ -30,7 +31,7 @@ and a Builder's own session cuts and pairs those ([The model pass](#the-model-pa
   Which chapters ship depends on which books have a Morpheus cache (git-ignored; a worktree borrows the Laptop's with `npm run lxx:link`), so each book's file in [the report](#the-report) opens with the line 'Derived without a Morpheus cache: ...'.
   A run on a host with FEWER caches than its file records (one that would drop a book's Morpheus-derived lines) leaves the file as it was and fails, naming both; a host with more writes over it; `--force` writes it anyway (stories mw-u2w5klk.349.24, .403).
 - `npm run lxx:unpaired [-- --book <code>] [--no-morpheus]` is the same ship into a temporary directory and a count of the English content words that sit where a tap opens no Greek word, per chapter and book ([The unpaired English](#the-unpaired-english)). It prints, writes nothing and never fails on a gap.
-- `npm run lxx:align-choose -- --list --book gen --chapter 1` prints the verses of a chapter that still have a remainder; `npm run lxx:align-choose -- --book gen --chapter 1 --from <file>` checks a model session's file and writes `data/lxx/align/gen-01.tsv`.
+- `npm run lxx:align-choose -- --list --book gen --chapter 1` prints the verses of a chapter that still have a remainder or a suspect pair of the aligner ([Suspect pairs](#suspect-pairs)) and ends with the count line `suspect pairs: N (...)` (`suspect pairs: 0` where it has none); `npm run lxx:align-choose -- --book gen --chapter 1 --from <file>` checks a model session's file, which must answer every suspect pair of the chapter, and writes `data/lxx/align/gen-01.tsv`.
 
 ## The shape
 
@@ -87,14 +88,40 @@ A fix of the aligner's own pair (story mw-u2w5klk.349.32; the Governor's 'remove
 `applyFixes` (`scripts/lxx/align-choose.ts`) applies a verse's fixes together and keeps the verse as the model pass left it, naming it in the ship's notes as stale, when a fix finds its words no longer in the chunks (or in two places), puts a Greek word in two chunks, or leaves a Greek word that had English with none. The words begin and end at chunk boundaries of the verse after the model pass, or inside a chunk that renders no Greek word, whose other words stay as a chunk of their own (a run cut as 'money shall' is cut after 'money' by the fix 'he that is bought with money' of Genesis 17:13, story mw-u2w5klk.349.40; a chunk that renders a Greek word is never cut, and a fix whose words are whole chunks is read as whole chunks first). `lxx:align-choose --from` writes the runs of a session's file and keeps the fix rows the chapter's file already holds, after the runs (mw-u2w5klk.349.39).
 The rest of the shipped chapters are still to be paired, one chapter a command: `npm run lxx:align-choose -- --list --book <code> --chapter <n>`, then `--from <file>`; the Morpheus cache a worktree borrows (`npm run lxx:link`) must be there for the chapter, or `--list` says it is not a shipped chapter. What a book's passes did, and the chapter left, is in its own file, `docs/lxx-align/<code>-notes.txt` (`gen-notes.txt`, `exo-notes.txt`), and `npm run lxx:unpaired -- --book <code>` counts what is left of it; this file holds no book's batch.
 
+## Suspect pairs
+
+Story mw-u2w5klk.349.74. The model pass re-chooses remainders and never a pair the aligner made, so a pair the aligner made WRONG used to surface after the pass, as a bug (12 of the 31 under the epic mw-u2w5klk.349: the Tester's 'it' of Genesis 24:15, the 33 of mw-u2w5klk.349.33).
+The pass now reads them itself, in the same session, while the chapter is in front of it. `scripts/lxx/align-suspect.ts` (`suspectPairs`) is the one place that says which pair is suspect: an aligner chunk (`y: 'align'`) of one Greek word that is
+
+| Kind | The pair | Why it is read |
+| --- | --- | --- |
+| `place` | a noun, adjective, verb or adverb at `c` below 0.6 whose English no gloss or definition of its lemma in the shipped lexicon says (the words Brenton supplies for a verb, 'I will', are left out: they point at the verb by design) | step 5 of [How a pair is made](#how-a-pair-is-made): an English word given the Greek word at the same place, and no more |
+| `function` | any other Greek word but an article, at `c` below 0.6, whose English neither the lexicon's entry nor the curated table says ('when' on αὐτός), or that sits more than 5 English words from its place ('he' on the wrong αὐτοῦ) | a pronoun, particle or preposition paired out of order or by place |
+| `gloss` | a pair of any Greek word at `c` 0.6 or above that sits more than 8 English words from the place of its Greek word (the verse's Greek words spread over its English words) | a gloss match outside its phrase ('water-pot,' on ποτιῶ, 'you' on the σου of 'your camels') |
+
+An article is never suspect: it pairs only with 'the', by place, and a 'the' on the next article's word opens a Greek article's sheet either way. A chunk the model or a fix made is never suspect (the pass chose it).
+`placePairs` of `scripts/lxx/align-expect.ts` (the sidecar's pairs by place) is the `place` kind of this one function.
+
+`npm run lxx:align-choose -- --list --book gen --chapter 37` prints, after each verse that has any, one line a suspect pair, `  SUSPECT @17 are ↔ ὢν (gloss: 18 words from its place)` (the Greek position, the English, the Greek word, the kind and why), marked `[ok]` or `[fix]` where the chapter's file already answers it, and last the count line,
+`suspect pairs: 47 (25 place, 10 function, 12 gloss), 9 answered in the chapter's file`. A session answers each pair with one of two lines beside its run lines ([The model pass](#the-model-pass)):
+
+```
+Gen.27:12 ok @2,5                      # the aligner's pairs on Greek words 2 and 5 of the verse are right
+Gen.27:12 fix Peradventure @0,1,2 ?    # a fix row (applyFixes), as the rows `fix` of the file: English words as the chunks read, the Greek positions, ? or guess
+```
+
+`--from` refuses, naming each and writing nothing: a suspect pair no `ok` row, no fix row that gives its Greek word to some English or names its English, answers; an `ok` for a Greek word that has no suspect pair in its verse; a fix line that does not apply (applyFixes finds no such chunks, or puts a Greek word in two).
+The file gets one `ok` row for each suspect pair read as right (`Gen.27:12<TAB>ok<TAB>Peradventure<TAB>2<TAB><TAB>0.80`; the English is the pair's own, so an `ok` is stale when the aligner has changed), after the runs and before the `fix` rows; an `ok` row changes nothing in the chapter (`applyModel`, `applyFixes` and `alignChapter` skip it).
+`--from` keeps the rows a chapter's file already holds (the fix rows, and the `ok` rows whose pair is still suspect), so a second run with the same file changes nothing. A chapter passed before this story has fix rows and no `ok` rows: `--from` on it asks for the rest of its pairs (Genesis 12 to 36 are mw-u2w5klk.349.54 and .349.56, runs of this listing).
+
 ## A pairing pass
 
 A pass over a book's chapters (the stories of the epic mw-u2w5klk.349) touches the files of its own book and no other (mw-u2w5klk.349.73), so passes on different books run side by side: a book's pass writes its notes to its book's file, `docs/lxx-align/<code>-notes.txt`, and its tests to `tests/unit/lxx-align-choose-<code>.test.ts`, never to docs/lxx-align.md or the shared test file (mw-u2w5klk.349.99; `tests/unit/lxx-align-per-book.test.ts` holds it). The steps, in order; the last is the command:
 
-1. `npm run lxx:link`, then `npm run lxx:align-choose -- --list --book <code> --chapter <n>`, and write the session's file `--from <file>`: `data/lxx/align/<code>-<NN>.tsv`, the `fix` rows after the runs ([The model pass](#the-model-pass)).
+1. `npm run lxx:link`, then `npm run lxx:align-choose -- --list --book <code> --chapter <n>`, and write the session's file `--from <file>`: `data/lxx/align/<code>-<NN>.tsv`, the runs, then the `ok` rows and the `fix` rows ([The model pass](#the-model-pass)). **A pass answers every suspect pair of its chapters** ([Suspect pairs](#suspect-pairs)): read each `SUSPECT` line of the listing against the verse and Swete's Greek, and write an `ok` line or a `fix` line for it; `--from` refuses a chapter with one unanswered. Nothing about a suspect pair goes to 'Found, not fixed': a pair that is wrong is fixed in the pass, and one that is right is answered `ok`.
 2. `npm run lxx:unpaired -- --book <code>` reads the gaps: 0 in each chapter of the pass.
 3. **Last: `npm run lxx:align-expect -- --book <code>`.** It ships once and writes, for that book alone, `data/lxx/align/<code>.expect.json` (the sidecar) and `docs/lxx-align/<code>.txt` ([One file a book](#one-file-a-book)); it writes no file under `tests/`. A second run changes nothing.
-4. Open the sidecar: each English content word of the pass's chapters that has no Greek word is in the chapter's `leftovers` with an empty reason. Read each against the verse (`--list`) and write why, a key of `"reasons"` (a sentence of the book's own, added there) or a sentence. A chapter's `placePairs`, if you read the aligner's pairs by place (`placePairs` in `scripts/lxx/align-expect.ts`: the chunks with c below 0.6 whose Greek word the lexicon's entry does not say), is the pairs you read, each `"read"`. Run the command again: it keeps every reason and changes nothing else.
+4. Open the sidecar: each English content word of the pass's chapters that has no Greek word is in the chapter's `leftovers` with an empty reason. Read each against the verse (`--list`) and write why, a key of `"reasons"` (a sentence of the book's own, added there) or a sentence. A chapter's `placePairs`, if you read the aligner's pairs by place (`placePairs` in `scripts/lxx/align-expect.ts`: the `place` kind of the suspect pairs), is the pairs you read, each `"read"` (the `ok` rows of the chapter's file are the record of the same reading). Run the command again: it keeps every reason and changes nothing else.
 
 The sidecar holds, for each chapter with a model file: `gaps` and `model` (the two counts of `npm run lxx:unpaired`), `leftovers` (`chapter:verse:word` with why; `also` names a function word the chapter counts all the same, as 'yes' of Genesis 20:6), and `placePairs`. A chapter with no `leftovers` is count-only (Genesis 1 to 11). Nothing in it is hand-kept but the reasons.
 The tests read it and are generic: `tests/unit/lxx-unpaired.test.ts` the counts, `tests/unit/lxx-align-choose-gen.test.ts` the leftovers, the model files and the books' files (generic over every book's sidecar; it is the Genesis file only because it ships once), `tests/unit/lxx-align-low-confidence.test.ts` the pairs by place. Each fails in one line that names `npm run lxx:align-expect -- --book <code>` when the sidecar is stale (another story added alignment rows: run the command, commit the sidecar), and says where a leftover has no reason. The paragraphs of docs/lxx-align/gen-notes.txt that name 'tests/unit/lxx-align-choose-gen.test.ts' for a list are history: the lists are in `data/lxx/align/gen.expect.json` now. A pass adds no paragraph to this file: its numbers are in the sidecar and the book's file.
