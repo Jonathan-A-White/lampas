@@ -144,7 +144,9 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
       });
       continue;
     }
-    const noCandidates = word.candidates.length === 0;
+    // a word whose candidates are all readings added beside (complete.ts: a name from its form, a respelling, a paradigm reading) is a word with no candidate of its own: a row written when the listing said 'no candidate'
+    // (Isa 18:1#7 Αἰθιοπία, unmarked) is still a choice, as it was (story mw-u2w5klk.380)
+    const noCandidates = word.candidates.every((c) => c.beside);
     if (!hit && !noCandidates && pick.mark !== 'guess') {
       refused.push({ ref: word.ref, why: `${pick.parsing}${pick.lemma ? ` ${pick.lemma}` : ''} is outside the candidates and not marked a guess` });
       left.push(word);

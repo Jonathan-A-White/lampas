@@ -1169,6 +1169,16 @@ describe('the listing offers the reading the form has: neuter plural nominative,
     expect(got.chosen.map((w) => w.lemma)).toEqual([nfc('Θαρσείς'), nfc('φοῖνιξ')]);
   });
 
+  it('still takes the unmarked choice written when the word had no candidate (Isa.18:1#7 Αἰθιοπία), now that its form is offered as a name beside', () => {
+    const choices = readChoices('Isa.18:1#7\tN-GSF\tΑἰθιοπία\t\t0.80\t\nIsa.18:1#8\tN-GSF\tΒαβυλωνία\t\t0.80\t', 'test');
+    const [named] = completeReadings([{ ref: 'Isa.18:1#7', candidates: [], notes: [NOTE_NO_CANDIDATE] }], () => nfc('Αἰθιοπίας'), undefined, parser, { capital: () => true }) as PendingWord[];
+    expect(named.candidates.length).toBeGreaterThan(0);
+    expect(named.candidates.every((c) => c.beside)).toBe(true);
+    const got = applyChoices([named, { ref: 'Isa.18:1#8', candidates: [cand('Βαβυλωνία', 'N-NSF')], notes: [] }], choices);
+    expect(got.refused.map((r) => r.ref)).toEqual(['Isa.18:1#8']);
+    expect(got.chosen.map((w) => `${w.ref} ${w.lemma} ${w.morph}`)).toEqual([nfc('Isa.18:1#7 Αἰθιοπία N-GSF')]);
+  });
+
   it('keeps what it adds beside the candidates: a word is neither settled nor unsettled by it', () => {
     const word: PendingWord = { ref: 'x', candidates: [cand('ἰσχυρός', 'A-APN')], notes: [] };
     const [done] = completeReadings([word], () => nfc('ἰσχυρά'), undefined, parser) as PendingWord[];
