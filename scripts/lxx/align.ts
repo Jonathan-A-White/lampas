@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Chapter, EnglishChunk, GreekWord, Verse } from '../../src/data/chapter';
-import { applyFixes, applyModel, type ModelRow } from './align-choose';
+import { applyFixes, applyModel, OK_RUN, type ModelRow } from './align-choose';
 import { morpheusLine, refuseOtherCaches } from './morpheus';
 import type { ShipOptions } from './ship';
 import { requireSources } from './sources';
@@ -109,6 +109,9 @@ const CURATED_TABLE: Readonly<Record<string, string>> = {
   'ἐγώ': 'i me my', 'σύ': 'thou thee thy you your', 'ἡμεῖς': 'we us our', 'ὑμεῖς': 'ye you your', 'ἑαυτοῦ': 'himself herself themselves their his her',
 };
 const CURATED = new Map(Object.entries(CURATED_TABLE).map(([lemma, words]) => [lemma.normalize('NFC'), new Set(words.split(' ').map((w) => stemOf(w)))]));
+
+/** Whether the curated table says Brenton renders the lemma by an English word of this stem (align-suspect.ts reads it to judge a pair by place). */
+export const curatedRenders = (lemma: string, stem: string): boolean => CURATED.get(lemma.normalize('NFC'))?.has(stem) ?? false;
 
 // ---------------------------------------------------------------- names
 
@@ -617,7 +620,9 @@ export function alignRuns(chapter: Chapter, gloss: (lemma: string) => string): {
   return { chapter: { ...chapter, verses }, share };
 }
 
-export function alignChapter(chapter: Chapter, gloss: (lemma: string) => string, model: readonly ModelRow[] = []): { chapter: Chapter; share: AlignShare; stale: string[] } {
+export function alignChapter(chapter: Chapter, gloss: (lemma: string) => string, rows: readonly ModelRow[] = []): { chapter: Chapter; share: AlignShare; stale: string[] } {
+  // an `ok` row only records that a suspect pair was read (align-suspect.ts): it is no choice, and a chapter with only those is no chapter the model has been through
+  const model = rows.filter((r) => r.run !== OK_RUN);
   const { chapter: runs, share } = alignRuns(chapter, gloss);
   const modelled = applyModel(runs, model);
   // the fixes of the aligner's own pairs (applyFixes) come after the runs, so a run's number is the aligner's own, and before joinSupplied
