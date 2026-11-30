@@ -125,6 +125,11 @@ export const PREFACE_LINKS: PrefaceLink[] = [
     url: 'https://www.mljtrust.org/sermons/',
   },
   {
+    name: 'Wikipedia, Martyn Lloyd-Jones (en.wikipedia.org)',
+    about: 'The list of his published works, from which Lampas takes only the passage each series covers, so the Trust’s row can say a sermon on a chapter is likely; shared under CC BY-SA 4.0.',
+    url: 'https://en.wikipedia.org/wiki/Martyn_Lloyd-Jones',
+  },
+  {
     name: 'Bible Thinker, Mike Winger’s teachings (biblethinker.org)',
     about: 'His series on 1 Peter, Hebrews, Mark and Romans and his other teachings that name a passage, which the sermon list links to, each with the video its post shows; the site states no terms of use.',
     url: 'https://biblethinker.org/mark/',

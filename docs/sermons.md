@@ -38,6 +38,7 @@ Reading needs no licence.
 - [Open web sermons in](#open-web-sermons-in)
 - [The reader](#the-reader)
 - [The MLJ Trust row](#the-mlj-trust-row)
+- [The MLJ series table](#the-mlj-series-table)
 - [The tutor](#the-tutor)
 - [Ask for a preacher](#ask-for-a-preacher)
 - [Tests](#tests)
@@ -419,6 +420,14 @@ It is a **live link and nothing more**. The Trust's terms forbid building a data
 The row is not a source of the index: it is no `sermons.<id>` setting, is not counted by the door's 'Sermons · N', and is a `[data-mlj-row]`, not a `[data-sermon-row]`. Credit: the row's title names the Trust; About (ATTRIBUTION.md), the tutor's credits and the Preface carry it.
 
 **The tutor** is told the same row, always the last of its `sermons.rows` and counted within `MAX_TUTOR_SERMONS` (11 of the index's rows at most, then this): `{ id: 'search', source: 'mlj-trust', title: 'Martyn Lloyd-Jones (MLJ Trust)', preacher: 'Martyn Lloyd-Jones', ref: 'Romans 8' }`, so a chapter with no sermon of the index still has `sermons` with this one row. It links it as any sermon, `mlj-trust:search`, when he asks for a Lloyd-Jones sermon (part 200's `### Links to a sermon`; example `sermon-mlj-trust`). Proof: `tests/unit/sermons-mlj-link.test.tsx` and `tests/e2e/sermons-mlj.spec.ts`.
+
+## The MLJ series table
+
+Story mw-qtu3zvz.280.22 (his words, Postern general 2026-11-30: "is there any way of knowing which Bible passages are likely to have a Martin Lloyd sermon ... something outside of the site"; "I'll let you do it"). On a chapter one of his **published series** covers, the MLJ row's second line reads **Likely: his series <title>, Romans 8 · Opens on the web**; on every other chapter it reads as before, 'The Trust's sermons on 1 Samuel 17'. The row stays on every chapter and opens the Trust's own search either way: his published series cover only about 60 of 1,189 chapters, while he preached far wider (the Trust says 262 sermons on John alone), so hiding the row elsewhere would hide real sermons. PROVISIONAL, the Governor to confirm.
+
+**How the table was made.** `src/sermons/mljSeries.ts` (`MLJ_SERIES`, `mljSeriesFor`) is hand-made from outside the Trust's site: the Works section of Wikipedia's [Martyn Lloyd-Jones](https://en.wikipedia.org/wiki/Martyn_Lloyd-Jones) (CC BY-SA 4.0; passage ranges are facts), and Wikipedia's [Sermon on the Mount](https://en.wikipedia.org/wiki/Sermon_on_the_Mount) for Matthew 5-7. A model may draft entries, but only an entry a cited page states ships; each carries its `source` address. Nothing is read from mljtrust.org at build, test or run time (`grep -rn mljtrust src scripts` shows only addresses); publisher pages (banneroftruth.org) are for checking a range by hand, never scraped. Left out as unconfirmed (no range stated): Romans 9, 1 John (the five volumes of Studies in 1 John give no ranges), John 1, and the unranged titles (Seeking the Face of God on the Psalms, The Gospel in Genesis, Let Not Your Heart Be Troubled). A series whose title names a whole book (Philippians, 2 Peter, Habakkuk) is in as the whole book.
+
+**To add a series**: add one `e(book, from, to, title, source)` line to `MLJ_SERIES` with the chapters it covers (inclusive; the source must be an https page that states the range, never mljtrust.org), then run `tests/unit/sermons-mlj-series.test.ts`, which checks the source, the book and that the chapters are inside it. `mljSeriesFor` takes the first entry that covers the chapter; a verse or a passage is looked up as its chapter. Credit: About (ATTRIBUTION.md), the tutor's credits and the Preface name Wikipedia. Proof: `tests/unit/sermons-mlj-series.test.ts`, `tests/unit/sermons-mlj-link.test.tsx` and `tests/e2e/sermons-mlj.spec.ts`.
 
 ## The tutor
 

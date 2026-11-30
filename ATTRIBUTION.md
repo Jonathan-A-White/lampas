@@ -32,6 +32,7 @@ Lampas stands on others' work and names every text, font, library, service and i
 - **[Bible Thinker](https://biblethinker.org/mark/)** (Mike Winger's teachings, series and others): titles, passages, links and videos. Stated terms: none. Changes: none.
 - **[Pastor Allen Nolan](https://www.youtube.com/@allennolan)**: titles, passages and videos of his book-by-book preaching, from YouTube's [Data API](https://developers.google.com/youtube/terms/developer-policies). Their terms apply.
 - **[The Martyn Lloyd-Jones Trust](https://www.mljtrust.org/sermons/)**: a link to its own sermon search for each chapter; nothing copied. Changes: none.
+- **[Wikipedia: Martyn Lloyd-Jones](https://en.wikipedia.org/wiki/Martyn_Lloyd-Jones)**: his published series' passage ranges, behind the row's 'Likely'. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: a table.
 - **[Greg Laurie Sermon Archive](https://www.logos.com)** (Harvest Ministries), in Logos: titles, passages and links, listed and opening only for an owner. Nothing copied.
 - **[J. D. Greear Sermon Archive](https://www.logos.com)**, in Logos: titles, passages and links, listed and opening only for an owner. Nothing copied.
 - **[Skip Heitzig Sermon Archive](https://www.logos.com)**, in Logos: titles, passages and links, listed and opening only for an owner. Nothing copied.
