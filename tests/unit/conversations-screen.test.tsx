@@ -4,10 +4,11 @@
 import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
-import { afterAll, afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Conversations } from '../../src/Conversations';
 import { db } from '../../src/data/db';
 import { addTurn } from '../../src/data/repositories';
+import { stubChapterFetch } from '../support/chapter-fetch';
 
 beforeEach(async () => {
   window.location.hash = '#/conversations';
@@ -37,6 +38,24 @@ describe('the Conversations screen', () => {
     expect(buttons[0]?.textContent).toContain('Is grace the same as favour?');
     expect(buttons[1]?.textContent).toContain('Romans 5:1');
     expect(document.querySelector('[data-recent-talk="xyz.1"]')).toBeNull();
+  });
+
+  it('lists a talk on an Old Testament chapter by its name and opens it on that chapter (mw-fnvjof.17.367)', async () => {
+    stubChapterFetch();
+    try {
+      await addTurn('rom.8.28', 'A New Testament question?', 'a', [], 1000);
+      await addTurn('1sa.14', 'What did Jonathan do at Michmash?', 'He climbed the cliff.', [], 2000);
+      render(<Conversations />);
+      await waitFor(() => expect(rowsOf()).toEqual(['1sa.14', 'rom.8.28']));
+      const row = document.querySelector('[data-recent-talk="1sa.14"]');
+      expect(row?.textContent).toContain('1 Samuel 14');
+      fireEvent.click(row as Element);
+      // the Talk sheet opens over 1 Samuel 14 with the turn that was kept
+      expect(await screen.findByText('He climbed the cliff.')).toBeTruthy();
+      expect(screen.queryByRole('alert')).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('keeps the search field in a sticky wrapper', async () => {

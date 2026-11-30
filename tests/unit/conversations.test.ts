@@ -2,7 +2,7 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/data/db';
 import { addTurn, listConversations, searchConversations } from '../../src/data/repositories';
-import { talkLabel } from '../../src/share/talkPlace';
+import { placeOf, talkLabel } from '../../src/share/talkPlace';
 
 beforeEach(() => db.talks.clear());
 afterAll(() => db.close());
@@ -30,6 +30,26 @@ describe('listConversations', () => {
 
   it('lists nothing when no talk was had', async () => {
     expect(await listConversations()).toEqual([]);
+  });
+});
+
+describe('an Old Testament talk (mw-fnvjof.17.367)', () => {
+  it('names the place of an Old Testament chapter, verse and quiz key, and labels each in words', () => {
+    expect(placeOf('1sa.14')).toEqual({ kind: 'bible', book: '1sa', chapter: 14, unit: null, quiz: false });
+    expect(placeOf('1sa.14.6')).toEqual({ kind: 'bible', book: '1sa', chapter: 14, unit: '6', quiz: false });
+    expect(placeOf('gen.1.1-5:quiz')).toEqual({ kind: 'bible', book: 'gen', chapter: 1, unit: '1-5', quiz: true });
+    expect(placeOf('1sa.14:quiz')).toEqual({ kind: 'bible', book: '1sa', chapter: 14, unit: null, quiz: true });
+    expect(talkLabel('1sa.14')).toBe('1 Samuel 14');
+    expect(talkLabel('1sa.14.6')).toBe('1 Samuel 14:6');
+    expect(talkLabel('1sa.14:quiz')).toBe('Quiz on 1 Samuel 14');
+    expect(placeOf('xyz.1')).toBeNull();
+  });
+
+  it('lists a kept Old Testament talk with the others', async () => {
+    await addTurn('rom.8.28', 'q', 'a', [], 1000);
+    await addTurn('1sa.14', 'What did Jonathan do?', 'a', [], 2000);
+    const rows = await listConversations();
+    expect(rows.map((row) => talkLabel(row.ref))).toEqual(['1 Samuel 14', 'Romans 8:28']);
   });
 });
 
