@@ -9,15 +9,20 @@
 // `lxx:ship` reads the rows (align.ts alignChapter → applyModel): each run is replaced by the model's chunks, `{ t, g, s?, c, y: 'model' }`, and each paired Greek word's `e` points at its chunk; a run whose
 // text is no longer what the aligner leaves (the aligner has changed) is kept as the aligner left it and named in the ship's notes as stale, never dropped. PROVISIONAL, Governor to confirm: the shape, `c`, `y`.
 // The model is a Lampas Builder's own session; no paid API is called.
+// The aligner's own SUSPECT pairs (align-suspect.ts: by place, a function word under 0.6, a gloss pair outside its phrase) are answered in the same session (mw-u2w5klk.349.74): `--list` marks each `SUSPECT` and ends with
+// `suspect pairs: N (...)`; `--from` takes, for each, `Gen.27:12 ok @2,5` (the pair is right: an `ok` row of the file, which changes nothing) or `Gen.27:12 fix Peradventure @0,1,2` (a fix row, applyFixes), and refuses
+// a chapter with one unanswered, naming it, and writes nothing.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Chapter, EnglishChunk, GreekWord, Verse } from '../../src/data/chapter';
+import { suspectCountLine, suspectPairs, type Lexicon, type Suspect } from './align-suspect';
 import { CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, CONFIDENCE_UNSURE, type ChoiceMark } from './choices';
 import { MORPHEUS_DIR, morpheusBuildCommand } from './morpheus';
 import type { ShipOptions } from './ship';
 import { requireSources } from './sources';
+import { LEXICON_FILE } from '../data-build-lxx';
 
 /** Where the model pass's rows are kept: `<book>-<chapter>.tsv`, one file a chapter, so the stories of one book never touch the same file. */
 export const ALIGN_CHOICES_DIR = join('data', 'lxx', 'align');
@@ -28,6 +33,9 @@ export const MODEL_HEADER = ['ref', 'run', 'text', 'g', 'mark', 'confidence'];
 
 /** The `run` of a row that is a fix, not a run's chunk; the file writes it `fix` (applyFixes, mw-u2w5klk.349.32). */
 export const FIX_RUN = 0;
+
+/** The `run` of a row that answers a suspect pair of the aligner as right (align-suspect.ts); the file writes it `ok`. It changes nothing in the chapter: it records that the pair was read (mw-u2w5klk.349.74). */
+export const OK_RUN = -1;
 
 /** One chunk of a run, as the session wrote it. `text` is absent where a run of one chunk leaves it out. */
 export interface ModelChunk {
@@ -45,11 +53,11 @@ export interface ModelLine {
   line: number;
 }
 
-/** A row of the model's file: one chunk of one run, or (`run` FIX_RUN, written `fix`) one fix of the aligner's pairing (applyFixes). */
+/** A row of the model's file: one chunk of one run, or (`run` FIX_RUN, written `fix`) one fix of the aligner's pairing (applyFixes), or (`run` OK_RUN, written `ok`) a suspect pair of the aligner read and found right. */
 export interface ModelRow {
   /** the verse, `Gen.1:2` */
   ref: string;
-  /** which remainder of the verse, from 1; FIX_RUN (0) for a fix */
+  /** which remainder of the verse, from 1; FIX_RUN (0) for a fix, OK_RUN (-1) for a suspect pair found right */
   run: number;
   text: string;
   g: number[];
@@ -84,11 +92,20 @@ export const confidenceOf = (mark: ChoiceMark): number => (mark === 'guess' ? CO
 const REF = /^([1-3A-Za-z]{3}\.\d+:\d+)#(\d+)\s*(.*)$/;
 const REST = /^([1-3A-Za-z]{3}\.\d+:\d+)\s+\*$/;
 const CHUNK = /^(.*?)\s*@(-|\d+(?:,\d+)*)(?:\s+(\?|guess))?$/;
+const OK_LINE = /^([1-3A-Za-z]{3}\.\d+:\d+)\s+ok\s+@(\d+(?:,\d+)*)$/;
+const FIX_LINE = /^([1-3A-Za-z]{3}\.\d+:\d+)\s+fix\s+(.*?)\s*@(-|\d+(?:,\d+)*)(?:\s+(\?|guess))?$/;
+
+/**
+ * A line of a session's file that answers the aligner's suspect pairs rather than cutting a run (mw-u2w5klk.349.74): `Gen.27:12 ok @2,5` says the aligner's pairs on Greek words 2 and 5 of the verse are right,
+ * `Gen.27:12 fix Peradventure @0,1 [?|guess]` is a fix row (applyFixes) and `-` for none gives the English no Greek word.
+ */
+export type SessionAnswer = { kind: 'ok'; ref: string; g: number[]; line: number } | { kind: 'fix'; ref: string; text: string; g: number[]; mark: ChoiceMark; line: number };
 
 /** The lines of a session's file; `#` at the start of a line is a comment. A line that is not a run, or a chunk with no positions, is an offence naming its line. */
-export function parseModelLines(text: string): { lines: ModelLine[]; offences: string[] } {
+export function parseModelLines(text: string): { lines: ModelLine[]; offences: string[]; answers: SessionAnswer[] } {
   const lines: ModelLine[] = [];
   const offences: string[] = [];
+  const answers: SessionAnswer[] = [];
   text
     .replace(/^\uFEFF/, '')
     .split(/\r?\n/)
@@ -98,6 +115,14 @@ export function parseModelLines(text: string): { lines: ModelLine[]; offences: s
       const line = i + 1;
       const rest = REST.exec(trimmed);
       if (rest) return void lines.push({ ref: rest[1], run: 0, chunks: [], line });
+      const ok = OK_LINE.exec(trimmed);
+      if (ok) return void answers.push({ kind: 'ok', ref: ok[1], g: ok[2].split(',').map(Number), line });
+      const fix = FIX_LINE.exec(trimmed);
+      if (fix) {
+        const text = words(fix[2]);
+        if (text === '') return void offences.push(`line ${line}: ${fix[1]} fix has no English words`);
+        return void answers.push({ kind: 'fix', ref: fix[1], text, g: fix[3] === '-' ? [] : fix[3].split(',').map(Number), mark: fix[4] === '?' ? 'unsure' : fix[4] === 'guess' ? 'guess' : '', line });
+      }
       const head = REF.exec(trimmed);
       if (!head) return void offences.push(`line ${line}: '${trimmed}' does not start with a run like Gen.1:2#1`);
       const parts = head[3].split(' / ');
@@ -111,7 +136,7 @@ export function parseModelLines(text: string): { lines: ModelLine[]; offences: s
       }
       lines.push({ ref: head[1], run: Number(head[2]), chunks, line });
     });
-  return { lines, offences };
+  return { lines, offences, answers };
 }
 
 /** What is wrong with the chunks of one run, each beginning with the Greek word or the text it is about. `taken` holds the Greek words the verse's other runs have, and takes this run's. */
@@ -184,7 +209,7 @@ export function checkModelLines(chapter: Chapter, lines: readonly ModelLine[]): 
 
 /** The model's file: tab-separated, a header row, one row a chunk in the chapter's order, a newline at the end. */
 export const modelRowsTsv = (rows: readonly ModelRow[]): string =>
-  [MODEL_HEADER, ...rows.map((r) => [r.ref, r.run === FIX_RUN ? 'fix' : String(r.run), r.text, r.g.length > 0 ? r.g.join(',') : '-', r.mark, r.confidence.toFixed(2)])].map((r) => r.join('\t')).join('\n') + '\n';
+  [MODEL_HEADER, ...rows.map((r) => [r.ref, r.run === FIX_RUN ? 'fix' : r.run === OK_RUN ? 'ok' : String(r.run), r.text, r.g.length > 0 ? r.g.join(',') : '-', r.mark, r.confidence.toFixed(2)])].map((r) => r.join('\t')).join('\n') + '\n';
 
 /** The rows of a model's file. A malformed line is an error naming it. */
 export function readModelRows(text: string, source = 'model file'): ModelRow[] {
@@ -199,13 +224,13 @@ export function readModelRows(text: string, source = 'model file'): ModelRow[] {
     }
     const where = `${source}, line ${i + 1}`;
     const [ref, run, t, g, mark = '', confidence] = c;
-    if (!ref || !/^[1-3A-Za-z]{3}\.\d+:\d+$/.test(ref) || !/^(\d+|fix)$/.test(run ?? '')) throw new Error(`${where}: '${raw}' is not a row like Gen.1:2<TAB>1<TAB>text<TAB>3,4<TAB>mark<TAB>0.80 (run a number, or fix)`);
+    if (!ref || !/^[1-3A-Za-z]{3}\.\d+:\d+$/.test(ref) || !/^(\d+|fix|ok)$/.test(run ?? '')) throw new Error(`${where}: '${raw}' is not a row like Gen.1:2<TAB>1<TAB>text<TAB>3,4<TAB>mark<TAB>0.80 (run a number, fix or ok)`);
     if (!t?.trim()) throw new Error(`${where}: ${ref}#${run} has no text`);
     if (g !== '-' && !/^\d+(,\d+)*$/.test(g ?? '')) throw new Error(`${where}: the positions '${g}' are not a list like 3,4 or -`);
     if (mark !== '' && mark !== 'unsure' && mark !== 'guess') throw new Error(`${where}: the mark '${mark}' is not unsure or guess`);
     const conf = Number(confidence);
     if (!(conf > 0 && conf <= 1)) throw new Error(`${where}: the confidence '${confidence}' is not above 0 and at most 1`);
-    rows.push({ ref, run: run === 'fix' ? FIX_RUN : Number(run), text: t, g: g === '-' ? [] : g.split(',').map(Number), mark: mark as ChoiceMark, confidence: conf });
+    rows.push({ ref, run: run === 'fix' ? FIX_RUN : run === 'ok' ? OK_RUN : Number(run), text: t, g: g === '-' ? [] : g.split(',').map(Number), mark: mark as ChoiceMark, confidence: conf });
   });
   return rows;
 }
@@ -233,8 +258,8 @@ export interface Modelled {
  * supplied words (`s`) go to the chunk they fall in. Each Greek word's `e` is then the position of its chunk. A chapter given no rows is given back as it is.
  */
 export function applyModel(chapter: Chapter, allRows: readonly ModelRow[]): Modelled {
-  // a fix is not a run's chunk: applyFixes has it, after the runs
-  const rows = allRows.filter((r) => r.run !== FIX_RUN);
+  // a fix is not a run's chunk: applyFixes has it, after the runs; an `ok` row changes nothing
+  const rows = allRows.filter((r) => r.run !== FIX_RUN && r.run !== OK_RUN);
   if (rows.length === 0) return { chapter, stale: [] };
   const stale: string[] = [];
   const byRun = new Map<string, ModelRow[]>();
@@ -382,6 +407,67 @@ export function applyFixes(chapter: Chapter, rows: readonly ModelRow[]): Modelle
   return { chapter: { ...chapter, verses }, stale };
 }
 
+// ---------------------------------------------------------------- the suspect pairs
+
+const sameRef = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
+/** Whether the English words `inner` read, in a row, inside the English words `outer`. */
+function readsInside(inner: string, outer: string): boolean {
+  const a = words(inner).split(' ');
+  const b = words(outer).split(' ');
+  for (let i = 0; i + a.length <= b.length; i++) if (a.every((w, k) => b[i + k] === w)) return true;
+  return false;
+}
+
+/**
+ * How the rows of a chapter's file answer a suspect pair of the aligner (align-suspect.ts): an `ok` row on its Greek word with its English (the pair was read and is right), or a fix row of its verse that gives its
+ * Greek word to some English or that names its English (the pair was read and mended, applyFixes). Undefined where nothing does.
+ */
+export function answerOf(suspect: Suspect, rows: readonly ModelRow[]): 'ok' | 'fix' | undefined {
+  const mine = rows.filter((r) => sameRef(r.ref, suspect.ref));
+  if (mine.some((r) => r.run === OK_RUN && r.g.includes(suspect.g) && words(r.text) === words(suspect.text))) return 'ok';
+  if (mine.some((r) => r.run === FIX_RUN && (r.g.includes(suspect.g) || readsInside(suspect.text, r.text)))) return 'fix';
+  return undefined;
+}
+
+/**
+ * A session's `ok` and `fix` lines held against the chapter's suspect pairs (mw-u2w5klk.349.74). The rows to write after the runs are: the `ok` rows,
+ * the fix rows the file already holds (kept, but for one a session fix line of the same English replaces), then the session's fix lines; before them an `ok` row for each suspect pair an `ok` line names (and those the file already holds that are still suspect), in the chapter's order. Refused, naming each: an `ok`
+ * for a Greek word that has no suspect pair in that verse, a fix that does not apply (applyFixes finds it stale), and every suspect pair of the chapter that no row answers.
+ */
+export function checkSuspectAnswers(
+  chapter: Chapter,
+  suspects: readonly Suspect[],
+  answers: readonly SessionAnswer[],
+  runRows: readonly ModelRow[],
+  kept: readonly ModelRow[],
+): { rows: ModelRow[]; offences: string[] } {
+  const offences: string[] = [];
+  const okRows: ModelRow[] = [];
+  const fixRows: ModelRow[] = [];
+  for (const a of answers) {
+    if (a.kind === 'ok') {
+      for (const g of a.g) {
+        const hit = suspects.find((x) => sameRef(x.ref, a.ref) && x.g === g);
+        if (!hit) {
+          const here = suspects.filter((x) => sameRef(x.ref, a.ref)).map((x) => `@${x.g}`);
+          offences.push(`${a.ref} ok @${g}: no suspect pair of the aligner on Greek word ${g} of this verse (${here.length === 0 ? 'the verse has none' : `its suspect pairs are ${here.join(', ')}`}) (line ${a.line})`);
+        } else if (!okRows.some((r) => sameRef(r.ref, hit.ref) && r.g[0] === g)) okRows.push({ ref: hit.ref, run: OK_RUN, text: hit.text, g: [g], mark: '', confidence: CONFIDENCE_CHOSEN });
+      }
+    } else fixRows.push({ ref: a.ref, run: FIX_RUN, text: a.text, g: [...a.g].sort((x, y) => x - y), mark: a.mark, confidence: confidenceOf(a.mark) });
+  }
+  // the session's fixes must apply to the chapter as the rows leave it: a fix that is stale is refused here, not left for the ship's notes
+  if (fixRows.length > 0) for (const why of applyFixes(applyModel(chapter, runRows).chapter, fixRows).stale) offences.push(why);
+  const keptFix = kept.filter((r) => r.run === FIX_RUN && !fixRows.some((f) => sameRef(f.ref, r.ref) && words(f.text) === words(r.text)));
+  const keptOk = kept.filter((r) => r.run === OK_RUN && suspects.some((x) => sameRef(x.ref, r.ref) && x.g === r.g[0] && words(x.text) === words(r.text)) && !okRows.some((o) => sameRef(o.ref, r.ref) && o.g[0] === r.g[0]));
+  const place = (r: ModelRow): number => suspects.findIndex((x) => sameRef(x.ref, r.ref) && x.g === r.g[0]);
+  const rows = [...[...keptOk, ...okRows].sort((a, b) => place(a) - place(b)), ...keptFix, ...fixRows];
+  for (const x of suspects) {
+    if (!answerOf(x, rows)) offences.push(`${x.ref} @${x.g} '${x.text}' (${x.kind}: ${x.why}): a suspect pair of the aligner with no answer; write '${x.ref} ok @${x.g}' if it is right, or a fix line`);
+  }
+  return { rows: offences.length > 0 ? [] : rows, offences };
+}
+
 // ---------------------------------------------------------------- the listing
 
 /**
@@ -412,15 +498,23 @@ export function previewFixes(verse: Verse, ref: string, rows: readonly ModelRow[
   return out;
 }
 
+/** The suspect pairs of a chapter for the listing, and the rows of its file that may answer them. */
+export interface SuspectView {
+  suspects: readonly Suspect[];
+  rows: readonly ModelRow[];
+}
+
 /**
- * The verses that still have a run, for a session to read: the Greek words with the ones that have no English marked, and the English with each run numbered. `fixes` are the rows of the chapter's file
- * (applyFixes): an aligner pair a fix row moves is shown on the Greek positions the fix gives and marked `fix`.
+ * The verses that still have a run or a suspect pair, for a session to read: the Greek words with the ones that have no English marked, and the English with each run numbered. `fixes` are the rows of the chapter's
+ * file (applyFixes): an aligner pair a fix row moves is shown on the Greek positions the fix gives and marked `fix`. With a `view` (mw-u2w5klk.349.74) each verse lists the aligner's suspect pairs after its English,
+ * one a line with its Greek word and why, marked `ok` or `fix` where the file answers it, and the chapter ends with the count line: `suspect pairs: 0` where it has none.
  */
-export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = []): string {
+export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = [], view?: SuspectView): string {
   const out: string[] = [];
   for (const verse of chapter.verses) {
     const runs = runsOf(verse);
-    if (runs.length === 0) continue;
+    const mine = (view?.suspects ?? []).filter((s) => s.verse === verse.n);
+    if (runs.length === 0 && mine.length === 0) continue;
     const ref = verseRef(chapter, verse);
     const free = verse.g.map((w, i) => ({ w, i })).filter(({ w }) => w.e === undefined);
     const fixed = previewFixes(verse, ref, fixes);
@@ -439,6 +533,14 @@ export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = []
       `  no English yet: ${free.length === 0 ? '(none)' : free.map(({ w, i }) => `${i} ${w.l} ${w.p}`).join(' · ')}`,
       `  English: ${english.join(' ')}`,
     );
+    for (const s of mine) {
+      const answer = answerOf(s, view!.rows);
+      out.push(`  SUSPECT @${s.g} ${s.text} ↔ ${verse.g[s.g]?.t ?? '?'} (${s.kind}: ${s.why})${answer ? ` [${answer}]` : ''}`);
+    }
+  }
+  if (view) {
+    const answered = view.suspects.filter((s) => answerOf(s, view.rows)).length;
+    out.push(`${suspectCountLine(view.suspects)}${answered > 0 ? `, ${answered} answered in the chapter's file` : ''}`);
   }
   return out.join('\n');
 }
@@ -499,7 +601,7 @@ export function missingMorpheusLink(book: string, dir: string): string | undefin
 }
 
 /** The chapter as the aligner leaves it, at the stage `lxx:ship` applies the rows at: no rows, and before joinSupplied (align.ts alignRuns; a ship into a temporary directory). */
-async function chapterWithoutModel(args: AlignChooseArgs, options: AlignChooseOptions): Promise<Chapter> {
+async function chapterWithoutModel(args: AlignChooseArgs, options: AlignChooseOptions): Promise<{ chapter: Chapter; lexicon: Lexicon }> {
   const { scratch = tmpdir(), ...ship } = options.ship ?? {};
   const dir = mkdtempSync(join(scratch, 'lampas-lxx-align-choose-'));
   try {
@@ -507,7 +609,10 @@ async function chapterWithoutModel(args: AlignChooseArgs, options: AlignChooseOp
     await runShip(['--out', dir, ...args.rest], { ...ship, scratch, alignDir: '', runsOnly: true, log: () => undefined });
     const file = join(dir, args.book, `${args.chapter}.json`);
     if (!existsSync(file)) throw new Error(`lxx:align-choose: ${args.book} ${args.chapter} is not a shipped chapter`);
-    return JSON.parse(readFileSync(file, 'utf8')) as Chapter;
+    // the lexicon the suspect pairs are judged by (align-suspect.ts): the one the ship wrote beside the chapters; a ship that wrote none (a test's fake) has no entries
+    const lexiconFile = join(dir, LEXICON_FILE);
+    const lexicon = existsSync(lexiconFile) ? (JSON.parse(readFileSync(lexiconFile, 'utf8')) as Lexicon) : {};
+    return { chapter: JSON.parse(readFileSync(file, 'utf8')) as Chapter, lexicon };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -527,26 +632,31 @@ export async function runAlignChoose(argv: readonly string[], options: AlignChoo
       throw new Error(`lxx:align-choose: cannot read ${args.from}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
-  const chapter = await chapterWithoutModel(args, options);
+  const { chapter, lexicon } = await chapterWithoutModel(args, options);
+  const suspects = suspectPairs(chapter, lexicon);
+  const path = join(outDir, alignChoicesName(args.book, args.chapter));
+  // the chapter's file may hold rows already: fix rows (applyFixes, mw-u2w5klk.349.32), kept when --from writes the runs again (mw-u2w5klk.349.39), and `ok` rows (mw-u2w5klk.349.74)
+  const held = existsSync(path) ? readModelRows(readFileSync(path, 'utf8'), path) : [];
   if (args.list) {
-    // the chapter's file may hold fix rows (applyFixes): the listing shows the aligner pairs they move (previewFixes)
-    const file = join(outDir, alignChoicesName(args.book, args.chapter));
-    const fixes = existsSync(file) ? readModelRows(readFileSync(file, 'utf8'), file).filter((r) => r.run === FIX_RUN) : [];
-    print(listRemainders(chapter, fixes));
+    // the listing shows the aligner pairs the fix rows move (previewFixes) and the suspect pairs, each marked where the file answers it
+    print(listRemainders(chapter, held.filter((r) => r.run === FIX_RUN), { suspects, rows: held }));
     return { rows: [] };
   }
   const parsed = parseModelLines(text);
   const checked = checkModelLines(chapter, parsed.lines);
-  const offences = [...parsed.offences, ...checked.offences];
+  const answered = checked.offences.length > 0 || parsed.offences.length > 0 ? { rows: [] as ModelRow[], offences: [] as string[] } : checkSuspectAnswers(chapter, suspects, parsed.answers, checked.rows, held);
+  const offences = [...parsed.offences, ...checked.offences, ...answered.offences];
   if (offences.length > 0) throw new AlignChooseRefused(`--book ${args.book} --chapter ${args.chapter}`, offences);
   mkdirSync(outDir, { recursive: true });
-  const path = join(outDir, alignChoicesName(args.book, args.chapter));
-  // the file may already hold the chapter's fix rows (applyFixes, mw-u2w5klk.349.32): the session's file has runs only, so they are read back and kept, after the runs (mw-u2w5klk.349.39)
-  const fixes = existsSync(path) ? readModelRows(readFileSync(path, 'utf8'), path).filter((r) => r.run === FIX_RUN) : [];
-  writeFileSync(path, modelRowsTsv([...checked.rows, ...fixes]));
+  const rows = [...checked.rows, ...answered.rows];
+  writeFileSync(path, modelRowsTsv(rows));
   const count = (mark: ChoiceMark): number => checked.rows.filter((r) => r.mark === mark).length;
-  log(`wrote ${path}: ${checked.rows.length} chunks of ${runsOfChapter(chapter)} runs; ${count('')} chosen (0.8), ${count('unsure')} unsure (0.5), ${count('guess')} guesses (0.4)${fixes.length > 0 ? `; kept ${fixes.length} fix rows` : ''}`);
-  return { path, rows: [...checked.rows, ...fixes] };
+  const fixes = answered.rows.filter((r) => r.run === FIX_RUN).length;
+  const oks = answered.rows.filter((r) => r.run === OK_RUN).length;
+  log(
+    `wrote ${path}: ${checked.rows.length} chunks of ${runsOfChapter(chapter)} runs; ${count('')} chosen (0.8), ${count('unsure')} unsure (0.5), ${count('guess')} guesses (0.4)${fixes > 0 ? `; ${fixes} fix rows` : ''}; ${suspectCountLine(suspects)}${suspects.length > 0 ? `, ${oks} ok` : ''}`,
+  );
+  return { path, rows };
 }
 
 const runsOfChapter = (chapter: Chapter): number => chapter.verses.reduce((a, v) => a + runsOf(v).length, 0);

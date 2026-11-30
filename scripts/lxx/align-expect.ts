@@ -9,10 +9,11 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { Chapter, GreekWord } from '../../src/data/chapter';
+import type { Chapter } from '../../src/data/chapter';
 import { septuagintChunkLinked } from '../../src/reader/septuagint';
 import { LEXICON_FILE } from '../data-build-lxx';
-import { ALIGN_REPORT_DIR, lettersOf, stemOf, SUPPLIED_FOR_VERB, SURE, writeBookReport } from './align';
+import { ALIGN_REPORT_DIR, lettersOf, writeBookReport } from './align';
+import { placeKeys, type Lexicon } from './align-suspect';
 import { ALIGN_CHOICES_DIR } from './align-choose';
 import { OLD_TESTAMENT } from './report';
 import type { ShipOptions, Shipped } from './ship';
@@ -99,33 +100,13 @@ export function expectBooks(dir: string = EXPECT_DIR): string[] {
 
 // ---------------------------------------------------------------- measuring a shipped chapter
 
-type Lexicon = Record<string, { g: string; d: string }>;
-
-const isContent = (w: GreekWord): boolean => /^(N|A|V)-/.test(w.p) || w.p === 'ADV';
-const stemsOf = (text: string): Set<string> => new Set(text.split(/[^\p{L}]+/u).map(lettersOf).filter((x) => x.length > 1).map(stemOf));
 
 /**
- * The aligner's own chunks (y 'align') with a confidence below SURE (0.6) whose Greek word is a noun, adjective, verb or adverb and whose English no gloss or definition of the Greek word's lemma in the shipped
- * lexicon (the gloss `g` and the definition `d`) says: the pairs made by place, where an English word has been given the Greek word that sits at the same place, and no more. Each is `chapter:verse English @position`.
- * A chunk of the words Brenton supplies for a verb ('I will', 'you shall') is a lead chunk that points at the verb's Greek word by design (joinSupplied), and is left out.
+ * The aligner's pairs by place, `chapter:verse English @position`: the `place` kind of the suspect pairs (align-suspect.ts, the one place that judges a pair), the aligner's own chunks with a confidence below SURE
+ * (0.6) whose Greek word is a noun, adjective, verb or adverb and whose English no gloss or definition of the Greek word's lemma in the shipped lexicon says. A chunk of the words Brenton supplies for a verb
+ * ('I will', 'you shall') is a lead chunk that points at the verb's Greek word by design (joinSupplied), and is left out.
  */
-export function placePairs(chapter: Pick<Chapter, 'chapter' | 'verses'>, lexicon: Lexicon): string[] {
-  const out: string[] = [];
-  for (const verse of chapter.verses) {
-    for (const chunk of verse.e) {
-      if (chunk.y !== 'align' || !(chunk.c !== undefined && chunk.c < SURE) || chunk.g.length !== 1) continue;
-      if (chunk.t.split(/\s+/).every((w) => SUPPLIED_FOR_VERB.has(lettersOf(w)))) continue;
-      const word = verse.g[chunk.g[0]];
-      if (!word || !isContent(word)) continue;
-      const entry = lexicon[word.l];
-      const said = stemsOf(`${entry?.g ?? ''} ${entry?.d ?? ''}`);
-      const english = stemOf(lettersOf(chunk.t));
-      if (said.has(english) || (english.length > 3 && [...said].some((s) => s.startsWith(english.slice(0, 4))))) continue;
-      out.push(`${chapter.chapter}:${verse.n} ${chunk.t} @${chunk.g[0]}`);
-    }
-  }
-  return out;
-}
+export const placePairs = (chapter: Pick<Chapter, 'code' | 'chapter' | 'verses'>, lexicon: Lexicon): string[] => placeKeys(chapter, lexicon);
 
 /**
  * The English content words (lxx:unpaired's FUNCTION_WORDS left out, but for `also`) of every chunk that opens no Greek word (septuagintChunkLinked is false), each `chapter:verse:word`: a tap on one opens

@@ -9,6 +9,8 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, EnglishChunk, GreekWord, Verse } from '../../src/data/chapter';
 import { checkPlacePairs, expectBooks, measureShipped, placePairs, readExpect } from '../../scripts/lxx/align-expect';
+import { FUNCTION_REACH, GLOSS_REACH, placeKeys, suspectCountLine, suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
+import { OLD_TESTAMENT } from '../../scripts/lxx/report';
 import { FIX_RUN, listRemainders, previewFixes, runAlignChoose, type ModelRow } from '../../scripts/lxx/align-choose';
 import { runShip } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
@@ -16,8 +18,6 @@ import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
-
-type Lexicon = Record<string, { g: string; d: string }>;
 
 
 const greek = (t: string, l: string, p: string): GreekWord => ({ t, tr: t, s: '', l, p, y: '1', c: 0.9 });
@@ -55,6 +55,52 @@ describe("the aligner's pairs by place, as the test reads them", () => {
     const chapter = fixture();
     chapter.verses[0].e[0] = { t: 'Peradventure', g: [0, 1], c: 0.8, y: 'model' };
     expect(placePairs(chapter, LEXICON)).toEqual([]);
+  });
+});
+
+// The three kinds of suspect pair (scripts/lxx/align-suspect.ts, mw-u2w5klk.349.74), each on a verse of four Greek words and twenty English: the one function that says which pair of the aligner a pass must answer.
+describe('the suspect pairs of the aligner: by place, a function word under 0.6, a gloss pair outside its phrase', () => {
+  const LEX: Lexicon = { ἀνήρ: { g: 'man', d: 'ἀνήρ, man, husband' }, αὐτός: { g: 'he', d: 'αὐτός, he, himself' }, καί: { g: 'and', d: '' } };
+  const GR = (): GreekWord[] => [greek('ἀνήρ', 'ἀνήρ', 'N-NSM'), greek('καί', 'καί', 'CONJ'), greek('ἀνήρ', 'ἀνήρ', 'N-NSM'), greek('αὐτός', 'αὐτός', 'P-NSM')];
+  const filler = (n: number): EnglishChunk => ({ t: Array.from({ length: n }, (_, i) => `w${i}`).join(' '), g: [], y: 'align?' });
+  const chapterOf = (e: EnglishChunk[], g: GreekWord[] = GR()): Chapter =>
+    ({ book: 'Genesis', code: 'gen', chapter: 9, lang: 'grc', translation: 'LXX2012', edition: 'swete', lex: {}, parse: {}, verses: [{ n: 1, g, e }] }) as unknown as Chapter;
+  const kinds = (e: EnglishChunk[], g?: GreekWord[]): string[] => suspectPairs(chapterOf(e, g), LEX).map((x) => `${x.kind}:${x.text}@${x.g}`);
+
+  it('place: a noun, adjective, verb or adverb under 0.6 whose English the lemma\'s entry does not say; not one it says, not a pair at 0.6 or above', () => {
+    expect(kinds([{ t: 'child', g: [0], c: 0.4, y: 'align' }, filler(3)])).toEqual(['place:child@0']);
+    expect(kinds([{ t: 'husband', g: [0], c: 0.4, y: 'align' }, filler(3)])).toEqual([]);
+    expect(kinds([{ t: 'child', g: [0], c: 0.65, y: 'align' }, filler(3)])).toEqual([]);
+  });
+
+  it(`function: a pronoun, particle or conjunction under 0.6 whose English neither the entry nor the table renders ('when' on αὐτός), or more than ${FUNCTION_REACH} words from its place; an article is never one`, () => {
+    expect(kinds([{ t: 'when', g: [3], c: 0.3, y: 'align' }, filler(3)])).toEqual(['function:when@3']);
+    // 'he' is said by αὐτός, so it is a pair to read only where it sits far from its Greek word: the first of twenty words on the last of four
+    expect(kinds([{ t: 'he', g: [3], c: 0.3, y: 'align' }, filler(3)])).toEqual([]);
+    const far = kinds([{ t: 'he', g: [3], c: 0.3, y: 'align' }, filler(19)]);
+    expect(far).toEqual(['function:he@3']);
+    expect(kinds([{ t: 'and', g: [1], c: 0.7, y: 'align' }, filler(19)])).toEqual([]);
+    expect(kinds([{ t: 'the', g: [3], c: 0.55, y: 'align' }, filler(19)], [...GR().slice(0, 3), greek('ὁ', 'ὁ', 'T-NSM')])).toEqual([]);
+  });
+
+  it(`gloss: a pair at 0.6 or above more than ${GLOSS_REACH} words from the place of its Greek word ('man' first of twenty on the last of four), not one near it`, () => {
+    expect(kinds([{ t: 'man', g: [2], c: 0.85, y: 'align' }, filler(19)])).toEqual(['gloss:man@2']);
+    expect(kinds([filler(17), { t: 'man', g: [2], c: 0.85, y: 'align' }, filler(2)])).toEqual([]);
+    expect(kinds([{ t: 'man', g: [0], c: 0.85, y: 'align' }, filler(19)])).toEqual([]);
+  });
+
+  it('never a chunk the model or a fix made, a remainder, or a chunk of several Greek words; the count line names each kind', () => {
+    expect(kinds([{ t: 'child', g: [0], c: 0.4, y: 'model' }, filler(3)])).toEqual([]);
+    expect(kinds([{ t: 'child', g: [0, 2], c: 0.4, y: 'align' }, filler(3)])).toEqual([]);
+    const all = suspectPairs(chapterOf([{ t: 'child', g: [0], c: 0.4, y: 'align' }, { t: 'when', g: [3], c: 0.3, y: 'align' }, filler(20)]), LEX);
+    expect(suspectCountLine(all)).toMatch(/^suspect pairs: \d+ \(1 place, 1 function(, \d+ gloss)?\)$/);
+    expect(suspectCountLine([])).toBe('suspect pairs: 0');
+  });
+
+  it('is the one function: the pairs by place of the sidecar (placePairs) are its place kind, in the same words', () => {
+    const chapter = chapterOf([{ t: 'child', g: [0], c: 0.4, y: 'align' }, { t: 'when', g: [3], c: 0.3, y: 'align' }, filler(3)]);
+    expect(placePairs(chapter, LEX)).toEqual(placeKeys(chapter, LEX));
+    expect(placePairs(chapter, LEX)).toEqual(['9:1 child @0']);
   });
 });
 
@@ -138,6 +184,33 @@ describe.skipIf(!real.run)('the real chapters with the model pass and the fix ro
     expect(problems).toEqual([]);
     expect(stale).toEqual([]);
   });
+
+  // Recall (mw-u2w5klk.349.74): the pairs mw-u2w5klk.349.33 read in Genesis 24 to 29 and found wrong (33 of its 212) are the pairs by place the sidecar no longer names, the rest being named 'read': a fix row mended them.
+  // Shipped without the model pass and the fix rows (`alignDir ''`, the stage `--list` reads), the listing must mark at least 30 of them (all 51 on the aligner of this commit, which has since changed).
+  it('marks at least 30 of the wrong pairs of Genesis 24 to 29 as suspect, before their fixes; names the misses', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lampas-lxx-recall-'));
+    dirs.push(dir);
+    await runShip(['--out', dir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => code === 'Gen'), log: () => undefined });
+    const lexicon = JSON.parse(readFileSync(join(dir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
+    const expectGen = readExpect('gen')!;
+    const wrong: string[] = [];
+    const marked = new Set<string>();
+    for (const n of [24, 25, 26, 27, 28, 29]) {
+      const chapter = JSON.parse(readFileSync(join(dir, 'gen', `${n}.json`), 'utf8')) as Chapter;
+      const read = (expectGen.chapters[String(n)].placePairs ?? []).map(([k]) => k);
+      // the pairs by place of the unfixed chapter that the sidecar does not name: a fix row moved them
+      const left = [...read];
+      for (const key of placePairs(chapter, lexicon)) {
+        const at = left.indexOf(key);
+        if (at >= 0) left.splice(at, 1);
+        else wrong.push(key);
+      }
+      for (const x of suspectPairs(chapter, lexicon)) marked.add(x.key);
+    }
+    const missed = wrong.filter((k) => !marked.has(k));
+    expect(wrong.length, 'the wrong pairs of mw-u2w5klk.349.33 (33 then)').toBeGreaterThanOrEqual(30);
+    expect(wrong.length - missed.length, `suspect pairs miss: ${missed.join('; ')}`).toBeGreaterThanOrEqual(30);
+  }, 10 * HOOK_TIMEOUT_MS);
 
   it.each(TAPS)("Genesis %i:%i: a tap on '%s' opens %s's own Greek word, never another: %s", (n, v, english, text, greekWords) => {
     const { chunk, verse } = chunkWith(n, v, english);

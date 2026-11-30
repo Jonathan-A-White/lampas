@@ -11,10 +11,13 @@ import { alignChapter, alignRuns, alignVerse, renderAlignReport, type AlignShare
 import {
   AlignChooseRefused,
   alignChoicesName,
+  answerOf,
   applyFixes,
   applyModel,
+  checkSuspectAnswers,
   FIX_RUN,
   MODEL_HEADER,
+  OK_RUN,
   checkModelLines,
   listRemainders,
   parseModelLines,
@@ -24,6 +27,7 @@ import {
   parseAlignChooseArgs,
   runAlignChoose,
 } from '../../scripts/lxx/align-choose';
+import { suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
 import { alignedDiffs, joined } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
@@ -389,6 +393,142 @@ describe('a fix row may begin or end inside a chunk that renders no Greek word',
   });
 });
 
+/**
+ * The pass answers the aligner's suspect pairs itself (mw-u2w5klk.349.74; align-suspect.ts, docs/lxx-align.md 'A pairing pass'). Genesis 27:12 in miniature, as the aligner leaves it: 'Peradventure' by place on
+ * ψηλαφήσῃ (c 0.4, `place`), and 'when' on αὐτοῦ (c 0.3, a pronoun whose entry does not say 'when': `function`). A session's file answers each with an `ok` line or a `fix` line, or the chapter is refused.
+ */
+describe('the suspect pairs of a chapter: listed, answered by ok or fix, and refused when one is left', () => {
+  const g = (t: string, l: string, p: string): GreekWord => ({ t, tr: t, s: '', l, p, y: '1', c: 0.9 });
+  const LEXICON: Lexicon = { ψηλαφάω: { g: 'to touch', d: 'ψηλαφάω, to feel, handle, touch' }, αὐτός: { g: 'he', d: 'αὐτός, he, himself' }, πατήρ: { g: 'father', d: 'πατήρ, father' } };
+  const fixture = (): Chapter => {
+    const greek = [g('μή', 'μή', 'PRT'), g('ποτε', 'ποτέ', 'ADV'), g('ψηλαφήσῃ', 'ψηλαφάω', 'V-AAS-3S'), g('αὐτοῦ', 'αὐτός', 'P-GSM'), g('πατήρ', 'πατήρ', 'N-NSM')];
+    const e: EnglishChunk[] = [
+      { t: 'Peradventure', g: [2], c: 0.4, y: 'align' },
+      { t: 'when', g: [3], c: 0.3, y: 'align' },
+      { t: 'father', g: [4], c: 0.85, y: 'align' },
+      { t: 'in', g: [], y: 'align?' },
+    ];
+    e.forEach((chunk, i) => chunk.g.forEach((k) => (greek[k].e = i)));
+    return { book: 'Genesis', code: 'gen', chapter: 27, lang: 'grc', translation: 'LXX2012', edition: 'swete', lex: {}, parse: {}, verses: [{ n: 12, g: greek, e }] } as unknown as Chapter;
+  };
+  const suspects = (): ReturnType<typeof suspectPairs> => suspectPairs(fixture(), LEXICON);
+  const answer = (...lines: string[]): ReturnType<typeof parseModelLines>['answers'] => {
+    const parsed = parseModelLines(lines.join('\n'));
+    expect(parsed.offences).toEqual([]);
+    return parsed.answers;
+  };
+  const runRows: ModelRow[] = [{ ref: 'Gen.27:12', run: 1, text: 'in', g: [], mark: '', confidence: 0.8 }];
+  type ModelRow = Parameters<typeof applyModel>[1][number];
+
+  it('finds the two: Peradventure by place, when a function word whose lemma neither the entry nor the table renders by it', () => {
+    expect(suspects().map((x) => [x.ref, x.g, x.text, x.kind])).toEqual([['Gen.27:12', 2, 'Peradventure', 'place'], ['Gen.27:12', 3, 'when', 'function']]);
+  });
+
+  it('reads an ok line (positions, no text) and a fix line (English, positions, a mark) in a session file, beside the run lines', () => {
+    const parsed = parseModelLines(['Gen.27:12#1 in @-', 'Gen.27:12 ok @2,3', 'Gen.27:12 fix Peradventure @0,1 ?', 'Gen.27:12 fix when @- guess'].join('\n'));
+    expect(parsed.offences).toEqual([]);
+    expect(parsed.lines).toHaveLength(1);
+    expect(parsed.answers).toEqual([
+      { kind: 'ok', ref: 'Gen.27:12', g: [2, 3], line: 2 },
+      { kind: 'fix', ref: 'Gen.27:12', text: 'Peradventure', g: [0, 1], mark: 'unsure', line: 3 },
+      { kind: 'fix', ref: 'Gen.27:12', text: 'when', g: [], mark: 'guess', line: 4 },
+    ]);
+    expect(parseModelLines('Gen.27:12 fix @1').offences.join()).toContain('has no English words');
+  });
+
+  it('refuses a chapter with a suspect pair unanswered, naming it and writing no rows', () => {
+    const out = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 ok @2'), runRows, []);
+    expect(out.rows).toEqual([]);
+    expect(out.offences).toHaveLength(1);
+    expect(out.offences[0]).toContain("Gen.27:12 @3 'when' (function:");
+    expect(out.offences[0]).toContain("write 'Gen.27:12 ok @3'");
+    const none = checkSuspectAnswers(fixture(), suspects(), [], runRows, []);
+    expect(none.offences).toHaveLength(2);
+  });
+
+  it("takes an ok for each suspect pair, writing an `ok` row of the pair's own English and position after nothing it changes", () => {
+    const out = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 ok @2,3'), runRows, []);
+    expect(out.offences).toEqual([]);
+    expect(out.rows.map((r) => [r.run, r.text, r.g])).toEqual([[OK_RUN, 'Peradventure', [2]], [OK_RUN, 'when', [3]]]);
+    // the file spells it `ok`, reads it back, and the model pass ignores it
+    const tsv = modelRowsTsv(out.rows);
+    expect(tsv).toContain('Gen.27:12\tok\tPeradventure\t2\t\t0.80');
+    expect(readModelRows(tsv)).toEqual(out.rows);
+    const chapter = fixture();
+    expect(applyModel(chapter, out.rows)).toEqual({ chapter, stale: [] });
+    expect(applyFixes(chapter, out.rows)).toEqual({ chapter, stale: [] });
+  });
+
+  it('takes a fix for a suspect pair: the fix row answers the pair its Greek word or its English names, and it must apply', () => {
+    const out = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 fix Peradventure @0,1,2', 'Gen.27:12 ok @3'), runRows, []);
+    expect(out.offences).toEqual([]);
+    expect(out.rows.map((r) => [r.run, r.text, r.g])).toEqual([[OK_RUN, 'when', [3]], [FIX_RUN, 'Peradventure', [0, 1, 2]]]);
+    expect(answerOf(suspects()[0], out.rows)).toBe('fix');
+    expect(answerOf(suspects()[1], out.rows)).toBe('ok');
+    // a fix of English the chunks do not read, or that leaves a Greek word with no English, is refused here and not left for the ship's notes
+    const stale = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 fix Peradventure now @0,1,2', 'Gen.27:12 ok @3'), runRows, []);
+    expect(stale.rows).toEqual([]);
+    expect(stale.offences.join('\n')).toContain('finds no such chunks');
+  });
+
+  it('refuses an ok on a Greek word that has no suspect pair, naming the verse\'s own', () => {
+    const out = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 ok @2,3,4'), runRows, []);
+    expect(out.rows).toEqual([]);
+    expect(out.offences.join('\n')).toContain('Gen.27:12 ok @4: no suspect pair of the aligner on Greek word 4 of this verse (its suspect pairs are @2, @3)');
+  });
+
+  it('keeps the file\'s fix rows and the ok rows still suspect when a session leaves them out, drops an ok whose pair is gone, and lets a session fix of the same English replace the kept one', () => {
+    const kept: ModelRow[] = [
+      { ref: 'Gen.27:12', run: OK_RUN, text: 'when', g: [3], mark: '', confidence: 0.8 },
+      { ref: 'Gen.27:12', run: OK_RUN, text: 'gone', g: [1], mark: '', confidence: 0.8 },
+      { ref: 'Gen.27:12', run: FIX_RUN, text: 'Peradventure', g: [2], mark: '', confidence: 0.8 },
+    ];
+    const keep = checkSuspectAnswers(fixture(), suspects(), [], runRows, kept);
+    expect(keep.offences).toEqual([]);
+    expect(keep.rows.map((r) => [r.run, r.text, r.g])).toEqual([[OK_RUN, 'when', [3]], [FIX_RUN, 'Peradventure', [2]]]);
+    const replaced = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 fix Peradventure @0,1,2'), runRows, kept);
+    expect(replaced.rows.filter((r) => r.run === FIX_RUN).map((r) => r.g)).toEqual([[0, 1, 2]]);
+  });
+
+  it('lists each suspect pair after its verse, marks the answered ones, and ends with a count line: `suspect pairs: 0` where a chapter has none', () => {
+    const chapter = fixture();
+    const view = { suspects: suspects(), rows: [] as ModelRow[] };
+    const listed = listRemainders(chapter, [], view);
+    expect(listed).toContain('  SUSPECT @2 Peradventure ↔ ψηλαφήσῃ (place:');
+    expect(listed).toContain('  SUSPECT @3 when ↔ αὐτοῦ (function:');
+    expect(listed.split('\n').at(-1)).toBe('suspect pairs: 2 (1 place, 1 function)');
+    const answered = listRemainders(chapter, [], { suspects: view.suspects, rows: [{ ref: 'Gen.27:12', run: OK_RUN, text: 'when', g: [3], mark: '', confidence: 0.8 }] });
+    expect(answered).toContain('(function: ');
+    expect(answered).toMatch(/when ↔ αὐτοῦ \(function:[^)]*\) \[ok\]/);
+    expect(answered.split('\n').at(-1)).toBe('suspect pairs: 2 (1 place, 1 function), 1 answered in the chapter\'s file');
+    expect(listRemainders({ ...chapter, verses: [] } as Chapter, [], { suspects: [], rows: [] })).toBe('suspect pairs: 0');
+    // without a view the listing is as it was
+    expect(listRemainders(chapter)).not.toContain('SUSPECT');
+  });
+
+  it('lists a verse that has a suspect pair and no run, which the listing used to leave out', () => {
+    const chapter = fixture();
+    chapter.verses[0].e.pop();
+    expect(listRemainders(chapter)).toBe('');
+    expect(listRemainders(chapter, [], { suspects: suspectPairs(chapter, LEXICON), rows: [] })).toContain('Gen.27:12\n  Greek:');
+  });
+});
+
+/** The `ok` lines that answer every SUSPECT line of a listing (`Gen.5:3` block, then `  SUSPECT @2 ...`): one line a verse, `Gen.5:3 ok @2,7`. */
+function okLinesOf(listing: string, chapterRef: string): string[] {
+  const out: string[] = [];
+  let ref = '';
+  const at = new Map<string, number[]>();
+  for (const line of listing.split('\n')) {
+    const verse = new RegExp(`^(${chapterRef.replace('.', '\\.')}:\\d+)$`).exec(line);
+    if (verse) ref = verse[1];
+    const suspect = /^ {2}SUSPECT @(\d+) /.exec(line);
+    if (suspect) at.set(ref, [...(at.get(ref) ?? []), Number(suspect[1])]);
+  }
+  for (const [r, g] of at) out.push(`${r} ok @${g.join(',')}`);
+  return out;
+}
+
 describe('the command', () => {
   it('reads its flags: a listing or a file, for one chapter of a book', () => {
     expect(parseAlignChooseArgs(['--list', '--book', 'Gen', '--chapter', '2'])).toMatchObject({ book: 'gen', chapter: 2, list: true });
@@ -406,14 +546,23 @@ describe('the command', () => {
       expect(listed.join('\n')).toMatch(/^Gen\.5:1\n {2}Greek: /);
       const verses = [...listed.join('\n').matchAll(/^Gen\.5:(\d+)$/gm)].map((m) => `Gen.5:${m[1]} *`);
       expect(verses.length).toBeGreaterThan(20);
+      const oks = okLinesOf(listed.join('\n'), 'Gen.5');
+      expect(oks.length).toBeGreaterThan(1);
       const file = join(dir, 'session.txt');
-      writeFileSync(file, verses.slice(1).join('\n'));
+      writeFileSync(file, [...verses.slice(1), ...oks].join('\n'));
       await expect(runAlignChoose(['--book', 'gen', '--chapter', '5', '--from', file], { outDir: dir, ship: sources })).rejects.toBeInstanceOf(AlignChooseRefused);
       expect(existsSync(join(dir, alignChoicesName('gen', 5)))).toBe(false);
-      writeFileSync(file, verses.join('\n'));
+      // every run answered, but the last suspect pair is left: refused, naming it (mw-u2w5klk.349.74)
+      writeFileSync(file, [...verses, ...oks.slice(0, -1)].join('\n'));
+      const left = oks.at(-1)!.replace(' ok', '');
+      await expect(runAlignChoose(['--book', 'gen', '--chapter', '5', '--from', file], { outDir: dir, ship: sources })).rejects.toThrow(new RegExp(`${left.split(' ')[0].replace('.', '\\.')} @${left.split('@')[1].split(',')[0]} .*no answer`));
+      expect(existsSync(join(dir, alignChoicesName('gen', 5)))).toBe(false);
+      writeFileSync(file, [...verses, ...oks].join('\n'));
       const done = await runAlignChoose(['--book', 'gen', '--chapter', '5', '--from', file], { outDir: dir, ship: sources });
-      expect(done.rows.length).toBeGreaterThan(50);
-      expect(done.rows.every((r) => r.g.length === 0 && r.confidence === 0.8)).toBe(true);
+      const runs = done.rows.filter((r) => r.run > 0);
+      expect(runs.length).toBeGreaterThan(50);
+      expect(runs.every((r) => r.g.length === 0 && r.confidence === 0.8)).toBe(true);
+      expect(done.rows.filter((r) => r.run === OK_RUN).length).toBeGreaterThan(1);
       expect(readModelRows(readFileSync(join(dir, alignChoicesName('gen', 5)), 'utf8'))).toEqual(done.rows);
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -427,7 +576,7 @@ describe('the command', () => {
       await runAlignChoose(['--list', '--book', 'gen', '--chapter', '5'], { outDir: dir, ship: sources, print: (t) => listed.push(t) });
       const verses = [...listed.join('\n').matchAll(/^Gen\.5:(\d+)$/gm)].map((m) => `Gen.5:${m[1]} *`);
       const file = join(dir, 'session.txt');
-      writeFileSync(file, verses.join('\n'));
+      writeFileSync(file, [...verses, ...okLinesOf(listed.join('\n'), 'Gen.5')].join('\n'));
       const path = join(dir, alignChoicesName('gen', 5));
       const fix = ['Gen.5:3\tfix\tlived and\t1\t\t0.80', 'Gen.5:9\tfix\tbegat\t2,3\tunsure\t0.50'].join('\n');
       writeFileSync(path, `${MODEL_HEADER.join('\t')}\nGen.5:1\t1\told row\t-\t\t0.80\n${fix}\n`);
