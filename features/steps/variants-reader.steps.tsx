@@ -57,7 +57,7 @@ const chip = (): HTMLElement => screen.getByRole('button', { name: /^Variants,/ 
 const chipCount = (): number => Number((chip().textContent ?? '').replace(/\D+/g, ''));
 const braces = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[data-brace]')];
 const savedAs = (value: string) => waitFor(async () => expect((await db.settings.get('variants'))?.value).toBe(value));
-const sheet = (): HTMLElement => screen.getByRole('dialog', { name: 'Variants' });
+const sheet = (): Promise<HTMLElement> => screen.findByRole('dialog', { name: 'Variants' });
 
 async function longPress(target: HTMLElement): Promise<void> {
   await stayDownPastLongPress(() => user.pointer({ keys: '[MouseLeft>]', target }));
@@ -139,7 +139,7 @@ describeFeature(feature, ({ Scenario }) => {
       },
     );
     When('he chooses {string} in the sheet', async (_, name: string) => {
-      await user.click(within(sheet()).getByRole('button', { name }));
+      await user.click(within(await sheet()).getByRole('button', { name }));
     });
     Then('the chip counts the Byzantine units, and as many braces are drawn, each with the chip {string} alone', async (_, witness: string) => {
       await waitFor(() => expect(chipCount()).toBe(BYZ));
@@ -147,7 +147,7 @@ describeFeature(feature, ({ Scenario }) => {
       for (const brace of braces()) expect(new Set([...brace.querySelectorAll('[data-witness]')].map((c) => c.textContent))).toEqual(new Set([witness]));
     });
     When('he then chooses {string} in the sheet', async (_, name: string) => {
-      await user.click(within(sheet()).getByRole('button', { name }));
+      await user.click(within(await sheet()).getByRole('button', { name }));
     });
     Then('the chip counts the Byzantine and Nestle-Aland units', async () => {
       await waitFor(() => expect(chipCount()).toBe(BYZ_NA));

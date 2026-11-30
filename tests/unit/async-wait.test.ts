@@ -5,7 +5,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { getConfig, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { ASYNC_WAIT_MS } from '../support/timeouts';
+import { vitestTimeouts } from 'pwa-kit/test-preset';
+import { ASYNC_WAIT_MS, LOADED_HOST_SCALE } from '../support/timeouts';
 
 function sources(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -16,10 +17,12 @@ function sources(dir: string): string[] {
 }
 
 describe('the wait of findBy* and waitFor in jsdom tests', () => {
-  it('is the shared ASYNC_WAIT_MS, at least 10 s, and below the test timeout', () => {
+  it('is the shared ASYNC_WAIT_MS, at least 20 s (the preset\'s 10 s outran by steps at load 14 to 34: mw-indx1x6.134), and below the test timeout', () => {
     expect(getConfig().asyncUtilTimeout).toBe(ASYNC_WAIT_MS);
-    expect(ASYNC_WAIT_MS).toBeGreaterThanOrEqual(10_000);
-    expect(ASYNC_WAIT_MS).toBeLessThan(20_000);
+    expect(LOADED_HOST_SCALE).toBeGreaterThanOrEqual(2);
+    expect(ASYNC_WAIT_MS).toBeGreaterThanOrEqual(20_000);
+    // a step that waits this long for something that never comes must fail on the missing element, not on the test's own clock
+    expect(ASYNC_WAIT_MS).toBeLessThan(vitestTimeouts.testTimeout);
   });
 
   it('is not shortened by a test that passes its own timeout, and vi.waitFor always names one', () => {

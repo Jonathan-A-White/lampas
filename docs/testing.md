@@ -189,7 +189,7 @@ Other `skipIf` tests in `tests/` on a git-ignored path: `tests/unit/supplied-wor
 
 CLAUDE.md's Tests keeps one short line for these two rules; the bullets were moved here word for word (mw-ar5k42b.5) to keep CLAUDE.md under its 16,000 bytes.
 
-- Every jsdom `findBy*`/`waitFor` waits `ASYNC_WAIT_MS` (`tests/support/timeouts.ts`, 10 s, set in `tests/setup.ts`; a loaded host outruns the library's 1 s): never pass a shorter `timeout:` and give `vi.waitFor` one (`tests/unit/async-wait.test.ts` greps for both).
+- Every jsdom `findBy*`/`waitFor` waits `ASYNC_WAIT_MS` (`tests/support/timeouts.ts`, 20 s: the preset's 10 s times `LOADED_HOST_SCALE` 2, mw-indx1x6.134; set in `tests/setup.ts`; a loaded host outruns the library's 1 s): never pass a shorter `timeout:` and give `vi.waitFor` one (`tests/unit/async-wait.test.ts` greps for both).
 - A step that checks what the bus heard waits for it (`tests/support/published.ts`: `expectPublished(() => list, expected)` for a list a step file fills, `expectLatest(kind, check)` for the newest event of a kind): a screen can write before it publishes (mw-5r3p30.389; `tests/unit/published-wait.test.ts` fails on an `expect(list)` or `expect(latest(...))` with no wait).
 
 A wait on the clock alone (a sleep) is the next section.

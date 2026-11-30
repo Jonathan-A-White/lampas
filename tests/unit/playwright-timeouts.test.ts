@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { playwrightTimeouts } from 'pwa-kit/test-preset';
 import config from '../../playwright.config';
 import { shortUncommentedTimeouts } from '../support/short-timeouts';
-import { ASYNC_WAIT_MS, HOOK_TIMEOUT_MS, PLAYWRIGHT_EXPECT_MS, PLAYWRIGHT_TEST_MS } from '../support/timeouts';
+import { ASYNC_WAIT_MS, HOOK_TIMEOUT_MS, LOADED_HOST_SCALE, PLAYWRIGHT_EXPECT_MS, PLAYWRIGHT_TEST_MS } from '../support/timeouts';
 
 describe("playwright.config.ts's waits", () => {
   it("sets expect.timeout from the preset, well past Playwright's 5 s", () => {
@@ -23,7 +23,7 @@ describe("playwright.config.ts's waits", () => {
 
   it('has one source for the other waits: tests/support/timeouts.ts is the preset, not a second set of numbers', async () => {
     const preset = await import('pwa-kit/test-preset');
-    expect(ASYNC_WAIT_MS).toBe(preset.ASYNC_WAIT_MS);
+    expect(ASYNC_WAIT_MS).toBe(preset.ASYNC_WAIT_MS * LOADED_HOST_SCALE); // the one place the preset's wait is scaled for a loaded host (mw-indx1x6.134)
     expect(HOOK_TIMEOUT_MS).toBe(preset.HOOK_TIMEOUT_MS);
   });
 });

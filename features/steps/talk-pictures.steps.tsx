@@ -46,7 +46,13 @@ const JPEG_BYTES = 120_000;
 
 const ANSWER = { answer: 'This is a lexicon entry. It explains a word and where it is used.', words: [] };
 
-const sheet = () => screen.getByRole('dialog', { name: /^Talk about / });
+// The Talk sheet is found once, with a wait, when it opens (openTalk), and every later step reads that element: a synchronous dialog lookup straight after the
+// tap that opens it threw on a loaded host at this line, naming no step (mw-indx1x6.93), and walks the whole Reader behind the sheet on every call.
+let talkSheet: HTMLElement | null = null;
+const sheet = (): HTMLElement => {
+  if (!talkSheet?.isConnected) throw new Error('the Talk sheet is not open: a step looked at it before openTalk found it, or after it closed');
+  return talkSheet;
+};
 const field = () => within(sheet()).getByRole('textbox', { name: 'Your message' });
 const pictureFile = (type = 'image/png'): File => new File([new Uint8Array(2_000_000)], `shot-${++picture}.${type.split('/')[1]}`, { type });
 /** the Composer's hidden picker (the camera's input is the other one) */
@@ -59,7 +65,7 @@ const turnThumbs = (): HTMLElement[] => Array.from(sheet().querySelectorAll<HTML
 
 async function openTalk(): Promise<void> {
   await openTutor();
-  await screen.findByRole('dialog', { name: /^Talk about / });
+  talkSheet = await screen.findByRole('dialog', { name: /^Talk about / });
 }
 
 async function open(answer: { answer: string; words: unknown[] } = ANSWER): Promise<void> {
@@ -365,7 +371,7 @@ describeFeature(feature, ({ Scenario }) => {
       expect(within(viewer).getByRole('img', { name: `${name} (full screen)` })).toBeInTheDocument();
     });
     When('he closes the picture', async () => {
-      const viewer = screen.getByRole('dialog', { name: 'shot-1.png' });
+      const viewer = await screen.findByRole('dialog', { name: 'shot-1.png' });
       await user.click(within(viewer).getByRole('button', { name: 'Close picture' }));
     });
     Then('no picture is open full screen', () => {
