@@ -12,7 +12,7 @@ import { addressOffered } from '../data/owned';
 import { HIDDEN_KEY } from '../themes/hidden';
 import { useLogosOn } from '../useLogosOn';
 import { search, sermonsServiceKnown, type ServiceHit, type ServiceThemeSermon } from '../services/sermons';
-import { activeSources, latestFor, serviceThemeSermons, sermonsFor, type SermonPlace, type SermonsFound } from './index';
+import { activeSources, latestFor, serviceThemeAnswer, sermonsFor, type SermonPlace, type SermonsFound } from './index';
 import { talkSermonsFor, type ListedSermon } from './forTutor';
 import { logosArchives, underLists, type ArchiveRow } from './sources/logos';
 
@@ -134,7 +134,8 @@ export function useServiceSearch(query: string, enabled: boolean): FoundState {
   }, [enabled, words, answer, owned]);
 }
 
-export type ThemeSermons = { status: 'asking' | 'failed' } | { status: 'found'; rows: ServiceThemeSermon[] };
+/** What asking a theme's sermons came to: `found` has the page of rows and the answer's `total` (the theme may have more than the page, mw-qtu3zvz.241). */
+export type ThemeSermons = { status: 'asking' | 'failed' } | { status: 'found'; rows: ServiceThemeSermon[]; total: number };
 
 /**
  * The sermons of each theme the search found (`keys`, '<theme source>:<topic>' each), asked at once when the hits arrive, so Found can leave out a theme with no sermons (mw-qtu3zvz.65) and say how many a theme has.
@@ -150,8 +151,8 @@ export function useThemeSermons(keys: readonly string[]): ReadonlyMap<string, Th
     let alive = true;
     for (const key of wanted.split('\n')) {
       const at = key.indexOf(':');
-      serviceThemeSermons(key.slice(0, at), key.slice(at + 1)).then(
-        (rows) => alive && setAnswers((held) => new Map(held).set(key, { status: 'found', rows })),
+      serviceThemeAnswer(key.slice(0, at), key.slice(at + 1)).then(
+        ({ rows, total }) => alive && setAnswers((held) => new Map(held).set(key, { status: 'found', rows, total })),
         (error: unknown) => {
           console.warn(`could not read the sermons of a theme: ${error instanceof Error ? error.message : String(error)}`);
           if (alive) setAnswers((held) => new Map(held).set(key, { status: 'failed' }));
@@ -168,7 +169,9 @@ export function useThemeSermons(keys: readonly string[]): ReadonlyMap<string, Th
         keys.map((key): [string, ThemeSermons] => {
           const answer = answers.get(key);
           if (answer === undefined || owned === undefined) return [key, { status: 'asking' }];
-          return [key, answer.status === 'found' ? { status: 'found', rows: answer.rows.filter((row) => addressOffered(row.url, owned)) } : answer];
+          if (answer.status !== 'found') return [key, answer];
+          const rows = answer.rows.filter((row) => addressOffered(row.url, owned));
+          return [key, { status: 'found', rows, total: Math.max(rows.length, answer.total - (answer.rows.length - rows.length)) }];
         }),
       ),
     [wanted, answers, owned], // eslint-disable-line react-hooks/exhaustive-deps
