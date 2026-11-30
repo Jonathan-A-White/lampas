@@ -20,7 +20,8 @@ Derived without a Morpheus cache: none.
 | 1 Samuel 28 | 25 | 662 | 532 | 80.4% | 54.1% | — |
 | 1 Samuel 29 | 11 | 360 | 288 | 80.0% | 47.2% | — |
 | 1 Samuel 30 | 31 | 789 | 608 | 77.1% | 50.2% | — |
+| 1 Samuel 31 | 13 | 345 | 252 | 73.0% | 50.4% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Samuel | 359 | 8,438 | 6,743 | 79.9% | 53.2% | — |
+| 1 Samuel | 372 | 8,783 | 6,995 | 79.6% | 53.1% | — |
