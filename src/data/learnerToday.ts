@@ -1,13 +1,13 @@
 // src/data/learnerToday.ts — the request's `today` (mw-5r3p30.731, docs/ask-tutor.md 'Today'): the items behind the Reader's chip 'Today · 2 of 9', each with its title and whether he
 // ticked it, in the order Today draws them. At most TODAY_MAX (Today holds ten at most). Missing when Today holds nothing (every Daily piece Off). The Bible talk's input schema
 // holds it; its instructions say how to use it. `done` is missing from every item while Tick boxes is Off: nothing is ticked then, and 'not done' would be a guess.
-import { DEFAULT_BACKUP, drawSourcesOf, tickedDevotionals } from './daily/devotionals';
+import { drawSourcesOf, tickedDevotionals } from './daily/devotionals';
 import { getDay, getHeard, localDate } from './daily/dailyStore';
-import { DEFAULT_ORDER, devotionalToday } from './daily/morningRephil';
+import { devotionalToday } from './daily/morningRephil';
 import { dayProgress, getStudyResources } from './repositories';
 import { chapterName } from '../plan/chapterName';
 import { readPlan } from '../plan/usePlan';
-import { dailyDevotionalSetting, dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, devotionalDrawSetting, devotionalLogosSetting, devotionalRephilSetting, devotionalSetting, morningRephilBackupSetting, morningRephilOrderSetting } from '../settings/definitions/daily';
+import { dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, devotionalLogosSetting, devotionalRephilSetting, getMorningSlot } from '../settings/definitions/daily';
 import { getSetting } from '../settings/store';
 import { memorizeLine, memorizeToday } from '../today/memorizeLine';
 import { todayPieces } from '../today/pieces';
@@ -40,22 +40,20 @@ export async function todayNow(now: Date = new Date()): Promise<TodayItem[] | un
 
 /** The items of todayNow with the piece id of each, for the tutor's tick-today command to find an item by. */
 export async function todayEntries(now: Date = new Date()): Promise<TodayEntry[] | undefined> {
-  const [review, memorize, plan, psalms, devotional, ticks, choice, draw] = await Promise.all([
+  const [review, memorize, plan, psalms, morning, ticks] = await Promise.all([
     getSetting(dailyReviewSetting),
     getSetting(dailyMemorizeSetting),
     getSetting(dailyPlanSetting),
     getSetting(dailyPsalmsSetting),
-    getSetting(dailyDevotionalSetting),
+    getMorningSlot(),
     getSetting(dailyTicksSetting),
-    getSetting(devotionalSetting),
-    getSetting(devotionalDrawSetting),
   ]);
   const day = await getDay(localDate(now));
-  const [order, backup, study, heard, logosSource, rephilSource] = await Promise.all([getSetting(morningRephilOrderSetting), getSetting(morningRephilBackupSetting), getStudyResources(), getHeard(), getSetting(devotionalLogosSetting), getSetting(devotionalRephilSetting)]);
+  const [study, heard, logosSource, rephilSource] = await Promise.all([getStudyResources(), getHeard(), getSetting(devotionalLogosSetting), getSetting(devotionalRephilSetting)]);
   const sources = drawSourcesOf(study.on.includes('logos'), logosSource, rephilSource);
   // the devotional Today draws: none with Logos Off and a Logos book chosen, and then it has no piece (mw-r9xo1pj.6)
-  const shown = devotionalToday({ choice, ticked: tickedDevotionals(draw), date: now, pick: day.devotional, kept: day.rephil, heard, order: order ?? DEFAULT_ORDER, backup: backup ?? DEFAULT_BACKUP, logosOn: sources.logos, rephilOn: sources.rephil });
-  const pieces = todayPieces({ review, plan, psalms, devotional, memorize }, now, shown !== undefined);
+  const shown = devotionalToday({ choice: morning.choice, ticked: tickedDevotionals(morning.draw), date: now, pick: day.devotional, kept: day.rephil, heard, order: morning.order, backup: morning.backup, logosOn: sources.logos, rephilOn: sources.rephil });
+  const pieces = todayPieces({ review, plan, psalms, devotional: morning.on ? 'on' : 'off', memorize }, now, shown !== undefined);
   if (pieces.length === 0) return undefined;
   const items: TodayEntry[] = [];
   for (const id of pieces.slice(0, TODAY_MAX)) {

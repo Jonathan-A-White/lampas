@@ -1,11 +1,14 @@
 // Daily (Settings > Daily): which pieces Today holds (Review, Memorize, Plan chapter, Psalms and Proverbs, Devotional; all On to start), which devotional it shows (one of the
 // 37 in src/data/daily/devotionals.ts that are On in Your Logos library, or Random among those), and whether each piece has a box he ticks himself (On to start, PROVISIONAL). Today itself
 // is a later story (mw-1fwagb.5); these are the settings it reads.
+import type { SlotSettings } from '../../data/daily/devotionals';
 import { ALL_TICKED, DEFAULT_BACKUP, DEFAULT_DEVOTIONAL, DEVOTIONALS, MORNING_REPHIL, MORNING_REPHIL_ID, NONE_TICKED, RANDOM, tickedDevotionals, tickedText } from '../../data/daily/devotionals';
 import { DEFAULT_ORDER, type EpisodeOrder } from '../../data/daily/morningRephil';
 import { devotionalDraw, setDevotionalDraw } from '../../data/repositories/library';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { defineSetting, type Allowed, type Dependency, type SectionId } from '../define';
 import { derivedValue } from '../row';
+import { getSetting } from '../store';
 
 export type DailySwitch = 'on' | 'off';
 
@@ -209,3 +212,20 @@ export const todaysDevotionalSetting: {
   allowed: { kind: 'choice', values: [{ value: ANOTHER, label: 'Another' }, ...DEVOTIONALS.map((d) => ({ value: d.id, label: d.title })), { value: MORNING_REPHIL_ID, label: MORNING_REPHIL.title }] },
   dependsOn: logosRandom,
 };
+
+/** THE reader of the Morning slot: today's single devotional as a slot. */
+export async function getMorningSlot(): Promise<SlotSettings> {
+  const [on, choice, draw, order, backup] = await Promise.all([
+    getSetting(dailyDevotionalSetting),
+    getSetting(devotionalSetting),
+    getSetting(devotionalDrawSetting),
+    getSetting(morningRephilOrderSetting),
+    getSetting(morningRephilBackupSetting),
+  ]);
+  return { on: on === 'on', choice, draw, order, backup };
+}
+
+/** The Morning slot, live; undefined until it has been read. */
+export function useMorningSlot(): SlotSettings | undefined {
+  return useLiveQuery(getMorningSlot, []);
+}

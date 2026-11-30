@@ -1,6 +1,7 @@
 // src/data/startupWrites.ts — the writes App starts by itself at its first open, none waited for by the screen: the Logos list matched again after an update, the
 // stale Bible marks dropped, and the upgrade paths of a phone that already has data. Each does nothing without his own rows, and a closed database drops it quietly (closedDatabase.ts).
 import { logUnlessClosed } from './closedDatabase';
+import { migrateDevotionalSlots } from './daily/dailyStore';
 import { afterCatalogueUpdate, carrySermonShelf, dropStaleBibleRows, seedLevelsIfFirstOpen, seedScheduleIfFirstOpen } from './repositories';
 
 /**
@@ -15,6 +16,8 @@ export async function startBackgroundWrites(): Promise<void> {
       .catch(logUnlessClosed('matching his Logos list again after the update failed'))
       .then(() => carrySermonShelf())
       .then(() => undefined, logUnlessClosed('carrying his sermon books to the list of sermon sources failed')),
+    // the devotional slots record (mw-r9xo1pj.20): Midday and Evening Off, once; today's devotional stays Morning under its own keys
+    migrateDevotionalSlots().then(() => undefined, logUnlessClosed('keeping the devotional slots failed')),
     dropStaleBibleRows().then(() => undefined, logUnlessClosed('dropping a stale Bible mark failed')),
     seedScheduleIfFirstOpen()
       .then(() => seedLevelsIfFirstOpen())

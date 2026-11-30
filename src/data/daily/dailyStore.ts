@@ -3,12 +3,13 @@
 // store under 'dailyDone' (like readingPlan.ts), outside the settings registry; no Dexie version. A date is 'YYYY-MM-DD' on the phone's clock, never the UTC one, so
 // a new local date starts empty. A piece is 'review', 'memorize', 'plan', 'devotional' or a passage ('psa.5', 'pro.5'). Nothing ticks by itself: only setTicked writes a tick.
 import { db } from '../db';
-import { MORNING_REPHIL_ID, anotherDevotional, type DrawSources } from './devotionals';
+import { MORNING_REPHIL_ID, anotherDevotional, slotFrom, startingSlot, type DrawSources, type SlotId, type SlotSettings } from './devotionals';
 import { hasUnheard } from './morningRephil';
 
 const KEY = 'dailyDone';
 const EXPLAINED_KEY = 'todayExplained';
 const HEARD_KEY = 'morningRephilHeard';
+const SLOTS_KEY = 'devotionalSlots';
 
 /** How many dates are kept; the oldest are let go. */
 export const KEPT_DAYS = 90;
@@ -197,5 +198,52 @@ export function noteDailyChange(key: string): Promise<void> {
   if (!DAILY_KEYS.includes(key)) return Promise.resolve();
   return db.transaction('rw', db.settings, async () => {
     if ((await getExplained()) === 'shown') await db.settings.put({ key: EXPLAINED_KEY, value: 'done' });
+  });
+}
+
+// --- Devotional slots (mw-r9xo1pj.20) ---------------------------------------------------------------------------------------------------------
+// Morning is today's single devotional: it stays under its own keys (dailyDevotional, devotional, devotionalDraw, morningRephilOrder, morningRephilBackup), read through
+// src/settings/devotionalSlots.ts getMorningSlot. Midday and Evening are kept here: one JSON object under 'devotionalSlots' in the settings store (like dailyDone; no Dexie version).
+
+/** The two slots this store keeps. */
+export type KeptSlotId = Exclude<SlotId, 'morning'>;
+
+const KEPT_SLOTS: readonly KeptSlotId[] = ['midday', 'evening'];
+
+/** Midday and Evening as kept; a slot not kept is Off with the starting settings. */
+export async function readKeptSlots(): Promise<Record<KeptSlotId, SlotSettings>> {
+  let kept: unknown;
+  try {
+    const raw = (await db.settings.get(SLOTS_KEY))?.value;
+    kept = typeof raw === 'string' ? JSON.parse(raw) : undefined;
+  } catch {
+    kept = undefined;
+  }
+  const of = (id: KeptSlotId): unknown => (typeof kept === 'object' && kept !== null ? (kept as Record<string, unknown>)[id] : undefined);
+  return { midday: slotFrom(of('midday')), evening: slotFrom(of('evening')) };
+}
+
+/** Keeps `slot` as Midday or Evening; the other is left as it is. */
+export function writeKeptSlot(id: KeptSlotId, slot: SlotSettings): Promise<void> {
+  return db.transaction('rw', db.settings, async () => {
+    const kept = await readKeptSlots();
+    await db.settings.put({ key: SLOTS_KEY, value: JSON.stringify({ ...kept, [id]: slot }) });
+  });
+}
+
+/** The settings keys that hold today's single devotional, which is the Morning slot. */
+const MORNING_KEYS: readonly string[] = ['dailyDevotional', 'devotional', 'devotionalDraw', 'morningRephilOrder', 'morningRephilBackup'];
+
+/** The migration of mw-r9xo1pj.20: a device that holds today's single devotional (any of the five keys of Morning) and has no slots record gets one, Midday and Evening Off with the starting settings. A device with
+ *  none of them has nothing to migrate: its Morning is the default and its Midday and Evening read as Off without a record, so it writes nothing (as the other start-up writes do). Morning is not moved or
+ *  changed (so a phone on the older version still reads it). Run again it changes nothing: it returns false when the record is there. */
+export async function migrateDevotionalSlots(): Promise<boolean> {
+  // looked at first with plain reads: most starts have nothing to move, and an open write transaction on the settings store would hold up every other read of it
+  const nothingToMove = async (): Promise<boolean> => (await db.settings.get(SLOTS_KEY)) !== undefined || (await db.settings.bulkGet([...MORNING_KEYS])).every((row) => row === undefined);
+  if (await nothingToMove()) return false;
+  return db.transaction('rw', db.settings, async () => {
+    if (await nothingToMove()) return false;
+    await db.settings.put({ key: SLOTS_KEY, value: JSON.stringify(Object.fromEntries(KEPT_SLOTS.map((id) => [id, startingSlot(false)]))) });
+    return true;
   });
 }
