@@ -351,6 +351,11 @@ describe('a same-book next chapter after a connector keeps its verse range (mw-f
     expect(spans('Isaiah 30:31 and 99:8-9')).toEqual([['Isaiah 30:31', 'Isa.30.31', undefined]]);
   });
 
+  it('ends a next chapter whose range is no range at its verse, though the verse digit repeats the chapter (mw-fnvjof.17.369)', () => {
+    expect(spans('Isaiah 30:1; 31:1-0')).toEqual([['Isaiah 30:1', 'Isa.30.1', undefined], ['31:1', 'Isa.31.1', undefined]]);
+    expect(spans('Isaiah 30:1; 31:3-1')).toEqual([['Isaiah 30:1', 'Isa.30.1', undefined], ['31:3', 'Isa.31.3', undefined]]);
+  });
+
   it('does not take a verse list item, a numbered book or a time for a next chapter', () => {
     expect(spans('Romans 8:28 and 31')).toEqual([['Romans 8:28', 'Rom.8.28', undefined]]);
     expect(spans('Romans 8:1 and 2 Cor 5:17')).toEqual([['Romans 8:1', 'Rom.8.1', undefined], ['2 Cor 5:17', '2Cor.5.17', undefined]]);
