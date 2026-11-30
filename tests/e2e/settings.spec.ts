@@ -209,7 +209,7 @@ test('Settings > Daily: a switch per piece, the devotional picker and Tick boxes
   await expect(daily.getByRole('heading', { name: 'Daily', exact: true, level: 2 })).toBeVisible();
 
   // all four pieces and Tick boxes start On, and each switch is a 44 px target
-  for (const name of ['Review', 'Plan chapter', 'Psalms and Proverbs', 'Devotional', 'Tick boxes']) {
+  for (const name of ['Review', 'Plan chapter', 'Psalms and Proverbs', 'Morning devotional', 'Tick boxes']) {
     const group = daily.getByRole('group', { name, exact: true });
     await expect(group.getByRole('button', { name: 'On', exact: true })).toHaveAttribute('aria-pressed', 'true');
     const box = await group.getByRole('button', { name: 'Off', exact: true }).boundingBox();

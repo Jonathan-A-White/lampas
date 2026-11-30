@@ -33,6 +33,8 @@ describe('the names Settings draws', () => {
       { key: 'immersiveReader', value: 'on' },
       { key: 'resource.logos', value: 'on' },
       { key: 'devotional', value: 'random' },
+      // Midday and Evening On, so every row of each is drawn (mw-r9xo1pj.21)
+      { key: 'devotionalSlots', value: JSON.stringify({ midday: { on: true, choice: 'random' }, evening: { on: true, choice: 'random' } }) },
       { key: 'developerMode', value: 'on' },
       { key: 'pronunciationSeparate', value: 'on' },
     ]);

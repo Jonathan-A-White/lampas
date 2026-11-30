@@ -11,8 +11,11 @@ import { SearchableList } from '../../ui/SearchableList';
 import { dailyDevotionalSetting, dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, devotionalDrawSetting, devotionalLogosSetting, devotionalRephilSetting, devotionalSetting, morningRephilBackupSetting, morningRephilOrderSetting, todaysDevotionalSetting, ANOTHER } from '../definitions/daily';
 import { settingOf, writeSetting } from '../registry';
 import { useSetting } from '../store';
-import { ChipRow, OnOff, RowName, SettingRow } from './SettingRow';
+import { OnOff, RowName, SettingRow } from './SettingRow';
 import { draws, type Control } from './types';
+import type { SettingsRow } from '../rows';
+import type { EpisodeOrder } from '../../data/daily/morningRephil';
+import { Chips } from '../../ui/Chips';
 
 /** One On | Off switch of Settings > Daily: a piece of Today, or its Tick boxes. */
 function dailySwitch(def: typeof dailyReviewSetting | typeof devotionalLogosSetting | typeof devotionalRephilSetting, settingKey: 'dailyReview' | 'dailyMemorize' | 'dailyPlan' | 'dailyPsalms' | 'dailyDevotional' | 'devotionalLogos' | 'devotionalRephil' | 'dailyTicks', more?: (current: 'on' | 'off') => ReactNode): Control {
@@ -49,14 +52,12 @@ export const DevotionalLogosControl = dailySwitch(devotionalLogosSetting, 'devot
 export const DevotionalRephilControl = dailySwitch(devotionalRephilSetting, 'devotionalRephil');
 export const DailyTicksControl = dailySwitch(dailyTicksSetting, 'dailyTicks');
 
-/** Which devotional: Random, or one of the devotionals that are On in Your Logos library (the shelf, mw-rfjjzd.5), in the shared searchable list as a choice of one. The one chosen now is always
- *  listed, though it has been turned Off in the library since, so the picker never hides what Today shows. */
-export const DevotionalControl: Control = ({ row }) => {
-  const devotional = useSetting(devotionalSetting);
-  const draw = useSetting(devotionalDrawSetting);
+/** The picker of one devotional (Which devotional of a slot): Random, or one of the devotionals that are On in Your Logos library (the shelf, mw-rfjjzd.5), in the shared searchable list as a choice of one. The one chosen now is always
+ *  listed, though it has been turned Off in the library since, so the picker never hides what Today shows. `draw` is the draw the list is of (the slot's own), `onPick` keeps the choice. */
+export function DevotionalPicker({ row, devotional, draw, onPick, tapKey }: { row: SettingsRow; devotional: string; draw: string; onPick: (id: string) => void; tapKey: string }) {
   const owned = useLiveQuery(ownedResources, []);
   const sources = useDrawSources();
-  if (devotional === undefined || draw === undefined || owned === undefined || sources === undefined) return null;
+  if (owned === undefined || sources === undefined) return null;
   // with Logos Off, or 'Logos devotionals' Off, a Logos book opens nothing: the list is what is chosen now and Morning RePhil while Brookfield First is On (mw-r9xo1pj.2, mw-r9xo1pj.4)
   const items = [...(sources.logos || devotional === RANDOM ? [{ id: RANDOM, name: 'Random' }] : []), ...pickableDevotionals(tickedDevotionals(draw), devotional, owned, sources).map((d) => ({ id: d.id, name: d.title }))];
   return (
@@ -72,7 +73,7 @@ export const DevotionalControl: Control = ({ row }) => {
             type="button"
             role="radio"
             aria-checked={item.id === devotional}
-            onClick={() => oneTap(`devotional:${item.id}`, () => void writeSetting(devotionalSetting.key, item.id))}
+            onClick={() => oneTap(`${tapKey}:${item.id}`, () => onPick(item.id))}
             className="flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left text-base"
           >
             <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line ${item.id === devotional ? 'bg-accent text-accent-fg' : ''}`}>
@@ -84,10 +85,18 @@ export const DevotionalControl: Control = ({ row }) => {
       />
     </SettingRow>
   );
+}
+
+/** Which devotional (Morning's): the picker over the Morning slot's own settings. */
+export const DevotionalControl: Control = ({ row }) => {
+  const devotional = useSetting(devotionalSetting);
+  const draw = useSetting(devotionalDrawSetting);
+  if (devotional === undefined || draw === undefined) return null;
+  return <DevotionalPicker row={row} devotional={devotional} draw={draw} tapKey="devotional" onPick={(id) => void writeSetting(devotionalSetting.key, id)} />;
 };
 
 /** Import YouTube history (mw-r9xo1pj.3; drawn below the order's help, with a status line while the file is read and a plain word when no episode matched, mw-r9xo1pj.16): he chooses the watch-history.json from Google Takeout and the Morning RePhil episodes in it are marked Seen. The file is read here on the phone; nothing of it is kept or sent. */
-function ImportYoutubeHistory() {
+export function ImportYoutubeHistory() {
   const input = useRef<HTMLInputElement>(null);
   const [said, setSaid] = useState<{ text: string; problem: boolean } | undefined>();
   const pick = async (file: File | undefined): Promise<void> => {
@@ -125,32 +134,37 @@ function ImportYoutubeHistory() {
   );
 }
 
-/** Morning RePhil order: which episode is next, the oldest one he has not heard or the newest (shown while Which devotional is Random or Morning RePhil and Logos is On: with Logos Off Today shows no backup, mw-r9xo1pj.11). */
+/** The chips of a Morning RePhil order row, Oldest first or Newest first, for the slot whose row it is. */
+export function OrderChips({ name, current, onChoose }: { name: string; current: EpisodeOrder; onChoose: (value: EpisodeOrder) => void }) {
+  return (
+    <Chips
+      name={name}
+      current={current}
+      options={[
+        ['oldest', 'Oldest first'],
+        ['newest', 'Newest first'],
+      ]}
+      onChoose={(value) => onChoose(value as EpisodeOrder)}
+    />
+  );
+}
+
+/** Morning RePhil order: which episode is next, the oldest one he has not heard or the newest (shown while Morning is On, Which devotional is Random or Morning RePhil and Logos is On: with Logos Off Today shows no backup, mw-r9xo1pj.11).
+ *  Import YouTube history is drawn under the first order row on the page, since the episodes seen are the one list every slot reads. */
 export const MorningRephilOrderControl: Control = ({ row }) => {
   const order = useSetting(morningRephilOrderSetting);
   return (
     <SettingRow row={row} details={<ImportYoutubeHistory />}>
       <RowName row={row} />
-      {order ? (
-        <ChipRow
-          name={row.label}
-          current={order}
-          options={[
-            ['oldest', 'Oldest first'],
-            ['newest', 'Newest first'],
-          ]}
-          settingKey="morningRephilOrder"
-        />
-      ) : null}
+      {order ? <OrderChips name={row.label} current={order} onChoose={(value) => void writeSetting(morningRephilOrderSetting.key, value)} /> : null}
     </SettingRow>
   );
 };
 
-/** When all Morning RePhil are seen: the Logos devotional Today shows then (shown while Which devotional is Random or Morning RePhil and Logos is On: with Logos Off Today shows no backup, mw-r9xo1pj.11). The ones on his shelf, and the one chosen now, in the shared searchable list. */
-export const MorningRephilBackupControl: Control = ({ row }) => {
-  const backup = useSetting(morningRephilBackupSetting);
+/** The picker of the Logos devotional a slot shows once every Morning RePhil episode is seen: the ones on his shelf, and the one chosen now, in the shared searchable list. */
+export function BackupPicker({ row, backup, onPick, tapKey }: { row: SettingsRow; backup: string; onPick: (id: string) => void; tapKey: string }) {
   const owned = useLiveQuery(ownedResources, []);
-  if (backup === undefined || owned === undefined) return null;
+  if (owned === undefined) return null;
   const items = pickableDevotionals(tickedDevotionals(ALL_TICKED), backup, owned)
     .filter((d) => d.kind === undefined)
     .map((d) => ({ id: d.id, name: d.title }));
@@ -167,7 +181,7 @@ export const MorningRephilBackupControl: Control = ({ row }) => {
             type="button"
             role="radio"
             aria-checked={item.id === backup}
-            onClick={() => oneTap(`rephil-backup:${item.id}`, () => void writeSetting(morningRephilBackupSetting.key, item.id))}
+            onClick={() => oneTap(`${tapKey}:${item.id}`, () => onPick(item.id))}
             className="flex min-h-12 w-full items-center gap-3 px-3 py-2 text-left text-base"
           >
             <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line ${item.id === backup ? 'bg-accent text-accent-fg' : ''}`}>
@@ -179,6 +193,13 @@ export const MorningRephilBackupControl: Control = ({ row }) => {
       />
     </SettingRow>
   );
+}
+
+/** When all Morning RePhil are seen: the Logos devotional Today shows then (shown while Morning is On, Which devotional is Random or Morning RePhil and Logos is On: with Logos Off Today shows no backup, mw-r9xo1pj.11). */
+export const MorningRephilBackupControl: Control = ({ row }) => {
+  const backup = useSetting(morningRephilBackupSetting);
+  if (backup === undefined) return null;
+  return <BackupPicker row={row} backup={backup} tapKey="rephil-backup" onPick={(id) => void writeSetting(morningRephilBackupSetting.key, id)} />;
 };
 
 /** In the draw: the devotionals Random may show are the ones that are On in Your Logos library, so this says how many and opens the Library's Devotionals page, where they are turned On and Off
