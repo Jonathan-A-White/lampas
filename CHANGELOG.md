@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.446
+_2026-11-30_
+- New: Every chapter's sermon list now has a Martyn Lloyd-Jones row that opens the MLJ Trust's own sermon search for that chapter.
+
 ## 0.7.443
 _2026-11-30_
 - Fixed: the Sermons search now lists a matching sermon of the chapter you are in first, shows a theme's real number of sermons, and says when a theme's sermons could not be read.
