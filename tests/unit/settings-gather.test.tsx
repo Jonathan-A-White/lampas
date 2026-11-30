@@ -161,7 +161,8 @@ describe('the real rows and pages', () => {
     for (let i = 1; i < ROWS.length; i++) expect(sectionRank(ROWS[i]), ROWS[i].key).toBeGreaterThanOrEqual(sectionRank(ROWS[i - 1]));
     const isSetting = new Set(SETTINGS.map((s) => s.key));
     for (const sec of SECTIONS) {
-      const inSection = ROWS.filter((r) => r.section === sec.id && !r.key.startsWith('sermons.'));
+      // the Midday and Evening slots stand directly after Morning's last row (extraRows `after`, mw-r9xo1pj.21), as the Bibles in Logos stand after logosBible
+      const inSection = ROWS.filter((r) => r.section === sec.id && !r.key.startsWith('sermons.') && !r.key.startsWith('slot.'));
       const firstOther = inSection.findIndex((r) => !isSetting.has(r.key) && !r.key.startsWith('logosBible'));
       if (firstOther >= 0) for (const r of inSection.slice(firstOther)) expect(isSetting.has(r.key), `${r.key} in ${sec.id}`).toBe(false);
     }
