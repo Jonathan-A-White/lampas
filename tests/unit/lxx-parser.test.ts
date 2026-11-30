@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
-import { VIA_VOCATIVE } from '../../scripts/lxx/complete';
+import { VIA_NEUTER_PLURAL, VIA_VOCATIVE, completeReadings } from '../../scripts/lxx/complete';
 import {
   DERIVED_HEADER,
   NOTE_ANALOGY,
@@ -39,6 +39,7 @@ import {
   type DerivedWord,
   type Layer,
   type PendingWord,
+  type WordCandidate,
 } from '../../scripts/lxx/derive';
 import {
   GOVERN_MAX_NOMINATIVE,
@@ -63,7 +64,7 @@ import {
   unaugment,
   type Candidate,
 } from '../../scripts/lxx/parser';
-import { sameLemma } from '../../scripts/lxx/choices';
+import { applyChoices, readChoices, sameLemma } from '../../scripts/lxx/choices';
 import { sweteTokens } from '../../scripts/lxx/swete';
 import { readTagnt, type TagntRow } from '../../scripts/lxx/tagnt';
 import { fits, readTbesg, readTbesgNames } from '../../scripts/lxx/tbesg';
@@ -290,8 +291,8 @@ describe('--word and the files', async () => {
     for (const c of out.candidates as Candidate[]) {
       expect(text).toContain(`${c.lemma} ${c.morph}: support ${c.support}`);
       for (const why of c.via) expect(text).toContain(why);
-      // a vocative offered beside a nominative plural or neuter (complete.ts, mw-u2w5klk.287) is no rule's; every other candidate is
-      if (c.via[0] === VIA_VOCATIVE) expect(c.beside).toBe(true);
+      // a vocative offered beside a nominative plural or neuter (complete.ts, mw-u2w5klk.287) and a neuter plural nominative beside an accusative (mw-u2w5klk.380) are no rule's; every other candidate is
+      if (c.via[0] === VIA_VOCATIVE || c.via[0] === VIA_NEUTER_PLURAL) expect(c.beside).toBe(true);
       else expect(c.via[0]).toMatch(/^rule: /);
     }
     expect(() => readFileSync(join(outDir, 'derived', 'gen.tsv'))).toThrow();
@@ -516,7 +517,11 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
   });
 
   it('holds out the endings Greek declines: -ς, -ν after a vowel with no acute on it, a vowel with no acute, a circumflex, a word of two letters', () => {
-    for (const display of ['Βαναίας', 'Γοδολίαν', 'Μειχαία', 'Μωσῇ', 'Ὤ']) expect(outOf(got, at(display)).candidates, display).toEqual([]);
+    // the layers hold them out; the listing (complete.ts, mw-u2w5klk.380) offers a name in -ς its nominative beside, and no other of them a reading
+    const layers = (ref: string): DerivedWord | PendingWord => [...got.beforeCheck.derived, ...got.beforeCheck.pending].find((w) => w.ref === ref)!;
+    for (const display of ['Βαναίας', 'Γοδολίαν', 'Μειχαία', 'Μωσῇ', 'Ὤ']) expect(layers(at(display)).candidates, display).toEqual([]);
+    for (const display of ['Γοδολίαν', 'Μειχαία', 'Μωσῇ', 'Ὤ']) expect(outOf(got, at(display)).candidates, display).toEqual([]);
+    expect(outOf(got, at('Βαναίας')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Βαναίας N-NSM'), nfc('Βαναίας N-NSF')]);
   });
 
   it('takes the ending rule on the form alone', () => {
@@ -1042,5 +1047,132 @@ describe('a middle deponent is listed under its dictionary lemma (mw-u2w5klk.372
     expect(sameLemma('πορεύω', 'πορεύομαι')).toBe(true);
     expect(sameLemma('εἰσπορεύω', 'εἰσπορεύομαι')).toBe(true);
     expect(sameLemma('πιστεύω', 'πορεύομαι')).toBe(false);
+  });
+});
+
+// The readings a model story's word was owed and the listing did not offer (story mw-u2w5klk.380, a fold of .358, .366, .369, .373, .375, .382, .399, .400): each is a reading the
+// form really has, added beside the candidates by completeReadings (scripts/lxx/complete.ts), so no word is settled or unsettled by it. The lexicon is TBESG's rows as the real file writes them.
+describe('the listing offers the reading the form has: neuter plural nominative, indeclinable noun, -ον neuter, two-ending adjective, perfect participle, names (mw-u2w5klk.380)', () => {
+  const row = (n: number, lemma: string, pos: string, description = ''): string => `G${8800 + n}\tG${8800 + n} =\tG${8800 + n}\t${lemma}\tx\t${pos}\tgloss\t${description}`;
+  const lexicon = readTbesg(
+    [
+      ['ἰσχυρός', 'G:A', '<b>ἰσχυρός</b>, -ά, -όν'], ['κατακαλύπτω', 'G:V'], ['καλύπτω', 'G:V'], ['μάννα', 'H:N'], ['κεφάλαιος', 'G:N-N'], ['θαρσείς', ''], ['θαρσέω', 'G:V'],
+      ['φεύγω', 'G:V'], ['ἀκάθαρτος', 'G:A', '<b>ἀκάθαρτος</b>, -ον <BR /> (ἀ- neg., καθαίρω)'], ['παροξύνω', 'G:V'], ['ἐγκαταλείπω', 'G:V'], ['ἐπιμαρτύρομαι', 'G:V'],
+      ['ἔλεος', 'G:N-N'], ['ἀποφεύγω', 'G:V'], ['τεσσαρακοστός', 'G:A'],
+    ]
+      .map(([l, p, d], i) => row(i, l, p, d))
+      .join('\n'),
+  );
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['rule: an ending'], ...extra });
+  const listed = (form: string, candidates: WordCandidate[], extra?: Parameters<typeof completeReadings>[4]): string[] => {
+    const word: PendingWord = { ref: 'x', candidates, notes: candidates.length ? ['not in the New Testament: for the parser'] : [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser, extra)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('offers the neuter plural nominative (and its vocative) beside an accusative alone: ἰσχυρά (Joe.2:11#18, Dan.11:37#26)', () => {
+    const got = listed('ἰσχυρά', [cand('ἰσχυρός', 'A-APN'), cand('ἰσχυρός', 'A-NSF'), cand('ἰσχυρός', 'A-VSF')]);
+    expect(got).toContain(nfc('ἰσχυρός A-NPN'));
+    expect(got).toContain(nfc('ἰσχυρός A-VPN'));
+    expect(listed('ἔργα', [cand('ἔργον', 'N-APN')])).toContain(nfc('ἔργον N-NPN'));
+  });
+
+  it('does not offer it twice, or for a masculine or feminine accusative plural', () => {
+    expect(listed('ἰσχυρά', [cand('ἰσχυρός', 'A-APN'), cand('ἰσχυρός', 'A-NPN')]).filter((c) => c.endsWith('A-NPN'))).toHaveLength(1);
+    expect(listed('ἰσχυρούς', [cand('ἰσχυρός', 'A-APM')])).not.toContain(nfc('ἰσχυρός A-NPM'));
+  });
+
+  it('reads a perfect middle or passive participle of a verb TBESG has when the rules offer none: κατακεκαλυμμένα (Dan.12:9#7)', () => {
+    const got = listed('κατακεκαλυμμένα', []);
+    for (const code of ['V-RPP-NPN', 'V-RMP-NPN', 'V-RPP-APN', 'V-RMP-APN']) expect(got).toContain(nfc(`κατακαλύπτω ${code}`));
+    expect(listed('κεκαλυμμένος', [])).toContain(nfc('καλύπτω V-RPP-NSM'));
+    expect(listed('κατακεκαλυμμένα', [cand('κατακαλύπτω', 'V-RMP-APN', { source: 'morpheus' })])).toContain(nfc('κατακαλύπτω V-RPP-NPN'));
+  });
+
+  it('gives an indeclinable noun the cases it lacks: μάννα (Jos.5:12#7) has N-ASN and N-GSN, so also N-NSN, N-DSN, N-VSN', () => {
+    const got = listed('μάννα', [cand('μάννα', 'N-ASN', { support: 4 }), cand('μάννα', 'N-GSN')]);
+    for (const code of ['N-NSN', 'N-DSN', 'N-VSN']) expect(got).toContain(nfc(`μάννα ${code}`));
+    // a declined noun whose lemma is its form (one case alone, or the nominative and accusative of a neuter) is not made indeclinable
+    expect(listed('ὄνομα', [cand('ὄνομα', 'N-NSN'), cand('ὄνομα', 'N-ASN')])).not.toContain(nfc('ὄνομα N-GSN'));
+  });
+
+  it('offers a neuter in -ον that TBESG heads with -ος under its own lemma, beside the lemma in -ος a choice may name: κεφάλαιον N-NSN (Dan.11:41#20)', () => {
+    const got = listed('κεφάλαιον', [cand('κεφάλαιος', 'N-NSN'), cand('κεφάλαιος', 'N-ASN'), cand('κεφάλαιος', 'N-VSN')]);
+    expect(got).toContain(nfc('κεφάλαιον N-NSN'));
+    expect(got).toContain(nfc('κεφάλαιον N-ASN'));
+    expect(got).toContain(nfc('κεφάλαιος N-NSN'));
+    // not twice, and a neuter of the sigma stem is as it was (ἔλεος, whose Septuagint accusative ἔλεον is a masculine's)
+    expect(listed('κεφάλαιον', [cand('κεφάλαιος', 'N-NSN'), cand('κεφάλαιον', 'N-NSN')]).filter((c) => c === nfc('κεφάλαιον N-NSN'))).toHaveLength(1);
+    expect(listed('ἔλεον', [cand('ἔλεος', 'N-ASN')])).toEqual([nfc('ἔλεος N-ASN')]);
+  });
+
+  it('writes the name of a capital mid-clause with its capital and drops the verb its letters also spell: Θαρσείς (Jon.1:3#7)', () => {
+    const cs = [cand('θαρσείς', 'N-NSM', { support: 429 }), cand('θαρσείς', 'N-NSF', { support: 389 }), cand('θαρσέω', 'V-PAI-2S', { support: 23 })];
+    const got = listed('Θαρσεὶς', cs, { capital: () => true });
+    expect(got).toContain(nfc('Θαρσείς N-NSM'));
+    expect(got.some((c) => c.startsWith('θαρσ'))).toBe(false);
+    // a capital that opens a clause is a common word's: as it was
+    expect(listed('Θαρσεὶς', cs, { capital: () => false })).toContain(nfc('θαρσέω V-PAI-2S'));
+  });
+
+  it('offers a name its nominative: Μαχμάς (Hos.9:6#15), with or without the one reading Morpheus gives it', () => {
+    expect(listed('Μαχμάς', [], { capital: () => true })).toContain(nfc('Μαχμάς N-NSM'));
+    expect(listed('Μαχμάς', [cand('Μαχμάς', 'N-APM', { source: 'morpheus' })], { capital: () => true })).toContain(nfc('Μαχμάς N-NSM'));
+    expect(listed('Λαχεὶς', [], { capital: () => true })).toContain(nfc('Λαχείς N-NSM'));
+    expect(listed('Σαττεὶν', [], { capital: () => true })).toContain(nfc('Σαττείν N-ASM'));
+    // not a name: no capital mid-clause
+    expect(listed('Μαχμάς', [], { capital: () => false })).toEqual([]);
+  });
+
+  it('reads a second aorist whose stem the rules do not guess: φύγῃ (Amo.5:19#4) is φεύγω V-2AAS-3S', () => {
+    const got = listed('φύγῃ', [cand('φυγή', 'N-DSF')]);
+    expect(got).toContain(nfc('φεύγω V-2AAS-3S'));
+    expect(got).toContain(nfc('φεύγω V-2AMS-2S'));
+    expect(listed('ἀποφύγῃ', [])).toContain(nfc('ἀποφεύγω V-2AAS-3S'));
+  });
+
+  it('gives a two-ending adjective its feminine: ἀκάθαρτος A-DSF (Amo.7:17#35), and a three-ending one none', () => {
+    expect(listed('ἀκαθάρτῳ', [cand('ἀκάθαρτος', 'A-DSN'), cand('ἀκάθαρτος', 'A-DSM')])).toContain(nfc('ἀκάθαρτος A-DSF'));
+    expect(listed('ἰσχυρῷ', [cand('ἰσχυρός', 'A-DSM'), cand('ἰσχυρός', 'A-DSN')])).not.toContain(nfc('ἰσχυρός A-DSF'));
+  });
+
+  it('offers the indicative beside the subjunctive of an aorist passive that is spelled alike: παροξύνθη (Hos.8:5#6)', () => {
+    const got = listed('παροξύνθη', [cand('παροξύνω', 'V-APS-3S', { support: 5 })]);
+    expect(got).toContain(nfc('παροξύνω V-API-3S'));
+    expect(listed('παροξύνθητε', [cand('παροξύνω', 'V-APS-2P')])).toContain(nfc('παροξύνω V-API-2P'));
+  });
+
+  it('reads the first aorist middle imperative second plural: ἐπιμαρτύρασθε', () => {
+    expect(listed('ἐπιμαρτύρασθε', [])).toContain(nfc('ἐπιμαρτύρομαι V-AMM-2P'));
+  });
+
+  it('reads a word under the spelling the Septuagint prefers: ἐνκαταλείψω as ἐγκαταλείπω, τεσσερακοστόν as τεσσαρακοστός (Jos.1:5#24, Jos.14:10#10)', () => {
+    const seen: string[] = [];
+    const parsed = (form: string) => {
+      seen.push(nfc(form));
+      return nfc(form) === nfc('ἐγκαταλείψω') ? [{ lemma: nfc('ἐγκαταλείπω'), morph: 'V-FAI-1S', support: 3, share: 1, via: ['rule: an ending'] }] : [];
+    };
+    expect(listed('ἐνκαταλείψω', [], { parsed })).toContain(nfc('ἐγκαταλείπω V-FAI-1S'));
+    expect(seen).toContain(nfc('ἐγκαταλείψω'));
+    expect(listed('τεσσερακοστόν', [], { parsed: (form) => (nfc(form) === nfc('τεσσαρακοστόν') ? [{ lemma: nfc('τεσσαρακοστός'), morph: 'A-ASM', support: 1, share: 1, via: ['rule: an ending'] }] : []) })).toContain(nfc('τεσσαρακοστός A-ASM'));
+    expect(listed('λόγον', [], { parsed })).toEqual([]);
+  });
+
+  it('keeps a shipped choice that wrote the name in lower case settling its word (θαρσείς for Θαρσείς, Jon.1:3#7), the exact spelling first', () => {
+    const choices = readChoices('Jon.1:3#7\tN-ASF\tθαρσείς\tunsure\t0.50\tmodel: unsure\nJon.1:3#8\tN-NSM\tφοῖνιξ\tunsure\t0.50\tmodel', 'test');
+    const words: PendingWord[] = [
+      { ref: 'Jon.1:3#7', candidates: [cand('Θαρσείς', 'N-ASF')], notes: [] },
+      { ref: 'Jon.1:3#8', candidates: [cand('Φοῖνιξ', 'N-NSM'), cand('φοῖνιξ', 'N-NSM')], notes: [] },
+    ];
+    const got = applyChoices(words, choices);
+    expect(got.refused).toEqual([]);
+    expect(got.chosen.map((w) => w.lemma)).toEqual([nfc('Θαρσείς'), nfc('φοῖνιξ')]);
+  });
+
+  it('keeps what it adds beside the candidates: a word is neither settled nor unsettled by it', () => {
+    const word: PendingWord = { ref: 'x', candidates: [cand('ἰσχυρός', 'A-APN')], notes: [] };
+    const [done] = completeReadings([word], () => nfc('ἰσχυρά'), undefined, parser) as PendingWord[];
+    expect(done.candidates.filter((c) => c.beside).map((c) => c.morph)).toContain('A-NPN');
+    expect(done.candidates[0]).toBe(word.candidates[0]);
   });
 });

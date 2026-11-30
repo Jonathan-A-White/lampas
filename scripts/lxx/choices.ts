@@ -127,7 +127,10 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     // a choice written when the listing offered `ἐγώ S-1SGSN` (TAGNT's possessive code of the pronoun) names a reading the listing now has as `ἐγώ P-1GS` (complete.ts `personal`, story
     // mw-u2w5klk.393): it still settles the word, in the candidates' order as before, and ships the code it names
     const named = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma, pick.lemma);
-    const hit: WordCandidate | undefined = word.candidates.find((c) => named(c) && (c.morph === pick.parsing || pronounCode(c.lemma, pick.parsing) === c.morph));
+    // a name the listing now writes with its capital (θαρσείς is Θαρσείς, Jon 1:3, story mw-u2w5klk.380) is still the lemma a choice wrote in lower case, when no candidate is written as the choice wrote it
+    const sameLetters = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma.toLowerCase(), pick.lemma.toLowerCase());
+    const reads = (c: WordCandidate): boolean => c.morph === pick.parsing || pronounCode(c.lemma, pick.parsing) === c.morph;
+    const hit: WordCandidate | undefined = word.candidates.find((c) => named(c) && reads(c)) ?? word.candidates.find((c) => sameLetters(c) && reads(c));
     const possessive = hit !== undefined && hit.morph !== pick.parsing;
     if (hit && pick.mark !== 'guess') {
       chosen.push({
