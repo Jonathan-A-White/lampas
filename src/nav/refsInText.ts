@@ -169,9 +169,12 @@ export function referenceSpans(text: string, { semicolons = false }: { semicolon
       const nextLast = next[4] === undefined || Number(next[4]) <= Number(next[2]) ? undefined : Number(next[4]);
       // a range that is no range is left out, with the list after it
       const rawTail = nextLast === undefined && next[4] !== undefined ? '' : (next[5] ?? '');
-      const verseEnd = end + (nextLast === undefined && next[4] !== undefined ? next[0].indexOf(next[2]) + next[2].length : next[0].length - rawTail.length);
+      // the chapter is the first digits (the connector has none); the verse is looked for after the chapter, so a verse that repeats a digit of it is not found inside it
+      const chapterAt = next[0].indexOf(next[1]);
+      const verseAt = next[0].indexOf(next[2], chapterAt + next[1].length);
+      const verseEnd = end + (nextLast === undefined && next[4] !== undefined ? verseAt + next[2].length : next[0].length - rawTail.length);
       const tail = beforeBook(text, verseEnd, rawTail);
-      const itemAt = end + next[0].indexOf(next[1]);
+      const itemAt = end + chapterAt;
       found.push(make(`${nextHead}:${next[2]}${nextLast === undefined ? '' : next[3]}`, nextChapter, Number(next[2]), itemAt, verseEnd, nextLast));
       listed(verseEnd, tail, nextHead, nextChapter);
       end = verseEnd + tail.length;
