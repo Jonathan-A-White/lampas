@@ -103,7 +103,14 @@ describe("the migration of today's single devotional", () => {
     expect(slots.midday.on).toBe(false);
   });
 
+  it('writes nothing on a device that holds no devotional setting (its Morning is the default, its other slots read Off)', async () => {
+    expect(await migrateDevotionalSlots()).toBe(false);
+    expect(await settingsTable()).toEqual([]);
+    expect((await getSlots()).midday).toEqual(startingSlot(false));
+  });
+
   it('run twice changes nothing more, and leaves a slot he turned On alone', async () => {
+    await db.settings.put({ key: 'devotional', value: RANDOM });
     expect(await migrateDevotionalSlots()).toBe(true);
     const once = await settingsTable();
     expect(await migrateDevotionalSlots()).toBe(false);
