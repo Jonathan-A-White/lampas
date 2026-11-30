@@ -365,7 +365,9 @@ export function deriveBook(
   const checked = checkAgreement(words, layers, { names: index.names, parse: parsed, governs: parser.governs, genders: (lemma) => [...(parser.ntPos.get(lemma) ?? [])].filter((k) => k.startsWith('N:')).map((k) => k.slice(2)) });
   // readings a rule can add to a word still waiting (complete.ts): after the check, so no word's answer changes
   const formOfRef = new Map(words.map((w) => [w.ref, w.form]));
-  const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser);
+  // the names (a capital that opens no clause: a letter name that is a clause of its own is not read) and the parser's candidates for the spellings the Septuagint prefers (complete.ts, 'shapeReadings', 'fromTheForm')
+  const capitalRefs = new Set(words.filter((w, i) => isCapital(w.form) && !opensClause(words, i)).map((w) => w.ref));
+  const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), parsed });
   return { book: book.toLowerCase(), words, signs, ...split(completed), beforeCheck: split(layers), agreement: checked.stats, parser, ...(morpheus ? { morpheusWords: layers.filter((w) => w.notes.some((n) => n === NOTE_MORPHEUS || n === NOTE_MORPHEUS_OVER || n === NOTE_MORPHEUS_BESIDE)).length } : {}) };
 }
 

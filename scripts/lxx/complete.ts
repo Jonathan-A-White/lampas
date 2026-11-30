@@ -16,10 +16,14 @@
 //   6. the personal pronoun beside TAGNT's possessive (story mw-u2w5klk.391; `PERSONAL_PRONOUNS`): TAGNT tags ἐμοῦ and μου S-1SGSN (ἐγώ) in all its 114 words, so the layers offer no P-1GS, and
 //      the Septuagint's ἐμοῦ, μου, σου are the personal pronoun as often (the choices guessed P-1GS 85 times). Story mw-u2w5klk.393: `ἐγώ S-1SGSN` is then listed as `ἐγώ P-1GS`
 //      with its count (`personal`), for the lemma ἐγώ with a possessive tag is no reading (the possessive is ἐμός); a shipped choice that names the old code still settles its word (choices.ts), so the settled words are as they were.
+//   7. the shape readings (story mw-u2w5klk.380; `shapeReadings`, `fromTheForm`): the neuter plural nominative beside an accusative alone (ἰσχυρά, κατακεκαλυμμένα), the cases an indeclinable noun lacks (μάννα),
+//      a neuter in -ον that TBESG heads with -ος (κεφάλαιον, listed under the lemma κεφάλαιος), the feminine of a two-ending adjective (ἀκάθαρτος), a name's capital (Θαρσείς, not θαρσέω) and nominative (Μαχμάς),
+//      and, for a word with no candidate, the reading under the spelling the Septuagint prefers (ἐνκαταλείψω for ἐγκαταλείψω), a name from its form, and the paradigm's perfect participle (κατακεκαλυμμένα),
+//      second aorist subjunctive (φύγῃ), aorist passive indicative beside the subjunctive (παροξύνθη) and first aorist middle imperative (ἐπιμαρτύρασθε). All beside the candidates, as the rest.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, type MorpheusCache } from './morpheus';
-import type { Parser } from './parser';
+import { formNameCandidates, formNameLemma, isCapital, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
 
@@ -28,6 +32,12 @@ const VIA_MORPHEUS = 'Morpheus: the second method, a build tool';
 export const VIA_VOCATIVE = 'the vocative beside the nominative: the same form in the plural and in the neuter';
 export const VIA_FEMININE = 'the feminine beside the masculine: the Septuagint writes this noun feminine';
 export const VIA_PRONOUN = 'the personal pronoun for the possessive code: TAGNT tags the stressed and the weak form of the genitive as the possessive';
+export const VIA_NEUTER_PLURAL = 'the neuter plural nominative beside the accusative: the same form';
+export const VIA_INDECLINABLE = 'an indeclinable noun: the same form in every case';
+export const VIA_NEUTER_ON = 'a neuter in -ον that TBESG heads with -ος: the neuter is the lemma in -ον';
+export const VIA_TWO_ENDING = 'the feminine of an adjective with two endings: the masculine form';
+export const VIA_NAME = 'a name written with a capital mid-clause: its own lemma, with the capital';
+export const VIA_RESPELLED = 'the Septuagint spelling for the New Testament one: the form read as respelled';
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
 
 /** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3). By bare letters. */
@@ -144,6 +154,64 @@ function futureStems(stem: string): string[] {
   return [];
 }
 
+/** The endings the aorist passive indicative and subjunctive share in bare letters (-θη, -θης, -θητε), with the person. */
+const PASSIVE_AORIST_ENDINGS: ReadonlyArray<readonly [string, string]> = [['θη', '3S'], ['θησ', '2S'], ['θητε', '2P']];
+
+/** The endings of the perfect middle/passive participle in bare letters (final sigma σ), each with the cases, numbers and genders the ending is. */
+const PERFECT_PARTICIPLE_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['μενοσ', ['NSM']], ['μενε', ['VSM']], ['μενου', ['GSM', 'GSN']], ['μενω', ['DSM', 'DSN']], ['μενον', ['ASM', 'NSN', 'ASN', 'VSN']], ['μενοι', ['NPM', 'VPM']],
+  ['μενων', ['GPM', 'GPF', 'GPN']], ['μενοισ', ['DPM', 'DPN']], ['μενουσ', ['APM']], ['μενη', ['NSF', 'VSF', 'DSF']], ['μενησ', ['GSF']], ['μενην', ['ASF']],
+  ['μεναι', ['NPF', 'VPF']], ['μεναισ', ['DPF']], ['μενασ', ['APF']], ['μενα', ['NPN', 'VPN', 'APN']],
+];
+
+/** The present stems a perfect stem's last letter can come from, as the endings of the verb (καλυμμ- is καλυπτ-/καλυβ-, πεισμ- is πειθ-, πλεγμ- is πλεκ-). */
+const PERFECT_STEM_ENDINGS: Readonly<Record<string, readonly string[]>> = {
+  μ: ['πτω', 'πω', 'βω', 'φω'],
+  σ: ['θω', 'τω', 'δω', 'ζω', 'σω'],
+  γ: ['γω', 'κω', 'χω', 'ττω', 'σσω', 'ζω'],
+  κ: ['κω', 'χω', 'γω'],
+  χ: ['χω', 'κω', 'γω'],
+  ρ: ['ρω'],
+  ν: ['νω'],
+  λ: ['λω'],
+};
+
+/** The lemmas, as TBESG has them, a perfect participle's stem (the form without its -μεν- ending, bare) can be the perfect of: the reduplication (κε-) is taken off, and the stem's end read as each present stem it can be. */
+function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
+  const vowels = 'αεηιουω';
+  const last = stem.slice(-1);
+  const bases: string[] = [];
+  if (PERFECT_STEM_ENDINGS[last]) for (const e of PERFECT_STEM_ENDINGS[last]) bases.push(`${stem.slice(0, -1)}${e}`);
+  if (vowels.includes(last)) {
+    bases.push(`${stem}ω`);
+    if (last === 'η') bases.push(`${stem.slice(0, -1)}εω`, `${stem.slice(0, -1)}αω`);
+    if (last === 'ω') bases.push(`${stem.slice(0, -1)}οω`);
+  }
+  const lemmas: string[] = [];
+  for (const base of bases) {
+    const spellings = [base];
+    // the reduplication: a consonant and ε (κε-, πε-, λε-), after a prefix or at the start
+    for (let i = 0; i + 1 < base.length; i++) if (!vowels.includes(base[i]) && base[i + 1] === 'ε') spellings.push(`${base.slice(0, i)}${base.slice(i + 2)}`);
+    for (const spelling of spellings) {
+      const lemma = verbOf(lexicon, spelling);
+      if (lemma && !lemmas.includes(lemma)) lemmas.push(lemma);
+    }
+  }
+  return lemmas;
+}
+
+/** The verbs whose second aorist stem the ending rules cannot guess (bare present, bare aorist stem); a compound is the verb with a prefix (ἐκφύγῃ). */
+const SECOND_AORIST_STEMS: ReadonlyArray<readonly [string, string]> = [
+  ['φευγω', 'φυγ'], ['λειπω', 'λιπ'], ['λαμβανω', 'λαβ'], ['βαλλω', 'βαλ'], ['ευρισκω', 'ευρ'], ['εχω', 'σχ'], ['πιπτω', 'πεσ'], ['ερχομαι', 'ελθ'], ['αγω', 'αγαγ'],
+  ['αποθνησκω', 'αποθαν'], ['οραω', 'ιδ'], ['λεγω', 'ειπ'], ['κραζω', 'κραγ'], ['πασχω', 'παθ'], ['τυγχανω', 'τυχ'], ['μανθανω', 'μαθ'], ['γινομαι', 'γεν'],
+];
+
+/** The second aorist subjunctive's endings in bare letters (the circumflexed -ῃ is -η), with the parsings of each: the active and the middle (the second person singular is the middle's -ῃ). */
+const SECOND_AORIST_SUBJUNCTIVE: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['ω', ['V-2AAS-1S']], ['ησ', ['V-2AAS-2S']], ['η', ['V-2AAS-3S', 'V-2AMS-2S']], ['ωμεν', ['V-2AAS-1P']], ['ητε', ['V-2AAS-2P']], ['ωσιν', ['V-2AAS-3P']], ['ωσι', ['V-2AAS-3P']],
+  ['ωμαι', ['V-2AMS-1S']], ['ηται', ['V-2AMS-3S']], ['ωμεθα', ['V-2AMS-1P']], ['ησθε', ['V-2AMS-2P']], ['ωνται', ['V-2AMS-3P']],
+];
+
 /** The nth reading of a verb TBESG has with these bare letters, as its NFC lemma; undefined when TBESG has no such verb. */
 const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.get(bare)?.find((e) => e.pos.includes('V'))?.lemma;
 
@@ -205,6 +273,12 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     // 8. an adjective's genitive plural is one form in all three genders (πονηρῶν)
     const gp = /^A-GP([MFN])$/.exec(c.morph);
     if (gp) for (const gender of 'MFN') if (gender !== gp[1]) offer(c.lemma, `A-GP${gender}`);
+    // 8b. the aorist passive's indicative and subjunctive are one form without accent and iota subscript (παροξύνθη, παροξυνθῇ; -θης, -θητε)
+    for (const [ending, person] of PASSIVE_AORIST_ENDINGS) {
+      if (!bare.endsWith(ending)) continue;
+      if (tail === `APS-${person}`) offer(c.lemma, `V-API-${person}`);
+      if (tail === `API-${person}`) offer(c.lemma, `V-APS-${person}`);
+    }
   }
   // 9. the future middle of a verb the candidates read as a present: ἀποδώσομαι (-δίδωμι), ἐπιβλέψομαι (the stem takes -σ-, ψ, ξ)
   for (const lemma of verbs) {
@@ -212,20 +286,48 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     const stems = letters.endsWith('διδωμι') ? [`${letters.slice(0, -6)}δωσ`] : letters.endsWith('ω') ? futureStems(letters.slice(0, -1)) : [];
     for (const stem of stems) for (const [ending, person] of FUTURE_ENDINGS) if (bare === `${stem}${ending}`) offer(lemma, `V-FMI-${person}`);
   }
+
+  // 10. the perfect middle/passive participle of a verb TBESG has (κατακεκαλυμμένα, κεκαλυμμένος): the stem is the lemma's with its reduplication and its consonant joined to -μ- (καλυπτ- > καλυμμ-)
+  for (const [ending, cases] of PERFECT_PARTICIPLE_ENDINGS) {
+    if (!bare.endsWith(ending)) continue;
+    for (const lemma of perfectParticipleLemmas(bare.slice(0, -ending.length), lexicon)) {
+      for (const cng of cases) for (const voice of 'PM') offer(lemma, `V-R${voice}P-${cng}`);
+    }
+    break;
+  }
+  // 11. the second aorist subjunctive of a verb whose aorist stem the rules cannot guess (φύγῃ, λάβῃ, ἴδῃ), with its compounds
+  for (const [lemmaBare, stem] of SECOND_AORIST_STEMS) {
+    for (const [ending, morphs] of SECOND_AORIST_SUBJUNCTIVE) {
+      if (!bare.endsWith(`${stem}${ending}`)) continue;
+      const prefix = bare.slice(0, -(stem.length + ending.length));
+      if (prefix.length === 1) continue;
+      const lemma = verbOf(lexicon, `${prefix}${lemmaBare}`);
+      for (const morph of morphs) offer(lemma, morph);
+    }
+  }
+  // 12. the first aorist middle imperative second plural of a verb in -ομαι (ἐπιμαρτύρασθε)
+  if (bare.endsWith('ασθε')) offer(verbOf(lexicon, `${bare.slice(0, -4)}ομαι`), 'V-AMM-2P');
   return { add, drop };
 }
 
 const beside = (lemma: string, morph: string, via: string, source?: 'morpheus'): WordCandidate => ({ lemma, morph, support: 0, share: 0, via: [via], beside: true, ...(source ? { source } : {}) });
 
 /** The words after the pending ones have been offered what a rule can add (`formOf` is the Greek form of a word's reference; `morpheus` the book's cache, when there is one). */
-export function completeReadings(outs: readonly Out[], formOf: (ref: string) => string, morpheus?: MorpheusCache, parser?: Pick<Parser, 'lexicon' | 'ntPos'>): Out[] {
+export function completeReadings(
+  outs: readonly Out[],
+  formOf: (ref: string) => string,
+  morpheus?: MorpheusCache,
+  parser?: Pick<Parser, 'lexicon' | 'ntPos'>,
+  context: CompleteContext = {},
+): Out[] {
   return outs.map((word) => {
     if (!isPending(word)) return word;
-    if (word.candidates.length === 0) return parser ? withParadigm(word, [], formOf(word.ref), parser) : word;
-    const candidates = parser ? tidy(word.candidates, formOf(word.ref), parser) : [...word.candidates];
+    if (word.candidates.length === 0 && !parser) return word;
+    const form = formOf(word.ref);
+    const candidates = word.candidates.length === 0 ? fromTheForm(word.ref, form, context) : parser ? tidy(word.candidates, form, parser) : [...word.candidates];
     const has = (morph: string): boolean => candidates.some((c) => c.morph === morph);
     const known = morpheus?.get(morpheusKey(formOf(word.ref)));
-    if (known && known.analyses.length && !word.candidates.some((c) => c.source === 'morpheus')) {
+    if (known && known.analyses.length && word.candidates.length > 0 && !word.candidates.some((c) => c.source === 'morpheus')) {
       // on a word the New Testament shows, only a reading of a lemma the word already has (ταλαίπωρος, a two-ending adjective, beside its feminine): its counts are better than a second method's
       const unshown = unattested(word);
       const lemmas = new Set(word.candidates.map((c) => bareOf(c.lemma)));
@@ -241,6 +343,9 @@ export function completeReadings(outs: readonly Out[], formOf: (ref: string) => 
       if (added.length && candidates.every((c) => c.analogy)) candidates.unshift(...added);
       else candidates.push(...added);
     }
+    // the readings of a form's shape (story mw-u2w5klk.380): before the vocative, which follows from the nominative
+    const shaped = shapeReadings(candidates, form, word.ref, parser, context);
+    candidates.splice(0, candidates.length, ...shaped);
     for (const c of [...candidates]) {
       const cng = cngOf(c.morph);
       if (!cng || cng[0] !== 'N' || !(cng[1] === 'P' || cng[2] === 'N')) continue;
@@ -255,6 +360,123 @@ export function completeReadings(outs: readonly Out[], formOf: (ref: string) => 
     }
     return parser ? withParadigm(word, personal(candidates), formOf(word.ref), parser) : changed(word, personal(candidates));
   });
+}
+
+/** What the derivation lets the listing ask of the rest of it (derive.ts gives both; a test may give either). */
+export interface CompleteContext {
+  /** whether a word's capital is a name's: written with a capital that does not open a clause (the capital rule's own test) */
+  capital?: (ref: string) => boolean;
+  /** the ending rules' candidates for a form, for the spelling the Septuagint prefers */
+  parsed?: (form: string) => ReadonlyArray<Candidate>;
+}
+
+/** A form in lower case, its grave an acute and in NFC: the spelling a lemma is written in, for comparing a form with a lemma. */
+const plain = (s: string): string => s.normalize('NFD').replaceAll('̀', '́').normalize('NFC').toLowerCase();
+
+const lemmaWithCapital = (lemma: string): string => {
+  const [first, ...rest] = [...lemma.normalize('NFC')];
+  return (first.toUpperCase() + rest.join('')).normalize('NFC');
+};
+
+/**
+ * The spellings the Septuagint writes where the New Testament does not (Joshua's no-candidate words): the nasal not assimilated before a stop (ἐνκαταλείψω, συνκαταμιγῆτε, ἐνπυρισμός for ἐγκ-, συγκ-, ἐμπ-), the
+ * numerals' τεσσερ- for τεσσαρ-, and the aorist in -οσαν (ἐφάγοσαν, ἴδοσαν, the second aorist's -ον with the third person's -σαν). `third` marks the last: only the third plural of what the form respelled reads.
+ */
+export function respellings(form: string): Array<{ form: string; third?: true }> {
+  const d = form.normalize('NFD');
+  const out: Array<{ form: string; third?: true }> = [];
+  const add = (spelled: string, third?: true): void => {
+    const f = spelled.normalize('NFC');
+    if (f !== form.normalize('NFC') && !out.some((o) => o.form === f)) out.push({ form: f, ...(third ? { third } : {}) });
+  };
+  const assimilated = d.replace(/ν(?=[κγξχ])/gu, 'γ').replace(/ν(?=[πβφψμ])/gu, 'μ');
+  if (assimilated !== d) add(assimilated);
+  if (/τεσσερ/iu.test(d)) add(d.replace(/(τεσσ)ερ/iu, '$1αρ'));
+  if (/οσαν$/u.test(d)) add(d.replace(/οσαν$/u, 'ον'), true);
+  return out;
+}
+
+/**
+ * The readings of a word with no candidate that its form gives (story mw-u2w5klk.380): the candidates of a respelling (`respellings`), and, for a name (a capital that does not open a clause), the form as the
+ * lemma of a name a Hebrew name's ending makes indeclinable (formNameLemma) or a Greek nominative in -ς (Μαχμάς, Λαχείς) or in -είν (Σαττείν). Each beside, none settles the word.
+ */
+function fromTheForm(ref: string, form: string, context: CompleteContext): WordCandidate[] {
+  for (const r of respellings(form)) {
+    const found = (context.parsed?.(r.form) ?? []).filter((c) => !r.third || (c.morph.startsWith('V-') && /-(1S|3P)$/.test(c.morph)));
+    if (found.length === 0) continue;
+    const seen = new Set<string>();
+    const out: WordCandidate[] = [];
+    for (const c of found) {
+      const morph = r.third ? c.morph.replace(/-(1S|3P)$/, '-3P') : c.morph;
+      if (seen.has(`${c.lemma}|${morph}`)) continue;
+      seen.add(`${c.lemma}|${morph}`);
+      out.push({ lemma: c.lemma, morph, support: c.support, share: c.share, via: [...c.via, VIA_RESPELLED], beside: true });
+    }
+    return out;
+  }
+  if (!context.capital?.(ref)) return [];
+  const f = form.normalize('NFC');
+  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 3) return [];
+  const lemma = formNameLemma(f) ?? (/[ςν]$/u.test(f) ? f.normalize('NFD').replaceAll('̀', '́').normalize('NFC') : undefined);
+  if (!lemma) return [];
+  const via = [VIA_NAME_FORM];
+  // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender
+  const readings = lemma.endsWith('ς') ? [{ lemma, morph: 'N-NSM' }, { lemma, morph: 'N-NSF' }] : /[εὲέ][ιὶί]ν$/u.test(f) || formNameLemma(f) ? formNameCandidates(lemma) : [];
+  return readings.map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
+}
+const VIA_NAME_FORM = 'a name no lexicon has: the form itself as the lemma, a Greek nominative or a Hebrew name\'s ending';
+
+/**
+ * The readings a form's shape gives beside the candidates it has (story mw-u2w5klk.380; the cases are in the header, 7): the neuter plural nominative beside the accusative (ἰσχυρά, κατακεκαλυμμένα, ἔργα), the cases of
+ * an indeclinable noun (μάννα is N-ASN and N-GSN in the New Testament: also the nominative, dative and vocative), the neuter in -ον TBESG heads with -ος (κεφάλαιον, ἱλαστήριον), the feminine of a two-ending
+ * adjective (ἀκάθαρτος), the capital of a name TBESG gives no part of speech and no verb its letters spell (Θαρσεὶς, not θαρσεῖς), and a name's nominative (Μαχμάς beside Morpheus's accusative plural).
+ * Those that add are beside, so no choice that named a candidate before is refused; only the θαρσείς in lower case gives way to the name that is the word's.
+ */
+function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: string, parser: Pick<Parser, 'lexicon' | 'ntPos'> | undefined, context: CompleteContext): WordCandidate[] {
+  let out = [...candidates];
+  const owned = (lemma: string, morph: string): boolean => out.some((c) => c.morph === morph && c.lemma === lemma);
+  const entriesOf = (lemma: string): LexEntry[] => (parser?.lexicon.get(bareOf(lemma)) ?? []).filter((e) => e.lemma === lemma);
+  const letters = bareOf(form);
+  // a name written with a capital mid-clause: TBESG's lemma without a part of speech is the name itself; the verb its letters also spell (θαρσεῖς) is not read
+  if (parser && context.capital?.(ref)) {
+    const named = out.filter((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && plain(c.lemma) === plain(form) && !parser.ntPos.has(c.lemma) && entriesOf(c.lemma).length > 0 && entriesOf(c.lemma).every((e) => !e.pos));
+    if (named.length) out = named.map((c) => ({ ...c, lemma: lemmaWithCapital(c.lemma), via: [...(c.via ?? []), VIA_NAME] }));
+    for (const c of [...out]) {
+      const cng = cngOf(c.morph);
+      if (!cng || !c.morph.startsWith('N-') || !isCapital(c.lemma) || plain(c.lemma) !== plain(form)) continue;
+      const nominative = withCng(c.morph, `NS${cng[2]}`);
+      if (!owned(c.lemma, nominative)) out.push(beside(c.lemma, nominative, VIA_NAME));
+    }
+  }
+  // an indeclinable noun: the form is its lemma, and a case no declined noun has (genitive, dative) says it does not decline: every case of its genders
+  const same = out.filter((c) => /^N-[NGDAV]S[MFN]$/.test(c.morph) && plain(c.lemma) === plain(form));
+  const doesNotDecline = same.filter((c) => /^N-[GD]/.test(c.morph));
+  for (const c of doesNotDecline) {
+    for (const k of 'NGDAV') if (!owned(c.lemma, `N-${k}S${c.morph.slice(-1)}`)) out.push(beside(c.lemma, `N-${k}S${c.morph.slice(-1)}`, VIA_INDECLINABLE));
+  }
+  // the neuter TBESG heads with -ος (κεφάλαιος G:N-N, `-αιον, τό`; ἐφόδιος, ἐξόδιος): the form in -ον is also the lemma in -ον, beside the lemma in -ος (a choice that names it, as the rows of Deuteronomy do, still finds it)
+  if (parser) {
+    for (const c of [...out]) {
+      if (!/^N-[NAV]SN$/.test(c.morph) || !/ιος$/.test(c.lemma) || !entriesOf(c.lemma).some((e) => /N-N/.test(e.pos)) || letters !== `${bareOf(c.lemma).slice(0, -2)}ον`) continue;
+      const lemma = `${c.lemma.slice(0, -2)}ον`.normalize('NFC');
+      if (!owned(lemma, c.morph)) out.push({ ...c, lemma, via: [VIA_NEUTER_ON], beside: true });
+    }
+  }
+  for (const c of [...out]) {
+    const cng = cngOf(c.morph);
+    if (!cng) continue;
+    // the neuter plural nominative is the accusative's form
+    if (cng === 'APN' && /^([NA]-|V-[^-]*P-)/.test(c.morph)) {
+      const nominative = withCng(c.morph, 'NPN');
+      if (!owned(c.lemma, nominative)) out.push(beside(c.lemma, nominative, VIA_NEUTER_PLURAL));
+    }
+    // an adjective with two endings has no feminine of its own: the masculine's form is the feminine's
+    if (parser && c.morph.startsWith('A-') && cng[2] === 'M' && entriesOf(c.lemma).some((e) => e.twoEnding)) {
+      const feminine = withCng(c.morph, `${cng.slice(0, 2)}F`);
+      if (!owned(c.lemma, feminine)) out.push(beside(c.lemma, feminine, VIA_TWO_ENDING));
+    }
+  }
+  return out;
 }
 
 const changed = (word: PendingWord, candidates: WordCandidate[]): PendingWord =>
