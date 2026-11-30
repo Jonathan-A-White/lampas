@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.442
+_2026-11-30_
+- Fixed: Conversations now lists your talks on Old Testament chapters, not only the New Testament's.
+
 ## 0.7.438
 _2026-11-28_
 - Fixed: the Logos books group in the sermon sources list no longer says its books open at the verse you are reading; it says a book is offered where its sermons are known.
