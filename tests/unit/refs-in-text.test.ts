@@ -330,3 +330,29 @@ describe('a chapter alone before a count or quantity word is plain English (mw-5
     expect(shared('Mark 5 says')).toEqual(['Mark.5']);
   });
 });
+
+describe('a same-book next chapter after a connector keeps its verse range (mw-fnvjof.17.368)', () => {
+  const spans = (text: string, semicolons = true) => referenceSpans(text, { semicolons }).map((r) => [text.slice(r.start, r.end), r.ref, r.lastVerse]);
+  const CONNECTORS = [' and ', ', ', ' or ', ', and ', ', or ', '; ', '; and ', ' then ', ', then ', ' also ', ', also ', ' and also '];
+
+  it.each(CONNECTORS)('"Isaiah 30:31-33%s31:8-9": the second reference is Isaiah 31:8-9 whole', (connector) => {
+    const text = `Isaiah 30:31-33${connector}31:8-9`;
+    expect(spans(text), text).toEqual([['Isaiah 30:31-33', 'Isa.30.31', 33], ['31:8-9', 'Isa.31.8', 9]]);
+  });
+
+  it('reads an en dash, a verse list after it and a single verse', () => {
+    expect(spans('Isaiah 30:31-33 and 31:8–9')).toEqual([['Isaiah 30:31-33', 'Isa.30.31', 33], ['31:8–9', 'Isa.31.8', 9]]);
+    expect(spans('Isaiah 30:31, 31:8-9, 12')).toEqual([['Isaiah 30:31', 'Isa.30.31', undefined], ['31:8-9', 'Isa.31.8', 9], ['12', 'Isa.31.12', undefined]]);
+    expect(spans('Isaiah 30:31 and 31:8')).toEqual([['Isaiah 30:31', 'Isa.30.31', undefined], ['31:8', 'Isa.31.8', undefined]]);
+  });
+
+  it('goes on after a connector only when asked, as with a semicolon, and not into a chapter the book lacks', () => {
+    expect(spans('Isaiah 30:31-33 and 31:8-9', false)).toEqual([['Isaiah 30:31-33', 'Isa.30.31', 33]]);
+    expect(spans('Isaiah 30:31 and 99:8-9')).toEqual([['Isaiah 30:31', 'Isa.30.31', undefined]]);
+  });
+
+  it('does not take a verse list item, a numbered book or a time for a next chapter', () => {
+    expect(spans('Romans 8:28 and 31')).toEqual([['Romans 8:28', 'Rom.8.28', undefined]]);
+    expect(spans('Romans 8:1 and 2 Cor 5:17')).toEqual([['Romans 8:1', 'Rom.8.1', undefined], ['2 Cor 5:17', '2Cor.5.17', undefined]]);
+  });
+});

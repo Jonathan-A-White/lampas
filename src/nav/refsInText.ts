@@ -83,9 +83,10 @@ export interface ReferenceSpan extends FoundReference {
   end: number;
 }
 
-// A verse list's next chapter after a ';' ('Romans 8:1; 10:9-10'): the same book, a new chapter and verse, a range and a list of more verses.
+// A verse list's next chapter after a ';' ('Romans 8:1; 10:9-10') or after ',' or 'and', 'or', 'then', 'also' ('Isaiah 30:31-33 and 31:8-9', mw-fnvjof.17.368): the same book, a new
+// chapter and verse (the colon tells it from a verse of the list), a range and a list of more verses.
 const AFTER_SEMICOLON = new RegExp(
-  String.raw`\s*;\s*(\d+)\s*:\s*(\d+)(\s*[-–]\s*(\d+)${ENDS_VERSE})?((?:\s*,\s*\d+(?!\s*[:\d])(?:\s*[-–]\s*\d+${ENDS_VERSE})?)*)`,
+  String.raw`(?:\s*[;,]\s*(?:(?:and|or|then|also)\s+)*|\s+(?:(?:and|or|then|also)\s+)+)(\d+)\s*:\s*(\d+)(\s*[-–]\s*(\d+)${ENDS_VERSE})?((?:\s*,\s*\d+(?!\s*[:\d])(?:\s*[-–]\s*\d+${ENDS_VERSE})?)*)`,
   'y',
 );
 

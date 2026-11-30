@@ -109,6 +109,8 @@ const CONTEXT = /(\b(?:[Cc]hapters?|[Cc]hs?\.|[Vv]erses?|[Vv]v?\.)\s?(?=\d))|(\b
 const ITEM = /(\d{1,3})(?:\s?(?:to|through|[-–])\s?(\d{1,3}))?(?!\d)/y;
 const SEPARATOR = /\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+/y;
 const SEPARATOR_ONLY = /^(?:\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)$/;
+// What may stand between a verse and a 'chapter:verse' of the same book that follows: ';' or ',' (each with 'and', 'or', 'then', 'also' after it), or those words alone ('Isaiah 30:31-33 and 31:8-9').
+const NEXT_CHAPTER_GAP = /^(?:\s*[;,]\s*(?:(?:and|or|then|also)\s+)*|\s+(?:(?:and|or|then|also)\s+)+)$/;
 const CONNECTOR = /\b(?:in|see|from|through|compare|cf\.?|also|and|or|to)\s*$/i;
 // What may follow a number that is a reference and not a count ('3 times'), a year or a list's '1.': the end of the text, a punctuation mark, or a word that goes on with the sentence.
 const FOLLOW = /^(?:\.?\s*$|\s*[,;:)\]—–-]|\s+(?:and|or|to|through|with|but|where|which|is|are|was|were|as|for|from|also|then|says|shows|speaks|begins|opens|gives|has|have|in|on|the|that)\b)/;
@@ -213,17 +215,18 @@ export function referencesIn(text: string, context: ReferenceContext = newRefere
     const chain = context.chain;
     context.chain = false;
     if (book === undefined) continue;
-    const goesOn = chain && SEPARATOR_ONLY.test(gap);
-    if (!goesOn && !(context.fresh && CONNECTOR.test(gap))) continue;
     const chapterVerse = m[5] !== undefined;
-    const reachesTo = chapterVerse ? null : /^\s?(?:to|through|[-–])\s?(\d{1,3})(?!\d)/.exec(text.slice(ev.end));
-    const range = reachesTo !== null && Number(reachesTo[1]) > Number(m[4]);
+    const goesOn = chain && (SEPARATOR_ONLY.test(gap) || (chapterVerse && NEXT_CHAPTER_GAP.test(gap)));
+    if (!goesOn && !(context.fresh && CONNECTOR.test(gap))) continue;
+    // a verse range follows a chapter:verse by its dash alone ('31:8-9'); a chapter range also by 'to' or 'through'
+    const reachesTo = (chapterVerse ? /^\s?[-–]\s?(\d{1,3})(?!\d)/ : /^\s?(?:to|through|[-–])\s?(\d{1,3})(?!\d)/).exec(text.slice(ev.end));
+    const range = reachesTo !== null && Number(reachesTo[1]) > Number(chapterVerse ? m[5] : m[4]);
     const end = ev.end + (range && reachesTo ? reachesTo[0].length : 0);
     if (!FOLLOW.test(text.slice(end))) continue;
     const numbers = range && reachesTo ? `${m[4]}-${reachesTo[1]}` : m[4];
     const verse = context.kind === 'verse' || (!goesOn && context.kind === 'chapter-ref');
     let hit: FoundReference | null;
-    if (chapterVerse) hit = leaning(text, ev.start, end, `${book} ${m[4]}:${m[5]}`);
+    if (chapterVerse) hit = leaning(text, ev.start, end, `${book} ${m[4]}:${range && reachesTo ? `${m[5]}-${reachesTo[1]}` : m[5]}`);
     else if (verse && context.chapter !== undefined) hit = leaning(text, ev.start, end, `${book} ${context.chapter}:${numbers}`);
     else hit = verse ? null : leaning(text, ev.start, end, `${book} ${numbers}`);
     if (leant(hit, chapterVerse ? Number(m[4]) : verse ? (context.chapter as number) : Number(m[4]), chapterVerse || verse ? 'verse' : 'chapter')) {
