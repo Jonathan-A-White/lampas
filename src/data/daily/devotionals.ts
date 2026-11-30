@@ -143,7 +143,7 @@ export const canDrawAnother = (current: string, ticked: readonly string[], rephi
 
 // --- Devotional slots (mw-r9xo1pj.20, slice 1 of 3 of mw-r9xo1pj.12) -------------------------------------------------------------------------
 
-/** The three times of day a devotional may be set for. PROVISIONAL (the Governor to confirm, mw-r9xo1pj.12). */
+/** The three times of day a devotional may be set for. Three is the Mayor's choice, which the Governor has yet to confirm (mw-r9xo1pj.12). */
 export const SLOT_IDS = ['morning', 'midday', 'evening'] as const;
 export type SlotId = (typeof SLOT_IDS)[number];
 
