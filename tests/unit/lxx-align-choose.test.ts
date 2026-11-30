@@ -440,7 +440,8 @@ describe('the suspect pairs of a chapter: listed, answered by ok or fix, and ref
     const out = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 ok @2'), runRows, []);
     expect(out.rows).toEqual([]);
     expect(out.offences).toHaveLength(1);
-    expect(out.offences[0]).toContain("Gen.27:12 @3 'when' (function:");
+    expect(out.offences[0]).toContain("Gen.27:12 @3 'when' ");
+    expect(out.offences[0]).toContain('function:');
     expect(out.offences[0]).toContain("write 'Gen.27:12 ok @3'");
     const none = checkSuspectAnswers(fixture(), suspects(), [], runRows, []);
     expect(none.offences).toHaveLength(2);
@@ -474,7 +475,8 @@ describe('the suspect pairs of a chapter: listed, answered by ok or fix, and ref
   it('refuses an ok on a Greek word that has no suspect pair, naming the verse\'s own', () => {
     const out = checkSuspectAnswers(fixture(), suspects(), answer('Gen.27:12 ok @2,3,4'), runRows, []);
     expect(out.rows).toEqual([]);
-    expect(out.offences.join('\n')).toContain('Gen.27:12 ok @4: no suspect pair of the aligner on Greek word 4 of this verse (its suspect pairs are @2, @3)');
+    expect(out.offences.join('\n')).toContain('Gen.27:12 ok @4: no suspect pair of the aligner on Greek word 4 of this verse');
+    expect(out.offences.join('\n')).toContain('its suspect pairs are @2, @3');
   });
 
   it('keeps the file\'s fix rows and the ok rows still suspect when a session leaves them out, drops an ok whose pair is gone, and lets a session fix of the same English replace the kept one', () => {
@@ -494,12 +496,14 @@ describe('the suspect pairs of a chapter: listed, answered by ok or fix, and ref
     const chapter = fixture();
     const view = { suspects: suspects(), rows: [] as ModelRow[] };
     const listed = listRemainders(chapter, [], view);
-    expect(listed).toContain('  SUSPECT @2 Peradventure ↔ ψηλαφήσῃ (place:');
-    expect(listed).toContain('  SUSPECT @3 when ↔ αὐτοῦ (function:');
+    expect(listed).toContain('  SUSPECT @2 Peradventure ↔ ψηλαφήσῃ ');
+    expect(listed).toContain('place: by place');
+    expect(listed).toContain('  SUSPECT @3 when ↔ αὐτοῦ ');
+    expect(listed).toContain('function: ');
     expect(listed.split('\n').at(-1)).toBe('suspect pairs: 2 (1 place, 1 function)');
     const answered = listRemainders(chapter, [], { suspects: view.suspects, rows: [{ ref: 'Gen.27:12', run: OK_RUN, text: 'when', g: [3], mark: '', confidence: 0.8 }] });
-    expect(answered).toContain('(function: ');
-    expect(answered).toMatch(/when ↔ αὐτοῦ \(function:[^)]*\) \[ok\]/);
+    expect(answered.split('\n').find((l) => l.includes('when ↔ αὐτοῦ'))).toMatch(/\[ok\]$/);
+    expect(answered.split('\n').find((l) => l.includes('Peradventure ↔'))).not.toMatch(/\[ok\]$/);
     expect(answered.split('\n').at(-1)).toBe('suspect pairs: 2 (1 place, 1 function), 1 answered in the chapter\'s file');
     expect(listRemainders({ ...chapter, verses: [] } as Chapter, [], { suspects: [], rows: [] })).toBe('suspect pairs: 0');
     // without a view the listing is as it was
