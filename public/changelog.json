@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.7.454",
+    "date": "2026-12-01",
+    "story": "mw-qtu3zvz.280.25",
+    "kind": "new",
+    "text": "In a chapter's sermon list, the Martyn Lloyd-Jones row now says 'Possibly', with a one-line reason, on 47 chapters an AI model judges he preached; the sourced 'Likely' is unchanged."
+  },
+  {
+    "version": "0.7.454",
+    "date": "2026-12-01",
+    "story": "mw-qtu3zvz.280.27",
+    "kind": "new",
+    "text": "All 18 of Allen Nolan's End Times According to Jesus sermons now show in the Sermons list, 16 of them on Matthew 24, and play in the app."
+  },
+  {
+    "version": "0.7.454",
+    "date": "2026-12-01",
+    "story": "mw-r9xo1pj.37",
+    "kind": "fixed",
+    "text": "Two devotional slots that both pick a random devotional now show two different ones."
+  },
+  {
     "version": "0.7.452",
     "date": "2026-12-01",
     "story": "mw-r9xo1pj.36",

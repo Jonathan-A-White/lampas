@@ -1,5 +1,11 @@
 # What's new
 
+## 0.7.454
+_2026-12-01_
+- New: In a chapter's sermon list, the Martyn Lloyd-Jones row now says 'Possibly', with a one-line reason, on 47 chapters an AI model judges he preached; the sourced 'Likely' is unchanged.
+- New: All 18 of Allen Nolan's End Times According to Jesus sermons now show in the Sermons list, 16 of them on Matthew 24, and play in the app.
+- Fixed: Two devotional slots that both pick a random devotional now show two different ones.
+
 ## 0.7.452
 _2026-12-01_
 - New: You can now ask the tutor to turn the Midday or Evening devotional on or off and to choose which devotional each one shows.
