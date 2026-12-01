@@ -25,7 +25,7 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `sectionHeadings` — Section headings. The Bible's headings above their verses, shown or not.
 - `readingMode` — Reading. Scroll, or turn the pages like a book. Value: "scroll", "pages" (Turn pages).
 - `chapterButtons` — Chapter buttons. The ‹ and › buttons at the end of each chapter. Swipe left or right to change chapter. Value: "show", "hide".
-- `copyReference` — Copy: reference. Where Copy puts the reference, such as Colossians 3:1 (MSB): After, the default; Before; or Off. Value: "after", "before", "off".
+- `copyReference` — Copy: reference. When you copy: the reference after the words, before them, or left out. Value: "after", "before", "off".
 - `copyNumbers` — Copy: verse numbers. Number each verse of a passage or chapter; a single verse never is.
 - `copyLink` — Copy: link. End with the https link that opens it in Lampas; Share sends the link too.
 - `immersiveReader` — Immersive reader. While you read, the top slides away.
@@ -42,7 +42,7 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `weaveOrder` — Order. Lay the woven verse out in the English or in the original word order. Value: "english", "greek" (Original).
 - `variants` — Variants. Where manuscripts differ: Those that change the English keeps readings that change it; All, every one. Value: "off", "english", "all".
 - `variantWitnesses` — Witnesses. Whose readings count. Value: "byz" (Byzantine splits only), "na" (also Nestle-Aland), "ecm" (also ECM).
-- `rp2026English` — English from the 2026 Greek. On shows Lampas’s English, marked RP 2026, where the 2026 Greek changes it.
+- `rp2026English` — English from the 2026 Greek. Show Lampas’s English where the 2026 Greek changes it.
 - `variantLessonsOffer` — Offer the lessons. A card that offers the lessons on variant readings the first time Variants is On.
 - `newWordsADay` — New words a day. How many new words are offered a day. Value: "0" (Off), "3", "5", "10".
 - `pickerGrammar` — New words at. Offer new words by the grammar of their form. Value: "solid" (Solid grammar), "frontier" (Frontier grammar).
@@ -57,8 +57,8 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `bibleVoice` — Bible voice. The MSB read by David, streamed, where Lampas has it; else the phone voice. Value: "msb-david" (Recording (David)), "msb-david-wifi" (Recording on Wi-Fi only), "phone" (Phone voice).
 - `englishVoice`, `greekVoice`, `hebrewVoice` — Phone default lets the phone choose. Only the phone's own pick can be asked for; the other voices are the phone's. Value: "default".
 - `englishRate`, `greekRate`, `hebrewRate` — How fast that language is read aloud; 1 is normal, smaller is slower. Value: a number from 0.5 to 1.5, in steps of 0.1.
-- `pronunciation` — Pronunciation. How Greek and Hebrew are said and respelled, one choice for both. Modern says both the modern way. Value: "modern".
-- `pronunciationSeparate` — Set each language on its own. On shows a Greek pronunciation and a Hebrew pronunciation to choose on their own. Off puts both back on Pronunciation.
+- `pronunciation` — Pronunciation. How Greek and Hebrew are said and spelled out: one way for both. Value: "modern".
+- `pronunciationSeparate` — Set each language on its own. Choose Greek and Hebrew pronunciation separately.
 - `greekPronunciation` — Greek pronunciation. How Greek is pronounced when it is read aloud. Value: "modern" (Modern Greek).
 - `hebrewPronunciation` — Hebrew pronunciation. How Hebrew is pronounced when it is read aloud. Value: "israeli".
 - `englishAccent` — English accent. The English your sound hints and the tutor use. Value: "american", "british", "ipa" (IPA (the standard)).
@@ -83,7 +83,9 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `devotionalRephil` — Brookfield First. Morning RePhil.
 - `morningRephilOrder` — Morning RePhil order. Oldest or newest episode first. Value: "oldest" (Oldest first), "newest" (Newest first).
 - `morningRephilBackup` — When all Morning RePhil are seen. Today shows it instead. Value: any value of `devotional` but "random", "rephil:morning".
-- `todaysDevotional` — Today's devotional. Change only today's devotional. Value: "another", or any value of `devotional` but "random".
+- `slot.midday.on`,`slot.evening.on` — Today holds one.
+- `slot.midday.choice`,`slot.evening.choice` — The one Today shows, or Random. Value: any value of `devotional`.
+- `todaysDevotional` — Today's devotional. Today only. Value: "another", or any value of `devotional` but "random".
 - `dailyTicks` — Tick boxes. Each piece has a tick box.
 - `quizGoal` — Quiz goal. Why you want Quiz me; the tutor quizzes to match. Empty: it asks. Value: text, for example "understanding the passage" (a short phrase in his words, at most 80 characters; "" for none).
 <!-- settings:end -->

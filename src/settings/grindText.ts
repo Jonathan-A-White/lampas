@@ -115,9 +115,10 @@ export const HELP_KEPT: readonly string[] = ['weave'];
  * Weave's grammar level and Tick boxes (mw-rl10piw.9, to keep the room for a new setting): the first's help names its three values, which its Value list gives with their labels, and the second's adds only what its Off does.
  * Morning RePhil order (its help only spells out its two values, which its Value list gives with their labels) and In the draw (its help repeats its row, and the Value note names 'all', 'none' and the ids), and the five Today switches (their help only says their hint again with 'Whether'), to keep the room for When all Morning RePhil are seen (mw-r9xo1pj.2).
  * New words at and Witnesses (mw-qtu3zvz.24, to make room for the ten sermon switches of batch 4): the first's help repeats its row and its Value list, and the second's only spells out its three values, which its Value list gives with their labels.
+ * The Midday and Evening choices, Pronunciation, Set each language on its own, English from the 2026 Greek and Copy: reference (mw-r9xo1pj.36, to make room for the four slot keys): the first's help only says again what its row and Value list say, and the others' only spell out their On and Off and their one value.
  * New words a day and Offer the lessons (mw-qtu3zvz.20, to make room for the six sermon switches of batch 3): the first's help only spells out what its Value list says (0 offers none), and the second's repeats its row, whose On and Off say the rest.
  */
-const HINT_ONLY: readonly string[] = ['devotional', 'layout', 'weaveGrammar', 'dailyTicks', 'morningRephilOrder', 'devotionalDraw', 'dailyReview', 'dailyMemorize', 'dailyPlan', 'dailyPsalms', 'dailyDevotional', 'newWordsADay', 'variantLessonsOffer', 'pickerGrammar', 'variantWitnesses'];
+const HINT_ONLY: readonly string[] = ['devotional', 'layout', 'weaveGrammar', 'dailyTicks', 'morningRephilOrder', 'devotionalDraw', 'dailyReview', 'dailyMemorize', 'dailyPlan', 'dailyPsalms', 'dailyDevotional', 'newWordsADay', 'variantLessonsOffer', 'pickerGrammar', 'variantWitnesses', 'slot.midday.choice', 'slot.evening.choice', 'pronunciationSeparate', 'pronunciation', 'rp2026English', 'copyReference'];
 
 /** A how-to for the person at the phone ('Android: Settings > System > Languages & input > ... add Hebrew.'): the tutor sets a keyboard row, it does not walk him through the phone's own settings (mw-82lb97i.16, to keep room). */
 const PHONE_STEPS = /\s*Android: [^.]*\./g;
@@ -128,6 +129,9 @@ const bytesOf = (text: string): number => new TextEncoder().encode(text).length;
 const WHEN_SHOWN = /\s*(?:It shows|Shown)(?: only)? while [^.]*\./g;
 
 const LANGUAGES = /\b(?:English|Greek|Hebrew)\b/g;
+
+/** A key of a Midday or Evening devotional slot (`slot.midday.on`): the instructions say the two slots' keys in one line, each key still in the answer schema's key lists. */
+const isSlotKey = (key: string): boolean => key.startsWith('slot.');
 
 /** Two keys of one family, `themes.themes-tcr1934` and `themes.themes-torrey`: the same word before the dot (the switches of a list of sources, one for each source). */
 const sameFamily = (a: string, b: string): boolean => a.includes('.') && a.split('.')[0] === b.split('.')[0];
@@ -157,6 +161,11 @@ export function settingsBlock(): string {
       // the switches of two sources of one list that say the same (the two theme lists, the sermon lists) are one line
       last.keys.push(s.key);
       last.labels.push(s.label);
+    } else if (isSlotKey(s.key) && lines.some((l) => l.body === body && isSlotKey(l.keys[0]))) {
+      // Midday's and Evening's On | Off, and their Which devotional, say the same, and each is one line though the other slot's setting stands between them (mw-r9xo1pj.36)
+      const same = lines.find((l) => l.body === body && isSlotKey(l.keys[0])) as (typeof lines)[number];
+      same.keys.push(s.key);
+      same.labels.push(s.label);
     } else lines.push({ keys: [s.key], labels: [s.label], body, same });
   }
   // the labels of a family line of sermon sources are not said at all (mw-qtu3zvz.24, to keep the room for the ten sources of batch 4): each key names its source ('sermons.maclaren-logos'), so its label said it again;
@@ -167,6 +176,8 @@ export function settingsBlock(): string {
     l.labels = [];
     l.body = SOURCE_FAMILY_HELP;
   }
+  // the labels of the two slots' lines are not said (mw-r9xo1pj.36): each key names its slot ('slot.midday.on'), so its label said it again
+  for (const l of lines) if (l.keys.length === 2 && l.keys.every(isSlotKey)) l.labels = [];
   // the labels of a line that says one setting of each language (the three voices, the three speeds, the two keyboards) are its keys said again, so they are not said (mw-qtu3zvz.26)
   return [
     SETTINGS_BEGIN,
