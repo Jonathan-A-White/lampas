@@ -37,6 +37,10 @@ describe('mljSeriesFor', () => {
     expect(mljSeriesFor({ book: 'mat', chapter: 5 })?.title).toMatch(/Sermon on the Mount/);
   });
 
+  it('covers Hebrews 11, on the strength of two sermons found by hand (mw-qtu3zvz.280.30)', () => {
+    expect(mljPossibleFor({ book: 'heb', chapter: 11 })?.basis).toMatch(/Hebrews 11/);
+  });
+
   it('is the chapter\'s, whatever verses are held', () => {
     expect(mljSeriesFor({ book: 'rom', chapter: 8, from: 28, to: 30 })).toEqual(mljSeriesFor({ book: 'rom', chapter: 8 }));
   });

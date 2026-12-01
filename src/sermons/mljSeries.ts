@@ -122,6 +122,7 @@ export const MLJ_POSSIBLE: readonly MljPossible[] = [
   p('1ti', 1, 1, `${DEPRESSION}, on 'that one sin' (1 Timothy 1:16)`),
   p('2ti', 1, 1, 'his sermons on 2 Timothy 1:12, printed as I Am Not Ashamed'),
   p('heb', 1, 2, 'his evangelistic sermons from Hebrews, printed as A Merciful and Faithful High Priest'),
+  p('heb', 11, 11, 'Saving Faith and Noah Believed God take Hebrews 11 (seen by hand, 2026-12-01)'),
   p('heb', 12, 12, `${DEPRESSION}, on chastening (Hebrews 12:5–11)`),
   p('1pe', 1, 1, `${DEPRESSION}, on trials (1 Peter 1:6–7)`),
   p('1jn', 1, 5, 'his series on 1 John, 1948 to 1950, printed as Life in Christ'),
