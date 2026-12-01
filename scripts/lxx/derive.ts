@@ -23,7 +23,7 @@ import { RAW_DIR, STEP, SWETE, SWETE_VERSIFICATION, SWETE_WORDS, TAGNT_FILES, fe
 import { AGREEMENT_LAYER, checkAgreement, type AgreementStats } from './agreement';
 import { bareOf, bookOf, hasAccent, hasLower, hasTwoAccents, keyOf, spellings, sweteTokens, type EditorSign, type SweteWord } from './swete';
 import { analysesOf, formIndex, readTagnt, settle, type Analysis, type FormIndex } from './tagnt';
-import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type Parser } from './parser';
+import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, formNameReadings, indeclinableNames, isCapital, isIndeclinableS, isThinLone, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type Parser } from './parser';
 import { TBESG_FILE, lemmaCount, readTbesg, readTbesgNames } from './tbesg';
 
 export const OUT_DIR = join('data', 'lxx');
@@ -337,6 +337,14 @@ function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<Deriv
       const via = [VIA_CAPITAL_FORM];
       return { ref: out.ref, candidates: [...out.candidates, ...owedName.map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const, beside: true as const }))], notes: [...out.notes, NOTE_CAPITAL_NAME] };
     }
+    // a word pending with a name of the lexicons among its candidates whose ending Swete writes in every case (Καδὴς as κάδος and Καδής, Deu.9:23#7; isIndeclinableS) is owed its other cases, beside (nameBesideMorpheus,
+    // story mw-u2w5klk.438); the other gender of a name the lexicons read (Ἅνναν) is the listing's (complete.ts), which sees the words the agreement check sent to the model too
+    if (!isDerived(out) && isIndeclinableS(word.form) && !trained.lowerCase.has(keyOf(word.form)) && out.candidates.some((c) => isCapital(c.lemma) && c.source !== 'form')) {
+      const owedName = nameBesideMorpheus(word.form, out.candidates);
+      if (owedName.length === 0) return out;
+      const via = [VIA_CAPITAL_FORM];
+      return { ref: out.ref, candidates: [...out.candidates, ...owedName.map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const, beside: true as const }))], notes: [...out.notes, NOTE_CAPITAL_NAME] };
+    }
     if (isDerived(out) ? isCapital(out.lemma) : out.candidates.some((c) => isCapital(c.lemma))) return out;
     if (!out.candidates.some((c) => !c.source)) return out;
     const owned = new Set(out.candidates.map((c) => `${c.lemma}|${c.morph}`));
@@ -348,8 +356,11 @@ function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<Deriv
     } else {
       if (trained.lowerCase.has(keyOf(word.form)) || hasTwoAccents(word.form)) return out;
       const lemma = formNameLemma(word.form);
-      if (!lemma) return out;
-      more = formNameCandidates(lemma).map((c) => ({ ...c, support: 0, share: 0, via: [VIA_CAPITAL_FORM], source: 'form' as const }));
+      // a name Greek declines that the lexicons read as a common word (Λεία as λεία and λεῖος, Gen.29:16#10) is offered the names its ending can be; a verb's reading says it is no name
+      // (a word the layers settled keeps its reading: only a word left pending takes them)
+      const shape = lemma || isDerived(out) || out.candidates.some((c) => c.morph.startsWith('V-')) ? [] : formNameReadings(word.form, true);
+      if (!lemma && shape.length === 0) return out;
+      more = (lemma ? formNameCandidates(lemma) : shape).map((c) => ({ ...c, support: 0, share: 0, via: [VIA_CAPITAL_FORM], source: 'form' as const, ...(lemma ? {} : { beside: true as const }) }));
     }
     return { ref: out.ref, candidates: [...out.candidates, ...more], notes: [...out.notes, NOTE_CAPITAL_NAME] };
   });

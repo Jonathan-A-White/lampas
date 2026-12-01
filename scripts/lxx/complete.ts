@@ -23,7 +23,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, type MorpheusCache } from './morpheus';
-import { formNameReadings, isCapital, type Candidate, type Parser } from './parser';
+import { formNameReadings, isCapital, otherGenderNames, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
 
@@ -348,6 +348,8 @@ export function completeReadings(
     // the readings of a form's shape (story mw-u2w5klk.380): before the vocative, which follows from the nominative
     const shaped = shapeReadings(candidates, form, word.ref, parser, context);
     candidates.splice(0, candidates.length, ...shaped);
+    // a name the lexicons read in the masculine (Ἅνναν as Ἄννας N-ASM) is owed the feminine of an accusative or dative, which shares its form (story mw-u2w5klk.438); a name written with a capital that opens no clause only
+    if (context.capital?.(word.ref)) for (const o of otherGenderNames(form, candidates)) candidates.push({ ...o, support: 0, share: 0, via: [VIA_OTHER_GENDER], beside: true, source: 'form' as const });
     for (const c of [...candidates]) {
       const cng = cngOf(c.morph);
       if (!cng || cng[0] !== 'N' || !(cng[1] === 'P' || cng[2] === 'N')) continue;
@@ -429,6 +431,7 @@ function fromTheForm(ref: string, form: string, context: CompleteContext): WordC
   // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender (formNameReadings, the one rule of the three places)
   return formNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
 }
+const VIA_OTHER_GENDER = 'a name the lexicon reads in the masculine, offered in the feminine where the form is the same (an accusative or dative singular in -αν or -ᾳ)';
 const VIA_NAME_FORM = 'a name no lexicon has: the form itself as the lemma, a Greek nominative or a Hebrew name\'s ending';
 
 /**
@@ -448,7 +451,8 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
     if (named.length) out = named.map((c) => ({ ...c, lemma: lemmaWithCapital(c.lemma), via: [...(c.via ?? []), VIA_NAME] }));
     for (const c of [...out]) {
       const cng = cngOf(c.morph);
-      if (!cng || !c.morph.startsWith('N-') || !isCapital(c.lemma) || plain(c.lemma) !== plain(form)) continue;
+      // a reading the form's own shape gave (a plural place name's dative, Γαλγάλοις) has its cases already: no singular nominative of the plural form (story mw-u2w5klk.438)
+      if (!cng || !c.morph.startsWith('N-') || !isCapital(c.lemma) || plain(c.lemma) !== plain(form) || c.source === 'form') continue;
       const nominative = withCng(c.morph, `NS${cng[2]}`);
       if (!owned(c.lemma, nominative)) out.push(beside(c.lemma, nominative, VIA_NAME));
     }

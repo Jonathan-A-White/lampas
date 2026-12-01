@@ -265,6 +265,14 @@ cases. A word whose Morpheus lemma has a capital that is not its form (Λυδο�
 in layer 2) and 263 that were pending with common candidates; of a seeded random sample of 30 of them read in their verses, 30 were names (the story's closing comment lists
 them). `npm run lxx:known -- --chapter Jhn.1 --chapter Rom.8` is byte for byte what it was.
 
+**More of the same rule (story mw-u2w5klk.438; still `formNameReadings` and `nameBesideMorpheus` in `parser.ts`).** A name in an acute -ής or -ούς (Καδής, Ἀγχούς, Ἰεβούς: `isIndeclinableS`) is offered every case of every
+gender, the nominative first, as Swete writes it in every case; a Greek nominative in -ῆς or -είς keeps its two. A plural place name in -οις or -ων (Γαλγάλοις, Γαλγάλων; the form is its lemma, as for the other names
+from the form) is offered its dative or genitive plural in each gender, not a nominative singular. A name of two letters ending in a consonant other than ς and ν (Ὤγ, Ὣρ) is read by the Hebrew ending rule
+(`formNameLemma`), the interjections (Ὤ) and Ὤν staying out. A word still pending with only common candidates, a capital mid-clause that Swete never writes in lower case, is offered the names its first-declension ending can be
+(`greekNameShapes`: Λεία N-NSF beside λεῖος and λεία, Λείαν as Λεία N-ASF and Λείας N-ASM); a word with no candidate at all gets none of them, and a word the layers settled keeps its reading (Λείας, Gen 29:17, read as λεῖος,
+is still left to a later story). A name the lexicons read in the masculine is offered the feminine where the form is the same (`otherGenderNames`, in `complete.ts`: Ἅνναν as Ἄννας N-ASM beside Ἄννα N-ASF), for a
+word the agreement check sent to the model too.
+
 **What the rule cannot see.** A name that opens a verse or a clause and spells a common word (its capital says nothing, and the layers' answer stands). A name the file
 also writes in lower case as the common word, that no lexicon has as a name: Ὤν (On: Exo 1:11, Hos 4:15, 5:8, 10:5, 10:8, 12:4, Amos 1:5, Jer 50:13, and Gen 41:48, 9 words) is ὤν, being, in the New Testament and in TBESG;
 Ζωή (Gen 3:20) is ζωή. A name declined in Greek that no lexicon has, whose ending Greek declines (Λείας, Gen 29:17, read as λεῖος; Καδής; Κῦρος, read as κυρόω; Σείν):

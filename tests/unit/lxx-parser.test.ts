@@ -59,6 +59,7 @@ import {
   isCapital,
   isThinLone,
   nameBesideMorpheus,
+  otherGenderNames,
   nameCandidates,
   parse,
   prepositionCases,
@@ -1300,6 +1301,97 @@ describe('the name rule offers a name every case of its gender, under the one le
     const old = applyChoices(got.pending, readChoices('1Sa.30:31#2\tN-NSM\t\t\t0.80\t', 'test'));
     expect(old.refused).toEqual([]);
     expect(old.chosen.map((w) => `${w.lemma} ${w.morph}`)).toEqual([nfc('Χεβρών N-NSM')]);
+  });
+});
+
+// The name rule once, in formNameReadings and nameBesideMorpheus (story mw-u2w5klk.438: fold 3A of mw-u2w5klk.421, .428 and the name half of .424): the other cases of a plural place name, of a name in -ής or -ούς,
+// a name of two letters, a name the lexicons read as a common word, and the other gender of a name.
+describe('the name rule gives a name its other cases, genders and short or shadowed forms (mw-u2w5klk.438)', async () => {
+  const reading = (cs: Array<{ lemma: string; morph: string }>): string[] => cs.map((c) => `${c.lemma} ${c.morph}`);
+  const cand = (lemma: string, morph: string): { lemma: string; morph: string } => ({ lemma: nfc(lemma), morph });
+
+  it('offers a plural place name its dative or genitive plural: Γαλγάλοις (1Sa.13:4#26), Γαλγάλων (13:15#7), not a nominative singular', () => {
+    expect(reading(formNameReadings(nfc('Γαλγάλοις')))).toEqual([nfc('Γαλγάλοις N-DPM'), nfc('Γαλγάλοις N-DPF'), nfc('Γαλγάλοις N-DPN')]);
+    expect(reading(formNameReadings(nfc('Γαλγάλων')))).toEqual([nfc('Γαλγάλων N-GPM'), nfc('Γαλγάλων N-GPF'), nfc('Γαλγάλων N-GPN')]);
+    // a Hebrew ending still takes every case: Χεβρών has its acute on the ω
+    expect(formNameReadings(nfc('Χεβρών'))).toHaveLength(15);
+  });
+
+  it('offers a name in an acute -ής or -ούς every case, the nominative first: Καδής N-GSF (Deu.9:23#7), Ἀγχούς N-ASM (1Sa.27:2#11), and leaves a Greek nominative in -ῆς or -εύς with its two', () => {
+    for (const form of ['Καδὴς', 'Ἀγχοὺς', 'Ἐκκὴς']) {
+      const got = reading(formNameReadings(nfc(form)));
+      expect(got, form).toHaveLength(15);
+      expect(got.slice(0, 2).map((r) => r.split(' ')[1]), form).toEqual(['N-NSM', 'N-NSF']);
+    }
+    expect(reading(formNameReadings(nfc('Καδὴς')))).toContain(nfc('Καδής N-GSF'));
+    expect(reading(formNameReadings(nfc('Ἀγχοὺς')))).toContain(nfc('Ἀγχούς N-ASM'));
+    expect(formNameReadings(nfc('Μωϋσῆς'))).toHaveLength(2);
+    expect(formNameReadings(nfc('Ἰαβείς'))).toHaveLength(2);
+  });
+
+  it('reads a name of two letters ending in a consonant: Ὤγ (Deu.3:3#14), Ὣρ; not an interjection, nor Ὤν', () => {
+    expect(formNameLemma(nfc('Ὤγ'))).toBe(nfc('Ὤγ'));
+    expect(formNameLemma(nfc('Ὣρ'))).toBe(nfc('Ὥρ')); // the grave is the acute
+    expect(formNameReadings(nfc('Ὤγ'))).toHaveLength(15);
+    for (const form of ['Ὤ', 'Ἦ', 'Ὤν', 'Ὡς']) expect(formNameReadings(nfc(form)), form).toEqual([]);
+    expect(formNameLemma(nfc('Ὤν'))).toBeUndefined();
+  });
+
+  it('offers a word the lexicons read as a common word the names its ending can be: Λεία, Λείαν, Λείας, Λείᾳ; not a word with no reading at all', () => {
+    expect(reading(formNameReadings(nfc('Λεία'), true))).toEqual([nfc('Λεία N-NSF'), nfc('Λεία N-VSF')]);
+    expect(reading(formNameReadings(nfc('Λείαν'), true))).toEqual([nfc('Λεία N-ASF'), nfc('Λείας N-ASM')]);
+    expect(reading(formNameReadings(nfc('Λείᾳ'), true))).toEqual([nfc('Λεία N-DSF'), nfc('Λείας N-DSM')]);
+    expect(reading(formNameReadings(nfc('Λείας'), true))).toEqual([nfc('Λείας N-NSM'), nfc('Λείας N-NSF'), nfc('Λεία N-GSF')]);
+    // the layers hold a Greek name's ending out where nothing reads the word (Γοδολίαν, Μειχαία)
+    expect(formNameReadings(nfc('Γοδολίαν'))).toEqual([]);
+    expect(formNameReadings(nfc('Μειχαία'))).toEqual([]);
+  });
+
+  it('offers the feminine beside the masculine a lexicon reads: Ἅνναν as Ἄννα N-ASF beside Ἄννας N-ASM (1Sa.1:5#15), and the cases of a name in -ής Morpheus gives only in the nominative', () => {
+    expect(reading(nameBesideMorpheus(nfc('Ἅνναν'), [cand('Ἄννας', 'N-ASM')]))).toEqual([nfc('Ἄννα N-ASF')]);
+    expect(reading(otherGenderNames(nfc('Ἅνναν'), [cand('Ἄννας', 'N-ASM')]))).toEqual([nfc('Ἄννα N-ASF')]);
+    expect(reading(otherGenderNames(nfc('Ἅνναν'), [cand('Ἄννας', 'N-ASM'), cand('Ἄννα', 'N-ASF')]))).toEqual([]);
+    expect(otherGenderNames(nfc('Ἄννας'), [cand('Ἄννας', 'N-NSM')])).toEqual([]);
+    const kades = reading(nameBesideMorpheus(nfc('Καδὴς'), [cand('κάδος', 'N-NSM'), cand('Καδής', 'N-NSM')]));
+    expect(kades).toContain(nfc('Καδής N-GSF'));
+    expect(kades).not.toContain(nfc('Καδής N-NSM'));
+    // a Greek name Morpheus declines is kept as it is
+    expect(nameBesideMorpheus(nfc('Λυδοὶ'), [cand('Λυδός', 'N-NPM')])).toEqual([]);
+  });
+
+  describe('in a book’s listing', () => {
+    const tagntRow = (ref: string, form: string, strong: string, morph: string, lemma: string): string => `${ref}=NKO\t${form} (x)\tgloss\t${strong}=${morph}\t${lemma}=gloss\tNA28+`;
+    const kai = 'καὶ';
+    const words = [kai, 'Λεία', kai, 'Λείαν', kai, 'Ἅνναν', kai, 'Καδὴς', kai, 'Ὤγ', kai, 'Γαλγάλοις', kai, 'Γαλγάλων', kai, 'Ἀγχοὺς', kai, 'Γοδολίαν'];
+    const at = (display: string): string => `Gen.1:1#${words.findIndex((w) => nfc(w) === nfc(display)) + 1}`;
+    const input: DeriveInput = {
+      versification: `1\tGen.1:1`,
+      words: words.map((w, i) => `${i + 1}\t${w}`).join('\n'),
+      tagnt: [[tagntRow('Mat.1.2#2', 'καὶ', 'G2532', 'CONJ', 'καί'), tagntRow('Joh.18.13#3', 'Ἅνναν', 'G0452', 'N-ASM-P', 'Ἄννας'), tagntRow('Luk.3.2#9', 'Ἅνναν', 'G0452', 'N-GSM-P', 'Ἄννας'), tagntRow('Mat.1.3#3', 'λείαν', 'G3006', 'A-ASF', 'λεῖος')].join('\n')],
+      tbesg: ['G2532\tG2532 =\tG2532\tκαί\tkai\tG:CONJ\tand\t <b>καί</b>', 'G0452\tG0452 =\tG0452\tἌννας\tAnnas\tN:N-M-P\tAnnas\t <b>Ἄννας</b>, ὁ', 'G3006\tG3006 =\tG3006\tλεῖος\tleios\tG:A\tsmooth\t <b>λεῖος</b>, -α, -ον'].join('\n'),
+    };
+    const cache = new Map([
+      [nfc('Λεία'), { analyses: [{ lemma: nfc('λεία'), code: 'N-NSF' }, { lemma: nfc('λεία'), code: 'N-VSF' }], unmapped: 0 }],
+      [nfc('Καδὴς'), { analyses: [{ lemma: nfc('Καδής'), code: 'N-NSM' }], unmapped: 0 }],
+    ]);
+    const got = deriveBook(input, 'gen', undefined, undefined, undefined, cache);
+    const listed = (display: string): string[] => outOf(got, at(display)).candidates.map((c) => `${c.lemma} ${c.morph}`);
+
+    it('lists every one of them, beside what the word had, and marks what it adds beside so a choice made before still settles it', () => {
+      expect(listed('Λεία')).toContain(nfc('Λεία N-NSF'));
+      expect(listed('Λείαν')).toEqual(expect.arrayContaining([nfc('Λεία N-ASF')]));
+      expect(listed('Ἅνναν')).toEqual(expect.arrayContaining([nfc('Ἄννας N-ASM'), nfc('Ἄννα N-ASF')]));
+      expect(listed('Καδὴς')).toContain(nfc('Καδής N-GSF'));
+      expect(listed('Ὤγ')).toHaveLength(15);
+      expect(listed('Γαλγάλοις')).toContain(nfc('Γαλγάλοις N-DPN'));
+      expect(listed('Γαλγάλων')).toContain(nfc('Γαλγάλων N-GPN'));
+      expect(listed('Ἀγχοὺς')).toContain(nfc('Ἀγχούς N-ASM'));
+      for (const display of ['Λεία', 'Ἅνναν', 'Καδὴς']) expect(outOf(got, at(display)).candidates.filter((c) => c.source === 'form').every((c) => c.beside), display).toBe(true);
+    });
+
+    it('still offers a Greek name’s ending nothing where no lexicon reads the word (Γοδολίαν)', () => {
+      expect(listed('Γοδολίαν')).toEqual([]);
+    });
   });
 });
 
