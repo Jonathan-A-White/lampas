@@ -10,6 +10,9 @@ Derived without a Morpheus cache: none.
 | Judges 2 | 23 | 584 | 534 | 91.4% | 66.1% | 103 (17.6%) |
 | Judges 3 | 31 | 756 | 697 | 92.2% | 68.0% | 125 (16.5%) |
 | Judges 4 | 24 | 657 | 606 | 92.2% | 68.6% | 65 (9.9%) |
+| Judges 5 | 31 | 521 | 416 | 79.8% | 54.7% | — |
+| Judges 6 | 40 | 1,053 | 878 | 83.4% | 59.0% | — |
+| Judges 7 | 25 | 784 | 656 | 83.7% | 57.1% | — |
 | Judges 8 | 35 | 805 | 665 | 82.6% | 56.6% | — |
 | Judges 9 | 57 | 1,358 | 1,114 | 82.0% | 55.6% | — |
 | Judges 10 | 18 | 387 | 313 | 80.9% | 57.9% | — |
@@ -21,4 +24,4 @@ Derived without a Morpheus cache: none.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Judges | 344 | 8,520 | 7,272 | 85.4% | 59.3% | 480 (5.6%) |
+| Judges | 440 | 10,878 | 9,222 | 84.8% | 58.9% | 480 (4.4%) |
