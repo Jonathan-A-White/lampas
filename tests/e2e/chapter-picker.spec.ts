@@ -419,7 +419,7 @@ test('Choose a book: tapping ch 17 on 1 Samuel opens 1 Samuel 17 at once; the na
   };
 
   // no button inside a button anywhere in the book list, and the row's two buttons are siblings
-  let picker = await open();
+  const picker = await open();
   expect(await picker.locator('button button').count()).toBe(0);
   const chap = picker.getByRole('button', { name: 'Open 1 Samuel 17, last read' });
   await expect(chap).toHaveText('ch 17');
