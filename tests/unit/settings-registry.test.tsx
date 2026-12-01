@@ -44,6 +44,8 @@ describe('the registry lists every Settings row', () => {
       { key: 'immersiveReader', value: 'on' },
       { key: 'resource.logos', value: 'on' },
       { key: 'devotional', value: 'random' },
+      // Midday and Evening On (mw-r9xo1pj.36): their Which devotional is a registry setting drawn only while its slot is On
+      { key: 'devotionalSlots', value: JSON.stringify({ midday: { on: true, choice: 'random' }, evening: { on: true, choice: 'random' } }) },
       // Set each language on its own: the Greek and the Hebrew row are drawn, not the Pronunciation family
       { key: 'pronunciationSeparate', value: 'on' },
     ]);
