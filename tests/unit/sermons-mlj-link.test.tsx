@@ -54,6 +54,13 @@ describe('the tutor', () => {
     }
   });
 
+  it('is told the same plain row on a chapter the model only judges he preached (1 John 1): no "Possibly", no basis, nothing that reads as fact', async () => {
+    const held = await talkSermonsFor({ book: '1jn', chapter: 1, from: 9 });
+    const told = held?.told.rows.find((r) => r.source === MLJ_SOURCE);
+    expect(told).toEqual({ id: MLJ_ID, source: MLJ_SOURCE, title: MLJ_TITLE, preacher: 'Martyn Lloyd-Jones', ref: '1 John 1' });
+    expect(JSON.stringify(held?.told)).not.toMatch(/Possibly|Likely|Life in Christ/);
+  });
+
   it(`still lists at most ${MAX_TUTOR_SERMONS} rows with it among them`, async () => {
     const held = await talkSermonsFor({ book: 'rom', chapter: 5, from: 8 });
     expect(held?.told.rows.length).toBeLessThanOrEqual(MAX_TUTOR_SERMONS);
@@ -99,8 +106,19 @@ describe('the sheet', () => {
     await userEvent.setup().click(await screen.findByRole('button', { name: /^Sermons · / }));
     const row = (await screen.findByRole('dialog', { name: /^Sermons for / })).querySelector<HTMLAnchorElement>('a[data-mlj-row]');
     expect(row).toHaveTextContent('Likely: his series Romans 5: Assurance, Romans 5');
+    expect(row).not.toHaveTextContent('Possibly');
     expect(row).not.toHaveTextContent("The Trust's sermons on");
     expect(row).toHaveAttribute('href', 'https://www.mljtrust.org/search/?q=Romans%205');
+  });
+
+  it('says "Possibly" with the basis on a chapter only the model judges he preached, never "Likely", and still links the Trust\'s search', async () => {
+    render(<SermonsHost />);
+    act(() => openSermons({ book: '1jn', chapter: 1, from: 9, to: 9 }));
+    const row = (await screen.findByRole('dialog', { name: /^Sermons for / })).querySelector<HTMLAnchorElement>('a[data-mlj-row]');
+    expect(row).toHaveTextContent(/Possibly: .*1 John.* · Opens on the web/);
+    expect(row).not.toHaveTextContent('Likely');
+    expect(row).not.toHaveTextContent("The Trust's sermons on");
+    expect(row).toHaveAttribute('href', 'https://www.mljtrust.org/search/?q=1%20John%201');
   });
 
   it('reads as it did, a search on the Trust, on a chapter no series covers', async () => {
@@ -110,5 +128,6 @@ describe('the sheet', () => {
     const row = (await screen.findByRole('dialog', { name: /^Sermons for / })).querySelector<HTMLAnchorElement>('a[data-mlj-row]');
     expect(row).toHaveTextContent("The Trust's sermons on 1 Samuel 17");
     expect(row).not.toHaveTextContent('Likely');
+    expect(row).not.toHaveTextContent('Possibly');
   });
 });
