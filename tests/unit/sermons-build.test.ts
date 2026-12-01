@@ -671,6 +671,31 @@ describe('runSermonsBuild: the allennolan source (mw-qtu3zvz.280.19)', () => {
     expect(filesUnder(w.options.outDir)).toEqual(['1co.json', 'amo.json', 'rev.json'].map((f) => `allennolan/${f}`).concat('index.json').sort());
   });
 
+  it('writes a row of the Olivet Discourse series, whose passage is in a book no playlist is named by, under that book (mw-qtu3zvz.280.24)', async () => {
+    const w = allennolan();
+    const series = readFileSync('tests/fixtures/sermons/allennolan-series.jsonl', 'utf8');
+    w.options.download = async (url: string, dest: string): Promise<void> => {
+      const { mkdirSync, writeFileSync: write } = await import('node:fs');
+      const { dirname } = await import('node:path');
+      mkdirSync(dirname(dest), { recursive: true });
+      write(dest, url.endsWith('source.toml') ? toml : series);
+    };
+    await runSermonsBuild(w.options);
+    const th = readJson<SermonBookFile>(join(w.options.outDir, 'allennolan', '1th.json'));
+    expect(th.rows).toEqual([
+      {
+        id: '5-ooj8FrQGQ',
+        title: 'What Did Jesus Say About the End Times? The Olivet Discourse 1 | Pastor Allen Nolan Sermon',
+        ref: { book: '1th', chapter: 4, from: 13, to: 18 },
+        role: 'text',
+        url: 'https://www.youtube.com/watch?v=5-ooj8FrQGQ',
+        preacher: 'Allen Nolan',
+        date: '2023-06-09',
+      },
+    ]);
+    expect(videoOf(th.rows[0].url)).toEqual({ kind: 'youtube', id: '5-ooj8FrQGQ' });
+  });
+
   it('writes the YouTube watch address as the row\'s url, which the player plays, for Amos 1:11-12', async () => {
     const w = allennolan();
     await runSermonsBuild(w.options);

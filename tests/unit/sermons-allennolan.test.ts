@@ -32,10 +32,10 @@ const source = () => bundledSources().find((s) => s.id === ID)!;
 describe('the allennolan source', () => {
   it('is in the index Off to start, with the channel it links back to and the YouTube terms it was read under', () => {
     const entry = SERMON_INDEX.sources.find((s) => s.id === ID);
-    expect(entry).toMatchObject({ kind: 'sermons', name: 'Allen Nolan', homepage: 'https://www.youtube.com/@allennolan', rows: 116, onByDefault: false });
+    expect(entry).toMatchObject({ kind: 'sermons', name: 'Allen Nolan', homepage: 'https://www.youtube.com/@allennolan', rows: 118, onByDefault: false });
     expect(entry?.credit).toMatch(/Allen Nolan/);
     expect(entry?.licence).toMatch(/API Clients/);
-    expect(entry?.books).toEqual(expect.arrayContaining(['rev', 'isa', 'amo', '1co']));
+    expect(entry?.books).toEqual(expect.arrayContaining(['rev', 'isa', 'amo', '1co', '1th', '2th']));
   });
 
   it('has every row playing a YouTube video: the url is a watch address of the channel\'s videos, and videoOf() reads its id', () => {
@@ -55,6 +55,17 @@ describe('the allennolan source', () => {
     expect(rows.map((r) => r.title)).toEqual([expect.stringContaining('4 Sins of EDOM')]);
     expect(rows[0]).toMatchObject({ source: ID, opensIn: 'web', open: { url: 'https://www.youtube.com/watch?v=UitRgN_bX3c' } });
     expect(videoOfRow(rows[0])).toEqual({ kind: 'youtube', id: 'UitRgN_bX3c' });
+  });
+
+  it('lists the Olivet Discourse series (mw-qtu3zvz.280.24): the two videos of it that name a passage, each on that passage and playing here', async () => {
+    const th1 = (await source().sermonsFor({ book: '1th', chapter: 4 })).filter((r) => r.open.url.endsWith('5-ooj8FrQGQ'));
+    expect(th1).toHaveLength(1);
+    expect(th1[0]).toMatchObject({ source: ID, opensIn: 'web', title: expect.stringContaining('The Olivet Discourse 1'), ref: { book: '1th', chapter: 4, from: 13, to: 18 } });
+    expect(videoOfRow(th1[0])).toEqual({ kind: 'youtube', id: '5-ooj8FrQGQ' });
+    const th2 = (await source().sermonsFor({ book: '2th', chapter: 2 })).filter((r) => r.open.url.endsWith('jEmHBBeYQAI'));
+    expect(th2).toHaveLength(1);
+    expect(th2[0]).toMatchObject({ source: ID, ref: { book: '2th', chapter: 2, from: 4, to: 4 } });
+    expect(videoOfRow(th2[0])).toEqual({ kind: 'youtube', id: 'jEmHBBeYQAI' });
   });
 
   it('has a switch, On | Off, Off to start, and Off drops its rows from the Sermons sheet', async () => {

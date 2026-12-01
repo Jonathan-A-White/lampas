@@ -813,6 +813,26 @@ test('a Subsplash row plays in Subsplash\'s own embed player in the same sheet (
   await expect(player).toBeHidden();
 });
 
+test('1 Thessalonians 4 with Allen Nolan On: his Olivet Discourse video is on the sheet and plays here (mw-qtu3zvz.280.24)', async ({ page }) => {
+  await openUnlocked(page);
+  await page.route('https://www.youtube.com/iframe_api', (route) => route.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_YOUTUBE }));
+  await page.goto('/#/?b=1th&c=4');
+  await expect(page.locator('[data-verse="13"]')).toBeVisible();
+  await keepSettings(page, { 'sermons.allennolan': 'on' });
+  await expect(page.locator('[data-verse="13"]')).toBeVisible();
+  const view = await openVerseView(page, 13);
+  await view.getByRole('button', { name: /^Sermons · \d+$/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Sermons for 1 Thessalonians 4:13' });
+  const row = sheet.locator('a[data-sermon-row]').filter({ hasText: 'The Olivet Discourse 1' });
+  await expect(row).toHaveCount(1);
+  await expect(row.locator('[data-sermon-meta]')).toContainText('Allen Nolan');
+  await expect(row.locator('[data-sermon-meta]')).toContainText('Plays here');
+  await row.click();
+  const player = page.getByRole('dialog', { name: /The Olivet Discourse 1/ });
+  await expect(player.locator('[data-fake-youtube="5-ooj8FrQGQ"]')).toBeVisible();
+  await shot(page, 'sermons-olivet-discourse');
+});
+
 /** The bundled passage lists (public/sermons/index.json): the totals the list of sermon sources says are counted from them, so a source bundled later needs no new number in this spec. */
 function bundledSources(): { id: string; onByDefault?: boolean }[] {
   return (JSON.parse(readFileSync('public/sermons/index.json', 'utf8')) as { sources: { id: string; onByDefault?: boolean }[] }).sources;
