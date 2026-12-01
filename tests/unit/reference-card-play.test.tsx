@@ -109,11 +109,8 @@ describe('Play on an Old Testament card Lampas holds (mw-5r3p30.840)', () => {
 describe('a chapter with no verse (mw-fnvjof.17.372)', () => {
   it("'Micah 5' opens a card headed 'Micah 5' holding every verse of the chapter, and its Play reads them all", async () => {
     const card = await openCard('Micah 5', 'Micah 5', 'Micah 5');
-    const text = await vi.waitFor(() => {
-      const el = card.querySelector('[data-reference-text]');
-      expect(el).not.toBeNull();
-      return el as HTMLElement;
-    }, { timeout });
+    await vi.waitFor(() => expect(card.querySelector('[data-reference-text]')).not.toBeNull(), { timeout });
+    const text = card.querySelector('[data-reference-text]') as HTMLElement;
     const chapter = JSON.parse(readFileSync('public/data/mic/5.json', 'utf8')) as Chapter;
     const english = (n: number): string => flat(chapter.verses.find((v) => v.n === n)!.e.map((c) => c.t).join(' '));
     // the verses are numbered in the text, the first through the last, and the last verse's words are there
