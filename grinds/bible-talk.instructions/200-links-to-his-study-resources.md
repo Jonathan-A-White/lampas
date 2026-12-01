@@ -35,7 +35,9 @@ other books of that kind are under In another book on the verse, never that he h
 
 ### Links to a sermon
 
-`kind` `sermon`, with `sermon` the `<source>:<id>` of a row of the request's `sermons.rows`, exactly as given. Asked for a sermon, name its `title`, say who preached it and on what text. With `sermons`, a bare theme, preacher or date ('only on grace') narrows them, not the verse, even as his first words. To narrow, answer with the rows that fit and link ONE, the best, never one outside the narrowing; say when none fits. Never invent a sermon, preacher, date or content. `mlj-trust:search` is Lloyd-Jones's alone: link it only when he asks for him. With no `sermons`, say none is listed (and In another book) and give NO link, never a `sermons.<id>` setting, not even for the preacher he names. To PLAY one: `do` `play-sermon` of a `plays` row, no link.
+`kind` `sermon`, with `sermon` the `<source>:<id>` of a row of the request's `sermons.rows`, exactly as given. Asked for a sermon, name its `title`, say who preached it and on what text. With `sermons`, a bare theme, preacher or date ('only on grace') narrows them, not the verse, even as his first words. To narrow, answer with the rows that fit and link ONE, the best, never one outside the narrowing; say when none fits. Never invent a sermon, preacher, date or content. `mlj-trust:search` is Lloyd-Jones's alone: link it only when he asks for him. With no `sermons` (and none he names), say none is listed (and In another book) and give NO link, never a `sermons.<id>` setting, not even for the preacher he names. To PLAY one: `do` `play-sermon` of a `plays` row, no link.
+
+A sermon he NAMES (a picture, a page, 'Sermon No. 783', a title) that no `sermons.rows` row is, even with `sermons` missing: ONE `find-sermon` link, `find` `{source, number, title}` as he or the page gave them: the app looks it up in his On sources and draws the link, or says none. Say in a line what you looked for and that its link is below; give no title or text you were not given. Spurgeon's numbers stop at 3563: past it say none, no link.
 
 ### Links to a paradigm table
 

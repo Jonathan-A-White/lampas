@@ -220,3 +220,30 @@ describe('the sermon chip', () => {
     expect(screen.queryByRole('link', { name: /^Sermon:/ })).toBeNull();
   });
 });
+
+describe('the find-sermon link (mw-qtu3zvz.287)', () => {
+  const ccel = sourceOf('spurgeon-ccel', "Spurgeon's sermons (CCEL)", { gen: [row('spurgeon-ccel', '783', 'Sermons From Saintly Deathbeds No. 783', ['gen', 49, 33, 33], 'Charles H. Spurgeon')] });
+  beforeEach(() => setSermonSources([ccel, sourceOf('spurgeon-off', 'Spurgeon Off', { gen: [row('spurgeon-off', '5', 'Off No. 5', ['gen', 1, 1, 1])] }, 'off')]));
+
+  it('draws the usual Sermon chip for a sermon he named by number, in a talk on a passage the sermon is not on', async () => {
+    render(<TutorLinks links={[{ kind: 'find-sermon', find: { source: 'Spurgeon', number: '783' } }]} place={place} verse={8} onLeave={() => undefined} />);
+    const chip = await screen.findByRole('link', { name: 'Sermon: Sermons From Saintly Deathbeds No. 783 ↗' });
+    expect(chip).toHaveAttribute('href', 'https://sermons.test/spurgeon-ccel/783');
+    expect(chip).toHaveAttribute('target', '_blank');
+  });
+
+  it('draws it with no passage held, and by the words of its title', async () => {
+    render(<TutorLinks links={[{ kind: 'find-sermon', find: { title: 'saintly deathbeds' } }]} onLeave={() => undefined} />);
+    expect(await screen.findByRole('link', { name: 'Sermon: Sermons From Saintly Deathbeds No. 783 ↗' })).toBeInTheDocument();
+  });
+
+  it('draws no chip for a number the index lacks, or a source that is Off, and says what it looked for', async () => {
+    const onDrawn = vi.fn();
+    render(<TutorLinks links={[{ kind: 'find-sermon', find: { source: 'Spurgeon', number: '99999' } }, { kind: 'find-sermon', find: { source: 'spurgeon-off', number: '5' } }]} onLeave={() => undefined} onDrawn={onDrawn} />);
+    await waitFor(() => expect(onDrawn).toHaveBeenCalledWith(0));
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(document.querySelector('[data-tutor-links]')).toBeNull();
+    expect(document.querySelector('[data-tutor-links-done]')).not.toBeNull();
+    expect(document.querySelector('[data-tutor-link-missed]')?.textContent).toBe('No sermon found for “Spurgeon No. 99999”, “spurgeon-off No. 5” in the sermon sources that are On.');
+  });
+});

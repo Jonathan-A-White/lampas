@@ -3,11 +3,13 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import 'fake-indexeddb/auto';
 import type { Chapter } from '../../src/data/chapter';
-import { MAX_TUTOR_SERMONS, MAX_TUTOR_THEMES, refText, sermonsForTutor, talkSermonsFor, type ListedSermon, type TutorSermons } from '../../src/sermons/forTutor';
+import { findSermon, MAX_TUTOR_SERMONS, MAX_TUTOR_THEMES, pickSermon, refText, sermonsForTutor, talkSermonsFor, type ListedSermon, type TutorSermons } from '../../src/sermons/forTutor';
+import { setSermonSources } from '../../src/sermons';
+import type { SermonRow } from '../../src/sermons/types';
 import { buildTalkRequest, type TalkRequest, type TalkScope } from '../../src/services/talk';
 import { dropSermons } from '../../src/services/talkFit';
 import type { Theme } from '../../src/themes';
-import { row } from '../support/sermon-sources';
+import { row, sourceOf } from '../support/sermon-sources';
 import { forgetTestSermons, registerTestSermons } from '../support/test-sermons';
 
 const rom5 = JSON.parse(readFileSync('public/data/rom/5.json', 'utf8')) as Chapter;
@@ -79,5 +81,56 @@ describe('the request', () => {
     const told = sermonsForTutor([row('s', 'x', 'X', ['rom', 5, 1, 2])], []);
     const screen = build({ title: 'Settings', chapter: rom5, verse: null, screen: { name: 'Settings', facts: [] } }, 'hi', told);
     expect(screen).not.toHaveProperty('sermons');
+  });
+});
+
+describe('findSermon: a sermon he names by number or title (mw-qtu3zvz.287)', () => {
+  const spurgeon = (id: string, title: string, at: [string, number, number, number]): SermonRow => row('spurgeon-ccel', id, title, at, 'Charles H. Spurgeon');
+  const ccel = sourceOf("spurgeon-ccel", "Spurgeon's sermons (CCEL)", {
+    gen: [spurgeon('783', 'Sermons From Saintly Deathbeds No. 783', ['gen', 49, 33, 33])],
+    rom: [spurgeon('104', "Love's Commendation No. 104", ['rom', 5, 8, 8]), spurgeon('2010', 'Come, Reason Together No. 2010', ['isa', 1, 18, 18])],
+  });
+  const henry = sourceOf('henry-sermons', "Matthew Henry's sermons", { isa: [row('henry-sermons', 'reasoning', 'The Lord Reasons With His People', ['isa', 1, 18, 18], 'Matthew Henry')] });
+  const spurgeonOff = sourceOf('spurgeon-off', "Spurgeon's other sermons", { gen: [row('spurgeon-off', '99', 'A Sermon of the Off Source No. 99', ['gen', 1, 1, 1])] }, 'off');
+  beforeEach(() => setSermonSources([ccel, henry, spurgeonOff]));
+  afterEach(() => forgetTestSermons());
+
+  const keyOf = (found: { source: string; id: string } | undefined) => found && `${found.source}:${found.id}`;
+
+  it('finds spurgeon-ccel 783 by its number, the source said as the preacher is', async () => {
+    expect(keyOf(await findSermon({ source: 'Spurgeon', number: '783' }))).toBe('spurgeon-ccel:783');
+    expect(keyOf(await findSermon({ source: 'spurgeon-ccel', number: 'No. 783' }))).toBe('spurgeon-ccel:783');
+  });
+
+  it('finds it by the words of its title, in any case, with or without its number', async () => {
+    expect(keyOf(await findSermon({ title: 'sermons from saintly deathbeds' }))).toBe('spurgeon-ccel:783');
+    expect(keyOf(await findSermon({ source: 'Spurgeon', title: 'Saintly Deathbed' }))).toBe('spurgeon-ccel:783');
+    expect(keyOf(await findSermon({ number: '783', title: 'Saintly Deathbeds' }))).toBe('spurgeon-ccel:783');
+  });
+
+  it('finds a sermon of a source with no numbers by its title alone', async () => {
+    expect(keyOf(await findSermon({ source: 'Matthew Henry', title: 'The Lord Reasons with His People' }))).toBe('henry-sermons:reasoning');
+  });
+
+  it('refuses a source that is Off, and a source he did not name that is Off', async () => {
+    expect(await findSermon({ source: 'spurgeon-off', number: '99' })).toBeUndefined();
+    expect(await findSermon({ title: 'A Sermon of the Off Source' })).toBeUndefined();
+  });
+
+  it('finds nothing for a number or title the index lacks, and invents nothing', async () => {
+    expect(await findSermon({ source: 'Spurgeon', number: '99999' })).toBeUndefined();
+    expect(await findSermon({ title: 'Quantum Entanglement' })).toBeUndefined();
+    expect(await findSermon({ source: 'Calvin', number: '783' })).toBeUndefined();
+    expect(await findSermon({})).toBeUndefined();
+  });
+
+  it('gives none where two sermons fit the title equally well', async () => {
+    expect(await findSermon({ title: 'Reason' })).toBeUndefined();
+  });
+
+  it('is pickSermon that judges a list: the number is the id or the No. of the title, never part of another number', () => {
+    const rows = [row('s', '78', 'Seventy-eight No. 78', ['gen', 1, 1, 1]), row('s', '783', 'Eight No. 783', ['gen', 1, 1, 1])];
+    expect(pickSermon(rows, { number: '78' })?.id).toBe('78');
+    expect(pickSermon(rows, { number: '7' })).toBeUndefined();
   });
 });

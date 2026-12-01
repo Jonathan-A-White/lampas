@@ -2,10 +2,14 @@
 // answer them for the verse (or the chapter), each {id, source, title, preacher, ref, theme?, plays?}, at most MAX_TUTOR_SERMONS (the passage's own rows first, then the rows on the same theme, which name the topic they came in by), and the verse's
 // themes {topic, label}, at most MAX_TUTOR_THEMES. The tutor may link a row (`sermon`: '<source>:<id>') or narrow ('only Spurgeon', 'on grace') by answering with the rows that fit. The rows the chip opens are these same
 // rows (tutorSermonRows), so a link names only what the request listed.
-import { bookOf, titleOf } from '../data/books';
-import { latestFor, sameThemeFor, sermonsFor, sermonsOnTheme } from './index';
+import { BOOKS, bookOf, titleOf } from '../data/books';
+import { addressOffered } from '../data/owned';
+import { ownedResources } from '../data/repositories';
+import { search, sermonsServiceKnown } from '../services/sermons';
+import { enabledServiceSources, enabledSources, latestFor, loadKnownSermonSources, sameThemeFor, sermonsFor, sermonsOnTheme } from './index';
 import { themesFor, type Theme } from '../themes';
 import { themeKey } from '../themes/themesFor';
+import { linkRowOfHit, type LinkRow } from './merge';
 import { MLJ_ID, MLJ_PREACHER, MLJ_SOURCE, MLJ_TITLE, mljRow } from './mljLink';
 import { videoOfRow } from './player';
 import type { SermonPlace, SermonRef, SermonRow } from './types';
@@ -127,6 +131,109 @@ export async function talkSermonsFor(place: SermonPlace): Promise<TalkSermons | 
     return { rows: [...listed, mljRow(place)], told: { ...told, rows: [...told.rows, mlj] } };
   } catch (error) {
     console.warn(`could not read the sermons of the place for the tutor: ${error instanceof Error ? error.message : String(error)}`);
+    return undefined;
+  }
+}
+
+
+/** What the tutor asks the app to find (mw-qtu3zvz.287, a `find-sermon` link): the source as he or the picture says it ('Spurgeon', or a source's own id), a number ('783', 'No. 783') and the words of a title; any of them. */
+export interface SermonQuery {
+  source?: string;
+  number?: string;
+  title?: string;
+}
+
+/** Text as it is compared: no accents or case, letters and digits in single-space words. */
+const fold = (text: string): string =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+/** Words that say nothing of which sermon (the word 'sermon' itself, the 'No.' of a number). */
+const FILLER = new Set(['the', 'an', 'of', 'and', 'to', 'in', 'on', 'for', 'sermon', 'no', 'number']);
+
+/** A word of a name or a title as it is matched: the plural's s is not told (Deathbed, Deathbeds). */
+const stem = (word: string): string => (word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word);
+
+/** The words of `text` that tell one sermon or source from another. */
+const wordsOf = (text: string | undefined): string[] =>
+  fold(text ?? '')
+    .split(' ')
+    .filter((word) => word.length > 1)
+    .map(stem)
+    .filter((word) => !FILLER.has(word));
+
+/** The number as the row's id writes it: 'No. 783', '#783' and 'number 783' are '783'; undefined for nothing usable. */
+function numberOf(said: string | undefined): string | undefined {
+  const bare = (said ?? '').trim().replace(/^(?:no\.?|number|#)\s*/i, '').trim().toLowerCase();
+  return /^[\p{L}\p{N}._-]{1,40}$/u.test(bare) ? bare : undefined;
+}
+
+/**
+ * The one row among `rows` that `query` names, or undefined (nothing fits, or two fit equally well: a link is never a guess). A number is a row's id or the 'No. 783' its title ends with (never the front of a longer
+ * number); a title is each of its words among the row's title's, best when it is the whole title, then its beginning. With both, the title only has to share a word with the row, so a number misread does not link another sermon.
+ */
+export function pickSermon<R extends LinkRow>(rows: readonly R[], query: SermonQuery): R | undefined {
+  const number = numberOf(query.number);
+  const asked = wordsOf(query.title);
+  const wholeTitle = fold(query.title ?? '');
+  if (number === undefined && asked.length === 0) return undefined;
+  const ranked: { row: R; rank: number }[] = [];
+  for (const row of rows) {
+    const title = new Set(wordsOf(row.title));
+    if (number !== undefined) {
+      const byId = row.id.toLowerCase() === number;
+      const byNo = /^\d+$/.test(number) && new RegExp(`\\b(?:no\\.?|number|#)\\s*${number}(?!\\d)`, 'i').test(row.title);
+      if (!byId && !byNo) continue;
+      if (asked.length > 0 && !asked.some((word) => title.has(word))) continue;
+      ranked.push({ row, rank: byId ? 0 : 1 });
+    } else {
+      if (!asked.every((word) => title.has(word))) continue;
+      const core = fold(row.title).replace(/ no \d+$/, '');
+      ranked.push({ row, rank: core === wholeTitle ? 0 : core.startsWith(wholeTitle) ? 1 : 2 });
+    }
+  }
+  if (ranked.length === 0) return undefined;
+  const best = Math.min(...ranked.map((r) => r.rank));
+  const top = new Map(ranked.filter((r) => r.rank === best).map((r) => [`${r.row.source}:${r.row.id}`, r.row]));
+  return top.size === 1 ? [...top.values()][0] : undefined;
+}
+
+/** The most book files a search with no source named reads (the free sources only: a name or a number is far likelier to be of one of them); a source he names is read whole. */
+const UNNAMED_SOURCES = 6;
+
+/**
+ * Looks a sermon up by the number or title he or a picture gave (mw-qtu3zvz.287): in the bundled index of the sermon sources that are On (the one he names, by its id or by its name or preacher as he says it: 'Spurgeon'; none
+ * named, the free sources), then in the sermon index service's search when it answers. A source that is Off is never read, and a source he names that is not On finds nothing. Never throws; undefined where nothing, or no one sermon, fits.
+ */
+export async function findSermon(query: SermonQuery): Promise<LinkRow | undefined> {
+  try {
+    if (numberOf(query.number) === undefined && wordsOf(query.title).length === 0) return undefined;
+    await loadKnownSermonSources().catch(() => undefined);
+    const [bundled, service] = await Promise.all([enabledSources(), enabledServiceSources()]);
+    const named = wordsOf(query.source);
+    const sayable = (source: { id: string; name: string; by?: string }) => {
+      const known = new Set(wordsOf(`${source.id} ${source.name} ${source.by ?? ''}`));
+      return named.every((word) => known.has(word));
+    };
+    const naming = named.length > 0;
+    const reads = naming ? bundled.filter(sayable) : bundled.filter((source) => source.resources === undefined).slice(0, UNNAMED_SOURCES);
+    if (naming && reads.length === 0 && !service.some(sayable)) return undefined;
+    const onIds = new Set([...bundled, ...service].filter((source) => !naming || sayable(source)).map((source) => source.id));
+    const files = await Promise.all(
+      reads.flatMap((source) => BOOKS.map((book) => (source.sermonsInBook ? source.sermonsInBook(book.code).catch(() => []) : Promise.resolve([])))),
+    );
+    const found = pickSermon(files.flat(), query);
+    if (found || !sermonsServiceKnown()) return found;
+    const owned = await ownedResources();
+    const hits = await search([query.source, query.title, query.number].filter((part) => part).join(' ')).catch(() => []);
+    const rows = hits.flatMap((hit) => (onIds.has(hit.source) && (hit.url === null || addressOffered(hit.url, owned)) ? [linkRowOfHit(hit)] : [])).filter((row): row is LinkRow => row !== undefined);
+    return pickSermon(rows, query);
+  } catch (error) {
+    console.warn(`could not look a sermon up for the tutor: ${error instanceof Error ? error.message : String(error)}`);
     return undefined;
   }
 }
