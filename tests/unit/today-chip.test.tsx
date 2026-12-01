@@ -4,7 +4,9 @@ import 'fake-indexeddb/auto';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/data/db';
-import { MORNING_REPHIL_ID } from '../../src/data/daily/devotionals';
+import { MORNING_REPHIL_ID, RANDOM } from '../../src/data/daily/devotionals';
+import { localDate } from '../../src/data/daily/dailyStore';
+import { setSlot } from '../../src/settings/devotionalSlots';
 import { todayEntries } from '../../src/data/learnerToday';
 import { clearBus } from '../../src/events/bus';
 import { TodayChip } from '../../src/today/TodayChip';
@@ -26,6 +28,13 @@ afterEach(cleanup);
 const holds = (devotionalDrawn: boolean): number => todayPieces({ ...on, devotional: devotionalDrawn ? 'on' : 'off' }, day).length;
 
 describe('todayPieces', () => {
+  it('counts each other slot once, after the devotional', () => {
+    expect(todayPieces(on, day, true, ['midday', 'evening']).slice(-3)).toEqual(['devotional', 'devotional.midday', 'devotional.evening']);
+    expect(todayPieces({ ...on, devotional: 'off' }, day, true, ['midday'])).toContain('devotional.midday');
+    expect(todayPieces({ ...on, devotional: 'off' }, day, true, ['midday'])).not.toContain('devotional');
+    expect(todayPieces(on, day, true, ['midday', 'evening']).length).toBe(holds(true) + 2);
+  });
+
   it('leaves the devotional out when Today draws none, and keeps it when it does', () => {
     expect(todayPieces(on, day, false)).not.toContain('devotional');
     expect(todayPieces(on, day, true)).toContain('devotional');
@@ -65,5 +74,51 @@ describe('the Today chip with the devotional switch On', () => {
     const entries = (await todayEntries(day)) ?? [];
     expect(entries.map((e) => e.id)).not.toContain('devotional');
     expect(entries).toHaveLength(holds(false));
+  });
+});
+
+describe('the Today chip and the tutor list with more than one devotional slot On (mw-r9xo1pj.22)', () => {
+  const logosOn = () => db.settings.bulkPut([{ key: 'resource.logos', value: 'on' }, { key: 'dailyDevotional', value: 'on' }, { key: 'devotional', value: LOGOS_BOOK }]);
+
+  it('counts each On slot once', async () => {
+    await logosOn();
+    await setSlot('midday', { on: true, choice: RANDOM });
+    await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID });
+    render(<TodayChip />);
+    await waitFor(() => expect(screen.getByTestId('today-chip').textContent).toBe(`Today · 0 of ${holds(true) + 2}`));
+  });
+
+  it('counts a slot that is Off no more, and one that draws nothing (Logos Off, a Logos book chosen) not at all', async () => {
+    await logosOn();
+    await setSlot('midday', { on: true, choice: LOGOS_BOOK });
+    await setSlot('evening', { on: false, choice: MORNING_REPHIL_ID });
+    render(<TodayChip />);
+    await waitFor(() => expect(screen.getByTestId('today-chip').textContent).toBe(`Today · 0 of ${holds(true) + 1}`));
+    cleanup();
+    await db.settings.put({ key: 'resource.logos', value: 'off' });
+    render(<TodayChip />);
+    await waitFor(() => expect(screen.getByTestId('today-chip').textContent).toBe(`Today · 0 of ${holds(false)}`));
+  });
+
+  it("the tutor's Today list names each On slot, and ticking one is by its id", async () => {
+    await logosOn();
+    await setSlot('midday', { on: true, choice: LOGOS_BOOK });
+    await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID });
+    const entries = (await todayEntries(day)) ?? [];
+    expect(entries.filter((e) => e.item.kind === 'devotional').map((e) => e.id)).toEqual(['devotional', 'devotional.midday', 'devotional.evening']);
+    const titles = entries.filter((e) => e.item.kind === 'devotional').map((e) => e.item.title);
+    expect(titles[0]).toMatch(/^Morning: /);
+    expect(titles[1]).toMatch(/^Midday: /);
+    expect(titles[2]).toMatch(/^Evening: Morning RePhil/);
+    expect(entries).toHaveLength(holds(true) + 2);
+  });
+
+  it('two slots on Morning RePhil are two different items in the list', async () => {
+    await db.settings.bulkPut([{ key: 'resource.logos', value: 'off' }, { key: 'dailyDevotional', value: 'on' }, { key: 'devotional', value: MORNING_REPHIL_ID }]);
+    await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID });
+    const titles = ((await todayEntries(day)) ?? []).filter((e) => e.item.kind === 'devotional').map((e) => e.item.title);
+    expect(titles).toHaveLength(2);
+    expect(titles[0]).not.toBe(titles[1]);
+    expect(localDate(day)).toBeTruthy();
   });
 });

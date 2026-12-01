@@ -147,6 +147,18 @@ export const canDrawAnother = (current: string, ticked: readonly string[], rephi
 export const SLOT_IDS = ['morning', 'midday', 'evening'] as const;
 export type SlotId = (typeof SLOT_IDS)[number];
 
+/** What Today and the tutor call each slot. */
+export const SLOT_NAMES: Record<SlotId, string> = { morning: 'Morning', midday: 'Midday', evening: 'Evening' };
+
+/** The id a slot's Today piece keeps its tick and its 'opened' under: Morning's is 'devotional' as it was before the slots, so an old tick still stands (mw-r9xo1pj.22). */
+export const slotPieceId = (slot: SlotId): string => (slot === 'morning' ? 'devotional' : `devotional.${slot}`);
+
+/** The slot a piece id is the devotional of, or undefined for any other piece. */
+export const slotOfPiece = (id: string): SlotId | undefined => SLOT_IDS.find((slot) => slotPieceId(slot) === id);
+
+/** Whether Today names each devotional row by its slot: with two or more On, or one that is not Morning (a lone Morning row reads as the devotional always did). */
+export const slotsLabelled = (on: readonly SlotId[]): boolean => on.length > 1 || (on.length === 1 && on[0] !== 'morning');
+
 /** What one slot holds: whether it is On, which devotional (RANDOM, a Logos id or MORNING_REPHIL_ID), the draw Random uses, and Morning RePhil's order and backup. The same things today's single devotional has. */
 export interface SlotSettings {
   on: boolean;

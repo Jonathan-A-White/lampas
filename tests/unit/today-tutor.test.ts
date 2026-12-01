@@ -21,6 +21,12 @@ describe('the pieces opened today, by name', () => {
     expect(openedTitles(['review', 'plan', 'psa.5', 'pro.5', 'devotional'], NAMES)).toEqual(['Review', 'John 3', 'Psalm 5', 'Proverbs 5', 'Morning and Evening']);
   });
 
+  it('names the Midday and Evening devotionals by their slot when Today names its rows by slot', () => {
+    const names = { ...NAMES, others: { midday: 'My Utmost', evening: 'Morning RePhil #1' }, labelled: true };
+    expect(openedTitles(['devotional', 'devotional.midday', 'devotional.evening'], names)).toEqual(['Morning: Morning and Evening', 'Midday: My Utmost', 'Evening: Morning RePhil #1']);
+    expect(openedTitles(['devotional.midday'], { others: { midday: 'My Utmost' } })).toEqual(['My Utmost']);
+  });
+
   it('names the Memorize piece', () => {
     expect(openedTitles(['review', 'memorize'], NAMES)).toEqual(['Review', 'Memorize']);
     expect(todayFacts({ date: '2026-10-19', on: ['Review', 'Memorize'], opened: ['Memorize'] })).toContainEqual({ label: 'On Today', value: 'Review, Memorize' });
