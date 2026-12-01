@@ -2,8 +2,7 @@
   "reasons": {
     "particle-exo": "Brenton adds a particle ('forth', 'away') to make a Greek verb English ('send forth', 'let go away'); the Greek verse has only the verb, which is the chunk before it, so the particle has no Greek word of its own (mw-u2w5klk.349.8).",
     "added-exo": "Brenton's English adds it to turn a Greek phrase into English (a noun or verb the Greek leaves understood: 'dry land' for ξηρόν, 'father' of 18:3, 'a time' of 8:9, 'own', 'one', 'come', 'go', 'way', 'part'), and each was read against its verse: no free Greek word renders it (mw-u2w5klk.349.8).",
-    "pair-exo": "The Greek word that renders it is a pair the aligner made to another English word (6:7 ἐξαγαγὼν on 'out', 8:23 γῆς on 'Lord', 14:20 ὅλην on 'during', 15:17 κατηρτίσω on 'O', 18:16 διακρίνω on 'judgment', 19:21 διαμάρτυραι on 'solemnly'), which the model pass does not touch (mw-u2w5klk.349.8).",
-    "other-verse-exo": "The Greek words are in the verse before or after, which has no chunk to point at: Exodus 6:17 ends with the English of the Greek verse 6:18's first words, 11:9 begins with the English of the Greek verse 11:8's last words ('Moses went forth from Pharao with wrath'), and 18:17 ends with the English of 18:18's first words (mw-u2w5klk.349.8)."
+    "pair-exo": "The Greek word that renders it is a pair the aligner made to another English word (6:7 ἐξαγαγὼν on 'out', 8:23 γῆς on 'Lord', 14:20 ὅλην on 'during', 15:17 κατηρτίσω on 'O', 18:16 διακρίνω on 'judgment', 19:21 διαμάρτυραι on 'solemnly'), which the model pass does not touch (mw-u2w5klk.349.8)."
   },
   "chapters": {
     "1": {
@@ -16,7 +15,7 @@
     },
     "6": {
       "gaps": 0,
-      "model": 13,
+      "model": 11,
       "leftovers": [
         ["6:1:forth", "particle-exo"],
         ["6:5:affliction", "added-exo"],
@@ -27,8 +26,6 @@
         ["6:13:charge", "pair-exo"],
         ["6:13:forth", "particle-exo"],
         ["6:16:one", "added-exo"],
-        ["6:17:caath", "other-verse-exo"],
-        ["6:17:sons", "other-verse-exo"],
         ["6:22:misael", "added-exo"],
         ["6:25:one", "added-exo"]
       ]
@@ -58,16 +55,12 @@
     },
     "11": {
       "gaps": 0,
-      "model": 9,
+      "model": 5,
       "leftovers": [
         ["11:1:forth", "particle-exo"],
         ["11:1:forth", "particle-exo"],
-        ["11:8:forth", "particle-exo"],
-        ["11:9:forth", "particle-exo"],
-        ["11:9:moses", "other-verse-exo"],
-        ["11:9:pharao", "other-verse-exo"],
-        ["11:9:went", "other-verse-exo"],
-        ["11:9:wrath", "other-verse-exo"],
+        ["11:8:forth", "Brenton's 'go forth' of 11:8 adds 'forth' (the Greek has ἐξελεύσομαι alone); the 'forth.' that the aligner paired to ἐξῆλθεν was given back by a fix (mw-u2w5klk.349.208)."],
+        ["11:8:forth", "Brenton's 'go forth' of 11:8 adds 'forth' (the Greek has ἐξελεύσομαι alone); the 'forth.' that the aligner paired to ἐξῆλθεν was given back by a fix (mw-u2w5klk.349.208)."],
         ["11:10:forth", "particle-exo"]
       ]
     },
@@ -120,15 +113,13 @@
     },
     "18": {
       "gaps": 0,
-      "model": 10,
+      "model": 8,
       "leftovers": [
         ["18:3:father", "added-exo"],
         ["18:5:forth", "particle-exo"],
         ["18:7:forth", "particle-exo"],
         ["18:9:things", "added-exo"],
         ["18:16:give", "pair-exo"],
-        ["18:17:rightly", "other-verse-exo"],
-        ["18:17:thing", "other-verse-exo"],
         ["18:23:own", "added-exo"],
         ["18:25:people", "added-exo"],
         ["18:27:own", "added-exo"]

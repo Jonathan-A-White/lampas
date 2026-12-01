@@ -449,6 +449,11 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'isa 13:21', tail: 'and satyrs shall dwell there; and hedgehogs shall make their nests in their houses. It will come soon, and will not wait.', greek: 'isa 13:22' },
   { usfm: 'isa 18:3', head: 'Now', greek: 'isa 18:2' },
   { usfm: 'isa 18:3', mid: 'the rivers of the land', at: 'end', greek: 'isa 18:2' },
+  // Judges 2:13 begins 'And they provoked the Lord,' (the end of the Greek 2:12, καὶ παρώργισαν τὸν κύριον) and 2:16 ends 'and yet they listened not to the judges,' (the start of the Greek 2:17, καὶ γε τῶν κριτῶν οὐχ ὑπήκουσαν);
+  // Obadiah 1:3 holds the Greek 1:2 and 1:3 (his verse map gives it the first), and its last sentence, 'The pride of your heart ...', is the Greek 1:3.
+  { usfm: 'jdg 2:13', head: 'And they provoked the Lord,', greek: 'jdg 2:12' },
+  { usfm: 'jdg 2:16', tail: 'and yet they listened not to the judges,', greek: 'jdg 2:17' },
+  { usfm: 'oba 1:3', tail: 'The pride of your heart has elated you, dwelling as you do in the holes of the rocks, as one that exalts his habitation, saying in his heart, Who will bring me down to the ground?', greek: 'oba 1:3' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

@@ -13,9 +13,17 @@ Oba.1:1	11	you⌃,	-		0.80
 Oba.1:1	12	let us rise	-		0.80
 Oba.1:2	1	I have made	-		0.80
 Oba.1:2	2	small	1		0.80
-Oba.1:2	3	you are greatly dishonored. The pride of your heart has elated you, dwelling as	-		0.80
-Oba.1:2	4	do in the holes of the rocks, as one that exalts his habitation, saying in his heart, Who will bring me down	-		0.80
-Oba.1:2	5	the	-		0.80
+Oba.1:2	3	greatly dishonored.	-		0.80
+Oba.1:3	1	The	-		0.80
+Oba.1:3	2	of your	-		0.80
+Oba.1:3	3	has	-		0.80
+Oba.1:3	4	as	-		0.80
+Oba.1:3	5	do	-		0.80
+Oba.1:3	6	of	-		0.80
+Oba.1:3	7	as	-		0.80
+Oba.1:3	8	that	-		0.80
+Oba.1:3	9	habitation,	-		0.80
+Oba.1:3	10	Who will bring	19		0.80
 Oba.1:4	1	you should mount up	1		0.80
 Oba.1:4	2	the	-		0.80
 Oba.1:4	3	should make	10		0.80
@@ -216,7 +224,6 @@ Oba.1:1	fix	a report	9		0.80
 Oba.1:1	fix	let us rise up	21		0.80
 Oba.1:2	fix	I have made	2		0.80
 Oba.1:2	fix	you are greatly dishonored.	7,8,9,10		0.80
-Oba.1:2	fix	The pride of your heart has elated you, dwelling as you do in the holes of the rocks, as one that exalts his habitation, saying in his heart, Who will bring me down to the ground?	-		0.80
 Oba.1:4	fix	you should make	10		0.80
 Oba.1:4	fix	your	12		0.80
 Oba.1:4	fix	among	6,7		0.80
@@ -279,3 +286,6 @@ Oba.1:20	fix	of the captivity	1,2		0.80
 Oba.1:20	fix	they shall inherit	20		0.80
 Oba.1:21	fix	they that escape	2		0.80
 Oba.1:21	fix	shall come up	1		0.80
+Oba.1:3	fix	you	-		0.80
+Oba.1:3	fix	of your heart	1,2,3		0.80
+Oba.1:3	fix	as one that exalts his habitation,	12,13,14		0.80
