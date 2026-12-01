@@ -14,7 +14,12 @@ import { VerseListScreen } from '../../src/lists/VerseListScreen';
 import { ShareReferences } from '../../src/share/ShareReferences';
 import { getPassagePlayer, stopPassage } from '../../src/speech/passagePlayer';
 import { getPlace, listKey, savePlace } from '../../src/speech/passagePlace';
-import { stopReading } from '../../src/speech/readAloud';
+import { getReading, stopReading } from '../../src/speech/readAloud';
+import { forgetTimings, type BookTimings } from '../../src/data/audioTimings';
+import { setConnectionForTests } from '../../src/speech/connection';
+import { resetRecordedVoice, setBibleVoice } from '../../src/speech/recordedVoice';
+import { forgetVoiceNotices } from '../../src/speech/voiceDecision';
+import { stubAudio, type FakeAudio } from '../support/fake-audio';
 import { stubChapterFetch } from '../support/chapter-fetch';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
@@ -270,5 +275,106 @@ describe("Play all on the Share sheet's Bible references", () => {
     await vi.waitFor(() => expect(synth.speaking).toBe(true), { timeout });
     view.unmount();
     expect(getPassagePlayer().state).toBe('idle');
+  });
+});
+
+// A list's Play all reads in David's recording where his Bible voice setting and the chapter's timings allow, as the Reader does (mw-9q8wp1.10, src/speech/voiceDecision.ts decideVoice).
+describe("Play all in David's recording", () => {
+  const timed = (book: string): BookTimings => JSON.parse(readFileSync(`public/data/audio/msb-david/${book}.json`, 'utf8')) as BookTimings;
+  let audio: FakeAudio;
+  /** the recordings asked for, without the media fragment that says where each starts */
+  const files = (): string[] => audio.sources.map((src) => src.split('#')[0]);
+  beforeEach(() => {
+    forgetTimings();
+    forgetVoiceNotices();
+    resetRecordedVoice();
+    audio = stubAudio();
+    const chapters = globalThis.fetch;
+    // the timings index is built at ship time: this one lists the two books of the lists below; Hebrews is not timed
+    vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url === '/data/audio/msb-david/index.json') return Response.json({ v: 1, edition: 'msb-david', voice: 'David', books: { '1sa': [31], rom: [8] } });
+      const book = /^\/data\/audio\/msb-david\/(1sa|rom)\.json$/.exec(url)?.[1];
+      if (book) return Response.json(timed(book));
+      return chapters(input);
+    });
+  });
+  afterEach(() => {
+    setConnectionForTests(undefined);
+    resetRecordedVoice();
+    forgetTimings();
+  });
+
+  it('plays the recording verse by verse across the references, the bar and the place as with the phone voice', async () => {
+    setBibleVoice('msb-david');
+    const list = await createVerseList('Refuge', ['Rom.8.1', '1Sam.31.4'], 1);
+    render(<VerseListScreen id={list.id} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+    await reading('Reading Romans 8:1 · 1 of 2');
+    const rom = timed('rom').chapters['8'];
+    await vi.waitFor(() => expect(files()).toEqual([rom.audio]), { timeout });
+    expect(getReading().recorded).toBe(true);
+    expect(synth.spoken).toEqual([]);
+    act(() => audio.advanceTo(rom.verses.find((v) => v[0] === 1)![2]));
+    // the end of the reference goes on to the next, which David reads too
+    const sa = timed('1sa').chapters['31'];
+    await reading('Reading 1 Samuel 31:4 · 2 of 2');
+    await vi.waitFor(() => expect(files()).toEqual([rom.audio, sa.audio]), { timeout });
+    expect(audio.playedAt[1]).toBe(sa.verses.find((v) => v[0] === 4)![1]);
+    expect(getReading().recorded).toBe(true);
+    expect(synth.spoken).toEqual([]);
+    act(() => audio.advanceTo(sa.verses.find((v) => v[0] === 4)![2]));
+    await waitFor(() => expect(screen.queryByRole('status', { name: 'Playing the list' })).toBeNull(), { timeout });
+  });
+
+  it('reads a whole chapter of the list in the recording too', async () => {
+    setBibleVoice('msb-david');
+    const list = await createVerseList('Saul', ['1Sam.31'], 1);
+    render(<VerseListScreen id={list.id} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+    await vi.waitFor(() => expect(files()).toEqual([timed('1sa').chapters['31'].audio]), { timeout });
+    expect(getReading().recorded).toBe(true);
+  });
+
+  it('reads in the phone voice a reference David has not timed, with David on', async () => {
+    setBibleVoice('msb-david');
+    const list = await createVerseList('Refuge', ['Heb.7.24-25'], 1);
+    render(<VerseListScreen id={list.id} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+    await vi.waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0), { timeout });
+    expect(files()).toEqual([]);
+    expect(getReading().recorded).toBe(false);
+  });
+
+  it('reads in the phone voice when the setting is the phone voice', async () => {
+    setBibleVoice('phone');
+    const list = await createVerseList('Saul', ['1Sam.31.4'], 1);
+    render(<VerseListScreen id={list.id} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+    await vi.waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0), { timeout });
+    expect(files()).toEqual([]);
+    expect(getReading().recorded).toBe(false);
+  });
+
+  it('reads in the phone voice with Recording on Wi-Fi only off Wi-Fi, and asks no question', async () => {
+    setBibleVoice('msb-david-wifi');
+    setConnectionForTests({ type: 'cellular' });
+    const list = await createVerseList('Saul', ['1Sam.31.4'], 1);
+    render(<VerseListScreen id={list.id} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+    await vi.waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0), { timeout });
+    expect(files()).toEqual([]);
+    expect(getReading().recorded).toBe(false);
+    expect(screen.queryByRole('button', { name: 'Play David on data' })).toBeNull();
+  });
+
+  it('plays David on Wi-Fi with Recording on Wi-Fi only', async () => {
+    setBibleVoice('msb-david-wifi');
+    setConnectionForTests({ type: 'wifi' });
+    const list = await createVerseList('Saul', ['1Sam.31.4'], 1);
+    render(<VerseListScreen id={list.id} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+    await vi.waitFor(() => expect(files()).toEqual([timed('1sa').chapters['31'].audio]), { timeout });
+    expect(synth.spoken).toEqual([]);
   });
 });
