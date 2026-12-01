@@ -302,7 +302,7 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
  *   (the Hebrew 115, 18 verses) is the Greek 113:9-26, its 115 (the Hebrew 116, 19 verses) the Greek 114:1-9 and 115:1-10 (LXX2012 115:10 is "I believed, therefore I have spoken").
  * mw-u2w5klk.286, from a sweep of every chapter the map answered 'same' for, read against Swete's verses (a Brenton verse that answers two Greek verses stands at the first):
  * - Gen 22: LXX2012 22:15 holds the Greek 15-16 ("... called Abraam the second time out of heaven, saying, I have sworn by myself"), so its 16-23 are the Greek 17-24.
- * - Gen 37: LXX2012 37:32 holds the Greek 32-33 ("... know if it be your son's coat ... It is my son's coat"), so its 33-35 are the Greek 34-36 (TVTMS's section for 36:43--37:2
+ * - Gen 37: LXX2012 37:32 holds the Greek 32-33 ("... know if it be your son's coat ... It is my son's coat"; LXX2012_SPLITS stands the words from 'And he recognized it' at the Greek 37:33), so its 33-35 are the Greek 34-36 (TVTMS's section for 36:43--37:2
  *   already carries Brenton's 36:44 = Greek 37:1 and 37:1 = Greek 37:2).
  * - Ps 149: LXX2012 has 8 verses; its 8 holds the Greek 8-9 ("... to execute on them the judgment written: this honor have all his saints").
  * - Deu 5:17-18 (mw-u2w5klk.349.110): LXX2012 has 'murder' then 'adultery', the English Bible's order, and Swete μοιχεύσεις then φονεύσεις; the table's section Deu.5:17-5:18 says so but has no Brenton column.
@@ -469,6 +469,8 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'gen 27:44', tail: "until your brother's anger", greek: 'gen 27:45' },
   { usfm: 'gen 30:9', tail: 'and he went in to her.', greek: 'gen 30:10' },
   { usfm: 'gen 31:53', tail: 'and Jacob swore by the Fear of his father Isaac.', greek: 'gen 31:54' },
+  // mw-u2w5klk.349.217: Genesis 37:32 holds the Greek 37:32 and 37:33 (LXX2012_ROWS), and from 'And he recognized it' it is the Greek 37:33 (καὶ ἐπέγνω αὐτὸ καὶ εἶπεν Χιτὼν τοῦ υἱοῦ μού ἐστιν ...).
+  { usfm: 'gen 37:32', tail: "And he recognized it, and said, It is my son's coat, an evil wild beast has devoured him; a wild beast has carried off Joseph.", greek: 'gen 37:33' },
   { usfm: 'gen 44:5', head: 'Why have you⌃ stolen my silver cup?', greek: 'gen 44:4' },
   { usfm: 'gen 46:13', head: 'And the sons of Phares were Esron, and Jemuel.', greek: 'gen 46:12' },
   { usfm: 'gen 49:2', head: 'Assemble yourselves, that I may tell you what shall happen to you in the last days.', greek: 'gen 49:1' },

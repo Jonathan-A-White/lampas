@@ -1,4 +1,4 @@
-// tests/unit/lxx-english-rows.test.tsx — mw-u2w5klk.307: where Brenton's English holds two Greek verses in the first (Gen 37:32-33, Ps 149:8-9; Gen 22:15-16 stopped being one when LXX2012_SPLITS stood 22:16's words at the Greek 22:16, mw-u2w5klk.349.209), the English view of a Septuagint chapter draws ONE row, its number the
+// tests/unit/lxx-english-rows.test.tsx — mw-u2w5klk.307: where Brenton's English holds two Greek verses in the first (Ps 149:8-9; Gen 22:15-16 and 37:32-33 stopped being one when LXX2012_SPLITS stood 22:16's and 37:33's words at their Greek verse, mw-u2w5klk.349.209 and .217), the English view of a Septuagint chapter draws ONE row, its number the
 // range ('32-33'), and no row with a number and nothing beside it. The Greek is the real LXX2012 fixtures walked through TVTMS (englishByGreekVerse), the Greek words stand-ins (one word a verse).
 import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, render } from '@testing-library/react';
@@ -47,7 +47,6 @@ const psa149 = chapterOf(psalm149, psalmMaps, 'psa', 149, 9);
 
 describe('the English view of a Septuagint chapter draws a pair Brenton joins as one row', () => {
   it.each([
-    ['Genesis 37:32-33', gen37, 32, 33, '32-33'],
     ['Psalms 149:8-9', psa149, 8, 9, '8-9'],
   ] as const)('%s', (_name, chapter, first, second, label) => {
     expect(chapter.verses[second - 1].e).toEqual([]);
@@ -68,10 +67,11 @@ describe('the English view of a Septuagint chapter draws a pair Brenton joins as
     expect(englishRows(gen22.verses).some((v) => v.to !== undefined)).toBe(false);
   });
 
-  it('leaves no row with Greek words and no English where the pair is folded (Genesis 37 but its verse 1, which is Brenton\'s 36:44)', () => {
+  it('folds nothing in Genesis 37 either: its 37:33 has the English of its own since LXX2012_SPLITS (mw-u2w5klk.349.217); only its verse 1, Brenton\'s 36:44, has none', () => {
+    expect(gen37.verses[32].e.length).toBe(1);
     const rows = englishRows(gen37.verses);
     expect(rows.filter((v) => v.e.length === 0).map((v) => v.n)).toEqual([1]);
-    expect(rows.length).toBe(gen37.verses.length - 1);
+    expect(rows.length).toBe(gen37.verses.length);
   });
 
   it('keeps every verse as it is when nothing folds, and the array itself', () => {
@@ -85,15 +85,15 @@ describe('the English view of a Septuagint chapter draws a pair Brenton joins as
   });
 
   it('does not fold a verse with a heading into the one before', () => {
-    const verses = gen37.verses.map((v) => (v.n === 33 ? { ...v, h: 'A heading' } : v));
-    expect(englishRows(verses).find((v) => v.n === 33)).toBeDefined();
+    const verses = psa149.verses.map((v) => (v.n === 9 ? { ...v, h: 'A heading' } : v));
+    expect(englishRows(verses).find((v) => v.n === 9)).toBeDefined();
   });
 
-  it('draws Genesis 37 in the English view with no verse row without text, verse by verse and in paragraphs', () => {
-    const rows = englishRows(gen37.verses).filter((v) => v.n !== 1);
+  it('draws Psalm 149 in the English view with no verse row without text, verse by verse and in paragraphs', () => {
+    const rows = englishRows(psa149.verses);
     const noop = () => undefined;
     const line = (v: Verse) =>
-      createElement(VerseLine, { key: v.n, verse: v, view: 'english', source: 'grc', septuagint: 37, woven: null, selected: false, reading: false, onSelect: noop, onPlay: noop, onLook: noop });
+      createElement(VerseLine, { key: v.n, verse: v, view: 'english', source: 'grc', septuagint: 149, woven: null, selected: false, reading: false, onSelect: noop, onPlay: noop, onLook: noop });
     const { container, unmount } = render(createElement('div', null, rows.map(line)));
     const drawn = Array.from(container.querySelectorAll('[data-verse]'));
     expect(drawn.length).toBe(rows.length);
@@ -102,22 +102,22 @@ describe('the English view of a Septuagint chapter draws a pair Brenton joins as
       const words = (el.textContent ?? '').replace(number?.textContent ?? '', '').trim();
       expect(words, `verse ${el.getAttribute('data-verse')} has text`).not.toBe('');
     }
-    const range = container.querySelector('[data-verse="32"] [data-verse-number]');
-    expect(range?.textContent).toBe('32-33');
-    expect(container.querySelector('[data-verse="33"]')).toBeNull();
+    const range = container.querySelector('[data-verse="8"] [data-verse-number]');
+    expect(range?.textContent).toBe('8-9');
+    expect(container.querySelector('[data-verse="9"]')).toBeNull();
     unmount();
     const paragraph = render(
-      createElement(ParagraphView, { verses: rows, view: 'english', source: 'grc', septuagint: 37, woven: rows.map(() => null), selected: null, reading: null, onSelect: noop, onPlay: noop, onLook: noop }),
+      createElement(ParagraphView, { verses: rows, view: 'english', source: 'grc', septuagint: 149, woven: rows.map(() => null), selected: null, reading: null, onSelect: noop, onPlay: noop, onLook: noop }),
     );
-    expect(paragraph.container.querySelector('[data-verse="33"]')).toBeNull();
-    expect(paragraph.container.querySelector('[data-verse="32"] [data-verse-number]')?.textContent).toBe('32-33');
+    expect(paragraph.container.querySelector('[data-verse="9"]')).toBeNull();
+    expect(paragraph.container.querySelector('[data-verse="8"] [data-verse-number]')?.textContent).toBe('8-9');
     paragraph.unmount();
   });
 
   it('reads as the range in a number drawn by ShownNumber', () => {
-    const row = englishRows(gen37.verses).find((v) => v.n === 32)!;
-    const { container, unmount } = render(createElement(ShownNumber, { verse: row, septuagint: 37 }));
-    expect(container.textContent).toBe('32-33');
+    const row = englishRows(psa149.verses).find((v) => v.n === 8)!;
+    const { container, unmount } = render(createElement(ShownNumber, { verse: row, septuagint: 149 }));
+    expect(container.textContent).toBe('8-9');
     unmount();
   });
 });

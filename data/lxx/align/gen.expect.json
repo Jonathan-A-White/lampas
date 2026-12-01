@@ -7,7 +7,6 @@
     "paired-or-added-24-29": "The Greek word that renders it is a pair the aligner made to another English word ('draw' for ὑδρεύσατο) or English Brenton adds to make a Greek phrase English ('instead', 'just', 'hither', 'forth', 'away') (mw-u2w5klk.349.4).",
     "no-greek-30-36": "Brenton's English of these verses has words Swete's Greek does not have, none of them at the verse before or after: Genesis 31:50's 'looking on' and 'God is witness between me and you.' (Swete's 31:50 ends οὐθεὶς μεθ᾽ ἡμῶν ἐστίν), all of 31:51 (a verse Swete numbers with no word under it), 33:5's 'Esau', 35:29's 'Isaac' and 36:18's 'daughter of Ana, wife of Esau' (mw-u2w5klk.349.5, .209; Genesis 30:9's and 31:53's last sentences stand at the Greek 30:10 and 31:54 since LXX2012_SPLITS, mw-u2w5klk.349.209).",
     "paired-or-added-30-36": "Either the Greek word that renders it is a pair the aligner made to another English word ('lord' for Κύριος, 'hand' for χειρός, 'stead' for ἀντί) or Brenton adds it to make English of a Greek phrase ('forth', 'away', 'back', 'matter', 'hard', 'very', 'looked') (mw-u2w5klk.349.5).",
-    "next-verse-37-39": "LXX2012's 37:32 holds the Greek 37:32 and 37:33 (docs/data.md), so 'And he recognized it, and said, It is my son's coat, an evil wild beast has devoured him; a wild beast has carried off Joseph.' renders the words of the Greek verse 37:33, which has no English chunk of its own to point at (mw-u2w5klk.349.47).",
     "added-37-39": "Brenton adds them to make English of a Greek phrase: 37:2 'of his father' (Swete has only 'with his brethren'), 37:8 'shall you indeed be lord' and 'still more' (ἔτι is 'still'), 37:24 'was empty' (Swete: 'had no water'), 38:9 'to his brother's wife' (Swete: 'to his brother'), 38:17 'Well,' and 39:12 'in her hands,' (Swete: 'having left his clothes, he fled') (mw-u2w5klk.349.47).",
     "conflated-40-42": "LXX2012's 41:27 gives 'the seven thin and blasted ears are seven years; there shall be seven years of famine' for a Greek 'the seven ears ... shall be seven years of famine', so the clause 'are seven years;' has no Greek word (mw-u2w5klk.349.48).",
     "added-40-42": "Brenton adds them to make English of a Greek phrase: 41:12 'our dreams' ('we related to him', διηγησάμεθα αὐτῷ), 41:16 'be given' (ἀποκριθήσεται, 'an answer shall be given'), 41:52 'said he', and 42:4 'Jacob' (Swete: 'he sent not', ἀπέστειλεν; the name is Brenton's) (mw-u2w5klk.349.48).",
@@ -1043,24 +1042,12 @@
     },
     "37": {
       "gaps": 0,
-      "model": 16,
+      "model": 4,
       "leftovers": [
         ["37:2:father", "added-37-39"],
         ["37:8:indeed", "added-37-39"],
         ["37:8:more", "added-37-39"],
-        ["37:24:empty", "added-37-39"],
-        ["37:32:beast", "next-verse-37-39"],
-        ["37:32:beast", "next-verse-37-39"],
-        ["37:32:carried", "next-verse-37-39"],
-        ["37:32:coat", "next-verse-37-39"],
-        ["37:32:devoured", "next-verse-37-39"],
-        ["37:32:evil", "next-verse-37-39"],
-        ["37:32:joseph", "next-verse-37-39"],
-        ["37:32:recognized", "next-verse-37-39"],
-        ["37:32:said", "next-verse-37-39"],
-        ["37:32:son", "next-verse-37-39"],
-        ["37:32:wild", "next-verse-37-39"],
-        ["37:32:wild", "next-verse-37-39"]
+        ["37:24:empty", "added-37-39"]
       ]
     },
     "38": {
