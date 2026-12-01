@@ -514,7 +514,7 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
   const out = formNameReadings(form, capitals.length === 0 && !have.some((c) => c.morph.startsWith('V-'))).filter((c) => !(c.lemma.endsWith('ς') && capitals.length > 0 && !isIndeclinableS(form)));
   out.push(...other);
   const f = form.normalize('NFC');
-  const d = f.normalize('NFD').toLowerCase().replace(/[̀-ͯ]/g, '');
+  const d = f.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '');
   if (/[^αεηιουω]α$/.test(d)) {
     for (const c of have) {
       if (c.morph !== 'N-NSF' || !isCapital(c.lemma) || bareOf(c.lemma) !== bareOf(f)) continue;
