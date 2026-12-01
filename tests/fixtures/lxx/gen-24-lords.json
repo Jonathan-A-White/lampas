@@ -1,7 +1,7 @@
 {
  "lexicon": {"εὐλογητός":"praiseworthy","κύριος":"lord, God","ὁ":"the/this/who","θεός":"God","ἐγώ":"I/we","Ἀβραάμ":"Abraham","ὅς, ἥ":"which","οὐ":"no","ἐγκαταλείπω":"to leave behind","δικαιοσύνη":"righteousness","καί":"and","ἀλήθεια":"truth","ἀπό":"away from","εὐοδόω":"to get along well","εἰς":"toward","οἶκος":"house, home","ἀδελφός":"brother","δέ":"then","εὐλογέω":"to praise/bless","σφόδρα":"very","ὑψόω":"to lift up","δίδωμι":"to give","αὐτός":"it/s/he","πρόβατον":"sheep","μόσχος":"calf","ἀργύριον":"money","χρυσίον":"gold","παῖς":"child","παιδίσκη":"maidservant","κάμηλος":"camel","ὄνος":"donkey","ἔρχομαι":"to come/go (aorist ἦλθον)","σήμερον":"today","ἐπί":"upon/to/against","πηγή":"flow","ἔπω, ἐρῶ, εἶπον":"to say","εἰ":"if","σύ":"you","ὁδός":"road","νῦν":"now","πορεύομαι":"","εὐδοκέω":"to delight","προσκυνέω":"to worship","ἐν":"in/on/among","λαμβάνω":"to take (aorist ἔλαβον)","θυγάτηρ":"daughter","υἱός":"son"},
  "verses": [
-  {"n": 27, "text": "and said, Blessed be the Lord the God of my master Abraam, who has not suffered his righteousness to fail, nor his truth from my master, and the Lord has brought me prosperously to the house of the brother of my lord.", "g": [
+  {"n": 27, "text": "Blessed be the Lord the God of my master Abraam, who has not suffered his righteousness to fail, nor his truth from my master, and the Lord has brought me prosperously to the house of the brother of my lord.", "g": [
    {"t":"Εὐλογητὸς","tr":"eulogētos","s":"","l":"εὐλογητός","p":"A-NSM","y":"1","c":0.97},
    {"t":"Κύριος","tr":"kyrios","s":"","l":"κύριος","p":"N-NSM","y":"1","c":0.96},
    {"t":"ὁ","tr":"ho","s":"","l":"ὁ","p":"T-NSM","y":"1","c":0.96},
