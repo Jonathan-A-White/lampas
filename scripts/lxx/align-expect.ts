@@ -322,7 +322,7 @@ export async function runExpect(argv: readonly string[], options: ExpectOptions 
       const shares = shipped.aligned.filter((s) => s.code === code);
       if (shares.length > 0) {
         const file = join(reportDir, `${code}.txt`);
-        if (writeBookReport(file, shares, shipped.withoutMorpheus.includes(code), force)) written.files.push(file);
+        if (writeBookReport(file, shares, shipped.withoutMorpheus.includes(code), force, shipped.mappings[code])) written.files.push(file);
       }
     }
     log(`lxx:align-expect: ${written.books.join(', ')}; ${written.files.length === 0 ? 'every file is as it was' : `written: ${written.files.join(', ')}`}`);

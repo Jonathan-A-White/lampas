@@ -231,6 +231,7 @@ describe('two books share nothing', () => {
       books: books.map(([code]) => ({ code: code.toLowerCase(), shipped: [1], chapters: 1 })),
       written: {} as Shipped['written'],
       withoutMorpheus: [],
+      mappings: {},
       aligned: books.map(([code, name]) => share(code.toLowerCase(), name)),
     };
   };
