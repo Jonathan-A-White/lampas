@@ -5,6 +5,7 @@
 // are on the Verse view a verse, a passage or the chapter opens (In Logos, Listen), not here and not at the chapter's foot (mw-5r3p30.1008).
 // In choose mode (mw-umv8sp.3: the return sheet's Pick it myself, src/plan/WhereDidYouGetTo.tsx) a tap on any chapter, of either testament, hands it to `onChoose` and
 // opens nothing. `heading` names the sheet in that mode ('Where are you starting?', src/plan/StartPlan.tsx).
+// A book he has left shows, beside its name, a grey 'ch N' button: it opens the chapter last read at once (mw-5r3p30.1257); the name opens the grid.
 // With the Reading plan on and a plan started (mw-umv8sp.5) every grid outlines the next chapter (an accent outline, data-next); a chapter done looks like any other, with no ✓ and
 // no dimming (his feedback, mw-5r3p30.679: 'They are confusing.'): `marks` is the plan as src/plan/usePlan.ts reads it; `showPlan` false (StartPlan) draws none, as the plan being started has no next yet.
 // The search takes a reference as well as a name (mw-5r3p30.622, src/nav/parseReference.ts readPlace, the one reader of a typed place): 'John 18:36' (Enter, or the Go to row)
@@ -194,12 +195,13 @@ export function ChapterPicker({
     ],
     suggestions: ['Where in the Bible should I read next?', 'Which book would you start with, and why?'],
   });
-  const pick = (chapter: number) => {
-    if (!book) return;
-    if (onChoose) return onChoose({ code: book, chapter });
+  // a chapter of `code` (the book whose grid is open, or the book whose 'ch N' he tapped in the list)
+  const pick = (chapter: number, code: string | null = book) => {
+    if (!code) return;
+    if (onChoose) return onChoose({ code, chapter });
     // The open chapter again is only a close; another is a new Back step (the picker's own entry stays beneath it and Back skips it).
-    if (book === current.book && chapter === current.chapter) onClose();
-    else openReader({ book, chapter });
+    if (code === current.book && chapter === current.chapter) onClose();
+    else openReader({ book: code, chapter });
   };
   // What he typed is a place: a chapter of the New Testament opens in the Reader (a verse, or a range, brought to the top, src/reader/useBringVerse.ts), one of the Old
   // opens its book with the chapter chosen; in choose mode the chapter is handed over.
@@ -277,7 +279,7 @@ export function ChapterPicker({
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(1rem+var(--lp-end-inset))] pt-2"
         >
           {book ? (
-            <Chapters code={book} current={current} last={lastRead[book]} marks={marks} onPick={pick} />
+            <Chapters code={book} current={current} last={lastRead[book]} marks={marks} onPick={(n) => pick(n)} />
           ) : (
             <>
               {preface ? (
@@ -312,21 +314,27 @@ export function ChapterPicker({
               ) : (
                 <div role="group" aria-label="Books" className="rounded-lg border border-line">
                   {shown.map((b) => (
-                    <button
-                      key={b.id}
-                      type="button"
-                      data-book={b.id}
-                      aria-label={wasRead(b.id) ? b.name : undefined}
-                      aria-description={wasRead(b.id) ? `Last read: chapter ${lastRead[b.id]}` : undefined}
-                      aria-current={b.id === current.book ? 'true' : undefined}
-                      onClick={() => setBook(b.id)}
-                      className={`flex min-h-12 w-full flex-wrap items-center justify-between gap-x-2 py-1 border-t border-line px-3 text-left text-lg first:border-t-0 ${b.id === current.book ? 'font-semibold text-accent' : ''}`}
-                    >
-                      <span data-book-name>{b.name}</span>
+                    // a row is two sibling buttons, never one inside the other (mw-5r3p30.1257): the name opens the chapter grid, the grey 'ch N' opens the chapter last read at once
+                    <div key={b.id} data-book-row={b.id} className="flex items-stretch border-t border-line first:border-t-0">
+                      <button
+                        type="button"
+                        data-book={b.id}
+                        aria-current={b.id === current.book ? 'true' : undefined}
+                        onClick={() => setBook(b.id)}
+                        className={`flex min-h-12 min-w-0 flex-1 items-center py-1 pl-3 text-left text-lg ${wasRead(b.id) ? 'pr-2' : 'pr-3'} ${b.id === current.book ? 'font-semibold text-accent' : ''}`}
+                      >
+                        <span data-book-name>{b.name}</span>
+                      </button>
                       {wasRead(b.id) ? (
-                        <span data-last-chapter aria-hidden="true" className="shrink-0 text-sm text-muted">{`ch ${lastRead[b.id]}`}</span>
+                        <button
+                          type="button"
+                          data-last-chapter
+                          aria-label={`Open ${b.name} ${lastRead[b.id]}, last read`}
+                          onClick={() => pick(lastRead[b.id], b.id)}
+                          className="min-h-12 min-w-12 shrink-0 px-3 text-sm text-muted"
+                        >{`ch ${lastRead[b.id]}`}</button>
                       ) : null}
-                    </button>
+                    </div>
                   ))}
                 </div>
               )}

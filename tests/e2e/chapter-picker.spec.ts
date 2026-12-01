@@ -98,7 +98,7 @@ test('a bare open reads the chapter last open, and a chapter fetched once reads 
   await shot(page, 'chapter-offline');
 
   await alert.getByRole('button', { name: 'Choose another chapter' }).click();
-  await picker.getByRole('button', { name: '1 John' }).click();
+  await picker.getByRole('button', { name: '1 John', exact: true }).click();
   await picker.getByRole('button', { name: 'Chapter 2' }).click();
   // 1 John 2 was fetched while the network was up: it is held, and reads with the network cut. He left it scrolled to the bottom, so it opens at the verse he was last on (mw-5r3p30.1148), not its top.
   await expect(page.getByRole('heading', { name: '1 John 2', level: 1 })).toBeVisible();
@@ -347,9 +347,9 @@ test('Choose a book shows the chapter last read in a book he has left, and marks
   const picker = page.getByRole('dialog', { name: 'Choose a chapter' });
   await expect(picker).toBeVisible();
   // Exodus says ch 6; the open book (Genesis) says nothing; a book never read says nothing
-  await expect(picker.locator('[data-book="exo"] [data-last-chapter]')).toHaveText('ch 6');
-  await expect(picker.locator('[data-book="gen"] [data-last-chapter]')).toHaveCount(0);
-  await expect(picker.locator('[data-book="lev"] [data-last-chapter]')).toHaveCount(0);
+  await expect(picker.locator('[data-book-row="exo"] [data-last-chapter]')).toHaveText('ch 6');
+  await expect(picker.locator('[data-book-row="gen"] [data-last-chapter]')).toHaveCount(0);
+  await expect(picker.locator('[data-book-row="lev"] [data-last-chapter]')).toHaveCount(0);
   await shot(page, 'chapter-picker-last-read-books');
 
   await picker.locator('[data-book="exo"]').click();
@@ -399,4 +399,42 @@ test('Choose a book ranks the book he opens more often first among equal matches
 
   await search.fill('mat');
   await expect(picker.locator('[data-book]').first()).toHaveAttribute('data-book', 'mat');
+});
+
+// mw-5r3p30.1257: the grey 'ch N' of a book he has left is a button of its own: it opens that chapter at once, the book's name still opens the chapter grid
+test('Choose a book: tapping ch 17 on 1 Samuel opens 1 Samuel 17 at once; the name opens the grid with 17 marked last read', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openUnlocked(page);
+  await page.goto('/#/?b=1sa&c=17');
+  await expect(page.getByRole('heading', { name: '1 Samuel 17', level: 1 })).toBeVisible();
+  await page.goto('/#/?b=rev&c=6');
+  await expect(page.getByRole('heading', { name: 'Revelation 6', level: 1 })).toBeVisible();
+
+  const open = async () => {
+    await page.getByRole('heading', { name: 'Revelation 6', level: 1 }).getByRole('button').click();
+    const picker = page.getByRole('dialog', { name: 'Choose a chapter' });
+    await expect(picker).toBeVisible();
+    await picker.getByRole('searchbox', { name: 'Search books' }).fill('1');
+    return picker;
+  };
+
+  // no button inside a button anywhere in the book list, and the row's two buttons are siblings
+  const picker = await open();
+  expect(await picker.locator('button button').count()).toBe(0);
+  const chap = picker.getByRole('button', { name: 'Open 1 Samuel 17, last read' });
+  await expect(chap).toHaveText('ch 17');
+  const box = (await chap.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  await shot(page, 'chapter-picker-last-chapter-button');
+
+  // the name still opens the grid, with 17 marked last read
+  await picker.getByRole('button', { name: '1 Samuel', exact: true }).click();
+  await expect(picker.getByRole('button', { name: 'Chapter 17, last read' })).toHaveAttribute('data-last-read', '');
+  await picker.getByRole('button', { name: '‹ Books' }).click();
+
+  // the 'ch 17' button goes straight there: the sheet closes and the Reader shows 1 Samuel 17
+  await picker.getByRole('button', { name: 'Open 1 Samuel 17, last read' }).click();
+  await expect(page.getByRole('heading', { name: '1 Samuel 17', level: 1 })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Choose a chapter' })).toHaveCount(0);
 });
