@@ -54,8 +54,12 @@ import {
   dictionaryLemma,
   dictionaryRows,
   formNameLemma,
+  formNameReadings,
+  indeclinableNames,
   isCapital,
   isThinLone,
+  nameBesideMorpheus,
+  nameCandidates,
   parse,
   prepositionCases,
   ruleOf,
@@ -544,6 +548,13 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
       ['Μωσῇ', undefined],
       ['Ὤ', undefined],
       ['Ἀπελθέ', undefined], // -έ: a vocative or a verb with its enclitic
+      ['Βηρσάβεε', 'Βηρσάβεε'], // -ε after an ε (mw-u2w5klk.418): Beersheba, Ζέβεε
+      ['Ἐσθεῖε', 'Ἐσθεῖε'], // -ε after a vowel that carries an accent: Ἀδωναῖε, Μανῶε, Γελβοῦε
+      ['Μανῶε', 'Μανῶε'],
+      ['Νοό', 'Νοό'], // -ο with the acute on it
+      ['Ἀχειρὲ', undefined], // -ε after a consonant is still a vocative
+      ['Ἔσθιε', undefined], // an unaccented vowel before the ε: an imperative
+      ['Ἀκούϊε', undefined], // a diaeresis is not an accent
       ['γαιδάδ', undefined], // lower case
     ];
     for (const [form, lemma] of lemmas) expect(formNameLemma(nfc(form)), form).toBe(lemma === undefined ? undefined : nfc(lemma));
@@ -1184,5 +1195,110 @@ describe('the listing offers the reading the form has: neuter plural nominative,
     const [done] = completeReadings([word], () => nfc('ἰσχυρά'), undefined, parser) as PendingWord[];
     expect(done.candidates.filter((c) => c.beside).map((c) => c.morph)).toContain('A-NPN');
     expect(done.candidates[0]).toBe(word.candidates[0]);
+  });
+});
+
+describe('the name rule offers a name every case of its gender, under the one lemma, and a name beside the readings that are not (mw-u2w5klk.418)', async () => {
+  const tagntRow = (ref: string, form: string, strong: string, morph: string, lemma: string, editions = 'NKO'): string => `${ref}=${editions}\t${form} (x)\tgloss\t${strong}=${morph}\t${lemma}=gloss\tNA28+`;
+  const rows = [
+    // Saul: the vocative (Acts 9:4) and the accusative (13:21) in NA28, and Σαῦλος, another word, in a minor edition under the same lemma
+    tagntRow('Act.9.4#10', 'Σαοὺλ', 'G4549', 'N-VSM-P', 'Σαούλ'),
+    tagntRow('Act.13.21#10', 'Σαοὺλ', 'G4549', 'N-ASM-P', 'Σαούλ'),
+    tagntRow('Act.9.19#8', 'Σαῦλος', 'G4549', 'N-NSM-P', 'Σαούλ', 'k'),
+    // David: the lemma TAGNT writes lists three spellings; TBESG's entry lists them too, each a lemma of its own
+    tagntRow('Mat.1.1#4', 'Δαυείδ', 'G1138', 'N-GSM-P', 'Δαυείδ, Δαυίδ, Δαβίδ'),
+    tagntRow('Mat.1.6#2', 'Δαυείδ', 'G1138', 'N-ASM-P', 'Δαυείδ, Δαυίδ, Δαβίδ'),
+    tagntRow('Mat.9.27#9', 'Δαυείδ', 'G1138', 'N-GSM-P', 'Δαυείδ, Δαυίδ, Δαβίδ'),
+    tagntRow('Mat.1.6#9', 'Δαυείδ', 'G1138', 'N-NSM-P', 'Δαυείδ, Δαυίδ, Δαβίδ'),
+    // Judah declines (Ἰούδα, Ἰούδαν): its spellings share their first letters
+    tagntRow('Mat.1.2#9', 'Ἰούδαν', 'G2455', 'N-ASM-P', 'Ἰούδας'),
+    tagntRow('Mat.1.3#9', 'Ἰούδα', 'G2455', 'N-GSM-P', 'Ἰούδας'),
+  ];
+  const tbesgRows = [
+    'G4549\tG4549G =\tG3972G\tΣαούλ\tSaoul\tN:N-M-P\tSaul\t <b>Σαούλ</b>, ὁ indecl. <BR /> (Heb. שָׁאוּל) <BR /><b>Saul</b>',
+    'G1138\tG1138 =\tG1138\tΔαυείδ, Δαυίδ, Δαβίδ\tDavid\tN:N-M-P\tDavid\t <b>Δαυείδ</b>, ὁ indecl. (Heb. דָּוִד)',
+    'G2455\tG2455 =\tG2455\tἸούδας\tIoudas\tN:N-M-P\tJudah\t <b>Ἰούδας</b>, -α, ὁ, <BR /> <b>Judah</b>, <b>Ἰούδα</b>, ὁ, indecl. (Heb. יְהוּדָה)',
+  ];
+  const names = indeclinableNames(dictionaryRows(readTagnt([rows.join('\n')])), readTbesgNames(tbesgRows.join('\n'))) ;
+  const cand = (lemma: string, morph: string): { lemma: string; morph: string } => ({ lemma: nfc(lemma), morph });
+  const MASCULINE = ['N-NSM', 'N-GSM', 'N-DSM', 'N-ASM', 'N-VSM'];
+
+  it('lists Σαούλ in the nominative, genitive and dative beside the vocative and accusative the New Testament has: Σαούλ has Σαῦλος, no ending of its own, in a minor edition (1Sa.9:2#7, 26:2#3, 31:4#3)', () => {
+    const have = [cand('Σαούλ', 'N-VSM'), cand('Σαούλ', 'N-ASM')];
+    for (const form of ['Σαούλ', 'Σαοὺλ', 'Σαοὐλ']) expect(nameCandidates(nfc(form), have, names).map((c) => c.morph), form).toEqual(['N-NSM', 'N-GSM', 'N-DSM']);
+    expect(nameCandidates(nfc('Σαούλ'), have, names).every((c) => c.lemma === nfc('Σαούλ'))).toBe(true);
+  });
+
+  it('keeps Ἰούδας a declined name: its spellings share their stem, and TBESG’s line about the tribe does not make it indeclinable', () => {
+    expect(nameCandidates(nfc('Ἰούδα'), [], names)).toEqual([]);
+    expect(names.lemma.has(nfc('Ἰούδας'))).toBe(false);
+  });
+
+  it('does not offer Δαυείδ a second lemma beside the one TAGNT writes with its spellings, so lxx:choose needs none named (1Sa 8-12 had both)', () => {
+    const long = nfc('Δαυείδ, Δαυίδ, Δαβίδ');
+    expect([...names.lemma.keys()].filter((l) => l.startsWith(nfc('Δαυ')))).toEqual([long]);
+    const have = [cand(long, 'N-GSM'), cand(long, 'N-ASM'), cand(long, 'N-NSM')];
+    const owed = nameCandidates(nfc('Δαυείδ'), have, names);
+    expect(owed.map((c) => c.morph)).toEqual(['N-DSM', 'N-VSM']);
+    expect(new Set(owed.map((c) => c.lemma))).toEqual(new Set([long]));
+    // a spelling TBESG lists and TAGNT's form does not have is read as the same name
+    expect(nameCandidates(nfc('Δαυίδ'), [], names).every((c) => c.lemma === long)).toBe(true);
+    for (const morph of MASCULINE) expect(has(nameCandidates(nfc('Δαυίδ'), [], names), long, morph), morph).toBe(true);
+  });
+
+  it('still settles a choice that named the lemma Δαυείδ alone, and ships the lemma it wrote', () => {
+    const long = nfc('Δαυείδ, Δαυίδ, Δαβίδ');
+    expect(sameLemma(nfc('Δαυείδ'), long)).toBe(true);
+    expect(sameLemma(long, nfc('Δαυίδ'))).toBe(true);
+    expect(sameLemma(nfc('ἥ'), nfc('ὅς, ἥ'))).toBe(false);
+    const words: PendingWord[] = [
+      { ref: 'Gen.1:1#1', candidates: [{ lemma: long, morph: 'N-DSM', support: 3, share: 1, via: [] }], notes: [] },
+      { ref: 'Gen.1:1#2', candidates: [{ lemma: long, morph: 'N-DSM', support: 3, share: 1, via: [] }], notes: [] },
+    ];
+    const choices = readChoices(`Gen.1:1#1\tN-DSM\t${nfc('Δαυείδ')}\t\t0.80\t\nGen.1:1#2\tN-DSM\t\t\t0.80\t`, 'test');
+    const got = applyChoices(words, choices);
+    expect(got.refused).toEqual([]);
+    expect(got.chosen.map((w) => w.lemma)).toEqual([nfc('Δαυείδ'), long]);
+  });
+
+  it('reads an ending of a name Greek does not decline: Βηρσάβεε (1Sa.30:30#8), Ἐσθεῖε (30:28#15), Νοό', () => {
+    for (const form of ['Βηρσάβεε', 'Ἐσθεῖε', 'Νοό']) expect(formNameReadings(nfc(form)).map((c) => c.morph).length, form).toBe(15);
+    expect(formNameReadings(nfc('Ἀχειρὲ'))).toEqual([]);
+    expect(formNameReadings(nfc('Ἰαβείς')).map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Ἰαβείς N-NSM'), nfc('Ἰαβείς N-NSF')]);
+    expect(formNameReadings('λόγος')).toEqual([]);
+  });
+
+  it('offers a word only Morpheus reads the name its shape gives beside: Χεβρών in every case (1Sa.30:31#4), Ἰαβείς as a name (31:11#5), Γάλγαλα in the accusative (7:16#11)', () => {
+    const morph = (cs: Array<{ lemma: string; morph: string }>): string[] => cs.map((c) => c.morph);
+    const hebron = nameBesideMorpheus(nfc('Χεβρών'), [cand('Χεβρών', 'N-NSM'), cand('Χεβρών', 'N-VSM')]);
+    expect(morph(hebron)).toContain('N-DSM');
+    expect(morph(hebron)).not.toContain('N-NSM');
+    expect(hebron.every((c) => c.lemma === nfc('Χεβρών'))).toBe(true);
+    expect(nameBesideMorpheus(nfc('Ἰαβεὶς'), [cand('ἰάπτω', 'V-2APP-NSM'), cand('ἰάπτω', 'V-2APP-VSM')]).map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Ἰαβείς N-NSM'), nfc('Ἰαβείς N-NSF')]);
+    const galgala = nameBesideMorpheus(nfc('Γάλγαλα'), [cand('Γάλγαλα', 'N-NSF'), cand('Γάλγαλα', 'N-VSF')]);
+    expect(morph(galgala)).toEqual(['N-GSF', 'N-DSF', 'N-ASF']);
+  });
+
+  it('leaves a Greek name Morpheus reads right as it is: Λυδοί from Λυδός, Βαναίας in -ς with a capital lemma, Συριστί an adverb, Αἰθιοπία in -ία', () => {
+    expect(nameBesideMorpheus(nfc('Λυδοὶ'), [cand('Λυδός', 'N-NPM'), cand('Λυδός', 'N-VPM')])).toEqual([]);
+    expect(nameBesideMorpheus(nfc('Βαναίας'), [cand('Βαναίας', 'N-NSM')])).toEqual([]);
+    expect(nameBesideMorpheus(nfc('Συριστί'), [cand('Συριστί', 'ADV')])).toEqual([]);
+    expect(nameBesideMorpheus(nfc('Αἰθιοπία'), [cand('Αἰθιοπία', 'N-NSF'), cand('Αἰθιοπία', 'N-VSF')])).toEqual([]);
+  });
+
+  it('writes them into a book’s pending word, beside Morpheus’s readings and marked beside, so a choice written before them still settles the word', () => {
+    const verse = ['Εἰς', 'Χεβρών'];
+    const input: DeriveInput = { versification: '1\t1Sa.30:31', words: verse.map((w, i) => `${i + 1}\t${w}`).join('\n'), tagnt: [rows.join('\n')], tbesg: tbesgRows.join('\n') };
+    const trained = train(input);
+    const cache = new Map([[nfc('Χεβρών'), { analyses: [{ lemma: nfc('Χεβρών'), code: 'N-NSM' }, { lemma: nfc('Χεβρών'), code: 'N-VSM' }], unmapped: 0 }]]);
+    const got = deriveBook(input, '1sa', undefined, trained, undefined, cache);
+    const word = got.pending.find((w) => w.ref === '1Sa.30:31#2')!;
+    expect(word.candidates.slice(0, 2).map((c) => supportOf(c))).toEqual(['morpheus', 'morpheus']);
+    expect(word.candidates.map((c) => c.morph)).toContain('N-DSM');
+    expect(word.candidates.filter((c) => c.source === 'form').every((c) => c.beside)).toBe(true);
+    expect(word.notes).toContain(NOTE_CAPITAL_NAME);
+    const old = applyChoices(got.pending, readChoices('1Sa.30:31#2\tN-NSM\t\t\t0.80\t', 'test'));
+    expect(old.refused).toEqual([]);
+    expect(old.chosen.map((w) => `${w.lemma} ${w.morph}`)).toEqual([nfc('Χεβρών N-NSM')]);
   });
 });
