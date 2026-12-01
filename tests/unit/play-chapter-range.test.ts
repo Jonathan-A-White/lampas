@@ -112,6 +112,8 @@ describe('a chapter range is handed to the player whole', () => {
   it("a whole chapter ('1 Samuel 8') is read whole, not as its first verse", async () => {
     const [eight] = sharedPassages(['1 Samuel 8'], () => '1Sam.8');
     expect(eight).toMatchObject({ heading: '1 Samuel 8', through: 8 });
+    // and the card the Share list opens on it holds every verse, as the tutor's links do (mw-fnvjof.17.372)
+    expect(eight.held).toMatchObject({ book: '1sa', chapter: 8, first: 1, last: chapterOf('1sa', 8).verses.length });
     playPassages([eight]);
     await listenToTheEnd();
     const verses = chapterOf('1sa', 8).verses.length;

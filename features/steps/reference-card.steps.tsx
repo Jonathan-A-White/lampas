@@ -128,7 +128,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
   });
 
-  Scenario('A whole chapter shows its first verse', ({ Given, When, Then }) => {
+  Scenario('A whole chapter shows every verse of it', ({ Given, When, Then }) => {
     Given('a tutor answer says {string}', async (_, text: string) => answerSays(text));
     When('he taps the link {string}', async (_, name: string) => {
       await user.click(screen.getByRole('link', { name }));

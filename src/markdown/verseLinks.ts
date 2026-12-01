@@ -20,12 +20,12 @@ export interface HeldPlace {
   last: number;
 }
 
-/** What a reference's card shows: its heading ('Hebrews 7:1-3'; a whole chapter is headed by its first verse, 'Hebrews 7:1', which is the verse shown) and the
+/** What a reference's card shows: its heading ('Hebrews 7:1-3'; a whole chapter is headed by the chapter alone, 'Hebrews 7', and shows every verse) and the
  *  passage when Lampas holds its text (null for a book it has no data for). */
 export interface ReferenceCard {
   heading: string;
   held: HeldPlace | null;
-  /** a chapter alone or a range of chapters ('Judges 1-5') is read whole by the passage player, from `held.chapter` through this chapter (the card itself shows its first verse) */
+  /** a chapter alone or a range of chapters ('Judges 1-5') is read whole by the passage player, from `held.chapter` through this chapter (the card itself shows the first chapter whole) */
   through?: number;
 }
 
@@ -60,8 +60,9 @@ function cardFrom([, name, chapter, verse, end, chapterEnd]: RegExpExecArray | R
   const first = place.verse ?? 1;
   const verses = known ?? first;
   // A range ends at the chapter's last verse at most; one that does not run forward is its first verse alone.
-  const last = place.verse !== undefined && end !== undefined ? Math.max(first, Math.min(Number(end), verses)) : first;
-  const heading = place.verse === undefined ? (through !== undefined ? `${title}-${through}` : `${title}:1`) : last > first ? `${title}-${last}` : title;
+  // A chapter alone (or the first chapter of a range of chapters) is shown whole: every verse of it, headed by the chapter (mw-fnvjof.17.372).
+  const last = place.verse === undefined ? verses : end !== undefined ? Math.max(first, Math.min(Number(end), verses)) : first;
+  const heading = place.verse === undefined ? (through !== undefined ? `${title}-${through}` : title) : last > first ? `${title}-${last}` : title;
   return { heading, held: { book: place.book, chapter: place.chapter, first, last }, ...(place.verse === undefined ? { through: through === undefined ? place.chapter : Number(through) } : {}) };
 }
 

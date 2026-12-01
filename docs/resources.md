@@ -457,7 +457,7 @@ hands the tutor those, `src/tutor/credits.ts`), and shows any other address as t
 
 **A Bible reference named in the text** (`Hebrews 7:2`, `Heb 7:1-3`, `Romans 8:28`, `Romans 8`, `Ps. 110`; `src/markdown/verseLinks.ts`, mw-5r3p30.133) is a link, in the
 form Lampas takes in (`#/?ref=Heb%207%3A1-3`, the reference as written). A tap opens a card under it (`src/markdown/ReferenceCard.tsx`, as the Logos verse pop-up does):
-the reference as its heading (`Hebrews 7:1-3`; a whole chapter shows and is headed by its first verse, `Romans 8:1`; a range ends at the chapter's last verse at most),
+the reference as its heading (`Hebrews 7:1-3`; a whole chapter is headed by the chapter alone, `Romans 8`, and shows every verse of it (mw-fnvjof.17.372); a range ends at the chapter's last verse at most),
 the verses as the Reader draws them now (English from the chapter file, the Majority Standard Bible, named on the card; the Weave with his weave settings; or Greek, named
 Robinson-Pierpont Greek: mw-5r3p30.697) and **Open**, which closes the Talk sheet if it is the one showing and opens the Reader on the chapter with the first verse brought to the top
 as a new Back step (`nav/readerRequest.ts` `openAtVerse`; never the one-verse Verse view). A tap outside the card, Close, Escape or Back (the card is a `useSheetBack` sheet)

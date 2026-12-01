@@ -21,12 +21,23 @@ describe('referencesIn', () => {
     expect(referencesIn('Romans 8:28-30 goes on')[0]).toMatchObject({ start: 0, end: 14, card: { heading: 'Romans 8:28-30', held: { book: 'rom', chapter: 8, first: 28, last: 30 } } });
     expect(referencesIn('and 1 John 1:9 too')[0]).toMatchObject({ start: 4, end: 14, card: { held: { book: '1jn', chapter: 1, first: 9, last: 9 } } });
     expect(referencesIn('Heb 7:1-3')[0].card).toEqual({ heading: 'Hebrews 7:1-3', held: { book: 'heb', chapter: 7, first: 1, last: 3 } });
-    // a whole chapter is headed by the verse it shows
-    expect(referencesIn('in Romans 8 Paul')[0]).toMatchObject({ written: 'Romans 8', card: { heading: 'Romans 8:1', held: { book: 'rom', chapter: 8, first: 1, last: 1 } } });
+    // a whole chapter is headed by the chapter alone and holds every verse of it (mw-fnvjof.17.372)
+    expect(referencesIn('in Romans 8 Paul')[0]).toMatchObject({ written: 'Romans 8', card: { heading: 'Romans 8', held: { book: 'rom', chapter: 8, first: 1, last: 39 } } });
+  });
+
+  it("a chapter with no verse ('Micah 5', 'Daniel 11') is the whole chapter; a verse range stays as written (mw-fnvjof.17.372)", () => {
+    expect(cardOf('Micah 5')).toMatchObject({ heading: 'Micah 5', held: { book: 'mic', chapter: 5, first: 1, last: 15 }, through: 5 });
+    expect(cardOf('Daniel 11')).toMatchObject({ heading: 'Daniel 11', held: { book: 'dan', chapter: 11, first: 1, last: 45 }, through: 11 });
+    expect(cardOf('Isaiah 10:24-27')).toEqual({ heading: 'Isaiah 10:24-27', held: { book: 'isa', chapter: 10, first: 24, last: 27 } });
+    expect(referencesIn('Micah 5, Isaiah 10:24-27 and Daniel 11').map((r) => [r.card.heading, r.card.held?.first, r.card.held?.last])).toEqual([
+      ['Micah 5', 1, 15],
+      ['Isaiah 10:24-27', 24, 27],
+      ['Daniel 11', 1, 45],
+    ]);
   });
 
   it('gives the Old Testament a card with its passage, as Lampas holds it (mw-5r3p30.840)', () => {
-    expect(referencesIn('Ps. 110')[0]).toMatchObject({ written: 'Ps. 110', card: { heading: 'Psalm 110:1', held: { book: 'psa', chapter: 110, first: 1, last: 1 } } });
+    expect(referencesIn('Ps. 110')[0]).toMatchObject({ written: 'Ps. 110', card: { heading: 'Psalm 110', held: { book: 'psa', chapter: 110, first: 1, last: 7 } } });
     expect(referencesIn('Isaiah 53:5-7')[0].card).toEqual({ heading: 'Isaiah 53:5-7', held: { book: 'isa', chapter: 53, first: 5, last: 7 } });
     expect(referencesIn('1 Samuel 2:1')[0].card).toEqual({ heading: '1 Samuel 2:1', held: { book: '1sa', chapter: 2, first: 1, last: 1 } });
   });
@@ -48,7 +59,7 @@ describe('referencesIn', () => {
   it('carries the reference in the address and back', () => {
     expect(writtenOf(referenceHash('Heb 7:1-3'))).toBe('Heb 7:1-3');
     expect(writtenOf('#/?b=heb&c=7&v=2')).toBeNull();
-    expect(cardOf('Ps. 110')?.heading).toBe('Psalm 110:1');
+    expect(cardOf('Ps. 110')?.heading).toBe('Psalm 110');
     expect(cardOf('Nonsense 4')).toBeNull();
   });
 });
