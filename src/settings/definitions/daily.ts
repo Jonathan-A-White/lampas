@@ -58,8 +58,8 @@ export const dailyPsalmsSetting = piece(
 export const dailyDevotionalSetting = piece(
   { order: 300, slot: 630 },
   'dailyDevotional',
-  'Devotional',
-  'Today holds a devotional.',
+  'Morning devotional',
+  'Today holds one.',
   'Whether Today holds a devotional: a Logos book, or Morning RePhil.',
 );
 
@@ -75,25 +75,34 @@ export const devotionalSetting = defineSetting<string>({
   section: 'daily',
   label: 'Which devotional',
   hint: 'The one Today shows, or Random.',
+  dependsOn: { key: 'dailyDevotional', shown: (value) => value === 'on' },
   help: `The devotional Today shows, one of the ${DEVOTIONALS.length} in your Logos library or Morning RePhil; Morning and Evening (${DEFAULT_DEVOTIONAL}) to start.`,
 });
 
 /** The key of the dependency the Logos draw hangs from (its value is derived below, row.ts derivedValue): 'on' while Which devotional is Random and the Logos switch is On, since a Logos draw does nothing with Logos Off. */
 export const LOGOS_RANDOM_KEY = 'devotional.logosRandom';
 export const logosRandom: Dependency = { key: LOGOS_RANDOM_KEY, shown: (value) => value === 'on' };
-/** Its value: On while Which devotional is Random, the Logos switch is On and 'Logos devotionals' is On (gathered by src/settings/gather.ts derivedOf, mw-6ww.175.112). */
+/** Its value: On while Morning is On, Which devotional is Random, the Logos switch is On and 'Logos devotionals' is On (gathered by src/settings/gather.ts derivedOf, mw-6ww.175.112). */
 export const logosRandomValue = derivedValue(LOGOS_RANDOM_KEY, async (_key, setting) => {
-  const [which, logos, source] = await Promise.all([setting('devotional'), setting('resource.logos'), setting('devotionalLogos')]);
-  return which === RANDOM && logos === 'on' && source !== 'off' ? 'on' : 'off';
+  const [morning, which, logos, source] = await Promise.all([setting('dailyDevotional'), setting('devotional'), setting('resource.logos'), setting('devotionalLogos')]);
+  return morning !== 'off' && which === RANDOM && logos === 'on' && source !== 'off' ? 'on' : 'off';
 });
 
 /** The key of the dependency the Morning RePhil backup hangs from (its value is derived below, row.ts derivedValue): 'on' while Which devotional is Random or Morning RePhil and the Logos switch is On, since with Logos Off Today shows no backup (mw-r9xo1pj.11). */
 export const LOGOS_REPHIL_KEY = 'devotional.logosRephil';
 export const logosRephil: Dependency = { key: LOGOS_REPHIL_KEY, shown: (value) => value === 'on' };
-/** Its value: On while Which devotional is Random or Morning RePhil and the Logos switch is On. */
+/** Its value: On while Morning is On, Which devotional is Random or Morning RePhil and the Logos switch is On. */
 export const logosRephilValue = derivedValue(LOGOS_REPHIL_KEY, async (_key, setting) => {
-  const [which, logos] = await Promise.all([setting('devotional'), setting('resource.logos')]);
-  return (which === RANDOM || which === MORNING_REPHIL_ID) && logos === 'on' ? 'on' : 'off';
+  const [morning, which, logos] = await Promise.all([setting('dailyDevotional'), setting('devotional'), setting('resource.logos')]);
+  return morning !== 'off' && (which === RANDOM || which === MORNING_REPHIL_ID) && logos === 'on' ? 'on' : 'off';
+});
+
+/** The key of the dependency Morning RePhil order hangs from (derived below): 'on' while Morning is On and Which devotional is Random or Morning RePhil. */
+export const MORNING_ORDER_KEY = 'devotional.order';
+export const morningOrder: Dependency = { key: MORNING_ORDER_KEY, shown: (value) => value === 'on' };
+export const morningOrderValue = derivedValue(MORNING_ORDER_KEY, async (_key, setting) => {
+  const [morning, which] = await Promise.all([setting('dailyDevotional'), setting('devotional')]);
+  return morning !== 'off' && (which === RANDOM || which === MORNING_REPHIL_ID) ? 'on' : 'off';
 });
 
 export const devotionalDrawSetting = defineSetting<string>({
@@ -160,7 +169,7 @@ export const morningRephilOrderSetting = defineSetting<EpisodeOrder>({
   label: 'Morning RePhil order',
   hint: 'Oldest or newest episode first.',
   help: 'Next Morning RePhil episode: the oldest not yet played, or the newest.',
-  dependsOn: { key: 'devotional', shown: (value) => value === RANDOM || value === MORNING_REPHIL_ID },
+  dependsOn: morningOrder,
 });
 
 export const morningRephilBackupSetting = defineSetting<string>({

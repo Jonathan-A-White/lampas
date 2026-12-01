@@ -28,11 +28,13 @@ beforeEach(async () => {
 const keys = (rows: readonly { key: string }[]) => rows.map((r) => r.key);
 /** Every Logos sermon collection is in his import (readValues reads each as owns.<id>). */
 const OWNED_ALL = Object.fromEntries(SERMON_SOURCES.filter((s) => s.resources).map((s) => [ownsKey(s), 'on']));
-const ALL_ON: Values = { languages: 'both', greekInterest: '5', hebrewInterest: '5', septuagint: 'on', depth: '5', weave: 'solid', variants: 'all', immersiveReader: 'on', newWordsADay: '3', 'resource.logos': 'on', ...OWNED_ALL, devotional: 'random', 'devotional.logosRandom': 'on', 'devotional.logosRephil': 'on', developerMode: 'on', pronunciationSeparate: 'on', 'pronunciationSeparate.grc': 'on', 'pronunciationSeparate.he': 'on' };
+/** Midday and Evening On, as Random: every row of each slot is drawn (their switch, the draw, the order and the backup are values readValues derives from the slot's record). */
+const SLOTS_ON = Object.fromEntries(['midday', 'evening'].flatMap((id) => ['on', 'drawShown', 'orderShown', 'backupShown'].map((part) => [`slot.${id}.${part}`, 'on'])));
+const ALL_ON: Values = { languages: 'both', greekInterest: '5', hebrewInterest: '5', septuagint: 'on', depth: '5', weave: 'solid', variants: 'all', immersiveReader: 'on', newWordsADay: '3', 'resource.logos': 'on', ...OWNED_ALL, devotional: 'random', 'devotional.logosRandom': 'on', 'devotional.logosRephil': 'on', 'devotional.order': 'on', dailyDevotional: 'on', ...SLOTS_ON, developerMode: 'on', pronunciationSeparate: 'on', 'pronunciationSeparate.grc': 'on', 'pronunciationSeparate.he': 'on' };
 /** Every row ALL_ON shows: all but the Pronunciation family, which gives way to the Greek and the Hebrew row while Set each language on its own is On (the one pair of rows that exclude each other). */
 const ALL_SHOWN = (): string[] => keys(ROWS).filter((k) => k !== 'pronunciation');
 /** Values a row may read that are not rows of their own: Developer mode is found on About, and `depth` is the higher of the two dials (readValues); neither is a setting of the list; the last two say Set each language on its own is On and that language's dial is at Curious or above (readValues). */
-const NOT_ROWS = ['developerMode', 'depth', 'devotional.logosRandom', 'devotional.logosRephil', 'pronunciationSeparate.grc', 'pronunciationSeparate.he'];
+const NOT_ROWS = ['developerMode', 'depth', 'devotional.logosRandom', 'devotional.logosRephil', 'devotional.order', ...Object.keys(SLOTS_ON).filter((k) => k !== 'slot.midday.on' && k !== 'slot.evening.on'), 'pronunciationSeparate.grc', 'pronunciationSeparate.he'];
 const BOTH = { languages: 'both', greekInterest: '5', hebrewInterest: '5', depth: '5', pronunciationSeparate: 'off' };
 
 describe('the rows', () => {
@@ -141,6 +143,7 @@ describe('the Settings screen', () => {
       { key: 'immersiveReader', value: 'on' },
       { key: 'resource.logos', value: 'on' },
       { key: 'devotional', value: 'random' },
+      { key: 'devotionalSlots', value: JSON.stringify({ midday: { on: true, choice: 'random' }, evening: { on: true, choice: 'random' } }) },
       { key: 'developerMode', value: 'on' },
       { key: 'pronunciationSeparate', value: 'on' },
     ]);

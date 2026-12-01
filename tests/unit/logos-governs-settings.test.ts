@@ -12,7 +12,7 @@ const study = (values: Record<string, string>): string[] =>
     .map((r) => r.key)
     // the Audio Bible and the Reading plan are the section's other rows: no Logos in them
     .filter((key) => key !== 'audioBible' && key !== 'readingPlan');
-const keysOf = (values: Record<string, string>): string[] => visibleRows({ 'devotional.logosRandom': values['resource.logos'] === 'on' && values.devotional === 'random' ? 'on' : 'off', languages: 'both', greekInterest: '5', hebrewInterest: '5', depth: '5', ...values }, '').map((r) => r.key);
+const keysOf = (values: Record<string, string>): string[] => visibleRows({ dailyDevotional: 'on', 'devotional.logosRandom': values['resource.logos'] === 'on' && values.devotional === 'random' ? 'on' : 'off', languages: 'both', greekInterest: '5', hebrewInterest: '5', depth: '5', ...values }, '').map((r) => r.key);
 
 const UNDER_LOGOS = ['logosBible', 'logosBibleOt', 'logosBibleApocrypha', 'logosBibleSeptuagint'];
 
