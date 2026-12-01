@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.448
+_2026-12-01_
+- New: Settings now has a Midday and an Evening devotional beside the Morning one, each with its own switch, choice and settings (Today shows them in the next update).
+
 ## 0.7.446
 _2026-11-30_
 - New: Every chapter's sermon list now has a Martyn Lloyd-Jones row that opens the MLJ Trust's own sermon search for that chapter.

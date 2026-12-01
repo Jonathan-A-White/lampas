@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.448",
+    "date": "2026-12-01",
+    "story": "mw-r9xo1pj.21",
+    "kind": "new",
+    "text": "Settings now has a Midday and an Evening devotional beside the Morning one, each with its own switch, choice and settings (Today shows them in the next update)."
+  },
+  {
     "version": "0.7.446",
     "date": "2026-11-30",
     "story": "mw-qtu3zvz.280.17",
