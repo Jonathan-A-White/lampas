@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.462
+_2026-12-01_
+- Fixed: In the Septuagint English view, a few small words like "your" and "he" no longer open a Greek word that does not match them.
+
 ## 0.7.460
 _2026-12-01_
 - New: Ask the tutor for a sermon by its number or title (for example Spurgeon No. 783) and it gives you the link, from the sermon sources you have turned on.
