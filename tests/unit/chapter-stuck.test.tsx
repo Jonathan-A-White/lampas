@@ -134,7 +134,7 @@ describe('the other Loading states', () => {
     );
     window.location.hash = '#/';
     render(<ChapterPicker current={{ book: 'rom', chapter: 8, title: 'Romans 8' }} onClose={() => undefined} />);
-    await screen.findByRole('button', { name: /Matthew/ }).then((b) => b.click());
+    await screen.findByRole('button', { name: /^Matthew/ }).then((b) => b.click());
     expect(await screen.findByText('Loading chapters…')).toBeInTheDocument();
     expect(await screen.findByText('Still loading the list of chapters.')).toBeInTheDocument();
     stubChapterFetch();
