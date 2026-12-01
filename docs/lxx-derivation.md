@@ -579,7 +579,7 @@ after its total row, naming the books); `lxx:report` shows a dash in the Morpheu
 **Sources on every host** (story mw-u2w5klk.381). The git-ignored `data/raw` (153 MB) and the 39 books' Morpheus caches travel as one archive with a `MANIFEST.sha256` (a `<sha256>  <path>` line for each file). Two commands:
 
 ```bash
-sg docker -c 'npm run lxx:morpheus-check -- --all'   # on the Laptop: builds the cache of every book that has none, resumably (a book whose cache is there asks Morpheus nothing), a line a book with its wall time, then "N of 39 books have a Morpheus cache"
+sg docker -c 'npm run lxx:morpheus-check -- --all'   # on the Laptop: builds the cache of every book that has none, or whose `# mapping N` is not `MAPPING_VERSION` (status `rebuilt`; run it on each host after a landing that raises `MAPPING_VERSION`), resumably (a book whose cache is current asks Morpheus nothing), a line a book with its wall time, then "N of 39 books have a Morpheus cache"
 npm run lxx:pack -- --out /tmp/lxx-sources.tar.gz    # on the Laptop (or a linked worktree): packs data/raw and data/lxx/morpheus with the manifest; prints the archive's sha256 and warns of a book with no cache
 npm run lxx:link -- --from /tmp/lxx-sources.tar.gz   # on any other host: unpacks into ~/.lampas-lxx-sources (--store <dir> for another), checks every file against the manifest, links the worktree to it
 ```
@@ -821,7 +821,7 @@ npm run lxx:known -- --chapter Jhn.1           # a New Testament chapter with it
 npm run lxx:lone-support                       # the New Testament measure behind LONE_MIN_STEM_SUPPORT and LONE_MIN_ANALOGY_SUPPORT, and what analogy's readings beside a thin lone candidate hold, each book hidden in turn ('A lone candidate on thin support')
 npm run lxx:morpheus-check -- --known Jhn.1 Rom.8   # Morpheus's mapped readings against TAGNT's answers; needs Docker and the image ('The sweep')
 npm run lxx:morpheus-check -- --coverage            # the mapping's coverage over the sweep's forms, and the words still with no candidate, by reason
-npm run lxx:morpheus-check -- --all                 # builds the Morpheus cache of every book that has none; needs Docker and the image ('Sources on every host')
+npm run lxx:morpheus-check -- --all                 # builds the Morpheus cache of every book that has none or an older mapping; needs Docker and the image ('Sources on every host')
 npm run lxx:pack -- --out <archive>                 # data/raw and the caches in one archive with a sha256 manifest; `lxx:link -- --from <archive>` unpacks and verifies it on another host
 npm run lxx:batches -- --book gen              # the book's pending words in batches of about 700: the table the model stories are filed from ('A model session')
 npm run lxx:batches -- --all                   # a row for each of the 39 books: words, pending, no candidate (the words forced to be a guess), that as a share of the words, and how many are names
