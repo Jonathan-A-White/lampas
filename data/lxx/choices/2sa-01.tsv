@@ -509,7 +509,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.3:14#22	A-GPM	ἀλλόφυλος		0.80	
 2Sa.3:15#3	N-NSM	Μεμφιβόσθε	guess	0.40	guess: the model answered with no candidates
 2Sa.3:15#12	N-GSM	Φαλτιήλ		0.80	
-2Sa.3:15#14	N-GSM	Σελλής	guess	0.40	guess: the model chose outside the candidates
+2Sa.3:15#14	N-GSM	Σελλής		0.80	
 2Sa.3:16#9	PREP	ὀπίσω		0.80	
 2Sa.3:16#12	N-GSM	Βαρακεί	guess	0.40	guess: the model chose outside the candidates
 2Sa.3:16#17	N-NSM	Ἀβεννήρ		0.80	

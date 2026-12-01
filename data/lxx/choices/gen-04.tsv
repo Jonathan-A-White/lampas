@@ -334,7 +334,7 @@ Gen.19:38#24	N-GSF	ἡμέρα		0.80
 Gen.20:1#4	N-NSM	Ἀβραάμ		0.80	
 Gen.20:1#10	V-AAI-3S	οἰκέω		0.80	
 Gen.20:1#12	A-ASN	μέσος		0.80	
-Gen.20:1#13	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Gen.20:1#13	N-GSF	Καδής		0.80	
 Gen.20:1#16	A-ASN	μέσος		0.80	
 Gen.20:1#17	N-GSF	Σούρ	guess	0.40	guess: the model chose outside the candidates
 Gen.20:1#21	N-DPN	Γέραρα	guess	0.40	guess: the model answered with no candidates
@@ -724,7 +724,6 @@ Gen.22:20#10	N-DSM	Ἀβραάμ		0.80
 Gen.22:20#13	V-RAI-3S	τίκτω		0.80	
 Gen.22:20#14	N-NSF	Μελχά		0.80	
 Gen.22:20#18	N-DSM	Ναχώρ		0.80	
-Gen.22:21#2	N-ASM	Ὤξ	guess	0.40	guess: the model answered with no candidates
 Gen.22:21#3	A-ASM	πρωτότοκος		0.80	
 Gen.22:21#8	P-GSM	αὐτός		0.80	
 Gen.22:21#13	N-GPM	Σύρος		0.80	

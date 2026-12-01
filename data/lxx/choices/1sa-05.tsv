@@ -497,10 +497,10 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.21:10#7	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Sa.21:10#16	N-GSM	Σαούλ		0.80	
 1Sa.21:10#19	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-1Sa.21:10#21	N-ASM	Ἀγχούς	guess	0.40	guess: the model chose outside the candidates
+1Sa.21:10#21	N-ASM	Ἀγχούς		0.80	
 1Sa.21:10#23	N-GSF	Γέθ		0.80	
 1Sa.21:11#4	N-NPM	παῖς		0.80	
-1Sa.21:11#5	N-GSM	Ἀγχούς	guess	0.40	guess: the model chose outside the candidates
+1Sa.21:11#5	N-GSM	Ἀγχούς		0.80	
 1Sa.21:11#10	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Sa.21:11#16	D-DSM	οὗτος		0.80	
 1Sa.21:11#17	V-IAI-3P	ἐξάρχω		0.80	
@@ -512,7 +512,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.21:12#4	T-APN	ὁ		0.80	
 1Sa.21:12#5	N-APN	ῥῆμα		0.80	
 1Sa.21:12#9	P-GSM	αὐτός		0.80	
-1Sa.21:12#15	N-GSM	Ἀγχούς	guess	0.40	guess: the model chose outside the candidates
+1Sa.21:12#15	N-GSM	Ἀγχούς		0.80	
 1Sa.21:12#17	N-GSF	Γέθ		0.80	
 1Sa.21:13#2	V-AAI-3S	ἀλλοιόω		0.80	
 1Sa.21:13#3	T-ASN	ὁ		0.80	

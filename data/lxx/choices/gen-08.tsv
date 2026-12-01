@@ -191,11 +191,11 @@ Gen.33:1#19	V-2AAI-3S	ἐπιδιαιρέω		0.80
 Gen.33:1#20	N-NSM	Ἰακώβ		0.80	
 Gen.33:1#21	T-APN	ὁ		0.80	
 Gen.33:1#22	N-APN	παιδίον		0.80	
-Gen.33:1#24	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.33:1#24	N-ASF	Λεία		0.80	
 Gen.33:1#27	N-ASF	Ῥαχήλ		0.80	
 Gen.33:2#9	P-GPF	αὐτός		0.80	
 Gen.33:2#11	A-DPM	πρῶτος		0.80	
-Gen.33:2#13	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.33:2#13	N-ASF	Λεία		0.80	
 Gen.33:2#15	T-APN	ὁ		0.80	
 Gen.33:2#16	N-APN	παιδίον		0.80	
 Gen.33:2#18	ADV	ὀπίσω		0.80	
@@ -218,7 +218,7 @@ Gen.33:5#20	R-DPN	ὅς, ἥ		0.80
 Gen.33:6#6	T-NPN	ὁ		0.80	
 Gen.33:6#7	N-NPN	παιδίον		0.80	
 Gen.33:6#8	P-GPF	αὐτός		0.80	
-Gen.33:7#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.33:7#3	N-NSF	Λεία		0.80	
 Gen.33:7#5	T-NPN	ὁ		0.80	
 Gen.33:7#6	N-NPN	τέκνον		0.80	
 Gen.33:7#12	D-APN	οὗτος		0.80	
@@ -306,7 +306,7 @@ Gen.33:19#16	N-GSF	Συχέμ	unsure	0.50	model: unsure
 Gen.33:20#4	N-ASN	θυσιαστήριον		0.80	
 Gen.33:20#6	V-AMI-3S	ἐπικαλέω	unsure	0.50	model: unsure
 Gen.33:20#9	N-GSM	Ἰσραήλ	unsure	0.50	model: unsure
-Gen.34:1#3	N-NSF	Δείνα	guess	0.40	guess: the model chose outside the candidates
+Gen.34:1#3	N-NSF	Δείνα		0.80	
 Gen.34:1#9	T-DSM	ὁ		0.80	
 Gen.34:1#10	N-DSM	Ἰακώβ		0.80	
 Gen.34:1#11	V-2AAN	καταμανθάνω		0.80	
@@ -316,14 +316,14 @@ Gen.34:2#4	N-NSF	Συχέμ	unsure	0.50	model: unsure
 Gen.34:2#7	N-GSM	Ἐμμόρ		0.80	
 Gen.34:2#9	N-NSM	Χορραῖος	guess	0.40	guess: the model answered with no candidates
 Gen.34:3#2	V-2AAI-3S	προσέχω		0.80	
-Gen.34:3#5	N-GSF	Δείνα	guess	0.40	guess: the model chose outside the candidates
+Gen.34:3#5	N-GSF	Δείνα		0.80	
 Gen.34:3#8	N-GSM	Ἰακώβ		0.80	
 Gen.34:4#3	N-NSF	Συχέμ	unsure	0.50	model: unsure
 Gen.34:4#5	N-ASM	Ἐμμόρ		0.80	
 Gen.34:4#8	P-GSM	αὐτός		0.80	
 Gen.34:5#1	N-NSM	Ἰακώβ		0.80	
 Gen.34:5#8	N-GSM	Ἐμμόρ		0.80	
-Gen.34:5#9	N-ASF	Δείνα	guess	0.40	guess: the model chose outside the candidates
+Gen.34:5#9	N-ASF	Δείνα		0.80	
 Gen.34:5#12	P-GSM	αὐτός		0.80	
 Gen.34:5#16	P-GSM	αὐτός		0.80	
 Gen.34:5#21	P-GSM	αὐτός		0.80	
@@ -368,12 +368,12 @@ Gen.34:13#9	N-DSM	Ἐμμόρ		0.80
 Gen.34:13#12	P-GSM	αὐτός		0.80	
 Gen.34:13#17	P-DPM	αὐτός		0.80	
 Gen.34:13#19	V-AAI-3P	μιαίνω		0.80	
-Gen.34:13#20	N-ASF	Δείνα	guess	0.40	guess: the model chose outside the candidates
+Gen.34:13#20	N-ASF	Δείνα		0.80	
 Gen.34:13#23	P-GPM	αὐτός		0.80	
 Gen.34:14#3	P-DPM	αὐτός		0.80	
 Gen.34:14#4	N-NSM	Συμεών		0.80	
 Gen.34:14#6	N-NSM	Λευΐ		0.80	
-Gen.34:14#9	N-GSF	Δείνα	guess	0.40	guess: the model chose outside the candidates
+Gen.34:14#9	N-GSF	Δείνα		0.80	
 Gen.34:14#16	D-ASN	οὗτος		0.80	
 Gen.34:14#27	N-NSN	ὄνειδος		0.80	
 Gen.34:15#2	D-DSN	οὗτος		0.80	
@@ -444,7 +444,7 @@ Gen.34:25#17	N-GSM	Ἰακώβ		0.80
 Gen.34:25#18	N-NSM	Συμεών		0.80	
 Gen.34:25#20	N-NSM	Λευΐ		0.80	
 Gen.34:25#21	N-NPM	ἀδελφός		0.80	
-Gen.34:25#22	N-GSF	Δείνα	guess	0.40	guess: the model chose outside the candidates
+Gen.34:25#22	N-GSF	Δείνα		0.80	
 Gen.34:25#26	P-GSM	αὐτός		0.80	
 Gen.34:25#28	V-2AAI-3P	εἰσέρχομαι		0.80	
 Gen.34:25#35	A-ASN	πᾶς		0.80	
@@ -461,7 +461,7 @@ Gen.34:27#4	N-GSM	Ἰακώβ		0.80
 Gen.34:27#5	V-2AAI-3P	εἰσέρχομαι		0.80	
 Gen.34:27#8	N-APM	τραυματίας	guess	0.40	guess: the model chose outside the candidates
 Gen.34:27#15	V-AAI-3P	μιαίνω		0.80	
-Gen.34:27#16	N-ASF	Δείνα	guess	0.40	guess: the model chose outside the candidates
+Gen.34:27#16	N-ASF	Δείνα		0.80	
 Gen.34:27#19	P-GPM	αὐτός		0.80	
 Gen.34:28#2	T-APN	ὁ		0.80	
 Gen.34:28#3	N-APN	πρόβατον		0.80	

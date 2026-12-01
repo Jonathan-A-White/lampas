@@ -109,7 +109,6 @@ Psa.134:10#6	N-APM	βασιλεύς		0.80
 Psa.134:10#7	A-APM	κραταιός		0.80	
 Psa.134:11#4	T-GPM	ὁ		0.80	
 Psa.134:11#5	A-GPM	Ἀμορραῖος		0.80	
-Psa.134:11#8	N-ASM	Ὤγ	guess	0.40	guess: the model answered with no candidates
 Psa.134:11#16	N-GSF	Χαναάν		0.80	
 Psa.134:12#5	P-GPM	αὐτός		0.80	
 Psa.134:12#8	N-GSM	Ἰσραήλ		0.80	
@@ -249,7 +248,6 @@ Psa.135:19#5	A-GPM	Ἀμορραῖος		0.80
 Psa.135:19#10	T-NSN	ὁ		0.80	
 Psa.135:19#11	N-NSN	ἔλεος		0.80	
 Psa.135:19#12	P-GSM	αὐτός		0.80	
-Psa.135:20#3	N-ASM	Ὤγ	guess	0.40	guess: the model answered with no candidates
 Psa.135:20#11	T-NSN	ὁ		0.80	
 Psa.135:20#12	N-NSN	ἔλεος		0.80	
 Psa.135:20#13	P-GSM	αὐτός		0.80	

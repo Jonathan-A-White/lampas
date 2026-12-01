@@ -1,5 +1,5 @@
 ref	parsing	lemma	mark	confidence	note
-1Sa.11:1#8	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:1#8	N-NSM	Ναάς		0.80	
 1Sa.11:1#10	N-NSM	Ἀμμανείτης	guess	0.40	guess: the model answered with no candidates
 1Sa.11:1#14	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
 1Sa.11:1#15	N-ASM	Γαλαάδ	unsure	0.50	model: unsure
@@ -9,7 +9,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.11:1#25	N-ASM	Ἀμμανείτης	guess	0.40	guess: the model answered with no candidates
 1Sa.11:1#26	V-2AMM-2S	διατίθημι		0.80	
 1Sa.11:1#30	V-FAI-1P	δουλεύω		0.80	
-1Sa.11:2#5	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:2#5	N-NSM	Ναάς		0.80	
 1Sa.11:2#7	N-NSM	Ἀμμανείτης	guess	0.40	guess: the model answered with no candidates
 1Sa.11:2#14	T-DSN	ὁ		0.80	
 1Sa.11:2#15	V-AAN	ἐξορύσσω		0.80	
@@ -160,7 +160,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.12:10#28	V-FAI-1P	δουλεύω		0.80	
 1Sa.12:11#21	T-GPM	ὁ		0.80	
 1Sa.12:11#24	V-IAI-2P	κατοικέω		0.80	
-1Sa.12:12#4	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.12:12#4	N-NSM	Ναάς		0.80	
 1Sa.12:12#7	N-GSM	Ἀμμών		0.80	
 1Sa.12:12#12	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον		0.80	
 1Sa.12:14#2	V-AOS-2P	φοβέω		0.80	

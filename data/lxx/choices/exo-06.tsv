@@ -267,7 +267,7 @@ Exo.24:14#5	V-PAM-2P	ἡσυχάζω		0.80
 Exo.24:14#6	ADV	αὐτοῦ		0.80	
 Exo.24:14#8	V-AAS-1P	ἀναστρέφω		0.80	
 Exo.24:14#13	N-NSM	Ἀαρών		0.80	
-Exo.24:14#15	N-NSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Exo.24:14#15	N-NSM	Ὥρ		0.80	
 Exo.24:14#19	X-DSM	τις	unsure	0.50	model: unsure
 Exo.24:14#20	V-2AAS-3S	συμβαίνω		0.80	
 Exo.24:14#22	V-PNM-3P	προσπορεύομαι		0.80	

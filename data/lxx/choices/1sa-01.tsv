@@ -35,7 +35,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.1:5#11	N-NSN	παιδίον		0.80	
 1Sa.1:5#12	CONJ	πλήν		0.80	
 1Sa.1:5#14	T-ASF	ὁ		0.80	
-1Sa.1:5#15	N-ASF	Ἄννα	guess	0.40	guess: the model chose outside the candidates
+1Sa.1:5#15	N-ASF	Ἄννα		0.80	
 1Sa.1:5#17	N-NSM	Ἐλκανά		0.80	
 1Sa.1:5#23	T-APN	ὁ		0.80	
 1Sa.1:6#6	N-ASN	παιδίον		0.80	
@@ -111,7 +111,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.1:19#20	P-GSM	αὐτός		0.80	
 1Sa.1:19#21	N-ASF	Ἁρμαθάιμ		0.80	
 1Sa.1:19#24	T-ASF	ὁ		0.80	
-1Sa.1:19#25	N-ASF	Ἄννα	guess	0.40	guess: the model chose outside the candidates
+1Sa.1:19#25	N-ASF	Ἄννα		0.80	
 1Sa.1:19#27	P-GSM	αὐτός		0.80	
 1Sa.1:20#14	T-ASN	ὁ		0.80	
 1Sa.1:20#15	N-ASN	ὄνομα		0.80	
@@ -280,7 +280,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.2:20#23	V-AAI-2S	χράω		0.80	
 1Sa.2:20#32	P-GSM	αὐτός		0.80	
 1Sa.2:21#4	T-ASF	ὁ		0.80	
-1Sa.2:21#5	N-ASF	Ἄννα	guess	0.40	guess: the model chose outside the candidates
+1Sa.2:21#5	N-ASF	Ἄννα		0.80	
 1Sa.2:21#16	T-NSN	ὁ		0.80	
 1Sa.2:21#17	N-NSN	παιδάριον		0.80	
 1Sa.2:21#18	N-NSM	Σαμουήλ		0.80	

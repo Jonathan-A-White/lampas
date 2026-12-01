@@ -507,7 +507,7 @@ Num.13:27#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80
 Num.13:27#7	N-ASM	Ἀαρών		0.80	
 Num.13:27#13	N-GSM	Ἰσραήλ		0.80	
 Num.13:27#17	N-GSM	Φαράν	unsure	0.50	model: unsure
-Num.13:27#18	N-ASM	Καδής	guess	0.40	guess: the model chose outside the candidates
+Num.13:27#18	N-ASM	Καδής		0.80	
 Num.13:27#21	P-DPM	αὐτός		0.80	
 Num.13:27#22	N-ASN	ῥῆμα		0.80	
 Num.13:28#3	P-DSM	αὐτός		0.80	

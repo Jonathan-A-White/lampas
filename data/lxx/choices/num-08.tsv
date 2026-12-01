@@ -83,7 +83,7 @@ Num.27:12#28	N-GSM	Ἰσραήλ		0.80
 Num.27:13#2	V-FMI-2S	ὁράω		0.80	
 Num.27:13#14	N-NSM	Ἀαρών		0.80	
 Num.27:13#19	T-DSM	ὁ	unsure	0.50	model: unsure
-Num.27:13#20	N-DSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Num.27:13#20	N-DSM	Ὥρ		0.80	
 Num.27:14#2	V-2AAI-2P	παραβαίνω	guess	0.40	guess: the model answered with no candidates
 Num.27:14#3	T-ASN	ὁ		0.80	
 Num.27:14#4	N-ASN	ῥῆμα		0.80	

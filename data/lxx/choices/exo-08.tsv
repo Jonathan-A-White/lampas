@@ -241,7 +241,6 @@ Exo.30:38#8	P-DSN	αὐτός		0.80
 Exo.30:38#13	P-GSM	αὐτός		0.80	
 Exo.31:1#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.31:2#2	V-RMI-1S	ἀνακαλέω	unsure	0.50	model: unsure
-Exo.31:2#11	N-GSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
 Exo.31:2#14	N-GSM	Ἰούδας		0.80	
 Exo.31:3#4	N-ASN	πνεῦμα		0.80	
 Exo.31:3#5	A-ASN	θεῖος		0.80	

@@ -540,14 +540,14 @@ Jdg.19:9#42	V-FAI-2P	ὀρθρίζω		0.80
 Jdg.19:9#50	T-ASN	ὁ		0.80	
 Jdg.19:9#51	N-ASN	σκήνωμα		0.80	
 Jdg.19:10#6	V-AON	αὐλίζομαι		0.80	
-Jdg.19:10#15	N-GSF	Ἰεβούς	guess	0.40	guess: the model chose outside the candidates
+Jdg.19:10#15	N-GSF	Ἰεβούς		0.80	
 Jdg.19:10#18	N-NSF	Ἱερουσαλήμ		0.80	
 Jdg.19:10#21	P-GSM	αὐτός		0.80	
 Jdg.19:10#22	N-NSN	ζεῦγος	unsure	0.50	model: unsure
 Jdg.19:10#24	V-RPP-GPM	ἐπισάττω		0.80	
 Jdg.19:10#28	P-GSM	αὐτός		0.80	
 Jdg.19:10#30	P-GSM	αὐτός		0.80	
-Jdg.19:11#4	N-GSF	Ἰεβούς	guess	0.40	guess: the model chose outside the candidates
+Jdg.19:11#4	N-GSF	Ἰεβούς		0.80	
 Jdg.19:11#8	V-LAI-3S	προβαίνω		0.80	
 Jdg.19:11#17	P-GSM	αὐτός		0.80	
 Jdg.19:11#24	T-GSM	ὁ		0.80	

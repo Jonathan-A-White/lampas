@@ -680,7 +680,7 @@ Psa.28:7#3	V-PAP-GSM	διακόπτω		0.80
 Psa.28:8#3	V-PAP-GSM	συνσείω	guess	0.40	guess: the model answered with no candidates
 Psa.28:8#4	A-ASF	ἔρημος		0.80	
 Psa.28:8#5	V-FAI-3S	συνσείω	guess	0.40	guess: the model answered with no candidates
-Psa.28:8#9	N-GSM	Καδής	guess	0.40	guess: the model chose outside the candidates
+Psa.28:8#9	N-GSM	Καδής		0.80	
 Psa.28:9#3	V-PPP-GSM	καταρτίζω	unsure	0.50	model: unsure
 Psa.28:9#6	V-FAI-3S	ἀποκαλύπτω		0.80	
 Psa.28:9#12	P-GSM	αὐτός		0.80	

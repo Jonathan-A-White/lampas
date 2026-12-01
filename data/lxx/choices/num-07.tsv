@@ -273,7 +273,6 @@ Num.24:22#5	N-DSM	Βεώρ		0.80
 Num.24:22#6	N-NSF	νεοσσιά		0.80	
 Num.24:22#7	N-GSF	πανουργία		0.80	
 Num.24:22#8	A-NPM	Ἀσσύριος	unsure	0.50	model: unsure
-Num.24:23#4	N-ASM	Ὤγ	guess	0.40	guess: the model answered with no candidates
 Num.24:23#9	P-GSM	αὐτός		0.80	
 Num.24:23#11	INJ	ὤ	guess	0.40	guess: the model answered with no candidates
 Num.24:23#12	INJ	ὤ	guess	0.40	guess: the model answered with no candidates
@@ -535,7 +534,7 @@ Num.26:29#7	N-DSM	Μελλιήλ		0.80
 Num.26:30#2	T-NSN	ὁ		0.80	
 Num.26:30#3	N-NSN	ὄνομα		0.80	
 Num.26:30#5	N-GSM	Ἀσήρ		0.80	
-Num.26:30#6	N-NSF	Κάρα	guess	0.40	guess: the model chose outside the candidates
+Num.26:30#6	N-NSF	Κάρα		0.80	
 Num.26:31#2	N-NPM	δῆμος		0.80	
 Num.26:31#3	N-GSM	Ἀσήρ		0.80	
 Num.26:31#6	P-GPM	αὐτός		0.80	

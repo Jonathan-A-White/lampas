@@ -127,7 +127,7 @@ Jos.2:10#26	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with
 Jos.2:10#27	R-NPM	ὅς, ἥ		0.80	
 Jos.2:10#32	T-DSM	ὁ		0.80	
 Jos.2:10#33	N-DSM	Σηών		0.80	
-Jos.2:10#35	N-DSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Jos.2:10#35	N-DSM	Ὤγ		0.80	
 Jos.2:11#12	N-NSN	πνεῦμα		0.80	
 Jos.2:11#14	A-DSM	οὐδείς		0.80	
 Jos.2:12#11	N-ASN	ἔλεος		0.80	

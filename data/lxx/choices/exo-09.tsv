@@ -371,7 +371,6 @@ Exo.35:29#26	N-GSM	Ἰσραήλ		0.80
 Exo.35:29#27	N-ASN	ἀφαίρεμα		0.80	
 Exo.35:30#6	N-GSM	Ἰσραήλ		0.80	
 Exo.35:30#8	V-RAI-3S	ἀνακαλέω		0.80	
-Exo.35:30#19	N-ASM	Ὤρ	guess	0.40	guess: the model answered with no candidates
 Exo.35:30#22	N-GSM	Ἰούδας		0.80	
 Exo.35:31#4	N-ASN	πνεῦμα		0.80	
 Exo.35:31#9	N-GSF	ἐπιστήμη		0.80	

@@ -636,7 +636,7 @@ Gen.29:16#3	N-DSM	Λαβάν		0.80
 Gen.29:16#6	N-NPF	θυγάτηρ		0.80	
 Gen.29:16#7	N-NSN	ὄνομα		0.80	
 Gen.29:16#9	A-DSF-C	μέγας	guess	0.40	guess: the model chose outside the candidates
-Gen.29:16#10	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:16#10	N-NSF	Λεία		0.80	
 Gen.29:16#12	N-NSN	ὄνομα		0.80	
 Gen.29:16#14	A-DSF-C	νέος	guess	0.40	guess: the model chose outside the candidates
 Gen.29:16#15	N-NSF	Ῥαχήλ		0.80	
@@ -663,16 +663,16 @@ Gen.29:21#5	N-DSM	Λαβάν		0.80
 Gen.29:21#11	V-RPI-3P	πληρόω		0.80	
 Gen.29:21#17	V-2AAS-1S	εἰσέρχομαι		0.80	
 Gen.29:22#3	N-NSM	Λαβάν		0.80	
-Gen.29:23#6	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:23#6	N-ASF	Λεία		0.80	
 Gen.29:23#9	P-GSM	αὐτός		0.80	
 Gen.29:23#13	N-ASM	Ἰακώβ		0.80	
 Gen.29:23#18	N-NSM	Ἰακώβ		0.80	
 Gen.29:24#3	N-NSM	Λαβάν		0.80	
 Gen.29:24#4	N-ASF	Ζέλφα	guess	0.40	guess: the model answered with no candidates
-Gen.29:24#5	N-DSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:24#5	N-DSF	Λεία		0.80	
 Gen.29:24#8	P-GSM	αὐτός		0.80	
 Gen.29:24#11	P-GSM	αὐτός		0.80	
-Gen.29:25#7	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:25#7	N-NSF	Λεία		0.80	
 Gen.29:25#10	N-NSM	Ἰακώβ		0.80	
 Gen.29:25#11	N-DSM	Λαβάν	unsure	0.50	model: unsure
 Gen.29:25#12	I-ASN	τίς		0.80	
@@ -701,22 +701,22 @@ Gen.29:29#7	P-GSM	αὐτός		0.80
 Gen.29:29#11	P-GSM	αὐτός		0.80	
 Gen.29:30#4	N-ASF	Ῥαχήλ		0.80	
 Gen.29:30#7	N-ASF	Ῥαχήλ		0.80	
-Gen.29:30#10	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:30#10	N-ASF	Λεία		0.80	
 Gen.29:30#13	P-DSM	αὐτός		0.80	
 Gen.29:30#15	N-APN	ἔτος		0.80	
 Gen.29:30#16	A-APN	ἕτερος		0.80	
 Gen.29:31#7	V-PPI-3S	μισέω		0.80	
-Gen.29:31#8	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:31#8	N-NSF	Λεία		0.80	
 Gen.29:31#13	N-NSF	Ῥαχήλ		0.80	
 Gen.29:31#16	N-NSF	στεῖρα		0.80	
-Gen.29:32#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:32#3	N-NSF	Λεία		0.80	
 Gen.29:32#7	T-DSM	ὁ		0.80	
 Gen.29:32#8	N-DSM	Ἰακώβ		0.80	
 Gen.29:32#11	T-ASN	ὁ		0.80	
 Gen.29:32#12	N-ASN	ὄνομα		0.80	
 Gen.29:32#13	P-GSM	αὐτός		0.80	
 Gen.29:32#14	N-ASM	Ῥουβήν		0.80	
-Gen.29:33#4	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.29:33#4	N-NSF	Λεία		0.80	
 Gen.29:33#8	A-ASM	δεύτερος	guess	0.40	guess: the model chose outside the candidates
 Gen.29:33#9	T-DSM	ὁ		0.80	
 Gen.29:33#10	N-DSM	Ἰακώβ		0.80	

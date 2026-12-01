@@ -236,7 +236,7 @@ Gen.14:6#3	N-APM	Χορραῖος	guess	0.40	guess: the model answered with no 
 Gen.14:6#8	N-GSM	Σηείρ	unsure	0.50	model: unsure
 Gen.14:6#11	N-GSF	τερέβινθος	guess	0.40	guess: the model answered with no candidates
 Gen.14:6#14	R-NSF	ὅς, ἥ		0.80	
-Gen.14:7#11	N-NSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Gen.14:7#11	N-NSF	Καδής		0.80	
 Gen.14:7#13	V-AAI-3P	κατακόπτω		0.80	
 Gen.14:7#17	N-GSM	Ἀμαλήκ		0.80	
 Gen.14:7#24	N-DSF	Ἁσασάν	unsure	0.50	model: unsure
@@ -496,7 +496,7 @@ Gen.16:14#6	N-ASN	φρέαρ		0.80
 Gen.16:14#7	ADV	οὗ		0.80	
 Gen.16:14#9	V-2AAI-1S	εἴδω		0.80	
 Gen.16:14#12	A-ASN	μέσος		0.80	
-Gen.16:14#13	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Gen.16:14#13	N-GSF	Καδής		0.80	
 Gen.16:14#16	A-ASN	μέσος		0.80	
 Gen.16:14#17	N-GSF	Βάραδ	unsure	0.50	model: unsure
 Gen.16:15#3	N-NSF	Ἄγαρ		0.80	

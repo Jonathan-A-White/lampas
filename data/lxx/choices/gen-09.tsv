@@ -18,7 +18,7 @@ Gen.36:4#5	N-DSM	Ἠσαῦ		0.80
 Gen.36:4#7	N-ASM	Ἐλιφάς	guess	0.40	guess: the model answered with no candidates
 Gen.36:4#9	N-NSF	Βασεμμάθ		0.80	
 Gen.36:5#2	N-NSF	Ὀλιβεμά		0.80	
-Gen.36:5#5	N-ASM	Ἰεούς	guess	0.40	guess: the model answered with no candidates
+Gen.36:5#5	N-ASM	Ἰεούς		0.80	
 Gen.36:5#14	N-GSM	Ἠσαῦ		0.80	
 Gen.36:5#15	R-NPM	ὅς, ἥ		0.80	
 Gen.36:5#17	P-DSM	αὐτός		0.80	
@@ -259,7 +259,7 @@ Gen.36:40#24	N-NSM	Θαμνά	guess	0.40	guess: the model chose outside the cand
 Gen.36:40#26	N-NSM	Γωλά		0.80	
 Gen.36:40#28	N-NSM	Ἰεβέρ		0.80	
 Gen.36:41#2	N-NSM	Ἐλιβεμᾶς	guess	0.40	guess: the model answered with no candidates
-Gen.36:41#4	N-NSM	Ἠλᾶς	guess	0.40	guess: the model chose outside the candidates
+Gen.36:41#4	N-NSM	Ἠλᾶς		0.80	
 Gen.36:41#6	N-NSM	Φινές	guess	0.40	guess: the model answered with no candidates
 Gen.36:42#2	N-NSM	Κενέζ		0.80	
 Gen.36:42#4	N-NSM	Θαιμάν		0.80	

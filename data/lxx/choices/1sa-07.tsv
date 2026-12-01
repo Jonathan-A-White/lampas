@@ -194,11 +194,11 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:2#3	N-NSM	Δαυείδ		0.80	
 1Sa.27:2#7	N-NPM	ἀνήρ		0.80	
 1Sa.27:2#9	P-GSM	αὐτός		0.80	
-1Sa.27:2#11	N-ASM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.27:2#11	N-ASM	Ἀγχούς		0.80	
 1Sa.27:2#13	N-GSM	Ἀμμάχ		0.80	
 1Sa.27:2#15	N-GSF	Γέθ		0.80	
 1Sa.27:3#3	N-NSM	Δαυείδ		0.80	
-1Sa.27:3#5	N-GSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.27:3#5	N-GSM	Ἀγχούς		0.80	
 1Sa.27:3#10	P-GSM	αὐτός		0.80	
 1Sa.27:3#15	P-GSM	αὐτός		0.80	
 1Sa.27:3#17	N-NSM	Δαυείδ		0.80	
@@ -215,7 +215,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:4#7	N-NSM	Δαυείδ		0.80	
 1Sa.27:4#9	N-ASF	Γέθ		0.80	
 1Sa.27:5#3	N-NSM	Δαυείδ		0.80	
-1Sa.27:5#5	N-ASM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.27:5#5	N-ASM	Ἀγχούς		0.80	
 1Sa.27:5#12	N-ASF	χάρις		0.80	
 1Sa.27:5#16	V-2AAM-3P	δίδωμι		0.80	
 1Sa.27:5#24	T-GPF	ὁ		0.80	
@@ -244,13 +244,13 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:9#13	N-APN	ποίμνιον		0.80	
 1Sa.27:9#15	N-APN	βουκόλιον		0.80	
 1Sa.27:9#23	V-AAI-3P	ἀναστρέφω	unsure	0.50	model: unsure
-1Sa.27:9#27	N-ASM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
-1Sa.27:10#3	N-NSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.27:9#27	N-ASM	Ἀγχούς		0.80	
+1Sa.27:10#3	N-NSM	Ἀγχούς		0.80	
 1Sa.27:10#5	N-ASM	Δαυείδ		0.80	
 1Sa.27:10#7	I-ASM	τίς		0.80	
 1Sa.27:10#8	V-2AMI-2P	ἐπιτίθημι		0.80	
 1Sa.27:10#12	N-NSM	Δαυείδ		0.80	
-1Sa.27:10#14	N-ASM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.27:10#14	N-ASM	Ἀγχούς		0.80	
 1Sa.27:10#22	N-GSM	Ἰεσμεγά		0.80	
 1Sa.27:10#26	T-GSM	ὁ		0.80	
 1Sa.27:10#27	N-GSM	Κενεζεί		0.80	
@@ -267,7 +267,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:11#36	A-GPM	ἀλλόφυλος		0.80	
 1Sa.27:12#3	N-NSM	Δαυείδ		0.80	
 1Sa.27:12#5	T-DSM	ὁ		0.80	
-1Sa.27:12#6	N-DSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.27:12#6	N-DSM	Ἀγχούς		0.80	
 1Sa.27:12#9	V-RPI-3S	αἰσχύνω	guess	0.40	guess: the model answered with no candidates
 1Sa.27:12#10	V-PPP-NSM	αἰσχύνω	unsure	0.50	model: unsure
 1Sa.27:12#14	P-GSM	αὐτός		0.80	
@@ -276,13 +276,13 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.28:1#9	A-NPM	ἀλλόφυλος		0.80	
 1Sa.28:1#13	P-GPM	αὐτός		0.80	
 1Sa.28:1#17	N-GSM	Ἰσραήλ		0.80	
-1Sa.28:1#20	N-NSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.28:1#20	N-NSM	Ἀγχούς		0.80	
 1Sa.28:1#22	N-ASM	Δαυείδ		0.80	
 1Sa.28:1#27	P-1GS	ἐγώ		0.80	
 1Sa.28:2#3	N-NSM	Δαυείδ		0.80	
-1Sa.28:2#5	N-ASM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.28:2#5	N-ASM	Ἀγχούς		0.80	
 1Sa.28:2#9	R-APN	ὅς, ἥ		0.80	
-1Sa.28:2#16	N-NSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.28:2#16	N-NSM	Ἀγχούς		0.80	
 1Sa.28:2#18	N-ASM	Δαυείδ		0.80	
 1Sa.28:2#20	N-ASM	ἀρχισωματοφύλαξ		0.80	
 1Sa.28:2#21	V-FMI-1S	τίθημι		0.80	
@@ -418,12 +418,12 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.29:2#10	N-NSM	Δαυείδ		0.80	
 1Sa.29:2#14	P-GSM	αὐτός		0.80	
 1Sa.29:2#17	A-GPM	ἔσχατος	unsure	0.50	model: unsure
-1Sa.29:2#19	N-GSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.29:2#19	N-GSM	Ἀγχούς		0.80	
 1Sa.29:3#2	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 1Sa.29:3#5	T-GPM	ὁ		0.80	
 1Sa.29:3#6	A-GPM	ἀλλόφυλος		0.80	
 1Sa.29:3#9	V-PNP-NPM	διαπορεύομαι		0.80	
-1Sa.29:3#13	N-NSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.29:3#13	N-NSM	Ἀγχούς		0.80	
 1Sa.29:3#17	T-GPM	ὁ		0.80	
 1Sa.29:3#18	A-GPM	ἀλλόφυλος		0.80	
 1Sa.29:3#21	N-NSM	Δαυείδ		0.80	
@@ -454,7 +454,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.29:5#13	P-GSM	αὐτός		0.80	
 1Sa.29:5#15	N-NSM	Δαυείδ		0.80	
 1Sa.29:5#18	P-GSM	αὐτός		0.80	
-1Sa.29:6#3	N-NSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.29:6#3	N-NSM	Ἀγχούς		0.80	
 1Sa.29:6#5	N-ASM	Δαυείδ		0.80	
 1Sa.29:6#8	P-DSM	αὐτός		0.80	
 1Sa.29:6#12	A-NSM	εὐθής		0.80	
@@ -463,11 +463,11 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.29:6#48	N-GSF	ἡμέρα		0.80	
 1Sa.29:7#18	A-GPM	ἀλλόφυλος		0.80	
 1Sa.29:8#3	N-NSM	Δαυείδ		0.80	
-1Sa.29:8#5	N-ASM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.29:8#5	N-ASM	Ἀγχούς		0.80	
 1Sa.29:8#6	I-ASN	τίς		0.80	
 1Sa.29:8#10	I-ASN	τίς		0.80	
 1Sa.29:8#18	N-GSF	ἡμέρα		0.80	
-1Sa.29:9#3	N-NSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
+1Sa.29:9#3	N-NSM	Ἀγχούς		0.80	
 1Sa.29:9#5	N-ASM	Δαυείδ		0.80	
 1Sa.29:9#6	V-RAI-1S	εἴδω		0.80	
 1Sa.29:9#16	T-GPM	ὁ		0.80	
