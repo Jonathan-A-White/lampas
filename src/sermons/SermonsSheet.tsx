@@ -28,7 +28,7 @@ import { closeSermons, useOpenSermons } from './openSermons';
 import { openSermon, videoOfRow } from './player';
 import { creditAddress, opensNewTab, OpenWebContext, useOpenWebIn, useReadsAloud, useRowHref, useWebHref } from './openWeb';
 import { MLJ_TITLE, mljSearchUrl } from './mljLink';
-import { mljSeriesFor } from './mljSeries';
+import { mljPossibleFor, mljSeriesFor } from './mljSeries';
 import { openSermonText } from './sermonText';
 import { topicHeading } from './topicHeading';
 import type { SameTheme, SermonPlace, SermonRow, ThemeRow } from './types';
@@ -134,11 +134,13 @@ function Group({ title, rows, online, part }: { title: string; rows: SermonRow[]
   );
 }
 
-/** The MLJ Trust row (mw-qtu3zvz.280.17, docs/sermons.md 'The MLJ Trust row'): one 44 px link in every chapter's list to the Trust's own sermon search for the chapter, built from the book and chapter alone; nothing of the Trust's is fetched. On a chapter his published series cover (mljSeries.ts) its second line says 'Likely: his series <title>, <chapter>' (mw-qtu3zvz.280.22). */
+/** The MLJ Trust row (mw-qtu3zvz.280.17, docs/sermons.md 'The MLJ Trust row'): one 44 px link in every chapter's list to the Trust's own sermon search for the chapter, built from the book and chapter alone; nothing of the Trust's is fetched. On a chapter his published series cover (mljSeries.ts) its second line says 'Likely: his series <title>, <chapter>' (mw-qtu3zvz.280.22); on one only a model judges he preached (MLJ_POSSIBLE) it says 'Possibly: <basis>' (mw-qtu3zvz.280.25). */
 function MljRow({ place, online }: { place: SermonPlace; online: boolean }) {
   const href = useWebHref()(mljSearchUrl(place));
   // a chapter one of his published series covers says so ('Likely'): the table is a hand-made list from outside the Trust (mljSeries.ts); the link is the Trust's search either way
   const series = mljSeriesFor(place);
+  // a chapter only the model's own list has says 'Possibly' with the model's basis, never 'Likely': it is a judgement, not a source (docs/sermons.md 'The MLJ possible list')
+  const possible = mljPossibleFor(place);
   const chapter = placeName({ book: place.book, chapter: place.chapter });
   return (
     <div role="group" aria-label="Martyn Lloyd-Jones" data-sermons-part="mlj" className="pb-3">
@@ -148,7 +150,7 @@ function MljRow({ place, online }: { place: SermonPlace; online: boolean }) {
             {MLJ_TITLE}
           </span>
           <span data-sermon-meta className="block break-words text-sm font-normal text-muted">
-            {series ? `Likely: his series ${series.title}, ${chapter} · ` : `The Trust's sermons on ${chapter} · `}
+            {series ? `Likely: his series ${series.title}, ${chapter} · ` : possible ? `Possibly: ${possible.basis} · ` : `The Trust's sermons on ${chapter} · `}
             <span data-sermon-opens className="whitespace-nowrap">
               {online ? 'Opens on the web' : 'Needs the internet'}
             </span>
