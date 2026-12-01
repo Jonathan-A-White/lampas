@@ -208,4 +208,74 @@ Jos.13:32	2	caused	2		0.80
 Jos.13:32	3	inherit	-		0.80
 Jos.13:32	3	beyond	4,5		0.80
 Jos.13:32	4	beyond	12,13		0.80
+Jos.13:1	ok	years;	5		0.80
+Jos.13:1	ok	years,	14		0.80
+Jos.13:2	ok	borders	5		0.80
+Jos.13:2	ok	Chananite,	11		0.80
+Jos.13:3	ok	borders	9		0.80
+Jos.13:3	ok	principalities	18		0.80
+Jos.13:3	ok	Evite;	37		0.80
+Jos.13:4	ok	borders	15		0.80
+Jos.13:4	ok	Amorites.	17		0.80
+Jos.13:5	ok	Libanus	9		0.80
+Jos.13:5	ok	Galgal,	14		0.80
+Jos.13:6	ok	give	21		0.80
+Jos.13:6	ok	inheritance	24		0.80
+Jos.13:7	ok	lot	7		0.80
+Jos.13:8	ok	eastward,	20		0.80
+Jos.13:9	ok	bank	6		0.80
+Jos.13:10	ok	Amorites,	5		0.80
+Jos.13:11	ok	Galaad,	2		0.80
+Jos.13:11	ok	Machatites,	9		0.80
+Jos.13:11	ok	Aermon,	12		0.80
+Jos.13:12	ok	destroyed	24		0.80
+Jos.13:13	ok	children	4		0.80
+Jos.13:13	ok	Chananite;	13		0.80
+Jos.13:13	ok	children	23		0.80
+Jos.13:14	ok	division	21		0.80
+Jos.13:14	ok	children	26		0.80
+Jos.13:16	ok	opposite	10		0.80
+Jos.13:16	ok	brook	11		0.80
+Jos.13:19	ok	Sion	7		0.80
+Jos.13:21	ok	princes	21		0.80
+Jos.13:21	ok	Evi,	25		0.80
+Jos.13:21	ok	Ur,	34		0.80
+Jos.13:21	ok	prince	38		0.80
+Jos.13:21	ok	spoils	39		0.80
+Jos.13:22	ok	battle.	11		0.80
+Jos.13:23	ok	borders	3		0.80
+Jos.13:23	ok	children	10		0.80
+Jos.13:25	ok	children	14		0.80
+Jos.13:26	ok	Maan	11		0.80
+Jos.13:26	ok	borders	14		0.80
+Jos.13:28	ok	children	3		0.80
+Jos.13:28	ok	turn	9		0.80
+Jos.13:28	ok	because	14		0.80
 Jos.13:21	fix	Amorites, whom Moses struck,	14,15,16,17		0.80
+Jos.13:3	fix	the Chananites the land	13,14		0.80
+Jos.13:3	fix	reckoned to	15		0.80
+Jos.13:3	fix	as far as	7		0.80
+Jos.13:4	fix	Sidonians as far as	10,11		0.80
+Jos.13:4	fix	to	-		0.80
+Jos.13:5	fix	of the Phylistines,	5		0.80
+Jos.13:5	fix	eastward	10,11,12		0.80
+Jos.13:6	fix	that	-		0.80
+Jos.13:6	fix	as I charged	27,28,30		0.80
+Jos.13:6	fix	as far as	8,9		0.80
+Jos.13:6	fix	to	25		0.80
+Jos.13:8	fix	Moses gave	12,13		0.80
+Jos.13:8	fix	Moses the	15,24		0.80
+Jos.13:11	fix	region of Galaad,	2		0.80
+Jos.13:11	fix	borders of the Gesirites	5,6		0.80
+Jos.13:11	fix	land of Basan	16		0.80
+Jos.13:14	fix	Only	0		0.80
+Jos.13:14	fix	of Levi: the	3		0.80
+Jos.13:27	fix	as far as	21		0.80
+Jos.13:27	fix	Jordan shall be	19		0.80
+Jos.13:27	fix	boundary	20		0.80
+Jos.13:28	fix	and according to their cities: according to their families	15,16,17		0.80
+Jos.13:28	fix	before their enemies,	10,11,12,13		0.80
+Jos.13:30	fix	their borders	2,3,4		0.80
+Jos.13:30	fix	the region of Basan,	25,26		0.80
+Jos.13:32	fix	eastward.	18,19		0.80
+Jos.13:32	fix	to	-		0.80
