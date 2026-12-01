@@ -6,14 +6,19 @@
 // (the package's bar and these agree: a Pause on either moves both). Each reference is a reading of an answer (answer: PASSAGE_ID), so the Reader's highlight and
 // its 'Reading verse N' line stay out of it, and a Listen of its own key, whose natural end (readAloud.ts listenCompletedNow) is how the player knows to go on
 // rather than being stopped: the reading's end by itself goes to the next reference, a Stop or another speech taking the voice ends the player.
+// The voice is the Reader's rule (voiceDecision.ts decideVoice, mw-9q8wp1.10): a reference of one chapter of the MSB's English, in a book whose timings are in (timingsReady waits for them),
+// under a Bible voice setting that lets David play, is read in David's recording from its first verse, verse by verse; any other reference (no timings, a Brenton or Greek or woven plan, a range
+// of chapters, the phone voice, Recording on Wi-Fi only off Wi-Fi) is read in the phone's voice. David's recording has no heading to say: the reference is named by the list's bar.
 import type { HeldPlace } from '../markdown/verseLinks';
-import { loadChapter, sourceLanguage } from '../data/chapter';
+import { loadChapter, sourceLanguage, type Chapter } from '../data/chapter';
 import { lampasChapter, lampasNumber } from '../reader/septuagint';
 import { readViewSettings, settingsFor } from '../reader/useViewSettings';
 import { wovenOf } from '../reader/useWoven';
 import { clearPlace, labelOf, savePlace } from './passagePlace';
 import { getReading, listenCompletedNow, pauseReading, planOf, resumeReading, startReading, stopReading, subscribeReading, type PlanVerse } from './readAloud';
+import { bibleVoiceChosen } from './recordedVoice';
 import { spokenReference } from './spokenReference';
+import { decideVoice, timingsReady } from './voiceDecision';
 
 /** A reference to read: its heading ('Hebrews 7:1-3') and its place when Lampas holds the text: what src/markdown/verseLinks.ts gives (null for an Old Testament reference the tutor named, until its card holds it too). */
 export interface PassageRef {
@@ -83,6 +88,7 @@ async function planOfReference(ref: PassageRef, held: HeldPlace): Promise<Refere
   const chapters = Array.from({ length: ref.through - held.chapter + 1 }, (_, i) => held.chapter + i);
   const plans = await Promise.all(chapters.map((chapter) => planOfChapter({ ...held, chapter }, true)));
   return {
+    chapter: null,
     plan: plans.flatMap(({ plan }, k) => plan.map((v) => ({ ...v, n: k * CHAPTER_STEP + v.n }))),
     shown: new Map(plans.flatMap(({ shown }, k) => [...shown].map(([n, shownN]): [number, number] => [k * CHAPTER_STEP + n, k * CHAPTER_STEP + shownN]))),
     shownChapter: new Map(plans.flatMap(({ shownChapter }, k) => [...shownChapter].map(([n, c]): [number, number] => [k * CHAPTER_STEP + n, c]))),
@@ -91,6 +97,8 @@ async function planOfReference(ref: PassageRef, held: HeldPlace): Promise<Refere
 
 /** A reference's plan, and for each of its verses (by plan number) the verse number Lampas shows it by: a Septuagint verse's Greek number is not the verse he knows it by (Greek 9:22 is Psalm 10:1). */
 interface ReferencePlan {
+  /** the one chapter this plan is of, for the voice's decision; null for a range of chapters (read in the phone's voice) */
+  chapter: Chapter | null;
   plan: PlanVerse[];
   shown: Map<number, number>;
   /** for each verse (by plan number) the Lampas chapter it is in (Greek Psalm 9:22 is in Psalm 10) */
@@ -109,7 +117,7 @@ async function planOfChapter(held: HeldPlace, whole: boolean): Promise<Reference
     woven ? wanted.map(({ i }) => woven[i] ?? null) : null,
     sourceLanguage(chapter),
   );
-  return { plan, shown: new Map(wanted.map(({ v }) => [v.n, lampasNumber(chapter, v)])), shownChapter: new Map(wanted.map(({ v }) => [v.n, lampasChapter(chapter, v, held.chapter)])) };
+  return { chapter, plan, shown: new Map(wanted.map(({ v }) => [v.n, lampasNumber(chapter, v)])), shownChapter: new Map(wanted.map(({ v }) => [v.n, lampasChapter(chapter, v, held.chapter)])) };
 }
 
 /** One line said in English, as a reading of its own. */
@@ -121,15 +129,24 @@ function say(line: string): void {
  * the heading and the verses are one reading and one Listen: the heading's end is not the reference's end, and Pause, Resume and Stop reach it as they reach a verse. */
 const HEADING_N = 0;
 
-function begin(ref: PassageRef, { plan, shown, shownChapter }: ReferencePlan, held: HeldPlace): void {
+function begin(ref: PassageRef, { chapter, plan, shown, shownChapter }: ReferencePlan, held: HeldPlace): void {
   if (!plan[0]) return say(OFFLINE(ref.heading));
   shownNow = shown;
   shownChapterNow = shownChapter;
+  // the voice, decided as the Reader decides it (no question: a list reads on by itself, mayAsk false, so on mobile data the phone's voice reads with the one-time notice)
+  const voice = chapter ? decideVoice(held.book, chapter, plan, false) : {};
+  if (voice.recorded) {
+    // David's recording: the verses only, from where he left off or the reference's first verse; a chapter's announcement is not played (title false) as it is for a Listen on a pericope
+    const resumed = startVerse !== null && ref === queue[0] && at === 0 && plan.some((v) => v.n === startVerse);
+    const first = resumed && startVerse !== null ? startVerse : plan[0].n;
+    startVerse = null;
+    return startReading({ chapter: held.chapter, plan, from: first, continuous: true, inBook: held.book, span: 'chapter', title: false, answer: PASSAGE_ID, listen: KEY, recorded: voice.recorded, notice: voice.notice });
+  }
   const heading: PlanVerse = { n: HEADING_N, runs: [{ text: spokenReference(ref.heading), language: 'english' }] };
   // read on from the verse he left off at when it is still in the plan (the view or weave may have changed it since), without saying the heading again
   const from = startVerse !== null && ref === queue[0] && at === 0 && plan.some((v) => v.n === startVerse) ? startVerse : HEADING_N;
   startVerse = null;
-  startReading({ chapter: held.chapter, plan: [heading, ...plan], from, continuous: true, inBook: held.book, span: 'chapter', answer: PASSAGE_ID, listen: KEY });
+  startReading({ chapter: held.chapter, plan: [heading, ...plan], from, continuous: true, inBook: held.book, span: 'chapter', answer: PASSAGE_ID, listen: KEY, notice: voice.notice });
 }
 
 /** Starts a reference's reading now, or, when Pause was pressed in the wait before it, when Resume is. */
@@ -149,8 +166,9 @@ function readNext(mine: number): void {
   set({ state: gapPaused ? 'paused' : 'playing', current: ref });
   const { held } = ref;
   if (!held) return startOrHold(mine, () => say(skippedLine(ref.heading)));
+  // the book's timings are waited for (a list starts by itself, with no Reader warming them): decideVoice finds them in, or the phone's voice reads
   planOfReference(ref, held).then(
-    (plan) => startOrHold(mine, () => begin(ref, plan, held)),
+    (plan) => void timingsReady(held.book, bibleVoiceChosen()).then(() => startOrHold(mine, () => begin(ref, plan, held))),
     () => startOrHold(mine, () => say(OFFLINE(ref.heading))),
   );
 }
