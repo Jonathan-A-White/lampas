@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
-import { VIA_NEUTER_PLURAL, VIA_VOCATIVE, completeReadings } from '../../scripts/lxx/complete';
+import { VIA_NEUTER_PLURAL, VIA_NOMINATIVE, VIA_VOCATIVE, completeReadings } from '../../scripts/lxx/complete';
 import {
   DERIVED_HEADER,
   NOTE_ANALOGY,
@@ -1300,5 +1300,26 @@ describe('the name rule offers a name every case of its gender, under the one le
     const old = applyChoices(got.pending, readChoices('1Sa.30:31#2\tN-NSM\t\t\t0.80\t', 'test'));
     expect(old.refused).toEqual([]);
     expect(old.chosen.map((w) => `${w.lemma} ${w.morph}`)).toEqual([nfc('Χεβρών N-NSM')]);
+  });
+});
+
+describe('the nominative beside a vocative alone: the same form in the plural and in the neuter (mw-u2w5klk.417)', () => {
+  const row = (n: number, lemma: string, pos: string): string => `G${8900 + n}\tG${8900 + n} =\tG${8900 + n}\t${lemma}\tx\t${pos}\tgloss\t`;
+  const lexicon = readTbesg([['ἀπερίτμητος', 'G:A'], ['ἔργον', 'G:N-N']].map(([l, p], i) => row(i, l, p)).join('\n'));
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['rule: an ending'], ...extra });
+  const listed = (form: string, candidates: WordCandidate[]): WordCandidate[] =>
+    completeReadings([{ ref: 'x', candidates, notes: [] } as PendingWord], () => nfc(form), undefined, parser)[0].candidates;
+
+  it('offers ἀπερίτμητοι (1Sa.31:4#22, Acts 7:51 is its only New Testament use) its nominative beside the vocative, masculine and feminine, marked beside', () => {
+    const got = listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM', { support: 1 }), cand('ἀπερίτμητος', 'A-VPF', { support: 0 })]);
+    expect(got.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('ἀπερίτμητος A-VPM'), nfc('ἀπερίτμητος A-VPF'), nfc('ἀπερίτμητος A-NPM'), nfc('ἀπερίτμητος A-NPF')]);
+    expect(got.slice(2).every((c) => c.beside === true && c.via[0] === VIA_NOMINATIVE)).toBe(true);
+  });
+
+  it('does it for a neuter vocative, and not for a singular masculine or feminine vocative (a different form), nor twice', () => {
+    expect(listed('ἔργα', [cand('ἔργον', 'N-VPN')]).map((c) => c.morph)).toContain('N-NPN');
+    expect(listed('λόγε', [cand('λόγος', 'N-VSM')]).map((c) => c.morph)).toEqual(['N-VSM']);
+    expect(listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM'), cand('ἀπερίτμητος', 'A-NPM')]).filter((c) => c.morph === 'A-NPM')).toHaveLength(1);
   });
 });
