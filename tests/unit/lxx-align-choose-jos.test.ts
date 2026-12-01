@@ -3,7 +3,7 @@
 // (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under docs/lxx-align) are in tests/unit/lxx-align-choose.test.ts; here what the pass promised for Joshua:
 // it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word; and no English content word sits where a tap opens the Verse view but those the sidecar names.
 // When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -174,5 +174,20 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     const chunk = verse.e.find((c) => /it came to pass/.test(c.t));
     expect(chunk).toBeDefined();
     expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(['ἐγένετο']);
+  });
+
+  // mw-u2w5klk.349.198: subject pronouns paired to genitive pronouns in Joshua (22:7, 24:33, 6:26 and others), every shipped chapter of the book, not only those of the pass
+  it("leaves no aligner chunk of 'he', 'she', 'they' or 'it' paired only with a genitive pronoun (P-G*) in any shipped chapter of Joshua", () => {
+    const wrong: string[] = [];
+    for (const file of readdirSync(join(dirs[1], 'jos')).filter((f) => f.endsWith('.json'))) {
+      const chapter = JSON.parse(readFileSync(join(dirs[1], 'jos', file), 'utf8')) as Chapter;
+      for (const verse of chapter.verses) {
+        for (const chunk of verse.e) {
+          const key = chunk.t.toLowerCase().replace(/[^a-z]/g, '');
+          if (chunk.y === 'align' && ['he', 'she', 'they', 'it'].includes(key) && chunk.g.length > 0 && chunk.g.every((g) => /^P-G/.test(verse.g[g].p))) wrong.push(`${chapter.chapter}:${verse.n} '${chunk.t}' ${chunk.g.map((g) => verse.g[g].t).join(' ')}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
   });
 });

@@ -9,8 +9,9 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
 import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
-import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
+import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows, runAlignChoose } from '../../scripts/lxx/align-choose';
 import { runShip } from '../../scripts/lxx/ship';
+import { fixChunkText, pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -121,7 +122,7 @@ describe.skipIf(!real.run)('Jonah with the model pass', () => {
       expect(rows.length, `Jon ${n}`).toBeGreaterThan(0);
       for (const r of rows) {
         const verse = withModel.get(n)!.verses.find((x) => `Jon.${n}:${x.n}` === r.ref)!;
-        expect(verse.e.some((c) => c.y === 'model' && c.t === r.text && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
+        expect(verse.e.some((c) => c.y === 'model' && fixChunkText(c.t, r.text) && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
       }
     }
   });
@@ -155,4 +156,25 @@ describe.skipIf(!real.run)('Jonah with the model pass', () => {
     expect(greek(4, 11, /human beings/)).toEqual(['ἀνθρώπων,']);
     expect(greek(4, 11, /right hand/)).toEqual(['δεξιὰν']);
   });
+
+  // mw-u2w5klk.349.158: a small word got its neighbour's Greek ('you,' on σου at 1:8, 'he' on αὐτοῖς at 1:10); the pronoun table (align.ts pronounFits) keeps a pronoun off a Greek pronoun it does not agree with
+  it("gives no pronoun of Jonah an αὐτός of the wrong case or number, and 'he' of 1:10 is no longer on αὐτοῖς", () => {
+    const wrong = [...withModel].flatMap(([n, chapter]) => chapter.verses.flatMap((verse) => pronounMisfits(`${n}:${verse.n}`, verse)));
+    expect(wrong).toEqual([]);
+    const ten = withModel.get(1)!.verses.find((v) => v.n === 10)!;
+    expect(ten.e.filter((c) => c.t === 'he').flatMap((c) => c.g.map((g) => ten.g[g].t))).toEqual([]);
+    expect(ten.e.find((c) => c.t === 'them.')!.g.map((g) => ten.g[g].t)).toEqual(['αὐτοῖς.']);
+  });
+
+  it("lists no pronoun of Jonah 1 on a possessive or object Greek word: 'you,' is not on σου at 1:8, 'he' not on αὐτοῖς at 1:10 (lxx:align-choose --list --book jon --chapter 1)", async () => {
+    const printed: string[] = [];
+    await runAlignChoose(['--list', '--book', 'jon', '--chapter', '1'], { ship: sources, print: (t) => printed.push(t) });
+    const listing = printed.join('\n');
+    const verse = (n: number): string => listing.split(/\n(?=Jon\.1:)/).find((l) => l.startsWith(`Jon.1:${n}\n`))!;
+    expect(verse(8)).toContain('you,⟨- fix⟩');
+    expect(verse(8)).not.toMatch(/you,⟨7[,⟩ ]/);
+    expect(verse(10)).toContain('he⟨⟩');
+    expect(verse(10)).not.toMatch(/\bhe⟨25/);
+    expect(verse(10)).toMatch(/no English yet:.*25 αὐτός P-DPM/);
+  }, 10 * HOOK_TIMEOUT_MS);
 });

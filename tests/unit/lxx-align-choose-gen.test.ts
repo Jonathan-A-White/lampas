@@ -13,7 +13,7 @@ import { recordedWithout, withoutList } from '../../scripts/lxx/morpheus';
 import { alignFileChapters, checkFiles, checkLeftovers, expectBooks, expectCommand, measureShipped, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
-import { alignedDiffs, joined } from '../support/lxx-align-choose';
+import { alignedDiffs, fixChunkText, joined, pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -341,7 +341,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     [12, 4, 'seventy-five', ['ἑβδομήκοντα', 'πέντε']],
     [12, 4, 'years old,', ['ἐτῶν']],
     [12, 5, 'they went forth', ['ἐξήλθοσαν', 'πορευθῆναι']],
-    [12, 13, 'am his', ['εἰμί,']],
+    [12, 13, 'I am his', ['εἰμί,']],
     [12, 13, 'be', ['γένηται']],
     [12, 13, 'on account of', ['διὰ']],
     [13, 7, 'herdmen', ['ποιμένων']],
@@ -425,7 +425,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     [24, 50, 'has come forth', ['ἐξῆλθεν']],
     [24, 53, 'brought forth', ['ἐξενέγκας']],
     [24, 59, 'sent forth', ['ἐξέπεμψαν']],
-    [25, 6, 'sent them away', ['ἐξαπέστειλεν', 'αὐτοὺς']],
+    [25, 6, 'he sent them away', ['ἐξαπέστειλεν', 'αὐτοὺς']],
     [25, 7, 'as many as', ['ὅσα']],
     [25, 7, 'one hundred and seventy-five years.', ['ἑκατὸν', 'ἑβδομήκοντα', 'πέντε', 'ἔτη·']],
     [25, 8, 'old man', ['πρεσβύτης']],
@@ -555,7 +555,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
       if (rows.length === 0) continue;
       for (const r of rows) {
         const verse = withModel.get(n)!.verses.find((x) => `Gen.${n}:${x.n}` === r.ref)!;
-        expect(verse.e.some((c) => c.y === 'model' && c.t === r.text && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
+        expect(verse.e.some((c) => c.y === 'model' && fixChunkText(c.t, r.text) && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
       }
     }
   });
@@ -620,11 +620,11 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greekOf36(30, 41, 'became pregnant,')).toEqual(['ἐνεκίσσων']);
     expect(greekOf36(31, 49, 'we are about to depart')).toEqual(['ἀποστησόμεθα']);
     expect(greekOf36(32, 9, 'good.')).toEqual(['εὖ']);
-    expect(greekOf36(32, 9, 'will do')).toEqual(['ποιήσω']);
+    expect(greekOf36(32, 9, 'I will do')).toEqual(['ποιήσω']);
     expect(greekOf36(32, 14, 'two hundred she-goats,')).toEqual(['αἶγας', 'διακοσίας']);
     expect(greekOf36(32, 16, 'space')).toEqual(['διάστημα']);
     expect(greekOf36(32, 16, 'put')).toEqual(['ποιεῖτε']);
-    expect(greekOf36(32, 20, 'will accept')).toEqual(['προσδέξεται', 'τὸ', 'πρόσωπόν']);
+    expect(greekOf36(32, 20, 'he will accept')).toEqual(['προσδέξεται', 'τὸ', 'πρόσωπόν']);
     expect(greekOf36(33, 14, 'ease')).toEqual(['σχολὴν']);
     expect(greekOf36(33, 14, 'journey')).toEqual(['πορεύσεως']);
     expect(greekOf36(34, 7, 'folly')).toEqual(['ἄσχημον']);
@@ -818,7 +818,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(43, 14, 'send away')).toEqual(['ἀποστείλαι']);
     expect(greek(43, 14, 'accordingly as')).toEqual(['καθὰ']);
     expect(greek(43, 15, 'presents,')).toEqual(['τὰ', 'δῶρα']);
-    expect(greek(43, 15, 'rose up')).toEqual(['ἀναστάντες']);
+    expect(greek(43, 15, 'they rose up')).toEqual(['ἀναστάντες']);
     expect(greek(43, 15, 'went down')).toEqual(['κατέβησαν']);
     expect(greek(43, 16, 'to the steward of his household,')).toEqual(['τῷ', 'ἐπὶ', 'τῆς', 'οἰκίας', 'αὐτοῦ']);
     expect(greek(43, 16, 'make ready,')).toEqual(['ἑτοίμασον·']);
@@ -829,9 +829,9 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(43, 33, 'every one at')).toEqual(['ἕκαστος', 'πρὸς', 'τὸν']);
     expect(greek(43, 34, 'were filled with drink')).toEqual(['ἐμεθύσθησαν']);
     expect(greek(43, 34, 'the others.')).toEqual(['πρὸς', 'τὰς', 'ἐκείνων.']);
-    expect(greek(44, 2, 'was done')).toEqual(['ἐγενήθη']);
+    expect(greek(44, 2, 'it was done')).toEqual(['ἐγενήθη']);
     expect(greek(44, 3, 'sent away,')).toEqual(['ἀπεστάλησαν,']);
-    expect(greek(44, 4, 'had gone')).toEqual(['ἐξελθόντων']);
+    expect(greek(44, 4, 'they had gone')).toEqual(['ἐξελθόντων']);
     expect(greek(44, 4, 'far off,')).toEqual(['ἀπέσχον', 'μακράν,']);
     expect(greek(44, 7, 'according to this word.')).toEqual(['τὸ', 'ῥῆμα', 'τοῦτο.']);
     expect(greek(44, 11, 'every man his sack')).toEqual(['ἕκαστος', 'τὸν', 'μάρσιππον', 'αὐτοῦ']);
@@ -944,7 +944,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(48, 5, 'who were born to you')).toEqual(['οἱ', 'γενόμενοί', 'σοι']);
     expect(greek(48, 6, 'hereafter,')).toEqual(['μετὰ', 'ταῦτα']);
     expect(greek(48, 6, 'after their inheritances.')).toEqual(['ἐπὶ', 'τοῖς', 'ἐκείνων', 'κλήροις.']);
-    expect(greek(48, 7, 'drew near')).toEqual(['ἐγγίζοντός']);
+    expect(greek(48, 7, 'I drew near')).toEqual(['ἐγγίζοντός']);
     expect(greek(48, 10, 'he brought them near')).toEqual(['ἤγγισεν', 'αὐτοὺς']);
     expect(greek(48, 10, 'he kissed them,')).toEqual(['ἐφίλησεν', 'αὐτοὺς']);
     expect(greek(48, 12, 'brought them out')).toEqual(['ἐξήγαγεν', 'αὐτοὺς']);
@@ -1172,6 +1172,12 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(39, 18, 'he fled')).toEqual(['ἔφυγεν']);
     expect(greek(39, 21, 'upon him;')).toEqual(['αὐτοῦ']);
     expect(greek(39, 21, 'he gave')).toEqual(['ἔδωκεν']);
+  });
+
+  // mw-u2w5klk.349.153: the aligner paired every English pronoun to an αὐτός by place, whatever its case and number (align.ts settlePronouns, the table pronounFits)
+  it('gives no pronoun chunk of Genesis 1 to 11 an αὐτός of the wrong case or number', () => {
+    const wrong = [...withModel].filter(([n]) => n <= 11).flatMap(([n, chapter]) => chapter.verses.flatMap((verse) => pronounMisfits(`${n}:${verse.n}`, verse)));
+    expect(wrong).toEqual([]);
   });
 
   it('Genesis 1 reads woven through weaveVerse with the model\'s chunks', () => {
