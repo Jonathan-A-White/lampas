@@ -492,7 +492,7 @@ Deu.33:2#5	N-GSN	Σινᾶ		0.80
 Deu.33:2#10	N-GSM	Σηείρ		0.80	
 Deu.33:2#13	V-AAI-3S	κατασπεύδω		0.80	
 Deu.33:2#16	N-GSM	Φαράν		0.80	
-Deu.33:2#19	N-GSM	Καδής	guess	0.40	guess: the model chose outside the candidates
+Deu.33:2#19	N-GSM	Κάδης	guess	0.40	guess: the model chose outside the candidates
 Deu.33:2#21	A-GPN	δεξιός		0.80	
 Deu.33:2#22	P-GSM	αὐτός		0.80	
 Deu.33:2#25	P-GSM	αὐτός		0.80	
