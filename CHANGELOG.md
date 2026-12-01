@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.455
+_2026-12-01_
+- Fixed: In the Septuagint, a tap on an English pronoun such as he, his or them now opens the Greek pronoun of the same person, case and number, not a neighbouring one.
+
 ## 0.7.454
 _2026-12-01_
 - New: In a chapter's sermon list, the Martyn Lloyd-Jones row now says 'Possibly', with a one-line reason, on 47 chapters an AI model judges he preached; the sourced 'Likely' is unchanged.
