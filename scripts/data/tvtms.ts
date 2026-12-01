@@ -382,6 +382,10 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Num.27:3', 'Num.27:3-4'],
   ['Num.27:4-6', 'Num.27:5-7'],
   ['Num.27:7-8', 'Num.27:8'],
+  // mw-u2w5klk.349.208: Brenton's Isaiah 3:21 holds the Greek 3:21 to 3:23 (its 'ear-rings' end the Greek 3:20; LXX2012_SPLITS cuts the English of 3:22 and 3:23 off it), so his 3:22 to 3:24 are the Greek 3:24 to 3:26
+  ['Isa.3:22', 'Isa.3:24'],
+  ['Isa.3:23', 'Isa.3:25'],
+  ['Isa.3:24', 'Isa.3:26'],
   ['Amo.6:10-11', 'Amo.6:10'],
   ['Amo.6:12-15', 'Amo.6:11-14'],
   ['Jdg.5:31-32', 'Jdg.5:31'],
@@ -392,19 +396,64 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
 /**
  * A verse of LXX2012 with some words that render the Greek verse next to the one it stands at (a split verse number a verse map cannot move whole). `usfm` is the verse as `refOf` writes it, and `greek` the Greek verse the
  * words stand at. A `head` is the first words of the verse, which end the Greek verse `greek` before the one the map puts the verse at: they stand at the end of that verse's English, after its own. A `tail` is the last
- * words of the verse, which begin the Greek verse `greek` after the one the map puts the verse at: they stand at the start of that verse's English, before its own. englishByGreekVerse throws when the verse does not begin
- * (a head) or end (a tail) with the words, as the USFM has them.
+ * words of the verse, which begin the Greek verse `greek` after the one the map puts the verse at: they stand at the start of that verse's English, before its own. A `mid` is words from the MIDDLE of the verse
+ * (the one place they occur in it) that render another Greek verse; `at` says where they stand there: the 'end' of the Greek verse's English when it is before the verse's own, its 'start' when after. A verse may have a head and a tail
+ * (or several rows). englishByGreekVerse throws when the verse does not begin (a head) or end (a tail) with the words, or hold them once (a mid), as the USFM has them.
+ * This is the ONE verse-boundary table (mw-u2w5klk.349.208): the aligner (through englishByGreekVerse) and the sidecar check both read it, so a Brenton verse edge that holds the neighbouring Greek verse's English is a row here, not a leftover.
  * mw-u2w5klk.349.157 and .200, read against Swete's verses:
  * - Jonah 2:7: Brenton's 2:6 ends 'my head went down' and his 2:7 begins 'to the clefts of the mountains;', but Swete's 2:6 ends ἔδυ ἡ κεφαλή μου εἰς σχισμὰς ὀρέων, so the words belong at the Greek 2:6.
  * - Hosea 6:3 and 6:10 (the map puts Brenton's 6:3 at the Greek 6:2 and his 6:10 at the Greek 6:9): his 6:3 ends 'and shall know him:', Swete's καὶ γνωσόμεθα, the start of the Greek 6:3; his 6:10 ends 'in the house of Israel.',
  *   Swete's ἐν τῷ οἴκῳ τοῦ Ἰσραήλ, the start of the Greek 6:10.
  */
-export type Lxx2012Split = { usfm: string; greek: string } & ({ head: string; tail?: undefined } | { tail: string; head?: undefined });
+export type Lxx2012Split = { usfm: string; greek: string } & (
+  | { head: string; tail?: undefined; mid?: undefined; at?: undefined }
+  | { tail: string; head?: undefined; mid?: undefined; at?: undefined }
+  | { mid: string; at: 'end' | 'start'; head?: undefined; tail?: undefined }
+);
 
 export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'jon 2:7', head: 'to the clefts of the mountains;', greek: 'jon 2:6' },
   { usfm: 'hos 6:3', tail: 'and shall know him:', greek: 'hos 6:3' },
   { usfm: 'hos 6:10', tail: 'in the house of Israel.', greek: 'hos 6:10' },
+  // mw-u2w5klk.349.208 (Brenton's verse edge holds the neighbouring Greek verse), each read against Swete's verses:
+  // Genesis 47:4 holds, after its own 'we will dwell in the land of Gesem.', the English of the Greek 47:5 up to its last sentence (Κατοικείτωσαν ... ἤκουσεν Φαραὼ βασιλεὺς Αἰγύπτου).
+  { usfm: 'gen 47:4', tail: 'And Pharao said to Joseph, Let them dwell in the land of Gesem; and if you know that there are among them able men, make them overseers of my cattle. So Jacob and his sons came into Egypt, to Joseph; and Pharao, king of Egypt, heard of it.', greek: 'gen 47:5' },
+  // Exodus 6:17 ends 'And the sons of Caath,' (the Greek 6:18's καὶ υἱοὶ Καάθ), 11:9 begins 'And Moses went forth from Pharao with wrath.' (the end of the Greek 11:8: ἐξῆλθεν δὲ Μωυσῆς ἀπὸ Φαραὼ μετὰ θυμοῦ) and 18:17 ends
+  // 'You do not this thing rightly,' (the Greek 18:18's Οὐκ ὀρθῶς σὺ ποιεῖς τὸ ῥῆμα τοῦτο).
+  { usfm: 'exo 6:17', tail: 'And the sons of Caath,', greek: 'exo 6:18' },
+  { usfm: 'exo 11:9', head: 'And Moses went forth from Pharao with wrath.', greek: 'exo 11:8' },
+  { usfm: 'exo 18:17', tail: 'You do not this thing rightly,', greek: 'exo 18:18' },
+  // Joshua 6:14 begins with the end of the Greek 6:13 (καὶ ὁ λοιπὸς ὄχλος ἅπας περιεκύκλωσε τὴν πόλιν ἐγγύθεν), 7:2 ends with the start of the Greek 7:3 (καὶ ἀνέβησαν οἱ ἄνδρες καὶ κατεσκέψαντο τὴν Γαί), 8:19 begins
+  // with the end of the Greek 8:18 (καὶ ἐξέτεινεν Ἰησοῦς τὴν χεῖρα αὐτοῦ, τὸν γαῖσον, ἐπὶ τὴν πόλιν) and 13:8 begins with the end of the Greek 13:7 (ἀπὸ τοῦ Ἰορδάνου ἕως τῆς θαλάσσης ... ἡ θάλασσα ἡ μεγάλη ὁριεῖ).
+  { usfm: 'jos 6:14', head: 'And all the rest of the multitude compassed the city six times from within a short distance,', greek: 'jos 6:13' },
+  { usfm: 'jos 7:2', tail: 'and the men went up and spied Gai.', greek: 'jos 7:3' },
+  { usfm: 'jos 8:19', head: 'And Joshua stretched out his hand and his spear toward the city,', greek: 'jos 8:18' },
+  { usfm: 'jos 13:8', head: 'From Jordan to the great sea westward you shall give it them: the great sea shall be the boundary.', greek: 'jos 13:7' },
+  // Psalm 16:3 ends 'I am purposed that my mouth shall not speak amiss.' (the Greek 16:4's ὅπως ἂν μὴ λαλήσῃ τὸ στόμα μου), 16:8 holds 'from those that resist your right hand:' (the end of the Greek 16:7, ἐκ τῶν ἀνθεστηκότων
+  // τῇ δεξιᾷ σου), 33:16 ends 'The righteous cried, and the Lord listened to them,' (the Greek 33:18's ἐκέκραξαν οἱ δίκαιοι ... εἰσήκουσεν αὐτῶν) and 33:19 holds 'Lord' (the Greek 33:21's first word, Κύριος).
+  { usfm: 'psa 16:3', tail: 'I am purposed that my mouth shall not speak amiss.', greek: 'psa 16:4' },
+  { usfm: 'psa 16:8', mid: 'from those that resist your right hand:', at: 'end', greek: 'psa 16:7' },
+  { usfm: 'psa 33:16', tail: 'The righteous cried, and the Lord listened to them,', greek: 'psa 33:18' },
+  { usfm: 'psa 33:19', mid: 'Lord', at: 'start', greek: 'psa 33:21' },
+  // Isaiah 3:9 begins 'Therefore now their glory has been brought low,' (the end of the Greek 3:8: διότι νῦν ἐταπεινώθη ἡ δόξα αὐτῶν) and 3:10 begins 'Woe to their soul, for they have devised an evil counsel against themselves,' (the end of the
+  // Greek 3:9: οὐαὶ τῇ ψυχῇ αὐτῶν ... καθ᾽ ἑαυτῶν); 3:17 ends 'in that day;' (the start of the Greek 3:18); Brenton's 3:21 is the Greek 3:21 to 3:23, and 'and the ear-rings,' ends the Greek 3:20 (καὶ τὰ ἐνώτια).
+  { usfm: 'isa 3:9', head: 'Therefore now their glory has been brought low,', greek: 'isa 3:8' },
+  { usfm: 'isa 3:10', head: 'Woe to their soul, for they have devised an evil counsel against themselves,', greek: 'isa 3:9' },
+  { usfm: 'isa 3:17', tail: 'in that day;', greek: 'isa 3:18' },
+  { usfm: 'isa 3:21', head: 'and the ear-rings,', greek: 'isa 3:20' },
+  { usfm: 'isa 3:21', mid: 'and the shawls to be worn in the house, and the Spartan transparent dresses,', at: 'start', greek: 'isa 3:22' },
+  { usfm: 'isa 3:21', tail: 'and those made of fine linen, and the purple ones, and the scarlet ones, and the fine linen, interwoven with gold and purple, and the light coverings for couches.', greek: 'isa 3:23' },
+  // Isaiah 6:8 ends 'And he said, Go, and say to this people,' (the start of the Greek 6:9), 13:21 ends with the English of the Greek 13:22's start (satyrs, hedgehogs), and 18:3 begins 'Now' and holds 'the rivers of the land',
+  // which end the Greek 18:2 (νῦν οἱ ποταμοὶ τῆς γῆς).
+  { usfm: 'isa 6:8', tail: 'And he said, Go, and say to this people,', greek: 'isa 6:9' },
+  { usfm: 'isa 13:21', tail: 'and satyrs shall dwell there; and hedgehogs shall make their nests in their houses. It will come soon, and will not wait.', greek: 'isa 13:22' },
+  { usfm: 'isa 18:3', head: 'Now', greek: 'isa 18:2' },
+  { usfm: 'isa 18:3', mid: 'the rivers of the land', at: 'end', greek: 'isa 18:2' },
+  // Judges 2:13 begins 'And they provoked the Lord,' (the end of the Greek 2:12, καὶ παρώργισαν τὸν κύριον) and 2:16 ends 'and yet they listened not to the judges,' (the start of the Greek 2:17, καὶ γε τῶν κριτῶν οὐχ ὑπήκουσαν);
+  // Obadiah 1:3 holds the Greek 1:2 and 1:3 (his verse map gives it the first), and its last sentence, 'The pride of your heart ...', is the Greek 1:3.
+  { usfm: 'jdg 2:13', head: 'And they provoked the Lord,', greek: 'jdg 2:12' },
+  { usfm: 'jdg 2:16', tail: 'and yet they listened not to the judges,', greek: 'jdg 2:17' },
+  { usfm: 'oba 1:3', tail: 'The pride of your heart has elated you, dwelling as you do in the holes of the rocks, as one that exalts his habitation, saying in his heart, Who will bring me down to the ground?', greek: 'oba 1:3' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

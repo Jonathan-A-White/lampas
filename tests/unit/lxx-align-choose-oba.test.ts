@@ -137,13 +137,17 @@ describe.skipIf(!real.run)('Obadiah with the model pass', () => {
     expect(arise.g.map((g) => verse.g[g].t.replace(/[.·;,]/g, ''))).toEqual(['Ἀνάστητε']);
   });
 
-  it('leaves Brenton\'s second sentence of verse 3 (the Greek of Swete\'s verse 3) with no Greek word, and gives the first its own words (verse 2 as shipped)', () => {
+  // mw-u2w5klk.349.208: Brenton's verse 3 holds Swete's 2 and 3; LXX2012_SPLITS stands its last sentence (the pride of your heart ...) at the Greek 1:3, so each Greek verse has its own English
+  it('gives Brenton\'s first sentence of verse 3 to the Greek verse 2 (as shipped) and its second, "The pride of your heart ...", to the Greek verse 3 with its own Greek words', () => {
     const verse = withModel.get(1)!.verses.find((v) => v.n === 2)!;
-    const chunk = verse.e.find((c) => /^The pride of your heart/.test(c.t))!;
-    expect(chunk.g).toEqual([]);
+    expect(verse.e.find((c) => /^The pride of your heart/.test(c.t))).toBeUndefined();
     const dishonored = verse.e.find((c) => /dishonored/.test(c.t))!;
     expect(dishonored.g.map((g) => verse.g[g].t.replace(/[.·;,]/g, ''))).toEqual(['ἠτιμωμένος', 'σὺ', 'εἶ', 'σφόδρα']);
-    expect(withModel.get(1)!.verses.find((v) => v.n === 3)!.e).toEqual([]);
+    const three = withModel.get(1)!.verses.find((v) => v.n === 3)!;
+    expect(three.e.length).toBeGreaterThan(0);
+    expect(three.e.map((c) => c.t).join(' ')).toMatch(/^The pride of your heart has elated you,.*Who will bring me down to the ground\?$/);
+    const pride = three.e.find((c) => /^pride/.test(c.t))!;
+    expect(pride.g.map((g) => three.g[g].t)).toEqual(['ὑπερηφανία']);
   });
 
   it('gives "domain" the rule and "captivity" the carrying away (Obadiah 20), where the aligner had them crossed', () => {

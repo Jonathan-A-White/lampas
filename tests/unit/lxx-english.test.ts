@@ -4,7 +4,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { carriedAsGreek, parseUsfm } from '../../scripts/data/lxx2012';
-import { buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
+import { LXX2012_SPLITS, buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
+import { usfmFileOf } from '../../scripts/data/lxx2012';
+import { lxxRawData } from '../support/lxx-real-data';
 import { bookReport, formatLine } from '../../scripts/lxx/english';
 import { sweteVerses, verseSetGaps, formatGap } from '../../scripts/lxx/versesets';
 import { aloneNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
@@ -724,4 +726,41 @@ describe("LXX2012's Hosea 6:3 and 6:10 end with the first words of the next Gree
     const other = parseUsfm(fixture('lxx2012-hos-6.usfm').replace('and shall know \\add him\\add*:', 'and shall know:'));
     expect(() => englishByGreekVerse(other, maps)).toThrow(/LXX2012_SPLITS expects the verse to end/);
   });
+});
+
+// mw-u2w5klk.349.208: a Brenton verse edge holds the English of the neighbouring Greek verse: the verse-boundary table LXX2012_SPLITS (a head, a tail or a mid row) stands those words at the Greek verse they render.
+describe("LXX2012's Genesis 47:4 ends with the English of the Greek 47:5", () => {
+  const genesis = parseUsfm(fixture('lxx2012-gen-47.usfm'));
+  const maps = buildMaps([]);
+  const text = (byGreek: ReturnType<typeof englishByGreekVerse>['byGreek'], ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' | ');
+  it('stands "And Pharao said to Joseph, Let them dwell ... heard of it." at the start of the Greek 47:5, before the English of 47:5', () => {
+    const { byGreek, placedAt } = englishByGreekVerse(genesis, maps);
+    expect(text(byGreek, 'gen 47:4')).toBe('And they said to Pharao, We are come to sojourn in the land, for there is no pasture for the flocks of your servants, for the famine has prevailed in the land of Chanaan; now then, we will dwell in the land of Gesem.');
+    expect(text(byGreek, 'gen 47:5')).toBe('And Pharao said to Joseph, Let them dwell in the land of Gesem; and if you know that there are among them able men, make them overseers of my cattle. So Jacob and his sons came into Egypt, to Joseph; and Pharao, king of Egypt, heard of it. | And Pharao spoke to Joseph, saying, Your father, and your brethren, are come to you.');
+    expect(placedAt.get('gen 47:4')).toBe('gen 47:4');
+  });
+  it('keeps the places of the supplied words on each side of the cut', () => {
+    const { byGreek } = englishByGreekVerse(genesis, maps);
+    expect(byGreek.get('gen 47:4')?.[0].supplied).toEqual([]);
+    expect(byGreek.get('gen 47:5')?.[0].supplied).toEqual([46, 47]);
+  });
+});
+
+// mw-u2w5klk.349.208: the table is the one place a Brenton verse edge is named, so each row must fit the real text: englishByGreekVerse throws when a head, a tail or a mid is not in its verse, and stands each at a Greek verse
+// that exists in the Greek's own numbering (a row cannot send English to a verse of no chapter).
+describe.skipIf(!lxxRawData().run)('LXX2012_SPLITS against the real Brenton text (mw-u2w5klk.349.208)', () => {
+  const real = lxxRawData();
+  const books = [...new Set(LXX2012_SPLITS.map((s) => s.usfm.slice(0, 3)))];
+  for (const code of books) {
+    it(`fits every row of ${code} and puts its words at the Greek verse the row names`, () => {
+      const file = usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, code)!;
+      const book = parseUsfm(readFileSync(file, 'utf8'));
+      const { byGreek } = englishByGreekVerse(book, buildMaps([]));
+      for (const row of LXX2012_SPLITS.filter((r) => r.usfm.startsWith(code))) {
+        const words = (row.head ?? row.tail ?? row.mid)!;
+        const there = (byGreek.get(row.greek) ?? []).map((seg) => seg.text);
+        expect(there, `${row.usfm} -> ${row.greek}`).toContain(words);
+      }
+    });
+  }
 });

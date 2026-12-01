@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
-import { alignFileChapters } from '../../scripts/lxx/align-expect';
+import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
 import { joined } from '../support/lxx-align-choose';
 import { lxxRawData } from '../support/lxx-real-data';
@@ -74,5 +74,32 @@ describe.skipIf(!real.run)('Psalms with the model pass', () => {
   it('settles more of the Greek: more words have English than the aligner alone gave, in every chapter', () => {
     const paired = (c: Chapter): number => c.verses.reduce((a, v) => a + v.g.filter((w) => w.e !== undefined).length, 0);
     for (const [n, chapter] of withModel) expect(paired(chapter), `Psa ${n}`).toBeGreaterThan(paired(base.get(n)!));
+  });
+
+  // mw-u2w5klk.349.208: Brenton's 33:16 ends 'The righteous cried, and the Lord listened to them,', the start of the Greek 33:18; his 16:3 ends 'I am purposed that my mouth shall not speak amiss.' (the Greek 16:4), his 16:8 holds
+  // 'from those that resist your right hand:' (the end of the Greek 16:7) and his 33:19 'Lord' (the Greek 33:21): LXX2012_SPLITS stands each at its Greek verse, so a chunk points at the Greek words of that verse
+  it('stands the English of a Brenton verse edge at the Greek verse it renders (Psalm 33:17 and 33:18, 16:3, 16:4, 16:7, 16:8)', () => {
+    const chunk = (chapter: number, verse: number, text: RegExp): { t: string; g: number[] } => {
+      const v = withModel.get(chapter)!.verses.find((x) => x.n === verse)!;
+      const found = v.e.find((c) => text.test(c.t));
+      expect(found, `Psa ${chapter}:${verse} ${text}`).toBeDefined();
+      return found!;
+    };
+    const greek = (chapter: number, verse: number, i: number): string => withModel.get(chapter)!.verses.find((x) => x.n === verse)!.g[i].t;
+    // 33:17 ends with its own English; the righteous who cried are the Greek 33:18's first words, the Lord who listened its fifth and sixth
+    expect(withModel.get(33)!.verses.find((x) => x.n === 17)!.e.map((c) => c.t).join(' ')).not.toMatch(/righteous/);
+    expect(greek(33, 18, chunk(33, 18, /^The righteous/).g[0])).toBe('οἱ');
+    expect(chunk(33, 18, /^cried/).g).toEqual([0]);
+    expect(chunk(33, 18, /^Lord$/).g.map((i) => greek(33, 18, i))).toEqual(['κύριος']);
+    expect(chunk(33, 21, /^Lord$/).g.map((i) => greek(33, 21, i))).toEqual(['Κύριος']);
+    expect(chunk(16, 4, /^I am purposed/).g).toEqual([]);
+    expect(greek(16, 4, chunk(16, 4, /^that/).g[0])).toBe('ὅπως');
+    expect(chunk(16, 7, /^resist/).g.map((i) => greek(16, 7, i))).toEqual(['ἀνθεστηκότων']);
+    expect(withModel.get(16)!.verses.find((x) => x.n === 8)!.e.map((c) => c.t).join(' ')).not.toMatch(/resist/);
+  });
+
+  it('has no leftover of the verse-edge reason in the sidecar for 16:3, 16:8, 33:17 and 33:20', () => {
+    const left = Object.values(readExpect('psa')!.chapters).flatMap((c) => (c.leftovers ?? []).map(([key]) => key));
+    for (const word of ['16:3:amiss', '16:3:mouth', '16:3:speak', '16:8:hand', '16:8:resist', '16:8:right', '33:17:cried', '33:17:listened', '33:17:lord', '33:17:righteous', '33:18:delivered']) expect(left).not.toContain(word);
   });
 });

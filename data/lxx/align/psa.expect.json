@@ -1,7 +1,7 @@
 {
   "reasons": {
     "added-2-36": "Either Brenton adds it to make English of a Greek phrase ('away' of 'cast away', 'back', 'forth', 'aside', 'own', 'very', 'highly', 'round', 'because', 'cause', 'means', 'together', 'ever', 'thing') or the Greek word that renders it is a pair the aligner made to another English word, which the model pass does not move ('scorn' of 'laugh them to scorn', 'pieces' of 'dash them in pieces', 'afflict', 'chasten', 'enrich', 'tends', 'cheers', 'week' of 'the first day of the week', 'overlook', 'compassion', 'honored', 'fret' of 'fret not yourself'), each read against its verse (mw-u2w5klk.349.13).",
-    "other-verse-2-36": "LXX2012's English here renders Greek of the verse before or after, or Greek that Swete's verse does not have, so a chunk cannot point at it (the like of Genesis 37:32): the last clause of Psalm 16:3 is the Greek of 16:4's first words, 16:8's 'from those that resist your right hand' is the end of the Greek 16:7, 33:17's 'The righteous cried, and the Lord listened to them' and the 'delivered' of 33:18 are the Greek of 33:18, 33:20's 'Lord will deliver' the Greek 33:21's Κύριος, and 15:2's 'have no need of my goodness' has no Greek in the verse as Swete has it (mw-u2w5klk.349.13)."
+    "other-verse-2-36": "Greek that Swete's verse does not have: 15:2's 'have no need of my goodness' has no Greek in the verse as Swete has it (mw-u2w5klk.349.13); the neighbour-verse English of 16:3, 16:8, 33:16 and 33:19 stands at its Greek verse since LXX2012_SPLITS (mw-u2w5klk.349.208)."
   },
   "chapters": {
     "2": {
@@ -118,20 +118,15 @@
     },
     "16": {
       "gaps": 0,
-      "model": 17,
+      "model": 12,
       "leftovers": [
         ["16:1:uttered", "added-2-36"],
         ["16:2:come", "added-2-36"],
-        ["16:3:amiss", "other-verse-2-36"],
         ["16:3:fire", "added-2-36"],
-        ["16:3:mouth", "other-verse-2-36"],
-        ["16:3:purposed", "other-verse-2-36"],
-        ["16:3:speak", "other-verse-2-36"],
+        ["16:4:amiss", "Brenton's 'I am purposed that my mouth shall not speak amiss' adds 'amiss' (the Greek is ὅπως ἂν μὴ λαλήσῃ τὸ στόμα μου, 'that my mouth may not speak')."],
+        ["16:4:purposed", "Brenton's 'I am purposed' has no Greek word: Swete's 16:3 ends 'in me' and 16:4 begins ὅπως, 'that'."],
         ["16:4:ways", "added-2-36"],
         ["16:7:marvels", "added-2-36"],
-        ["16:8:hand", "other-verse-2-36"],
-        ["16:8:resist", "other-verse-2-36"],
-        ["16:8:right", "other-verse-2-36"],
         ["16:10:own", "added-2-36"],
         ["16:11:round", "added-2-36"],
         ["16:13:draw", "added-2-36"],
@@ -253,19 +248,14 @@
     },
     "33": {
       "gaps": 0,
-      "model": 11,
+      "model": 6,
       "leftovers": [
         ["33:5:diligently", "added-2-36"],
         ["33:6:draw", "added-2-36"],
         ["33:11:become", "added-2-36"],
         ["33:11:diligently", "added-2-36"],
         ["33:11:thing", "added-2-36"],
-        ["33:16:open", "added-2-36"],
-        ["33:17:cried", "other-verse-2-36"],
-        ["33:17:listened", "other-verse-2-36"],
-        ["33:17:lord", "other-verse-2-36"],
-        ["33:17:righteous", "other-verse-2-36"],
-        ["33:18:delivered", "other-verse-2-36"]
+        ["33:16:open", "added-2-36"]
       ]
     },
     "34": {

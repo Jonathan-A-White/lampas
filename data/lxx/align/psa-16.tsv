@@ -19,13 +19,15 @@ Psa.16:3	6	as with fire,	-		0.80
 Psa.16:3	7	has	-		0.80
 Psa.16:3	8	been	-		0.80
 Psa.16:3	9	me:	-		0.80
-Psa.16:3	10	am purposed that my mouth shall not speak amiss.	-		0.80
-Psa.16:4	1	As for	-		0.80
-Psa.16:4	2	of	9		0.80
-Psa.16:4	3	of	14		0.80
-Psa.16:4	4	have	-		0.80
-Psa.16:4	5	from	-		0.80
-Psa.16:4	6	ways.	-		0.80
+Psa.16:4	1	am purposed	-		0.80
+Psa.16:4	2	my	-		0.80
+Psa.16:4	3	shall	-		0.80
+Psa.16:4	4	amiss. As for	-		0.80
+Psa.16:4	5	of	9		0.80
+Psa.16:4	6	of	14		0.80
+Psa.16:4	7	have	-		0.80
+Psa.16:4	8	from	-		0.80
+Psa.16:4	9	ways.	-		0.80
 Psa.16:5	1	Direct	0		0.80
 Psa.16:5	2	steps	1,2		0.80
 Psa.16:5	3	steps	11,12		0.80
@@ -36,16 +38,17 @@ Psa.16:6	3	your	-		0.80
 Psa.16:6	4	to	-		0.80
 Psa.16:6	5	to	-		0.80
 Psa.16:6	6	words.	14,15		0.80
-Psa.16:7	1	marvels	-		0.80
+Psa.16:7	1	marvels of your	-		0.80
 Psa.16:7	2	that	4		0.80
 Psa.16:7	3	them that	6		0.80
 Psa.16:7	4	in	8		0.80
+Psa.16:7	5	those that	11		0.80
+Psa.16:7	6	hand:	13		0.80
 Psa.16:8	1	the	-		0.80
 Psa.16:8	2	of the	-		0.80
-Psa.16:8	3	from those that resist your right hand:	-		0.80
-Psa.16:8	4	shall screen	10		0.80
-Psa.16:8	5	covering	6		0.80
-Psa.16:8	5	of your	-		0.80
+Psa.16:8	3	shall screen	10		0.80
+Psa.16:8	4	covering	6		0.80
+Psa.16:8	4	of your	-		0.80
 Psa.16:9	1	the	-		0.80
 Psa.16:9	2	of the	-		0.80
 Psa.16:9	3	that have	3		0.80
@@ -89,3 +92,5 @@ Psa.16:15	2	before	5		0.80
 Psa.16:15	3	I shall be satisfied	8		0.80
 Psa.16:15	3	when	9,10		0.80
 Psa.16:15	4	appears.	11		0.80
+Psa.16:4	fix	I am purposed	-		0.80
+Psa.16:4	fix	my	6		0.80

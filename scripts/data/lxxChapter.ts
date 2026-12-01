@@ -153,31 +153,43 @@ export function englishByGreekVerse(book: UsfmBook, maps: TvtmsMaps): { byGreek:
         for (const ref of maps.lxx2012ToGreek(refOf(book.code, g.chapter, g.verse)).refs) if (!greek.includes(ref)) greek.push(ref);
       }
       const usfm = refOf(book.code, verse.chapter, verse.verse);
-      const split = LXX2012_SPLITS.find((s) => s.usfm === usfm);
-      if (!split) {
+      const splits = LXX2012_SPLITS.filter((s) => s.usfm === usfm);
+      if (splits.length === 0) {
         put(usfm, greek, { text: verse.text, supplied: verse.supplied });
         continue;
       }
-      const words = (text: string): number => text.split(/\s+/).filter(Boolean).length;
-      if (split.tail !== undefined) {
-        // the verse's last words are the start of the Greek verse after: they stand there before its own English, the rest where the map puts the verse (LXX2012_SPLITS)
-        if (!verse.text.endsWith(` ${split.tail}`)) throw new Error(`${usfm}: LXX2012_SPLITS expects the verse to end ${JSON.stringify(split.tail)}, it ends ${JSON.stringify(verse.text.slice(-60))}`);
-        const keptWords = words(verse.text) - words(split.tail);
-        const tail: Segment = { text: split.tail, supplied: verse.supplied.filter((i) => i >= keptWords).map((i) => i - keptWords) };
+      // the verse's edge or middle words that render another Greek verse stand there, the rest where the map puts the verse (LXX2012_SPLITS)
+      let words = verse.text.split(/\s+/).filter(Boolean);
+      let supplied = verse.supplied;
+      for (const split of splits) {
+        const cut = (split.head ?? split.tail ?? split.mid)!.split(/\s+/).filter(Boolean);
+        const kind = split.head !== undefined ? 'begin' : split.tail !== undefined ? 'end' : 'hold';
+        let from = -1;
+        if (kind === 'begin') from = cut.every((w, i) => words[i] === w) ? 0 : -1;
+        else if (kind === 'end') from = cut.every((w, i) => words[words.length - cut.length + i] === w) ? words.length - cut.length : -1;
+        else {
+          const at: number[] = [];
+          for (let i = 0; i + cut.length <= words.length; i++) if (cut.every((w, j) => words[i + j] === w)) at.push(i);
+          if (at.length > 1) throw new Error(`${usfm}: LXX2012_SPLITS names ${JSON.stringify(split.mid)} which the verse holds ${at.length} times`);
+          from = at.length === 1 ? at[0] : -1;
+        }
+        if (from < 0) {
+          const where = kind === 'begin' ? `begin ${JSON.stringify(split.head)}, it begins ${JSON.stringify(verse.text.slice(0, 60))}` : kind === 'end' ? `end ${JSON.stringify(split.tail)}, it ends ${JSON.stringify(verse.text.slice(-60))}` : `hold ${JSON.stringify(split.mid)}, it does not`;
+          throw new Error(`${usfm}: LXX2012_SPLITS expects the verse to ${where}`);
+        }
+        const piece: Segment = { text: cut.join(' '), supplied: supplied.filter((i) => i >= from && i < from + cut.length).map((i) => i - from) };
+        supplied = supplied.filter((i) => i < from || i >= from + cut.length).map((i) => (i >= from + cut.length ? i - cut.length : i));
+        words = [...words.slice(0, from), ...words.slice(from + cut.length)];
+        // the words stand at the end of the Greek verse's English when it is before the verse's own, at its start when it is after
+        const after = kind === 'end' || (kind === 'hold' && split.at === 'start');
         const list = byGreek.get(split.greek);
-        if (list) list.unshift(tail);
-        else byGreek.set(split.greek, [tail]);
-        put(usfm, greek, { text: verse.text.slice(0, verse.text.length - split.tail.length - 1), supplied: verse.supplied.filter((i) => i < keptWords) });
-        continue;
+        if (after) {
+          if (list) list.unshift(piece);
+          else byGreek.set(split.greek, [piece]);
+        } else if (list) list.push(piece);
+        else byGreek.set(split.greek, [piece]);
       }
-      // the verse's first words are the end of the Greek verse before: they stand there, the rest where the map puts the verse (LXX2012_SPLITS)
-      if (!verse.text.startsWith(`${split.head} `)) throw new Error(`${usfm}: LXX2012_SPLITS expects the verse to begin ${JSON.stringify(split.head)}, it begins ${JSON.stringify(verse.text.slice(0, 60))}`);
-      const headWords = words(split.head);
-      const list = byGreek.get(split.greek);
-      const head: Segment = { text: split.head, supplied: verse.supplied.filter((i) => i < headWords) };
-      if (list) list.push(head);
-      else byGreek.set(split.greek, [head]);
-      put(usfm, greek, { text: verse.text.slice(split.head.length + 1), supplied: verse.supplied.filter((i) => i >= headWords).map((i) => i - headWords) });
+      put(usfm, greek, { text: words.join(' '), supplied });
     }
   }
   return { byGreek, placedAt };
