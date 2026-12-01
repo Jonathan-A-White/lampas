@@ -136,7 +136,7 @@ export const PREFACE_LINKS: PrefaceLink[] = [
   },
   {
     name: 'Pastor Allen Nolan’s book-by-book preaching, on YouTube (@allennolan)',
-    about: 'The playlists of his channel named by a Bible book, which the sermon list links to, each with its video; read through YouTube’s Data API.',
+    about: 'The playlists of his channel named by a Bible book and his series on the Olivet Discourse, which the sermon list links to, each with its video; read through YouTube’s Data API.',
     url: 'https://www.youtube.com/@allennolan',
   },
   {

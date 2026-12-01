@@ -63,7 +63,7 @@ export const CREDITS: ScreenCredit[] = [
   { name: 'David Clarkson\'s sermons', use: 'The sermon list: titles, passages, links to the scans', licence: 'Public domain; Archive\'s terms', link: 'https://archive.org/details/practicalworksof01clar' },
   { name: 'Life Bible Ministry', use: 'The sermon list: titles, passages, links and videos of Through the Bible', licence: 'Free; no terms stated', link: 'https://www.lifebibleministry.com/through-the-bible' },
   { name: 'Bible Thinker', use: 'The sermon list: titles, passages, links and videos of Mike Winger\'s teachings', licence: 'No terms stated', link: 'https://biblethinker.org/mark/' },
-  { name: 'Allen Nolan', use: 'The sermon list: titles, passages and videos of his book-by-book preaching', licence: 'YouTube\'s terms; read through its Data API', link: 'https://www.youtube.com/@allennolan' },
+  { name: 'Allen Nolan', use: 'The sermon list: titles, passages and videos of his book-by-book preaching and his Olivet Discourse series', licence: 'YouTube\'s terms; read through its Data API', link: 'https://www.youtube.com/@allennolan' },
   { name: 'The Martyn Lloyd-Jones Trust', use: 'A link from each chapter\'s sermon list to the Trust\'s own sermon search; nothing copied', licence: 'Its terms forbid copying its sermons', link: 'https://www.mljtrust.org/sermons/' },
   { name: 'Wikipedia: Martyn Lloyd-Jones', use: 'The passage ranges of his published series, behind the MLJ row\'s "Likely"', licence: 'CC BY-SA 4.0', link: 'https://en.wikipedia.org/wiki/Martyn_Lloyd-Jones' },
   LOGOS_SERMONS_CREDIT,
