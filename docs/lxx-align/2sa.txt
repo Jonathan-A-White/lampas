@@ -6,10 +6,10 @@ Derived without a Morpheus cache: none.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2 Samuel 1 | 27 | 575 | 457 | 79.5% | 47.8% | — |
-| 2 Samuel 2 | 32 | 809 | 635 | 78.5% | 54.1% | — |
-| 2 Samuel 3 | 39 | 986 | 765 | 77.6% | 53.8% | — |
+| 2 Samuel 1 | 27 | 575 | 450 | 78.3% | 47.5% | — |
+| 2 Samuel 2 | 32 | 809 | 631 | 78.0% | 54.0% | — |
+| 2 Samuel 3 | 39 | 986 | 759 | 77.0% | 53.7% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2 Samuel | 98 | 2,370 | 1,857 | 78.4% | 52.4% | — |
+| 2 Samuel | 98 | 2,370 | 1,840 | 77.6% | 52.3% | — |
