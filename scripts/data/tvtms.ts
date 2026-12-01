@@ -382,6 +382,10 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Num.27:3', 'Num.27:3-4'],
   ['Num.27:4-6', 'Num.27:5-7'],
   ['Num.27:7-8', 'Num.27:8'],
+  // mw-u2w5klk.349.208: Brenton's Isaiah 3:21 holds the Greek 3:21 to 3:23 (its 'ear-rings' end the Greek 3:20; LXX2012_SPLITS cuts the English of 3:22 and 3:23 off it), so his 3:22 to 3:24 are the Greek 3:24 to 3:26
+  ['Isa.3:22', 'Isa.3:24'],
+  ['Isa.3:23', 'Isa.3:25'],
+  ['Isa.3:24', 'Isa.3:26'],
   ['Amo.6:10-11', 'Amo.6:10'],
   ['Amo.6:12-15', 'Amo.6:11-14'],
   ['Jdg.5:31-32', 'Jdg.5:31'],
@@ -431,6 +435,20 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'psa 16:8', mid: 'from those that resist your right hand:', at: 'end', greek: 'psa 16:7' },
   { usfm: 'psa 33:16', tail: 'The righteous cried, and the Lord listened to them,', greek: 'psa 33:18' },
   { usfm: 'psa 33:19', mid: 'Lord', at: 'start', greek: 'psa 33:21' },
+  // Isaiah 3:9 begins 'Therefore now their glory has been brought low,' (the end of the Greek 3:8: διότι νῦν ἐταπεινώθη ἡ δόξα αὐτῶν) and 3:10 begins 'Woe to their soul, for they have devised an evil counsel against themselves,' (the end of the
+  // Greek 3:9: οὐαὶ τῇ ψυχῇ αὐτῶν ... καθ᾽ ἑαυτῶν); 3:17 ends 'in that day;' (the start of the Greek 3:18); Brenton's 3:21 is the Greek 3:21 to 3:23, and 'and the ear-rings,' ends the Greek 3:20 (καὶ τὰ ἐνώτια).
+  { usfm: 'isa 3:9', head: 'Therefore now their glory has been brought low,', greek: 'isa 3:8' },
+  { usfm: 'isa 3:10', head: 'Woe to their soul, for they have devised an evil counsel against themselves,', greek: 'isa 3:9' },
+  { usfm: 'isa 3:17', tail: 'in that day;', greek: 'isa 3:18' },
+  { usfm: 'isa 3:21', head: 'and the ear-rings,', greek: 'isa 3:20' },
+  { usfm: 'isa 3:21', mid: 'and the shawls to be worn in the house, and the Spartan transparent dresses,', at: 'start', greek: 'isa 3:22' },
+  { usfm: 'isa 3:21', tail: 'and those made of fine linen, and the purple ones, and the scarlet ones, and the fine linen, interwoven with gold and purple, and the light coverings for couches.', greek: 'isa 3:23' },
+  // Isaiah 6:8 ends 'And he said, Go, and say to this people,' (the start of the Greek 6:9), 13:21 ends with the English of the Greek 13:22's start (satyrs, hedgehogs), and 18:3 begins 'Now' and holds 'the rivers of the land',
+  // which end the Greek 18:2 (νῦν οἱ ποταμοὶ τῆς γῆς).
+  { usfm: 'isa 6:8', tail: 'And he said, Go, and say to this people,', greek: 'isa 6:9' },
+  { usfm: 'isa 13:21', tail: 'and satyrs shall dwell there; and hedgehogs shall make their nests in their houses. It will come soon, and will not wait.', greek: 'isa 13:22' },
+  { usfm: 'isa 18:3', head: 'Now', greek: 'isa 18:2' },
+  { usfm: 'isa 18:3', mid: 'the rivers of the land', at: 'end', greek: 'isa 18:2' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

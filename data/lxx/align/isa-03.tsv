@@ -48,26 +48,30 @@ Isa.3:7	7	ruler	23		0.80
 Isa.3:7	7	of	-		0.80
 Isa.3:8	1	is ruined,	1		0.80
 Isa.3:8	2	has	-		0.80
-Isa.3:8	3	have spoken	-		0.80
-Isa.3:8	4	iniquity,	12		0.80
-Isa.3:8	4	disobedient	16		0.80
-Isa.3:8	4	as	-		0.80
-Isa.3:8	5	are	-		0.80
-Isa.3:9	1	Therefore now their glory has been brought low,	-		0.80
-Isa.3:9	2	of	-		0.80
-Isa.3:9	3	countenance	4		0.80
-Isa.3:9	3	has withstood	6		0.80
-Isa.3:9	4	have proclaimed	14		0.80
-Isa.3:9	5	made	-		0.80
-Isa.3:9	6	manifest.	16		0.80
-Isa.3:10	1	Woe to their soul, for they have devised an evil counsel against themselves,	-		0.80
-Isa.3:10	2	against themselves, Let us	-		0.80
-Isa.3:10	3	burdensome	5		0.80
-Isa.3:10	3	to us:	6		0.80
-Isa.3:10	3	therefore	8		0.80
-Isa.3:10	3	shall they	-		0.80
-Isa.3:10	4	fruits	10		0.80
-Isa.3:10	4	of their	-		0.80
+Isa.3:8	3	their	-		0.80
+Isa.3:8	4	have spoken	-		0.80
+Isa.3:8	5	iniquity,	12		0.80
+Isa.3:8	5	disobedient as	-		0.80
+Isa.3:8	6	are	-		0.80
+Isa.3:8	7	has been brought low,	19		0.80
+Isa.3:9	1	of	-		0.80
+Isa.3:9	2	countenance	4		0.80
+Isa.3:9	2	has withstood	6		0.80
+Isa.3:9	3	they	-		0.80
+Isa.3:9	3	have proclaimed	14		0.80
+Isa.3:9	3	their	-		0.80
+Isa.3:9	4	made	-		0.80
+Isa.3:9	5	manifest.	16		0.80
+Isa.3:9	6	to their	-		0.80
+Isa.3:9	7	for	21		0.80
+Isa.3:9	8	have devised an	-		0.80
+Isa.3:9	9	counsel	23		0.80
+Isa.3:10	1	against themselves, Let us	-		0.80
+Isa.3:10	2	is	-		0.80
+Isa.3:10	3	us:	-		0.80
+Isa.3:10	4	shall they	-		0.80
+Isa.3:10	5	fruits	-		0.80
+Isa.3:10	5	of their	-		0.80
 Isa.3:11	1	to	-		0.80
 Isa.3:11	2	shall	-		0.80
 Isa.3:11	3	to	-		0.80
@@ -126,7 +130,6 @@ Isa.3:17	2	chief	4		0.80
 Isa.3:17	3	of	-		0.80
 Isa.3:17	4	the	-		0.80
 Isa.3:17	5	will	-		0.80
-Isa.3:17	6	in that day;	-		0.80
 Isa.3:18	1	the	-		0.80
 Isa.3:18	2	will take away	5		0.80
 Isa.3:18	3	of	-		0.80
@@ -134,28 +137,43 @@ Isa.3:18	4	raiment,	10		0.80
 Isa.3:19	1	of	-		0.80
 Isa.3:20	1	of	-		0.80
 Isa.3:20	2	work,	-		0.80
-Isa.3:20	3	ornaments for the	-		0.80
-Isa.3:21	1	the ear-rings, and the garments with scarlet borders, and	-		0.80
-Isa.3:21	2	garments with	-		0.80
-Isa.3:21	3	grounds, and the shawls to be worn in the house, and the Spartan transparent dresses, and those made of fine linen,	-		0.80
-Isa.3:21	4	the purple ones, and the scarlet ones, and	-		0.80
-Isa.3:21	5	fine linen, interwoven with gold and	-		0.80
-Isa.3:21	6	and the light coverings for couches.	-		0.80
-Isa.3:22	1	there shall be instead of a sweet smell, dust; and instead of a girdle, you shall gird yourself with a rope; and instead of a golden ornament for	-		0.80
-Isa.3:22	2	head, you shall have baldness on account of your works;	-		0.80
-Isa.3:22	3	instead of a tunic with a scarlet ground, you shall gird yourself with sackcloth.	-		0.80
-Isa.3:23	1	your most beautiful son whom you love shall fall by	-		0.80
-Isa.3:23	2	sword;	-		0.80
-Isa.3:23	3	your mighty men shall fall by	-		0.80
-Isa.3:23	4	sword,	-		0.80
-Isa.3:23	5	shall be	-		0.80
-Isa.3:24	1	the stores of your	-		0.80
-Isa.3:24	2	shall mourn,	-		0.80
-Isa.3:24	3	shall	-		0.80
-Isa.3:24	4	left alone,	-		0.80
-Isa.3:24	5	shall	-		0.80
-Isa.3:24	6	levelled with	-		0.80
-Isa.3:24	7	ground.	-		0.80
+Isa.3:20	3	the ornaments for	-		0.80
+Isa.3:20	4	hand,	-		0.80
+Isa.3:21	1	garments	-		0.80
+Isa.3:21	2	scarlet borders,	-		0.80
+Isa.3:21	3	garments with	-		0.80
+Isa.3:21	4	grounds,	-		0.80
+Isa.3:22	1	shawls to be worn in	2,3,4		0.80
+Isa.3:22	2	Spartan	-		0.80
+Isa.3:23	1	those made of	1		0.80
+Isa.3:23	2	linen,	-		0.80
+Isa.3:23	3	purple ones,	5		0.80
+Isa.3:23	4	the	-		0.80
+Isa.3:23	5	ones,	-		0.80
+Isa.3:23	6	linen,	-		0.80
+Isa.3:23	6	interwoven	15		0.80
+Isa.3:23	7	purple,	14		0.80
+Isa.3:23	8	the light coverings for couches.	17,18		0.80
+Isa.3:24	1	there shall	-		0.80
+Isa.3:24	2	of a	-		0.80
+Isa.3:24	3	of a	-		0.80
+Isa.3:24	4	you shall gird yourself with a	10		0.80
+Isa.3:24	5	instead of a	-		0.80
+Isa.3:24	6	you shall	-		0.80
+Isa.3:24	7	on account of your	-		0.80
+Isa.3:24	8	of a	-		0.80
+Isa.3:24	9	with a scarlet ground,	-		0.80
+Isa.3:24	10	shall	-		0.80
+Isa.3:24	11	yourself with	-		0.80
+Isa.3:25	1	your most beautiful	4,5		0.80
+Isa.3:25	2	shall fall by the	9		0.80
+Isa.3:25	3	mighty men shall fall by	12,15		0.80
+Isa.3:25	4	shall be brought low.	17		0.80
+Isa.3:26	1	stores of	3,4		0.80
+Isa.3:26	2	ornaments shall	5		0.80
+Isa.3:26	3	you shall be	-		0.80
+Isa.3:26	4	shall be levelled with	11,14		0.80
+Isa.3:26	5	ground.	13		0.80
 Isa.3:1	fix	Judea the	11,12		0.80
 Isa.3:1	fix	mighty man	13		0.80
 Isa.3:3	fix	the captain of fifty	1		0.80
@@ -168,4 +186,30 @@ Isa.3:12	fix	they that pronounce you blessed	15,16		0.80
 Isa.3:12	fix	lead you astray,	17,18		0.80
 Isa.3:16	fix	Because	3,4		0.80
 Isa.3:16	fix	are haughty,	5		0.80
-Isa.3:20	fix	ornaments for the right hand,	21,22,23,24		0.80
+Isa.3:8	fix	they	-		0.80
+Isa.3:8	fix	their tongues	9,10		0.80
+Isa.3:8	fix	Therefore now	17,18		0.80
+Isa.3:8	fix	disobedient as	16		0.80
+Isa.3:9	fix	their sin	10,11		0.80
+Isa.3:9	fix	made it manifest.	16		0.80
+Isa.3:9	fix	to their	18,20		0.80
+Isa.3:9	fix	they have devised an	22		0.80
+Isa.3:10	fix	to us:	6		0.80
+Isa.3:10	fix	is	7		0.80
+Isa.3:10	fix	he	-		0.80
+Isa.3:10	fix	of their	13		0.80
+Isa.3:10	fix	therefore	8		0.80
+Isa.3:10	fix	fruits	10		0.80
+Isa.3:20	fix	the ornaments for the right hand,	20,21		0.80
+Isa.3:21	fix	garments with scarlet borders,	2		0.80
+Isa.3:21	fix	garments with purple grounds,	5		0.80
+Isa.3:22	fix	Spartan transparent dresses,	9,10		0.80
+Isa.3:24	fix	instead of a golden	12,17,18		0.80
+Isa.3:24	fix	ornament for the head,	13,14,15,16		0.80
+Isa.3:24	fix	with a scarlet ground,	29,30		0.80
+Isa.3:24	fix	you	-		0.80
+Isa.3:24	fix	on account of your	21,24		0.80
+Isa.3:23	fix	those made of fine linen,	1,2		0.80
+Isa.3:23	fix	scarlet ones,	7		0.80
+Isa.3:23	fix	the fine linen,	9,10		0.80
+Isa.3:20	fix	wreathed work,	15		0.80
