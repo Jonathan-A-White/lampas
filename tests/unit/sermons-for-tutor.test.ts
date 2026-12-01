@@ -133,4 +133,12 @@ describe('findSermon: a sermon he names by number or title (mw-qtu3zvz.287)', ()
     expect(pickSermon(rows, { number: '78' })?.id).toBe('78');
     expect(pickSermon(rows, { number: '7' })).toBeUndefined();
   });
+
+  it('lets the number decide whatever title came with it, the title only choosing between two sermons of one number', async () => {
+    // a page's heading ('A dying saint leans on his staff') is not the sermon's title
+    expect(keyOf(await findSermon({ source: 'Spurgeon', number: '783', title: 'A dying saint leans on his staff, and worships' }))).toBe('spurgeon-ccel:783');
+    const twice = [row('a', '5', 'Faith No. 5', ['gen', 1, 1, 1]), row('b', '5', 'Hope No. 5', ['gen', 1, 1, 1])];
+    expect(pickSermon(twice, { number: '5' })).toBeUndefined();
+    expect(pickSermon(twice, { number: '5', title: 'Hope' })?.source).toBe('b');
+  });
 });

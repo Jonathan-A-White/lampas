@@ -174,7 +174,8 @@ function numberOf(said: string | undefined): string | undefined {
 
 /**
  * The one row among `rows` that `query` names, or undefined (nothing fits, or two fit equally well: a link is never a guess). A number is a row's id or the 'No. 783' its title ends with (never the front of a longer
- * number); a title is each of its words among the row's title's, best when it is the whole title, then its beginning. With both, the title only has to share a word with the row, so a number misread does not link another sermon.
+ * number) and decides alone: the title a page prints beside a number is as often its heading as the sermon's, so a title only chooses between rows of the same number. A title alone is each of its words among the
+ * row's title's, best when it is the whole title, then its beginning.
  */
 export function pickSermon<R extends LinkRow>(rows: readonly R[], query: SermonQuery): R | undefined {
   const number = numberOf(query.number);
@@ -187,9 +188,7 @@ export function pickSermon<R extends LinkRow>(rows: readonly R[], query: SermonQ
     if (number !== undefined) {
       const byId = row.id.toLowerCase() === number;
       const byNo = /^\d+$/.test(number) && new RegExp(`\\b(?:no\\.?|number|#)\\s*${number}(?!\\d)`, 'i').test(row.title);
-      if (!byId && !byNo) continue;
-      if (asked.length > 0 && !asked.some((word) => title.has(word))) continue;
-      ranked.push({ row, rank: byId ? 0 : 1 });
+      if (byId || byNo) ranked.push({ row, rank: byId ? 0 : 1 });
     } else {
       if (!asked.every((word) => title.has(word))) continue;
       const core = fold(row.title).replace(/ no \d+$/, '');
@@ -198,7 +197,12 @@ export function pickSermon<R extends LinkRow>(rows: readonly R[], query: SermonQ
   }
   if (ranked.length === 0) return undefined;
   const best = Math.min(...ranked.map((r) => r.rank));
-  const top = new Map(ranked.filter((r) => r.rank === best).map((r) => [`${r.row.source}:${r.row.id}`, r.row]));
+  let top = new Map(ranked.filter((r) => r.rank === best).map((r) => [`${r.row.source}:${r.row.id}`, r.row]));
+  // one number in two sources: the title he gave, if it fits one of them, chooses
+  if (top.size > 1 && number !== undefined && asked.length > 0) {
+    const fits = [...top].filter(([, row]) => wordsOf(row.title).some((word) => asked.includes(word)));
+    if (fits.length > 0) top = new Map(fits);
+  }
   return top.size === 1 ? [...top.values()][0] : undefined;
 }
 
