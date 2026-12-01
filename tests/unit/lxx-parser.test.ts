@@ -1314,7 +1314,7 @@ describe('the nominative beside a vocative alone: the same form in the plural an
   it('offers ἀπερίτμητοι (1Sa.31:4#22, Acts 7:51 is its only New Testament use) its nominative beside the vocative, masculine and feminine, marked beside', () => {
     const got = listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM', { support: 1 }), cand('ἀπερίτμητος', 'A-VPF', { support: 0 })]);
     expect(got.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('ἀπερίτμητος A-VPM'), nfc('ἀπερίτμητος A-VPF'), nfc('ἀπερίτμητος A-NPM'), nfc('ἀπερίτμητος A-NPF')]);
-    expect(got.slice(2).every((c) => c.beside === true && c.via[0] === VIA_NOMINATIVE)).toBe(true);
+    expect(got.slice(2).every((c) => c.beside === true && c.via?.[0] === VIA_NOMINATIVE)).toBe(true);
   });
 
   it('does it for a neuter vocative, and not for a singular masculine or feminine vocative (a different form), nor twice', () => {
