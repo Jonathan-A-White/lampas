@@ -1,24 +1,20 @@
 {
   "reasons": {
-    "next-verse-12-23": "LXX2012 carries English of the next Greek verse in these two (Genesis 13:11 'And Abram lived in the land of Chanaan' is Swete's 13:12; Genesis 22:15 runs into 22:16; Genesis 23:5's 'Not so, Sir,' is Swete's 23:6 'Μὴ κύριε'): the Greek words are in the other verse (mw-u2w5klk.349.3).",
     "added-15-23": "Brenton's English adds it to make a Greek phrase English, and the Greek verse has no word for it ('is my heir' and 'am grieved' of 15:2 and 15:3, 'to the porch' of 19:6, 'a small one' of 19:20, 'to go' of 19:27, 'saying' of 19:38, 'the land is worth' and 'nay, do' of 23:15); each was read against its verse and no Greek word of a neighbouring chunk renders it (mw-u2w5klk.349.83).",
     "paired-or-added-12-23": "Either the Greek word that renders it is a pair the aligner made to another English word that no fix row has yet moved ('God' for αἰώνιον in 17:19, paired to the word before it: the Greek has no 'God' there), or Brenton's English adds it to turn a Greek phrase into English ('forth', 'aside', 'early', 'fine', 'aloud', 'only', 'still', 'drink', 'journey') (mw-u2w5klk.349.3).",
     "added-14": "Brenton adds 'Lord' of 14:22 to make English of a Greek phrase (τὸν θεὸν τὸν ὕψιστον has no κύριον) (mw-u2w5klk.349.23).",
-    "other-verse-24-29": "Brenton's English of these verses carries a clause whose Greek word is in the verse before or after (Genesis 24:18 'till', 24:27 'and said', 25:20 'Abraam begot Isaac', 27:44 'until your brother's anger') or that the Greek verse does not have (27:38 'being troubled, Esau cried aloud and wept', 29:20 'and they were before him as a few days, by reason of his loving her') (mw-u2w5klk.349.4).",
+    "no-greek-24-29": "Brenton's English of these verses has words the Greek verse does not have (Genesis 27:38 'being troubled, Esau cried aloud and wept', 29:20 'and they were before him as a few days, by reason of his loving her'); each was read against Swete's verse and none renders a word of the verse before or after it (mw-u2w5klk.349.4, .209).",
     "paired-or-added-24-29": "The Greek word that renders it is a pair the aligner made to another English word ('draw' for ὑδρεύσατο) or English Brenton adds to make a Greek phrase English ('instead', 'just', 'hither', 'forth', 'away') (mw-u2w5klk.349.4).",
-    "other-verse-30-36": "LXX2012 carries English here whose Greek is in the verse before or after (Genesis 31:50 to 31:53's 'God is witness', 'swore by the Fear of his father Isaac', 30:9's 'went in', which Swete has in 30:10), or English that the Greek verse does not have (Genesis 31:51 is a whole verse with no Greek, 33:5's 'Esau', 35:29's 'Isaac', 36:18's 'daughter of Ana, wife of Esau') (mw-u2w5klk.349.5).",
+    "no-greek-30-36": "Brenton's English of these verses has words Swete's Greek does not have, none of them at the verse before or after: Genesis 31:50's 'looking on' and 'God is witness between me and you.' (Swete's 31:50 ends οὐθεὶς μεθ᾽ ἡμῶν ἐστίν), all of 31:51 (a verse Swete numbers with no word under it), 33:5's 'Esau', 35:29's 'Isaac' and 36:18's 'daughter of Ana, wife of Esau' (mw-u2w5klk.349.5, .209; Genesis 30:9's and 31:53's last sentences stand at the Greek 30:10 and 31:54 since LXX2012_SPLITS, mw-u2w5klk.349.209).",
     "paired-or-added-30-36": "Either the Greek word that renders it is a pair the aligner made to another English word ('lord' for Κύριος, 'hand' for χειρός, 'stead' for ἀντί) or Brenton adds it to make English of a Greek phrase ('forth', 'away', 'back', 'matter', 'hard', 'very', 'looked') (mw-u2w5klk.349.5).",
     "next-verse-37-39": "LXX2012's 37:32 holds the Greek 37:32 and 37:33 (docs/data.md), so 'And he recognized it, and said, It is my son's coat, an evil wild beast has devoured him; a wild beast has carried off Joseph.' renders the words of the Greek verse 37:33, which has no English chunk of its own to point at (mw-u2w5klk.349.47).",
     "added-37-39": "Brenton adds them to make English of a Greek phrase: 37:2 'of his father' (Swete has only 'with his brethren'), 37:8 'shall you indeed be lord' and 'still more' (ἔτι is 'still'), 37:24 'was empty' (Swete: 'had no water'), 38:9 'to his brother's wife' (Swete: 'to his brother'), 38:17 'Well,' and 39:12 'in her hands,' (Swete: 'having left his clothes, he fled') (mw-u2w5klk.349.47).",
     "conflated-40-42": "LXX2012's 41:27 gives 'the seven thin and blasted ears are seven years; there shall be seven years of famine' for a Greek 'the seven ears ... shall be seven years of famine', so the clause 'are seven years;' has no Greek word (mw-u2w5klk.349.48).",
     "added-40-42": "Brenton adds them to make English of a Greek phrase: 41:12 'our dreams' ('we related to him', διηγησάμεθα αὐτῷ), 41:16 'be given' (ἀποκριθήσεται, 'an answer shall be given'), 41:52 'said he', and 42:4 'Jacob' (Swete: 'he sent not', ἀπέστειλεν; the name is Brenton's) (mw-u2w5klk.349.48).",
     "added-43-45": "Brenton adds them to make English of a Greek phrase: 43:3 'the lord of the country,' (Swete has only 'ὁ ἄνθρωπος'), 43:6 'inasmuch as' (εἰ) and 43:32 'on bread for' (Swete's ἄρτους is the 'bread' of 'eat bread', later in the verse) (mw-u2w5klk.349.49).",
-    "previous-verse-44": "LXX2012's 44:5 'Why have you stolen my silver cup?' renders the end of the Greek verse 44:4 (ἵνα τί ἐκλέψατέ μου τὸ κόνδυ τὸ ἀργυροῦν), which has no English chunk of its own to point at (the like of Genesis 37:32) (mw-u2w5klk.349.49).",
     "hebrew-only-45": "45:4 'Joseph said to his brethren, Draw near to me; and they drew near; and he said,' is Brenton's from the Hebrew: Swete's Greek has only 'And he said, I am Joseph your brother' (mw-u2w5klk.349.49).",
-    "other-verse-46-48": "LXX2012 carries English here whose Greek is in another verse: Genesis 46:13's 'of Phares were Esron, ... Jemuel. And the sons of' renders the end of the Greek verse 46:12 (ἐγένοντο δὲ υἱοὶ Φάρες Ἁσρὼμ καὶ Ἰεμουήλ), which has no English chunk of its own to point at (mw-u2w5klk.349.50; 47:4's English of the Greek 47:5 stands at it since LXX2012_SPLITS, mw-u2w5klk.349.208).",
     "added-46-48": "Brenton adds them to make English of a Greek phrase, or English the Greek does not have: 46:6 and 48:5 'the land of' Egypt (Swete: εἰς Αἴγυπτον, ἐν Αἰγύπτῳ), 46:7 'his daughters;' (Swete's second 'of his sons' is υἱῶν), 46:8 'with their father' (Swete: 'Jacob and his sons'), 46:27 'with Joseph' (Swete: 'who came into Egypt'), 47:18 'are indeed destitute.' (Swete ends 'and our land') and 48:11 'of seeing' (Swete: 'of your face') (mw-u2w5klk.349.50).",
-    "other-verse-49-50": "LXX2012's 49:2 opens with the English of the Greek verse 49:1 ('Assemble yourselves, that I may tell you what shall happen to you in the last days.' renders Συνάχθητε, ἵνα ἀναγγείλω ὑμῖν τί ἀπαντήσει ὑμῖν ἐπ᾽ ἐσχάτων τῶν ἡμέρων), so those words of 49:1 have no English chunk to point at and these words have no Greek of their own verse: the like of Genesis 37:32 (mw-u2w5klk.349.51).",
-    "added-49-50": "Brenton adds them to make English of a Greek phrase, or English the Greek does not have: 50:6 'to Joseph,' (Swete: Εἶπεν Φαραώ Ἀνάβηθι), 50:15 'Let us take heed,' (Swete: Μή ποτε begins the speech), 50:20 'the matter' (Swete: ὅπως ἂν γενηθῇ ὡς σήμερον) and 50:26 'aged' (Swete: ἐτῶν ἑκατὸν δέκα, whose 'years' is the aligner's) (mw-u2w5klk.349.51)."
+    "added-49-50": "Brenton adds them to make English of a Greek phrase, or English the Greek does not have: 49:1 'yourselves,' (Swete: Συνάχθητε, 'Assemble'), 50:6 'to Joseph,' (Swete: Εἶπεν Φαραώ Ἀνάβηθι), 50:15 'Let us take heed,' (Swete: Μή ποτε begins the speech), 50:20 'the matter' (Swete: ὅπως ἂν γενηθῇ ὡς σήμερον) and 50:26 'aged' (Swete: ἐτῶν ἑκατὸν δέκα, whose 'years' is the aligner's) (mw-u2w5klk.349.51)."
   },
   "chapters": {
     "1": { "gaps": 0, "model": 11 },
@@ -57,18 +53,14 @@
     },
     "13": {
       "gaps": 0,
-      "model": 10,
+      "model": 6,
       "leftovers": [
         ["13:3:place", "paired-or-added-12-23"],
         ["13:6:land", "paired-or-added-12-23"],
         ["13:9:go", "paired-or-added-12-23"],
         ["13:9:go", "paired-or-added-12-23"],
         ["13:9:go", "paired-or-added-12-23"],
-        ["13:9:go", "paired-or-added-12-23"],
-        ["13:11:abram", "next-verse-12-23"],
-        ["13:11:chanaan", "next-verse-12-23"],
-        ["13:11:land", "next-verse-12-23"],
-        ["13:11:lived", "next-verse-12-23"]
+        ["13:9:go", "paired-or-added-12-23"]
       ],
       "placePairs": [
         ["13:1 wilderness. @20", "read"],
@@ -81,6 +73,7 @@
         ["13:8 herdmen @17", "read"],
         ["13:10 Lord, @28", "read"],
         ["13:10 observed @6", "read"],
+        ["13:12 lived @2", "read"],
         ["13:12 lived @8", "read"],
         ["13:14 seaward; @33", "read"],
         ["13:15 ever. @16", "read"],
@@ -306,22 +299,12 @@
     },
     "22": {
       "gaps": 0,
-      "model": 19,
+      "model": 9,
       "leftovers": [
         ["22:2:one", "paired-or-added-12-23"],
         ["22:9:feet", "paired-or-added-12-23"],
         ["22:9:together", "paired-or-added-12-23"],
         ["22:12:sake", "paired-or-added-12-23"],
-        ["22:15:account", "next-verse-12-23"],
-        ["22:15:because", "next-verse-12-23"],
-        ["22:15:beloved", "next-verse-12-23"],
-        ["22:15:lord", "next-verse-12-23"],
-        ["22:15:saying", "next-verse-12-23"],
-        ["22:15:says", "next-verse-12-23"],
-        ["22:15:son", "next-verse-12-23"],
-        ["22:15:spared", "next-verse-12-23"],
-        ["22:15:sworn", "next-verse-12-23"],
-        ["22:15:thing", "next-verse-12-23"],
         ["22:18:earth", "paired-or-added-12-23"],
         ["22:21:chazad", "paired-or-added-12-23"],
         ["22:22:bathuel", "paired-or-added-12-23"],
@@ -347,9 +330,8 @@
     },
     "23": {
       "gaps": 0,
-      "model": 4,
+      "model": 3,
       "leftovers": [
-        ["23:5:sir", "next-verse-12-23"],
         ["23:15:land", "added-15-23"],
         ["23:15:nay", "added-15-23"],
         ["23:15:worth", "added-15-23"]
@@ -357,6 +339,7 @@
       "placePairs": [
         ["23:2 lament @20", "read"],
         ["23:2 valley, @10", "read"],
+        ["23:6 Sir, @1", "read"],
         ["23:10 Chettite @12", "read"],
         ["23:10 children @6", "read"],
         ["23:10 entered @23", "read"],
@@ -370,7 +353,7 @@
     },
     "24": {
       "gaps": 0,
-      "model": 40,
+      "model": 36,
       "leftovers": [
         ["24:1:things", "paired-or-added-24-29"],
         ["24:3:god", "paired-or-added-24-29"],
@@ -383,17 +366,13 @@
         ["24:14:give", "paired-or-added-24-29"],
         ["24:15:same", "paired-or-added-24-29"],
         ["24:17:drink", "paired-or-added-24-29"],
-        ["24:18:ceased", "other-verse-24-29"],
         ["24:18:drink", "paired-or-added-24-29"],
-        ["24:18:drinking", "other-verse-24-29"],
-        ["24:18:till", "other-verse-24-29"],
         ["24:20:again", "paired-or-added-24-29"],
         ["24:22:pieces", "paired-or-added-24-29"],
         ["24:22:put", "paired-or-added-24-29"],
         ["24:24:son", "paired-or-added-24-29"],
         ["24:27:brought", "paired-or-added-24-29"],
         ["24:27:fail", "paired-or-added-24-29"],
-        ["24:27:said", "other-verse-24-29"],
         ["24:29:meet", "paired-or-added-24-29"],
         ["24:32:wash", "paired-or-added-24-29"],
         ["24:33:told", "paired-or-added-24-29"],
@@ -476,14 +455,11 @@
     },
     "25": {
       "gaps": 0,
-      "model": 13,
+      "model": 10,
       "leftovers": [
         ["25:9:son", "paired-or-added-24-29"],
         ["25:17:one", "paired-or-added-24-29"],
         ["25:18:one", "paired-or-added-24-29"],
-        ["25:20:abraam", "other-verse-24-29"],
-        ["25:20:begot", "other-verse-24-29"],
-        ["25:20:isaac", "other-verse-24-29"],
         ["25:20:old", "paired-or-added-24-29"],
         ["25:20:syrian", "paired-or-added-24-29"],
         ["25:23:one", "paired-or-added-24-29"],
@@ -570,7 +546,7 @@
     },
     "27": {
       "gaps": 0,
-      "model": 18,
+      "model": 15,
       "leftovers": [
         ["27:21:draw", "paired-or-added-24-29"],
         ["27:22:drew", "paired-or-added-24-29"],
@@ -578,18 +554,15 @@
         ["27:25:near", "paired-or-added-24-29"],
         ["27:26:draw", "paired-or-added-24-29"],
         ["27:27:drew", "paired-or-added-24-29"],
-        ["27:38:aloud", "other-verse-24-29"],
-        ["27:38:cried", "other-verse-24-29"],
-        ["27:38:esau", "other-verse-24-29"],
+        ["27:38:aloud", "no-greek-24-29"],
+        ["27:38:cried", "no-greek-24-29"],
+        ["27:38:esau", "no-greek-24-29"],
         ["27:38:only", "paired-or-added-24-29"],
-        ["27:38:troubled", "other-verse-24-29"],
-        ["27:38:wept", "other-verse-24-29"],
+        ["27:38:troubled", "no-greek-24-29"],
+        ["27:38:wept", "no-greek-24-29"],
         ["27:41:because", "paired-or-added-24-29"],
         ["27:41:blessed", "paired-or-added-24-29"],
-        ["27:41:draw", "paired-or-added-24-29"],
-        ["27:44:anger", "other-verse-24-29"],
-        ["27:44:brother", "other-verse-24-29"],
-        ["27:44:until", "other-verse-24-29"]
+        ["27:41:draw", "paired-or-added-24-29"]
       ],
       "placePairs": [
         ["27:3 get @17", "read"],
@@ -664,10 +637,10 @@
         ["29:3:again", "paired-or-added-24-29"],
         ["29:3:used", "paired-or-added-24-29"],
         ["29:15:surely", "paired-or-added-24-29"],
-        ["29:20:days", "other-verse-24-29"],
-        ["29:20:few", "other-verse-24-29"],
-        ["29:20:loving", "other-verse-24-29"],
-        ["29:20:reason", "other-verse-24-29"],
+        ["29:20:days", "no-greek-24-29"],
+        ["29:20:few", "no-greek-24-29"],
+        ["29:20:loving", "no-greek-24-29"],
+        ["29:20:reason", "no-greek-24-29"],
         ["29:27:return", "paired-or-added-24-29"],
         ["29:32:given", "paired-or-added-24-29"],
         ["29:32:son", "paired-or-added-24-29"],
@@ -697,12 +670,11 @@
     },
     "30": {
       "gaps": 0,
-      "model": 20,
+      "model": 19,
       "leftovers": [
         ["30:1:children", "Brenton's English adds it after 'bore' (τέτοκεν, 'she bore Jacob no children'): the Greek has no word for it (mw-u2w5klk.349.36)."],
         ["30:6:given", "paired-or-added-30-36"],
         ["30:6:therefore", "paired-or-added-30-36"],
-        ["30:9:went", "other-verse-30-36"],
         ["30:14:sister", "paired-or-added-30-36"],
         ["30:16:forth", "paired-or-added-30-36"],
         ["30:17:lea", "paired-or-added-30-36"],
@@ -752,7 +724,7 @@
     },
     "31": {
       "gaps": 0,
-      "model": 34,
+      "model": 29,
       "leftovers": [
         ["31:7:power", "paired-or-added-30-36"],
         ["31:10:young", "paired-or-added-30-36"],
@@ -774,20 +746,15 @@
         ["31:43:property", "paired-or-added-30-36"],
         ["31:47:testimony", "paired-or-added-30-36"],
         ["31:50:addition", "paired-or-added-30-36"],
-        ["31:50:god", "other-verse-30-36"],
-        ["31:50:looking", "other-verse-30-36"],
-        ["31:50:witness", "other-verse-30-36"],
-        ["31:51:heap", "other-verse-30-36"],
-        ["31:51:jacob", "other-verse-30-36"],
-        ["31:51:laban", "other-verse-30-36"],
-        ["31:51:pillar", "other-verse-30-36"],
-        ["31:51:said", "other-verse-30-36"],
-        ["31:51:witness", "other-verse-30-36"],
-        ["31:53:father", "other-verse-30-36"],
-        ["31:53:fear", "other-verse-30-36"],
-        ["31:53:isaac", "other-verse-30-36"],
-        ["31:53:jacob", "other-verse-30-36"],
-        ["31:53:swore", "other-verse-30-36"]
+        ["31:50:god", "no-greek-30-36"],
+        ["31:50:looking", "no-greek-30-36"],
+        ["31:50:witness", "no-greek-30-36"],
+        ["31:51:heap", "no-greek-30-36"],
+        ["31:51:jacob", "no-greek-30-36"],
+        ["31:51:laban", "no-greek-30-36"],
+        ["31:51:pillar", "no-greek-30-36"],
+        ["31:51:said", "no-greek-30-36"],
+        ["31:51:witness", "no-greek-30-36"]
       ],
       "placePairs": [
         ["31:6 have served @9", "read"],
@@ -878,7 +845,7 @@
         ["33:1:eyes", "paired-or-added-30-36"],
         ["33:1:lifted", "paired-or-added-30-36"],
         ["33:3:drew", "paired-or-added-30-36"],
-        ["33:5:esau", "other-verse-30-36"],
+        ["33:5:esau", "no-greek-30-36"],
         ["33:11:things", "paired-or-added-30-36"],
         ["33:13:hard", "paired-or-added-30-36"],
         ["33:13:very", "paired-or-added-30-36"],
@@ -960,7 +927,7 @@
         ["35:21:grievous", "paired-or-added-30-36"],
         ["35:21:jacob", "paired-or-added-30-36"],
         ["35:28:one", "paired-or-added-30-36"],
-        ["35:29:isaac", "other-verse-30-36"]
+        ["35:29:isaac", "no-greek-30-36"]
       ],
       "placePairs": [
         ["35:1 appeared @22", "read"],
@@ -997,10 +964,10 @@
       "leftovers": [
         ["36:6:esau", "paired-or-added-30-36"],
         ["36:7:because", "paired-or-added-30-36"],
-        ["36:18:ana", "other-verse-30-36"],
-        ["36:18:daughter", "other-verse-30-36"],
-        ["36:18:esau", "other-verse-30-36"],
-        ["36:18:wife", "other-verse-30-36"],
+        ["36:18:ana", "no-greek-30-36"],
+        ["36:18:daughter", "no-greek-30-36"],
+        ["36:18:esau", "no-greek-30-36"],
+        ["36:18:wife", "no-greek-30-36"],
         ["36:36:stead", "paired-or-added-30-36"]
       ],
       "placePairs": [
@@ -1142,13 +1109,8 @@
     },
     "44": {
       "gaps": 0,
-      "model": 4,
-      "leftovers": [
-        ["44:5:cup", "previous-verse-44"],
-        ["44:5:silver", "previous-verse-44"],
-        ["44:5:stolen", "previous-verse-44"],
-        ["44:5:why", "previous-verse-44"]
-      ]
+      "model": 0,
+      "leftovers": []
     },
     "45": {
       "gaps": 0,
@@ -1165,15 +1127,11 @@
     },
     "46": {
       "gaps": 0,
-      "model": 8,
+      "model": 4,
       "leftovers": [
         ["46:6:land", "added-46-48"],
         ["46:7:daughters", "added-46-48"],
         ["46:8:father", "added-46-48"],
-        ["46:13:esron", "other-verse-46-48"],
-        ["46:13:jemuel", "other-verse-46-48"],
-        ["46:13:phares", "other-verse-46-48"],
-        ["46:13:sons", "other-verse-46-48"],
         ["46:27:joseph", "added-46-48"]
       ]
     },
@@ -1195,14 +1153,9 @@
     },
     "49": {
       "gaps": 0,
-      "model": 6,
+      "model": 1,
       "leftovers": [
-        ["49:2:assemble", "other-verse-49-50"],
-        ["49:2:days", "other-verse-49-50"],
-        ["49:2:happen", "other-verse-49-50"],
-        ["49:2:last", "other-verse-49-50"],
-        ["49:2:tell", "other-verse-49-50"],
-        ["49:2:yourselves", "other-verse-49-50"]
+        ["49:1:yourselves", "added-49-50"]
       ]
     },
     "50": {

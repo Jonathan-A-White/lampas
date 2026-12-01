@@ -248,14 +248,17 @@ Gen.27:42	7	to	30		0.80
 Gen.27:43	1	my	-		0.80
 Gen.27:43	2	rise and depart quickly	8,9		0.80
 Gen.27:44	1	certain	5		0.80
-Gen.27:44	2	until your brother's anger	-		0.80
-Gen.27:45	1	he forget what	14,15		0.80
-Gen.27:45	2	have	-		0.80
-Gen.27:45	3	I will	-		0.80
-Gen.27:45	4	and	-		0.80
-Gen.27:45	5	at any time	24		0.80
-Gen.27:45	5	I should be bereaved	25		0.80
-Gen.27:45	6	both	27,28		0.80
+Gen.27:45	1	your	-		0.80
+Gen.27:45	2	anger	4		0.80
+Gen.27:45	3	rage depart	-		0.80
+Gen.27:45	4	he forget what	14,15		0.80
+Gen.27:45	5	have	-		0.80
+Gen.27:45	6	to	-		0.80
+Gen.27:45	7	I will	-		0.80
+Gen.27:45	8	and	-		0.80
+Gen.27:45	9	at any time	24		0.80
+Gen.27:45	9	I should be bereaved	25		0.80
+Gen.27:45	10	both	27,28		0.80
 Gen.27:46	1	am	-		0.80
 Gen.27:46	2	of my	6		0.80
 Gen.27:46	3	of	-		0.80
@@ -277,7 +280,7 @@ Gen.27:37	fix	and have strengthened	22		0.80
 Gen.27:38	fix	Have you	8,12		0.80
 Gen.27:38	fix	only	-		0.80
 Gen.27:38	fix	blessing,	9		0.80
-Gen.27:45	fix	rage	7,9		0.80
+Gen.27:45	fix	rage	7		0.80
 Gen.27:45	fix	depart	2		0.80
 Gen.27:1	fix	it came to pass	0		0.80
 Gen.27:2	fix	grown old,	3		0.80

@@ -61,11 +61,12 @@ Gen.13:11	2	country round	6		0.80
 Gen.13:11	3	went	10		0.80
 Gen.13:11	4	the	-		0.80
 Gen.13:11	5	they were	-		0.80
-Gen.13:11	6	And Abram lived in the land of Chanaan.	-		0.80
-Gen.13:12	1	a	-		0.80
+Gen.13:12	1	the	-		0.80
 Gen.13:12	2	of	-		0.80
-Gen.13:12	3	neighbouring people,	12		0.80
-Gen.13:12	4	pitched his tent	14		0.80
+Gen.13:12	3	a	-		0.80
+Gen.13:12	4	of	-		0.80
+Gen.13:12	5	neighbouring people,	12		0.80
+Gen.13:12	6	pitched his tent	14		0.80
 Gen.13:13	1	of	4	unsure	0.50
 Gen.13:13	2	were	-		0.80
 Gen.13:13	3	exceedingly	12		0.80

@@ -340,7 +340,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     [21, 15, 'fir tree.', ['ἐλάτης·']],
     [23, 4, 'am a', ['εἰμι']],
     [23, 4, 'among you,', ['μεθ᾽', 'ὑμῶν·']],
-    [23, 6, 'one of us will by any means withhold', ['οὐδεὶς', 'ἡμῶν', 'κωλύσει']],
+    [23, 6, 'not one of us will by any means withhold', ['οὐδεὶς', 'ἡμῶν', 'κωλύσει']],
     [23, 6, 'his sepulchre', ['τὸ', 'μνημεῖον', 'αὐτοῦ']],
     [23, 6, 'from you,', ['ἀπὸ', 'σοῦ,']],
     [23, 6, 'you should not', []],

@@ -352,10 +352,10 @@ Gen.31:52	5	heap	13,14		0.80
 Gen.31:53	1	of	-		0.80
 Gen.31:53	2	of	-		0.80
 Gen.31:53	3	us;	10		0.80
-Gen.31:53	3	and Jacob swore by the Fear of his father Isaac.	-		0.80
-Gen.31:54	1	a	-		0.80
-Gen.31:54	2	brethren,	19,20		0.80
-Gen.31:54	3	they	-		0.80
+Gen.31:54	1	of his	6		0.80
+Gen.31:54	2	offered a	-		0.80
+Gen.31:54	3	brethren,	19,20		0.80
+Gen.31:54	4	they	-		0.80
 Gen.31:55	1	rose up	0		0.80
 Gen.31:55	1	in	-		0.80
 Gen.31:55	2	and	-		0.80
@@ -375,7 +375,8 @@ Gen.31:49	fix	between	8,9		0.80
 Gen.31:52	fix	pillar.	18		0.80
 Gen.31:52	fix	over to me,	11,12		0.80
 Gen.31:52	fix	for mischief beyond	20,21		0.80
-Gen.31:54	fix	he	8,9,12		0.80
+Gen.31:54	fix	he	12		0.80
+Gen.31:54	fix	of his	6,8		0.80
 Gen.31:54	fix	offered	11		0.80
 Gen.31:54	fix	sacrifice	13		0.80
 Gen.31:10	fix	it came to pass	1		0.80

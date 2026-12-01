@@ -1,4 +1,4 @@
-// tests/unit/lxx-english-rows.test.tsx — mw-u2w5klk.307: where Brenton's English holds two Greek verses in the first (Gen 22:15-16, 37:32-33, Ps 149:8-9), the English view of a Septuagint chapter draws ONE row, its number the
+// tests/unit/lxx-english-rows.test.tsx — mw-u2w5klk.307: where Brenton's English holds two Greek verses in the first (Gen 37:32-33, Ps 149:8-9; Gen 22:15-16 stopped being one when LXX2012_SPLITS stood 22:16's words at the Greek 22:16, mw-u2w5klk.349.209), the English view of a Septuagint chapter draws ONE row, its number the
 // range ('32-33'), and no row with a number and nothing beside it. The Greek is the real LXX2012 fixtures walked through TVTMS (englishByGreekVerse), the Greek words stand-ins (one word a verse).
 import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, render } from '@testing-library/react';
@@ -47,7 +47,6 @@ const psa149 = chapterOf(psalm149, psalmMaps, 'psa', 149, 9);
 
 describe('the English view of a Septuagint chapter draws a pair Brenton joins as one row', () => {
   it.each([
-    ['Genesis 22:15-16', gen22, 15, 16, '15-16'],
     ['Genesis 37:32-33', gen37, 32, 33, '32-33'],
     ['Psalms 149:8-9', psa149, 8, 9, '8-9'],
   ] as const)('%s', (_name, chapter, first, second, label) => {
@@ -62,6 +61,11 @@ describe('the English view of a Septuagint chapter draws a pair Brenton joins as
     expect(unitName(row)).toBe(`verses ${first}-${second}`);
     expect(unitId(row)).toBe(`${first}-${second}`);
     expect(lampasUnit(chapter, row)).toEqual({ n: first, to: second });
+  });
+
+  it('folds nothing in Genesis 22: its 22:16 has the English of its own since LXX2012_SPLITS (mw-u2w5klk.349.209)', () => {
+    expect(gen22.verses[15].e.length).toBe(1);
+    expect(englishRows(gen22.verses).some((v) => v.to !== undefined)).toBe(false);
   });
 
   it('leaves no row with Greek words and no English where the pair is folded (Genesis 37 but its verse 1, which is Brenton\'s 36:44)', () => {

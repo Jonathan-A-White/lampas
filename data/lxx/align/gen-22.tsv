@@ -91,7 +91,11 @@ Gen.22:15	2	of the	-		0.80
 Gen.22:15	3	the	-		0.80
 Gen.22:15	4	time	-		0.80
 Gen.22:15	5	of	8	unsure	0.50
-Gen.22:15	6	saying, I have sworn by myself, says the Lord, because you have done this thing, and on my account have not spared your beloved son,	-		0.80
+Gen.22:16	1	have	-		0.80
+Gen.22:16	2	the	-		0.80
+Gen.22:16	3	you have	-		0.80
+Gen.22:16	4	thing,	10		0.80
+Gen.22:16	5	on my account have	20		0.80
 Gen.22:17	1	surely	0,1		0.80
 Gen.22:17	2	I will	-		0.80
 Gen.22:17	3	I will	-		0.80
@@ -146,6 +150,8 @@ Gen.22:13	fix	offered	25		0.80
 Gen.22:13	fix	up	-		0.80
 Gen.22:13	fix	a whole burnt offering	28		0.80
 Gen.22:15	fix	second time	6		0.80
+Gen.22:16	fix	I	-		0.80
+Gen.22:16	fix	on my account have	20,21		0.80
 Gen.22:19	fix	arose	8		0.80
 Gen.22:19	fix	went together	9		0.80
 Gen.22:20	fix	it came to pass	0		0.80
