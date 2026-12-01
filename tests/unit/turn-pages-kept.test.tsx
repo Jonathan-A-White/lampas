@@ -149,9 +149,14 @@ it('a reload opens the chapter on the page he was reading', async () => {
   versesAPage = 4;
   localStorage.removeItem('lampas.pages');
   await reopen();
-  await waitFor(() => expect(placeLine()).toHaveTextContent(/^Mark 12 · Page 1 of \d+$/));
-  await userEvent.setup().click(screen.getByRole('button', { name: 'Next page' }));
-  await userEvent.setup().click(screen.getByRole('button', { name: 'Next page' }));
+  // the pages are counted after the first draw: turn only once the chapter has its pages, and see each turn land before the next
+  await waitFor(() => {
+    const [, of] = placeLine()?.textContent?.match(/^Mark 12 · Page 1 of (\d+)$/) ?? [];
+    expect(Number(of)).toBeGreaterThanOrEqual(4);
+  });
+  await userEvent.setup().click(await screen.findByRole('button', { name: 'Next page' }));
+  await waitFor(() => expect(placeLine()).toHaveTextContent(/^Mark 12 · Page 2 of \d+$/));
+  await userEvent.setup().click(await screen.findByRole('button', { name: 'Next page' }));
   await waitFor(() => expect(placeLine()).toHaveTextContent(/^Mark 12 · Page 3 of \d+$/));
   expect(JSON.parse(localStorage.getItem('lampas.pages') ?? '{}')['mrk/12']).toMatchObject({ page: 2 });
 
