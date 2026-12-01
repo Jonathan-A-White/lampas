@@ -275,7 +275,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:12#8	N-NSM	πυρράκης		0.80	
 1Sa.16:12#20	N-ASM	Σαμουήλ		0.80	
 1Sa.16:12#23	V-AAM-2S	χρίω		0.80	
-1Sa.16:12#25	N-ASM	Δαυείδ		0.80	
 1Sa.16:13#3	N-NSM	Σαμουήλ		0.80	
 1Sa.16:13#4	T-ASN	ὁ		0.80	
 1Sa.16:13#5	N-ASN	κέρας		0.80	
@@ -480,10 +479,8 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:37#26	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
 1Sa.17:37#28	N-ASM	Δαυείδ		0.80	
 1Sa.17:38#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-1Sa.17:38#5	N-ASM	Δαυείδ		0.80	
 1Sa.17:38#13	P-GSM	αὐτός		0.80	
 1Sa.17:39#2	V-AAI-3S	ζώννυμι		0.80	
-1Sa.17:39#4	N-ASM	Δαυείδ		0.80	
 1Sa.17:39#7	P-GSM	αὐτός		0.80	
 1Sa.17:39#9	T-GSM	ὁ		0.80	
 1Sa.17:39#10	N-GSM	μανδύας		0.80	
@@ -506,7 +503,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:40#38	P-GSM	αὐτός		0.80	
 1Sa.17:40#45	A-ASM	ἀλλόφυλος		0.80	
 1Sa.17:42#3	N-NSM	Γολιάδ		0.80	
-1Sa.17:42#5	N-ASM	Δαυείδ		0.80	
 1Sa.17:42#12	N-NSN	παιδάριον		0.80	
 1Sa.17:42#15	N-NSM	πυρράκης		0.80	
 1Sa.17:43#4	A-NSM	ἀλλόφυλος		0.80	
@@ -516,7 +512,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:43#27	N-GSM	κύων		0.80	
 1Sa.17:43#29	V-ADI-3S	καταράομαι		0.80	
 1Sa.17:43#31	A-NSM	ἀλλόφυλος		0.80	
-1Sa.17:43#33	N-ASM	Δαυείδ		0.80	
 1Sa.17:43#37	F-3GSM	ἑαυτοῦ		0.80	
 1Sa.17:44#4	A-NSM	ἀλλόφυλος		0.80	
 1Sa.17:44#6	N-ASM	Δαυείδ		0.80	
@@ -610,7 +605,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.18:8#16	N-DSM	Δαυείδ		0.80	
 1Sa.18:9#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
 1Sa.18:9#4	V-PMP-NSM	ὑποβλέπω	unsure	0.50	model: unsure
-1Sa.18:9#6	N-ASM	Δαυείδ		0.80	
 1Sa.18:12#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
 1Sa.18:12#6	N-GSM	Δαυείδ		0.80	
 1Sa.18:13#5	P-GSM	αὐτός		0.80	
@@ -623,10 +617,8 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.18:15#9	V-INI-3S	εὐλαβέομαι		0.80	
 1Sa.18:15#12	P-GSM	αὐτός		0.80	
 1Sa.18:16#3	N-NSM	Ἰσραήλ		0.80	
-1Sa.18:16#8	N-ASM	Δαυείδ		0.80	
 1Sa.18:20#3	N-NSF	Μελχόλ		0.80	
 1Sa.18:20#6	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-1Sa.18:20#8	N-ASM	Δαυείδ		0.80	
 1Sa.18:20#11	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
 1Sa.18:20#17	P-GSM	αὐτός		0.80	
 1Sa.18:21#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
