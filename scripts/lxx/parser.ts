@@ -510,7 +510,8 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
   const other = otherGenderNames(form, have);
   // a lemma with a capital that is not the form (Λυδός for Λυδοί, a Greek name Morpheus declines) or that is the form of no noun (Συριστί, an adverb) is a name Morpheus has right: it keeps what it gives
   if (capitals.length > 0 && !capitals.some((c) => c.morph.startsWith('N-') && bareOf(c.lemma) === bareOf(form))) return other;
-  const out = formNameReadings(form, capitals.length === 0).filter((c) => !(c.lemma.endsWith('ς') && capitals.length > 0 && !isIndeclinableS(form)));
+  // a verb's reading (Γενηθήτωσαν) says the ending is no name's
+  const out = formNameReadings(form, capitals.length === 0 && !have.some((c) => c.morph.startsWith('V-'))).filter((c) => !(c.lemma.endsWith('ς') && capitals.length > 0 && !isIndeclinableS(form)));
   out.push(...other);
   const f = form.normalize('NFC');
   const d = f.normalize('NFD').toLowerCase().replace(/[̀-ͯ]/g, '');

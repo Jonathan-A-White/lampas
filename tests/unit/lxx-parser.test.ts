@@ -1357,6 +1357,8 @@ describe('the name rule gives a name its other cases, genders and short or shado
     expect(kades).not.toContain(nfc('Καδής N-NSM'));
     // a Greek name Morpheus declines is kept as it is
     expect(nameBesideMorpheus(nfc('Λυδοὶ'), [cand('Λυδός', 'N-NPM')])).toEqual([]);
+    // a verb's reading says the ending is no name's
+    expect(nameBesideMorpheus(nfc('Γενηθήτωσαν'), [cand('γίγνομαι', 'V-AOM-3P')])).toEqual([]);
   });
 
   describe('in a book’s listing', () => {
@@ -1367,7 +1369,7 @@ describe('the name rule gives a name its other cases, genders and short or shado
     const input: DeriveInput = {
       versification: `1\tGen.1:1`,
       words: words.map((w, i) => `${i + 1}\t${w}`).join('\n'),
-      tagnt: [[tagntRow('Mat.1.2#2', 'καὶ', 'G2532', 'CONJ', 'καί'), tagntRow('Joh.18.13#3', 'Ἅνναν', 'G0452', 'N-ASM-P', 'Ἄννας'), tagntRow('Luk.3.2#9', 'Ἅνναν', 'G0452', 'N-GSM-P', 'Ἄννας'), tagntRow('Mat.1.3#3', 'λείαν', 'G3006', 'A-ASF', 'λεῖος')].join('\n')],
+      tagnt: [[tagntRow('Mat.1.2#2', 'καὶ', 'G2532', 'CONJ', 'καί'), tagntRow('Joh.18.13#3', 'Ἅνναν', 'G0452', 'N-ASM-P', 'Ἄννας'), tagntRow('Luk.3.2#9', 'Ἅνναν', 'G0452', 'N-GSM-P', 'Ἄννας'), tagntRow('Mat.1.3#3', 'λείαν', 'G3006', 'A-ASF', 'λεῖος'), tagntRow('Mat.1.4#3', 'λείαν', 'G3006', 'A-NSF', 'λεῖος')].join('\n')],
       tbesg: ['G2532\tG2532 =\tG2532\tκαί\tkai\tG:CONJ\tand\t <b>καί</b>', 'G0452\tG0452 =\tG0452\tἌννας\tAnnas\tN:N-M-P\tAnnas\t <b>Ἄννας</b>, ὁ', 'G3006\tG3006 =\tG3006\tλεῖος\tleios\tG:A\tsmooth\t <b>λεῖος</b>, -α, -ον'].join('\n'),
     };
     const cache = new Map([
