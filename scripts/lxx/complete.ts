@@ -20,10 +20,12 @@
 //      a neuter in -ον that TBESG heads with -ος (κεφάλαιον, listed under the lemma κεφάλαιος), the feminine of a two-ending adjective (ἀκάθαρτος), a name's capital (Θαρσείς, not θαρσέω) and nominative (Μαχμάς),
 //      and, for a word with no candidate, the reading under the spelling the Septuagint prefers (ἐνκαταλείψω for ἐγκαταλείψω), a name from its form, and the paradigm's perfect participle (κατακεκαλυμμένα),
 //      second aorist subjunctive (φύγῃ), aorist passive indicative beside the subjunctive (παροξύνθη) and first aorist middle imperative (ἐπιμαρτύρασθε). All beside the candidates, as the rest.
+//   8. the cases a name, an adjective and a letter numeral lacked (story mw-u2w5klk.448): a name's oblique cases (`formNameReadings`, parser.ts: Ἀβειγαίας, Ἰαβείς, Μειχαία), a name that opens a clause with a Hebrew ending (`CompleteContext.opening`: Ἰωναθάν),
+//      the cases of an adjective in -ύς (πραείᾳ) and the neuter plural of an -ος adjective's feminine (ἀριστερά; both in `shapeReadings`), and a letter with a tick as its number (`numeralReadings`: β᾽, η᾽, ι᾽). All beside.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, type MorpheusCache } from './morpheus';
-import { formNameReadings, isCapital, type Candidate, type Parser } from './parser';
+import { formNameReadings, hebrewNameReadings, isCapital, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
 
@@ -40,6 +42,9 @@ export const VIA_NEUTER_ON = 'a neuter in -ον that TBESG heads with -ος: the
 export const VIA_TWO_ENDING = 'the feminine of an adjective with two endings: the masculine form';
 export const VIA_NAME = 'a name written with a capital mid-clause: its own lemma, with the capital';
 export const VIA_RESPELLED = 'the Septuagint spelling for the New Testament one: the form read as respelled';
+export const VIA_UPSILON_ADJECTIVE = 'an adjective in -ύς: the case of one of its three endings (-ύς, -εῖα, -ύ)';
+export const VIA_FEMININE_PLURAL = 'the first-declension feminine of an adjective in -ος: the neuter plural has the same form';
+export const VIA_NUMERAL = 'a letter with a tick is a numeral: the number it stands for, in words (the cardinal, and the ordinal in a case)';
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
 
 /** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3). By bare letters. */
@@ -348,6 +353,8 @@ export function completeReadings(
     // the readings of a form's shape (story mw-u2w5klk.380): before the vocative, which follows from the nominative
     const shaped = shapeReadings(candidates, form, word.ref, parser, context);
     candidates.splice(0, candidates.length, ...shaped);
+    // a letter with a tick is a number (story mw-u2w5klk.448): beside the readings the letter has as a word (η᾽ as ἤ, ι᾽ as εἰ)
+    for (const n of numeralReadings(form)) if (!candidates.some((c) => c.lemma === n.lemma && c.morph === n.morph)) candidates.push(beside(n.lemma, n.morph, VIA_NUMERAL));
     for (const c of [...candidates]) {
       const cng = cngOf(c.morph);
       if (!cng || cng[0] !== 'N' || !(cng[1] === 'P' || cng[2] === 'N')) continue;
@@ -376,6 +383,8 @@ export function completeReadings(
 export interface CompleteContext {
   /** whether a word's capital is a name's: written with a capital that does not open a clause (the capital rule's own test) */
   capital?: (ref: string) => boolean;
+  /** whether a word's capital opens a verse or a clause (Swete capitalises such a word whatever it is): a word with no candidate whose ending only a Hebrew name has is read as a name there too (story mw-u2w5klk.448) */
+  opening?: (ref: string) => boolean;
   /** the ending rules' candidates for a form, for the spelling the Septuagint prefers */
   parsed?: (form: string) => ReadonlyArray<Candidate>;
 }
@@ -424,8 +433,9 @@ function fromTheForm(ref: string, form: string, context: CompleteContext): WordC
     }
     return out;
   }
-  if (!context.capital?.(ref)) return [];
   const via = [VIA_NAME_FORM];
+  // a capital that opens a clause says nothing of a name (Swete writes Ἰδού, Μή so), but an ending only a Hebrew name has does (Ἰωναθάν after a high point, Ἰωὰβ at a verse's start: story mw-u2w5klk.448)
+  if (!context.capital?.(ref)) return context.opening?.(ref) ? hebrewNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const })) : [];
   // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender (formNameReadings, the one rule of the three places)
   return formNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
 }
@@ -475,12 +485,82 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       const nominative = withCng(c.morph, 'NPN');
       if (!owned(c.lemma, nominative)) out.push(beside(c.lemma, nominative, VIA_NEUTER_PLURAL));
     }
+    // the first-declension feminine of an adjective in -ος ends as its neuter plural does (ἀριστερά, δεξιά, πονηρά): the singular nominative or vocative beside the plural nominative, accusative and vocative (story mw-u2w5klk.448)
+    if (/^A-[NV]SF$/.test(c.morph) && /οσ$/.test(bareOf(c.lemma)) && /[αά]$/.test(plain(form))) {
+      for (const plural of ['NPN', 'APN']) {
+        const morph = withCng(c.morph, plural);
+        if (!owned(c.lemma, morph)) out.push(beside(c.lemma, morph, VIA_FEMININE_PLURAL));
+      }
+    }
     // an adjective with two endings has no feminine of its own: the masculine's form is the feminine's
     if (parser && c.morph.startsWith('A-') && cng[2] === 'M' && entriesOf(c.lemma).some((e) => e.twoEnding)) {
       const feminine = withCng(c.morph, `${cng.slice(0, 2)}F`);
       if (!owned(c.lemma, feminine)) out.push(beside(c.lemma, feminine, VIA_TWO_ENDING));
     }
   }
+  // an adjective in -ύς (πραΰς, ὀξύς, βαρύς) in a case of its three endings (-ύς, -εῖα, -ύ): the stem and the ending of the form, the lemma TBESG's (story mw-u2w5klk.448: πραείᾳ was offered A-NSF alone)
+  if (parser) {
+    for (const [ending, cases] of UPSILON_ENDINGS) {
+      if (letters.length <= ending.length || !letters.endsWith(ending) || stemAccented(form, letters.length - ending.length)) continue;
+      const lemma = parser.lexicon.get(`${letters.slice(0, -ending.length)}υσ`)?.find((e) => e.pos.includes('A') && /[ύΰ]ς$/.test(e.lemma))?.lemma;
+      if (!lemma) continue;
+      for (const cng of cases) if (!owned(lemma, `A-${cng}`)) out.push(beside(lemma, `A-${cng}`, VIA_UPSILON_ADJECTIVE));
+    }
+  }
+  return out;
+}
+
+/** Whether one of the first `count` letters of a form carries an accent (acute, grave or circumflex): the forms of an adjective in -ύς never accent the stem (πόλεις and βάρει are not πολύς and βαρύς). */
+function stemAccented(form: string, count: number): boolean {
+  const letters = [...form.normalize('NFD').matchAll(/\p{L}[\u0300-\u036f]*/gu)].slice(0, count);
+  return letters.some(([unit]) => /[\u0300\u0301\u0342]/.test(unit));
+}
+
+/** The endings of an adjective in -ύς after its stem (the form's bare letters without the stem's -ύς: πραΰς is πρα-, so πρα-εια is πραεῖα), each with the cases, numbers and genders it is. */
+const UPSILON_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['εοσ', ['GSM', 'GSN']], ['ει', ['DSM', 'DSN']], ['υν', ['ASM']], ['υ', ['VSM', 'NSN', 'ASN', 'VSN']], ['εισ', ['NPM', 'VPM', 'APM']], ['εων', ['GPM', 'GPN']], ['εσι', ['DPM', 'DPN']],
+  ['εσιν', ['DPM', 'DPN']], ['εα', ['NPN', 'VPN', 'APN']], ['εια', ['NSF', 'VSF', 'DSF']], ['ειασ', ['GSF', 'APF']], ['ειαν', ['ASF']], ['ειαι', ['NPF', 'VPF']], ['ειων', ['GPF']], ['ειαισ', ['DPF']],
+  ['υσ', ['NSM']],
+];
+
+/**
+ * The numbers the letters with a tick stand for (`β᾽` is 2, `φ᾽` 500: Swete prints a numeral so), each as the cardinal TAGNT has it (an indeclinable's A-NUI, or the cases of εἷς, τρεῖς, τέσσαρες) and as the ordinal
+ * the day or the year of a date takes (ἐν τῇ ἡμέρᾳ τῇ β᾽ is τῇ δευτέρᾳ). By the letter; the stigma and the koppa have their two forms.
+ */
+const LETTER_NUMERALS: Readonly<Record<string, readonly [cardinal: string, ordinal: string]>> = {
+  α: ['εἷς', 'πρῶτος'], β: ['δύο', 'δεύτερος'], γ: ['τρεῖς', 'τρίτος'], δ: ['τέσσαρες', 'τέταρτος'], ε: ['πέντε', 'πέμπτος'], ϛ: ['ἕξ', 'ἕκτος'], ς: ['ἕξ', 'ἕκτος'], ζ: ['ἑπτά', 'ἕβδομος'],
+  η: ['ὀκτώ', 'ὄγδοος'], θ: ['ἐννέα', 'ἔνατος'], ι: ['δέκα', 'δέκατος'], κ: ['εἴκοσι', 'εἰκοστός'], λ: ['τριάκοντα', 'τριακοστός'], μ: ['τεσσεράκοντα', 'τεσσαρακοστός'],
+  ν: ['πεντήκοντα', 'πεντηκοστός'], ξ: ['ἑξήκοντα', 'ἑξηκοστός'], ο: ['ἑβδομήκοντα', 'ἑβδομηκοστός'], π: ['ὀγδοήκοντα', 'ὀγδοηκοστός'], ϙ: ['ἐνενήκοντα', 'ἐνενηκοστός'], ϟ: ['ἐνενήκοντα', 'ἐνενηκοστός'],
+  ρ: ['ἑκατόν', 'ἑκατοστός'],
+  σ: ['διακόσιοι', ''], τ: ['τριακόσιοι', ''], υ: ['τετρακόσιοι', ''], φ: ['πεντακόσιοι', ''], χ: ['ἑξακόσιοι', ''], ψ: ['ἑπτακόσιοι', ''], ω: ['ὀκτακόσιοι', ''], ϡ: ['ἐνακόσιοι', ''],
+};
+/** The cases of the cardinals that decline (εἷς, τρεῖς, τέσσαρες) that a numeral in a list or a count stands in: the nominative and the accusative, each gender. */
+const DECLINED_CARDINALS: Readonly<Record<string, readonly string[]>> = {
+  εἷς: ['NSM', 'NSF', 'NSN', 'ASM', 'ASF', 'ASN'],
+  τρεῖς: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  τέσσαρες: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  διακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  τριακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  τετρακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  πεντακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  ἑξακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  ἑπτακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  ὀκτακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+  ἐνακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
+};
+/** A letter and the tick after it: the apostrophe (᾽ U+1FBD), the numeral sign (ʹ U+0374), the right quotation mark and a plain apostrophe. */
+const LETTER_WITH_TICK = /^([α-ωϛϙϟ])[᾽ʹʹ’']$/u;
+
+/** The readings of a word that is one letter and a tick, the number it stands for: the cardinal and the ordinal (see LETTER_NUMERALS); none for any other word. `form` is any spelling. */
+export function numeralReadings(form: string): Array<{ lemma: string; morph: string }> {
+  const m = LETTER_WITH_TICK.exec(form.normalize('NFC').toLowerCase());
+  const pair = m ? LETTER_NUMERALS[m[1]] : undefined;
+  if (!pair) return [];
+  const out: Array<{ lemma: string; morph: string }> = [];
+  const [cardinal, ordinal] = pair.map((l) => l.normalize('NFC'));
+  for (const cng of DECLINED_CARDINALS[pair[0]] ?? []) out.push({ lemma: cardinal, morph: `A-${cng}` });
+  if (!DECLINED_CARDINALS[pair[0]]) out.push({ lemma: cardinal, morph: 'A-NUI' });
+  if (ordinal) for (const k of 'NGDA') for (const g of 'MFN') out.push({ lemma: ordinal, morph: `A-${k}S${g}` });
   return out;
 }
 
