@@ -21,7 +21,7 @@ import { writeIfChanged } from '../data/chapterWriter';
 import { readChoiceDir } from './choices';
 import { OUT_DIR, deriveBook, loadInput, splitBooks, train, type DeriveInput } from './derive';
 import { KNOWN_DIR, knownScores, type KnownScore } from './known';
-import { noMorpheusWarning, readMorpheusCache } from './morpheus';
+import { noMorpheusWarning, readCacheMapping, readMorpheusCache } from './morpheus';
 import { CHOICES_DIR, chapterOfRef, currentBuild, heldLines, joinChoices, knownChaptersOf, planBook, shippedWords } from './release';
 import { OLD_TESTAMENT } from './report';
 import { RAW_DIR, type Fetcher } from './sources';
@@ -94,6 +94,8 @@ export interface Shipped {
   written: Written;
   /** the books derived with no Morpheus cache (all of them with --no-morpheus), their lower-case code: the summary line names them */
   withoutMorpheus: string[];
+  /** the mapping of the Morpheus cache each book was derived with (morpheus.ts MAPPING_VERSION, the cache's `# mapping N`), by lower-case code; a book without a cache is not here (mw-u2w5klk.437) */
+  mappings: Record<string, number>;
   /** the share of each shipped chapter whose English was cut into chunks aligned to its Greek (align.ts), for `lxx:align`'s report */
   aligned: AlignShare[];
 }
@@ -109,6 +111,7 @@ export async function runShip(argv: readonly string[], options: ShipOptions = {}
   const named = books.filter(([code]) => hasChoices(choicesDir, code));
   const out: Shipped['books'] = [];
   const withoutMorpheus: string[] = [];
+  const mappings: Record<string, number> = {};
   const work = mkdtempSync(join(scratch, 'lampas-lxx-ship-'));
   const annotations = join(work, 'annotations');
   try {
@@ -126,6 +129,8 @@ export async function runShip(argv: readonly string[], options: ShipOptions = {}
         const book = tokens.get(code);
         if (!book || book.words.length === 0) throw new Error(`no book '${code.toLowerCase()}' in Swete's file`);
         const cache = args.morpheus ? readMorpheusCache(morpheusDir, code) : undefined;
+        const mapping = args.morpheus ? readCacheMapping(morpheusDir, code) : undefined;
+        if (mapping !== undefined) mappings[code.toLowerCase()] = mapping;
         // a book with no cache has its guess share read high by the chapter bar: warned once, and named in the summary; the run goes on (mw-u2w5klk.271)
         if (!cache) {
           withoutMorpheus.push(code.toLowerCase());
@@ -158,7 +163,7 @@ export async function runShip(argv: readonly string[], options: ShipOptions = {}
       log(`lxx:ship: ${forms.lemmas} lemma files with the Septuagint's forms, into ${formsDir}`);
     }
     log(`lxx:ship: ${out.length} book${out.length === 1 ? '' : 's'} with a choices file, ${((Date.now() - started) / 1000).toFixed(1)} s, into ${args.out}; without Morpheus: ${withoutMorpheus.length > 0 ? withoutMorpheus.join(', ') : 'none'}`);
-    return { books: out, written, withoutMorpheus, aligned };
+    return { books: out, written, withoutMorpheus, mappings, aligned };
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

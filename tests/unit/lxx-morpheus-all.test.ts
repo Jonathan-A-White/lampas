@@ -1,11 +1,11 @@
 // npm run lxx:morpheus-check -- --all (scripts/lxx/morpheus-check.ts buildAll; story mw-u2w5klk.381): one command builds the Morpheus cache for every book that lacks one, resumably,
 // and reports a cache for each. Morpheus is the sample file's fake engine (as tests/unit/lxx-morpheus.test.ts); never Docker, never the network.
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { DeriveInput } from '../../scripts/lxx/derive';
-import { toBeta, type MorpheusEngine } from '../../scripts/lxx/morpheus';
+import { MAPPING_VERSION, toBeta, type MorpheusEngine } from '../../scripts/lxx/morpheus';
 import { allLines, buildAll } from '../../scripts/lxx/morpheus-check';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -77,6 +77,32 @@ describe('lxx:morpheus-check --all', () => {
     buildAll(input, out, engine(), () => {}, ['gen']);
     const rows = buildAll(input, out, engine(), () => {}, ['gen', 'psa']);
     expect(rows.map((r) => `${r.book} ${r.status}`)).toEqual(['gen cache there', 'psa built']);
+  });
+
+  it('treats a cache whose "# mapping N" line is older than MAPPING_VERSION as missing: asks Morpheus again and rewrites it at the current mapping', () => {
+    const out = tmp();
+    buildAll(input, out, engine(), () => {}, ['gen', 'psa']);
+    const file = (b: string): string => join(out, 'morpheus', `${b}.tsv`);
+    // gen is left as an earlier mapping made it; psa is current
+    writeFileSync(file('gen'), readFileSync(file('gen'), 'utf8').replace(`# mapping ${MAPPING_VERSION}`, `# mapping ${MAPPING_VERSION - 1}`));
+    const psaBefore = readFileSync(file('psa'), 'utf8');
+    const calls: string[][] = [];
+    const rows = buildAll(input, out, engine(calls), () => {}, ['gen', 'psa']);
+    expect(rows.map((r) => `${r.book} ${r.status}`)).toEqual(['gen rebuilt', 'psa cache there']);
+    expect(calls.length).toBe(1);
+    expect(readFileSync(file('gen'), 'utf8')).toContain(`# mapping ${MAPPING_VERSION}\n`);
+    expect(readFileSync(file('psa'), 'utf8')).toBe(psaBefore);
+    expect(allLines(rows).join('\n')).toMatch(/built in this run: gen \(/);
+  });
+
+  it('a cache with no mapping line at all (made before the marker) is rebuilt too', () => {
+    const out = tmp();
+    buildAll(input, out, engine(), () => {}, ['gen']);
+    const file = join(out, 'morpheus', 'gen.tsv');
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/^# mapping \d+\n/m, ''));
+    const rows = buildAll(input, out, engine(), () => {}, ['gen']);
+    expect(rows.map((r) => r.status)).toEqual(['rebuilt']);
+    expect(readFileSync(file, 'utf8')).toContain(`# mapping ${MAPPING_VERSION}\n`);
   });
 
   it('without Docker, reports each book without a cache and counts it short', () => {

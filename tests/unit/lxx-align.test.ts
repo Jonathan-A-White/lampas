@@ -17,6 +17,7 @@ import {
 import { readModelRows } from '../../scripts/lxx/align-choose';
 import { deriveBook, type DeriveInput } from '../../scripts/lxx/derive';
 import type { KnownScore } from '../../scripts/lxx/known';
+import { MAPPING_VERSION } from '../../scripts/lxx/morpheus';
 import { runShip, type ShipOptions } from '../../scripts/lxx/ship';
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 
@@ -470,6 +471,10 @@ describe('the report', () => {
     expect(text).toContain('| Genesis 1 | 31 | 751 | 600 | 79.9% | 66.6% | — |');
     expect(text).toContain('| Genesis | 56 | 1,251 | 850 | 67.9% | 56.0% | — |');
     expect(renderBookReport(shares, true)).toContain('Derived without a Morpheus cache: gen.');
+    // the mapping the book's cache was made by (mw-u2w5klk.437): the current one by default, the one given, none for a book without a cache
+    expect(text).toContain(`Morpheus mapping: ${MAPPING_VERSION}.`);
+    expect(renderBookReport(shares, false, MAPPING_VERSION - 1)).toContain(`Morpheus mapping: ${MAPPING_VERSION - 1}.`);
+    expect(renderBookReport(shares, true)).toContain('Morpheus mapping: none.');
     expect(alignReportFile('GEN')).toBe(join('docs', 'lxx-align', 'gen.txt'));
   });
 
@@ -563,6 +568,17 @@ describe('npm run lxx:ship carries the chunks to the directory', () => {
   // mw-u2w5klk.403: as lxx:report does (.401), a host with MORE caches than the file records writes over it; only a host with fewer is refused
   describe('writeBookReport and the caches of the host that wrote the file', () => {
     const shares: AlignShare[] = [{ code: 'gen', book: 'Genesis', chapter: 1, verses: 31, words: 751, paired: 600, sure: 500, tokens: 800, pairedTokens: 600, model: 0 }];
+
+    // mw-u2w5klk.437: a file records the mapping of the cache it was written with; a host with a newer cache writes over it, one with an older cache is refused
+    it('rewrites a file recorded at an older mapping on a host whose cache is newer, and refuses the other way round', () => {
+      const file = join(tmp(), 'gen.txt');
+      writeFileSync(file, renderBookReport(shares, false, MAPPING_VERSION - 1));
+      expect(writeBookReport(file, shares, false, false, MAPPING_VERSION)).toBe(true);
+      expect(readFileSync(file, 'utf8')).toContain(`Morpheus mapping: ${MAPPING_VERSION}.`);
+      expect(() => writeBookReport(file, shares, false, false, MAPPING_VERSION - 1)).toThrow(/mapping 4.*mapping 3.*morpheus-check -- --all.*--force/s);
+      expect(readFileSync(file, 'utf8')).toContain(`Morpheus mapping: ${MAPPING_VERSION}.`);
+      expect(writeBookReport(file, shares, false, true, MAPPING_VERSION - 1)).toBe(true);
+    });
 
     it('rewrites a file recorded without the book\'s cache, on a run that has it, with no --force', () => {
       const file = join(tmp(), 'gen.txt');

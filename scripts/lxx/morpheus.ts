@@ -420,7 +420,7 @@ export const CACHE_HEADER = ['form', 'analyses'];
 
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
- * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again. 1 is every file made
+ * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again (`npm run lxx:morpheus-check -- --all` rebuilds every host's stale cache; run it on each host after the landing, then `npm run lxx:align`, whose book reports record the mapping). 1 is every file made
  * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405).
  */
 export const MAPPING_VERSION = 4;
@@ -433,7 +433,7 @@ export function cacheText(cache: ReadonlyMap<string, MorpheusForm>): string {
 }
 
 /** Whether a cache file's text was made by the mapping as it is now. */
-export const cacheIsCurrent = (text: string): boolean => Number(MARKER.exec(text)?.[1] ?? 1) === MAPPING_VERSION;
+export const cacheIsCurrent = (text: string): boolean => cacheMapping(text) === MAPPING_VERSION;
 
 export function parseCache(text: string): MorpheusCache {
   const cache: MorpheusCache = new Map();
@@ -466,6 +466,35 @@ export function noMorpheusWarning(dir: string, book: string): string | undefined
   const file = join(dir, `${book.toLowerCase()}.tsv`);
   if (existsSync(file)) return undefined;
   return `warning: no Morpheus cache for ${book} (${file}): counts and candidates are those of a host without it. Build it: ${morpheusBuildCommand(book)}`;
+}
+
+/** The mapping a cache file's text was made by (1 where it has no `# mapping N` line: made before the marker). */
+export const cacheMapping = (text: string): number => Number(MARKER.exec(text)?.[1] ?? 1);
+
+/** The mapping of a book's cache under `dir` (data/lxx/morpheus); undefined when the book has none. */
+export function readCacheMapping(dir: string, book: string): number | undefined {
+  const file = join(dir, `${book.toLowerCase()}.tsv`);
+  return existsSync(file) ? cacheMapping(readFileSync(file, 'utf8')) : undefined;
+}
+
+/**
+ * A generated doc that depends on what a book's Morpheus cache holds records the mapping that cache was made by, in one line (mw-u2w5klk.437): a landing that raises MAPPING_VERSION changes the readings
+ * a stale cache offers, so a doc written from one mapping is not judged on a host whose cache is another's. `none` where the book had no cache.
+ */
+export const MAPPING_LINE = /^Morpheus mapping: (.*)\.$/m;
+export const mappingWord = (mapping: number | undefined): string => (mapping === undefined ? 'none' : String(mapping));
+export const mappingLine = (mapping: number | undefined): string => `Morpheus mapping: ${mappingWord(mapping)}.`;
+/** The mapping a doc's text records (`none` or a number), or undefined where it records none. */
+export const recordedMapping = (text: string): string | undefined => MAPPING_LINE.exec(text)?.[1];
+
+/** Throws, naming both and `--force`, when the text records a newer mapping than this run's cache has: a host whose cache is stale (lxx:morpheus-check --all rebuilds it) must not write the doc back to the older readings. */
+export function refuseOlderMapping(doc: string, text: string, mapping: number | undefined, force: boolean): void {
+  const recorded = Number(recordedMapping(text));
+  if (force || mapping === undefined || !Number.isInteger(recorded) || recorded <= mapping) return;
+  throw new Error(
+    `${doc} was written from a Morpheus cache of mapping ${recorded}; this host's cache is mapping ${mapping}, so it is left as it was. ` +
+      `Rebuild the cache (\`npm run lxx:morpheus-check -- --all\`, on a host with Docker) and run again; \`--force\` writes it anyway.`,
+  );
 }
 
 /** The cache of a book under `dir` (data/lxx/morpheus); undefined when the book has none. */

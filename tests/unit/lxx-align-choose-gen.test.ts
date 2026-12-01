@@ -9,7 +9,7 @@ import { weaveVerse } from '../../src/data/weave';
 import { septuagintChunkLinked } from '../../src/reader/septuagint';
 import { alignReportFile, lettersOf, renderBookReport, stemOf } from '../../scripts/lxx/align';
 import { FUNCTION_WORDS } from '../../scripts/lxx/unpaired';
-import { recordedWithout, withoutList } from '../../scripts/lxx/morpheus';
+import { mappingWord, recordedMapping, recordedWithout, withoutList } from '../../scripts/lxx/morpheus';
 import { alignFileChapters, checkFiles, checkLeftovers, expectBooks, expectCommand, measureShipped, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
@@ -73,7 +73,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(problems).toEqual([]);
   });
 
-  it('has the file of each book it ships under docs/lxx-align, and each is what the ship gives (for the books whose Morpheus cache here is the one the file was written with)', () => {
+  it('has the file of each book it ships under docs/lxx-align, and each is what the ship gives (for the books whose Morpheus cache here, and its mapping, are the ones the file was written with)', () => {
     const problems: string[] = [];
     for (const { code } of shipped.books) {
       const file = alignReportFile(code);
@@ -87,7 +87,15 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
       const text = readFileSync(file, 'utf8');
       // which chapters ship depends on the books' Morpheus caches, and the file says which it was written without; a host with another answer cannot judge it (npm run lxx:align refuses it too)
       if (recordedWithout(text) !== withoutList(without ? [code] : [])) continue;
-      if (text !== renderBookReport(mine, without)) problems.push(`${file} is stale: run \`${expectCommand(code)}\``);
+      // and so does the mapping its cache was made by (mw-u2w5klk.437): a landing that raises MAPPING_VERSION leaves a host's cache at the old one until lxx:morpheus-check --all rebuilds it, and a file written at
+      // another mapping is not judged here; a file that records none is stale
+      const recordedAt = recordedMapping(text);
+      if (recordedAt === undefined) {
+        problems.push(`${file} records no Morpheus mapping: run \`${expectCommand(code)}\``);
+        continue;
+      }
+      if (recordedAt !== mappingWord(shipped.mappings[code])) continue;
+      if (text !== renderBookReport(mine, without, shipped.mappings[code])) problems.push(`${file} is stale: run \`${expectCommand(code)}\``);
     }
     expect(problems).toEqual([]);
   });

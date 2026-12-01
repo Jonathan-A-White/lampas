@@ -5,8 +5,8 @@
 //                         How often a candidate Morpheus offers is the right one, and what the misses are.
 //   --coverage            over the forms the sweep asked (the cache's, data/lxx/morpheus): forms asked, known, readings, mapped, and the readings left out by reason;
 //                         then the words that still have no candidate, by the reason their form's readings are left out.
-//   --all                 (story mw-u2w5klk.381) builds the Morpheus cache of every book that has none (data/lxx/morpheus/<book>.tsv, the 39 books), resumably (a book's file is written as
-//                         its forms are answered, and a book whose cache is there asks Morpheus nothing), and prints a line a book with the wall time, then how many books have a cache.
+//   --all                 (story mw-u2w5klk.381) builds the Morpheus cache of every book that has none, or whose '# mapping N' line is not MAPPING_VERSION (data/lxx/morpheus/<book>.tsv, the 39 books;
+//                         such a cache is asked again whole, status 'rebuilt', story mw-u2w5klk.437), resumably (a book's file is written as its forms are answered, and a book whose cache is current asks Morpheus nothing), and prints a line a book with the wall time, then how many books have a cache.
 //                         It writes only the caches. On the Laptop: sg docker -c 'npm run lxx:morpheus-check -- --all'; then `npm run lxx:pack -- --out <archive>` carries them to the other hosts.
 // Needs Docker and the image (morpheus.ts's dockerEngine); --coverage and --known write nothing. The pure parts are tested on a captured sample (tests/unit/lxx-morpheus.test.ts).
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
