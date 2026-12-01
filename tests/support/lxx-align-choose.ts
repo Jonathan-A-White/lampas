@@ -1,6 +1,6 @@
 // tests/support/lxx-align-choose.ts — what the per-book model-pass tests share (story mw-u2w5klk.349.99): tests/unit/lxx-align-choose.test.ts holds the book-agnostic tests and tests/unit/lxx-align-choose-<code>.test.ts
 // each book's own, so a pass on one book edits no file of another's. A helper two of them need is here, not copied.
-import type { EnglishChunk, Verse } from '../../src/data/chapter';
+import type { EnglishChunk, GreekWord, Verse } from '../../src/data/chapter';
 import { isPronounWord, lettersOf, SUPPLIED_FOR_VERB } from '../../scripts/lxx/align';
 
 export const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
@@ -63,7 +63,11 @@ export const pronounMisfits = (ref: string, verse: Verse, only?: readonly string
     const rule = AUTOS_CODE[key];
     if (!rule || (only && !only.includes(key))) return [];
     const held = chunk.g.map((g) => verse.g[g]).filter((w) => w.l.normalize('NFC') === 'αὐτός');
-    return held.length > 0 && !held.some((w) => rule.test(w.p)) ? [`${ref} '${chunk.t}' ${held.map((w) => `${w.t} ${w.p}`).join(' ')}`] : [];
+    // 'it' the object of a preposition may be a genitive ('burn on it', ἐπ᾽ αὐτοῦ, Lev 6:9); a subject, the accusative subject of an infinitive ('because they pursued', Amo 1:11)
+    const before = (w: GreekWord): string | undefined => (chunk.y === 'model' ? verse.g[verse.g.indexOf(w) - 1]?.p : undefined);
+    const afterPrep = (w: GreekWord): boolean => key === 'it' && /^P-GS/.test(w.p) && before(w) === 'PREP';
+    const afterInfinitive = (w: GreekWord): boolean => ['he', 'she', 'they'].includes(key) && /^P-A[SP]/.test(w.p) && /^V-[0-9A-Z]*N$/.test(before(w) ?? '');
+    return held.length > 0 && !held.some((w) => rule.test(w.p) || afterPrep(w) || afterInfinitive(w)) ? [`${ref} '${chunk.t}' ${held.map((w) => `${w.t} ${w.p}`).join(' ')}`] : [];
   });
 
 /**
@@ -75,3 +79,10 @@ export const fixChunkText = (chunkText: string, rowText: string): boolean => {
   if (!chunkText.endsWith(` ${rowText}`)) return false;
   return chunkText.slice(0, -rowText.length).split(/\s+/).filter(Boolean).every((w) => SUPPLIED_FOR_VERB.has(lettersOf(w)));
 };
+
+/**
+ * Whether a model chunk is the one a fix row of one English pronoun on one Greek word made, or that chunk with the Greek word let go of because the pronoun does not agree with it (settlePronouns,
+ * mw-u2w5klk.349.210: Amo 1:11 'their' on the singular αὐτοῦ): the row is read, the table has the last word.
+ */
+export const fixRowHeld = (chunk: EnglishChunk, row: { text: string; g: readonly number[] }): boolean =>
+  chunk.y === 'model' && fixChunkText(chunk.t, row.text) && (chunk.g.join(',') === row.g.join(',') || (chunk.g.length === 0 && row.g.length === 1 && isPronounWord(lettersOf(row.text))));

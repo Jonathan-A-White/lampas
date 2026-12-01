@@ -19,7 +19,7 @@ describe('pronounFits: the table', () => {
     ['he', 'P-NSM', true], ['he', 'P-GSM', false], ['he', 'P-DSM', false], ['he', 'P-NPM', false],
     ['she', 'P-NSF', true], ['she', 'P-GSF', false],
     ['they', 'P-NPM', true], ['they', 'P-NSM', false], ['they', 'P-DPM', false],
-    ['it', 'P-NSN', true], ['it', 'P-ASN', true], ['it', 'P-DSF', true], ['it', 'P-GSN', false], ['it', 'P-APN', false],
+    ['it', 'P-NSN', true], ['it', 'P-ASN', true], ['it', 'P-DSF', true], ['it', 'P-GSN', false], ['it', 'P-GSN', true, 'PREP'], ['it', 'P-GSN', false, 'V-AAN'], ['they', 'P-APM', true, 'V-AAN'], ['they', 'P-APM', false, 'V-AAP-NSM'], ['they', 'P-DPM', false, 'V-AAN'], ['they', 'P-APM', false], ['it', 'P-APN', false],
     ['his', 'P-GSM', true], ['his', 'P-DSM', false], ['his', 'P-ASM', false], ['his', 'P-GPM', false],
     ['its', 'P-GSN', true], ['its', 'P-ASN', false],
     ['their', 'P-GPM', true], ['their', 'P-GSM', false], ['their', 'P-DPM', false],
@@ -27,12 +27,12 @@ describe('pronounFits: the table', () => {
     ['him', 'P-ASM', true], ['him', 'P-DSM', true], ['him', 'P-GSM', true], ['him', 'P-NSM', false], ['him', 'P-APM', false],
     ['them', 'P-APM', true], ['them', 'P-DPN', true], ['them', 'P-GPM', true], ['them', 'P-ASM', false], ['them', 'P-NPM', false],
     ['I', 'P-1NS', true], ['I', 'P-1GS', false], ['i', 'P-1AS', false],
-    ['me', 'P-1AS', true], ['me', 'P-1DS', true], ['me', 'P-1NS', false], ['my', 'P-1GS', true], ['my', 'P-1DS', false], ['my', 'S-1SGSN', true], ['me', 'S-1SGSN', true], ['I', 'S-1SGSN', false], ['thy', 'S-1SGSN', false], ['our', 'S-1SGSN', false],
+    ['me', 'P-1AS', true], ['me', 'P-1DS', true], ['me', 'P-1NS', false], ['my', 'P-1GS', true], ['my', 'P-1DS', false], ['my', 'S-1SGSN', true], ['me', 'S-1SGSN', true], ['I', 'S-1SGSN', false], ['thy', 'S-1SGSN', false], ['our', 'S-1SGSN', false], ['mine', 'P-1GS', true], ['mine', 'P-1DS', true], ['mine', 'P-1AS', false], ['mine', 'P-1NS', false],
     ['we', 'P-1NP', true], ['we', 'P-1AP', false], ['us', 'P-1DP', true], ['our', 'P-1GP', true], ['our', 'P-1GS', false],
     ['thou', 'P-2NS', true], ['thou', 'P-2GS', false], ['thee', 'P-2AS', true], ['thy', 'P-2GS', true], ['thy', 'P-2GP', false],
     ['ye', 'P-2NP', true], ['ye', 'P-2NS', false], ['you', 'P-2NS', true], ['you', 'P-2AP', true], ['you', 'P-1AP', false], ['your', 'P-2GP', true], ['your', 'P-2DP', false],
-  ])("lets '%s' stand for %s: %s", (english, parse, fits) => {
-    expect(pronounFits(parse, english.toLowerCase())).toBe(fits);
+  ] as Array<[string, string, boolean, string?]>)("lets '%s' stand for %s: %s", (english, parse, fits, before) => {
+    expect(pronounFits(parse, english.toLowerCase(), before)).toBe(fits);
   });
 
   it('judges a Greek pronoun of the wrong person: neither "I" nor "my" renders a second-person word', () => {
@@ -78,8 +78,54 @@ describe('settlePronouns', () => {
     expect(settlePronouns(v)).toBe(v);
   });
 
-  it("touches no chunk the model chose: a model 'he' on αὐτοῦ stays", () => {
+  // mw-u2w5klk.349.210: the model pass cut chunks of its own (Gen 29:6 'He' on αὐτοῦ, Lev 6:9 'it,' on αὐτοῦ, Deu 1:6 'your' on ἡμῶν), and the table judges them as it does the aligner's
+  it("lets go of a model 'he' that holds the genitive αὐτοῦ, as it does the aligner's", () => {
     const v = verseOf(greek, [chunk('he', [3], 'model'), chunk('sent', [0])]);
+    const out = settlePronouns(v);
+    expect(held(out, 'he')).toEqual([]);
+    expect(out.e[0].y).toBe('model');
+    expect(out.g[3].e).toBeUndefined();
+  });
+
+  it("lets go of a model 'your' on ἡμῶν, a Greek 'our' that no English 'your' renders", () => {
+    const v = verseOf([word('ἡμῶν', 'ἐγώ', 'P-1GP'), word('θεός', 'θεός', 'N-NSM')], [chunk('your', [0], 'model'), chunk('God', [1], 'model')]);
+    const out = settlePronouns(v);
+    expect(held(out, 'your')).toEqual([]);
+    expect(held(out, 'God')).toEqual(['θεός']);
+  });
+
+  it("gives the Greek a model chunk let go of to the pronoun it fits: the 'it' on αὐτοῦ lets it go to the 'its' with none", () => {
+    const g = [word('θυσιαστηρίου', 'θυσιαστήριον', 'N-GSN'), word('αὐτοῦ', 'αὐτός', 'P-GSN')];
+    const v = verseOf(g, [chunk('altar', [0], 'model'), chunk('it,', [1], 'model'), chunk('its', [], 'model')]);
+    const out = settlePronouns(v);
+    expect(held(out, 'it,')).toEqual([]);
+    expect(held(out, 'its')).toEqual(['αὐτοῦ']);
+  });
+
+  it("keeps the model's confidence on a chunk it lets go of, and the aligner's gone", () => {
+    const v = verseOf(greek, [chunk('he', [3], 'model'), chunk('sent', [0])]);
+    expect(settlePronouns(v).e[0].c).toBe(0.7);
+    expect(settlePronouns(verseOf(greek, [chunk('he', [3]), chunk('sent', [0])])).e[0].c).toBeUndefined();
+  });
+
+  it("keeps the 'they' of 'because they pursued' on the accusative αὐτούς, the subject of the infinitive διῶξαι (Amo 1:11)", () => {
+    const g = [word('τοῦ', 'ὁ', 'T-GSN'), word('διῶξαι', 'διώκω', 'V-AAN'), word('αὐτοὺς', 'αὐτός', 'P-APM')];
+    const v = verseOf(g, [chunk('because', [0], 'model'), chunk('they', [2], 'model'), chunk('pursued', [1], 'model')]);
+    expect(settlePronouns(v)).toBe(v);
+    const mine = verseOf(g, [chunk('because', [0]), chunk('they', [2]), chunk('pursued', [1])]);
+    expect(held(settlePronouns(mine), 'they')).toEqual([]);
+  });
+
+  it("keeps the 'it' of 'burn on it' on the genitive αὐτοῦ of ἐπ᾽ αὐτοῦ (Lev 6:9), but not an 'it' after no preposition", () => {
+    const g = [word('καυθήσεται', 'καίω', 'V-FPI-3S'), word('ἐπ᾽', 'ἐπί', 'PREP'), word('αὐτοῦ', 'αὐτός', 'P-GSN')];
+    const on = verseOf(g, [chunk('shall burn', [0], 'model'), chunk('on', [1], 'model'), chunk('it,', [2], 'model')]);
+    expect(settlePronouns(on)).toBe(on);
+    const bare = verseOf([word('καυθήσεται', 'καίω', 'V-FPI-3S'), word('αὐτοῦ', 'αὐτός', 'P-GSN')], [chunk('shall burn', [0], 'model'), chunk('it,', [1], 'model')]);
+    expect(held(settlePronouns(bare), 'it,')).toEqual([]);
+  });
+
+  it("keeps a model pair that agrees: 'mine' renders the dative ἐμοί of 'shall be mine' (Gen 48:5)", () => {
+    const v = verseOf([word('ἐμοί', 'ἐγώ', 'P-1DS'), word('ἔσονται', 'εἰμί', 'V-FMI-3P')], [chunk('mine;', [0], 'model'), chunk('shall be', [1], 'model')]);
     expect(settlePronouns(v)).toBe(v);
   });
 
