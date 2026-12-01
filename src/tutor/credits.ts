@@ -64,7 +64,7 @@ export const CREDITS: ScreenCredit[] = [
   { name: 'Life Bible Ministry', use: 'The sermon list: titles, passages, links and videos of Through the Bible', licence: 'Free; no terms stated', link: 'https://www.lifebibleministry.com/through-the-bible' },
   { name: 'Bible Thinker', use: 'The sermon list: titles, passages, links and videos of Mike Winger\'s teachings', licence: 'No terms stated', link: 'https://biblethinker.org/mark/' },
   { name: 'Allen Nolan', use: 'The sermon list: titles, passages and videos of his book-by-book preaching and his Olivet Discourse series', licence: 'YouTube\'s terms; read through its Data API', link: 'https://www.youtube.com/@allennolan' },
-  { name: 'The Martyn Lloyd-Jones Trust', use: 'A link from each chapter\'s sermon list to the Trust\'s own sermon search; nothing copied', licence: 'Its terms forbid copying its sermons', link: 'https://www.mljtrust.org/sermons/' },
+  { name: 'The Martyn Lloyd-Jones Trust', use: 'A link from each chapter\'s sermon list to the Trust\'s own sermon search; nothing copied. The row\'s "Possibly" is an AI model\'s judgement, not a source', licence: 'Its terms forbid copying its sermons', link: 'https://www.mljtrust.org/sermons/' },
   { name: 'Wikipedia: Martyn Lloyd-Jones', use: 'The passage ranges of his published series, behind the MLJ row\'s "Likely"', licence: 'CC BY-SA 4.0', link: 'https://en.wikipedia.org/wiki/Martyn_Lloyd-Jones' },
   LOGOS_SERMONS_CREDIT,
   { name: 'Enduring Word', use: 'A link to the chapter\'s commentary by David Guzik; no words kept', licence: 'Linking needs no permission', link: 'https://enduringword.com' },
