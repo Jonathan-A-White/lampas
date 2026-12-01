@@ -294,11 +294,21 @@ function contractSubjunctiveIsIndicative(classes: readonly string[], voice: stri
   return voice === 'act' ? person === '2' || person === '3' : person === '2';
 }
 
+/**
+ * Morpheus prints the aorist passive imperative second plural (-θητε) only as the unaugmented, Ionic and Homeric indicative of the same spelling (πορεύθητε, λύθητε; the
+ * -θητι of the singular and the -θήτω, -θήτωσαν it prints as the imperative they are), so the reading it gives for such a form is TAGNT's imperative too: story mw-u2w5klk.405, .412.
+ */
+function aoristPassiveImperative(raw: RawAnalysis, form?: string): boolean {
+  if (raw.pos !== 'V' || !words(raw.flags).includes('unaugmented') || words(raw.features).join(' ') !== 'aor ind pass 2nd pl') return false;
+  return form === undefined || /θητε$/u.test(bareForm(form));
+}
+
 function mapReading(raw: RawAnalysis, form?: string): Mapped[] | string {
+  const imperative = aoristPassiveImperative(raw, form);
   const dialects = words(raw.dialects);
-  if (dialects.length && !dialects.includes('attic')) return 'a dialect without Attic';
+  if (dialects.length && !dialects.includes('attic') && !imperative) return 'a dialect without Attic';
   const flags = words(raw.flags);
-  if (flags.includes('unaugmented')) return 'an unaugmented form';
+  if (flags.includes('unaugmented') && !imperative) return 'an unaugmented form';
   // Morpheus lists a middle deponent under its active -ω (πορεύω); the dictionary lemma has the -μαι voicesOf looks for (story mw-u2w5klk.372)
   const lemma = dictionaryLemma(fromBeta(raw.lemma));
   if (!lemma) return 'no lemma';
@@ -323,7 +333,7 @@ function mapReading(raw: RawAnalysis, form?: string): Mapped[] | string {
     // Morpheus prints the mood, then the voice, then a finite verb's person and number or a participle's gender, case and number
     const moodWord = rest.find((t) => Object.hasOwn(MOODS, t));
     const voiceWord = rest.find((t) => VOICES.has(t));
-    const mood = MOODS[moodWord ?? ''];
+    const mood = imperative ? 'M' : MOODS[moodWord ?? ''];
     if (!mood || !voiceWord) return 'no mood or voice the table knows';
     // an active perfect is R, or R and 2R when the form has no κ before its ending: perf_act is one table for TAGNT's first and second perfect
     // an athematic verb's indicative active with a κ before its ending is TAGNT's first aorist as well as its second (ἔθηκα)
@@ -411,9 +421,9 @@ export const CACHE_HEADER = ['form', 'analyses'];
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
  * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again. 1 is every file made
- * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287).
+ * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405).
  */
-export const MAPPING_VERSION = 3;
+export const MAPPING_VERSION = 4;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */

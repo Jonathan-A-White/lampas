@@ -5,7 +5,7 @@
 //   1. Morpheus's mapped readings (morpheus.ts), on a word the New Testament does not show, or shows only as a name: the rules' candidates for such a form are a guess at
 //      a stem (ταλαίπωρος has no feminine, ἐγκαταλίπῃς no second aorist, διαιρέσεις no accusative), where Morpheus's are a lexicon's analysis of the form itself;
 //   2. the vocative of a nominative plural or neuter: it is the same form (ἡμέραι, ἄστρα, σκεῦος), and TAGNT tags an address vocative whatever its ending, so a list of
-//      addresses (Ps 148:3 to 148:12) has no nominative to answer with;
+//      addresses (Ps 148:3 to 148:12) has no nominative to answer with; and the nominative beside a vocative plural or neuter that stands alone (ἀπερίτμητοι, story mw-u2w5klk.417);
 //   3. the feminine of a noun the lexicon gives masculine and the Septuagint writes feminine (σχοῖνος, a line).
 //   4. and, going the other way, the junk the ending rules' candidates carry (`tidy`): a contraction TBESG lists as a headword (ᾠδός, 'a singer, contracted for ἀοιδός') beside the lemma that is one's own (ᾠδή); a part of speech the shape of a lemma with none cannot be (κατώτατος as a noun); and an adverb, indeclinable, comparative or superlative
 //      parsing no ending of the form allows (αἰνετός came with 20 parsings for the 2 it can be). Only the listing: the layers settle on the candidates they had (the shares of the rules'
@@ -29,6 +29,8 @@ import { posOf, type LexEntry, type Lexicon } from './tbesg';
 
 export const NOTE_COMPLETED = 'readings added beside the candidates (Morpheus, the vocative, the feminine, the paradigm), junk left out: for the model';
 const VIA_MORPHEUS = 'Morpheus: the second method, a build tool';
+/** the other way round (story mw-u2w5klk.417): a vocative with no nominative beside it (ἀπερίτμητοι, whose one New Testament use, Acts 7:51, is an address) */
+export const VIA_NOMINATIVE = 'the nominative beside the vocative: the same form in the plural and in the neuter';
 export const VIA_VOCATIVE = 'the vocative beside the nominative: the same form in the plural and in the neuter';
 export const VIA_FEMININE = 'the feminine beside the masculine: the Septuagint writes this noun feminine';
 export const VIA_PRONOUN = 'the personal pronoun for the possessive code: TAGNT tags the stressed and the weak form of the genitive as the possessive';
@@ -351,6 +353,14 @@ export function completeReadings(
       if (!cng || cng[0] !== 'N' || !(cng[1] === 'P' || cng[2] === 'N')) continue;
       const vocative = withCng(c.morph, `V${cng.slice(1)}`);
       if (!has(vocative) && !candidates.some((x) => x.morph === vocative)) candidates.push(beside(c.lemma, vocative, VIA_VOCATIVE));
+    }
+    // a form that is only an address in the New Testament has no nominative to answer with (ἀπερίτμητοι, 1Sa.31:4#22, is A-VPM alone): the nominative beside it
+    for (const c of [...candidates]) {
+      const cng = cngOf(c.morph);
+      if (!cng || cng[0] !== 'V' || !(cng[1] === 'P' || cng[2] === 'N')) continue;
+      const nominative = withCng(c.morph, `N${cng.slice(1)}`);
+      // as with the vocative, a parsing another lemma's candidate already has is not offered again (the listing's lemma-less row would be ambiguous)
+      if (!candidates.some((x) => x.morph === nominative)) candidates.push(beside(c.lemma, nominative, VIA_NOMINATIVE));
     }
     for (const c of [...candidates]) {
       const cng = cngOf(c.morph);

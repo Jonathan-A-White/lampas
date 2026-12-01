@@ -182,6 +182,20 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
     expect(codes('V pari/hmi  aor inf act⇥⇥⇥ath_secondary')).toEqual([nfc('παρίημι/V-2AAN')]);
   });
 
+  it('the aorist passive imperative second plural: Morpheus prints -θητε only as an unaugmented Ionic indicative, and it is the imperative too (πορεύθητε, 1Sa.9:3#25, 29:10#48; mw-u2w5klk.405, .412)', () => {
+    // the real cruncher, `bin/cruncher -S` on poreu/qhte, lu/qhte and lu/qhti (the -θητι form is printed as the imperative it is)
+    const poreuqhte = 'V poreu/w  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass,euw';
+    const mapped = (segment: string, form?: string) => mapAnalysis(parseAnalysis(segment.replaceAll('⇥', '\t'))!, form)?.map((m) => `${m.lemma}/${m.code}`) ?? 'unmapped';
+    // a deponent: its aorist passive imperative is TAGNT's P or O
+    expect(mapped(poreuqhte, 'πορεύθητε')).toEqual([nfc('πορεύομαι/V-APM-2P'), nfc('πορεύομαι/V-AOM-2P')]);
+    // any other verb: P only
+    expect(mapped('V lu/w  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass,reg_conj', 'λύθητε')).toEqual([nfc('λύω/V-APM-2P')]);
+    // an unaugmented indicative that is not a -θητε form is still left out
+    expect(mapped('V lu/w  aor ind act 2nd pl⇥homeric ionic⇥unaugmented⇥aor1,reg_conj', 'λύσατε')).toBe('unmapped');
+    expect(mapped('V lu/w  aor ind pass 3rd pl⇥homeric ionic⇥unaugmented⇥aor_pass,reg_conj', 'λύθησαν')).toBe('unmapped');
+    expect(mapped('V lu/w  aor imperat pass 2nd sg⇥⇥⇥aor_pass,reg_conj', 'λύθητι')).toEqual([nfc('λύω/V-APM-2S')]);
+  });
+
   it('verb, infinitive: no person or number', () => {
     expect(codes('V teleuta/w  pres inf act⇥attic⇥contr⇥aw_pr,aw_denom')).toEqual(['τελευτάω/V-PAN']);
     expect(codes('V e)ktre/fw  aor inf mid⇥⇥⇥w_stem,aor1')).toEqual(['ἐκτρέφω/V-AMN']);
