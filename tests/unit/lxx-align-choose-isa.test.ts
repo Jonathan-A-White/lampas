@@ -71,6 +71,18 @@ describe.skipIf(!real.run)('Isaiah with the model pass', () => {
     }
   });
 
+  // story mw-u2w5klk.349.212: Isaiah 6:9's 'you⌃ shall' before 'not understand;' and 'not perceive.' was paired to the verb's Greek word as a chunk of its own beside the verb's chunk (joinSupplied does so when 'not' stands
+  // between), so a tap on either opened the same word twice; the verb's phrase is one chunk now, a fix row of data/lxx/align/isa-06.tsv.
+  it('gives no two chunks of Isaiah 6:9 the same single Greek word', () => {
+    const verse = withModel.get(6)!.verses.find((v) => v.n === 9)!;
+    const seen = new Map<number, string[]>();
+    for (const c of verse.e) if (c.g.length === 1) seen.set(c.g[0], [...(seen.get(c.g[0]) ?? []), c.t]);
+    expect([...seen].filter(([, texts]) => texts.length > 1)).toEqual([]);
+    // the supplied words stay in the verse, with the verb they lead
+    expect(verse.e.map((c) => c.t)).toContain('you⌃ shall not understand;');
+    expect(verse.e.map((c) => c.t)).toContain('you⌃ shall not perceive.');
+  });
+
   it('settles more of the Greek: more words have English than the aligner alone gave, in every chapter', () => {
     const paired = (c: Chapter): number => c.verses.reduce((a, v) => a + v.g.filter((w) => w.e !== undefined).length, 0);
     for (const [n, chapter] of withModel) expect(paired(chapter), `Isa ${n}`).toBeGreaterThan(paired(base.get(n)!));
