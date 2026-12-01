@@ -32,10 +32,10 @@ const source = () => bundledSources().find((s) => s.id === ID)!;
 describe('the allennolan source', () => {
   it('is in the index Off to start, with the channel it links back to and the YouTube terms it was read under', () => {
     const entry = SERMON_INDEX.sources.find((s) => s.id === ID);
-    expect(entry).toMatchObject({ kind: 'sermons', name: 'Allen Nolan', homepage: 'https://www.youtube.com/@allennolan', rows: 118, onByDefault: false });
+    expect(entry).toMatchObject({ kind: 'sermons', name: 'Allen Nolan', homepage: 'https://www.youtube.com/@allennolan', rows: 134, onByDefault: false });
     expect(entry?.credit).toMatch(/Allen Nolan/);
     expect(entry?.licence).toMatch(/API Clients/);
-    expect(entry?.books).toEqual(expect.arrayContaining(['rev', 'isa', 'amo', '1co', '1th', '2th']));
+    expect(entry?.books).toEqual(expect.arrayContaining(['rev', 'isa', 'amo', '1co', '1th', '2th', 'mat']));
   });
 
   it('has every row playing a YouTube video: the url is a watch address of the channel\'s videos, and videoOf() reads its id', () => {
@@ -66,6 +66,16 @@ describe('the allennolan source', () => {
     expect(th2).toHaveLength(1);
     expect(th2[0]).toMatchObject({ source: ID, ref: { book: '2th', chapter: 2, from: 4, to: 4 } });
     expect(videoOfRow(th2[0])).toEqual({ kind: 'youtube', id: 'jEmHBBeYQAI' });
+  });
+
+  it('lists the Olivet Discourse series on Matthew 24 (mw-qtu3zvz.280.27): its 16 videos with no passage of their own, each playing here', async () => {
+    const rows = await source().sermonsFor({ book: 'mat', chapter: 24 });
+    expect(rows).toHaveLength(16);
+    for (const row of rows) {
+      expect(row).toMatchObject({ source: ID, opensIn: 'web', ref: { book: 'mat', chapter: 24 } });
+      expect(videoOfRow(row)?.kind).toBe('youtube');
+    }
+    expect(rows.map((r) => r.title)).toEqual(expect.arrayContaining([expect.stringContaining('Olivet Discourse 9'), expect.stringContaining('Bible Study 6')]));
   });
 
   it('has a switch, On | Off, Off to start, and Off drops its rows from the Sermons sheet', async () => {
