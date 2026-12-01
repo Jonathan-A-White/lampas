@@ -2,7 +2,7 @@
 // a live link (nothing of the Trust's is read, copied or stored). The address form was read once from https://www.mljtrust.org/sermons/: its search box goes to /search/?q=<text>, and the search looks in the
 // sermon's title, description and scripture reference text, so 'Romans 8' finds the sermons on that chapter. The tutor is told the same row.
 import '@testing-library/jest-dom/vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import 'fake-indexeddb/auto';
@@ -11,7 +11,7 @@ import { MAX_TUTOR_SERMONS, talkSermonsFor } from '../../src/sermons/forTutor';
 import { sermonChip } from '../../src/resources/tutorLinks';
 import { SermonsDoor } from '../../src/sermons/SermonsDoor';
 import { SermonsHost } from '../../src/sermons/SermonsSheet';
-import { closeSermons } from '../../src/sermons/openSermons';
+import { closeSermons, openSermons } from '../../src/sermons/openSermons';
 import { forgetTestSermons, registerTestSermons } from '../support/test-sermons';
 
 describe('the Trust\'s search address', () => {
@@ -87,5 +87,28 @@ describe('the sheet', () => {
     // not a row of the index: the sheet's counts and the rows of a source stay what they were
     expect(sheet.querySelectorAll('a[data-sermon-row]').length).toBeGreaterThan(0);
     expect(rows[0]).not.toHaveAttribute('data-sermon-row');
+  });
+
+  it('says "Likely" with the series on a chapter a published series covers, and still links the Trust\'s search', async () => {
+    render(
+      <>
+        <SermonsDoor place={{ book: 'rom', chapter: 5, from: 8, to: 8 }} />
+        <SermonsHost />
+      </>,
+    );
+    await userEvent.setup().click(await screen.findByRole('button', { name: /^Sermons · / }));
+    const row = (await screen.findByRole('dialog', { name: /^Sermons for / })).querySelector<HTMLAnchorElement>('a[data-mlj-row]');
+    expect(row).toHaveTextContent('Likely: his series Romans 5: Assurance, Romans 5');
+    expect(row).not.toHaveTextContent("The Trust's sermons on");
+    expect(row).toHaveAttribute('href', 'https://www.mljtrust.org/search/?q=Romans%205');
+  });
+
+  it('reads as it did, a search on the Trust, on a chapter no series covers', async () => {
+    render(<SermonsHost />);
+    // the door is drawn only where a sermon is listed, and none is for 1 Samuel 17 in the tests' own sources: the sheet is opened as the Verse view's door opens it
+    act(() => openSermons({ book: '1sa', chapter: 17, from: 1, to: 11 }));
+    const row = (await screen.findByRole('dialog', { name: /^Sermons for / })).querySelector<HTMLAnchorElement>('a[data-mlj-row]');
+    expect(row).toHaveTextContent("The Trust's sermons on 1 Samuel 17");
+    expect(row).not.toHaveTextContent('Likely');
   });
 });

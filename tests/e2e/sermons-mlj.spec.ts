@@ -33,6 +33,8 @@ test('Romans 8: the Sermons sheet has one Martyn Lloyd-Jones (MLJ Trust) row, an
   await expect(mlj).toHaveCount(1);
   await expect(mlj).toContainText('Martyn Lloyd-Jones (MLJ Trust)');
   await expect(mlj).toContainText('Opens on the web');
+  await expect(mlj).toContainText('Likely: his series');
+  await expect(mlj).toContainText('Romans 7:1–8:4: The Law: Its Functions and Limits');
   expect((await mlj.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(43.5);
   await expect(mlj).toHaveAttribute('href', 'https://www.mljtrust.org/search/?q=Romans%208');
   expect(asked, 'nothing is fetched from the Trust until the row is tapped').toEqual([]);
@@ -45,4 +47,33 @@ test('Romans 8: the Sermons sheet has one Martyn Lloyd-Jones (MLJ Trust) row, an
   await popup.waitForLoadState('domcontentloaded');
   expect(popup.url()).toBe('https://www.mljtrust.org/search/?q=Romans%208');
   await popup.close();
+});
+
+test('1 Samuel 17: the row still shows, reads as a search on the Trust and does not say "Likely"', async ({ page, context }) => {
+  await page.route(`${SERVICE}/**`, (route) => route.abort());
+  const asked: string[] = [];
+  await context.route(/^https:\/\/(www\.)?mljtrust\.org\//, (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: 'text/html', body: '<title>MLJ Trust</title>' });
+  });
+  await openUnlocked(page);
+  await page.goto('/');
+  await keepSettings(page, { sermonsOpenWeb: 'browser' });
+  await page.goto('/#/?b=1sa&c=17');
+  await expect(page.locator('[data-verse="1"]')).toBeVisible();
+
+  const view = await openVerseView(page, 1);
+  await view.getByRole('button', { name: /^Sermons/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Sermons for 1 Samuel 17:1' });
+  await expect(sheet).toBeVisible();
+
+  const mlj = sheet.locator('a[data-mlj-row]');
+  await expect(mlj).toHaveCount(1);
+  await expect(mlj).toContainText('Martyn Lloyd-Jones (MLJ Trust)');
+  await expect(mlj).toContainText("The Trust's sermons on 1 Samuel 17");
+  await expect(mlj).not.toContainText('Likely');
+  await expect(mlj).toHaveAttribute('href', 'https://www.mljtrust.org/search/?q=1%20Samuel%2017');
+  expect(asked, 'nothing is fetched from the Trust').toEqual([]);
+  await mlj.scrollIntoViewIfNeeded();
+  await shot(page, 'sermons-mlj-none');
 });
