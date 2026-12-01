@@ -10,6 +10,7 @@ import { applyChanges, currentSettings, undoChange } from '../../src/settings/re
 import { settingsForTutor } from '../../src/settings/tutorSettings';
 import { instructionsOf } from '../support/learner';
 import { settingsChangesSchema } from '../../src/settings/grindText';
+import '../support/grinds-in-graph';
 
 beforeEach(async () => {
   await db.open();
