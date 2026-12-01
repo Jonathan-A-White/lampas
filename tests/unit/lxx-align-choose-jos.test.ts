@@ -161,6 +161,21 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     expect(greekOf(his)).toContain('αὐτοῦ');
   });
 
+  // Story mw-u2w5klk.349.213: in Joshua 8:18 'stretched out his hand and his spear' the aligner gave αὐτοῦ (after χεῖρα) to the 'his' of 'his spear'; it is the first 'his', of 'his hand', that renders it.
+  it('Joshua 8:18: αὐτοῦ goes with the first "his" (of "his hand"), before the hand, not with the "his" of "his spear"', () => {
+    const verse = withModel.get(8)!.verses.find((x) => x.n === 18)!;
+    const at = (word: string): number => verse.g.findIndex((w) => w.t.replace(/[.,;·:]+$/, '') === word);
+    const hand = verse.e.findIndex((c) => c.g.includes(at('χεῖρα')));
+    const owner = verse.e.findIndex((c) => c.g.includes(at('αὐτοῦ')));
+    expect(hand).toBeGreaterThan(-1);
+    expect(owner).toBeGreaterThan(-1);
+    expect(verse.e[owner].t).toMatch(/\bhis\b/);
+    expect(owner).toBeLessThan(hand);
+    const spear = verse.e.findIndex((c, i) => i > hand && /\bhis\b/.test(c.t));
+    expect(spear).toBeGreaterThan(hand);
+    expect(verse.e[spear].g).toEqual([]);
+  });
+
   it('pairs the English of Joshua 3:14 "removed" with ἀπῆρεν, where a tap on "removed" opened the Verse view', () => {
     const verse = withModel.get(3)!.verses.find((v) => v.n === 14)!;
     const chunk = verse.e.find((c) => /removed/.test(c.t));
