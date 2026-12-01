@@ -2,7 +2,7 @@
 // (data/daily/morning-rephil.json, scripts/morning-rephil-build.ts; oldest first; the Subsplash share link opens on Android, iPhone and a desktop browser, and no YouTube address is kept)
 // and the PURE choice of the day's episode; online the sermon index service's GET /v1/rephil adds the newest (src/services/rephilFeed.ts, mw-r9xo1pj.24: merged here, by episode, so a new one shows with no app release). The episodes he has heard are kept on the device (dailyStore.ts getHeard); the order is Settings > Daily > Morning RePhil order.
 import episodes from '../../../data/daily/morning-rephil.json';
-import { MORNING_REPHIL, backupDevotional, devotionalForDay, type Devotional } from './devotionals';
+import { MORNING_REPHIL, SLOT_IDS, backupDevotional, devotionalForDay, tickedDevotionals, type DrawSources, type Devotional, type SlotId, type SlotSettings } from './devotionals';
 
 export interface Episode {
   /** the share link's code: how the device remembers it was heard */
@@ -98,9 +98,15 @@ export const nextEpisode = (order: EpisodeOrder, heard: ReadonlySet<string>, lis
 export const hasUnheard = (heard: ReadonlySet<string>, list: readonly Episode[] = currentEpisodes()): boolean => list.some((e) => !isHeard(heard, e));
 
 /** The episode Today shows: the one kept for the day (what he played or Another chose) while it is in the list, even though it is heard now; else the next unheard one. */
-export function episodeForDay(order: EpisodeOrder, heard: ReadonlySet<string>, kept: string | undefined, list: readonly Episode[] = currentEpisodes()): Episode | undefined {
-  return (kept === undefined ? undefined : list.find((e) => isEpisode(e, kept))) ?? nextEpisode(order, heard, list);
+export function episodeForDay(order: EpisodeOrder, heard: ReadonlySet<string>, kept: string | undefined, list: readonly Episode[] = currentEpisodes(), taken: ReadonlySet<string> = NONE): Episode | undefined {
+  const own = kept === undefined ? undefined : list.find((e) => isEpisode(e, kept));
+  return (own && !taken.has(own.id) ? own : undefined) ?? nextEpisode(order, withTaken(heard, taken), list);
 }
+
+const NONE: ReadonlySet<string> = new Set();
+
+/** `heard` with the episodes `taken` by another slot's row: for choosing, they are as good as heard. */
+const withTaken = (heard: ReadonlySet<string>, taken: ReadonlySet<string>): ReadonlySet<string> => (taken.size === 0 ? heard : new Set([...heard, ...taken]));
 
 /** Another: the next unheard episode after `current` in `order`, going round to the start, never `current` itself; undefined when no other is unheard. */
 export function anotherEpisode(order: EpisodeOrder, heard: ReadonlySet<string>, current: string | undefined, list: readonly Episode[] = currentEpisodes()): Episode | undefined {
@@ -146,14 +152,50 @@ export interface TodaysDevotionalInput {
   /** whether Brookfield First is On there; absent reads as On */
   rephilOn?: boolean;
   list?: readonly Episode[];
+  /** the ids of the episodes another slot's row shows (mw-r9xo1pj.22): this one never takes them, for its own keeping or its next unheard one */
+  taken?: ReadonlySet<string>;
 }
 
 /** The devotional Today shows (mw-r9xo1pj.2): the day's devotional as devotionalForDay draws it, but with Logos Off, or 'Logos devotionals' Off, only Morning RePhil (a Logos book opens nothing then, so none is drawn or shown: undefined);
  *  Morning RePhil with no episode left to see is the backup devotional while Logos is On. A newly published episode in `list` takes over from the backup at once. */
-export function devotionalToday({ choice, ticked, date, pick, kept, heard, order, backup, logosOn, rephilOn = true, list = currentEpisodes() }: TodaysDevotionalInput): TodaysDevotional | undefined {
-  const devotional = devotionalForDay(choice, ticked, date, pick, hasUnheard(heard, list), { logos: logosOn, rephil: rephilOn });
+export function devotionalToday({ choice, ticked, date, pick, kept, heard, order, backup, logosOn, rephilOn = true, list = currentEpisodes(), taken = NONE }: TodaysDevotionalInput): TodaysDevotional | undefined {
+  const devotional = devotionalForDay(choice, ticked, date, pick, hasUnheard(withTaken(heard, taken), list), { logos: logosOn, rephil: rephilOn });
   if (devotional.kind !== 'rephil') return logosOn ? { devotional } : undefined;
-  const episode = episodeForDay(order, heard, kept, list);
+  const episode = episodeForDay(order, heard, kept, list, taken);
   if (episode) return { devotional, episode };
   return logosOn ? { devotional: backupDevotional(backup), backup: true } : { devotional: MORNING_REPHIL };
+}
+
+
+/** What one slot keeps for the day (src/data/daily/dailyStore.ts SlotDay): Another's devotional and the episode kept. */
+export interface SlotKept {
+  pick?: string;
+  rephil?: string;
+}
+
+/** What Today draws for each slot that is On (mw-r9xo1pj.22): the slot's devotional as devotionalToday gives it, and two slots on Morning RePhil never show the same episode: an episode a slot keeps for the day (played, or
+ *  Another's choice) is its own first, in the order Morning, Midday, Evening, and each of the others takes the next unheard one after the episodes already shown. A slot Off, or that draws nothing (Logos Off, a Logos book
+ *  chosen), is not in the answer. */
+export function devotionalsToday({ slots, kept, date, heard, sources, list = currentEpisodes() }: { slots: Record<SlotId, SlotSettings>; kept: Partial<Record<SlotId, SlotKept>>; date: Date; heard: ReadonlySet<string>; sources: DrawSources; list?: readonly Episode[] }): Partial<Record<SlotId, TodaysDevotional>> {
+  const input = (id: SlotId, taken: ReadonlySet<string>): TodaysDevotionalInput => {
+    const slot = slots[id];
+    return { choice: slot.choice, ticked: tickedDevotionals(slot.draw), date, pick: kept[id]?.pick, kept: kept[id]?.rephil, heard, order: slot.order, backup: slot.backup, logosOn: sources.logos, rephilOn: sources.rephil, list, taken };
+  };
+  const on = SLOT_IDS.filter((id) => slots[id].on);
+  // first the episodes the slots keep: the earlier slot has it, a later one that kept the same lets it go
+  const owner = new Map<string, SlotId>();
+  const shown: Partial<Record<SlotId, TodaysDevotional>> = {};
+  for (const id of on) {
+    const one = devotionalToday(input(id, NONE));
+    const own = one?.episode !== undefined && kept[id]?.rephil !== undefined && isEpisode(one.episode, kept[id]?.rephil) ? one.episode : undefined;
+    if (own && !owner.has(own.id)) owner.set(own.id, id);
+  }
+  const takenFor = (id: SlotId): ReadonlySet<string> => new Set([...owner].filter(([, who]) => who !== id).map(([episode]) => episode));
+  for (const id of on) {
+    const one = devotionalToday(input(id, takenFor(id)));
+    if (!one) continue;
+    shown[id] = one;
+    if (one.episode && !owner.has(one.episode.id)) owner.set(one.episode.id, id);
+  }
+  return shown;
 }

@@ -1,15 +1,15 @@
 // src/today/Today.tsx — Today (#/today, mw-1fwagb.5, the grilling mw-6ww.126): the day's pieces in one list, each a tap into its drill or Logos: Review (n due, opens Review), Memorize (n verses due, a tap starts the longest overdue verse's session; pick verses in a list while none is memorized), the
 // reading plan's next chapter (Read, Listen in Audible; Logos is reached by selecting a passage, mw-5r3p30.1214), the day's Psalms and Proverbs (src/data/daily/psalmsProverbs.ts, each Read in Lampas where Lampas holds the chapter, which is every one; a chapter it did not hold would keep Open in Logos), and today's
-// devotional (opens Logos at the day, or is the day's Morning RePhil episode with a Watch link, mw-qtu3zvz.15, that plays it in Lampas's sermon player, mw-r9xo1pj.28). A piece shows only while its Settings > Daily switch is On AND the settings it rests on are (Listen in Audible needs an
+// devotional (opens Logos at the day, or is the day's Morning RePhil episode with a Watch link, mw-qtu3zvz.15, that plays it in Lampas's sermon player, mw-r9xo1pj.28): one row for each devotional slot that is On (Morning, Midday, Evening; mw-r9xo1pj.22), each with its own Seen and Another. A piece shows only while its Settings > Daily switch is On AND the settings it rests on are (Listen in Audible needs an
 // Audio Bible). A tap on the plan's place opens src/plan/PlacePicker.tsx, where he says where he is (I'm at the Reader's chapter, or Pick a place), with Undo for a few seconds. With Tick boxes On each piece has a box HE ticks (nothing ticks by itself, not even by opening the link); Off, Today is a plain list of links. A link tap is also kept as
 // 'opened' for the local date (dailyStore.ts). With nothing On, Today explains what it could hold, each with a link to the Settings row that turns it on; once he changes a Daily row
 // that explanation is not shown again (an empty Today then names only where to choose). The day is the LOCAL date, read again when the app comes back to the front; Review's and Memorize's day figures are asked again then too, and at his local midnight (useLatestLiveQuery, mw-indx1x6.58).
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useState, type ReactNode } from 'react';
-import { MORNING_REPHIL_ID, RANDOM, canDrawAnother, tickedDevotionals } from '../data/daily/devotionals';
-import { clearHeard, getDay, getExplained, getHeard, localDate, markHeard, markOpened, markSeen, noteExplained, pickAnotherDevotional, pinEpisode, unmarkSeen, type SeenBefore } from '../data/daily/dailyStore';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { MORNING_REPHIL_ID, RANDOM, SLOT_IDS, SLOT_NAMES, canDrawAnother, slotPieceId, slotsLabelled, tickedDevotionals, type DevotionalSlots, type DrawSources, type SlotId } from '../data/daily/devotionals';
+import { clearHeard, getDay, getExplained, getHeard, keptOfDay, localDate, markHeard, markOpened, markSeen, noteExplained, pickAnotherDevotional, pinEpisode, unmarkSeen, type SeenBefore } from '../data/daily/dailyStore';
 import { useEpisodes } from './useEpisodes';
-import { anotherEpisode, devotionalToday, episodeDate, hasUnheard, serviceHasAnswered, type Episode, type EpisodeOrder, type TodaysDevotional } from '../data/daily/morningRephil';
+import { anotherEpisode, devotionalsToday, episodeDate, hasUnheard, serviceHasAnswered, type Episode, type EpisodeOrder, type TodaysDevotional } from '../data/daily/morningRephil';
 import { dailyReadings, heldInLampas } from '../data/daily/psalmsProverbs';
 import { dayProgress, getLogosBibles, markChapterRead, ownedResources, unmarkChaptersRead } from '../data/repositories';
 import { useLatestLiveQuery } from '../data/useLatestLiveQuery';
@@ -32,7 +32,8 @@ import { offeredBibleFor } from '../library/bibleParts';
 import { audibleChapterLabel, audibleListen, audioBibleOf } from '../resources/audioBible';
 import { armFallback } from '../resources/openApp';
 import { HeaderButton, ScreenHeader } from '../ScreenHeader';
-import { dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, useMorningSlot } from '../settings/definitions/daily';
+import { dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting } from '../settings/definitions/daily';
+import { useSlots } from '../settings/devotionalSlots';
 import { audioBibleSetting } from '../settings/definitions/audioBible';
 import { useDrawSources } from '../settings/devotionalSources';
 import { openSetting } from '../settings/link';
@@ -353,19 +354,34 @@ function StartAgain({ date, label, className }: { date: string; label: string; c
 /** What Seen did, for a few seconds: Undo takes the episode back (mw-r9xo1pj.10). */
 const UNDO_MS = 8000;
 interface SeenUndo {
+  slot: SlotId;
   date: string;
   id: string;
   title: string;
   before: SeenBefore;
 }
 
-/** Morning RePhil's episode for the day (mw-qtu3zvz.15): its title (the number the church prints), its date and Watch. Watch plays it in Lampas's sermon player, as a sermon's row does (mw-r9xo1pj.28; the
+/** What names a slot's row: its slot's name above the title, while Today names its rows by slot (more than one On, or one that is not Morning; slotsLabelled). */
+function SlotName({ slot, labelled }: { slot: SlotId; labelled: boolean }) {
+  return labelled ? <span data-slot-name className="px-3 pt-1 text-sm font-medium text-muted">{SLOT_NAMES[slot]}</span> : null;
+}
+
+/** What one slot's row is told about the others: the episodes their rows show now (this one never takes them) and `keep`, which keeps each of them as its slot's own when this row moves, so the other rows stay where they are. */
+interface Around {
+  taken: ReadonlySet<string>;
+  keep: Partial<Record<SlotId, string>>;
+}
+
+/** A slot's episode for the day (mw-qtu3zvz.15): its title (the number the church prints), its date and Watch. Watch plays it in Lampas's sermon player, as a sermon's row does (mw-r9xo1pj.28; the
  *  link stays for a long press); an episode whose link the player cannot read says 'Watch on the web' and opens it in the browser. Playing it keeps it heard on this device (never offered again), and Seen
- *  does the same without playing, so Today moves on to the next episode (mw-r9xo1pj.2). With every episode seen and no backup to open (Logos Off) it says so and offers to start again. */
-function RephilEpisode({ ticks, episode, heard, choice, order, onSeen }: { ticks: Ticks; episode: Episode | undefined; heard: ReadonlySet<string>; choice: string; order: EpisodeOrder; onSeen: (undo: SeenUndo) => void }) {
+ *  does the same without playing, so this row moves on to the next episode (mw-r9xo1pj.2), and no other row moves with it (mw-r9xo1pj.22). With every episode seen and no backup to open (Logos Off) it says so and offers to start again. */
+function RephilEpisode({ ticks, slot, labelled, episode, heard, choice, order, around, onSeen }: { ticks: Ticks; slot: SlotId; labelled: boolean; episode: Episode | undefined; heard: ReadonlySet<string>; choice: string; order: EpisodeOrder; around: Around; onSeen: (undo: SeenUndo) => void }) {
+  const piece = slotPieceId(slot);
+  const name = <SlotName slot={slot} labelled={labelled} />;
   if (!episode) {
     return (
-      <Piece id="devotional" label="Morning RePhil" ticks={ticks}>
+      <Piece id={piece} label={labelled ? `${SLOT_NAMES[slot]}: Morning RePhil` : 'Morning RePhil'} ticks={ticks}>
+        {name}
         <div className="flex min-w-0 flex-1 flex-col justify-center px-3 py-2">
           <span className="text-lg font-medium">Morning RePhil</span>
           <span className="text-base text-muted">
@@ -378,18 +394,20 @@ function RephilEpisode({ ticks, episode, heard, choice, order, onSeen }: { ticks
       </Piece>
     );
   }
-  const other = choice === MORNING_REPHIL_ID ? anotherEpisode(order, heard, episode.id) : undefined;
+  const unavailable = new Set([...heard, ...around.taken]);
+  const other = choice === MORNING_REPHIL_ID ? anotherEpisode(order, unavailable, episode.id) : undefined;
   const row = episodeRow(episode);
   const plays = videoOfRow(row) !== undefined;
   return (
-    <Piece id="devotional" label={episode.title} ticks={ticks}>
+    <Piece id={piece} label={labelled ? `${SLOT_NAMES[slot]}: ${episode.title}` : episode.title} ticks={ticks}>
+      {name}
       <a
         href={episode.share}
         target="_blank"
         rel="noopener noreferrer"
         onClick={(event) => {
-          void markOpened(ticks.date, 'devotional');
-          void markHeard(ticks.date, episode.id);
+          void markOpened(ticks.date, piece);
+          void markHeard(ticks.date, episode.id, slot);
           if (!plays) return;
           event.preventDefault();
           openSermon(row);
@@ -400,11 +418,11 @@ function RephilEpisode({ ticks, episode, heard, choice, order, onSeen }: { ticks
         <span className="text-sm text-muted">{`${plays ? 'Watch' : 'Watch on the web'} · ${episodeDate(episode.date)}`}</span>
       </a>
       <div className="flex gap-2 px-2 pb-1">
-        <button type="button" onClick={() => oneTap('rephil-seen', () => void markSeen(ticks.date, episode.id).then((before) => onSeen({ date: ticks.date, id: episode.id, title: episode.title, before })))} className={ACTION}>
+        <button type="button" onClick={() => oneTap(`rephil-seen:${slot}`, () => void markSeen(ticks.date, episode.id, slot, around.keep).then((before) => onSeen({ slot, date: ticks.date, id: episode.id, title: episode.title, before })))} className={ACTION}>
           Seen
         </button>
         {other ? (
-          <button type="button" aria-label="Another episode" onClick={() => oneTap('rephil-another', () => void pinEpisode(ticks.date, other.id))} className={ACTION}>
+          <button type="button" aria-label="Another episode" onClick={() => oneTap(`rephil-another:${slot}`, () => void pinEpisode(ticks.date, other.id, slot, around.keep))} className={ACTION}>
             Another
           </button>
         ) : null}
@@ -413,8 +431,55 @@ function RephilEpisode({ ticks, episode, heard, choice, order, onSeen }: { ticks
   );
 }
 
-function DevotionalPiece({ ticks, today, heard, shown }: { ticks: Ticks; today: Date; heard: ReadonlySet<string>; shown: TodaysDevotional }) {
-  const morning = useMorningSlot();
+/** One slot's row: the devotional it draws, its own Seen and Another. */
+function SlotRow({ ticks, today, heard, slot, labelled, shown, settings, sources, around, onSeen }: { ticks: Ticks; today: Date; heard: ReadonlySet<string>; slot: SlotId; labelled: boolean; shown: TodaysDevotional; settings: DevotionalSlots[SlotId]; sources: DrawSources; around: Around; onSeen: (undo: SeenUndo) => void }) {
+  const { choice, draw, order } = settings;
+  const piece = slotPieceId(slot);
+  const ticked = tickedDevotionals(draw);
+  const rephil = hasUnheard(new Set([...heard, ...around.taken]));
+  const { devotional } = shown;
+  const another = canDrawAnother(devotional.id, ticked, rephil, sources);
+  const link = devotionalLink(devotional.id, today);
+  const draws = (): void => void pickAnotherDevotional(ticks.date, devotional.id, ticked, undefined, rephil, sources, slot, around.keep);
+  if (devotional.kind === 'rephil') {
+    return (
+      <>
+        <RephilEpisode ticks={ticks} slot={slot} labelled={labelled} episode={shown.episode} heard={heard} choice={choice} order={order} around={around} onSeen={onSeen} />
+        {choice === RANDOM && another ? (
+          <li className="px-2 pb-1">
+            <button type="button" aria-label="Another devotional" data-slot={slot} onClick={() => oneTap(`devotional-another:${slot}`, draws)} className={ACTION}>
+              Another devotional
+            </button>
+          </li>
+        ) : null}
+      </>
+    );
+  }
+  return (
+    <Piece id={piece} label={labelled ? `${SLOT_NAMES[slot]}: ${devotional.title}` : devotional.title} ticks={ticks}>
+      <SlotName slot={slot} labelled={labelled} />
+      <a href={link.url} data-fallback={link.fallback} onClick={() => { void markOpened(ticks.date, piece); armFallback(link.fallback); }} className={LINK}>
+        <span className="text-lg font-medium text-accent">{devotional.title}</span>
+        <span className="text-sm text-muted">{devotional.author ? `${devotional.author} · Open in Logos` : 'Open in Logos'}</span>
+      </a>
+      {choice === RANDOM && !shown.backup && another ? (
+        <div className="px-2 pb-1">
+          <button type="button" aria-label="Another devotional" data-slot={slot} onClick={() => oneTap(`devotional-another:${slot}`, draws)} className={ACTION}>
+            Another
+          </button>
+        </div>
+      ) : null}
+      {shown.backup ? (
+        <div className="px-2 pb-1">
+          <StartAgain date={ticks.date} label="Start Morning RePhil again" className={ACTION} />
+        </div>
+      ) : null}
+    </Piece>
+  );
+}
+
+/** The Devotional section: one row for each slot that is On and draws something, in the order Morning, Midday, Evening, all day, each with its own Seen and Another (mw-r9xo1pj.22). */
+function DevotionalPiece({ ticks, today, heard, shown, slots }: { ticks: Ticks; today: Date; heard: ReadonlySet<string>; shown: Partial<Record<SlotId, TodaysDevotional>>; slots: DevotionalSlots }) {
   const sources = useDrawSources();
   const [undo, setUndo] = useState<SeenUndo | undefined>(undefined);
   useEffect(() => {
@@ -422,62 +487,35 @@ function DevotionalPiece({ ticks, today, heard, shown }: { ticks: Ticks; today: 
     const timer = setTimeout(() => setUndo(undefined), UNDO_MS);
     return () => clearTimeout(timer);
   }, [undo]);
-  if (morning === undefined || sources === undefined) return null;
-  const { choice, draw, order } = morning;
-  const undoRow = undo ? (
-    <li className="flex items-center gap-2 px-3 py-1">
-      <span className="min-w-0 flex-1 text-base text-muted">{`Seen: ${undo.title}`}</span>
-      <button type="button" onClick={() => oneTap('rephil-undo', () => { setUndo(undefined); void unmarkSeen(undo.date, undo.id, undo.before); })} className={ACTION}>
-        Undo
-      </button>
-    </li>
-  ) : null;
-  const ticked = tickedDevotionals(draw);
-  const rephil = hasUnheard(heard);
-  const { devotional } = shown;
-  const another = canDrawAnother(devotional.id, ticked, rephil, sources);
-  const link = devotionalLink(devotional.id, today);
-  if (devotional.kind === 'rephil') {
-    return (
-      <section aria-label="Devotional">
-        <h2 className={HEADING}>Devotional</h2>
-        <List>
-          <RephilEpisode ticks={ticks} episode={shown.episode} heard={heard} choice={choice} order={order} onSeen={setUndo} />
-          {undoRow}
-          {choice === RANDOM && another ? (
-            <li className="px-2 pb-1">
-              <button type="button" aria-label="Another devotional" onClick={() => oneTap('devotional-another', () => void pickAnotherDevotional(ticks.date, devotional.id, ticked, undefined, rephil, sources))} className={ACTION}>
-                Another devotional
-              </button>
-            </li>
-          ) : null}
-        </List>
-      </section>
-    );
-  }
+  if (sources === undefined) return null;
+  const drawn = SLOT_IDS.filter((id) => shown[id] !== undefined);
+  const labelled = slotsLabelled(drawn);
+  const around = (slot: SlotId): Around => {
+    const others = drawn.filter((o) => o !== slot);
+    const keep: Partial<Record<SlotId, string>> = {};
+    for (const o of others) {
+      const episode = shown[o]?.episode;
+      if (episode) keep[o] = episode.id;
+    }
+    return { taken: new Set(Object.values(keep)), keep };
+  };
   return (
     <section aria-label="Devotional">
       <h2 className={HEADING}>Devotional</h2>
       <List>
-        <Piece id="devotional" label={devotional.title} ticks={ticks}>
-          <a href={link.url} data-fallback={link.fallback} onClick={() => { void markOpened(ticks.date, 'devotional'); armFallback(link.fallback); }} className={LINK}>
-            <span className="text-lg font-medium text-accent">{devotional.title}</span>
-            <span className="text-sm text-muted">{devotional.author ? `${devotional.author} · Open in Logos` : 'Open in Logos'}</span>
-          </a>
-          {choice === RANDOM && !shown.backup && another ? (
-            <div className="px-2 pb-1">
-              <button type="button" aria-label="Another devotional" onClick={() => oneTap('devotional-another', () => void pickAnotherDevotional(ticks.date, devotional.id, ticked, undefined, rephil, sources))} className={ACTION}>
-                Another
-              </button>
-            </div>
-          ) : null}
-          {shown.backup ? (
-            <div className="px-2 pb-1">
-              <StartAgain date={ticks.date} label="Start Morning RePhil again" className={ACTION} />
-            </div>
-          ) : null}
-        </Piece>
-        {undoRow}
+        {drawn.map((slot) => (
+          <Fragment key={slot}>
+            <SlotRow ticks={ticks} today={today} heard={heard} slot={slot} labelled={labelled} shown={shown[slot]!} settings={slots[slot]} sources={sources} around={around(slot)} onSeen={setUndo} />
+            {undo && undo.slot === slot ? (
+              <li className="flex items-center gap-2 px-3 py-1">
+                <span className="min-w-0 flex-1 text-base text-muted">{`Seen: ${undo.title}`}</span>
+                <button type="button" onClick={() => oneTap(`rephil-undo:${slot}`, () => { setUndo(undefined); void unmarkSeen(undo.date, undo.id, undo.before, slot); })} className={ACTION}>
+                  Undo
+                </button>
+              </li>
+            ) : null}
+          </Fragment>
+        ))}
       </List>
     </section>
   );
@@ -543,15 +581,15 @@ export function Today() {
   const tickBoxes = useSetting(dailyTicksSetting);
   const day = useLiveQuery(() => getDay(date), [date]);
   const heard = useLiveQuery(getHeard, []);
-  const morning = useMorningSlot();
+  const slots = useSlots();
   const episodes = useEpisodes();
-  // the devotional is a Logos book (drawn only while Logos is On, what he set is kept; mw-rfjjzd.23) or Morning RePhil, a web page that needs no Logos (mw-r9xo1pj.2). The Psalms and Proverbs read in Lampas, so Logos does not govern them
-  const todays =
-    morning === undefined || sources === undefined || day === undefined || heard === undefined
-      ? undefined
-      : devotionalToday({ choice: morning.choice, ticked: tickedDevotionals(morning.draw), date: today, pick: day.devotional, kept: day.rephil, heard, order: morning.order, backup: morning.backup, logosOn: sources.logos, rephilOn: sources.rephil, list: episodes });
-  const devotionalRead = morning !== undefined && sources !== undefined && day !== undefined && heard !== undefined;
-  const devotional = !devotionalRead ? undefined : todays === undefined ? 'off' : morning.on ? 'on' : 'off';
+  // each slot's devotional is a Logos book (drawn only while Logos is On, what he set is kept; mw-rfjjzd.23) or Morning RePhil, a web page that needs no Logos (mw-r9xo1pj.2). The Psalms and Proverbs read in Lampas, so Logos does not govern them
+  const devotionalRead = slots !== undefined && sources !== undefined && day !== undefined && heard !== undefined;
+  const todays = !devotionalRead ? undefined : devotionalsToday({ slots, kept: keptOfDay(day), date: today, heard, sources, list: episodes });
+  // what the empty Today offers to turn on: a devotional, when Morning's would draw one
+  const wouldDraw = !devotionalRead ? false : devotionalsToday({ slots: { ...slots, morning: { ...slots.morning, on: true } }, kept: keptOfDay(day), date: today, heard, sources, list: episodes }).morning !== undefined;
+  const drawn = todays === undefined ? [] : SLOT_IDS.filter((id) => todays[id] !== undefined);
+  const devotional = todays === undefined ? undefined : drawn.length > 0 ? 'on' : 'off';
   const scrollRef = useScrollMemory('today');
   const shown = [review, memorize, plan, psalms, devotional];
   const ready = !shown.includes(undefined) && tickBoxes !== undefined && day !== undefined && heard !== undefined;
@@ -561,7 +599,7 @@ export function Today() {
   const planView = usePlan()?.started;
   const planNext = planView?.next;
   const planName = planNext ? chapterName(planNext) : undefined;
-  const names = { plan: planName, devotional: todays?.devotional.title };
+  const names = { plan: planName, devotional: todays?.morning?.devotional.title, others: { midday: todays?.midday?.devotional.title, evening: todays?.evening?.devotional.title }, labelled: slotsLabelled(drawn) };
   useReportScreen({
     name: 'Today',
     facts: ready ? todayFacts({ date, on: COULD_HOLD.filter((_, i) => shown[i] === 'on').map((p) => p.name), opened: openedTitles(day.opened, names), plan: plan === 'on' ? planName : undefined, readToday: planView ? readRanges(planView.readOn(date)) : [] }) : [],
@@ -572,12 +610,12 @@ export function Today() {
       <ScreenHeader title="Today" back={<HeaderButton onClick={() => backTo('home')}>‹ Reader</HeaderButton>} action={<HeaderButton onClick={() => openSetting('dailyReview')}>Settings</HeaderButton>} />
       <main ref={scrollRef} className="screen min-h-0 flex-1 px-3">
         <div>
-          {!ready ? null : none ? <Nothing devotionalDrawn={todays !== undefined} /> : null}
+          {!ready ? null : none ? <Nothing devotionalDrawn={wouldDraw} /> : null}
           {ready && review === 'on' ? <ReviewPiece ticks={ticks} /> : null}
           {ready && memorize === 'on' ? <MemorizePiece ticks={ticks} /> : null}
           {ready && plan === 'on' ? <PlanPiece ticks={ticks} date={date} /> : null}
           {ready && psalms === 'on' ? <PsalmsPiece ticks={ticks} today={today} /> : null}
-          {ready && devotional === 'on' && todays ? <DevotionalPiece ticks={ticks} today={today} heard={heard} shown={todays} /> : null}
+          {ready && devotional === 'on' && todays && slots ? <DevotionalPiece ticks={ticks} today={today} heard={heard} shown={todays} slots={slots} /> : null}
         </div>
       </main>
     </>

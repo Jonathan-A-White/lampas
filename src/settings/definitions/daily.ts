@@ -1,7 +1,8 @@
 // Daily (Settings > Daily): which pieces Today holds (Review, Memorize, Plan chapter, Psalms and Proverbs, Devotional; all On to start), which devotional it shows (one of the
 // 37 in src/data/daily/devotionals.ts that are On in Your Logos library, or Random among those), and whether each piece has a box he ticks himself (On to start, PROVISIONAL). Today itself
 // is a later story (mw-1fwagb.5); these are the settings it reads.
-import type { SlotSettings } from '../../data/daily/devotionals';
+import { readKeptSlots } from '../../data/daily/dailyStore';
+import type { DevotionalSlots, SlotSettings } from '../../data/daily/devotionals';
 import { ALL_TICKED, DEFAULT_BACKUP, DEFAULT_DEVOTIONAL, DEVOTIONALS, MORNING_REPHIL, MORNING_REPHIL_ID, NONE_TICKED, RANDOM, tickedDevotionals, tickedText } from '../../data/daily/devotionals';
 import { DEFAULT_ORDER, type EpisodeOrder } from '../../data/daily/morningRephil';
 import { devotionalDraw, setDevotionalDraw } from '../../data/repositories/library';
@@ -237,4 +238,15 @@ export async function getMorningSlot(): Promise<SlotSettings> {
 /** The Morning slot, live; undefined until it has been read. */
 export function useMorningSlot(): SlotSettings | undefined {
   return useLiveQuery(getMorningSlot, []);
+}
+
+/** All three slots as they stand: Morning is today's single devotional, Midday and Evening are the kept record (src/data/daily/dailyStore.ts readKeptSlots). */
+export async function getSlots(): Promise<DevotionalSlots> {
+  const [morning, kept] = await Promise.all([getMorningSlot(), readKeptSlots()]);
+  return { morning, ...kept };
+}
+
+/** All three slots, live; undefined until they have been read. */
+export function useSlots(): DevotionalSlots | undefined {
+  return useLiveQuery(getSlots, []);
 }
