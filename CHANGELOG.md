@@ -1,5 +1,11 @@
 # What's new
 
+## 0.7.460
+_2026-12-01_
+- New: Ask the tutor for a sermon by its number or title (for example Spurgeon No. 783) and it gives you the link, from the sermon sources you have turned on.
+- Fixed: Twelve Genesis verses in the Septuagint that ran part of the next verse's English together now show those words under the verse they translate.
+- Fixed: In Joshua 8:18, "his" in "stretched out his hand" now opens the Greek word for "his", and "his spear" no longer points at it.
+
 ## 0.7.459
 _2026-12-01_
 - Fixed: In Isaiah 6:9, 'you shall not understand' and 'you shall not perceive' are each one tap that opens the verb, not two taps on the same word.

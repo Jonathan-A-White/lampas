@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.7.460",
+    "date": "2026-12-01",
+    "story": "mw-qtu3zvz.287",
+    "kind": "new",
+    "text": "Ask the tutor for a sermon by its number or title (for example Spurgeon No. 783) and it gives you the link, from the sermon sources you have turned on."
+  },
+  {
+    "version": "0.7.460",
+    "date": "2026-12-01",
+    "story": "mw-u2w5klk.349.209",
+    "kind": "fixed",
+    "text": "Twelve Genesis verses in the Septuagint that ran part of the next verse's English together now show those words under the verse they translate."
+  },
+  {
+    "version": "0.7.460",
+    "date": "2026-12-01",
+    "story": "mw-u2w5klk.349.213",
+    "kind": "fixed",
+    "text": "In Joshua 8:18, \"his\" in \"stretched out his hand\" now opens the Greek word for \"his\", and \"his spear\" no longer points at it."
+  },
+  {
     "version": "0.7.459",
     "date": "2026-12-01",
     "story": "mw-u2w5klk.349.212",
