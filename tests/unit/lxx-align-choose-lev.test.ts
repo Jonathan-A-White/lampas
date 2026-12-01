@@ -228,6 +228,12 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
     expect(wrong).toEqual([]);
   });
 
+  // mw-u2w5klk.349.210: the model pass's own chunks are judged by the table too (Lev 6:9 'it,' held the genitive αὐτοῦ of 'its')
+  it("gives no one-pronoun chunk of Leviticus 1 to 8, the model pass's included, an αὐτός of the wrong case or number", () => {
+    const wrong = [...withModel].flatMap(([n, chapter]) => chapter.verses.flatMap((verse) => pronounMisfits(`${n}:${verse.n}`, verse)));
+    expect(wrong).toEqual([]);
+  });
+
   // mw-u2w5klk.349.197: pronouns of the wrong number or case in Lev 4, 5, 7 and 8
   it.each([
     [4, 14, ['they', 'them']], [4, 20, ['it', 'he', 'they', 'them']], [4, 22, ['his']], [5, 8, ['them']], [5, 6, ['his']], [5, 15, ['his']], [7, 25, ['their', 'his']], [8, 7, ['him']],

@@ -8,13 +8,13 @@ Morpheus mapping: 4.
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | Leviticus 1 | 17 | 400 | 371 | 92.8% | 56.8% | 42 (10.5%) |
-| Leviticus 2 | 16 | 317 | 300 | 94.6% | 67.5% | 44 (13.9%) |
+| Leviticus 2 | 16 | 317 | 301 | 95.0% | 67.5% | 45 (14.2%) |
 | Leviticus 3 | 17 | 386 | 371 | 96.1% | 63.0% | 75 (19.4%) |
 | Leviticus 4 | 35 | 895 | 861 | 96.2% | 62.1% | 157 (17.5%) |
-| Leviticus 5 | 19 | 497 | 472 | 95.0% | 65.0% | 115 (23.1%) |
+| Leviticus 5 | 19 | 497 | 473 | 95.2% | 65.0% | 116 (23.3%) |
 | Leviticus 6 | 40 | 828 | 771 | 93.1% | 63.9% | 142 (17.1%) |
 | Leviticus 7 | 28 | 562 | 525 | 93.4% | 62.8% | 109 (19.4%) |
-| Leviticus 8 | 36 | 895 | 812 | 90.7% | 64.1% | 161 (18.0%) |
+| Leviticus 8 | 36 | 895 | 813 | 90.8% | 64.1% | 162 (18.1%) |
 | Leviticus 9 | 24 | 520 | 448 | 86.2% | 55.2% | — |
 | Leviticus 10 | 20 | 529 | 427 | 80.7% | 56.0% | — |
 | Leviticus 11 | 47 | 927 | 735 | 79.3% | 50.4% | — |
@@ -37,4 +37,4 @@ Morpheus mapping: 4.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Leviticus | 859 | 19,042 | 15,287 | 80.3% | 51.4% | 845 (4.4%) |
+| Leviticus | 859 | 19,042 | 15,290 | 80.3% | 51.4% | 848 (4.5%) |

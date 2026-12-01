@@ -7,9 +7,9 @@ Morpheus mapping: 4.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Joshua 1 | 18 | 440 | 419 | 95.2% | 70.0% | 99 (22.5%) |
+| Joshua 1 | 18 | 440 | 417 | 94.8% | 69.5% | 97 (22.0%) |
 | Joshua 2 | 24 | 582 | 551 | 94.7% | 65.3% | 89 (15.3%) |
-| Joshua 3 | 17 | 440 | 419 | 95.2% | 66.1% | 64 (14.5%) |
+| Joshua 3 | 17 | 440 | 417 | 94.8% | 65.7% | 62 (14.1%) |
 | Joshua 4 | 24 | 542 | 517 | 95.4% | 72.7% | 111 (20.5%) |
 | Joshua 5 | 15 | 384 | 368 | 95.8% | 67.4% | 74 (19.3%) |
 | Joshua 6 | 27 | 617 | 578 | 93.7% | 66.9% | 107 (17.3%) |
@@ -34,4 +34,4 @@ Morpheus mapping: 4.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Joshua | 656 | 14,815 | 12,409 | 83.8% | 58.7% | 902 (6.1%) |
+| Joshua | 656 | 14,815 | 12,405 | 83.7% | 58.7% | 898 (6.1%) |

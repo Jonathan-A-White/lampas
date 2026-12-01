@@ -7,10 +7,10 @@ Morpheus mapping: 4.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Deuteronomy 1 | 46 | 987 | 932 | 94.4% | 70.8% | 184 (18.6%) |
+| Deuteronomy 1 | 46 | 987 | 929 | 94.1% | 70.5% | 181 (18.3%) |
 | Deuteronomy 2 | 37 | 834 | 784 | 94.0% | 67.9% | 156 (18.7%) |
 | Deuteronomy 3 | 29 | 703 | 658 | 93.6% | 70.0% | 132 (18.8%) |
-| Deuteronomy 4 | 49 | 1,245 | 1,178 | 94.6% | 70.9% | 216 (17.3%) |
+| Deuteronomy 4 | 49 | 1,245 | 1,178 | 94.6% | 70.8% | 216 (17.3%) |
 | Deuteronomy 5 | 33 | 769 | 708 | 92.1% | 68.5% | 132 (17.2%) |
 | Deuteronomy 6 | 25 | 538 | 398 | 74.0% | 53.3% | — |
 | Deuteronomy 7 | 26 | 699 | 519 | 74.2% | 49.1% | — |
@@ -44,4 +44,4 @@ Morpheus mapping: 4.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Deuteronomy | 958 | 22,501 | 18,093 | 80.4% | 54.3% | 820 (3.6%) |
+| Deuteronomy | 958 | 22,501 | 18,090 | 80.4% | 54.3% | 817 (3.6%) |

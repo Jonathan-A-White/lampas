@@ -159,7 +159,7 @@ export function nameSimilarity(translit: string, english: string): number {
 
 /**
  * The pronoun-agreement table (mw-u2w5klk.349.207): each English personal pronoun, with the person it stands for, the cases of the Greek pronoun it may render, and its number (absent for 'you', which is either).
- * The subject pronouns (he, she, they, I, thou, we, ye) render a nominative; the possessives (his, its, their, my, thy, our, your, mine, thine) a genitive or a possessive adjective; the object pronouns
+ * The subject pronouns (he, she, they, I, thou, we, ye) render a nominative; the possessives (his, its, their, my, thy, our, your) a genitive or a possessive adjective, and mine and thine ('shall be mine', ἐμοί) a genitive or a dative; the object pronouns
  * (him, them, me, thee, us) any case but the nominative ('heard him' is a genitive, 'gave him' a dative, 'took him' an accusative); 'her' is a possessive or an object, so any case but the nominative;
  * 'it' is a subject or an object, so any case but the genitive ('its' has that).
  */
@@ -168,9 +168,9 @@ const PRONOUN_TABLE: Readonly<Record<string, { person: 1 | 2 | 3; cases: string;
   he: { person: 3, cases: 'N', number: 'S' }, she: { person: 3, cases: 'N', number: 'S' }, it: { person: 3, cases: 'NDA', number: 'S' }, they: { person: 3, cases: 'N', number: 'P' },
   his: { person: 3, cases: 'G', number: 'S' }, its: { person: 3, cases: 'G', number: 'S' }, their: { person: 3, cases: 'G', number: 'P' },
   her: { person: 3, cases: OBLIQUE, number: 'S' }, him: { person: 3, cases: OBLIQUE, number: 'S' }, them: { person: 3, cases: OBLIQUE, number: 'P' },
-  i: { person: 1, cases: 'N', number: 'S' }, me: { person: 1, cases: OBLIQUE, number: 'S' }, my: { person: 1, cases: 'G', number: 'S' }, mine: { person: 1, cases: 'G', number: 'S' },
+  i: { person: 1, cases: 'N', number: 'S' }, me: { person: 1, cases: OBLIQUE, number: 'S' }, my: { person: 1, cases: 'G', number: 'S' }, mine: { person: 1, cases: 'GD', number: 'S' },
   we: { person: 1, cases: 'N', number: 'P' }, us: { person: 1, cases: OBLIQUE, number: 'P' }, our: { person: 1, cases: 'G', number: 'P' },
-  thou: { person: 2, cases: 'N', number: 'S' }, thee: { person: 2, cases: OBLIQUE, number: 'S' }, thy: { person: 2, cases: 'G', number: 'S' }, thine: { person: 2, cases: 'G', number: 'S' },
+  thou: { person: 2, cases: 'N', number: 'S' }, thee: { person: 2, cases: OBLIQUE, number: 'S' }, thy: { person: 2, cases: 'G', number: 'S' }, thine: { person: 2, cases: 'GD', number: 'S' },
   ye: { person: 2, cases: 'N', number: 'P' }, you: { person: 2, cases: 'NGDA' }, your: { person: 2, cases: 'G' },
 };
 
@@ -179,9 +179,9 @@ export const isPronounWord = (letters: string): boolean => PRONOUN_TABLE[letters
 
 /**
  * Whether an English word may stand for a Greek word, as far as the personal pronouns go: an English pronoun of the table fits only a Greek personal pronoun (P-GSM, P-1GS, P-2NP) or possessive adjective
- * (S-1SGSN, read as the genitive of its person and number) of its person, case and number. An English word that is no pronoun of the table ('himself'), or a Greek word that is no personal pronoun, is not the table's to judge and fits.
+ * (S-1SGSN, read as the genitive of its person and number) of its person, case and number; `before`, the parse of the Greek word before it, lets 'it' after a preposition take a genitive and a subject pronoun after an infinitive take an accusative. An English word that is no pronoun of the table ('himself'), or a Greek word that is no personal pronoun, is not the table's to judge and fits.
  */
-export function pronounFits(parse: string, english: string): boolean {
+export function pronounFits(parse: string, english: string, before?: string): boolean {
   const row = PRONOUN_TABLE[english];
   if (!row) return true;
   const personal = /^P-(?:([12])([NGDA])([SP])|([NGDA])([SP])[MFN])$/.exec(parse);
@@ -192,7 +192,12 @@ export function pronounFits(parse: string, english: string): boolean {
   const person = personal[1] ? Number(personal[1]) : 3;
   const grammatical = personal[2] ?? personal[4];
   const number = personal[3] ?? personal[5];
-  return row.person === person && row.cases.includes(grammatical) && (row.number === undefined || row.number === number);
+  // what the Greek word before it makes of the case (the model pass's chunks only, see settlePronouns): 'it' is the object of a preposition ('burn on it', ἐπ᾽ αὐτοῦ, Lev 6:9), which governs the genitive as often as
+  // the dative or accusative; a subject pronoun is the accusative subject of the infinitive before it ('because they pursued', ἕνεκα τοῦ διῶξαι αὐτούς, Amo 1:11)
+  let cases = row.cases;
+  if (before === 'PREP' && english === 'it') cases += 'G';
+  if (before !== undefined && /^V-[0-9A-Z]*N$/.test(before) && row.cases === 'N') cases += 'A';
+  return row.person === person && cases.includes(grammatical) && (row.number === undefined || row.number === number);
 }
 
 // ---------------------------------------------------------------- the pairing
@@ -621,6 +626,9 @@ export function settleLords(verse: Verse): Verse {
 /** A Greek word the pronoun table judges: a personal pronoun (P-GSM, P-1GS, P-2NP) or a possessive adjective (S-1SGSN). */
 const isPersonal = (word: GreekWord): boolean => /^(P-([12][NGDA][SP]|[NGDA][SP][MFN])|S-[123][SP][NGDA][SP][MFN])$/.test(word.p);
 
+/** The parse of the Greek word before the one at `k` when the chunk is one the model pass cut (pronounFits `before`), else undefined: the aligner's own pairs are by place and get no such leave. */
+const contextOf = (verse: Verse, chunk: EnglishChunk, k: number): string | undefined => (chunk.y === 'model' ? verse.g[k - 1]?.p : undefined);
+
 /** The English pronoun of a chunk that is one word of the table ('his', 'him.'), or undefined. */
 const pronounOf = (chunk: EnglishChunk): string | undefined => {
   const words = chunk.t.split(/\s+/).filter(Boolean);
@@ -631,7 +639,7 @@ const pronounOf = (chunk: EnglishChunk): string | undefined => {
 /**
  * The English pronouns of a verse take the Greek pronouns they agree with (mw-u2w5klk.349.207, pronounFits). The aligner pairs by place and its gloss of αὐτός is 'he, him, his, she, her, it, its, they, them,
  * their', so a 'he' holds the genitive αὐτοῦ that belongs to the 'his' after it. Changing the pairing there would renumber the runs the model's rows are held to, so this runs after the rows, as settleLords does,
- * and never feeds lxx:align-choose (alignRuns). A chunk the aligner paired (y 'align') that is one English pronoun and holds one Greek pronoun it does not fit lets the Greek word go; then each Greek pronoun with no English
+ * and never feeds lxx:align-choose (alignRuns). A chunk the aligner paired (y 'align') or the model pass cut (y 'model', mw-u2w5klk.349.210: 'it,' on αὐτοῦ, Lev 6:9; 'your' on ἡμῶν, Deu 1:6) that is one English pronoun and holds one Greek pronoun it does not fit lets the Greek word go; then each Greek pronoun with no English
  * (the ones let go, and any the aligner left) takes the nearest English pronoun it fits that has no Greek: one a violation let go, or one the model settled as having no Greek ('them.' with αὐτοῖς let go from 'he');
  * a remainder of the aligner (y 'align?') is the model pass's to settle and is given nothing, so the runs a session reads keep their numbers. An English pronoun left with no Greek keeps its chunk with no Greek. A chunk keeps its `y`; one given a Greek word has `c` 0.4 (a guess by place).
  */
@@ -639,9 +647,9 @@ export function settlePronouns(verse: Verse): Verse {
   const letters = (chunk: EnglishChunk): string => pronounOf(chunk) ?? '';
   const violators = new Set<number>();
   verse.e.forEach((chunk, i) => {
-    if (chunk.y !== 'align' || chunk.g.length !== 1 || !pronounOf(chunk)) return;
+    if ((chunk.y !== 'align' && chunk.y !== 'model') || chunk.g.length !== 1 || !pronounOf(chunk)) return;
     const word = verse.g[chunk.g[0]];
-    if (word && isPersonal(word) && !pronounFits(word.p, letters(chunk))) violators.add(i);
+    if (word && isPersonal(word) && !pronounFits(word.p, letters(chunk), contextOf(verse, chunk, chunk.g[0]))) violators.add(i);
   });
   if (violators.size === 0) return verse;
   const held = new Set(verse.e.flatMap((chunk, i) => (violators.has(i) ? [] : chunk.g)));
@@ -656,7 +664,7 @@ export function settlePronouns(verse: Verse): Verse {
   });
   const placeOf = (index: number, count: number): number => (count > 1 ? index / (count - 1) : 0);
   const candidates = targets.flatMap((t) =>
-    free.filter((k) => pronounFits(verse.g[k].p, letters(verse.e[t]))).map((k) => ({ t, k, far: Math.abs(placeOf(t, verse.e.length) - placeOf(k, verse.g.length)) })),
+    free.filter((k) => pronounFits(verse.g[k].p, letters(verse.e[t]), contextOf(verse, verse.e[t], k))).map((k) => ({ t, k, far: Math.abs(placeOf(t, verse.e.length) - placeOf(k, verse.g.length)) })),
   );
   candidates.sort((a, b) => a.far - b.far || a.k - b.k || a.t - b.t);
   const given = new Map<number, number>();
@@ -670,7 +678,8 @@ export function settlePronouns(verse: Verse): Verse {
     if (given.has(i)) return { ...chunk, g: [given.get(i)!], c: 0.4 };
     if (violators.has(i)) {
       const released: EnglishChunk = { ...chunk, g: [] };
-      delete released.c;
+      // a chunk the model cut keeps the confidence it was given: it still says the model read this English as it is
+      if (chunk.y !== 'model') delete released.c;
       return released;
     }
     return chunk;
