@@ -419,6 +419,12 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'exo 6:17', tail: 'And the sons of Caath,', greek: 'exo 6:18' },
   { usfm: 'exo 11:9', head: 'And Moses went forth from Pharao with wrath.', greek: 'exo 11:8' },
   { usfm: 'exo 18:17', tail: 'You do not this thing rightly,', greek: 'exo 18:18' },
+  // Joshua 6:14 begins with the end of the Greek 6:13 (καὶ ὁ λοιπὸς ὄχλος ἅπας περιεκύκλωσε τὴν πόλιν ἐγγύθεν), 7:2 ends with the start of the Greek 7:3 (καὶ ἀνέβησαν οἱ ἄνδρες καὶ κατεσκέψαντο τὴν Γαί), 8:19 begins
+  // with the end of the Greek 8:18 (καὶ ἐξέτεινεν Ἰησοῦς τὴν χεῖρα αὐτοῦ, τὸν γαῖσον, ἐπὶ τὴν πόλιν) and 13:8 begins with the end of the Greek 13:7 (ἀπὸ τοῦ Ἰορδάνου ἕως τῆς θαλάσσης ... ἡ θάλασσα ἡ μεγάλη ὁριεῖ).
+  { usfm: 'jos 6:14', head: 'And all the rest of the multitude compassed the city six times from within a short distance,', greek: 'jos 6:13' },
+  { usfm: 'jos 7:2', tail: 'and the men went up and spied Gai.', greek: 'jos 7:3' },
+  { usfm: 'jos 8:19', head: 'And Joshua stretched out his hand and his spear toward the city,', greek: 'jos 8:18' },
+  { usfm: 'jos 13:8', head: 'From Jordan to the great sea westward you shall give it them: the great sea shall be the boundary.', greek: 'jos 13:7' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

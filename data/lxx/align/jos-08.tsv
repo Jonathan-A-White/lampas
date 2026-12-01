@@ -104,25 +104,24 @@ Jos.8:17	3	did	-		0.80
 Jos.8:17	4	they	-		0.80
 Jos.8:18	1	the	-		0.80
 Jos.8:18	2	forth	-		0.80
-Jos.8:18	3	spear	10,11		0.80
 Jos.8:18	3	that is	-		0.80
 Jos.8:18	4	I have	-		0.80
 Jos.8:18	5	into	22		0.80
 Jos.8:18	6	liers	29		0.80
 Jos.8:18	7	wait shall rise	-		0.80
 Jos.8:18	8	of	34		0.80
-Jos.8:19	1	Joshua stretched out his hand and his spear toward	-		0.80
-Jos.8:19	2	city, and the	-		0.80
-Jos.8:19	2	ambuscade	2		0.80
-Jos.8:19	2	rose	-		0.80
-Jos.8:19	3	of their	7		0.80
-Jos.8:19	4	they	-		0.80
-Jos.8:19	5	forth	-		0.80
-Jos.8:19	6	out his	14		0.80
-Jos.8:19	7	they	-		0.80
-Jos.8:19	8	into	18		0.80
-Jos.8:19	9	they	-		0.80
-Jos.8:19	10	and	-		0.80
+Jos.8:18	9	Joshua	39		0.80
+Jos.8:18	10	out his	-		0.80
+Jos.8:18	11	and	-		0.80
+Jos.8:18	12	spear toward	43,44,45		0.80
+Jos.8:19	1	ambuscade	2		0.80
+Jos.8:19	1	rose	-		0.80
+Jos.8:19	2	of their	7		0.80
+Jos.8:19	3	they	-		0.80
+Jos.8:19	4	out his	14		0.80
+Jos.8:19	5	they entered into	-		0.80
+Jos.8:19	6	they	-		0.80
+Jos.8:19	7	and	-		0.80
 Jos.8:20	1	when	-		0.80
 Jos.8:20	2	of	-		0.80
 Jos.8:20	3	round	-		0.80
@@ -208,3 +207,5 @@ Jos.8:5	fix	it shall come to pass	12		0.80
 Jos.8:5	fix	shall come forth	15		0.80
 Jos.8:14	fix	it came to pass	1		0.80
 Jos.8:28	fix	made it an uninhabited heap	7,8,12,13		0.80
+Jos.8:19	fix	came forth	11		0.80
+Jos.8:19	fix	they entered into	17,18		0.80
