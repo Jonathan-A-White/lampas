@@ -176,11 +176,13 @@ describe('the Settings screen', () => {
       { key: 'newWordsADay', value: '0' },
     ]);
     render(<SettingsScreen />);
-    const visible = visibleRows({ ...BOTH, weave: 'off', newWordsADay: '0' }, '').filter((row) => !isHomeRow(row) && !isSermonSourceRow(row));
+    const visible = visibleRows({ ...BOTH, weave: 'off', newWordsADay: '0', dailyDevotional: 'on' }, '').filter((row) => !isHomeRow(row) && !isSermonSourceRow(row)); // Morning devotional is On to start, so its Which devotional is drawn once the values are read
     const shown: string[] = [];
     for (const group of GROUPS) {
       await showSettingsGroup(group.id);
       const mine = visible.filter((row) => groupOf(row.section).id === group.id);
+      // the screen draws with no values until they are read (SettingsScreen's `values ?? {}`), where Which devotional is hidden: wait for it, so the list is compared with the rows drawn from the values
+      if (group.id === groupOf('daily').id) await waitFor(() => expect(drawn()).toContain('devotional'));
       await waitFor(() => expect(drawn()).toEqual(keys(mine)));
       shown.push(...drawn().map(String));
     }
