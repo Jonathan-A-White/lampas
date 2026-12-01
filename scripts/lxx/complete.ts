@@ -549,7 +549,7 @@ const DECLINED_CARDINALS: Readonly<Record<string, readonly string[]>> = {
   ἐνακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
 };
 /** A letter and the tick after it: the apostrophe (᾽ U+1FBD), the numeral sign (ʹ U+0374), the right quotation mark and a plain apostrophe. */
-const LETTER_WITH_TICK = /^([α-ωϛϙϟ])[᾽ʹʹ’']$/u;
+const LETTER_WITH_TICK = /^([α-ωϛϙϟϡ])[᾽ʹʹ’']$/u;
 
 /** The readings of a word that is one letter and a tick, the number it stands for: the cardinal and the ordinal (see LETTER_NUMERALS); none for any other word. `form` is any spelling. */
 export function numeralReadings(form: string): Array<{ lemma: string; morph: string }> {

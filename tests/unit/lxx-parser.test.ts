@@ -1425,6 +1425,7 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     // the hundreds are plural adjectives (Num.1:21#13 φ᾽, 26:31#12 χ᾽)
     expect(listed('φ᾽', [])).toEqual(expect.arrayContaining([nfc('πεντακόσιοι A-NPM'), nfc('πεντακόσιοι A-APN')]));
     expect(listed('χ᾽', [])).toContain(nfc('ἑξακόσιοι A-NPM'));
+    expect(listed('ϡ᾽', [])).toContain(nfc('ἐνακόσιοι A-NPM'));
     // the keraia, and a word that is not a lone letter, are as they were
     expect(listed('βʹ', [])).toContain(nfc('δύο A-NUI'));
     expect(listed('ἀπ᾽', [])).toEqual([]);
