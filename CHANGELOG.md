@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.459
+_2026-12-01_
+- Fixed: In Isaiah 6:9, 'you shall not understand' and 'you shall not perceive' are each one tap that opens the verb, not two taps on the same word.
+
 ## 0.7.458
 _2026-12-01_
 - Fixed: Tapping a whole-chapter link such as "Micah 5" in a tutor answer now shows the whole chapter, not just its first verse.
