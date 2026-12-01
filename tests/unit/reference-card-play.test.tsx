@@ -1,9 +1,11 @@
 // tests/unit/reference-card-play.test.tsx — the pop-up a Bible reference opens has Play (mw-9q8wp1.4): it reads the passage aloud through the passage player,
 // turns into Pause and Stop, on an Old Testament card as on a New Testament one (a book with no data says 'no Old Testament present', tests/unit/passage-player.test.ts); closing the card stops the reading.
 import 'fake-indexeddb/auto';
+import { readFileSync } from 'node:fs';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Chapter } from '../../src/data/chapter';
 import { db } from '../../src/data/db';
 import { clearBus } from '../../src/events/bus';
 import { ReferenceLink } from '../../src/markdown/ReferenceCard';
@@ -16,6 +18,8 @@ import { ASYNC_WAIT_MS } from '../support/timeouts';
 const timeout = ASYNC_WAIT_MS;
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { spokenReference } from '../../src/speech/spokenReference';
+
+const flat = (text: string): string => text.replace(/\s+/g, ' ').trim();
 
 let synth: FakeSynth;
 beforeEach(async () => {
@@ -100,6 +104,32 @@ describe('Play on an Old Testament card Lampas holds (mw-5r3p30.840)', () => {
     expect(synth.spoken[1].text).not.toContain('skipping');
     expect(within(card).getByRole('button', { name: 'Open' })).toBeInTheDocument();
   });
+});
+
+describe('a chapter with no verse (mw-fnvjof.17.372)', () => {
+  it("'Micah 5' opens a card headed 'Micah 5' holding every verse of the chapter, and its Play reads them all", async () => {
+    const card = await openCard('Micah 5', 'Micah 5', 'Micah 5');
+    const text = await vi.waitFor(() => {
+      const el = card.querySelector('[data-reference-text]');
+      expect(el).not.toBeNull();
+      return el as HTMLElement;
+    }, { timeout });
+    const chapter = JSON.parse(readFileSync('public/data/mic/5.json', 'utf8')) as Chapter;
+    const english = (n: number): string => flat(chapter.verses.find((v) => v.n === n)!.e.map((c) => c.t).join(' '));
+    // the verses are numbered in the text, the first through the last, and the last verse's words are there
+    expect(chapter.verses).toHaveLength(15);
+    expect(flat(text.textContent ?? '')).toContain(english(15).slice(0, 30));
+    expect([...text.querySelectorAll('sup')].map((s) => s.textContent)).toEqual(Array.from({ length: 15 }, (_, i) => String(i + 1)));
+    await userEvent.click(within(card).getByRole('button', { name: 'Play' }));
+    for (let i = 0; i < 2000 && getPassagePlayer().state !== 'idle'; i++) {
+      await vi.waitFor(() => expect(synth.speaking || getPassagePlayer().state === 'idle').toBe(true), { timeout });
+      if (synth.speaking) synth.finishAll();
+      await Promise.resolve();
+    }
+    const spoken = synth.spoken.map((s) => flat(s.text));
+    expect(spoken[0]).toBe(spokenReference('Micah 5'));
+    expect(spoken.some((line) => line.includes(english(15).slice(0, 30)))).toBe(true);
+  }, 60_000);
 });
 
 describe('closing the card', () => {

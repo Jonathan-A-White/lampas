@@ -1,9 +1,10 @@
 // src/lists/passageOf.ts — a listed reference as the passage player reads it (mw-9q8wp1.5): what PlayAllBar.tsx hands to src/speech/passagePlayer.ts. Pure.
+import { CANON_INDEX } from '../data/bookIndex';
 import { headingOf, type ListedReference } from '../nav/refsInText';
 import type { HeldPlace } from '../markdown/verseLinks';
 import type { PassageRef } from '../speech/passagePlayer';
 
-/** What the passage player reads for a reference: as the reference card heads and holds it (a chapter alone is its first verse); every book of the Bible is held (the Old Testament in English). */
+/** What the passage player reads for a reference: as the reference card heads and holds it (a chapter alone: the card shows it whole, the Share list's playableOf holds all its verses; memorize's passageOf is still its first verse); every book of the Bible is held (the Old Testament in English). */
 export function passageOf(r: ListedReference): { heading: string; held: HeldPlace } {
   const first = r.verse ?? 1;
   return {
@@ -17,5 +18,7 @@ export function passageOf(r: ListedReference): { heading: string; held: HeldPlac
 export function playableOf(r: ListedReference): PassageRef & { held: HeldPlace } {
   const passage = passageOf(r);
   if (r.verse !== undefined) return passage;
-  return { heading: headingOf(r), held: passage.held, through: r.lastChapter ?? r.chapter };
+  // the card it opens shows the first chapter whole, as the tutor's chapter links do (mw-fnvjof.17.372)
+  const verses = CANON_INDEX.books.find((b) => b.code === r.book)?.verses[r.chapter - 1];
+  return { heading: headingOf(r), held: { ...passage.held, last: verses ?? passage.held.last }, through: r.lastChapter ?? r.chapter };
 }

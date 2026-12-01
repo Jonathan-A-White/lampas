@@ -1,7 +1,7 @@
 Feature: A Bible reference in the tutor's answer opens a card first
   A reference the tutor writes ('Ps. 110', 'Heb 7:1-3', 'Romans 8:28') is a link. A tap opens a small card under it with the reference as its heading, the
   verse's text as the Reader draws it now (English in the Majority Standard Bible, the Weave, or Greek; tests/unit/reference-card-mode.test.tsx) and Open, which opens the reader on that verse's chapter with the verse brought to the top, never the Verse view. A tap outside the card or Back closes
-  it and nothing moves. A whole chapter shows its first verse. Whether Lampas holds a passage is read from the data it has, not from the testament: an Old Testament
+  it and nothing moves. A whole chapter is headed by the chapter alone and shows every verse of it. Whether Lampas holds a passage is read from the data it has, not from the testament: an Old Testament
   reference (Daniel 2:28-29) opens in the Reader like a New Testament one, and with Logos linked in Settings its card also has Open in Logos, in the Bible he chose there, second to Open.
   A book Lampas holds no data for says 'Not in Lampas yet', with Open in Logos or a link to Settings where Logos is linked, and no Open
   (tests/unit/reference-card-unheld.test.tsx; the books of the Apocrypha are the books the tutor can name that Lampas does not hold: tests/unit/apocrypha-references.test.tsx).
@@ -40,10 +40,10 @@ Feature: A Bible reference in the tutor's answer opens a card first
     Then no card is showing
     And the address is still where it was
 
-  Scenario: A whole chapter shows its first verse
+  Scenario: A whole chapter shows every verse of it
     Given a tutor answer says "See Hebrews 7 for the whole story."
     When he taps the link "Hebrews 7"
-    Then a card headed "Hebrews 7:1" shows the text "This Melchizedek was king of Salem"
+    Then a card headed "Hebrews 7" shows the text "This Melchizedek was king of Salem"
 
   Scenario: An Old Testament passage Lampas holds has Open, not "Not in Lampas yet"
     Given a tutor answer says "The mystery is told in Daniel 2:28-29 to the king."
