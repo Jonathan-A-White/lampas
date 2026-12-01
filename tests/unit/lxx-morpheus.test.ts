@@ -903,6 +903,17 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       for (const w of got) for (const c of w.candidates) expect(/^S-/.test(c.morph) && ['ἐγώ', 'σύ'].includes(c.lemma)).toBe(false);
     });
 
+    it.each([
+      ['ἐμοῦ', 'ἐγώ', 'S-1SGSN', 'ἐμός', 'ἐγώ P-1GS'],
+      ['σοῦ', 'σύ', 'S-2SGSN', 'σός', 'σύ P-2GS'],
+      ['ἡμῶν', 'ἐγώ', 'S-1PGPM', 'ἡμέτερος', 'ἐγώ P-1GP'],
+      ['ὑμῶν', 'σύ', 'S-2PGPM', 'ὑμέτερος', 'σύ P-2GP'],
+    ])('%s lists the personal pronoun’s genitive %s beside the possessive adjective (mw-u2w5klk.365, .389, .447)', (form, lemma, code, possessive, pronoun) => {
+      const [got] = completeReadings([pend('a', [cand(lemma, code, { support: 50 }), cand(possessive, code, { support: 3 })])], forms({ a: form }));
+      // the personal pronoun with the count TAGNT gave the possessive tag of its lemma, the possessive adjective under its own lemma and code
+      expect(got.candidates.map((c) => `${c.lemma} ${c.morph} ${c.support}`)).toEqual([`${pronoun} 50`, `${possessive} ${code} 3`]);
+    });
+
     it('a choice written when the listing offered ἐγώ S-1SGSN still settles the word, and ships the code it names (shipped choices change only with a model pass; mw-u2w5klk.393)', () => {
       const [word] = completeReadings([pend('Dan.8:2#9', [cand('ἐγώ', 'S-1SGSN', { support: 111 }), cand('ἐμός', 'S-1SGSN', { support: 3 })])], forms({ 'Dan.8:2#9': 'ἐμοῦ' }));
       for (const row of ['Dan.8:2#9\tS-1SGSN\tἐγώ\t', 'Dan.8:2#9\tS-1SGSN\t\t']) {
