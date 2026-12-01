@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.452
+_2026-12-01_
+- New: You can now ask the tutor to turn the Midday or Evening devotional on or off and to choose which devotional each one shows.
+
 ## 0.7.451
 _2026-12-01_
 - New: Today now shows a separate devotional for each of Morning, Midday and Evening that you have turned on, each with its own Seen and Another.
