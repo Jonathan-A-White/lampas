@@ -315,6 +315,22 @@ describe('lxx:choose', () => {
     ]);
   });
 
+  // Rut 3:10 #25: TAGNT's joined word 'CONJ + G5104' is one parsing of three whitespace-separated tokens; it read as parsing 'CONJ' with lemma '+ G5104' (story mw-u2w5klk.425)
+  it('reads a compound parsing (a joined word, "CONJ + G5104") as one parsing, with or without a lemma and a mark', () => {
+    const lines = parseModelLines(['Rut.3:10#25 CONJ + G5104', 'Rut.3:10#27 CONJ + G5104 εἴτε ?', 'Rut.3:10#28 P-1NS + G2532 ἐγώ guess', 'Rut.3:10#29 CONJ'].join('\n'));
+    expect(lines.offences).toEqual([]);
+    expect(lines.lines.map((l) => [l.ref, l.parsing, l.lemma, l.mark])).toEqual([
+      ['Rut.3:10#25', 'CONJ + G5104', '', ''],
+      ['Rut.3:10#27', 'CONJ + G5104', 'εἴτε', 'unsure'],
+      ['Rut.3:10#28', 'P-1NS + G2532', 'ἐγώ', 'guess'],
+      ['Rut.3:10#29', 'CONJ', '', ''],
+    ]);
+    const word: PendingWord = { ref: 'Rut.3:10#25', candidates: [{ lemma: 'εἴτε', morph: 'CONJ + G5104', support: 2, share: 1 }], notes: [] };
+    const checked = checkChoices([word], parseModelLines('Rut.3:10#25 CONJ + G5104').lines);
+    expect(checked.offences).toEqual([]);
+    expect(checked.rows[0]).toMatchObject({ parsing: 'CONJ + G5104', lemma: 'εἴτε', confidence: CONFIDENCE_CHOSEN });
+  });
+
   it('asks for the lemma when the candidates hold two for the parsing', () => {
     const word: PendingWord = {
       ref: 'Gen.1:5#1',

@@ -51,7 +51,7 @@ export const ROW_HEADER = [...CHOICES_HEADER, 'confidence', 'note'];
 
 const REF = /^[1-3A-Za-z]{3}\.\d+:\d+#\d+$/;
 
-/** The lines of a model session's file; `#` starts a comment line. A line that is not a reference and a parsing is an offence naming its number. */
+/** The lines of a model session's file; `#` starts a comment line. A parsing is one word, or a joined word's three (`CONJ + G5104`). A line that is not a reference and a parsing is an offence naming its number. */
 export function parseModelLines(text: string): { lines: ModelLine[]; offences: string[] } {
   const lines: ModelLine[] = [];
   const offences: string[] = [];
@@ -64,7 +64,10 @@ export function parseModelLines(text: string): { lines: ModelLine[]; offences: s
       const line = i + 1;
       if (!REF.test(t[0])) return void offences.push(`line ${line}: '${raw.trim()}' does not start with a reference like Gen.1:20#13`);
       if (t.length < 2) return void offences.push(`line ${line}: ${t[0]} has no parsing`);
-      let rest = t.slice(2);
+      // a joined word's parsing is three tokens, 'CONJ + G5104' (TAGNT's crasis, src/data/parseCode.ts JOINED): the listing prints it so and the line says it so
+      const joined = t[2] === '+' && /^G\d+$/.test(t[3] ?? '');
+      const parsing = joined ? t.slice(1, 4).join(' ') : t[1];
+      let rest = t.slice(joined ? 4 : 2);
       let mark: ChoiceMark = '';
       // `?` and `guess` end the line, in either order; guess is the weaker word
       for (;;) {
@@ -74,7 +77,7 @@ export function parseModelLines(text: string): { lines: ModelLine[]; offences: s
         else break;
         rest = rest.slice(0, -1);
       }
-      lines.push({ ref: t[0], parsing: t[1], lemma: rest.join(' ').normalize('NFC'), mark, line });
+      lines.push({ ref: t[0], parsing, lemma: rest.join(' ').normalize('NFC'), mark, line });
     });
   return { lines, offences };
 }
