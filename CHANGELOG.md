@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.450
+_2026-12-01_
+- New: The Martyn Lloyd-Jones row in Sermons now says "Likely" and names his published series on chapters those series cover.
+
 ## 0.7.448
 _2026-12-01_
 - New: Settings now has a Midday and an Evening devotional beside the Morning one, each with its own switch, choice and settings (Today shows them in the next update).
