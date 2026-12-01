@@ -6,6 +6,11 @@ Derived without a Morpheus cache: none.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 Samuel 1 | 28 | 734 | 563 | 76.7% | 49.0% | — |
+| 1 Samuel 2 | 36 | 849 | 649 | 76.4% | 51.9% | — |
+| 1 Samuel 3 | 21 | 459 | 378 | 82.4% | 57.7% | — |
+| 1 Samuel 4 | 22 | 579 | 440 | 76.0% | 51.6% | — |
+| 1 Samuel 5 | 12 | 392 | 313 | 79.8% | 54.3% | — |
 | 1 Samuel 6 | 21 | 593 | 467 | 78.8% | 53.1% | — |
 | 1 Samuel 7 | 17 | 443 | 386 | 87.1% | 65.0% | — |
 | 1 Samuel 8 | 22 | 451 | 358 | 79.4% | 51.0% | — |
@@ -28,4 +33,4 @@ Derived without a Morpheus cache: none.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Samuel | 487 | 11,845 | 9,397 | 79.3% | 53.2% | — |
+| 1 Samuel | 606 | 14,858 | 11,740 | 79.0% | 53.0% | — |
