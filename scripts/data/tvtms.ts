@@ -392,19 +392,33 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
 /**
  * A verse of LXX2012 with some words that render the Greek verse next to the one it stands at (a split verse number a verse map cannot move whole). `usfm` is the verse as `refOf` writes it, and `greek` the Greek verse the
  * words stand at. A `head` is the first words of the verse, which end the Greek verse `greek` before the one the map puts the verse at: they stand at the end of that verse's English, after its own. A `tail` is the last
- * words of the verse, which begin the Greek verse `greek` after the one the map puts the verse at: they stand at the start of that verse's English, before its own. englishByGreekVerse throws when the verse does not begin
- * (a head) or end (a tail) with the words, as the USFM has them.
+ * words of the verse, which begin the Greek verse `greek` after the one the map puts the verse at: they stand at the start of that verse's English, before its own. A `mid` is words from the MIDDLE of the verse
+ * (the one place they occur in it) that render another Greek verse; `at` says where they stand there: the 'end' of the Greek verse's English when it is before the verse's own, its 'start' when after. A verse may have a head and a tail
+ * (or several rows). englishByGreekVerse throws when the verse does not begin (a head) or end (a tail) with the words, or hold them once (a mid), as the USFM has them.
+ * This is the ONE verse-boundary table (mw-u2w5klk.349.208): the aligner (through englishByGreekVerse) and the sidecar check both read it, so a Brenton verse edge that holds the neighbouring Greek verse's English is a row here, not a leftover.
  * mw-u2w5klk.349.157 and .200, read against Swete's verses:
  * - Jonah 2:7: Brenton's 2:6 ends 'my head went down' and his 2:7 begins 'to the clefts of the mountains;', but Swete's 2:6 ends ἔδυ ἡ κεφαλή μου εἰς σχισμὰς ὀρέων, so the words belong at the Greek 2:6.
  * - Hosea 6:3 and 6:10 (the map puts Brenton's 6:3 at the Greek 6:2 and his 6:10 at the Greek 6:9): his 6:3 ends 'and shall know him:', Swete's καὶ γνωσόμεθα, the start of the Greek 6:3; his 6:10 ends 'in the house of Israel.',
  *   Swete's ἐν τῷ οἴκῳ τοῦ Ἰσραήλ, the start of the Greek 6:10.
  */
-export type Lxx2012Split = { usfm: string; greek: string } & ({ head: string; tail?: undefined } | { tail: string; head?: undefined });
+export type Lxx2012Split = { usfm: string; greek: string } & (
+  | { head: string; tail?: undefined; mid?: undefined; at?: undefined }
+  | { tail: string; head?: undefined; mid?: undefined; at?: undefined }
+  | { mid: string; at: 'end' | 'start'; head?: undefined; tail?: undefined }
+);
 
 export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'jon 2:7', head: 'to the clefts of the mountains;', greek: 'jon 2:6' },
   { usfm: 'hos 6:3', tail: 'and shall know him:', greek: 'hos 6:3' },
   { usfm: 'hos 6:10', tail: 'in the house of Israel.', greek: 'hos 6:10' },
+  // mw-u2w5klk.349.208 (Brenton's verse edge holds the neighbouring Greek verse), each read against Swete's verses:
+  // Genesis 47:4 holds, after its own 'we will dwell in the land of Gesem.', the English of the Greek 47:5 up to its last sentence (Κατοικείτωσαν ... ἤκουσεν Φαραὼ βασιλεὺς Αἰγύπτου).
+  { usfm: 'gen 47:4', tail: 'And Pharao said to Joseph, Let them dwell in the land of Gesem; and if you know that there are among them able men, make them overseers of my cattle. So Jacob and his sons came into Egypt, to Joseph; and Pharao, king of Egypt, heard of it.', greek: 'gen 47:5' },
+  // Exodus 6:17 ends 'And the sons of Caath,' (the Greek 6:18's καὶ υἱοὶ Καάθ), 11:9 begins 'And Moses went forth from Pharao with wrath.' (the end of the Greek 11:8: ἐξῆλθεν δὲ Μωυσῆς ἀπὸ Φαραὼ μετὰ θυμοῦ) and 18:17 ends
+  // 'You do not this thing rightly,' (the Greek 18:18's Οὐκ ὀρθῶς σὺ ποιεῖς τὸ ῥῆμα τοῦτο).
+  { usfm: 'exo 6:17', tail: 'And the sons of Caath,', greek: 'exo 6:18' },
+  { usfm: 'exo 11:9', head: 'And Moses went forth from Pharao with wrath.', greek: 'exo 11:8' },
+  { usfm: 'exo 18:17', tail: 'You do not this thing rightly,', greek: 'exo 18:18' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

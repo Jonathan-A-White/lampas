@@ -725,3 +725,21 @@ describe("LXX2012's Hosea 6:3 and 6:10 end with the first words of the next Gree
     expect(() => englishByGreekVerse(other, maps)).toThrow(/LXX2012_SPLITS expects the verse to end/);
   });
 });
+
+// mw-u2w5klk.349.208: a Brenton verse edge holds the English of the neighbouring Greek verse: the verse-boundary table LXX2012_SPLITS (a head, a tail or a mid row) stands those words at the Greek verse they render.
+describe("LXX2012's Genesis 47:4 ends with the English of the Greek 47:5", () => {
+  const genesis = parseUsfm(fixture('lxx2012-gen-47.usfm'));
+  const maps = buildMaps([]);
+  const text = (byGreek: ReturnType<typeof englishByGreekVerse>['byGreek'], ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' | ');
+  it('stands "And Pharao said to Joseph, Let them dwell ... heard of it." at the start of the Greek 47:5, before the English of 47:5', () => {
+    const { byGreek, placedAt } = englishByGreekVerse(genesis, maps);
+    expect(text(byGreek, 'gen 47:4')).toBe('And they said to Pharao, We are come to sojourn in the land, for there is no pasture for the flocks of your servants, for the famine has prevailed in the land of Chanaan; now then, we will dwell in the land of Gesem.');
+    expect(text(byGreek, 'gen 47:5')).toBe('And Pharao said to Joseph, Let them dwell in the land of Gesem; and if you know that there are among them able men, make them overseers of my cattle. So Jacob and his sons came into Egypt, to Joseph; and Pharao, king of Egypt, heard of it. | And Pharao spoke to Joseph, saying, Your father, and your brethren, are come to you.');
+    expect(placedAt.get('gen 47:4')).toBe('gen 47:4');
+  });
+  it('keeps the places of the supplied words on each side of the cut', () => {
+    const { byGreek } = englishByGreekVerse(genesis, maps);
+    expect(byGreek.get('gen 47:4')?.[0].supplied).toEqual([]);
+    expect(byGreek.get('gen 47:5')?.[0].supplied).toEqual([46, 47]);
+  });
+});
