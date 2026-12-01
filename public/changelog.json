@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.7.451",
+    "date": "2026-12-01",
+    "story": "mw-r9xo1pj.22",
+    "kind": "new",
+    "text": "Today now shows a separate devotional for each of Morning, Midday and Evening that you have turned on, each with its own Seen and Another."
+  },
+  {
+    "version": "0.7.451",
+    "date": "2026-12-01",
+    "story": "mw-5r3p30.1257",
+    "kind": "new",
+    "text": "In Choose a book, tapping the grey chapter number beside a book takes you straight to the chapter you last read there; tapping the book's name still shows its chapters."
+  },
+  {
+    "version": "0.7.451",
+    "date": "2026-12-01",
+    "story": "mw-qtu3zvz.280.24",
+    "kind": "new",
+    "text": "Allen Nolan's series on the Olivet Discourse now shows its two videos that name a passage in the Sermons sheet, on 1 and 2 Thessalonians."
+  },
+  {
     "version": "0.7.450",
     "date": "2026-12-01",
     "story": "mw-qtu3zvz.280.22",

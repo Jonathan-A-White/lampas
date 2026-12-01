@@ -1,5 +1,11 @@
 # What's new
 
+## 0.7.451
+_2026-12-01_
+- New: Today now shows a separate devotional for each of Morning, Midday and Evening that you have turned on, each with its own Seen and Another.
+- New: In Choose a book, tapping the grey chapter number beside a book takes you straight to the chapter you last read there; tapping the book's name still shows its chapters.
+- New: Allen Nolan's series on the Olivet Discourse now shows its two videos that name a passage in the Sermons sheet, on 1 and 2 Thessalonians.
+
 ## 0.7.450
 _2026-12-01_
 - New: The Martyn Lloyd-Jones row in Sermons now says "Likely" and names his published series on chapters those series cover.
