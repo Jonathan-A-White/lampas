@@ -27,6 +27,8 @@ import { copyChip, hebrewLinkLemma, mapChip, placeOf, sermonChip, verseChips, wo
 import { openMaps } from './maps/openMaps';
 import { useMaps } from './maps/useMaps';
 import { useTalkSermons } from './sermons/useSermons';
+import { findSermon, type SermonQuery } from './sermons/forTutor';
+import { subscribe } from './events/bus';
 import type { MapRef } from './maps/types';
 import type { StudyResource } from './resources';
 import { useGreekInterest } from './settings/useGreekInterest';
@@ -61,6 +63,33 @@ function useStrongs(lemmas: string[]): Record<string, string> | undefined {
   }, [key]);
   return found?.key === key ? found.strongs : undefined;
 }
+
+/** The sermons the answer's `find-sermon` links name (mw-qtu3zvz.287), looked up in the sermon sources that are On: by the link's place in `links`, the row or null for none; undefined until every one is looked up.
+ *  It looks again when a sermon source or Logos is switched. */
+function useFoundSermons(links: AnswerLink[]): Map<number, LinkRow | null> | undefined {
+  const queries = links.flatMap((link, i) => (link.kind === 'find-sermon' ? [[i, link.find] as const] : []));
+  const [switches, setSwitches] = useState(0);
+  useEffect(() => subscribe('setting-changed', (event) => (event.key.startsWith('sermons.') || event.key === 'resource.logos') && setSwitches((n) => n + 1)), []);
+  const key = `${JSON.stringify(queries)}|${switches}`;
+  const [found, setFound] = useState<{ key: string; rows: Map<number, LinkRow | null> }>();
+  useEffect(() => {
+    if (queries.length === 0) return;
+    let live = true;
+    void Promise.all(queries.map(async ([i, find]) => [i, (await findSermon(find)) ?? null] as const)).then((pairs) => {
+      if (live) setFound({ key, rows: new Map(pairs) });
+    });
+    return () => {
+      live = false;
+    };
+    // `key` stands for `queries`
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  if (queries.length === 0) return new Map();
+  return found?.key === key ? found.rows : undefined;
+}
+
+/** What a `find-sermon` link asked for, in his words: 'Spurgeon No. 99999', 'Saintly Deathbeds'. */
+const askedOf = (find: SermonQuery): string => [find.source, find.number === undefined ? undefined : `No. ${find.number.replace(/^(?:no\.?|number|#)\s*/i, '')}`, find.title].filter((part) => part).join(' ');
 
 const CHIP = 'inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line px-3 text-base font-medium text-accent active:bg-line';
 
@@ -175,6 +204,8 @@ export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDraw
   const mapCards = useMaps(place && shown.some((l) => l.kind === 'map') ? place : null);
   // the sermons the tutor was told of (the talk's verse, else its chapter) are read only for an answer that links one
   const sermonRows = useTalkSermons(place && shown.some((l) => l.kind === 'sermon') ? { book: place.book, chapter: place.chapter, ...(verse === undefined ? {} : { from: verse }) } : null);
+  // the sermons he named by number or title that the talk's own rows may not hold are looked up in the sermon sources that are On
+  const named = useFoundSermons(shown);
   const strongs = useStrongs(shown.flatMap((l) => (l.kind === 'word' ? [l.lemma.normalize('NFC')] : [])));
   const [missing, setMissing] = useState<StudyResource | null>(null);
   // the table a paradigm chip opened as a layer over a run
@@ -186,8 +217,11 @@ export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDraw
   if (!chosen || bibles === undefined || owned === undefined || works === undefined || shelf === undefined || !strongs || level === undefined) return null;
   if (place && shown.some((l) => l.kind === 'map') && mapCards === undefined) return null;
   if (place && shown.some((l) => l.kind === 'sermon') && sermonRows === undefined) return null;
+  if (named === undefined) return null;
 
   const groups: Group[] = [];
+  // what he named that no sermon source that is On holds: said under the answer, since the tutor cannot know it (mw-qtu3zvz.287)
+  const missed: string[] = [];
   for (const [i, link] of shown.entries()) {
     if (link.kind === 'word') {
       const lemma = link.lemma.normalize('NFC');
@@ -208,6 +242,10 @@ export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDraw
     } else if (link.kind === 'sermon') {
       const found = place && sermonRows ? sermonChip(link.sermon, sermonRows) : null;
       if (found) groups.push({ key: `${i}`, name: found.row.title, greek: false, sermon: { label: found.label, opensIn: openedRow(found.row).opensIn, open: openedRow(found.row).open, row: openedRow(found.row) }, chips: [] });
+    } else if (link.kind === 'find-sermon') {
+      const row = named.get(i);
+      if (row) groups.push({ key: `${i}`, name: row.title, greek: false, sermon: { label: `Sermon: ${row.title} ↗`, opensIn: openedRow(row).opensIn, open: openedRow(row).open, row: openedRow(row) }, chips: [] });
+      else missed.push(askedOf(link.find));
     } else if (link.kind === 'copy' || link.kind === 'share') {
       // a reference Lampas has no text for (the Apocrypha, a chapter the book lacks) draws nothing
       const found = copyChip(link.kind, link.reference);
@@ -223,10 +261,16 @@ export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDraw
   }
   const drawn = groups.filter((g) => g.reader || g.setting || g.paradigm || g.map || g.sermon || g.copy || (g.hebrew && onWord) || g.chips.length > 0);
   // every lookup has answered and no chip is left: draw nothing a reader sees, only a hidden mark that the lookups are done, so a test waits on it rather than on a clock
+  const note = missed.length > 0 ? (
+    <p data-tutor-link-missed className="mt-2 break-words text-base text-muted">
+      No sermon found for {missed.map((asked) => `“${asked}”`).join(', ')} in the sermon sources that are On.
+    </p>
+  ) : null;
   if (drawn.length === 0) return (
     <>
       <span hidden data-tutor-links-done />
       <Drawn count={0} onDrawn={onDrawn} />
+      {note}
     </>
   );
 
@@ -368,6 +412,7 @@ export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDraw
           </li>
         ))}
       </ul>
+      {note}
       {missing ? (
         <AppMissingSheet
           app={missing.name}

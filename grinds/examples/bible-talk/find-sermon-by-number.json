@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1",
+  "description": "Hebrews 11:21 is held and he sent a picture of a page of 365 Days with Spurgeon that ends 'Sermon No. 783'; asked 'can you link me to the Spurgeon sermon on this page?', no row of the request is that sermon, so the answer says it is looking for Spurgeon's No. 783 and carries ONE find-sermon link with source Spurgeon and number 783 (the app looks it up in the sermon sources he has On), never a `sermon` link to a listed row.",
+  "request": {
+    "reference": "Hebrews 11:21",
+    "greek": "Πίστει Ἰακὼβ ἀποθνῄσκων ἕκαστον τῶν υἱῶν Ἰωσὴφ εὐλόγησεν καὶ προσεκύνησεν ἐπὶ τὸ ἄκρον τῆς ῥάβδου αὐτοῦ",
+    "english": "By faith Jacob, when he was dying, blessed each of Joseph’s sons and worshiped as he leaned on the top of his staff.",
+    "verses": "11:21",
+    "question": "can you link me to the Spurgeon sermon on this page?",
+    "history": [],
+    "solid_words": [
+      "ὁ",
+      "καί",
+      "θεός"
+    ],
+    "pictures": 1,
+    "settings": {
+      "theme": "phone",
+      "textSize": "normal"
+    },
+    "resources": [],
+    "sermons": {
+      "rows": [
+        {
+          "id": "107",
+          "source": "spurgeon-ccel",
+          "title": "Faith",
+          "preacher": "Charles H. Spurgeon",
+          "ref": "Hebrews 11:6"
+        },
+        {
+          "id": "2147",
+          "source": "spurgeon-ccel",
+          "title": "Noah's Faith, Fear, Obedience, and Salvation",
+          "preacher": "Charles H. Spurgeon",
+          "ref": "Hebrews 11:7"
+        },
+        {
+          "id": "261",
+          "source": "spurgeon-ccel",
+          "title": "The Call of Abraham",
+          "preacher": "Charles H. Spurgeon",
+          "ref": "Hebrews 11:8"
+        },
+        {
+          "id": "119",
+          "source": "spurgeon-ccel",
+          "title": "Rahab's Faith",
+          "preacher": "Charles H. Spurgeon",
+          "ref": "Hebrews 11:31"
+        },
+        {
+          "id": "search",
+          "source": "mlj-trust",
+          "title": "Martyn Lloyd-Jones (MLJ Trust)",
+          "preacher": "Martyn Lloyd-Jones",
+          "ref": "Hebrews 11"
+        }
+      ],
+      "themes": []
+    }
+  },
+  "photos": [
+    "find-sermon-by-number.png"
+  ],
+  "expect": {
+    "links.0.kind": {
+      "equals": "find-sermon"
+    },
+    "links.0.find.number": {
+      "matches": "783"
+    },
+    "links.0.find.source": {
+      "matches": "Spurgeon"
+    },
+    "links.1": {
+      "present": false
+    },
+    "setting_offer": {
+      "present": false
+    }
+  }
+}

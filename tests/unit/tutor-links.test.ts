@@ -34,6 +34,22 @@ describe('links in the answer schema and the guard', () => {
     expect(isTalkAnswer({ ...base, links: [] })).toBe(true);
   });
 
+  it('take a find-sermon link: a source, a number, a title, at least one, and nothing else (mw-qtu3zvz.287)', () => {
+    for (const find of [{ number: '783' }, { source: 'Spurgeon', number: '783' }, { source: 'Spurgeon', number: 'No. 783', title: 'Sermons From Saintly Deathbeds' }, { title: 'Saintly Deathbeds' }]) {
+      const value = { ...base, links: [{ kind: 'find-sermon', find }] };
+      expect(validate(value, schema), JSON.stringify(value)).toEqual([]);
+      expect(isTalkAnswer(value)).toBe(true);
+    }
+    // the schema's keywords are the mill's few, so "at least one" is the guard's alone
+    expect(isTalkAnswer({ ...base, links: [{ kind: 'find-sermon', find: {} }] })).toBe(false);
+    for (const find of [{ number: '' }, { url: 'https://example.com' }, { source: 'Spurgeon', id: '783' }, '783']) {
+      const value = { ...base, links: [{ kind: 'find-sermon', find }] };
+      expect(validate(value, schema), JSON.stringify(value)).not.toEqual([]);
+      expect(isTalkAnswer(value)).toBe(false);
+    }
+    expect(isTalkAnswer({ ...base, links: [{ kind: 'find-sermon', find: { number: '783' }, sermon: 'x:1' }] })).toBe(false);
+  });
+
   const bad: [string, unknown][] = [
     ['a link of no kind', { ...base, links: [{ lemma: 'ἀγάπη' }] }],
     ['a link of another kind', { ...base, links: [{ kind: 'url', lemma: 'https://example.com' }] }],

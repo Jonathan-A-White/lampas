@@ -474,9 +474,18 @@ const isWorkLink = (value: Record<string, unknown>): boolean =>
   (!('reference' in value) || isText(value.reference, 40)) &&
   (!('place' in value) || isText(value.place, 20));
 
+/** A `find-sermon` link: the one key `find`, an object of a `source`, a `number` and a `title`, each text, at least one given (mw-qtu3zvz.287). */
+const isFindSermonLink = (value: Record<string, unknown>): boolean => {
+  if (value.kind !== 'find-sermon' || Object.keys(value).length !== 2 || !isObject(value.find)) return false;
+  const find = value.find;
+  const keys = Object.keys(find);
+  return keys.length > 0 && keys.every((key) => (key === 'source' || key === 'number' || key === 'title') && isText(find[key], key === 'title' ? 120 : 60));
+};
+
 const isAnswerLink = (value: unknown): value is AnswerLink =>
   isObject(value) &&
   (isWorkLink(value) ||
+    isFindSermonLink(value) ||
     (Object.keys(value).length === 2 && ((value.kind === 'word' && isText(value.lemma, 80)) || (value.kind === 'verse' && isText(value.reference, 40)) || (value.kind === 'setting' && isText(value.key, 80)) || (value.kind === 'map' && isText(value.map, 80)) || (value.kind === 'sermon' && isText(value.sermon, 120)) || (value.kind === 'paradigm' && isText(value.table, 40)) || ((value.kind === 'copy' || value.kind === 'share') && isText(value.reference, 40)))));
 
 const isFormValue = (value: unknown): value is FormValue =>
