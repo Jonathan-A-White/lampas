@@ -29,3 +29,20 @@ describe('the choices for ἐμοῦ', () => {
     }
   });
 });
+
+describe('docs/lxx-derivation.md on the personal pronoun’s genitive (mw-u2w5klk.365, .389, .447)', () => {
+  const docs = readFileSync('docs/lxx-derivation.md', 'utf8');
+  const lines = docs.split('\n');
+
+  it('keeps the no-lexicon-entry tip without a clause about ἐμοῦ', () => {
+    const tip = lines.filter((l) => l.includes('mark `guess` when no candidate can be right'));
+    expect(tip).toHaveLength(1);
+    expect(tip[0]).not.toContain('ἐμοῦ');
+  });
+
+  it('says which candidate a model story picks for ἐμοῦ, σοῦ, ἡμῶν and ὑμῶν, and why', () => {
+    const tip = lines.find((l) => l.includes('**The genitive of the personal pronoun'));
+    expect(tip, 'a tip headed “The genitive of the personal pronoun”').toBeDefined();
+    for (const word of ['ἐμοῦ', 'σοῦ', 'ἡμῶν', 'ὑμῶν', 'ἐγώ P-1GS', 'σύ P-2GS', 'ἐγώ P-1GP', 'σύ P-2GP', 'ἐμός S-1SGSN', 'S-1SGSN ἐγώ']) expect(tip, word).toContain(word);
+  });
+});
