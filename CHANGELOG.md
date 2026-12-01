@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.457
+_2026-12-01_
+- Fixed: In the Septuagint, English that Brenton sets in the verse next door (Genesis 47, Exodus 6, 11 and 18, Joshua 6 to 13, Psalms 16 and 33, Isaiah 3, 6, 13 and 18, Judges 2, Obadiah 1) now opens the Greek words it translates.
+
 ## 0.7.455
 _2026-12-01_
 - Fixed: In the Septuagint, a tap on an English pronoun such as he, his or them now opens the Greek pronoun of the same person, case and number, not a neighbouring one.
