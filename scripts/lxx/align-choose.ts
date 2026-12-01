@@ -639,7 +639,10 @@ export async function runAlignChoose(argv: readonly string[], options: AlignChoo
   const held = existsSync(path) ? readModelRows(readFileSync(path, 'utf8'), path) : [];
   if (args.list) {
     // the listing shows the aligner pairs the fix rows move (previewFixes) and the suspect pairs, each marked where the file answers it
-    print(listRemainders(chapter, held.filter((r) => r.run === FIX_RUN), { suspects, rows: held }));
+    // an English pronoun shows no Greek pronoun it does not agree with (align.ts settlePronouns, as the ship has it; the runs stay the aligner's own)
+    const { settlePronouns } = await import('./align');
+    const shown = { ...chapter, verses: chapter.verses.map((verse) => settlePronouns(verse)) };
+    print(listRemainders(shown, held.filter((r) => r.run === FIX_RUN), { suspects, rows: held }));
     return { rows: [] };
   }
   const parsed = parseModelLines(text);

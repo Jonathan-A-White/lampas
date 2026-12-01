@@ -11,6 +11,7 @@ import type { Chapter, Verse } from '../../src/data/chapter';
 import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, readModelRows } from '../../scripts/lxx/align-choose';
 import { runShip } from '../../scripts/lxx/ship';
+import { pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -219,6 +220,37 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
       }
     }
     expect(wrong).toEqual([]);
+  });
+
+  // mw-u2w5klk.349.196: a 'he' chunk held the genitive or dative αὐτός of the 'his' or 'her' after it (align.ts settlePronouns, the table pronounFits)
+  it("gives no 'he' chunk of Leviticus 1 to 8 an αὐτός that is not nominative", () => {
+    const wrong = [...withModel].flatMap(([n, chapter]) => chapter.verses.flatMap((verse) => pronounMisfits(`${n}:${verse.n}`, verse, ['he', 'she'])));
+    expect(wrong).toEqual([]);
+  });
+
+  // mw-u2w5klk.349.197: pronouns of the wrong number or case in Lev 4, 5, 7 and 8
+  it.each([
+    [4, 14, ['they', 'them']], [4, 20, ['it', 'he', 'they', 'them']], [4, 22, ['his']], [5, 8, ['them']], [5, 6, ['his']], [5, 15, ['his']], [7, 25, ['their', 'his']], [8, 7, ['him']],
+    [4, 30, ['his', 'its', 'he']], [7, 10, ['his', 'him']], [7, 11, ['his']], [7, 15, ['his', 'he']], [7, 17, ['his']], [6, 38, ['his']], [8, 11, ['its', 'it']], [1, 12, ['its', 'it']],
+  ] as const)('gives no pronoun of Leviticus %i:%i an αὐτός of the wrong case or number: %j', (chapter, n, pronouns) => {
+    const verse = withModel.get(chapter)!.verses.find((v) => v.n === n)!;
+    expect(pronounMisfits(`${chapter}:${n}`, verse, pronouns)).toEqual([]);
+  });
+
+  it.each([
+    // the αὐτοῖς that 'it' held in 4:20 is the 'them.' of 'shall be forgiven them.'; 'he' of 4:20's 'he did' joins its verb
+    [4, 20, 'them.', ['αὐτοῖς']],
+    [4, 20, 'it', []],
+    [4, 14, 'them,', ['αὐτοῖς']],
+    [4, 22, 'his', []],
+    [8, 7, 'him', ['αὐτὸν']],
+    [6, 38, 'his.', []],
+    [7, 25, 'their', []],
+  ] as const)('holds, in Leviticus %i:%i, the Greek of "%s": %j', (chapter, n, english, greek) => {
+    const verse = withModel.get(chapter)!.verses.find((v) => v.n === n)!;
+    const chunks = verse.e.filter((c) => c.t === english);
+    expect(chunks.length, `"${english}" in Lev ${chapter}:${n}`).toBeGreaterThan(0);
+    for (const chunk of chunks) expect(chunk.g.map((g) => plain(verse.g[g].t))).toEqual(greek.map(plain));
   });
 
   it('pairs the English of Leviticus 1:16 "take away" with ἀφελεῖ, where a tap on "away" opened the Verse view', () => {

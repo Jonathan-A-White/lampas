@@ -11,6 +11,7 @@ import type { Chapter, Verse } from '../../src/data/chapter';
 import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
 import { runShip } from '../../scripts/lxx/ship';
+import { fixChunkText } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -112,7 +113,7 @@ describe.skipIf(!real.run)('Joel with the model pass', () => {
       expect(rows.length, `Joe ${n}`).toBeGreaterThan(0);
       for (const r of rows) {
         const verse = withModel.get(n)!.verses.find((x) => `Joe.${n}:${x.n}` === r.ref)!;
-        expect(verse.e.some((c) => c.y === 'model' && c.t === r.text && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
+        expect(verse.e.some((c) => c.y === 'model' && fixChunkText(c.t, r.text) && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
       }
     }
   });
