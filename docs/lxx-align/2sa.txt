@@ -9,7 +9,13 @@ Derived without a Morpheus cache: none.
 | 2 Samuel 1 | 27 | 575 | 450 | 78.3% | 47.5% | — |
 | 2 Samuel 2 | 32 | 809 | 631 | 78.0% | 54.0% | — |
 | 2 Samuel 3 | 39 | 986 | 759 | 77.0% | 53.7% | — |
+| 2 Samuel 4 | 12 | 376 | 296 | 78.7% | 52.4% | — |
+| 2 Samuel 5 | 25 | 552 | 448 | 81.2% | 55.4% | — |
+| 2 Samuel 6 | 23 | 578 | 468 | 81.0% | 52.6% | — |
+| 2 Samuel 7 | 29 | 702 | 511 | 72.8% | 49.0% | — |
+| 2 Samuel 8 | 18 | 435 | 340 | 78.2% | 55.9% | — |
+| 2 Samuel 9 | 13 | 361 | 283 | 78.4% | 56.5% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2 Samuel | 98 | 2,370 | 1,840 | 77.6% | 52.3% | — |
+| 2 Samuel | 218 | 5,374 | 4,186 | 77.9% | 52.8% | — |
