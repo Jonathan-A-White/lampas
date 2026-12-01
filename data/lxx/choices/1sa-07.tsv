@@ -12,7 +12,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.26:2#9	N-GSM	Ζείφ	unsure	0.50	model: unsure
 1Sa.26:2#12	P-GSM	αὐτός		0.80	
 1Sa.26:2#18	N-GSM	Ἰσραήλ		0.80	
-1Sa.26:2#21	N-ASM	Δαυείδ		0.80	
 1Sa.26:2#25	N-GSM	Ζείφ	unsure	0.50	model: unsure
 1Sa.26:3#2	V-2AAI-3S	παρεμβάλλω		0.80	
 1Sa.26:3#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
@@ -455,7 +454,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.29:5#15	N-NSM	Δαυείδ		0.80	
 1Sa.29:5#18	P-GSM	αὐτός		0.80	
 1Sa.29:6#3	N-NSM	Ἀγχούς	guess	0.40	guess: the model answered with no candidates
-1Sa.29:6#5	N-ASM	Δαυείδ		0.80	
 1Sa.29:6#8	P-DSM	αὐτός		0.80	
 1Sa.29:6#12	A-NSM	εὐθής		0.80	
 1Sa.29:6#28	P-1GS	ἐγώ		0.80	
