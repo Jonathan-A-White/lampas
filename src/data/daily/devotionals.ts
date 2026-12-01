@@ -111,12 +111,15 @@ export function drawPool(ticked: readonly string[], rephil: boolean, sources: Dr
 }
 
 /** The devotional for `date`: the one he chose; with Random, the day's `pick` (what Another drew, kept for the date) when the catalog has it and its source is on, else one of the draw (drawPool) by the LOCAL date (the same
- *  all day). Nothing in the draw, or a choice the catalog lacks, gives Morning and Evening. */
-export function devotionalForDay(choice: string, ticked: readonly string[], date: Date, pick?: string, rephil = false, sources: DrawSources = ALL_SOURCES): Devotional {
+ *  all day). Nothing in the draw, or a choice the catalog lacks, gives Morning and Evening. `avoid` is the ids another slot shows today (mw-r9xo1pj.37): Random draws from the rest of the draw,
+ *  or from the whole draw when the rest is nothing, so two slots on the same draw show two devotionals when it holds two. */
+export function devotionalForDay(choice: string, ticked: readonly string[], date: Date, pick?: string, rephil = false, sources: DrawSources = ALL_SOURCES, avoid: ReadonlySet<string> = new Set()): Devotional {
   if (choice !== RANDOM) return byId.get(choice) ?? FALLBACK;
   const picked = pick === undefined ? undefined : byId.get(pick);
   if (picked && sourceOn(picked, sources)) return picked;
-  const pool = drawPool(ticked, rephil, sources);
+  const whole = drawPool(ticked, rephil, sources);
+  const rest = whole.filter((d) => !avoid.has(d.id));
+  const pool = rest.length === 0 ? whole : rest;
   return pool.length === 0 ? FALLBACK : pool[dateSeed(date) % pool.length];
 }
 

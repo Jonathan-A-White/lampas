@@ -2,7 +2,7 @@
 // (data/daily/morning-rephil.json, scripts/morning-rephil-build.ts; oldest first; the Subsplash share link opens on Android, iPhone and a desktop browser, and no YouTube address is kept)
 // and the PURE choice of the day's episode; online the sermon index service's GET /v1/rephil adds the newest (src/services/rephilFeed.ts, mw-r9xo1pj.24: merged here, by episode, so a new one shows with no app release). The episodes he has heard are kept on the device (dailyStore.ts getHeard); the order is Settings > Daily > Morning RePhil order.
 import episodes from '../../../data/daily/morning-rephil.json';
-import { MORNING_REPHIL, SLOT_IDS, backupDevotional, devotionalForDay, tickedDevotionals, type DrawSources, type Devotional, type SlotId, type SlotSettings } from './devotionals';
+import { MORNING_REPHIL, RANDOM, SLOT_IDS, backupDevotional, devotionalForDay, tickedDevotionals, type DrawSources, type Devotional, type SlotId, type SlotSettings } from './devotionals';
 
 export interface Episode {
   /** the share link's code: how the device remembers it was heard */
@@ -154,12 +154,14 @@ export interface TodaysDevotionalInput {
   list?: readonly Episode[];
   /** the ids of the episodes another slot's row shows (mw-r9xo1pj.22): this one never takes them, for its own keeping or its next unheard one */
   taken?: ReadonlySet<string>;
+  /** the ids of the devotionals another slot shows or has chosen (mw-r9xo1pj.37): Random draws from the rest of its draw */
+  avoid?: ReadonlySet<string>;
 }
 
 /** The devotional Today shows (mw-r9xo1pj.2): the day's devotional as devotionalForDay draws it, but with Logos Off, or 'Logos devotionals' Off, only Morning RePhil (a Logos book opens nothing then, so none is drawn or shown: undefined);
  *  Morning RePhil with no episode left to see is the backup devotional while Logos is On. A newly published episode in `list` takes over from the backup at once. */
-export function devotionalToday({ choice, ticked, date, pick, kept, heard, order, backup, logosOn, rephilOn = true, list = currentEpisodes(), taken = NONE }: TodaysDevotionalInput): TodaysDevotional | undefined {
-  const devotional = devotionalForDay(choice, ticked, date, pick, hasUnheard(withTaken(heard, taken), list), { logos: logosOn, rephil: rephilOn });
+export function devotionalToday({ choice, ticked, date, pick, kept, heard, order, backup, logosOn, rephilOn = true, list = currentEpisodes(), taken = NONE, avoid = NONE }: TodaysDevotionalInput): TodaysDevotional | undefined {
+  const devotional = devotionalForDay(choice, ticked, date, pick, hasUnheard(withTaken(heard, taken), list), { logos: logosOn, rephil: rephilOn }, avoid);
   if (devotional.kind !== 'rephil') return logosOn ? { devotional } : undefined;
   const episode = episodeForDay(order, heard, kept, list, taken);
   if (episode) return { devotional, episode };
@@ -177,11 +179,24 @@ export interface SlotKept {
  *  Another's choice) is its own first, in the order Morning, Midday, Evening, and each of the others takes the next unheard one after the episodes already shown. A slot Off, or that draws nothing (Logos Off, a Logos book
  *  chosen), is not in the answer. */
 export function devotionalsToday({ slots, kept, date, heard, sources, list = currentEpisodes() }: { slots: Record<SlotId, SlotSettings>; kept: Partial<Record<SlotId, SlotKept>>; date: Date; heard: ReadonlySet<string>; sources: DrawSources; list?: readonly Episode[] }): Partial<Record<SlotId, TodaysDevotional>> {
-  const input = (id: SlotId, taken: ReadonlySet<string>): TodaysDevotionalInput => {
+  const input = (id: SlotId, taken: ReadonlySet<string>, avoid: ReadonlySet<string> = NONE): TodaysDevotionalInput => {
     const slot = slots[id];
-    return { choice: slot.choice, ticked: tickedDevotionals(slot.draw), date, pick: kept[id]?.pick, kept: kept[id]?.rephil, heard, order: slot.order, backup: slot.backup, logosOn: sources.logos, rephilOn: sources.rephil, list, taken };
+    return { choice: slot.choice, ticked: tickedDevotionals(slot.draw), date, pick: kept[id]?.pick, kept: kept[id]?.rephil, heard, order: slot.order, backup: slot.backup, logosOn: sources.logos, rephilOn: sources.rephil, list, taken, avoid };
   };
   const on = SLOT_IDS.filter((id) => slots[id].on);
+  // what a slot has fixed: the devotional it names, or on Random the one Another drew for it (a Random slot draws round these, and round what an earlier slot shows)
+  const fixedBy = (id: SlotId): string | undefined => (slots[id].choice !== RANDOM ? slots[id].choice : kept[id]?.pick);
+  const avoidFor = (id: SlotId, shown: Partial<Record<SlotId, TodaysDevotional>>): ReadonlySet<string> => {
+    const ids = new Set<string>();
+    for (const other of on) {
+      if (other === id) continue;
+      const fixed = fixedBy(other);
+      if (fixed !== undefined) ids.add(fixed);
+      const was = shown[other];
+      if (was) ids.add(was.devotional.id);
+    }
+    return ids;
+  };
   // first the episodes the slots keep: the earlier slot has it, a later one that kept the same lets it go
   const owner = new Map<string, SlotId>();
   const shown: Partial<Record<SlotId, TodaysDevotional>> = {};
@@ -192,7 +207,7 @@ export function devotionalsToday({ slots, kept, date, heard, sources, list = cur
   }
   const takenFor = (id: SlotId): ReadonlySet<string> => new Set([...owner].filter(([, who]) => who !== id).map(([episode]) => episode));
   for (const id of on) {
-    const one = devotionalToday(input(id, takenFor(id)));
+    const one = devotionalToday(input(id, takenFor(id), avoidFor(id, shown)));
     if (!one) continue;
     shown[id] = one;
     if (one.episode && !owner.has(one.episode.id)) owner.set(one.episode.id, id);

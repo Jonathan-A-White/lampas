@@ -93,6 +93,32 @@ describe('the pure draw of the slots', () => {
     expect(shown.evening?.episode?.id).toBe(oldest.id);
   });
 
+  it('gives two slots both on Random, the same draw, two different devotionals (mw-r9xo1pj.37)', () => {
+    const random = { choice: RANDOM, draw: [DEVOTIONALS[0].id, DEVOTIONALS[1].id].join(',') };
+    const noRephil = { logos: true, rephil: false };
+    const shown = devotionalsToday({ slots: slots(random, { ...random, on: true }), kept: {}, date: today, heard: new Set(), sources: noRephil });
+    expect(shown.morning?.devotional.id).toBeDefined();
+    expect(shown.midday?.devotional.id).toBeDefined();
+    expect(shown.midday?.devotional.id).not.toBe(shown.morning?.devotional.id);
+  });
+
+  it('leaves a slot\'s Random to the one thing it has when the draw holds a single devotional', () => {
+    const random = { choice: RANDOM, draw: DEVOTIONALS[0].id };
+    const shown = devotionalsToday({ slots: slots(random, { ...random, on: true }), kept: {}, date: today, heard: new Set(), sources: { logos: true, rephil: false } });
+    expect(shown.midday?.devotional.id).toBe(DEVOTIONALS[0].id);
+    expect(shown.morning?.devotional.id).toBe(DEVOTIONALS[0].id);
+  });
+
+  it('keeps a Random slot off the devotional another slot has chosen, and a slot\'s own Another pick', () => {
+    const draw = [DEVOTIONALS[0].id, DEVOTIONALS[1].id].join(',');
+    const noRephil = { logos: true, rephil: false };
+    const fixed = devotionalsToday({ slots: slots({ choice: RANDOM, draw }, { on: true, choice: DEVOTIONALS[0].id }), kept: {}, date: today, heard: new Set(), sources: noRephil });
+    expect(fixed.morning?.devotional.id).toBe(DEVOTIONALS[1].id);
+    const picked = devotionalsToday({ slots: slots({ choice: RANDOM, draw }, { on: true, choice: RANDOM, draw }), kept: { midday: { pick: DEVOTIONALS[0].id } }, date: today, heard: new Set(), sources: noRephil });
+    expect(picked.midday?.devotional.id).toBe(DEVOTIONALS[0].id);
+    expect(picked.morning?.devotional.id).toBe(DEVOTIONALS[1].id);
+  });
+
   it('names the rows by slot with more than one On, or one that is not Morning', () => {
     expect(slotsLabelled(['morning'])).toBe(false);
     expect(slotsLabelled(['morning', 'evening'])).toBe(true);
