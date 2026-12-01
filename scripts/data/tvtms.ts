@@ -425,6 +425,12 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'jos 7:2', tail: 'and the men went up and spied Gai.', greek: 'jos 7:3' },
   { usfm: 'jos 8:19', head: 'And Joshua stretched out his hand and his spear toward the city,', greek: 'jos 8:18' },
   { usfm: 'jos 13:8', head: 'From Jordan to the great sea westward you shall give it them: the great sea shall be the boundary.', greek: 'jos 13:7' },
+  // Psalm 16:3 ends 'I am purposed that my mouth shall not speak amiss.' (the Greek 16:4's ὅπως ἂν μὴ λαλήσῃ τὸ στόμα μου), 16:8 holds 'from those that resist your right hand:' (the end of the Greek 16:7, ἐκ τῶν ἀνθεστηκότων
+  // τῇ δεξιᾷ σου), 33:16 ends 'The righteous cried, and the Lord listened to them,' (the Greek 33:18's ἐκέκραξαν οἱ δίκαιοι ... εἰσήκουσεν αὐτῶν) and 33:19 holds 'Lord' (the Greek 33:21's first word, Κύριος).
+  { usfm: 'psa 16:3', tail: 'I am purposed that my mouth shall not speak amiss.', greek: 'psa 16:4' },
+  { usfm: 'psa 16:8', mid: 'from those that resist your right hand:', at: 'end', greek: 'psa 16:7' },
+  { usfm: 'psa 33:16', tail: 'The righteous cried, and the Lord listened to them,', greek: 'psa 33:18' },
+  { usfm: 'psa 33:19', mid: 'Lord', at: 'start', greek: 'psa 33:21' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

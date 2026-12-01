@@ -69,12 +69,12 @@ Psa.33:17	2	of the	-		0.80
 Psa.33:17	3	is	-		0.80
 Psa.33:17	4	them that	-		0.80
 Psa.33:17	5	to	6		0.80
-Psa.33:17	6	their	-		0.80
-Psa.33:17	7	the	-		0.80
-Psa.33:17	8	The righteous cried, and	-		0.80
-Psa.33:17	9	Lord listened to	-		0.80
-Psa.33:18	1	delivered	-		0.80
-Psa.33:18	2	of	11		0.80
+Psa.33:17	6	the	-		0.80
+Psa.33:18	1	The righteous	1,2		0.80
+Psa.33:18	2	to	-		0.80
+Psa.33:18	3	delivered	14		0.80
+Psa.33:18	4	of	11		0.80
+Psa.33:18	5	afflictions.	12		0.80
 Psa.33:19	1	The	-		0.80
 Psa.33:19	2	is	-		0.80
 Psa.33:19	3	to them that are of a	2		0.80
@@ -84,7 +84,7 @@ Psa.33:20	1	are	-		0.80
 Psa.33:20	2	of	-		0.80
 Psa.33:20	3	but	5		0.80
 Psa.33:20	4	of	-		0.80
-Psa.33:20	5	Lord will deliver	9	unsure	0.50
+Psa.33:20	5	will	-		0.80
 Psa.33:21	1	their	-		0.80
 Psa.33:21	2	shall be	-		0.80
 Psa.33:22	1	The	-		0.80
@@ -100,3 +100,6 @@ Psa.33:23	4	servants:	3		0.80
 Psa.33:23	5	none of those that	6,7,9,10		0.80
 Psa.33:23	6	in	12		0.80
 Psa.33:23	7	shall go wrong.	8		0.80
+Psa.33:18	fix	them out of all their	9,10,11,13,15		0.80
+Psa.33:21	fix	He	-		0.80
+Psa.33:21	fix	their	5		0.80
