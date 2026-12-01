@@ -1,0 +1,23 @@
+{
+  "description": "On Settings > Daily, asking for the Midday devotional with a named devotional is two changes: the Midday slot's On | Off (slot.midday.on) and its Which devotional (slot.midday.choice), and nothing for Morning or Evening.",
+  "schemaVersion": "1",
+  "request": {
+    "reference": "Settings",
+    "question": "Turn on the Midday devotional with Streams in the Desert.",
+    "history": [],
+    "solid_words": [],
+    "settings": { "dailyDevotional": "on", "devotional": "random", "slot.midday.on": "off", "slot.midday.choice": "random", "slot.evening.on": "off", "slot.evening.choice": "random" },
+    "screen": {
+      "name": "Settings",
+      "facts": [{ "label": "Page", "value": "Daily" }]
+    }
+  },
+  "expect": {
+    "settings_changes.0.key": { "equals": "slot.midday.on" },
+    "settings_changes.0.value": { "equals": "on" },
+    "settings_changes.1.key": { "equals": "slot.midday.choice" },
+    "settings_changes.1.value": { "equals": "LLS:STRMSDSRT" },
+    "settings_changes.2": { "present": false },
+    "setting_offer": { "present": false }
+  }
+}

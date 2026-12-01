@@ -6,6 +6,11 @@ import { MORNING_REPHIL_ID, RANDOM, SLOT_IDS } from '../../src/data/daily/devoti
 import { setSlot, getSlots } from '../../src/settings/devotionalSlots';
 import { readValues, rowOf, visibleRows, groupOf, ROWS } from '../support/settings';
 import { isTalkable } from '../../src/settings/rows';
+import { applyChanges, currentSettings, undoChange } from '../../src/settings/registry';
+import { settingsForTutor } from '../../src/settings/tutorSettings';
+import { instructionsOf } from '../support/learner';
+import { settingsChangesSchema } from '../../src/settings/grindText';
+import '../support/grinds-in-graph';
 
 beforeEach(async () => {
   await db.open();
@@ -28,8 +33,8 @@ describe('the slot rows', () => {
         expect(row?.section).toBe('daily');
         expect(groupOf('daily').id).toBe('daily');
         expect(row?.hint.length).toBeLessThanOrEqual(90);
-        // not a talkable setting: the tutor's request is full, and it reads and changes Morning only (docs/layout/settings.md)
-        expect(isTalkable(`slot.${id}.${part}`)).toBe(false);
+        // the tutor reads and changes a slot's On and Which devotional (mw-r9xo1pj.36); its draw, order and backup stay rows of Settings only (its request is full)
+        expect(isTalkable(`slot.${id}.${part}`), `slot.${id}.${part}`).toBe(part === 'on' || part === 'choice');
       }
     }
     expect(SLOT_IDS).toEqual(['morning', 'midday', 'evening']);
@@ -99,5 +104,50 @@ describe('the slot rows', () => {
       const row = ROWS.find((r) => r.key === key);
       expect(row && groupOf(row.section).title).toBe('Daily');
     }
+  });
+});
+
+describe('the tutor and the Midday and Evening slots (mw-r9xo1pj.36)', () => {
+  it('is told each slot\'s On | Off and Which devotional, with the values the app accepts', async () => {
+    const told = await settingsForTutor();
+    const names = told.map((s) => s.name);
+    for (const name of ['Midday devotional', 'Midday: Which devotional', 'Evening devotional', 'Evening: Which devotional']) expect(names, name).toContain(name);
+    expect(told.find((s) => s.name === 'Midday devotional')?.value).toBe('Off');
+    // the instructions list the four keys, the choices as any value of Which devotional
+    const text = instructionsOf('bible-talk');
+    for (const key of ['slot.midday.on', 'slot.midday.choice', 'slot.evening.on', 'slot.evening.choice']) expect(text, key).toContain(`\`${key}\``);
+    expect(text).toMatch(/`slot\.midday\.choice`[^\n]*any value of `devotional`/);
+    // the answer schema names each key and the values it takes
+    const changes = JSON.stringify(settingsChangesSchema());
+    expect(changes).toContain('"LLS:STRMSDSRT"');
+    for (const key of ['slot.midday.on', 'slot.midday.choice', 'slot.evening.on', 'slot.evening.choice']) expect(changes, key).toContain(`"${key}"`);
+  });
+
+  it('turns Midday On with Streams in the Desert and leaves Morning and Evening as they are, and Undo puts it back', async () => {
+    const before = await getSlots();
+    const result = await applyChanges([
+      { key: 'slot.midday.on', value: 'on' },
+      { key: 'slot.midday.choice', value: 'LLS:STRMSDSRT' },
+    ]);
+    expect(result.refused).toEqual([]);
+    expect(result.applied.map((a) => a.key)).toEqual(['slot.midday.on', 'slot.midday.choice']);
+    const slots = await getSlots();
+    expect(slots.midday).toMatchObject({ on: true, choice: 'LLS:STRMSDSRT' });
+    expect(slots.morning).toEqual(before.morning);
+    expect(slots.evening).toEqual(before.evening);
+    expect(await currentSettings()).toMatchObject({ 'slot.midday.on': 'on', 'slot.midday.choice': 'LLS:STRMSDSRT', 'slot.evening.on': 'off' });
+    for (const applied of [...result.applied].reverse()) await undoChange(applied);
+    expect((await getSlots()).midday).toEqual(before.midday);
+  });
+
+  it('turns Evening On and Off by its own key, and refuses a devotional the app does not list', async () => {
+    expect((await applyChanges([{ key: 'slot.evening.on', value: 'on' }])).refused).toEqual([]);
+    expect((await getSlots()).evening.on).toBe(true);
+    expect((await getSlots()).midday.on).toBe(false);
+    expect((await applyChanges([{ key: 'slot.evening.on', value: 'off' }])).refused).toEqual([]);
+    expect((await getSlots()).evening.on).toBe(false);
+    const bad = await applyChanges([{ key: 'slot.evening.choice', value: 'LLS:NOSUCHBOOK' }]);
+    expect(bad.applied).toEqual([]);
+    expect(bad.refused).toHaveLength(1);
   });
 });
