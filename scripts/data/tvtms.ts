@@ -454,6 +454,24 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'jdg 2:13', head: 'And they provoked the Lord,', greek: 'jdg 2:12' },
   { usfm: 'jdg 2:16', tail: 'and yet they listened not to the judges,', greek: 'jdg 2:17' },
   { usfm: 'oba 1:3', tail: 'The pride of your heart has elated you, dwelling as you do in the holes of the rocks, as one that exalts his habitation, saying in his heart, Who will bring me down to the ground?', greek: 'oba 1:3' },
+  // mw-u2w5klk.349.209 (Genesis, each read against Swete's verses): 13:11 ends 'And Abram lived in the land of Chanaan.' (the Greek 13:12's Ἀβρὰμ δὲ κατῴκησεν ἐν γῇ Χανάαν); 22:15 holds the Greek 22:15 and 22:16 (LXX2012_ROWS), and from
+  // 'saying, I have sworn by myself' it is the Greek 22:16 (λέγων Κατ᾽ ἐμαυτοῦ ὤμοσα); 23:5 ends 'Not so, Sir,' (the Greek 23:6's Μή, κύριε); 24:18 ends 'till he ceased drinking.' (the Greek 24:19's ἕως ἐπαύσατο πίνων) and 24:27 begins
+  // 'and said,' (the end of the Greek 24:26, καὶ εἶπεν); 25:20 begins 'Abraam begot Isaac.' (the end of the Greek 25:19, Ἀβραὰμ ἐγέννησεν τὸν Ἰσαάκ); 27:44 ends 'until your brother's anger' (the Greek 27:45's ἕως τοῦ ἀποστρέψαι τὸν θυμὸν ...);
+  // 30:9 ends 'and he went in to her.' (the Greek 30:10's εἰσῆλθεν δὲ πρὸς αὐτὴν Ἰακώβ); 31:53 ends 'and Jacob swore by the Fear of his father Isaac.' (the Greek 31:54's καὶ ὤμοσεν Ἰακὼβ κατὰ τοῦ φόβου τοῦ πατρὸς αὐτοῦ Ἰσαάκ);
+  // 44:5 begins 'Why have you stolen my silver cup?' (the end of the Greek 44:4, ἵνα τί ἐκλέψατέ μου τὸ κόνδυ τὸ ἀργυροῦν); 46:13 begins 'And the sons of Phares were Esron, and Jemuel.' (the end of the Greek 46:12) and 49:2 begins
+  // 'Assemble yourselves, that I may tell you ... in the last days.' (the end of the Greek 49:1, Συνάχθητε ... ἐπ᾽ ἐσχάτων τῶν ἡμέρων). Genesis 31:50's 'God is witness between me and you.' and all of 31:51 have no Greek in Swete: not edges.
+  { usfm: 'gen 13:11', tail: 'And Abram lived in the land of Chanaan.', greek: 'gen 13:12' },
+  { usfm: 'gen 22:15', tail: 'saying, I have sworn by myself, says the Lord, because you have done this thing, and on my account have not spared your beloved son,', greek: 'gen 22:16' },
+  { usfm: 'gen 23:5', tail: 'Not so, Sir,', greek: 'gen 23:6' },
+  { usfm: 'gen 24:18', tail: 'till he ceased drinking.', greek: 'gen 24:19' },
+  { usfm: 'gen 24:27', head: 'and said,', greek: 'gen 24:26' },
+  { usfm: 'gen 25:20', head: 'Abraam begot Isaac.', greek: 'gen 25:19' },
+  { usfm: 'gen 27:44', tail: "until your brother's anger", greek: 'gen 27:45' },
+  { usfm: 'gen 30:9', tail: 'and he went in to her.', greek: 'gen 30:10' },
+  { usfm: 'gen 31:53', tail: 'and Jacob swore by the Fear of his father Isaac.', greek: 'gen 31:54' },
+  { usfm: 'gen 44:5', head: 'Why have you⌃ stolen my silver cup?', greek: 'gen 44:4' },
+  { usfm: 'gen 46:13', head: 'And the sons of Phares were Esron, and Jemuel.', greek: 'gen 46:12' },
+  { usfm: 'gen 49:2', head: 'Assemble yourselves, that I may tell you what shall happen to you in the last days.', greek: 'gen 49:1' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

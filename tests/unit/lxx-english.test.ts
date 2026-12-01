@@ -278,16 +278,18 @@ describe("LXX2012's Genesis 22, 31 and 37 and Psalm 149 stand at the Greek verse
     expect(genesisMaps.lxx2012ToGreek('gen 22:15')).toEqual({ state: 'range', refs: ['gen 22:15', 'gen 22:16'] });
     for (const v of range(16, 23)) expect(genesisMaps.lxx2012ToGreek(`gen 22:${v}`)).toEqual({ state: 'one', refs: [`gen 22:${v + 1}`] });
     const { byGreek } = englishByGreekVerse(genesis, genesisMaps);
-    expect(textAt(byGreek, 'gen 22:15')).toMatch(/^And an angel of the Lord called Abraam the second time out of heaven, saying, I have sworn by myself/);
+    // mw-u2w5klk.349.209: the words from 'saying, I have sworn by myself' are the Greek 22:16's (a tail row of LXX2012_SPLITS), so 22:15 ends at 'out of heaven,'
+    expect(textAt(byGreek, 'gen 22:15')).toBe('And an angel of the Lord called Abraam the second time out of heaven,');
+    expect(textAt(byGreek, 'gen 22:16')).toMatch(/^saying, I have sworn by myself, says the Lord.*your beloved son,$/);
     expect(textAt(byGreek, 'gen 22:17')).toMatch(/^surely blessing I will bless you/);
     expect(textAt(byGreek, 'gen 22:18')).toMatch(/^And in your seed shall all the nations of the earth be blessed/);
     expect(textAt(byGreek, 'gen 22:19')).toMatch(/^And Abraam returned to his servants/);
     expect(textAt(byGreek, 'gen 22:24')).toMatch(/^And his concubine whose name was Rheuma/);
   });
 
-  it('names the one Greek verse of Genesis 22 whose text is in the English of the verse before it, and nothing unplaced', () => {
+  it('leaves no Greek verse of Genesis 22 without English (the words of 22:16 stand at it since LXX2012_SPLITS, mw-u2w5klk.349.209), and nothing unplaced', () => {
     const { byGreek, placedAt } = englishByGreekVerse(genesis, genesisMaps);
-    expect(inChapter(versesWithoutEnglish(byGreek, swete), 22)).toEqual(['gen 22:16']);
+    expect(inChapter(versesWithoutEnglish(byGreek, swete), 22)).toEqual([]);
     expect(inChapter(unplacedVerses(placedAt, swete), 22)).toEqual([]);
   });
 
@@ -763,4 +765,42 @@ describe.skipIf(!lxxRawData().run)('LXX2012_SPLITS against the real Brenton text
       }
     });
   }
+});
+
+// mw-u2w5klk.349.209: the Genesis verse edges mw-u2w5klk.349.208 left undone. Each is the words of a Brenton verse's edge that render the Greek verse next to it (read against Swete's verses): a row of LXX2012_SPLITS
+// stands them at that Greek verse, so the sidecar names none of them as a leftover of 'the other verse'.
+const GENESIS_EDGES: ReadonlyArray<{ usfm: string; words: string; greek: string; at: 'head' | 'tail' }> = [
+  { usfm: 'gen 13:11', at: 'tail', words: 'And Abram lived in the land of Chanaan.', greek: 'gen 13:12' },
+  { usfm: 'gen 22:15', at: 'tail', words: 'saying, I have sworn by myself, says the Lord, because you have done this thing, and on my account have not spared your beloved son,', greek: 'gen 22:16' },
+  { usfm: 'gen 23:5', at: 'tail', words: 'Not so, Sir,', greek: 'gen 23:6' },
+  { usfm: 'gen 24:18', at: 'tail', words: 'till he ceased drinking.', greek: 'gen 24:19' },
+  { usfm: 'gen 24:27', at: 'head', words: 'and said,', greek: 'gen 24:26' },
+  { usfm: 'gen 25:20', at: 'head', words: 'Abraam begot Isaac.', greek: 'gen 25:19' },
+  { usfm: 'gen 27:44', at: 'tail', words: "until your brother's anger", greek: 'gen 27:45' },
+  { usfm: 'gen 30:9', at: 'tail', words: 'and he went in to her.', greek: 'gen 30:10' },
+  { usfm: 'gen 31:53', at: 'tail', words: 'and Jacob swore by the Fear of his father Isaac.', greek: 'gen 31:54' },
+  { usfm: 'gen 44:5', at: 'head', words: 'Why have you⌃ stolen my silver cup?', greek: 'gen 44:4' },
+  { usfm: 'gen 46:13', at: 'head', words: 'And the sons of Phares were Esron, and Jemuel.', greek: 'gen 46:12' },
+  { usfm: 'gen 49:2', at: 'head', words: 'Assemble yourselves, that I may tell you what shall happen to you in the last days.', greek: 'gen 49:1' },
+];
+
+describe.skipIf(!lxxRawData().run)("Genesis's verse edges stand at the Greek verse they render (mw-u2w5klk.349.209)", () => {
+  const real = lxxRawData();
+  const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, 'gen')!, 'utf8'));
+  const { byGreek } = englishByGreekVerse(book, buildMaps([]));
+  for (const edge of GENESIS_EDGES) {
+    it(`${edge.usfm}: "${edge.words}" stands at ${edge.greek}, and LXX2012_SPLITS has its ${edge.at} row`, () => {
+      expect((byGreek.get(edge.greek) ?? []).map((seg) => seg.text), `${edge.usfm} -> ${edge.greek}`).toContain(edge.words);
+      const row = LXX2012_SPLITS.find((s) => s.usfm === edge.usfm && (s.head ?? s.tail) === edge.words);
+      expect(row, `${edge.usfm} has a row in LXX2012_SPLITS`).toMatchObject({ greek: edge.greek });
+      expect(row?.[edge.at]).toBe(edge.words);
+    });
+  }
+  it("gen.expect.json names none of those verses' words under a verse-edge reason (a word with no Greek in Swete is not an edge)", () => {
+    const sidecar = JSON.parse(readFileSync('data/lxx/align/gen.expect.json', 'utf8')) as { chapters: Record<string, { leftovers?: [string, string][] }> };
+    const verses = new Set(GENESIS_EDGES.map((e) => e.usfm.slice(4)).concat(['31:50', '31:51', '31:52', '31:53']));
+    const edgeReason = /^(other-verse|previous-verse|next-verse|greek-in-the-verse-after)/;
+    const named = Object.values(sidecar.chapters).flatMap((c) => c.leftovers ?? []).filter(([key, why]) => verses.has(key.split(':').slice(0, 2).join(':')) && edgeReason.test(why)).map(([key]) => key);
+    expect(named).toEqual([]);
+  });
 });
