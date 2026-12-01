@@ -696,6 +696,34 @@ describe('runSermonsBuild: the allennolan source (mw-qtu3zvz.280.19)', () => {
     expect(videoOf(th.rows[0].url)).toEqual({ kind: 'youtube', id: '5-ooj8FrQGQ' });
   });
 
+  it('writes the 16 videos of the Olivet Discourse series that carry the series text under Matthew 24, whole chapter, and the 2 with a passage of their own under theirs (mw-qtu3zvz.280.27)', async () => {
+    const w = allennolan();
+    const olivet = readFileSync('tests/fixtures/sermons/allennolan-olivet-18.jsonl', 'utf8');
+    w.options.download = async (url: string, dest: string): Promise<void> => {
+      const { mkdirSync, writeFileSync: write } = await import('node:fs');
+      const { dirname } = await import('node:path');
+      mkdirSync(dirname(dest), { recursive: true });
+      write(dest, url.endsWith('source.toml') ? toml : olivet);
+    };
+    const result = await runSermonsBuild(w.options);
+    expect(result.sources[0]).toMatchObject({ read: 18, listed: 18, withoutRef: 0, omitted: [] });
+    const mt = readJson<SermonBookFile>(join(w.options.outDir, 'allennolan', 'mat.json'));
+    expect(mt.rows).toHaveLength(16);
+    const antichrist = mt.rows.find((r) => r.id === 'FIaVp4BS03s');
+    expect(antichrist).toEqual({
+      id: 'FIaVp4BS03s',
+      title: 'The Antichrist: Jesus and the End Times Bible Study 6 | Pastor Allen Nolan Sermon',
+      ref: { book: 'mat', chapter: 24, from: 1, to: 51 },
+      role: 'text',
+      url: 'https://www.youtube.com/watch?v=FIaVp4BS03s',
+      preacher: 'Allen Nolan',
+      date: '2023-08-09',
+    });
+    expect(videoOf(antichrist!.url)).toEqual({ kind: 'youtube', id: 'FIaVp4BS03s' });
+    expect(readJson<SermonBookFile>(join(w.options.outDir, 'allennolan', '1th.json')).rows).toHaveLength(1);
+    expect(readJson<SermonBookFile>(join(w.options.outDir, 'allennolan', '2th.json')).rows).toHaveLength(1);
+  });
+
   it('writes the YouTube watch address as the row\'s url, which the player plays, for Amos 1:11-12', async () => {
     const w = allennolan();
     await runSermonsBuild(w.options);

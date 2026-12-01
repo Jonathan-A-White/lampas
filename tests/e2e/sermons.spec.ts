@@ -833,6 +833,27 @@ test('1 Thessalonians 4 with Allen Nolan On: his Olivet Discourse video is on th
   await shot(page, 'sermons-olivet-discourse');
 });
 
+test('Matthew 24 with Allen Nolan On: his 16 Olivet Discourse videos of the series text are on the sheet and play here (mw-qtu3zvz.280.27)', async ({ page }) => {
+  await openUnlocked(page);
+  await page.route('https://www.youtube.com/iframe_api', (route) => route.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_YOUTUBE }));
+  await page.goto('/#/?b=mat&c=24');
+  await expect(page.locator('[data-verse="3"]')).toBeVisible();
+  await keepSettings(page, { 'sermons.allennolan': 'on' });
+  await expect(page.locator('[data-verse="3"]')).toBeVisible();
+  const view = await openVerseView(page, 3);
+  await view.getByRole('button', { name: /^Sermons · \d+$/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Sermons for Matthew 24:3' });
+  const rows = sheet.locator('a[data-sermon-row]').filter({ has: page.locator('[data-sermon-meta]', { hasText: 'Allen Nolan' }) });
+  await expect(rows).toHaveCount(16);
+  const row = rows.filter({ hasText: 'Olivet Discourse 9' });
+  await expect(row).toHaveCount(1);
+  await expect(row.locator('[data-sermon-meta]')).toContainText('Plays here');
+  await row.click();
+  const player = page.getByRole('dialog', { name: /Olivet Discourse 9/ });
+  await expect(player.locator('[data-fake-youtube="tAp0E8ovn9U"]')).toBeVisible();
+  await shot(page, 'sermons-olivet-discourse-matthew-24');
+});
+
 /** The bundled passage lists (public/sermons/index.json): the totals the list of sermon sources says are counted from them, so a source bundled later needs no new number in this spec. */
 function bundledSources(): { id: string; onByDefault?: boolean }[] {
   return (JSON.parse(readFileSync('public/sermons/index.json', 'utf8')) as { sources: { id: string; onByDefault?: boolean }[] }).sources;
