@@ -11,7 +11,7 @@
         ["1:2 Nineve, @4", "read"],
         ["1:2 go @2", "read"],
         ["1:3 going @17", "read"],
-        ["1:3 paid @21", "read"],
+        ["1:3 he paid @21", "read"],
         ["1:3 presence @36", "read"],
         ["1:3 presence @8", "read"],
         ["1:5 asleep, @36", "read"],

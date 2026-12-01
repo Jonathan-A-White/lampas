@@ -6,8 +6,8 @@ Derived without a Morpheus cache: none.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Obadiah 1 | 21 | 456 | 421 | 92.3% | 74.3% | 150 (32.9%) |
+| Obadiah 1 | 21 | 456 | 420 | 92.1% | 74.3% | 150 (32.9%) |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Obadiah | 21 | 456 | 421 | 92.3% | 74.3% | 150 (32.9%) |
+| Obadiah | 21 | 456 | 420 | 92.1% | 74.3% | 150 (32.9%) |
