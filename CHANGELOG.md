@@ -1,5 +1,11 @@
 # What's new
 
+## 0.7.458
+_2026-12-01_
+- Fixed: Tapping a whole-chapter link such as "Micah 5" in a tutor answer now shows the whole chapter, not just its first verse.
+- New: A verse list's Play all now reads in David's recording where his voice setting and the chapter's recording allow.
+- New: Hebrews 11 now shows that Martyn Lloyd-Jones probably preached on it, since the Trust's own search found two sermons there.
+
 ## 0.7.457
 _2026-12-01_
 - Fixed: In the Septuagint, English that Brenton sets in the verse next door (Genesis 47, Exodus 6, 11 and 18, Joshua 6 to 13, Psalms 16 and 33, Isaiah 3, 6, 13 and 18, Judges 2, Obadiah 1) now opens the Greek words it translates.

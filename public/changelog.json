@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.7.458",
+    "date": "2026-12-01",
+    "story": "mw-fnvjof.17.372",
+    "kind": "fixed",
+    "text": "Tapping a whole-chapter link such as \"Micah 5\" in a tutor answer now shows the whole chapter, not just its first verse."
+  },
+  {
+    "version": "0.7.458",
+    "date": "2026-12-01",
+    "story": "mw-9q8wp1.10",
+    "kind": "new",
+    "text": "A verse list's Play all now reads in David's recording where his voice setting and the chapter's recording allow."
+  },
+  {
+    "version": "0.7.458",
+    "date": "2026-12-01",
+    "story": "mw-qtu3zvz.280.30",
+    "kind": "new",
+    "text": "Hebrews 11 now shows that Martyn Lloyd-Jones probably preached on it, since the Trust's own search found two sermons there."
+  },
+  {
     "version": "0.7.457",
     "date": "2026-12-01",
     "story": "mw-u2w5klk.349.208",
