@@ -209,13 +209,18 @@ Gen.37:32	2	coat	3,4		0.80
 Gen.37:32	2	of	-		0.80
 Gen.37:32	2	many colors;	5		0.80
 Gen.37:32	3	they	-		0.80
-Gen.37:32	4	it	-		0.80
 Gen.37:32	4	to their	8		0.80
 Gen.37:32	5	have we	-		0.80
-Gen.37:32	6	be	-		0.80
+Gen.37:32	6	it	-		0.80
 Gen.37:32	7	coat	17,18		0.80
-Gen.37:32	8	And he recognized it, and said, It	-		0.80
-Gen.37:32	9	my son's coat, an evil wild beast has devoured him; a wild beast has carried off Joseph.	-		0.80
+Gen.37:33	1	he	-		0.80
+Gen.37:33	2	It	-		0.80
+Gen.37:33	3	coat,	5,6		0.80
+Gen.37:33	3	an	-		0.80
+Gen.37:33	4	beast has	-		0.80
+Gen.37:33	5	a	-		0.80
+Gen.37:33	6	beast has	-		0.80
+Gen.37:33	6	carried off	15		0.80
 Gen.37:34	1	for	-		0.80
 Gen.37:34	2	many	19		0.80
 Gen.37:35	1	his	3	unsure	0.50
@@ -276,5 +281,8 @@ Gen.37:26	fix	it if	9		0.80
 Gen.37:26	fix	his blood?	16,17,18		0.80
 Gen.37:27	fix	he is	20		0.80
 Gen.37:27	fix	to these Ismaelites,	3,4,5		0.80
+Gen.37:32	fix	brought it	7		0.80
 Gen.37:32	fix	to their father,	8,9,10		0.80
 Gen.37:32	fix	if it	16		0.80
+Gen.37:33	fix	evil wild beast	10,11		0.80
+Gen.37:33	fix	wild beast has carried off	14,15		0.80

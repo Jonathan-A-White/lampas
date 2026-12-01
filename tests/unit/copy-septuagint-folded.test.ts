@@ -32,15 +32,14 @@ function chapterOf(book: ReturnType<typeof parseUsfm>, maps: TvtmsMaps, code: st
 }
 const folded = (chapter: Chapter): Chapter => ({ ...chapter, verses: englishRows(chapter.verses) });
 
-const psa149 = folded({ ...chapterOf(psalm149, psalmMaps, 'psa', 149, 9), book: 'Psalms' });
-// mw-u2w5klk.349.209: Genesis 22:16's words stand at the Greek 22:16 since LXX2012_SPLITS, so 22:15-16 is no longer a folded row; Genesis 37:32-33 still is
 const gen22 = folded({ ...chapterOf(genesis, genesisMaps, 'gen', 22, 24), book: 'Genesis' });
 const gen37 = folded({ ...chapterOf(genesis, genesisMaps, 'gen', 37, 36), book: 'Genesis' });
+const psa149 = folded({ ...chapterOf(psalm149, psalmMaps, 'psa', 149, 9), book: 'Psalms' });
+// mw-u2w5klk.349.209 and .217: Genesis 22:16's and 37:33's words stand at their Greek verse since LXX2012_SPLITS, so 22:15-16 and 37:32-33 are no longer folded rows; Psalm 149:8-9 still is
 
 describe('Copy of a folded Septuagint row names the whole range', () => {
   it.each([
     ['Psalms 149:8-9', psa149, 8, 9, 'Ps.149.8-9'],
-    ['Genesis 37:32-33', gen37, 32, 33, 'Gen.37.32-33'],
   ] as const)('%s', (name, chapter, first, second, ref) => {
     const row = chapter.verses.find((v) => v.n === first)!;
     expect(row.to).toBe(second);
@@ -90,7 +89,7 @@ describe('sweep: every folded row copies a reference naming its whole range', ()
   };
   const chapters: Array<[string, Chapter]> = [
     ['Psalms 149', psa149],
-    ['Genesis 37', gen37],
+    ['Genesis 37 (no row folds)', gen37],
     ['Genesis 22 (no row folds)', gen22],
     ['a pair, a run of three and a lone verse', run([2, 3, 1, 2])],
     ['two Greek verses of one Lampas verse (a Psalm title)', run([2, 1], (n) => (n <= 2 ? { ref: { book: 'psa', chapter: 51, verse: 1 } } : {}))],
@@ -111,8 +110,9 @@ describe('sweep: every folded row copies a reference naming its whole range', ()
       }
     }
   });
-  it('finds folded rows in the fixtures, and none in Genesis 22 since 22:16 has its English', () => {
+  it('finds folded rows in the fixtures, and none in Genesis 22 or 37 since 22:16 and 37:33 have their English (LXX2012_SPLITS)', () => {
     expect(gen22.verses.some((v) => v.through)).toBe(false);
-    expect(chapters.slice(0, 2).every(([, c]) => c.verses.some((v) => v.through))).toBe(true);
+    expect(gen37.verses.some((v) => v.through)).toBe(false);
+    expect(psa149.verses.some((v) => v.through)).toBe(true);
   });
 });

@@ -312,8 +312,10 @@ describe("LXX2012's Genesis 22, 31 and 37 and Psalm 149 stand at the Greek verse
     expect(textAt(byGreek, 'gen 37:2')).toMatch(/^And these are the generations of Jacob/);
     expect(textAt(byGreek, 'gen 37:34')).toMatch(/^And Jacob tore his clothes/);
     expect(textAt(byGreek, 'gen 37:36')).toMatch(/^And the Madianites sold Joseph into Egypt/);
-    // the Greek 37:1 is Brenton's 36:44 (not in this fixture), the Greek 37:33 is in the English of 37:32
-    expect(inChapter(versesWithoutEnglish(byGreek, swete), 37)).toEqual(['gen 37:1', 'gen 37:33']);
+    // the Greek 37:1 is Brenton's 36:44 (not in this fixture); the words of 37:32 from 'And he recognized it' are the Greek 37:33's (a tail row of LXX2012_SPLITS, mw-u2w5klk.349.217)
+    expect(textAt(byGreek, 'gen 37:32')).toMatch(/^And they sent the coat of many colors.*know if it be your son's coat or no\.$/);
+    expect(textAt(byGreek, 'gen 37:33')).toBe("And he recognized it, and said, It is my son's coat, an evil wild beast has devoured him; a wild beast has carried off Joseph.");
+    expect(inChapter(versesWithoutEnglish(byGreek, swete), 37)).toEqual(['gen 37:1']);
     expect(inChapter(unplacedVerses(placedAt, swete), 37)).toEqual([]);
   });
 
@@ -781,6 +783,7 @@ const GENESIS_EDGES: ReadonlyArray<{ usfm: string; words: string; greek: string;
   { usfm: 'gen 31:53', at: 'tail', words: 'and Jacob swore by the Fear of his father Isaac.', greek: 'gen 31:54' },
   { usfm: 'gen 44:5', at: 'head', words: 'Why have you⌃ stolen my silver cup?', greek: 'gen 44:4' },
   { usfm: 'gen 46:13', at: 'head', words: 'And the sons of Phares were Esron, and Jemuel.', greek: 'gen 46:12' },
+  { usfm: 'gen 37:32', at: 'tail', words: "And he recognized it, and said, It is my son's coat, an evil wild beast has devoured him; a wild beast has carried off Joseph.", greek: 'gen 37:33' },
   { usfm: 'gen 49:2', at: 'head', words: 'Assemble yourselves, that I may tell you what shall happen to you in the last days.', greek: 'gen 49:1' },
 ];
 
@@ -802,5 +805,8 @@ describe.skipIf(!lxxRawData().run)("Genesis's verse edges stand at the Greek ver
     const edgeReason = /^(other-verse|previous-verse|next-verse|greek-in-the-verse-after)/;
     const named = Object.values(sidecar.chapters).flatMap((c) => c.leftovers ?? []).filter(([key, why]) => verses.has(key.split(':').slice(0, 2).join(':')) && edgeReason.test(why)).map(([key]) => key);
     expect(named).toEqual([]);
+  });
+  it("gen.expect.json holds no 'next-verse' leftover at all: Genesis 37:32's English of the Greek 37:33 stands at it (mw-u2w5klk.349.217)", () => {
+    expect(readFileSync('data/lxx/align/gen.expect.json', 'utf8').match(/next-verse/g)?.length ?? 0).toBe(0);
   });
 });
