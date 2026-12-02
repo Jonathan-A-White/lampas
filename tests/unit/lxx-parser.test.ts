@@ -514,9 +514,14 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
     // Θόβελ after the high point of 'Θόβελ·', and Θόβελ first in Gen 4:19
     expect(at('Θόβελ', 1)).toBe('Gen.4:18#7');
     expect(at('Θόβελ', 2)).toBe('Gen.4:19#1');
+    // the layers hold it out; the listing (complete.ts, mw-u2w5klk.448) reads a clause's first word with an ending only a Hebrew name has as a name, beside, so no word is settled by it
+    const layers = (ref: string): DerivedWord | PendingWord => [...got.beforeCheck.derived, ...got.beforeCheck.pending].find((w) => w.ref === ref)!;
     for (const nth of [1, 2]) {
-      expect(outOf(got, at('Θόβελ', nth)).candidates).toEqual([]);
-      expect(outOf(got, at('Θόβελ', nth)).notes).toContain(NOTE_NO_CANDIDATE);
+      expect(layers(at('Θόβελ', nth)).candidates).toEqual([]);
+      expect(layers(at('Θόβελ', nth)).notes).toContain(NOTE_NO_CANDIDATE);
+      const listed = outOf(got, at('Θόβελ', nth));
+      expect(listed.candidates.length).toBeGreaterThan(0);
+      expect(listed.candidates.every((c) => c.lemma === nfc('Θόβελ') && c.beside === true && c.source === 'form')).toBe(true);
     }
   });
 
@@ -524,8 +529,12 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
     // the layers hold them out; the listing (complete.ts, mw-u2w5klk.380) offers a name in -ς its nominative beside, and no other of them a reading
     const layers = (ref: string): DerivedWord | PendingWord => [...got.beforeCheck.derived, ...got.beforeCheck.pending].find((w) => w.ref === ref)!;
     for (const display of ['Βαναίας', 'Γοδολίαν', 'Μειχαία', 'Μωσῇ', 'Ὤ']) expect(layers(at(display)).candidates, display).toEqual([]);
-    for (const display of ['Γοδολίαν', 'Μειχαία', 'Μωσῇ', 'Ὤ']) expect(outOf(got, at(display)).candidates, display).toEqual([]);
-    expect(outOf(got, at('Βαναίας')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Βαναίας N-NSM'), nfc('Βαναίας N-NSF')]);
+    for (const display of ['Γοδολίαν', 'Μωσῇ', 'Ὤ']) expect(outOf(got, at(display)).candidates, display).toEqual([]);
+    // Μειχαία is a case of the name Μειχαίας (story mw-u2w5klk.448): beside, never settling
+    expect(outOf(got, at('Μειχαία')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toContain(nfc('Μειχαίας N-GSM'));
+    expect(outOf(got, at('Μειχαία')).candidates.every((c) => c.beside === true)).toBe(true);
+    // a name in -ς: its nominative, and (story mw-u2w5klk.448) the genitive of the feminine in -α it may be
+    expect(outOf(got, at('Βαναίας')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Βαναίας N-NSM'), nfc('Βαναίας N-NSF'), nfc('Βαναία N-GSF')]);
   });
 
   it('takes the ending rule on the form alone', () => {
@@ -649,7 +658,7 @@ describe("the editor's verse numbers are not words, and a letter name that is a 
       expect(out(ref).notes, ref).toContain(NOTE_NO_CANDIDATE);
     }
     // Σελλά opens its verse and has no full stop of its own (B8 leaves it); 'Ὁ Γίμελ' is a name inside a clause (B8 takes it); Ἡ ends the verse with no mark and is too short
-    expect(out('Lam.1:7#1').candidates).toEqual([]);
+    expect(out('Lam.1:7#1').candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
     expect(out('Lam.1:8#2').candidates).not.toEqual([]);
     expect(out('Lam.1:8#1').candidates).toEqual([]);
     expect(out('Lam.1:8#5').candidates).toEqual([]);
@@ -1264,7 +1273,8 @@ describe('the name rule offers a name every case of its gender, under the one le
   it('reads an ending of a name Greek does not decline: Βηρσάβεε (1Sa.30:30#8), Ἐσθεῖε (30:28#15), Νοό', () => {
     for (const form of ['Βηρσάβεε', 'Ἐσθεῖε', 'Νοό']) expect(formNameReadings(nfc(form)).map((c) => c.morph).length, form).toBe(15);
     expect(formNameReadings(nfc('Ἀχειρὲ'))).toEqual([]);
-    expect(formNameReadings(nfc('Ἰαβείς')).map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Ἰαβείς N-NSM'), nfc('Ἰαβείς N-NSF')]);
+    // a name in -ς has its nominative first, then (story mw-u2w5klk.448) the cases an indeclinable name has
+    expect(formNameReadings(nfc('Ἰαβείς')).map((c) => `${c.lemma} ${c.morph}`).slice(0, 2)).toEqual([nfc('Ἰαβείς N-NSM'), nfc('Ἰαβείς N-NSF')]);
     expect(formNameReadings('λόγος')).toEqual([]);
   });
 
@@ -1274,7 +1284,7 @@ describe('the name rule offers a name every case of its gender, under the one le
     expect(morph(hebron)).toContain('N-DSM');
     expect(morph(hebron)).not.toContain('N-NSM');
     expect(hebron.every((c) => c.lemma === nfc('Χεβρών'))).toBe(true);
-    expect(nameBesideMorpheus(nfc('Ἰαβεὶς'), [cand('ἰάπτω', 'V-2APP-NSM'), cand('ἰάπτω', 'V-2APP-VSM')]).map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Ἰαβείς N-NSM'), nfc('Ἰαβείς N-NSF')]);
+    expect(nameBesideMorpheus(nfc('Ἰαβεὶς'), [cand('ἰάπτω', 'V-2APP-NSM'), cand('ἰάπτω', 'V-2APP-VSM')]).map((c) => `${c.lemma} ${c.morph}`).slice(0, 2)).toEqual([nfc('Ἰαβείς N-NSM'), nfc('Ἰαβείς N-NSF')]);
     const galgala = nameBesideMorpheus(nfc('Γάλγαλα'), [cand('Γάλγαλα', 'N-NSF'), cand('Γάλγαλα', 'N-VSF')]);
     expect(morph(galgala)).toEqual(['N-GSF', 'N-DSF', 'N-ASF']);
   });
@@ -1321,5 +1331,104 @@ describe('the nominative beside a vocative alone: the same form in the plural an
     expect(listed('ἔργα', [cand('ἔργον', 'N-VPN')]).map((c) => c.morph)).toContain('N-NPN');
     expect(listed('λόγε', [cand('λόγος', 'N-VSM')]).map((c) => c.morph)).toEqual(['N-VSM']);
     expect(listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM'), cand('ἀπερίτμητος', 'A-NPM')]).filter((c) => c.morph === 'A-NPM')).toHaveLength(1);
+  });
+});
+
+// The cases of a word the listing left out (story mw-u2w5klk.448, a fold of .402, .441, .444, .445, .452, .454, .455, .456 (its second finding) and .457): a name, an indeclinable, an adjective and a letter
+// numeral offered only in the nominative or not at all, so the oblique-case uses were guesses. Each is a reading the form has, added beside the candidates (scripts/lxx/complete.ts, scripts/lxx/parser.ts formNameReadings).
+describe('the cases a name, an adjective and a letter numeral have that the listing left out (mw-u2w5klk.448)', () => {
+  const row = (n: number, lemma: string, pos: string): string => `G${8700 + n}\tG${8700 + n} =\tG${8700 + n}\t${lemma}\tx\t${pos}\tgloss\t`;
+  const lexicon = readTbesg([['πραΰς', 'G:A'], ['ὀξύς', 'G:A'], ['βαρύς', 'G:A'], ['πολύς', 'G:A'], ['διπλοῦς', 'G:A'], ['ἰχθύς', 'G:N-M'], ['ἀριστερός', 'G:A']].map(([l, p], i) => row(i, l, p)).join('\n'));
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['rule: an ending'], ...extra });
+  const listed = (form: string, candidates: WordCandidate[], extra?: Parameters<typeof completeReadings>[4]): string[] => {
+    const word: PendingWord = { ref: 'x', candidates, notes: candidates.length ? ['not in the New Testament: for the parser'] : [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser, extra)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const named = { capital: () => true };
+
+  it('gives an adjective in -ύς the cases of its three endings: πραείᾳ (Dan.4:16#29) is πραΰς A-DSF, not only A-NSF', () => {
+    const got = listed('πραείᾳ', [cand('πραΰς', 'A-NSF', { support: 3, analogy: true })]);
+    expect(got).toContain(nfc('πραΰς A-DSF'));
+    expect(got).toContain(nfc('πραΰς A-NSF'));
+    expect(listed('πραείας', [cand('πραΰς', 'A-NSF')])).toEqual(expect.arrayContaining([nfc('πραΰς A-GSF'), nfc('πραΰς A-APF')]));
+    expect(listed('ὀξέος', [])).toEqual(expect.arrayContaining([nfc('ὀξύς A-GSM'), nfc('ὀξύς A-GSN')]));
+    expect(listed('βαρέα', [cand('βαρύς', 'A-NPN')]).filter((c) => c.endsWith('A-NPN'))).toHaveLength(1);
+    // the stem of such an adjective carries no accent: πόλεις is not πολύς, βάρει not βαρύς; and an adjective in -οῦς (διπλοῦν) is not one in -ύς
+    expect(listed('πόλεις', [cand('πόλις', 'N-NPF')]).some((c) => c.includes(' A-'))).toBe(false);
+    expect(listed('διπλοῦν', [cand('διπλοῦς', 'A-ASN')]).some((c) => c.endsWith('A-ASM'))).toBe(false);
+  });
+
+  it('does it only for an adjective TBESG has in -ύς, not for a noun in -ύς, and marks each reading beside', () => {
+    expect(listed('ἰχθείᾳ', [cand('ἰχθύς', 'N-DSF')]).some((c) => c.includes(' A-'))).toBe(false);
+    const word: PendingWord = { ref: 'x', candidates: [cand('πραΰς', 'A-NSF')], notes: [] };
+    const got = completeReadings([word], () => nfc('πραείᾳ'), undefined, parser)[0] as PendingWord;
+    expect(got.candidates.find((c) => c.morph === 'A-DSF')?.beside).toBe(true);
+  });
+
+  it('offers a first-declension feminine of an adjective in -ός its neuter plural: ἀριστερά (2Sa.2:19#15) after εἰς with δεξιά is A-APN, A-NPN', () => {
+    const got = listed('ἀριστερά', [cand('ἀριστερός', 'A-NSF', { support: 1 })]);
+    expect(got).toEqual(expect.arrayContaining([nfc('ἀριστερός A-APN'), nfc('ἀριστερός A-NPN'), nfc('ἀριστερός A-VPN')]));
+    // not for a form that is not in -α, and not for a noun
+    expect(listed('ἀριστερᾷ', [cand('ἀριστερός', 'A-DSF')]).some((c) => c.endsWith('PN'))).toBe(false);
+    expect(listed('ἡμέρα', [cand('ἡμέρα', 'N-NSF')]).some((c) => c.endsWith('APN'))).toBe(false);
+  });
+
+  it('offers a name in -ας its genitive in -α: Ἀβειγαίας (1Sa.25:39#41), Ἰρυδαίας, Καρμηλίας, Σαρουίας are N-GSF of Ἀβειγαία and the rest; Μαχμάς keeps its nominative', () => {
+    const got = listed('Ἀβειγαίας', [], named);
+    expect(got).toContain(nfc('Ἀβειγαία N-GSF'));
+    expect(got).toContain(nfc('Ἀβειγαίας N-NSM'));
+    expect(got).toContain(nfc('Ἀβειγαίας N-NSF'));
+    for (const form of ['Ἰρυδαίας', 'Καρμηλίας', 'Σαρουίας']) expect(listed(form, [], named), form).toContain(nfc(`${form.slice(0, -1)} N-GSF`));
+    expect(formNameReadings(nfc('Ἀβειγαίας')).map((c) => `${c.lemma} ${c.morph}`)).toEqual(expect.arrayContaining([nfc('Ἀβειγαία N-GSF')]));
+  });
+
+  it('offers a name in -ις/-ιδος its genitive under the nominative: Ἰσραηλίτιδος (2Sa.3:2#17), Γαλααδείτιδος (2Sa.2:4#27)', () => {
+    expect(listed('Ἰσραηλίτιδος', [], named)).toEqual(expect.arrayContaining([nfc('Ἰσραηλίτις N-GSF'), nfc('Ἰσραηλίτις N-GSM')]));
+    expect(listed('Γαλααδείτιδος', [], named)).toContain(nfc('Γαλααδείτις N-GSF'));
+  });
+
+  it('offers a name in -είς, -ούς, -ης its cases when it does not decline: Ἰαβείς (1Sa.11:1#21, Jdg.21:8#24), Ἀγχούς (1Sa.27:10#14), Ἀμείς (1Sa.25:44#14), Σελλής (2Sa.3:15#14)', () => {
+    for (const form of ['Ἰαβεὶς', 'Ἀγχούς', 'Ἀμεὶς', 'Σελλής']) {
+      const got = listed(form, [], named);
+      const lemma = nfc(form).normalize('NFD').replaceAll('̀', '́').normalize('NFC');
+      for (const code of ['N-NSM', 'N-GSM', 'N-DSM', 'N-ASM']) expect(got, form).toContain(`${lemma} ${code}`);
+    }
+    // the same beside the one reading Morpheus gives Ἰαβείς (the aorist participle of ἰάπτω)
+    expect(nameBesideMorpheus(nfc('Ἰαβεὶς'), [cand('ἰάπτω', 'V-2APP-NSM'), cand('ἰάπτω', 'V-2APP-VSM')]).map((c) => `${c.lemma} ${c.morph}`)).toContain(nfc('Ἰαβείς N-GSM'));
+    // a Greek name Morpheus reads right is left as it is
+    expect(nameBesideMorpheus(nfc('Βαναίας'), [cand('Βαναίας', 'N-NSM')])).toEqual([]);
+  });
+
+  it('reads Μειχαία (Jdg.17:4#29) and Μειχαίᾳ (18:23#11) as cases of the name Μειχαίας', () => {
+    expect(listed('Μειχαία', [], named)).toEqual(expect.arrayContaining([nfc('Μειχαίας N-GSM'), nfc('Μειχαία N-NSF')]));
+    expect(listed('Μειχαίᾳ', [], named)).toEqual(expect.arrayContaining([nfc('Μειχαίας N-DSM'), nfc('Μειχαία N-DSF')]));
+    // no capital mid-clause: a common word's
+    expect(listed('Μειχαία', [], { capital: () => false })).toEqual([]);
+  });
+
+  it('reads a name after punctuation or at the start of a clause when its ending is a Hebrew name’s: Ἰωναθάν (2Sa.1:25#8), Ἰωάβ (3:30#1)', () => {
+    const opening = { capital: () => false, opening: () => true };
+    expect(listed('Ἰωναθάν', [], opening)).toEqual(expect.arrayContaining([nfc('Ἰωναθάν N-VSM'), nfc('Ἰωναθάν N-GSM')]));
+    expect(listed('Ἰωὰβ', [], opening)).toContain(nfc('Ἰωάβ N-NSM'));
+    // a clause's first word that is not a Hebrew name's (a Greek capital: Μαχμάς, Λαχείς, Μειχαία) is not read as one
+    expect(listed('Μαχμάς', [], opening)).toEqual([]);
+    expect(listed('Μειχαία', [], opening)).toEqual([]);
+    expect(listed('Ἰωναθάν', [], { capital: () => false })).toEqual([]);
+  });
+
+  it('offers a letter with a tick the number it stands for: β᾽ (Jdg.20:24#13) is δύο and δεύτερος, η᾽ ὀκτώ, ι᾽ δέκα (20:25#23, #25), with the readings the letter has as a word', () => {
+    expect(listed('β᾽', [])).toEqual(expect.arrayContaining([nfc('δύο A-NUI'), nfc('δεύτερος A-DSF'), nfc('δεύτερος A-NSM')]));
+    expect(listed('η᾽', [cand('ὁ', 'T-NSF', { support: 999 })])).toEqual(expect.arrayContaining([nfc('ὁ T-NSF'), nfc('ὀκτώ A-NUI')]));
+    expect(listed('ι᾽', [cand('εἰ', 'COND')])).toEqual(expect.arrayContaining([nfc('εἰ COND'), nfc('δέκα A-NUI'), nfc('δέκατος A-DSF')]));
+    expect(listed('κ᾽', [])).toContain(nfc('εἴκοσι A-NUI'));
+    // the hundreds are plural adjectives (Num.1:21#13 φ᾽, 26:31#12 χ᾽)
+    expect(listed('φ᾽', [])).toEqual(expect.arrayContaining([nfc('πεντακόσιοι A-NPM'), nfc('πεντακόσιοι A-APN')]));
+    expect(listed('χ᾽', [])).toContain(nfc('ἑξακόσιοι A-NPM'));
+    expect(listed('ϡ᾽', [])).toContain(nfc('ἐνακόσιοι A-NPM'));
+    // the keraia, and a word that is not a lone letter, are as they were
+    expect(listed('βʹ', [])).toContain(nfc('δύο A-NUI'));
+    expect(listed('ἀπ᾽', [])).toEqual([]);
+    expect(listed('βα', [])).toEqual([]);
   });
 });

@@ -415,20 +415,71 @@ export const formNameCandidates = (lemma: string): Array<{ lemma: string; morph:
 
 const acuteOf = (f: string): string => f.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
 
+/** The cases an indeclinable name in -ς (Ἰαβείς, Ἀγχούς, Ἀμείς, Σελλής) is offered besides its nominative, in the order of the cases: the Septuagint writes it after a genitive, a dative or an accusative as it writes it alone. */
+const INDECLINABLE_S_CASES = ['G', 'D', 'A'] as const;
+
+/**
+ * The readings a name in a Greek ending has (story mw-u2w5klk.448, a fold of the names whose genitive, dative and accusative were guessed: Ἀβειγαίας, Ἰαβείς, Ἀγχούς, Ἰσραηλίτιδος, Μειχαία). A name in -ς is
+ * (1) a Greek nominative, masculine or feminine (Μαχμάς, Ἰαβείς: the form is the lemma); (2) the genitive of a feminine in -α whose accent is not on the last syllable, the lemma the form without
+ * its -ς (Ἀβειγαίας of Ἀβειγαία, Σαρουίας of Σαρουία, Καρμηλίας of Καρμηλία); (3) the genitive of a name in -ις, feminine or masculine (Ἰσραηλίτιδος of Ἰσραηλίτις, Γαλααδείτιδος of Γαλααδείτις);
+ * (4) a name in -εις, -ους, -ις or -ης with the acute on that last syllable, which Greek does not decline (Ἰαβείς, Ἀγχούς, Ἀμείς, Σελλής): its genitive, dative and accusative, masculine and feminine, under the form as the lemma. A name in
+ * an unaccented -ια or -ιᾳ is a case of a masculine in -ίας (Μειχαία, Μειχαίᾳ: the genitive or vocative, the dative of Μειχαίας), beside the feminine in -α it may be. One lemma a reading, the nominative's.
+ */
+export function declinedNameReadings(form: string): Array<{ lemma: string; morph: string }> {
+  const f = acuteOf(form.normalize('NFC'));
+  const out: Array<{ lemma: string; morph: string }> = [];
+  const add = (lemma: string, morph: string): void => void out.push({ lemma: lemma.normalize('NFC'), morph });
+  const d = f.normalize('NFD');
+  const bare = d.replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // the accent on the last syllable: a nominative (Μαχμάς), never the genitive of a word in -α or -η
+  const lastAccented = /[\u0301\u0342]\u0345?$/.test(d.replace(/ς$/, ''));
+  if (f.endsWith('ς')) {
+    add(f, 'N-NSM');
+    add(f, 'N-NSF');
+    const third = /^(.+)ιδος$/u.exec(f);
+    if (/ας$/.test(bare) && !lastAccented) add(f.slice(0, -1), 'N-GSF');
+    if (third) {
+      add(`${third[1]}ις`, 'N-GSF');
+      add(`${third[1]}ις`, 'N-GSM');
+    }
+    // the acute on the last syllable (a Hebrew name Swete writes with a Greek ending: Ἰαβείς, Ἀγχούς, Λαχείς), not a circumflex (Μωσῆς, Ἐλιοῦς: a Greek name, declined)
+    if (!third && /\u0301\u0345?$/.test(d.replace(/ς$/, '')) && /(ει|ου|ι|η)ς$/.test(bare)) {
+      for (const g of 'MF') for (const k of INDECLINABLE_S_CASES) add(f, `N-${k}S${g}`);
+    }
+  } else if (f.endsWith('ᾳ')) {
+    const base = f.replace(/ᾳ$/u, 'α');
+    add(base, 'N-DSF');
+    if (/ια$/.test(base.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) add(`${base}ς`, 'N-DSM');
+  } else if (f.endsWith('α')) {
+    add(f, 'N-NSF');
+    // the genitive and the vocative of a masculine in -ίας (Μειχαία of Μειχαίας): only after an iota, as the Hebrew names in -ιας are
+    if (/ια$/.test(bare)) {
+      add(`${f}ς`, 'N-GSM');
+      add(`${f}ς`, 'N-VSM');
+    }
+  }
+  return out;
+}
+
 /**
  * The readings a capitalised form gives as a name by its own shape (story mw-u2w5klk.418; the one rule the listing's three places share: a word with no candidate, a word the
- * lexicons read as another word, a word Morpheus alone reads): an ending a Hebrew name has (formNameLemma) or a name in -είν (Σαττείν) is its own lemma in every case of every gender; a
- * name in -ς is a Greek nominative, masculine or feminine (Μαχμάς, Ἰαβείς). The lemma is the form in NFC, its grave an acute. No reading for a form that is not Greek letters,
+ * lexicons read as another word, a word Morpheus alone reads): an ending a Hebrew name has (formNameLemma) or a name in -είν (Σαττείν) is its own lemma in every case of every gender
+ * (`hebrewNameReadings`); a name in -ς, -α or -ᾳ is read as a Greek name is (`declinedNameReadings`, story mw-u2w5klk.448: the nominative and the oblique cases). The lemma is the form in NFC, its grave an acute. No reading for a form that is not Greek letters,
  * has fewer than three, or is written in lower case.
  */
 export function formNameReadings(form: string): Array<{ lemma: string; morph: string }> {
   const f = form.normalize('NFC');
   if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 3) return [];
+  const hebrew = hebrewNameReadings(f);
+  return hebrew.length ? hebrew : declinedNameReadings(f);
+}
+
+/** The readings of a name whose ending is a Hebrew one (formNameLemma) or the -είν of Σαττείν: its form as the lemma in every case of every gender; none for another. `form` is a capitalised Greek word. */
+export function hebrewNameReadings(form: string): Array<{ lemma: string; morph: string }> {
+  const f = form.normalize('NFC');
   const hebrew = formNameLemma(f);
   if (hebrew) return formNameCandidates(hebrew);
-  if (/[εὲέ][ιὶί]ν$/u.test(f)) return formNameCandidates(acuteOf(f));
-  if (f.endsWith('ς')) return ['N-NSM', 'N-NSF'].map((morph) => ({ lemma: acuteOf(f), morph }));
-  return [];
+  return /[εὲέ][ιὶί]ν$/u.test(f) && isCapital(f) ? formNameCandidates(acuteOf(f)) : [];
 }
 
 /**
@@ -442,7 +493,7 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
   const capitals = have.filter((c) => isCapital(c.lemma));
   // a lemma with a capital that is not the form (Λυδός for Λυδοί, a Greek name Morpheus declines) or that is the form of no noun (Συριστί, an adverb) is a name Morpheus has right: it keeps what it gives
   if (capitals.length > 0 && !capitals.some((c) => c.morph.startsWith('N-') && bareOf(c.lemma) === bareOf(form))) return [];
-  const out = formNameReadings(form).filter((c) => !(c.lemma.endsWith('ς') && capitals.length > 0));
+  const out = capitals.length > 0 ? hebrewNameReadings(form) : formNameReadings(form);
   const f = form.normalize('NFC');
   const d = f.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '');
   if (/[^αεηιουω]α$/.test(d)) {
