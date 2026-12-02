@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.468
+_2026-12-02_
+- New: Choose a book can list the Old Testament in the Jewish order, with the Law, the Prophets and the Writings marked, and a short note explaining it.
+
 ## 0.7.467
 _2026-12-02_
 - Fixed: with the Link off, the second text in a split now stays in its own book and chapter when you move the main text to another one.
