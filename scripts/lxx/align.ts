@@ -172,7 +172,12 @@ const PRONOUN_TABLE: Readonly<Record<string, { person: 1 | 2 | 3; cases: string;
   we: { person: 1, cases: 'N', number: 'P' }, us: { person: 1, cases: OBLIQUE, number: 'P' }, our: { person: 1, cases: 'G', number: 'P' },
   thou: { person: 2, cases: 'N', number: 'S' }, thee: { person: 2, cases: OBLIQUE, number: 'S' }, thy: { person: 2, cases: 'G', number: 'S' }, thine: { person: 2, cases: 'GD', number: 'S' },
   ye: { person: 2, cases: 'N', number: 'P' }, you: { person: 2, cases: 'NGDA' }, your: { person: 2, cases: 'G' },
+  // the possessives that stand alone ('shall be ours', ἡμῖν): a genitive or a dative, as mine and thine
+  ours: { person: 1, cases: 'GD', number: 'P' }, yours: { person: 2, cases: 'GD' }, hers: { person: 3, cases: 'GD', number: 'S' }, theirs: { person: 3, cases: 'GD', number: 'P' },
 };
+
+/** Brenton's "our's", "your's", "her's", "their's" are the standing-alone possessives (ours, yours, hers, theirs), not 'our', 'your' ... with a 's to drop: the pronoun the table judges is the standing-alone one. */
+const ABSOLUTE_POSSESSIVE = /^(our|your|her|their)['’]s\W*$/i;
 
 /** Whether the letters of an English word are a personal pronoun of the table. */
 export const isPronounWord = (letters: string): boolean => PRONOUN_TABLE[letters] !== undefined;
@@ -632,7 +637,8 @@ const contextOf = (verse: Verse, chunk: EnglishChunk, k: number): string | undef
 /** The English pronoun of a chunk that is one word of the table ('his', 'him.'), or undefined. */
 const pronounOf = (chunk: EnglishChunk): string | undefined => {
   const words = chunk.t.split(/\s+/).filter(Boolean);
-  const letters = words.length === 1 ? lettersOf(words[0]) : '';
+  const absolute = words.length === 1 ? ABSOLUTE_POSSESSIVE.exec(words[0]) : null;
+  const letters = absolute ? `${absolute[1].toLowerCase()}s` : words.length === 1 ? lettersOf(words[0]) : '';
   return PRONOUN_TABLE[letters] ? letters : undefined;
 };
 
