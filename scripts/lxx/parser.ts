@@ -446,6 +446,24 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     if (!third && /\u0301\u0345?$/.test(d.replace(/ς$/, '')) && /(ει|ου|ι|η)ς$/.test(bare)) {
       for (const g of 'MF') for (const k of INDECLINABLE_S_CASES) add(f, `N-${k}S${g}`);
     }
+  } else if (/(ον|αν|[ηῆή]ν)$/.test(f) && !/(σαν|[κξψχγθ]αν|θ[ηή]ν)$/.test(bare)) {
+    // the accusative of a masculine in -ος, -ας or -ης (Φερεζαῖον, Σεδεκίαν, Μωσῆν), and of the feminine in -α or -η (an acute on the last α or ω is a Hebrew name's, read before: formNameLemma; not the verbs' -σαν, -καν, -θην: Γενηθήτωσαν opens a quotation as a name does)
+    add(`${f.slice(0, -1)}ς`, 'N-ASM');
+    if (!f.endsWith('ον')) add(f.slice(0, -1), 'N-ASF');
+  } else if (/(ου|ῳ)$/.test(f)) {
+    // the genitive in -ου and the dative in -ῳ of a masculine in -ος (Ἁγγαίου, Ἁγγαίῳ), and of one in -ας after a consonant and an iota (Ἀζαρίου of Ἀζαρίας, Ἰωσίου, Σεδεκίου); the long ending's acute on a diphthong is the circumflex of the nominative
+    const stem = f.endsWith('ου') ? f.slice(0, -2) : f.slice(0, -1);
+    const gender = f.endsWith('ου') ? 'GSM' : 'DSM';
+    add(`${stem.normalize('NFD').replace(/([αεο]ι)\u0301$/u, '$1\u0342').normalize('NFC')}ος`, `N-${gender}`);
+    const before = /(\p{L})ι\u0301$/u.exec(stem.normalize('NFD').toLowerCase())?.[1];
+    if (before && !'αεηιουω'.includes(before)) add(`${stem}ας`, `N-${gender}`);
+  } else if (/ῇ$/.test(f)) {
+    // the dative of a masculine in -ης (Μωσῇ of Μωσῆς)
+    add(`${f.slice(0, -1)}ῆς`, 'N-DSM');
+  } else if (/ῆ$/.test(f)) {
+    // the genitive and the vocative of a masculine in -ης (Μωσῆ of Μωσῆς)
+    add(`${f}ς`, 'N-GSM');
+    add(`${f}ς`, 'N-VSM');
   } else if (f.endsWith('ᾳ')) {
     const base = f.replace(/ᾳ$/u, 'α');
     add(base, 'N-DSF');
