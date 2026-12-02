@@ -23,7 +23,7 @@ export const SEPTUAGINT_SOURCES: SeptuagintSource[] = [
     text: "Lampas's own, MIT. The method:",
     link: { href: 'https://github.com/Jonathan-A-White/lampas/blob/main/docs/lxx-derivation.md', name: 'docs/lxx-derivation.md' },
   },
-  { label: 'Versification', text: "The Greek chapters and verses laid on Lampas's: STEPBible TVTMS, CC BY 4.0." },
+  { label: 'Versification', text: "The Greek chapters and verses laid on Lampas's, and the Hebrew verse numbers of the Old Testament: STEPBible TVTMS, CC BY 4.0." },
 ];
 
 /** The bullets of ATTRIBUTION.md that credit one Logos sermon source ('... in Logos: titles, passages and links, listed and opening only for an owner.'): the tutor is told ONE credit for all of them, not one each (mw-qtu3zvz.236,
@@ -96,7 +96,7 @@ export const CREDITS: ScreenCredit[] = [
   { name: 'Logos Bible Software', use: 'If on: links into your Logos, its Atlas, Commentary and sermon archives', licence: 'yours; nothing copied', link: 'https://www.logos.com' },
   { name: 'Audible', use: 'Opens The Word of Promise in your Audible', licence: 'yours; nothing copied', link: 'https://www.audible.com' },
   { name: 'Blue Letter Bible', use: 'Links a word to its Strong\'s entry', licence: 'its terms; links only', link: 'https://www.blueletterbible.org' },
-  { name: 'STEPBible', use: 'Tyndale House data, TVTMS verse map; Strong\'s links', licence: 'CC BY 4.0; links', link: 'https://www.stepbible.org' },
+  { name: 'STEPBible', use: 'Tyndale House data, TVTMS verse maps (Greek and Hebrew numbers); Strong\'s links', licence: 'CC BY 4.0; links', link: 'https://www.stepbible.org' },
   { name: 'Web Speech API', use: 'Your phone\'s voices speak and hear', licence: 'a web standard', link: 'https://developer.mozilla.org/docs/Web/API/Web_Speech_API' },
   { name: '$P recognizer', use: 'Checks a letter you write by its shape', licence: 'none needed; a method', link: 'https://depts.washington.edu/acelab/proj/dollar/pdollar.html' },
   { name: 'The Well-Trained Mind', use: 'Copywork, narration, dictation, summary', licence: 'none needed; a method', link: 'https://welltrainedmind.com/' },

@@ -85,7 +85,7 @@ export function parseTvtms(text: string): TvtmsRow[] {
  */
 export const refOf = (book: string, chapter: number, verse: number | string): string => `${book} ${chapter}:${verse}`;
 
-interface Side {
+export interface Side {
   refs: string[];
   /** the verse is empty here and its text stands in `refs` (TVTMS `Absent [=Ref]`) */
   merged: boolean;
@@ -128,7 +128,7 @@ function expand(raw: string): string[] | undefined {
 const isLampasRef = (ref: string): boolean => OT_BOOKS.includes(ref.slice(0, ref.indexOf(' '))) && !ref.includes('.');
 
 /** One cell as a side of a pair. On the English side only Lampas verses count: a verse of an Addition (`Est.1:1.3`) or of a book Lampas lacks (`S3Y.1:5`) is `absent`. */
-function sideOf(raw: string, english: boolean): Side {
+export function sideOf(raw: string, english: boolean): Side {
   const text = raw.trim();
   if (text === '' || /^NoVerse/.test(text)) return { refs: [], merged: false, absent: true, bad: false };
   const into = /^Absent\s*\[=\s*([^\]]+)\]/.exec(text);
@@ -165,8 +165,8 @@ export interface TvtmsMaps {
 }
 
 /** Which two cells of a row a map reads: the one it maps from and the one it maps to, undefined when the row's section lacks either. */
-type Pair = (row: TvtmsRow) => [from: string, to: string] | undefined;
-const column = (row: TvtmsRow, pick: (name: string) => boolean): string | undefined => {
+export type Pair = (row: TvtmsRow) => [from: string, to: string] | undefined;
+export const column = (row: TvtmsRow, pick: (name: string) => boolean): string | undefined => {
   const name = Object.keys(row.cells).find(pick);
   return name === undefined ? undefined : row.cells[name];
 };
@@ -221,7 +221,7 @@ function resolve(list: Contribution[]): Mapped {
   return { state: state === 'range' ? 'one' : state, refs };
 }
 
-function mapOf(rows: readonly TvtmsRow[], pair: Pair, englishSide: 'from' | 'to' | undefined, problems: string[]): (ref: string) => Mapped {
+export function mapOf(rows: readonly TvtmsRow[], pair: Pair, englishSide: 'from' | 'to' | undefined, problems: string[]): (ref: string) => Mapped {
   const table = new Map<string, Contribution[]>();
   const add = (key: string, c: Contribution): void => {
     const list = table.get(key);
