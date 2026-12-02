@@ -27,7 +27,7 @@ const COLUMNS = ['ref', 'change', 'from', 'to', 'why'] as const;
 export function parseHeadingChanges(text: string, options: { books?: readonly string[] } = {}): HeadingChange[] {
   const rows: HeadingChange[] = [];
   let header = true;
-  for (const raw of text.replace(/^﻿/, '').split(/\r?\n/)) {
+  for (const raw of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
     if (raw.trim() === '' || raw.startsWith('#')) continue;
     const f = raw.split('\t').map((s) => s.trim());
     if (header) {
