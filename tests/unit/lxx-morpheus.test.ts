@@ -914,18 +914,27 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       expect(got.candidates.map((c) => `${c.lemma} ${c.morph} ${c.support}`)).toEqual([`${pronoun} 50`, `${possessive} ${code} 3`]);
     });
 
-    it('a choice written when the listing offered ἐγώ S-1SGSN still settles the word, and ships the code it names (shipped choices change only with a model pass; mw-u2w5klk.393)', () => {
+    it('a choice written when the listing offered ἐγώ S-1SGSN still settles the word, and ships the personal pronoun the listing now has, never ἐγώ or σύ with an S- tag (mw-u2w5klk.393, .349.211)', () => {
       const [word] = completeReadings([pend('Dan.8:2#9', [cand('ἐγώ', 'S-1SGSN', { support: 111 }), cand('ἐμός', 'S-1SGSN', { support: 3 })])], forms({ 'Dan.8:2#9': 'ἐμοῦ' }));
       for (const row of ['Dan.8:2#9\tS-1SGSN\tἐγώ\t', 'Dan.8:2#9\tS-1SGSN\t\t']) {
         const got = applyChoices([word as never], readChoices(`ref\tparsing\tlemma\tmark\n${row}\n`));
         expect(got.refused).toEqual([]);
-        expect(got.chosen.map((w) => `${w.lemma} ${w.morph} ${w.confidence}`)).toEqual(['ἐγώ S-1SGSN 0.8']);
+        expect(got.chosen.map((w) => `${w.lemma} ${w.morph} ${w.confidence}`)).toEqual(['ἐγώ P-1GS 0.8']);
       }
       // the reading it is now listed as, and the possessive of ἐμός, settle as they are named; σύ's too
       const pron = applyChoices([word as never], readChoices('ref\tparsing\tlemma\tmark\nDan.8:2#9\tP-1GS\tἐγώ\t\n'));
       expect(pron.chosen.map((w) => `${w.lemma} ${w.morph}`)).toEqual(['ἐγώ P-1GS']);
       const [you] = completeReadings([pend('Dan.8:2#10', [cand('σύ', 'S-2SGSN', { support: 40 })])], forms({ 'Dan.8:2#10': 'σου' }));
-      expect(applyChoices([you as never], readChoices('ref\tparsing\tlemma\tmark\nDan.8:2#10\tS-2SGSN\tσύ\t\n')).chosen.map((w) => w.morph)).toEqual(['S-2SGSN']);
+      expect(applyChoices([you as never], readChoices('ref\tparsing\tlemma\tmark\nDan.8:2#10\tS-2SGSN\tσύ\t\n')).chosen.map((w) => w.morph)).toEqual(['P-2GS']);
+      // a guess that names the possessive code of ἐγώ outside the candidates (Gen 13:8#25) ships the pronoun's code, still a guess
+      const guessed = applyChoices([pend('Gen.13:8#25', [cand('ἄνθρωπος', 'N-NSM', { support: 3 })]) as never], readChoices('ref\tparsing\tlemma\tmark\nGen.13:8#25\tS-1SGSN\tἐγώ\tguess\n'));
+      expect(guessed.chosen.map((w) => `${w.lemma} ${w.morph} ${w.confidence}`)).toEqual(['ἐγώ P-1GS 0.4']);
+      // the plural genitives, and the possessive adjective under its own lemma, which is the S- tag's own (ἐμός, ὑμέτερος)
+      const [we] = completeReadings([pend('Dan.8:2#11', [cand('ἐγώ', 'S-1PGPM', { support: 7 }), cand('ἡμέτερος', 'S-1PGPM', { support: 2 })])], forms({ 'Dan.8:2#11': 'ἡμῶν' }));
+      for (const [lemma, ship] of [['ἐγώ', 'ἐγώ P-1GP'], ['ἡμέτερος', 'ἡμέτερος S-1PGPM']]) {
+        const got = applyChoices([we as never], readChoices(`ref\tparsing\tlemma\tmark\nDan.8:2#11\tS-1PGPM\t${lemma}\t\n`));
+        expect(got.chosen.map((w) => `${w.lemma} ${w.morph}`)).toEqual([ship]);
+      }
     });
   });
 
