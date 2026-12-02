@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.481
+_2026-12-02_
+- New: In the Jewish order, Choose a book marks the places where the Law, the Prophets, the Writings and the New Testament are stitched together, with a one-line note, and the Reader shows the note on those chapters.
+
 ## 0.7.477
 _2026-12-02_
 - New: Settings can now number the Old Testament's verses the way the Hebrew Bible does (Malachi 4:1 as 3:19), in the Reader, in Choose a book's search and in Copy and Share.
