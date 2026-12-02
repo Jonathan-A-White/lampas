@@ -25,6 +25,7 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `sectionHeadings` — Section headings. The Bible's headings above their verses, shown or not.
 - `readingMode` — Reading. Scroll, or turn the pages like a book. Value: "scroll", "pages" (Turn pages).
 - `chapterButtons` — Chapter buttons. The ‹ and › buttons at the end of each chapter. Swipe left or right to change chapter. Value: "show", "hide".
+- `verseNumbers` — Verse numbers. Old Testament verses numbered as the English Bible does, or as the Hebrew Bible does. Value: "christian", "jewish".
 - `copyReference` — Copy: reference. When you copy: the reference after the words, before them, or left out. Value: "after", "before", "off".
 - `copyNumbers` — Copy: verse numbers. Number each verse of a passage or chapter; a single verse never is.
 - `copyLink` — Copy: link. End with the https link that opens it in Lampas; Share sends the link too.

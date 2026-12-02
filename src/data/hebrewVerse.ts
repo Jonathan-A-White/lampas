@@ -22,3 +22,19 @@ export function hebrewVerseIn(table: HebrewVerseTable, book: string, chapter: nu
 export function hebrewVerse(book: string, chapter: number, verse: number): VersePlace {
   return hebrewVerseIn(data as unknown as HebrewVerseTable, book, chapter, verse);
 }
+
+/** The English place of a Hebrew-numbered verse in a table, the other way round (`englishVerseIn(table, 'mal', 3, 19)` is 4:1); the same place when no run of the table makes it. */
+export function englishVerseIn(table: HebrewVerseTable, book: string, chapter: number, verse: number): VersePlace {
+  for (const [key, runs] of Object.entries(table)) {
+    if (!key.startsWith(`${book} `)) continue;
+    for (const [from, to, hebrewChapter, hebrewVerse] of runs) {
+      if (hebrewChapter === chapter && verse >= hebrewVerse && verse <= hebrewVerse + (to - from)) return { chapter: Number(key.slice(book.length + 1)), verse: from + (verse - hebrewVerse) };
+    }
+  }
+  return { chapter, verse };
+}
+
+/** The English (Lampas's) place of a Hebrew-numbered Old Testament verse (`englishVerse('mal', 3, 19)` is 4:1); the same place when its number is the same: what he types in Hebrew numbers, read as Lampas numbers it. */
+export function englishVerse(book: string, chapter: number, verse: number): VersePlace {
+  return englishVerseIn(data as unknown as HebrewVerseTable, book, chapter, verse);
+}
