@@ -3,12 +3,15 @@
 // (src/settings/definitions/copyFormat.ts): Reference (after | before | off), Verse numbers (on | off), Link (on | off).
 import type { Chapter, SourceLanguage, Verse } from '../data/chapter';
 import type { ReaderView } from '../data/repositories';
+import { hebrewVerse, type VersePlace } from '../data/hebrewVerse';
 import { lampasChapterOf } from '../data/lxxChapter';
 import { besideOf, chunkText, drawnPieces, type WovenVerse } from '../data/weave';
 import { passageUrl, referenceUrl } from '../nav/links';
 import { isSeptuagint, lampasNumber } from '../reader/septuagint';
 import { textWithVariants } from '../reader/variantText';
 import type { ReaderVariants } from '../reader/variants';
+import { shownVerseNumber } from '../reader/verseNumbering';
+import type { VerseNumbers } from '../settings/definitions/verseNumbers';
 
 export type CopyReference = 'after' | 'before' | 'off';
 export type OnOffChoice = 'on' | 'off';
@@ -17,6 +20,8 @@ export interface CopyFormat {
   reference: CopyReference;
   numbers: OnOffChoice;
   link: OnOffChoice;
+  /** Settings > Reading > Verse numbers (mw-fnvjof.17.375): with 'jewish' an Old Testament verse is named and numbered in the Hebrew Bible's numbers; the link keeps Lampas's. Absent, Christian. */
+  numbering?: VerseNumbers;
 }
 
 /** What Copy gives until he changes a row (the text is always as he reads it): the reference after it, the verse numbers of more than one verse, and the link. */
@@ -129,12 +134,20 @@ function lastOf(unit: CopyUnit): number | undefined {
   return row === undefined ? undefined : row.through ?? row.n;
 }
 
-/** 'Colossians 3:1', 'Colossians 3:1-4' or, for a whole chapter, 'Colossians 3'. */
-export function copyReference(unit: CopyUnit): string {
+/** Where verse `n` of `unit` stands in the numbering chosen: Lampas's own place, or the Hebrew Bible's for an Old Testament verse of Verse numbers: Jewish (never the Septuagint's: it has its own address). */
+function placeOf(unit: CopyUnit, n: number, numbering?: VerseNumbers): VersePlace {
+  return numbering === 'jewish' && !unit.septuagint ? hebrewVerse(unit.code, unit.chapter, n) : { chapter: unit.chapter, verse: n };
+}
+
+/** 'Colossians 3:1', 'Colossians 3:1-4' or, for a whole chapter, 'Colossians 3'. With `numbering` 'jewish' an Old Testament verse is named by its Hebrew place ('Malachi 3:19-24', 'Joel 2:27-3:1'); a whole chapter keeps the chapter's own name. */
+export function copyReference(unit: CopyUnit, numbering?: VerseNumbers): string {
   const first = unit.verses[0]?.n;
   const last = lastOf(unit);
   if (unit.kind === 'chapter' || first === undefined || last === undefined) return `${unit.book} ${unit.chapter}`;
-  return `${unit.book} ${unit.chapter}:${first === last ? first : `${first}-${last}`}`;
+  const from = placeOf(unit, first, numbering);
+  const to = placeOf(unit, last, numbering);
+  if (from.chapter !== to.chapter) return `${unit.book} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`;
+  return `${unit.book} ${from.chapter}:${from.verse === to.verse ? from.verse : `${from.verse}-${to.verse}`}`;
 }
 
 /** The https link of the unit, as Copy link gave it before this setting. */
@@ -148,27 +161,27 @@ export function copyLink(unit: CopyUnit): string {
 }
 
 /** The unit's verses as one paragraph of the words as he reads them (the English when the view is not known), each led by its number when the unit has more than one verse and Verse numbers is on. */
-function paragraph(unit: CopyUnit, numbers: OnOffChoice): string {
+function paragraph(unit: CopyUnit, numbers: OnOffChoice, numbering?: VerseNumbers): string {
   const numbered = numbers === 'on' && unit.verses.length > 1;
   return unit.verses
     .map((v) => {
       const text = v.shown ?? v.english;
-      return numbered ? `${v.through ? `${v.n}-${v.through}` : v.n} ${text}` : text;
+      return numbered ? `${v.through ? `${v.n}-${v.through}` : unit.septuagint ? v.n : shownVerseNumber(unit.code, unit.chapter, v.n, numbering ?? 'christian')} ${text}` : text;
     })
     .join(' ')
     .trim();
 }
 
 /** The reference as Copy writes it: 'Colossians 3:1 (MSB)'; of the Septuagint 'Psalms 23:1 (Septuagint: Swete's Greek, Brenton's English; Greek 22:1)'. */
-export const copyReferenceLine = (unit: CopyUnit): string =>
-  `${copyReference(unit)} (${unit.septuagint ? `${SEPTUAGINT_EDITION}${unit.septuagint.greek ? `; ${unit.septuagint.greek}` : ''}` : TRANSLATION})`;
+export const copyReferenceLine = (unit: CopyUnit, numbering?: VerseNumbers): string =>
+  `${copyReference(unit, numbering)} (${unit.septuagint ? `${SEPTUAGINT_EDITION}${unit.septuagint.greek ? `; ${unit.septuagint.greek}` : ''}` : TRANSLATION})`;
 
 /** The text to copy for `unit` in `format`: the words as he reads them, their reference before or after, and the link on a last line of its own. */
 export function copyText(unit: CopyUnit, format: CopyFormat): string {
-  const reference = copyReferenceLine(unit);
+  const reference = copyReferenceLine(unit, format.numbering);
   const lines = [
     ...(format.reference === 'before' ? [reference] : []),
-    paragraph(unit, format.numbers),
+    paragraph(unit, format.numbers, format.numbering),
     ...(format.reference === 'after' ? [`— ${reference}`] : []),
     ...(format.link === 'on' ? [copyLink(unit)] : []),
   ];
@@ -213,15 +226,15 @@ export interface SharePiece {
 export function sharePieces(unit: CopyUnit, format: CopyFormat): SharePiece[] {
   const link = copyLink(unit);
   const words = copyText(unit, { ...format, link: 'off' });
-  const plain = paragraph(unit, format.numbers);
-  const reference = copyReferenceLine(unit);
+  const plain = paragraph(unit, format.numbers, format.numbering);
+  const reference = copyReferenceLine(unit, format.numbering);
   const linked = format.link === 'on';
   return [
     {
       id: 'whole',
       label: 'The whole',
       shown: linked ? `${cutShort(words)}\n${link}` : cutShort(words),
-      data: { title: unit.septuagint ? reference : copyReference(unit), text: words, ...(linked ? { url: link } : {}) },
+      data: { title: unit.septuagint ? reference : copyReference(unit, format.numbering), text: words, ...(linked ? { url: link } : {}) },
       hand: copyText(unit, format),
     },
     { id: 'link', label: 'Just the link', shown: link, data: { url: link }, hand: link },
@@ -241,17 +254,28 @@ export interface RangeCopy {
  * Verse numbers is on and the first verse of each chapter after the first led by its chapter too ('28 … 10:1 …'); the reference is 'Hebrews 9:11-10:4' (two whole chapters 'Hebrews 9-10') and the link is the
  * first verse's, as a link to a range across chapters would open nowhere. A range of the Septuagint across chapters names the edition without the Greek address. */
 export function copyRange(units: readonly CopyUnit[], format: CopyFormat): RangeCopy {
-  if (units.length === 1) return { text: copyText(units[0], format), share: sharePieces(units[0], format)[0].data, name: copyReference(units[0]) };
+  if (units.length === 1) return { text: copyText(units[0], format), share: sharePieces(units[0], format)[0].data, name: copyReference(units[0], format.numbering) };
   const first = units[0];
   const last = units[units.length - 1];
   const firstVerse = first.verses[0]?.n ?? 1;
   const lastVerse = lastOf(last) ?? 1;
   const whole = first.kind === 'chapter' && last.kind === 'chapter';
-  const name = whole ? `${first.book} ${first.chapter}-${last.chapter}` : `${first.book} ${first.chapter}:${firstVerse}-${last.chapter}:${lastVerse}`;
+  const from = placeOf(first, firstVerse, format.numbering);
+  const to = placeOf(last, lastVerse, format.numbering);
+  const name = whole ? `${first.book} ${first.chapter}-${last.chapter}` : `${first.book} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`;
   const reference = `${name} (${units.some((u) => u.septuagint) ? SEPTUAGINT_EDITION : TRANSLATION})`;
   const numbered = format.numbers === 'on';
+  // a verse is led by its chapter where the chapter changes (in the Hebrew numbers the chapter changes where the Hebrew Bible's does)
+  let chapterBefore = from.chapter;
   const words = units
-    .flatMap((unit, i) => unit.verses.map((v, j) => ({ text: v.shown ?? v.english, label: `${i > 0 && j === 0 ? `${unit.chapter}:` : ''}${v.n}${v.through ? `-${v.through}` : ''}` })))
+    .flatMap((unit) =>
+      unit.verses.map((v) => {
+        const place = placeOf(unit, v.n, format.numbering);
+        const lead = place.chapter === chapterBefore ? '' : `${place.chapter}:`;
+        chapterBefore = place.chapter;
+        return { text: v.shown ?? v.english, label: `${lead}${place.verse}${v.through ? `-${v.through}` : ''}` };
+      }),
+    )
     .map((v) => (numbered ? `${v.label} ${v.text}` : v.text))
     .join(' ')
     .trim();

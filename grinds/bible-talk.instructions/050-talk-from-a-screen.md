@@ -23,8 +23,7 @@ though a verse were open.
 `screen.credits` lists every source Lampas credits, in About's order: `name`, `use`, `licence` (or why none is needed) and `link`; `facts` is empty.
 
 - Asked about a source ("What does STEPBible give me?", "What is Dexie?"): what it is, who made it, what it gives this reader, what its licence lets us do (and what we owe
-  back), from its credit, `licence` and `link` word for word (TBESG, from STEPBible and Tyndale House, is CC BY 4.0: we may use and change it if we credit them and say what we
-  changed). Give the link as a Markdown link, `[STEPBible](https://www.stepbible.org)`.
+  back), from its credit, `licence` and `link` word for word (TBESG is CC BY 4.0: use and change it with credit, saying what changed). Give the link as a Markdown link, `[STEPBible](https://www.stepbible.org)`.
 - "What does each of these do for Lampas?": short and grouped (the texts, the type, the libraries, the services, the tools); a source with no licence is used under its terms.
   "Why do you credit all these?": Lampas credits everyone it builds on and says what it changed (standing on the shoulders of Giants).
 - Never state a licence or link the list does not give, and never invent a credit: one not listed is not credited (say so, and that the makers can add it). His solid words are not sent here.

@@ -22,6 +22,8 @@ import { bringVerse, openAtVerse } from './nav/readerRequest';
 import { navigate, openReader } from './nav/route';
 import { useStillLoading } from './reader/useStillLoading';
 import { usePlan, type PlanView } from './plan/usePlan';
+import { verseNumbersSetting } from './settings/definitions/verseNumbers';
+import { useSetting } from './settings/store';
 import { focusQuietly } from './ui/focus';
 import { type ListItem, matching, matchingInOrder, matchingInOrderExactly } from './ui/listFilter';
 import { DialogAskTutor } from './AskTutor';
@@ -186,7 +188,9 @@ export function ChapterPicker({
   }, [current.book]);
 
   // a place in the Apocrypha is read (readPlace) but Lampas holds no text of it and the picker lists 66 books: it is no place here, only the tutor's link takes him there
-  const read = readPlace(query);
+  // Verse numbers: Jewish reads a typed Old Testament place in the Hebrew Bible's numbers (mw-fnvjof.17.375): 'Malachi 3:19' is Malachi 4:1
+  const verseNumbers = useSetting(verseNumbersSetting) ?? verseNumbersSetting.default;
+  const read = readPlace(query, verseNumbers);
   const typed: PlaceRead = read.kind === 'place' && read.testament === 'ap' ? { kind: 'none' } : read;
   // a name filters by its letters in order, names that start with it first; a start that fits more than one book ('J 3') is no place and lists the books it fits
   // and when none does, the books one slip away ('mwt' lists Matthew, mw-fnvjof.17.8); a place or a chapter the book lacks keeps the exact filter, so that 'jo 3' lists no book beside its Go to row
@@ -243,7 +247,9 @@ export function ChapterPicker({
   };
   const placeName = (place: Extract<PlaceRead, { kind: 'place' }>): string => {
     const named = bookOf(place.book)?.name ?? place.book;
-    return `${named} ${place.chapter}${place.verse === undefined ? '' : `:${place.verse}`}`;
+    // the place as he typed it: in the Hebrew numbers the Go to row says them, though it opens Lampas's verse
+    const as = place.hebrew ?? place;
+    return `${named} ${as.chapter}${as.verse === undefined ? '' : `:${as.verse}`}`;
   };
 
   return (

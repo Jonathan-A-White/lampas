@@ -13,13 +13,16 @@ import { VerseNumber, VerseText, type VerseProps } from './VerseText';
 import { isOrdered, rowAttrs } from './sourceText';
 import { isPoetryShown } from './poetryText';
 import { septuagintNumber } from './septuagint';
+import { useShownNumber } from './verseNumbering';
 import { NO_SELECT, useLongPress } from '../ui/longPress';
 import type { ChosenUnit } from './chosenReading';
 import type { ShownUnit } from './variants';
 
 /** The number of a verse of a Septuagint chapter (`septuagint` is the Greek chapter's number): Lampas's verse, and the Greek chapter and verse in small beside it where they differ ('1 (22:1)'). */
 export function ShownNumber({ verse, septuagint }: { verse: Verse; septuagint?: number }) {
-  if (septuagint === undefined) return <>{verse.n}</>;
+  // Verse numbers: Jewish (src/reader/verseNumbering.ts): an Old Testament verse of the Reader's chapter is drawn by its Hebrew number
+  const hebrew = useShownNumber(verse.n);
+  if (septuagint === undefined) return <>{hebrew}</>;
   const { shown, greek } = septuagintNumber(verse, septuagint);
   return (
     <>

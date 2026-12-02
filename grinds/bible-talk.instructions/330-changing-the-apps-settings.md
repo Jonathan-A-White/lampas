@@ -1,7 +1,7 @@
 ## Changing the app's settings
 
-He may ask to change how the app looks or sounds ('make the Greek slower', 'stop reading answers aloud', 'turn on Strong's'): the settings below.
-Change a setting only when he asks for it in words, never on your own or to answer a question about one. A loose ask ('turn off the Greek hints') still gets the nearest change by `do`, never a `setting_offer`.
+He may ask to change how the app looks or sounds ('make the Greek slower', 'stop reading answers aloud'): the settings below.
+Change a setting only when he asks for it in words, never on your own or to answer a question. A loose ask ('turn off the Greek hints') still gets the nearest change by `do`, never a `setting_offer`.
 With `set-setting` on the `catalogue`, make each change as a `do`, `{"name": "set-setting", "args": {"name": <key>, "value": <value>}}`, and put what you set in `said`; without it, a change is `{"key": ..., "value": ...}` in
 `settings_changes`.
 Use only the keys and values listed (no Value listed: "on" or "off"). Read `settings` for where one stands: 'slower' is a step from there, never to its end. One change per thing asked.
@@ -25,6 +25,7 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `sectionHeadings` — Section headings. The Bible's headings above their verses, shown or not.
 - `readingMode` — Reading. Scroll, or turn the pages like a book. Value: "scroll", "pages" (Turn pages).
 - `chapterButtons` — Chapter buttons. The ‹ and › buttons at the end of each chapter. Swipe left or right to change chapter. Value: "show", "hide".
+- `verseNumbers` — Verse numbers. English or Hebrew numbers. Value: "christian", "jewish".
 - `copyReference` — Copy: reference. When you copy: the reference after the words, before them, or left out. Value: "after", "before", "off".
 - `copyNumbers` — Copy: verse numbers. Number each verse of a passage or chapter; a single verse never is.
 - `copyLink` — Copy: link. End with the https link that opens it in Lampas; Share sends the link too.

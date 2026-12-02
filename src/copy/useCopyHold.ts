@@ -106,7 +106,7 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
           return;
         }
         closeRow();
-        setSaid(`Copied ${copyReference(unit)}`);
+        setSaid(`Copied ${copyReference(unit, format.numbering)}`);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setSaid(null), COPIED_MS);
       });
@@ -143,11 +143,11 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
       };
       put(u, refused, () => {
         setSaid(null);
-        setHeld({ n, last, reference: copyReference(u) });
+        setHeld({ n, last, reference: copyReference(u, format.numbering) });
         touch();
       });
     },
-    [unit, put, touch],
+    [unit, put, touch, format.numbering],
   );
   const heldEnds = held ? endsOf(held.n) : [];
   const heldUnit: EndUnit = heldEnds.find((e) => e.last === held?.last)?.unit ?? 'verse';

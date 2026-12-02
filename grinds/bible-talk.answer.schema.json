@@ -1602,6 +1602,7 @@
                   "sectionHeadings",
                   "readingMode",
                   "chapterButtons",
+                  "verseNumbers",
                   "copyReference",
                   "copyNumbers",
                   "copyLink",
@@ -1828,6 +1829,12 @@
             "additionalProperties": false,
             "required": ["key", "value"],
             "properties": { "key": { "const": "chapterButtons" }, "value": { "type": "string", "enum": ["show", "hide"] } }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "value"],
+            "properties": { "key": { "const": "verseNumbers" }, "value": { "type": "string", "enum": ["christian", "jewish"] } }
           },
           {
             "type": "object",

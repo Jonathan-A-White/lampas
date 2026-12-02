@@ -128,6 +128,8 @@ import { useBarShown } from './speech/barShown';
 import { warmVoices } from './speech/greek';
 import { WordSheet, type Lookup } from './WordSheet';
 import { PassageText, ParagraphView, SectionHeading, VerseLine } from './reader/ChapterText';
+import { hasHebrewNumbers, VerseNumberingProvider } from './reader/verseNumbering';
+import { verseNumbersSetting } from './settings/definitions/verseNumbers';
 import { VerseText } from './reader/VerseText';
 import { isHolding } from './talk/holding';
 
@@ -211,6 +213,9 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const heldNotice = useNotReadyName(hebrewHeld, BOOK, chapter?.chapter ?? CHAPTER, bookOf(BOOK)?.name ?? BOOK);
   // Show manuscript gaps (mw-u2w5klk.280): the Greek view prints Swete's lacuna brackets only while it is On
   const gaps = useSetting(septuagintGapsSetting) === 'on';
+  // Verse numbers: Jewish (mw-fnvjof.17.375): an Old Testament chapter's verses are drawn by their Hebrew numbers (never the Septuagint's, which has its own); the chapter keeps its name, and its place line says so
+  const hebrewNumbers = useSetting(verseNumbersSetting) === 'jewish' && !septuagint && !!chapter && hasHebrewNumbers(BOOK, CHAPTER, chapter.verses.map((v) => v.n)) ? { book: BOOK, chapter: CHAPTER } : null;
+  const placeTitle = hebrewNumbers ? `${TITLE} (Hebrew numbers)` : TITLE;
   const wovenSettings = useMemo(() => (septuagint ? septuagintSettings(settings, aligned) : settings), [septuagint, aligned, settings]);
   const heading = chapter ? septuagintTitle(TITLE, CHAPTER, chapter) : TITLE;
   const [rpShown, setRpShown] = useState<string | null>(null);
@@ -791,7 +796,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         {failed ? (
           <ChapterFailed title={TITLE} onRetry={retry} onPick={() => setPicking(true)} />
         ) : chapter && view && layout && headings ? (
-          <>
+          <VerseNumberingProvider value={hebrewNumbers}>
             {blocks.map((block) => {
               const first = block[0];
               const wovenOf = (v: Verse) => woven?.[chapter.verses.indexOf(v)] ?? null;
@@ -841,7 +846,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
               );
             })}
             <ChapterNav book={BOOK} chapter={CHAPTER} />
-          </>
+          </VerseNumberingProvider>
         ) : (
           stillLoading ? (
             <ChapterStill title={TITLE} blocked={dbBlocked} onRetry={retry} onPick={() => setPicking(true)} />
@@ -896,11 +901,11 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         </Dock>
       ) : null}
       </div>
-      {paging && placeShown ? <PlaceLine title={TITLE} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} /> : null}
+      {paging && placeShown ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} /> : null}
       {/* Scroll: the one line is at the foot in every mode (mw-5r3p30.1247, his words: "I should see the chapter at the bottom regardless of whether it's immersive or not"): the Immersive reader
           Off or On, the bars up or away, the split open or not (mw-5r3p30.1028 had it Off always, and On only with the bars away). It is one row that stays where it is as the bars come and go,
           so the text's box is never a row taller or shorter for a moment (mw-5r3p30.472), and a spec finds one line, not two sliding past each other. */}
-      {readingMode !== undefined && !paging && placeShown ? <PlaceLine title={TITLE} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} /> : null}
+      {readingMode !== undefined && !paging && placeShown ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} /> : null}
       <BarSlot level={1} inset />
       {chapter && !failed && !viewUnit ? <LicenceTip /> : null}
       {ai && talkScope && talkAbout !== undefined ? (

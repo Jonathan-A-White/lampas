@@ -22,6 +22,7 @@ import type { PoetryLineSpan } from '../data/poetry';
 import { EnglishText } from './YouMark';
 import { chunkShown, englishOnlyOf, gapText, septuagintChunkLinked, septuagintVerseView, withoutMarks } from './septuagint';
 import { EnglishOnlySheet, type EnglishOnly } from './EnglishOnlySheet';
+import { useShownNumber } from './verseNumbering';
 /** An English chunk with only the words the translators supplied in italics ('was' of 'was king'): [data-supplied]. */
 function SuppliedText({ chunk, gaps, still }: { chunk: EnglishChunk; gaps?: boolean; still?: boolean }) {
   return (
@@ -56,12 +57,14 @@ export function VerseNumber({ n, to, selected, onSelect, onCopy, className, chil
   children: ReactNode;
 }) {
   const press = useLongPress(onSelect, () => onCopy?.());
+  // in Hebrew numbers the button is named by the number it shows ('Verse 3:19'); the verse it selects is Lampas's
+  const shown = useShownNumber(n);
   return (
     <button
       type="button"
       {...press}
       data-verse-number
-      aria-label={to !== undefined && to !== n ? `Verses ${n}-${to}` : `Verse ${n}`}
+      aria-label={to !== undefined && to !== n ? `Verses ${n}-${to}` : `Verse ${shown}`}
       aria-pressed={selected}
       className={`${NO_SELECT} ${className}`}
     >
