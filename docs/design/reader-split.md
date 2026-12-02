@@ -154,8 +154,15 @@ feedback loop. A scroll the passage makes itself (Read aloud bringing the verse 
 **By verse, not by pixel.** Greek runs longer than English and Hebrew shorter; a ratio of scroll heights drifts within a chapter (Accordance's staff say the same
 of line-by-line locking). The unit is the verse, Lampas's number, which both panes carry.
 
-**Unlinked.** Each pane scrolls alone and keeps its place. Pressing `Link` again brings the dock to the passage's top verse (the passage leads at that moment).
-Moving chapter sends both panes to the new chapter's top (or the verse a link asks for), linked or not.
+**Unlinked.** The two panes are independent (his word, 2026-12-02: "if the two are not linked I should be able to go to a different book and the other window the split window should stay in the book it was in instead of
+moving with me", mw-fnvjof.17.377). Each pane scrolls alone and keeps its place, and the dock stays in the book and chapter it was in when `Link` went off, whatever moves the passage: a swipe, the buttons, Choose a book, a reference
+tapped, a search result, Today, Back, a verse chip of the timeline. Its handle row then names where it is, `Septuagint · English · Genesis 15`, since the passage no longer says; its verse numbers bring the passage nowhere (they are
+another chapter's) and its Split sheet offers the texts of the chapter it holds. Pressing `Link` again brings the dock to the passage's place, its book and chapter, and its top verse (the passage leads at that moment).
+Linked, the dock follows the passage to its new book and chapter as before (a chapter its text lacks keeps the split, 'No Septuagint for Romans'). A map has no Link and follows the chapter; so does the timeline, whose `Whole Bible` is
+its own switch, not this one.
+
+The place a dock is parted at is held in the page's memory (`splitSettings.ts` `partDock`, since the Reader is made again with each chapter), with the dock's top verse; it is not a setting. A reload keeps `splitLink` off and opens
+the dock on the passage's place. Closing the dock, or giving it a map or the timeline, lets the hold go.
 
 One switch for two panes: no link-set letters, no three-state icon.
 
@@ -275,7 +282,7 @@ chapter has, `splitPairing.ts`), `src/settings/definitions/split.ts`, `src/maps/
 1. The Verse view's Tools line ends with `Split`; on Genesis 14:15 it opens the sheet `Beside Genesis 14` with the rows `Hebrew`, `English` (Berean Standard Bible on its second line), `Septuagint · Greek` (Swete's edition), `Septuagint · English` (Brenton's translation) and `A map` (`Maps for Genesis 14 · 6`); on Romans 8:28 the rows are `Greek`, `English` (Majority Standard Bible) and `A map` when Romans 8 has maps (e2e, tests/e2e/reader-split-text.spec.ts).
 2. Choosing `Septuagint · Greek` closes the sheet and the Verse view and docks the Greek at Half: its handle row reads `Septuagint · Greek` at the left with `Link` pressed and `Close` at the right, Greek verse 15 is the dock's top verse and Hebrew 15 the passage's (e2e).
 3. Link on: scrolling the passage until verse 18 is its top verse puts Greek 18 at the dock's top within one line; scrolling the dock until 20 is its top verse brings the passage's top verse to 20; the follower's own scroll never scrolls the leader back (e2e).
-4. Link off (a tap on `Link`, `aria-pressed` false): scrolling the dock to 20 moves the passage not at all and scrolling the passage moves the dock not at all; pressing `Link` again brings the dock to the passage's top verse (e2e).
+4. Link off (a tap on `Link`, `aria-pressed` false): scrolling the dock to 20 moves the passage not at all and scrolling the passage moves the dock not at all; pressing `Link` again brings the dock to the passage's top verse (e2e). With the Link off, Choose a book (Genesis 15 to Ezra 1) and a chapter after it leave the dock in Genesis 15, its row reading `Septuagint · English · Genesis 15` and its scroll place kept; `Link` again brings it to Ezra's chapter and the passage's top verse, and a book change with the Link on is followed (e2e, tests/e2e/reader-split-text.spec.ts, mw-fnvjof.17.377).
 5. Psalm 23 with `Septuagint · Greek`: the dock shows Greek Psalm 22, its verses numbered `1 (22:1)` as the Reader numbers them, and the pairing of a Lampas verse to its Greek verse is pure (`splitPairing.ts`, unit test, tests/unit/split-pairing.test.ts; e2e on Psalm 23).
 6. A passage verse with no partner gets the muted row `<n> · Not in the Septuagint` at its place in the dock, never a blank (unit test on a synthetic chapter; e2e on a chapter the sweep names).
 7. A tap on a Greek word in the dock opens its word sheet over both panes, and closing it leaves the split; a tap on a dock verse number brings the passage to that verse (e2e).
