@@ -1,5 +1,7 @@
 // src/OtOrderInfo.tsx — the sheet the (i) beside Choose a book's Christian | Jewish toggle opens (mw-fnvjof.17.373): a plain blurb for a Christian on why the Hebrew Bible lists the same books in another order.
-// Done, Back, Escape, a swipe down or a tap outside close it (src/ui/sheetBack.ts); it is drawn over the picker (z-20, the picker is z-10), so the picker's own Escape waits while it is open.
+// It ends with the seams (src/SeamNote.tsx) in a line each. Done, Back, Escape, a swipe down or a tap outside close it (src/ui/sheetBack.ts); it is drawn over the picker (z-20, the picker is z-10), so the picker's own Escape waits while it is open.
+import { SEAMS } from './data/canonOrder';
+import { SeamNote } from './SeamNote';
 import { useNoDoor } from './tutor/door';
 import { focusOnMount } from './ui/focus';
 import { useSheetBack } from './ui/sheetBack';
@@ -41,6 +43,12 @@ export function OtOrderInfo({ onClose }: { onClose: () => void }) {
         <div data-ot-order-blurb className="min-h-0 flex-1 space-y-3 overflow-y-auto pb-2 pt-1 text-base">
           {OT_ORDER_BLURB.map((p) => (
             <p key={p}>{p}</p>
+          ))}
+          {/* the seams (mw-fnvjof.17.376): where one part meets the next, and what stitches them; Choose a book marks them in the Jewish order */}
+          <h3 className="pt-1 text-base font-semibold">Where the parts are stitched together</h3>
+          <p>In the Jewish order the parts meet at three joins, each with words that echo across it. Choose a book marks these places with a stitch.</p>
+          {SEAMS.map((s) => (
+            <SeamNote key={s.id} seam={s} />
           ))}
         </div>
       </div>
