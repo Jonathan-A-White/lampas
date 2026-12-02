@@ -7,6 +7,8 @@
 //     carries every case, gender, number, person, tense, voice and mood the code names), by mood and part of speech, each with its count and an example word and verse;
 //   * the lemmas with no lexicon entry (lexicon-grc-lxx.json), and those with a blank one;
 //   * the grammar ideas the shipped forms need that no table teaches or no Reading lesson practises.
+// Which chapters ship depends on which books have a Morpheus cache (git-ignored; a worktree borrows the Laptop's, lxx:link), so the doc records the books derived without one and a host with
+// fewer caches than the doc records refuses to rewrite it unless --force (mw-u2w5klk.349.79, as lxx:report does, .52); one with more writes.
 // A second run on the same files writes the same bytes. It reads the shipped chapters and the New Testament's parsing codes (public/data) and writes only the one doc.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -15,6 +17,8 @@ import { JOHN_LESSONS } from '../../src/approaches/john-lessons';
 import { ideasOf, ideasOfWord } from '../../src/data/grammar/ladder';
 import { splitParse } from '../../src/data/parseCode';
 import { PARADIGMS, cellsOf, languageOf, tableFor, type Paradigm } from '../../src/data/paradigms';
+import { MORPHEUS_DIR, morpheusLine, readMorpheusCache, refuseOtherCaches } from './morpheus';
+import { OLD_TESTAMENT } from './report';
 
 export const GAPS_DOC = join('docs', 'lxx-grammar-gaps.md');
 /** Where the shipped chapters are looked for, in order (the first whose index names a shipped chapter). */
@@ -245,6 +249,8 @@ export interface GapsInput {
   ideas: readonly IdeaNeed[];
   /** where the chapters were read from, for the doc's first lines */
   source: string;
+  /** the books derived without a Morpheus cache, which decide what ships; undefined: not recorded */
+  without?: readonly string[];
 }
 
 const exampleText = (e: Example): string => `${e.t} (${e.l}) ${e.ref}`;
@@ -268,7 +274,7 @@ function groupedCodes(gaps: readonly CodeGap[], missingColumn: boolean): string[
 }
 
 /** The doc's text: pure of the input, so a second run on the same files is the same bytes. */
-export function gapsMarkdown({ figures, codes, lexicon, ideas, source }: GapsInput): string {
+export function gapsMarkdown({ figures, codes, lexicon, ideas, source, without }: GapsInput): string {
   const words = [...figures.values()].reduce((n, f) => n + f.count, 0);
   const noCell = codes.filter((g) => g.kind === 'no-cell');
   const otherTable = codes.filter((g) => g.kind === 'other-table');
@@ -285,6 +291,7 @@ export function gapsMarkdown({ figures, codes, lexicon, ideas, source }: GapsInp
     '',
     '## What was read',
     '',
+    ...(without ? [morpheusLine(without), ''] : []),
     `* ${words.toLocaleString('en-US')} words of the shipped chapters, ${figures.size} distinct parsing codes (${codes.filter((g) => g.septuagintOnly).length} of the gaps below are in no chapter of the New Testament).`,
     `* **${noCell.length} codes have a table but no cell for the form** (${noCell.reduce((n, g) => n + g.count, 0).toLocaleString('en-US')} words), ${otherTable.length} have a cell in another table than the one the word sheet shows (${otherTable.reduce((n, g) => n + g.count, 0).toLocaleString('en-US')} words), **${noTable.length} have no table** though they are declined or conjugated (${noTable.reduce((n, g) => n + g.count, 0).toLocaleString('en-US')} words), ${indeclinable.length} are indeclinable and need none (${indeclinable.reduce((n, g) => n + g.count, 0).toLocaleString('en-US')} words), ${unreadable.length} the ladder cannot read.`,
     `* ${lexicon.missing.length} lemmas have no lexicon entry and ${lexicon.blank.length} a blank one; ${ideas.filter((n) => isIdeaGap(n) && n.tables === 0).length} form ideas the text needs are in no table (${ideas.filter((n) => isIdeaGap(n) && n.tables === 0).map((n) => n.id).join(', ') || 'none'}), ${needed.filter((n) => !n.readInLesson).length} of the ${ideas.filter((n) => FORM_IDEA.test(n.id)).length} form ideas it needs are practised by no Reading lesson.`,
@@ -355,10 +362,13 @@ export function newTestamentCodes(dataDir = join('public', 'data')): Set<string>
 
 export interface GapsOptions {
   log?: (line: string) => void;
+  /** where the Morpheus caches are; default data/lxx/morpheus */
+  morpheusDir?: string;
 }
 
-export function runGrammarGaps(argv: readonly string[], { log = () => {} }: GapsOptions = {}): { dir: string; out: string; changed: boolean } {
+export function runGrammarGaps(argv: readonly string[], { log = () => {}, morpheusDir = MORPHEUS_DIR }: GapsOptions = {}): { dir: string; out: string; changed: boolean } {
   const flag = (name: string): string | undefined => argv[argv.indexOf(name) + 1];
+  const force = argv.includes('--force');
   const dirs = argv.includes('--dir') ? [flag('--dir') as string] : SHIPPED_DIRS;
   const out = argv.includes('--out') ? (flag('--out') as string) : GAPS_DOC;
   const found = dirs.map((dir) => ({ dir, chapters: readShipped(dir) })).find((d) => d.chapters.length > 0);
@@ -366,9 +376,11 @@ export function runGrammarGaps(argv: readonly string[], { log = () => {} }: Gaps
   const lexiconFile = join(found.dir, 'lexicon-grc-lxx.json');
   const lexicon = existsSync(lexiconFile) ? (JSON.parse(readFileSync(lexiconFile, 'utf8')) as Record<string, LexiconEntry>) : {};
   const figures = collectCodes(found.chapters);
+  const without = OLD_TESTAMENT.map(([code]) => code.toLowerCase()).filter((code) => !readMorpheusCache(morpheusDir, code));
   const newTestament = newTestamentCodes();
-  const text = gapsMarkdown({ figures, codes: codeGaps(figures, newTestament), lexicon: lexiconGaps(figures, lexicon), ideas: ideaNeeds(figures, newTestament), source: found.dir.split('\\').join('/') });
+  const text = gapsMarkdown({ figures, codes: codeGaps(figures, newTestament), lexicon: lexiconGaps(figures, lexicon), ideas: ideaNeeds(figures, newTestament), source: found.dir.split('\\').join('/'), without });
   const before = existsSync(out) ? readFileSync(out, 'utf8') : undefined;
+  if (before !== undefined) refuseOtherCaches(out, before, without, force, true);
   if (before !== text) writeFileSync(out, text);
   log(`${found.chapters.length} chapters of ${found.dir}, ${figures.size} codes, ${PARADIGMS.length} tables: ${before === text ? 'unchanged' : 'wrote'} ${out}`);
   return { dir: found.dir, out, changed: before !== text };
