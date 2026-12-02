@@ -52,8 +52,8 @@ export const NOTE_INDECLINABLE = 'an indeclinable name: every case of its gender
 export const NOTE_CAPITAL_NAME = 'a capital mid-clause: a name beside the common word its letters spell: for the agreement check or the model';
 
 /** A candidate of layer 1 (an analysis TAGNT gives the form) or of layer 2 (the parser's, with what produced it). */
-/** `stemSupport`: an ending rule's candidate only, and `analogy`: analogy's only, and `beside`: the readings of analogy and of Morpheus offered beside a thin lone candidate (parser.ts Candidate), and `replaces`: Morpheus's perfect readings that took a thin lone candidate's place (weighMorpheus; the address rule's guard counts such a word as settled, agreement.ts settledHere), kept in memory for the agreement check (isThinLone, ownReadings), never written to the files. */
-export type WordCandidate = Analysis & { via?: string[]; source?: 'morpheus' | 'name' | 'form'; stemSupport?: number; analogy?: true; beside?: true; replaces?: true };
+/** `stemSupport`: an ending rule's candidate only, and `analogy`: analogy's only, and `beside`: the readings of analogy and of Morpheus offered beside a thin lone candidate (parser.ts Candidate), and `replaces`: Morpheus's perfect readings that took a thin lone candidate's place (weighMorpheus; the address rule's guard counts such a word as settled, agreement.ts settledHere), kept in memory for the agreement check (isThinLone, ownReadings), never written to the files; and `hidden`: a made-up or wrong lemma (complete.ts madeUp) the listing does not print, still a candidate for a choice an earlier session wrote (story mw-u2w5klk.449). */
+export type WordCandidate = Analysis & { via?: string[]; source?: 'morpheus' | 'name' | 'form'; stemSupport?: number; analogy?: true; beside?: true; replaces?: true; hidden?: true };
 
 /** What a candidate's support column says: the New Testament's count, or the name of what gave it where it has no count (`morpheus`, the second method; `name`, an indeclinable name's other cases; `form`, a name no lexicon has, read as its own lemma). */
 export const supportOf = (c: WordCandidate): string => c.source ?? String(c.support);

@@ -24,6 +24,10 @@
 //      second aorist subjunctive (φύγῃ), aorist passive indicative beside the subjunctive (παροξύνθη) and first aorist middle imperative (ἐπιμαρτύρασθε). All beside the candidates, as the rest.
 //   8. the cases a name, an adjective and a letter numeral lacked (story mw-u2w5klk.448): a name's oblique cases (`formNameReadings`, parser.ts: Ἀβειγαίας, Ἰαβείς, Μειχαία), a name that opens a clause with a Hebrew ending (`CompleteContext.opening`: Ἰωναθάν),
 //      the cases of an adjective in -ύς (πραείᾳ) and the neuter plural of an -ος adjective's feminine (ἀριστερά; both in `shapeReadings`), and a letter with a tick as its number (`numeralReadings`: β᾽, η᾽, ι᾽). All beside.
+//   9. a wrong or made-up lemma, or only wrong candidates, instead of the right one (story mw-u2w5klk.449, a fold of .395, .411, .446, .453, .456, .464 and .443): `madeUp` is the one judge of a reading's lemma
+//      (a prefixed compound Morpheus writes with a hyphen, a form it gives as a lemma, a stem's other ending, TAGNT's φαγεῖν for ἐσθίω, a common word under a name): the reading is `hidden`, still a candidate for a choice an
+//      earlier session wrote, not printed in the listing (pending.ts); the readings the form really has are added beside by `paradigmReadings` (an augmented compound, an aorist subjunctive, ὅδε, a third-declension genitive plural) and,
+//      in `completeReadings`, a noun in the article's gender and a name's own spelling beside the New Testament's other person.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, type MorpheusCache } from './morpheus';
@@ -47,6 +51,9 @@ export const VIA_RESPELLED = 'the Septuagint spelling for the New Testament one:
 export const VIA_UPSILON_ADJECTIVE = 'an adjective in -ύς: the case of one of its three endings (-ύς, -εῖα, -ύ)';
 export const VIA_FEMININE_PLURAL = 'the first-declension feminine of an adjective in -ος: the neuter plural has the same form';
 export const VIA_NUMERAL = 'a letter with a tick is a numeral: the number it stands for, in words (the cardinal, and the ordinal in a case)';
+export const VIA_ARTICLE = 'the article before it is of another gender: the same case and number in the gender the article has';
+export const VIA_DICTIONARY = 'the dictionary lemma of the verb: TAGNT writes the aorist stem (φαγεῖν) where the verb is ἐσθίω';
+export const VIA_JOINED = 'a compound Morpheus writes with a hyphen, joined as the lexicon has it';
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
 
 /** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3). By bare letters. */
@@ -275,8 +282,98 @@ function dativePluralLemmas(s: string): string[] {
   return [];
 }
 
+/** The verb of a prefix and a bare verb: the prefix as it is, or without its vowel before a verb that begins with one (ἐπι- and ἔχω are ἐπέχω, ἐπίσχωμεν its second aorist subjunctive). */
+function compoundOf(lexicon: Lexicon, prefix: string, base: string): string | undefined {
+  const whole = verbOf(lexicon, `${prefix}${base}`);
+  if (whole) return whole;
+  if (prefix.length > 2 && 'αεηιουω'.includes(prefix.slice(-1)) && 'αεηιουω'.includes(base[0] ?? '') && !/^(περι|προ)$/.test(prefix.slice(-4)) && !prefix.endsWith('περι') && !prefix.endsWith('προ')) return verbOf(lexicon, `${prefix.slice(0, -1)}${base}`);
+  return undefined;
+}
+
 /** The nth reading of a verb TBESG has with these bare letters, as its NFC lemma; undefined when TBESG has no such verb. */
 const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.get(bare)?.find((e) => e.pos.includes('V'))?.lemma;
+
+
+const VOWEL_LETTERS = 'αεηιουω';
+/** The temporal augment on a bare stem's first vowel: α and ε are η, ο is ω, αι is η, αυ and ευ are ηυ; ι, υ and ου stay. */
+function frontAugment(stem: string): string[] {
+  const m = /^(αι|αυ|ευ|ου|[αεοιυ])(.*)$/.exec(stem);
+  if (!m) return [];
+  const long: Record<string, string> = { α: 'η', ε: 'η', ο: 'ω', αι: 'η', αυ: 'ηυ', ευ: 'ηυ' };
+  return long[m[1]] ? [`${long[m[1]]}${m[2]}`] : [];
+}
+
+/** The prepositions of a compound verb as they stand before a vowel: elided (παρα- is παρ-), εκ as εξ, περι and προ whole. */
+function prefixForms(p: string): string[] {
+  if (p === 'εκ') return ['εξ', 'εκ'];
+  if (p === 'περι' || p === 'προ' || !VOWEL_LETTERS.includes(p.slice(-1))) return [p];
+  return [p.slice(0, -1), p];
+}
+
+/**
+ * The stems a bare verb stem has in an augmented tense: a syllabic ε-, a temporal lengthening, the augment inside a compound (ἐπι- and βάλλω: ἐπεβαλλ-) and, where the verb's own first
+ * vowel is also lengthened, both (ἐνοχλέω is ἠνώχλησα, παρενοχλέω παρηνώχλησα: story mw-u2w5klk.449). `s` is bare, the verb's -εω, -αω or -οω off.
+ */
+function augmentedStems(s: string, depth = 0): string[] {
+  const out = new Set<string>();
+  if (VOWEL_LETTERS.includes(s[0] ?? '')) for (const v of frontAugment(s)) out.add(v);
+  else out.add(`ε${s}`);
+  if (depth < 2) {
+    for (const p of PREFIXES) {
+      for (const form of prefixForms(p)) {
+        if (!s.startsWith(form) || s.length <= form.length + 1) continue;
+        const rest = s.slice(form.length);
+        for (const v of augmentedStems(rest, depth + 1)) if (VOWEL_LETTERS.includes(v[0]) || form === p) out.add(`${form}${v}`);
+        // the prefix's own ε is lengthened too when the verb's first vowel is (ἠνώχλησα)
+        if (form[0] === 'ε' && VOWEL_LETTERS.includes(rest[0] ?? '')) for (const long of frontAugment(form)) for (const v of frontAugment(rest)) out.add(`${long}${v}`);
+      }
+    }
+  }
+  return [...out];
+}
+const PREFIXES = ['αμφι', 'ανα', 'αντι', 'απο', 'δια', 'εισ', 'εκ', 'εν', 'επι', 'κατα', 'μετα', 'παρα', 'περι', 'προ', 'προσ', 'συν', 'υπερ', 'υπο'];
+
+/** The endings of the aorist active and passive indicative of a contract verb after its augmented stem (ἠνώχλησας, ἠνωχλήθην), by the verb's contract vowel: the person and number of each. */
+const CONTRACT_AORISTS: Readonly<Record<string, ReadonlyArray<readonly [string, string]>>> = Object.fromEntries(
+  [['ε', 'η'], ['α', 'η'], ['ο', 'ω']].map(([contract, long]) => [
+    contract,
+    [
+      ...(['α', 'ασ', 'ε', 'εν', 'αμεν', 'ατε', 'αν'] as const).map((e, i) => [`${long}σ${e}`, `V-AAI-${['1S', '2S', '3S', '3S', '1P', '2P', '3P'][i]}`] as const),
+      ...(['ην', 'ησ', 'η', 'ημεν', 'ητε', 'ησαν'] as const).map((e, i) => [`${long}θ${e}`, `V-API-${['1S', '2S', '3S', '1P', '2P', '3P'][i]}`] as const),
+    ],
+  ]),
+);
+
+const augmentIndexes = new WeakMap<Lexicon, Map<string, string[]>>();
+/** The lexicon's contract verbs by `<contract vowel>|<an augmented stem>`: the augmented stems of augmentedStems for each. Built once for a lexicon. */
+function augmentIndex(lexicon: Lexicon): Map<string, string[]> {
+  const known = augmentIndexes.get(lexicon);
+  if (known) return known;
+  const index = new Map<string, string[]>();
+  for (const [bare, entries] of lexicon) {
+    const m = /^(.+)([εαο])ω$/.exec(bare);
+    const entry = entries.find((e) => e.pos.includes('V'));
+    if (!m || !entry) continue;
+    for (const stem of augmentedStems(m[1])) {
+      const key = `${m[2]}|${stem}`;
+      index.set(key, [...(index.get(key) ?? []), entry.lemma]);
+    }
+  }
+  augmentIndexes.set(lexicon, index);
+  return index;
+}
+
+/** The first aorist subjunctive's endings after the stem of a liquid verb (ὑφάνῃς), bare, with the person. */
+const LIQUID_SUBJUNCTIVE: ReadonlyArray<readonly [string, string]> = [['ω', '1S'], ['ησ', '2S'], ['η', '3S'], ['ωμεν', '1P'], ['ητε', '2P'], ['ωσιν', '3P'], ['ωσι', '3P']];
+
+/** ὅδε's forms by their bare letters, with the cases, numbers and genders each is (ἥδε, οἵδε, τάδε, τόνδε): TAGNT's demonstrative code D-. */
+const HODE_FORMS: Readonly<Record<string, readonly string[]>> = {
+  οδε: ['NSM'], ηδε: ['NSF'], τοδε: ['NSN', 'ASN'], τουδε: ['GSM', 'GSN'], τησδε: ['GSF'], τωδε: ['DSM', 'DSN'], τηδε: ['DSF'], τονδε: ['ASM'], τηνδε: ['ASF'],
+  οιδε: ['NPM'], αιδε: ['NPF'], ταδε: ['NPN', 'APN'], τωνδε: ['GPM', 'GPF', 'GPN'], τοισδε: ['DPM', 'DPN'], ταισδε: ['DPF'], τουσδε: ['APM'], τασδε: ['APF'],
+};
+
+/** The aorist subjunctive of ἁλίσκομαι (ἁλῷ, ἁλῶ, ἁλῶσιν), whose forms have no stem the rules could guess: the bare forms, with their persons (not the second person singular, ἁλῷς, whose letters are ἅλως the threshing floor). */
+const HALISKOMAI_SUBJUNCTIVE: Readonly<Record<string, readonly string[]>> = { αλω: ['1S', '3S'], αλωμεν: ['1P'], αλωτε: ['2P'], αλωσιν: ['3P'], αλωσι: ['3P'] };
 
 /**
  * The readings of a form that a rule on the form itself gives and the layers' stem guess misses (story mw-u2w5klk.379: the Joel, Amos and Jonah batches had to guess ἐξῆρται, ἔκλαυσαν,
@@ -364,7 +461,7 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       if (!bare.endsWith(`${stem}${ending}`)) continue;
       const prefix = bare.slice(0, -(stem.length + ending.length));
       if (prefix.length === 1) continue;
-      const lemma = verbOf(lexicon, `${prefix}${lemmaBare}`);
+      const lemma = compoundOf(lexicon, prefix, lemmaBare);
       for (const morph of morphs) offer(lemma, morph);
     }
   }
@@ -414,7 +511,7 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     for (const [lemmaBare, aorist] of SECOND_AORIST_STEMS) {
       if (!stem.endsWith(aorist)) continue;
       const prefix = stem.slice(0, -aorist.length);
-      if (prefix.length !== 1) offer(verbOf(lexicon, `${prefix}${lemmaBare}`), morph);
+      if (prefix.length !== 1) offer(compoundOf(lexicon, prefix, lemmaBare), morph);
     }
     const diphthong = stem.replace(/([ιυ])([^αειουηω]*)$/, (_, v: string, rest: string) => `${v === 'ι' ? 'ει' : 'ευ'}${rest}`);
     if (diphthong !== stem && /[ιυ][^αειουηω]*$/.test(stem) && !/[ε][ιυ][^αειουηω]*$/.test(stem)) offer(verbOf(lexicon, `${diphthong}ω`), morph);
@@ -424,6 +521,37 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     const [, tail] = /^V-(.*)$/.exec(c.morph) ?? [];
     if (tail === 'AAN' && bare.endsWith('αι')) offer(c.lemma, 'V-AMM-2S');
     if (tail === 'AMM-2S' && bare.endsWith('αι')) offer(c.lemma, 'V-AAN');
+  }
+  // 18. the augmented compound (story mw-u2w5klk.449): the aorist of a contract verb whose augment stands inside its prefix and before its own vowel (παρηνώχλησάς and ἠνωχλήθην are παρενοχλέω and ἐνοχλέω, not an ἀνά-ὀχλέω)
+  const index = augmentIndex(lexicon);
+  for (const [contract, endings] of Object.entries(CONTRACT_AORISTS)) {
+    for (const [ending, morph] of endings) {
+      if (!bare.endsWith(ending)) continue;
+      for (const lemma of index.get(`${contract}|${bare.slice(0, -ending.length)}`) ?? []) offer(lemma, morph);
+    }
+  }
+  // 19. the first aorist subjunctive of a liquid verb in -αίνω, whose stem has no iota (ὑφάνῃς, σημάνῃ)
+  for (const [ending, person] of LIQUID_SUBJUNCTIVE) {
+    if (!bare.endsWith(ending)) continue;
+    const stem = bare.slice(0, -ending.length);
+    if (stem.length > 2 && stem.endsWith('αν')) offer(verbOf(lexicon, `${stem.slice(0, -2)}αινω`), `V-AAS-${person}`);
+  }
+  // 20. ὅδε, which the rules read as another word (ἥδε as ᾄδω): the demonstrative's own forms
+  if (HODE_FORMS[bare] && lexicon.get('οδε')?.some((e) => e.lemma === 'ὅδε')) for (const cng of HODE_FORMS[bare]) offer('ὅδε', `D-${cng}`);
+  // 21. the first aorist infinitive of a verb in -αύσκω (διαφῶσαι is διαφαύσκω; the aorist middle imperative has the same form), where Morpheus reads a compound of ἁφάω
+  if (bare.endsWith('ωσαι') && bare.length > 5) {
+    const lemma = verbOf(lexicon, `${bare.slice(0, -4)}αυσκω`);
+    offer(lemma, 'V-AAN');
+    offer(lemma, 'V-AMM-2S');
+  }
+  // 22. the aorist subjunctive of ἁλίσκομαι (ἁλῷ, Pro.6:30), which the rules read as ἀλέω
+  for (const person of HALISKOMAI_SUBJUNCTIVE[bare] ?? []) offer(verbOf(lexicon, 'αλισκομαι'), `V-2AAS-${person}`);
+  // 23. the genitive plural of a third-declension noun in -ήν (φρενῶν is φρήν, ποιμένων ποιμήν): the stem's -εν- is the nominative's -ην
+  if (bare.endsWith('ων') && bare.length > 5 && bare.slice(0, -2).endsWith('εν')) {
+    for (const entry of lexicon.get(`${bare.slice(0, -4)}ην`) ?? []) {
+      const gender = /N-([MFN])/.exec(entry.pos)?.[1];
+      if (gender) offer(entry.lemma, `N-GP${gender}`);
+    }
   }
   return { add, drop };
 }
@@ -486,8 +614,132 @@ export function completeReadings(
       const feminine = withCng(c.morph, `${cng.slice(0, 2)}F`);
       if (!candidates.some((x) => x.morph === feminine && x.lemma === c.lemma)) candidates.push(beside(c.lemma, feminine, VIA_FEMININE));
     }
-    return parser ? withParadigm(word, personal(candidates), formOf(word.ref), parser) : changed(word, personal(candidates));
+    // a noun Morpheus gives in one gender where the article before it is of another (story mw-u2w5klk.449: τοὺς ἅλως, Morpheus's N-APF)
+    for (const c of articleGender(candidates, word.ref, formOf)) candidates.push(c);
+    // a name the New Testament's other person has taken: the form itself beside it (Βαρακεί beside Βαράκ)
+    if (parser && context.capital?.(word.ref) && word.notes.some((n) => n.startsWith('spelling:')) && candidates.length > 0 && candidates.every((c) => c.morph.startsWith('N-') && isCapital(c.lemma)) && !candidates.some((c) => plain(c.lemma) === plain(form))) {
+      for (const n of formNameReadings(form)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
+    }
+    if (!parser) return changed(word, personal(candidates));
+    return madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true);
   });
+}
+
+/** The articles' forms, bare, with the cases, numbers and genders each is. */
+const ARTICLE_FORMS: Readonly<Record<string, readonly string[]>> = {
+  ο: ['NSM'], η: ['NSF'], το: ['NSN', 'ASN'], οι: ['NPM'], αι: ['NPF'], τα: ['NPN', 'APN'], του: ['GSM', 'GSN'], τησ: ['GSF'], τω: ['DSM', 'DSN'], τη: ['DSF'], τον: ['ASM'], την: ['ASF'],
+  τουσ: ['APM'], τασ: ['APF'], των: ['GPM', 'GPF', 'GPN'], τοισ: ['DPM', 'DPN'], ταισ: ['DPF'],
+};
+
+/**
+ * The same case and number in the article's gender, for each noun Morpheus gives in another gender only (story mw-u2w5klk.449: Morpheus lists ἅλως as N-APF and N-NSF, and τοὺς before it is masculine, which is how
+ * Swete has the noun). The article is the word just before; only Morpheus's readings are matched, and only where the article's case and number are the reading's own.
+ */
+function articleGender(candidates: readonly WordCandidate[], ref: string, formOf: (ref: string) => string): WordCandidate[] {
+  const at = /#(\d+)$/.exec(ref);
+  // only a noun of Morpheus's has the word before it asked for
+  if (!at || Number(at[1]) < 2 || !candidates.some((c) => c.source === 'morpheus' && c.morph.startsWith('N-'))) return [];
+  const article = ARTICLE_FORMS[bareOf(formOf(ref.replace(/#\d+$/, `#${Number(at[1]) - 1}`)) ?? '')];
+  if (!article) return [];
+  const out: WordCandidate[] = [];
+  for (const c of candidates) {
+    const cng = cngOf(c.morph);
+    if (c.source !== 'morpheus' || !cng || !c.morph.startsWith('N-')) continue;
+    const genders = article.filter((a) => a.slice(0, 2) === cng.slice(0, 2)).map((a) => a[2]);
+    if (genders.length === 0 || genders.includes(cng[2])) continue;
+    for (const g of genders) {
+      const morph = withCng(c.morph, `${cng.slice(0, 2)}${g}`);
+      if (!candidates.some((x) => x.lemma === c.lemma && x.morph === morph) && !out.some((x) => x.lemma === c.lemma && x.morph === morph)) out.push(beside(c.lemma, morph, VIA_ARTICLE));
+    }
+  }
+  return out;
+}
+
+/** Whether a lemma is one: TBESG has it with a part of speech (an entry with none is a form it lists, ἀνατολάς under ἀνατολή) or the New Testament shows it. */
+const knownLemma = (lemma: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>): boolean => (parser.lexicon.get(bareOf(lemma)) ?? []).some((e) => e.lemma === lemma && e.pos) || parser.ntPos.has(lemma);
+
+/** The compound a hyphenated lemma (Morpheus's `ἐκ-κεντέω`) is, as TBESG has it (ἐκκεντέω), the prefix elided or assimilated as it is written; undefined when TBESG has none. */
+function joinedCompound(lemma: string, lexicon: Lexicon): string | undefined {
+  const m = /^([^-]+)-([^-]+)$/.exec(lemma.normalize('NFC'));
+  if (!m) return undefined;
+  const prefix = bareOf(m[1]);
+  const verb = bareOf(m[2]);
+  const forms = new Set<string>(VOWEL_LETTERS.includes(verb[0]) ? prefixForms(prefix).map((p) => `${p}${verb}`) : [`${prefix}${verb}`]);
+  const assimilate = (p: string, to: Readonly<Record<string, string>>): void => {
+    if (prefix !== p) return;
+    for (const [letters, written] of Object.entries(to)) if (letters.includes(verb[0])) forms.add(`${written}${verb}`);
+  };
+  assimilate('συν', { βπφμψ: 'συμ', γκχξ: 'συγ', λ: 'συλ', σ: 'συσ' });
+  assimilate('εν', { βπφμψ: 'εμ', γκχξ: 'εγ', λ: 'ελ' });
+  for (const f of forms) {
+    const lemmaOf = verbOf(lexicon, f);
+    if (lemmaOf) return lemmaOf;
+  }
+  return undefined;
+}
+
+/** The mood and person of a finite verb's parsing (V-2AAS-1P is S-1P), for telling a form's one reading from another's. */
+const moodPerson = (morph: string): string | undefined => {
+  const [, tvm, pn] = morph.split('-');
+  return tvm && pn ? `${tvm.slice(-1)}-${pn}` : undefined;
+};
+
+/**
+ * THE judge of a reading's lemma (story mw-u2w5klk.449, a fold of .395, .411, .446, .453, .456, .464, .443): a lemma that is no lemma, or the wrong one, is `hidden`: still a candidate (a choice an earlier session wrote that
+ * names it still settles its word, applyChoices), not printed in the listing (pending.ts). Which: a prefixed compound Morpheus writes with a hyphen (ἀνά-ὀχλέω, ἐκ-κεντέω: the compound TBESG has, joined, is offered in its place); a verb
+ * Morpheus gives under a finite form of its own (ἐπώχατο), or under another verb's lemma where the paradigm gives the form its own (ἐπίσχω for ἐπίσχωμεν, which is ἐπέχω's aorist subjunctive); TAGNT's φαγεῖν for the verb ἐσθίω; a noun or
+ * adjective neither TBESG nor the New Testament has that is only another ending of the stem of a lemma TBESG has among the candidates (ἔνεδρον and ἔνεδρος beside ἐνέδρα, ἀνατολάς beside ἀνατολή); and a thin common word under a name the form
+ * itself spells (σειρά under Σεειράμ). `capital`: the word's capital is a name's (the capital rule's own test).
+ */
+export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, capital: boolean): PendingWord {
+  const cands = word.candidates;
+  const hide = new Set<WordCandidate>();
+  const adds: WordCandidate[] = [];
+  const add = (lemma: string, morph: string, via: string): void => {
+    if (!cands.some((x) => x.lemma === lemma && x.morph === morph) && !adds.some((x) => x.lemma === lemma && x.morph === morph)) adds.push(beside(lemma, morph, via));
+  };
+  const paradigm = cands.filter((c) => c.beside && c.via?.[0] === VIA_PARADIGM);
+  const dictionary = verbOf(parser.lexicon, 'εσθιω');
+  for (const c of cands) {
+    if (c.hidden) continue;
+    if (c.lemma.includes('-') && c.lemma.length > 3) {
+      hide.add(c);
+      const joined = joinedCompound(c.lemma, parser.lexicon);
+      if (joined) add(joined, c.morph, VIA_JOINED);
+    } else if (c.source === 'morpheus' && c.morph.startsWith('V-') && !/(ω|μι|μαι)$/.test(bareOf(c.lemma)) && !knownLemma(c.lemma, parser)) {
+      hide.add(c);
+    } else if (c.source === 'morpheus' && c.morph.startsWith('V-') && !knownLemma(c.lemma, parser) && paradigm.some((p) => moodPerson(p.morph) === moodPerson(c.morph))) {
+      hide.add(c);
+    } else if (c.lemma === 'φαγεῖν'.normalize('NFC') && dictionary && c.morph.startsWith('V-')) {
+      hide.add(c);
+      add(dictionary, c.morph, VIA_DICTIONARY);
+    }
+  }
+  const sibling = (a: string, b: string): boolean => {
+    const x = bareOf(a);
+    const y = bareOf(b);
+    let p = 0;
+    while (p < x.length && p < y.length && x[p] === y[p]) p++;
+    return p >= 4 && x.length - p <= 3 && y.length - p <= 3;
+  };
+  const noun = (c: WordCandidate): boolean => /^[NA]-/.test(c.morph);
+  const real = cands.filter((c) => !hide.has(c) && !c.hidden && noun(c) && knownLemma(c.lemma, parser));
+  for (const c of cands) {
+    if (hide.has(c) || c.hidden || !noun(c) || c.source === 'form' || c.source === 'name' || knownLemma(c.lemma, parser) || isCapital(c.lemma)) continue;
+    // the form itself as a lemma (ἀνατολάς: TBESG lists it with no part of speech, under ἀνατολή), or a reading of the same case, number and gender as a lemma TBESG has among the candidates, that lemma only another ending of the same stem
+    // (ἔνεδρος A-APN beside ἔνεδρον N-APN): not a second lemma. Another gender or case is another word (νομός beside νομή, χίλιος beside χιλιάς).
+    const own = plain(c.lemma) === plain(form) && real.some((d) => sibling(c.lemma, d.lemma));
+    const twin = real.some((d) => d.lemma !== c.lemma && sibling(c.lemma, d.lemma) && cngOf(d.morph) === cngOf(c.morph));
+    if (own || twin) hide.add(c);
+  }
+  if (capital && cands.some((c) => c.source === 'form' && !c.hidden && plain(c.lemma) === plain(form))) {
+    for (const c of cands) if (!c.source && !c.beside && c.lemma === c.lemma.toLowerCase() && c.support <= 2 && plain(c.lemma) !== plain(form)) hide.add(c);
+  }
+  // a word the hiding would leave with nothing to read keeps what it had: a lemma Morpheus writes with a hyphen is still the only hint a form has (καταλελιμμένοι: κατά-λίπτομαι)
+  if (adds.length === 0 && cands.every((c) => c.hidden || hide.has(c))) hide.clear();
+  if (hide.size === 0 && adds.length === 0) return word;
+  const notes = word.notes.includes(NOTE_COMPLETED) ? word.notes : [...word.notes, NOTE_COMPLETED];
+  return { ...word, candidates: [...cands.map((c) => (hide.has(c) ? { ...c, hidden: true as const } : c)), ...adds], notes };
 }
 
 /** What the derivation lets the listing ask of the rest of it (derive.ts gives both; a test may give either). */

@@ -20,8 +20,11 @@ export const RECHECK_FRACTION = 0.05;
 export const MARK_OPEN = '⟦';
 export const MARK_CLOSE = '⟧';
 
-const candidatesText = (word: PendingWord): string =>
-  word.candidates.length === 0 ? 'no candidate' : word.candidates.map((c) => `${c.lemma} ${c.morph} (${supportOf(c)})`).join(' | ');
+/** The candidates the listing prints: a made-up or wrong lemma (`hidden`, complete.ts madeUp) is not one; a word with only such readings reads 'no candidate'. */
+const candidatesText = (word: PendingWord): string => {
+  const shown = word.candidates.filter((c) => !c.hidden);
+  return shown.length === 0 ? 'no candidate' : shown.map((c) => `${c.lemma} ${c.morph} (${supportOf(c)})`).join(' | ');
+};
 
 /** The words under their verses: a line for the verse with the pending words marked, then a line for each pending word. */
 export function listingLines(words: readonly SweteWord[], target: readonly PendingWord[]): string[] {
