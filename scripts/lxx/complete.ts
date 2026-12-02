@@ -271,6 +271,20 @@ function presentVowels(stem: string): string[] {
 function passivePresents(stem: string, first: boolean): string[] {
   const last = stem.slice(-1);
   const head = stem.slice(0, -1);
+  // a present that does not look like the passive's stem (story mw-u2w5klk.470): ἐπιγνωσθήσεται is ἐπιγινώσκω, βρωθήσεται ἐσθίω; a stem in -σ- after a vowel is a vowel verb's (τελεσθήσεται, ἀκουσθήσεται)
+  const irregular: string[] = [];
+  if (first) for (const [tail, present] of IRREGULAR_PASSIVE_STEMS) if (stem.endsWith(tail)) irregular.push(`${stem.slice(0, -tail.length)}${present}`);
+  if (first && last === 'σ' && 'αεηιουω'.includes(stem.slice(-2, -1))) irregular.push(...['ω', 'εω', 'αω', 'οω'].map((e) => `${stem.slice(0, -1)}${e}`));
+  if (irregular.length) return [...irregular, ...passivePresentsRegular(stem, first)];
+  return passivePresentsRegular(stem, first);
+}
+
+/** The aorist passive stems (bare, with -θησ- off) of a verb whose present has another stem, with the present's bare lemma letters: ἐγνώσθην of γινώσκω, ἐβρώθην of ἐσθίω. */
+const IRREGULAR_PASSIVE_STEMS: ReadonlyArray<readonly [string, string]> = [['γνωσ', 'γινωσκω'], ['γνωσ', 'γιγνωσκω'], ['βρω', 'εσθιω']];
+
+function passivePresentsRegular(stem: string, first: boolean): string[] {
+  const last = stem.slice(-1);
+  const head = stem.slice(0, -1);
   if ('αεηιουω'.includes(last)) {
     if (!first) return [];
     return [`${stem}ω`, ...(last === 'η' ? [`${head}εω`, `${head}αω`] : []), ...(last === 'ω' ? [`${head}οω`] : [])];
@@ -494,6 +508,15 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
         if (!first) offer(lemma, `V-2FPI-${person}`);
       }
     }
+  }
+  // 13b. the middle future of a vowel verb (συναριθμήσεται, ποιήσομαι) and of a verb in -ημι (προήσεται, ἀφήσονται, ἀναστήσεται) from the stem before -ησ- (story mw-u2w5klk.470)
+  for (const [ending, person] of FUTURE_ENDINGS) {
+    if (!bare.endsWith(`ησ${ending}`)) continue;
+    const stem = bare.slice(0, -(2 + ending.length));
+    if (!stem) continue;
+    for (const e of ['εω', 'αω', 'οω']) offer(verbOf(lexicon, `${stem}${e}`), `V-FMI-${person}`);
+    offer(compoundOf(lexicon, stem, 'ιημι'), `V-FMI-${person}`);
+    if (stem.length > 2 && stem.endsWith('στ')) offer(compoundOf(lexicon, stem.slice(0, -2), 'ιστημι'), `V-FMI-${person}`);
   }
   // 14. the future of a verb in -ήκω, -πτω and the like (ἐπανήξει, ἥξω): the tense stem in -ξ- or -ψ- is the present's guttural or labial, active and middle
   for (const [ending, person] of FUTURE_ACTIVE_ENDINGS) {
