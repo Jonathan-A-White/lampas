@@ -12,6 +12,7 @@ mw-irpgqi.4 reuse what the last section says and add nothing this file does not 
 - [Duplicates mw-irpgqi.2 removes](#duplicates-mw-irpgqi2-removes)
 - [What mw-irpgqi.3 must reuse](#what-mw-irpgqi3-must-reuse)
 - [What mw-irpgqi.4 must reuse](#what-mw-irpgqi4-must-reuse)
+- [The pure core is learn-kit/table's (mw-g2cslw4.2)](#the-pure-core-is-learn-kittables-mw-g2cslw42)
 
 <!-- /toc -->
 
@@ -86,3 +87,11 @@ replaces while it is on), `NextBar` for the pinned tray, `oneTap` and the Drill'
 - The extent is `useParadigmExtent()` (`src/settings/useExtent.ts`) and `isAvailable(cell, levels, extent)`; Drill on This word asks the cells that have a form and are within the extent.
 - The Drill's state is `drill.ts`, keyed by the table's id (add the view to the key, do not keep a second state).
 - The toggle This word | The pattern is `Chips`; the address gains a `view` in `paradigmOf` / `paradigmHash`.
+
+## The pure core is learn-kit/table's (mw-g2cslw4.2)
+
+The shape, the standing (`isAvailable`, `standingOf`, `availableCount`, `missingNeeds`, `withinExtent` and the extents), the Drill, Fill the table and the column arithmetic live in the kit's
+`learn-kit/table`; `src/data/paradigms/{index,drill,fill,layout}.ts` and `src/data/grammar/extent.ts` re-export or wrap them under the names above, so no caller changed. The kit's cell names
+`needs` where a Lampas cell names `ideas`, and its levels map a need to a `Level` where Lampas's map an idea to `{ level }`: `src/data/paradigms/kit.ts` reads each paradigm as a kit table (kept per
+paradigm, its cells the paradigm's own again on the way back) and the levels as a view, so the 25 table files keep their `ideas`. What stays in Lampas: the drills kept per table (`drill.ts`), a form's
+width by script and the direction of a Hebrew table (`layout.ts`), `availableText` and `EXTENT_LABELS`. `tests/unit/kit-table-core.test.ts` fails if a copy of the moved logic comes back.

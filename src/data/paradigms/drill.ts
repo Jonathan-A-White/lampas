@@ -1,31 +1,19 @@
 // src/data/paradigms/drill.ts — the Drill's state, per table, kept while the page lives (mw-irpgqi.2; it was revealed.ts, the Study mode's revealed cells):
-// going to the Reader with Ask the tutor and coming Back finds the table as he left it. Not kept across a close: a drill starts over. A run asks the
-// blank cells of the table (the screen says which, from his levels and How much of a table); a tap opens one cell at a time; Had it or Missed grades it;
-// after the last, the score is the had of the asked; Drill the missed again asks the missed ones and keeps the rest shown. Pure: nothing here reads the
-// store or the screen.
+// going to the Reader with Ask the tutor and coming Back finds the table as he left it. Not kept across a close: a drill starts over. The Drill itself (a run asks the
+// blank cells, a tap opens one, Had it or Missed grades it, the score, Drill the missed again) is learn-kit/table's, a value each step takes and gives (mw-g2cslw4.2); what
+// stays here is the page's map of drills by table and the throw for a table whose drill has not started. Nothing here reads the store or the screen.
+import {
+  drillMissed as kitDrillMissed,
+  gradeCell as kitGradeCell,
+  markMissWritten as kitMarkMissWritten,
+  revealCell as kitRevealCell,
+  scoreOf,
+  startRun as kitStartRun,
+  type Drill,
+  type Score,
+} from 'learn-kit/table';
 
-export interface Drill {
-  /** the cells this run asks (their names, data/paradigms cellName), in the table's order */
-  asking: readonly string[];
-  /** what he said of each cell asked so far: true for Had it, false for Missed */
-  graded: ReadonlyMap<string, boolean>;
-  /** the cell he has tapped and not yet graded */
-  open: string | null;
-  /** cells shown and not asked: the ones he had in an earlier run of this drill */
-  kept: ReadonlySet<string>;
-  /** whether this run's first miss has been written to the schedule (one write a run, as a Review round's row takes one outcome) */
-  missWritten: boolean;
-}
-
-export interface Score {
-  had: number;
-  /** how many the run asks */
-  of: number;
-  /** the cells he missed, in the table's order */
-  missed: string[];
-  /** every cell asked has been graded (and there was one to ask) */
-  done: boolean;
-}
+export { scoreOf, type Drill, type Score };
 
 const drills = new Map<string, Drill>();
 
@@ -37,49 +25,26 @@ const put = (table: string, drill: Drill): Drill => {
   return drill;
 };
 
+const started = (table: string): Drill => {
+  const drill = drillOf(table);
+  if (!drill) throw new Error(`no drill of ${table} has started`);
+  return drill;
+};
+
 /** Starts a run that asks `asking`, nothing graded; `kept` are the cells shown but not asked. */
-export function startRun(table: string, asking: readonly string[], kept: ReadonlySet<string> = new Set()): Drill {
-  return put(table, { asking: [...asking], graded: new Map(), open: null, kept: new Set(kept), missWritten: false });
-}
+export const startRun = (table: string, asking: readonly string[], kept: ReadonlySet<string> = new Set()): Drill => put(table, kitStartRun(asking, kept));
 
 /** A tap on a blank cell of the run: it is the open one (a cell open before goes back to blank, ungraded). A cell not asked, or graded already, changes nothing. */
-export function revealCell(table: string, place: string): Drill {
-  const drill = drillOf(table);
-  if (!drill) throw new Error(`no drill of ${table} has started`);
-  if (!drill.asking.includes(place) || drill.graded.has(place)) return drill;
-  return put(table, { ...drill, open: place });
-}
+export const revealCell = (table: string, place: string): Drill => put(table, kitRevealCell(started(table), place));
 
 /** Had it (`right`) or Missed on the open cell: graded, and no cell is open. */
-export function gradeCell(table: string, place: string, right: boolean): Drill {
-  const drill = drillOf(table);
-  if (!drill) throw new Error(`no drill of ${table} has started`);
-  const graded = new Map(drill.graded);
-  graded.set(place, right);
-  return put(table, { ...drill, graded, open: drill.open === place ? null : drill.open });
-}
+export const gradeCell = (table: string, place: string, right: boolean): Drill => put(table, kitGradeCell(started(table), place, right));
 
 /** The run's first miss has been written. */
-export function markMissWritten(table: string): Drill {
-  const drill = drillOf(table);
-  if (!drill) throw new Error(`no drill of ${table} has started`);
-  return put(table, { ...drill, missWritten: true });
-}
-
-export function scoreOf(drill: Drill): Score {
-  const missed = drill.asking.filter((place) => drill.graded.get(place) === false);
-  const had = drill.asking.filter((place) => drill.graded.get(place) === true).length;
-  return { had, of: drill.asking.length, missed, done: drill.asking.length > 0 && drill.graded.size >= drill.asking.length };
-}
+export const markMissWritten = (table: string): Drill => put(table, kitMarkMissWritten(started(table)));
 
 /** Drill the missed again: a run of the missed cells; the had ones (this run's and earlier runs') stay shown. */
-export function drillMissed(table: string): Drill {
-  const drill = drillOf(table);
-  if (!drill) throw new Error(`no drill of ${table} has started`);
-  const { missed } = scoreOf(drill);
-  const kept = new Set([...drill.kept, ...drill.asking.filter((place) => !missed.includes(place))]);
-  return startRun(table, missed, kept);
-}
+export const drillMissed = (table: string): Drill => put(table, kitDrillMissed(started(table)));
 
 export function forgetDrill(table: string): void {
   drills.delete(table);
