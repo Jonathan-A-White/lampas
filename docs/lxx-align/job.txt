@@ -7,6 +7,13 @@ Morpheus mapping: 4.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
+| Job 1 | 22 | 579 | 442 | 76.3% | 50.6% | — |
+| Job 2 | 13 | 392 | 296 | 75.5% | 49.2% | — |
+| Job 3 | 26 | 303 | 229 | 75.6% | 52.1% | — |
+| Job 4 | 21 | 270 | 179 | 66.3% | 40.7% | — |
+| Job 5 | 27 | 331 | 243 | 73.4% | 45.6% | — |
+| Job 6 | 30 | 375 | 245 | 65.3% | 38.9% | — |
+| Job 7 | 21 | 323 | 222 | 68.7% | 41.8% | — |
 | Job 16 | 23 | 271 | 189 | 69.7% | 36.9% | — |
 | Job 17 | 16 | 175 | 119 | 68.0% | 40.0% | — |
 | Job 18 | 21 | 226 | 148 | 65.5% | 36.3% | — |
@@ -31,4 +38,4 @@ Morpheus mapping: 4.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Job | 517 | 6,326 | 4,115 | 65.0% | 37.4% | — |
+| Job | 677 | 8,899 | 5,971 | 67.1% | 39.9% | — |
