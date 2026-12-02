@@ -38,7 +38,7 @@ describe.skipIf(!real.run)('Psalms with the model pass', () => {
     shipped = await runShip(['--out', b, '--no-morpheus'], { rawDir: real.rawDir, books: PSA, log: (l) => log.push(l) });
     base = read(a, MODELLED_PSA);
     withModel = read(b, MODELLED_PSA);
-    stale = log.filter((l) => /model pass/.test(l) && /stale|kept/.test(l));
+    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 

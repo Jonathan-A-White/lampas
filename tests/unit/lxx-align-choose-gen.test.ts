@@ -48,7 +48,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     shippedDir = b;
     base = read(a);
     withModel = read(b);
-    stale = log.filter((l) => /model pass/.test(l) && /stale|kept/.test(l));
+    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 

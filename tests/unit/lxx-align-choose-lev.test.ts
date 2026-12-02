@@ -83,7 +83,7 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
     base = read(a);
     withModel = read(b);
     notes = log.filter((l) => /model pass/.test(l) && /Lev\./.test(l));
-    stale = notes.filter((l) => /stale|kept/.test(l));
+    stale = notes.filter((l) => /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
