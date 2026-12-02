@@ -30,7 +30,7 @@
 //      in `completeReadings`, a noun in the article's gender and a name's own spelling beside the New Testament's other person.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
-import { morpheusKey, type MorpheusCache } from './morpheus';
+import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
 import { formNameReadings, hebrewNameReadings, isCapital, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -203,6 +203,8 @@ function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
     if (last === 'η') bases.push(`${stem.slice(0, -1)}εω`, `${stem.slice(0, -1)}αω`);
     if (last === 'ω') bases.push(`${stem.slice(0, -1)}οω`);
   }
+  // a deponent has no active present stem in -ω: πεπορευμένοι is πορεύομαι (story mw-u2w5klk.450)
+  for (const base of [...bases]) if (base.endsWith('ω')) bases.push(`${base.slice(0, -1)}ομαι`);
   const lemmas: string[] = [];
   for (const base of bases) {
     const spellings = [base];
@@ -451,7 +453,8 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
   for (const [ending, cases] of PERFECT_PARTICIPLE_ENDINGS) {
     if (!bare.endsWith(ending)) continue;
     for (const lemma of perfectParticipleLemmas(bare.slice(0, -ending.length), lexicon)) {
-      for (const cng of cases) for (const voice of 'PM') offer(lemma, `V-R${voice}P-${cng}`);
+      // a deponent's perfect is N or P in TAGNT (πεπορευμένοι V-RNP-APM), not the middle that voicesOf gives its aorist (story mw-u2w5klk.450)
+      for (const cng of cases) for (const voice of voicesOf('mp', 'R', lemma)) offer(lemma, `V-R${voice}P-${cng}`);
     }
     break;
   }
@@ -620,9 +623,104 @@ export function completeReadings(
     if (parser && context.capital?.(word.ref) && word.notes.some((n) => n.startsWith('spelling:')) && candidates.length > 0 && candidates.every((c) => c.morph.startsWith('N-') && isCapital(c.lemma)) && !candidates.some((c) => plain(c.lemma) === plain(form))) {
       for (const n of formNameReadings(form)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
-    if (!parser) return changed(word, personal(candidates));
-    return madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true);
+    if (!parser) return junkReadings(changed(word, personal(candidates)), form);
+    return junkReadings(madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
   });
+}
+
+/** A reflexive's person is its lemma's: σεαυτοῦ is the second person (F-2), ἐμαυτοῦ the first. ἑαυτοῦ is every person in the plural and is left alone. By NFC lemma. */
+const REFLEXIVE_PERSON: ReadonlyMap<string, string> = new Map([['σεαυτοῦ', '2'], ['σαυτοῦ', '2'], ['ἐμαυτοῦ', '1']].map(([l, p]) => [l.normalize('NFC'), p]));
+export const VIA_REFLEXIVE = 'the reflexive of its own person: σεαυτοῦ is the second person, ἐμαυτοῦ the first (the ending rules learned the case from ἑαυτοῦ, the third)';
+
+/** At most this many readings of the rules' guess for a form with no ending are listed; more are junk (στρέμμα came with about 40). */
+export const MAX_NO_ENDING = 6;
+
+/** The rules' reading of a form that is its own stem: `rule: στρεμμα- as στρεμμα-`, no ending on either side, which any lemma the New Testament shows with none gives to any form. */
+const NO_ENDING_RULE = /^rule: (\S+)- as \1-(?: \(|,)/;
+
+/** The letters a form can end in (bare, final sigma σ) for each case, number and gender of a noun or adjective: a masculine nominative has a sigma, a nu or a rho, not an -α. Generous: it only turns away the impossible. */
+const FINAL_LETTERS: Readonly<Record<string, RegExp>> = {
+  NSM: /[σνρξψ]$/, VSM: /[σνρξψεα]$/, ASM: /[να]$/, GSM: /[υσ]$/, DSM: /[ιηωα]$/,
+  NSF: /[ηασρνξψ]$/, VSF: /[ηασρνξψ]$/, ASF: /[να]$/, GSF: /σ$/, DSF: /[ιηωα]$/,
+  NSN: /[νασιυρ]$/, VSN: /[νασιυρ]$/, ASN: /[νασιυρ]$/, GSN: /[υσ]$/, DSN: /[ιηωα]$/,
+  NPM: /[ισ]$/, VPM: /[ισ]$/, APM: /σ$/, GPM: /ν$/, DPM: /[σιν]$/,
+  NPF: /[ισ]$/, VPF: /[ισ]$/, APF: /σ$/, GPF: /ν$/, DPF: /[σιν]$/,
+  NPN: /[αη]$/, VPN: /[αη]$/, APN: /[αη]$/, GPN: /ν$/, DPN: /[σιν]$/,
+};
+
+/** The readings a twin (one the listing made of another: VIA_VOCATIVE, VIA_NOMINATIVE, VIA_NEUTER_PLURAL, VIA_FEMININE_PLURAL, VIA_TWO_ENDING, VIA_INDECLINABLE) is made of; undefined for any other reading. */
+function twinBases(c: WordCandidate): string[] | undefined {
+  const cng = cngOf(c.morph);
+  if (!cng) return undefined;
+  switch (c.via?.[0]) {
+    case VIA_VOCATIVE: return [withCng(c.morph, `N${cng.slice(1)}`)];
+    case VIA_NOMINATIVE: return [withCng(c.morph, `V${cng.slice(1)}`)];
+    case VIA_NEUTER_PLURAL: return [withCng(c.morph, 'APN')];
+    case VIA_FEMININE_PLURAL: return [withCng(c.morph, 'NSF'), withCng(c.morph, 'VSF')];
+    case VIA_TWO_ENDING: return [withCng(c.morph, `${cng.slice(0, 2)}M`)];
+    // every case an indeclinable noun has is made of a genitive or a dative of its gender
+    case VIA_INDECLINABLE: return [`N-GS${cng[2]}`, `N-DS${cng[2]}`];
+    default: return undefined;
+  }
+}
+
+/**
+ * THE judge of a reading's parsing (story mw-u2w5klk.450, a fold of .442, .443, .451 and the junk of Judges 5; `madeUp` judges the lemma): a reading that is not the form's is `hidden`, still a candidate
+ * (a choice an earlier session wrote that names it still settles its word), not printed in the listing (pending.ts). Which: a reflexive's person other than its lemma's (the rules read σεαυτῇ as σεαυτοῦ F-3DSF
+ * from ἑαυτῇ; the second person F-2DSF is added beside it); and, for a form that is its own stem (ἀπάνωθεν, στρέμμα, ἑπτακόσιοι: the rules give such a form every reading a lemma with no ending has), a
+ * parsing whose case, number and gender the form's last letter cannot end (FINAL_LETTERS), a degree its letters do not make, and, past MAX_NO_ENDING listed, the least supported. Never the last reading a word has.
+ * `form` is in any spelling.
+ */
+export function junkReadings(word: PendingWord, form: string, lexicon?: Lexicon): PendingWord {
+  const bare = bareOf(form);
+  const hide = new Set<WordCandidate>();
+  const adds: WordCandidate[] = [];
+  for (const c of word.candidates) {
+    const person = REFLEXIVE_PERSON.get(c.lemma.normalize('NFC'));
+    const m = /^F-([123])(.+)$/.exec(c.morph);
+    if (c.hidden || !person || !m || m[1] === person) continue;
+    hide.add(c);
+    const morph = `F-${person}${m[2]}`;
+    if (!word.candidates.some((x) => x.lemma === c.lemma && x.morph === morph) && !adds.some((x) => x.morph === morph)) adds.push(beside(c.lemma, morph, VIA_REFLEXIVE));
+  }
+  // a noun, adjective or adverb the rules read from a stem that is the whole form; not a name or a loan word that does not decline (Ἐφραίμ, ἐφούδ: every case is its one form), which ends in no letter a declined word ends in
+  // (TBESG heads such a word with a name's N:N: οἰφί, μάν, δαβείρ)
+  const name = (c: WordCandidate): boolean => isCapital(c.lemma) || (lexicon?.get(bareOf(c.lemma)) ?? []).some((e) => e.lemma === c.lemma && e.pos.startsWith('N:'));
+  const noEnding = (c: WordCandidate): boolean => !c.hidden && !c.source && !c.beside && /^(N-|A-|ADV)/.test(c.morph) && !name(c) && NO_ENDING_RULE.exec(c.via?.[0] ?? '')?.[1] === bare;
+  if (/[αεηιουωνρσξψ]$/.test(bare) && word.candidates.some(noEnding)) {
+    const off = (c: WordCandidate): boolean => c.hidden === true || hide.has(c);
+    const unfit = (c: WordCandidate): boolean => {
+      if (/-[CS]$/.test(c.morph) && !DEGREE_ENDING.test(bare)) return true;
+      const cng = cngOf(c.morph);
+      return cng !== undefined && !FINAL_LETTERS[cng]?.test(bare);
+    };
+    for (const c of word.candidates) if (noEnding(c) && unfit(c)) hide.add(c);
+    // a reading made of another's (the vocative of a nominative plural) goes with it
+    const prune = (): void => {
+      for (const t of word.candidates) {
+        const bases = off(t) || !t.beside || t.source ? undefined : twinBases(t);
+        if (bases && !word.candidates.some((c) => !off(c) && c.lemma === t.lemma && bases.includes(c.morph))) hide.add(t);
+      }
+    };
+    // at most MAX_NO_ENDING of the rules' readings, the best supported first; and, for a word with nothing else to read (no other lemma's, not Morpheus's of another), at most that many listed in all
+    const base = new Set(hide);
+    const fitting = word.candidates.filter((c) => noEnding(c) && !base.has(c));
+    const lemmas = new Set(word.candidates.filter(noEnding).map((c) => c.lemma));
+    const alone = word.candidates.every((c) => off(c) || noEnding(c) || (c.source === 'morpheus' && lemmas.has(c.lemma)) || twinBases(c) !== undefined);
+    for (let keep = Math.min(fitting.length, MAX_NO_ENDING); keep >= 1; keep--) {
+      hide.clear();
+      base.forEach((c) => hide.add(c));
+      fitting.slice(keep).forEach((c) => hide.add(c));
+      prune();
+      if (!alone || word.candidates.filter((c) => !off(c)).length <= MAX_NO_ENDING) break;
+    }
+    if (fitting.length === 0) prune();
+  }
+  // a word the hiding would leave with nothing to read keeps what it had
+  if (adds.length === 0 && word.candidates.every((c) => c.hidden || hide.has(c))) hide.clear();
+  if (hide.size === 0 && adds.length === 0) return word;
+  const notes = word.notes.includes(NOTE_COMPLETED) ? word.notes : [...word.notes, NOTE_COMPLETED];
+  return { ...word, candidates: [...word.candidates.map((c) => (hide.has(c) ? { ...c, hidden: true as const } : c)), ...adds], notes };
 }
 
 /** The articles' forms, bare, with the cases, numbers and genders each is. */
