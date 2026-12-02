@@ -10,8 +10,9 @@
 // no dimming (his feedback, mw-5r3p30.679: 'They are confusing.'): `marks` is the plan as src/plan/usePlan.ts reads it; `showPlan` false (StartPlan) draws none, as the plan being started has no next yet.
 // The search takes a reference as well as a name (mw-5r3p30.622, src/nav/parseReference.ts readPlace, the one reader of a typed place): 'John 18:36' (Enter, or the Go to row)
 // opens John 18 in the Reader with verse 36 brought to the top of the reading area (mw-5r3p30.678, not its Verse view), 'Ps 23' opens Psalms 23, 'John 99' says 'John has 21 chapters'; a book's name alone still filters the list.
-import { useEffect, useRef, useState } from 'react';
-import { BOOKS, bookOf, isHebrewBook } from './data/books';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { bookOf, isHebrewBook } from './data/books';
+import { booksInOrder, getOtOrder, setOtOrder, tanakhPartOf, type OtOrder } from './data/canonOrder';
 import type { PlanChapter } from './data/plans';
 import { type BookIndex, forgetCanonIndex, loadIndex } from './data/chapter';
 import { getBookOpens, getLastChapters, type OpenChapter } from './data/readerChapter';
@@ -24,11 +25,15 @@ import { usePlan, type PlanView } from './plan/usePlan';
 import { focusQuietly } from './ui/focus';
 import { type ListItem, matching, matchingInOrder, matchingInOrderExactly } from './ui/listFilter';
 import { DialogAskTutor } from './AskTutor';
+import { OtOrderInfo } from './OtOrderInfo';
 import { useSheetTalk } from './tutor/sheetTalk';
 import { useSheetBack } from './ui/sheetBack';
 import { useEscapeToClose, useSheetDrag } from './ui/sheetDrag';
 
-const ITEMS = BOOKS.map((b) => ({ id: b.code, name: b.name }));
+const ITEMS: Record<OtOrder, ListItem[]> = {
+  christian: booksInOrder('christian').map((b) => ({ id: b.code, name: b.name })),
+  jewish: booksInOrder('jewish').map((b) => ({ id: b.code, name: b.name })),
+};
 
 /** How well a book's name fits what he typed, as listFilter's matchingInOrder tiers them: 0 the name starts with it, 1 holds it, 2 holds its letters in order and a word starts
  *  with the first, 3 holds its letters in order, 4 not at all (a slip away, or no match). */
@@ -155,8 +160,16 @@ export function ChapterPicker({
   const [opens] = useState(() => (onChoose ? {} : getBookOpens()));
   /** A book he has left and has a last chapter in: the row says which, quietly. The book he is in has the chapter open and says it by its colour. */
   const wasRead = (code: string) => code !== current.book && lastRead[code] !== undefined;
+  // the order the Old Testament is listed in (mw-fnvjof.17.373): Christian or the Tanakh's, kept on this phone; the (i) opens a blurb over the sheet
+  const [order, setOrder] = useState<OtOrder>(getOtOrder);
+  const [info, setInfo] = useState(false);
+  const chooseOrder = (next: OtOrder) => {
+    setOrder(next);
+    setOtOrder(next);
+  };
   const { drag, handle } = useSheetDrag(onClose);
-  useEscapeToClose(onClose);
+  // Escape closes the blurb first, then the sheet
+  useEscapeToClose(onClose, !info);
   useSheetBack(onClose);
   const box = useRef<HTMLDivElement>(null);
   // The search field has the focus when the sheet opens and when the books come back from a chapter grid, so the keyboard is up and ready to type (mw-5r3p30.711).
@@ -180,8 +193,19 @@ export function ChapterPicker({
   // among books that fit equally well, the one he opens more often comes first (mw-5r3p30.1147)
   const shown =
     typed.kind === 'none'
-      ? byUse(matchingInOrder(ITEMS, bookPart(query)), bookPart(query), opens)
-      : byUse(matchingInOrderExactly(ITEMS, query), query, opens);
+      ? byUse(matchingInOrder(ITEMS[order], bookPart(query)), bookPart(query), opens)
+      : byUse(matchingInOrderExactly(ITEMS[order], query), query, opens);
+  // In Jewish order, with nothing typed, a heading stands where each part of the Tanakh begins and where the New Testament does (mw-fnvjof.17.373); a search lists its matches alone
+  const partStarts = new Map<string, { heading: string; letter?: string }>();
+  if (order === 'jewish' && typed.kind === 'none' && query.trim() === '') {
+    let last: string | undefined;
+    for (const b of shown) {
+      const part = tanakhPartOf(b.id);
+      const key = part?.id ?? 'nt';
+      if (key !== last) partStarts.set(b.id, part ? { heading: part.heading, letter: part.letter } : { heading: 'New Testament' });
+      last = key;
+    }
+  }
   const preface = !onChoose && matching([{ id: 'preface', name: 'Preface' }], query).length > 0;
   const name = book ? bookOf(book)?.name : undefined;
   // z-10 and drawn after the Talk sheet, so a Talk drawn inside this layer is what stands in front: the ? asks about the chapter he is reading, the book he has opened and what he typed (mw-5r3p30.953, mw-5r3p30.1122)
@@ -273,6 +297,39 @@ export function ChapterPicker({
             />
           </form>
         )}
+        {book ? null : (
+          // the Old Testament's order (mw-fnvjof.17.373): pinned under the search, so it is in reach whatever place the list was centred on
+          <div data-ot-order className="flex shrink-0 items-center gap-2 px-4 pt-2">
+            <span id="ot-order-label" className="shrink-0 text-sm text-muted">
+              Old Testament order
+            </span>
+            <div role="group" aria-labelledby="ot-order-label" className="flex min-w-0 flex-1 rounded-lg border border-line p-0.5">
+              {(['christian', 'jewish'] as const).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  data-ot-order-choice={o}
+                  aria-pressed={order === o}
+                  onClick={() => chooseOrder(o)}
+                  className={`min-h-11 flex-1 rounded-md px-2 text-base font-medium ${order === o ? 'bg-accent text-accent-fg' : 'text-fg'}`}
+                >
+                  {o === 'christian' ? 'Christian' : 'Jewish'}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              data-ot-order-info
+              aria-label="About the two orders"
+              onClick={() => setInfo(true)}
+              className="flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-lg text-base font-medium text-accent"
+            >
+              <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full border border-accent text-sm">
+                i
+              </span>
+            </button>
+          </div>
+        )}
         <div
           ref={box}
           data-testid="chapter-picker-box"
@@ -314,8 +371,19 @@ export function ChapterPicker({
               ) : (
                 <div role="group" aria-label="Books" className="rounded-lg border border-line">
                   {shown.map((b) => (
-                    // a row is two sibling buttons, never one inside the other (mw-5r3p30.1257): the name opens the chapter grid, the grey 'ch N' opens the chapter last read at once
-                    <div key={b.id} data-book-row={b.id} className="flex items-stretch border-t border-line first:border-t-0">
+                    <Fragment key={b.id}>
+                      {partStarts.get(b.id) ? (
+                        <h3 data-part-heading={partStarts.get(b.id)?.heading} className="flex items-baseline justify-between gap-2 border-t border-line bg-accent/10 px-3 py-2 text-base font-semibold first:border-t-0">
+                          <span>{partStarts.get(b.id)?.heading}</span>
+                          {partStarts.get(b.id)?.letter ? (
+                            <span aria-hidden="true" className="text-sm font-medium text-muted">
+                              {partStarts.get(b.id)?.letter}
+                            </span>
+                          ) : null}
+                        </h3>
+                      ) : null}
+                      {/* a row is two sibling buttons, never one inside the other (mw-5r3p30.1257): the name opens the chapter grid, the grey 'ch N' opens the chapter last read at once */}
+                      <div data-book-row={b.id} className="flex items-stretch border-t border-line first:border-t-0">
                       <button
                         type="button"
                         data-book={b.id}
@@ -334,7 +402,8 @@ export function ChapterPicker({
                           className="min-h-12 min-w-12 shrink-0 px-3 text-sm text-muted"
                         >{`ch ${lastRead[b.id]}`}</button>
                       ) : null}
-                    </div>
+                      </div>
+                    </Fragment>
                   ))}
                 </div>
               )}
@@ -342,6 +411,7 @@ export function ChapterPicker({
           )}
         </div>
       </div>
+      {info ? <OtOrderInfo onClose={() => setInfo(false)} /> : null}
       <DialogAskTutor {...ask} />
     </div>
   );
