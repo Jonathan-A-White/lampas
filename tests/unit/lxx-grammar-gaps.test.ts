@@ -147,3 +147,16 @@ describe('the Morpheus caches the grammar-gaps doc was written from', () => {
     expect(readFileSync(out, 'utf8')).toContain('Derived without a Morpheus cache: gen.');
   });
 });
+
+describe('the committed docs/lxx-grammar-gaps.md (mw-u2w5klk.349.227)', () => {
+  // mw-u2w5klk.349.211 stopped the shipped Septuagint giving S- (the possessive adjective) to a genitive of the personal pronoun; a doc written before it listed
+  // S-1SGSN with ἐμοῦ (ἐγώ) as its example. A code's example names the lemma it is found with, so a pronoun lemma in an S- row means the doc is from an older ship.
+  const PRONOUNS = ['ἐγώ', 'σύ', 'ἡμεῖς', 'ὑμεῖς'];
+  it('has no S- row whose example word is a form of the personal pronoun', () => {
+    const rows = readFileSync(join('docs', 'lxx-grammar-gaps.md'), 'utf8')
+      .split('\n')
+      .filter((line) => line.startsWith('| S-'))
+      .filter((line) => PRONOUNS.some((lemma) => line.includes(`(${lemma})`)));
+    expect(rows).toEqual([]);
+  });
+});
