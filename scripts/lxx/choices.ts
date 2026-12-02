@@ -135,19 +135,18 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     }
     seen.add(word.ref);
     // a choice written when the listing offered `ἐγώ S-1SGSN` (TAGNT's possessive code of the pronoun) names a reading the listing now has as `ἐγώ P-1GS` (complete.ts `personal`, story
-    // mw-u2w5klk.393): it still settles the word, in the candidates' order as before, and ships the code it names
+    // mw-u2w5klk.393): it still settles the word, in the candidates' order as before, and ships the code of the reading the listing offers (ἐγώ P-1GS), never a possessive tag on the pronoun's lemma (story mw-u2w5klk.349.211)
     const named = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma, pick.lemma);
     // a name the listing now writes with its capital (θαρσείς is Θαρσείς, Jon 1:3, story mw-u2w5klk.380) is still the lemma a choice wrote in lower case, when no candidate is written as the choice wrote it
     const sameLetters = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma.toLowerCase(), pick.lemma.toLowerCase());
     const reads = (c: WordCandidate): boolean => c.morph === pick.parsing || pronounCode(c.lemma, pick.parsing) === c.morph;
     const hit: WordCandidate | undefined = word.candidates.find((c) => named(c) && reads(c)) ?? word.candidates.find((c) => sameLetters(c) && reads(c));
-    const possessive = hit !== undefined && hit.morph !== pick.parsing;
     if (hit && pick.mark !== 'guess') {
       chosen.push({
         ref: word.ref,
         // a choice that named one spelling of a name the candidate lists (Δαυείδ for 'Δαυείδ, Δαυίδ, Δαβίδ') ships the lemma it wrote, as it always did
         lemma: pick.lemma && namedIn(pick.lemma, hit.lemma) ? pick.lemma : hit.lemma,
-        morph: possessive ? pick.parsing : hit.morph,
+        morph: hit.morph,
         layer: 3,
         confidence: pick.mark === 'unsure' ? CONFIDENCE_UNSURE : CONFIDENCE_CHOSEN,
         candidates: word.candidates,
@@ -176,7 +175,8 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     chosen.push({
       ref: word.ref,
       lemma,
-      morph: pick.parsing,
+      // a guess that names TAGNT's possessive code of ἐγώ or σύ (S-1SGSN, Gen 13:8#25) is the personal pronoun too, and ships its code (story mw-u2w5klk.349.211)
+      morph: pronounCode(lemma, pick.parsing) ?? pick.parsing,
       layer: 3,
       confidence: CONFIDENCE_GUESS,
       candidates: word.candidates,
