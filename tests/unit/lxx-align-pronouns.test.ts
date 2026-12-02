@@ -164,6 +164,33 @@ describe('alignChapter: the stage runs after the aligner', () => {
   });
 });
 
+// mw-u2w5klk.349.226: the table had no gender, so the aligner's 'he' of Gen 29:6 ('Is he well?') stood on αὐτὴ (P-NSF, Rachel's 'she')
+describe('pronounFits: gender', () => {
+  it.each([
+    ['he', 'P-NSF', false], ['he', 'P-NSM', true], ['he', 'P-NSN', true],
+    ['his', 'P-GSF', false], ['his', 'P-GSM', true], ['him', 'P-ASF', false], ['him', 'P-DSF', false], ['him', 'P-DSM', true],
+    ['she', 'P-NSM', false], ['she', 'P-NSF', true], ['her', 'P-GSM', false], ['her', 'P-ASM', false], ['her', 'P-ASF', true], ['hers', 'P-DSM', false], ['hers', 'P-DSF', true],
+    ['they', 'P-NPF', true], ['they', 'P-NPM', true], ['them', 'P-APF', true], ['their', 'P-GPF', true], ['it', 'P-NSF', true], ['it', 'P-ASM', true],
+  ] as Array<[string, string, boolean]>)("lets '%s' stand for %s: %s", (english, parse, fits) => {
+    expect(pronounFits(parse, english)).toBe(fits);
+  });
+
+  it("lets go of the 'he' of 'Is he well?' that holds the feminine αὐτὴ, and gives αὐτὴ to the 'she' the verse lacks (Gen 29:6)", () => {
+    const g = [word('ὑγιαίνει', 'ὑγιαίνω', 'V-PAI-3S'), word('αὐτὴ', 'αὐτός', 'P-NSF')];
+    const v = verseOf(g, [chunk('Is', [0]), chunk('he', [1], 'model'), chunk('she', [], 'model')]);
+    const out = settlePronouns(v);
+    expect(held(out, 'he')).toEqual([]);
+    expect(held(out, 'she')).toEqual(['αὐτὴ']);
+  });
+
+  it("lets go of a 'she' on a masculine word and an aligner 'him' on a feminine one", () => {
+    const m = verseOf([word('αὐτὸς', 'αὐτός', 'P-NSM'), word('εἶπεν', 'λέγω', 'V-AAI-3S')], [chunk('she', [0]), chunk('said', [1])]);
+    expect(held(settlePronouns(m), 'she')).toEqual([]);
+    const f = verseOf([word('εἶδεν', 'ὁράω', 'V-AAI-3S'), word('αὐτήν', 'αὐτός', 'P-ASF')], [chunk('saw', [0]), chunk('him', [1])]);
+    expect(held(settlePronouns(f), 'him')).toEqual([]);
+  });
+});
+
 // mw-u2w5klk.349.221: Brenton writes "our's" (Gen 31:16, 'all the wealth shall be our's', ἡμῖν); lettersOf takes the 's off, so it read as 'our' (a genitive) and let go of the dative ἡμῖν
 describe('settlePronouns: the absolute possessives', () => {
   it("keeps \"our's\" on ἡμῖν (P-1DP), and \"ours?\" on a dative or genitive of the first person plural", () => {
