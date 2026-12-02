@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.472",
+    "date": "2026-12-02",
+    "story": "mw-fnvjof.17.378",
+    "kind": "fixed",
+    "text": "With the Link off, the \"A map\" row in the split window's sheet now docks the map of the chapter the split window is in, not the chapter you moved the main pane to."
+  },
+  {
     "version": "0.7.468",
     "date": "2026-12-02",
     "story": "mw-fnvjof.17.373",

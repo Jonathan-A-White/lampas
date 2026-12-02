@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.472
+_2026-12-02_
+- Fixed: With the Link off, the "A map" row in the split window's sheet now docks the map of the chapter the split window is in, not the chapter you moved the main pane to.
+
 ## 0.7.468
 _2026-12-02_
 - New: Choose a book can list the Old Testament in the Jewish order, with the Law, the Prophets and the Writings marked, and a short note explaining it.
