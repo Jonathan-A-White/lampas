@@ -1,0 +1,710 @@
+ref	parsing	lemma	mark	confidence	note
+Job.24:1#2	I-ASN	τίς		0.80	
+Job.24:2#3	N-ASN	ὅριον		0.80	
+Job.24:2#5	N-ASN	ποίμνιον		0.80	
+Job.24:3#1	N-ASN	ὑποζύγιον		0.80	
+Job.24:3#2	A-GPM	ὀρφανός		0.80	
+Job.24:4#2	A-APM	ἀδύνατος		0.80	
+Job.24:4#9	A-NPM	πραΰς		0.80	
+Job.24:5#4	N-NPM	ὄνος		0.80	
+Job.24:5#8	P-1GS	ἐγώ		0.80	
+Job.24:5#11	F-3GPM	ἑαυτοῦ		0.80	
+Job.24:5#13	V-API-3S	ἡδύνω		0.80	
+Job.24:5#14	P-DSM	αὐτός		0.80	
+Job.24:6#5	P-GPM	αὐτός		0.80	
+Job.24:6#6	V-PAP-ASM	εἰμί		0.80	
+Job.24:6#8	A-NPM	ἀδύνατος		0.80	
+Job.24:6#10	A-GPM	ἀσεβής		0.80	
+Job.24:6#11	ADV	ἀμισθί		0.80	
+Job.24:6#13	ADV	ἀσιτί	guess	0.40	guess: the model answered with no candidates
+Job.24:6#14	V-ADI-3P	ἐργάζομαι		0.80	
+Job.24:7#6	N-ASF	ἀμφίασις		0.80	
+Job.24:7#9	P-GPM	αὐτός		0.80	
+Job.24:7#10	V-AMI-3P	ἀφαιρέω		0.80	
+Job.24:8#2	N-GPF	ψέκας		0.80	
+Job.24:8#4	V-PPI-3P	ὑγραίνω		0.80	
+Job.24:8#6	T-ASN	ὁ		0.80	
+Job.24:8#9	F-3APM	ἑαυτοῦ		0.80	
+Job.24:8#12	V-2AMI-3P	περιβάλλω		0.80	
+Job.24:9#2	A-ASM	ὀρφανός		0.80	
+Job.24:10#5	V-PAP-GPM	πεινάω		0.80	
+Job.24:10#9	V-AMI-3P	ἀφαιρέω		0.80	
+Job.24:11#2	A-DPN	στενός	unsure	0.50	model: unsure
+Job.24:11#7	A-GPM	δίκαιος		0.80	
+Job.24:12#7	V-IPI-3P	ἐκβάλλω		0.80	
+Job.24:12#8	N-NSF	ψυχή		0.80	
+Job.24:12#10	A-GPM	νήπιος	unsure	0.50	model: unsure
+Job.24:12#12	A-ASN	μέγας		0.80	
+Job.24:13#4	I-ASN	τίς		0.80	
+Job.24:13#5	D-GPM	οὗτος	unsure	0.50	model: unsure
+Job.24:13#8	V-RMI-3S	ποιέω	unsure	0.50	model: unsure
+Job.24:13#11	V-PAP-GPM	εἰμί		0.80	
+Job.24:13#12	P-GPM	αὐτός		0.80	
+Job.24:13#23	P-GPM	αὐτός		0.80	
+Job.24:14#3	P-GPM	αὐτός		0.80	
+Job.24:14#4	T-APN	ὁ		0.80	
+Job.24:14#5	N-APN	ἔργον		0.80	
+Job.24:14#9	N-ASN	σκότος		0.80	
+Job.24:15#5	N-ASN	σκότος		0.80	
+Job.24:15#8	V-FAI-3S	προσνοέω		0.80	
+Job.24:16#4	N-APF	οἰκία		0.80	
+Job.24:16#5	N-GSF	ἡμέρα	unsure	0.50	model: unsure
+Job.24:16#7	F-3APM	ἑαυτοῦ		0.80	
+Job.24:16#10	N-ASN	φῶς		0.80	
+Job.24:17#3	P-DPM	αὐτός		0.80	
+Job.24:17#4	T-NSN	ὁ		0.80	
+Job.24:17#11	N-GSF	σκιά		0.80	
+Job.24:18#1	A-NSM	ἐλαφρός		0.80	
+Job.24:18#4	N-ASN	πρόσωπον		0.80	
+Job.24:18#6	V-AOO-3S	καταράομαι	unsure	0.50	model: unsure
+Job.24:18#9	P-GPM	αὐτός		0.80	
+Job.24:18#12	V-2APO-3S	ἀναφαίνω		0.80	
+Job.24:18#14	T-NPN	ὁ		0.80	
+Job.24:18#15	N-NPN	φυτόν		0.80	
+Job.24:18#16	P-GPM	αὐτός		0.80	
+Job.24:19#6	A-GPM	ὀρφανός		0.80	
+Job.24:20#1	ADV	εἶτα		0.80	
+Job.24:20#3	P-GSM	αὐτός		0.80	
+Job.24:20#8	N-NSF	ὀμίχλη		0.80	
+Job.24:20#12	V-APO-3S	ἀποδίδωμι		0.80	
+Job.24:20#14	P-DSM	αὐτός		0.80	
+Job.24:20#15	R-APN	ὅς, ἥ		0.80	
+Job.24:20#17	V-2APO-3S	συντρίβω		0.80	
+Job.24:20#21	A-APN	ἴσος	unsure	0.50	model: unsure
+Job.24:21#7	A-ASM	ἀγύναιος	guess	0.40	guess: the model answered with no candidates
+Job.24:22#4	A-APM	ἀδύνατος		0.80	
+Job.24:22#9	V-AAS-3S	πιστεύω		0.80	
+Job.24:22#12	F-3GSM	ἑαυτοῦ		0.80	
+Job.24:23#1	V-AOP-NSM	μαλακίζομαι		0.80	
+Job.24:23#7	N-DSF	νόσος		0.80	
+Job.24:24#4	T-NSN	ὁ		0.80	
+Job.24:24#5	N-NSN	ὕψωμα		0.80	
+Job.24:24#6	P-GSM	αὐτός		0.80	
+Job.24:24#7	V-API-3S	μαραίνω		0.80	
+Job.24:24#10	N-NSF	μολόχη		0.80	
+Job.24:24#15	N-NSM	στάχυς		0.80	
+Job.24:24#17	N-GSF	καλάμη		0.80	
+Job.24:24#18	A-NSM	αὐτόματος		0.80	
+Job.24:24#19	V-2AAP-NSM	ἀποπίπτω		0.80	
+Job.24:25#4	I-NSM	τίς		0.80	
+Job.24:25#7	V-PMP-NSM	φημί	guess	0.40	guess: the model answered with no candidates
+Job.24:25#8	A-APN	ψευδής	unsure	0.50	model: unsure
+Job.24:25#14	A-ASN	οὐδείς		0.80	
+Job.24:25#15	T-APN	ὁ		0.80	
+Job.24:25#16	N-APN	ῥῆμα		0.80	
+Job.25:1#3	N-NSM	Βαλδάδ		0.80	
+Job.25:1#5	N-NSM	Σαυχίτης		0.80	
+Job.25:2#1	I-NSN	τίς		0.80	
+Job.25:2#3	N-NSN	προοίμιον		0.80	
+Job.25:2#8	P-GSM	αὐτός		0.80	
+Job.25:2#14	A-DSM	ὕψιστος	unsure	0.50	model: unsure
+Job.25:3#3	X-NSM	τις		0.80	
+Job.25:3#4	V-2AAO-3S	ὑπολαμβάνω		0.80	
+Job.25:3#7	N-NSF	παρέλκυσις		0.80	
+Job.25:3#10	I-APM	τίς		0.80	
+Job.25:3#14	N-NPN	ἔνεδρον		0.80	
+Job.25:3#16	P-GSM	αὐτός		0.80	
+Job.25:4#5	N-NSM	βροτός		0.80	
+Job.25:4#9	I-NSM	τίς		0.80	
+Job.25:4#13	A-NSM	γεννητός		0.80	
+Job.25:5#1	ADV	ἦ		0.80	
+Job.25:5#7	N-NPN	ἄστρον		0.80	
+Job.25:5#10	A-NPN	καθαρός		0.80	
+Job.25:5#11	PREP	ἐναντίον		0.80	
+Job.25:5#12	P-GSM	αὐτός		0.80	
+Job.25:6#4	N-NSF	σαπρία		0.80	
+Job.26:2#1	I-DSM	τίς	unsure	0.50	model: unsure
+Job.26:2#2	V-PNI-2S	πρόσκειμαι		0.80	
+Job.26:2#4	I-DSM	τίς	unsure	0.50	model: unsure
+Job.26:2#9	R-DSM	ὅς, ἥ		0.80	
+Job.26:2#13	R-DSM	ὅς, ἥ		0.80	
+Job.26:2#15	A-NSM	κραταιός		0.80	
+Job.26:3#1	I-DSM	τίς	unsure	0.50	model: unsure
+Job.26:3#2	V-RMI-2S	συμβουλεύω		0.80	
+Job.26:3#4	R-DSM	ὅς, ἥ		0.80	
+Job.26:3#7	I-DSM	τίς	unsure	0.50	model: unsure
+Job.26:3#10	R-DSM	ὅς, ἥ		0.80	
+Job.26:3#11	A-NSF-S	μέγιστος		0.80	
+Job.26:4#1	I-DSM	τίς	unsure	0.50	model: unsure
+Job.26:4#2	V-AAI-2S	ἀναγγέλλω		0.80	
+Job.26:4#3	N-APN	ῥῆμα		0.80	
+Job.26:4#4	N-NSF	πνοή		0.80	
+Job.26:4#6	I-GSM	τίς	unsure	0.50	model: unsure
+Job.26:5#2	N-NPM	γίγας		0.80	
+Job.26:5#3	V-FOI-3P	μαιόομαι	unsure	0.50	model: unsure
+Job.26:5#7	T-GPM	ὁ		0.80	
+Job.26:5#8	N-GPM	γείτων	unsure	0.50	model: unsure
+Job.26:5#9	P-GSN	αὐτός	unsure	0.50	model: unsure
+Job.26:6#5	P-GSM	αὐτός		0.80	
+Job.26:6#9	N-NSN	περιβόλαιον		0.80	
+Job.26:7#2	N-ASM	Βορέας		0.80	
+Job.26:7#4	A-ASN	οὐδείς		0.80	
+Job.26:7#5	V-PAP-NSM	κρεμάζω		0.80	
+Job.26:7#8	A-GSN	οὐδείς	unsure	0.50	model: unsure
+Job.26:8#2	N-ASN	ὕδωρ, ὕδατος		0.80	
+Job.26:8#5	P-GSM	αὐτός		0.80	
+Job.26:8#8	V-2API-3S	ῥήγνυμι		0.80	
+Job.26:8#9	N-NSN	νέφος		0.80	
+Job.26:8#11	P-GSM	αὐτός		0.80	
+Job.26:9#3	N-ASN	πρόσωπον		0.80	
+Job.26:9#8	N-ASN	νέφος		0.80	
+Job.26:9#9	P-GSM	αὐτός		0.80	
+Job.26:10#1	N-ASN	πρόσταγμα		0.80	
+Job.26:10#4	N-ASN	πρόσωπον		0.80	
+Job.26:11#1	N-NPM	στῦλος		0.80	
+Job.26:11#3	V-API-3P	πετάννυμι	unsure	0.50	model: unsure
+Job.26:11#9	P-GSM	αὐτός		0.80	
+Job.26:12#1	N-DSF	ἰσχύς		0.80	
+Job.26:12#5	N-DSF	ἐπιστήμη		0.80	
+Job.26:12#8	T-NSN	ὁ		0.80	
+Job.26:12#9	N-NSN	κῆτος		0.80	
+Job.26:13#1	N-NPN	κλεῖθρον		0.80	
+Job.26:13#4	V-RAI-3P	δείδω		0.80	
+Job.26:14#2	D-NPN	οὗτος		0.80	
+Job.26:14#3	N-NPN	μέρος		0.80	
+Job.26:14#5	P-GSM	αὐτός		0.80	
+Job.26:14#12	P-DSM	αὐτός		0.80	
+Job.26:14#13	N-ASN	σθένος		0.80	
+Job.26:14#16	P-GSM	αὐτός		0.80	
+Job.26:14#17	I-NSM	τίς		0.80	
+Job.26:14#18	V-RAI-3S	εἴδω		0.80	
+Job.27:3#2	PRT	μήν		0.80	
+Job.27:3#7	V-PAP-GSF	ἔνειμι	guess	0.40	guess: the model answered with no candidates
+Job.27:3#8	N-ASN	πνεῦμα	unsure	0.50	model: unsure
+Job.27:3#10	A-ASN	θεῖος	unsure	0.50	model: unsure
+Job.27:3#11	T-ASN	ὁ	unsure	0.50	model: unsure
+Job.27:3#12	V-PAP-ASN	περίειμι	unsure	0.50	model: unsure
+Job.27:4#2	V-FAN	λαλέω		0.80	
+Job.27:4#3	T-APN	ὁ		0.80	
+Job.27:4#4	N-APN	χεῖλος		0.80	
+Job.27:4#6	A-APN	ἄνομος		0.80	
+Job.27:4#12	A-APN	ἄδικος		0.80	
+Job.27:5#6	V-2AAN	ἀποφαίνω	unsure	0.50	model: unsure
+Job.27:5#9	V-2AAS-1S	ἀποθνήσκω		0.80	
+Job.27:5#12	V-FAI-1S	ἀπαλλάσσω		0.80	
+Job.27:6#6	V-2AMS-1S	προΐημι	guess	0.40	guess: the model answered with no candidates
+Job.27:6#10	F-1DSM	ἐμαυτοῦ		0.80	
+Job.27:6#11	A-APN	ἄτοπος		0.80	
+Job.27:7#2	PRT	μήν		0.80	
+Job.27:7#5	V-PAO-3P	εἰμί		0.80	
+Job.27:7#12	T-GPM	ὁ		0.80	
+Job.27:7#13	A-GPM	ἀσεβής		0.80	
+Job.27:7#18	V-PMP-NPM	ἐπανίστημι	guess	0.40	guess: the model answered with no candidates
+Job.27:7#22	T-GPM	ὁ		0.80	
+Job.27:7#23	A-GPM	παράνομος		0.80	
+Job.27:8#2	I-NSF	τίς	unsure	0.50	model: unsure
+Job.27:8#6	A-DSM	ἀσεβής		0.80	
+Job.27:8#8	V-PAI-3S	ἐπέχω		0.80	
+Job.27:9#4	P-GSM	αὐτός		0.80	
+Job.27:9#5	V-FDI-3S	εἰσακούω		0.80	
+Job.27:9#9	V-2AAP-GSF	ἐπέρχομαι		0.80	
+Job.27:9#10	P-DSM	αὐτός		0.80	
+Job.27:10#3	X-ASF	τις		0.80	
+Job.27:10#6	P-GSM	αὐτός		0.80	
+Job.27:10#9	V-AMP-GSM	ἐπικαλέω		0.80	
+Job.27:10#10	P-GSM	αὐτός		0.80	
+Job.27:10#11	V-FDI-3S	εἰσακούω		0.80	
+Job.27:10#12	P-GSM	αὐτός		0.80	
+Job.27:11#3	V-FAI-1S	ἀναγγέλλω		0.80	
+Job.27:11#5	I-NSN	τίς		0.80	
+Job.27:11#10	R-NPN	ὅς, ἥ		0.80	
+Job.27:11#13	N-DSM	παντοκράτωρ		0.80	
+Job.27:11#15	V-FDI-1S	ψεύδομαι		0.80	
+Job.27:12#3	V-RAI-2P	εἴδω		0.80	
+Job.27:12#5	A-APN	κενός		0.80	
+Job.27:12#6	A-DPM	κενός	unsure	0.50	model: unsure
+Job.27:12#7	V-PAI-2P	ἐπιβάλλω		0.80	
+Job.27:13#8	N-NSN	κτῆμα		0.80	
+Job.27:14#7	P-GPM	αὐτός		0.80	
+Job.27:14#14	V-APS-3P	ἀνδρόω		0.80	
+Job.27:15#3	P-GPM	αὐτός		0.80	
+Job.27:15#4	A-NSM	οὐθείς	unsure	0.50	model: unsure
+Job.27:15#5	V-FAI-3S	ἐλεέω		0.80	
+Job.27:16#5	N-ASN	ἀργύριον		0.80	
+Job.27:16#6	A-APN	ἴσος	unsure	0.50	model: unsure
+Job.27:16#10	N-ASN	χρυσίον		0.80	
+Job.27:17#1	D-APN	οὗτος		0.80	
+Job.27:17#2	A-APN	πᾶς		0.80	
+Job.27:17#4	V-FDI-3P	περιποιέω		0.80	
+Job.27:17#5	T-APN	ὁ		0.80	
+Job.27:17#7	N-APN	χρῆμα		0.80	
+Job.27:17#8	P-GSM	αὐτός		0.80	
+Job.27:17#10	V-FAI-3P	κατέχω		0.80	
+Job.27:18#5	P-GSM	αὐτός		0.80	
+Job.27:18#7	N-NPM	σής		0.80	
+Job.27:18#10	N-NSF	ἀράχνη		0.80	
+Job.27:19#2	V-APP-NSM	κοιμάω		0.80	
+Job.27:19#5	V-FAI-3S	προστίθημι		0.80	
+Job.27:19#7	P-GSM	αὐτός		0.80	
+Job.27:20#2	P-DSM	αὐτός		0.80	
+Job.27:20#4	N-NSN	ὕδωρ, ὕδατος	unsure	0.50	model: unsure
+Job.27:20#6	N-NPF	ὀδύνη		0.80	
+Job.27:20#9	V-2AMI-3S	ὑφαιρέω		0.80	
+Job.27:20#11	N-NSM	γνόφος		0.80	
+Job.27:21#1	V-FDI-3S	ἀναλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Job.27:21#6	V-FDI-3S	ἀπέρχομαι		0.80	
+Job.27:21#13	P-GSM	αὐτός		0.80	
+Job.27:22#2	V-FAI-3S	ἐπιρρίπτω		0.80	
+Job.27:22#9	P-GSM	αὐτός		0.80	
+Job.27:22#10	N-DSF	φυγή		0.80	
+Job.27:23#3	P-GSM	αὐτός		0.80	
+Job.27:23#5	P-GPM	αὐτός		0.80	
+Job.27:23#7	V-FAI-3S	συρίζω		0.80	
+Job.27:23#12	P-GSM	αὐτός		0.80	
+Job.28:1#5	CONJ	ὅθεν		0.80	
+Job.28:1#10	CONJ	ὅθεν		0.80	
+Job.28:1#11	V-PPI-3S	διηθέω		0.80	
+Job.28:2#1	N-NSM	σίδηρος		0.80	
+Job.28:2#9	A-APN	ἴσος	unsure	0.50	model: unsure
+Job.28:2#11	V-PPI-3S	λατομέω		0.80	
+Job.28:3#5	A-ASN	πᾶς		0.80	
+Job.28:3#6	N-ASN	πέρας		0.80	
+Job.28:3#8	V-PMI-3S	ἐξακριβάζω	unsure	0.50	model: unsure
+Job.28:4#1	N-NSF	διακοπή		0.80	
+Job.28:4#4	N-GSF	κονία		0.80	
+Job.28:4#7	V-PNP-NPM	ἐπιλανθάνομαι		0.80	
+Job.28:5#10	N-NSN	πῦρ		0.80	
+Job.28:6#7	N-NSN	χῶμα		0.80	
+Job.28:6#8	N-NSN	χρυσίον		0.80	
+Job.28:6#9	P-DSM	αὐτός	unsure	0.50	model: unsure
+Job.28:7#1	N-NSF	τρίβος		0.80	
+Job.28:7#5	N-NSN	πετεινός		0.80	
+Job.28:7#11	N-GSM	γύψ		0.80	
+Job.28:8#6	N-GPM	ἀλαζών		0.80	
+Job.28:9#2	A-DSF	ἀκρότομος	unsure	0.50	model: unsure
+Job.28:9#5	P-GSM	αὐτός		0.80	
+Job.28:9#10	N-APN	ὄρος		0.80	
+Job.28:10#5	A-ASN	πᾶς		0.80	
+Job.28:10#7	A-ASN	ἔντιμος		0.80	
+Job.28:11#1	N-APN	βάθος		0.80	
+Job.28:11#7	F-3GSM	ἑαυτοῦ		0.80	
+Job.28:11#10	N-ASN	φῶς		0.80	
+Job.28:12#4	ADV-I	πόθεν		0.80	
+Job.28:12#6	I-NSM	ποῖος		0.80	
+Job.28:13#2	V-RAI-3S	εἴδω		0.80	
+Job.28:13#3	N-NSM	βροτός		0.80	
+Job.28:13#7	PRT	μήν		0.80	
+Job.28:14#1	N-NSF	ἄβυσσος		0.80	
+Job.28:14#4	V-PAI-3S	ἔνειμι		0.80	
+Job.28:14#12	V-PAI-3S	ἔνειμι		0.80	
+Job.28:14#14	P-1GS	ἐγώ		0.80	
+Job.28:15#3	N-ASM	συγκλεισμός		0.80	
+Job.28:15#4	PREP	ἀντί		0.80	
+Job.28:15#10	N-NSN	ἀργύριον		0.80	
+Job.28:15#11	N-NSN	ἀντάλλαγμα		0.80	
+Job.28:16#3	V-FPI-3S	συμβαστάζω		0.80	
+Job.28:16#5	N-GSF	Σωφείρ	unsure	0.50	model: unsure
+Job.28:16#7	N-DSM	ὄνυξ		0.80	
+Job.28:16#8	A-DSM	τίμιος		0.80	
+Job.28:17#4	N-NSN	χρυσίον		0.80	
+Job.28:17#8	T-NSN	ὁ		0.80	
+Job.28:17#9	N-NSN	ἄλλαγμα		0.80	
+Job.28:17#11	N-NPN	σκεῦος	unsure	0.50	model: unsure
+Job.28:17#12	A-NPN	χρύσεος	unsure	0.50	model: unsure
+Job.28:18#1	A-NPN	μετέωρος	unsure	0.50	model: unsure
+Job.28:18#3	N-NPF	γαβίς	unsure	0.50	model: unsure
+Job.28:18#10	T-APN	ὁ		0.80	
+Job.28:18#11	A-APN	ἐσώτατος		0.80	
+Job.28:19#4	N-NSN	τοπάζιον		0.80	
+Job.28:19#5	N-GSF	Αἰθιοπία		0.80	
+Job.28:19#9	V-FPI-3S	συμβαστάζω		0.80	
+Job.28:20#4	ADV-I	πόθεν		0.80	
+Job.28:20#6	I-NSM	ποῖος		0.80	
+Job.28:21#1	V-2RAI-3S	λανθάνω	unsure	0.50	model: unsure
+Job.28:22#10	T-ASN	ὁ		0.80	
+Job.28:22#11	N-ASN	κλέος		0.80	
+Job.28:23#10	V-RAI-3S	εἴδω		0.80	
+Job.28:24#7	V-PAI-3S	ἐφοράω		0.80	
+Job.28:24#9	T-APN	ὁ		0.80	
+Job.28:24#13	A-APN	πᾶς		0.80	
+Job.28:25#5	N-APN	μέτρον		0.80	
+Job.28:26#1	CONJ	ὅτε		0.80	
+Job.28:27#8	V-AAI-3S	ἐξιχνιάζω	guess	0.40	guess: the model answered with no candidates
+Job.28:28#9	T-NSN	ὁ		0.80	
+Job.28:28#13	A-GPN	κακός		0.80	
+Job.28:28#15	N-NSF	ἐπιστήμη		0.80	
+Job.29:2#1	I-NSM	τίς		0.80	
+Job.29:2#4	V-2AAO-3S	τίθημι		0.80	
+Job.29:2#9	R-GPF	ὅς, ἥ		0.80	
+Job.29:3#2	CONJ	ὅτε		0.80	
+Job.29:3#6	P-GSM	αὐτός		0.80	
+Job.29:3#10	CONJ	ὅτε		0.80	
+Job.29:3#13	P-GSM	αὐτός		0.80	
+Job.29:4#1	CONJ	ὅτε		0.80	
+Job.29:4#5	CONJ	ὅτε		0.80	
+Job.29:4#9	V-IMI-3S	ποιέω	unsure	0.50	model: unsure
+Job.29:5#1	CONJ	ὅτε		0.80	
+Job.29:5#3	A-NSM	ὑλώδης		0.80	
+Job.29:5#9	N-NPM	παῖς		0.80	
+Job.29:6#1	CONJ	ὅτε		0.80	
+Job.29:6#2	V-IPI-3P	χέω		0.80	
+Job.29:6#7	T-NPN	ὁ		0.80	
+Job.29:6#9	N-NPN	ὄρος		0.80	
+Job.29:6#11	V-IPI-3P	χέω		0.80	
+Job.29:7#1	CONJ	ὅτε		0.80	
+Job.29:7#3	A-NSM	ὄρθριος		0.80	
+Job.29:7#9	V-IPI-3S	τίθημι	unsure	0.50	model: unsure
+Job.29:8#3	N-NPM	νεανίσκος		0.80	
+Job.29:8#5	N-NPM	πρεσβύτης		0.80	
+Job.29:9#1	A-NPM	ἁδρός		0.80	
+Job.29:10#8	P-GPM	αὐτός		0.80	
+Job.29:10#9	T-DSM	ὁ		0.80	
+Job.29:10#10	N-DSM	λάρυγξ		0.80	
+Job.29:10#11	P-GPM	αὐτός		0.80	
+Job.29:11#2	N-NSN	οὖς		0.80	
+Job.29:11#11	V-AAI-3S	ἐκκλίνω	unsure	0.50	model: unsure
+Job.29:12#1	V-AAI-1S	διασῴζω		0.80	
+Job.29:12#8	A-DSM	ὀρφανός		0.80	
+Job.29:12#9	R-DSM	ὅς, ἥ		0.80	
+Job.29:13#2	V-PMP-GSM	ἀπολλύω		0.80	
+Job.29:13#5	V-2AAO-3S	ἔρχομαι		0.80	
+Job.29:13#6	N-NSN	στόμα		0.80	
+Job.29:14#3	V-LAI-1S	ἐνδύω	guess	0.40	guess: the model answered with no candidates
+Job.29:14#4	V-AMI-1S	ἀμφιάζω		0.80	
+Job.29:14#6	N-ASN	κρίμα		0.80	
+Job.29:14#7	A-APN	ἴσος	unsure	0.50	model: unsure
+Job.29:15#3	A-GPM	τυφλός		0.80	
+Job.29:15#6	A-GPM	χωλός		0.80	
+Job.29:16#4	A-GPM	ἀδύνατος		0.80	
+Job.29:16#10	V-AAI-1S	ἐξιχνιάζω	guess	0.40	guess: the model answered with no candidates
+Job.29:17#1	V-AAI-1S	συντρίβω		0.80	
+Job.29:17#4	A-GPM	ἄδικος		0.80	
+Job.29:17#6	A-GSN	μέσος		0.80	
+Job.29:17#9	P-GPM	αὐτός		0.80	
+Job.29:17#10	N-ASN	ἅρπαγμα		0.80	
+Job.29:17#11	V-AAI-1S	ἐξαρπάζω		0.80	
+Job.29:18#6	V-FAI-3S	γηράσκω		0.80	
+Job.29:18#8	N-NSN	στέλεχος	unsure	0.50	model: unsure
+Job.29:18#9	N-GSM	φοῖνιξ		0.80	
+Job.29:18#12	V-FAI-1S	βιόω		0.80	
+Job.29:19#3	V-RPI-3S	διανοίγω	guess	0.40	guess: the model answered with no candidates
+Job.29:19#7	N-NSF	δρόσος		0.80	
+Job.29:19#8	V-FOI-3S	αὐλίζομαι	unsure	0.50	model: unsure
+Job.29:20#6	P-1GS	ἐγώ		0.80	
+Job.29:20#8	T-NSN	ὁ		0.80	
+Job.29:20#9	N-NSN	τόξον		0.80	
+Job.29:20#13	P-GSM	αὐτός	unsure	0.50	model: unsure
+Job.29:21#1	P-1GS	ἐγώ		0.80	
+Job.29:21#3	V-2AAI-3P	προσέχω		0.80	
+Job.29:22#2	T-DSN	ὁ		0.80	
+Job.29:22#3	S-1SDSN	ἐμός		0.80	
+Job.29:22#6	V-2AMI-3P	προστίθημι		0.80	
+Job.29:22#7	A-NPM	περιχαρής		0.80	
+Job.29:22#10	ADV	ὁπόταν		0.80	
+Job.29:22#11	P-DPM	αὐτός		0.80	
+Job.29:22#12	V-IAI-1S	λαλέω		0.80	
+Job.29:24#2	V-AAS-1S	γελάω		0.80	
+Job.29:24#9	N-NSN	φῶς		0.80	
+Job.29:24#14	V-IAI-3S	ἀποπίπτω		0.80	
+Job.29:25#3	P-GPM	αὐτός		0.80	
+Job.29:25#8	V-IAI-1S	κατασκηνόω		0.80	
+Job.30:1#3	V-AAI-3P	καταγελάω		0.80	
+Job.30:1#5	A-NPM	ἐλάχιστος		0.80	
+Job.30:1#7	V-PAI-3P	νουθετέω		0.80	
+Job.30:1#11	R-GPM	ὅς, ἥ		0.80	
+Job.30:1#12	V-IAI-1S	ἐξουδενέω	unsure	0.50	model: unsure
+Job.30:1#15	P-GPM	αὐτός		0.80	
+Job.30:1#20	N-GPM	κύων		0.80	
+Job.30:1#21	T-GPM	ὁ		0.80	
+Job.30:1#22	S-1SGPM	ἐμός		0.80	
+Job.30:1#23	N-GPM	νομάς		0.80	
+Job.30:2#5	P-GPM	αὐτός		0.80	
+Job.30:2#7	I-ASN	τίς		0.80	
+Job.30:3#2	N-DSF	ἔνδεια		0.80	
+Job.30:3#4	N-DSM	λιμός		0.80	
+Job.30:3#5	A-NSM	ἄγονος	unsure	0.50	model: unsure
+Job.30:3#8	A-ASN	ἄνυδρος	unsure	0.50	model: unsure
+Job.30:3#9	ADV	χθές		0.80	
+Job.30:4#3	A-APN	ἅλιμος		0.80	
+Job.30:4#5	V-PAP-DSN	ἠχέω	unsure	0.50	model: unsure
+Job.30:4#7	A-NPN	ἅλιμος		0.80	
+Job.30:4#9	P-GPM	αὐτός		0.80	
+Job.30:4#10	T-NPN	ὁ		0.80	
+Job.30:4#11	N-NPN	σῖτος		0.80	
+Job.30:4#15	V-RPP-NPM	φαυλίζω		0.80	
+Job.30:4#16	A-NPM	ἐνδεής		0.80	
+Job.30:4#17	A-GSN	πᾶς		0.80	
+Job.30:4#18	A-GSN	ἀγαθός		0.80	
+Job.30:5#1	V-2AAI-3P	ἐπανίστημι		0.80	
+Job.30:6#1	R-GPM	ὅς, ἥ		0.80	
+Job.30:6#4	P-GPM	αὐτός		0.80	
+Job.30:6#7	N-GPF	πέτρα		0.80	
+Job.30:7#2	A-ASN	μέσος		0.80	
+Job.30:7#3	A-GPN	εὔηχος	unsure	0.50	model: unsure
+Job.30:7#4	V-FMI-3P	βοάω		0.80	
+Job.30:7#5	R-NPM	ὅς, ἥ		0.80	
+Job.30:7#7	N-APN	φρύγανον		0.80	
+Job.30:7#8	A-APN	ἄγριος		0.80	
+Job.30:7#9	V-INI-3P	διαιτάω		0.80	
+Job.30:8#1	A-GPM	ἄφρων		0.80	
+Job.30:8#4	A-GPM	ἄτιμος		0.80	
+Job.30:8#5	N-NSN	ὄνομα		0.80	
+Job.30:8#7	N-NSN	κλέος		0.80	
+Job.30:8#8	V-RPP-NSN	σβέννυμι		0.80	
+Job.30:9#6	P-GPM	αὐτός		0.80	
+Job.30:9#9	N-ASN	θρύλημα		0.80	
+Job.30:10#1	V-ADI-3P	βδελύσσομαι		0.80	
+Job.30:10#5	ADV	μακρός		0.80	
+Job.30:11#4	P-GSM	αὐτός		0.80	
+Job.30:12#2	A-GPN	δεξιός	unsure	0.50	model: unsure
+Job.30:12#3	N-GSM	βλαστός	guess	0.40	guess: marked by the model
+Job.30:12#4	V-2AAI-3P	ἐπανίστημι		0.80	
+Job.30:12#6	P-GPM	αὐτός		0.80	
+Job.30:12#9	V-AAI-3P	ὁδοποιέω		0.80	
+Job.30:12#14	P-GPM	αὐτός		0.80	
+Job.30:13#1	V-2API-3P	ἐκτρίβω		0.80	
+Job.30:13#2	N-NPF	τρίβος		0.80	
+Job.30:14#2	P-GSM	αὐτός		0.80	
+Job.30:14#5	V-RMI-3S	χράω		0.80	
+Job.30:14#11	V-RPI-1S	φύρω		0.80	
+Job.30:15#1	V-PPI-3P	ἐπιστρέφω	unsure	0.50	model: unsure
+Job.30:15#4	N-NPF	ὀδύνη		0.80	
+Job.30:15#5	V-INI-3S	οἴχομαι		0.80	
+Job.30:15#10	N-NSN	πνεῦμα		0.80	
+Job.30:15#13	N-NSN	νέφος		0.80	
+Job.30:16#13	N-GPF	ὀδύνη		0.80	
+Job.30:17#4	T-NPN	ὁ		0.80	
+Job.30:17#5	N-NPN	ὀστέον		0.80	
+Job.30:17#6	V-RPI-3S	συγχέω		0.80	
+Job.30:17#7	T-NPN	ὁ		0.80	
+Job.30:17#9	N-NPN	νεῦρον		0.80	
+Job.30:17#11	V-RPI-3S	διαλύω		0.80	
+Job.30:18#3	N-DSF	ἰσχύς		0.80	
+Job.30:18#9	T-NSN	ὁ		0.80	
+Job.30:18#10	N-NSN	περιστόμιον		0.80	
+Job.30:19#4	A-APN	ἴσος	unsure	0.50	model: unsure
+Job.30:20#1	V-2RAI-1S	κράζω		0.80	
+Job.30:20#12	V-AAI-3P	κατανοέω		0.80	
+Job.30:21#4	ADV	ἀνελεημόνως		0.80	
+Job.30:21#6	A-DSF	κραταιός		0.80	
+Job.30:21#8	V-AAI-2S	μαστιγόω		0.80	
+Job.30:22#1	V-AAI-2S	τάσσω		0.80	
+Job.30:22#7	V-AAI-2S	ἀπορρίπτω		0.80	
+Job.30:23#1	V-RAI-1S	εἴδω		0.80	
+Job.30:23#6	V-FAI-3S	ἐκτρίβω		0.80	
+Job.30:23#9	A-DSM	πᾶς		0.80	
+Job.30:23#10	A-DSM	θνητός		0.80	
+Job.30:24#6	V-AMN	χειρόω		0.80	
+Job.30:24#8	V-AOP-NSM	δέομαι		0.80	
+Job.30:24#10	A-GSM	ἕτερος		0.80	
+Job.30:24#14	D-ASN	οὗτος		0.80	
+Job.30:25#4	A-DSM	πᾶς		0.80	
+Job.30:25#5	A-DSM	ἀδύνατος		0.80	
+Job.30:26#4	A-DPN	ἀγαθός		0.80	
+Job.30:26#10	A-GPN	κακός		0.80	
+Job.30:27#7	V-FMI-3S	σιωπάω	unsure	0.50	model: unsure
+Job.30:27#11	N-GSF	πτωχεία		0.80	
+Job.30:28#1	V-PAP-NSM	στένω		0.80	
+Job.30:28#2	V-RNI-1S	πορεύομαι		0.80	
+Job.30:28#9	V-2RAP-NSM	κράζω		0.80	
+Job.30:29#3	N-GPF	σειρήν	guess	0.40	guess: the model answered with no candidates
+Job.30:29#4	N-NSM	ἑταῖρος		0.80	
+Job.30:30#1	T-NSN	ὁ		0.80	
+Job.30:30#3	N-NSN	δέρμα		0.80	
+Job.30:30#5	V-RPI-3S	σκοτόω		0.80	
+Job.30:30#7	T-NPN	ὁ		0.80	
+Job.30:30#9	N-NPN	ὀστέον		0.80	
+Job.30:31#4	N-ASN	πάθος		0.80	
+Job.31:1#2	V-2AMI-1S	τίθημι		0.80	
+Job.31:1#8	V-FAI-1S	συνίημι		0.80	
+Job.31:2#9	A-GSM	ἱκανός		0.80	
+Job.31:2#11	A-GPN	ὕψιστος	unsure	0.50	model: unsure
+Job.31:3#3	T-DSM	ὁ		0.80	
+Job.31:3#4	A-DSM	ἄδικος		0.80	
+Job.31:3#6	N-NSF	ἀπαλλοτρίωσις		0.80	
+Job.31:3#7	T-DPM	ὁ		0.80	
+Job.31:3#8	V-PAP-DPM	ποιέω		0.80	
+Job.31:4#7	A-NPN	πᾶς		0.80	
+Job.31:4#8	T-NPN	ὁ		0.80	
+Job.31:4#9	N-NPN	διάβημα		0.80	
+Job.31:5#4	V-RNP-NSM	πορεύομαι		0.80	
+Job.31:6#1	V-RPI-1S	ἵστημι	unsure	0.50	model: unsure
+Job.31:6#6	V-RAI-3S	εἴδω		0.80	
+Job.31:7#2	V-AAI-3S	ἐκκλίνω	unsure	0.50	model: unsure
+Job.31:7#24	V-AMI-1S	ἅπτω		0.80	
+Job.31:7#25	N-GPN	δῶρον		0.80	
+Job.31:8#1	V-AAO-1S	σπείρω		0.80	
+Job.31:8#5	V-AAO-3P	ἐσθίω	guess	0.40	guess: the model answered with no candidates
+Job.31:8#6	A-NSM	ἄριζος	guess	0.40	guess: the model answered with no candidates
+Job.31:8#8	V-2ADO-1S	γίγνομαι		0.80	
+Job.31:9#11	A-NSM	ἐγκάθετος		0.80	
+Job.31:10#7	A-DSM	ἕτερος		0.80	
+Job.31:10#8	T-NPN	ὁ		0.80	
+Job.31:10#10	A-NPN	νήπιος		0.80	
+Job.31:10#12	V-APO-3S	ταπεινόω		0.80	
+Job.31:11#4	A-NSM	ἀκατάσχετος		0.80	
+Job.31:11#5	T-NSN	ὁ	unsure	0.50	model: unsure
+Job.31:11#6	V-AAN	μιαίνω		0.80	
+Job.31:12#1	N-NSN	πῦρ		0.80	
+Job.31:12#4	V-PPP-NSN	καίω		0.80	
+Job.31:12#6	A-GPN	πᾶς		0.80	
+Job.31:12#9	ADV	οὗ		0.80	
+Job.31:13#5	N-ASN	κρίμα		0.80	
+Job.31:13#6	N-GSM	θεράπων		0.80	
+Job.31:13#10	V-PPP-GPM	κρίνω		0.80	
+Job.31:13#11	P-GPM	αὐτός		0.80	
+Job.31:14#1	I-ASN	τίς		0.80	
+Job.31:14#3	V-FAI-1S	ποιέω	unsure	0.50	model: unsure
+Job.31:14#7	V-PMS-3S	ποιέω		0.80	
+Job.31:14#14	I-ASF	τίς		0.80	
+Job.31:14#16	V-FMI-1S	ποιέω	unsure	0.50	model: unsure
+Job.31:16#1	A-NPM	ἀδύνατος		0.80	
+Job.31:16#5	PRT	ποτέ		0.80	
+Job.31:16#6	V-IAI-3P	ἔχω		0.80	
+Job.31:16#8	V-2AAI-3P	ἀποτυγχάνω		0.80	
+Job.31:16#14	V-AAI-1S	ἐκτήκω		0.80	
+Job.31:17#7	V-AAI-1S	ἐσθίω		0.80	
+Job.31:17#11	A-DSM	ὀρφανός		0.80	
+Job.31:17#12	V-AAI-1S	μεταδίδωμι		0.80	
+Job.31:18#5	V-IAI-1S	ἐκτρέφω		0.80	
+Job.31:18#10	N-GSF	γαστήρ		0.80	
+Job.31:19#4	V-2AAI-1S	ὑπερείδω		0.80	
+Job.31:19#5	A-ASM	γυμνός		0.80	
+Job.31:19#6	V-PNP-ASM	ἀπολλύω	unsure	0.50	model: unsure
+Job.31:20#1	A-NPM	ἀδύνατος		0.80	
+Job.31:20#5	V-AAI-3P	εὐλογέω		0.80	
+Job.31:20#9	N-GSF	κουρά		0.80	
+Job.31:20#12	V-API-3P	θερμαίνω		0.80	
+Job.31:20#14	N-NPM	ὦμος		0.80	
+Job.31:20#15	P-GPM	αὐτός		0.80	
+Job.31:21#2	V-AAI-1S	ἐπαίρω		0.80	
+Job.31:21#3	A-DSM	ὀρφανός		0.80	
+Job.31:21#9	N-NSF	βοήθεια		0.80	
+Job.31:21#10	V-PAI-3S	περίειμι		0.80	
+Job.31:22#1	V-2AAO-3S	ἀφίστημι	guess	0.40	guess: the model chose outside the candidates
+Job.31:22#4	N-NSM	ὦμος		0.80	
+Job.31:22#16	V-2APO-3S	συντρίβω		0.80	
+Job.31:23#3	V-2AAI-3S	συνέχω		0.80	
+Job.31:23#9	P-GSM	αὐτός		0.80	
+Job.31:23#11	V-FAI-1S	ὑποφέρω		0.80	
+Job.31:24#2	V-AAI-1S	τάσσω		0.80	
+Job.31:24#3	N-ASN	χρυσίον		0.80	
+Job.31:24#12	V-LAI-1S	πείθω	guess	0.40	guess: the model answered with no candidates
+Job.31:25#4	V-API-1S	εὐφραίνω		0.80	
+Job.31:25#8	V-2ADP-GSM	γίνομαι		0.80	
+Job.31:25#13	A-DPN	ἀναρίθμητος	unsure	0.50	model: unsure
+Job.31:25#14	V-2AMI-1S	τίθημι		0.80	
+Job.31:26#7	V-PAP-ASM	ἐκλείπω		0.80	
+Job.31:26#14	P-DPM	αὐτός	unsure	0.50	model: unsure
+Job.31:28#2	D-NSN	οὗτος		0.80	
+Job.31:28#7	A-NSF-S	μέγιστος		0.80	
+Job.31:28#10	V-AMI-1S	ψεύδω	unsure	0.50	model: unsure
+Job.31:28#11	PREP	ἐναντίον		0.80	
+Job.31:29#4	A-NSM	ἐπιχαρής		0.80	
+Job.31:30#1	V-AAO-3S	ἀκούω		0.80	
+Job.31:30#3	T-NSN	ὁ		0.80	
+Job.31:30#4	N-NSN	οὖς		0.80	
+Job.31:30#9	V-APO-1S	θρυλέω		0.80	
+Job.31:30#15	V-PPP-NSM	κακόω		0.80	
+Job.31:31#5	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
+Job.31:31#9	I-NSM	τίς		0.80	
+Job.31:31#15	P-GSM	αὐτός		0.80	
+Job.31:31#19	A-GSM	χρηστός		0.80	
+Job.31:31#20	V-PAP-GSM	εἰμί		0.80	
+Job.31:32#10	A-DSM	πᾶς		0.80	
+Job.31:32#11	V-2AAP-DSM	ἔρχομαι		0.80	
+Job.31:32#12	V-LPI-3S	ἀνοίγω	guess	0.40	guess: the model answered with no candidates
+Job.31:33#4	V-2AAP-NSM	ἁμαρτάνω		0.80	
+Job.31:33#5	ADV	ἀκουσίως		0.80	
+Job.31:34#3	V-2API-1S	διατρέπω		0.80	
+Job.31:34#6	T-GSN	ὁ		0.80	
+Job.31:34#8	V-AAN	ἐξαγορεύω		0.80	
+Job.31:34#10	P-GPM	αὐτός		0.80	
+Job.31:34#14	V-AAI-1S	ἐάω		0.80	
+Job.31:34#15	A-ASM	ἀδύνατος	guess	0.40	guess: the model chose outside the candidates
+Job.31:35#1	I-NSM	τίς		0.80	
+Job.31:35#3	V-PAP-ASM	ἀκούω		0.80	
+Job.31:35#10	V-LAI-1S	δείδω	guess	0.40	guess: the model answered with no candidates
+Job.31:35#14	V-IAI-1S	ἔχω		0.80	
+Job.31:35#16	X-GSM	τις		0.80	
+Job.31:36#2	N-DPM	ὦμος		0.80	
+Job.31:36#4	V-2AMP-NSM	περιτίθημι		0.80	
+Job.31:36#5	N-ASM	στέφανος		0.80	
+Job.31:36#6	V-IAI-1S	ἀναγινώσκω		0.80	
+Job.31:37#4	V-AAP-NSM	ῥήγνυμι		0.80	
+Job.31:37#6	V-2AAI-1S	ἀποδίδωμι		0.80	
+Job.31:37#7	A-ASN	οὐδείς		0.80	
+Job.31:37#10	N-GSM	χρεοφιλέτης	guess	0.40	guess: the model answered with no candidates
+Job.31:38#14	V-AAI-3P	κλαίω		0.80	
+Job.31:39#7	V-AAI-1S	ἐσθίω		0.80	
+Job.31:40#2	N-GSM	πυρός		0.80	
+Job.31:40#4	V-2AAO-3S	ἐξέρχομαι		0.80	
+Job.31:40#6	N-NSF	κνίδη		0.80	
+Job.31:40#9	N-GSF	κριθή		0.80	
+Job.31:40#10	N-NSF	βάτος	unsure	0.50	model: unsure
+Job.32:1#11	P-GSM	αὐτός		0.80	
+Job.32:1#19	PREP	ἐναντίον		0.80	
+Job.32:1#20	P-GPM	αὐτός		0.80	
+Job.32:2#3	N-NSM	Ἐλιοῦς		0.80	
+Job.32:2#5	T-GSM	ὁ		0.80	
+Job.32:2#6	N-GSM	Βαραχιήλ		0.80	
+Job.32:2#8	N-NSM	Βουζείτης		0.80	
+Job.32:2#12	N-GSM	Ῥάμ		0.80	
+Job.32:2#15	N-GSF	χώρα		0.80	
+Job.32:2#18	T-DSM	ὁ		0.80	
+Job.32:2#22	V-AAI-3S	ἀποφαίνω		0.80	
+Job.32:2#24	A-ASM	δίκαιος		0.80	
+Job.32:2#25	PREP	ἐναντίον		0.80	
+Job.32:3#3	T-GPM	ὁ		0.80	
+Job.32:3#4	A-GPM	τρεῖς, τρία		0.80	
+Job.32:3#6	A-GPM	φίλος		0.80	
+Job.32:3#13	A-APN	ἀντίθετος		0.80	
+Job.32:4#1	N-NSM	Ἐλιοῦς	guess	0.40	guess: the model answered with no candidates
+Job.32:4#9	P-GSM	αὐτός		0.80	
+Job.32:5#3	N-NSM	Ἐλιοῦς		0.80	
+Job.32:5#7	N-NSF	ἀπόκρισις		0.80	
+Job.32:5#10	T-GPM	ὁ		0.80	
+Job.32:5#11	A-GPM	τρεῖς, τρία		0.80	
+Job.32:5#16	P-GSM	αὐτός		0.80	
+Job.32:6#3	N-NSM	Ἐλιοῦς		0.80	
+Job.32:6#5	T-GSM	ὁ		0.80	
+Job.32:6#6	N-GSM	Βαραχιήλ		0.80	
+Job.32:6#8	N-NSM	Βουζείτης		0.80	
+Job.32:6#20	V-AAI-1S	ἡσυχάζω		0.80	
+Job.32:6#22	T-GSN	ὁ		0.80	
+Job.32:6#26	F-1GSM	ἐμαυτοῦ		0.80	
+Job.32:7#11	A-DPN	πολύς		0.80	
+Job.32:8#2	N-NSN	πνεῦμα		0.80	
+Job.32:8#6	N-NSF	πνοή		0.80	
+Job.32:9#10	N-ASN	κρίμα		0.80	
+Job.32:10#6	V-FAI-1S	ἀναγγέλλω		0.80	
+Job.32:10#8	R-APN	ὅς, ἥ		0.80	
+Job.32:10#9	V-RAI-1S	εἴδω		0.80	
+Job.32:11#1	V-PNM-2P	ἐνωτίζομαι		0.80	
+Job.32:11#3	T-APN	ὁ		0.80	
+Job.32:11#4	N-APN	ῥῆμα		0.80	
+Job.32:11#6	V-PAP-GPM	ἀκούω		0.80	
+Job.32:11#8	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
+Job.32:11#9	V-AAS-2P	ἐτάζω		0.80	
+Job.32:12#4	V-FAI-1S	συνίημι		0.80	
+Job.32:12#9	T-DSM	ὁ		0.80	
+Job.32:12#11	V-PAP-NSM	ἐλέγχω		0.80	
+Job.32:12#13	N-APN	ῥῆμα		0.80	
+Job.32:12#14	P-GSM	αὐτός		0.80	
+Job.32:13#7	V-2AMP-NPM	προστίθημι		0.80	
+Job.32:14#3	V-AAI-2P	ἐπιτρέπω		0.80	
+Job.32:14#5	D-APN	τοιοῦτος		0.80	
+Job.32:14#6	N-APN	ῥῆμα		0.80	
+Job.32:15#1	V-API-3P	πτοέω		0.80	
+Job.32:15#5	V-AAI-3P	παλαιόω		0.80	
+Job.32:15#7	P-GPM	αὐτός		0.80	
+Job.32:16#1	V-AAI-1S	ὑπομένω		0.80	
+Job.32:17#3	N-NSM	Ἐλιοῦς		0.80	
+Job.32:18#2	V-FAI-1S	λαλέω		0.80	
+Job.32:18#3	A-NSM	πλήρης		0.80	
+Job.32:18#10	T-NSN	ὁ		0.80	
+Job.32:18#11	N-NSN	πνεῦμα		0.80	
+Job.32:19#6	N-NSM	ἀσκός		0.80	
+Job.32:19#12	N-NSM	φυσητήρ		0.80	
+Job.32:19#13	N-GSM	χαλκεύς		0.80	
+Job.32:19#14	V-2RAP-NSM	ῥήγνυμι	guess	0.40	guess: the model answered with no candidates
+Job.32:20#1	V-FAI-1S	λαλέω		0.80	
+Job.32:20#3	V-AMS-1S	ἀναπαύω		0.80	
+Job.32:20#5	T-APN	ὁ		0.80	
+Job.32:20#6	N-APN	χεῖλος		0.80	
+Job.32:21#5	V-APS-1S	αἰσχύνω		0.80	
+Job.32:21#7	PRT	μήν		0.80	
+Job.32:21#12	V-2APS-1S	ἐντρέπω		0.80	
+Job.32:22#5	N-APN	πρόσωπον		0.80	
+Job.32:22#11	N-NPM	σής		0.80	
+Job.32:22#12	V-FMI-3P	ἐσθίω		0.80	
