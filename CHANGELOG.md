@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.477
+_2026-12-02_
+- New: Settings can now number the Old Testament's verses the way the Hebrew Bible does (Malachi 4:1 as 3:19), in the Reader, in Choose a book's search and in Copy and Share.
+
 ## 0.7.473
 _2026-12-02_
 - Fixed: In Choose a book, the Christian | Jewish toggle no longer runs off the screen at large text, and a sideways phone shows more of the book list.
