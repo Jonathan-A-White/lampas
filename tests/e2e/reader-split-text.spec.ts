@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   await page.clock.install();
   await page.route('**/data-lxx/**', (route) => {
     const path = new URL(route.request().url()).pathname.replace(/^\/data-lxx\//, '');
-    let body = readFileSync(`tests/fixtures/data-lxx/${/^gen\/1[45]\.json$/.test(path) ? 'gen/1.json' : path}`, 'utf8');
+    let body = readFileSync(`tests/fixtures/data-lxx/${/^(gen\/1[45]|ezr\/[12])\.json$/.test(path) ? 'gen/1.json' : path}`, 'utf8');
     if (path === 'index.json') {
       const index = JSON.parse(body) as { books: { code: string; chapters: number; verses: number[]; fingerprints: string[]; lampasChapters: number[][] }[] };
       const gen = index.books.find((b) => b.code === 'gen')!;
@@ -26,13 +26,16 @@ test.beforeEach(async ({ page }) => {
       gen.verses = Array.from({ length: 15 }, () => 24);
       gen.fingerprints = Array.from({ length: 15 }, () => gen.fingerprints[0]);
       gen.lampasChapters = Array.from({ length: 15 }, (_, i) => [i + 1]);
+      // Ezra 1 and 2 the same way (the parted split's Link turned on beside Ezra, mw-fnvjof.17.377)
+      index.books.push({ ...gen, code: 'ezr', name: 'Ezra', chapters: 2, verses: [11, 11], fingerprints: [gen.fingerprints[0], gen.fingerprints[0]], lampasChapters: [[1], [2]], lampas: 'ezr' } as typeof gen);
       body = JSON.stringify(index);
-    } else if (path === 'gen/14.json' || path === 'gen/15.json') {
-      const n = path === 'gen/14.json' ? 14 : 15;
+    } else if (/^(gen\/1[45]|ezr\/[12])\.json$/.test(path)) {
+      const code = path.slice(0, 3);
+      const n = Number(/(\d+)\.json$/.exec(path)![1]);
       const chapter = JSON.parse(readFileSync('tests/fixtures/data-lxx/gen/1.json', 'utf8')) as { chapter: number; verses: { n: number; ref: { book: string; chapter: number; verse: number } }[] };
       chapter.chapter = n;
-      chapter.verses = chapter.verses.filter((v) => v.n <= 24);
-      for (const v of chapter.verses) v.ref = { book: 'gen', chapter: n, verse: v.n };
+      chapter.verses = chapter.verses.filter((v) => v.n <= (code === 'gen' ? 24 : 11));
+      for (const v of chapter.verses) v.ref = { book: code, chapter: n, verse: v.n };
       body = JSON.stringify(chapter);
     }
     return route.fulfill({ status: 200, contentType: 'application/json', body });
@@ -321,4 +324,93 @@ test('sideways at 844x390 the passage stands at the left and the text at the rig
   await scrollDock(page, 21);
   await expect.poll(async () => (await passageTop(page))?.n).toBe(21);
   await shot(page, 'reader-split-text-sideways');
+});
+
+// A text beside the passage with the Link off stays in the book and chapter it was in (mw-fnvjof.17.377, his words 2026-12-02: "if the two are not linked I should be able to go to a different book and the
+// other window the split window should stay in the book it was in instead of moving with me"). Linked, the dock follows the passage as it always has.
+const dockPlace = (page: Page) => page.locator('[data-dock-text]').getAttribute('data-dock-place');
+const dockTitle = (page: Page) => page.locator('[data-dock-handle] [data-dock-title]');
+
+/** Moves the main pane by Choose a book (the heading's button): a typed reference and Enter. */
+async function chooseBook(page: Page, from: string, to: string) {
+  await page.getByRole('heading', { name: from, level: 1 }).getByRole('button').click();
+  const picker = page.getByRole('dialog', { name: 'Choose a chapter' });
+  const search = picker.getByRole('searchbox', { name: 'Search books' });
+  await search.fill(to);
+  await search.press('Enter');
+  await expect(picker).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: to, level: 1 })).toBeVisible();
+}
+
+/** Genesis 14:15, Split, Septuagint · English: Brenton's English docked beside the Hebrew passage. */
+async function dockTheEnglish(page: Page) {
+  await openUnlocked(page);
+  const { view, sheet } = await openChooser(page, '/#/?b=gen&c=14', 15, 'Genesis 14');
+  await sheet.getByRole('button', { name: /^Septuagint · English/ }).click();
+  await expect(sheet).toBeHidden();
+  await expect(view).toBeHidden();
+  await expect(dock(page)).toBeVisible();
+  await expect(page.locator('[data-dock-verse="15"]')).toBeAttached();
+}
+
+test('Link on the dock follows the main pane to another chapter; Link off it stays in the book and chapter it was in, a chapter or a book later; Link on again brings it to the main pane\'s place and top verse; Link on it follows a book change', async ({ page }) => {
+  await dockTheEnglish(page);
+  await expect(link(page)).toHaveAttribute('aria-pressed', 'true');
+  expect(await dockPlace(page)).toBe('gen/14');
+
+  // Link on: another chapter takes the dock too
+  await chooseBook(page, 'Genesis 14', 'Genesis 15');
+  await expect(page.locator('[data-dock-text][data-dock-place="gen/15"]')).toBeAttached();
+  await expect(page.locator('[data-dock-verse="1"]')).toBeAttached();
+
+  // Link off: another book leaves the dock where it was, in Genesis 15, and its title names where
+  await link(page).click();
+  await expect(link(page)).toHaveAttribute('aria-pressed', 'false');
+  await chooseBook(page, 'Genesis 15', 'Ezra 1');
+  await expect(page.locator('[data-reader] [data-verse="1"]')).toBeAttached();
+  await expect(page.locator('[data-dock-text][data-dock-place="gen/15"]')).toBeAttached();
+  await expect(dockTitle(page)).toHaveText('Septuagint · English · Genesis 15');
+  await expect(page.locator('[data-dock-verse="1"]')).toBeAttached();
+  await expect(link(page)).toHaveAttribute('aria-pressed', 'false');
+  await shot(page, 'reader-split-parted');
+
+  // Link off: a chapter later, the dock is still in Genesis 15
+  await chooseBook(page, 'Ezra 1', 'Ezra 2');
+  expect(await dockPlace(page)).toBe('gen/15');
+  await expect(dockTitle(page)).toHaveText('Septuagint · English · Genesis 15');
+
+  // Link on again: the passage leads, the dock comes to its place (Ezra 2) and its top verse
+  await scrollPassage(page, 4);
+  await expect.poll(async () => (await passageTop(page))?.n).toBe(4);
+  await link(page).click();
+  await expect(link(page)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-dock-text][data-dock-place="ezr/2"]')).toBeAttached();
+  await expect(dockTitle(page)).toHaveText('Septuagint · English');
+  await expect.poll(async () => (await dockTop(page))?.n).toBe(4);
+  expect((await passageTop(page))!.n).toBe(4);
+
+  // Link on: a book change is followed
+  await chooseBook(page, 'Ezra 2', 'Genesis 14');
+  await expect(page.locator('[data-dock-text][data-dock-place="gen/14"]')).toBeAttached();
+});
+
+test('with the Link off the dock keeps its own scroll place while the main pane moves on, and a reload keeps the Link off and reopens the dock on the main pane\'s place', async ({ page }) => {
+  await dockTheEnglish(page);
+  await link(page).click();
+  await expect(link(page)).toHaveAttribute('aria-pressed', 'false');
+  await scrollDock(page, 20);
+  await expect.poll(async () => (await dockTop(page))?.n).toBe(20);
+  await chooseBook(page, 'Genesis 14', 'Ezra 1');
+  await expect(page.locator('[data-dock-text][data-dock-place="gen/14"]')).toBeAttached();
+  await expect(page.locator('[data-dock-verse="20"]')).toBeAttached();
+  await expect.poll(async () => (await dockTop(page))?.n).toBe(20);
+  // the dock's own verse number does not move a passage of another chapter
+  await expect(page.locator('[data-dock-verse="9"] [data-verse-number]')).toBeDisabled();
+  await expect(page.getByRole('heading', { name: 'Ezra 1', level: 1 })).toBeVisible();
+
+  await page.reload();
+  await expect(dock(page)).toBeVisible();
+  await expect(link(page)).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('heading', { name: 'Ezra 1', level: 1 })).toBeVisible();
+  await expect(page.locator('[data-dock-text][data-dock-place="ezr/1"]')).toBeAttached();
 });

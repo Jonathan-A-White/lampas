@@ -1,4 +1,5 @@
 // src/reader/split/splitSettings.ts — the split's two settings read and saved (src/settings/definitions/split.ts): whether the dock is open, and the share of the box it takes.
+import { useSyncExternalStore } from 'react';
 import { getSetting, setSetting, useSetting } from '../../settings/store';
 import { readerSplitSetting, splitLinkSetting, splitMapSetting, splitSizeSetting, splitTextSetting, splitTimelineSetting } from '../../settings/definitions/split';
 import { fractionOf } from './splitSize';
@@ -11,7 +12,10 @@ export const useSplitOpen = (): boolean => useSetting(readerSplitSetting) === 'o
 export const useSplitFraction = (): number | undefined => useSetting(splitSizeSetting);
 
 export const openSplit = (): Promise<void> => setSetting(readerSplitSetting, 'on');
-export const closeSplit = (): Promise<void> => setSetting(readerSplitSetting, 'off');
+export const closeSplit = (): Promise<void> => {
+  joinDock();
+  return setSetting(readerSplitSetting, 'off');
+};
 /** Keeps the dock's size (px) in a box of `box` px as the share of it. */
 export const keepSplitSize = (size: number, box: number): Promise<void> => setSetting(splitSizeSetting, fractionOf(size, box));
 
@@ -19,6 +23,7 @@ export const keepSplitSize = (size: number, box: number): Promise<void> => setSe
 export const useSplitMap = (): string | undefined => useSetting(splitMapSetting);
 /** Opens the dock with a map in it (the map is kept first, and any text the dock held is let go, so the dock never draws a moment with the old one). */
 export const openSplitWithMap = async (map: string): Promise<void> => {
+  joinDock();
   await setSetting(splitMapSetting, map);
   await setSetting(splitTextSetting, '');
   await letTimelineGo();
@@ -38,6 +43,7 @@ export const openSplitWithText = async (key: SplitTextKey): Promise<void> => {
 export const useSplitTimeline = (): boolean => useSetting(splitTimelineSetting) === 'on';
 /** Opens the dock with the timeline in it, or puts the timeline in a dock already open. The text or map it held is kept under it, and is let go when another is chosen. */
 export const openSplitWithTimeline = async (): Promise<void> => {
+  joinDock();
   await setSetting(splitTimelineSetting, 'on');
   await openSplit();
 };
@@ -48,7 +54,46 @@ async function letTimelineGo(): Promise<void> {
 
 /** Whether the Link is on, following every change; true until the setting has been read (it is on by default). */
 export const useSplitLink = (): boolean => useSetting(splitLinkSetting) !== 'off';
-export const keepSplitLink = (on: boolean): Promise<void> => setSetting(splitLinkSetting, on ? 'on' : 'off');
+/** Keeps the Link: pressing it on brings the dock back to the passage's place (the hold below is let go), as the passage leads at that moment. */
+export const keepSplitLink = (on: boolean): Promise<void> => {
+  if (on) joinDock();
+  return setSetting(splitLinkSetting, on ? 'on' : 'off');
+};
+
+/**
+ * Where the dock's text stands while the Link is off and the passage has moved on (mw-fnvjof.17.377, docs/design/reader-split.md 'The Link'): unlinked, the two panes are independent, so the dock stays in the book
+ * and chapter it was in. The Reader is made again with each chapter, so the place is held here, in the page's memory and not in a setting: a reload opens the dock on the passage's place, with the Link still off.
+ * `verse` is the dock's top verse (Lampas's number) as it was last seen, which the dock is brought back to when the Reader is made again.
+ */
+export interface DockHold {
+  book: string;
+  chapter: number;
+  verse: number | null;
+}
+let held: DockHold | null = null;
+const heldListeners = new Set<() => void>();
+const heldChanged = (): void => heldListeners.forEach((listener) => listener());
+const heldSubscribe = (listener: () => void): (() => void) => {
+  heldListeners.add(listener);
+  return () => void heldListeners.delete(listener);
+};
+/** The place the dock was parted at, following every change; null while the dock goes with the passage. */
+export const useDockHold = (): DockHold | null => useSyncExternalStore(heldSubscribe, () => held, () => null);
+/** The dock stays where it is: pressed as the Link goes off, with the passage's own place (which is the dock's, until now) and the dock's top verse. */
+export const partDock = (place: DockHold): void => {
+  held = { ...place };
+  heldChanged();
+};
+/** The dock goes with the passage again (the Link pressed on, the dock closed or given to a map or the timeline). */
+export function joinDock(): void {
+  if (held === null) return;
+  held = null;
+  heldChanged();
+}
+/** The dock's top verse as it is now, kept for the Reader that is made next; nothing is drawn from it, so nobody is told. */
+export const noteDockVerse = (verse: number | null): void => {
+  if (held) held.verse = verse;
+};
 
 /** The verse the dock is opened beside (Split on a map is pressed over that verse's Verse view): the passage keeps it in view as it shrinks. Asked for just before the dock opens; the Reader takes it once, and one nobody took in 5 s is let go. */
 let besideVerse: { n: number; at: number } | null = null;

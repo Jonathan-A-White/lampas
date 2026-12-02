@@ -21,7 +21,7 @@ import { ImmersiveHint } from './ImmersiveHint';
 import { ReaderControls } from './ReaderControls';
 import { Dock } from './reader/split/Dock';
 import { useSplit } from './reader/split/useSplit';
-import { keepSplitLink, openSplitWithText, openSplitWithTimeline, takeVerseBeside, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
+import { keepSplitLink, noteDockVerse, openSplitWithText, openSplitWithTimeline, partDock, takeVerseBeside, useDockHold, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
 import { TextDock } from './reader/split/TextDock';
 import { SplitChooser } from './reader/split/SplitChooser';
 import { useDockedText } from './reader/split/useDockedText';
@@ -132,6 +132,7 @@ import { VerseText } from './reader/VerseText';
 import { isHolding } from './talk/holding';
 
 const NO_SETTINGS: Partial<ReaderSettings> = {};
+const NO_VERSES: readonly number[] = [];
 const EMPTY_LEMMAS: ReadonlySet<string> = new Set();
 /** What a tap on a Septuagint English chunk paired to no Greek word does in the Verse view, whose verse is already open (VerseProps.onUnlinked, mw-u2w5klk.278) */
 const stay = (): void => undefined;
@@ -285,7 +286,14 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const keptText = useSplitText();
   const dockText = dockTimeline ? null : keptText;
   const docked = useDockedMap(splitOn && dockText === null && !dockTimeline, { book: BOOK, chapter: CHAPTER });
-  const textDocked = useDockedText(splitOn ? dockText : null, BOOK, CHAPTER);
+  // With the Link off the dock's text stays in the book and chapter it was in while the passage moves on (mw-fnvjof.17.377); the place is held outside the Reader, which is made again with each chapter
+  const hold = useDockHold();
+  const parted = hold !== null && splitOn && dockText !== null;
+  const dockBook = parted ? hold.book : BOOK;
+  const dockChapter = parted ? hold.chapter : CHAPTER;
+  // the dock is in another chapter than the passage: it names where it is, its verse numbers bring the passage nowhere, and the passage's verses are not its rows' (the Link went off and the passage moved on)
+  const apart = dockBook !== BOOK || dockChapter !== CHAPTER;
+  const textDocked = useDockedText(splitOn ? dockText : null, dockBook, dockChapter);
   const timeline = useTimelineDock(`${BOOK}/${CHAPTER}`, bookOf(BOOK)?.name ?? BOOK);
   const split = useSplit({ body: dockTimeline ? TIMELINE.STRIP_MIN : docked ? MAP_CREDIT_ROW : undefined });
   const { setBox: boxRef, setFoot: footRef } = split;
@@ -645,7 +653,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     [BOOK, CHAPTER, numbers],
   );
   const textReady = textDocked?.status === 'ready' && chapter !== null;
-  useLinkedScroll({ passageBox: mainEl, dockBox: dockBody, numbers, linked: linkOn && dockText !== null, ready: textReady, place: `${dockText}:${BOOK}/${CHAPTER}`, showPage: paging ? showPage : null });
+  useLinkedScroll({ passageBox: mainEl, dockBox: dockBody, numbers, linked: linkOn && !parted && dockText !== null, ready: textReady, place: `${dockText}:${BOOK}/${CHAPTER}`, showPage: paging ? showPage : null });
   // A text swapped for another while the Link is off keeps the verse the dock was on (linked, the passage's verse is the dock's)
   const resumeAt = useRef<number | null>(null);
   useEffect(() => {
@@ -656,17 +664,41 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     const row = dockBody.querySelector<HTMLElement>(`[data-dock-verse="${at}"]`);
     if (row) moveBox(dockBody, dockBody.scrollTop + row.getBoundingClientRect().top - dockBody.getBoundingClientRect().top);
   }, [textReady, dockText, dockBody, linkOn]);
+  // The dock parted from the passage keeps its own scroll place: its top verse is noted as it scrolls, and put back when the Reader is made again for another chapter
+  useEffect(() => {
+    if (!parted || !dockBody) return;
+    const note = () => noteDockVerse(topVerse(dockBody, '[data-dock-verse]', (el) => (el.dataset.dockVerse ? Number(el.dataset.dockVerse) : null)));
+    dockBody.addEventListener('scroll', note, { passive: true });
+    return () => dockBody.removeEventListener('scroll', note);
+  }, [parted, dockBody]);
+  const heldVerseBack = useRef(false);
+  useEffect(() => {
+    if (!parted || !textReady || !dockBody || heldVerseBack.current) return;
+    heldVerseBack.current = true;
+    const at = hold?.verse ?? null;
+    const row = at === null ? null : dockBody.querySelector<HTMLElement>(`[data-dock-verse="${at}"]`);
+    if (row) moveBox(dockBody, dockBody.scrollTop + row.getBoundingClientRect().top - dockBody.getBoundingClientRect().top);
+  }, [parted, textReady, dockBody, hold]);
+  // The Link pressed off parts the dock at the passage's place (it is the dock's, until now) and the verse it is on; pressed on, the dock comes to the passage's place and its top verse
+  const toggleLink = () => {
+    if (linkOn) {
+      const verse = dockBody ? topVerse(dockBody, '[data-dock-verse]', (el) => (el.dataset.dockVerse ? Number(el.dataset.dockVerse) : null)) : null;
+      heldVerseBack.current = true;
+      partDock({ book: BOOK, chapter: CHAPTER, verse });
+    }
+    void keepSplitLink(!linkOn);
+  };
   const swapText = (key: Parameters<typeof openSplitWithText>[0]) => {
     setChoosing(false);
     if (key === dockText) return;
     resumeAt.current = dockBody ? topVerse(dockBody, '[data-dock-verse]', (el) => (el.dataset.dockVerse ? Number(el.dataset.dockVerse) : null)) : null;
     void openSplitWithText(key);
   };
-  const bookName = bookOf(BOOK)?.name ?? BOOK;
+  const dockBookName = bookOf(dockBook)?.name ?? dockBook;
   // the dock's name: the text's, or what the chapter lacks of it ('No Septuagint for Romans'), which is also true before the text has been asked for
-  const textNamed = dockText === null ? undefined : splitTextNamed(BOOK, dockText);
+  const textNamed = dockText === null ? undefined : splitTextNamed(dockBook, dockText);
   const textLacking = dockText !== null && (textNamed === undefined || textDocked?.status === 'none');
-  const dockTitle = dockText === null ? (docked ? dockedTitle(docked) : 'Split') : textLacking ? noTextFor(dockText, bookName) : (textNamed?.label ?? 'Split');
+  const dockTitle = dockText === null ? (docked ? dockedTitle(docked) : 'Split') : textLacking ? noTextFor(dockText, dockBookName) : apart ? `${textNamed?.label ?? 'Split'} · ${dockBookName} ${dockChapter}` : (textNamed?.label ?? 'Split');
 
   return (
     <VariantKeyContext.Provider value={openKey}>
@@ -826,7 +858,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           bodyRef={setDockBody}
           title={dockTimeline ? timeline.title : dockTitle}
           onTitle={dockTimeline || dockText !== null ? () => setChoosing(true) : undefined}
-          link={dockTimeline ? timeline.whole : dockText !== null && textReady ? { on: linkOn, toggle: () => void keepSplitLink(!linkOn) } : undefined}
+          link={dockTimeline ? timeline.whole : dockText !== null && textReady ? { on: linkOn, toggle: toggleLink } : undefined}
           quiet={dockTimeline ? timeline.quiet : dockText !== null ? textLacking : docked?.card === null}
           faint={dockTimeline && timeline.quiet}
           inert={sheetOpen || viewUnit !== undefined}
@@ -838,12 +870,12 @@ function ReaderBody({ open }: { open: OpenChapter }) {
             textDocked?.status === 'ready' && chapter && !textLacking ? (
               <TextDock
                 text={dockText}
-                book={BOOK}
-                lampasChapter={CHAPTER}
+                book={dockBook}
+                lampasChapter={dockChapter}
                 chapter={textDocked.chapter}
-                passage={passageVerses}
+                passage={apart ? NO_VERSES : passageVerses}
                 onLook={(lookup, at) => setLinked({ chapter: at, lookup })}
-                onNumber={(n) => showVerse(numbers.fromLampas(n) ?? n)}
+                onNumber={apart ? undefined : (n) => showVerse(numbers.fromLampas(n) ?? n)}
               />
             ) : textDocked?.status === 'failed' ? (
               <p role="status" className="px-4 py-3 text-base text-muted">
@@ -968,9 +1000,9 @@ function ReaderBody({ open }: { open: OpenChapter }) {
       {picking ? <ChapterPicker current={open} onClose={closePicker} /> : null}
       {choosing ? (
         <SplitChooser
-          book={BOOK}
-          chapter={CHAPTER}
-          title={TITLE}
+          book={dockBook}
+          chapter={dockChapter}
+          title={apart ? `${dockBookName} ${dockChapter}` : TITLE}
           current={dockText}
           timeline={dockTimeline}
           onClose={() => setChoosing(false)}
@@ -981,7 +1013,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           }}
           onMap={() => {
             setChoosing(false);
-            openMaps({ book: BOOK, chapter: CHAPTER });
+            openMaps({ book: dockBook, chapter: dockChapter });
           }}
         />
       ) : null}

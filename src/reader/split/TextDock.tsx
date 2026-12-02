@@ -30,8 +30,8 @@ export function TextDock({ text, book, lampasChapter, chapter, passage, onLook, 
   /** the passage's verses, Lampas's numbers */
   passage: readonly number[];
   onLook(lookup: Lookup, chapter: Chapter): void;
-  /** a tap on a dock verse's number: the passage goes to Lampas's verse `n` */
-  onNumber(n: number): void;
+  /** a tap on a dock verse's number: the passage goes to Lampas's verse `n`; absent while the dock is in another chapter than the passage (the Link off), when a verse number goes nowhere */
+  onNumber?(n: number): void;
 }): ReactNode {
   const { view, source } = splitTextView(text, book);
   const septuagint = isSeptuagint(chapter);
@@ -40,7 +40,7 @@ export function TextDock({ text, book, lampasChapter, chapter, passage, onLook, 
   const gaps = septuagint ? gapsOn : undefined;
   const rows = pairVerses(passage, chapter.verses, book, lampasChapter);
   return (
-    <div data-dock-text={text} className="px-1 pt-2">
+    <div data-dock-text={text} data-dock-place={`${book}/${lampasChapter}`} className="px-1 pt-2">
       {rows.map((row) =>
         row.kind === 'missing' ? (
           <p key={`m${row.lampas}`} data-dock-verse={row.lampas} data-dock-missing="" lang="en" className="mb-1 rounded-xl px-2 py-2 font-sans text-base leading-(--lp-leading) text-muted">
@@ -55,7 +55,7 @@ export function TextDock({ text, book, lampasChapter, chapter, passage, onLook, 
             {...rowAttrs(view, source)}
             className={`mb-1 break-words rounded-xl px-2 leading-(--lp-leading) ${isPoetryShown(row.verse, view, null) ? 'flex items-baseline' : ''} ${textClass(view, source)}`}
           >
-            <button type="button" data-verse-number aria-label={`Verse ${row.lampas ?? row.verse.n}`} disabled={row.lampas === null} onClick={() => row.lampas !== null && onNumber(row.lampas)} className={`${NUMBER} ${isPoetryShown(row.verse, view, null) ? 'shrink-0' : ''}`}>
+            <button type="button" data-verse-number aria-label={`Verse ${row.lampas ?? row.verse.n}`} disabled={row.lampas === null || !onNumber} onClick={() => row.lampas !== null && onNumber?.(row.lampas)} className={`${NUMBER} ${isPoetryShown(row.verse, view, null) ? 'shrink-0' : ''}`}>
               <ShownNumber verse={row.verse} septuagint={septuagint ? chapter.chapter : undefined} />
             </button>
             <VerseText verse={row.verse} view={view} source={source} gaps={gaps} woven={null} onLook={(lookup) => onLook(lookup, chapter)} onUnlinked={septuagint ? stay : undefined} poetry />
