@@ -48,6 +48,7 @@ import { neighbours, verseNeighbours } from './data/neighbours';
 import { passageAt, passageVerse, passagesOf, rangeOf, unitId, type Passage } from './data/passage';
 import { approachOf, DEFAULT_APPROACH, lessonForRange, passageLabel } from './approaches';
 import { ChapterNav } from './ChapterNav';
+import { ReaderSeamNote } from './SeamNote';
 import { ChapterPicker } from './ChapterPicker';
 import { latest, publish, useLatest } from './events/bus';
 import { blocksOf, DEFAULT_LAYOUT } from './layout/layouts';
@@ -797,6 +798,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           <ChapterFailed title={TITLE} onRetry={retry} onPick={() => setPicking(true)} />
         ) : chapter && view && layout && headings ? (
           <VerseNumberingProvider value={hebrewNumbers}>
+            {/* a chapter at a seam of the Tanakh says what stitches it, in the Jewish order (mw-fnvjof.17.376) */}
+            <ReaderSeamNote book={BOOK} chapter={CHAPTER} />
             {blocks.map((block) => {
               const first = block[0];
               const wovenOf = (v: Verse) => woven?.[chapter.verses.indexOf(v)] ?? null;

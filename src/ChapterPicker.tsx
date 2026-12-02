@@ -12,7 +12,7 @@
 // opens John 18 in the Reader with verse 36 brought to the top of the reading area (mw-5r3p30.678, not its Verse view), 'Ps 23' opens Psalms 23, 'John 99' says 'John has 21 chapters'; a book's name alone still filters the list.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { bookOf, isHebrewBook } from './data/books';
-import { booksInOrder, getOtOrder, setOtOrder, tanakhPartOf, type OtOrder } from './data/canonOrder';
+import { booksInOrder, getOtOrder, seamLabel, seamsOfBook, setOtOrder, tanakhPartOf, type OtOrder, type Seam } from './data/canonOrder';
 import type { PlanChapter } from './data/plans';
 import { type BookIndex, forgetCanonIndex, loadIndex } from './data/chapter';
 import { getBookOpens, getLastChapters, type OpenChapter } from './data/readerChapter';
@@ -28,6 +28,7 @@ import { focusQuietly } from './ui/focus';
 import { type ListItem, matching, matchingInOrder, matchingInOrderExactly } from './ui/listFilter';
 import { DialogAskTutor } from './AskTutor';
 import { OtOrderInfo } from './OtOrderInfo';
+import { SeamNote, StitchMark } from './SeamNote';
 import { useSheetTalk } from './tutor/sheetTalk';
 import { useSheetBack } from './ui/sheetBack';
 import { useEscapeToClose, useSheetDrag } from './ui/sheetDrag';
@@ -68,7 +69,7 @@ function markOf(marks: PlanView | undefined, code: string, chapter: number): { a
 }
 
 /** One chapter number in a grid: 48 px, the chapter he is in filled, the next chapter of the plan outlined. */
-function ChapterButton({ code, n, here, last, marks, onPick }: { code: string; n: number; here?: boolean; last?: boolean; marks: PlanView | undefined; onPick: () => void }) {
+function ChapterButton({ code, n, here, last, seam, marks, onPick }: { code: string; n: number; here?: boolean; last?: boolean; seam?: boolean; marks: PlanView | undefined; onPick: () => void }) {
   const mark = markOf(marks, code, n);
   // the chapter he was last on in a book he has left: a quiet dotted accent outline and a word for a screen reader, never the open chapter's fill (mw-5r3p30.1146)
   const lastRead = last && !here;
@@ -78,19 +79,21 @@ function ChapterButton({ code, n, here, last, marks, onPick }: { code: string; n
       data-chapter={n}
       {...mark.attrs}
       {...(lastRead ? { 'data-last-read': '' } : {})}
+      {...(seam ? { 'data-seam-chapter': '' } : {})}
       aria-label={lastRead ? `Chapter ${n}, last read` : `Chapter ${n}`}
-      aria-description={mark.description}
+      aria-description={[mark.description, seam ? 'At a seam of the Tanakh' : undefined].filter(Boolean).join('. ') || undefined}
       aria-current={here ? 'true' : undefined}
       onClick={onPick}
-      className={`min-h-12 rounded-xl border text-lg font-medium ${here ? 'border-accent bg-accent text-accent-fg' : `bg-surface ${lastRead ? 'border-dashed border-accent' : 'border-line'} ${mark.ring}`}`}
+      className={`relative min-h-12 rounded-xl border text-lg font-medium ${here ? 'border-accent bg-accent text-accent-fg' : `bg-surface ${lastRead ? 'border-dashed border-accent' : 'border-line'} ${mark.ring}`}`}
     >
       {n}
+      {seam ? <StitchMark className="absolute right-1 top-1 h-3 w-3 opacity-70" /> : null}
     </button>
   );
 }
 
 /** The chapter numbers of one book: a grid of 48 px buttons. */
-function Chapters({ code, current, last, marks, onPick }: { code: string; current: OpenChapter; last: number | undefined; marks: PlanView | undefined; onPick: (chapter: number) => void }) {
+function Chapters({ code, current, last, seams, marks, onPick }: { code: string; current: OpenChapter; last: number | undefined; seams: readonly Seam[]; marks: PlanView | undefined; onPick: (chapter: number) => void }) {
   const [index, setIndex] = useState<BookIndex | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -130,12 +133,18 @@ function Chapters({ code, current, last, marks, onPick }: { code: string; curren
       </p>
     );
   }
+  const atSeam = (n: number) => seams.some((s) => [s.before, s.after].some((side) => side.code === code && side.chapters.includes(n)));
   return (
-    <div role="group" aria-label={`${bookOf(code)?.name} chapters`} className="grid grid-cols-4 gap-2 px-1 pt-1">
-      {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
-        <ChapterButton key={n} code={code} n={n} here={current.book === code && current.chapter === n} last={last === n} marks={marks} onPick={() => onPick(n)} />
+    <>
+      {seams.map((s) => (
+        <SeamNote key={s.id} seam={s} className="mx-1 mb-2" />
       ))}
-    </div>
+      <div role="group" aria-label={`${bookOf(code)?.name} chapters`} className="grid grid-cols-4 gap-2 px-1 pt-1">
+        {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
+          <ChapterButton key={n} code={code} n={n} here={current.book === code && current.chapter === n} last={last === n} seam={atSeam(n)} marks={marks} onPick={() => onPick(n)} />
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -165,6 +174,8 @@ export function ChapterPicker({
   // the order the Old Testament is listed in (mw-fnvjof.17.373): Christian or the Tanakh's, kept on this phone; the (i) opens a blurb over the sheet
   const [order, setOrder] = useState<OtOrder>(getOtOrder);
   const [info, setInfo] = useState(false);
+  // the book whose seam note is open under its row: a tap on its stitch mark opens it, another puts it away (mw-fnvjof.17.376)
+  const [seamOpen, setSeamOpen] = useState<string | null>(null);
   const chooseOrder = (next: OtOrder) => {
     setOrder(next);
     setOtOrder(next);
@@ -309,7 +320,7 @@ export function ChapterPicker({
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(1rem+var(--lp-end-inset))] pt-2"
         >
           {book ? (
-            <Chapters code={book} current={current} last={lastRead[book]} marks={marks} onPick={(n) => pick(n)} />
+            <Chapters code={book} current={current} last={lastRead[book]} seams={order === 'jewish' ? seamsOfBook(book) : []} marks={marks} onPick={(n) => pick(n)} />
           ) : (
             <>
           {/* the Old Testament's order (mw-fnvjof.17.373): at the top of the list, not pinned, so a phone turned sideways or at 200% text keeps its list (mw-fnvjof.17.379);
@@ -409,7 +420,20 @@ export function ChapterPicker({
                           className="min-h-12 min-w-12 shrink-0 px-3 text-sm text-muted"
                         >{`ch ${lastRead[b.id]}`}</button>
                       ) : null}
+                      {order === 'jewish' && seamsOfBook(b.id).length > 0 ? (
+                        <button
+                          type="button"
+                          data-seam-mark
+                          aria-label={seamLabel(seamsOfBook(b.id)[0])}
+                          aria-expanded={seamOpen === b.id}
+                          onClick={() => setSeamOpen(seamOpen === b.id ? null : b.id)}
+                          className="flex min-h-12 min-w-12 shrink-0 items-center justify-center text-accent"
+                        >
+                          <StitchMark />
+                        </button>
+                      ) : null}
                       </div>
+                      {order === 'jewish' && seamOpen === b.id ? seamsOfBook(b.id).map((s) => <SeamNote key={s.id} seam={s} className="mx-2 mb-2" />) : null}
                     </Fragment>
                   ))}
                 </div>
