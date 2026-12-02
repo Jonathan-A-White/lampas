@@ -40,6 +40,11 @@ const MARKS: readonly string[] = ['', 'unsure', 'guess'];
  * the lemma written is the candidate's. Any other difference (an accent, a breathing, a letter) stays a different lemma.
  */
 export const sameLemma = (a: string, b: string): boolean => plain(dictionaryLemma(a)) === plain(dictionaryLemma(b)) || namedIn(a, b) || namedIn(b, a);
+/**
+ * Whether two lemmas are the same letters but for their case: a name the listing writes with its capital (Θαρσείς, story mw-u2w5klk.380; Δορκάς, story mw-u2w5klk.463) is the lemma a choice wrote in lower case, whether
+ * the model meant the name or the common noun of the same letters (δορκάς, the gazelle, Pro 6:5, of which the New Testament has only the name).
+ */
+export const sameLetters = (a: string, b: string): boolean => sameLemma(a.toLowerCase(), b.toLowerCase());
 const plain = (lemma: string): string => lemma.normalize('NFD').replaceAll('\u0308', '');
 
 /**
@@ -139,9 +144,9 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     // S- tag is no reading, and the old code shipped for 59 words of the Septuagint)
     const named = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma, pick.lemma);
     // a name the listing now writes with its capital (θαρσείς is Θαρσείς, Jon 1:3, story mw-u2w5klk.380) is still the lemma a choice wrote in lower case, when no candidate is written as the choice wrote it
-    const sameLetters = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma.toLowerCase(), pick.lemma.toLowerCase());
+    const lettersOf = (c: WordCandidate): boolean => !pick.lemma || sameLetters(c.lemma, pick.lemma);
     const reads = (c: WordCandidate): boolean => c.morph === pick.parsing || pronounCode(c.lemma, pick.parsing) === c.morph;
-    const hit: WordCandidate | undefined = word.candidates.find((c) => named(c) && reads(c)) ?? word.candidates.find((c) => sameLetters(c) && reads(c));
+    const hit: WordCandidate | undefined = word.candidates.find((c) => named(c) && reads(c)) ?? word.candidates.find((c) => lettersOf(c) && reads(c));
     if (hit && pick.mark !== 'guess') {
       chosen.push({
         ref: word.ref,

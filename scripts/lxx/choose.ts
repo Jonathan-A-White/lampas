@@ -20,9 +20,10 @@ import {
   NOTE_GUESS_OUTSIDE,
   NOTE_UNSURE,
   sameLemma,
+  sameLetters,
   type ChoiceMark,
 } from './choices';
-import { OUT_DIR, type PendingWord } from './derive';
+import { OUT_DIR, type PendingWord, type WordCandidate } from './derive';
 import { recheckWords } from './pending';
 import { requireSources } from './sources';
 
@@ -105,7 +106,11 @@ export function checkChoices(words: readonly PendingWord[], lines: readonly Mode
       continue;
     }
     const said = `${line.parsing}${line.lemma ? ` ${line.lemma}` : ''}`;
-    const hits = word.candidates.filter((c) => c.morph === line.parsing && (!line.lemma || sameLemma(c.lemma, line.lemma)));
+    const reads = (c: WordCandidate): boolean => c.morph === line.parsing;
+    const exact = word.candidates.filter((c) => reads(c) && (!line.lemma || sameLemma(c.lemma, line.lemma)));
+    // a lemma written in lower case for a listed capitalised name (δορκάς for Δορκάς, Pro.6:5#4) is that candidate's reading, as applyChoices takes it, and keeps the lemma the line wrote
+    const letters = exact.length ? [] : word.candidates.filter((c) => reads(c) && sameLetters(c.lemma, line.lemma));
+    const hits = exact.length ? exact : letters;
     const guess = line.mark === 'guess';
     if (hits.length === 0 && !guess) {
       offences.push(
@@ -120,7 +125,7 @@ export function checkChoices(words: readonly PendingWord[], lines: readonly Mode
       offences.push(`${word.ref}: ${line.parsing} has more than one lemma among the candidates (${lemmas.join(', ')}): name one`);
       continue;
     }
-    const lemma = hits.length ? hits[0].lemma : line.lemma || (lemmas.length === 1 ? lemmas[0] : '');
+    const lemma = letters.length ? line.lemma : hits.length ? hits[0].lemma : line.lemma || (lemmas.length === 1 ? lemmas[0] : '');
     if (!lemma) {
       offences.push(`${word.ref}: a guess names its lemma`);
       continue;

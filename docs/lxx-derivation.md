@@ -211,7 +211,7 @@ guess share of the bar counts the model's choices, so a book can get under 3% wh
 for any candidate); how sure the reading is, is the figures above, and **the Governor has answered whether the bar counts it: it does not** (his tap of 2026-11-02, "A: Count only words with no candidate", on the decision card of mw-u2w5klk; the next section). The test is `a capitalised no-candidate form is its own lemma where its ending looks indeclinable (B8)` in `tests/unit/lxx-parser.test.ts`.
 
 Three small things from the same sweep: a TBESG lemma cell that ends in a stray mark (`Ἄπις;`, `Μακαλωθ·`) loses it in `readTbesg`, as `readTbesgNames` always did; a choice whose lemma differs
-from a candidate's by a diaeresis alone (the file's Καινάν for TBESG's Καϊνάν) is that candidate (`sameLemma` in `choices.ts`; any other difference is a different lemma); and the gender of a name no source
+from a candidate's by a diaeresis alone (the file's Καινάν for TBESG's Καϊνάν) is that candidate (`sameLemma` in `choices.ts`; any other difference is a different lemma, but for case: a choice that writes a listed capitalised name in lower case, δορκάς for the name Δορκάς of Pro.6:5#4, is accepted by `lxx:choose` as that candidate's reading, `sameLetters`); and the gender of a name no source
 gives is left to the agreement check (it settles a name whose article is next to it: `τῷ Ἰωναθάν`), where no article says it all three stay.
 
 ### The two books over the bar on words with no candidate (B9)

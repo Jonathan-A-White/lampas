@@ -362,6 +362,26 @@ describe('lxx:choose', () => {
     // an accent is not a diaeresis
     expect(checkChoices([word], parseModelLines(said('Καίνάν')).lines).offences).toHaveLength(1);
   });
+
+  // Pro.6:5#4 δορκάς: the New Testament has only the name Δορκάς (Tabitha), so the listing offers the capitalised name alone for the common noun (the gazelle); the line that says the lower-case lemma is the model's
+  // reading of a listed name, not a guess outside the candidates (story mw-u2w5klk.463)
+  it('accepts a choice that names a listed capitalised name in lower case, as the common noun of the same letters', () => {
+    const word: PendingWord = {
+      ref: 'Pro.6:5#4',
+      candidates: [{ lemma: 'Δορκάς'.normalize('NFC'), morph: 'N-NSF', support: 0, share: 0, source: 'name' }],
+      notes: ['a name in the New Testament: lower case here, for the model'],
+    };
+    const checked = checkChoices([word], parseModelLines('Pro.6:5#4 N-NSF δορκάς').lines);
+    expect(checked.offences).toEqual([]);
+    expect(checked.rows[0]).toMatchObject({ ref: 'Pro.6:5#4', parsing: 'N-NSF', lemma: 'δορκάς', mark: '', confidence: CONFIDENCE_CHOSEN });
+    // still refused when the parsing is not a candidate's, or the letters differ
+    expect(checkChoices([word], parseModelLines('Pro.6:5#4 N-ASF δορκάς').lines).offences).toHaveLength(1);
+    expect(checkChoices([word], parseModelLines('Pro.6:5#4 N-NSF δορκας').lines).offences).toHaveLength(1);
+    // the choice, written to the file, settles its word when applied
+    const applied = applyChoices([word], readChoices('ref\tparsing\tlemma\tmark\nPro.6:5#4\tN-NSF\tδορκάς\t\n'));
+    expect(applied.refused).toEqual([]);
+    expect(applied.chosen).toHaveLength(1);
+  });
 });
 
 describe('lxx:pending without the book’s Morpheus cache (story mw-u2w5klk.268)', () => {
