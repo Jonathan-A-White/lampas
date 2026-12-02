@@ -29,6 +29,7 @@
 //      earlier session wrote, not printed in the listing (pending.ts); the readings the form really has are added beside by `paradigmReadings` (an augmented compound, an aorist subjunctive, ὅδε, a third-declension genitive plural) and,
 //      in `completeReadings`, a noun in the article's gender and a name's own spelling beside the New Testament's other person.
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
+//  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; `possessiveReadings`, in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -987,7 +988,46 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
     // already listed as it is (ἐγώ P-1GS), or as TAGNT's possessive code of it, which `personal` lists as that
     if (!out.some((c) => c.lemma.normalize('NFC') === lemma && (c.morph === morph || pronounCode(c.lemma, c.morph) === morph))) out.push(beside(lemma, morph, VIA_SHORT_PRONOUN));
   }
+  // a possessive adjective in every gender and number its ending has (story mw-u2w5klk.462)
+  for (const c of [...out]) {
+    for (const reading of possessiveReadings(c, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_POSSESSIVE));
+  }
   return out;
+}
+
+export const VIA_POSSESSIVE = 'a possessive adjective: the same form in each gender and number its ending has (TAGNT tags only the ones it shows)';
+/** The possessive adjectives TAGNT tags S-: each lemma's stem in bare letters, the possessor's person and number its code opens with, and whether the feminine singular is in -α (after ε, ι, ρ: ἡμετέρα) or -η (σή). By NFC lemma. */
+const POSSESSIVES: ReadonlyMap<string, readonly [stem: string, possessor: string, alpha: boolean]> = new Map(
+  ([['σός', 'σ', '2S', false], ['ἐμός', 'εμ', '1S', false], ['ἡμέτερος', 'ημετερ', '1P', true], ['ὑμέτερος', 'υμετερ', '2P', true]] as const).map(([lemma, stem, possessor, alpha]) => [lemma.normalize('NFC'), [stem, possessor, alpha]]),
+);
+/** The endings of an adjective in -ος, -η/-α, -ον (σός, σή, σόν; ἡμέτερος, ἡμετέρα) in bare letters (final sigma σ, no iota subscript), each with the case, number and gender codes the ending is. */
+const POSSESSIVE_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['οσ', ['NSM']], ['ε', ['VSM']], ['ον', ['ASM', 'NSN', 'ASN', 'VSN']], ['ου', ['GSM', 'GSN']], ['ω', ['DSM', 'DSN']],
+  ['οι', ['NPM', 'VPM']], ['ων', ['GPM', 'GPF', 'GPN']], ['οισ', ['DPM', 'DPN']], ['ουσ', ['APM']],
+  ['α', ['NPN', 'APN', 'VPN']], ['αι', ['NPF', 'VPF']], ['αισ', ['DPF']],
+];
+/** The feminine singular's endings: -η, -ης, -ῃ, -ην (σή) or -α, -ας, -ᾳ, -αν (ἡμετέρα). The -ας of the alpha stems is also the accusative plural. */
+const POSSESSIVE_FEMININE: Readonly<Record<'eta' | 'alpha', ReadonlyArray<readonly [string, readonly string[]]>>> = {
+  eta: [['η', ['NSF', 'VSF', 'DSF']], ['ησ', ['GSF']], ['ην', ['ASF']], ['ασ', ['APF']]],
+  alpha: [['α', ['NSF', 'VSF', 'DSF']], ['ασ', ['GSF', 'APF']], ['αν', ['ASF']]],
+};
+
+/**
+ * The parsings a possessive adjective's form has beyond the one TAGNT shows it as (σόν is S-2SASN in the New Testament, and the Septuagint's masculine σόν is S-2SASM; σοῖς of the neuter
+ * is S-2SDPN): for a candidate of σός, ἐμός, ἡμέτερος or ὑμέτερος, the stem and ending of the form, each case, number and gender the ending is, in the possessor's person and number the lemma has
+ * (a rule's candidate may carry another's). Nothing for another lemma or code, nor for a form that is not the lemma's stem and an ending.
+ */
+function possessiveReadings(c: WordCandidate, form: string): string[] {
+  const possessive = POSSESSIVES.get(c.lemma.normalize('NFC'));
+  if (!possessive || !/^S-[123][SP][NGDAV][SP][MFN]$/.test(c.morph)) return [];
+  const [stem, possessor, alpha] = possessive;
+  const letters = bareOf(form);
+  if (!letters.startsWith(stem)) return [];
+  const tail = letters.slice(stem.length);
+  const endings = [...POSSESSIVE_ENDINGS, ...POSSESSIVE_FEMININE[alpha ? 'alpha' : 'eta']].filter(([e]) => e === tail);
+  const cngs = new Set(endings.flatMap(([, codes]) => codes));
+  // -α is also the neuter plural: a form in -α of an alpha stem is the singular feminine and the neuter plural (ἡμετέρα)
+  return [...cngs].map((cng) => `S-${possessor}${cng}`);
 }
 
 /** Whether one of the first `count` letters of a form carries an accent (acute, grave or circumflex): the forms of an adjective in -ύς never accent the stem (πόλεις and βάρει are not πολύς and βαρύς). */

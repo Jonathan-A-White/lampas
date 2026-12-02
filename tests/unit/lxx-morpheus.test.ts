@@ -893,25 +893,25 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
         forms({ a: 'ἐμοῦ', b: 'σου', c: 'μου', d: 'ἐμοῦ', e: 'ἡμῶν' }),
       );
       // the count stays with the pronoun; the possessive of ἐμός is its own; the twin ἐγώ S-1SGSM (the same form, count 0) is the same reading
-      expect(got[0].candidates.map((c) => `${c.lemma} ${c.morph} ${c.support}`)).toEqual(['ἐγώ P-1GS 111', 'ἐμός S-1SGSN 3']);
+      expect(got[0].candidates.map((c) => `${c.lemma} ${c.morph} ${c.support}`)).toEqual(['ἐγώ P-1GS 111', 'ἐμός S-1SGSN 3', 'ἐμός S-1SGSM 0']);
       expect(shown(got[1])).toEqual(['σύ P-2GS']);
       // already there: one reading, the larger count
       expect(got[2].candidates.map((c) => `${c.lemma} ${c.morph} ${c.support}`)).toEqual(['ἐγώ P-1GS 9']);
-      expect(shown(got[3])).toEqual(['ἐμός S-1SGSN']);
+      expect(shown(got[3])).toEqual(['ἐμός S-1SGSN', 'ἐμός S-1SGSM+']);
       // the other cases and numbers of the pair
       expect(shown(got[4])).toEqual(['ἐγώ P-1GP', 'σύ P-2DS', 'σύ P-2AP', 'ἐγώ P-1AS']);
       for (const w of got) for (const c of w.candidates) expect(/^S-/.test(c.morph) && ['ἐγώ', 'σύ'].includes(c.lemma)).toBe(false);
     });
 
     it.each([
-      ['ἐμοῦ', 'ἐγώ', 'S-1SGSN', 'ἐμός', 'ἐγώ P-1GS'],
-      ['σοῦ', 'σύ', 'S-2SGSN', 'σός', 'σύ P-2GS'],
-      ['ἡμῶν', 'ἐγώ', 'S-1PGPM', 'ἡμέτερος', 'ἐγώ P-1GP'],
-      ['ὑμῶν', 'σύ', 'S-2PGPM', 'ὑμέτερος', 'σύ P-2GP'],
-    ])('%s lists the personal pronoun’s genitive %s beside the possessive adjective (mw-u2w5klk.365, .389, .447)', (form, lemma, code, possessive, pronoun) => {
+      ['ἐμοῦ', 'ἐγώ', 'S-1SGSN', 'ἐμός', 'ἐγώ P-1GS', ['ἐμός S-1SGSM 0']],
+      ['σοῦ', 'σύ', 'S-2SGSN', 'σός', 'σύ P-2GS', ['σός S-2SGSM 0']],
+      ['ἡμῶν', 'ἐγώ', 'S-1PGPM', 'ἡμέτερος', 'ἐγώ P-1GP', []],
+      ['ὑμῶν', 'σύ', 'S-2PGPM', 'ὑμέτερος', 'σύ P-2GP', []],
+    ])('%s lists the personal pronoun’s genitive %s beside the possessive adjective (mw-u2w5klk.365, .389, .447)', (form, lemma, code, possessive, pronoun, masculine) => {
       const [got] = completeReadings([pend('a', [cand(lemma, code, { support: 50 }), cand(possessive, code, { support: 3 })])], forms({ a: form }));
       // the personal pronoun with the count TAGNT gave the possessive tag of its lemma, the possessive adjective under its own lemma and code
-      expect(got.candidates.map((c) => `${c.lemma} ${c.morph} ${c.support}`)).toEqual([`${pronoun} 50`, `${possessive} ${code} 3`]);
+      expect(got.candidates.map((c) => `${c.lemma} ${c.morph} ${c.support}`)).toEqual([`${pronoun} 50`, `${possessive} ${code} 3`, ...masculine]);
     });
 
     it('a choice written when the listing offered ἐγώ S-1SGSN still settles the word, and ships the personal pronoun the listing now has, never ἐγώ or σύ with an S- tag (mw-u2w5klk.393, .349.211)', () => {
