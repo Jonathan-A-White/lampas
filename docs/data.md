@@ -32,6 +32,7 @@ The reader, the word sheet, the voices and the drills read the chapter's `lang` 
 - [The Old Testament data](#the-old-testament-data)
   - [Source and licences](#source-and-licences)
   - [The build](#the-build)
+  - [Heading changes](#heading-changes)
   - [The keys for a Hebrew word](#the-keys-for-a-hebrew-word)
   - [`lexicon-hbo.json` and `frequency-hbo.json`](#lexicon-hbojson-and-frequency-hbojson)
   - [Sizes (2026-10-25)](#sizes-2026-10-25)
