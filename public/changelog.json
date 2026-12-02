@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.467",
+    "date": "2026-12-02",
+    "story": "mw-fnvjof.17.377",
+    "kind": "fixed",
+    "text": "with the Link off, the second text in a split now stays in its own book and chapter when you move the main text to another one."
+  },
+  {
+    "version": "0.7.467",
+    "date": "2026-12-02",
+    "story": "mw-u2w5klk.349.211",
+    "kind": "fixed",
+    "text": "In the Greek Old Testament, the Greek words for \"me\", \"of me\" and \"of you\" are now labelled as personal pronouns instead of as possessive adjectives."
+  },
+  {
     "version": "0.7.464",
     "date": "2026-12-02",
     "story": "mw-u2w5klk.349.214",

@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.467
+_2026-12-02_
+- Fixed: with the Link off, the second text in a split now stays in its own book and chapter when you move the main text to another one.
+- Fixed: In the Greek Old Testament, the Greek words for "me", "of me" and "of you" are now labelled as personal pronouns instead of as possessive adjectives.
+
 ## 0.7.464
 _2026-12-02_
 - Fixed: Brenton's English in Joshua 6, 7, 8 and 13 now opens the right Greek word in a few dozen places (for example the two "his" of Joshua 7:24, "Joshua" and "rose" of 6:12).
