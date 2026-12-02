@@ -31,6 +31,7 @@ The reader, the word sheet, the voices and the drills read the chapter's `lang` 
 - [The Logos Atlas's map list (not in `public/data`)](#the-logos-atlass-map-list-not-in-publicdata)
 - [The Old Testament data](#the-old-testament-data)
   - [Source and licences](#source-and-licences)
+  - [Section headings and their changes (mw-fnvjof.17.382)](#section-headings-and-their-changes-mw-fnvjof17382)
   - [The build](#the-build)
   - [The keys for a Hebrew word](#the-keys-for-a-hebrew-word)
   - [`lexicon-hbo.json` and `frequency-hbo.json`](#lexicon-hbojson-and-frequency-hbojson)
