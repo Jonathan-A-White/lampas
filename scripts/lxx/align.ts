@@ -176,6 +176,12 @@ const PRONOUN_TABLE: Readonly<Record<string, { person: 1 | 2 | 3; cases: string;
   ours: { person: 1, cases: 'GD', number: 'P' }, yours: { person: 2, cases: 'GD' }, hers: { person: 3, cases: 'GD', number: 'S' }, theirs: { person: 3, cases: 'GD', number: 'P' },
 };
 
+/**
+ * The gender of the Greek a singular English pronoun cannot render (mw-u2w5klk.349.226): 'he', 'his' and 'him' never stand for a feminine word, 'she', 'her' and 'hers' never for a masculine one. A neuter Greek word is let by either,
+ * because Brenton's English follows the person and the Greek the noun's gender; 'it', 'its' and the plurals are judged by case and number alone.
+ */
+const NOT_GENDER: Readonly<Record<string, 'M' | 'F'>> = { he: 'F', his: 'F', him: 'F', she: 'M', her: 'M', hers: 'M' };
+
 /** Brenton's "our's", "your's", "her's", "their's" are the standing-alone possessives (ours, yours, hers, theirs), not 'our', 'your' ... with a 's to drop: the pronoun the table judges is the standing-alone one. */
 const ABSOLUTE_POSSESSIVE = /^(our|your|her|their)['’]s\W*$/i;
 
@@ -197,6 +203,8 @@ export function pronounFits(parse: string, english: string, before?: string): bo
   const person = personal[1] ? Number(personal[1]) : 3;
   const grammatical = personal[2] ?? personal[4];
   const number = personal[3] ?? personal[5];
+  const gender = personal[4] ? parse.slice(-1) : undefined;
+  if (gender !== undefined && NOT_GENDER[english] === gender) return false;
   // what the Greek word before it makes of the case (the model pass's chunks only, see settlePronouns): 'it' is the object of a preposition ('burn on it', ἐπ᾽ αὐτοῦ, Lev 6:9), which governs the genitive as often as
   // the dative or accusative; a subject pronoun is the accusative subject of the infinitive before it ('because they pursued', ἕνεκα τοῦ διῶξαι αὐτούς, Amo 1:11)
   let cases = row.cases;
