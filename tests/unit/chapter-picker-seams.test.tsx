@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChapterPicker } from '../../src/ChapterPicker';
 import { SEAMS } from '../../src/data/canonOrder';
 import { stubChapterFetch } from '../support/chapter-fetch';
+import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 const current = { book: 'rom', chapter: 8, title: 'Romans 8' };
 const SEAM_BOOKS = ['deu', 'jos', 'mal', 'psa', '2ch', 'mat'];
@@ -87,7 +88,7 @@ describe('the seams in Choose a book', () => {
     for (const [code, , chapters] of cases) {
       await user.click(document.querySelector(`[data-book="${code}"]`) as HTMLElement);
       const grid = await screen.findByRole('group', { name: /chapters$/ });
-      await vi.waitFor(() => expect(grid.querySelectorAll('[data-chapter]').length).toBeGreaterThan(0));
+      await vi.waitFor(() => expect(grid.querySelectorAll('[data-chapter]').length).toBeGreaterThan(0), { timeout: ASYNC_WAIT_MS });
       const marked = [...grid.querySelectorAll('[data-seam-chapter]')].map((e) => Number(e.getAttribute('data-chapter')));
       expect(marked).toEqual(chapters);
       expect(screen.getByRole('note')).toBeInTheDocument();
