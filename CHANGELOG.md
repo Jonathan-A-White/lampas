@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.464
+_2026-12-02_
+- Fixed: Brenton's English in Joshua 6, 7, 8 and 13 now opens the right Greek word in a few dozen places (for example the two "his" of Joshua 7:24, "Joshua" and "rose" of 6:12).
+
 ## 0.7.462
 _2026-12-01_
 - Fixed: In the Septuagint English view, a few small words like "your" and "he" no longer open a Greek word that does not match them.
