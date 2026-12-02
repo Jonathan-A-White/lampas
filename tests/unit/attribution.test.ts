@@ -52,7 +52,8 @@ describe('About is short credits, not a tutorial', () => {
   const ENTRY_MAX = 150; // about 36 characters a line at 390 px, so four lines; the story's own guide is 200
   // the credit and licence wording a licence asks to be kept whole: CC BY 4.0 (credit, link, changes) for STEPBible's three tables, the maps' required citation and the three OFL notices; and the line of CCEL's terms the Spurgeon index is used under, quoted as the sermon-index source.toml has it
   // and the wake word's model (mw-rl10piw.6): CC BY 4.0 data named with its changes, and every file voice-kit's licences.json lists as used to make it
-  const LICENCE_NOTICES: [string, number][] = [['Tyndale House', 300], ['TIPNR', 260], ['Bible Mapper', 200], ['Literata', 340], ['Spurgeon', 260], ['Hey Lampas wake word', 460]];
+  // and the Berean entry (mw-fnvjof.17.382): its section headings are the BSB tables' and the entry names the file that lists each change we made to one, with its why
+  const LICENCE_NOTICES: [string, number][] = [['Tyndale House', 300], ['TIPNR', 260], ['Bible Mapper', 200], ['Literata', 340], ['Spurgeon', 260], ['Hey Lampas wake word', 460], ['Berean Standard Bible', 240]];
   const plain = attribution.entries.map(plainText);
   const maxFor = (entry: string): number => LICENCE_NOTICES.find(([start]) => entry.startsWith(start))?.[1] ?? ENTRY_MAX;
 
@@ -68,8 +69,8 @@ describe('About is short credits, not a tutorial', () => {
 
   // mw-5r3p30.1187: the MSB, Berean and Swete entries sat at 145, 150 and 146, so a change to what a text is used for (the poetry lines) had no room;
   // each keeps 30 characters free, so a longer Changes line still passes
-  it('leaves the MSB, Berean and Swete entries 30 characters of room under the limit for a longer Changes line', () => {
-    for (const name of ['Majority Standard Bible', 'Berean Standard Bible', 'Swete\'s Septuagint']) {
+  it('leaves the MSB and Swete entries 30 characters of room under the limit for a longer Changes line', () => {
+    for (const name of ['Majority Standard Bible', 'Swete\'s Septuagint']) {
       const entry = plain.find((e) => e.startsWith(name)) ?? '';
       expect(entry, name).not.toBe('');
       expect(entry.length, name).toBeLessThanOrEqual(ENTRY_MAX - 30);

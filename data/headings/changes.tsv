@@ -1,0 +1,6 @@
+# The Old Testament's section headings are the Berean Standard Bible tables' (column 13); we started from them. Every change we make to one is a row here, with its why.
+# The build (scripts/data-build-ot.ts, scripts/data/headingChanges.ts) applies these rows after it reads the table and stops, naming the row, when a row's from is no longer the stock heading.
+# Columns (tab-separated): ref = the verse the stock heading stands before; change = move, rename, add or remove; from = the stock heading ('' for an add);
+# to = the new verse of the same chapter for a move, the new text for a rename or an add, '' for a remove; why = a sentence, never empty.
+ref	change	from	to	why
+Isaiah 4:1	move	A Remnant in Zion	Isaiah 4:2	Isaiah 4:1 closes the judgement on the proud daughters of Zion that begins at 3:16 ('A Warning to the Daughters of Zion'): seven women take hold of one man for want of husbands, the last consequence of her men falling in battle (3:25-26). The promise to the remnant begins at 4:2, 'In that day the Branch of the LORD shall be beautiful and glorious'.

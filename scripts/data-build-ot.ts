@@ -15,6 +15,7 @@ import type { LemmaLexicon } from '../src/data/lexicon';
 import { COLUMNS, addRow, checkHeader, readLines, splitReference, tidy, wordOf, type TableGroup, type TableVerse, type TableWord } from './data/bereanTable';
 import { buildVerse, chapterFingerprint, fetchTo, listFingerprint, mergeIndex, numeric, readIndex, removeStale, sortedKeys, writeIfChanged } from './data/chapterWriter';
 import type { VersionedList } from '../src/data/versionedLists';
+import { applyHeadingChanges, loadHeadingChanges, type HeadingChange } from './data/headingChanges';
 import { cleanHebrewGloss, hebrewStem, parseTbes, type Lexicon } from './data/tbes';
 
 export const BSB_URL = 'https://bereanbible.com/bsb_tables.tsv';
@@ -266,8 +267,9 @@ export async function buildOt(
   lines: Lines,
   lex: Lexicon,
   onChapter: (chapter: BuiltChapter) => void | Promise<void>,
-  options: { onVerse?: (table: TableVerse, built: Verse) => void } = {},
+  options: { onVerse?: (table: TableVerse, built: Verse) => void; /** the rows of data/headings/changes.tsv; the file itself when not given */ headingChanges?: readonly HeadingChange[] } = {},
 ): Promise<BuiltOt> {
+  const headingChanges = options.headingChanges ?? loadHeadingChanges(OT_BOOKS.map((b) => b.name));
   const longs = new Map<string, string>(Object.entries(PARSE_FIXES));
   const lexicon: LemmaLexicon = {};
   const seen = new Map<string, { count: number; chapters: number }>();
@@ -286,6 +288,8 @@ export async function buildOt(
       if (seenVerses.has(v.n)) throw new Error(`${name} ${n}:${v.n} appears twice`);
       seenVerses.add(v.n);
     }
+    // The headings' changes (data/headings/changes.tsv) come after the table's own, whose first heading of a verse group is the stock.
+    applyHeadingChanges(headingChanges, name, n, verses);
     // A verse the Hebrew text lacks (Nehemiah 7:68) has a row in the table and no words.
     const built = verses
       .filter((v) => v.words.length > 0)

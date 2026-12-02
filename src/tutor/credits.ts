@@ -48,7 +48,7 @@ export function creditsForTutor(credits: readonly ScreenCredit[]): ScreenCredit[
 export const CREDITS: ScreenCredit[] = [
   { name: 'Majority Standard Bible', use: 'The New Testament\'s Greek, aligned to the English', licence: 'Public domain', link: 'https://majoritybible.com' },
   { name: 'Recording: Majority Standard Bible', use: 'The English read aloud in David\'s voice, streamed; verse timings are ours', licence: 'Public downloads; text public domain', link: 'https://openbible.com/audio.htm' },
-  { name: 'Berean Standard Bible', use: 'The Old Testament\'s Hebrew aligned to the English', licence: 'Public domain', link: 'https://berean.bible/licensing.htm' },
+  { name: 'Berean Standard Bible', use: 'The Old Testament\'s Hebrew aligned to the English, and its section headings (changes in data/headings/changes.tsv, each with its why)', licence: 'Public domain', link: 'https://berean.bible/licensing.htm' },
   { name: 'byztxt', use: 'The variant readings and sentence ends', licence: 'Public domain', link: 'https://github.com/byztxt/byzantine-majority-text' },
   { name: 'Byzantine Priority', use: 'Robinson\'s essay, read on the Preface', licence: 'Public domain', link: 'https://byzantinetext.com/study/editions/robinson-pierpont/' },
   { name: 'TBESG', use: 'Greek lemmas, glosses, the parts of a compound word; TAGNT: variants, the Septuagint\'s parsing; TBESH: Hebrew', licence: 'CC BY 4.0', link: 'https://www.stepbible.org' },

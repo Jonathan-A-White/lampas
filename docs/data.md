@@ -294,7 +294,7 @@ Compact: short keys, no indentation, each lexicon entry once per file.
 | `lex` | every Strong's number used in the file, once: `g` gloss (TBESG), `d` definition (plain text, at most about 300 characters) |
 | `parse` | every parsing code used in the file, once, decoded to words by `src/data/parseCode.ts` |
 | `verses[].n` | the verse number; a verse the Byzantine text lacks is not listed |
-| `verses[].h` | the MSB's section heading (English, plain text) that comes **before** this verse; absent on a verse with no heading. All 993 headings of the table are carried |
+| `verses[].h` | the MSB's section heading (English, plain text) that comes **before** this verse; absent on a verse with no heading. The New Testament's 993 headings are the MSB table's, all carried; the Old Testament's 2,113 are the Berean Standard Bible tables', carried with the changes of `data/headings/changes.tsv` applied (see 'Section headings and their changes') |
 | `verses[].p` | `1` when the MSB starts a paragraph at this verse; absent otherwise (see below) |
 | `verses[].g` | the Greek words **in Greek order**; a word's position in this array is its index |
 | `g[].t` | the word as the Byzantine text has it (NFC) |
@@ -595,6 +595,10 @@ is not under `public/data`: the app loads it as its own chunk, on the first ask 
 | STEPBible TBESH (Translators Brief lexicon of Extended Strongs for Hebrew), https://github.com/STEPBible/STEPBible-Data (Lexicons folder) | CC BY 4.0, credit STEPBible / Tyndale House, Cambridge | headword, gloss and definition per Strong's number (the definitions are the Abridged BDB's, by Online Bible, for guidance) |
 
 `ATTRIBUTION.md` names both. The table holds the New Testament too (the same file, Greek rows after the Hebrew); the Old Testament build keeps the rows whose `Language` is `Hebrew` or `Aramaic` and leaves the rest.
+
+### Section headings and their changes (mw-fnvjof.17.382)
+
+The Old Testament's section headings are the Berean Standard Bible tables' (column 13, `scripts/data/bereanTable.ts` `headingOf`; the first heading of a verse group is the verse's), carried onto `Verse.h` (2,113 of them). They are not STEPBible's. We started from them, and every change we make to one is **one row of `data/headings/changes.tsv`**, tab-separated: `ref` (the verse the stock heading stands before), `change` (`move`, `rename`, `add` or `remove`), `from` (the stock heading; empty for an add), `to` (a move's new verse of the same chapter, a rename's or add's new text, empty for a remove) and `why` (a sentence; a row with none is refused). Lines beginning `#` and blank lines are left. `scripts/data/headingChanges.ts` reads the file and `buildOt` applies it after it reads the table, so the stock stays the BSB's and the tweaks are in one place, readable and shareable. The build **stops, naming the row**, when a row's `from` is no longer the stock heading at that verse (the source moved under it), when a move's new verse already has a heading, or when a row names a book the build does not serve; `tests/unit/heading-changes.test.ts` holds each. The one row today moves Isaiah 4's 'A Remnant in Zion' from 4:1 to 4:2: 4:1 closes the judgement on the daughters of Zion begun at 3:16, and the promise to the remnant begins at 4:2 (the row says it in full). The New Testament's headings are read the same way (`parseMsb` in `scripts/data-build.ts`) but that build does not apply this file yet; a row naming a New Testament book is refused by the Old Testament build, so none is silently ignored.
 
 ### The build
 
