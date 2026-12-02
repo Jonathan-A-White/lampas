@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { getSetting, setSetting, useSetting } from '../../settings/store';
 import { readerSplitSetting, splitLinkSetting, splitMapSetting, splitSizeSetting, splitTextSetting, splitTimelineSetting } from '../../settings/definitions/split';
+import { decodeSplitMap } from '../../maps/splitMap';
 import { fractionOf } from './splitSize';
 import { splitTextOf, type SplitTextKey } from './splitTexts';
 
@@ -23,7 +24,12 @@ export const keepSplitSize = (size: number, box: number): Promise<void> => setSe
 export const useSplitMap = (): string | undefined => useSetting(splitMapSetting);
 /** Opens the dock with a map in it (the map is kept first, and any text the dock held is let go, so the dock never draws a moment with the old one). */
 export const openSplitWithMap = async (map: string): Promise<void> => {
-  joinDock();
+  // a map docked from the chapter a parted dock holds (the sheet 'Beside Genesis 14' while the passage has moved on) stays in that chapter; any other map follows the passage
+  const at = decodeSplitMap(map);
+  if (held && at && held.book === at.book && held.chapter === at.chapter) {
+    held = { book: held.book, chapter: held.chapter, verse: null, map: true };
+    heldChanged();
+  } else joinDock();
   await setSetting(splitMapSetting, map);
   await setSetting(splitTextSetting, '');
   await letTimelineGo();
@@ -34,6 +40,7 @@ export const openSplitWithMap = async (map: string): Promise<void> => {
 export const useSplitText = (): SplitTextKey | null => splitTextOf(useSetting(splitTextSetting) ?? '');
 /** Opens the dock with a text beside the passage (kept first, as the map is), or swaps the text of a dock already open. */
 export const openSplitWithText = async (key: SplitTextKey): Promise<void> => {
+  if (held?.map) joinDock();
   await setSetting(splitTextSetting, key);
   await letTimelineGo();
   await openSplit();
@@ -69,6 +76,8 @@ export interface DockHold {
   book: string;
   chapter: number;
   verse: number | null;
+  /** the dock holds a map, kept in this chapter (a map has no Link: it goes with the passage again when a text, the timeline or nothing is docked) */
+  map?: true;
 }
 let held: DockHold | null = null;
 const heldListeners = new Set<() => void>();

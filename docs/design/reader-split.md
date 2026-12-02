@@ -162,7 +162,7 @@ Linked, the dock follows the passage to its new book and chapter as before (a ch
 its own switch, not this one.
 
 The place a dock is parted at is held in the page's memory (`splitSettings.ts` `partDock`, since the Reader is made again with each chapter), with the dock's top verse; it is not a setting. A reload keeps `splitLink` off and opens
-the dock on the passage's place. Closing the dock, or giving it a map or the timeline, lets the hold go.
+the dock on the passage's place. Closing the dock, or giving it the timeline or a map of another chapter, lets the hold go. A map chosen from the parted dock's own sheet ('Beside Genesis 14' > A map, the Maps sheet for Genesis 14, its Split) is of the chapter the sheet named, so the hold stays with `map: true` and the map stays in Genesis 14 while the passage moves on (mw-fnvjof.17.378); a text docked after it lets the hold go.
 
 One switch for two panes: no link-set letters, no three-state icon.
 

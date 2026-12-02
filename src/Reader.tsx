@@ -285,10 +285,12 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const dockTimeline = useSplitTimeline();
   const keptText = useSplitText();
   const dockText = dockTimeline ? null : keptText;
-  const docked = useDockedMap(splitOn && dockText === null && !dockTimeline, { book: BOOK, chapter: CHAPTER });
   // With the Link off the dock's text stays in the book and chapter it was in while the passage moves on (mw-fnvjof.17.377); the place is held outside the Reader, which is made again with each chapter
   const hold = useDockHold();
-  const parted = hold !== null && splitOn && dockText !== null;
+  const parted = hold !== null && !hold.map && splitOn && dockText !== null;
+  // a map docked from the chapter a parted dock held stays in that chapter (mw-fnvjof.17.378); otherwise a map follows the passage
+  const mapAt = hold?.map ? { book: hold.book, chapter: hold.chapter } : { book: BOOK, chapter: CHAPTER };
+  const docked = useDockedMap(splitOn && dockText === null && !dockTimeline, mapAt);
   const dockBook = parted ? hold.book : BOOK;
   const dockChapter = parted ? hold.chapter : CHAPTER;
   // the dock is in another chapter than the passage: it names where it is, its verse numbers bring the passage nowhere, and the passage's verses are not its rows' (the Link went off and the passage moved on)
