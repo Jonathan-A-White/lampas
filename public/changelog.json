@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.473",
+    "date": "2026-12-02",
+    "story": "mw-fnvjof.17.379",
+    "kind": "fixed",
+    "text": "In Choose a book, the Christian | Jewish toggle no longer runs off the screen at large text, and a sideways phone shows more of the book list."
+  },
+  {
     "version": "0.7.472",
     "date": "2026-12-02",
     "story": "mw-fnvjof.17.378",

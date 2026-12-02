@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.473
+_2026-12-02_
+- Fixed: In Choose a book, the Christian | Jewish toggle no longer runs off the screen at large text, and a sideways phone shows more of the book list.
+
 ## 0.7.472
 _2026-12-02_
 - Fixed: With the Link off, the "A map" row in the split window's sheet now docks the map of the chapter the split window is in, not the chapter you moved the main pane to.
