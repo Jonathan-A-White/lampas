@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { codeGaps, collectCodes, gapsMarkdown, ideaNeeds, lexiconGaps, runGrammarGaps, type ShippedChapter } from '../../scripts/lxx/grammar-gaps';
 import { OLD_TESTAMENT } from '../../scripts/lxx/report';
+import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const word = (t: string, l: string, p: string) => ({ t, l, p });
 
@@ -89,7 +90,7 @@ describe('the Morpheus caches the grammar-gaps doc was written from', () => {
     dirs.push(dir);
     return dir;
   };
-  afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
+  afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
   const shipped = (): string => {
     const dir = tmp();
     mkdirSync(join(dir, 'gen'));
