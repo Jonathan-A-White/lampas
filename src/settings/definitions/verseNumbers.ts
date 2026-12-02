@@ -18,6 +18,6 @@ export const verseNumbersSetting = defineSetting<VerseNumbers>({
   },
   section: 'reading',
   label: 'Verse numbers',
-  hint: 'Old Testament verses numbered as the English Bible does, or as the Hebrew Bible does.',
+  hint: 'English or Hebrew numbers.',
   help: 'How an Old Testament verse is numbered:\n\n- **Christian**: the default, the English Bible\'s numbers.\n- **Jewish**: the Hebrew Bible\'s numbers. Where they differ a verse shows its Hebrew number: Malachi 4:1 reads 3:19, Psalm 51:1 reads 3 (the Psalm\'s title is counted), Joel 3 is Joel 4. A chapter keeps its name (Malachi 4) and says "Hebrew numbers" on its place line. Choose a book finds a place you type in these numbers, and Copy and Share name a verse by them; links and the address keep the English numbers. The New Testament is never changed.',
 });
