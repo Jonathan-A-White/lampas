@@ -87,7 +87,11 @@ describe('lxx:pending and lxx:batches', () => {
       const index = text.indexOf(line);
       expect(index, `${p.ref} in the text's order`).toBeGreaterThan(from);
       from = index;
-      for (const c of p.candidates) expect(line).toContain(`${c.lemma} ${c.morph} (${c.support})`);
+      // a reading the derivation hides (a made-up lemma, a parsing the form's ending cannot be) is a candidate for a shipped choice, not a line of the listing
+      for (const c of p.candidates) {
+        if (c.hidden) expect(line).not.toContain(`${c.lemma} ${c.morph} (`);
+        else expect(line).toContain(`${c.lemma} ${c.morph} (${c.support})`);
+      }
     }
     // a word with no candidate says so
     expect(at('Gen.1:14#5')).toContain('no candidate');

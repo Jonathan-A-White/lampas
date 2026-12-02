@@ -1221,6 +1221,102 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
     });
   });
 
+  describe('completeReadings: the junk and the missing readings of the Judges 5 listing (mw-u2w5klk.450)', () => {
+    const rule = (stem: string, n: number): string[] => [`rule: ${stem}- as ${stem}- (${n} lemmas)`];
+    const cand = (lemma: string, morph: string, support: number, via: string[], extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support, share: 0.01, via, ...extra });
+    const row = (n: number, lemma: string, pos: string): string => `G${9400 + n}\tG${9400 + n} =\tG${9400 + n}\t${lemma}\tx\tG:${pos}\tgloss\t`;
+    const lexicon = readTbesg([['πορεύομαι', 'V'], ['λύω', 'V'], ['σεαυτοῦ', 'F']].map(([l, p], i) => row(i, l, p)).join('\n'));
+    const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+    const complete = (form: string, candidates: WordCandidate[]) => completeReadings([{ ref: 'x', candidates, notes: ['not in the New Testament: for the parser'] }], () => nfc(form), undefined, parser)[0];
+    const shown = (form: string, candidates: WordCandidate[]): string[] =>
+      complete(form, candidates)
+        .candidates.filter((c) => !c.hidden)
+        .map((c) => `${c.lemma} ${c.morph}`);
+
+    it('gives σεαυτῇ (Jdg.17:2#13) its own person: the rules read it from ἑαυτοῦ as F-3DSF, and σεαυτοῦ is the second person, F-2DSF', () => {
+      const word = complete('σεαυτῇ', [cand('σεαυτοῦ', 'F-3DSF', 1, ['rule: σεαυτ-η as σεαυτ-ου (1 lemma)'])]);
+      expect(shown('σεαυτῇ', [cand('σεαυτοῦ', 'F-3DSF', 1, ['rule: σεαυτ-η as σεαυτ-ου (1 lemma)'])])).toEqual([nfc('σεαυτοῦ F-2DSF')]);
+      // the third person stays a candidate (a shipped row, Num.5:19#24, names it), only not listed; the second person is beside, so no word is settled by it
+      const third = word.candidates.find((c) => c.morph === 'F-3DSF');
+      expect(third?.hidden).toBe(true);
+      expect(word.candidates.find((c) => c.morph === 'F-2DSF')?.beside).toBe(true);
+    });
+
+    it('leaves a reflexive its person where it already has it, and ἑαυτοῦ its third person (and its plural persons)', () => {
+      expect(shown('σεαυτοῦ', [cand('σεαυτοῦ', 'F-2GSM', 4, ['a rule'])])).toEqual([nfc('σεαυτοῦ F-2GSM')]);
+      expect(shown('ἑαυτῇ', [cand('ἑαυτοῦ', 'F-3DSF', 9, ['a rule'])])).toEqual([nfc('ἑαυτοῦ F-3DSF')]);
+      expect(shown('ἑαυτῶν', [cand('ἑαυτοῦ', 'F-1GPM', 3, ['a rule']), cand('ἑαυτοῦ', 'F-2GPM', 2, ['a rule'])])).toEqual([nfc('ἑαυτοῦ F-1GPM'), nfc('ἑαυτοῦ F-2GPM')]);
+    });
+
+    it('reads the perfect participle of a deponent as TAGNT writes it: πεπορευμένοι (Jdg.18:14#7) is V-RNP and V-RPP, not V-RMP, with no Morpheus', () => {
+      const got = shown('πεπορευμένοι', []);
+      expect(got).toContain(nfc('πορεύομαι V-RNP-NPM'));
+      expect(got).toContain(nfc('πορεύομαι V-RPP-NPM'));
+      expect(got).toContain(nfc('πορεύομαι V-RNP-VPM'));
+      expect(got.some((x) => x.includes('V-RMP'))).toBe(false);
+      // a verb that is not a deponent keeps its passive and its middle
+      expect(shown('λελυμένοι', [])).toContain(nfc('λύω V-RMP-NPM'));
+      expect(shown('λελυμένοι', []).some((x) => x.includes('V-RNP'))).toBe(false);
+    });
+
+    it('keeps the middle and the passive of the perfect participle of a verb that is no deponent: λελυμένα', () => {
+      const lexicon2 = readTbesg(row(0, 'λύω', 'V'));
+      const out = completeReadings([{ ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] }], () => nfc('λελυμένα'), undefined, { lexicon: lexicon2, ntPos: new Map() })[0];
+      const got = out.candidates.map((c) => `${c.lemma} ${c.morph}`);
+      expect(got).toContain(nfc('λύω V-RPP-NPN'));
+      expect(got).toContain(nfc('λύω V-RMP-NPN'));
+      expect(got.some((x) => x.includes('V-RNP'))).toBe(false);
+    });
+
+    /** the rules' readings of a form that is its own lemma and has no ending (the whole form is the stem): every part of speech and case a lemma of the New Testament shows with none */
+    const own = (lemma: string, stem: string, morphs: Array<[string, number]>): WordCandidate[] => morphs.map(([morph, n]) => cand(lemma, morph, n, rule(stem, n)));
+
+    it('lists at most six readings for στρέμμα (Jdg.16:9#24), whose rules gave 40 for a form with no ending, and keeps N-ASN', () => {
+      const junk = own('στρέμμα', 'στρεμμα', [
+        ['N-NSM', 429], ['N-NSF', 389], ['A-NSM', 239], ['N-ASN', 233], ['N-DSF', 219], ['N-NSN', 165], ['N-GSM', 79], ['N-ASM', 43], ['A-NSF', 40], ['N-VSM', 20], ['N-VSF', 17], ['N-ASF', 15],
+        ['N-GSF', 13], ['N-DSM', 11], ['N-APN', 8], ['A-VSM', 6], ['A-ASN-C', 5], ['N-VSN', 5], ['A-NPM', 4], ['N-GSN', 4], ['A-NSM-S', 3], ['N-NPN', 3],
+      ]);
+      const got = shown('στρέμμα', junk);
+      expect(got.length).toBeLessThanOrEqual(6);
+      expect(got).toContain(nfc('στρέμμα N-ASN'));
+      expect(got).toContain(nfc('στρέμμα N-NSN'));
+      // a masculine nominative has a sigma, a nu or a rho: not an -α
+      expect(got).not.toContain(nfc('στρέμμα N-NSM'));
+      // not dropped: a choice that names a trimmed reading still finds it
+      expect(complete('στρέμμα', junk).candidates.filter((c) => !c.beside)).toHaveLength(junk.length);
+      expect(complete('στρέμμα', junk).candidates.some((c) => c.morph === 'N-NSM' && c.hidden)).toBe(true);
+    });
+
+    it('lists at most six readings for ἀπάνωθεν (Jdg.16:20#31) and keeps the adverb', () => {
+      const junk = own('ἀπάνωθεν', 'απανωθεν', [['A-NSM', 239], ['ADV', 190], ['A-NSF', 40], ['ADV-C', 9], ['A-VSM', 6], ['A-ASN-C', 5], ['A-NPM', 4], ['A-NSM-S', 3], ['A-ASM', 2], ['A-ASN', 2], ['A-NPF', 2], ['A-NSM-C', 2], ['A-APN', 1], ['A-GSN', 1], ['A-NSN', 1], ['A-VSF', 1]]);
+      const got = shown('ἀπάνωθεν', junk);
+      expect(got.length).toBeLessThanOrEqual(6);
+      expect(got).toContain(nfc('ἀπάνωθεν ADV'));
+    });
+
+    it('lists at most six readings for ἑπτακόσιοι (Jdg.16:27#22) and keeps the plural nominative the choices took, A-NPM', () => {
+      const junk = own('ἑπτακόσιοι', 'επτακοσιοι', [['A-NSM', 239], ['ADV', 190], ['A-NSF', 40], ['ADV-C', 9], ['A-VSM', 6], ['A-ASN-C', 5], ['A-NPM', 4], ['A-NSM-S', 3], ['A-ASM', 2], ['A-ASN', 2], ['A-NPF', 2], ['A-NSM-C', 2], ['A-APN', 1], ['A-GSN', 1], ['A-NSN', 1], ['A-VSF', 1]]);
+      const got = shown('ἑπτακόσιοι', junk);
+      expect(got.length).toBeLessThanOrEqual(6);
+      expect(got).toContain(nfc('ἑπτακόσιοι A-NPM'));
+    });
+
+    it('does not trim a loan word TBESG heads as a name: οἰφί (1Sa.25:18#18) does not decline, so its genitive and its plural are its form', () => {
+      const names = readTbesg('G9500\tG9500 =\tG9500\tοἰφί\tx\tN:N\tephah\t');
+      const junk = own('οἰφί', 'οιφι', [['N-NSM', 429], ['N-NSF', 389], ['N-ASN', 233], ['N-DSF', 219], ['N-NSN', 165], ['N-GSM', 79], ['N-ASM', 43], ['N-GSN', 4], ['N-APN', 8], ['N-GPM', 1], ['N-DSN', 2]]);
+      const word = { ref: 'x', candidates: junk, notes: ['not in the New Testament: for the parser'] };
+      const got = completeReadings([word], () => nfc('οἰφί'), undefined, { lexicon: names, ntPos: new Map() })[0].candidates;
+      expect(got.filter((c) => c.hidden)).toEqual([]);
+    });
+
+    it('does not trim what is a lemma with an ending of its own, a name, or a listing of six or fewer', () => {
+      const own6 = [cand('πορεύομαι', 'V-AOM-2S', 3, ['rule: πορευ-θητι as πορευ-ομαι (3 lemmas)']), cand('ἀγάπη', 'N-NSF', 389, rule('αγαπη', 389)), cand('ἀγάπη', 'N-VSF', 17, rule('αγαπη', 17))];
+      expect(shown('ἀγάπη', own6)).toHaveLength(3);
+      const names = ['N', 'G', 'D', 'A', 'V'].map((k) => cand('Ἐφραίμ', `N-${k}SM`, 0, ['a name'], { source: 'name' }));
+      expect(shown('Ἐφραίμ', names)).toHaveLength(5);
+    });
+  });
+
   describe('words already chosen keep their rows', () => {
     const pendingOf = (ref: string, lemma: string, morph: string) => ({ ref, candidates: [{ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['a rule'] }], notes: ['not in the New Testament: for the parser'] });
 
