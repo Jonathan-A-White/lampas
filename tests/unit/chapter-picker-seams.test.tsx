@@ -1,12 +1,11 @@
 // Choose a book marks the Tanakh's seams in the Jewish order (mw-fnvjof.17.376): a stitch mark on each book at a seam, a note when it is tapped, the seam chapters marked in the grid, the notes in the (i) blurb.
 import '@testing-library/react/dont-cleanup-after-each';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChapterPicker } from '../../src/ChapterPicker';
 import { SEAMS } from '../../src/data/canonOrder';
 import { stubChapterFetch } from '../support/chapter-fetch';
-import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 const current = { book: 'rom', chapter: 8, title: 'Romans 8' };
 const SEAM_BOOKS = ['deu', 'jos', 'mal', 'psa', '2ch', 'mat'];
@@ -88,7 +87,7 @@ describe('the seams in Choose a book', () => {
     for (const [code, , chapters] of cases) {
       await user.click(document.querySelector(`[data-book="${code}"]`) as HTMLElement);
       const grid = await screen.findByRole('group', { name: /chapters$/ });
-      await vi.waitFor(() => expect(grid.querySelectorAll('[data-chapter]').length).toBeGreaterThan(0), { timeout: ASYNC_WAIT_MS });
+      await waitFor(() => expect(grid.querySelectorAll('[data-chapter]').length).toBeGreaterThan(0));
       const marked = [...grid.querySelectorAll('[data-seam-chapter]')].map((e) => Number(e.getAttribute('data-chapter')));
       expect(marked).toEqual(chapters);
       expect(screen.getByRole('note')).toBeInTheDocument();
