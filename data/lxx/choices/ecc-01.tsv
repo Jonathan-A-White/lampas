@@ -1,0 +1,755 @@
+ref	parsing	lemma	mark	confidence	note
+Ecc.1:1#1	N-NPN	ῥῆμα		0.80	
+Ecc.1:1#4	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Ecc.1:1#6	N-GSM	Ἰσραήλ		0.80	
+Ecc.1:1#8	N-DSF	Ἱερουσαλήμ		0.80	
+Ecc.1:2#1	N-NSF	ματαιότης		0.80	
+Ecc.1:2#6	N-NSF	ματαιότης		0.80	
+Ecc.1:2#8	T-NPN	ὁ		0.80	
+Ecc.1:2#9	A-NPN	πᾶς		0.80	
+Ecc.1:2#10	N-NSF	ματαιότης		0.80	
+Ecc.1:3#1	I-NSF	τίς	unsure	0.50	model: unsure
+Ecc.1:3#8	P-GSM	αὐτός		0.80	
+Ecc.1:3#9	R-DSM	ὅς, ἥ		0.80	
+Ecc.1:3#10	V-PAI-3S	μοχθέω		0.80	
+Ecc.1:4#1	N-NSF	γενεά		0.80	
+Ecc.1:4#4	N-NSF	γενεά		0.80	
+Ecc.1:5#6	V-PAI-3S	δύω		0.80	
+Ecc.1:5#13	P-GSM	αὐτός		0.80	
+Ecc.1:5#14	V-PAI-3S	ἕλκω		0.80	
+Ecc.1:6#5	V-PAI-3S	κυκλόω		0.80	
+Ecc.1:6#8	V-PAI-3S	κυκλόω		0.80	
+Ecc.1:6#9	V-PAP-NSM	κυκλόω		0.80	
+Ecc.1:6#11	T-NSN	ὁ		0.80	
+Ecc.1:6#12	N-NSN	πνεῦμα		0.80	
+Ecc.1:6#15	N-APM	κύκλος		0.80	
+Ecc.1:6#16	P-GSN	αὐτός		0.80	
+Ecc.1:6#18	T-NSN	ὁ		0.80	
+Ecc.1:6#19	N-NSN	πνεῦμα		0.80	
+Ecc.1:7#13	V-PPP-NSF	ἐμπίπλημι		0.80	
+Ecc.1:7#21	V-PAI-3P	ἐπιστρέφω		0.80	
+Ecc.1:8#14	T-GSN	ὁ		0.80	
+Ecc.1:8#15	V-PAN	ὁράω		0.80	
+Ecc.1:8#19	N-NSN	οὖς		0.80	
+Ecc.1:9#1	I-NSN	τίς		0.80	
+Ecc.1:9#2	T-NSN	ὁ		0.80	
+Ecc.1:9#3	V-2RAP-NSN	γίνομαι		0.80	
+Ecc.1:9#4	P-NSN	αὐτός		0.80	
+Ecc.1:9#5	T-NSN	ὁ		0.80	
+Ecc.1:9#6	V-FDP-NSN	γίνομαι		0.80	
+Ecc.1:9#8	I-NSN	τίς		0.80	
+Ecc.1:9#9	T-NSN	ὁ		0.80	
+Ecc.1:9#10	V-RPP-NSN	ποιέω		0.80	
+Ecc.1:9#11	P-NSN	αὐτός		0.80	
+Ecc.1:9#12	T-NSN	ὁ		0.80	
+Ecc.1:9#13	V-FPP-NSN	ποιέω		0.80	
+Ecc.1:9#17	A-NSN	πᾶς		0.80	
+Ecc.1:10#5	INJ	ἴδε		0.80	
+Ecc.1:10#6	D-NSN	οὗτος		0.80	
+Ecc.1:10#7	A-NSN	καινός		0.80	
+Ecc.1:11#3	N-NSF	μνήμη		0.80	
+Ecc.1:11#4	T-DPM	ὁ		0.80	
+Ecc.1:11#5	A-DPM	πρῶτος		0.80	
+Ecc.1:11#8	T-DPM	ὁ		0.80	
+Ecc.1:11#9	A-DPM	ἔσχατος		0.80	
+Ecc.1:11#10	V-2ADP-DPM	γίνομαι		0.80	
+Ecc.1:11#13	P-GPM	αὐτός	unsure	0.50	model: unsure
+Ecc.1:11#14	N-NSF	μνήμη		0.80	
+Ecc.1:11#16	T-GPM	ὁ	unsure	0.50	model: unsure
+Ecc.1:11#17	V-FDP-GPM	γίγνομαι	unsure	0.50	model: unsure
+Ecc.1:12#2	N-NSM	ἐκκλησιαστής		0.80	
+Ecc.1:12#6	N-ASM	Ἰσραήλ	unsure	0.50	model: unsure
+Ecc.1:12#8	N-DSF	Ἱερουσαλήμ		0.80	
+Ecc.1:13#9	T-GSN	ὁ		0.80	
+Ecc.1:13#10	V-ADN	κατασκέπτομαι	unsure	0.50	model: unsure
+Ecc.1:13#15	A-GPN	πᾶς		0.80	
+Ecc.1:13#16	T-GPN	ὁ		0.80	
+Ecc.1:13#17	V-PNP-GPN	γίνομαι		0.80	
+Ecc.1:13#31	T-GSN	ὁ		0.80	
+Ecc.1:13#32	V-PPN	περισπάω	unsure	0.50	model: unsure
+Ecc.1:13#34	P-DSM	αὐτός		0.80	
+Ecc.1:14#1	V-2AAI-1S	εἴδω		0.80	
+Ecc.1:14#3	A-APN	πᾶς		0.80	
+Ecc.1:14#4	T-APN	ὁ		0.80	
+Ecc.1:14#5	N-APN	ποίημα		0.80	
+Ecc.1:14#6	T-APN	ὁ		0.80	
+Ecc.1:14#7	V-RPP-APN	ποιέω		0.80	
+Ecc.1:14#13	T-NPN	ὁ		0.80	
+Ecc.1:14#14	A-NPN	πᾶς		0.80	
+Ecc.1:14#15	N-NSF	ματαιότης		0.80	
+Ecc.1:14#17	N-NSF	προαίρεσις		0.80	
+Ecc.1:15#1	V-RPP-NSN	διαστρέφω		0.80	
+Ecc.1:15#6	N-NSN	ὑστέρημα		0.80	
+Ecc.1:16#11	V-API-1S	μεγαλύνω		0.80	
+Ecc.1:16#16	A-DPM	πᾶς		0.80	
+Ecc.1:16#17	R-NPM	ὅς, ἥ		0.80	
+Ecc.1:16#22	N-DSF	Ἱερουσαλήμ		0.80	
+Ecc.1:17#5	A-APN	πολύς		0.80	
+Ecc.1:17#8	N-ASF	γνῶσις		0.80	
+Ecc.1:17#17	N-ASF	γνῶσις		0.80	
+Ecc.1:17#26	D-NSN	οὗτος		0.80	
+Ecc.1:17#28	N-NSF	προαίρεσις		0.80	
+Ecc.1:18#5	N-NSN	πλῆθος		0.80	
+Ecc.1:18#10	N-ASF	γνῶσις		0.80	
+Ecc.1:18#11	V-FAI-3S	προστίθημι		0.80	
+Ecc.1:18#12	N-ASN	ἄλγημα		0.80	
+Ecc.2:1#1	V-2AAI-1S	ἔπω, ἐρῶ, εἶπον		0.80	
+Ecc.2:1#8	V-AAS-1S	πειράζω	unsure	0.50	model: unsure
+Ecc.2:1#11	N-DSF	εὐφροσύνη		0.80	
+Ecc.2:1#13	V-2AAM-2S	εἴδω	unsure	0.50	model: unsure
+Ecc.2:1#15	A-DSN	ἀγαθός		0.80	
+Ecc.2:1#20	D-NSN	οὗτος		0.80	
+Ecc.2:1#21	N-NSF	ματαιότης		0.80	
+Ecc.2:2#1	T-DSM	ὁ		0.80	
+Ecc.2:2#2	N-DSM	γέλως		0.80	
+Ecc.2:2#8	I-ASN	τίς	unsure	0.50	model: unsure
+Ecc.2:2#9	D-ASN	οὗτος		0.80	
+Ecc.2:3#2	V-ADI-1S	κατά-σκέπτομαι	unsure	0.50	model: unsure
+Ecc.2:3#23	N-DSF	εὐφροσύνη		0.80	
+Ecc.2:3#25	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.2:3#27	I-NSN	ποῖος		0.80	
+Ecc.2:3#28	T-NSN	ὁ		0.80	
+Ecc.2:3#29	A-NSN	ἀγαθός		0.80	
+Ecc.2:3#34	R-ASN	ὅς, ἥ		0.80	
+Ecc.2:3#42	P-GPM	αὐτός		0.80	
+Ecc.2:4#1	V-AAI-1S	μεγαλύνω		0.80	
+Ecc.2:4#2	N-ASN	ποίημα		0.80	
+Ecc.2:5#9	P-DPM	αὐτός		0.80	
+Ecc.2:5#10	N-ASN	ξύλον		0.80	
+Ecc.2:5#11	A-ASN	πᾶς		0.80	
+Ecc.2:6#3	N-APF	κολυμβήθρα		0.80	
+Ecc.2:6#8	P-GPF	αὐτός		0.80	
+Ecc.2:7#6	A-NPM	οἰκογενής		0.80	
+Ecc.2:7#11	N-NSF	κτῆσις		0.80	
+Ecc.2:7#25	N-DSF	Ἱερουσαλήμ		0.80	
+Ecc.2:8#5	N-ASN	ἀργύριον		0.80	
+Ecc.2:8#8	N-ASN	χρυσίον		0.80	
+Ecc.2:8#13	T-GPF	ὁ		0.80	
+Ecc.2:8#14	N-GPF	χώρα		0.80	
+Ecc.2:8#19	V-PAP-APF	ᾄδω		0.80	
+Ecc.2:8#20	N-APN	ἐντρύφημα		0.80	
+Ecc.2:8#23	N-ASM	οἰνοχόος		0.80	
+Ecc.2:8#25	N-APF	οἰνοχόη		0.80	
+Ecc.2:9#2	V-API-1S	μεγαλύνω		0.80	
+Ecc.2:9#13	N-DSF	Ἱερουσαλήμ		0.80	
+Ecc.2:10#2	A-ASN	πᾶς		0.80	
+Ecc.2:10#3	R-ASN	ὅς, ἥ		0.80	
+Ecc.2:10#9	V-2AAI-1S	ἀφαιρέω		0.80	
+Ecc.2:10#11	P-GPM	αὐτός		0.80	
+Ecc.2:10#24	V-API-3S	εὐφραίνω		0.80	
+Ecc.2:10#30	D-NSN	οὗτος		0.80	
+Ecc.2:11#2	V-AAI-1S	ἐπιβλέπω		0.80	
+Ecc.2:11#8	R-DPN	ὅς, ἥ		0.80	
+Ecc.2:11#16	R-DSM	ὅς, ἥ		0.80	
+Ecc.2:11#22	T-NPN	ὁ		0.80	
+Ecc.2:11#23	A-NPN	πᾶς		0.80	
+Ecc.2:11#24	N-NSF	ματαιότης		0.80	
+Ecc.2:11#26	N-NSF	προαίρεσις		0.80	
+Ecc.2:12#2	V-AAI-1S	ἐπιβλέπω		0.80	
+Ecc.2:12#8	N-ASF	παραφορά		0.80	
+Ecc.2:12#12	I-NSM	τίς		0.80	
+Ecc.2:12#16	PREP	ὀπίσω		0.80	
+Ecc.2:12#19	T-APN	ὁ		0.80	
+Ecc.2:12#20	K-APN	ὅσος		0.80	
+Ecc.2:13#2	V-2AAI-1S	εἴδω		0.80	
+Ecc.2:13#17	T-ASN	ὁ		0.80	
+Ecc.2:13#18	N-ASN	σκότος		0.80	
+Ecc.2:14#1	T-GSM	ὁ		0.80	
+Ecc.2:14#2	A-GSM	σοφός		0.80	
+Ecc.2:14#5	P-GSM	αὐτός		0.80	
+Ecc.2:14#8	P-GSM	αὐτός		0.80	
+Ecc.2:14#21	N-NSN	συνάντημα		0.80	
+Ecc.2:14#22	A-NSN	εἷς		0.80	
+Ecc.2:14#23	V-FMI-3S	συναντάω		0.80	
+Ecc.2:14#24	T-DPM	ὁ		0.80	
+Ecc.2:14#25	A-DPM	πᾶς		0.80	
+Ecc.2:14#26	P-DPM	αὐτός		0.80	
+Ecc.2:15#8	N-NSN	συνάντημα		0.80	
+Ecc.2:15#9	T-GSM	ὁ		0.80	
+Ecc.2:15#10	A-GSM	ἄφρων		0.80	
+Ecc.2:15#14	V-FMI-3S	συναντάω		0.80	
+Ecc.2:15#18	I-ASN	τίς		0.80	
+Ecc.2:15#19	V-AMI-1S	σοφίζω		0.80	
+Ecc.2:15#21	ADV	περισσός	unsure	0.50	model: unsure
+Ecc.2:15#29	D-NSN	οὗτος		0.80	
+Ecc.2:15#30	N-NSF	ματαιότης		0.80	
+Ecc.2:16#4	N-NSF	μνήμη		0.80	
+Ecc.2:16#5	T-GSM	ὁ		0.80	
+Ecc.2:16#6	A-GSM	σοφός		0.80	
+Ecc.2:16#8	T-GSM	ὁ		0.80	
+Ecc.2:16#9	A-GSM	ἄφρων		0.80	
+Ecc.2:16#18	T-NPN	ὁ		0.80	
+Ecc.2:16#19	A-NPN	πᾶς		0.80	
+Ecc.2:16#20	V-API-3S	ἐπιλανθάνομαι	unsure	0.50	model: unsure
+Ecc.2:16#27	T-GSM	ὁ		0.80	
+Ecc.2:16#28	A-GSM	ἄφρων		0.80	
+Ecc.2:17#4	T-ASF	ὁ		0.80	
+Ecc.2:17#7	A-NSN	πονηρός		0.80	
+Ecc.2:17#10	T-NSN	ὁ		0.80	
+Ecc.2:17#11	N-NSN	ποίημα		0.80	
+Ecc.2:17#12	T-NSN	ὁ		0.80	
+Ecc.2:17#13	V-RPP-NSN	ποιέω		0.80	
+Ecc.2:17#18	A-NPN	πᾶς		0.80	
+Ecc.2:17#19	N-NSF	ματαιότης		0.80	
+Ecc.2:17#21	N-NSF	προαίρεσις		0.80	
+Ecc.2:18#14	V-PAS-1S	ἀφίημι	unsure	0.50	model: unsure
+Ecc.2:18#19	V-PNP-DSM	γίνομαι		0.80	
+Ecc.2:19#2	I-NSM	τίς		0.80	
+Ecc.2:19#3	V-RAI-3S	εἴδω		0.80	
+Ecc.2:19#8	A-NSM	ἄφρων		0.80	
+Ecc.2:19#11	V-PPI-3S	ἐξουσιάζω	unsure	0.50	model: unsure
+Ecc.2:19#16	R-DSM	ὅς, ἥ		0.80	
+Ecc.2:19#19	V-AMI-1S	σοφίζω		0.80	
+Ecc.2:19#25	D-NSN	οὗτος		0.80	
+Ecc.2:19#26	N-NSF	ματαιότης		0.80	
+Ecc.2:20#13	R-DSM	ὅς, ἥ		0.80	
+Ecc.2:21#5	N-NSM	μόχθος		0.80	
+Ecc.2:21#6	P-GSM	αὐτός		0.80	
+Ecc.2:21#14	N-DSF	ἀνδρεία		0.80	
+Ecc.2:21#17	R-DSM	ὅς, ἥ		0.80	
+Ecc.2:21#21	P-DSM	αὐτός		0.80	
+Ecc.2:21#23	P-DSM	αὐτός		0.80	
+Ecc.2:21#25	P-GSM	αὐτός		0.80	
+Ecc.2:21#28	D-NSN	οὗτος		0.80	
+Ecc.2:21#29	N-NSF	ματαιότης		0.80	
+Ecc.2:21#31	N-NSF	πονηρία		0.80	
+Ecc.2:21#32	A-NSF	μέγας		0.80	
+Ecc.2:22#9	P-GSM	αὐτός		0.80	
+Ecc.2:22#12	N-DSF	προαίρεσις		0.80	
+Ecc.2:22#13	N-GSF	καρδία		0.80	
+Ecc.2:22#14	P-GSM	αὐτός		0.80	
+Ecc.2:22#15	R-DSM	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.2:22#17	V-PAI-3S	μοχθέω		0.80	
+Ecc.2:23#5	P-GSM	αὐτός		0.80	
+Ecc.2:23#9	N-NSM	περισπασμός		0.80	
+Ecc.2:23#10	P-GSM	αὐτός		0.80	
+Ecc.2:23#16	V-PPI-3S	κοιμάω	unsure	0.50	model: unsure
+Ecc.2:23#19	P-GSM	αὐτός		0.80	
+Ecc.2:23#22	D-NSN	οὗτος		0.80	
+Ecc.2:23#23	N-NSF	ματαιότης		0.80	
+Ecc.2:24#3	A-NSN	ἀγαθός		0.80	
+Ecc.2:24#5	R-ASN	ὅς, ἥ		0.80	
+Ecc.2:24#8	R-ASN	ὅς, ἥ		0.80	
+Ecc.2:24#11	R-ASN	ὅς, ἥ		0.80	
+Ecc.2:24#15	P-GSM	αὐτός		0.80	
+Ecc.2:24#16	A-ASN	ἀγαθός		0.80	
+Ecc.2:24#19	P-GSM	αὐτός		0.80	
+Ecc.2:24#22	D-ASN	οὗτος		0.80	
+Ecc.2:24#23	V-2AAI-1S	εἴδω		0.80	
+Ecc.2:25#2	I-NSM	τίς		0.80	
+Ecc.2:25#5	I-NSM	τίς		0.80	
+Ecc.2:25#7	PREP	πάρεξ		0.80	
+Ecc.2:25#8	P-GSM	αὐτός		0.80	
+Ecc.2:26#8	P-GSM	αὐτός		0.80	
+Ecc.2:26#12	N-ASF	γνῶσις		0.80	
+Ecc.2:26#16	T-DSM	ὁ		0.80	
+Ecc.2:26#17	V-PAP-DSM	ἁμαρτάνω		0.80	
+Ecc.2:26#27	T-DSM	ὁ		0.80	
+Ecc.2:26#28	A-DSM	ἀγαθός		0.80	
+Ecc.2:26#36	D-NSN	οὗτος		0.80	
+Ecc.2:26#37	N-NSF	ματαιότης		0.80	
+Ecc.2:26#39	N-NSF	προαίρεσις		0.80	
+Ecc.3:1#1	T-DPN	ὁ	unsure	0.50	model: unsure
+Ecc.3:1#2	A-DPN	πᾶς	unsure	0.50	model: unsure
+Ecc.3:1#7	A-DSN	πᾶς		0.80	
+Ecc.3:1#9	T-DSN	ὁ		0.80	
+Ecc.3:2#9	T-GSN	ὁ		0.80	
+Ecc.3:2#10	V-AAN	φυτεύω		0.80	
+Ecc.3:2#13	T-GSN	ὁ		0.80	
+Ecc.3:2#14	V-AAN	ἐκτίλλω		0.80	
+Ecc.3:2#15	V-RPP-ASN	φυτεύω	unsure	0.50	model: unsure
+Ecc.3:4#2	T-GSN	ὁ		0.80	
+Ecc.3:4#3	V-AAN	κλαίω		0.80	
+Ecc.3:4#6	T-GSN	ὁ		0.80	
+Ecc.3:4#7	V-AAN	γελάω		0.80	
+Ecc.3:4#9	T-GSN	ὁ		0.80	
+Ecc.3:4#10	V-AMN	κόπτω		0.80	
+Ecc.3:4#13	T-GSN	ὁ		0.80	
+Ecc.3:4#14	V-ADN	ὀρχέομαι	unsure	0.50	model: unsure
+Ecc.3:5#15	T-GSN	ὁ		0.80	
+Ecc.3:5#18	N-GSF	περίληψις		0.80	
+Ecc.3:7#2	T-GSN	ὁ		0.80	
+Ecc.3:7#3	V-AAN	ῥήγνυμι	unsure	0.50	model: unsure
+Ecc.3:7#6	T-GSN	ὁ		0.80	
+Ecc.3:7#7	V-AAN	ῥάπτω		0.80	
+Ecc.3:7#9	T-GSN	ὁ		0.80	
+Ecc.3:7#10	V-PAN	σιγάω		0.80	
+Ecc.3:9#1	I-NSF	τίς	unsure	0.50	model: unsure
+Ecc.3:9#3	T-GSM	ὁ		0.80	
+Ecc.3:9#4	V-PAP-GSM	ποιέω		0.80	
+Ecc.3:9#6	R-DPN	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.3:9#8	V-PAI-3S	μοχθέω		0.80	
+Ecc.3:10#1	V-2AAI-1S	εἴδω		0.80	
+Ecc.3:10#3	A-ASM	πᾶς		0.80	
+Ecc.3:10#14	T-GSN	ὁ		0.80	
+Ecc.3:10#15	V-PPN	περισπάω	unsure	0.50	model: unsure
+Ecc.3:10#17	P-DSM	αὐτός		0.80	
+Ecc.3:11#1	T-APN	ὁ		0.80	
+Ecc.3:11#2	A-APN	σύμπας		0.80	
+Ecc.3:11#3	R-APN	ὅς, ἥ		0.80	
+Ecc.3:11#5	A-APN	καλός		0.80	
+Ecc.3:11#8	P-GSN	αὐτός	unsure	0.50	model: unsure
+Ecc.3:11#11	A-ASM	σύμπας		0.80	
+Ecc.3:11#17	P-GPM	αὐτός		0.80	
+Ecc.3:11#23	T-ASN	ὁ		0.80	
+Ecc.3:11#24	N-ASN	ποίημα		0.80	
+Ecc.3:11#25	R-ASN	ὅς, ἥ		0.80	
+Ecc.3:12#5	A-NSN	ἀγαθός		0.80	
+Ecc.3:12#7	P-DPM	αὐτός		0.80	
+Ecc.3:12#10	T-GSN	ὁ		0.80	
+Ecc.3:12#15	A-ASN	ἀγαθός		0.80	
+Ecc.3:12#18	P-GSM	αὐτός		0.80	
+Ecc.3:13#12	A-ASN	ἀγαθός		0.80	
+Ecc.3:13#16	P-GSM	αὐτός		0.80	
+Ecc.3:13#17	N-NSN	δόμα		0.80	
+Ecc.3:14#3	A-NPN	πᾶς	unsure	0.50	model: unsure
+Ecc.3:14#4	K-APN	ὅσος		0.80	
+Ecc.3:14#8	P-NPN	αὐτός		0.80	
+Ecc.3:14#14	P-DSN	αὐτός	unsure	0.50	model: unsure
+Ecc.3:14#20	P-GSN	αὐτός		0.80	
+Ecc.3:14#29	V-APS-3P	φοβέω		0.80	
+Ecc.3:14#32	P-GSM	αὐτός		0.80	
+Ecc.3:15#1	T-NSN	ὁ		0.80	
+Ecc.3:15#2	V-2ADP-NSN	γίνομαι	guess	0.40	guess: the model chose outside the candidates
+Ecc.3:15#6	K-NPN	ὅσος		0.80	
+Ecc.3:15#14	V-FAI-3S	ζητέω		0.80	
+Ecc.3:15#16	V-PPP-ASM	διώκω		0.80	
+Ecc.3:16#3	V-2AAI-1S	εἴδω		0.80	
+Ecc.3:16#15	T-GSM	ὁ		0.80	
+Ecc.3:16#16	A-GSM	δίκαιος		0.80	
+Ecc.3:17#8	T-ASM	ὁ		0.80	
+Ecc.3:17#9	A-ASM	δίκαιος		0.80	
+Ecc.3:17#12	T-ASM	ὁ		0.80	
+Ecc.3:17#19	T-DSN	ὁ		0.80	
+Ecc.3:17#20	A-DSN	πᾶς		0.80	
+Ecc.3:17#24	A-DSN	πᾶς		0.80	
+Ecc.3:18#8	N-GSF	λαλιά		0.80	
+Ecc.3:18#22	N-NPN	κτῆνος		0.80	
+Ecc.3:19#3	P-DPM	αὐτός		0.80	
+Ecc.3:19#5	N-NSN	συνάντημα		0.80	
+Ecc.3:19#10	N-NSN	συνάντημα		0.80	
+Ecc.3:19#13	N-NSN	συνάντημα		0.80	
+Ecc.3:19#14	A-NSN	εἷς		0.80	
+Ecc.3:19#15	P-DPM	αὐτός		0.80	
+Ecc.3:19#19	D-GSM	οὗτος		0.80	
+Ecc.3:19#23	D-GSM	οὗτος		0.80	
+Ecc.3:19#25	N-NSN	πνεῦμα		0.80	
+Ecc.3:19#26	A-NSN	εἷς		0.80	
+Ecc.3:19#27	T-DPM	ὁ	unsure	0.50	model: unsure
+Ecc.3:19#28	A-DPM	πᾶς	unsure	0.50	model: unsure
+Ecc.3:19#30	I-ASN	τίς	unsure	0.50	model: unsure
+Ecc.3:19#35	T-ASN	ὁ		0.80	
+Ecc.3:19#36	N-ASN	κτῆνος		0.80	
+Ecc.3:19#37	A-ASN	οὐδείς	unsure	0.50	model: unsure
+Ecc.3:19#39	A-NPN	πᾶς		0.80	
+Ecc.3:19#40	N-NSF	ματαιότης		0.80	
+Ecc.3:20#1	T-NPN	ὁ		0.80	
+Ecc.3:20#2	A-NPN	πᾶς		0.80	
+Ecc.3:20#6	T-NPN	ὁ		0.80	
+Ecc.3:20#7	A-NPN	πᾶς		0.80	
+Ecc.3:20#10	T-GSM	ὁ		0.80	
+Ecc.3:20#11	N-GSM	χοῦς		0.80	
+Ecc.3:20#13	T-NPN	ὁ		0.80	
+Ecc.3:20#14	A-NPN	πᾶς		0.80	
+Ecc.3:21#2	I-NSM	τίς		0.80	
+Ecc.3:21#3	V-RAI-3S	εἴδω		0.80	
+Ecc.3:21#4	N-ASN	πνεῦμα		0.80	
+Ecc.3:21#10	P-NSN	αὐτός		0.80	
+Ecc.3:21#14	N-ASN	πνεῦμα		0.80	
+Ecc.3:21#19	P-NSN	αὐτός		0.80	
+Ecc.3:22#2	V-2AAI-1S	εἴδω		0.80	
+Ecc.3:22#6	A-NSN	ἀγαθός		0.80	
+Ecc.3:22#9	R-ASN	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.3:22#10	V-FPI-3S	εὐφραίνω		0.80	
+Ecc.3:22#15	P-GSM	αὐτός		0.80	
+Ecc.3:22#17	P-NSN	αὐτός		0.80	
+Ecc.3:22#19	P-GSM	αὐτός		0.80	
+Ecc.3:22#21	I-NSM	τίς		0.80	
+Ecc.3:22#27	R-DSN	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.4:1#5	V-2AAI-1S	εἴδω		0.80	
+Ecc.4:1#6	A-APF	σύμπας		0.80	
+Ecc.4:1#15	N-NSN	δάκρυ, δάκρυον		0.80	
+Ecc.4:1#16	T-GPM	ὁ		0.80	
+Ecc.4:1#17	V-PPP-GPM	συκοφαντέω		0.80	
+Ecc.4:1#21	P-DPM	αὐτός		0.80	
+Ecc.4:1#26	V-PAP-GPM	συκοφαντέω		0.80	
+Ecc.4:1#32	P-DPM	αὐτός		0.80	
+Ecc.4:2#2	V-AAI-1S	ἐπαινέω		0.80	
+Ecc.4:2#4	A-APM	σύμπας		0.80	
+Ecc.4:2#9	V-2AAP-APM	ἀποθνήσκω		0.80	
+Ecc.4:2#15	V-PAI-3P	ζάω		0.80	
+Ecc.4:2#17	T-GSN	ὁ	unsure	0.50	model: unsure
+Ecc.4:3#14	A-ASN	πᾶς		0.80	
+Ecc.4:3#15	T-ASN	ὁ		0.80	
+Ecc.4:3#16	N-ASN	ποίημα		0.80	
+Ecc.4:3#17	T-ASN	ὁ		0.80	
+Ecc.4:3#18	A-ASN	πονηρός		0.80	
+Ecc.4:3#19	T-ASN	ὁ		0.80	
+Ecc.4:3#20	V-RPP-ASN	ποιέω		0.80	
+Ecc.4:4#2	V-2AAI-1S	εἴδω		0.80	
+Ecc.4:4#4	A-ASM	σύμπας		0.80	
+Ecc.4:4#13	T-NSN	ὁ		0.80	
+Ecc.4:4#14	N-NSN	ζῆλος	unsure	0.50	model: unsure
+Ecc.4:4#19	P-GSM	αὐτός		0.80	
+Ecc.4:4#22	D-NSN	οὗτος		0.80	
+Ecc.4:4#23	N-NSF	ματαιότης		0.80	
+Ecc.4:4#25	N-NSF	προαίρεσις		0.80	
+Ecc.4:5#6	P-GSM	αὐτός		0.80	
+Ecc.4:5#11	P-GSM	αὐτός		0.80	
+Ecc.4:6#1	A-NSN	ἀγαθός		0.80	
+Ecc.4:6#2	N-NSN	πλήρωμα		0.80	
+Ecc.4:6#3	N-GSF	δράξ		0.80	
+Ecc.4:6#6	N-ASN	πλήρωμα		0.80	
+Ecc.4:6#8	N-GPF	δράξ		0.80	
+Ecc.4:7#5	V-2AAI-1S	εἴδω		0.80	
+Ecc.4:8#15	P-DSM	αὐτός		0.80	
+Ecc.4:8#19	N-NSM	περασμός		0.80	
+Ecc.4:8#23	P-GSM	αὐτός		0.80	
+Ecc.4:8#27	P-GSM	αὐτός		0.80	
+Ecc.4:8#29	V-PPI-3S	ἐμπίπλημι	unsure	0.50	model: unsure
+Ecc.4:8#32	I-DSM	τίς		0.80	
+Ecc.4:8#34	V-PAI-1S	μοχθέω		0.80	
+Ecc.4:8#36	V-PAI-1S	στερίσκω		0.80	
+Ecc.4:8#44	D-NSN	οὗτος		0.80	
+Ecc.4:8#45	N-NSF	ματαιότης		0.80	
+Ecc.4:8#47	N-NSM	περισπασμός		0.80	
+Ecc.4:9#1	A-NPM	ἀγαθός		0.80	
+Ecc.4:9#6	R-DPM	ὅς, ἥ		0.80	
+Ecc.4:9#8	P-DPM	αὐτός		0.80	
+Ecc.4:9#13	P-GPM	αὐτός		0.80	
+Ecc.4:10#9	P-GSM	αὐτός		0.80	
+Ecc.4:10#12	P-DSM	αὐτός		0.80	
+Ecc.4:10#13	T-DSM	ὁ		0.80	
+Ecc.4:10#14	A-DSM	εἷς		0.80	
+Ecc.4:10#15	CONJ	ὅταν		0.80	
+Ecc.4:11#7	N-NSF	θέρμη		0.80	
+Ecc.4:11#8	P-DPM	αὐτός		0.80	
+Ecc.4:11#13	V-APS-3S	θερμαίνω		0.80	
+Ecc.4:12#3	V-APS-3S	ἐπικραταιόω		0.80	
+Ecc.4:12#9	PREP	κατέναντι		0.80	
+Ecc.4:12#10	P-GSM	αὐτός		0.80	
+Ecc.4:12#12	T-NSN	ὁ		0.80	
+Ecc.4:12#13	N-NSN	σπαρτίον		0.80	
+Ecc.4:12#14	T-NSN	ὁ		0.80	
+Ecc.4:12#15	A-NSN	ἔντριτος		0.80	
+Ecc.4:12#17	ADV	ταχύ		0.80	
+Ecc.4:12#18	V-FPI-3S	ἀπορρήγνυμι	unsure	0.50	model: unsure
+Ecc.4:13#2	N-NSM	παῖς		0.80	
+Ecc.4:13#3	N-NSM	πένης		0.80	
+Ecc.4:13#8	N-ASM	πρεσβύτερος	unsure	0.50	model: unsure
+Ecc.4:14#14	P-GSM	αὐτός		0.80	
+Ecc.4:14#16	N-NSM	πένης		0.80	
+Ecc.4:15#1	V-2AAI-1S	εἴδω		0.80	
+Ecc.4:15#2	A-APM	σύμπας		0.80	
+Ecc.4:15#16	V-FMI-3S	ἵστημι	unsure	0.50	model: unsure
+Ecc.4:15#17	PREP	ἀντί		0.80	
+Ecc.4:15#18	P-GSM	αὐτός		0.80	
+Ecc.4:16#3	N-NSM	περασμός		0.80	
+Ecc.4:16#7	T-DPM	ὁ		0.80	
+Ecc.4:16#8	A-DPM	πᾶς		0.80	
+Ecc.4:16#9	R-NPM	ὅς, ἥ		0.80	
+Ecc.4:16#12	P-GPM	αὐτός		0.80	
+Ecc.4:16#20	P-DSM	αὐτός		0.80	
+Ecc.4:16#24	D-NSN	οὗτος		0.80	
+Ecc.4:16#25	N-NSF	ματαιότης		0.80	
+Ecc.4:16#27	N-NSF	προαίρεσις		0.80	
+Ecc.4:17#6	R-DSM	ὅς, ἥ		0.80	
+Ecc.4:17#8	V-PNS-2S	πορεύομαι		0.80	
+Ecc.4:17#18	N-ASN	δόμα		0.80	
+Ecc.4:17#19	T-GPM	ὁ		0.80	
+Ecc.4:17#20	A-GPM	ἄφρων		0.80	
+Ecc.4:17#29	A-ASN	κακός		0.80	
+Ecc.5:1#10	V-AAM-3S	ταχύνω		0.80	
+Ecc.5:1#11	T-GSN	ὁ		0.80	
+Ecc.5:1#12	V-AAN	ἐκφέρω		0.80	
+Ecc.5:1#31	D-ASN	οὗτος		0.80	
+Ecc.5:2#3	N-NSN	ἐνύπνιον		0.80	
+Ecc.5:2#9	A-GSM	ἄφρων		0.80	
+Ecc.5:3#2	V-ADS-2S	εὔχομαι	unsure	0.50	model: unsure
+Ecc.5:3#7	V-AAS-2S	χρονίζω		0.80	
+Ecc.5:3#13	N-NSN	θέλημα		0.80	
+Ecc.5:3#18	K-APN	ὅσος		0.80	
+Ecc.5:3#20	V-ADS-2S	εὔχομαι	unsure	0.50	model: unsure
+Ecc.5:4#1	A-NSN	ἀγαθός		0.80	
+Ecc.5:4#2	T-NSN	ὁ		0.80	
+Ecc.5:4#4	V-ADN	εὔχομαι	unsure	0.50	model: unsure
+Ecc.5:4#7	T-NSN	ὁ		0.80	
+Ecc.5:4#8	V-ADN	εὔχομαι	unsure	0.50	model: unsure
+Ecc.5:5#3	T-ASN	ὁ		0.80	
+Ecc.5:5#4	N-ASN	στόμα		0.80	
+Ecc.5:5#6	T-GSN	ὁ		0.80	
+Ecc.5:5#7	V-AAN	ἐξαμαρτάνω		0.80	
+Ecc.5:5#19	N-NSF	ἄγνοια		0.80	
+Ecc.5:5#30	V-AAS-3S	διαφθείρω	unsure	0.50	model: unsure
+Ecc.5:5#31	T-APN	ὁ		0.80	
+Ecc.5:5#32	N-APN	ποίημα		0.80	
+Ecc.5:5#34	S-2SGPF	σός	guess	0.40	guess: the model chose outside the candidates
+Ecc.5:7#3	N-GSM	πένης		0.80	
+Ecc.5:7#17	A-NSM	ὑψηλός		0.80	
+Ecc.5:7#19	A-GSM	ὑψηλός		0.80	
+Ecc.5:7#22	A-NPM	ὑψηλός		0.80	
+Ecc.5:8#5	A-DSN	πᾶς	unsure	0.50	model: unsure
+Ecc.5:8#6	V-PAI-3S	εἰμί		0.80	
+Ecc.5:9#2	N-ASN	ἀργύριον		0.80	
+Ecc.5:9#7	I-NSM	τίς		0.80	
+Ecc.5:9#11	P-GPN	αὐτός	unsure	0.50	model: unsure
+Ecc.5:9#12	N-ASN	γέννημα	guess	0.40	guess: the model chose outside the candidates
+Ecc.5:9#15	D-NSN	οὗτος		0.80	
+Ecc.5:9#16	N-NSF	ματαιότης		0.80	
+Ecc.5:10#4	V-API-3P	πληθύνω		0.80	
+Ecc.5:10#8	I-NSN	τίς		0.80	
+Ecc.5:10#9	N-NSF	ἀνδρεία		0.80	
+Ecc.5:10#10	T-DSM	ὁ		0.80	
+Ecc.5:10#15	T-GSN	ὁ		0.80	
+Ecc.5:10#16	V-PAN	ὁράω		0.80	
+Ecc.5:10#18	P-GSM	αὐτός		0.80	
+Ecc.5:11#1	A-NSM	γλυκύς		0.80	
+Ecc.5:11#2	N-NSM	ὕπνος		0.80	
+Ecc.5:11#6	A-ASN	ὀλίγος		0.80	
+Ecc.5:11#9	A-ASN	πολύς		0.80	
+Ecc.5:11#12	T-DSM	ὁ		0.80	
+Ecc.5:11#13	V-APP-DSM	ἐμπίπλημι		0.80	
+Ecc.5:11#18	V-PAP-NSM	ἀφίημι		0.80	
+Ecc.5:12#2	N-NSF	ἀρρωστία		0.80	
+Ecc.5:12#4	V-2AAI-1S	εἴδω		0.80	
+Ecc.5:12#9	V-PPP-ASM	φυλάσσω		0.80	
+Ecc.5:12#10	T-DSM	ὁ		0.80	
+Ecc.5:12#12	P-GSM	αὐτός		0.80	
+Ecc.5:12#15	P-DSM	αὐτός		0.80	
+Ecc.5:13#17	P-GSM	αὐτός		0.80	
+Ecc.5:13#18	A-NSN	οὐδείς		0.80	
+Ecc.5:14#4	N-GSF	γαστήρ		0.80	
+Ecc.5:14#6	P-GSM	αὐτός		0.80	
+Ecc.5:14#14	A-ASN	οὐδείς		0.80	
+Ecc.5:14#19	P-GSM	αὐτός		0.80	
+Ecc.5:14#24	P-GSM	αὐτός		0.80	
+Ecc.5:15#3	D-NSN	οὗτος		0.80	
+Ecc.5:15#4	A-NSF	πονηρός		0.80	
+Ecc.5:15#5	N-NSF	ἀρρωστία		0.80	
+Ecc.5:15#11	V-FDI-3S	ἀπέρχομαι	unsure	0.50	model: unsure
+Ecc.5:15#15	P-DSM	αὐτός		0.80	
+Ecc.5:15#17	V-PAI-3S	μοχθέω		0.80	
+Ecc.5:16#6	P-GSM	αὐτός		0.80	
+Ecc.5:16#11	N-DSN	πένθος		0.80	
+Ecc.5:16#16	N-DSF	ἀρρωστία		0.80	
+Ecc.5:16#18	N-DSM	χόλος		0.80	
+Ecc.5:17#2	V-2AAI-1S	εἴδω		0.80	
+Ecc.5:17#4	A-ASN	ἀγαθός		0.80	
+Ecc.5:17#5	R-NSN	ὅς, ἥ		0.80	
+Ecc.5:17#7	A-NSN	καλός		0.80	
+Ecc.5:17#20	P-GSM	αὐτός		0.80	
+Ecc.5:17#21	R-DSM	ὅς, ἥ		0.80	
+Ecc.5:17#23	V-PAS-3S	μοχθέω		0.80	
+Ecc.5:17#30	P-GSM	αὐτός		0.80	
+Ecc.5:17#31	R-GPF	ὅς, ἥ		0.80	
+Ecc.5:17#33	P-DSM	αὐτός		0.80	
+Ecc.5:17#37	P-NSN	αὐτός		0.80	
+Ecc.5:17#39	P-GSM	αὐτός		0.80	
+Ecc.5:18#5	R-DSM	ὅς, ἥ		0.80	
+Ecc.5:18#7	P-DSM	αὐτός		0.80	
+Ecc.5:18#12	V-PAP-APN	ὑπάρχω		0.80	
+Ecc.5:18#14	V-AAI-3S	ἐξουσιάζω	guess	0.40	guess: the model answered with no candidates
+Ecc.5:18#15	P-GPN	αὐτός	unsure	0.50	model: unsure
+Ecc.5:18#18	P-GSM	αὐτός	unsure	0.50	model: unsure
+Ecc.5:18#21	T-ASN	ὁ		0.80	
+Ecc.5:18#22	N-ASN	μέρος		0.80	
+Ecc.5:18#23	P-GSM	αὐτός		0.80	
+Ecc.5:18#25	T-GSN	ὁ		0.80	
+Ecc.5:18#29	P-GSM	αὐτός		0.80	
+Ecc.5:18#30	D-NSN	οὗτος		0.80	
+Ecc.5:18#31	N-NSN	δόμα		0.80	
+Ecc.5:19#3	A-APN	ἄλλος	unsure	0.50	model: unsure
+Ecc.5:19#9	P-GSM	αὐτός		0.80	
+Ecc.5:19#13	V-PAI-3S	περισπάω		0.80	
+Ecc.5:19#16	N-DSF	εὐφροσύνη		0.80	
+Ecc.5:19#17	N-GSF	καρδία		0.80	
+Ecc.5:19#18	P-GSM	αὐτός		0.80	
+Ecc.6:1#2	N-NSF	πονηρία		0.80	
+Ecc.6:1#4	V-2AAI-1S	εἴδω		0.80	
+Ecc.6:2#2	R-DSM	ὅς, ἥ		0.80	
+Ecc.6:2#4	P-DSM	αὐτός		0.80	
+Ecc.6:2#9	V-PAP-APN	ὑπάρχω		0.80	
+Ecc.6:2#18	P-GSM	αὐτός		0.80	
+Ecc.6:2#20	A-GPN	πᾶς		0.80	
+Ecc.6:2#21	R-GPN	ὅς, ἥ		0.80	
+Ecc.6:2#26	P-DSM	αὐτός		0.80	
+Ecc.6:2#32	P-GSM	αὐτός		0.80	
+Ecc.6:2#38	D-NSN	οὗτος		0.80	
+Ecc.6:2#39	N-NSF	ματαιότης		0.80	
+Ecc.6:2#41	N-NSF	ἀρρωστία		0.80	
+Ecc.6:2#42	A-NSF	πονηρός		0.80	
+Ecc.6:3#6	N-APN	ἔτος		0.80	
+Ecc.6:3#7	A-APN	πολύς		0.80	
+Ecc.6:3#10	N-NSN	πλῆθος		0.80	
+Ecc.6:3#11	R-NSN	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.6:3#12	X-NSN	τις	unsure	0.50	model: unsure
+Ecc.6:3#16	P-GSM	αὐτός		0.80	
+Ecc.6:3#18	N-NSF	ψυχή		0.80	
+Ecc.6:3#19	P-GSM	αὐτός		0.80	
+Ecc.6:3#27	N-NSF	ταφή		0.80	
+Ecc.6:3#30	P-DSM	αὐτός		0.80	
+Ecc.6:3#32	A-NSN	ἀγαθός		0.80	
+Ecc.6:3#35	T-NSN	ὁ		0.80	
+Ecc.6:3#36	N-NSN	ἔκτρωμα		0.80	
+Ecc.6:4#12	N-NSN	ὄνομα		0.80	
+Ecc.6:4#13	P-GSM	αὐτός		0.80	
+Ecc.6:4#14	V-FPI-3S	καλύπτω		0.80	
+Ecc.6:5#9	N-NPF	ἀνάπαυσις	unsure	0.50	model: unsure
+Ecc.6:5#10	D-DSM	οὗτος	unsure	0.50	model: unsure
+Ecc.6:7#2	N-NSM	μόχθος		0.80	
+Ecc.6:7#5	N-ASN	στόμα		0.80	
+Ecc.6:7#6	P-GSM	αὐτός		0.80	
+Ecc.6:8#3	T-DSM	ὁ		0.80	
+Ecc.6:8#4	A-DSM	σοφός		0.80	
+Ecc.6:8#11	V-RAI-3S	εἴδω		0.80	
+Ecc.6:8#13	PREP	κατέναντι		0.80	
+Ecc.6:9#1	A-NSN	ἀγαθός		0.80	
+Ecc.6:9#2	N-NSN	ὅραμα		0.80	
+Ecc.6:9#5	V-PNP-ASM	πορεύομαι	unsure	0.50	model: unsure
+Ecc.6:9#9	D-NSN	οὗτος		0.80	
+Ecc.6:9#10	N-NSF	ματαιότης		0.80	
+Ecc.6:9#12	N-NSF	προαίρεσις		0.80	
+Ecc.6:10#2	X-NSN	τις		0.80	
+Ecc.6:10#6	N-NSN	ὄνομα		0.80	
+Ecc.6:10#7	P-GSN	αὐτός	unsure	0.50	model: unsure
+Ecc.6:10#10	R-NSN	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.6:10#18	T-GSM	ὁ		0.80	
+Ecc.6:10#19	A-GSM	ἰσχυρός		0.80	
+Ecc.7:1#1	I-NSN	τίς		0.80	
+Ecc.7:1#2	A-NSN	περισσός		0.80	
+Ecc.7:1#6	I-NSM	τίς		0.80	
+Ecc.7:1#7	V-RAI-3S	εἴδω		0.80	
+Ecc.7:1#8	A-ASN	ἀγαθός		0.80	
+Ecc.7:1#18	P-GSM	αὐτός		0.80	
+Ecc.7:1#21	P-APN	αὐτός		0.80	
+Ecc.7:1#25	I-NSM	τίς		0.80	
+Ecc.7:1#29	I-NSN	τίς		0.80	
+Ecc.7:1#31	PREP	ὀπίσω		0.80	
+Ecc.7:1#32	P-GSM	αὐτός		0.80	
+Ecc.7:2#1	A-NSN	ἀγαθός		0.80	
+Ecc.7:2#2	N-NSN	ὄνομα		0.80	
+Ecc.7:2#4	N-ASN	ἔλαιον		0.80	
+Ecc.7:2#5	A-ASN	ἀγαθός		0.80	
+Ecc.7:3#1	A-NSN	ἀγαθός		0.80	
+Ecc.7:3#11	N-GSM	πότος		0.80	
+Ecc.7:3#13	D-NSN	οὗτος		0.80	
+Ecc.7:3#14	N-NSN	τέλος		0.80	
+Ecc.7:3#21	A-ASN	ἀγαθός		0.80	
+Ecc.7:3#24	P-GSM	αὐτός		0.80	
+Ecc.7:4#1	A-NSN	ἀγαθός		0.80	
+Ecc.7:4#4	N-ASM	γέλως		0.80	
+Ecc.7:4#9	V-FPI-3S	ἀγαθύνω		0.80	
+Ecc.7:5#2	A-GPM	σοφός		0.80	
+Ecc.7:5#8	A-GPM	ἄφρων		0.80	
+Ecc.7:6#1	A-NSN	ἀγαθός		0.80	
+Ecc.7:6#2	T-NSN	ὁ		0.80	
+Ecc.7:6#5	A-GSM	σοφός		0.80	
+Ecc.7:6#9	N-ASN	ᾆσμα		0.80	
+Ecc.7:6#10	A-GPM	ἄφρων		0.80	
+Ecc.7:7#9	T-GPM	ὁ		0.80	
+Ecc.7:7#10	A-GPM	ἄφρων		0.80	
+Ecc.7:7#13	D-NSN	οὗτος		0.80	
+Ecc.7:7#14	N-NSF	ματαιότης		0.80	
+Ecc.7:8#5	A-ASM	σοφός		0.80	
+Ecc.7:8#10	N-GSF	εὐγένεια		0.80	
+Ecc.7:8#11	P-GSM	αὐτός		0.80	
+Ecc.7:9#6	P-GSM	αὐτός	unsure	0.50	model: unsure
+Ecc.7:9#7	A-NSN	ἀγαθός		0.80	
+Ecc.7:9#8	A-NSM	μακρόθυμος		0.80	
+Ecc.7:9#10	A-ASN	ὑψηλός		0.80	
+Ecc.7:10#6	T-GSN	ὁ		0.80	
+Ecc.7:10#7	V-PPN	θυμόω	unsure	0.50	model: unsure
+Ecc.7:10#12	A-GPM	ἄφρων		0.80	
+Ecc.7:10#13	V-FMI-3S	ἀναπαύω	unsure	0.50	model: unsure
+Ecc.7:11#3	I-NSN	τίς		0.80	
+Ecc.7:11#18	V-AAI-2S	ἐπερωτάω		0.80	
+Ecc.7:11#20	D-GSN	οὗτος	unsure	0.50	model: unsure
+Ecc.7:12#7	T-DPM	ὁ		0.80	
+Ecc.7:13#15	V-FAI-3S	ζωοποιέω		0.80	
+Ecc.7:14#1	V-2AAM-2S	εἴδω		0.80	
+Ecc.7:14#2	T-APN	ὁ		0.80	
+Ecc.7:14#3	N-APN	ποίημα		0.80	
+Ecc.7:14#7	I-NSM	τίς		0.80	
+Ecc.7:14#14	V-AAS-3S	διαστρέφω		0.80	
+Ecc.7:15#4	V-PAM-2S	ζάω	guess	0.40	guess: the model answered with no candidates
+Ecc.7:15#6	A-DSN	ἀγαθός		0.80	
+Ecc.7:15#8	V-2AAM-2S	εἴδω		0.80	
+Ecc.7:15#12	V-2AAM-2S	εἴδω		0.80	
+Ecc.7:15#16	D-DSN	οὗτος	unsure	0.50	model: unsure
+Ecc.7:15#17	ADV	συμφώνως		0.80	
+Ecc.7:15#18	D-ASN	οὗτος		0.80	
+Ecc.7:15#23	N-GSF	λαλιά		0.80	
+Ecc.7:15#29	PREP	ὀπίσω		0.80	
+Ecc.7:15#30	P-GSM	αὐτός		0.80	
+Ecc.7:15#31	A-ASN	οὐδείς		0.80	
+Ecc.7:16#1	T-APN	ὁ		0.80	
+Ecc.7:16#2	A-APN	πᾶς		0.80	
+Ecc.7:16#3	V-2AAI-1S	εἴδω		0.80	
+Ecc.7:16#10	V-PMP-NSM	ἀπόλλυμι		0.80	
+Ecc.7:16#12	A-DSM	δίκαιος		0.80	
+Ecc.7:16#13	P-GSM	αὐτός		0.80	
+Ecc.7:16#20	P-GSM	αὐτός		0.80	
+Ecc.7:17#4	A-ASN	πολύς	unsure	0.50	model: unsure
+Ecc.7:17#5	CONJ-N	μηδέ	unsure	0.50	model: unsure
+Ecc.7:17#6	V-PMM-2S	σοφίζω	unsure	0.50	model: unsure
+Ecc.7:17#7	ADV	περισσός	unsure	0.50	model: unsure
+Ecc.7:17#10	V-2APS-2S	ἐκπλήσσω		0.80	
+Ecc.7:18#3	A-ASN	πολύς	unsure	0.50	model: unsure
+Ecc.7:19#1	A-NSN	ἀγαθός		0.80	
+Ecc.7:19#2	T-NSN	ὁ		0.80	
+Ecc.7:19#3	V-PMN	ἀντέχω	unsure	0.50	model: unsure
+Ecc.7:19#6	D-DSN	οὗτος		0.80	
+Ecc.7:19#10	D-GSN	οὗτος		0.80	
+Ecc.7:19#12	V-AAS-2S	μιαίνω		0.80	
+Ecc.7:19#17	V-PNP-DPM	φοβέω		0.80	
+Ecc.7:19#21	T-NPN	ὁ		0.80	
+Ecc.7:19#22	A-NPN	πᾶς		0.80	
+Ecc.7:20#4	T-DSM	ὁ		0.80	
+Ecc.7:20#5	A-DSM	σοφός		0.80	
+Ecc.7:21#11	A-ASN	ἀγαθός		0.80	
+Ecc.7:21#14	V-FMI-3S	ἁμαρτάνω	unsure	0.50	model: unsure
+Ecc.7:22#10	V-2AAS-2S	τίθημι		0.80	
+Ecc.7:22#19	V-PNP-GSM	καταράομαι		0.80	
+Ecc.7:23#2	ADV	πλειστάκις		0.80	
+Ecc.7:23#3	V-FDI-3S	πονηρεύομαι	unsure	0.50	model: unsure
+Ecc.7:23#8	V-FAI-3S	κακόω		0.80	
+Ecc.7:24#1	A-APN	πᾶς		0.80	
+Ecc.7:24#2	D-APN	οὗτος		0.80	
+Ecc.7:24#3	V-AAI-1S	πειράζω		0.80	
+Ecc.7:24#7	V-FPI-1S	σοφίζω	unsure	0.50	model: unsure
+Ecc.7:25#5	P-1GS	ἐγώ		0.80	
+Ecc.7:25#6	ADV	μακρός		0.80	
+Ecc.7:25#8	R-ASN	ὅς, ἥ		0.80	
+Ecc.7:25#11	A-NSN	βαθύς		0.80	
+Ecc.7:25#12	N-NSN	βάθος		0.80	
+Ecc.7:25#13	I-NSM	τίς		0.80	
+Ecc.7:25#15	P-ASN	αὐτός		0.80	
+Ecc.7:26#1	V-AAI-1S	κυκλόω		0.80	
+Ecc.7:26#10	T-GSN	ὁ		0.80	
+Ecc.7:26#11	V-ADN	κατασκέπτομαι	unsure	0.50	model: unsure
+Ecc.7:26#20	A-GSM	ἀσεβής		0.80	
+Ecc.7:26#23	N-ASF	ὀχληρία		0.80	
+Ecc.7:27#7	A-ASN-C	πικρός	unsure	0.50	model: unsure
+Ecc.7:27#11	T-ASF	ὁ		0.80	
+Ecc.7:27#15	N-NSN	θήρευμα		0.80	
+Ecc.7:27#29	V-FPI-3S	ἐξαιρέω		0.80	
+Ecc.7:27#34	V-FPI-3S	συλλαμβάνω		0.80	
+Ecc.7:28#1	V-2AAM-2S	εἴδω		0.80	
+Ecc.7:28#2	D-ASN	οὗτος		0.80	
+Ecc.7:28#3	V-2AAI-1S	εὑρίσκω		0.80	
+Ecc.7:29#8	V-2AAI-1S	εὑρίσκω		0.80	
+Ecc.7:29#13	A-GPM	χίλιοι		0.80	
+Ecc.7:29#14	V-2AAI-1S	εὑρίσκω		0.80	
+Ecc.7:29#18	A-DPM	πᾶς	unsure	0.50	model: unsure
+Ecc.7:29#19	D-DPM	οὗτος	unsure	0.50	model: unsure
+Ecc.7:29#21	V-2AAI-1S	εὑρίσκω		0.80	
+Ecc.7:30#1	CONJ	πλήν		0.80	
+Ecc.7:30#2	V-2AAM-2S	εἴδω		0.80	
+Ecc.7:30#3	D-ASN	οὗτος		0.80	
+Ecc.7:30#4	V-2AAI-1S	εὑρίσκω		0.80	
+Ecc.7:30#5	R-ASN	ὅς, ἥ	unsure	0.50	model: unsure
+Ecc.7:30#10	T-ASM	ὁ		0.80	
+Ecc.7:30#18	I-NSM	τίς		0.80	
+Ecc.7:30#19	V-RAI-3S	εἴδω		0.80	
+Ecc.7:30#22	I-NSM	τίς		0.80	
+Ecc.7:30#23	V-RAI-3S	εἴδω		0.80	
