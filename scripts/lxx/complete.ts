@@ -13,6 +13,8 @@
 //   5. the paradigm readings of a verb form the layers' stem guess misses (story mw-u2w5klk.379; `paradigmReadings`): the perfect passive of a verb in -αίρω (ἐξῆρται) and of ἀπωθέω (ἀπῶσμαι), the aorist of a verb in -αίω
 //      (ἔκλαυσαν), the indicative beside the imperative (ἀνταποδίδοτε), the future middle of a present passive (ἀποδώσομαι, ἐπιβλέψομαι), the first person beside the third plural (ἀνέσχον), the feminine genitive
 //      plural of an adjective (πονηρῶν), the third plural beside a dative plural participle (κατοικοῦσιν) and the infinitive of a verb in -άω (ζῆν), each only for a verb TBESG has and only beside the candidates.
+//      Story mw-u2w5klk.414 added: the future passive from the aorist passive's stem (ἀποστραφήσομαι V-2FPI, διαρπαγήσονται, λυθήσομαι V-FPI), the future in -ξ-/-ψ- of a verb TBESG has (ἐπανήξει), the dative plural
+//      of the third declension (σαρξί, ἀνελεήμοσιν, ποιμέσιν), the second aorist imperative (ἐκλιπέτωσαν, φύγετε) and the aorist middle imperative beside the aorist infinitive (ἐγκλοιῶσαι).
 //   6. the personal pronoun beside TAGNT's possessive (story mw-u2w5klk.391; `PERSONAL_PRONOUNS`): TAGNT tags ἐμοῦ and μου S-1SGSN (ἐγώ) in all its 114 words, so the layers offer no P-1GS, and
 //      the Septuagint's ἐμοῦ, μου, σου are the personal pronoun as often (the choices guessed P-1GS 85 times). Story mw-u2w5klk.393: `ἐγώ S-1SGSN` is then listed as `ἐγώ P-1GS`
 //      with its count (`personal`), for the lemma ἐγώ with a possessive tag is no reading (the possessive is ἐμός); a shipped choice that names the old code still settles its word (choices.ts), so the settled words are as they were.
@@ -219,6 +221,60 @@ const SECOND_AORIST_SUBJUNCTIVE: ReadonlyArray<readonly [string, readonly string
   ['ωμαι', ['V-2AMS-1S']], ['ηται', ['V-2AMS-3S']], ['ωμεθα', ['V-2AMS-1P']], ['ησθε', ['V-2AMS-2P']], ['ωνται', ['V-2AMS-3P']],
 ];
 
+/** The endings of the future active indicative after its tense stem, bare (the second person singular -εις, the third plural -ουσιν). */
+const FUTURE_ACTIVE_ENDINGS: ReadonlyArray<readonly [string, string]> = [['ω', '1S'], ['εισ', '2S'], ['ει', '3S'], ['ομεν', '1P'], ['ετε', '2P'], ['ουσιν', '3P'], ['ουσι', '3P']];
+
+/** The present stems (bare, with -ω) a future stem in -ψ- or -ξ- can come from: ἐπανήξ- is ἐπανήκω (story mw-u2w5klk.414). A stem in -σ- is too common a form (the aorist subjunctive, the vowel verbs) to be read so. */
+function presentsOfFutureStem(stem: string): string[] {
+  const head = stem.slice(0, -1);
+  if (stem.endsWith('ψ')) return ['πω', 'βω', 'φω', 'πτω'].map((e) => `${head}${e}`);
+  if (stem.endsWith('ξ')) return ['κω', 'γω', 'χω', 'σσω', 'ττω'].map((e) => `${head}${e}`);
+  return [];
+}
+
+/** The present stems a passive tense stem's last consonant can come from, with the verb's -ω (ἀποστραφ- is ἀποστρέφω, διαρπαγ- διαρπάζω, κρυφ- κρύπτω, ἐγερ- ἐγείρω). */
+const PASSIVE_STEM_ENDINGS: Readonly<Record<string, readonly string[]>> = {
+  φ: ['πτω', 'πω', 'βω', 'φω'], π: ['πτω', 'πω'], β: ['πτω', 'βω'], γ: ['γω', 'κω', 'χω', 'ζω', 'σσω', 'ττω'], κ: ['κω'], χ: ['χω', 'κω', 'γω', 'σσω', 'ττω'],
+  σ: ['θω', 'τω', 'δω', 'ζω', 'σω'], ρ: ['ρω'], λ: ['λω', 'λλω'], ν: ['νω'], μ: ['μω'], τ: ['τω'], δ: ['δω'], ζ: ['ζω'],
+};
+
+/** A stem with the vowel before its last consonant as the present has it: the aorist passive's α is the present's ε, αι or ει (στραφ-/στρεφ-, χαρ-/χαιρ-, φθαρ-/φθειρ-), its ε an ει (ἐγερ-/ἐγειρ-). */
+function presentVowels(stem: string): string[] {
+  const m = /^(.*?)([αε])([^αειουηω]*)$/.exec(stem);
+  if (!m) return [stem];
+  const [, head, vowel, tail] = m;
+  return [stem, ...(vowel === 'α' ? ['ε', 'αι', 'ει'] : ['ει']).map((v) => `${head}${v}${tail}`)];
+}
+
+/** The present stems (bare, with -ω) of a verb whose aorist passive stem is `stem` (the form without -ησ- or -θησ-): a vowel stem takes -ω, a consonant stem its present's consonant. `first` is the -θη- passive. */
+function passivePresents(stem: string, first: boolean): string[] {
+  const last = stem.slice(-1);
+  const head = stem.slice(0, -1);
+  if ('αεηιουω'.includes(last)) {
+    if (!first) return [];
+    return [`${stem}ω`, ...(last === 'η' ? [`${head}εω`, `${head}αω`] : []), ...(last === 'ω' ? [`${head}οω`] : [])];
+  }
+  const out: string[] = [];
+  for (const v of presentVowels(stem)) for (const e of PASSIVE_STEM_ENDINGS[last] ?? []) out.push(`${v.slice(0, -1)}${e}`);
+  return out;
+}
+
+/** The endings of the second aorist imperative, active and middle, with the person (the second plural -ετε, the third plural -έτωσαν). */
+const SECOND_AORIST_IMPERATIVE: ReadonlyArray<readonly [string, string]> = [
+  ['ετωσαν', 'V-2AAM-3P'], ['οντων', 'V-2AAM-3P'], ['ετω', 'V-2AAM-3S'], ['ετε', 'V-2AAM-2P'], ['ε', 'V-2AAM-2S'],
+  ['εσθωσαν', 'V-2AMM-3P'], ['εσθων', 'V-2AMM-3P'], ['εσθω', 'V-2AMM-3S'], ['εσθε', 'V-2AMM-2P'], ['ου', 'V-2AMM-2S'],
+];
+
+/** The lemmas (bare) a dative plural in -σι(ν) or -ξι(ν) can be of, from its form without the -ι(ν): the nominative of a stem in -κ-, -γ-, -χ-, -π-, -β- or -φ- (σάρξ), -ων, -ον and -ους (ἀνελεήμων, τετράπους), -ην, -ις, -ος, -ης (ποιμέσιν, πόλεσιν, ἔθνεσιν), -μα (σώμασιν) and -ευς (βασιλεῦσιν). */
+function dativePluralLemmas(s: string): string[] {
+  if (/[ξψ]$/.test(s)) return [s];
+  if (s.endsWith('οσ')) return ['ων', 'ον', 'ουσ'].map((e) => `${s.slice(0, -2)}${e}`);
+  if (s.endsWith('εσ')) return ['ην', 'ισ', 'οσ', 'ησ'].map((e) => `${s.slice(0, -2)}${e}`);
+  if (/μασ$/.test(s)) return [s.slice(0, -1)];
+  if (s.endsWith('ευσ')) return [s];
+  return [];
+}
+
 /** The nth reading of a verb TBESG has with these bare letters, as its NFC lemma; undefined when TBESG has no such verb. */
 const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.get(bare)?.find((e) => e.pos.includes('V'))?.lemma;
 
@@ -314,6 +370,61 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
   }
   // 12. the first aorist middle imperative second plural of a verb in -ομαι (ἐπιμαρτύρασθε)
   if (bare.endsWith('ασθε')) offer(verbOf(lexicon, `${bare.slice(0, -4)}ομαι`), 'V-AMM-2P');
+  // 13. the future passive of a verb TBESG has (story mw-u2w5klk.414): the second future (-ήσομαι, ἀποστραφήσομαι, διαρπαγήσονται; TAGNT's V-2FPI) beside the first (-θήσομαι, V-FPI), from the aorist passive's stem
+  for (const [ending, person] of FUTURE_ENDINGS) {
+    for (const [mark, first] of [['θησ', true], ['ησ', false]] as const) {
+      if (!bare.endsWith(`${mark}${ending}`)) continue;
+      const stem = bare.slice(0, -(mark.length + ending.length));
+      if (!first && stem.endsWith('θ')) continue;
+      for (const present of passivePresents(stem, first)) {
+        const lemma = verbOf(lexicon, present);
+        offer(lemma, `V-FPI-${person}`);
+        if (!first) offer(lemma, `V-2FPI-${person}`);
+      }
+    }
+  }
+  // 14. the future of a verb in -ήκω, -πτω and the like (ἐπανήξει, ἥξω): the tense stem in -ξ- or -ψ- is the present's guttural or labial, active and middle
+  for (const [ending, person] of FUTURE_ACTIVE_ENDINGS) {
+    if (!bare.endsWith(ending)) continue;
+    for (const present of presentsOfFutureStem(bare.slice(0, -ending.length))) offer(verbOf(lexicon, present), `V-FAI-${person}`);
+  }
+  for (const [ending, person] of FUTURE_ENDINGS) {
+    if (!bare.endsWith(ending)) continue;
+    for (const present of presentsOfFutureStem(bare.slice(0, -ending.length))) offer(verbOf(lexicon, present), `V-FMI-${person}`);
+  }
+  // 15. the dative plural of the third declension (σαρξί, ἀνελεήμοσιν, ποιμέσιν, σώμασιν, βασιλεῦσιν): the nominative's lemma, each gender its part of speech has
+  const dative = /^(.*[σξψ])ιν?$/.exec(bare);
+  if (dative) {
+    for (const lemma of dativePluralLemmas(dative[1])) {
+      for (const entry of lexicon.get(lemma) ?? []) {
+        if (entry.pos.includes('N-')) {
+          const gender = /N-([MFN])/.exec(entry.pos)?.[1];
+          if (gender) offer(entry.lemma, `N-DP${gender}`);
+        } else if (/(^|[ /])G:A\b/.test(entry.pos)) {
+          for (const gender of 'MN') offer(entry.lemma, `A-DP${gender}`);
+          if (entry.twoEnding || /ησ$/.test(lemma)) offer(entry.lemma, 'A-DPF');
+        }
+      }
+    }
+  }
+  // 16. the second aorist imperative of a verb whose aorist stem the rules cannot guess (ἐκλιπέτωσαν, φύγετε, φυγοῦ): the listed stems, and the stem with its ι or υ the present's ει or ευ (λιπ-/λειπ-, φυγ-/φευγ-)
+  for (const [ending, morph] of SECOND_AORIST_IMPERATIVE) {
+    if (!bare.endsWith(ending)) continue;
+    const stem = bare.slice(0, -ending.length);
+    for (const [lemmaBare, aorist] of SECOND_AORIST_STEMS) {
+      if (!stem.endsWith(aorist)) continue;
+      const prefix = stem.slice(0, -aorist.length);
+      if (prefix.length !== 1) offer(verbOf(lexicon, `${prefix}${lemmaBare}`), morph);
+    }
+    const diphthong = stem.replace(/([ιυ])([^αειουηω]*)$/, (_, v: string, rest: string) => `${v === 'ι' ? 'ει' : 'ευ'}${rest}`);
+    if (diphthong !== stem && /[ιυ][^αειουηω]*$/.test(stem) && !/[ε][ιυ][^αειουηω]*$/.test(stem)) offer(verbOf(lexicon, `${diphthong}ω`), morph);
+  }
+  // 17. the aorist middle imperative second person singular is the first aorist infinitive's form (ἐγκλοιῶσαι, λῦσαι): each beside the other
+  for (const c of candidates) {
+    const [, tail] = /^V-(.*)$/.exec(c.morph) ?? [];
+    if (tail === 'AAN' && bare.endsWith('αι')) offer(c.lemma, 'V-AMM-2S');
+    if (tail === 'AMM-2S' && bare.endsWith('αι')) offer(c.lemma, 'V-AAN');
+  }
   return { add, drop };
 }
 

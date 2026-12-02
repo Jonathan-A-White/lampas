@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
-import { NOTE_BESIDE, NOTE_MORPHEUS_BESIDE, NOTE_MORPHEUS_OVER, NOTE_THIN, isDerived, runDerive, weighMorpheus, type BookResult, type DeriveInput, type WordCandidate } from '../../scripts/lxx/derive';
+import { NOTE_BESIDE, NOTE_NO_CANDIDATE, NOTE_MORPHEUS_BESIDE, NOTE_MORPHEUS_OVER, NOTE_THIN, isDerived, runDerive, weighMorpheus, type BookResult, type DeriveInput, type WordCandidate } from '../../scripts/lxx/derive';
 import {
   MORPHEUS,
   dockerEngine,
@@ -1108,6 +1108,107 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
     it('adds nothing without a lexicon to check the verb against', () => {
       const word = { ref: 'x', candidates: [cand('ἐξαρτάω', 'V-IAI-3S')], notes: [] };
       expect(completeReadings([word], () => nfc('ἐξῆρται'))[0].candidates).toHaveLength(1);
+    });
+  });
+
+  describe('completeReadings: the paradigm gaps the Amos and Proverbs batches met (mw-u2w5klk.414)', () => {
+    const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['a rule'], ...extra });
+    const row = (n: number, lemma: string, pos: string, description = ''): string => `G${9300 + n}\tG${9300 + n} =\tG${9300 + n}\t${lemma}\tx\tG:${pos}\tgloss\t${description}`;
+    const lexicon = readTbesg(
+      [
+        ['ἀποστρέφω', 'V'], ['διαρπάζω', 'V'], ['λύω', 'V'], ['ποιέω', 'V'], ['κρύπτω', 'V'], ['ἀποστέλλω', 'V'], ['ἐπανήκω', 'V'], ['ἥκω', 'V'], ['ἐκλείπω', 'V'], ['ἐγκλοιόω', 'V'], ['φεύγω', 'V'],
+        ['σάρξ', 'N-F'], ['τετράπους', 'N-M'], ['ποιμήν', 'N-M'], ['σῶμα', 'N-N'], ['ἀνελεήμων', 'A', '<b>ἀνελεήμων</b>, -ον'], ['βασιλεύς', 'N-M'],
+      ]
+        .map(([l, p, d], i) => row(i, l, p, d))
+        .join('\n'),
+    );
+    const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+    const listed = (form: string, candidates: WordCandidate[]): string[] => {
+      const word = { ref: 'x', candidates, notes: candidates.length ? ['not in the New Testament: for the parser'] : [NOTE_NO_CANDIDATE] };
+      return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+    };
+
+    it('reads the second future passive of a verb with no candidate: ἀποστραφήσομαι (Amo.1:3#14) and διαρπαγήσονται (Amo.3:11#21)', () => {
+      const got = listed('ἀποστραφήσομαι', []);
+      expect(got).toContain(nfc('ἀποστρέφω V-FPI-1S'));
+      expect(got).toContain(nfc('ἀποστρέφω V-2FPI-1S'));
+      const plural = listed('διαρπαγήσονται', []);
+      expect(plural).toContain(nfc('διαρπάζω V-FPI-3P'));
+      expect(plural).toContain(nfc('διαρπάζω V-2FPI-3P'));
+      expect(listed('ἀποσταλήσεται', [])).toContain(nfc('ἀποστέλλω V-2FPI-3S'));
+    });
+
+    it('reads the first future passive: λυθήσομαι, ποιηθήσεται, κρυφθήσονται; and not -θησ- as a second future', () => {
+      expect(listed('λυθήσομαι', [])).toContain(nfc('λύω V-FPI-1S'));
+      expect(listed('ποιηθήσεται', [])).toContain(nfc('ποιέω V-FPI-3S'));
+      expect(listed('κρυφθήσονται', [])).toContain(nfc('κρύπτω V-FPI-3P'));
+      expect(listed('κρυβήσομαι', [])).toContain(nfc('κρύπτω V-2FPI-1S'));
+      expect(listed('λυθήσομαι', []).some((x) => x.includes('V-2FPI'))).toBe(false);
+    });
+
+    it('offers no future passive for a form that is not one: ἐπιβλέπομαι, λύσομαι, ποιήσει', () => {
+      expect(listed('λύσομαι', []).some((x) => x.includes('FPI'))).toBe(false);
+      expect(listed('ποιήσει', []).some((x) => x.includes('FPI'))).toBe(false);
+    });
+
+    it('reads the future of a verb in -ήκω with no candidate: ἐπανήξει (Pro.7:20#10) is V-FAI-3S and V-FMI-2S', () => {
+      const got = listed('ἐπανήξει', []);
+      expect(got).toContain(nfc('ἐπανήκω V-FAI-3S'));
+      expect(got).toContain(nfc('ἐπανήκω V-FMI-2S'));
+      expect(listed('ἥξω', [])).toContain(nfc('ἥκω V-FAI-1S'));
+      expect(listed('ἥξουσιν', [])).toContain(nfc('ἥκω V-FAI-3P'));
+    });
+
+    it('reads the dative plural of a third declension noun in -ξ: σαρξί (Pro.3:22#16) is σάρξ N-DPF beside the readings it had', () => {
+      const got = listed('σαρξί', [cand('σάρξ', 'N-NPF', { support: 42 }), cand('σάρξ', 'N-DSF', { support: 3 })]);
+      expect(got).toContain(nfc('σάρξ N-DPF'));
+      expect(got.slice(0, 2)).toEqual([nfc('σάρξ N-NPF'), nfc('σάρξ N-DSF')]);
+    });
+
+    it('reads the dative plural in -σιν of the third declension: ἀνελεήμοσιν (Pro.5:9#10) is ἀνελεήμων A-DPM, ποιμέσιν ποιμήν N-DPM, σώμασιν σῶμα N-DPN, βασιλεῦσιν βασιλεύς N-DPM', () => {
+      const adjective = listed('ἀνελεήμοσιν', []);
+      expect(adjective).toContain(nfc('ἀνελεήμων A-DPM'));
+      expect(adjective).toContain(nfc('ἀνελεήμων A-DPF'));
+      expect(adjective).toContain(nfc('ἀνελεήμων A-DPN'));
+      expect(listed('ποιμέσιν', [])).toContain(nfc('ποιμήν N-DPM'));
+      expect(listed('σώμασιν', [])).toContain(nfc('σῶμα N-DPN'));
+      expect(listed('τετράποσιν', [])).toContain(nfc('τετράπους N-DPM'));
+      expect(listed('βασιλεῦσιν', [])).toContain(nfc('βασιλεύς N-DPM'));
+    });
+
+    it('does not make a dative plural of a form that has none: σάρξ itself, ἀνελεήμων', () => {
+      expect(listed('σάρξ', [cand('σάρξ', 'N-NSF')]).some((x) => x.includes('DP'))).toBe(false);
+      expect(listed('ἀνελεήμων', [cand('ἀνελεήμων', 'A-NSM')]).some((x) => x.includes('DP'))).toBe(false);
+    });
+
+    it('reads the second aorist imperative of a verb whose stem the rules do not guess: ἐκλιπέτωσάν (Pro.3:3#5) is ἐκλείπω V-2AAM-3P', () => {
+      const got = listed('ἐκλιπέτωσάν', [cand('ἐκλείπω', 'V-PAM-3P', { support: 4 })]);
+      expect(got).toContain(nfc('ἐκλείπω V-2AAM-3P'));
+      expect(got[0]).toBe(nfc('ἐκλείπω V-PAM-3P'));
+      expect(listed('φύγετε', [])).toContain(nfc('φεύγω V-2AAM-2P'));
+      expect(listed('ἐκλιπέτω', [])).toContain(nfc('ἐκλείπω V-2AAM-3S'));
+      expect(listed('φυγοῦ', [])).toContain(nfc('φεύγω V-2AMM-2S'));
+    });
+
+    it('offers no second aorist imperative to a present imperative: λύετε, ἐκλειπέτωσαν', () => {
+      expect(listed('λύετε', [cand('λύω', 'V-PAM-2P')]).some((x) => x.includes('2AAM'))).toBe(false);
+      expect(listed('ἐκλειπέτωσαν', [cand('ἐκλείπω', 'V-PAM-3P')]).some((x) => x.includes('2AAM'))).toBe(false);
+    });
+
+    it('reads the aorist middle imperative beside the aorist infinitive that is spelled alike: ἐνκλοίωσαι (Pro.6:21#10) is ἐγκλοιόω V-AMM-2S', () => {
+      const got = listed('ἐγκλοίωσαι', [cand('ἐγκλοιόω', 'V-AAN', { support: 14 }), cand('ἐγκλοιόω', 'V-AAO-3S')]);
+      expect(got).toContain(nfc('ἐγκλοιόω V-AMM-2S'));
+      expect(listed('λῦσαι', [cand('λύω', 'V-AMM-2S')])).toContain(nfc('λύω V-AAN'));
+      // a present infinitive, or an aorist infinitive that is not in -αι, has no such twin
+      expect(listed('λύειν', [cand('λύω', 'V-PAN')]).some((x) => x.includes('AMM'))).toBe(false);
+    });
+
+    it('marks every added reading beside the candidates', () => {
+      const first = cand('σάρξ', 'N-NPF', { support: 42 });
+      const got = completeReadings([{ ref: 'x', candidates: [first], notes: [] }], () => nfc('σαρξί'), undefined, parser)[0];
+      expect(got.candidates[0]).toBe(first);
+      expect(got.candidates.length).toBeGreaterThan(1);
+      expect(got.candidates.slice(1).every((c) => c.beside === true)).toBe(true);
     });
   });
 
