@@ -46,7 +46,7 @@ export function OtOrderInfo({ onClose }: { onClose: () => void }) {
           ))}
           {/* the seams (mw-fnvjof.17.376): where one part meets the next, and what stitches them; Choose a book marks them in the Jewish order */}
           <h3 className="pt-1 text-base font-semibold">Where the parts are stitched together</h3>
-          <p>In the Jewish order the parts meet at four joins, each with words that echo across it. Choose a book marks these places with a stitch.</p>
+          <p>In the Jewish order the parts meet at three joins, each with words that echo across it. Choose a book marks these places with a stitch.</p>
           {SEAMS.map((s) => (
             <SeamNote key={s.id} seam={s} />
           ))}

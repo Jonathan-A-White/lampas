@@ -4,7 +4,7 @@ import { bookOf } from '../../src/data/books';
 import { SEAMS, seamAt, seamsOfBook } from '../../src/data/canonOrder';
 
 describe('the seams', () => {
-  it('are the four joins of his slide: Deut 34 | Josh 1, Mal 4 | Ps 1-2, 2 Chr 35-36 | Matt 1', () => {
+  it('are the three joins of his slide: Deut 34 | Josh 1, Mal 4 | Ps 1-2, 2 Chr 35-36 | Matt 1', () => {
     expect(SEAMS.map((s) => [s.before.code, s.before.chapters, s.after.code, s.after.chapters])).toEqual([
       ['deu', [34], 'jos', [1]],
       ['mal', [4], 'psa', [1, 2]],
