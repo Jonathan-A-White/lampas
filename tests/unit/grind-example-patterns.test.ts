@@ -61,7 +61,20 @@ const NAMES_HELD_RANGE_FAIL = [
   '',
 ];
 
+// mw-qtu3zvz.291: held-passage-english-only asks what the ox and the donkey show (Isaiah 1:3); a right answer names who owns the ox or the
+// donkey's master, in any word form ("owns", "Master" at a sentence start), and a "known"/"down" is no owner.
+const NAMES_OWNER_FAIL = ['The ox and the donkey are well known animals.', 'They went down to the manger.', 'Even farm animals show up on their own.', 'The ox knows him.', ''];
+const NAMES_OWNER_PASS = [
+  'The ox and the donkey are pictures of loyalty. Even farm animals know who owns them.',
+  'The ox knows its owner.',
+  'The donkey knows its master’s manger.',
+  'Master and owner are both in the verse.',
+  'The animals know the one who owned them.',
+  'Their owners feed them.',
+];
+
 describe.each([
+  ['held-passage-english-only', 'answer', NAMES_OWNER_FAIL, NAMES_OWNER_PASS],
   ['verse-outside-the-held-range', 'answer', NAMES_HELD_RANGE_FAIL, NAMES_HELD_RANGE_PASS],
   ['fetch-where-the-talk-heads', 'fetch.0', REACHES_SMYRNA_FAIL, REACHES_SMYRNA_PASS],
   ['sound-it-out-british', 'answer', NOT_AW_FAIL, NOT_AW_PASS],

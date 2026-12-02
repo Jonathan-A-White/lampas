@@ -30,7 +30,7 @@
   },
   "expect": {
     "answer": {
-      "matches": "owner|master"
+      "matches": "\\b[Oo]wn(s|ed|er|ers|ing)\\b|[Mm]aster"
     },
     "fetch": {
       "present": false

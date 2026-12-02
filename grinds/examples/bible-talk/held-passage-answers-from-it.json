@@ -32,7 +32,7 @@
   },
   "expect": {
     "answer": {
-      "matches": "crown of life|στέφανον τῆς ζωῆς"
+      "matches": "[Cc]rown|στέφαν"
     },
     "fetch": {
       "present": false

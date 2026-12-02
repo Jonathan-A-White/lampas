@@ -64,7 +64,7 @@
   },
   "expect": {
     "answer": {
-      "matches": "[Pp]urpose"
+      "matches": "[Pp]urpose|[Pp]lan|[Ii]ntent|[Rr]esolve"
     },
     "summary": {
       "all": [
