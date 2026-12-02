@@ -1,6 +1,7 @@
 // src/data/paradigms/index.ts — the paradigm tables, in the order the Paradigms list shows them (docs/paradigms.md), and what his
 // grammar levels make of them, as far as How much of a table takes in (the extent, src/data/grammar/extent.ts, mw-irpgqi.2). Pure: the levels come in as a lookup (listLevels' rows, or a fixture).
-import { DEFAULT_EXTENT, withinExtent, type GrammarExtent } from '../grammar/extent';
+import { availableCount as kitAvailableCount, cellName as kitCellName, cellsOf as kitCellsOf, isAvailable as kitIsAvailable, missingNeeds as kitMissingNeeds, standingOf as kitStandingOf, type Standing } from 'learn-kit/table';
+import { DEFAULT_EXTENT, type GrammarExtent } from '../grammar/extent';
 import { ideasOf, ideasOfWord } from '../grammar/ladder';
 import { lemmaKeyOf } from '../lemma';
 import type { LadderLang } from '../grammar/ladders';
@@ -28,6 +29,7 @@ import { SECOND_AORIST } from './secondAorist';
 import { SUBJUNCTIVE } from './subjunctive';
 import { THIRD_DECLENSION } from './thirdDeclension';
 import type { Paradigm, ParadigmCell, ParadigmColumn, ParadigmRow } from './types';
+import { kitLevels, kitTable, needyCell, originalOf } from './kit';
 import { VERB_ENDINGS } from './verbEndings';
 
 export type { Paradigm, ParadigmCell, ParadigmColumn, ParadigmRow };
@@ -65,35 +67,24 @@ export const paradigmsIn = (lang: LadderLang): Paradigm[] => PARADIGMS.filter((t
 
 export const paradigmById = (id: string | undefined): Paradigm | undefined => PARADIGMS.find((p) => p.id === id);
 
-/** Where each idea stands: a lookup by idea id; an idea it does not know is not yet. */
+/** Where each idea stands: a lookup by idea id; an idea it does not know is not yet. (The kit's own lookup holds the Level itself: kit.ts reads this one as that.) */
 export type Levels = ReadonlyMap<string, { level: Level }>;
 
 /** A form is his to learn once every idea it names is at the frontier or solid (the default extent); with `extent` given, whether every idea is within it (extent.ts). */
-export function isAvailable(cell: ParadigmCell, levels: Levels, extent: GrammarExtent = DEFAULT_EXTENT): boolean {
-  return cell.ideas.every((id) => withinExtent(levels.get(id)?.level, extent));
-}
+export const isAvailable = (cell: ParadigmCell, levels: Levels, extent: GrammarExtent = DEFAULT_EXTENT): boolean => kitIsAvailable(needyCell(cell), kitLevels(levels), extent);
 
 /**
  * Where a cell stands under How much of a table (mw-irpgqi.2): `open` (within the extent and his: shown, asked), `notYet` (within Any but not his: shown, marked
  * not yet with what it needs), `outside` (his, but Solid only hides it: an empty cell), `locked` (not his and not within: a lock, as ever).
  */
-export type CellStanding = 'open' | 'notYet' | 'outside' | 'locked';
+export type CellStanding = Standing;
 
-export function standingOf(cell: ParadigmCell, levels: Levels, extent: GrammarExtent): CellStanding {
-  const his = isAvailable(cell, levels);
-  const within = isAvailable(cell, levels, extent);
-  if (within) return his ? 'open' : 'notYet';
-  return his ? 'outside' : 'locked';
-}
+export const standingOf = (cell: ParadigmCell, levels: Levels, extent: GrammarExtent): CellStanding => kitStandingOf(needyCell(cell), kitLevels(levels), extent);
 
-export const cellsOf = (table: Paradigm): ParadigmCell[] => table.rows.flatMap((row) => row.cells);
+export const cellsOf = (table: Paradigm): ParadigmCell[] => kitCellsOf(kitTable(table)).map(originalOf);
 
-/** How many cells the table shows as his under `extent` (standing `open`): the list's bar, the table's line, and (at the default) whether Review has a cell to ask. */
-export function availableCount(table: Paradigm, levels: Levels, extent: GrammarExtent = DEFAULT_EXTENT): { available: number; total: number } {
-  // a cell the text has no form for (a word's own table, ownForms.ts) is not a form to count
-  const cells = cellsOf(table).filter((cell) => !cell.absent);
-  return { available: cells.filter((cell) => standingOf(cell, levels, extent) === 'open').length, total: cells.length };
-}
+/** How many cells the table shows as his under `extent` (standing `open`): the list's bar, the table's line, and (at the default) whether Review has a cell to ask. A cell the text has no form for (a word's own table, ownForms.ts) is not a form to count. */
+export const availableCount = (table: Paradigm, levels: Levels, extent: GrammarExtent = DEFAULT_EXTENT): { available: number; total: number } => kitAvailableCount(kitTable(table), kitLevels(levels), extent);
 
 /** The count as the extent says it: 'Available forms: 12 of 36'; under Any 'All 36 forms shown, 12 available'; under Solid only 'Solid forms: 12 of 36'. */
 export function availableText({ available, total }: { available: number; total: number }, extent: GrammarExtent = DEFAULT_EXTENT): string {
@@ -102,13 +93,10 @@ export function availableText({ available, total }: { available: number; total: 
 }
 
 /** The cell's place in plain words, for the screen reader and the tutor: 'Genitive Singular Masculine', 'Present 2nd person singular Greek'. */
-export function cellName(table: Paradigm, row: ParadigmRow, column: number): string {
-  const col = table.columns[column];
-  return [row.group, row.label, col.group, col.label].filter(Boolean).join(' ');
-}
+export const cellName = (table: Paradigm, row: ParadigmRow, column: number): string => kitCellName(kitTable(table), { label: row.label, group: row.group, cells: [] }, column);
 
 /** The ideas of a locked or not-yet cell that are not yet at the frontier, as the ladder's titles would say them (ids; the screen looks the titles up). */
-export const missingIdeas = (cell: ParadigmCell, levels: Levels): string[] => cell.ideas.filter((id) => !withinExtent(levels.get(id)?.level, DEFAULT_EXTENT));
+export const missingIdeas = (cell: ParadigmCell, levels: Levels): string[] => kitMissingNeeds(needyCell(cell), kitLevels(levels));
 
 /** The tables that teach an idea (their `ideas` name it), in the list's order: what the idea sheet links to. None for an idea no table teaches. */
 export const paradigmsOf = (ideaId: string): Paradigm[] => PARADIGMS.filter((p) => p.ideas.includes(ideaId));
