@@ -134,7 +134,7 @@ describe('the listing of lxx:align-choose with the fix rows of a chapter', () =>
 // The four taps of the Tester's report on mw-u2w5klk.349.4, each `[chapter, verse, the English word, the chunk it is in, the Greek words of that chunk]`.
 const TAPS: Array<[number, number, string, string, string[]]> = [
   [24, 15, 'it', 'it came to pass', ['ἐγένετο']],
-  [29, 6, 'well.', 'is well.', ['Ὑγιαίνει.']],
+  [29, 6, 'well.', 'He is well.', ['Ὑγιαίνει.']],
   [25, 34, 'departed;', 'departed;', ['ᾤχετο·']],
   [27, 12, 'Peradventure', 'Peradventure', ['μή', 'ποτε']],
 ];

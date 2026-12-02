@@ -1188,6 +1188,23 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(wrong).toEqual([]);
   });
 
+  // mw-u2w5klk.349.220: a fix row put the 'He' of 'He is well.' (Gen 29:6) on ἔτι αὐτοῦ λαλοῦντος, the genitive absolute of 'while he was yet speaking', which Brenton leaves out: the pronoun held several Greek
+  // words, one a genitive αὐτοῦ that the table lets go of only when the chunk holds it alone
+  it('gives no model chunk of one subject pronoun a genitive or dative personal pronoun among several Greek words', () => {
+    const subject = new Set(['he', 'she', 'they', 'i', 'we', 'thou', 'ye']);
+    const wrong = [...withModel].flatMap(([n, chapter]) =>
+      chapter.verses.flatMap((verse) =>
+        verse.e.flatMap((chunk) => {
+          const words = chunk.t.split(/\s+/).filter(Boolean);
+          if (chunk.y !== 'model' || chunk.g.length < 2 || words.length !== 1 || !subject.has(lettersOf(words[0]))) return [];
+          const held = chunk.g.map((g) => verse.g[g]).filter((w) => /^P-(?:[12][GDA][SP]|[GDA][SP][MFN])$/.test(w.p));
+          return held.length > 0 ? [`${n}:${verse.n} '${chunk.t}' ${held.map((w) => `${w.t} ${w.p}`).join(' ')}`] : [];
+        }),
+      ),
+    );
+    expect(wrong).toEqual([]);
+  });
+
   it('Genesis 1 reads woven through weaveVerse with the model\'s chunks', () => {
     const gen1 = withModel.get(1)!;
     const known = new Set(gen1.verses.flatMap((v) => v.g.map((w) => w.l.normalize('NFC'))));
