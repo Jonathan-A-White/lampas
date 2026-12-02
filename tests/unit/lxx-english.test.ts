@@ -2,7 +2,7 @@
 // Greek-to-Lampas verse map (STEPBible TVTMS, scripts/data/tvtms.ts), read by scripts/lxx/english.ts. Fixtures under tests/fixtures/lxx/ are
 // slices of the real sources; no test touches the network.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { carriedAsGreek, parseUsfm } from '../../scripts/data/lxx2012';
 import { LXX2012_SPLITS, buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
 import { usfmFileOf } from '../../scripts/data/lxx2012';
@@ -789,8 +789,12 @@ const GENESIS_EDGES: ReadonlyArray<{ usfm: string; words: string; greek: string;
 
 describe.skipIf(!lxxRawData().run)("Genesis's verse edges stand at the Greek verse they render (mw-u2w5klk.349.209)", () => {
   const real = lxxRawData();
-  const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, 'gen')!, 'utf8'));
-  const { byGreek } = englishByGreekVerse(book, buildMaps([]));
+  // read in beforeAll, not here: vitest runs the body of a skipped describe to collect its tests, and a host with no sources has no file to read (mw-gavqez6)
+  let byGreek: ReturnType<typeof englishByGreekVerse>['byGreek'];
+  beforeAll(() => {
+    const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, 'gen')!, 'utf8'));
+    byGreek = englishByGreekVerse(book, buildMaps([])).byGreek;
+  });
   for (const edge of GENESIS_EDGES) {
     it(`${edge.usfm}: "${edge.words}" stands at ${edge.greek}, and LXX2012_SPLITS has its ${edge.at} row`, () => {
       expect((byGreek.get(edge.greek) ?? []).map((seg) => seg.text), `${edge.usfm} -> ${edge.greek}`).toContain(edge.words);

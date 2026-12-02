@@ -148,3 +148,58 @@ describe('what makes the gate run the real-data Septuagint tests', () => {
     expect(readers.filter((path) => !watched(path))).toEqual([]);
   });
 });
+
+// mw-gavqez6: vitest runs the body of a skipped describe all the same, to collect its tests. A describe.skipIf(!lxxRawData().run) whose body read the raw sources itself
+// (Genesis's verse edges, mw-u2w5klk.349.209) threw at collection on a host with none, and failed the whole file instead of skipping it: the read belongs in a beforeAll or an it.
+const READS = new Set(['readFileSync', 'readdirSync', 'usfmFileOf', 'existsSync', 'statSync']);
+const isDescribe = (call: ts.CallExpression): boolean => {
+  const callee = call.expression;
+  if (ts.isIdentifier(callee)) return callee.text === 'describe';
+  if (ts.isPropertyAccessExpression(callee)) return ts.isIdentifier(callee.expression) && callee.expression.text === 'describe';
+  return ts.isCallExpression(callee) && ts.isPropertyAccessExpression(callee.expression) && ts.isIdentifier(callee.expression.expression) && callee.expression.expression.text === 'describe';
+};
+
+/** The reads of a raw directory (rawDir, morpheusDir) that a describe body makes itself, outside any function, as text: what the file does when it is collected. */
+function collectionReads(source: string): string[] {
+  const file = ts.createSourceFile('x.test.ts', source, ts.ScriptTarget.Latest, true);
+  const found: string[] = [];
+  const visitStatement = (node: ts.Node): void => {
+    if (ts.isFunctionLike(node)) return;
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && READS.has(node.expression.text) && /\b(?:rawDir|morpheusDir)\b/.test(node.getText(file))) found.push(node.getText(file));
+    ts.forEachChild(node, visitStatement);
+  };
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node) && isDescribe(node)) {
+      const body = node.arguments.find((a): a is ts.ArrowFunction | ts.FunctionExpression => ts.isArrowFunction(a) || ts.isFunctionExpression(a));
+      if (body && ts.isBlock(body.body)) {
+        for (const statement of body.body.statements) {
+          // a nested describe is a body of its own; any other statement is read as it runs at collection
+          if (ts.isExpressionStatement(statement) && ts.isCallExpression(statement.expression) && isDescribe(statement.expression)) visit(statement.expression);
+          else visitStatement(statement);
+        }
+      }
+      return;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return found;
+}
+
+describe('a describe body reads no raw source at collection (mw-gavqez6)', () => {
+  it('sees the read of a raw directory made in a describe body, and not one made inside an it or a beforeAll', () => {
+    const bad = "describe.skipIf(!real.run)('x', () => { const book = parse(readFileSync(usfmFileOf(`${real.rawDir}/lxx`, 'gen')!, 'utf8')); it('a', () => {}); });";
+    const good = "describe.skipIf(!real.run)('x', () => { let book; beforeAll(() => { book = readFileSync(`${real.rawDir}/a`, 'utf8'); }); it('a', () => { readdirSync(real.rawDir); }); describe('y', () => { const f = readFileSync('data/lxx/align/gen.expect.json', 'utf8'); }); });";
+    const nested = "describe('x', () => { describe.skipIf(!real.run)('y', () => { const f = readdirSync(real.morpheusDir); }); });";
+    expect(collectionReads(bad)).toHaveLength(2);
+    expect(collectionReads(good)).toEqual([]);
+    expect(collectionReads(nested)).toHaveLength(1);
+  });
+
+  it('holds for every test in tests/unit', () => {
+    const reading = readdirSync('tests/unit')
+      .filter((name) => name.endsWith('.test.ts') || name.endsWith('.test.tsx'))
+      .flatMap((name) => collectionReads(readFileSync(`tests/unit/${name}`, 'utf8')).map((read) => `tests/unit/${name}: ${read}`));
+    expect(reading).toEqual([]);
+  });
+});
