@@ -270,7 +270,6 @@ function presentVowels(stem: string): string[] {
 /** The present stems (bare, with -ω) of a verb whose aorist passive stem is `stem` (the form without -ησ- or -θησ-): a vowel stem takes -ω, a consonant stem its present's consonant. `first` is the -θη- passive. */
 function passivePresents(stem: string, first: boolean): string[] {
   const last = stem.slice(-1);
-  const head = stem.slice(0, -1);
   // a present that does not look like the passive's stem (story mw-u2w5klk.470): ἐπιγνωσθήσεται is ἐπιγινώσκω, βρωθήσεται ἐσθίω; a stem in -σ- after a vowel is a vowel verb's (τελεσθήσεται, ἀκουσθήσεται)
   const irregular: string[] = [];
   if (first) for (const [tail, present] of IRREGULAR_PASSIVE_STEMS) if (stem.endsWith(tail)) irregular.push(`${stem.slice(0, -tail.length)}${present}`);
