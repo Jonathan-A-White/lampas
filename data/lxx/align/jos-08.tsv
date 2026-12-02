@@ -203,6 +203,22 @@ Jos.8:29	11	they	-		0.80
 Jos.8:29	12	over	37		0.80
 Jos.8:29	13	a	-		0.80
 Jos.8:29	14	of	-		0.80
+Jos.8:1	ok	timorous:	8		0.80
+Jos.8:7	ok	go	7		0.80
+Jos.8:9	ok	went	5		0.80
+Jos.8:9	ok	lay	10		0.80
+Jos.8:16	ok	children	4		0.80
+Jos.8:18	ok	spear	11		0.80
+Jos.8:19	ok	took	22		0.80
+Jos.8:20	ok	way	24		0.80
+Jos.8:20	ok	way.	26		0.80
+Jos.8:24	ok	children	4		0.80
+Jos.8:24	ok	slaying	6		0.80
+Jos.8:24	ok	fields,	15		0.80
+Jos.8:25	ok	were	1		0.80
+Jos.8:27	ok	children	12		0.80
+Jos.8:29	ok	remained	10		0.80
+Jos.8:29	ok	tree,	29		0.80
 Jos.8:5	fix	it shall come to pass	12		0.80
 Jos.8:5	fix	shall come forth	15		0.80
 Jos.8:14	fix	it came to pass	1		0.80
@@ -211,3 +227,25 @@ Jos.8:19	fix	came forth	11		0.80
 Jos.8:19	fix	they entered into	17,18		0.80
 Jos.8:18	fix	out his	42		0.80
 Jos.8:18	fix	and his	-		0.80
+Jos.8:4	fix	go	11		0.80
+Jos.8:4	fix	far	10		0.80
+Jos.8:5	fix	us,	21		0.80
+Jos.8:5	fix	we	-		0.80
+Jos.8:11	fix	over against	12,13		0.80
+Jos.8:11	fix	of	-		0.80
+Jos.8:14	fix	formed against him	31		0.80
+Jos.8:14	fix	it, he	-		0.80
+Jos.8:20	fix	round behind	5,6,7		0.80
+Jos.8:20	fix	longer able to	-		0.80
+Jos.8:22	fix	some being on this side,	14,15		0.80
+Jos.8:22	fix	some on that;	17,18		0.80
+Jos.8:24	fix	in Gai, and	9,11		0.80
+Jos.8:24	fix	then	30		0.80
+Jos.8:24	fix	Joshua	32		0.80
+Jos.8:24	fix	returned	31		0.80
+Jos.8:25	fix	men	8,9		0.80
+Jos.8:25	fix	of	-		0.80
+Jos.8:27	fix	as the	17,18		0.80
+Jos.8:27	fix	that	-		0.80
+Jos.8:29	fix	went down,	17		0.80
+Jos.8:29	fix	set over	37		0.80

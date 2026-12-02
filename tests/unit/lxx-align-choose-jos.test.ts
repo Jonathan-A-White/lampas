@@ -9,7 +9,9 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
 import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
-import { ALIGN_CHOICES_DIR, alignChoicesName, readModelRows } from '../../scripts/lxx/align-choose';
+import { ALIGN_CHOICES_DIR, alignChoicesName, answerOf, readModelRows } from '../../scripts/lxx/align-choose';
+import { suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
+import { OLD_TESTAMENT } from '../../scripts/lxx/report';
 import { runShip } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
@@ -174,6 +176,50 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     const spear = verse.e.findIndex((c, i) => i > hand && /\bhis\b/.test(c.t));
     expect(spear).toBeGreaterThan(hand);
     expect(verse.e[spear].g).toEqual([]);
+  });
+
+  // Story mw-u2w5klk.349.214 (folds .215, .216): Joshua 1 to 8, 13 and 16 were passed before suspect pairs were read (mw-u2w5klk.349.74), so 8:18 'spear' on γαίσῳ, 7:24 'his' on αὐτοῦ @37 and 10:33 'his' on αὐτοῦ @18 stood in the listing with no answer.
+  // Chapters 6, 7, 8 and 13 are answered here, each pair `ok` or a `fix` row; 9 to 12 have no model file yet (their pass is the story that writes it), so 10:33 is not answered by this one.
+  describe('the suspect pairs of the aligner in Joshua 6, 7, 8 and 13', () => {
+    const READ = [6, 7, 8, 13];
+    const suspects = new Map<number, ReturnType<typeof suspectPairs>>();
+    let lexicon: Lexicon;
+    let runsDir = '';
+    beforeAll(async () => {
+      runsDir = mkdtempSync(join(tmpdir(), 'lampas-lxx-jos-runs-'));
+      await runShip(['--out', runsDir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => code === 'Jos'), log: () => undefined });
+      lexicon = JSON.parse(readFileSync(join(runsDir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
+      for (const n of READ) suspects.set(n, suspectPairs(JSON.parse(readFileSync(join(runsDir, 'jos', `${n}.json`), 'utf8')) as Chapter, lexicon));
+    }, 10 * HOOK_TIMEOUT_MS);
+    afterAll(() => rmSync(runsDir, { recursive: true, force: true }), HOOK_TIMEOUT_MS);
+
+    it('has an `ok` row or a `fix` row in the chapter\'s file for every one', () => {
+      for (const n of READ) {
+        const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jos', n)), 'utf8'));
+        const open = suspects.get(n)!.filter((x) => answerOf(x, rows) === undefined).map((x) => `${x.ref} @${x.g} ${x.text}`);
+        expect(suspects.get(n)!.length, `Jos ${n} has suspect pairs`).toBeGreaterThan(0);
+        expect(open, `Jos ${n} unanswered`).toEqual([]);
+      }
+    });
+
+    it("8:18: 'spear' on γαίσῳ is read as right, an `ok` row (the lexicon does not say γαῖσος 'spear', Brenton does)", () => {
+      const spear = suspects.get(8)!.find((x) => x.ref.endsWith(':18') && x.text === 'spear');
+      expect(spear, "'spear' is a suspect pair of the aligner").toBeDefined();
+      const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jos', 8)), 'utf8'));
+      expect(answerOf(spear!, rows)).toBe('ok');
+    });
+
+    it("7:24: the 'his' of 'his sheep' renders the αὐτοῦ after πρόβατα, the 'his' of 'his tent' the αὐτοῦ after σκηνήν (the aligner had them the other way round)", () => {
+      const verse = withModel.get(7)!.verses.find((x) => x.n === 24)!;
+      const chunkOf = (re: RegExp) => verse.e.find((c) => re.test(c.t))!;
+      const sheep = chunkOf(/\bsheep\b/);
+      const tent = chunkOf(/\btent\b/);
+      const greekOf = (c: { g: number[] }): string[] => c.g.map((g) => `${g}:${verse.g[g].t.replace(/[.,;·:]+$/, '')}`);
+      expect(greekOf(sheep)).toEqual(['32:πρόβατα', '33:αὐτοῦ']);
+      expect(greekOf(tent)).toEqual(['36:σκηνὴν', '37:αὐτοῦ']);
+      expect(sheep.t).toMatch(/^his\b/);
+      expect(tent.t).toMatch(/^his\b/);
+    });
   });
 
   it('pairs the English of Joshua 3:14 "removed" with ἀπῆρεν, where a tap on "removed" opened the Verse view', () => {

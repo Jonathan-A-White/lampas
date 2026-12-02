@@ -187,6 +187,23 @@ Jos.6:26	16	his	-		0.80
 Jos.6:26	16	youngest surviving son.	50,51		0.80
 Jos.6:27	1	the	-		0.80
 Jos.6:27	2	in	10		0.80
+Jos.6:1	ok	besieged,	4		0.80
+Jos.6:1	ok	none	6		0.80
+Jos.6:1	ok	went	7		0.80
+Jos.6:7	ok	encompass	9		0.80
+Jos.6:8	ok	sound	13		0.80
+Jos.6:8	ok	loudly;	14		0.80
+Jos.6:11	ok	lodged	14		0.80
+Jos.6:13	ok	all	39		0.80
+Jos.6:15	ok	compassed	8		0.80
+Jos.6:16	ok	children	13		0.80
+Jos.6:18	ok	children	21		0.80
+Jos.6:19	ok	brass,	6		0.80
+Jos.6:23	ok	entered	1		0.80
+Jos.6:24	ok	fire	4		0.80
+Jos.6:24	ok	brass,	15		0.80
+Jos.6:25	ok	alive	11		0.80
+Jos.6:25	ok	spies	25		0.80
 Jos.6:5	fix	when they have shouted,	1,2		0.80
 Jos.6:16	fix	blew the trumpets;	5		0.80
 Jos.6:23	fix	spied out	6		0.80
@@ -194,3 +211,27 @@ Jos.6:23	fix	without	43		0.80
 Jos.6:9	fix	sounding the trumpets.	16		0.80
 Jos.6:22	fix	young men	3		0.80
 Jos.6:7	fix	go round,	7		0.80
+Jos.6:1	fix	Now	0		0.80
+Jos.6:1	fix	and none came in.	10,11		0.80
+Jos.6:12	fix	Joshua	6		0.80
+Jos.6:12	fix	rose	5		0.80
+Jos.6:13	fix	afterwards	14,15		0.80
+Jos.6:13	fix	with	-		0.80
+Jos.6:13	fix	the men of war went on,	16,17,18		0.80
+Jos.6:17	fix	to the Lord	12		0.80
+Jos.6:17	fix	all things	21,22,23		0.80
+Jos.6:18	fix	yourselves strictly	1,3		0.80
+Jos.6:18	fix	and you⌃	16		0.80
+Jos.6:21	fix	Joshua devoted	3		0.80
+Jos.6:21	fix	it to destruction,	1,2		0.80
+Jos.6:21	fix	man and woman,	11,12,13,14		0.80
+Jos.6:21	fix	young man and old,	15,16,17,19		0.80
+Jos.6:21	fix	of	-		0.80
+Jos.6:22	fix	to the	1		0.80
+Jos.6:22	fix	has.	20		0.80
+Jos.6:25	fix	Joshua saved alive	11,12		0.80
+Jos.6:25	fix	father,	9		0.80
+Jos.6:26	fix	it in his firstborn,	18,20,21,23		0.80
+Jos.6:26	fix	in his youngest son.	25,26,27,28		0.80
+Jos.6:26	fix	he laid the foundation	45,46		0.80
+Jos.6:26	fix	and he	24		0.80
