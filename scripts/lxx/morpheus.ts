@@ -303,6 +303,27 @@ function aoristPassiveImperative(raw: RawAnalysis, form?: string): boolean {
   return form === undefined || /θητε$/u.test(bareForm(form));
 }
 
+/**
+ * Lemmas Morpheus's own lexicon names wrongly, by the NFC lemma it prints (story mw-u2w5klk.477; parseAnalysis is right to take the last of the names it gives: the
+ * real cruncher prints `V e)pw/xato  aor ind act 3rd pl` for every form of ἐπέχω, and `P kata/-li/ptomai  perf part mp` for the perfect middle or passive of καταλείπω,
+ * ἐκλείπω and ὑπολείπω, a verb λίπτομαι that is none). Each is the dictionary lemma, and a verb in -ω is no deponent: voicesOf gives its perfect P or M.
+ */
+const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
+  [
+    ['ἐπώχατο', 'ἐπέχω'],
+    ['κατά-λίπτομαι', 'καταλείπω'],
+    ['ὑπό-λίπτομαι', 'ὑπολείπω'],
+    ['ἐκ-λίπτομαι', 'ἐκλείπω'],
+  ].map(([wrong, right]) => [wrong.normalize('NFC'), right.normalize('NFC')] as const),
+);
+
+/** The lemma Morpheus printed, as the dictionary has it (MORPHEUS_LEMMAS); a perfect of κατά-λίπτομαι asked of a form that begins ἐγκατ- is ἐγκαταλείπω's. */
+function morpheusLemma(lemma: string, form?: string): string {
+  const right = MORPHEUS_LEMMAS.get(lemma.normalize('NFC'));
+  if (right === 'καταλείπω'.normalize('NFC') && form && /^εγκατ/u.test(bareForm(form))) return 'ἐγκαταλείπω'.normalize('NFC');
+  return right ?? lemma;
+}
+
 function mapReading(raw: RawAnalysis, form?: string): Mapped[] | string {
   const imperative = aoristPassiveImperative(raw, form);
   const dialects = words(raw.dialects);
@@ -310,7 +331,7 @@ function mapReading(raw: RawAnalysis, form?: string): Mapped[] | string {
   const flags = words(raw.flags);
   if (flags.includes('unaugmented') && !imperative) return 'an unaugmented form';
   // Morpheus lists a middle deponent under its active -ω (πορεύω); the dictionary lemma has the -μαι voicesOf looks for (story mw-u2w5klk.372)
-  const lemma = dictionaryLemma(fromBeta(raw.lemma));
+  const lemma = dictionaryLemma(morpheusLemma(fromBeta(raw.lemma), form));
   if (!lemma) return 'no lemma';
   if (PRONOUN_LEMMAS.has(bareOf(lemma))) return 'a pronoun';
   const tokens = words(raw.features);
@@ -421,9 +442,9 @@ export const CACHE_HEADER = ['form', 'analyses'];
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
  * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again (`npm run lxx:morpheus-check -- --all` rebuilds every host's stale cache; run it on each host after the landing, then `npm run lxx:align`, whose book reports record the mapping). 1 is every file made
- * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405).
+ * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477).
  */
-export const MAPPING_VERSION = 4;
+export const MAPPING_VERSION = 5;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */

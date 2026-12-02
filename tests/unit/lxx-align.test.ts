@@ -575,7 +575,7 @@ describe('npm run lxx:ship carries the chunks to the directory', () => {
       writeFileSync(file, renderBookReport(shares, false, MAPPING_VERSION - 1));
       expect(writeBookReport(file, shares, false, false, MAPPING_VERSION)).toBe(true);
       expect(readFileSync(file, 'utf8')).toContain(`Morpheus mapping: ${MAPPING_VERSION}.`);
-      expect(() => writeBookReport(file, shares, false, false, MAPPING_VERSION - 1)).toThrow(/mapping 4.*mapping 3.*morpheus-check -- --all.*--force/s);
+      expect(() => writeBookReport(file, shares, false, false, MAPPING_VERSION - 1)).toThrow(new RegExp(`mapping ${MAPPING_VERSION}.*mapping ${MAPPING_VERSION - 1}.*morpheus-check -- --all.*--force`, 's'));
       expect(readFileSync(file, 'utf8')).toContain(`Morpheus mapping: ${MAPPING_VERSION}.`);
       expect(writeBookReport(file, shares, false, true, MAPPING_VERSION - 1)).toBe(true);
     });

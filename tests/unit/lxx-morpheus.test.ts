@@ -196,6 +196,29 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
     expect(mapped('V lu/w  aor imperat pass 2nd sg⇥⇥⇥aor_pass,reg_conj', 'λύθητι')).toEqual([nfc('λύω/V-APM-2S')]);
   });
 
+  // mw-u2w5klk.477: Morpheus's own lexicon names these lemmas wrongly (the real cruncher, `bin/cruncher -S`, on e)pe/sxon, e)pe/xei, e)pisxw/n and katalelimme/noi:
+  // `V e)pw/xato  aor ind act 3rd pl` is ἐπέχω's aorist, a form where its lemma should be, and `P kata/-li/ptomai  perf part mp` is καταλείπω's perfect passive under a verb that is none)
+  it('a lemma Morpheus names wrongly is the dictionary lemma (ἐπώχατο is ἐπέχω, κατά-λίπτομαι is καταλείπω)', () => {
+    const mapped = (segment: string, form: string) => mapAnalysis(parseAnalysis(segment.replaceAll('⇥', '\t'))!, form)?.map((m) => `${m.lemma}/${m.code}`) ?? 'unmapped';
+    expect(mapped('V e)pw/xato  aor ind act 3rd pl⇥⇥⇥aor2', 'ἐπέσχον')).toEqual([nfc('ἐπέχω/V-2AAI-3P')]);
+    expect(mapped('V e)pw/xato  pres ind act 3rd sg⇥⇥⇥w_stem,reg_conj', 'ἐπέχει')).toEqual([nfc('ἐπέχω/V-PAI-3S')]);
+    expect(mapped('P e)pw/xato  aor part act masc nom sg⇥⇥⇥aor2', 'ἐπισχών')).toEqual([nfc('ἐπέχω/V-2AAP-NSM')]);
+    // a perfect middle or passive of a verb that is no deponent is TAGNT's P or M, not the N of a lemma in -μαι
+    expect(mapped('P kata/-li/ptomai  perf part mp masc nom/voc pl⇥⇥redupl⇥perfp_p,ptw', 'καταλελιμμένοι')).toEqual([
+      nfc('καταλείπω/V-RPP-NPM'),
+      nfc('καταλείπω/V-RPP-VPM'),
+      nfc('καταλείπω/V-RMP-NPM'),
+      nfc('καταλείπω/V-RMP-VPM'),
+    ]);
+    // the compounds of the same verb, and the form's own prefix where Morpheus gave only κατά
+    expect(mapped('P kata/-li/ptomai  perf part mp masc nom/voc pl⇥⇥redupl⇥perfp_p,ptw', 'ἐγκαταλελιμμένοι')[0]).toBe(nfc('ἐγκαταλείπω/V-RPP-NPM'));
+    expect(mapped('P u(po/-li/ptomai  perf part mp masc nom/voc pl⇥⇥redupl⇥perfp_p,ptw', 'ὑπολελιμμένοι')[0]).toBe(nfc('ὑπολείπω/V-RPP-NPM'));
+    expect(mapped('P e)k-li/ptomai  perf part mp masc nom sg⇥⇥redupl⇥perfp_p,ptw', 'ἐκλελιμμένος')[0]).toBe(nfc('ἐκλείπω/V-RPP-NSM'));
+    // a lemma Morpheus names rightly, and a compound it writes with a hyphen that has no better name, stay as they are
+    expect(mapped('V e)ni_/sxu_san,e)n-i)sxu/w  aor ind act 3rd pl⇥⇥⇥aor1,reg_conj', 'ἐνίσχυσαν')).toEqual([nfc('ἐν-ἰσχύω/V-AAI-3P')]);
+    expect(mapped('V e)pixe/w  imperf ind act 3rd sg⇥attic epic⇥contr⇥evw_pr,ev_stem', 'ἐπέχει')).toEqual([nfc('ἐπιχέω/V-IAI-3S')]);
+  });
+
   it('verb, infinitive: no person or number', () => {
     expect(codes('V teleuta/w  pres inf act⇥attic⇥contr⇥aw_pr,aw_denom')).toEqual(['τελευτάω/V-PAN']);
     expect(codes('V e)ktre/fw  aor inf mid⇥⇥⇥w_stem,aor1')).toEqual(['ἐκτρέφω/V-AMN']);
