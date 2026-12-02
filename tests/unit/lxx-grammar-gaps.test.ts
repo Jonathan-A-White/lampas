@@ -1,8 +1,13 @@
 // tests/unit/lxx-grammar-gaps.test.ts — npm run lxx:grammar-gaps (scripts/lxx/grammar-gaps.ts, mw-u2w5klk.277): every parsing code of the shipped Septuagint run through the
 // paradigm tables (tableFor) and the grammar ideas, the gaps written to docs/lxx-grammar-gaps.md. A fixture of ten codes, among them the optative V-AAO-1S and
 // the vocative of the article T-VSM, which the New Testament has hardly any of and the tables hold no cell for.
-import { describe, expect, it } from 'vitest';
-import { codeGaps, collectCodes, gapsMarkdown, ideaNeeds, lexiconGaps, type ShippedChapter } from '../../scripts/lxx/grammar-gaps';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { codeGaps, collectCodes, gapsMarkdown, ideaNeeds, lexiconGaps, runGrammarGaps, type ShippedChapter } from '../../scripts/lxx/grammar-gaps';
+import { OLD_TESTAMENT } from '../../scripts/lxx/report';
+import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const word = (t: string, l: string, p: string) => ({ t, l, p });
 
@@ -73,5 +78,72 @@ describe('the Septuagint grammar check', () => {
     expect(text).toContain('Ideas the Septuagint needs');
     // a second run on the same inputs writes the same bytes
     expect(gapsMarkdown({ figures, codes: gaps, lexicon: lexiconGaps(figures, {}), ideas: ideaNeeds(figures, NEW_TESTAMENT), source: 'dist/data-lxx' })).toBe(text);
+  });
+});
+
+// mw-u2w5klk.349.79: the doc is written from the shipped chapters, and which chapters ship depends on which books have a Morpheus cache (a worktree borrows the Laptop's, lxx:link),
+// so it records the books derived without one and refuses a host whose list is another (--force writes anyway), as lxx:report does (mw-u2w5klk.349.52)
+describe('the Morpheus caches the grammar-gaps doc was written from', () => {
+  const dirs: string[] = [];
+  const tmp = (): string => {
+    const dir = mkdtempSync(join(tmpdir(), 'lxx-gaps-'));
+    dirs.push(dir);
+    return dir;
+  };
+  afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
+  const shipped = (): string => {
+    const dir = tmp();
+    mkdirSync(join(dir, 'gen'));
+    writeFileSync(join(dir, 'index.json'), JSON.stringify({ books: [{ code: 'gen', chapters: 1 }] }));
+    writeFileSync(join(dir, 'gen', '1.json'), JSON.stringify(CHAPTER));
+    return dir;
+  };
+  const ALL = OLD_TESTAMENT.map(([c]) => c.toLowerCase());
+  /** a Morpheus folder with a cache for each book of the list */
+  const caches = (books: readonly string[]): string => {
+    const dir = tmp();
+    for (const code of books) writeFileSync(join(dir, `${code}.tsv`), 'form\tanalyses\n');
+    return dir;
+  };
+  const run = (dir: string, out: string, morpheusDir: string, extra: string[] = []) => runGrammarGaps(['--dir', dir, '--out', out, ...extra], { morpheusDir });
+  const without = (books: readonly string[]): string => `Derived without a Morpheus cache: ${[...books].sort().join(', ') || 'none'}.`;
+
+  it('records the books it had no cache for, or none', () => {
+    const dir = shipped();
+    const none = join(tmp(), 'gaps.md');
+    run(dir, none, caches(ALL));
+    expect(readFileSync(none, 'utf8')).toContain('Derived without a Morpheus cache: none.');
+    const all = join(tmp(), 'gaps.md');
+    run(dir, all, tmp());
+    expect(readFileSync(all, 'utf8')).toContain(without(ALL));
+  });
+
+  it('leaves the doc as it is, naming both lists and --force, on a host with fewer caches than it was written with', () => {
+    const dir = shipped();
+    const out = join(tmp(), 'gaps.md');
+    run(dir, out, caches(ALL));
+    const before = readFileSync(out, 'utf8');
+    expect(() => run(dir, out, caches(ALL.filter((c) => c !== 'gen')))).toThrow(/without a Morpheus cache: none.*without a cache for: gen.*--force/s);
+    expect(readFileSync(out, 'utf8')).toBe(before);
+  });
+
+  it('writes over a doc written without caches the host now has; a second run on the same caches changes nothing', () => {
+    const dir = shipped();
+    const out = join(tmp(), 'gaps.md');
+    run(dir, out, tmp());
+    expect(readFileSync(out, 'utf8')).toContain(without(ALL));
+    expect(run(dir, out, caches(ALL)).changed).toBe(true);
+    const written = readFileSync(out, 'utf8');
+    expect(written).toContain('Derived without a Morpheus cache: none.');
+    expect(run(dir, out, caches(ALL)).changed).toBe(false);
+    expect(readFileSync(out, 'utf8')).toBe(written);
+  });
+
+  it('--force writes a host with fewer caches anyway and records its list', () => {
+    const dir = shipped();
+    const out = join(tmp(), 'gaps.md');
+    run(dir, out, caches(ALL));
+    run(dir, out, caches(ALL.filter((c) => c !== 'gen')), ['--force']);
+    expect(readFileSync(out, 'utf8')).toContain('Derived without a Morpheus cache: gen.');
   });
 });
