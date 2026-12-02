@@ -12,6 +12,7 @@ mw-irpgqi.4 reuse what the last section says and add nothing this file does not 
 - [Duplicates mw-irpgqi.2 removes](#duplicates-mw-irpgqi2-removes)
 - [What mw-irpgqi.3 must reuse](#what-mw-irpgqi3-must-reuse)
 - [What mw-irpgqi.4 must reuse](#what-mw-irpgqi4-must-reuse)
+- [The pure core is learn-kit/table's (mw-g2cslw4.2)](#the-pure-core-is-learn-kittables-mw-g2cslw42)
 
 <!-- /toc -->
 
