@@ -297,39 +297,6 @@ export function ChapterPicker({
             />
           </form>
         )}
-        {book ? null : (
-          // the Old Testament's order (mw-fnvjof.17.373): pinned under the search, so it is in reach whatever place the list was centred on
-          <div data-ot-order className="flex shrink-0 items-center gap-2 px-4 pt-2">
-            <span id="ot-order-label" className="shrink-0 text-sm text-muted">
-              Old Testament order
-            </span>
-            <div role="group" aria-labelledby="ot-order-label" className="flex min-w-0 flex-1 rounded-lg border border-line p-0.5">
-              {(['christian', 'jewish'] as const).map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  data-ot-order-choice={o}
-                  aria-pressed={order === o}
-                  onClick={() => chooseOrder(o)}
-                  className={`min-h-11 flex-1 rounded-md px-2 text-base font-medium ${order === o ? 'bg-accent text-accent-fg' : 'text-fg'}`}
-                >
-                  {o === 'christian' ? 'Christian' : 'Jewish'}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              data-ot-order-info
-              aria-label="About the two orders"
-              onClick={() => setInfo(true)}
-              className="flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-lg text-base font-medium text-accent"
-            >
-              <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full border border-accent text-sm">
-                i
-              </span>
-            </button>
-          </div>
-        )}
         <div
           ref={box}
           data-testid="chapter-picker-box"
@@ -339,6 +306,40 @@ export function ChapterPicker({
             <Chapters code={book} current={current} last={lastRead[book]} marks={marks} onPick={(n) => pick(n)} />
           ) : (
             <>
+          {/* the Old Testament's order (mw-fnvjof.17.373): at the top of the list, not pinned, so a phone turned sideways or at 200% text keeps its list (mw-fnvjof.17.379);
+              two lines: the label with the (i), then the toggle across the sheet, as 'Christian' and 'Jewish' at 200% do not fit beside them */}
+          <div data-ot-order className="mb-3">
+            <div className="flex items-center gap-2">
+              <span id="ot-order-label" className="min-w-0 flex-1 text-sm text-muted">
+                Old Testament order
+              </span>
+              <button
+                type="button"
+                data-ot-order-info
+                aria-label="About the two orders"
+                onClick={() => setInfo(true)}
+                className="flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-lg text-base font-medium text-accent"
+              >
+                <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full border border-accent text-sm">
+                  i
+                </span>
+              </button>
+            </div>
+            <div role="group" aria-labelledby="ot-order-label" className="flex rounded-lg border border-line p-0.5">
+              {(['christian', 'jewish'] as const).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  data-ot-order-choice={o}
+                  aria-pressed={order === o}
+                  onClick={() => chooseOrder(o)}
+                  className={`min-h-11 min-w-0 flex-1 rounded-md px-2 text-base font-medium ${order === o ? 'bg-accent text-accent-fg' : 'text-fg'}`}
+                >
+                  {o === 'christian' ? 'Christian' : 'Jewish'}
+                </button>
+              ))}
+            </div>
+          </div>
               {preface ? (
                 <button
                   type="button"
