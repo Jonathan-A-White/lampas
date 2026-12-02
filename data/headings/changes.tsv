@@ -1,0 +1,13 @@
+# The Old Testament's section headings are the Berean Standard Bible tables' (column 13 'Hdg', https://berean.bible/licensing.htm), kept as the table has them.
+# This file is the one place we change one: one row for each change, with its why. scripts/data-build-ot.ts applies it after the table's column is read,
+# so the stock headings stay the BSB's and every tweak is here, readable, and one day shareable (docs/data.md 'Heading changes').
+#
+# Columns, separated by a tab:
+#   ref     the verse the stock heading stands before, as the table writes it ('Isaiah 4:1'; 'Psalm' is 'Psalms')
+#   change  move | rename | add | remove
+#   from    the stock heading at ref, word for word (empty for add). The build STOPS, naming the row, when the table no longer has it: the source changed under the row.
+#   to      move: the verse it goes before, in the same chapter ('Isaiah 4:2'); rename and add: the new heading; remove: empty
+#   why     one sentence, always: why the BSB's place or words are not the ones we show
+# A line that starts with # and a blank line are skipped.
+ref	change	from	to	why
+Isaiah 4:1	move	A Remnant in Zion	Isaiah 4:2	Isaiah 4:1 closes the judgement on the daughters of Zion that begins at 3:16: seven women taking hold of one man for want of husbands is the last consequence of the men fallen in battle (3:25-26), and the promise to the remnant begins at 4:2, 'In that day the Branch of the LORD shall be beautiful and glorious'. The ESV and the NIV also put their heading before 4:2 (the NASB puts it before 4:1, as the BSB does).
