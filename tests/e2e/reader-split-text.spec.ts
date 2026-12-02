@@ -394,6 +394,35 @@ test('Link on the dock follows the main pane to another chapter; Link off it sta
   await expect(page.locator('[data-dock-text][data-dock-place="gen/14"]')).toBeAttached();
 });
 
+// A map docked from the Split sheet of a parted dock is the map of the chapter the sheet names (mw-fnvjof.17.378): with the Link off and the main pane in Ezra 1, the dock's name opens 'Beside Genesis 14', and the
+// map chosen there stays in Genesis 14 instead of following the passage to "No map for Ezra 1".
+test('Link off, the dock\'s name opens "Beside Genesis 14": A map and its Split dock the Genesis 14 map, which stays while the main pane moves on', async ({ page }) => {
+  await page.route(/^https:\/\/biblemapper\.com\//, (route) => route.fulfill({ contentType: 'image/svg+xml', body: PICTURE }));
+  await dockTheEnglish(page);
+  await link(page).click();
+  await expect(link(page)).toHaveAttribute('aria-pressed', 'false');
+  await chooseBook(page, 'Genesis 14', 'Ezra 1');
+  await expect(dockTitle(page)).toHaveText('Septuagint · English · Genesis 14');
+
+  await page.locator('[data-dock-handle]').getByRole('button', { name: /^Septuagint · English/ }).click();
+  const chooser = page.getByRole('dialog', { name: 'Beside Genesis 14' });
+  await expect(chooser).toBeVisible();
+  await chooser.getByRole('button', { name: /^A map/ }).click();
+  const maps = page.getByRole('dialog', { name: 'Maps for Genesis 14' });
+  await expect(maps).toBeVisible();
+  await maps.getByRole('button', { name: /The Battle at the Valley of Siddim/ }).click();
+  const map = page.getByRole('dialog', { name: 'The Battle at the Valley of Siddim' });
+  await map.getByTestId('maps-handle').getByRole('button', { name: 'Split', exact: true }).click();
+  await expect(map).toBeHidden();
+  // the passage is still Ezra 1, and the dock holds the map of Genesis 14, not "No map for Ezra 1"
+  await expect(page.getByRole('heading', { name: 'Ezra 1', level: 1 })).toBeVisible();
+  await expect(dockTitle(page)).toHaveText('The Battle at the Valley of Siddim');
+
+  // the main pane moves on: the map stays
+  await chooseBook(page, 'Ezra 1', 'Ezra 2');
+  await expect(dockTitle(page)).toHaveText('The Battle at the Valley of Siddim');
+});
+
 test('with the Link off the dock keeps its own scroll place while the main pane moves on, and a reload keeps the Link off and reopens the dock on the main pane\'s place', async ({ page }) => {
   await dockTheEnglish(page);
   await link(page).click();
