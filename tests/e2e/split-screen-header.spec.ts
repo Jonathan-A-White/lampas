@@ -63,15 +63,20 @@ const apart = (a: Box, b: Box) => a.x + a.width <= b.x + 0.5 || b.x + b.width <=
 
 /** Gives the phone a Goal (his had one: its chip is the widest of the row), through raw IndexedDB as the app wrote it. */
 async function giveGoal(page: Page) {
+  await giveSettings(page, { goal: '1 John 1:1' });
+}
+
+/** Writes settings through raw IndexedDB as the app wrote them. */
+async function giveSettings(page: Page, values: Record<string, string>) {
   await page.evaluate(
-    () =>
+    (given) =>
       new Promise<void>((resolve, reject) => {
         const open = indexedDB.open('lampas');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
           const db = open.result;
           const tx = db.transaction('settings', 'readwrite');
-          tx.objectStore('settings').put({ key: 'goal', value: '1 John 1:1' });
+          for (const [key, value] of Object.entries(given)) tx.objectStore('settings').put({ key, value });
           tx.oncomplete = () => {
             db.close();
             resolve();
@@ -79,6 +84,7 @@ async function giveGoal(page: Page) {
           tx.onerror = () => reject(tx.error);
         };
       }),
+    values,
   );
 }
 
@@ -120,6 +126,38 @@ for (const size of SIZES) {
     const headingTop = (await heading.boundingBox())!.y;
     expect(headingTop - lowest, 'the gap between the last control and the section heading').toBeLessThan(24);
 
+  });
+}
+
+// A split whose Link is off and whose passage has moved on (mw-fnvjof.17.377): the dock's handle row names the book it holds ('English · Genesis 14') and, at every window size, its name, Link and Close stay inside the
+// window and clear of each other, and the Reader's own header is as it was.
+for (const size of SIZES.filter((one) => !one.hide && one.height >= 390)) {
+  test(`a parted split's handle row names its book and its controls overlap nothing at ${size.width} x ${size.height} (${size.name})`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await openUnlocked(page);
+    await page.goto('/#/?b=gen&c=14');
+    await expect(page.locator('[data-verse="1"]')).toBeAttached();
+    await giveSettings(page, { readerSplit: 'on', splitText: 'english' });
+    await page.reload();
+    const handle = page.locator('[data-dock-handle]');
+    await expect(handle.locator('[data-dock-title]')).toHaveText('English');
+    await handle.getByRole('button', { name: 'Link', exact: true }).click();
+    await expect(handle.getByRole('button', { name: 'Link', exact: true })).toHaveAttribute('aria-pressed', 'false');
+    await page.evaluate(() => {
+      window.location.hash = '#/?b=ezr&c=1';
+    });
+    await expect(page.getByRole('heading', { name: 'Ezra 1', level: 1 })).toBeVisible();
+    await expect(handle.locator('[data-dock-title]')).toHaveText('English · Genesis 14');
+    const boxes: Box[] = [];
+    for (const [name, locator] of [['name', handle.locator('[data-dock-title]')], ['Link', handle.getByRole('button', { name: 'Link', exact: true })], ['Close', handle.getByRole('button', { name: 'Close', exact: true })]] as const) {
+      const r = (await locator.boundingBox())!;
+      boxes.push({ name: `dock: ${name}`, x: r.x, y: r.y, width: r.width, height: r.height });
+    }
+    for (const box of boxes) expect(within(box, size), `${box.name} is inside the window`).toBe(true);
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) expect(apart(boxes[i], boxes[j]), `${boxes[i].name} and ${boxes[j].name} do not overlap`).toBe(true);
+    }
+    await shot(page, `split-screen-header-parted-${size.name}`);
   });
 }
 
