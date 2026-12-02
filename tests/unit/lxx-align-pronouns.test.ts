@@ -163,3 +163,25 @@ describe('alignChapter: the stage runs after the aligner', () => {
     }
   });
 });
+
+// mw-u2w5klk.349.221: Brenton writes "our's" (Gen 31:16, 'all the wealth shall be our's', ἡμῖν); lettersOf takes the 's off, so it read as 'our' (a genitive) and let go of the dative ἡμῖν
+describe('settlePronouns: the absolute possessives', () => {
+  it("keeps \"our's\" on ἡμῖν (P-1DP), and \"ours?\" on a dative or genitive of the first person plural", () => {
+    for (const english of ["our's", 'ours?', 'ours']) {
+      const v = verseOf([word('ἡμῖν', 'ἐγώ', 'P-1DP'), word('ἔσται', 'εἰμί', 'V-FMI-3S')], [chunk(english, [0]), chunk('shall be', [1])]);
+      expect(settlePronouns(v)).toBe(v);
+    }
+  });
+
+  it("still lets go of \"our's\" on a Greek word of another person or number", () => {
+    const v = verseOf([word('ὑμῖν', 'σύ', 'P-2DP'), word('ἔσται', 'εἰμί', 'V-FMI-3S')], [chunk("our's", [0]), chunk('shall be', [1])]);
+    expect(held(settlePronouns(v), "our's")).toEqual([]);
+  });
+
+  it.each([
+    ['ours', 'P-1DP', true], ['ours', 'P-1GP', true], ['ours', 'P-1AP', false], ['ours', 'P-1DS', false], ['yours', 'P-2DP', true], ['yours', 'P-2NP', false],
+    ['hers', 'P-DSF', true], ['hers', 'P-NSF', false], ['theirs', 'P-GPM', true], ['theirs', 'P-DSM', false],
+  ] as Array<[string, string, boolean]>)("lets '%s' stand for %s: %s", (english, parse, fits) => {
+    expect(pronounFits(parse, english)).toBe(fits);
+  });
+});
