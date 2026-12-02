@@ -163,7 +163,7 @@ describe.skipIf(!real.run)('the real chapters with the model pass and the fix ro
     shippedDir = dir;
     // the chapters of the Tester's four taps (mw-u2w5klk.349.4)
     for (const n of new Set(TAPS.map((t) => t[0]))) chapters.set(n, JSON.parse(readFileSync(join(dir, 'gen', `${n}.json`), 'utf8')) as Chapter);
-    stale = log.filter((l) => /model pass/.test(l) && /stale|kept/.test(l));
+    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
