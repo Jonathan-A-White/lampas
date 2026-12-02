@@ -1,5 +1,5 @@
 // Verse numbers (Settings > Reading, mw-fnvjof.17.375): how an Old Testament verse is numbered. Christian, the default, is Lampas's own (the English Bible's); Jewish is the Hebrew Bible's (the Masoretic
-// numbering, src/data/hebrewVerse.ts): Malachi 4:1-6 reads 3:19-24, a Psalm's title counts as verses, Joel 3 is 4. The New Testament and the Septuagint are never renumbered. PROVISIONAL: the Governor confirms the choices.
+// numbering, src/data/hebrewVerse.ts): Malachi 4:1-6 reads 3:19-24, a Psalm's title counts as verses, Joel 3 is 4. The New Testament and the Septuagint are never renumbered.
 import { defineSetting } from '../define';
 
 export type VerseNumbers = 'christian' | 'jewish';
