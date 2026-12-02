@@ -526,10 +526,14 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
   });
 
   it('holds out the endings Greek declines: -ς, -ν after a vowel with no acute on it, a vowel with no acute, a circumflex, a word of two letters', () => {
-    // the layers hold them out; the listing (complete.ts, mw-u2w5klk.380) offers a name in -ς its nominative beside, and no other of them a reading
+    // the layers hold them out; the listing (complete.ts, mw-u2w5klk.380) offers a name in -ς its nominative beside, and (mw-u2w5klk.461) a name in a Greek oblique ending its nominative; Ὤ no reading
     const layers = (ref: string): DerivedWord | PendingWord => [...got.beforeCheck.derived, ...got.beforeCheck.pending].find((w) => w.ref === ref)!;
     for (const display of ['Βαναίας', 'Γοδολίαν', 'Μειχαία', 'Μωσῇ', 'Ὤ']) expect(layers(at(display)).candidates, display).toEqual([]);
-    for (const display of ['Γοδολίαν', 'Μωσῇ', 'Ὤ']) expect(outOf(got, at(display)).candidates, display).toEqual([]);
+    expect(outOf(got, at('Ὤ')).candidates).toEqual([]);
+    // Γοδολίαν and Μωσῇ are oblique cases of a Greek-declined name (story mw-u2w5klk.461): its nominative as the lemma, beside, never settling
+    expect(outOf(got, at('Γοδολίαν')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toContain(nfc('Γοδολίας N-ASM'));
+    expect(outOf(got, at('Μωσῇ')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toContain(nfc('Μωσῆς N-DSM'));
+    for (const display of ['Γοδολίαν', 'Μωσῇ']) expect(outOf(got, at(display)).candidates.every((c) => c.beside === true), display).toBe(true);
     // Μειχαία is a case of the name Μειχαίας (story mw-u2w5klk.448): beside, never settling
     expect(outOf(got, at('Μειχαία')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toContain(nfc('Μειχαίας N-GSM'));
     expect(outOf(got, at('Μειχαία')).candidates.every((c) => c.beside === true)).toBe(true);
@@ -1386,6 +1390,30 @@ describe('the cases a name, an adjective and a letter numeral have that the list
   it('offers a name in -ις/-ιδος its genitive under the nominative: Ἰσραηλίτιδος (2Sa.3:2#17), Γαλααδείτιδος (2Sa.2:4#27)', () => {
     expect(listed('Ἰσραηλίτιδος', [], named)).toEqual(expect.arrayContaining([nfc('Ἰσραηλίτις N-GSF'), nfc('Ἰσραηλίτις N-GSM')]));
     expect(listed('Γαλααδείτιδος', [], named)).toContain(nfc('Γαλααδείτις N-GSF'));
+  });
+
+  it('offers a Greek-declined name its oblique case under the nominative lemma: Μωσῇ (Exo.12:28#11), Μωσῆν (Exo.33:9#23), Φερεζαῖον (Exo.23:23#17), Γοδολίαν, Σεδεκίαν, Ἀζαρίου, Ἁγγαίου (story mw-u2w5klk.461)', () => {
+    const want: Array<[string, string[]]> = [
+      ['Μωσῇ', ['Μωσῆς N-DSM']],
+      ['Μωσῆν', ['Μωσῆς N-ASM']],
+      ['Φερεζαῖον', ['Φερεζαῖος N-ASM']],
+      ['Γοδολίαν', ['Γοδολίας N-ASM']],
+      ['Σεδεκίαν', ['Σεδεκίας N-ASM']],
+      ['Ἀζαρίου', ['Ἀζαρίας N-GSM']],
+      ['Ἁγγαίου', ['Ἁγγαῖος N-GSM']],
+      ['Ἰούδαν', ['Ἰούδας N-ASM']],
+      ['Ἁγγαίῳ', ['Ἁγγαῖος N-DSM']],
+    ];
+    for (const [form, readings] of want) {
+      const got = listed(form, [], named);
+      for (const r of readings) expect(got, form).toContain(nfc(r));
+    }
+    // beside, never settling; and none for a form in lower case or in a clause's first place
+    const one = completeReadings([{ ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] } as PendingWord], () => nfc('Μωσῇ'), undefined, parser, named)[0];
+    expect(one.candidates.length).toBeGreaterThan(0);
+    expect(one.candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
+    expect(listed('μωσῇ', [], named)).toEqual([]);
+    expect(formNameReadings(nfc('Μωσῆς'))).toEqual(expect.arrayContaining([{ lemma: nfc('Μωσῆς'), morph: 'N-NSM' }]));
   });
 
   it('offers a name in -είς, -ούς, -ης its cases when it does not decline: Ἰαβείς (1Sa.11:1#21, Jdg.21:8#24), Ἀγχούς (1Sa.27:10#14), Ἀμείς (1Sa.25:44#14), Σελλής (2Sa.3:15#14)', () => {
