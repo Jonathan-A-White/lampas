@@ -936,6 +936,42 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
         expect(got.chosen.map((w) => `${w.lemma} ${w.morph}`)).toEqual([ship]);
       }
     });
+
+    it.each([
+      ['μοῦ', 'ἐγώ P-1GS'],
+      ['μου', 'ἐγώ P-1GS'],
+      ['σοῦ', 'σύ P-2GS'],
+      ['σου', 'σύ P-2GS'],
+      ['μοί', 'ἐγώ P-1DS'],
+      ['μοι', 'ἐγώ P-1DS'],
+      ['σοί', 'σύ P-2DS'],
+      ['σοι', 'σύ P-2DS'],
+      ['με', 'ἐγώ P-1AS'],
+      ['σέ', 'σύ P-2AS'],
+    ])('%s, the short form of ἐγώ or σύ in an accent TAGNT has no row for, lists %s beside the candidates it has (mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής N-GSM)', (form, reading) => {
+      const [got] = completeReadings(
+        [pend('1Sa.22:23#12', [cand('μοῦ', 'P-1NS', { support: 1 }), cand('μοῦ', 'P-2NS', { support: 1 }), cand('μοῦ', 'P-NSM', { support: 1 })], ['not in the New Testament: for the parser'])],
+        forms({ '1Sa.22:23#12': form }),
+      );
+      expect(shown(got)).toContain(`${reading}+`);
+      expect(shown(got).filter((s) => s.startsWith(reading))).toHaveLength(1);
+      // beside, so a word whose other candidates it does not change keeps them
+      expect(shown(got).slice(0, 3)).toEqual([`μοῦ P-1NS`, `μοῦ P-2NS`, `μοῦ P-NSM`]);
+    });
+
+    it('does not offer the pronoun twice where the listing has it (TAGNT’s possessive code listed as P-1GS, or the reading already beside), and not for another word', () => {
+      const [a, b, c] = completeReadings(
+        [
+          pend('a', [cand('ἐγώ', 'S-1SGSN', { support: 111 }), cand('ἐμός', 'S-1SGSN', { support: 3 })]),
+          pend('b', [cand('ἐγώ', 'P-1GS', { support: 9 })]),
+          pend('c', [cand('μῆνις', 'N-NSF', { support: 2 })]),
+        ],
+        forms({ a: 'μου', b: 'μοῦ', c: 'μενοῦ' }),
+      );
+      expect(a.candidates.map((x) => `${x.lemma} ${x.morph} ${x.support}`)).toEqual(['ἐγώ P-1GS 111', 'ἐμός S-1SGSN 3']);
+      expect(b.candidates.map((x) => `${x.lemma} ${x.morph} ${x.support}`)).toEqual(['ἐγώ P-1GS 9']);
+      expect(shown(c)).toEqual(['μῆνις N-NSF']);
+    });
   });
 
   describe('the ending rules’ candidates (parse) with a lexicon that has an invented headword and a lemma with no part of speech', () => {

@@ -28,6 +28,7 @@
 //      (a prefixed compound Morpheus writes with a hyphen, a form it gives as a lemma, a stem's other ending, TAGNT's φαγεῖν for ἐσθίω, a common word under a name): the reading is `hidden`, still a candidate for a choice an
 //      earlier session wrote, not printed in the listing (pending.ts); the readings the form really has are added beside by `paradigmReadings` (an augmented compound, an aorist subjunctive, ὅδε, a third-declension genitive plural) and,
 //      in `completeReadings`, a noun in the article's gender and a name's own spelling beside the New Testament's other person.
+//  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -42,7 +43,17 @@ export const VIA_NOMINATIVE = 'the nominative beside the vocative: the same form
 export const VIA_VOCATIVE = 'the vocative beside the nominative: the same form in the plural and in the neuter';
 export const VIA_FEMININE = 'the feminine beside the masculine: the Septuagint writes this noun feminine';
 export const VIA_PRONOUN = 'the personal pronoun for the possessive code: TAGNT tags the stressed and the weak form of the genitive as the possessive';
-export const VIA_NEUTER_PLURAL = 'the neuter plural nominative beside the accusative: the same form';
+export const VIA_SHORT_PRONOUN = 'the short form of the personal pronoun (μου, μοι, με, σου, σοι, σε): the same letters in any accent';
+/** The short forms of ἐγώ and σύ by their bare letters (no accent, final sigma σ): the lemma and the parsing the form has. */
+const SHORT_PRONOUNS: ReadonlyMap<string, readonly [string, string]> = new Map<string, readonly [string, string]>([
+  ['μου', ['ἐγώ'.normalize('NFC'), 'P-1GS']],
+  ['μοι', ['ἐγώ'.normalize('NFC'), 'P-1DS']],
+  ['με', ['ἐγώ'.normalize('NFC'), 'P-1AS']],
+  ['σου', ['σύ'.normalize('NFC'), 'P-2GS']],
+  ['σοι', ['σύ'.normalize('NFC'), 'P-2DS']],
+  ['σε', ['σύ'.normalize('NFC'), 'P-2AS']],
+]);
+export const VIA_NEUTER_PLURAL ='the neuter plural nominative beside the accusative: the same form';
 export const VIA_INDECLINABLE = 'an indeclinable noun: the same form in every case';
 export const VIA_NEUTER_ON = 'a neuter in -ον that TBESG heads with -ος: the neuter is the lemma in -ον';
 export const VIA_TWO_ENDING = 'the feminine of an adjective with two endings: the masculine form';
@@ -967,6 +978,14 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       if (!lemma) continue;
       for (const cng of cases) if (!owned(lemma, `A-${cng}`)) out.push(beside(lemma, `A-${cng}`, VIA_UPSILON_ADJECTIVE));
     }
+  }
+  // the short forms of ἐγώ and σύ (story mw-u2w5klk.430): TAGNT has rows for μου, μοι, σου, σοι as it writes them, and a Septuagint accent (μοῦ, σοί, σέ) finds only
+  // what TAGNT's lemmas of that spelling are (1Sa.22:23#12 μοῦ: P-1NS, P-2NS, P-NSM and μής), so the pronoun's own reading is added beside them
+  const short = SHORT_PRONOUNS.get(letters);
+  if (short) {
+    const [lemma, morph] = short;
+    // already listed as it is (ἐγώ P-1GS), or as TAGNT's possessive code of it, which `personal` lists as that
+    if (!out.some((c) => c.lemma.normalize('NFC') === lemma && (c.morph === morph || pronounCode(c.lemma, c.morph) === morph))) out.push(beside(lemma, morph, VIA_SHORT_PRONOUN));
   }
   return out;
 }
