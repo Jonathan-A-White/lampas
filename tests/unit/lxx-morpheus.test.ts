@@ -25,6 +25,7 @@ import {
   voicesOf,
   cacheText,
   MAPPING_VERSION,
+  MORPHEUS_LEMMAS,
   type MorpheusEngine,
 } from '../../scripts/lxx/morpheus';
 import { completeReadings, NOTE_COMPLETED } from '../../scripts/lxx/complete';
@@ -217,6 +218,52 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
     // a lemma Morpheus names rightly, and a compound it writes with a hyphen that has no better name, stay as they are
     expect(mapped('V e)ni_/sxu_san,e)n-i)sxu/w  aor ind act 3rd pl⇥⇥⇥aor1,reg_conj', 'ἐνίσχυσαν')).toEqual([nfc('ἐν-ἰσχύω/V-AAI-3P')]);
     expect(mapped('V e)pixe/w  imperf ind act 3rd sg⇥attic epic⇥contr⇥evw_pr,ev_stem', 'ἐπέχει')).toEqual([nfc('ἐπιχέω/V-IAI-3S')]);
+  });
+
+  // mw-u2w5klk.494 (a fold of .374 and .483): the lemmas below are Morpheus's own, from the real cruncher (`bin/cruncher -S` on a)postai/h, a)nista=|, kateli/phsan, e)ceraunh/sei and a)peppoih/sw),
+  // and each is repaired in MORPHEUS_LEMMAS, one MAPPING_VERSION for all
+  describe('Morpheus names a verb by a later principal part, a made-up verb or a hyphenated compound TBESG has none of (MORPHEUS_LEMMAS)', () => {
+    const mapped = (segment: string, form: string) => mapAnalysis(parseAnalysis(segment.replaceAll('⇥', '\t'))!, form)?.map((m) => `${m.lemma}/${m.code}`).sort() ?? 'unmapped';
+
+    it('a later principal part: ἀποσταίη is ἀφίστημι (Morpheus lists it under ἀφεστήξω, Job 31:22)', () => {
+      expect(mapped('V a)festh/cw  aor opt act 3rd sg⇥⇥⇥ami_aor', 'ἀποσταίη')).toEqual([nfc('ἀφίστημι/V-2AAO-3S')]);
+      expect(mapped('P a)festh/cw  perf part act masc acc sg⇥⇥redupl⇥perfa_k', 'ἀφεστηκότα')[0]).toBe(nfc('ἀφίστημι/V-RAP-ASM'));
+    });
+
+    it('a made-up verb is the dictionary verb: κατά-λιπάω is καταλείπω, ἀνά-ἱστάω is ἀνίστημι, ἐκ-ἐραυνάω is ἐξερευνάω', () => {
+      expect(mapped('V kata/-lipa/w  aor ind act 3rd pl⇥attic ionic⇥⇥aor1,aw_denom', 'κατελίπησαν')).toEqual([nfc('καταλείπω/V-AAI-3P')]);
+      expect(mapped('V a)na/-i(sta/w  pres subj act 3rd sg⇥⇥comp_only contr⇥aw_pr,a_stem', 'ἀνιστᾷ')).toEqual([nfc('ἀνίστημι/V-PAI-3S'), nfc('ἀνίστημι/V-PAS-3S')]);
+      expect(mapped('V e)k-e)rauna/w  fut ind act 3rd sg⇥attic ionic⇥⇥reg_fut,aw_denom', 'ἐξεραυνήσει')).toEqual([nfc('ἐξερευνάω/V-FAI-3S')]);
+    });
+
+    it('a verb that is none, under a form it does not belong to, is no reading at all (ἐπί-οἰάω for ἀπεποιήσω)', () => {
+      expect(mapped('V e)pi/-oi)a/w  aor subj act 1st sg⇥⇥⇥aor1,aw_denom', 'ἀπεποιήσω')).toBe('unmapped');
+    });
+
+    it('a name Morpheus lists as a plural (-pl) is the name: Ἀστάρτη, not Ἀστάρτη-πλ', () => {
+      expect(mapped('N *)asta/rth-pl  fem dat pl⇥⇥⇥h_hs', 'Ἀστάρταις')).toEqual([nfc('Ἀστάρτη/N-DPF')]);
+    });
+
+    it('a hyphenated compound TBESG has when joined stays as Morpheus prints it', () => {
+      expect(mapped('V e)n-i)sxu/w  aor ind act 3rd pl⇥⇥⇥aor1,reg_conj', 'ἐνίσχυσαν')).toEqual([nfc('ἐν-ἰσχύω/V-AAI-3P')]);
+    });
+
+    it('the table names no wrong lemma twice over: no repair is itself repaired, none leaves a hyphen a verb of its own could drop, and no choices row names a lemma it repairs', () => {
+      for (const [wrong, right] of MORPHEUS_LEMMAS) {
+        expect(MORPHEUS_LEMMAS.has(right), `${wrong} -> ${right} is repaired again`).toBe(false);
+        expect(right === wrong, `${wrong} is its own repair`).toBe(false);
+      }
+      const named: string[] = [];
+      for (const dir of ['data/lxx/choices', 'data/lxx/recheck']) {
+        for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsv'))) {
+          for (const line of readFileSync(join(dir, file), 'utf8').split('\n')) {
+            const lemma = line.split('\t')[2]?.normalize('NFC');
+            if (lemma && MORPHEUS_LEMMAS.has(lemma)) named.push(`${dir}/${file}: ${line.split('\t')[0]} ${lemma}`);
+          }
+        }
+      }
+      expect(named, 'a choices row that names the lemma Morpheus got wrong would be refused once the cache is rebuilt: write the repair').toEqual([]);
+    });
   });
 
   it('verb, infinitive: no person or number', () => {
