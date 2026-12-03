@@ -183,7 +183,7 @@ Psa.118:67#10	N-ASN	λόγιον		0.80
 Psa.118:68#12	T-APN	ὁ		0.80	
 Psa.118:68#13	N-APN	δικαίωμα		0.80	
 Psa.118:69#5	A-GPM	ὑπερήφανος		0.80	
-Psa.118:69#12	V-FAI-1S	ἐκ-ἐραυνάω		0.80	
+Psa.118:69#12	V-FAI-1S	ἐξερευνάω		0.80	
 Psa.118:70#3	N-NSN	γάλα	unsure	0.50	model: unsure
 Psa.118:70#6	P-GPM	αὐτός		0.80	
 Psa.118:71#1	A-NSN	ἀγαθός		0.80	
@@ -295,7 +295,7 @@ Psa.118:114#4	N-NSM	ἀντιλήμπτωρ	guess	0.40	guess: the model answered
 Psa.118:115#1	V-AAM-2P	ἐκκλίνω		0.80	
 Psa.118:115#3	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
 Psa.118:115#5	V-PNP-NPM	πονηρεύομαι		0.80	
-Psa.118:115#7	V-FAI-1S	ἐκ-ἐραυνάω		0.80	
+Psa.118:115#7	V-FAI-1S	ἐξερευνάω		0.80	
 Psa.118:116#1	V-2ADM-2S	ἀντιλαμβάνω		0.80	
 Psa.118:116#3	T-ASN	ὁ		0.80	
 Psa.118:116#4	N-ASN	λόγιον		0.80	

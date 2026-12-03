@@ -192,7 +192,7 @@ Exo.28:8#6	R-NSN	ὅς, ἥ		0.80
 Exo.28:8#9	P-DSN	αὐτός	unsure	0.50	model: unsure
 Exo.28:8#14	P-GSN	αὐτός	unsure	0.50	model: unsure
 Exo.28:8#23	A-GSN	κόκκινος		0.80	
-Exo.28:8#24	V-RPP-GSN	διά-νέω		0.80	
+Exo.28:8#24	V-RPP-GSN	διανήθω		0.80	
 Exo.28:8#27	V-RPP-GSF	κλώθω		0.80	
 Exo.28:9#2	V-FDI-2S	λαμβάνω		0.80	
 Exo.28:9#9	V-FAI-2S	γλύφω		0.80	
@@ -339,7 +339,7 @@ Exo.28:29#5	N-ASN	λῶμα		0.80
 Exo.28:29#8	ADV	κάτωθεν		0.80	
 Exo.28:29#11	N-GSF	ῥόα		0.80	
 Exo.28:29#18	A-GSN	κόκκινος		0.80	
-Exo.28:29#19	V-RPP-GSN	διά-νέω		0.80	
+Exo.28:29#19	V-RPP-GSN	διανήθω		0.80	
 Exo.28:29#22	V-RPP-GSF	κλώθω		0.80	
 Exo.28:29#29	T-ASN	ὁ		0.80	
 Exo.28:29#30	P-ASN	αὐτός		0.80	

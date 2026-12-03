@@ -473,7 +473,7 @@ Psa.140:4#9	T-GSN	ὁ		0.80
 Psa.140:4#10	V-PNN	προφασίζομαι		0.80	
 Psa.140:4#11	N-APF	πρόφασις		0.80	
 Psa.140:4#16	V-PNP-DPM	ἐργάζομαι		0.80	
-Psa.140:4#21	V-AAS-1S	σύν-δοιάζω	unsure	0.50	model: unsure
+Psa.140:4#21	V-AAS-1S	συνδυάζω	unsure	0.50	model: unsure
 Psa.140:4#23	T-GPM	ὁ		0.80	
 Psa.140:4#24	A-GPM	ἐκλεκτός		0.80	
 Psa.140:4#25	P-GPM	αὐτός		0.80	

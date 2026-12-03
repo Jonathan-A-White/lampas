@@ -117,7 +117,7 @@ Jdg.5:20#8	P-GPM	αὐτός		0.80
 Jdg.5:20#9	V-AMI-3P	παρατάσσω		0.80	
 Jdg.5:20#11	N-GSM	Σεισαρά		0.80	
 Jdg.5:21#2	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
-Jdg.5:21#3	V-AAI-3S	ἐκ-σύρω		0.80	
+Jdg.5:21#3	V-AAI-3S	ἐκσύρω		0.80	
 Jdg.5:21#6	A-GPM	ἀρχαῖος		0.80	
 Jdg.5:21#8	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
 Jdg.5:21#9	V-FAI-3S	καταπατέω		0.80	

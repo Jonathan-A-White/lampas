@@ -1,7 +1,7 @@
 ref	parsing	lemma	mark	confidence	note
 Exo.23:1#2	V-FDI-2S	παραδέχομαι	unsure	0.50	model: unsure
 Exo.23:1#4	A-ASF	μάταιος		0.80	
-Exo.23:1#6	V-FMI-2S	σύν-καταθέω		0.80	
+Exo.23:1#6	V-FMI-2S	συγκατατίθημι		0.80	
 Exo.23:1#8	T-GSM	ὁ		0.80	
 Exo.23:1#9	A-GSM	ἄδικος		0.80	
 Exo.23:2#4	A-GPM-C	πλείων, πλεῖον		0.80	
@@ -179,7 +179,7 @@ Exo.23:31#3	T-APN	ὁ		0.80
 Exo.23:31#4	N-APN	ὅριον		0.80	
 Exo.23:31#31	V-PNP-APM	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
 Exo.23:31#36	V-FAI-1S	ἐκβάλλω		0.80	
-Exo.23:32#2	V-FMI-2S	σύν-καταθέω		0.80	
+Exo.23:32#2	V-FMI-2S	συγκατατίθημι		0.80	
 Exo.23:32#3	P-DPM	αὐτός		0.80	
 Exo.23:32#7	P-GPM	αὐτός		0.80	
 Exo.23:33#3	V-FDI-3P	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates

@@ -290,7 +290,7 @@ Exo.36:3#4	N-DSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered
 Exo.36:4#8	T-APN	ὁ		0.80	
 Exo.36:4#17	R-ASN	ὅς, ἥ		0.80	
 Exo.36:8#10	T-GPN	ὁ		0.80	
-Exo.36:10#20	V-RPP-DSN	διά-νέω		0.80	
+Exo.36:10#20	V-RPP-DSN	διανήθω		0.80	
 Exo.36:11#7	N-ASN	ἔργον		0.80	
 Exo.36:12#19	T-DSM	ὁ		0.80	
 Exo.36:12#20	N-DSM	Μωϋσῆς, Μωσῆς		0.80	

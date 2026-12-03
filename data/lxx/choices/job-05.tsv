@@ -342,7 +342,7 @@ Job.36:15#6	A-ASM	ἀδύνατος	guess	0.40	guess: the model chose outside th
 Job.36:15#7	N-ASN	κρίμα		0.80	
 Job.36:15#9	A-GPM	πραΰς		0.80	
 Job.36:15#10	V-FAI-3S	ἐκτίθημι		0.80	
-Job.36:16#2	V-AAI-3S	ἐπί-ἀπατάω	unsure	0.50	model: unsure
+Job.36:16#2	V-AAI-3S	προσεπαπατάω	unsure	0.50	model: unsure
 Job.36:16#7	N-NSF	ἄβυσσος		0.80	
 Job.36:16#8	N-NSF	κατάχυσις		0.80	
 Job.36:16#15	A-NSF	πλήρης		0.80	

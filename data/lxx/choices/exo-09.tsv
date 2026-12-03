@@ -256,7 +256,7 @@ Exo.35:5#16	N-ASN	χρυσίον		0.80
 Exo.35:5#17	N-ASN	ἀργύριον		0.80	
 Exo.35:6#3	A-ASN	κόκκινος		0.80	
 Exo.35:6#4	A-ASN	διπλοῦς		0.80	
-Exo.35:6#5	V-RPP-ASN	διά-νέω		0.80	
+Exo.35:6#5	V-RPP-ASN	διανήθω		0.80	
 Exo.35:6#7	V-RPP-ASF	κλώθω		0.80	
 Exo.35:6#10	A-APF	αἴγειος	guess	0.40	guess: the model answered with no candidates
 Exo.35:7#2	N-APN	δέρμα		0.80	
@@ -489,7 +489,7 @@ Exo.36:10#15	N-DSF	πορφύρα		0.80
 Exo.36:10#17	T-DSN	ὁ		0.80	
 Exo.36:10#18	A-DSN	κόκκινος		0.80	
 Exo.36:10#19	T-DSN	ὁ		0.80	
-Exo.36:10#20	V-RPP-DSN	διά-νέω		0.80	
+Exo.36:10#20	V-RPP-DSN	διανήθω		0.80	
 Exo.36:10#26	V-RPP-DSF	κλώθω		0.80	
 Exo.36:10#27	N-ASN	ἔργον		0.80	
 Exo.36:10#28	A-ASN	ὑφαντός		0.80	
@@ -502,14 +502,14 @@ Exo.36:11#11	V-RPP-APN	συμπλέκω		0.80
 Exo.36:11#13	F-3ASN	ἑαυτοῦ	guess	0.40	guess: the model answered with no candidates
 Exo.36:12#2	P-GSN	αὐτός		0.80	
 Exo.36:12#11	A-GSN	κόκκινος		0.80	
-Exo.36:12#12	V-RPP-GSN	διά-νέω		0.80	
+Exo.36:12#12	V-RPP-GSN	διανήθω		0.80	
 Exo.36:12#15	V-RPP-GSF	κλώθω		0.80	
 Exo.36:12#19	T-DSM	ὁ		0.80	
 Exo.36:12#20	N-DSM	Μωυσῆς		0.80	
 Exo.36:13#6	T-GSF	ὁ		0.80	
 Exo.36:13#7	N-GSF	σμάραγδος	guess	0.40	guess: the model chose outside the candidates
-Exo.36:13#8	V-RPP-APM	σύν-πορπάω		0.80	
-Exo.36:13#10	V-RPP-APM	περί-σιαλόω		0.80	
+Exo.36:13#8	V-RPP-APM	συμπορπάω		0.80	
+Exo.36:13#10	V-RPP-APM	περισιαλόω		0.80	
 Exo.36:13#12	V-RPP-APM	ἐκκολάπτω		0.80	
 Exo.36:13#13	N-ASN	ἐκκόλαμμα		0.80	
 Exo.36:13#20	N-GSM	Ἰσραήλ		0.80	
@@ -525,7 +525,7 @@ Exo.36:15#6	N-DSF	ποικιλία		0.80
 Exo.36:15#8	T-ASN	ὁ		0.80	
 Exo.36:15#9	N-ASN	ἔργον		0.80	
 Exo.36:15#19	A-GSN	κόκκινος		0.80	
-Exo.36:15#20	V-RPP-GSN	διά-νέω		0.80	
+Exo.36:15#20	V-RPP-GSN	διανήθω		0.80	
 Exo.36:15#23	V-RPP-GSF	κλώθω		0.80	
 Exo.36:16#1	A-ASN	τετράγωνος		0.80	
 Exo.36:16#2	A-ASN	διπλοῦς		0.80	
