@@ -15,6 +15,6 @@ describe('the open-paradigm rule when his table is not on the list (mw-fnvjof.17
   });
 
   it('keeps a table of the list opening on his ask', () => {
-    expect(rule).toMatch(/`do` `open-paradigm` with `table` the id of Links to a paradigm table that fits/);
+    expect(rule).toMatch(/`do` `open-paradigm` with `table` an id of Links to a paradigm table that fits/);
   });
 });
