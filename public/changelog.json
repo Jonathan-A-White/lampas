@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.491",
+    "date": "2026-12-03",
+    "story": "mw-fnvjof.17.388",
+    "kind": "fixed",
+    "text": "Asking the tutor about a copied passage that runs into the next chapter, like Isaiah 3:16-4:1, now asks about the whole passage."
+  },
+  {
     "version": "0.7.490",
     "date": "2026-12-03",
     "story": "mw-u2w5klk.508",

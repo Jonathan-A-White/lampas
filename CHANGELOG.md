@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.491
+_2026-12-03_
+- Fixed: Asking the tutor about a copied passage that runs into the next chapter, like Isaiah 3:16-4:1, now asks about the whole passage.
+
 ## 0.7.490
 _2026-12-03_
 - New: The Septuagint now sets poetry, such as the Psalms and Isaiah's songs, in lines in the English, the Greek and the Weave, as the Hebrew side does.
