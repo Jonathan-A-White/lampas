@@ -196,12 +196,12 @@ export interface Verse {
   across?: { chapter: number; to: number };
   /** 1 when the MSB starts a paragraph at this verse; absent otherwise */
   p?: 1;
-  /** the lines of a verse of poetry, in English order, each where it starts (PoetryLine); absent in a prose verse. The English tab and a Weave in the English order set the verse in them (src/data/poetry.ts); the Hebrew tab has `hl`, the Greek tab none. */
+  /** the lines of a verse of poetry, in English order, each where it starts (PoetryLine); absent in a prose verse. The English tab and a Weave in the English order set the verse in them (src/data/poetry.ts); the Hebrew tab has `hl`. A Septuagint verse's are laid at run time, at Brenton's chunks, from the BSB's (withSeptuagintLines, mw-u2w5klk.508). */
   l?: PoetryLine[];
   /**
-   * The source tab's lines of a verse of poetry, never in a file (fillChapter sets it; the Septuagint's, loadChapter: withSeptuagintLines): the indexes into `g` where each line starts, the first 0. The Hebrew tab's are broken at the
-   * Masoretic accents (mw-5r3p30.1165, hebrewLineStarts, src/data/poetry.ts), the New Testament Greek's at the words its English lines start at (mw-5r3p30.1166, greekLineStarts), the Septuagint's where its Hebrew verse breaks, by
-   * proportion (septuagintLineStarts). Set only where the verse has lines to break at, so a verse with none is drawn as running text.
+   * The source tab's lines of a verse of poetry, never in a file (fillChapter sets it; the Septuagint's, loadChapter: withSeptuagintLines, which also lays `l`): the indexes into `g` where each line starts, the first 0. The Hebrew tab's are broken at the
+   * Masoretic accents (mw-5r3p30.1165, hebrewLineStarts, src/data/poetry.ts), the New Testament Greek's at the words its English lines start at (mw-5r3p30.1166, greekLineStarts), the Septuagint's where the English (BSB) verse's lines break, by
+   * proportion (septuagintPoetry). Set only where the verse has lines to break at, so a verse with none is drawn as running text.
    */
   hl?: number[];
   /** with `hl`: the first line is the verse's lead-in ('Then Mary said:'), set apart as in the English; New Testament only */

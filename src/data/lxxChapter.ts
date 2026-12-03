@@ -1,7 +1,7 @@
 // src/data/lxxChapter.ts — the Septuagint's chapters (mw-u2w5klk.11, the Septuagint epic's R3; docs/data.md 'The Septuagint data'): public/data-lxx/index.json says which Old Testament books are
 // shipped and, for each Greek chapter, the chapter(s) of Lampas's own Old Testament its verses are in; a shipped book's chapter is public/data-lxx/<code>/<n>.json, the Greek chapter's number,
 // which is not always Lampas's (Greek Ps 22 is Psalm 23). loadChapter (src/data/chapter.ts) opens them for an Old Testament book while Settings > Old Testament in Greek is On.
-import { hebrewLetters, septuagintLineStarts } from './poetry';
+import { borrowedLines, septuagintPoetry, type BorrowedLine } from './poetry';
 import { within } from './within';
 import type { BookInfo, Chapter, GreekWord, LexEntry, Verse } from './chapter';
 import type { LemmaLexicon } from './lexicon';
@@ -252,29 +252,63 @@ export function withHeadings(chapter: Chapter, msb: Pick<Chapter, 'verses'> | nu
 }
 
 /**
- * A Septuagint chapter with the lines of its Hebrew verses laid on it (mw-5r3p30.1166): a Greek verse that answers Lampas's Hebrew verse (by its `ref`, and `refs` when it answers several) whose lines are broken (`hl`, from the
- * Masoretic accents) gets lines of its own, `hl`, by proportion of the Hebrew's letters (septuagintLineStarts; docs/data.md 'Poetry lines'). Approximate: Lampas has no link between a Septuagint word and a Hebrew one. A verse is left as
- * running text when its Hebrew verse is prose or has no accent to break at, when no Hebrew verse is there (`hebrew` null, a chapter that could not be fetched), when it has no `ref`, or when another Greek verse answers the same Hebrew verse
- * (the Greek and the Hebrew divide it differently, so no proportion is right). A chapter with nothing to lay is returned as it is.
+ * A Septuagint chapter with the poetry lines of the English (BSB) verses beside it laid on it (mw-5r3p30.1166, mw-u2w5klk.508), the one function for its English, Greek and Weave: a Greek verse that answers Lampas's verse
+ * (by its `ref`, and `refs` when it answers several) whose English is set in lines (`l`, from the Berean table) is set in lines of its own, borrowed by proportion of the letters (septuagintPoetry, src/data/poetry.ts; docs/data.md
+ * 'Poetry lines'): `l` at Brenton's chunks (the English tab, and a Weave in the English order) and `hl` at Swete's words (the Greek tab, and a Weave in the Greek order). Neither Swete nor Brenton marks poetry. Approximate:
+ * Lampas has no link between a Septuagint word and a BSB one. A verse is left as running text when its English verse is prose, when no English chapter is there (`hebrew` null, a chapter that could not be fetched), when it has no
+ * `ref`, or when another Greek verse answers the same Lampas verse (the Greek and the English divide it differently, so no proportion is right). A chapter with nothing to lay is returned as it is. (`hebrew` is Lampas's own chapter,
+ * the Hebrew with the BSB's English.)
  */
 export function withSeptuagintLines(chapter: Chapter, hebrew: Pick<Chapter, 'verses'> | null, book: string, n: number): Chapter {
   if (!hebrew) return chapter;
   const own = (verse: Verse): number[] =>
-    verse.ref === undefined || verse.ref === 'none' ? [] : [verse.ref, ...(verse.refs ?? [])].filter((r) => r.book === book && r.chapter === n).map((r) => r.verse);
-  const answered = new Map<number, number>();
-  for (const verse of chapter.verses) for (const at of own(verse)) answered.set(at, (answered.get(at) ?? 0) + 1);
+    verse.ref === undefined || verse.ref === 'none' ? [] : [...new Set([verse.ref, ...(verse.refs ?? [])].filter((r) => r.book === book && r.chapter === n).map((r) => r.verse))];
+  const answered = new Map<number, Verse[]>();
+  for (const verse of chapter.verses) for (const at of own(verse)) answered.set(at, [...(answered.get(at) ?? []), verse]);
+  const englishOf = (at: number): Verse | undefined => hebrew.verses.find((v) => v.n === at);
+  // Greek verses that answer ONE Lampas verse between them (a Psalm's title is a verse of its own in the Greek, and the verse after it Lampas's verse 1 with it) share its lines: see sharedLines
+  const shared = new Map<Verse, BorrowedLine[]>();
+  for (const [at, group] of answered) {
+    const english = englishOf(at);
+    const lines = group.length > 1 && english ? borrowedLines([english]) : null;
+    if (lines && group.every((v) => own(v).length === 1)) sharedLines(group, lines).forEach((l, k) => shared.set(group[k], l));
+  }
   const verses = chapter.verses.map((verse) => {
-    const answers = [...new Set(own(verse))];
-    if (answers.length === 0 || answers.some((at) => answered.get(at) !== 1)) return verse;
-    const source = answers.map((at) => hebrew.verses.find((v) => v.n === at));
-    if (source.some((v) => v === undefined) || !source.some((v) => v!.hl && v!.hl.length > 1)) return verse;
-    // the Hebrew letters of each of its lines, a Hebrew verse with no lines being one
-    const lengths = source.flatMap((v) => {
-      const starts = v!.hl && v!.hl.length > 1 ? v!.hl : [0];
-      return starts.map((from, k) => hebrewLetters(v!.g.slice(from, k + 1 < starts.length ? starts[k + 1] : v!.g.length)));
-    });
-    const hl = septuagintLineStarts(verse.g, lengths);
-    return hl ? { ...verse, hl } : verse;
+    const answers = own(verse);
+    if (answers.length === 0) return verse;
+    let lines: BorrowedLine[] | null;
+    if (shared.has(verse)) lines = shared.get(verse)!.length > 1 ? shared.get(verse)! : null;
+    else {
+      if (answers.some((at) => answered.get(at)!.length !== 1)) return verse;
+      const source = answers.map(englishOf);
+      lines = source.some((v) => v === undefined) ? null : borrowedLines(source as Verse[]);
+    }
+    const laid = lines ? septuagintPoetry(verse, lines) : null;
+    return laid ? { ...verse, ...laid } : verse;
   });
   return verses.some((v, i) => v !== chapter.verses[i]) ? { ...chapter, verses } : chapter;
+}
+
+/**
+ * The lines of one Lampas verse shared out among the Greek verses that answer it (mw-u2w5klk.508): each line goes to the Greek verse its middle falls in, by the share of the letters the verses have among them (Brenton's English where
+ * they all have some, else Swete's Greek), in order, so a Psalm's title ('A Psalm of David, when he fled ...', the BSB's lead-in) and the lines after it fall to the two Greek verses. One list of lines per verse of `group`; a verse that
+ * is given fewer than two lines is not set in lines.
+ */
+function sharedLines(group: readonly Verse[], lines: readonly BorrowedLine[]): BorrowedLine[][] {
+  const letters = (text: string): number => text.match(/\p{L}/gu)?.length ?? 0;
+  const english = group.every((v) => v.e.length > 0);
+  const size = group.map((v) => (english ? v.e.reduce((sum, c) => sum + letters(c.t), 0) : v.g.reduce((sum, w) => sum + letters(w.t), 0)));
+  const total = size.reduce((a, b) => a + b, 0);
+  const whole = lines.reduce((sum, l) => sum + l.letters, 0);
+  const out: BorrowedLine[][] = group.map(() => []);
+  if (total === 0) return out;
+  let seen = 0;
+  for (const line of lines) {
+    const middle = ((seen + line.letters / 2) / whole) * total;
+    seen += line.letters;
+    let edge = 0;
+    const k = size.findIndex((s) => middle < (edge += s));
+    out[k < 0 ? group.length - 1 : k].push(line);
+  }
+  return out;
 }

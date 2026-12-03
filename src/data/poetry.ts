@@ -1,5 +1,5 @@
 // src/data/poetry.ts — a verse of poetry as its lines (docs/data.md 'Poetry lines'): the Berean table's line marks are `Verse.l`, where each line starts as an English chunk and how deep it stands.
-import type { GreekWord, Verse } from './chapter';
+import type { GreekWord, PoetryLine, Verse } from './chapter';
 
 export interface PoetryLineSpan {
   /** how deep the line stands: 1, or 2 for the deeper lines; 0 for the lead-in (below) */
@@ -176,18 +176,67 @@ export function withGreekLines<T extends Verse>(verse: T): T {
 /** Whether a word ends at a stop (Swete's punctuation: comma, full stop, the high stop · and its twin U+0387, a colon, the Greek question mark U+037E), where a line may fall. */
 const STOP = /[,.·\u0387:;\u037E]['’\])”"]*$/u;
 const GREEK_LETTER = /\p{L}/gu;
-/** The Hebrew consonants: the points and the accents are marks (\u0591-\u05C7), the letters are \u05D0-\u05EA. */
-const HEBREW_LETTER = /[\u05D0-\u05EA]/g;
 /** How much a break not at a stop costs, in Greek letters (about two short words): a stop up to this far from the proportional place wins over the place itself. */
 export const NO_STOP_COST = 10;
 
-/** The number of letters in a Hebrew line's words, what its length is measured in (the prefixes the Hebrew writes into a word, 'and', 'in', 'the', are letters, as the Greek's own small words are). */
-export const hebrewLetters = (words: readonly Pick<GreekWord, 't'>[]): number => words.reduce((sum, w) => sum + (w.t.match(HEBREW_LETTER)?.length ?? 0), 0);
+/** A line of the English (BSB) table's verse as a Septuagint verse borrows it (borrowedLines): how long it is in letters, how deep it stands, whether it opens a block, and whether it is the lead-in ('Then I said:'). */
+export interface BorrowedLine {
+  letters: number;
+  indent: 1 | 2;
+  stanza: boolean;
+  lead: boolean;
+}
 
 /**
- * Where the lines of a Septuagint verse start in its Greek words (mw-5r3p30.1166), borrowed from the lines of its Hebrew verse, whose lengths in Hebrew letters are `hebrew`. Lampas has no link between a Septuagint word and a Hebrew one,
- * so the break is by proportion: the line that is a fraction of the Hebrew's letters ends about that fraction of the Greek's letters in, at the word boundary nearest, and a boundary after a stop (Swete's punctuation) within NO_STOP_COST
- * letters of the place is taken over it. APPROXIMATE. Always starts with 0; null when there is nothing to break (one Hebrew line, or fewer Greek words than lines).
+ * The lines of the English (BSB) verses a Septuagint verse answers, as a Septuagint verse borrows them (mw-u2w5klk.508): each line of a verse of poetry (poetryLinesOf), its letters, depth, block and whether it is the lead-in
+ * (only the first verse's first line can be), then a verse of prose among them as one line of its own letters. Null when none of the verses has lines, or the lines are fewer than two.
+ */
+export function borrowedLines(verses: readonly Pick<Verse, 'e' | 'l'>[]): BorrowedLine[] | null {
+  if (!verses.some((v) => v.l?.length)) return null;
+  const lines = verses.flatMap((v, at): BorrowedLine[] => {
+    const spans = poetryLinesOf(v) ?? [{ indent: 1 as const, stanza: false, from: 0, to: v.e.length, text: v.e.map((c) => c.t).join(' '), continued: false }];
+    return spans.map((s) => ({ letters: s.text.match(GREEK_LETTER)?.length ?? 0, indent: s.indent === 2 ? 2 : 1, stanza: s.stanza, lead: s.continued && at === 0 }));
+  }).filter((l) => l.letters > 0);
+  return lines.length > 1 ? lines : null;
+}
+
+/** The lines folded into `count`: the ones past it are the last kept line's, so the proportions hold when a verse has fewer places to break than the table has lines. */
+const foldedTo = (lines: readonly BorrowedLine[], count: number): BorrowedLine[] =>
+  lines.length <= count ? [...lines] : [...lines.slice(0, count - 1), { ...lines[count - 1], letters: lines.slice(count - 1).reduce((sum, l) => sum + l.letters, 0) }];
+
+/**
+ * The lines a Septuagint verse is drawn in (mw-u2w5klk.508), borrowed from the English (BSB) lines of the Lampas verse(s) it answers (`lines`, borrowedLines); neither Swete nor Brenton marks any, and Lampas has no link between
+ * a Septuagint word and a BSB one, so each is cut by proportion (septuagintLineStarts): `l` at Brenton's chunks (the English tab and a Weave in the English order, laid out like the BSB's, depth and blocks too) and `hl` at Swete's
+ * words (the Greek tab, and a Weave in the Greek order), with `hlead` when the first line is the lead-in. APPROXIMATE. The English gets none when the verse is one chunk (nowhere to break between), the Greek none when it is one word;
+ * null when neither has any.
+ */
+export function septuagintPoetry(verse: Pick<Verse, 'g' | 'e'>, lines: readonly BorrowedLine[]): { l?: PoetryLine[]; hl?: number[]; hlead?: true } | null {
+  const out: { l?: PoetryLine[]; hl?: number[]; hlead?: true } = {};
+  const chunks = verse.e;
+  // the same number of lines in both, so the Weave in either order has the lines of the tab it is in
+  const count = Math.min(lines.length, verse.g.length, chunks.length > 1 ? chunks.length : Infinity);
+  const english = chunks.length > 1 ? foldedTo(lines, count) : null;
+  const starts = english ? septuagintLineStarts(chunks, english.map((l) => l.letters)) : null;
+  if (english && starts && starts.length > 1) {
+    const lead = english[0].lead;
+    const marks = starts.map((chunk, k): PoetryLine => (english[k].stanza ? [chunk, english[k].indent, 1] : [chunk, english[k].indent]));
+    out.l = marks.slice(lead ? 1 : 0);
+  }
+  const greek = foldedTo(lines, Math.min(lines.length, verse.g.length));
+  const cut = septuagintLineStarts(verse.g, greek.map((l) => l.letters));
+  // a break the proportion puts after a small word, or that leaves one short word alone, is mended as the New Testament's are (mendStrandedWords)
+  const mended = cut && cut.length > 1 ? mendStrandedWords(verse.g, cut, greek[0].lead) : null;
+  if (mended) {
+    out.hl = mended.starts;
+    if (mended.lead) out.hlead = true;
+  }
+  return out.l || out.hl ? out : null;
+}
+
+/**
+ * Where the lines of a Septuagint verse start in its Greek words (mw-5r3p30.1166), borrowed from the lines of the English (BSB) verse, whose lengths in letters are `hebrew` (the name is the first use's, the Hebrew's letters).
+ * Lampas has no link between a Septuagint word and a Hebrew or a BSB one, so the break is by proportion: the line that is a fraction of the other's letters ends about that fraction of the Greek's (or Brenton's) letters in, at the word
+ * boundary nearest, and a boundary after a stop (Swete's punctuation) within NO_STOP_COST letters of the place is taken over it. APPROXIMATE. Always starts with 0; null when there is nothing to break (one line, or fewer words than lines).
  */
 export function septuagintLineStarts(words: readonly Pick<GreekWord, 't'>[], hebrew: readonly number[]): number[] | null {
   const lines = hebrew.filter((n) => n > 0);
