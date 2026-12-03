@@ -3,6 +3,7 @@
 // spans several: `passageVerse` is a Verse whose `n` is the first verse and `to` the last, with every verse's words in order, so the ask, the
 // reading check and the reading aloud work on it as they do on one verse. Listen on a passage reads this span only
 // (src/reader/useReadFrom.ts listenTo). Pure: no store, no fetch.
+// `passagesOf` is one chapter's cut; `pericopeAt` is the book's: a pericope runs from its heading to the verse before the next heading in the book, across chapter ends (mw-fnvjof.17.383).
 import type { Verse } from './chapter';
 
 export interface Passage {
