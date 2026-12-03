@@ -19,7 +19,7 @@ these files is Lampas's own derived data: the lemma and the candidate analyses.
 | `align/<book>-<chapter>.tsv` | the model pass over Brenton's English (docs/lxx-align.md, 'The model pass'): for a chapter's runs of English the aligner left unpaired, the chunks a Builder's session cut and the positions of the Greek words each renders (`ref`, `run`, `text`, `g`, `mark`, `confidence`); written by `npm run lxx:align-choose`, applied by `lxx:ship`; it holds fragments of Brenton's English (LXX2012, public domain, credited in ATTRIBUTION.md) and no Greek of Swete's | yes |
 | `align/<book>.expect.json` | a book's sidecar (docs/lxx-align.md, 'A pairing pass'): for each chapter that has a model file, the counts of `npm run lxx:unpaired`, the English content words with no Greek word each with why, and the aligner's pairs by place that were read; written by `npm run lxx:align-expect -- --book <code>` (the reasons are hand-kept), read by the tests; it holds counts and Brenton's English words, no Greek of Swete's | yes |
 | `pairing-status/<book>.txt` | each shipped book's English-to-Greek pairing pass, one line in the book's own file (so a book's final pass edits only its own file): `paired`, or `pending: <bead id>` naming the pass story (epic mw-u2w5klk.349); `tests/unit/lxx-pairing-status.test.ts` fails, naming the book, when a shipped book (a choices file, or a row of docs/lxx-align.md) is in neither state: **shipping a book adds its file here and files its pass** | yes |
-| `morpheus/<book>.tsv` | Morpheus's analyses (mapped to TAGNT's codes) of the book's forms with no candidate and of its guesses: `form`, `analyses`; made by `npm run lxx:derive` when Docker and the Morpheus image are there | no (git-ignored cache; it holds the forms, so it is never released) |
+| `morpheus/m<N>/<book>.tsv` | Morpheus's analyses (mapped to TAGNT's codes) of the book's forms with no candidate and of its guesses: `form`, `analyses`; made by `npm run lxx:derive` when Docker and the Morpheus image are there | no (git-ignored cache; it holds the forms, so it is never released) |
 | `derived/<book>.tsv` | the words of a book that are settled: `ref`, `lemma`, `parsing`, `layer`, `confidence`, `candidates`, `notes` | no (git-ignored working file) |
 | `pending/<book>.tsv` | the words still waiting for a later layer: `ref`, `candidates`, `notes` | no (git-ignored working file) |
 
@@ -61,7 +61,7 @@ the same bytes.
   `LICENSE` and `README.md` beside them.
 
 - **Morpheus** ([perseids-tools/morpheus](https://github.com/perseids-tools/morpheus), the Perseus Project's analyzer), commit `ab6898ffed335fc6169fa02c9940657a9b5a78e0`, **MPL-2.0**. A build tool: `npm run lxx:derive` runs it from
-  its Docker image over a book's forms with no candidate and its guesses, and its analyses become candidates in `morpheus/<book>.tsv` (a git-ignored cache) and in the words' candidate columns. Only what it prints about a
+  its Docker image over a book's forms with no candidate and its guesses, and its analyses become candidates in `morpheus/m<N>/<book>.tsv` (a git-ignored cache, one directory a mapping, N the code's MAPPING_VERSION) and in the words' candidate columns. Only what it prints about a
   word reaches this data, never its code or its tables, and MPL-2.0 is a file-level copyleft on Morpheus's own files, which Lampas does not copy or ship. With no Docker the step is skipped and nothing else changes
   ([docs/lxx-derivation.md](../../docs/lxx-derivation.md), 'Morpheus, the second method').
 
