@@ -28,6 +28,8 @@
 //      (a prefixed compound Morpheus writes with a hyphen, a form it gives as a lemma, a stem's other ending, TAGNT's φαγεῖν for ἐσθίω, a common word under a name): the reading is `hidden`, still a candidate for a choice an
 //      earlier session wrote, not printed in the listing (pending.ts); the readings the form really has are added beside by `paradigmReadings` (an augmented compound, an aorist subjunctive, ὅδε, a third-declension genitive plural) and,
 //      in `completeReadings`, a noun in the article's gender and a name's own spelling beside the New Testament's other person.
+//      Story mw-u2w5klk.478: a hyphenated lemma is joined to the one verb of the same prefix and stem TBESG has in another class or voice (`joinedCompound`: ἀπό-καθιστάω is ἀποκαθίστημι), and the second aorist
+//      participle and the imperative -ές of `SECOND_AORIST_STEMS`' verbs (ἐπισχών, ἐπιλαβόμενος, ἐπίσχες) are paradigm readings 11b and 16b.
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; `possessiveReadings`, in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 import { cngOf, withCng } from './agreement';
@@ -252,6 +254,19 @@ const SECOND_AORIST_SUBJUNCTIVE: ReadonlyArray<readonly [string, readonly string
   ['ωμαι', ['V-2AMS-1S']], ['ηται', ['V-2AMS-3S']], ['ωμεθα', ['V-2AMS-1P']], ['ησθε', ['V-2AMS-2P']], ['ωνται', ['V-2AMS-3P']],
 ];
 
+/** The second aorist participle's endings in bare letters, active, with the case, number and gender each is (story mw-u2w5klk.478: the vocatives are left to the nominatives' forms). */
+const SECOND_AORIST_PARTICIPLE_ACTIVE: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['ων', ['NSM']], ['ουσα', ['NSF']], ['ον', ['NSN', 'ASN']], ['οντοσ', ['GSM', 'GSN']], ['ουσησ', ['GSF']], ['οντι', ['DSM', 'DSN']], ['ουση', ['DSF']], ['οντα', ['ASM', 'NPN', 'APN']],
+  ['ουσαν', ['ASF']], ['οντεσ', ['NPM']], ['ουσαι', ['NPF']], ['οντων', ['GPM', 'GPN']], ['ουσων', ['GPF']], ['ουσιν', ['DPM', 'DPN']], ['ουσι', ['DPM', 'DPN']], ['ουσαισ', ['DPF']],
+  ['οντασ', ['APM']], ['ουσασ', ['APF']],
+];
+
+/** The second aorist participle's endings, middle (ἐπιλαβόμενος, γενόμενος). */
+const SECOND_AORIST_PARTICIPLE_MIDDLE: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['ομενοσ', ['NSM']], ['ομενη', ['NSF', 'DSF']], ['ομενον', ['NSN', 'ASN', 'ASM']], ['ομενου', ['GSM', 'GSN']], ['ομενησ', ['GSF']], ['ομενω', ['DSM', 'DSN']], ['ομενην', ['ASF']],
+  ['ομενοι', ['NPM']], ['ομεναι', ['NPF']], ['ομενα', ['NPN', 'APN']], ['ομενων', ['GPM', 'GPF', 'GPN']], ['ομενοισ', ['DPM', 'DPN']], ['ομεναισ', ['DPF']], ['ομενουσ', ['APM']], ['ομενασ', ['APF']],
+];
+
 /** The endings of the future active indicative after its tense stem, bare (the second person singular -εις, the third plural -ουσιν). */
 const FUTURE_ACTIVE_ENDINGS: ReadonlyArray<readonly [string, string]> = [['ω', '1S'], ['εισ', '2S'], ['ει', '3S'], ['ομεν', '1P'], ['ετε', '2P'], ['ουσιν', '3P'], ['ουσι', '3P']];
 
@@ -308,6 +323,9 @@ const SECOND_AORIST_IMPERATIVE: ReadonlyArray<readonly [string, string]> = [
   ['ετωσαν', 'V-2AAM-3P'], ['οντων', 'V-2AAM-3P'], ['ετω', 'V-2AAM-3S'], ['ετε', 'V-2AAM-2P'], ['ε', 'V-2AAM-2S'],
   ['εσθωσαν', 'V-2AMM-3P'], ['εσθων', 'V-2AMM-3P'], ['εσθω', 'V-2AMM-3S'], ['εσθε', 'V-2AMM-2P'], ['ου', 'V-2AMM-2S'],
 ];
+
+/** The second aorist imperative second singular active of ἔχω that is written -ές (ἐπίσχες, ἀπόσχες: story mw-u2w5klk.478); the others of the verbs above end in -ε. */
+const SECOND_AORIST_IMPERATIVE_ES: ReadonlyArray<string> = ['σχ'];
 
 /** The lemmas (bare) a dative plural in -σι(ν) or -ξι(ν) can be of, from its form without the -ι(ν): the nominative of a stem in -κ-, -γ-, -χ-, -π-, -β- or -φ- (σάρξ), -ων, -ον and -ους (ἀνελεήμων, τετράπους), -ην, -ις, -ος, -ης (ποιμέσιν, πόλεσιν, ἔθνεσιν), -μα (σώμασιν) and -ευς (βασιλεῦσιν). */
 function dativePluralLemmas(s: string): string[] {
@@ -503,6 +521,21 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       for (const morph of morphs) offer(lemma, morph);
     }
   }
+  // 11b. the second aorist participle of such a verb (ἐπισχών, λαβών, ἐπιλαβόμενος, γενόμενος; story mw-u2w5klk.478), with its compounds: the active (not γίνομαι's, which has none) and the middle. A prefix that ends in
+  // an ε is the augment of an indicative (ἐπέσχον), not a prefix.
+  for (const [lemmaBare, stem] of SECOND_AORIST_STEMS) {
+    for (const [middle, table] of [[false, SECOND_AORIST_PARTICIPLE_ACTIVE], [true, SECOND_AORIST_PARTICIPLE_MIDDLE]] as const) {
+      if (!middle && lemmaBare === 'γινομαι') continue;
+      for (const [ending, cases] of table) {
+        if (!bare.endsWith(`${stem}${ending}`)) continue;
+        const prefix = bare.slice(0, -(stem.length + ending.length));
+        if (prefix.length === 1 || prefix.endsWith('ε')) continue;
+        const lemma = compoundOf(lexicon, prefix, lemmaBare);
+        if (!lemma) continue;
+        for (const cng of cases) for (const voice of middle ? voicesOf('mid', 'A', lemma) : ['A']) offer(lemma, `V-2A${voice}P-${cng}`);
+      }
+    }
+  }
   // 12. the first aorist middle imperative second plural of a verb in -ομαι (ἐπιμαρτύρασθε)
   if (bare.endsWith('ασθε')) offer(verbOf(lexicon, `${bare.slice(0, -4)}ομαι`), 'V-AMM-2P');
   // 13. the future passive of a verb TBESG has (story mw-u2w5klk.414): the second future (-ήσομαι, ἀποστραφήσομαι, διαρπαγήσονται; TAGNT's V-2FPI) beside the first (-θήσομαι, V-FPI), from the aorist passive's stem
@@ -562,6 +595,16 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     }
     const diphthong = stem.replace(/([ιυ])([^αειουηω]*)$/, (_, v: string, rest: string) => `${v === 'ι' ? 'ει' : 'ευ'}${rest}`);
     if (diphthong !== stem && /[ιυ][^αειουηω]*$/.test(stem) && !/[ε][ιυ][^αειουηω]*$/.test(stem)) offer(verbOf(lexicon, `${diphthong}ω`), morph);
+  }
+  // 16b. ἐπίσχες: the second aorist imperative of ἔχω's compounds in -ές; a prefix that ends in an ε is the augment of the indicative (ἐπέσχες)
+  if (bare.endsWith('εσ')) {
+    const stem = bare.slice(0, -2);
+    for (const aorist of SECOND_AORIST_IMPERATIVE_ES) {
+      if (!stem.endsWith(aorist)) continue;
+      const prefix = stem.slice(0, -aorist.length);
+      if (prefix.length === 1 || prefix.endsWith('ε')) continue;
+      for (const [lemmaBare, stemOf] of SECOND_AORIST_STEMS) if (stemOf === aorist) offer(compoundOf(lexicon, prefix, lemmaBare), 'V-2AAM-2S');
+    }
   }
   // 17. the aorist middle imperative second person singular is the first aorist infinitive's form (ἐγκλοιῶσαι, λῦσαι): each beside the other
   for (const c of candidates) {
@@ -800,22 +843,54 @@ function articleGender(candidates: readonly WordCandidate[], ref: string, formOf
 /** Whether a lemma is one: TBESG has it with a part of speech (an entry with none is a form it lists, ἀνατολάς under ἀνατολή) or the New Testament shows it. */
 const knownLemma = (lemma: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>): boolean => (parser.lexicon.get(bareOf(lemma)) ?? []).some((e) => e.lemma === lemma && e.pos) || parser.ntPos.has(lemma);
 
-/** The compound a hyphenated lemma (Morpheus's `ἐκ-κεντέω`) is, as TBESG has it (ἐκκεντέω), the prefix elided or assimilated as it is written; undefined when TBESG has none. */
-function joinedCompound(lemma: string, lexicon: Lexicon): string | undefined {
-  const m = /^([^-]+)-([^-]+)$/.exec(lemma.normalize('NFC'));
-  if (!m) return undefined;
-  const prefix = bareOf(m[1]);
-  const verb = bareOf(m[2]);
+/** The ending a verb's stem is cut from when the headword is Morpheus's and TBESG's alike (κρατεύω and ἐγκρατεύομαι differ in the voice only). */
+const SIMPLE_VERB_ENDING = /(ομαι|ω|μι)$/;
+/** The endings a verb in another conjugation class has (ἱστάω is ἵστημι, σκοπεύω is σκοπέω): cut longest first, so what is left is the stem both share. */
+const CLASS_VERB_ENDING = /(ευομαι|αομαι|εομαι|ννυμι|ομαι|ημι|υμι|ευω|αω|εω|οω|ω|μι)$/;
+
+/** The forms a compound's bare letters take, the prefix as it stands before them: elided, εκ as εξ, assimilated (συγ-, ἐγ-), aspirated before a rough breathing (ἀφάλλομαι), the ρ doubled (ἐπιρραντίζω). */
+function compoundForms(prefix: string, verb: string, rough: boolean): Set<string> {
   const forms = new Set<string>(VOWEL_LETTERS.includes(verb[0]) ? prefixForms(prefix).map((p) => `${p}${verb}`) : [`${prefix}${verb}`]);
+  if (rough && VOWEL_LETTERS.includes(verb[0])) {
+    for (const p of prefixForms(prefix)) if (/[πτ]$/.test(p)) forms.add(`${p.slice(0, -1)}${p.endsWith('π') ? 'φ' : 'θ'}${verb}`);
+  }
+  if (verb[0] === 'ρ') for (const p of prefixForms(prefix)) if (VOWEL_LETTERS.includes(p.slice(-1))) forms.add(`${p}ρ${verb}`);
   const assimilate = (p: string, to: Readonly<Record<string, string>>): void => {
     if (prefix !== p) return;
     for (const [letters, written] of Object.entries(to)) if (letters.includes(verb[0])) forms.add(`${written}${verb}`);
   };
   assimilate('συν', { βπφμψ: 'συμ', γκχξ: 'συγ', λ: 'συλ', σ: 'συσ' });
   assimilate('εν', { βπφμψ: 'εμ', γκχξ: 'εγ', λ: 'ελ' });
-  for (const f of forms) {
+  return forms;
+}
+
+/**
+ * The compound a hyphenated lemma (Morpheus's `ἐκ-κεντέω`) is, as TBESG has it (ἐκκεντέω), the prefix elided or assimilated as it is written; undefined when TBESG has none. Where TBESG has the verb
+ * only in another class or voice (story mw-u2w5klk.478: Morpheus's ἀπό-καθιστάω and ἀνά-ἱστάω are ἀποκαθίστημι and ἀνίστημι, ἐν-κρατεύω is ἐγκρατεύομαι, κατά-σκοπεύω κατασκοπέω), the one verb of the
+ * same prefix and stem: first with only the voice changed, then the class too (a verb in -ίζω or -άζω is a verb of its own, ἐκσυρίζω is not ἐκ-σύρω); two verbs, or none, give undefined.
+ */
+function joinedCompound(lemma: string, lexicon: Lexicon): string | undefined {
+  const m = /^([^-]+)-([^-]+)$/.exec(lemma.normalize('NFC'));
+  if (!m) return undefined;
+  const prefix = bareOf(m[1]);
+  // Morpheus writes ἐραυνάω for TBESG's ἐρευνάω (ἐκ-ἐραυνάω is ἐξερευνάω)
+  const verb = bareOf(m[2]).replace(/^ερα(υν)/, 'ερε$1');
+  const rough = m[2].normalize('NFD').slice(0, 3).includes('\u0314');
+  for (const f of compoundForms(prefix, verb, rough)) {
     const lemmaOf = verbOf(lexicon, f);
     if (lemmaOf) return lemmaOf;
+  }
+  for (const ending of [SIMPLE_VERB_ENDING, CLASS_VERB_ENDING]) {
+    const stem = verb.replace(ending, '');
+    if (stem.length < 2) continue;
+    const wanted = compoundForms(prefix, stem, rough);
+    const found = new Set<string>();
+    for (const [key, entries] of lexicon) {
+      if (!wanted.has(key.replace(ending, ''))) continue;
+      for (const e of entries) if (e.pos.includes('V') && !e.contracted) found.add(e.lemma);
+    }
+    if (found.size === 1) return [...found][0];
+    if (found.size > 1) return undefined;
   }
   return undefined;
 }
