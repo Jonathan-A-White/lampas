@@ -32,7 +32,6 @@ Jos.8:6#5	PREP	ὀπίσω		0.80
 Jos.8:6#7	V-FAI-1P	ἀποσπάω		0.80	
 Jos.8:6#14	V-PAI-3P	φεύγω		0.80	
 Jos.8:7#3	V-FDI-2P	ἐξανίστημι		0.80	
-Jos.8:7#8	V-FDI-2P	πορεύω		0.80	
 Jos.8:8#2	T-ASN	ὁ		0.80	
 Jos.8:8#3	N-ASN	ῥῆμα		0.80	
 Jos.8:8#4	D-ASN	οὗτος		0.80	
@@ -308,7 +307,6 @@ Jos.9:29#3	A-NPM	ἐπικατάρατος		0.80
 Jos.9:29#12	N-NSM	ξυλοκόπος		0.80	
 Jos.9:30#8	K-APN	ὅσος		0.80	
 Jos.9:30#14	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
-Jos.9:30#15	T-DSM	ὁ		0.80	
 Jos.9:30#17	P-GSM	αὐτός		0.80	
 Jos.9:30#24	V-AAN	ἐξολεθρεύω		0.80	
 Jos.9:30#36	V-AOI-1P	φοβέω	unsure	0.50	model: unsure
@@ -402,7 +400,6 @@ Jos.10:12#38	N-ASF	φάραγξ		0.80
 Jos.10:12#39	N-GSF	Αἰλών	unsure	0.50	model: unsure
 Jos.10:13#16	P-GPM	αὐτός		0.80	
 Jos.10:13#22	A-ASN	μέσος		0.80	
-Jos.10:13#26	V-INI-3S	προπορεύω	unsure	0.50	model: unsure
 Jos.10:13#30	N-ASN	τέλος		0.80	
 Jos.10:13#31	N-GSF	ἡμέρα		0.80	
 Jos.10:14#7	T-ASN	ὁ		0.80	
@@ -639,7 +636,6 @@ Jos.11:14#26	A-ASN	εἷς		0.80
 Jos.11:14#27	V-PAP-ASN	ἐμπνέω	guess	0.40	guess: the model answered with no candidates
 Jos.11:15#5	T-DSM	ὁ		0.80	
 Jos.11:15#6	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
-Jos.11:15#7	T-DSM	ὁ		0.80	
 Jos.11:15#9	P-GSM	αὐτός		0.80	
 Jos.11:15#22	A-ASN	οὐδείς	unsure	0.50	model: unsure
 Jos.11:15#24	A-GPN	πᾶς		0.80	

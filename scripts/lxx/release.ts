@@ -12,8 +12,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BAR, buildNumber, chapterVerdict, knownChaptersFor, verdict, type BookFigures, type ChapterFigures, type ChapterVerdict, type Failure, type Verdict } from './bar';
-import { applyChoices, isGuess, readChoiceDir, type Choice, type Chosen } from './choices';
-import { OUT_DIR, deriveBook, loadInput, type BookResult, type DeriveInput, type DerivedWord, type PendingWord } from './derive';
+import { applyChoices, isGuess, readChoiceDir, unusedChoiceLines, type Choice, type Chosen } from './choices';
+import { OUT_DIR, deriveBook, loadInput, train, type BookResult, type DeriveInput, type DerivedWord, type PendingWord } from './derive';
 import { chapterRanges } from '../data/lxxChapter';
 import { decodeParse } from '../../src/data/parseCode';
 import { morpheusKey, noMorpheusWarning, readMorpheusCache, type MorpheusCache } from './morpheus';
@@ -47,6 +47,18 @@ export function joinChoices(result: BookResult, choices: ReadonlyMap<string, Cho
   // the lemma a word ships under (complete.ts shippedLemma): TAGNT's φαγεῖν is ἐσθίω for a word a layer settled as for one a choice settled
   const shipped = (w: DerivedWord): DerivedWord => (shippedLemma(w.lemma) === w.lemma ? w : { ...w, lemma: shippedLemma(w.lemma) });
   return { rows: result.words.flatMap((w) => byRef.get(w.ref) ?? []).map(shipped), left: chosen.left, chosen };
+}
+
+/**
+ * The choices a book holds for words that are pending neither with its Morpheus cache nor without it. Some rows are unused with the cache (Morpheus's reading settles the word) and settle the word
+ * on a host with none (Joshua 1, 2, 3, 9 and 10 ship there on such rows, tests/unit/lxx-ship-jos-chapters.test.ts), so a row is dead weight only when both derivations leave it unused (story mw-u2w5klk.459).
+ * `bare` is the book derived with no cache; without a cache to take away, the book's own unused rows are the answer.
+ */
+export function unusedChoices(result: BookResult, bare: BookResult | undefined, choices: ReadonlyMap<string, Choice>): string[] {
+  const unused = applyChoices(result.pending, choices).unused;
+  if (!bare) return unused;
+  const without = new Set(applyChoices(bare.pending, choices).unused);
+  return unused.filter((ref) => without.has(ref));
 }
 
 /** What a book is held to besides the known-answer runs, from its joined rows and the agreement check's breaks. */
@@ -348,10 +360,12 @@ export async function runRelease(argv: readonly string[], options: ReleaseOption
   // the guess line of the chapter bar reads high without the cache: warned, not refused (mw-u2w5klk.271)
   const missing = noMorpheusWarning(morpheusDir, args.book);
   if (missing) log(missing);
-  const result = deriveBook(input, args.book, undefined, undefined, undefined, cache);
+  const trained = train(input);
+  const result = deriveBook(input, args.book, undefined, trained, undefined, cache);
   const { files, choices } = readChoiceDir(choicesDir, `${args.book}-`);
   const joined = joinChoices(result, choices);
   for (const r of joined.chosen.refused) log(`refused choice ${r.ref}: ${r.why}`);
+  for (const line of unusedChoiceLines(unusedChoices(result, cache ? deriveBook(input, args.book, undefined, trained) : undefined, choices), choices)) log(line);
   const build = args.build ?? currentBuild();
   const asked = knownChaptersOf(build, knownDir);
   if (asked.note) log(asked.note);

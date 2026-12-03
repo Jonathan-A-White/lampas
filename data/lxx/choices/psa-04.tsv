@@ -133,7 +133,6 @@ Psa.41:4#6	N-GSF	ἡμέρα		0.80
 Psa.41:5#1	D-APN	οὗτος		0.80	
 Psa.41:5#4	V-AAI-1S	ἐκχέω		0.80	
 Psa.41:5#11	V-FDI-1S	διέρχομαι		0.80	
-Psa.41:5#15	A-GSF	θαυμαστός		0.80	
 Psa.41:5#27	V-PAP-GPM	ἑορτάζω		0.80	
 Psa.41:6#2	I-ASN	τίς		0.80	
 Psa.41:6#3	A-NSF	περίλυπος		0.80	
@@ -279,7 +278,6 @@ Psa.44:4#1	V-AMM-2S	περιζώννυμι		0.80
 Psa.44:4#9	A-VSM	δυνατός		0.80	
 Psa.44:5#2	V-AAM-2S	ἐντείνω		0.80	
 Psa.44:5#4	V-PPM-2S	κατευοδόω	unsure	0.50	model: unsure
-Psa.44:5#16	ADV	θαυμαστῶς		0.80	
 Psa.44:6#1	T-NPN	ὁ	unsure	0.50	model: unsure
 Psa.44:6#2	N-NPN	βέλος	unsure	0.50	model: unsure
 Psa.44:6#4	V-RPP-NPN	ἀκονάω	unsure	0.50	model: unsure
@@ -295,7 +293,6 @@ Psa.44:9#14	R-GPF	ὅς, ἥ		0.80
 Psa.44:9#15	V-AAI-3P	εὐφραίνω		0.80	
 Psa.44:10#1	N-NPF	θυγάτηρ		0.80	
 Psa.44:10#11	A-GPN	δεξιός		0.80	
-Psa.44:10#15	A-DSM	διάχρυσος		0.80	
 Psa.44:10#16	V-REP-NSF	περιβάλλω		0.80	
 Psa.44:10#17	V-RPP-NSF	ποικίλλω	unsure	0.50	model: unsure
 Psa.44:11#4	V-2AAM-2S	εἴδω		0.80	
@@ -388,13 +385,11 @@ Psa.46:7#5	V-AAM-2P	ψάλλω	guess	0.40	guess: the model answered with no cand
 Psa.46:7#6	V-AAM-2P	ψάλλω	guess	0.40	guess: the model answered with no candidates
 Psa.46:7#10	V-AAM-2P	ψάλλω	guess	0.40	guess: the model answered with no candidates
 Psa.46:8#8	V-AAM-2P	ψάλλω	guess	0.40	guess: the model answered with no candidates
-Psa.46:8#9	ADV	συνετῶς		0.80	
 Psa.46:9#5	T-APN	ὁ		0.80	
 Psa.46:9#6	N-APN	ἔθνος		0.80	
 Psa.46:9#13	P-GSM	αὐτός		0.80	
 Psa.46:10#1	N-NPM	ἄρχων		0.80	
 Psa.46:10#7	N-GSM	Ἀβραάμ		0.80	
-Psa.46:10#12	A-NPM	κραταιός		0.80	
 Psa.46:10#16	V-API-3P	ἐπαίρω		0.80	
 Psa.47:1#1	N-NSM	ψαλμός		0.80	
 Psa.47:1#2	N-GSF	ᾠδή		0.80	
@@ -411,10 +406,8 @@ Psa.47:4#8	CONJ	ὅταν		0.80
 Psa.47:4#9	V-PMS-3S	ἀντιλαμβάνω	unsure	0.50	model: unsure
 Psa.47:5#8	T-ASN	ὁ		0.80	
 Psa.47:5#9	P-ASN	αὐτός		0.80	
-Psa.47:6#6	V-API-3P	σαλεύω		0.80	
 Psa.47:7#3	P-GPM	αὐτός		0.80	
 Psa.47:7#5	N-NPF	ὠδίν		0.80	
-Psa.47:8#3	A-DSN	βίαιος		0.80	
 Psa.47:8#4	V-FAI-2S	συντρίβω	guess	0.40	guess: the model chose outside the candidates
 Psa.47:8#5	N-APN	πλοῖον		0.80	
 Psa.47:8#6	N-GSF	Θαρσείς	guess	0.40	guess: the model chose outside the candidates
@@ -497,7 +490,6 @@ Psa.48:15#2	N-NPN	πρόβατον	unsure	0.50	model: unsure
 Psa.48:15#11	P-GPM	αὐτός		0.80	
 Psa.48:15#13	A-NPM	εὐθής		0.80	
 Psa.48:15#14	T-ASN	ὁ		0.80	
-Psa.48:15#15	ADV	πρωΐ		0.80	
 Psa.48:15#19	P-GPM	αὐτός		0.80	
 Psa.48:15#27	P-GPM	αὐτός		0.80	
 Psa.48:16#1	CONJ	πλήν		0.80	
@@ -661,7 +653,6 @@ Psa.50:13#11	T-ASN	ὁ		0.80
 Psa.50:13#12	A-ASN	ἅγιος		0.80	
 Psa.50:13#15	V-2AAS-2S	ἀνταναιρέω	guess	0.40	guess: the model answered with no candidates
 Psa.50:13#17	S-1SGSN	ἐγώ		0.80	
-Psa.50:14#10	A-DSN	ἡγεμονικός		0.80	
 Psa.50:15#1	V-FAI-1S	διδάσκω		0.80	
 Psa.50:15#10	V-FAI-3P	ἐπιστρέφω		0.80	
 Psa.50:16#12	V-FDI-3S	ἀγαλλιάω		0.80	

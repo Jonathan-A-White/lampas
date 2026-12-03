@@ -103,7 +103,6 @@ Mic.1:16#7	T-APN	ὁ		0.80
 Mic.1:16#8	A-APN	τρυφερός		0.80	
 Mic.1:16#10	V-AAM-2S	ἐμπλατύνω	guess	0.40	guess: the model answered with no candidates
 Mic.1:16#15	N-NSM	ἀετός		0.80	
-Mic.1:16#17	V-API-3P	αἰχμαλωτεύω		0.80	
 Mic.2:1#2	V-PNP-NPM	λογίζομαι		0.80	
 Mic.2:1#5	V-PNP-NPM	ἐργάζομαι		0.80	
 Mic.2:1#6	A-APN	κακός		0.80	

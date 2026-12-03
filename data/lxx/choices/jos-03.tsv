@@ -446,7 +446,6 @@ Jos.15:2#3	P-GPM	αὐτός		0.80
 Jos.15:2#4	T-NPN	ὁ		0.80	
 Jos.15:2#5	N-NPN	ὅριον		0.80	
 Jos.15:2#7	N-GSM	λίψ	guess	0.40	guess: the model answered with no candidates
-Jos.15:3#2	V-PNI-3S	διαπορεύω	unsure	0.50	model: unsure
 Jos.15:3#6	N-GSF	Ἀκραβείν	guess	0.40	guess: the model answered with no candidates
 Jos.15:3#9	N-ASF	Ἔννακ		0.80	
 Jos.15:3#13	N-GSM	λίψ	guess	0.40	guess: the model answered with no candidates

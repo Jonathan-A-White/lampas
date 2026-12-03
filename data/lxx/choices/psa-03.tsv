@@ -15,7 +15,6 @@ Psa.29:4#8	V-AAI-2S	σῴζω		0.80
 Psa.29:4#11	T-GPM	ὁ		0.80	
 Psa.29:4#12	V-PAP-GPM	καταβαίνω		0.80	
 Psa.29:5#1	V-AAM-2P	ψάλλω	guess	0.40	guess: the model answered with no candidates
-Psa.29:5#5	A-NPM	ὅσιος		0.80	
 Psa.29:5#6	P-GSM	αὐτός		0.80	
 Psa.29:5#13	P-GSM	αὐτός		0.80	
 Psa.29:6#6	P-GSM	αὐτός		0.80	
@@ -23,7 +22,6 @@ Psa.29:6#12	P-GSM	αὐτός		0.80
 Psa.29:6#13	T-ASN	ὁ		0.80	
 Psa.29:6#15	V-FPI-3S	αὐλίζομαι		0.80	
 Psa.29:6#19	T-ASN	ὁ		0.80	
-Psa.29:6#20	ADV	πρωΐ		0.80	
 Psa.29:8#6	V-2AMM-2S	παρέχω		0.80	
 Psa.29:8#11	V-AAI-2S	ἀποστρέφω		0.80	
 Psa.29:8#13	T-ASN	ὁ		0.80	
@@ -125,7 +123,6 @@ Psa.30:23#8	V-RPI-1S	ἀπορρίπτω		0.80
 Psa.30:23#16	D-ASN	οὗτος		0.80	
 Psa.30:23#25	T-DSN	ὁ		0.80	
 Psa.30:23#26	V-2RAN	κράζω		0.80	
-Psa.30:24#6	A-NPM	ὅσιος		0.80	
 Psa.30:24#7	P-GSM	αὐτός		0.80	
 Psa.30:24#10	V-PAI-3S	ἐκζητέω		0.80	
 Psa.30:24#13	V-PAI-3S	ἀνταποδίδωμι		0.80	
@@ -150,7 +147,6 @@ Psa.31:5#12	V-FAI-1S	ἐξαγορεύω		0.80
 Psa.31:5#14	S-1SGSN	ἐγώ		0.80	
 Psa.31:5#28	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.31:6#5	A-NSM	ὅσιος		0.80	
-Psa.31:6#10	A-DSM	εὔθετος		0.80	
 Psa.31:6#11	CONJ	πλήν		0.80	
 Psa.31:7#4	N-NSF	καταφυγή		0.80	
 Psa.31:7#10	T-VSN	ὁ	unsure	0.50	model: unsure
@@ -180,7 +176,6 @@ Psa.32:1#8	T-DPM	ὁ		0.80
 Psa.32:1#9	A-DPM	εὐθής		0.80	
 Psa.32:1#11	N-NSF	αἴνεσις		0.80	
 Psa.32:2#5	N-DSF	κιθάρα		0.80	
-Psa.32:2#8	A-DSN	δεκάχορδος		0.80	
 Psa.32:2#9	V-AAM-2P	ψάλλω	guess	0.40	guess: the model answered with no candidates
 Psa.32:2#10	P-DSM	αὐτός		0.80	
 Psa.32:3#1	V-AAM-2P	ἀείδω		0.80	
@@ -374,7 +369,6 @@ Psa.34:17#15	A-ASF	μονογενής	guess	0.40	guess: the model chose outside 
 Psa.34:18#9	A-DSM	βαρύς		0.80	
 Psa.34:18#10	V-FAI-1S	αἰνέω		0.80	
 Psa.34:19#2	V-2APO-3P	ἐπιχαίρω		0.80	
-Psa.34:19#7	ADV	ματαίως		0.80	
 Psa.34:19#11	ADV	δωρεάν		0.80	
 Psa.34:20#4	A-APN	εἰρηνικός		0.80	
 Psa.34:20#5	V-IAI-3P	λαλέω		0.80	
@@ -577,8 +571,6 @@ Psa.36:35#5	V-PMP-ASM	ἐπαίρω		0.80
 Psa.36:36#15	P-GSM	αὐτός		0.80	
 Psa.36:37#4	V-2AAM-2S	εἴδω		0.80	
 Psa.36:37#8	N-NSN	ἐγκατάλειμμα	guess	0.40	guess: the model answered with no candidates
-Psa.36:37#10	A-DSM	εἰρηνικός		0.80	
-Psa.36:38#3	A-NPM	παράνομος		0.80	
 Psa.36:38#4	V-FPI-3P	ἐξολοθρεύω		0.80	
 Psa.36:38#6	T-ASN	ὁ		0.80	
 Psa.36:38#7	P-ASN	αὐτός		0.80	
@@ -679,7 +671,6 @@ Psa.38:6#16	T-NPN	ὁ		0.80
 Psa.38:6#17	A-NPN	σύμπας		0.80	
 Psa.38:6#18	N-NSF	ματαιότης		0.80	
 Psa.38:6#22	N-NSN	διάψαλμα	unsure	0.50	model: unsure
-Psa.38:7#5	V-PNI-3S	διαπορεύω		0.80	
 Psa.38:7#7	CONJ	πλήν		0.80	
 Psa.38:7#9	V-PPI-3P	ταράσσω		0.80	
 Psa.38:7#14	I-DSM	τίς		0.80	

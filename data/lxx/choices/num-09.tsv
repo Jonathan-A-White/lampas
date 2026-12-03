@@ -29,7 +29,6 @@ Num.32:5#5	N-ASF	χάρις		0.80
 Num.32:5#19	V-AAS-2S	διαβιβάζω		0.80	
 Num.32:6#6	N-GSM	Γάδ		0.80	
 Num.32:6#10	N-GSM	Ῥουβήν		0.80	
-Num.32:6#14	V-PPI-3P	πορεύω	unsure	0.50	model: unsure
 Num.32:6#20	ADV	αὐτοῦ		0.80	
 Num.32:7#3	I-ASN	τίς		0.80	
 Num.32:7#4	V-PAI-2P	διαστρέφω		0.80	
@@ -370,7 +369,6 @@ Num.33:40#6	N-GSF	Ἀράδ		0.80
 Num.33:40#9	V-IAI-3S	κατοικέω		0.80	
 Num.33:40#12	N-GSF	Χαναάν		0.80	
 Num.33:40#13	CONJ	ὅτε		0.80	
-Num.33:40#14	V-IPI-3P	εἰσπορεύω	unsure	0.50	model: unsure
 Num.33:40#17	N-GSM	Ἰσραήλ		0.80	
 Num.33:41#4	N-GSN	Ὣρ	guess	0.40	guess: the model answered with no candidates
 Num.33:41#8	V-2AAI-3P	παρεμβάλλω		0.80	

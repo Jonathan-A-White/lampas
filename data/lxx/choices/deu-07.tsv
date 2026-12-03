@@ -82,11 +82,9 @@ Deu.30:20#42	P-DPM	αὐτός		0.80
 Deu.31:1#12	N-GSM	Ἰσραήλ		0.80	
 Deu.31:2#15	V-PNN	εἰσπορεύω		0.80	
 Deu.31:2#24	V-FDI-2S	διαβαίνω		0.80	
-Deu.31:3#6	V-PNP-NSM	προπορεύομαι		0.80	
 Deu.31:3#12	T-APN	ὁ		0.80	
 Deu.31:3#13	N-APN	ἔθνος		0.80	
 Deu.31:3#14	D-APN	οὗτος		0.80	
-Deu.31:3#24	V-PNP-NSM	προπορεύομαι		0.80	
 Deu.31:4#7	P-DPM	αὐτός		0.80	
 Deu.31:4#10	N-DSM	Σηών	unsure	0.50	model: unsure
 Deu.31:4#12	N-DSM	Ὤγ		0.80	
@@ -101,7 +99,6 @@ Deu.31:6#7	V-AAS-2S	δειλιάω		0.80
 Deu.31:6#8	CONJ-N	μηδέ		0.80	
 Deu.31:6#9	V-AOS-2S	πτοέω	unsure	0.50	model: unsure
 Deu.31:6#12	P-GPM	αὐτός		0.80	
-Deu.31:6#19	V-PNP-NSM	προπορεύομαι		0.80	
 Deu.31:6#27	V-2AAS-3S	ἀνίημι		0.80	
 Deu.31:6#31	V-2AAS-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
 Deu.31:7#7	P-DSM	αὐτός		0.80	

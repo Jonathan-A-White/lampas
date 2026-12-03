@@ -87,7 +87,6 @@ Psa.3:6#8	V-FDI-3S	ἀντιλαμβάνομαι	guess	0.40	guess: the model ans
 Psa.3:7#6	T-GPM	ὁ		0.80	
 Psa.3:7#8	V-PMP-GPM	ἐπιτίθημι		0.80	
 Psa.3:8#10	V-AAI-2S	πατάσσω		0.80	
-Psa.3:8#15	ADV	ματαίως		0.80	
 Psa.3:8#17	A-GPM	ἁμαρτωλός		0.80	
 Psa.3:8#18	V-AAI-2S	συντρίβω		0.80	
 Psa.4:1#2	T-ASN	ὁ		0.80	
@@ -135,10 +134,8 @@ Psa.5:2#4	V-ADM-2S	ἐνωτίζομαι		0.80
 Psa.5:2#6	V-2AAM-2S	συνίημι		0.80	
 Psa.5:3#1	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
 Psa.5:4#1	T-ASN	ὁ		0.80	
-Psa.5:4#2	ADV	πρωΐ		0.80	
 Psa.5:4#3	V-FDI-2S	εἰσακούω		0.80	
 Psa.5:4#7	T-ASN	ὁ		0.80	
-Psa.5:4#8	ADV	πρωΐ		0.80	
 Psa.5:4#12	V-FMI-1S	ἐποράω		0.80	
 Psa.5:5#9	V-FAI-3S	παροικέω		0.80	
 Psa.5:6#2	V-FAI-3P	διαμένω		0.80	
@@ -171,7 +168,6 @@ Psa.5:12#25	N-ASN	ὄνομα		0.80
 Psa.5:13#4	A-ASM	δίκαιος		0.80	
 Psa.6:1#2	T-ASN	ὁ		0.80	
 Psa.6:1#3	N-ASN	τέλος		0.80	
-Psa.6:1#8	A-GSF	ὄγδοος		0.80	
 Psa.6:1#9	N-NSM	ψαλμός		0.80	
 Psa.6:1#10	T-DSM	ὁ		0.80	
 Psa.6:1#11	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
@@ -486,7 +482,6 @@ Psa.10:7#10	N-NSN	πρόσωπον		0.80
 Psa.10:7#11	P-GSM	αὐτός		0.80	
 Psa.11:1#2	T-ASN	ὁ		0.80	
 Psa.11:1#3	N-ASN	τέλος		0.80	
-Psa.11:1#6	A-GSF	ὄγδοος		0.80	
 Psa.11:1#7	N-NSM	ψαλμός		0.80	
 Psa.11:1#8	T-DSM	ὁ		0.80	
 Psa.11:1#9	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
@@ -650,7 +645,6 @@ Psa.16:1#2	T-GSM	ὁ		0.80
 Psa.16:1#3	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.16:1#9	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
 Psa.16:1#13	V-ADM-2S	ἐνωτίζομαι		0.80	
-Psa.16:1#20	A-DPN	δόλιος		0.80	
 Psa.16:2#4	T-NSN	ὁ		0.80	
 Psa.16:2#5	N-NSN	κρίμα		0.80	
 Psa.16:2#7	V-2AAO-3S	ἐξέρχομαι		0.80	
