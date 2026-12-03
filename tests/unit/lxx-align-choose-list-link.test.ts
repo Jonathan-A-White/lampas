@@ -8,6 +8,8 @@ import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Chapter, GreekWord } from '../../src/data/chapter';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { putCache } from '../support/morpheus-cache';
+import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
 
 const word = (t: string, tr: string, l: string, p: string): GreekWord => ({ t, tr, s: '', l, p, y: '2', c: 0.9 });
 const chapter = (): Chapter =>
@@ -49,7 +51,7 @@ describe('lxx:align-choose --list without the Morpheus link', () => {
   it('names the book and the cache it looked for, and the way past it, --no-morpheus', async () => {
     const { runAlignChoose } = await import('../../scripts/lxx/align-choose');
     const morpheusDir = join(work, 'morpheus');
-    await expect(runAlignChoose(['--list', '--book', 'gen', '--chapter', '15'], { outDir: work, ship: { morpheusDir } })).rejects.toThrow(new RegExp(`gen.*${join(morpheusDir, 'gen.tsv').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.*--no-morpheus`, 's'));
+    await expect(runAlignChoose(['--list', '--book', 'gen', '--chapter', '15'], { outDir: work, ship: { morpheusDir } })).rejects.toThrow(new RegExp(`gen.*${morpheusCacheFile(morpheusDir, 'gen').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.*--no-morpheus`, 's'));
   });
 
   it('the command line exits 1 with the same words and downloads nothing', () => {
@@ -74,7 +76,7 @@ describe('lxx:align-choose --list without the Morpheus link', () => {
     const { runAlignChoose } = await import('../../scripts/lxx/align-choose');
     const morpheusDir = join(work, 'morpheus');
     mkdirSync(morpheusDir, { recursive: true });
-    writeFileSync(join(morpheusDir, 'gen.tsv'), 'form\tanalyses\n');
+    putCache(morpheusDir, 'gen');
     const listed: string[] = [];
     await runAlignChoose(['--list', '--book', 'gen', '--chapter', '15'], { outDir: work, ship: { morpheusDir }, print: (t) => listed.push(t) });
     expect(listed.join('\n')).toMatch(/^Gen\.15:1\n {2}Greek: 0:Σάρρας\*/);

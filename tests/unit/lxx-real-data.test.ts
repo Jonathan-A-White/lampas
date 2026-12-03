@@ -1,11 +1,11 @@
 // tests/support/lxx-real-data.ts: when the gate runs the Septuagint tests that read the real, git-ignored sources, and the one line it prints (story mw-cv2w9um).
 import { describe, expect, it } from 'vitest';
-import { decideLxxRealData, type LxxProbe, lxxRawData, WATCHED } from '../support/lxx-real-data';
+import { decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, WATCHED } from '../support/lxx-real-data';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const SRC = '/laptop/lampas';
 const CWD = '/work/tree';
-const sourcesIn = (root: string): string[] => [`${root}/data/raw/lxx`, `${root}/data/lxx/morpheus/gen.tsv`];
+const sourcesIn = (root: string): string[] => [`${root}/data/raw/lxx`, `${root}/data/lxx/morpheus/${mappingDir()}/gen.tsv`];
 
 const probe = (over: { have?: string[]; links?: string[]; changed?: string[] | null; env?: Record<string, string>; cwd?: string } = {}): LxxProbe => {
   const have = new Set(over.have ?? []);

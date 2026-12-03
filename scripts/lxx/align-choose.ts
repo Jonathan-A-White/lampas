@@ -19,7 +19,7 @@ import { pathToFileURL } from 'node:url';
 import type { Chapter, EnglishChunk, GreekWord, Verse } from '../../src/data/chapter';
 import { suspectCountLine, suspectPairs, type Lexicon, type Suspect } from './align-suspect';
 import { CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, CONFIDENCE_UNSURE, type ChoiceMark } from './choices';
-import { MORPHEUS_DIR, morpheusBuildCommand } from './morpheus';
+import { MORPHEUS_DIR, morpheusBuildCommand, morpheusCacheFile } from './morpheus';
 import type { ShipOptions } from './ship';
 import { requireSources } from './sources';
 import { LEXICON_FILE } from '../data-build-lxx';
@@ -595,7 +595,7 @@ export class AlignChooseRefused extends Error {
 
 /** The one line for a book with no Morpheus cache in `dir`, or undefined when it has one. A fresh worktree gets the cache by `npm run lxx:link`; `--no-morpheus` goes on without it. */
 export function missingMorpheusLink(book: string, dir: string): string | undefined {
-  const file = join(dir, `${book.toLowerCase()}.tsv`);
+  const file = morpheusCacheFile(dir, book);
   if (existsSync(file)) return undefined;
   return `lxx:align-choose: no Morpheus cache for ${book} (${file}): run npm run lxx:link (or build it: ${morpheusBuildCommand(book)}); --no-morpheus goes on without it. Nothing was downloaded.`;
 }

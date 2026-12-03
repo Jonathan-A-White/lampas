@@ -14,6 +14,7 @@ import { deriveBook, type DeriveInput, type PendingWord } from '../../scripts/lx
 import { chapterRows, knownFileOf, knownLines, knownRun, parseChapter, runKnown, type KnownScore } from '../../scripts/lxx/known';
 import { ANNOTATION_HEADER, ReleaseRefused, annotationsTsv, currentBuild, runRelease } from '../../scripts/lxx/release';
 import { OLD_TESTAMENT, REPORT_END, REPORT_START, disagreement, runReport } from '../../scripts/lxx/report';
+import { putCache } from '../support/morpheus-cache';
 
 const FIXTURES = 'tests/fixtures/lxx';
 const fixture = (file: string): string => readFileSync(join(FIXTURES, file), 'utf8');
@@ -479,7 +480,7 @@ describe('lxx:report', async () => {
       runReport(['--build', '55', ...args], { input: GEN_1, doc, choicesDir: tmp(), recheckDir: tmp(), morpheusDir, known: passing([]), books: [['Gen', 'Genesis']] });
     const cacheDir = (): string => {
       const dir = tmp();
-      writeFileSync(join(dir, 'gen.tsv'), 'form\tanalyses\n');
+      putCache(dir, 'gen');
       return dir;
     };
 

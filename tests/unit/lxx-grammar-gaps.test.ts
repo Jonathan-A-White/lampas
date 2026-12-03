@@ -8,6 +8,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { codeGaps, collectCodes, gapsMarkdown, ideaNeeds, lexiconGaps, runGrammarGaps, type ShippedChapter } from '../../scripts/lxx/grammar-gaps';
 import { OLD_TESTAMENT } from '../../scripts/lxx/report';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { putCache } from '../support/morpheus-cache';
 
 const word = (t: string, l: string, p: string) => ({ t, l, p });
 
@@ -102,7 +103,7 @@ describe('the Morpheus caches the grammar-gaps doc was written from', () => {
   /** a Morpheus folder with a cache for each book of the list */
   const caches = (books: readonly string[]): string => {
     const dir = tmp();
-    for (const code of books) writeFileSync(join(dir, `${code}.tsv`), 'form\tanalyses\n');
+    for (const code of books) putCache(dir, code);
     return dir;
   };
   const run = (dir: string, out: string, morpheusDir: string, extra: string[] = []) => runGrammarGaps(['--dir', dir, '--out', out, ...extra], { morpheusDir });

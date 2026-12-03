@@ -1,14 +1,16 @@
-// scripts/lxx/morpheus-check.ts — npm run lxx:morpheus-check -- --known Jhn.1 Rom.8 | --coverage
+// scripts/lxx/morpheus-check.ts — npm run lxx:morpheus-check -- --known Jhn.1 Rom.8 | --coverage | --all | --prune
 // What Morpheus's mapping does on real output (docs/lxx-derivation.md, 'Morpheus, the second method'; story mw-u2w5klk.14), measured with the image:
 //   --known <chapter>...  the known-answer check: each word of a New Testament chapter's NA28 text is asked of Morpheus, and TAGNT's lemma and parsing are looked for
 //                         among the readings the mapping covers (lemmas compared by their letters without accents, as 'The mapping' says: γίγνομαι and γίνομαι differ).
 //                         How often a candidate Morpheus offers is the right one, and what the misses are.
 //   --coverage            over the forms the sweep asked (the cache's, data/lxx/morpheus): forms asked, known, readings, mapped, and the readings left out by reason;
 //                         then the words that still have no candidate, by the reason their form's readings are left out.
-//   --all                 (story mw-u2w5klk.381) builds the Morpheus cache of every book that has none, or whose '# mapping N' line is not MAPPING_VERSION (data/lxx/morpheus/<book>.tsv, the 39 books;
+//   --prune               removes the cache directories (m<N>) no checkout of the host names by its MAPPING_VERSION (git worktree list);
+//   --all                 (story mw-u2w5klk.381) builds the Morpheus cache of every book that has none, or whose '# mapping N' line is not MAPPING_VERSION (data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv, the 39 books, story mw-u2w5klk.495: a cache is kept per mapping, so a build at another mapping rewrites no file the host's other checkouts read; a flat <book>.tsv of the old layout is moved into the directory of its own mapping first;
 //                         such a cache is asked again whole, status 'rebuilt', story mw-u2w5klk.437), resumably (a book's file is written as its forms are answered, and a book whose cache is current asks Morpheus nothing), and prints a line a book with the wall time, then how many books have a cache.
 //                         It writes only the caches. On the Laptop: sg docker -c 'npm run lxx:morpheus-check -- --all'; then `npm run lxx:pack -- --out <archive>` carries them to the other hosts.
 // Needs Docker and the image (morpheus.ts's dockerEngine); --coverage and --known write nothing. The pure parts are tested on a captured sample (tests/unit/lxx-morpheus.test.ts).
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -19,7 +21,12 @@ import {
   formOf,
   mapAnalysis,
   morpheusKey,
+  MAPPING_VERSION,
   cacheIsCurrent,
+  checkoutMappings,
+  migrateFlatCaches,
+  morpheusCacheFile,
+  pruneCaches,
   parseCruncher,
   readMorpheusCache,
   toBeta,
@@ -191,7 +198,7 @@ export function buildAll(
   for (const [code, tokens] of splitBooks(input)) {
     if (tokens.words.length === 0 || !wanted.has(code.toLowerCase())) continue;
     const book = code.toLowerCase();
-    const file = join(outDir, 'morpheus', `${book}.tsv`);
+    const file = morpheusCacheFile(join(outDir, 'morpheus'), book);
     const text = existsSync(file) ? readFileSync(file, 'utf8') : undefined;
     const before = text === undefined ? 0 : readMorpheusCache(join(outDir, 'morpheus'), book)!.size;
     const started = now();
@@ -225,9 +232,21 @@ async function main(argv: readonly string[]): Promise<void> {
   if (argv[0] === '--all') {
     const engine = dockerEngine();
     const input = await loadInput();
+    // a flat file of the layout before the cache was kept by mapping goes into the directory of its own mapping (mw-u2w5klk.495)
+    for (const line of migrateFlatCaches(join(OUT_DIR, 'morpheus'))) console.log(`moved ${line}`);
+    console.log(`Morpheus cache of mapping ${MAPPING_VERSION}: ${join(OUT_DIR, 'morpheus', `m${MAPPING_VERSION}`)}`);
     const rows = buildAll(input, OUT_DIR, engine, console.log);
     for (const line of allLines(rows)) console.log(line);
     if (rows.some((r) => r.status === 'no cache')) process.exitCode = 1;
+    return;
+  }
+  if (argv[0] === '--prune') {
+    // the directories no checkout of this host names by its MAPPING_VERSION (git worktree list); another host's checkouts are not seen, so run it on each host
+    const listed = spawnSync('git', ['worktree', 'list', '--porcelain'], { encoding: 'utf8' });
+    if (listed.error || listed.status !== 0) throw new Error(`git worktree list failed: ${listed.error?.message ?? listed.stderr.trim()}`);
+    const keep = [...new Set([MAPPING_VERSION, ...checkoutMappings(listed.stdout)])];
+    const gone = pruneCaches(join(OUT_DIR, 'morpheus'), keep);
+    console.log(`kept the caches of mapping ${keep.sort((a, b) => a - b).join(', ')}; removed ${gone.length > 0 ? gone.join(', ') : 'none'}`);
     return;
   }
   const engine = dockerEngine();
@@ -236,7 +255,7 @@ async function main(argv: readonly string[]): Promise<void> {
   const input = await loadInput();
   if (argv[0] === '--known') {
     const chapters = argv.slice(1);
-    if (chapters.length === 0) throw new Error('usage: npm run lxx:morpheus-check -- --known <chapter>... | --coverage | --all');
+    if (chapters.length === 0) throw new Error('usage: npm run lxx:morpheus-check -- --known <chapter>... | --coverage | --all | --prune');
     const sum = { words: 0, hits: 0, offered: 0 };
     for (const chapter of chapters) {
       const rows = chapterRows(input.tagnt, parseChapter(chapter));
@@ -254,7 +273,7 @@ async function main(argv: readonly string[]): Promise<void> {
   if (argv[0] === '--coverage') {
     const dir = join(OUT_DIR, 'morpheus');
     const forms = new Set<string>();
-    for (const f of readdirSync(dir)) for (const form of readMorpheusCache(dir, f.replace(/\.tsv$/, ''))!.keys()) forms.add(form);
+    for (const f of readdirSync(join(dir, `m${MAPPING_VERSION}`)).filter((name) => name.endsWith('.tsv'))) for (const form of readMorpheusCache(dir, f.replace(/\.tsv$/, ''))!.keys()) forms.add(form);
     const entries = crunchForms(engine, forms);
     const c = coverageOf(entries.values());
     console.log(`forms asked ${c.asked} (cache ${dir}), known ${c.known}, readings ${c.readings}, mapped ${c.mapped} (${pct(c.mapped, c.readings)}), forms with a mapped reading ${c.formsMapped}`);
@@ -289,7 +308,7 @@ async function main(argv: readonly string[]): Promise<void> {
     for (const line of table(only)) console.log(line);
     return;
   }
-  throw new Error('usage: npm run lxx:morpheus-check -- --known <chapter>... | --coverage | --all');
+  throw new Error('usage: npm run lxx:morpheus-check -- --known <chapter>... | --coverage | --all | --prune');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

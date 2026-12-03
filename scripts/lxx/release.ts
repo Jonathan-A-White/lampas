@@ -6,7 +6,7 @@
 // shippable nothing is written and each failing line is named. The file is the MIT release:
 // ref, lemma, parsing, layer, confidence, notes, one row a word in the text's order, never Swete's own words. Two runs on the same inputs write the same bytes.
 // Network only to fetch the pinned sources into data/raw (skipped when present); no paid API is called.
-// When the book has a Morpheus cache (data/lxx/morpheus/<book>.tsv, morpheus.ts) its analyses are candidates, and the run counts the book's guesses Morpheus
+// When the book has a Morpheus cache (data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv, morpheus.ts) its analyses are candidates, and the run counts the book's guesses Morpheus
 // agreed with, disagreed with and did not know (`morpheusCounts`), a line of the run and a column of `lxx:report`. Docker is never needed here: the cache is read.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

@@ -2,11 +2,11 @@
 // docs/sources/lxx-derivation-probe.md, 'Lampas's paradigm data, or an open analyzer?' and 'Error checks', 2(d); story mw-u2w5klk.6).
 // Morpheus (https://github.com/perseids-tools/morpheus, commit ab6898ffed335fc6169fa02c9940657a9b5a78e0, MPL-2.0) is a BUILD TOOL: derive.ts runs it from its
 // Docker image over the forms layers 1 and 2 leave with no candidate and over the guesses in the choices files, maps what it prints to TAGNT's codes where
-// the mapping is one reading to one code, and keeps the result in data/lxx/morpheus/<book>.tsv (git-ignored, a derived cache). Its analyses reach the data as
+// the mapping is one reading to one code, and keeps the result in data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv (git-ignored, a derived cache). Its analyses reach the data as
 // candidates, never its code or its tables. When Docker or the image is absent the step is skipped with one line and nothing else changes. Nothing of it is in
 // the app. The tests never run it (tests/fixtures/lxx/morpheus-sample.tsv stands for its output).
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { dictionaryLemma } from './parser';
 import { bareOf, hasLower, keyOf, PUNCT } from './swete';
@@ -20,7 +20,7 @@ export const MORPHEUS = {
   build: 'docker build -t lampas-morpheus https://github.com/perseids-tools/morpheus.git#ab6898ffed335fc6169fa02c9940657a9b5a78e0',
 };
 
-/** Where a book's cache is kept: data/lxx/morpheus/<book>.tsv, under the derivation's output directory. */
+/** Where the caches are kept: data/lxx/morpheus, one directory a mapping (morpheusCacheFile), under the derivation's output directory. */
 export const MORPHEUS_DIR = join('data', 'lxx', 'morpheus');
 
 /** Note on a word that Morpheus gave candidates. */
@@ -545,13 +545,19 @@ export const MAPPING_VERSION = 6;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */
-export function cacheText(cache: ReadonlyMap<string, MorpheusForm>): string {
+export function cacheText(cache: ReadonlyMap<string, MorpheusForm>, mapping: number = MAPPING_VERSION): string {
   const rows = [...cache].sort(([a], [b]) => byText(a, b)).map(([form, f]) => [form, [...f.analyses.map((m) => `${m.lemma}/${m.code}`), ...Array<string>(f.unmapped).fill('unmapped')].join(' | ')]);
-  return [CACHE_HEADER.join('\t'), `# mapping ${MAPPING_VERSION}`, ...rows.map((r) => r.join('\t'))].join('\n') + '\n';
+  return [CACHE_HEADER.join('\t'), `# mapping ${mapping}`, ...rows.map((r) => r.join('\t'))].join('\n') + '\n';
 }
 
 /** Whether a cache file's text was made by the mapping as it is now. */
-export const cacheIsCurrent = (text: string): boolean => cacheMapping(text) === MAPPING_VERSION;
+export const cacheIsCurrent = (text: string, mapping: number = MAPPING_VERSION): boolean => cacheMapping(text) === mapping;
+
+/**
+ * Where a book's cache is: `<dir>/m<mapping>/<book>.tsv` (story mw-u2w5klk.495). A cache is kept per mapping, so a story that raises MAPPING_VERSION and rebuilds writes into its own directory and never
+ * under the files the host's other checkouts read (each reads the directory of its own MAPPING_VERSION). This is the one path function: every reader and writer of a cache file goes through it.
+ */
+export const morpheusCacheFile = (dir: string, book: string, mapping: number = MAPPING_VERSION): string => join(dir, `m${mapping}`, `${book.toLowerCase()}.tsv`);
 
 export function parseCache(text: string): MorpheusCache {
   const cache: MorpheusCache = new Map();
@@ -580,8 +586,8 @@ export const morpheusBuildCommand = (book: string): string => `sg docker -c 'npm
  * The one warning line for a book run with no cache in `dir` (data/lxx/morpheus), or undefined when there is one: a command that goes on without it counts guesses and
  * no-candidate words as a host without Morpheus does (mw-u2w5klk.268, .271), so the chapter bar's guess share reads high.
  */
-export function noMorpheusWarning(dir: string, book: string): string | undefined {
-  const file = join(dir, `${book.toLowerCase()}.tsv`);
+export function noMorpheusWarning(dir: string, book: string, mapping: number = MAPPING_VERSION): string | undefined {
+  const file = morpheusCacheFile(dir, book, mapping);
   if (existsSync(file)) return undefined;
   return `warning: no Morpheus cache for ${book} (${file}): counts and candidates are those of a host without it. Build it: ${morpheusBuildCommand(book)}`;
 }
@@ -589,9 +595,9 @@ export function noMorpheusWarning(dir: string, book: string): string | undefined
 /** The mapping a cache file's text was made by (1 where it has no `# mapping N` line: made before the marker). */
 export const cacheMapping = (text: string): number => Number(MARKER.exec(text)?.[1] ?? 1);
 
-/** The mapping of a book's cache under `dir` (data/lxx/morpheus); undefined when the book has none. */
-export function readCacheMapping(dir: string, book: string): number | undefined {
-  const file = join(dir, `${book.toLowerCase()}.tsv`);
+/** The mapping of a book's cache under `dir` (data/lxx/morpheus, the directory of `mapping`); undefined when the book has none. */
+export function readCacheMapping(dir: string, book: string, mapping: number = MAPPING_VERSION): number | undefined {
+  const file = morpheusCacheFile(dir, book, mapping);
   return existsSync(file) ? cacheMapping(readFileSync(file, 'utf8')) : undefined;
 }
 
@@ -615,10 +621,53 @@ export function refuseOlderMapping(doc: string, text: string, mapping: number | 
   );
 }
 
-/** The cache of a book under `dir` (data/lxx/morpheus); undefined when the book has none. */
-export function readMorpheusCache(dir: string, book: string): MorpheusCache | undefined {
-  const file = join(dir, `${book.toLowerCase()}.tsv`);
+/** The cache of a book under `dir` (data/lxx/morpheus, the directory of `mapping`, this one's by default); undefined when the book has none. */
+export function readMorpheusCache(dir: string, book: string, mapping: number = MAPPING_VERSION): MorpheusCache | undefined {
+  const file = morpheusCacheFile(dir, book, mapping);
   return existsSync(file) ? parseCache(readFileSync(file, 'utf8')) : undefined;
+}
+
+/**
+ * Moves each flat `<dir>/<book>.tsv` (the layout before story mw-u2w5klk.495) into the directory of the mapping its own `# mapping N` line names (1 with none), unless that directory has the book already.
+ * Returns one `from -> to` line a file moved. Run by `lxx:morpheus-check --all`; no reader looks at a flat file.
+ */
+export function migrateFlatCaches(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  const moved: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.tsv')) continue;
+    const from = join(dir, entry.name);
+    const mapping = cacheMapping(readFileSync(from, 'utf8'));
+    const to = morpheusCacheFile(dir, entry.name.replace(/\.tsv$/, ''), mapping);
+    if (existsSync(to)) continue;
+    mkdirSync(dirname(to), { recursive: true });
+    renameSync(from, to);
+    moved.push(`${entry.name} -> m${mapping}/${entry.name}`);
+  }
+  return moved;
+}
+
+/** The `m<N>` directories under `dir` that none of `keep` names, removed; returns their names, in order. Anything else under `dir` is left. */
+export function pruneCaches(dir: string, keep: readonly number[]): string[] {
+  if (!existsSync(dir)) return [];
+  const gone = readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && /^m\d+$/.test(e.name) && !keep.includes(Number(e.name.slice(1))))
+    .map((e) => e.name)
+    .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+  for (const name of gone) rmSync(join(dir, name), { recursive: true, force: true });
+  return gone;
+}
+
+/** The MAPPING_VERSION of each checkout `git worktree list --porcelain` names (`porcelain` is its output), read from the checkout's scripts/lxx/morpheus.ts; a checkout that has none is left out. */
+export function checkoutMappings(porcelain: string): number[] {
+  const found = new Set<number>();
+  for (const line of porcelain.split('\n')) {
+    if (!line.startsWith('worktree ')) continue;
+    const file = join(line.slice('worktree '.length).trim(), 'scripts', 'lxx', 'morpheus.ts');
+    const m = existsSync(file) ? /^export const MAPPING_VERSION = (\d+);/m.exec(readFileSync(file, 'utf8')) : null;
+    if (m) found.add(Number(m[1]));
+  }
+  return [...found];
 }
 
 /**
@@ -693,14 +742,15 @@ export interface MorpheusState {
 }
 
 /**
- * The cache at `file` with the forms it lacks asked of Morpheus and added (the file is rewritten only when something was added). When Morpheus cannot run and
+ * The cache of `book` under `dir` (morpheusCacheFile: the directory of `mapping`, so a build at another mapping never rewrites this one's files) with the forms it lacks asked of Morpheus and added (the file is rewritten only when something was added). When Morpheus cannot run and
  * there are forms to ask, the step says so once (`state`) and the cache is what it was. A form with a character beta code cannot write is not asked.
  */
-export function ensureCache(engine: MorpheusEngine, file: string, forms: readonly string[], log: (line: string) => void, state: MorpheusState): MorpheusCache {
+export function ensureCache(engine: MorpheusEngine, dir: string, book: string, forms: readonly string[], log: (line: string) => void, state: MorpheusState, mapping: number = MAPPING_VERSION): MorpheusCache {
+  const file = morpheusCacheFile(dir, book, mapping);
   const text = existsSync(file) ? readFileSync(file, 'utf8') : undefined;
   const found = text === undefined ? new Map<string, MorpheusForm>() : parseCache(text);
   // a file made by an earlier mapping is read as it is while Morpheus cannot run, and asked again whole once it can
-  const stale = text !== undefined && !cacheIsCurrent(text);
+  const stale = text !== undefined && !cacheIsCurrent(text, mapping);
   const cache = stale ? new Map<string, MorpheusForm>() : found;
   const asked = [...new Set(forms.map((f) => f.normalize('NFC')))].filter((f) => !cache.has(f));
   const sent = asked.flatMap((form) => {
@@ -717,6 +767,6 @@ export function ensureCache(engine: MorpheusEngine, file: string, forms: readonl
   const entries = parseCruncher(engine.crunch(sent.map(([, beta]) => beta)), sent.map(([, beta]) => beta));
   sent.forEach(([form], i) => cache.set(form, formOf(entries[i])));
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, cacheText(cache));
+  writeFileSync(file, cacheText(cache, mapping));
   return cache;
 }

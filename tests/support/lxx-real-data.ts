@@ -9,7 +9,7 @@
 //   - no sources anywhere: skipped, with one line saying so; never a failure.
 // tests/global-setup.ts prints the decision as one line (the gate's log) and hands it to the workers in LAMPAS_LXX_REAL_DATA; LAMPAS_LXX_REAL=run|skip forces it (run still skips when there are no sources).
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 /** The Laptop's checkout, where the git-ignored data lives (the same as scripts/lxx/link.ts SOURCE_CHECKOUT; not imported, so global-setup stays free of the scripts). */
@@ -51,7 +51,16 @@ export interface LxxProbe {
   changed: () => string[] | null;
 }
 
-const hasSources = (probe: LxxProbe, root: string): boolean => probe.exists(join(root, 'data/raw/lxx')) && probe.exists(join(root, 'data/lxx/morpheus/gen.tsv'));
+/**
+ * The directory of this checkout's Morpheus cache under data/lxx/morpheus: m<MAPPING_VERSION> (scripts/lxx/morpheus.ts morpheusCacheFile; story mw-u2w5klk.495). The number is read from the
+ * source's own text, as this file imports nothing of the scripts; a host whose cache is another mapping's has no sources for this checkout, and the line says SKIPPED.
+ */
+export const mappingDir = (): string => {
+  const text = existsSync('scripts/lxx/morpheus.ts') ? readFileSync('scripts/lxx/morpheus.ts', 'utf8') : '';
+  return `m${/^export const MAPPING_VERSION = (\d+);/m.exec(text)?.[1] ?? '0'}`;
+};
+
+const hasSources = (probe: LxxProbe, root: string): boolean => probe.exists(join(root, 'data/raw/lxx')) && probe.exists(join(root, 'data/lxx/morpheus', mappingDir(), 'gen.tsv'));
 
 const touches = (files: string[]): string[] => files.filter((f) => WATCHED.some((w) => f === w || f.startsWith(w)));
 

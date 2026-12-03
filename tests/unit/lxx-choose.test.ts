@@ -3,13 +3,14 @@
 // tests/fixtures/lxx/choices-gen-1.txt is a choices file for Gen 1's pending words in the shape a model session writes (ref parsing [lemma] [?|guess]).
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { BATCH_SIZE, batchName, batchesOf, chapterOf, cutBatches, nameRefs, runBatches } from '../../scripts/lxx/batches';
 import { ChooseRefused, checkChoices, parseModelLines, runChoose } from '../../scripts/lxx/choose';
 import { CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, CONFIDENCE_UNSURE, NOTE_GUESS_NO_CANDIDATE, NOTE_UNSURE, applyChoices, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
 import { deriveBook, type DeriveInput, type PendingWord } from '../../scripts/lxx/derive';
+import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
 import { RECHECK_FRACTION, recheckSample, runPending } from '../../scripts/lxx/pending';
 import { runReport } from '../../scripts/lxx/report';
 
@@ -392,8 +393,8 @@ describe('lxx:pending without the book’s Morpheus cache (story mw-u2w5klk.268)
   /** An output directory with the fixture’s Morpheus cache for Gen under morpheus/. */
   function withCache(): string {
     const outDir = tmp();
-    mkdirSync(join(outDir, 'morpheus'));
-    writeFileSync(join(outDir, 'morpheus', 'gen.tsv'), fixture('morpheus-sample.tsv'));
+    mkdirSync(dirname(morpheusCacheFile(join(outDir, 'morpheus'), 'gen')), { recursive: true });
+    writeFileSync(morpheusCacheFile(join(outDir, 'morpheus'), 'gen'), fixture('morpheus-sample.tsv'));
     return outDir;
   }
 
@@ -404,7 +405,7 @@ describe('lxx:pending without the book’s Morpheus cache (story mw-u2w5klk.268)
       (e: unknown) => String(e instanceof Error ? e.message : e),
     );
     expect(error).toContain("sg docker -c 'npm run lxx:derive -- --book gen'");
-    expect(error).toContain(join(outDir, 'morpheus', 'gen.tsv'));
+    expect(error).toContain(morpheusCacheFile(join(outDir, 'morpheus'), 'gen'));
     expect(error).toContain('--no-morpheus');
     expect(existsSync(join(outDir, 'pending'))).toBe(false);
   });

@@ -5,7 +5,7 @@
 // The raw strings of the mapping tests are real output too, from the same run's sweep over the 60 books.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { NOTE_BESIDE, NOTE_NO_CANDIDATE, NOTE_MORPHEUS_BESIDE, NOTE_MORPHEUS_OVER, NOTE_THIN, isDerived, runDerive, weighMorpheus, type BookResult, type DeriveInput, type WordCandidate } from '../../scripts/lxx/derive';
@@ -24,6 +24,7 @@ import {
   unmappedWhy,
   voicesOf,
   cacheText,
+  morpheusCacheFile,
   MAPPING_VERSION,
   MORPHEUS_LEMMAS,
   type MorpheusEngine,
@@ -427,7 +428,7 @@ describe('derive.ts with the cache of the sample file (the seven forms with no c
     expect(psa.pending.map((w) => w.ref)).toContain(psa.words.find((w) => nfc(keyOf(w.form)) === nfc('ἐξέθρεψεν'))!.ref);
   });
 
-  it('writes data/lxx/morpheus/<book>.tsv, asks Morpheus for the forms with no candidate and the pending words the New Testament does not show (mw-u2w5klk.287), and asks again for none once they are cached', async () => {
+  it('writes data/lxx/morpheus/m<N>/<book>.tsv, asks Morpheus for the forms with no candidate and the pending words the New Testament does not show (mw-u2w5klk.287), and asks again for none once they are cached', async () => {
     const calls: string[][] = [];
     const outDir = tmp();
     await runDerive(['--book', 'psa'], { input: PSA_22, outDir, morpheus: fakeEngine(calls) });
@@ -436,7 +437,7 @@ describe('derive.ts with the cache of the sample file (the seven forms with no c
     for (const form of ['αὐταί', 'ἐλίπανας', 'ἐξέθρεψεν', 'καταδιώξεται', 'μακρότητα']) expect(asked).toContain(nfc(form));
     // and the others it is asked are pending words the New Testament does not show (names, and words the rules read by a stem); a word layer 1 or 2 settled is not asked
     expect(asked).not.toContain(nfc('κύριος'));
-    const file = join(outDir, 'morpheus', 'psa.tsv');
+    const file = morpheusCacheFile(join(outDir, 'morpheus'), 'psa');
     expect(readFileSync(file, 'utf8')).toContain('ἐξέθρεψεν\tἐκτρέφω/V-AAI-3S\n');
     expect(readFileSync(file, 'utf8')).toContain('αὐταί\tunmapped\n');
     expect(readFileSync(file, 'utf8')).toContain('ἐλίπανας\t\n');
@@ -492,7 +493,7 @@ describe('derive.ts with no Docker', () => {
     const engine: MorpheusEngine = { unavailable: () => 'the image lampas-morpheus is not here', crunch: () => '' };
     const state = { said: false };
     const dir = tmp();
-    for (const book of ['a', 'b']) ensureCache(engine, join(dir, `${book}.tsv`), ['λόγος'], (l) => log.push(l), state);
+    for (const book of ['a', 'b']) ensureCache(engine, dir, book, ['λόγος'], (l) => log.push(l), state);
     expect(log).toEqual(['Morpheus skipped: the image lampas-morpheus is not here']);
     expect(MORPHEUS.build).toContain(MORPHEUS.commit);
   });
@@ -654,21 +655,22 @@ describe('Morpheus’s perfects, and Morpheus asked about a form with one thin c
 
   it('keeps a cache made by an older mapping out of the way: a file with no current mapping marker is asked again, whole', () => {
     const dir = tmp();
-    const file = join(dir, 'nah.tsv');
+    const file = morpheusCacheFile(dir, 'nah');
+    mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, 'form\tanalyses\nἐξῆρται\tunmapped\n');
     const calls: string[][] = [];
     const engine: MorpheusEngine = { unavailable: () => undefined, crunch: (forms) => (calls.push([...forms]), `${forms[0]}\n<NL>${EXAIRO.replaceAll('⇥', '\t')}</NL>\n`) };
-    const cache = ensureCache(engine, file, ['ἐξῆρται'], () => {}, { said: false });
+    const cache = ensureCache(engine, dir, 'nah', ['ἐξῆρται'], () => {}, { said: false });
     expect(calls).toHaveLength(1);
     expect(cache.get(nfc('ἐξῆρται'))!.analyses.map((m) => m.code)).toEqual(['V-RMI-3S', 'V-RPI-3S']);
     expect(readFileSync(file, 'utf8')).toContain(`# mapping ${MAPPING_VERSION}`);
-    ensureCache(engine, file, ['ἐξῆρται'], () => {}, { said: false });
+    ensureCache(engine, dir, 'nah', ['ἐξῆρται'], () => {}, { said: false });
     expect(calls).toHaveLength(1);
     // and with Morpheus out of reach the older cache is still what is read
-    const old = join(dir, 'old.tsv');
+    const old = morpheusCacheFile(dir, 'old');
     writeFileSync(old, 'form\tanalyses\nἐξῆρται\tunmapped\n');
     const off: MorpheusEngine = { unavailable: () => 'no docker', crunch: () => '' };
-    expect(ensureCache(off, old, ['ἀλλο'], () => {}, { said: false }).get(nfc('ἐξῆρται'))).toEqual({ analyses: [], unmapped: 1 });
+    expect(ensureCache(off, dir, 'old', ['ἀλλο'], () => {}, { said: false }).get(nfc('ἐξῆρται'))).toEqual({ analyses: [], unmapped: 1 });
   });
 
   describe('weighing Morpheus’s readings against the one thin candidate of the rules', () => {

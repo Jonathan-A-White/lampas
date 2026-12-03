@@ -9,7 +9,7 @@ import { weaveVerse } from '../../src/data/weave';
 import { septuagintChunkLinked } from '../../src/reader/septuagint';
 import { alignReportFile, lettersOf, renderBookReport, stemOf } from '../../scripts/lxx/align';
 import { FUNCTION_WORDS } from '../../scripts/lxx/unpaired';
-import { mappingWord, recordedMapping, recordedWithout, withoutList } from '../../scripts/lxx/morpheus';
+import { mappingWord, morpheusCacheFile, recordedMapping, recordedWithout, withoutList } from '../../scripts/lxx/morpheus';
 import { alignFileChapters, checkFiles, checkLeftovers, expectBooks, expectCommand, measureShipped, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
@@ -109,7 +109,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
       if (!existsSync(file)) continue;
       const recorded = recordedWithout(readFileSync(file, 'utf8'));
       if (recorded === undefined || recorded === 'none') continue;
-      const here = recorded.split(', ').filter((c) => existsSync(join(real.morpheusDir, `${c}.tsv`)));
+      const here = recorded.split(', ').filter((c) => existsSync(morpheusCacheFile(real.morpheusDir, c)));
       if (here.length > 0) problems.push(`${file} says it was derived without the Morpheus cache of ${here.join(', ')}, which is in ${real.morpheusDir}: run \`${expectCommand(code)} --force\``);
     }
     expect(problems).toEqual([]);
