@@ -103,7 +103,7 @@ Each was measured once by the same spec, in Chromium:
 | a section | as the table |
 | pause, then Resume inside Titus 3:5 | two runs: before the pause and after the resume. It went on from where it was held (within 10 ms). Start +21 ms, end −58 ms |
 | Next verse inside Titus 3:9-11 | verse 9 from its start (−1 ms), then verse 10 from 13 ms after its start to the section's end (−70 ms). Nothing of the rest of verse 9 |
-| a section crossing into the next chapter | **cannot happen.** A section ends at its chapter's end (`src/data/passage.ts` `passagesOf`), and its Listen reads span 'chapter' over its own verses, which never crosses. |
+| a section crossing into the next chapter | **can happen since mw-fnvjof.17.383**, where the next chapter's verse 1 has no heading (Isaiah 3:16-4:1): a Listen on a section that ends with its chapter is read with span 'passage' (`src/reader/useReadFrom.ts` `listenTo`), which goes on into the next chapter while it does not open with a heading and stops before the heading that ends it (`src/speech/readAloud.ts` `cross`). Any other section ends at its chapter's end, as before, and the place line's whole chapter keeps span 'chapter'. |
 | the header's Play crossing from Titus 2 into Titus 3 | Titus 2 stops at its last verse's end (−42 ms), and **Titus 3's announcement is played** (heard from 0.008 s; it is 0 to 1.775 s). This is by design (mw-82lb97i.28: a crossing plays as a chapter read from its beginning). Whether a book read on into its next chapter should hear 'Audio Bible, Titus chapter three' is his to say. |
 
 ## What was changed in the player, and what was rejected
