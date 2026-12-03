@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.496
+_2026-12-03_
+- Fixed: Joel 3 and a few other Greek Old Testament chapters now sit at the right verse numbers, so Joel 2 no longer shows its last five verses twice.
+
 ## 0.7.493
 _2026-12-03_
 - Fixed: asking the tutor by voice while a copied passage that runs into the next chapter is shown now asks about the whole passage, not only the part in this chapter.

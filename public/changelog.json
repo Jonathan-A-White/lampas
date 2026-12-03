@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.496",
+    "date": "2026-12-03",
+    "story": "mw-u2w5klk.518",
+    "kind": "fixed",
+    "text": "Joel 3 and a few other Greek Old Testament chapters now sit at the right verse numbers, so Joel 2 no longer shows its last five verses twice."
+  },
+  {
     "version": "0.7.493",
     "date": "2026-12-03",
     "story": "mw-fnvjof.17.393",
