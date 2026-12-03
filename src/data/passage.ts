@@ -66,7 +66,7 @@ export interface NeedChapter {
 }
 
 /**
- * THE pericope of a verse, across chapter ends (mw-fnvjof.17.383, PROVISIONAL, Mayor 1110): it runs from its heading to the verse before the next heading in the book, so Isaiah 3:16 and Isaiah 4:1 both
+ * THE pericope of a verse, across chapter ends (mw-fnvjof.17.383, Mayor 1110: the Governor to confirm the rule): it runs from its heading to the verse before the next heading in the book, so Isaiah 3:16 and Isaiah 4:1 both
  * give Isaiah 3:16-4:1 (4:1 has no heading, 4:2 has one). A chapter's verses before its first heading belong to the previous chapter's last pericope; before the book's first heading, to none (undefined).
  * Copy, a Listen and the goal's examples all ask it. Pure: `get` hands over the chapters; a chapter it needs and has not (undefined) is answered `{ need }`, which loadPericope fetches.
  */
