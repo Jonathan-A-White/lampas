@@ -298,9 +298,12 @@ function contractSubjunctiveIsIndicative(classes: readonly string[], voice: stri
  * Morpheus prints the aorist passive imperative second plural (-θητε) only as the unaugmented, Ionic and Homeric indicative of the same spelling (πορεύθητε, λύθητε; the
  * -θητι of the singular and the -θήτω, -θήτωσαν it prints as the imperative they are), so the reading it gives for such a form is TAGNT's imperative too: story mw-u2w5klk.405, .412.
  */
-function aoristPassiveImperative(raw: RawAnalysis, form?: string): boolean {
+function aoristPassiveImperative(raw: RawAnalysis, form?: string, lemma?: string): boolean {
   if (raw.pos !== 'V' || !words(raw.flags).includes('unaugmented') || words(raw.features).join(' ') !== 'aor ind pass 2nd pl') return false;
-  return form === undefined || /θητε$/u.test(bareForm(form));
+  if (form === undefined) return true;
+  // the imperative has no augment, so it begins as its verb does: ἐπορεύθητε is πορεύομαι's augmented indicative, and the unaugmented reading Morpheus also gives it, of ἐφορεύω, is none of the imperative's (story mw-u2w5klk.436)
+  if (lemma !== undefined && bareForm(form).slice(0, 2) !== bareForm(lemma).replaceAll('-', '').slice(0, 2)) return false;
+  return /θητε$/u.test(bareForm(form));
 }
 
 /**
@@ -422,13 +425,13 @@ function morpheusLemma(lemma: string, form?: string): string {
 }
 
 function mapReading(raw: RawAnalysis, form?: string): Mapped[] | string {
-  const imperative = aoristPassiveImperative(raw, form);
+  // Morpheus lists a middle deponent under its active -ω (πορεύω); the dictionary lemma has the -μαι voicesOf looks for (story mw-u2w5klk.372)
+  const lemma = dictionaryLemma(morpheusLemma(fromBeta(raw.lemma), form));
+  const imperative = aoristPassiveImperative(raw, form, lemma);
   const dialects = words(raw.dialects);
   if (dialects.length && !dialects.includes('attic') && !imperative) return 'a dialect without Attic';
   const flags = words(raw.flags);
   if (flags.includes('unaugmented') && !imperative) return 'an unaugmented form';
-  // Morpheus lists a middle deponent under its active -ω (πορεύω); the dictionary lemma has the -μαι voicesOf looks for (story mw-u2w5klk.372)
-  const lemma = dictionaryLemma(morpheusLemma(fromBeta(raw.lemma), form));
   if (!lemma) return 'no lemma';
   if (PRONOUN_LEMMAS.has(bareOf(lemma))) return 'a pronoun';
   const tokens = words(raw.features);
@@ -539,9 +542,9 @@ export const CACHE_HEADER = ['form', 'analyses'];
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
  * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again (`npm run lxx:morpheus-check -- --all` rebuilds every host's stale cache; run it on each host after the landing, then `npm run lxx:align`, whose book reports record the mapping). 1 is every file made
- * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494).
+ * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494). 7 leaves the unaugmented -θητε reading out where its verb does not begin as the form does (ἐφορεύω for ἐπορεύθητε, story mw-u2w5klk.436).
  */
-export const MAPPING_VERSION = 6;
+export const MAPPING_VERSION = 7;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */
