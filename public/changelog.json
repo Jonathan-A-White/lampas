@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.492",
+    "date": "2026-12-03",
+    "story": "mw-u2w5klk.513",
+    "kind": "fixed",
+    "text": "reading the Septuagint in Greek order, a few dozen poetry verses (Psalm 150:6, parts of Job) no longer lose a line."
+  },
+  {
+    "version": "0.7.492",
+    "date": "2026-12-03",
+    "story": "mw-fnvjof.17.390",
+    "kind": "new",
+    "text": "swipe a \"Resume\" bar up to put it away for now; your place is still kept."
+  },
+  {
     "version": "0.7.491",
     "date": "2026-12-03",
     "story": "mw-fnvjof.17.388",

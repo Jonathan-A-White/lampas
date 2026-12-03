@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.492
+_2026-12-03_
+- Fixed: reading the Septuagint in Greek order, a few dozen poetry verses (Psalm 150:6, parts of Job) no longer lose a line.
+- New: swipe a "Resume" bar up to put it away for now; your place is still kept.
+
 ## 0.7.491
 _2026-12-03_
 - Fixed: Asking the tutor about a copied passage that runs into the next chapter, like Isaiah 3:16-4:1, now asks about the whole passage.
