@@ -21,6 +21,7 @@ import { resetRecordedVoice, setBibleVoice } from '../../src/speech/recordedVoic
 import { forgetVoiceNotices } from '../../src/speech/voiceDecision';
 import { stubAudio, type FakeAudio } from '../support/fake-audio';
 import { stubChapterFetch } from '../support/chapter-fetch';
+import { swipeUp } from '../support/swipe-up';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 import { spokenReference } from '../../src/speech/spokenReference';
@@ -191,6 +192,18 @@ describe('Play all resumes where he stopped (mw-5r3p30.1236)', () => {
     expect(synth.spoken[0].text).toContain('able to save');
     expect(synth.spoken.some((s) => s.text.includes('Romans'))).toBe(false);
     await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  });
+
+  it('a swipe up on the Resume row puts it away: Play all is left and the place is still kept (mw-fnvjof.17.390)', async () => {
+    const list = await createVerseList('Refuge', ['Rom.8.1', 'Heb.7.24-25'], 1);
+    savePlace(listKey(list.id), HEB);
+    render(<VerseListScreen id={list.id} />);
+    const resume = await screen.findByRole('button', { name: 'Resume · Hebrews 7:25' });
+    swipeUp(resume.parentElement!);
+    expect(screen.queryByRole('button', { name: /Resume/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'From the start' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Play all' })).toBeInTheDocument();
+    expect(getPlace(listKey(list.id))).toMatchObject({ verse: 25 });
   });
 
   it("'From the start' starts at the first reference and clears the place", async () => {

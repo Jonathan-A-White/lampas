@@ -1,7 +1,7 @@
 // tests/unit/chapter-place.test.tsx — the Reader's own Play (a chapter read aloud) keeps where he stopped across leaving the screen (mw-5r3p30.1239), the way Play all
 // does (src/speech/passagePlace.ts, mw-5r3p30.1236): opening the chapter again offers 'Resume · John 1:3' and goes on from that verse. The engine is the honest fake on a manual clock.
 import { readFileSync } from 'node:fs';
-import { act, cleanup, render, renderHook, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Chapter } from '../../src/data/chapter';
@@ -11,6 +11,7 @@ import { chapterKey, getPlace } from '../../src/speech/passagePlace';
 import { getReading, stopReading } from '../../src/speech/readAloud';
 import { resetRecordedVoice, setBibleVoice } from '../../src/speech/recordedVoice';
 import { ResumeOffer } from '../../src/speech/ReadControls';
+import { swipeUp } from '../support/swipe-up';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 
 const chapter = { ...(JSON.parse(readFileSync('public/data/jhn/1.json', 'utf8')) as Chapter), translation: 'msb', source: 'grc' } as Chapter;
@@ -97,5 +98,56 @@ describe('the offer', () => {
     expect(resume).toHaveBeenCalledTimes(1);
     await userEvent.click(screen.getByRole('button', { name: 'From the start' }));
     expect(start).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a swipe up puts the Resume bar away (mw-fnvjof.17.390)', () => {
+  const KEPT = { heading: 'John 1', verse: 3, label: 'John 1:3' };
+  const offer = () => <ResumeOffer kept={KEPT} onResume={vi.fn()} onStart={vi.fn()} />;
+
+  it('the bar is gone, the place for the chapter is still saved, and reopening the chapter draws it again', () => {
+    const first = open();
+    act(() => first.result.current.readFrom(1, true, false));
+    readUntil(3);
+    act(() => first.unmount());
+    stopReading();
+    const again = open();
+    const kept = again.result.current.kept;
+    expect(kept).toMatchObject({ verse: 3 });
+    const shown = render(<ResumeOffer kept={kept!} onResume={vi.fn()} onStart={vi.fn()} />);
+    swipeUp(screen.getByRole('group', { name: 'Where you left off' }));
+    expect(screen.queryByRole('group', { name: 'Where you left off' })).toBeNull();
+    expect(getPlace(chapterKey('jhn', 1))).toMatchObject({ verse: 3, label: 'John 1:3' });
+    shown.unmount();
+    // the next opening of the chapter
+    render(<ResumeOffer kept={open().result.current.kept!} onResume={vi.fn()} onStart={vi.fn()} />);
+    expect(screen.getByRole('button', { name: /Resume · John 1:3/ })).toBeInTheDocument();
+  });
+
+  it('a swipe that is short, sideways, down or too slow does not put it away', () => {
+    render(offer());
+    const bar = () => screen.getByRole('group', { name: 'Where you left off' });
+    swipeUp(bar(), { dy: -20 });
+    swipeUp(bar(), { dy: -90, dx: 120 });
+    swipeUp(bar(), { dy: 90 });
+    // a drag that takes 5 s is a rest, not a swipe: the press and the lift are told apart by the page's clock
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const at = { pointerId: 1, pointerType: 'touch' };
+    fireEvent.pointerDown(bar(), { ...at, clientX: 200, clientY: 300 });
+    vi.setSystemTime(Date.now() + 5000);
+    fireEvent.pointerUp(window, { ...at, clientX: 200, clientY: 200 });
+    vi.useRealTimers();
+    expect(bar()).toBeInTheDocument();
+  });
+
+  it('a tap on Resume and on From the start still does its own', () => {
+    const resume = vi.fn();
+    const start = vi.fn();
+    render(<ResumeOffer kept={KEPT} onResume={resume} onStart={start} />);
+    fireEvent.pointerDown(screen.getByRole('button', { name: /Resume/ }), { pointerId: 1, pointerType: 'touch', clientX: 20, clientY: 20 });
+    fireEvent.pointerUp(window, { pointerId: 1, pointerType: 'touch', clientX: 20, clientY: 20 });
+    fireEvent.click(screen.getByRole('button', { name: /Resume/ }));
+    expect(resume).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('group', { name: 'Where you left off' })).toBeInTheDocument();
   });
 });

@@ -18,6 +18,7 @@ import { ASYNC_WAIT_MS } from '../support/timeouts';
 const timeout = ASYNC_WAIT_MS;
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { spokenReference } from '../../src/speech/spokenReference';
+import { swipeUp } from '../support/swipe-up';
 
 const flat = (text: string): string => text.replace(/\s+/g, ' ').trim();
 
@@ -159,6 +160,16 @@ describe('Play resumes where he stopped (mw-5r3p30.1236)', () => {
     await vi.waitFor(() => expect(synth.speaking).toBe(true), { timeout });
     expect(synth.spoken[0].text).toContain('Abraham apportioned');
     expect(synth.spoken.some((s) => s.text === spokenReference('Hebrews 7:1-3'))).toBe(false);
+  });
+
+  it('a swipe up on the Resume pair puts it away: Play is left and the place is still kept (mw-fnvjof.17.390)', async () => {
+    savePlace(refKey('Hebrews 7:1-3'), HEB);
+    const card = await openCard('Heb 7:1-3', 'Heb 7:1-3', 'Hebrews 7:1-3');
+    swipeUp(await within(card).findByRole('button', { name: 'Resume · Hebrews 7:2' }));
+    expect(within(card).queryByRole('button', { name: /Resume/ })).toBeNull();
+    expect(within(card).queryByRole('button', { name: 'From the start' })).toBeNull();
+    expect(within(card).getByRole('button', { name: 'Play' })).toBeInTheDocument();
+    expect(getPlace(refKey('Hebrews 7:1-3'))).toMatchObject({ verse: 2 });
   });
 
   it("'From the start' reads from the heading and clears the place", async () => {

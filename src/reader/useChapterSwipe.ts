@@ -9,9 +9,9 @@ import type { OpenChapter } from '../data/readerChapter';
 import { openReader } from '../nav/route';
 import type { ReadingMode } from '../settings/definitions/readingMode';
 import { noteChapterSwipe } from '../tips/hints';
+import { SWIPE_MAX_MS, SWIPE_MIN_PX } from '../ui/swipeAway';
 
-export const SWIPE_MIN_PX = 60;
-export const SWIPE_MAX_MS = 600;
+export { SWIPE_MAX_MS, SWIPE_MIN_PX };
 export const EDGE_PX = 24;
 /** The drag shows once it is this far across, and the text moves this share of the finger's way. */
 const FOLLOW_AFTER_PX = 10;
