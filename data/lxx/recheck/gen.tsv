@@ -78,7 +78,6 @@ Gen.17:22#11	N-GSM	Ἀβραάμ		0.80
 Gen.17:25#8	A-GPN	τρεῖς, τρία	guess	0.40	guess: the model chose outside the candidates
 Gen.18:4#13	N-ASN	δένδρον		0.80	
 Gen.18:7#8	V-2AAI-3P	λαμβάνω	unsure	0.50	model: unsure
-Gen.18:7#15	T-DSM	ὁ		0.80	
 Gen.18:7#21	P-ASN	αὐτός		0.80	
 Gen.18:11#8	V-IAI-3S	ἐκλείπω		0.80	
 Gen.18:15#6	V-AAI-1S	γελάω		0.80	
@@ -136,7 +135,6 @@ Gen.24:30#39	T-GPF	ὁ		0.80
 Gen.24:37#26	P-GPM	αὐτός		0.80	
 Gen.24:50#11	N-NSN	πρόσταγμα		0.80	
 Gen.24:57#8	V-AAS-1P	ἐπερωτάω		0.80	
-Gen.24:65#3	T-DSM	ὁ		0.80	
 Gen.25:6#8	N-NSM	Ἀβραάμ		0.80	
 Gen.25:9#4	N-NSM	Ἰσαάκ		0.80	
 Gen.25:11#20	N-ASN	φρέαρ		0.80	
