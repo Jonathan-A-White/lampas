@@ -12,7 +12,7 @@ import { lemmaKeyOf } from '../lemma';
 import type { FormTest } from '../frontier';
 import { scoreWords } from '../ladderScore';
 import { decodeParse, parseSegments, splitParse } from '../parseCode';
-import { passagesOf } from '../passage';
+import { loadPericope } from '../passage';
 import type { OpenChapter } from '../readerChapter';
 import { easiestWith, type GradedVerse } from './gradedVerses';
 import { clustersOf, foundationOf, foundationSpans, isFoundation, LETTER_IDS, letterIdOf, type Span } from './inference';
@@ -467,9 +467,15 @@ export interface Place {
   title: string;
   chapters: Chapter[];
   verse?: number;
-  /** the chapter a word of a pericope's cut is shown with, so its word sheet reads the whole chapter */
-  whole?: Chapter;
+  /** the chapter a word of a pericope's cut is shown with, so its word sheet reads the whole chapter; a pericope across a chapter end has one for each chapter it touches */
+  whole?: Chapter | Chapter[];
 }
+
+/** The example `e` of `place` with the whole chapter its word sheet reads, when the place is a cut of one or two. */
+const withWhole = (place: Place, e: IdeaExample): IdeaExample => {
+  const whole = Array.isArray(place.whole) ? place.whole.find((w) => w.chapter === e.chapter.chapter) : place.whole;
+  return whole ? { ...e, chapter: whole } : e;
+};
 
 export async function* placesOf(passage: IdeaPassage, load: ChapterLoader): AsyncGenerator<Place> {
   yield { title: passage.title, chapters: passage.chapters, verse: passage.verse };
@@ -477,10 +483,21 @@ export async function* placesOf(passage: IdeaPassage, load: ChapterLoader): Asyn
   if (!first) return;
   if (passage.verse !== undefined && passage.chapters.length === 1) {
     const name = `${first.book} ${first.chapter}`;
-    const open = passagesOf(first.verses).filter((p) => p.first <= (passage.verse ?? 0)).pop();
-    // verses before the chapter's first heading belong to no passage: they run from verse 1 to the verse before it
-    const [from, to] = open ? [open.first, open.last] : [1, (first.verses.find((v) => v.h)?.n ?? first.verses.length + 1) - 1];
-    if (to > from) yield { title: `${name}:${from}-${to}`, chapters: [{ ...first, verses: first.verses.filter((v) => v.n >= from && v.n <= to) }], whole: first };
+    // its pericope runs from its heading to the verse before the next heading in the book, across chapter ends (src/data/passage.ts pericopeAt, mw-fnvjof.17.383)
+    const found = await loadPericope((c) => (c === first.chapter ? Promise.resolve(first) : load(first.code, c)), first.chapter, passage.verse);
+    if (found && found.pericope.parts.length > 1) {
+      const { from, to } = found.pericope;
+      const cuts = found.pericope.parts.map((part) => {
+        const whole = found.chapters.get(part.chapter)!;
+        const [lo, hi] = [part.verses[0].n, part.verses[part.verses.length - 1].n];
+        return { cut: { ...whole, verses: whole.verses.filter((v) => v.n >= lo && v.n <= hi) }, whole };
+      });
+      yield { title: `${first.book} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`, chapters: cuts.map((c) => c.cut), whole: cuts.map((c) => c.whole) };
+    } else {
+      // verses before the chapter's first heading in the book's first chapter belong to no pericope: they run from verse 1 to the verse before it
+      const [from, to] = found ? [found.pericope.from.verse, found.pericope.to.verse] : [1, (first.verses.find((v) => v.h)?.n ?? first.verses.length + 1) - 1];
+      if (to > from) yield { title: `${name}:${from}-${to}`, chapters: [{ ...first, verses: first.verses.filter((v) => v.n >= from && v.n <= to) }], whole: first };
+    }
     yield { title: name, chapters: [first] };
   }
   if (passage.chapterCount !== undefined && passage.chapters.length < passage.chapterCount) {
@@ -527,7 +544,7 @@ async function soundExamplesFor(id: string, passage: IdeaPassage, load: ChapterL
   try {
     for await (const place of placesOf(passage, load)) {
       titles.push(place.title);
-      const examples = ideaExamples(id, place.chapters, place.verse, Number.MAX_SAFE_INTEGER, scheme).map((e) => (place.whole ? { ...e, chapter: place.whole } : e));
+      const examples = ideaExamples(id, place.chapters, place.verse, Number.MAX_SAFE_INTEGER, scheme).map((e) => withWhole(place, e));
       pairCase ??= pairCaseOf(id, place.chapters, place.verse, scheme);
       for (const example of examples) {
         const form = cardForm(example.chapter, example.word);
@@ -567,7 +584,7 @@ export async function ideaExamplesFor(id: string, passage: IdeaPassage, load: Ch
   let found: IdeaExamples = { title: passage.title, examples: [] };
   try {
     for await (const place of placesOf(passage, load)) {
-      const examples = ideaExamples(id, place.chapters, place.verse, undefined, scheme).map((e) => (place.whole ? { ...e, chapter: place.whole } : e));
+      const examples = ideaExamples(id, place.chapters, place.verse, undefined, scheme).map((e) => withWhole(place, e));
       if (examples.length) {
         found = { title: place.title, examples };
         break;

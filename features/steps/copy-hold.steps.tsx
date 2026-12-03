@@ -33,9 +33,9 @@ interface RomansVerse {
 }
 const ROMANS_8 = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as { verses: RomansVerse[] };
 // Isaiah 3 and 4: the pericope 'A Warning to the Daughters of Zion' starts at 3:16 and runs through 4:1, whose own heading is at 4:2 (mw-fnvjof.17.383)
-const ISAIAH = (n: number) => JSON.parse(readFileSync(`public/data/isa/${n}.json`, 'utf8')) as { verses: RomansVerse[] };
+const isaiahChapter = (n: number) => JSON.parse(readFileSync(`public/data/isa/${n}.json`, 'utf8')) as { verses: RomansVerse[] };
 const isaiahVerse = (chapter: number, n: number): string =>
-  ISAIAH(chapter).verses.find((v) => v.n === n)!.e.map((c) => c.t.trim()).join(' ').replace(/\s+/g, ' ').trim();
+  isaiahChapter(chapter).verses.find((v) => v.n === n)!.e.map((c) => c.t.trim()).join(' ').replace(/\s+/g, ' ').trim();
 const user = userEvent.setup();
 const PHONE_KEY = '00'.repeat(31) + '02';
 let copied: string[] = [];
