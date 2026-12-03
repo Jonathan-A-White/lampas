@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.489",
+    "date": "2026-12-03",
+    "story": "mw-fnvjof.17.387",
+    "kind": "fixed",
+    "text": "A talk or quiz about a passage that runs on into the next chapter, such as Isaiah 3:16 to 4:1, now takes in the whole passage, not just the part in the first chapter."
+  },
+  {
     "version": "0.7.486",
     "date": "2026-12-03",
     "story": "mw-fnvjof.17.383",

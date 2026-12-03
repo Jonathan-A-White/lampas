@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.489
+_2026-12-03_
+- Fixed: A talk or quiz about a passage that runs on into the next chapter, such as Isaiah 3:16 to 4:1, now takes in the whole passage, not just the part in the first chapter.
+
 ## 0.7.486
 _2026-12-03_
 - Fixed: Copying or listening to a section that runs over a chapter end, like Isaiah 3:16-4:1, now takes the whole section.
