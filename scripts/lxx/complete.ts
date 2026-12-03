@@ -33,6 +33,9 @@
 //      Story mw-u2w5klk.439: the aorist and future passive of λαμβάνω in the Septuagint's λημφθ- (ἐλήμφθη, λημφθῆναι, συλλημφθήσεται) are paradigm reading 24, and a form in -οσαν lists its second aorist reading (εἴποσαν: εἶπον) before the rules' made-up verb (ἐπόζω).
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; `possessiveReadings`, in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
+//  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
+//      and the neuter of the endings -ον, -ου, -ῳ, -ων, -οις, and a comparative in -ων each case, number and gender of its ending (βελτίους A-NPF, Job.42:15#8); and Morpheus's common word is no longer left out (completeReadings) or hidden (`madeUp`) for a name's
+//      having its letters (Βλάστος N-GSM and βλαστός N-GSM, Job.30:12#3).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -712,7 +715,8 @@ export function completeReadings(
       for (const m of known.analyses) {
         if (!unshown && !lemmas.has(bareOf(m.lemma))) continue;
         if (contraction(m.lemma)) continue;
-        if (!candidates.some((c) => bareOf(c.lemma) === bareOf(m.lemma) && c.morph === m.code)) added.push(beside(m.lemma, m.code, VIA_MORPHEUS, 'morpheus'));
+        // a name and a common word of the same letters are two lemmas: Morpheus's common word is not the name's reading (story mw-u2w5klk.485: the name Βλάστος N-GSM and Morpheus's βλαστός N-GSM); his name is the common word's, as it was
+        if (!candidates.some((c) => bareOf(c.lemma) === bareOf(m.lemma) && (isCapital(c.lemma) === isCapital(m.lemma) || isCapital(m.lemma)) && c.morph === m.code)) added.push(beside(m.lemma, m.code, VIA_MORPHEUS, 'morpheus'));
       }
       // candidates that are all analogy's are a guess at a stem, Morpheus's a lexicon's analysis of the form itself: his readings come first (story mw-u2w5klk.371; weighMorpheus does the same)
       if (added.length && candidates.every((c) => c.analogy)) candidates.unshift(...added);
@@ -996,7 +1000,8 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     // the form itself as a lemma (ἀνατολάς: TBESG lists it with no part of speech, under ἀνατολή), or a reading of the same case, number and gender as a lemma TBESG has among the candidates, that lemma only another ending of the same stem
     // (ἔνεδρος A-APN beside ἔνεδρον N-APN): not a second lemma. Another gender or case is another word (νομός beside νομή, χίλιος beside χιλιάς).
     const own = plain(c.lemma) === plain(form) && real.some((d) => sibling(c.lemma, d.lemma));
-    const twin = real.some((d) => d.lemma !== c.lemma && sibling(c.lemma, d.lemma) && cngOf(d.morph) === cngOf(c.morph));
+    // a name spelled with the same letters (Βλάστος beside βλαστός, story mw-u2w5klk.485) is a lemma of its own, not another ending of the stem
+    const twin = real.some((d) => d.lemma !== c.lemma && !(bareOf(d.lemma) === bareOf(c.lemma) && isCapital(d.lemma) !== isCapital(c.lemma)) && sibling(c.lemma, d.lemma) && cngOf(d.morph) === cngOf(c.morph));
     if (own || twin) hide.add(c);
   }
   if (capital && cands.some((c) => c.source === 'form' && !c.hidden && plain(c.lemma) === plain(form))) {
@@ -1126,6 +1131,10 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       if (!owned(lemma, c.morph)) out.push({ ...c, lemma, via: [VIA_NEUTER_ON], beside: true });
     }
   }
+  // the masculine of a neuter in -ον, -ου, -ῳ, -ων, -οις and the nominative of a comparative's -ους, and the other way (story mw-u2w5klk.485): before the loop below, so a two-ending adjective's feminine follows them
+  for (const c of [...out]) {
+    for (const reading of adjectiveReadings(c, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_ADJECTIVE_ENDING));
+  }
   for (const c of [...out]) {
     const cng = cngOf(c.morph);
     if (!cng) continue;
@@ -1204,6 +1213,46 @@ function possessiveReadings(c: WordCandidate, form: string): string[] {
   const cngs = new Set(endings.flatMap(([, codes]) => codes));
   // -α is also the neuter plural: a form in -α of an alpha stem is the singular feminine and the neuter plural (ἡμετέρα)
   return [...cngs].map((cng) => `S-${possessor}${cng}`);
+}
+
+export const VIA_ADJECTIVE_ENDING = 'an adjective: the same form in each gender, number and case its ending has (TAGNT tags only the ones it shows: καθαρόν as the neuter alone)';
+/**
+ * The endings an adjective in -ος shares between its masculine and its neuter (καθαρόν is the masculine accusative and the neuter nominative, accusative and vocative; καθαροῦ, καθαρῷ, καθαρῶν, καθαροῖς
+ * are both genders'), in bare letters (final sigma σ, no iota subscript), each with the case, number and gender codes the ending is. The feminine of a two-ending adjective follows from its masculine
+ * (VIA_TWO_ENDING); the feminine genitive plural of a three-ending adjective is a paradigm reading (paradigmReadings).
+ */
+const OS_ADJECTIVE_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['ον', ['ASM', 'NSN', 'ASN', 'VSN']], ['ου', ['GSM', 'GSN']], ['ω', ['DSM', 'DSN']], ['ων', ['GPM', 'GPN']], ['οισ', ['DPM', 'DPN']],
+];
+/**
+ * The endings of an adjective in -ων (a comparative: βελτίων, κρείσσων, πλείων; σώφρων) after its stem, with the case, number and gender codes each is: the accusative singular in -ονα or contracted -ω, the
+ * nominative and accusative plural in -ονες, -ονας or contracted -ους (βελτίους, Job.42:15#8), in bare letters.
+ */
+const ON_ADJECTIVE_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['ονοσ', ['GSM', 'GSF', 'GSN']], ['ονι', ['DSM', 'DSF', 'DSN']], ['ονα', ['ASM', 'ASF']], ['ω', ['ASM', 'ASF']], ['ον', ['NSN', 'ASN', 'VSN']],
+  ['ονεσ', ['NPM', 'NPF', 'VPM', 'VPF']], ['ονασ', ['APM', 'APF']], ['ουσ', ['NPM', 'NPF', 'VPM', 'VPF', 'APM', 'APF']],
+  ['ονων', ['GPM', 'GPF', 'GPN']], ['οσι', ['DPM', 'DPF', 'DPN']], ['οσιν', ['DPM', 'DPF', 'DPN']],
+];
+
+/**
+ * THE rule for an adjective's genders (story mw-u2w5klk.485, a fold of .473 and .465): TAGNT shows a form in the gender it has there (καθαρόν A-ASN, A-NSN: Job.22:25#9 is the masculine accusative), and Morpheus
+ * has a form of its own the New Testament does not show. For a candidate of an adjective in -ος or -ων whose form is the lemma's stem and an ending, and whose reading is one of that ending's, each other
+ * case, number and gender the ending is. Nothing for another lemma, a noun, a code that is not an adjective's case, number and gender (a comparative's -C), nor a form that is not the stem and an ending.
+ */
+function adjectiveReadings(c: WordCandidate, form: string): string[] {
+  const cng = cngOf(c.morph);
+  if (!cng || !/^A-[NGDAV][SP][MFN]$/.test(c.morph)) return [];
+  // a possessive's genders are possessiveReadings' (σός, S-2SASN)
+  if (POSSESSIVES.has(c.lemma.normalize('NFC'))) return [];
+  const lemma = bareOf(c.lemma);
+  const letters = bareOf(form);
+  const [suffix, endings] = lemma.endsWith('οσ') ? ['οσ', OS_ADJECTIVE_ENDINGS] : lemma.endsWith('ων') ? ['ων', ON_ADJECTIVE_ENDINGS] : [undefined, []];
+  if (!suffix) return [];
+  const stem = lemma.slice(0, -suffix.length);
+  if (!letters.startsWith(stem)) return [];
+  const tail = letters.slice(stem.length);
+  const same = endings.filter(([e, codes]) => e === tail && codes.includes(cng));
+  return [...new Set(same.flatMap(([, codes]) => codes))].map((code) => withCng(c.morph, code));
 }
 
 /** Whether one of the first `count` letters of a form carries an accent (acute, grave or circumflex): the forms of an adjective in -ύς never accent the stem (πόλεις and βάρει are not πολύς and βαρύς). */
