@@ -16,7 +16,7 @@ import { ReaderMenu } from './ReaderMenu';
 
 const TOAST_MS = 2500;
 /** What a long press on the title says the Old Testament's book order is now (mw-fnvjof.17.385). */
-export const BOOK_ORDER_NAME: Record<OtOrder, string> = { christian: 'Christian book order', jewish: 'Jewish book order' };
+const BOOK_ORDER_NAME: Record<OtOrder, string> = { christian: 'Christian book order', jewish: 'Jewish book order' };
 const WORD_ORDER_NAME: Record<SourceLanguage, Record<WeaveOrder, string>> = {
   grc: { english: 'English word order', greek: 'Greek word order' },
   hbo: { english: 'English word order', greek: 'Hebrew word order' },
