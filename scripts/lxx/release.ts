@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BAR, buildNumber, chapterVerdict, knownChaptersFor, verdict, type BookFigures, type ChapterFigures, type ChapterVerdict, type Failure, type Verdict } from './bar';
-import { applyChoices, isGuess, readChoiceDir, type Choice, type Chosen } from './choices';
+import { applyChoices, isGuess, readChoiceDir, unusedChoiceLines, type Choice, type Chosen } from './choices';
 import { OUT_DIR, deriveBook, loadInput, type BookResult, type DeriveInput, type DerivedWord, type PendingWord } from './derive';
 import { chapterRanges } from '../data/lxxChapter';
 import { decodeParse } from '../../src/data/parseCode';
@@ -352,6 +352,7 @@ export async function runRelease(argv: readonly string[], options: ReleaseOption
   const { files, choices } = readChoiceDir(choicesDir, `${args.book}-`);
   const joined = joinChoices(result, choices);
   for (const r of joined.chosen.refused) log(`refused choice ${r.ref}: ${r.why}`);
+  for (const line of unusedChoiceLines(joined.chosen.unused, choices)) log(line);
   const build = args.build ?? currentBuild();
   const asked = knownChaptersOf(build, knownDir);
   if (asked.note) log(asked.note);

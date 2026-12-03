@@ -192,5 +192,17 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
   return { chosen, left, refused, unused: [...choices.keys()].filter((ref) => !seen.has(ref)) };
 }
 
+/**
+ * One line for each unused choice (applyChoices `unused`): a row for a word that is not pending, because the derivation settled the word since the row was written or its reference is not in the book.
+ * Such a row is dead weight (it ships nothing, applyChoices ignores it) and hides which rows still matter, so lxx:release prints these lines and tests/unit/lxx-choices-unused.test.ts fails on any
+ * (story mw-u2w5klk.459). A row is removed from its file; the word's answer is the derivation's.
+ */
+export function unusedChoiceLines(unused: readonly string[], choices: ReadonlyMap<string, Choice>): string[] {
+  return unused.map((ref) => {
+    const row = choices.get(ref);
+    return `unused choice ${ref}${row ? ` (${row.parsing}${row.lemma ? ` ${row.lemma}` : ''})` : ''}: its word is not pending`;
+  });
+}
+
 /** Whether a word of layer 3 is a guess (drawn with a mark in the app, never quizzed). */
 export const isGuess = (w: Pick<DerivedWord, 'layer' | 'notes'>): boolean => w.layer === 3 && w.notes.some((n) => n.startsWith('guess:'));
