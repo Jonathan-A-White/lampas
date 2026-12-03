@@ -1,5 +1,5 @@
 // A Septuagint verse of poetry in lines in English, Weave and Greek (mw-u2w5klk.508, docs/data.md 'Poetry lines'): Isaiah 6:3 (the seraphs' cry) at 390x844 is more than one line on each tab, Isaiah 6:1 (prose) is none. Neither Swete
-// nor Brenton marks lines: they are borrowed from the BSB's lines of the same verse. Light and dark. public/data-lxx ships no chapter in the gate: Isaiah 6 is the fixture of tests/fixtures/data-lxx, the index given Isaiah beside the others.
+// nor Brenton marks lines: they are borrowed from the BSB's lines of the same verse. Light and dark. public/data-lxx ships no chapter in the gate: Isaiah 6 is the fixture of tests/fixtures/lxx-poetry, the index (tests/fixtures/data-lxx) given Isaiah beside the others.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { shot } from './shot';
@@ -10,7 +10,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 test.beforeEach(async ({ page }) => {
   await page.route('**/data-lxx/**', (route) => {
     const path = new URL(route.request().url()).pathname.replace(/^\/data-lxx\//, '');
-    let body = readFileSync(`tests/fixtures/data-lxx/${path}`, 'utf8');
+    let body = readFileSync(`tests/fixtures/${path === 'isa/6.json' ? 'lxx-poetry' : 'data-lxx'}/${path}`, 'utf8');
     if (path === 'index.json') {
       const index = JSON.parse(body) as { books: unknown[] };
       index.books.push({ code: 'isa', name: 'Isaiah', chapters: 6, verses: [0, 0, 0, 0, 0, 13], fingerprints: ['', '', '', '', '', ''], lang: 'grc', lampasChapters: [[], [], [], [], [], [6]], lampas: 'isa' });

@@ -1,6 +1,6 @@
 // tests/unit/septuagint-poetry-lines.test.ts — mw-u2w5klk.508 (the Governor's word, 2026-12-03: "Can you add the poetry formatting to The Septuagint (English, Greek, weave)?"). Neither Swete nor Brenton marks poetry
 // lines, so a Septuagint verse whose Lampas verse is poetry in the English (BSB) table borrows that verse's lines (withSeptuagintLines, src/data/lxxChapter.ts): the English lines are cut into Brenton's chunks and the Greek
-// lines into Swete's words, each by proportion of the letters of the BSB's lines. The chapters are real shipped ones (tests/fixtures/data-lxx: Greek Isaiah 6 and Psalm 1, aligned as `lxx:ship` writes them).
+// lines into Swete's words, each by proportion of the letters of the BSB's lines. The chapters are real shipped ones (tests/fixtures/lxx-poetry: Greek Isaiah 6, Psalm 1 and Psalm 3, aligned as `lxx:ship` writes them; not in tests/fixtures/data-lxx, whose files other tests read as the whole of what is shipped).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fillChapter, type Chapter, type Verse } from '../../src/data/chapter';
@@ -11,7 +11,7 @@ import { linesShown } from '../../src/reader/poetryText';
 
 const read = <T,>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 const laid = (code: string, greek: number, n: number): Chapter =>
-  withSeptuagintLines(read<Chapter>(`tests/fixtures/data-lxx/${code}/${greek}.json`), fillChapter(read<Chapter>(`public/data/${code}/${n}.json`)), code, n);
+  withSeptuagintLines(read<Chapter>(`tests/fixtures/lxx-poetry/${code}/${greek}.json`), fillChapter(read<Chapter>(`public/data/${code}/${n}.json`)), code, n);
 const isaiah = laid('isa', 6, 6);
 const psalm = laid('psa', 1, 1);
 const psalm3 = laid('psa', 3, 3);
@@ -89,7 +89,7 @@ describe('a Septuagint verse of poetry is drawn in lines in English, Greek and W
   });
 
   it('leaves a chapter as it is when there is no Hebrew-side chapter to borrow from', () => {
-    const plain = read<Chapter>('tests/fixtures/data-lxx/isa/6.json');
+    const plain = read<Chapter>('tests/fixtures/lxx-poetry/isa/6.json');
     expect(withSeptuagintLines(plain, null, 'isa', 6)).toBe(plain);
   });
 });
