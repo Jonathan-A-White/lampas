@@ -1392,6 +1392,27 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     expect(listed('Γαλααδείτιδος', [], named)).toContain(nfc('Γαλααδείτις N-GSF'));
   });
 
+  it('offers a name in -ῖται, -ῖτιν, -ῖτιδι, -ειτῶν its case under the nominative in -ίτης/-ίτις (story mw-u2w5klk.491): Γαλααδεῖτιν, Γαβαωνεῖται, Μωαβειτῶν, Σουμανείτιδι', () => {
+    const want: Array<[string, string[]]> = [
+      ['Γαλααδεῖτιν', ['Γαλααδείτις N-ASF', 'Γαλααδείτις N-ASM']],
+      ['Βασανεῖτιν', ['Βασανείτις N-ASF']],
+      ['Γαβαωνεῖται', ['Γαβαωνείτης N-NPM', 'Γαβαωνείτης N-VPM']],
+      ['Ἀμαληκεῖται', ['Ἀμαληκείτης N-NPM']],
+      ['Ἰσμαηλεῖται', ['Ἰσμαηλείτης N-NPM']],
+      ['Μωαβειτῶν', ['Μωαβείτης N-GPM', 'Μωαβείτις N-GPF']],
+      ['Σουμανείτιδι', ['Σουμανείτις N-DSF', 'Σουμανείτις N-DSM']],
+    ];
+    for (const [form, readings] of want) {
+      const got = listed(form, [], named);
+      for (const r of readings) expect(got, form).toContain(nfc(r));
+    }
+    // beside, never settling; a verb that opens a quotation, or a word in lower case, is not read so
+    const one = completeReadings([{ ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] } as PendingWord], () => nfc('Γαλααδεῖτιν'), undefined, parser, named)[0];
+    expect(one.candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
+    expect(listed('γαλααδεῖτιν', [], named)).toEqual([]);
+    expect(listed('Ἐγένετο', [], named).some((c) => /ίτ/.test(c))).toBe(false);
+  });
+
   it('offers a Greek-declined name its oblique case under the nominative lemma: Μωσῇ (Exo.12:28#11), Μωσῆν (Exo.33:9#23), Φερεζαῖον (Exo.23:23#17), Γοδολίαν, Σεδεκίαν, Ἀζαρίου, Ἁγγαίου (story mw-u2w5klk.461)', () => {
     const want: Array<[string, string[]]> = [
       ['Μωσῇ', ['Μωσῆς N-DSM']],

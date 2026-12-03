@@ -419,6 +419,24 @@ const acuteOf = (f: string): string => f.normalize('NFD').replaceAll('\u0300', '
 const INDECLINABLE_S_CASES = ['G', 'D', 'A'] as const;
 
 /**
+ * A name in -ίτης or -ίτις (Γαλααδείτης, Γαλααδείτις) cut from its case ending (story mw-u2w5klk.491): the stem through its τ, the ι given the acute (the short endings -ται, -τιν carry a circumflex on it,
+ * Γαλααδεῖτιν; -τῶν carries its own accent, Μωαβειτῶν), and the ending bare. Undefined for another form, for one whose ι follows a vowel other than ε or α (a verb's -οιται), and for one with an accent
+ * before the ι and another on it.
+ */
+function itisParts(f: string): { stem: string; end: 'αι' | 'ιν' | 'ιδι' | 'ων' } | undefined {
+  const m = /^(.+)ι([\u0300\u0301\u0342]?)τ(.*)$/u.exec(f.normalize('NFD'));
+  if (!m) return undefined;
+  const [, before, mark, tail] = m;
+  const end = tail.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (end !== 'αι' && end !== 'ιν' && end !== 'ιδι' && end !== 'ων') return undefined;
+  const letter = /(\p{L})[\u0300-\u036f]*$/u.exec(before)?.[1]?.toLowerCase() ?? '';
+  if (!letter || ('αεηιουω'.includes(letter) && letter !== 'ε' && letter !== 'α')) return undefined;
+  const early = /[\u0300\u0301\u0342]/.test(before);
+  if (early && mark) return undefined;
+  return { stem: `${before}ι${early ? '' : '\u0301'}τ`.normalize('NFC'), end };
+}
+
+/**
  * The readings a name in a Greek ending has (story mw-u2w5klk.448, a fold of the names whose genitive, dative and accusative were guessed: Ἀβειγαίας, Ἰαβείς, Ἀγχούς, Ἰσραηλίτιδος, Μειχαία). A name in -ς is
  * (1) a Greek nominative, masculine or feminine (Μαχμάς, Ἰαβείς: the form is the lemma); (2) the genitive of a feminine in -α whose accent is not on the last syllable, the lemma the form without
  * its -ς (Ἀβειγαίας of Ἀβειγαία, Σαρουίας of Σαρουία, Καρμηλίας of Καρμηλία); (3) the genitive of a name in -ις, feminine or masculine (Ἰσραηλίτιδος of Ἰσραηλίτις, Γαλααδείτιδος of Γαλααδείτις);
@@ -446,6 +464,14 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     if (!third && /\u0301\u0345?$/.test(d.replace(/ς$/, '')) && /(ει|ου|ι|η)ς$/.test(bare)) {
       for (const g of 'MF') for (const k of INDECLINABLE_S_CASES) add(f, `N-${k}S${g}`);
     }
+  } else if (itisParts(f)) {
+    // a name in -ίτης or -ίτις (Γαλααδείτης, Γαλααδείτις): the plural nominative and vocative in -ῖται, the accusative in -ῖτιν, the dative in -ίτιδι, the genitive plural in -ειτῶν (Γαβαωνεῖται, Βασανεῖτιν, Σουμανείτιδι, Μωαβειτῶν)
+    const { stem, end } = itisParts(f) as NonNullable<ReturnType<typeof itisParts>>;
+    if (end === 'αι') for (const k of 'NV') add(`${stem}ης`, `N-${k}PM`);
+    else if (end === 'ων') {
+      add(`${stem}ης`, 'N-GPM');
+      add(`${stem}ις`, 'N-GPF');
+    } else for (const g of 'FM') add(`${stem}ις`, `N-${end === 'ιν' ? 'A' : 'D'}S${g}`);
   } else if (/(ον|αν|[ηῆή]ν)$/.test(f) && !/(σαν|[κξψχγθ]αν|θ[ηή]ν)$/.test(bare)) {
     // the accusative of a masculine in -ος, -ας or -ης (Φερεζαῖον, Σεδεκίαν, Μωσῆν), and of the feminine in -α or -η (an acute on the last α or ω is a Hebrew name's, read before: formNameLemma; not the verbs' -σαν, -καν, -θην: Γενηθήτωσαν opens a quotation as a name does)
     add(`${f.slice(0, -1)}ς`, 'N-ASM');
