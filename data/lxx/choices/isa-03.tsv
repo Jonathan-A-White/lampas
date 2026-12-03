@@ -337,7 +337,7 @@ Isa.17:8#28	N-APN	βδέλυγμα		0.80
 Isa.17:8#29	P-GPM	αὐτός		0.80	
 Isa.17:9#8	V-RPP-NPF	ἐγκαταλείπω	guess	0.40	guess: the model chose outside the candidates
 Isa.17:9#11	V-2AAI-3P	καταλείπω		0.80	
-Isa.17:9#16	N-NPM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
+Isa.17:9#16	N-NPM	Εὑαῖος		0.80	
 Isa.17:9#21	N-GSM	Ἰσραήλ		0.80	
 Isa.17:9#24	A-NPF	ἔρημος		0.80	
 Isa.17:10#2	V-2AAI-2S	καταλείπω		0.80	

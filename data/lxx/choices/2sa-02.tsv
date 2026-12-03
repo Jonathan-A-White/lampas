@@ -25,7 +25,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.4:2#28	N-NSF	Βηρώθ	unsure	0.50	model: unsure
 2Sa.4:2#32	N-GSM	Βενιαμίν		0.80	
 2Sa.4:3#2	V-2AAI-3P	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
-2Sa.4:3#4	N-NPM	Βηρωθαῖος	guess	0.40	guess: the model answered with no candidates
+2Sa.4:3#4	N-NPM	Βηρωθαῖος		0.80	
 2Sa.4:3#6	N-ASF	Γεθθάι	guess	0.40	guess: the model answered with no candidates
 2Sa.4:4#2	T-DSM	ὁ		0.80	
 2Sa.4:4#3	N-DSM	Ἰωναθάν		0.80	

@@ -61,7 +61,7 @@ Jos.16:10#12	V-IAI-3S	κατοικέω		0.80
 Jos.16:10#16	T-DSM	ὁ		0.80	
 Jos.16:10#17	N-DSM	Ἐφραίμ		0.80	
 Jos.16:10#24	N-NSM	Φαραώ		0.80	
-Jos.16:10#40	N-APM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.16:10#40	N-APM	Φερεζαῖος		0.80	
 Jos.16:10#45	N-DSM	Γάζερ		0.80	
 Jos.16:10#50	N-NSM	Φαραώ		0.80	
 Jos.16:10#52	N-DSF	φερνή		0.80	

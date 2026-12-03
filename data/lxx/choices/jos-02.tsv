@@ -130,8 +130,8 @@ Jos.9:1#10	T-DSN	ὁ		0.80
 Jos.9:1#36	T-DSM	ὁ		0.80	
 Jos.9:1#37	N-DSM	Ἀντιλίβανος	guess	0.40	guess: the model answered with no candidates
 Jos.9:1#40	N-NPM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
-Jos.9:1#43	N-NPM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
-Jos.9:1#46	N-NPM	Εὐαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.9:1#43	N-NPM	Φερεζαῖος		0.80	
+Jos.9:1#46	N-NPM	Εὐαῖος		0.80	
 Jos.9:1#49	N-NPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Jos.9:1#52	N-NPM	Γεργεσαῖος	guess	0.40	guess: the model chose outside the candidates
 Jos.9:1#55	N-NPM	Ἰεβουσαῖος	guess	0.40	guess: the model answered with no candidates
@@ -239,10 +239,10 @@ Jos.9:16#14	N-DSM	Σηών		0.80
 Jos.9:16#16	T-GPM	ὁ		0.80	
 Jos.9:16#17	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Jos.9:16#19	T-DSM	ὁ		0.80	
-Jos.9:16#20	N-DSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Jos.9:16#20	N-DSM	Ὤγ		0.80	
 Jos.9:16#25	V-IAI-3S	κατοικέω		0.80	
 Jos.9:16#27	N-DSF	Ἀσταρώθ	unsure	0.50	model: unsure
-Jos.9:16#30	N-DSF	Ἐδράειν	guess	0.40	guess: the model chose outside the candidates
+Jos.9:16#30	N-DSF	Ἐδράειν		0.80	
 Jos.9:17#18	F-2DPM	ἑαυτοῦ		0.80	
 Jos.9:17#24	V-AOM-2P	πορεύομαι	guess	0.40	guess: the model chose outside the candidates
 Jos.9:17#27	P-GPM	αὐτός		0.80	
@@ -366,14 +366,14 @@ Jos.10:6#28	N-ASN	τάχος		0.80
 Jos.10:6#30	V-2AMM-2S	ἐξαιρέω		0.80	
 Jos.10:6#43	T-GPM	ὁ		0.80	
 Jos.10:6#44	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
-Jos.10:7#5	N-GPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.10:7#5	N-GPN	Γάλγαλα		0.80	
 Jos.10:7#14	P-GSM	αὐτός		0.80	
 Jos.10:7#18	N-DSF	ἰσχύς		0.80	
 Jos.10:8#17	V-FPI-3S	ὑπολείπω	guess	0.40	guess: the model answered with no candidates
 Jos.10:8#19	P-GPM	αὐτός		0.80	
 Jos.10:8#20	A-NSM	οὐθείς		0.80	
 Jos.10:9#11	V-AOI-3S	εἰσπορεύομαι		0.80	
-Jos.10:9#13	N-GPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.10:9#13	N-GPN	Γάλγαλα		0.80	
 Jos.10:10#2	V-AAI-3S	ἐξίστημι		0.80	
 Jos.10:10#9	N-GSM	Ἰσραήλ		0.80	
 Jos.10:10#11	V-AAI-3S	συντρίβω	guess	0.40	guess: the model answered with no candidates
@@ -544,7 +544,7 @@ Jos.10:40#25	V-RPP-ASM	σῴζω	unsure	0.50	model: unsure
 Jos.10:40#27	A-ASN	πᾶς		0.80	
 Jos.10:40#28	V-PAP-ASN	ἐμπνέω	guess	0.40	guess: the model answered with no candidates
 Jos.10:40#37	N-GSM	Ἰσραήλ		0.80	
-Jos.10:41#2	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jos.10:41#2	N-GSF	Καδής		0.80	
 Jos.10:41#3	N-GSF	Βαρνή	unsure	0.50	model: unsure
 Jos.10:41#5	N-GSF	Γάζα		0.80	
 Jos.10:42#5	P-GPM	αὐτός		0.80	
@@ -563,9 +563,9 @@ Jos.11:2#21	T-ASN	ὁ		0.80
 Jos.11:2#22	N-ASN	πεδίον		0.80	
 Jos.11:2#25	N-ASF	Φεναεδδώρ	unsure	0.50	model: unsure
 Jos.11:3#12	N-APM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
-Jos.11:3#14	N-APM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.11:3#14	N-APM	Εὑαῖος		0.80	
 Jos.11:3#16	N-APM	Ἰεβουσαῖος	guess	0.40	guess: the model answered with no candidates
-Jos.11:3#18	N-APM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.11:3#18	N-APM	Φερεζαῖος		0.80	
 Jos.11:3#25	N-APM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
 Jos.11:4#2	V-2AAI-3P	ἐξέρχομαι		0.80	
 Jos.11:4#7	P-GPM	αὐτός		0.80	

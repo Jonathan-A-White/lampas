@@ -517,7 +517,7 @@ Gen.49:31#3	N-ASM	Ἀβραάμ		0.80
 Gen.49:31#8	P-GSM	αὐτός		0.80	
 Gen.49:31#11	N-ASM	Ἰσαάκ		0.80	
 Gen.49:31#16	P-GSM	αὐτός		0.80	
-Gen.49:31#19	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.49:31#19	N-ASF	Λεία		0.80	
 Gen.49:32#11	P-DSM	αὐτός		0.80	
 Gen.49:32#15	N-GSM	Χέτ		0.80	
 Gen.49:33#3	N-NSM	Ἰακώβ		0.80	

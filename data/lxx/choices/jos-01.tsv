@@ -127,7 +127,7 @@ Jos.2:10#26	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with
 Jos.2:10#27	R-NPM	ὅς, ἥ		0.80	
 Jos.2:10#32	T-DSM	ὁ		0.80	
 Jos.2:10#33	N-DSM	Σηών		0.80	
-Jos.2:10#35	N-DSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Jos.2:10#35	N-DSM	Ὤγ		0.80	
 Jos.2:11#12	N-NSN	πνεῦμα		0.80	
 Jos.2:11#14	A-DSM	οὐδείς		0.80	
 Jos.2:12#11	N-ASN	ἔλεος		0.80	
@@ -337,12 +337,12 @@ Jos.4:19#6	T-GSM	ὁ		0.80
 Jos.4:19#7	N-GSM	Ἰορδάνης	guess	0.40	guess: the model answered with no candidates
 Jos.4:19#8	A-DSF	δέκατος		0.80	
 Jos.4:19#17	N-GSM	Ἰσραήλ		0.80	
-Jos.4:19#19	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.4:19#19	N-DPN	Γάλγαλα		0.80	
 Jos.4:19#21	N-ASN	μέρος		0.80	
 Jos.4:19#22	T-ASN	ὁ		0.80	
 Jos.4:19#24	N-GSM	ἥλιος		0.80	
 Jos.4:19#25	N-APF	ἀνατολή		0.80	
-Jos.4:20#14	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.4:20#14	N-DPN	Γάλγαλα		0.80	
 Jos.4:21#2	CONJ	ὅταν		0.80	
 Jos.4:21#3	V-PAS-3P	ἐρωτάω		0.80	
 Jos.4:21#9	I-NSN	τίς	unsure	0.50	model: unsure

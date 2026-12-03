@@ -460,7 +460,7 @@ Job.42:17#139	T-GPM	ὁ		0.80
 Job.42:17#140	N-GSM	Ἠσαῦ		0.80	
 Job.42:17#142	N-GPM	Θαιμανός	guess	0.40	guess: the model answered with no candidates
 Job.42:17#144	N-NSM	Βαλδάδ		0.80	
-Job.42:17#146	N-GPM	Σαυχαῖος	guess	0.40	guess: the model answered with no candidates
+Job.42:17#146	N-GPM	Σαυχαῖος		0.80	
 Job.42:17#147	N-NSM	τύραννος	guess	0.40	guess: the model chose outside the candidates
 Job.42:17#148	N-NSM	Σωφάρ		0.80	
 Job.42:17#150	N-GPM	Μειναῖοι		0.80	

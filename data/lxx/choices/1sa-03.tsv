@@ -1,5 +1,5 @@
 ref	parsing	lemma	mark	confidence	note
-1Sa.11:1#8	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:1#8	N-NSM	Ναάς		0.80	
 1Sa.11:1#10	N-NSM	Ἀμμανείτης	guess	0.40	guess: the model answered with no candidates
 1Sa.11:1#14	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
 1Sa.11:1#15	N-ASM	Γαλαάδ	unsure	0.50	model: unsure
@@ -9,7 +9,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.11:1#25	N-ASM	Ἀμμανείτης	guess	0.40	guess: the model answered with no candidates
 1Sa.11:1#26	V-2AMM-2S	διατίθημι		0.80	
 1Sa.11:1#30	V-FAI-1P	δουλεύω		0.80	
-1Sa.11:2#5	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.11:2#5	N-NSM	Ναάς		0.80	
 1Sa.11:2#7	N-NSM	Ἀμμανείτης	guess	0.40	guess: the model answered with no candidates
 1Sa.11:2#14	T-DSN	ὁ		0.80	
 1Sa.11:2#15	V-AAN	ἐξορύσσω		0.80	
@@ -96,7 +96,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.11:14#10	N-ASN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
 1Sa.11:15#7	N-ASN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
 1Sa.11:15#10	N-NSM	Σαμουήλ		0.80	
-1Sa.11:15#19	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.11:15#19	N-DPN	Γάλγαλα		0.80	
 1Sa.11:15#23	N-APF	θυσία		0.80	
 1Sa.11:15#25	A-APF	εἰρηνικός		0.80	
 1Sa.11:15#29	V-API-3S	εὐφραίνω		0.80	
@@ -160,7 +160,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.12:10#28	V-FAI-1P	δουλεύω		0.80	
 1Sa.12:11#21	T-GPM	ὁ		0.80	
 1Sa.12:11#24	V-IAI-2P	κατοικέω		0.80	
-1Sa.12:12#4	N-NSM	Ναάς	guess	0.40	guess: the model chose outside the candidates
+1Sa.12:12#4	N-NSM	Ναάς		0.80	
 1Sa.12:12#7	N-GSM	Ἀμμών		0.80	
 1Sa.12:12#12	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον		0.80	
 1Sa.12:14#2	V-AOS-2P	φοβέω		0.80	
@@ -260,7 +260,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.13:4#22	N-GSM	Ἰσραήλ		0.80	
 1Sa.13:4#23	PREP	ὀπίσω		0.80	
 1Sa.13:4#24	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-1Sa.13:4#26	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:4#26	N-DPN	Γάλγαλα		0.80	
 1Sa.13:5#8	N-ASM	Ἰσραήλ		0.80	
 1Sa.13:5#12	N-ASM	Ἰσραήλ		0.80	
 1Sa.13:5#34	V-PAI-3P	παρεμβάλλω		0.80	
@@ -271,7 +271,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.13:7#9	N-GSM	Γάδ		0.80	
 1Sa.13:7#11	N-GSM	Γαλαάδ	unsure	0.50	model: unsure
 1Sa.13:7#13	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-1Sa.13:7#17	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:7#17	N-DPN	Γάλγαλα		0.80	
 1Sa.13:7#23	PREP	ὀπίσω		0.80	
 1Sa.13:7#24	P-GSM	αὐτός		0.80	
 1Sa.13:8#4	N-APF	ἡμέρα		0.80	
@@ -316,7 +316,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.13:14#30	R-ASN	ὅς, ἥ	unsure	0.50	model: unsure
 1Sa.13:14#31	X-ASN	τις	unsure	0.50	model: unsure
 1Sa.13:15#3	N-NSM	Σαμουήλ		0.80	
-1Sa.13:15#7	N-GPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:15#7	N-GPN	Γάλγαλα		0.80	
 1Sa.13:15#10	P-GSM	αὐτός		0.80	
 1Sa.13:15#12	T-NSN	ὁ		0.80	
 1Sa.13:15#13	N-NSN	κατάλειμμα		0.80	
@@ -325,7 +325,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.13:15#21	PREP	ὀπίσω		0.80	
 1Sa.13:15#26	P-GPM	αὐτός		0.80	
 1Sa.13:15#27	V-2ADP-GPM	παραγίνομαι		0.80	
-1Sa.13:15#29	N-GPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.13:15#29	N-GPN	Γάλγαλα		0.80	
 1Sa.13:15#31	N-ASF	Γαβαά	unsure	0.50	model: unsure
 1Sa.13:15#32	N-GSM	Βενιαμίν		0.80	
 1Sa.13:15#35	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates

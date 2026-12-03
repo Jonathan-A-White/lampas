@@ -29,13 +29,13 @@ Jos.12:3#22	N-ASF	Ἁσειμώθ		0.80
 Jos.12:3#24	N-GSF	Θαιμάν		0.80	
 Jos.12:3#27	N-ASF	Μηδώθ		0.80	
 Jos.12:3#28	N-ASF	Φασγά	unsure	0.50	model: unsure
-Jos.12:4#2	N-NSM	Ὢγ	guess	0.40	guess: the model answered with no candidates
+Jos.12:4#2	N-NSM	Ὤγ		0.80	
 Jos.12:4#4	N-GSF	Βασά		0.80	
 Jos.12:4#5	V-API-3S	ὑπολείπω		0.80	
 Jos.12:4#7	T-GPM	ὁ		0.80	
 Jos.12:4#8	N-GPM	γίγας	guess	0.40	guess: the model answered with no candidates
 Jos.12:4#12	N-DSF	Ἀσταρώθ		0.80	
-Jos.12:4#15	N-DSF	Ἐδράειν	guess	0.40	guess: the model chose outside the candidates
+Jos.12:4#15	N-DSF	Ἐδράειν		0.80	
 Jos.12:5#4	N-GSM	Ἁερμών		0.80	
 Jos.12:5#7	N-GSF	Σεκχαί		0.80	
 Jos.12:5#14	N-GSM	Γεργεσεί		0.80	
@@ -188,9 +188,9 @@ Jos.13:11#12	N-ASN	ὄρος		0.80
 Jos.13:11#13	N-ASM	Ἁερμών	unsure	0.50	model: unsure
 Jos.13:11#17	N-ASF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
 Jos.13:11#19	N-GSF	Ἀχά		0.80	
-Jos.13:12#4	N-GSM	Ὢγ	guess	0.40	guess: the model answered with no candidates
+Jos.13:12#4	N-GSM	Ὤγ		0.80	
 Jos.13:12#7	N-DSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
-Jos.13:12#11	N-DSF	Ἐδράειν	guess	0.40	guess: the model chose outside the candidates
+Jos.13:12#11	N-DSF	Ἐδράειν		0.80	
 Jos.13:12#14	N-DSF	Ἀσταρώθ		0.80	
 Jos.13:12#18	T-GPM	ὁ		0.80	
 Jos.13:12#19	N-GPM	γίγας	guess	0.40	guess: the model answered with no candidates
@@ -306,7 +306,7 @@ Jos.13:30#4	N-NPN	ὅριον		0.80
 Jos.13:30#5	P-GPM	αὐτός		0.80	
 Jos.13:30#7	N-GSF	Μαανά		0.80	
 Jos.13:30#11	N-GSF	Βασανεί		0.80	
-Jos.13:30#15	N-GSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Jos.13:30#15	N-GSM	Ὤγ		0.80	
 Jos.13:30#17	N-GSF	Βασάν		0.80	
 Jos.13:30#22	N-GSM	Ἰαείρ		0.80	
 Jos.13:30#23	R-NPF	ὅς, ἥ		0.80	
@@ -315,10 +315,10 @@ Jos.13:30#29	N-APF	πόλις		0.80
 Jos.13:31#2	T-ASN	ὁ		0.80	
 Jos.13:31#3	A-ASN	ἥμισυς		0.80	
 Jos.13:31#8	N-DSF	Ἀσταρώθ		0.80	
-Jos.13:31#11	N-DSF	Ἐδράειν	guess	0.40	guess: the model chose outside the candidates
+Jos.13:31#11	N-DSF	Ἐδράειν		0.80	
 Jos.13:31#12	N-APF	πόλις	unsure	0.50	model: unsure
 Jos.13:31#13	N-GSF	βασιλεία		0.80	
-Jos.13:31#14	N-GSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Jos.13:31#14	N-GSM	Ὤγ		0.80	
 Jos.13:31#16	N-DSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
 Jos.13:31#17	T-DPM	ὁ		0.80	
 Jos.13:31#18	N-GSM	Μαχείρ		0.80	
@@ -373,10 +373,10 @@ Jos.14:6#23	N-ASN	ῥῆμα		0.80
 Jos.14:6#24	R-ASN	ὅς, ἥ		0.80	
 Jos.14:6#28	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.14:6#33	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
-Jos.14:6#37	N-DSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jos.14:6#37	N-DSF	Καδής		0.80	
 Jos.14:6#38	N-DSF	Βαρνή		0.80	
 Jos.14:7#5	CONJ	ὅτε		0.80	
-Jos.14:7#14	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jos.14:7#14	N-GSF	Καδής		0.80	
 Jos.14:7#15	N-GSF	Βαρνή		0.80	
 Jos.14:7#16	V-AAN	κατασκοπέω		0.80	
 Jos.14:7#21	P-DSM	αὐτός		0.80	
@@ -441,7 +441,7 @@ Jos.15:1#4	N-NPN	ὅριον		0.80
 Jos.15:1#6	N-GSM	Ἰούδας		0.80	
 Jos.15:1#9	P-GPM	αὐτός		0.80	
 Jos.15:1#18	N-GSF	Σείν	guess	0.40	guess: the model chose outside the candidates
-Jos.15:1#20	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jos.15:1#20	N-GSF	Καδής		0.80	
 Jos.15:2#3	P-GPM	αὐτός		0.80	
 Jos.15:2#4	T-NPN	ὁ		0.80	
 Jos.15:2#5	N-NPN	ὅριον		0.80	
@@ -450,11 +450,11 @@ Jos.15:3#2	V-PNI-3S	διαπορεύω	unsure	0.50	model: unsure
 Jos.15:3#6	N-GSF	Ἀκραβείν	guess	0.40	guess: the model answered with no candidates
 Jos.15:3#9	N-ASF	Ἔννακ		0.80	
 Jos.15:3#13	N-GSM	λίψ	guess	0.40	guess: the model answered with no candidates
-Jos.15:3#15	N-ASF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jos.15:3#15	N-ASF	Καδής		0.80	
 Jos.15:3#16	N-ASF	Βαρνή		0.80	
 Jos.15:3#19	N-ASF	Ἁσωρών		0.80	
 Jos.15:3#23	N-ASF	Σαράδα	guess	0.40	guess: the model answered with no candidates
-Jos.15:3#29	N-ASF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jos.15:3#29	N-ASF	Καδής		0.80	
 Jos.15:4#4	N-ASF	Σελμών	guess	0.40	guess: the model answered with no candidates
 Jos.15:4#8	N-GSF	φάραγξ		0.80	
 Jos.15:4#12	P-GSN	αὐτός	unsure	0.50	model: unsure
@@ -593,7 +593,7 @@ Jos.15:21#21	N-NSF	Ἀσώρ		0.80
 Jos.15:22#2	N-NSF	Ἰκάμ		0.80	
 Jos.15:22#4	N-NSF	Ῥεγμά		0.80	
 Jos.15:22#6	N-NSF	Ἀρουήλ		0.80	
-Jos.15:23#2	N-NSF	Κάδης	guess	0.40	guess: the model chose outside the candidates
+Jos.15:23#2	N-NSF	Κάδης		0.80	
 Jos.15:23#4	N-NSF	Ἁσοριωνάιν	guess	0.40	guess: the model answered with no candidates
 Jos.15:23#6	N-NSF	Μαινάμ	guess	0.40	guess: the model chose outside the candidates
 Jos.15:24#2	N-NSF	Βαλμαινάν		0.80	
@@ -647,7 +647,7 @@ Jos.15:37#6	N-NSM	Γάδ	unsure	0.50	model: unsure
 Jos.15:38#2	N-NSF	Δαλάλ		0.80	
 Jos.15:38#4	N-NSF	Μασφά		0.80	
 Jos.15:38#6	N-NSF	Ἰακαρεήλ		0.80	
-Jos.15:39#2	N-NSF	Μαχής	guess	0.40	guess: the model chose outside the candidates
+Jos.15:39#2	N-NSF	Μαχής		0.80	
 Jos.15:39#4	N-NSF	Βασηδώθ		0.80	
 Jos.15:39#6	N-NSF	Ἰδεαδαλεά		0.80	
 Jos.15:40#2	N-NSF	Χαβρά		0.80	

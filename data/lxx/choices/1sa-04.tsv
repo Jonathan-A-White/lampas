@@ -27,7 +27,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:3#43	A-GSM	νήπιος	unsure	0.50	model: unsure
 1Sa.15:3#45	V-PAP-GSM	θηλάζω		0.80	
 1Sa.15:4#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-1Sa.15:4#10	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.15:4#10	N-DPN	Γάλγαλα		0.80	
 1Sa.15:4#11	A-APF	τετρακόσιοι		0.80	
 1Sa.15:4#12	N-APF	χιλιάς		0.80	
 1Sa.15:4#16	N-ASM	Ἰούδας	guess	0.40	guess: the model answered with no candidates
@@ -138,7 +138,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:21#9	N-APN	βουκόλιον		0.80	
 1Sa.15:21#10	T-APN	ὁ		0.80	
 1Sa.15:21#11	A-APN	πρῶτος		0.80	
-1Sa.15:21#19	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+1Sa.15:21#19	N-DPN	Γάλγαλα		0.80	
 1Sa.15:22#3	N-NSM	Σαμουήλ		0.80	
 1Sa.15:22#5	A-NSN	θελητός	unsure	0.50	model: unsure
 1Sa.15:22#8	N-APN	ὁλοκαύτωμα		0.80	

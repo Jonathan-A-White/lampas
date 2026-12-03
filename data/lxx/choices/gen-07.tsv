@@ -39,7 +39,7 @@ Gen.30:8#17	T-ASN	ὁ		0.80
 Gen.30:8#18	N-ASN	ὄνομα		0.80	
 Gen.30:8#19	P-GSM	αὐτός		0.80	
 Gen.30:8#20	N-ASM	Νεφθαλεί		0.80	
-Gen.30:9#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:9#3	N-NSF	Λεία		0.80	
 Gen.30:9#10	N-ASF	Ζέλφα	guess	0.40	guess: the model answered with no candidates
 Gen.30:9#17	T-DSM	ὁ		0.80	
 Gen.30:9#18	N-DSM	Ἰακώβ		0.80	
@@ -47,7 +47,7 @@ Gen.30:10#5	N-NSM	Ἰακώβ		0.80
 Gen.30:10#8	N-NSF	Ζέλφα	guess	0.40	guess: the model answered with no candidates
 Gen.30:10#14	T-DSM	ὁ		0.80	
 Gen.30:10#15	N-DSM	Ἰακώβ		0.80	
-Gen.30:11#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:11#3	N-NSF	Λεία		0.80	
 Gen.30:11#5	N-DSF	τύχη		0.80	
 Gen.30:11#8	T-ASN	ὁ		0.80	
 Gen.30:11#9	N-ASN	ὄνομα		0.80	
@@ -57,7 +57,7 @@ Gen.30:12#4	N-NSF	Ζέλφα	guess	0.40	guess: the model answered with no candid
 Gen.30:12#11	T-DSM	ὁ		0.80	
 Gen.30:12#12	N-DSM	Ἰακώβ		0.80	
 Gen.30:12#14	A-ASM	δεύτερος	guess	0.40	guess: the model chose outside the candidates
-Gen.30:13#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:13#3	N-NSF	Λεία		0.80	
 Gen.30:13#7	V-PAI-3P	μακαρίζω		0.80	
 Gen.30:13#14	T-ASN	ὁ		0.80	
 Gen.30:13#15	N-ASN	ὄνομα		0.80	
@@ -68,13 +68,13 @@ Gen.30:14#7	N-GPM	πυρός		0.80
 Gen.30:14#10	N-APN	μῆλον		0.80	
 Gen.30:14#11	N-GSM	μανδραγόρας		0.80	
 Gen.30:14#17	P-APN	αὐτός		0.80	
-Gen.30:14#19	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:14#19	N-ASF	Λεία		0.80	
 Gen.30:14#22	P-GSM	αὐτός		0.80	
 Gen.30:14#25	N-NSF	Ῥαχήλ		0.80	
-Gen.30:14#27	N-DSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:14#27	N-DSF	Λεία		0.80	
 Gen.30:14#30	T-GPM	ὁ		0.80	
 Gen.30:14#31	N-GPM	μανδραγόρας	guess	0.40	guess: the model answered with no candidates
-Gen.30:15#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:15#3	N-NSF	Λεία		0.80	
 Gen.30:15#5	A-NSN	ἱκανός		0.80	
 Gen.30:15#15	N-APM	μανδραγόρας	guess	0.40	guess: the model chose outside the candidates
 Gen.30:15#19	V-FDI-2S	λαμβάνω		0.80	
@@ -82,7 +82,7 @@ Gen.30:15#22	N-NSF	Ῥαχήλ		0.80
 Gen.30:15#32	T-GPM	ὁ		0.80	
 Gen.30:15#33	N-GPM	μανδραγόρας	guess	0.40	guess: the model answered with no candidates
 Gen.30:16#3	N-NSM	Ἰακώβ		0.80	
-Gen.30:16#9	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:16#9	N-NSF	Λεία		0.80	
 Gen.30:16#12	P-DSM	αὐτός		0.80	
 Gen.30:16#17	V-FDI-2S	εἰσέρχομαι		0.80	
 Gen.30:16#19	V-RPI-1S	μισθόω		0.80	
@@ -91,18 +91,18 @@ Gen.30:16#24	N-GPM	μανδραγόρας	guess	0.40	guess: the model answered w
 Gen.30:17#9	T-DSM	ὁ		0.80	
 Gen.30:17#10	N-DSM	Ἰακώβ		0.80	
 Gen.30:17#12	A-ASM	πέμπτος		0.80	
-Gen.30:18#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:18#3	N-NSF	Λεία		0.80	
 Gen.30:18#12	R-GPN	ὅς, ἥ		0.80	
 Gen.30:18#22	T-ASN	ὁ		0.80	
 Gen.30:18#23	N-ASN	ὄνομα		0.80	
 Gen.30:18#24	P-GSM	αὐτός		0.80	
 Gen.30:18#25	N-ASM	Ἰσαχάρ		0.80	
 Gen.30:18#26	R-NSN	ὅς, ἥ		0.80	
-Gen.30:19#4	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:19#4	N-NSF	Λεία		0.80	
 Gen.30:19#8	A-ASM	ἕκτος		0.80	
 Gen.30:19#9	T-DSM	ὁ		0.80	
 Gen.30:19#10	N-DSM	Ἰακώβ		0.80	
-Gen.30:20#3	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.30:20#3	N-NSF	Λεία		0.80	
 Gen.30:20#8	N-ASN	δῶρον		0.80	
 Gen.30:20#9	A-ASN	καλός		0.80	
 Gen.30:20#11	T-DSM	ὁ		0.80	
@@ -307,7 +307,7 @@ Gen.31:3#5	N-ASM	Ἰακώβ		0.80
 Gen.31:3#6	V-PMM-2S	ἀποστρέφω	unsure	0.50	model: unsure
 Gen.31:4#3	N-NSM	Ἰακώβ		0.80	
 Gen.31:4#5	N-ASF	Ῥαχήλ		0.80	
-Gen.31:4#7	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.31:4#7	N-ASF	Λεία		0.80	
 Gen.31:4#9	T-ASN	ὁ		0.80	
 Gen.31:4#10	N-ASN	πεδίον		0.80	
 Gen.31:4#11	ADV	οὗ		0.80	
@@ -368,7 +368,7 @@ Gen.31:13#17	V-ADI-2S	εὔχομαι		0.80
 Gen.31:13#25	V-2AAM-2S	ἀπέρχομαι		0.80	
 Gen.31:13#31	V-2AAM-2S	ἀπέρχομαι		0.80	
 Gen.31:14#3	N-NSF	Ῥαχήλ		0.80	
-Gen.31:14#5	N-NSF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Gen.31:14#5	N-NSF	Λεία		0.80	
 Gen.31:14#7	P-DSM	αὐτός		0.80	
 Gen.31:15#5	V-RPI-1P	λογίζομαι		0.80	
 Gen.31:15#6	P-DSM	αὐτός		0.80	

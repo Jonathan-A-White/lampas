@@ -607,7 +607,7 @@ Exo.17:10#10	V-AMI-3S	παρατάσσω		0.80
 Exo.17:10#11	T-DSM	ὁ		0.80	
 Exo.17:10#12	N-DSM	Ἀμαλήκ		0.80	
 Exo.17:10#16	N-NSM	Ἀαρών		0.80	
-Exo.17:10#18	N-NSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Exo.17:10#18	N-NSM	Ὥρ		0.80	
 Exo.17:11#3	CONJ	ὅταν		0.80	
 Exo.17:11#8	V-IAI-3S	κατισχύω		0.80	
 Exo.17:11#9	N-NSM	Ἰσραήλ		0.80	
@@ -617,7 +617,7 @@ Exo.17:11#16	N-NSM	Ἀμαλήκ		0.80
 Exo.17:12#4	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.17:12#15	P-GSM	αὐτός		0.80	
 Exo.17:12#17	N-NSM	Ἀαρών		0.80	
-Exo.17:12#19	N-NSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Exo.17:12#19	N-NSM	Ὥρ		0.80	
 Exo.17:12#20	V-IAI-3P	στηρίζω		0.80	
 Exo.17:12#23	P-GSM	αὐτός		0.80	
 Exo.17:12#33	N-DSM	Μωϋσῆς, Μωσῆς		0.80	

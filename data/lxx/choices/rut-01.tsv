@@ -11,7 +11,7 @@ Rut.1:2#7	N-NSN	ὄνομα		0.80
 Rut.1:2#11	P-GSM	αὐτός		0.80	
 Rut.1:2#12	N-NSM	Μααλών		0.80	
 Rut.1:2#14	N-NSM	Κελαιών		0.80	
-Rut.1:2#15	N-NPM	Ἐφραθαῖος	guess	0.40	guess: the model answered with no candidates
+Rut.1:2#15	N-NPM	Ἐφραθαῖος		0.80	
 Rut.1:2#17	N-GSF	Βαιθλέεμ		0.80	
 Rut.1:2#19	N-GSM	Ἰουδά	unsure	0.50	model: unsure
 Rut.1:2#24	N-GSM	Μωάβ		0.80	
@@ -461,7 +461,7 @@ Rut.4:10#39	P-GSM	αὐτός		0.80
 Rut.4:11#2	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 Rut.4:11#14	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 Rut.4:11#27	N-NSF	Ῥαχήλ		0.80	
-Rut.4:11#30	N-ASF	Λεία	guess	0.40	guess: the model chose outside the candidates
+Rut.4:11#30	N-ASF	Λεία		0.80	
 Rut.4:11#31	R-NPF	ὅς, ἥ		0.80	
 Rut.4:11#36	T-GSM	ὁ		0.80	
 Rut.4:11#37	N-GSM	Ἰσραήλ		0.80	

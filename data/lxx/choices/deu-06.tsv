@@ -598,7 +598,7 @@ Deu.29:6#10	V-2AAS-2P	γινώσκω		0.80
 Deu.29:7#6	D-GSM	οὗτος		0.80	
 Deu.29:7#9	N-NSM	Σηών		0.80	
 Deu.29:7#11	N-GSM	Ἑσεβών		0.80	
-Deu.29:7#13	N-NSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Deu.29:7#13	N-NSM	Ὤγ		0.80	
 Deu.29:7#15	N-GSM	Βασάν		0.80	
 Deu.29:7#22	V-AAI-1P	πατάσσω		0.80	
 Deu.29:8#5	P-GPM	αὐτός		0.80	

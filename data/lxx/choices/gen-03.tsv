@@ -143,7 +143,7 @@ Gen.13:7#11	N-GSM	Ἀβράμ		0.80
 Gen.13:7#14	A-ASN	μέσος		0.80	
 Gen.13:7#19	T-GSM	ὁ		0.80	
 Gen.13:7#20	N-GSM	Λώτ		0.80	
-Gen.13:7#26	N-NPM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
+Gen.13:7#26	N-NPM	Φερεζαῖος		0.80	
 Gen.13:8#3	N-NSM	Ἀβράμ		0.80	
 Gen.13:8#4	T-DSM	ὁ		0.80	
 Gen.13:8#5	N-DSM	Λώτ		0.80	
@@ -230,13 +230,13 @@ Gen.14:5#21	N-DSF	Καρνάιν	guess	0.40	guess: the model answered with no ca
 Gen.14:5#23	N-APN	ἔθνος		0.80	
 Gen.14:5#24	A-APN	ἰσχυρός		0.80	
 Gen.14:5#26	P-DPM	αὐτός		0.80	
-Gen.14:5#29	N-APM	Σομαῖος	guess	0.40	guess: the model answered with no candidates
+Gen.14:5#29	N-APM	Σομαῖος		0.80	
 Gen.14:5#32	N-DSF	Σαυή	guess	0.40	guess: the model chose outside the candidates
-Gen.14:6#3	N-APM	Χορραῖος	guess	0.40	guess: the model answered with no candidates
+Gen.14:6#3	N-APM	Χορραῖος		0.80	
 Gen.14:6#8	N-GSM	Σηείρ	unsure	0.50	model: unsure
 Gen.14:6#11	N-GSF	τερέβινθος	guess	0.40	guess: the model answered with no candidates
 Gen.14:6#14	R-NSF	ὅς, ἥ		0.80	
-Gen.14:7#11	N-NSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Gen.14:7#11	N-NSF	Καδής		0.80	
 Gen.14:7#13	V-AAI-3P	κατακόπτω		0.80	
 Gen.14:7#17	N-GSM	Ἀμαλήκ		0.80	
 Gen.14:7#24	N-DSF	Ἁσασάν	unsure	0.50	model: unsure
@@ -415,13 +415,13 @@ Gen.15:17#20	A-ASN	μέσος		0.80
 Gen.15:17#23	D-GPN	οὗτος		0.80	
 Gen.15:18#5	T-DSM	ὁ		0.80	
 Gen.15:18#6	N-DSM	Ἀβράμ		0.80	
-Gen.15:19#2	N-APM	Κεναῖος	guess	0.40	guess: the model answered with no candidates
-Gen.15:19#5	N-APM	Κενεζαῖος	guess	0.40	guess: the model answered with no candidates
-Gen.15:19#8	N-APM	Κελμωναῖος	guess	0.40	guess: the model answered with no candidates
+Gen.15:19#2	N-APM	Κεναῖος		0.80	
+Gen.15:19#5	N-APM	Κενεζαῖος		0.80	
+Gen.15:19#8	N-APM	Κελμωναῖος		0.80	
 Gen.15:20#3	N-APM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
-Gen.15:20#6	N-APM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
+Gen.15:20#6	N-APM	Φερεζαῖος		0.80	
 Gen.15:20#9	N-APM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
-Gen.15:21#9	N-APM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
+Gen.15:21#9	N-APM	Εὑαῖος		0.80	
 Gen.16:1#1	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
 Gen.16:1#5	N-GSM	Ἀβράμ		0.80	
 Gen.16:1#7	V-IAI-3S	τίκτω		0.80	
@@ -496,7 +496,7 @@ Gen.16:14#6	N-ASN	φρέαρ		0.80
 Gen.16:14#7	ADV	οὗ		0.80	
 Gen.16:14#9	V-2AAI-1S	εἴδω		0.80	
 Gen.16:14#12	A-ASN	μέσος		0.80	
-Gen.16:14#13	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Gen.16:14#13	N-GSF	Καδής		0.80	
 Gen.16:14#16	A-ASN	μέσος		0.80	
 Gen.16:14#17	N-GSF	Βάραδ	unsure	0.50	model: unsure
 Gen.16:15#3	N-NSF	Ἄγαρ		0.80	

@@ -248,7 +248,7 @@ Job.2:11#18	N-GSF	χώρα		0.80
 Job.2:11#21	N-NSM	Ἐλειφάζ		0.80	
 Job.2:11#23	N-GPM	Θαιμανός	guess	0.40	guess: the model answered with no candidates
 Job.2:11#25	N-NSM	Βαλδάδ		0.80	
-Job.2:11#27	N-GPM	Σαυχαῖος	guess	0.40	guess: the model answered with no candidates
+Job.2:11#27	N-GPM	Σαυχαῖος		0.80	
 Job.2:11#28	N-NSM	τύραννος	guess	0.40	guess: marked by the model
 Job.2:11#29	N-NSM	Σωφάρ		0.80	
 Job.2:11#31	N-GPM	Μειναῖοι		0.80	

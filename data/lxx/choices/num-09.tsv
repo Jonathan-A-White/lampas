@@ -36,7 +36,7 @@ Num.32:7#4	V-PAI-2P	διαστρέφω		0.80
 Num.32:7#9	N-GSM	Ἰσραήλ		0.80	
 Num.32:7#18	P-DPM	αὐτός		0.80	
 Num.32:8#7	CONJ	ὅτε		0.80	
-Num.32:8#11	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Num.32:8#11	N-GSF	Καδής		0.80	
 Num.32:8#12	N-GSM	Βαρνή		0.80	
 Num.32:9#3	N-ASF	φάραγξ		0.80	
 Num.32:9#4	N-GSM	βότρυς		0.80	
@@ -170,7 +170,7 @@ Num.32:33#16	N-GSM	Μανασσῆς		0.80
 Num.32:33#18	N-GSM	Ἰωσήφ		0.80	
 Num.32:33#21	N-GSM	Σηών		0.80	
 Num.32:33#23	A-GPM	Ἀμορραῖος		0.80	
-Num.32:33#27	N-GSM	Ὢγ	guess	0.40	guess: the model answered with no candidates
+Num.32:33#27	N-GSM	Ὤγ		0.80	
 Num.32:33#29	N-GSF	Βασάν		0.80	
 Num.32:33#39	N-APF	πόλις		0.80	
 Num.32:34#2	V-AAI-3P	οἰκοδομέω		0.80	
@@ -349,7 +349,7 @@ Num.33:36#17	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidat
 Num.33:36#19	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:36#23	N-ASF	Φαράν		0.80	
 Num.33:36#26	N-NSM	Καδής	unsure	0.50	model: unsure
-Num.33:37#4	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Num.33:37#4	N-GSF	Καδής		0.80	
 Num.33:37#6	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:37#8	N-ASN	Ὣρ	guess	0.40	guess: the model answered with no candidates
 Num.33:37#9	T-ASN	ὁ		0.80	
@@ -476,7 +476,7 @@ Num.34:4#7	N-GSM	λίψ		0.80
 Num.34:4#10	N-GSF	Ἀκραβείν	guess	0.40	guess: the model answered with no candidates
 Num.34:4#13	N-ASF	Ἐννάκ		0.80	
 Num.34:4#18	P-GSN	αὐτός	unsure	0.50	model: unsure
-Num.34:4#21	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Num.34:4#21	N-GSF	Καδής		0.80	
 Num.34:4#22	T-GSM	ὁ		0.80	
 Num.34:4#23	N-GSM	Βαρνή		0.80	
 Num.34:4#28	N-GSF	Ἀράδ		0.80	

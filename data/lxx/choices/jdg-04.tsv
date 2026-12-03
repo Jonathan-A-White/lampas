@@ -66,14 +66,14 @@ Jdg.11:15#12	N-GSM	Μωάβ		0.80
 Jdg.11:15#17	N-GSM	Ἀμμών		0.80	
 Jdg.11:16#9	N-NSM	Ἰσραήλ		0.80	
 Jdg.11:16#15	N-GSM	Σείφ		0.80	
-Jdg.11:16#19	N-ASF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jdg.11:16#19	N-ASF	Καδής		0.80	
 Jdg.11:17#3	N-NSM	Ἰσραήλ		0.80	
 Jdg.11:17#7	N-GSM	Ἐδώμ		0.80	
 Jdg.11:17#9	V-FDI-1S	παρέρχομαι		0.80	
 Jdg.11:17#19	N-GSM	Ἐδώμ		0.80	
 Jdg.11:17#23	N-GSM	Μωάβ		0.80	
 Jdg.11:17#30	N-NSM	Ἰσραήλ		0.80	
-Jdg.11:17#32	N-DSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Jdg.11:17#32	N-DSF	Καδής		0.80	
 Jdg.11:18#10	N-GSM	Ἐδώμ		0.80	
 Jdg.11:18#21	N-GSM	Μωάβ		0.80	
 Jdg.11:18#23	V-2AAI-3P	παρεμβάλλω		0.80	

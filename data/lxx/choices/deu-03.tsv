@@ -208,7 +208,7 @@ Deu.9:22#3	T-DSM	ὁ		0.80
 Deu.9:22#4	N-DSM	ἐμπυρισμός	guess	0.40	guess: the model answered with no candidates
 Deu.9:22#16	V-IAI-2P	εἰμί		0.80	
 Deu.9:23#2	CONJ	ὅτε		0.80	
-Deu.9:23#7	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Deu.9:23#7	N-GSF	Καδής		0.80	
 Deu.9:23#8	N-GSF	Βαρνή		0.80	
 Deu.9:23#29	P-DSM	αὐτός		0.80	
 Deu.9:23#35	P-GSM	αὐτός		0.80	

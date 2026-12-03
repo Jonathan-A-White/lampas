@@ -151,7 +151,7 @@ Jos.24:30#28	T-ASN	ὁ		0.80
 Jos.24:30#29	N-ASN	μνῆμα		0.80	
 Jos.24:30#31	R-ASN	ὅς, ἥ		0.80	
 Jos.24:30#44	N-GSM	Ἰσραήλ		0.80	
-Jos.24:30#46	N-DPN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.24:30#46	N-DPN	Γάλγαλα		0.80	
 Jos.24:30#47	CONJ	ὅτε		0.80	
 Jos.24:30#54	P-DPM	αὐτός		0.80	
 Jos.24:30#62	N-GSF	ἡμέρα		0.80	

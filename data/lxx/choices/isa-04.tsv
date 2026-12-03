@@ -486,7 +486,7 @@ Isa.27:11#16	N-GSF	θέα	guess	0.40	guess: the model chose outside the candidat
 Isa.27:11#25	D-ASN	οὗτος		0.80	
 Isa.27:11#28	V-AAS-3S	οἰκτείρω		0.80	
 Isa.27:12#7	V-FAI-3S	συμφράσσω		0.80	
-Isa.27:12#16	N-GPN	Ῥινοκόρουρα	guess	0.40	guess: the model answered with no candidates
+Isa.27:12#16	N-GPN	Ῥινοκόρουρα		0.80	
 Isa.27:12#24	N-GSM	Ἰσραήλ		0.80	
 Isa.27:13#15	V-2AMP-NPM	ἀπολλύω		0.80	
 Isa.27:13#19	T-GPM	ὁ		0.80	

@@ -220,12 +220,12 @@ Num.20:21#15	N-NSM	Ἰσραήλ		0.80
 Num.20:21#17	P-GSM	αὐτός		0.80	
 Num.20:22#4	N-NSM	Καδής	unsure	0.50	model: unsure
 Num.20:22#9	N-GSM	Ἰσραήλ		0.80	
-Num.20:22#13	N-ASM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Num.20:22#13	N-ASM	Ὥρ		0.80	
 Num.20:22#14	T-ASN	ὁ		0.80	
 Num.20:22#15	N-ASN	ὄρος		0.80	
 Num.20:23#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Num.20:23#7	N-ASM	Ἀαρών		0.80	
-Num.20:23#9	N-DSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Num.20:23#9	N-DSM	Ὥρ		0.80	
 Num.20:23#16	N-GSM	Ἐδώμ		0.80	
 Num.20:24#2	N-NSM	Ἀαρών		0.80	
 Num.20:24#6	P-GSM	αὐτός		0.80	
@@ -233,7 +233,7 @@ Num.20:24#18	N-GSM	Ἰσραήλ		0.80
 Num.20:24#20	V-AAI-2P	παροξύνω		0.80	
 Num.20:25#5	N-ASM	Ἐλεάζαρ		0.80	
 Num.20:25#8	P-GSM	αὐτός		0.80	
-Num.20:25#13	N-ASM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Num.20:25#13	N-ASM	Ὥρ		0.80	
 Num.20:25#14	T-ASN	ὁ		0.80	
 Num.20:25#15	N-ASN	ὄρος		0.80	
 Num.20:26#3	N-ASM	Ἀαρών		0.80	
@@ -242,7 +242,7 @@ Num.20:26#9	N-ASM	Ἐλεάζαρ		0.80
 Num.20:26#12	P-GSM	αὐτός		0.80	
 Num.20:26#14	N-NSM	Ἀαρών		0.80	
 Num.20:26#16	V-2AAM-3S	ἀποθνήσκω		0.80	
-Num.20:27#11	N-ASM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Num.20:27#11	N-ASM	Ὥρ		0.80	
 Num.20:27#12	T-ASN	ὁ		0.80	
 Num.20:27#13	N-ASN	ὄρος		0.80	
 Num.20:27#14	PREP	ἐναντίον		0.80	
@@ -281,7 +281,7 @@ Num.21:3#23	N-ASN	ὄνομα		0.80
 Num.21:3#26	D-GSM	ἐκεῖνος		0.80	
 Num.21:3#27	N-ASN	ἀνάθεμα	unsure	0.50	model: unsure
 Num.21:4#2	V-AAP-NPM	ἀπαίρω		0.80	
-Num.21:4#4	N-GSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Num.21:4#4	N-GSM	Ὥρ		0.80	
 Num.21:4#13	N-GSM	Ἐδώμ		0.80	
 Num.21:5#10	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
 Num.21:5#13	I-ASN	τίς		0.80	
@@ -462,10 +462,10 @@ Num.21:31#9	A-GPM	Ἀμορραῖος		0.80
 Num.21:32#4	V-ADN	κατασκέπτομαι		0.80	
 Num.21:32#8	V-2AMI-3P	καταλαμβάνω		0.80	
 Num.21:33#7	N-ASM	Βασάν		0.80	
-Num.21:33#10	N-NSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Num.21:33#10	N-NSM	Ὤγ		0.80	
 Num.21:33#16	P-DPM	αὐτός		0.80	
 Num.21:33#21	P-GSM	αὐτός		0.80	
-Num.21:33#25	N-ASF	Ἐδράειν	guess	0.40	guess: the model chose outside the candidates
+Num.21:33#25	N-ASF	Ἐδράειν		0.80	
 Num.21:34#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Num.21:34#17	A-ASM	πᾶς		0.80	
 Num.21:34#20	P-GSM	αὐτός		0.80	

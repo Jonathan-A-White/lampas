@@ -89,7 +89,7 @@ Deu.31:3#14	D-APN	οὗτος		0.80
 Deu.31:3#24	V-PNP-NSM	προπορεύομαι		0.80	
 Deu.31:4#7	P-DPM	αὐτός		0.80	
 Deu.31:4#10	N-DSM	Σηών	unsure	0.50	model: unsure
-Deu.31:4#12	N-DSM	Ὤγ	guess	0.40	guess: the model answered with no candidates
+Deu.31:4#12	N-DSM	Ὤγ		0.80	
 Deu.31:4#16	T-GPM	ὁ		0.80	
 Deu.31:4#17	A-GPM	Ἀμορραῖος		0.80	
 Deu.31:4#18	R-NPM	ὅς, ἥ		0.80	
@@ -479,10 +479,10 @@ Deu.32:49#28	N-GSM	Ἰσραήλ		0.80
 Deu.32:50#2	V-PAM-2S	τελευτάω		0.80	
 Deu.32:50#7	R-ASN	ὅς, ἥ		0.80	
 Deu.32:50#19	N-NSM	Ἀαρών		0.80	
-Deu.32:50#24	N-DSN	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Deu.32:50#24	N-DSN	Ὥρ		0.80	
 Deu.32:50#32	P-GSM	αὐτός		0.80	
 Deu.32:51#9	N-GSM	Ἰσραήλ		0.80	
-Deu.32:51#14	N-GSM	Καδής	guess	0.40	guess: the model chose outside the candidates
+Deu.32:51#14	N-GSM	Καδής		0.80	
 Deu.32:51#18	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidates
 Deu.32:51#26	N-GSM	Ἰσραήλ		0.80	
 Deu.32:52#8	V-FDI-2S	εἰσέρχομαι		0.80	
@@ -492,7 +492,7 @@ Deu.33:2#5	N-GSN	Σινᾶ		0.80
 Deu.33:2#10	N-GSM	Σηείρ		0.80	
 Deu.33:2#13	V-AAI-3S	κατασπεύδω		0.80	
 Deu.33:2#16	N-GSM	Φαράν		0.80	
-Deu.33:2#19	N-GSM	Καδής	guess	0.40	guess: the model chose outside the candidates
+Deu.33:2#19	N-GSM	Κάδης	guess	0.40	guess: the model chose outside the candidates
 Deu.33:2#21	A-GPN	δεξιός		0.80	
 Deu.33:2#22	P-GSM	αὐτός		0.80	
 Deu.33:2#25	P-GSM	αὐτός		0.80	

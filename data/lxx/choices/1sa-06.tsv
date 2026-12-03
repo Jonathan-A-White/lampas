@@ -109,7 +109,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.23:18#11	A-DSF	καινός	unsure	0.50	model: unsure
 1Sa.23:18#13	N-NSM	Ἰωναθάν		0.80	
 1Sa.23:18#17	P-GSM	αὐτός		0.80	
-1Sa.23:19#4	N-NPM	Ζειφαῖος	guess	0.40	guess: the model answered with no candidates
+1Sa.23:19#4	N-NPM	Ζειφαῖος		0.80	
 1Sa.23:19#9	N-ASM	Σαούλ		0.80	
 1Sa.23:19#16	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Sa.23:19#21	N-DSF	Νεσσαρά	unsure	0.50	model: unsure
@@ -139,7 +139,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.23:23#4	V-2AAM-2P	γινώσκω		0.80	
 1Sa.23:23#17	V-FAI-1S	ἐξερευνάω		0.80	
 1Sa.23:23#22	N-GSM	Ἰούδας		0.80	
-1Sa.23:24#4	N-NPM	Ζειφαῖος	guess	0.40	guess: the model answered with no candidates
+1Sa.23:24#4	N-NPM	Ζειφαῖος		0.80	
 1Sa.23:24#8	N-GSM	Σαούλ		0.80	
 1Sa.23:24#10	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Sa.23:24#14	P-GSM	αὐτός		0.80	
