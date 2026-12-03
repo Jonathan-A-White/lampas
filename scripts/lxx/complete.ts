@@ -30,6 +30,7 @@
 //      in `completeReadings`, a noun in the article's gender and a name's own spelling beside the New Testament's other person.
 //      Story mw-u2w5klk.478: a hyphenated lemma is joined to the one verb of the same prefix and stem TBESG has in another class or voice (`joinedCompound`: ἀπό-καθιστάω is ἀποκαθίστημι), and the second aorist
 //      participle and the imperative -ές of `SECOND_AORIST_STEMS`' verbs (ἐπισχών, ἐπιλαβόμενος, ἐπίσχες) are paradigm readings 11b and 16b.
+//      Story mw-u2w5klk.439: the aorist and future passive of λαμβάνω in the Septuagint's λημφθ- (ἐλήμφθη, λημφθῆναι, συλλημφθήσεται) are paradigm reading 24, and a form in -οσαν lists its second aorist reading (εἴποσαν: εἶπον) before the rules' made-up verb (ἐπόζω).
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; `possessiveReadings`, in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 import { cngOf, withCng } from './agreement';
@@ -315,6 +316,32 @@ function passivePresentsRegular(stem: string, first: boolean): string[] {
   }
   const out: string[] = [];
   for (const v of presentVowels(stem)) for (const e of PASSIVE_STEM_ENDINGS[last] ?? []) out.push(`${v.slice(0, -1)}${e}`);
+  return out;
+}
+
+/**
+ * The endings after the aorist passive stem of λαμβάνω, λημφθ- (the Septuagint's spelling: the New Testament has ληφθ-, ἐλήφθη), in bare letters, with the parsings each is: the indicative with its augment
+ * (the subjunctive's -θῇ is the same letters), the subjunctive, the imperative, the infinitive and the participle (story mw-u2w5klk.439: ἐλήμφθη, λημφθῆναι, λημφθέντα).
+ */
+const LEMPHTH_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['ην', ['V-API-1S']], ['ησ', ['V-API-2S', 'V-APS-2S']], ['η', ['V-API-3S', 'V-APS-3S']], ['ημεν', ['V-API-1P']], ['ητε', ['V-API-2P', 'V-APS-2P', 'V-APM-2P']], ['ησαν', ['V-API-3P']],
+  ['ω', ['V-APS-1S']], ['ωμεν', ['V-APS-1P']], ['ωσιν', ['V-APS-3P']], ['ωσι', ['V-APS-3P']], ['ηναι', ['V-APN']], ['ητι', ['V-APM-2S']], ['ητω', ['V-APM-3S']], ['ητωσαν', ['V-APM-3P']],
+  ['εισ', ['V-APP-NSM']], ['εν', ['V-APP-NSN', 'V-APP-ASN']], ['εντοσ', ['V-APP-GSM', 'V-APP-GSN']], ['εντι', ['V-APP-DSM', 'V-APP-DSN']], ['εντα', ['V-APP-ASM', 'V-APP-NPN', 'V-APP-APN']],
+  ['εισα', ['V-APP-NSF']], ['εισησ', ['V-APP-GSF']], ['ειση', ['V-APP-DSF']], ['εισαν', ['V-APP-ASF']], ['εντεσ', ['V-APP-NPM']], ['εισαι', ['V-APP-NPF']], ['εντων', ['V-APP-GPM', 'V-APP-GPN']],
+  ['εισων', ['V-APP-GPF']], ['εισιν', ['V-APP-DPM', 'V-APP-DPN']], ['εισι', ['V-APP-DPM', 'V-APP-DPN']], ['εισαισ', ['V-APP-DPF']], ['εντασ', ['V-APP-APM']], ['εισασ', ['V-APP-APF']],
+];
+
+/** The verbs (bare lemma letters) a prefix before λημφθ- can be a compound of: the prefix as it is, with the augment's ε off (ἀνελήμφθη: ἀνα- lost its α before it), and a -ν- before the λ assimilated (συνλημφθ-: συλλαμβάνω). */
+function lemphthPrefixes(prefix: string): string[] {
+  const out = [prefix];
+  if (prefix.endsWith('ε')) {
+    const head = prefix.slice(0, -1);
+    out.push(head, ...['α', 'ο', 'ι'].map((v) => `${head}${v}`));
+  }
+  for (const p of [...out]) {
+    if (p.endsWith('ν')) out.push(`${p.slice(0, -1)}λ`);
+    if (/ν(?=[πβφψμ])/u.test(p)) out.push(p.replace(/ν(?=[πβφψμ])/gu, 'μ'));
+  }
   return out;
 }
 
@@ -643,6 +670,18 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       if (gender) offer(entry.lemma, `N-GP${gender}`);
     }
   }
+  // 24. the aorist passive and the future passive of λαμβάνω and its compounds, in the Septuagint's λημφθ- (story mw-u2w5klk.439: ἐλήμφθη, λημφθῆναι, συλλημφθήσεται, ἀνελήμφθη, παραλημφθείς)
+  const lemphth = bare.indexOf('λημφθ');
+  if (lemphth >= 0) {
+    const rest = bare.slice(lemphth + 5);
+    const morphs: string[] = (LEMPHTH_ENDINGS.find(([ending]) => ending === rest)?.[1] ?? []).slice();
+    for (const [ending, person] of FUTURE_ENDINGS) if (rest === `ησ${ending}`) morphs.push(`V-FPI-${person}`);
+    if (morphs.length) {
+      const before = bare.slice(0, lemphth);
+      const lemmas = new Set(lemphthPrefixes(before).map((p) => (p === '' ? verbOf(lexicon, 'λαμβανω') : compoundOf(lexicon, p, 'λαμβανω'))));
+      for (const lemma of lemmas) for (const morph of morphs) offer(lemma, morph);
+    }
+  }
   return { add, drop };
 }
 
@@ -715,6 +754,11 @@ export function completeReadings(
       const parserName = candidates.some((c) => isCapital(c.lemma) && c.source !== 'morpheus' && c.source !== 'form');
       const owed = parserName ? nameOtherGender(form, candidates) : context.lowerCase?.(form) ? [] : nameBesideMorpheus(form, candidates);
       for (const n of owed) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
+    }
+    // a form in -οσαν is the second aorist's -ον with the third person's -σαν (εἴποσαν: εἶπον), not the first aorist of a verb the ending rules make up from its stem (ἐπόζω, supported 32 times to εἶπον's 6): the second aorist reading first (story mw-u2w5klk.439)
+    if (/οσαν$/u.test(bareOf(form)) && candidates.some((c) => c.morph === 'V-2AAI-3P')) {
+      const second = candidates.filter((c) => c.morph === 'V-2AAI-3P');
+      candidates.splice(0, candidates.length, ...second, ...candidates.filter((c) => c.morph !== 'V-2AAI-3P'));
     }
     if (!parser) return junkReadings(changed(word, personal(candidates)), form);
     return junkReadings(madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);

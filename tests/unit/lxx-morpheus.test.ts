@@ -198,6 +198,15 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
     expect(mapped('V lu/w  aor imperat pass 2nd sg⇥⇥⇥aor_pass,reg_conj', 'λύθητι')).toEqual([nfc('λύω/V-APM-2S')]);
   });
 
+  it('the unaugmented -θητε reading is the imperative of the form\'s own verb only: ἐπορεύθητε is not the imperative of ἐφορεύω (1Sa.9:3; mw-u2w5klk.436)', () => {
+    const mapped = (segment: string, form?: string) => mapAnalysis(parseAnalysis(segment.replaceAll('⇥', '\t'))!, form)?.map((m) => `${m.lemma}/${m.code}`) ?? 'unmapped';
+    // the real cruncher gives ἐπορεύθητε, besides πορεύομαι's augmented indicative, ἐφορεύω's unaugmented one: its stem begins ἐφ-, the form's ἐπ-
+    expect(mapped('V e)foreu/w  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass,euw', 'ἐπορεύθητε')).toBe('unmapped');
+    // a verb whose stem is the form's own is still the imperative
+    expect(mapped('V poreu/w  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass,euw', 'πορεύθητε')).toEqual([nfc('πορεύομαι/V-APM-2P'), nfc('πορεύομαι/V-AOM-2P')]);
+    expect(mapped('V a(gni/zw  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass,izw', 'ἁγνίσθητε')).toEqual([nfc('ἁγνίζω/V-APM-2P')]);
+  });
+
   // mw-u2w5klk.477: Morpheus's own lexicon names these lemmas wrongly (the real cruncher, `bin/cruncher -S`, on e)pe/sxon, e)pe/xei, e)pisxw/n and katalelimme/noi:
   // `V e)pw/xato  aor ind act 3rd pl` is ἐπέχω's aorist, a form where its lemma should be, and `P kata/-li/ptomai  perf part mp` is καταλείπω's perfect passive under a verb that is none)
   it('a lemma Morpheus names wrongly is the dictionary lemma (ἐπώχατο is ἐπέχω, κατά-λίπτομαι is καταλείπω)', () => {

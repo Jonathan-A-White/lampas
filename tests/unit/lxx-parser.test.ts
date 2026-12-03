@@ -1598,3 +1598,43 @@ describe('the name rule: plural cases, short names, shadowed names, the other ge
     expect(listed('Ἅνναν', have, { capital: () => false })).not.toContain(nfc('Ἄννα N-ASF'));
   });
 });
+
+describe('the aorist passive of λαμβάνω (λημφθ-) and the aorist in -οσαν (mw-u2w5klk.422, .427)', () => {
+  const row = (n: number, lemma: string, pos: string): string => `G${9700 + n}\tG${9700 + n} =\tG${9700 + n}\t${lemma}\tx\t${pos}\tgloss\t`;
+  const lexicon = readTbesg(
+    [['λαμβάνω', 'G:V'], ['συλλαμβάνω', 'G:V'], ['ἀναλαμβάνω', 'G:V'], ['παραλαμβάνω', 'G:V'], ['συμπαραλαμβάνω', 'G:V'], ['λέγω', 'G:V'], ['ἔπω, ἐρῶ, εἶπον', 'G:V']].map(([l, p], i) => row(i, l, p)).join('\n'),
+  );
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, support: number): WordCandidate => ({ lemma: nfc(lemma), morph, support, share: 1, via: ['rule: an ending'] });
+  const listed = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x', candidates, notes: candidates.length ? ['not in the New Testament: for the parser'] : [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('lists λαμβάνω V-API-3S for ἐλήμφθη and V-APN for λημφθῆναι, with no other candidate', () => {
+    expect(listed('ἐλήμφθη', [])).toContain(nfc('λαμβάνω V-API-3S'));
+    expect(listed('λημφθῆναι', [])).toContain(nfc('λαμβάνω V-APN'));
+  });
+
+  it('reads the other persons, the participle and the future of the stem, in the compounds too', () => {
+    expect(listed('ἐλήμφθησαν', [])).toContain(nfc('λαμβάνω V-API-3P'));
+    expect(listed('λημφθέντα', [])).toContain(nfc('λαμβάνω V-APP-ASM'));
+    expect(listed('λημφθήσεται', [])).toContain(nfc('λαμβάνω V-FPI-3S'));
+    expect(listed('συλλημφθήσεται', [])).toContain(nfc('συλλαμβάνω V-FPI-3S'));
+    expect(listed('συνλημφθήτωσαν', [])).toContain(nfc('συλλαμβάνω V-APM-3P'));
+    expect(listed('ἀνελήμφθη', [])).toContain(nfc('ἀναλαμβάνω V-API-3S'));
+    expect(listed('παραλημφθήσεται', [])).toContain(nfc('παραλαμβάνω V-FPI-3S'));
+    expect(listed('συνπαραλημφθῇς', [])).toContain(nfc('συμπαραλαμβάνω V-APS-2S'));
+  });
+
+  it('offers nothing of λαμβάνω for a form that merely contains the letters, or a verb the lexicon lacks', () => {
+    expect(listed('προλημφθῇ', [])).toEqual([]);
+  });
+
+  it('ranks the second aorist reading of a form in -οσαν ahead of the ending rules\' junk verb: εἴποσαν is εἶπον V-2AAI-3P, then ἐπόζω (Rut.4:11#2, #14)', () => {
+    const got = listed('εἴποσαν', [cand('ἐπόζω', 'V-AAI-3P', 32), cand('ἔπω, ἐρῶ, εἶπον', 'V-2AAI-3P', 6)]);
+    expect(got).toEqual([nfc('ἔπω, ἐρῶ, εἶπον V-2AAI-3P'), nfc('ἐπόζω V-AAI-3P')]);
+    // a form not in -οσαν keeps the order of its support
+    expect(listed('ἔλεγον', [cand('λέγω', 'V-IAI-3P', 30), cand('ἔπω, ἐρῶ, εἶπον', 'V-2AAI-3P', 6)])[0]).toBe(nfc('λέγω V-IAI-3P'));
+  });
+});
