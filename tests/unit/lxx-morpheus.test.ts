@@ -1184,7 +1184,7 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
     const row = (n: number, lemma: string, pos: string, description = ''): string => `G${9300 + n}\tG${9300 + n} =\tG${9300 + n}\t${lemma}\tx\tG:${pos}\tgloss\t${description}`;
     const lexicon = readTbesg(
       [
-        ['ἀποστρέφω', 'V'], ['διαρπάζω', 'V'], ['λύω', 'V'], ['ποιέω', 'V'], ['κρύπτω', 'V'], ['ἀποστέλλω', 'V'], ['ἐπανήκω', 'V'], ['ἥκω', 'V'], ['ἐκλείπω', 'V'], ['ἐγκλοιόω', 'V'], ['φεύγω', 'V'],
+        ['ἀποστρέφω', 'V'], ['διαρπάζω', 'V'], ['λύω', 'V'], ['ποιέω', 'V'], ['κρύπτω', 'V'], ['ἀποστέλλω', 'V'], ['ἐπανήκω', 'V'], ['ἥκω', 'V'], ['ἐκλείπω', 'V'], ['ἐγκλοιόω', 'V'], ['φεύγω', 'V'], ['ἐπιγινώσκω', 'V'], ['ἐσθίω', 'V'], ['ἀφίημι', 'V'], ['προΐημι', 'V'], ['συναριθμέω', 'V'], ['ἀνίστημι', 'V'], ['τελέω', 'V'],
         ['σάρξ', 'N-F'], ['τετράπους', 'N-M'], ['ποιμήν', 'N-M'], ['σῶμα', 'N-N'], ['ἀνελεήμων', 'A', '<b>ἀνελεήμων</b>, -ον'], ['βασιλεύς', 'N-M'],
       ]
         .map(([l, p, d], i) => row(i, l, p, d))
@@ -1217,6 +1217,19 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
     it('offers no future passive for a form that is not one: ἐπιβλέπομαι, λύσομαι, ποιήσει', () => {
       expect(listed('λύσομαι', []).some((x) => x.includes('FPI'))).toBe(false);
       expect(listed('ποιήσει', []).some((x) => x.includes('FPI'))).toBe(false);
+    });
+
+    it('reads the future passive of a verb whose present is irregular (mw-u2w5klk.470): ἐπιγνωσθήσεται (Gen.41:31#3) of ἐπιγινώσκω, βρωθήσεται of ἐσθίω', () => {
+      expect(listed('ἐπιγνωσθήσεται', [])).toContain(nfc('ἐπιγινώσκω V-FPI-3S'));
+      expect(listed('βρωθήσεται', [])).toContain(nfc('ἐσθίω V-FPI-3S'));
+      expect(listed('τελεσθήσεται', [])).toContain(nfc('τελέω V-FPI-3S'));
+    });
+
+    it('reads the middle future of a vowel verb and of a verb in -ημι: συναριθμήσεται, προήσεται, ἀναστήσεται', () => {
+      expect(listed('συναριθμήσεται', [])).toContain(nfc('συναριθμέω V-FMI-3S'));
+      expect(listed('προήσεται', [])).toContain(nfc('προΐημι V-FMI-3S'));
+      expect(listed('ἀφήσονται', [])).toContain(nfc('ἀφίημι V-FMI-3P'));
+      expect(listed('ἀναστήσεται', [])).toContain(nfc('ἀνίστημι V-FMI-3S'));
     });
 
     it('reads the future of a verb in -ήκω with no candidate: ἐπανήξει (Pro.7:20#10) is V-FAI-3S and V-FMI-2S', () => {
