@@ -9,7 +9,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { applyChoices, readChoices, readChoiceDir, unusedChoiceLines } from '../../scripts/lxx/choices';
 import { deriveBook, loadInput, train, type DeriveInput } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
-import { CHOICES_DIR, unusedChoices } from '../../scripts/lxx/release';
+import { CHOICES_DIR, keptChoiceLines, keptChoices, parseArgs, unusedChoices } from '../../scripts/lxx/release';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -32,6 +32,22 @@ describe('the unused rows of a choices file are named', () => {
     expect(unusedChoices(withCache, bareNeeds, rows)).toEqual(['Tst.1:1#2']);
     expect(unusedChoices(withCache, { pending: [] } as never, rows)).toEqual(['Tst.1:1#1', 'Tst.1:1#2']);
     expect(unusedChoices(withCache, undefined, rows)).toEqual(['Tst.1:1#1', 'Tst.1:1#2']);
+  });
+
+  it('lists the kept rows (the cache settles the word, a host without one needs the row) under a heading, only with --list-kept', () => {
+    const rows = readChoices('Tst.1:1#1\tN-NSM\tΔαυείδ\tguess\nTst.1:1#2\tN-ASM\tΔαυείδ\t\n', 'tst-01.tsv');
+    const withCache = { pending: [] } as never;
+    const bareNeeds = { pending: [{ ref: 'Tst.1:1#1', candidates: [], notes: [] }] } as never;
+    expect(keptChoices(withCache, bareNeeds, rows)).toEqual(['Tst.1:1#1']);
+    expect(keptChoices(withCache, { pending: [] } as never, rows)).toEqual([]);
+    expect(keptChoices(withCache, undefined, rows)).toEqual([]);
+    expect(keptChoiceLines(['Tst.1:1#1'], rows)).toEqual([
+      'kept choices (1: the Morpheus cache settles the word, a host with no cache needs the row):',
+      '  kept choice Tst.1:1#1 (N-NSM Δαυείδ)',
+    ]);
+    expect(keptChoiceLines([], rows)).toEqual(['kept choices: none']);
+    expect(parseArgs(['--book', 'jos', '--list-kept'])).toMatchObject({ book: 'jos', listKept: true });
+    expect(parseArgs(['--book', 'jos'])).toMatchObject({ book: 'jos', listKept: false });
   });
 
   it('names nothing when every row has its pending word', () => {
