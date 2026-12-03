@@ -15,6 +15,9 @@ const laid = (code: string, greek: number, n: number): Chapter =>
 const isaiah = laid('isa', 6, 6);
 const psalm = laid('psa', 1, 1);
 const psalm3 = laid('psa', 3, 3);
+// the Greek Psalm 72 is Lampas's Psalm 73, and Psalm 150 is the same in both
+const psalm73 = laid('psa', 72, 73);
+const psalm150 = laid('psa', 150, 150);
 const verse = (chapter: Chapter, n: number): Verse => chapter.verses.find((v) => v.n === n)!;
 
 /** the lines of a verse in each place it is drawn: the English tab, the Greek tab, a Weave in the English order and a Weave in the Greek order */
@@ -91,5 +94,22 @@ describe('a Septuagint verse of poetry is drawn in lines in English, Greek and W
   it('leaves a chapter as it is when there is no Hebrew-side chapter to borrow from', () => {
     const plain = read<Chapter>('tests/fixtures/lxx-poetry/isa/6.json');
     expect(withSeptuagintLines(plain, null, 'isa', 6)).toBe(plain);
+  });
+
+  // mw-u2w5klk.513: a Greek line whose first word no chunk stands at or after (Psalm 150:6, the line 'ἁλληλουιά.', a word Brenton gives no English) was not placed, and the Greek-order Weave drew one line
+  it.each([
+    ['Psalm 150:6', psalm150, 6],
+    ['Psalm 73:3 (Greek 72:3)', psalm73, 3],
+  ] as const)('%s keeps its lines in a Weave in the Greek order, as the English and Greek tabs have them', (_name, chapter, n) => {
+    const v = verse(chapter, n);
+    expect(english(v)!.length).toBeGreaterThan(1);
+    expect(greek(v)!.length).toBeGreaterThan(1);
+    expect(weaveGreek(v)!.length).toBeGreaterThan(1);
+  });
+
+  it('puts a Greek line no chunk stands at last, where the Greek words no chunk holds are drawn (from -1), and never twice', () => {
+    const lines = weaveGreek(verse(psalm150, 6))!;
+    expect(lines.map((l) => l.from)).toEqual([0, -1]);
+    expect(lines.map((l) => l.text)).toEqual(['πᾶσα πνοὴ αἰνεσάτω τὸν κύριον.', 'ἁλληλουιά.']);
   });
 });

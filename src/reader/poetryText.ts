@@ -18,7 +18,8 @@ export function linesShown(verse: Verse, view: ReaderView, woven: WovenVerse | n
 /**
  * The lines of a Weave laid out in the source's own order (mw-5r3p30.1195): the source's lines, `Verse.hl` (the Hebrew's accents, the Greek's borrowed breaks), each starting at the first chunk of `order` that stands at or after
  * the line's first source word, so `from` is a chunk index as in the English lines. A chunk stands where its first source word does, and one with no source word of its own behind the chunk before it (chunkOrder). A line whose
- * place is the line before's (a chunk renders words of two lines) is not a break. Null when the verse has no such lines or fewer than two are left.
+ * place is the line before's (a chunk renders words of two lines) is not a break. A line whose first word no chunk stands at or after (Psalm 150:6's 'ἁλληλουιά.', a word Brenton gives no English) starts at the end
+ * (`from` -1, the slot VerseText draws the Greek words no chunk holds in), once: the lines after it, which have no chunk either, are drawn with it (mw-u2w5klk.513). Null when the verse has no such lines or fewer than two are left.
  */
 function sourceLinesOf(verse: Verse, order: readonly number[]): PoetryLineSpan[] | null {
   const lines = hebrewLinesOf(verse);
@@ -27,8 +28,15 @@ function sourceLinesOf(verse: Verse, order: readonly number[]): PoetryLineSpan[]
   const at = verse.e.map((chunk) => (place = chunk.g.length ? Math.min(...chunk.g) : place));
   const out: PoetryLineSpan[] = [];
   let taken = -1;
+  let ended = false;
   lines.forEach((line, k) => {
     const p = k === 0 ? 0 : order.findIndex((chunk, pos) => pos > taken && at[chunk] >= line.from);
+    if (p < 0 && k > 0 && !ended) {
+      // no chunk stands at or after the line's first word: it starts where the words no chunk holds are drawn
+      ended = true;
+      out.push({ ...line, from: -1 });
+      return;
+    }
     if (p < 0 || (k > 0 && p <= taken)) return;
     // the first line takes the chunks that stand ahead of it
     taken = k === 0 ? 0 : p;
