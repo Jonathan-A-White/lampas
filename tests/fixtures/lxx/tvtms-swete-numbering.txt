@@ -1,0 +1,81 @@
+TVTMS Translators Versification Traditions with Methodology for Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY												
+A slice for tests (mw-u2w5klk.518): the sections for Jol.2:28--3:21, Hos.1:10--2:23, Mic.5:1-5:15, Isa.9:1-9:21, Isa.63:19--64:12, Dan.5:31--6:28, 1Sa.20:42--21:15, Num.6:24-6:27, Num.10:34-10:36 and Jos.24:29-24:31 of the condensed data, copied unchanged from STEPBible-Data commit be4191f0082aeedddb0eff0c02c966292b2bd641 (CC BY 4.0, Tyndale House Cambridge, www.STEPBible.org).
+#DataStart(Condensed)
+$1Sa.20:42--21:15	English KJV	Hebrew	Latin	Greek								
+TEST: If...	1Sa.21:15=Last	1Sa.21:16=Last	1Sa.21:15=Last	1Sa.21:16=Last								
+TEST: & if... 	1Sa.20:42=Last	1Sa.20:42=Last	1Sa.20:43=Last	1Sa.20:42=Last								
+SubdividedVerse	1Sa.20:42	1Sa.20:42; 21:1	1Sa.20:42-43	1Sa.20:42; 21:1								
+OneToOne	1Sa.21:1-15	1Sa.21:2-16	1Sa.21:1-15	1Sa.21:2-16								
+												
+
+$Isa.9:1-9:21	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Isa.9:21=Last	Isa.9:20=Last	Isa.9:21=Last	Isa.9:20=Last								
+OneToOne	Isa.9:1	Isa.8:23	Isa.9:1	Isa.8:23								
+OneToOne	Isa.9:2-21	Isa.9:1-20	Isa.9:2-21	Isa.9:1-20								
+												
+
+$Isa.63:19--64:12	English KJV	Hebrew	Latin	Greek	Bengali							
+TEST: If...	Isa.64:12=Last	Isa.64:11=Last	Isa.64:12=Last	Isa.64:11=Last	Isa.64:12=Last							
+TEST: If...	Isa.63:19=Last	Isa.63:19=Last	Isa.63:19=Last	Isa.63:19=Last	Isa.63:18=Last							
+OneToOne	Isa.63:18	Isa.63:18	Isa.63:18	Isa.63:18	Isa.63:18							
+OneToOne	Isa.63:19	Isa.63:19	Isa.63:19	Isa.63:19	Absent [=Isa.63:18]							
+MergedPrevVerse	Isa.64:1	Absent [=Isa.63:19]	Isa.64:1	Absent [=Isa.63:19]	Isa.64:1							
+OneToOne	Isa.64:2-12	Isa.64:1-11	Isa.64:2-12	Isa.64:1-11	Isa.64:2-12							
+												
+
+$Dan.5:31--6:28	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Dan.6:28=Last	Dan.6:29=Last	Dan.6:28=Last	Dan.6:29=Last								
+OneToOne	Dan.5:31	Dan.6:1	Dan.5:31	Dan.6:1								
+OneToOne	Dan.6:1-28	Dan.6:2-29	Dan.6:1-28	Dan.6:2-29								
+												
+
+$Hos.1:10--2:23	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Hos.2:23=Last	Hos.2:25=Last	Hos.2:24=Last	Hos.2:25=Last								
+OneToOne	Hos.1:10	Hos.2:1	Hos.1:10	Hos.2:1								
+OneToOne	Hos.1:11	Hos.2:2	Hos.1:11	Hos.2:2								
+OneToOne	Hos.2:1-22	Hos.2:3-24	Hos.2:1-22	Hos.2:3-24								
+SubdividedVerse	Hos.2:23	Hos.2:25	Hos.2:23-24	Hos.2:25								
+												
+
+$Jol.2:28--3:21	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Jol.3:21=Last	Jol.3:5=Last	Jol.3:21=Last	Jol.3:5=Last								
+OneToOne	Jol.2:28-32	Jol.3:1-5	Jol.2:28-32	Jol.3:1-5								
+OneToOne	Jol.3:1-21	Jol.4:1-21	Jol.3:1-21	Jol.4:1-21								
+												
+
+$Mic.5:1-5:15	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Mic.5:15=Last	Mic.5:14=Last	Mic.5:14=Last	Mic.5:14=Last								
+TEST: & if... 	Mic.4:13=Last	Mic.4:14=Last	Mic.4:13=Last	Mic.4:14=Last								
+OneToOne	Mic.5:1	Mic.4:14	Mic.5:1	Mic.4:14								
+OneToOne	Mic.5:2-10	Mic.5:1-9	Mic.5:2-10	Mic.5:1-9								
+OneToOne	Mic.5:11	Mic.5:10	Mic.5:11	Mic.5:10								
+MergedPrevVerse	Mic.5:12	Mic.5:11	Absent [=Mic.5:11]	Mic.5:11								
+OneToOne	Mic.5:13-15	Mic.5:12-14	Mic.5:12-14	Mic.5:12-14								
+												
+
+$Num.6:24-6:27	English KJV	Hebrew	Latin	Greek*								
+TEST: If...	Num.6:24<Num.6:25	Num.6:24<Num.6:25	Num.6:24<Num.6:25	Num.6:24>Num.6:25								
+OneToOne	Num.6:24	Num.6:24	Num.6:24	Num.6:27								
+OneToOne	Num.6:25-27	Num.6:25-27	Num.6:25-27	Num.6:24-26								
+												
+
+$Num.10:34-10:36	English KJV	Hebrew	Latin	Greek*								
+TEST: If...	Num.10:34<Num.10:35	Num.10:34<Num.10:35	Num.10:34<Num.10:35	Num.10:34>Num.10:35								
+OneToOne	Num.10:34	Num.10:34	Num.10:34	Num.10:36								
+OneToOne	Num.10:35	Num.10:35	Num.10:35	Num.10:34								
+OneToOne	Num.10:36	Num.10:36	Num.10:36	Num.10:35								
+												
+
+$Jos.24:29-24:31	English KJV	Hebrew	Latin	Greek*	Greek2*	Bulgarian						
+TEST: If...	Jos.24:26>Jos.24:29	Jos.24:26>Jos.24:29	Jos.24:26>Jos.24:29	Jos.24:26<Jos.24:29	Jos.24:26<Jos.24:29	Jos.24:26>Jos.24:29						
+TEST: & if... 	Jos.24:33.1=NotExist	Jos.24:33.1=NotExist	Jos.24:33.1=NotExist	Jos.24:33.1=NotExist	Jos.24:33.1=Exist	Jos.24:34=Exist						
+OneToOne	Jos.24:29	Jos.24:29	Jos.24:29	Jos.24:30	Jos.24:30	Jos.24:29						
+OneToOne	Jos.24:30	Jos.24:30	Jos.24:30	Jos.24:31	Jos.24:31	Jos.24:30						
+OneToOne	Jos.24:31	Jos.24:31	Jos.24:31	Jos.24:29	Jos.24:29	Jos.24:31						
+OneToOne	Jos.24:32	Jos.24:32	Jos.24:32	Jos.24:32	Jos.24:32	Jos.24:32						
+OneToOne	Jos.24:33	Jos.24:33	Jos.24:33	Jos.24:33	Jos.24:33.0	Jos.24:33						
+OneToOne	Jos.24:33.1	NoVerse	NoVerse	NoVerse	Jos.24:33.1	Jos.24:34						
+SubdividedVerse	Jos.24:33.2	NoVerse	NoVerse	NoVerse	Jos.24:33.2	Jos.24:35-36						
+												
+
+#DataEnd(Condensed)
