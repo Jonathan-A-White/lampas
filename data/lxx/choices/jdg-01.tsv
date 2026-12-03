@@ -734,7 +734,6 @@ Jdg.4:22#18	V-FAI-1S	δεικνύω		0.80
 Jdg.4:22#31	N-NSM	Σεισαρά		0.80	
 Jdg.4:22#32	V-RPP-NSM	ῥίπτω		0.80	
 Jdg.4:22#40	P-GSM	αὐτός		0.80	
-Jdg.4:23#10	N-ASM	Ἰαβείν	guess	0.40	guess: the model answered with no candidates
 Jdg.4:23#12	N-GSF	Χαναάν		0.80	
 Jdg.4:23#16	N-GSM	Ἰσραήλ		0.80	
 Jdg.4:24#6	N-GSM	Ἰσραήλ		0.80	
@@ -742,5 +741,4 @@ Jdg.4:24#9	V-PPP-NSF	σκληρύνω		0.80
 Jdg.4:24#11	N-ASM	Ἰαβείν	guess	0.40	guess: the model answered with no candidates
 Jdg.4:24#13	N-GSF	Χαναάν		0.80	
 Jdg.4:24#15	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
-Jdg.4:24#18	N-ASM	Ἰαβείν	guess	0.40	guess: the model answered with no candidates
 Jdg.4:24#20	N-GSF	Χαναάν		0.80	

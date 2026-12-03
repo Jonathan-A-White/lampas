@@ -615,7 +615,6 @@ Psa.82:10#2	P-DPM	αὐτός		0.80
 Psa.82:10#5	N-DSF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
 Psa.82:10#7	T-DSM	ὁ		0.80	
 Psa.82:10#8	N-DSM	Σεισαρά		0.80	
-Psa.82:10#11	N-NSM	Ἰαβίν	guess	0.40	guess: the model answered with no candidates
 Psa.82:10#15	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
 Psa.82:11#1	V-API-3P	ἐξολοθρεύω		0.80	
 Psa.82:11#3	N-DSF	Ἀενδώρ	unsure	0.50	model: unsure

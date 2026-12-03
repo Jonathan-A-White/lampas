@@ -472,6 +472,7 @@ Jos.19:18#5	P-GPM	αὐτός		0.80
 Jos.19:18#6	N-NSM	Ἰαζήλ		0.80	
 Jos.19:18#8	N-NSM	Χασαλώθ		0.80	
 Jos.19:18#10	N-NSM	Σουνάν		0.80	
+Jos.19:19#2	N-NSM	Ἁγείν		0.80	
 Jos.19:19#4	N-NSM	Σιωνά	guess	0.40	guess: the model chose outside the candidates
 Jos.19:19#6	N-NSM	Ῥεηρώθ		0.80	
 Jos.19:19#8	N-NSM	Ἀναχερέθ		0.80	
@@ -550,6 +551,7 @@ Jos.19:33#5	P-GPM	αὐτός		0.80
 Jos.19:33#6	N-NSM	Μοολάμ		0.80	
 Jos.19:33#8	N-NSM	Μωλά		0.80	
 Jos.19:33#10	N-NSM	Βεσεμιείν	guess	0.40	guess: the model answered with no candidates
+Jos.19:33#12	N-NSM	Ἀρμέ		0.80	
 Jos.19:33#14	N-NSM	Νάβωκ		0.80	
 Jos.19:33#16	N-NSM	Ἰεφθαμαί		0.80	
 Jos.19:33#18	N-GSM	Δωδάμ		0.80	

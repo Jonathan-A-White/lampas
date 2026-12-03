@@ -380,7 +380,7 @@ export const FORM_NAME_MORPHS: readonly string[] = GENDERS.flatMap((g) => NAME_C
  * (1) it ends in a consonant other than ς and ν (Γαιδάδ, Θόβελ, Ἰεροβοάμ); (2) it ends in -ν with the acute or grave on the α or ω before it (Ἰωναθάν, Χεβρών), which the
  * accusative of a Greek name (-ον, -ην, -ιν; Ἰούδαν with the accent earlier; the circumflex -ῶν, -ᾶν) does not; (3) it ends in α, ι, η, ο, ω or υ with the acute or grave on that
  * last vowel (Σελλά, Νεφθαλεί, Ἰερειχώ, Βαναιού, Νοό), a Greek name's nominative never being accented on its last syllable; (4) it ends in -ε after a vowel that is an ε or carries an accent
- * (Βηρσάβεε, Ἐσθεῖε, Μανῶε; story mw-u2w5klk.418). Not -ς (Greek's nominative and so many other cases), not any other -ε or -ο (a vocative, a verb with its enclitic), not an unaccented or circumflex vowel (Μειχαία, Μωσῇ), not a word of fewer than three letters unless it ends in a consonant other than ν and ς (Ὤγ, Ὥρ: story mw-u2w5klk.438; not Ὤ, Ἦ, Ὢν). The lemma is the
+ * (Βηρσάβεε, Ἐσθεῖε, Μανῶε; story mw-u2w5klk.418); (5) -όσθε, -όσθαι (Μεμφιβόσθε); (6) -ν after an acute or grave on an ι, on a four-letter or longer ε, on the υ of -ούν, or after -άι, -αῖ (Ἀστίν, Σεμέν, Ἰδιθούν, Μεσράιν); (7) -άι (Γεθθάι); (8) an accent, the grave too, on a last ε after a consonant other than θ, π, β, δ (Ἀχειρέ, Σομέ); (9) -χς (Ῥήχς) (story mw-u2w5klk.510). Not -ς (Greek's nominative and so many other cases), not any other -ε or -ο (a vocative with the accent earlier, an aorist imperative in -θέ, -πέ, -βέ, -δέ, a verb with its enclitic), not an unaccented or circumflex vowel (Μειχαία, Μωσῇ), not a word of fewer than three letters unless it ends in a consonant other than ν and ς (Ὤγ, Ὥρ: story mw-u2w5klk.438; not Ὤ, Ἦ, Ὢν). The lemma is the
  * form in NFC, its grave an acute (a word's grave in the running text). The accent and breathing are the form's own, which a dictionary may write otherwise (Ζοροβαβέλ for Ζοροβάβελ).
  * Measured on the New Testament's own names (docs/lxx-derivation.md, 'Names no lexicon has').
  */
@@ -391,6 +391,8 @@ export function formNameLemma(form: string): string | undefined {
   const m = /([αεηιουω])([\u0300-\u036f]*)(ν?)$/.exec(d);
   const last = [...d.replace(/[\u0300-\u036f]/g, '')].at(-1) ?? '';
   const lemma = f.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
+  // a Hebrew letter or name in -χς (Ῥήχς of Lamentations): Greek writes ξ for a κς, γς, and no word of its own ends in χς (story mw-u2w5klk.510)
+  if (/χς$/.test(d.replace(/[\u0300-\u036f]/g, ''))) return lemma;
   if (last === 'ς') return undefined;
   // a word of two letters is a name only when it ends in a consonant a Hebrew name ends in (Ὤγ, Ὥρ); a vowel or ν ends Ὤ, Ἆ, Ὢν, Ἐν
   if ([...f].length < 3 && (/[αεηιουω]/.test(last) || last === 'ν')) return undefined;
@@ -398,7 +400,17 @@ export function formNameLemma(form: string): string | undefined {
   if (!m) return undefined;
   const marks = m[2].replaceAll('\u0300', '\u0301');
   const acute = marks.includes('\u0301') && !marks.includes('\u0342') && !marks.includes('\u0345');
-  if (m[3] === 'ν') return acute && 'αω'.includes(m[1]) ? lemma : undefined;
+  // (5) -όσθε and -όσθαι (Μεμφιβόσθε, Ἰεβόσθε, Ἰεβόσθαι: Bosheth): no Greek word ends so, a middle imperative's or infinitive's accent falling elsewhere (story mw-u2w5klk.510)
+  if (/ο[\u0300\u0301]σθ(ε|αι)$/.test(d)) return lemma;
+  if (m[3] === 'ν') {
+    if (acute && 'αω'.includes(m[1])) return lemma;
+    // (6) -ν after an acute or grave on an ι (Ἀστίν, Ἰερεμίν, Φαρισίν), on an ε of four letters or more (Σεμέν, Θαεσθέν), on the υ of -ούν (Ἰδιθούν), or after the -άι and -αῖ of Μεσράιν and Ἐλεισαῖν: Greek's -ιν, -εν and -υν carry no accent so, and -οῦν a circumflex (story mw-u2w5klk.510)
+    return (acute && (m[1] === 'ι' || (m[1] === 'ε' && [...f].length >= 4))) || /ου[\u0300\u0301]ν$/.test(d) || /(α[\u0313\u0314]?\u0301ι\u0308?|αι\u0342)ν$/.test(d) ? lemma : undefined;
+  }
+  // (7) -άι, the α and the ι two syllables of a Hebrew name (Γεθθάι; Greek's αι is a diphthong accented on its ι)
+  if (m[1] === 'ι' && /α[\u0313\u0314]?\u0301ι\u0308?$/.test(d)) return lemma;
+  // (8) an accent, the grave too, on the last ε of a name after a consonant (Ἀχειρέ, Σομέ, Μοζέ, Ἁσουφέ): a vocative or an imperative accents back, but an aorist imperative's -θέ, -πέ, -βέ, -δέ (ἀπελθέ, εἰπέ, λαβέ, ἰδέ) is a verb's
+  if (m[1] === 'ε' && m[3] === '' && acute && !/[θπβδ]ε$/.test(d.replace(/[\u0300-\u036f]/g, ''))) return lemma;
   // (4) it ends in ε straight after a vowel that is another ε (Βηρσάβεε, Ζέβεε) or carries an accent (Ἐσθεῖε, Μανῶε, Ἀδωναῖε, Γελβοῦε): Greek has no such ending in a name's place, a vocative or an imperative being accented back
   if (m[1] === 'ε' && m[3] === '' && hiatus(d)) return lemma;
   return acute && 'αιηωυο'.includes(m[1]) ? lemma : undefined;
@@ -476,6 +488,9 @@ function pluralNameReadings(f: string): Array<{ lemma: string; morph: string }> 
     const m = shape.exec(d);
     if (m) return morphs.map((morph) => ({ lemma: `${m[1]}ι\u0342ος`.normalize('NFC'), morph }));
   }
+  // (3) a people in -ανός or -ηνός (Θαιμανός, Ἁγαρηνός), an oxytone: its genitive plural carries the circumflex on the ending (Θαιμανῶν, Ἁγαρηνῶν; story mw-u2w5klk.510)
+  const oxytone = /^([^\u0300\u0301\u0342]*[αη]ν)ω\u0342ν$/u.exec(d);
+  if (oxytone) return [{ lemma: `${oxytone[1]}ο\u0301ς`.normalize('NFC'), morph: 'N-GPM' }];
   // the ending bare (no accent or breathing between its letters) after a consonant: a place
   const place = /^(.*[^\u0300-\u036fαεηιουω])(οις|ων)$/u.exec(d);
   if (place && /[αεηιουω]/.test(place[1])) return [{ lemma: neuterPluralLemma(place[1].normalize('NFC')), morph: place[2] === 'ων' ? 'N-GPN' : 'N-DPN' }];
@@ -537,10 +552,10 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
       add(`${stem}ης`, 'N-GPM');
       add(`${stem}ις`, 'N-GPF');
     } else for (const g of 'FM') add(`${stem}ις`, `N-${end === 'ιν' ? 'A' : 'D'}S${g}`);
-  } else if (/(ον|αν|[ηῆή]ν)$/.test(f) && !/(σαν|[κξψχγθ]αν|θ[ηή]ν)$/.test(bare)) {
+  } else if (/(ον|[αᾶ]ν|[ηῆή]ν)$/.test(f) && !/(σαν|[κξψχγθ]αν|θ[ηή]ν)$/.test(bare)) {
     // the accusative of a masculine in -ος, -ας or -ης (Φερεζαῖον, Σεδεκίαν, Μωσῆν), and of the feminine in -α or -η (an acute on the last α or ω is a Hebrew name's, read before: formNameLemma; not the verbs' -σαν, -καν, -θην: Γενηθήτωσαν opens a quotation as a name does)
     add(`${f.slice(0, -1)}ς`, 'N-ASM');
-    if (!f.endsWith('ον')) add(f.slice(0, -1), 'N-ASF');
+    if (!f.endsWith('ον') && !f.endsWith('ᾶν')) add(f.slice(0, -1), 'N-ASF');
   } else if (/(ου|ῳ)$/.test(f)) {
     // the genitive in -ου and the dative in -ῳ of a masculine in -ος (Ἁγγαίου, Ἁγγαίῳ), and of one in -ας after a consonant and an iota (Ἀζαρίου of Ἀζαρίας, Ἰωσίου, Σεδεκίου); the long ending's acute on a diphthong is the circumflex of the nominative
     const stem = f.endsWith('ου') ? f.slice(0, -2) : f.slice(0, -1);
@@ -548,6 +563,9 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     add(`${stem.normalize('NFD').replace(/([αεο]ι)\u0301$/u, '$1\u0342').normalize('NFC')}ος`, `N-${gender}`);
     const before = /(\p{L})ι\u0301$/u.exec(stem.normalize('NFD').toLowerCase())?.[1];
     if (before && !'αεηιουω'.includes(before)) add(`${stem}ας`, `N-${gender}`);
+  } else if (f.endsWith('ῃ')) {
+    // the dative of a masculine in -ης with the accent earlier (Παθούρῃ, Κορείτῃ, Μαδιανείτῃ: story mw-u2w5klk.510)
+    add(`${f.slice(0, -1)}ης`, 'N-DSM');
   } else if (/ῇ$/.test(f)) {
     // the dative of a masculine in -ης (Μωσῇ of Μωσῆς)
     add(`${f.slice(0, -1)}ῆς`, 'N-DSM');

@@ -225,7 +225,6 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.2:8#5	N-NSM	ἀρχιστράτηγος		0.80	
 2Sa.2:8#6	T-GSM	ὁ		0.80	
 2Sa.2:8#7	N-GSM	Σαούλ		0.80	
-2Sa.2:8#10	N-ASM	Ἰεβόσθε	guess	0.40	guess: the model answered with no candidates
 2Sa.2:8#12	N-GSM	Σαούλ		0.80	
 2Sa.2:8#20	N-ASM	Μανάεμ		0.80	
 2Sa.2:9#6	N-ASF	Γαλααδεῖτις	guess	0.40	guess: the model answered with no candidates

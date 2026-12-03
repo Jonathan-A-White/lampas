@@ -272,7 +272,6 @@ Num.21:2#14	A-ASM	ὑποχείριος		0.80
 Num.21:2#15	V-FAI-1S	ἀναθεματίζω		0.80	
 Num.21:2#20	P-GSM	αὐτός		0.80	
 Num.21:3#6	N-GSM	Ἰσραήλ		0.80	
-Num.21:3#10	N-ASM	Χαναναῖος	guess	0.40	guess: the model answered with no candidates
 Num.21:3#11	A-ASM	ὑποχείριος		0.80	
 Num.21:3#12	P-GSM	αὐτός		0.80	
 Num.21:3#19	P-GSM	αὐτός		0.80	
