@@ -304,20 +304,117 @@ function aoristPassiveImperative(raw: RawAnalysis, form?: string): boolean {
 }
 
 /**
- * Lemmas Morpheus's own lexicon names wrongly, by the NFC lemma it prints (story mw-u2w5klk.477; parseAnalysis is right to take the last of the names it gives: the
- * real cruncher prints `V e)pw/xato  aor ind act 3rd pl` for every form of ἐπέχω, and `P kata/-li/ptomai  perf part mp` for the perfect middle or passive of καταλείπω,
- * ἐκλείπω and ὑπολείπω, a verb λίπτομαι that is none). Each is the dictionary lemma, and a verb in -ω is no deponent: voicesOf gives its perfect P or M.
+ * Lemmas Morpheus's own lexicon names wrongly, by the NFC lemma it prints, and the dictionary lemma each is (story mw-u2w5klk.477, repaired further by .494, a fold of .374 and .483; parseAnalysis is right to take the
+ * last of the names it gives: the real cruncher prints `V e)pw/xato  aor ind act 3rd pl` for every form of ἐπέχω, and `P kata/-li/ptomai  perf part mp` for the perfect middle or passive of καταλείπω,
+ * ἐκλείπω and ὑπολείπω, a verb λίπτομαι that is none). A verb in -ω is no deponent: voicesOf gives its perfect P or M. Three kinds are here: (1) a later principal part for the verb (ἀφεστήξω for every
+ * ἀφίστημι form, ἀποσταίη among them); (2) a made-up verb or a hyphenated compound whose stem is no verb (κατά-λιπάω for κατελίπησαν, ἀνά-ἱστάω for ἀνιστᾷ, ἐκ-ἐραυνάω, διά-νέω), whose right
+ * lemma is a joined compound (written without the hyphen), or another hyphenated lemma of the same form that TBESG has joined (ἐκ-κεντάω is ἐκ-κεντέω: complete.ts joins it); (3) a reading that belongs to
+ * no verb of the form (ἐπί-οἰάω for ἀπεποιήσω), whose right lemma is '' and which is left out, an `unmapped` reading. A hyphenated lemma TBESG has when joined (ἐν-ἰσχύω, κατά-σκέπτομαι) is not here:
+ * complete.ts joins it for the listing, and the rows of the choices files name it. A choices row never names a lemma written here as wrong (tests/unit/lxx-morpheus.test.ts).
  */
-const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
+export const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
   [
     ['ἐπώχατο', 'ἐπέχω'],
     ['κατά-λίπτομαι', 'καταλείπω'],
     ['ὑπό-λίπτομαι', 'ὑπολείπω'],
     ['ἐκ-λίπτομαι', 'ἐκλείπω'],
+    ['διά-πετάζω', 'διά-πετάννυμι'],
+    ['ἐπί-οἰάω', ''],
+    ['ἀνά-ἱστάω', 'ἀνίστημι'],
+    ['διά-νέω', 'διανήθω'],
+    ['ἐκ-κεντάω', 'ἐκ-κεντέω'],
+    ['ἐκ-ἐραυνάω', 'ἐξερευνάω'],
+    ['ὑπέρ-εἶδον', 'ὑπεροράω'],
+    ['ὑπέρ-ἰδέω', 'ὑπεροράω'],
+    ['μετά-ἐπιμελέομαι', 'μεταμέλλομαι'],
+    ['ἀπό-σχάω', ''],
+    ['εἰσ-χάω', ''],
+    ['ἀπό-ἰσχνέομαι', ''],
+    ['κατά-ἁγιάζω', 'καθαγιάζω'],
+    ['ἀπό-ἐτάζω', ''],
+    ['ἐκ-ἡλιάζομαι', 'ἐκ-ἡλιάζω'],
+    ['ἐκ-σαρκίζω', 'ἐκσαρκίζομαι'],
+    ['σύν-ἐπισκέπτομαι', 'συνεπισκέπτομαι'],
+    ['ἐπί-σκεπάω', ''],
+    ['ἀνά-ὀχλέω', ''],
+    ['σύν-σχάζω', ''],
+    ['σύν-σχάω', ''],
+    ['ἐν-νοσσεύω', 'ἐννοσσεύω'],
+    ['ἀπό-συνάγνυμι', 'ἀπό-συνάγω'],
+    ['ἀνά-μαίνομαι', ''],
+    ['ἀπό-ἅλλομαι', 'ἀφάλλομαι'],
+    ['κατά-κεντάω', 'κατά-κεντέω'],
+    ['ἐκ-λίζω', ''],
+    ['ἐκ-λίσσομαι', ''],
+    ['ἐν-πιμπλάω', 'ἐμπίμπλημι'],
+    ['ἀνά-ἀφαιρέω', 'ἀναφαιρέω'],
+    ['κατά-κρυβάζω', ''],
+    ['ἐν-κατακρύπτω', 'ἐγκατακρύπτω'],
+    ['πρόσ-ἐμπίμπρημι', 'πρόσ-ἐμπρήθω'],
+    ['σύν-καταθέω', 'συγκατατίθημι'],
+    ['ἐν-κρατεύω', 'ἐγκρατεύομαι'],
+    ['διά-φαύζω', 'διαφαύσκω'],
+    ['διά-φαύω', 'διαφαύσκω'],
+    ['ἐπί-κάθημαι', 'ἐπικάθημαι'],
+    ['ἐν-ἄνω', ''],
+    ['κατά-σκοπεύω', 'κατασκοπεύω'],
+    ['ἐκ-δανίζω', 'ἐκ-δανείζω'],
+    ['παρά-ἰνόω', ''],
+    ['περί-σιαλόω', 'περισιαλόω'],
+    ['σύν-πορπάω', 'συμπορπάω'],
+    ['ἐκ-πιεζέω', 'ἐκ-πιέζω'],
+    ['ἀνά-ἐφύω', 'ἀνά-φύω'],
+    ['ἀπό-καθιστάω', 'ἀποκαθίστημι'],
+    ['διά-ἁφάω', ''],
+    ['ἐκ-σύρω', 'ἐκσύρω'],
+    ['διά-διαιτάω', 'διαιτάω'],
+    ['διά-ἀναφέρω', 'διαναφέρω'],
+    ['κατά-λιπάω', 'καταλείπω'],
+    ['ἐκ-ἀρόω', 'ἐξαίρω'],
+    ['ἐν-εὐφραίνω', 'ἐνευφραίνομαι'],
+    ['ἐν-μήδομαι', ''],
+    ['κατά-πανουργεύομαι', 'καταπανουργεύομαι'],
+    ['σύν-δοιάζω', 'συνδυάζω'],
+    ['κατά-ἀρέομαι', ''],
+    ['κατά-ἐράομαι', ''],
+    ['κατά-ἐρέομαι', ''],
+    ['κατά-ἔραμαι', ''],
+    ['κατά-ἀράζω', ''],
+    ['κατά-ἐρέω', ''],
+    ['εἰσ-αἱρέω', ''],
+    ['διά-στόρεννυμι', 'διαστρώννυμι'],
+    ['κατά-στόρεννυμι', 'καταστρώννυμι'],
+    ['ἀπό-ἕζομαι', ''],
+    ['κατά-ὑφαίνω', 'καθυφαίνω'],
+    ['κατά-ὑφανάω', 'καθυφαίνω'],
+    ['πρόσ-κυνάω', 'προσκυνέω'],
+    ['ἐπί-ψοφέω', 'ἐπιψοφέω'],
+    ['εἰσ-σπάω', 'εἰσσπάω'],
+    ['ἀπό-σάσσω', 'ἀπό-σάττω'],
+    ['ἀπό-κυλίνδω', 'ἀποκυλίω'],
+    ['ἐν-πόρω', ''],
+    ['ἀνά-ἰσχύω', ''],
+    ['σύν-ψέω', 'συνέψω'],
+    ['σύν-στάζω', ''],
+    ['ἐπί-ἀπατάω', 'προσεπαπατάω'],
+    ['ἀνά-εἰμί', ''],
+    ['σύν-ζώννυμι', 'συζώννυμι'],
+    ['ἀντί-ὑφαιρέω', 'ἀνθυφαιρέω'],
+    ['ἐπί-ῥαντίζω', 'ἐπιρραντίζω'],
+    ['περί-ῥαντίζω', 'περιρραντίζω'],
+    ['ὑπέρ-ἀφανέω', 'ὑπερηφανέω'],
+    ['σύν-κατακληρονομέω', 'συγκατακληρονομέω'],
+    ['ἐν-ἐγγυάω', 'ἐνεγγυάω'],
+    ['παρά-συμβάλλω', 'παρασυμβάλλω'],
+    ['ἀφεστήξω', 'ἀφίστημι'],
+    // a name Morpheus lists as a plural (its `-pl`: `*bore/as-pl` for βορρᾷ, `*)asta/rth-pl` for Ἀστάρταις) is the name's own lemma
+    ['Βορέασ-πλ', 'Βορέας'],
+    ['Ἀστάρτη-πλ', 'Ἀστάρτη'],
+    ['Κιτιήσ-πλ', 'Κιτιεύς'],
   ].map(([wrong, right]) => [wrong.normalize('NFC'), right.normalize('NFC')] as const),
 );
 
-/** The lemma Morpheus printed, as the dictionary has it (MORPHEUS_LEMMAS); a perfect of κατά-λίπτομαι asked of a form that begins ἐγκατ- is ἐγκαταλείπω's. */
+/** The lemma Morpheus printed, as the dictionary has it (MORPHEUS_LEMMAS; '' when the reading is no verb's at all: mapReading leaves it out); a perfect of κατά-λίπτομαι asked of a form that begins ἐγκατ- is ἐγκαταλείπω's. */
 function morpheusLemma(lemma: string, form?: string): string {
   const right = MORPHEUS_LEMMAS.get(lemma.normalize('NFC'));
   if (right === 'καταλείπω'.normalize('NFC') && form && /^εγκατ/u.test(bareForm(form))) return 'ἐγκαταλείπω'.normalize('NFC');
@@ -442,9 +539,9 @@ export const CACHE_HEADER = ['form', 'analyses'];
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
  * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again (`npm run lxx:morpheus-check -- --all` rebuilds every host's stale cache; run it on each host after the landing, then `npm run lxx:align`, whose book reports record the mapping). 1 is every file made
- * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477).
+ * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494).
  */
-export const MAPPING_VERSION = 5;
+export const MAPPING_VERSION = 6;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */
