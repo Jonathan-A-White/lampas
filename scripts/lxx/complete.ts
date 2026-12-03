@@ -1255,7 +1255,7 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
     const known = lowered === form.normalize('NFC') ? undefined : morpheus?.get(morpheusKey(lowered));
     if (known?.analyses.length) return known.analyses.map((m) => ({ lemma: m.lemma, morph: m.code, support: 0, share: 0, via: [VIA_MORPHEUS_LOWER], source: 'morpheus' as const }));
     const hebrew = hebrewNameReadings(form);
-    const readings = hebrew.length ? hebrew : formNameReadings(form).filter((c) => OPENING_NAME_ENDING.test(form.normalize('NFC')) && !/^N-[NVAG]P/.test(c.morph));
+    const readings = hebrew.length ? hebrew : formNameReadings(form).filter((c) => OPENING_NAME_ENDING.test(form.normalize('NFC')) && !OPENING_VERB_ENDING.test(form.normalize('NFC')) && !/^N-[NVAG]P/.test(c.morph));
     return readings.map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
   }
   // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender (formNameReadings, the one rule of the three places)
@@ -1266,8 +1266,12 @@ const lowerFirst = (form: string): string => {
   const [first, ...rest] = [...form.normalize('NFC')];
   return (first.toLowerCase() + rest.join('')).normalize('NFC');
 };
-/** The endings a capital that only opens a clause is read as a Greek name by (story mw-u2w5klk.484): -ς and the genitive -ου or dative -ῳ; the verbs' -ον, -α, -ν (Κέκραξον, Ἐνκαταλέλοιπα) are not a name's here. */
+/**
+ * The endings a capital that only opens a clause is read as a Greek name by (story mw-u2w5klk.484): -ς and the genitive -ου or dative -ῳ; the verbs' -ον, -α, -ν (Κέκραξον, Ἐνκαταλέλοιπα) are not a name's here.
+ * Nor is a second person singular's -εις, -ῃς or -ῇς with no accent on it (Κατεπεποίθεις, Eze.16:15#1: story mw-u2w5klk.507); a name's -είς (Ἰαβείς) carries its acute and a Greek name's -ῆς, -οῦς its circumflex.
+ */
 const OPENING_NAME_ENDING = /(ς|ου|ῳ)$/u;
+const OPENING_VERB_ENDING = /(εις|ῃς|ῇς)$/u;
 const VIA_MORPHEUS_LOWER = 'Morpheus: the second method, a build tool, on the form in lower case (the capital only opens a clause)';
 const VIA_NAME_FORM = 'a name no lexicon has: the form itself as the lemma, a Greek nominative or a Hebrew name\'s ending';
 
