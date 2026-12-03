@@ -50,6 +50,8 @@ export interface ReaderTutor {
   /** What the tutor is asked about now: the talk the open sheet is on, else what is on screen: the verse or passage the Verse view shows (the whole range, John 17:6-19, not only its chapter), the range a hold
    * copied, the verse selected, else the chapter. The one function every way into the tutor takes its scope from (the floating ?, Hands-free's 'ask'); null while the chapter is not here. */
   scopeOnScreen(about: OnScreen): TalkScope | null;
+  /** `scopeOnScreen` for a held range that runs into later chapters (Isaiah 3:16-4:1): their verses are fetched first, so the scope is the whole run (this chapter's part if one cannot be had); any other `about` is the sync answer. */
+  scopeOnScreenWhole(about: OnScreen): Promise<TalkScope | null>;
   /** Opens the Talk sheet on what is on screen (the same `about`): the floating ?'s own opening. */
   openOnScreen(about: OnScreen): void;
   /** the quiz of the unit the Verse view shows has a turn or a message on its way: the button then says Continue */
@@ -178,6 +180,20 @@ export function useReaderTutor(open: OpenChapter, chapter: Chapter | null, talk:
     (ask: NewWordAsk) => askFrom(ask.verse, (scope) => ({ question: newWordQuestion(ask.lemma, ask.gloss, scopeTitle(scope)) })),
     [askFrom],
   );
+  // The verses of the chapters after this one that a range running on into them (Isaiah 3:16-4:1) takes in, fetched (the ones had when one cannot be).
+  const onwardOf = useCallback(
+    async (across: { chapter: number; to: number }): Promise<Pericope['parts']> => {
+      const parts: Pericope['parts'] = [];
+      if (!chapter) return parts;
+      for (let c = chapter.chapter + 1; c <= across.chapter; c++) {
+        const later = await loadChapter(chapter.code, c).catch(() => null);
+        if (!later) break;
+        parts.push({ chapter: c, verses: later.verses.filter((v) => c < across.chapter || v.n <= across.to) });
+      }
+      return parts;
+    },
+    [chapter],
+  );
   // Quiz me: the quiz about the unit the view shows is begun when it has no turn yet and nothing is on its way; the button then says Continue.
   const askAboutRange = useCallback(
     (first: number, last: number, across?: { chapter: number; to: number }) => {
@@ -190,17 +206,9 @@ export function useReaderTutor(open: OpenChapter, chapter: Chapter | null, talk:
       };
       if (!across) return open(range);
       // a range that runs on into later chapters (Isaiah 3:16-4:1): their verses are fetched, the sheet opening on the whole run (the part of this chapter alone if one cannot be had)
-      void (async () => {
-        const parts: Pericope['parts'] = [];
-        for (let c = chapter.chapter + 1; c <= across.chapter; c++) {
-          const later = await loadChapter(chapter.code, c).catch(() => null);
-          if (!later) break;
-          parts.push({ chapter: c, verses: later.verses.filter((v) => c < across.chapter || v.n <= across.to) });
-        }
-        open(withOnward(range, parts));
-      })();
+      void onwardOf(across).then((parts) => open(withOnward(range, parts)));
     },
-    [chapter, setTalkAbout],
+    [chapter, setTalkAbout, onwardOf],
   );
   // The one place that says what the tutor is about while he is on this Reader. A passage in the Verse view is asked about whole (its range), as is a copied range; a verse number or the chapter otherwise.
   const scopeOnScreen = useCallback(
@@ -214,6 +222,16 @@ export function useReaderTutor(open: OpenChapter, chapter: Chapter | null, talk:
       return { title: TITLE, chapter, verse: n === null ? null : (chapter.verses.find((v) => v.n === n) ?? null) };
     },
     [chapter, talkScope, TITLE],
+  );
+  const scopeOnScreenWhole = useCallback(
+    async (about: OnScreen): Promise<TalkScope | null> => {
+      const across = about.range?.across;
+      if (!chapter || talkScope || about.unit || !across || !about.range) return scopeOnScreen(about);
+      const range = rangeOf(chapter.verses, about.range.first, about.range.last, '');
+      if (!range) return scopeOnScreen(about);
+      return { title: TITLE, chapter, verse: passageVerse(withOnward(range, await onwardOf(across))) };
+    },
+    [chapter, talkScope, TITLE, scopeOnScreen, onwardOf],
   );
   const openOnScreen = useCallback(
     (about: OnScreen) => {
@@ -239,5 +257,5 @@ export function useReaderTutor(open: OpenChapter, chapter: Chapter | null, talk:
     }
   }, [chapter, viewUnit, quizKey, quizTurns, states, say, TITLE]);
 
-  return { talkScope, talkKey, talkAbout, setTalkAbout, scopeOnScreen, openOnScreen, helpWithWord, askAboutEnglishWord, askAboutTerm, askAboutNewWord, openQuiz, askAboutRange, quizStarted };
+  return { talkScope, talkKey, talkAbout, setTalkAbout, scopeOnScreen, scopeOnScreenWhole, openOnScreen, helpWithWord, askAboutEnglishWord, askAboutTerm, askAboutNewWord, openQuiz, askAboutRange, quizStarted };
 }
