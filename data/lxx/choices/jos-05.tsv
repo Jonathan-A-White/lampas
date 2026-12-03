@@ -237,7 +237,7 @@ Jos.21:34#13	N-GSM	Ζαβουλών		0.80
 Jos.21:34#15	N-ASF	Μαάν		0.80	
 Jos.21:34#17	T-APN	ὁ		0.80	
 Jos.21:34#18	N-APN	περισπόρια		0.80	
-Jos.21:34#22	N-ASF	Κάδης	guess	0.40	guess: the model chose outside the candidates
+Jos.21:34#22	N-ASF	Κάδης		0.80	
 Jos.21:34#24	T-APN	ὁ		0.80	
 Jos.21:34#25	N-APN	περισπόρια		0.80	
 Jos.21:35#2	N-ASF	Σελλά		0.80	

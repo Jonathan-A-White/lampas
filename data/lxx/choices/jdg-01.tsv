@@ -602,7 +602,7 @@ Jdg.4:5#19	N-GSM	Ἐφραίμ		0.80
 Jdg.4:5#26	N-GSM	Ἰσραήλ		0.80	
 Jdg.4:6#3	N-NSF	Δεββωρά		0.80	
 Jdg.4:6#9	N-GSM	Ἀβεινέεμ		0.80	
-Jdg.4:6#11	N-GSF	Κάδης	guess	0.40	guess: the model chose outside the candidates
+Jdg.4:6#11	N-GSF	Κάδης		0.80	
 Jdg.4:6#12	N-GSM	Νεφθαλείμ		0.80	
 Jdg.4:6#22	N-GSM	Ἰσραήλ		0.80	
 Jdg.4:6#25	V-FDI-2S	ἀπέρχομαι		0.80	
@@ -636,9 +636,9 @@ Jdg.4:9#20	V-PNI-2S	πορεύω		0.80
 Jdg.4:9#25	V-FMI-3S	ἀποδίδωμι		0.80	
 Jdg.4:9#31	N-NSF	Δεββωρά		0.80	
 Jdg.4:9#35	N-GSM	Βαράκ		0.80	
-Jdg.4:9#37	N-GSF	Κάδης	guess	0.40	guess: the model chose outside the candidates
+Jdg.4:9#37	N-GSF	Κάδης		0.80	
 Jdg.4:10#3	N-NSM	Βαράκ		0.80	
-Jdg.4:10#10	N-GSF	Κάδης	guess	0.40	guess: the model chose outside the candidates
+Jdg.4:10#10	N-GSF	Κάδης		0.80	
 Jdg.4:10#15	P-GSM	αὐτός		0.80	
 Jdg.4:10#22	P-GSM	αὐτός		0.80	
 Jdg.4:10#23	N-NSF	Δεββωρά		0.80	

@@ -1570,6 +1570,14 @@ describe('the name rule: plural cases, short names, shadowed names, the other ge
     expect(nameBesideMorpheus(nfc('Λυδοὶ'), [cand('Λυδός', 'N-NPM')])).toEqual([]);
   });
 
+  it('offers a name in -ης with the acute before its last syllable the cases Greek does not decline: Κάδης (Deu.33:2#19, Jdg.4:6#11, Jos.20:7#4) is a feminine genitive and accusative too, beside its nominative', () => {
+    const got = shown(formNameReadings(nfc('Κάδης')));
+    expect(got).toEqual(expect.arrayContaining([nfc('Κάδης N-NSM'), nfc('Κάδης N-NSF'), nfc('Κάδης N-GSF'), nfc('Κάδης N-DSF'), nfc('Κάδης N-ASF')]));
+    expect(listed('Κάδης', [])).toEqual(expect.arrayContaining([nfc('Κάδης N-GSF'), nfc('Κάδης N-ASF')]));
+    // the circumflex of a Greek name (Μωσῆς, Μωϋσῆς) is declined as Greek is: no feminine genitive
+    expect(shown(formNameReadings(nfc('Μωϋσῆς')))).not.toContain(nfc('Μωϋσῆς N-GSF'));
+  });
+
   it('offers a name a lexicon reads as a common word the name beside it: Λεία (Gen.33:7#3), Λείαν (33:1#24), Λείᾳ (46:18#7) are λεῖος and λεία, and Λεία N-NSF, N-ASF, N-DSF', () => {
     const base = [cand('λεῖος', 'A-NSF'), morpheusOf('λεία', 'N-NSF'), morpheusOf('λεία', 'N-VSF')];
     expect(listed('Λεία', base)).toContain(nfc('Λεία N-NSF'));

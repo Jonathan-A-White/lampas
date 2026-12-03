@@ -666,7 +666,7 @@ Jos.20:3#22	T-ASN	ὁ		0.80
 Jos.20:3#23	N-ASN	αἷμα		0.80	
 Jos.20:3#26	V-2AAS-3S	καθίστημι	guess	0.40	guess: the model answered with no candidates
 Jos.20:3#27	PREP	ἐναντίον		0.80	
-Jos.20:7#4	N-ASF	Κάδης	guess	0.40	guess: the model chose outside the candidates
+Jos.20:7#4	N-ASF	Κάδης		0.80	
 Jos.20:7#11	T-DSN	ὁ		0.80	
 Jos.20:7#12	N-DSN	Νεφθαλεί		0.80	
 Jos.20:7#14	N-ASF	Συχέμ		0.80	

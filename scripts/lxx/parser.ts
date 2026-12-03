@@ -490,7 +490,10 @@ export function indeclinableSReadings(form: string): Array<{ lemma: string; morp
   const f = acuteOf(form.normalize('NFC'));
   const d = f.normalize('NFD');
   const bare = d.replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  if (!f.endsWith('ς') || /^(.+)ιδος$/u.test(f) || !/\u0301\u0345?$/.test(d.replace(/ς$/, '')) || !/(ει|ου|ι|η)ς$/.test(bare)) return [];
+  // the acute on the last syllable (Καδής), or, for a name in -ης, on an earlier one (Κάδης, story mw-u2w5klk.509: a feminine place Swete writes in the genitive, dative and accusative with the nominative's letters); never the circumflex
+  const lastAcute = /\u0301\u0345?$/.test(d.replace(/ς$/, ''));
+  const earlierAcute = /ης$/.test(bare) && !/[\u0342]/.test(d) && /\u0301/.test(d);
+  if (!f.endsWith('ς') || /^(.+)ιδος$/u.test(f) || !(lastAcute || earlierAcute) || !/(ει|ου|ι|η)ς$/.test(bare)) return [];
   const out: Array<{ lemma: string; morph: string }> = [];
   for (const g of 'MF') out.push({ lemma: f, morph: `N-NS${g}` });
   for (const g of 'MF') for (const k of INDECLINABLE_S_CASES) out.push({ lemma: f, morph: `N-${k}S${g}` });
