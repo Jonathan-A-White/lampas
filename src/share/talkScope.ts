@@ -57,7 +57,8 @@ export function useTalkScope(ref: string | null): TalkScopeState | null {
   // the chapter fetched for the talk, or the failure, with the key it was fetched for; `onward` is the rest of a pericope that runs into the chapters after it, when the talk's key says it does
   const [fetched, setFetched] = useState<{ key: string; chapter: Chapter | null; onward: Pericope['parts'] } | null>(null);
   const bible = place?.kind === 'bible' ? place : null;
-  const key = bible ? `${bible.book}.${bible.chapter}.${attempt}` : null;
+  // a pericope across a chapter end is fetched with its later chapters, so its unit is in the key (a unit that ends in its own chapter is not: the chapter is what is fetched)
+  const key = bible ? `${bible.book}.${bible.chapter}.${attempt}${bible.unit && acrossOf(bible.unit) ? `.${bible.unit}` : ''}` : null;
   useEffect(() => {
     if (!bible || !key) return;
     let current = true;
@@ -76,7 +77,7 @@ export function useTalkScope(ref: string | null): TalkScopeState | null {
     return () => {
       current = false;
     };
-    // the key names the book, the chapter and the attempt
+    // the key names the book, the chapter, the attempt and a pericope's end
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return useMemo((): TalkScopeState | null => {
