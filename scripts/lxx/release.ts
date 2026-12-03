@@ -61,6 +61,28 @@ export function unusedChoices(result: BookResult, bare: BookResult | undefined, 
   return unused.filter((ref) => without.has(ref));
 }
 
+/**
+ * The rows `unusedChoices` keeps: unused with the Morpheus cache, needed by the book derived without it (story mw-u2w5klk.522: a later Builder could not tell them from dead rows
+ * without running the guard). Empty when there is no cache to take away.
+ */
+export function keptChoices(result: BookResult, bare: BookResult | undefined, choices: ReadonlyMap<string, Choice>): string[] {
+  if (!bare) return [];
+  const without = new Set(applyChoices(bare.pending, choices).unused);
+  return applyChoices(result.pending, choices).unused.filter((ref) => !without.has(ref));
+}
+
+/** The lines `lxx:release --list-kept` prints: a heading, then each kept row. */
+export function keptChoiceLines(kept: readonly string[], choices: ReadonlyMap<string, Choice>): string[] {
+  if (kept.length === 0) return ['kept choices: none'];
+  return [
+    `kept choices (${kept.length}: the Morpheus cache settles the word, a host with no cache needs the row):`,
+    ...kept.map((ref) => {
+      const row = choices.get(ref);
+      return `  kept choice ${ref}${row ? ` (${row.parsing}${row.lemma ? ` ${row.lemma}` : ''})` : ''}`;
+    }),
+  ];
+}
+
 /** What a book is held to besides the known-answer runs, from its joined rows and the agreement check's breaks. */
 export const figuresOf = (result: BookResult, joined: Joined): BookFigures => ({
   words: result.words.length,
@@ -265,9 +287,11 @@ export function currentBuild(packageJson = 'package.json'): number {
 export interface ReleaseArgs {
   book: string;
   build?: number;
+  /** print the choices rows the cache settles and a host with no cache needs (--list-kept) */
+  listKept: boolean;
 }
 
-const USAGE = 'usage: npm run lxx:release -- --book <code> [--build <n>]';
+const USAGE = 'usage: npm run lxx:release -- --book <code> [--build <n>] [--list-kept]';
 
 export function parseArgs(argv: readonly string[]): ReleaseArgs {
   const value = (flag: string): string | undefined => {
@@ -278,7 +302,7 @@ export function parseArgs(argv: readonly string[]): ReleaseArgs {
   const book = value('--book');
   const build = value('--build');
   if (!book || (argv.includes('--build') && (!build || !/^\d+$/.test(build)))) throw new Error(USAGE);
-  return { book: book.toLowerCase(), build: build ? Number(build) : undefined };
+  return { book: book.toLowerCase(), build: build ? Number(build) : undefined, listKept: argv.includes('--list-kept') };
 }
 
 /** The lines of a refusal a message shows: a book with every chapter failing has hundreds, and the first dozen name the trouble. */
@@ -365,7 +389,9 @@ export async function runRelease(argv: readonly string[], options: ReleaseOption
   const { files, choices } = readChoiceDir(choicesDir, `${args.book}-`);
   const joined = joinChoices(result, choices);
   for (const r of joined.chosen.refused) log(`refused choice ${r.ref}: ${r.why}`);
-  for (const line of unusedChoiceLines(unusedChoices(result, cache ? deriveBook(input, args.book, undefined, trained) : undefined, choices), choices)) log(line);
+  const bare = cache ? deriveBook(input, args.book, undefined, trained) : undefined;
+  for (const line of unusedChoiceLines(unusedChoices(result, bare, choices), choices)) log(line);
+  if (args.listKept) for (const line of keptChoiceLines(keptChoices(result, bare, choices), choices)) log(line);
   const build = args.build ?? currentBuild();
   const asked = knownChaptersOf(build, knownDir);
   if (asked.note) log(asked.note);
