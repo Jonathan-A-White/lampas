@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import type { DerivedWord, PendingWord, WordCandidate } from './derive';
 import { pronounCode, shippedLemma } from './complete';
 import { dictionaryLemma } from './parser';
+import { NOTE_NAME } from './agreement';
 
 /** unsure: the model chose among the candidates but said so; guess: its own answer, which is a guess whatever the candidates were */
 export type ChoiceMark = '' | 'unsure' | 'guess';
@@ -148,10 +149,13 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     const reads = (c: WordCandidate): boolean => c.morph === pick.parsing || pronounCode(c.lemma, pick.parsing) === c.morph;
     const hit: WordCandidate | undefined = word.candidates.find((c) => named(c) && reads(c)) ?? word.candidates.find((c) => lettersOf(c) && reads(c));
     if (hit && pick.mark !== 'guess') {
+      // a word the listing marked 'a name in the New Testament: lower case here' (agreement.ts NOTE_NAME) is Swete's lower-case form, of which the New Testament has only the name: a row that names it in lower case
+      // (Pro.6:5#4 δορκάς, the gazelle) is the common noun and ships the lemma it wrote, not the name's capital (story mw-u2w5klk.479). A name the listing wrote with its capital has no such note (Θαρσείς, Jon.1:3#7)
+      const common = !!pick.lemma && word.notes.includes(NOTE_NAME) && !named(hit) && pick.lemma === pick.lemma.toLowerCase();
       chosen.push({
         ref: word.ref,
         // a choice that named one spelling of a name the candidate lists (Δαυείδ for 'Δαυείδ, Δαυίδ, Δαβίδ') ships the lemma it wrote, as it always did
-        lemma: shippedLemma(pick.lemma && namedIn(pick.lemma, hit.lemma) ? pick.lemma : hit.lemma),
+        lemma: shippedLemma(common || (pick.lemma && namedIn(pick.lemma, hit.lemma)) ? pick.lemma : hit.lemma),
         morph: hit.morph,
         layer: 3,
         confidence: pick.mark === 'unsure' ? CONFIDENCE_UNSURE : CONFIDENCE_CHOSEN,

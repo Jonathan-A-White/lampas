@@ -7,7 +7,8 @@ import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { BATCH_SIZE, batchName, batchesOf, chapterOf, cutBatches, nameRefs, runBatches } from '../../scripts/lxx/batches';
-import { ChooseRefused, checkChoices, parseModelLines, runChoose } from '../../scripts/lxx/choose';
+import { NOTE_NAME } from '../../scripts/lxx/agreement';
+import { ChooseRefused,checkChoices, parseModelLines, runChoose } from '../../scripts/lxx/choose';
 import { CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, CONFIDENCE_UNSURE, NOTE_GUESS_NO_CANDIDATE, NOTE_UNSURE, applyChoices, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
 import { deriveBook, type DeriveInput, type PendingWord } from '../../scripts/lxx/derive';
 import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
@@ -386,6 +387,22 @@ describe('lxx:choose', () => {
     const applied = applyChoices([word], readChoices('ref\tparsing\tlemma\tmark\nPro.6:5#4\tN-NSF\tδορκάς\t\n'));
     expect(applied.refused).toEqual([]);
     expect(applied.chosen).toHaveLength(1);
+  });
+
+  // the word the listing marked 'a name in the New Testament: lower case here' is Swete's lower-case form, so a row naming it in lower case is the common noun and ships the lemma it wrote (story mw-u2w5klk.479);
+  // a name the listing wrote with its capital (no such note: Θαρσείς, Jon.1:3#7) still ships the capital (tests/unit/lxx-parser.test.ts)
+  it('ships the common noun a row names in lower case over the capitalised name the listing offered: δορκάς, not Δορκάς', () => {
+    const word: PendingWord = {
+      ref: 'Pro.6:5#4',
+      candidates: [{ lemma: 'Δορκάς'.normalize('NFC'), morph: 'N-NSF', support: 0, share: 0, source: 'name' }],
+      notes: [NOTE_NAME],
+    };
+    const applied = applyChoices([word], readChoices('ref\tparsing\tlemma\tmark\nPro.6:5#4\tN-NSF\tδορκάς\t\n'));
+    expect(applied.refused).toEqual([]);
+    expect(applied.chosen.map((w) => w.lemma)).toEqual(['δορκάς'.normalize('NFC')]);
+    // the same row over a name the listing wrote with its capital, with no note, still ships the capital
+    const name: PendingWord = { ...word, notes: [] };
+    expect(applyChoices([name], readChoices('ref\tparsing\tlemma\tmark\nPro.6:5#4\tN-NSF\tδορκάς\t\n')).chosen.map((w) => w.lemma)).toEqual(['Δορκάς'.normalize('NFC')]);
   });
 });
 
