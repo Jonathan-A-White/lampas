@@ -35,7 +35,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { formNameReadings, hebrewNameReadings, isCapital, type Candidate, type Parser } from './parser';
+import { formNameReadings, hebrewNameReadings, isCapital, nameBesideMorpheus, nameOtherGender, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
 
@@ -710,6 +710,12 @@ export function completeReadings(
     if (parser && context.capital?.(word.ref) && word.notes.some((n) => n.startsWith('spelling:')) && candidates.length > 0 && candidates.every((c) => c.morph.startsWith('N-') && isCapital(c.lemma)) && !candidates.some((c) => plain(c.lemma) === plain(form))) {
       for (const n of formNameReadings(form)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
+    // a name the lexicons or Morpheus read as a common word, or in the one gender a lexicon has it (story mw-u2w5klk.438: Λεία as λεῖος and λεία, Καδής as κάδος, Ἅνναν as Ἄννας N-ASM): the name's own readings of its shape beside them
+    if (parser && context.capital?.(word.ref) && candidates.some((c) => !c.source) && candidates.every((c) => /^(N-|A-|ADV)/.test(c.morph))) {
+      const parserName = candidates.some((c) => isCapital(c.lemma) && c.source !== 'morpheus' && c.source !== 'form');
+      const owed = parserName ? nameOtherGender(form, candidates) : context.lowerCase?.(form) ? [] : nameBesideMorpheus(form, candidates);
+      for (const n of owed) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
+    }
     if (!parser) return junkReadings(changed(word, personal(candidates)), form);
     return junkReadings(madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
   });
@@ -965,6 +971,8 @@ export interface CompleteContext {
   capital?: (ref: string) => boolean;
   /** whether a word's capital opens a verse or a clause and is not all of that clause (Swete capitalises such a word whatever it is): a word with no candidate is read lower-cased in the Morpheus cache, and as a name by an ending only a Hebrew name has (story mw-u2w5klk.448) or a Greek one (-ς, -ου, -ῳ: story mw-u2w5klk.484) */
   opening?: (ref: string) => boolean;
+  /** whether Swete writes a form in lower case somewhere in the file: a capital on it then is a clause's first word, not a name (the capital rule's own test, trained.lowerCase) */
+  lowerCase?: (form: string) => boolean;
   /** the ending rules' candidates for a form, for the spelling the Septuagint prefers */
   parsed?: (form: string) => ReadonlyArray<Candidate>;
 }

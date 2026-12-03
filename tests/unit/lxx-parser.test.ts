@@ -59,6 +59,7 @@ import {
   isCapital,
   isThinLone,
   nameBesideMorpheus,
+  nameOtherGender,
   nameCandidates,
   parse,
   prepositionCases,
@@ -1508,5 +1509,92 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     expect(listed('βʹ', [])).toContain(nfc('δύο A-NUI'));
     expect(listed('ἀπ᾽', [])).toEqual([]);
     expect(listed('βα', [])).toEqual([]);
+  });
+});
+
+// Fold 3A of the Septuagint listing's name bugs (story mw-u2w5klk.438: mw-u2w5klk.421, .428, and .424's name half): one name rule (parser.ts formNameLemma, formNameReadings, nameBesideMorpheus, nameOtherGender)
+// gives a name its other cases (a plural place name), its short forms (Ὤγ), the readings a lexicon or Morpheus shadows (Λεία as λεία, Καδής as κάδος) and its other gender (Ἅνναν as Ἄννα).
+describe('the name rule: plural cases, short names, shadowed names, the other gender (mw-u2w5klk.438)', () => {
+  const lexicon = readTbesg('');
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['rule: an ending'], ...extra });
+  const shown = (cs: ReadonlyArray<{ lemma: string; morph: string }>): string[] => cs.map((c) => `${c.lemma} ${c.morph}`);
+  const named = { capital: () => true };
+  const listed = (form: string, candidates: WordCandidate[], extra: Parameters<typeof completeReadings>[4] = named): string[] => {
+    const word: PendingWord = { ref: 'x', candidates, notes: candidates.length ? ['not in the New Testament: for the parser'] : [NOTE_NO_CANDIDATE] };
+    return shown(completeReadings([word], () => nfc(form), undefined, parser, extra)[0].candidates);
+  };
+  const morpheusOf = (lemma: string, morph: string): WordCandidate => cand(lemma, morph, { support: 0, share: 0, source: 'morpheus', beside: true });
+
+  it('gives a plural place name its cases under its neuter plural: Γαλγάλοις (1Sa.13:4#26) is a dative plural and Γαλγάλων (13:15#7) a genitive plural of Γάλγαλα, not a nominative singular', () => {
+    expect(shown(formNameReadings(nfc('Γαλγάλοις')))).toEqual([nfc('Γάλγαλα N-DPN')]);
+    expect(shown(formNameReadings(nfc('Γαλγάλων')))).toEqual([nfc('Γάλγαλα N-GPN')]);
+    expect(listed('Γαλγάλοις', [])).toEqual([nfc('Γάλγαλα N-DPN')]);
+    expect(listed('Γαλγάλων', [])).toEqual([nfc('Γάλγαλα N-GPN')]);
+    // a verb's -ων or a participle's, or the circumflex genitive of a people (Θαιμανῶν), is not read so
+    expect(formNameReadings(nfc('Θαιμανῶν'))).toEqual([]);
+    expect(listed('γαλγάλων', [])).toEqual([]);
+  });
+
+  it('gives the peoples in -αῖος their plural: Φερεζαῖοι, Φερεζαίων, Εὑαίων, Φερεζαίοις, Φερεζαίους are cases of the lemma in -αῖος', () => {
+    const want: Array<[string, string[]]> = [
+      ['Φερεζαῖοι', ['Φερεζαῖος N-NPM', 'Φερεζαῖος N-VPM']],
+      ['Φερεζαίων', ['Φερεζαῖος N-GPM']],
+      ['Εὑαίων', ['Εὑαῖος N-GPM']],
+      ['Φερεζαίοις', ['Φερεζαῖος N-DPM']],
+      ['Φερεζαίους', ['Φερεζαῖος N-APM']],
+    ];
+    for (const [form, readings] of want) expect(shown(formNameReadings(nfc(form))), form).toEqual(readings.map(nfc));
+  });
+
+  it('reads a two-letter name that ends in a consonant: Ὤγ (Deu.3:11#3) and Ὢγ, the lemma with the acute, in every case of every gender; not a vowel’s word (Ὤ, Ἆ) or a verb’s -ν (Ὢν)', () => {
+    expect(formNameLemma(nfc('Ὤγ'))).toBe(nfc('Ὤγ'));
+    expect(formNameLemma(nfc('Ὢγ'))).toBe(nfc('Ὤγ'));
+    expect(formNameLemma(nfc('Ὣρ'))).toBe(nfc('Ὥρ'));
+    for (const form of ['Ὤγ', 'Ὢγ']) {
+      expect(formNameReadings(nfc(form)).length, form).toBe(15);
+      expect(formNameReadings(nfc(form)).every((c) => c.lemma === nfc('Ὤγ'))).toBe(true);
+    }
+    for (const form of ['Ὤ', 'Ὢ', 'Ἆ', 'Ὢν', 'Ἦς', 'Ἐν']) expect(formNameLemma(nfc(form)), form).toBeUndefined();
+    expect(formNameReadings(nfc('Ἦς'))).toEqual([]);
+  });
+
+  it('offers a name in -ς that Morpheus reads as a name its other cases beside the nominative Morpheus gives: Καδής (Deu.9:23#7) is κάδος and Καδής N-NSM, and also Καδής N-GSF', () => {
+    const have = [cand('κάδος', 'N-NSM'), morpheusOf('Καδής', 'N-NSM')];
+    const got = listed('Καδὴς', have);
+    expect(got).toEqual(expect.arrayContaining([nfc('Καδής N-GSF'), nfc('Καδής N-DSF'), nfc('Καδής N-ASM')]));
+    expect(got.filter((c) => c === nfc('Καδής N-NSM'))).toHaveLength(1);
+    expect(shown(nameBesideMorpheus(nfc('Καδὴς'), have.slice(1)))).toContain(nfc('Καδής N-GSF'));
+    // a name Morpheus has under another capital lemma (Λυδός for Λυδοί) is still left alone
+    expect(nameBesideMorpheus(nfc('Λυδοὶ'), [cand('Λυδός', 'N-NPM')])).toEqual([]);
+  });
+
+  it('offers a name a lexicon reads as a common word the name beside it: Λεία (Gen.33:7#3), Λείαν (33:1#24), Λείᾳ (46:18#7) are λεῖος and λεία, and Λεία N-NSF, N-ASF, N-DSF', () => {
+    const base = [cand('λεῖος', 'A-NSF'), morpheusOf('λεία', 'N-NSF'), morpheusOf('λεία', 'N-VSF')];
+    expect(listed('Λεία', base)).toContain(nfc('Λεία N-NSF'));
+    expect(listed('Λείαν', [cand('λεῖος', 'A-ASF'), morpheusOf('λεία', 'N-ASF')])).toContain(nfc('Λεία N-ASF'));
+    expect(listed('Λείᾳ', [cand('λεῖος', 'A-DSF'), morpheusOf('λεία', 'N-DSF')])).toContain(nfc('Λεία N-DSF'));
+    // the common reading is kept and the name is beside it, never settling
+    const word: PendingWord = { ref: 'x', candidates: base, notes: [] };
+    const got = completeReadings([word], () => nfc('Λεία'), undefined, parser, named)[0].candidates;
+    expect(got.find((c) => c.lemma === nfc('λεῖος'))?.beside).toBeUndefined();
+    expect(got.find((c) => c.lemma === nfc('Λεία') && c.morph === 'N-NSF')).toMatchObject({ beside: true, source: 'form' });
+    // not at the start of a clause or in a word Swete writes in lower case too, and not for a verb
+    expect(listed('Λεία', base, { capital: () => false })).not.toContain(nfc('Λεία N-NSF'));
+    expect(listed('Λεία', base, { capital: () => true, lowerCase: () => true })).not.toContain(nfc('Λεία N-NSF'));
+    expect(listed('Ἀναστάσα', [cand('ἀνίστημι', 'V-AAP-NSF')])).toEqual([nfc('ἀνίστημι V-AAP-NSF')]);
+  });
+
+  it('offers a name the lexicon gives in one gender its other one: Ἅνναν (1Sa.1:5#15) is Ἄννας N-ASM and Ἄννα N-ASF', () => {
+    const have = [cand('Ἄννας', 'N-ASM', { support: 1 })];
+    expect(listed('Ἅνναν', have)).toEqual(expect.arrayContaining([nfc('Ἄννας N-ASM'), nfc('Ἄννα N-ASF')]));
+    expect(shown(nameOtherGender(nfc('Ἅνναν'), have))).toEqual([nfc('Ἄννα N-ASF')]);
+    // and the other way, and in the dative
+    expect(shown(nameOtherGender(nfc('Ἅνναν'), [cand('Ἄννα', 'N-ASF')]))).toEqual([nfc('Ἄννας N-ASM')]);
+    expect(shown(nameOtherGender(nfc('Ἅννᾳ'), [cand('Ἄννας', 'N-DSM')]))).toEqual([nfc('Ἄννα N-DSF')]);
+    // a case the two genders do not share, a lemma of another stem, and a word in lower case are left alone
+    expect(nameOtherGender(nfc('Ἄννου'), [cand('Ἄννας', 'N-GSM')])).toEqual([]);
+    expect(nameOtherGender(nfc('Ἅνναν'), [cand('Σαούλ', 'N-ASM')])).toEqual([]);
+    expect(listed('Ἅνναν', have, { capital: () => false })).not.toContain(nfc('Ἄννα N-ASF'));
   });
 });

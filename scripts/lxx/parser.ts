@@ -380,18 +380,20 @@ export const FORM_NAME_MORPHS: readonly string[] = GENDERS.flatMap((g) => NAME_C
  * (1) it ends in a consonant other than ς and ν (Γαιδάδ, Θόβελ, Ἰεροβοάμ); (2) it ends in -ν with the acute or grave on the α or ω before it (Ἰωναθάν, Χεβρών), which the
  * accusative of a Greek name (-ον, -ην, -ιν; Ἰούδαν with the accent earlier; the circumflex -ῶν, -ᾶν) does not; (3) it ends in α, ι, η, ο, ω or υ with the acute or grave on that
  * last vowel (Σελλά, Νεφθαλεί, Ἰερειχώ, Βαναιού, Νοό), a Greek name's nominative never being accented on its last syllable; (4) it ends in -ε after a vowel that is an ε or carries an accent
- * (Βηρσάβεε, Ἐσθεῖε, Μανῶε; story mw-u2w5klk.418). Not -ς (Greek's nominative and so many other cases), not any other -ε or -ο (a vocative, a verb with its enclitic), not an unaccented or circumflex vowel (Μειχαία, Μωσῇ), not a word of fewer than three letters (Ὤ, Ἦ). The lemma is the
+ * (Βηρσάβεε, Ἐσθεῖε, Μανῶε; story mw-u2w5klk.418). Not -ς (Greek's nominative and so many other cases), not any other -ε or -ο (a vocative, a verb with its enclitic), not an unaccented or circumflex vowel (Μειχαία, Μωσῇ), not a word of fewer than three letters unless it ends in a consonant other than ν and ς (Ὤγ, Ὥρ: story mw-u2w5klk.438; not Ὤ, Ἦ, Ὢν). The lemma is the
  * form in NFC, its grave an acute (a word's grave in the running text). The accent and breathing are the form's own, which a dictionary may write otherwise (Ζοροβαβέλ for Ζοροβάβελ).
  * Measured on the New Testament's own names (docs/lxx-derivation.md, 'Names no lexicon has').
  */
 export function formNameLemma(form: string): string | undefined {
   const f = form.normalize('NFC');
-  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 3) return undefined;
+  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 2) return undefined;
   const d = f.normalize('NFD').toLowerCase();
   const m = /([αεηιουω])([\u0300-\u036f]*)(ν?)$/.exec(d);
   const last = [...d.replace(/[\u0300-\u036f]/g, '')].at(-1) ?? '';
   const lemma = f.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
   if (last === 'ς') return undefined;
+  // a word of two letters is a name only when it ends in a consonant a Hebrew name ends in (Ὤγ, Ὥρ); a vowel or ν ends Ὤ, Ἆ, Ὢν, Ἐν
+  if ([...f].length < 3 && (/[αεηιουω]/.test(last) || last === 'ν')) return undefined;
   if (!/[αεηιουω]/.test(last) && last !== 'ν') return lemma;
   if (!m) return undefined;
   const marks = m[2].replaceAll('\u0300', '\u0301');
@@ -436,6 +438,65 @@ function itisParts(f: string): { stem: string; end: 'αι' | 'ιν' | 'ιδι' |
   return { stem: `${before}ι${early ? '' : '\u0301'}τ`.normalize('NFC'), end };
 }
 
+const DIPHTHONGS: ReadonlySet<string> = new Set(['αι', 'ει', 'οι', 'υι', 'αυ', 'ευ', 'ου', 'ηυ']);
+
+/**
+ * A neuter plural lemma in -α (Γάλγαλα) from a stem (Γαλγαλ): the stem and α, the accent recessive, the acute on the antepenult of three syllables or more and on the penult of two (the final α is short), the
+ * breathing kept. A diphthong is one syllable and takes the accent on its second vowel.
+ */
+function neuterPluralLemma(stem: string): string {
+  const units = [...`${stem}α`.normalize('NFD').matchAll(/(\p{L})([\u0300-\u036f]*)/gu)].map((m) => ({ ch: m[1].toLowerCase(), raw: m[1], marks: m[2].replace(/[\u0300\u0301\u0342]/g, '') }));
+  const nuclei: number[] = []; // the index of the last vowel of each syllable
+  for (let i = 0; i < units.length; i++) {
+    if (!'αεηιουω'.includes(units[i].ch)) continue;
+    const next = units[i + 1];
+    const diphthong = next !== undefined && !next.marks.includes('\u0308') && DIPHTHONGS.has(units[i].ch + next.ch);
+    nuclei.push(diphthong ? i + 1 : i);
+    if (diphthong) i++;
+  }
+  const at = nuclei.length >= 3 ? nuclei[nuclei.length - 3] : nuclei[0];
+  return units.map((u, i) => `${u.raw}${u.marks}${i === at ? '\u0301' : ''}`).join('').normalize('NFC');
+}
+
+/**
+ * The cases of a plural name (story mw-u2w5klk.438: Γαλγάλοις and Γαλγάλων, 1Sa.13:4#26 and 13:15#7), or undefined for a form that is not plural. Two kinds, told apart by where the accent falls: (1) a people in -αῖος
+ * (Φερεζαῖος, Εὑαῖος): its nominative and vocative in -αῖοι, its genitive in -αίων, dative in -αίοις and accusative in -αίους, under the lemma in -αῖος; (2) a place named in the neuter plural (Γάλγαλα), its dative
+ * in -οις and its genitive in -ων with no accent on the ending, under the lemma in -α with the accent recessive (neuterPluralLemma). A name in -οις is never a nominative singular, so a form in -οις or an unaccented -ων
+ * that is neither kind has no reading here.
+ */
+function pluralNameReadings(f: string): Array<{ lemma: string; morph: string }> | undefined {
+  const d = f.normalize('NFD');
+  const peoples: ReadonlyArray<[RegExp, string[]]> = [
+    [/^(.+α)ι\u0342οι$/u, ['N-NPM', 'N-VPM']],
+    [/^(.+α)ι\u0301ων$/u, ['N-GPM']],
+    [/^(.+α)ι\u0301οις$/u, ['N-DPM']],
+    [/^(.+α)ι\u0301ους$/u, ['N-APM']],
+  ];
+  for (const [shape, morphs] of peoples) {
+    const m = shape.exec(d);
+    if (m) return morphs.map((morph) => ({ lemma: `${m[1]}ι\u0342ος`.normalize('NFC'), morph }));
+  }
+  // the ending bare (no accent or breathing between its letters) after a consonant: a place
+  const place = /^(.*[^\u0300-\u036fαεηιουω])(οις|ων)$/u.exec(d);
+  if (place && /[αεηιουω]/.test(place[1])) return [{ lemma: neuterPluralLemma(place[1].normalize('NFC')), morph: place[2] === 'ων' ? 'N-GPN' : 'N-DPN' }];
+  return /οις$/.test(d.replace(/[\u0300-\u036f]/g, '')) ? [] : undefined;
+}
+
+/**
+ * The readings of a name in -ς that Greek does not decline (Ἰαβείς, Ἀγχούς, Καδής, Σελλής: the acute on its last syllable, not the circumflex of Μωσῆς): its nominative, masculine and feminine, then its genitive, dative and
+ * accusative in both genders, the form as the lemma. None for another form. The rule of declinedNameReadings and of nameBesideMorpheus (a name Morpheus reads with a capital lemma gives it the nominative alone: Καδής N-NSM).
+ */
+export function indeclinableSReadings(form: string): Array<{ lemma: string; morph: string }> {
+  const f = acuteOf(form.normalize('NFC'));
+  const d = f.normalize('NFD');
+  const bare = d.replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (!f.endsWith('ς') || /^(.+)ιδος$/u.test(f) || !/\u0301\u0345?$/.test(d.replace(/ς$/, '')) || !/(ει|ου|ι|η)ς$/.test(bare)) return [];
+  const out: Array<{ lemma: string; morph: string }> = [];
+  for (const g of 'MF') out.push({ lemma: f, morph: `N-NS${g}` });
+  for (const g of 'MF') for (const k of INDECLINABLE_S_CASES) out.push({ lemma: f, morph: `N-${k}S${g}` });
+  return out;
+}
+
 /**
  * The readings a name in a Greek ending has (story mw-u2w5klk.448, a fold of the names whose genitive, dative and accusative were guessed: Ἀβειγαίας, Ἰαβείς, Ἀγχούς, Ἰσραηλίτιδος, Μειχαία). A name in -ς is
  * (1) a Greek nominative, masculine or feminine (Μαχμάς, Ἰαβείς: the form is the lemma); (2) the genitive of a feminine in -α whose accent is not on the last syllable, the lemma the form without
@@ -445,6 +506,9 @@ function itisParts(f: string): { stem: string; end: 'αι' | 'ιν' | 'ιδι' |
  */
 export function declinedNameReadings(form: string): Array<{ lemma: string; morph: string }> {
   const f = acuteOf(form.normalize('NFC'));
+  // a plural name (Γαλγάλοις, Φερεζαίων) is a case of its lemma's plural, never a nominative singular (story mw-u2w5klk.438)
+  const plural = pluralNameReadings(f);
+  if (plural) return plural;
   const out: Array<{ lemma: string; morph: string }> = [];
   const add = (lemma: string, morph: string): void => void out.push({ lemma: lemma.normalize('NFC'), morph });
   const d = f.normalize('NFD');
@@ -461,9 +525,7 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
       add(`${third[1]}ις`, 'N-GSM');
     }
     // the acute on the last syllable (a Hebrew name Swete writes with a Greek ending: Ἰαβείς, Ἀγχούς, Λαχείς), not a circumflex (Μωσῆς, Ἐλιοῦς: a Greek name, declined)
-    if (!third && /\u0301\u0345?$/.test(d.replace(/ς$/, '')) && /(ει|ου|ι|η)ς$/.test(bare)) {
-      for (const g of 'MF') for (const k of INDECLINABLE_S_CASES) add(f, `N-${k}S${g}`);
-    }
+    for (const c of indeclinableSReadings(f)) if (!c.morph.startsWith('N-NS')) out.push(c);
   } else if (itisParts(f)) {
     // a name in -ίτης or -ίτις (Γαλααδείτης, Γαλααδείτις): the plural nominative and vocative in -ῖται, the accusative in -ῖτιν, the dative in -ίτιδι, the genitive plural in -ειτῶν (Γαβαωνεῖται, Βασανεῖτιν, Σουμανείτιδι, Μωαβειτῶν)
     const { stem, end } = itisParts(f) as NonNullable<ReturnType<typeof itisParts>>;
@@ -509,13 +571,14 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
  * The readings a capitalised form gives as a name by its own shape (story mw-u2w5klk.418; the one rule the listing's three places share: a word with no candidate, a word the
  * lexicons read as another word, a word Morpheus alone reads): an ending a Hebrew name has (formNameLemma) or a name in -είν (Σαττείν) is its own lemma in every case of every gender
  * (`hebrewNameReadings`); a name in -ς, -α or -ᾳ is read as a Greek name is (`declinedNameReadings`, story mw-u2w5klk.448: the nominative and the oblique cases). The lemma is the form in NFC, its grave an acute. No reading for a form that is not Greek letters,
- * has fewer than three, or is written in lower case.
+ * has fewer than two (fewer than three but for a Hebrew name's: Ὤγ), or is written in lower case.
  */
 export function formNameReadings(form: string): Array<{ lemma: string; morph: string }> {
   const f = form.normalize('NFC');
-  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 3) return [];
+  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length < 2) return [];
   const hebrew = hebrewNameReadings(f);
-  return hebrew.length ? hebrew : declinedNameReadings(f);
+  // a name of two letters is Hebrew's or none (Ὤγ): no Greek ending is read in it
+  return hebrew.length || [...f].length < 3 ? hebrew : declinedNameReadings(f);
 }
 
 /** The readings of a name whose ending is a Hebrew one (formNameLemma) or the -είν of Σαττείν: its form as the lemma in every case of every gender; none for another. `form` is a capitalised Greek word. */
@@ -530,14 +593,18 @@ export function hebrewNameReadings(form: string): Array<{ lemma: string; morph: 
  * What a capitalised word that only Morpheus reads is also owed as a name (story mw-u2w5klk.418: Χεβρών read as a Greek noun in the nominative and vocative, Γάλγαλα in the
  * feminine nominative and vocative, Ἰαβείς as the aorist of ἰάπτω): the readings of its own shape (formNameReadings) it does not have, and, when Morpheus knows it as a feminine
  * name in -α (a consonant before the α, as in Γάλγαλα, not a Greek -ία) written as its lemma, the other cases of that lemma, a Hebrew name in -α not declining. A word whose Morpheus
- * lemma has a capital that is not the form's own (Λυδοί, from Λυδός) is a Greek name it reads right, and is offered nothing; a name in -ς is offered only when no lemma has a capital.
+ * lemma has a capital that is not the form's own (Λυδοί, from Λυδός) is a Greek name it reads right, and is offered nothing; a name in -ς is offered only when no lemma has a capital, but for a name Greek does not decline (Καδής
+ * with Morpheus's nominative alone: indeclinableSReadings). A reading is owned by its lemma's capital too, so Λεία the name is offered beside λεία the word (story mw-u2w5klk.438).
  */
 export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: string; morph: string }>): Array<{ lemma: string; morph: string }> {
-  const owned = new Set(have.map((c) => `${bareOf(c.lemma)}|${c.morph}`));
+  // a reading is owned by its lemma's letters, its capital and its parsing: Λεία (the name) is not λεία (the word), which Morpheus gives under the same letters (story mw-u2w5klk.438)
+  const ownedKey = (c: { lemma: string; morph: string }): string => `${bareOf(c.lemma)}|${isCapital(c.lemma)}|${c.morph}`;
+  const owned = new Set(have.map(ownedKey));
   const capitals = have.filter((c) => isCapital(c.lemma));
   // a lemma with a capital that is not the form (Λυδός for Λυδοί, a Greek name Morpheus declines) or that is the form of no noun (Συριστί, an adverb) is a name Morpheus has right: it keeps what it gives
   if (capitals.length > 0 && !capitals.some((c) => c.morph.startsWith('N-') && bareOf(c.lemma) === bareOf(form))) return [];
-  const out = capitals.length > 0 ? hebrewNameReadings(form) : formNameReadings(form);
+  // a name Morpheus has with a capital lemma of the form's own gets the cases a name Greek does not decline has (Καδής: Morpheus's N-NSM alone, a feminine genitive Deu.9:23#7), not the Greek name's readings, which it reads right
+  const out = capitals.length > 0 ? [...hebrewNameReadings(form), ...indeclinableSReadings(form)] : formNameReadings(form);
   const f = form.normalize('NFC');
   const d = f.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '');
   if (/[^αεηιουω]α$/.test(d)) {
@@ -548,11 +615,36 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
   }
   const seen = new Set<string>();
   return out.filter((c) => {
-    const k = `${bareOf(c.lemma)}|${c.morph}`;
+    const k = ownedKey(c);
     if (owned.has(k) || seen.has(k)) return false;
     seen.add(k);
     return true;
   });
+}
+
+/**
+ * A name a lexicon has in one gender, offered in the other too (story mw-u2w5klk.438: Ἅνναν, 1Sa.1:5#15, is the parser's Ἄννας N-ASM, and the woman's name Ἄννα N-ASF): a name whose masculine in -ας and feminine in -α share a form,
+ * the accusative in -αν and the dative in -ᾳ. From a candidate `have` with a capital lemma of that letters (an accent and breathing the lexicon's own), the other gender's lemma and parsing; none for any other case or lemma.
+ */
+export function nameOtherGender(form: string, have: ReadonlyArray<{ lemma: string; morph: string }>): Array<{ lemma: string; morph: string }> {
+  const letters = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const f = letters(form);
+  const owned = new Set(have.map((c) => `${bareOf(c.lemma)}|${c.morph}`));
+  const out: Array<{ lemma: string; morph: string }> = [];
+  for (const c of have) {
+    if (!isCapital(c.lemma)) continue;
+    const lemma = c.lemma.normalize('NFC');
+    const bare = letters(lemma);
+    const [accusative, dative] = [f.endsWith('αν'), f.endsWith('α') && form.normalize('NFD').includes('\u0345')];
+    let other: { lemma: string; morph: string } | undefined;
+    if (bare.endsWith('ας') && ((c.morph === 'N-ASM' && accusative && f === `${bare.slice(0, -1)}ν`) || (c.morph === 'N-DSM' && dative && f === bare.slice(0, -1)))) {
+      other = { lemma: lemma.slice(0, -1), morph: c.morph.replace('SM', 'SF') };
+    } else if (bare.endsWith('α') && ((c.morph === 'N-ASF' && accusative && f === `${bare}ν`) || (c.morph === 'N-DSF' && dative && f === bare))) {
+      other = { lemma: `${lemma}ς`, morph: c.morph.replace('SF', 'SM') };
+    }
+    if (other && !owned.has(`${bareOf(other.lemma)}|${other.morph}`) && !out.some((o) => o.lemma === other.lemma && o.morph === other.morph)) out.push(other);
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- the cases a preposition governs (story mw-u2w5klk.27)

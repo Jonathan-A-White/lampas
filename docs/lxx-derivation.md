@@ -198,7 +198,7 @@ its own form as its lemma**: `formNameLemma` and `formNameCandidates` in `parser
 | ν otherwise (-ον, -ην, -ιν, -εν, -υν, an accent earlier or a circumflex) | **no**: 751 words | the accusative of a Greek name (Ἀμορραῖον, Γοδολίαν, Μωσῆν): the New Testament: -ον 1%, with no accent on the vowel 9%, with a circumflex 1% |
 | ε straight after an ε, or after a vowel with an acute, grave or circumflex on it (Βηρσάβεε, Ζέβεε, Ἐσθεῖε, Μανῶε; story mw-u2w5klk.418) | yes: 296 words of the 39 books that had no candidate | Greek has no word of that ending but a name's (an imperative or vocative accents back: ἔσθιε); a vocative after a consonant (Ἀχειρὲ) stays out |
 | a vowel with no accent on it, or a circumflex (Μειχαία, Γάλγαλα, Μωσῇ), any other ε or ο | **no**: 1,144 words | a nominative or a dative or genitive of Greek (-ου, -ῳ, -ῃ), a vocative or a verb |
-| a word of fewer than three letters (Ὤ, Ἦ), or of a letter that is not Greek | **no**: 59 words | an interjection |
+| a word of fewer than three letters (Ὤ, Ἦ), or of a letter that is not Greek; but not a word of two letters that ends in a consonant other than ν and ς (Ὤγ, Ὢγ, Ὥρ: story mw-u2w5klk.438) | **no**: 59 words | an interjection; Og and Hor are names |
 
 A word that opens a verse or follows a full stop, a colon, the high point or the question mark (`opensClause`, the rule `lxx:batches --all` has counted names by) is **left as it was**: Swete capitalises it
 whatever it is (391 words), and a lower-case word is never taken (6,560 words have no candidate, 0 of them taken). The lemma is the form in NFC with its grave an acute (Σελλὰ is Σελλά), so
@@ -261,7 +261,11 @@ the rest. A word settled on a lemma with a capital, pending with a name among it
 (the rule above), is not touched. A word with **Morpheus's candidates alone** is given the name its shape gives beside them (story mw-u2w5klk.418, `nameBesideMorpheus` in
 `parser.ts`, built on `formNameReadings`, the one rule of the three places: no candidate, the lexicons' reading, Morpheus's alone): Χεβρών, which Morpheus reads as a Greek noun
 in the nominative and vocative, every case; Ἰαβείς (Morpheus: ἰάπτω) as a nominative in -ς; Γάλγαλα, a feminine in -α after a consonant that Morpheus has as its own lemma, the other
-cases. A word whose Morpheus lemma has a capital that is not its form (Λυδοί from Λυδός) or is no noun (Συριστί) keeps what Morpheus gives. On the 39 books the rule touches 843 words (188 forms): 580 that were settled (39 in layer 1, 541
+cases. A word whose Morpheus lemma has a capital that is not its form (Λυδοί from Λυδός) or is no noun (Συριστί) keeps what Morpheus gives.
+Story mw-u2w5klk.438 added to the same rule (`parser.ts`: `formNameReadings`, `nameBesideMorpheus`, `nameOtherGender`; `complete.ts`, where a capital mid-clause word whose lexicon candidates are all nouns or adjectives is offered them beside): a plural name's
+cases, never a nominative singular (Γαλγάλοις, Γαλγάλων under the neuter plural Γάλγαλα; Φερεζαῖοι, Φερεζαίων under Φερεζαῖος); a name Morpheus has with a capital lemma of the form's own and a name in -ς Greek does not
+decline (Καδής) its genitive, dative and accusative; a name a lexicon reads as a common word (Λεία as λεῖος and λεία) as the name, the common reading kept (Swete never writes the form in lower case: `CompleteContext.lowerCase`);
+a name the lexicon has in one gender (Ἅνναν as Ἄννας `N-ASM`) in the other (Ἄννα `N-ASF`). On the 39 books the rule touches 843 words (188 forms): 580 that were settled (39 in layer 1, 541
 in layer 2) and 263 that were pending with common candidates; of a seeded random sample of 30 of them read in their verses, 30 were names (the story's closing comment lists
 them). `npm run lxx:known -- --chapter Jhn.1 --chapter Rom.8` is byte for byte what it was.
 

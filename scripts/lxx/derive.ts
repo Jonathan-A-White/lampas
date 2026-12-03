@@ -378,7 +378,7 @@ export function deriveBook(
   // and the capitals that do open one: a word with no candidate there is still a name when its ending is only a Hebrew name's (Ἰωναθάν after a high point, story mw-u2w5klk.448)
   // a word that is all of its clause is a letter name or a name set apart (isWholeClause), not the opening of one: the listing reads no Greek name in it (story mw-u2w5klk.484)
   const openingRefs = new Set(words.filter((w, i) => isCapital(w.form) && opensClause(words, i) && !isWholeClause(words, i)).map((w) => w.ref));
-  const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), opening: (ref) => openingRefs.has(ref), parsed });
+  const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), opening: (ref) => openingRefs.has(ref), lowerCase: (form) => trained.lowerCase.has(keyOf(form)), parsed });
   return { book: book.toLowerCase(), words, signs, ...split(completed), beforeCheck: split(layers), agreement: checked.stats, parser, ...(morpheus ? { morpheusWords: layers.filter((w) => w.notes.some((n) => n === NOTE_MORPHEUS || n === NOTE_MORPHEUS_OVER || n === NOTE_MORPHEUS_BESIDE)).length } : {}) };
 }
 
