@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
-import { VIA_NEUTER_PLURAL, VIA_NOMINATIVE, VIA_VOCATIVE, completeReadings } from '../../scripts/lxx/complete';
+import { VIA_ADJECTIVE_ENDING, VIA_NEUTER_PLURAL, VIA_NOMINATIVE, VIA_VOCATIVE, completeReadings } from '../../scripts/lxx/complete';
 import {
   DERIVED_HEADER,
   NOTE_ANALOGY,
@@ -894,8 +894,8 @@ describe('a lone candidate on thin support is not settled (mw-u2w5klk.28)', asyn
     const w = at('Ecc.2:16#9');
     expect(isDerived(w)).toBe(false);
     expect(w.notes).toContain(NOTE_THIN);
-    // analogy's reading is offered beside it (mw-u2w5klk.31), marked for the check to leave alone; the rules' candidate stays first
-    expect(w.candidates.map((c) => `${c.lemma} ${c.morph}${c.beside ? '+' : ''}`)).toEqual(['ἄφρων A-GSF-C', 'ἄφρων A-GSM+']);
+    // analogy's reading is offered beside it (mw-u2w5klk.31), marked for the check to leave alone; the rules' candidate stays first; the listing adds the other genders the ending -ονος has (mw-u2w5klk.485)
+    expect(w.candidates.map((c) => `${c.lemma} ${c.morph}${c.beside ? '+' : ''}`)).toEqual(['ἄφρων A-GSF-C', 'ἄφρων A-GSM+', 'ἄφρων A-GSF+', 'ἄφρων A-GSN+']);
     expect(w.notes).toContain(NOTE_BESIDE);
     // its article is masculine or neuter: left pending, and no break is counted, for nothing settled stands beside it
     expect(isDerived(at('Ecc.2:16#8'))).toBe(false);
@@ -947,7 +947,8 @@ describe('a lone candidate on thin support is not settled (mw-u2w5klk.28)', asyn
     expect(rule.morph).toBe('A-GSF-C');
     expect(rule.beside).toBeUndefined();
     expect(beside.length).toBeGreaterThan(0);
-    expect(beside.every((c) => c.beside === true && c.analogy === true)).toBe(true);
+    // analogy's readings are the ones that are not the ending's other genders (mw-u2w5klk.485)
+    expect(beside.filter((c) => c.via?.[0] !== VIA_ADJECTIVE_ENDING).every((c) => c.beside === true && c.analogy === true)).toBe(true);
     expect(new Set(w.candidates.map((c) => `${c.lemma}|${c.morph}`)).size).toBe(w.candidates.length);
     // a word whose rule has stems enough (ἐφίλει) is settled as before, with no reading beside it
     const settled = at('Gen.37:4#4');
