@@ -120,7 +120,7 @@ Deu.15:10#4	N-ASN	δάνειον		0.80
 Deu.15:10#17	V-PAP-GSM	δίδωμι		0.80	
 Deu.15:10#38	ADV	οὗ	unsure	0.50	model: unsure
 Deu.15:11#16	N-ASN	ῥῆμα		0.80	
-Deu.15:11#31	V-PNP-DSM	ἐπιδέω	unsure	0.50	model: unsure
+Deu.15:11#31	V-PMP-DSM	ἐπιδέω	unsure	0.50	model: unsure
 Deu.15:14#2	V-FAI-2S	ἐφοδιάζω		0.80	
 Deu.15:17#9	P-GSM	αὐτός		0.80	
 Deu.16:5#3	V-AAN	θύω		0.80	
