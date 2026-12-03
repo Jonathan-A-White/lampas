@@ -566,7 +566,7 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
       ['Ἐσθεῖε', 'Ἐσθεῖε'], // -ε after a vowel that carries an accent: Ἀδωναῖε, Μανῶε, Γελβοῦε
       ['Μανῶε', 'Μανῶε'],
       ['Νοό', 'Νοό'], // -ο with the acute on it
-      ['Ἀχειρὲ', undefined], // -ε after a consonant is still a vocative
+      ['Ἀχειρὲ', 'Ἀχειρέ'], // an accent (the grave too) on the last ε after a consonant is a Hebrew name's (Num.1:15#3, mw-u2w5klk.510); an aorist imperative's -θέ, -πέ, -βέ, -δέ is not (Ἀπελθέ)
       ['Ἔσθιε', undefined], // an unaccented vowel before the ε: an imperative
       ['Ἀκούϊε', undefined], // a diaeresis is not an accent
       ['γαιδάδ', undefined], // lower case
@@ -657,8 +657,13 @@ describe("the editor's verse numbers are not words, and a letter name that is a 
     }
   });
 
-  it('holds out what the ending rule holds out (Ἄιν. ends in -ν after ι; Ῥήχς. in -ς), a lower-case word, and a word that opens a clause and does not end it', () => {
-    for (const ref of ['Lam.1:5#1', 'Lam.1:6#1', 'Lam.1:9#2']) {
+  it('reads the letter names Ἄιν. and Ῥήχς. as Βήθ. is (mw-u2w5klk.510), holds out a lower-case word, and a word that opens a clause and does not end it', () => {
+    for (const ref of ['Lam.1:5#1', 'Lam.1:6#1']) {
+      expect(new Set(out(ref).candidates.map((c) => c.lemma)), ref).toEqual(new Set([nfc(ref === 'Lam.1:5#1' ? 'Ἄιν' : 'Ῥήχς')]));
+      expect(out(ref).candidates.every((c) => supportOf(c) === 'form'), ref).toBe(true);
+      expect(out(ref).notes, ref).toContain(NOTE_FORM_NAME);
+    }
+    for (const ref of ['Lam.1:9#2']) {
       expect(out(ref).candidates, ref).toEqual([]);
       expect(out(ref).notes, ref).toContain(NOTE_NO_CANDIDATE);
     }
@@ -1278,7 +1283,7 @@ describe('the name rule offers a name every case of its gender, under the one le
 
   it('reads an ending of a name Greek does not decline: Βηρσάβεε (1Sa.30:30#8), Ἐσθεῖε (30:28#15), Νοό', () => {
     for (const form of ['Βηρσάβεε', 'Ἐσθεῖε', 'Νοό']) expect(formNameReadings(nfc(form)).map((c) => c.morph).length, form).toBe(15);
-    expect(formNameReadings(nfc('Ἀχειρὲ'))).toEqual([]);
+    expect(formNameReadings(nfc('Ἀχειρὲ')).map((c) => c.morph).length).toBe(15);
     // a name in -ς has its nominative first, then (story mw-u2w5klk.448) the cases an indeclinable name has
     expect(formNameReadings(nfc('Ἰαβείς')).map((c) => `${c.lemma} ${c.morph}`).slice(0, 2)).toEqual([nfc('Ἰαβείς N-NSM'), nfc('Ἰαβείς N-NSF')]);
     expect(formNameReadings('λόγος')).toEqual([]);
@@ -1532,8 +1537,9 @@ describe('the name rule: plural cases, short names, shadowed names, the other ge
     expect(shown(formNameReadings(nfc('Γαλγάλων')))).toEqual([nfc('Γάλγαλα N-GPN')]);
     expect(listed('Γαλγάλοις', [])).toEqual([nfc('Γάλγαλα N-DPN')]);
     expect(listed('Γαλγάλων', [])).toEqual([nfc('Γάλγαλα N-GPN')]);
-    // a verb's -ων or a participle's, or the circumflex genitive of a people (Θαιμανῶν), is not read so
-    expect(formNameReadings(nfc('Θαιμανῶν'))).toEqual([]);
+    // a verb's -ων or a participle's is not read so (the circumflex genitive of a people, Θαιμανῶν, is: mw-u2w5klk.510)
+    expect(shown(formNameReadings(nfc('Θαιμανῶν')))).toEqual([nfc('Θαιμανός N-GPM')]);
+    expect(formNameReadings(nfc('Ἀγαθῶν'))).toEqual([]);
     expect(listed('γαλγάλων', [])).toEqual([]);
   });
 
@@ -1605,6 +1611,66 @@ describe('the name rule: plural cases, short names, shadowed names, the other ge
     expect(nameOtherGender(nfc('Ἄννου'), [cand('Ἄννας', 'N-GSM')])).toEqual([]);
     expect(nameOtherGender(nfc('Ἅνναν'), [cand('Σαούλ', 'N-ASM')])).toEqual([]);
     expect(listed('Ἅνναν', have, { capital: () => false })).not.toContain(nfc('Ἄννα N-ASF'));
+  });
+});
+
+// The capitalised forms of the 39 books that still had no candidate after mw-u2w5klk.438 (story mw-u2w5klk.510): Hebrew names whose ending formNameLemma did not read, and Greek-declined cases formNameReadings did not.
+describe('the name rule: the endings .438 left out (mw-u2w5klk.510)', () => {
+  const shown = (cs: ReadonlyArray<{ lemma: string; morph: string }>): string[] => cs.map((c) => `${c.lemma} ${c.morph}`);
+
+  it('reads a Hebrew name by its ending as its own lemma: -όσθε, -ίν, -ούν, an accented -ε or -έν, -άιν, -αῖν, -άι', () => {
+    const own: Array<[string, string]> = [
+      ['Μεμφιβόσθε', 'Μεμφιβόσθε'], // 2Sa.3:7#10
+      ['Ἰεβόσθε', 'Ἰεβόσθε'], // 2Sa.2:8#10
+      ['Ἰεβόσθαι', 'Ἰεβόσθαι'], // 2Sa.2:12#9
+      ['Ἀστὶν', 'Ἀστίν'], // Est.1:9#2
+      ['Ἀστίν', 'Ἀστίν'], // Est.1:13#9
+      ['Ἀχειρὲ', 'Ἀχειρέ'], // Num.1:15#3
+      ['Σομὲ', 'Σομέ'], // Gen.36:13#7
+      ['Μοζέ', 'Μοζέ'],
+      ['Ἁσουφέ', 'Ἁσουφέ'],
+      ['Σεμὲν', 'Σεμέν'], // 1Ch.4:17#17
+      ['Θαεσθέν', 'Θαεσθέν'],
+      ['Ἰερεμὶν', 'Ἰερεμίν'],
+      ['Νεσταὶν', 'Νεσταίν'],
+      ['Ἰουδίν', 'Ἰουδίν'],
+      ['Ἰδιθούν', 'Ἰδιθούν'], // Psa.38:1#5
+      ['Ἰακοὺν', 'Ἰακούν'],
+      ['Μεσράιν', 'Μεσράιν'], // Gen.10:6#6
+      ['Καρνάιν', 'Καρνάιν'],
+      ['Ἐλεισαῖν', 'Ἐλεισαῖν'], // 2Ki.2:20#3
+      ['Γεθθάι', 'Γεθθάι'], // 2Sa.4:3#6
+    ];
+    for (const [form, lemma] of own) {
+      expect(formNameLemma(nfc(form)), form).toBe(nfc(lemma));
+      expect(formNameReadings(nfc(form)).length, form).toBe(15);
+    }
+  });
+
+  it('does not read a Greek word of a like ending as a name: an aorist imperative (Ἀπελθέ), -οῦν, -εῖν, a verb in -όσθω, a vocative with the accent earlier', () => {
+    for (const form of ['Ἀπελθέ', 'Λαβέ', 'Ἀπεκρίθη', 'Ἰκανούσθω', 'Ἀσεβέστατε', 'Ποιοῦν', 'Λύειν', 'Γενέσθαι', 'Ὁμολογῶν', 'Ἀγαθὸν']) expect(formNameLemma(nfc(form)), form).toBeUndefined();
+  });
+
+  it('reads the dative of a name in -ης that carries no circumflex: Παθούρῃ (Jer.51:15#31), Κορείτῃ (1Ch.9:31#12), Μαδιανείτῃ (Num.10:29#9)', () => {
+    expect(shown(formNameReadings(nfc('Παθούρῃ')))).toEqual([nfc('Παθούρης N-DSM')]);
+    expect(shown(formNameReadings(nfc('Κορείτῃ')))).toEqual([nfc('Κορείτης N-DSM')]);
+    expect(shown(formNameReadings(nfc('Μαδιανείτῃ')))).toEqual([nfc('Μαδιανείτης N-DSM')]);
+  });
+
+  it('reads the accusative of a name in -ᾶς: Ὀρνᾶν (1Ch.21:21#5), and the genitive plural of a people in -ανός or -ηνός: Θαιμανῶν (1Ch.1:45#12), Ἁγαρηνῶν (1Ch.5:19#6)', () => {
+    expect(shown(formNameReadings(nfc('Ὀρνᾶν')))).toEqual([nfc('Ὀρνᾶς N-ASM')]);
+    expect(shown(formNameReadings(nfc('Θαιμανῶν')))).toEqual([nfc('Θαιμανός N-GPM')]);
+    expect(shown(formNameReadings(nfc('Ἁγαρηνῶν')))).toEqual([nfc('Ἁγαρηνός N-GPM')]);
+  });
+
+  it('reads the letter names of Lamentations as Βήθ and Γίμελ are read, the form as the lemma in 15 readings: Ῥήχς (Lam.1:20#1), Ἄιν (1:16#1), Χσέν (1:21#1)', () => {
+    for (const form of ['Ῥήχς', 'Ἄιν', 'Χσέν']) {
+      expect(formNameReadings(nfc(form)).length, form).toBe(15);
+      expect(new Set(formNameReadings(nfc(form)).map((c) => c.lemma)), form).toEqual(new Set([nfc(form)]));
+    }
+    // a Greek ς after a vowel or another consonant is still declined, not a letter name's
+    expect(formNameLemma(nfc('Ἀνθρώπους'))).toBeUndefined();
+    expect(formNameLemma(nfc('Ἄρχς'))).toBe(nfc('Ἄρχς'));
   });
 });
 
