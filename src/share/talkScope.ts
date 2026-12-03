@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadChapter, NO_CHAPTER, type Chapter, type Verse } from '../data/chapter';
 import { titleOf } from '../data/books';
-import { passageAt, passageVerse } from '../data/passage';
+import { loadPericope, passageAt, passageVerse, unitId, withOnward, type Pericope } from '../data/passage';
 import type { TalkScope } from '../services/talk';
 import { fitScreen } from '../tutor/screen';
 import { placeOf, type TalkPlace } from './talkPlace';
 
 /** The scope of a chapter's, verse's or passage's talk (or the quiz on one); null when the chapter has no such verse or passage. */
-function bibleScope(place: Extract<TalkPlace, { kind: 'bible' }>, chapter: Chapter): TalkScope | null {
+function bibleScope(place: Extract<TalkPlace, { kind: 'bible' }>, chapter: Chapter, onward: Pericope['parts']): TalkScope | null {
   const title = titleOf(place.book, place.chapter);
   if (place.unit === null) return { title, chapter, verse: null, ...(place.quiz ? { quiz: true } : {}) };
   const [first, last] = place.unit.split('-').map(Number);
@@ -17,10 +17,19 @@ function bibleScope(place: Extract<TalkPlace, { kind: 'bible' }>, chapter: Chapt
   if (last === undefined) verse = chapter.verses.find((v) => v.n === first);
   else {
     const passage = passageAt(chapter.verses, first);
-    verse = passage && passage.last === last ? passageVerse(passage) : undefined;
+    // a passage that runs into a later chapter is kept under the key that says where it ends ('16-4:1'): it is that pericope, or no passage
+    const whole = passage && acrossOf(place.unit) ? withOnward(passage, onward) : passage;
+    verse = whole && (acrossOf(place.unit) ? unitIdOf(whole) === place.unit : passage?.last === last) ? passageVerse(whole) : undefined;
   }
   return verse ? { title, chapter, verse, ...(place.quiz ? { quiz: true } : {}) } : null;
 }
+
+/** The chapter and verse a passage's key ends at when it runs into a later chapter ('16-4:1' -> 4:1); undefined for a key that ends in its own chapter. */
+const acrossOf = (unit: string): { chapter: number; to: number } | undefined => {
+  const found = /^\d+-(\d+):(\d+)$/.exec(unit);
+  return found ? { chapter: Number(found[1]), to: Number(found[2]) } : undefined;
+};
+const unitIdOf = (passage: Parameters<typeof passageVerse>[0]): string => unitId(passageVerse(passage));
 
 /** The scope of a talk about a screen (kept under the key it was opened by: the results of a drill are a talk each), or of a talk of its own. */
 function plainScope(place: Extract<TalkPlace, { kind: 'screen' | 'free' }>, ref: string): TalkScope {
@@ -45,17 +54,25 @@ export type TalkScopeState = { status: 'loading' } | { status: 'failed'; title: 
 export function useTalkScope(ref: string | null): TalkScopeState | null {
   const place = useMemo(() => (ref ? placeOf(ref) : null), [ref]);
   const [attempt, setAttempt] = useState(0);
-  // the chapter fetched for the talk, or the failure, with the key it was fetched for
-  const [fetched, setFetched] = useState<{ key: string; chapter: Chapter | null } | null>(null);
+  // the chapter fetched for the talk, or the failure, with the key it was fetched for; `onward` is the rest of a pericope that runs into the chapters after it, when the talk's key says it does
+  const [fetched, setFetched] = useState<{ key: string; chapter: Chapter | null; onward: Pericope['parts'] } | null>(null);
   const bible = place?.kind === 'bible' ? place : null;
   const key = bible ? `${bible.book}.${bible.chapter}.${attempt}` : null;
   useEffect(() => {
     if (!bible || !key) return;
     let current = true;
-    loadChapter(bible.book, bible.chapter).then(
-      (chapter) => current && setFetched({ key, chapter }),
-      () => current && setFetched({ key, chapter: null }),
-    );
+    const across = bible.unit !== null && acrossOf(bible.unit) !== undefined;
+    loadChapter(bible.book, bible.chapter)
+      .then(async (chapter) => {
+        // the pericope's later chapters, fetched as it asks for them (src/data/passage.ts loadPericope); a chapter that cannot be had leaves the key without a passage
+        const first = bible.unit ? Number(bible.unit.split('-')[0]) : 0;
+        const loaded = across ? await loadPericope((c) => (c === chapter.chapter ? Promise.resolve(chapter) : loadChapter(bible.book, c)), chapter.chapter, first) : undefined;
+        return { chapter, onward: loaded ? loaded.pericope.parts.slice(1) : [] };
+      })
+      .then(
+        ({ chapter, onward }) => current && setFetched({ key, chapter, onward }),
+        () => current && setFetched({ key, chapter: null, onward: [] }),
+      );
     return () => {
       current = false;
     };
@@ -67,7 +84,7 @@ export function useTalkScope(ref: string | null): TalkScopeState | null {
     if (place.kind !== 'bible') return { status: 'ready', scope: plainScope(place, ref), book: '', chapter: 0 };
     const retry = (): void => setAttempt((n) => n + 1);
     if (fetched?.key !== key) return { status: 'loading' };
-    const scope = fetched.chapter ? bibleScope(place, fetched.chapter) : null;
+    const scope = fetched.chapter ? bibleScope(place, fetched.chapter, fetched.onward) : null;
     if (!scope) return { status: 'failed', title: titleOf(place.book, place.chapter), retry };
     return { status: 'ready', scope, book: place.book, chapter: place.chapter };
   }, [place, ref, fetched, key]);

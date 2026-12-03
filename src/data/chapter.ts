@@ -189,6 +189,11 @@ export interface Verse {
   greek?: { chapter: number; verse: number };
   /** the MSB's section heading that comes before this verse (English); absent when none */
   h?: string;
+  /**
+   * Never in a file: set by passageVerse on a passage that runs on into the chapters after this one (a pericope across a chapter end, Isaiah 3:16-4:1, src/data/passage.ts pericopeAt): `to` is then the
+   * last verse of this chapter's part, and this is where it ends, the chapter and the verse of it. Its Greek (or Hebrew) words `g` and English `e` hold every verse of the passage in order.
+   */
+  across?: { chapter: number; to: number };
   /** 1 when the MSB starts a paragraph at this verse; absent otherwise */
   p?: 1;
   /** the lines of a verse of poetry, in English order, each where it starts (PoetryLine); absent in a prose verse. The English tab and a Weave in the English order set the verse in them (src/data/poetry.ts); the Hebrew tab has `hl`, the Greek tab none. */

@@ -9,7 +9,7 @@ import { DRILL_SCREEN, SCREEN_NAMES, slugOf } from '../tutor/screen';
 export const FREE_TALK_PREFIX = 'talk.';
 
 export type TalkPlace =
-  | { kind: 'bible'; book: string; chapter: number; /** '28' or '1-11'; null for the chapter */ unit: string | null; quiz: boolean }
+  | { kind: 'bible'; book: string; chapter: number; /** '28', '1-11' or, for a passage that runs into a later chapter (Isaiah 3:16-4:1), '16-4:1'; null for the chapter */ unit: string | null; quiz: boolean }
   | { kind: 'screen'; name: string; /** a lesson's talk (the idea sheet's Ask the tutor, 'screen.lesson.<idea id>'): the idea it is about */ lesson?: { id: string; title: string } }
   | { kind: 'free'; at: number };
 
@@ -40,7 +40,7 @@ export function placeOf(ref: string): TalkPlace | null {
   const quiz = ref.endsWith(':quiz');
   const [book, chapter, unit, ...more] = (quiz ? ref.slice(0, -':quiz'.length) : ref).split('.');
   if (more.length > 0 || !bookOf(book) || !/^[1-9]\d{0,2}$/.test(chapter ?? '')) return null;
-  if (unit !== undefined && !/^[1-9]\d{0,2}(-[1-9]\d{0,2})?$/.test(unit)) return null;
+  if (unit !== undefined && !/^[1-9]\d{0,2}(-[1-9]\d{0,2}(:[1-9]\d{0,2})?)?$/.test(unit)) return null;
   return { kind: 'bible', book, chapter: Number(chapter), unit: unit ?? null, quiz };
 }
 

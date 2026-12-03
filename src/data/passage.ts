@@ -12,6 +12,8 @@ export interface Passage {
   first: number;
   last: number;
   verses: Verse[];
+  /** the rest of a pericope that runs on past this chapter's end (Isaiah 3:16-4:1): the verses in each chapter after this one it touches, in order (withOnward); `last` and `verses` stay this chapter's part */
+  onward?: { chapter: number; verses: Verse[] }[];
 }
 
 /** The chapter's passages, in order: one for each verse that has a heading. A chapter whose first verse has no heading has verses before its
@@ -133,25 +135,39 @@ export async function loadPericope<C extends { verses: Verse[] }>(
   }
 }
 
-/** The passage as one Verse: `n` the first verse, `to` the last, `h` the heading, and the Greek words and English chunks of every verse in order. */
+/** The passage with the rest of its pericope after the chapter's end (`parts` are the pericope's parts after the first, Pericope['parts'].slice(1)); the passage itself when there is none. */
+export function withOnward(passage: Passage, parts: Pericope['parts']): Passage {
+  const onward = parts.filter((part) => part.verses.length > 0);
+  return onward.length === 0 ? passage : { ...passage, onward };
+}
+
+/**
+ * The passage as one Verse: `n` the first verse, `to` the last, `h` the heading, and the Greek words and English chunks of every verse in order. A passage that runs on past its chapter (`onward`)
+ * has the words of those verses too, after its own, and `across` says where it ends (Isaiah 3:16-4:1: `to` 26, `across` {chapter 4, to 1}).
+ */
 export function passageVerse(passage: Passage): Verse {
+  const all = [...passage.verses, ...(passage.onward ?? []).flatMap((part) => part.verses)];
+  const end = passage.onward?.at(-1);
+  const lastOnward = end?.verses.at(-1);
   return {
     n: passage.first,
     to: passage.last,
     h: passage.heading,
-    g: passage.verses.flatMap((v) => v.g),
-    e: passage.verses.flatMap((v) => v.e),
+    g: all.flatMap((v) => v.g),
+    e: all.flatMap((v) => v.e),
+    ...(end && lastOnward ? { across: { chapter: end.chapter, to: lastOnward.to ?? lastOnward.n } } : {}),
   };
 }
 
-/** The key of a verse or a passage in a state keyed by it: '11', '1-11'. */
-export const unitId = (unit: Pick<Verse, 'n' | 'to'>): string => (unit.to === undefined || unit.to === unit.n ? String(unit.n) : `${unit.n}-${unit.to}`);
+/** The key of a verse or a passage in a state keyed by it: '11', '1-11', and for a passage that runs into a later chapter '16-4:1' (Isaiah 3:16-4:1). */
+export const unitId = (unit: Pick<Verse, 'n' | 'to' | 'across'>): string =>
+  unit.across ? `${unit.n}-${unit.across.chapter}:${unit.across.to}` : unit.to === undefined || unit.to === unit.n ? String(unit.n) : `${unit.n}-${unit.to}`;
 
 /** True when the unit is one verse (no `to`, or a `to` that is its own number): a sentence diagram is of one verse (mw-5r3p30.895). */
-export const isOneVerse = (unit: Pick<Verse, 'n' | 'to'>): boolean => unit.to === undefined || unit.to === unit.n;
+export const isOneVerse = (unit: Pick<Verse, 'n' | 'to' | 'across'>): boolean => unit.across === undefined && (unit.to === undefined || unit.to === unit.n);
 
 /** 'verse 11' or 'verses 1-11': how the view's words name what it shows. */
-export const unitName = (unit: Pick<Verse, 'n' | 'to'>): string => (unit.to === undefined || unit.to === unit.n ? `verse ${unit.n}` : `verses ${unit.n}-${unit.to}`);
+export const unitName = (unit: Pick<Verse, 'n' | 'to' | 'across'>): string => (unit.across || (unit.to !== undefined && unit.to !== unit.n) ? `verses ${unitId(unit)}` : `verse ${unit.n}`);
 
 /** 'Romans 8:11' or 'Romans 8:1-11'. */
-export const unitReference = (title: string, unit: Pick<Verse, 'n' | 'to'>): string => `${title}:${unitId(unit)}`;
+export const unitReference = (title: string, unit: Pick<Verse, 'n' | 'to' | 'across'>): string => `${title}:${unitId(unit)}`;

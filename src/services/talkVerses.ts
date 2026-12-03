@@ -17,6 +17,8 @@ const MAX_WINDOW = 12;
 export interface VersePart {
   n: number;
   to?: number;
+  /** a passage that runs on into a later chapter (Isaiah 3:16-4:1) is one part: where it ends (Verse.across) */
+  across?: { chapter: number; to: number };
   verse: Verse;
   greek: string;
   english: string;
@@ -36,7 +38,9 @@ const lastOf = (part: VersePart): number => part.to ?? part.n;
 export function versesLabel(chapter: number, parts: readonly VersePart[]): string | undefined {
   if (parts.length === 0) return undefined;
   const first = parts[0].n;
-  const last = lastOf(parts[parts.length - 1]);
+  const end = parts[parts.length - 1];
+  if (end.across) return `${chapter}:${first}-${end.across.chapter}:${end.across.to}`;
+  const last = lastOf(end);
   return last > first ? `${chapter}:${first}-${last}` : `${chapter}:${first}`;
 }
 
@@ -83,11 +87,12 @@ export function versesLinked(chapter: Chapter, links: readonly AnswerLink[] | un
   return found;
 }
 
-const partOf = (verse: Verse, greek: (v: Verse) => string, english: (v: Verse) => string): VersePart => ({ n: verse.n, ...(verse.to !== undefined && verse.to > verse.n ? { to: verse.to } : {}), verse, greek: greek(verse), english: english(verse) });
+const partOf = (verse: Verse, greek: (v: Verse) => string, english: (v: Verse) => string): VersePart => ({ n: verse.n, ...(verse.to !== undefined && verse.to > verse.n ? { to: verse.to } : {}), ...(verse.across ? { across: verse.across } : {}), verse, greek: greek(verse), english: english(verse) });
 
 /** What a talk is about as a Verse (the selected verse, or a passage under a heading, whose `to` is its last verse) as parts: one part for a verse, one for each verse of a passage the chapter holds. */
 function scopeParts(chapter: Chapter, verse: Verse, greek: (v: Verse) => string, english: (v: Verse) => string): VersePart[] {
-  if (verse.to === undefined || verse.to <= verse.n) return [partOf(verse, greek, english)];
+  // a passage that runs into the next chapter is held whole, as one part: its words are all of its verses' (the chapter holds only its own part of them)
+  if (verse.to === undefined || verse.to <= verse.n || verse.across) return [partOf(verse, greek, english)];
   const held = chapter.verses.filter((v) => v.n >= verse.n && v.n <= (verse.to ?? verse.n));
   return held.length === verse.to - verse.n + 1 ? held.map((v) => partOf(v, greek, english)) : [partOf(verse, greek, english)];
 }
