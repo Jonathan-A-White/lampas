@@ -660,7 +660,7 @@ export function completeReadings(
     if (!isPending(word)) return word;
     if (word.candidates.length === 0 && !parser) return word;
     const form = formOf(word.ref);
-    const candidates = word.candidates.length === 0 ? fromTheForm(word.ref, form, context) : parser ? tidy(word.candidates, form, parser) : [...word.candidates];
+    const candidates = word.candidates.length === 0 ? fromTheForm(word.ref, form, context, morpheus) : parser ? tidy(word.candidates, form, parser) : [...word.candidates];
     const has = (morph: string): boolean => candidates.some((c) => c.morph === morph);
     const known = morpheus?.get(morpheusKey(formOf(word.ref)));
     if (known && known.analyses.length && word.candidates.length > 0 && !word.candidates.some((c) => c.source === 'morpheus')) {
@@ -963,7 +963,7 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
 export interface CompleteContext {
   /** whether a word's capital is a name's: written with a capital that does not open a clause (the capital rule's own test) */
   capital?: (ref: string) => boolean;
-  /** whether a word's capital opens a verse or a clause (Swete capitalises such a word whatever it is): a word with no candidate whose ending only a Hebrew name has is read as a name there too (story mw-u2w5klk.448) */
+  /** whether a word's capital opens a verse or a clause and is not all of that clause (Swete capitalises such a word whatever it is): a word with no candidate is read lower-cased in the Morpheus cache, and as a name by an ending only a Hebrew name has (story mw-u2w5klk.448) or a Greek one (-ς, -ου, -ῳ: story mw-u2w5klk.484) */
   opening?: (ref: string) => boolean;
   /** the ending rules' candidates for a form, for the spelling the Septuagint prefers */
   parsed?: (form: string) => ReadonlyArray<Candidate>;
@@ -999,7 +999,7 @@ export function respellings(form: string): Array<{ form: string; third?: true }>
  * The readings of a word with no candidate that its form gives (story mw-u2w5klk.380): the candidates of a respelling (`respellings`), and, for a name (a capital that does not open a clause), the form as the
  * lemma of a name a Hebrew name's ending makes indeclinable (formNameLemma) or a Greek nominative in -ς (Μαχμάς, Λαχείς) or in -είν (Σαττείν). Each beside, none settles the word.
  */
-function fromTheForm(ref: string, form: string, context: CompleteContext): WordCandidate[] {
+function fromTheForm(ref: string, form: string, context: CompleteContext, morpheus?: MorpheusCache): WordCandidate[] {
   for (const r of respellings(form)) {
     const found = (context.parsed?.(r.form) ?? []).filter((c) => !r.third || (c.morph.startsWith('V-') && /-(1S|3P)$/.test(c.morph)));
     if (found.length === 0) continue;
@@ -1014,11 +1014,28 @@ function fromTheForm(ref: string, form: string, context: CompleteContext): WordC
     return out;
   }
   const via = [VIA_NAME_FORM];
-  // a capital that opens a clause says nothing of a name (Swete writes Ἰδού, Μή so), but an ending only a Hebrew name has does (Ἰωναθάν after a high point, Ἰωὰβ at a verse's start: story mw-u2w5klk.448)
-  if (!context.capital?.(ref)) return context.opening?.(ref) ? hebrewNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const })) : [];
+  // a capital that opens a clause says nothing of a name (Swete writes Ἰδού, Μή so), so it is read lower-cased first (story mw-u2w5klk.484): Morpheus's reading of the lower-case form (ᾌσατε as ᾄσατε), then the readings
+  // of a name its ending gives: a Hebrew name's (Ἰωναθάν after a high point, Ἰωὰβ at a verse's start: story mw-u2w5klk.448) or a Greek one's that is no verb's (Ἐλιοῦς, Μωσῆς, Ἁγγαίου, Μειχαίας)
+  if (!context.capital?.(ref)) {
+    if (!context.opening?.(ref)) return [];
+    const lowered = lowerFirst(form);
+    const known = lowered === form.normalize('NFC') ? undefined : morpheus?.get(morpheusKey(lowered));
+    if (known?.analyses.length) return known.analyses.map((m) => ({ lemma: m.lemma, morph: m.code, support: 0, share: 0, via: [VIA_MORPHEUS_LOWER], source: 'morpheus' as const }));
+    const hebrew = hebrewNameReadings(form);
+    const readings = hebrew.length ? hebrew : formNameReadings(form).filter((c) => OPENING_NAME_ENDING.test(form.normalize('NFC')) && !/^N-[NVAG]P/.test(c.morph));
+    return readings.map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
+  }
   // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender (formNameReadings, the one rule of the three places)
   return formNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
 }
+/** A word's first letter in lower case, in NFC (ᾌ is ᾄ): the form a capital that only opens a clause is written in elsewhere. */
+const lowerFirst = (form: string): string => {
+  const [first, ...rest] = [...form.normalize('NFC')];
+  return (first.toLowerCase() + rest.join('')).normalize('NFC');
+};
+/** The endings a capital that only opens a clause is read as a Greek name by (story mw-u2w5klk.484): -ς and the genitive -ου or dative -ῳ; the verbs' -ον, -α, -ν (Κέκραξον, Ἐνκαταλέλοιπα) are not a name's here. */
+const OPENING_NAME_ENDING = /(ς|ου|ῳ)$/u;
+const VIA_MORPHEUS_LOWER = 'Morpheus: the second method, a build tool, on the form in lower case (the capital only opens a clause)';
 const VIA_NAME_FORM = 'a name no lexicon has: the form itself as the lemma, a Greek nominative or a Hebrew name\'s ending';
 
 /**

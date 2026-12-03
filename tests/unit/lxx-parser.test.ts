@@ -1460,10 +1460,39 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     const opening = { capital: () => false, opening: () => true };
     expect(listed('Ἰωναθάν', [], opening)).toEqual(expect.arrayContaining([nfc('Ἰωναθάν N-VSM'), nfc('Ἰωναθάν N-GSM')]));
     expect(listed('Ἰωὰβ', [], opening)).toContain(nfc('Ἰωάβ N-NSM'));
-    // a clause's first word that is not a Hebrew name's (a Greek capital: Μαχμάς, Λαχείς, Μειχαία) is not read as one
-    expect(listed('Μαχμάς', [], opening)).toEqual([]);
+    // a clause's first word that is not a Hebrew name's is read as a Greek name only by the endings that are a name's (-ς, the genitive -ου and the dative -ῳ), see the next test
     expect(listed('Μειχαία', [], opening)).toEqual([]);
     expect(listed('Ἰωναθάν', [], { capital: () => false })).toEqual([]);
+  });
+
+  it('reads a Greek-declined name at the start of a clause as a name too: Ἐλιοῦς (Job.32:4#1), Μωσῆς (Exo.11:10#1), Ἁγγαίου (Psa.145:1#2), Μειχαίας (Jer.33:18#1); a verb that opens one is not (mw-u2w5klk.484)', () => {
+    const opening = { capital: () => false, opening: () => true };
+    expect(listed('Ἐλιοῦς', [], opening)).toEqual(expect.arrayContaining([nfc('Ἐλιοῦς N-NSM')]));
+    expect(listed('Μωσῆς', [], opening)).toEqual(expect.arrayContaining([nfc('Μωσῆς N-NSM')]));
+    expect(listed('Ἁγγαίου', [], opening)).toEqual(expect.arrayContaining([nfc('Ἁγγαῖος N-GSM')]));
+    expect(listed('Μειχαίας', [], opening)).toEqual(expect.arrayContaining([nfc('Μειχαίας N-NSM'), nfc('Μειχαία N-GSF')]));
+    // beside, never settling, as at a capital mid-clause
+    const one = completeReadings([{ ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] } as PendingWord], () => nfc('Ἐλιοῦς'), undefined, parser, opening)[0];
+    expect(one.candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
+    // the verbs' endings are not a name's: -σαν (Ἀναστήτωσαν), -ον (Κέκραξον), -α (Ἐνκαταλέλοιπα), -θην
+    for (const verb of ['Ἀναστήτωσαν', 'Κέκραξον', 'Ἐνκαταλέλοιπα', 'Ἐλήμφθη', 'Ἐγενήθην']) expect(listed(verb, [], opening), verb).toEqual([]);
+    // and the same ending with no capital in the way is read as before: nothing
+    expect(listed('Ἐλιοῦς', [], { capital: () => false })).toEqual([]);
+    // the same form mid-clause (a capital that is a name's) keeps every reading of the name, the verbs' endings still skipped
+    expect(listed('Ἀναστήτωσαν', [], { capital: () => true })).toEqual([]);
+  });
+
+  it('reads a capital that opens a clause by its lower-case form in the Morpheus cache: ᾌσατε (Psa.95:1#11) as ᾄσατε, ἀείδω (mw-u2w5klk.484)', () => {
+    const opening = { capital: () => false, opening: () => true };
+    const cache = new Map([[nfc('ᾄσατε'), { analyses: [{ lemma: nfc('ἀείδω'), code: 'V-AAM-2P' }], unmapped: 0 }], [nfc('ᾌσατε'), { analyses: [], unmapped: 0 }]]);
+    const run = (form: string, context: Parameters<typeof completeReadings>[4], morpheus: Map<string, { analyses: { lemma: string; code: string }[]; unmapped: number }> | null = cache) =>
+      completeReadings([{ ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] } as PendingWord], () => nfc(form), morpheus ?? undefined, parser, context)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+    expect(run('ᾌσατε', opening)).toContain(nfc('ἀείδω V-AAM-2P'));
+    // a form that is not a clause's first word is not asked in lower case, and a book with no cache has nothing to ask
+    expect(run('ᾌσατε', { capital: () => false })).toEqual([]);
+    expect(run('ᾌσατε', opening, null)).toEqual([]);
+    // a form already in lower case is its own key: nothing new is asked
+    expect(run('ᾄσατε', opening)).toEqual([]);
   });
 
   it('offers a letter with a tick the number it stands for: β᾽ (Jdg.20:24#13) is δύο and δεύτερος, η᾽ ὀκτώ, ι᾽ δέκα (20:25#23, #25), with the readings the letter has as a word', () => {
