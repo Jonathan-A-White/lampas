@@ -52,6 +52,8 @@ const WEAVE_NOT_WATCHED: Readonly<Record<string, string>> = {
 /** The files and folders read at run time, which no import names, and whose change needs a real-data run. A folder ends with '/'. */
 const DATA_WATCHED = [
   `${CHOICES_DIR}/`,
+  // the second pass's rows: tests/unit/lxx-choices-refused.test.ts reads them against the derived pending words
+  `${RECHECK_DIR}/`,
   `${ALIGN_CHOICES_DIR}/`,
   `${KNOWN_DIR}/`,
   `${ALIGN_REPORT_DIR}/`,
@@ -63,7 +65,6 @@ const DATA_WATCHED = [
 const DATA_NOT_WATCHED: Readonly<Record<string, string>> = {
   [RAW_DIR]: 'the fetched sources, git-ignored, so no diff names them: their pins are in scripts/lxx/sources.ts, scripts/data/lxx2012.ts and scripts/data/tvtms.ts, which are watched',
   [MORPHEUS_DIR]: "the Morpheus cache, git-ignored, so no diff names it: its key (morpheusKey) and its reader are in scripts/lxx/morpheus.ts, which is watched",
-  [RECHECK_DIR]: 'the second pass over a sample, read by lxx:report and lxx:pending; the ship plans no chapter from it',
   [NOTICE]: 'the notice the ship copies beside its output byte for byte; no pairing, count or stale line reads it',
   'public/data': "other than index.json, the New Testament's and Hebrew's chapters: read only for the lemma files (see scripts/build-lemma-forms.mjs above)",
 };
