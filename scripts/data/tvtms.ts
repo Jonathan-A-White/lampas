@@ -294,6 +294,37 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
 ];
 
 /**
+ * The sections of the table where Swete's Greek is numbered as the English Bible numbers it, though the table's Greek column follows the Hebrew (Rahlfs) there (mw-u2w5klk.518). The table gives
+ * Greek Joel 3:1-5 as the English 2:28-32 and Greek 4:1-21 as the English 3:1-21, but Swete's Joel has three chapters of 20, 32 and 21 verses: his 3:1 ('Διότι ἰδοὺ ἐγὼ ἐν ταῖς ἡμέραις ἐκείναις') is the English 3:1,
+ * so the map's refs 2:28-32 for it were Greek 2:28-32's again. Each section is read against Swete's verses and the shipped English beside them (Brenton's English, set against the English Bible's verse of the same number and
+ * of the number the table gives, scored better at its own number in every one): its rows are replaced by SWETE_ENGLISH_ROWS, which put each Greek verse at the English verse of its own number. Sections of chapters not
+ * shipped (Hos 12-14, Jer 9, Ezk 21, 2Sa 19 and the rest of the sweep) are not here: there is no English beside the Greek to read them against yet.
+ */
+const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31']);
+
+export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
+  [
+    ['Jol.2:28--3:21', 'Jol.2:28-32'],
+    ['Jol.2:28--3:21', 'Jol.3:1-21'],
+    ['Hos.1:10--2:23', 'Hos.1:10-11'],
+    ['Hos.1:10--2:23', 'Hos.2:1-23'],
+    ['Mic.5:1-5:15', 'Mic.5:1-15'],
+    ['Isa.9:1-9:21', 'Isa.9:1-21'],
+    ['Isa.63:19--64:12', 'Isa.63:18-19'],
+    ['Isa.63:19--64:12', 'Isa.64:1-12'],
+    ['Dan.5:31--6:28', 'Dan.5:31'],
+    ['Dan.5:31--6:28', 'Dan.6:1-28'],
+    // Swete's 1 Samuel 20:43 ('And he arose and departed; and Jonathan went into the city') is the second half of the English 20:42
+    ['1Sa.20:42--21:15', '1Sa.20:42', '1Sa.20:42-43'],
+    ['1Sa.20:42--21:15', '1Sa.21:1-15'],
+    // the table puts the Greek in the Greek's own order (Num 6:24 at 6:27, Jos 24:29-31 turned about); Swete's verses stand in the English order, each Brenton's English of its own number
+    ['Num.6:24-6:27', 'Num.6:24-27'],
+    ['Num.10:34-10:36', 'Num.10:34-36'],
+    ['Jos.24:29-24:31', 'Jos.24:29-33'],
+  ] as const satisfies ReadonlyArray<readonly [string, string, string?]>
+).map(([section, english, greek]) => ({ section, type: 'OneToOne', cells: { 'English KJV': english, Greek: greek ?? english } }));
+
+/**
  * Rows for LXX2012's own numbering where no column of TVTMS follows it (mw-u2w5klk.283 the Psalms, mw-u2w5klk.286 Genesis and Psalm 149), read by `lxx2012ToGreek` only; their `Brenton (LXX2012)` cell is
  * LXX2012's verse, their `Greek` cell Swete's. Each stands in for the table's section named in LXX2012_REPLACED or for one the table has no Brenton column for.
  * - Ps 10: LXX2012 has 8 verses and the title out of verse 1; it splits the Greek verse 1 ("In the Lord I have put my trust ... Flee to the mountains as a sparrow?")
@@ -481,7 +512,7 @@ const LXX2012_REPLACED: ReadonlySet<string> = new Set(['Psa.11:1-11:7', 'Exo.35:
 
 /** The three maps of the rows, each total: a reference the table lacks maps to itself with the state `same`. */
 export function buildMaps(tableRows: readonly TvtmsRow[]): TvtmsMaps {
-  const rows = [...tableRows, ...SUPPLEMENT_ROWS];
+  const rows = [...tableRows.filter((r) => !SWETE_ENGLISH_SECTIONS.has(r.section)), ...SUPPLEMENT_ROWS, ...SWETE_ENGLISH_ROWS];
   const lxx2012Rows = [...rows.filter((r) => !LXX2012_REPLACED.has(r.section)), ...LXX2012_ROWS];
   const problems: string[] = [];
   const both = (a: (r: TvtmsRow) => string | undefined, b: (r: TvtmsRow) => string | undefined): Pair => (r) => {
