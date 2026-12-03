@@ -579,7 +579,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:14#7	N-GSM	Χολθεί		0.80	
 1Sa.30:14#10	T-APN	ὁ		0.80	
 1Sa.30:14#13	N-APN	μέρος		0.80	
-1Sa.30:14#17	N-ASM	Γελβουέ	guess	0.40	guess: the model answered with no candidates
 1Sa.30:15#5	N-NSM	Δαυείδ		0.80	
 1Sa.30:15#7	V-FAI-2S	κατάγω		0.80	
 1Sa.30:15#10	T-ASN	ὁ		0.80	

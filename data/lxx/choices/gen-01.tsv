@@ -626,7 +626,6 @@ Gen.6:3#20	T-ASN	ὁ		0.80
 Gen.6:3#28	P-GPM	αὐτός		0.80	
 Gen.6:3#31	N-NPN	ἔτος	unsure	0.50	model: unsure
 Gen.6:4#14	D-ASN	ἐκεῖνος		0.80	
-Gen.6:4#17	V-INI-3P	εἰσπορεύω	unsure	0.50	model: unsure
 Gen.6:4#28	V-IAI-3P	γεννάω	guess	0.40	guess: the model answered with no candidates
 Gen.6:4#29	F-3DPM	ἑαυτοῦ		0.80	
 Gen.6:5#7	V-API-3P	πληθύνω		0.80	

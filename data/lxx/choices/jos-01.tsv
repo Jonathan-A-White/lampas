@@ -238,7 +238,6 @@ Jos.3:14#2	V-AAI-3S	ἀπαίρω		0.80
 Jos.3:14#8	P-GPM	αὐτός		0.80	
 Jos.3:14#15	V-IAI-3P	αἴρω	unsure	0.50	model: unsure
 Jos.3:14#20	A-NPM	πρότερος		0.80	
-Jos.3:15#3	V-INI-3P	εἰσπορεύω	unsure	0.50	model: unsure
 Jos.3:15#27	V-2API-3P	βάπτω	guess	0.40	guess: the model answered with no candidates
 Jos.3:15#29	N-ASN	μέρος		0.80	
 Jos.3:15#42	P-GSM	αὐτός		0.80	
@@ -498,10 +497,8 @@ Jos.6:10#20	V-AAN	ἀναβοάω		0.80
 Jos.6:10#23	V-FAI-2P	ἀναβοάω		0.80	
 Jos.6:12#8	T-ASN	ὁ		0.80	
 Jos.6:13#4	N-NPM	ἱερεύς		0.80	
-Jos.6:13#11	V-INI-3P	προπορεύω	unsure	0.50	model: unsure
 Jos.6:13#12	PREP	ἐναντίον		0.80	
 Jos.6:13#16	D-APN	οὗτος		0.80	
-Jos.6:13#17	V-INI-3P	εἰσπορεύω	unsure	0.50	model: unsure
 Jos.6:13#22	A-NSM	λοιπός		0.80	
 Jos.6:13#24	PREP	ὄπισθεν		0.80	
 Jos.6:13#34	T-DPF	ὁ		0.80	

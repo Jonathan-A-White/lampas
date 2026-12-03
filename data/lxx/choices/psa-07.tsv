@@ -109,7 +109,6 @@ Psa.76:18#1	N-NSN	πλῆθος	unsure	0.50	model: unsure
 Psa.76:18#2	N-GSN	ἦχος		0.80	
 Psa.76:18#10	T-NPN	ὁ		0.80	
 Psa.76:18#11	N-NPN	βέλος		0.80	
-Psa.76:18#13	V-PNI-3P	διαπορεύω	unsure	0.50	model: unsure
 Psa.76:20#15	T-NPN	ὁ		0.80	
 Psa.76:20#16	N-NPN	ἴχνος		0.80	
 Psa.76:21#3	N-APN	πρόβατον		0.80	
@@ -567,7 +566,6 @@ Psa.81:3#8	V-AAM-2P	δικαιόω		0.80
 Psa.81:4#1	V-2AMM-2P	ἐξαιρέω		0.80	
 Psa.81:4#2	N-ASM	πένης	guess	0.40	guess: the model answered with no candidates
 Psa.81:4#8	V-ADM-2P	ῥύομαι		0.80	
-Psa.81:5#7	V-PNI-3P	διαπορεύω	unsure	0.50	model: unsure
 Psa.81:5#9	A-NPN	πᾶς		0.80	
 Psa.81:5#10	T-NPN	ὁ		0.80	
 Psa.81:5#11	N-NPN	θεμέλιος		0.80	

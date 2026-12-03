@@ -442,8 +442,6 @@ Num.26:13#1	T-DSM	ὁ		0.80
 Num.26:13#2	N-DSM	Ζαρά		0.80	
 Num.26:13#6	T-DSM	ὁ		0.80	
 Num.26:13#7	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-Num.26:13#9	T-NSM	ὁ		0.80	
-Num.26:13#10	N-NSM	Σαουλεί	guess	0.40	guess: the model chose outside the candidates
 Num.26:14#2	N-NPM	δῆμος		0.80	
 Num.26:14#3	N-GSM	Συμεών		0.80	
 Num.26:14#7	P-GPM	αὐτός		0.80	

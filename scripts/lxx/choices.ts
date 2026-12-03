@@ -193,7 +193,7 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
 }
 
 /**
- * One line for each unused choice (applyChoices `unused`): a row for a word that is not pending, because the derivation settled the word since the row was written or its reference is not in the book.
+ * One line for each unused choice (applyChoices `unused`): a row for a word that is not pending (the caller says with and without the Morpheus cache, release.ts unusedChoices), because the derivation settled the word since the row was written or its reference is not in the book.
  * Such a row is dead weight (it ships nothing, applyChoices ignores it) and hides which rows still matter, so lxx:release prints these lines and tests/unit/lxx-choices-unused.test.ts fails on any
  * (story mw-u2w5klk.459). A row is removed from its file; the word's answer is the derivation's.
  */

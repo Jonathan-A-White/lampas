@@ -241,7 +241,6 @@ Exo.30:38#8	P-DSN	αὐτός		0.80
 Exo.30:38#13	P-GSM	αὐτός		0.80	
 Exo.31:1#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.31:2#2	V-RMI-1S	ἀνακαλέω	unsure	0.50	model: unsure
-Exo.31:2#11	N-GSM	Ὥρ	guess	0.40	guess: the model answered with no candidates
 Exo.31:2#14	N-GSM	Ἰούδας		0.80	
 Exo.31:3#4	N-ASN	πνεῦμα		0.80	
 Exo.31:3#5	A-ASN	θεῖος		0.80	
@@ -492,7 +491,6 @@ Exo.32:32#14	V-AAM-2S	ἐξαλείφω		0.80
 Exo.32:32#21	V-AAI-2S	γράφω		0.80	
 Exo.32:33#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.32:33#7	X-NSM	τις		0.80	
-Exo.32:34#20	V-PNI-3S	προπορεύω		0.80	
 Exo.32:34#28	V-PNS-1S	ἐπισκέπτομαι		0.80	
 Exo.32:34#29	V-FAI-1S	ἐπάγω		0.80	
 Exo.32:34#34	P-GPM	αὐτός		0.80	
