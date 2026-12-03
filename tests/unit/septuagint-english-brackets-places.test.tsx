@@ -115,7 +115,8 @@ describe.each(PLACES)('$name', (place) => {
       const chapter = await loadChapter(place.code, place.chapter);
       const passage = rangeOf(chapter.verses, chapter.verses[0].n, chapter.verses[0].n, 'Heading')!;
       render(<PassageText passage={passage} view="english" source="grc" layout="verse" wovenOf={() => null} reading={null} onLook={() => undefined} septuagint={chapter.chapter} gaps={on} />);
-      check(flat(document.querySelector('[data-passage-text] [data-text]')));
+      // Psalm 146:8 is poetry in the BSB's table, so its words are drawn in lines (mw-u2w5klk.508) with the verse's number, '8 (145:8)', at the start of the first: the words are what is checked
+      check(flat(document.querySelector('[data-passage-text] [data-text]')).replace(/^\d+ \(\d+:\d+\)\s*/, ''));
     });
 
     it('the split dock', async () => {
