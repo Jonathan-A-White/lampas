@@ -180,8 +180,8 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
   async function heldTheRow(verse: number, end: string, said: string): Promise<void> {
     rowTimer?.mockRestore();
     const realSet = globalThis.setTimeout; // clock: only a timer set for ROW_MS is held back, the rest are the real ones
-    rowTimer = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: TimerHandler, ms?: number, ...args: unknown[]) =>
-      ms === ROW_MS ? 0 : realSet(fn, ms, ...args)) as unknown as typeof setTimeout); // clock: the row's three seconds do not pass
+    rowTimer = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: TimerHandler, ms?: number, ...args: unknown[]) => // clock: the row's three seconds do not pass
+      ms === ROW_MS ? 0 : realSet(fn, ms, ...args)) as unknown as typeof setTimeout);
     Object.defineProperty(window.navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.resolve() } });
     const number = document.querySelector<HTMLElement>(`[data-reader] [data-verse="${verse}"] [data-verse-number]`);
     if (!number) throw new Error(`no number for verse ${verse}`);
