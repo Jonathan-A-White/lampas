@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.490
+_2026-12-03_
+- New: The Septuagint now sets poetry, such as the Psalms and Isaiah's songs, in lines in the English, the Greek and the Weave, as the Hebrew side does.
+
 ## 0.7.489
 _2026-12-03_
 - Fixed: A talk or quiz about a passage that runs on into the next chapter, such as Isaiah 3:16 to 4:1, now takes in the whole passage, not just the part in the first chapter.
