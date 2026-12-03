@@ -35,6 +35,7 @@ import { MARGIN, WIDTH, spotFor, type Spot } from './cardSpot';
 import { DialogAskTutor } from '../AskTutor';
 import { useSheetTalk } from '../tutor/sheetTalk';
 import { useOnline } from '../ui/online';
+import { SWIPE_AWAY_CLASS, useSwipeAway } from '../ui/swipeAway';
 import { KeepOnPhoneLink } from '../ui/KeepOnPhoneLink';
 import { cardOf, elsewhereOf, referenceHash, type HeldPlace, type ReferenceCard as Card } from './verseLinks';
 
@@ -165,12 +166,14 @@ function PlayControls({ card }: { card: Card }) {
   );
   const key = refKey(card.heading);
   const place = useSyncExternalStore(subscribePlace, () => getPlace(key), () => null);
+  // a swipe up on the Resume pair puts it away for this visit: Play is left, and the saved place stays (src/ui/swipeAway.ts)
+  const { away, bind } = useSwipeAway(place?.label ?? '');
   if (player.state === 'idle' || player.current !== card) {
     // where he stopped reading this reference is kept: Resume goes on from that verse, 'From the start' clears it (mw-5r3p30.1236)
-    const kept = place && place.heading === card.heading && place.verse > 0 ? place : null;
+    const kept = place && place.heading === card.heading && place.verse > 0 && !away ? place : null;
     return (
-      <>
-        <button type="button" onClick={() => playPassages([card], kept ? { verse: kept.verse, place: key } : { place: key })} className={PLAY_BUTTON}>
+      <span {...(kept ? bind : {})} className="contents">
+        <button type="button" onClick={() => playPassages([card], kept ? { verse: kept.verse, place: key } : { place: key })} className={kept ? `${PLAY_BUTTON} ${SWIPE_AWAY_CLASS}` : PLAY_BUTTON}>
           <span aria-hidden="true">▶ </span>
           {kept ? `Resume · ${kept.label}` : 'Play'}
         </button>
@@ -181,12 +184,12 @@ function PlayControls({ card }: { card: Card }) {
               clearPlace(key);
               playPassages([card], { place: key });
             }}
-            className="inline-flex min-h-11 items-center rounded-lg px-3 text-base text-muted underline"
+            className={`inline-flex min-h-11 items-center rounded-lg px-3 text-base text-muted underline ${SWIPE_AWAY_CLASS}`}
           >
             From the start
           </button>
         ) : null}
-      </>
+      </span>
     );
   }
   return (

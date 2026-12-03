@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import type { ListedReference } from '../nav/refsInText';
 import { clearPlace, getPlace, resumeIndex, subscribePlace } from '../speech/passagePlace';
 import { getPassagePlayer, onPassageChange, pausePassage, playPassages, resumePassage, stopPassage, type PassageRef } from '../speech/passagePlayer';
+import { SWIPE_AWAY_CLASS, useSwipeAway } from '../ui/swipeAway';
 import { playableOf } from './passageOf';
 
 const BUTTON = 'min-h-12 rounded-lg border border-line px-4 text-base font-medium';
@@ -24,6 +25,8 @@ export function PlayAll({ refs, placeKey }: { refs: readonly ListedReference[]; 
   const passages = useMemo(() => refs.map(playableOf), [refs]);
   const place = useSyncExternalStore(subscribePlace, () => (placeKey ? getPlace(placeKey) : null), () => null);
   const resumeAt = resumeIndex(place, passages.map((p) => p.heading));
+  // a swipe up on the Resume row puts it away for this visit: 'Play all' is left, and the saved place stays (src/ui/swipeAway.ts)
+  const { away, bind } = useSwipeAway(place?.label ?? '');
   // the passages the player was given by this screen: a change of the list while it plays (the other order) does not take the bar away
   const [started, setStarted] = useState<Started | null>(null);
   // what the unmount reads: the state's value is stale in a cleanup that was made once
@@ -45,13 +48,14 @@ export function PlayAll({ refs, placeKey }: { refs: readonly ListedReference[]; 
   const at = started && player.current ? started.given.indexOf(player.current) : -1;
   if (player.state === 'idle' || at < 0) {
     if (passages.length === 0) return null;
+    const resuming = place !== null && resumeAt >= 0 && !away;
     return (
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => (place && resumeAt >= 0 ? play(resumeAt, place.verse) : play(0))} className={`${BUTTON} text-accent`}>
+      <div {...(resuming ? bind : {})} className={`flex flex-wrap items-center gap-2 ${resuming ? SWIPE_AWAY_CLASS : ''}`}>
+        <button type="button" onClick={() => (resuming ? play(resumeAt, place.verse) : play(0))} className={`${BUTTON} text-accent`}>
           <span aria-hidden="true">▶ </span>
-          {place && resumeAt >= 0 ? `Resume · ${place.label}` : 'Play all'}
+          {resuming ? `Resume · ${place.label}` : 'Play all'}
         </button>
-        {place && resumeAt >= 0 ? (
+        {resuming ? (
           <button
             type="button"
             onClick={() => {
