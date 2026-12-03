@@ -114,7 +114,7 @@ Deu.1:24#5	T-ASN	ὁ		0.80
 Deu.1:24#6	N-ASN	ὄρος		0.80	
 Deu.1:24#10	N-GSF	φάραγξ		0.80	
 Deu.1:24#11	N-GSM	βότρυς		0.80	
-Deu.1:24#13	V-AAI-3P	κατά-σκοπεύω	unsure	0.50	model: unsure
+Deu.1:24#13	V-AAI-3P	κατασκοπεύω	unsure	0.50	model: unsure
 Deu.1:25#2	V-2AAI-3P	λαμβάνω		0.80	
 Deu.1:25#6	P-GPM	αὐτός		0.80	
 Deu.1:25#17	V-IAI-3P	λέγω		0.80	

@@ -587,7 +587,7 @@ Exo.22:5#38	A-APN-S	ἀγαθός	guess	0.40	guess: the model answered with no c
 Exo.22:5#41	P-GSM	αὐτός		0.80	
 Exo.22:6#3	V-2AAP-NSN	ἐξέρχομαι		0.80	
 Exo.22:6#4	N-NSN	πῦρ		0.80	
-Exo.22:6#8	V-AAS-3S	πρόσ-ἐμπίμπρημι	unsure	0.50	model: unsure
+Exo.22:6#8	V-AAS-3S	πρόσ-ἐμπρήθω	unsure	0.50	model: unsure
 Exo.22:6#9	N-APF	ἅλων		0.80	
 Exo.22:6#11	N-APM	στάχυς	guess	0.40	guess: the model chose outside the candidates
 Exo.22:6#13	N-ASN	πεδίον		0.80	

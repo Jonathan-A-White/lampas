@@ -700,7 +700,7 @@ Num.26:62#6	A-NPF	τρεῖς, τρία		0.80
 Num.26:62#10	A-NSN	πᾶς	unsure	0.50	model: unsure
 Num.26:62#11	A-NSN	ἀρσενικός	unsure	0.50	model: unsure
 Num.26:62#13	A-GSM	μηνιαῖος		0.80	
-Num.26:62#18	V-2AOI-3P	σύν-ἐπισκέπτομαι	unsure	0.50	model: unsure
+Num.26:62#18	V-2AOI-3P	συνεπισκέπτομαι	unsure	0.50	model: unsure
 Num.26:62#20	A-DSN	μέσος		0.80	
 Num.26:62#22	N-GSM	Ἰσραήλ		0.80	
 Num.26:62#26	P-DPM	αὐτός		0.80	

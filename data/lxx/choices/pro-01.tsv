@@ -116,7 +116,7 @@ Pro.2:2#7	V-FAI-2S	παραβάλλω		0.80
 Pro.2:2#12	V-FAI-2S	παραβάλλω		0.80	
 Pro.2:3#5	V-AMS-2S	ἐπικαλέω	unsure	0.50	model: unsure
 Pro.2:4#6	N-ASN	ἀργύριον		0.80	
-Pro.2:4#10	V-AAS-2S	ἐκ-ἐραυνάω		0.80	
+Pro.2:4#10	V-AAS-2S	ἐξερευνάω		0.80	
 Pro.2:5#2	V-FAI-2S	συνίημι		0.80	
 Pro.2:6#8	P-GSM	αὐτός		0.80	
 Pro.2:6#11	N-NSF	σύνεσις		0.80	
@@ -465,7 +465,7 @@ Pro.6:3#13	A-GPM	κακός		0.80
 Pro.6:3#15	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
 Pro.6:3#16	A-ASM	φίλος		0.80	
 Pro.6:3#19	V-PPP-NSM	ἐκλύω		0.80	
-Pro.6:3#27	V-AMI-2S	ἐν-ἐγγυάω		0.80	
+Pro.6:3#27	V-AMI-2S	ἐνεγγυάω		0.80	
 Pro.6:4#4	S-2SDPN	σός	guess	0.40	guess: the model chose outside the candidates
 Pro.6:4#6	CONJ-N	μηδέ		0.80	
 Pro.6:4#7	V-AAS-2S	ἐπινυστάζω		0.80	
