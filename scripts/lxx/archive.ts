@@ -9,6 +9,7 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { morpheusCacheFile } from './morpheus';
 
 /** The git-ignored directories an archive carries, relative to the repo root (the same two link.ts LINKS names). */
 export const ARCHIVE_DIRS = ['data/raw', 'data/lxx/morpheus'] as const;
@@ -68,8 +69,8 @@ export function packSources(cwd: string, out: string, log: (line: string) => voi
   const whole = sha256(archive);
   writeFileSync(`${archive}.sha256`, `${whole}  ${archive.split('/').at(-1)}\n`);
   log(`packed ${count} files into ${archive} (${(statSync(archive).size / 1048576).toFixed(1)} MB), sha256 ${whole}`);
-  const have = new Set(walk(root, 'data/lxx/morpheus', true).map((f) => f.split('/').at(-1)));
-  const without = expectBooks.filter((b) => !have.has(`${b.toLowerCase()}.tsv`));
+  const have = new Set(walk(root, 'data/lxx/morpheus', true));
+  const without = expectBooks.filter((b) => !have.has(morpheusCacheFile('data/lxx/morpheus', b)));
   if (without.length > 0) log(`warning: no Morpheus cache for ${without.length} books (${without.join(', ')}); build them first: sg docker -c 'npm run lxx:morpheus-check -- --all'`);
   log('copy it only to your own hosts: it is not committed and not published (data/lxx/LICENSE).');
   return 0;

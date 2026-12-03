@@ -10,6 +10,7 @@ import { ANNOTATION_HEADER, ReleaseRefused, chapterRows, heldLines, joinChoices,
 import type { DerivedWord } from '../../scripts/lxx/derive';
 import { deriveBook, type DeriveInput } from '../../scripts/lxx/derive';
 import type { KnownScore } from '../../scripts/lxx/known';
+import { putCache } from '../support/morpheus-cache';
 
 const FIXTURES = 'tests/fixtures/lxx';
 const fixture = (file: string): string => readFileSync(join(FIXTURES, file), 'utf8');
@@ -144,7 +145,7 @@ describe('lxx:release with no Morpheus cache (mw-u2w5klk.271)', () => {
     const outDir = tmp();
     const choicesDir = tmp();
     const morpheusDir = tmp();
-    writeFileSync(join(morpheusDir, 'gen.tsv'), '');
+    putCache(morpheusDir, 'gen', '');
     writeFileSync(join(choicesDir, 'gen-01.tsv'), choicesFor(range(1, 6)));
     const lines: string[] = [];
     await runRelease(['--book', 'gen'], { input, outDir, choicesDir, known: passing, morpheusDir, log: (l) => lines.push(l) });

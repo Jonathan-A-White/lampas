@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { OUT_DIR, deriveBook, loadInput, opensClause, splitBooks, train, type BookResult, type DeriveInput, type PendingWord } from './derive';
 import { isCapital } from './parser';
 import type { SweteWord } from './swete';
-import { morpheusBuildCommand, noMorpheusWarning, readMorpheusCache } from './morpheus';
+import { morpheusBuildCommand, morpheusCacheFile, noMorpheusWarning, readMorpheusCache } from './morpheus';
 import { existsSync } from 'node:fs';
 import { OLD_TESTAMENT } from './report';
 import { RAW_DIR, requireSources, type Fetcher } from './sources';
@@ -135,8 +135,8 @@ export async function derivedBook(book: string, options: RunOptions): Promise<Bo
   return deriveBook(options.input ?? (await loadInput(rawDir, fetcher, log)), book, undefined, undefined, undefined, readMorpheusCache(join(options.outDir ?? OUT_DIR, 'morpheus'), book));
 }
 
-/** Where a book's Morpheus cache is under `outDir` (data/lxx/morpheus/<book>.tsv). */
-export const morpheusFile = (outDir: string, book: string): string => join(outDir, 'morpheus', `${book.toLowerCase()}.tsv`);
+/** Where a book's Morpheus cache is under `outDir` (data/lxx/morpheus/m<N>/<book>.tsv, morpheusCacheFile). */
+export const morpheusFile = (outDir: string, book: string): string => morpheusCacheFile(join(outDir, 'morpheus'), book);
 
 export { morpheusBuildCommand };
 

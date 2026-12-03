@@ -4,7 +4,7 @@
 // words, the second pass's disagreement rate (from B4's recheck files, when there are any), the Greek chapters that would ship (the chapter bar, bar.ts chapterVerdict;
 // mw-u2w5klk.265), and SHIPPABLE or NOT with the failing bar lines named (bar.ts: the whole book's). It is the build's one place to see a book fall short. A second run on the same inputs writes the same bytes.
 // Network only to fetch the pinned sources into data/raw (skipped when present); no paid API is called.
-// A book with a Morpheus cache (data/lxx/morpheus/<book>.tsv, morpheus.ts) also shows how many of its guesses Morpheus agreed with, differed from and did not
+// A book with a Morpheus cache (data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv, morpheus.ts) also shows how many of its guesses Morpheus agreed with, differed from and did not
 // know (release.ts, morpheusCounts); a book with none shows a dash. The block names the books derived without a cache, and a host with fewer caches than the doc records refuses to rewrite it unless --force (mw-u2w5klk.349.52); one with more writes (mw-u2w5klk.401).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

@@ -15,6 +15,7 @@ import { db } from '../../src/data/db';
 import { forgetChapters, loadChapter } from '../../src/data/chapter';
 import { septuagintSetting } from '../../src/settings/definitions/septuagint';
 import { setSetting } from '../../src/settings/store';
+import { putCache } from '../support/morpheus-cache';
 
 const FIXTURES = 'tests/fixtures/lxx';
 const fixture = (file: string): string => readFileSync(join(FIXTURES, file), 'utf8');
@@ -191,7 +192,7 @@ describe('npm run lxx:ship -- --out <dir>', () => {
 
   it('says "without Morpheus: none" when every book has its cache', async () => {
     const morpheusDir = tmp();
-    writeFileSync(join(morpheusDir, 'gen.tsv'), '');
+    putCache(morpheusDir, 'gen', '');
     const o = options({ 'gen-01.tsv': choicesTo(6) }, { morpheusDir });
     const done = await runShip(['--out', tmp()], o);
     expect(o.lines.some((l) => l.includes('no Morpheus cache'))).toBe(false);

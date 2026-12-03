@@ -11,6 +11,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
 import { lxxRawData, lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
 
 const real = lxxRawData();
 const HELD_BY_ONE_WORD = [1, 2, 3, 9, 10];
@@ -35,7 +36,7 @@ describe.skipIf(!real.run)('Joshua shipped with no Morpheus cache', () => {
 
 const NAMES_HELD = [10, 11, 12, 14, 15, 20, 21];
 const withCache = lxxRealData();
-const cached = withCache.run && existsSync(join(withCache.morpheusDir, 'jos.tsv'));
+const cached = withCache.run && existsSync(morpheusCacheFile(withCache.morpheusDir, 'jos'));
 
 describe.skipIf(!cached)('Joshua shipped with the Morpheus cache', () => {
   const dirs: string[] = [];

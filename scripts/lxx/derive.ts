@@ -11,7 +11,7 @@
 // the same bytes. `--hide jhn` leaves John's rows out of the form index and the parser's training, for a known-answer run. `--word Gen.1:20#13`
 // prints one word's candidates, their support and what produced each, and writes nothing. `--all` runs every book and prints one line a book.
 // The second method (morpheus.ts, 'Morpheus' in docs/lxx-derivation.md): from the command line, when Docker and the Morpheus image are there, the forms with no
-// candidate and the guesses in data/lxx/choices are run through Morpheus, its analyses (mapped to TAGNT's codes) are kept in data/lxx/morpheus/<book>.tsv, and
+// candidate and the guesses in data/lxx/choices are run through Morpheus, its analyses (mapped to TAGNT's codes) are kept in data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv, and
 // a word with no candidate takes them as candidates (support 'morpheus'); with the cache absent nothing changes. `--no-morpheus` leaves the step off.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -548,7 +548,7 @@ export function withMorpheus(result: BookResult, again: (cache: MorpheusCache) =
   // and so is a pending word the New Testament does not show (complete.ts): its candidates are the rules' guess at a stem, and Morpheus's readings of the form go beside them
   const unshown = result.pending.filter(unattested).map((w) => w.ref);
   const forms = [...noCandidate, ...thin, ...guessed, ...unshown].flatMap((ref) => (formOf.has(ref) ? [morpheusKey(formOf.get(ref)!)] : []));
-  const cache = ensureCache(step.engine, join(outDir, 'morpheus', `${result.book}.tsv`), forms, log, step);
+  const cache = ensureCache(step.engine, join(outDir, 'morpheus'), result.book, forms, log, step);
   return cache.size === 0 ? result : again(cache);
 }
 

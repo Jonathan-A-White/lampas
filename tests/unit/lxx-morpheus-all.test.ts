@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { DeriveInput } from '../../scripts/lxx/derive';
-import { MAPPING_VERSION, toBeta, type MorpheusEngine } from '../../scripts/lxx/morpheus';
+import { MAPPING_VERSION, morpheusCacheFile, toBeta, type MorpheusEngine } from '../../scripts/lxx/morpheus';
 import { allLines, buildAll } from '../../scripts/lxx/morpheus-check';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -53,7 +53,7 @@ describe('lxx:morpheus-check --all', () => {
     const rows = buildAll(input, out, engine(), () => {}, ['gen', 'psa'], () => (t += 1500));
     expect(rows.map((r) => r.book)).toEqual(['gen', 'psa']);
     for (const r of rows) {
-      expect(existsSync(join(out, 'morpheus', `${r.book}.tsv`)), r.book).toBe(true);
+      expect(existsSync(morpheusCacheFile(join(out, 'morpheus'), r.book)), r.book).toBe(true);
       expect(r.status).toBe('built');
       expect(r.ms).toBe(1500);
     }
@@ -82,7 +82,7 @@ describe('lxx:morpheus-check --all', () => {
   it('treats a cache whose "# mapping N" line is older than MAPPING_VERSION as missing: asks Morpheus again and rewrites it at the current mapping', () => {
     const out = tmp();
     buildAll(input, out, engine(), () => {}, ['gen', 'psa']);
-    const file = (b: string): string => join(out, 'morpheus', `${b}.tsv`);
+    const file = (b: string): string => morpheusCacheFile(join(out, 'morpheus'), b);
     // gen is left as an earlier mapping made it; psa is current
     writeFileSync(file('gen'), readFileSync(file('gen'), 'utf8').replace(`# mapping ${MAPPING_VERSION}`, `# mapping ${MAPPING_VERSION - 1}`));
     const psaBefore = readFileSync(file('psa'), 'utf8');
@@ -98,7 +98,7 @@ describe('lxx:morpheus-check --all', () => {
   it('a cache with no mapping line at all (made before the marker) is rebuilt too', () => {
     const out = tmp();
     buildAll(input, out, engine(), () => {}, ['gen']);
-    const file = join(out, 'morpheus', 'gen.tsv');
+    const file = morpheusCacheFile(join(out, 'morpheus'), 'gen');
     writeFileSync(file, readFileSync(file, 'utf8').replace(/^# mapping \d+\n/m, ''));
     const rows = buildAll(input, out, engine(), () => {}, ['gen']);
     expect(rows.map((r) => r.status)).toEqual(['rebuilt']);

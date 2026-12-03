@@ -10,9 +10,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
 
 const real = lxxRealData();
-const cached = real.run && ['deu', 'hos', 'mic'].every((code) => existsSync(join(real.morpheusDir, `${code}.tsv`)));
+const cached = real.run && ['deu', 'hos', 'mic'].every((code) => existsSync(morpheusCacheFile(real.morpheusDir, code)));
 
 describe.skipIf(!cached)('Deuteronomy, Hosea and Micah shipped with the Morpheus cache', () => {
   const dirs: string[] = [];

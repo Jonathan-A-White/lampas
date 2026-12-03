@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { Chapter, GreekWord } from '../../src/data/chapter';
 import { alignChapter, alignRuns } from '../../scripts/lxx/align';
+import { putCache } from '../support/morpheus-cache';
 
 const word = (t: string, tr: string, l: string, p: string): GreekWord => ({ t, tr, s: '', l, p, y: '2', c: 0.9 });
 const glosses = (lemma: string): string => ({ Σάρρα: 'Sarah', ἀγαπάω: 'love' })[lemma] ?? '';
@@ -38,7 +39,7 @@ describe('lxx:align-choose asks the ship for the stage the rows are applied at',
       // the book has its Morpheus cache (mw-u2w5klk.349.25: without one the command stops before it asks the ship)
       const morpheusDir = join(dir, 'morpheus');
       mkdirSync(morpheusDir, { recursive: true });
-      writeFileSync(join(morpheusDir, 'gen.tsv'), 'form\tanalyses\n');
+      putCache(morpheusDir, 'gen');
       const listed: string[] = [];
       await runAlignChoose(['--list', '--book', 'gen', '--chapter', '20'], { outDir: dir, ship: { morpheusDir }, print: (t) => listed.push(t) });
       expect(asked).toEqual([{ runsOnly: true, alignDir: '' }]);

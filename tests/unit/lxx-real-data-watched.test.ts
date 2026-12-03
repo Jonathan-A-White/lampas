@@ -12,14 +12,14 @@ import { MORPHEUS_DIR } from '../../scripts/lxx/morpheus';
 import { CHOICES_DIR, RECHECK_DIR } from '../../scripts/lxx/release';
 import { NOTICE } from '../../scripts/lxx/ship';
 import { RAW_DIR } from '../../scripts/lxx/sources';
-import { decideLxxRealData, type LxxProbe, WATCHED } from '../support/lxx-real-data';
+import { decideLxxRealData, type LxxProbe, mappingDir, WATCHED } from '../support/lxx-real-data';
 
 const SRC = '/laptop/lampas';
 const CWD = '/work/tree';
 
 /** A fresh worktree on the Laptop: no sources of its own, the Laptop checkout's lent to it. */
 const borrowed = (changed: string[]): LxxProbe => {
-  const have = new Set([`${SRC}/data/raw/lxx`, `${SRC}/data/lxx/morpheus/gen.tsv`]);
+  const have = new Set([`${SRC}/data/raw/lxx`, `${SRC}/data/lxx/morpheus/${mappingDir()}/gen.tsv`]);
   return { cwd: CWD, source: SRC, env: {}, exists: (p) => have.has(p), isLink: () => false, changed: () => changed };
 };
 
