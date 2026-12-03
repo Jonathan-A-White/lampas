@@ -32,6 +32,10 @@ interface RomansVerse {
   e: { t: string }[];
 }
 const ROMANS_8 = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as { verses: RomansVerse[] };
+// Isaiah 3 and 4: the pericope 'A Warning to the Daughters of Zion' starts at 3:16 and runs through 4:1, whose own heading is at 4:2 (mw-fnvjof.17.383)
+const isaiahChapter = (n: number) => JSON.parse(readFileSync(`public/data/isa/${n}.json`, 'utf8')) as { verses: RomansVerse[] };
+const isaiahVerse = (chapter: number, n: number): string =>
+  isaiahChapter(chapter).verses.find((v) => v.n === n)!.e.map((c) => c.t.trim()).join(' ').replace(/\s+/g, ' ').trim();
 const user = userEvent.setup();
 const PHONE_KEY = '00'.repeat(31) + '02';
 let copied: string[] = [];
@@ -82,7 +86,7 @@ const advanceRowClock = (ms: number) =>
     }
   });
 
-async function open(layout: 'paragraph' | 'verse', options: { refuses?: boolean } = {}): Promise<void> {
+async function open(layout: 'paragraph' | 'verse', options: { refuses?: boolean; at?: string } = {}): Promise<void> {
   stopRowClock();
   cleanup();
   stopReading();
@@ -90,7 +94,7 @@ async function open(layout: 'paragraph' | 'verse', options: { refuses?: boolean 
   vi.unstubAllGlobals();
   window.localStorage.clear();
   window.localStorage.setItem(DEVICE_KEY_STORAGE_KEY, PHONE_KEY);
-  window.history.replaceState(null, '', '/');
+  window.history.replaceState(null, '', options.at ?? '/');
   stubChapterFetch();
   copied = [];
   shared = [];
@@ -122,7 +126,8 @@ const holdNumber = async (_: unknown, n: number) => {
   await holdOn(numberOf(n));
   await waitFor(() => expect(copied.length).toBeGreaterThan(before));
 };
-const inRow = async (name: string) => within(await waitFor(() => (expect(row()).toBeTruthy(), row()))).getByRole('button', { name, exact: true });
+// the row's Pericope end may come a moment after the row, when the chapter the pericope runs into is fetched for it (mw-fnvjof.17.383)
+const inRow = async (name: string) => waitFor(() => within(row()).getByRole('button', { name, exact: true }));
 const tapOnRow = async (_: unknown, name: string) => {
   const before = copied.length;
   await user.click(await inRow(name));
@@ -147,7 +152,7 @@ const canShare = () => {
     value: (data: { title?: string; text?: string; url?: string }) => (shared.push(data), Promise.resolve()),
   });
 };
-const offers = (_: unknown, a: string, b: string, c: string, d?: string) => {
+const offers = (_: unknown, a: string, b: string, c?: string, d?: string) => {
   const names = Array.from(row().querySelectorAll('button')).map((button) => squash(button.textContent));
   expect(names).toEqual([a, b, c, d].filter((x): x is string => x !== undefined));
 };
@@ -164,6 +169,15 @@ const tapQuestionMark = async () => {
 };
 const talkOpenAs = async (_: unknown, name: string) => {
   expect(await screen.findByRole('dialog', { name })).toBeInTheDocument();
+};
+
+const holdHeading = async (_: unknown, text: string) => {
+  const heading = Array.from(document.querySelectorAll<HTMLElement>('[data-reader] [data-heading]')).find((h) => squash(h.textContent) === text)!;
+  await holdOn(within(heading).getByRole('button'));
+  await waitFor(() => expect(copied).toHaveLength(1));
+};
+const readerSays = async (_: unknown, words: string) => {
+  expect(await screen.findByText(words, { selector: '[role="status"]' })).toBeInTheDocument();
 };
 
 const feature = await loadFeature('features/copy-hold.feature');
@@ -350,5 +364,43 @@ describeFeature(feature, ({ Scenario }) => {
       expect(box.value).toContain(english(13));
       expect(box.selectionEnd).toBe(box.value.length);
     });
+  });
+  Scenario('A hold on the heading of a pericope that runs into the next chapter copies it whole', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Isaiah 3 in Verse by verse layout', () => open('verse', { at: '/#/?b=isa&c=3' }));
+    When('he holds the heading {string}', holdHeading);
+    Then("the phone's clipboard holds the line {string}", clipboardHoldsLine);
+    And("the phone's clipboard holds the text of Isaiah 3:26 and then of Isaiah 4:1", () => {
+      expect(lastCopied()).toContain(`26 ${isaiahVerse(3, 26)} 4:1 ${isaiahVerse(4, 1)}`);
+    });
+    And('the Reader says {string}', readerSays);
+  });
+
+  Scenario('A tap on Pericope copies on into the next chapter where the pericope does', ({ Given, When, And, Then }) => {
+    Given('Lampas is opened on Isaiah 3 in Verse by verse layout', () => open('verse', { at: '/#/?b=isa&c=3' }));
+    When('he holds the number of verse {int}', holdNumber);
+    And('he taps {string} on the row', tapOnRow);
+    Then("the phone's clipboard holds the line {string}", clipboardHoldsLine);
+    And('the row says {string}', rowSays);
+    And('the row offers, in order, {string}, {string}, {string} and {string}', offers);
+  });
+
+  Scenario('Share sends a pericope that runs into the next chapter whole', ({ Given, And, When, Then }) => {
+    Given('Lampas is opened on Isaiah 3 in Verse by verse layout', () => open('verse', { at: '/#/?b=isa&c=3' }));
+    And('the phone can share', canShare);
+    When('he holds the number of verse {int}', holdNumber);
+    And('he taps {string} on the row', tapOnRow);
+    And('he goes on to touch {string} on the row', tapOnRow);
+    Then('the phone\'s share was handed the verse text and the title {string}', (_, title: string) => {
+      expect(shared).toHaveLength(1);
+      expect(shared[0].title).toBe(title);
+      expect(shared[0].text).toContain(`4:1 ${isaiahVerse(4, 1)}`);
+    });
+  });
+
+  Scenario('Isaiah 4:1 belongs to the pericope of chapter 3 and offers no further end of its own', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Isaiah 4 in Verse by verse layout', () => open('verse', { at: '/#/?b=isa&c=4' }));
+    When('he holds the number of verse {int}', holdNumber);
+    Then('the row says {string}', rowSays);
+    And('the row offers, in order, {string}, {string} and {string}', offers);
   });
 });

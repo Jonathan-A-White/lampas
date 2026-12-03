@@ -89,15 +89,19 @@ export function useReadFrom(book: string, chapterN: number, chapter: Chapter | n
       // the narrator's announcement ('Audio Bible, John chapter one') is for the chapter: a pericope, even one that starts at verse 1, starts at its own second (mw-82lb97i.40);
       // the place line's whole chapter is the chapter
       const wholeChapter = verses.length === listenPlan.length;
+      // a pericope that ends with its chapter may run on into the next (Isaiah 3:16-4:1, mw-fnvjof.17.383): span 'passage' goes on into the next chapter while it does not open with a heading, and stops before the
+      // heading that ends the pericope (src/speech/readAloud.ts cross); the chapter's own end is a pericope's end only when the next chapter opens with a heading. The whole chapter stops at its end.
+      const runsOn = !wholeChapter && passage.last === listenPlan[listenPlan.length - 1]?.n;
       begin(
         {
-          inBook: book,
+          // `book` lets the reading go on into the next chapter; a Listen that must not (every other) names only the book its plan is of
+          ...(runsOn ? { book } : { inBook: book }),
           chapter: chapterN,
           plan: verses,
           from: passage.first,
           continuous: true,
           // the plan is the passage's verses and nothing more: 'chapter' reads to its end and does not stop at a heading inside it (the place line's whole chapter has several)
-          span: 'chapter',
+          span: runsOn ? 'passage' : 'chapter',
           title: wholeChapter,
           listen: listenKeyOf(book, chapterN, unitId(passageVerse(passage))),
         },

@@ -3,6 +3,7 @@
 // spans several: `passageVerse` is a Verse whose `n` is the first verse and `to` the last, with every verse's words in order, so the ask, the
 // reading check and the reading aloud work on it as they do on one verse. Listen on a passage reads this span only
 // (src/reader/useReadFrom.ts listenTo). Pure: no store, no fetch.
+// `passagesOf` is one chapter's cut; `pericopeAt` is the book's: a pericope runs from its heading to the verse before the next heading in the book, across chapter ends (mw-fnvjof.17.383).
 import type { Verse } from './chapter';
 
 export interface Passage {
@@ -40,6 +41,96 @@ export const passageAt = (verses: Verse[], first: number): Passage | undefined =
 export function rangeOf(verses: Verse[], from: number, to: number, heading: string): Passage | undefined {
   const held = verses.filter((v) => v.n >= from && v.n <= to);
   return held.length === 0 || to < from ? undefined : { heading, first: held[0].n, last: held[held.length - 1].n, verses: held };
+}
+
+/** A place in a book: a verse of a chapter. */
+export interface Place {
+  chapter: number;
+  verse: number;
+}
+
+/** A pericope of a book (mw-fnvjof.17.383): the run from a heading to the verse before the next heading in the book, across chapter ends. `parts` is the verses in each chapter it touches, in order. */
+export interface Pericope {
+  heading: string;
+  from: Place;
+  to: Place;
+  parts: { chapter: number; verses: Verse[] }[];
+}
+
+/** The verses of chapter `n` of the book: undefined when not loaded (yet), null when the book has no such chapter. */
+export type ChapterLookup = (chapter: number) => Verse[] | null | undefined;
+
+/** What pericopeAt answers when it could not tell without chapter `need`. */
+export interface NeedChapter {
+  need: number;
+}
+
+/**
+ * THE pericope of a verse, across chapter ends (mw-fnvjof.17.383, Mayor 1110: the Governor to confirm the rule): it runs from its heading to the verse before the next heading in the book, so Isaiah 3:16 and Isaiah 4:1 both
+ * give Isaiah 3:16-4:1 (4:1 has no heading, 4:2 has one). A chapter's verses before its first heading belong to the previous chapter's last pericope; before the book's first heading, to none (undefined).
+ * Copy, a Listen and the goal's examples all ask it. Pure: `get` hands over the chapters; a chapter it needs and has not (undefined) is answered `{ need }`, which loadPericope fetches.
+ */
+export function pericopeAt(get: ChapterLookup, chapter: number, verse: number): Pericope | NeedChapter | undefined {
+  const here = get(chapter);
+  if (here === undefined) return { need: chapter };
+  if (!here || !here.some((v) => v.n <= verse && verse <= (v.to ?? v.n))) return undefined;
+  // the heading it starts at: in this chapter, else back through the chapters before it
+  let c = chapter;
+  let list = here;
+  let at = list.findLastIndex((v) => v.h && v.n <= verse);
+  while (at < 0) {
+    c -= 1;
+    if (c < 1) return undefined;
+    const before = get(c);
+    if (before === undefined) return { need: c };
+    if (!before || before.length === 0) return undefined;
+    list = before;
+    at = list.findLastIndex((v) => v.h);
+  }
+  const heading = list[at].h ?? '';
+  const parts: Pericope['parts'] = [];
+  let from = at;
+  for (;;) {
+    const next = list.findIndex((v, i) => i > from && v.h);
+    parts.push({ chapter: c, verses: list.slice(from, next < 0 ? list.length : next) });
+    if (next >= 0) break;
+    // it ran to the chapter's end: it goes on into the next chapter until that has a heading
+    const after = get(c + 1);
+    if (after === undefined) return { need: c + 1 };
+    if (!after || after.length === 0 || after[0].h) break;
+    c += 1;
+    list = after;
+    from = 0;
+  }
+  const first = parts[0];
+  const last = parts[parts.length - 1];
+  return {
+    heading,
+    from: { chapter: first.chapter, verse: first.verses[0].n },
+    to: { chapter: last.chapter, verse: last.verses[last.verses.length - 1].to ?? last.verses[last.verses.length - 1].n },
+    parts,
+  };
+}
+
+/** pericopeAt with the chapters fetched as it asks for them (`load` is the book's, e.g. loadChapter with the book bound); a chapter that cannot be had is taken as the book's end. Also gives
+ * each chapter the pericope touches, as `load` gave it. Undefined when the verse has no pericope. */
+export async function loadPericope<C extends { verses: Verse[] }>(
+  load: (chapter: number) => Promise<C>,
+  chapter: number,
+  verse: number,
+): Promise<{ pericope: Pericope; chapters: Map<number, C> } | undefined> {
+  const loaded = new Map<number, C | null>();
+  for (;;) {
+    const found = pericopeAt((n) => (loaded.has(n) ? (loaded.get(n)?.verses ?? null) : undefined), chapter, verse);
+    if (!found) return undefined;
+    if ('need' in found) {
+      loaded.set(found.need, await load(found.need).catch(() => null));
+      continue;
+    }
+    const chapters = new Map<number, C>();
+    for (const part of found.parts) chapters.set(part.chapter, loaded.get(part.chapter)!);
+    return { pericope: found, chapters };
+  }
 }
 
 /** The passage as one Verse: `n` the first verse, `to` the last, `h` the heading, and the Greek words and English chunks of every verse in order. */

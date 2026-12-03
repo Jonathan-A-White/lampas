@@ -132,3 +132,33 @@ Feature: The row a hold on a verse number draws
     Given Lampas is opened on Romans 8 on a phone that refuses the clipboard
     When he holds the number of verse 13
     Then the Verse view is open on verse 13 with the text shown selected to copy by hand
+
+  # mw-fnvjof.17.383: a pericope runs from its heading to the verse before the next heading in the book, across chapter ends (Isaiah 3:16-4:1; 4:1 has no heading, 4:2 has one)
+  Scenario: A hold on the heading of a pericope that runs into the next chapter copies it whole
+    Given Lampas is opened on Isaiah 3 in Verse by verse layout
+    When he holds the heading "A Warning to the Daughters of Zion"
+    Then the phone's clipboard holds the line "— Isaiah 3:16-4:1 (MSB)"
+    And the phone's clipboard holds the text of Isaiah 3:26 and then of Isaiah 4:1
+    And the Reader says "Copied Isaiah 3:16-4:1"
+
+  Scenario: A tap on Pericope copies on into the next chapter where the pericope does
+    Given Lampas is opened on Isaiah 3 in Verse by verse layout
+    When he holds the number of verse 20
+    And he taps "Pericope" on the row
+    Then the phone's clipboard holds the line "— Isaiah 3:20-4:1 (MSB)"
+    And the row says "Copied Isaiah 3:20-4:1"
+    And the row offers, in order, "Verse", "Pericope", "Chapter" and "Share"
+
+  Scenario: Share sends a pericope that runs into the next chapter whole
+    Given Lampas is opened on Isaiah 3 in Verse by verse layout
+    And the phone can share
+    When he holds the number of verse 16
+    And he taps "Pericope" on the row
+    And he goes on to touch "Share" on the row
+    Then the phone's share was handed the verse text and the title "Isaiah 3:16-4:1"
+
+  Scenario: Isaiah 4:1 belongs to the pericope of chapter 3 and offers no further end of its own
+    Given Lampas is opened on Isaiah 4 in Verse by verse layout
+    When he holds the number of verse 1
+    Then the row says "Copied Isaiah 4:1"
+    And the row offers, in order, "Verse", "Chapter" and "Share"
