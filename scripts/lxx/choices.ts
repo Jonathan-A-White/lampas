@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DerivedWord, PendingWord, WordCandidate } from './derive';
-import { pronounCode } from './complete';
+import { pronounCode, shippedLemma } from './complete';
 import { dictionaryLemma } from './parser';
 
 /** unsure: the model chose among the candidates but said so; guess: its own answer, which is a guess whatever the candidates were */
@@ -39,7 +39,7 @@ const MARKS: readonly string[] = ['', 'unsure', 'guess'];
  * Whether two lemmas are one name but for a diaeresis: TBESG's Καϊνάν and TAGNT's file's Καινάν (story mw-u2w5klk.19). A choice that names the one is the other's candidate;
  * the lemma written is the candidate's. Any other difference (an accent, a breathing, a letter) stays a different lemma.
  */
-export const sameLemma = (a: string, b: string): boolean => plain(dictionaryLemma(a)) === plain(dictionaryLemma(b)) || namedIn(a, b) || namedIn(b, a);
+export const sameLemma = (a: string, b: string): boolean => plain(dictionaryLemma(shippedLemma(a))) === plain(dictionaryLemma(shippedLemma(b))) || namedIn(a, b) || namedIn(b, a);
 /**
  * Whether two lemmas are the same letters but for their case: a name the listing writes with its capital (Θαρσείς, story mw-u2w5klk.380; Δορκάς, story mw-u2w5klk.463) is the lemma a choice wrote in lower case, whether
  * the model meant the name or the common noun of the same letters (δορκάς, the gazelle, Pro 6:5, of which the New Testament has only the name).
@@ -151,7 +151,7 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
       chosen.push({
         ref: word.ref,
         // a choice that named one spelling of a name the candidate lists (Δαυείδ for 'Δαυείδ, Δαυίδ, Δαβίδ') ships the lemma it wrote, as it always did
-        lemma: pick.lemma && namedIn(pick.lemma, hit.lemma) ? pick.lemma : hit.lemma,
+        lemma: shippedLemma(pick.lemma && namedIn(pick.lemma, hit.lemma) ? pick.lemma : hit.lemma),
         morph: hit.morph,
         layer: 3,
         confidence: pick.mark === 'unsure' ? CONFIDENCE_UNSURE : CONFIDENCE_CHOSEN,
@@ -180,7 +180,7 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     }
     chosen.push({
       ref: word.ref,
-      lemma,
+      lemma: shippedLemma(lemma),
       // a guess that names ἐγώ or σύ with TAGNT's possessive code (Gen 13:8#25 μοῦ) is the personal pronoun too (story mw-u2w5klk.349.211)
       morph: pronounCode(lemma, pick.parsing) ?? pick.parsing,
       layer: 3,

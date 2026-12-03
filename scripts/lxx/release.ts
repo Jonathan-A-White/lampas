@@ -21,6 +21,7 @@ import { KNOWN_DIR, knownFileOf, knownScores, type KnownScore } from './known';
 import { RAW_DIR, type Fetcher } from './sources';
 import { bareOf } from './swete';
 import { morphsAgree } from './agreement';
+import { shippedLemma } from './complete';
 
 /** Where the choices for Swete's books are kept: data/lxx/choices/<book>-<batch>.tsv (B4's batches: gen-01.tsv). */
 export const CHOICES_DIR = join(OUT_DIR, 'choices');
@@ -43,7 +44,9 @@ export interface Joined {
 export function joinChoices(result: BookResult, choices: ReadonlyMap<string, Choice>): Joined {
   const chosen = applyChoices(result.pending, choices);
   const byRef = new Map<string, DerivedWord>([...result.derived, ...chosen.chosen].map((w) => [w.ref, w]));
-  return { rows: result.words.flatMap((w) => byRef.get(w.ref) ?? []), left: chosen.left, chosen };
+  // the lemma a word ships under (complete.ts shippedLemma): TAGNT's φαγεῖν is ἐσθίω for a word a layer settled as for one a choice settled
+  const shipped = (w: DerivedWord): DerivedWord => (shippedLemma(w.lemma) === w.lemma ? w : { ...w, lemma: shippedLemma(w.lemma) });
+  return { rows: result.words.flatMap((w) => byRef.get(w.ref) ?? []).map(shipped), left: chosen.left, chosen };
 }
 
 /** What a book is held to besides the known-answer runs, from its joined rows and the agreement check's breaks. */

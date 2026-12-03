@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { RAW_DIR, type Fetcher } from './sources';
 import { applyChoices, isGuess, readChoices, type Choice } from './choices';
 import { deriveBook, loadInput, train, type BookResult, type DeriveInput, type Trained } from './derive';
+import { shippedLemma } from './complete';
 import { dictionaryRows } from './parser';
 import { inNa28, readTagnt, type TagntRow } from './tagnt';
 
@@ -108,7 +109,7 @@ export function scoreChapter(chapter: string, result: BookResult, gold: readonly
   const answer = new Map(result.words.map((w, i) => [w.ref, gold[i]]));
   const right = (ref: string, lemma: string, morph: string): [boolean, boolean] => {
     const g = answer.get(ref)!;
-    return [lemma === g.lemma, lemma === g.lemma && morph === g.morph];
+    return [shippedLemma(lemma) === shippedLemma(g.lemma), shippedLemma(lemma) === shippedLemma(g.lemma) && morph === g.morph];
   };
   const score: KnownScore = {
     chapter,

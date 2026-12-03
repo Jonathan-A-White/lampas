@@ -64,6 +64,16 @@ export const VIA_UPSILON_ADJECTIVE = 'an adjective in -ύς: the case of one of 
 export const VIA_FEMININE_PLURAL = 'the first-declension feminine of an adjective in -ος: the neuter plural has the same form';
 export const VIA_NUMERAL = 'a letter with a tick is a numeral: the number it stands for, in words (the cardinal, and the ordinal in a case)';
 export const VIA_ARTICLE = 'the article before it is of another gender: the same case and number in the gender the article has';
+/**
+ * The lemmas TAGNT writes as a verb's stem or infinitive where the dictionary has the verb itself (story mw-u2w5klk.476): φαγεῖν (G5315, 96 words of the New Testament, ἐσθίω's aorist stem) is the verb ἐσθίω. The data ships
+ * the dictionary lemma, so one verb is one lemma whether a layer settled the word, or a choice named TAGNT's φαγεῖν or the verb ἐσθίω. The listing's own sweep of TAGNT's verbs not in -ω, -μι or -μαι found no other
+ * such lemma with a Septuagint count (δεῖ, ἔξεστι, χρή are verbs of their own that the dictionary lists so).
+ */
+export const SHIPPED_LEMMAS: ReadonlyMap<string, string> = new Map([['φαγεῖν', 'ἐσθίω']].map(([from, to]) => [from.normalize('NFC'), to.normalize('NFC')] as const));
+
+/** The lemma a word ships under: the dictionary lemma of SHIPPED_LEMMAS, any other lemma as it is. */
+export const shippedLemma = (lemma: string): string => SHIPPED_LEMMAS.get(lemma.normalize('NFC')) ?? lemma;
+
 export const VIA_DICTIONARY = 'the dictionary lemma of the verb: TAGNT writes the aorist stem (φαγεῖν) where the verb is ἐσθίω';
 export const VIA_JOINED = 'a compound Morpheus writes with a hyphen, joined as the lexicon has it';
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
