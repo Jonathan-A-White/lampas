@@ -89,6 +89,8 @@ under it: from the heading's verse to the verse before the next heading, or the 
 Settings > Read aloud). One view engine: the view is handed the passage as one `Verse` (`n` its first verse, `to` its last, `h` the heading, every
 verse's words in order), so every action works on it as it works on a verse.
 
+**A pericope that runs across a chapter end (mw-fnvjof.17.387; PROVISIONAL, with `pericopeAt`'s rule).** Isaiah 3:16's passage is 3:16-4:1 (4:1 has no heading of its own). The Reader holds one chapter, so `src/reader/useOnward.ts` fetches the chapters the pericope runs into (`loadPericope`) and adds them to the passage (`withOnward`, `Passage.onward`); `passageVerse` then holds every verse's words and sets `Verse.across` ({chapter, to}: where it ends). Its key and name say so (`unitId` '16-4:1', `unitReference` 'Isaiah 3:16-4:1'), the Talk and the quiz about it are kept under `isa.3.16-4:1` (`src/share/talkPlace.ts`, reopened by `src/share/talkScope.ts`) and carry the text of 4:1 (`talkVerses.ts` holds it as one part, `verses` '3:16-4:1'). The text drawn in the view (PassageText) and the Listen plan are still the chapter's part, 3:16-26 (Listen goes on into 4:1 by the speech engine's own crossing); a talk kept under the older key `isa.3.16-26` still opens as 3:16-26.
+
 | | A verse | A passage |
 | --- | --- | --- |
 | Title | `Romans 8:11` | the heading, with the range under it: `Walking by the Spirit` / `Romans 8:1-11` (accessible name `Walking by the Spirit, Romans 8:1-11`) |

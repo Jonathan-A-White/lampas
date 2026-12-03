@@ -46,6 +46,7 @@ import { chooseReading, getGrammarApproach, getGreekPronunciation, setReaderView
 import { chapterOf, getOpenChapter, setOpenChapter, setOpenReadLanguage, type OpenChapter } from './data/readerChapter';
 import { neighbours, verseNeighbours } from './data/neighbours';
 import { passageAt, passageVerse, passagesOf, rangeOf, unitId, type Passage } from './data/passage';
+import { useOnward } from './reader/useOnward';
 import { approachOf, DEFAULT_APPROACH, lessonForRange, passageLabel } from './approaches';
 import { ChapterNav } from './ChapterNav';
 import { ReaderSeamNote } from './SeamNote';
@@ -400,16 +401,22 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const wantedTo = isHere(named, BOOK, CHAPTER) ? named.passageTo : undefined;
   const approachId = useLiveQuery(getGrammarApproach, []);
   const approach = approachOf(approachId ?? DEFAULT_APPROACH) ?? approachOf(DEFAULT_APPROACH)!;
+  // The passage under a heading is the pericope, which may run on into the next chapter (Isaiah 3:16-4:1): useOnward adds the rest once that chapter is had (mw-fnvjof.17.387). A range is the chapter's own.
+  const headingPassage = useMemo(
+    () => (chapter && viewVerse === undefined && wantedPassage !== undefined && wantedTo === undefined ? passageAt(chapter.verses, wantedPassage) : undefined),
+    [chapter, viewVerse, wantedPassage, wantedTo],
+  );
+  const pericope = useOnward(chapter, headingPassage);
   const viewPassage = useMemo(() => {
     if (!chapter || viewVerse !== undefined || wantedPassage === undefined) return undefined;
-    if (wantedTo === undefined) return passageAt(chapter.verses, wantedPassage);
+    if (wantedTo === undefined) return pericope;
     const lesson = lessonForRange(approach, BOOK, CHAPTER, wantedPassage, wantedTo);
     // the whole chapter (the place line opens it, mw-5r3p30.699) is headed with the chapter, not with the heading of its first section
     const whole = wantedPassage === chapter.verses[0]?.n && wantedTo >= chapter.verses[chapter.verses.length - 1].n;
     // a lesson's title never names a whole chapter: a lesson that reads one is the chapter's own range, which the place line opens too (mw-5r3p30.704)
     const heading = (whole ? TITLE : (lesson?.lesson.lesson.title ?? chapter.verses.find((v) => v.n === wantedPassage)?.h)) ?? `${TITLE}:${wantedPassage}-${wantedTo}`;
     return rangeOf(chapter.verses, wantedPassage, wantedTo, heading);
-  }, [chapter, viewVerse, wantedPassage, wantedTo, approach, BOOK, CHAPTER, TITLE]);
+  }, [chapter, viewVerse, wantedPassage, wantedTo, pericope, approach, BOOK, CHAPTER, TITLE]);
   // The lesson the view's range reads, when the chosen approach has one for it: the Lesson strip and its Check (src/CheckSheet.tsx).
   const viewLesson = useMemo(() => {
     const step = chapter && viewPassage ? lessonForRange(approach, BOOK, CHAPTER, viewPassage.first, viewPassage.last) : undefined;
