@@ -384,6 +384,16 @@ describeFeature(feature, ({ Scenario }) => {
     And('the row offers, in order, {string}, {string}, {string} and {string}', offers);
   });
 
+  Scenario('The question mark tapped while a row that runs into the next chapter is up opens the Talk on the whole run', ({ Given, When, And, Then }) => {
+    Given('Lampas is opened on Isaiah 3 in Verse by verse layout', () => open('verse', { at: '/#/?b=isa&c=3' }));
+    When('he holds the number of verse {int}', holdNumber);
+    And('he taps {string} on the row', tapOnRow);
+    And('the row says {string}', rowSays);
+    And('he taps the question mark', tapQuestionMark);
+    Then('the Talk sheet is open as {string}', talkOpenAs);
+    And('the row is gone', rowGone);
+  });
+
   Scenario('Share sends a pericope that runs into the next chapter whole', ({ Given, And, When, Then }) => {
     Given('Lampas is opened on Isaiah 3 in Verse by verse layout', () => open('verse', { at: '/#/?b=isa&c=3' }));
     And('the phone can share', canShare);

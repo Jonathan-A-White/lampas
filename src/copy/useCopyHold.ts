@@ -52,7 +52,7 @@ export interface CopyHold {
   /** the row of the last hold on a verse number, for ROW_MS from the last touch; null the rest of the time */
   row: HoldRowState | null;
   /** the range the row holds, while it is up: what the question mark asks about */
-  held: { first: number; last: number } | null;
+  held: { first: number; last: number; across?: { chapter: number; to: number } } | null;
   /** a tap on an end of the row: copy from the held verse to that end */
   reach: (unit: EndUnit) => void;
   /** a tap on Share: hand the phone's share the range held; the row goes when the sheet opens */
@@ -205,8 +205,12 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
   return {
     said,
     row: held ? { said: `Copied ${held.reference}${held.note ? `. ${held.note}` : ''}`, ends: heldEnds.length > 1 ? heldEnds : [], unit: heldUnit } : null,
-    // the tutor's range is of the chapter shown: a copy that ran on into the next chapter asks about this chapter's part
-    held: held ? { first: held.n, last: held.lastChapter === chapter?.chapter ? held.last : (verses?.[verses.length - 1]?.n ?? held.last) } : null,
+    // the tutor's range: a copy that ran on into a later chapter is this chapter's part (`last` its last verse) and where it ends (`across`, as a passage's Verse says it), asked about whole
+    held: held
+      ? held.lastChapter === chapter?.chapter
+        ? { first: held.n, last: held.last }
+        : { first: held.n, last: verses?.[verses.length - 1]?.n ?? held.last, across: { chapter: held.lastChapter, to: held.last } }
+      : null,
     reach: (to) => {
       const end = held ? heldEnds.find((e) => e.unit === to) : undefined;
       if (held && end) reachTo(held.n, end.last, end.chapter ?? chapter?.chapter ?? 0, held.pericope);
