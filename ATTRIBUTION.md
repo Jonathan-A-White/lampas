@@ -12,6 +12,7 @@ Lampas stands on others' work and names every text, font, library, service and i
 - **[Majority Standard Bible (MSB), New Testament tables](https://majoritybible.com).** Public domain. What you read. Changes: chapters, poetry lines.
 - **[Recording: Majority Standard Bible](https://openbible.com/audio.htm)**, read by David, streamed from openbible.com. Public downloads. Changes: our timings ([wav2vec 2.0](https://docs.pytorch.org/audio/stable/generated/torchaudio.pipelines.WAV2VEC2_ASR_LARGE_LV60K_960H.html), [bsb-align](https://github.com/BSB-publishing/bsb-align); MIT).
 - **[Berean Standard Bible tables](https://berean.bible/licensing.htm).** Public domain. Hebrew: Westminster Leningrad Codex. Changes: pairs fixed, poetry lines.
+- **[Section headings](https://berean.bible/licensing.htm).** The Old Testament's are the Berean tables'. Public domain. Changes: each with its why, in data/headings/changes.tsv.
 - **[Tyndale House's TBESG, TBESH, TIPNR and TVTMS, from STEPBible](https://www.stepbible.org).** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: STEPBible, Tyndale House,
   Cambridge. Greek and Hebrew words and parts, TAGNT's variants, the maps' places ([OpenBible.info](https://www.openbible.info/geo/) coordinates), the verse maps. Changes: first entry per Strong's number; cut near 300 letters.
 - **[TAGNT and TBESG, from STEPBible](https://www.stepbible.org).** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The

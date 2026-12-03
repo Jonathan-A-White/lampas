@@ -32,6 +32,7 @@ The reader, the word sheet, the voices and the drills read the chapter's `lang` 
 - [The Old Testament data](#the-old-testament-data)
   - [Source and licences](#source-and-licences)
   - [The build](#the-build)
+  - [Heading changes](#heading-changes)
   - [The keys for a Hebrew word](#the-keys-for-a-hebrew-word)
   - [`lexicon-hbo.json` and `frequency-hbo.json`](#lexicon-hbojson-and-frequency-hbojson)
   - [Sizes (2026-10-25)](#sizes-2026-10-25)
@@ -294,7 +295,7 @@ Compact: short keys, no indentation, each lexicon entry once per file.
 | `lex` | every Strong's number used in the file, once: `g` gloss (TBESG), `d` definition (plain text, at most about 300 characters) |
 | `parse` | every parsing code used in the file, once, decoded to words by `src/data/parseCode.ts` |
 | `verses[].n` | the verse number; a verse the Byzantine text lacks is not listed |
-| `verses[].h` | the MSB's section heading (English, plain text) that comes **before** this verse; absent on a verse with no heading. All 993 headings of the table are carried |
+| `verses[].h` | the MSB's section heading (English, plain text) that comes **before** this verse; absent on a verse with no heading. The New Testament carries all 993 headings of the MSB table. The Old Testament's 2,113 are the Berean Standard Bible table's column 13 (`Hdg`), the first one of a verse group, as the table has them, except the rows of `data/headings/changes.tsv` (see 'Heading changes' below) |
 | `verses[].p` | `1` when the MSB starts a paragraph at this verse; absent otherwise (see below) |
 | `verses[].g` | the Greek words **in Greek order**; a word's position in this array is its index |
 | `g[].t` | the word as the Byzantine text has it (NFC) |
@@ -609,6 +610,25 @@ The two builds share the table reader (`scripts/data/bereanTable.ts`), the TBES 
 Tests use `tests/fixtures/data/bsb_tables_slice.tsv` (the header and the verse groups of Genesis 1:1-5, Jonah 1:1-3 and 1:17 and Daniel 2:4) and `tbesh_slice.txt`, made from the real files with
 `awk -F'\t' -v refs='Genesis 1:1|Genesis 1:2|Genesis 1:3|Genesis 1:4|Genesis 1:5|Jonah 1:1|Jonah 1:2|Jonah 1:3|Jonah 1:17|Daniel 2:4' 'BEGIN{n=split(refs,a,"|");for(i=1;i<=n;i++)want[a[i]]=1} FNR==NR{ if($13 in want) g[$4]=1; next} FNR==1||($4 in g && $5!="Greek")' bsb_tables.tsv bsb_tables.tsv`
 and the TBESH lines of the Strong numbers those rows use.
+
+
+### Heading changes
+
+The Old Testament's section headings (`verses[].h`) are the Berean Standard Bible table's, column 13 (`Hdg`, `COLUMNS.heading` in `scripts/data/bereanTable.ts`), the first heading of a verse group (`addRow`): Lampas started from the BSB's and keeps them as they are, except where a row of **`data/headings/changes.tsv`** says otherwise. (The headings are not STEPBible's; STEPBible's tables are credited for the words and lexicons.) That file is the one place a heading is changed, one row for each change, with its why:
+
+| Column | Meaning |
+| --- | --- |
+| `ref` | the verse the stock heading stands before, as the table writes it (`Isaiah 4:1`; `Psalms` is `Psalm` in the table, a row uses the book's name in `OT_BOOKS`) |
+| `change` | `move`, `rename`, `add` or `remove` |
+| `from` | the stock heading at `ref`, word for word (empty for `add`) |
+| `to` | `move`: the verse it goes before, in the same chapter; `rename` and `add`: the new heading; `remove`: empty |
+| `why` | one sentence, never empty: why the BSB's place or words are not the ones we show |
+
+`scripts/data-build-ot.ts` applies the file in `buildOt`, after a chapter's verses are read from the table and before they are built (`applyHeadingChanges`): the stock headings stay the table's and every change is in the file. The build **stops, naming the row** (`data/headings/changes.tsv line N`), when a row's `from` is not the table's heading at that verse (the source changed under it, and the row's why may no longer hold), when a `move` lands on a verse that has a heading or leaves its chapter, or when a whole table never reached a row's chapter. A test slice applies the rows of the chapters it has. `tests/unit/heading-changes.test.ts` holds the parser, the apply, the build's refusal, and that the shipped chapter files and `index.json`'s fingerprints are the file's result.
+
+Rows today: Isaiah 4:1 `A Remnant in Zion` moves to 4:2 (4:1 closes the judgement on the daughters of Zion that begins at 3:16, so the verse before the heading is Isaiah 3:16-4:1's; the ESV and the NIV also put their heading before 4:2, the NASB before 4:1). A chapter whose first verse has no heading has verses before its first passage that belong to none (`passagesOf`, `src/data/passage.ts`): Isaiah 4:1 is one until a passage may reach across a chapter boundary.
+
+The New Testament's headings (`scripts/data-build.ts`) are the MSB table's and are not read through this file: it has no New Testament row. `applyHeadingChanges` takes any book's `TableVerse`s, so the NT build adds one call the day a row needs it.
 
 ### The keys for a Hebrew word
 

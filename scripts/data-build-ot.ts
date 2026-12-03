@@ -12,7 +12,7 @@ import { OT_BOOKS } from '../src/data/books';
 import type { BookInfo, Chapter, LexEntry, Verse } from '../src/data/chapter';
 import type { FrequencyEntry } from '../src/data/frequency';
 import type { LemmaLexicon } from '../src/data/lexicon';
-import { COLUMNS, addRow, checkHeader, readLines, splitReference, tidy, wordOf, type TableGroup, type TableVerse, type TableWord } from './data/bereanTable';
+import { COLUMNS, HEADING_CHANGES_FILE, addRow, applyHeadingChanges, checkHeader, parseHeadingChanges, readLines, splitReference, tidy, wordOf, type HeadingChange, type TableGroup, type TableVerse, type TableWord } from './data/bereanTable';
 import { buildVerse, chapterFingerprint, fetchTo, listFingerprint, mergeIndex, numeric, readIndex, removeStale, sortedKeys, writeIfChanged } from './data/chapterWriter';
 import type { VersionedList } from '../src/data/versionedLists';
 import { cleanHebrewGloss, hebrewStem, parseTbes, type Lexicon } from './data/tbes';
@@ -254,6 +254,8 @@ export interface BuiltOt {
   books: BookInfo[];
   lexicon: LemmaLexicon;
   frequency: FrequencyEntry[];
+  /** the rows of the heading changes the build applied (each row of a whole table applies once; a test slice applies the rows of the chapters it has) */
+  headingChangesApplied: number;
 }
 
 type Lines = AsyncIterable<string> | Iterable<string>;
@@ -266,8 +268,11 @@ export async function buildOt(
   lines: Lines,
   lex: Lexicon,
   onChapter: (chapter: BuiltChapter) => void | Promise<void>,
-  options: { onVerse?: (table: TableVerse, built: Verse) => void } = {},
+  options: { onVerse?: (table: TableVerse, built: Verse) => void; headingChanges?: readonly HeadingChange[] } = {},
 ): Promise<BuiltOt> {
+  // The section headings are the table's own (column 13); data/headings/changes.tsv says where we change one, each row with its why, and is applied once a chapter's verses are read.
+  const headingChanges = options.headingChanges ?? parseHeadingChanges(readFileSync(HEADING_CHANGES_FILE, 'utf8'));
+  let headingChangesApplied = 0;
   const longs = new Map<string, string>(Object.entries(PARSE_FIXES));
   const lexicon: LemmaLexicon = {};
   const seen = new Map<string, { count: number; chapters: number }>();
@@ -286,6 +291,7 @@ export async function buildOt(
       if (seenVerses.has(v.n)) throw new Error(`${name} ${n}:${v.n} appears twice`);
       seenVerses.add(v.n);
     }
+    headingChangesApplied += applyHeadingChanges(headingChanges, name, n, verses);
     // A verse the Hebrew text lacks (Nehemiah 7:68) has a row in the table and no words.
     const built = verses
       .filter((v) => v.words.length > 0)
@@ -404,7 +410,15 @@ export async function buildOt(
   const frequency = [...seen]
     .map(([strongs, e]): FrequencyEntry => ({ strongs, lemma: lex.get(strongs)!.lemma, count: e.count, chapters: e.chapters, proper: lex.get(strongs)!.name === true }))
     .sort((a, b) => b.count - a.count || numeric(a.strongs, b.strongs));
-  return { books, lexicon: sortedKeys(addSpellings(lexicon, lex)), frequency };
+  // A whole table (the 39 books) applies every row, as a chapter applies every row of its own or stops: a row whose chapter never came names a chapter the table lacks.
+  if (books.length === OT_BOOKS.length) {
+    const lost = headingChanges.filter((row) => {
+      const at = /^(.+) (\d+):/.exec(row.ref)!;
+      return !done.has(`${TABLE_NAMES.get(at[1])?.code}/${at[2]}`);
+    });
+    if (lost.length) throw new Error(`The heading changes name chapters the table lacks: ${lost.map((r) => `${r.where} (${r.ref})`).join(', ')}`);
+  }
+  return { books, lexicon: sortedKeys(addSpellings(lexicon, lex)), frequency, headingChangesApplied };
 }
 
 // ---------------------------------------------------------------- files

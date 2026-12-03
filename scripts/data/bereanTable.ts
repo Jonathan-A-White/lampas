@@ -55,6 +55,84 @@ export interface TableVerse {
   heading: string; // the section heading that comes before this verse, '' when none
 }
 
+// ---------------------------------------------------------------- heading changes (mw-fnvjof.17.382)
+
+/** The ways data/headings/changes.tsv may change a heading. */
+export const HEADING_CHANGES = ['move', 'rename', 'add', 'remove'] as const;
+export const HEADING_CHANGES_FILE = 'data/headings/changes.tsv';
+const HEADING_CHANGES_HEADER = 'ref\tchange\tfrom\tto\twhy';
+
+/** One row of data/headings/changes.tsv: a change to a stock heading, with its why. `where` is 'file line N', for the message of a row that fails. */
+export interface HeadingChange {
+  /** the verse the stock heading stands before: 'Isaiah 4:1' */
+  ref: string;
+  change: (typeof HEADING_CHANGES)[number];
+  /** the stock heading at `ref`, word for word; '' for an add */
+  from: string;
+  /** move: the verse it goes before ('Isaiah 4:2'); rename and add: the new heading; remove: '' */
+  to: string;
+  why: string;
+  where: string;
+}
+
+const REFERENCE = /^(.+) (\d+):(\d+)$/;
+
+/** The rows of the heading changes file. A line that starts with # and a blank line are skipped; the first other line is the header; a row that is not whole is an error naming its line. */
+export function parseHeadingChanges(text: string, source = HEADING_CHANGES_FILE): HeadingChange[] {
+  const out: HeadingChange[] = [];
+  let header = true;
+  text.split(/\r?\n/).forEach((line, i) => {
+    if (line.trim() === '' || line.startsWith('#')) return;
+    const where = `${source} line ${i + 1}`;
+    if (header) {
+      if (line !== HEADING_CHANGES_HEADER) throw new Error(`${where}: the header is ${JSON.stringify(line)}, not ${JSON.stringify(HEADING_CHANGES_HEADER)}`);
+      header = false;
+      return;
+    }
+    const f = line.split('\t');
+    if (f.length !== 5) throw new Error(`${where}: a row has 5 columns (ref, change, from, to, why), this has ${f.length}`);
+    const [ref, change, from, to, why] = f.map((c) => c.trim());
+    if (!REFERENCE.test(ref)) throw new Error(`${where}: ${JSON.stringify(ref)} is not a reference like 'Isaiah 4:1'`);
+    if (!(HEADING_CHANGES as readonly string[]).includes(change)) throw new Error(`${where}: the change ${JSON.stringify(change)} is none of ${HEADING_CHANGES.join(', ')}`);
+    if (why === '') throw new Error(`${where}: a row needs its why`);
+    out.push({ ref, change: change as HeadingChange['change'], from: from.normalize('NFC'), to: change === 'move' ? to : to.normalize('NFC'), why, where });
+  });
+  if (header) throw new Error(`${source}: no header row (${JSON.stringify(HEADING_CHANGES_HEADER)})`);
+  return out;
+}
+
+/**
+ * Applies the rows of one chapter to its verses' headings (the table's own, as read) and returns how many it applied; a row of another book or chapter is left alone.
+ * A row whose `from` is not the stock heading at its verse stops the build, naming the row: the source changed under it, and the row's why may no longer hold.
+ */
+export function applyHeadingChanges(changes: readonly HeadingChange[], book: string, chapter: number, verses: TableVerse[]): number {
+  let applied = 0;
+  for (const row of changes) {
+    const at = REFERENCE.exec(row.ref)!;
+    if (at[1] !== book || Number(at[2]) !== chapter) continue;
+    const verse = verses.find((v) => v.n === Number(at[3]));
+    if (!verse) throw new Error(`${row.where}: ${row.ref} is not a verse of the table`);
+    if (row.change === 'add') {
+      if (verse.heading !== '') throw new Error(`${row.where}: ${row.ref} is an add, and the table already has the heading ${JSON.stringify(verse.heading)} there`);
+    } else if (verse.heading !== row.from) {
+      throw new Error(`${row.where}: ${row.ref} ${row.change} expects the heading ${JSON.stringify(row.from)}, and the table has ${JSON.stringify(verse.heading)}`);
+    }
+    if (row.change === 'move') {
+      const target = REFERENCE.exec(row.to);
+      if (!target || target[1] !== book || Number(target[2]) !== chapter) throw new Error(`${row.where}: a move stays in its chapter; ${JSON.stringify(row.to)} is not a verse of ${book} ${chapter}`);
+      const into = verses.find((v) => v.n === Number(target[3]));
+      if (!into) throw new Error(`${row.where}: ${row.to} is not a verse of the table`);
+      if (into.heading !== '') throw new Error(`${row.where}: ${row.to} already has the heading ${JSON.stringify(into.heading)}`);
+      into.heading = verse.heading;
+      verse.heading = '';
+    } else {
+      verse.heading = row.change === 'remove' ? '' : row.to;
+    }
+    applied++;
+  }
+  return applied;
+}
+
 /** The rows of one verse group: the table puts the words of a verse under one group number. */
 export interface TableGroup {
   id: string;
