@@ -1,5 +1,5 @@
 // A verse of poetry in the Greek tab (mw-5r3p30.1166, docs/data.md 'Poetry lines'): the New Testament's Greek is broken at the word each English line starts at (Luke 1:46-55, the Magnificat, the lead-in apart), and
-// a Septuagint Psalm where its Hebrew verse breaks (Psalm 23, Greek 22), by proportion. Light and dark, at 390x844. public/data-lxx ships no chapter in the gate: the Psalm is the fixture of tests/fixtures/data-lxx.
+// a Septuagint Psalm where the English (BSB) verse breaks (Psalm 23, Greek 22), by proportion (mw-u2w5klk.508; its English and Weave tabs: poetry-lines-septuagint.spec.ts). Light and dark, at 390x844. public/data-lxx ships no chapter in the gate: the Psalm is the fixture of tests/fixtures/data-lxx.
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { shot } from './shot';
@@ -45,7 +45,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await shot(page, `poetry-greek-luke-1-${scheme}`);
     });
 
-    test('Psalm 23 (Greek 22) in the Septuagint: each verse in the two lines its Hebrew verse has', async ({ page }) => {
+    test('Psalm 23 (Greek 22) in the Septuagint: each verse in the lines the English verse has (the title a lead-in line, verse 1)', async ({ page }) => {
       await openUnlocked(page);
       await page.goto('/#/settings');
       const septuagint = page.getByRole('group', { name: 'Old Testament in Greek (Septuagint)', exact: true });
@@ -56,7 +56,9 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.locator('[data-verse="1"]')).toBeVisible();
       await choice(page, 'Greek').click();
       await expect(choice(page, 'Greek')).toHaveAttribute('aria-pressed', 'true');
-      for (const n of [1, 2, 3]) await expect(linesOf(page, n)).toHaveCount(2);
+      await expect(linesOf(page, 1)).toHaveCount(3);
+      await expect(linesOf(page, 2)).toHaveCount(2);
+      await expect(linesOf(page, 3)).toHaveCount(3);
       await expect(linesOf(page, 2).nth(0)).toContainText('κατεσκήνωσεν');
       await expect(linesOf(page, 2).nth(1)).toContainText('ἐπὶ ὕδατος');
       await noSideways(page);

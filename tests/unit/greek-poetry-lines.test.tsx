@@ -4,7 +4,7 @@ import { cleanup, render } from '@testing-library/react';
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { fillChapter, type Chapter, type EnglishChunk, type GreekWord, type Verse } from '../../src/data/chapter';
-import { greekLineStarts, hebrewLinesOf, septuagintLineStarts, SMALL_WORDS, smallKey, withGreekLines } from '../../src/data/poetry';
+import { greekLineStarts, hebrewLinesOf, poetryLinesOf, septuagintLineStarts, SMALL_WORDS, smallKey, withGreekLines } from '../../src/data/poetry';
 import { withSeptuagintLines } from '../../src/data/lxxChapter';
 import { VerseText } from '../../src/reader/VerseText';
 
@@ -128,33 +128,33 @@ describe('the Greek lines of a New Testament verse of poetry, borrowed from the 
   });
 });
 
-describe('the Septuagint lines of a verse of poetry, from its Hebrew verse', () => {
+describe('the Septuagint lines of a verse of poetry, from the English verse of Lampas\'s own chapter (mw-u2w5klk.508: the BSB\'s lines, not the Hebrew\'s accents; the English and Weave tabs are tested in septuagint-poetry-lines.test.ts)', () => {
   const greek = JSON.parse(readFileSync('tests/fixtures/data-lxx/psa/22.json', 'utf8')) as Chapter;
   const hebrew = chapterOf('public/data/psa/23.json');
   const laid = withSeptuagintLines(greek, hebrew, 'psa', 23);
   const lines = (n: number): string[] | undefined => textsOf(laid.verses.find((v) => v.n === n)!);
 
-  it('breaks Psalm 23 (Greek 22) where the Hebrew verse breaks, snapped to the Greek stops', () => {
-    expect(lines(1)).toEqual(['Ψαλμὸς τῷ Δαυείδ.', 'Κύριος ποιμαίνει με, καὶ οὐδέν με ὑστερήσει.']);
+  it('breaks Psalm 23 (Greek 22) where the BSB\'s lines of the verse break, by proportion, snapped to the Greek stops (the title a lead-in line, verse 1)', () => {
+    expect(lines(1)).toEqual(['Ψαλμὸς τῷ Δαυείδ.', 'Κύριος ποιμαίνει με,', 'καὶ οὐδέν με ὑστερήσει.']);
     expect(lines(2)).toEqual(['εἰς τόπον χλόης, ἐκεῖ με κατεσκήνωσεν·', 'ἐπὶ ὕδατος ἀναπαύσεως ἐξέθρεψέν με·']);
-    expect(lines(3)).toEqual(['τὴν ψυχήν μου ἐπέστρεψεν.', 'ὡδήγησέν με ἐπὶ τρίβους δικαιοσύνης ἕνεκεν τοῦ ὀνόματος αὐτοῦ.']);
+    expect(lines(3)).toEqual(['τὴν ψυχήν μου ἐπέστρεψεν.', 'ὡδήγησέν με ἐπὶ τρίβους δικαιοσύνης', 'ἕνεκεν τοῦ ὀνόματος αὐτοῦ.']);
   });
 
-  it('gives each verse as many lines as its Hebrew verse has, the words in order and none left out', () => {
+  it('gives each verse no more lines than its English verse has, the words in order and none left out', () => {
     for (const v of laid.verses) {
       const hv = hebrew.verses.find((h) => h.n === (v.ref === 'none' || v.ref === undefined ? -1 : v.ref.verse))!;
       const spans = hebrewLinesOf(v);
-      if (!hv.hl) {
+      if (!hv.l) {
         expect(spans).toBeNull();
         continue;
       }
-      expect(spans!.length).toBeLessThanOrEqual(hv.hl.length);
+      expect(spans!.length).toBeLessThanOrEqual(poetryLinesOf(hv)!.length);
       expect(spans![0].from).toBe(0);
       expect(spans!.at(-1)!.to).toBe(v.g.length);
     }
   });
 
-  it('leaves the Greek as running text when its Hebrew verse is prose, or when there is no Hebrew chapter', () => {
+  it('leaves the Greek as running text when its English verse is prose, or when there is no Hebrew-side chapter', () => {
     expect(withSeptuagintLines(greek, null, 'psa', 23)).toBe(greek);
     const prose = { ...hebrew, verses: hebrew.verses.map((v) => ({ ...v, l: undefined, hl: undefined })) };
     expect(withSeptuagintLines(greek, prose, 'psa', 23).verses.every((v) => v.hl === undefined)).toBe(true);
