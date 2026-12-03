@@ -1184,6 +1184,15 @@ describe('the listing offers the reading the form has: neuter plural nominative,
     expect(listed('λόγον', [], { parsed })).toEqual([]);
   });
 
+  it('reads ἴδοσαν as ὁράω V-2AAI-3P, and the εἴδω of TAGNT beside it: the unaugmented ἴδον is εἶδον, which the New Testament has by its form, not by an ending rule (Deu.7:19#6)', () => {
+    const known = (form: string) => (nfc(form) === nfc('εἶδον') ? [{ lemma: nfc('εἴδω'), morph: 'V-2AAI-1S', support: 55, share: 0.7 }, { lemma: nfc('εἴδω'), morph: 'V-2AAI-3P', support: 22, share: 0.3 }] : []);
+    const parsed = (form: string) => (nfc(form) === nfc('εἶδον') ? [{ lemma: nfc('εἴδω'), morph: 'V-PAP-NSN', support: 51, share: 1, via: ['rule: an ending'] }] : []);
+    const got = listed('ἴδοσαν', [], { parsed, known });
+    expect(got).toEqual([nfc('ὁράω V-2AAI-3P'), nfc('εἴδω V-2AAI-3P')]);
+    // a form with no such respelling stays without a candidate
+    expect(listed('λόγοσαν', [], { parsed, known })).toEqual([]);
+  });
+
   it('keeps a shipped choice that wrote the name in lower case settling its word (θαρσείς for Θαρσείς, Jon.1:3#7), the exact spelling first', () => {
     const choices = readChoices('Jon.1:3#7\tN-ASF\tθαρσείς\tunsure\t0.50\tmodel: unsure\nJon.1:3#8\tN-NSM\tφοῖνιξ\tunsure\t0.50\tmodel', 'test');
     const words: PendingWord[] = [

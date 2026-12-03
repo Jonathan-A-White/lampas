@@ -44,6 +44,7 @@ import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, 
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
 import { formNameReadings, hebrewNameReadings, isCapital, nameBesideMorpheus, nameOtherGender, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
+import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
 
 export const NOTE_COMPLETED = 'readings added beside the candidates (Morpheus, the vocative, the feminine, the paradigm), junk left out: for the model';
@@ -1200,6 +1201,8 @@ export interface CompleteContext {
   lowerCase?: (form: string) => boolean;
   /** the ending rules' candidates for a form, for the spelling the Septuagint prefers */
   parsed?: (form: string) => ReadonlyArray<Candidate>;
+  /** the analyses the New Testament's own words give a form (layer 1, the form index): a respelling that is a New Testament form is read by them before the ending rules' (story mw-u2w5klk.515) */
+  known?: (form: string) => ReadonlyArray<Analysis>;
 }
 
 /** A form in lower case, its grave an acute and in NFC: the spelling a lemma is written in, for comparing a form with a lemma. */
@@ -1224,9 +1227,17 @@ export function respellings(form: string): Array<{ form: string; third?: true }>
   const assimilated = d.replace(/ν(?=[κγξχ])/gu, 'γ').replace(/ν(?=[πβφψμ])/gu, 'μ');
   if (assimilated !== d) add(assimilated);
   if (/τεσσερ/iu.test(d)) add(d.replace(/(τεσσ)ερ/iu, '$1αρ'));
-  if (/οσαν$/u.test(d)) add(d.replace(/οσαν$/u, 'ον'), true);
+  if (/οσαν$/u.test(d)) {
+    const second = d.replace(/οσαν$/u, 'ον');
+    add(second, true);
+    // the unaugmented second aorist of ὁράω, ἴδον (ἴδοσαν, Deu.7:19#6), is εἶδον in the New Testament (story mw-u2w5klk.515)
+    if (second.normalize('NFC') === 'ἴδον') add('εἶδον', true);
+  }
   return out;
 }
+
+/** The dictionary's lemma of a second aorist TAGNT heads under another verb: εἶδον is ὁράω's in the lexicon and εἴδω's in TAGNT. */
+const SECOND_AORIST_DICTIONARY: ReadonlyMap<string, string> = new Map([['εἴδω', 'ὁράω']].map(([a, b]) => [a.normalize('NFC'), b.normalize('NFC')]));
 
 /**
  * The readings of a word with no candidate that its form gives (story mw-u2w5klk.380): the candidates of a respelling (`respellings`), and, for a name (a capital that does not open a clause), the form as the
@@ -1234,7 +1245,9 @@ export function respellings(form: string): Array<{ form: string; third?: true }>
  */
 function fromTheForm(ref: string, form: string, context: CompleteContext, morpheus?: MorpheusCache): WordCandidate[] {
   for (const r of respellings(form)) {
-    const found = (context.parsed?.(r.form) ?? []).filter((c) => !r.third || (c.morph.startsWith('V-') && /-(1S|3P)$/.test(c.morph)));
+    // a respelling the New Testament has as a word is read by its own analyses (εἶδον is ὁράω, the ending rules' εἴδω is not); the ending rules' otherwise
+    const given = context.known?.(r.form) ?? [];
+    const found = (given.length ? given.map((a) => ({ ...a, via: [] as string[] })) : [...(context.parsed?.(r.form) ?? [])]).filter((c) => !r.third || (c.morph.startsWith('V-') && /-(1S|3P)$/.test(c.morph)));
     if (found.length === 0) continue;
     const seen = new Set<string>();
     const out: WordCandidate[] = [];
@@ -1243,6 +1256,12 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
       if (seen.has(`${c.lemma}|${morph}`)) continue;
       seen.add(`${c.lemma}|${morph}`);
       out.push({ lemma: c.lemma, morph, support: c.support, share: c.share, via: [...c.via, VIA_RESPELLED], beside: true });
+      // TAGNT heads the second aorist εἶδον with εἴδω; the dictionary heads it with ὁράω (story mw-u2w5klk.515): both are offered, the dictionary's first
+      const dictionary = morph.startsWith('V-2A') ? SECOND_AORIST_DICTIONARY.get(c.lemma) : undefined;
+      if (dictionary && !seen.has(`${dictionary}|${morph}`)) {
+        seen.add(`${dictionary}|${morph}`);
+        out.splice(out.length - 1, 0, { lemma: dictionary, morph, support: c.support, share: c.share, via: [...c.via, VIA_RESPELLED], beside: true });
+      }
     }
     return out;
   }
