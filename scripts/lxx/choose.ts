@@ -6,7 +6,10 @@
 // `guess`, a reference not in the batch, a reference twice and a batch with a word missing are each refused with their reference, and nothing is written on
 // any refusal. `--recheck` takes the second pass over the blind sample of `lxx:pending --recheck` the same way into data/lxx/recheck/<book>.tsv.
 // One file a batch, so the stories of one book never touch the same file. No paid API is called.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// A file fed its own rows (a line that is a row of the file already written, story mw-u2w5klk.525) keeps that row as it is, so the file comes back byte for byte: a line the session left
+// alone is not judged again against today's candidates (a row for a word this host's listing no longer has, a lemma the candidates have since split, a note an older rule wrote); only
+// a line that differs from the file's row, or that the file has no row for, is checked and written fresh.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { batchName, batchesOf, derivedBook, parseBookArgs, warnNoMorpheus, type RunOptions } from './batches';
@@ -83,26 +86,66 @@ export function parseModelLines(text: string): { lines: ModelLine[]; offences: s
   return { lines, offences };
 }
 
+const MARKS: readonly string[] = ['', 'unsure', 'guess'];
+
+/** The rows of a choices file already written, by reference; none when there is no file. A line that is not a row of six columns with a mark we write is passed over. */
+export function readCommittedRows(path: string): Map<string, ChoiceRow> {
+  const out = new Map<string, ChoiceRow>();
+  if (!existsSync(path)) return out;
+  readFileSync(path, 'utf8')
+    .replace(/^\uFEFF/, '')
+    .split(/\r?\n/)
+    .forEach((line) => {
+      const c = line.split('\t');
+      if (c.length < 5 || c[0] === 'ref' || !REF.test(c[0]) || !MARKS.includes(c[3]) || !Number.isFinite(Number(c[4]))) return;
+      out.set(c[0], { ref: c[0], parsing: c[1], lemma: c[2].normalize('NFC'), mark: c[3] as ChoiceMark, confidence: Number(c[4]), note: c[5] ?? '' });
+    });
+  return out;
+}
+
+/** Whether a line says a row of the file as it stands: the same parsing, lemma and mark. */
+const isRow = (row: ChoiceRow | undefined, line: ModelLine): row is ChoiceRow => !!row && row.parsing === line.parsing && row.lemma === line.lemma && row.mark === line.mark;
+
 /**
- * The lines held against the words they are for. Each offence begins with its reference (or its line). A choice must be a candidate (that parsing, and that
+ * The lines held against the words they are for. Each offence begins with its reference (or its line). A line that is a row of `committed` (the file already written) is that
+ * row kept as it is, for a word of the batch or for one the batch does not list (`outside`: a word pending only without the Morpheus cache, which a host with it no longer lists). A choice must be a candidate (that parsing, and that
  * lemma when the line names one) or say `guess`; a word with no candidate takes a guess only; a lemma is named when the candidates hold more than one for
  * the parsing; a guess outside the candidates names its lemma (or the candidates have just one). The rows come in the words' order.
  */
-export function checkChoices(words: readonly PendingWord[], lines: readonly ModelLine[], scope = 'this batch'): { rows: ChoiceRow[]; offences: string[] } {
+export function checkChoices(
+  words: readonly PendingWord[],
+  lines: readonly ModelLine[],
+  scope = 'this batch',
+  committed: ReadonlyMap<string, ChoiceRow> = new Map(),
+): { rows: ChoiceRow[]; offences: string[]; outside: ChoiceRow[]; kept: number } {
   const offences: string[] = [];
   const byRef = new Map(words.map((w) => [w.ref, w]));
   const first = new Map<string, ModelLine>();
+  const outside: ChoiceRow[] = [];
   for (const line of lines) {
     const earlier = first.get(line.ref);
-    if (earlier) offences.push(`${line.ref}: given twice (lines ${earlier.line} and ${line.line})`);
-    else if (!byRef.has(line.ref)) offences.push(`${line.ref}: not in ${scope} (line ${line.line})`);
-    else first.set(line.ref, line);
+    if (earlier) {
+      offences.push(`${line.ref}: given twice (lines ${earlier.line} and ${line.line})`);
+      continue;
+    }
+    first.set(line.ref, line);
+    if (byRef.has(line.ref)) continue;
+    const row = committed.get(line.ref);
+    if (isRow(row, line)) outside.push(row);
+    else offences.push(`${line.ref}: not in ${scope} (line ${line.line})`);
   }
   const rows: ChoiceRow[] = [];
+  let kept = outside.length;
   for (const word of words) {
     const line = first.get(word.ref);
     if (!line) {
       offences.push(`${word.ref}: no choice for this word of ${scope}`);
+      continue;
+    }
+    const held = committed.get(word.ref);
+    if (isRow(held, line)) {
+      rows.push(held);
+      kept++;
       continue;
     }
     const said = `${line.parsing}${line.lemma ? ` ${line.lemma}` : ''}`;
@@ -140,7 +183,7 @@ export function checkChoices(words: readonly PendingWord[], lines: readonly Mode
       note: guess ? (hits.length ? NOTE_GUESS_MARKED : word.candidates.length === 0 ? NOTE_GUESS_NO_CANDIDATE : NOTE_GUESS_OUTSIDE) : mark === 'unsure' ? NOTE_UNSURE : '',
     });
   }
-  return { rows, offences };
+  return { rows, offences, outside, kept };
 }
 
 /** The choices file's text: tab-separated, a header row, one row a word in the text's order, a newline at the end. */
@@ -193,14 +236,20 @@ export async function runChoose(argv: readonly string[], options: RunOptions = {
     what = `--book ${result.book} --batch ${batch.n}`;
   }
   const parsed = parseModelLines(text);
-  const checked = checkChoices(words, parsed.lines, scope);
-  const offences = [...parsed.offences, ...checked.offences];
+  const checked = checkChoices(words, parsed.lines, scope, readCommittedRows(path));
+  // the rows the file kept for words this batch does not list go back in the text's order; a reference that is no word of the book is no row to keep
+  const order = new Map(result.words.map((w, i) => [w.ref, i]));
+  const offences = [...parsed.offences, ...checked.offences, ...checked.outside.filter((r) => !order.has(r.ref)).map((r) => `${r.ref}: not a word of ${result.book}`)];
   if (offences.length > 0) throw new ChooseRefused(what, offences);
+  const rows = checked.outside.length > 0 ? [...checked.rows, ...checked.outside].sort((a, b) => order.get(a.ref)! - order.get(b.ref)!) : checked.rows;
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, rowsTsv(checked.rows));
-  const count = (mark: ChoiceMark): number => checked.rows.filter((r) => r.mark === mark).length;
-  log(`wrote ${path}: ${checked.rows.length} words; ${count('')} chosen (0.8), ${count('unsure')} unsure (0.5), ${count('guess')} guesses (0.4)`);
-  return { path, rows: checked.rows };
+  writeFileSync(path, rowsTsv(rows));
+  const count = (mark: ChoiceMark): number => rows.filter((r) => r.mark === mark).length;
+  log(
+    `wrote ${path}: ${rows.length} words; ${count('')} chosen (0.8), ${count('unsure')} unsure (0.5), ${count('guess')} guesses (0.4)` +
+      (checked.kept > 0 ? `; ${checked.kept} kept as the file had them (a line that is its row as it stands)` : ''),
+  );
+  return { path, rows };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
