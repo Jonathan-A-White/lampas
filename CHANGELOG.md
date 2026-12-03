@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.483
+_2026-12-03_
+- New: The Christian | Jewish book order is now a setting beside Verse numbers, and holding the book name at the top of the Reader switches it.
+- New: Isaiah 4's heading 'A Remnant in Zion' now sits where it belongs, before verse 2, and About credits the Old Testament headings to the Berean Standard Bible with our changes listed.
+
 ## 0.7.481
 _2026-12-02_
 - New: In the Jewish order, Choose a book marks the places where the Law, the Prophets, the Writings and the New Testament are stitched together, with a one-line note, and the Reader shows the note on those chapters.
