@@ -19,6 +19,18 @@ Feature: Hands-free asks the tutor by voice: 'ask who was Nicodemus', a follow-u
     When he opens the tutor's Talk sheet
     Then the Talk shows the question "who was Nicodemus" and the answer "Nicodemus was a Pharisee and a ruler of the Jews."
 
+  # mw-fnvjof.17.393: the row a hold on a verse number draws (features/copy-hold.feature) is what 'ask' is about while it is up, and a pericope that runs into the next chapter is asked about whole
+  Scenario: 'ask' while the row of Isaiah 3:16-4:1 is up asks about the whole run, and the Talk holds it
+    Given Hands-free is On and "Isaiah 3" is open in English verse by verse on a phone that speaks English and the tutor answers "They were proud."
+    And he has held the number of verse 16 and taken "Pericope" on the row, which says "Copied Isaiah 3:16-4:1"
+    When he says the wake word
+    And he says "ask what was wrong with them" and is quiet for 1.5 seconds
+    And the phone has said "Asking the tutor" and the answer
+    Then the tutor was sent "what was wrong with them" about "Isaiah 3:16-4:1"
+    When he opens the tutor's Talk sheet
+    Then the Talk sheet is open as "Talk about Isaiah 3:16-4:1"
+    And the Talk shows the question "what was wrong with them" and the answer "They were proud."
+
   Scenario: The follow-up needs no wake word, and with no words the lower chime closes it and John 3 goes on
     Given Hands-free is On and "John 3" is open in English on a phone that speaks English and the tutor answers "Nicodemus was a Pharisee and a ruler of the Jews."
     And John 3 is being read aloud at verse 2

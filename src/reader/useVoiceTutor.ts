@@ -1,6 +1,6 @@
 // src/reader/useVoiceTutor.ts — the Reader answers Hands-free's tutor commands (mw-rl10piw.8, src/handsFree/ask.ts) through the seat of src/nav/tutorSeat.ts, the way it answers 'read from here'.
 // 'ask ...' sends the question as the next turn of the talk of what is on screen with `useTalk`'s own `say` (the same talk and record as a held bar: the Talk sheet shows it when opened later, and
-// the sheet need not be open), with the scope the one function `scopeOnScreen` gives (the passage or verse on screen, John 17:6-19, not only the chapter) and, when a word's sheet is open, that word as the focus.
+// the sheet need not be open), with the scope the one function `scopeOnScreen` gives (`scopeOnScreenWhole`, its fetching twin, for a held range that runs into a later chapter): the passage or verse on screen, John 17:6-19, not only the chapter, and, when a word's sheet is open, that word as the focus.
 // 'tutor' opens the Talk sheet through the floating ?'s own door (src/tutor/door.ts openDoorTarget), so every way into the tutor takes its context from the screen's targets.
 import { useEffect, useRef } from 'react';
 import { type Chapter, sourceLanguage, wordLemma, wordParse } from '../data/chapter';
@@ -51,16 +51,19 @@ export function useVoiceTutor(shared: VoiceTutorShared): void {
         chapter: chapterNumber,
         ask(question): Promise<VoiceOutcome> | null {
           const now = latest.current;
-          if (!now.ai || !now.chapter) return null;
-          const scope = now.tutor.scopeOnScreen(now.about);
-          if (!scope) return null;
-          const ref = scopeRef(book, chapterNumber, scope);
-          const state = pendingOf(talkKey(ref));
-          if (state?.phase === 'sending' || state?.phase === 'waiting') return Promise.resolve({ kind: 'busy' });
-          const focus = wordOnScreen(now.chapter, now.lookup);
-          const outcome = expectVoiceTurn(ref);
-          now.talk.say(scope, question, focus);
-          return outcome;
+          const chapter = now.chapter;
+          if (!now.ai || !chapter) return null;
+          // the whole run of a held range that runs into a later chapter (Isaiah 3:16-4:1) is fetched first: the sync scopeOnScreen gives this chapter's part only
+          return now.tutor.scopeOnScreenWhole(now.about).then((scope): Promise<VoiceOutcome> | VoiceOutcome => {
+            if (!scope) return { kind: 'gone' };
+            const ref = scopeRef(book, chapterNumber, scope);
+            const state = pendingOf(talkKey(ref));
+            if (state?.phase === 'sending' || state?.phase === 'waiting') return { kind: 'busy' };
+            const focus = wordOnScreen(chapter, now.lookup);
+            const outcome = expectVoiceTurn(ref);
+            now.talk.say(scope, question, focus);
+            return outcome;
+          });
         },
         isOpen: () => latest.current.tutor.talkAbout !== undefined,
         open: () => latest.current.ai && openDoorTarget(),

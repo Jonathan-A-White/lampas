@@ -18,6 +18,8 @@ import { forgetTrail } from '../../src/nav/lastRoute';
 import { forgetRead } from '../../src/nav/readerRequest';
 import { tutorTimings } from '../../src/services/tutor';
 import { getReading, stopReading } from '../../src/speech/readAloud';
+import { ROW_MS } from '../../src/copy/useCopyHold';
+import { stayDownPastLongPress } from '../../tests/support/finger-down';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { FakeRecognizer, result, stubRecognizer } from '../../tests/support/fake-recognizer';
 import { ENGLISH_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
@@ -46,6 +48,8 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
     stopReading();
     resetHandsFree();
     wake?.uninstall();
+    rowTimer?.mockRestore();
+    rowTimer = null;
     fake?.endAll({ status: 'answered', answer: { answer: answerText, words: [] } });
     vi.unstubAllGlobals();
   });
@@ -72,7 +76,7 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
   const spokenTexts = (): string[] => engine().spoken.map((s) => squash(s.text));
 
   /** Opens the app on `place` ('John 3', or a passage 'John 17:6-19') with the tutor answering `answer`. */
-  async function open(place: string, answer: string): Promise<void> {
+  async function open(place: string, answer: string, layout?: 'verse'): Promise<void> {
     const [reference, range] = place.split(':');
     const [name, chapter] = [reference.slice(0, reference.lastIndexOf(' ')), reference.slice(reference.lastIndexOf(' ') + 1)];
     const code = BOOKS.find((b) => b.name === name)?.code;
@@ -114,6 +118,7 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
     await setReaderView(from ? 'greek' : 'english');
     await setWeave('off');
     await db.settings.put({ key: 'handsFree', value: 'on' });
+    if (layout) await db.settings.put({ key: 'layout', value: layout });
     await seedHisWords();
     window.location.hash = `#/?b=${code}&c=${chapter}${from ? `&p=${from}&pt=${to}` : ''}`;
     render(<App />);
@@ -169,8 +174,30 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
   };
   const talkSheet = (): HTMLElement | null => queryTalkSheet();
 
+  // The row of a hold stays ROW_MS from its last touch and Hands-free's wake and recogniser take longer than that on the real clock, so the row's own timer is held back here (never fired) for as long as
+  // the scenario runs: it is only the row's three seconds that stand still, every other timer is the real one (the same hold-back features/steps/copy-hold.steps.tsx moves by hand).
+  let rowTimer: { mockRestore: () => void } | null = null;
+  async function heldTheRow(verse: number, end: string, said: string): Promise<void> {
+    rowTimer?.mockRestore();
+    const realSet = globalThis.setTimeout; // clock: only a timer set for ROW_MS is held back, the rest are the real ones
+    rowTimer = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: TimerHandler, ms?: number, ...args: unknown[]) =>
+      ms === ROW_MS ? 0 : realSet(fn, ms, ...args)) as unknown as typeof setTimeout); // clock: the row's three seconds do not pass
+    Object.defineProperty(window.navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.resolve() } });
+    const number = document.querySelector<HTMLElement>(`[data-reader] [data-verse="${verse}"] [data-verse-number]`);
+    if (!number) throw new Error(`no number for verse ${verse}`);
+    await stayDownPastLongPress(() => user.pointer({ keys: '[MouseLeft>]', target: number }));
+    await user.pointer({ keys: '[/MouseLeft]', target: number });
+    const row = async () => waitFor(() => document.querySelector<HTMLElement>('[data-copy-row]')!.querySelector('button') ?? Promise.reject(new Error('no row')));
+    await row();
+    const rowBox = document.querySelector<HTMLElement>('[data-copy-row]')!;
+    const button = await waitFor(() => within(rowBox).getByRole('button', { name: end, exact: true }));
+    await user.click(button);
+    await waitFor(() => expect(squash(document.querySelector('[data-copy-row] [role="status"]')?.textContent)).toBe(said));
+  }
+
   const given = 'Hands-free is On and {string} is open in English on a phone that speaks English and the tutor answers {string}';
   const passageGiven = 'Hands-free is On and {string} is open as a passage on a phone that speaks English and the tutor answers {string}';
+  const verseByVerseGiven = 'Hands-free is On and {string} is open in English verse by verse on a phone that speaks English and the tutor answers {string}';
   const says = 'he says {string} and is quiet for 1.5 seconds';
   const saysFollowUp = 'he says {string} with no wake word and is quiet for 1.5 seconds';
 
@@ -222,6 +249,33 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
       await waitFor(() => expect(talkSheet()).not.toBeNull());
     });
     Then('the Talk shows the question {string} and the answer {string}', async (_, question: string, answer: string) => {
+      const sheet = talkSheet();
+      if (!sheet) throw new Error('no Talk sheet');
+      await waitFor(() => expect(within(sheet).getByText(answer, { exact: false })).toBeTruthy());
+      expect(sheet.querySelector('[data-talk-q]')).toHaveTextContent(question);
+    });
+  });
+
+  Scenario("'ask' while the row of Isaiah 3:16-4:1 is up asks about the whole run, and the Talk holds it", ({ Given, And, When, Then }) => {
+    Given(verseByVerseGiven, (_, place: string, answer: string) => open(place, answer, 'verse'));
+    And('he has held the number of verse {int} and taken {string} on the row, which says {string}', (_, verse: number, end: string, said: string) => heldTheRow(verse, end, said));
+    When('he says the wake word', sayWake);
+    And(says, (_, words: string) => command(words));
+    And('the phone has said "Asking the tutor" and the answer', askedAndAnswered);
+    Then('the tutor was sent {string} about {string}', async (_, question: string, reference: string) => {
+      await waitFor(() => expect(asked()).toHaveLength(1));
+      expect(asked()[0].input.question).toBe(question);
+      expect(asked()[0].input.reference).toBe(reference);
+    });
+    When("he opens the tutor's Talk sheet", async () => {
+      await waitFor(() => expect(document.querySelector('[data-floating-tutor]')).not.toBeNull());
+      act(() => document.querySelector<HTMLElement>('[data-floating-tutor]')?.click());
+      await waitFor(() => expect(talkSheet()).not.toBeNull());
+    });
+    Then('the Talk sheet is open as {string}', async (_, name: string) => {
+      await waitFor(() => expect(queryTalkSheet(name)).not.toBeNull());
+    });
+    And('the Talk shows the question {string} and the answer {string}', async (_, question: string, answer: string) => {
       const sheet = talkSheet();
       if (!sheet) throw new Error('no Talk sheet');
       await waitFor(() => expect(within(sheet).getByText(answer, { exact: false })).toBeTruthy());
