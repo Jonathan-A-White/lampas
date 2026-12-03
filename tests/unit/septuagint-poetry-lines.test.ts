@@ -15,6 +15,20 @@ const laid = (code: string, greek: number, n: number): Chapter =>
 const isaiah = laid('isa', 6, 6);
 const psalm = laid('psa', 1, 1);
 const psalm3 = laid('psa', 3, 3);
+/** Lampas's Joel 2 as loadSeptuagintChapter joins it: Greek 2 and the verses of Greek 3 that answer Lampas 2, each numbered as Lampas numbers it (Greek 2:28-32 and 3:1-5 answer the same Lampas verses) */
+const joel = ((): Chapter => {
+  const files = [2, 3].map((g) => read<Chapter>(`tests/fixtures/lxx-poetry/joe/${g}.json`));
+  const verses = files.flatMap((file, i) =>
+    file.verses.flatMap((v) => (v.ref && v.ref !== 'none' && v.ref.book === 'jol' && v.ref.chapter === 2 ? [{ ...v, n: v.ref.verse, greek: { chapter: i + 2, verse: v.n } }] : [])),
+  );
+  return withSeptuagintLines({ ...files[0], verses: verses.sort((a, b) => a.n - b.n) }, fillChapter(read<Chapter>('public/data/jol/2.json')), 'jol', 2);
+})();
+/** Micah 5: Greek 5:14 and 5:15 both answer Lampas 5:15 */
+const micah = (() => {
+  const file = read<Chapter>('tests/fixtures/lxx-poetry/mic/5.json');
+  const verses = file.verses.map((v) => ({ ...v, greek: { chapter: 5, verse: v.n } }));
+  return withSeptuagintLines({ ...file, verses }, fillChapter(read<Chapter>('public/data/mic/5.json')), 'mic', 5);
+})();
 const verse = (chapter: Chapter, n: number): Verse => chapter.verses.find((v) => v.n === n)!;
 
 /** the lines of a verse in each place it is drawn: the English tab, the Greek tab, a Weave in the English order and a Weave in the Greek order */
@@ -86,6 +100,29 @@ describe('a Septuagint verse of poetry is drawn in lines in English, Greek and W
       expect(lines(verse(psalm3, 2))!.length).toBeGreaterThan(1);
     }
     expect(poetryLinesOf(verse(psalm3, 2))!.map((l) => l.indent)).toEqual([1, 2]);
+  });
+
+  it.each([
+    ['Joel 2:29', 29],
+    ['Joel 2:30', 30],
+    ['Joel 2:31', 31],
+    ['Joel 2:32', 32],
+  ] as const)('%s, answered by two Greek verses (Greek 2 and Greek 3), is in lines in the one that carries the BSB\'s lines and plain in the other (mw-u2w5klk.514)', (_name, n) => {
+    const answering = joel.verses.filter((v) => v.n === n);
+    expect(answering.length).toBe(2);
+    const laidIn = answering.filter((v) => english(v) !== null);
+    expect(laidIn.length).toBe(1);
+    // the verse of Greek 2 (Swete's own, the one the BSB's verse is) is the one
+    expect(laidIn[0].greek!.chapter).toBe(2);
+    for (const lines of [english, greek, weaveEnglish, weaveGreek]) expect(lines(laidIn[0])!.length).toBeGreaterThan(1);
+  });
+
+  it('shares nothing between two Greek verses that each hold the whole of a BSB verse: Micah 5:15 is in lines in one of its two (mw-u2w5klk.514)', () => {
+    const answering = micah.verses.filter((v) => v.ref !== 'none' && v.ref?.verse === 15);
+    expect(answering.length).toBe(2);
+    const laidIn = answering.filter((v) => english(v) !== null);
+    expect(laidIn.length).toBe(1);
+    for (const lines of [english, greek, weaveEnglish, weaveGreek]) expect(lines(laidIn[0])!.length).toBeGreaterThan(1);
   });
 
   it('leaves a chapter as it is when there is no Hebrew-side chapter to borrow from', () => {

@@ -256,7 +256,7 @@ export function withHeadings(chapter: Chapter, msb: Pick<Chapter, 'verses'> | nu
  * (by its `ref`, and `refs` when it answers several) whose English is set in lines (`l`, from the Berean table) is set in lines of its own, borrowed by proportion of the letters (septuagintPoetry, src/data/poetry.ts; docs/data.md
  * 'Poetry lines'): `l` at Brenton's chunks (the English tab, and a Weave in the English order) and `hl` at Swete's words (the Greek tab, and a Weave in the Greek order). Neither Swete nor Brenton marks poetry. Approximate:
  * Lampas has no link between a Septuagint word and a BSB one. A verse is left as running text when its English verse is prose, when no English chapter is there (`hebrew` null, a chapter that could not be fetched), when it has no
- * `ref`, or when another Greek verse answers the same Lampas verse (the Greek and the English divide it differently, so no proportion is right). A chapter with nothing to lay is returned as it is. (`hebrew` is Lampas's own chapter,
+ * `ref`, or when another Greek verse answers the same Lampas verse along with another (the Greek and the English divide it differently, so no proportion is right); two Greek verses that are each the whole of a Lampas verse give its lines to the nearer in length (repeats). A chapter with nothing to lay is returned as it is. (`hebrew` is Lampas's own chapter,
  * the Hebrew with the BSB's English.)
  */
 export function withSeptuagintLines(chapter: Chapter, hebrew: Pick<Chapter, 'verses'> | null, book: string, n: number): Chapter {
@@ -271,7 +271,7 @@ export function withSeptuagintLines(chapter: Chapter, hebrew: Pick<Chapter, 'ver
   for (const [at, group] of answered) {
     const english = englishOf(at);
     const lines = group.length > 1 && english ? borrowedLines([english]) : null;
-    if (lines && group.every((v) => own(v).length === 1)) sharedLines(group, lines).forEach((l, k) => shared.set(group[k], l));
+    if (lines && group.every((v) => own(v).length === 1)) (repeats(group, lines) ?? sharedLines(group, lines)).forEach((l, k) => shared.set(group[k], l));
   }
   const verses = chapter.verses.map((verse) => {
     const answers = own(verse);
@@ -287,6 +287,25 @@ export function withSeptuagintLines(chapter: Chapter, hebrew: Pick<Chapter, 'ver
     return laid ? { ...verse, ...laid } : verse;
   });
   return verses.some((v, i) => v !== chapter.verses[i]) ? { ...chapter, verses } : chapter;
+}
+
+/** How many times the BSB verse's letters the Greek verses of a group may have between them (in Brenton's English) before they are taken to be the verse said more than once, not one verse cut in two. */
+const REPEAT_RATIO = 1.5;
+
+/**
+ * Greek verses that each answer the whole of one Lampas verse (mw-u2w5klk.514): Joel 2:29-32 are Greek 2:29-32 and 3:2-5, Micah 5:15 is Greek 5:14 and 5:15, and the Greek and Lampas number them differently. A Psalm's title and the
+ * verse after it are one verse cut in two, their English about the BSB verse's length between them (sharedLines); here the Greek verses have more than REPEAT_RATIO times the BSB verse's letters between them, so each is taken for the
+ * verse and the one whose Brenton English is nearest the BSB verse's length (the first of two as near) carries its lines, the others none. One list of lines per verse of `group`; null when the group is not this (a verse
+ * with no English of Brenton's, or no more than the BSB's length between them), and sharedLines shares it.
+ */
+function repeats(group: readonly Verse[], lines: readonly BorrowedLine[]): BorrowedLine[][] | null {
+  if (!group.every((v) => v.e.length > 0)) return null;
+  const letters = (text: string): number => text.match(/\p{L}/gu)?.length ?? 0;
+  const size = group.map((v) => v.e.reduce((sum, c) => sum + letters(c.t), 0));
+  const whole = lines.reduce((sum, l) => sum + l.letters, 0);
+  if (size.reduce((a, b) => a + b, 0) <= REPEAT_RATIO * whole) return null;
+  const nearest = size.reduce((best, s, k) => (Math.abs(s - whole) < Math.abs(size[best] - whole) ? k : best), 0);
+  return group.map((_, k) => (k === nearest ? [...lines] : []));
 }
 
 /**
