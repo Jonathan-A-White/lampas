@@ -1478,6 +1478,10 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     expect(one.candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
     // the verbs' endings are not a name's: -σαν (Ἀναστήτωσαν), -ον (Κέκραξον), -α (Ἐνκαταλέλοιπα), -θην
     for (const verb of ['Ἀναστήτωσαν', 'Κέκραξον', 'Ἐνκαταλέλοιπα', 'Ἐλήμφθη', 'Ἐγενήθην']) expect(listed(verb, [], opening), verb).toEqual([]);
+    // a verb in -εις or -ῃς that opens a clause (Κατεπεποίθεις, Eze.16:15#1: the perfect, second person) is no name's nominative either (mw-u2w5klk.507); a name's -είς with its acute stays
+    for (const verb of ['Κατεπεποίθεις', 'Ἐπιθυμήσεις', 'Ἀποκτείνῃς', 'Ποιῇς']) expect(listed(verb, [], opening), verb).toEqual([]);
+    expect(listed('Ἰαβείς', [], opening)).toEqual(expect.arrayContaining([nfc('Ἰαβείς N-NSM')]));
+    expect(listed('Ἐλιοῦς', [], opening)).toEqual(expect.arrayContaining([nfc('Ἐλιοῦς N-NSM')]));
     // and the same ending with no capital in the way is read as before: nothing
     expect(listed('Ἐλιοῦς', [], { capital: () => false })).toEqual([]);
     // the same form mid-clause (a capital that is a name's) keeps every reading of the name, the verbs' endings still skipped
