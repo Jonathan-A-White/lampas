@@ -1,5 +1,6 @@
 {
   "reasons": {
+    "other-verse-30": "English whose Greek stands in the verse before: 30:17's 'and from them that persecute me' renders the καταδιωκόντων με of Swete's 30:16, which Brenton's 30:16 ends before (mw-u2w5klk.498).",
     "added-2-36": "Either Brenton adds it to make English of a Greek phrase ('away' of 'cast away', 'back', 'forth', 'aside', 'own', 'very', 'highly', 'round', 'because', 'cause', 'means', 'together', 'ever', 'thing') or the Greek word that renders it is a pair the aligner made to another English word, which the model pass does not move ('scorn' of 'laugh them to scorn', 'pieces' of 'dash them in pieces', 'afflict', 'chasten', 'enrich', 'tends', 'cheers', 'week' of 'the first day of the week', 'overlook', 'compassion', 'honored', 'fret' of 'fret not yourself'), each read against its verse (mw-u2w5klk.349.13).",
     "other-verse-2-36": "Greek that Swete's verse does not have: 15:2's 'have no need of my goodness' has no Greek in the verse as Swete has it (mw-u2w5klk.349.13); the neighbour-verse English of 16:3, 16:8, 33:16 and 33:19 stands at its Greek verse since LXX2012_SPLITS (mw-u2w5klk.349.208)."
   },
@@ -220,6 +221,18 @@
         ["29:11:become", "added-2-36"],
         ["29:11:compassion", "added-2-36"],
         ["29:13:praise", "added-2-36"]
+      ]
+    },
+    "30": {
+      "gaps": 0,
+      "model": 6,
+      "leftovers": [
+        ["30:3:make", "added-2-36"],
+        ["30:5:lord", "added-2-36"],
+        ["30:12:became", "added-2-36"],
+        ["30:13:man", "added-2-36"],
+        ["30:17:persecute", "other-verse-30"],
+        ["30:18:ashamed", "added-2-36"]
       ]
     },
     "31": {
