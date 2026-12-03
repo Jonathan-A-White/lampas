@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.493
+_2026-12-03_
+- Fixed: asking the tutor by voice while a copied passage that runs into the next chapter is shown now asks about the whole passage, not only the part in this chapter.
+
 ## 0.7.492
 _2026-12-03_
 - Fixed: reading the Septuagint in Greek order, a few dozen poetry verses (Psalm 150:6, parts of Job) no longer lose a line.

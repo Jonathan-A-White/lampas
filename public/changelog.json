@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.493",
+    "date": "2026-12-03",
+    "story": "mw-fnvjof.17.393",
+    "kind": "fixed",
+    "text": "asking the tutor by voice while a copied passage that runs into the next chapter is shown now asks about the whole passage, not only the part in this chapter."
+  },
+  {
     "version": "0.7.492",
     "date": "2026-12-03",
     "story": "mw-u2w5klk.513",
