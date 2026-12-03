@@ -15,6 +15,7 @@ import { stubChapterFetch } from '../support/chapter-fetch';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 
+const timeout = ASYNC_WAIT_MS;
 const chapterOf = (book: string, n: number) => ({ ...(JSON.parse(readFileSync(`public/data/${book}/${n}.json`, 'utf8')) as Chapter), translation: 'msb' }) as Chapter;
 const isaiah3 = chapterOf('isa', 3);
 const romans8 = chapterOf('rom', 8);
@@ -39,11 +40,11 @@ const hook = (book: string, n: number, chapter: Chapter) => renderHook(() => use
 /** Lets the voice read on until the reading is over or has gone on into another chapter. */
 async function readUntilDone(): Promise<void> {
   // the start is decided first (voiceDecision), so the reading is going a moment after the tap
-  await vi.waitFor(() => expect(getReading().status).not.toBe('idle'), { timeout: ASYNC_WAIT_MS });
+  await vi.waitFor(() => expect(getReading().status).not.toBe('idle'), { timeout });
   for (let i = 0; i < 400; i++) {
     const now = getReading();
     if (now.status === 'idle' || now.crossing) return;
-    await vi.waitFor(() => expect(synth.speaking || getReading().status === 'idle' || getReading().crossing !== null).toBe(true), { timeout: ASYNC_WAIT_MS });
+    await vi.waitFor(() => expect(synth.speaking || getReading().status === 'idle' || getReading().crossing !== null).toBe(true), { timeout });
     if (synth.speaking) synth.finishAll();
     await Promise.resolve();
   }
