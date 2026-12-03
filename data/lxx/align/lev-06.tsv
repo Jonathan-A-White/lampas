@@ -233,10 +233,10 @@ Lev.6:27	3	shall be	-		0.80
 Lev.6:27	4	whoever’s	-		0.80
 Lev.6:27	4	garment	16,17		0.80
 Lev.6:27	4	any	9		0.80
-Lev.6:27	5	shall have been	10		0.80
+Lev.6:27	5	shall have been	-		0.80
 Lev.6:27	6	whoever	18		0.80
 Lev.6:27	6	shall have	19		0.80
-Lev.6:27	7	sprinkled, shall be	-		0.80
+Lev.6:27	7	shall be	-		0.80
 Lev.6:27	8	the	-		0.80
 Lev.6:28	1	the	-		0.80
 Lev.6:28	1	earthen	2		0.80
@@ -338,3 +338,5 @@ Lev.6:17	fix	it	4		0.80
 Lev.6:17	fix	to them	6		0.80
 Lev.6:20	fix	they	-		0.80
 Lev.6:20	fix	his	7		0.80
+Lev.6:27	fix	shall have been sprinkled,	10		0.80
+Lev.6:27	fix	whoever shall have it sprinkled,	18,19,20,22		0.80
