@@ -2,8 +2,9 @@
 // .456, .464 and the first finding of .443). Each case is a word of the batches the bugs name; the lexicon is TBESG's rows as the real file writes them. A made-up reading is
 // `hidden`: still a candidate for a choice an earlier session wrote (applyChoices), not printed in the listing (pending.ts listingLines).
 import { describe, expect, it } from 'vitest';
-import { NOTE_NO_CANDIDATE, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
-import { completeReadings } from '../../scripts/lxx/complete';
+import { NOTE_NO_CANDIDATE, type BookResult, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
+import { completeReadings, shippedLemma } from '../../scripts/lxx/complete';
+import { joinChoices } from '../../scripts/lxx/release';
 import { applyChoices, readChoices } from '../../scripts/lxx/choices';
 import { listingLines } from '../../scripts/lxx/pending';
 import { readTbesg } from '../../scripts/lxx/tbesg';
@@ -68,7 +69,35 @@ describe('the listing offers the right lemma, not a made-up one (mw-u2w5klk.449)
     const word = complete('ἔφαγον', [cand('φαγεῖν', 'V-AAI-3P', { support: 11 })], {}, ['several analyses: for the model']);
     const out = applyChoices([word], readChoices('Tst.1:2#5\tV-AAI-3P\tφαγεῖν\t\n', 'tst-01.tsv'));
     expect(out.refused).toEqual([]);
-    expect(out.chosen.map((w) => `${w.lemma} ${w.morph} ${w.confidence}`)).toEqual([nfc('φαγεῖν V-AAI-3P 0.8')]);
+    // the row still settles its word, and ships the dictionary lemma (mw-u2w5klk.476): one verb, one lemma in the data
+    expect(out.chosen.map((w) => `${w.lemma} ${w.morph} ${w.confidence}`)).toEqual([nfc('ἐσθίω V-AAI-3P 0.8')]);
+  });
+
+  it('gives ἔφαγον one lemma, ἐσθίω, whether the row names φαγεῖν or ἐσθίω, in a word the listing completed or one it did not (mw-u2w5klk.476)', () => {
+    const completed = complete('ἔφαγον', [cand('φαγεῖν', 'V-AAI-3P', { support: 11 })], {}, ['several analyses: for the model']);
+    const raw: PendingWord = { ref: 'Tst.1:2#5', candidates: [cand('φαγεῖν', 'V-AAI-3P', { support: 11 })], notes: ['several analyses: for the model'] };
+    for (const word of [completed, raw]) {
+      for (const named of ['φαγεῖν', 'ἐσθίω']) {
+        const out = applyChoices([word], readChoices(`Tst.1:2#5\tV-AAI-3P\t${named}\t\n`, 'tst-01.tsv'));
+        expect(out.refused).toEqual([]);
+        expect(out.chosen.map((w) => `${w.lemma} ${w.morph} ${w.confidence}`)).toEqual([nfc('ἐσθίω V-AAI-3P 0.8')]);
+      }
+    }
+  });
+
+  it('gives a guess that names φαγεῖν the lemma ἐσθίω too, and leaves another verb as it was (mw-u2w5klk.476)', () => {
+    const word = complete('ἔφαγον', [cand('φαγεῖν', 'V-AAI-3P', { support: 11 })], {}, ['several analyses: for the model']);
+    const out = applyChoices([word], readChoices('Tst.1:2#5\tV-AAI-1S\tφαγεῖν\tguess\n', 'tst-01.tsv'));
+    expect(out.chosen.map((w) => `${w.lemma} ${w.morph} ${w.confidence}`)).toEqual([nfc('ἐσθίω V-AAI-1S 0.4')]);
+    expect(shippedLemma('ἐσθίω')).toBe(nfc('ἐσθίω'));
+    expect(shippedLemma('δεῖ')).toBe(nfc('δεῖ'));
+  });
+
+  it('ships a word layers 1 and 2 settled under TAGNT’s φαγεῖν as ἐσθίω too, the release’s one join (mw-u2w5klk.476)', () => {
+    const derived = { ref: 'Tst.1:2#5', lemma: nfc('φαγεῖν'), morph: 'V-AAI-3P', layer: 1 as const, confidence: 1, candidates: [], notes: [] };
+    const result = { derived: [derived], pending: [], words: [{ ref: 'Tst.1:2#5' }] } as unknown as BookResult;
+    const joined = joinChoices(result, new Map());
+    expect(joined.rows.map((w) => w.lemma)).toEqual([nfc('ἐσθίω')]);
   });
 
   it('lists ἐπέχω V-2AAS-1P for ἐπίσχωμεν and hides ἐπίσχω and the form ἐπώχατο Morpheus gives as a lemma (Jdg.20:28#34, .446)', () => {
