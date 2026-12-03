@@ -5,7 +5,7 @@
 // one, and the bar takes `SWIPE_AWAY_CLASS` so the browser leaves a drag on it to the page (no scrolling starts on it).
 import { type PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 
-/** A swipe is at least this far (px) and finished within this long (ms): the one measure of the chapter swipe (src/reader/useChapterSwipe.ts re-exports them) and of the swipe away. PROVISIONAL. */
+/** A swipe is at least this far (px) and finished within this long (ms): the one measure of the chapter swipe (src/reader/useChapterSwipe.ts re-exports them) and of the swipe away. */
 export const SWIPE_MIN_PX = 60;
 export const SWIPE_MAX_MS = 600;
 
