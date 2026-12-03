@@ -1447,6 +1447,100 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
     });
   });
 
+  describe('completeReadings: the verbs II of the Septuagint listing: irregular future passives, the -αι aorist infinitive and the Aeolic optative (mw-u2w5klk.498)', () => {
+    const row = (n: number, lemma: string, pos: string): string => `G${9500 + n}\tG${9500 + n} =\tG${9500 + n}\t${lemma}\tx\tG:${pos}\tgloss\t`;
+    const lexicon = readTbesg(
+      [
+        'λύω', 'λαμβάνω', 'ἀναλαμβάνω', 'ὁράω', 'ὑπεροράω', 'ἐπιτίθημι', 'προστίθημι', 'ἐκχέω', 'συγχέω', 'ἀποστέλλω', 'ἐκφέρω', 'ἀποφέρω', 'ἀναφέρω', 'ἐπισκέπτομαι', 'ἀπορρίπτω', 'διαρρήγνυμι',
+        'ἐξίστημι', 'ὑφίστημι', 'ἀποκαθίστημι', 'ἐπιβαίνω', 'κτάομαι', 'ἐξηγέομαι', 'ἐξιλάσκομαι', 'πορεύομαι', 'περιπατέω', 'σφάλλω', 'θηρεύω', 'ὄλλυμι', 'ἀπωθέω', 'ἔρχομαι', 'γινώσκω', 'σβέννυμι',
+        'ἐμπίμπλημι', 'ἀναμιμνήσκω', 'ἐπιστηρίζω', 'συμπλέκω', 'ἐκβάλλω', 'διδάσκω', 'θάπτω', 'ἀποσβέννυμι', 'τήκω',
+      ]
+        .map((lemma, i) => row(i, lemma, 'V'))
+        .join('\n'),
+    );
+    const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+    const listed = (form: string): string[] => {
+      const word = { ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+      return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+    };
+
+    it('reads the future passive of a verb whose present has another stem (mw-u2w5klk.496): ὀφθήσεται, ληφθήσεται, ἐπιτεθήσεται, ἐκχυθήσεται, ἀναληφθήσεται', () => {
+      expect(listed('ὀφθήσεται')).toContain(nfc('ὁράω V-FPI-3S'));
+      expect(listed('ὑπεροφθήσεται')).toContain(nfc('ὑπεροράω V-FPI-3S'));
+      expect(listed('ληφθήσεται')).toContain(nfc('λαμβάνω V-FPI-3S'));
+      expect(listed('ἀναληφθήσεται')).toContain(nfc('ἀναλαμβάνω V-FPI-3S'));
+      expect(listed('ἐπιτεθήσεται')).toContain(nfc('ἐπιτίθημι V-FPI-3S'));
+      expect(listed('ἐκχυθήσεται')).toContain(nfc('ἐκχέω V-FPI-3S'));
+      expect(listed('συγχυθήσονται')).toContain(nfc('συγχέω V-FPI-3P'));
+      expect(listed('ἀποσταλήσεται')).toContain(nfc('ἀποστέλλω V-2FPI-3S'));
+    });
+
+    it('reads the future passive of a compound with its prefix joined: ἐξενεχθήσεσθε, ἀπενεχθήσονται, ἀνενεχθήσεται, ἀποσβεσθήσεται, ἐνπλησθήσονται, ἐκβληθήσεται, ἐνπλακήσονται', () => {
+      expect(listed('ἐξενεχθήσεσθε')).toContain(nfc('ἐκφέρω V-FPI-2P'));
+      expect(listed('ἀπενεχθήσονται')).toContain(nfc('ἀποφέρω V-FPI-3P'));
+      expect(listed('ἀνενεχθήσεται')).toContain(nfc('ἀναφέρω V-FPI-3S'));
+      expect(listed('ἀποσβεσθήσεται')).toContain(nfc('ἀποσβέννυμι V-FPI-3S'));
+      expect(listed('ἐνπλησθήσονται')).toContain(nfc('ἐμπίμπλημι V-FPI-3P'));
+      expect(listed('ἐκβληθήσεται')).toContain(nfc('ἐκβάλλω V-FPI-3S'));
+      expect(listed('συνπλακήσονται')).toContain(nfc('συμπλέκω V-2FPI-3P'));
+    });
+
+    it('reads the second future passive of a verb whose present has another stem: ἀποριφήσονται, διαρραγήσονται, ταφήσεται, τακήσεται', () => {
+      expect(listed('ἀποριφήσονται')).toContain(nfc('ἀπορρίπτω V-2FPI-3P'));
+      expect(listed('διαρραγήσονται')).toContain(nfc('διαρρήγνυμι V-2FPI-3P'));
+      expect(listed('ταφήσεται')).toContain(nfc('θάπτω V-2FPI-3S'));
+      expect(listed('τακήσεται')).toContain(nfc('τήκω V-2FPI-3S'));
+    });
+
+    it('reads the future passive of a deponent as the passive deponent too: ἐπισκεφθήσεται is ἐπισκέπτομαι V-FPI and V-FOI', () => {
+      const got = listed('ἐπισκεφθήσεται');
+      expect(got).toContain(nfc('ἐπισκέπτομαι V-FPI-3S'));
+      expect(got).toContain(nfc('ἐπισκέπτομαι V-FOI-3S'));
+    });
+
+    it('reads the middle future of a verb in -ημι, -βαίνω and a contract deponent: ἐκστήσονται, ὑποστήσεται, προσθήσεσθε, ἐπιβήσονται, κτήσονται, ἐξηγήσονται', () => {
+      expect(listed('ἐκστήσονται')).toContain(nfc('ἐξίστημι V-FMI-3P'));
+      expect(listed('ὑποστήσεται')).toContain(nfc('ὑφίστημι V-FMI-3S'));
+      expect(listed('ἀποκαταστήσονται')).toContain(nfc('ἀποκαθίστημι V-FMI-3P'));
+      expect(listed('προσθήσεσθε')).toContain(nfc('προστίθημι V-FMI-2P'));
+      expect(listed('ἐπιβήσονται')).toContain(nfc('ἐπιβαίνω V-FMI-3P'));
+      expect(listed('κτήσονται')).toContain(nfc('κτάομαι V-FMI-3P'));
+      expect(listed('ἐξηγήσονται')).toContain(nfc('ἐξηγέομαι V-FMI-3P'));
+    });
+
+    it('reads the first aorist infinitive with no candidate (mw-u2w5klk.472): ἐξίλασαι (Lev.9:7#22) is ἐξιλάσκομαι V-AAN and V-AMM-2S, περιπατῆσαι, σφάλαι', () => {
+      const got = listed('ἐξίλασαι');
+      expect(got).toContain(nfc('ἐξιλάσκομαι V-AAN'));
+      expect(got).toContain(nfc('ἐξιλάσκομαι V-AMM-2S'));
+      expect(listed('περιπατῆσαι')).toContain(nfc('περιπατέω V-AAN'));
+      expect(listed('θηρεῦσαι')).toContain(nfc('θηρεύω V-AAN'));
+      expect(listed('σφάλαι')).toContain(nfc('σφάλλω V-AAN'));
+    });
+
+    it('reads the perfect second person singular in -σαι: πεπόρευσαι is πορεύομαι V-RNI-2S', () => {
+      expect(listed('πεπόρευσαι')).toContain(nfc('πορεύομαι V-RNI-2S'));
+    });
+
+    it('offers no aorist infinitive to a form that is none: ἐξιλάσκομαι, λύω', () => {
+      expect(listed('ἐξιλάσκομαι').some((x) => x.includes('AAN'))).toBe(false);
+      expect(listed('λύω').some((x) => x.includes('AAN'))).toBe(false);
+    });
+
+    it('reads the Aeolic optative -σαισαν (mw-u2w5klk.475): θηρεύσαισαν (Job.18:7#1), ὀλέσαισαν, περιπατήσαισαν are V-AAO-3P; ἀπώσειεν is ἀπωθέω V-AAO-3S', () => {
+      expect(listed('θηρεύσαισαν')).toContain(nfc('θηρεύω V-AAO-3P'));
+      expect(listed('ὀλέσαισαν')).toContain(nfc('ὄλλυμι V-AAO-3P'));
+      expect(listed('περιπατήσαισαν')).toContain(nfc('περιπατέω V-AAO-3P'));
+      expect(listed('ἀπώσειεν')).toContain(nfc('ἀπωθέω V-AAO-3S'));
+    });
+
+    it('reads the second aorist optative: ἴδοισαν (Job.21:20#1) is ὁράω V-2AAO-3P, ἔλθοισαν ἔρχομαι, γνοίη γινώσκω V-2AAO-3S, γνῴην V-2AAO-1S', () => {
+      expect(listed('ἴδοισαν')).toContain(nfc('ὁράω V-2AAO-3P'));
+      expect(listed('ἔλθοισαν')).toContain(nfc('ἔρχομαι V-2AAO-3P'));
+      expect(listed('γνοίη')).toContain(nfc('γινώσκω V-2AAO-3S'));
+      expect(listed('γνῴην')).toContain(nfc('γινώσκω V-2AAO-1S'));
+    });
+  });
+
   describe('words already chosen keep their rows', () => {
     const pendingOf = (ref: string, lemma: string, morph: string) => ({ ref, candidates: [{ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['a rule'] }], notes: ['not in the New Testament: for the parser'] });
 
