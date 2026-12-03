@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.485
+_2026-12-03_
+- Fixed: a few dozen Septuagint words (for example in Exodus 28 and Psalm 48) are filed under their real dictionary word instead of a made-up hyphenated one.
+
 ## 0.7.483
 _2026-12-03_
 - New: The Christian | Jewish book order is now a setting beside Verse numbers, and holding the book name at the top of the Reader switches it.
