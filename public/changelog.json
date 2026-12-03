@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.486",
+    "date": "2026-12-03",
+    "story": "mw-fnvjof.17.383",
+    "kind": "fixed",
+    "text": "Copying or listening to a section that runs over a chapter end, like Isaiah 3:16-4:1, now takes the whole section."
+  },
+  {
     "version": "0.7.485",
     "date": "2026-12-03",
     "story": "mw-u2w5klk.494",
