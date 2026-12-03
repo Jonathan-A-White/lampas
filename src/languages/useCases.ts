@@ -361,6 +361,7 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   'ask-for-book': 'Ask for a book: his Logos library, no language in it',
   'ask-for-more': 'Ask for more: the request flow',
   'audio-bible': 'Listen in Audible: an English audio Bible',
+  'book-order': 'the order the books are listed in, Christian or Jewish: navigation, the same for every book',
   'chapter-nav': 'next and previous chapter: navigation, the same for every book',
   'chapter-picker': 'the 66 books: navigation',
   'chapter-swipe': 'swiping between chapters: navigation',
