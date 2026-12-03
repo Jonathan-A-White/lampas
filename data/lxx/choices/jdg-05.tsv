@@ -357,7 +357,7 @@ Jdg.18:13#5	N-GSM	Ἐφραίμ		0.80
 Jdg.18:13#7	V-2AAI-3P	ἔρχομαι		0.80	
 Jdg.18:13#10	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
 Jdg.18:14#5	N-NPM	ἀνήρ		0.80	
-Jdg.18:14#7	V-RMP-NPM	πορεύομαι	unsure	0.50	model: unsure
+Jdg.18:14#7	V-RNP-NPM	πορεύομαι	unsure	0.50	model: unsure
 Jdg.18:14#8	V-ADN	κατασκέπτομαι		0.80	
 Jdg.18:14#11	N-ASF	Λάισα	guess	0.40	guess: the model answered with no candidates
 Jdg.18:14#17	P-GPM	αὐτός		0.80	

@@ -181,7 +181,7 @@ Jdg.8:29#5	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candida
 Jdg.8:29#10	P-GSM	αὐτός		0.80	
 Jdg.8:30#2	T-DSM	ὁ		0.80	
 Jdg.8:30#3	N-DSM	Γεδεών		0.80	
-Jdg.8:30#7	V-RMP-NPM	ἐκπορεύομαι	unsure	0.50	model: unsure
+Jdg.8:30#7	V-RNP-NPM	ἐκπορεύομαι	unsure	0.50	model: unsure
 Jdg.8:30#10	P-GSM	αὐτός		0.80	
 Jdg.8:30#12	N-NPF	γυνή		0.80	
 Jdg.8:30#15	P-DSM	αὐτός		0.80	

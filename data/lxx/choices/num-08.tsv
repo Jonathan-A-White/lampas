@@ -667,7 +667,7 @@ Num.31:27#6	A-ASN	μέσος		0.80
 Num.31:27#16	A-ASN	μέσος		0.80	
 Num.31:28#2	V-FAI-2P	ἀφαιρέω		0.80	
 Num.31:28#3	N-ASN	τέλος		0.80	
-Num.31:28#11	V-RMP-GPM	ἐκπορεύω	unsure	0.50	model: unsure
+Num.31:28#11	V-RNP-GPM	ἐκπορεύομαι	unsure	0.50	model: unsure
 Num.31:28#18	A-GPM	πεντακόσιοι	unsure	0.50	model: unsure
 Num.31:28#36	T-GPF	ὁ		0.80	
 Num.31:28#37	N-GPF	αἴξ		0.80	
@@ -697,7 +697,7 @@ Num.31:35#7	R-NPF	ὅς, ἥ		0.80
 Num.31:36#3	T-NSN	ὁ		0.80	
 Num.31:36#4	N-NSN	ἡμίσευμα		0.80	
 Num.31:36#7	T-GPM	ὁ		0.80	
-Num.31:36#8	V-RMP-GPM	ἐκπορεύω	unsure	0.50	model: unsure
+Num.31:36#8	V-RNP-GPM	ἐκπορεύομαι	unsure	0.50	model: unsure
 Num.31:36#17	A-NPF	τριακόσιοι		0.80	
 Num.31:36#24	A-NPM	πεντακόσιοι		0.80	
 Num.31:37#3	T-NSN	ὁ		0.80	

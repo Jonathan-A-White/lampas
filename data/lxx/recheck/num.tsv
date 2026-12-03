@@ -284,7 +284,7 @@ Num.30:8#25	V-AMI-3S	ὁρίζω	unsure	0.50	model: unsure
 Num.31:4#1	A-NPM	χίλιοι	unsure	0.50	model: unsure
 Num.31:6#17	N-GSM	Ἐλεάζαρ		0.80	
 Num.31:21#26	T-DSM	ὁ		0.80	
-Num.31:36#8	V-RMP-GPM	ἐκπορεύω	unsure	0.50	model: unsure
+Num.31:36#8	V-RNP-GPM	ἐκπορεύομαι	unsure	0.50	model: unsure
 Num.31:39#9	N-NSN	τέλος	unsure	0.50	model: unsure
 Num.31:41#7	T-ASN	ὁ		0.80	
 Num.31:41#17	T-DSM	ὁ		0.80	
