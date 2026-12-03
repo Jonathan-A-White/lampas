@@ -162,3 +162,13 @@ Feature: The row a hold on a verse number draws
     When he holds the number of verse 1
     Then the row says "Copied Isaiah 4:1"
     And the row offers, in order, "Verse", "Chapter" and "Share"
+
+  # mw-fnvjof.17.388: the question mark asked while that row is up asks about the whole run, not this chapter's part
+  Scenario: The question mark tapped while a row that runs into the next chapter is up opens the Talk on the whole run
+    Given Lampas is opened on Isaiah 3 in Verse by verse layout
+    When he holds the number of verse 16
+    And he taps "Pericope" on the row
+    And the row says "Copied Isaiah 3:16-4:1"
+    And he taps the question mark
+    Then the Talk sheet is open as "Talk about Isaiah 3:16-4:1"
+    And the row is gone

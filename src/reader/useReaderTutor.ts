@@ -7,9 +7,9 @@
 // callback reads) is the Reader's, and this hook keeps it current.
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Chapter, Verse } from '../data/chapter';
+import { loadChapter, type Chapter, type Verse } from '../data/chapter';
 import { listTurns, talkRef } from '../data/repositories';
-import { passageVerse, rangeOf } from '../data/passage';
+import { passageVerse, rangeOf, withOnward, type Pericope } from '../data/passage';
 import type { OpenChapter } from '../data/readerChapter';
 import { publish } from '../events/bus';
 import { pendingReturn, takeReturn, watchReturn, type ReaderRequest } from '../nav/readerRequest';
@@ -46,7 +46,7 @@ export interface ReaderTutor {
   askAboutNewWord(ask: NewWordAsk): void;
   openQuiz(): void;
   /** the Talk sheet opens on the run of verses `first` to `last` (the range a hold on a verse number copied, mw-5r3p30.1074): its talk holds the whole range */
-  askAboutRange(first: number, last: number): void;
+  askAboutRange(first: number, last: number, across?: { chapter: number; to: number }): void;
   /** What the tutor is asked about now: the talk the open sheet is on, else what is on screen: the verse or passage the Verse view shows (the whole range, John 17:6-19, not only its chapter), the range a hold
    * copied, the verse selected, else the chapter. The one function every way into the tutor takes its scope from (the floating ?, Hands-free's 'ask'); null while the chapter is not here. */
   scopeOnScreen(about: OnScreen): TalkScope | null;
@@ -59,7 +59,7 @@ export interface ReaderTutor {
 /** What is on the Reader's screen that the tutor is asked about: the unit the Verse view shows (a verse, or a passage as one Verse with `to`), the range a hold on a verse number copied, the selected verse. */
 export interface OnScreen {
   unit: Verse | undefined;
-  range: { first: number; last: number } | null;
+  range: { first: number; last: number; across?: { chapter: number; to: number } } | null;
   selected: number | null;
 }
 
@@ -180,12 +180,25 @@ export function useReaderTutor(open: OpenChapter, chapter: Chapter | null, talk:
   );
   // Quiz me: the quiz about the unit the view shows is begun when it has no turn yet and nothing is on its way; the button then says Continue.
   const askAboutRange = useCallback(
-    (first: number, last: number) => {
+    (first: number, last: number, across?: { chapter: number; to: number }) => {
       const range = chapter ? rangeOf(chapter.verses, first, last, '') : undefined;
-      if (!range || range.last === range.first) return setTalkAbout(first);
-      setQuizUnit(null);
-      setPassageUnit(passageVerse(range));
-      setTalkAboutRaw(range.first);
+      if (!chapter || !range || (range.last === range.first && !across)) return setTalkAbout(first);
+      const open = (passage: typeof range) => {
+        setQuizUnit(null);
+        setPassageUnit(passageVerse(passage));
+        setTalkAboutRaw(passage.first);
+      };
+      if (!across) return open(range);
+      // a range that runs on into later chapters (Isaiah 3:16-4:1): their verses are fetched, the sheet opening on the whole run (the part of this chapter alone if one cannot be had)
+      void (async () => {
+        const parts: Pericope['parts'] = [];
+        for (let c = chapter.chapter + 1; c <= across.chapter; c++) {
+          const later = await loadChapter(chapter.code, c).catch(() => null);
+          if (!later) break;
+          parts.push({ chapter: c, verses: later.verses.filter((v) => c < across.chapter || v.n <= across.to) });
+        }
+        open(withOnward(range, parts));
+      })();
     },
     [chapter, setTalkAbout],
   );
@@ -208,7 +221,7 @@ export function useReaderTutor(open: OpenChapter, chapter: Chapter | null, talk:
         setQuizUnit(null);
         setPassageUnit(about.unit);
         setTalkAboutRaw(about.unit.n);
-      } else if (!about.unit && about.range && about.range.last > about.range.first) askAboutRange(about.range.first, about.range.last);
+      } else if (!about.unit && about.range && (about.range.last > about.range.first || about.range.across)) askAboutRange(about.range.first, about.range.last, about.range.across);
       else setTalkAbout(about.unit?.n ?? about.range?.first ?? about.selected);
     },
     [askAboutRange, setTalkAbout],
