@@ -1,14 +1,18 @@
-// Choose a book marks the Tanakh's seams in the Jewish order (mw-fnvjof.17.376): a stitch mark on each book at a seam, a note when it is tapped, the seam chapters marked in the grid, the notes in the (i) blurb.
+// Choose a book marks the Tanakh's seams in the Jewish order (mw-fnvjof.17.376): a stitch mark on each book at a seam, a note when it is tapped, the seam chapters marked in the grid. The (i) blurb is in Settings (tests/unit/book-order-setting.test.tsx).
 import '@testing-library/react/dont-cleanup-after-each';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChapterPicker } from '../../src/ChapterPicker';
-import { SEAMS } from '../../src/data/canonOrder';
+import { bookOrderSetting } from '../../src/settings/definitions/bookOrder';
+import { setSetting } from '../../src/settings/store';
 import { stubChapterFetch } from '../support/chapter-fetch';
 
 const current = { book: 'rom', chapter: 8, title: 'Romans 8' };
 const SEAM_BOOKS = ['deu', 'jos', 'mal', 'psa', '2ch', 'mat'];
+
+/** Settings > Reading > Book order, set as the row or a long press on the Reader's title sets it: the picker follows. */
+const setOrder = (order: 'christian' | 'jewish') => act(() => setSetting(bookOrderSetting, order));
 
 function open() {
   render(<ChapterPicker current={current} onClose={vi.fn()} />);
@@ -31,24 +35,22 @@ describe('the seams in Choose a book', () => {
   });
 
   it('Jewish order marks Deuteronomy, Joshua, Malachi, Psalms, 2 Chronicles and Matthew', async () => {
-    const user = userEvent.setup();
     open();
-    await user.click(screen.getByRole('button', { name: 'Jewish' }));
+    await setOrder('jewish');
     expect(marks()).toEqual(SEAM_BOOKS);
   });
 
   it('a search lists its matches without marks or notes; Christian again shows none', async () => {
-    const user = userEvent.setup();
     open();
-    await user.click(screen.getByRole('button', { name: 'Jewish' }));
-    await user.click(screen.getByRole('button', { name: 'Christian' }));
+    await setOrder('jewish');
+    await setOrder('christian');
     expect(marks()).toEqual([]);
   });
 
   it('a tap on a mark shows the seam\'s one-line note under the row, and a second tap puts it away', async () => {
     const user = userEvent.setup();
     open();
-    await user.click(screen.getByRole('button', { name: 'Jewish' }));
+    await setOrder('jewish');
     const row = document.querySelector('[data-book-row="jos"]') as HTMLElement;
     const mark = within(row).getByRole('button', { name: /Joshua 1.*Deuteronomy 34|Deuteronomy 34.*Joshua 1/ });
     expect(mark).toHaveAttribute('aria-expanded', 'false');
@@ -65,7 +67,7 @@ describe('the seams in Choose a book', () => {
   it('Psalms\' mark names Psalm 1:2 and day and night', async () => {
     const user = userEvent.setup();
     open();
-    await user.click(screen.getByRole('button', { name: 'Jewish' }));
+    await setOrder('jewish');
     const row = document.querySelector('[data-book-row="psa"]') as HTMLElement;
     await user.click(within(row).getByRole('button', { name: /seam/i }));
     expect(screen.getByRole('note')).toHaveTextContent('Psalm 1:2');
@@ -75,7 +77,7 @@ describe('the seams in Choose a book', () => {
   it('the grid marks the seam chapters of the book and says the note above them', async () => {
     const user = userEvent.setup();
     open();
-    await user.click(screen.getByRole('button', { name: 'Jewish' }));
+    await setOrder('jewish');
     const cases: Array<[string, string, number[]]> = [
       ['deu', 'Deuteronomy', [34]],
       ['jos', 'Joshua', [1]],
@@ -103,17 +105,9 @@ describe('the seams in Choose a book', () => {
     expect(document.querySelector('[data-seam-chapter]')).toBeNull();
     expect(screen.queryByRole('note')).toBeNull();
     await user.click(screen.getByRole('button', { name: /Books/ }));
-    await user.click(screen.getByRole('button', { name: 'Jewish' }));
+    await setOrder('jewish');
     await user.click(document.querySelector('[data-book="gen"]') as HTMLElement);
     await screen.findByRole('group', { name: /chapters$/ });
     expect(document.querySelector('[data-seam-chapter]')).toBeNull();
-  });
-
-  it('the (i) blurb lists every seam\'s note', async () => {
-    const user = userEvent.setup();
-    open();
-    await user.click(screen.getByRole('button', { name: /About the two orders/ }));
-    const blurb = screen.getByRole('dialog', { name: /Jewish order/ });
-    for (const s of SEAMS) expect(blurb).toHaveTextContent(s.note);
   });
 });
