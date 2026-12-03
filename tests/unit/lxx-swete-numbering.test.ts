@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../../src/data/db';
-import { loadChapter } from '../../src/data/chapter';
+import { loadChapter, type VerseRef } from '../../src/data/chapter';
 import { setSetting } from '../../src/settings/store';
 import { septuagintSetting } from '../../src/settings/definitions/septuagint';
 import { stubChapterFetch } from '../support/chapter-fetch';
@@ -69,6 +69,8 @@ const joel = (): ReturnType<typeof buildLxxBook> => {
   return buildLxxBook({ code: 'joe', words, translit: new Map(words.map((w) => [w.line, 'logos'])), annotations }, maps, COUNTS);
 };
 
+const refOfVerse = (v: { ref?: unknown }): string => (typeof v.ref === 'object' && v.ref !== null ? `${(v.ref as VerseRef).book} ${(v.ref as VerseRef).chapter}:${(v.ref as VerseRef).verse}` : String(v.ref));
+
 describe('Joel 3 with the Septuagint on', () => {
   beforeEach(async () => {
     await db.open();
@@ -90,12 +92,11 @@ describe('Joel 3 with the Septuagint on', () => {
   it('is the Greek 3:1-5, each at its English verse', async () => {
     const chapter = await loadChapter('jol', 3);
     expect(chapter).toMatchObject({ code: 'jol', chapter: 3, lang: 'grc' });
-    expect(chapter.verses.map((v) => v.ref.verse)).toEqual([1, 2, 3, 4, 5]);
-    expect(chapter.verses.every((v) => v.ref.chapter === 3)).toBe(true);
+    expect(chapter.verses.map((v) => refOfVerse(v))).toEqual(['jol 3:1', 'jol 3:2', 'jol 3:3', 'jol 3:4', 'jol 3:5']);
   });
 
   it('leaves Joel 2 the Greek 2:28-32 alone, with none of the Greek 3:1-5 beside them again', async () => {
     const chapter = await loadChapter('jol', 2);
-    expect(chapter.verses.map((v) => v.ref.verse)).toEqual([28, 29, 30, 31, 32]);
+    expect(chapter.verses.map((v) => refOfVerse(v))).toEqual(['jol 2:28', 'jol 2:29', 'jol 2:30', 'jol 2:31', 'jol 2:32']);
   });
 });
