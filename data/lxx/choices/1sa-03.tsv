@@ -347,7 +347,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.13:18#13	V-PAP-NSF	ἐπιβλέπω		0.80	
 1Sa.13:18#15	N-GSF	Γαβεέ	guess	0.40	guess: the model answered with no candidates
 1Sa.13:18#19	N-ASF	Γαί	unsure	0.50	model: unsure
-1Sa.13:18#21	N-ASF	Σαμείν	guess	0.40	guess: the model answered with no candidates
 1Sa.13:19#5	V-IPI-3S	εὑρίσκω		0.80	
 1Sa.13:19#9	N-GSM	Ἰσραήλ		0.80	
 1Sa.13:19#11	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	

@@ -16,7 +16,6 @@ Rut.1:2#17	N-GSF	Βαιθλέεμ		0.80
 Rut.1:2#19	N-GSM	Ἰουδά	unsure	0.50	model: unsure
 Rut.1:2#24	N-GSM	Μωάβ		0.80	
 Rut.1:3#3	N-NSM	Ἀβειμέλεχ		0.80	
-Rut.1:3#7	N-GSF	Νωεμείν	guess	0.40	guess: the model answered with no candidates
 Rut.1:4#2	V-2AAI-3P	λαμβάνω		0.80	
 Rut.1:4#3	F-3DPM	ἑαυτοῦ		0.80	
 Rut.1:4#5	N-APF	Μωαβεῖτις	guess	0.40	guess: the model answered with no candidates
@@ -110,7 +109,6 @@ Rut.1:22#11	V-PAP-NSF	ἐπιστρέφω		0.80
 Rut.1:22#14	N-GSM	Μωάβ		0.80	
 Rut.1:22#17	V-AOI-3P	παραγίγνομαι	unsure	0.50	model: unsure
 Rut.1:22#19	N-ASF	Βαιθλέεμ		0.80	
-Rut.2:1#3	N-DSF	Νωεμείν	guess	0.40	guess: the model answered with no candidates
 Rut.2:1#5	A-NSM	γνώριμος		0.80	
 Rut.2:1#13	N-DSF	ἰσχύς		0.80	
 Rut.2:1#17	N-GSM	Ἀβειμέλεχ		0.80	
@@ -487,7 +485,6 @@ Rut.4:17#3	P-GSM	αὐτός	unsure	0.50	model: unsure
 Rut.4:17#4	T-NPF	ὁ		0.80	
 Rut.4:17#5	N-NPF	γείτων	guess	0.40	guess: the model chose outside the candidates
 Rut.4:17#6	N-ASN	ὄνομα		0.80	
-Rut.4:17#11	N-DSF	Νωεμείν	guess	0.40	guess: the model answered with no candidates
 Rut.4:17#14	T-ASN	ὁ		0.80	
 Rut.4:17#15	N-ASN	ὄνομα		0.80	
 Rut.4:17#16	P-GSM	αὐτός		0.80	

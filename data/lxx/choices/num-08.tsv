@@ -561,7 +561,6 @@ Num.31:8#4	N-GSM	Μαδιάν	unsure	0.50	model: unsure
 Num.31:8#7	T-DPM	ὁ		0.80	
 Num.31:8#8	N-DPM	τραυματίας		0.80	
 Num.31:8#9	P-GPM	αὐτός		0.80	
-Num.31:8#12	N-ASM	Εὐείν	guess	0.40	guess: the model answered with no candidates
 Num.31:8#15	N-ASM	Σουρ		0.80	
 Num.31:8#26	N-APM	βασιλεύς		0.80	
 Num.31:8#27	N-GSM	Μαδιάν		0.80	
