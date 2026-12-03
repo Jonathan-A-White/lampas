@@ -873,7 +873,8 @@ function joinedCompound(lemma: string, lexicon: Lexicon): string | undefined {
   const m = /^([^-]+)-([^-]+)$/.exec(lemma.normalize('NFC'));
   if (!m) return undefined;
   const prefix = bareOf(m[1]);
-  const verb = bareOf(m[2]);
+  // Morpheus writes ἐραυνάω for TBESG's ἐρευνάω (ἐκ-ἐραυνάω is ἐξερευνάω)
+  const verb = bareOf(m[2]).replace(/^ερα(υν)/, 'ερε$1');
   const rough = m[2].normalize('NFD').slice(0, 3).includes('\u0314');
   for (const f of compoundForms(prefix, verb, rough)) {
     const lemmaOf = verbOf(lexicon, f);
