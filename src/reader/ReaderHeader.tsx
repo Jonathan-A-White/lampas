@@ -4,6 +4,8 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { SourceLanguage } from '../data/chapter';
 import { chooseReaderLanguage, type ReaderLanguage, type ReaderView, type Weave } from '../data/repositories';
+import { getOtOrder, type OtOrder } from '../data/canonOrder';
+import { bookOrderSetting } from '../settings/definitions/bookOrder';
 import { weaveOrderSetting } from '../settings/definitions/weaveOrder';
 import type { WeaveOrder } from '../settings/definitions/weaveOrder';
 import { setSetting } from '../settings/store';
@@ -13,6 +15,8 @@ import { ReadFromButton } from '../speech/ReadControls';
 import { ReaderMenu } from './ReaderMenu';
 
 const TOAST_MS = 2500;
+/** What a long press on the title says the Old Testament's book order is now (mw-fnvjof.17.385). */
+export const BOOK_ORDER_NAME: Record<OtOrder, string> = { christian: 'Christian book order', jewish: 'Jewish book order' };
 const WORD_ORDER_NAME: Record<SourceLanguage, Record<WeaveOrder, string>> = {
   grc: { english: 'English word order', greek: 'Greek word order' },
   hbo: { english: 'English word order', greek: 'Hebrew word order' },
@@ -191,6 +195,19 @@ function titleRoom(size: string, unitEm: number, lastEm: number): string {
 // shrinks before it drops the Menu to a row of its own (mw-fnvjof.17.79).
 export function ReaderHeader({ title, view, source = 'grc', weave, weaveShown, weaves = true, weaveOrder, chapterReading, reading, from, canRead, inert, onPick, onRead, onFlip }: ReaderHeaderProps) {
   const headerButtons = chapterReading && !reading.onBar;
+  // a long press on the title switches the book order (Settings > Reading > Book order) and says which is on now; a tap opens Choose a book as ever. Verse numbers are a setting of their own and stay (mw-fnvjof.17.385)
+  const [toast, setToast] = useState<{ text: string; top: number } | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const headerBox = useRef<HTMLElement>(null);
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
+  const flipBookOrder = () => {
+    const next: OtOrder = getOtOrder() === 'jewish' ? 'christian' : 'jewish';
+    void setSetting(bookOrderSetting, next);
+    setToast({ text: BOOK_ORDER_NAME[next], top: headerBox.current?.getBoundingClientRect().bottom ?? 0 });
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), TOAST_MS);
+  };
+  const titlePress = useLongPress(onPick, flipBookOrder);
   const { name, chapter } = partsOf(title);
   const pieces = titlePieces(name, chapter);
   const septuagint = /^\d+ \(Greek /.test(chapter);
@@ -201,7 +218,7 @@ export function ReaderHeader({ title, view, source = 'grc', weave, weaveShown, w
   const unitEm = Math.max(...units.map(emOf));
   const lastEm = emOf(units[units.length - 1]);
   return (
-    <header inert={inert} className="flex shrink-0 flex-wrap items-center gap-1 border-b border-line px-1">
+    <header ref={headerBox} inert={inert} className="flex shrink-0 flex-wrap items-center gap-1 border-b border-line px-1">
       <h1
         style={headerButtons ? undefined : ({ '--title-room': titleRoom(TITLE_FLOOR, unitEm, lastEm), '--title-room-least': titleRoom(TITLE_SMALLEST, unitEm, lastEm) } as CSSProperties)}
         className={`font-semibold leading-tight [container-type:inline-size] ${headerButtons ? 'sr-only' : 'min-w-[var(--title-room)] min-[390px]:min-w-[var(--title-room-least)] flex-1'}`}
@@ -209,8 +226,8 @@ export function ReaderHeader({ title, view, source = 'grc', weave, weaveShown, w
         <button
           type="button"
           aria-haspopup="dialog"
-          onClick={onPick}
-          className="flex min-h-12 w-full items-center rounded-lg px-1 text-left font-semibold active:bg-line"
+          {...titlePress}
+          className={`flex min-h-12 w-full items-center rounded-lg px-1 text-left font-semibold active:bg-line ${NO_SELECT}`}
         >
           <span className="title-wrap" style={{ fontSize: titleSize(wholeEm, unitEm, lastEm) }}>
             {pieces.map((piece, i) => (
@@ -240,6 +257,11 @@ export function ReaderHeader({ title, view, source = 'grc', weave, weaveShown, w
       {view ? <ViewSwitch view={view} weave={weave} weaveShown={weaveShown} weaves={weaves} weaveOrder={weaveOrder} source={source} onFlip={onFlip} /> : null}
       {canRead ? <ReadFromButton from={from} reading={reading} onRead={onRead} /> : null}
       <ReaderMenu />
+      {toast ? (
+        <p role="status" style={{ top: toast.top + 8 }} className="pointer-events-none fixed inset-x-3 z-20 rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg shadow-lg">
+          {toast.text}
+        </p>
+      ) : null}
     </header>
   );
 }

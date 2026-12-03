@@ -12,7 +12,7 @@
 // opens John 18 in the Reader with verse 36 brought to the top of the reading area (mw-5r3p30.678, not its Verse view), 'Ps 23' opens Psalms 23, 'John 99' says 'John has 21 chapters'; a book's name alone still filters the list.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { bookOf, isHebrewBook } from './data/books';
-import { booksInOrder, getOtOrder, seamLabel, seamsOfBook, setOtOrder, tanakhPartOf, type OtOrder, type Seam } from './data/canonOrder';
+import { booksInOrder, seamLabel, seamsOfBook, tanakhPartOf, type OtOrder, type Seam } from './data/canonOrder';
 import type { PlanChapter } from './data/plans';
 import { type BookIndex, forgetCanonIndex, loadIndex } from './data/chapter';
 import { getBookOpens, getLastChapters, type OpenChapter } from './data/readerChapter';
@@ -24,10 +24,10 @@ import { useStillLoading } from './reader/useStillLoading';
 import { usePlan, type PlanView } from './plan/usePlan';
 import { verseNumbersSetting } from './settings/definitions/verseNumbers';
 import { useSetting } from './settings/store';
+import { useBookOrder } from './settings/useBookOrder';
 import { focusQuietly } from './ui/focus';
 import { type ListItem, matching, matchingInOrder, matchingInOrderExactly } from './ui/listFilter';
 import { DialogAskTutor } from './AskTutor';
-import { OtOrderInfo } from './OtOrderInfo';
 import { SeamNote, StitchMark } from './SeamNote';
 import { useSheetTalk } from './tutor/sheetTalk';
 import { useSheetBack } from './ui/sheetBack';
@@ -171,18 +171,12 @@ export function ChapterPicker({
   const [opens] = useState(() => (onChoose ? {} : getBookOpens()));
   /** A book he has left and has a last chapter in: the row says which, quietly. The book he is in has the chapter open and says it by its colour. */
   const wasRead = (code: string) => code !== current.book && lastRead[code] !== undefined;
-  // the order the Old Testament is listed in (mw-fnvjof.17.373): Christian or the Tanakh's, kept on this phone; the (i) opens a blurb over the sheet
-  const [order, setOrder] = useState<OtOrder>(getOtOrder);
-  const [info, setInfo] = useState(false);
+  // the order the Old Testament is listed in (mw-fnvjof.17.373): Christian or the Tanakh's, the Book order setting (mw-fnvjof.17.385); a long press on the Reader's title changes it, Settings holds the choice and its blurb
+  const order = useBookOrder();
   // the book whose seam note is open under its row: a tap on its stitch mark opens it, another puts it away (mw-fnvjof.17.376)
   const [seamOpen, setSeamOpen] = useState<string | null>(null);
-  const chooseOrder = (next: OtOrder) => {
-    setOrder(next);
-    setOtOrder(next);
-  };
   const { drag, handle } = useSheetDrag(onClose);
-  // Escape closes the blurb first, then the sheet
-  useEscapeToClose(onClose, !info);
+  useEscapeToClose(onClose);
   useSheetBack(onClose);
   const box = useRef<HTMLDivElement>(null);
   // The search field has the focus when the sheet opens and when the books come back from a chapter grid, so the keyboard is up and ready to type (mw-5r3p30.711).
@@ -323,40 +317,6 @@ export function ChapterPicker({
             <Chapters code={book} current={current} last={lastRead[book]} seams={order === 'jewish' ? seamsOfBook(book) : []} marks={marks} onPick={(n) => pick(n)} />
           ) : (
             <>
-          {/* the Old Testament's order (mw-fnvjof.17.373): at the top of the list, not pinned, so a phone turned sideways or at 200% text keeps its list (mw-fnvjof.17.379);
-              two lines: the label with the (i), then the toggle across the sheet, as 'Christian' and 'Jewish' at 200% do not fit beside them */}
-          <div data-ot-order className="mb-3">
-            <div className="flex items-center gap-2">
-              <span id="ot-order-label" className="min-w-0 flex-1 text-sm text-muted">
-                Old Testament order
-              </span>
-              <button
-                type="button"
-                data-ot-order-info
-                aria-label="About the two orders"
-                onClick={() => setInfo(true)}
-                className="flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-lg text-base font-medium text-accent"
-              >
-                <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full border border-accent text-sm">
-                  i
-                </span>
-              </button>
-            </div>
-            <div role="group" aria-labelledby="ot-order-label" className="flex rounded-lg border border-line p-0.5">
-              {(['christian', 'jewish'] as const).map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  data-ot-order-choice={o}
-                  aria-pressed={order === o}
-                  onClick={() => chooseOrder(o)}
-                  className={`min-h-11 min-w-0 flex-1 rounded-md px-2 text-base font-medium ${order === o ? 'bg-accent text-accent-fg' : 'text-fg'}`}
-                >
-                  {o === 'christian' ? 'Christian' : 'Jewish'}
-                </button>
-              ))}
-            </div>
-          </div>
               {preface ? (
                 <button
                   type="button"
@@ -442,7 +402,6 @@ export function ChapterPicker({
           )}
         </div>
       </div>
-      {info ? <OtOrderInfo onClose={() => setInfo(false)} /> : null}
       <DialogAskTutor {...ask} />
     </div>
   );

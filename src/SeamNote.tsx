@@ -1,7 +1,8 @@
 // src/SeamNote.tsx — the Tanakh's seams as the app draws them (mw-fnvjof.17.376): the stitch mark, the one-line note of a seam, and the note a Reader chapter at a seam carries at the top of its text.
 // A seam is a join of the Jewish order (src/data/canonOrder.ts SEAMS): Deuteronomy 34 | Joshua 1, Malachi 4 | Psalms 1-2, 2 Chronicles 35-36 | Matthew 1. Choose a book marks the books and chapters at a seam in the Jewish
 // order only (src/ChapterPicker.tsx), and the Reader shows the note on a seam chapter when the Jewish order is on, never in Christian order.
-import { getOtOrder, seamAt, type Seam } from './data/canonOrder';
+import { seamAt, type Seam } from './data/canonOrder';
+import { useBookOrder } from './settings/useBookOrder';
 
 /** A small stitch: a dashed seam with three short stitches across it. Drawn in the current colour; always aria-hidden, the control or note beside it says it in words. */
 export function StitchMark({ className }: { className?: string }) {
@@ -25,7 +26,8 @@ export function SeamNote({ seam, className }: { seam: Seam; className?: string }
 
 /** The note at the top of a Reader chapter that stands at a seam, when the Jewish order is on; nothing in Christian order or at any other chapter. */
 export function ReaderSeamNote({ book, chapter }: { book: string; chapter: number }) {
+  const order = useBookOrder();
   const seam = seamAt(book, chapter);
-  if (!seam || getOtOrder() !== 'jewish') return null;
+  if (!seam || order !== 'jewish') return null;
   return <SeamNote seam={seam} className="mx-2 mb-2" />;
 }
