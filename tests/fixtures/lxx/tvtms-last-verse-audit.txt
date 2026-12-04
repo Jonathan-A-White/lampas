@@ -1,0 +1,22 @@
+#DataStart(Condensed)
+$Joe.2:28--3:21	English KJV	Hebrew	Latin	Greek	
+TEST: If...	Jol.2:28=Last	Jol.3:1=Last	Jol.2:28=Last	Jol.2:27=Last	
+TEST: & if... 	Jol.3:21=Last	Jol.4:21=Last	Jol.3:21=Last	Jol.4:21=Last	
+OneToOne	Jol.2:28-32	Jol.3:1-5	Jol.2:28-32	Jol.3:1-5	
+
+$Gen.2:24--3:1	English KJV	Hebrew	Latin	Greek	
+TEST: If...	Gen.2:25=Last	Gen.2:25=Last	Gen.2:25=Last	Gen.2:25=Last	
+OneToOne	Gen.3:1	Gen.3:1	Gen.3:1	Gen.3:1	
+
+$Exo.21:16-21:17	English KJV	Hebrew	Latin	Greek*	
+TEST: If...	Exo.21:16>Exo.21:17	Exo.21:16>Exo.21:17	Exo.21:16>Exo.21:17	Exo.21:16<Exo.21:17	
+OneToOne	Exo.21:16	Exo.21:16	Exo.21:16	Exo.21:17	
+
+$Lev.1:1-2	English KJV	Hebrew	Latin	Greek	
+#TEST: If...	Lev.1:2=Last	Lev.1:2=Last	Lev.1:2=Last	Lev.1:9=Last	
+OneToOne	Lev.1:1	Lev.1:1	Lev.1:1	Lev.1:1	
+
+$Mat.1:1-2	English KJV	Hebrew	Latin	Greek	
+TEST: If...	Mat.1:2=Last	Mat.1:2=Last	Mat.1:2=Last	Mat.1:9=Last	
+OneToOne	Mat.1:1	Mat.1:1	Mat.1:1	Mat.1:1	
+#DataEnd(Condensed)
