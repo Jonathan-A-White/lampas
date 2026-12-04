@@ -222,6 +222,7 @@ Jos.3:10#11	V-FAI-3S	ὀλεθρεύω	guess	0.40	guess: the model answered with
 Jos.3:10#19	N-ASM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
 Jos.3:10#22	N-ASM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
 Jos.3:10#25	N-ASM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.3:10#28	N-ASM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Jos.3:10#31	N-ASM	Γεργεσαῖος	guess	0.40	guess: the model answered with no candidates
 Jos.3:10#34	N-ASM	Ἰεβουσαῖος	guess	0.40	guess: the model answered with no candidates
 Jos.3:12#1	V-AMM-2P	προχειρίζω	unsure	0.50	model: unsure
