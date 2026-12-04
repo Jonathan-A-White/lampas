@@ -124,7 +124,7 @@ Jos.8:29#32	V-AAI-3P	ῥίπτω		0.80
 Jos.8:29#39	P-DSM	αὐτός		0.80	
 Jos.8:29#40	N-ASM	σωρός		0.80	
 Jos.9:1#6	T-GPM	ὁ		0.80	
-Jos.9:1#7	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Jos.9:1#7	A-GPM	Ἀμορραῖος		0.80	
 Jos.9:1#10	T-DSN	ὁ		0.80	
 Jos.9:1#36	T-DSM	ὁ		0.80	
 Jos.9:1#37	N-DSM	Ἀντιλίβανος	guess	0.40	guess: the model answered with no candidates
@@ -231,12 +231,12 @@ Jos.9:15#21	P-GSM	αὐτός		0.80
 Jos.9:15#23	K-APN	ὅσος		0.80	
 Jos.9:16#2	K-APN	ὅσος		0.80	
 Jos.9:16#6	T-GPM	ὁ		0.80	
-Jos.9:16#7	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Jos.9:16#7	A-GPM	Ἀμορραῖος		0.80	
 Jos.9:16#8	R-NPM	ὅς, ἥ		0.80	
 Jos.9:16#13	T-DSM	ὁ		0.80	
 Jos.9:16#14	N-DSM	Σηών		0.80	
 Jos.9:16#16	T-GPM	ὁ		0.80	
-Jos.9:16#17	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Jos.9:16#17	A-GPM	Ἀμορραῖος		0.80	
 Jos.9:16#19	T-DSM	ὁ		0.80	
 Jos.9:16#20	N-DSM	Ὤγ		0.80	
 Jos.9:16#25	V-IAI-3S	κατοικέω		0.80	
@@ -363,7 +363,7 @@ Jos.10:6#27	T-ASN	ὁ		0.80
 Jos.10:6#28	N-ASN	τάχος		0.80	
 Jos.10:6#30	V-2AMM-2S	ἐξαιρέω		0.80	
 Jos.10:6#43	T-GPM	ὁ		0.80	
-Jos.10:6#44	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Jos.10:6#44	A-GPM	Ἀμορραῖος		0.80	
 Jos.10:7#5	N-GPN	Γάλγαλα		0.80	
 Jos.10:7#14	P-GSM	αὐτός		0.80	
 Jos.10:7#18	N-DSF	ἰσχύς		0.80	

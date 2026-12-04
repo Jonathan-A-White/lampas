@@ -74,7 +74,7 @@ Jdg.8:12#14	N-APM	βασιλεύς		0.80
 Jdg.8:12#15	N-GSM	Μαδιάν		0.80	
 Jdg.8:12#25	V-AAI-3S	ἐξίστημι		0.80	
 Jdg.8:13#3	N-NSM	Γεδεών		0.80	
-Jdg.8:13#5	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.8:13#5	N-GSM	Ἰωάς		0.80	
 Jdg.8:13#13	N-GSM	Ἅρες	guess	0.40	guess: the model chose outside the candidates
 Jdg.8:14#3	N-ASN	παιδάριον		0.80	
 Jdg.8:14#7	N-GSF	Σοκχώθ	unsure	0.50	model: unsure
@@ -177,7 +177,7 @@ Jdg.8:28#12	P-GPM	αὐτός		0.80
 Jdg.8:28#18	N-APN	ἔτος		0.80	
 Jdg.8:28#21	N-GSM	Γεδεών		0.80	
 Jdg.8:29#3	N-NSM	Ἰεαροβάαλ		0.80	
-Jdg.8:29#5	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.8:29#5	N-GSM	Ἰωάς		0.80	
 Jdg.8:29#10	P-GSM	αὐτός		0.80	
 Jdg.8:30#2	T-DSM	ὁ		0.80	
 Jdg.8:30#3	N-DSM	Γεδεών		0.80	
@@ -194,9 +194,9 @@ Jdg.8:31#17	N-ASN	ὄνομα		0.80
 Jdg.8:31#18	P-GSM	αὐτός		0.80	
 Jdg.8:31#19	N-ASM	Ἀβειμέλεχ		0.80	
 Jdg.8:32#3	N-NSM	Γεδεών		0.80	
-Jdg.8:32#5	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.8:32#5	N-GSM	Ἰωάς		0.80	
 Jdg.8:32#8	P-GSM	αὐτός		0.80	
-Jdg.8:32#14	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.8:32#14	N-GSM	Ἰωάς		0.80	
 Jdg.8:32#17	P-GSM	αὐτός		0.80	
 Jdg.8:32#19	N-DSF	Ἐφραθά		0.80	
 Jdg.8:32#20	N-GSM	Ἀβιεσδρί	unsure	0.50	model: unsure

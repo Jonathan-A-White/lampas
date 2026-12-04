@@ -402,7 +402,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.14:3#2	N-NSM	Ἀχιά		0.80	
 1Sa.14:3#4	N-GSM	Ἀχιτώβ		0.80	
 1Sa.14:3#6	N-GSM	Ἰωχαβήλ		0.80	
-1Sa.14:3#8	N-GSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+1Sa.14:3#8	N-GSM	Φεινεές		0.80	
 1Sa.14:3#10	N-GSM	Λευΐ		0.80	
 1Sa.14:3#15	N-DSF	Σηλώμ	unsure	0.50	model: unsure
 1Sa.14:3#17	N-ASN	ἐφούδ	unsure	0.50	model: unsure

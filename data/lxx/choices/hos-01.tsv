@@ -6,7 +6,7 @@ Hos.1:1#14	N-GSM	Ἰωάθαμ		0.80
 Hos.1:1#16	N-GSM	Ἀχάζ		0.80	
 Hos.1:1#20	N-GSM	Ἰούδας		0.80	
 Hos.1:1#24	N-GSM	Ἰεροβοάμ		0.80	
-Hos.1:1#26	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Hos.1:1#26	N-GSM	Ἰωάς		0.80	
 Hos.1:1#28	N-GSM	Ἰσραήλ		0.80	
 Hos.1:2#5	N-DSM	Ὡσηέ		0.80	
 Hos.1:2#13	F-2DSM	σεαυτοῦ		0.80	

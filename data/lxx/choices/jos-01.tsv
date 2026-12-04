@@ -123,7 +123,7 @@ Jos.2:10#14	CONJ	ὅτε		0.80
 Jos.2:10#15	V-INI-2P	ἐκπορεύομαι		0.80	
 Jos.2:10#20	K-APN	ὅσος		0.80	
 Jos.2:10#25	T-GPM	ὁ		0.80	
-Jos.2:10#26	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Jos.2:10#26	A-GPM	Ἀμορραῖος		0.80	
 Jos.2:10#27	R-NPM	ὅς, ἥ		0.80	
 Jos.2:10#32	T-DSM	ὁ		0.80	
 Jos.2:10#33	N-DSM	Σηών		0.80	
@@ -361,7 +361,7 @@ Jos.4:24#5	N-NPN	ἔθνος		0.80
 Jos.4:24#13	A-NSF	ἰσχυρός		0.80	
 Jos.4:24#18	V-PNS-2P	σέβομαι		0.80	
 Jos.5:1#7	T-GPM	ὁ		0.80	
-Jos.5:1#8	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Jos.5:1#8	A-GPM	Ἀμορραῖος		0.80	
 Jos.5:1#9	R-NPM	ὅς, ἥ		0.80	
 Jos.5:1#32	T-GPN	ὁ	unsure	0.50	model: unsure
 Jos.5:1#36	N-GSM	Ἰσραήλ		0.80	
@@ -627,7 +627,7 @@ Jos.7:6#25	V-2AMI-3P	ἐπιβάλλω	guess	0.40	guess: the model answered with
 Jos.7:6#30	P-GPM	αὐτός		0.80	
 Jos.7:7#7	I-ASN	τίς	unsure	0.50	model: unsure
 Jos.7:7#19	T-DSM	ὁ		0.80	
-Jos.7:7#20	N-DSM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Jos.7:7#20	A-DSM	Ἀμορραῖος		0.80	
 Jos.7:7#25	V-AAI-1P	καταμένω		0.80	
 Jos.7:7#27	V-API-1P	κατοικίζω		0.80	
 Jos.7:8#2	I-ASN	τίς		0.80	

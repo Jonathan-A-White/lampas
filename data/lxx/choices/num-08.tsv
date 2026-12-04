@@ -543,7 +543,7 @@ Num.31:5#12	V-RPP-NPM	ἐνοπλίζω		0.80
 Num.31:6#5	A-APM	χίλιος		0.80	
 Num.31:6#8	A-APM	χίλιος		0.80	
 Num.31:6#13	P-GPM	αὐτός		0.80	
-Num.31:6#15	N-ASM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Num.31:6#15	N-ASM	Φινεές		0.80	
 Num.31:6#17	N-GSM	Ἐλεάζαρ		0.80	
 Num.31:6#19	N-GSM	Ἀαρών		0.80	
 Num.31:6#23	T-APN	ὁ		0.80	

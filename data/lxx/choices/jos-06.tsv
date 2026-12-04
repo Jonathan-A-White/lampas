@@ -182,7 +182,7 @@ Jos.24:33#4	D-APN	οὗτος		0.80
 Jos.24:33#6	N-NSM	Ἐλεάζαρ		0.80	
 Jos.24:33#8	N-GSM	Ἀαρών		0.80	
 Jos.24:33#15	N-DSF	Γαβαάρ	unsure	0.50	model: unsure
-Jos.24:33#16	N-GSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.24:33#16	N-GSM	Φεινεές		0.80	
 Jos.24:33#19	P-GSM	αὐτός		0.80	
 Jos.24:33#22	P-DSM	αὐτός		0.80	
 Jos.24:33#26	T-DSN	ὁ		0.80	
@@ -190,7 +190,7 @@ Jos.24:33#27	N-DSM	Ἐφραίμ		0.80
 Jos.24:33#35	N-GSM	Ἰσραήλ		0.80	
 Jos.24:33#40	V-IAI-3P	περιφέρω		0.80	
 Jos.24:33#42	F-3DPM	ἑαυτοῦ		0.80	
-Jos.24:33#44	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.24:33#44	N-NSM	Φεινεές		0.80	
 Jos.24:33#45	V-AAI-3S	ἱερατεύω		0.80	
 Jos.24:33#47	N-GSM	Ἐλεάζαρ		0.80	
 Jos.24:33#50	P-GSM	αὐτός		0.80	

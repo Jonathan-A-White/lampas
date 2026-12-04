@@ -324,7 +324,7 @@ Jos.18:16#22	N-NSF	Γαίεννα	guess	0.40	guess: the model answered with no c
 Jos.18:16#25	N-GSF	Ἰεβουσαί	unsure	0.50	model: unsure
 Jos.18:16#27	N-GSM	λίψ	guess	0.40	guess: the model answered with no candidates
 Jos.18:16#31	N-GSM	Ῥωγήλ		0.80	
-Jos.18:17#5	N-GSM	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+Jos.18:17#5	N-GSM	Βαιθσάμυς		0.80	
 Jos.18:17#9	N-ASF	Γαλιαώθ		0.80	
 Jos.18:17#10	R-NSF	ὅς, ἥ		0.80	
 Jos.18:17#15	N-GSM	Αἰθαμείν	guess	0.40	guess: the model answered with no candidates
@@ -437,7 +437,7 @@ Jos.19:11#15	N-ASN	πρόσωπον		0.80
 Jos.19:11#16	N-GSM	Ἰεκμάν		0.80	
 Jos.19:12#2	V-AAI-3S	ἀναστρέφω		0.80	
 Jos.19:12#4	N-GSM	Σεδδούκ		0.80	
-Jos.19:12#9	N-GSM	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+Jos.19:12#9	N-GSM	Βαιθσάμυς		0.80	
 Jos.19:12#11	T-APN	ὁ		0.80	
 Jos.19:12#12	N-APN	ὅριον		0.80	
 Jos.19:12#13	N-GSM	Χασελωθαίθ		0.80	
@@ -488,7 +488,7 @@ Jos.19:22#3	T-NPN	ὁ		0.80
 Jos.19:22#4	N-NPN	ὅριον		0.80	
 Jos.19:22#6	N-ASM	Γαιθβώρ		0.80	
 Jos.19:22#9	N-ASN	Σαλείμ		0.80	
-Jos.19:22#13	N-ASM	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+Jos.19:22#13	N-ASM	Βαιθσάμυς		0.80	
 Jos.19:22#16	P-GSN	αὐτός	unsure	0.50	model: unsure
 Jos.19:23#6	N-GSM	Ἰσαχάρ		0.80	
 Jos.19:23#9	P-GPM	αὐτός		0.80	

@@ -142,7 +142,7 @@ Exo.6:25#5	N-GSM	Ἀαρών		0.80
 Exo.6:25#9	N-GSM	Φουτιήλ		0.80	
 Exo.6:25#10	P-DSM	αὐτός		0.80	
 Exo.6:25#14	P-DSM	αὐτός		0.80	
-Exo.6:25#16	N-ASM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Exo.6:25#16	N-ASM	Φινεές		0.80	
 Exo.6:25#21	N-GPM	Λευΐτης		0.80	
 Exo.6:25#23	N-APF	γένεσις		0.80	
 Exo.6:25#24	P-GPM	αὐτός		0.80	

@@ -677,7 +677,7 @@ Psa.105:28#6	V-AAI-3P	φαγεῖν		0.80
 Psa.105:28#7	N-APF	θυσία		0.80	
 Psa.105:28#8	A-GPM	νεκρός		0.80	
 Psa.105:29#7	P-GPM	αὐτός		0.80	
-Psa.105:30#3	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Psa.105:30#3	N-NSM	Φινεές		0.80	
 Psa.105:30#5	V-ADI-3S	ἐξιλάσκομαι	unsure	0.50	model: unsure
 Psa.105:31#3	P-DSM	αὐτός		0.80	
 Psa.105:33#3	T-ASN	ὁ		0.80	

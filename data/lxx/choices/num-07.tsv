@@ -316,7 +316,7 @@ Num.25:6#15	PREP	ἐναντίον		0.80
 Num.25:6#16	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
 Num.25:6#22	N-GSM	Ἰσραήλ		0.80	
 Num.25:6#25	V-IAI-3P	κλαίω		0.80	
-Num.25:7#3	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Num.25:7#3	N-NSM	Φεινεές		0.80	
 Num.25:7#5	N-GSM	Ἐλεάζαρ		0.80	
 Num.25:7#7	N-GSM	Ἀαρών		0.80	
 Num.25:7#10	V-2AAI-3S	ἐξανίστημι		0.80	
@@ -325,7 +325,7 @@ Num.25:8#2	PREP	ὀπίσω		0.80
 Num.25:8#31	N-GSM	Ἰσραήλ		0.80	
 Num.25:9#8	A-NPF	τέσσαρες		0.80	
 Num.25:10#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
-Num.25:11#1	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Num.25:11#1	N-NSM	Φινεές		0.80	
 Num.25:11#3	N-GSM	Ἐλεάζαρ		0.80	
 Num.25:11#5	N-GSM	Ἀαρών		0.80	
 Num.25:11#14	N-GSM	Ἰσραήλ		0.80	
