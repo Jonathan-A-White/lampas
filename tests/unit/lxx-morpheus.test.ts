@@ -250,6 +250,12 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
       expect(mapped('V e)pi/-oi)a/w  aor subj act 1st sg⇥⇥⇥aor1,aw_denom', 'ἀπεποιήσω')).toBe('unmapped');
     });
 
+    it('ἐπαραρίσκω, a verb that is none of the Septuagint\'s, is no reading of ἐπάρθητε beside ἐπαίρω (its first two letters match the form\'s, so the guard alone keeps it; mw-u2w5klk.517)', () => {
+      expect(mapped('V e)parari/skw  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass', 'ἐπάρθητε')).toBe('unmapped');
+      expect(mapped('V e)parari/skw  aor part pass masc nom sg⇥⇥⇥aor_pass', 'ἐπαρθείς')).toBe('unmapped');
+      expect(mapped('V e)pai/rw  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass', 'ἐπάρθητε')).toEqual([nfc('ἐπαίρω/V-APM-2P')]);
+    });
+
     it('a name Morpheus lists as a plural (-pl) is the name: Ἀστάρτη, not Ἀστάρτη-πλ', () => {
       expect(mapped('N *)asta/rth-pl  fem dat pl⇥⇥⇥h_hs', 'Ἀστάρταις')).toEqual([nfc('Ἀστάρτη/N-DPF')]);
     });
