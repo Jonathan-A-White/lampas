@@ -323,6 +323,9 @@
     "RVI:TLVNT": "Tree of Life Version Reverse Interlinear NT",
     "RVI:YLTNT": "Young’s Literal (YLT) Reverse Interlinear NT"
   },
+  "missing": {
+    "LLS:GUZIKCOMM19PS": {"psa": [77]}
+  },
   "exclude": [
     {"resource":"LLS:HWRTNARSRM","title":"How to Write Narrative Sermons","reason":"a book about how to preach, not a sermon archive"},
     {"resource":"LLS:TRNSFRMTNLPRCHN","title":"Transformational Preaching: A Guide to Developing and Delivering Expository Sermons","reason":"a book about how to preach, not a sermon archive"}
