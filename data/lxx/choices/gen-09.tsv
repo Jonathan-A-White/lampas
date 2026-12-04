@@ -401,7 +401,7 @@ Gen.37:24#12	N-ASN	ὕδωρ, ὕδατος		0.80
 Gen.37:25#6	V-AAP-NPM	ἀναβλέπω		0.80	
 Gen.37:25#9	V-2AAI-3P	εἴδω		0.80	
 Gen.37:25#12	N-NPM	ὁδοιπόρος		0.80	
-Gen.37:25#13	N-NPM	Ἰσμαηλίτης	guess	0.40	guess: the model answered with no candidates
+Gen.37:25#13	N-NPM	Ἰσμαηλείτης		0.80	
 Gen.37:25#16	N-GSF	Γαλαάδ		0.80	
 Gen.37:25#19	N-NPF	κάμηλος		0.80	
 Gen.37:25#20	P-GPM	αὐτός		0.80	
@@ -528,7 +528,7 @@ Gen.38:12#19	N-APN	πρόβατον		0.80
 Gen.38:12#20	P-GSM	αὐτός		0.80	
 Gen.38:12#23	N-NSM	Εἱρᾶς	guess	0.40	guess: the model chose outside the candidates
 Gen.38:12#26	P-GSM	αὐτός		0.80	
-Gen.38:12#28	N-NSM	Ὀδολλαμίτης	guess	0.40	guess: the model answered with no candidates
+Gen.38:12#28	N-NSM	Ὀδολλαμείτης		0.80	
 Gen.38:12#30	N-ASF	Θαμνά		0.80	
 Gen.38:13#6	P-GSM	αὐτός		0.80	
 Gen.38:13#14	N-ASF	Θαμνά		0.80	
@@ -619,7 +619,7 @@ Gen.39:1#1	N-NSM	Ἰωσήφ		0.80
 Gen.39:1#3	V-API-3S	κατάγω		0.80	
 Gen.39:1#9	N-NSM	Πετεφρῆς		0.80	
 Gen.39:1#12	N-GSM	Φαραώ		0.80	
-Gen.39:1#19	N-GPM	Ἰσμαηλίτης	guess	0.40	guess: the model answered with no candidates
+Gen.39:1#19	N-GPM	Ἰσμαηλείτης		0.80	
 Gen.39:1#20	R-NPM	ὅς, ἥ		0.80	
 Gen.39:1#21	V-2AAI-3P	κατάγω		0.80	
 Gen.39:2#5	N-GSM	Ἰωσήφ		0.80	

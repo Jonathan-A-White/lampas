@@ -6,7 +6,7 @@
 // (note 'guess: marked by the model'; the model chose the guess though it saw the reading). Which candidate a row names is `candidateOf` (choices.ts), the rule the ship settles the word by, and a
 // rewritten row is held against that ship (`applyChoices` must settle its word with the candidate's parsing, unmarked), so the book ships the lemma and parsing it did, at the chosen confidence.
 // A row that names the lemma under another spelling (Σίν for the form's own Σείν, Ἰσμαηλίτης for Ἰσμαηλείτης, Σαρουΐα for Σαρουία) is counted always and rewritten with the listing's spelling only under
-// `--spellings`: that changes the lemma the word ships. A spelling is the same letters but for an accent, a breathing, a diaeresis or ι for ει; a doubled letter (Σάρρα, Σάρα), a changed ending, another word or a name
+// `--spellings`: that changes the lemma the word ships. A spelling is the same letters but for ι for ει (the Septuagint's own spelling of Σείν, Ἰσμαηλείτης); an accent that differs, a doubled letter (Σάρρα, Σάρα), a changed ending, another word or a name
 // written in lower case is another lemma, never this rule's.
 // No paid API is called; the files are rewritten in place and a second run changes nothing.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -20,11 +20,14 @@ import { requireSources } from './sources';
 
 const REF = /^[1-3A-Za-z]{3}\.\d+:\d+#\d+$/;
 
-/** A lemma's letters without their accents, breathings and diaereses, and with ι for ει: Σίν and Σείν are one spelling. Its case is kept: Χούς and χοῦς are two lemmas. */
-const letters = (lemma: string): string => lemma.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ει/g, 'ι');
+/**
+ * A lemma with ι for ει, its accents, breathings and diaereses left where they stand: Σίν and Σείν are one spelling, Χανανῖτις and Χανανίτις (the circumflex moved to an acute) and Ὠνάς and Ὠνᾶς are not.
+ * An accent alone is no spelling: the listing's accent for a name no lexicon has is the parser's own guess from the form, and as likely wrong as the model's. The case is kept: Χούς and χοῦς are two lemmas.
+ */
+const letters = (lemma: string): string => lemma.normalize('NFD').replace(/ει/g, 'ι');
 
 /** Whether `guess` and `listed` are one lemma spelt two ways (see the file's note). */
-export const spellingOf = (guess: string, listed: string): boolean => letters(guess.normalize('NFC')) === letters(listed.normalize('NFC'));
+export const spellingOf = (guess: string, listed: string): boolean => letters(guess) === letters(listed);
 
 /** One row rewritten. */
 export interface RechoseChange {

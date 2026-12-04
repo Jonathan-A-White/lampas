@@ -40,7 +40,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.26:6#3	N-NSM	Δαυείδ		0.80	
 1Sa.26:6#7	N-ASM	Ἀβειμέλεχ		0.80	
 1Sa.26:6#12	N-ASM	Ἀβεσσά		0.80	
-1Sa.26:6#14	N-GSF	Σαρουΐα	guess	0.40	guess: the model answered with no candidates
+1Sa.26:6#14	N-GSF	Σαρουία		0.80	
 1Sa.26:6#16	N-GSM	Ἰωάβ		0.80	
 1Sa.26:6#18	I-NSM	τίς		0.80	
 1Sa.26:6#21	P-1GS	ἐγώ		0.80	
@@ -203,8 +203,8 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:3#17	N-NSM	Δαυείδ		0.80	
 1Sa.27:3#22	P-GSM	αὐτός		0.80	
 1Sa.27:3#23	N-NSF	Ἀχεινάαμ		0.80	
-1Sa.27:3#25	N-NSF	Ἰσραηλῖτις	guess	0.40	guess: the model answered with no candidates
-1Sa.27:3#27	N-NSF	Ἀβιγαία	guess	0.40	guess: the model answered with no candidates
+1Sa.27:3#25	N-NSF	Ἰσραηλεῖτις		0.80	
+1Sa.27:3#27	N-NSF	Ἀβειγαία		0.80	
 1Sa.27:3#30	N-GSM	Ναβάλ		0.80	
 1Sa.27:3#31	T-GSM	ὁ		0.80	
 1Sa.27:3#32	N-GSM	Καρμήλιος	guess	0.40	guess: the model answered with no candidates
@@ -233,7 +233,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:8#7	P-GSM	αὐτός		0.80	
 1Sa.27:8#9	V-IMI-3P	ἐπιτίθημι		0.80	
 1Sa.27:8#11	A-ASM	πᾶς		0.80	
-1Sa.27:8#17	N-ASM	Ἀμαληκίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.27:8#17	N-ASM	Ἀμαληκείτης		0.80	
 1Sa.27:8#22	V-IPI-3S	κατοικέω		0.80	
 1Sa.27:8#24	V-PAP-GPM	ἀνήκω	unsure	0.50	model: unsure
 1Sa.27:8#27	N-GSM	Γελαμψούρ	unsure	0.50	model: unsure
@@ -509,8 +509,8 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:4#18	P-DPM	αὐτός		0.80	
 1Sa.30:5#5	N-GSM	Δαυείδ		0.80	
 1Sa.30:5#7	N-NSF	Ἀχεινόομ		0.80	
-1Sa.30:5#9	N-NSF	Ἰσραηλῖτις	guess	0.40	guess: the model answered with no candidates
-1Sa.30:5#11	N-NSF	Ἀβιγαία	guess	0.40	guess: the model answered with no candidates
+1Sa.30:5#9	N-NSF	Ἰσραηλεῖτις		0.80	
+1Sa.30:5#11	N-NSF	Ἀβειγαία		0.80	
 1Sa.30:5#14	N-GSM	Ναβάλ		0.80	
 1Sa.30:5#15	T-GSM	ὁ		0.80	
 1Sa.30:5#16	N-GSM	Καρμήλιος	guess	0.40	guess: the model answered with no candidates
@@ -609,7 +609,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:18#4	A-APN	πᾶς		0.80	
 1Sa.30:18#5	R-APN	ὅς, ἥ		0.80	
 1Sa.30:18#6	V-2AAI-3P	λαμβάνω		0.80	
-1Sa.30:18#8	N-NPM	Ἀμαληκίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.30:18#8	N-NPM	Ἀμαληκείτης		0.80	
 1Sa.30:18#10	A-APF	ἀμφότερος		0.80	
 1Sa.30:18#13	P-GSM	αὐτός		0.80	
 1Sa.30:19#4	P-DPM	αὐτός		0.80	
