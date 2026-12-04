@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { carriedAsGreek, ensureLxx2012, parseUsfm, usfmFileOf, type UsfmBook } from '../data/lxx2012';
+import { lampasHasVerse, lampasVerseNumbers } from '../data/lxxChapter';
 import { buildMaps, ensureTvtms, parseTvtms, refOf, OT_BOOKS, type TvtmsMaps, type VerseState } from '../data/tvtms';
 
 export interface ReportLine {
@@ -69,9 +70,9 @@ export interface LampasVerses {
   [code: string]: number[];
 }
 
-const exists = (lampas: LampasVerses, ref: string): boolean => {
+export const exists = (lampas: LampasVerses, ref: string): boolean => {
   const m = /^(\S+) (\d+):(\d+)$/.exec(ref);
-  return !!m && (lampas[m[1]]?.[Number(m[2]) - 1] ?? 0) >= Number(m[3]);
+  return !!m && lampasHasVerse(lampas, m[1], Number(m[2]), Number(m[3]));
 };
 
 export interface Sweep {
@@ -99,8 +100,8 @@ export function sweepBook(book: UsfmBook, maps: TvtmsMaps, lampas: LampasVerses)
   }
   // a Lampas verse is reached when a Brenton verse answers it; one whose Greek counterpart is `none` needs none
   const unreached: string[] = [];
-  (lampas[book.code] ?? []).forEach((count, i) => {
-    for (let v = 1; v <= count; v++) {
+  (lampas[book.code] ?? []).forEach((_count, i) => {
+    for (const v of lampasVerseNumbers(lampas, book.code, i + 1)) {
       const ref = refOf(book.code, i + 1, v);
       if (!reached.has(ref) && maps.toGreek(ref).state !== 'none') unreached.push(ref);
     }
