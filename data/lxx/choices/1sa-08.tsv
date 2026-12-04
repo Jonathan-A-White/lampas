@@ -11,11 +11,11 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:2#2	V-PAI-3P	συνάπτω		0.80	
 1Sa.31:2#3	A-NPM	ἀλλόφυλος		0.80	
 1Sa.31:2#4	T-DSM	ὁ		0.80	
-1Sa.31:2#5	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:2#5	N-DSM	Σαούλ		0.80	
 1Sa.31:2#9	P-GSM	αὐτός		0.80	
 1Sa.31:2#11	V-PAI-3P	τύπτω		0.80	
 1Sa.31:2#12	A-NPM	ἀλλόφυλος		0.80	
-1Sa.31:2#22	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:2#22	N-GSM	Σαούλ		0.80	
 1Sa.31:3#2	V-PPI-3S	βαρύνω	unsure	0.50	model: unsure
 1Sa.31:3#6	N-ASM	Σαούλ		0.80	
 1Sa.31:3#8	V-PAI-3P	εὑρίσκω		0.80	
@@ -23,24 +23,24 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:3#13	N-NPM	τοξότης		0.80	
 1Sa.31:3#17	T-APN	ὁ		0.80	
 1Sa.31:3#18	N-APN	ὑποχόνδριος		0.80	
-1Sa.31:4#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:4#3	N-NSM	Σαούλ		0.80	
 1Sa.31:4#7	T-APN	ὁ		0.80	
 1Sa.31:4#8	N-APN	σκεῦος		0.80	
 1Sa.31:4#9	P-GSM	αὐτός		0.80	
 1Sa.31:4#10	V-AMM-2S	σπάω	unsure	0.50	model: unsure
 1Sa.31:4#21	T-NPM	ὁ		0.80	
-1Sa.31:4#22	A-NPM	ἀπερίτμητος	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:4#22	A-NPM	ἀπερίτμητος		0.80	
 1Sa.31:4#35	T-APN	ὁ		0.80	
 1Sa.31:4#36	N-APN	σκεῦος		0.80	
 1Sa.31:4#37	P-GSM	αὐτός		0.80	
-1Sa.31:4#43	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:4#43	N-NSM	Σαούλ		0.80	
 1Sa.31:5#5	T-APN	ὁ		0.80	
 1Sa.31:5#6	N-APN	σκεῦος		0.80	
 1Sa.31:5#7	P-GSM	αὐτός		0.80	
-1Sa.31:5#10	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:5#10	N-NSM	Σαούλ		0.80	
 1Sa.31:5#18	P-GSM	αὐτός		0.80	
 1Sa.31:5#22	P-GSM	αὐτός		0.80	
-1Sa.31:6#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:6#3	N-NSM	Σαούλ		0.80	
 1Sa.31:6#8	P-GSM	αὐτός		0.80	
 1Sa.31:6#12	T-APN	ὁ		0.80	
 1Sa.31:6#13	N-APN	σκεῦος		0.80	
@@ -52,7 +52,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:7#8	T-DSN	ὁ	unsure	0.50	model: unsure
 1Sa.31:7#15	T-DSN	ὁ	unsure	0.50	model: unsure
 1Sa.31:7#23	N-GSM	Ἰσραήλ		0.80	
-1Sa.31:7#27	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:7#27	N-NSM	Σαούλ		0.80	
 1Sa.31:7#31	P-GSM	αὐτός		0.80	
 1Sa.31:7#33	V-PAI-3P	καταλείπω		0.80	
 1Sa.31:7#36	P-GPM	αὐτός		0.80	
@@ -84,27 +84,27 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:10#13	V-AAI-3P	καταπήγνυμι		0.80	
 1Sa.31:10#17	N-GSF	Βαιθέμ	unsure	0.50	model: unsure
 1Sa.31:11#2	V-PAI-3P	ἀκούω		0.80	
-1Sa.31:11#5	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:11#5	N-ASF	Ἰαβείς		0.80	
 1Sa.31:11#7	N-GSF	Γαλααδεῖτις	guess	0.40	guess: the model answered with no candidates
 1Sa.31:11#8	R-APN	ὅς, ἥ		0.80	
 1Sa.31:11#12	T-DSM	ὁ		0.80	
-1Sa.31:11#13	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:11#13	N-DSM	Σαούλ		0.80	
 1Sa.31:12#12	V-2AAI-3P	λαμβάνω		0.80	
 1Sa.31:12#13	T-ASN	ὁ		0.80	
 1Sa.31:12#14	N-ASN	σῶμα		0.80	
-1Sa.31:12#15	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:12#15	N-GSM	Σαούλ		0.80	
 1Sa.31:12#17	T-ASN	ὁ		0.80	
 1Sa.31:12#18	N-ASN	σῶμα		0.80	
 1Sa.31:12#19	N-GSM	Ἰωναθάν		0.80	
 1Sa.31:12#22	P-GSM	αὐτός		0.80	
 1Sa.31:12#25	N-GSF	Βαιθσάμ	unsure	0.50	model: unsure
-1Sa.31:12#30	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:12#30	N-ASF	Ἰαβείς		0.80	
 1Sa.31:12#32	V-PAI-3P	κατακαίω		0.80	
 1Sa.31:13#3	T-APN	ὁ		0.80	
 1Sa.31:13#4	N-APN	ὀστέον		0.80	
 1Sa.31:13#5	P-GPM	αὐτός		0.80	
 1Sa.31:13#7	V-PAI-3P	θάπτω		0.80	
-1Sa.31:13#12	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+1Sa.31:13#12	N-ASF	Ἰαβείς		0.80	
 1Sa.31:13#16	N-APF	ἡμέρα		0.80	
 1Sa.31:13#20	T-ASN	ὁ		0.80	
 1Sa.31:13#22	N-ASM	Σαούλ		0.80	

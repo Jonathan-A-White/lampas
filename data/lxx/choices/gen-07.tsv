@@ -12,12 +12,12 @@ Gen.30:2#3	N-NSM	Ἰακώβ		0.80
 Gen.30:3#3	N-NSF	Ῥαχήλ		0.80	
 Gen.30:3#4	T-DSM	ὁ		0.80	
 Gen.30:3#5	N-DSM	Ἰακώβ		0.80	
-Gen.30:3#10	N-NSF	Βάλλα	guess	0.40	guess: the model chose outside the candidates
+Gen.30:3#10	N-NSF	Βάλλα		0.80	
 Gen.30:3#21	V-AMS-1S	τεκνοποιέω		0.80	
 Gen.30:4#3	P-DSM	αὐτός		0.80	
 Gen.30:4#8	P-DSM	αὐτός		0.80	
 Gen.30:4#14	N-NSM	Ἰακώβ		0.80	
-Gen.30:5#3	N-NSF	Βάλλα	guess	0.40	guess: the model chose outside the candidates
+Gen.30:5#3	N-NSF	Βάλλα		0.80	
 Gen.30:5#6	N-GSF	Ῥαχήλ		0.80	
 Gen.30:5#9	T-DSM	ὁ		0.80	
 Gen.30:5#10	N-DSM	Ἰακώβ		0.80	
@@ -27,9 +27,9 @@ Gen.30:6#20	T-ASN	ὁ		0.80
 Gen.30:6#21	N-ASN	ὄνομα		0.80	
 Gen.30:6#22	P-GSM	αὐτός		0.80	
 Gen.30:6#23	N-ASM	Δάν		0.80	
-Gen.30:7#4	N-NSF	Βάλλα	guess	0.40	guess: the model chose outside the candidates
+Gen.30:7#4	N-NSF	Βάλλα		0.80	
 Gen.30:7#7	N-GSF	Ῥαχήλ		0.80	
-Gen.30:7#11	A-ASM	δεύτερος	guess	0.40	guess: the model chose outside the candidates
+Gen.30:7#11	A-ASM	δεύτερος		0.80	
 Gen.30:7#12	T-DSM	ὁ		0.80	
 Gen.30:7#13	N-DSM	Ἰακώβ		0.80	
 Gen.30:8#3	N-NSF	Ῥαχήλ		0.80	
@@ -40,11 +40,11 @@ Gen.30:8#18	N-ASN	ὄνομα		0.80
 Gen.30:8#19	P-GSM	αὐτός		0.80	
 Gen.30:8#20	N-ASM	Νεφθαλεί		0.80	
 Gen.30:9#3	N-NSF	Λεία		0.80	
-Gen.30:9#10	N-ASF	Ζέλφα	guess	0.40	guess: the model answered with no candidates
+Gen.30:9#10	N-ASF	Ζέλφα		0.80	
 Gen.30:9#17	T-DSM	ὁ		0.80	
 Gen.30:9#18	N-DSM	Ἰακώβ		0.80	
 Gen.30:10#5	N-NSM	Ἰακώβ		0.80	
-Gen.30:10#8	N-NSF	Ζέλφα	guess	0.40	guess: the model answered with no candidates
+Gen.30:10#8	N-NSF	Ζέλφα		0.80	
 Gen.30:10#14	T-DSM	ὁ		0.80	
 Gen.30:10#15	N-DSM	Ἰακώβ		0.80	
 Gen.30:11#3	N-NSF	Λεία		0.80	
@@ -53,10 +53,10 @@ Gen.30:11#8	T-ASN	ὁ		0.80
 Gen.30:11#9	N-ASN	ὄνομα		0.80	
 Gen.30:11#10	P-GSM	αὐτός		0.80	
 Gen.30:11#11	N-ASM	Γάδ		0.80	
-Gen.30:12#4	N-NSF	Ζέλφα	guess	0.40	guess: the model answered with no candidates
+Gen.30:12#4	N-NSF	Ζέλφα		0.80	
 Gen.30:12#11	T-DSM	ὁ		0.80	
 Gen.30:12#12	N-DSM	Ἰακώβ		0.80	
-Gen.30:12#14	A-ASM	δεύτερος	guess	0.40	guess: the model chose outside the candidates
+Gen.30:12#14	A-ASM	δεύτερος		0.80	
 Gen.30:13#3	N-NSF	Λεία		0.80	
 Gen.30:13#7	V-PAI-3P	μακαρίζω		0.80	
 Gen.30:13#14	T-ASN	ὁ		0.80	
@@ -127,7 +127,7 @@ Gen.30:24#3	T-ASN	ὁ		0.80
 Gen.30:24#4	N-ASN	ὄνομα		0.80	
 Gen.30:24#5	P-GSM	αὐτός		0.80	
 Gen.30:24#6	N-ASM	Ἰωσήφ		0.80	
-Gen.30:24#8	V-2AAM-3S	προστίθημι	guess	0.40	guess: the model chose outside the candidates
+Gen.30:24#8	V-2AAM-3S	προστίθημι		0.80	
 Gen.30:25#5	N-NSF	Ῥαχήλ		0.80	
 Gen.30:25#9	N-NSM	Ἰακώβ		0.80	
 Gen.30:25#10	T-DSM	ὁ		0.80	
@@ -182,14 +182,14 @@ Gen.30:32#16	A-ASN	πᾶς		0.80
 Gen.30:32#17	A-ASN	διάραντος	guess	0.40	guess: the model answered with no candidates
 Gen.30:32#19	A-ASN	λευκός		0.80	
 Gen.30:32#21	T-DPF	ὁ		0.80	
-Gen.30:32#22	N-DPF	αἴξ	guess	0.40	guess: the model chose outside the candidates
+Gen.30:32#22	N-DPF	αἴξ		0.80	
 Gen.30:33#2	V-FDI-3S	ἐπακούω		0.80	
 Gen.30:33#19	A-NSN	πᾶς		0.80	
 Gen.30:33#20	R-NSN	ὅς, ἥ		0.80	
 Gen.30:33#24	A-NSN	ῥαντός		0.80	
 Gen.30:33#26	A-NSN	διάλευκος		0.80	
 Gen.30:33#28	T-DPF	ὁ		0.80	
-Gen.30:33#29	N-DPF	αἴξ	guess	0.40	guess: the model chose outside the candidates
+Gen.30:33#29	N-DPF	αἴξ		0.80	
 Gen.30:33#31	A-NSN	φαιός		0.80	
 Gen.30:33#33	T-DPM	ὁ		0.80	
 Gen.30:33#34	N-DPM	ἀρήν		0.80	
@@ -241,7 +241,7 @@ Gen.30:38#23	N-GPF	ῥάβδος		0.80
 Gen.30:38#25	V-2AAP-GPN	ἔρχομαι		0.80	
 Gen.30:38#26	P-GPN	αὐτός		0.80	
 Gen.30:38#28	T-ASN	ὁ		0.80	
-Gen.30:38#30	V-AAS-3P	ἐγκισσάω	guess	0.40	guess: the model chose outside the candidates
+Gen.30:38#30	V-AAS-3P	ἐγκισσάω		0.80	
 Gen.30:38#31	T-NPN	ὁ		0.80	
 Gen.30:38#32	N-NPN	πρόβατον		0.80	
 Gen.30:39#2	V-IAI-3P	τίκτω		0.80	
@@ -269,7 +269,7 @@ Gen.30:41#12	V-PAP-NPN	λαμβάνω		0.80
 Gen.30:41#14	N-NSM	Ἰακώβ		0.80	
 Gen.30:41#17	PREP	ἐναντίον		0.80	
 Gen.30:41#23	T-GSN	ὁ		0.80	
-Gen.30:41#24	V-AAN	ἐγκισσάω	guess	0.40	guess: the model chose outside the candidates
+Gen.30:41#24	V-AAN	ἐγκισσάω		0.80	
 Gen.30:41#25	P-APN	αὐτός		0.80	
 Gen.30:42#3	V-2AAI-3P	τίκτω		0.80	
 Gen.30:42#4	T-NPN	ὁ		0.80	
@@ -285,7 +285,7 @@ Gen.30:42#18	N-GSM	Ἰακώβ		0.80
 Gen.30:43#9	P-DSM	αὐτός		0.80	
 Gen.30:43#10	N-NPN	κτῆνος		0.80	
 Gen.30:43#11	A-NPN	πολύς		0.80	
-Gen.30:43#13	N-NPM	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.30:43#13	N-NPM	βοῦς		0.80	
 Gen.30:43#15	N-NPM	παῖς		0.80	
 Gen.30:43#19	N-NPF	κάμηλος		0.80	
 Gen.30:43#21	N-NPM	ὄνος		0.80	
@@ -392,7 +392,7 @@ Gen.31:18#20	P-GSM	αὐτός		0.80
 Gen.31:18#23	N-ASM	Ἰσαάκ		0.80	
 Gen.31:18#26	P-GSM	αὐτός		0.80	
 Gen.31:18#29	N-GSF	Χαναάν	unsure	0.50	model: unsure
-Gen.31:19#1	N-NSM	Λαβάν	guess	0.40	guess: the model answered with no candidates
+Gen.31:19#1	N-NSM	Λαβάν		0.80	
 Gen.31:19#3	V-INI-3S	οἴχομαι		0.80	
 Gen.31:19#4	V-AAN	κείρω		0.80	
 Gen.31:19#5	T-APN	ὁ		0.80	
@@ -424,13 +424,13 @@ Gen.31:23#11	P-GSM	αὐτός		0.80
 Gen.31:23#21	N-DSN	Γαλαάδ	unsure	0.50	model: unsure
 Gen.31:24#6	N-ASM	Λαβάν		0.80	
 Gen.31:24#15	P-DSM	αὐτός		0.80	
-Gen.31:24#16	V-AMM-2S	φυλάσσω	guess	0.40	guess: the model chose outside the candidates
+Gen.31:24#16	V-AMM-2S	φυλάσσω		0.80	
 Gen.31:24#22	N-GSM	Ἰακώβ		0.80	
 Gen.31:24#23	A-APN	πονηρός		0.80	
 Gen.31:25#3	N-NSM	Λαβάν		0.80	
 Gen.31:25#6	N-NSM	Ἰακώβ		0.80	
 Gen.31:25#11	P-GSM	αὐτός		0.80	
-Gen.31:25#15	N-NSM	Λαβάν	guess	0.40	guess: the model answered with no candidates
+Gen.31:25#15	N-NSM	Λαβάν		0.80	
 Gen.31:25#20	P-GSM	αὐτός		0.80	
 Gen.31:25#24	N-DSN	Γαλαάδ	unsure	0.50	model: unsure
 Gen.31:26#3	N-NSM	Λαβάν		0.80	
@@ -451,7 +451,7 @@ Gen.31:28#5	N-APN	παιδίον		0.80
 Gen.31:28#13	ADV	ἀφρόνως		0.80	
 Gen.31:28#14	V-AAI-2S	πράσσω		0.80	
 Gen.31:29#15	ADV	χθές		0.80	
-Gen.31:29#20	V-AMM-2S	φυλάσσω	guess	0.40	guess: the model chose outside the candidates
+Gen.31:29#20	V-AMM-2S	φυλάσσω		0.80	
 Gen.31:29#26	N-GSM	Ἰακώβ		0.80	
 Gen.31:29#27	A-APN	πονηρός		0.80	
 Gen.31:30#3	V-RPI-2S	πορεύω		0.80	
@@ -519,7 +519,7 @@ Gen.31:37#10	I-ASN	τίς		0.80
 Gen.31:37#13	A-GPN	πᾶς		0.80	
 Gen.31:37#14	T-GPN	ὁ		0.80	
 Gen.31:37#15	N-GPN	σκεῦος		0.80	
-Gen.31:37#19	V-2AAM-2S	τίθημι	guess	0.40	guess: the model answered with no candidates
+Gen.31:37#19	V-2AAM-2S	τίθημι		0.80	
 Gen.31:37#21	PREP	ἐναντίον		0.80	
 Gen.31:37#30	V-AAM-3P	ἐλέγχω		0.80	
 Gen.31:37#32	A-ASN	μέσος		0.80	
@@ -546,7 +546,7 @@ Gen.31:41#30	V-ADI-2S	παραλογίζομαι		0.80
 Gen.31:42#8	N-GSM	Ἀβραάμ		0.80	
 Gen.31:42#12	N-GSM	Ἰσαάκ		0.80	
 Gen.31:42#17	A-ASM	κενός		0.80	
-Gen.31:42#19	V-AAI-2S	ἐξαποστέλλω	guess	0.40	guess: the model chose outside the candidates
+Gen.31:42#19	V-AAI-2S	ἐξαποστέλλω		0.80	
 Gen.31:42#33	V-AAI-3S	ἐλέγχω		0.80	
 Gen.31:43#3	N-NSM	Λαβάν		0.80	
 Gen.31:43#5	T-DSM	ὁ		0.80	

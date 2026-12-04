@@ -143,20 +143,20 @@ Gen.41:1#5	N-APN	ἔτος		0.80
 Gen.41:1#7	N-NSM	Φαραώ		0.80	
 Gen.41:1#9	N-ASN	ἐνύπνιον		0.80	
 Gen.41:1#10	V-INI-3S	οἴομαι		0.80	
-Gen.41:2#9	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:2#9	N-NPF	βοῦς		0.80	
 Gen.41:2#10	A-NPF	καλός		0.80	
 Gen.41:2#18	V-IPI-3P	βόσκω	unsure	0.50	model: unsure
 Gen.41:2#20	T-DSN	ὁ		0.80	
 Gen.41:2#21	N-DSN	ἄχει		0.80	
-Gen.41:3#4	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:3#4	N-NPF	βοῦς		0.80	
 Gen.41:3#15	A-NPF	λεπτός		0.80	
 Gen.41:3#19	V-IPI-3P	νέμω	unsure	0.50	model: unsure
-Gen.41:3#21	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:3#21	N-NPF	βοῦς		0.80	
 Gen.41:3#23	T-ASN	ὁ		0.80	
 Gen.41:3#24	N-ASN	χεῖλος		0.80	
 Gen.41:3#28	T-DSN	ὁ		0.80	
 Gen.41:3#29	N-DSN	ἄχει		0.80	
-Gen.41:4#5	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:4#5	N-NPF	βοῦς		0.80	
 Gen.41:4#9	A-NPF	λεπτός		0.80	
 Gen.41:4#16	A-APF	καλός		0.80	
 Gen.41:4#24	N-NSM	Φαραώ		0.80	
@@ -225,12 +225,12 @@ Gen.41:17#5	N-DSM	Ἰωσήφ		0.80
 Gen.41:17#11	V-INI-1S	οἴομαι		0.80	
 Gen.41:17#14	T-ASN	ὁ		0.80	
 Gen.41:17#15	N-ASN	χεῖλος		0.80	
-Gen.41:18#8	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:18#8	N-NPF	βοῦς		0.80	
 Gen.41:18#9	A-NPF	καλός		0.80	
 Gen.41:18#17	V-IPI-3P	νέμω	unsure	0.50	model: unsure
 Gen.41:18#19	T-DSN	ὁ		0.80	
 Gen.41:18#20	N-DSN	ἄχει		0.80	
-Gen.41:19#4	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:19#4	N-NPF	βοῦς		0.80	
 Gen.41:19#7	PREP	ὀπίσω		0.80	
 Gen.41:19#8	P-GPF	αὐτός		0.80	
 Gen.41:19#18	A-NPF	λεπτός		0.80	
@@ -240,7 +240,7 @@ Gen.41:19#25	N-DSN	ἄχει		0.80
 Gen.41:19#26	K-APF	οἷος	guess	0.40	guess: the model answered with no candidates
 Gen.41:19#28	V-2AAI-1S	εἴδω		0.80	
 Gen.41:19#33	A-APF-C	αἰσχρός	guess	0.40	guess: the model chose outside the candidates
-Gen.41:20#5	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:20#5	N-NPF	βοῦς		0.80	
 Gen.41:20#9	A-NPF	λεπτός		0.80	
 Gen.41:20#16	A-APF	καλός		0.80	
 Gen.41:20#18	A-APF	ἐκλεκτός		0.80	
@@ -275,7 +275,7 @@ Gen.41:25#9	A-NSN	εἷς		0.80
 Gen.41:25#11	K-APN	ὅσος		0.80	
 Gen.41:25#16	T-DSM	ὁ		0.80	
 Gen.41:25#17	N-DSM	Φαραώ		0.80	
-Gen.41:26#3	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:26#3	N-NPF	βοῦς		0.80	
 Gen.41:26#5	A-NPF	καλός		0.80	
 Gen.41:26#7	N-NPN	ἔτος		0.80	
 Gen.41:26#12	N-NPM	στάχυς		0.80	
@@ -284,7 +284,7 @@ Gen.41:26#18	T-NSN	ὁ		0.80
 Gen.41:26#19	N-NSN	ἐνύπνιον		0.80	
 Gen.41:26#20	N-GSM	Φαραώ		0.80	
 Gen.41:26#21	A-NSN	εἷς		0.80	
-Gen.41:27#4	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.41:27#4	N-NPF	βοῦς		0.80	
 Gen.41:27#9	PREP	ὀπίσω		0.80	
 Gen.41:27#10	P-GPF	αὐτός		0.80	
 Gen.41:27#12	N-NPN	ἔτος		0.80	
@@ -305,7 +305,7 @@ Gen.41:30#4	N-NPN	ἔτος		0.80
 Gen.41:30#5	N-GSM	λιμός		0.80	
 Gen.41:30#7	D-APN	οὗτος		0.80	
 Gen.41:30#9	V-FPI-3P	ἐπιλήθω		0.80	
-Gen.41:31#3	V-FPI-3S	ἐπιγινώσκω	guess	0.40	guess: the model chose outside the candidates
+Gen.41:31#3	V-FPI-3S	ἐπιγινώσκω		0.80	
 Gen.41:31#10	T-GSM	ὁ		0.80	
 Gen.41:31#11	N-GSM	λιμός		0.80	
 Gen.41:31#12	T-GSM	ὁ		0.80	
@@ -403,7 +403,7 @@ Gen.41:45#5	N-ASN	ὄνομα		0.80
 Gen.41:45#6	N-GSM	Ἰωσήφ		0.80	
 Gen.41:45#7	N-ASM	Ψονθομφανήχ		0.80	
 Gen.41:45#10	P-DSM	αὐτός		0.80	
-Gen.41:45#14	N-GSM	Πετρεφῆς	guess	0.40	guess: the model answered with no candidates
+Gen.41:45#14	N-GSM	Πετρεφῆς		0.80	
 Gen.41:45#16	N-GSM	ἥλιος		0.80	
 Gen.41:45#18	P-DSM	αὐτός		0.80	
 Gen.41:46#1	N-NSM	Ἰωσήφ		0.80	
@@ -434,7 +434,7 @@ Gen.41:50#14	N-GSM	λιμός		0.80
 Gen.41:50#17	P-DSM	αὐτός		0.80	
 Gen.41:50#18	N-NSF	Ἀσεννέθ		0.80	
 Gen.41:50#19	N-NSF	θυγάτηρ		0.80	
-Gen.41:50#20	N-GSM	Πετρεφῆς	guess	0.40	guess: the model answered with no candidates
+Gen.41:50#20	N-GSM	Πετρεφῆς		0.80	
 Gen.41:50#22	N-GSM	ἥλιος		0.80	
 Gen.41:51#3	N-NSM	Ἰωσήφ		0.80	
 Gen.41:51#4	T-ASN	ὁ		0.80	

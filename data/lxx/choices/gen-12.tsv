@@ -4,7 +4,7 @@ Gen.47:1#5	T-DSM	ὁ		0.80
 Gen.47:1#6	N-DSM	Φαραώ		0.80	
 Gen.47:1#14	T-NPN	ὁ		0.80	
 Gen.47:1#15	N-NPN	κτῆνος	unsure	0.50	model: unsure
-Gen.47:1#18	N-NPM	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.47:1#18	N-NPM	βοῦς		0.80	
 Gen.47:1#19	P-GPM	αὐτός		0.80	
 Gen.47:1#21	A-NPN	πᾶς		0.80	
 Gen.47:1#22	T-NPN	ὁ		0.80	
@@ -141,7 +141,7 @@ Gen.47:18#36	N-NPN	κτῆνος		0.80
 Gen.47:18#43	V-PPI-3S	ὑπολείπω		0.80	
 Gen.47:18#45	PREP	ἐναντίον		0.80	
 Gen.47:18#50	T-NSN	ὁ		0.80	
-Gen.47:18#51	A-NSN	ἴδιος	guess	0.40	guess: the model chose outside the candidates
+Gen.47:18#51	A-NSN	ἴδιος		0.80	
 Gen.47:18#52	N-NSN	σῶμα		0.80	
 Gen.47:19#4	PREP	ἐναντίον		0.80	
 Gen.47:19#10	V-ADM-2S	κτάομαι		0.80	
@@ -399,7 +399,7 @@ Gen.49:7#16	N-DSM	Ἰακώβ		0.80
 Gen.49:7#18	V-FAI-1S	διασπείρω		0.80	
 Gen.49:7#21	N-DSM	Ἰσραήλ		0.80	
 Gen.49:8#1	N-VSM	Ἰούδας		0.80	
-Gen.49:8#3	V-AAO-3P	αἰνέω	guess	0.40	guess: the model answered with no candidates
+Gen.49:8#3	V-AAO-3P	αἰνέω		0.80	
 Gen.49:9#1	N-NSM	σκύμνος	unsure	0.50	model: unsure
 Gen.49:9#3	N-VSM	Ἰούδας		0.80	
 Gen.49:9#5	N-GSM	βλαστός		0.80	
@@ -424,7 +424,7 @@ Gen.49:12#8	A-NPM	λευκός		0.80
 Gen.49:12#11	P-GSM	αὐτός		0.80	
 Gen.49:12#13	N-NSN	γάλα	unsure	0.50	model: unsure
 Gen.49:13#1	N-NSM	Ζαβουλών		0.80	
-Gen.49:13#2	A-NSM	παράλιος	guess	0.40	guess: the model chose outside the candidates
+Gen.49:13#2	A-NSM	παράλιος		0.80	
 Gen.49:13#3	V-FAI-3S	κατοικέω		0.80	
 Gen.49:13#10	V-FAI-3S	παρατείνω		0.80	
 Gen.49:14#1	N-NSM	Ἰσαχάρ		0.80	
@@ -438,12 +438,12 @@ Gen.49:15#12	V-AAI-3S	ὑποτίθημι		0.80
 Gen.49:15#14	N-ASM	ὦμος		0.80	
 Gen.49:15#15	P-GSM	αὐτός		0.80	
 Gen.49:15#17	T-ASN	ὁ		0.80	
-Gen.49:16#1	N-NSM	Δάν	guess	0.40	guess: the model answered with no candidates
+Gen.49:16#1	N-NSM	Δάν		0.80	
 Gen.49:16#4	F-3GSM	ἑαυτοῦ		0.80	
 Gen.49:16#9	N-NSF	φυλή		0.80	
 Gen.49:16#11	N-DSM	Ἰσραήλ		0.80	
 Gen.49:17#3	N-NSM	Δάν		0.80	
-Gen.49:17#7	V-PNP-NSM	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Gen.49:17#7	V-PNP-NSM	ἐγκάθημαι		0.80	
 Gen.49:17#9	N-GSF	τρίβος		0.80	
 Gen.49:17#18	T-APN	ὁ		0.80	
 Gen.49:17#19	ADV	ὀπίσω		0.80	
@@ -569,7 +569,7 @@ Gen.50:8#16	P-GSM	αὐτός		0.80
 Gen.50:8#20	P-GSM	αὐτός		0.80	
 Gen.50:8#22	T-APN	ὁ		0.80	
 Gen.50:8#23	N-APN	πρόβατον		0.80	
-Gen.50:8#27	V-2AMI-3P	ὑπολείπω	guess	0.40	guess: the model chose outside the candidates
+Gen.50:8#27	V-2AMI-3P	ὑπολείπω		0.80	
 Gen.50:8#30	N-GSF	Γέσεμ	unsure	0.50	model: unsure
 Gen.50:9#2	V-AAI-3P	συναναβαίνω		0.80	
 Gen.50:9#4	P-GSM	αὐτός		0.80	
@@ -645,7 +645,7 @@ Gen.50:17#22	N-GPM	θεράπων		0.80
 Gen.50:17#30	N-NSM	Ἰωσήφ		0.80	
 Gen.50:17#31	V-PAP-GPM	λαλέω		0.80	
 Gen.50:17#32	P-GPM	αὐτός		0.80	
-Gen.50:18#6	D-NPM	ὅδε	guess	0.40	guess: the model chose outside the candidates
+Gen.50:18#6	D-NPM	ὅδε		0.80	
 Gen.50:19#3	P-DPM	αὐτός		0.80	
 Gen.50:19#4	N-NSM	Ἰωσήφ		0.80	
 Gen.50:20#2	V-ADI-2P	βουλεύω	unsure	0.50	model: unsure

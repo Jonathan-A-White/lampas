@@ -17,7 +17,7 @@ Gen.18:3#6	V-2AAI-1S	εὑρίσκω		0.80
 Gen.18:3#7	N-ASF	χάρις		0.80	
 Gen.18:3#8	PREP	ἐναντίον		0.80	
 Gen.18:3#11	V-2AAS-2S	παρέρχομαι		0.80	
-Gen.18:4#1	V-APM-3S	λαμβάνω	guess	0.40	guess: the model answered with no candidates
+Gen.18:4#1	V-APM-3S	λαμβάνω		0.80	
 Gen.18:4#3	N-NSN	ὕδωρ, ὕδατος		0.80	
 Gen.18:4#5	V-AAM-3S	νίπτω		0.80	
 Gen.18:4#12	T-ASN	ὁ		0.80	
@@ -73,7 +73,7 @@ Gen.18:16#6	V-AAI-3P	καταβλέπω		0.80
 Gen.18:16#8	N-ASN	πρόσωπον		0.80	
 Gen.18:16#12	N-NSM	Ἀβραάμ		0.80	
 Gen.18:16#16	P-GPM	αὐτός		0.80	
-Gen.18:16#17	V-PAP-NSM	συμπροπέμπω	guess	0.40	guess: the model answered with no candidates
+Gen.18:16#17	V-PAP-NSM	συμπροπέμπω		0.80	
 Gen.18:17#6	V-AAS-1S	κρύπτω		0.80	
 Gen.18:17#9	N-GSM	Ἀβραάμ		0.80	
 Gen.18:17#10	T-GSM	ὁ		0.80	
@@ -195,7 +195,7 @@ Gen.19:12#29	D-GSM	οὗτος		0.80
 Gen.19:13#2	V-PAI-1P	ἀπολλύω		0.80	
 Gen.19:13#11	P-GPM	αὐτός		0.80	
 Gen.19:13#12	PREP	ἐναντίον		0.80	
-Gen.19:13#18	V-AAN	ἐκτρίβω	guess	0.40	guess: the model chose outside the candidates
+Gen.19:13#18	V-AAN	ἐκτρίβω		0.80	
 Gen.19:14#3	N-NSM	Λώτ		0.80	
 Gen.19:14#9	P-GSM	αὐτός		0.80	
 Gen.19:14#14	P-GSM	αὐτός		0.80	
@@ -219,18 +219,18 @@ Gen.19:17#15	V-AAS-2S	περιβλέπω		0.80
 Gen.19:17#17	T-APN	ὁ		0.80	
 Gen.19:17#18	ADV	ὀπίσω		0.80	
 Gen.19:17#19	CONJ-N	μηδέ		0.80	
-Gen.19:17#20	V-2AAS-2S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Gen.19:17#20	V-2AAS-2S	ἵστημι		0.80	
 Gen.19:17#26	T-ASN	ὁ		0.80	
 Gen.19:17#27	N-ASN	ὄρος		0.80	
 Gen.19:17#28	V-PMM-2S	σῴζω		0.80	
-Gen.19:17#31	V-APS-2S	συμπαραλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Gen.19:17#31	V-APS-2S	συμπαραλαμβάνω		0.80	
 Gen.19:18#3	N-NSM	Λώτ		0.80	
 Gen.19:19#6	N-ASN	ἔλεος		0.80	
 Gen.19:19#7	PREP	ἐναντίον		0.80	
 Gen.19:19#10	V-AAI-2S	μεγαλύνω		0.80	
 Gen.19:19#14	R-ASN	ὅς, ἥ		0.80	
 Gen.19:19#18	T-GSN	ὁ		0.80	
-Gen.19:19#19	V-PAN	ζάω	guess	0.40	guess: the model chose outside the candidates
+Gen.19:19#19	V-PAN	ζάω		0.80	
 Gen.19:19#29	T-ASN	ὁ		0.80	
 Gen.19:19#30	N-ASN	ὄρος		0.80	
 Gen.19:19#34	T-NPN	ὁ		0.80	
@@ -277,7 +277,7 @@ Gen.19:28#4	N-ASN	πρόσωπον		0.80
 Gen.19:28#10	N-ASN	πρόσωπον		0.80	
 Gen.19:28#19	V-IAI-3S	ἀναβαίνω		0.80	
 Gen.19:29#4	T-DSN	ὁ		0.80	
-Gen.19:29#5	V-AAN	ἐκτρίβω	guess	0.40	guess: the model chose outside the candidates
+Gen.19:29#5	V-AAN	ἐκτρίβω		0.80	
 Gen.19:29#15	T-GSM	ὁ		0.80	
 Gen.19:29#16	N-GSM	Ἀβραάμ		0.80	
 Gen.19:29#22	A-GSN	μέσος		0.80	
@@ -343,7 +343,7 @@ Gen.20:2#34	N-GPN	Γέραρα		0.80
 Gen.20:3#6	N-ASM	Ἀβιμέλεχ		0.80	
 Gen.20:3#13	P-DSM	αὐτός		0.80	
 Gen.20:3#25	V-RAP-NSF	συνοικέω		0.80	
-Gen.20:4#1	N-NSM	Ἀβιμέλεχ	guess	0.40	guess: the model answered with no candidates
+Gen.20:4#1	N-NSM	Ἀβιμέλεχ		0.80	
 Gen.20:4#9	N-ASN	ἔθνος		0.80	
 Gen.20:4#10	V-PAP-ASN	ἀγνοέω		0.80	
 Gen.20:4#12	A-ASN	δίκαιος		0.80	
@@ -527,7 +527,7 @@ Gen.21:22#21	P-GSM	αὐτός		0.80
 Gen.21:22#23	N-ASM	Ἀβραάμ		0.80	
 Gen.21:22#30	A-DPN	πᾶς		0.80	
 Gen.21:22#31	R-DPN	ὅς, ἥ		0.80	
-Gen.21:23#8	V-FAN	ἀδικέω	guess	0.40	guess: the model chose outside the candidates
+Gen.21:23#8	V-FAN	ἀδικέω		0.80	
 Gen.21:23#10	CONJ-N	μηδέ		0.80	
 Gen.21:23#11	T-ASN	ὁ		0.80	
 Gen.21:23#12	N-ASN	σπέρμα		0.80	
@@ -578,7 +578,7 @@ Gen.21:31#4	T-ASN	ὁ		0.80
 Gen.21:31#5	N-ASN	ὄνομα		0.80	
 Gen.21:31#8	D-GSM	ἐκεῖνος		0.80	
 Gen.21:31#9	N-ASN	φρέαρ		0.80	
-Gen.21:31#13	V-AAI-3P	ὄμνυμι	guess	0.40	guess: the model chose outside the candidates
+Gen.21:31#13	V-AAI-3P	ὄμνυμι		0.80	
 Gen.21:32#2	V-2AMI-3P	διατίθημι		0.80	
 Gen.21:32#11	N-NSM	Ἀβιμέλεχ		0.80	
 Gen.21:32#13	N-NSM	Ὀχοζάθ		0.80	
