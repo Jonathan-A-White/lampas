@@ -102,15 +102,17 @@ describe('lxx:rechoose turns a guess row the listing now offers into a chosen ro
 describe('another spelling of the lemma (Σίν for Σείν)', () => {
   const spelt = (guess: string, listed: string): boolean => spellingOf(nfc(guess), nfc(listed));
 
-  it('is the same letters but for an accent, a breathing, a diaeresis or ι for ει', () => {
+  it('is the same letters but for ι for ει, the accent where it stood', () => {
     expect(spelt('Σίν', 'Σείν')).toBe(true);
     expect(spelt('Ἰσμαηλίτης', 'Ἰσμαηλείτης')).toBe(true);
-    expect(spelt('Ὠνάς', 'Ὠνᾶς')).toBe(true);
-    expect(spelt('Σαρουΐα', 'Σαρουία')).toBe(true);
+    expect(spelt('Ἰσραηλῖτις', 'Ἰσραηλεῖτις')).toBe(true);
     expect(spelt('Ἀβιγαία', 'Ἀβειγαία')).toBe(true);
   });
 
-  it('is not another word, a changed ending, a doubled letter or a name written in lower case', () => {
+  it('is not another accent, a changed ending, a doubled letter or a name written in lower case', () => {
+    expect(spelt('Ὠνάς', 'Ὠνᾶς')).toBe(false);
+    expect(spelt('Γαλααδεῖτις', 'Γαλααδείτις')).toBe(false);
+    expect(spelt('Καρμήλιος', 'Καρμηλίος')).toBe(false);
     expect(spelt('ἥκω', 'ἵημι')).toBe(false);
     expect(spelt('Ἀμαληκίτης', 'Ἀμαληκείτος')).toBe(false);
     expect(spelt('Σάρρα', 'Σάρα')).toBe(false);

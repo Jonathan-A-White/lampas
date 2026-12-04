@@ -658,7 +658,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.5:10#8	N-ASM	Ἀσκάλων		0.80	
 1Sa.5:10#16	N-ASM	Ἀσκάλων		0.80	
 1Sa.5:10#18	V-AAI-3P	βοάω		0.80	
-1Sa.5:10#20	N-NPM	Ἀσκαλωνίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.5:10#20	N-NPM	Ἀσκαλωνείτης		0.80	
 1Sa.5:10#22	I-ASN	τίς		0.80	
 1Sa.5:10#23	V-2AAI-2P	ἀποστρέφω	unsure	0.50	model: unsure
 1Sa.5:10#30	N-GSM	Ἰσραήλ		0.80	

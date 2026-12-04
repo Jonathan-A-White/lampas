@@ -155,7 +155,7 @@ Gen.19:3#21	P-DPM	αὐτός		0.80
 Gen.19:3#23	V-AAI-3P	φαγεῖν		0.80	
 Gen.19:4#2	T-GSN	ὁ		0.80	
 Gen.19:4#3	V-APN	κοιμάω		0.80	
-Gen.19:4#10	N-NPM	Σοδομίτης	guess	0.40	guess: the model answered with no candidates
+Gen.19:4#10	N-NPM	Σοδομείτης		0.80	
 Gen.19:5#2	V-IMI-3P	ἐκκαλέω	unsure	0.50	model: unsure
 Gen.19:5#6	V-IAI-3P	λέγω		0.80	
 Gen.19:5#24	V-2ADS-1P	συγγίγνομαι	unsure	0.50	model: unsure

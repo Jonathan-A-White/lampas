@@ -453,7 +453,7 @@ Gen.49:19#8	P-GPM	αὐτός		0.80
 Gen.49:20#1	N-NSM	Ἀσήρ		0.80	
 Gen.49:20#2	A-NSM	πίων	guess	0.40	guess: the model chose outside the candidates
 Gen.49:20#3	P-GSM	αὐτός		0.80	
-Gen.49:21#1	N-NSM	Νεφθαλί	guess	0.40	guess: the model answered with no candidates
+Gen.49:21#1	N-NSM	Νεφθαλεί		0.80	
 Gen.49:21#2	N-NSN	στέλεχος		0.80	
 Gen.49:21#3	V-RPP-NSN	ἀνίημι		0.80	
 Gen.49:21#4	V-PAP-NSM	ἐπιδίδωμι		0.80	
