@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { batchName, batchesOf, derivedBook, parseBookArgs, warnNoMorpheus, type RunOptions } from './batches';
+import { batchName, batchesOf, chapterOf, derivedBook, parseBookArgs, warnNoMorpheus, type RunOptions } from './batches';
 import {
   CHOICES_HEADER,
   CONFIDENCE_CHOSEN,
@@ -184,6 +184,18 @@ export function checkChoices(
     });
   }
   return { rows, offences, outside, kept };
+}
+
+/**
+ * The rows of a choices file that are not of its batch's chapters, each as a line naming the file and the row (story mw-u2w5klk.537). A chapter that moves to the next batch when the cut moves takes its rows with it:
+ * a file that keeps them makes lxx:choose refuse its batch ('no choice for this word') and the other ('not in this batch'), and nothing else notices, as the ship reads every file of a book as one.
+ */
+export function rowsOutsideBatch(batch: { n: number; firstChapter: number; lastChapter: number }, rows: readonly ChoiceRow[], file: string): string[] {
+  const chapters = batch.firstChapter === batch.lastChapter ? `chapter ${batch.firstChapter}` : `chapters ${batch.firstChapter}-${batch.lastChapter}`;
+  return rows
+    .map((r) => ({ r, chapter: chapterOf(r.ref) }))
+    .filter(({ chapter }) => chapter < batch.firstChapter || chapter > batch.lastChapter)
+    .map(({ r, chapter }) => `${file}: ${r.ref} is in chapter ${chapter}, outside batch ${batch.n} (${chapters})`);
 }
 
 /** The choices file's text: tab-separated, a header row, one row a word in the text's order, a newline at the end. */
