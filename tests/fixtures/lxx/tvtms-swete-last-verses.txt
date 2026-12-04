@@ -1,0 +1,39 @@
+TVTMS Translators Versification Traditions with Methodology for Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY
+A slice for tests (mw-u2w5klk.544): the sections for 1Ki.8:12--10:26, Neh.7:68-7:73 and Sng.6:1--7:13, as the real table has them.
+#DataStart(Condensed)
+$1Ki.8:12--10:26	English KJV	Hebrew	Latin	Greek*	GreekUndivided*							
+TEST: If...	1Ki.9:14<1Ki.9:23	1Ki.9:14<1Ki.9:23	1Ki.9:14<1Ki.9:23	1Ki.9:14>1Ki.9:23	1Ki.9:14>1Ki.9:23							
+TEST: & if... 	1Ki.10:21*2>1Ki.10:22	1Ki.10:21*2>1Ki.10:22	1Ki.10:21*2>1Ki.10:22	1Ki.10:21*2<1Ki.10:22	1Ki.10:21*2<1Ki.10:22							
+TEST: & if... 	1Ki.10:22.1=NotExist	1Ki.10:22.1=NotExist	1Ki.10:22.1=NotExist	1Ki.10:22.1=Exist	1Ki.10:22.1=NotExist							
+OneToOne	1Ki.8:12	1Ki.8:12	1Ki.8:12	1Ki.8:53.1	Absent [=1Ki.8:53.1]							
+MergedPrevVerse	1Ki.8:13	1Ki.8:13	1Ki.8:13	Absent [=1Ki.8:53.1]	Absent [=1Ki.8:53.1]							
+LongVerse/LVElsewhere	1Ki.8:53	1Ki.8:53	1Ki.8:53	1Ki.8:53.0	1Ki.8:53 [=+1Ki.8:12-13]							
+LongVerse/LVElsewhere	1Ki.9:9	1Ki.9:9	1Ki.9:9	1Ki.9:9.0	1Ki.9:9 [=+1Ki.9:24]							
+TextMayBeMissing	1Ki.9:15	1Ki.9:15	1Ki.9:15	1Ki.10:22.1	1Ki.10:22.1							
+LongVerseElsewhere	1Ki.9:16	1Ki.9:16	1Ki.9:16	1Ki.5:14.2	Absent [=1Ki.5:14.2]							
+LongVerseElsewhere	1Ki.9:17-19	1Ki.9:17-19	1Ki.9:17-19	Absent [=1Ki.10:22.1]	Absent [=1Ki.10:22.1]							
+OneToOne	1Ki.9:20	1Ki.9:20	1Ki.9:20	1Ki.10:22.2	Absent [=1Ki.10:22.2]							
+LongVerseElsewhere	1Ki.9:21	1Ki.9:21	1Ki.9:21	Absent [=1Ki.10:22.2]	Absent [=1Ki.10:22.2]							
+LongVerseElsewhere	1Ki.9:22	1Ki.9:22	1Ki.9:22	1Ki.10:22.3	Absent [=1Ki.10:22.3]							
+LongVerseElsewhereJoin	1Ki.9:23	1Ki.9:23	1Ki.9:23	Absent [=1Ki.2:35.8-10]	Absent [=1Ki.2:35.8-10]							
+LongVerseElsewhere	1Ki.9:24	1Ki.9:24	1Ki.9:24	1Ki.9:9.1 [=1Ki.2:35.6]	Absent [=1Ki.2:35.6; 9:9.1]							
+LongVerseElsewhere	1Ki.9:25	1Ki.9:25	1Ki.9:25	Absent [=1Ki.2:35.7]	Absent [=1Ki.2:35.7]							
+LongVerse/LVElsewhere	1Ki.10:22	1Ki.10:22	1Ki.10:22	1Ki.10:22.0	1Ki.10:22 [=+1Ki.9:15, 17-22]							
+LongVerse/LVDuplicated	1Ki.10:26	1Ki.10:26	1Ki.10:26	1Ki.10:26.0-1 [=1Ki.4:21]	1Ki.10:26 [=+1Ki.4:21]							
+
+$Neh.7:68-7:73	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Neh.7:73=Last	Neh.7:72=Last	Neh.7:73=Last	Neh.7:73=Last								
+TEST: & if... 	Neh.7:56<Neh.7:68		Neh.7:56>Neh.7:68	Neh.7:56<Neh.7:68								
+MergedFollVerse	Neh.7:68	Absent [=Neh.7:69]	Absent [=Neh.7:69]	Neh.7:68								
+OneToOne	Neh.7:69	Neh.7:68	Neh.7:69	Neh.7:69								
+OneToOne	Neh.7:70-73	Neh.7:69-72	Neh.7:70-73	Neh.7:70-73								
+
+$Sng.6:1--7:13	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Sng.7:13=Last	Sng.7:14=Last	Sng.7:13=Last	Sng.7:14=Last								
+TEST: & if... 	Sng.6:13=Last	Sng.6:12=Last	Sng.6:12=Last	Sng.6:12=Last								
+OneToOne	Sng.6:1	Sng.6:1	Sng.5:17	Sng.6:1								
+OneToOne	Sng.6:2-12	Sng.6:2-12	Sng.6:1-11	Sng.6:2-12								
+OneToOne	Sng.6:13	Sng.7:1	Sng.6:12	Sng.7:1								
+OneToOne	Sng.7:1-13	Sng.7:2-14	Sng.7:1-13	Sng.7:2-14								
+
+#DataEnd(Condensed)

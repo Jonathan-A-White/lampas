@@ -307,13 +307,38 @@ const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
   'Ecc.6:12--7:29': 'Latin',
   'Job.40:1--41:34': 'Greek2 (eg Brenton)',
   'Exo.39:1-39:43': 'Greek2 (eg NETS)',
+  // mw-u2w5klk.544: Swete's Song of Solomon has 17, 12, 13 and 14 verses in chapters 5 to 8: his 5:17 ('Where has your beloved gone, fairest of women?') is the English 6:1 and his 6:12 the English 6:13 (the table's Latin column; its Greek has 5:16 and 6:12 as the last)
+  'Sng.6:1--7:13': 'Latin',
 };
 
-/** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows; any other row as it is. */
+/**
+ * Rows of the table whose Greek cell is not Swete's numbering, given Swete's in its place, by section and the row's English cell (mw-u2w5klk.544). Swete's 1 Kings 10 numbers the Greek's added
+ * 'arrangement of the provision' (the table's Greek 10:22.1-3, which it puts at the English 9:15, 17-22) as 10:23-25, and so numbers the verses after it three more than the table's Greek does: his 10:26-33 are
+ * the English 10:23-29, his 10:29 ('four thousand mares') and 10:30 ('and he was ruler over all the kings from the river', the table's Greek 10:26.1) both the English 10:26.
+ */
+const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
+  '1Ki.8:12--10:26|1Ki.9:15': '1Ki.10:23',
+  '1Ki.8:12--10:26|1Ki.9:17-19': 'Absent [=1Ki.10:23]',
+  '1Ki.8:12--10:26|1Ki.9:20': '1Ki.10:24',
+  '1Ki.8:12--10:26|1Ki.9:21': 'Absent [=1Ki.10:24]',
+  '1Ki.8:12--10:26|1Ki.9:22': '1Ki.10:25',
+  '1Ki.8:12--10:26|1Ki.10:26': '1Ki.10:29-30',
+};
+
+/** The rows Swete's 1 Kings 10:26-33 and the verses between the table's Greek 10:23-29 add: the English 10:23-25 and 10:27-29 are not in the table, whose Greek has them at their own numbers. */
+const SWETE_GREEK_ROWS: readonly TvtmsRow[] = [
+  { section: '1Ki.8:12--10:26', type: 'OneToOne', cells: { 'English KJV': '1Ki.10:23-25', Greek: '1Ki.10:26-28' } },
+  { section: '1Ki.8:12--10:26', type: 'OneToOne', cells: { 'English KJV': '1Ki.10:27-29', Greek: '1Ki.10:31-33' } },
+];
+
+/** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows, or one of SWETE_GREEK_CELLS with Swete's cell; any other row as it is. */
 const sweteColumnOf = (row: TvtmsRow): TvtmsRow => {
   const own = SWETE_COLUMN_SECTIONS[row.section];
   const cell = own === undefined ? undefined : row.cells[own];
-  return cell === undefined || cell === '' ? row : { ...row, cells: { ...row.cells, Greek: cell } };
+  if (cell !== undefined && cell !== '') return { ...row, cells: { ...row.cells, Greek: cell } };
+  const english = column(row, (n) => /^English/.test(n));
+  const swete = english === undefined ? undefined : SWETE_GREEK_CELLS[`${row.section}|${english}`];
+  return swete === undefined ? row : { ...row, cells: { ...row.cells, Greek: swete } };
 };
 
 /**
@@ -540,7 +565,7 @@ const LXX2012_REPLACED: ReadonlySet<string> = new Set(['Psa.11:1-11:7', 'Exo.35:
 
 /** The three maps of the rows, each total: a reference the table lacks maps to itself with the state `same`. */
 export function buildMaps(tableRows: readonly TvtmsRow[]): TvtmsMaps {
-  const rows = [...tableRows.filter((r) => !SWETE_ENGLISH_SECTIONS.has(r.section)).map(sweteColumnOf), ...SUPPLEMENT_ROWS, ...SWETE_ENGLISH_ROWS];
+  const rows = [...tableRows.filter((r) => !SWETE_ENGLISH_SECTIONS.has(r.section)).map(sweteColumnOf), ...SUPPLEMENT_ROWS, ...SWETE_GREEK_ROWS, ...SWETE_ENGLISH_ROWS];
   const lxx2012Rows = [...rows.filter((r) => !LXX2012_REPLACED.has(r.section)), ...LXX2012_ROWS];
   const problems: string[] = [];
   const both = (a: (r: TvtmsRow) => string | undefined, b: (r: TvtmsRow) => string | undefined): Pair => (r) => {
