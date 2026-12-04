@@ -288,3 +288,59 @@ describe("Swete's Greek Proverbs 24:35-77 and 29:28-49 are the Hebrew Proverbs 3
     expect(pro.toGreek('pro 24:22').refs).toEqual(['pro 24:22']);
   });
 });
+
+// mw-u2w5klk.549: Daniel 4's table section (Dan.4:4-37) gives the Greek column's verses 30 and 34 as sub-verses (Dan.4:30.0-3, Dan.4:34.0-3: Rahlfs' 30a-c and 34a-c), and mw-u2w5klk.531 checked them only by Swete's verse count (34).
+// Read here verse by verse against Swete's words (data/raw, the Laptop's copy), Brenton's English and the English Bible. Swete's Daniel 4 is the Old Greek numbered as Theodotion's is, so it has 34 verses, and where the Old Greek has
+// no verse of the Theodotion's he keeps the number with no word under it (his 4:3-6, 4:31 and 4:32). His [1], [2], [3] are his own marks inside a verse, not verses, so the table's sub-verses 30.1-3 and 34.1-3 are no Greek verse of his:
+// - 4:1 ('Ἔτους ὀκτωκαιδεκάτου τῆς βασιλείας Ναβουχοδονοσὸρ ... Εἰρηνεύων ἤμην ἐν τῷ οἴκῳ μου') is the English 4:4 ('Nebuchadnezzar was at rest in mine house'), Brenton's 4:1; his 4:1-29 are the English 4:4-32.
+// - 4:30 ('ἕως δὲ πρωὶ πάντα τελεσθήσεται ἐπὶ σέ ... [1] ἑπτὰ ἔτη ἐπεδήθην· χόρτον ὡς βοῦν ἐψώμισάν με ... [2] αἱ τρίχες μου ἐγένοντο ὡς πτέρυγες ἀετοῦ, οἱ ὄνυχές μου ὡσεὶ λέοντος') is the English 4:33 (the hair like eagles' feathers,
+//   the nails like birds' claws; Brenton's 4:30); its [3] (the seven years ended, the angel's call) is where the English 4:34 (the end of the days) stands, and his 4:31 and 4:32 are numbers with no word, the English 4:34 and 4:35.
+// - 4:33 ('ἐν ἐκείνῳ τῷ καιρῷ ἀποκατεστάθη ἡ βασιλεία μου ἐμοὶ') is the English 4:36 ('At the same time my reason returned unto me'), Brenton's 4:33.
+// - 4:34 ('τῷ ὑψίστῳ ἀνθομολογοῦμαι καὶ αἰνῶ ... [2] Ἔγραψε δὲ ὁ βασιλεὺς Ναβουχοδονοσὸρ ἐπιστολὴν ἐγκύκλιον') is the English 4:37 ('Now I Nebuchadnezzar praise and extol'), Brenton's 4:34; the letter after it is the Greek's added 34a-c.
+// So the table's rows are right for Swete as they are: the Greek column's numbers are his, and a Greek verse's sub-verse refs have no Lampas verse (lampasRefs drops them), so Dan 4 is not one of SWETE_ENGLISH_SECTIONS.
+const dan4 = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-dan-4.txt', 'utf8')));
+const COUNTS_DAN4: LampasVerses = { dan: [21, 49, 30, 37, 31, 28] };
+const dan4Ref = (verse: number): string[] => lampasRefs('dan', 4, verse, dan4, COUNTS_DAN4).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+/** the Greek verses of Swete's Daniel 4 that carry no word (the Old Greek has no verse of the Theodotion's there); each still has the English verse it is the number of */
+const SWETE_DAN4_EMPTY: readonly number[] = [3, 4, 5, 6, 31, 32];
+
+describe("Swete's Daniel 4:30-34 are the English 4:33-37, the sub-verses of the table's Greek cells having no Lampas verse", () => {
+  it('puts Swete 4:1-29 at the English 4:4-32', () => {
+    for (let v = 1; v <= 29; v++) expect(dan4Ref(v), `Daniel 4:${v}`).toEqual([`dan 4:${v + 3}`]);
+  });
+
+  it("puts Swete's 4:30 (hair like eagles' feathers) at the English 4:33, 4:33 at 4:36 and 4:34 at 4:37, and drops the table's sub-verses 30.1-3 and 34.1-3", () => {
+    expect(dan4Ref(30)).toEqual(['dan 4:33']);
+    expect(dan4Ref(33)).toEqual(['dan 4:36']);
+    expect(dan4Ref(34)).toEqual(['dan 4:37']);
+    expect(dan4.toLampas('dan 4:30.2').refs).toEqual(['dan 4:33']);
+  });
+
+  it("puts Swete's wordless 4:31 and 4:32 at the English 4:34 and 4:35", () => {
+    expect(dan4Ref(31)).toEqual(['dan 4:34']);
+    expect(dan4Ref(32)).toEqual(['dan 4:35']);
+    expect(SWETE_DAN4_EMPTY).toEqual(expect.arrayContaining([31, 32]));
+  });
+
+  it('gives each of the 34 Greek verses one Lampas verse and each of the English 4:4-37 one Greek verse, none twice', () => {
+    const seen = new Map<string, number>();
+    for (let v = 1; v <= 34; v++) {
+      const refs = dan4Ref(v);
+      expect(refs, `Daniel 4:${v}`).toHaveLength(1);
+      expect(seen.get(refs[0]), `${refs[0]} at Greek ${v} and ${seen.get(refs[0])}`).toBeUndefined();
+      seen.set(refs[0], v);
+    }
+    for (let e = 4; e <= 37; e++) expect(seen.has(`dan 4:${e}`), `dan 4:${e}`).toBe(true);
+  });
+
+  it('answers the Greek verse of the English 4:33 and 4:37 as the whole verse and its sub-verses, and the rest by their number', () => {
+    expect(dan4.toGreek('dan 4:33').refs[0]).toBe('dan 4:30');
+    expect(dan4.toGreek('dan 4:37').refs[0]).toBe('dan 4:34');
+    expect(dan4.toGreek('dan 4:34').refs).toEqual(['dan 4:31']);
+    expect(dan4.toGreek('dan 4:36').refs).toEqual(['dan 4:33']);
+  });
+
+  it('is not one of the sections whose Greek is the English number', () => {
+    expect(SWETE_ENGLISH_SECTIONS.has('Dan.4:4-37')).toBe(false);
+  });
+});
