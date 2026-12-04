@@ -72,7 +72,7 @@ export const SEAMS: readonly Seam[] = [
     id: 'ketuvim-new-testament',
     before: { code: '2ch', chapters: [35, 36] },
     after: { code: 'mat', chapters: [1] },
-    note: 'The Writings end at 2 Chronicles 36:23 with Cyrus\u2019 \u201Cmay he go up\u201D from the exile; the New Testament opens at Matthew 1 with the son of David, the son of Abraham, carried through \u201Cthe exile to Babylon\u201D (1:11-12, 17).',
+    note: 'The Writings end at 2 Chronicles 36:23 with Cyrus\u2019 \u201Cmay he go up\u201D from the exile; the New Testament opens at Matthew 1 with the son of David, the son of Abraham, carried through \u201Cthe exile to Babylon\u201D (Matthew 1:11-12, 17).',
   },
 ];
 
