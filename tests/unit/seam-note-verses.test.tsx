@@ -33,6 +33,30 @@ describe('a seam note\'s verses', () => {
     expect(links.map((a) => a.textContent)).toEqual(found.map((f) => f.written));
   });
 
+  it('the third seam\'s note: Matthew 1:11-12 and Matthew 1:17 are found and are links (mw-fnvjof.17.395)', () => {
+    const seam = SEAMS.find((s) => s.id === 'ketuvim-new-testament')!;
+    const found = referencesIn(seam.note);
+    const named = found.map((f) => f.card.heading);
+    expect(named).toContain('Matthew 1:11-12');
+    expect(named).toContain('Matthew 1:17');
+    render(<SeamNote seam={seam} />);
+    const links = within(screen.getByRole('note')).getAllByRole('link').map((a) => a.textContent);
+    expect(links).toContain('Matthew 1:11-12');
+    expect(links).toContain('17');
+  });
+
+  it('the sweep: no note or blurb leaves a bare chapter:verse unlinked after a reference', () => {
+    const texts = SEAMS.map((s) => s.note);
+    render(<OtOrderInfo onClose={() => undefined} />);
+    const paragraphs = Array.from(document.querySelectorAll('[data-ot-order-why]')).map((e) => e.textContent ?? '');
+    for (const text of [...texts, ...paragraphs]) {
+      const covered = referencesIn(text).map((f) => [f.start, f.end] as const);
+      for (const m of text.matchAll(/(?<!\d)\d{1,3}:\d{1,3}/g)) {
+        expect(covered.some(([a, b]) => m.index >= a && m.index < b), `${m[0]} in "${text}"`).toBe(true);
+      }
+    }
+  });
+
   it('a tap on Deuteronomy 34:10 opens the verse card, and Close puts it away', async () => {
     const seam = SEAMS.find((s) => s.id === 'torah-neviim')!;
     render(<SeamNote seam={seam} />);
