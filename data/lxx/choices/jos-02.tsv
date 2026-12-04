@@ -142,7 +142,7 @@ Jos.9:3#4	N-ASN	θυσιαστήριον		0.80
 Jos.9:3#8	N-GSM	Ἰσραήλ		0.80	
 Jos.9:3#11	N-GSM	Γαιβάλ	unsure	0.50	model: unsure
 Jos.9:4#9	N-GSM	Ἰσραήλ		0.80	
-Jos.9:4#15	N-GSM	Μωϋσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.9:4#15	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.9:4#16	N-ASN	θυσιαστήριον		0.80	
 Jos.9:4#18	A-GPM	ὁλόκληρος		0.80	
 Jos.9:4#22	V-API-3S	ἐπιβάλλω		0.80	
@@ -150,7 +150,7 @@ Jos.9:4#23	N-NSM	σίδηρος		0.80
 Jos.9:4#27	N-APN	ὁλοκαύτωμα		0.80	
 Jos.9:5#7	T-ASN	ὁ		0.80	
 Jos.9:5#8	N-ASN	δευτερονόμιον		0.80	
-Jos.9:5#10	N-GSM	Μωϋσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.9:5#10	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.9:5#13	N-GSM	Ἰσραήλ		0.80	
 Jos.9:6#3	N-NSM	Ἰσραήλ		0.80	
 Jos.9:6#7	P-GPM	αὐτός		0.80	
@@ -173,7 +173,7 @@ Jos.9:7#12	D-GSM	οὗτος		0.80
 Jos.9:7#19	A-APN	πᾶς		0.80	
 Jos.9:7#20	T-APN	ὁ		0.80	
 Jos.9:7#21	V-RPP-APN	γράφω		0.80	
-Jos.9:7#25	N-GSM	Μωϋσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.9:7#25	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.9:8#3	N-NSN	ῥῆμα		0.80	
 Jos.9:8#5	A-GPN	πᾶς		0.80	
 Jos.9:8#6	R-GPN	ὅς, ἥ		0.80	

@@ -47,7 +47,7 @@ Exo.34:7#7	N-APF	χιλιάς		0.80
 Exo.34:7#13	N-APF	ἁμαρτία		0.80	
 Exo.34:7#23	N-APN	τέκνον		0.80	
 Exo.34:7#26	N-APN	τέκνον		0.80	
-Exo.34:8#3	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.34:8#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.34:9#5	N-ASF	χάρις		0.80	
 Exo.34:9#8	V-AOM-3S	συμπορεύομαι	unsure	0.50	model: unsure
 Exo.34:9#17	A-NSM	σκληροτράχηλος		0.80	
@@ -186,7 +186,7 @@ Exo.34:28#26	N-GPF	πλάξ		0.80
 Exo.34:29#15	N-DSM	Μωϋσῆς, Μωσῆς	unsure	0.50	model: unsure
 Exo.34:29#16	V-PAP-GSM	καταβαίνω		0.80	
 Exo.34:29#18	P-GSM	αὐτός		0.80	
-Exo.34:29#22	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.34:29#22	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.34:29#29	T-GSN	ὁ		0.80	
 Exo.34:29#30	N-GSN	χρῶμα		0.80	
 Exo.34:29#33	P-GSM	αὐτός		0.80	
@@ -199,7 +199,7 @@ Exo.34:30#16	T-GSN	ὁ		0.80
 Exo.34:30#17	N-GSN	χρῶμα		0.80	
 Exo.34:30#20	P-GSM	αὐτός		0.80	
 Exo.34:30#24	P-GSM	αὐτός		0.80	
-Exo.34:31#4	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.34:31#4	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.34:31#6	V-2API-3P	ἐπιστρέφω		0.80	
 Exo.34:31#9	N-NSM	Ἀαρών		0.80	
 Exo.34:31#18	P-DPM	αὐτός		0.80	
@@ -214,7 +214,7 @@ Exo.34:33#9	T-ASN	ὁ		0.80
 Exo.34:33#10	N-ASN	πρόσωπον		0.80	
 Exo.34:33#11	P-GSM	αὐτός		0.80	
 Exo.34:33#12	N-ASN	κάλυμμα		0.80	
-Exo.34:34#5	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.34:34#5	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.34:34#9	P-DSM	αὐτός		0.80	
 Exo.34:34#11	T-ASN	ὁ		0.80	
 Exo.34:34#12	N-ASN	κάλυμμα		0.80	
@@ -226,7 +226,7 @@ Exo.34:35#2	V-2AAI-3P	εἴδω		0.80
 Exo.34:35#5	N-GSM	Ἰσραήλ		0.80	
 Exo.34:35#6	T-ASN	ὁ		0.80	
 Exo.34:35#7	N-ASN	πρόσωπον		0.80	
-Exo.34:35#8	N-GSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.34:35#8	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.34:35#14	N-ASN	κάλυμμα		0.80	
 Exo.34:35#16	T-ASN	ὁ		0.80	
 Exo.34:35#17	N-ASN	πρόσωπον		0.80	
@@ -244,7 +244,7 @@ Exo.35:2#18	N-ASN	ἔργον		0.80
 Exo.35:3#2	V-FAI-2P	καίω		0.80	
 Exo.35:3#3	N-ASN	πῦρ		0.80	
 Exo.35:3#6	N-DSF	κατοικία		0.80	
-Exo.35:4#3	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.35:4#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.35:4#8	N-GSM	Ἰσραήλ		0.80	
 Exo.35:4#10	D-NSN	οὗτος		0.80	
 Exo.35:4#11	T-NSN	ὁ		0.80	
@@ -303,7 +303,7 @@ Exo.35:19#11	N-ASN	ἔλαιον		0.80
 Exo.35:19#15	T-ASN	ὁ		0.80	
 Exo.35:19#16	N-ASN	θυμίαμα		0.80	
 Exo.35:20#6	N-GSM	Ἰσραήλ		0.80	
-Exo.35:20#8	N-GSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.35:20#8	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.35:21#4	R-GPM	ὅς, ἥ	unsure	0.50	model: unsure
 Exo.35:21#6	P-GPM	αὐτός		0.80	
 Exo.35:21#10	K-DPM	ὅσος	guess	0.40	guess: the model answered with no candidates
@@ -366,7 +366,7 @@ Exo.35:29#14	T-APN	ὁ		0.80
 Exo.35:29#15	N-APN	ἔργον		0.80	
 Exo.35:29#16	K-APN	ὅσος		0.80	
 Exo.35:29#20	P-APN	αὐτός		0.80	
-Exo.35:29#22	N-GSM	Μωϋσῆς	guess	0.40	guess: the model chose outside the candidates
+Exo.35:29#22	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.35:29#26	N-GSM	Ἰσραήλ		0.80	
 Exo.35:29#27	N-ASN	ἀφαίρεμα		0.80	
 Exo.35:30#6	N-GSM	Ἰσραήλ		0.80	
@@ -419,7 +419,7 @@ Exo.36:1#25	A-APN	ἅγιος		0.80
 Exo.36:1#26	V-PAP-APN	καθήκω		0.80	
 Exo.36:1#28	A-APN	πᾶς		0.80	
 Exo.36:1#29	K-APN	ὅσος		0.80	
-Exo.36:2#3	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.36:2#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.36:2#4	N-ASM	Βεσελεήλ		0.80	
 Exo.36:2#6	N-ASM	Ἐλιάβ		0.80	
 Exo.36:2#13	R-DSM	ὅς, ἥ	unsure	0.50	model: unsure
@@ -428,7 +428,7 @@ Exo.36:2#28	T-APN	ὁ		0.80
 Exo.36:2#29	N-APN	ἔργον		0.80	
 Exo.36:2#32	P-APN	αὐτός		0.80	
 Exo.36:3#2	V-2AAI-3P	λαμβάνω		0.80	
-Exo.36:3#4	N-GSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.36:3#4	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.36:3#5	A-APN	πᾶς		0.80	
 Exo.36:3#6	T-APN	ὁ		0.80	
 Exo.36:3#7	N-APN	ἀφαίρεμα		0.80	
@@ -458,7 +458,7 @@ Exo.36:5#6	N-ASN	πλῆθος		0.80
 Exo.36:5#11	T-APN	ὁ		0.80	
 Exo.36:5#12	N-APN	ἔργον		0.80	
 Exo.36:5#13	K-APN	ὅσος		0.80	
-Exo.36:6#3	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.36:6#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.36:6#14	V-PNM-3P	ἐργάζομαι		0.80	
 Exo.36:6#18	T-GSN	ὁ		0.80	
 Exo.36:6#19	A-GSN	ἅγιος		0.80	

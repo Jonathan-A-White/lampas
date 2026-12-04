@@ -1,9 +1,9 @@
 ref	parsing	lemma	mark	confidence	note
-Jos.1:1#6	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.1:1#6	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.1:1#12	N-GSM	Ναυή		0.80	
 Jos.1:1#13	T-DSM	ὁ		0.80	
 Jos.1:1#14	A-DSM	ὑπουργός		0.80	
-Jos.1:1#15	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.1:1#15	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.1:2#5	V-RAI-3S	τελευτάω		0.80	
 Jos.1:2#9	V-2AAM-2S	διαβαίνω		0.80	
 Jos.1:2#24	P-DPM	αὐτός		0.80	
@@ -14,7 +14,7 @@ Jos.1:4#5	N-ASM	Ἀντιλίβανος	guess	0.40	guess: the model answered wit
 Jos.1:4#23	T-NPN	ὁ		0.80	
 Jos.1:4#24	N-NPN	ὅριον		0.80	
 Jos.1:5#2	V-FDI-3S	ἀνθίστημι	unsure	0.50	model: unsure
-Jos.1:5#16	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.1:5#16	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.1:5#24	V-FAI-1S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
 Jos.1:5#27	V-FDI-1S	ὑπεροράω	guess	0.40	guess: the model answered with no candidates
 Jos.1:6#3	V-PMM-2S	ἀνδρίζω	unsure	0.50	model: unsure
@@ -75,9 +75,9 @@ Jos.1:16#16	ADV	οὗ		0.80
 Jos.1:16#18	V-AAS-2S	ἀποστέλλω		0.80	
 Jos.1:17#2	A-APN	πᾶς		0.80	
 Jos.1:17#3	K-APN	ὅσος		0.80	
-Jos.1:17#5	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.1:17#5	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.1:17#8	CONJ	πλήν		0.80	
-Jos.1:17#20	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.1:17#20	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.1:18#11	V-AAS-3S	ἀκούω		0.80	
 Jos.1:18#17	P-DSM	αὐτός		0.80	
 Jos.1:18#18	V-ADS-2S	ἐντέλλω	guess	0.40	guess: the model chose outside the candidates
@@ -207,7 +207,7 @@ Jos.3:6#13	V-PNM-2P	προπορεύομαι		0.80
 Jos.3:7#10	V-PNI-1S	ἄρχομαι	unsure	0.50	model: unsure
 Jos.3:7#16	N-GSM	Ἰσραήλ		0.80	
 Jos.3:7#18	V-2AAS-3P	γινώσκω		0.80	
-Jos.3:7#22	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.3:7#22	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.3:8#6	T-DPM	ὁ		0.80	
 Jos.3:8#7	V-PAP-DPM	αἴρω		0.80	
 Jos.3:8#17	A-GSN	μέσος		0.80	

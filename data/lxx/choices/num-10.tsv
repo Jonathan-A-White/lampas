@@ -3,7 +3,7 @@ Num.36:1#7	N-GSM	Γαλαάδ		0.80
 Num.36:1#9	N-GSM	Μαχείρ		0.80	
 Num.36:1#11	N-GSM	Μανασσῆς		0.80	
 Num.36:1#16	N-GSM	Ἰωσήφ		0.80	
-Num.36:1#20	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.36:1#20	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.36:1#23	N-GSM	Ἐλεάζαρ		0.80	
 Num.36:1#31	N-GPF	πατριά		0.80	
 Num.36:1#33	N-GSM	Ἰσραήλ		0.80	
@@ -72,6 +72,6 @@ Num.36:13#6	N-NPN	δικαίωμα	unsure	0.50	model: unsure
 Num.36:13#8	T-NPN	ὁ	unsure	0.50	model: unsure
 Num.36:13#9	N-NPN	κρίμα	unsure	0.50	model: unsure
 Num.36:13#10	R-APN	ὅς, ἥ		0.80	
-Num.36:13#15	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.36:13#15	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.36:13#18	N-GSM	Μωάβ		0.80	
 Num.36:13#23	N-ASF	Ἱεριχώ		0.80	

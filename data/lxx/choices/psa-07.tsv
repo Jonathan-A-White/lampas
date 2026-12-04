@@ -112,7 +112,7 @@ Psa.76:18#11	N-NPN	βέλος		0.80
 Psa.76:20#15	T-NPN	ὁ		0.80	
 Psa.76:20#16	N-NPN	ἴχνος		0.80	
 Psa.76:21#3	N-APN	πρόβατον		0.80	
-Psa.76:21#9	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Psa.76:21#9	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Psa.76:21#11	N-GSM	Ἀαρών		0.80	
 Psa.77:1#2	T-DSM	ὁ		0.80	
 Psa.77:1#3	N-DSM	Ἀσά		0.80	

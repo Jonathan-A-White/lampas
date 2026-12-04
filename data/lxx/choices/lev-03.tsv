@@ -1,5 +1,5 @@
 ref	parsing	lemma	mark	confidence	note
-Lev.9:1#8	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.9:1#8	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.9:1#9	N-ASM	Ἀαρών		0.80	
 Lev.9:1#13	P-GSM	αὐτός		0.80	
 Lev.9:1#17	N-GSM	Ἰσραήλ		0.80	
@@ -18,7 +18,7 @@ Lev.9:3#15	N-ASN	μοσχάριον		0.80
 Lev.9:3#18	A-ASM	ἐνιαύσιος		0.80	
 Lev.9:3#21	A-APN	ἄμωμος	unsure	0.50	model: unsure
 Lev.9:5#2	V-2AAI-3P	λαμβάνω		0.80	
-Lev.9:6#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.9:6#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.9:6#4	D-ASN	οὗτος	unsure	0.50	model: unsure
 Lev.9:6#5	T-ASN	ὁ		0.80	
 Lev.9:6#6	N-ASN	ῥῆμα	unsure	0.50	model: unsure
@@ -62,7 +62,7 @@ Lev.9:10#12	T-GSN	ὁ		0.80
 Lev.9:10#18	T-ASN	ὁ		0.80	
 Lev.9:10#19	N-ASN	θυσιαστήριον		0.80	
 Lev.9:10#24	T-DSM	ὁ		0.80	
-Lev.9:10#25	N-DSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.9:10#25	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.9:11#2	T-APN	ὁ		0.80	
 Lev.9:11#3	N-APN	κρέας		0.80	
 Lev.9:11#7	V-AAI-3S	κατακαίω		0.80	
@@ -140,7 +140,7 @@ Lev.9:22#14	T-ASN	ὁ		0.80
 Lev.9:22#19	T-APN	ὁ		0.80	
 Lev.9:22#20	N-APN	ὁλοκαύτωμα		0.80	
 Lev.9:22#22	T-APN	ὁ		0.80	
-Lev.9:23#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.9:23#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.9:23#5	N-NSM	Ἀαρών		0.80	
 Lev.9:23#13	V-AAI-3P	εὐλογέω		0.80	
 Lev.9:23#14	A-ASM	πᾶς		0.80	
@@ -186,7 +186,7 @@ Lev.10:4#29	A-GPN	ἅγιος	unsure	0.50	model: unsure
 Lev.10:5#6	T-DPM	ὁ		0.80	
 Lev.10:5#7	N-DPM	χιτών		0.80	
 Lev.10:5#8	P-GPM	αὐτός		0.80	
-Lev.10:6#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.10:6#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.10:6#5	N-ASM	Ἀαρών		0.80	
 Lev.10:6#7	N-ASM	Ἐλεάζαρ		0.80	
 Lev.10:6#9	N-ASM	Ἰθαμάρ		0.80	
@@ -206,7 +206,7 @@ Lev.10:7#16	N-NSN	ἔλαιον		0.80
 Lev.10:7#19	T-NSN	ὁ		0.80	
 Lev.10:7#27	T-ASN	ὁ		0.80	
 Lev.10:7#28	N-ASN	ῥῆμα		0.80	
-Lev.10:7#29	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.10:7#29	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.10:8#4	T-DSM	ὁ		0.80	
 Lev.10:8#5	N-DSM	Ἀαρών		0.80	
 Lev.10:9#3	N-ASN	σίκερα		0.80	
@@ -233,7 +233,7 @@ Lev.10:11#6	A-APN	πᾶς		0.80
 Lev.10:11#7	T-APN	ὁ		0.80	
 Lev.10:11#8	A-APN	νόμιμος		0.80	
 Lev.10:11#9	R-APN	ὅς, ἥ		0.80	
-Lev.10:11#16	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.10:11#16	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.10:12#5	N-ASM	Ἀαρών		0.80	
 Lev.10:12#8	N-ASM	Ἐλεάζαρ		0.80	
 Lev.10:12#10	N-ASM	Ἰθαμάρ		0.80	
@@ -265,10 +265,10 @@ Lev.10:15#33	A-NSN	νόμιμος		0.80
 Lev.10:15#34	A-NSN	αἰώνιος		0.80	
 Lev.10:15#39	T-DSM	ὁ		0.80	
 Lev.10:15#40	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
-Lev.10:16#10	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.10:16#10	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.10:16#12	D-NSM	ὅδε	unsure	0.50	model: unsure
 Lev.10:16#13	V-LPI-3S	ἐμπυρίζω	guess	0.40	guess: the model answered with no candidates
-Lev.10:16#16	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Lev.10:16#16	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.10:16#18	N-ASM	Ἐλεάζαρ		0.80	
 Lev.10:16#20	N-ASM	Ἰθαμάρ		0.80	
 Lev.10:16#23	N-GSM	Ἀαρών		0.80	

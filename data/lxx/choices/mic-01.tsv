@@ -461,7 +461,7 @@ Mic.6:3#14	V-AOM-2S	ἀποκρίνω		0.80
 Mic.6:4#10	N-GSF	δουλεία		0.80	
 Mic.6:4#11	V-AMI-1S	λυτρόω	guess	0.40	guess: the model answered with no candidates
 Mic.6:4#14	V-AAI-1S	ἐξαποστέλλω		0.80	
-Mic.6:4#19	N-ASM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Mic.6:4#19	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Mic.6:4#21	N-ASM	Ἀαρών		0.80	
 Mic.6:4#23	N-ASF	Μαρία		0.80	
 Mic.6:5#5	I-ASN	τίς		0.80	

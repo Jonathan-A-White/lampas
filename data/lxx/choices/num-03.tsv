@@ -609,7 +609,7 @@ Num.9:6#7	A-NPM	ἀκάθαρτος		0.80
 Num.9:6#15	T-ASN	ὁ		0.80	
 Num.9:6#16	N-ASN	πάσχα		0.80	
 Num.9:6#23	PREP	ἐναντίον		0.80	
-Num.9:6#24	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.9:6#24	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.9:6#26	N-GSM	Ἀαρών		0.80	
 Num.9:7#9	A-NPM	ἀκάθαρτος		0.80	
 Num.9:7#15	V-AAS-1P	ὑστερέω		0.80	
@@ -686,4 +686,4 @@ Num.9:22#2	N-GSF	ἡμέρα	unsure	0.50	model: unsure
 Num.9:22#12	N-GSM	Ἰσραήλ		0.80	
 Num.9:22#16	V-AAS-3P	ἀπαίρω		0.80	
 Num.9:23#5	V-FAI-3P	ἀπαίρω		0.80	
-Num.9:23#16	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.9:23#16	N-GSM	Μωϋσῆς, Μωσῆς		0.80	

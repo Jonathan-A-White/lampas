@@ -122,7 +122,7 @@ Jdg.1:19#21	P-DPM	αὐτός		0.80
 Jdg.1:20#3	T-DSM	ὁ		0.80	
 Jdg.1:20#4	N-DSM	Χαλέβ		0.80	
 Jdg.1:20#6	N-NSM	Χεβρών	unsure	0.50	model: unsure
-Jdg.1:20#9	N-NSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Jdg.1:20#9	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Jdg.1:20#15	N-APF	πόλις		0.80	
 Jdg.1:20#18	N-GSM	Ἐνάκ		0.80	
 Jdg.1:21#7	N-DSF	Ἱερουσαλήμ		0.80	
@@ -392,7 +392,7 @@ Jdg.3:3#26	N-GSF	Λαβώ		0.80
 Jdg.3:3#27	N-GSF	Ἑμάθ		0.80	
 Jdg.3:4#6	P-DPN	αὐτός	unsure	0.50	model: unsure
 Jdg.3:4#19	P-GPM	αὐτός		0.80	
-Jdg.3:4#22	N-GSM	Μωϋσῆς	guess	0.40	guess: the model chose outside the candidates
+Jdg.3:4#22	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jdg.3:5#4	N-GSM	Ἰσραήλ		0.80	
 Jdg.3:5#7	A-DSN	μέσος		0.80	
 Jdg.3:5#8	T-GSM	ὁ		0.80	
@@ -646,7 +646,7 @@ Jdg.4:11#2	N-NSM	Χάβερ		0.80
 Jdg.4:11#4	N-NSM	Κειναῖος	guess	0.40	guess: the model answered with no candidates
 Jdg.4:11#7	N-GSF	Καινά	guess	0.40	guess: the model chose outside the candidates
 Jdg.4:11#11	N-GSM	Ἰωβάβ		0.80	
-Jdg.4:11#13	N-GSM	Μωϋσῆς	guess	0.40	guess: the model chose outside the candidates
+Jdg.4:11#13	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jdg.4:11#18	P-GSM	αὐτός		0.80	
 Jdg.4:11#20	N-GSF	δρῦς		0.80	
 Jdg.4:11#21	V-PAP-GPM	πλεονεκτέω		0.80	

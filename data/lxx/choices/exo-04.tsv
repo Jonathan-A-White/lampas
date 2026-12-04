@@ -305,7 +305,7 @@ Exo.15:23#17	T-ASN	ὁ		0.80
 Exo.15:23#18	N-ASN	ὄνομα		0.80	
 Exo.15:23#21	D-GSM	ἐκεῖνος		0.80	
 Exo.15:24#2	V-IAI-3S	διαγογγύζω		0.80	
-Exo.15:24#6	N-ASM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.15:24#6	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.15:24#8	I-ASN	τίς		0.80	
 Exo.15:24#9	V-FMI-1P	πίνω		0.80	
 Exo.15:25#8	P-DSM	αὐτός		0.80	
@@ -455,7 +455,7 @@ Exo.16:22#10	A-APN	διπλοῦς		0.80
 Exo.16:22#12	N-APN	γομόρ		0.80	
 Exo.16:22#13	T-DSM	ὁ		0.80	
 Exo.16:22#14	A-DSM	εἷς		0.80	
-Exo.16:22#24	N-DSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.16:22#24	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.16:23#7	D-NSN	οὗτος		0.80	
 Exo.16:23#9	T-NSN	ὁ		0.80	
 Exo.16:23#10	N-NSN	ῥῆμα		0.80	
@@ -513,7 +513,7 @@ Exo.16:32#11	T-ASN	ὁ		0.80
 Exo.16:32#12	N-ASN	γομόρ		0.80	
 Exo.16:32#13	T-GSN	ὁ		0.80	
 Exo.16:32#14	N-GSN	μάν		0.80	
-Exo.16:33#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.16:33#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.16:33#5	N-ASM	Ἀαρών		0.80	
 Exo.16:33#8	A-ASM	χρύσεος		0.80	
 Exo.16:33#11	V-2AAM-2P	ἐμβάλλω		0.80	
@@ -635,7 +635,7 @@ Exo.17:14#19	N-DSF	ἀλοιφή		0.80
 Exo.17:14#21	T-ASN	ὁ		0.80	
 Exo.17:14#22	N-ASN	μνημόσυνον		0.80	
 Exo.17:14#23	N-GSM	Ἀμαλήκ		0.80	
-Exo.17:15#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.17:15#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.17:15#4	N-ASN	θυσιαστήριον		0.80	
 Exo.17:15#8	T-ASN	ὁ		0.80	
 Exo.17:15#9	N-ASN	ὄνομα		0.80	

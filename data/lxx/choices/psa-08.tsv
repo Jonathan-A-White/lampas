@@ -350,7 +350,7 @@ Psa.88:52#10	N-ASN	ἀντάλλαγμα		0.80
 Psa.88:52#11	T-GSM	ὁ		0.80	
 Psa.88:52#12	N-GSM	Χριστός		0.80	
 Psa.89:1#2	T-GSM	ὁ		0.80	
-Psa.89:1#3	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Psa.89:1#3	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Psa.89:1#8	N-NSF	καταφυγή		0.80	
 Psa.89:1#10	V-AOI-2S	γίγνομαι	unsure	0.50	model: unsure
 Psa.89:2#2	T-GSN	ὁ		0.80	
