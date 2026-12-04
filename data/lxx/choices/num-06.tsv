@@ -115,7 +115,7 @@ Num.19:22#9	A-NSN	ἀκάθαρτος		0.80
 Num.19:22#15	V-PMP-NSF	ἅπτω	unsure	0.50	model: unsure
 Num.20:1#2	V-2AAI-3P	ἔρχομαι		0.80	
 Num.20:1#5	N-GSM	Ἰσραήλ		0.80	
-Num.20:1#12	N-ASF	Σίν	guess	0.40	guess: the model chose outside the candidates
+Num.20:1#12	N-ASF	Σείν		0.80	
 Num.20:1#19	V-AAI-3S	καταμένω		0.80	
 Num.20:1#23	N-NSM	Καδής	unsure	0.50	model: unsure
 Num.20:1#27	N-NSF	Μαρία		0.80	

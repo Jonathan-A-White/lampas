@@ -87,12 +87,12 @@ Num.27:13#20	N-DSM	Ὥρ		0.80
 Num.27:14#2	V-2AAI-2P	παραβαίνω	guess	0.40	guess: the model answered with no candidates
 Num.27:14#3	T-ASN	ὁ		0.80	
 Num.27:14#4	N-ASN	ῥῆμα		0.80	
-Num.27:14#9	N-DSF	Σείν	guess	0.40	guess: the model chose outside the candidates
+Num.27:14#9	N-DSF	Σείν		0.80	
 Num.27:14#24	P-GPM	αὐτός		0.80	
 Num.27:14#25	D-NSN	οὗτος		0.80	
 Num.27:14#27	N-NSN	ὕδωρ, ὕδατος		0.80	
 Num.27:14#30	N-NSM	Καδής	unsure	0.50	model: unsure
-Num.27:14#34	N-DSF	Σείν	guess	0.40	guess: the model chose outside the candidates
+Num.27:14#34	N-DSF	Σείν		0.80	
 Num.27:16#1	V-ADM-3S	ἐπισκέπτομαι		0.80	
 Num.27:17#5	P-GPM	αὐτός		0.80	
 Num.27:17#11	P-GPM	αὐτός		0.80	

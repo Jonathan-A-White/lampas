@@ -472,7 +472,7 @@ Num.13:21#28	N-GSN	ἔαρ		0.80
 Num.13:21#29	N-NPM	πρόδρομος		0.80	
 Num.13:21#30	N-GSF	σταφυλή		0.80	
 Num.13:22#3	V-ADI-3P	κατά-σκέπτομαι	unsure	0.50	model: unsure
-Num.13:22#9	N-GSM	Σίν	guess	0.40	guess: the model chose outside the candidates
+Num.13:22#9	N-GSF	Σείν		0.80	
 Num.13:22#11	N-GSF	Ῥαάβ	unsure	0.50	model: unsure
 Num.13:22#12	V-PNP-GPM	εἰσπορεύω		0.80	
 Num.13:22#13	N-ASM	Ἑφαάθ	unsure	0.50	model: unsure

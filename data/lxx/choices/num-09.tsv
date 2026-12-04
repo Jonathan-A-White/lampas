@@ -261,8 +261,8 @@ Num.33:9#24	N-ASN	ὕδωρ, ὕδατος		0.80
 Num.33:10#4	N-GSF	Αἰλείμ		0.80	
 Num.33:10#6	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:11#7	V-2AAI-3P	παρεμβάλλω		0.80	
-Num.33:11#11	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidates
-Num.33:12#6	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidates
+Num.33:11#11	N-ASF	Σείν		0.80	
+Num.33:12#6	N-GSF	Σείν		0.80	
 Num.33:12#8	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:12#10	N-ASF	Ῥαφακά		0.80	
 Num.33:13#4	N-GSF	Ῥαφακά		0.80	
@@ -343,8 +343,8 @@ Num.33:35#9	N-ASM	Γάβερ	unsure	0.50	model: unsure
 Num.33:36#4	N-GSF	Γεσσιών		0.80	
 Num.33:36#5	N-GSM	Γάβερ	unsure	0.50	model: unsure
 Num.33:36#7	V-2AAI-3P	παρεμβάλλω		0.80	
-Num.33:36#11	N-DSF	Σίν	guess	0.40	guess: the model chose outside the candidates
-Num.33:36#17	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidates
+Num.33:36#11	N-DSF	Σείν		0.80	
+Num.33:36#17	N-GSF	Σείν		0.80	
 Num.33:36#19	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:36#23	N-ASF	Φαράν		0.80	
 Num.33:36#26	N-NSM	Καδής	unsure	0.50	model: unsure
@@ -463,7 +463,7 @@ Num.34:2#22	N-GSF	Χαναάν		0.80
 Num.34:3#4	T-NSN	ὁ		0.80	
 Num.34:3#5	N-NSN	κλίτος		0.80	
 Num.34:3#6	T-NSN	ὁ		0.80	
-Num.34:3#11	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidates
+Num.34:3#11	N-GSF	Σείν		0.80	
 Num.34:3#13	V-PPP-ASN	ἔχω	unsure	0.50	model: unsure
 Num.34:3#14	N-GSF	Ἐδώμ		0.80	
 Num.34:3#18	T-NPN	ὁ		0.80	
