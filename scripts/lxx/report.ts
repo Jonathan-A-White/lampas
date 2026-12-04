@@ -5,7 +5,7 @@
 // mw-u2w5klk.265), and SHIPPABLE or NOT with the failing bar lines named (bar.ts: the whole book's). It is the build's one place to see a book fall short. A second run on the same inputs writes the same bytes.
 // Network only to fetch the pinned sources into data/raw (skipped when present); no paid API is called.
 // A book with a Morpheus cache (data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv, morpheus.ts) also shows how many of its guesses Morpheus agreed with, differed from and did not
-// know (release.ts, morpheusCounts); a book with none shows a dash. The block names the books derived without a cache, and a host with fewer caches than the doc records refuses to rewrite it unless --force (mw-u2w5klk.349.52); one with more writes (mw-u2w5klk.401).
+// know (release.ts, morpheusCounts); a book with none shows a dash. The Build line is the build the doc was last written for, kept by a run with no --build (buildOfDoc), so a version bump moves no line outside the books table. The block names the books derived without a cache, and a host with fewer caches than the doc records refuses to rewrite it unless --force (mw-u2w5klk.349.52); one with more writes (mw-u2w5klk.401).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -161,6 +161,17 @@ Written by \`npm run lxx:report\` (scripts/lxx/report.ts) between the markers be
 
 `;
 
+/**
+ * The build the doc was last written for (its 'Build N.' line), so that a regenerate after a version bump keeps the line and the known-answer chapters it names and changes only what
+ * the choices changed (mw-u2w5klk.556); `--build <n>` moves it, and a doc with no such line takes the checkout's build.
+ */
+export function buildOfDoc(doc: string | undefined): number | undefined {
+  if (doc === undefined) return undefined;
+  const from = doc.indexOf(REPORT_START);
+  const m = /^Build (\d+)\. /m.exec(from < 0 ? '' : doc.slice(from));
+  return m ? Number(m[1]) : undefined;
+}
+
 export interface ReportArgs {
   build?: number;
   /** write the doc even where it was written from other Morpheus caches */
@@ -200,7 +211,8 @@ export async function runReport(argv: readonly string[], options: ReportOptions 
   const { rawDir = RAW_DIR, doc = REPORT_DOC, choicesDir = CHOICES_DIR, recheckDir = RECHECK_DIR, knownDir = KNOWN_DIR, morpheusDir = join(OUT_DIR, 'morpheus'), log = () => {}, fetcher, books = OLD_TESTAMENT } = options;
   const args = parseArgs(argv);
   const input = options.input ?? (await loadInput(rawDir, fetcher, log));
-  const build = args.build ?? currentBuild();
+  const existing = existsSync(doc) ? readFileSync(doc, 'utf8') : undefined;
+  const build = args.build ?? buildOfDoc(existing) ?? currentBuild();
   const asked = knownChaptersOf(build, knownDir);
   const known = (options.known ?? ((chapters) => knownScores(input, chapters, knownDir)))(asked.chapters);
   const trained = train(input);
@@ -237,7 +249,7 @@ export async function runReport(argv: readonly string[], options: ReportOptions 
     log(`${code}: ${figures.words} words, chapters shipped: ${shippedWords(plan.shipped, plan.all)}, ${v.shippable ? 'SHIPPABLE' : `NOT: ${shortLines(v.failures)}`}`);
   }
   const block = reportBlock(build, known, rows, asked.note, without);
-  const before = existsSync(doc) ? readFileSync(doc, 'utf8') : `${REPORT_INTRO}${REPORT_START}\n${REPORT_END}\n`;
+  const before = existing ?? `${REPORT_INTRO}${REPORT_START}\n${REPORT_END}\n`;
   refuseOtherCaches(doc, before.slice(Math.max(0, before.indexOf(REPORT_START)), Math.max(0, before.indexOf(REPORT_END))), without, args.force === true, true);
   const text = withReport(before, block);
   writeFileSync(doc, text);
