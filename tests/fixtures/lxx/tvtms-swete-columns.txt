@@ -1,0 +1,116 @@
+TVTMS Translators Versification Traditions with Methodology for Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY
+A slice for tests (mw-u2w5klk.529): the sections for Job.16:4-16:22, Ecc.6:12--7:29, Job.40:1--41:34, Exo.39:1-39:43, Exo.37:1-37:29, Jos.8:30--9:27, Dan.3:23--4:3, Exo.36:8-36:38, as the table has them.
+#DataStart(Condensed)
+$Job.16:4-16:22	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Job.16:22=Last	Job.16:22=Last	Job.16:23=Last	Job.16:22=Last								
+SubdividedVerse	Job.16:4	Job.16:4	Job.16:4-5	Job.16:4								
+OneToOne	Job.16:5-22	Job.16:5-22	Job.16:6-23	Job.16:5-22								
+
+$Ecc.6:12--7:29	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Ecc.7:29=Last	Ecc.7:29=Last	Ecc.7:30=Last	Ecc.7:29=Last								
+OneToOne	Ecc.6:12	Ecc.6:12	Ecc.7:1	Ecc.6:12								
+OneToOne	Ecc.7:1-29	Ecc.7:1-29	Ecc.7:2-30	Ecc.7:1-29								
+
+$Job.40:1--41:34	English KJV	Hebrew	Latin	Greek	Spanish RV 1909	French NEG 1979 	Bulgarian 	Greek2 (eg Brenton)				
+TEST: If...	Job.39:30=Last	Job.39:30=Last	Job.39:35=Last	Job.39:30=Last	Job.39:38=Last	Job.39:38=Last	Job.39:35=Last	Job.39:35=Last				
+TEST: If...	Job.40:24=Last	Job.40:32=Last	Job.40:28=Last	Job.40:32=Last	Job.40:19=Last	Job.40:28=Last	Job.40:27=Last	Job.40:27=Last				
+TEST: If...	Job.41:34=Last	Job.41:26=Last	Job.41:25=Last	Job.41:26=Last	Job.41:34=Last	Job.41:25=Last	Job.41:26=Last	Job.41:25=Last				
+OneToOne	Job.38:39-41	Job.38:39-41	Job.38:39-41	Job.38:39-41	Job.39:1-3	Job.39:1-3	Job.38:39-41	Job.38:39-41				
+OneToOne	Job.39:1-30	Job.39:1-30	Job.39:1-30	Job.39:1-30	Job.39:4-33	Job.39:4-33	Job.39:1-30	Job.39:1-30				
+OneToOne	Job.40:1-5	Job.40:1-5	Job.39:31-35	Job.40:1-5	Job.39:34-38	Job.39:34-38	Job.39:31-35	Job.39:31-35				
+OneToOne	Job.40:6-24	Job.40:6-24	Job.40:1-19	Job.40:6-24	Job.40:1-19	Job.40:1-19	Job.40:1-19	Job.40:1-19				
+OneToOne	Job.41:1-8	Job.40:25-32	Job.40:20-27	Job.40:25-32	Job.41:1-8	Job.40:20-27	Job.40:20-27	Job.40:20-27				
+OneToOne	Job.41:9	Job.41:1	Job.40:28	Job.41:1	Job.41:9	Job.40:28	Job.41:1	Absent				
+OneToOne	Job.41:10-34	Job.41:2-26	Job.41:1-25	Job.41:2-26	Job.41:10-34	Job.41:1-25	Job.41:2-26	Job.41:1-25				
+
+$Exo.39:1-39:43	English KJV	Hebrew	Latin	Greek*	Greek2 (eg NETS)*							
+TEST: If...	Exo.39:43=Last	Exo.39:43=Last	Exo.39:43=Last	Exo.39:23=Last	Exo.39:23=Last							
+TEST: If...	Exo.36:38=Last	Exo.36:38=Last	Exo.36:38=Last	Exo.36:38=Last	Exo.36:40=Last							
+TEST: If...	Exo.39:19<Exo.39:21	Exo.39:19<Exo.39:21	Exo.39:19>Exo.39:21	Exo.39:19<Exo.39:21	Exo.39:19<Exo.39:21							
+SubdividedVerse	Exo.39:1	Exo.39:1	Exo.39:1	Exo.36:8; 39:12	Exo.36:8; 39:13							
+OneToOne	Exo.39:2-15	Exo.39:2-15	Exo.39:2-15	Exo.36:9-22	Exo.36:9-22							
+SubdividedVerse	Exo.39:16	Exo.39:16	Exo.39:16	Exo.36:23	Exo.36:23-24							
+DuplicateTarget	Exo.39:17-19	Exo.39:17-19	Exo.39:17	Exo.36:24-26	Exo.36:25-27							
+OneToOne	Exo.39:20-27	Exo.39:20-27	Exo.39:18-25	Exo.36:27-34	Exo.36:28-35							
+SubdividedVerse	Exo.39:28	Exo.39:28	Exo.39:26-27	Exo.36:35	Exo.36:36							
+OneToOne	Exo.39:29	Exo.39:29	Exo.39:28	Exo.36:36	Exo.36:37							
+SubdividedVerse	Exo.39:30	Exo.39:30	Exo.39:29	Exo.36:37	Exo.36:38-39							
+OneToOne	Exo.39:31	Exo.39:31	Exo.39:30	Exo.36:38	Exo.36:40							
+OneToOne	Exo.39:32	Exo.39:32	Exo.39:31	Exo.39:10,11	Exo.39:11,12							
+OneToOne	Exo.39:33	Exo.39:33	Exo.39:32	Exo.39:13	Exo.39:14							
+OneToOne	Exo.39:34	Exo.39:34	Exo.39:33	Exo.39:20	Exo.39:21							
+OneToOne	Exo.39:35	Exo.39:35	Exo.39:34	Exo.39:14	Exo.39:15							
+OneToOne	Exo.39:36	Exo.39:36	Exo.39:35	Exo.39:17	Exo.39:18							
+SubdividedVerse	Exo.39:37	Exo.39:37	Exo.39:36	Exo.39:16	Exo.39:17,12							
+SubdividedVerse	Exo.39:38	Exo.39:38	Exo.39:37-38	Exo.39:15	Exo.39:16							
+MergedPrevVerse	Exo.39:39	Exo.39:39	Exo.39:39	Absent [=Exo.39:15]	Absent [=Exo.39:16]							
+SubdividedVerse	Exo.39:40	Exo.39:40	Exo.39:40	Exo.39:19	Exo.39:20							
+OneToOne	Exo.39:41	Exo.39:41	Exo.39:41	Exo.39:18	Exo.39:19							
+OneToOne	Exo.39:42-43	Exo.39:42-43	Exo.39:42-43	Exo.39:22-23	Exo.39:22-23							
+
+$Exo.37:1-37:29	English KJV	Hebrew	Latin	Greek*	GreekUndivided*							
+TEST: If...	Exo.37:29=Last	Exo.37:29=Last	Exo.37:29=Last	Exo.37:21=Last	Exo.37:21=Last							
+TEST: & if... 	Exo.38:11.1=NotExist	Exo.38:11.1=NotExist	Exo.38:11.1=NotExist	Exo.38:11.1=Exist	Exo.38:11.1=NotExist							
+OneToOne	Exo.37:1-3	Exo.37:1-3	Exo.37:1-3	Exo.38:1-3	Exo.38:1-3							
+OneToOne	Exo.37:4	Exo.37:4	Exo.37:4	Exo.38:4	Exo.38:4							
+MergedPrevVerse	Exo.37:5	Exo.37:5	Exo.37:5	Absent [=Exo.38:4]	Absent [=Exo.38:4.2]							
+OneToOne	Exo.37:6-9	Exo.37:6-9	Exo.37:6-9	Exo.38:5-8	Exo.38:5-8							
+LongVerseElsewhere	Exo.37:10	Exo.37:10	Exo.37:10	Exo.38:11.1	Absent [=Exo.38:11.1]							
+LongVerseElsewhereJoin	Exo.37:11	Exo.37:11	Exo.37:11	Exo.38:9, 11.2	Exo.38:9 [=+Exo.38:11.2]							
+LongVerseElsewhere	Exo.37:12	Exo.37:12	Exo.37:12	Exo.38:11.3	Absent [=Exo.38:11.3]							
+LongVerseElsewhereJoin	Exo.37:13	Exo.37:13	Exo.37:13	Exo.38:10, 11.4	Exo.38:10 [=+11.4]							
+LongVerseElsewhere	Exo.37:14	Exo.37:14	Exo.37:14	Exo.38:11.5	Absent [=Exo.38:11.5]							
+LongVerseElsewhereJoin	Exo.37:15	Exo.37:15	Exo.37:15	Exo.38:11.0, 11.6	Exo.38:11 [=+Exo.38:11.1-5]							
+OneToOne	Exo.37:16	Exo.37:16	Exo.37:16	Exo.38:12	Exo.38:12							
+LongVerseElsewhereJoin	Exo.37:17	Exo.37:17	Exo.37:17	Exo.38:13, 17.1	Exo.38:13 [=+Exo.38:17.1]							
+LongVerseElsewhereJoin	Exo.37:18	Exo.37:18	Exo.37:18	Exo.38:14, 15, 17.2	Exo.38:14, 15 [=+Exo.38:17.2]							
+LongVerseElsewhereJoin	Exo.37:19	Exo.37:19	Exo.37:19	Exo.38:16, 17.3	Exo.38:16 [=+Exo.38:17.3]							
+LongVerseElsewhere	Exo.37:20-22	Exo.37:20-22	Exo.37:20-22	Exo.38:17.4-6	Absent [=Exo.38:17.4-6]							
+LongVerseElsewhereJoin	Exo.37:23	Exo.37:23	Exo.37:23	Exo.38:17.0, 17.7	Exo.38:17 [=+Exo.38:17.1-12]							
+LongVerseElsewhere	Exo.37:24-28.0	Exo.37:24-28.0	Exo.37:24-28.0	Exo.38:17.8-12	Absent [=Exo.38:17.8-12]							
+OneToOne	Exo.37:28.1	Exo.37:28.1	Exo.37:28.1	Exo.38:18	Exo.38:18							
+OneToOne	Exo.37:29	Exo.37:29	Exo.37:29	Exo.38:25	Exo.38:25							
+
+$Jos.8:30--9:27	English KJV	Hebrew	Latin	Greek*	GreekUndivided*	Greek2 (eg Brenton)						
+TEST: If...	Jos.8:35=Last	Jos.8:35=Last	Jos.8:35=Last	Jos.8:29=Last	Jos.8:29=Last	Jos.8:35=Last						
+TEST: & if... 	Jos.9:4>Jos.9:2	Jos.9:4>Jos.9:2	Jos.9:4>Jos.9:2	Jos.9:4<Jos.9:2	Jos.9:4<Jos.9:2	Jos.9:4>Jos.9:2						
+TEST: & if... 	Jos.9:2.1=NotExist	Jos.9:2.1=NotExist	Jos.9:2.1=NotExist	Jos.9:2.1=Exist	Jos.9:2.1=NotExist	Jos.9:2.1=NotExist						
+TEST: & if... 	Jos.9:28=NotExist	Jos.9:28=NotExist	Jos.9:28=NotExist	Jos.9:28=NotExist	Jos.9:28=NotExist	Jos.9:28=Exist						
+LongVerseElsewhere	Jos.8:30-35	Jos.8:30-35	Jos.8:30-35	Jos.9:2.1-6	Absent [=Jos.9:2.1-6]	Jos.8:30-35						
+LongVerse/LVElsewhere	Jos.9:2	Jos.9:2	Jos.9:2	Jos.9:2.0	Jos.9:2 [=+Jos.8:30-35]	Jos.9:2						
+OneToOne	Jos.9:27.0	Jos.9:27	Jos.9:27	Jos.9:27	Jos.9:27	Jos.9:27						
+OneToOne	Jos.9:27.1-6	NoVerse	NoVerse	NoVerse	NoVerse	Jos.9:28-33[=Jos.8:30-35]						
+
+$Dan.3:23--4:3	English KJV	Hebrew	Latin*	Greek*								
+TEST: & if... 	Dan.3:30=Last	Dan.3:33=Last	Dan.3:100=Last	Dan.3:97=Last								
+OneToOne	S3Y.1:1-28	NoVerse	Dan.3:24-51	Dan.3:24-51								
+#OneToOne	S3Y.1:29	NoVerse	Dan.3:52	Dan.3:52								
+#MergedPrevVerse	S3Y.1:30	NoVerse	Absent [=Dan.3:52]	Absent [=Dan.3:52]								
+#OneToOne	S3Y.1:31	NoVerse	Dan.3:53	Dan.3:53								
+#OneToOne	S3Y.1:32	NoVerse	Dan.3:55	Dan.3:55								
+#OneToOne	S3Y.1:33	NoVerse	Dan.3:54	Dan.3:54								
+#OneToOne	S3Y.1:34-35	NoVerse	Dan.3:56-57	Dan.3:56-57								
+#OneToOne	S3Y.1:36	NoVerse	Dan.3:59	Dan.3:59								
+#OneToOne	S3Y.1:37	NoVerse	Dan.3:58	Dan.3:58								
+#OneToOne	S3Y.1:38-46	NoVerse	Dan.3:60-68	Dan.3:60-68								
+#OneToOne	S3Y.1:47-48	NoVerse	Dan.3:71-72	Dan.3:71-72								
+#OneToOne	S3Y.1:49-50	NoVerse	Dan.3:69-70	Dan.3:69-70								
+#OneToOne	S3Y.1:51-54	NoVerse	Dan.3:73-76	Dan.3:73-76								
+#OneToOne	S3Y.1:55	NoVerse	Dan.3:78	Dan.3:78								
+#OneToOne	S3Y.1:56	NoVerse	Dan.3:77	Dan.3:77								
+#OneToOne	S3Y.1:57	NoVerse	Dan.3:79	Dan.3:79								
+#OneToOne	S3Y.1:58-68	NoVerse	Dan.3:80-90	Dan.3:80-90								
+OneToOne	Dan.3:24-30	Dan.3:24-30	Dan.3:91-97 	Dan.3:91-97								
+OneToOne	Dan.4:1-3	Dan.3:31-33	Dan.3:98-100 	Absent								
+
+$Exo.36:8-36:38	English KJV	Hebrew	Latin	Greek*	GreekUndivided*							
+TEST: If...	Exo.36:38=Last	Exo.36:38=Last	Exo.36:38=Last	Exo.36:40=Last	Exo.36:40=Last							
+TEST: & if... 	Exo.37:2.1=NotExist	Exo.37:2.1=NotExist	Exo.37:2.1=NotExist	Exo.37:2.1=Exist	Exo.37:2.1=NotExist							
+LongVerseElsewhereJoin	Exo.36:8	Exo.36:8	Exo.36:8	Exo.37:1, 2.1	Exo.37:1							
+LongVerseElsewhereJoin	Exo.36:9	Exo.36:9	Exo.36:9	Exo.37:2.0, 2.2	Exo.37:2 [=+2.1-27]							
+LongVerseElsewhere	Exo.36:10-12	Exo.36:10-12	Exo.36:10-12	Exo.37:2.3-5	Absent [=Exo.37:2.3-5]							
+LongVerseElsewhere	Exo.36:13	Exo.36:13	Exo.36:13	Exo.37:2.6	Absent [=Exo.37:2.6; 38:19]							
+LongVerseElsewhere	Exo.36:14-34	Exo.36:14-34	Exo.36:14-34	Exo.37:2.7-27	Absent [=Exo.37:2.7-27]							
+OneToOne	Exo.36:35-38	Exo.36:35-38	Exo.36:35-38	Exo.37:3-6	Exo.37:3-6							
+
+#DataEnd(Condensed)
