@@ -18,7 +18,7 @@ second chapter 1Pe.1: no choices file; Rom.8 used (the known-answer lines are he
 
 | Chapter | Book hidden | Words | Lemma right | Full parsing right | Pending, no choice | Choices |
 | --- | --- | --- | --- | --- | --- | --- |
-| Jhn.1 | jhn | 829 | 99.8% | 99.3% | 0 | `lxx/known/jhn-1.tsv`: 155 |
+| Jhn.1 | jhn | 829 | 99.8% | 99.3% | 0 | `lxx/known/jhn-1.tsv`: 154 |
 | Rom.8 | rom | 652 | 99.7% | 98.9% | 0 | `lxx/known/rom-8.tsv`: 143 |
 
 ### The books
