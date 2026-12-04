@@ -8,13 +8,13 @@ Written by `npm run lxx:report` (scripts/lxx/report.ts) between the markers belo
 
 Derived without a Morpheus cache: none.
 
-Build 500. The bar (`scripts/lxx/bar.ts`): known-answer lemma at least 99% and full parsing at least 98% on each chapter below; no word pending; guesses at most 3% of the book's words; agreement breaks at most 5 per 1,000 words.
+Build 502. The bar (`scripts/lxx/bar.ts`): known-answer lemma at least 99% and full parsing at least 98% on each chapter below; no word pending; guesses at most 3% of the book's words; agreement breaks at most 5 per 1,000 words.
 
 The chapter is what ships: a Greek chapter with no word pending and breaks at most 5 per 1,000 of its words, under the known-answer lines and the book's guess line, goes into the annotation file and the app (`npm run lxx:ship`). Shipped chapters shows which.
 
 ### The known-answer chapters of this build
 
-second chapter Heb.11: no choices file; Rom.8 used (the known-answer lines are held against the chapters that have a choices file in `data/lxx/known`).
+second chapter 1Pe.1: no choices file; Rom.8 used (the known-answer lines are held against the chapters that have a choices file in `data/lxx/known`).
 
 | Chapter | Book hidden | Words | Lemma right | Full parsing right | Pending, no choice | Choices |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,15 +26,15 @@ second chapter Heb.11: no choices file; Rom.8 used (the known-answer lines are h
 | Book | Words | Layer 1 | Layer 2 | Layer 2a | Layer 3 | Pending | Guesses | Breaks per 1,000 | Second pass differs | Morpheus agreed / differed / unknown | Shipped chapters | Bar |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 1.2% | 0.5 | 3.9% of 415 | 68 / 84 / 247 | all | SHIPPABLE |
-| Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 1.1% | 0.6 | 4.0% of 329 | 62 / 50 / 167 | all | SHIPPABLE |
+| Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 1.1% | 0.6 | 4.0% of 329 | 62 / 50 / 165 | all | SHIPPABLE |
 | Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.6% | 0 | 0.7% | 0.3 | 0.8% of 253 | 34 / 18 / 83 | all | SHIPPABLE |
-| Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 1.0% | 0.2 | 4.7% of 337 | 23 / 53 / 166 | all | SHIPPABLE |
-| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 1.0% | 0.5 | 3.7% of 242 | 76 / 35 / 115 | all | SHIPPABLE |
-| Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 2.4% | 0.3 | 10.2% of 186 | 120 / 58 / 183 | all | SHIPPABLE |
+| Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 0.9% | 0.2 | 4.7% of 337 | 23 / 53 / 157 | all | SHIPPABLE |
+| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 1.0% | 0.5 | 3.7% of 242 | 76 / 35 / 114 | all | SHIPPABLE |
+| Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 2.4% | 0.3 | 10.2% of 186 | 120 / 58 / 182 | all | SHIPPABLE |
 | Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 1.1% | 0.1 | — | 7 / 16 / 153 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 1.7% | 1.0 | — | 2 / 2 / 32 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.6% | 25.2% | 0 | 1.6% | 0.4 | 9.1% of 253 | 8 / 35 / 282 | all | SHIPPABLE |
-| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 7.8% | 2,988 | 0.4% | 0.2 | — | 1 / 3 / 61 | 1-9 of 24 | NOT: pending: 2988 |
+| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 7.8% | 2,988 | 0.2% | 0.2 | — | 1 / 3 / 40 | 1-9 of 24 | NOT: pending: 2988 |
 | 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 0.0% | 5,170 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 5170 |
 | 2 Kings (2Ki) | 18,618 | 65.7% | 3.6% | 5.9% | 0.0% | 4,616 | 0.0% | 0.1 | — | 0 / 0 / 0 | none | NOT: pending: 4616 |
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 0.0% | 5,247 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 5247 |
