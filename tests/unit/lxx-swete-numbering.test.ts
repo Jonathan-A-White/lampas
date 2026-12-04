@@ -147,3 +147,69 @@ describe("Swete's Numbers 1, 13, 26 and 30 and 1 Samuel 24 keep the table's Gree
     for (const section of ['Num.1:24-1:37', 'Num.12:16--13:33', 'Num.26:1-26:47', 'Num.29:40--30:16', '1Sa.23:29--24:22']) expect(SWETE_ENGLISH_SECTIONS.has(section), section).toBe(false);
   });
 });
+
+// mw-u2w5klk.544: Swete's Greek 1 Kings 10:30-33, Nehemiah 7:73 and Solomon (the Song) 5:17 were given the ref none, as verses past the end of Lampas's chapter, and the verses round them the wrong Lampas verse.
+// Read against Swete's verses, Brenton's English and the table's own rows (the fixture is the real sections, tests/fixtures/lxx/tvtms-swete-last-verses.txt):
+// - 1 Kings 10: Swete numbers the Greek's added 'arrangement of the provision' (Rahlfs' 10:22a-c, the English 9:15, 17-22 told again) as 10:23-25, so his 10:26-33 are the English 10:23-29, his 10:29 ('four thousand mares')
+//   and 10:30 ('and he was ruler over all the kings from the river') both the English 10:26. The table's Greek column, which has no 10:22a-c verses numbered, put his 10:23-25 and 10:26-29 three verses early.
+// - Nehemiah 7:73 ('the priests and the Levites dwelt in their cities') is the English 7:73: Lampas's Nehemiah 7 has no 7:68 (its Hebrew has none), so its 72 verses end at the number 73, which is not past its end.
+// - Song of Solomon 5:17 ('Where has your beloved gone, fairest of women?') is the English 6:1: Swete numbers the chapters 5 to 7 as the table's Latin column (his 6 has 12 verses and his 7 13), not as its Greek.
+// None of the six verses is Greek-only: each has the Lampas verse it is, so there is no Greek-only list.
+const last = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-last-verses.txt', 'utf8')));
+const COUNTS_LAST: LampasVerses = {
+  '1ki': [...Array<number>(8).fill(50), 28, 29],
+  neh: [...Array<number>(6).fill(20), 72],
+  sng: [17, 17, 11, 16, 16, 13, 13, 14],
+};
+const lastRef = (code: string, chapter: number, verse: number): string[] => lampasRefs(code, chapter, verse, last, COUNTS_LAST).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+
+describe("Swete's 1 Kings 10:30-33, Nehemiah 7:73 and Song of Solomon 5:17 have the Lampas verse each is", () => {
+  it('puts 1 Kings 10:30, 10:31, 10:32 and 10:33 at the English 10:26 (with 10:29), 10:27, 10:28 and 10:29', () => {
+    expect(lastRef('1ki', 10, 30)).toEqual(['1ki 10:26']);
+    expect(lastRef('1ki', 10, 31)).toEqual(['1ki 10:27']);
+    expect(lastRef('1ki', 10, 32)).toEqual(['1ki 10:28']);
+    expect(lastRef('1ki', 10, 33)).toEqual(['1ki 10:29']);
+  });
+
+  it("puts the verses before them at the English verses they are: Swete's 10:26-29 the English 10:23-26, his 10:23-25 the English 9:15-22 told again", () => {
+    expect(lastRef('1ki', 10, 22)).toEqual(['1ki 10:22']);
+    expect(lastRef('1ki', 10, 26)).toEqual(['1ki 10:23']);
+    expect(lastRef('1ki', 10, 27)).toEqual(['1ki 10:24']);
+    expect(lastRef('1ki', 10, 28)).toEqual(['1ki 10:25']);
+    expect(lastRef('1ki', 10, 29)).toEqual(['1ki 10:26']);
+    expect(lastRef('1ki', 10, 23)).toEqual(['1ki 9:15', '1ki 9:17', '1ki 9:18', '1ki 9:19']);
+    expect(lastRef('1ki', 10, 24)).toEqual(['1ki 9:20', '1ki 9:21']);
+    expect(lastRef('1ki', 10, 25)).toEqual(['1ki 9:22']);
+  });
+
+  it("gives the English 10:26 both of Swete's verses and the English 9:15-22 their Greek verses", () => {
+    expect(last.toGreek('1ki 10:26').refs).toEqual(['1ki 10:29', '1ki 10:30']);
+    expect(last.toGreek('1ki 10:23').refs).toEqual(['1ki 10:26']);
+    expect(last.toGreek('1ki 10:29').refs).toEqual(['1ki 10:33']);
+    expect(last.toGreek('1ki 9:15').refs).toEqual(['1ki 10:23']);
+    expect(last.toGreek('1ki 9:22').refs).toEqual(['1ki 10:25']);
+  });
+
+  it("puts Nehemiah 7:73 at the English 7:73, though Lampas's chapter has 72 verses (it has no 7:68)", () => {
+    expect(lastRef('neh', 7, 73)).toEqual(['neh 7:73']);
+    expect(lastRef('neh', 7, 72)).toEqual(['neh 7:72']);
+    // a verse past the number of the last verse is still past the end
+    expect(lastRef('neh', 7, 74)).toEqual([]);
+  });
+
+  it("puts Song of Solomon 5:17 at the English 6:1, Swete's 6:1-12 at the English 6:2-13 and his 7:1-13 at 7:1-13", () => {
+    expect(lastRef('sol', 5, 16)).toEqual(['sng 5:16']);
+    expect(lastRef('sol', 5, 17)).toEqual(['sng 6:1']);
+    expect(lastRef('sol', 6, 1)).toEqual(['sng 6:2']);
+    expect(lastRef('sol', 6, 11)).toEqual(['sng 6:12']);
+    expect(lastRef('sol', 6, 12)).toEqual(['sng 6:13']);
+    expect(lastRef('sol', 7, 1)).toEqual(['sng 7:1']);
+    expect(lastRef('sol', 7, 13)).toEqual(['sng 7:13']);
+    expect(last.toGreek('sng 6:1').refs).toEqual(['sng 5:17']);
+  });
+
+  it('gives none of the six verses the ref none', () => {
+    const six: Array<[string, number, number]> = [['1ki', 10, 30], ['1ki', 10, 31], ['1ki', 10, 32], ['1ki', 10, 33], ['neh', 7, 73], ['sol', 5, 17]];
+    for (const [code, c, v] of six) expect(lastRef(code, c, v), `${code} ${c}:${v}`).not.toEqual([]);
+  });
+});

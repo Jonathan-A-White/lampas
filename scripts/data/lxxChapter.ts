@@ -258,6 +258,12 @@ const parseRef = (ref: string): VerseRef | undefined => {
   return m ? { book: m[1], chapter: Number(m[2]), verse: Number(m[3]) } : undefined;
 };
 
+/**
+ * The verses a Lampas chapter lacks inside its run, by book and chapter (mw-u2w5klk.544): the index's count is the number of verses, so such a chapter's last verse is its count and the lacking ones (Nehemiah 7 has no 7:68, so its 72 verses
+ * end at 7:73, the priests and Levites dwelling in their cities). Only a book whose Hebrew leaves a verse out is here; npm run data:build's chapters were swept for a last verse number other than the count (this was the one).
+ */
+const LAMPAS_VERSES_LACKING: Readonly<Record<string, Readonly<Record<number, number>>>> = { neh: { 7: 1 } };
+
 /** The Lampas verse(s) of a Greek verse: `none` for a book Lampas lacks, a verse TVTMS gives no counterpart, or (when the counts are given) a verse beyond the chapter's end. */
 export function lampasRefs(sweteCode: string, chapter: number, verse: number, maps: TvtmsMaps, counts?: LampasVerses): VerseRef[] {
   const code = lampasCodeOf(sweteCode);
@@ -267,7 +273,7 @@ export function lampasRefs(sweteCode: string, chapter: number, verse: number, ma
   return mapped.refs.flatMap((r) => {
     const ref = parseRef(r);
     if (!ref || !OT_BOOKS.includes(ref.book)) return [];
-    if (counts && (counts[ref.book]?.[ref.chapter - 1] ?? 0) < ref.verse) return [];
+    if (counts && (counts[ref.book]?.[ref.chapter - 1] ?? 0) + (LAMPAS_VERSES_LACKING[ref.book]?.[ref.chapter] ?? 0) < ref.verse) return [];
     return [ref];
   });
 }
