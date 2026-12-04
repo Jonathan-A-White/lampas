@@ -39,6 +39,8 @@
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
 //      and the neuter of the endings -ον, -ου, -ῳ, -ων, -οις, and a comparative in -ων each case, number and gender of its ending (βελτίους A-NPF, Job.42:15#8); and Morpheus's common word is no longer left out (completeReadings) or hidden (`madeUp`) for a name's
 //      having its letters (Βλάστος N-GSM and βλαστός N-GSM, Job.30:12#3).
+//  13. the nominals' endings (story mw-u2w5klk.499; `nominalEndingReadings`, in `paradigmReadings`): the dative plural of an irregular stem (θυγατράσιν of θυγάτηρ, μυκτῆρσιν, πήχεσιν), the accusative of a noun in -σις and the plural of a comparative in -ων
+//      with TBESG's own lemma and the -C parsing (Job.20:10#5 ἥττονες is ἥσσων A-NPM-C); and the neuter plural of τίνα and τινά (`shapeReadings`: Job.23:5#9 lacked I-APN).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -65,6 +67,7 @@ const SHORT_PRONOUNS: ReadonlyMap<string, readonly [string, string]> = new Map<s
   ['σε', ['σύ'.normalize('NFC'), 'P-2AS']],
 ]);
 export const VIA_NEUTER_PLURAL ='the neuter plural nominative beside the accusative: the same form';
+export const VIA_NEUTER_PLURAL_PRONOUN = 'the interrogative or indefinite pronoun in the neuter plural: τίνα and τινά are its nominative and accusative as well as the masculine and feminine accusative singular';
 export const VIA_INDECLINABLE = 'an indeclinable noun: the same form in every case';
 export const VIA_NEUTER_ON = 'a neuter in -ον that TBESG heads with -ος: the neuter is the lemma in -ον';
 export const VIA_TWO_ENDING = 'the feminine of an adjective with two endings: the masculine form';
@@ -422,14 +425,63 @@ const SECOND_AORIST_IMPERATIVE: ReadonlyArray<readonly [string, string]> = [
 /** The second aorist imperative second singular active of ἔχω that is written -ές (ἐπίσχες, ἀπόσχες: story mw-u2w5klk.478); the others of the verbs above end in -ε. */
 const SECOND_AORIST_IMPERATIVE_ES: ReadonlyArray<string> = ['σχ'];
 
-/** The lemmas (bare) a dative plural in -σι(ν) or -ξι(ν) can be of, from its form without the -ι(ν): the nominative of a stem in -κ-, -γ-, -χ-, -π-, -β- or -φ- (σάρξ), -ων, -ον and -ους (ἀνελεήμων, τετράπους), -ην, -ις, -ος, -ης (ποιμέσιν, πόλεσιν, ἔθνεσιν), -μα (σώμασιν) and -ευς (βασιλεῦσιν). */
+/**
+ * The lemmas (bare) a dative plural in -σι(ν) or -ξι(ν) can be of, from its form without the -ι(ν): the nominative of a stem in -κ-, -γ-, -χ-, -π-, -β- or -φ- (σάρξ), -ων, -ον and -ους (ἀνελεήμων, τετράπους),
+ * -ην, -ις, -ος, -ης, -υς, -ηρ (ποιμέσιν, πόλεσιν, ἔθνεσιν, πήχεσιν), -μα (σώμασιν) and -ευς (βασιλεῦσιν); and of a stem that drops its vowel (story mw-u2w5klk.499): θυγατράσιν, μητράσιν and
+ * ἀνδράσιν are -τηρ and -νηρ (the -ρα- is the stem's -ερ- or -ηρ- gone), and a stem in -ηρ keeps its η before the σ (μυκτῆρσιν).
+ */
 function dativePluralLemmas(s: string): string[] {
   if (/[ξψ]$/.test(s)) return [s];
   if (s.endsWith('οσ')) return ['ων', 'ον', 'ουσ'].map((e) => `${s.slice(0, -2)}${e}`);
-  if (s.endsWith('εσ')) return ['ην', 'ισ', 'οσ', 'ησ'].map((e) => `${s.slice(0, -2)}${e}`);
+  if (s.endsWith('εσ')) return ['ην', 'ισ', 'οσ', 'ησ', 'υσ', 'ηρ'].map((e) => `${s.slice(0, -2)}${e}`);
   if (/μασ$/.test(s)) return [s.slice(0, -1)];
   if (s.endsWith('ευσ')) return [s];
+  if (s.endsWith('ηρσ')) return [s.slice(0, -1)];
+  if (s.endsWith('ρασ')) {
+    const head = s.slice(0, -3);
+    return [...new Set([`${head}ηρ`, ...(head.endsWith('δ') ? [`${head.slice(0, -1)}ηρ`] : [])])];
+  }
   return [];
+}
+
+/**
+ * THE rule for a nominal's ending the layers' stem guess misses (story mw-u2w5klk.499, a fold of .471 and .475): the dative plural of the third declension (σαρξί, ἀνελεήμοσιν, ποιμέσιν, σώμασιν,
+ * βασιλεῦσιν, and the stems that drop a vowel, θυγατράσιν: dativePluralLemmas) with the nominative's lemma, each gender its part of speech has; the accusative singular of a noun in -σις (ἔκθεσιν); and the
+ * nominal endings of a comparative in -ων (ἥττονες of ἥσσων: the Septuagint writes -ττ- where TBESG has -σσ-, and TBESG heads the comparative that is a word of its own), each with the comparative's -C.
+ * `bare` is the form's letters (bareOf), `offer` adds a reading when the lemma is not undefined. A lemma is offered only when `lexicon` (TBESG) has it.
+ */
+function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: string | undefined, morph: string) => void): void {
+  const dative = /^(.*[σξψ])ιν?$/.exec(bare);
+  if (dative) {
+    for (const lemma of dativePluralLemmas(dative[1])) {
+      for (const entry of lexicon.get(lemma) ?? []) {
+        if (entry.pos.includes('N-')) {
+          const gender = /N-([MFN])/.exec(entry.pos)?.[1];
+          if (gender) offer(entry.lemma, `N-DP${gender}`);
+        } else if (/(^|[ /])G:A\b/.test(entry.pos)) {
+          for (const gender of 'MN') offer(entry.lemma, `A-DP${gender}`);
+          if (entry.twoEnding || /ησ$/.test(lemma)) offer(entry.lemma, 'A-DPF');
+        }
+      }
+    }
+  }
+  // the accusative singular of a noun in -σις (ἔκθεσιν, ἐπικράτησιν, ἐκλύτρωσιν): the lemma is the form with its -ν as a -ς
+  if (/[εηωα]σιν$/.test(bare)) {
+    for (const entry of lexicon.get(`${bare.slice(0, -1)}σ`) ?? []) if (/N-F/.test(entry.pos) && /ις$/.test(entry.lemma)) offer(entry.lemma, 'N-ASF');
+  }
+  // the plural of a comparative in -ων (ἥττονες, ἥσσονας, κρείττονες, πλείονες, ἥττους): the lemma with its -σσ- or -ττ-, the parsing a comparative's -C
+  for (const [ending, codes] of ON_ADJECTIVE_ENDINGS) {
+    if (!['ονεσ', 'ονασ', 'ουσ', 'ονοσ', 'ονι', 'ονων'].includes(ending) || bare.length <= ending.length + 1 || !bare.endsWith(ending)) continue;
+    const stem = bare.slice(0, -ending.length);
+    for (const spelled of new Set([stem, stem.replace(/ττ/, 'σσ'), stem.replace(/σσ/, 'ττ')])) {
+      const letters = `${spelled}ων`;
+      if (!/(ιων|ιζων|σσων|ττων)$/.test(letters)) continue;
+      for (const entry of lexicon.get(letters) ?? []) {
+        if (!/(^|[ /])G:A\b/.test(entry.pos)) continue;
+        for (const code of codes) offer(entry.lemma, `A-${code}-C`);
+      }
+    }
+  }
 }
 
 /** The verb of a prefix and a bare verb: the prefix as it is, or without its vowel before a verb that begins with one (ἐπι- and ἔχω are ἐπέχω, ἐπίσχωμεν its second aorist subjunctive). */
@@ -742,21 +794,8 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     if (!bare.endsWith(ending)) continue;
     for (const present of presentsOfFutureStem(bare.slice(0, -ending.length))) offer(verbOf(lexicon, present), `V-FMI-${person}`);
   }
-  // 15. the dative plural of the third declension (σαρξί, ἀνελεήμοσιν, ποιμέσιν, σώμασιν, βασιλεῦσιν): the nominative's lemma, each gender its part of speech has
-  const dative = /^(.*[σξψ])ιν?$/.exec(bare);
-  if (dative) {
-    for (const lemma of dativePluralLemmas(dative[1])) {
-      for (const entry of lexicon.get(lemma) ?? []) {
-        if (entry.pos.includes('N-')) {
-          const gender = /N-([MFN])/.exec(entry.pos)?.[1];
-          if (gender) offer(entry.lemma, `N-DP${gender}`);
-        } else if (/(^|[ /])G:A\b/.test(entry.pos)) {
-          for (const gender of 'MN') offer(entry.lemma, `A-DP${gender}`);
-          if (entry.twoEnding || /ησ$/.test(lemma)) offer(entry.lemma, 'A-DPF');
-        }
-      }
-    }
-  }
+  // 15. the nominals' endings (nominalEndingReadings: the dative plural of the third declension, the accusative of a noun in -σις, the plural of a comparative)
+  nominalEndingReadings(bare, lexicon, offer);
   // 16. the second aorist imperative of a verb whose aorist stem the rules cannot guess (ἐκλιπέτωσαν, φύγετε, φυγοῦ): the listed stems, and the stem with its ι or υ the present's ει or ευ (λιπ-/λειπ-, φυγ-/φευγ-)
   for (const [ending, morph] of SECOND_AORIST_IMPERATIVE) {
     if (!bare.endsWith(ending)) continue;
@@ -1383,6 +1422,17 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
     const [lemma, morph] = short;
     // already listed as it is (ἐγώ P-1GS), or as TAGNT's possessive code of it, which `personal` lists as that
     if (!out.some((c) => c.lemma.normalize('NFC') === lemma && (c.morph === morph || pronounCode(c.lemma, c.morph) === morph))) out.push(beside(lemma, morph, VIA_SHORT_PRONOUN));
+  }
+  // τίνα and τινά of the interrogative and the indefinite pronoun are the neuter plural, nominative and accusative, as well as the masculine and feminine accusative singular (story mw-u2w5klk.499:
+  // Job.23:5#9 τίνα was I-ASM, I-ASF, I-NPN); TAGNT shows the neuter plural of the one kind in the other's case. Each in the pronoun's own kind (I- or X-) of the readings the word has
+  if (letters === 'τινα') {
+    for (const c of [...out]) {
+      if (bareOf(c.lemma) !== 'τισ' || !/^[IX]-/.test(c.morph)) continue;
+      for (const plural of ['NPN', 'APN']) {
+        const morph = withCng(c.morph, plural);
+        if (!owned(c.lemma, morph)) out.push(beside(c.lemma, morph, VIA_NEUTER_PLURAL_PRONOUN));
+      }
+    }
   }
   // a possessive adjective in every gender and number its ending has (story mw-u2w5klk.462)
   for (const c of [...out]) {
