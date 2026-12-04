@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { carriedAsGreek, parseUsfm } from '../../scripts/data/lxx2012';
-import { LXX2012_SPLITS, buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
+import { LXX2012_SPLITS, TVTMS_RAW, buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
 import { usfmFileOf } from '../../scripts/data/lxx2012';
 import { lxxRawData } from '../support/lxx-real-data';
 import { bookReport, formatLine } from '../../scripts/lxx/english';
@@ -812,5 +812,26 @@ describe.skipIf(!lxxRawData().run)("Genesis's verse edges stand at the Greek ver
   });
   it("gen.expect.json holds no 'next-verse' leftover at all: Genesis 37:32's English of the Greek 37:33 stands at it (mw-u2w5klk.349.217)", () => {
     expect(readFileSync('data/lxx/align/gen.expect.json', 'utf8').match(/next-verse/g)?.length ?? 0).toBe(0);
+  });
+});
+
+// mw-u2w5klk.546: the table's English cell `Exo.37:24-28.0` is a range that ends at a sub-verse (the verse itself, `.0`); PIECE did not read it, so the row was dropped and the English 37:24-27 mapped to themselves.
+// Swete's Greek 38:17 holds the Greek 38:17.8-12 these verses render.
+describe('a range that ends at a sub-verse (Exo.37:24-28.0, mw-u2w5klk.546)', () => {
+  const exo = buildMaps(parseTvtms(fixture('tvtms-swete-columns.txt')));
+  it('reads the cell: the table has no problem with Exo.37:24-28.0', () => {
+    expect(exo.problems.filter((p) => p.includes('Exo.37:24-28.0'))).toEqual([]);
+  });
+  it('puts the English Exo 37:24-27 at the Greek 38:17, not at themselves', () => {
+    for (const verse of [24, 25, 26, 27]) expect(exo.toGreek(`exo 37:${verse}`).refs).toEqual(['exo 38:17']);
+  });
+  it('still puts the English Exo 37:28 at the Greek 38:18 (its second half), and the Greek 38:18 at the English 37:28 only', () => {
+    expect(exo.toGreek('exo 37:28').refs).toContain('exo 38:18');
+    expect(exo.toLampas('exo 38:18').refs).toEqual(['exo 37:28']);
+  });
+  it.skipIf(!lxxRawData().run)('reads it in the real table too', () => {
+    const real = buildMaps(parseTvtms(readFileSync(`${lxxRawData().rawDir}/${TVTMS_RAW}`, 'utf8')));
+    expect(real.toGreek('exo 37:24').refs).toEqual(['exo 38:17']);
+    expect(real.problems.filter((p) => p.includes('Exo.37:24-28.0'))).toEqual([]);
   });
 });
