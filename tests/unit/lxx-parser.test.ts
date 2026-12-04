@@ -1663,6 +1663,8 @@ describe('the name rule: the endings .438 left out (mw-u2w5klk.510)', () => {
       ['Καρνάιν', 'Καρνάιν'],
       ['Ἐλεισαῖν', 'Ἐλεισαῖν'], // 2Ki.2:20#3
       ['Γεθθάι', 'Γεθθάι'], // 2Sa.4:3#6
+      ['Σίν', 'Σίν'], // Exo.16:1#14, Deu.32:51#18 (mw-u2w5klk.524: the wilderness of Sin, read by the -ίν rule)
+      ['Σὶν', 'Σίν'],
     ];
     for (const [form, lemma] of own) {
       expect(formNameLemma(nfc(form)), form).toBe(nfc(lemma));
