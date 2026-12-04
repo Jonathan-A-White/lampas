@@ -291,7 +291,30 @@ export function mapOf(rows: readonly TvtmsRow[], pair: Pair, englishSide: 'from'
  */
 export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
   { section: 'Dan.3:23--4:3 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Dan.4:1-3', Greek: 'Dan.3:98-100' } },
+  // mw-u2w5klk.529: the table's English `Exo.37:28.1` (the second half of 37:28, a sub-verse the English side drops) is the Greek 38:18, which had no Lampas verse
+  { section: 'Exo.37:1-37:29', type: 'OneToOne', cells: { 'English KJV': 'Exo.37:28', Greek: 'Exo.38:18' } },
 ];
+
+/**
+ * The sections of the table whose Greek column is not Swete's numbering, though another column of the same section is (mw-u2w5klk.529): the column named is read as the Greek there. Each was read against Swete's verses and
+ * Brenton's English, which numbers as he does:
+ * - Job 16 and Ecc 7 (Latin): Swete's Job 16 has 23 verses (16:4 and 16:5 are the English 16:4, his 16:23 'ἔτη δὲ ἀριθμητὰ ἥκασιν' the English 16:22) and his Ecc 7 has 30 (7:30 'πλὴν ἴδε τοῦτο εὗρον' is the English 7:29, his 7:1 the English 6:12);
+ * - Job 39:31-41:25 (Brenton): Swete's Job 39 has 35 verses ('Καὶ ἀπεκρίθη Κύριος ὁ θεὸς τῷ Ἰὼβ' at 39:31 is the English 40:1), his 40 has 27 and his 41 has 25;
+ * - Exo 36 and 39 (Greek2, NETS): Swete's Exo 36 has 40 verses (36:38-39 are the plate, English 39:30; 36:40 the English 39:31) and his 39:14 'Καὶ ἤνεγκαν τὰς στολὰς πρὸς Μωυσῆν' is the English 39:33.
+ */
+const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
+  'Job.16:4-16:22': 'Latin',
+  'Ecc.6:12--7:29': 'Latin',
+  'Job.40:1--41:34': 'Greek2 (eg Brenton)',
+  'Exo.39:1-39:43': 'Greek2 (eg NETS)',
+};
+
+/** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows; any other row as it is. */
+const sweteColumnOf = (row: TvtmsRow): TvtmsRow => {
+  const own = SWETE_COLUMN_SECTIONS[row.section];
+  const cell = own === undefined ? undefined : row.cells[own];
+  return cell === undefined || cell === '' ? row : { ...row, cells: { ...row.cells, Greek: cell } };
+};
 
 /**
  * The sections of the table where Swete's Greek is numbered as the English Bible numbers it, though the table's Greek column follows the Hebrew (Rahlfs) there (mw-u2w5klk.518). The table gives
@@ -300,7 +323,7 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
  * of the number the table gives, scored better at its own number in every one): its rows are replaced by SWETE_ENGLISH_ROWS, which put each Greek verse at the English verse of its own number. Sections of chapters not
  * shipped (Hos 12-14, Jer 9, Ezk 21, 2Sa 19 and the rest of the sweep) are not here: there is no English beside the Greek to read them against yet.
  */
-const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31']);
+const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27']);
 
 export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
   [
@@ -321,6 +344,9 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
     ['Num.6:24-6:27', 'Num.6:24-27'],
     ['Num.10:34-10:36', 'Num.10:34-36'],
     ['Jos.24:29-24:31', 'Jos.24:29-33'],
+    // mw-u2w5klk.529: Swete has the altar on Mount Gaebal at 9:3-8 (the table's Rahlfs sub-verses 9:2.1-6), so his 9:9-33 are the English 9:3-27 (his 9:28-33 the English 9:22-27); LXX2012_ROWS says the same of Brenton's own numbers
+    ['Jos.8:30--9:27', 'Jos.8:30-35', 'Jos.9:3-8'],
+    ['Jos.8:30--9:27', 'Jos.9:3-27', 'Jos.9:9-33'],
   ] as const satisfies ReadonlyArray<readonly [string, string, string?]>
 ).map(([section, english, greek]) => ({ section, type: 'OneToOne', cells: { 'English KJV': english, Greek: greek ?? english } }));
 
@@ -512,7 +538,7 @@ const LXX2012_REPLACED: ReadonlySet<string> = new Set(['Psa.11:1-11:7', 'Exo.35:
 
 /** The three maps of the rows, each total: a reference the table lacks maps to itself with the state `same`. */
 export function buildMaps(tableRows: readonly TvtmsRow[]): TvtmsMaps {
-  const rows = [...tableRows.filter((r) => !SWETE_ENGLISH_SECTIONS.has(r.section)), ...SUPPLEMENT_ROWS, ...SWETE_ENGLISH_ROWS];
+  const rows = [...tableRows.filter((r) => !SWETE_ENGLISH_SECTIONS.has(r.section)).map(sweteColumnOf), ...SUPPLEMENT_ROWS, ...SWETE_ENGLISH_ROWS];
   const lxx2012Rows = [...rows.filter((r) => !LXX2012_REPLACED.has(r.section)), ...LXX2012_ROWS];
   const problems: string[] = [];
   const both = (a: (r: TvtmsRow) => string | undefined, b: (r: TvtmsRow) => string | undefined): Pair => (r) => {
