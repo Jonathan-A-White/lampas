@@ -480,7 +480,7 @@ Deu.32:50#24	N-DSN	Ὥρ		0.80
 Deu.32:50#32	P-GSM	αὐτός		0.80	
 Deu.32:51#9	N-GSM	Ἰσραήλ		0.80	
 Deu.32:51#14	N-GSM	Καδής		0.80	
-Deu.32:51#18	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidates
+Deu.32:51#18	N-GSF	Σείν		0.80	
 Deu.32:51#26	N-GSM	Ἰσραήλ		0.80	
 Deu.32:52#8	V-FDI-2S	εἰσέρχομαι		0.80	
 Deu.33:1#13	N-GSM	Ἰσραήλ		0.80	

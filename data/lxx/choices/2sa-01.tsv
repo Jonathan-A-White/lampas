@@ -449,12 +449,12 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.3:7#5	N-NSF	Ῥεσφά		0.80	
 2Sa.3:7#6	N-NSF	θυγάτηρ		0.80	
 2Sa.3:7#7	N-GSM	Ἰάλ		0.80	
-2Sa.3:7#10	N-NSM	Μεμφιβόσθε	guess	0.40	guess: the model answered with no candidates
+2Sa.3:7#10	N-NSM	Μεμφιβόσθε		0.80	
 2Sa.3:7#12	N-GSM	Σαούλ		0.80	
 2Sa.3:7#14	N-ASM	Ἀβεννήρ		0.80	
 2Sa.3:7#15	I-NSN	τίς	unsure	0.50	model: unsure
 2Sa.3:8#4	N-NSM	Ἀβεννήρ		0.80	
-2Sa.3:8#8	N-GSM	Μεμφιβόσθε	guess	0.40	guess: the model answered with no candidates
+2Sa.3:8#8	N-GSM	Μεμφιβόσθε		0.80	
 2Sa.3:8#11	N-NSM	Ἀβεννήρ		0.80	
 2Sa.3:8#16	N-GSM	κύων		0.80	
 2Sa.3:8#20	N-ASN	ἔλεος		0.80	
@@ -479,7 +479,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.3:10#21	N-GSM	Δάν		0.80	
 2Sa.3:10#23	N-GSM	Βηρσάβεε		0.80	
 2Sa.3:11#3	V-AOI-3S	δύναμαι	guess	0.40	guess: the model answered with no candidates
-2Sa.3:11#5	N-NSM	Μεμφιβόσθε	guess	0.40	guess: the model answered with no candidates
+2Sa.3:11#5	N-NSM	Μεμφιβόσθε		0.80	
 2Sa.3:11#7	T-DSM	ὁ		0.80	
 2Sa.3:11#8	N-DSM	Ἀβεννήρ		0.80	
 2Sa.3:11#9	N-ASN	ῥῆμα		0.80	
@@ -502,11 +502,11 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.3:13#32	T-ASN	ὁ		0.80	
 2Sa.3:13#33	N-ASN	πρόσωπον		0.80	
 2Sa.3:14#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-2Sa.3:14#5	N-ASM	Μεμφιβόσθε	guess	0.40	guess: the model answered with no candidates
+2Sa.3:14#5	N-ASM	Μεμφιβόσθε		0.80	
 2Sa.3:14#7	N-GSM	Σαούλ		0.80	
 2Sa.3:14#18	V-2AAI-1S	λαμβάνω		0.80	
 2Sa.3:14#22	A-GPM	ἀλλόφυλος		0.80	
-2Sa.3:15#3	N-NSM	Μεμφιβόσθε	guess	0.40	guess: the model answered with no candidates
+2Sa.3:15#3	N-NSM	Μεμφιβόσθε		0.80	
 2Sa.3:15#12	N-GSM	Φαλτιήλ		0.80	
 2Sa.3:15#14	N-GSM	Σελλής	guess	0.40	guess: the model chose outside the candidates
 2Sa.3:16#9	PREP	ὀπίσω		0.80	

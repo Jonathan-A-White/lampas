@@ -340,7 +340,7 @@ Exo.15:27#19	T-APN	ὁ		0.80
 Exo.15:27#20	N-APN	ὕδωρ, ὕδατος		0.80	
 Exo.16:1#4	N-GSF	Αἰλείμ	unsure	0.50	model: unsure
 Exo.16:1#10	N-GSM	Ἰσραήλ		0.80	
-Exo.16:1#14	N-ASF	Σίν	guess	0.40	guess: the model chose outside the candidates
+Exo.16:1#14	N-ASF	Σείν		0.80	
 Exo.16:1#15	R-NSN	ὅς, ἥ		0.80	
 Exo.16:1#18	A-ASN	μέσος		0.80	
 Exo.16:1#19	N-GSF	Αἰλείμ	unsure	0.50	model: unsure
@@ -548,7 +548,7 @@ Exo.16:36#7	A-GPN	τρεῖς, τρία	guess	0.40	guess: the model chose outsid
 Exo.16:36#8	N-GPN	μέτρον		0.80	
 Exo.17:1#2	V-AAI-3S	ἀπαίρω		0.80	
 Exo.17:1#6	N-GSM	Ἰσραήλ		0.80	
-Exo.17:1#10	N-GSF	Σίν	guess	0.40	guess: the model chose outside the candidates
+Exo.17:1#10	N-GSF	Σείν		0.80	
 Exo.17:1#13	P-GPM	αὐτός		0.80	
 Exo.17:1#18	V-2AAI-3P	παρεμβάλλω	guess	0.40	guess: the model answered with no candidates
 Exo.17:1#20	N-DSF	Ῥαφιδείν	guess	0.40	guess: the model answered with no candidates
