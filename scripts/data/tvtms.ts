@@ -322,8 +322,10 @@ const sweteColumnOf = (row: TvtmsRow): TvtmsRow => {
  * so the map's refs 2:28-32 for it were Greek 2:28-32's again. Each section is read against Swete's verses and the shipped English beside them (Brenton's English, set against the English Bible's verse of the same number and
  * of the number the table gives, scored better at its own number in every one): its rows are replaced by SWETE_ENGLISH_ROWS, which put each Greek verse at the English verse of its own number. Sections of chapters not
  * shipped (Hos 12-14, Jer 9, Ezk 21, 2Sa 19 and the rest of the sweep) are not here: there is no English beside the Greek to read them against yet.
+ * Not here on purpose (mw-u2w5klk.531, read against Swete's verses, which keep the table's Greek column): Num.1:24-1:37 (his 1:24-25 are Judah, his 1:36-37 Gad), Num.12:16--13:33, Num.26:1-26:47 (his 26:24-27 are Gad),
+ * Num.29:40--30:16 and 1Sa.23:29--24:22. An English-overlap score alone (Num 1: 0.21 against 0.17) is too small a signal to move a section here; read the verses.
  */
-const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27']);
+export const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27']);
 
 export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
   [
