@@ -498,7 +498,7 @@ function pluralNameReadings(f: string): Array<{ lemma: string; morph: string }> 
 }
 
 /**
- * The readings of a name in -ς that Greek does not decline (Ἰαβείς, Ἀγχούς, Καδής, Σελλής: the acute on its last syllable, not the circumflex of Μωσῆς): its nominative, masculine and feminine, then its genitive, dative and
+ * The readings of a name in -ς that Greek does not decline (Ἰαβείς, Ἀγχούς, Καδής, Σελλής, Φεινεές, Βαιθσάμυς, Ἰωάς: the acute on its last syllable, not the circumflex of Μωσῆς): its nominative, masculine and feminine, then its genitive, dative and
  * accusative in both genders, the form as the lemma. None for another form. The rule of declinedNameReadings and of nameBesideMorpheus (a name Morpheus reads with a capital lemma gives it the nominative alone: Καδής N-NSM).
  */
 export function indeclinableSReadings(form: string): Array<{ lemma: string; morph: string }> {
@@ -507,8 +507,9 @@ export function indeclinableSReadings(form: string): Array<{ lemma: string; morp
   const bare = d.replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // the acute on the last syllable (Καδής), or, for a name in -ης, on an earlier one (Κάδης, story mw-u2w5klk.509: a feminine place Swete writes in the genitive, dative and accusative with the nominative's letters); never the circumflex
   const lastAcute = /\u0301\u0345?$/.test(d.replace(/ς$/, ''));
-  const earlierAcute = /ης$/.test(bare) && !/[\u0342]/.test(d) && /\u0301/.test(d);
-  if (!f.endsWith('ς') || /^(.+)ιδος$/u.test(f) || !(lastAcute || earlierAcute) || !/(ει|ου|ι|η)ς$/.test(bare)) return [];
+  // an -υς name too (Βαιθσάμυς, story mw-u2w5klk.523) takes its acute earlier; a Greek -ες or -ας name has it on its last syllable or is not read here (Ἀνδρέας)
+  const earlierAcute = /(ης|υς)$/.test(bare) && !/[\u0342]/.test(d) && /\u0301/.test(d);
+  if (!f.endsWith('ς') || /^(.+)ιδος$/u.test(f) || !(lastAcute || earlierAcute) || !/(ει|ου|ι|η|[εαυ])ς$/.test(bare)) return [];
   const out: Array<{ lemma: string; morph: string }> = [];
   for (const g of 'MF') out.push({ lemma: f, morph: `N-NS${g}` });
   for (const g of 'MF') for (const k of INDECLINABLE_S_CASES) out.push({ lemma: f, morph: `N-${k}S${g}` });
@@ -519,7 +520,7 @@ export function indeclinableSReadings(form: string): Array<{ lemma: string; morp
  * The readings a name in a Greek ending has (story mw-u2w5klk.448, a fold of the names whose genitive, dative and accusative were guessed: Ἀβειγαίας, Ἰαβείς, Ἀγχούς, Ἰσραηλίτιδος, Μειχαία). A name in -ς is
  * (1) a Greek nominative, masculine or feminine (Μαχμάς, Ἰαβείς: the form is the lemma); (2) the genitive of a feminine in -α whose accent is not on the last syllable, the lemma the form without
  * its -ς (Ἀβειγαίας of Ἀβειγαία, Σαρουίας of Σαρουία, Καρμηλίας of Καρμηλία); (3) the genitive of a name in -ις, feminine or masculine (Ἰσραηλίτιδος of Ἰσραηλίτις, Γαλααδείτιδος of Γαλααδείτις);
- * (4) a name in -εις, -ους, -ις or -ης with the acute on that last syllable, which Greek does not decline (Ἰαβείς, Ἀγχούς, Ἀμείς, Σελλής): its genitive, dative and accusative, masculine and feminine, under the form as the lemma. A name in
+ * (4) a name in -εις, -ους, -ις, -ης, -ες, -υς or -ας with the acute on that last syllable, which Greek does not decline (Ἰαβείς, Ἀγχούς, Ἀμείς, Σελλής, Φεινεές, Ἰωάς; -υς also with it earlier: Βαιθσάμυς): its genitive, dative and accusative, masculine and feminine, under the form as the lemma. A name in
  * an unaccented -ια or -ιᾳ is a case of a masculine in -ίας (Μειχαία, Μειχαίᾳ: the genitive or vocative, the dative of Μειχαίας), beside the feminine in -α it may be. One lemma a reading, the nominative's.
  */
 export function declinedNameReadings(form: string): Array<{ lemma: string; morph: string }> {

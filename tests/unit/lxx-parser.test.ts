@@ -1588,6 +1588,16 @@ describe('the name rule: plural cases, short names, shadowed names, the other ge
     expect(shown(formNameReadings(nfc('Μωϋσῆς')))).not.toContain(nfc('Μωϋσῆς N-GSF'));
   });
 
+  it('offers a name in -ές, -ύς or -άς with the acute that Swete writes in the genitive, dative and accusative with the nominative\'s letters its other cases: Φεινεές (1Sa.1:3#33), Βαιθσάμυς (1Sa.6:9#10), Ἰωάς (Jdg.6:11#15) (story mw-u2w5klk.523)', () => {
+    for (const form of ['Φεινεὲς', 'Φινεές', 'Βαιθσάμυς', 'Ἰωὰς', 'Ἰωάς']) {
+      const got = shown(formNameReadings(nfc(form)));
+      const lemma = nfc(form.normalize('NFD').replace(/\u0300/g, '\u0301'));
+      expect(got, form).toEqual(expect.arrayContaining([nfc(`${lemma} N-NSM`), nfc(`${lemma} N-GSM`), nfc(`${lemma} N-DSM`), nfc(`${lemma} N-ASM`), nfc(`${lemma} N-GSF`), nfc(`${lemma} N-DSF`), nfc(`${lemma} N-ASF`)]));
+    }
+    // a circumflex or an unaccented ending is not an indeclinable name's: Μωϋσῆς is declined as Greek is; a -ες or -ας with no acute on the last syllable and a -ας with its acute earlier (Ἀνδρέας) are not read here
+    for (const form of ['Μωϋσῆς', 'Ἀνδρέας', 'Δαυίδες', 'Ἰωνᾶς']) expect(shown(formNameReadings(nfc(form))), form).not.toContain(nfc(`${form} N-GSF`));
+  });
+
   it('offers a name a lexicon reads as a common word the name beside it: Λεία (Gen.33:7#3), Λείαν (33:1#24), Λείᾳ (46:18#7) are λεῖος and λεία, and Λεία N-NSF, N-ASF, N-DSF', () => {
     const base = [cand('λεῖος', 'A-NSF'), morpheusOf('λεία', 'N-NSF'), morpheusOf('λεία', 'N-VSF')];
     expect(listed('Λεία', base)).toContain(nfc('Λεία N-NSF'));
