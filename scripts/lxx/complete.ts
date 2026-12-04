@@ -937,9 +937,10 @@ export function completeReadings(
       for (const n of owed) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
     // a form in -οσαν is the second aorist's -ον with the third person's -σαν (εἴποσαν: εἶπον), not the first aorist of a verb the ending rules make up from its stem (ἐπόζω, supported 32 times to εἶπον's 6): the second aorist reading first (story mw-u2w5klk.439)
-    if (/οσαν$/u.test(bareOf(form)) && candidates.some((c) => c.morph === 'V-2AAI-3P')) {
-      const second = candidates.filter((c) => c.morph === 'V-2AAI-3P');
-      candidates.splice(0, candidates.length, ...second, ...candidates.filter((c) => c.morph !== 'V-2AAI-3P'));
+    // and Morpheus's own first aorist third plural (ὤμοσαν: ὄμνυμι, ahead of the nouns ὠμός and ὦμος the rules guess, Gen.21:31#13) leads too (story mw-u2w5klk.516)
+    if (/οσαν$/u.test(bareOf(form))) {
+      const leads = (c: WordCandidate): boolean => c.morph === 'V-2AAI-3P' || (c.source === 'morpheus' && c.morph === 'V-AAI-3P');
+      if (candidates.some(leads)) candidates.splice(0, candidates.length, ...candidates.filter(leads), ...candidates.filter((c) => !leads(c)));
     }
     if (!parser) return junkReadings(changed(word, personal(candidates)), form);
     return junkReadings(madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
