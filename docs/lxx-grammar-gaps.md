@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 284,373 words of the shipped chapters, 1012 distinct parsing codes (108 of the gaps below are in no chapter of the New Testament).
 * **257 codes have a table but no cell for the form** (2,979 words), 90 have a cell in another table than the one the word sheet shows (8,152 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (72,502 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 2127 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 2126 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -515,6 +515,7 @@ None.
 | Ἐφρών | 13 | Ἐφρὼν (Ἐφρών) Gen 23:10 |
 | Κάρμηλος | 13 | Κάρμηλον, (Κάρμηλος) 1sa 15:12 |
 | Ῥαγουήλ | 13 | Ῥαγουὴλ (Ῥαγουήλ) Gen 25:3 |
+| Σείν | 13 | Σείν, (Σείν) Num 27:14 |
 | Σοκχώθ | 13 | Σοκχώθα (Σοκχώθ) Exo 12:37 |
 | Χάμ | 13 | Χάμ, (Χάμ) Gen 7:13 |
 | Χωρήβ | 13 | Χωρήβ. (Χωρήβ) Exo 3:1 |
@@ -560,7 +561,6 @@ None.
 | Μασσηφά | 10 | Μασσηφά. (Μασσηφά) Jdg 11:11 |
 | Σαλπαάδ | 10 | Σαλπαάδ· (Σαλπαάδ) Num 26:37 |
 | Σεκελάκ | 10 | Σεκελὰκ (Σεκελάκ) 1sa 31:13 |
-| Σίν | 10 | Σείν· (Σίν) Num 33:36 |
 | Αἰλείμ | 9 | Αἰλεὶμ (Αἰλείμ) Num 33:9 |
 | Ἀκκαρών | 9 | Ἀκκαρὼν (Ἀκκαρών) Jos 19:43 |
 | Ἀσσούρ | 9 | Ἀσσούρ· (Ἀσσούρ) Gen 10:11 |
@@ -575,7 +575,7 @@ None.
 | Ἰάφεθ | 9 | Ἰάφεθ, (Ἰάφεθ) Gen 7:13 |
 | Καϊνάν | 9 | Καινὰν (Καϊνάν) Gen 5:12 |
 
-…and 1977 more.
+…and 1976 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
