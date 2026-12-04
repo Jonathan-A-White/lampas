@@ -71,7 +71,7 @@ describe('the Morpheus cache by mapping', () => {
     const after = snapshot(dir);
     for (const [file, text] of before) expect(after.get(file), file).toBe(text);
     expect(after.get(`m${NEXT}/gen.tsv`)).toContain(`# mapping ${NEXT}`);
-    expect([...after.keys()].sort()).toEqual([`m${N}/exo.tsv`, `m${N}/gen.tsv`, `m${NEXT}/gen.tsv`]);
+    expect([...after.keys()].sort()).toEqual([`m${N}/exo.tsv`, `m${N}/gen.tsv`, `m${NEXT}/gen.tsv`].sort()); // both sorted as strings: m10 comes before m9
 
     // the reader at N reads N's rows (two forms), the one at N+1 its own (three)
     expect(readMorpheusCache(dir, 'gen')!.size).toBe(2);
