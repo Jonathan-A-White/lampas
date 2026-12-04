@@ -95,9 +95,9 @@ export interface Side {
   bad: boolean;
 }
 
-const PIECE = new RegExp(`^(?:(${BOOK})\\.)?(?:(\\d+):)?(Title|\\d+)(?:\\.(\\d+)(?:-(\\d+))?|-(\\d+))?$`);
+const PIECE = new RegExp(`^(?:(${BOOK})\\.)?(?:(\\d+):)?(Title|\\d+)(?:\\.(\\d+)(?:-(\\d+))?|-(\\d+)(?:\\.(\\d+))?)?$`);
 
-/** Reads `Gen.1:2-5`, `Est.4:17.1-2`, `Exo.37:1, 2.1`, `Est.11:2-12; 12:1-6` into reference keys; undefined when a piece is not of these forms. */
+/** Reads `Gen.1:2-5`, `Est.4:17.1-2`, `Exo.37:24-28.0` (a range that ends at a part of its last verse: `.0` is the verse itself), `Exo.37:1, 2.1`, `Est.11:2-12; 12:1-6` into reference keys; undefined when a piece is not of these forms. */
 function expand(raw: string): string[] | undefined {
   const refs: string[] = [];
   let book = '';
@@ -119,7 +119,8 @@ function expand(raw: string): string[] | undefined {
       for (let s = lo; s <= hi; s++) refs.push(s === 0 ? refOf(book, chapter, verse) : refOf(book, chapter, `${verse}.${s}`));
     } else {
       const hi = m[6] !== undefined ? Number(m[6]) : verse;
-      for (let v = verse; v <= hi; v++) refs.push(refOf(book, chapter, v));
+      const endPart = m[7] !== undefined ? Number(m[7]) : 0;
+      for (let v = verse; v <= hi; v++) refs.push(v === hi && endPart > 0 ? refOf(book, chapter, `${v}.${endPart}`) : refOf(book, chapter, v));
     }
   }
   return refs;
@@ -332,6 +333,8 @@ const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
   '1Ki.8:12--10:26|1Ki.9:21': 'Absent [=1Ki.10:24]',
   '1Ki.8:12--10:26|1Ki.9:22': '1Ki.10:25',
   '1Ki.8:12--10:26|1Ki.10:26': '1Ki.10:29-30',
+  // mw-u2w5klk.546: Swete's Exodus 38:17 is one long verse, the table's Greek 38:17.0-12 (the English 37:23-28.0 stand at its parts 17.7-12), so the English 37:24-27 and the first half of 37:28 are at his 38:17
+  'Exo.37:1-37:29|Exo.37:24-28.0': 'Exo.38:17',
 };
 
 /** The rows Swete's 1 Kings 10:26-33 and the verses between the table's Greek 10:23-29 add: the English 10:23-25 and 10:27-29 are not in the table, whose Greek has them at their own numbers. */
