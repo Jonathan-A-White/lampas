@@ -150,7 +150,10 @@ export function checkChoices(
     }
     const said = `${line.parsing}${line.lemma ? ` ${line.lemma}` : ''}`;
     const reads = (c: WordCandidate): boolean => c.morph === line.parsing;
-    const exact = word.candidates.filter((c) => reads(c) && (!line.lemma || sameLemma(c.lemma, line.lemma)));
+    const named = word.candidates.filter((c) => reads(c) && (!line.lemma || sameLemma(c.lemma, line.lemma)));
+    // a lemma written exactly as one candidate has it is that candidate, though it is also a spelling of another's ('Δαυείδ' beside 'Δαυείδ, Δαυίδ, Δαβίδ', Amo.9:11#8; story mw-u2w5klk.538)
+    const same = line.lemma ? named.filter((c) => c.lemma.normalize('NFC') === line.lemma) : [];
+    const exact = same.length ? same : named;
     // a lemma written in lower case for a listed capitalised name (δορκάς for Δορκάς, Pro.6:5#4) is that candidate's reading, as applyChoices takes it, and keeps the lemma the line wrote
     const letters = exact.length ? [] : word.candidates.filter((c) => reads(c) && sameLetters(c.lemma, line.lemma));
     const hits = exact.length ? exact : letters;
