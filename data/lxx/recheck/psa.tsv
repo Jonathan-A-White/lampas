@@ -205,7 +205,7 @@ Psa.76:4#10	N-NSN	πνεῦμα		0.80
 Psa.76:7#11	V-2AAI-3S	σκάλλω		0.80	
 Psa.76:10#16	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.76:16#13	N-GSM	Ἰωσήφ		0.80	
-Psa.76:21#9	N-GSM	Μωϋσῆς	guess	0.40	guess: the model chose outside the candidates
+Psa.76:21#9	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Psa.77:8#7	P-GPM	αὐτός		0.80	
 Psa.77:18#14	P-GPM	αὐτός		0.80	
 Psa.77:24#10	P-DPM	αὐτός		0.80	
