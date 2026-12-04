@@ -1,7 +1,7 @@
 // src/OtOrderInfo.tsx — the sheet the (i) beside Settings > Reading > Book order opens (mw-fnvjof.17.373, moved from Choose a book by mw-fnvjof.17.385): a plain blurb on why the Hebrew Bible and the Christian Old Testament list the same books in their two orders, each given its paragraph, about as long as the other.
 // It ends with the seams (src/SeamNote.tsx) in a line each. Done, Back, Escape, a swipe down or a tap outside close it (src/ui/sheetBack.ts); it is drawn over Settings (z-20), whose own Escape waits while it is open.
 import { SEAMS } from './data/canonOrder';
-import { SeamNote } from './SeamNote';
+import { NoteText, SeamNote } from './SeamNote';
 import { useNoDoor } from './tutor/door';
 import { focusOnMount } from './ui/focus';
 import { useSheetBack } from './ui/sheetBack';
@@ -50,7 +50,7 @@ export function OtOrderInfo({ onClose }: { onClose: () => void }) {
         <div data-ot-order-blurb className="min-h-0 flex-1 space-y-3 overflow-y-auto pb-2 pt-1 text-base">
           <p>{OT_ORDER_INTRO}</p>
           <h3 className="pt-1 text-base font-semibold">Why the Hebrew Bible runs Torah, Nevi&rsquo;im, Ketuvim</h3>
-          <p data-ot-order-why="jewish">{JEWISH_ORDER_PARAGRAPH}</p>
+          <p data-ot-order-why="jewish"><NoteText text={JEWISH_ORDER_PARAGRAPH} /></p>
           <h3 className="pt-1 text-base font-semibold">Why the Christian Old Testament runs law, history, poetry, prophets</h3>
           <p data-ot-order-why="christian">{CHRISTIAN_ORDER_PARAGRAPH}</p>
           <p>{OT_ORDER_OUTRO}</p>
