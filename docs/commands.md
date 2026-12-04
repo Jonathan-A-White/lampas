@@ -46,3 +46,18 @@ npm run variants:align  # scripts/variants-align.ts: pairs the English of each v
 A test that needs the real clock is listed in the rig's `timing_tests` (millwright's `rigs/lampas.toml`, `docs/timing-tests.md`) and carries a `covers:` line saying what the real clock proves. `vitest.config.ts` (`timingFilter`) and each gate project of `playwright.config.ts` (`playwrightTimingFilter`, from `pwa-kit/test-preset`) read `MW_TIMING` and `MW_TIMING_TESTS` (comma-joined globs): `MW_TIMING=skip` leaves those files out (what the gates set), `MW_TIMING=only` runs just them (the nightly timing job; vitest then passes with no file when the timing tests are all Playwright specs), unset runs everything. The `live` project is in neither. `tests/unit/timing-filter-config.test.ts` holds it. Today the one timing test is `tests/e2e/turn-pages-trace.spec.ts`.
 
 Playwright's waits come from `pwa-kit/test-preset`'s `playwrightTimeouts` (a test 60 s, `expect()` and `expect.poll` 20 s: Playwright's own 5 s was outrun on a loaded host, mw-5r3p30.713), spread into `playwright.config.ts`; `tests/support/timeouts.ts` re-exports them (with `ASYNC_WAIT_MS` and `HOOK_TIMEOUT_MS`) as the one source, and `tests/unit/playwright-timeouts.test.ts` holds both. A spec waits on its condition (`expect(...)`, `expect.poll`) under that budget and passes no shorter `timeout:`; a real-clock `waitForTimeout` carries a comment saying why.
+
+## Commands moved out of CLAUDE.md's Quick reference (mw-u2w5klk.547)
+
+Word for word, to leave CLAUDE.md room for a line naming each new docs/ file (tests/unit/claude-md.test.ts). `npx tsx scripts/data/tvtms-last-verse-audit.ts` writes docs/lxx-tvtms-last-verse-audit.md (the sections whose Greek column's last verse differs from Swete's; needs data/raw/lxx, `npm run lxx:link` in a worktree; a second run writes the same bytes).
+
+```bash
+npm run icons        # re-render the public/ icons from icon.svg
+npm run seed:build   # rebuild src/data/seed-words.ts and seed-words-hbo.ts from docs/example-words.md (node 22.18+)
+npm run check:licence -- <pubkey>  # live testnet licence check
+npm run logos:catalogue -- <csv>  # writes src/resources/catalogue/ from a Logos export; logos:fit prints the rest (docs/commands.md)
+npm run numerals:sweep  # writes docs/numeral-sweep.md: each numeral phrase's sum against its English
+npm run split:sweep  # writes docs/split-pairing-sweep.md: Septuagint verses unpaired
+npm run greek-lines:sweep  # lists New Testament poetry verses with a stranded small word in a Greek line (0; docs/data.md)
+npm run offline:sizes  # Keep on this phone: each chip's MB against a real dist/ (after lxx:ship; docs/data.md)
+```
