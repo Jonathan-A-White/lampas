@@ -8,13 +8,13 @@ Written by `npm run lxx:report` (scripts/lxx/report.ts) between the markers belo
 
 Derived without a Morpheus cache: none.
 
-Build 500. The bar (`scripts/lxx/bar.ts`): known-answer lemma at least 99% and full parsing at least 98% on each chapter below; no word pending; guesses at most 3% of the book's words; agreement breaks at most 5 per 1,000 words.
+Build 502. The bar (`scripts/lxx/bar.ts`): known-answer lemma at least 99% and full parsing at least 98% on each chapter below; no word pending; guesses at most 3% of the book's words; agreement breaks at most 5 per 1,000 words.
 
 The chapter is what ships: a Greek chapter with no word pending and breaks at most 5 per 1,000 of its words, under the known-answer lines and the book's guess line, goes into the annotation file and the app (`npm run lxx:ship`). Shipped chapters shows which.
 
 ### The known-answer chapters of this build
 
-second chapter Heb.11: no choices file; Rom.8 used (the known-answer lines are held against the chapters that have a choices file in `data/lxx/known`).
+second chapter 1Pe.1: no choices file; Rom.8 used (the known-answer lines are held against the chapters that have a choices file in `data/lxx/known`).
 
 | Chapter | Book hidden | Words | Lemma right | Full parsing right | Pending, no choice | Choices |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ second chapter Heb.11: no choices file; Rom.8 used (the known-answer lines are h
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.8% | 0.0 | 3.1% of 130 | 9 / 20 / 58 | all | SHIPPABLE |
 | Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 17.7% | 343 | 0.3% | 0.0 | — | 1 / 2 / 10 | 1-9 of 14 | NOT: pending: 343 |
 | Joel (Joe) | 1,573 | 64.4% | 4.8% | 5.7% | 25.1% | 0 | 1.9% | 0.0 | — | 21 / 5 / 4 | all | SHIPPABLE |
-| Amos (Amo) | 3,200 | 66.6% | 5.7% | 4.5% | 20.5% | 89 | 2.2% | 0.3 | — | 47 / 13 / 11 | 1-8 of 9 | NOT: pending: 89 |
+| Amos (Amo) | 3,200 | 66.6% | 5.7% | 4.5% | 23.3% | 0 | 2.3% | 0.3 | — | 47 / 13 / 12 | all | SHIPPABLE |
 | Obadiah (Oba) | 456 | 64.0% | 3.1% | 4.6% | 28.3% | 0 | 2.4% | 0.0 | — | 6 / 1 / 4 | all | SHIPPABLE |
 | Jonah (Jon) | 1,080 | 73.2% | 3.1% | 5.0% | 18.7% | 0 | 0.6% | 0.0 | — | 2 / 0 / 4 | all | SHIPPABLE |
 | Micah (Mic) | 2,342 | 63.5% | 4.9% | 3.8% | 27.8% | 0 | 2.8% | 0.4 | — | 37 / 13 / 16 | all | SHIPPABLE |
@@ -65,6 +65,6 @@ second chapter Heb.11: no choices file; Rom.8 used (the known-answer lines are h
 | Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 0.0% | 1,203 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1203 |
 | Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 0.0% | 340 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 340 |
 
-476,129 words in 39 books; 17 SHIPPABLE, 22 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
+476,129 words in 39 books; 18 SHIPPABLE, 22 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
 
 <!-- lxx-report:end -->

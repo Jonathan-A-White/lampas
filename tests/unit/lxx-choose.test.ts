@@ -429,6 +429,26 @@ describe('lxx:choose', () => {
     expect(good.rows[0]).toMatchObject({ lemma: 'β', confidence: CONFIDENCE_CHOSEN });
   });
 
+  // Amo.9:11#8 Δαυεὶδ lists 'Δαυείδ, Δαυίδ, Δαβίδ' and 'Δαυείδ' under N-GSM; either lemma string is the other's namedIn, so naming one still left both and lxx:choose refused it (story mw-u2w5klk.538)
+  it('takes the candidate whose lemma is the very string a line names before the ones that only name it as a spelling', () => {
+    const long = 'Δαυείδ, Δαυίδ, Δαβίδ';
+    const word: PendingWord = {
+      ref: 'Amo.9:11#8',
+      candidates: [
+        { lemma: long, morph: 'N-GSM', support: 39, share: 0.6 },
+        { lemma: 'Δαυείδ', morph: 'N-GSM', support: 0, share: 0, source: 'form' },
+      ],
+      notes: [],
+    };
+    for (const lemma of [long, 'Δαυείδ']) {
+      const checked = checkChoices([word], parseModelLines(`Amo.9:11#8 N-GSM ${lemma}`).lines);
+      expect(checked.offences).toEqual([]);
+      expect(checked.rows[0]).toMatchObject({ parsing: 'N-GSM', lemma, confidence: CONFIDENCE_CHOSEN });
+    }
+    // a line that names no lemma still has two to choose from
+    expect(checkChoices([word], parseModelLines('Amo.9:11#8 N-GSM').lines).offences[0]).toMatch(/more than one lemma/);
+  });
+
   // Gen 5:12 Καινάν: TBESG's lemma is Καϊνάν (a diaeresis), the model wrote the file's Καινάν, and the choice was refused as outside the candidates (story mw-u2w5klk.19)
   it('takes a lemma that differs from a candidate’s by a diaeresis alone for that candidate, and no other difference', () => {
     const word: PendingWord = { ref: 'Gen.5:12#3', candidates: [{ lemma: 'Καϊνάν'.normalize('NFC'), morph: 'N-NSM', support: 0, share: 0, source: 'name' }], notes: [] };

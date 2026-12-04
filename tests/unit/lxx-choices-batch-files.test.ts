@@ -1,12 +1,13 @@
 // A choices file holds the words of its own batch (data/lxx/choices/<book>-<nn>.tsv; story mw-u2w5klk.537). When the batch cut moves (a word settled, a rule added), a chapter goes from one batch to the
 // next, and the file written before still holds its rows: Psalms 51 sat in psa-05.tsv after batch 4 took it in, so lxx:choose --batch 4 refused 47 words 'no choice for this word' and
 // --batch 5 refused 'not in this batch'. applyChoices reads every file of a book as one, so the ship never noticed. The pure test proves the check; the real-data one reads each book's committed files
-// against the batches its own derivation (with its Morpheus cache) cuts now.
+// against the batches its own derivation (with its Morpheus cache) cuts now. The other way round (story mw-u2w5klk.538): a file holds a row for every word its batch lists, as amo-01.tsv (chapters 1-8) lacked
+// chapter 9, which the Laptop's cut put in batch 1, so lxx:choose --batch 1 refused 89 words; a file fed its own rows (as model lines) comes back accepted.
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { batchesOf } from '../../scripts/lxx/batches';
-import { readCommittedRows, rowsOutsideBatch, type ChoiceRow } from '../../scripts/lxx/choose';
+import { checkChoices, parseModelLines, readCommittedRows, rowsOutsideBatch, type ChoiceRow } from '../../scripts/lxx/choose';
 import { CHOICES_DIR } from '../../scripts/lxx/release';
 import { deriveBook, loadInput, train, type DeriveInput } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
@@ -60,5 +61,26 @@ describe.skipIf(!real.run)('every choices file holds only the chapters of its ba
       }
     }
     expect(outside).toEqual([]);
+  }, 40 * HOOK_TIMEOUT_MS);
+
+  it('has a row for every word its batch lists: a file fed its own rows is accepted, in any book with a Morpheus cache', () => {
+    const files = readdirSync(CHOICES_DIR).filter((f) => /^\w+-\d+\.tsv$/.test(f));
+    const books = [...new Set(files.map((f) => f.split('-')[0]))].sort();
+    const trained = train(input);
+    const refused: string[] = [];
+    for (const book of books) {
+      const cache = readMorpheusCache(real.morpheusDir, book);
+      if (!cache) continue;
+      const batches = batchesOf(book, deriveBook(input, book, undefined, trained, undefined, cache).pending);
+      for (const file of files.filter((f) => f.startsWith(`${book}-`)).sort()) {
+        const batch = batches[Number(/-(\d+)\.tsv$/.exec(file)![1]) - 1];
+        if (!batch) continue;
+        const committed = readCommittedRows(join(CHOICES_DIR, file));
+        const text = [...committed.values()].map((r) => [r.ref, r.parsing, r.lemma, r.mark === 'unsure' ? '?' : r.mark].filter(Boolean).join(' ')).join('\n');
+        const { lines } = parseModelLines(text);
+        refused.push(...checkChoices(batch.words, lines, 'this batch', committed).offences.map((o) => `${file}: ${o}`));
+      }
+    }
+    expect(refused).toEqual([]);
   }, 40 * HOOK_TIMEOUT_MS);
 });
