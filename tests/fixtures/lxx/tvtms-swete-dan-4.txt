@@ -1,0 +1,12 @@
+TVTMS Translators Versification Traditions with Methodology for Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY
+A slice for tests (mw-u2w5klk.549): the section Dan.4:4-37, as the real table has it.
+#DataStart(Condensed)
+$Dan.4:4-37	English KJV	Hebrew	Latin	Greek	Greek2	Greek Undivided	Greek2 Undivided					
+TEST: If...	Dan.4:37=Last	Dan.4:34=Last	Dan.4:34=Last	Dan.4:34=Last	Dan.4:37=Last	Dan.4:34=Last	Dan.4:37=Last					
+TEST: & if...				Dan.4:34.3=Exist	Dan.4:37.3=Exist	Dan.4:34.3=NotExist	Dan.4:37.3=NotExist					
+TEST: & if... 	Dan.3:30=Last	Dan.3:33=Last	Dan.3:100=Last	Dan.3:97=Last	Dan.3:97=Last	Dan.3:97=Last	Dan.3:97=Last					
+OneToOne	Dan.4:4-32	Dan.4:1-29	Dan.4:1-29	Dan.4:1-29	Dan.4:4-32	Dan.4:1-29	Dan.4:4-32					
+OneToOne	Dan.4:33	Dan.4:30	Dan.4:30	Dan.4:30.0-3 [=Dan.4:30.1-3]	Dan.4:33.0-3 [=Dan.4:30.1-3]	Dan.4:30	Dan.4:33					
+OneToOne	Dan.4:34-36	Dan.4:31-33	Dan.4:31-33	Dan.4:31-33	Dan.4:34-36	Dan.4:31-33	Dan.4:34-36					
+OneToOne	Dan.4:37	Dan.4:34	Dan.4:34	Dan.4:34.0-3 [=Dan.4:34.1-3]	Dan.4:37.0-3 [=Dan.4:37.1-3]	Dan.4:34	Dan.4:37					
+#DataEnd(Condensed)
