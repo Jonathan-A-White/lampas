@@ -4,6 +4,7 @@
 // (data/lxx/annotations/<book>.tsv: lemma, parsing, layer, confidence) and by line number with the SBL transliteration. The English is Brenton's (LXX2012), which is not
 // word-aligned: a Greek verse's English is ONE chunk, and each Greek verse says which verse of Lampas's own Old Testament it is (`ref`, from STEPBible's TVTMS).
 import { decodeParse } from '../../src/data/parseCode';
+import { LAMPAS_VERSES_LACKING } from '../../src/data/lastVerse';
 import type { BookInfo, Chapter, EnglishChunk, GreekWord, Verse, VerseRef } from '../../src/data/chapter';
 import { bookOf, sweteTokens, type SweteWord } from '../lxx/swete';
 import type { UsfmBook } from './lxx2012';
@@ -258,12 +259,8 @@ const parseRef = (ref: string): VerseRef | undefined => {
   return m ? { book: m[1], chapter: Number(m[2]), verse: Number(m[3]) } : undefined;
 };
 
-/**
- * The verses a Lampas chapter lacks inside its run, by book and chapter (mw-u2w5klk.544, .550): the index's count is the number of verses, so such a chapter's last verse number is its count plus these (Nehemiah 7 has no 7:68, so its 72
- * verses end at 7:73, the priests and Levites dwelling in their cities). Only a book whose Hebrew leaves a verse out is here; npm run data:build's chapters were swept for a last verse number other than the count (this was the one).
- * Read the index's counts through lastVerseOf, lampasHasVerse and lampasVerseNumbers, never as the last verse number.
- */
-const LAMPAS_VERSES_LACKING: Readonly<Record<string, Readonly<Record<number, readonly number[]>>>> = { neh: { 7: [68] } };
+// The verses a Lampas chapter lacks inside its run (Nehemiah 7 has no 7:68, mw-u2w5klk.544, .550) are src/data/lastVerse.ts's LAMPAS_VERSES_LACKING, which the app reads too: the index's counts are the number of verses,
+// so read them through lastVerseOf, lampasHasVerse and lampasVerseNumbers here, never as the last verse number.
 
 /** The last verse number of a Lampas chapter: the index's count (the number of its verses) plus the verses it lacks. 0 for a chapter the counts lack. */
 export function lastVerseOf(counts: LampasVerses, book: string, chapter: number): number {

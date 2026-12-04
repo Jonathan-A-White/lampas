@@ -7,8 +7,8 @@
 // A reference that leans on what the answer named before it is linked too, by a ReferenceContext carried down the answer: 'Daniel, above all chapters 2, 7 and 10 to 12' is Daniel 2,
 // Daniel 7 and Daniel 10-12, 'Ezekiel 10 ... verse 21 ... and 22' is Ezekiel 10:21 and 10:22. The link text stays as written; `as` is the whole reference its address carries.
 // A chapter range after a full reference ('1 Thessalonians 4 to 5') is one link; 'In 1 Thessalonians 4' keeps the book's number although 'In 1' reads as a name and a chapter (mw-5r3p30.940).
-import { CANON_INDEX } from '../data/bookIndex';
 import { bookOf } from '../data/books';
+import { hasVerse, lastVerseOf } from '../data/lastVerse';
 import { parseCanonReference } from '../nav/links';
 import { placeOf } from '../resources/tutorLinks';
 
@@ -52,8 +52,8 @@ function cardFrom([, name, chapter, verse, end, chapterEnd]: RegExpExecArray | R
   const place = placeOf(verse === undefined ? `${name} ${chapter}` : `${name} ${chapter}:${verse}`);
   if (!place) return null;
   const title = place.name.replace(/^Psalms /, 'Psalm ');
-  const known = CANON_INDEX.books.find((b) => b.code === place.book)?.verses[place.chapter - 1];
-  if (place.verse !== undefined && known !== undefined && place.verse > known) return null;
+  const known = lastVerseOf(place.book, place.chapter) || undefined;
+  if (place.verse !== undefined && known !== undefined && !hasVerse(place.book, place.chapter, place.verse)) return null;
   // A range of chapters opens its first chapter and its card names all of them.
   const through = chapterEnd !== undefined && runsOn(name, chapter, chapterEnd) ? chapterEnd : undefined;
   if (!place.reader && !every) return { heading: end !== undefined ? `${title}-${end}` : through !== undefined ? `${title}-${through}` : title, held: null };
