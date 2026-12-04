@@ -13,6 +13,8 @@ import { mappingWord, morpheusCacheFile, recordedMapping, recordedWithout, witho
 import { alignFileChapters, checkFiles, checkLeftovers, expectBooks, expectCommand, measureShipped, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
+import { OLD_TESTAMENT, REPORT_DOC, REPORT_END, runReport } from '../../scripts/lxx/report';
+import { GAPS_DOC, runGrammarGaps, SHIPPED_DIRS } from '../../scripts/lxx/grammar-gaps';
 import { alignedDiffs, fixChunkText, joined, pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
@@ -114,6 +116,37 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     }
     expect(problems).toEqual([]);
   });
+
+  // docs/lxx-report.md and docs/lxx-grammar-gaps.md are written by the Laptop's runs and went stale when the caches grew (mw-u2w5klk.386: 29 books named without a cache that had one, Numbers and Judges
+  // pending in a report whose books ship whole). For a host whose list of books without a cache is the one the doc records, the report's book table and the whole gaps doc are what a fresh run writes;
+  // a doc that records a book this host has a cache for is itself the problem, since a host that has it never judges the doc. The fix is `npm run lxx:report -- --force` and `npm run lxx:grammar-gaps -- --force`.
+  it("has a report and a grammar-gaps doc that name no book this host has a cache for, and are what a fresh run writes", async () => {
+    const problems: string[] = [];
+    const here = withoutList(OLD_TESTAMENT.map(([c]) => c.toLowerCase()).filter((c) => !existsSync(morpheusCacheFile(real.morpheusDir, c))));
+    const out = mkdtempSync(join(tmpdir(), 'lampas-lxx-docs-'));
+    dirs.push(out);
+    for (const [file, command] of [
+      [REPORT_DOC, 'npm run lxx:report -- --force'],
+      [GAPS_DOC, 'npm run lxx:grammar-gaps -- --force'],
+    ] as const) {
+      const recorded = recordedWithout(readFileSync(file, 'utf8'));
+      const named = (recorded === undefined || recorded === 'none' ? [] : recorded.split(', ')).filter((c) => existsSync(morpheusCacheFile(real.morpheusDir, c)));
+      if (named.length > 0) problems.push(`${file} says it was derived without the Morpheus cache of ${named.join(', ')}, which is in ${real.morpheusDir}: run \`${command}\``);
+    }
+    if (recordedWithout(readFileSync(GAPS_DOC, 'utf8')) === here) {
+      const fresh = join(out, 'gaps.md');
+      runGrammarGaps(['--dir', shippedDir, '--out', fresh, '--force'], { morpheusDir: real.morpheusDir });
+      // the doc names the folder it read (the one the deploy ships to, dist/data-lxx); this test read a temporary one
+      if (readFileSync(fresh, 'utf8').split(shippedDir).join(SHIPPED_DIRS[0]) !== readFileSync(GAPS_DOC, 'utf8')) problems.push(`${GAPS_DOC} is stale: run \`npm run lxx:ship -- --out dist/data-lxx\` and \`npm run lxx:grammar-gaps -- --force\``);
+    }
+    if (recordedWithout(readFileSync(REPORT_DOC, 'utf8')) === here) {
+      const doc = join(out, 'report.md');
+      const { text } = await runReport(['--force'], { doc, rawDir: real.rawDir, morpheusDir: real.morpheusDir });
+      const books = (t: string): string => t.slice(t.indexOf('### The books'), t.indexOf(REPORT_END));
+      if (books(text) !== books(readFileSync(REPORT_DOC, 'utf8'))) problems.push(`${REPORT_DOC}'s table of books is stale: run \`npm run lxx:report -- --force\``);
+    }
+    expect(problems).toEqual([]);
+  }, 10 * HOOK_TIMEOUT_MS);
 
   it('re-chooses every remainder: no chunk is left y "align?", every model chunk has c and its Greek positions are real, free and used once', () => {
     for (const [n, chapter] of withModel) {

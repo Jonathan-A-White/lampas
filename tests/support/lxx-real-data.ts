@@ -21,7 +21,7 @@ export const SOURCE_CHECKOUT = '/home/jwhite/lampas';
  */
 export const WATCHED = [
   // the derivation, the aligner, the ship and the Morpheus cache's key; the books' choices, model rows and sidecars, the known answers and the books' reports
-  'scripts/lxx/', 'data/lxx/choices/', 'data/lxx/recheck/', 'data/lxx/align/', 'data/lxx/known/', 'docs/lxx-align/',
+  'scripts/lxx/', 'data/lxx/choices/', 'data/lxx/recheck/', 'data/lxx/align/', 'data/lxx/known/', 'docs/lxx-align/', 'docs/lxx-report.md', 'docs/lxx-grammar-gaps.md',
   // what the ship runs outside scripts/lxx/: the Septuagint's build, the verse map, Brenton's English, the lexicon's reader and its glosses, the parsing codes, the rule of a linked chunk, Lampas's verse counts
   'scripts/data/', 'scripts/data-build-lxx.ts', 'scripts/data-build.ts', 'src/data/gloss.ts', 'src/data/irregular-aorists.ts', 'src/data/parseCode.ts', 'src/reader/septuagint.ts', 'public/data/index.json',
   // the app's Weave, which tests/unit/weave-lxx-every-word.test.ts and lxx-align-choose-gen.test.ts draw over the ship's output (mw-u2w5klk.349.145): the weave itself, what lays its words out and what reads them
