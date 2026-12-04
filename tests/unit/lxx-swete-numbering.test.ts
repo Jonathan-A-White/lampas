@@ -213,3 +213,78 @@ describe("Swete's 1 Kings 10:30-33, Nehemiah 7:73 and Song of Solomon 5:17 have 
     for (const [code, c, v] of six) expect(lastRef(code, c, v), `${code} ${c}:${v}`).not.toEqual([]);
   });
 });
+
+// mw-u2w5klk.545: Swete's Greek Proverbs 24 has 77 verses and his 29 has 49, and Lampas's Hebrew-order Proverbs 24 has 34 and 29 has 27, so Greek 24:35-77 and 29:28-49 had the ref none, and the verses before them (24:24-34) took the
+// Lampas verses of the same number, which are other words. The Greek puts the Hebrew Proverbs 30:1-14 and 24:23-34 and 30:15-31:9 after 24:22 (his 24:24-77) and the woman of worth (31:10-31) after 29:27 (his 29:28-49); Swete's own verses say so:
+// his 24:24 'Τοὺς ἐμοὺς λόγους, υἱέ' is the English 30:1, his 24:38 'Ταῦτα δὲ λέγω ὑμῖν τοῖς σοφοῖς' the English 24:23, his 24:50 'Τῇ βδέλλῃ τρεῖς θυγατέρες' the English 30:15, his 24:69 'Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ θεοῦ' the English
+// 31:1 and his 29:28 'Γυναῖκα ἀνδρείαν τίς εὑρήσει;' the English 31:10. The table (TVTMS) has no Pro.24, Pro.29, Pro.30 or Pro.31 section at all, so SUPPLEMENT_ROWS places them (tvtms.ts).
+// Greek-only: Swete's 24:23 is a verse number with no word under it (his 24:22 holds the Greek's added lines, in his own [1]-[5]), so it has no Lampas verse.
+const pro = buildMaps([]);
+const SWETE_PRO: readonly number[] = [33, 22, 35, 27, 23, 35, 27, 36, 18, 32, 31, 28, 25, 35, 29, 33, 28, 23, 26, 24, 31, 29, 35, 77, 28, 28, 27, 28, 49];
+const LAMPAS_PRO: readonly number[] = [33, 22, 35, 27, 23, 35, 27, 36, 18, 32, 31, 28, 25, 35, 33, 33, 28, 24, 29, 30, 31, 29, 35, 34, 28, 28, 27, 28, 27, 33, 31];
+const COUNTS_PRO: LampasVerses = { pro: LAMPAS_PRO };
+const proRef = (chapter: number, verse: number): string[] => lampasRefs('pro', chapter, verse, pro, COUNTS_PRO).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+/** the Greek verses of Proverbs 24 and 29 that have no Lampas verse, each with its reason */
+const GREEK_ONLY_PRO: Readonly<Record<string, string>> = { 'pro 24:23': 'a verse number with no word under it in Swete (24:22 holds the added lines); no Hebrew verse stands there' };
+
+describe("Swete's Greek Proverbs 24:35-77 and 29:28-49 are the Hebrew Proverbs 30, 31 and 24:23-34", () => {
+  it('puts the Greek 24:24-37 at the English 30:1-14', () => {
+    expect(proRef(24, 24)).toEqual(['pro 30:1']);
+    expect(proRef(24, 27)).toEqual(['pro 30:4']);
+    expect(proRef(24, 35)).toEqual(['pro 30:12']);
+    expect(proRef(24, 37)).toEqual(['pro 30:14']);
+  });
+
+  it('puts the Greek 24:38-49 at the English 24:23-34, where Lampas has them, and the English 24:22 at 24:22', () => {
+    expect(proRef(24, 22)).toEqual(['pro 24:22']);
+    expect(proRef(24, 38)).toEqual(['pro 24:23']);
+    expect(proRef(24, 45)).toEqual(['pro 24:30']);
+    expect(proRef(24, 49)).toEqual(['pro 24:34']);
+  });
+
+  it('puts the Greek 24:50-68 at the English 30:15-33 and 24:69-77 at 31:1-9', () => {
+    expect(proRef(24, 50)).toEqual(['pro 30:15']);
+    expect(proRef(24, 56)).toEqual(['pro 30:21']);
+    expect(proRef(24, 68)).toEqual(['pro 30:33']);
+    expect(proRef(24, 69)).toEqual(['pro 31:1']);
+    expect(proRef(24, 77)).toEqual(['pro 31:9']);
+  });
+
+  it('puts the Greek 29:28-49 at the English 31:10-31, and 29:27 at 29:27', () => {
+    expect(proRef(29, 27)).toEqual(['pro 29:27']);
+    expect(proRef(29, 28)).toEqual(['pro 31:10']);
+    expect(proRef(29, 39)).toEqual(['pro 31:21']);
+    expect(proRef(29, 48)).toEqual(['pro 31:30']);
+    expect(proRef(29, 49)).toEqual(['pro 31:31']);
+  });
+
+  it('gives no verse of Greek Proverbs 24 and 29 the ref none but the Greek-only ones named', () => {
+    const none: string[] = [];
+    for (const chapter of [24, 29]) for (let v = 1; v <= SWETE_PRO[chapter - 1]; v++) if (proRef(chapter, v).length === 0) none.push(`pro ${chapter}:${v}`);
+    expect(none).toEqual(Object.keys(GREEK_ONLY_PRO));
+  });
+
+  it('gives each Lampas verse of Proverbs 24:23-34, 30 and 31 one Greek verse, and no two Greek verses of 24 and 29 one Lampas verse', () => {
+    const seen = new Map<string, string>();
+    for (const chapter of [24, 29]) {
+      for (let v = 1; v <= SWETE_PRO[chapter - 1]; v++) {
+        for (const ref of proRef(chapter, v)) {
+          expect(seen.get(ref), `${ref} is at Greek ${chapter}:${v} and at ${seen.get(ref)}`).toBeUndefined();
+          seen.set(ref, `${chapter}:${v}`);
+        }
+      }
+    }
+    for (let v = 23; v <= 34; v++) expect(seen.has(`pro 24:${v}`), `pro 24:${v}`).toBe(true);
+    for (let v = 1; v <= 33; v++) expect(seen.has(`pro 30:${v}`), `pro 30:${v}`).toBe(true);
+    for (let v = 1; v <= 31; v++) expect(seen.has(`pro 31:${v}`), `pro 31:${v}`).toBe(true);
+  });
+
+  it('answers the Greek verse of a Lampas verse the same way', () => {
+    expect(pro.toGreek('pro 30:1').refs).toEqual(['pro 24:24']);
+    expect(pro.toGreek('pro 24:23').refs).toEqual(['pro 24:38']);
+    expect(pro.toGreek('pro 24:34').refs).toEqual(['pro 24:49']);
+    expect(pro.toGreek('pro 31:1').refs).toEqual(['pro 24:69']);
+    expect(pro.toGreek('pro 31:31').refs).toEqual(['pro 29:49']);
+    expect(pro.toGreek('pro 24:22').refs).toEqual(['pro 24:22']);
+  });
+});

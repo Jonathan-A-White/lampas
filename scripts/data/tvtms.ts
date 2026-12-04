@@ -293,6 +293,15 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
   { section: 'Dan.3:23--4:3 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Dan.4:1-3', Greek: 'Dan.3:98-100' } },
   // mw-u2w5klk.529: the table's English `Exo.37:28.1` (the second half of 37:28, a sub-verse the English side drops) is the Greek 38:18, which had no Lampas verse
   { section: 'Exo.37:1-37:29', type: 'OneToOne', cells: { 'English KJV': 'Exo.37:28', Greek: 'Exo.38:18' } },
+  // mw-u2w5klk.545: the table has no Pro.24, Pro.29, Pro.30 or Pro.31 section, but the Greek Proverbs sets the Hebrew 30:1-14, 24:23-34, 30:15-31:9 after 24:22 and the Hebrew 31:10-31 after 29:27 (Swete's Proverbs has 29 chapters,
+  // his 24 has 77 verses and his 29 has 49). Read against Swete's verses: his 24:24 ('Τοὺς ἐμοὺς λόγους, υἱέ') is the English 30:1, 24:38 ('Ταῦτα δὲ λέγω ὑμῖν τοῖς σοφοῖς') the English 24:23, 24:50 ('Τῇ βδέλλῃ τρεῖς θυγατέρες')
+  // the English 30:15, 24:69 ('Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ θεοῦ') the English 31:1 and 29:28 ('Γυναῖκα ἀνδρείαν τίς εὑρήσει;') the English 31:10; each run has as many Greek verses as English ones. His 24:23 is a number with no word under it: no Lampas verse.
+  { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'NoVerse', Greek: 'Pro.24:23' } },
+  { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.30:1-14', Greek: 'Pro.24:24-37' } },
+  { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.24:23-34', Greek: 'Pro.24:38-49' } },
+  { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.30:15-33', Greek: 'Pro.24:50-68' } },
+  { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.31:1-9', Greek: 'Pro.24:69-77' } },
+  { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.31:10-31', Greek: 'Pro.29:28-49' } },
 ];
 
 /**
