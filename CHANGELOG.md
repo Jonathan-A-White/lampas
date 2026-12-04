@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.506
+_2026-12-04_
+- Fixed: the verses named at the end of the Tanakh seam note into Matthew can now be tapped to read them.
+
 ## 0.7.504
 _2026-12-04_
 - New: The Bible verses named where the Tanakh's parts are stitched together can be tapped to read the verse in a small pop-up, as with the tutor.
