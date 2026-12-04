@@ -613,7 +613,6 @@ Jos.19:47#18	N-GSF	μάχαιρα		0.80
 Jos.19:47#24	T-ASN	ὁ		0.80	
 Jos.19:47#25	N-ASN	ὄνομα		0.80	
 Jos.19:47#27	N-ASM	Λασεννδάκ		0.80	
-Jos.19:47#30	N-NSM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Jos.19:47#35	N-DSM	Ἐλώμ		0.80	
 Jos.19:47#38	N-DSM	Σαλαμείν	guess	0.40	guess: the model chose outside the candidates
 Jos.19:47#43	T-GSM	ὁ		0.80	
@@ -625,8 +624,6 @@ Jos.19:48#12	P-GPM	αὐτός		0.80
 Jos.19:48#16	P-GPF	αὐτός		0.80	
 Jos.19:48#19	V-AAI-3P	ἐκθλίβω		0.80	
 Jos.19:48#22	N-GSM	Δάν		0.80	
-Jos.19:48#24	N-ASM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
-Jos.19:48#36	N-NPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Jos.19:48#42	V-AAI-3P	θλίβω		0.80	
 Jos.19:48#44	P-GPM	αὐτός		0.80	
 Jos.19:48#45	T-ASN	ὁ		0.80	

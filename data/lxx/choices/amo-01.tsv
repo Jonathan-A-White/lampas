@@ -154,7 +154,6 @@ Amo.2:8#7	N-APN	παραπέτασμα		0.80
 Amo.2:8#9	V-PMP-APN	ἔχω		0.80	
 Amo.2:8#22	P-GPM	αὐτός		0.80	
 Amo.2:9#3	V-AAI-1S	ἐξαίρω		0.80	
-Amo.2:9#5	N-ASM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Amo.2:9#8	P-GPM	αὐτός		0.80	
 Amo.2:9#9	R-GSM	ὅς, ἥ		0.80	
 Amo.2:9#12	N-NSN	ὕψος		0.80	
