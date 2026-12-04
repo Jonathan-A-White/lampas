@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 284,373 words of the shipped chapters, 1012 distinct parsing codes (108 of the gaps below are in no chapter of the New Testament).
 * **257 codes have a table but no cell for the form** (2,979 words), 90 have a cell in another table than the one the word sheet shows (8,152 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (72,502 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 2125 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 2124 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -457,9 +457,9 @@ None.
 | Γαβαά | 29 | Γαβαὰ (Γαβαά) Jdg 19:13 |
 | γίγνομαι | 29 | Γενηθήτωσαν (γίγνομαι) Gen 1:14 |
 | Καάθ | 29 | Καὰθ (Καάθ) Gen 46:11 |
+| Νεφθαλεί | 29 | Νεφθαλεί, (Νεφθαλεί) Gen 49:21 |
 | Ἑσεβών | 28 | Ἑσεβὼν (Ἑσεβών) Deu 1:4 |
 | Καδής | 28 | Καδὴς (Καδής) Jos 14:6 |
-| Νεφθαλεί | 28 | Νεφθαλεί, (Νεφθαλεί) Exo 1:4 |
 | Ναυή | 27 | Ναυὴ (Ναυή) Exo 33:11 |
 | Χαλέβ | 27 | Χαλὲβ (Χαλέβ) Num 13:7 |
 | Ἀβιμέλεχ | 26 | Ἀβιμέλεχ (Ἀβιμέλεχ) Gen 20:2 |
@@ -507,6 +507,7 @@ None.
 | Κεειλά | 14 | Κεειλά, (Κεειλά) 1sa 23:1 |
 | Λαχείς | 14 | Λαχείς· (Λαχείς) Jos 10:33 |
 | Φεινεές | 14 | Φεινεὲς (Φεινεές) Num 25:7 |
+| Ἀβειγαία | 13 | Ἀβειγαίᾳ (Ἀβειγαία) 1sa 25:14 |
 | ἀρνός | 13 | ἄρνα (ἀρνός) Exo 23:19 |
 | Βαιθσάμυς | 13 | Βαιθσάμυς (Βαιθσάμυς) 1sa 6:13 |
 | Δαγών | 13 | Δαγὼν (Δαγών) 1sa 5:3 |
@@ -528,7 +529,6 @@ None.
 | Σεδράχ | 12 | Σεδράχ, (Σεδράχ) Dan 1:7 |
 | Σηλώ | 12 | Σηλὼ (Σηλώ) Jos 21:2 |
 | Ὥρ | 12 | Ὣρ (Ὥρ) Exo 17:10 |
-| Ἀβειγαία | 11 | Ἀβειγαίᾳ (Ἀβειγαία) 1sa 25:14 |
 | Ἀραβά | 11 | Ἀραβὰ (Ἀραβά) Jos 12:8 |
 | Ἀροήρ | 11 | Ἀροήρ, (Ἀροήρ) Deu 2:29 |
 | ἄρσην | 11 | ἄρσην, (ἄρσην) Gen 17:14 |
@@ -575,7 +575,7 @@ None.
 | Καϊνάν | 9 | Καινὰν (Καϊνάν) Gen 5:12 |
 | κατά-σκέπτομαι | 9 | κατεσκεψάμην (κατά-σκέπτομαι) Ecc 2:3 |
 
-…and 1975 more.
+…and 1974 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
