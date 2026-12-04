@@ -545,6 +545,8 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     }
     // the acute on the last syllable (a Hebrew name Swete writes with a Greek ending: Ἰαβείς, Ἀγχούς, Λαχείς), not a circumflex (Μωσῆς, Ἐλιοῦς: a Greek name, declined)
     for (const c of indeclinableSReadings(f)) if (!c.morph.startsWith('N-NS')) out.push(c);
+    // the genitive of a name in -ών (Σαλωμῶντος of Σαλωμών, Pro.1:1#2; story mw-u2w5klk.562): -ῶντος, the stem's -ωντ- dropped before the nominative's -ν
+    if (/ῶντος$/u.test(f) && [...f].length > 6) add(`${f.slice(0, -5)}ών`, 'N-GSM');
   } else if (itisParts(f)) {
     // a name in -ίτης or -ίτις (Γαλααδείτης, Γαλααδείτις): the plural nominative and vocative in -ῖται, the accusative in -ῖτιν, the dative in -ίτιδι, the genitive plural in -ειτῶν (Γαβαωνεῖται, Βασανεῖτιν, Σουμανείτιδι, Μωαβειτῶν)
     const { stem, end } = itisParts(f) as NonNullable<ReturnType<typeof itisParts>>;
