@@ -14,7 +14,7 @@ import { knownChaptersOf } from '../../scripts/lxx/release';
  * reader and marked so in each file.
  */
 const CHAPTERS = [
-  { chapter: 'Jhn.1', words: 829, pending: 155 },
+  { chapter: 'Jhn.1', words: 829, pending: 154 },
   { chapter: 'Rom.8', words: 652, pending: 143 },
 ];
 
