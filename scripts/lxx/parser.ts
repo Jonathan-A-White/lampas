@@ -669,6 +669,23 @@ export function nameOtherGender(form: string, have: ReadonlyArray<{ lemma: strin
   return out;
 }
 
+/**
+ * A gentilic read as an adjective, offered as the noun too (story mw-u2w5klk.542: Ἀμορραῖος A-GPM, Jos.2:10#26 τῶν Ἀμορραίων, is the man's name for his people): from a candidate `have` with a capital
+ * lemma in -ος and a masculine adjective parsing, the same case and number as a noun (N-GPM); none for a feminine or neuter reading, an uncapitalised lemma, or a noun reading `have` already has.
+ * The caller says the capital is mid-clause and written so everywhere (a capital that only opens a clause says nothing).
+ */
+export function nameFromAdjective(have: ReadonlyArray<{ lemma: string; morph: string }>): Array<{ lemma: string; morph: string }> {
+  const owned = new Set(have.map((c) => `${bareOf(c.lemma)}|${isCapital(c.lemma)}|${c.morph}`));
+  const out: Array<{ lemma: string; morph: string }> = [];
+  for (const c of have) {
+    if (!isCapital(c.lemma) || !/^A-[NGDAV][SP]M$/.test(c.morph) || !bareOf(c.lemma).endsWith('οσ')) continue;
+    const morph = `N${c.morph.slice(1)}`;
+    if (owned.has(`${bareOf(c.lemma)}|true|${morph}`) || out.some((o) => o.lemma === c.lemma && o.morph === morph)) continue;
+    out.push({ lemma: c.lemma, morph });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- the cases a preposition governs (story mw-u2w5klk.27)
 
 const PARTICIPLE_CASE = /^V-[^-]*P-([NGDAV])[SP][MFN]/;

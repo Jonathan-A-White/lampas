@@ -42,7 +42,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, nameBesideMorpheus, nameOtherGender, type Candidate, type Parser } from './parser';
+import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, nameBesideMorpheus, nameFromAdjective, nameOtherGender, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -935,6 +935,10 @@ export function completeReadings(
       const parserName = candidates.some((c) => isCapital(c.lemma) && c.source !== 'morpheus' && c.source !== 'form');
       const owed = parserName ? nameOtherGender(form, candidates) : context.lowerCase?.(form) ? [] : nameBesideMorpheus(form, candidates);
       for (const n of owed) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
+    }
+    // a gentilic the lexicon or Morpheus reads as an adjective (story mw-u2w5klk.542: Ἀμορραίων as Ἀμορραῖος A-GPM) is the noun for the man too: the capital mid-clause says so, and the masculine noun is offered beside the adjective
+    if (parser && context.capital?.(word.ref) && !context.lowerCase?.(form) && candidates.every((c) => /^(N-|A-|ADV)/.test(c.morph))) {
+      for (const n of nameFromAdjective(candidates)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
     // a name Morpheus reads only as a lower-case noun it makes up (story mw-u2w5klk.519: Job.42:17#56 Ζάρε as ζάρος N-VSM, a lemma neither TBESG nor the New Testament has): the capital in mid-clause says a name, and its ending is
     // none a rule reads (-ε after a consonant with the accent earlier, a vocative's or an imperative's in Greek), so the form is the name's own lemma in every case of every gender, beside Morpheus's
