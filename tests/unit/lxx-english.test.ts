@@ -7,9 +7,9 @@ import { carriedAsGreek, parseUsfm } from '../../scripts/data/lxx2012';
 import { LXX2012_SPLITS, TVTMS_RAW, buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
 import { usfmFileOf } from '../../scripts/data/lxx2012';
 import { lxxRawData } from '../support/lxx-real-data';
-import { bookReport, formatLine } from '../../scripts/lxx/english';
+import { bookReport, formatLine, exists } from '../../scripts/lxx/english';
 import { sweteVerses, verseSetGaps, formatGap } from '../../scripts/lxx/versesets';
-import { aloneNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
+import { lampasVerseNumbers, aloneNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
 
 const fixture = (name: string): string => readFileSync(`tests/fixtures/lxx/${name}`, 'utf8');
 const gen = parseUsfm(fixture('lxx2012-gen-1.usfm'));
@@ -833,5 +833,27 @@ describe('a range that ends at a sub-verse (Exo.37:24-28.0, mw-u2w5klk.546)', ()
     const real = buildMaps(parseTvtms(readFileSync(`${lxxRawData().rawDir}/${TVTMS_RAW}`, 'utf8')));
     expect(real.toGreek('exo 37:24').refs).toEqual(['exo 38:17']);
     expect(real.problems.filter((p) => p.includes('Exo.37:24-28.0'))).toEqual([]);
+  });
+});
+
+// mw-u2w5klk.550: the index's count is the number of verses, not the last verse number: Nehemiah 7 has 72 verses ending at 7:73 (no 7:68)
+describe("a Lampas chapter with a skipped verse number (Neh 7, mw-u2w5klk.550)", () => {
+  const lampas = { neh: [11, 20, 39, 42, 32, 19, 72] };
+  it('has the last verse 7:73 and not the lacking 7:68', () => {
+    expect(exists(lampas, 'neh 7:73')).toBe(true);
+    expect(exists(lampas, 'neh 7:68')).toBe(false);
+    expect(exists(lampas, 'neh 7:74')).toBe(false);
+    expect(exists(lampas, 'neh 7:67')).toBe(true);
+  });
+  it('lists the verse numbers of the chapter without the lacking one', () => {
+    const numbers = lampasVerseNumbers(lampas, 'neh', 7);
+    expect(numbers).toHaveLength(72);
+    expect(numbers[numbers.length - 1]).toBe(73);
+    expect(numbers).not.toContain(68);
+    expect(lampasVerseNumbers(lampas, 'neh', 6)).toHaveLength(19);
+  });
+  it('leaves a chapter that lacks nothing as it was', () => {
+    expect(exists(lampas, 'neh 6:19')).toBe(true);
+    expect(exists(lampas, 'neh 6:20')).toBe(false);
   });
 });

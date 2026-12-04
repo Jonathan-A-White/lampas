@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Verse } from '../src/data/chapter';
 import { pairVerses } from '../src/reader/split/splitPairing';
-import { lampasCodeOf, lampasRefs, type LampasVerses } from './data/lxxChapter';
+import { lampasCodeOf, lampasRefs, lampasVerseNumbers, type LampasVerses } from './data/lxxChapter';
 import { buildMaps, ensureTvtms, parseTvtms, type TvtmsMaps } from './data/tvtms';
 import { OLD_TESTAMENT } from './lxx/report';
 import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, pinnedPath } from './lxx/sources';
@@ -55,8 +55,8 @@ export function sweepBook(code: string, name: string, greek: ReadonlyMap<number,
       for (const at of new Set(refs.map((r) => r.chapter))) dock[at - 1]?.push(stub);
     }
   }
-  counts.forEach((count, i) => {
-    const rows = pairVerses(Array.from({ length: count }, (_, k) => k + 1), dock[i], lampas, i + 1);
+  counts.forEach((_count, i) => {
+    const rows = pairVerses(lampasVerseNumbers(lampasCounts, lampas, i + 1), dock[i], lampas, i + 1);
     const missing = rows.filter((row) => row.kind === 'missing').length;
     sweep.lampasUnpaired += missing;
     if (missing > 0) sweep.chapters.push([i + 1, missing]);
