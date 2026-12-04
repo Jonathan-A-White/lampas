@@ -349,6 +349,7 @@ export const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
     ['κατά-κεντάω', 'κατά-κεντέω'],
     ['ἐκ-λίζω', ''],
     ['ἐπαραρίσκω', ''],
+    ['κριθάω', ''],
     ['ἐκ-λίσσομαι', ''],
     ['ἐν-πιμπλάω', 'ἐμπίμπλημι'],
     ['ἀνά-ἀφαιρέω', 'ἀναφαιρέω'],
@@ -543,9 +544,9 @@ export const CACHE_HEADER = ['form', 'analyses'];
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
  * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again (`npm run lxx:morpheus-check -- --all` rebuilds every host's stale cache; run it on each host after the landing, then `npm run lxx:align`, whose book reports record the mapping). 1 is every file made
- * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494). 7 leaves the unaugmented -θητε reading out where its verb does not begin as the form does (ἐφορεύω for ἐπορεύθητε, story mw-u2w5klk.436). 8 leaves out ἐπαραρίσκω, a verb Morpheus offers beside ἐπαίρω for every aorist passive of it, which the two-letter guard of 7 keeps (story mw-u2w5klk.517).
+ * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494). 7 leaves the unaugmented -θητε reading out where its verb does not begin as the form does (ἐφορεύω for ἐπορεύθητε, story mw-u2w5klk.436). 8 leaves out ἐπαραρίσκω, a verb Morpheus offers beside ἐπαίρω for every aorist passive of it, which the two-letter guard of 7 keeps (story mw-u2w5klk.517). 9 leaves out κριθάω, "to be barley-fed", a verb Morpheus offers beside κρίνω for κρίθητε and the other passive and future forms of κρίνω, which no Septuagint form wants (story mw-u2w5klk.541).
  */
-export const MAPPING_VERSION = 8;
+export const MAPPING_VERSION = 9;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */

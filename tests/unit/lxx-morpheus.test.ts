@@ -256,6 +256,12 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
       expect(mapped('V e)pai/rw  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass', 'ἐπάρθητε')).toEqual([nfc('ἐπαίρω/V-APM-2P')]);
     });
 
+    it('κριθάω, "to be barley-fed", is no reading of κρίθητε beside κρίνω (no Septuagint form wants it; mw-u2w5klk.541)', () => {
+      expect(mapped('V kriqa/w  pres ind act 2nd pl⇥⇥⇥aw_pr', 'κρίθητε')).toBe('unmapped');
+      expect(mapped('V kriqa/w  pres imptv act 2nd pl⇥⇥⇥aw_pr', 'κρίθητε')).toBe('unmapped');
+      expect(mapped('V kri/nw  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass', 'κρίθητε')).toEqual([nfc('κρίνω/V-APM-2P')]);
+    });
+
     it('a name Morpheus lists as a plural (-pl) is the name: Ἀστάρτη, not Ἀστάρτη-πλ', () => {
       expect(mapped('N *)asta/rth-pl  fem dat pl⇥⇥⇥h_hs', 'Ἀστάρταις')).toEqual([nfc('Ἀστάρτη/N-DPF')]);
     });
