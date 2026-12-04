@@ -493,7 +493,20 @@ function compoundOf(lexicon: Lexicon, prefix: string, base: string): string | un
 }
 
 /** The nth reading of a verb TBESG has with these bare letters, as its NFC lemma; undefined when TBESG has no such verb. */
-const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.get(bare)?.find((e) => e.pos.includes('V'))?.lemma;
+const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.get(bare)?.find(isVerbEntry)?.lemma;
+
+/** A verb's lemma as TBESG writes it: -ω, -ῶ, -μι, -μαι. */
+const VERB_LEMMA_ENDING = /(ω|ῶ|μι|μαι)$/u;
+
+/**
+ * Whether a TBESG row is a verb: its part of speech says so, or it gives none (ὑπεροράω, ἀπορρέω, καταπίμπρημι, ἀπασπάζομαι: about two hundred rows are
+ * STEPBible's LSJ-derived entries, written without one) and its lemma ends as a verb's does, which a comparative adverb in -ω (ἐξωτέρω) is told from (mw-u2w5klk.526).
+ */
+function isVerbEntry(e: LexEntry): boolean {
+  if (e.pos) return e.pos.includes('V');
+  const bare = bareOf(e.lemma);
+  return VERB_LEMMA_ENDING.test(e.lemma.normalize('NFC')) && !/(τερω|τατω)$/.test(bare);
+}
 
 
 const VOWEL_LETTERS = 'αεηιουω';
@@ -554,7 +567,7 @@ function augmentIndex(lexicon: Lexicon): Map<string, string[]> {
   const index = new Map<string, string[]>();
   for (const [bare, entries] of lexicon) {
     const m = /^(.+)([εαο])ω$/.exec(bare);
-    const entry = entries.find((e) => e.pos.includes('V'));
+    const entry = entries.find(isVerbEntry);
     if (!m || !entry) continue;
     for (const stem of augmentedStems(m[1])) {
       const key = `${m[2]}|${stem}`;
@@ -1186,7 +1199,7 @@ function joinedCompound(lemma: string, lexicon: Lexicon): string | undefined {
     const found = new Set<string>();
     for (const [key, entries] of lexicon) {
       if (!wanted.has(key.replace(ending, ''))) continue;
-      for (const e of entries) if (e.pos.includes('V') && !e.contracted) found.add(e.lemma);
+      for (const e of entries) if (isVerbEntry(e) && !e.contracted) found.add(e.lemma);
     }
     if (found.size === 1) return [...found][0];
     if (found.size > 1) return undefined;
