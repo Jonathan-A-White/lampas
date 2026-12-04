@@ -27,7 +27,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.1:3#25	N-NSM	Ἠλεί		0.80	
 1Sa.1:3#30	P-GSM	αὐτός		0.80	
 1Sa.1:3#31	N-NSM	Ὁφνεί		0.80	
-1Sa.1:3#33	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+1Sa.1:3#33	N-NSM	Φεινεές		0.80	
 1Sa.1:3#34	N-NPM	ἱερεύς		0.80	
 1Sa.1:4#6	N-NSM	Ἐλκανά		0.80	
 1Sa.1:4#10	N-DSF	Φεννάνα	guess	0.40	guess: the model answered with no candidates
@@ -349,7 +349,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.2:34#5	N-NSN	σημεῖον		0.80	
 1Sa.2:34#6	R-NSN	ὅς, ἥ		0.80	
 1Sa.2:34#14	N-ASM	Ὁφνεί		0.80	
-1Sa.2:34#16	N-ASM	Φινεές	guess	0.40	guess: the model answered with no candidates
+1Sa.2:34#16	N-ASM	Φεινεές		0.80	
 1Sa.2:34#20	V-FNI-3P	ἀποθνήσκω		0.80	
 1Sa.2:35#2	V-FAI-1S	ἀνίστημι		0.80	
 1Sa.2:35#3	F-1DSM	ἐμαυτοῦ		0.80	
@@ -499,7 +499,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.4:4#14	N-GPM	χερουβίμ		0.80	
 1Sa.4:4#19	N-GSM	Ἠλεί		0.80	
 1Sa.4:4#23	N-NSM	Ὁφνεί		0.80	
-1Sa.4:4#25	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+1Sa.4:4#25	N-NSM	Φεινεές		0.80	
 1Sa.4:5#13	N-NSM	Ἰσραήλ		0.80	
 1Sa.4:6#8	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 1Sa.4:6#11	I-NSF	τίς		0.80	
@@ -524,7 +524,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.4:11#8	N-GSM	Ἠλεί		0.80	
 1Sa.4:11#9	V-2AAI-3P	ἀποθνήσκω		0.80	
 1Sa.4:11#10	N-NSM	Ὁφνεί		0.80	
-1Sa.4:11#12	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+1Sa.4:11#12	N-NSM	Φεινεές		0.80	
 1Sa.4:12#4	A-NSM	Ἰεμειναῖος	guess	0.40	guess: the model answered with no candidates
 1Sa.4:12#11	N-ASF	Σηλώμ		0.80	
 1Sa.4:12#17	T-NPN	ὁ		0.80	
@@ -566,7 +566,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.4:18#30	A-NSM	βαρύς		0.80	
 1Sa.4:18#37	N-APN	ἔτος		0.80	
 1Sa.4:19#3	P-GSM	αὐτός		0.80	
-1Sa.4:19#5	N-GSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+1Sa.4:19#5	N-GSM	Φεινεές		0.80	
 1Sa.4:19#6	V-2RAP-NSF	συλλαμβάνω		0.80	
 1Sa.4:19#14	V-API-3S	λαμβάνω	guess	0.40	guess: the model answered with no candidates
 1Sa.4:19#34	V-2API-3P	ἐπιστρέφω	unsure	0.50	model: unsure

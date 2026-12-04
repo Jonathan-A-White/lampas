@@ -7,7 +7,7 @@ Amo.1:1#12	N-GSF	Ἱερουσαλήμ		0.80
 Amo.1:1#17	N-GSM	Ἰουδά	unsure	0.50	model: unsure
 Amo.1:1#21	N-GSM	Ἰεροβοάμ		0.80	
 Amo.1:1#22	T-GSM	ὁ		0.80	
-Amo.1:1#23	N-GSM	Ἰωάς	guess	0.40	guess: the model answered with no candidates
+Amo.1:1#23	N-GSM	Ἰωάς		0.80	
 Amo.1:1#25	N-GSM	Ἰσραήλ		0.80	
 Amo.1:2#5	N-GSF	Σιών		0.80	
 Amo.1:2#6	V-ADI-3S	φθέγγομαι		0.80	
@@ -169,7 +169,7 @@ Amo.2:10#9	V-2AAI-1S	περιάγω		0.80
 Amo.2:10#14	A-NUI	τεσσαράκοντα	guess	0.40	guess: the model answered with no candidates
 Amo.2:10#15	N-APN	ἔτος		0.80	
 Amo.2:10#20	T-GPM	ὁ		0.80	
-Amo.2:10#21	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
+Amo.2:10#21	A-GPM	Ἀμορραῖος		0.80	
 Amo.2:11#2	V-2AAI-1S	λαμβάνω		0.80	
 Amo.2:11#19	D-NPN	οὗτος	unsure	0.50	model: unsure
 Amo.2:11#21	N-GSM	Ἰσραήλ		0.80	

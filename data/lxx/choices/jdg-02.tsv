@@ -230,7 +230,7 @@ Jdg.6:10#16	R-DPM	ὅς, ἥ		0.80
 Jdg.6:10#22	P-GPM	αὐτός		0.80	
 Jdg.6:11#9	N-ASF	τερέμινθος	guess	0.40	guess: the model answered with no candidates
 Jdg.6:11#12	N-DSF	Ἐφραθά		0.80	
-Jdg.6:11#15	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.6:11#15	N-GSM	Ἰωάς		0.80	
 Jdg.6:11#17	T-GSM	ὁ		0.80	
 Jdg.6:11#18	N-GSM	Ἐσδρεί		0.80	
 Jdg.6:11#20	N-NSM	Γεδεών		0.80	
@@ -364,12 +364,12 @@ Jdg.6:29#10	T-ASN	ὁ		0.80
 Jdg.6:29#11	N-ASN	ῥῆμα		0.80	
 Jdg.6:29#12	D-ASN	οὗτος		0.80	
 Jdg.6:29#20	N-NSM	Γεδεών		0.80	
-Jdg.6:29#22	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.6:29#22	N-GSM	Ἰωάς		0.80	
 Jdg.6:29#24	T-ASN	ὁ		0.80	
 Jdg.6:29#25	N-ASN	ῥῆμα		0.80	
 Jdg.6:29#26	D-ASN	οὗτος		0.80	
 Jdg.6:30#2	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
-Jdg.6:30#8	N-ASM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.6:30#8	N-ASM	Ἰωάς		0.80	
 Jdg.6:30#9	V-2AAM-2S	ἐκφέρω		0.80	
 Jdg.6:30#14	V-2AAM-3S	ἀποθνήσκω		0.80	
 Jdg.6:30#17	T-ASN	ὁ		0.80	
@@ -382,7 +382,7 @@ Jdg.6:30#25	N-ASN	ἄλσος		0.80
 Jdg.6:30#26	T-ASN	ὁ		0.80	
 Jdg.6:30#28	P-DSN	αὐτός		0.80	
 Jdg.6:31#3	N-NSM	Γεδεών		0.80	
-Jdg.6:31#5	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.6:31#5	N-GSM	Ἰωάς		0.80	
 Jdg.6:31#9	R-NPM	ὅς, ἥ		0.80	
 Jdg.6:31#10	V-2AAI-3P	ἐπανίστημι		0.80	
 Jdg.6:31#11	P-DSM	αὐτός		0.80	
@@ -532,7 +532,7 @@ Jdg.7:13#38	V-AAI-3S	ἀναστρέφω		0.80
 Jdg.7:14#4	ADV	πλησίον		0.80	
 Jdg.7:14#5	P-GSM	αὐτός		0.80	
 Jdg.7:14#14	N-GSM	Γεδεών		0.80	
-Jdg.7:14#16	N-GSM	Ἰωάς	guess	0.40	guess: the model chose outside the candidates
+Jdg.7:14#16	N-GSM	Ἰωάς		0.80	
 Jdg.7:14#18	N-GSM	Ἰσραήλ		0.80	
 Jdg.7:14#24	P-GSM	αὐτός		0.80	
 Jdg.7:14#26	N-ASF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates

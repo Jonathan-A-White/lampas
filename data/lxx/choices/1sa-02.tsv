@@ -58,7 +58,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:8#30	V-FAI-2P	ἐξαποστέλλω		0.80	
 1Sa.6:8#33	V-AAM-2P	ἀπελαύνω		0.80	
 1Sa.6:9#6	N-ASN	ὅριον		0.80	
-1Sa.6:9#10	N-ASF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+1Sa.6:9#10	N-ASF	Βαιθσάμυς		0.80	
 1Sa.6:9#27	P-GSM	αὐτός		0.80	
 1Sa.6:9#28	V-RMI-3S	ἅπτω	unsure	0.50	model: unsure
 1Sa.6:9#31	N-NSN	σύμπτωμα	guess	0.40	guess: the model answered with no candidates
@@ -75,7 +75,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:11#14	N-APM	μῦς		0.80	
 1Sa.6:12#2	V-AAI-3P	κατευθύνω		0.80	
 1Sa.6:12#4	N-NPF	βοῦς		0.80	
-1Sa.6:12#10	N-GSF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+1Sa.6:12#10	N-GSF	Βαιθσάμυς		0.80	
 1Sa.6:12#12	N-DSM	τρίβος	unsure	0.50	model: unsure
 1Sa.6:12#13	A-DSM	εἷς		0.80	
 1Sa.6:12#16	V-IAI-3P	κοπιάω		0.80	
@@ -84,8 +84,8 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:12#26	T-GPM	ὁ		0.80	
 1Sa.6:12#27	A-GPM	ἀλλόφυλος		0.80	
 1Sa.6:12#29	PREP	ὀπίσω		0.80	
-1Sa.6:12#33	N-GSF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
-1Sa.6:13#4	N-DSF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+1Sa.6:12#33	N-GSF	Βαιθσάμυς		0.80	
+1Sa.6:13#4	N-DSF	Βαιθσάμυς		0.80	
 1Sa.6:13#5	V-IAI-3P	θερίζω		0.80	
 1Sa.6:13#7	N-GPM	πυρός		0.80	
 1Sa.6:13#9	N-DSF	κοιλάς		0.80	
@@ -93,7 +93,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:13#15	V-2AAI-3P	εἴδω		0.80	
 1Sa.6:13#19	V-API-3P	εὐφραίνω	unsure	0.50	model: unsure
 1Sa.6:14#7	N-GSM	Ὡσηέ		0.80	
-1Sa.6:14#10	N-DSF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+1Sa.6:14#10	N-DSF	Βαιθσάμυς		0.80	
 1Sa.6:14#19	V-PAI-3P	σχίζω		0.80	
 1Sa.6:14#20	T-APN	ὁ		0.80	
 1Sa.6:14#21	N-APN	ξύλον		0.80	
@@ -106,7 +106,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:15#19	N-APN	σκεῦος		0.80	
 1Sa.6:15#20	T-APN	ὁ		0.80	
 1Sa.6:15#21	A-APN	χρύσεος		0.80	
-1Sa.6:15#32	N-GSF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+1Sa.6:15#32	N-GSF	Βαιθσάμυς		0.80	
 1Sa.6:15#34	N-APF	ὁλοκαύτωσις		0.80	
 1Sa.6:15#36	N-APF	θυσία		0.80	
 1Sa.6:16#4	N-NPM	σατράπης		0.80	
@@ -130,10 +130,10 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:18#38	N-GSM	Ὡσηέ		0.80	
 1Sa.6:18#39	T-GSM	ὁ		0.80	
 1Sa.6:18#40	N-GSM	Βαιθσαμυσίτης	guess	0.40	guess: the model answered with no candidates
-1Sa.6:19#10	N-GSF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+1Sa.6:19#10	N-GSF	Βαιθσάμυς		0.80	
 1Sa.6:19#18	P-DPM	αὐτός		0.80	
 1Sa.6:19#23	N-APF	χιλιάς		0.80	
-1Sa.6:20#7	N-GSF	Βαιθσάμυς	guess	0.40	guess: the model answered with no candidates
+1Sa.6:20#7	N-GSF	Βαιθσάμυς		0.80	
 1Sa.6:20#8	I-NSM	τίς		0.80	
 1Sa.6:20#12	T-GSM	ὁ		0.80	
 1Sa.6:20#13	A-GSM	ἅγιος		0.80	

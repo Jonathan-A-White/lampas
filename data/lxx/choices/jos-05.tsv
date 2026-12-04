@@ -404,7 +404,7 @@ Jos.22:13#13	N-GSM	Γάδ		0.80
 Jos.22:13#18	A-ASN	ἥμισυς		0.80	
 Jos.22:13#20	N-GSM	Μανασσῆς		0.80	
 Jos.22:13#23	N-GSM	Γαλαάδ	unsure	0.50	model: unsure
-Jos.22:13#26	N-ASM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.22:13#26	N-ASM	Φεινεές		0.80	
 Jos.22:13#28	N-GSM	Ἐλεάζαρ		0.80	
 Jos.22:13#30	N-GSM	Ἀαρών		0.80	
 Jos.22:14#6	P-GSM	αὐτός		0.80	
@@ -489,7 +489,7 @@ Jos.22:29#30	PREP	πλήν		0.80
 Jos.22:29#34	R-NSN	ὅς, ἥ		0.80	
 Jos.22:29#36	PREP	ἐναντίον		0.80	
 Jos.22:29#39	P-GSM	αὐτός		0.80	
-Jos.22:30#3	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.22:30#3	N-NSM	Φεινεές		0.80	
 Jos.22:30#12	N-GSM	Ἰσραήλ		0.80	
 Jos.22:30#13	R-NPM	ὅς, ἥ		0.80	
 Jos.22:30#16	P-GSM	αὐτός		0.80	
@@ -499,7 +499,7 @@ Jos.22:30#29	T-NSN	ὁ		0.80
 Jos.22:30#30	A-NSN	ἥμισυς		0.80	
 Jos.22:30#32	N-GSM	Μανασσῆς		0.80	
 Jos.22:30#35	P-DPM	αὐτός		0.80	
-Jos.22:31#3	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.22:31#3	N-NSM	Φεινεές		0.80	
 Jos.22:31#8	N-GSM	Ῥουβήν		0.80	
 Jos.22:31#12	N-GSM	Γάδ		0.80	
 Jos.22:31#14	T-DSM	ὁ	unsure	0.50	model: unsure
@@ -510,7 +510,7 @@ Jos.22:31#29	N-ASF	πλημμέλεια		0.80
 Jos.22:31#32	V-ADI-2P	ῥύομαι		0.80	
 Jos.22:31#35	N-GSM	Ἰσραήλ		0.80	
 Jos.22:32#2	V-AAI-3S	ἀποστρέφω		0.80	
-Jos.22:32#3	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.22:32#3	N-NSM	Φεινεές		0.80	
 Jos.22:32#12	N-GSM	Ῥουβήν		0.80	
 Jos.22:32#17	N-GSM	Γάδ		0.80	
 Jos.22:32#20	T-GSN	ὁ		0.80	
