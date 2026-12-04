@@ -13,6 +13,15 @@ export const LOADED_HOST_SCALE = 2;
 export const ASYNC_WAIT_MS = PRESET_ASYNC_WAIT_MS * LOADED_HOST_SCALE;
 
 /**
+ * The testTimeout of a step file whose one step is a long chain: a run of writes that every drawn Settings row re-reads over fake-indexeddb (languages.steps.tsx: 30 s alone beside one other
+ * file on a calm 8-core host), or a walk of every control of the sheets over a word, some hundred taps (study-this.steps.tsx). In gate part 6 under load (815 s) such a step outran the 40 s
+ * of the preset and the 90 s that languages.steps.tsx set for itself, and passed alone (mw-qtu3zvz.290). A file sets it with `vi.setConfig({ testTimeout: LONG_STEP_TEST_MS })`: the waits
+ * inside the step still fail after one ASYNC_WAIT_MS with nothing moving (tests/support/wait-progress.ts), so this budget is only for a step that is getting on, never a stuck one.
+ * tests/unit/long-step-timeouts.test.ts holds the number and the files.
+ */
+export const LONG_STEP_TEST_MS = 300_000;
+
+/**
  * How long a hook that removes a build's output, runs a build or starts a child process may take (mw-5r3p30.420).
  * vitest's hookTimeout is 10 s: a rmSync of two vite build dirs outran it on a loaded host (load ~5) and failed a whole run.
  * Give such a hook this as its last argument: `afterAll(() => rmSync(dir, { recursive: true, force: true }), HOOK_TIMEOUT_MS)`
