@@ -1562,6 +1562,73 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
     });
   });
 
+  describe('completeReadings: the nominals of the Septuagint listing: an irregular dative plural, the interrogative neuter plural, the comparative plural (mw-u2w5klk.499)', () => {
+    const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['a rule'], ...extra });
+    const row = (n: number, lemma: string, pos: string): string => `G${9600 + n}\tG${9600 + n} =\tG${9600 + n}\t${lemma}\tx\tG:${pos}\tgloss\t`;
+    const lexicon = readTbesg(
+      [
+        ['θυγάτηρ', 'N-F'], ['μήτηρ', 'N-F'], ['πατήρ', 'N-M'], ['ἀνήρ', 'N-M'], ['μυκτήρ', 'N-M'], ['πῆχυς', 'N-M'], ['ἥμισυς', 'A'], ['ἔκθεσις', 'N-F'], ['δύω', 'V'],
+        ['ἥσσων', 'A'], ['πλείων', 'A'], ['σώφρων', 'A'], ['κρείσσων', 'A'],
+      ]
+        .map(([l, p], i) => row(i, l, p))
+        .join('\n'),
+    );
+    const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+    const listed = (form: string, candidates: WordCandidate[] = []): string[] => {
+      const word = { ref: 'x', candidates, notes: candidates.length ? ['not in the New Testament: for the parser'] : [NOTE_NO_CANDIDATE] };
+      return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+    };
+
+    it('reads the dative plural of an irregular stem that drops its vowel: θυγατράσιν (Gen.31:43#33) is θυγάτηρ N-DPF, μητράσιν, πατράσιν, ἀνδράσιν', () => {
+      expect(listed('θυγατράσιν')).toContain(nfc('θυγάτηρ N-DPF'));
+      expect(listed('θυγατράσι')).toContain(nfc('θυγάτηρ N-DPF'));
+      expect(listed('μητράσιν')).toContain(nfc('μήτηρ N-DPF'));
+      expect(listed('πατράσιν')).toContain(nfc('πατήρ N-DPM'));
+      expect(listed('ἀνδράσιν')).toContain(nfc('ἀνήρ N-DPM'));
+    });
+
+    it('reads the dative plural in -ῆρσιν and in -εσιν of a stem in -υς: μυκτῆρσιν, πήχεσιν, ἡμίσεσιν', () => {
+      expect(listed('μυκτῆρσιν')).toContain(nfc('μυκτήρ N-DPM'));
+      expect(listed('πήχεσιν')).toContain(nfc('πῆχυς N-DPM'));
+      expect(listed('ἡμίσεσιν')).toContain(nfc('ἥμισυς A-DPM'));
+    });
+
+    it('reads the accusative singular of a noun in -σις: ἔκθεσιν is ἔκθεσις N-ASF', () => {
+      expect(listed('ἔκθεσιν')).toContain(nfc('ἔκθεσις N-ASF'));
+    });
+
+    it('does not make a noun of a verb in -σιν: δύσουσιν, nor a dative of a form that is a nominative: θυγάτηρ', () => {
+      expect(listed('δύσουσιν').some((x) => x.includes('N-'))).toBe(false);
+      expect(listed('θυγάτηρ', [cand('θυγάτηρ', 'N-NSF')]).some((x) => x.includes('DP'))).toBe(false);
+    });
+
+    it('gives the interrogative τίνα (Job.23:5#9) its neuter plural accusative, and the indefinite τινά its neuter plural', () => {
+      const got = listed('τίνα', [cand('τίς', 'I-ASM'), cand('τίς', 'I-ASF'), cand('τίς', 'I-NPN'), cand('τίς', 'I-VPN', { support: 0 })]);
+      expect(got).toContain(nfc('τίς I-APN'));
+      expect(got).toEqual(expect.arrayContaining([nfc('τίς I-ASM'), nfc('τίς I-NPN')]));
+      const indefinite = listed('τινὰ', [cand('τις', 'X-ASM'), cand('τις', 'X-ASF')]);
+      expect(indefinite).toEqual(expect.arrayContaining([nfc('τις X-NPN'), nfc('τις X-APN')]));
+      expect(indefinite.some((x) => x.includes('I-'))).toBe(false);
+    });
+
+    it('does not give another form of τίς a neuter plural: τίνος', () => {
+      expect(listed('τίνος', [cand('τίς', 'I-GSM')]).some((x) => x.includes('PN'))).toBe(false);
+    });
+
+    it('reads the plural of a comparative with no candidate: ἥττονες (Job.20:10#5) is ἥσσων A-NPM-C, whichever way the Septuagint doubles its sigma', () => {
+      const got = listed('ἥττονες');
+      expect(got).toEqual(expect.arrayContaining([nfc('ἥσσων A-NPM-C'), nfc('ἥσσων A-NPF-C')]));
+      expect(listed('ἥσσονας')).toContain(nfc('ἥσσων A-APM-C'));
+      expect(listed('κρείττονες')).toContain(nfc('κρείσσων A-NPM-C'));
+      expect(listed('πλείονες')).toContain(nfc('πλείων A-NPM-C'));
+      expect(listed('ἥττους')).toContain(nfc('ἥσσων A-NPM-C'));
+    });
+
+    it('gives a comparative parsing only to a comparative: σώφρονες is σώφρων and not a degree', () => {
+      expect(listed('σώφρονες').some((x) => x.endsWith('-C'))).toBe(false);
+    });
+  });
+
   describe('words already chosen keep their rows', () => {
     const pendingOf = (ref: string, lemma: string, morph: string) => ({ ref, candidates: [{ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['a rule'] }], notes: ['not in the New Testament: for the parser'] });
 
