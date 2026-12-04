@@ -703,6 +703,15 @@ describe('Morpheus’s perfects, and Morpheus asked about a form with one thin c
       expect(weighMorpheus(lone, { analyses: [m('εξαρτάω', 'V-IAI-3S')], unmapped: 1 })).toBeUndefined();
     });
 
+    it('keeps Morpheus’s common word when the rule’s candidate is a name of the same letters and parsing (the name Βλάστος N-GSM is not βλαστός N-GSM), and his name is still the common word’s reading', () => {
+      const name = [rule('Βλάστος', 'N-GSM')];
+      const got = weighMorpheus(name, { analyses: [m('βλαστός', 'N-GSM'), m('βλαστός', 'N-DSM')], unmapped: 0 })!;
+      expect(got.note).toBe(NOTE_MORPHEUS_BESIDE);
+      expect(shown(got.candidates)).toEqual(['Βλάστος N-GSM', 'βλαστός N-GSM/morpheus+', 'βλαστός N-DSM/morpheus+']);
+      // the other way, Morpheus's name reads what the common word's rule reads
+      expect(weighMorpheus([rule('βλαστός', 'N-GSM')], { analyses: [m('Βλάστος', 'N-GSM')], unmapped: 0 })).toBeUndefined();
+    });
+
     it('sets the rule’s candidate aside for Morpheus’s readings when Morpheus knows the form whole and shares neither its lemma nor its parsing (ἐξῆρται)', () => {
       const lone = [rule('ἐξαρτάω', 'V-IAI-3S'), rule('ἐξαρτάω', 'V-IAI-3S', { beside: true })];
       const got = weighMorpheus(lone, { analyses: [m('ἐξαίρω', 'V-RMI-3S'), m('ἐξαίρω', 'V-RPI-3S')], unmapped: 0 })!;
