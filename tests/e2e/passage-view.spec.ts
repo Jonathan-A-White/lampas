@@ -134,7 +134,7 @@ test('Read it aloud: the reading check for the passage above the one bar', async
 });
 
 test('Listen: Play reads the passage on by itself, lights the verse being read and keeps it in view in the passage box', async ({ page }) => {
-  await honestSpeech(page, { langs: ['en-US', 'el-GR'], msPerWord: 30 });
+  await honestSpeech(page, { langs: ['en-US', 'el-GR'], msPerWord: 100 });
   await start(page);
   await page.locator('[data-heading]', { hasText: HEADING }).getByRole('button').click();
   const view = page.getByRole('region', { name: 'Verse view' });
@@ -144,13 +144,19 @@ test('Listen: Play reads the passage on by itself, lights the verse being read a
   await expect(bar.getByRole('button')).toHaveText(['Pause', 'Restart', 'Stop']);
   await expect(page.locator('.lp-bar')).toHaveCount(0);
   await expect(view.locator('[data-passage-verse="1"][data-reading]')).toHaveCount(1);
-  // it moves verse to verse by itself; the verse lit starts inside the box (a verse taller than the box has its top at the box's top)
+  // it moves verse to verse by itself; the verse lit starts inside the box (a verse taller than the box has its top at the box's top). The reading goes on while the spec looks, so a look
+  // taken on a loaded host found the verse it waited for already read past (verse 8 lit, then no verse lit at all, for 30 s: mw-fnvjof.17.397): the spec holds the reading with Pause the
+  // moment a verse at or past the one it wants is lit, reads the box and that verse while it stands still, and lets it go on with Resume.
   const box = view.locator('[data-passage-box]');
+  const litNow = () => page.evaluate(() => Number(document.querySelector('[data-passage-box] [data-passage-verse][data-reading]')?.getAttribute('data-passage-verse') ?? 0));
+  const speaking = page.getByRole('region', { name: 'Speaking', exact: true });
   for (const n of [4, 8, 11]) {
-    const lit = view.locator(`[data-passage-verse="${n}"][data-reading]`);
-    await expect(lit).toHaveCount(1, { timeout: 60_000 });
-    // the box moves to the verse after the mark is on it, so both boxes are read again until the verse starts inside the box (one look, taken the moment the mark showed, read the box
-    // before its scroll arrived on a loaded host: inner.y -2 against a box at 86, mw-fnvjof.17.224)
+    await expect.poll(litNow, { message: `verse ${n} or a later one is lit`, timeout: 60_000 }).toBeGreaterThanOrEqual(n);
+    await speaking.getByRole('button', { name: 'Pause', exact: true }).click();
+    await expect(speaking.getByRole('button', { name: 'Resume', exact: true })).toBeVisible();
+    // held: the verse that was lit stays lit, and the box moves to it after the mark is on it, so both boxes are read again until the verse starts inside the box (one look, taken the
+    // moment the mark showed, read the box before its scroll arrived on a loaded host: inner.y -2 against a box at 86, mw-fnvjof.17.224)
+    const lit = view.locator('[data-passage-verse][data-reading]');
     await untilSettled(
       async () => ({ outer: await box.boundingBox(), inner: (await lit.count()) === 1 ? await lit.boundingBox() : null }),
       ({ outer, inner }) => {
@@ -160,8 +166,10 @@ test('Listen: Play reads the passage on by itself, lights the verse being read a
         if (inner.height <= outer.height && inner.y + inner.height > outer.y + outer.height + 1) return 'the verse ends below the box';
         return null;
       },
-      { message: `verse ${n} is lit and in view in the passage box` },
+      { message: `verse ${n} or a later one is lit and in view in the passage box` },
     );
+    await speaking.getByRole('button', { name: 'Resume', exact: true }).click();
+    await expect(speaking.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
   }
   await shot(page, 'passage-view-listening');
   // the end of the passage: it stops by itself and offers Play again
