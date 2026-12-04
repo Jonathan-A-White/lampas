@@ -313,7 +313,7 @@ Num.25:6#6	N-GSM	Ἰσραήλ		0.80
 Num.25:6#11	P-GSM	αὐτός		0.80	
 Num.25:6#14	N-ASF	Μαδιανεῖτις	guess	0.40	guess: the model answered with no candidates
 Num.25:6#15	PREP	ἐναντίον		0.80	
-Num.25:6#16	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.25:6#16	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.25:6#22	N-GSM	Ἰσραήλ		0.80	
 Num.25:6#25	V-IAI-3P	κλαίω		0.80	
 Num.25:7#3	N-NSM	Φεινεές		0.80	
@@ -703,7 +703,7 @@ Num.26:62#22	N-GSM	Ἰσραήλ		0.80
 Num.26:62#26	P-DPM	αὐτός		0.80	
 Num.26:62#29	A-DSN	μέσος		0.80	
 Num.26:62#31	N-GSM	Ἰσραήλ		0.80	
-Num.26:63#5	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.26:63#5	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.26:63#7	N-GSM	Ἐλεάζαρ		0.80	
 Num.26:63#10	R-NPM	ὅς, ἥ		0.80	
 Num.26:63#11	V-ADI-3P	ἐπισκέπτομαι		0.80	
@@ -714,7 +714,7 @@ Num.26:63#22	N-ASF	Ἱεριχώ		0.80
 Num.26:64#3	D-DPM	οὗτος		0.80	
 Num.26:64#7	T-GPM	ὁ		0.80	
 Num.26:64#8	V-RPP-GPM	ἐπισκέπτομαι		0.80	
-Num.26:64#10	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.26:64#10	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.26:64#12	N-GSM	Ἀαρών		0.80	
 Num.26:64#14	V-ADI-3P	ἐπισκέπτομαι		0.80	
 Num.26:64#17	N-GSM	Ἰσραήλ		0.80	

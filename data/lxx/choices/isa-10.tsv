@@ -61,7 +61,7 @@ Isa.63:11#21	T-ASN	ὁ		0.80
 Isa.63:11#22	N-ASN	πνεῦμα		0.80	
 Isa.63:11#23	T-ASN	ὁ		0.80	
 Isa.63:11#24	A-ASN	ἅγιος		0.80	
-Isa.63:12#5	N-ASM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Isa.63:12#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Isa.63:12#10	P-GSM	αὐτός		0.80	
 Isa.63:12#11	V-AAI-3S	κατισχύω		0.80	
 Isa.63:12#12	N-ASN	ὕδωρ, ὕδατος		0.80	

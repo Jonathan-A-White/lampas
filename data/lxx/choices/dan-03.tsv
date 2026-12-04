@@ -485,10 +485,10 @@ Dan.9:7#45	PREP	ἐναντίον		0.80
 Dan.9:9#6	T-NSN	ὁ		0.80	
 Dan.9:9#7	N-NSN	ἔλεος		0.80	
 Dan.9:10#14	R-DSM	ὅς, ἥ		0.80	
-Dan.9:10#17	N-GSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Dan.9:10#17	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Dan.9:11#3	N-NSM	Ἰσραήλ		0.80	
 Dan.9:11#10	T-GSN	ὁ		0.80	
-Dan.9:11#30	N-GSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Dan.9:11#30	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Dan.9:11#31	N-GSM	παῖς		0.80	
 Dan.9:11#36	P-DSM	αὐτός		0.80	
 Dan.9:12#4	T-APN	ὁ		0.80	
@@ -502,7 +502,7 @@ Dan.9:12#24	K-NPN	οἷος		0.80
 Dan.9:12#33	N-DSF	Ἱερουσαλήμ		0.80	
 Dan.9:13#2	T-APN	ὁ		0.80	
 Dan.9:13#3	V-RPP-APN	γράφω		0.80	
-Dan.9:13#6	N-GSM	Μωϋσῆς	guess	0.40	guess: the model answered with no candidates
+Dan.9:13#6	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Dan.9:13#7	A-NPN	πᾶς		0.80	
 Dan.9:13#8	T-NPN	ὁ		0.80	
 Dan.9:13#9	A-NPN	κακός		0.80	

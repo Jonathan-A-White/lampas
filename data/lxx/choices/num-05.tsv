@@ -80,7 +80,7 @@ Num.15:21#7	N-ASN	ἀφαίρεμα		0.80
 Num.15:22#1	CONJ	ὅταν		0.80	
 Num.15:22#3	V-2AAS-2P	διαμαρτάνω		0.80	
 Num.15:22#15	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
-Num.15:23#8	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.15:23#8	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.15:24#9	ADV	ἀκουσίως		0.80	
 Num.15:24#19	A-ASM	ἄμωμος		0.80	
 Num.15:24#21	N-ASN	ὁλοκαύτωμα		0.80	
@@ -182,7 +182,7 @@ Num.16:1#15	N-GSM	Ἐλιάβ		0.80
 Num.16:1#17	N-NSM	Αὒν	guess	0.40	guess: the model answered with no candidates
 Num.16:1#19	N-GSM	Φάλεθ		0.80	
 Num.16:1#21	N-GSM	Ῥουβήν		0.80	
-Num.16:2#4	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.16:2#4	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.16:2#6	N-NPM	ἀνήρ		0.80	
 Num.16:2#9	N-GSM	Ἰσραήλ		0.80	
 Num.16:2#12	A-NPM	διακόσιοι		0.80	
@@ -191,7 +191,7 @@ Num.16:2#15	A-NPM	σύγκλητος	guess	0.40	guess: the model answered with n
 Num.16:2#18	N-NPM	ἀνήρ		0.80	
 Num.16:2#19	A-NPM	ὀνομαστός		0.80	
 Num.16:3#2	PREP	ὀπίσω		0.80	
-Num.16:3#3	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.16:3#3	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.16:3#5	N-GSM	Ἀαρών		0.80	
 Num.16:3#15	A-NPM	ἅγιος		0.80	
 Num.16:3#18	P-DPM	αὐτός		0.80	
@@ -404,7 +404,7 @@ Num.16:40#17	N-GSM	Ἀαρών		0.80
 Num.16:40#19	N-ASN	θυμίαμα		0.80	
 Num.16:40#26	N-NSM	Κορέ		0.80	
 Num.16:40#30	P-GSM	αὐτός		0.80	
-Num.16:40#36	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.16:40#36	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.16:40#37	P-DSM	αὐτός		0.80	
 Num.16:41#5	N-GSM	Ἰσραήλ		0.80	
 Num.16:41#9	N-ASM	Μωϋσῆς, Μωσῆς		0.80	

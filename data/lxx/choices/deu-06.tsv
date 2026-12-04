@@ -564,7 +564,7 @@ Deu.28:67#22	R-APN	ὅς, ἥ		0.80
 Deu.28:67#23	V-FPI-2S	φοβέω		0.80	
 Deu.28:67#31	R-GPN	ὅς, ἥ		0.80	
 Deu.28:68#15	V-FMI-2S	προστίθημι	unsure	0.50	model: unsure
-Deu.29:1#9	N-DSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Deu.29:1#9	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
 Deu.29:1#13	N-GSM	Ἰσραήλ		0.80	
 Deu.29:1#16	N-GSM	Μωάβ		0.80	
 Deu.29:1#17	PREP	πλήν		0.80	

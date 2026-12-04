@@ -442,7 +442,7 @@ Deu.32:43#38	V-PAP-DPM	μισέω		0.80
 Deu.32:43#39	V-FAI-3S	ἀνταποδίδωμι		0.80	
 Deu.32:43#41	V-FAI-3S	ἐκκαθαρίζω		0.80	
 Deu.32:43#47	P-GSM	αὐτός		0.80	
-Deu.32:44#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Deu.32:44#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Deu.32:44#16	N-GSM	Ἰσραήλ		0.80	
 Deu.32:44#27	D-GSM	οὗτος		0.80	
 Deu.32:44#29	T-APN	ὁ		0.80	
@@ -682,7 +682,7 @@ Deu.34:8#9	N-GSM	Μωάβ		0.80
 Deu.34:8#14	N-ASF	Ἱεριχώ		0.80	
 Deu.34:8#16	N-APF	ἡμέρα		0.80	
 Deu.34:8#18	V-API-3P	συντελέω		0.80	
-Deu.34:8#23	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Deu.34:8#23	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Deu.34:9#4	N-GSM	Ναυή		0.80	
 Deu.34:9#8	V-AAI-3S	ἐπιτίθημι		0.80	
 Deu.34:9#13	P-GSM	αὐτός		0.80	
@@ -691,7 +691,7 @@ Deu.34:9#21	N-GSM	Ἰσραήλ		0.80
 Deu.34:9#27	T-DSM	ὁ		0.80	
 Deu.34:9#28	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
 Deu.34:10#7	N-DSM	Ἰσραήλ		0.80	
-Deu.34:10#9	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Deu.34:10#9	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Deu.34:10#14	N-ASN	πρόσωπον		0.80	
 Deu.34:10#16	N-ASN	πρόσωπον		0.80	
 Deu.34:11#2	A-DPN	πᾶς		0.80	

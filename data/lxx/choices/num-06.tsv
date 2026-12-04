@@ -282,7 +282,7 @@ Num.21:3#27	N-ASN	ἀνάθεμα	unsure	0.50	model: unsure
 Num.21:4#2	V-AAP-NPM	ἀπαίρω		0.80	
 Num.21:4#4	N-GSM	Ὥρ		0.80	
 Num.21:4#13	N-GSM	Ἐδώμ		0.80	
-Num.21:5#10	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.21:5#10	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.21:5#13	I-ASN	τίς		0.80	
 Num.21:5#14	D-ASN	οὗτος		0.80	
 Num.21:5#28	N-NSN	ὕδωρ, ὕδατος		0.80	

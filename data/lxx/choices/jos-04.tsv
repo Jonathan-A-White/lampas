@@ -109,7 +109,7 @@ Jos.17:4#4	N-GSM	Ἐλεάζαρ		0.80
 Jos.17:4#8	PREP	ἐναντίον		0.80	
 Jos.17:4#9	N-GSM	Ἰησοῦς		0.80	
 Jos.17:4#11	PREP	ἐναντίον		0.80	
-Jos.17:4#20	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.17:4#20	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.17:4#25	A-DSN	μέσος		0.80	
 Jos.17:4#41	P-GPF	αὐτός		0.80	
 Jos.17:5#5	P-GPM	αὐτός	unsure	0.50	model: unsure
@@ -654,7 +654,7 @@ Jos.19:51#26	N-DSM	Σηλώ		0.80
 Jos.19:51#27	PREP	ἐναντίον		0.80	
 Jos.19:51#39	V-AAN	ἐμβατεύω		0.80	
 Jos.20:2#4	N-GSM	Ἰσραήλ		0.80	
-Jos.20:2#16	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.20:2#16	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.20:3#1	N-ASN	φυγαδευτήριον	unsure	0.50	model: unsure
 Jos.20:3#2	T-DSM	ὁ		0.80	
 Jos.20:3#3	N-DSM	φονευτής		0.80	

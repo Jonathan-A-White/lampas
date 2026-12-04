@@ -570,6 +570,9 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
   } else if (/ῇ$/.test(f)) {
     // the dative of a masculine in -ης (Μωσῇ of Μωσῆς)
     add(`${f.slice(0, -1)}ῆς`, 'N-DSM');
+  } else if (/σεῖ$/.test(f)) {
+    // the dative of a masculine in -σης written as the third declension has it, -εῖ (Μωσεῖ of Μωσῆς, Exo.4:27#9; story mw-u2w5klk.543)
+    add(`${f.slice(0, -2)}ῆς`, 'N-DSM');
   } else if (/ῆ$/.test(f)) {
     // the genitive and the vocative of a masculine in -ης (Μωσῆ of Μωσῆς)
     add(`${f}ς`, 'N-GSM');
@@ -642,6 +645,37 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
     seen.add(k);
     return true;
   });
+}
+
+/**
+ * A name a lexicon has in the dative that its form also reads as the genitive (story mw-u2w5klk.543: Μωυσῆ, Exo.18:1#9, is the lexicon's N-DSM Μωϋσῆς, Μωσῆς, which has the iota subscript of Μωϋσῇ dropped by the accent
+ * stripping): a masculine in -ης whose form ends in a circumflex η with no iota subscript is also its genitive. From a candidate `have` with a capital lemma in -ης and N-DSM, the genitive under the same lemma; none for any
+ * other case, lemma or form. The vocative is Morpheus's.
+ */
+export function nameOtherCase(form: string, have: ReadonlyArray<{ lemma: string; morph: string }>): Array<{ lemma: string; morph: string }> {
+  const d = form.normalize('NFD');
+  if (!/η\u0342$/u.test(d)) return [];
+  const owned = new Set(have.map((c) => `${c.lemma}|${c.morph}`));
+  return have
+    .filter((c) => c.morph === 'N-DSM' && isCapital(c.lemma) && /ησ$/.test(bareOf(c.lemma)) && !owned.has(`${c.lemma}|N-GSM`))
+    .map((c) => ({ lemma: c.lemma, morph: 'N-GSM' }))
+    .filter((c, i, all) => all.findIndex((x) => x.lemma === c.lemma) === i);
+}
+
+/**
+ * The lemma a lexicon lists a name under when the form rules read it under one spelling of it (story mw-u2w5klk.543: TAGNT lists 'Μωϋσῆς, Μωσῆς' and the rule for Μωσῆν says Μωσῆς, a second lemma for the one man): the listed
+ * lemma whose spellings, apart from a diaeresis, hold `lemma`; `lemma` itself for any other. Only a name listed with a capital and two different spellings counts ('Κιλικία, Κιλικία' is one).
+ */
+export function listedLemma(lemma: string, listed: Iterable<string>): string {
+  const plainOf = (s: string): string => s.normalize('NFD').replace(/[\u0308]/g, '').normalize('NFC');
+  const own = plainOf(lemma);
+  for (const entry of listed) {
+    const parts = entry.normalize('NFC').split(', ');
+    if (parts.length < 2 || !isCapital(parts[0])) continue;
+    const spellings = new Set(parts.map(plainOf));
+    if (spellings.size > 1 && spellings.has(own) && entry.normalize('NFC') !== lemma.normalize('NFC')) return entry.normalize('NFC');
+  }
+  return lemma;
 }
 
 /**

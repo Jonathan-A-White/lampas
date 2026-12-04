@@ -192,7 +192,7 @@ Exo.24:1#10	N-NSM	Ἀαρών		0.80
 Exo.24:1#12	N-NSM	Ναδάβ		0.80	
 Exo.24:1#14	N-NSM	Ἀβιούδ		0.80	
 Exo.24:1#19	N-GSM	Ἰσραήλ		0.80	
-Exo.24:2#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.24:2#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.24:2#18	P-GPM	αὐτός		0.80	
 Exo.24:3#8	A-APN	πᾶς		0.80	
 Exo.24:3#9	T-APN	ὁ		0.80	
@@ -259,7 +259,7 @@ Exo.24:12#19	N-APN	πυξίον		0.80
 Exo.24:12#20	T-APN	ὁ		0.80	
 Exo.24:12#21	A-APN	λίθινος		0.80	
 Exo.24:12#30	P-DPM	αὐτός		0.80	
-Exo.24:13#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.24:13#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.24:13#8	P-DSM	αὐτός		0.80	
 Exo.24:13#11	T-ASN	ὁ		0.80	
 Exo.24:13#12	N-ASN	ὄρος		0.80	

@@ -477,7 +477,7 @@ Num.2:34#24	P-GPM	αὐτός		0.80
 Num.2:34#27	N-GPF	πατριά		0.80	
 Num.2:34#28	P-GPM	αὐτός		0.80	
 Num.3:1#5	N-GSM	Ἀαρών		0.80	
-Num.3:1#7	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.3:1#7	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.3:1#13	T-DSM	ὁ		0.80	
 Num.3:1#14	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.3:1#17	N-GSN	Σινᾶ	unsure	0.50	model: unsure

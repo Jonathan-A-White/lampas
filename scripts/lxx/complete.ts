@@ -44,7 +44,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, nameBesideMorpheus, nameFromAdjective, nameOtherGender, type Candidate, type Parser } from './parser';
+import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -972,7 +972,7 @@ export function completeReadings(
     // a name the lexicons or Morpheus read as a common word, or in the one gender a lexicon has it (story mw-u2w5klk.438: Λεία as λεῖος and λεία, Καδής as κάδος, Ἅνναν as Ἄννας N-ASM): the name's own readings of its shape beside them
     if (parser && context.capital?.(word.ref) && candidates.some((c) => !c.source) && candidates.every((c) => /^(N-|A-|ADV)/.test(c.morph))) {
       const parserName = candidates.some((c) => isCapital(c.lemma) && c.source !== 'morpheus' && c.source !== 'form');
-      const owed = parserName ? nameOtherGender(form, candidates) : context.lowerCase?.(form) ? [] : nameBesideMorpheus(form, candidates);
+      const owed = parserName ? [...nameOtherGender(form, candidates), ...nameOtherCase(form, candidates)] : context.lowerCase?.(form) ? [] : nameBesideMorpheus(form, candidates);
       for (const n of owed) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
     // a gentilic the lexicon or Morpheus reads as an adjective (story mw-u2w5klk.542: Ἀμορραίων as Ἀμορραῖος A-GPM) is the noun for the man too: the capital mid-clause says so, and the masculine noun is offered beside the adjective
@@ -986,6 +986,15 @@ export function completeReadings(
       const lemma = form.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
       for (const n of formNameCandidates(lemma)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
+    // a name the lexicon lists under two spellings ('Μωϋσῆς, Μωσῆς') is one lemma, whichever spelling a form rule read it under (story mw-u2w5klk.543: Μωσῆν, Μωσεῖ): the lexicon's lemma
+    if (parser && candidates.some((c) => c.source === 'form')) {
+      const names = twoSpellingNames(parser.ntPos);
+      if (names.length > 0) {
+        for (const c of candidates) if (c.source === 'form' && isCapital(c.lemma)) c.lemma = listedLemma(c.lemma, names);
+        const seen = new Set<string>();
+        candidates.splice(0, candidates.length, ...candidates.filter((c) => !seen.has(`${c.lemma}|${c.morph}`) && !!seen.add(`${c.lemma}|${c.morph}`)));
+      }
+    }
     // a form in -οσαν is the second aorist's -ον with the third person's -σαν (εἴποσαν: εἶπον), not the first aorist of a verb the ending rules make up from its stem (ἐπόζω, supported 32 times to εἶπον's 6): the second aorist reading first (story mw-u2w5klk.439)
     // and Morpheus's own first aorist third plural (ὤμοσαν: ὄμνυμι, ahead of the nouns ὠμός and ὦμος the rules guess, Gen.21:31#13) leads too (story mw-u2w5klk.516)
     if (/οσαν$/u.test(bareOf(form))) {
@@ -996,6 +1005,14 @@ export function completeReadings(
     return junkReadings(madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
   });
 }
+
+/** The names the New Testament lists under two or more spellings ('Μωϋσῆς, Μωσῆς', TAGNT's lemma), of a parser's ntPos; read once for each. */
+const TWO_SPELLINGS = new WeakMap<object, string[]>();
+const twoSpellingNames = (ntPos: ReadonlyMap<string, unknown>): string[] => {
+  let names = TWO_SPELLINGS.get(ntPos);
+  if (!names) TWO_SPELLINGS.set(ntPos, (names = [...ntPos.keys()].filter((l) => l.includes(', '))));
+  return names;
+};
 
 /** A reflexive's person is its lemma's: σεαυτοῦ is the second person (F-2), ἐμαυτοῦ the first. ἑαυτοῦ is every person in the plural and is left alone. By NFC lemma. */
 const REFLEXIVE_PERSON: ReadonlyMap<string, string> = new Map([['σεαυτοῦ', '2'], ['σαυτοῦ', '2'], ['ἐμαυτοῦ', '1']].map(([l, p]) => [l.normalize('NFC'), p]));

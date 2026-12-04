@@ -254,7 +254,7 @@ Deu.4:46#15	T-GPM	ὁ		0.80
 Deu.4:46#16	A-GPM	Ἀμορραῖος		0.80	
 Deu.4:46#18	V-IAI-3S	κατοικέω		0.80	
 Deu.4:46#20	N-DSF	Ἑσεβών	unsure	0.50	model: unsure
-Deu.4:46#23	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Deu.4:46#23	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Deu.4:46#27	N-GSM	Ἰσραήλ		0.80	
 Deu.4:46#28	V-2AAP-GPM	ἐξέρχομαι		0.80	
 Deu.4:46#29	P-GPM	αὐτός		0.80	
