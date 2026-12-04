@@ -42,7 +42,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { formNameReadings, hebrewNameReadings, isCapital, nameBesideMorpheus, nameOtherGender, type Candidate, type Parser } from './parser';
+import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, nameBesideMorpheus, nameOtherGender, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -935,6 +935,13 @@ export function completeReadings(
       const parserName = candidates.some((c) => isCapital(c.lemma) && c.source !== 'morpheus' && c.source !== 'form');
       const owed = parserName ? nameOtherGender(form, candidates) : context.lowerCase?.(form) ? [] : nameBesideMorpheus(form, candidates);
       for (const n of owed) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
+    }
+    // a name Morpheus reads only as a lower-case noun it makes up (story mw-u2w5klk.519: Job.42:17#56 Ζάρε as ζάρος N-VSM, a lemma neither TBESG nor the New Testament has): the capital in mid-clause says a name, and its ending is
+    // none a rule reads (-ε after a consonant with the accent earlier, a vocative's or an imperative's in Greek), so the form is the name's own lemma in every case of every gender, beside Morpheus's
+    if (parser && context.capital?.(word.ref) && isCapital(form) && !context.lowerCase?.(form) && formNameReadings(form).length === 0 && [...form.normalize('NFC')].length >= 3 && /^[\p{Script=Greek}]+$/u.test(form.normalize('NFC'))
+      && candidates.length > 0 && candidates.every((c) => c.source === 'morpheus' && c.morph.startsWith('N-') && !isCapital(c.lemma) && !knownLemma(c.lemma, parser))) {
+      const lemma = form.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
+      for (const n of formNameCandidates(lemma)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
     // a form in -οσαν is the second aorist's -ον with the third person's -σαν (εἴποσαν: εἶπον), not the first aorist of a verb the ending rules make up from its stem (ἐπόζω, supported 32 times to εἶπον's 6): the second aorist reading first (story mw-u2w5klk.439)
     // and Morpheus's own first aorist third plural (ὤμοσαν: ὄμνυμι, ahead of the nouns ὠμός and ὦμος the rules guess, Gen.21:31#13) leads too (story mw-u2w5klk.516)
