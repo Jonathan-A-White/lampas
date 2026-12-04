@@ -612,6 +612,7 @@ npm run lxx:choose -- --book gen --batch 1 --from <file>    # checks the choices
    `Gen.1:2#16 V-IPI-3S ?` · `Gen.1:7#15 R-ASN ὅς, ἥ` · `Gen.1:14#5 V-APM-3P γίνομαι guess`. A line starting `#` is a comment.
 3. Run `lxx:choose`. It refuses, naming each reference, a line whose lemma and parsing are not among the word's candidates and that does not say `guess`; a reference that is not in the batch; a reference twice; a word of the batch with no line; a word
    with several lemmas for the parsing you chose and none named; a word with no candidate answered without `guess`; a guess that names no lemma. Nothing is written until none is left: fix the file and run it again.
+   A line that is a row of the file already there (`data/lxx/choices/<book>-<nn>.tsv`: the same parsing, lemma and mark) is kept as that row, notes and all, and is not judged again against today's candidates, so re-choosing a few rows of a committed file is its own lines with those changed and the rest left, and a file fed its own rows (lemma column and mark turned back into a line) comes back byte for byte (story mw-u2w5klk.525); that includes a row for a word this host's batch no longer lists (pending only without the Morpheus cache), which stays in its place. A line that differs from the file's row, or that the file has no row for, is checked as above.
 4. Commit the one file, `data/lxx/choices/gen-01.tsv`, and nothing else. (The confidence is 0.8 for a plain line, 0.5 for `?`, 0.4 for `guess`.)
 
 **The rules:**

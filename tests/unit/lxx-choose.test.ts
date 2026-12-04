@@ -8,7 +8,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { BATCH_SIZE, batchName, batchesOf, chapterOf, cutBatches, nameRefs, runBatches } from '../../scripts/lxx/batches';
 import { NOTE_NAME } from '../../scripts/lxx/agreement';
-import { ChooseRefused,checkChoices, parseModelLines, runChoose } from '../../scripts/lxx/choose';
+import { ChooseRefused, checkChoices, parseModelLines, runChoose, type ChoiceRow } from '../../scripts/lxx/choose';
 import { CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, CONFIDENCE_UNSURE, NOTE_GUESS_NO_CANDIDATE, NOTE_UNSURE, applyChoices, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
 import { deriveBook, type DeriveInput, type PendingWord } from '../../scripts/lxx/derive';
 import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
@@ -300,6 +300,80 @@ describe('lxx:choose', () => {
     expect(all.map((o) => o.split(':')[0] + ':' + o.split(':')[1].split(' ')[0])).toHaveLength(4);
     for (const ref of ['Gen.1:2#9', 'Gen.1:1#1', 'Gen.1:2#5', 'Gen.1:4#5']) expect(all.some((o) => o.includes(ref)), ref).toBe(true);
     await expect(choose(tmp(), choicesFile(without('Gen.1:2#9')))).rejects.toThrow(/Gen\.1:2#9/);
+  });
+
+  // story mw-u2w5klk.525: deu-07 and jos-03 to jos-05 could not be fed their own rows (a row for a word the batch no longer lists, the merged lemma 'Μωϋσῆς, Μωσῆς' now three candidate lemmas) and,
+  // forced, came back with other notes
+  describe('a committed file fed its own rows (story mw-u2w5klk.525)', () => {
+    /** A committed row turned back into a line of a model session's file: the lemma column and the mark. */
+    const lineOf = (row: string[]): string => `${row[0]} ${row[1]} ${row[2]}${row[3] === 'unsure' ? ' ?' : row[3] === 'guess' ? ' guess' : ''}`;
+    /** The file `choose` wrote, changed by `edit` on its rows (the header kept). */
+    async function committed(edit: (rows: string[][]) => string[][]): Promise<{ outDir: string; path: string; text: string; from: () => string }> {
+      const outDir = tmp();
+      const first = await choose(outDir, choicesFile());
+      const [header, ...rows] = readFileSync(first.path, 'utf8').split('\n').filter(Boolean).map((l) => l.split('\t'));
+      writeFileSync(first.path, [header, ...edit(rows)].map((r) => r.join('\t')).join('\n') + '\n');
+      const text = readFileSync(first.path, 'utf8');
+      const from = join(tmp(), 'own-rows.txt');
+      writeFileSync(from, text.split('\n').slice(1).filter(Boolean).map((l) => lineOf(l.split('\t'))).join('\n') + '\n');
+      return { outDir, path: first.path, text, from: () => from };
+    }
+    const at = (rows: string[][], ref: string): number => rows.findIndex((r) => r[0] === ref);
+
+    it('writes the file again byte for byte: a row for a word the batch does not list, an old note and a lemma the candidates now split are kept as they were', async () => {
+      const file = await committed((rows) => {
+        // a word of the book that is not pending (the file of a host with no Morpheus cache holds such rows), in its place at the start
+        rows.unshift(['Gen.1:1#1', 'N-NSF', 'ἀρχή', '', '0.80', '']);
+        // a guess whose word has a candidate of that reading now: the file says the old note
+        rows[at(rows, 'Gen.1:9#35')][5] = 'guess: the model chose outside the candidates';
+        // a lemma the way an old listing wrote it, two lemmas in one
+        rows[at(rows, 'Gen.1:2#9')][2] = 'σκότος, σκότον';
+        return rows;
+      });
+      const written = await choose(file.outDir, file.from());
+      expect(readFileSync(written.path, 'utf8')).toBe(file.text);
+    });
+
+    it('still takes a line that is not the file’s row: a changed line is checked and written fresh, and a line for a word the batch does not list and the file does not hold is refused', async () => {
+      const file = await committed((rows) => {
+        rows.unshift(['Gen.1:1#1', 'N-NSF', 'ἀρχή', '', '0.80', '']);
+        return rows;
+      });
+      const lines = (edit: (l: string[]) => string[]): string => {
+        const path = join(tmp(), 'edited.txt');
+        writeFileSync(path, edit(readFileSync(file.from(), 'utf8').split('\n').filter(Boolean)).join('\n') + '\n');
+        return path;
+      };
+      // Gen.1:2#16 was unsure; now it is chosen: the row is rewritten at 0.8 with no note
+      const done = await choose(file.outDir, lines((l) => l.map((x) => (x.startsWith('Gen.1:2#16 ') ? x.replace(/ \?$/, '') : x))));
+      expect(readFileSync(done.path, 'utf8').split('\n').find((l) => l.startsWith('Gen.1:2#16\t'))).toBe('Gen.1:2#16\tV-IPI-3S\tἐπιφέρω\t\t0.80\t');
+      expect(readFileSync(done.path, 'utf8').split('\n')[1]).toMatch(/^Gen\.1:1#1\t/);
+      // the word outside the batch, said another way than the file has it, is refused, and so is a plain line for a word the file never held
+      await expect(choose(file.outDir, lines((l) => l.map((x) => (x.startsWith('Gen.1:1#1 ') ? 'Gen.1:1#1 N-ASF ἀρχή' : x))))).rejects.toThrow(/Gen\.1:1#1: not in this batch/);
+      await expect(choose(file.outDir, lines((l) => [...l, 'Gen.1:1#3 V-AAI-3S ποιέω']))).rejects.toThrow(/Gen\.1:1#3: not in this batch/);
+      // a line for a word that is not in the book at all is refused even if the file holds the row
+      const alien = await committed((rows) => [['Gen.9:9#9', 'N-NSF', 'ἀρχή', '', '0.80', ''], ...rows]);
+      await expect(choose(alien.outDir, alien.from())).rejects.toThrow(/Gen\.9:9#9/);
+    });
+
+    it('checkChoices keeps a row the file holds when the line is that row, whatever the candidates now say, and checks every other line', () => {
+      const word: PendingWord = {
+        ref: 'Deu.34:9#28',
+        candidates: ['Μωυσῆς', 'Μωϋσῆς', 'Μωσῆς'].map((lemma) => ({ lemma: lemma.normalize('NFC'), morph: 'N-DSM', support: 1, share: 1 / 3 })),
+        notes: [],
+      };
+      const held: ChoiceRow = { ref: word.ref, parsing: 'N-DSM', lemma: 'Μωϋσῆς, Μωσῆς'.normalize('NFC'), mark: '', confidence: CONFIDENCE_CHOSEN, note: '' };
+      const own = checkChoices([word], parseModelLines('Deu.34:9#28 N-DSM Μωϋσῆς, Μωσῆς').lines, 'this batch', new Map([[word.ref, held]]));
+      expect(own.offences).toEqual([]);
+      expect(own.rows).toEqual([held]);
+      // the same line with no row of the file behind it is the refusal it always was
+      const none = checkChoices([word], parseModelLines('Deu.34:9#28 N-DSM Μωϋσῆς, Μωσῆς').lines);
+      expect(none.offences).toHaveLength(1);
+      expect(none.offences[0]).toMatch(/more than one lemma/);
+      // a line that says the row as marked unsure is not the row
+      const changed = checkChoices([word], parseModelLines('Deu.34:9#28 N-DSM Μωϋσῆς, Μωσῆς ?').lines, 'this batch', new Map([[word.ref, held]]));
+      expect(changed.offences).toHaveLength(1);
+    });
   });
 
   it('refuses a line that is not a reference and a parsing, naming the line', async () => {
