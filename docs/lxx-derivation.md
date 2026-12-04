@@ -269,6 +269,10 @@ decline (Καδής) its genitive, dative and accusative; a name a lexicon reads
 a name the lexicon has in one gender (Ἅνναν as Ἄννας `N-ASM`) in the other (Ἄννα `N-ASF`). On the 39 books the rule touches 843 words (188 forms): 580 that were settled (39 in layer 1, 541
 in layer 2) and 263 that were pending with common candidates; of a seeded random sample of 30 of them read in their verses, 30 were names (the story's closing comment lists
 them). `npm run lxx:known -- --chapter Jhn.1 --chapter Rom.8` is byte for byte what it was.
+Story mw-u2w5klk.543 (the Moses forms): a name TAGNT lists under two spellings (`Μωϋσῆς, Μωσῆς`, `Σολομών, Σαλωμών`, `Ναζαρέθ, Ναζαρά`) keeps that lemma when a form rule reads the word under one spelling (`listedLemma` in `parser.ts`,
+applied in `complete.ts` to the readings whose source is the form: Μωσῆν, Μωσῆς, Μωσῇ are `Μωϋσῆς, Μωσῆς`, not a second lemma Μωσῆς, and a choice row names that lemma); Μωσεῖ (Exo.4:27#9, 16:22#24, 31:18#3) is the dative of Μωσῆς
+(`declinedNameReadings`: -σεῖ); Μωυσῆ, which the lexicon reads as `N-DSM` alone (Μωϋσῇ with its iota subscript dropped), is also the genitive (`nameOtherCase`, called where `nameOtherGender` is). The 122 Moses rows of the choices
+files that were guesses (no candidate then) are chosen rows now, all under `Μωϋσῆς, Μωσῆς`.
 
 **What the rule cannot see.** A name that opens a verse or a clause and spells a common word (its capital says nothing, and the layers' answer stands). A name the file
 also writes in lower case as the common word, that no lexicon has as a name: Ὤν (On: Exo 1:11, Hos 4:15, 5:8, 10:5, 10:8, 12:4, Amos 1:5, Jer 50:13, and Gen 41:48, 9 words) is ὤν, being, in the New Testament and in TBESG;
