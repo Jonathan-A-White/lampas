@@ -186,6 +186,25 @@ export function checkChoices(
   return { rows, offences, outside, kept };
 }
 
+/**
+ * The rows that sit in another batch's file than the batch that lists their word (story mw-u2w5klk.537: the batch cut moved Psalms 51 into batch 4 while its rows stayed in psa-05.tsv, so
+ * `lxx:choose --batch 4` refused 'no choice for this word of this batch'). `batches` is a book's batches as listed (name, words); `files` is each choices file's refs by batch name.
+ * A row for a word no batch lists (one a host with the Morpheus cache settles) is where it is: it is no row of a batch, and the file keeps it as it keeps an outside row.
+ * One line a file with such rows: its name, how many, where they belong.
+ */
+export function misfiledRows(batches: ReadonlyArray<{ name: string; words: ReadonlyArray<{ ref: string }> }>, files: ReadonlyMap<string, readonly string[]>): string[] {
+  const home = new Map<string, string>();
+  for (const batch of batches) for (const word of batch.words) home.set(word.ref, batch.name);
+  const lines: string[] = [];
+  for (const [name, refs] of files) {
+    const strays = refs.filter((ref) => home.has(ref) && home.get(ref) !== name);
+    if (strays.length === 0) continue;
+    const homes = [...new Set(strays.map((ref) => home.get(ref)))].sort().join(', ');
+    lines.push(`${name}: ${strays.length} rows belong to ${homes} (${strays[0]} first)`);
+  }
+  return lines;
+}
+
 /** The choices file's text: tab-separated, a header row, one row a word in the text's order, a newline at the end. */
 export const rowsTsv = (rows: readonly ChoiceRow[]): string =>
   [ROW_HEADER, ...rows.map((r) => [r.ref, r.parsing, r.lemma, r.mark, r.confidence.toFixed(2), r.note])].map((r) => r.join('\t')).join('\n') + '\n';
