@@ -9,7 +9,7 @@ import { loadChapter, type VerseRef } from '../../src/data/chapter';
 import { setSetting } from '../../src/settings/store';
 import { septuagintSetting } from '../../src/settings/definitions/septuagint';
 import { stubChapterFetch } from '../support/chapter-fetch';
-import { buildMaps, parseTvtms } from '../../scripts/data/tvtms';
+import { buildMaps, parseTvtms, SWETE_ENGLISH_SECTIONS } from '../../scripts/data/tvtms';
 import { buildLxxBook, lampasRefs, type LampasVerses } from '../../scripts/data/lxxChapter';
 import type { SweteWord } from '../../scripts/lxx/swete';
 
@@ -98,5 +98,52 @@ describe('Joel 3 with the Septuagint on', () => {
   it('leaves Joel 2 the Greek 2:28-32 alone, with none of the Greek 3:1-5 beside them again', async () => {
     const chapter = await loadChapter('jol', 2);
     expect(chapter.verses.map((v) => refOfVerse(v))).toEqual(['jol 2:28', 'jol 2:29', 'jol 2:30', 'jol 2:31', 'jol 2:32']);
+  });
+});
+
+// mw-u2w5klk.531: the other half of the sweep. Where the table's Greek column differs from the English, Swete follows it, Rahlfs' numbering, except in the sections named in SWETE_ENGLISH_SECTIONS.
+// Read against Swete's own verses (data/raw, the Laptop's copy): his Numbers 1:24-25 are Judah ('Τοῖς υἱοῖς Ἰούδα') and his 1:36-37 Gad ('Τοῖς υἱοῖς Γὰδ'), the English 1:26-27 and 1:24-25; his 26:15-23 are Judah, Issachar and
+// Zebulun (the English 26:19-27) and his 26:24-27 Gad (the English 26:15-18); his 13:1 ('καὶ μετὰ ταῦτα ἐξῆρεν ὁ λαὸς ἐξ Ἁσηρώθ') is the English 12:16 and his 13:34 the English 13:33; his 29 ends at 39 and his 30:1 ('Καὶ ἐλάλησεν
+// Μωυσῆς τοῖς υἱοῖς Ἰσραὴλ') is the English 29:40; his 1 Samuel 24:1 ('καὶ ἀνέστη Δαυεὶδ ἐκεῖθεν') is the English 23:29. The first scoring (Numbers 1: 0.21 against 0.17, Numbers 26: 0.10 against 0.04) was too small a signal
+// to say; the verses say so. These sections stay as they are, and this test fails if a story folds them into SWETE_ENGLISH_SECTIONS.
+const rahlfs = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-rahlfs-numbering.txt', 'utf8')));
+const COUNTS_RAHLFS: LampasVerses = { num: Array<number>(36).fill(100), '1sa': Array<number>(31).fill(100) };
+const rahlfsRef = (code: string, chapter: number, verse: number): string[] => lampasRefs(code, chapter, verse, rahlfs, COUNTS_RAHLFS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+
+describe("Swete's Numbers 1, 13, 26 and 30 and 1 Samuel 24 keep the table's Greek numbering", () => {
+  it("puts Swete's Numbers 1:24-25 (Judah) and 1:26-37 at the English verses of Judah and the tribes after, and his 1:36-37 (Gad) at 1:24-25", () => {
+    expect(rahlfsRef('num', 1, 24)).toEqual(['num 1:26']);
+    expect(rahlfsRef('num', 1, 25)).toEqual(['num 1:27']);
+    expect(rahlfsRef('num', 1, 35)).toEqual(['num 1:37']);
+    expect(rahlfsRef('num', 1, 36)).toEqual(['num 1:24']);
+    expect(rahlfsRef('num', 1, 37)).toEqual(['num 1:25']);
+  });
+
+  it("puts Swete's Numbers 26:15-23 (Judah, Issachar, Zebulun) at the English 26:19-27 and his 26:24-27 (Gad) at 26:15-18", () => {
+    expect(rahlfsRef('num', 26, 15)).toEqual(['num 26:19']);
+    expect(rahlfsRef('num', 26, 23)).toEqual(['num 26:27']);
+    for (let v = 24; v <= 27; v++) expect(rahlfsRef('num', 26, v)).toEqual([`num 26:${v - 9}`]);
+    expect(rahlfsRef('num', 26, 28)).toEqual(['num 26:44']);
+    expect(rahlfsRef('num', 26, 32)).toEqual(['num 26:28']);
+    expect(rahlfsRef('num', 26, 47)).toEqual(['num 26:43']);
+  });
+
+  it("puts Swete's Numbers 13:1 at the English 12:16 and his 13:2-34 at 13:1-33, and his 30:1 at the English 29:40 and 30:2-17 at 30:1-16", () => {
+    expect(rahlfsRef('num', 13, 1)).toEqual(['num 12:16']);
+    expect(rahlfsRef('num', 13, 2)).toEqual(['num 13:1']);
+    expect(rahlfsRef('num', 13, 34)).toEqual(['num 13:33']);
+    expect(rahlfsRef('num', 30, 1)).toEqual(['num 29:40']);
+    expect(rahlfsRef('num', 30, 2)).toEqual(['num 30:1']);
+    expect(rahlfsRef('num', 30, 17)).toEqual(['num 30:16']);
+  });
+
+  it("puts Swete's 1 Samuel 24:1 at the English 23:29 and his 24:2-23 at 24:1-22", () => {
+    expect(rahlfsRef('1sa', 24, 1)).toEqual(['1sa 23:29']);
+    expect(rahlfsRef('1sa', 24, 2)).toEqual(['1sa 24:1']);
+    expect(rahlfsRef('1sa', 24, 23)).toEqual(['1sa 24:22']);
+  });
+
+  it('is not one of the sections whose Greek is the English number', () => {
+    for (const section of ['Num.1:24-1:37', 'Num.12:16--13:33', 'Num.26:1-26:47', 'Num.29:40--30:16', '1Sa.23:29--24:22']) expect(SWETE_ENGLISH_SECTIONS.has(section), section).toBe(false);
   });
 });
