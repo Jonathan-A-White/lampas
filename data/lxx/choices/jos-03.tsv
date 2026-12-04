@@ -240,7 +240,7 @@ Jos.13:21#6	N-GSM	Μεισώρ		0.80
 Jos.13:21#11	T-GSM	ὁ		0.80	
 Jos.13:21#12	N-GSM	Σηών		0.80	
 Jos.13:21#14	T-GPM	ὁ		0.80	
-Jos.13:21#15	A-GPM	Ἀμορραῖος		0.80	
+Jos.13:21#15	N-GPM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Jos.13:21#23	N-GSM	Μαδιάν		0.80	
 Jos.13:21#32	N-ASM	Σουρ		0.80	
 Jos.13:21#38	N-ASM	Ῥόβε	guess	0.40	guess: the model answered with no candidates
