@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.501
+_2026-12-04_
+- Fixed: In the Greek Old Testament, the last verses of Job, Ecclesiastes 7, Exodus 36 and 39 and Joshua 9 now sit beside the right English verses.
+
 ## 0.7.496
 _2026-12-03_
 - Fixed: Joel 3 and a few other Greek Old Testament chapters now sit at the right verse numbers, so Joel 2 no longer shows its last five verses twice.
