@@ -438,6 +438,22 @@ describe('lxx:report', async () => {
     expect(readFileSync(a.doc, 'utf8')).toBe(text);
   });
 
+  // mw-u2w5klk.556: the Build line and the known-answer note moved with package.json's version at each landing, so a regenerate carried lines no story meant to change
+  it('keeps the build the doc was last written for when no --build is given: a regenerate after a version bump changes only the table', async () => {
+    const pinned = currentBuild() === 55 ? 56 : 55;
+    const a = await report(pinned, passing([]));
+    const asked: string[] = [];
+    const again = await runReport([], { input: thirtyNine, doc: a.doc, choicesDir: tmp(), recheckDir: tmp(), morpheusDir: tmp(), known: passing(asked), knownDir: everyKnownFile() });
+    expect(again.text).toBe(a.text);
+    expect(readFileSync(a.doc, 'utf8')).toContain(`Build ${pinned}.`);
+    expect(asked).toEqual(chaptersOf(pinned));
+    // --build moves it, and a doc with no Build line yet takes the checkout's build
+    const moved = await runReport(['--build', '7'], { input: thirtyNine, doc: a.doc, choicesDir: tmp(), recheckDir: tmp(), morpheusDir: tmp(), known: passing([]), knownDir: everyKnownFile() });
+    expect(moved.text).toContain('Build 7.');
+    const fresh = await runReport([], { input: thirtyNine, doc: join(tmp(), 'new.md'), choicesDir: tmp(), recheckDir: tmp(), morpheusDir: tmp(), known: passing([]), knownDir: everyKnownFile() });
+    expect(fresh.text).toContain(`Build ${currentBuild()}.`);
+  });
+
   it('shows a Shipped chapters column: all for a book whose every chapter ships, none for one with a word pending, and says which second chapter was used when the build’s own has no file', async () => {
     const full = await report(55, passing([]));
     expect(full.text).toContain('Morpheus agreed / differed / unknown | Shipped chapters | Bar |');

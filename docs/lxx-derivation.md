@@ -760,7 +760,7 @@ The files of `derived/` and `pending/` stay git-ignored; they are working files.
 
 `npm run lxx:report` writes `docs/lxx-report.md` between its markers: this build's known-answer scores, and one row for each of the 39 books of Swete's Old Testament (the other 21 books of his file are not assessed): its words, the share each layer settled, the words still
 pending, guesses, agreement breaks per 1,000 words, the second pass's disagreement rate (the share of the recheck files' choices that differ from the first pass's on the same word, a dash when there are none), the Greek chapters that ship (**Shipped chapters**: `1-6 of 50`, `none` or `all`), and
-SHIPPABLE or NOT with the failing lines named (the whole book's). It is the build's one place to see a book fall short. A second run on the same inputs changes nothing. No book is SHIPPABLE as a whole yet: the model's choices (B4, then the model stories) are what is missing.
+SHIPPABLE or NOT with the failing lines named (the whole book's). It is the build's one place to see a book fall short. A second run on the same inputs changes nothing, and a version bump alone changes nothing: the `Build N.` line is the build the doc was last written for, which a run with no `--build` keeps (`buildOfDoc`, story mw-u2w5klk.556), so the known-answer note under it keeps too; `--build <n>` moves it, and a doc with no such line takes the checkout's build. No book is SHIPPABLE as a whole yet: the model's choices (B4, then the model stories) are what is missing.
 
 ## On the word card
 
