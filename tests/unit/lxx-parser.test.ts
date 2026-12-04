@@ -1725,4 +1725,12 @@ describe('the aorist passive of λαμβάνω (λημφθ-) and the aorist in -
     // a form not in -οσαν keeps the order of its support
     expect(listed('ἔλεγον', [cand('λέγω', 'V-IAI-3P', 30), cand('ἔπω, ἐρῶ, εἶπον', 'V-2AAI-3P', 6)])[0]).toBe(nfc('λέγω V-IAI-3P'));
   });
+
+  it('ranks Morpheus\'s first aorist reading of a form in -οσαν ahead of the nouns the ending rules guess: ὤμοσαν is ὄμνυμι V-AAI-3P, then ὠμός and ὦμος (Gen.21:31#13)', () => {
+    const got = listed('ὤμοσαν', [cand('ὠμός', 'N-ASM', 1), cand('ὦμος', 'N-ASM', 1), { ...cand('ὄμνυμι', 'V-AAI-3P', 0), source: 'morpheus', via: ['Morpheus: the second method, a build tool'] }]);
+    expect(got[0]).toBe(nfc('ὄμνυμι V-AAI-3P'));
+    expect(got).toHaveLength(3);
+    // a Morpheus reading of another shape keeps its place
+    expect(listed('ὠμός', [cand('ὠμός', 'N-NSM', 1), { ...cand('ὄμνυμι', 'V-AAI-3P', 0), source: 'morpheus' }])[0]).toBe(nfc('ὠμός N-NSM'));
+  });
 });
