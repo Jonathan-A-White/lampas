@@ -423,6 +423,7 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
  * mw-u2w5klk.349.159, each read against Swete's verses:
  * - Jos 20: Swete numbers 4-6 with no word and has the cities of refuge at 7-9, so Brenton's 20:4-6 are the Greek 20:7-9.
  * - Jos 21: Brenton's 36 (Reuben's four cities) holds the Greek 36-37 and his 37 (Gad's) the Greek 38-39, so his 38-43 are the Greek 40-45; his 40 holds the long ending the Greek 42 has.
+ * mw-u2w5klk.552: Pro 24:23-34, 30 and 31 (Brenton numbers them as the Hebrew does, in the Greek's order) are SUPPLEMENT_ROWS' English runs again, with LXX2012's Brenton cell.
  * mw-u2w5klk.349.150, read against Swete's verses:
  * - Obad 1: LXX2012's 1:2 ('Arise you, and let us rise up against her to war') is the end of the Greek 1 (Ἀνάστητε ... εἰς πόλεμον), and its 1:3 holds the Greek 2 ('Behold, I have made you small ...') and 3 ('The pride of your heart ...'); both have 21 verses, so its 4-21 are the Greek 4-21.
  */
@@ -487,6 +488,13 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Jdg.5:31-32', 'Jdg.5:31'],
   ['Oba.1:2', 'Oba.1:1'],
   ['Oba.1:3', 'Oba.1:2-3'],
+  // mw-u2w5klk.552: Brenton's Proverbs keeps the Hebrew's numbers in the Greek's order (its 24 has 34 verses, its 30:1 is 'These things says the man to them that trust in God' and its 31:1 'My words have been spoken by God'),
+  // so each run stands where SUPPLEMENT_ROWS stands the English of the same numbers (Swete's 24:24-77 and 29:28-49)
+  ['Pro.30:1-14', 'Pro.24:24-37'],
+  ['Pro.24:23-34', 'Pro.24:38-49'],
+  ['Pro.30:15-33', 'Pro.24:50-68'],
+  ['Pro.31:1-9', 'Pro.24:69-77'],
+  ['Pro.31:10-31', 'Pro.29:28-49'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
