@@ -187,7 +187,7 @@ function morpheusCandidates(form: string, morpheus: MorpheusCache | undefined): 
  * A form whose only candidate is the rules' (or analogy's) on thin support, weighed with Morpheus's readings of it (story mw-u2w5klk.32). `rules` are the word's candidates
  * (its one thin candidate, and analogy's readings beside it when it has them). A thin lone candidate is right 79 to 93% of the time; a lexicon's analysis of the form itself is not a
  * guess at a stem, so Morpheus's answer is not left out:
- * - Morpheus does not know the form, has no reading the mapping covers, or reads what the rule reads (the same lemma by its letters, accents off, and the same parsing): the word is
+ * - Morpheus does not know the form, has no reading the mapping covers, or reads what the rule reads (the same lemma by its letters, accents off, a name and a common word of the same letters not the same, and the same parsing): the word is
  *   as it was (undefined), the thin lone candidate for the agreement check or the model;
  * - Morpheus has mapped readings, every one a perfect (TAGNT's R and 2R), none shares the rule's lemma or its parsing, and it left no reading out (`unmapped` is 0): it knows the form
  *   whole as a tense the ending rules do not make (they are learned from stems and endings, and a perfect's reduplication and its own endings are not theirs), and the rule's candidate
@@ -203,9 +203,11 @@ function morpheusCandidates(form: string, morpheus: MorpheusCache | undefined): 
 export function weighMorpheus(rules: readonly WordCandidate[], known: MorpheusForm | undefined): { candidates: WordCandidate[]; note: string; kept: boolean } | undefined {
   if (!known || known.analyses.length === 0) return undefined;
   const own = rules.filter((c) => !c.beside);
-  const same = (m: { lemma: string; code: string }, c: WordCandidate): boolean => bareOf(m.lemma) === bareOf(c.lemma) && m.code === c.morph;
+  // a name and a common word of the same letters are two lemmas (story mw-u2w5klk.520): Morpheus's common word is not the name's reading, and his name is the common word's (complete.ts, as for story mw-u2w5klk.485)
+  const sameLemma = (a: string, b: string): boolean => bareOf(a) === bareOf(b) && (isCapital(a) === isCapital(b) || isCapital(a));
+  const same = (m: { lemma: string; code: string }, c: WordCandidate): boolean => sameLemma(m.lemma, c.lemma) && m.code === c.morph;
   if (known.analyses.some((m) => own.some((c) => same(m, c)))) return undefined;
-  const kin = known.analyses.some((m) => own.some((c) => bareOf(m.lemma) === bareOf(c.lemma) || m.code === c.morph));
+  const kin = known.analyses.some((m) => own.some((c) => sameLemma(m.lemma, c.lemma) || m.code === c.morph));
   const more: WordCandidate[] = known.analyses.map((m) => ({ lemma: m.lemma, morph: m.code, support: 0, share: 0, via: ['Morpheus: the second method, a build tool'], source: 'morpheus' as const }));
   if (known.unmapped === 0 && !kin && known.analyses.every((m) => /^V-2?R/.test(m.code))) {
     return { candidates: more.map((c) => ({ ...c, replaces: true as const })), note: NOTE_MORPHEUS_OVER, kept: false };
