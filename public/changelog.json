@@ -2,6 +2,13 @@
   {
     "version": "0.7.527",
     "date": "2026-12-05",
+    "story": "mw-u2w5klk.558",
+    "kind": "fixed",
+    "text": "286 words in the Septuagint's Isaiah, Numbers, Deuteronomy, Judges and Leviticus that were drawn as guesses are now drawn as sure (13 take the Septuagint's own spelling of a name)."
+  },
+  {
+    "version": "0.7.527",
+    "date": "2026-12-05",
     "story": "mw-u2w5klk.612",
     "kind": "fixed",
     "text": "typing a verse as 'Rom.8.28' when adding to a verse list now keeps the verse instead of adding the whole chapter."

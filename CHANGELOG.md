@@ -2,6 +2,7 @@
 
 ## 0.7.527
 _2026-12-05_
+- Fixed: 286 words in the Septuagint's Isaiah, Numbers, Deuteronomy, Judges and Leviticus that were drawn as guesses are now drawn as sure (13 take the Septuagint's own spelling of a name).
 - Fixed: typing a verse as 'Rom.8.28' when adding to a verse list now keeps the verse instead of adding the whole chapter.
 - Fixed: In the Septuagint, 2 Kings 12 now shows its verses under the right verse numbers instead of each one off by one.
 
