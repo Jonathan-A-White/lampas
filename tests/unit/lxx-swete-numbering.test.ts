@@ -15,7 +15,7 @@ import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
 /** Lampas's verse counts (public/data/index.json) of the books the fixture's sections are in */
-const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33] };
+const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24] };
 const refOf = (code: string, chapter: number, verse: number): string[] => lampasRefs(code === 'jol' ? 'joe' : code, chapter, verse, maps, COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
 
 describe("Swete's English-numbered chapters keep their own numbers in Lampas", () => {
@@ -51,6 +51,13 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
     for (let v = 24; v <= 27; v++) expect(refOf('num', 6, v)).toEqual([`num 6:${v}`]);
     for (let v = 34; v <= 36; v++) expect(refOf('num', 10, v)).toEqual([`num 10:${v}`]);
     for (let v = 29; v <= 33; v++) expect(refOf('jos', 24, v)).toEqual([`jos 24:${v}`]);
+  });
+
+  // mw-u2w5klk.570: the table's Greek column ends Genesis 2 at 25 (Rahlfs), but Swete's Genesis 2 has 24 verses (his 3:1 'καὶ ἦσαν οἱ δύο γυμνοί ... Ὁ δὲ ὄφις ἦν φρονιμώτατος' holds the English 2:25 and 3:1): he follows the section's Greek2 (NETS) column
+  it("puts Swete's Genesis 2:24 at the English 2:24 and his 3:1 at the English 2:25 and 3:1", () => {
+    expect(refOf('gen', 2, 24)).toEqual(['gen 2:24']);
+    expect(refOf('gen', 3, 1)).toEqual(['gen 2:25', 'gen 3:1']);
+    expect(refOf('gen', 3, 2)).toEqual(['gen 3:2']);
   });
 
   it('answers the Greek verse of a Lampas verse the same way', () => {
