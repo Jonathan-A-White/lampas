@@ -149,10 +149,39 @@ describe('another spelling of the lemma (Σίν for Σείν)', () => {
   });
 });
 
-const real = lxxRealData();
-const BOOKS = ['gen', '1sa'];
+describe('lxx:rechoose leaves a row whose lemma differs from the listing\'s by case alone (story mw-u2w5klk.557)', () => {
+  // Jos.12:13#2 Δαβείρ (the name) against the listing's δαβείρ, Psa.90:2#4 ἀντιλήμπτωρ (the common noun) against Ἀντιλήμπτωρ: a chosen row would ship the listing's case, the worse lemma of the two
+  const pending = pendingOf(word('Jos.12:13#2', [cand('δαβείρ', 'N-GSF')]), word('Psa.90:2#4', [cand('Ἀντιλήμπτωρ', 'N-NSM')]));
+  const text = file(`Jos.12:13#2\tN-GSF\tΔαβείρ\tguess\t0.40\t${OUTSIDE}`, `Psa.90:2#4\tN-NSM\tἀντιλήμπτωρ\tguess\t0.40\t${OUTSIDE}`);
 
-describe.skipIf(!real.run)('Genesis and 1 Samuel hold no guess row the listing now offers', () => {
+  it('rewrites neither, with or without --spellings, and counts neither as a spelling', () => {
+    for (const spellings of [false, true]) {
+      const got = rechooseText(text, pending, { spellings });
+      expect(got.text).toBe(text);
+      expect(got.changed).toEqual([]);
+      expect(got.spellings).toEqual([]);
+    }
+  });
+});
+
+describe('lxx:rechoose leaves a row whose reading only the Morpheus cache offers (story mw-u2w5klk.557)', () => {
+  // Jos.9:13#17 διαθῶμαι: a chosen row for it is outside the candidates of a host with no cache, and holds the chapter there; as a guess it ships on both
+  const morpheus = { ...cand('διατίθημι', 'V-2AMS-1S'), source: 'morpheus' as const };
+  const pending = pendingOf(word('Jos.9:13#17', [morpheus]), word('Jos.9:14#1', [cand('θεός', 'N-NSM')]));
+  const text = file(`Jos.9:13#17\tV-2AMS-1S\tδιατίθημι\tguess\t0.40\t${OUTSIDE}`, `Jos.9:14#1\tN-NSM\tθεός\tguess\t0.40\t${OUTSIDE}`);
+
+  it('rewrites the row the parser offers and not the one only Morpheus does, and counts the second', () => {
+    const got = rechooseText(text, pending);
+    expect(got.text).toBe(file(`Jos.9:13#17\tV-2AMS-1S\tδιατίθημι\tguess\t0.40\t${OUTSIDE}`, 'Jos.9:14#1\tN-NSM\tθεός\t\t0.80\t'));
+    expect(got.changed.map((c) => c.ref)).toEqual(['Jos.9:14#1']);
+    expect(got.cacheOnly).toBe(1);
+  });
+});
+
+const real = lxxRealData();
+const BOOKS = ['gen', '1sa', 'jos', 'psa', 'exo'];
+
+describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms and Exodus hold no guess row the listing now offers', () => {
   let input: DeriveInput;
   beforeAll(async () => {
     input = await loadInput(real.rawDir);
@@ -174,6 +203,6 @@ describe.skipIf(!real.run)('Genesis and 1 Samuel hold no guess row the listing n
       }
       counts[book] = [plain, spellings];
     }
-    expect(counts).toEqual({ gen: [0, 0], '1sa': [0, 0] });
+    expect(counts).toEqual({ gen: [0, 0], '1sa': [0, 0], jos: [0, 0], psa: [0, 0], exo: [0, 0] });
   }, 20 * HOOK_TIMEOUT_MS);
 });
