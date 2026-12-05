@@ -44,6 +44,8 @@
 //      having its letters (Βλάστος N-GSM and βλαστός N-GSM, Job.30:12#3).
 //  13. the nominals' endings (story mw-u2w5klk.499; `nominalEndingReadings`, in `paradigmReadings`): the dative plural of an irregular stem (θυγατράσιν of θυγάτηρ, μυκτῆρσιν, πήχεσιν), the accusative of a noun in -σις and the plural of a comparative in -ων
 //      with TBESG's own lemma and the -C parsing (Job.20:10#5 ἥττονες is ἥσσων A-NPM-C); and the neuter plural of τίνα and τινά (`shapeReadings`: Job.23:5#9 lacked I-APN).
+//  14. σός where the word has no σός candidate (story mw-u2w5klk.590; `shapeReadings`, after rule 11): σῶν, σὴ, σῆς are no TAGNT row, so rule 11 had nothing to widen and the model's σός was a guess; a lower-case form that is σ- and an ending
+//      of the adjective is offered each reading its ending has, but for the short pronouns (σου, σοι, σε). ἐμοί joins `SHORT_PRONOUNS` too: Swete's ἑμοί (Psa.27:1#13) is no TAGNT row.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -68,6 +70,8 @@ const SHORT_PRONOUNS: ReadonlyMap<string, readonly [string, string]> = new Map<s
   ['σου', ['σύ'.normalize('NFC'), 'P-2GS']],
   ['σοι', ['σύ'.normalize('NFC'), 'P-2DS']],
   ['σε', ['σύ'.normalize('NFC'), 'P-2AS']],
+  // Swete's ἑμοί (Psa.27:1#13) writes the rough breathing for ἐμοί, a form no TAGNT row matches: ἐμοί is the pronoun's in any breathing (ἐμοῦ and ἐμέ are TAGNT rows already) (story mw-u2w5klk.590)
+  ['εμοι', ['ἐγώ'.normalize('NFC'), 'P-1DS']],
 ]);
 export const VIA_NEUTER_PLURAL ='the neuter plural nominative beside the accusative: the same form';
 export const VIA_NEUTER_PLURAL_PRONOUN = 'the interrogative or indefinite pronoun in the neuter plural: τίνα and τινά are its nominative and accusative as well as the masculine and feminine accusative singular';
@@ -1561,6 +1565,12 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   // a possessive adjective in every gender and number its ending has (story mw-u2w5klk.462)
   for (const c of [...out]) {
     for (const reading of possessiveReadings(c, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_POSSESSIVE));
+  }
+  // σός where no candidate of the word is σός (story mw-u2w5klk.590): TAGNT has no row for σῶν, σὴ or σῆς, so the rule above had no σός to widen and the model's σός was a guess. A lower-case form
+  // that is σ- and an ending of the adjective, and not a short pronoun (σου, σοι, σε), is offered every case, number and gender its ending has, beside what the word had
+  if (!isCapital(form) && !SHORT_PRONOUNS.has(letters) && !out.some((c) => POSSESSIVES.has(c.lemma.normalize('NFC')))) {
+    const sigma = beside('σός'.normalize('NFC'), 'S-2SASN', VIA_POSSESSIVE);
+    for (const reading of possessiveReadings(sigma, form)) if (!owned(sigma.lemma, reading)) out.push(beside(sigma.lemma, reading, VIA_POSSESSIVE));
   }
   return out;
 }
