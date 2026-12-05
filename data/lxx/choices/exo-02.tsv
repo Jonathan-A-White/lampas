@@ -66,12 +66,12 @@ Exo.6:14#16	N-NSM	Χαρμεί		0.80
 Exo.6:14#20	N-GSM	Ῥουβήν		0.80	
 Exo.6:15#3	N-GSM	Συμεών		0.80	
 Exo.6:15#4	N-NSM	Ἰεμιήλ		0.80	
-Exo.6:15#6	N-NSM	Ἰαμείν	guess	0.40	guess: the model chose outside the candidates
+Exo.6:15#6	N-NSM	Ἰαμείν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.6:15#8	N-NSM	Ἰώαδ		0.80	
 Exo.6:15#10	N-NSM	Ἰαχείν		0.80	
 Exo.6:15#12	N-NSM	Σάαρ		0.80	
 Exo.6:15#14	N-NSM	Σαούλ		0.80	
-Exo.6:15#18	N-GSF	Φοίνισσα	guess	0.40	guess: the model chose outside the candidates
+Exo.6:15#18	N-GSF	Φοίνισσα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.6:15#24	N-GSM	Συμεών		0.80	
 Exo.6:16#2	D-NPN	οὗτος		0.80	
 Exo.6:16#3	T-NPN	ὁ		0.80	

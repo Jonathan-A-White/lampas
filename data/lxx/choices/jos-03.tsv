@@ -78,7 +78,7 @@ Jos.12:10#2	N-GSF	Ἱερουσαλήμ		0.80
 Jos.12:10#4	N-GSF	Χεβρών		0.80	
 Jos.12:11#2	N-GSF	Ἰερειμούθ		0.80	
 Jos.12:11#4	N-GSF	Λαχείς		0.80	
-Jos.12:12#2	N-GSF	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jos.12:12#2	N-GSF	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.12:12#4	N-GSF	Γάζερ		0.80	
 Jos.12:13#2	N-GSF	Δαβείρ	guess	0.40	guess: the model chose outside the candidates
 Jos.12:13#4	N-GSF	Ἄσει	guess	0.40	guess: the model answered with no candidates
