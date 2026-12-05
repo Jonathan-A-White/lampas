@@ -332,6 +332,26 @@ const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
  * the English 10:23-29, his 10:29 ('four thousand mares') and 10:30 ('and he was ruler over all the kings from the river', the table's Greek 10:26.1) both the English 10:26.
  */
 const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
+  // mw-u2w5klk.573: Swete's 1 Kings 4 has 33 verses, 5 has 17 and 6 has 34 (the table's Greek 19, 32 and 36): his 4:20-30 are Rahlfs' 4:27-34 with the English 4:22-24 between them, his 4:31-33 the Greek's added 3:1, 9:16 and 9:17,
+  // his 5 is numbered as the English (5:1-16 the English 5:1-16, his 5:17 the end of the English 5:18) and his 6:2-5 are the English 5:17, 5:18, 6:37 and 6:38 (Rahlfs' 6:1a-d)
+  '1Ki.2:8--7:23|1Ki.3:1': '1Ki.4:31',
+  '1Ki.2:8--7:23|1Ki.4:22': '1Ki.4:22',
+  '1Ki.2:8--7:23|1Ki.4:23': '1Ki.4:23',
+  '1Ki.2:8--7:23|1Ki.4:24': '1Ki.4:24',
+  '1Ki.2:8--7:23|1Ki.4:27': '1Ki.4:20',
+  '1Ki.2:8--7:23|1Ki.4:28': '1Ki.4:21',
+  '1Ki.2:8--7:23|1Ki.4:29': '1Ki.4:25',
+  '1Ki.2:8--7:23|1Ki.4:30': '1Ki.4:26',
+  '1Ki.2:8--7:23|1Ki.4:31-33': '1Ki.4:27-29',
+  '1Ki.2:8--7:23|1Ki.4:34': '1Ki.4:30',
+  '1Ki.2:8--7:23|1Ki.5:1-14': '1Ki.5:1-14',
+  '1Ki.2:8--7:23|1Ki.5:15': '1Ki.5:15',
+  '1Ki.2:8--7:23|1Ki.5:16': '1Ki.5:16',
+  '1Ki.5:17--6:38|1Ki.5:17': '1Ki.6:2',
+  '1Ki.5:17--6:38|1Ki.5:18': '1Ki.6:3',
+  '1Ki.5:17--6:38|1Ki.6:37': '1Ki.6:4',
+  '1Ki.5:17--6:38|1Ki.6:38': '1Ki.6:5',
+  '1Ki.8:12--10:26|1Ki.9:16': '1Ki.4:32',
   '1Ki.8:12--10:26|1Ki.9:15': '1Ki.10:23',
   '1Ki.8:12--10:26|1Ki.9:17-19': 'Absent [=1Ki.10:23]',
   '1Ki.8:12--10:26|1Ki.9:20': '1Ki.10:24',
@@ -346,6 +366,33 @@ const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
 const SWETE_GREEK_ROWS: readonly TvtmsRow[] = [
   { section: '1Ki.8:12--10:26', type: 'OneToOne', cells: { 'English KJV': '1Ki.10:23-25', Greek: '1Ki.10:26-28' } },
   { section: '1Ki.8:12--10:26', type: 'OneToOne', cells: { 'English KJV': '1Ki.10:27-29', Greek: '1Ki.10:31-33' } },
+  // mw-u2w5klk.573: Swete's 4:33 'And Solomon built Gezer' is the English 9:17 (first words), his 5:17 the end of the English 5:18 (which his 6:3 begins)
+  { section: '1Ki.8:12--10:26', type: 'OneToOne', cells: { 'English KJV': '1Ki.9:17', Greek: '1Ki.4:33' } },
+  { section: '1Ki.5:17--6:38', type: 'OneToOne', cells: { 'English KJV': '1Ki.5:18', Greek: '1Ki.5:17' } },
+  // Swete's 1 Kings 6:6-34 are the English 6:2-36 (the table has no rows for them: its Greek 6:2-36 are the same numbers, which Swete's are not). Brenton's 6:3 ends with the 'he built the house and finished it' that is Swete's 6:8; his 6:14
+  // is the English 6:9, and his Greek lacks the English 6:11-14 (the word of the Lord to Solomon) and 6:18 (the cedar carved with knops); his 6:18 holds the English 6:17 and 6:19, 6:21 the English 6:22 and 6:31 the English 6:33
+  ...(
+    [
+      ['1Ki.6:2', '1Ki.6:6'],
+      ['1Ki.6:3', '1Ki.6:7-8'],
+      ['1Ki.6:4-9', '1Ki.6:9-14'],
+      ['1Ki.6:10', '1Ki.6:15'],
+      ['1Ki.6:11-14', 'NoVerse'],
+      ['1Ki.6:15', '1Ki.6:16'],
+      ['1Ki.6:16', '1Ki.6:17'],
+      ['1Ki.6:17', '1Ki.6:18'],
+      ['1Ki.6:18', 'NoVerse'],
+      ['1Ki.6:19', '1Ki.6:18'],
+      ['1Ki.6:20', '1Ki.6:19-20'],
+      ['1Ki.6:21-22', '1Ki.6:21'],
+      ['1Ki.6:23-30', '1Ki.6:22-29'],
+      ['1Ki.6:31', '1Ki.6:30'],
+      ['1Ki.6:32-33', '1Ki.6:31'],
+      ['1Ki.6:34', '1Ki.6:32'],
+      ['1Ki.6:35', '1Ki.6:33'],
+      ['1Ki.6:36', '1Ki.6:34'],
+    ] as const
+  ).map(([english, greek]): TvtmsRow => ({ section: '1Ki.5:17--6:38', type: 'OneToOne', cells: { 'English KJV': english, Greek: greek } })),
 ];
 
 /** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows, or one of SWETE_GREEK_CELLS with Swete's cell; any other row as it is. */
