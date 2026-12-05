@@ -9,7 +9,7 @@ Exo.18:1#15	T-DSM	ὁ		0.80
 Exo.18:1#16	F-3GSM	ἑαυτοῦ		0.80	
 Exo.18:2#3	N-NSM	Ἰοθόρ		0.80	
 Exo.18:2#6	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
-Exo.18:2#7	N-ASF	Σεπφώρα	guess	0.40	guess: the model answered with no candidates
+Exo.18:2#7	N-ASF	Σεπφώρα		0.80	
 Exo.18:2#10	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.18:3#6	N-NSN	ὄνομα		0.80	
 Exo.18:3#7	T-DSM	ὁ		0.80	
@@ -154,7 +154,7 @@ Exo.18:27#12	P-GSM	αὐτός		0.80
 Exo.19:1#10	N-GSM	Ἰσραήλ		0.80	
 Exo.19:1#21	T-GSN	ὁ		0.80	
 Exo.19:1#22	N-GSN	Σινᾶ		0.80	
-Exo.19:2#4	N-GSN	Ῥαφιδείν	guess	0.40	guess: the model answered with no candidates
+Exo.19:2#4	N-GSN	Ῥαφιδείν		0.80	
 Exo.19:2#10	T-GSN	ὁ		0.80	
 Exo.19:2#11	N-GSN	Σινᾶ		0.80	
 Exo.19:2#13	V-2AAI-3S	παρεμβάλλω		0.80	
@@ -478,10 +478,10 @@ Exo.21:22#5	N-NPM	ἀνήρ		0.80
 Exo.21:22#7	V-AAS-3P	πατάσσω		0.80	
 Exo.21:22#14	T-NSN	ὁ		0.80	
 Exo.21:22#15	N-NSN	παιδίον		0.80	
-Exo.21:22#18	V-RPP-NSN	ἐξεικονίζω	guess	0.40	guess: the model chose outside the candidates
+Exo.21:22#18	V-RPP-NSN	ἐξεικονίζω		0.80	
 Exo.21:22#19	N-ASN	ἐπιζήμιος		0.80	
 Exo.21:22#23	V-2AAS-3S	ἐπιβάλλω		0.80	
-Exo.21:23#3	V-RPP-NSN	ἐξεικονίζω	guess	0.40	guess: the model chose outside the candidates
+Exo.21:23#3	V-RPP-NSN	ἐξεικονίζω		0.80	
 Exo.21:25#1	N-ASN	κατάκαυμα		0.80	
 Exo.21:25#4	N-ASN	τραῦμα		0.80	
 Exo.21:25#7	N-ASM	μώλωψ		0.80	

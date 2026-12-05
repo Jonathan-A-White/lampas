@@ -57,7 +57,7 @@ Psa.2:8#16	N-APN	πέρας		0.80
 Psa.2:9#1	V-FAI-2S	ποιμαίνω		0.80	
 Psa.2:9#7	N-ASN	σκεῦος	unsure	0.50	model: unsure
 Psa.2:9#9	V-FAI-2S	συντρίβω	guess	0.40	guess: the model chose outside the candidates
-Psa.2:10#3	N-VPM	βασιλεύς	guess	0.40	guess: the model chose outside the candidates
+Psa.2:10#3	N-VPM	βασιλεύς		0.80	
 Psa.2:10#5	V-APM-2P	παιδεύω		0.80	
 Psa.2:11#1	V-AAM-2P	δουλεύω		0.80	
 Psa.2:11#7	V-PNM-2P	ἀγαλλιάω		0.80	
@@ -320,7 +320,7 @@ Psa.9:10#6	N-DSM	πένης		0.80
 Psa.9:11#2	V-AAM-3P	ἐλπίζω		0.80	
 Psa.9:11#7	T-ASN	ὁ		0.80	
 Psa.9:11#8	N-ASN	ὄνομα		0.80	
-Psa.9:11#12	V-2AAI-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Psa.9:11#12	V-2AAI-2S	ἐγκαταλείπω		0.80	
 Psa.9:12#1	V-AAM-2P	ψάλλω	guess	0.40	guess: the model answered with no candidates
 Psa.9:12#7	N-DSF	Σιών		0.80	
 Psa.9:12#8	V-AAM-2P	ἀναγγέλλω		0.80	
@@ -370,7 +370,7 @@ Psa.9:22#4	V-2RAI-2S	ἀφίστημι	guess	0.40	guess: the model chose outside
 Psa.9:22#6	V-PAI-2S	ὑπεροράω		0.80	
 Psa.9:23#2	T-DSN	ὁ		0.80	
 Psa.9:23#3	V-PNN	ὑπερηφανεύω	unsure	0.50	model: unsure
-Psa.9:23#6	V-PPI-3S	ἐμπυρίζω	guess	0.40	guess: the model answered with no candidates
+Psa.9:23#6	V-PPI-3S	ἐμπυρίζω		0.80	
 Psa.9:23#9	V-PPI-3P	συλλαμβάνω		0.80	
 Psa.9:23#12	R-DPN	ὅς, ἥ		0.80	
 Psa.9:24#2	V-PPI-3S	ἐπαινέω		0.80	
@@ -397,7 +397,7 @@ Psa.9:28#3	T-NSN	ὁ		0.80
 Psa.9:28#4	N-NSN	στόμα		0.80	
 Psa.9:28#5	P-GSM	αὐτός		0.80	
 Psa.9:28#14	P-GSM	αὐτός		0.80	
-Psa.9:29#1	V-PNI-3S	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Psa.9:29#1	V-PNI-3S	ἐγκάθημαι		0.80	
 Psa.9:29#2	N-DSF	ἐνέδρα		0.80	
 Psa.9:29#4	A-GPM	πλούσιος		0.80	
 Psa.9:29#6	A-DPN	ἀπόκρυφος		0.80	
@@ -637,7 +637,7 @@ Psa.15:6#12	A-NSF	κράτιστος		0.80
 Psa.15:8#7	A-GSN	πᾶς		0.80	
 Psa.15:8#10	A-GPN	δεξιός		0.80	
 Psa.15:9#2	D-ASN	οὗτος		0.80	
-Psa.15:10#3	V-FAI-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Psa.15:10#3	V-FAI-2S	ἐγκαταλείπω		0.80	
 Psa.15:10#8	N-ASM	ᾍδης		0.80	
 Psa.15:11#12	N-NPF	τερπνότης		0.80	
 Psa.15:11#18	N-ASN	τέλος		0.80	

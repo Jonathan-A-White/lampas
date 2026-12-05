@@ -47,6 +47,8 @@ export interface Rechosen {
   spellings: RechoseChange[];
   /** the guess rows the model marked itself, whose reading is a candidate: left as they are */
   marked: number;
+  /** the guess rows whose reading only Morpheus's cache offers: left as they are, so a host without the cache ships them as the Laptop does (story mw-u2w5klk.557) */
+  cacheOnly: number;
 }
 
 export interface RechoseOptions {
@@ -65,6 +67,7 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
   const changed: RechoseChange[] = [];
   const spellings: RechoseChange[] = [];
   let marked = 0;
+  let cacheOnly = 0;
   const lines = text.split('\n').map((line) => {
     const c = line.split('\t');
     if (c.length !== 6 || !REF.test(c[0]) || c[3] !== 'guess') return line;
@@ -81,6 +84,12 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
       hit = another[0];
       spelling = true;
     }
+    // a reading that only Morpheus's cache offers: as a chosen row it is outside the candidates of a host with no cache, which refuses it and holds its chapter (Jos 9: διαθῶμαι, πορεύθητε, ὤμοσαν;
+    // tests/unit/lxx-ship-jos-chapters.test.ts), where a guess row ships there as on the Laptop
+    if (hit.source === 'morpheus') {
+      cacheOnly++;
+      return line;
+    }
     if (c[5] === NOTE_GUESS_MARKED) {
       if (!spelling) marked++;
       return line;
@@ -94,6 +103,9 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
     // the row keeps the lemma it wrote when the ship settles the word with the lemma it shipped as a guess (an exact lemma, one spelling of a name the candidate lists, a lower-case common noun). A row that
     // would ship another lemma (the candidate's diaeresis, accent or ει) is a spelling row, whose rewrite takes the candidate's lemma
     const kept = !spelling && settledBy(pick.lemma)?.lemma === shippedLemma(pick.lemma);
+    // a lemma that differs from the candidate's by case alone and is not kept is no spelling: the ship would take the listing's case (a name's δαβείρ for Δαβείρ, a common noun's Ἀντιλήμπτωρ for ἀντιλήμπτωρ),
+    // the worse lemma, so the row stays a guess with the lemma it shipped (story mw-u2w5klk.557)
+    if (!kept && hit.lemma.normalize('NFC') !== pick.lemma && hit.lemma.normalize('NFC').toLowerCase() === pick.lemma.toLowerCase()) return line;
     if (!kept) spelling = true;
     const lemma = kept ? pick.lemma : hit.lemma;
     if (!settledBy(lemma)) return line;
@@ -104,7 +116,7 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
     changed.push(change);
     return after;
   });
-  return { text: lines.join('\n'), changed, spellings, marked };
+  return { text: lines.join('\n'), changed, spellings, marked, cacheOnly };
 }
 
 export const RECHOOSE_USAGE = 'usage: npm run lxx:rechoose -- <book>... [--spellings]';
@@ -117,6 +129,8 @@ export interface RechoseBook {
   /** guess rows still naming a candidate under another spelling of their lemma (a run without --spellings leaves them) */
   spellings: number;
   marked: number;
+  /** guess rows whose reading only the Morpheus cache offers, left as they are */
+  cacheOnly: number;
 }
 
 /** The books named on the command line, the flags apart. */
@@ -138,11 +152,12 @@ export async function runRechoose(argv: readonly string[], options: RunOptions =
     const dir = join(outDir, 'choices');
     const files = readdirSync(dir).filter((f) => f.startsWith(`${book}-`) && f.endsWith('.tsv')).sort();
     if (files.length === 0) throw new Error(`lxx:rechoose: no choices file for ${book} under ${dir}`);
-    const done: RechoseBook = { book, files: [], changed: [], spellings: 0, marked: 0 };
+    const done: RechoseBook = { book, files: [], changed: [], spellings: 0, marked: 0, cacheOnly: 0 };
     for (const f of files) {
       const path = join(dir, f);
       const got = rechooseText(readFileSync(path, 'utf8'), pending, { spellings: args.spellings });
       done.marked += got.marked;
+      done.cacheOnly += got.cacheOnly;
       done.spellings += got.spellings.filter((s) => !got.changed.includes(s)).length;
       if (got.changed.length === 0) continue;
       writeFileSync(path, got.text);
@@ -155,7 +170,7 @@ export async function runRechoose(argv: readonly string[], options: RunOptions =
     for (const f of files) left += rechooseText(readFileSync(join(dir, f), 'utf8'), pending, { spellings: args.spellings }).changed.length;
     log(
       `${book}: ${done.changed.length} guess rows rechosen in ${done.files.length} files (${done.changed.filter((c) => c.spelling).length} under the listing's spelling of the lemma); ` +
-        `${done.marked} marked by the model stay; ${done.spellings} name another spelling and stay; ${left} such guess rows left`,
+        `${done.marked} marked by the model stay; ${done.cacheOnly} name a reading only the Morpheus cache offers and stay; ${done.spellings} name another spelling and stay; ${left} such guess rows left`,
     );
     out.push(done);
   }

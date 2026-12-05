@@ -53,19 +53,19 @@ Psa.118:18#6	V-FAI-1S	κατανοέω		0.80
 Psa.118:18#7	T-APN	ὁ		0.80	
 Psa.118:18#8	A-APN	θαυμάσιος		0.80	
 Psa.118:19#7	V-AAS-2S	ἀποστρέφω		0.80	
-Psa.118:19#9	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.118:19#9	P-1GS	ἐγώ		0.80	
 Psa.118:20#8	T-APN	ὁ		0.80	
 Psa.118:20#9	N-APN	δικαίωμα		0.80	
 Psa.118:21#1	V-AAI-2S	ἐπιτιμάω		0.80	
 Psa.118:21#2	A-DPM	ὑπερήφανος		0.80	
 Psa.118:21#3	A-NPM	ἐπικατάρατος		0.80	
 Psa.118:22#1	V-2AAM-2S	περιαιρέω		0.80	
-Psa.118:22#3	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.118:22#3	P-1GS	ἐγώ		0.80	
 Psa.118:22#4	N-ASN	ὄνειδος		0.80	
 Psa.118:22#8	T-APN	ὁ		0.80	
 Psa.118:22#9	N-APN	μαρτύριον		0.80	
 Psa.118:23#4	N-NPM	ἄρχων		0.80	
-Psa.118:23#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.118:23#6	P-1GS	ἐγώ		0.80	
 Psa.118:23#7	V-IAI-3P	καταλαλέω		0.80	
 Psa.118:24#3	T-NPN	ὁ		0.80	
 Psa.118:24#4	N-NPN	μαρτύριον		0.80	
@@ -84,7 +84,7 @@ Psa.118:27#11	A-DPN	θαυμάσιος		0.80
 Psa.118:28#6	N-GSF	ἀκηδία		0.80	
 Psa.118:28#7	V-AAM-2S	βεβαιόω		0.80	
 Psa.118:29#3	V-AAM-2S	ἀφίστημι	guess	0.40	guess: the model chose outside the candidates
-Psa.118:29#5	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.118:29#5	P-1GS	ἐγώ		0.80	
 Psa.118:30#3	V-AMI-1S	αἱρετίζω		0.80	
 Psa.118:30#4	T-APN	ὁ		0.80	
 Psa.118:30#5	N-APN	κρίμα		0.80	
@@ -139,7 +139,7 @@ Psa.118:53#1	N-NSF	ἀθυμία		0.80
 Psa.118:53#2	V-2AAI-3S	κατέχω		0.80	
 Psa.118:53#5	A-GPM	ἁμαρτωλός		0.80	
 Psa.118:53#6	T-GPM	ὁ		0.80	
-Psa.118:53#7	V-PAP-GPM	ἐγκαταλιμπάνω	guess	0.40	guess: the model answered with no candidates
+Psa.118:53#7	V-PAP-GPM	ἐγκαταλιμπάνω		0.80	
 Psa.118:54#1	A-NPN	ψαλτός		0.80	
 Psa.118:54#4	T-NPN	ὁ		0.80	
 Psa.118:54#5	N-NPN	δικαίωμα		0.80	
@@ -257,7 +257,7 @@ Psa.118:99#11	N-NSF	μελέτη		0.80
 Psa.118:100#3	V-AAI-1S	συνίημι		0.80	
 Psa.118:101#11	V-AAS-1S	φυλάσσω		0.80	
 Psa.118:102#6	V-AAI-1S	ἐκκλίνω		0.80	
-Psa.118:103#2	A-NPN	γλυκύς	guess	0.40	guess: the model chose outside the candidates
+Psa.118:103#2	A-NPN	γλυκύς		0.80	
 Psa.118:103#3	T-DSM	ὁ		0.80	
 Psa.118:103#4	N-DSM	λάρυγξ		0.80	
 Psa.118:103#6	T-NPN	ὁ		0.80	
@@ -293,7 +293,7 @@ Psa.118:112#15	N-ASF	ἄμειψις		0.80
 Psa.118:113#1	A-APM	παράνομος		0.80	
 Psa.118:114#4	N-NSM	ἀντιλήμπτωρ	guess	0.40	guess: the model answered with no candidates
 Psa.118:115#1	V-AAM-2P	ἐκκλίνω		0.80	
-Psa.118:115#3	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.118:115#3	P-1GS	ἐγώ		0.80	
 Psa.118:115#5	V-PNP-NPM	πονηρεύομαι		0.80	
 Psa.118:115#7	V-FAI-1S	ἐξερευνάω		0.80	
 Psa.118:116#1	V-2ADM-2S	ἀντιλαμβάνω		0.80	

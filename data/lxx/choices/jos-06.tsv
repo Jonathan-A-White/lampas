@@ -64,9 +64,9 @@ Jos.24:11#2	V-2AAI-2P	διαβαίνω		0.80
 Jos.24:11#6	V-2AOI-2P	παραγίνομαι	unsure	0.50	model: unsure
 Jos.24:11#8	N-ASF	Ἱεριχώ		0.80	
 Jos.24:11#15	N-ASF	Ἱεριχώ		0.80	
-Jos.24:11#23	N-NSM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
-Jos.24:11#26	N-NSM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
-Jos.24:11#35	N-NSM	Γεργεσαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.24:11#23	N-NSM	Φερεζαῖος		0.80	
+Jos.24:11#26	N-NSM	Εὑαῖος		0.80	
+Jos.24:11#35	N-NSM	Γεργεσαῖος		0.80	
 Jos.24:12#6	N-ASF	σφηκιά		0.80	
 Jos.24:12#14	N-APM	βασιλεύς		0.80	
 Jos.24:12#15	T-GPM	ὁ		0.80	
@@ -159,7 +159,7 @@ Jos.24:31#3	N-NSM	Ἰσραήλ		0.80
 Jos.24:31#9	N-GSM	Ἰησοῦς		0.80	
 Jos.24:31#17	V-AAI-3P	ἐφέλκω		0.80	
 Jos.24:31#21	N-GSM	Ἰησοῦς		0.80	
-Jos.24:31#24	V-2AAI-3P	ὁράω	guess	0.40	guess: the model answered with no candidates
+Jos.24:31#24	V-2AAI-3P	ὁράω		0.80	
 Jos.24:31#25	A-APN	πᾶς		0.80	
 Jos.24:31#26	T-APN	ὁ		0.80	
 Jos.24:31#27	N-APN	ἔργον		0.80	

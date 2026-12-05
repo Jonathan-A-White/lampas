@@ -35,7 +35,7 @@ Psa.53:1#7	T-DSM	ὁ		0.80
 Psa.53:1#8	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.53:2#5	A-APM	Ζειφαῖος	guess	0.40	guess: the model answered with no candidates
 Psa.53:2#8	T-DSM	ὁ		0.80	
-Psa.53:2#9	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.53:2#9	N-DSM	Σαούλ		0.80	
 Psa.53:2#12	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.53:3#14	V-AAM-2S	κρίνω		0.80	
 Psa.53:4#7	V-ADM-2S	ἐνωτίζομαι		0.80	
@@ -164,7 +164,7 @@ Psa.56:1#5	V-PAS-2S	διαφθείρω	unsure	0.50	model: unsure
 Psa.56:1#6	T-DSM	ὁ		0.80	
 Psa.56:1#7	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.56:1#11	T-DSN	ὁ		0.80	
-Psa.56:1#16	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.56:1#16	N-GSM	Σαούλ		0.80	
 Psa.56:1#18	T-ASN	ὁ		0.80	
 Psa.56:1#19	N-ASN	σπήλαιον		0.80	
 Psa.56:2#21	V-FAI-1S	ἐλπίζω		0.80	
@@ -242,7 +242,7 @@ Psa.57:11#1	V-FPI-3S	εὐφραίνω		0.80
 Psa.57:11#3	CONJ	ὅταν		0.80	
 Psa.57:11#6	A-GPM	ἀσεβής		0.80	
 Psa.57:11#9	P-GSM	αὐτός		0.80	
-Psa.57:11#10	V-FMI-3S	νίπτω	guess	0.40	guess: the model answered with no candidates
+Psa.57:11#10	V-FMI-3S	νίπτω		0.80	
 Psa.57:11#14	T-GSM	ὁ		0.80	
 Psa.57:11#15	A-GSM	ἁμαρτωλός		0.80	
 Psa.57:12#8	T-DSM	ὁ		0.80	
@@ -252,7 +252,7 @@ Psa.58:1#3	N-ASN	τέλος		0.80
 Psa.58:1#5	V-PAS-2S	διαφθείρω	unsure	0.50	model: unsure
 Psa.58:1#6	T-DSM	ὁ		0.80	
 Psa.58:1#7	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-Psa.58:1#12	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.58:1#12	N-NSM	Σαούλ		0.80	
 Psa.58:1#17	P-GSM	αὐτός		0.80	
 Psa.58:2#1	V-2AMM-2S	ἐξαιρέω		0.80	
 Psa.58:2#11	T-GPM	ὁ		0.80	
@@ -294,7 +294,7 @@ Psa.58:12#2	V-PAS-2S	ἀποκτείνω	unsure	0.50	model: unsure
 Psa.58:12#6	V-2ADS-3P	ἐπιλανθάνω		0.80	
 Psa.58:13#3	P-GPM	αὐτός		0.80	
 Psa.58:13#6	P-GPM	αὐτός		0.80	
-Psa.58:13#8	V-APM-3P	συλλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Psa.58:13#8	V-APM-3P	συλλαμβάνω		0.80	
 Psa.58:13#12	P-GPM	αὐτός		0.80	
 Psa.58:13#18	V-2FPI-3P	διαγγέλλω		0.80	
 Psa.58:14#8	V-FAI-3P	ὑπάρχω		0.80	
@@ -353,7 +353,7 @@ Psa.59:9#3	N-NSM	Γαλαάδ		0.80
 Psa.59:9#7	N-NSM	Μανασσῆς		0.80	
 Psa.59:9#9	N-NSM	Ἐφραίμ		0.80	
 Psa.59:9#10	N-NSF	κραταίωσις		0.80	
-Psa.59:10#1	N-NSM	Μωάβ	guess	0.40	guess: the model answered with no candidates
+Psa.59:10#1	N-NSM	Μωάβ		0.80	
 Psa.59:10#2	N-NSM	λέβης		0.80	
 Psa.59:10#9	V-FAI-1S	ἐκτείνω		0.80	
 Psa.59:10#10	T-ASN	ὁ		0.80	
@@ -395,7 +395,7 @@ Psa.60:8#14	P-GPN	αὐτός	unsure	0.50	model: unsure
 Psa.60:9#19	N-GSF	ἡμέρα		0.80	
 Psa.61:1#2	T-ASN	ὁ		0.80	
 Psa.61:1#3	N-ASN	τέλος		0.80	
-Psa.61:1#5	N-GSM	Ἰδιθούν	guess	0.40	guess: the model answered with no candidates
+Psa.61:1#5	N-GSM	Ἰδιθούν		0.80	
 Psa.61:1#6	N-NSM	ψαλμός		0.80	
 Psa.61:1#7	T-DSM	ὁ		0.80	
 Psa.61:1#8	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	

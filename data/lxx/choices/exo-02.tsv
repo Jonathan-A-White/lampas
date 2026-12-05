@@ -60,17 +60,17 @@ Exo.6:14#8	N-GSM	Ῥουβήν		0.80
 Exo.6:14#9	A-GSM	πρωτότοκος		0.80	
 Exo.6:14#10	N-GSM	Ἰσραήλ		0.80	
 Exo.6:14#11	N-NSM	Ἐνώχ		0.80	
-Exo.6:14#13	N-NSM	Φαλλούς	guess	0.40	guess: the model chose outside the candidates
+Exo.6:14#13	N-NSM	Φαλλούς		0.80	
 Exo.6:14#14	N-NSM	Ἁσρών		0.80	
 Exo.6:14#16	N-NSM	Χαρμεί		0.80	
 Exo.6:14#20	N-GSM	Ῥουβήν		0.80	
 Exo.6:15#3	N-GSM	Συμεών		0.80	
-Exo.6:15#4	N-NSM	Ἰεμιήλ	guess	0.40	guess: the model answered with no candidates
+Exo.6:15#4	N-NSM	Ἰεμιήλ		0.80	
 Exo.6:15#6	N-NSM	Ἰαμείν	guess	0.40	guess: the model chose outside the candidates
 Exo.6:15#8	N-NSM	Ἰώαδ		0.80	
-Exo.6:15#10	N-NSM	Ἰαχείν	guess	0.40	guess: the model answered with no candidates
+Exo.6:15#10	N-NSM	Ἰαχείν		0.80	
 Exo.6:15#12	N-NSM	Σάαρ		0.80	
-Exo.6:15#14	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Exo.6:15#14	N-NSM	Σαούλ		0.80	
 Exo.6:15#18	N-GSF	Φοίνισσα	guess	0.40	guess: the model chose outside the candidates
 Exo.6:15#24	N-GSM	Συμεών		0.80	
 Exo.6:16#2	D-NPN	οὗτος		0.80	
@@ -79,19 +79,19 @@ Exo.6:16#4	N-NPN	ὄνομα		0.80
 Exo.6:16#7	N-GSM	Λευΐ		0.80	
 Exo.6:16#9	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
 Exo.6:16#10	P-GPM	αὐτός		0.80	
-Exo.6:16#11	N-NSM	Γεδσών	guess	0.40	guess: the model answered with no candidates
+Exo.6:16#11	N-NSM	Γεδσών		0.80	
 Exo.6:16#13	N-NSM	Καάθ		0.80	
 Exo.6:16#15	N-NSM	Μεραρεί		0.80	
 Exo.6:16#17	T-NPN	ὁ		0.80	
 Exo.6:16#18	N-NPN	ἔτος		0.80	
 Exo.6:16#21	N-GSM	Λευΐ		0.80	
 Exo.6:17#4	N-GSM	Γεδσών		0.80	
-Exo.6:17#5	N-NSM	Λοβενί	guess	0.40	guess: the model answered with no candidates
+Exo.6:17#5	N-NSM	Λοβενί		0.80	
 Exo.6:17#7	N-NSM	Σεμεΐ		0.80	
 Exo.6:17#8	N-NPM	οἶκος		0.80	
 Exo.6:17#10	P-GPM	αὐτός		0.80	
 Exo.6:18#3	N-GSM	Καάθ		0.80	
-Exo.6:18#4	N-NSM	Ἀμβράμ	guess	0.40	guess: the model answered with no candidates
+Exo.6:18#4	N-NSM	Ἀμβράμ		0.80	
 Exo.6:18#6	N-NSM	Ἰσαχάρ		0.80	
 Exo.6:18#7	N-NSM	Χεβρών		0.80	
 Exo.6:18#9	N-NSM	Ὀζειήλ		0.80	
@@ -100,7 +100,7 @@ Exo.6:18#12	N-NPN	ἔτος		0.80
 Exo.6:18#15	N-GSM	Καάθ		0.80	
 Exo.6:18#18	N-NPN	ἔτος	unsure	0.50	model: unsure
 Exo.6:19#3	N-GSM	Μεραρεί		0.80	
-Exo.6:19#4	N-NSM	Μοολί	guess	0.40	guess: the model answered with no candidates
+Exo.6:19#4	N-NSM	Μοολεί		0.80	
 Exo.6:19#6	N-NSM	Ὀμουσεί		0.80	
 Exo.6:19#8	N-NPM	οἶκος		0.80	
 Exo.6:19#9	N-GPF	πατριά		0.80	
@@ -123,7 +123,7 @@ Exo.6:21#4	N-NSM	Κορέ		0.80
 Exo.6:21#6	N-NSM	Νάφεκ		0.80	
 Exo.6:21#8	N-NSM	Ζεχρεί		0.80	
 Exo.6:22#3	N-GSM	Ὀζειήλ		0.80	
-Exo.6:22#4	N-NSM	Ἐλισαφάν	guess	0.40	guess: the model answered with no candidates
+Exo.6:22#4	N-NSM	Ἐλισαφάν		0.80	
 Exo.6:22#6	N-NSM	Σεγρεί		0.80	
 Exo.6:23#3	N-NSM	Ἀαρών		0.80	
 Exo.6:23#7	N-GSM	Ἀμιναδάβ		0.80	
@@ -132,7 +132,7 @@ Exo.6:23#10	P-DSM	αὐτός		0.80
 Exo.6:23#14	P-DSM	αὐτός		0.80	
 Exo.6:23#25	N-ASM	Ἰθαμάρ		0.80	
 Exo.6:24#3	N-GSM	Κορέ		0.80	
-Exo.6:24#4	N-NSM	Ἀσείρ	guess	0.40	guess: the model answered with no candidates
+Exo.6:24#4	N-NSM	Ἀσείρ		0.80	
 Exo.6:24#6	N-NSM	Ἐλκανά		0.80	
 Exo.6:24#8	N-NSM	Ἀβιασάρ		0.80	
 Exo.6:24#12	N-GSM	Κορέ		0.80	
@@ -192,7 +192,7 @@ Exo.7:6#5	N-NSM	Ἀαρών		0.80
 Exo.7:6#8	P-DPM	αὐτός		0.80	
 Exo.7:7#6	N-NSM	Ἀαρών		0.80	
 Exo.7:7#10	P-GSM	αὐτός		0.80	
-Exo.7:7#13	A-GPN	τρεῖς, τρία	guess	0.40	guess: the model chose outside the candidates
+Exo.7:7#13	A-GPN	τρεῖς, τρία		0.80	
 Exo.7:7#17	N-ASM	Φαραώ		0.80	
 Exo.7:8#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.7:8#7	N-ASM	Ἀαρών		0.80	
@@ -342,11 +342,11 @@ Exo.8:8#3	N-NSM	Φαραώ		0.80
 Exo.8:8#4	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.8:8#6	N-ASM	Ἀαρών		0.80	
 Exo.8:8#9	V-ADM-2P	εὔχομαι	unsure	0.50	model: unsure
-Exo.8:8#11	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Exo.8:8#11	P-1GS	ἐγώ		0.80	
 Exo.8:8#15	V-2AAM-3S	περιαιρέω		0.80	
-Exo.8:8#19	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Exo.8:8#19	P-1GS	ἐγώ		0.80	
 Exo.8:8#22	T-GSM	ὁ		0.80	
-Exo.8:8#23	S-1SGSM	ἐμός	guess	0.40	guess: the model chose outside the candidates
+Exo.8:8#23	S-1SGSM	ἐμός		0.80	
 Exo.8:9#5	N-ASM	Φαραώ		0.80	
 Exo.8:9#6	V-AMM-2S	τάσσω	guess	0.40	guess: the model chose outside the candidates
 Exo.8:9#10	V-ADS-1S	εὔχομαι		0.80	
@@ -413,7 +413,7 @@ Exo.8:22#9	N-ASF	Γέσεμ		0.80
 Exo.8:22#15	V-PAI-3S	ἔπειμι		0.80	
 Exo.8:23#5	A-ASN	μέσος		0.80	
 Exo.8:23#6	T-GSM	ὁ		0.80	
-Exo.8:23#7	S-1SGSM	ἐμός	guess	0.40	guess: the model chose outside the candidates
+Exo.8:23#7	S-1SGSM	ἐμός		0.80	
 Exo.8:23#11	A-ASN	μέσος		0.80	
 Exo.8:23#12	T-GSM	ὁ		0.80	
 Exo.8:23#20	D-NSN	οὗτος		0.80	
@@ -448,7 +448,7 @@ Exo.8:28#3	N-NSM	Φαραώ		0.80
 Exo.8:28#17	ADV	μακρός		0.80	
 Exo.8:28#18	V-FAI-2P	ἀποτείνω		0.80	
 Exo.8:28#20	V-ADM-2P	εὔχομαι	unsure	0.50	model: unsure
-Exo.8:28#23	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Exo.8:28#23	P-1GS	ἐγώ		0.80	
 Exo.8:29#4	D-NSM	ὅδε		0.80	
 Exo.8:29#6	V-FDI-1S	ἐξέρχομαι		0.80	
 Exo.8:29#10	V-FDI-1S	εὔχομαι		0.80	
@@ -479,7 +479,7 @@ Exo.9:1#12	D-APN	ὅδε, ἥδε		0.80
 Exo.9:1#17	T-GPM	ὁ		0.80	
 Exo.9:1#18	N-GPM	Ἑβραῖος		0.80	
 Exo.9:1#19	V-AAM-2S	ἐξαποστέλλω		0.80	
-Exo.9:2#12	V-PAI-2S	ἐγκρατέω	guess	0.40	guess: the model chose outside the candidates
+Exo.9:2#12	V-PAI-2S	ἐγκρατέω		0.80	
 Exo.9:2#13	P-GSM	αὐτός		0.80	
 Exo.9:3#4	V-FDI-3S	ἔπειμι		0.80	
 Exo.9:3#9	T-DPN	ὁ		0.80	
@@ -625,7 +625,7 @@ Exo.9:27#7	N-ASM	Ἀαρών		0.80
 Exo.9:27#10	P-DPM	αὐτός		0.80	
 Exo.9:27#12	T-ASN	ὁ		0.80	
 Exo.9:28#1	V-ADM-2P	εὔχομαι	unsure	0.50	model: unsure
-Exo.9:28#4	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Exo.9:28#4	P-1GS	ἐγώ		0.80	
 Exo.9:28#8	V-AMM-3S	παύω		0.80	
 Exo.9:28#16	N-ASN	πῦρ		0.80	
 Exo.9:28#22	V-FPI-2P	προστίθημι		0.80	

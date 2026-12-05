@@ -541,7 +541,7 @@ Psa.93:15#12	A-NPM	εὐθής		0.80
 Psa.93:15#15	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.93:16#1	I-NSM	τίς		0.80	
 Psa.93:16#7	I-NSM	τίς		0.80	
-Psa.93:16#8	V-FMI-3S	συμπαρίστημι	guess	0.40	guess: the model answered with no candidates
+Psa.93:16#8	V-FMI-3S	συμπαρίστημι		0.80	
 Psa.93:17#8	A-ASN	βραχύς		0.80	
 Psa.93:18#2	V-IAI-1S	λέγω		0.80	
 Psa.93:18#3	V-RPI-3S	σαλεύω		0.80	
@@ -552,7 +552,7 @@ Psa.93:19#3	T-ASN	ὁ		0.80
 Psa.93:19#4	N-ASN	πλῆθος		0.80	
 Psa.93:19#5	T-GPF	ὁ		0.80	
 Psa.93:19#6	N-GPF	ὀδύνη		0.80	
-Psa.93:20#2	V-FDI-3S	συμπρόσειμι	guess	0.40	guess: the model answered with no candidates
+Psa.93:20#2	V-FDI-3S	συμπρόσειμι		0.80	
 Psa.93:21#4	A-GSM	δίκαιος		0.80	
 Psa.93:21#6	N-ASN	αἷμα		0.80	
 Psa.93:21#7	A-ASN	ἀθῷος		0.80	
@@ -593,7 +593,7 @@ Psa.94:7#13	N-NPN	πρόβατον		0.80
 Psa.94:7#15	P-GSM	αὐτός		0.80	
 Psa.94:8#5	P-GSM	αὐτός		0.80	
 Psa.94:9#1	ADV	οὗ		0.80	
-Psa.94:9#8	V-2AAI-3P	ὁράω	guess	0.40	guess: the model answered with no candidates
+Psa.94:9#8	V-2AAI-3P	ὁράω		0.80	
 Psa.94:9#9	T-APN	ὁ		0.80	
 Psa.94:9#10	N-APN	ἔργον		0.80	
 Psa.94:10#2	N-APN	ἔτος		0.80	
