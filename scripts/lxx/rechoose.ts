@@ -8,12 +8,14 @@
 // A row that names the lemma under another spelling (Σίν for the form's own Σείν, Ἰσμαηλίτης for Ἰσμαηλείτης, Σαρουΐα for Σαρουία) is counted always and rewritten with the listing's spelling only under
 // `--spellings`: that changes the lemma the word ships. A spelling is the same letters but for ι for ει (the Septuagint's own spelling of Σείν, Ἰσμαηλείτης); an accent that differs, a doubled letter (Σάρρα, Σάρα), a changed ending, another word or a name
 // written in lower case is another lemma, never this rule's.
+// A row that names another lemma than the listing's for its parsing (ἥκατε V-AAI-2P guessed ἥκω while Morpheus offers ἵημι, Gen.42:7#20; story mw-u2w5klk.600) is never rewritten: which of the two is the word is a person's to say
+// (TAGNT's own lemma, the form's spelling, another word). It is counted always, as 'unchecked', until the row's note is `NOTE_GUESS_CHECKED`: the person who looked wrote the note, and the row stays a guess.
 // No paid API is called; the files are rewritten in place and a second run changes nothing.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { derivedBook, type RunOptions } from './batches';
-import { applyChoices, candidateOf, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_MARKED, type Choice } from './choices';
+import { applyChoices, candidateOf, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, NOTE_GUESS_MARKED, type Choice } from './choices';
 import { OUT_DIR, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { pronounCode, shippedLemma } from './complete';
 import { requireSources } from './sources';
@@ -47,6 +49,16 @@ export interface Rechosen {
   spellings: RechoseChange[];
   /** the guess rows the model marked itself, whose reading is a candidate: left as they are */
   marked: number;
+  /** the guess rows whose parsing is a candidate under another lemma (not a spelling of theirs) that no person has checked: left as they are, listed for a person */
+  others: RechoseOther[];
+}
+
+/** One guess row that names another lemma than the listing's for its parsing. */
+export interface RechoseOther {
+  ref: string;
+  row: string;
+  /** the lemmas the listing offers that parsing under */
+  listed: string[];
 }
 
 export interface RechoseOptions {
@@ -64,6 +76,7 @@ const rowText = (cols: readonly string[]): string => cols.join('\t');
 export function rechooseText(text: string, pending: ReadonlyMap<string, PendingWord>, options: RechoseOptions = {}): Rechosen {
   const changed: RechoseChange[] = [];
   const spellings: RechoseChange[] = [];
+  const others: RechoseOther[] = [];
   let marked = 0;
   const lines = text.split('\n').map((line) => {
     const c = line.split('\t');
@@ -77,7 +90,11 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
       const reads = (x: WordCandidate): boolean => x.morph === pick.parsing || pronounCode(x.lemma, pick.parsing) === x.morph;
       const another = word.candidates.filter((x) => reads(x) && spellingOf(pick.lemma, x.lemma));
       // one lemma between them: Καρμήλιος reads Καρμηλίος and not Καρμηλίας
-      if (new Set(another.map((x) => x.lemma)).size !== 1) return line;
+      if (new Set(another.map((x) => x.lemma)).size !== 1) {
+        const listed = [...new Set(word.candidates.filter(reads).map((x) => x.lemma))];
+        if (listed.length > 0 && c[5] !== NOTE_GUESS_CHECKED) others.push({ ref: c[0], row: line, listed });
+        return line;
+      }
       hit = another[0];
       spelling = true;
     }
@@ -104,7 +121,7 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
     changed.push(change);
     return after;
   });
-  return { text: lines.join('\n'), changed, spellings, marked };
+  return { text: lines.join('\n'), changed, spellings, marked, others };
 }
 
 export const RECHOOSE_USAGE = 'usage: npm run lxx:rechoose -- <book>... [--spellings]';
@@ -117,6 +134,8 @@ export interface RechoseBook {
   /** guess rows still naming a candidate under another spelling of their lemma (a run without --spellings leaves them) */
   spellings: number;
   marked: number;
+  /** the guess rows naming another lemma than the listing's for their parsing that no person has checked, by reference and the lemmas listed */
+  others: RechoseOther[];
 }
 
 /** The books named on the command line, the flags apart. */
@@ -138,11 +157,12 @@ export async function runRechoose(argv: readonly string[], options: RunOptions =
     const dir = join(outDir, 'choices');
     const files = readdirSync(dir).filter((f) => f.startsWith(`${book}-`) && f.endsWith('.tsv')).sort();
     if (files.length === 0) throw new Error(`lxx:rechoose: no choices file for ${book} under ${dir}`);
-    const done: RechoseBook = { book, files: [], changed: [], spellings: 0, marked: 0 };
+    const done: RechoseBook = { book, files: [], changed: [], spellings: 0, marked: 0, others: [] };
     for (const f of files) {
       const path = join(dir, f);
       const got = rechooseText(readFileSync(path, 'utf8'), pending, { spellings: args.spellings });
       done.marked += got.marked;
+      done.others.push(...got.others);
       done.spellings += got.spellings.filter((s) => !got.changed.includes(s)).length;
       if (got.changed.length === 0) continue;
       writeFileSync(path, got.text);
@@ -155,8 +175,9 @@ export async function runRechoose(argv: readonly string[], options: RunOptions =
     for (const f of files) left += rechooseText(readFileSync(join(dir, f), 'utf8'), pending, { spellings: args.spellings }).changed.length;
     log(
       `${book}: ${done.changed.length} guess rows rechosen in ${done.files.length} files (${done.changed.filter((c) => c.spelling).length} under the listing's spelling of the lemma); ` +
-        `${done.marked} marked by the model stay; ${done.spellings} name another spelling and stay; ${left} such guess rows left`,
+        `${done.marked} marked by the model stay; ${done.spellings} name another spelling and stay; ${left} such guess rows left; ${done.others.length} name another lemma than the listing's and are not checked`,
     );
+    for (const o of done.others) log(`  ${o.ref}: ${o.row.split('\t').slice(1, 3).join(' ')} is listed under ${o.listed.join(' | ')}`);
     out.push(done);
   }
   return out;
