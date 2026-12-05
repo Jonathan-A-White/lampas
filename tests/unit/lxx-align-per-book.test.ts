@@ -54,3 +54,20 @@ describe('a book\'s notes file', () => {
     }
   });
 });
+
+// mw-u2w5klk.608: the head of a book's real-data test and its notes file said 'no Morpheus cache' of a book whose generated report records a mapping ('Morpheus mapping: <N>.')
+describe('what a book\'s comments say of its Morpheus cache', () => {
+  it('denies a book no cache when docs/lxx-align/<code>.txt records a mapping, in the head of its real-data test and in its notes', () => {
+    const wrong: string[] = [];
+    for (const code of books()) {
+      if (!/^Morpheus mapping: \d+\.$/m.test(text(join(DOCS, `${code}.txt`)))) continue;
+      const files: Array<[string, string]> = [];
+      const own = join(UNIT, `lxx-align-choose-${code}.test.ts`);
+      if (existsSync(own)) files.push([own, text(own).split('\n').slice(0, 20).join('\n')]);
+      const notes = join(DOCS, `${code}-notes.txt`);
+      if (existsSync(notes)) files.push([notes, text(notes)]);
+      for (const [file, body] of files) if (/\b(?:ships )?with no Morpheus cache\b|\bno Morpheus cache any\w+/i.test(body)) wrong.push(file);
+    }
+    expect(wrong, 'these say a book has no Morpheus cache, and its report records a mapping').toEqual([]);
+  });
+});
