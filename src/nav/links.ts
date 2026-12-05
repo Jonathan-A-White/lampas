@@ -8,6 +8,7 @@ import type { BookIndex, Chapter } from '../data/chapter';
 import type { Lookup } from '../WordSheet';
 import type { LemmaEntry, LemmaLexicon } from '../data/lexicon';
 import type { OpenChapter } from '../data/readerChapter';
+import { lastVerseFrom } from '../data/lastVerse';
 import { lemmaKeyOf } from '../data/lemma';
 import { OSIS, OT_OSIS } from '../data/osis';
 import { LINK_ORIGIN } from '../config';
@@ -192,7 +193,8 @@ export function resolveReference(text: string, index: BookIndex | null, fallback
   const chapter = Math.min(Math.max(wanted, 1), info.chapters);
   if (chapter !== wanted) return { book, chapter, verse: null, notice: notHeld(asked, titleOf(book, chapter), printed) };
   if (parsed.verse === undefined) return { book, chapter, verse: null, notice: null };
-  const last = info.verses[chapter - 1];
+  const count = info.verses[chapter - 1];
+  const last = count === undefined ? undefined : lastVerseFrom(book, chapter, count);
   const verse = last === undefined ? Math.max(parsed.verse, 1) : Math.min(Math.max(parsed.verse, 1), last);
   if (verse !== parsed.verse) return { book, chapter, verse, notice: notHeld(asked, `${titleOf(book, chapter)}:${verse}`, printed) };
   const to = parsed.to === undefined ? undefined : Math.min(parsed.to, last ?? parsed.to);

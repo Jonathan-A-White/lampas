@@ -2,6 +2,7 @@
 // is smaller than the book, a chapter and then a verse. parseGoal reads what he typed against the index (so a chapter or a verse
 // the text lacks is refused); the book list is src/data/books.ts, not a second one.
 import { bookOf, BOOKS } from './books';
+import { hasVerseFrom } from './lastVerse';
 import type { BookIndex } from './chapter';
 
 export interface Goal {
@@ -31,7 +32,7 @@ export function parseGoal(text: string, index: BookIndex): Goal | undefined {
   if (chapter < 1 || chapter > info.chapters) return undefined;
   if (verseText === undefined) return { book: book.code, chapter };
   const verse = Number(verseText);
-  if (verse < 1 || verse > (info.verses[chapter - 1] ?? 0)) return undefined;
+  if (!hasVerseFrom(book.code, chapter, verse, info.verses[chapter - 1])) return undefined;
   return { book: book.code, chapter, verse };
 }
 

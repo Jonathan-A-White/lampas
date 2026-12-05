@@ -8,6 +8,7 @@ import { apocryphaBookOf } from '../data/apocrypha';
 import { BOOK_INDEX } from '../data/bookIndex';
 import { titleOf, otBookOf, isHeld } from '../data/books';
 import type { StudyResources } from '../data/repositories';
+import { hasVerseFrom } from '../data/lastVerse';
 import { isHebrewText } from '../data/lemma';
 import { parseCopyRange, type CopyRange } from '../copy/rangeText';
 import { parseCanonReference } from '../nav/links';
@@ -51,7 +52,7 @@ export function placeOf(reference: string): TutorPlace | null {
   let title: string;
   if (parsed.testament === 'nt') {
     const info = BOOK_INDEX.books.find((b) => b.code === book);
-    if (!info || chapter > info.chapters || (verse !== undefined && verse > (info.verses[chapter - 1] ?? 0))) return null;
+    if (!info || chapter > info.chapters || (verse !== undefined && !hasVerseFrom(book, chapter, verse, info.verses[chapter - 1]))) return null;
     title = titleOf(book, chapter);
   } else {
     const info = parsed.testament === 'ap' ? apocryphaBookOf(book) : otBookOf(book);
