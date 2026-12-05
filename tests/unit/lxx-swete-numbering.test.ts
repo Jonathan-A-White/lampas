@@ -15,7 +15,7 @@ import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
 /** Lampas's verse counts (public/data/index.json) of the books the fixture's sections are in */
-const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24] };
+const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31] };
 const refOf = (code: string, chapter: number, verse: number): string[] => lampasRefs(code === 'jol' ? 'joe' : code, chapter, verse, maps, COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
 
 describe("Swete's English-numbered chapters keep their own numbers in Lampas", () => {
@@ -81,6 +81,31 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
     expect(refOf('2sa', 19, 44)).toEqual([]);
     expect(maps.toGreek('2sa 19:43').refs).toEqual(['2sa 19:43']);
     expect(maps.toGreek('2sa 18:33').refs).toEqual(['2sa 18:33']);
+  });
+
+  // mw-u2w5klk.581: the table's Greek column ends Ezekiel 21 at 37 (Rahlfs: its 21:1-5 are the English 20:45-49), but Swete's Ezekiel 20 has 49 verses and his 21 has 32: his 20:45 'Καὶ ἐγένετο λόγος Κυρίου πρὸς μέ' and
+  // 20:46 'Υἱὲ ἀνθρώπου, στήρισον τὸ πρόσωπόν σου' (Teman, the forest of Negeb) are the English 20:45-46, his 21:1 'Καὶ ἐγένετο λόγος Κυρίου' the English 21:1 and his 21:32 the English 21:32; Brenton numbers the same
+  it("puts Swete's Ezekiel 20:45-49 and 21:1-32 at the English verses of the same number", () => {
+    for (let v = 45; v <= 49; v++) expect(refOf('ezk', 20, v), `Ezekiel 20:${v}`).toEqual([`ezk 20:${v}`]);
+    for (let v = 1; v <= 32; v++) expect(refOf('ezk', 21, v), `Ezekiel 21:${v}`).toEqual([`ezk 21:${v}`]);
+    expect(refOf('ezk', 21, 33)).toEqual([]);
+    expect(refOf('ezk', 21, 37)).toEqual([]);
+    expect(refOf('ezk', 22, 1)).toEqual(['ezk 22:1']);
+  });
+
+  it('gives each of Ezekiel 20:45-49 and 21\'s 32 verses one Lampas verse, none twice, and answers the Greek verse of each', () => {
+    const seen = new Set<string>();
+    for (let v = 1; v <= 32; v++) {
+      const refs = refOf('ezk', 21, v);
+      expect(refs, `Ezekiel 21:${v}`).toHaveLength(1);
+      expect(seen.has(refs[0]), refs[0]).toBe(false);
+      seen.add(refs[0]);
+    }
+    expect(maps.toGreek('ezk 20:45').refs).toEqual(['ezk 20:45']);
+    expect(maps.toGreek('ezk 21:1').refs).toEqual(['ezk 21:1']);
+    expect(maps.toGreek('ezk 21:32').refs).toEqual(['ezk 21:32']);
+    expect(maps.lxx2012ToGreek('ezk 21:1').refs).toEqual(['ezk 21:1']);
+    expect(maps.lxx2012ToGreek('ezk 20:46').refs).toEqual(['ezk 20:46']);
   });
 
   it('answers the Greek verse of a Lampas verse the same way', () => {
