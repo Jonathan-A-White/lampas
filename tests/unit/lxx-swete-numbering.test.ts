@@ -15,7 +15,7 @@ import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
 /** Lampas's verse counts (public/data/index.json) of the books the fixture's sections are in */
-const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31], '2ki': [...Array<number>(10).fill(10), 21, 21] };
+const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31], '2ki': [...Array<number>(10).fill(10), 21, 21], '1ch': [54, 55, 24, 43, 26, 81, 40, 40, 44, 14, 47, 40] };
 const refOf = (code: string, chapter: number, verse: number): string[] => lampasRefs(code === 'jol' ? 'joe' : code, chapter, verse, maps, COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
 
 describe("Swete's English-numbered chapters keep their own numbers in Lampas", () => {
@@ -130,6 +130,25 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
     expect(maps.toGreek('2ki 12:21').refs).toEqual(['2ki 12:21']);
     expect(maps.lxx2012ToGreek('2ki 12:1').refs).toEqual(['2ki 12:1']);
     expect(maps.lxx2012ToGreek('2ki 12:21').refs).toEqual(['2ki 12:21']);
+  });
+
+  // mw-u2w5klk.575: the table's Greek column ends 1 Chronicles 6 at 66 and 12 at 41 (Rahlfs: its Greek 5:27-41 are the English 6:1-15, its 6:1-66 the English 6:16-81, and its 12:4-5 the English 12:4), but Swete's 6 has 81 verses
+  // and his 12 has 40, as Brenton's: his 6:1 ('Υἱοὶ Λευεί· Γεδσών, Καὰθ καὶ Μαραρεί') and 6:16 (the same line again) are the English 6:1 and 6:16, his 6:81 ('καὶ τὴν Ἑσεβὼν ... καὶ τὴν Γαζέρ') the English 6:81, his 12:4
+  // ('Σαμαίας ὁ Γαβαωνείτης') and 12:5 ('Ἀζαὶ καὶ Ἀρειμοὺθ') the English 12:4 and 12:5 and his 12:40 the English 12:40: he follows the section's Latin column.
+  it("puts Swete's 1 Chronicles 6:1-81 and 12:1-40 at the English verses of the same number", () => {
+    for (let v = 1; v <= 81; v++) expect(refOf('1ch', 6, v), `1 Chronicles 6:${v}`).toEqual([`1ch 6:${v}`]);
+    for (let v = 1; v <= 40; v++) expect(refOf('1ch', 12, v), `1 Chronicles 12:${v}`).toEqual([`1ch 12:${v}`]);
+    expect(refOf('1ch', 6, 82)).toEqual([]);
+    expect(refOf('1ch', 12, 41)).toEqual([]);
+  });
+
+  it("answers the Greek verse of each of 1 Chronicles 6's 81 and 12's 40 Lampas verses as itself, and Brenton's too", () => {
+    for (const [chapter, count] of [[6, 81], [12, 40]] as const) {
+      for (let v = 1; v <= count; v++) {
+        expect(maps.toGreek(`1ch ${chapter}:${v}`).refs, `1ch ${chapter}:${v}`).toEqual([`1ch ${chapter}:${v}`]);
+        expect(maps.lxx2012ToGreek(`1ch ${chapter}:${v}`).refs, `Brenton 1ch ${chapter}:${v}`).toEqual([`1ch ${chapter}:${v}`]);
+      }
+    }
   });
 
   it('answers the Greek verse of a Lampas verse the same way', () => {
