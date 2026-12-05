@@ -1496,6 +1496,19 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       expect(listed('ἀποσταλήσεται')).toContain(nfc('ἀποστέλλω V-2FPI-3S'));
     });
 
+    it('reads a verb TBESG gives no part of speech: ὑπεροφθήσεται (Eze.7:19#12) is ὑπεροράω and ἀπορρυήσεται (Psa.1:3#26) is ἀπορρέω (mw-u2w5klk.526)', () => {
+      const blank = (n: number, lemma: string): string => `G${9600 + n}\tG${9600 + n} =\tG${9600 + n}\t${lemma}\tx\t\tto do something\t`;
+      const honest = readTbesg(['ὁράω', 'ὑπεροράω', 'ῥέω', 'ἀπορρέω', 'ἐξωτέρω', 'μακροτέρω'].map((lemma, i) => (i === 0 || i === 2 ? row(i, lemma, 'V') : blank(i, lemma))).join('\n'));
+      const read = (form: string): string[] => {
+        const word = { ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+        return completeReadings([word], () => nfc(form), undefined, { lexicon: honest, ntPos: new Map<string, Set<string>>() })[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+      };
+      expect(read('ὑπεροφθήσεται')).toContain(nfc('ὑπεροράω V-FPI-3S'));
+      expect(read('ἀπορρυήσεται')).toContain(nfc('ἀπορρέω V-2FPI-3S'));
+      // a comparative adverb in -ω is not a verb
+      expect(read('ἐξωτερθήσεται').some((r) => r.startsWith(nfc('ἐξωτέρω')))).toBe(false);
+    });
+
     it('reads the future passive of a compound with its prefix joined: ἐξενεχθήσεσθε, ἀπενεχθήσονται, ἀνενεχθήσεται, ἀποσβεσθήσεται, ἐνπλησθήσονται, ἐκβληθήσεται, ἐνπλακήσονται', () => {
       expect(listed('ἐξενεχθήσεσθε')).toContain(nfc('ἐκφέρω V-FPI-2P'));
       expect(listed('ἀπενεχθήσονται')).toContain(nfc('ἀποφέρω V-FPI-3P'));
