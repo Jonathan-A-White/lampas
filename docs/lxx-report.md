@@ -27,11 +27,11 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.6% | 0.5 | 2.2% of 415 | 0 / 58 / 127 | all | SHIPPABLE |
 | Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 0.7% | 0.6 | 3.0% of 329 | 62 / 26 / 90 | all | SHIPPABLE |
-| Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.6% | 0 | 0.6% | 0.3 | 0.8% of 253 | 34 / 17 / 59 | all | SHIPPABLE |
-| Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 0.9% | 0.2 | 4.5% of 337 | 23 / 34 / 156 | all | SHIPPABLE |
-| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 1.0% | 0.5 | 3.3% of 242 | 76 / 34 / 110 | all | SHIPPABLE |
+| Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.6% | 0 | 0.5% | 0.3 | 0.8% of 253 | 34 / 14 / 46 | all | SHIPPABLE |
+| Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 0.6% | 0.2 | 4.5% of 337 | 23 / 23 / 93 | all | SHIPPABLE |
+| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 0.8% | 0.5 | 3.3% of 242 | 76 / 25 / 80 | all | SHIPPABLE |
 | Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 1.5% | 0.3 | 7.0% of 186 | 119 / 18 / 87 | all | SHIPPABLE |
-| Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 1.1% | 0.1 | — | 7 / 14 / 152 | all | SHIPPABLE |
+| Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.6% | 0.1 | — | 7 / 6 / 76 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 1.7% | 1.0 | — | 2 / 2 / 32 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.6% | 25.2% | 0 | 0.4% | 0.4 | 7.9% of 253 | 0 / 9 / 68 | all | SHIPPABLE |
 | 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 7.8% | 2,988 | 0.2% | 0.2 | — | 1 / 3 / 40 | 1-9 of 24 | NOT: pending: 2988 |
@@ -47,7 +47,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 5.9% | 2,615 | 0.4% | 0.3 | — | 3 / 16 / 20 | 1-7 of 29 | NOT: pending: 2615 |
 | Ecclesiastes (Ecc) | 4,518 | 64.9% | 3.7% | 4.6% | 16.7% | 458 | 0.1% | 0.0 | — | 0 / 3 / 2 | 1-7 of 12 | NOT: pending: 458 |
 | Song of Solomon (Sol) | 1,994 | 60.5% | 8.9% | 4.0% | 0.0% | 531 | 0.0% | 1.0 | — | 0 / 0 / 0 | none | NOT: pending: 531 |
-| Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 1.0% | 0.6 | 7.5% of 333 | 87 / 49 / 123 | all | SHIPPABLE |
+| Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.7% | 0.6 | 7.5% of 333 | 84 / 18 / 84 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 0.0% | 6,502 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 6502 |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 0.0% | 700 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 700 |
 | Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 0.0% | 7,292 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 7292 |
