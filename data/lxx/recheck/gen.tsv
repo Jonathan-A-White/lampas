@@ -65,7 +65,7 @@ Gen.15:1#16	N-VSM	Ἀβράμ		0.80
 Gen.15:15#3	V-FDI-2S	ἀπέρχομαι		0.80	
 Gen.15:17#18	V-2AAI-3P	διέρχομαι		0.80	
 Gen.16:3#25	T-DSM	ὁ		0.80	
-Gen.16:6#23	N-NSF	Σάρα	guess	0.40	guess: the model chose outside the candidates
+Gen.16:6#23	N-NSF	Σάρα		0.80	
 Gen.16:14#17	N-GSM	Βάραδ		0.80	
 Gen.17:1#10	T-DSM	ὁ		0.80	
 Gen.17:5#17	A-GPN	πολύς		0.80	

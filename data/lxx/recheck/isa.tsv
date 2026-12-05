@@ -72,7 +72,7 @@ Isa.10:24#3	D-APN	ὅδε, ἥδε		0.80
 Isa.10:24#21	V-FAI-3S	πατάσσω		0.80	
 Isa.10:24#25	V-PAI-1S	ἐπάγω		0.80	
 Isa.10:29#21	N-ASF	Ῥαμᾶ		0.80	
-Isa.10:29#23	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Isa.10:29#23	N-GSM	Σαούλ		0.80	
 Isa.10:30#3	N-GSF	Γαλείμ	unsure	0.50	model: unsure
 Isa.11:4#3	A-DSM	ταπεινός		0.80	
 Isa.11:7#10	N-NPN	παιδίον		0.80	

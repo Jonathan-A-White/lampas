@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 284,373 words of the shipped chapters, 1012 distinct parsing codes (108 of the gaps below are in no chapter of the New Testament).
 * **257 codes have a table but no cell for the form** (2,979 words), 90 have a cell in another table than the one the word sheet shows (8,152 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (72,502 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 2123 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 2124 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -500,6 +500,7 @@ None.
 | ἀντιλήμπτωρ | 15 | ἀντιλήμπτωρ (ἀντιλήμπτωρ) Psa 3:4 |
 | Μαχείρ | 15 | Μαχεὶρ (Μαχείρ) Gen 46:20 |
 | Μελχόλ | 15 | Μελχόλ (Μελχόλ) 1sa 19:17 |
+| Σάρα | 15 | Σάρᾳ (Σάρα) Gen 12:11 |
 | Σηλώμ | 15 | Σηλώμ. (Σηλώμ) Jdg 18:31 |
 | Βαβυλώνιος | 14 | Βαβυλωνίαν (Βαβυλώνιος) Isa 14:23 |
 | Ἰεφοννή | 14 | Ἰεφοννή· (Ἰεφοννή) Num 13:7 |
@@ -573,9 +574,8 @@ None.
 | Ἐλκανά | 9 | Ἐλκανὰ (Ἐλκανά) Exo 6:24 |
 | Ἰάφεθ | 9 | Ἰάφεθ, (Ἰάφεθ) Gen 7:13 |
 | Καϊνάν | 9 | Καινὰν (Καϊνάν) Gen 5:12 |
-| κατά-σκέπτομαι | 9 | κατεσκεψάμην (κατά-σκέπτομαι) Ecc 2:3 |
 
-…and 1973 more.
+…and 1974 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
