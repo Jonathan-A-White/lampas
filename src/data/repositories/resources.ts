@@ -2,7 +2,6 @@
 // field, in the settings store: 'resource.<id>' is 'on', 'resourceOption.<id>' the text. All off, all empty to start with.
 // The Logos lexicon ticks, the grammar books and the works are no longer kept here but on his shelf (library.ts): the same functions read and write the rows.
 import { logos } from '../../resources/logos';
-import { settingRows } from '../../settings/store';
 import { db } from '../db';
 import { grammarBookTicks, lexiconPins, lexiconTicks, setGrammarBookTicks, setLexiconTicks, setWorkTicks, workTicks } from './library';
 
@@ -21,7 +20,7 @@ const OPTION = 'resourceOption.';
 const LOGOS = 'logos';
 
 export async function getStudyResources(): Promise<StudyResources> {
-  const [rows, lexicons, pinnedLexicons] = await Promise.all([settingRows(), lexiconTicks(), lexiconPins()]);
+  const [rows, lexicons, pinnedLexicons] = await Promise.all([db.settings.toArray(), lexiconTicks(), lexiconPins()]);
   const on = rows.filter((r) => r.key.startsWith(ON) && r.value === 'on').map((r) => r.key.slice(ON.length));
   const options: Record<string, string> = {};
   for (const r of rows) if (r.key.startsWith(OPTION) && typeof r.value === 'string' && r.value !== '') options[r.key.slice(OPTION.length)] = r.value;
