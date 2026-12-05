@@ -5,8 +5,10 @@ import { readFileSync } from 'node:fs';
 import { type Chapter, markSupplied } from '../../src/data/chapter';
 import { MAX_REQUEST_BYTES, buildTalkRequest, fitHistory, type TalkRequest } from '../../src/services/talk';
 import { TEXT_CLIP_MARK } from '../../src/services/requestBudget';
+import { versesNamed } from '../../src/services/talkVerses';
 
 const rev2 = JSON.parse(readFileSync('public/data/rev/2.json', 'utf8')) as Chapter;
+const neh7 = JSON.parse(readFileSync('public/data/neh/7.json', 'utf8')) as Chapter;
 const rom8 = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
 const size = (r: TalkRequest) => new TextEncoder().encode(JSON.stringify(r)).length;
 const greekOf = (chapter: Chapter, ns: number[]) => ns.map((n) => chapter.verses.find((v) => v.n === n)!.g.map((w) => w.t).join(' ')).join(' ');
@@ -129,5 +131,13 @@ describe('the clip', () => {
     const fitted = fitHistory(ask('What does Revelation 2:9 mean?'));
     expect(fitted.verses).toBe('2:8-10');
     expect(fitted.greek).toBe(greekOf(rev2, [8, 9, 10]));
+  });
+});
+
+describe('versesNamed lists a verse once', () => {
+  it('a reference both findReferences and the chapter:verse pattern match names its verse once', () => {
+    expect(versesNamed(neh7, 'Neh 7:73')).toEqual([73]);
+    expect(versesNamed(neh7, 'Neh 7:71-73')).toEqual([71, 72, 73]);
+    expect(versesNamed(neh7, 'Neh 7:73 and verse 73, then 7:5')).toEqual([73, 5]);
   });
 });

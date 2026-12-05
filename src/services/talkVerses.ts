@@ -64,7 +64,7 @@ const inChapter = (chapter: Chapter, r: { book: string; chapter?: number; verse?
 
 const spread = (from: number, to: number | undefined): number[] => (to !== undefined && to > from && to - from < 200 ? Array.from({ length: to - from + 1 }, (_, i) => from + i) : [from]);
 
-/** The verse numbers of the talk's own chapter that `text` names, in the order it names them. */
+/** The verse numbers of the talk's own chapter that `text` names, in the order it first names them, each once (a reference both findReferences and the 'chapter:verse' pattern match counts once). */
 export function versesNamed(chapter: Chapter, text: string): number[] {
   const found: number[] = [];
   for (const r of findReferences(text)) if (inChapter(chapter, r)) found.push(...spread(r.verse!, r.lastVerse));
@@ -73,7 +73,7 @@ export function versesNamed(chapter: Chapter, text: string): number[] {
     for (const more of m[3].matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?/g)) found.push(...spread(Number(more[1]), more[2] === undefined ? undefined : Number(more[2])));
   }
   for (const m of text.matchAll(CHAPTER_VERSE)) if (Number(m[1]) === chapter.chapter) found.push(...spread(Number(m[2]), m[3] === undefined ? undefined : Number(m[3])));
-  return found;
+  return [...new Set(found)];
 }
 
 /** The verse numbers of the talk's own chapter that the verse links of an answer name, in order. */
