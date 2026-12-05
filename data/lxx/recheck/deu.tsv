@@ -68,7 +68,7 @@ Deu.7:9#18	T-DPM	ὁ		0.80
 Deu.7:9#26	P-GSM	αὐτός		0.80	
 Deu.7:18#16	T-DPM	ὁ		0.80	
 Deu.7:18#17	A-DPM	Αἰγύπτιος		0.80	
-Deu.7:19#6	V-2AAI-3P	ὁράω	guess	0.40	guess: the model answered with no candidates
+Deu.7:19#6	V-2AAI-3P	ὁράω		0.80	
 Deu.7:19#13	T-APN	ὁ		0.80	
 Deu.7:22#21	N-ASN	τάχος		0.80	
 Deu.7:23#15	N-DSF	ἀπώλεια		0.80	
