@@ -42,7 +42,7 @@ describe('Tools', () => {
     // a dial move: a dozen writes, one after the other
     for (let n = 1; n <= 12; n += 1) await db.settings.put({ key: 'tools-test-dial', value: String(n) });
     // let the burst be read, and a little longer for a read that should not come
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1500)); // a real-time wait: nothing must read in this window, which the settled query would otherwise let a late read into
     expect(counter.reads).toBeLessThanOrEqual(2);
   });
 });
