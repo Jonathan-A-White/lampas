@@ -112,7 +112,7 @@ export function coversOfSupersets(supersets: string): string[] {
 }
 
 /** The span a ReferenceSupersets cell gives each book it holds only in part, by our codes, written `<from>-<to>` where a bound is `<chapter>` or `<chapter>.<verse>` and a bound that is the book's own start or end is
- *  left empty: `bible.20.1.8-20.9.18` (Be Skillful) is `{ pro: '1.8-9.18' }`. A book held whole, or named by more than one token, is not in it. An end in the book's last chapter is read as the book's end, as the export
+ *  left empty: `bible.20.1.8-20.9.18` (Be Skillful) is `{ pro: '1.8-9.18' }`. A book held whole, or named by more than one token, is not in it. A token with no range is a span of its own place. An end in the book's last chapter is read as the book's end, as the export
  *  gives no verse count. A place outside the span has no page in the book: Logos opens its contents and then fails to navigate (mw-qtu3zvz.238). */
 export function spansOfSupersets(supersets: string): Record<string, string> {
   const found = new Map<string, string[]>();
@@ -124,7 +124,8 @@ export function spansOfSupersets(supersets: string): Record<string, string> {
       const code = codeOfLogosBook(n);
       if (!code) continue;
       const [startChapter, startVerse] = n === from ? [m[2], m[3]] : [undefined, undefined];
-      const [endChapter, endVerse] = n === to && m[4] !== undefined ? [m[5], m[6]] : [undefined, undefined];
+      // a token with no range names the place it names and no more (`bible.19.119` is Psalm 119, `bible.35.2.4` Habakkuk 2:4): its end is its start
+      const [endChapter, endVerse] = m[4] === undefined ? [m[2], m[3]] : n === to ? [m[5], m[6]] : [undefined, undefined];
       const start = startChapter !== undefined && (Number(startChapter) > 1 || Number(startVerse ?? 1) > 1) ? (startVerse !== undefined ? `${startChapter}.${startVerse}` : startChapter) : '';
       const last = BOOKS.find((b) => b.code === code)?.chapters ?? 0;
       const end = endChapter !== undefined && Number(endChapter) < last ? (endVerse !== undefined ? `${endChapter}.${endVerse}` : endChapter) : '';

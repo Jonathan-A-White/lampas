@@ -1,9 +1,10 @@
 // A book that holds only part of a Bible book is offered only where it has the verse (mw-qtu3zvz.238): Wiersbe's Be Skillful is on Proverbs 1:8 to 9:18 (its ReferenceSupersets, `bible.20.1.8-20.9.18`),
 // so at Proverbs 19:3 Logos opened its contents and then 'Navigation failed' at Prov 7:10. The catalogue holds that span as `within`, and every row of the chooser is checked against it.
 import { describe, expect, it } from 'vitest';
-import { inLogosRows, spanHolds } from '../../src/library/inLogos';
+import { hasDgcb, inLogosRows, spanHolds, withEnduringWord } from '../../src/library/inLogos';
 import { spansOfSupersets } from '../../src/library/parseExport';
 import { CATALOGUE, entriesOf } from '../../src/resources/catalogue';
+import { ENDURING_WORD_ENTRY } from '../../src/resources/enduringWord';
 import { bibleRef } from '../../src/resources/logosBible';
 import { EVERY_BOOK } from '../support/logos-import';
 
@@ -71,7 +72,63 @@ describe('every row of the chooser, Old and New Testament', () => {
     }
   });
 
+  it('names a missing chapter only for a book it covers, inside the span it holds', () => {
+    for (const e of CATALOGUE) {
+      for (const [book, chapters] of Object.entries(e.missing ?? {})) {
+        expect(e.covers, `${e.resource} ${book}`).toContain(book);
+        for (const chapter of chapters) expect(spanHolds(e.within?.[book] ?? '-', chapter), `${e.resource} ${book} ${chapter} is missing from outside its span`).toBe(true);
+      }
+    }
+  });
+
   it('names a span only for a book it covers', () => {
     for (const e of CATALOGUE) for (const book of Object.keys(e.within ?? {})) expect(e.covers, `${e.resource} ${book}`).toContain(book);
+  });
+});
+
+// His report of 2026-12-04 (mw-qtu3zvz.293): at Psalms 77:18 the chooser offered DGCB Ps, whose contents, in his Logos, are a selection of psalms (Psalm 67, 73, 86, 119 and the Psalms of Ascent among them;
+// the contents are on his screenshots, not in the export, whose ReferenceSupersets say `bible.19.1-19.119.176`), and Logos opened it at Ps 1:1 with 'Navigation failed'. data/logos has no list of its psalms, so the
+// catalogue names the psalm known to be missing (`missing`, from the rules' "missing" by Resource ID).
+describe('DGCB Ps, a selection of psalms, at Psalms 77:18', () => {
+  const DGCB_PS = 'LLS:GUZIKCOMM19PS';
+  const psalm = (chapter: number, verse: number) => rowsAt('psa', chapter, verse);
+  const place = (chapter: number, verse: number) => ({ book: 'psa', chapter, verse });
+
+  it('is catalogued as lacking Psalm 77', () => {
+    expect(entriesOf('commentary').find((e) => e.resource === DGCB_PS)?.missing).toEqual({ psa: [77] });
+  });
+
+  it('is not offered at Psalm 77, and Enduring Word\'s Psalm 77 page stands in its place', () => {
+    const rows = psalm(77, 18);
+    expect(rows.map((r) => r.entry.resource)).not.toContain(DGCB_PS);
+    expect(hasDgcb(rows)).toBe(false);
+    const withWeb = withEnduringWord(rows, CATALOGUE, place(77, 18));
+    const web = withWeb.find((r) => r.entry.resource === ENDURING_WORD_ENTRY.resource);
+    expect(web?.link.url).toContain('psalm-77');
+  });
+
+  it('still offers the books that hold Psalm 77, by the export of his library (Henry, Poole, BST, the Panorama; Be Worshipful runs to Psalm 89)', () => {
+    expect(psalm(77, 18).map((r) => r.entry.resource)).toEqual(expect.arrayContaining(['LLS:29.1.8', 'LLS:BE_WRSHP', 'LLS:BST19PS', 'LLS:COMMHOLBBL', 'LLS:BBLPANORAMA']));
+  });
+
+  it('is still offered at the psalms its contents name: Psalm 67, 73, 86 and 119', () => {
+    for (const chapter of [67, 73, 86, 119]) {
+      const at = psalm(chapter, 1).find((r) => r.entry.resource === DGCB_PS);
+      expect(at?.link.url, `Psalm ${chapter}`).toBe(`logosres:${DGCB_PS};ref=Bible.Ps${chapter}.1`);
+    }
+  });
+});
+
+describe('a book the export names at one place only', () => {
+  it('is offered at that place and nowhere after it: The Path of Life is Psalm 119 alone, not Psalm 120 on', () => {
+    expect(entriesOf('commentary').find((e) => e.resource === 'LLS:PTHLFBLSSNSLMNT')?.within).toEqual({ psa: '119-119' });
+    expect(rowsAt('psa', 119, 5).map((r) => r.entry.resource)).toContain('LLS:PTHLFBLSSNSLMNT');
+    expect(rowsAt('psa', 120, 1).map((r) => r.entry.resource)).not.toContain('LLS:PTHLFBLSSNSLMNT');
+    expect(rowsAt('psa', 77, 18).map((r) => r.entry.resource)).not.toContain('LLS:PTHLFBLSSNSLMNT');
+  });
+
+  it('reads a token of one verse as that verse alone', () => {
+    expect(spansOfSupersets('bible.35.2.4')).toEqual({ hab: '2.4-2.4' });
+    expect(spansOfSupersets('bible.19.119')).toEqual({ psa: '119-119' });
   });
 });

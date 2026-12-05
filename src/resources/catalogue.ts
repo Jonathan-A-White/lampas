@@ -53,6 +53,8 @@ export interface CatalogueEntry {
   covers?: string[];
   /** a commentary that holds only part of a book it covers: that book's code and the span it holds, `1.8-9.18` (src/library/parseExport.ts spansOfSupersets); the volume is offered only at a place inside it */
   within?: Record<string, string>;
+  /** a commentary whose Logos contents are a selection of chapters of a book it covers: the chapters inside its `within` span that it has no page for, by book code (`{ psa: [77] }`); the volume is not offered there, as Logos opens it at the start and fails to navigate (mw-qtu3zvz.293). The export's ReferenceSupersets cannot say it: the rules name it (scripts/logos-catalogue.ts, "missing") */
+  missing?: Record<string, number[]>;
   /** a Bible or a Hebrew text: the parts of the canon it holds (New Testament, Old Testament, Apocrypha), from the export's ReferenceSupersets or, where those cannot say, from the rules (scripts/logos-catalogue.ts) */
   parts?: LogosPart[];
   /** a grammar only: its parts and the ladder ideas each teaches (today's GrammarBook.sections) */

@@ -11,7 +11,7 @@ import { BOOKS, NT_BOOKS } from '../src/data/books.ts';
 import type { CatalogueEntry, Kind, KindFile, Opens, Via, WorkGroup } from '../src/resources/catalogue.ts';
 import type { BookSection, LogosPart, ResourceLang } from '../src/resources/types.ts';
 import { ruleOf, type ExcludeRule } from '../src/library/exportRules.ts';
-import { coversNewTestament, coversOfSupersets, parseCsv, partsOfSupersets, readExport, spansOfSupersets, type ExportRow } from '../src/library/parseExport.ts';
+import { coversNewTestament, coversOfSupersets, parseCsv, partsOfSupersets, readExport, spanHolds, spansOfSupersets, type ExportRow } from '../src/library/parseExport.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const RULES_FILE = join(ROOT, 'data/logos/catalogue-rules.json');
@@ -77,6 +77,8 @@ export interface Rules {
   authors?: Record<string, string>;
   /** the short name of a book a type rule or a series rule takes, by Resource ID, where the export's own abbreviation or title is over MAX_SHORT characters (mw-qtu3zvz.148): written by hand, and it keeps the author and what tells the book from its neighbours; an id rule has its own `short` */
   shorts?: Record<string, string>;
+  /** a commentary volume whose Logos contents are a selection of chapters of a book (the export's ReferenceSupersets give one span and cannot say it), by Resource ID, then book code: the chapters of that book it has no page for (mw-qtu3zvz.293). Written by hand from the book's own table of contents; the chapter must lie inside the span the export gives. */
+  missing?: Record<string, Record<string, number[]>>;
   /** books no type rule or series rule takes, each with its reason (a book about preaching typed as sermons, mw-qtu3zvz.108); the phone leaves them out of a matched list too */
   exclude?: ExcludeRule[];
   /** books of another kind that also hold sermons (mw-qtu3zvz.92, docs/design/sermon-sources.md section 11): each keeps its page of the Library and is also in the one list of sermon sources. Named by Resource ID; a sermons-kind book needs no mark. */
@@ -95,7 +97,7 @@ const DEFAULT_OPENS: Record<Kind, Opens> = { lexicon: 'word', grammar: 'parsing'
 
 /** The entry with its fields in the one order, and none that is undefined, so the bytes written depend on the data alone. */
 function ordered(e: CatalogueEntry): CatalogueEntry {
-  const order: (keyof CatalogueEntry)[] = ['resource', 'kind', 'title', 'short', 'author', 'series', 'lang', 'opens', 'value', 'covers', 'within', 'parts', 'sections', 'starts', 'verified', 'via', 'id', 'key', 'work', 'source', 'dayOfYear', 'alsoSermons'];
+  const order: (keyof CatalogueEntry)[] = ['resource', 'kind', 'title', 'short', 'author', 'series', 'lang', 'opens', 'value', 'covers', 'within', 'missing', 'parts', 'sections', 'starts', 'verified', 'via', 'id', 'key', 'work', 'source', 'dayOfYear', 'alsoSermons'];
   return Object.fromEntries(order.filter((k) => e[k] !== undefined).map((k) => [k, e[k]])) as unknown as CatalogueEntry;
 }
 
@@ -208,6 +210,22 @@ export function buildCatalogue(rules: Rules, rows: readonly ExportRow[]): Built 
     ...rules.series.filter((r) => !used.has(r)).map((r) => `series ${r.series}`),
   ];
   if (unmatched.length > 0) notes.push(`${unmatched.length} of the ${rules.ids.length + rules.types.length + rules.series.length} rules match no row of this export (an id is then written from the rules alone): ${unmatched.join('; ')}`);
+
+  // a chapter the rules call missing is one the volume covers, inside its span, and is named once
+  for (const [resource, books] of Object.entries(rules.missing ?? {})) {
+    const entry = byKind.commentary.find((e) => e.resource === resource);
+    if (!entry) {
+      notes.push(`${resource}: the rules name chapters it is missing but no rule takes it from this export`);
+      continue;
+    }
+    for (const [book, chapters] of Object.entries(books)) {
+      if (!entry.covers?.includes(book)) throw new Error(`${resource} is missing chapters of ${book}, which it does not cover`);
+      const span = entry.within?.[book] ?? '-';
+      for (const chapter of chapters) if (!spanHolds(span, chapter)) throw new Error(`${resource} is missing ${book} ${chapter}, which is outside the span ${span} it holds`);
+      if (new Set(chapters).size !== chapters.length) throw new Error(`${resource} names a chapter of ${book} twice under "missing"`);
+    }
+    entry.missing = books;
+  }
 
   // an author the rules give to a Resource ID that no entry holds is a mistake in the rules
   const everyEntry = KIND_LIST.flatMap((k) => byKind[k]);
