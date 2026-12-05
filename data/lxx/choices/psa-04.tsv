@@ -681,7 +681,7 @@ Psa.51:1#6	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80
 Psa.51:2#4	N-ASM	Δωήκ		0.80	
 Psa.51:2#6	A-ASM	Ἰδουμαῖος	guess	0.40	guess: the model answered with no candidates
 Psa.51:2#9	T-DSM	ὁ		0.80	
-Psa.51:2#10	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.51:2#10	N-DSM	Σαούλ		0.80	
 Psa.51:2#13	P-DSM	αὐτός		0.80	
 Psa.51:2#15	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.51:2#19	N-GSM	Ἀβιμέλεχ		0.80	

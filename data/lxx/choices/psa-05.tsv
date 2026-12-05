@@ -35,7 +35,7 @@ Psa.53:1#7	T-DSM	ὁ		0.80
 Psa.53:1#8	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.53:2#5	A-APM	Ζειφαῖος	guess	0.40	guess: the model answered with no candidates
 Psa.53:2#8	T-DSM	ὁ		0.80	
-Psa.53:2#9	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.53:2#9	N-DSM	Σαούλ		0.80	
 Psa.53:2#12	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.53:3#14	V-AAM-2S	κρίνω		0.80	
 Psa.53:4#7	V-ADM-2S	ἐνωτίζομαι		0.80	
@@ -164,7 +164,7 @@ Psa.56:1#5	V-PAS-2S	διαφθείρω	unsure	0.50	model: unsure
 Psa.56:1#6	T-DSM	ὁ		0.80	
 Psa.56:1#7	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.56:1#11	T-DSN	ὁ		0.80	
-Psa.56:1#16	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.56:1#16	N-GSM	Σαούλ		0.80	
 Psa.56:1#18	T-ASN	ὁ		0.80	
 Psa.56:1#19	N-ASN	σπήλαιον		0.80	
 Psa.56:2#21	V-FAI-1S	ἐλπίζω		0.80	
@@ -252,7 +252,7 @@ Psa.58:1#3	N-ASN	τέλος		0.80
 Psa.58:1#5	V-PAS-2S	διαφθείρω	unsure	0.50	model: unsure
 Psa.58:1#6	T-DSM	ὁ		0.80	
 Psa.58:1#7	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-Psa.58:1#12	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.58:1#12	N-NSM	Σαούλ		0.80	
 Psa.58:1#17	P-GSM	αὐτός		0.80	
 Psa.58:2#1	V-2AMM-2S	ἐξαιρέω		0.80	
 Psa.58:2#11	T-GPM	ὁ		0.80	

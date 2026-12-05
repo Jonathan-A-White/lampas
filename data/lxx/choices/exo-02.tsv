@@ -70,7 +70,7 @@ Exo.6:15#6	N-NSM	Ἰαμείν	guess	0.40	guess: the model chose outside the can
 Exo.6:15#8	N-NSM	Ἰώαδ		0.80	
 Exo.6:15#10	N-NSM	Ἰαχείν	guess	0.40	guess: the model answered with no candidates
 Exo.6:15#12	N-NSM	Σάαρ		0.80	
-Exo.6:15#14	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Exo.6:15#14	N-NSM	Σαούλ		0.80	
 Exo.6:15#18	N-GSF	Φοίνισσα	guess	0.40	guess: the model chose outside the candidates
 Exo.6:15#24	N-GSM	Συμεών		0.80	
 Exo.6:16#2	D-NPN	οὗτος		0.80	
