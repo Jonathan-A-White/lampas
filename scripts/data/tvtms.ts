@@ -237,7 +237,8 @@ export function mapOf(rows: readonly TvtmsRow[], pair: Pair, englishSide: 'from'
     const a = sideOf(cells[0], englishSide === 'from');
     const b = sideOf(cells[1], englishSide === 'to');
     if (a.bad || b.bad) {
-      const note = `${row.section}: ${row.type} ${cells[0]} | ${cells[1]}`;
+      // the two cells in alphabetical order, so the same row read the other way round is the same note (buildMaps merges the maps' problems)
+      const note = `${row.section}: ${row.type} ${[cells[0], cells[1]].sort().join(' | ')}`;
       if (!seen.has(note)) problems.push(`unreadable cell: ${note}`);
       seen.add(note);
       continue;
@@ -268,7 +269,7 @@ export function mapOf(rows: readonly TvtmsRow[], pair: Pair, englishSide: 'from'
   // a row that sets several verses against a different number of verses (a typo in the table, or a merge it does not spell out) fills only what no other row says
   for (const { a, b } of late) {
     const tooUneven = Math.max(a.length, b.length) > 2 * Math.min(a.length, b.length);
-    const note = `${a[0]}..${a[a.length - 1]} against ${b[0]}..${b[b.length - 1]}`;
+    const note = [`${a[0]}..${a[a.length - 1]}`, `${b[0]}..${b[b.length - 1]}`].sort().join(' against ');
     let used = false;
     for (const x of a) {
       if (!tooUneven && !table.has(x)) {
@@ -597,8 +598,18 @@ export function buildMaps(tableRows: readonly TvtmsRow[]): TvtmsMaps {
     const y = b(r);
     return x === undefined || y === undefined ? undefined : [x, y];
   };
+  // each map reads its own cells (the LXX2012 map reads Brenton's), so each reports its own problems; a row two maps read in opposite directions is told once
   const toLampas = mapOf(rows, both(greekOf, englishOf), 'to', problems);
-  const toGreek = mapOf(rows, both(englishOf, greekOf), 'from', []);
-  const lxx2012ToGreek = mapOf(lxx2012Rows, lxx2012Pair(lxx2012Rows), undefined, []);
+  const toGreekProblems: string[] = [];
+  const toGreek = mapOf(rows, both(englishOf, greekOf), 'from', toGreekProblems);
+  const lxx2012Problems: string[] = [];
+  const lxx2012ToGreek = mapOf(lxx2012Rows, lxx2012Pair(lxx2012Rows), undefined, lxx2012Problems);
+  const told = new Set(problems.map((p) => p.slice(p.indexOf(': ') + 2)));
+  for (const p of [...toGreekProblems, ...lxx2012Problems]) {
+    const key = p.slice(p.indexOf(': ') + 2);
+    if (told.has(key)) continue;
+    told.add(key);
+    problems.push(p);
+  }
   return { toLampas, toGreek, lxx2012ToGreek, problems };
 }
