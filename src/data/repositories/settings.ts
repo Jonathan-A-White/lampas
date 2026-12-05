@@ -23,7 +23,7 @@ import type { Immersive } from '../../settings/definitions/immersive';
 import type { Tips } from '../../settings/definitions/tips';
 import type { Variants } from '../../settings/definitions/variants';
 import type { Weave } from '../../settings/definitions/weave';
-import { getSetting, setSetting } from '../../settings/store';
+import { getSetting, setSetting, settingRow } from '../../settings/store';
 
 /** The Reader's view: English, or 'greek', which is the chapter's SOURCE view: the Greek of a New Testament chapter and the Hebrew of an Old Testament one (mw-5vvlay.1; src/reader/sourceText.ts). */
 export type ReaderView = 'english' | 'greek';
@@ -32,7 +32,7 @@ const READER_VIEW_KEY = 'readerView';
 
 /** The saved English | source choice (Greek or Hebrew, by the chapter); English when he has not chosen yet or the saved value is not one of the two. */
 export async function getReaderView(): Promise<ReaderView> {
-  const row = await db.settings.get(READER_VIEW_KEY);
+  const row = await settingRow(READER_VIEW_KEY);
   return row?.value === 'greek' ? 'greek' : 'english';
 }
 
@@ -45,7 +45,7 @@ const READER_PLAIN_KEY = 'readerPlain';
 /** The Weave he had on when he chose plain English in the Reader's switch (English | Weave | Greek, mw-5r3p30.651), or null when he has not: plain
  * English stands only under that Weave, so turning the Weave to another value brings the woven text back. */
 export async function getPlainEnglishUnder(): Promise<Weave | null> {
-  const row = await db.settings.get(READER_PLAIN_KEY);
+  const row = await settingRow(READER_PLAIN_KEY);
   return row?.value === 'solid' || row?.value === 'solid+learning' ? row.value : null;
 }
 
@@ -57,7 +57,7 @@ const VARIANTS_LAST_ON_KEY = 'variantsLastOn';
 
 /** The value Variants had when the Reader's chip last turned it Off (mw-9ji6ek0.5), or null when it has not: a tap on the chip turns it back On to that value. */
 export async function getVariantsLastOn(): Promise<Variants | null> {
-  const row = await db.settings.get(VARIANTS_LAST_ON_KEY);
+  const row = await settingRow(VARIANTS_LAST_ON_KEY);
   return row?.value === 'english' || row?.value === 'all' ? row.value : null;
 }
 
@@ -76,7 +76,7 @@ const LESSONS_OFFER_ANSWERED_KEY = 'variantLessonsOfferAnswered';
 
 /** Whether he has answered the card that offers the lessons on variant readings (mw-9ji6ek0.19), by Read the lessons or Not now: it is not drawn again until Offer the lessons is turned On. */
 export async function getVariantLessonsOfferAnswered(): Promise<boolean> {
-  return (await db.settings.get(LESSONS_OFFER_ANSWERED_KEY))?.value === 'yes';
+  return (await settingRow(LESSONS_OFFER_ANSWERED_KEY))?.value === 'yes';
 }
 
 /** Saves Offer the lessons; turning it On brings the card back, so an answer given before is forgotten. */
@@ -95,7 +95,7 @@ const VARIANT_KEY_DISMISSED = 'variantKeyDismissed';
 
 /** Whether he has put away the key line under the Reader's first variant braces (mw-9ji6ek0.43, src/reader/VariantKey.tsx): it is not drawn again on any chapter; the key stays one tap away from a brace. */
 export async function getVariantKeyDismissed(): Promise<boolean> {
-  return (await db.settings.get(VARIANT_KEY_DISMISSED))?.value === 'yes';
+  return (await settingRow(VARIANT_KEY_DISMISSED))?.value === 'yes';
 }
 
 /** Puts the key line away for good. */
@@ -128,7 +128,7 @@ const WEAVE_GRAMMAR_KEY = 'weaveGrammar';
 
 /** The saved Weave grammar dial; 'any' (grammar ignored) when he has not chosen yet or the saved value is not one of the three. */
 export async function getWeaveGrammar(): Promise<WeaveGrammar> {
-  const row = await db.settings.get(WEAVE_GRAMMAR_KEY);
+  const row = await settingRow(WEAVE_GRAMMAR_KEY);
   return row?.value === 'solid' || row?.value === 'solid+frontier' ? row.value : 'any';
 }
 
@@ -143,7 +143,7 @@ const VOICE_KEYS: Record<VoiceLanguage, string> = { english: 'voice.english', gr
 const RATE_KEYS: Record<VoiceLanguage, string> = { english: 'rate.english', greek: 'rate.greek', hebrew: 'rate.hebrew' };
 
 export async function getVoice(language: VoiceLanguage): Promise<string | null> {
-  const row = await db.settings.get(VOICE_KEYS[language]);
+  const row = await settingRow(VOICE_KEYS[language]);
   return typeof row?.value === 'string' && row.value !== '' ? row.value : null;
 }
 
@@ -155,7 +155,7 @@ const PRONUNCIATION_KEY = 'greekPronunciation';
 
 /** The saved Greek pronunciation; the default when he has not chosen or the saved value is not one in the list. */
 export async function getGreekPronunciation(): Promise<GreekPronunciation> {
-  const row = await db.settings.get(PRONUNCIATION_KEY);
+  const row = await settingRow(PRONUNCIATION_KEY);
   return isPronunciation(row?.value) ? row.value : DEFAULT_PRONUNCIATION;
 }
 
@@ -182,7 +182,7 @@ export interface PronunciationSwitch {
 /** The switch of pronunciation not yet told, and forgets it: the Goal screen says it once. */
 export async function takePronunciationSwitch(): Promise<PronunciationSwitch | undefined> {
   return db.transaction('rw', db.settings, async () => {
-    const row = await db.settings.get(SWITCH_KEY);
+    const row = await settingRow(SWITCH_KEY);
     if (!row) return undefined;
     await db.settings.delete(SWITCH_KEY);
     try {
@@ -200,7 +200,7 @@ const LAYOUT_KEY = 'layout';
 
 /** The saved reading layout; Verse by verse when he has not chosen or the saved value is not in the layout list. */
 export async function getLayout(): Promise<ReadingLayout> {
-  const row = await db.settings.get(LAYOUT_KEY);
+  const row = await settingRow(LAYOUT_KEY);
   return isLayout(row?.value) ? row.value : DEFAULT_LAYOUT;
 }
 
@@ -214,7 +214,7 @@ const HEADINGS_KEY = 'sectionHeadings';
 
 /** The saved Section headings choice; on when he has not chosen yet or the saved value is not one of the two. */
 export async function getSectionHeadings(): Promise<SectionHeadings> {
-  const row = await db.settings.get(HEADINGS_KEY);
+  const row = await settingRow(HEADINGS_KEY);
   return row?.value === 'off' ? 'off' : 'on';
 }
 
@@ -226,7 +226,7 @@ const READ_SPAN_KEY = 'readSpan';
 
 /** The saved Play to (the key is still readSpan); the end of the book when he has not chosen yet or the saved value is an old span (verse, passage, chapter). */
 export async function getReadSpan(): Promise<PlayTo> {
-  const row = await db.settings.get(READ_SPAN_KEY);
+  const row = await settingRow(READ_SPAN_KEY);
   return playToOf(row?.value);
 }
 
@@ -255,7 +255,7 @@ const READ_TUTOR_KEY = 'readTutor';
 
 /** The saved Read the tutor's responses aloud choice; on when he has not chosen yet or the saved value is not one of the two. */
 export async function getReadTutor(): Promise<ReadTutor> {
-  const row = await db.settings.get(READ_TUTOR_KEY);
+  const row = await settingRow(READ_TUTOR_KEY);
   return row?.value === 'off' ? 'off' : 'on';
 }
 
@@ -269,7 +269,7 @@ export type DeveloperMode = 'hidden' | 'off' | 'on';
 const DEVELOPER_KEY = 'developerMode';
 
 export async function getDeveloper(): Promise<DeveloperMode> {
-  const row = await db.settings.get(DEVELOPER_KEY);
+  const row = await settingRow(DEVELOPER_KEY);
   return row?.value === 'on' ? 'on' : row?.value === 'off' ? 'off' : 'hidden';
 }
 
@@ -279,7 +279,7 @@ export async function setDeveloper(mode: 'on' | 'off'): Promise<void> {
 
 /** How deep into a language the tutor goes (Settings > Hebrew in the tutor), kept under the language's setting name ('hebrewDepth'); Hebrew and transliteration when he has not chosen or the saved value is not a depth. */
 export async function getScriptDepth(script: Pick<TutorScript, 'settingKey'>): Promise<Depth> {
-  const row = await db.settings.get(script.settingKey);
+  const row = await settingRow(script.settingKey);
   return isDepth(row?.value) ? row.value : DEFAULT_DEPTH;
 }
 
@@ -296,7 +296,7 @@ const TEXT_SIZE_KEY = 'textSize';
 
 /** The saved Text size as a percent of the phone's own (85 to 160); 100 when he has not chosen. */
 export async function getTextSize(): Promise<number> {
-  const row = await db.settings.get(TEXT_SIZE_KEY);
+  const row = await settingRow(TEXT_SIZE_KEY);
   return row ? normaliseTextPercent(Number(row.value)) : DEFAULT_TEXT_PERCENT;
 }
 
@@ -306,7 +306,7 @@ export async function setTextSize(percent: number): Promise<void> {
 
 /** How fast each language is spoken (1 is normal, 0.5 to 1.5), each saved on its own (as text, like every setting); 1 where he has not chosen. */
 export async function getSpeechRate(language: VoiceLanguage): Promise<number> {
-  const row = await db.settings.get(RATE_KEYS[language]);
+  const row = await settingRow(RATE_KEYS[language]);
   return normaliseRate(row?.value);
 }
 
@@ -323,7 +323,7 @@ const GOAL_KEY = 'goal';
 
 /** The saved goal as text, 'Read 1 John 1:1'; '' when he has none (the settings store keeps text, no table of its own). */
 export async function getGoal(): Promise<string> {
-  const row = await db.settings.get(GOAL_KEY);
+  const row = await settingRow(GOAL_KEY);
   return typeof row?.value === 'string' ? row.value : '';
 }
 
@@ -338,7 +338,7 @@ export const QUIZ_GOAL_MAX = 80;
 
 /** Why he wants the quiz, in his words ('understanding the passage'); '' when he has kept none (the settings store keeps text, no table of its own). */
 export async function getQuizGoal(): Promise<string> {
-  const row = await db.settings.get(QUIZ_GOAL_KEY);
+  const row = await settingRow(QUIZ_GOAL_KEY);
   return typeof row?.value === 'string' ? row.value.trim().slice(0, QUIZ_GOAL_MAX) : '';
 }
 
@@ -389,7 +389,7 @@ export async function moveApocryphaBible(): Promise<boolean> {
 
 /** The Resource ID of the Bible the Apocrypha moved from (moveApocryphaBible), until he picks an Apocrypha Bible himself; undefined when it has not moved. */
 export async function getApocryphaMovedFrom(): Promise<string | undefined> {
-  const row = await db.settings.get(APOCRYPHA_MOVED_KEY);
+  const row = await settingRow(APOCRYPHA_MOVED_KEY);
   return typeof row?.value === 'string' ? row.value : undefined;
 }
 
@@ -417,7 +417,7 @@ const APPROACH_KEY = 'grammarApproach';
 
 /** The id of the chosen grammar approach (src/approaches/); the default while none was chosen or the saved one is no longer listed. */
 export async function getGrammarApproach(): Promise<string> {
-  const row = await db.settings.get(APPROACH_KEY);
+  const row = await settingRow(APPROACH_KEY);
   return typeof row?.value === 'string' && approachOf(row.value) ? row.value : DEFAULT_APPROACH;
 }
 
@@ -429,7 +429,7 @@ const PICKER_GRAMMAR_KEY = 'pickerGrammar';
 
 /** The grammar level new words are offered at (mw-hqd5bz.11); Frontier grammar when he has not chosen or the saved value is not one of the two. */
 export async function getPickerGrammar(): Promise<PickerGrammar> {
-  const row = await db.settings.get(PICKER_GRAMMAR_KEY);
+  const row = await settingRow(PICKER_GRAMMAR_KEY);
   return row?.value === 'solid' ? 'solid' : 'frontier';
 }
 
@@ -441,7 +441,7 @@ const GRAMMAR_MOVE_KEY = 'grammarMove';
 
 /** Whether the app moves New words at by how his grammar reviews go; Ask when he has not chosen or the saved value is not one of the three. */
 export async function getGrammarMove(): Promise<GrammarMove> {
-  const row = await db.settings.get(GRAMMAR_MOVE_KEY);
+  const row = await settingRow(GRAMMAR_MOVE_KEY);
   return row?.value === 'auto' || row?.value === 'off' ? row.value : 'ask';
 }
 
@@ -453,7 +453,7 @@ const GRAMMAR_ANSWERS_KEY = 'grammarAnswers';
 
 /** His last grammar answers in Review, oldest first, at most MOVE_WINDOW (kept in the settings store as a string of 1 and 0, no table). */
 export async function getGrammarAnswers(): Promise<boolean[]> {
-  const row = await db.settings.get(GRAMMAR_ANSWERS_KEY);
+  const row = await settingRow(GRAMMAR_ANSWERS_KEY);
   return typeof row?.value === 'string' ? [...row.value].filter((c) => c === '1' || c === '0').map((c) => c === '1').slice(-MOVE_WINDOW) : [];
 }
 
@@ -474,7 +474,7 @@ const NEW_WORDS_A_DAY_KEY = 'newWordsADay';
 
 /** How many new words a day he asked for (src/data/pace.ts): 0 is Off; 3 when he has not chosen or the saved value is not one of the four. */
 export async function getNewWordsADay(): Promise<NewWordsADay> {
-  const row = await db.settings.get(NEW_WORDS_A_DAY_KEY);
+  const row = await settingRow(NEW_WORDS_A_DAY_KEY);
   return row ? normaliseNewWordsADay(row.value) : DEFAULT_NEW_WORDS_A_DAY;
 }
 
@@ -486,7 +486,7 @@ const PACE_ROUNDS_KEY = 'paceRounds';
 
 /** The last finished review round and the start of the clean run (kept in the settings store as JSON, no table); null before the first round. */
 export async function getPaceRounds(): Promise<PaceRounds | null> {
-  const row = await db.settings.get(PACE_ROUNDS_KEY);
+  const row = await settingRow(PACE_ROUNDS_KEY);
   if (typeof row?.value !== 'string') return null;
   try {
     const kept = JSON.parse(row.value) as Partial<PaceRounds>;

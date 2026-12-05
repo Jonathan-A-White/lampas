@@ -36,6 +36,7 @@ import type { DerivedValue, HomeDoor, SettingsRow } from './row';
 import { forgetGrownSermonEntries, growSermonEntries, isGrownSermon, SETTINGS, settingOf, type SectionId } from './registry';
 import { knownSermonSources, onKnownSermonSources } from '../sermons/known';
 import type { KnownSermonSource } from '../data/repositories/sermonSources';
+import { readTogether } from './store';
 
 export type { GroupId, HomeDoor, SettingsRow };
 export type SettingsSection = KitSection<SectionId>;
@@ -232,7 +233,9 @@ const DERIVED = derivedOf(DEFINITION_MODULES, EXTRA_MODULES);
 const dependedOn = (rows: readonly SettingsRow[]): string[] => [...new Set(rows.flatMap((r) => (r.dependsOn ? [r.dependsOn.key] : [])))];
 
 /** The current value of every row some other row depends on: a setting's value as text (a resource switch is 'on' or 'off'). `rows` and `derived` are the real ones; a test gives its own (mw-6ww.175.112). */
-export async function readValues(rows: readonly SettingsRow[] = [...ROWS, ...TOOL_ROWS], derived: readonly DerivedValue[] = DERIVED): Promise<Values> {
+export const readValues = (rows: readonly SettingsRow[] = [...ROWS, ...TOOL_ROWS], derived: readonly DerivedValue[] = DERIVED): Promise<Values> => readTogether(() => readValuesNow(rows, derived));
+
+async function readValuesNow(rows: readonly SettingsRow[], derived: readonly DerivedValue[]): Promise<Values> {
   // the sermon sources the index service gave on an earlier day have their rows before the screen draws (growSermonRows); the screen draws once the values are read
   const entries = await Promise.all(
     dependedOn(rows).map(async (key) => {

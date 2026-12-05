@@ -5,6 +5,7 @@
 import { getStudyResources } from '../data/repositories';
 import type { ScreenSetting } from '../tutor/screen';
 import { settingOf } from './registry';
+import { readTogether } from './store';
 import { isSermonSourceRow, isTalkable, ROWS } from './rows';
 
 /** The value as the screen shows it: 'Dark', '0.8x', 'Off', without the setting's name that `show` starts with. */
@@ -24,7 +25,9 @@ async function sermonSourcesLine(): Promise<ScreenSetting> {
 }
 
 /** Every setting and study resource of Settings, in the screen's order, as the tutor reads it, with the sermon sources as one line where the first of them stands. */
-export async function settingsForTutor(): Promise<ScreenSetting[]> {
+export const settingsForTutor = (): Promise<ScreenSetting[]> => readTogether(settingsNow);
+
+async function settingsNow(): Promise<ScreenSetting[]> {
   const resources = await getStudyResources();
   const rows = ROWS.filter((r) => isTalkable(r.key) || (isSermonSourceRow(r) && r === ROWS.find(isSermonSourceRow)));
   return Promise.all(

@@ -7,17 +7,46 @@ import { db } from '../data/db';
 import { latestSetting, publish, subscribe } from '../events/bus';
 import type { SettingDef, SettingValue } from './define';
 
+// While readTogether runs, a setting is read from one copy of the settings table, taken once, instead of a db.settings.get each (mw-qtu3zvz.296).
+let together: Promise<Map<string, unknown>> | undefined;
+
+/** Runs `read`, whose getSetting calls all take their value from one read of the settings table: Settings has about 150 to make (the tutor's request, the screen's dependencies). A setting saved
+ *  meanwhile (setSetting) ends the copy, so a read after it asks the store again. */
+export async function readTogether<T>(read: () => Promise<T>): Promise<T> {
+  if (together) return read();
+  const mine = db.settings.toArray().then((rows) => new Map<string, unknown>(rows.map((r) => [r.key, r.value])));
+  together = mine;
+  try {
+    return await read();
+  } finally {
+    if (together === mine) together = undefined;
+  }
+}
+
+/** Every row of the settings table: the copy readTogether holds while it runs, else a fresh read. */
+export async function settingRows(): Promise<{ key: string; value: unknown }[]> {
+  if (!together) return db.settings.toArray();
+  return [...(await together)].map(([key, value]) => ({ key, value }));
+}
+
+/** One row of the settings table, from the copy readTogether holds while it runs, else from the store: what a getter that is no declared setting calls instead of db.settings.get. */
+export async function settingRow(key: string): Promise<{ key: string; value: unknown } | undefined> {
+  if (!together) return db.settings.get(key);
+  const value = (await together).get(key);
+  return value === undefined ? undefined : { key, value };
+}
+
 /** The saved value; the default when nothing is saved or the saved value is not one the setting allows. */
 export async function getSetting<T extends SettingValue>(def: SettingDef<T>): Promise<T> {
   if (def.store) return def.parse(await def.store.read());
-  const row = await db.settings.get(def.key);
-  return def.parse(row?.value);
+  return def.parse((await settingRow(def.key))?.value);
 }
 
 /** Saves `value`, then publishes setting-changed. */
 export async function setSetting<T extends SettingValue>(def: SettingDef<T>, value: T): Promise<void> {
   if (def.store) await def.store.write(String(value));
   else await db.settings.put({ key: def.key, value: String(value) });
+  together = undefined;
   announceSetting(def, value);
 }
 
