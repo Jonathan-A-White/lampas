@@ -449,13 +449,16 @@ function dativePluralLemmas(s: string): string[] {
   if (/[ξψ]$/.test(s)) return [s];
   if (s.endsWith('οσ')) return ['ων', 'ον', 'ουσ'].map((e) => `${s.slice(0, -2)}${e}`);
   if (s.endsWith('εσ')) return ['ην', 'ισ', 'οσ', 'ησ', 'υσ', 'ηρ'].map((e) => `${s.slice(0, -2)}${e}`);
-  if (/μασ$/.test(s)) return [s.slice(0, -1)];
+  if (/μασ$/.test(s)) return [s.slice(0, -1), ...(/αγμασ$/.test(s) ? [`${s.slice(0, -5)}ηγμα`] : [])];
   if (s.endsWith('ευσ')) return [s];
   if (s.endsWith('ηρσ')) return [s.slice(0, -1)];
   if (s.endsWith('ρασ')) {
     const head = s.slice(0, -3);
     return [...new Set([`${head}ηρ`, ...(head.endsWith('δ') ? [`${head.slice(0, -1)}ηρ`] : [])])];
   }
+  // a stem in -τ- or -δ- drops it before the -σιν (story mw-u2w5klk.554): αἰχμάλωσιν is the dative plural of αἰχμάλωτος, ἐλπίσιν of ἐλπίς (-ιδ-), λαμπάσιν of λαμπάς
+  // (a stem of four letters is none of these: τρισίν is τρεῖς's, not τρίτος's)
+  if (/[αιυω]σ$/.test(s) && s.length > 4) return [`${s.slice(0, -1)}τοσ`, ...(/[αι]σ$/.test(s) ? [s] : [])];
   return [];
 }
 

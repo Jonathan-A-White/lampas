@@ -519,7 +519,7 @@ Amo.6:10#39	T-ASN	ὁ		0.80
 Amo.6:10#40	N-ASN	ὄνομα		0.80	
 Amo.6:11#4	V-PNI-3S	ἐντέλλω	unsure	0.50	model: unsure
 Amo.6:11#6	V-FAI-3S	πατάσσω		0.80	
-Amo.6:11#17	N-DPN	ῥάγμα	guess	0.40	guess: the model answered with no candidates
+Amo.6:11#17	N-DPN	ῥῆγμα		0.80	
 Amo.6:12#2	V-FDI-3P	διώκω		0.80	
 Amo.6:12#5	N-NPM	ἵππος		0.80	
 Amo.6:12#7	V-FDI-3P	παρασιωπάω		0.80	

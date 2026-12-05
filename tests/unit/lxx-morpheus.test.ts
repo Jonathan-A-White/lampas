@@ -1646,6 +1646,7 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       [
         ['θυγάτηρ', 'N-F'], ['μήτηρ', 'N-F'], ['πατήρ', 'N-M'], ['ἀνήρ', 'N-M'], ['μυκτήρ', 'N-M'], ['πῆχυς', 'N-M'], ['ἥμισυς', 'A'], ['ἔκθεσις', 'N-F'], ['δύω', 'V'],
         ['ἥσσων', 'A'], ['πλείων', 'A'], ['σώφρων', 'A'], ['κρείσσων', 'A'],
+        ['αἰχμάλωτος', 'A'], ['ῥῆγμα', 'N-N'], ['ἐλπίς', 'N-F'], ['λαμπάς', 'N-F'], ['τρίτος', 'A'],
       ]
         .map(([l, p], i) => row(i, l, p))
         .join('\n'),
@@ -1668,6 +1669,15 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       expect(listed('μυκτῆρσιν')).toContain(nfc('μυκτήρ N-DPM'));
       expect(listed('πήχεσιν')).toContain(nfc('πῆχυς N-DPM'));
       expect(listed('ἡμίσεσιν')).toContain(nfc('ἥμισυς A-DPM'));
+    });
+
+    it('reads the dative plural of a stem in -τ- or -δ- that drops it before -σιν: αἰχμάλωσιν (Ezr.5:5#8) is αἰχμάλωτος A-DPM, ἐλπίσιν ἐλπίς N-DPF, and ῥάγμασιν (Amo.6:11#17) is ῥῆγμα N-DPN (mw-u2w5klk.554)', () => {
+      expect(listed('αἰχμάλωσιν')).toEqual(expect.arrayContaining([nfc('αἰχμάλωτος A-DPM'), nfc('αἰχμάλωτος A-DPN')]));
+      expect(listed('ἐλπίσιν')).toContain(nfc('ἐλπίς N-DPF'));
+      expect(listed('λαμπάσιν')).toContain(nfc('λαμπάς N-DPF'));
+      expect(listed('ῥάγμασιν')).toContain(nfc('ῥῆγμα N-DPN'));
+      expect(listed('ῥήγμασιν')).toContain(nfc('ῥῆγμα N-DPN'));
+      expect(listed('τρισίν').some((x) => x.includes('τρίτος'))).toBe(false);
     });
 
     it('reads the accusative singular of a noun in -σις: ἔκθεσιν is ἔκθεσις N-ASF', () => {
