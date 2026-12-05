@@ -14,7 +14,7 @@ import { completeReadings, type CompleteContext } from '../../scripts/lxx/comple
 import { NOTE_NO_CANDIDATE, deriveBook, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { mapAnalysis, morpheusCacheFile, parseAnalysis } from '../../scripts/lxx/morpheus';
 import { readTbesg } from '../../scripts/lxx/tbesg';
-import { missingReadings, twinGaps, type Reading } from '../../scripts/lxx/twins';
+import { missingReadings, runTwins, twinGaps, twinSweep, type Reading } from '../../scripts/lxx/twins';
 import { RECHECK_FRACTION, recheckSample, runPending } from '../../scripts/lxx/pending';
 import { runReport } from '../../scripts/lxx/report';
 
@@ -804,5 +804,40 @@ describe('the twin-reading guard: a form offered one reading of a pair is offere
     // the listing's own rules leave none of the gaps the cases above are about
     for (const [form, got] of [['ἰσχυρά', listed('ἰσχυρά', [cand('ἰσχυρός', 'A-APN')])], ['ἀπερίτμητοι', listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM')])], ['μάννα', listed('μάννα', [cand('μάννα', 'N-ASN'), cand('μάννα', 'N-GSN')])]] as const)
       expect(twinGaps(got), form).toEqual([]);
+  });
+
+  // The sweep command (story mw-u2w5klk.605, `npm run lxx:twins`): twinGaps over every pending word of every book, each form with a gap printed, then the count.
+  it('twinSweep reads each book’s pending words as the listing shows them (a hidden candidate is not one) and names each form that lacks a twin', () => {
+    const pendingWord = (ref: string, candidates: WordCandidate[]): PendingWord => ({ ref, candidates, notes: [] });
+    const book = {
+      book: 'xyz',
+      words: [
+        { ref: 'Xyz.1:1#1', verse: 'Xyz.1:1', form: nfc('ἰσχυρά'), display: nfc('ἰσχυρά') },
+        { ref: 'Xyz.1:1#2', verse: 'Xyz.1:1', form: nfc('ἔργα'), display: nfc('ἔργα') },
+        { ref: 'Xyz.1:1#3', verse: 'Xyz.1:1', form: nfc('λόγος'), display: nfc('λόγος') },
+      ],
+      pending: [
+        pendingWord('Xyz.1:1#1', [cand('ἰσχυρός', 'A-APN')]),
+        // the whole neuter plural is offered: no gap
+        pendingWord('Xyz.1:1#2', [cand('ἔργον', 'N-APN'), cand('ἔργον', 'N-NPN'), cand('ἔργον', 'N-VPN')]),
+        // a hidden candidate is not in the listing, so its twin is not missing from it
+        pendingWord('Xyz.1:1#3', [cand('λόγος', 'N-NSM'), cand('λόγος', 'N-VPN', { hidden: true })]),
+      ],
+    };
+    const found = twinSweep([book]);
+    expect(found.map((f) => [f.ref, f.form, f.gaps.map((g) => g.lacks)])).toEqual([['Xyz.1:1#1', nfc('ἰσχυρά'), [nfc('ἰσχυρός A-NPN'), nfc('ἰσχυρός A-VPN')]]]);
+  });
+
+  it('lxx:twins prints a row for each gap, then the count of the forms and the words, and is a script of package.json', async () => {
+    const lines: string[] = [];
+    const found = await runTwins({ input: GEN_1, outDir: tmp(), log: (l) => lines.push(l) });
+    const expected = twinSweep([gen]);
+    expect(found.map((f) => f.ref)).toEqual(expected.map((f) => f.ref));
+    expect(lines[0]).toBe(['ref', 'form', 'has', 'lacks', 'why'].join('\t'));
+    expect(lines.filter((l) => /^Gen\./.test(l))).toHaveLength(expected.reduce((n, f) => n + f.gaps.length, 0));
+    const forms = new Set(expected.map((f) => f.form)).size;
+    expect(lines.at(-1)).toBe(`${expected.length} pending words of ${forms} forms lack a twin, of ${gen.pending.length} pending words in 1 books`);
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
+    expect(pkg.scripts['lxx:twins']).toBe('tsx scripts/lxx/twins.ts');
   });
 });

@@ -4,8 +4,14 @@
 // one and not the other leaves the model to guess. Two checks, both pure:
 //   missingReadings(listed, wanted): which of the readings a case names are not in a form's listing (tests/unit/lxx-choose.test.ts runs one case per sighting through completeReadings);
 //   twinGaps(candidates): the twins a listing's own readings imply and it lacks, for a sweep of pending words (the listing is read as it is: nothing is added); run it on
-//   every pending word of every book on a host with data/raw (the Laptop) and each gap is a finding.
+//   every pending word of every book on a host with data/raw (the Laptop) and each gap is a finding: `npm run lxx:twins` runs it (twinSweep, runTwins; story mw-u2w5klk.605).
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { cngOf, withCng } from './agreement';
+import type { RunOptions } from './batches';
+import { OUT_DIR, deriveBook, loadInput, splitBooks, train, type BookResult } from './derive';
+import { RAW_DIR, requireSources } from './sources';
+import { readMorpheusCache } from './morpheus';
 
 /** A reading as the listing shows it: a lemma and a TAGNT parsing. */
 export interface Reading {
@@ -65,4 +71,59 @@ export function twinGaps(candidates: ReadonlyArray<Reading>): TwinGap[] {
     if (kase === 'V' && number === 'P' && gender !== 'N') need(c, c.lemma, withCng(c.morph, `N${number}${gender}`), 'the plural vocative is the nominative');
   }
   return gaps;
+}
+
+/** A pending word whose listing lacks a twin: its reference, its form as Swete prints it, and the gaps. */
+export interface TwinFinding {
+  book: string;
+  ref: string;
+  form: string;
+  gaps: TwinGap[];
+}
+
+/**
+ * twinGaps over the pending words of each book, as the listing prints them (pending.ts: a `hidden` candidate is not a reading the model sees, so it counts for nothing here);
+ * only the words that lack a twin, in each book's order.
+ */
+export function twinSweep(books: ReadonlyArray<{ book: string; words: ReadonlyArray<{ ref: string; form: string }>; pending: BookResult['pending'] }>): TwinFinding[] {
+  const found: TwinFinding[] = [];
+  for (const { book, words, pending } of books) {
+    const forms = new Map(words.map((w) => [w.ref, w.form]));
+    for (const word of pending) {
+      const gaps = twinGaps(word.candidates.filter((c) => !c.hidden));
+      if (gaps.length > 0) found.push({ book, ref: word.ref, form: forms.get(word.ref) ?? '', gaps });
+    }
+  }
+  return found;
+}
+
+export const TWINS_HEADER = ['ref', 'form', 'has', 'lacks', 'why'];
+
+/**
+ * `npm run lxx:twins`: derives each of the file's 60 books (trained once), and prints a row for each twin a pending word's listing lacks, then one line with the count.
+ * Nothing is written. Without a book's Morpheus cache (data/lxx/morpheus) its listing is the one a host without it has, so the sweep is run on the Laptop.
+ */
+export async function runTwins(options: RunOptions = {}): Promise<TwinFinding[]> {
+  const { rawDir = RAW_DIR, outDir = OUT_DIR, log = () => {}, fetcher } = options;
+  const input = options.input ?? (await loadInput(rawDir, fetcher, log));
+  const trained = train(input);
+  const results: BookResult[] = [];
+  for (const [code, tokens] of splitBooks(input)) {
+    if (tokens.words.length === 0) continue;
+    results.push(deriveBook(input, code, undefined, trained, tokens, readMorpheusCache(join(outDir, 'morpheus'), code)));
+  }
+  const found = twinSweep(results);
+  log(TWINS_HEADER.join('\t'));
+  for (const f of found) for (const g of f.gaps) log([f.ref, f.form, g.has, g.lacks, g.why].join('\t'));
+  const forms = new Set(found.map((f) => f.form)).size;
+  log(`${found.length} pending words of ${forms} forms lack a twin, of ${results.reduce((n, r) => n + r.pending.length, 0)} pending words in ${results.length} books`);
+  return found;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  requireSources('lxx:twins', process.argv.slice(2));
+  runTwins({ log: console.log }).catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exit(1);
+  });
 }
