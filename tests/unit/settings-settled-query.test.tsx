@@ -3,7 +3,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../../src/data/db';
-import { MAX_WAIT_MS, noteWrite, untilQuiet, useSettledQuery } from '../../src/settings/useSettledQuery';
+import { MAX_WAIT_MS, noteWrite, now, untilQuiet, useSettledQuery } from '../../src/settings/useSettledQuery';
 
 afterAll(() => db.close());
 beforeEach(async () => {
@@ -56,7 +56,7 @@ describe('untilQuiet', () => {
     vi.useFakeTimers();
     noteWrite();
     let done = false;
-    void untilQuiet(100, Date.now()).then(() => (done = true));
+    void untilQuiet(100, now()).then(() => (done = true));
     await act(() => vi.advanceTimersByTimeAsync(90));
     expect(done).toBe(false);
     noteWrite();
@@ -70,7 +70,7 @@ describe('untilQuiet', () => {
     vi.useFakeTimers();
     noteWrite();
     let done = false;
-    void untilQuiet(100, Date.now()).then(() => (done = true));
+    void untilQuiet(100, now()).then(() => (done = true));
     for (let at = 0; at < MAX_WAIT_MS - 50; at += 50) {
       await act(() => vi.advanceTimersByTimeAsync(50));
       noteWrite();
@@ -78,5 +78,18 @@ describe('untilQuiet', () => {
     }
     await act(() => vi.advanceTimersByTimeAsync(100));
     expect(done).toBe(true);
+  });
+
+  // The e2e specs hold the page's Date still (page.clock.setFixedTime) while its timers run, and a phone's clock can be set back: the wait is measured by the monotonic clock, so it ends all the same (mw-fnvjof.17.398).
+  it('ends the wait though Date.now() never moves', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 5, 9, 0, 0));
+    const held = vi.spyOn(Date, 'now').mockReturnValue(Date.UTC(2026, 11, 5, 9, 0, 0));
+    noteWrite();
+    let done = false;
+    void untilQuiet(100, now()).then(() => (done = true));
+    await act(() => vi.advanceTimersByTimeAsync(150));
+    expect(done).toBe(true);
+    held.mockRestore();
   });
 });
