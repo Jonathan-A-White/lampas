@@ -20,13 +20,13 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.4:2#18	N-NSM	Ῥηχάβ		0.80	
 2Sa.4:2#20	N-GSM	Ῥεμμών		0.80	
 2Sa.4:2#21	T-GSM	ὁ		0.80	
-2Sa.4:2#22	N-GSM	Βηρωθαῖος	guess	0.40	guess: the model answered with no candidates
+2Sa.4:2#22	N-GSM	Βηρωθαῖος		0.80	
 2Sa.4:2#26	N-GSM	Βενιαμίν		0.80	
 2Sa.4:2#28	N-NSF	Βηρώθ	unsure	0.50	model: unsure
 2Sa.4:2#32	N-GSM	Βενιαμίν		0.80	
 2Sa.4:3#2	V-2AAI-3P	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
 2Sa.4:3#4	N-NPM	Βηρωθαῖος		0.80	
-2Sa.4:3#6	N-ASF	Γεθθάι	guess	0.40	guess: the model answered with no candidates
+2Sa.4:3#6	N-ASF	Γεθθάι		0.80	
 2Sa.4:4#2	T-DSM	ὁ		0.80	
 2Sa.4:4#3	N-DSM	Ἰωναθάν		0.80	
 2Sa.4:4#5	N-GSM	Σαούλ		0.80	
@@ -42,7 +42,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.4:4#51	N-NSM	Μεμφιβόσθε		0.80	
 2Sa.4:5#4	N-GSM	Ῥεμμών		0.80	
 2Sa.4:5#5	T-GSM	ὁ		0.80	
-2Sa.4:5#6	N-GSM	Βηρωθαῖος	guess	0.40	guess: the model answered with no candidates
+2Sa.4:5#6	N-GSM	Βηρωθαῖος		0.80	
 2Sa.4:5#7	N-NSM	Ῥεκχά		0.80	
 2Sa.4:5#9	N-NSM	Βαάμ		0.80	
 2Sa.4:5#11	V-2AAI-3P	εἰσέρχομαι		0.80	
@@ -79,7 +79,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.4:9#10	P-GSM	αὐτός		0.80	
 2Sa.4:9#12	N-GSM	Ῥεμμών		0.80	
 2Sa.4:9#13	T-GSM	ὁ		0.80	
-2Sa.4:9#14	N-GSM	Βηρωθαῖος	guess	0.40	guess: the model answered with no candidates
+2Sa.4:9#14	N-GSM	Βηρωθαῖος		0.80	
 2Sa.4:9#17	P-DPM	αὐτός		0.80	
 2Sa.4:9#21	V-AMI-3S	λυτρόω		0.80	
 2Sa.4:10#7	N-NSM	Σαούλ		0.80	
@@ -188,7 +188,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.5:14#6	V-APP-GPM	γεννάω		0.80	
 2Sa.5:14#7	P-DSM	αὐτός		0.80	
 2Sa.5:14#9	N-DSF	Ἱερουσαλήμ		0.80	
-2Sa.5:14#10	N-NSM	Σαμμοῦς	guess	0.40	guess: the model answered with no candidates
+2Sa.5:14#10	N-NSM	Σαμμοῦς		0.80	
 2Sa.5:14#12	N-NSM	Σωβάβ		0.80	
 2Sa.5:14#14	N-NSM	Ναθάν		0.80	
 2Sa.5:14#16	N-NSM	Σαλωμών		0.80	
@@ -197,7 +197,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.5:15#6	N-NSM	Νάφεκ		0.80	
 2Sa.5:15#8	N-NSM	Ἰεφίες		0.80	
 2Sa.5:16#2	N-NSM	Ἐλεισαμά		0.80	
-2Sa.5:16#4	N-NSM	Ἐπιδαέ	guess	0.40	guess: the model answered with no candidates
+2Sa.5:16#4	N-NSM	Ἐπιδαέ		0.80	
 2Sa.5:16#6	N-NSM	Ἐλειφάαθ		0.80	
 2Sa.5:16#7	N-NSM	Σαμαε		0.80	
 2Sa.5:16#8	N-NSM	Ἰεσσειβάθ		0.80	
@@ -304,10 +304,10 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.6:10#20	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.6:10#23	N-GSM	Ἀβεδδαρά		0.80	
 2Sa.6:10#24	T-GSM	ὁ		0.80	
-2Sa.6:10#25	N-GSM	Γεθθαῖος	guess	0.40	guess: the model answered with no candidates
+2Sa.6:10#25	N-GSM	Γεθθαῖος		0.80	
 2Sa.6:11#9	N-GSM	Ἀβεδδαρά		0.80	
 2Sa.6:11#10	T-GSM	ὁ		0.80	
-2Sa.6:11#11	N-GSM	Γεθθαῖος	guess	0.40	guess: the model answered with no candidates
+2Sa.6:11#11	N-GSM	Γεθθαῖος		0.80	
 2Sa.6:11#17	A-ASM	ὅλος		0.80	
 2Sa.6:11#20	N-GSM	Ἀβεδδαρά		0.80	
 2Sa.6:11#22	A-APN	πᾶς		0.80	
@@ -623,7 +623,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.8:15#13	A-ASM	πᾶς		0.80	
 2Sa.8:15#16	P-GSM	αὐτός		0.80	
 2Sa.8:16#2	N-NSM	Ἰωάβ		0.80	
-2Sa.8:16#4	N-GSF	Σαρουία	guess	0.40	guess: the model chose outside the candidates
+2Sa.8:16#4	N-GSF	Σαρουία		0.80	
 2Sa.8:16#9	N-NSM	Ἰωσαφάτ		0.80	
 2Sa.8:16#11	N-GSM	Ἀχειά		0.80	
 2Sa.8:17#2	N-NSM	Σαδδούκ		0.80	

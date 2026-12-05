@@ -310,7 +310,7 @@ Ecc.3:14#20	P-GSN	αὐτός		0.80
 Ecc.3:14#29	V-APS-3P	φοβέω		0.80	
 Ecc.3:14#32	P-GSM	αὐτός		0.80	
 Ecc.3:15#1	T-NSN	ὁ		0.80	
-Ecc.3:15#2	V-2ADP-NSN	γίνομαι	guess	0.40	guess: the model chose outside the candidates
+Ecc.3:15#2	V-2ADP-NSN	γίνομαι		0.80	
 Ecc.3:15#6	K-NPN	ὅσος		0.80	
 Ecc.3:15#14	V-FAI-3S	ζητέω		0.80	
 Ecc.3:15#16	V-PPP-ASM	διώκω		0.80	

@@ -84,7 +84,7 @@ Dan.4:16#8	V-IAI-3S	κατασπεύδω		0.80
 Dan.4:16#16	V-APP-GSF	ἀλλοιόω		0.80	
 Dan.4:16#19	P-GSM	αὐτός		0.80	
 Dan.4:16#25	V-AAP-NSM	ἀποθαυμάζω		0.80	
-Dan.4:16#29	A-DSF	πραΰς	guess	0.40	guess: the model chose outside the candidates
+Dan.4:16#29	A-DSF	πραΰς		0.80	
 Dan.4:16#31	T-NSN	ὁ		0.80	
 Dan.4:16#32	N-NSN	ἐνύπνιον		0.80	
 Dan.4:16#33	D-NSN	οὗτος		0.80	
@@ -257,7 +257,7 @@ Dan.4:34#226	V-PNI-1S	ἀνθομολογέομαι		0.80
 Dan.4:34#227	P-DSM	αὐτός		0.80	
 Dan.4:34#233	P-1GS	ἐγώ		0.80	
 Dan.4:34#261	V-API-3S	ἀποκαθίστημι		0.80	
-Dan.4:34#263	N-NSM	Ναβουχοδονοσόρ	guess	0.40	guess: the model answered with no candidates
+Dan.4:34#263	N-NSM	Ναβουχοδονοσόρ		0.80	
 Dan.4:34#265	A-DPN	πᾶς		0.80	
 Dan.4:34#273	A-DPM	πᾶς		0.80	
 Dan.4:34#274	T-DPM	ὁ		0.80	
@@ -280,7 +280,7 @@ Dan.4:34#335	P-DSM	αὐτός		0.80
 Dan.4:34#339	P-GSM	αὐτός		0.80	
 Dan.4:34#340	A-DPN	πᾶς		0.80	
 Dan.4:34#348	P-GSM	αὐτός		0.80	
-Dan.5:1#1	N-NSM	Βαλτασάρ	guess	0.40	guess: the model answered with no candidates
+Dan.5:1#1	N-NSM	Βαλτασάρ		0.80	
 Dan.5:1#10	T-GPN	ὁ		0.80	
 Dan.5:1#11	N-GPN	βασίλειον		0.80	
 Dan.5:1#12	P-GSM	αὐτός		0.80	
@@ -304,7 +304,7 @@ Dan.5:1#79	V-RPI-3S	ἀριθμέω		0.80
 Dan.5:1#80	N-NSN	φαρές	unsure	0.50	model: unsure
 Dan.5:1#81	V-RPI-3S	ἐξαίρω	unsure	0.50	model: unsure
 Dan.5:1#82	N-NSN	θεκέλ	unsure	0.50	model: unsure
-Dan.5:1#84	N-NSM	Βαλτασάρ	guess	0.40	guess: the model answered with no candidates
+Dan.5:1#84	N-NSM	Βαλτασάρ		0.80	
 Dan.5:1#92	P-GSM	αὐτός		0.80	
 Dan.5:2#2	V-IAI-3S	πίνω		0.80	
 Dan.5:2#8	P-GSM	αὐτός		0.80	
@@ -562,7 +562,7 @@ Dan.6:18#22	N-GSM	Δανιήλ		0.80
 Dan.6:18#25	P-GSM	αὐτός		0.80	
 Dan.6:18#27	T-APN	ὁ		0.80	
 Dan.6:18#28	N-APN	στόμα		0.80	
-Dan.6:18#33	V-AAI-3P	παρενοχλέω	guess	0.40	guess: the model chose outside the candidates
+Dan.6:18#33	V-AAI-3P	παρενοχλέω		0.80	
 Dan.6:18#34	T-DSM	ὁ		0.80	
 Dan.6:18#35	N-DSM	Δανιήλ		0.80	
 Dan.6:19#4	N-NSM	Δαρεῖος		0.80	
@@ -581,7 +581,7 @@ Dan.6:22#26	N-NSF	ἄγνοια		0.80
 Dan.6:22#37	N-APM	βασιλεύς		0.80	
 Dan.6:22#39	V-AAI-2S	ῥίπτω		0.80	
 Dan.6:23#7	V-2AAI-3P	εἴδω		0.80	
-Dan.6:23#12	V-AAI-3P	παρενοχλέω	guess	0.40	guess: the model chose outside the candidates
+Dan.6:23#12	V-AAI-3P	παρενοχλέω		0.80	
 Dan.6:23#13	P-DSM	αὐτός		0.80	
 Dan.6:24#8	T-GSM	ὁ		0.80	
 Dan.6:24#9	N-GSM	Δανιήλ		0.80	

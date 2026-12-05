@@ -304,7 +304,7 @@ Job.36:7#16	N-ASN	νῖκος		0.80
 Job.36:7#18	V-FPI-3P	ὑψόω		0.80	
 Job.36:8#3	V-RPP-NPM	πεδάω		0.80	
 Job.36:8#5	N-DPF	χειροπέδη		0.80	
-Job.36:8#6	V-FPI-3P	συνέχω	guess	0.40	guess: the model answered with no candidates
+Job.36:8#6	V-FPI-3P	συνέχω		0.80	
 Job.36:8#9	N-GSF	πενία		0.80	
 Job.36:9#3	P-DPM	αὐτός		0.80	
 Job.36:9#4	T-APN	ὁ		0.80	

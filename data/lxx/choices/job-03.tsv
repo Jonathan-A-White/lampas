@@ -105,7 +105,7 @@ Job.17:16#5	N-ASM	ᾍδης		0.80
 Job.18:1#3	N-NSM	Βαλδάδ		0.80	
 Job.18:1#5	N-NSM	Σαυχίτης		0.80	
 Job.18:2#2	I-GSM	τίς	unsure	0.50	model: unsure
-Job.18:2#5	V-2AAM-2S	ἐπέχω	guess	0.40	guess: the model answered with no candidates
+Job.18:2#5	V-2AAM-2S	ἐπέχω		0.80	
 Job.18:2#9	V-AAS-1P	λαλέω		0.80	
 Job.18:3#2	I-ASN	τίς		0.80	
 Job.18:3#4	A-NPN	τετράπους		0.80	
@@ -128,7 +128,7 @@ Job.18:6#4	N-NSN	σκότος		0.80
 Job.18:6#6	N-DSF	δίαιτα		0.80	
 Job.18:6#10	P-DSM	αὐτός		0.80	
 Job.18:6#11	V-FPI-3S	σβέννυμι		0.80	
-Job.18:7#1	V-AAO-3P	θηρεύω	guess	0.40	guess: the model answered with no candidates
+Job.18:7#1	V-AAO-3P	θηρεύω		0.80	
 Job.18:7#2	A-NPM	ἐλάχιστος		0.80	
 Job.18:7#3	T-APN	ὁ		0.80	
 Job.18:7#4	V-PAP-APN	ὑπάρχω		0.80	
@@ -139,15 +139,15 @@ Job.18:8#1	V-RPI-3S	ἐμβάλλω	guess	0.40	guess: the model answered with no
 Job.18:8#5	P-GSM	αὐτός		0.80	
 Job.18:8#9	N-DSN	δίκτυον		0.80	
 Job.18:8#10	V-APO-3S	ἑλίσσω		0.80	
-Job.18:9#1	V-2AAO-3P	ἔρχομαι	guess	0.40	guess: the model answered with no candidates
+Job.18:9#1	V-2AAO-3P	ἔρχομαι		0.80	
 Job.18:9#5	N-NPF	παγίς		0.80	
 Job.18:10#5	N-NSN	σχοινίον		0.80	
 Job.18:10#6	P-GSM	αὐτός		0.80	
 Job.18:10#10	P-GSM	αὐτός		0.80	
-Job.18:11#2	V-AAO-3P	ὄλλυμι	guess	0.40	guess: the model answered with no candidates
+Job.18:11#2	V-AAO-3P	ὄλλυμι		0.80	
 Job.18:11#4	N-NPF	ὀδύνη		0.80	
 Job.18:11#9	P-GSM	αὐτός		0.80	
-Job.18:11#10	V-2AAO-3P	ἔρχομαι	guess	0.40	guess: the model answered with no candidates
+Job.18:11#10	V-2AAO-3P	ἔρχομαι		0.80	
 Job.18:11#12	N-DSM	λιμός		0.80	
 Job.18:11#13	A-DSM	στενός		0.80	
 Job.18:12#1	N-NSN	πτῶμα		0.80	
@@ -184,7 +184,7 @@ Job.18:17#9	N-NSN	ὄνομα		0.80
 Job.18:17#10	P-DSM	αὐτός		0.80	
 Job.18:17#12	N-ASN	πρόσωπον		0.80	
 Job.18:17#13	ADV-C	ἔξω	guess	0.40	guess: the model chose outside the candidates
-Job.18:18#1	V-AAO-3S	ἀπωθέω	guess	0.40	guess: the model chose outside the candidates
+Job.18:18#1	V-AAO-3S	ἀπωθέω		0.80	
 Job.18:18#6	N-ASN	σκότος		0.80	
 Job.18:19#3	A-NSM	ἐπίγνωστος		0.80	
 Job.18:19#6	P-GSM	αὐτός		0.80	
@@ -330,10 +330,10 @@ Job.20:9#5	V-FAI-3S	προστίθημι		0.80
 Job.20:9#8	V-FAI-3S	προσνοέω		0.80	
 Job.20:9#12	P-GSM	αὐτός		0.80	
 Job.20:10#3	P-GSM	αὐτός		0.80	
-Job.20:10#4	V-AAO-3P	ὄλλυμι	guess	0.40	guess: the model answered with no candidates
-Job.20:10#5	A-NPM-C	ἥσσων	guess	0.40	guess: the model answered with no candidates
+Job.20:10#4	V-AAO-3P	ὄλλυμι		0.80	
+Job.20:10#5	A-NPM-C	ἥσσων		0.80	
 Job.20:10#9	P-GSM	αὐτός		0.80	
-Job.20:10#10	V-AAO-3P	πυρσεύω	guess	0.40	guess: the model answered with no candidates
+Job.20:10#10	V-AAO-3P	πυρσεύω		0.80	
 Job.20:11#1	N-NPN	ὀστέον		0.80	
 Job.20:11#2	P-GSM	αὐτός		0.80	
 Job.20:11#5	P-GSM	αὐτός		0.80	
@@ -396,7 +396,7 @@ Job.20:25#6	N-NSN	βέλος		0.80
 Job.20:25#7	N-NPN	ἄστρον		0.80	
 Job.20:25#10	N-DPF	δίαιτα		0.80	
 Job.20:25#11	P-GSM	αὐτός		0.80	
-Job.20:25#12	V-AAO-3P	περιπατέω	guess	0.40	guess: the model answered with no candidates
+Job.20:25#12	V-AAO-3P	περιπατέω		0.80	
 Job.20:25#14	P-DSM	αὐτός		0.80	
 Job.20:26#1	A-NSN	πᾶς		0.80	
 Job.20:26#3	N-NSN	σκότος		0.80	
@@ -489,7 +489,7 @@ Job.21:19#3	T-NPN	ὁ		0.80
 Job.21:19#4	V-PAP-NPN	ὑπάρχω		0.80	
 Job.21:19#5	P-GSM	αὐτός		0.80	
 Job.21:19#6	V-FAI-3S	ἀνταποδίδωμι		0.80	
-Job.21:20#1	V-2AAO-3P	ὁράω	guess	0.40	guess: the model answered with no candidates
+Job.21:20#1	V-2AAO-3P	ὁράω		0.80	
 Job.21:20#4	P-GSM	αὐτός		0.80	
 Job.21:20#6	F-3GSM	ἑαυτοῦ		0.80	
 Job.21:20#12	V-APO-3S	διασῴζω		0.80	
@@ -586,7 +586,7 @@ Job.22:15#3	A-ASF	αἰώνιος		0.80
 Job.22:15#4	V-FAI-2S	φυλάσσω		0.80	
 Job.22:15#7	N-NPM	ἀνήρ		0.80	
 Job.22:16#1	R-NPM	ὅς, ἥ		0.80	
-Job.22:16#2	V-API-3P	συλλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Job.22:16#2	V-API-3P	συλλαμβάνω		0.80	
 Job.22:16#3	A-NPM	ἄωρος		0.80	
 Job.22:16#8	P-GPM	αὐτός		0.80	
 Job.22:17#4	I-ASN	τίς		0.80	
@@ -632,7 +632,7 @@ Job.23:2#14	P-GSM	αὐτός		0.80
 Job.23:2#15	A-NSF	βαρύς		0.80	
 Job.23:2#18	S-1SDSM	ἐμός		0.80	
 Job.23:3#1	I-NSM	τίς		0.80	
-Job.23:3#4	V-2AAO-3S	γινώσκω	guess	0.40	guess: the model answered with no candidates
+Job.23:3#4	V-2AAO-3S	γινώσκω		0.80	
 Job.23:3#6	V-2AAO-1S	εὑρίσκω		0.80	
 Job.23:3#9	V-2AAO-1S	ἔρχομαι		0.80	
 Job.23:3#11	N-ASN	τέλος		0.80	
@@ -643,11 +643,11 @@ Job.23:4#5	T-ASN	ὁ		0.80
 Job.23:4#7	N-ASN	στόμα		0.80	
 Job.23:4#9	V-AAO-3S	ἐμπίπλημι	unsure	0.50	model: unsure
 Job.23:4#10	N-GPM	ἔλεγχος		0.80	
-Job.23:5#1	V-2AAO-1S	γινώσκω	guess	0.40	guess: the model answered with no candidates
+Job.23:5#1	V-2AAO-1S	γινώσκω		0.80	
 Job.23:5#3	N-APN	ἴαμα		0.80	
 Job.23:5#4	R-APN	ὅς, ἥ		0.80	
 Job.23:5#7	V-2ADO-1S	αἰσθάνομαι	unsure	0.50	model: unsure
-Job.23:5#9	I-APN	τίς	guess	0.40	guess: the model chose outside the candidates
+Job.23:5#9	I-APN	τίς		0.80	
 Job.23:6#4	N-DSF	ἰσχύς		0.80	
 Job.23:6#12	V-FMI-3S	χράω		0.80	
 Job.23:7#6	P-GSM	αὐτός		0.80	

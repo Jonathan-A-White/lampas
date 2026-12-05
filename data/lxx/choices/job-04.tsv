@@ -649,7 +649,7 @@ Job.32:3#3	T-GPM	ὁ		0.80
 Job.32:3#4	A-GPM	τρεῖς, τρία		0.80	
 Job.32:3#6	A-GPM	φίλος		0.80	
 Job.32:3#13	A-APN	ἀντίθετος		0.80	
-Job.32:4#1	N-NSM	Ἐλιοῦς	guess	0.40	guess: the model answered with no candidates
+Job.32:4#1	N-NSM	Ἐλιοῦς		0.80	
 Job.32:4#9	P-GSM	αὐτός		0.80	
 Job.32:5#3	N-NSM	Ἐλιοῦς		0.80	
 Job.32:5#7	N-NSF	ἀπόκρισις		0.80	

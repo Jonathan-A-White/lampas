@@ -340,7 +340,7 @@ Hos.5:5#18	P-GPM	αὐτός		0.80
 Hos.5:5#24	P-GPM	αὐτός		0.80	
 Hos.5:6#16	V-RAI-3S	ἐκκλίνω		0.80	
 Hos.5:6#18	P-GPM	αὐτός		0.80	
-Hos.5:7#4	V-2AAI-3P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Hos.5:7#4	V-2AAI-3P	ἐγκαταλείπω		0.80	
 Hos.5:7#6	N-NPN	τέκνον		0.80	
 Hos.5:7#7	A-NPN	ἀλλότριος		0.80	
 Hos.5:7#9	P-DPM	αὐτός		0.80	
@@ -417,7 +417,7 @@ Hos.6:5#18	N-NSN	φῶς	unsure	0.50	model: unsure
 Hos.6:6#2	N-ASN	ἔλεος		0.80	
 Hos.6:6#3	V-PAI-1S	θέλω		0.80	
 Hos.6:6#10	N-APN	ὁλοκαύτωμα		0.80	
-Hos.6:8#1	N-NSF	Γαλαάδ	guess	0.40	guess: the model answered with no candidates
+Hos.6:8#1	N-NSF	Γαλαάδ		0.80	
 Hos.6:8#2	N-NSF	πόλις		0.80	
 Hos.6:8#4	A-APN	μάταιος		0.80	
 Hos.6:8#5	V-PAP-NSF	ταράσσω		0.80	
@@ -542,7 +542,7 @@ Hos.8:4#20	F-3DPM	ἑαυτοῦ		0.80
 Hos.8:4#21	N-APN	εἴδωλον		0.80	
 Hos.8:4#23	V-APS-3P	ἐξολοθρεύω		0.80	
 Hos.8:5#1	V-AMM-2S	ἀποτρίβω		0.80	
-Hos.8:5#6	V-API-3S	παροξύνω	guess	0.40	guess: the model chose outside the candidates
+Hos.8:5#6	V-API-3S	παροξύνω		0.80	
 Hos.8:5#13	I-GSN	τίς	unsure	0.50	model: unsure
 Hos.8:6#2	T-DSM	ὁ		0.80	
 Hos.8:6#3	N-DSM	Ἰσραήλ		0.80	
@@ -629,7 +629,7 @@ Hos.9:6#6	N-GSF	ταλαιπωρία		0.80
 Hos.9:6#9	V-FDI-3S	ἐκδέχομαι		0.80	
 Hos.9:6#11	N-NSF	Μέμφις		0.80	
 Hos.9:6#13	V-FAI-3S	θάπτω		0.80	
-Hos.9:6#15	N-NSM	Μαχμάς	guess	0.40	guess: the model chose outside the candidates
+Hos.9:6#15	N-NSM	Μαχμάς		0.80	
 Hos.9:6#16	T-ASN	ὁ		0.80	
 Hos.9:6#17	N-ASN	ἀργύριον		0.80	
 Hos.9:6#18	P-GPM	αὐτός		0.80	
