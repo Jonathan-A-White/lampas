@@ -11,8 +11,8 @@ import { joined } from '../support/lxx-align-choose';
 import { lxxRawData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
-// Psalms with the model pass (story mw-u2w5klk.349.13; the Governor's 2026-11-10 'I tap removed and get this', Genesis 20:1, for every book). Psalms has no Morpheus cache anywhere (docs/lxx-align/psa.txt says
-// so), so unlike the Genesis block above this one needs only the pinned raw sources (data/raw/lxx, this checkout's or the Laptop's lent ones: tests/support/lxx-real-data.ts lxxRawData) and runs the ship with --no-morpheus on Psalms alone.
+// Psalms with the model pass (story mw-u2w5klk.349.13; the Governor's 2026-11-10 'I tap removed and get this', Genesis 20:1, for every book). Psalms has a Morpheus cache on the Laptop (docs/lxx-align/psa.txt records 'Morpheus mapping: 9.'), but this block
+// ships with --no-morpheus on Psalms alone, so it needs only the pinned raw sources (data/raw/lxx, this checkout's or the Laptop's lent ones: tests/support/lxx-real-data.ts lxxRawData) and judges the same chapters on every host.
 // The chapters of the pass are the files of data/lxx/align (psa-<nn>.tsv), done in the order the ship ships them: the first chapter left (Psalms 37 at this story) is the next batch's. Each file's reasons for a content word left with no Greek
 // are in data/lxx/align/psa.expect.json (the generic checks of the Genesis block read it too, on a host with the Genesis cache).
 const real = lxxRawData();
@@ -101,5 +101,15 @@ describe.skipIf(!real.run)('Psalms with the model pass', () => {
   it('has no leftover of the verse-edge reason in the sidecar for 16:3, 16:8, 33:17 and 33:20', () => {
     const left = Object.values(readExpect('psa')!.chapters).flatMap((c) => (c.leftovers ?? []).map(([key]) => key));
     for (const word of ['16:3:amiss', '16:3:mouth', '16:3:speak', '16:8:hand', '16:8:resist', '16:8:right', '33:17:cried', '33:17:listened', '33:17:lord', '33:17:righteous', '33:18:delivered']) expect(left).not.toContain(word);
+  });
+});
+
+// mw-u2w5klk.603: the head of this file denied Psalms any Morpheus cache while docs/lxx-align/psa.txt records one ('Morpheus mapping: <N>.'): the comment says what the file says
+describe('The head of the Psalms real-data test', () => {
+  it('does not claim a Morpheus cache that docs/lxx-align/psa.txt records is missing', () => {
+    const report = readFileSync(join(__dirname, '../../docs/lxx-align/psa.txt'), 'utf8');
+    const head = readFileSync(join(__dirname, 'lxx-align-choose-psa.test.ts'), 'utf8').split('\n').slice(0, 20).join('\n');
+    if (/^Morpheus mapping: \d+\.$/m.test(report)) expect(head).not.toMatch(/no Morpheus cache any\w+/);
+    else expect(head).not.toMatch(/Psalms has a Morpheus cache/);
   });
 });
