@@ -174,7 +174,7 @@ Num.16:19#5	N-NSM	Κορέ		0.80
 Num.16:28#5	D-DSN	οὗτος		0.80	
 Num.16:35#2	N-NSN	πῦρ		0.80	
 Num.16:37#9	V-2AMM-2P	ἀναιρέω		0.80	
-Num.16:40#36	N-GSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model chose outside the candidates
+Num.16:40#36	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.16:45#3	A-GSN	μέσος		0.80	
 Num.17:2#22	P-GPM	αὐτός		0.80	
 Num.17:9#21	P-GSM	αὐτός		0.80	
@@ -203,7 +203,7 @@ Num.20:15#12	N-APF	ἡμέρα		0.80
 Num.20:17#24	V-FAI-1P	ἐκκλίνω		0.80	
 Num.20:19#28	A-NSN	οὐδείς		0.80	
 Num.20:23#16	N-GSM	Ἐδώμ	unsure	0.50	model: unsure
-Num.20:27#11	N-ASN	Ὥρ	guess	0.40	guess: the model answered with no candidates
+Num.20:27#11	N-ASM	Ὥρ		0.80	
 Num.21:3#22	T-ASN	ὁ		0.80	
 Num.21:11#6	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.21:11#21	N-APF	ἀνατολή		0.80	
