@@ -11,8 +11,8 @@ import { joined } from '../support/lxx-align-choose';
 import { lxxRawData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
-// Isaiah with the model pass (story mw-u2w5klk.349.14; the Governor's 2026-11-10 'I tap removed and get this', Genesis 20:1, for every book). Isaiah has no Morpheus cache anywhere (docs/lxx-align/isa.txt says
-// so), so unlike the Genesis block above this one needs only the pinned raw sources (data/raw/lxx, this checkout's or the Laptop's lent ones: tests/support/lxx-real-data.ts lxxRawData) and runs the ship with --no-morpheus on Isaiah alone.
+// Isaiah with the model pass (story mw-u2w5klk.349.14; the Governor's 2026-11-10 'I tap removed and get this', Genesis 20:1, for every book). Isaiah has a Morpheus cache on the Laptop (docs/lxx-align/isa.txt records 'Morpheus mapping: 9.'), but this block
+// ships with --no-morpheus on Isaiah alone, so it needs only the pinned raw sources (data/raw/lxx, this checkout's or the Laptop's lent ones: tests/support/lxx-real-data.ts lxxRawData) and judges the same chapters on every host.
 // The chapters of the pass are the files of data/lxx/align (isa-<nn>.tsv), done in the order the ship ships them: the first chapter left is the next batch's. Each file's reasons for a content word left with no Greek
 // are in data/lxx/align/isa.expect.json (the generic checks of the Genesis block read it too, on a host with the Genesis cache).
 const real = lxxRawData();
