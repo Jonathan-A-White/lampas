@@ -10,8 +10,11 @@ import { BATCH_SIZE, batchName, batchesOf, chapterOf, cutBatches, nameRefs, runB
 import { NOTE_NAME } from '../../scripts/lxx/agreement';
 import { ChooseRefused, checkChoices, parseModelLines, runChoose, type ChoiceRow } from '../../scripts/lxx/choose';
 import { CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, CONFIDENCE_UNSURE, NOTE_GUESS_NO_CANDIDATE, NOTE_UNSURE, applyChoices, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
-import { deriveBook, type DeriveInput, type PendingWord } from '../../scripts/lxx/derive';
-import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
+import { completeReadings, type CompleteContext } from '../../scripts/lxx/complete';
+import { NOTE_NO_CANDIDATE, deriveBook, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
+import { mapAnalysis, morpheusCacheFile, parseAnalysis } from '../../scripts/lxx/morpheus';
+import { readTbesg } from '../../scripts/lxx/tbesg';
+import { missingReadings, twinGaps, type Reading } from '../../scripts/lxx/twins';
 import { RECHECK_FRACTION, recheckSample, runPending } from '../../scripts/lxx/pending';
 import { runReport } from '../../scripts/lxx/report';
 
@@ -701,5 +704,105 @@ describe('docs/lxx-derivation.md says how a model session goes', () => {
     const ignore = readFileSync('.gitignore', 'utf8').split('\n');
     expect(ignore).toContain('data/lxx/pending');
     expect(ignore.some((l) => /data\/lxx\/(choices|recheck)/.test(l))).toBe(false);
+  });
+});
+
+// The twin-reading guard (story mw-u2w5klk.540): a listing rule in scripts/lxx/complete.ts that offers one reading of a form and not the twin the form also has leaves the model a guess.
+// Five stories fixed one such rule each (.380, .419, .470, .510, .515), each with a test of its own in another file; this is the one place that has all five, a case each, asking for BOTH
+// readings of the pair through the real listing functions (completeReadings, mapAnalysis), so a reverted rule fails here, named by its story. A new rule of this class adds a case to TWIN_CASES.
+// scripts/lxx/twins.ts holds the check (missingReadings) and the structural one for a sweep of the pending words of all 60 books (twinGaps).
+describe('the twin-reading guard: a form offered one reading of a pair is offered its twin (mw-u2w5klk.540)', () => {
+  const nfc = (s: string): string => s.normalize('NFC');
+  const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['rule: an ending'], ...extra });
+  const lexicon = readTbesg(
+    [
+      ['ἰσχυρός', 'G:A', '<b>ἰσχυρός</b>, -ά, -όν'], ['μάννα', 'H:N'], ['κεφάλαιος', 'G:N-N'], ['ἀπερίτμητος', 'G:A'], ['λύω', 'G:V'], ['ἐπιγινώσκω', 'G:V'], ['ἐσθίω', 'G:V'], ['ὁράω', 'G:V'],
+    ]
+      .map(([l, p, d], i) => `G${9500 + i}\tG${9500 + i} =\tG${9500 + i}\t${l}\tx\t${p}\tgloss\t${d ?? ''}`)
+      .join('\n'),
+  );
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const listed = (form: string, candidates: WordCandidate[], context: CompleteContext = {}): Reading[] => {
+    const word: PendingWord = { ref: 'x', candidates, notes: candidates.length ? ['not in the New Testament: for the parser'] : [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser, context)[0].candidates;
+  };
+  /** Morpheus's own mapping of a cruncher line (the voice table of scripts/lxx/morpheus.ts), as lemma and parsing. */
+  const mapped = (segment: string, form: string): Reading[] =>
+    (mapAnalysis(parseAnalysis(segment.replaceAll('⇥', '\t'))!, form) ?? []).map((m) => ({ lemma: m.lemma, morph: m.code }));
+  const known = (form: string) => (nfc(form) === nfc('εἶδον') ? [{ lemma: nfc('εἴδω'), morph: 'V-2AAI-1S', support: 55, share: 0.7 }, { lemma: nfc('εἴδω'), morph: 'V-2AAI-3P', support: 22, share: 0.3 }] : []);
+  const parsedIdon = (form: string) => (nfc(form) === nfc('εἶδον') ? [{ lemma: nfc('εἴδω'), morph: 'V-PAP-NSN', support: 51, share: 1, via: ['rule: an ending'] }] : []);
+  const capital = { capital: () => true };
+
+  interface TwinWord {
+    /** the word's reference, the one the story's bead names */
+    ref: string;
+    /** the readings the listing gives it */
+    listing: () => Reading[];
+    /** the pair (or more) the form has, as 'lemma morph': every one must be there */
+    wanted: string[];
+  }
+  const TWIN_CASES: Array<{ sighting: string; rule: string; words: TwinWord[] }> = [
+    {
+      sighting: 'mw-u2w5klk.380',
+      rule: 'the neuter plural nominative beside the accusative, an indeclinable noun in every case, the -ον neuter beside the -ος lemma, a name with its capital',
+      words: [
+        { ref: 'Joe.2:11#18', listing: () => listed('ἰσχυρά', [cand('ἰσχυρός', 'A-APN'), cand('ἰσχυρός', 'A-NSF'), cand('ἰσχυρός', 'A-VSF')]), wanted: ['ἰσχυρός A-APN', 'ἰσχυρός A-NPN'] },
+        // the adjective's own endings also give A-NPN here, so a noun, which only the neuter plural rule reaches, holds that rule
+        { ref: 'Dan.11:37#26 (a noun)', listing: () => listed('ἔργα', [cand('ἔργον', 'N-APN')]), wanted: ['ἔργον N-APN', 'ἔργον N-NPN'] },
+        { ref: 'Jos.5:12#7', listing: () => listed('μάννα', [cand('μάννα', 'N-ASN', { support: 4 }), cand('μάννα', 'N-GSN')]), wanted: ['μάννα N-ASN', 'μάννα N-NSN', 'μάννα N-DSN'] },
+        { ref: 'Dan.11:41#20', listing: () => listed('κεφάλαιον', [cand('κεφάλαιος', 'N-NSN'), cand('κεφάλαιος', 'N-ASN')]), wanted: ['κεφάλαιος N-NSN', 'κεφάλαιον N-NSN'] },
+        { ref: 'Hos.9:6#15', listing: () => listed('Μαχμάς', [cand('Μαχμάς', 'N-APM', { source: 'morpheus' })], capital), wanted: ['Μαχμάς N-APM', 'Μαχμάς N-NSM'] },
+      ],
+    },
+    {
+      sighting: 'mw-u2w5klk.419',
+      rule: 'the aorist passive imperative beside the indicative of a deponent (the voice table), the nominative beside a lone vocative',
+      words: [
+        { ref: '1Sa.9:3#25', listing: () => mapped('V poreu/w  aor ind pass 2nd pl⇥homeric ionic⇥unaugmented⇥aor_pass,euw', 'πορεύθητε'), wanted: ['πορεύομαι V-APM-2P', 'πορεύομαι V-AOM-2P'] },
+        { ref: '1Sa.31:4#22', listing: () => listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM', { support: 1 })]), wanted: ['ἀπερίτμητος A-VPM', 'ἀπερίτμητος A-NPM'] },
+      ],
+    },
+    {
+      sighting: 'mw-u2w5klk.470',
+      rule: 'the future passive of a verb whose present is irregular, beside the one of a regular verb',
+      words: [
+        { ref: 'Gen.41:31#3', listing: () => listed('ἐπιγνωσθήσεται', []), wanted: ['ἐπιγινώσκω V-FPI-3S'] },
+        { ref: 'Gen.x', listing: () => listed('βρωθήσεται', []), wanted: ['ἐσθίω V-FPI-3S'] },
+        { ref: 'Gen.y', listing: () => listed('λυθήσομαι', []), wanted: ['λύω V-FPI-1S'] },
+      ],
+    },
+    {
+      sighting: 'mw-u2w5klk.510',
+      rule: 'a capitalised Hebrew name no rule read: its own lemma in each case, as the lexicon names have them',
+      words: [
+        { ref: '2Sa.3:7#10', listing: () => listed('Μεμφιβόσθε', [], capital), wanted: ['Μεμφιβόσθε N-NSM', 'Μεμφιβόσθε N-ASM'] },
+        { ref: 'Est.1:13#9', listing: () => listed('Ἀστίν', [], capital), wanted: ['Ἀστίν N-NSM', 'Ἀστίν N-ASM'] },
+        { ref: 'Lam.1:20#1', listing: () => listed('Ῥήχς', [], capital), wanted: ['Ῥήχς N-NSM', 'Ῥήχς N-ASM'] },
+      ],
+    },
+    {
+      sighting: 'mw-u2w5klk.515',
+      rule: 'a respelling: ἴδοσαν is the third plural of ἴδον, which is εἶδον, of ὁράω as the lexicon has it and of εἴδω as TAGNT has it',
+      words: [
+        { ref: 'Deu.7:19#6', listing: () => listed('ἴδοσαν', [], { parsed: parsedIdon, known }), wanted: ['ὁράω V-2AAI-3P', 'εἴδω V-2AAI-3P'] },
+      ],
+    },
+  ];
+
+  it('has a case for each of the five stories that fixed one such rule', () => {
+    expect(TWIN_CASES.map((c) => c.sighting)).toEqual(['mw-u2w5klk.380', 'mw-u2w5klk.419', 'mw-u2w5klk.470', 'mw-u2w5klk.510', 'mw-u2w5klk.515']);
+  });
+
+  it.each(TWIN_CASES)('$sighting lists both readings of each form: $rule', ({ words }) => {
+    for (const w of words) expect(missingReadings(w.listing(), w.wanted), `${w.ref} lacks`).toEqual([]);
+  });
+
+  it('missingReadings names the one reading a listing lacks, and twinGaps the twin a listing implies', () => {
+    expect(missingReadings([{ lemma: 'ἰσχυρός', morph: 'A-APN' }], ['ἰσχυρός A-APN', 'ἰσχυρός A-NPN'])).toEqual([nfc('ἰσχυρός A-NPN')]);
+    const gaps = twinGaps([{ lemma: nfc('ἰσχυρός'), morph: 'A-APN' }, { lemma: nfc('ἀπερίτμητος'), morph: 'A-VPM' }]).map((g) => g.lacks);
+    expect(gaps).toEqual([nfc('ἰσχυρός A-NPN'), nfc('ἰσχυρός A-VPN'), nfc('ἀπερίτμητος A-NPM')]);
+    // the listing's own rules leave none of the gaps the cases above are about
+    for (const [form, got] of [['ἰσχυρά', listed('ἰσχυρά', [cand('ἰσχυρός', 'A-APN')])], ['ἀπερίτμητοι', listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM')])], ['μάννα', listed('μάννα', [cand('μάννα', 'N-ASN'), cand('μάννα', 'N-GSN')])]] as const)
+      expect(twinGaps(got), form).toEqual([]);
   });
 });
