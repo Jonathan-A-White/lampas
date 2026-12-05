@@ -32,6 +32,11 @@ export const CONFIDENCE_GUESS = 0.4;
 export const NOTE_GUESS_NO_CANDIDATE = 'guess: the model answered with no candidates';
 export const NOTE_GUESS_OUTSIDE = 'guess: the model chose outside the candidates';
 export const NOTE_GUESS_MARKED = 'guess: marked by the model';
+/**
+ * A guess row a person checked against the listing (story mw-u2w5klk.600): the listing offers the row's parsing under another lemma, and the lemma the row names is the one kept (the New Testament's own, the
+ * form's own spelling, another word altogether). The note is documentation: the reader and the ship ignore it, `lxx:rechoose` counts the rows that lack it.
+ */
+export const NOTE_GUESS_CHECKED = 'guess: checked, the listing offers this parsing under another lemma and this one is kept';
 export const NOTE_UNSURE = 'model: unsure';
 
 const MARKS: readonly string[] = ['', 'unsure', 'guess'];
