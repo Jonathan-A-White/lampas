@@ -304,6 +304,9 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
   { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.30:15-33', Greek: 'Pro.24:50-68' } },
   { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.31:1-9', Greek: 'Pro.24:69-77' } },
   { section: 'Pro.24:23--29:49 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.31:10-31', Greek: 'Pro.29:28-49' } },
+  // mw-u2w5klk.569: the table has no Jer.2 section either. Swete's Jeremiah 2 has 36 verses and his 2:36 ('ὅτι κατεφρόνησας σφόδρα ... καὶ αἱ χεῖρές σου ἐπὶ τῆς κεφαλῆς σου') holds the English 2:36 and 2:37 (Brenton's 2:36 and 2:37),
+  // so the English 2:37 had no Greek verse
+  { section: 'Jer.2:36-2:37 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Jer.2:36-37', Greek: 'Jer.2:36' } },
 ];
 
 /**
@@ -364,6 +367,8 @@ const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
   '1Ki.8:12--10:26|1Ki.10:26': '1Ki.10:29-30',
   // mw-u2w5klk.546: Swete's Exodus 38:17 is one long verse, the table's Greek 38:17.0-12 (the English 37:23-28.0 stand at its parts 17.7-12), so the English 37:24-27 and the first half of 37:28 are at his 38:17
   'Exo.37:1-37:29|Exo.37:24-28.0': 'Exo.38:17',
+  // mw-u2w5klk.569: Swete's Jeremiah 30 has 16 verses, Ammon first (his 30:1-5 are the English 49:1-5, then Kedar at 30:6-11 and Damascus at 30:12-16); the table's Greek puts Ammon at 30:17-21, after them, and its Greek2 (NETS) at 30:1-5
+  'Jer.49:1-49:39|Jer.49:1-5': 'Jer.30:1-5',
 };
 
 /** The rows Swete's 1 Kings 10:26-33 and the verses between the table's Greek 10:23-29 add: the English 10:23-25 and 10:27-29 are not in the table, whose Greek has them at their own numbers. */
@@ -397,6 +402,9 @@ const SWETE_GREEK_ROWS: readonly TvtmsRow[] = [
       ['1Ki.6:36', '1Ki.6:34'],
     ] as const
   ).map(([english, greek]): TvtmsRow => ({ section: '1Ki.5:17--6:38', type: 'OneToOne', cells: { 'English KJV': english, Greek: greek } })),
+  // mw-u2w5klk.569: Swete's Jeremiah 46:4-13 are verse numbers with no word under them (the Greek lacks the English 39:4-13, which the table's Greek cell says: 'Absent [Jer.46:4-13]'), and with no row they took the Lampas verses of the same number,
+  // which Swete's 26:4-13 (Egypt, the English 46:4-13) are; they have no Lampas verse
+  { section: 'Jer.39:1-39:18', type: 'OneToOne', cells: { 'English KJV': 'NoVerse', Greek: 'Jer.46:4-13' } },
 ];
 
 /** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows, or one of SWETE_GREEK_CELLS with Swete's cell; any other row as it is. */
@@ -414,11 +422,11 @@ const sweteColumnOf = (row: TvtmsRow): TvtmsRow => {
  * Greek Joel 3:1-5 as the English 2:28-32 and Greek 4:1-21 as the English 3:1-21, but Swete's Joel has three chapters of 20, 32 and 21 verses: his 3:1 ('Διότι ἰδοὺ ἐγὼ ἐν ταῖς ἡμέραις ἐκείναις') is the English 3:1,
  * so the map's refs 2:28-32 for it were Greek 2:28-32's again. Each section is read against Swete's verses and the shipped English beside them (Brenton's English, set against the English Bible's verse of the same number and
  * of the number the table gives, scored better at its own number in every one): its rows are replaced by SWETE_ENGLISH_ROWS, which put each Greek verse at the English verse of its own number. Sections of chapters not
- * shipped (Hos 12-14, Jer 9, Ezk 21, 2Sa 19 and the rest of the sweep) are not here: there is no English beside the Greek to read them against yet.
+ * shipped (the rest of the sweep) are not here: there is no English beside the Greek to read them against yet.
  * Not here on purpose (mw-u2w5klk.531, read against Swete's verses, which keep the table's Greek column): Num.1:24-1:37 (his 1:24-25 are Judah, his 1:36-37 Gad), Num.12:16--13:33, Num.26:1-26:47 (his 26:24-27 are Gad),
  * Num.29:40--30:16 and 1Sa.23:29--24:22. An English-overlap score alone (Num 1: 0.21 against 0.17) is too small a signal to move a section here; read the verses.
  */
-export const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27']);
+export const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27', 'Jer.9:1-9:26', 'Hos.11:12--12:14']);
 
 export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
   [
@@ -442,6 +450,11 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
     // mw-u2w5klk.529: Swete has the altar on Mount Gaebal at 9:3-8 (the table's Rahlfs sub-verses 9:2.1-6), so his 9:9-33 are the English 9:3-27 (his 9:28-33 the English 9:22-27); LXX2012_ROWS says the same of Brenton's own numbers
     ['Jos.8:30--9:27', 'Jos.8:30-35', 'Jos.9:3-8'],
     ['Jos.8:30--9:27', 'Jos.9:3-27', 'Jos.9:9-33'],
+    // mw-u2w5klk.569: Swete's Jeremiah 9 has 26 verses as the English Bible numbers them (his 9:1 'Τίς δώσει κεφαλῇ μου ὕδωρ' is the English 9:1, Brenton's 9:1), where the table's Greek has the Hebrew's numbers (its Greek 8:23 is the English 9:1)
+    ['Jer.9:1-9:26', 'Jer.9:1-26'],
+    // mw-u2w5klk.569: Swete's Hosea 12 has 14 verses as the English numbers them (his 11:12 is the whole of the English 11:12 and his 12:1 'ὁ δὲ Ἐφράιμ πονηρὸν πνεῦμα' the English 12:1), where the table's Greek has 15, its 12:1 the end of the English 11:12
+    ['Hos.11:12--12:14', 'Hos.11:12'],
+    ['Hos.11:12--12:14', 'Hos.12:1-14'],
   ] as const satisfies ReadonlyArray<readonly [string, string, string?]>
 ).map(([section, english, greek]) => ({ section, type: 'OneToOne', cells: { 'English KJV': english, Greek: greek ?? english } }));
 
@@ -479,6 +492,7 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
  * mw-u2w5klk.349.159, each read against Swete's verses:
  * - Jos 20: Swete numbers 4-6 with no word and has the cities of refuge at 7-9, so Brenton's 20:4-6 are the Greek 20:7-9.
  * - Jos 21: Brenton's 36 (Reuben's four cities) holds the Greek 36-37 and his 37 (Gad's) the Greek 38-39, so his 38-43 are the Greek 40-45; his 40 holds the long ending the Greek 42 has.
+ * mw-u2w5klk.569: Jer 2:37 (Swete's 2:36 holds Brenton's 2:36 and 2:37).
  * mw-u2w5klk.552: Pro 24:23-34, 30 and 31 (Brenton numbers them as the Hebrew does, in the Greek's order) are SUPPLEMENT_ROWS' English runs again, with LXX2012's Brenton cell.
  * mw-u2w5klk.349.150, read against Swete's verses:
  * - Obad 1: LXX2012's 1:2 ('Arise you, and let us rise up against her to war') is the end of the Greek 1 (Ἀνάστητε ... εἰς πόλεμον), and its 1:3 holds the Greek 2 ('Behold, I have made you small ...') and 3 ('The pride of your heart ...'); both have 21 verses, so its 4-21 are the Greek 4-21.
@@ -551,6 +565,8 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Pro.30:15-33', 'Pro.24:50-68'],
   ['Pro.31:1-9', 'Pro.24:69-77'],
   ['Pro.31:10-31', 'Pro.29:28-49'],
+  // mw-u2w5klk.569: Brenton's Jeremiah 2 has 37 verses and Swete 36: Swete's 2:36 holds Brenton's 2:36 and 2:37 (SUPPLEMENT_ROWS)
+  ['Jer.2:37', 'Jer.2:36'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
