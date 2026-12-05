@@ -22,6 +22,14 @@ describe('settingsForTutor reads', () => {
     expect(keys.length, keys.join(' ')).toBeLessThanOrEqual(20);
   });
 
+  it('reads the whole settings table in at most 3 calls, not once for each study resource (mw-qtu3zvz.298)', async () => {
+    const all = vi.spyOn(db.settings, 'toArray');
+    await settingsForTutor();
+    const calls = all.mock.calls.length;
+    all.mockRestore();
+    expect(calls).toBeLessThanOrEqual(3);
+  });
+
   it('reads the values Settings depends on in a few calls too', async () => {
     const get = vi.spyOn(db.settings, 'get');
     await readValues();
