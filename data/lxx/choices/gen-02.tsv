@@ -680,7 +680,7 @@ Gen.11:29#5	N-NSM	Ναχώρ		0.80
 Gen.11:29#6	F-3DPM	ἑαυτοῦ		0.80	
 Gen.11:29#8	N-NSN	ὄνομα		0.80	
 Gen.11:29#11	N-GSM	Ἀβράμ		0.80	
-Gen.11:29#12	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.11:29#12	N-NSF	Σάρα		0.80	
 Gen.11:29#14	N-NSN	ὄνομα		0.80	
 Gen.11:29#17	N-GSM	Ναχώρ		0.80	
 Gen.11:29#18	N-NSF	Μελχά		0.80	
@@ -688,13 +688,13 @@ Gen.11:29#19	N-NSF	θυγάτηρ		0.80
 Gen.11:29#20	N-GSM	Ἁρράν		0.80	
 Gen.11:29#23	N-GSF	Μελχά		0.80	
 Gen.11:29#26	N-GSF	Ἰεσχά		0.80	
-Gen.11:30#3	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.11:30#3	N-NSF	Σάρα		0.80	
 Gen.11:30#4	N-NSF	στεῖρα		0.80	
 Gen.11:31#3	N-NSM	Θάρα		0.80	
 Gen.11:31#8	P-GSM	αὐτός		0.80	
 Gen.11:31#13	N-GSM	Ἁρράν		0.80	
 Gen.11:31#17	P-GSM	αὐτός		0.80	
-Gen.11:31#20	N-ASF	Σάρρα	guess	0.40	guess: the model answered with no candidates
+Gen.11:31#20	N-ASF	Σάρα		0.80	
 Gen.11:31#23	P-GSM	αὐτός		0.80	
 Gen.11:31#27	P-GSM	αὐτός		0.80	
 Gen.11:31#40	N-GSF	Χαναάν	unsure	0.50	model: unsure
