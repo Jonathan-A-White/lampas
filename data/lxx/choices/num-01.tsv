@@ -6,7 +6,7 @@ Num.1:1#21	A-GSM	δεύτερος		0.80
 Num.1:1#24	V-2AAP-GPM	ἐξέρχομαι		0.80	
 Num.1:1#25	P-GPM	αὐτός		0.80	
 Num.1:2#5	N-GSM	Ἰσραήλ		0.80	
-Num.1:2#7	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:2#7	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:2#10	N-GPF	πατριά		0.80	
 Num.1:2#17	P-GPM	αὐτός		0.80	
 Num.1:3#2	N-NSM	ἄρσην		0.80	
@@ -93,7 +93,7 @@ Num.1:19#13	N-DSN	Σινᾶ		0.80
 Num.1:20#5	N-GSM	Ῥουβήν		0.80	
 Num.1:20#6	A-GSM	πρωτότοκος		0.80	
 Num.1:20#7	N-GSM	Ἰσραήλ		0.80	
-Num.1:20#9	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:20#9	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:20#10	P-GPM	αὐτός		0.80	
 Num.1:20#13	P-GPM	αὐτός		0.80	
 Num.1:20#16	N-GPF	πατριά		0.80	
@@ -107,7 +107,7 @@ Num.1:21#3	P-GPM	αὐτός		0.80
 Num.1:21#7	N-GSM	Ῥουβήν		0.80	
 Num.1:21#13	A-NPM	πεντακόσιοι	guess	0.40	guess: the model answered with no candidates
 Num.1:22#3	N-GSM	Συμεών		0.80	
-Num.1:22#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:22#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:22#6	P-GPM	αὐτός		0.80	
 Num.1:22#9	P-GPM	αὐτός		0.80	
 Num.1:22#12	N-GPF	πατριά		0.80	
@@ -121,7 +121,7 @@ Num.1:23#3	P-GPM	αὐτός		0.80
 Num.1:23#7	N-GSM	Συμεών		0.80	
 Num.1:23#13	A-NPM	τριακόσιοι		0.80	
 Num.1:24#3	N-GSM	Ἰούδας		0.80	
-Num.1:24#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:24#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:24#6	P-GPM	αὐτός		0.80	
 Num.1:24#9	P-GPM	αὐτός		0.80	
 Num.1:24#12	N-GPF	πατριά		0.80	
@@ -135,7 +135,7 @@ Num.1:25#3	P-GPM	αὐτός		0.80
 Num.1:25#7	N-GSM	Ἰούδας		0.80	
 Num.1:25#8	A-NPF	τέσσαρες	unsure	0.50	model: unsure
 Num.1:26#3	N-GSM	Ἰσαχάρ		0.80	
-Num.1:26#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:26#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:26#6	P-GPM	αὐτός		0.80	
 Num.1:26#9	P-GPM	αὐτός		0.80	
 Num.1:26#12	N-GPF	πατριά		0.80	
@@ -150,7 +150,7 @@ Num.1:27#7	N-GSM	Ἰσαχάρ		0.80
 Num.1:27#8	A-NPF	τέσσαρες	unsure	0.50	model: unsure
 Num.1:27#13	A-NPM	τετρακόσιοι		0.80	
 Num.1:28#3	N-GSM	Ζαβουλών		0.80	
-Num.1:28#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:28#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:28#6	P-GPM	αὐτός		0.80	
 Num.1:28#9	P-GPM	αὐτός		0.80	
 Num.1:28#12	N-GPF	πατριά		0.80	
@@ -165,7 +165,7 @@ Num.1:29#7	N-GSM	Ζαβουλών		0.80
 Num.1:29#13	A-NPM	τετρακόσιοι		0.80	
 Num.1:30#3	N-GSM	Ἰωσήφ		0.80	
 Num.1:30#5	N-GSM	Ἐφραίμ		0.80	
-Num.1:30#7	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:30#7	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:30#8	P-GPM	αὐτός		0.80	
 Num.1:30#11	P-GPM	αὐτός		0.80	
 Num.1:30#14	N-GPF	πατριά		0.80	
@@ -179,7 +179,7 @@ Num.1:31#3	P-GPM	αὐτός		0.80
 Num.1:31#7	N-GSM	Ἐφραίμ		0.80	
 Num.1:31#11	A-NPM	πεντακόσιοι		0.80	
 Num.1:32#3	N-GSM	Μανασσῆς		0.80	
-Num.1:32#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:32#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:32#6	P-GPM	αὐτός		0.80	
 Num.1:32#9	P-GPM	αὐτός		0.80	
 Num.1:32#12	N-GPF	πατριά		0.80	
@@ -193,7 +193,7 @@ Num.1:33#3	P-GPM	αὐτός		0.80
 Num.1:33#7	N-GSM	Μανασσῆς		0.80	
 Num.1:33#13	A-NPM	τριακόσιοι		0.80	
 Num.1:34#3	N-GSM	Βενιαμίν		0.80	
-Num.1:34#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:34#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:34#6	P-GPM	αὐτός		0.80	
 Num.1:34#9	P-GPM	αὐτός		0.80	
 Num.1:34#12	N-GPF	πατριά		0.80	
@@ -207,7 +207,7 @@ Num.1:35#3	P-GPM	αὐτός		0.80
 Num.1:35#7	N-GSM	Βενιαμίν		0.80	
 Num.1:35#13	A-NPM	τετρακόσιοι		0.80	
 Num.1:36#3	N-GSM	Γάδ		0.80	
-Num.1:36#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:36#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:36#6	P-GPM	αὐτός		0.80	
 Num.1:36#9	P-GPM	αὐτός		0.80	
 Num.1:36#12	N-GPF	πατριά		0.80	
@@ -220,7 +220,7 @@ Num.1:36#24	A-GSM	εἰκοσαετής		0.80
 Num.1:37#3	P-GPM	αὐτός		0.80	
 Num.1:37#7	N-GSM	Γάδ		0.80	
 Num.1:38#3	N-GSM	Δάν		0.80	
-Num.1:38#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:38#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:38#6	P-GPM	αὐτός		0.80	
 Num.1:38#9	P-GPM	αὐτός		0.80	
 Num.1:38#12	N-GPF	πατριά		0.80	
@@ -234,7 +234,7 @@ Num.1:39#3	P-GPM	αὐτός		0.80
 Num.1:39#7	N-GSM	Δάν		0.80	
 Num.1:39#13	A-NPM	ἑπτακόσιοι		0.80	
 Num.1:40#3	N-GSM	Ἀσήρ		0.80	
-Num.1:40#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:40#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:40#6	P-GPM	αὐτός		0.80	
 Num.1:40#9	P-GPM	αὐτός		0.80	
 Num.1:40#12	N-GPF	πατριά		0.80	
@@ -248,7 +248,7 @@ Num.1:41#3	P-GPM	αὐτός		0.80
 Num.1:41#7	N-GSM	Ἀσήρ		0.80	
 Num.1:41#13	A-NPM	πεντακόσιοι		0.80	
 Num.1:42#3	N-GSM	Νεφθαλεί		0.80	
-Num.1:42#5	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Num.1:42#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:42#6	P-GPM	αὐτός		0.80	
 Num.1:42#9	P-GPM	αὐτός		0.80	
 Num.1:42#12	N-GPF	πατριά		0.80	

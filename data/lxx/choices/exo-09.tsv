@@ -605,7 +605,7 @@ Exo.36:31#3	N-NSN	περιστόμιος		0.80
 Exo.36:31#7	T-DSN	ὁ		0.80	
 Exo.36:31#8	A-DSN	μέσος		0.80	
 Exo.36:31#9	V-RPP-NSN	διυφαίνω		0.80	
-Exo.36:31#10	A-NSN	συμπλεκτός	guess	0.40	guess: the model answered with no candidates
+Exo.36:31#10	A-NSN	σύμπλεκτος		0.80	
 Exo.36:31#12	V-PAP-NSN	ἔχω		0.80	
 Exo.36:31#14	T-ASN	ὁ	unsure	0.50	model: unsure
 Exo.36:31#15	N-ASN	περιστόμιος	unsure	0.50	model: unsure

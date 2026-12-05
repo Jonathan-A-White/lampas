@@ -59,8 +59,8 @@ Psa.54:1#3	N-ASN	τέλος		0.80
 Psa.54:1#7	T-DSM	ὁ		0.80	
 Psa.54:1#8	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.54:2#1	V-ADM-2S	ἐνωτίζομαι		0.80	
-Psa.54:2#9	V-2AAS-2S	ὑπερείδω	guess	0.40	guess: the model chose outside the candidates
-Psa.54:3#1	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.54:2#9	V-2AAS-2S	ὑπερείδω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Psa.54:3#1	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.54:4#16	V-IAI-3P	ἐγκοτέω		0.80	
 Psa.54:5#8	N-NSF	δειλία		0.80	
 Psa.54:7#3	I-NSM	τίς		0.80	
@@ -265,11 +265,11 @@ Psa.58:5#5	V-AAI-1S	κατευθύνω	guess	0.40	guess: the model answered with
 Psa.58:5#6	V-APM-2S	ἐξεγείρω		0.80	
 Psa.58:5#11	V-2AAM-2S	εἴδω	unsure	0.50	model: unsure
 Psa.58:6#10	N-GSM	Ἰσραήλ		0.80	
-Psa.58:6#11	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.58:6#11	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.58:6#14	A-APN	πᾶς		0.80	
 Psa.58:6#15	T-APN	ὁ		0.80	
 Psa.58:6#16	N-APN	ἔθνος		0.80	
-Psa.58:6#18	V-AAS-2S	οἰκτείρω	guess	0.40	guess: the model answered with no candidates
+Psa.58:6#18	V-AAS-2S	οἰκτείρω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.58:6#24	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.58:7#1	V-FAI-3P	ἐπιστρέφω		0.80	
 Psa.58:7#5	V-FAI-3P	λιμώσσω	guess	0.40	guess: the model answered with no candidates
@@ -310,7 +310,7 @@ Psa.58:17#8	V-FDI-1S	ἀγαλλιάω		0.80
 Psa.58:17#9	T-ASN	ὁ		0.80	
 Psa.58:17#11	T-ASN	ὁ		0.80	
 Psa.58:17#12	N-ASN	ἔλεος		0.80	
-Psa.58:17#15	V-AOI-2S	γίνομαι	guess	0.40	guess: the model answered with no candidates
+Psa.58:17#15	V-AOI-2S	γίνομαι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.58:17#16	N-NSM	ἀντιλήμπτωρ	guess	0.40	guess: the model answered with no candidates
 Psa.58:17#19	N-NSF	καταφυγή		0.80	
 Psa.58:18#9	N-NSM	ἀντιλήμπτωρ	guess	0.40	guess: the model answered with no candidates
@@ -369,10 +369,10 @@ Psa.60:1#2	T-ASN	ὁ		0.80
 Psa.60:1#3	N-ASN	τέλος		0.80	
 Psa.60:1#6	T-DSM	ὁ		0.80	
 Psa.60:1#7	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-Psa.60:2#5	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.60:2#5	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.60:3#10	T-DSN	ὁ		0.80	
 Psa.60:3#11	V-AAN	ἀκηδιάω		0.80	
-Psa.60:4#2	V-AOI-2S	γίνομαι	guess	0.40	guess: the model answered with no candidates
+Psa.60:4#2	V-AOI-2S	γίνομαι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.60:5#1	V-FAI-1S	παροικέω		0.80	
 Psa.60:5#9	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.60:5#10	V-FPI-1S	σκεπάζω		0.80	
@@ -459,12 +459,12 @@ Psa.62:4#8	T-NPN	ὁ		0.80
 Psa.62:4#9	N-NPN	χεῖλος		0.80	
 Psa.62:4#11	V-FAI-3P	ἐπαινέω		0.80	
 Psa.62:6#2	N-GSN	στέαρ		0.80	
-Psa.62:6#5	V-APO-3S	ἐμπίμπλημι	guess	0.40	guess: the model answered with no candidates
+Psa.62:6#5	V-APO-3S	ἐμπίμπλημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.62:6#10	N-NPN	χεῖλος		0.80	
 Psa.62:6#12	V-FAI-3S	αἰνέω		0.80	
 Psa.62:6#13	T-ASN	ὁ		0.80	
 Psa.62:6#14	N-ASN	ὄνομα		0.80	
-Psa.62:8#2	V-AOI-2S	γίνομαι	guess	0.40	guess: the model answered with no candidates
+Psa.62:8#2	V-AOI-2S	γίνομαι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.62:8#12	V-FDI-1S	ἀγαλλιάω		0.80	
 Psa.62:9#5	PREP	ὀπίσω		0.80	
 Psa.62:9#7	S-1SGSN	ἐγώ		0.80	
@@ -616,7 +616,7 @@ Psa.65:14#4	N-NPN	χεῖλος		0.80
 Psa.65:14#8	T-NSN	ὁ		0.80	
 Psa.65:14#9	N-NSN	στόμα		0.80	
 Psa.65:15#1	N-APN	ὁλοκαύτωμα		0.80	
-Psa.65:15#2	V-RPP-APN	μυελόω	guess	0.40	guess: the model answered with no candidates
+Psa.65:15#2	V-RPP-APN	μυελόω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.65:15#3	V-FAI-1S	ἀναφέρω	guess	0.40	guess: the model answered with no candidates
 Psa.65:15#9	V-FAI-1S	ποιέω		0.80	
 Psa.65:15#14	N-NSN	διάψαλμα	unsure	0.50	model: unsure
@@ -635,7 +635,7 @@ Psa.66:1#3	N-ASN	τέλος		0.80
 Psa.66:1#6	N-NSM	ψαλμός		0.80	
 Psa.66:1#7	T-DSM	ὁ		0.80	
 Psa.66:1#8	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-Psa.66:2#3	V-AAO-3S	οἰκτείρω	guess	0.40	guess: the model answered with no candidates
+Psa.66:2#3	V-AAO-3S	οἰκτείρω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.66:2#8	V-AAO-3S	ἐπιφαίνω	guess	0.40	guess: the model chose outside the candidates
 Psa.66:2#9	T-ASN	ὁ		0.80	
 Psa.66:2#10	N-ASN	πρόσωπον		0.80	
@@ -643,15 +643,15 @@ Psa.66:2#11	P-GSM	αὐτός		0.80
 Psa.66:2#14	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.66:3#13	T-ASN	ὁ		0.80	
 Psa.66:3#14	N-ASN	σωτήριον		0.80	
-Psa.66:4#1	V-AMM-3P	ἐξομολογέω	guess	0.40	guess: the model answered with no candidates
-Psa.66:4#5	V-AMM-3P	ἐξομολογέω	guess	0.40	guess: the model answered with no candidates
+Psa.66:4#1	V-AMM-3P	ἐξομολογέομαι		0.80	
+Psa.66:4#5	V-AMM-3P	ἐξομολογέομαι		0.80	
 Psa.66:5#1	V-APM-3P	εὐφραίνω	guess	0.40	guess: the model answered with no candidates
 Psa.66:5#3	V-PNM-3P	ἀγαλλιάω		0.80	
 Psa.66:5#4	N-NPN	ἔθνος		0.80	
 Psa.66:5#11	N-APN	ἔθνος		0.80	
 Psa.66:5#16	N-NSN	διάψαλμα	unsure	0.50	model: unsure
-Psa.66:6#1	V-AMM-3P	ἐξομολογέω	guess	0.40	guess: the model answered with no candidates
-Psa.66:6#6	V-AMM-3P	ἐξομολογέω	guess	0.40	guess: the model answered with no candidates
+Psa.66:6#1	V-AMM-3P	ἐξομολογέομαι		0.80	
+Psa.66:6#6	V-AMM-3P	ἐξομολογέομαι		0.80	
 Psa.66:8#6	V-AOM-3P	φοβέω	guess	0.40	guess: the model answered with no candidates
 Psa.66:8#8	A-NPN	πᾶς		0.80	
 Psa.66:8#9	T-NPN	ὁ		0.80	

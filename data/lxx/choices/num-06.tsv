@@ -259,7 +259,7 @@ Num.20:29#10	V-AAI-3P	κλαίω		0.80
 Num.20:29#14	N-APF	ἡμέρα		0.80	
 Num.20:29#16	N-NSM	οἶκος		0.80	
 Num.20:29#17	N-GSM	Ἰσραήλ		0.80	
-Num.21:1#4	N-NSM	Χαναναῖος	guess	0.40	guess: the model answered with no candidates
+Num.21:1#4	N-NSM	Χαναναῖος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.21:1#6	N-GSM	Ἀράδ		0.80	
 Num.21:1#14	N-NSM	Ἰσραήλ		0.80	
 Num.21:1#16	N-GSM	Ἀθαρείν	guess	0.40	guess: the model answered with no candidates

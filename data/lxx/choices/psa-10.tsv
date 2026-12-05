@@ -237,7 +237,7 @@ Psa.108:17#14	P-GSM	αὐτός		0.80
 Psa.108:18#5	N-ASN	ἱμάτιον		0.80	
 Psa.108:18#9	N-NSN	ὕδωρ, ὕδατος	unsure	0.50	model: unsure
 Psa.108:18#11	T-APN	ὁ		0.80	
-Psa.108:18#12	N-APN	ἔγκατον	guess	0.40	guess: the model answered with no candidates
+Psa.108:18#12	N-APN	ἔγκατα		0.80	
 Psa.108:18#13	P-GSM	αὐτός		0.80	
 Psa.108:18#16	N-NSN	ἔλαιον	unsure	0.50	model: unsure
 Psa.108:18#20	P-GSM	αὐτός		0.80	

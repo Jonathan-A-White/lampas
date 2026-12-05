@@ -42,7 +42,7 @@ Deu.13:7#9	T-GPM	ὁ		0.80
 Deu.13:7#10	V-PAP-GPM	ἐγγίζω	unsure	0.50	model: unsure
 Deu.13:7#13	T-GPM	ὁ		0.80	
 Deu.13:7#14	ADV	μακρός		0.80	
-Deu.13:8#2	V-FAI-2S	συνθέλω	guess	0.40	guess: the model answered with no candidates
+Deu.13:8#2	V-FAI-2S	συνθέλω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Deu.13:8#3	P-DSM	αὐτός		0.80	
 Deu.13:8#6	V-FDI-2S	εἰσακούω		0.80	
 Deu.13:8#7	P-GSM	αὐτός		0.80	
@@ -86,7 +86,7 @@ Deu.13:16#2	A-APN	πᾶς		0.80
 Deu.13:16#3	T-APN	ὁ		0.80	
 Deu.13:16#4	N-APN	σκῦλον		0.80	
 Deu.13:16#6	V-FAI-2S	συνάγω		0.80	
-Deu.13:16#12	V-FAI-2S	ἐμπίπρημι	guess	0.40	guess: the model answered with no candidates
+Deu.13:16#12	V-FAI-2S	ἐμπίπρημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Deu.13:16#18	A-APN	πᾶς		0.80	
 Deu.13:16#19	T-APN	ὁ		0.80	
 Deu.13:16#20	N-APN	σκῦλον		0.80	
@@ -189,7 +189,7 @@ Deu.14:13#9	A-APN	ὅμοιος		0.80
 Deu.14:13#10	P-DSM	αὐτός		0.80	
 Deu.14:14#4	N-ASF	γλαύξ		0.80	
 Deu.14:15#2	N-ASM	ἀρῳδιός		0.80	
-Deu.14:16#2	N-ASM	καταράκτης	guess	0.40	guess: the model answered with no candidates
+Deu.14:16#2	N-ASM	καταρράκτης		0.80	
 Deu.14:16#4	N-ASM	ἱέραξ		0.80	
 Deu.14:16#6	T-APN	ὁ		0.80	
 Deu.14:16#7	A-APN	ὅμοιος		0.80	
@@ -219,7 +219,7 @@ Deu.14:20#16	V-FDI-2S	ἀποδίδωμι	unsure	0.50	model: unsure
 Deu.14:20#17	T-DSM	ὁ		0.80	
 Deu.14:20#18	A-DSM	ἀλλότριος		0.80	
 Deu.14:20#28	V-FAI-2S	ἕψω	guess	0.40	guess: the model answered with no candidates
-Deu.14:20#29	N-ASM	ἀρήν	guess	0.40	guess: the model answered with no candidates
+Deu.14:20#29	N-ASM	ἀρήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Deu.14:20#33	P-GSM	αὐτός		0.80	
 Deu.14:21#2	V-FAI-2S	ἀποδεκατόω		0.80	
 Deu.14:21#8	T-ASN	ὁ		0.80	

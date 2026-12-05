@@ -701,7 +701,7 @@ Dan.3:47#2	V-IPI-3S	διαχέω		0.80
 Dan.3:47#5	PREP	ἐνάνω	guess	0.40	guess: the model chose outside the candidates
 Dan.3:47#9	N-APM	πῆχυς		0.80	
 Dan.3:47#10	A-NUI	τεσσαράκοντα		0.80	
-Dan.3:48#2	V-AAI-3S	διεξοδεύω	guess	0.40	guess: the model chose outside the candidates
+Dan.3:48#2	V-AAI-3S	διεξοδεύω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Dan.3:49#4	V-2AAI-3S	συγκαταβαίνω	guess	0.40	guess: the model answered with no candidates
 Dan.3:49#6	T-DPM	ὁ		0.80	
 Dan.3:49#9	N-ASM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates

@@ -455,7 +455,7 @@ Psa.139:14#9	A-NPM	εὐθής		0.80
 Psa.140:1#1	N-NSM	ψαλμός		0.80	
 Psa.140:1#2	T-DSM	ὁ		0.80	
 Psa.140:1#3	N-DSM	Δαυείδ		0.80	
-Psa.140:1#10	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.140:1#10	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.140:1#17	T-DSN	ὁ		0.80	
 Psa.140:1#18	V-2RAN	κράζω		0.80	
 Psa.140:2#1	V-APM-3S	κατευθύνω		0.80	
@@ -509,7 +509,7 @@ Psa.141:5#4	A-APN	δεξιός		0.80
 Psa.141:5#6	V-IAI-1S	ἐπιβλέπω		0.80	
 Psa.141:5#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
 Psa.141:6#16	V-PAP-GPM	ζάω		0.80	
-Psa.141:7#1	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.141:7#1	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.141:7#7	V-API-1S	ταπεινόω		0.80	
 Psa.141:7#12	T-GPM	ὁ		0.80	
 Psa.141:7#13	V-PAP-GPM	καταδιώκω		0.80	

@@ -104,7 +104,7 @@ Jos.21:16#5	V-RPP-APN	ἀφορίζω		0.80
 Jos.21:16#8	N-ASF	Τανύ		0.80	
 Jos.21:16#10	T-APN	ὁ		0.80	
 Jos.21:16#11	V-RPP-APN	ἀφορίζω		0.80	
-Jos.21:16#14	N-ASF	Βαιθσαμύς	guess	0.40	guess: the model answered with no candidates
+Jos.21:16#14	N-ASF	Βαιθσαμύς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.21:16#16	T-APN	ὁ		0.80	
 Jos.21:16#17	V-RPP-APN	ἀφορίζω		0.80	
 Jos.21:16#19	N-NPF	πόλις		0.80	
@@ -181,7 +181,7 @@ Jos.21:27#9	A-GSN	ἥμισυς		0.80
 Jos.21:27#11	N-GSM	Μανασσῆς		0.80	
 Jos.21:27#16	T-DPM	ὁ		0.80	
 Jos.21:27#17	V-AAP-DPM	φονεύω		0.80	
-Jos.21:27#22	N-DSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.21:27#22	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.21:27#24	T-APN	ὁ		0.80	
 Jos.21:27#25	V-RPP-APN	ἀφορίζω		0.80	
 Jos.21:27#31	T-APN	ὁ		0.80	
@@ -352,7 +352,7 @@ Jos.22:6#13	P-GPM	αὐτός		0.80
 Jos.22:7#2	T-DSM	ὁ	unsure	0.50	model: unsure
 Jos.22:7#3	A-DSM	ἥμισυς	unsure	0.50	model: unsure
 Jos.22:7#5	N-GSM	Μανασσῆς		0.80	
-Jos.22:7#10	N-DSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.22:7#10	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.22:7#12	T-DSM	ὁ	unsure	0.50	model: unsure
 Jos.22:7#13	A-DSM	ἥμισυς	unsure	0.50	model: unsure
 Jos.22:7#19	P-GSM	αὐτός		0.80	

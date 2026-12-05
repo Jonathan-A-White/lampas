@@ -207,7 +207,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:3#27	N-NSF	Ἀβειγαία		0.80	
 1Sa.27:3#30	N-GSM	Ναβάλ		0.80	
 1Sa.27:3#31	T-GSM	ὁ		0.80	
-1Sa.27:3#32	N-GSM	Καρμήλιος	guess	0.40	guess: the model answered with no candidates
+1Sa.27:3#32	N-GSM	Καρμήλιος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.27:4#3	T-DSM	ὁ		0.80	
 1Sa.27:4#4	N-DSM	Σαούλ		0.80	
 1Sa.27:4#6	V-2RAI-3S	φεύγω		0.80	
@@ -300,7 +300,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.28:4#13	N-NSM	Σαούλ		0.80	
 1Sa.28:4#16	N-GSM	Ἰσραήλ		0.80	
 1Sa.28:4#18	V-PAI-3P	παρεμβάλλω		0.80	
-1Sa.28:4#20	N-ASM	Γελβουέ	guess	0.40	guess: the model answered with no candidates
+1Sa.28:4#20	N-ASM	Γελβουέ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.28:5#3	N-NSM	Σαούλ		0.80	
 1Sa.28:5#6	T-GPM	ὁ		0.80	
 1Sa.28:5#7	A-GPM	ἀλλόφυλος		0.80	
@@ -513,7 +513,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:5#11	N-NSF	Ἀβειγαία		0.80	
 1Sa.30:5#14	N-GSM	Ναβάλ		0.80	
 1Sa.30:5#15	T-GSM	ὁ		0.80	
-1Sa.30:5#16	N-GSM	Καρμήλιος	guess	0.40	guess: the model answered with no candidates
+1Sa.30:5#16	N-GSM	Καρμήλιος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.30:6#3	N-NSM	Δαυείδ		0.80	
 1Sa.30:6#12	A-NSF	κατώδυνος		0.80	
 1Sa.30:6#13	N-NSF	ψυχή		0.80	
@@ -571,7 +571,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:13#14	N-NSN	παιδάριον		0.80	
 1Sa.30:13#15	T-NSN	ὁ		0.80	
 1Sa.30:13#16	A-NSN	Αἰγύπτιος		0.80	
-1Sa.30:13#21	N-GSM	Ἀμαληκίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.30:13#21	N-GSM	Ἀμαληκίτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.30:13#29	V-API-1S	ἐνοχλέω		0.80	
 1Sa.30:13#32	A-NSM	τριταῖος		0.80	
 1Sa.30:14#3	V-2AMI-1P	ἐπιτίθημι		0.80	

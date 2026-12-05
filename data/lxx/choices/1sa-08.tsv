@@ -7,7 +7,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:1#17	V-PAI-3P	πίπτω		0.80	
 1Sa.31:1#18	N-NPM	τραυματίας		0.80	
 1Sa.31:1#22	T-DSN	ὁ		0.80	
-1Sa.31:1#23	N-DSN	Γελβουέ	guess	0.40	guess: the model answered with no candidates
+1Sa.31:1#23	N-DSN	Γελβουέ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.31:2#2	V-PAI-3P	συνάπτω		0.80	
 1Sa.31:2#3	A-NPM	ἀλλόφυλος		0.80	
 1Sa.31:2#4	T-DSM	ὁ		0.80	
@@ -64,7 +64,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:8#19	V-RAP-APM	πίπτω		0.80	
 1Sa.31:8#21	T-APN	ὁ		0.80	
 1Sa.31:8#22	N-APN	ὄρος		0.80	
-1Sa.31:8#23	N-GSN	Γελβουέ	guess	0.40	guess: the model answered with no candidates
+1Sa.31:8#23	N-GSN	Γελβουέ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.31:9#2	V-PAI-3P	ἀποστρέφω		0.80	
 1Sa.31:9#6	T-APN	ὁ		0.80	
 1Sa.31:9#7	N-APN	σκεῦος		0.80	
@@ -85,7 +85,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:10#17	N-GSF	Βαιθέμ	unsure	0.50	model: unsure
 1Sa.31:11#2	V-PAI-3P	ἀκούω		0.80	
 1Sa.31:11#5	N-ASF	Ἰαβείς		0.80	
-1Sa.31:11#7	N-GSF	Γαλααδεῖτις	guess	0.40	guess: the model answered with no candidates
+1Sa.31:11#7	N-GSF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.31:11#8	R-APN	ὅς, ἥ		0.80	
 1Sa.31:11#12	T-DSM	ὁ		0.80	
 1Sa.31:11#13	N-DSM	Σαούλ		0.80	

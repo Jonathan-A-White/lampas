@@ -57,7 +57,7 @@ Gen.12:10#3	N-NSM	λιμός		0.80
 Gen.12:10#9	N-NSM	Ἀβράμ		0.80	
 Gen.12:11#5	N-NSM	Ἀβράμ		0.80	
 Gen.12:11#10	N-NSM	Ἀβράμ		0.80	
-Gen.12:11#11	N-DSF	Σάρρα	guess	0.40	guess: the model answered with no candidates
+Gen.12:11#11	N-DSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.12:11#14	P-GSM	αὐτός		0.80	
 Gen.12:11#19	A-NSF	εὐπρόσωπος		0.80	
 Gen.12:12#12	P-GSM	αὐτός		0.80	
@@ -83,7 +83,7 @@ Gen.12:16#21	N-NPF	κάμηλος		0.80
 Gen.12:17#8	A-DPM	μεγάλος		0.80	
 Gen.12:17#10	A-DPM	πονηρός		0.80	
 Gen.12:17#14	P-GSM	αὐτός		0.80	
-Gen.12:17#16	N-GSF	Σάρρα	guess	0.40	guess: the model answered with no candidates
+Gen.12:17#16	N-GSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.12:17#19	N-GSM	Ἀβράμ		0.80	
 Gen.12:18#3	N-NSM	Φαραώ		0.80	
 Gen.12:18#7	I-NSN	τίς	unsure	0.50	model: unsure
@@ -312,7 +312,7 @@ Gen.14:17#15	T-GSM	ὁ		0.80
 Gen.14:17#16	N-GSM	Χοδαλλογόμορ		0.80	
 Gen.14:17#20	T-GPM	ὁ		0.80	
 Gen.14:17#22	P-GSM	αὐτός		0.80	
-Gen.14:17#27	N-ASF	Σαυή	guess	0.40	guess: the model answered with no candidates
+Gen.14:17#27	N-ASF	Σαυή	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.14:17#28	D-NSN	οὗτος		0.80	
 Gen.14:17#30	T-NSN	ὁ		0.80	
 Gen.14:17#31	N-NSN	πεδίον		0.80	
@@ -428,12 +428,12 @@ Gen.16:1#7	V-IAI-3S	τίκτω		0.80
 Gen.16:1#8	P-DSM	αὐτός		0.80	
 Gen.16:1#15	N-NSN	ὄνομα		0.80	
 Gen.16:1#16	N-NSF	Ἄγαρ		0.80	
-Gen.16:2#3	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.16:2#3	N-NSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.16:2#5	N-ASM	Ἀβράμ		0.80	
 Gen.16:2#10	T-GSN	ὁ		0.80	
 Gen.16:2#20	V-FAI-2S	τεκνοποιέω		0.80	
 Gen.16:2#25	N-NSM	Ἀβράμ		0.80	
-Gen.16:3#3	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.16:3#3	N-NSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.16:3#6	N-GSM	Ἀβράμ		0.80	
 Gen.16:3#7	N-ASF	Ἄγαρ		0.80	
 Gen.16:3#9	A-ASF	Αἰγύπτιος		0.80	
@@ -447,7 +447,7 @@ Gen.16:4#4	N-ASF	Ἄγαρ		0.80
 Gen.16:4#15	T-NSF	ὁ		0.80	
 Gen.16:4#16	N-NSF	κυρία		0.80	
 Gen.16:4#17	PREP	ἐναντίον		0.80	
-Gen.16:5#3	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.16:5#3	N-NSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.16:5#5	N-ASM	Ἀβράμ		0.80	
 Gen.16:5#6	V-PPI-1S	ἀδικέω		0.80	
 Gen.16:5#24	V-API-1S	ἀτιμάζω		0.80	
@@ -455,17 +455,17 @@ Gen.16:5#25	PREP	ἐναντίον		0.80
 Gen.16:5#31	A-ASN	μέσος		0.80	
 Gen.16:5#32	S-1SGSN	ἐγώ		0.80	
 Gen.16:6#3	N-NSM	Ἀβράμ		0.80	
-Gen.16:6#5	N-ASF	Σάρρα	guess	0.40	guess: the model answered with no candidates
+Gen.16:6#5	N-ASF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.16:6#10	PREP	ἐναντίον		0.80	
 Gen.16:6#18	A-NSN	ἀρεστός		0.80	
-Gen.16:6#23	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.16:6#23	N-NSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.16:6#25	V-2AAI-3S	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
 Gen.16:7#22	N-GSM	Σουρ	unsure	0.50	model: unsure
 Gen.16:8#7	N-VSF	Ἄγαρ		0.80	
-Gen.16:8#9	N-GSF	Σάρρα	guess	0.40	guess: the model answered with no candidates
+Gen.16:8#9	N-GSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.16:8#10	ADV-I	πόθεν		0.80	
 Gen.16:8#14	V-PNI-2S	πορεύω		0.80	
-Gen.16:8#19	N-GSF	Σάρρα	guess	0.40	guess: the model answered with no candidates
+Gen.16:8#19	N-GSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.16:8#21	N-GSF	κυρία		0.80	
 Gen.16:8#24	V-PAI-1S	ἀποδιδράσκω		0.80	
 Gen.16:9#7	V-2APM-2S	ἀποστρέφω		0.80	
@@ -576,10 +576,10 @@ Gen.17:14#3	N-NSM	ἄρσην	unsure	0.50	model: unsure
 Gen.17:14#11	P-GSM	αὐτός		0.80	
 Gen.17:15#5	T-DSM	ὁ		0.80	
 Gen.17:15#6	N-DSM	Ἀβραάμ		0.80	
-Gen.17:15#7	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.17:15#7	N-NSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.17:15#13	T-NSN	ὁ		0.80	
 Gen.17:15#14	N-NSN	ὄνομα		0.80	
-Gen.17:15#16	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
+Gen.17:15#16	N-NSF	Σάρρα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.17:15#20	T-NSN	ὁ		0.80	
 Gen.17:15#21	N-NSN	ὄνομα		0.80	
 Gen.17:16#9	N-ASN	τέκνον		0.80	

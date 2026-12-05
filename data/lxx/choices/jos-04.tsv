@@ -77,8 +77,8 @@ Jos.17:1#15	A-DSM	πρωτότοκος		0.80
 Jos.17:1#16	N-GSM	Μανασσῆς		0.80	
 Jos.17:1#18	N-GSM	Γαλαάδ		0.80	
 Jos.17:1#21	N-NSM	πολεμιστής		0.80	
-Jos.17:1#25	N-DSF	Γαλααδεῖτις	guess	0.40	guess: the model answered with no candidates
-Jos.17:1#29	N-DSF	Βασανεῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.17:1#25	N-DSF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.17:1#29	N-DSF	Βασανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.17:2#5	N-GSM	Μανασσῆς		0.80	
 Jos.17:2#6	T-DPM	ὁ		0.80	
 Jos.17:2#7	A-DPM	λοιπός		0.80	
@@ -133,7 +133,7 @@ Jos.17:7#10	N-ASN	πρόσωπον		0.80
 Jos.17:7#12	N-GSM	Ἀνάθ		0.80	
 Jos.17:7#16	T-APN	ὁ		0.80	
 Jos.17:7#17	N-APN	ὅριον		0.80	
-Jos.17:7#19	N-ASM	Ἰαμείν	guess	0.40	guess: the model chose outside the candidates
+Jos.17:7#19	N-ASM	Ἰαμείν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.17:7#21	N-ASM	Ἰασσείβ		0.80	
 Jos.17:7#24	N-GSM	Θαφθώθ		0.80	
 Jos.17:8#1	T-DSM	ὁ		0.80	
@@ -391,7 +391,7 @@ Jos.19:3#4	N-NSM	Βωλά		0.80
 Jos.19:3#6	N-NSM	Ἰάσον	guess	0.40	guess: the model answered with no candidates
 Jos.19:4#2	N-NSM	Ἐλθουλά		0.80	
 Jos.19:4#4	N-NSM	Βουλά		0.80	
-Jos.19:4#6	N-NSM	Ἑρμά	guess	0.40	guess: the model chose outside the candidates
+Jos.19:4#6	N-NSM	Ἑρμά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.19:5#2	N-NSM	Σικελάκ		0.80	
 Jos.19:5#4	N-NSM	Βαιθμαχερέβ		0.80	
 Jos.19:5#6	N-NSM	Σαρσουσείν	guess	0.40	guess: the model answered with no candidates
@@ -403,7 +403,7 @@ Jos.19:6#13	P-GPF	αὐτός		0.80
 Jos.19:7#1	N-NSM	Ἐρεμμών	guess	0.40	guess: the model answered with no candidates
 Jos.19:7#3	N-NSM	Θαλχά		0.80	
 Jos.19:7#5	N-NSM	Ἰέθερ		0.80	
-Jos.19:7#7	N-NSM	Ἀσάν	guess	0.40	guess: the model chose outside the candidates
+Jos.19:7#7	N-NSM	Ἀσάν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.19:7#8	N-NPF	πόλις		0.80	
 Jos.19:7#9	A-NPF	τέσσαρες		0.80	
 Jos.19:7#13	P-GPF	αὐτός		0.80	
@@ -681,7 +681,7 @@ Jos.20:8#8	N-ASM	Βοσόρ		0.80
 Jos.20:8#18	N-GSM	Ῥουβήν		0.80	
 Jos.20:8#20	N-ASM	Ἀρημώθ		0.80	
 Jos.20:8#27	N-GSM	Γάδ		0.80	
-Jos.20:8#33	N-DSF	Βασανεῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.20:8#33	N-DSF	Βασανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.20:8#37	N-GSM	Μανασσῆς		0.80	
 Jos.20:9#8	N-GSM	Ἰσραήλ		0.80	
 Jos.20:9#13	V-PNP-DSM	πρόσκειμαι		0.80	

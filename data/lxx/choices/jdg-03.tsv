@@ -136,7 +136,7 @@ Jdg.8:24#17	P-GSM	αὐτός		0.80
 Jdg.8:24#19	N-NPN	ἐνώτιον		0.80	
 Jdg.8:24#20	A-NPN	χρύσεος		0.80	
 Jdg.8:24#21	P-DPM	αὐτός		0.80	
-Jdg.8:24#23	N-NPM	Ἰσμαηλίτης	guess	0.40	guess: the model answered with no candidates
+Jdg.8:24#23	N-NPM	Ἰσμαηλίτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.8:25#7	T-ASN	ὁ		0.80	
 Jdg.8:25#8	N-ASN	ἱμάτιον		0.80	
 Jdg.8:25#9	P-GSM	αὐτός		0.80	

@@ -95,10 +95,10 @@ Gen.40:16#13	V-2AAI-1S	εἴδω		0.80
 Gen.40:16#14	N-ASN	ἐνύπνιον		0.80	
 Gen.40:16#16	V-INI-1S	οἴομαι		0.80	
 Gen.40:16#17	A-APN	τρεῖς, τρία		0.80	
-Gen.40:16#18	N-APN	κανοῦν	guess	0.40	guess: the model chose outside the candidates
+Gen.40:16#18	N-APN	κανοῦν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.40:16#20	V-PAN	αἴρω		0.80	
 Gen.40:17#3	T-DSN	ὁ		0.80	
-Gen.40:17#4	N-DSN	κανοῦν	guess	0.40	guess: the model chose outside the candidates
+Gen.40:17#4	N-DSN	κανοῦν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.40:17#5	T-DSN	ὁ		0.80	
 Gen.40:17#8	A-GPN	πᾶς		0.80	
 Gen.40:17#11	R-GPN	ὅς, ἥ		0.80	
@@ -110,14 +110,14 @@ Gen.40:17#20	N-NPN	πετεινός		0.80
 Gen.40:17#23	V-IAI-3S	κατεσθίω		0.80	
 Gen.40:17#24	P-APN	αὐτός		0.80	
 Gen.40:17#26	T-GSN	ὁ		0.80	
-Gen.40:17#27	N-GSN	κανοῦν	guess	0.40	guess: the model chose outside the candidates
+Gen.40:17#27	N-GSN	κανοῦν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.40:17#28	T-GSN	ὁ		0.80	
 Gen.40:18#3	N-NSM	Ἰωσήφ		0.80	
 Gen.40:18#5	P-DSM	αὐτός		0.80	
 Gen.40:18#9	P-GSN	αὐτός	unsure	0.50	model: unsure
 Gen.40:18#10	T-NPN	ὁ		0.80	
 Gen.40:18#11	A-NPN	τρεῖς, τρία		0.80	
-Gen.40:18#12	N-NPN	κανοῦν	guess	0.40	guess: the model chose outside the candidates
+Gen.40:18#12	N-NPN	κανοῦν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.40:19#5	N-NSM	Φαραώ		0.80	
 Gen.40:19#12	V-FAI-3S	κρεμάω		0.80	
 Gen.40:19#18	T-NPN	ὁ		0.80	
@@ -509,7 +509,7 @@ Gen.42:7#14	P-DPM	αὐτός		0.80
 Gen.42:7#15	A-APN	σκληρός		0.80	
 Gen.42:7#18	P-DPM	αὐτός		0.80	
 Gen.42:7#19	ADV-I	πόθεν		0.80	
-Gen.42:7#20	V-AAI-2P	ἥκω	guess	0.40	guess: the model chose outside the candidates
+Gen.42:7#20	V-AAI-2P	ἥκω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.42:7#26	N-GSF	Χαναάν		0.80	
 Gen.42:7#28	N-APN	βρῶμα		0.80	
 Gen.42:8#1	V-2AAI-3S	ἐπιγινώσκω		0.80	
@@ -521,7 +521,7 @@ Gen.42:9#11	P-DPM	αὐτός		0.80
 Gen.42:9#12	N-NPM	κατάσκοπος		0.80	
 Gen.42:9#15	T-APN	ὁ		0.80	
 Gen.42:9#16	N-APN	ἴχνος		0.80	
-Gen.42:9#19	V-AAI-2P	ἥκω	guess	0.40	guess: the model chose outside the candidates
+Gen.42:9#19	V-AAI-2P	ἥκω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.42:10#7	N-NPM	παῖς		0.80	
 Gen.42:10#10	V-ADN	πρίαμαι	guess	0.40	guess: the model answered with no candidates
 Gen.42:10#11	N-APN	βρῶμα		0.80	

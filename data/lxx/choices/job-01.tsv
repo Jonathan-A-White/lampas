@@ -479,7 +479,7 @@ Job.5:17#5	V-AAI-3S	ἐλέγχω		0.80
 Job.5:17#8	N-ASN	νουθέτημα		0.80	
 Job.5:18#7	V-PAI-3S	ἀποκαθίστημι		0.80	
 Job.5:18#12	P-GSM	αὐτός		0.80	
-Job.5:18#13	V-ADI-3P	ἰάομαι	guess	0.40	guess: the model chose outside the candidates
+Job.5:18#13	V-ADI-3P	ἰάομαι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Job.5:19#1	ADV	ἑξάκις		0.80	
 Job.5:19#5	V-2FMI-3S	ἐξαιρέω		0.80	
 Job.5:19#8	T-DSM	ὁ	unsure	0.50	model: unsure
