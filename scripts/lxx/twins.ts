@@ -46,7 +46,7 @@ const NOUNISH = /^[NA]-/;
  *   a neuter plural reading in one of the nominative, accusative and vocative has the other two (one form for the three);
  *   the same for a neuter singular (the nominative, accusative and vocative of a neuter are one form);
  *   a plural vocative of a masculine or feminine has its nominative (the same form), which the New Testament may never show;
- * Not here: the -ον neuter under a lemma in -ος (κεφάλαιον, .380): a sigma-stem neuter (ἔλεος, whose accusative ἔλεον is a masculine's) has the same listing, so the listing alone cannot tell; its case is in the test.
+ * Not here: the -ον neuter under a lemma in -ος (κεφάλαιον, .380): a sigma-stem neuter (ἔλεος, whose accusative ἔλεον is a masculine's) has the same listing, so the listing alone cannot tell; its case is in the test, and tests/unit/lxx-choose.test.ts sweeps TBESG for every lemma in -ιος that has a neuter row (G:N-N), each form in -ον listed under it (story mw-u2w5klk.606).
  * A lemma is compared whole, so a name and a common word of the same letters are twins of their own.
  */
 export function twinGaps(candidates: ReadonlyArray<Reading>): TwinGap[] {

@@ -14,6 +14,7 @@ import { completeReadings, type CompleteContext } from '../../scripts/lxx/comple
 import { NOTE_NO_CANDIDATE, deriveBook, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { mapAnalysis, morpheusCacheFile, parseAnalysis } from '../../scripts/lxx/morpheus';
 import { readTbesg } from '../../scripts/lxx/tbesg';
+import { STEP, pinnedPath } from '../../scripts/lxx/sources';
 import { missingReadings, runTwins, twinGaps, twinSweep, type Reading } from '../../scripts/lxx/twins';
 import { RECHECK_FRACTION, recheckSample, runPending } from '../../scripts/lxx/pending';
 import { runReport } from '../../scripts/lxx/report';
@@ -804,6 +805,25 @@ describe('the twin-reading guard: a form offered one reading of a pair is offere
     // the listing's own rules leave none of the gaps the cases above are about
     for (const [form, got] of [['ἰσχυρά', listed('ἰσχυρά', [cand('ἰσχυρός', 'A-APN')])], ['ἀπερίτμητοι', listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM')])], ['μάννα', listed('μάννα', [cand('μάννα', 'N-ASN'), cand('μάννα', 'N-GSN')])]] as const)
       expect(twinGaps(got), form).toEqual([]);
+  });
+
+  // The -ον neuter under a lemma in -ιος (mw-u2w5klk.606): the listing of κεφάλαιον alone cannot say it (ἔλεος has the same one, and its accusative ἔλεον is a masculine's), so the rule reads TBESG, and so does this
+  // sweep: every lemma in -ιος that a row of TBESG gives as a neuter noun (G:N-N), its form in -ον as a pending word listed with that lemma, must be offered as the lemma in -ον too.
+  it('a form in -ον listed under a lemma in -ιος that TBESG heads as a neuter noun (κεφάλαιον) is offered as the lemma in -ον, for each such lemma TBESG has', (ctx) => {
+    const tbesgFile = [join('data/raw/lxx'), '/home/jwhite/lampas/data/raw/lxx'].map((dir) => pinnedPath(dir, STEP, STEP.files[2])).find((f) => existsSync(f));
+    if (!tbesgFile) return ctx.skip();
+    const real = readTbesg(readFileSync(tbesgFile, 'utf8'));
+    const lemmas = [...real.values()].flat().filter((e) => /ιος$/.test(e.lemma) && /N-N/.test(e.pos)).map((e) => e.lemma);
+    // the three the story names, and the sweep is not empty because a lemma is renamed
+    for (const named of ['κεφάλαιος', 'ἐφόδιος', 'ἐξόδιος']) expect(lemmas, named).toContain(nfc(named));
+    const gaps: string[] = [];
+    for (const lemma of lemmas) {
+      const form = nfc(`${lemma.slice(0, -2)}ον`);
+      const word: PendingWord = { ref: 'x', candidates: [cand(lemma, 'N-NSN'), cand(lemma, 'N-ASN')], notes: ['not in the New Testament: for the parser'] };
+      const got = completeReadings([word], () => form, undefined, { lexicon: real, ntPos: new Map<string, Set<string>>() }, {})[0].candidates;
+      gaps.push(...missingReadings(got, [`${form} N-NSN`, `${form} N-ASN`]).map((m) => `${form}: ${m}`));
+    }
+    expect(gaps).toEqual([]);
   });
 
   // The sweep command (story mw-u2w5klk.605, `npm run lxx:twins`): twinGaps over every pending word of every book, each form with a gap printed, then the count.
