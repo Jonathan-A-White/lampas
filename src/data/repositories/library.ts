@@ -13,6 +13,7 @@ import { LEXICONS } from '../../resources/logos';
 import { WORKS } from '../../resources/works';
 import { LOGOS_RESOURCES } from '../logosSermonResources';
 import { isOffered } from '../owned';
+import { settingRows } from '../settingsCopy';
 import { isListed, matchExport, type MatchResult } from '../../library/matchExport';
 import type { ExportRow } from '../../library/parseExport';
 import Dexie from 'dexie';
@@ -122,8 +123,11 @@ function driftFrom(kept: readonly (string | undefined)[], taken: string | undefi
 
 /** The text of the four old keys (undefined for one that is not kept), in PARTS' order. One read of the small settings store: a bulkGet is a request for each key, and each waits for a turn of a busy page. */
 async function oldKeys(): Promise<(string | undefined)[]> {
-  const rows = new Map((await db.settings.toArray()).map((r) => [r.key, r.value]));
-  return PARTS.map((p) => rows.get(p.key));
+  const rows = new Map((await settingRows()).map((r) => [r.key, r.value]));
+  return PARTS.map((p) => {
+    const text = rows.get(p.key);
+    return typeof text === 'string' ? text : undefined;
+  });
 }
 
 /** Every row but the one that remembers the old keys, and the text it holds. */
@@ -392,8 +396,9 @@ async function tick(kind: Kind, owns: readonly string[], resources: readonly str
 /** The ids of `owns` that are on the shelf and that he may be offered: in his import or free with Logos (src/data/owned.ts isOffered, mw-qtu3zvz.126). A row ticked before an import, or for a book the import lacks, stays on the shelf and is not offered. */
 const heldIds = async (owns: readonly string[]): Promise<Set<string>> => {
   const wanted = new Set(owns);
-  const owned = await ownedResources();
-  return new Set((await rowsNow()).filter((r) => wanted.has(r.id) && isOffered(r.id, owned)).map((r) => r.id));
+  // both reads start now, in the caller's Dexie zone: after an await of ownedResources (a shared promise) the zone is not the caller's, and readTogether's one copy of the settings table could not be found
+  const [owned, rows] = await Promise.all([ownedResources(), rowsNow()]);
+  return new Set(rows.filter((r) => wanted.has(r.id) && isOffered(r.id, owned)).map((r) => r.id));
 };
 
 /** The ids of the lexicons on the shelf (in LEXICONS' order): what Settings > Logos ticks. */
@@ -404,8 +409,8 @@ export async function lexiconTicks(): Promise<string[]> {
 
 /** The ids of the lexicons Pinned on the shelf (in LEXICONS' order, which is the catalogue's): the first is the one the tutor's word chip names, and they are the tiles of the word sheet's Study row. */
 export async function lexiconPins(): Promise<string[]> {
-  const owned = await ownedResources();
-  const pinned = new Set((await rowsNow()).filter((r) => r.state === 'pinned' && isOffered(r.id, owned)).map((r) => r.id));
+  const [owned, rows] = await Promise.all([ownedResources(), rowsNow()]);
+  const pinned = new Set(rows.filter((r) => r.state === 'pinned' && isOffered(r.id, owned)).map((r) => r.id));
   return LEXICONS.filter((l) => pinned.has(l.resource)).map((l) => l.id);
 }
 
