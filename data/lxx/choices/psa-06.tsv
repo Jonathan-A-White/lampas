@@ -592,8 +592,8 @@ Psa.73:13#14	N-GPM	δράκων		0.80
 Psa.73:14#3	N-ASN	βρῶμα		0.80	
 Psa.73:14#5	T-DPM	ὁ		0.80	
 Psa.73:14#6	N-DPM	Αἰθίοψ		0.80	
-Psa.73:16#1	S-2SNSF	σός	guess	0.40	guess: the model chose outside the candidates
-Psa.73:16#6	S-2SNSF	σός	guess	0.40	guess: the model chose outside the candidates
+Psa.73:16#1	S-2SNSF	σός		0.80	
+Psa.73:16#6	S-2SNSF	σός		0.80	
 Psa.73:17#3	A-APN	πᾶς		0.80	
 Psa.73:17#4	T-APN	ὁ		0.80	
 Psa.73:17#5	N-APN	ὅριον		0.80	

@@ -53,7 +53,7 @@ Isa.48:9#12	A-APN	ἔνδοξος		0.80
 Isa.48:9#14	V-FAI-1S	ἐπάγω		0.80	
 Isa.48:9#19	V-AAS-1S	ἐξολεθρεύω		0.80	
 Isa.48:10#12	N-GSF	πτωχεία		0.80	
-Isa.48:11#2	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.48:11#2	P-1GS	ἐγώ		0.80	
 Isa.48:11#3	V-FAI-1S	ποιέω		0.80	
 Isa.48:11#6	T-NSN	ὁ		0.80	
 Isa.48:11#7	S-1SNSN	ἐμός		0.80	
@@ -90,7 +90,7 @@ Isa.48:19#18	N-NSM	χοῦς		0.80
 Isa.48:19#25	V-APS-2S	ἐξολοθρεύω		0.80	
 Isa.48:19#28	T-NSN	ὁ		0.80	
 Isa.48:19#29	N-NSN	ὄνομα		0.80	
-Isa.48:19#32	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.48:19#32	P-1GS	ἐγώ		0.80	
 Isa.48:20#10	V-AAM-2P	ἀναγγέλλω		0.80	
 Isa.48:20#12	A-NSN	ἀκουστός		0.80	
 Isa.48:20#14	D-NSN	οὗτος		0.80	
@@ -319,7 +319,7 @@ Isa.51:3#14	T-APN	ὁ		0.80
 Isa.51:3#15	A-APN	ἔρημος		0.80	
 Isa.51:3#20	T-APN	ὁ		0.80	
 Isa.51:3#28	N-ASN	ἀγαλλίαμα		0.80	
-Isa.51:4#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.51:4#16	P-1GS	ἐγώ		0.80	
 Isa.51:4#23	N-ASN	φῶς		0.80	
 Isa.51:5#2	ADV	ταχύ		0.80	
 Isa.51:5#9	N-NSN	φῶς	unsure	0.50	model: unsure
@@ -648,7 +648,7 @@ Isa.54:10#2	N-APN	ὄρος		0.80
 Isa.54:10#3	V-FMN	μεθίστημι		0.80	
 Isa.54:10#8	V-FPI-3P	μετακινέω		0.80	
 Isa.54:10#11	T-NSN	ὁ		0.80	
-Isa.54:10#13	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.54:10#13	P-1GS	ἐγώ		0.80	
 Isa.54:10#15	N-NSN	ἔλεος		0.80	
 Isa.54:10#25	V-2AAS-3S	μεθίστημι	guess	0.40	guess: the model answered with no candidates
 Isa.54:11#1	A-NSF	ταπεινός		0.80	
@@ -665,7 +665,7 @@ Isa.54:14#5	V-PMM-2S	ἀπέχω	unsure	0.50	model: unsure
 Isa.54:14#7	A-GSM	ἄδικος	unsure	0.50	model: unsure
 Isa.54:14#10	V-FPI-2S	φοβέω		0.80	
 Isa.54:15#2	N-NPM	προσήλυτος		0.80	
-Isa.54:15#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.54:15#6	P-1GS	ἐγώ		0.80	
 Isa.54:15#13	V-FDI-3P	καταφεύγω		0.80	
 Isa.54:16#12	N-ASN	σκεῦος		0.80	
 Isa.54:16#14	N-ASN	ἔργον		0.80	

@@ -163,7 +163,7 @@ Dan.2:4#19	N-DPM	παῖς		0.80
 Dan.2:4#24	V-FAI-1P	φράζω		0.80	
 Dan.2:4#27	P-GSN	αὐτός		0.80	
 Dan.2:5#5	V-2AAI-3S	ἔπω, ἐρῶ, εἶπον		0.80	
-Dan.2:5#11	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Dan.2:5#11	P-1GS	ἐγώ		0.80	
 Dan.2:5#16	V-AAS-2P	ἀπαγγέλλω		0.80	
 Dan.2:5#20	T-ASN	ὁ		0.80	
 Dan.2:5#21	N-ASN	ἐνύπνιον		0.80	
@@ -182,7 +182,7 @@ Dan.2:6#11	V-AAS-2P	ἀναγγέλλω		0.80
 Dan.2:6#13	N-APN	δόμα		0.80	
 Dan.2:6#14	A-APN	παντοῖος		0.80	
 Dan.2:6#16	V-FPI-2P	δοξάζω		0.80	
-Dan.2:6#18	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Dan.2:6#18	P-1GS	ἐγώ		0.80	
 Dan.2:6#21	T-ASN	ὁ		0.80	
 Dan.2:6#22	N-ASN	ἐνύπνιον		0.80	
 Dan.2:7#4	A-GSN	δεύτερος		0.80	
@@ -194,7 +194,7 @@ Dan.2:7#16	D-APN	οὗτος		0.80
 Dan.2:8#3	P-DPM	αὐτός		0.80	
 Dan.2:8#8	V-RAI-1S	εἴδω		0.80	
 Dan.2:8#12	V-PAI-2P	ἐξαγοράζω		0.80	
-Dan.2:8#18	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Dan.2:8#18	P-1GS	ἐγώ		0.80	
 Dan.2:8#19	T-NSN	ὁ		0.80	
 Dan.2:8#20	N-NSN	πρᾶγμα		0.80	
 Dan.2:8#23	V-2RAI-1S	προστάσσω	unsure	0.50	model: unsure
@@ -205,7 +205,7 @@ Dan.2:9#11	D-GSN	οὗτος		0.80
 Dan.2:9#13	V-AAS-2P	δηλόω		0.80	
 Dan.2:9#15	V-FDI-2P	περιπίπτω	unsure	0.50	model: unsure
 Dan.2:9#16	V-AMI-2P	συνεῖπον	guess	0.40	guess: the model answered with no candidates
-Dan.2:9#22	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Dan.2:9#22	P-1GS	ἐγώ		0.80	
 Dan.2:9#27	V-APS-3S	ἀλλοιόω		0.80	
 Dan.2:9#31	T-ASN	ὁ		0.80	
 Dan.2:9#32	N-ASN	ῥῆμα		0.80	
@@ -927,7 +927,7 @@ Dan.3:99#2	N-APN	σημεῖον		0.80
 Dan.3:99#4	T-APN	ὁ		0.80	
 Dan.3:99#5	N-APN	τέρας		0.80	
 Dan.3:99#6	R-APN	ὅς, ἥ		0.80	
-Dan.3:99#9	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Dan.3:99#9	P-1GS	ἐγώ		0.80	
 Dan.3:99#15	PREP	ἐναντίον		0.80	
 Dan.3:100#2	A-NPN	μέγας	unsure	0.50	model: unsure
 Dan.3:100#4	A-APN	ἰσχυρός	unsure	0.50	model: unsure

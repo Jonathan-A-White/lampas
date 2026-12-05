@@ -186,7 +186,7 @@ Isa.37:38#26	N-ASF	Ἀρμενία		0.80
 Isa.38:1#27	V-AAN	τάσσω	unsure	0.50	model: unsure
 Isa.38:3#15	A-APN	ἀρεστός		0.80	
 Isa.38:5#21	N-APN	δάκρυ, δάκρυον		0.80	
-Isa.38:12#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.38:12#16	P-1GS	ἐγώ		0.80	
 Isa.38:12#24	T-NSN	ὁ		0.80	
 Isa.38:14#9	V-PAI-1S	μελετάω		0.80	
 Isa.39:1#6	N-NSM	Μαρωδάχ		0.80	
@@ -321,11 +321,11 @@ Isa.64:12#8	V-AAI-2S	σιωπάω		0.80
 Isa.65:2#14	V-PNP-DPM	πορεύω		0.80	
 Isa.65:9#14	T-ASN	ὁ		0.80	
 Isa.65:11#10	T-ASN	ὁ		0.80	
-Isa.65:12#24	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.65:12#24	P-1GS	ἐγώ		0.80	
 Isa.65:15#3	T-ASN	ὁ		0.80	
 Isa.65:17#20	P-GPM	αὐτός		0.80	
 Isa.65:24#10	V-PAP-GPM	λαλέω		0.80	
-Isa.66:4#28	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.66:4#28	P-1GS	ἐγώ		0.80	
 Isa.66:6#12	T-DPM	ὁ		0.80	
 Isa.66:14#10	N-NPN	ὀστέον		0.80	
 Isa.66:17#14	A-ASN	ὕειος		0.80	

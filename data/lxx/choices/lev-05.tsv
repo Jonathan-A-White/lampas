@@ -598,7 +598,7 @@ Lev.18:8#7	N-NSF	ἀσχημοσύνη		0.80
 Lev.18:9#11	A-GSF	ἐνδογενής		0.80	
 Lev.18:9#12	V-RPP-GSF	γεννάω		0.80	
 Lev.18:10#13	P-GPF	αὐτός		0.80	
-Lev.18:10#15	A-NSF	σός	guess	0.40	guess: the model chose outside the candidates
+Lev.18:10#15	S-2SNSF	σός		0.80	
 Lev.18:10#16	N-NSF	ἀσχημοσύνη		0.80	
 Lev.18:12#7	A-NSF	οἰκεῖος		0.80	
 Lev.18:13#7	A-NSF	οἰκεῖος		0.80	

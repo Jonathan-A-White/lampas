@@ -373,7 +373,7 @@ Isa.38:12#1	V-2AAI-3S	ἐκλείπω		0.80
 Isa.38:12#6	V-2AAI-1S	καταλείπω		0.80	
 Isa.38:12#7	T-ASN	ὁ		0.80	
 Isa.38:12#8	A-ASN	ἐπίλοιπος		0.80	
-Isa.38:12#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.38:12#16	P-1GS	ἐγώ		0.80	
 Isa.38:12#18	T-NSM	ὁ		0.80	
 Isa.38:12#19	N-ASF	σκηνή		0.80	
 Isa.38:12#21	V-AAP-NSM	πήγνυμι		0.80	

@@ -482,7 +482,7 @@ Num.17:5#7	V-AMS-1S	ἐκλέγω		0.80
 Num.17:5#11	P-GSM	αὐτός		0.80	
 Num.17:5#12	V-FAI-3S	ἐκβλαστάνω		0.80	
 Num.17:5#14	V-FAI-1S	περιαιρέω		0.80	
-Num.17:5#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Num.17:5#16	P-1GS	ἐγώ		0.80	
 Num.17:5#21	N-GSM	Ἰσραήλ		0.80	
 Num.17:5#22	R-APN	ὅς, ἥ		0.80	
 Num.17:6#6	N-GSM	Ἰσραήλ		0.80	
@@ -518,7 +518,7 @@ Num.17:10#18	T-GPM	ὁ		0.80
 Num.17:10#19	A-GPM	ἀνήκοος		0.80	
 Num.17:10#21	V-AMM-3S	παύω		0.80	
 Num.17:10#24	P-GPM	αὐτός		0.80	
-Num.17:10#26	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Num.17:10#26	P-1GS	ἐγώ		0.80	
 Num.17:11#5	N-NSM	Ἀαρών		0.80	
 Num.17:11#9	T-DSM	ὁ		0.80	
 Num.17:11#10	N-DSM	Μωϋσῆς, Μωσῆς		0.80	

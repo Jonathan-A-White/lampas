@@ -206,7 +206,7 @@ Psa.88:8#14	P-GSM	αὐτός		0.80
 Psa.88:9#6	I-NSM	τίς		0.80	
 Psa.88:11#2	V-AAI-2S	ταπεινόω		0.80	
 Psa.88:11#5	A-ASM	ὑπερήφανος		0.80	
-Psa.88:12#6	A-NSF	σός	guess	0.40	guess: the model chose outside the candidates
+Psa.88:12#6	S-2SNSF	σός		0.80	
 Psa.88:12#13	T-ASN	ὁ		0.80	
 Psa.88:12#14	N-ASN	πλήρωμα		0.80	
 Psa.88:13#4	N-APF	θάλασσα		0.80	

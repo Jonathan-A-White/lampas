@@ -255,14 +255,14 @@ Dan.4:34#220	V-PAM-2P	προσφέρω		0.80
 Dan.4:34#221	P-DSM	αὐτός		0.80	
 Dan.4:34#226	V-PNI-1S	ἀνθομολογέομαι		0.80	
 Dan.4:34#227	P-DSM	αὐτός		0.80	
-Dan.4:34#233	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Dan.4:34#233	P-1GS	ἐγώ		0.80	
 Dan.4:34#261	V-API-3S	ἀποκαθίστημι		0.80	
 Dan.4:34#263	N-NSM	Ναβουχοδονοσόρ	guess	0.40	guess: the model answered with no candidates
 Dan.4:34#265	A-DPN	πᾶς		0.80	
 Dan.4:34#273	A-DPM	πᾶς		0.80	
 Dan.4:34#274	T-DPM	ὁ		0.80	
 Dan.4:34#275	V-PAP-DPM	οἰκέω		0.80	
-Dan.4:34#292	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Dan.4:34#292	P-1GS	ἐγώ		0.80	
 Dan.4:34#307	V-PAI-3S	ἐστί	unsure	0.50	model: unsure
 Dan.4:34#310	T-NPN	ὁ		0.80	
 Dan.4:34#311	A-NPN	θαυμάσιος		0.80	

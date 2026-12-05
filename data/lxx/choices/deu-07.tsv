@@ -225,7 +225,7 @@ Deu.31:26#8	P-ASN	αὐτός		0.80
 Deu.31:26#10	N-GPN	πλάγιον	unsure	0.50	model: unsure
 Deu.31:26#25	N-ASN	μαρτύριον		0.80	
 Deu.31:27#5	N-ASM	ἐρεθισμός		0.80	
-Deu.31:27#15	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.31:27#15	P-1GS	ἐγώ		0.80	
 Deu.31:27#16	V-PAP-GSM	ζάω		0.80	
 Deu.31:27#21	V-IAI-2P	εἰμί		0.80	
 Deu.31:27#22	T-APN	ὁ		0.80	
@@ -412,7 +412,7 @@ Deu.32:38#17	V-AAM-3P	βοηθέω		0.80
 Deu.32:38#20	V-AOM-3P	γίγνομαι		0.80	
 Deu.32:38#22	N-NPM	σκεπαστής		0.80	
 Deu.32:39#10	PREP	πλήν		0.80	
-Deu.32:39#11	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.32:39#11	P-1GS	ἐγώ		0.80	
 Deu.32:39#13	V-PAI-1S	ἀποκτέννω		0.80	
 Deu.32:39#15	V-PAN	ζάω	guess	0.40	guess: the model chose outside the candidates
 Deu.32:39#16	V-FAI-1S	ποιέω		0.80	

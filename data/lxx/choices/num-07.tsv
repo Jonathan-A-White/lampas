@@ -78,7 +78,7 @@ Num.23:12#14	N-ASN	στόμα		0.80
 Num.23:12#16	D-ASN	οὗτος		0.80	
 Num.23:12#17	V-FAI-1S	φυλάσσω		0.80	
 Num.23:13#5	N-NSM	Βαλάκ		0.80	
-Num.23:13#9	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Num.23:13#9	P-1GS	ἐγώ		0.80	
 Num.23:13#14	R-GPN	ὅς, ἥ	unsure	0.50	model: unsure
 Num.23:13#21	N-ASN	μέρος		0.80	
 Num.23:13#22	X-ASN	τις		0.80	

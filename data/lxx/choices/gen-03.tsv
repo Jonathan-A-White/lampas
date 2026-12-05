@@ -330,7 +330,7 @@ Gen.14:22#7	V-FAI-1S	ἐκτείνω		0.80
 Gen.14:22#15	A-ASM	ὕψιστος		0.80	
 Gen.14:23#9	A-GPN	πᾶς	unsure	0.50	model: unsure
 Gen.14:23#10	T-GPN	ὁ		0.80	
-Gen.14:23#11	A-GPN	σός	guess	0.40	guess: the model chose outside the candidates
+Gen.14:23#11	S-2SGPN	σός		0.80	
 Gen.14:24#1	PREP	πλήν		0.80	
 Gen.14:24#2	R-GPN	ὅς, ἥ		0.80	
 Gen.14:24#3	V-AAI-3P	φαγεῖν		0.80	

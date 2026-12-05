@@ -483,7 +483,7 @@ Ecc.5:5#19	N-NSF	ἄγνοια		0.80
 Ecc.5:5#30	V-AAS-3S	διαφθείρω	unsure	0.50	model: unsure
 Ecc.5:5#31	T-APN	ὁ		0.80	
 Ecc.5:5#32	N-APN	ποίημα		0.80	
-Ecc.5:5#34	S-2SGPF	σός	guess	0.40	guess: the model chose outside the candidates
+Ecc.5:5#34	S-2SGPF	σός		0.80	
 Ecc.5:7#3	N-GSM	πένης		0.80	
 Ecc.5:7#17	A-NSM	ὑψηλός		0.80	
 Ecc.5:7#19	A-GSM	ὑψηλός		0.80	
