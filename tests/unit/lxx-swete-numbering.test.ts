@@ -526,3 +526,137 @@ describe("Swete's 1 Kings 4, 5 and 6 end at 33, 17 and 34, and every verse of th
     for (const v of [11, 12, 13, 14, 18]) expect(kings.toGreek(`1ki 6:${v}`).state, `1 Kings 6:${v}`).toBe('none');
   });
 });
+
+// mw-u2w5klk.569 (folds .564, .565, .566; all found by .549): Swete's Jeremiah, read verse by verse against Brenton's English and the English Bible (the Laptop's data/raw, his versification and words).
+// The table's Greek column is Rahlfs' for Jeremiah 25-51 and Swete follows it, in the Greek's order (Elam 25:14-19, Egypt 26, the Philistines and Edom 29, Ammon, Kedar and Damascus 30, then 31-51 the English 30-51 less the rest), except where it is
+// not Swete's number:
+// - Ammon: his 30:1-5 ('Τοῖς υἱοῖς Ἀμμών. Οὕτως εἶπεν Κύριος Μὴ υἱοὶ οὐκ εἰσὶν τῷ Ἰσραήλ;') are the English 49:1-5 and stand before Kedar (his 30:6-11, the English 49:28-33) and Damascus (30:12-16, the English 49:23-27); the table's Greek puts Ammon
+//   at 30:17-21 (Rahlfs), which Swete's chapter of 16 verses lacks, so his 30:1-5 had no row and took the number of the English 30:1-5, which his 37:1-5 (the word of the Lord to Jeremiah, 'Ὁ λόγος ὁ γενόμενος πρὸς Ἰερεμίαν') are.
+// - Egypt's defeat at Carchemish: his 46:4-13 are numbers with no word under them (the Greek lacks the English 39:4-13, the fall of the city); the table's Greek says 'Absent [Jer.46:4-13]', and they took the number of his 26:4-13, the Egypt verses.
+// - Jeremiah 9: his chapter has 26 verses as the English Bible numbers them ('Τίς δώσει κεφαλῇ μου ὕδωρ' at 9:1 is the English 9:1, Brenton's 9:1; his 9:23 'Τάδε λέγει Κύριος Μὴ καυχάσθω ὁ σοφὸς' the English 9:23, 9:25 'ἰδοὺ ἡμέραι ἔρχονται' the English 9:25 and 9:26
+//   'ἐπ᾽ Αἴγυπτον καὶ ἐπὶ Ἰδουμαίαν' the English 9:26), where the table's Greek has the Hebrew's numbers (its Greek 9:1 is the English 9:2 and the English 9:1 is its 8:23).
+// - Jeremiah 2:36 holds the English 2:36 and 2:37 ('ὅτι κατεφρόνησας σφόδρα ... καὶ αἱ χεῖρές σου ἐπὶ τῆς κεφαλῆς σου'): his chapter has 36 verses, Brenton's 37.
+const jer = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-jer.txt', 'utf8')));
+/** Swete's verse count of each chapter of Jeremiah 1-52 (his versification file) */
+const SWETE_JER: readonly number[] = [19, 36, 25, 31, 31, 30, 34, 22, 26, 25, 23, 17, 27, 22, 21, 21, 27, 23, 15, 18, 14, 30, 40, 10, 19, 28, 46, 64, 23, 16, 44, 24, 24, 18, 17, 32, 24, 40, 44, 13, 22, 19, 32, 21, 28, 18, 16, 18, 22, 13, 35, 34];
+/** Lampas's verse count of each chapter of Jeremiah (public/data/index.json) */
+const LAMPAS_JER: readonly number[] = [19, 37, 25, 31, 31, 30, 34, 22, 26, 25, 23, 17, 27, 22, 21, 21, 27, 23, 15, 18, 14, 30, 40, 10, 38, 24, 22, 17, 32, 24, 40, 44, 26, 22, 19, 32, 21, 28, 18, 16, 18, 22, 13, 30, 5, 28, 7, 47, 39, 46, 64, 34];
+const COUNTS_JER: LampasVerses = { jer: [...LAMPAS_JER] };
+const jerRef = (chapter: number, verse: number): string[] => lampasRefs('jer', chapter, verse, jer, COUNTS_JER).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+/** the Greek verses of Swete's Jeremiah that have no Lampas verse, each with its reason */
+const GREEK_ONLY_JER: Readonly<Record<string, string>> = Object.fromEntries(
+  Array.from({ length: 10 }, (_, k) => [`jer 46:${k + 4}`, 'a verse number with no word under it in Swete (the Greek lacks the English 39:4-13); no Lampas verse stands there']),
+);
+/** the Lampas verses of Jeremiah that no Greek verse of Swete's has, each with its reason: the Hebrew has them and the Greek does not */
+const LAMPAS_ONLY_JER: Readonly<Record<string, string>> = {
+  'jer 25:14': 'the table gives the Greek Absent',
+  'jer 27:1': 'the table gives the Greek Absent',
+  'jer 27:7': 'the table gives the Greek Absent',
+  'jer 27:13': 'the table gives the Greek Absent',
+  'jer 27:21': 'the table gives the Greek Absent (Brenton has an empty 27:21)',
+  ...Object.fromEntries(Array.from({ length: 13 }, (_, k) => [`jer 33:${k + 14}`, 'the table gives the Greek Absent (the Hebrew promise of the Branch is not in the Greek)'])),
+  ...Object.fromEntries(Array.from({ length: 10 }, (_, k) => [`jer 39:${k + 4}`, 'the table gives the Greek Absent (the fall of the city is not in the Greek)'])),
+  ...Object.fromEntries(Array.from({ length: 3 }, (_, k) => [`jer 48:${k + 45}`, 'the table gives the Greek Absent'])),
+  'jer 49:6': 'the table gives the Greek 30:22, which Swete lacks (empty in the table too)',
+};
+
+describe("Swete's Jeremiah is read against the English: Ammon, Egypt, chapter 9 and 2:36", () => {
+  it("puts Swete's Jeremiah 30:1-5 (Ammon) at the English 49:1-5, and Kedar and Damascus after them at 49:28-33 and 49:23-27", () => {
+    for (let v = 1; v <= 5; v++) expect(jerRef(30, v), `Jeremiah 30:${v}`).toEqual([`jer 49:${v}`]);
+    for (let v = 6; v <= 11; v++) expect(jerRef(30, v), `Jeremiah 30:${v}`).toEqual([`jer 49:${v + 22}`]);
+    for (let v = 12; v <= 16; v++) expect(jerRef(30, v), `Jeremiah 30:${v}`).toEqual([`jer 49:${v + 11}`]);
+  });
+
+  it("puts Swete's Jeremiah 37:1-5 (the word of the Lord to Jeremiah) at the English 30:1-5, with nothing else there", () => {
+    for (let v = 1; v <= 5; v++) expect(jerRef(37, v), `Jeremiah 37:${v}`).toEqual([`jer 30:${v}`]);
+    expect(jer.toGreek('jer 30:1').refs).toEqual(['jer 37:1']);
+    expect(jer.toGreek('jer 49:1').refs).toEqual(['jer 30:1']);
+    expect(jer.toGreek('jer 49:5').refs).toEqual(['jer 30:5']);
+  });
+
+  it("gives Swete's wordless Jeremiah 46:4-13 no Lampas verse, and his 26:4-13 (Egypt) the English 46:4-13", () => {
+    for (let v = 4; v <= 13; v++) {
+      expect(jerRef(46, v), `Jeremiah 46:${v}`).toEqual([]);
+      expect(jerRef(26, v), `Jeremiah 26:${v}`).toEqual([`jer 46:${v}`]);
+    }
+    expect(jerRef(46, 3)).toEqual(['jer 39:3']);
+    expect(jerRef(46, 14)).toEqual(['jer 39:14']);
+    expect(jer.toGreek('jer 46:4').refs).toEqual(['jer 26:4']);
+    expect(jer.toGreek('jer 39:4').refs).toEqual([]);
+  });
+
+  it("puts Swete's Jeremiah 9:1-26 at the English 9:1-26, and the English Bible's 9:23 'Let not the wise man boast' at his 9:23", () => {
+    for (let v = 1; v <= 26; v++) expect(jerRef(9, v), `Jeremiah 9:${v}`).toEqual([`jer 9:${v}`]);
+    expect(jer.toGreek('jer 9:1').refs).toEqual(['jer 9:1']);
+    expect(jer.toGreek('jer 9:25').refs).toEqual(['jer 9:25']);
+    expect(jerRef(8, 22)).toEqual(['jer 8:22']);
+    expect(SWETE_ENGLISH_SECTIONS.has('Jer.9:1-9:26')).toBe(true);
+  });
+
+  it("puts Swete's Jeremiah 2:36 at the English 2:36 and 2:37, and Brenton's 2:37 at the Greek 2:36", () => {
+    expect(jerRef(2, 35)).toEqual(['jer 2:35']);
+    expect(jerRef(2, 36)).toEqual(['jer 2:36', 'jer 2:37']);
+    expect(jer.toGreek('jer 2:37').refs).toEqual(['jer 2:36']);
+    expect(jer.lxx2012ToGreek('jer 2:36').refs).toEqual(['jer 2:36']);
+    expect(jer.lxx2012ToGreek('jer 2:37').refs).toEqual(['jer 2:36']);
+  });
+
+  it('gives no two Greek verses of Jeremiah one Lampas verse, and no verse the ref none but the Greek-only ones named', () => {
+    const seen = new Map<string, string>();
+    const none: string[] = [];
+    for (let chapter = 1; chapter <= SWETE_JER.length; chapter++) {
+      for (let v = 1; v <= SWETE_JER[chapter - 1]; v++) {
+        const refs = jerRef(chapter, v);
+        if (refs.length === 0) none.push(`jer ${chapter}:${v}`);
+        for (const ref of refs) {
+          expect(seen.get(ref), `${ref} is at Greek ${chapter}:${v} and at ${seen.get(ref)}`).toBeUndefined();
+          seen.set(ref, `${chapter}:${v}`);
+        }
+      }
+    }
+    expect(none).toEqual(Object.keys(GREEK_ONLY_JER));
+    // the Lampas verses no Greek verse has are exactly the ones named: a Lampas verse that is one Greek verse's and was missed shows here
+    const unmatched: string[] = [];
+    for (let chapter = 1; chapter <= LAMPAS_JER.length; chapter++) for (let v = 1; v <= LAMPAS_JER[chapter - 1]; v++) if (!seen.has(`jer ${chapter}:${v}`)) unmatched.push(`jer ${chapter}:${v}`);
+    expect(unmatched).toEqual(Object.keys(LAMPAS_ONLY_JER));
+  });
+
+  it('answers each Lampas verse of Jeremiah that has a Greek verse with a Greek verse that answers it back', () => {
+    for (let chapter = 1; chapter <= LAMPAS_JER.length; chapter++) {
+      for (let v = 1; v <= LAMPAS_JER[chapter - 1]; v++) {
+        const ref = `jer ${chapter}:${v}`;
+        if (ref in LAMPAS_ONLY_JER) continue;
+        const greek = jer.toGreek(ref).refs;
+        expect(greek.length, ref).toBeGreaterThan(0);
+        for (const g of greek) {
+          const [, c, gv] = /^jer (\d+):(\d+)$/.exec(g) as RegExpExecArray;
+          expect(jerRef(Number(c), Number(gv)), `${ref} is answered by the Greek ${g}`).toContain(ref);
+        }
+      }
+    }
+  });
+});
+
+// mw-u2w5klk.569 (the sweep of every Swete book, Hos 12-14 named in the tvtms.ts comment on SWETE_ENGLISH_SECTIONS): Swete's Hosea 12 has 14 verses numbered as the English does. His 11:12 ('Ἐκύκλωσέν με ἐν ψεύδει Ἐφράιμ, καὶ ἐν ἀσεβείᾳ οἶκος
+// Ἰσραὴλ καὶ Ἰούδα ... λαὸς ἅγιος κεκλήσεται θεοῦ') is the whole of Brenton's and the English 11:12, and his 12:1 ('ὁ δὲ Ἐφράιμ πονηρὸν πνεῦμα') is the English 12:1, his 12:12-14 (Jacob in Syria, the prophet, 'ἐθύμωσεν Ἐφράιμ')
+// the English 12:12-14; the table's Greek (Rahlfs) has 15 verses, its 12:1 the end of the English 11:12, so Swete's 12:1 shared the English 11:12 with his 11:12 and the English 12:14 had no Greek verse. His 13 and 14 are the table's
+// Greek: 13:1-15 are the English 13:1-15 and 14:1 ('ἀφανισθήσεται Σαμάρεια') the English 13:16.
+const hos = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-hos.txt', 'utf8')));
+const HOS_COUNTS: LampasVerses = { hos: [...Array(10).fill(10), 12, 14, 16, 9] };
+const hosRef = (chapter: number, verse: number): string[] => lampasRefs('hos', chapter, verse, hos, HOS_COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+
+describe("Swete's Hosea 12 is numbered as the English Bible, and his 13 and 14 as the table's Greek", () => {
+  it("puts Swete's Hosea 11:12 and 12:1-14 at the English 11:12 and 12:1-14, one Greek verse each", () => {
+    expect(hosRef(11, 12)).toEqual(['hos 11:12']);
+    for (let v = 1; v <= 14; v++) expect(hosRef(12, v), `Hosea 12:${v}`).toEqual([`hos 12:${v}`]);
+    expect(hos.toGreek('hos 11:12').refs).toEqual(['hos 11:12']);
+    expect(hos.toGreek('hos 12:14').refs).toEqual(['hos 12:14']);
+    expect(SWETE_ENGLISH_SECTIONS.has('Hos.11:12--12:14')).toBe(true);
+  });
+
+  it("leaves Swete's Hosea 13:1-15 at the English 13:1-15 and his 14:1-10 at the English 13:16 and 14:1-9", () => {
+    for (let v = 1; v <= 15; v++) expect(hosRef(13, v), `Hosea 13:${v}`).toEqual([`hos 13:${v}`]);
+    expect(hosRef(14, 1)).toEqual(['hos 13:16']);
+    for (let v = 2; v <= 10; v++) expect(hosRef(14, v), `Hosea 14:${v}`).toEqual([`hos 14:${v - 1}`]);
+  });
+});

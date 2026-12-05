@@ -1,0 +1,14 @@
+TVTMS Translators Versification Traditions with Methodology for Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY
+A slice for tests (mw-u2w5klk.569): the sections Hos.11:12--12:14 and Hos.13:16--14:9, as the real table has them.
+#DataStart(Condensed)
+$Hos.11:12--12:14	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Hos.12:14=Last	Hos.12:15=Last	Hos.12:14=Last	Hos.12:15=Last								
+OneToOne	Hos.11:12	Hos.12:1	Hos.11:12	Hos.12:1								
+OneToOne	Hos.12:1-14	Hos.12:2-15	Hos.12:1-14	Hos.12:2-15								
+												
+$Hos.13:16--14:9	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Hos.14:9=Last	Hos.14:10=Last	Hos.14:10=Last	Hos.14:10=Last								
+OneToOne	Hos.13:16	Hos.14:1	Hos.14:1	Hos.14:1								
+OneToOne	Hos.14:1-9	Hos.14:2-10	Hos.14:2-10	Hos.14:2-10								
+												
+#DataEnd(Condensed)
