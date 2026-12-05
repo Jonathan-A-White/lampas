@@ -44,7 +44,7 @@ Mic.1:7#6	V-FAI-3P	κατακόπτω		0.80
 Mic.1:7#8	A-APN	πᾶς		0.80	
 Mic.1:7#9	T-APN	ὁ		0.80	
 Mic.1:7#10	N-APN	μίσθωμα		0.80	
-Mic.1:7#12	V-FAI-3P	ἐμπίπρημι	guess	0.40	guess: the model answered with no candidates
+Mic.1:7#12	V-FAI-3P	ἐμπίπρημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Mic.1:7#16	A-APN	πᾶς		0.80	
 Mic.1:7#17	T-APN	ὁ		0.80	
 Mic.1:7#18	N-APN	εἴδωλον		0.80	
@@ -66,9 +66,9 @@ Mic.1:10#3	N-DSF	Γέθ	unsure	0.50	model: unsure
 Mic.1:10#5	V-PPM-2P	μεγαλύνω	unsure	0.50	model: unsure
 Mic.1:10#8	N-DSF	Ἀκείμ	unsure	0.50	model: unsure
 Mic.1:10#10	V-PAM-2P	ἀνοικοδομέω		0.80	
-Mic.1:10#13	N-ASM	καταγέλως	guess	0.40	guess: the model answered with no candidates
+Mic.1:10#13	N-ASM	κατάγελως		0.80	
 Mic.1:10#15	V-AMM-2P	καταπάσσω	guess	0.40	guess: the model answered with no candidates
-Mic.1:10#16	N-ASM	καταγέλως	guess	0.40	guess: the model answered with no candidates
+Mic.1:10#16	N-ASM	κατάγελως		0.80	
 Mic.1:11#9	N-ASF	Σενναάρ	unsure	0.50	model: unsure
 Mic.1:11#10	V-AMN	κόπτω		0.80	
 Mic.1:11#12	V-PMP-ASM	ἔχω		0.80	
@@ -153,7 +153,7 @@ Mic.2:8#15	P-GSM	αὐτός		0.80
 Mic.2:8#16	V-AAI-3P	ἐκδέρω		0.80	
 Mic.2:8#17	T-GSN	ὁ		0.80	
 Mic.2:8#18	V-2AMN	ἀφαιρέω		0.80	
-Mic.2:9#4	V-2FPI-3P	ἀπορίπτω	guess	0.40	guess: the model answered with no candidates
+Mic.2:9#4	V-2FPI-3P	ἀπορρίπτω		0.80	
 Mic.2:9#8	N-GSF	τρυφή		0.80	
 Mic.2:9#9	P-GPM	αὐτός		0.80	
 Mic.2:9#11	T-APN	ὁ		0.80	
@@ -240,7 +240,7 @@ Mic.3:5#28	N-ASN	στόμα		0.80
 Mic.3:5#29	P-GPM	αὐτός		0.80	
 Mic.3:6#2	D-ASN	οὗτος		0.80	
 Mic.3:6#13	N-GSF	μαντεία		0.80	
-Mic.3:6#15	V-FMI-3S	δύνω	guess	0.40	guess: the model answered with no candidates
+Mic.3:6#15	V-FMI-3S	δύνω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Mic.3:7#2	V-FPI-3P	καταισχύνω		0.80	
 Mic.3:7#5	T-APN	ὁ		0.80	
 Mic.3:7#6	N-APN	ἐνύπνιον		0.80	
@@ -412,7 +412,7 @@ Mic.5:7#6	N-GSM	Ἰακώβ		0.80
 Mic.5:7#11	A-DSN	μέσος		0.80	
 Mic.5:7#15	N-NSF	δρόσος		0.80	
 Mic.5:7#18	V-PAP-NSF	πίπτω		0.80	
-Mic.5:7#21	N-NPM	ἀρήν	guess	0.40	guess: the model answered with no candidates
+Mic.5:7#21	N-NPM	ἀρήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Mic.5:7#28	CONJ-N	μηδέ		0.80	
 Mic.5:7#29	V-2AAS-3S	ὑφίστημι	guess	0.40	guess: the model answered with no candidates
 Mic.5:8#3	T-NSN	ὁ		0.80	
@@ -609,8 +609,8 @@ Mic.7:14#15	A-DSN	μέσος		0.80
 Mic.7:14#16	T-GSM	ὁ		0.80	
 Mic.7:14#17	N-GSM	Κάρμηλος	guess	0.40	guess: the model answered with no candidates
 Mic.7:14#18	V-FMI-3P	νέμω	guess	0.40	guess: the model answered with no candidates
-Mic.7:14#20	N-ASF	Βασανεῖτις	guess	0.40	guess: the model answered with no candidates
-Mic.7:14#23	N-ASF	Γαλααδεῖτις	guess	0.40	guess: the model answered with no candidates
+Mic.7:14#20	N-ASF	Βασανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Mic.7:14#23	N-ASF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Mic.7:15#5	N-GSF	ἐξοδία		0.80	
 Mic.7:15#10	A-APN	θαυμαστός		0.80	
 Mic.7:16#2	N-NPN	ἔθνος		0.80	
@@ -622,7 +622,7 @@ Mic.7:16#16	P-GPM	αὐτός		0.80
 Mic.7:16#17	T-NPN	ὁ		0.80	
 Mic.7:16#18	N-NPN	οὖς		0.80	
 Mic.7:16#19	P-GPM	αὐτός		0.80	
-Mic.7:16#20	V-FPI-3P	ἀποκωφόω	guess	0.40	guess: the model answered with no candidates
+Mic.7:16#20	V-FPI-3P	ἀποκωφόω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Mic.7:17#1	V-FAI-3P	λείχω		0.80	
 Mic.7:17#7	V-FPI-3P	συγχέω	guess	0.40	guess: the model answered with no candidates
 Mic.7:17#9	N-DSM	συγκλεισμός	guess	0.40	guess: the model answered with no candidates
@@ -639,9 +639,9 @@ Mic.7:18#17	V-2AAI-3S	συνέχω		0.80
 Mic.7:18#19	N-ASN	μαρτύριον		0.80	
 Mic.7:18#21	P-GSM	αὐτός		0.80	
 Mic.7:18#23	N-NSM	θελητής		0.80	
-Mic.7:19#3	V-FAI-3S	οἰκτείρω	guess	0.40	guess: the model answered with no candidates
+Mic.7:19#3	V-FAI-3S	οἰκτείρω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Mic.7:19#5	V-FAI-3S	καταδύω		0.80	
-Mic.7:19#10	V-2FPI-3P	ἀπορίπτω	guess	0.40	guess: the model answered with no candidates
+Mic.7:19#10	V-2FPI-3P	ἀπορρίπτω		0.80	
 Mic.7:19#12	T-APN	ὁ		0.80	
 Mic.7:19#13	N-APN	βάθος		0.80	
 Mic.7:20#4	T-DSM	ὁ		0.80	

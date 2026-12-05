@@ -55,7 +55,7 @@ Psa.85:5#9	A-DPM	πᾶς		0.80
 Psa.85:5#10	T-DPM	ὁ		0.80	
 Psa.85:5#11	V-PMP-DPM	ἐπικαλέω		0.80	
 Psa.85:6#1	V-ADM-2S	ἐνωτίζομαι		0.80	
-Psa.85:6#7	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.85:6#7	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.85:8#12	T-APN	ὁ		0.80	
 Psa.85:8#13	N-APN	ἔργον		0.80	
 Psa.85:9#1	A-NPN	πᾶς		0.80	

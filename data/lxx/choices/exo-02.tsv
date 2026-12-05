@@ -77,7 +77,7 @@ Exo.6:16#2	D-NPN	οὗτος		0.80
 Exo.6:16#3	T-NPN	ὁ		0.80	
 Exo.6:16#4	N-NPN	ὄνομα		0.80	
 Exo.6:16#7	N-GSM	Λευΐ		0.80	
-Exo.6:16#9	N-APF	συγγένεια	guess	0.40	guess: the model chose outside the candidates
+Exo.6:16#9	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.6:16#10	P-GPM	αὐτός		0.80	
 Exo.6:16#11	N-NSM	Γεδσών		0.80	
 Exo.6:16#13	N-NSM	Καάθ		0.80	

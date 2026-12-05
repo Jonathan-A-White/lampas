@@ -2,7 +2,7 @@ ref	parsing	lemma	mark	confidence	note
 Lev.6:1#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.6:2#1	N-NSF	ψυχή		0.80	
 Lev.6:2#5	V-2AAP-NSM	παρεῖδω	unsure	0.50	model: unsure
-Lev.6:2#6	V-2AAS-3S	παρεῖδω	guess	0.40	guess: the model chose outside the candidates
+Lev.6:2#6	V-2AAS-3S	παρεῖδω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Lev.6:2#11	V-ADS-3S	ψεύδομαι		0.80	
 Lev.6:2#12	T-APN	ὁ		0.80	
 Lev.6:2#15	ADV	πλησίον		0.80	
@@ -615,7 +615,7 @@ Lev.8:25#26	N-ASN	στέαρ		0.80
 Lev.8:25#27	T-ASN	ὁ		0.80	
 Lev.8:25#29	P-GPM	αὐτός		0.80	
 Lev.8:26#3	T-GSN	ὁ		0.80	
-Lev.8:26#4	N-GSN	κανοῦν	guess	0.40	guess: the model chose outside the candidates
+Lev.8:26#4	N-GSN	κανοῦν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Lev.8:26#7	T-GSN	ὁ		0.80	
 Lev.8:26#8	V-PAP-GSN	εἰμί		0.80	
 Lev.8:26#14	A-ASM	ἄζυμος		0.80	

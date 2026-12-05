@@ -552,7 +552,7 @@ Jdg.3:28#23	PREP	ὀπίσω		0.80
 Jdg.3:28#24	P-GSM	αὐτός		0.80	
 Jdg.3:28#26	V-2AMI-3P	προκαταλαμβάνω		0.80	
 Jdg.3:28#29	T-GSM	ὁ		0.80	
-Jdg.3:28#30	N-GSM	Ἰορδάνης	guess	0.40	guess: the model answered with no candidates
+Jdg.3:28#30	N-GSM	Ἰορδάνης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.3:29#11	N-APF	χιλιάς		0.80	
 Jdg.3:29#13	A-ASN	πᾶς		0.80	
 Jdg.3:29#14	A-ASN	λιπαρός		0.80	

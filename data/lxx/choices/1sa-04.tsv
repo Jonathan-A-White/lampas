@@ -30,7 +30,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:4#10	N-DPN	Γάλγαλα		0.80	
 1Sa.15:4#11	A-APF	τετρακόσιοι		0.80	
 1Sa.15:4#12	N-APF	χιλιάς		0.80	
-1Sa.15:4#16	N-ASM	Ἰούδας	guess	0.40	guess: the model answered with no candidates
+1Sa.15:4#16	N-ASM	Ἰούδας	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.15:4#18	N-APF	χιλιάς		0.80	
 1Sa.15:5#3	N-NSM	Σαούλ		0.80	
 1Sa.15:5#7	N-GSM	Ἀμαλήκ		0.80	
@@ -40,7 +40,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:6#9	V-AAM-2S	ἐκκλίνω		0.80	
 1Sa.15:6#11	A-GSN	μέσος		0.80	
 1Sa.15:6#12	T-GSM	ὁ		0.80	
-1Sa.15:6#13	N-GSM	Ἀμαληκείτης	guess	0.40	guess: the model answered with no candidates
+1Sa.15:6#13	N-GSM	Ἀμαληκείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.15:6#15	V-2AAS-1S	προστίθημι		0.80	
 1Sa.15:6#18	P-GSM	αὐτός		0.80	
 1Sa.15:6#22	N-ASN	ἔλεος		0.80	

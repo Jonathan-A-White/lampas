@@ -145,7 +145,7 @@ Rut.2:6#4	N-NSN	παιδάριον		0.80
 Rut.2:6#5	T-NSN	ὁ		0.80	
 Rut.2:6#6	V-2RAP-NSN	ἐφίστημι		0.80	
 Rut.2:6#13	N-NSF	παῖς	guess	0.40	guess: the model chose outside the candidates
-Rut.2:6#15	N-NSF	Μωαβεῖτις	guess	0.40	guess: the model answered with no candidates
+Rut.2:6#15	N-NSF	Μωαβεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Rut.2:6#20	N-GSF	Νωεμείν	guess	0.40	guess: the model answered with no candidates
 Rut.2:6#23	N-GSM	Μωάβ		0.80	
 Rut.2:7#3	V-AAS-1S	συλλέγω	unsure	0.50	model: unsure
@@ -380,7 +380,7 @@ Rut.4:5#6	T-GSN	ὁ		0.80
 Rut.4:5#7	V-ADN	κτάομαι		0.80	
 Rut.4:5#13	N-GSF	Νωεμείν	guess	0.40	guess: the model answered with no candidates
 Rut.4:5#16	N-GSF	Ῥούθ		0.80	
-Rut.4:5#18	N-GSF	Μωαβεῖτις	guess	0.40	guess: the model answered with no candidates
+Rut.4:5#18	N-GSF	Μωαβεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Rut.4:5#20	T-GSM	ὁ		0.80	
 Rut.4:5#21	V-RAP-GSM	θνῄσκω		0.80	
 Rut.4:5#24	V-ADN	κτάομαι		0.80	
@@ -439,7 +439,7 @@ Rut.4:9#26	T-DSM	ὁ		0.80
 Rut.4:9#27	N-DSM	Μααλών		0.80	
 Rut.4:9#30	N-GSF	Νωεμείν	guess	0.40	guess: the model answered with no candidates
 Rut.4:10#3	N-ASF	Ῥούθ		0.80	
-Rut.4:10#5	N-ASF	Μωαβεῖτις	guess	0.40	guess: the model answered with no candidates
+Rut.4:10#5	N-ASF	Μωαβεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Rut.4:10#8	N-GSM	Μααλών		0.80	
 Rut.4:10#9	V-RNI-1S	κτάομαι		0.80	
 Rut.4:10#10	F-1DSM	ἐμαυτοῦ		0.80	

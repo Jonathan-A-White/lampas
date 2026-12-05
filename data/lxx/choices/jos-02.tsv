@@ -203,7 +203,7 @@ Jos.9:11#8	T-NPN	ὁ		0.80
 Jos.9:11#9	N-NPN	σανδάλιον		0.80	
 Jos.9:11#10	P-GPM	αὐτός		0.80	
 Jos.9:11#11	A-NPN	παλαιός	guess	0.40	guess: the model chose outside the candidates
-Jos.9:11#13	V-RPP-NPN	καταπελματόω	guess	0.40	guess: the model answered with no candidates
+Jos.9:11#13	V-RPP-NPN	καταπελματόω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.9:11#17	P-GPM	αὐτός		0.80	
 Jos.9:11#19	T-NPN	ὁ		0.80	
 Jos.9:11#20	N-NPN	ἱμάτιον		0.80	
@@ -223,7 +223,7 @@ Jos.9:13#8	N-ASM	Χορραῖος		0.80
 Jos.9:13#17	V-2AMS-1S	διατίθημι	guess	0.40	guess: the model chose outside the candidates
 Jos.9:14#13	ADV-I	πόθεν		0.80	
 Jos.9:14#16	ADV-I	πόθεν		0.80	
-Jos.9:14#17	V-2RAI-2P	παραγίνομαι	guess	0.40	guess: the model answered with no candidates
+Jos.9:14#17	V-2RAI-2P	παραγίνομαι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.9:15#9	N-NPM	παῖς		0.80	
 Jos.9:15#19	T-ASN	ὁ		0.80	
 Jos.9:15#20	N-ASN	ὄνομα		0.80	
@@ -563,7 +563,7 @@ Jos.11:3#12	N-APM	Ἀμορραῖος	guess	0.40	guess: the model answered with
 Jos.11:3#14	N-APM	Εὑαῖος		0.80	
 Jos.11:3#16	N-APM	Ἰεβουσαῖος		0.80	
 Jos.11:3#18	N-APM	Φερεζαῖος		0.80	
-Jos.11:3#25	N-APM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
+Jos.11:3#25	N-APM	Χετταῖος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.11:4#2	V-2AAI-3P	ἐξέρχομαι		0.80	
 Jos.11:4#7	P-GPM	αὐτός		0.80	
 Jos.11:4#9	P-GPM	αὐτός		0.80	

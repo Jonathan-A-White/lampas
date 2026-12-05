@@ -597,7 +597,7 @@ Exo.29:22#30	P-GPM	αὐτός		0.80
 Exo.29:23#7	N-ASN	λάγανον		0.80	
 Exo.29:23#8	A-ASN	εἷς		0.80	
 Exo.29:23#10	T-GSN	ὁ		0.80	
-Exo.29:23#11	N-GSN	κανοῦν	guess	0.40	guess: the model chose outside the candidates
+Exo.29:23#11	N-GSN	κανοῦν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.29:23#12	T-GPN	ὁ		0.80	
 Exo.29:23#13	A-GPN	ἄζυμος		0.80	
 Exo.29:23#14	T-GPN	ὁ		0.80	

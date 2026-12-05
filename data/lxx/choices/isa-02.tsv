@@ -3,9 +3,9 @@ Isa.7:1#6	N-GSM	Ἀχάζ		0.80
 Isa.7:1#7	T-GSM	ὁ		0.80	
 Isa.7:1#8	N-GSM	Ἰωάθαμ		0.80	
 Isa.7:1#13	N-GSM	Ἰούδας		0.80	
-Isa.7:1#15	N-NSM	Ῥασσών	guess	0.40	guess: the model chose outside the candidates
+Isa.7:1#15	N-NSM	Ῥασσών	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.7:1#17	N-GSM	Ἀράμ		0.80	
-Isa.7:1#19	N-NSM	Φακεέ	guess	0.40	guess: the model answered with no candidates
+Isa.7:1#19	N-NSM	Φακεέ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.7:1#21	N-GSM	Ῥομελιά		0.80	
 Isa.7:1#23	N-GSM	Ἰσραήλ		0.80	
 Isa.7:1#25	N-ASF	Ἱερουσαλήμ		0.80	
@@ -27,7 +27,7 @@ Isa.7:4#24	CONJ	ὅταν		0.80
 Isa.7:5#4	T-GSM	ὁ		0.80	
 Isa.7:5#5	N-GSM	Ἀράμ		0.80	
 Isa.7:5#9	T-GSM	ὁ		0.80	
-Isa.7:5#10	N-GSM	Ῥομελιά	guess	0.40	guess: the model answered with no candidates
+Isa.7:5#10	N-GSM	Ῥομελιά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.7:5#14	A-ASF	πονηρός		0.80	
 Isa.7:6#4	N-ASF	Ἰουδαία		0.80	
 Isa.7:6#6	V-AAP-NPM	συλλαλέω		0.80	
@@ -37,13 +37,13 @@ Isa.7:6#17	N-GSM	Ταβεήλ		0.80
 Isa.7:7#1	D-APN	ὅδε, ἥδε		0.80	
 Isa.7:8#4	N-GSM	Ἀράμ		0.80	
 Isa.7:8#5	N-NSF	Δαμασκός		0.80	
-Isa.7:8#10	N-NSM	Ῥασσών	guess	0.40	guess: the model chose outside the candidates
+Isa.7:8#10	N-NSM	Ῥασσών	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.7:8#20	N-GSM	Ἐφραίμ		0.80	
 Isa.7:9#4	N-GSM	Ἐφραίμ		0.80	
 Isa.7:9#5	N-NSF	Σομορών		0.80	
 Isa.7:9#9	N-GSF	Σομορών		0.80	
 Isa.7:9#11	T-GSM	ὁ		0.80	
-Isa.7:9#12	N-GSM	Ῥομελιά	guess	0.40	guess: the model answered with no candidates
+Isa.7:9#12	N-GSM	Ῥομελιά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.7:10#5	T-DSM	ὁ		0.80	
 Isa.7:10#6	N-DSM	Ἀχάζ		0.80	
 Isa.7:11#2	F-2DSM	σεαυτοῦ		0.80	
@@ -149,7 +149,7 @@ Isa.8:6#13	V-PNP-ASN	πορεύομαι	guess	0.40	guess: the model chose outsid
 Isa.8:6#14	ADV	ἡσυχῇ		0.80	
 Isa.8:6#16	V-PNN	βούλομαι		0.80	
 Isa.8:6#18	N-ASM	Ῥασσών		0.80	
-Isa.8:6#22	N-GSM	Ῥομελιά	guess	0.40	guess: the model answered with no candidates
+Isa.8:6#22	N-GSM	Ῥομελιά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.8:7#2	D-ASN	οὗτος		0.80	
 Isa.8:7#8	T-ASN	ὁ		0.80	
 Isa.8:7#9	N-ASN	ὕδωρ, ὕδατος		0.80	
@@ -525,7 +525,7 @@ Isa.11:4#18	P-GSM	αὐτός		0.80
 Isa.11:5#4	V-RMP-NSM	ζώννυμι		0.80	
 Isa.11:5#7	P-GSM	αὐτός		0.80	
 Isa.11:5#10	V-RMP-NSM	εἴλω	unsure	0.50	model: unsure
-Isa.11:6#2	V-FPI-3S	συμβόσκω	guess	0.40	guess: the model answered with no candidates
+Isa.11:6#2	V-FPI-3S	συμβόσκω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.11:6#5	N-GSM	ἀρνός		0.80	
 Isa.11:6#7	N-NSF	πάρδαλις		0.80	
 Isa.11:6#8	V-FDI-3S	συναναπαύομαι		0.80	
@@ -569,7 +569,7 @@ Isa.11:11#25	T-GPM	ὁ		0.80
 Isa.11:11#26	N-GPM	Ἀσσύριοι		0.80	
 Isa.11:11#32	A-GSF	Βαβυλώνιος		0.80	
 Isa.11:11#34	N-GSF	Αἰθιοπία		0.80	
-Isa.11:11#37	N-GPM	Ἐλαμίτης	guess	0.40	guess: the model answered with no candidates
+Isa.11:11#37	N-GPM	Ἐλαμίτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.11:11#44	N-GSF	Ἀραβία		0.80	
 Isa.11:12#2	V-FAI-3S	αἴρω		0.80	
 Isa.11:12#3	N-ASN	σημεῖον		0.80	
@@ -650,7 +650,7 @@ Isa.13:8#20	T-ASN	ὁ		0.80
 Isa.13:8#21	N-ASN	πρόσωπον		0.80	
 Isa.13:8#22	P-GPM	αὐτός		0.80	
 Isa.13:9#6	A-NSF	ἀνίατος		0.80	
-Isa.13:10#8	N-NSM	Ὠρίων	guess	0.40	guess: the model chose outside the candidates
+Isa.13:10#8	N-NSM	Ὠρίων	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.13:10#15	T-ASN	ὁ		0.80	
 Isa.13:10#16	N-ASN	φῶς		0.80	
 Isa.13:10#29	T-ASN	ὁ		0.80	

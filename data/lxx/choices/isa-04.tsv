@@ -482,7 +482,7 @@ Isa.27:11#9	A-NSN	χλωρός		0.80
 Isa.27:11#11	T-ASN	ὁ		0.80	
 Isa.27:11#12	V-APN	ξηραίνω		0.80	
 Isa.27:11#13	N-VPF	γυνή	unsure	0.50	model: unsure
-Isa.27:11#16	N-GSF	θέα	guess	0.40	guess: the model chose outside the candidates
+Isa.27:11#16	N-GSF	θέα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.27:11#25	D-ASN	οὗτος		0.80	
 Isa.27:11#28	V-AAS-3S	οἰκτείρω		0.80	
 Isa.27:12#7	V-FAI-3S	συμφράσσω		0.80	
@@ -611,7 +611,7 @@ Isa.28:21#16	N-APN	ἔργον		0.80
 Isa.28:21#17	P-GSM	αὐτός		0.80	
 Isa.28:21#19	N-ASN	ἔργον		0.80	
 Isa.28:21#23	P-GSM	αὐτός		0.80	
-Isa.28:21#25	V-FDI-3S	χράομαι	guess	0.40	guess: the model chose outside the candidates
+Isa.28:21#25	V-FDI-3S	χράομαι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.28:21#29	P-GSM	αὐτός		0.80	
 Isa.28:21#30	A-NSF	ἀλλότριος		0.80	
 Isa.28:22#4	V-APO-2P	εὐφραίνω		0.80	

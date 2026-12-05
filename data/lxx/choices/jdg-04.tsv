@@ -184,7 +184,7 @@ Jdg.11:36#7	V-2AAI-2S	ἀνοίγω		0.80
 Jdg.11:36#8	T-ASN	ὁ		0.80	
 Jdg.11:36#9	N-ASN	στόμα		0.80	
 Jdg.11:36#33	N-GSM	Ἀμμών		0.80	
-Jdg.11:37#2	D-NSF	ὅδε, ἥδε	guess	0.40	guess: the model chose outside the candidates
+Jdg.11:37#2	D-NSF	ὅδε, ἥδε	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.11:37#16	V-AAM-2S	ἐάω		0.80	
 Jdg.11:37#25	T-APN	ὁ		0.80	
 Jdg.11:37#26	N-APN	ὄρος		0.80	
@@ -338,7 +338,7 @@ Jdg.13:7#31	N-GSF	γαστήρ		0.80
 Jdg.13:7#33	N-GSF	ἡμέρα		0.80	
 Jdg.13:7#35	P-GSM	αὐτός		0.80	
 Jdg.13:8#3	N-NSM	Μανῶε	guess	0.40	guess: the model answered with no candidates
-Jdg.13:8#11	N-VSM	Ἀδωναῖ	guess	0.40	guess: the model answered with no candidates
+Jdg.13:8#11	N-VSM	Ἀδωναῖ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.13:8#24	V-AAM-3S	συμβιβάζω		0.80	
 Jdg.13:8#26	I-ASN	τίς		0.80	
 Jdg.13:8#31	V-PPP-DSN	τίκτω		0.80	

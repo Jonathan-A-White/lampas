@@ -213,7 +213,7 @@ Exo.14:31#24	N-DSM	Μωϋσῆς, Μωσῆς		0.80
 Exo.14:31#25	T-DSM	ὁ		0.80	
 Exo.14:31#26	N-DSM	θεράπων		0.80	
 Exo.14:31#27	P-GSM	αὐτός		0.80	
-Exo.15:1#2	V-AAI-3S	ᾄδω	guess	0.40	guess: the model chose outside the candidates
+Exo.15:1#2	V-AAI-3S	ᾄδω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.15:1#7	N-GSM	Ἰσραήλ		0.80	
 Exo.15:1#16	V-AAS-1P	ᾄδω	guess	0.40	guess: the model answered with no candidates
 Exo.15:2#3	N-NSM	σκεπαστής		0.80	
@@ -298,7 +298,7 @@ Exo.15:22#20	N-APF	ἡμέρα		0.80
 Exo.15:22#27	N-ASN	ὕδωρ, ὕδατος		0.80	
 Exo.15:23#1	V-2AAI-3P	ἔρχομαι		0.80	
 Exo.15:23#4	N-ASF	Μερρά	unsure	0.50	model: unsure
-Exo.15:23#10	N-GSF	Μερρά	guess	0.40	guess: the model answered with no candidates
+Exo.15:23#10	N-GSF	Μερρά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.15:23#11	A-NSN	πικρός	guess	0.40	guess: the model chose outside the candidates
 Exo.15:23#15	D-ASN	οὗτος		0.80	
 Exo.15:23#17	T-ASN	ὁ		0.80	

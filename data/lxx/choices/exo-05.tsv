@@ -321,7 +321,7 @@ Exo.20:11#13	A-APN	πᾶς		0.80
 Exo.20:11#14	T-APN	ὁ		0.80	
 Exo.20:11#16	P-DPM	αὐτός	unsure	0.50	model: unsure
 Exo.20:11#24	D-ASN	οὗτος		0.80	
-Exo.20:12#15	V-2ADS-2S	γίνομαι	guess	0.40	guess: the model chose outside the candidates
+Exo.20:12#15	V-2ADS-2S	γίνομαι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.20:16#4	T-GSM	ὁ		0.80	
 Exo.20:16#5	ADV	πλησίον		0.80	
 Exo.20:17#5	T-GSM	ὁ		0.80	
@@ -376,7 +376,7 @@ Exo.20:24#35	V-FAI-1S	ἥκω		0.80
 Exo.20:25#3	N-ASN	θυσιαστήριον		0.80	
 Exo.20:25#11	A-APM	τμητός		0.80	
 Exo.20:25#12	T-ASN	ὁ		0.80	
-Exo.20:25#14	N-ASN	ἐγχειρίδιον	guess	0.40	guess: the model answered with no candidates
+Exo.20:25#14	N-ASN	ἐγχειρίδιον	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.20:25#16	V-RAI-2S	ἐπιβάλλω		0.80	
 Exo.20:26#2	V-FDI-2S	ἀναβαίνω	unsure	0.50	model: unsure
 Exo.20:26#6	T-ASN	ὁ		0.80	

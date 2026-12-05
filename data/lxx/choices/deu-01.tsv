@@ -14,7 +14,7 @@ Deu.1:2#8	N-ASN	Σηείρ		0.80
 Deu.1:2#10	N-NSM	Καδής	unsure	0.50	model: unsure
 Deu.1:2#11	N-GSF	Βαρνή	unsure	0.50	model: unsure
 Deu.1:3#4	T-DSN	ὁ		0.80	
-Deu.1:3#5	A-DSN	τεσσερακοστός	guess	0.40	guess: the model answered with no candidates
+Deu.1:3#5	A-DSN	τεσσαρακοστός		0.80	
 Deu.1:3#19	N-GSM	Ἰσραήλ		0.80	
 Deu.1:3#21	A-APN	πᾶς		0.80	
 Deu.1:3#22	K-APN	ὅσος		0.80	
