@@ -22,6 +22,7 @@ import { applyChanges } from '../../tests/support/settings';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { seedHisWords } from '../../tests/support/his-words';
 import { openSettingsGroup } from '../../tests/support/settings-pages';
+import { LONG_STEP_TEST_MS } from '../../tests/support/timeouts';
 import { waitForGrists, waitWhileChanging } from '../../tests/support/wait-progress';
 import { openTutor } from './open-tutor';
 import { openSettings } from '../../tests/unit/openSettings';
@@ -29,9 +30,9 @@ import { closeDatabase } from './close-database';
 
 const user = userEvent.setup();
 
-// The step that puts both dials back in the scenario 'English only hides both dials ...' takes 9-10 s on a calm host (Greek at Learning and Hebrew at Reading in Hebrew bring a run of writes, each
-// re-read by every live query drawn) and the step before it 4-5 s: a full-suite run on a loaded host multiplies that toward the preset's 40 s (mw-ar5k42b.36).
-vi.setConfig({ testTimeout: 90_000 });
+// The step that puts both dials back in the scenario 'English only hides both dials ...' takes 30 s on a calm host beside one other file (Greek at Learning and Hebrew at Reading in Hebrew bring a
+// run of writes, each re-read by every live query drawn) and the step before it 14 s: a full-suite run on a loaded host multiplies that past the 90 s this file had (mw-ar5k42b.36, mw-qtu3zvz.290).
+vi.setConfig({ testTimeout: LONG_STEP_TEST_MS });
 
 // jsdom draws no layout and has no scrollIntoView
 Element.prototype.scrollIntoView = function scrollIntoView() {};

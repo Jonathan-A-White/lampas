@@ -47,7 +47,12 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { GRAMMAR_TERM_ANSWER, makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { EVERY_BOOK_IDS, keepImport } from '../../tests/support/logos-import';
 import { sheetDepth } from '../../tests/support/sheet-history';
+import { LONG_STEP_TEST_MS } from '../../tests/support/timeouts';
 import { closeDatabase } from './close-database';
+
+// A step of 'no control of the word's sheet changes the page's address' taps every control of the sheets over a word, some hundred taps, each with its own waits: it outran the preset's 40 s in gate
+// part 6 under load and passed alone (mw-qtu3zvz.290). Its waits still fail after one ASYNC_WAIT_MS with nothing moving; this is the budget of a walk that is getting on.
+vi.setConfig({ testTimeout: LONG_STEP_TEST_MS });
 
 afterAll(async () => {
   cleanup();
