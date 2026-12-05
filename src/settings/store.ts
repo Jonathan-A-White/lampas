@@ -10,8 +10,16 @@ import type { SettingDef, SettingValue } from './define';
 // While readTogether runs, a setting is read from one copy of the settings table, taken once, instead of a db.settings.get each (mw-qtu3zvz.296).
 let together: Promise<Map<string, unknown>> | undefined;
 
-/** Runs `read`, whose getSetting calls all take their value from one read of the settings table: Settings has about 150 to make (the tutor's request, the screen's dependencies). A setting saved
- *  meanwhile (setSetting) ends the copy, so a read after it asks the store again. */
+// Any write to the table ends the copy, whoever makes it (a repository's own db.settings.put too), so a read after a write never sees the table as it was before.
+const forget = () => {
+  together = undefined;
+};
+db.settings.hook('creating', forget);
+db.settings.hook('updating', forget);
+db.settings.hook('deleting', forget);
+
+/** Runs `read`, whose getSetting calls all take their value from one read of the settings table: Settings has about 150 to make (the tutor's request, the screen's dependencies). A row written
+ *  meanwhile ends the copy, so a read after it asks the store again. */
 export async function readTogether<T>(read: () => Promise<T>): Promise<T> {
   if (together) return read();
   const mine = db.settings.toArray().then((rows) => new Map<string, unknown>(rows.map((r) => [r.key, r.value])));
@@ -21,12 +29,6 @@ export async function readTogether<T>(read: () => Promise<T>): Promise<T> {
   } finally {
     if (together === mine) together = undefined;
   }
-}
-
-/** Every row of the settings table: the copy readTogether holds while it runs, else a fresh read. */
-export async function settingRows(): Promise<{ key: string; value: unknown }[]> {
-  if (!together) return db.settings.toArray();
-  return [...(await together)].map(([key, value]) => ({ key, value }));
 }
 
 /** One row of the settings table, from the copy readTogether holds while it runs, else from the store: what a getter that is no declared setting calls instead of db.settings.get. */
@@ -46,7 +48,6 @@ export async function getSetting<T extends SettingValue>(def: SettingDef<T>): Pr
 export async function setSetting<T extends SettingValue>(def: SettingDef<T>, value: T): Promise<void> {
   if (def.store) await def.store.write(String(value));
   else await db.settings.put({ key: def.key, value: String(value) });
-  together = undefined;
   announceSetting(def, value);
 }
 
