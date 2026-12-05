@@ -36,6 +36,7 @@
 //      (25); the first and second aorist optatives, the Septuagint's Aeolic -σαισαν and -οισαν among them (26).
 //      Story mw-u2w5klk.527: the verbs III of `paradigmReadings`: a stem in -η- that is a liquid or nasal verb's (οἰκτειρῆσαι, ἐξαμαρτῆσαι, αἰσθηθήσεται: `etaStemPresents`), a verb in -μαι or -ομαι whose future has -ησ- (ἐνκαθήσονται, οἰχήσεται),
 //      λανθάνω's λήσεται and the future perfect κεκλήσεται (13b); the perfect second person of a lengthened stem (ᾔτησαι, 25b) and of a dental (κεκόμισαι); and the aorist passive participle, feminine (ἀφορισθεῖσαι, 25c).
+//      Story mw-u2w5klk.539: the third plural in -οσαν of a verb whose stem is no New Testament form (παρενεβάλοσαν, ἐχέδοσαν, ἐπεδράμοσαν, κατέσθοσαν, ὑπερίπτοσαν) is paradigm reading 11c, one table (`OSAN_VERBS`) and one function (`osanReadings`).
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; `possessiveReadings`, in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
@@ -502,6 +503,47 @@ function compoundOf(lexicon: Lexicon, prefix: string, base: string): string | un
   return undefined;
 }
 
+/**
+ * The verbs whose third plural in -οσαν the New Testament and the parser lack (story mw-u2w5klk.539; bare present, the stem with its -οσαν or -σαν, the parsing): the second aorists of SECOND_AORIST_STEMS' active
+ * verbs (not λέγω's and ὁράω's: εἴποσαν and ἴδοσαν are read by their respellings, whose lemmas are the lexicon's own) and δίδωμι's δο-σαν, τρέχω's δραμ-οσαν; the imperfects of ἐσθίω (ἔσθον) and ῥίπτω. One table, one rule (`osanReadings`), for παρενεβάλοσαν, ἐχέδοσαν, ἐπεδράμοσαν, κατέσθοσαν and ὑπερίπτοσαν.
+ */
+const OSAN_VERBS: ReadonlyArray<readonly [string, string, string]> = [
+  ...SECOND_AORIST_STEMS.filter(([lemma]) => !['γινομαι', 'λεγω', 'οραω'].includes(lemma)).map(([lemma, stem]) => [lemma, `${stem}οσαν`, 'V-2AAI-3P'] as const),
+  ['διδωμι', 'δοσαν', 'V-2AAI-3P'], ['τρεχω', 'δραμοσαν', 'V-2AAI-3P'], ['εσθιω', 'εσθοσαν', 'V-IAI-3P'], ['ριπτω', 'ριπτοσαν', 'V-IAI-3P'],
+];
+
+/** The prepositions a compound's prefix is: a verb the lexicon has no compound of with one of these is read as the simple verb (ὑπερ-ῥίπτω, which TBESG lacks, as ῥίπτω). */
+const VERB_PREFIXES = new Set(['υπερ', 'περι', 'παρα', 'προσ', 'προ', 'κατα', 'μετα', 'αντι', 'υπο', 'επι', 'απο', 'δια', 'εισ', 'εκ', 'εξ', 'εν', 'συν', 'ανα', 'αμφι']);
+
+/**
+ * The readings of a bare form in -οσαν from `OSAN_VERBS`: what stands before the tail is the augment (ε), a prefix, or a prefix and the augment (παρεν-ε-βαλοσαν); the prefix is joined to the verb as
+ * compoundBares does, with its lost vowel back (ἐπ-: ἐπι-) and ἐχ- for ἐκ-. A verb in ῥ- after a prefix in -ρ is written with the ρ once (ὑπερ-ίπτοσαν): only that spelling is read as the simple verb when the
+ * lexicon has no compound. The compound must be a verb TBESG has; the simple verb is read when the form has no prefix.
+ */
+function osanReadings(bare: string, lexicon: Lexicon): Array<{ lemma: string; morph: string }> {
+  const out: Array<{ lemma: string; morph: string }> = [];
+  if (!bare.endsWith('οσαν')) return out;
+  for (const [verb, tail, morph] of OSAN_VERBS) {
+    for (const t of verb.startsWith('ρ') ? [tail, tail.slice(1)] : [tail]) {
+      const fused = t !== tail;
+      if (!bare.endsWith(t)) continue;
+      const head = bare.slice(0, -t.length);
+      if (fused && !head.endsWith('ρ')) continue;
+      for (const prefix of new Set([head, head.endsWith('ε') ? head.slice(0, -1) : head])) {
+        let lemma: string | undefined;
+        if (prefix === '') lemma = fused ? undefined : verbOf(lexicon, verb);
+        else if (prefix.length > 1) {
+          const prefixes = [prefix, ...['α', 'ο', 'ι', 'ε'].map((v) => `${prefix}${v}`), ...(prefix.endsWith('χ') ? [`${prefix.slice(0, -1)}κ`] : [])];
+          for (const p of prefixes) for (const joined of compoundBares(p, verb)) lemma ??= verbOf(lexicon, joined);
+          if (!lemma && fused && VERB_PREFIXES.has(prefix)) lemma = verbOf(lexicon, verb);
+        }
+        if (lemma && !out.some((o) => o.lemma === lemma && o.morph === morph)) out.push({ lemma, morph });
+      }
+    }
+  }
+  return out;
+}
+
 /** The nth reading of a verb TBESG has with these bare letters, as its NFC lemma; undefined when TBESG has no such verb. */
 const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.get(bare)?.find(isVerbEntry)?.lemma;
 
@@ -776,6 +818,8 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       }
     }
   }
+  // 11c. the third plural in -οσαν (the -ον of the second aorist or the imperfect with the third person's -σαν) of a verb whose stem the rules cannot guess, in a compound too (story mw-u2w5klk.539)
+  for (const r of osanReadings(bare, lexicon)) offer(r.lemma, r.morph);
   // 12. the first aorist middle imperative second plural of a verb in -ομαι (ἐπιμαρτύρασθε)
   if (bare.endsWith('ασθε')) offer(verbOf(lexicon, `${bare.slice(0, -4)}ομαι`), 'V-AMM-2P');
   // 13. the future passive of a verb TBESG has (story mw-u2w5klk.414): the second future (-ήσομαι, ἀποστραφήσομαι, διαρπαγήσονται; TAGNT's V-2FPI) beside the first (-θήσομαι, V-FPI), from the aorist passive's stem;
