@@ -1,5 +1,5 @@
 ref	parsing	lemma	mark	confidence	note
-Pro.1:1#2	N-GSM	Σαλωμών	guess	0.40	guess: the model chose outside the candidates
+Pro.1:1#2	N-GSM	Σολομών, Σαλωμών		0.80	
 Pro.1:1#4	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Pro.1:1#8	N-DSM	Ἰσραήλ		0.80	
 Pro.1:3#10	N-ASN	κρίμα		0.80	
