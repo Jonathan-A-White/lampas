@@ -264,7 +264,7 @@ Exo.15:14#8	N-GSM	Φυλιστιείμ	unsure	0.50	model: unsure
 Exo.15:15#2	V-AAI-3P	σπεύδω		0.80	
 Exo.15:15#4	N-GSM	Ἐδώμ		0.80	
 Exo.15:15#6	N-NPM	ἄρχων		0.80	
-Exo.15:15#7	N-GPM	Μωαβίτης	guess	0.40	guess: the model answered with no candidates
+Exo.15:15#7	N-GPM	Μωαβείτης		0.80	
 Exo.15:15#11	V-2API-3P	τήκω		0.80	
 Exo.15:15#15	N-ASF	Χαναάν	unsure	0.50	model: unsure
 Exo.15:16#1	V-2AAO-3S	ἐπιπίπτω		0.80	
@@ -471,7 +471,7 @@ Exo.16:23#28	V-PAM-2P	ἕψω		0.80
 Exo.16:23#30	A-ASN	πᾶς		0.80	
 Exo.16:23#31	T-ASN	ὁ		0.80	
 Exo.16:23#32	V-PAP-ASN	πλεονάζω		0.80	
-Exo.16:23#33	V-2AAM-2P	καταλείπω	guess	0.40	guess: the model chose outside the candidates
+Exo.16:23#33	V-2AAM-2P	καταλείπω		0.80	
 Exo.16:23#34	P-ASN	αὐτός		0.80	
 Exo.16:23#38	T-ASN	ὁ		0.80	
 Exo.16:24#2	V-2AAI-3P	καταλείπω		0.80	
@@ -503,7 +503,7 @@ Exo.16:31#16	A-NSN	λευκός		0.80
 Exo.16:31#17	T-NSN	ὁ		0.80	
 Exo.16:31#19	N-NSN	γεῦμα		0.80	
 Exo.16:31#20	P-GSN	αὐτός		0.80	
-Exo.16:31#22	N-NSF	ἐγκρίς	guess	0.40	guess: the model answered with no candidates
+Exo.16:31#22	N-NSF	ἐγκρίς		0.80	
 Exo.16:31#24	N-DSN	μέλι		0.80	
 Exo.16:32#4	D-NSN	οὗτος		0.80	
 Exo.16:32#5	T-NSN	ὁ		0.80	
@@ -535,7 +535,7 @@ Exo.16:35#6	T-ASN	ὁ		0.80
 Exo.16:35#7	N-ASN	μάν		0.80	
 Exo.16:35#8	N-APN	ἔτος		0.80	
 Exo.16:35#11	V-2AAI-3P	ἔρχομαι		0.80	
-Exo.16:35#15	V-AAI-3P	φαγεῖν	guess	0.40	guess: the model answered with no candidates
+Exo.16:35#15	V-AAI-3P	φαγεῖν		0.80	
 Exo.16:35#16	T-ASN	ὁ		0.80	
 Exo.16:35#17	N-ASN	μάν		0.80	
 Exo.16:35#21	N-ASN	μέρος		0.80	
@@ -544,14 +544,14 @@ Exo.16:36#3	N-NSN	γομόρ		0.80
 Exo.16:36#4	T-NSN	ὁ		0.80	
 Exo.16:36#5	A-NSN	δέκατος		0.80	
 Exo.16:36#6	T-GPN	ὁ		0.80	
-Exo.16:36#7	A-GPN	τρεῖς, τρία	guess	0.40	guess: the model chose outside the candidates
+Exo.16:36#7	A-GPN	τρεῖς, τρία		0.80	
 Exo.16:36#8	N-GPN	μέτρον		0.80	
 Exo.17:1#2	V-AAI-3S	ἀπαίρω		0.80	
 Exo.17:1#6	N-GSM	Ἰσραήλ		0.80	
 Exo.17:1#10	N-GSF	Σείν		0.80	
 Exo.17:1#13	P-GPM	αὐτός		0.80	
 Exo.17:1#18	V-2AAI-3P	παρεμβάλλω	guess	0.40	guess: the model answered with no candidates
-Exo.17:1#20	N-DSF	Ῥαφιδείν	guess	0.40	guess: the model answered with no candidates
+Exo.17:1#20	N-DSF	Ῥαφιδείν		0.80	
 Exo.17:1#24	N-NSN	ὕδωρ, ὕδατος		0.80	
 Exo.17:2#2	V-IPI-3S	λοιδορέω	unsure	0.50	model: unsure
 Exo.17:2#6	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
@@ -592,7 +592,7 @@ Exo.17:7#16	N-GSM	Ἰσραήλ		0.80
 Exo.17:7#19	T-ASN	ὁ		0.80	
 Exo.17:8#3	N-NSM	Ἀμαλήκ		0.80	
 Exo.17:8#6	N-ASM	Ἰσραήλ	unsure	0.50	model: unsure
-Exo.17:8#8	N-DSF	Ῥαφιδείν	guess	0.40	guess: the model answered with no candidates
+Exo.17:8#8	N-DSF	Ῥαφιδείν		0.80	
 Exo.17:9#4	T-DSM	ὁ		0.80	
 Exo.17:9#5	N-DSM	Ἰησοῦς		0.80	
 Exo.17:9#6	V-AAM-2S	ἐπιλέγω		0.80	

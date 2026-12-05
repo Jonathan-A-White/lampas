@@ -80,7 +80,7 @@ Exo.27:12#17	P-GPN	αὐτός		0.80
 Exo.27:13#2	N-NSN	εὖρος		0.80	
 Exo.27:13#5	T-NSN	ὁ	unsure	0.50	model: unsure
 Exo.27:13#8	N-NPN	ἱστίον		0.80	
-Exo.27:13#9	A-NUI	πεντήκοντα	guess	0.40	guess: the model answered with no candidates
+Exo.27:13#9	A-NUI	πεντήκοντα		0.80	
 Exo.27:13#10	N-GPM	πῆχυς		0.80	
 Exo.27:13#11	N-NPM	στῦλος		0.80	
 Exo.27:13#12	P-GPN	αὐτός		0.80	

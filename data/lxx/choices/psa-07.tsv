@@ -81,7 +81,7 @@ Psa.76:9#5	T-ASN	ὁ		0.80
 Psa.76:9#6	N-ASN	ἔλεος		0.80	
 Psa.76:10#2	V-FDI-3S	ἐπιλανθάνομαι	guess	0.40	guess: the model chose outside the candidates
 Psa.76:10#3	T-GSN	ὁ		0.80	
-Psa.76:10#4	V-AAN	οἰκτείρω	guess	0.40	guess: the model answered with no candidates
+Psa.76:10#4	V-AAN	οἰκτείρω		0.80	
 Psa.76:10#8	V-FAI-3S	συνέχω		0.80	
 Psa.76:10#11	P-GSM	αὐτός		0.80	
 Psa.76:10#15	P-GSM	αὐτός		0.80	
@@ -411,7 +411,7 @@ Psa.78:6#16	N-ASN	ὄνομα		0.80
 Psa.78:6#19	V-AMI-3P	ἐπικαλέω		0.80	
 Psa.78:7#8	P-GSM	αὐτός		0.80	
 Psa.78:8#6	ADV	ταχύ		0.80	
-Psa.78:8#7	V-2AAM-3P	προκαταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Psa.78:8#7	V-2AAM-3P	προκαταλαμβάνω		0.80	
 Psa.78:8#13	V-AAI-1P	πτωχεύω		0.80	
 Psa.78:10#11	P-GPM	αὐτός		0.80	
 Psa.78:10#28	T-GSN	ὁ		0.80	
@@ -480,7 +480,7 @@ Psa.79:15#7	V-AAM-2S	ἐπιβλέπω		0.80
 Psa.79:15#11	V-2AAM-2S	εἴδω		0.80	
 Psa.79:16#14	V-AAI-2S	κραταιόω		0.80	
 Psa.79:16#15	F-2DSM	σεαυτοῦ		0.80	
-Psa.79:17#1	V-RPP-NSF	ἐμπυρίζω	guess	0.40	guess: the model answered with no candidates
+Psa.79:17#1	V-RPP-NSF	ἐμπυρίζω		0.80	
 Psa.79:17#4	V-RPP-NSF	ἀνασκάπτω	guess	0.40	guess: the model answered with no candidates
 Psa.79:18#14	V-AAI-2S	κραταιόω		0.80	
 Psa.79:18#15	F-2DSM	σεαυτοῦ		0.80	
@@ -596,10 +596,10 @@ Psa.82:6#7	P-ASN	αὐτός		0.80
 Psa.82:6#11	V-2AMI-3P	διατίθημι		0.80	
 Psa.82:7#1	T-NPN	ὁ		0.80	
 Psa.82:7#2	N-NPN	σκήνωμα		0.80	
-Psa.82:7#7	N-NPM	Ἰσμαηλίτης	guess	0.40	guess: the model answered with no candidates
+Psa.82:7#7	N-NPM	Ἰσμαηλείτης		0.80	
 Psa.82:7#8	N-NSM	Μωάβ		0.80	
 Psa.82:7#11	N-NPM	Ἁγγαρηνός	guess	0.40	guess: the model chose outside the candidates
-Psa.82:8#1	N-NSM	Ναιβάλ	guess	0.40	guess: the model answered with no candidates
+Psa.82:8#1	N-NSM	Ναιβάλ		0.80	
 Psa.82:8#3	N-NSM	Ἀμμών		0.80	
 Psa.82:8#5	N-NSM	Ἀμαλήκ		0.80	
 Psa.82:8#7	A-NPM	ἀλλόφυλος		0.80	
@@ -615,7 +615,7 @@ Psa.82:10#2	P-DPM	αὐτός		0.80
 Psa.82:10#5	N-DSF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
 Psa.82:10#7	T-DSM	ὁ		0.80	
 Psa.82:10#8	N-DSM	Σεισαρά		0.80	
-Psa.82:10#15	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
+Psa.82:10#15	N-GSM	Κεισών		0.80	
 Psa.82:11#1	V-API-3P	ἐξολοθρεύω		0.80	
 Psa.82:11#3	N-DSF	Ἀενδώρ	unsure	0.50	model: unsure
 Psa.82:11#6	N-NSF	κόπρος		0.80	

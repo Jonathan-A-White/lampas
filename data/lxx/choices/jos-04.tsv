@@ -99,7 +99,7 @@ Jos.17:3#14	D-NPN	οὗτος		0.80
 Jos.17:3#15	T-NPN	ὁ		0.80	
 Jos.17:3#16	N-NPN	ὄνομα		0.80	
 Jos.17:3#19	N-GSM	Σαλπαάδ		0.80	
-Jos.17:3#20	N-NSF	Μααλά	guess	0.40	guess: the model answered with no candidates
+Jos.17:3#20	N-NSF	Μααλά		0.80	
 Jos.17:3#22	N-NSF	Νουά		0.80	
 Jos.17:3#24	N-NSF	Ἑγλά		0.80	
 Jos.17:3#26	N-NSF	Μελχά		0.80	
@@ -216,7 +216,7 @@ Jos.17:18#16	CONJ	ὅταν		0.80
 Jos.17:18#22	A-NSM	ἐπίλεκτος		0.80	
 Jos.17:18#24	P-DSM	αὐτός		0.80	
 Jos.17:18#28	P-GSM	αὐτός		0.80	
-Jos.18:1#2	V-API-3S	ἐξεκκλησιάζω	guess	0.40	guess: the model chose outside the candidates
+Jos.18:1#2	V-API-3S	ἐξεκκλησιάζω		0.80	
 Jos.18:1#6	N-GSM	Ἰσραήλ		0.80	
 Jos.18:1#8	N-ASM	Σηλώ		0.80	
 Jos.18:1#10	V-AAI-3P	πήσσω		0.80	
@@ -251,7 +251,7 @@ Jos.18:7#27	P-GPM	αὐτός		0.80
 Jos.18:7#35	P-DPM	αὐτός		0.80	
 Jos.18:8#28	V-FAI-1S	ἐκφέρω		0.80	
 Jos.18:8#34	N-DSM	Σηλώ		0.80	
-Jos.18:9#8	V-2AAI-3P	ὁράω	guess	0.40	guess: the model answered with no candidates
+Jos.18:9#8	V-2AAI-3P	ὁράω		0.80	
 Jos.18:9#14	N-APF	πόλις		0.80	
 Jos.18:9#18	N-ASN	βιβλίον		0.80	
 Jos.18:10#2	V-2AAI-3S	ἐμβάλλω		0.80	
@@ -275,7 +275,7 @@ Jos.18:12#16	N-GSF	Ἱεριχώ		0.80
 Jos.18:12#22	T-ASN	ὁ		0.80	
 Jos.18:12#23	N-ASN	ὄρος		0.80	
 Jos.18:12#29	P-GSN	αὐτός	unsure	0.50	model: unsure
-Jos.18:12#32	N-NSF	Μαβδαρεῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.18:12#32	N-NSF	Μαβδαρεῖτις		0.80	
 Jos.18:12#33	N-GSM	Βαιθών		0.80	
 Jos.18:13#4	T-NPN	ὁ		0.80	
 Jos.18:13#5	N-NPN	ὅριον		0.80	
@@ -299,7 +299,7 @@ Jos.18:14#20	N-ASN	πρόσωπον		0.80
 Jos.18:14#21	N-GSF	Βαιθωρών		0.80	
 Jos.18:14#25	P-GSN	αὐτός	unsure	0.50	model: unsure
 Jos.18:14#29	N-ASF	Καριαθβάαλ		0.80	
-Jos.18:14#32	N-NSF	Καριαθιαρείν	guess	0.40	guess: the model answered with no candidates
+Jos.18:14#32	N-NSF	Καριαθιαρείν		0.80	
 Jos.18:14#33	N-NSF	πόλις		0.80	
 Jos.18:14#35	N-GSM	Ἰούδας		0.80	
 Jos.18:14#36	D-NSN	οὗτος		0.80	
@@ -310,7 +310,7 @@ Jos.18:15#2	N-NSN	μέρος	unsure	0.50	model: unsure
 Jos.18:15#3	T-NSN	ὁ	unsure	0.50	model: unsure
 Jos.18:15#8	N-GSF	Καριαθβάαλ		0.80	
 Jos.18:15#11	N-NPN	ὅριον		0.80	
-Jos.18:15#13	N-ASM	Γασείν	guess	0.40	guess: the model answered with no candidates
+Jos.18:15#13	N-ASM	Γασείν		0.80	
 Jos.18:15#17	N-GSM	Ναφθώ		0.80	
 Jos.18:16#3	T-NPN	ὁ		0.80	
 Jos.18:16#4	N-NPN	ὅριον		0.80	
@@ -319,15 +319,15 @@ Jos.18:16#10	N-ASN	πρόσωπον		0.80
 Jos.18:16#11	N-GSF	νάπη		0.80	
 Jos.18:16#12	N-GSM	Σοννάμ		0.80	
 Jos.18:16#13	R-NSN	ὅς, ἥ		0.80	
-Jos.18:16#17	N-GSM	Ἐμεκραφαείν	guess	0.40	guess: the model answered with no candidates
-Jos.18:16#22	N-NSF	Γαίεννα	guess	0.40	guess: the model answered with no candidates
+Jos.18:16#17	N-GSM	Ἐμεκραφαείν		0.80	
+Jos.18:16#22	N-NSF	Γαίεννα		0.80	
 Jos.18:16#25	N-GSF	Ἰεβουσαί	unsure	0.50	model: unsure
 Jos.18:16#27	N-GSM	λίψ	guess	0.40	guess: the model answered with no candidates
 Jos.18:16#31	N-GSM	Ῥωγήλ		0.80	
 Jos.18:17#5	N-GSM	Βαιθσάμυς		0.80	
 Jos.18:17#9	N-ASF	Γαλιαώθ		0.80	
 Jos.18:17#10	R-NSF	ὅς, ἥ		0.80	
-Jos.18:17#15	N-GSM	Αἰθαμείν	guess	0.40	guess: the model answered with no candidates
+Jos.18:17#15	N-GSM	Αἰθαμείν		0.80	
 Jos.18:17#22	N-GSM	Ῥουβήν		0.80	
 Jos.18:18#5	N-GSM	Βαιθαραβά		0.80	
 Jos.18:19#2	T-APN	ὁ		0.80	
@@ -348,11 +348,11 @@ Jos.18:21#7	N-GSM	Βενιαμίν		0.80
 Jos.18:21#10	P-GPM	αὐτός		0.80	
 Jos.18:21#11	N-NSF	Ἱεριχώ		0.80	
 Jos.18:21#13	N-NSM	Βεθεγαιώ		0.80	
-Jos.18:21#15	N-NSM	Ἀμεκασείς	guess	0.40	guess: the model answered with no candidates
+Jos.18:21#15	N-NSM	Ἀμεκασείς		0.80	
 Jos.18:22#2	N-NSM	Βαιθαβαρά		0.80	
 Jos.18:22#4	N-NSM	Σαρά		0.80	
 Jos.18:22#6	N-NSM	Βησανά	guess	0.40	guess: the model answered with no candidates
-Jos.18:23#2	N-NSM	Αἰείν	guess	0.40	guess: the model answered with no candidates
+Jos.18:23#2	N-NSM	Αἰείν		0.80	
 Jos.18:23#4	N-NSM	Φαρά		0.80	
 Jos.18:23#6	N-NSM	Ἰεφραθά		0.80	
 Jos.18:24#2	N-NSM	Καραφά		0.80	
@@ -361,7 +361,7 @@ Jos.18:24#6	N-NSM	Μονεί		0.80
 Jos.18:24#8	N-NSM	Γάβαα	guess	0.40	guess: the model answered with no candidates
 Jos.18:24#9	N-NPF	πόλις		0.80	
 Jos.18:24#15	P-GPF	αὐτός		0.80	
-Jos.18:25#1	N-NSM	Γαβαών	guess	0.40	guess: the model answered with no candidates
+Jos.18:25#1	N-NSM	Γαβαών		0.80	
 Jos.18:25#3	N-NSF	Ῥαμᾶ		0.80	
 Jos.18:25#5	N-NSM	Βεηρωθά		0.80	
 Jos.18:26#2	N-NSM	Μασσημά		0.80	
@@ -372,7 +372,7 @@ Jos.18:27#4	N-NSM	Καφάν		0.80
 Jos.18:27#6	N-NSM	Νακάν		0.80	
 Jos.18:27#8	N-NSM	Σεληκάν		0.80	
 Jos.18:27#10	N-NSM	Θαρεηλά		0.80	
-Jos.18:28#2	N-NSF	Ἰεβούς	guess	0.40	guess: the model answered with no candidates
+Jos.18:28#2	N-NSF	Ἰεβούς		0.80	
 Jos.18:28#5	N-NSF	Ἱερουσαλήμ		0.80	
 Jos.18:28#7	N-NPF	πόλις	unsure	0.50	model: unsure
 Jos.18:28#9	N-NSM	Γαβαωθιαρείμ		0.80	
@@ -383,7 +383,7 @@ Jos.19:1#13	P-GPM	αὐτός		0.80
 Jos.19:1#15	A-ASN	μέσος		0.80	
 Jos.19:1#18	N-GSM	Ἰούδας		0.80	
 Jos.19:2#5	P-GPM	αὐτός		0.80	
-Jos.19:2#6	N-NSM	Βηρσάβεε	guess	0.40	guess: the model answered with no candidates
+Jos.19:2#6	N-NSM	Βηρσάβεε		0.80	
 Jos.19:2#8	N-NSM	Σάμαα	guess	0.40	guess: the model answered with no candidates
 Jos.19:2#10	N-NSM	Κωλαδάμ		0.80	
 Jos.19:3#2	N-NSM	Ἁρσωλά		0.80	
@@ -394,13 +394,13 @@ Jos.19:4#4	N-NSM	Βουλά		0.80
 Jos.19:4#6	N-NSM	Ἑρμά	guess	0.40	guess: the model chose outside the candidates
 Jos.19:5#2	N-NSM	Σικελάκ		0.80	
 Jos.19:5#4	N-NSM	Βαιθμαχερέβ		0.80	
-Jos.19:5#6	N-NSM	Σαρσουσείν	guess	0.40	guess: the model answered with no candidates
+Jos.19:5#6	N-NSM	Σαρσουσείν		0.80	
 Jos.19:6#2	N-NSM	Βαθαρώθ		0.80	
 Jos.19:6#6	P-GPM	αὐτός	unsure	0.50	model: unsure
 Jos.19:6#7	N-NPF	πόλις		0.80	
 Jos.19:6#9	A-NPF	τρεῖς, τρία		0.80	
 Jos.19:6#13	P-GPF	αὐτός		0.80	
-Jos.19:7#1	N-NSM	Ἐρεμμών	guess	0.40	guess: the model answered with no candidates
+Jos.19:7#1	N-NSM	Ἐρεμμών		0.80	
 Jos.19:7#3	N-NSM	Θαλχά		0.80	
 Jos.19:7#5	N-NSM	Ἰέθερ		0.80	
 Jos.19:7#7	N-NSM	Ἀσάν	guess	0.40	guess: the model chose outside the candidates
@@ -445,7 +445,7 @@ Jos.19:12#17	N-ASM	Δαβειρώθ		0.80
 Jos.19:12#21	N-ASM	Φαγγαί		0.80	
 Jos.19:13#3	V-FDI-3S	περιέρχομαι		0.80	
 Jos.19:13#7	N-APF	ἀνατολή		0.80	
-Jos.19:13#9	N-ASM	Γεβερέ	guess	0.40	guess: the model answered with no candidates
+Jos.19:13#9	N-ASM	Γεβερέ		0.80	
 Jos.19:13#12	N-GSM	Κατασέμ		0.80	
 Jos.19:13#16	N-ASM	Ῥεμμωνά		0.80	
 Jos.19:13#17	N-ASM	Ἁμαθάρ		0.80	
@@ -477,13 +477,13 @@ Jos.19:19#4	N-NSM	Σιωνά	guess	0.40	guess: the model chose outside the candi
 Jos.19:19#6	N-NSM	Ῥεηρώθ		0.80	
 Jos.19:19#8	N-NSM	Ἀναχερέθ		0.80	
 Jos.19:20#2	N-NSM	Δαβειρών		0.80	
-Jos.19:20#4	N-NSM	Κεισών	guess	0.40	guess: the model chose outside the candidates
-Jos.19:20#6	N-NSM	Ῥέβες	guess	0.40	guess: the model answered with no candidates
-Jos.19:21#2	N-NSM	Ῥέμμας	guess	0.40	guess: the model answered with no candidates
+Jos.19:20#4	N-NSM	Κεισών		0.80	
+Jos.19:20#6	N-NSM	Ῥέβες		0.80	
+Jos.19:21#2	N-NSM	Ῥέμμας		0.80	
 Jos.19:21#4	N-NSM	Ἰεών		0.80	
 Jos.19:21#6	N-NSM	Τομμάν		0.80	
 Jos.19:21#8	N-NSM	Αἰμαρέκ		0.80	
-Jos.19:21#10	N-NSM	Βηρσαφής	guess	0.40	guess: the model answered with no candidates
+Jos.19:21#10	N-NSM	Βηρσαφής		0.80	
 Jos.19:22#3	T-NPN	ὁ		0.80	
 Jos.19:22#4	N-NPN	ὅριον		0.80	
 Jos.19:22#6	N-ASM	Γαιθβώρ		0.80	
@@ -515,7 +515,7 @@ Jos.19:27#11	N-DSM	Ζαβουλών		0.80
 Jos.19:27#14	N-GSM	Γαί		0.80	
 Jos.19:27#16	N-GSM	Φθαιήλ		0.80	
 Jos.19:27#21	N-NPN	ὅριον		0.80	
-Jos.19:27#22	N-GSM	Σαφθαιβαιθμέ	guess	0.40	guess: the model answered with no candidates
+Jos.19:27#22	N-GSM	Σαφθαιβαιθμέ		0.80	
 Jos.19:27#24	N-GSM	Ἰναήλ		0.80	
 Jos.19:27#28	N-ASM	Χωβαμασομέλ		0.80	
 Jos.19:28#2	N-NSM	Ἐλβών		0.80	
@@ -550,7 +550,7 @@ Jos.19:33#4	N-NPN	ὅριον		0.80
 Jos.19:33#5	P-GPM	αὐτός		0.80	
 Jos.19:33#6	N-NSM	Μοολάμ		0.80	
 Jos.19:33#8	N-NSM	Μωλά		0.80	
-Jos.19:33#10	N-NSM	Βεσεμιείν	guess	0.40	guess: the model answered with no candidates
+Jos.19:33#10	N-NSM	Βεσεμιείν		0.80	
 Jos.19:33#12	N-NSM	Ἀρμέ		0.80	
 Jos.19:33#14	N-NSM	Νάβωκ		0.80	
 Jos.19:33#16	N-NSM	Ἰεφθαμαί		0.80	
@@ -573,14 +573,14 @@ Jos.19:35#12	N-NSM	Κενέρεθ		0.80
 Jos.19:36#2	N-NSM	Ἀρμαίθ		0.80	
 Jos.19:36#4	N-NSM	Ἁραήλ		0.80	
 Jos.19:36#6	N-NSM	Ἁσώρ		0.80	
-Jos.19:37#2	N-NSM	Κάδες	guess	0.40	guess: the model answered with no candidates
+Jos.19:37#2	N-NSM	Κάδες		0.80	
 Jos.19:37#4	N-NSM	Ἀσσαρέι	guess	0.40	guess: the model answered with no candidates
 Jos.19:37#7	N-NSM	Ἁσόρ		0.80	
-Jos.19:38#2	N-NSM	Κερωέ	guess	0.40	guess: the model answered with no candidates
+Jos.19:38#2	N-NSM	Κερωέ		0.80	
 Jos.19:38#4	N-NSM	Μεγαλά		0.80	
 Jos.19:38#5	N-NSM	Ἁρείμ		0.80	
-Jos.19:38#7	N-NSM	Βαιθθαμέ	guess	0.40	guess: the model answered with no candidates
-Jos.19:38#9	N-NSM	Θεσσάμυς	guess	0.40	guess: the model answered with no candidates
+Jos.19:38#7	N-NSM	Βαιθθαμέ		0.80	
+Jos.19:38#9	N-NSM	Θεσσάμυς		0.80	
 Jos.19:39#6	N-GSM	Νεφθαλεί		0.80	
 Jos.19:40#2	T-DSM	ὁ		0.80	
 Jos.19:40#3	N-DSM	Δάν		0.80	
@@ -590,8 +590,8 @@ Jos.19:41#5	P-GPM	αὐτός		0.80
 Jos.19:41#6	N-NSM	Σαράθ		0.80	
 Jos.19:41#8	N-NSM	Ἀσά		0.80	
 Jos.19:41#9	N-NPF	πόλις		0.80	
-Jos.19:41#10	N-NSM	Σάμμαυς	guess	0.40	guess: the model answered with no candidates
-Jos.19:42#2	N-NSM	Σαλαβείν	guess	0.40	guess: the model answered with no candidates
+Jos.19:41#10	N-NSM	Σάμμαυς		0.80	
+Jos.19:42#2	N-NSM	Σαλαβείν		0.80	
 Jos.19:42#4	N-NSM	Ἀμμών		0.80	
 Jos.19:42#6	N-NSM	Σειλαθά		0.80	
 Jos.19:43#2	N-NSM	Αἰλών		0.80	
@@ -607,7 +607,7 @@ Jos.19:46#4	N-GSM	Ἰερακών	unsure	0.50	model: unsure
 Jos.19:46#5	N-NSN	ὅριον	unsure	0.50	model: unsure
 Jos.19:46#6	ADV	πλησίον		0.80	
 Jos.19:47#5	N-GSM	Ἰούδας		0.80	
-Jos.19:47#9	N-ASF	Λαχείς	guess	0.40	guess: the model answered with no candidates
+Jos.19:47#9	N-ASF	Λαχείς		0.80	
 Jos.19:47#11	V-2AMI-3P	καταλαμβάνω		0.80	
 Jos.19:47#18	N-GSF	μάχαιρα		0.80	
 Jos.19:47#24	T-ASN	ὁ		0.80	
@@ -615,7 +615,7 @@ Jos.19:47#25	N-ASN	ὄνομα		0.80
 Jos.19:47#27	N-ASM	Λασεννδάκ		0.80	
 Jos.19:47#30	N-NSM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
 Jos.19:47#35	N-DSM	Ἐλώμ		0.80	
-Jos.19:47#38	N-DSM	Σαλαμείν	guess	0.40	guess: the model chose outside the candidates
+Jos.19:47#38	N-DSM	Σαλαμείν		0.80	
 Jos.19:47#43	T-GSM	ὁ		0.80	
 Jos.19:47#44	N-GSM	Ἐφραίμ		0.80	
 Jos.19:47#49	P-DPM	αὐτός		0.80	
@@ -640,7 +640,7 @@ Jos.19:49#14	N-GSM	Ἰσραήλ		0.80
 Jos.19:49#19	N-GSM	Ναυή		0.80	
 Jos.19:49#21	P-DPM	αὐτός		0.80	
 Jos.19:50#7	P-DSM	αὐτός		0.80	
-Jos.19:50#12	N-ASF	Θαμαρχάρης	guess	0.40	guess: the model answered with no candidates
+Jos.19:50#12	N-ASF	Θαμαρχάρης		0.80	
 Jos.19:50#13	R-NSF	ὅς, ἥ		0.80	
 Jos.19:50#18	N-DSN	Ἐφραίμ		0.80	
 Jos.19:50#24	V-IAI-3S	κατοικέω		0.80	
@@ -675,7 +675,7 @@ Jos.20:7#14	N-ASF	Συχέμ		0.80
 Jos.20:7#18	T-DSN	ὁ		0.80	
 Jos.20:7#19	N-DSN	Ἐφραίμ		0.80	
 Jos.20:7#23	N-ASF	Ἀρβόκ		0.80	
-Jos.20:7#26	N-NSF	Χεβρών	guess	0.40	guess: the model chose outside the candidates
+Jos.20:7#26	N-NSF	Χεβρών		0.80	
 Jos.20:8#3	T-DSN	ὁ		0.80	
 Jos.20:8#8	N-ASM	Βοσόρ		0.80	
 Jos.20:8#18	N-GSM	Ῥουβήν		0.80	

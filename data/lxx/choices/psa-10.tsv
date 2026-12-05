@@ -143,7 +143,7 @@ Psa.107:9#3	N-NSM	Γαλαάδ	unsure	0.50	model: unsure
 Psa.107:9#7	N-NSM	Μανασσῆς		0.80	
 Psa.107:9#9	N-NSM	Ἐφραίμ		0.80	
 Psa.107:9#10	N-NSF	ἀντίληψις		0.80	
-Psa.107:10#1	N-NSM	Μωάβ	guess	0.40	guess: the model answered with no candidates
+Psa.107:10#1	N-NSM	Μωάβ		0.80	
 Psa.107:10#2	N-NSM	λέβης		0.80	
 Psa.107:10#9	V-FAI-1S	ἐκτείνω		0.80	
 Psa.107:10#10	T-ASN	ὁ		0.80	
@@ -447,7 +447,7 @@ Psa.113:12#8	N-NPN	ἔργον		0.80
 Psa.113:13#1	N-ASN	στόμα		0.80	
 Psa.113:14#1	N-APN	οὖς		0.80	
 Psa.113:14#6	N-APF	ῥίς		0.80	
-Psa.113:14#10	V-FOI-3P	ὀσφραίνομαι	guess	0.40	guess: the model answered with no candidates
+Psa.113:14#10	V-FOI-3P	ὀσφραίνομαι		0.80	
 Psa.113:15#5	V-FAI-3P	ψηλαφάω		0.80	
 Psa.113:15#14	T-DSM	ὁ		0.80	
 Psa.113:15#15	N-DSM	λάρυγξ		0.80	

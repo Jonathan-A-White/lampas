@@ -336,7 +336,7 @@ Psa.137:7#4	A-DSN	μέσος		0.80
 Psa.137:7#6	V-FAI-2S	ζάω		0.80	
 Psa.137:7#11	V-AAI-2S	ἐκτείνω		0.80	
 Psa.137:8#2	V-FAI-2S	ἀνταποδίδωμι		0.80	
-Psa.137:8#4	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.137:8#4	P-1GS	ἐγώ		0.80	
 Psa.137:8#6	T-NSN	ὁ		0.80	
 Psa.137:8#7	N-NSN	ἔλεος		0.80	
 Psa.137:8#13	T-APN	ὁ		0.80	
@@ -348,13 +348,13 @@ Psa.138:1#4	N-NSM	ψαλμός		0.80
 Psa.138:1#5	T-DSM	ὁ		0.80	
 Psa.138:1#6	N-DSM	Δαυείδ		0.80	
 Psa.138:3#5	T-ASF	ὁ		0.80	
-Psa.138:3#6	N-ASF	σχοῖνος	guess	0.40	guess: the model chose outside the candidates
+Psa.138:3#6	N-ASF	σχοῖνος		0.80	
 Psa.138:4#13	A-APN	πᾶς		0.80	
 Psa.138:5#1	T-APN	ὁ		0.80	
 Psa.138:5#2	A-APN	ἔσχατος		0.80	
 Psa.138:5#4	T-APN	ὁ		0.80	
 Psa.138:5#5	A-APN	ἀρχαῖος		0.80	
-Psa.138:6#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.138:6#6	P-1GS	ἐγώ		0.80	
 Psa.138:6#10	V-PNS-1S	δύναμαι		0.80	
 Psa.138:7#13	V-2AAS-1S	φεύγω		0.80	
 Psa.138:8#2	V-2AAS-1S	ἀναβαίνω		0.80	
@@ -401,7 +401,7 @@ Psa.138:18#7	V-API-1S	ἐξεγείρω		0.80
 Psa.138:19#2	V-PAS-2S	ἀποκτείνω	unsure	0.50	model: unsure
 Psa.138:19#6	N-VPM	ἀνήρ		0.80	
 Psa.138:19#8	V-AAM-2P	ἐκκλίνω		0.80	
-Psa.138:19#10	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.138:19#10	P-1GS	ἐγώ		0.80	
 Psa.138:21#12	V-IPI-1S	ἐκτήκω	unsure	0.50	model: unsure
 Psa.138:22#1	A-ASN	τέλειος		0.80	
 Psa.138:22#2	N-ASN	μῖσος		0.80	
@@ -434,7 +434,7 @@ Psa.139:7#8	V-ADM-2S	ἐνωτίζομαι		0.80
 Psa.139:9#2	V-2AAS-2S	παραδίδωμι		0.80	
 Psa.139:9#9	A-DSM	ἁμαρτωλός		0.80	
 Psa.139:9#10	V-ADI-3P	διαλογίζομαι		0.80	
-Psa.139:9#12	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.139:9#12	P-1GS	ἐγώ		0.80	
 Psa.139:9#14	V-2AAS-2S	ἐγκαταλείπω	guess	0.40	guess: the model chose outside the candidates
 Psa.139:9#18	V-APS-3P	ὑψόω		0.80	
 Psa.139:9#19	N-NSN	διάψαλμα	unsure	0.50	model: unsure
@@ -500,14 +500,14 @@ Psa.141:1#3	N-DSM	Δαυείδ		0.80
 Psa.141:3#2	PREP	ἐναντίον		0.80	
 Psa.141:3#3	P-GSM	αὐτός		0.80	
 Psa.141:3#11	P-GSM	αὐτός		0.80	
-Psa.141:4#5	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.141:4#5	P-1GS	ἐγώ		0.80	
 Psa.141:4#6	T-ASN	ὁ		0.80	
 Psa.141:4#7	N-ASN	πνεῦμα		0.80	
 Psa.141:5#1	V-IAI-1S	κατανοέω		0.80	
 Psa.141:5#3	T-APN	ὁ		0.80	
 Psa.141:5#4	A-APN	δεξιός		0.80	
 Psa.141:5#6	V-IAI-1S	ἐπιβλέπω		0.80	
-Psa.141:5#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.141:5#16	P-1GS	ἐγώ		0.80	
 Psa.141:6#16	V-PAP-GPM	ζάω		0.80	
 Psa.141:7#1	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
 Psa.141:7#7	V-API-1S	ταπεινόω		0.80	
@@ -539,7 +539,7 @@ Psa.142:7#7	N-NSN	πνεῦμα		0.80
 Psa.142:7#10	V-AAS-2S	ἀποστρέφω		0.80	
 Psa.142:7#11	T-ASN	ὁ		0.80	
 Psa.142:7#12	N-ASN	πρόσωπον		0.80	
-Psa.142:7#15	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.142:7#15	P-1GS	ἐγώ		0.80	
 Psa.142:7#17	V-FPI-1S	ὁμοιόω		0.80	
 Psa.142:7#18	T-DPM	ὁ		0.80	
 Psa.142:7#19	V-PAP-DPM	καταβαίνω		0.80	

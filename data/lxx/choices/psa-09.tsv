@@ -130,7 +130,7 @@ Psa.100:3#7	A-ASN	παράνομος		0.80
 Psa.100:3#9	N-APF	παράβασις		0.80	
 Psa.100:3#15	A-NSF	σκαμβός		0.80	
 Psa.100:4#1	V-PAP-GSM	ἐκκλίνω		0.80	
-Psa.100:4#3	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.100:4#3	P-1GS	ἐγώ		0.80	
 Psa.100:4#4	T-GSM	ὁ		0.80	
 Psa.100:4#5	A-GSM	πονηρός		0.80	
 Psa.100:5#4	T-GSM	ὁ		0.80	
@@ -140,8 +140,8 @@ Psa.100:5#8	V-IAI-1S	ἐκδιώκω		0.80
 Psa.100:5#14	D-DSM	οὗτος		0.80	
 Psa.100:5#16	V-IAI-1S	συνεσθίω		0.80	
 Psa.100:6#9	T-GSN	ὁ		0.80	
-Psa.100:6#10	V-PNN	συγκάθημαι	guess	0.40	guess: the model answered with no candidates
-Psa.100:6#13	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.100:6#10	V-PNN	συγκάθημαι		0.80	
+Psa.100:6#13	P-1GS	ἐγώ		0.80	
 Psa.100:7#2	V-IAI-3S	κατοικέω		0.80	
 Psa.100:7#4	A-DSN	μέσος		0.80	
 Psa.100:7#11	A-APN	ἄδικος		0.80	
@@ -158,7 +158,7 @@ Psa.101:1#12	P-GSM	αὐτός		0.80
 Psa.101:3#2	V-AAS-2S	ἀποστρέφω		0.80	
 Psa.101:3#3	T-ASN	ὁ		0.80	
 Psa.101:3#4	N-ASN	πρόσωπον		0.80	
-Psa.101:3#7	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.101:3#7	P-1GS	ἐγώ		0.80	
 Psa.101:3#12	V-PPS-1S	θλίβω		0.80	
 Psa.101:3#13	V-AAM-2S	κλίνω		0.80	
 Psa.101:3#14	T-ASN	ὁ		0.80	
@@ -178,7 +178,7 @@ Psa.101:7#1	V-API-1S	ὁμοιόω		0.80
 Psa.101:7#6	N-NSM	νυκτικόραξ		0.80	
 Psa.101:8#5	N-NSN	στρουθίον		0.80	
 Psa.101:8#6	V-PAP-NSN	μονάζω		0.80	
-Psa.101:9#14	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.101:9#14	P-1GS	ἐγώ		0.80	
 Psa.101:9#15	V-IAI-3P	ὄμνυμι		0.80	
 Psa.101:10#5	V-AAI-1S	φαγεῖν		0.80	
 Psa.101:10#7	T-ASN	ὁ		0.80	
@@ -430,7 +430,7 @@ Psa.103:33#1	V-FAI-1S	ἀείδω		0.80
 Psa.103:33#13	V-PAI-1S	ὑπάρχω		0.80	
 Psa.103:34#1	V-APO-3S	ἡδύνω		0.80	
 Psa.103:34#2	P-DSM	αὐτός		0.80	
-Psa.103:35#1	V-2AAO-3P	ἐκλείπω	guess	0.40	guess: the model answered with no candidates
+Psa.103:35#1	V-2AAO-3P	ἐκλείπω		0.80	
 Psa.103:35#2	A-NPM	ἁμαρτωλός		0.80	
 Psa.103:35#7	A-NPM	ἄνομος		0.80	
 Psa.103:35#12	V-PAM-2S	εὐλογέω		0.80	

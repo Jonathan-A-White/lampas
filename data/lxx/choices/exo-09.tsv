@@ -74,7 +74,7 @@ Exo.34:11#26	A-ASM	Ἰεβουσαῖος		0.80
 Exo.34:12#2	F-2DSM	σεαυτοῦ		0.80	
 Exo.34:12#5	V-2AAS-2S	τίθημι		0.80	
 Exo.34:12#7	T-DPM	ὁ		0.80	
-Exo.34:12#8	V-PNP-DPM	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Exo.34:12#8	V-PNP-DPM	ἐγκάθημαι		0.80	
 Exo.34:12#14	V-PNI-2S	εἰσπορεύω	unsure	0.50	model: unsure
 Exo.34:12#20	N-NSN	πρόσκομμα		0.80	
 Exo.34:13#3	P-GPM	αὐτός		0.80	
@@ -94,7 +94,7 @@ Exo.34:14#12	A-NSN	ζηλωτός	unsure	0.50	model: unsure
 Exo.34:14#13	N-NSN	ὄνομα	unsure	0.50	model: unsure
 Exo.34:15#3	V-2AAS-2S	τίθημι		0.80	
 Exo.34:15#5	T-DPM	ὁ		0.80	
-Exo.34:15#6	V-PNP-DPM	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Exo.34:15#6	V-PNP-DPM	ἐγκάθημαι		0.80	
 Exo.34:15#8	A-APM	ἀλλόφυλος		0.80	
 Exo.34:15#14	PREP	ὀπίσω		0.80	
 Exo.34:15#15	T-GPM	ὁ		0.80	

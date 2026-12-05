@@ -55,7 +55,7 @@ Psa.39:13#5	R-GPN	ὅς, ἥ		0.80
 Psa.39:13#9	V-2AAI-3P	καταλαμβάνω		0.80	
 Psa.39:13#16	V-AOI-1S	δύναμαι	guess	0.40	guess: the model answered with no candidates
 Psa.39:13#19	V-API-3P	πληθύνω		0.80	
-Psa.39:13#30	V-2AAI-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Psa.39:13#30	V-2AAI-3S	ἐγκαταλείπω		0.80	
 Psa.39:14#3	T-GSN	ὁ		0.80	
 Psa.39:14#4	V-ADN	ῥύομαι		0.80	
 Psa.39:14#8	T-ASN	ὁ		0.80	
@@ -410,7 +410,7 @@ Psa.47:7#3	P-GPM	αὐτός		0.80
 Psa.47:7#5	N-NPF	ὠδίν		0.80	
 Psa.47:8#4	V-FAI-2S	συντρίβω	guess	0.40	guess: the model chose outside the candidates
 Psa.47:8#5	N-APN	πλοῖον		0.80	
-Psa.47:8#6	N-GSF	Θαρσείς	guess	0.40	guess: the model chose outside the candidates
+Psa.47:8#6	N-GSF	Θαρσείς		0.80	
 Psa.47:9#17	V-AAI-3S	θεμελιόω		0.80	
 Psa.47:9#22	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.47:10#1	V-2AAI-1P	ὑπολαμβάνω		0.80	
@@ -503,7 +503,7 @@ Psa.48:17#8	V-APS-3S	πληθύνω		0.80
 Psa.48:17#13	P-GSM	αὐτός		0.80	
 Psa.48:18#8	T-APN	ὁ		0.80	
 Psa.48:18#9	A-APN	πᾶς		0.80	
-Psa.48:18#11	V-FDI-3S	συγκαταβαίνω	guess	0.40	guess: the model answered with no candidates
+Psa.48:18#11	V-FDI-3S	συγκαταβαίνω		0.80	
 Psa.48:18#12	P-DSM	αὐτός		0.80	
 Psa.48:18#15	P-GSM	αὐτός		0.80	
 Psa.48:19#4	P-GSM	αὐτός		0.80	
@@ -608,7 +608,7 @@ Psa.50:1#4	N-NSM	ψαλμός		0.80
 Psa.50:1#5	T-DSM	ὁ		0.80	
 Psa.50:1#6	N-DSM	Δαυείδ		0.80	
 Psa.50:2#6	N-ASM	Ναθάν		0.80	
-Psa.50:2#12	N-ASF	Βηρσάβεε	guess	0.40	guess: the model answered with no candidates
+Psa.50:2#12	N-ASF	Βηρσάβεε		0.80	
 Psa.50:3#6	T-ASN	ὁ		0.80	
 Psa.50:3#7	A-ASN	μέγας		0.80	
 Psa.50:3#8	N-ASN	ἔλεος		0.80	
@@ -634,7 +634,7 @@ Psa.50:8#13	V-AAI-2S	δηλόω		0.80
 Psa.50:9#1	V-FAI-2S	ῥαντίζω		0.80	
 Psa.50:9#5	V-FPI-1S	καθαρίζω		0.80	
 Psa.50:9#10	N-ASF	χιών		0.80	
-Psa.50:9#11	V-FPI-1S	λευκαίνω	guess	0.40	guess: the model answered with no candidates
+Psa.50:9#11	V-FPI-1S	λευκαίνω		0.80	
 Psa.50:10#1	V-FAI-2S	ἀκουτίζω		0.80	
 Psa.50:10#6	V-FDI-3P	ἀγαλλιάω		0.80	
 Psa.50:10#7	N-NPN	ὀστέον		0.80	
@@ -658,7 +658,7 @@ Psa.50:15#10	V-FAI-3P	ἐπιστρέφω		0.80
 Psa.50:16#12	V-FDI-3S	ἀγαλλιάω		0.80	
 Psa.50:17#2	T-APN	ὁ		0.80	
 Psa.50:17#3	N-APN	χεῖλος		0.80	
-Psa.50:17#5	V-FAI-2S	ἀνοίγω	guess	0.40	guess: the model chose outside the candidates
+Psa.50:17#5	V-FAI-2S	ἀνοίγω		0.80	
 Psa.50:17#7	T-NSN	ὁ		0.80	
 Psa.50:17#8	N-NSN	στόμα		0.80	
 Psa.50:18#7	N-APN	ὁλοκαύτωμα		0.80	
@@ -681,15 +681,15 @@ Psa.51:1#6	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80
 Psa.51:2#4	N-ASM	Δωήκ		0.80	
 Psa.51:2#6	A-ASM	Ἰδουμαῖος	guess	0.40	guess: the model answered with no candidates
 Psa.51:2#9	T-DSM	ὁ		0.80	
-Psa.51:2#10	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.51:2#10	N-DSM	Σαούλ		0.80	
 Psa.51:2#13	P-DSM	αὐτός		0.80	
 Psa.51:2#15	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.51:2#19	N-GSM	Ἀβιμέλεχ		0.80	
 Psa.51:3#1	I-ASN	τίς		0.80	
-Psa.51:3#2	V-PNI-2S	ἐγκαυχάομαι	guess	0.40	guess: the model answered with no candidates
+Psa.51:3#2	V-PNI-2S	ἐγκαυχάομαι		0.80	
 Psa.51:4#2	V-ADI-3S	λογίζομαι	unsure	0.50	model: unsure
 Psa.51:4#7	N-NSN	ξυρόν	unsure	0.50	model: unsure
-Psa.51:4#8	V-RPP-NSN	ἐξακονάω	guess	0.40	guess: the model answered with no candidates
+Psa.51:4#8	V-RPP-NSN	ἐξακονάω		0.80	
 Psa.51:5#7	T-ASN	ὁ		0.80	
 Psa.51:5#10	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.51:6#2	A-APN	πᾶς		0.80	

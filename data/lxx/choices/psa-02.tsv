@@ -8,7 +8,7 @@ Psa.17:1#16	N-GSF	ᾠδή		0.80
 Psa.17:1#21	V-ADI-3S	ῥύομαι		0.80	
 Psa.17:1#26	A-GPM	πᾶς		0.80	
 Psa.17:1#29	P-GSM	αὐτός		0.80	
-Psa.17:1#33	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+Psa.17:1#33	N-GSM	Σαούλ		0.80	
 Psa.17:3#2	N-NSN	στερέωμα		0.80	
 Psa.17:3#5	N-NSF	καταφυγή		0.80	
 Psa.17:3#8	N-NSM	ῥύστης		0.80	
@@ -61,7 +61,7 @@ Psa.17:15#9	V-AAI-3S	πληθύνω		0.80
 Psa.17:16#8	V-API-3S	ἀνακαλύπτω		0.80	
 Psa.17:16#9	T-NPN	ὁ		0.80	
 Psa.17:16#10	N-NPN	θεμέλιος		0.80	
-Psa.17:16#18	N-GSF	ἔμπνευσις	guess	0.40	guess: the model answered with no candidates
+Psa.17:16#18	N-GSF	ἔμπνευσις		0.80	
 Psa.17:18#6	A-GPM	δυνατός		0.80	
 Psa.17:18#9	T-GPM	ὁ		0.80	
 Psa.17:18#10	V-PAP-GPM	μισέω		0.80	
@@ -406,7 +406,7 @@ Psa.21:30#22	P-DSM	αὐτός		0.80
 Psa.21:31#2	T-NSN	ὁ		0.80	
 Psa.21:31#3	N-NSN	σπέρμα		0.80	
 Psa.21:31#6	P-DSM	αὐτός		0.80	
-Psa.21:31#7	V-FPI-3S	ἀναγγέλλω	guess	0.40	guess: the model answered with no candidates
+Psa.21:31#7	V-FPI-3S	ἀναγγέλλω		0.80	
 Psa.21:31#10	N-NSF	γενεά		0.80	
 Psa.21:32#5	P-GSM	αὐτός		0.80	
 Psa.22:1#1	N-NSM	ψαλμός		0.80	
@@ -595,7 +595,7 @@ Psa.26:9#9	V-PAS-2S	ἐκκλίνω	unsure	0.50	model: unsure
 Psa.26:9#20	V-2AAS-2S	ἐγκαταλείπω	guess	0.40	guess: the model chose outside the candidates
 Psa.26:9#24	V-2AAS-2S	ὑπεροράω	guess	0.40	guess: the model chose outside the candidates
 Psa.26:11#11	N-DSF	τρίβος		0.80	
-Psa.26:11#12	A-DSF	εὐθύς	guess	0.40	guess: the model chose outside the candidates
+Psa.26:11#12	A-DSF	εὐθύς		0.80	
 Psa.26:12#2	V-2AAS-2S	παραδίδωμι		0.80	
 Psa.26:12#6	V-PAP-GPM	θλίβω		0.80	
 Psa.26:12#9	V-2AAI-3P	ἐπανίστημι		0.80	

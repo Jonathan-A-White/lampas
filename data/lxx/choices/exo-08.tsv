@@ -505,9 +505,9 @@ Exo.33:1#29	N-DSM	Ἰακώβ		0.80
 Exo.33:2#2	V-FAI-1S	συναποστέλλω		0.80	
 Exo.33:2#10	V-FAI-2S	ἐκβάλλω	guess	0.40	guess: the model chose outside the candidates
 Exo.33:2#14	N-ASM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
-Exo.33:2#16	N-ASM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
-Exo.33:2#18	N-ASM	Γεργεσαῖος	guess	0.40	guess: the model answered with no candidates
-Exo.33:2#20	N-ASM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
+Exo.33:2#16	N-ASM	Φερεζαῖος		0.80	
+Exo.33:2#18	N-ASM	Γεργεσαῖος		0.80	
+Exo.33:2#20	N-ASM	Εὑαῖος		0.80	
 Exo.33:2#22	A-ASM	Ἰεβουσαῖος		0.80	
 Exo.33:3#2	V-FAI-1S	εἰσάγω		0.80	
 Exo.33:3#7	N-ASN	γάλα		0.80	
@@ -560,7 +560,7 @@ Exo.33:11#17	V-IMI-3S	ἀπολύω	unsure	0.50	model: unsure
 Exo.33:11#26	N-GSM	Ναυή		0.80	
 Exo.33:12#17	V-AAI-2S	δηλόω		0.80	
 Exo.33:12#20	V-FAI-2S	συναποστέλλω		0.80	
-Exo.33:12#22	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Exo.33:12#22	P-1GS	ἐγώ		0.80	
 Exo.33:12#27	V-RAI-1S	εἴδω		0.80	
 Exo.33:12#32	N-ASF	χάρις		0.80	
 Exo.33:13#4	N-ASF	χάρις		0.80	

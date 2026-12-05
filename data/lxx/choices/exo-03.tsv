@@ -103,7 +103,7 @@ Exo.10:16#10	PREP	ἐναντίον		0.80
 Exo.10:17#1	V-ADM-2P	προσδέχομαι	unsure	0.50	model: unsure
 Exo.10:17#9	V-ADM-2P	προσεύχομαι	unsure	0.50	model: unsure
 Exo.10:17#16	V-2AAM-3S	περιαιρέω		0.80	
-Exo.10:17#18	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Exo.10:17#18	P-1GS	ἐγώ		0.80	
 Exo.10:18#5	N-GSM	Φαραώ		0.80	
 Exo.10:18#7	V-ADI-3S	εὔχομαι		0.80	
 Exo.10:19#2	V-2AAI-3S	μεταβάλλω		0.80	
@@ -157,7 +157,7 @@ Exo.10:27#1	V-AAI-3S	σκληρύνω		0.80
 Exo.10:27#6	N-GSM	Φαραώ		0.80	
 Exo.10:28#3	N-NSM	Φαραώ		0.80	
 Exo.10:28#4	V-2AAM-2S	ἀπέρχομαι		0.80	
-Exo.10:28#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Exo.10:28#6	P-1GS	ἐγώ		0.80	
 Exo.10:28#8	F-2DSM	σεαυτοῦ		0.80	
 Exo.10:28#13	T-ASN	ὁ		0.80	
 Exo.10:28#14	N-ASN	πρόσωπον		0.80	
@@ -301,7 +301,7 @@ Exo.12:10#8	N-NSN	ὀστέον		0.80
 Exo.12:10#10	V-FMI-3S	συντρίβω		0.80	
 Exo.12:10#12	P-GSN	αὐτός		0.80	
 Exo.12:10#13	T-APN	ὁ		0.80	
-Exo.12:10#15	V-2AMP-APN	καταλείπω	guess	0.40	guess: the model chose outside the candidates
+Exo.12:10#15	V-2AMP-APN	καταλείπω		0.80	
 Exo.12:10#17	P-GSN	αὐτός		0.80	
 Exo.12:10#22	V-FAI-2P	κατακαίω		0.80	
 Exo.12:11#3	V-FDI-2P	φαγεῖν		0.80	
@@ -521,7 +521,7 @@ Exo.12:48#30	A-NSM	ἀπερίτμητος		0.80
 Exo.12:48#32	V-FMI-3S	ἐσθίω		0.80	
 Exo.12:48#34	P-GSN	αὐτός	unsure	0.50	model: unsure
 Exo.12:49#4	T-DSM	ὁ		0.80	
-Exo.12:49#5	A-DSM	ἐγχώριος	guess	0.40	guess: the model answered with no candidates
+Exo.12:49#5	A-DSM	ἐγχώριος		0.80	
 Exo.12:50#5	N-GSM	Ἰσραήλ		0.80	
 Exo.12:50#9	T-DSM	ὁ		0.80	
 Exo.12:50#10	N-DSM	Μωϋσῆς, Μωσῆς		0.80	

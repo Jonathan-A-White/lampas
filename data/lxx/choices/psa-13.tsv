@@ -1,6 +1,6 @@
 ref	parsing	lemma	mark	confidence	note
 Psa.145:1#1	PRT	ἀλληλουϊα		0.80	
-Psa.145:1#2	N-GSM	Ἁγγαῖος	guess	0.40	guess: the model answered with no candidates
+Psa.145:1#2	N-GSM	Ἁγγαῖος		0.80	
 Psa.145:1#5	V-PAM-2S	αἰνέω		0.80	
 Psa.145:2#1	V-FAI-1S	αἰνέω		0.80	
 Psa.145:2#11	V-PAI-1S	ὑπάρχω		0.80	
@@ -35,7 +35,7 @@ Psa.145:9#11	A-GPM	ἁμαρτωλός		0.80
 Psa.145:9#12	V-FAI-3S	ἀφανίζω		0.80	
 Psa.145:10#9	N-VSF	Σιών		0.80	
 Psa.146:1#1	PRT	ἀλληλουϊα		0.80	
-Psa.146:1#2	N-GSM	Ἁγγαῖος	guess	0.40	guess: the model answered with no candidates
+Psa.146:1#2	N-GSM	Ἁγγαῖος		0.80	
 Psa.146:1#9	A-NSN	ἀγαθός	unsure	0.50	model: unsure
 Psa.146:1#10	N-NSM	ψαλμός		0.80	
 Psa.146:1#14	V-APO-3S	ἡδύνω		0.80	
@@ -79,7 +79,7 @@ Psa.146:11#13	T-ASN	ὁ		0.80
 Psa.146:11#14	N-ASN	ἔλεος		0.80	
 Psa.146:11#15	P-GSM	αὐτός		0.80	
 Psa.147:1#1	PRT	ἀλληλουϊα		0.80	
-Psa.147:1#2	N-GSM	Ἁγγαῖος	guess	0.40	guess: the model answered with no candidates
+Psa.147:1#2	N-GSM	Ἁγγαῖος		0.80	
 Psa.147:1#5	V-PAM-2S	ἐπαινέω		0.80	
 Psa.147:1#6	N-VSF	Ἱερουσαλήμ		0.80	
 Psa.147:1#9	V-PAM-2S	αἰνέω		0.80	
@@ -128,7 +128,7 @@ Psa.147:9#8	N-APN	κρίμα		0.80
 Psa.147:9#9	P-GSM	αὐτός		0.80	
 Psa.147:9#12	P-DPM	αὐτός		0.80	
 Psa.148:1#1	PRT	ἀλληλουϊα		0.80	
-Psa.148:1#2	N-GSM	Ἁγγαῖος	guess	0.40	guess: the model answered with no candidates
+Psa.148:1#2	N-GSM	Ἁγγαῖος		0.80	
 Psa.148:1#14	T-DPN	ὁ		0.80	
 Psa.148:1#15	A-DPN	ὕψιστος		0.80	
 Psa.148:2#6	P-GSM	αὐτός		0.80	
@@ -223,7 +223,7 @@ Psa.149:8#13	N-DPF	χειροπέδαι		0.80
 Psa.149:8#14	A-DPF	σιδήρεος		0.80	
 Psa.149:9#4	P-DPM	αὐτός		0.80	
 Psa.149:9#5	N-ASN	κρίμα		0.80	
-Psa.149:9#6	A-ASN	ἔγγραπτος	guess	0.40	guess: the model answered with no candidates
+Psa.149:9#6	A-ASN	ἔγγραπτος		0.80	
 Psa.149:9#10	A-DPM	πᾶς		0.80	
 Psa.149:9#11	T-DPM	ὁ		0.80	
 Psa.149:9#12	A-DPM	ὅσιος		0.80	

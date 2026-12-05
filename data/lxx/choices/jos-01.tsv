@@ -15,7 +15,7 @@ Jos.1:4#23	T-NPN	ὁ		0.80
 Jos.1:4#24	N-NPN	ὅριον		0.80	
 Jos.1:5#2	V-FDI-3S	ἀνθίστημι	unsure	0.50	model: unsure
 Jos.1:5#16	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
-Jos.1:5#24	V-FAI-1S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jos.1:5#24	V-FAI-1S	ἐγκαταλείπω		0.80	
 Jos.1:5#27	V-FDI-1S	ὑπεροράω	guess	0.40	guess: the model answered with no candidates
 Jos.1:6#3	V-PMM-2S	ἀνδρίζω	unsure	0.50	model: unsure
 Jos.1:6#6	V-FAI-2S	διαιρέω	guess	0.40	guess: the model answered with no candidates
@@ -84,7 +84,7 @@ Jos.1:18#18	V-ADS-2S	ἐντέλλω	guess	0.40	guess: the model chose outside t
 Jos.1:18#19	V-2AAM-3S	ἀποθνήσκω		0.80	
 Jos.1:18#23	V-PMM-2S	ἀνδρίζω	unsure	0.50	model: unsure
 Jos.2:1#5	N-GSM	Ναυή		0.80	
-Jos.2:1#7	N-GSF	Σαττείν	guess	0.40	guess: the model answered with no candidates
+Jos.2:1#7	N-GSF	Σαττείν		0.80	
 Jos.2:1#10	V-AAN	κατασκοπέω		0.80	
 Jos.2:1#25	N-NPM	νεανίσκος		0.80	
 Jos.2:1#27	N-ASF	Ἱεριχώ		0.80	
@@ -140,7 +140,7 @@ Jos.2:13#26	V-FMI-2P	ἐξαιρέω		0.80
 Jos.2:14#26	N-ASN	ἔλεος		0.80	
 Jos.2:16#3	P-DPM	αὐτός		0.80	
 Jos.2:16#9	V-AAS-3P	συναντάω		0.80	
-Jos.2:16#14	V-2FPI-2P	κρύπτω	guess	0.40	guess: the model answered with no candidates
+Jos.2:16#14	V-2FPI-2P	κρύπτω		0.80	
 Jos.2:16#16	A-APF	τρεῖς, τρία		0.80	
 Jos.2:16#17	N-APF	ἡμέρα		0.80	
 Jos.2:16#20	V-AAS-3P	ἀποστρέφω		0.80	
@@ -159,7 +159,7 @@ Jos.2:18#15	A-ASN	κόκκινος		0.80
 Jos.2:18#16	D-ASN	οὗτος		0.80	
 Jos.2:18#40	A-ASM	πᾶς		0.80	
 Jos.2:18#46	V-FAI-2S	συνάγω		0.80	
-Jos.2:18#48	F-2ASF	σεαυτοῦ	guess	0.40	guess: the model chose outside the candidates
+Jos.2:18#48	F-2ASF	σεαυτοῦ		0.80	
 Jos.2:19#14	F-3DSM	ἑαυτοῦ		0.80	
 Jos.2:19#18	A-NPM	ἀθῷος		0.80	
 Jos.2:19#22	D-DSM	οὗτος		0.80	
@@ -182,7 +182,7 @@ Jos.2:23#23	P-DPM	αὐτός		0.80
 Jos.2:24#15	V-RAI-3S	καταπτήσσω	guess	0.40	guess: the model answered with no candidates
 Jos.3:1#4	T-ASN	ὁ		0.80	
 Jos.3:1#7	V-AAI-3S	ἀπαίρω		0.80	
-Jos.3:1#9	N-GSF	Σαττείν	guess	0.40	guess: the model answered with no candidates
+Jos.3:1#9	N-GSF	Σαττείν		0.80	
 Jos.3:2#4	A-APF	τρεῖς, τρία		0.80	
 Jos.3:2#5	N-APF	ἡμέρα		0.80	
 Jos.3:2#6	V-2AAI-3P	διέρχομαι		0.80	
@@ -220,10 +220,10 @@ Jos.3:10#2	D-DSN	οὗτος		0.80
 Jos.3:10#10	V-PAP-NSM	ὀλεθρεύω	guess	0.40	guess: the model answered with no candidates
 Jos.3:10#11	V-FAI-3S	ὀλεθρεύω	guess	0.40	guess: the model answered with no candidates
 Jos.3:10#19	N-ASM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
-Jos.3:10#22	N-ASM	Φερεζαῖος	guess	0.40	guess: the model answered with no candidates
-Jos.3:10#25	N-ASM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.3:10#22	N-ASM	Φερεζαῖος		0.80	
+Jos.3:10#25	N-ASM	Εὑαῖος		0.80	
 Jos.3:10#28	N-ASM	Ἀμορραῖος	guess	0.40	guess: the model answered with no candidates
-Jos.3:10#31	N-ASM	Γεργεσαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.3:10#31	N-ASM	Γεργεσαῖος		0.80	
 Jos.3:10#34	N-ASM	Ἰεβουσαῖος	guess	0.40	guess: the model answered with no candidates
 Jos.3:12#1	V-AMM-2P	προχειρίζω	unsure	0.50	model: unsure
 Jos.3:12#8	N-GSM	Ἰσραήλ		0.80	
@@ -249,7 +249,7 @@ Jos.3:16#9	N-NSN	πῆγμα		0.80
 Jos.3:16#10	A-NSN	εἷς		0.80	
 Jos.3:16#11	V-2RAP-NSN	ἀφίστημι	guess	0.40	guess: the model answered with no candidates
 Jos.3:16#12	ADV	μακρός		0.80	
-Jos.3:16#17	N-GSF	Καθιαιρείν	guess	0.40	guess: the model answered with no candidates
+Jos.3:16#17	N-GSF	Καθιαιρείν		0.80	
 Jos.3:16#18	T-NSN	ὁ		0.80	
 Jos.3:16#20	V-PAP-NSN	καταβαίνω		0.80	
 Jos.3:16#25	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
@@ -303,7 +303,7 @@ Jos.4:8#36	F-3DPM	ἑαυτοῦ		0.80
 Jos.4:8#41	V-AAI-3P	ἀποτίθημι		0.80	
 Jos.4:9#9	P-DSM	αὐτός		0.80	
 Jos.4:9#13	T-DSM	ὁ		0.80	
-Jos.4:9#14	V-2ADP-DSM	γίνομαι	guess	0.40	guess: the model answered with no candidates
+Jos.4:9#14	V-2ADP-DSM	γίνομαι		0.80	
 Jos.4:9#34	N-GSF	ἡμέρα		0.80	
 Jos.4:10#1	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
 Jos.4:10#15	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
@@ -426,11 +426,11 @@ Jos.5:12#3	T-DSF	ὁ		0.80
 Jos.5:12#4	N-DSF	ἡμέρα	guess	0.40	guess: the model chose outside the candidates
 Jos.5:12#5	V-2AAI-3S	ἐκλείπω		0.80	
 Jos.5:12#6	T-NSN	ὁ		0.80	
-Jos.5:12#7	N-NSN	μάννα	guess	0.40	guess: the model chose outside the candidates
+Jos.5:12#7	N-NSN	μάννα		0.80	
 Jos.5:12#9	T-ASN	ὁ		0.80	
 Jos.5:12#10	V-RAN	βιβρώσκω		0.80	
 Jos.5:12#22	N-GSM	Ἰσραήλ		0.80	
-Jos.5:12#23	N-NSN	μάννα	guess	0.40	guess: the model chose outside the candidates
+Jos.5:12#23	N-NSN	μάννα		0.80	
 Jos.5:12#24	V-AMI-3P	καρπίζω		0.80	
 Jos.5:12#26	T-ASF	ὁ		0.80	
 Jos.5:12#27	N-ASF	κουρά	guess	0.40	guess: the model chose outside the candidates
@@ -443,7 +443,7 @@ Jos.5:13#16	P-GSM	αὐτός		0.80
 Jos.5:13#20	V-RPP-NSF	σπάω	guess	0.40	guess: the model answered with no candidates
 Jos.5:13#24	P-GSM	αὐτός		0.80	
 Jos.5:13#29	P-DSM	αὐτός		0.80	
-Jos.5:13#30	S-1PNSM	ἡμέτερος	guess	0.40	guess: the model chose outside the candidates
+Jos.5:13#30	S-1PNSM	ἡμέτερος		0.80	
 Jos.5:13#33	T-GPM	ὁ		0.80	
 Jos.5:13#34	A-GPM	ὑπεναντίος		0.80	
 Jos.5:14#4	P-DSM	αὐτός		0.80	
@@ -551,7 +551,7 @@ Jos.6:23#38	K-NPN	ὅσος	unsure	0.50	model: unsure
 Jos.6:23#42	V-AAI-3P	καθίστημι		0.80	
 Jos.6:23#47	N-GSM	Ἰσραήλ		0.80	
 Jos.6:24#4	V-API-3S	ἐμπρήθω		0.80	
-Jos.6:24#5	N-DSM	ἐμπυρισμός	guess	0.40	guess: the model answered with no candidates
+Jos.6:24#5	N-DSM	ἐμπυρισμός		0.80	
 Jos.6:24#7	A-DPN	πᾶς	unsure	0.50	model: unsure
 Jos.6:24#8	T-DPN	ὁ	unsure	0.50	model: unsure
 Jos.6:24#11	PREP	πλήν	unsure	0.50	model: unsure
@@ -598,7 +598,7 @@ Jos.7:2#6	N-ASF	Γαί		0.80
 Jos.7:2#7	R-NSF	ὅς, ἥ		0.80	
 Jos.7:2#10	N-ASF	Βαιθήλ	unsure	0.50	model: unsure
 Jos.7:2#12	V-ADM-2P	κατασκέπτομαι		0.80	
-Jos.7:3#6	V-ADI-3P	κατασκέπτομαι	guess	0.40	guess: the model answered with no candidates
+Jos.7:3#6	V-ADI-3P	κατασκέπτομαι		0.80	
 Jos.7:3#10	V-AAI-3P	ἀναστρέφω		0.80	
 Jos.7:3#26	A-NPM	τρισχίλιοι		0.80	
 Jos.7:3#27	N-NPM	ἀνήρ		0.80	
@@ -699,7 +699,7 @@ Jos.7:19#12	N-GSM	Ἰσραήλ		0.80
 Jos.7:19#18	V-AAM-2S	ἀναγγέλλω		0.80	
 Jos.7:19#20	I-ASN	τίς		0.80	
 Jos.7:19#24	V-AAS-2S	κρύπτω		0.80	
-Jos.7:19#26	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Jos.7:19#26	P-1GS	ἐγώ		0.80	
 Jos.7:20#3	N-NSM	Ἀχάρ		0.80	
 Jos.7:20#9	V-2AAI-1S	ἁμαρτάνω		0.80	
 Jos.7:20#10	PREP	ἐναντίον		0.80	
