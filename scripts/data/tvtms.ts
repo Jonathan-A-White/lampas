@@ -318,6 +318,8 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
  * - 2Sa 18:33--19:43 (Latin; mw-u2w5klk.571): Swete's 2 Samuel 19 has 43 verses and his 18:33 ('καὶ ἐταράχθη ὁ βασιλεύς ... Υἱέ μου υἱέ μου Ἀβεσσαλώμ') and 19:1 ('Καὶ ἀνηγγέλη τῷ Ἰωὰβ') are the English 18:33 and 19:1, where the table's Greek has them at 19:1 and 19:2;
  * - Ezk 20:45--21:32 (Latin; mw-u2w5klk.581): Swete's Ezekiel 20 has 49 verses and his 21 has 32, as the English: his 20:45 ('Καὶ ἐγένετο λόγος Κυρίου πρὸς μέ') and 21:1 are the English 20:45 and 21:1, where the table's Greek (Rahlfs) has them at 21:1 and 21:6, ending 21 at 37;
  * - 2Ki 11:21--12:21 (Latin; mw-u2w5klk.574): Swete's 2 Kings 12 has 21 verses and his 11:21 ('Υἱὸς ἐτῶν ἐπτὰ Ἰωὰς ἐν τῷ βασιλεύειν') and 12:1 ('ἐν ἔτει ἑβδόμῳ τῷ Εἰοὺ ἐβασίλευσεν Ἰωάς') are the English 11:21 and 12:1, where the table's Greek (Rahlfs) has 12:1 for the English 11:21 and ends 12 at 22;
+ * - 1Ch 6 and 12 (Latin; mw-u2w5klk.575): Swete's 1 Chronicles 6 has 81 verses and his 12 has 40, as Brenton's (his 6:1 and 6:16 are both 'Υἱοὶ Λευεί', the English 6:1 and 6:16; his 12:4 'Σαμαίας ὁ Γαβαωνείτης' and 12:5 'Ἀζαὶ καὶ Ἀρειμοὺθ' the English 12:4 and 12:5),
+ *   where the table's Greek (Rahlfs) has the English 6:1-15 at 5:27-41 and ends 6 at 66 and 12 at 41;
  * - Exo 36 and 39 (Greek2, NETS): Swete's Exo 36 has 40 verses (36:38-39 are the plate, English 39:30; 36:40 the English 39:31) and his 39:14 'Καὶ ἤνεγκαν τὰς στολὰς πρὸς Μωυσῆν' is the English 39:33.
  */
 const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
@@ -329,6 +331,8 @@ const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
   '2Sa.18:33--19:43': 'Latin',
   'Ezk.20:45--21:32': 'Latin',
   '2Ki.11:21--12:21': 'Latin',
+  '1Ch.6:1-6:81': 'Latin',
+  '1Ch.12:4-12:40': 'Latin',
   // mw-u2w5klk.544: Swete's Song of Solomon has 17, 12, 13 and 14 verses in chapters 5 to 8: his 5:17 ('Where has your beloved gone, fairest of women?') is the English 6:1 and his 6:12 the English 6:13 (the table's Latin column; its Greek has 5:16 and 6:12 as the last)
   'Sng.6:1--7:13': 'Latin',
 };
