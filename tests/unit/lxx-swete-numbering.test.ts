@@ -409,3 +409,71 @@ describe("Swete's Daniel 4:30-34 are the English 4:33-37, the sub-verses of the 
     expect(SWETE_ENGLISH_SECTIONS.has('Dan.4:4-37')).toBe(false);
   });
 });
+
+// mw-u2w5klk.573: Swete's 1 Kings 4, 5 and 6 have 33, 17 and 34 verses, where the table's Greek (Rahlfs) has 19, 32 and 36, so every Greek verse after 4:19 stood at a Lampas verse that exists but is other words
+// (Swete's 5:1 'Καὶ ἀπέστειλεν Χειρὰμ βασιλεὺς Τύρου' at the English 4:27-28, his 6:2 'καὶ αἴρουσιν λίθους μεγάλους τιμίους' at 6:2, which is the porch). Read against Swete's verses and Brenton's English (the fixture is the real
+// sections, tests/fixtures/lxx/tvtms-swete-1ki-4-6.txt):
+// - 4:1-19 are the table's (4:17-19 are the English 4:18, 4:19 and 4:17); 4:20-30 are Rahlfs' 4:27-34 with the English 4:22-24 between (the English 4:20-21 and 4:25-26 stand inside his 2:46); 4:31-33 are the Greek's added
+//   'Solomon took Pharaoh's daughter' (the English 3:1), 'Pharaoh went up and took Gezer' (9:16) and 'Solomon built Gezer' (9:17);
+// - 5 is numbered as the English: his 5:1-16 are the English 5:1-16 and his 5:17 'And they prepared the stones and the timber three years' is the end of the English 5:18;
+// - 6:1 is the English 6:1, his 6:2-5 the English 5:17, 5:18 (hewing the stones), 6:37 and 6:38 (the foundation, the year the house was finished); his 6:6-34 are the English 6:2-36, his 6:8 ('And he built the house and finished it',
+//   which Brenton's 6:3 ends with) and 6:14 both told of the English 6:9, and his 6:18, 6:21 and 6:31 hold two English verses each.
+const kings = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-1ki-4-6.txt', 'utf8')));
+const COUNTS_KINGS: LampasVerses = { '1ki': [53, 46, 28, 34, 18, 38, 51, 66, 28, 29] };
+const kingsRef = (chapter: number, verse: number): string[] => lampasRefs('1ki', chapter, verse, kings, COUNTS_KINGS).map((r) => `${r.chapter}:${r.verse}`);
+/** Swete's verse of 1 Kings 4 to 6 against the Lampas verses (chapter:verse) it is */
+const KINGS: Readonly<Record<string, readonly string[]>> = {
+  '4:16': ['4:16'], '4:17': ['4:18'], '4:18': ['4:19'], '4:19': ['4:17'],
+  '4:20': ['4:27'], '4:21': ['4:28'], '4:22': ['4:22'], '4:23': ['4:23'], '4:24': ['4:24'], '4:25': ['4:29'], '4:26': ['4:30'], '4:27': ['4:31'], '4:28': ['4:32'], '4:29': ['4:33'], '4:30': ['4:34'],
+  '4:31': ['3:1'], '4:32': ['9:16'], '4:33': ['9:17'],
+  '5:1': ['5:1'], '5:2': ['5:2'], '5:3': ['5:3'], '5:4': ['5:4'], '5:5': ['5:5'], '5:8': ['5:8'], '5:9': ['5:9'], '5:12': ['5:12'], '5:13': ['5:13'], '5:14': ['5:14'], '5:15': ['5:15'], '5:16': ['5:16'], '5:17': ['5:18'],
+  '6:1': ['6:1'], '6:2': ['5:17'], '6:3': ['5:18'], '6:4': ['6:37'], '6:5': ['6:38'], '6:6': ['6:2'], '6:7': ['6:3'], '6:8': ['6:3'],
+  '6:9': ['6:4'], '6:10': ['6:5'], '6:11': ['6:6'], '6:12': ['6:7'], '6:13': ['6:8'], '6:14': ['6:9'], '6:15': ['6:10'], '6:16': ['6:15'], '6:17': ['6:16'], '6:18': ['6:17', '6:19'], '6:19': ['6:20'], '6:20': ['6:20'],
+  '6:21': ['6:21', '6:22'], '6:22': ['6:23'], '6:23': ['6:24'], '6:24': ['6:25'], '6:25': ['6:26'], '6:26': ['6:27'], '6:27': ['6:28'], '6:28': ['6:29'], '6:29': ['6:30'], '6:30': ['6:31'], '6:31': ['6:32', '6:33'],
+  '6:32': ['6:34'], '6:33': ['6:35'], '6:34': ['6:36'],
+};
+
+describe("Swete's 1 Kings 4, 5 and 6 end at 33, 17 and 34, and every verse of them is the Lampas verse it is", () => {
+  it("puts the last verse of each chapter at the English verse it is: 4:33 'Solomon built Gezer', 5:17 the stones and timber prepared, 6:34 the inner court", () => {
+    expect(kingsRef(4, 33)).toEqual(['9:17']);
+    expect(kingsRef(5, 17)).toEqual(['5:18']);
+    expect(kingsRef(6, 34)).toEqual(['6:36']);
+  });
+
+  it('puts every verse Swete numbers in chapters 4 to 6 at the Lampas verse(s) it is', () => {
+    for (const [key, want] of Object.entries(KINGS)) {
+      const [c, v] = key.split(':').map(Number);
+      expect(kingsRef(c, v).sort(), `1 Kings ${key}`).toEqual([...want].sort());
+    }
+  });
+
+  it("gives 4:1-16 and 5:5-16 their own numbers, as the English has them", () => {
+    for (let v = 1; v <= 16; v++) expect(kingsRef(4, v), `1 Kings 4:${v}`).toEqual([`4:${v}`]);
+    for (let v = 5; v <= 16; v++) expect(kingsRef(5, v), `1 Kings 5:${v}`).toEqual([`5:${v}`]);
+  });
+
+  it('gives none of the 84 verses the ref none, and no verse past the end of its chapter', () => {
+    for (let v = 1; v <= 33; v++) expect(kingsRef(4, v), `1 Kings 4:${v}`).not.toEqual([]);
+    for (let v = 1; v <= 17; v++) expect(kingsRef(5, v), `1 Kings 5:${v}`).not.toEqual([]);
+    for (let v = 1; v <= 34; v++) expect(kingsRef(6, v), `1 Kings 6:${v}`).not.toEqual([]);
+  });
+
+  it('puts the English verses at the Swete verses they are in, the other way', () => {
+    expect(kings.toGreek('1ki 4:27').refs).toEqual(['1ki 4:20']);
+    expect(kings.toGreek('1ki 4:34').refs).toEqual(['1ki 4:30']);
+    expect(kings.toGreek('1ki 3:1').refs).toEqual(['1ki 4:31']);
+    expect(kings.toGreek('1ki 9:16').refs).toEqual(['1ki 4:32']);
+    expect(kings.toGreek('1ki 5:1').refs).toEqual(['1ki 5:1']);
+    expect(kings.toGreek('1ki 5:16').refs).toEqual(['1ki 5:16']);
+    expect(kings.toGreek('1ki 5:17').refs).toEqual(['1ki 6:2']);
+    expect(kings.toGreek('1ki 5:18').refs.sort()).toEqual(['1ki 5:17', '1ki 6:3']);
+    expect(kings.toGreek('1ki 6:2').refs).toEqual(['1ki 6:6']);
+    expect(kings.toGreek('1ki 6:3').refs.sort()).toEqual(['1ki 6:7', '1ki 6:8']);
+    expect(kings.toGreek('1ki 6:9').refs).toEqual(['1ki 6:14']);
+    expect(kings.toGreek('1ki 6:36').refs).toEqual(['1ki 6:34']);
+    expect(kings.toGreek('1ki 6:37').refs).toEqual(['1ki 6:4']);
+    expect(kings.toGreek('1ki 6:38').refs).toEqual(['1ki 6:5']);
+    // the English 6:11-14 (the word of the Lord to Solomon) and 6:18 (the carved cedar) are not in Swete's Greek
+    for (const v of [11, 12, 13, 14, 18]) expect(kings.toGreek(`1ki 6:${v}`).state, `1 Kings 6:${v}`).toBe('none');
+  });
+});
