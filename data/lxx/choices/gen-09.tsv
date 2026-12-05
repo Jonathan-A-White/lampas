@@ -71,7 +71,7 @@ Gen.36:11#6	N-NSM	Θαιμάν		0.80
 Gen.36:11#7	N-NSM	Ὠμάν		0.80	
 Gen.36:11#8	N-NSM	ΣωφάρΓοθόμ		0.80	
 Gen.36:11#10	N-NSM	Κενέζ		0.80	
-Gen.36:12#1	N-NSF	Θαμνά	guess	0.40	guess: the model chose outside the candidates
+Gen.36:12#1	N-NSF	Θαμνά		0.80	
 Gen.36:12#4	N-NSF	παλλακή		0.80	
 Gen.36:12#5	N-GSM	Ἐλιφάς		0.80	
 Gen.36:12#8	N-GSM	Ἠσαῦ		0.80	

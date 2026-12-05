@@ -422,7 +422,7 @@ Gen.15:20#3	N-APM	Χετταῖος	guess	0.40	guess: the model answered with no
 Gen.15:20#6	N-APM	Φερεζαῖος		0.80	
 Gen.15:20#9	N-APM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
 Gen.15:21#9	N-APM	Εὑαῖος		0.80	
-Gen.16:1#1	N-NSF	Σάρα	guess	0.40	guess: the model chose outside the candidates
+Gen.16:1#1	N-NSF	Σάρα		0.80	
 Gen.16:1#5	N-GSM	Ἀβράμ		0.80	
 Gen.16:1#7	V-IAI-3S	τίκτω		0.80	
 Gen.16:1#8	P-DSM	αὐτός		0.80	
