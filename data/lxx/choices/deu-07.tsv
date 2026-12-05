@@ -100,7 +100,7 @@ Deu.31:6#8	CONJ-N	μηδέ		0.80
 Deu.31:6#9	V-AOS-2S	πτοέω	unsure	0.50	model: unsure
 Deu.31:6#12	P-GPM	αὐτός		0.80	
 Deu.31:6#27	V-2AAS-3S	ἀνίημι		0.80	
-Deu.31:6#31	V-2AAS-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Deu.31:6#31	V-2AAS-3S	ἐγκαταλείπω		0.80	
 Deu.31:7#7	P-DSM	αὐτός		0.80	
 Deu.31:7#9	A-GSM	πᾶς		0.80	
 Deu.31:7#10	N-GSM	Ἰσραήλ		0.80	
@@ -110,7 +110,7 @@ Deu.31:7#21	D-GSM	οὗτος		0.80
 Deu.31:7#32	P-DPM	αὐτός		0.80	
 Deu.31:7#36	P-DPM	αὐτός		0.80	
 Deu.31:8#8	V-FAI-3S	ἀνίημι		0.80	
-Deu.31:8#12	V-2AAS-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Deu.31:8#12	V-2AAS-3S	ἐγκαταλείπω		0.80	
 Deu.31:8#16	CONJ-N	μηδέ		0.80	
 Deu.31:8#17	V-PAM-2S	δειλιάω		0.80	
 Deu.31:9#4	T-APN	ὁ		0.80	
@@ -225,7 +225,7 @@ Deu.31:26#8	P-ASN	αὐτός		0.80
 Deu.31:26#10	N-GPN	πλάγιον	unsure	0.50	model: unsure
 Deu.31:26#25	N-ASN	μαρτύριον		0.80	
 Deu.31:27#5	N-ASM	ἐρεθισμός		0.80	
-Deu.31:27#15	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.31:27#15	P-1GS	ἐγώ		0.80	
 Deu.31:27#16	V-PAP-GSM	ζάω		0.80	
 Deu.31:27#21	V-IAI-2P	εἰμί		0.80	
 Deu.31:27#22	T-APN	ὁ		0.80	
@@ -311,7 +311,7 @@ Deu.32:14#20	N-ASN	αἷμα		0.80
 Deu.32:14#21	N-GSF	σταφυλή		0.80	
 Deu.32:15#3	N-NSM	Ἰακώβ		0.80	
 Deu.32:15#10	V-API-3S	λιπαίνω		0.80	
-Deu.32:15#14	V-2AAI-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Deu.32:15#14	V-2AAI-3S	ἐγκαταλείπω		0.80	
 Deu.32:15#25	P-GSM	αὐτός		0.80	
 Deu.32:16#4	A-DPM	ἀλλότριος		0.80	
 Deu.32:16#7	P-GPM	αὐτός		0.80	
@@ -319,7 +319,7 @@ Deu.32:17#7	R-DPM	ὅς, ἥ		0.80
 Deu.32:17#10	A-NPM	καινός		0.80	
 Deu.32:17#11	A-NPM	πρόσφατος		0.80	
 Deu.32:17#18	P-GPM	αὐτός		0.80	
-Deu.32:18#5	V-2AAI-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Deu.32:18#5	V-2AAI-2S	ἐγκαταλείπω		0.80	
 Deu.32:18#7	V-2ADI-2S	ἐπιλανθάνομαι		0.80	
 Deu.32:19#11	P-GSM	αὐτός		0.80	
 Deu.32:20#3	V-FAI-1S	ἀποστρέφω		0.80	
@@ -412,9 +412,9 @@ Deu.32:38#17	V-AAM-3P	βοηθέω		0.80
 Deu.32:38#20	V-AOM-3P	γίγνομαι		0.80	
 Deu.32:38#22	N-NPM	σκεπαστής		0.80	
 Deu.32:39#10	PREP	πλήν		0.80	
-Deu.32:39#11	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.32:39#11	P-1GS	ἐγώ		0.80	
 Deu.32:39#13	V-PAI-1S	ἀποκτέννω		0.80	
-Deu.32:39#15	V-PAN	ζάω	guess	0.40	guess: the model chose outside the candidates
+Deu.32:39#15	V-PAN	ζάω		0.80	
 Deu.32:39#16	V-FAI-1S	ποιέω		0.80	
 Deu.32:39#24	V-2FMI-3S	ἐξαιρέω		0.80	
 Deu.32:40#10	V-FMI-1S	ὄμνυμι		0.80	
@@ -462,7 +462,7 @@ Deu.32:49#1	V-2AAM-2S	ἀναβαίνω		0.80
 Deu.32:49#3	T-ASN	ὁ		0.80	
 Deu.32:49#4	N-ASN	ὄρος		0.80	
 Deu.32:49#5	T-ASN	ὁ		0.80	
-Deu.32:49#6	N-ASN	Ἀβαρείν	guess	0.40	guess: the model answered with no candidates
+Deu.32:49#6	N-ASN	Ἀβαρείν		0.80	
 Deu.32:49#7	D-ASN	οὗτος	unsure	0.50	model: unsure
 Deu.32:49#8	N-ASN	ὄρος	unsure	0.50	model: unsure
 Deu.32:49#9	N-ASN	Ναβαύ	unsure	0.50	model: unsure
@@ -561,7 +561,7 @@ Deu.33:16#8	A-NPN	δεκτός		0.80
 Deu.33:16#9	T-DSM	ὁ		0.80	
 Deu.33:16#10	V-APP-DSM	ὁράω		0.80	
 Deu.33:16#12	T-DSM	ὁ		0.80	
-Deu.33:16#14	V-2AAO-3P	ἔρχομαι	guess	0.40	guess: the model answered with no candidates
+Deu.33:16#14	V-2AAO-3P	ἔρχομαι		0.80	
 Deu.33:16#17	N-GSM	Ἰωσήφ		0.80	
 Deu.33:16#20	N-GSF	κορυφή		0.80	
 Deu.33:16#21	V-APP-NSM	δοξάζω		0.80	

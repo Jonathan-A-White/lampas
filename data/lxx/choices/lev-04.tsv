@@ -225,7 +225,7 @@ Lev.13:45#21	T-ASN	ὁ		0.80
 Lev.13:45#22	N-ASN	στόμα		0.80	
 Lev.13:45#23	P-GSM	αὐτός		0.80	
 Lev.13:45#24	V-2AMM-3S	περιβάλλω		0.80	
-Lev.13:45#27	V-FPI-3S	καλέω	guess	0.40	guess: the model answered with no candidates
+Lev.13:45#27	V-FPI-3S	καλέω		0.80	
 Lev.13:46#4	K-APF	ὅσος	guess	0.40	guess: the model answered with no candidates
 Lev.13:46#8	P-GSM	αὐτός		0.80	
 Lev.13:46#20	P-GSM	αὐτός		0.80	
@@ -275,7 +275,7 @@ Lev.13:54#24	A-ASN	δεύτερος		0.80
 Lev.13:55#6	T-ASN	ὁ		0.80	
 Lev.13:55#7	V-APN	πλύνω		0.80	
 Lev.13:55#8	P-ASN	αὐτός		0.80	
-Lev.13:55#12	D-NSF	ὅδε	guess	0.40	guess: the model chose outside the candidates
+Lev.13:55#12	D-NSF	ὅδε		0.80	
 Lev.13:55#14	V-2AAI-3S	μεταβάλλω		0.80	
 Lev.13:55#23	V-PPI-3S	διαχέω		0.80	
 Lev.13:55#24	A-NSN	ἀκάθαρτος		0.80	
@@ -540,7 +540,7 @@ Lev.14:33#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80
 Lev.14:33#7	N-ASM	Ἀαρών		0.80	
 Lev.14:34#7	T-GPM	ὁ		0.80	
 Lev.14:34#8	A-GPM	Χανααναῖος		0.80	
-Lev.14:34#25	A-GSF	ἔγκτητος	guess	0.40	guess: the model answered with no candidates
+Lev.14:34#25	A-GSF	ἔγκτητος		0.80	
 Lev.14:35#3	X-GSM	τις	guess	0.40	guess: the model chose outside the candidates
 Lev.14:35#4	P-GSM	αὐτός		0.80	
 Lev.14:35#13	N-NSF	ἁφή		0.80	
@@ -557,7 +557,7 @@ Lev.14:37#15	P-GPF	αὐτός	unsure	0.50	model: unsure
 Lev.14:37#16	A-NSF-C	ταπεινός	guess	0.40	guess: the model chose outside the candidates
 Lev.14:38#14	V-FAI-3S	ἀφορίζω		0.80	
 Lev.14:38#20	N-APF	ἡμέρα		0.80	
-Lev.14:39#2	V-FAI-3S	ἐπανήκω	guess	0.40	guess: the model chose outside the candidates
+Lev.14:39#2	V-FAI-3S	ἐπανήκω		0.80	
 Lev.14:39#16	V-API-3S	διαχέω		0.80	
 Lev.14:40#2	V-FAI-3S	προστάσσω		0.80	
 Lev.14:40#6	V-FAI-3P	ἐξαιρέω		0.80	

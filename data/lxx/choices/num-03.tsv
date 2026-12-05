@@ -362,7 +362,7 @@ Num.7:77#16	N-NSN	δῶρον		0.80
 Num.7:77#17	N-GSM	Φαγεήλ		0.80	
 Num.7:77#19	N-GSM	Ἐχράν		0.80	
 Num.7:78#8	N-GSM	Νεφθαλεί		0.80	
-Num.7:78#9	N-NSM	Ἀχειρέ	guess	0.40	guess: the model answered with no candidates
+Num.7:78#9	N-NSM	Ἀχειρέ		0.80	
 Num.7:78#11	N-GSM	Αἰνάν		0.80	
 Num.7:79#1	T-ASN	ὁ		0.80	
 Num.7:79#2	N-ASN	δῶρον		0.80	
@@ -386,7 +386,7 @@ Num.7:83#12	A-APF	ἐνιαύσιος		0.80
 Num.7:83#14	D-NSN	οὗτος		0.80	
 Num.7:83#15	T-NSN	ὁ		0.80	
 Num.7:83#16	N-NSN	δῶρον		0.80	
-Num.7:83#17	N-GSM	Ἀχειρέ	guess	0.40	guess: the model answered with no candidates
+Num.7:83#17	N-GSM	Ἀχειρέ		0.80	
 Num.7:83#19	N-GSM	Αἰνάν		0.80	
 Num.7:84#9	P-ASN	αὐτός		0.80	
 Num.7:84#13	N-GSM	Ἰσραήλ		0.80	
@@ -592,7 +592,7 @@ Num.9:2#8	N-ASN	πάσχα		0.80
 Num.9:2#11	P-GSN	αὐτός		0.80	
 Num.9:3#11	P-ASN	αὐτός		0.80	
 Num.9:3#17	P-GSN	αὐτός		0.80	
-Num.9:3#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.9:3#21	N-ASF	σύγκρισις		0.80	
 Num.9:3#22	P-GSN	αὐτός		0.80	
 Num.9:3#24	P-ASN	αὐτός		0.80	
 Num.9:4#6	N-GSM	Ἰσραήλ		0.80	

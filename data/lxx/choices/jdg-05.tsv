@@ -80,7 +80,7 @@ Jdg.16:13#5	N-ASM	Σαμψών		0.80
 Jdg.16:13#7	V-AAI-2S	πλανάω		0.80	
 Jdg.16:13#13	N-APN	ψεῦδος		0.80	
 Jdg.16:13#18	I-DSN	τίς		0.80	
-Jdg.16:13#25	V-AAS-2S	ὑφαίνω	guess	0.40	guess: the model chose outside the candidates
+Jdg.16:13#25	V-AAS-2S	ὑφαίνω		0.80	
 Jdg.16:13#28	N-APF	σειρά		0.80	
 Jdg.16:13#36	V-AAS-2S	ἐγκρούω		0.80	
 Jdg.16:13#48	A-NSM	ἀσθενής		0.80	
@@ -246,8 +246,8 @@ Jdg.17:4#18	N-DSM	ἀργυροκόπος		0.80
 Jdg.17:4#21	P-ASN	αὐτός		0.80	
 Jdg.17:4#22	A-ASN	γλυπτός		0.80	
 Jdg.17:4#24	A-ASN	χωνευτός		0.80	
-Jdg.17:4#29	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
-Jdg.17:5#4	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.17:4#29	N-GSM	Μειχαίας		0.80	
+Jdg.17:5#4	N-GSM	Μειχαίας		0.80	
 Jdg.17:5#5	P-DSM	αὐτός		0.80	
 Jdg.17:5#6	N-NSM	οἶκος		0.80	
 Jdg.17:5#10	N-ASN	ἐφούδ	guess	0.40	guess: the model answered with no candidates
@@ -266,7 +266,7 @@ Jdg.17:8#6	N-GSF	Βηθλεέμ		0.80
 Jdg.17:8#9	N-GSM	Ἰούδας		0.80	
 Jdg.17:8#12	R-DSM	ὅς, ἥ		0.80	
 Jdg.17:8#20	N-GSM	Ἐφραίμ		0.80	
-Jdg.17:8#24	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.17:8#24	N-GSM	Μειχαίας		0.80	
 Jdg.17:8#28	P-GSM	αὐτός		0.80	
 Jdg.17:9#3	P-DSM	αὐτός		0.80	
 Jdg.17:9#4	N-NSM	Μειχαίας		0.80	
@@ -282,7 +282,7 @@ Jdg.17:11#16	P-DSM	αὐτός		0.80
 Jdg.17:11#21	P-GSM	αὐτός		0.80	
 Jdg.17:12#3	N-NSM	Μειχαίας		0.80	
 Jdg.17:12#10	P-DSM	αὐτός		0.80	
-Jdg.17:12#17	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.17:12#17	N-GSM	Μειχαίας		0.80	
 Jdg.17:13#3	N-NSM	Μειχαίας		0.80	
 Jdg.18:1#9	N-DSM	Ἰσραήλ		0.80	
 Jdg.18:1#17	N-GSM	Δάν		0.80	
@@ -297,9 +297,9 @@ Jdg.18:2#18	T-GSN	ὁ		0.80
 Jdg.18:2#19	V-ADN	κατασκέπτομαι		0.80	
 Jdg.18:2#35	V-2AAI-3P	ἔρχομαι		0.80	
 Jdg.18:2#38	N-GSM	Ἐφραίμ		0.80	
-Jdg.18:2#41	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:2#41	N-GSM	Μειχαίας		0.80	
 Jdg.18:2#43	V-AOI-3P	αὐλίζομαι		0.80	
-Jdg.18:3#3	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:3#3	N-GSM	Μειχαίας		0.80	
 Jdg.18:3#18	P-DSM	αὐτός		0.80	
 Jdg.18:3#19	I-NSM	τίς		0.80	
 Jdg.18:3#24	I-ASN	τίς		0.80	
@@ -355,7 +355,7 @@ Jdg.18:12#24	N-GSF	Καριαθιαρείμ		0.80
 Jdg.18:13#4	N-ASN	ὄρος		0.80	
 Jdg.18:13#5	N-GSM	Ἐφραίμ		0.80	
 Jdg.18:13#7	V-2AAI-3P	ἔρχομαι		0.80	
-Jdg.18:13#10	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:13#10	N-GSM	Μειχαίας		0.80	
 Jdg.18:14#5	N-NPM	ἀνήρ		0.80	
 Jdg.18:14#7	V-RNP-NPM	πορεύομαι	unsure	0.50	model: unsure
 Jdg.18:14#8	V-ADN	κατασκέπτομαι		0.80	
@@ -371,7 +371,7 @@ Jdg.18:14#34	V-2AAM-2P	γινώσκω		0.80
 Jdg.18:14#35	R-ASN	ὅς, ἥ		0.80	
 Jdg.18:14#36	X-ASN	τις		0.80	
 Jdg.18:15#5	V-2AAI-3P	εἰσέρχομαι		0.80	
-Jdg.18:15#14	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:15#14	N-GSM	Μειχαίας		0.80	
 Jdg.18:16#4	N-NPM	ἀνήρ		0.80	
 Jdg.18:16#7	T-APN	ὁ		0.80	
 Jdg.18:16#8	N-APN	σκεῦος		0.80	
@@ -381,7 +381,7 @@ Jdg.18:16#21	N-GSM	Δάν		0.80
 Jdg.18:17#5	N-NPM	ἀνήρ		0.80	
 Jdg.18:17#8	V-ADN	κατασκέπτομαι		0.80	
 Jdg.18:18#2	V-2AAI-3P	εἰσέρχομαι		0.80	
-Jdg.18:18#6	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:18#6	N-GSM	Μειχαίας		0.80	
 Jdg.18:18#12	V-2AAI-3P	λαμβάνω		0.80	
 Jdg.18:18#13	T-ASN	ὁ		0.80	
 Jdg.18:18#14	A-ASN	γλυπτός		0.80	
@@ -412,9 +412,9 @@ Jdg.18:21#8	N-APN	τέκνον		0.80
 Jdg.18:21#13	T-ASN	ὁ		0.80	
 Jdg.18:21#14	N-ASN	βάρος		0.80	
 Jdg.18:21#16	P-GPM	αὐτός		0.80	
-Jdg.18:22#5	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:22#5	N-GSM	Μειχαίας		0.80	
 Jdg.18:22#8	N-NSM	Μειξαίας		0.80	
-Jdg.18:22#19	N-GSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:22#19	N-GSM	Μειχαίας		0.80	
 Jdg.18:22#20	V-AAI-3P	βοάω		0.80	
 Jdg.18:22#22	V-2AMI-3P	καταλαμβάνω		0.80	
 Jdg.18:22#25	N-GSM	Δάν		0.80	
@@ -423,7 +423,7 @@ Jdg.18:23#4	N-ASN	πρόσωπον		0.80
 Jdg.18:23#5	P-GPM	αὐτός		0.80	
 Jdg.18:23#7	N-GSM	Δάν		0.80	
 Jdg.18:23#10	T-DSM	ὁ		0.80	
-Jdg.18:23#11	N-DSM	Μειχαίας	guess	0.40	guess: the model answered with no candidates
+Jdg.18:23#11	N-DSM	Μειχαίας		0.80	
 Jdg.18:23#12	I-NSN	τίς		0.80	
 Jdg.18:23#16	V-AAI-2S	βοάω		0.80	
 Jdg.18:24#3	N-NSM	Μειχαίας		0.80	
@@ -540,14 +540,14 @@ Jdg.19:9#42	V-FAI-2P	ὀρθρίζω		0.80
 Jdg.19:9#50	T-ASN	ὁ		0.80	
 Jdg.19:9#51	N-ASN	σκήνωμα		0.80	
 Jdg.19:10#6	V-AON	αὐλίζομαι		0.80	
-Jdg.19:10#15	N-GSF	Ἰεβούς	guess	0.40	guess: the model chose outside the candidates
+Jdg.19:10#15	N-GSF	Ἰεβούς		0.80	
 Jdg.19:10#18	N-NSF	Ἱερουσαλήμ		0.80	
 Jdg.19:10#21	P-GSM	αὐτός		0.80	
 Jdg.19:10#22	N-NSN	ζεῦγος	unsure	0.50	model: unsure
 Jdg.19:10#24	V-RPP-GPM	ἐπισάττω		0.80	
 Jdg.19:10#28	P-GSM	αὐτός		0.80	
 Jdg.19:10#30	P-GSM	αὐτός		0.80	
-Jdg.19:11#4	N-GSF	Ἰεβούς	guess	0.40	guess: the model chose outside the candidates
+Jdg.19:11#4	N-GSF	Ἰεβούς		0.80	
 Jdg.19:11#8	V-LAI-3S	προβαίνω		0.80	
 Jdg.19:11#17	P-GSM	αὐτός		0.80	
 Jdg.19:11#24	T-GSM	ὁ		0.80	
@@ -627,7 +627,7 @@ Jdg.19:25#15	P-GSM	αὐτός		0.80
 Jdg.19:25#39	T-ASN	ὁ		0.80	
 Jdg.19:26#15	ADV	οὗ	unsure	0.50	model: unsure
 Jdg.19:26#22	T-GSN	ὁ		0.80	
-Jdg.19:26#23	V-AAN	διαφαύσκω	guess	0.40	guess: the model chose outside the candidates
+Jdg.19:26#23	V-AAN	διαφαύσκω		0.80	
 Jdg.19:27#6	T-ASN	ὁ		0.80	
 Jdg.19:27#20	P-GSM	αὐτός		0.80	
 Jdg.19:27#27	P-GSM	αὐτός		0.80	

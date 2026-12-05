@@ -317,7 +317,7 @@ Lev.21:6#13	P-GPM	αὐτός		0.80
 Lev.21:6#18	N-APN	δῶρον		0.80	
 Lev.21:6#21	P-GPM	αὐτός		0.80	
 Lev.21:6#26	A-NPM	ἅγιος		0.80	
-Lev.21:7#4	V-RPP-ASF	βεβηλόω	guess	0.40	guess: the model answered with no candidates
+Lev.21:7#4	V-RPP-ASF	βεβηλόω		0.80	
 Lev.21:7#9	V-RPP-ASF	ἐκβάλλω		0.80	
 Lev.21:7#13	A-NSM	ἅγιος		0.80	
 Lev.21:7#18	P-GSM	αὐτός		0.80	
@@ -359,7 +359,7 @@ Lev.21:12#20	N-NSN	Χριστός		0.80
 Lev.21:12#24	P-DSM	αὐτός		0.80	
 Lev.21:13#6	P-GSM	αὐτός		0.80	
 Lev.21:14#4	V-RPP-ASF	ἐκβάλλω		0.80	
-Lev.21:14#6	V-RPP-ASF	βεβηλόω	guess	0.40	guess: the model answered with no candidates
+Lev.21:14#6	V-RPP-ASF	βεβηλόω		0.80	
 Lev.21:14#18	P-GSM	αὐτός		0.80	
 Lev.21:15#3	V-FAI-3S	βεβηλόω		0.80	
 Lev.21:15#4	T-ASN	ὁ		0.80	
@@ -448,7 +448,7 @@ Lev.22:3#19	K-APN	ὅσος		0.80
 Lev.22:3#24	N-GSM	Ἰσραήλ		0.80	
 Lev.22:3#30	P-GSM	αὐτός		0.80	
 Lev.22:3#32	P-DSM	αὐτός		0.80	
-Lev.22:3#39	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Lev.22:3#39	P-1GS	ἐγώ		0.80	
 Lev.22:4#6	N-GSM	Ἀαρών		0.80	
 Lev.22:4#11	N-DSF	λέπρα	unsure	0.50	model: unsure
 Lev.22:4#13	A-NSM	γονορρυής		0.80	
@@ -489,7 +489,7 @@ Lev.22:9#19	P-APN	αὐτός		0.80
 Lev.22:10#6	A-APN	ἅγιος		0.80	
 Lev.22:10#13	A-APN	ἅγιος		0.80	
 Lev.22:11#4	V-ADS-3S	κτάομαι		0.80	
-Lev.22:11#6	A-ASF	ἔγκτητος	guess	0.40	guess: the model answered with no candidates
+Lev.22:11#6	A-ASF	ἔγκτητος		0.80	
 Lev.22:11#13	P-GSM	αὐτός		0.80	
 Lev.22:11#15	A-NPM	οἰκογενής		0.80	
 Lev.22:11#16	P-GSM	αὐτός		0.80	

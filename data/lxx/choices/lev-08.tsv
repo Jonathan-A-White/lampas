@@ -100,7 +100,7 @@ Lev.26:23#11	A-NPM	πλάγιος		0.80
 Lev.26:25#2	V-FAI-1S	ἐπάγω		0.80	
 Lev.26:25#10	V-FMI-2P	καταφεύγω		0.80	
 Lev.26:26#2	T-DSN	ὁ		0.80	
-Lev.26:26#3	V-AAN	θλίβω	guess	0.40	guess: the model chose outside the candidates
+Lev.26:26#3	V-AAN	θλίβω		0.80	
 Lev.26:26#5	N-DSF	σιτοδεία		0.80	
 Lev.26:26#8	V-FAI-3P	πέσσω		0.80	
 Lev.26:26#10	N-NPF	γυνή		0.80	
@@ -175,7 +175,7 @@ Lev.26:41#30	P-GPM	αὐτός		0.80
 Lev.26:42#5	N-GSM	Ἰακώβ		0.80	
 Lev.26:42#9	N-GSM	Ἰσαάκ		0.80	
 Lev.26:42#13	N-GSM	Ἀβραάμ		0.80	
-Lev.26:43#4	V-FPI-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Lev.26:43#4	V-FPI-3S	ἐγκαταλείπω		0.80	
 Lev.26:43#6	P-GPM	αὐτός		0.80	
 Lev.26:43#8	V-FDI-3S	προσδέχομαι		0.80	
 Lev.26:43#11	T-APN	ὁ		0.80	

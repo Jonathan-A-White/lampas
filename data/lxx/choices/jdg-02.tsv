@@ -90,7 +90,7 @@ Jdg.5:16#14	N-GSM	Ῥουβήν		0.80
 Jdg.5:16#15	A-NPM	μέγας		0.80	
 Jdg.5:16#16	N-NPM	ἐξετασμός		0.80	
 Jdg.5:16#17	N-GSF	καρδία		0.80	
-Jdg.5:17#1	N-NSF	Γαλαάδ	guess	0.40	guess: the model answered with no candidates
+Jdg.5:17#1	N-NSF	Γαλαάδ		0.80	
 Jdg.5:17#3	T-DSN	ὁ		0.80	
 Jdg.5:17#9	N-NSM	Δάν		0.80	
 Jdg.5:17#11	I-ASN	τίς		0.80	
@@ -116,10 +116,10 @@ Jdg.5:20#3	V-AMI-3P	παρατάσσω		0.80
 Jdg.5:20#8	P-GPM	αὐτός		0.80	
 Jdg.5:20#9	V-AMI-3P	παρατάσσω		0.80	
 Jdg.5:20#11	N-GSM	Σεισαρά		0.80	
-Jdg.5:21#2	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
+Jdg.5:21#2	N-GSM	Κεισών		0.80	
 Jdg.5:21#3	V-AAI-3S	ἐκσύρω		0.80	
 Jdg.5:21#6	A-GPM	ἀρχαῖος		0.80	
-Jdg.5:21#8	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
+Jdg.5:21#8	N-GSM	Κεισών		0.80	
 Jdg.5:21#9	V-FAI-3S	καταπατέω		0.80	
 Jdg.5:21#11	N-NSF	ψυχή		0.80	
 Jdg.5:21#13	A-NSF	δυνατός		0.80	

@@ -199,7 +199,7 @@ Lev.10:6#25	V-FAI-2P	διαρρήγνυμι		0.80
 Lev.10:6#28	V-2AAS-2P	ἀποθνήσκω		0.80	
 Lev.10:6#42	N-GSM	Ἰσραήλ		0.80	
 Lev.10:6#43	V-FDI-3P	κλαίω	unsure	0.50	model: unsure
-Lev.10:6#45	N-ASM	ἐμπυρισμός	guess	0.40	guess: the model answered with no candidates
+Lev.10:6#45	N-ASM	ἐμπυρισμός		0.80	
 Lev.10:7#13	V-2AAS-2P	ἀποθνήσκω		0.80	
 Lev.10:7#14	T-NSN	ὁ		0.80	
 Lev.10:7#16	N-NSN	ἔλαιον		0.80	

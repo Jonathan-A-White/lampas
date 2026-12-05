@@ -514,7 +514,7 @@ Isa.5:14#15	V-2AAN	διαλείπω		0.80
 Isa.5:15#5	V-FPI-3S	ἀτιμάζω		0.80	
 Isa.5:15#12	V-FPI-3P	ταπεινόω		0.80	
 Isa.5:16#12	V-FPI-3S	δοξάζω		0.80	
-Isa.5:17#2	V-FPI-3P	βόσκω	guess	0.40	guess: the model answered with no candidates
+Isa.5:17#2	V-FPI-3P	βόσκω		0.80	
 Isa.5:17#4	V-RPP-NPM	διαρπάζω		0.80	
 Isa.5:17#10	T-GPM	ὁ	unsure	0.50	model: unsure
 Isa.5:17#11	V-RPP-GPM	ἀπολαμβάνω	unsure	0.50	model: unsure

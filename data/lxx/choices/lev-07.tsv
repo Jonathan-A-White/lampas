@@ -194,7 +194,7 @@ Lev.23:39#11	CONJ	ὅταν		0.80
 Lev.23:39#12	V-AAS-2P	συντελέω		0.80	
 Lev.23:39#13	T-APN	ὁ		0.80	
 Lev.23:39#14	N-APN	γένημα		0.80	
-Lev.23:39#20	A-NUI	ἑπτά	guess	0.40	guess: the model answered with no candidates
+Lev.23:39#20	A-NUI	ἑπτά		0.80	
 Lev.23:39#21	N-APF	ἡμέρα		0.80	
 Lev.23:39#26	N-NSF	ἀνάπαυσις		0.80	
 Lev.23:39#32	N-NSF	ἀνάπαυσις		0.80	
@@ -303,7 +303,7 @@ Lev.24:20#18	P-DSM	αὐτός		0.80
 Lev.24:21#8	V-PPM-3S	θανατόω		0.80	
 Lev.24:22#1	N-NSF	δικαίωσις		0.80	
 Lev.24:22#7	T-DSM	ὁ		0.80	
-Lev.24:22#8	A-DSM	ἐγχώριος	guess	0.40	guess: the model answered with no candidates
+Lev.24:22#8	A-DSM	ἐγχώριος		0.80	
 Lev.24:23#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.24:23#6	N-GSM	Ἰσραήλ		0.80	
 Lev.24:23#8	V-2AAI-3P	ἐξάγω		0.80	
@@ -397,7 +397,7 @@ Lev.25:15#10	ADV	πλησίον		0.80
 Lev.25:15#15	V-FMI-3S	ἀποδίδωμι		0.80	
 Lev.25:16#3	A-ASN-C	πλείων, πλεῖον		0.80	
 Lev.25:16#6	V-PAS-3S	πληθύνω		0.80	
-Lev.25:16#8	N-ASF	ἔγκτησις	guess	0.40	guess: the model answered with no candidates
+Lev.25:16#8	N-ASF	ἔγκτησις		0.80	
 Lev.25:16#9	P-GSM	αὐτός		0.80	
 Lev.25:16#13	A-ASN-C	ἐλάσσων		0.80	
 Lev.25:16#16	V-AAS-3S	ἐλαττονόω		0.80	

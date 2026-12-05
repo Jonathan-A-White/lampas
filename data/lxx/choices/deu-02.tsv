@@ -156,7 +156,7 @@ Deu.4:30#13	V-FPI-2S	ἐπιστρέφω		0.80
 Deu.4:30#20	V-FDI-2S	εἰσακούω	unsure	0.50	model: unsure
 Deu.4:30#23	P-GSM	αὐτός		0.80	
 Deu.4:31#3	A-NSM	οἰκτίρμων		0.80	
-Deu.4:31#9	V-FAI-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Deu.4:31#9	V-FAI-3S	ἐγκαταλείπω		0.80	
 Deu.4:31#13	V-FAI-3S	ἐκτρίβω		0.80	
 Deu.4:31#16	V-FDI-3S	ἐπιλανθάνομαι	unsure	0.50	model: unsure
 Deu.4:31#24	P-DPM	αὐτός		0.80	
@@ -411,7 +411,7 @@ Deu.5:29#28	P-GPM	αὐτός		0.80
 Deu.5:30#3	P-DPM	αὐτός		0.80	
 Deu.5:30#4	V-2APM-2P	ἀποστρέφω		0.80	
 Deu.5:31#3	ADV	αὐτοῦ		0.80	
-Deu.5:31#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.5:31#6	P-1GS	ἐγώ		0.80	
 Deu.5:31#8	V-FAI-1S	λαλέω		0.80	
 Deu.5:31#14	T-APN	ὁ		0.80	
 Deu.5:31#15	N-APN	δικαίωμα		0.80	
@@ -550,7 +550,7 @@ Deu.7:3#13	P-GSM	αὐτός		0.80
 Deu.7:3#17	P-GSM	αὐτός		0.80	
 Deu.7:3#19	V-FDI-2S	λαμβάνω		0.80	
 Deu.7:4#1	V-FAI-3S	ἀφίστημι		0.80	
-Deu.7:4#7	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.7:4#7	P-1GS	ἐγώ		0.80	
 Deu.7:4#21	T-ASN	ὁ		0.80	
 Deu.7:4#22	N-ASN	τάχος		0.80	
 Deu.7:5#4	P-DPM	αὐτός		0.80	
@@ -655,7 +655,7 @@ Deu.7:18#13	N-DSM	Φαραώ		0.80
 Deu.7:18#15	A-DPM	πᾶς		0.80	
 Deu.7:18#16	T-DPM	ὁ		0.80	
 Deu.7:18#17	A-DPM	Αἰγύπτιος		0.80	
-Deu.7:19#6	V-2AAI-3P	ὁράω	guess	0.40	guess: the model answered with no candidates
+Deu.7:19#6	V-2AAI-3P	ὁράω		0.80	
 Deu.7:19#10	T-APN	ὁ		0.80	
 Deu.7:19#11	N-APN	σημεῖον		0.80	
 Deu.7:19#13	T-APN	ὁ		0.80	

@@ -136,7 +136,7 @@ Jdg.8:24#17	P-GSM	αὐτός		0.80
 Jdg.8:24#19	N-NPN	ἐνώτιον		0.80	
 Jdg.8:24#20	A-NPN	χρύσεος		0.80	
 Jdg.8:24#21	P-DPM	αὐτός		0.80	
-Jdg.8:24#23	N-NPM	Ἰσμαηλίτης	guess	0.40	guess: the model answered with no candidates
+Jdg.8:24#23	N-NPM	Ἰσμαηλείτης		0.80	
 Jdg.8:25#7	T-ASN	ὁ		0.80	
 Jdg.8:25#8	N-ASN	ἱμάτιον		0.80	
 Jdg.8:25#9	P-GSM	αὐτός		0.80	
@@ -493,7 +493,7 @@ Jdg.9:49#39	N-NPF	γυνή		0.80
 Jdg.9:50#3	N-NSM	Ἀβειμέλεχ		0.80	
 Jdg.9:50#5	N-GSF	Βαιθηρβερίθ	unsure	0.50	model: unsure
 Jdg.9:50#7	V-2AAI-3S	παρεμβάλλω		0.80	
-Jdg.9:50#9	N-DSF	Θηβής	guess	0.40	guess: the model chose outside the candidates
+Jdg.9:50#9	N-DSF	Θηβής		0.80	
 Jdg.9:51#6	A-DSN	μέσος		0.80	
 Jdg.9:51#21	V-AAI-3P	κλείω		0.80	
 Jdg.9:51#23	P-GPM	αὐτός		0.80	
