@@ -81,11 +81,22 @@ export const VIA_FEMININE_PLURAL = 'the first-declension feminine of an adjectiv
 export const VIA_NUMERAL = 'a letter with a tick is a numeral: the number it stands for, in words (the cardinal, and the ordinal in a case)';
 export const VIA_ARTICLE = 'the article before it is of another gender: the same case and number in the gender the article has';
 /**
- * The lemmas TAGNT writes as a verb's stem or infinitive where the dictionary has the verb itself (story mw-u2w5klk.476): φαγεῖν (G5315, 96 words of the New Testament, ἐσθίω's aorist stem) is the verb ἐσθίω. The data ships
+ * The lemmas the listing writes otherwise than the dictionary has them. TAGNT's verb stem or infinitive where the dictionary has the verb itself (story mw-u2w5klk.476): φαγεῖν (G5315, 96 words of the New Testament, ἐσθίω's aorist stem) is the verb ἐσθίω. The data ships
  * the dictionary lemma, so one verb is one lemma whether a layer settled the word, or a choice named TAGNT's φαγεῖν or the verb ἐσθίω. The listing's own sweep of TAGNT's verbs not in -ω, -μι or -μαι found no other
  * such lemma with a Septuagint count (δεῖ, ἔξεστι, χρή are verbs of their own that the dictionary lists so).
  */
-export const SHIPPED_LEMMAS: ReadonlyMap<string, string> = new Map([['φαγεῖν', 'ἐσθίω']].map(([from, to]) => [from.normalize('NFC'), to.normalize('NFC')] as const));
+export const SHIPPED_LEMMAS: ReadonlyMap<string, string> = new Map(
+  [
+    ['φαγεῖν', 'ἐσθίω'],
+    // the case the listing has wrong (story mw-u2w5klk.602): TBESG heads the name Δαβείρ (Jos 10:38, 12:13, 15:15, 15:49) in lower case, and the capital Swete prints at a clause's start makes the form-read name
+    // Ἀντιλήμπτωρ of the common noun ἀντιλήμπτωρ (Psa 90:2, 'my helper'). A row that names either in the right case ships it, so it is a chosen row and not a guess for the listing's case
+    ['δαβείρ', 'Δαβείρ'],
+    ['Ἀντιλήμπτωρ', 'ἀντιλήμπτωρ'],
+    // the same with the capital the other way, a name of the New Testament that the Septuagint's common noun shares (Dan 3:3, Job 2:11 and 42:17 the tyrant; Psa 89:5 the grass), the sweep of story mw-u2w5klk.602
+    ['Τύραννος', 'τύραννος'],
+    ['Χλόη', 'χλόη'],
+  ].map(([from, to]) => [from.normalize('NFC'), to.normalize('NFC')] as const),
+);
 
 /** The lemma a word ships under: the dictionary lemma of SHIPPED_LEMMAS, any other lemma as it is. */
 export const shippedLemma = (lemma: string): string => SHIPPED_LEMMAS.get(lemma.normalize('NFC')) ?? lemma;

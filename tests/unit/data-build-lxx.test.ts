@@ -247,6 +247,18 @@ describe('the index and the lexicon', () => {
     expect(lexicon['λόγος'].g).not.toBe('');
   });
 
+  it('looks a lemma up under the lemma the listing writes for it (SHIPPED_LEMMAS): the name Δαβείρ has TBESG\'s entry of δαβείρ, a lemma no table names has none under another case (story mw-u2w5klk.602)', () => {
+    const table = new Map<string, LxxLexiconEntry>([
+      ['δαβείρ', { g: 'dabir', d: 'dabir', s: 'G6780' }],
+      ['θαρσείς', { g: 'x', d: 'x', s: 'G1' }],
+      ['Χλόη', { g: 'Chloe', d: 'Chloe', s: 'G5514' }],
+    ]);
+    // the grass χλόη is not the name Χλόη: the fallback is for a shipped name only
+    expect(lexiconEntry(table, 'χλόη')).toBeUndefined();
+    expect(lexiconEntry(table, 'Δαβείρ'.normalize('NFC'))?.s).toBe('G6780');
+    expect(lexiconEntry(table, 'Θαρσείς')).toBeUndefined();
+  });
+
   it("looks a lemma of several forms up by each form, and gives one TBESG lacks an empty entry, named", () => {
     const table = new Map<string, LxxLexiconEntry>([['ὕδωρ', { g: 'water', d: 'water', s: 'G5204' }]]);
     expect(lexiconEntry(table, 'ὕδωρ, ὕδατος')?.g).toBe('water');

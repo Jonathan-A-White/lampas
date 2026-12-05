@@ -15,6 +15,7 @@ import { chapterFingerprint, removeStale, sortedKeys, writeIfChanged } from './d
 import { LXX2012_RELEASE, ensureLxx2012, parseUsfm, usfmFileOf, type UsfmBook } from './data/lxx2012';
 import { buildLxxBook, chapterRanges, parseAnnotations, parseTranslit, shippedChaptersLine, sweteBooks, sweteEmptyVerses, usfmCodeOf, aloneNote, withoutEnglishNote, type LampasVerses, type LxxBookInfo } from './data/lxxChapter';
 import { TVTMS_COMMIT, buildMaps, ensureTvtms, parseTvtms, type TvtmsMaps } from './data/tvtms';
+import { SHIPPED_LEMMAS } from './lxx/complete';
 import { ANNOTATIONS_DIR } from './lxx/release';
 import {
   STEP, SWETE, SWETE_LICENCE, SWETE_README, SWETE_TRANSLIT, SWETE_TRANSLIT_FILE, SWETE_VERSIFICATION, SWETE_WORDS, fetchPinned, pinnedPath, readPinned, type Fetcher,
@@ -93,9 +94,15 @@ function lemmaTable(tbesg: string): Map<string, LxxLexiconEntry> {
   return table;
 }
 
-/** The TBESG entry of a lemma. A lemma the derivation writes as several forms ('ὕδωρ, ὕδατος', 'οὕτω, οὕτως') is looked up whole and then by each form in turn. */
+/**
+ * The TBESG entry of a lemma. A lemma the derivation writes as several forms ('ὕδωρ, ὕδατος', 'οὕτω, οὕτως') is looked up whole and then by each form in turn; one that ships under another lemma than the listing's
+ * (SHIPPED_LEMMAS: the name Δαβείρ, which TBESG heads δαβείρ; a name only) is looked up last under the listing's (story mw-u2w5klk.602).
+ */
 export function lexiconEntry(table: ReadonlyMap<string, LxxLexiconEntry>, lemma: string): LxxLexiconEntry | undefined {
-  return table.get(lemma) ?? lemma.split(',').map((part) => table.get(part.trim())).find((entry) => entry !== undefined);
+  // only a name: TBESG's entry of the capital Χλόη (Chloe) is not the grass χλόη's
+  const name = lemma !== lemma.toLowerCase() && [...lemma][0] !== [...lemma][0].toLowerCase();
+  const listed = name ? [...SHIPPED_LEMMAS].filter(([, shipped]) => shipped === lemma).map(([from]) => table.get(from)) : [];
+  return table.get(lemma) ?? lemma.split(',').map((part) => table.get(part.trim())).find((entry) => entry !== undefined) ?? listed.find((entry) => entry !== undefined);
 }
 
 /**
