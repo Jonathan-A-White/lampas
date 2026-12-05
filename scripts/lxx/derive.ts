@@ -330,15 +330,19 @@ const VIA_CAPITAL_FORM = 'a capital mid-clause: the form itself as the lemma (Sw
 function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<DerivedWord | PendingWord>, trained: Trained, parsed: (form: string) => Candidate[]): Array<DerivedWord | PendingWord> {
   return outs.map((out, i) => {
     const word = words[i];
-    if (!isCapital(word.form) || (opensClause(words, i) && !isWholeClause(words, i))) return out;
-    // a word only Morpheus reads (Χεβρών as a Greek noun in two cases, Γάλγαλα in the feminine nominative and vocative, Ἰαβείς as the aorist of ἰάπτω) is also owed the name its shape gives (parser.ts nameBesideMorpheus), beside
-    if (!isDerived(out) && out.candidates.length > 0 && out.candidates.every((c) => c.source === 'morpheus')) {
+    if (!isCapital(word.form)) return out;
+    const opens = opensClause(words, i) && !isWholeClause(words, i);
+    // a word only Morpheus reads (Χεβρών as a Greek noun in two cases, Γάλγαλα in the feminine nominative and vocative, Ἰαβείς as the aorist of ἰάπτω) is also owed the name its shape gives (parser.ts nameBesideMorpheus), beside;
+    // one that opens a verse or a clause too (story mw-u2w5klk.616: Σάρα, Gen.16:1#1, read as σάρον alone), when Swete never writes the form in lower case: a capital there says nothing, the print does;
+    // but not in -ς, where a verse's first word is a participle or an adjective as often as a name (Προκαθίσας, 4Ma.5:1; Εὔνους, 4Ma.4:3)
+    if (!isDerived(out) && out.candidates.length > 0 && out.candidates.every((c) => c.source === 'morpheus') && !(opens && /[ςσ]$/u.test(bareOf(word.form)))) {
       if (trained.lowerCase.has(keyOf(word.form))) return out;
       const owedName = nameBesideMorpheus(word.form, out.candidates);
       if (owedName.length === 0) return out;
       const via = [VIA_CAPITAL_FORM];
       return { ref: out.ref, candidates: [...out.candidates, ...owedName.map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const, beside: true as const }))], notes: [...out.notes, NOTE_CAPITAL_NAME] };
     }
+    if (opens) return out;
     if (isDerived(out) ? isCapital(out.lemma) : out.candidates.some((c) => isCapital(c.lemma))) return out;
     if (!out.candidates.some((c) => !c.source)) return out;
     const owned = new Set(out.candidates.map((c) => `${c.lemma}|${c.morph}`));
