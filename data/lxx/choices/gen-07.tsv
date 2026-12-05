@@ -471,7 +471,7 @@ Gen.31:32#8	V-2AAS-2S	εὑρίσκω		0.80
 Gen.31:32#14	PREP	ἐναντίον		0.80	
 Gen.31:32#19	I-NSN	τίς		0.80	
 Gen.31:32#21	T-GPN	ὁ		0.80	
-Gen.31:32#22	S-2SGPN	σός	guess	0.40	guess: the model chose outside the candidates
+Gen.31:32#22	S-2SGPN	σός		0.80	
 Gen.31:32#29	V-2AAI-3S	ἐπιγινώσκω		0.80	
 Gen.31:32#31	P-DSM	αὐτός		0.80	
 Gen.31:32#32	A-ASN	οὐδείς		0.80	

@@ -180,7 +180,7 @@ Isa.57:8#2	PREP	ὀπίσω		0.80
 Isa.57:8#3	T-GPM	ὁ		0.80	
 Isa.57:8#4	N-GPM	σταθμός		0.80	
 Isa.57:8#9	N-APN	μνημόσυνον		0.80	
-Isa.57:8#15	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.57:8#15	P-1GS	ἐγώ		0.80	
 Isa.57:8#16	V-2AAS-2S	ἀφίστημι		0.80	
 Isa.57:8#17	A-ASN-C	πλείων, πλεῖον		0.80	
 Isa.57:8#18	X-ASN	τις		0.80	
@@ -235,7 +235,7 @@ Isa.57:15#29	V-RPP-DPM	συντρίβω		0.80
 Isa.57:16#9	A-GSN	πᾶς		0.80	
 Isa.57:16#10	V-FPI-1S	ὀργίζω		0.80	
 Isa.57:16#12	N-NSN	πνεῦμα		0.80	
-Isa.57:16#15	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.57:16#15	P-1GS	ἐγώ		0.80	
 Isa.57:17#3	A-ASN	βραχύς		0.80	
 Isa.57:17#4	X-ASN	τις		0.80	
 Isa.57:17#8	V-AAI-1S	πατάσσω		0.80	
@@ -459,7 +459,7 @@ Isa.59:20#4	N-GSF	Σειών		0.80
 Isa.59:20#9	N-APF	ἀσέβεια		0.80	
 Isa.59:20#11	N-GSM	Ἰακώβ		0.80	
 Isa.59:21#3	P-DPM	αὐτός		0.80	
-Isa.59:21#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.59:21#6	P-1GS	ἐγώ		0.80	
 Isa.59:21#10	T-NSN	ὁ		0.80	
 Isa.59:21#11	N-NSN	πνεῦμα		0.80	
 Isa.59:21#12	T-NSN	ὁ		0.80	

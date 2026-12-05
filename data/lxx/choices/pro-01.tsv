@@ -38,7 +38,7 @@ Pro.1:13#3	P-GSM	αὐτός		0.80
 Pro.1:13#6	V-2AMS-1P	καταλαμβάνω		0.80	
 Pro.1:13#7	V-AAS-1P	πλήθω	unsure	0.50	model: unsure
 Pro.1:13#10	S-1PAPM	ἡμέτερος	guess	0.40	guess: the model chose outside the candidates
-Pro.1:14#3	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.1:14#3	S-2SASM	σός		0.80	
 Pro.1:14#8	A-ASN	κοινός		0.80	
 Pro.1:14#10	N-ASN	βαλλάντιον		0.80	
 Pro.1:14#11	V-ADS-1P	κτάομαι		0.80	
@@ -167,7 +167,7 @@ Pro.3:1#3	A-GPN	νόμιμος		0.80
 Pro.3:1#5	V-PNM-2S	ἐπιλανθάνομαι	unsure	0.50	model: unsure
 Pro.3:1#6	T-NPN	ὁ		0.80	
 Pro.3:1#8	N-APN	ῥῆμα		0.80	
-Pro.3:1#11	S-2SNSF	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.3:1#11	S-2SNSF	σός		0.80	
 Pro.3:2#1	N-NSN	μῆκος		0.80	
 Pro.3:2#5	N-NPN	ἔτος		0.80	
 Pro.3:2#9	V-FAI-3P	προστίθημι		0.80	
@@ -184,9 +184,9 @@ Pro.3:7#13	A-GSN	πᾶς		0.80
 Pro.3:7#14	A-GSN	κακός		0.80	
 Pro.3:8#2	N-NSF	ἴασις		0.80	
 Pro.3:8#8	N-NSF	ἐπιμέλεια		0.80	
-Pro.3:9#5	S-2SGPM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.3:9#5	S-2SGPM	σός		0.80	
 Pro.3:9#10	P-DSM	αὐτός		0.80	
-Pro.3:9#12	S-2SGPM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.3:9#12	S-2SGPM	σός		0.80	
 Pro.3:10#2	V-PPS-3S	πίμπλημι		0.80	
 Pro.3:10#3	T-NPN	ὁ		0.80	
 Pro.3:10#4	N-NPN	ταμεῖον		0.80	
@@ -235,7 +235,7 @@ Pro.3:22#15	T-DPF	ὁ		0.80
 Pro.3:22#16	N-DPF	σάρξ	guess	0.40	guess: the model chose outside the candidates
 Pro.3:22#19	N-NSF	ἐπιμέλεια		0.80	
 Pro.3:22#20	T-DPN	ὁ		0.80	
-Pro.3:22#21	S-2SDPN	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.3:22#21	S-2SDPN	σός		0.80	
 Pro.3:23#2	V-PNS-2S	πορεύομαι		0.80	
 Pro.3:23#16	V-AAS-3S	προσκόπτω		0.80	
 Pro.3:24#4	A-NSM	ἄφοβος		0.80	
@@ -244,7 +244,7 @@ Pro.3:24#10	V-FAI-2S	ὑπνόω		0.80
 Pro.3:25#3	V-FPI-2S	φοβέω	unsure	0.50	model: unsure
 Pro.3:25#8	A-GPM	ἀσεβής		0.80	
 Pro.3:25#9	V-PNP-APF	ἐπέρχομαι		0.80	
-Pro.3:26#11	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.3:26#11	S-2SASM	σός		0.80	
 Pro.3:27#2	V-2AMS-2S	ἀπέχω		0.80	
 Pro.3:27#5	A-ASM	ἐνδεής		0.80	
 Pro.3:28#3	V-2AAP-NSM	ἐπανέρχομαι		0.80	
@@ -254,7 +254,7 @@ Pro.3:28#14	V-RAI-2S	εἴδω		0.80
 Pro.3:28#15	I-ASN	τίς		0.80	
 Pro.3:28#18	V-PAP-NSF	ἔπειμι		0.80	
 Pro.3:29#2	V-ADS-2S	τεκταίνομαι	unsure	0.50	model: unsure
-Pro.3:29#4	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.3:29#4	S-2SASM	σός		0.80	
 Pro.3:29#5	A-ASM	φίλος		0.80	
 Pro.3:29#6	A-APN	κακός		0.80	
 Pro.3:29#7	V-PAP-ASM	παροικέω		0.80	
@@ -357,13 +357,13 @@ Pro.4:25#5	V-PAM-3P	βλέπω		0.80
 Pro.4:25#6	T-NPN	ὁ		0.80	
 Pro.4:25#8	N-NPN	βλέφαρον		0.80	
 Pro.4:25#11	A-NPN	δίκαιος	unsure	0.50	model: unsure
-Pro.4:26#4	S-2SDPM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.4:26#4	S-2SDPM	σός		0.80	
 Pro.4:27#2	V-AAS-2S	ἐκκλίνω	unsure	0.50	model: unsure
 Pro.4:27#4	T-APN	ὁ		0.80	
 Pro.4:27#5	A-APN	δεξιός		0.80	
 Pro.4:27#6	CONJ-N	μηδέ		0.80	
 Pro.4:27#8	T-APN	ὁ		0.80	
-Pro.4:27#12	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.4:27#12	S-2SASM	σός		0.80	
 Pro.4:27#21	A-GPN	δεξιός		0.80	
 Pro.4:27#22	V-RAI-3S	εἴδω		0.80	
 Pro.4:27#25	V-RPP-NPF	διαστρέφω		0.80	
@@ -377,7 +377,7 @@ Pro.5:2#7	S-1SGPN	ἐμός		0.80
 Pro.5:2#9	V-PNI-3S	ἐντέλλω	unsure	0.50	model: unsure
 Pro.5:3#5	N-NSN	μέλι		0.80	
 Pro.5:3#12	R-NSF	ὅς, ἥ		0.80	
-Pro.5:3#16	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.5:3#16	S-2SASM	σός		0.80	
 Pro.5:3#17	N-ASF	φάρυγξ	unsure	0.50	model: unsure
 Pro.5:4#1	A-ASN-C	ὕστερος		0.80	
 Pro.5:4#3	A-ASN-C	πικρός		0.80	
@@ -395,7 +395,7 @@ Pro.5:8#1	ADV	μακρός		0.80
 Pro.5:8#8	V-AAS-2S	ἐγγίζω		0.80	
 Pro.5:9#3	V-2AMS-2S	προίημι		0.80	
 Pro.5:9#4	A-DPM	ἄλλος		0.80	
-Pro.5:9#8	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.5:9#8	S-2SASM	σός		0.80	
 Pro.5:9#10	A-DPM	ἀνελεήμων	guess	0.40	guess: the model answered with no candidates
 Pro.5:10#4	A-NPM	ἀλλότριος		0.80	
 Pro.5:10#10	N-NPM	πόνος		0.80	
@@ -415,8 +415,8 @@ Pro.5:14#6	A-DSN	κακός		0.80
 Pro.5:14#8	A-DSN	μέσος		0.80	
 Pro.5:14#9	N-GSF	ἐκκλησία		0.80	
 Pro.5:15#2	N-APN	ὕδωρ, ὕδατος		0.80	
-Pro.5:15#4	S-2SGPN	σός	guess	0.40	guess: the model chose outside the candidates
-Pro.5:15#8	S-2SGPN	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.5:15#4	S-2SGPN	σός		0.80	
+Pro.5:15#8	S-2SGPN	σός		0.80	
 Pro.5:16#2	V-PPM-3S	ὑπερεκχέω		0.80	
 Pro.5:16#4	N-NPN	ὕδωρ, ὕδατος		0.80	
 Pro.5:16#12	N-APF	πλατύς		0.80	
@@ -432,7 +432,7 @@ Pro.5:18#8	A-NSF	ἴδιος		0.80
 Pro.5:19#1	N-NSF	ἔλαφος	unsure	0.50	model: unsure
 Pro.5:19#2	N-GSF	φιλία		0.80	
 Pro.5:19#4	N-NSM	πῶλος		0.80	
-Pro.5:19#5	S-2SGPF	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.5:19#5	S-2SGPF	σός		0.80	
 Pro.5:19#6	N-GPF	χάρις		0.80	
 Pro.5:19#15	V-PAM-3S	σύνειμι		0.80	
 Pro.5:19#24	N-DSF	φιλία		0.80	
@@ -450,7 +450,7 @@ Pro.5:23#4	A-GPM	ἀπαίδευτος		0.80
 Pro.5:23#9	F-3GSM	ἑαυτοῦ		0.80	
 Pro.5:23#11	V-2API-3S	ἐκρίπτω		0.80	
 Pro.6:1#3	V-AMS-2S	ἐγγυάω		0.80	
-Pro.6:1#4	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.6:1#4	S-2SASM	σός		0.80	
 Pro.6:1#5	A-ASM	φίλος		0.80	
 Pro.6:1#6	V-FAI-2S	παραδίδωμι		0.80	
 Pro.6:1#9	N-DSM	ἐχθρός		0.80	
@@ -462,14 +462,14 @@ Pro.6:2#11	A-GSN	ἴδιος		0.80
 Pro.6:3#3	R-APN	ὅς, ἥ		0.80	
 Pro.6:3#8	V-PMM-2S	σῴζω		0.80	
 Pro.6:3#13	A-GPM	κακός		0.80	
-Pro.6:3#15	S-2SASM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.6:3#15	S-2SASM	σός		0.80	
 Pro.6:3#16	A-ASM	φίλος		0.80	
 Pro.6:3#19	V-PPP-NSM	ἐκλύω		0.80	
 Pro.6:3#27	V-AMI-2S	ἐνεγγυάω		0.80	
-Pro.6:4#4	S-2SDPN	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.6:4#4	S-2SDPN	σός		0.80	
 Pro.6:4#6	CONJ-N	μηδέ		0.80	
 Pro.6:4#7	V-AAS-2S	ἐπινυστάζω		0.80	
-Pro.6:4#8	S-2SDPN	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.6:4#8	S-2SDPN	σός		0.80	
 Pro.6:5#2	V-PMS-2S	σῴζω	unsure	0.50	model: unsure
 Pro.6:5#4	N-NSF	δορκάς	guess	0.40	guess: the model chose outside the candidates
 Pro.6:5#6	N-GPM	βρόχος		0.80	
@@ -542,7 +542,7 @@ Pro.6:23#6	N-NSN	φῶς		0.80
 Pro.6:24#9	N-GSF	διαβολή		0.80	
 Pro.6:25#6	CONJ-N	μηδέ		0.80	
 Pro.6:25#7	V-APS-2S	ἀγρεύω		0.80	
-Pro.6:25#8	S-2SDPM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.6:25#8	S-2SDPM	σός		0.80	
 Pro.6:25#10	CONJ-N	μηδέ		0.80	
 Pro.6:25#11	V-APS-2S	συναρπάζω		0.80	
 Pro.6:25#13	T-GPN	ὁ		0.80	
@@ -586,7 +586,7 @@ Pro.7:1#20	P-GSM	αὐτός		0.80
 Pro.7:1#23	A-ASM	ἄλλος		0.80	
 Pro.7:2#5	V-FAI-2S	βιόω		0.80	
 Pro.7:3#1	V-2AMM-2S	περιτίθημι		0.80	
-Pro.7:3#4	S-2SDPM	σός	guess	0.40	guess: the model chose outside the candidates
+Pro.7:3#4	S-2SDPM	σός		0.80	
 Pro.7:3#6	V-AAM-2S	ἐπιγράφω		0.80	
 Pro.7:3#9	T-ASN	ὁ		0.80	
 Pro.7:3#10	N-ASN	πλάτος		0.80	

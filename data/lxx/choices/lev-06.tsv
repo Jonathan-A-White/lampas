@@ -448,7 +448,7 @@ Lev.22:3#19	K-APN	ὅσος		0.80
 Lev.22:3#24	N-GSM	Ἰσραήλ		0.80	
 Lev.22:3#30	P-GSM	αὐτός		0.80	
 Lev.22:3#32	P-DSM	αὐτός		0.80	
-Lev.22:3#39	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Lev.22:3#39	P-1GS	ἐγώ		0.80	
 Lev.22:4#6	N-GSM	Ἀαρών		0.80	
 Lev.22:4#11	N-DSF	λέπρα	unsure	0.50	model: unsure
 Lev.22:4#13	A-NSM	γονορρυής		0.80	

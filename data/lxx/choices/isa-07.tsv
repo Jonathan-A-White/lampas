@@ -130,7 +130,7 @@ Isa.43:3#18	N-ASF	Αἰθιοπία		0.80
 Isa.43:3#20	N-ASF	Σοήνη	guess	0.40	guess: the model answered with no candidates
 Isa.43:4#2	ADV	οὗ		0.80	
 Isa.43:4#5	PREP	ἐναντίον		0.80	
-Isa.43:4#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.43:4#6	P-1GS	ἐγώ		0.80	
 Isa.43:4#7	V-API-2S	δοξάζω		0.80	
 Isa.43:5#9	V-FAI-1S	ἄγω		0.80	
 Isa.43:5#10	T-ASN	ὁ		0.80	
@@ -160,7 +160,7 @@ Isa.43:9#31	A-APN	ἀληθής		0.80
 Isa.43:10#1	V-2ADM-2P	γίγνομαι		0.80	
 Isa.43:10#17	V-2AAS-2P	γινώσκω		0.80	
 Isa.43:11#7	PREP	πάρεξ		0.80	
-Isa.43:11#8	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.43:11#8	P-1GS	ἐγώ		0.80	
 Isa.43:12#1	V-AAI-1S	ἀναγγέλλω		0.80	
 Isa.43:12#3	V-AAI-1S	σῴζω		0.80	
 Isa.43:12#10	A-NSM	ἀλλότριος		0.80	
@@ -207,7 +207,7 @@ Isa.43:24#5	N-ASN	θυσίασμα		0.80
 Isa.43:24#7	T-ASN	ὁ		0.80	
 Isa.43:24#8	N-ASN	στέαρ		0.80	
 Isa.43:24#18	V-2AAI-2S	προΐστημι	guess	0.40	guess: the model answered with no candidates
-Isa.43:25#11	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.43:25#11	P-1GS	ἐγώ		0.80	
 Isa.43:26#5	V-APS-1P	κρίνω		0.80	
 Isa.43:26#11	A-NSM	πρῶτος		0.80	
 Isa.43:28#2	V-AAI-3P	μιαίνω		0.80	
@@ -247,7 +247,7 @@ Isa.44:6#7	V-ADP-NSM	ῥύομαι		0.80
 Isa.44:6#12	A-NSM	πρῶτος		0.80	
 Isa.44:6#16	D-APN	οὗτος		0.80	
 Isa.44:6#17	PREP	πλήν		0.80	
-Isa.44:6#18	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.44:6#18	P-1GS	ἐγώ		0.80	
 Isa.44:7#1	I-NSM	τίς		0.80	
 Isa.44:7#6	V-AAM-3S	καλέω		0.80	
 Isa.44:7#10	V-AAM-3S	ἑτοιμάζω		0.80	
@@ -261,7 +261,7 @@ Isa.44:8#4	V-PPM-2P	πλανάω		0.80
 Isa.44:8#8	V-ADI-2P	ἐνωτίζομαι		0.80	
 Isa.44:8#10	V-AAI-1S	ἀπαγγέλλω		0.80	
 Isa.44:8#18	PREP	πλήν		0.80	
-Isa.44:8#19	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.44:8#19	P-1GS	ἐγώ		0.80	
 Isa.44:9#7	A-NPN	μάταιος	unsure	0.50	model: unsure
 Isa.44:9#9	T-APN	ὁ		0.80	
 Isa.44:9#10	A-APN	καταθύμιος		0.80	
@@ -427,10 +427,10 @@ Isa.45:4#8	T-GSM	ὁ		0.80
 Isa.45:4#9	A-GSM	ἐκλεκτός		0.80	
 Isa.45:4#18	V-FDI-1S	προσδέχομαι		0.80	
 Isa.45:5#10	PREP	πλήν		0.80	
-Isa.45:5#11	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.45:5#11	P-1GS	ἐγώ		0.80	
 Isa.45:6#2	V-2AAS-3P	γινώσκω		0.80	
 Isa.45:6#14	PREP	πλήν		0.80	
-Isa.45:6#15	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.45:6#15	P-1GS	ἐγώ		0.80	
 Isa.45:7#4	N-ASN	φῶς		0.80	
 Isa.45:7#7	N-ASN	σκότος		0.80	
 Isa.45:7#13	A-APN	κακός		0.80	
@@ -505,9 +505,9 @@ Isa.45:21#7	I-NSM	τίς		0.80
 Isa.45:21#8	A-APN	ἀκουστός		0.80	
 Isa.45:21#10	D-APN	οὗτος		0.80	
 Isa.45:21#23	PREP	πλήν		0.80	
-Isa.45:21#24	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.45:21#24	P-1GS	ἐγώ		0.80	
 Isa.45:21#30	PREP	πάρεξ		0.80	
-Isa.45:21#31	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.45:21#31	P-1GS	ἐγώ		0.80	
 Isa.45:22#1	V-2APM-2P	ἐπιστρέφω		0.80	
 Isa.45:22#5	V-FPI-2P	σῴζω		0.80	
 Isa.45:22#8	A-GSN	ἔσχατος		0.80	
@@ -586,7 +586,7 @@ Isa.46:8#7	V-RPP-NPM	πλανάω		0.80
 Isa.46:9#3	T-APN	ὁ		0.80	
 Isa.46:9#4	A-APN	πρότερος		0.80	
 Isa.46:9#17	PREP	πλήν		0.80	
-Isa.46:9#18	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.46:9#18	P-1GS	ἐγώ		0.80	
 Isa.46:10#2	ADV-C	πρότερον		0.80	
 Isa.46:10#3	T-APN	ὁ		0.80	
 Isa.46:10#4	A-APN	ἔσχατος		0.80	
@@ -605,7 +605,7 @@ Isa.46:11#21	V-AAI-1S	εὐοδόω	guess	0.40	guess: the model chose outside th
 Isa.46:11#24	P-GSM	αὐτός		0.80	
 Isa.46:12#4	V-RAP-NPM	ἀπόλλυμι	guess	0.40	guess: the model answered with no candidates
 Isa.46:12#8	ADV	μακρός		0.80	
-Isa.46:13#10	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.46:13#10	P-1GS	ἐγώ		0.80	
 Isa.46:13#12	V-FAI-1S	βραδύνω		0.80	
 Isa.46:13#15	N-DSF	Σειών	unsure	0.50	model: unsure
 Isa.46:13#17	T-DSM	ὁ		0.80	

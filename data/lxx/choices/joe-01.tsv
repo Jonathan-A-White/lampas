@@ -248,7 +248,7 @@ Joe.2:27#5	A-DSN	μέσος		0.80
 Joe.2:27#6	T-GSM	ὁ		0.80	
 Joe.2:27#7	N-GSM	Ἰσραήλ		0.80	
 Joe.2:27#20	PREP	πλήν		0.80	
-Joe.2:27#21	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Joe.2:27#21	P-1GS	ἐγώ		0.80	
 Joe.2:28#4	D-APN	οὗτος		0.80	
 Joe.2:28#27	N-APN	ἐνύπνιον		0.80	
 Joe.2:30#3	N-APN	τέρας		0.80	

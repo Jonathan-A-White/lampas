@@ -15,7 +15,7 @@ Isa.63:2#8	T-NPN	ὁ		0.80
 Isa.63:2#9	N-NPN	ἔνδυμα		0.80	
 Isa.63:3#1	A-NSM	πλήρης	unsure	0.50	model: unsure
 Isa.63:3#2	V-RPP-GSF	καταπατέω		0.80	
-Isa.63:3#10	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.63:3#10	P-1GS	ἐγώ		0.80	
 Isa.63:3#18	V-AAI-1S	καταθλάω		0.80	
 Isa.63:3#23	V-2AAI-1S	κατάγω		0.80	
 Isa.63:3#24	T-ASN	ὁ		0.80	
@@ -173,7 +173,7 @@ Isa.65:2#14	V-PNP-DPM	πορεύω	unsure	0.50	model: unsure
 Isa.65:2#19	PREP	ὀπίσω		0.80	
 Isa.65:2#22	P-GPM	αὐτός		0.80	
 Isa.65:3#7	PREP	ἐναντίον		0.80	
-Isa.65:3#8	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.65:3#8	P-1GS	ἐγώ		0.80	
 Isa.65:3#10	A-GSN	πᾶς		0.80	
 Isa.65:3#12	V-PAI-3P	θυσιάζω		0.80	
 Isa.65:3#17	V-PAI-3P	θυμιάω		0.80	
@@ -186,7 +186,7 @@ Isa.65:4#19	A-NPN	πᾶς	unsure	0.50	model: unsure
 Isa.65:4#20	T-NPN	ὁ	unsure	0.50	model: unsure
 Isa.65:4#21	N-NPN	σκεῦος	unsure	0.50	model: unsure
 Isa.65:4#22	P-GPM	αὐτός		0.80	
-Isa.65:5#5	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.65:5#5	P-1GS	ἐγώ		0.80	
 Isa.65:5#7	V-AAS-2S	ἐγγίζω		0.80	
 Isa.65:5#17	N-NSN	πῦρ		0.80	
 Isa.65:5#20	P-DSM	αὐτός		0.80	
@@ -232,7 +232,7 @@ Isa.65:12#8	N-DSF	σφαγή		0.80
 Isa.65:12#21	T-ASN	ὁ		0.80	
 Isa.65:12#22	A-ASN	πονηρός		0.80	
 Isa.65:12#23	PREP	ἐναντίον		0.80	
-Isa.65:12#24	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.65:12#24	P-1GS	ἐγώ		0.80	
 Isa.65:12#26	R-APN	ὅς, ἥ		0.80	
 Isa.65:13#2	D-ASN	οὗτος		0.80	
 Isa.65:13#3	D-APN	ὅδε, ἥδε	unsure	0.50	model: unsure
@@ -330,7 +330,7 @@ Isa.66:4#11	P-DPM	αὐτός		0.80
 Isa.66:4#25	T-ASN	ὁ		0.80	
 Isa.66:4#26	A-ASN	πονηρός		0.80	
 Isa.66:4#27	PREP	ἐναντίον		0.80	
-Isa.66:4#28	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.66:4#28	P-1GS	ἐγώ		0.80	
 Isa.66:4#30	R-APN	ὅς, ἥ		0.80	
 Isa.66:5#2	N-APN	ῥῆμα		0.80	
 Isa.66:5#8	P-GSM	αὐτός		0.80	
@@ -434,14 +434,14 @@ Isa.66:21#3	P-GPM	αὐτός		0.80
 Isa.66:21#5	N-APM	ἱερεύς		0.80	
 Isa.66:22#6	A-NSM	καινός		0.80	
 Isa.66:22#11	R-APN	ὅς, ἥ	unsure	0.50	model: unsure
-Isa.66:22#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.66:22#16	P-1GS	ἐγώ		0.80	
 Isa.66:22#20	V-FMI-3S	ἵστημι		0.80	
 Isa.66:22#21	T-NSN	ὁ		0.80	
 Isa.66:22#22	N-NSN	σπέρμα		0.80	
 Isa.66:22#25	T-NSN	ὁ		0.80	
 Isa.66:22#26	N-NSN	ὄνομα		0.80	
 Isa.66:23#7	N-ASN	σάββατον		0.80	
-Isa.66:23#16	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Isa.66:23#16	P-1GS	ἐγώ		0.80	
 Isa.66:23#18	N-DSF	Ἱερουσαλήμ		0.80	
 Isa.66:24#5	T-APN	ὁ		0.80	
 Isa.66:24#6	N-APN	κῶλον		0.80	

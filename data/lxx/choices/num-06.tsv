@@ -191,7 +191,7 @@ Num.20:17#31	T-APN	ὁ		0.80
 Num.20:17#32	N-APN	ὅριον		0.80	
 Num.20:18#5	N-NSM	Ἐδώμ		0.80	
 Num.20:18#7	V-FDI-2S	διέρχομαι		0.80	
-Num.20:18#9	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Num.20:18#9	P-1GS	ἐγώ		0.80	
 Num.20:18#15	V-FDI-1S	ἐξέρχομαι		0.80	
 Num.20:19#3	P-DSM	αὐτός		0.80	
 Num.20:19#6	N-GSM	Ἰσραήλ		0.80	
@@ -207,7 +207,7 @@ Num.20:19#31	T-ASN	ὁ		0.80
 Num.20:19#32	N-ASN	ὄρος		0.80	
 Num.20:19#33	V-FDI-1P	παρέρχομαι		0.80	
 Num.20:20#5	V-FDI-2S	διέρχομαι		0.80	
-Num.20:20#7	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Num.20:20#7	P-1GS	ἐγώ		0.80	
 Num.20:20#10	N-NSM	Ἐδώμ		0.80	
 Num.20:20#13	P-DSM	αὐτός		0.80	
 Num.20:20#16	A-DSM	βαρύς		0.80	
@@ -665,7 +665,7 @@ Num.22:32#19	V-2AAI-1S	ἐξέρχομαι		0.80
 Num.22:32#25	A-NSF	ἀστεῖος		0.80	
 Num.22:32#29	PREP	ἐναντίον		0.80	
 Num.22:33#6	V-AAI-3S	ἐκκλίνω		0.80	
-Num.22:33#8	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Num.22:33#8	P-1GS	ἐγώ		0.80	
 Num.22:33#9	A-ASN	τρίτος		0.80	
 Num.22:33#10	D-ASN	οὗτος		0.80	
 Num.22:33#14	V-AAI-3S	ἐκκλίνω		0.80	

@@ -411,7 +411,7 @@ Deu.5:29#28	P-GPM	αὐτός		0.80
 Deu.5:30#3	P-DPM	αὐτός		0.80	
 Deu.5:30#4	V-2APM-2P	ἀποστρέφω		0.80	
 Deu.5:31#3	ADV	αὐτοῦ		0.80	
-Deu.5:31#6	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.5:31#6	P-1GS	ἐγώ		0.80	
 Deu.5:31#8	V-FAI-1S	λαλέω		0.80	
 Deu.5:31#14	T-APN	ὁ		0.80	
 Deu.5:31#15	N-APN	δικαίωμα		0.80	
@@ -550,7 +550,7 @@ Deu.7:3#13	P-GSM	αὐτός		0.80
 Deu.7:3#17	P-GSM	αὐτός		0.80	
 Deu.7:3#19	V-FDI-2S	λαμβάνω		0.80	
 Deu.7:4#1	V-FAI-3S	ἀφίστημι		0.80	
-Deu.7:4#7	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Deu.7:4#7	P-1GS	ἐγώ		0.80	
 Deu.7:4#21	T-ASN	ὁ		0.80	
 Deu.7:4#22	N-ASN	τάχος		0.80	
 Deu.7:5#4	P-DPM	αὐτός		0.80	

@@ -399,7 +399,7 @@ Exo.32:13#2	N-GSM	Ἀβραάμ		0.80
 Exo.32:13#4	N-GSM	Ἰσαάκ		0.80	
 Exo.32:13#6	N-GSM	Ἰακώβ		0.80	
 Exo.32:13#7	T-GPM	ὁ		0.80	
-Exo.32:13#8	S-2SGPM	σός	guess	0.40	guess: the model chose outside the candidates
+Exo.32:13#8	S-2SGPM	σός		0.80	
 Exo.32:13#10	R-DPM	ὅς, ἥ		0.80	
 Exo.32:13#11	V-AAI-2S	ὄμνυμι	guess	0.40	guess: the model chose outside the candidates
 Exo.32:13#13	F-2GSM	σεαυτοῦ		0.80	

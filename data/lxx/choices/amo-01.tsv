@@ -425,7 +425,7 @@ Amo.5:22#7	N-APF	θυσία		0.80
 Amo.5:22#10	V-FDI-1S	προσδέχομαι		0.80	
 Amo.5:22#12	A-APF	σωτήριος	guess	0.40	guess: the model chose outside the candidates
 Amo.5:22#16	V-FDI-1S	ἐπιβλέπω	guess	0.40	guess: the model chose outside the candidates
-Amo.5:23#3	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Amo.5:23#3	P-1GS	ἐγώ		0.80	
 Amo.5:23#4	N-ASM	ἦχος		0.80	
 Amo.5:23#5	N-GPF	ᾠδή		0.80	
 Amo.5:23#12	V-FDI-1S	ἀκούω		0.80	
