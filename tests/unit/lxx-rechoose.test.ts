@@ -179,9 +179,9 @@ describe('lxx:rechoose leaves a row whose reading only the Morpheus cache offers
 });
 
 const real = lxxRealData();
-const BOOKS = ['gen', '1sa', 'jos', 'psa', 'exo'];
+const BOOKS = ['gen', '1sa', 'jos', 'psa', 'exo', 'isa', 'num', 'deu', 'jdg', 'lev'];
 
-describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms and Exodus hold no guess row the listing now offers', () => {
+describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms, Exodus, Isaiah, Numbers, Deuteronomy, Judges and Leviticus hold no guess row the listing now offers', () => {
   let input: DeriveInput;
   beforeAll(async () => {
     input = await loadInput(real.rawDir);
@@ -203,6 +203,6 @@ describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms and Exodus hold no
       }
       counts[book] = [plain, spellings];
     }
-    expect(counts).toEqual({ gen: [0, 0], '1sa': [0, 0], jos: [0, 0], psa: [0, 0], exo: [0, 0] });
+    expect(counts).toEqual({ gen: [0, 0], '1sa': [0, 0], jos: [0, 0], psa: [0, 0], exo: [0, 0], isa: [0, 0], num: [0, 0], deu: [0, 0], jdg: [0, 0], lev: [0, 0] });
   }, 20 * HOOK_TIMEOUT_MS);
 });
