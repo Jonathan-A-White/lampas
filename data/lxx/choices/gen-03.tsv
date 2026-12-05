@@ -95,7 +95,7 @@ Gen.12:19#11	F-1DSM	ἐμαυτοῦ		0.80
 Gen.12:19#20	PREP	ἐναντίον		0.80	
 Gen.12:20#3	N-NSM	Φαραώ		0.80	
 Gen.12:20#6	N-GSM	Ἀβράμ		0.80	
-Gen.12:20#7	V-AAN	συμπροπέμπω	guess	0.40	guess: the model answered with no candidates
+Gen.12:20#7	V-AAN	συμπροπέμπω		0.80	
 Gen.12:20#12	P-GSM	αὐτός		0.80	
 Gen.12:20#14	A-APN	πᾶς		0.80	
 Gen.12:20#15	K-NPN	ὅσος		0.80	
@@ -130,7 +130,7 @@ Gen.13:5#3	T-DSM	ὁ		0.80
 Gen.13:5#4	V-PNP-DSM	συμπορεύομαι		0.80	
 Gen.13:5#6	N-GSM	Ἀβράμ		0.80	
 Gen.13:5#8	N-NPN	πρόβατον		0.80	
-Gen.13:5#10	N-NPM	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.13:5#10	N-NPM	βοῦς		0.80	
 Gen.13:5#12	N-NPN	κτῆνος	unsure	0.50	model: unsure
 Gen.13:6#11	T-NPN	ὁ		0.80	
 Gen.13:6#12	V-PAP-NPN	ὑπάρχω		0.80	
@@ -152,15 +152,15 @@ Gen.13:8#10	A-ASN	μέσος		0.80
 Gen.13:8#11	S-1SGSN	ἐγώ		0.80	
 Gen.13:8#16	A-ASN	μέσος		0.80	
 Gen.13:8#22	A-ASN	μέσος		0.80	
-Gen.13:8#25	S-1SGSN	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Gen.13:8#25	P-1GS	ἐγώ		0.80	
 Gen.13:8#28	N-NPM	ἀδελφός		0.80	
 Gen.13:9#6	PREP	ἐναντίον		0.80	
 Gen.13:9#8	V-APM-2S	διαχωρίζω		0.80	
 Gen.13:9#10	S-1SGSN	ἐγώ		0.80	
-Gen.13:9#14	A-APN	ἀριστερός	guess	0.40	guess: the model chose outside the candidates
+Gen.13:9#14	A-APN	ἀριστερός		0.80	
 Gen.13:9#17	A-APN	δεξιός		0.80	
 Gen.13:9#22	A-APN	δεξιός		0.80	
-Gen.13:9#25	A-APN	ἀριστερός	guess	0.40	guess: the model chose outside the candidates
+Gen.13:9#25	A-APN	ἀριστερός		0.80	
 Gen.13:10#3	N-NSM	Λώτ		0.80	
 Gen.13:10#6	P-GSM	αὐτός		0.80	
 Gen.13:10#16	V-PPP-NSF	ποτίζω		0.80	
@@ -199,9 +199,9 @@ Gen.13:17#8	N-ASN	μῆκος		0.80
 Gen.13:17#12	T-ASN	ὁ		0.80	
 Gen.13:17#13	N-ASN	πλάτος		0.80	
 Gen.13:18#3	N-NSM	Ἀβράμ		0.80	
-Gen.13:18#10	N-ASF	Μαμβρή	guess	0.40	guess: the model answered with no candidates
+Gen.13:18#10	N-ASF	Μαμβρή		0.80	
 Gen.13:18#11	R-NSF	ὅς, ἥ		0.80	
-Gen.13:18#14	N-DSF	Χεβρών	guess	0.40	guess: the model chose outside the candidates
+Gen.13:18#14	N-DSF	Χεβρών		0.80	
 Gen.13:18#18	N-ASN	θυσιαστήριον		0.80	
 Gen.14:1#9	N-GSF	Σενναάρ	unsure	0.50	model: unsure
 Gen.14:1#10	N-NSM	Ἀριώχ		0.80	
@@ -226,12 +226,12 @@ Gen.14:5#7	N-NSM	Χοδολλογόμορ		0.80
 Gen.14:5#13	P-GSM	αὐτός		0.80	
 Gen.14:5#15	V-AAI-3P	κατακόπτω		0.80	
 Gen.14:5#20	N-DSF	Ἀσταρώθ	unsure	0.50	model: unsure
-Gen.14:5#21	N-DSF	Καρνάιν	guess	0.40	guess: the model answered with no candidates
+Gen.14:5#21	N-DSF	Καρνάιν		0.80	
 Gen.14:5#23	N-APN	ἔθνος		0.80	
 Gen.14:5#24	A-APN	ἰσχυρός		0.80	
 Gen.14:5#26	P-DPM	αὐτός		0.80	
 Gen.14:5#29	N-APM	Σομαῖος		0.80	
-Gen.14:5#32	N-DSF	Σαυή	guess	0.40	guess: the model chose outside the candidates
+Gen.14:5#32	N-DSF	Σαυή		0.80	
 Gen.14:6#3	N-APM	Χορραῖος		0.80	
 Gen.14:6#8	N-GSM	Σηείρ	unsure	0.50	model: unsure
 Gen.14:6#11	N-GSF	τερέβινθος	guess	0.40	guess: the model answered with no candidates
@@ -258,7 +258,7 @@ Gen.14:10#5	A-NSF	ἁλυκός		0.80
 Gen.14:10#6	N-NPN	φρέαρ		0.80	
 Gen.14:10#16	V-2AAI-3P	ἐμπίπτω		0.80	
 Gen.14:11#3	T-ASF	ὁ		0.80	
-Gen.14:11#4	N-ASF	ἵππος	guess	0.40	guess: the model chose outside the candidates
+Gen.14:11#4	N-ASF	ἵππος		0.80	
 Gen.14:11#11	A-APN	πᾶς		0.80	
 Gen.14:11#12	T-APN	ὁ		0.80	
 Gen.14:11#13	N-APN	βρῶμα		0.80	
@@ -276,7 +276,7 @@ Gen.14:13#7	N-DSM	Ἀβράμ		0.80
 Gen.14:13#8	T-DSM	ὁ		0.80	
 Gen.14:13#9	N-DSM	περάτης		0.80	
 Gen.14:13#12	V-IAI-3S	κατοικέω		0.80	
-Gen.14:13#19	N-NSM	Ἄμορις	guess	0.40	guess: the model answered with no candidates
+Gen.14:13#19	N-NSM	Ἄμορις		0.80	
 Gen.14:13#22	N-GSM	Ἐσχώλ		0.80	
 Gen.14:13#26	N-GSM	Αὐνάν		0.80	
 Gen.14:13#27	R-NPM	ὅς, ἥ		0.80	
@@ -298,7 +298,7 @@ Gen.14:15#20	R-NSF	ὅς, ἥ		0.80
 Gen.14:15#23	A-DSF	ἀριστερός		0.80	
 Gen.14:16#2	V-AAI-3S	ἀποστρέφω		0.80	
 Gen.14:16#4	T-ASF	ὁ		0.80	
-Gen.14:16#5	N-ASF	ἵππος	guess	0.40	guess: the model chose outside the candidates
+Gen.14:16#5	N-ASF	ἵππος		0.80	
 Gen.14:16#8	N-ASM	Λώτ		0.80	
 Gen.14:16#11	P-GSM	αὐτός		0.80	
 Gen.14:16#12	V-AAI-3S	ἀποστρέφω		0.80	
@@ -323,7 +323,7 @@ Gen.14:20#16	P-DSM	αὐτός		0.80
 Gen.14:20#19	A-GPN	πᾶς	unsure	0.50	model: unsure
 Gen.14:21#6	N-ASM	Ἀβράμ		0.80	
 Gen.14:21#11	T-ASF	ὁ		0.80	
-Gen.14:21#13	N-ASF	ἵππος	guess	0.40	guess: the model chose outside the candidates
+Gen.14:21#13	N-ASF	ἵππος		0.80	
 Gen.14:21#15	F-2DSM	σεαυτοῦ		0.80	
 Gen.14:22#3	N-NSM	Ἀβράμ		0.80	
 Gen.14:22#7	V-FAI-1S	ἐκτείνω		0.80	
@@ -364,7 +364,7 @@ Gen.15:7#11	N-GSF	χώρα		0.80
 Gen.15:8#6	I-ASN	τίς		0.80	
 Gen.15:8#9	V-FAI-1S	κληρονομέω		0.80	
 Gen.15:9#3	P-DSM	αὐτός		0.80	
-Gen.15:9#9	N-ASF	αἴξ	guess	0.40	guess: the model chose outside the candidates
+Gen.15:9#9	N-ASF	αἴξ		0.80	
 Gen.15:9#15	N-ASF	τρυγών		0.80	
 Gen.15:10#3	P-DSM	αὐτός		0.80	
 Gen.15:10#4	A-APN	πᾶς		0.80	
@@ -445,7 +445,7 @@ Gen.16:3#26	N-DSM	Ἀβράμ		0.80
 Gen.16:3#29	P-DSM	αὐτός		0.80	
 Gen.16:4#4	N-ASF	Ἄγαρ		0.80	
 Gen.16:4#15	T-NSF	ὁ		0.80	
-Gen.16:4#16	N-NSF	κυρία	guess	0.40	guess: the model chose outside the candidates
+Gen.16:4#16	N-NSF	κυρία		0.80	
 Gen.16:4#17	PREP	ἐναντίον		0.80	
 Gen.16:5#3	N-NSF	Σάρρα	guess	0.40	guess: the model chose outside the candidates
 Gen.16:5#5	N-ASM	Ἀβράμ		0.80	
@@ -593,7 +593,7 @@ Gen.17:17#16	T-DSM	ὁ		0.80
 Gen.17:17#17	A-DSM	ἑκατονταέτης		0.80	
 Gen.17:18#3	N-NSM	Ἀβραάμ		0.80	
 Gen.17:18#7	N-NSM	Ἰσμαήλ		0.80	
-Gen.17:18#9	V-PAM-3S	ζάω	guess	0.40	guess: the model chose outside the candidates
+Gen.17:18#9	V-PAM-3S	ζάω		0.80	
 Gen.17:18#10	PREP	ἐναντίον		0.80	
 Gen.17:19#6	N-ASM	Ἀβραάμ		0.80	
 Gen.17:19#18	T-ASN	ὁ		0.80	
@@ -623,7 +623,7 @@ Gen.17:23#31	P-GPM	αὐτός		0.80
 Gen.17:23#40	P-DSM	αὐτός		0.80	
 Gen.17:24#1	N-NSM	Ἀβραάμ		0.80	
 Gen.17:24#13	P-GSM	αὐτός		0.80	
-Gen.17:25#1	N-NSM	Ἰσμαήλ	guess	0.40	guess: the model answered with no candidates
+Gen.17:25#1	N-NSM	Ἰσμαήλ		0.80	
 Gen.17:25#5	P-GSM	αὐτός		0.80	
 Gen.17:25#8	A-GPM	τρεῖς, τρία	unsure	0.50	model: unsure
 Gen.17:25#11	V-API-3S	περιτέμνω		0.80	

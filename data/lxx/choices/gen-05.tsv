@@ -39,7 +39,7 @@ Gen.23:9#11	T-ASN	ὁ		0.80
 Gen.23:9#12	V-PAP-ASN	εἰμί		0.80	
 Gen.23:9#17	P-GSM	αὐτός		0.80	
 Gen.23:9#23	P-ASN	αὐτός		0.80	
-Gen.23:10#1	N-NSM	Ἐφρών	guess	0.40	guess: the model answered with no candidates
+Gen.23:10#1	N-NSM	Ἐφρών		0.80	
 Gen.23:10#5	A-DSN	μέσος		0.80	
 Gen.23:10#8	N-GSM	Χέτ		0.80	
 Gen.23:10#11	N-NSM	Ἐφρών		0.80	
@@ -92,7 +92,7 @@ Gen.23:16#17	N-APN	οὖς		0.80
 Gen.23:16#20	N-GSM	Χέτ		0.80	
 Gen.23:16#21	A-APN	τετρακόσιοι		0.80	
 Gen.23:16#22	N-APN	δίδραχμος		0.80	
-Gen.23:16#25	N-DPM	ἔμπορος	guess	0.40	guess: the model chose outside the candidates
+Gen.23:16#25	N-DPM	ἔμπορος		0.80	
 Gen.23:17#5	N-GSM	Ἐφρών		0.80	
 Gen.23:17#9	T-DSN	ὁ		0.80	
 Gen.23:17#10	A-DSN	διπλοῦς		0.80	
@@ -139,9 +139,9 @@ Gen.24:2#11	P-GSM	αὐτός		0.80
 Gen.24:2#14	A-GPN	πᾶς		0.80	
 Gen.24:2#15	T-GPN	ὁ		0.80	
 Gen.24:2#16	P-GSM	αὐτός		0.80	
-Gen.24:2#17	V-2AAM-2S	τίθημι	guess	0.40	guess: the model answered with no candidates
+Gen.24:2#17	V-2AAM-2S	τίθημι		0.80	
 Gen.24:3#2	V-FAI-1S	ἐξορκίζω		0.80	
-Gen.24:3#14	V-2AAS-2S	λαμβάνω	guess	0.40	guess: the model chose outside the candidates
+Gen.24:3#14	V-2AAS-2S	λαμβάνω		0.80	
 Gen.24:3#19	N-DSM	Ἰσαάκ		0.80	
 Gen.24:3#26	R-GPM	ὅς, ἥ	unsure	0.50	model: unsure
 Gen.24:3#28	V-PAI-1S	οἰκέω		0.80	
@@ -199,7 +199,7 @@ Gen.24:14#45	N-DSM	Ἀβραάμ		0.80
 Gen.24:15#4	T-GSN	ὁ		0.80	
 Gen.24:15#5	V-AAN	συντελέω		0.80	
 Gen.24:15#17	N-DSM	Βαθουήλ		0.80	
-Gen.24:15#19	N-GSF	Μέλχα	guess	0.40	guess: the model answered with no candidates
+Gen.24:15#19	N-GSF	Μέλχα		0.80	
 Gen.24:15#22	N-GSM	Ναχώρ		0.80	
 Gen.24:15#25	N-GSM	Ἀβραάμ		0.80	
 Gen.24:15#30	T-GPM	ὁ		0.80	
@@ -209,7 +209,7 @@ Gen.24:17#1	V-2AAI-3S	ἐπιτρέχω		0.80
 Gen.24:17#12	A-ASN	μικρός		0.80	
 Gen.24:17#13	N-ASN	ὕδωρ, ὕδατος		0.80	
 Gen.24:17#15	T-GSF	ὁ		0.80	
-Gen.24:17#16	N-GSF	ὑδρία	guess	0.40	guess: the model chose outside the candidates
+Gen.24:17#16	N-GSF	ὑδρία		0.80	
 Gen.24:18#7	V-AAI-3S	σπεύδω		0.80	
 Gen.24:19#10	V-FMI-1S	ὑδρεύω	unsure	0.50	model: unsure
 Gen.24:20#2	V-AAI-3S	σπεύδω		0.80	
@@ -236,7 +236,7 @@ Gen.24:24#3	P-DSM	αὐτός		0.80
 Gen.24:24#4	N-NSF	θυγάτηρ		0.80	
 Gen.24:24#5	N-GSM	Βαθουήλ		0.80	
 Gen.24:24#8	T-GSM	ὁ		0.80	
-Gen.24:24#9	N-GSF	Μέλχα	guess	0.40	guess: the model answered with no candidates
+Gen.24:24#9	N-GSF	Μέλχα		0.80	
 Gen.24:24#12	P-DSM	αὐτός		0.80	
 Gen.24:24#13	N-DSM	Ναχώρ	unsure	0.50	model: unsure
 Gen.24:25#3	P-DSM	αὐτός		0.80	
@@ -245,7 +245,7 @@ Gen.24:25#7	N-NSN	χόρτασμα		0.80
 Gen.24:25#8	A-NSN	πολύς		0.80	
 Gen.24:27#8	N-GSM	Ἀβραάμ		0.80	
 Gen.24:27#22	V-RAI-3S	εὐοδόω	guess	0.40	guess: the model answered with no candidates
-Gen.24:28#4	N-NSF	παῖς	guess	0.40	guess: the model chose outside the candidates
+Gen.24:28#4	N-NSF	παῖς		0.80	
 Gen.24:28#13	T-APN	ὁ		0.80	
 Gen.24:28#14	N-APN	ῥῆμα		0.80	
 Gen.24:28#15	D-APN	οὗτος		0.80	
@@ -309,7 +309,7 @@ Gen.24:43#18	N-ASN	ὕδωρ, ὕδατος		0.80
 Gen.24:43#29	A-ASN	μικρός		0.80	
 Gen.24:43#30	N-ASN	ὕδωρ, ὕδατος		0.80	
 Gen.24:43#32	T-GSF	ὁ		0.80	
-Gen.24:43#33	N-GSF	ὑδρία	guess	0.40	guess: the model chose outside the candidates
+Gen.24:43#33	N-GSF	ὑδρία		0.80	
 Gen.24:44#10	V-FMI-1S	ὑδρεύω	unsure	0.50	model: unsure
 Gen.24:44#17	T-DSM	ὁ		0.80	
 Gen.24:44#18	F-3GSM	ἑαυτοῦ		0.80	
@@ -368,7 +368,7 @@ Gen.24:56#7	V-PAM-2P	κατέχω		0.80
 Gen.24:56#15	V-AAM-2P	ἐκπέμπω		0.80	
 Gen.24:57#4	V-AAS-1P	καλέω		0.80	
 Gen.24:57#5	T-ASF	ὁ		0.80	
-Gen.24:57#6	N-ASF	παῖς	guess	0.40	guess: the model chose outside the candidates
+Gen.24:57#6	N-ASF	παῖς		0.80	
 Gen.24:57#8	V-AAS-1P	ἐπερωτάω		0.80	
 Gen.24:57#9	T-ASN	ὁ		0.80	
 Gen.24:57#10	N-ASN	στόμα		0.80	
@@ -411,9 +411,9 @@ Gen.24:67#28	P-GSM	αὐτός		0.80
 Gen.25:1#1	V-2AMP-NSM	προστίθημι		0.80	
 Gen.25:1#3	N-NSM	Ἀβραάμ		0.80	
 Gen.25:1#7	N-NSN	ὄνομα		0.80	
-Gen.25:1#8	N-NSF	Χεττούρα	guess	0.40	guess: the model answered with no candidates
+Gen.25:1#8	N-NSF	Χεττούρα		0.80	
 Gen.25:2#3	P-DSM	αὐτός		0.80	
-Gen.25:3#1	N-NSM	Ἰεξάν	guess	0.40	guess: the model answered with no candidates
+Gen.25:3#1	N-NSM	Ἰεξάν		0.80	
 Gen.25:3#14	N-GSM	Δαιδάν		0.80	
 Gen.25:3#16	N-NSM	Ῥαγουήλ		0.80	
 Gen.25:3#18	N-NSM	Ναβδεήλ		0.80	
@@ -426,7 +426,7 @@ Gen.25:4#6	N-NSM	Ἄφερ		0.80
 Gen.25:4#8	N-NSM	Ἐνώχ		0.80	
 Gen.25:4#10	N-NSM	Ἀβιρά		0.80	
 Gen.25:4#12	N-NSM	Θεργαμά		0.80	
-Gen.25:4#17	N-GSF	Χεττούρα	guess	0.40	guess: the model answered with no candidates
+Gen.25:4#17	N-GSF	Χεττούρα		0.80	
 Gen.25:5#3	N-NSM	Ἀβραάμ		0.80	
 Gen.25:5#4	A-APN	πᾶς		0.80	
 Gen.25:5#5	T-APN	ὁ		0.80	
@@ -501,7 +501,7 @@ Gen.25:14#6	N-NSM	Μασσή		0.80
 Gen.25:15#2	N-NSM	Χοδδάν		0.80	
 Gen.25:15#4	N-NSM	Θαιμάν		0.80	
 Gen.25:15#6	N-NSM	Ἰετούρ		0.80	
-Gen.25:15#8	N-NSM	Ναφές	guess	0.40	guess: the model answered with no candidates
+Gen.25:15#8	N-NSM	Ναφές		0.80	
 Gen.25:15#10	N-NSM	Κέδμα	guess	0.40	guess: the model answered with no candidates
 Gen.25:16#5	N-GSM	Ἰσμαήλ		0.80	
 Gen.25:16#7	D-NPN	οὗτος		0.80	
@@ -556,7 +556,7 @@ Gen.25:23#19	V-FPI-3P	διαστέλλω		0.80
 Gen.25:23#23	V-FAI-3S	ὑπερέχω		0.80	
 Gen.25:23#28	T-DSM	ὁ		0.80	
 Gen.25:23#29	A-DSM-C	ἐλάσσων		0.80	
-Gen.25:24#11	A-NPN	δίδυμος	guess	0.40	guess: the model chose outside the candidates
+Gen.25:24#11	A-NPN	δίδυμος		0.80	
 Gen.25:25#7	N-NSM	πυρράκης		0.80	
 Gen.25:25#10	N-NSF	δορά		0.80	
 Gen.25:25#11	A-NSM	δασύς		0.80	

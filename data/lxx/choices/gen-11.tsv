@@ -1,5 +1,5 @@
 ref	parsing	lemma	mark	confidence	note
-Gen.43:2#5	V-2AAN	κατεσθίω	guess	0.40	guess: the model chose outside the candidates
+Gen.43:2#5	V-2AAN	κατεσθίω		0.80	
 Gen.43:2#14	P-DPM	αὐτός		0.80	
 Gen.43:2#17	P-GPM	αὐτός		0.80	
 Gen.43:2#20	V-ADM-2P	πρίαμαι	guess	0.40	guess: the model chose outside the candidates
@@ -90,7 +90,7 @@ Gen.43:20#7	V-ADN	πρίαμαι	guess	0.40	guess: the model chose outside the c
 Gen.43:20#8	N-APN	βρῶμα		0.80	
 Gen.43:21#6	T-ASN	ὁ		0.80	
 Gen.43:21#9	V-AAI-1P	ἀνοίγω	guess	0.40	guess: the model chose outside the candidates
-Gen.43:21#14	D-NSN	ὅδε	guess	0.40	guess: the model answered with no candidates
+Gen.43:21#14	D-NSN	ὅδε		0.80	
 Gen.43:21#15	T-NSN	ὁ	unsure	0.50	model: unsure
 Gen.43:21#16	N-NSN	ἀργύριον	unsure	0.50	model: unsure
 Gen.43:21#17	A-GSM	ἕκαστος		0.80	
@@ -153,7 +153,7 @@ Gen.43:30#20	N-ASN	ταμιεῖον		0.80
 Gen.43:31#3	T-ASN	ὁ		0.80	
 Gen.43:31#4	N-ASN	πρόσωπον		0.80	
 Gen.43:31#6	V-ADI-3S	ἐγκρατεύομαι	unsure	0.50	model: unsure
-Gen.43:31#9	V-2AAM-2P	παρατίθημι	guess	0.40	guess: the model chose outside the candidates
+Gen.43:31#9	V-2AAM-2P	παρατίθημι		0.80	
 Gen.43:32#3	P-DSM	αὐτός		0.80	
 Gen.43:32#4	A-DSM	μόνος		0.80	
 Gen.43:32#6	P-DPM	αὐτός		0.80	
@@ -430,12 +430,12 @@ Gen.45:10#5	N-GSF	Γέσεμ	unsure	0.50	model: unsure
 Gen.45:10#6	N-GSF	Ἀραβία		0.80	
 Gen.45:10#22	T-NPN	ὁ		0.80	
 Gen.45:10#23	N-NPN	πρόβατον		0.80	
-Gen.45:10#27	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.45:10#27	N-NPF	βοῦς		0.80	
 Gen.45:10#30	K-NPN	ὅσος		0.80	
 Gen.45:11#2	V-FAI-1S	ἐκτρέφω		0.80	
 Gen.45:11#8	N-NPN	ἔτος	unsure	0.50	model: unsure
 Gen.45:11#9	N-NSM	λιμός		0.80	
-Gen.45:11#12	V-2APS-2S	ἐκτρίβω	guess	0.40	guess: the model chose outside the candidates
+Gen.45:11#12	V-2APS-2S	ἐκτρίβω		0.80	
 Gen.45:11#19	A-NPN	πᾶς		0.80	
 Gen.45:11#20	T-NPN	ὁ		0.80	
 Gen.45:11#21	V-PAP-NPN	ὑπάρχω		0.80	
@@ -466,7 +466,7 @@ Gen.45:17#3	N-NSM	Φαραώ		0.80
 Gen.45:17#5	N-ASM	Ἰωσήφ		0.80	
 Gen.45:17#10	D-ASN	οὗτος		0.80	
 Gen.45:17#13	T-APN	ὁ		0.80	
-Gen.45:17#14	N-APN	πόριον	guess	0.40	guess: the model chose outside the candidates
+Gen.45:17#14	N-APN	πόριον		0.80	
 Gen.45:17#17	V-2AAM-2P	ἀπέρχομαι		0.80	
 Gen.45:17#20	N-GSF	Χαναάν		0.80	
 Gen.45:18#7	T-APN	ὁ		0.80	
@@ -593,7 +593,7 @@ Gen.46:9#6	N-NSM	Φαλλούδ		0.80
 Gen.46:9#7	N-NSM	Ἁσρών		0.80	
 Gen.46:9#9	N-NSM	Χαρμί		0.80	
 Gen.46:10#3	N-GSM	Συμεών		0.80	
-Gen.46:10#4	N-NSM	Ἰεμουήλ	guess	0.40	guess: the model answered with no candidates
+Gen.46:10#4	N-NSM	Ἰεμουήλ		0.80	
 Gen.46:10#6	N-NSM	Ἰαμίν	guess	0.40	guess: the model chose outside the candidates
 Gen.46:10#8	N-NSM	Ἄωδ		0.80	
 Gen.46:10#10	N-NSM	Ἰαχείμ		0.80	
@@ -601,7 +601,7 @@ Gen.46:10#12	N-NSM	Σάαρ		0.80
 Gen.46:10#14	N-NSM	Σαμουήλ		0.80	
 Gen.46:10#17	N-GSF	Χανανῖτις	guess	0.40	guess: the model answered with no candidates
 Gen.46:11#3	N-GSM	Λευΐ		0.80	
-Gen.46:11#4	N-NSM	Γηρσών	guess	0.40	guess: the model answered with no candidates
+Gen.46:11#4	N-NSM	Γηρσών		0.80	
 Gen.46:11#5	N-NSM	Καάθ		0.80	
 Gen.46:11#7	N-NSM	Μεραρεί		0.80	
 Gen.46:12#3	N-GSM	Ἰούδας		0.80	
@@ -617,12 +617,12 @@ Gen.46:12#24	N-GSM	Φάρες		0.80
 Gen.46:12#25	N-NSM	Ἁσρώμ		0.80	
 Gen.46:12#27	N-NSM	Ἰεμουήλ		0.80	
 Gen.46:13#3	N-GSM	Ἰσαχάρ		0.80	
-Gen.46:13#4	N-NSM	Θωλά	guess	0.40	guess: the model answered with no candidates
+Gen.46:13#4	N-NSM	Θωλά		0.80	
 Gen.46:13#6	N-NSM	Φουά		0.80	
 Gen.46:13#8	N-NSM	Ἰασούφ		0.80	
 Gen.46:13#10	N-NSM	Ζαμβράμ		0.80	
 Gen.46:14#3	N-GSM	Ζαβουλών		0.80	
-Gen.46:14#4	N-NSM	Σέρεδ	guess	0.40	guess: the model answered with no candidates
+Gen.46:14#4	N-NSM	Σέρεδ		0.80	
 Gen.46:14#6	N-NSM	Ἁσρών		0.80	
 Gen.46:14#8	N-NSM	Ἁλοήλ		0.80	
 Gen.46:15#6	T-DSM	ὁ		0.80	
@@ -632,23 +632,23 @@ Gen.46:15#16	P-GSM	αὐτός		0.80
 Gen.46:15#25	A-NPF	τρεῖς, τρία	unsure	0.50	model: unsure
 Gen.46:16#3	N-GSM	Γάδ		0.80	
 Gen.46:16#4	N-NSM	Σαφών	guess	0.40	guess: the model chose outside the candidates
-Gen.46:16#6	N-NSM	Ἁγγείς	guess	0.40	guess: the model answered with no candidates
-Gen.46:16#8	N-NSM	Σαυνίς	guess	0.40	guess: the model answered with no candidates
+Gen.46:16#6	N-NSM	Ἁγγείς		0.80	
+Gen.46:16#8	N-NSM	Σαυνίς		0.80	
 Gen.46:16#10	N-NSM	Θασοβάν		0.80	
-Gen.46:16#12	N-NSM	Ἀηδίς	guess	0.40	guess: the model answered with no candidates
-Gen.46:16#14	N-NSM	Ἀροηδίς	guess	0.40	guess: the model answered with no candidates
-Gen.46:16#16	N-NSM	Ἀροηλείς	guess	0.40	guess: the model answered with no candidates
+Gen.46:16#12	N-NSM	Ἀηδίς		0.80	
+Gen.46:16#14	N-NSM	Ἀροηδίς		0.80	
+Gen.46:16#16	N-NSM	Ἀροηλείς		0.80	
 Gen.46:17#3	N-GSM	Ἀσήρ		0.80	
-Gen.46:17#4	N-NSM	Ἰεμνά	guess	0.40	guess: the model answered with no candidates
+Gen.46:17#4	N-NSM	Ἰεμνά		0.80	
 Gen.46:17#6	N-NSM	Ἰεσσαί		0.80	
 Gen.46:17#8	N-NSM	Ἰεούλ		0.80	
 Gen.46:17#10	N-NSM	Βαριά		0.80	
 Gen.46:17#12	N-NSF	Σάαρ		0.80	
 Gen.46:17#14	P-GPM	αὐτός		0.80	
 Gen.46:17#17	N-GSM	Βαριά		0.80	
-Gen.46:17#18	N-NSM	Χόβωρ	guess	0.40	guess: the model answered with no candidates
+Gen.46:17#18	N-NSM	Χόβωρ		0.80	
 Gen.46:17#20	N-NSM	Μελχιήλ		0.80	
-Gen.46:18#3	N-GSF	Ζέλφα	guess	0.40	guess: the model answered with no candidates
+Gen.46:18#3	N-GSF	Ζέλφα		0.80	
 Gen.46:18#6	N-NSM	Λαβάν		0.80	
 Gen.46:18#7	N-DSF	Λεία		0.80	
 Gen.46:18#10	P-GSM	αὐτός		0.80	
@@ -663,12 +663,12 @@ Gen.46:20#4	N-GSM	Ἰωσήφ		0.80
 Gen.46:20#10	P-DSM	αὐτός		0.80	
 Gen.46:20#11	N-NSF	Ἀσεννέθ		0.80	
 Gen.46:20#12	N-NSF	θυγάτηρ		0.80	
-Gen.46:20#13	N-GSM	Πετρεφῆς	guess	0.40	guess: the model answered with no candidates
+Gen.46:20#13	N-GSM	Πετρεφῆς		0.80	
 Gen.46:20#15	N-GSM	ἥλιος	unsure	0.50	model: unsure
 Gen.46:20#25	N-GSM	Μαννασσή		0.80	
 Gen.46:20#28	P-DSM	αὐτός		0.80	
 Gen.46:20#32	A-NSF	Σύρος	guess	0.40	guess: the model chose outside the candidates
-Gen.46:20#35	N-NSM	Μαχείρ	guess	0.40	guess: the model answered with no candidates
+Gen.46:20#35	N-NSM	Μαχείρ		0.80	
 Gen.46:20#42	N-GSM	Ἐφραίμ		0.80	
 Gen.46:20#44	N-GSM	Μαννασσή		0.80	
 Gen.46:20#45	N-NSM	Σουταλαάμ		0.80	
@@ -682,16 +682,16 @@ Gen.46:21#8	N-NSM	Ἀσβήλ		0.80
 Gen.46:21#12	N-GSM	Βαλά		0.80	
 Gen.46:21#13	N-NSM	Γηρά		0.80	
 Gen.46:21#15	N-NSM	Νοεμάν		0.80	
-Gen.46:21#19	N-NSM	Ῥώς	guess	0.40	guess: the model answered with no candidates
-Gen.46:21#21	N-NSM	Μαμφείν	guess	0.40	guess: the model answered with no candidates
-Gen.46:21#23	N-NSM	Ὁφιμίν	guess	0.40	guess: the model answered with no candidates
+Gen.46:21#19	N-NSM	Ῥώς		0.80	
+Gen.46:21#21	N-NSM	Μαμφείν		0.80	
+Gen.46:21#23	N-NSM	Ὁφιμίν		0.80	
 Gen.46:21#24	N-NSM	Γηρά	guess	0.40	guess: the model chose outside the candidates
 Gen.46:22#3	N-GSF	Ῥαχήλ		0.80	
 Gen.46:22#6	N-NSM	Ἰακώβ		0.80	
 Gen.46:23#3	N-GSM	Δάν		0.80	
 Gen.46:23#4	N-NSM	Ἁσόμ		0.80	
 Gen.46:24#3	N-GSM	Νεφθαλί	guess	0.40	guess: the model chose outside the candidates
-Gen.46:24#4	N-NSM	Ἁσιήλ	guess	0.40	guess: the model answered with no candidates
+Gen.46:24#4	N-NSM	Ἁσιήλ		0.80	
 Gen.46:24#6	N-NSM	Γωυνί		0.80	
 Gen.46:24#8	N-NSM	Ἴσσααρ		0.80	
 Gen.46:24#10	N-NSM	Συλλήμ		0.80	

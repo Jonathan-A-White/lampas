@@ -48,6 +48,7 @@
     "lxx:morpheus-check": "tsx scripts/lxx/morpheus-check.ts",
     "lxx:pack": "tsx scripts/lxx/archive.ts",
     "lxx:pending": "tsx scripts/lxx/pending.ts",
+    "lxx:rechoose": "tsx scripts/lxx/rechoose.ts",
     "lxx:release": "tsx scripts/lxx/release.ts",
     "lxx:report": "tsx scripts/lxx/report.ts",
     "numerals:sweep": "tsx scripts/numeral-sweep.ts",

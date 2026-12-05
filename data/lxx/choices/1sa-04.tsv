@@ -26,16 +26,16 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:3#35	V-FAI-2S	ἀποκτείνω		0.80	
 1Sa.15:3#43	A-GSM	νήπιος	unsure	0.50	model: unsure
 1Sa.15:3#45	V-PAP-GSM	θηλάζω		0.80	
-1Sa.15:4#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:4#3	N-NSM	Σαούλ		0.80	
 1Sa.15:4#10	N-DPN	Γάλγαλα		0.80	
 1Sa.15:4#11	A-APF	τετρακόσιοι		0.80	
 1Sa.15:4#12	N-APF	χιλιάς		0.80	
 1Sa.15:4#16	N-ASM	Ἰούδας	guess	0.40	guess: the model answered with no candidates
 1Sa.15:4#18	N-APF	χιλιάς		0.80	
-1Sa.15:5#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:5#3	N-NSM	Σαούλ		0.80	
 1Sa.15:5#7	N-GSM	Ἀμαλήκ		0.80	
-1Sa.15:6#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-1Sa.15:6#6	N-ASM	Κειναῖος	guess	0.40	guess: the model answered with no candidates
+1Sa.15:6#3	N-NSM	Σαούλ		0.80	
+1Sa.15:6#6	N-ASM	Κειναῖος		0.80	
 1Sa.15:6#7	V-2AAM-2S	ἀπέρχομαι		0.80	
 1Sa.15:6#9	V-AAM-2S	ἐκκλίνω		0.80	
 1Sa.15:6#11	A-GSN	μέσος		0.80	
@@ -46,10 +46,10 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:6#22	N-ASN	ἔλεος		0.80	
 1Sa.15:6#26	N-GSM	Ἰσραήλ		0.80	
 1Sa.15:6#34	V-AAI-3S	ἐκκλίνω		0.80	
-1Sa.15:6#36	N-NSM	Κειναῖος	guess	0.40	guess: the model answered with no candidates
+1Sa.15:6#36	N-NSM	Κειναῖος		0.80	
 1Sa.15:6#38	A-GSN	μέσος		0.80	
 1Sa.15:6#39	N-GSM	Ἀμαλήκ		0.80	
-1Sa.15:7#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:7#3	N-NSM	Σαούλ		0.80	
 1Sa.15:7#7	N-GSF	Εὑειλάτ	unsure	0.50	model: unsure
 1Sa.15:7#9	N-GSM	Ἀσσούρ	unsure	0.50	model: unsure
 1Sa.15:8#6	N-GSM	Ἀμαλήκ		0.80	
@@ -57,7 +57,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:8#9	A-ASM	πᾶς		0.80	
 1Sa.15:8#12	N-ASN	Ἰερείμ	unsure	0.50	model: unsure
 1Sa.15:8#16	N-GSF	ῥομφαία		0.80	
-1Sa.15:9#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:9#3	N-NSM	Σαούλ		0.80	
 1Sa.15:9#12	T-APN	ὁ		0.80	
 1Sa.15:9#13	A-APN	ἀγαθός		0.80	
 1Sa.15:9#26	A-GPN	πᾶς		0.80	
@@ -77,7 +77,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:12#3	N-NSM	Σαμουήλ		0.80	
 1Sa.15:12#8	N-GSM	Ἰσραήλ		0.80	
 1Sa.15:12#12	T-DSM	ὁ		0.80	
-1Sa.15:12#13	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:12#13	N-DSM	Σαούλ		0.80	
 1Sa.15:12#16	N-NSM	Σαμουήλ		0.80	
 1Sa.15:12#18	N-ASM	Κάρμηλος		0.80	
 1Sa.15:12#20	V-RAI-3S	ἀνίστημι	guess	0.40	guess: the model answered with no candidates
@@ -94,13 +94,13 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:13#20	N-NSM	Σαμουήλ		0.80	
 1Sa.15:13#22	N-ASM	Σαούλ		0.80	
 1Sa.15:13#25	P-DSM	αὐτός		0.80	
-1Sa.15:13#26	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:13#26	N-NSM	Σαούλ		0.80	
 1Sa.15:13#32	K-APN	ὅσος		0.80	
 1Sa.15:14#3	N-NSM	Σαμουήλ		0.80	
 1Sa.15:14#5	I-NSF	τίς		0.80	
 1Sa.15:14#10	D-GSN	οὗτος		0.80	
 1Sa.15:14#21	V-PAI-1S	ἀκούω		0.80	
-1Sa.15:15#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:15#3	N-NSM	Σαούλ		0.80	
 1Sa.15:15#5	N-GSM	Ἀμαλήκ		0.80	
 1Sa.15:15#7	P-APN	αὐτός		0.80	
 1Sa.15:15#8	R-APN	ὅς, ἥ		0.80	
@@ -129,7 +129,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:19#14	N-APN	σκῦλον		0.80	
 1Sa.15:19#17	T-ASN	ὁ		0.80	
 1Sa.15:19#18	A-ASN	πονηρός		0.80	
-1Sa.15:20#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:20#3	N-NSM	Σαούλ		0.80	
 1Sa.15:20#5	N-ASM	Σαμουήλ		0.80	
 1Sa.15:20#7	T-ASN	ὁ		0.80	
 1Sa.15:20#15	V-AOI-1S	πορεύομαι		0.80	
@@ -151,7 +151,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:23#13	N-ASN	ῥῆμα		0.80	
 1Sa.15:23#16	V-FAI-3S	ἐξουδενόω		0.80	
 1Sa.15:23#23	N-ASM	Ἰσραήλ		0.80	
-1Sa.15:24#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:24#3	N-NSM	Σαούλ		0.80	
 1Sa.15:24#5	N-ASM	Σαμουήλ		0.80	
 1Sa.15:24#8	V-2AAI-1S	παραβαίνω		0.80	
 1Sa.15:24#13	T-ASN	ὁ		0.80	
@@ -173,7 +173,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:27#4	T-ASN	ὁ		0.80	
 1Sa.15:27#5	N-ASN	πρόσωπον		0.80	
 1Sa.15:27#6	P-GSM	αὐτός		0.80	
-1Sa.15:27#11	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:27#11	N-NSM	Σαούλ		0.80	
 1Sa.15:27#16	P-GSM	αὐτός		0.80	
 1Sa.15:27#19	P-ASN	αὐτός		0.80	
 1Sa.15:28#5	N-NSM	Σαμουήλ		0.80	
@@ -185,14 +185,14 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:29#2	V-FPI-3S	διαιρέω		0.80	
 1Sa.15:29#3	N-NSM	Ἰσραήλ		0.80	
 1Sa.15:29#10	V-FAI-3S	μετανοέω		0.80	
-1Sa.15:30#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:30#3	N-NSM	Σαούλ		0.80	
 1Sa.15:30#11	N-GSM	Ἰσραήλ		0.80	
 1Sa.15:30#17	V-AAM-2S	ἀναστρέφω		0.80	
 1Sa.15:30#19	P-1GS	ἐγώ		0.80	
 1Sa.15:31#2	V-AAI-3S	ἀναστρέφω		0.80	
 1Sa.15:31#3	N-NSM	Σαμουήλ		0.80	
 1Sa.15:31#4	PREP	ὀπίσω		0.80	
-1Sa.15:31#5	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:31#5	N-GSM	Σαούλ		0.80	
 1Sa.15:32#3	N-NSM	Σαμουήλ		0.80	
 1Sa.15:32#4	V-2AAM-2P	προσάγω		0.80	
 1Sa.15:32#9	N-GSM	Ἀμαλήκ		0.80	
@@ -205,7 +205,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:33#27	N-DSN	Γαλγάλ	unsure	0.50	model: unsure
 1Sa.15:34#3	N-NSM	Σαμουήλ		0.80	
 1Sa.15:34#5	N-ASF	Ἁρμαθάιμ	unsure	0.50	model: unsure
-1Sa.15:34#7	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:34#7	N-NSM	Σαούλ		0.80	
 1Sa.15:34#12	P-GSM	αὐτός		0.80	
 1Sa.15:34#14	N-ASF	Γαβαά	unsure	0.50	model: unsure
 1Sa.15:35#4	N-NSM	Σαμουήλ		0.80	
@@ -227,7 +227,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:1#38	P-GSM	αὐτός		0.80	
 1Sa.16:2#3	N-NSM	Σαμουήλ		0.80	
 1Sa.16:2#7	V-FDI-3S	ἀκούω		0.80	
-1Sa.16:2#8	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:2#8	N-NSM	Σαούλ		0.80	
 1Sa.16:2#24	V-AAN	θύω		0.80	
 1Sa.16:3#9	V-FAI-1S	γνωρίζω		0.80	
 1Sa.16:3#11	R-APN	ὅς, ἥ		0.80	
@@ -286,11 +286,11 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:13#30	N-NSM	Σαμουήλ		0.80	
 1Sa.16:13#34	N-ASF	Ἁρμαθάιμ	unsure	0.50	model: unsure
 1Sa.16:14#2	N-NSN	πνεῦμα		0.80	
-1Sa.16:14#6	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:14#6	N-GSM	Σαούλ		0.80	
 1Sa.16:14#10	N-NSN	πνεῦμα		0.80	
 1Sa.16:14#11	A-NSN	πονηρός		0.80	
 1Sa.16:15#4	N-NPM	παῖς		0.80	
-1Sa.16:15#5	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:15#5	N-GSM	Σαούλ		0.80	
 1Sa.16:15#10	N-NSN	πνεῦμα		0.80	
 1Sa.16:15#12	A-NSN	πονηρός		0.80	
 1Sa.16:16#9	V-AAM-3P	ζητέω		0.80	
@@ -301,19 +301,19 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:16#32	P-GSM	αὐτός		0.80	
 1Sa.16:16#34	A-NSN	ἀγαθός		0.80	
 1Sa.16:16#38	V-FAI-3S	ἀναπαύω		0.80	
-1Sa.16:17#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:17#3	N-NSM	Σαούλ		0.80	
 1Sa.16:17#7	P-GSM	αὐτός		0.80	
 1Sa.16:17#13	V-PAP-ASM	ψάλλω		0.80	
 1Sa.16:17#15	V-2AAM-2P	εἰσάγω		0.80	
 1Sa.16:18#6	P-GSM	αὐτός		0.80	
 1Sa.16:18#12	T-DSM	ὁ		0.80	
 1Sa.16:18#13	N-DSM	Ἰεσσαί		0.80	
-1Sa.16:18#14	N-ASM	Βηθλεεμείτης	guess	0.40	guess: the model answered with no candidates
+1Sa.16:18#14	N-ASM	Βηθλεεμείτης		0.80	
 1Sa.16:18#17	V-RAP-ASM	εἴδω	guess	0.40	guess: the model chose outside the candidates
 1Sa.16:18#22	A-NSM	συνετός		0.80	
 1Sa.16:18#26	N-NSM	πολεμιστής		0.80	
 1Sa.16:18#38	P-GSM	αὐτός		0.80	
-1Sa.16:19#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:19#3	N-NSM	Σαούλ		0.80	
 1Sa.16:19#6	N-ASM	Ἰεσσαί		0.80	
 1Sa.16:19#14	N-ASM	Δαυείδ		0.80	
 1Sa.16:20#3	N-NSM	Ἰεσσαί		0.80	
@@ -330,7 +330,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:21#18	T-APN	ὁ		0.80	
 1Sa.16:21#19	N-APN	σκεῦος		0.80	
 1Sa.16:21#20	P-GSM	αὐτός		0.80	
-1Sa.16:22#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:22#3	N-NSM	Σαούλ		0.80	
 1Sa.16:22#5	N-ASM	Ἰεσσαί		0.80	
 1Sa.16:22#7	V-PMM-3S	παρίστημι		0.80	
 1Sa.16:22#9	N-NSM	Δαυείδ		0.80	
@@ -344,7 +344,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:23#16	V-IAI-3S	ψάλλω		0.80	
 1Sa.16:23#20	P-GSM	αὐτός		0.80	
 1Sa.16:23#22	V-IAI-3S	ἀναψύχω		0.80	
-1Sa.16:23#23	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:23#23	N-NSM	Σαούλ		0.80	
 1Sa.16:23#25	A-NSN	ἀγαθός		0.80	
 1Sa.16:23#26	P-DSM	αὐτός		0.80	
 1Sa.16:23#30	P-GSM	αὐτός		0.80	
@@ -361,7 +361,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:1#22	A-ASN	μέσος		0.80	
 1Sa.17:1#23	N-GSF	Ἀζηκά	unsure	0.50	model: unsure
 1Sa.17:1#24	N-GSF	Ἐφερμέμ	unsure	0.50	model: unsure
-1Sa.17:2#2	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.17:2#2	N-NSM	Σαούλ		0.80	
 1Sa.17:2#6	N-GSM	Ἰσραήλ		0.80	
 1Sa.17:2#9	V-PAI-3P	παρεμβάλλω		0.80	
 1Sa.17:2#14	V-PMI-3P	παρατάσσω	unsure	0.50	model: unsure
@@ -415,7 +415,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:8#14	V-AMN	παρατάσσω		0.80	
 1Sa.17:8#22	A-NSM	ἀλλόφυλος		0.80	
 1Sa.17:8#25	N-NPM	Ἑβραῖος		0.80	
-1Sa.17:8#27	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.17:8#27	N-NSM	Σαούλ		0.80	
 1Sa.17:8#28	V-AMM-2P	ἐκλέγω		0.80	
 1Sa.17:8#29	F-2DPM	ἑαυτοῦ		0.80	
 1Sa.17:8#33	PREP	πρός	guess	0.40	guess: the model answered with no candidates
@@ -424,7 +424,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:10#4	A-NSM	ἀλλόφυλος		0.80	
 1Sa.17:10#10	N-GSM	Ἰσραήλ		0.80	
 1Sa.17:10#20	V-FAI-1P	μονομαχέω		0.80	
-1Sa.17:11#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.17:11#3	N-NSM	Σαούλ		0.80	
 1Sa.17:11#6	N-NSM	Ἰσραήλ		0.80	
 1Sa.17:11#7	T-APN	ὁ		0.80	
 1Sa.17:11#8	N-APN	ῥῆμα		0.80	
@@ -437,7 +437,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:32#22	T-GSM	ὁ		0.80	
 1Sa.17:32#23	A-GSM	ἀλλόφυλος		0.80	
 1Sa.17:32#24	D-GSM	οὗτος		0.80	
-1Sa.17:33#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.17:33#3	N-NSM	Σαούλ		0.80	
 1Sa.17:33#5	N-ASM	Δαυείδ		0.80	
 1Sa.17:33#12	A-ASM	ἀλλόφυλος		0.80	
 1Sa.17:33#16	P-GSM	αὐτός		0.80	
@@ -476,9 +476,9 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:37#21	T-GSM	ὁ		0.80	
 1Sa.17:37#22	A-GSM	ἀπερίτμητος		0.80	
 1Sa.17:37#23	D-GSM	οὗτος		0.80	
-1Sa.17:37#26	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.17:37#26	N-NSM	Σαούλ		0.80	
 1Sa.17:37#28	N-ASM	Δαυείδ		0.80	
-1Sa.17:38#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.17:38#3	N-NSM	Σαούλ		0.80	
 1Sa.17:38#13	P-GSM	αὐτός		0.80	
 1Sa.17:39#2	V-AAI-3S	ζώννυμι		0.80	
 1Sa.17:39#7	P-GSM	αὐτός		0.80	
@@ -592,42 +592,42 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.18:6#16	N-DSF	χαρμοσύνη		0.80	
 1Sa.18:7#2	V-IAI-3P	ἐξάρχω		0.80	
 1Sa.18:7#6	V-IAI-3P	λέγω		0.80	
-1Sa.18:7#8	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:7#8	N-NSM	Σαούλ		0.80	
 1Sa.18:7#11	P-GSM	αὐτός		0.80	
 1Sa.18:7#13	N-NSM	Δαυείδ		0.80	
 1Sa.18:7#16	P-GSM	αὐτός		0.80	
 1Sa.18:8#2	A-NSN	πονηρός		0.80	
 1Sa.18:8#4	T-NSN	ὁ		0.80	
 1Sa.18:8#5	N-NSN	ῥῆμα		0.80	
-1Sa.18:8#8	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:8#8	N-GSM	Σαούλ		0.80	
 1Sa.18:8#12	D-GSM	οὗτος		0.80	
 1Sa.18:8#15	T-DSM	ὁ		0.80	
 1Sa.18:8#16	N-DSM	Δαυείδ		0.80	
-1Sa.18:9#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:9#3	N-NSM	Σαούλ		0.80	
 1Sa.18:9#4	V-PMP-NSM	ὑποβλέπω	unsure	0.50	model: unsure
-1Sa.18:12#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:12#3	N-NSM	Σαούλ		0.80	
 1Sa.18:12#6	N-GSM	Δαυείδ		0.80	
 1Sa.18:13#5	P-GSM	αὐτός		0.80	
 1Sa.18:13#9	F-3DSM	ἑαυτοῦ		0.80	
 1Sa.18:14#3	N-NSM	Δαυείδ		0.80	
 1Sa.18:14#8	P-GSM	αὐτός		0.80	
 1Sa.18:14#13	P-GSM	αὐτός		0.80	
-1Sa.18:15#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:15#3	N-NSM	Σαούλ		0.80	
 1Sa.18:15#6	V-IAI-3S	συνίημι	unsure	0.50	model: unsure
 1Sa.18:15#9	V-INI-3S	εὐλαβέομαι		0.80	
 1Sa.18:15#12	P-GSM	αὐτός		0.80	
 1Sa.18:16#3	N-NSM	Ἰσραήλ		0.80	
 1Sa.18:20#3	N-NSF	Μελχόλ		0.80	
-1Sa.18:20#6	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
-1Sa.18:20#11	N-DSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:20#6	N-GSM	Σαούλ		0.80	
+1Sa.18:20#11	N-DSM	Σαούλ		0.80	
 1Sa.18:20#17	P-GSM	αὐτός		0.80	
-1Sa.18:21#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:21#3	N-NSM	Σαούλ		0.80	
 1Sa.18:21#6	P-DSM	αὐτός		0.80	
 1Sa.18:21#9	P-DSM	αὐτός		0.80	
 1Sa.18:21#11	N-ASN	σκάνδαλον		0.80	
 1Sa.18:21#15	N-ASM	Σαούλ		0.80	
 1Sa.18:21#17	A-GPM	ἀλλόφυλος		0.80	
-1Sa.18:22#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:22#3	N-NSM	Σαούλ		0.80	
 1Sa.18:22#6	P-GSM	αὐτός		0.80	
 1Sa.18:22#11	T-DSM	ὁ		0.80	
 1Sa.18:22#12	N-DSM	Δαυείδ		0.80	
@@ -635,7 +635,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.18:22#24	P-GSM	αὐτός		0.80	
 1Sa.18:22#25	V-PAI-3P	ἀγαπάω		0.80	
 1Sa.18:23#4	N-NPM	παῖς		0.80	
-1Sa.18:23#5	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:23#5	N-GSM	Σαούλ		0.80	
 1Sa.18:23#7	T-APN	ὁ		0.80	
 1Sa.18:23#8	N-APN	οὖς		0.80	
 1Sa.18:23#9	N-GSM	Δαυείδ		0.80	
@@ -647,24 +647,24 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.18:23#20	V-AAN	ἐπιγαμβρεύω		0.80	
 1Sa.18:23#27	A-NSM	ἔνδοξος		0.80	
 1Sa.18:24#4	N-NPM	παῖς		0.80	
-1Sa.18:24#5	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:24#5	N-GSM	Σαούλ		0.80	
 1Sa.18:24#6	P-DSM	αὐτός		0.80	
 1Sa.18:24#8	T-APN	ὁ		0.80	
 1Sa.18:24#9	N-APN	ῥῆμα		0.80	
 1Sa.18:24#10	D-APN	οὗτος		0.80	
 1Sa.18:24#11	R-APN	ὅς, ἥ		0.80	
 1Sa.18:24#13	N-NSM	Δαυείδ		0.80	
-1Sa.18:25#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:25#3	N-NSM	Σαούλ		0.80	
 1Sa.18:25#4	D-APN	ὅδε, ἥδε		0.80	
 1Sa.18:25#6	T-DSM	ὁ		0.80	
 1Sa.18:25#7	N-DSM	Δαυείδ		0.80	
 1Sa.18:25#19	A-GPM	ἀλλόφυλος		0.80	
-1Sa.18:25#25	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:25#25	N-NSM	Σαούλ		0.80	
 1Sa.18:25#26	V-ADI-3S	λογίζομαι		0.80	
 1Sa.18:25#31	T-GPM	ὁ		0.80	
 1Sa.18:25#32	A-GPM	ἀλλόφυλος		0.80	
 1Sa.18:26#4	N-NPM	παῖς		0.80	
-1Sa.18:26#5	N-GSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:26#5	N-GSM	Σαούλ		0.80	
 1Sa.18:26#6	T-DSM	ὁ		0.80	
 1Sa.18:26#7	N-DSM	Δαυείδ		0.80	
 1Sa.18:26#8	T-APN	ὁ		0.80	
@@ -682,7 +682,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.18:27#31	P-DSM	αὐτός		0.80	
 1Sa.18:27#35	P-GSM	αὐτός		0.80	
 1Sa.18:27#36	P-DSM	αὐτός		0.80	
-1Sa.18:28#3	N-NSM	Σαούλ	guess	0.40	guess: the model chose outside the candidates
+1Sa.18:28#3	N-NSM	Σαούλ		0.80	
 1Sa.18:28#7	N-GSM	Δαυείδ		0.80	
 1Sa.18:28#10	N-NSM	Ἰσραήλ		0.80	
 1Sa.18:29#5	N-GSM	Δαυείδ		0.80	

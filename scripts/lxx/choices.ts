@@ -123,6 +123,18 @@ export interface Chosen {
 }
 
 /**
+ * The candidate a choice names, the one `applyChoices` settles the word with (story mw-u2w5klk.555 shares it with lxx:rechoose): the first candidate that reads the choice's parsing and has its lemma
+ * (a lemma written as the candidate has it, or one spelling of a name it lists, or none named), else the first whose lemma has the choice's letters but for their case (a name the listing now writes with its capital,
+ * θαρσείς is Θαρσείς, Jon 1:3, story mw-u2w5klk.380). A choice that wrote `ἐγώ S-1SGSN` (TAGNT's possessive code, which the listing now has as `ἐγώ P-1GS`, story mw-u2w5klk.393) reads that candidate too.
+ */
+export function candidateOf(word: Pick<PendingWord, 'candidates'>, pick: Pick<Choice, 'parsing' | 'lemma'>): WordCandidate | undefined {
+  const named = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma, pick.lemma);
+  const lettersOf = (c: WordCandidate): boolean => !pick.lemma || sameLetters(c.lemma, pick.lemma);
+  const reads = (c: WordCandidate): boolean => c.morph === pick.parsing || pronounCode(c.lemma, pick.parsing) === c.morph;
+  return word.candidates.find((c) => named(c) && reads(c)) ?? word.candidates.find((c) => lettersOf(c) && reads(c));
+}
+
+/**
  * Each pending word with a choice becomes a layer-3 word. The choice must be among the word's candidates (the candidate with that parsing, and that
  * lemma when the file names one; the first by support when the file names none and the candidates hold several lemmas for the parsing), else it must be
  * marked a guess; a word with no candidates takes any choice, which is a guess, and a guess names its lemma (or the candidates have one lemma between them). A guess is 0.4 sure, an unsure choice 0.5,
@@ -144,10 +156,7 @@ export function applyChoices(pending: readonly PendingWord[], choices: ReadonlyM
     // mw-u2w5klk.393): it still settles the word, in the candidates' order as before, and ships the reading the listing has, `ἐγώ P-1GS` (story mw-u2w5klk.349.211: the lemma ἐγώ or σύ with a possessive
     // S- tag is no reading, and the old code shipped for 59 words of the Septuagint)
     const named = (c: WordCandidate): boolean => !pick.lemma || sameLemma(c.lemma, pick.lemma);
-    // a name the listing now writes with its capital (θαρσείς is Θαρσείς, Jon 1:3, story mw-u2w5klk.380) is still the lemma a choice wrote in lower case, when no candidate is written as the choice wrote it
-    const lettersOf = (c: WordCandidate): boolean => !pick.lemma || sameLetters(c.lemma, pick.lemma);
-    const reads = (c: WordCandidate): boolean => c.morph === pick.parsing || pronounCode(c.lemma, pick.parsing) === c.morph;
-    const hit: WordCandidate | undefined = word.candidates.find((c) => named(c) && reads(c)) ?? word.candidates.find((c) => lettersOf(c) && reads(c));
+    const hit = candidateOf(word, pick);
     if (hit && pick.mark !== 'guess') {
       // a word the listing marked 'a name in the New Testament: lower case here' (agreement.ts NOTE_NAME) is Swete's lower-case form, of which the New Testament has only the name: a row that names it in lower case
       // (Pro.6:5#4 δορκάς, the gazelle) is the common noun and ships the lemma it wrote, not the name's capital (story mw-u2w5klk.479). A name the listing wrote with its capital has no such note (Θαρσείς, Jon.1:3#7)
