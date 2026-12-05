@@ -287,6 +287,41 @@ describe("Swete's Greek Proverbs 24:35-77 and 29:28-49 are the Hebrew Proverbs 3
     expect(pro.toGreek('pro 31:31').refs).toEqual(['pro 29:49']);
     expect(pro.toGreek('pro 24:22').refs).toEqual(['pro 24:22']);
   });
+
+  // mw-u2w5klk.552: Brenton's English (LXX2012) numbers Proverbs in the Hebrew's numbers set in the Greek's order (its 24 has 34 verses; its 30:1 is 'These things says the man to them that trust in God' and its 31:1
+  // 'My words have been spoken by God'), so lxx2012ToGreek had no row for them and fell back to 'same': Brenton 24:23 stood at Swete's empty 24:23 and 30:1 and 31:1 at chapters Swete's Proverbs does not have.
+  it("stands Brenton's Proverbs at the Greek verses Swete numbers their words as", () => {
+    const at = (ref: string): string[] => pro.lxx2012ToGreek(ref).refs;
+    expect(at('pro 24:22')).toEqual(['pro 24:22']);
+    expect(at('pro 24:23')).toEqual(['pro 24:38']);
+    expect(at('pro 24:34')).toEqual(['pro 24:49']);
+    expect(at('pro 30:1')).toEqual(['pro 24:24']);
+    expect(at('pro 30:14')).toEqual(['pro 24:37']);
+    expect(at('pro 30:15')).toEqual(['pro 24:50']);
+    expect(at('pro 30:33')).toEqual(['pro 24:68']);
+    expect(at('pro 31:1')).toEqual(['pro 24:69']);
+    expect(at('pro 31:9')).toEqual(['pro 24:77']);
+    expect(at('pro 31:10')).toEqual(['pro 29:28']);
+    expect(at('pro 31:31')).toEqual(['pro 29:49']);
+    expect(at('pro 29:27')).toEqual(['pro 29:27']);
+  });
+
+  it("gives every verse of Brenton's Proverbs 24, 29, 30 and 31 a Greek verse Swete has words under, and no two the same", () => {
+    const seen = new Map<string, string>();
+    const brenton: Array<[number, number]> = [];
+    for (let v = 23; v <= 34; v++) brenton.push([24, v]);
+    for (let v = 1; v <= 33; v++) brenton.push([30, v]);
+    for (let v = 1; v <= 31; v++) brenton.push([31, v]);
+    for (const [c, v] of brenton) {
+      const refs = pro.lxx2012ToGreek(`pro ${c}:${v}`).refs;
+      expect(refs, `pro ${c}:${v}`).toHaveLength(1);
+      expect(Object.keys(GREEK_ONLY_PRO), `pro ${c}:${v} at ${refs[0]}`).not.toContain(refs[0]);
+      expect(seen.get(refs[0]), `${refs[0]} is the Greek of pro ${c}:${v} and of ${seen.get(refs[0])}`).toBeUndefined();
+      seen.set(refs[0], `${c}:${v}`);
+      const [, chapter, verse] = /^pro (\d+):(\d+)$/.exec(refs[0]) as RegExpExecArray;
+      expect(Number(verse), refs[0]).toBeLessThanOrEqual(SWETE_PRO[Number(chapter) - 1]);
+    }
+  });
 });
 
 // mw-u2w5klk.549: Daniel 4's table section (Dan.4:4-37) gives the Greek column's verses 30 and 34 as sub-verses (Dan.4:30.0-3, Dan.4:34.0-3: Rahlfs' 30a-c and 34a-c), and mw-u2w5klk.531 checked them only by Swete's verse count (34).
