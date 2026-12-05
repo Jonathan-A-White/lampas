@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.518
+_2026-12-05_
+- Fixed: 448 words in the Septuagint's Genesis and 1 Samuel that were drawn as guesses are now drawn as sure, with the same lemma and parsing (13 take the Septuagint's own spelling of the name).
+
 ## 0.7.514
 _2026-12-05_
 - Fixed: Looking up a verse in Psalms 77 no longer offers the Guzik Psalms book in Logos, which does not have that psalm; it opens Guzik's page on the web instead.

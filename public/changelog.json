@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.518",
+    "date": "2026-12-05",
+    "story": "mw-u2w5klk.555",
+    "kind": "fixed",
+    "text": "448 words in the Septuagint's Genesis and 1 Samuel that were drawn as guesses are now drawn as sure, with the same lemma and parsing (13 take the Septuagint's own spelling of the name)."
+  },
+  {
     "version": "0.7.514",
     "date": "2026-12-05",
     "story": "mw-qtu3zvz.293",
