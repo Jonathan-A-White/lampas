@@ -468,7 +468,7 @@ Dan.3:2#44	A-GSF	χρύσεος		0.80
 Dan.3:2#47	N-NSM	Ναβουχοδονοσόρ		0.80	
 Dan.3:3#3	N-NPM	ὕπατος		0.80	
 Dan.3:3#5	N-NPM	τοπάρχης		0.80	
-Dan.3:3#7	N-NPM	τύραννος	guess	0.40	guess: the model chose outside the candidates
+Dan.3:3#7	N-NPM	τύραννος		0.80	
 Dan.3:3#8	A-NPM	μέγας		0.80	
 Dan.3:3#15	T-GPF	ὁ		0.80	
 Dan.3:3#16	N-GPF	χώρα		0.80	
