@@ -558,14 +558,17 @@ const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.g
 /** A verb's lemma as TBESG writes it: -ω, -ῶ, -μι, -μαι. */
 const VERB_LEMMA_ENDING = /(ω|ῶ|μι|μαι)$/u;
 
+/** The adverbs in -ω that TBESG gives no part of speech and that are no comparative in -τερω or -τατω: παρέξω ("outside"); the only one among the empty-part-of-speech rows (mw-u2w5klk.588). Bare. */
+const ADVERBS_IN_OMEGA: ReadonlySet<string> = new Set(['παρεξω']);
+
 /**
  * Whether a TBESG row is a verb: its part of speech says so, or it gives none (ὑπεροράω, ἀπορρέω, καταπίμπρημι, ἀπασπάζομαι: about two hundred rows are
- * STEPBible's LSJ-derived entries, written without one) and its lemma ends as a verb's does, which a comparative adverb in -ω (ἐξωτέρω) is told from (mw-u2w5klk.526).
+ * STEPBible's LSJ-derived entries, written without one) and its lemma ends as a verb's does, which a comparative adverb in -ω (ἐξωτέρω) and παρέξω are told from (mw-u2w5klk.526, .588).
  */
 function isVerbEntry(e: LexEntry): boolean {
   if (e.pos) return e.pos.includes('V');
   const bare = bareOf(e.lemma);
-  return VERB_LEMMA_ENDING.test(e.lemma.normalize('NFC')) && !/(τερω|τατω)$/.test(bare);
+  return VERB_LEMMA_ENDING.test(e.lemma.normalize('NFC')) && !/(τερω|τατω)$/.test(bare) && !ADVERBS_IN_OMEGA.has(bare);
 }
 
 
