@@ -30,8 +30,9 @@ import { closeDatabase } from './close-database';
 
 const user = userEvent.setup();
 
-// The step that puts both dials back in the scenario 'English only hides both dials ...' takes 30 s on a calm host beside one other file (Greek at Learning and Hebrew at Reading in Hebrew bring a
-// run of writes, each re-read by every live query drawn) and the step before it 14 s: a full-suite run on a loaded host multiplies that past the 90 s this file had (mw-ar5k42b.36, mw-qtu3zvz.290).
+// The step that put both dials back in the scenario 'English only hides both dials ...' took 30 s on a calm host beside one other file (Greek at Learning and Hebrew at Reading in Hebrew bring a
+// run of writes, each re-read by every live query drawn) and the step before it 14 s, because the Settings home read every setting once for each write (mw-qtu3zvz.294: src/settings/useSettledQuery.ts reads
+// once after the burst; each step is now 1 to 3 s). The preset's 40 s is kept for a full-suite run on a loaded host (mw-ar5k42b.36, mw-qtu3zvz.290).
 vi.setConfig({ testTimeout: LONG_STEP_TEST_MS });
 
 // jsdom draws no layout and has no scrollIntoView

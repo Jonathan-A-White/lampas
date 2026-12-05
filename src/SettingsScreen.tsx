@@ -7,7 +7,6 @@
 // page holding that section, scrolled to it (a link from elsewhere, such as the reference card's 'Link Logos in Settings'). An address '#/settings?setting=textSize' (src/settings/link.ts,
 // docs/links.md) opens the page holding that row, at the row: it is drawn whatever its dependency would hide (rowsAt), scrolled to and marked until his next tap, and a row that
 // depends on a setting that is off says to turn that on first. The home lays out no block under the groups: What Lampas has counted is a row of that list, last before Developer, and opens its own page, '#/settings?page=counted' (mw-6ww.175.87); the search finds it too, 'in Settings' (mw-6ww.175.103). The search answers in layers (mw-qtu3zvz.281): the settings that match first, then each long list (the sermon sources, the books of his library) as one row with its count that opens the list filtered. Words, Review, Paradigms, Verse lists, Memorize and Your Logos library left for the Tools screen (src/ToolsScreen.tsx, mw-5r3p30.754); the search still finds them, 'in Tools'. docs/layout/settings.md.
-import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import { useAiAllowed } from './gate/licenceContext';
 import { backTo, navigate, useAddress } from './nav/route';
@@ -25,6 +24,7 @@ import { neededText } from './settings/neededText';
 import { settingsForTutor } from './settings/tutorSettings'; import { useGrownRows } from './settings/useGrownRows';
 import { useHomeSearch } from './settings/useHomeSearch';
 import { useListMatches } from './settings/useListMatches';
+import { useSettledQuery } from './settings/useSettledQuery';
 import { useReportScreen } from './tutor/screenContext';
 import { UsageCountedPage } from './tips/UsageCounted';
 import { HeaderButton, ScreenHeader } from './ScreenHeader';
@@ -85,7 +85,7 @@ function SettingsPages({ query, setQuery }: { query: string; setQuery: (query: s
     groupIdOf(address) ?? (linkedRow && !isHomeRow(linkedRow) ? groupOf(linkedRow.section).id : sectionGroup && !HOME_SECTIONS.includes(sectionGroup.id) ? groupOf(sectionGroup.id).id : null);
   const page = pageId ? groupById(pageId) : undefined;
   const scrollRef = useScrollMemory('settings');
-  const grown = useGrownRows(); const values = useLiveQuery(readValues, [grown]); // a sermon source the index service gave grows its row
+  const grown = useGrownRows(); const values = useSettledQuery(readValues, [grown], 100); // a sermon source the index service gave grows its row
   // with no licence each AI option is drawn off and greyed with 'Needs a licence', a link to the Licence page (mw-8m9dyu.3); the Hand row is not drawn at all (mw-5r3p30.880: no tutor door exists)
   const aiAllowed = useAiAllowed();
   // a sermon source's own switch is drawn on the page of sermon sources, not here (mw-qtu3zvz.92): the search counts them in one row that opens that page filtered (mw-qtu3zvz.281)
@@ -94,7 +94,7 @@ function SettingsPages({ query, setQuery }: { query: string; setQuery: (query: s
   // a row both languages share depends on no row (the key 'depth' is read, not drawn): it says to raise either dial though there is nothing to turn on first
   const sharedHidden = values && linked && linkedRow && dialOf(linkedRow) === 'depth' && !visibleRows(values, '').some((r) => r.key === linked);
   // the tutor is told every setting, shown or not (mw-5r3p30.107): he can say what a setting that is off would give
-  const forTutor = useLiveQuery(settingsForTutor, []);
+  const forTutor = useSettledQuery(settingsForTutor, [], 500);
   // the long lists the search answers as one row each, with how many of their members match (useListMatches, mw-qtu3zvz.281)
   const matches = useListMatches(query, values?.['resource.logos'] === 'on');
   useReportScreen({ name: 'Settings', facts: [], settings: forTutor ?? [] });
