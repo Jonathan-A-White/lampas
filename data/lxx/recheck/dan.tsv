@@ -37,7 +37,7 @@ Dan.4:7#16	P-GSN	αὐτός		0.80
 Dan.4:11#9	V-AAM-2P	καταφθείρω		0.80	
 Dan.4:14#74	P-GPM	αὐτός		0.80	
 Dan.4:15#22	N-APN	ἐνύπνιον		0.80	
-Dan.4:16#29	A-DSF	πραΰς	guess	0.40	guess: the model chose outside the candidates
+Dan.4:16#29	A-DSF	πραΰς		0.80	
 Dan.4:19#39	T-APN	ὁ	unsure	0.50	model: unsure
 Dan.4:23#31	T-APN	ὁ		0.80	
 Dan.4:23#32	V-RPP-APN	κρίνω		0.80	
