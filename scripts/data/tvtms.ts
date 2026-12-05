@@ -311,6 +311,7 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
  * - Job 16 and Ecc 7 (Latin): Swete's Job 16 has 23 verses (16:4 and 16:5 are the English 16:4, his 16:23 'ἔτη δὲ ἀριθμητὰ ἥκασιν' the English 16:22) and his Ecc 7 has 30 (7:30 'πλὴν ἴδε τοῦτο εὗρον' is the English 7:29, his 7:1 the English 6:12);
  * - Job 39:31-41:25 (Brenton): Swete's Job 39 has 35 verses ('Καὶ ἀπεκρίθη Κύριος ὁ θεὸς τῷ Ἰὼβ' at 39:31 is the English 40:1), his 40 has 27 and his 41 has 25;
  * - Gen 2 (Greek2, NETS; mw-u2w5klk.570): Swete's Genesis 2 has 24 verses and his 3:1 ('καὶ ἦσαν οἱ δύο γυμνοί ... Ὁ δὲ ὄφις ἦν φρονιμώτατος') holds the English 2:25 and 3:1, where the table's Greek has 2:25;
+ * - 2Sa 18:33--19:43 (Latin; mw-u2w5klk.571): Swete's 2 Samuel 19 has 43 verses and his 18:33 ('καὶ ἐταράχθη ὁ βασιλεύς ... Υἱέ μου υἱέ μου Ἀβεσσαλώμ') and 19:1 ('Καὶ ἀνηγγέλη τῷ Ἰωὰβ') are the English 18:33 and 19:1, where the table's Greek has them at 19:1 and 19:2;
  * - Exo 36 and 39 (Greek2, NETS): Swete's Exo 36 has 40 verses (36:38-39 are the plate, English 39:30; 36:40 the English 39:31) and his 39:14 'Καὶ ἤνεγκαν τὰς στολὰς πρὸς Μωυσῆν' is the English 39:33.
  */
 const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
@@ -319,6 +320,7 @@ const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
   'Job.40:1--41:34': 'Greek2 (eg Brenton)',
   'Exo.39:1-39:43': 'Greek2 (eg NETS)',
   'Gen.2:24--3:1': 'Greek2 (eg NETS)',
+  '2Sa.18:33--19:43': 'Latin',
   // mw-u2w5klk.544: Swete's Song of Solomon has 17, 12, 13 and 14 verses in chapters 5 to 8: his 5:17 ('Where has your beloved gone, fairest of women?') is the English 6:1 and his 6:12 the English 6:13 (the table's Latin column; its Greek has 5:16 and 6:12 as the last)
   'Sng.6:1--7:13': 'Latin',
 };

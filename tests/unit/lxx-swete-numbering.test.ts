@@ -15,7 +15,7 @@ import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
 /** Lampas's verse counts (public/data/index.json) of the books the fixture's sections are in */
-const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24] };
+const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24] };
 const refOf = (code: string, chapter: number, verse: number): string[] => lampasRefs(code === 'jol' ? 'joe' : code, chapter, verse, maps, COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
 
 describe("Swete's English-numbered chapters keep their own numbers in Lampas", () => {
@@ -58,6 +58,29 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
     expect(refOf('gen', 2, 24)).toEqual(['gen 2:24']);
     expect(refOf('gen', 3, 1)).toEqual(['gen 2:25', 'gen 3:1']);
     expect(refOf('gen', 3, 2)).toEqual(['gen 3:2']);
+  });
+
+  // mw-u2w5klk.571: the table's Greek column ends 2 Samuel 19 at 44 (Rahlfs' 18:33 is his 19:1), but Swete numbers 2 Samuel 18:33 ('καὶ ἐταράχθη ὁ βασιλεύς ... Υἱέ μου υἱέ μου Ἀβεσσαλώμ') and 19:1-43 as the English does (his 19:1 'Καὶ ἀνηγγέλη τῷ Ἰωὰβ' is the English 19:1, his 19:43 the English 19:43), so he has 43 verses in chapter 19
+  it("puts Swete's 2 Samuel 18:33 and 19:1-43 at the English verses of the same number", () => {
+    expect(refOf('2sa', 18, 32)).toEqual(['2sa 18:32']);
+    expect(refOf('2sa', 18, 33)).toEqual(['2sa 18:33']);
+    expect(refOf('2sa', 19, 1)).toEqual(['2sa 19:1']);
+    expect(refOf('2sa', 19, 2)).toEqual(['2sa 19:2']);
+    expect(refOf('2sa', 19, 43)).toEqual(['2sa 19:43']);
+    expect(refOf('2sa', 20, 1)).toEqual(['2sa 20:1']);
+  });
+
+  it('gives each of 2 Samuel 19\'s 43 verses one Lampas verse, none twice, and none the ref none', () => {
+    const seen = new Set<string>();
+    for (let v = 1; v <= 43; v++) {
+      const refs = refOf('2sa', 19, v);
+      expect(refs, `2 Samuel 19:${v}`).toHaveLength(1);
+      expect(seen.has(refs[0]), refs[0]).toBe(false);
+      seen.add(refs[0]);
+    }
+    expect(refOf('2sa', 19, 44)).toEqual([]);
+    expect(maps.toGreek('2sa 19:43').refs).toEqual(['2sa 19:43']);
+    expect(maps.toGreek('2sa 18:33').refs).toEqual(['2sa 18:33']);
   });
 
   it('answers the Greek verse of a Lampas verse the same way', () => {
