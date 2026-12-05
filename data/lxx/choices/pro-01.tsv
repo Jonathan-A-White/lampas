@@ -37,7 +37,7 @@ Pro.1:12#9	P-GSM	αὐτός		0.80
 Pro.1:13#3	P-GSM	αὐτός		0.80	
 Pro.1:13#6	V-2AMS-1P	καταλαμβάνω		0.80	
 Pro.1:13#7	V-AAS-1P	πλήθω	unsure	0.50	model: unsure
-Pro.1:13#10	S-1PAPM	ἡμέτερος	guess	0.40	guess: the model chose outside the candidates
+Pro.1:13#10	S-1PAPM	ἡμέτερος		0.80	
 Pro.1:14#3	S-2SASM	σός		0.80	
 Pro.1:14#8	A-ASN	κοινός		0.80	
 Pro.1:14#10	N-ASN	βαλλάντιον		0.80	
@@ -92,7 +92,7 @@ Pro.1:28#4	V-AMS-2P	ἐπικαλέω		0.80
 Pro.1:28#9	V-FDI-1S	εἰσακούω	unsure	0.50	model: unsure
 Pro.1:29#10	V-AMI-3P	προαιρέω		0.80	
 Pro.1:30#2	V-IAI-3P	θέλω		0.80	
-Pro.1:30#3	S-1SDPF	ἐμός	guess	0.40	guess: the model chose outside the candidates
+Pro.1:30#3	S-1SDPF	ἐμός		0.80	
 Pro.1:30#6	V-IAI-3P	μυκτηρίζω		0.80	
 Pro.1:31#2	V-FMI-3P	ἐσθίω		0.80	
 Pro.1:31#4	F-3GPM	ἑαυτοῦ		0.80	
@@ -172,7 +172,7 @@ Pro.3:2#1	N-NSN	μῆκος		0.80
 Pro.3:2#5	N-NPN	ἔτος		0.80	
 Pro.3:2#9	V-FAI-3P	προστίθημι		0.80	
 Pro.3:3#3	N-NPF	πίστις		0.80	
-Pro.3:3#5	V-2AAM-3P	ἐκλείπω	guess	0.40	guess: the model chose outside the candidates
+Pro.3:3#5	V-2AAM-3P	ἐκλείπω		0.80	
 Pro.3:3#7	V-AMM-2S	ἀφάπτω	unsure	0.50	model: unsure
 Pro.3:3#11	S-2SDSM	σός		0.80	
 Pro.3:3#15	N-ASF	χάρις		0.80	
@@ -232,7 +232,7 @@ Pro.3:22#2	V-AAS-3S	ζάω		0.80
 Pro.3:22#10	S-2SDSM	σός		0.80	
 Pro.3:22#14	N-NSF	ἴασις		0.80	
 Pro.3:22#15	T-DPF	ὁ		0.80	
-Pro.3:22#16	N-DPF	σάρξ	guess	0.40	guess: the model chose outside the candidates
+Pro.3:22#16	N-DPF	σάρξ		0.80	
 Pro.3:22#19	N-NSF	ἐπιμέλεια		0.80	
 Pro.3:22#20	T-DPN	ὁ		0.80	
 Pro.3:22#21	S-2SDPN	σός		0.80	
@@ -282,7 +282,7 @@ Pro.4:2#10	V-2AAS-2P	ἐγκαταλείπω		0.80
 Pro.4:3#8	V-PPP-NSM	ἀγαπάω		0.80	
 Pro.4:4#1	R-NPM	ὅς, ἥ		0.80	
 Pro.4:4#2	V-IAI-3P	λέγω		0.80	
-Pro.4:4#8	S-1PNSM	ἡμέτερος	guess	0.40	guess: the model chose outside the candidates
+Pro.4:4#8	S-1PNSM	ἡμέτερος		0.80	
 Pro.4:5#2	V-2ADS-2S	ἐπιλανθάνομαι	unsure	0.50	model: unsure
 Pro.4:5#3	CONJ-N	μηδέ		0.80	
 Pro.4:5#4	V-2AAS-2S	παροράω	unsure	0.50	model: unsure
@@ -396,7 +396,7 @@ Pro.5:8#8	V-AAS-2S	ἐγγίζω		0.80
 Pro.5:9#3	V-2AMS-2S	προίημι		0.80	
 Pro.5:9#4	A-DPM	ἄλλος		0.80	
 Pro.5:9#8	S-2SASM	σός		0.80	
-Pro.5:9#10	A-DPM	ἀνελεήμων	guess	0.40	guess: the model answered with no candidates
+Pro.5:9#10	A-DPM	ἀνελεήμων		0.80	
 Pro.5:10#4	A-NPM	ἀλλότριος		0.80	
 Pro.5:10#10	N-NPM	πόνος		0.80	
 Pro.5:10#13	A-GPM	ἀλλότριος		0.80	
@@ -532,7 +532,7 @@ Pro.6:19#9	A-ASN	μέσος		0.80
 Pro.6:20#8	V-FDI-2S	ἀπωθέω	unsure	0.50	model: unsure
 Pro.6:21#1	V-AMM-2S	ἀφάπτω	unsure	0.50	model: unsure
 Pro.6:21#8	A-GSN	πᾶς		0.80	
-Pro.6:21#10	V-AMM-2S	ἐγκλοιόω	guess	0.40	guess: the model chose outside the candidates
+Pro.6:21#10	V-AMM-2S	ἐγκλοιόω		0.80	
 Pro.6:21#12	S-2SDSM	σός		0.80	
 Pro.6:22#3	V-PAS-2S	περιπατέω		0.80	
 Pro.6:22#4	V-PMM-2S	ἐπάγω		0.80	
@@ -557,16 +557,16 @@ Pro.6:28#5	N-GPM	ἄνθραξ		0.80
 Pro.6:29#8	V-FPI-3S	ἀθῳόω		0.80	
 Pro.6:29#12	V-PMP-NSM	ἅπτω		0.80	
 Pro.6:30#2	A-NSN	θαυμαστός		0.80	
-Pro.6:30#4	V-2AAS-3S	ἁλίσκομαι	guess	0.40	guess: the model chose outside the candidates
+Pro.6:30#4	V-2AAS-3S	ἁλίσκομαι		0.80	
 Pro.6:30#5	X-NSM	τις		0.80	
 Pro.6:30#10	V-AAS-3S	ἐμπίπλημι		0.80	
-Pro.6:31#3	V-2AAS-3S	ἁλίσκομαι	guess	0.40	guess: the model chose outside the candidates
+Pro.6:31#3	V-2AAS-3S	ἁλίσκομαι		0.80	
 Pro.6:31#5	A-APN	ἑπταπλάσιος		0.80	
 Pro.6:31#7	A-APN	πᾶς		0.80	
 Pro.6:31#8	T-APN	ὁ		0.80	
 Pro.6:31#9	V-PAP-APN	ὑπάρχω		0.80	
 Pro.6:31#10	P-GSM	αὐτός		0.80	
-Pro.6:32#6	N-GPF	φρήν	guess	0.40	guess: the model chose outside the candidates
+Pro.6:32#6	N-GPF	φρήν		0.80	
 Pro.6:32#10	P-GSM	αὐτός		0.80	
 Pro.6:32#11	V-PMI-3S	περιποιέω		0.80	
 Pro.6:33#6	T-NSN	ὁ		0.80	
@@ -596,7 +596,7 @@ Pro.7:5#14	N-ASF	χάρις		0.80
 Pro.7:5#15	V-2AMS-3S	ἐμβάλλω		0.80	
 Pro.7:6#11	V-PAP-NSF	παρακύπτω		0.80	
 Pro.7:7#8	A-ASM	ἐνδεής		0.80	
-Pro.7:7#9	N-GPF	φρήν	guess	0.40	guess: the model chose outside the candidates
+Pro.7:7#9	N-GPF	φρήν		0.80	
 Pro.7:8#1	V-PNP-ASM	παραπορεύομαι		0.80	
 Pro.7:9#6	N-NSF	ἡσυχία		0.80	
 Pro.7:9#7	A-NSF	νυκτερινός		0.80	
@@ -635,7 +635,7 @@ Pro.7:18#9	V-APS-1P	ἐγκυλίνδω		0.80
 Pro.7:19#9	V-RNI-3S	πορεύομαι		0.80	
 Pro.7:19#12	A-ASF	μακρός		0.80	
 Pro.7:20#6	P-GSM	αὐτός		0.80	
-Pro.7:20#10	V-FAI-3S	ἐπανήκω	guess	0.40	guess: the model chose outside the candidates
+Pro.7:20#10	V-FAI-3S	ἐπανήκω		0.80	
 Pro.7:20#14	P-GSM	αὐτός		0.80	
 Pro.7:21#5	N-DSF	ὁμιλία		0.80	
 Pro.7:21#8	T-DPM	ὁ		0.80	

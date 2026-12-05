@@ -246,7 +246,7 @@ Job.2:11#11	V-2AAP-APN	ἐπέρχομαι		0.80
 Job.2:11#12	P-DSM	αὐτός		0.80	
 Job.2:11#18	N-GSF	χώρα		0.80	
 Job.2:11#21	N-NSM	Ἐλειφάζ		0.80	
-Job.2:11#23	N-GPM	Θαιμανός	guess	0.40	guess: the model answered with no candidates
+Job.2:11#23	N-GPM	Θαιμανός		0.80	
 Job.2:11#25	N-NSM	Βαλδάδ		0.80	
 Job.2:11#27	N-GPM	Σαυχαῖος		0.80	
 Job.2:11#28	N-NSM	τύραννος	guess	0.40	guess: marked by the model
@@ -467,7 +467,7 @@ Job.5:14#3	P-DPM	αὐτός		0.80
 Job.5:14#4	N-NSN	σκότος		0.80	
 Job.5:14#5	T-ASN	ὁ		0.80	
 Job.5:14#7	A-ASN	μεσημβρινός		0.80	
-Job.5:14#8	V-AAO-3P	ψηλαφάω	guess	0.40	guess: the model chose outside the candidates
+Job.5:14#8	V-AAO-3P	ψηλαφάω		0.80	
 Job.5:14#9	A-APN	ἴσος		0.80	
 Job.5:15#1	V-2AMO-3P	ἀπόλλυμι		0.80	
 Job.5:15#7	V-2AAO-3S	ἐξέρχομαι		0.80	
@@ -577,7 +577,7 @@ Job.6:18#3	V-API-1S	καταλείπω		0.80
 Job.6:18#5	A-GPM	πᾶς		0.80	
 Job.6:18#6	V-2AMI-1S	ἀπολλύω		0.80	
 Job.6:18#9	A-NSM	ἔξοικος		0.80	
-Job.6:19#3	N-GPM	Θαιμανός	guess	0.40	guess: the model answered with no candidates
+Job.6:19#3	N-GPM	Θαιμανός		0.80	
 Job.6:19#5	N-GPF	Σάβαι	unsure	0.50	model: unsure
 Job.6:20#3	V-FAI-3P	ὀφείλω		0.80	
 Job.6:21#5	V-2AAI-2P	ἐπιβαίνω	guess	0.40	guess: the model chose outside the candidates

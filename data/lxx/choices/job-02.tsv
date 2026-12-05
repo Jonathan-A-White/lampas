@@ -384,7 +384,7 @@ Job.12:23#1	V-PAP-NSM	καταστρώννυμι	guess	0.40	guess: the model ans
 Job.12:23#2	N-APN	ἔθνος		0.80	
 Job.12:23#5	P-APN	αὐτός		0.80	
 Job.12:24#2	N-APF	καρδία		0.80	
-Job.12:25#1	V-AAO-3P	ψηλαφάω	guess	0.40	guess: the model chose outside the candidates
+Job.12:25#1	V-AAO-3P	ψηλαφάω		0.80	
 Job.12:25#2	N-ASN	σκότος		0.80	
 Job.12:25#5	N-ASN	φῶς		0.80	
 Job.12:25#6	V-APO-3P	πλανάω		0.80	

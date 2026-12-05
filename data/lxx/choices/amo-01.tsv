@@ -85,8 +85,8 @@ Amo.1:13#18	R-GPN	ὅς, ἥ		0.80
 Amo.1:13#19	V-IAI-3P	ἀνασχίζω		0.80	
 Amo.1:13#23	V-PAP-APF	ἔχω		0.80	
 Amo.1:13#24	T-GPM	ὁ		0.80	
-Amo.1:13#25	N-GPM	Γαλααδείτης	guess	0.40	guess: the model answered with no candidates
-Amo.1:13#27	V-AAS-3P	ἐμπλατύνω	guess	0.40	guess: the model answered with no candidates
+Amo.1:13#25	N-GPM	Γαλααδείτης		0.80	
+Amo.1:13#27	V-AAS-3P	ἐμπλατύνω		0.80	
 Amo.1:13#28	T-APN	ὁ		0.80	
 Amo.1:13#29	N-APN	ὅριον		0.80	
 Amo.1:13#30	F-3GPM	ἑαυτοῦ		0.80	
@@ -210,7 +210,7 @@ Amo.3:7#11	V-AAS-3S	ἀποκαλύπτω		0.80
 Amo.3:7#16	P-GSM	αὐτός		0.80	
 Amo.3:8#4	I-NSM	τίς		0.80	
 Amo.3:8#12	I-NSM	τίς		0.80	
-Amo.3:9#4	N-DPM	Ἀσσύριος	guess	0.40	guess: the model answered with no candidates
+Amo.3:9#4	N-DPM	Ἀσσύριος		0.80	
 Amo.3:9#12	V-2AAM-2P	ἔπω, ἐρῶ, εἶπον		0.80	
 Amo.3:9#15	T-ASN	ὁ		0.80	
 Amo.3:9#16	N-ASN	ὄρος		0.80	
@@ -224,7 +224,7 @@ Amo.3:11#2	D-ASN	οὗτος		0.80
 Amo.3:11#3	D-APN	ὅδε, ἥδε		0.80	
 Amo.3:11#8	N-VSF	Τύρος		0.80	
 Amo.3:11#15	V-FAI-3S	κατάγω		0.80	
-Amo.3:11#21	V-2FPI-3P	διαρπάζω	guess	0.40	guess: the model answered with no candidates
+Amo.3:11#21	V-2FPI-3P	διαρπάζω		0.80	
 Amo.3:12#1	D-APN	ὅδε, ἥδε		0.80	
 Amo.3:12#6	CONJ	ὅταν		0.80	
 Amo.3:12#7	V-AAS-3S	ἐκσπάω		0.80	
@@ -244,7 +244,7 @@ Amo.3:14#9	N-GSM	Ἰσραήλ		0.80
 Amo.3:14#15	T-APN	ὁ		0.80	
 Amo.3:14#16	N-APN	θυσιαστήριον		0.80	
 Amo.3:14#17	N-GSF	Βαιθήλ		0.80	
-Amo.3:14#19	V-2FPI-3S	κατασκάπτω	guess	0.40	guess: the model answered with no candidates
+Amo.3:14#19	V-2FPI-3S	κατασκάπτω		0.80	
 Amo.3:14#20	T-NPN	ὁ		0.80	
 Amo.3:14#21	N-NPN	κέρας		0.80	
 Amo.3:15#1	V-FAI-1S	συγχέω	guess	0.40	guess: the model answered with no candidates
@@ -272,7 +272,7 @@ Amo.4:3#10	N-ASN	ὄρος		0.80
 Amo.4:3#11	T-ASN	ὁ		0.80	
 Amo.4:3#12	N-ASN	Ῥομμάν		0.80	
 Amo.4:4#3	N-ASF	Βαιθήλ		0.80	
-Amo.4:4#8	N-ASF	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Amo.4:4#8	N-ASF	Γάλγαλα		0.80	
 Amo.4:4#9	V-AAI-2P	πληθύνω		0.80	
 Amo.4:4#15	T-ASN	ὁ		0.80	
 Amo.4:4#17	N-APF	θυσία		0.80	
@@ -286,7 +286,7 @@ Amo.4:6#16	A-DPM	πᾶς		0.80
 Amo.4:7#3	V-2AAI-1S	ἀνέχω	guess	0.40	guess: the model chose outside the candidates
 Amo.4:7#14	V-FAI-1S	βρέχω		0.80	
 Amo.4:7#23	V-FAI-1S	βρέχω		0.80	
-Amo.4:7#26	V-2FPI-3S	βρέχω	guess	0.40	guess: the model answered with no candidates
+Amo.4:7#26	V-2FPI-3S	βρέχω		0.80	
 Amo.4:7#32	V-FAI-1S	βρέχω		0.80	
 Amo.4:7#33	V-FPI-3S	ξηραίνω		0.80	
 Amo.4:8#5	A-NPF	τρεῖς, τρία		0.80	
@@ -331,15 +331,15 @@ Amo.5:3#2	D-ASN	οὗτος		0.80
 Amo.5:3#3	D-APN	ὅδε, ἥδε		0.80	
 Amo.5:3#12	A-NPM	χίλιοι	unsure	0.50	model: unsure
 Amo.5:3#13	V-FPI-3P	ὑπολείπω	guess	0.40	guess: the model answered with no candidates
-Amo.5:3#14	A-NUI	ἑκατόν	guess	0.40	guess: the model answered with no candidates
-Amo.5:3#19	A-NUI	ἑκατόν	guess	0.40	guess: the model answered with no candidates
+Amo.5:3#14	A-NUI	ἑκατόν		0.80	
+Amo.5:3#19	A-NUI	ἑκατόν		0.80	
 Amo.5:3#20	V-FPI-3P	ὑπολείπω	guess	0.40	guess: the model answered with no candidates
 Amo.5:3#24	N-GSM	Ἰσραήλ		0.80	
 Amo.5:4#2	D-APN	ὅδε, ἥδε		0.80	
 Amo.5:4#8	N-GSM	Ἰσραήλ		0.80	
 Amo.5:5#3	V-PAM-2P	ἐκζητέω		0.80	
 Amo.5:5#4	N-ASF	Βαιθήλ		0.80	
-Amo.5:5#7	N-ASF	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Amo.5:5#7	N-ASF	Γάλγαλα		0.80	
 Amo.5:5#9	V-PNM-2P	εἰσπορεύω	unsure	0.50	model: unsure
 Amo.5:5#12	T-ASN	ὁ		0.80	
 Amo.5:5#13	N-ASN	φρέαρ		0.80	
@@ -417,7 +417,7 @@ Amo.5:20#2	N-NSN	σκότος		0.80
 Amo.5:20#9	N-NSN	φῶς		0.80	
 Amo.5:20#11	N-NSM	γνόφος		0.80	
 Amo.5:20#14	N-ASN	φέγγος		0.80	
-Amo.5:21#2	V-RMI-1S	ἀπωθέω	guess	0.40	guess: the model chose outside the candidates
+Amo.5:21#2	V-RMI-1S	ἀπωθέω		0.80	
 Amo.5:21#8	V-APS-1S	ὀσφραίνομαι	guess	0.40	guess: the model answered with no candidates
 Amo.5:21#9	N-APF	θυσία		0.80	
 Amo.5:22#5	N-APN	ὁλοκαύτωμα		0.80	
@@ -655,7 +655,7 @@ Amo.8:12#3	N-NPN	ὕδωρ, ὕδατος		0.80
 Amo.8:12#11	V-FDI-3P	περιτρέχω	guess	0.40	guess: the model answered with no candidates
 Amo.8:13#9	A-NPF	καλός		0.80	
 Amo.8:14#14	N-VSM	Δάν		0.80	
-Amo.8:14#20	N-VSF	Βηρσάβεε	guess	0.40	guess: the model answered with no candidates
+Amo.8:14#20	N-VSF	Βηρσάβεε		0.80	
 Amo.9:1#1	V-2AAI-1S	εἴδω		0.80	
 Amo.9:1#10	V-AAM-2S	πατάσσω		0.80	
 Amo.9:1#12	T-ASN	ὁ		0.80	

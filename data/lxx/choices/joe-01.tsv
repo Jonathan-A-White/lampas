@@ -26,7 +26,7 @@ Joe.1:6#8	A-NSN	ἰσχυρός		0.80
 Joe.1:6#10	A-NSN	ἀναρίθμητος		0.80	
 Joe.1:6#13	P-GSN	αὐτός	unsure	0.50	model: unsure
 Joe.1:6#19	P-GSN	αὐτός	unsure	0.50	model: unsure
-Joe.1:7#12	N-ASM	συγκλασμός	guess	0.40	guess: the model answered with no candidates
+Joe.1:7#12	N-ASM	συγκλασμός		0.80	
 Joe.1:7#19	T-APN	ὁ		0.80	
 Joe.1:7#20	N-APN	κλῆμα		0.80	
 Joe.1:8#6	V-RMP-ASF	περιζώννυμι	guess	0.40	guess: the model answered with no candidates
@@ -233,7 +233,7 @@ Joe.2:23#16	T-APN	ὁ		0.80
 Joe.2:23#17	N-APN	βρῶμα		0.80	
 Joe.2:23#21	V-FAI-3S	βρέχω		0.80	
 Joe.2:23#26	A-ASM	ὄψιμος		0.80	
-Joe.2:24#7	V-FPI-3P	ὑπερχέω	guess	0.40	guess: the model answered with no candidates
+Joe.2:24#7	V-FPI-3P	ὑπερχέω		0.80	
 Joe.2:25#2	V-FAI-3S	ἀνταποδίδωμι		0.80	
 Joe.2:25#7	R-GPN	ὅς, ἥ		0.80	
 Joe.2:25#26	V-AAI-1S	ἐξαποστέλλω		0.80	
@@ -275,7 +275,7 @@ Joe.3:2#8	P-APN	αὐτός		0.80
 Joe.3:2#12	N-GSM	Ἰωσαφάτ	unsure	0.50	model: unsure
 Joe.3:2#26	N-GSM	Ἰσραήλ		0.80	
 Joe.3:2#27	R-NPM	ὅς, ἥ		0.80	
-Joe.3:2#36	V-AMI-3P	καταδιαιρέω	guess	0.40	guess: the model answered with no candidates
+Joe.3:2#36	V-AMI-3P	καταδιαιρέω		0.80	
 Joe.3:3#10	T-APN	ὁ		0.80	
 Joe.3:3#11	N-APN	παιδάριον		0.80	
 Joe.3:3#14	T-APN	ὁ		0.80	
@@ -375,10 +375,10 @@ Joe.3:17#22	A-NPM	ἀλλογενής		0.80
 Joe.3:18#7	V-FAI-3S	ἀποσταλάζω		0.80	
 Joe.3:18#8	T-NPN	ὁ		0.80	
 Joe.3:18#9	N-NPN	ὄρος		0.80	
-Joe.3:18#14	V-2FPI-3P	ῥέω	guess	0.40	guess: the model answered with no candidates
+Joe.3:18#14	V-2FPI-3P	ῥέω		0.80	
 Joe.3:18#15	N-ASN	γάλα		0.80	
 Joe.3:18#20	N-GSM	Ἰούδας		0.80	
-Joe.3:18#21	V-2FPI-3P	ῥέω	guess	0.40	guess: the model answered with no candidates
+Joe.3:18#21	V-2FPI-3P	ῥέω		0.80	
 Joe.3:18#22	N-APN	ὕδωρ, ὕδατος		0.80	
 Joe.3:18#30	V-FAI-3S	ποτίζω		0.80	
 Joe.3:19#9	N-ASN	πεδίον		0.80	

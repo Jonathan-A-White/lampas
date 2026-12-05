@@ -77,7 +77,7 @@ Jon.2:4#5	N-GSF	καρδία		0.80
 Jon.2:4#16	T-NPN	ὁ		0.80	
 Jon.2:4#17	N-NPN	κῦμα		0.80	
 Jon.2:4#21	V-2AAI-3P	διέρχομαι		0.80	
-Jon.2:5#4	V-RPI-1S	ἀπωθέω	guess	0.40	guess: the model chose outside the candidates
+Jon.2:5#4	V-RPI-1S	ἀπωθέω		0.80	
 Jon.2:5#9	V-FAI-1S	προστίθημι		0.80	
 Jon.2:6#1	V-API-3S	περιχέω		0.80	
 Jon.2:6#2	N-NSN	ὕδωρ, ὕδατος		0.80	
@@ -165,7 +165,7 @@ Jon.4:2#37	A-NSM	πολυέλεος		0.80
 Jon.4:3#10	S-1SGSN	ἐγώ		0.80	
 Jon.4:3#12	A-NSN	καλός		0.80	
 Jon.4:3#13	T-NSN	ὁ		0.80	
-Jon.4:3#17	V-PAN	ζάω	guess	0.40	guess: the model chose outside the candidates
+Jon.4:3#17	V-PAN	ζάω		0.80	
 Jon.4:4#5	N-ASM	Ἰωνᾶς		0.80	
 Jon.4:4#8	V-RPI-2S	λυπέω	unsure	0.50	model: unsure
 Jon.4:5#14	F-3DSM	ἑαυτοῦ		0.80	
@@ -186,7 +186,7 @@ Jon.4:8#14	V-PAP-DSN	συγκαίω		0.80
 Jon.4:8#26	V-IMI-3S	ἀπολέγω	unsure	0.50	model: unsure
 Jon.4:8#29	P-GSM	αὐτός		0.80	
 Jon.4:8#32	A-NSN	καλός		0.80	
-Jon.4:8#37	V-PAN	ζάω	guess	0.40	guess: the model chose outside the candidates
+Jon.4:8#37	V-PAN	ζάω		0.80	
 Jon.4:9#6	N-ASM	Ἰωνᾶς		0.80	
 Jon.4:9#9	V-RPI-2S	λυπέω	unsure	0.50	model: unsure
 Jon.4:9#17	V-RPI-1S	λυπέω		0.80	

@@ -339,7 +339,7 @@ Job.42:7#11	D-APN	οὗτος		0.80
 Job.42:7#12	T-DSM	ὁ		0.80	
 Job.42:7#17	N-NSM	Ἐλειφάς		0.80	
 Job.42:7#18	T-DSM	ὁ		0.80	
-Job.42:7#19	N-DSM	Θαιμανείτης	guess	0.40	guess: the model answered with no candidates
+Job.42:7#19	N-DSM	Θαιμανείτης		0.80	
 Job.42:7#31	A-ASN	ἀληθής		0.80	
 Job.42:7#32	A-ASN	οὐδείς		0.80	
 Job.42:8#10	V-AOM-2P	πορεύομαι		0.80	
@@ -404,7 +404,7 @@ Job.42:13#8	A-NPF	τρεῖς, τρία		0.80
 Job.42:14#10	N-ASF	κασία		0.80	
 Job.42:14#14	N-GSF	Ἀμαλθεία		0.80	
 Job.42:14#15	N-ASN	κέρας		0.80	
-Job.42:15#8	A-NPF	βελτίων	guess	0.40	guess: the model chose outside the candidates
+Job.42:15#8	A-NPF	βελτίων		0.80	
 Job.42:15#9	P-GPF	αὐτός		0.80	
 Job.42:16#7	N-APN	ἔτος		0.80	
 Job.42:16#10	T-APN	ὁ		0.80	
@@ -427,7 +427,7 @@ Job.42:17#46	V-PAI-3S	γεννάω		0.80
 Job.42:17#48	R-DSM	ὅς, ἥ		0.80	
 Job.42:17#49	N-NSN	ὄνομα		0.80	
 Job.42:17#50	N-NSM	Εννων	unsure	0.50	model: unsure
-Job.42:17#56	N-GSM	Ζάρε	guess	0.40	guess: the model chose outside the candidates
+Job.42:17#56	N-GSM	Ζάρε		0.80	
 Job.42:17#58	T-GPM	ὁ		0.80	
 Job.42:17#59	N-GSM	Ἠσαῦ		0.80	
 Job.42:17#64	N-GSF	Βοσορρας		0.80	
@@ -442,7 +442,7 @@ Job.42:17#87	T-GSM	ὁ		0.80
 Job.42:17#88	N-GSM	Βεώρ		0.80	
 Job.42:17#90	N-NSN	ὄνομα		0.80	
 Job.42:17#93	P-GSM	αὐτός		0.80	
-Job.42:17#94	N-NSF	Δεννάβα	guess	0.40	guess: the model answered with no candidates
+Job.42:17#94	N-NSF	Δεννάβα		0.80	
 Job.42:17#97	N-ASM	Βαλάκ		0.80	
 Job.42:17#98	N-NSM	Ἰωβάβ		0.80	
 Job.42:17#105	N-NSM	Ἁσόμ		0.80	
@@ -458,7 +458,7 @@ Job.42:17#131	N-NSF	Γεθθάιμ	unsure	0.50	model: unsure
 Job.42:17#138	N-NSM	Ἐλειφάς		0.80	
 Job.42:17#139	T-GPM	ὁ		0.80	
 Job.42:17#140	N-GSM	Ἠσαῦ		0.80	
-Job.42:17#142	N-GPM	Θαιμανός	guess	0.40	guess: the model answered with no candidates
+Job.42:17#142	N-GPM	Θαιμανός		0.80	
 Job.42:17#144	N-NSM	Βαλδάδ		0.80	
 Job.42:17#146	N-GPM	Σαυχαῖος		0.80	
 Job.42:17#147	N-NSM	τύραννος	guess	0.40	guess: the model chose outside the candidates

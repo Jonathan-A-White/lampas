@@ -215,7 +215,7 @@ Dan.11:41#12	V-FPI-3P	σῴζω		0.80
 Dan.11:41#15	P-GSM	αὐτός		0.80	
 Dan.11:41#16	N-NSM	Ἐδώμ		0.80	
 Dan.11:41#18	N-NSM	Μωάβ		0.80	
-Dan.11:41#20	N-NSN	κεφάλαιον	guess	0.40	guess: the model chose outside the candidates
+Dan.11:41#20	N-NSN	κεφάλαιον		0.80	
 Dan.11:41#22	N-GSM	Ἀμμών		0.80	
 Dan.11:42#4	P-GSM	αὐτός		0.80	
 Dan.11:42#16	V-PPP-NSM	διασῴζω		0.80	

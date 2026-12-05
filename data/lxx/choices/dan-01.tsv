@@ -44,7 +44,7 @@ Dan.1:6#8	N-GSM	Ἰσραήλ		0.80
 Dan.1:6#9	T-GPM	ὁ		0.80	
 Dan.1:6#13	N-NSM	Δανιήλ		0.80	
 Dan.1:6#15	N-NSM	Μισαήλ		0.80	
-Dan.1:6#16	N-NSM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.1:6#16	N-NSM	Ἀζαρίας		0.80	
 Dan.1:7#2	V-2AAI-3S	ἐπιτίθημι		0.80	
 Dan.1:7#3	P-DPM	αὐτός		0.80	
 Dan.1:7#6	N-APN	ὄνομα		0.80	
@@ -58,7 +58,7 @@ Dan.1:7#16	T-DSM	ὁ		0.80
 Dan.1:7#17	N-DSM	Μισαήλ		0.80	
 Dan.1:7#18	N-NSM	Μισάχ	unsure	0.50	model: unsure
 Dan.1:7#20	T-DSM	ὁ		0.80	
-Dan.1:7#21	N-DSM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.1:7#21	N-DSM	Ἀζαρίας		0.80	
 Dan.1:7#22	N-NSM	Ἀβδεναγώ	unsure	0.50	model: unsure
 Dan.1:8#2	V-AOI-3S	ἐνθυμέομαι		0.80	
 Dan.1:8#3	N-NSM	Δανιήλ		0.80	
@@ -84,7 +84,7 @@ Dan.1:10#39	V-FAI-1S	κινδυνεύω	unsure	0.50	model: unsure
 Dan.1:11#3	N-NSM	Δανιήλ		0.80	
 Dan.1:11#4	N-DSM	Ἀβιεσδρί		0.80	
 Dan.1:11#12	N-ASM	Μισαήλ		0.80	
-Dan.1:11#13	N-ASM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.1:11#13	N-ASM	Ἀζαρίας		0.80	
 Dan.1:12#1	V-AAM-2S	πειράζω		0.80	
 Dan.1:12#7	N-APF	ἡμέρα		0.80	
 Dan.1:12#13	T-GPN	ὁ		0.80	
@@ -123,7 +123,7 @@ Dan.1:19#13	T-DSM	ὁ		0.80
 Dan.1:19#14	N-DSM	Δανιήλ		0.80	
 Dan.1:19#16	N-DSM	Ἀνανίας		0.80	
 Dan.1:19#18	N-DSM	Μισαήλ		0.80	
-Dan.1:19#20	N-DSM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.1:19#20	N-DSM	Ἀζαρίας		0.80	
 Dan.1:20#9	K-APN	ὅσος		0.80	
 Dan.1:20#12	P-GPM	αὐτός		0.80	
 Dan.1:20#17	A-APM-C	σοφός		0.80	
@@ -239,14 +239,14 @@ Dan.2:13#15	T-GSN	ὁ		0.80
 Dan.2:13#16	V-2AMN	συναπόλλυμι		0.80	
 Dan.2:14#2	N-NSM	Δανιήλ		0.80	
 Dan.2:14#3	V-2AAI-3S	ἔπω, ἐρῶ, εἶπον		0.80	
-Dan.2:14#9	N-DSM	Ἀριώχης	guess	0.40	guess: the model answered with no candidates
+Dan.2:14#9	N-DSM	Ἀριώχης		0.80	
 Dan.2:14#14	R-DSM	ὅς, ἥ		0.80	
 Dan.2:15#3	P-GSM	αὐτός		0.80	
 Dan.2:15#9	I-GSN	τίς	unsure	0.50	model: unsure
 Dan.2:15#10	V-PPI-3S	δογματίζω		0.80	
 Dan.2:15#16	T-ASN	ὁ		0.80	
 Dan.2:15#17	N-ASN	πρόσταγμα		0.80	
-Dan.2:15#20	N-NSM	Ἀριώχης	guess	0.40	guess: the model answered with no candidates
+Dan.2:15#20	N-NSM	Ἀριώχης		0.80	
 Dan.2:15#21	T-DSM	ὁ		0.80	
 Dan.2:15#22	N-DSM	Δανιήλ		0.80	
 Dan.2:16#10	V-AAI-3S	ἀξιόω		0.80	
@@ -258,7 +258,7 @@ Dan.2:17#7	P-GSM	αὐτός		0.80
 Dan.2:17#8	T-DSM	ὁ		0.80	
 Dan.2:17#9	N-DSM	Ἀνανίας		0.80	
 Dan.2:17#11	N-DSM	Μισαήλ		0.80	
-Dan.2:17#13	N-DSM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.2:17#13	N-DSM	Ἀζαρίας		0.80	
 Dan.2:17#17	A-APN	πᾶς		0.80	
 Dan.2:18#17	D-GSN	οὗτος		0.80	
 Dan.2:18#20	V-APS-3P	ἐκδίδωμι		0.80	
@@ -582,14 +582,14 @@ Dan.3:22#12	T-ASN	ὁ		0.80
 Dan.3:22#13	A-ASN-C	πρότερος		0.80	
 Dan.3:22#14	ADV	ἑπταπλασίως		0.80	
 Dan.3:22#26	V-AAI-3P	ἐμβάλλω	guess	0.40	guess: the model answered with no candidates
-Dan.3:23#10	N-ASM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.3:23#10	N-ASM	Ἀζαρίας		0.80	
 Dan.3:23#22	V-API-3P	συντηρέω		0.80	
-Dan.3:24#6	N-NSM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.3:24#6	N-NSM	Ἀζαρίας		0.80	
 Dan.3:24#8	N-NSM	Μισαήλ		0.80	
 Dan.3:24#10	V-AAI-3P	ὑμνέω		0.80	
 Dan.3:24#13	CONJ	ὅτε		0.80	
 Dan.3:24#18	V-APN	ἐμβάλλω		0.80	
-Dan.3:25#3	N-NSM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.3:25#3	N-NSM	Ἀζαρίας		0.80	
 Dan.3:25#8	T-ASN	ὁ		0.80	
 Dan.3:25#9	N-ASN	στόμα		0.80	
 Dan.3:25#10	P-GSM	αὐτός		0.80	
@@ -666,7 +666,7 @@ Dan.3:39#7	V-RPP-DSN	ταπεινόω		0.80
 Dan.3:39#8	V-APO-1P	προσδέχομαι	unsure	0.50	model: unsure
 Dan.3:40#11	N-GPM	ἀρνός	unsure	0.50	model: unsure
 Dan.3:40#12	N-GPM	πίων		0.80	
-Dan.3:40#22	V-AAN	ἐξιλάσκομαι	guess	0.40	guess: the model answered with no candidates
+Dan.3:40#22	V-AAN	ἐξιλάσκομαι		0.80	
 Dan.3:40#29	T-DPM	ὁ		0.80	
 Dan.3:40#30	V-2RAP-DPM	πείθω		0.80	
 Dan.3:41#13	T-ASN	ὁ		0.80	
@@ -704,7 +704,7 @@ Dan.3:47#10	A-NUI	τεσσαράκοντα		0.80
 Dan.3:48#2	V-AAI-3S	διεξοδεύω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Dan.3:49#4	V-2AAI-3S	συγκαταβαίνω	guess	0.40	guess: the model answered with no candidates
 Dan.3:49#6	T-DPM	ὁ		0.80	
-Dan.3:49#9	N-ASM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.3:49#9	N-ASM	Ἀζαρίας		0.80	
 Dan.3:50#3	T-ASN	ὁ		0.80	
 Dan.3:50#4	A-ASN	μέσος		0.80	
 Dan.3:50#8	N-ASN	πνεῦμα	unsure	0.50	model: unsure
@@ -712,7 +712,7 @@ Dan.3:50#10	V-PAP-ASN	διασυρίζω	unsure	0.50	model: unsure
 Dan.3:50#14	P-GPM	αὐτός		0.80	
 Dan.3:50#16	T-NSN	ὁ		0.80	
 Dan.3:50#17	N-NSN	πῦρ		0.80	
-Dan.3:50#23	V-AAI-3S	παρενοχλέω	guess	0.40	guess: the model chose outside the candidates
+Dan.3:50#23	V-AAI-3S	παρενοχλέω		0.80	
 Dan.3:51#13	V-IAI-3P	εὐλογέω		0.80	
 Dan.3:52#10	A-NSM	αἰνετός		0.80	
 Dan.3:52#12	V-PPP-NSM	ὑπερυψόω		0.80	
@@ -838,7 +838,7 @@ Dan.3:87#2	A-VPM	ὅσιος		0.80
 Dan.3:87#4	A-VPM	ταπεινός		0.80	
 Dan.3:87#8	V-PAM-2P	ὑμνέω		0.80	
 Dan.3:87#10	V-PAM-2P	ὑπερυψόω		0.80	
-Dan.3:88#3	N-VSM	Ἀζαρίας	guess	0.40	guess: the model answered with no candidates
+Dan.3:88#3	N-VSM	Ἀζαρίας		0.80	
 Dan.3:88#4	N-VSM	Μισαήλ		0.80	
 Dan.3:88#7	V-PAM-2P	ὑμνέω		0.80	
 Dan.3:88#9	V-PAM-2P	ὑπερυψόω		0.80	
@@ -918,7 +918,7 @@ Dan.3:97#6	N-DSM	Σεδράχ		0.80
 Dan.3:97#7	N-DSM	Μισάχ		0.80	
 Dan.3:97#8	N-DSM	Ἀβδεναγώ		0.80	
 Dan.3:97#16	P-APM	αὐτός	unsure	0.50	model: unsure
-Dan.3:98#1	N-NSM	Ναβουχοδονοσόρ	guess	0.40	guess: the model answered with no candidates
+Dan.3:98#1	N-NSM	Ναβουχοδονοσόρ		0.80	
 Dan.3:98#4	A-DPM	πᾶς		0.80	
 Dan.3:98#10	T-DPM	ὁ		0.80	
 Dan.3:98#11	V-PAP-DPM	οἰκέω		0.80	

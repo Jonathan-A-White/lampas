@@ -535,7 +535,7 @@ Dan.9:17#22	N-ASN	ὄρος		0.80
 Dan.9:17#23	T-ASN	ὁ		0.80	
 Dan.9:17#24	A-ASN	ἅγιος		0.80	
 Dan.9:17#26	T-ASN	ὁ		0.80	
-Dan.9:17#27	A-ASN	ἔρημος	guess	0.40	guess: the model chose outside the candidates
+Dan.9:17#27	A-ASN	ἔρημος		0.80	
 Dan.9:18#1	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Dan.9:18#3	T-ASN	ὁ		0.80	
 Dan.9:18#4	N-ASN	οὖς		0.80	
@@ -642,7 +642,7 @@ Dan.10:3#20	V-AAN	συντελέω		0.80
 Dan.10:3#24	N-APF	ἑβδομάς		0.80	
 Dan.10:4#8	N-DSF	εἰκάς		0.80	
 Dan.10:4#24	V-PAI-3S	εἰμί		0.80	
-Dan.10:4#25	N-NSM	Τίγρης	guess	0.40	guess: the model answered with no candidates
+Dan.10:4#25	N-NSM	Τίγρης		0.80	
 Dan.10:5#2	V-AAI-1S	αἴρω		0.80	
 Dan.10:5#7	V-2AAI-1S	εἴδω		0.80	
 Dan.10:5#13	A-APN	βύσσινος		0.80	
@@ -669,7 +669,7 @@ Dan.10:7#16	P-1GS	ἐγώ		0.80
 Dan.10:7#29	V-2AAI-3P	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
 Dan.10:8#3	V-API-1S	καταλείπω		0.80	
 Dan.10:8#6	V-2AAI-1S	εἴδω		0.80	
-Dan.10:8#13	V-API-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Dan.10:8#13	V-API-3S	ἐγκαταλείπω		0.80	
 Dan.10:8#19	N-NSN	πνεῦμα		0.80	
 Dan.10:8#20	V-2API-3S	ἐπιστρέφω		0.80	
 Dan.10:9#6	N-GSF	λαλιά		0.80	
