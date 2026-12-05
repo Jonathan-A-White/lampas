@@ -4,10 +4,10 @@
 // When the pinned sources and the Morpheus cache are not on the disk (tests/support/lxx-real-data.ts) the real-data test is skipped and the gate's log says so.
 import { readdirSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { applyChoices, readRecheckDir, unusedChoiceLines } from '../../scripts/lxx/choices';
+import { applyChoices, readChoiceDir, readRecheckDir, unusedChoiceLines } from '../../scripts/lxx/choices';
 import { deriveBook, loadInput, train, type DeriveInput } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
-import { RECHECK_DIR, unusedChoices } from '../../scripts/lxx/release';
+import { CHOICES_DIR, RECHECK_DIR, unusedChoices } from '../../scripts/lxx/release';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -26,6 +26,17 @@ describe('the recheck files of a book are read as the second pass', () => {
     expect(first).toBeDefined();
     const got = applyChoices([], choices);
     expect(unusedChoiceLines(got.unused, choices)[0]).toContain(`unused choice ${first}`);
+  });
+});
+
+describe('a recheck row is not left a guess for a word the first pass chose', () => {
+  // mw-u2w5klk.563: Psa.76:21#9 kept the guess 'Μωϋσῆς' (0.40) after the listing offered 'Μωϋσῆς, Μωσῆς' and the first pass chose it
+  it('reads Psa.76:21#9 as the first pass does, unmarked', () => {
+    const two = readRecheckDir(RECHECK_DIR, 'psa').choices.get('Psa.76:21#9');
+    const one = readChoiceDir(CHOICES_DIR, 'psa').choices.get('Psa.76:21#9');
+    expect(one?.mark).toBe('');
+    expect(two?.mark).toBe('');
+    expect(two?.lemma).toBe(one?.lemma);
   });
 });
 
