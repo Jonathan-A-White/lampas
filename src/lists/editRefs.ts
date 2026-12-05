@@ -1,11 +1,35 @@
 // src/lists/editRefs.ts — the pure parts of editing a verse list (mw-9q8wp1.3): the references typed text names, the list with them added, and the list in Bible order.
 import { osisOf, parseHeldReference } from '../nav/links';
 import { chaptersOf, findReferences, listReferences, type FoundReference } from '../nav/refsInText';
+import { hasVerse } from '../data/lastVerse';
 import { canonicalOf, listedOf } from './canonical';
 
-/** The references typed text names: those findReferences finds in it, else the whole text as one reference ('Rom.8.28', 'Psalm 23'); empty for text that names none. */
+/** The whole text as one reference, or null: a book, a chapter and a verse (a range's end too) the chapter has, in a form findReferences reads only as far as the chapter
+ *  ('Rom.8.28', 'Neh.7.73', 'Rom 8 28'). */
+function wholeVerseReference(text: string): FoundReference | null {
+  const named = parseHeldReference(text);
+  const limit = named && named.chapter !== undefined && chaptersOf(named.book, named.testament);
+  if (!named || named.chapter === undefined || named.verse === undefined || !limit || named.chapter < 1 || named.chapter > limit) return null;
+  if (!hasVerse(named.book, named.chapter, named.verse) || (named.to !== undefined && !hasVerse(named.book, named.chapter, named.to))) return null;
+  return {
+    printed: text.trim(),
+    ref: `${osisOf(named.book)}.${named.chapter}.${named.verse}`,
+    book: named.book,
+    testament: named.testament,
+    chapter: named.chapter,
+    verse: named.verse,
+    ...(named.to === undefined ? {} : { lastVerse: named.to }),
+  };
+}
+
+/** The references typed text names: those findReferences finds in it, else the whole text as one reference ('Rom.8.28', 'Psalm 23'); empty for text that names none.
+ *  Text that is one reference with a verse in a form findReferences reads only to the chapter ('Rom.8.28' is found as 'Rom.8') is that reference whole, with its verse. */
 export function referencesTyped(text: string): FoundReference[] {
   const found = findReferences(text);
+  if (found.length <= 1 && found.every((r) => r.verse === undefined)) {
+    const whole = wholeVerseReference(text);
+    if (whole && (found.length === 0 || (found[0].book === whole.book && found[0].chapter === whole.chapter))) return [whole];
+  }
   if (found.length > 0) return found;
   const named = parseHeldReference(text);
   const limit = named && named.chapter !== undefined && chaptersOf(named.book, named.testament);
