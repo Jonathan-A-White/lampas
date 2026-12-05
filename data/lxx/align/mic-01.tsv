@@ -77,13 +77,12 @@ Mic.1:9	7	of	-		0.80
 Mic.1:9	8	even	-		0.80
 Mic.1:10	1	You⌃ that are	0		0.80
 Mic.1:10	2	exalt	-		0.80
-Mic.1:10	3	and you⌃	5		0.80
+Mic.1:10	3	and	-		0.80
 Mic.1:10	4	do	-		0.80
 Mic.1:10	5	the ruins of the	-		0.80
 Mic.1:10	6	derision:	12		0.80
 Mic.1:10	6	sprinkle dust	13,14		0.80
-Mic.1:10	6	in the place of	-		0.80
-Mic.1:10	7	laughter.	15		0.80
+Mic.1:10	6	in the place of your	-		0.80
 Mic.1:11	1	inhabitant of	7		0.80
 Mic.1:11	2	fairly inhabiting	0,1		0.80
 Mic.1:11	3	came	-		0.80
@@ -149,6 +148,7 @@ Mic.1:7	fix	has she amassed wealth.	31		0.80
 Mic.1:8	fix	Therefore shall she	0,1		0.80
 Mic.1:8	fix	mourning	14		0.80
 Mic.1:10	fix	exalt not yourselves,	3,4		0.80
+Mic.1:10	fix	and you⌃	5		0.80
 Mic.1:10	fix	rebuild from the ruins of the house	9,10,11		0.80
 Mic.1:10	fix	in the place of your laughter.	15,16		0.80
 Mic.1:11	fix	came not forth	5,6		0.80
