@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BOOK_INDEX } from '../../data/bookIndex';
 import { goalText, goalTitle, parseGoal, type Goal } from '../../data/goal';
+import { verseNumbersFrom } from '../../data/lastVerse';
 import { getGoal } from '../../data/repositories';
 import { navigate } from '../../nav/route';
 import { writeSetting } from '../registry';
@@ -53,7 +54,7 @@ function GoalPickers({ saved }: { saved: string }) {
         label="Verse"
         value={String(goal?.verse ?? '')}
         disabled={!info || goal?.chapter === undefined}
-        options={[['', 'Whole chapter'], ...range(info && goal?.chapter ? (info.verses[goal.chapter - 1] ?? 0) : 0).map((n): [string, string] => [String(n), String(n)])]}
+        options={[['', 'Whole chapter'], ...(info && goal?.chapter ? verseNumbersFrom(info.code, goal.chapter, info.verses[goal.chapter - 1]) : []).map((n): [string, string] => [String(n), String(n)])]}
         onChange={(n) => goal?.chapter !== undefined && write(n === '' ? { book: goal.book, chapter: goal.chapter } : { ...goal, verse: Number(n) })}
       />
       <div className="mt-3 flex flex-wrap gap-3">
