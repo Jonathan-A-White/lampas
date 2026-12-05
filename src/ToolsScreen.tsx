@@ -9,6 +9,7 @@ import { useShelf } from './library/useShelf';
 import { backTo } from './nav/route';
 import { HeaderButton, ScreenHeader } from './ScreenHeader';
 import { readValues, visibleToolRows } from './settings/rows';
+import { useSettledQuery } from './settings/useSettledQuery';
 import { openTool } from './tools';
 import { useReportScreen } from './tutor/screenContext';
 
@@ -26,7 +27,7 @@ function useDetails(): Record<string, string | undefined> {
 }
 
 export function ToolsScreen() {
-  const values = useLiveQuery(readValues, []);
+  const values = useSettledQuery(readValues, [], 100); // a dial move is a burst of writes: one read after it (settings/useSettledQuery.ts)
   const details = useDetails();
   const rows = values ? visibleToolRows(values, '') : [];
   useReportScreen({ name: 'Tools', facts: rows.map((r) => ({ label: r.label, value: details[r.key] ?? r.hint })) });
