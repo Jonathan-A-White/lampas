@@ -54,7 +54,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.6% | 0.0 | 3.1% of 130 | 9 / 5 / 55 | all | SHIPPABLE |
 | Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 17.7% | 343 | 0.3% | 0.0 | — | 1 / 2 / 10 | 1-9 of 14 | NOT: pending: 343 |
 | Joel (Joe) | 1,573 | 64.4% | 4.8% | 5.7% | 25.1% | 0 | 1.8% | 0.0 | — | 21 / 4 / 4 | all | SHIPPABLE |
-| Amos (Amo) | 3,200 | 66.6% | 5.7% | 4.5% | 23.3% | 0 | 2.2% | 0.3 | — | 47 / 11 / 12 | all | SHIPPABLE |
+| Amos (Amo) | 3,200 | 66.6% | 5.7% | 4.5% | 23.3% | 0 | 2.2% | 0.3 | — | 47 / 11 / 11 | all | SHIPPABLE |
 | Obadiah (Oba) | 456 | 64.0% | 3.1% | 4.6% | 28.3% | 0 | 2.4% | 0.0 | — | 6 / 1 / 4 | all | SHIPPABLE |
 | Jonah (Jon) | 1,080 | 73.2% | 3.1% | 5.0% | 18.7% | 0 | 0.6% | 0.0 | — | 2 / 0 / 4 | all | SHIPPABLE |
 | Micah (Mic) | 2,342 | 63.5% | 4.9% | 3.8% | 27.8% | 0 | 2.6% | 0.4 | — | 35 / 11 / 15 | all | SHIPPABLE |
