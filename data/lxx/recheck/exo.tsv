@@ -135,7 +135,7 @@ Exo.17:7#7	D-GSM	ἐκεῖνος		0.80
 Exo.17:13#2	V-AMI-3S	τρέπω		0.80	
 Exo.17:14#7	D-ASN	οὗτος		0.80	
 Exo.18:1#11	K-APN	ὅσος		0.80	
-Exo.18:8#3	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.18:8#3	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.18:8#40	T-GPM	ὁ		0.80	
 Exo.18:9#10	P-DPM	αὐτός		0.80	
 Exo.18:10#11	A-GPM	Αἰγύπτιος		0.80	
@@ -248,7 +248,7 @@ Exo.31:5#16	N-APN	ἔργον		0.80
 Exo.31:6#13	N-GSM	Δάν		0.80	
 Exo.31:6#23	K-APN	ὅσος		0.80	
 Exo.31:13#8	V-PAM-2P	ὁράω		0.80	
-Exo.31:18#3	N-DSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.31:18#3	N-DSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.32:1#25	R-NPM	ὅς, ἥ		0.80	
 Exo.32:2#7	N-APN	ἐνώτιον		0.80	
 Exo.32:3#10	T-APN	ὁ		0.80	
@@ -272,7 +272,7 @@ Exo.34:4#28	N-APF	πλάξ		0.80
 Exo.34:19#8	A-NSN	πρωτότοκος	guess	0.40	guess: the model chose outside the candidates
 Exo.34:25#5	N-ASN	αἷμα		0.80	
 Exo.34:27#21	N-DSM	Ἰσραήλ		0.80	
-Exo.34:29#22	N-NSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.34:29#22	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.34:30#8	N-GSM	Ἰσραήλ		0.80	
 Exo.34:32#13	P-DPM	αὐτός		0.80	
 Exo.34:33#9	T-ASN	ὁ		0.80	
@@ -286,7 +286,7 @@ Exo.35:26#16	A-APF	αἴγειος	guess	0.40	guess: the model answered with no 
 Exo.35:30#22	N-GSM	Ἰούδας		0.80	
 Exo.36:1#22	N-APN	ἔργον		0.80	
 Exo.36:1#28	A-APN	πᾶς		0.80	
-Exo.36:3#4	N-DSM	Μωϋσῆς, Μωσῆς	guess	0.40	guess: the model answered with no candidates
+Exo.36:3#4	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.36:4#8	T-APN	ὁ		0.80	
 Exo.36:4#17	R-ASN	ὅς, ἥ		0.80	
 Exo.36:8#10	T-GPN	ὁ		0.80	

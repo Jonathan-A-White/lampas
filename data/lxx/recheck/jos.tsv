@@ -1,5 +1,5 @@
 ref	parsing	lemma	mark	confidence	note
-Jos.1:1#15	N-GSM	Μωυσῆς	guess	0.40	guess: the model chose outside the candidates
+Jos.1:1#15	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.1:9#8	V-AAS-2S	δειλιάω		0.80	
 Jos.1:12#6	N-DSM	Γάδ		0.80	
 Jos.1:12#11	N-GSM	Μανασσῆς		0.80	
@@ -75,7 +75,7 @@ Jos.12:3#8	N-APF	ἀνατολή		0.80
 Jos.12:15#4	N-GSF	Ὀδολλάμ	unsure	0.50	model: unsure
 Jos.13:4#2	N-GSF	Θαιμάν	unsure	0.50	model: unsure
 Jos.13:8#9	N-DSM	Ῥουβήν		0.80	
-Jos.13:12#11	N-DSF	Ἐδράειν	guess	0.40	guess: the model chose outside the candidates
+Jos.13:12#11	N-DSF	Ἐδράειν		0.80	
 Jos.13:14#4	N-GSM	Λευΐ		0.80	
 Jos.13:14#18	N-NSM	κύριος		0.80	
 Jos.13:17#19	N-GSF	Μεελβώθ	unsure	0.50	model: unsure
@@ -158,16 +158,16 @@ Jos.21:42#50	N-GSM	Ἐφραίμ	unsure	0.50	model: unsure
 Jos.21:44#10	P-GPM	αὐτός		0.80	
 Jos.22:9#11	T-NSN	ὁ		0.80	
 Jos.22:11#15	N-GSM	Ῥουβήν		0.80	
-Jos.22:13#26	N-ASM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.22:13#26	N-ASM	Φεινεές		0.80	
 Jos.22:15#6	N-GSM	Γάδ		0.80	
 Jos.22:20#7	N-DSF	πλημμέλεια		0.80	
 Jos.22:21#14	N-GSM	Μανασσῆς		0.80	
 Jos.22:22#24	V-ADO-3S	ῥύομαι	unsure	0.50	model: unsure
 Jos.22:27#7	A-ASN	μέσος		0.80	
 Jos.22:28#41	A-ASN	μέσος		0.80	
-Jos.22:30#3	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.22:30#3	N-NSM	Φεινεές		0.80	
 Jos.22:30#12	N-GSM	Ἰσραήλ		0.80	
-Jos.22:31#3	N-NSM	Φινεές	guess	0.40	guess: the model answered with no candidates
+Jos.22:31#3	N-NSM	Φεινεές		0.80	
 Jos.22:31#15	A-DSN	ἥμισυς		0.80	
 Jos.22:31#27	PREP	ἐναντίον		0.80	
 Jos.22:32#36	P-DPM	αὐτός		0.80	

@@ -40,6 +40,23 @@ describe('a recheck row is not left a guess for a word the first pass chose', ()
   });
 });
 
+describe('no recheck row is left a guess for a word the first pass chose unmarked', () => {
+  // mw-u2w5klk.596: the sweep of mw-u2w5klk.563's finding: 1Sa, Deu, Exo, Gen, Jos, Num and Psa kept guess rows (0.40) for words whose first-pass row is a plain choice,
+  // some with the model's own spelling (Μωυσῆς, Φινεές, Καδής) or a parsing the listing does not offer (Gen.3:12#10); a row set to the first pass's reading is no guess.
+  it('lists no guess row whose first-pass row of the same ref is unmarked', () => {
+    const books = [...new Set(readdirSync(RECHECK_DIR).filter((f) => f.endsWith('.tsv')).map((f) => f.replace(/\.tsv$/, '').split('-')[0]))].sort();
+    const left: string[] = [];
+    for (const book of books) {
+      const first = readChoiceDir(CHOICES_DIR, book).choices;
+      for (const [ref, two] of readRecheckDir(RECHECK_DIR, book).choices) {
+        const one = first.get(ref);
+        if (two.mark === 'guess' && one && one.mark === '') left.push(`${ref} ${two.lemma} (first pass ${one.lemma})`);
+      }
+    }
+    expect(left).toEqual([]);
+  });
+});
+
 describe.skipIf(!real.run)('every recheck row of every book has its word pending', () => {
   let input: DeriveInput;
   beforeAll(async () => {

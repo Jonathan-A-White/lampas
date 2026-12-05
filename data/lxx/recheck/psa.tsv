@@ -308,7 +308,7 @@ Psa.106:38#10	P-GPM	αὐτός		0.80
 Psa.107:9#10	N-NSF	ἀντίληψις		0.80	
 Psa.108:1#3	N-ASN	τέλος		0.80	
 Psa.108:1#13	V-AAS-2S	παρασιωπάω		0.80	
-Psa.108:5#4	P-1GS	ἐγώ	guess	0.40	guess: the model chose outside the candidates
+Psa.108:5#4	S-1SGSN	ἐγώ		0.80	
 Psa.108:7#5	V-2AAO-3S	ἐξέρχομαι		0.80	
 Psa.108:9#5	A-NPM	ὀρφανός		0.80	
 Psa.108:18#9	N-NSN	ὕδωρ, ὕδατος		0.80	
