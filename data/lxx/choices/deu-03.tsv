@@ -203,7 +203,7 @@ Deu.9:21#23	N-NSN	λεπτός		0.80
 Deu.9:21#27	N-NSM	κονιορτός		0.80	
 Deu.9:21#29	V-AAI-1S	ῥίπτω		0.80	
 Deu.9:22#3	T-DSM	ὁ		0.80	
-Deu.9:22#4	N-DSM	ἐμπυρισμός	guess	0.40	guess: the model answered with no candidates
+Deu.9:22#4	N-DSM	ἐμπυρισμός		0.80	
 Deu.9:22#16	V-IAI-2P	εἰμί		0.80	
 Deu.9:23#2	CONJ	ὅτε		0.80	
 Deu.9:23#7	N-GSF	Καδής		0.80	
@@ -343,7 +343,7 @@ Deu.10:21#15	T-APN	ὁ		0.80
 Deu.10:21#16	A-APN	ἔνδοξος		0.80	
 Deu.10:21#17	D-APN	οὗτος		0.80	
 Deu.10:21#18	R-APN	ὅς, ἥ		0.80	
-Deu.10:21#19	V-2AAI-3P	εἴδω	guess	0.40	guess: the model answered with no candidates
+Deu.10:21#19	V-2AAI-3P	εἴδω		0.80	
 Deu.10:22#19	T-APN	ὁ	unsure	0.50	model: unsure
 Deu.10:22#20	N-APN	ἄστρον	unsure	0.50	model: unsure
 Deu.11:1#9	T-APN	ὁ		0.80	
@@ -357,7 +357,7 @@ Deu.11:1#18	N-APF	κρίσις	guess	0.40	guess: the model chose outside the can
 Deu.11:1#19	P-GSM	αὐτός		0.80	
 Deu.11:2#6	T-NPN	ὁ		0.80	
 Deu.11:2#7	N-NPN	παιδίον		0.80	
-Deu.11:2#13	V-2AAI-3P	εἴδω	guess	0.40	guess: the model answered with no candidates
+Deu.11:2#13	V-2AAI-3P	εἴδω		0.80	
 Deu.11:2#21	T-APN	ὁ		0.80	
 Deu.11:2#22	A-APN	μεγαλεῖος		0.80	
 Deu.11:2#23	P-GSM	αὐτός		0.80	
@@ -444,12 +444,12 @@ Deu.11:16#8	V-APS-3S	πλατύνω		0.80
 Deu.11:16#13	V-2AAS-2P	παραβαίνω	guess	0.40	guess: the model chose outside the candidates
 Deu.11:16#20	P-DPM	αὐτός		0.80	
 Deu.11:17#2	V-APP-NSM	θυμόω		0.80	
-Deu.11:17#8	V-2AAS-3S	συνέχω	guess	0.40	guess: the model answered with no candidates
+Deu.11:17#8	V-2AAS-3S	συνέχω		0.80	
 Deu.11:18#2	V-FAI-2P	ἐμβάλλω	guess	0.40	guess: the model answered with no candidates
 Deu.11:18#3	T-APN	ὁ		0.80	
 Deu.11:18#4	N-APN	ῥῆμα		0.80	
 Deu.11:18#5	D-APN	οὗτος		0.80	
-Deu.11:18#16	V-FAI-2P	ἀφάπτω	guess	0.40	guess: the model answered with no candidates
+Deu.11:18#16	V-FAI-2P	ἀφάπτω		0.80	
 Deu.11:18#17	P-APN	αὐτός		0.80	
 Deu.11:18#19	N-ASN	σημεῖον		0.80	
 Deu.11:19#2	V-FAI-2P	διδάσκω		0.80	
@@ -492,7 +492,7 @@ Deu.11:28#13	K-APN	ὅσος		0.80
 Deu.11:28#32	V-RAI-2P	εἴδω		0.80	
 Deu.11:29#3	CONJ	ὅταν		0.80	
 Deu.11:29#23	N-ASN	ὄρος		0.80	
-Deu.11:29#24	N-ASN	Γαριζείν	guess	0.40	guess: the model answered with no candidates
+Deu.11:29#24	N-ASN	Γαριζείν		0.80	
 Deu.11:29#29	N-ASN	ὄρος		0.80	
 Deu.11:29#30	N-ASN	Γαιβάλ		0.80	
 Deu.11:30#3	D-NPN	οὗτος	unsure	0.50	model: unsure
@@ -524,7 +524,7 @@ Deu.12:2#12	P-GPM	αὐτός		0.80
 Deu.12:2#15	V-PAI-2P	κληρονομέω		0.80	
 Deu.12:2#24	T-GPM	ὁ		0.80	
 Deu.12:2#25	N-GPM	θίς	guess	0.40	guess: the model answered with no candidates
-Deu.12:2#29	A-GSN	δασύς	guess	0.40	guess: the model answered with no candidates
+Deu.12:2#29	A-GSN	δασύς		0.80	
 Deu.12:3#2	V-AAM-2P	κατασκάπτω		0.80	
 Deu.12:3#5	P-GPM	αὐτός		0.80	
 Deu.12:3#7	V-FAI-2P	συντρίβω		0.80	

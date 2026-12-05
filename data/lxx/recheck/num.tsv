@@ -30,10 +30,10 @@ Num.3:13#17	A-ASN	πρωτότοκος	guess	0.40	guess: the model chose outside
 Num.3:15#7	N-GPF	πατριά		0.80	
 Num.3:16#6	N-NSM	Ἀαρών		0.80	
 Num.3:16#13	P-DPM	αὐτός		0.80	
-Num.3:17#10	N-NSM	Γεδσών	guess	0.40	guess: the model answered with no candidates
+Num.3:17#10	N-NSM	Γεδσών		0.80	
 Num.3:24#10	N-NSM	Ἐλισάφ		0.80	
 Num.3:26#2	T-NPN	ὁ	unsure	0.50	model: unsure
-Num.3:27#13	N-NSM	Χεβρωνείς	guess	0.40	guess: the model answered with no candidates
+Num.3:27#13	N-NSM	Χεβρωνείς		0.80	
 Num.3:37#10	P-GPM	αὐτός		0.80	
 Num.3:38#18	P-GSM	αὐτός		0.80	
 Num.3:41#14	N-GSM	Ἰσραήλ		0.80	

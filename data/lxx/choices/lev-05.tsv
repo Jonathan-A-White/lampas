@@ -645,7 +645,7 @@ Lev.18:25#2	V-API-3S	μιαίνω		0.80
 Lev.18:25#6	V-AAI-1S	ἀνταποδίδωμι		0.80	
 Lev.18:25#7	P-DPM	αὐτός	unsure	0.50	model: unsure
 Lev.18:25#15	T-DPM	ὁ		0.80	
-Lev.18:25#16	V-PNP-DPM	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Lev.18:25#16	V-PNP-DPM	ἐγκάθημαι		0.80	
 Lev.18:26#2	V-FDI-2P	φυλάσσω	unsure	0.50	model: unsure
 Lev.18:26#3	A-APN	πᾶς		0.80	
 Lev.18:26#4	T-APN	ὁ		0.80	
@@ -655,7 +655,7 @@ Lev.18:26#9	T-APN	ὁ		0.80
 Lev.18:26#10	N-APN	πρόσταγμα		0.80	
 Lev.18:26#16	A-GPN	πᾶς		0.80	
 Lev.18:26#19	D-GPN	οὗτος		0.80	
-Lev.18:26#21	A-NSM	ἐγχώριος	guess	0.40	guess: the model answered with no candidates
+Lev.18:26#21	A-NSM	ἐγχώριος		0.80	
 Lev.18:26#24	V-2ADP-NSM	προσγίνομαι		0.80	
 Lev.18:26#25	N-NSM	προσήλυτος		0.80	
 Lev.18:27#1	A-APN	πᾶς		0.80	

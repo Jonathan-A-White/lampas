@@ -91,7 +91,7 @@ Num.10:26#7	N-GSM	Ἀσήρ		0.80
 Num.10:26#8	N-NSM	Φαγαιήλ		0.80	
 Num.10:26#10	N-GSM	Ἐχράν		0.80	
 Num.10:27#7	N-GSM	Νεφθαλεί		0.80	
-Num.10:27#8	N-NSM	Ἀχιρέ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Num.10:27#8	N-NSM	Ἀχειρέ		0.80	
 Num.10:27#10	N-GSM	Αἰνάν		0.80	
 Num.10:28#5	N-GSM	Ἰσραήλ		0.80	
 Num.10:28#10	P-GPM	αὐτός		0.80	
@@ -99,7 +99,7 @@ Num.10:29#4	T-DSM	ὁ		0.80
 Num.10:29#5	N-DSM	Ὀβάβ		0.80	
 Num.10:29#7	N-GSM	Ῥαγουήλ		0.80	
 Num.10:29#8	T-DSM	ὁ		0.80	
-Num.10:29#9	N-DSM	Μαδιανίτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Num.10:29#9	N-DSM	Μαδιανείτης		0.80	
 Num.10:29#12	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.10:29#34	A-APN	καλός		0.80	
 Num.10:29#36	N-GSM	Ἰσραήλ		0.80	
@@ -166,7 +166,7 @@ Num.11:6#8	CONJ	πλήν		0.80
 Num.11:6#10	T-ASN	ὁ		0.80	
 Num.11:6#11	N-ASN	μάννα		0.80	
 Num.11:7#1	T-NSN	ὁ		0.80	
-Num.11:7#3	N-NSN	μάννα	guess	0.40	guess: the model chose outside the candidates
+Num.11:7#3	N-NSN	μάννα		0.80	
 Num.11:7#5	N-NSN	σπέρμα	unsure	0.50	model: unsure
 Num.11:7#9	T-NSN	ὁ		0.80	
 Num.11:7#10	N-NSN	εἶδος		0.80	
@@ -182,10 +182,10 @@ Num.11:8#26	P-ASN	αὐτός		0.80
 Num.11:8#27	N-APM	ἐγκρυφίας	guess	0.40	guess: the model answered with no candidates
 Num.11:8#32	P-GSN	αὐτός		0.80	
 Num.11:8#34	N-NSN	γεῦμα	unsure	0.50	model: unsure
-Num.11:8#35	N-NSF	ἐγκρίς	guess	0.40	guess: the model answered with no candidates
+Num.11:8#35	N-NSF	ἐγκρίς		0.80	
 Num.11:9#2	CONJ	ὅταν		0.80	
 Num.11:9#11	T-NSN	ὁ		0.80	
-Num.11:9#12	N-NSN	μάννα	guess	0.40	guess: the model chose outside the candidates
+Num.11:9#12	N-NSN	μάννα		0.80	
 Num.11:10#4	V-PAP-GPM	κλαίω		0.80	
 Num.11:10#5	P-GPM	αὐτός		0.80	
 Num.11:10#8	P-GPM	αὐτός		0.80	
@@ -414,7 +414,7 @@ Num.13:5#9	N-NSM	Σαμουήλ		0.80
 Num.13:5#11	N-GSM	Ζάκχυρ		0.80	
 Num.13:6#3	N-GSM	Συμεών		0.80	
 Num.13:6#4	N-NSM	Σαφάτ		0.80	
-Num.13:6#6	N-GSM	Σουρί	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Num.13:6#6	N-GSM	Σουρεί		0.80	
 Num.13:7#3	N-GSM	Ἰούδας		0.80	
 Num.13:7#4	N-NSM	Χαλέβ		0.80	
 Num.13:7#6	N-GSM	Ἰεφοννή		0.80	
@@ -456,10 +456,10 @@ Num.13:18#8	N-ASF	Χαναάν		0.80
 Num.13:18#20	T-ASN	ὁ		0.80	
 Num.13:18#21	N-ASN	ὄρος		0.80	
 Num.13:19#5	I-NSF	τίς		0.80	
-Num.13:19#11	V-PNP-ASM	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Num.13:19#11	V-PNP-ASM	ἐγκάθημαι		0.80	
 Num.13:19#18	A-NSM	ἀσθενής		0.80	
 Num.13:20#2	I-NSF	τίς		0.80	
-Num.13:20#8	V-PNI-3P	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Num.13:20#8	V-PNI-3P	ἐγκάθημαι		0.80	
 Num.13:20#12	A-NSF	καλός		0.80	
 Num.13:20#15	A-NSF	πονηρός		0.80	
 Num.13:20#23	V-PAI-3P	κατοικέω	guess	0.40	guess: the model chose outside the candidates
@@ -477,10 +477,10 @@ Num.13:22#11	N-GSF	Ῥαάβ	unsure	0.50	model: unsure
 Num.13:22#12	V-PNP-GPM	εἰσπορεύω		0.80	
 Num.13:22#13	N-ASM	Ἑφαάθ	unsure	0.50	model: unsure
 Num.13:23#7	V-2AAI-3P	ἔρχομαι		0.80	
-Num.13:23#9	N-GSF	Χεβρών	guess	0.40	guess: the model chose outside the candidates
+Num.13:23#9	N-GSF	Χεβρών		0.80	
 Num.13:23#12	N-NSM	Ἀχιμάν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.13:23#14	N-NSM	Σεσσεί		0.80	
-Num.13:23#16	N-NSM	Θελαμίν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Num.13:23#16	N-NSM	Θελαμείν		0.80	
 Num.13:23#18	N-GSM	Ἐνάχ		0.80	
 Num.13:23#20	N-NSM	Χεβρών		0.80	
 Num.13:23#25	T-GSM	ὁ	unsure	0.50	model: unsure
@@ -521,7 +521,7 @@ Num.13:29#12	N-NPF	πόλις		0.80
 Num.13:29#14	V-RPP-NPF	τειχίζω		0.80	
 Num.13:29#21	N-GSM	Ἐνάχ		0.80	
 Num.13:30#2	N-NSM	Ἀμαλήκ		0.80	
-Num.13:30#15	N-NSM	Εὑαῖος	guess	0.40	guess: the model answered with no candidates
+Num.13:30#15	N-NSM	Εὑαῖος		0.80	
 Num.13:31#3	N-NSM	Χαλέβ		0.80	
 Num.13:31#7	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Num.13:31#10	P-DSM	αὐτός		0.80	
@@ -723,7 +723,7 @@ Num.14:39#5	N-APN	ῥῆμα		0.80
 Num.14:39#6	D-APN	οὗτος		0.80	
 Num.14:39#10	N-GSM	Ἰσραήλ		0.80	
 Num.14:40#3	T-ASN	ὁ		0.80	
-Num.14:40#13	D-NPM	ὅδε	guess	0.40	guess: the model chose outside the candidates
+Num.14:40#13	D-NPM	ὅδε		0.80	
 Num.14:41#5	I-ASN	τίς		0.80	
 Num.14:41#8	T-ASN	ὁ		0.80	
 Num.14:41#9	N-ASN	ῥῆμα		0.80	
@@ -733,7 +733,7 @@ Num.14:43#12	N-DSF	μάχαιρα		0.80
 Num.14:43#13	R-GSN	ὅς, ἥ		0.80	
 Num.14:43#15	V-2API-2P	ἀποστρέφω	unsure	0.50	model: unsure
 Num.14:44#2	V-ADP-NPM	διαβιάζομαι		0.80	
-Num.14:45#9	V-PNP-NSM	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Num.14:45#9	V-PNP-NSM	ἐγκάθημαι		0.80	
 Num.14:45#13	D-DSN	ἐκεῖνος		0.80	
 Num.14:45#15	V-AMI-3P	τρέπω		0.80	
 Num.14:45#18	V-AAI-3P	κατακόπτω		0.80	

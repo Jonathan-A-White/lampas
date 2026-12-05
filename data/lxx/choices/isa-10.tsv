@@ -296,7 +296,7 @@ Isa.65:24#10	V-PAP-GPM	λαλέω		0.80
 Isa.65:24#11	P-GPM	αὐτός		0.80	
 Isa.65:24#13	I-NSN	τίς		0.80	
 Isa.65:25#4	N-NPM	ἀρνός	unsure	0.50	model: unsure
-Isa.65:25#5	V-FPI-3P	βόσκω	guess	0.40	guess: the model answered with no candidates
+Isa.65:25#5	V-FPI-3P	βόσκω		0.80	
 Isa.65:25#12	N-APN	ἄχυρον		0.80	
 Isa.65:25#21	V-FDI-3P	λυμαίνομαι	unsure	0.50	model: unsure
 Isa.66:1#11	N-NSN	ὑποπόδιον		0.80	
@@ -415,7 +415,7 @@ Isa.66:19#9	P-GPM	αὐτός		0.80
 Isa.66:19#10	V-RPP-APM	σῴζω		0.80	
 Isa.66:19#12	T-APN	ὁ		0.80	
 Isa.66:19#13	N-APN	ἔθνος		0.80	
-Isa.66:19#15	N-ASM	Θαρσείς	guess	0.40	guess: the model chose outside the candidates
+Isa.66:19#15	N-ASM	Θαρσείς		0.80	
 Isa.66:19#17	N-ASM	Φούδ	unsure	0.50	model: unsure
 Isa.66:19#19	N-ASM	Λούδ	unsure	0.50	model: unsure
 Isa.66:19#21	N-ASM	Μόσοχ	unsure	0.50	model: unsure
@@ -427,7 +427,7 @@ Isa.66:20#2	V-FAI-3P	ἄγω		0.80
 Isa.66:20#7	A-GPN	πᾶς		0.80	
 Isa.66:20#10	N-ASN	δῶρον		0.80	
 Isa.66:20#25	N-ASF	Ἱερουσαλήμ		0.80	
-Isa.66:20#30	V-AAO-3P	φέρω	guess	0.40	guess: the model answered with no candidates
+Isa.66:20#30	V-AAO-3P	φέρω		0.80	
 Isa.66:20#33	N-GSM	Ἰσραήλ		0.80	
 Isa.66:20#36	P-GPM	αὐτός		0.80	
 Isa.66:21#3	P-GPM	αὐτός		0.80	

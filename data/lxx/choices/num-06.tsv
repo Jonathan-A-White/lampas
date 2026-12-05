@@ -262,7 +262,7 @@ Num.20:29#17	N-GSM	Ἰσραήλ		0.80
 Num.21:1#4	N-NSM	Χαναναῖος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.21:1#6	N-GSM	Ἀράδ		0.80	
 Num.21:1#14	N-NSM	Ἰσραήλ		0.80	
-Num.21:1#16	N-GSM	Ἀθαρείν	guess	0.40	guess: the model answered with no candidates
+Num.21:1#16	N-GSM	Ἀθαρείν		0.80	
 Num.21:1#20	N-ASM	Ἰσραήλ		0.80	
 Num.21:1#24	P-GPM	αὐτός		0.80	
 Num.21:2#2	V-ADI-3S	εὔχομαι		0.80	
@@ -360,8 +360,8 @@ Num.21:18#12	P-GPM	αὐτός		0.80
 Num.21:18#14	T-DSN	ὁ		0.80	
 Num.21:18#15	V-AAN	κυριεύω		0.80	
 Num.21:18#16	P-GPM	αὐτός		0.80	
-Num.21:18#21	N-ASM	Μανθαναείν	guess	0.40	guess: the model answered with no candidates
-Num.21:19#3	N-GSM	Μανθαναείν	guess	0.40	guess: the model answered with no candidates
+Num.21:18#21	N-ASM	Μανθαναείν		0.80	
+Num.21:19#3	N-GSM	Μανθαναείν		0.80	
 Num.21:19#5	N-ASM	Μαναήλ		0.80	
 Num.21:19#8	N-GSM	Μαναήλ		0.80	
 Num.21:19#10	N-ASM	Βαμώθ		0.80	
@@ -513,7 +513,7 @@ Num.22:5#7	N-GSM	Βεώρ		0.80
 Num.22:5#8	N-ASF	Φαθούρα	guess	0.40	guess: the model answered with no candidates
 Num.22:5#9	R-NSN	ὅς, ἥ		0.80	
 Num.22:5#17	P-GSM	αὐτός		0.80	
-Num.22:5#35	V-PNI-3S	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Num.22:5#35	V-PNI-3S	ἐγκάθημαι		0.80	
 Num.22:5#36	V-PMP-NSM	ἔχω		0.80	
 Num.22:6#4	V-ADM-2S	ἀράομαι		0.80	
 Num.22:6#15	V-PNS-1P	δύναμαι		0.80	
@@ -550,7 +550,7 @@ Num.22:10#7	N-NSM	Βαλάκ		0.80
 Num.22:10#9	N-GSM	Σεπφώρ		0.80	
 Num.22:10#11	N-GSM	Μωάβ		0.80	
 Num.22:11#8	V-RAI-3S	καλύπτω		0.80	
-Num.22:11#15	V-PNI-3S	ἐγκάθημαι	guess	0.40	guess: the model answered with no candidates
+Num.22:11#15	V-PNI-3S	ἐγκάθημαι		0.80	
 Num.22:11#16	V-PMP-NSM	ἔχω		0.80	
 Num.22:11#21	V-ADM-2S	ἀράομαι		0.80	
 Num.22:11#30	V-FAI-1S	ἐκβάλλω		0.80	

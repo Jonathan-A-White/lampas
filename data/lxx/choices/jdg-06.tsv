@@ -115,14 +115,14 @@ Jdg.20:23#18	V-2AAS-1P	προστίθημι		0.80
 Jdg.20:23#24	N-GSM	Βενιαμίν		0.80	
 Jdg.20:24#5	N-GSM	Ἰσραήλ		0.80	
 Jdg.20:24#8	N-GSM	Βενιαμίν		0.80	
-Jdg.20:24#13	A-DSF	δεύτερος	guess	0.40	guess: the model answered with no candidates
+Jdg.20:24#13	A-DSF	δεύτερος		0.80	
 Jdg.20:25#2	V-2AAI-3P	ἐξέρχομαι		0.80	
 Jdg.20:25#5	N-GSM	Βενιαμίν		0.80	
 Jdg.20:25#8	P-DPM	αὐτός		0.80	
-Jdg.20:25#16	A-DSF	δεύτερος	guess	0.40	guess: the model answered with no candidates
+Jdg.20:25#16	A-DSF	δεύτερος		0.80	
 Jdg.20:25#21	N-GSM	Ἰσραήλ		0.80	
-Jdg.20:25#23	A-NUI	ὀκτώ	guess	0.40	guess: the model chose outside the candidates
-Jdg.20:25#25	A-NUI	δέκα	guess	0.40	guess: the model chose outside the candidates
+Jdg.20:25#23	A-NUI	ὀκτώ		0.80	
+Jdg.20:25#25	A-NUI	δέκα		0.80	
 Jdg.20:25#26	N-APF	χιλιάς		0.80	
 Jdg.20:26#6	N-GSM	Ἰσραήλ		0.80	
 Jdg.20:26#12	V-2AAI-3P	ἔρχομαι		0.80	
@@ -299,17 +299,17 @@ Jdg.21:7#18	P-DPM	αὐτός		0.80
 Jdg.21:8#3	I-NSM	τίς		0.80	
 Jdg.21:8#7	N-GSM	Ἰσραήλ		0.80	
 Jdg.21:8#14	N-ASF	Μασσηφά		0.80	
-Jdg.21:8#24	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+Jdg.21:8#24	N-GSF	Ἰαβείς		0.80	
 Jdg.21:8#25	N-GSM	Γαλαάδ		0.80	
 Jdg.21:9#2	V-2ADI-3S	ἐπισκέπτομαι	unsure	0.50	model: unsure
 Jdg.21:9#11	V-PAP-GPM	οἰκέω		0.80	
-Jdg.21:9#12	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+Jdg.21:9#12	N-ASF	Ἰαβείς		0.80	
 Jdg.21:9#13	N-GSM	Γαλαάδ		0.80	
 Jdg.21:10#7	N-APF	χιλιάς		0.80	
 Jdg.21:10#14	V-ADI-3P	ἐντέλλω	unsure	0.50	model: unsure
 Jdg.21:10#15	P-DPM	αὐτός		0.80	
 Jdg.21:10#19	V-AAM-2P	πατάσσω		0.80	
-Jdg.21:10#22	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+Jdg.21:10#22	N-ASF	Ἰαβείς		0.80	
 Jdg.21:10#23	N-GSM	Γαλαάδ		0.80	
 Jdg.21:10#26	N-GSF	ῥομφαία		0.80	
 Jdg.21:11#2	D-ASN	οὗτος		0.80	
@@ -321,7 +321,7 @@ Jdg.21:11#12	V-FAI-2P	ἀναθεματίζω		0.80
 Jdg.21:11#16	V-FMI-2P	περιποιέω		0.80	
 Jdg.21:12#2	V-2AAI-3P	εὑρίσκω		0.80	
 Jdg.21:12#4	V-PAP-GPM	οἰκέω		0.80	
-Jdg.21:12#5	N-ASF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+Jdg.21:12#5	N-ASF	Ἰαβείς		0.80	
 Jdg.21:12#6	N-GSM	Γαλαάδ		0.80	
 Jdg.21:12#16	N-GSM	ἄρσην		0.80	
 Jdg.21:12#24	N-ASF	Σηλών		0.80	
@@ -333,7 +333,7 @@ Jdg.21:14#11	D-DSM	ἐκεῖνος		0.80
 Jdg.21:14#14	P-DPM	αὐτός		0.80	
 Jdg.21:14#17	N-GSM	Ἰσραήλ		0.80	
 Jdg.21:14#21	V-AAI-3P	ζωοποιέω		0.80	
-Jdg.21:14#25	N-GSF	Ἰαβείς	guess	0.40	guess: the model chose outside the candidates
+Jdg.21:14#25	N-GSF	Ἰαβείς		0.80	
 Jdg.21:14#26	N-GSM	Γαλαάδ		0.80	
 Jdg.21:14#29	P-DPM	αὐτός		0.80	
 Jdg.21:15#6	T-DSM	ὁ		0.80	

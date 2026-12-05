@@ -274,7 +274,7 @@ Isa.30:22#19	V-FAI-2S	ὠθέω		0.80
 Isa.30:22#20	P-APN	αὐτός		0.80	
 Isa.30:23#19	N-NSF	πλησμονή		0.80	
 Isa.30:23#21	A-NSM	λιπαρός		0.80	
-Isa.30:23#23	V-FPI-3S	βόσκω	guess	0.40	guess: the model answered with no candidates
+Isa.30:23#23	V-FPI-3S	βόσκω		0.80	
 Isa.30:23#25	T-NPN	ὁ		0.80	
 Isa.30:23#26	N-NPN	κτῆνος		0.80	
 Isa.30:23#31	N-ASM	πίων		0.80	
@@ -344,7 +344,7 @@ Isa.30:30#22	N-GSF	φλόξ		0.80
 Isa.30:30#23	V-PAP-GSF	κατεσθίω		0.80	
 Isa.30:30#25	A-DSM	βίαιος	unsure	0.50	model: unsure
 Isa.30:30#28	N-NSN	ὕδωρ, ὕδατος		0.80	
-Isa.30:30#31	V-PPP-NSF	συγκαταφέρω	guess	0.40	guess: the model answered with no candidates
+Isa.30:30#31	V-PPP-NSF	συγκαταφέρω		0.80	
 Isa.30:30#32	N-DSF	βία		0.80	
 Isa.30:31#6	V-FPI-3P	ἡττάω	unsure	0.50	model: unsure
 Isa.30:31#7	N-NPM	Ἀσσύριοι	unsure	0.50	model: unsure
@@ -416,7 +416,7 @@ Isa.31:7#22	P-GPM	αὐτός		0.80
 Isa.31:8#3	N-NSM	Ἀσσούρ	unsure	0.50	model: unsure
 Isa.31:8#17	N-GSF	μάχαιρα		0.80	
 Isa.31:8#23	N-ASN	ἥττημα	guess	0.40	guess: the model chose outside the candidates
-Isa.31:9#3	V-FPI-3P	περιλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Isa.31:9#3	V-FPI-3P	περιλαμβάνω		0.80	
 Isa.31:9#5	N-DSM	χάραξ		0.80	
 Isa.31:9#7	V-FPI-3P	ἡττάω	unsure	0.50	model: unsure
 Isa.31:9#11	V-FDI-3S	ἁλίσκομαι	unsure	0.50	model: unsure
@@ -530,7 +530,7 @@ Isa.33:9#11	A-NSF	φανερός		0.80
 Isa.33:10#2	V-FMI-1S	ἀνίστημι		0.80	
 Isa.33:10#6	V-FPI-1S	δοξάζω		0.80	
 Isa.33:10#8	V-FPI-1S	ὑψόω		0.80	
-Isa.33:11#4	V-FPI-2P	αἰσθάνομαι	guess	0.40	guess: the model answered with no candidates
+Isa.33:11#4	V-FPI-2P	αἰσθάνομαι		0.80	
 Isa.33:11#12	N-NSN	πῦρ		0.80	
 Isa.33:11#13	V-FMI-3S	κατεσθίω		0.80	
 Isa.33:12#3	N-NPN	ἔθνος		0.80	
@@ -609,7 +609,7 @@ Isa.34:2#13	P-GPM	αὐτός		0.80
 Isa.34:3#4	P-GPM	αὐτός		0.80	
 Isa.34:3#5	V-FPI-3P	ῥίπτω		0.80	
 Isa.34:3#11	P-GPM	αὐτός		0.80	
-Isa.34:3#15	V-FPI-3S	βρέχω	guess	0.40	guess: the model answered with no candidates
+Isa.34:3#15	V-FPI-3S	βρέχω		0.80	
 Isa.34:3#16	T-NPN	ὁ		0.80	
 Isa.34:3#17	N-NPN	ὄρος		0.80	
 Isa.34:3#21	P-GPM	αὐτός		0.80	

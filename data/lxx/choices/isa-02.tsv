@@ -329,7 +329,7 @@ Isa.9:18#4	N-NSN	πῦρ		0.80
 Isa.9:18#9	N-NSF	ἄγρωστις		0.80	
 Isa.9:18#11	V-FPI-3S	βιβρώσκω		0.80	
 Isa.9:18#15	V-FPI-3S	καίω		0.80	
-Isa.9:18#22	V-FDI-3S	συγκατεσθίω	guess	0.40	guess: the model answered with no candidates
+Isa.9:18#22	V-FDI-3S	συγκατεσθίω		0.80	
 Isa.9:18#23	T-APN	ὁ		0.80	
 Isa.9:18#27	A-APN	πᾶς		0.80	
 Isa.9:19#5	V-RPI-3S	συγκαίω		0.80	
@@ -531,11 +531,11 @@ Isa.11:6#7	N-NSF	πάρδαλις		0.80
 Isa.11:6#8	V-FDI-3S	συναναπαύομαι		0.80	
 Isa.11:6#11	N-NSN	μοσχάριον		0.80	
 Isa.11:6#13	N-NSM	ταῦρος		0.80	
-Isa.11:6#17	V-FPI-3P	βόσκω	guess	0.40	guess: the model answered with no candidates
+Isa.11:6#17	V-FPI-3P	βόσκω		0.80	
 Isa.11:6#19	N-NSN	παιδίον		0.80	
 Isa.11:6#20	A-NSN	μικρός		0.80	
 Isa.11:7#4	N-NSF	ἄρκος		0.80	
-Isa.11:7#6	V-FPI-3P	βόσκω	guess	0.40	guess: the model answered with no candidates
+Isa.11:7#6	V-FPI-3P	βόσκω		0.80	
 Isa.11:7#9	T-NPN	ὁ		0.80	
 Isa.11:7#10	N-NPN	παιδίον		0.80	
 Isa.11:7#11	P-GPM	αὐτός	unsure	0.50	model: unsure
@@ -578,7 +578,7 @@ Isa.11:12#6	N-APN	ἔθνος		0.80
 Isa.11:12#11	N-GSM	Ἰσραήλ		0.80	
 Isa.11:12#14	V-RPP-APM	διασπείρω		0.80	
 Isa.11:12#15	N-GSM	Ἰούδας		0.80	
-Isa.11:12#19	A-GPF	τέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Isa.11:12#19	A-GPF	τέσσαρες		0.80	
 Isa.11:13#5	N-GSM	Ἐφραίμ		0.80	
 Isa.11:13#9	N-GSM	Ἰούδας		0.80	
 Isa.11:13#11	N-NSM	Ἐφραίμ		0.80	
@@ -650,7 +650,7 @@ Isa.13:8#20	T-ASN	ὁ		0.80
 Isa.13:8#21	N-ASN	πρόσωπον		0.80	
 Isa.13:8#22	P-GPM	αὐτός		0.80	
 Isa.13:9#6	A-NSF	ἀνίατος		0.80	
-Isa.13:10#8	N-NSM	Ὠρίων	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.13:10#8	N-NSM	Ὠρείων		0.80	
 Isa.13:10#15	T-ASN	ὁ		0.80	
 Isa.13:10#16	N-ASN	φῶς		0.80	
 Isa.13:10#29	T-ASN	ὁ		0.80	
@@ -683,7 +683,7 @@ Isa.13:14#22	P-GSM	αὐτός		0.80
 Isa.13:14#23	V-2APN	ἀποστρέφω		0.80	
 Isa.13:14#29	F-3GSM	ἑαυτοῦ		0.80	
 Isa.13:14#30	V-FMI-3S	διώκω		0.80	
-Isa.13:15#4	V-2AAS-3S	ἁλίσκομαι	guess	0.40	guess: the model chose outside the candidates
+Isa.13:15#4	V-2AAS-3S	ἁλίσκομαι		0.80	
 Isa.13:15#5	V-FOI-3S	ἡσσάομαι	unsure	0.50	model: unsure
 Isa.13:15#10	N-DSF	μάχαιρα		0.80	
 Isa.13:16#2	T-NPN	ὁ		0.80	

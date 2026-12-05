@@ -262,7 +262,7 @@ Deu.14:27#14	D-DSM	ἐκεῖνος		0.80
 Deu.14:27#16	P-ASN	αὐτός		0.80	
 Deu.14:28#8	P-DSM	αὐτός		0.80	
 Deu.14:28#19	A-NSM	ὀρφανός		0.80	
-Deu.14:28#31	V-FPI-3P	ἐμπίμπλημι	guess	0.40	guess: the model answered with no candidates
+Deu.14:28#31	V-FPI-3P	ἐμπίμπλημι		0.80	
 Deu.14:28#40	A-DPN	πᾶς		0.80	
 Deu.14:28#43	R-DPN	ὅς, ἥ		0.80	
 Deu.15:2#3	T-NSN	ὁ		0.80	
@@ -285,7 +285,7 @@ Deu.15:7#26	V-FAI-2S	ἀποστέργω	guess	0.40	guess: the model answered wi
 Deu.15:7#33	V-AAS-2S	συσφίγγω	guess	0.40	guess: the model answered with no candidates
 Deu.15:7#41	T-GSM	ὁ		0.80	
 Deu.15:7#42	V-PNP-GSM	ἐπιδέω		0.80	
-Deu.15:8#2	V-FAI-2S	ἀνοίγω	guess	0.40	guess: the model chose outside the candidates
+Deu.15:8#2	V-FAI-2S	ἀνοίγω		0.80	
 Deu.15:8#6	P-DSM	αὐτός		0.80	
 Deu.15:8#7	N-ASN	δάνειον		0.80	
 Deu.15:8#8	V-FAI-2S	δανείζω	guess	0.40	guess: the model chose outside the candidates
@@ -327,7 +327,7 @@ Deu.15:11#10	D-ASN	οὗτος		0.80
 Deu.15:11#15	T-ASN	ὁ		0.80	
 Deu.15:11#16	N-ASN	ῥῆμα		0.80	
 Deu.15:11#17	D-ASN	οὗτος		0.80	
-Deu.15:11#20	V-FAI-2S	ἀνοίγω	guess	0.40	guess: the model chose outside the candidates
+Deu.15:11#20	V-FAI-2S	ἀνοίγω		0.80	
 Deu.15:11#27	T-DSM	ὁ		0.80	
 Deu.15:11#28	N-DSM	πένης	guess	0.40	guess: the model answered with no candidates
 Deu.15:11#30	T-DSM	ὁ		0.80	
@@ -443,7 +443,7 @@ Deu.16:6#28	R-DSM	ὅς, ἥ		0.80
 Deu.16:7#2	V-FAI-2S	ἕψω	guess	0.40	guess: the model answered with no candidates
 Deu.16:7#4	V-FAI-2S	ὀπτάω		0.80	
 Deu.16:7#10	ADV	οὗ		0.80	
-Deu.16:7#19	V-2FPI-2S	ἀποστρέφω	guess	0.40	guess: the model answered with no candidates
+Deu.16:7#19	V-2FPI-2S	ἀποστρέφω		0.80	
 Deu.16:7#20	T-ASN	ὁ		0.80	
 Deu.16:7#23	V-FDI-2S	ἔρχομαι		0.80	
 Deu.16:8#2	N-APF	ἡμέρα		0.80	

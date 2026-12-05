@@ -160,7 +160,7 @@ Deu.26:14#18	P-GPN	αὐτός		0.80
 Deu.26:14#19	T-DSM	ὁ		0.80	
 Deu.26:14#20	V-RAP-DSM	θνῄσκω		0.80	
 Deu.26:14#30	V-ADI-2S	ἐντέλλω		0.80	
-Deu.26:15#1	V-2AAM-2S	καθοράω	guess	0.40	guess: the model answered with no candidates
+Deu.26:15#1	V-2AAM-2S	καθοράω		0.80	
 Deu.26:15#23	P-DPM	αὐτός		0.80	
 Deu.26:15#25	V-AAI-2S	ὄμνυμι		0.80	
 Deu.26:15#33	N-ASN	γάλα		0.80	
@@ -225,7 +225,7 @@ Deu.27:10#16	T-APN	ὁ		0.80
 Deu.27:10#17	N-APN	δικαίωμα		0.80	
 Deu.27:10#18	P-GSM	αὐτός		0.80	
 Deu.27:10#19	K-APN	ὅσος		0.80	
-Deu.27:12#8	N-DSN	Γαριζίν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Deu.27:12#8	N-DSN	Γαριζείν		0.80	
 Deu.27:12#12	N-NSM	Συμεών		0.80	
 Deu.27:12#13	N-NSM	Λευΐ		0.80	
 Deu.27:12#14	N-NSM	Ἰούδας		0.80	
@@ -256,7 +256,7 @@ Deu.27:18#4	A-ASM	τυφλός		0.80
 Deu.27:19#4	V-AAS-3S	ἐκκλίνω	unsure	0.50	model: unsure
 Deu.27:19#8	A-GSM	ὀρφανός		0.80	
 Deu.27:20#8	P-GSM	αὐτός		0.80	
-Deu.27:20#11	N-ASN	συγκάλυμμα	guess	0.40	guess: the model answered with no candidates
+Deu.27:20#11	N-ASN	συγκάλυμμα		0.80	
 Deu.27:20#14	P-GSM	αὐτός		0.80	
 Deu.27:22#9	P-GSM	αὐτός		0.80	
 Deu.27:23#6	P-GSM	αὐτός		0.80	
@@ -276,7 +276,7 @@ Deu.28:4#7	T-NPN	ὁ		0.80
 Deu.28:4#8	N-NPN	βουκόλιον		0.80	
 Deu.28:4#13	T-NPN	ὁ		0.80	
 Deu.28:4#14	N-NPN	ποίμνιον		0.80	
-Deu.28:5#1	V-RPP-NPF	εὐλογέω	guess	0.40	guess: the model answered with no candidates
+Deu.28:5#1	V-RPP-NPF	εὐλογέω		0.80	
 Deu.28:5#6	T-NPN	ὁ		0.80	
 Deu.28:5#7	N-NPN	ἐγκατάλειμμα	guess	0.40	guess: the model answered with no candidates
 Deu.28:6#4	T-DSN	ὁ		0.80	
@@ -340,7 +340,7 @@ Deu.28:20#23	V-AAS-3S	ἐξολεθρεύω		0.80
 Deu.28:20#33	T-APN	ὁ		0.80	
 Deu.28:20#34	A-APN	πονηρός		0.80	
 Deu.28:20#35	N-APN	ἐπιτήδευμα		0.80	
-Deu.28:20#38	V-2AAI-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Deu.28:20#38	V-2AAI-2S	ἐγκαταλείπω		0.80	
 Deu.28:21#1	V-AAO-3S	προσκολλάω		0.80	
 Deu.28:21#9	V-AAS-3S	ἐξαναλίσκω		0.80	
 Deu.28:21#16	V-PNI-2S	εἰσπορεύω		0.80	

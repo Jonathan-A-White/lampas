@@ -218,7 +218,7 @@ Num.28:18#12	A-ASN	λατρευτός		0.80
 Num.28:19#2	V-FAI-2P	προσάγω		0.80	
 Num.28:19#3	N-APN	ὁλοκαύτωμα		0.80	
 Num.28:19#4	N-APN	κάρπωμα		0.80	
-Num.28:19#14	A-NUI	ἑπτά	guess	0.40	guess: the model answered with no candidates
+Num.28:19#14	A-NUI	ἑπτά		0.80	
 Num.28:20#3	P-GPM	αὐτός	unsure	0.50	model: unsure
 Num.28:20#4	N-NSF	σεμίδαλις		0.80	
 Num.28:20#5	V-RPP-NSF	ἀνά-ποιέω		0.80	
@@ -283,7 +283,7 @@ Num.29:1#14	N-ASN	ἔργον		0.80
 Num.29:1#15	A-ASN	λατρευτός		0.80	
 Num.29:1#19	N-GSF	σημασία		0.80	
 Num.29:2#3	N-APN	ὁλοκαύτωμα		0.80	
-Num.29:2#16	A-NUI	ἑπτά	guess	0.40	guess: the model answered with no candidates
+Num.29:2#16	A-NUI	ἑπτά		0.80	
 Num.29:3#3	P-GPM	αὐτός		0.80	
 Num.29:3#4	N-NSF	σεμίδαλις		0.80	
 Num.29:3#5	V-RPP-NSF	ἀνά-ποιέω		0.80	
@@ -304,7 +304,7 @@ Num.29:6#16	N-APN	ὁλοκαύτωμα	unsure	0.50	model: unsure
 Num.29:6#18	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:6#22	P-GPN	αὐτός		0.80	
 Num.29:6#26	P-GPN	αὐτός	unsure	0.50	model: unsure
-Num.29:6#29	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:6#29	N-ASF	σύγκρισις		0.80	
 Num.29:6#30	P-GPN	αὐτός	unsure	0.50	model: unsure
 Num.29:7#6	D-GSM	οὗτος		0.80	
 Num.29:7#7	A-NSF	ἐπίκλητος		0.80	
@@ -328,7 +328,7 @@ Num.29:11#8	V-ADN	ἐξιλάσκομαι		0.80
 Num.29:11#11	PREP	πλήν		0.80	
 Num.29:11#12	T-ASN	ὁ		0.80	
 Num.29:11#23	A-GSN	πᾶς	unsure	0.50	model: unsure
-Num.29:11#33	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:11#33	N-ASF	σύγκρισις		0.80	
 Num.29:11#37	N-ASN	κάρπωμα		0.80	
 Num.29:12#9	D-GSM	οὗτος		0.80	
 Num.29:12#10	A-NSF	ἐπίκλητος		0.80	
@@ -358,12 +358,12 @@ Num.29:16#13	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:16#16	P-GPM	αὐτός		0.80	
 Num.29:16#20	P-GPM	αὐτός		0.80	
 Num.29:17#7	A-NUI	δώδεκα	guess	0.40	guess: the model chose outside the candidates
-Num.29:17#9	A-NUI	δύο	guess	0.40	guess: the model answered with no candidates
+Num.29:17#9	A-NUI	δύο		0.80	
 Num.29:17#12	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
 Num.29:18#3	P-GPM	αὐτός		0.80	
 Num.29:18#7	P-GPM	αὐτός		0.80	
 Num.29:18#18	P-GPM	αὐτός		0.80	
-Num.29:18#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:18#21	N-ASF	σύγκρισις		0.80	
 Num.29:18#22	P-GPM	αὐτός		0.80	
 Num.29:19#4	N-GPF	αἴξ		0.80	
 Num.29:19#7	N-GSF	ἁμαρτία		0.80	
@@ -375,7 +375,7 @@ Num.29:20#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:21#3	P-GPM	αὐτός		0.80	
 Num.29:21#7	P-GPM	αὐτός		0.80	
 Num.29:21#18	P-GPM	αὐτός		0.80	
-Num.29:21#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:21#21	N-ASF	σύγκρισις		0.80	
 Num.29:21#22	P-GPM	αὐτός		0.80	
 Num.29:22#4	N-GPF	αἴξ		0.80	
 Num.29:22#7	N-GSF	ἁμαρτία		0.80	
@@ -387,7 +387,7 @@ Num.29:23#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:24#3	P-GPM	αὐτός		0.80	
 Num.29:24#7	P-GPM	αὐτός		0.80	
 Num.29:24#18	P-GPM	αὐτός		0.80	
-Num.29:24#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:24#21	N-ASF	σύγκρισις		0.80	
 Num.29:24#22	P-GPM	αὐτός		0.80	
 Num.29:25#4	N-GPF	αἴξ		0.80	
 Num.29:25#7	N-GSF	ἁμαρτία		0.80	
@@ -395,12 +395,12 @@ Num.29:25#8	PREP	πλήν		0.80
 Num.29:25#13	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:25#16	P-GPM	αὐτός		0.80	
 Num.29:25#20	P-GPM	αὐτός		0.80	
-Num.29:26#8	A-NUI	δύο	guess	0.40	guess: the model answered with no candidates
+Num.29:26#8	A-NUI	δύο		0.80	
 Num.29:26#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
 Num.29:27#3	P-GPM	αὐτός		0.80	
 Num.29:27#7	P-GPM	αὐτός		0.80	
 Num.29:27#18	P-GPM	αὐτός		0.80	
-Num.29:27#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:27#21	N-ASF	σύγκρισις		0.80	
 Num.29:27#22	P-GPM	αὐτός		0.80	
 Num.29:28#4	N-GPF	αἴξ		0.80	
 Num.29:28#7	N-GSF	ἁμαρτία		0.80	
@@ -412,7 +412,7 @@ Num.29:29#12	A-NPM	τέσσαρες	unsure	0.50	model: unsure
 Num.29:30#3	P-GPM	αὐτός		0.80	
 Num.29:30#7	P-GPM	αὐτός		0.80	
 Num.29:30#18	P-GPM	αὐτός		0.80	
-Num.29:30#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:30#21	N-ASF	σύγκρισις		0.80	
 Num.29:30#22	P-GPM	αὐτός		0.80	
 Num.29:31#4	N-GPF	αἴξ		0.80	
 Num.29:31#7	N-GSF	ἁμαρτία		0.80	
@@ -424,7 +424,7 @@ Num.29:32#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:33#3	P-GPM	αὐτός		0.80	
 Num.29:33#7	P-GPM	αὐτός		0.80	
 Num.29:33#18	P-GPM	αὐτός		0.80	
-Num.29:33#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:33#21	N-ASF	σύγκρισις		0.80	
 Num.29:33#22	P-GPM	αὐτός		0.80	
 Num.29:34#4	N-GPF	αἴξ		0.80	
 Num.29:34#7	N-GSF	ἁμαρτία		0.80	
@@ -442,7 +442,7 @@ Num.29:36#7	N-APN	κάρπωμα		0.80
 Num.29:37#3	P-GPM	αὐτός		0.80	
 Num.29:37#7	P-GPM	αὐτός		0.80	
 Num.29:37#18	P-GPM	αὐτός		0.80	
-Num.29:37#21	N-ASF	σύγκρισις	guess	0.40	guess: the model answered with no candidates
+Num.29:37#21	N-ASF	σύγκρισις		0.80	
 Num.29:37#22	P-GPM	αὐτός		0.80	
 Num.29:38#4	N-GPF	αἴξ		0.80	
 Num.29:38#7	N-GSF	ἁμαρτία		0.80	
@@ -528,7 +528,7 @@ Num.31:1#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80
 Num.31:2#1	V-PAM-2S	ἐκδικέω		0.80	
 Num.31:2#5	N-GSM	Ἰσραήλ		0.80	
 Num.31:2#7	T-GPM	ὁ		0.80	
-Num.31:2#8	N-GPM	Μαδιανείτης	guess	0.40	guess: the model answered with no candidates
+Num.31:2#8	N-GPM	Μαδιανείτης		0.80	
 Num.31:2#10	A-ASN	ἔσχατος		0.80	
 Num.31:3#12	V-AMN	παρατάσσω		0.80	
 Num.31:3#16	N-ASM	Μαδιάν	unsure	0.50	model: unsure
@@ -575,7 +575,7 @@ Num.31:9#12	N-APN	κτῆνος		0.80
 Num.31:9#13	P-GPM	αὐτός		0.80	
 Num.31:9#15	A-APN	πᾶς		0.80	
 Num.31:9#16	T-APN	ὁ		0.80	
-Num.31:9#17	A-APN	ἔγκτητος	guess	0.40	guess: the model answered with no candidates
+Num.31:9#17	A-APN	ἔγκτητος		0.80	
 Num.31:9#18	P-GPM	αὐτός		0.80	
 Num.31:9#22	P-GPM	αὐτός		0.80	
 Num.31:10#5	P-GPM	αὐτός		0.80	
@@ -705,7 +705,7 @@ Num.31:38#2	N-NPM	βοῦς	unsure	0.50	model: unsure
 Num.31:38#8	T-NSN	ὁ		0.80	
 Num.31:38#9	N-NSN	τέλος		0.80	
 Num.31:39#2	N-NPM	ὄνος		0.80	
-Num.31:39#6	A-NPM	πεντακόσιοι	guess	0.40	guess: the model answered with no candidates
+Num.31:39#6	A-NPM	πεντακόσιοι		0.80	
 Num.31:39#8	T-NSN	ὁ		0.80	
 Num.31:39#9	N-NSN	τέλος		0.80	
 Num.31:40#4	A-NUI	ἑκκαίδεκα	guess	0.40	guess: the model chose outside the candidates

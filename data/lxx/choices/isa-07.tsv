@@ -127,7 +127,7 @@ Isa.43:2#21	V-APS-2S	κατακαίω		0.80
 Isa.43:3#9	N-GSM	Ἰσραήλ		0.80	
 Isa.43:3#15	N-ASN	ἄλλαγμα		0.80	
 Isa.43:3#18	N-ASF	Αἰθιοπία		0.80	
-Isa.43:3#20	N-ASF	Σοήνη	guess	0.40	guess: the model answered with no candidates
+Isa.43:3#20	N-ASF	Σοήνη		0.80	
 Isa.43:4#2	ADV	οὗ		0.80	
 Isa.43:4#5	PREP	ἐναντίον		0.80	
 Isa.43:4#6	P-1GS	ἐγώ		0.80	
@@ -201,7 +201,7 @@ Isa.43:22#5	N-VSM	Ἰακώβ		0.80
 Isa.43:22#7	V-AAN	κοπιάω		0.80	
 Isa.43:22#10	N-VSM	Ἰσραήλ		0.80	
 Isa.43:23#3	N-APN	πρόβατον	unsure	0.50	model: unsure
-Isa.43:23#16	A-ASM	ἔγκοπος	guess	0.40	guess: the model answered with no candidates
+Isa.43:23#16	A-ASM	ἔγκοπος		0.80	
 Isa.43:24#2	V-ADI-2S	κτάομαι		0.80	
 Isa.43:24#5	N-ASN	θυσίασμα		0.80	
 Isa.43:24#7	T-ASN	ὁ		0.80	
@@ -540,7 +540,7 @@ Isa.46:2#3	V-PAP-DSM	πεινάω		0.80
 Isa.46:2#5	V-PAP-DSM	ἰσχύω		0.80	
 Isa.46:2#7	R-NPM	ὅς, ἥ		0.80	
 Isa.46:2#15	N-NPM	αἰχμάλωτος		0.80	
-Isa.46:2#16	V-API-3P	ἄγω	guess	0.40	guess: the model chose outside the candidates
+Isa.46:2#16	V-API-3P	ἄγω		0.80	
 Isa.46:3#1	V-PAM-2P	ἀκούω		0.80	
 Isa.46:3#3	N-VSM	οἶκος		0.80	
 Isa.46:3#4	T-GSM	ὁ		0.80	

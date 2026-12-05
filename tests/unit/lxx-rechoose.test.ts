@@ -235,9 +235,9 @@ describe('lxx:rechoose leaves a row whose reading only the Morpheus cache offers
 });
 
 const real = lxxRealData();
-const BOOKS = ['gen', '1sa', 'jos', 'psa', 'exo'];
+const BOOKS = ['gen', '1sa', 'jos', 'psa', 'exo', 'isa', 'num', 'deu', 'jdg', 'lev'];
 
-describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms and Exodus hold no guess row the listing now offers', () => {
+describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms, Exodus, Isaiah, Numbers, Deuteronomy, Judges and Leviticus hold no guess row the listing now offers', () => {
   let input: DeriveInput;
   beforeAll(async () => {
     input = await loadInput(real.rawDir);
@@ -266,7 +266,8 @@ describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms and Exodus hold no
   };
 
   it('counts none, under the lemma written or under another spelling of it, once the model\'s own guesses are set aside', () => {
-    expect(countsOf(BOOKS)).toEqual({ gen: [0, 0, 0], '1sa': [0, 0, 0], jos: [0, 0, 0], psa: [0, 0, 0], exo: [0, 0, 0] });
+    const none: [number, number, number] = [0, 0, 0];
+    expect(countsOf(BOOKS)).toEqual({ gen: none, '1sa': none, jos: none, psa: none, exo: none, isa: none, num: none, deu: none, jdg: none, lev: none });
   }, 20 * HOOK_TIMEOUT_MS);
 
   it('has no guess row whose parsing a candidate offers under another lemma that a person has not checked (ἥκατε is ἥκω, not ἵημι)', () => {

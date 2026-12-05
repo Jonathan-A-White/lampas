@@ -66,7 +66,7 @@ Num.1:14#3	N-NSM	Ἐλεισάφ		0.80
 Num.1:14#5	N-GSM	Ῥαγουήλ		0.80	
 Num.1:15#1	T-GPM	ὁ		0.80	
 Num.1:15#2	N-GSM	Νεφθαλεί		0.80	
-Num.1:15#3	N-NSM	Ἀχειρέ	guess	0.40	guess: the model answered with no candidates
+Num.1:15#3	N-NSM	Ἀχειρέ		0.80	
 Num.1:15#5	N-GSM	Αἰνάν		0.80	
 Num.1:16#2	A-NPM	ἐπίκλητος		0.80	
 Num.1:16#5	N-NPM	ἄρχων		0.80	
@@ -105,7 +105,7 @@ Num.1:20#26	A-APN	ἀρσενικός		0.80
 Num.1:20#28	A-GSM	εἰκοσαετής		0.80	
 Num.1:21#3	P-GPM	αὐτός		0.80	
 Num.1:21#7	N-GSM	Ῥουβήν		0.80	
-Num.1:21#13	A-NPM	πεντακόσιοι	guess	0.40	guess: the model answered with no candidates
+Num.1:21#13	A-NPM	πεντακόσιοι		0.80	
 Num.1:22#3	N-GSM	Συμεών		0.80	
 Num.1:22#5	N-APF	συγγένεια	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.1:22#6	P-GPM	αὐτός		0.80	
@@ -300,7 +300,7 @@ Num.1:52#5	N-GSM	Ἰσραήλ		0.80
 Num.1:52#9	F-3GSM	ἑαυτοῦ		0.80	
 Num.1:52#15	F-3GSM	ἑαυτοῦ		0.80	
 Num.1:52#19	P-GPM	αὐτός		0.80	
-Num.1:53#4	V-2AAM-3P	παρεμβάλλω	guess	0.40	guess: the model answered with no candidates
+Num.1:53#4	V-2AAM-3P	παρεμβάλλω		0.80	
 Num.1:53#5	PREP	ἐναντίον		0.80	
 Num.1:53#15	N-NSN	ἁμάρτημα		0.80	
 Num.1:53#18	N-GSM	Ἰσραήλ		0.80	
@@ -318,7 +318,7 @@ Num.2:2#5	N-ASN	τάγμα		0.80
 Num.2:2#7	N-APF	σημεία		0.80	
 Num.2:2#10	N-GPF	πατριά		0.80	
 Num.2:2#11	P-GPM	αὐτός		0.80	
-Num.2:2#12	V-2AAM-3P	παρεμβάλλω	guess	0.40	guess: the model answered with no candidates
+Num.2:2#12	V-2AAM-3P	παρεμβάλλω		0.80	
 Num.2:2#15	N-GSM	Ἰσραήλ		0.80	
 Num.2:2#16	A-NPM	ἐναντίος		0.80	
 Num.2:2#25	N-GSM	Ἰσραήλ		0.80	
@@ -442,7 +442,7 @@ Num.2:28#10	A-NPM	πεντακόσιοι		0.80
 Num.2:29#4	V-PMP-NPM	ἔχω		0.80	
 Num.2:29#6	N-GSM	Νεφθαλεί		0.80	
 Num.2:29#12	N-GSM	Νεφθαλεί		0.80	
-Num.2:29#13	N-NSM	Ἀχειρέ	guess	0.40	guess: the model answered with no candidates
+Num.2:29#13	N-NSM	Ἀχειρέ		0.80	
 Num.2:29#15	N-GSM	Αἰνάν		0.80	
 Num.2:30#2	P-GSM	αὐτός		0.80	
 Num.2:30#4	V-RPP-NPM	ἐπισκέπτομαι	unsure	0.50	model: unsure
@@ -450,7 +450,7 @@ Num.2:30#5	A-NPF	τρεῖς, τρία	unsure	0.50	model: unsure
 Num.2:30#10	A-NPM	τετρακόσιοι		0.80	
 Num.2:31#3	V-RPP-NPM	ἐπισκέπτομαι	unsure	0.50	model: unsure
 Num.2:31#6	N-GSM	Δάν		0.80	
-Num.2:31#9	A-NUI	πεντήκοντα	guess	0.40	guess: the model answered with no candidates
+Num.2:31#9	A-NUI	πεντήκοντα		0.80	
 Num.2:31#17	N-ASN	τάγμα		0.80	
 Num.2:31#18	P-GPM	αὐτός		0.80	
 Num.2:32#6	N-GSM	Ἰσραήλ		0.80	
@@ -570,7 +570,7 @@ Num.3:16#6	N-NSM	Ἀαρών		0.80
 Num.3:16#13	P-DPM	αὐτός		0.80	
 Num.3:17#6	N-GSM	Λευΐ		0.80	
 Num.3:17#9	P-GPM	αὐτός		0.80	
-Num.3:17#10	N-NSM	Γεδσών	guess	0.40	guess: the model answered with no candidates
+Num.3:17#10	N-NSM	Γεδσών		0.80	
 Num.3:17#11	N-NSM	Καάθ		0.80	
 Num.3:17#13	N-NSM	Μεραρεί		0.80	
 Num.3:18#2	D-NPN	οὗτος		0.80	
@@ -578,17 +578,17 @@ Num.3:18#3	T-NPN	ὁ		0.80
 Num.3:18#4	N-NPN	ὄνομα		0.80	
 Num.3:18#7	N-GSM	Γεδσών		0.80	
 Num.3:18#10	P-GPM	αὐτός		0.80	
-Num.3:18#11	N-NSM	Λοβενεί	guess	0.40	guess: the model answered with no candidates
+Num.3:18#11	N-NSM	Λοβενεί		0.80	
 Num.3:18#13	N-NSM	Σεμεΐ		0.80	
 Num.3:19#3	N-GSM	Καάθ		0.80	
 Num.3:19#6	P-GPM	αὐτός		0.80	
-Num.3:19#7	N-NSM	Ἀμράμ	guess	0.40	guess: the model answered with no candidates
+Num.3:19#7	N-NSM	Ἀμράμ		0.80	
 Num.3:19#9	N-NSM	Ἰσσαάρ		0.80	
 Num.3:19#10	N-NSM	Χεβρών		0.80	
 Num.3:19#12	N-NSM	Ὀζειήλ		0.80	
 Num.3:20#3	N-GSM	Μεραρεί		0.80	
 Num.3:20#6	P-GPM	αὐτός		0.80	
-Num.3:20#7	N-NSM	Μοολεί	guess	0.40	guess: the model answered with no candidates
+Num.3:20#7	N-NSM	Μοολεί		0.80	
 Num.3:20#9	N-NSM	Ὀμουσεί		0.80	
 Num.3:20#12	N-NPM	δῆμος		0.80	
 Num.3:20#13	T-GPM	ὁ		0.80	
@@ -632,10 +632,10 @@ Num.3:26#21	A-GPN	πᾶς		0.80
 Num.3:26#24	P-GSM	αὐτός	unsure	0.50	model: unsure
 Num.3:27#1	T-DSM	ὁ		0.80	
 Num.3:27#2	N-DSM	Καάθ		0.80	
-Num.3:27#5	N-NSM	Ἀμραμείς	guess	0.40	guess: the model answered with no candidates
-Num.3:27#9	N-NSM	Σαριείς	guess	0.40	guess: the model answered with no candidates
-Num.3:27#13	N-NSM	Χεβρωνείς	guess	0.40	guess: the model answered with no candidates
-Num.3:27#17	N-NSM	Ὀζειηλείς	guess	0.40	guess: the model answered with no candidates
+Num.3:27#5	N-NSM	Ἀμραμείς		0.80	
+Num.3:27#9	N-NSM	Σαριείς		0.80	
+Num.3:27#13	N-NSM	Χεβρωνείς		0.80	
+Num.3:27#17	N-NSM	Ὀζειηλείς		0.80	
 Num.3:27#20	N-NPM	δῆμος		0.80	
 Num.3:27#21	T-GSM	ὁ		0.80	
 Num.3:27#22	N-GSM	Καάθ		0.80	

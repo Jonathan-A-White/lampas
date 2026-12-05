@@ -11,7 +11,7 @@ Num.32:2#5	N-GSM	Ῥουβήν		0.80
 Num.32:2#9	N-GSM	Γάδ		0.80	
 Num.32:2#12	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Num.32:2#15	N-ASM	Ἐλεάζαρ		0.80	
-Num.32:3#1	N-NSF	Ἀταρώθ	guess	0.40	guess: the model answered with no candidates
+Num.32:3#1	N-NSF	Ἀταρώθ		0.80	
 Num.32:3#3	N-NSF	Δαιβών		0.80	
 Num.32:3#5	N-NSF	Ἰαζήρ		0.80	
 Num.32:3#7	N-NSF	Ναμβρά		0.80	
@@ -270,9 +270,9 @@ Num.33:13#6	V-2AAI-3P	παρεμβάλλω		0.80
 Num.33:13#8	N-DSF	Αἰλείμ		0.80	
 Num.33:14#4	N-GSF	Αἰλείμ		0.80	
 Num.33:14#6	V-2AAI-3P	παρεμβάλλω		0.80	
-Num.33:14#8	N-DSF	Ῥαφιδείν	guess	0.40	guess: the model answered with no candidates
+Num.33:14#8	N-DSF	Ῥαφιδείν		0.80	
 Num.33:14#12	N-NSN	ὕδωρ, ὕδατος		0.80	
-Num.33:15#4	N-GSF	Ῥαφιδείν	guess	0.40	guess: the model answered with no candidates
+Num.33:15#4	N-GSF	Ῥαφιδείν		0.80	
 Num.33:15#6	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:15#10	N-GSN	Σινᾶ	unsure	0.50	model: unsure
 Num.33:16#6	N-GSN	Σινᾶ	unsure	0.50	model: unsure
@@ -360,7 +360,7 @@ Num.33:38#13	T-DSN	ὁ		0.80
 Num.33:38#14	A-DSN	τεσσαρακοστός		0.80	
 Num.33:38#20	N-GSM	Ἰσραήλ		0.80	
 Num.33:39#2	N-NSM	Ἀαρών		0.80	
-Num.33:39#4	A-GPN	τρεῖς, τρία	guess	0.40	guess: the model chose outside the candidates
+Num.33:39#4	A-GPN	τρεῖς, τρία		0.80	
 Num.33:39#10	CONJ	ὅτε		0.80	
 Num.33:39#11	V-IAI-3S	ἀποθνήσκω		0.80	
 Num.33:39#13	N-DSN	Ὣρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
@@ -471,7 +471,7 @@ Num.34:3#19	N-NPN	ὅριον		0.80
 Num.34:4#4	T-NPN	ὁ		0.80	
 Num.34:4#5	N-NPN	ὅριον		0.80	
 Num.34:4#7	N-GSM	λίψ		0.80	
-Num.34:4#10	N-GSF	Ἀκραβείν	guess	0.40	guess: the model answered with no candidates
+Num.34:4#10	N-GSF	Ἀκραβείν		0.80	
 Num.34:4#13	N-ASF	Ἐννάκ		0.80	
 Num.34:4#18	P-GSN	αὐτός	unsure	0.50	model: unsure
 Num.34:4#21	N-GSF	Καδής		0.80	

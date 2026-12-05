@@ -64,7 +64,7 @@ Isa.22:14#19	V-2AAS-2P	ἀποθνήσκω		0.80
 Isa.22:15#1	D-APN	ὅδε, ἥδε		0.80	
 Isa.22:15#7	T-ASN	ὁ		0.80	
 Isa.22:15#8	N-ASN	παστοφόριον		0.80	
-Isa.22:15#10	N-ASM	Σόμνας	guess	0.40	guess: the model answered with no candidates
+Isa.22:15#10	N-ASM	Σόμνας		0.80	
 Isa.22:15#15	P-DSM	αὐτός		0.80	
 Isa.22:16#1	I-NSN	τίς	unsure	0.50	model: unsure
 Isa.22:16#5	I-NSN	τίς		0.80	
@@ -233,7 +233,7 @@ Isa.24:13#2	A-NPN	πᾶς		0.80
 Isa.24:13#8	A-DSN	μέσος		0.80	
 Isa.24:13#14	X-NSM	τις		0.80	
 Isa.24:13#15	V-ADS-3S	καλαμάομαι	unsure	0.50	model: unsure
-Isa.24:13#18	V-FDI-3P	καλαμάομαι	guess	0.40	guess: the model answered with no candidates
+Isa.24:13#18	V-FDI-3P	καλαμάομαι		0.80	
 Isa.24:13#22	V-AMS-3S	παύω		0.80	
 Isa.24:14#2	N-DSF	βοή		0.80	
 Isa.24:14#15	V-FPI-3S	ταράσσω		0.80	
@@ -335,7 +335,7 @@ Isa.25:9#23	V-FPI-1P	εὐφραίνω		0.80
 Isa.25:10#6	T-ASN	ὁ		0.80	
 Isa.25:10#7	N-ASN	ὄρος		0.80	
 Isa.25:10#8	D-ASN	οὗτος		0.80	
-Isa.25:10#12	N-NSF	Μωαβεῖτις	guess	0.40	guess: the model answered with no candidates
+Isa.25:10#12	N-NSF	Μωαβεῖτις		0.80	
 Isa.25:10#15	V-PAI-3P	πατέω		0.80	
 Isa.25:11#2	V-FAI-3S	ἀνίημι		0.80	
 Isa.25:11#5	P-GSM	αὐτός		0.80	
@@ -505,7 +505,7 @@ Isa.28:1#10	N-NSN	ἄνθος	unsure	0.50	model: unsure
 Isa.28:1#11	T-NSN	ὁ		0.80	
 Isa.28:1#12	V-2AAP-NSN	ἐκπίπτω		0.80	
 Isa.28:1#21	T-GSN	ὁ		0.80	
-Isa.28:1#22	A-GSN	παχύς	guess	0.40	guess: the model answered with no candidates
+Isa.28:1#22	A-GSN	παχύς		0.80	
 Isa.28:2#2	A-NSN	ἰσχυρός		0.80	
 Isa.28:2#4	A-NSN	σκληρός		0.80	
 Isa.28:2#10	V-PPP-NSF	καταφέρω		0.80	
@@ -544,7 +544,7 @@ Isa.28:9#2	V-AAI-1P	ἀναγγέλλω		0.80
 Isa.28:9#3	A-APN	κακός		0.80	
 Isa.28:9#5	I-DSM	τίς	unsure	0.50	model: unsure
 Isa.28:9#6	V-AAI-1P	ἀναγγέλλω		0.80	
-Isa.28:9#9	V-RPP-NPM	ἀπογαλακτίζω	guess	0.40	guess: the model chose outside the candidates
+Isa.28:9#9	V-RPP-NPM	ἀπογαλακτίζω		0.80	
 Isa.28:9#13	V-RPP-NPM	ἀποσπάω	guess	0.40	guess: the model answered with no candidates
 Isa.28:10#9	A-ASN	μικρός		0.80	
 Isa.28:10#11	A-ASN	μικρός		0.80	

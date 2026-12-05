@@ -189,7 +189,7 @@ Deu.1:43#17	T-ASN	ὁ		0.80
 Deu.1:43#18	N-ASN	ὄρος		0.80	
 Deu.1:44#10	D-DSN	ἐκεῖνος		0.80	
 Deu.1:44#15	V-AAI-3P	καταδιώκω		0.80	
-Deu.1:44#19	V-AAO-3P	ποιέω	guess	0.40	guess: the model answered with no candidates
+Deu.1:44#19	V-AAO-3P	ποιέω		0.80	
 Deu.1:44#20	T-NPF	ὁ		0.80	
 Deu.1:44#21	N-NPF	μέλισσα		0.80	
 Deu.1:44#23	V-IAI-3P	τιτρώσκω		0.80	
@@ -265,12 +265,12 @@ Deu.2:10#10	A-NSN	πολύς		0.80
 Deu.2:10#15	N-NPM	Ἐνακείμ	guess	0.40	guess: the model chose outside the candidates
 Deu.2:11#1	N-NPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
 Deu.2:11#7	N-NPM	Ἐνακείμ	guess	0.40	guess: the model chose outside the candidates
-Deu.2:11#10	N-NPM	Μωαβείτης	guess	0.40	guess: the model answered with no candidates
+Deu.2:11#10	N-NPM	Μωαβείτης		0.80	
 Deu.2:11#11	V-PAI-3P	ἐπονομάζω		0.80	
 Deu.2:11#13	N-APM	Ὀμμείν	guess	0.40	guess: the model answered with no candidates
 Deu.2:12#3	N-DSN	Σηείρ		0.80	
 Deu.2:12#4	V-INI-3S	ἐγκάθημαι		0.80	
-Deu.2:12#6	N-NSM	Χορραῖος	guess	0.40	guess: the model answered with no candidates
+Deu.2:12#6	N-NSM	Χορραῖος		0.80	
 Deu.2:12#7	ADV-C	πρότερον		0.80	
 Deu.2:12#10	N-GSM	Ἠσαῦ		0.80	
 Deu.2:12#14	V-AAI-3P	ἐκτρίβω		0.80	
@@ -320,7 +320,7 @@ Deu.2:20#2	N-GPM	Ῥαφαείν	guess	0.40	guess: the model answered with no ca
 Deu.2:20#10	N-NPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
 Deu.2:20#11	T-ASN	ὁ		0.80	
 Deu.2:20#12	A-ASN-C	πρότερος		0.80	
-Deu.2:20#15	N-NPM	Ἀμμανείτης	guess	0.40	guess: the model chose outside the candidates
+Deu.2:20#15	N-NPM	Ἀμμανείτης		0.80	
 Deu.2:20#16	V-PAI-3P	ὀνομάζω		0.80	
 Deu.2:20#18	N-APM	Ζοχομείν	guess	0.40	guess: the model answered with no candidates
 Deu.2:21#1	N-NSN	ἔθνος		0.80	
@@ -336,7 +336,7 @@ Deu.2:22#6	T-DPM	ὁ		0.80
 Deu.2:22#7	V-PAP-DPM	κατοικέω		0.80	
 Deu.2:22#9	N-DSN	Σηείρ		0.80	
 Deu.2:22#12	V-AAI-3P	ἐκτρίβω		0.80	
-Deu.2:22#14	N-ASM	Χορραῖος	guess	0.40	guess: the model answered with no candidates
+Deu.2:22#14	N-ASM	Χορραῖος		0.80	
 Deu.2:22#17	P-GPM	αὐτός		0.80	
 Deu.2:22#22	PREP	ἀντί		0.80	
 Deu.2:22#23	P-GPM	αὐτός		0.80	
@@ -377,7 +377,7 @@ Deu.2:28#14	CONJ	πλήν		0.80
 Deu.2:28#16	V-FDI-1S	παρέρχομαι		0.80	
 Deu.2:29#6	N-GSM	Ἠσαῦ		0.80	
 Deu.2:29#10	N-DSN	Σηείρ		0.80	
-Deu.2:29#13	N-NPM	Μωαβείτης	guess	0.40	guess: the model answered with no candidates
+Deu.2:29#13	N-NPM	Μωαβείτης		0.80	
 Deu.2:29#17	N-DSF	Ἀροήρ		0.80	
 Deu.2:29#19	V-2AAS-1S	παρέρχομαι		0.80	
 Deu.2:30#4	N-NSM	Σηών		0.80	

@@ -288,7 +288,7 @@ Isa.58:5#15	V-AAS-2S	κάμπτω		0.80
 Isa.58:5#25	V-AMS-2S	ὑποστρώννυμι	guess	0.40	guess: the model answered with no candidates
 Isa.58:5#28	V-FAI-2P	καλέω		0.80	
 Isa.58:6#14	N-APF	στραγγαλιά		0.80	
-Isa.58:6#23	N-ASF	συγγραφή	guess	0.40	guess: the model answered with no candidates
+Isa.58:6#23	N-ASF	συγγραφή		0.80	
 Isa.58:6#24	A-ASF	ἄδικος		0.80	
 Isa.58:6#25	V-PAM-2S	διασπάω		0.80	
 Isa.58:7#2	V-PAP-DSM	πεινάω		0.80	
@@ -513,7 +513,7 @@ Isa.60:7#16	N-ASN	θυσιαστήριον		0.80
 Isa.60:7#24	V-FPI-3S	δοξάζω		0.80	
 Isa.60:8#2	D-NPM	ὅδε, ἥδε	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.60:9#6	N-NPN	πλοῖον		0.80	
-Isa.60:9#7	N-GSM	Θαρσείς	guess	0.40	guess: the model chose outside the candidates
+Isa.60:9#7	N-GSM	Θαρσείς		0.80	
 Isa.60:9#9	A-DPM	πρῶτος	unsure	0.50	model: unsure
 Isa.60:9#11	T-APN	ὁ		0.80	
 Isa.60:9#12	N-APN	τέκνον		0.80	

@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 284,373 words of the shipped chapters, 1012 distinct parsing codes (108 of the gaps below are in no chapter of the New Testament).
 * **257 codes have a table but no cell for the form** (2,982 words), 90 have a cell in another table than the one the word sheet shows (8,150 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (72,502 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 2115 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 2111 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -575,7 +575,7 @@ None.
 | Ἰάφεθ | 9 | Ἰάφεθ, (Ἰάφεθ) Gen 7:13 |
 | Καϊνάν | 9 | Καινὰν (Καϊνάν) Gen 5:12 |
 
-…and 1965 more.
+…and 1961 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 

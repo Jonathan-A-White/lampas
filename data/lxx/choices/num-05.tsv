@@ -118,7 +118,7 @@ Num.15:28#12	ADV	ἀκουσίως		0.80
 Num.15:28#15	V-ADN	ἐξιλάσκομαι		0.80	
 Num.15:28#17	P-GSM	αὐτός		0.80	
 Num.15:29#1	T-DSM	ὁ		0.80	
-Num.15:29#2	A-DSM	ἐγχώριος	guess	0.40	guess: the model answered with no candidates
+Num.15:29#2	A-DSM	ἐγχώριος		0.80	
 Num.15:29#5	N-GSM	Ἰσραήλ		0.80	
 Num.15:29#10	V-PNP-DSM	πρόσκειμαι		0.80	
 Num.15:29#12	P-DPM	αὐτός		0.80	
@@ -187,7 +187,7 @@ Num.16:2#6	N-NPM	ἀνήρ		0.80
 Num.16:2#9	N-GSM	Ἰσραήλ		0.80	
 Num.16:2#12	A-NPM	διακόσιοι		0.80	
 Num.16:2#13	N-NPM	ἀρχηγός		0.80	
-Num.16:2#15	A-NPM	σύγκλητος	guess	0.40	guess: the model answered with no candidates
+Num.16:2#15	A-NPM	σύγκλητος		0.80	
 Num.16:2#18	N-NPM	ἀνήρ		0.80	
 Num.16:2#19	A-NPM	ὀνομαστός		0.80	
 Num.16:3#2	PREP	ὀπίσω		0.80	
@@ -533,7 +533,7 @@ Num.18:1#5	N-ASM	Ἀαρών		0.80
 Num.18:1#20	T-GPN	ὁ		0.80	
 Num.18:1#21	A-GPN	ἅγιος		0.80	
 Num.18:2#6	N-GSM	Λευΐ		0.80	
-Num.18:2#11	V-2AMM-2S	προσάγω	guess	0.40	guess: the model chose outside the candidates
+Num.18:2#11	V-2AMM-2S	προσάγω		0.80	
 Num.18:2#15	V-APM-3P	προστίθημι		0.80	
 Num.18:3#2	V-FMI-3P	φυλάσσω		0.80	
 Num.18:3#11	CONJ	πλήν		0.80	
