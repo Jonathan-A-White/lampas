@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.520
+_2026-12-05_
+- Fixed: 246 words in the Septuagint's Joshua, Psalms and Exodus that were drawn as guesses are now drawn as sure (4 take the Septuagint's own spelling of a name).
+
 ## 0.7.518
 _2026-12-05_
 - Fixed: 448 words in the Septuagint's Genesis and 1 Samuel that were drawn as guesses are now drawn as sure, with the same lemma and parsing (13 take the Septuagint's own spelling of the name).
