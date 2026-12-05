@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.530
+_2026-12-05_
+- Fixed: 143 words in the Septuagint's Job, Daniel, Amos, Micah, 2 Samuel, Proverbs, Ruth, Joel, Hosea, Jonah and Ecclesiastes that were drawn as guesses are now drawn as sure, with the same lemma and parsing.
+
 ## 0.7.527
 _2026-12-05_
 - Fixed: 286 words in the Septuagint's Isaiah, Numbers, Deuteronomy, Judges and Leviticus that were drawn as guesses are now drawn as sure (13 take the Septuagint's own spelling of a name).
