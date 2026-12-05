@@ -403,7 +403,7 @@ Psa.78:5#9	N-NSN	πῦρ	unsure	0.50	model: unsure
 Psa.78:6#1	V-AAM-2S	ἐκχέω		0.80	
 Psa.78:6#6	N-APN	ἔθνος		0.80	
 Psa.78:6#7	T-APN	ὁ		0.80	
-Psa.78:6#9	V-RAP-APN	ἐπιγινώσκω	guess	0.40	guess: the model chose outside the candidates
+Psa.78:6#9	V-RAP-APN	ἐπιγινώσκω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.78:6#13	N-APF	βασιλεία		0.80	
 Psa.78:6#14	R-NPF	ὅς, ἥ		0.80	
 Psa.78:6#15	T-ASN	ὁ		0.80	
@@ -439,7 +439,7 @@ Psa.79:1#9	N-DSM	Ἀσά		0.80
 Psa.79:1#10	N-NSM	ψαλμός		0.80	
 Psa.79:1#12	T-GSM	ὁ		0.80	
 Psa.79:1#13	A-GSM	Ἀσσύριος	guess	0.40	guess: the model answered with no candidates
-Psa.79:2#5	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.79:2#5	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.79:2#9	N-APN	πρόβατον		0.80	
 Psa.79:2#15	T-GPM	ὁ		0.80	
 Psa.79:2#16	N-GPM	χερουβίμ		0.80	
@@ -471,7 +471,7 @@ Psa.79:12#3	N-APN	κλῆμα		0.80
 Psa.79:13#2	I-ASN	τίς	unsure	0.50	model: unsure
 Psa.79:13#3	V-2AAI-2S	καθαιρέω		0.80	
 Psa.79:14#1	V-ADI-3S	λυμαίνομαι	guess	0.40	guess: the model answered with no candidates
-Psa.79:14#3	N-NSM	σῦς	guess	0.40	guess: the model answered with no candidates
+Psa.79:14#3	N-NSM	ὗς		0.80	
 Psa.79:14#7	N-NSM	ὄνος		0.80	
 Psa.79:14#8	A-NSM	ἄγριος		0.80	
 Psa.79:14#9	V-ADI-3S	κατανέμομαι	guess	0.40	guess: the model answered with no candidates
@@ -622,7 +622,7 @@ Psa.82:11#6	N-NSF	κόπρος		0.80
 Psa.82:12#1	V-2AMM-2S	τίθημι	guess	0.40	guess: the model answered with no candidates
 Psa.82:12#4	P-GPM	αὐτός		0.80	
 Psa.82:12#9	N-ASM	Ζήβ		0.80	
-Psa.82:12#11	N-ASM	Ζεβεέ	guess	0.40	guess: the model answered with no candidates
+Psa.82:12#11	N-ASM	Ζεβεέ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.82:12#13	N-ASM	Σελμανά		0.80	
 Psa.82:12#17	P-GPM	αὐτός		0.80	
 Psa.82:13#3	V-AAS-1P	κληρονομέω		0.80	
@@ -688,7 +688,7 @@ Psa.83:10#11	T-GSM	ὁ		0.80
 Psa.83:10#12	N-GSM	Χριστός		0.80	
 Psa.83:11#2	A-NSF-C	κρείσσων		0.80	
 Psa.83:11#10	N-APF	χιλιάς		0.80	
-Psa.83:11#12	V-PPN	παραρίπτω	guess	0.40	guess: the model answered with no candidates
+Psa.83:11#12	V-PPN	παραρρίπτω		0.80	
 Psa.83:11#23	A-GPM	ἁμαρτωλός		0.80	
 Psa.83:12#2	N-ASN	ἔλεος		0.80	
 Psa.83:12#5	V-PAI-3S	ἀγαπάω		0.80	

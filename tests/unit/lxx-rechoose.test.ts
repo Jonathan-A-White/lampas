@@ -2,10 +2,10 @@
 // row (0.40, a lemma and a parsing that are now a candidate) into a chosen row (0.80) and leaves every other line byte for byte; a row the model itself marked `guess` stays; with --spellings a row
 // whose parsing is a candidate under another spelling of its lemma (Σίν for Σείν, Ἰσμαηλίτης for Ἰσμαηλείτης) takes the listing's spelling too.
 // The first part runs on invented words; the second reads the committed rows of Genesis and 1 Samuel against the real derived words (skipped when the git-ignored sources are not on the disk, tests/support/lxx-real-data.ts).
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { applyChoices, CONFIDENCE_CHOSEN, isGuess, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
+import { applyChoices, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
 import { deriveBook, loadInput, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
 import { rechooseText, spellingOf } from '../../scripts/lxx/rechoose';
@@ -149,6 +149,62 @@ describe('another spelling of the lemma (Σίν for Σείν)', () => {
   });
 });
 
+describe('a guess row whose parsing the listing offers under another lemma (story mw-u2w5klk.600)', () => {
+  // ἥκατε (Gen.42:7#20): the row guessed ἥκω, the listing offers the parsing under ἵημι; ἀντεροῦμεν (Gen.44:16#5) likewise
+  const pending = pendingOf(
+    word('Gen.42:7#20', [cand('ἥκω', 'V-AAM-2P'), cand('ἵημι', 'V-AAI-2P')]),
+    word('Gen.44:16#5', [cand('ἀντερῶ', 'V-FAI-1P')]),
+    word('Gen.1:1#5', [cand('Σείν', 'N-GSF')]),
+    word('Gen.1:1#6', [cand('θεός', 'N-NSM')]),
+  );
+  const ἥκατε = `Gen.42:7#20\tV-AAI-2P\tἥκω\tguess\t0.40\t${OUTSIDE}`;
+  const ἀντεροῦμεν = `Gen.44:16#5\tV-FAI-1P\tἀντεῖπον\tguess\t0.40\t${OUTSIDE}`;
+
+  it('lists each such row, and rewrites none: which lemma is right is a person\'s to say', () => {
+    const text = file(ἥκατε, ἀντεροῦμεν);
+    const got = rechooseText(text, pending);
+    expect(got.text).toBe(text);
+    expect(got.changed).toEqual([]);
+    expect(got.others.map((o) => [o.ref, o.listed])).toEqual([
+      ['Gen.42:7#20', ['ἵημι']],
+      ['Gen.44:16#5', ['ἀντερῶ']],
+    ]);
+  });
+
+  it('does not list a row a person checked: its note says so, and the row stays a guess', () => {
+    const text = file(ἥκατε.replace(OUTSIDE, NOTE_GUESS_CHECKED), ἀντεροῦμεν);
+    const got = rechooseText(text, pending);
+    expect(got.text).toBe(text);
+    expect(got.others.map((o) => o.ref)).toEqual(['Gen.44:16#5']);
+  });
+
+  it('does not list a row whose parsing no candidate reads, one the tool rewrites, or one that names another spelling', () => {
+    const text = file(
+      `Gen.42:7#20\tV-AAI-1S\tἥκω\tguess\t0.40\t${OUTSIDE}`,
+      `Gen.1:1#6\tN-NSM\tθεός\tguess\t0.40\t${OUTSIDE}`,
+      `Gen.1:1#5\tN-GSF\tΣίν\tguess\t0.40\t${OUTSIDE}`,
+    );
+    const got = rechooseText(text, pending);
+    expect(got.others).toEqual([]);
+    expect(got.changed.map((c) => c.ref)).toEqual(['Gen.1:1#6']);
+    expect(got.spellings.map((c) => c.ref)).toEqual(['Gen.1:1#5']);
+  });
+
+  it('is the same with --spellings: the row is still listed, not rewritten', () => {
+    const text = file(ἥκατε);
+    const got = rechooseText(text, pending, { spellings: true });
+    expect(got.text).toBe(text);
+    expect(got.others).toHaveLength(1);
+  });
+
+  it('is a note the choices reader and the ship ignore: the row settles its word as it did', () => {
+    const rows = readChoices(file(ἥκατε.replace(OUTSIDE, NOTE_GUESS_CHECKED)));
+    const got = applyChoices([...pending.values()], rows);
+    expect(got.refused).toEqual([]);
+    expect(got.chosen.map((w) => [w.ref, w.lemma, w.morph, w.confidence, isGuess(w)])).toEqual([['Gen.42:7#20', 'ἥκω', 'V-AAI-2P', 0.4, true]]);
+  });
+});
+
 describe('lxx:rechoose leaves a row whose lemma differs from the listing\'s by case alone (story mw-u2w5klk.557)', () => {
   // Jos.12:13#2 Δαβείρ (the name) against the listing's δαβείρ, Psa.90:2#4 ἀντιλήμπτωρ (the common noun) against Ἀντιλήμπτωρ: a chosen row would ship the listing's case, the worse lemma of the two
   const pending = pendingOf(word('Jos.12:13#2', [cand('δαβείρ', 'N-GSF')]), word('Psa.90:2#4', [cand('Ἀντιλήμπτωρ', 'N-NSM')]));
@@ -187,22 +243,37 @@ describe.skipIf(!real.run)('Genesis, 1 Samuel, Joshua, Psalms and Exodus hold no
     input = await loadInput(real.rawDir);
   }, 20 * HOOK_TIMEOUT_MS);
 
-  it('counts none, under the lemma written or under another spelling of it, once the model\'s own guesses are set aside', () => {
-    const counts: Record<string, [number, number]> = {};
-    for (const book of BOOKS) {
+  /** per book: the rows rewritten, the rows naming another spelling, and the rows naming the listing's parsing under another lemma that no person has checked */
+  const countsOf = (books: readonly string[]): Record<string, [number, number, number]> => {
+    const counts: Record<string, [number, number, number]> = {};
+    for (const book of books) {
       const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
       const pending = new Map(result.pending.map((w) => [w.ref, w]));
       const { files } = readChoiceDir(join('data', 'lxx', 'choices'), `${book}-`);
       let plain = 0;
       let spellings = 0;
+      let others = 0;
       for (const f of files) {
         const text = readFileSync(join('data', 'lxx', 'choices', f), 'utf8');
         const got = rechooseText(text, pending);
         plain += got.changed.length;
         spellings += got.spellings.length;
+        others += got.others.length;
       }
-      counts[book] = [plain, spellings];
+      counts[book] = [plain, spellings, others];
     }
-    expect(counts).toEqual({ gen: [0, 0], '1sa': [0, 0], jos: [0, 0], psa: [0, 0], exo: [0, 0] });
+    return counts;
+  };
+
+  it('counts none, under the lemma written or under another spelling of it, once the model\'s own guesses are set aside', () => {
+    expect(countsOf(BOOKS)).toEqual({ gen: [0, 0, 0], '1sa': [0, 0, 0], jos: [0, 0, 0], psa: [0, 0, 0], exo: [0, 0, 0] });
   }, 20 * HOOK_TIMEOUT_MS);
+
+  it('has no guess row whose parsing a candidate offers under another lemma that a person has not checked (ἥκατε is ἥκω, not ἵημι)', () => {
+    const books = readdirSync(join('data', 'lxx', 'choices'))
+      .map((f) => f.replace(/-\d+\.tsv$/, ''))
+      .filter((b, i, all) => all.indexOf(b) === i);
+    const counts = countsOf(books);
+    expect(Object.entries(counts).filter(([, [, , others]]) => others > 0)).toEqual([]);
+  }, 60 * HOOK_TIMEOUT_MS);
 });

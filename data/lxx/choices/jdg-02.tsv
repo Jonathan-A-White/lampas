@@ -74,7 +74,7 @@ Jdg.5:14#18	V-PAP-NPM	ἐξερευνάω		0.80
 Jdg.5:14#21	N-GSM	Ζαβουλών		0.80	
 Jdg.5:15#2	N-NPM	ἀρχηγός		0.80	
 Jdg.5:15#4	N-DSM	Ἰσαχάρ		0.80	
-Jdg.5:15#6	N-GSF	Δεββωρά	guess	0.40	guess: the model chose outside the candidates
+Jdg.5:15#6	N-GSF	Δεββωρά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.5:15#8	N-GSM	Βαράκ		0.80	
 Jdg.5:15#10	N-NSM	Βράκ		0.80	
 Jdg.5:15#12	N-DPF	κοιλάς		0.80	
@@ -116,10 +116,10 @@ Jdg.5:20#3	V-AMI-3P	παρατάσσω		0.80
 Jdg.5:20#8	P-GPM	αὐτός		0.80	
 Jdg.5:20#9	V-AMI-3P	παρατάσσω		0.80	
 Jdg.5:20#11	N-GSM	Σεισαρά		0.80	
-Jdg.5:21#2	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
+Jdg.5:21#2	N-GSM	Κισών	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.5:21#3	V-AAI-3S	ἐκσύρω		0.80	
 Jdg.5:21#6	A-GPM	ἀρχαῖος		0.80	
-Jdg.5:21#8	N-GSM	Κισών	guess	0.40	guess: the model chose outside the candidates
+Jdg.5:21#8	N-GSM	Κισών	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.5:21#9	V-FAI-3S	καταπατέω		0.80	
 Jdg.5:21#11	N-NSF	ψυχή		0.80	
 Jdg.5:21#13	A-NSF	δυνατός		0.80	
@@ -544,7 +544,7 @@ Jdg.7:15#22	N-GSM	Ἰσραήλ		0.80
 Jdg.7:15#25	V-2AAM-2P	ἀνίστημι		0.80	
 Jdg.7:15#34	N-GSM	Μαδιάν		0.80	
 Jdg.7:16#14	A-GPM	πᾶς		0.80	
-Jdg.7:16#16	N-APF	ὑδρία	guess	0.40	guess: the model chose outside the candidates
+Jdg.7:16#16	N-APF	ὑδρία	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.7:16#17	A-APF	κενός		0.80	
 Jdg.7:17#6	P-1GS	ἐγώ		0.80	
 Jdg.7:17#14	V-PNI-1S	εἰσπορεύομαι		0.80	
@@ -557,10 +557,10 @@ Jdg.7:18#25	N-DSM	Γεδεών		0.80
 Jdg.7:19#3	N-NSM	Γεδεών		0.80	
 Jdg.7:19#7	N-NPM	ἀνήρ		0.80	
 Jdg.7:19#10	P-GSM	αὐτός		0.80	
-Jdg.7:19#33	N-APF	ὑδρία	guess	0.40	guess: the model chose outside the candidates
+Jdg.7:19#33	N-APF	ὑδρία	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.7:19#38	P-GPM	αὐτός		0.80	
 Jdg.7:20#10	V-AAI-3P	συντρίβω		0.80	
-Jdg.7:20#12	N-APF	ὑδρία	guess	0.40	guess: the model chose outside the candidates
+Jdg.7:20#12	N-APF	ὑδρία	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.7:20#18	P-GPM	αὐτός		0.80	
 Jdg.7:20#25	P-GPM	αὐτός		0.80	
 Jdg.7:20#36	T-DSM	ὁ		0.80	

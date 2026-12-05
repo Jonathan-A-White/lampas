@@ -292,7 +292,7 @@ Gen.44:15#8	D-ASN	οὗτος		0.80
 Gen.44:15#11	V-RAI-2P	εἴδω		0.80	
 Gen.44:15#14	V-FDI-3S	οἰωνίζομαι		0.80	
 Gen.44:16#4	I-ASN	τίς	unsure	0.50	model: unsure
-Gen.44:16#5	V-FAI-1P	ἀντεῖπον	guess	0.40	guess: the model chose outside the candidates
+Gen.44:16#5	V-FAI-1P	ἀντεῖπον	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.44:16#9	I-ASN	τίς	unsure	0.50	model: unsure
 Gen.44:16#10	V-AAS-1P	λαλέω		0.80	
 Gen.44:16#12	I-ASN	τίς	unsure	0.50	model: unsure
@@ -519,7 +519,7 @@ Gen.45:26#26	P-DPM	αὐτός		0.80
 Gen.45:27#3	P-DSM	αὐτός		0.80	
 Gen.45:27#4	A-APN	πᾶς		0.80	
 Gen.45:27#5	T-APN	ὁ		0.80	
-Gen.45:27#6	V-APP-APN	ἔπω, ἐρῶ, εἶπον	guess	0.40	guess: the model chose outside the candidates
+Gen.45:27#6	V-APP-APN	ἔπω, ἐρῶ, εἶπον	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.45:27#8	N-GSM	Ἰωσήφ		0.80	
 Gen.45:27#9	K-APN	ὅσος		0.80	
 Gen.45:27#11	P-DPM	αὐτός		0.80	
@@ -594,12 +594,12 @@ Gen.46:9#7	N-NSM	Ἁσρών		0.80
 Gen.46:9#9	N-NSM	Χαρμί		0.80	
 Gen.46:10#3	N-GSM	Συμεών		0.80	
 Gen.46:10#4	N-NSM	Ἰεμουήλ		0.80	
-Gen.46:10#6	N-NSM	Ἰαμίν	guess	0.40	guess: the model chose outside the candidates
+Gen.46:10#6	N-NSM	Ἰαμίν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.46:10#8	N-NSM	Ἄωδ		0.80	
 Gen.46:10#10	N-NSM	Ἰαχείμ		0.80	
 Gen.46:10#12	N-NSM	Σάαρ		0.80	
 Gen.46:10#14	N-NSM	Σαμουήλ		0.80	
-Gen.46:10#17	N-GSF	Χανανῖτις	guess	0.40	guess: the model answered with no candidates
+Gen.46:10#17	N-GSF	Χανανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.46:11#3	N-GSM	Λευΐ		0.80	
 Gen.46:11#4	N-NSM	Γηρσών		0.80	
 Gen.46:11#5	N-NSM	Καάθ		0.80	

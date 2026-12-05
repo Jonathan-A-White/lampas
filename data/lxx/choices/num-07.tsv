@@ -311,7 +311,7 @@ Num.25:5#14	T-DSM	ὁ		0.80
 Num.25:5#15	N-DSM	Βεελφεγώρ		0.80	
 Num.25:6#6	N-GSM	Ἰσραήλ		0.80	
 Num.25:6#11	P-GSM	αὐτός		0.80	
-Num.25:6#14	N-ASF	Μαδιανεῖτις	guess	0.40	guess: the model answered with no candidates
+Num.25:6#14	N-ASF	Μαδιανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.25:6#15	PREP	ἐναντίον		0.80	
 Num.25:6#16	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
 Num.25:6#22	N-GSM	Ἰσραήλ		0.80	
@@ -344,13 +344,13 @@ Num.25:13#24	N-GSM	Ἰσραήλ		0.80
 Num.25:14#1	T-NSN	ὁ		0.80	
 Num.25:14#3	N-NSN	ὄνομα		0.80	
 Num.25:14#9	V-2RAP-GSM	πλήσσω	unsure	0.50	model: unsure
-Num.25:14#14	N-GSF	Μαδιανεῖτις	guess	0.40	guess: the model answered with no candidates
+Num.25:14#14	N-GSF	Μαδιανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.25:14#15	N-NSM	Ζαμβρεί		0.80	
 Num.25:14#17	N-GSM	Σαλμών		0.80	
 Num.25:14#21	T-GPM	ὁ		0.80	
 Num.25:14#22	N-GSM	Συμεών		0.80	
 Num.25:15#2	N-NSN	ὄνομα		0.80	
-Num.25:15#6	N-DSF	Μαδιανεῖτις	guess	0.40	guess: the model answered with no candidates
+Num.25:15#6	N-DSF	Μαδιανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.25:15#8	V-2RAP-DSF	πλήσσω	unsure	0.50	model: unsure
 Num.25:15#9	N-NSF	Χασβεί		0.80	
 Num.25:15#10	N-NSF	θυγάτηρ		0.80	
@@ -437,7 +437,7 @@ Num.26:12#11	N-DSM	Ναμουήλ		0.80
 Num.26:12#15	T-DSM	ὁ		0.80	
 Num.26:12#16	N-DSM	ιαμίν		0.80	
 Num.26:12#20	T-DSM	ὁ		0.80	
-Num.26:12#21	N-DSM	Ἰαχίν	guess	0.40	guess: the model answered with no candidates
+Num.26:12#21	N-DSM	Ἰαχίν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.26:13#1	T-DSM	ὁ		0.80	
 Num.26:13#2	N-DSM	Ζαρά		0.80	
 Num.26:13#6	T-DSM	ὁ		0.80	
@@ -674,7 +674,7 @@ Num.26:59#8	N-NSF	θυγάτηρ		0.80
 Num.26:59#9	N-GSM	Λευΐ		0.80	
 Num.26:59#10	R-NSF	ὅς, ἥ		0.80	
 Num.26:59#13	T-DSM	ὁ		0.80	
-Num.26:59#14	N-DSM	Λευΐ	guess	0.40	guess: the model chose outside the candidates
+Num.26:59#14	N-DSM	Λευΐ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.26:59#19	T-DSM	ὁ		0.80	
 Num.26:59#20	N-DSM	Ἀμράμ		0.80	
 Num.26:59#24	N-ASM	Μωϋσῆς, Μωσῆς		0.80	

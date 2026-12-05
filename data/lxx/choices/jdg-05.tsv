@@ -507,7 +507,7 @@ Jdg.19:3#18	P-DSM	αὐτός		0.80
 Jdg.19:3#21	P-GSM	αὐτός		0.80	
 Jdg.19:3#23	P-GSM	αὐτός		0.80	
 Jdg.19:3#25	N-NSN	ζεῦγος	unsure	0.50	model: unsure
-Jdg.19:3#28	D-NSF	ὅδε, ἥδε	guess	0.40	guess: the model chose outside the candidates
+Jdg.19:3#28	D-NSF	ὅδε, ἥδε	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.19:3#29	V-AAI-3S	εἰσφέρω		0.80	
 Jdg.19:3#46	P-GSM	αὐτός		0.80	
 Jdg.19:4#2	V-2AAI-3S	κατέχω		0.80	

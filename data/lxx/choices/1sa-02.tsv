@@ -129,7 +129,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:18#35	T-GSM	ὁ		0.80	
 1Sa.6:18#38	N-GSM	Ὡσηέ		0.80	
 1Sa.6:18#39	T-GSM	ὁ		0.80	
-1Sa.6:18#40	N-GSM	Βαιθσαμυσίτης	guess	0.40	guess: the model answered with no candidates
+1Sa.6:18#40	N-GSM	Βαιθσαμυσίτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.6:19#10	N-GSF	Βαιθσάμυς		0.80	
 1Sa.6:19#18	P-DPM	αὐτός		0.80	
 1Sa.6:19#23	N-APF	χιλιάς		0.80	

@@ -493,7 +493,7 @@ Ecc.5:8#6	V-PAI-3S	εἰμί		0.80
 Ecc.5:9#2	N-ASN	ἀργύριον		0.80	
 Ecc.5:9#7	I-NSM	τίς		0.80	
 Ecc.5:9#11	P-GPN	αὐτός	unsure	0.50	model: unsure
-Ecc.5:9#12	N-ASN	γέννημα	guess	0.40	guess: the model chose outside the candidates
+Ecc.5:9#12	N-ASN	γέννημα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Ecc.5:9#15	D-NSN	οὗτος		0.80	
 Ecc.5:9#16	N-NSF	ματαιότης		0.80	
 Ecc.5:10#4	V-API-3P	πληθύνω		0.80	

@@ -59,7 +59,7 @@ Psa.39:13#30	V-2AAI-3S	ἐγκαταλείπω		0.80
 Psa.39:14#3	T-GSN	ὁ		0.80	
 Psa.39:14#4	V-ADN	ῥύομαι		0.80	
 Psa.39:14#8	T-ASN	ὁ		0.80	
-Psa.39:14#11	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.39:14#11	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.39:15#1	V-APO-3P	καταισχύνω		0.80	
 Psa.39:15#3	V-2APO-3P	ἐντρέπω		0.80	
 Psa.39:15#10	T-GSN	ὁ		0.80	

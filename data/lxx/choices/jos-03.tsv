@@ -78,7 +78,7 @@ Jos.12:10#2	N-GSF	Ἱερουσαλήμ		0.80
 Jos.12:10#4	N-GSF	Χεβρών		0.80	
 Jos.12:11#2	N-GSF	Ἰερειμούθ		0.80	
 Jos.12:11#4	N-GSF	Λαχείς		0.80	
-Jos.12:12#2	N-GSF	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jos.12:12#2	N-GSF	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.12:12#4	N-GSF	Γάζερ		0.80	
 Jos.12:13#2	N-GSF	Δαβείρ	guess	0.40	guess: the model chose outside the candidates
 Jos.12:13#4	N-GSF	Ἄσει	guess	0.40	guess: the model answered with no candidates
@@ -122,13 +122,13 @@ Jos.13:3#21	N-GSM	Φυλιστιέμ		0.80
 Jos.13:3#22	T-DSM	ὁ		0.80	
 Jos.13:3#23	N-DSM	Γαζαῖος	guess	0.40	guess: the model answered with no candidates
 Jos.13:3#25	T-DSM	ὁ		0.80	
-Jos.13:3#26	N-DSM	Ἀζώτειος	guess	0.40	guess: the model answered with no candidates
+Jos.13:3#26	N-DSM	Ἀζώτειος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:3#28	T-DSM	ὁ		0.80	
 Jos.13:3#29	N-DSM	Ἀσκαλωνείτης		0.80	
 Jos.13:3#31	T-DSM	ὁ		0.80	
 Jos.13:3#32	N-DSM	Γεθθαῖος		0.80	
 Jos.13:3#34	T-DSM	ὁ		0.80	
-Jos.13:3#35	N-DSM	Ἀκκαρωνείτης	guess	0.40	guess: the model answered with no candidates
+Jos.13:3#35	N-DSM	Ἀκκαρωνείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:3#37	T-DSM	ὁ		0.80	
 Jos.13:3#38	N-DSM	Εὐαῖος		0.80	
 Jos.13:4#2	N-GSF	Θαιμάν		0.80	
@@ -156,7 +156,7 @@ Jos.13:7#13	T-DSM	ὁ		0.80
 Jos.13:7#14	A-DSM	ἥμισυς		0.80	
 Jos.13:7#16	N-GSM	Μανασσῆς		0.80	
 Jos.13:7#18	T-GSM	ὁ		0.80	
-Jos.13:7#19	N-GSM	Ἰορδάνης	guess	0.40	guess: the model answered with no candidates
+Jos.13:7#19	N-GSM	Ἰορδάνης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:7#34	V-FAI-3S	ὁρίζω		0.80	
 Jos.13:8#4	T-DSM	ὁ		0.80	
 Jos.13:8#5	A-DSM	ἥμισυς		0.80	
@@ -186,10 +186,10 @@ Jos.13:11#10	N-GSM	Μαχατεί		0.80
 Jos.13:11#11	A-ASN	πᾶς		0.80	
 Jos.13:11#12	N-ASN	ὄρος		0.80	
 Jos.13:11#13	N-ASM	Ἁερμών	unsure	0.50	model: unsure
-Jos.13:11#17	N-ASF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.13:11#17	N-ASF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:11#19	N-GSF	Ἀχά		0.80	
 Jos.13:12#4	N-GSM	Ὤγ		0.80	
-Jos.13:12#7	N-DSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.13:12#7	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:12#11	N-DSF	Ἐδράειν		0.80	
 Jos.13:12#14	N-DSF	Ἀσταρώθ		0.80	
 Jos.13:12#18	T-GPM	ὁ		0.80	
@@ -310,7 +310,7 @@ Jos.13:30#15	N-GSM	Ὤγ		0.80
 Jos.13:30#17	N-GSF	Βασάν		0.80	
 Jos.13:30#22	N-GSM	Ἰαείρ		0.80	
 Jos.13:30#23	R-NPF	ὅς, ἥ		0.80	
-Jos.13:30#27	N-DSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.13:30#27	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:30#29	N-APF	πόλις		0.80	
 Jos.13:31#2	T-ASN	ὁ		0.80	
 Jos.13:31#3	A-ASN	ἥμισυς		0.80	
@@ -319,7 +319,7 @@ Jos.13:31#11	N-DSF	Ἐδράειν		0.80
 Jos.13:31#12	N-APF	πόλις	unsure	0.50	model: unsure
 Jos.13:31#13	N-GSF	βασιλεία		0.80	
 Jos.13:31#14	N-GSM	Ὤγ		0.80	
-Jos.13:31#16	N-DSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
+Jos.13:31#16	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:31#17	T-DPM	ὁ		0.80	
 Jos.13:31#18	N-GSM	Μαχείρ		0.80	
 Jos.13:31#20	N-GSM	Μανασσῆς		0.80	
@@ -454,7 +454,7 @@ Jos.15:3#16	N-ASF	Βαρνή		0.80
 Jos.15:3#19	N-ASF	Ἁσωρών		0.80	
 Jos.15:3#23	N-ASF	Σαράδα	guess	0.40	guess: the model answered with no candidates
 Jos.15:3#29	N-ASF	Καδής		0.80	
-Jos.15:4#4	N-ASF	Σελμών	guess	0.40	guess: the model answered with no candidates
+Jos.15:4#4	N-ASF	Σελμών	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.15:4#8	N-GSF	φάραγξ		0.80	
 Jos.15:4#12	P-GSN	αὐτός	unsure	0.50	model: unsure
 Jos.15:4#20	D-NSN	οὗτος		0.80	

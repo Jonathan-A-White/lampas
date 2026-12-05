@@ -595,7 +595,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.14:27#41	P-GSM	αὐτός		0.80	
 1Sa.14:27#46	P-GSM	αὐτός		0.80	
 1Sa.14:29#3	N-NSM	Ἰωναθάν		0.80	
-1Sa.14:29#6	V-RAI-3S	ἀπαλλάσσω	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:29#6	V-RAI-3S	ἀπαλλάσσω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.14:29#12	V-2AAM-2S	εἴδω	unsure	0.50	model: unsure
 1Sa.14:29#14	V-2AAI-3P	εἴδω		0.80	
 1Sa.14:29#19	V-ADI-1S	γεύω		0.80	
@@ -772,7 +772,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.14:51#4	N-GSM	Σαούλ		0.80	
 1Sa.14:51#6	N-NSM	Νήρ		0.80	
 1Sa.14:51#8	N-GSM	Ἀβεννήρ		0.80	
-1Sa.14:51#10	N-GSM	Ἰαμείν	guess	0.40	guess: the model chose outside the candidates
+1Sa.14:51#10	N-GSM	Ἰαμείν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.14:51#12	N-GSM	Ἀβειήρ		0.80	
 1Sa.14:52#5	A-NSM	κραταιός		0.80	
 1Sa.14:52#12	N-GSM	Σαούλ		0.80	
