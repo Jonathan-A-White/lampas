@@ -2,10 +2,12 @@
 // mw-u2w5klk.459, whose guard, tests/unit/lxx-choices-unused.test.ts, read only data/lxx/choices): applyChoices only returns it as `unused`. Every book that has a recheck file is read here against its real
 // derived pending words, with its Morpheus cache and without it (a row the cache settles may be the row a host with no cache needs), and none has a row unused both ways.
 // When the pinned sources and the Morpheus cache are not on the disk (tests/support/lxx-real-data.ts) the real-data test is skipped and the gate's log says so.
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { applyChoices, readChoiceDir, readRecheckDir, unusedChoiceLines } from '../../scripts/lxx/choices';
-import { deriveBook, loadInput, train, type DeriveInput } from '../../scripts/lxx/derive';
+import { checkChoices, parseModelLines } from '../../scripts/lxx/choose';
+import { CONFIDENCE_GUESS, NOTE_GUESS_NO_CANDIDATE, applyChoices, readChoiceDir, readRecheckDir, unusedChoiceLines } from '../../scripts/lxx/choices';
+import { deriveBook, loadInput, train, type DeriveInput, type PendingWord } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
 import { CHOICES_DIR, RECHECK_DIR, unusedChoices } from '../../scripts/lxx/release';
 import { lxxRealData } from '../support/lxx-real-data';
@@ -54,6 +56,34 @@ describe('no recheck row is left a guess for a word the first pass chose unmarke
       }
     }
     expect(left).toEqual([]);
+  });
+});
+
+describe('a recheck row whose second pass had no candidates keeps its guess mark', () => {
+  // mw-u2w5klk.597 (Mayor 1138): the reading is the model's alone, not one the listing offers, so 'guess' is true of it; the one exception is a row the first pass chose unmarked (mw-u2w5klk.596)
+  it('checkChoices writes a guess, 0.40, with the no-candidates note, for a word with no candidate', () => {
+    const word: PendingWord = { ref: 'Psa.15:10#3', candidates: [], notes: [] };
+    const got = checkChoices([word], parseModelLines('Psa.15:10#3 V-FAI-2S ἐγκαταλείπω guess').lines, 'the recheck sample');
+    expect(got.offences).toEqual([]);
+    expect(got.rows).toEqual([{ ref: word.ref, parsing: 'V-FAI-2S', lemma: 'ἐγκαταλείπω', mark: 'guess', confidence: CONFIDENCE_GUESS, note: NOTE_GUESS_NO_CANDIDATE }]);
+  });
+
+  it('checkChoices refuses such a word with no guess mark, so the mark cannot be dropped', () => {
+    const word: PendingWord = { ref: 'Psa.15:10#3', candidates: [], notes: [] };
+    const got = checkChoices([word], parseModelLines('Psa.15:10#3 V-FAI-2S ἐγκαταλείπω').lines, 'the recheck sample');
+    expect(got.rows).toEqual([]);
+    expect(got.offences[0]).toContain('must say guess');
+  });
+
+  it('every committed recheck row noted as answered with no candidates is marked guess', () => {
+    const wrong: string[] = [];
+    for (const f of readdirSync(RECHECK_DIR).filter((n) => n.endsWith('.tsv'))) {
+      for (const line of readFileSync(join(RECHECK_DIR, f), 'utf8').split(/\r?\n/)) {
+        const c = line.split('\t');
+        if (c[5] === NOTE_GUESS_NO_CANDIDATE && c[3] !== 'guess') wrong.push(`${f}: ${c[0]}`);
+      }
+    }
+    expect(wrong).toEqual([]);
   });
 });
 

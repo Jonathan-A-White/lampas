@@ -176,6 +176,8 @@ export function checkChoices(
       offences.push(`${word.ref}: a guess names its lemma`);
       continue;
     }
+    // A word with no candidate (a second pass's too, `--recheck`) takes a guess only, and the mark STAYS: the reading is the model's alone, not one the listing offers, so 'guess' is true of it
+    // (note NOTE_GUESS_NO_CANDIDATE). The one exception is a recheck row whose first pass chose the same lemma unmarked, which mw-u2w5klk.596 clears; this keeps the rule, story mw-u2w5klk.597.
     const mark: ChoiceMark = guess ? 'guess' : line.mark;
     rows.push({
       ref: word.ref,
