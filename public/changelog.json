@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.527",
+    "date": "2026-12-05",
+    "story": "mw-u2w5klk.612",
+    "kind": "fixed",
+    "text": "typing a verse as 'Rom.8.28' when adding to a verse list now keeps the verse instead of adding the whole chapter."
+  },
+  {
+    "version": "0.7.527",
+    "date": "2026-12-05",
+    "story": "mw-u2w5klk.574",
+    "kind": "fixed",
+    "text": "In the Septuagint, 2 Kings 12 now shows its verses under the right verse numbers instead of each one off by one."
+  },
+  {
     "version": "0.7.524",
     "date": "2026-12-05",
     "story": "mw-u2w5klk.592",

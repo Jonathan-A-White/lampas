@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.527
+_2026-12-05_
+- Fixed: typing a verse as 'Rom.8.28' when adding to a verse list now keeps the verse instead of adding the whole chapter.
+- Fixed: In the Septuagint, 2 Kings 12 now shows its verses under the right verse numbers instead of each one off by one.
+
 ## 0.7.524
 _2026-12-05_
 - Fixed: A reading goal can now end at the real last verse of Nehemiah 7, Luke 17 and some chapters of Acts, and links to those verses open them.
