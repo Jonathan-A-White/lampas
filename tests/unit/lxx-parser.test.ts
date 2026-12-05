@@ -1746,3 +1746,39 @@ describe('the aorist passive of λαμβάνω (λημφθ-) and the aorist in -
     expect(listed('ὠμός', [cand('ὠμός', 'N-NSM', 1), { ...cand('ὄμνυμι', 'V-AAI-3P', 0), source: 'morpheus' }])[0]).toBe(nfc('ὠμός N-NSM'));
   });
 });
+
+describe('the third plural in -οσαν of a compound the parser and the New Testament lack (mw-u2w5klk.539, folds .534, .535, .536)', () => {
+  const row = (n: number, lemma: string, pos: string): string => `G${9800 + n}\tG${9800 + n} =\tG${9800 + n}\t${lemma}\tx\t${pos}\tgloss\t`;
+  const lexicon = readTbesg(
+    [['παρεμβάλλω', 'G:V'], ['βάλλω', 'G:V'], ['ἐκδίδωμι', 'G:V'], ['δίδωμι', 'G:V'], ['ἐπιτρέχω', 'G:V'], ['τρέχω', 'G:V'], ['κατεσθίω', 'G:V'], ['ἐσθίω', 'G:V'], ['ῥίπτω', 'G:V'], ['ἐκρίπτω', 'G:V']].map(([l, p], i) => row(i, l, p)).join('\n'),
+  );
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const listed = (form: string): string[] => {
+    const word: PendingWord = { ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('reads παρενεβάλοσαν as παρεμβάλλω V-2AAI-3P: the prefix παρεν- is assimilated and the augment stands between it and the stem (Exo.17:1#18)', () => {
+    expect(listed('παρενεβάλοσαν')).toContain(nfc('παρεμβάλλω V-2AAI-3P'));
+  });
+
+  it('reads ἐχέδοσαν as ἐκδίδωμι V-2AAI-3P: ἐχ- is ἐκ- before the augment, and the stem is δο- with -σαν (2Ki.12:11#17)', () => {
+    expect(listed('ἐχέδοσαν')).toContain(nfc('ἐκδίδωμι V-2AAI-3P'));
+  });
+
+  it('reads ἐπεδράμοσαν as ἐπιτρέχω V-2AAI-3P: δραμ- is the second aorist stem of τρέχω, and the prefix ἐπι- lost its vowel to the augment (Pss.13:3#2)', () => {
+    expect(listed('ἐπεδράμοσαν')).toContain(nfc('ἐπιτρέχω V-2AAI-3P'));
+  });
+
+  it('reads κατέσθοσαν as κατεσθίω (1En.7:3#2) and the unaugmented ὑπερίπτοσαν, ὑπερρίπτω with one ρ, as the imperfect of ῥίπτω the lexicon has (4Ma.6:25#7)', () => {
+    expect(listed('κατέσθοσαν')).toContain(nfc('κατεσθίω V-IAI-3P'));
+    expect(listed('ὑπερίπτοσαν')).toContain(nfc('ῥίπτω V-IAI-3P'));
+  });
+
+  it('reads the simple verb too (ἔδοσαν, ἔβαλοσαν), and offers nothing for a word that only ends so (λόγοσαν, ἀπόδοσαν of a verb the lexicon lacks)', () => {
+    expect(listed('ἔδοσαν')).toContain(nfc('δίδωμι V-2AAI-3P'));
+    expect(listed('ἔβαλοσαν')).toContain(nfc('βάλλω V-2AAI-3P'));
+    expect(listed('λόγοσαν')).toEqual([]);
+    expect(listed('ἀπέδοσαν')).toEqual([]);
+  });
+});
