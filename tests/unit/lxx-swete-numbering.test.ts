@@ -15,7 +15,7 @@ import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
 /** Lampas's verse counts (public/data/index.json) of the books the fixture's sections are in */
-const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31] };
+const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31], '2ki': [...Array<number>(10).fill(10), 21, 21] };
 const refOf = (code: string, chapter: number, verse: number): string[] => lampasRefs(code === 'jol' ? 'joe' : code, chapter, verse, maps, COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
 
 describe("Swete's English-numbered chapters keep their own numbers in Lampas", () => {
@@ -106,6 +106,30 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
     expect(maps.toGreek('ezk 21:32').refs).toEqual(['ezk 21:32']);
     expect(maps.lxx2012ToGreek('ezk 21:1').refs).toEqual(['ezk 21:1']);
     expect(maps.lxx2012ToGreek('ezk 20:46').refs).toEqual(['ezk 20:46']);
+  });
+
+  // mw-u2w5klk.574: the table's Greek column ends 2 Kings 12 at 22 (Rahlfs' 12:1 is the English 11:21), but Swete's 2 Kings 12 has 21 verses: his 11:21 ('Υἱὸς ἐτῶν ἐπτὰ Ἰωὰς ἐν τῷ βασιλεύειν') and his 12:1 ('ἐν ἔτει ἑβδόμῳ τῷ Εἰοὺ ἐβασίλευσεν Ἰωάς')
+  // are the English 11:21 and 12:1, as Brenton numbers them, and his 12:21 ('καὶ Ἰεζειχὰρ υἱὸς Ἰεμουὰθ ... ἐπάταξαν αὐτόν') the English 12:21: he follows the section's Latin column.
+  it("puts Swete's 2 Kings 11:21 and 12:1-21 at the English verses of the same number", () => {
+    expect(refOf('2ki', 11, 20)).toEqual(['2ki 11:20']);
+    expect(refOf('2ki', 11, 21)).toEqual(['2ki 11:21']);
+    for (let v = 1; v <= 21; v++) expect(refOf('2ki', 12, v), `2 Kings 12:${v}`).toEqual([`2ki 12:${v}`]);
+    expect(refOf('2ki', 12, 22)).toEqual([]);
+  });
+
+  it("gives each of 2 Kings 12's 21 verses one Lampas verse, none twice, and answers the Greek verse of each", () => {
+    const seen = new Set<string>();
+    for (let v = 1; v <= 21; v++) {
+      const refs = refOf('2ki', 12, v);
+      expect(refs, `2 Kings 12:${v}`).toHaveLength(1);
+      expect(seen.has(refs[0]), refs[0]).toBe(false);
+      seen.add(refs[0]);
+    }
+    expect(maps.toGreek('2ki 11:21').refs).toEqual(['2ki 11:21']);
+    expect(maps.toGreek('2ki 12:1').refs).toEqual(['2ki 12:1']);
+    expect(maps.toGreek('2ki 12:21').refs).toEqual(['2ki 12:21']);
+    expect(maps.lxx2012ToGreek('2ki 12:1').refs).toEqual(['2ki 12:1']);
+    expect(maps.lxx2012ToGreek('2ki 12:21').refs).toEqual(['2ki 12:21']);
   });
 
   it('answers the Greek verse of a Lampas verse the same way', () => {
