@@ -4,7 +4,6 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../../src/data/db';
 import { MAX_WAIT_MS, noteWrite, untilQuiet, useSettledQuery } from '../../src/settings/useSettledQuery';
-import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 afterAll(() => db.close());
 beforeEach(async () => {
@@ -46,7 +45,7 @@ describe('useSettledQuery', () => {
     await waitFor(() => expect(watched.value()).toBe('0'));
     // twelve writes, one after the other: a read for each was the fault
     for (let n = 1; n <= 12; n += 1) await db.settings.put({ key: 'n', value: String(n) });
-    await waitFor(() => expect(watched.value()).toBe('12'), { timeout: ASYNC_WAIT_MS });
+    await waitFor(() => expect(watched.value()).toBe('12'));
     // the first read, and the one after the burst
     expect(watched.reads()).toBe(2);
   });
