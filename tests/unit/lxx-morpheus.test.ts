@@ -1575,6 +1575,67 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
     });
   });
 
+  describe('completeReadings: the verbs III of the Septuagint listing: a stem in -η-, a verb in -μαι, a future perfect and a lengthened perfect (mw-u2w5klk.527)', () => {
+    const row = (n: number, lemma: string, pos: string): string => `G${9700 + n}\tG${9700 + n} =\tG${9700 + n}\t${lemma}\tx\tG:${pos}\tgloss\t`;
+    const lexicon = readTbesg(
+      [
+        'ἐγκάθημαι', 'καλέω', 'γαυριάω', 'αἰσθάνομαι', 'ἐξαμαρτάνω', 'ἐκβλαστάνω', 'οἰκτείρω', 'καταβόσκω', 'αἰτέω', 'ἐξαιρέω', 'κομίζω', 'διαμαρτύρομαι', 'ἀφορίζω', 'καταλείπω', 'λύω', 'ἐνδέω', 'πετάννυμι', 'οἴχομαι', 'λανθάνω', 'ἐπισκέπτομαι',
+      ]
+        .map((lemma, i) => row(i, lemma, 'V'))
+        .join('\n'),
+    );
+    const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+    const listed = (form: string): string[] => {
+      const word = { ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+      return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+    };
+
+    it('reads the middle future of a verb in -μαι: ἐνκαθήσονται (Exo.23:33#3) is ἐγκάθημαι V-FMI-3P', () => {
+      expect(listed('ἐνκαθήσονται')).toContain(nfc('ἐγκάθημαι V-FMI-3P'));
+    });
+
+    it('reads the future perfect of καλέω: κεκλήσεται (Lev.13:45#27, Hos.11:12#21) is καλέω, as the future passive', () => {
+      expect(listed('κεκλήσεται')).toContain(nfc('καλέω V-FPI-3S'));
+    });
+
+    it('reads the future passive of a verb in -άω spelled -ωθ-, and of a nasal verb: γαυριωθήσεται (Num.23:24#9), αἰσθηθήσεσθε (Isa.33:11#4)', () => {
+      expect(listed('γαυριωθήσεται')).toContain(nfc('γαυριάω V-FPI-3S'));
+      expect(listed('αἰσθηθήσεσθε')).toContain(nfc('αἰσθάνομαι V-FPI-2P'));
+    });
+
+    it('reads the future of a verb in -έω with an ε before the η, a verb in -μι, -ομαι, and λανθάνω: ἐνδεηθήσεται, πετασθήσονται, οἰχήσεται, λήσεται, ἐπισκεπήσεται', () => {
+      expect(listed('ἐνδεηθήσεται')).toContain(nfc('ἐνδέω V-FPI-3S'));
+      expect(listed('πετασθήσονται')).toContain(nfc('πετάννυμι V-FPI-3P'));
+      expect(listed('οἰχήσεται')).toContain(nfc('οἴχομαι V-FMI-3S'));
+      expect(listed('λήσεται')).toContain(nfc('λανθάνω V-FMI-3S'));
+      expect(listed('ἐπισκεπήσεται')).toContain(nfc('ἐπισκέπτομαι V-2FPI-3S'));
+    });
+
+    it('reads the first aorist infinitive of a stem in -η-: ἐξαμαρτῆσαι (Ecc.5:5#7), ἐκβλαστῆσαι, οἰκτειρῆσαι, καταβοσκῆσαι', () => {
+      expect(listed('ἐξαμαρτῆσαι')).toContain(nfc('ἐξαμαρτάνω V-AAN'));
+      expect(listed('ἐκβλαστῆσαι')).toContain(nfc('ἐκβλαστάνω V-AAN'));
+      expect(listed('οἰκτειρῆσαι')).toContain(nfc('οἰκτείρω V-AAN'));
+      expect(listed('οἰκτειρήσαι')).toContain(nfc('οἰκτείρω V-AAN'));
+      expect(listed('καταβοσκῆσαι')).toContain(nfc('καταβόσκω V-AAN'));
+    });
+
+    it('reads the perfect second person singular of a lengthened stem, a liquid verb and a dental: ᾔτησαι (1Ki.2:22#15), ἐξῄρησαι (Eze.33:9#30), διαμεμαρτύρησαι (Exo.19:23#19), κεκόμισαι (Eze.16:58#8)', () => {
+      expect(listed('ᾔτησαι')).toContain(nfc('αἰτέω V-RPI-2S'));
+      expect(listed('ἐξῄρησαι')).toContain(nfc('ἐξαιρέω V-RPI-2S'));
+      expect(listed('διαμεμαρτύρησαι')).toContain(nfc('διαμαρτύρομαι V-RPI-2S'));
+      expect(listed('κεκόμισαι')).toContain(nfc('κομίζω V-RPI-2S'));
+    });
+
+    it('reads the aorist passive participle, feminine plural: ἀφορισθεῖσαι (Jos.16:9#5), καταλειφθεῖσαι (Jer.45:22#7)', () => {
+      expect(listed('ἀφορισθεῖσαι')).toContain(nfc('ἀφορίζω V-APP-NPF'));
+      expect(listed('καταλειφθεῖσαι')).toContain(nfc('καταλείπω V-APP-NPF'));
+    });
+
+    it('offers nothing to a form that is none of these: λύω', () => {
+      expect(listed('λύω').some((x) => x.includes('FPI') || x.includes('RPI-2S'))).toBe(false);
+    });
+  });
+
   describe('completeReadings: the nominals of the Septuagint listing: an irregular dative plural, the interrogative neuter plural, the comparative plural (mw-u2w5klk.499)', () => {
     const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['a rule'], ...extra });
     const row = (n: number, lemma: string, pos: string): string => `G${9600 + n}\tG${9600 + n} =\tG${9600 + n}\t${lemma}\tx\tG:${pos}\tgloss\t`;

@@ -34,6 +34,8 @@
 //      Story mw-u2w5klk.498: the verbs II of `paradigmReadings`: a future passive of a verb whose present has another stem (`IRREGULAR_STEMS`: ὀφθήσεται, ληφθήσεται, ἐπιτεθήσεται, ἐκχυθήσεται) with its compound's prefix joined
 //      (`compoundBares`: ὑφίστημι, ἐκφέρω, ἐμπίμπλημι) and the deponent's V-FOI beside it (rule 13); the middle future of a deponent, of -τίθημι and -βαίνω (13b); the first aorist infinitive in -σαι and the perfect second person in -σαι
 //      (25); the first and second aorist optatives, the Septuagint's Aeolic -σαισαν and -οισαν among them (26).
+//      Story mw-u2w5klk.527: the verbs III of `paradigmReadings`: a stem in -η- that is a liquid or nasal verb's (οἰκτειρῆσαι, ἐξαμαρτῆσαι, αἰσθηθήσεται: `etaStemPresents`), a verb in -μαι or -ομαι whose future has -ησ- (ἐνκαθήσονται, οἰχήσεται),
+//      λανθάνω's λήσεται and the future perfect κεκλήσεται (13b); the perfect second person of a lengthened stem (ᾔτησαι, 25b) and of a dental (κεκόμισαι); and the aorist passive participle, feminine (ἀφορισθεῖσαι, 25c).
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; `possessiveReadings`, in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
@@ -235,7 +237,7 @@ function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
   if (PERFECT_STEM_ENDINGS[last]) for (const e of PERFECT_STEM_ENDINGS[last]) bases.push(`${stem.slice(0, -1)}${e}`);
   if (vowels.includes(last)) {
     bases.push(`${stem}ω`);
-    if (last === 'η') bases.push(`${stem.slice(0, -1)}εω`, `${stem.slice(0, -1)}αω`);
+    if (last === 'η') bases.push(`${stem.slice(0, -1)}εω`, `${stem.slice(0, -1)}αω`, `${stem.slice(0, -1)}ω`);
     if (last === 'ω') bases.push(`${stem.slice(0, -1)}οω`);
   }
   // a deponent has no active present stem in -ω: πεπορευμένοι is πορεύομαι (story mw-u2w5klk.450)
@@ -350,7 +352,7 @@ function assimilatedStart(stem: string): string | undefined {
 const IRREGULAR_STEMS: ReadonlyArray<readonly [string, string]> = [
   ['γνωσ', 'γινωσκω'], ['γνωσ', 'γιγνωσκω'], ['βρω', 'εσθιω'], ['οφ', 'οραω'], ['ληφ', 'λαμβανω'], ['τε', 'τιθημι'], ['χυ', 'χεω'], ['βλη', 'βαλλω'], ['σβεσ', 'σβεννυμι'], ['πλησ', 'πιμπλημι'],
   ['ενεχ', 'φερω'], ['ριφ', 'ριπτω'], ['ριφ', 'ρριπτω'], ['ραγ', 'ρηγνυμι'], ['ταφ', 'θαπτω'], ['ωσ', 'ωθεω'], ['ολεσ', 'ολλυμι'], ['στα', 'ιστημι'], ['μνησ', 'μιμνησκω'], ['διδαχ', 'διδασκω'],
-  ['ιλασ', 'ιλασκομαι'], ['πλασ', 'πλασσω'], ['πασ', 'πασσω'], ['τρωσ', 'τιτρωσκω'], ['πρησ', 'πιμπρημι'], ['τα', 'τεινω'], ['τρω', 'τιτρωσκω'], ['βοσκη', 'βοσκω'], ['σω', 'σωζω'], ['τακ', 'τηκω'], ['σαπ', 'σηπω'], ['κλαυσ', 'κλαιω'], ['καυ', 'καιω'], ['σχε', 'εχω'], ['αλω', 'αλισκω'], ['ρυ', 'ρεω'],
+  ['ιλασ', 'ιλασκομαι'], ['πλασ', 'πλασσω'], ['πασ', 'πασσω'], ['τρωσ', 'τιτρωσκω'], ['πρησ', 'πιμπρημι'], ['τα', 'τεινω'], ['τρω', 'τιτρωσκω'], ['βοσκη', 'βοσκω'], ['σω', 'σωζω'], ['τακ', 'τηκω'], ['σαπ', 'σηπω'], ['κλαυσ', 'κλαιω'], ['καυ', 'καιω'], ['σχε', 'εχω'], ['αλω', 'αλισκω'], ['ρυ', 'ρεω'], ['αισθη', 'αισθανομαι'], ['πετασ', 'πεταννυμι'],
 ];
 
 /** The bare verbs a tense stem of IRREGULAR_STEMS can be of, the prefix before the tail joined to the present (a tail that begins with a vowel is also read with the vowel its prefix gave up: ἀπ-ενεχθ- is ἀποφέρω). */
@@ -362,6 +364,14 @@ function irregularBares(stem: string): string[] {
     for (const p of VOWEL_LETTERS.includes(tail[0]) && prefix ? [prefix, ...['α', 'ο', 'ι', 'ε'].map((v) => `${prefix}${v}`)] : [prefix]) out.push(...compoundBares(p, present));
   }
   return [...new Set(out)];
+}
+
+/**
+ * The presents a tense stem in -η- can have when it is not a vowel verb's (story mw-u2w5klk.527): a liquid verb whose tense takes -η- (οἰκτειρῆσαι of οἰκτείρω, διαμεμαρτύρησαι of διαμαρτύρομαι) and a verb with a nasal in its
+ * present (ἐξαμαρτῆσαι of ἐξαμαρτάνω, ἐκβλαστῆσαι of ἐκβλαστάνω, αἰσθηθήσεται of αἰσθάνομαι). `base` is the stem before the η.
+ */
+function etaStemPresents(base: string, nasalOnly = false): string[] {
+  return [...(nasalOnly ? [] : [`${base}ω`, `${base}ομαι`]), `${base}ανω`, `${base}ανομαι`];
 }
 
 /**
@@ -383,7 +393,7 @@ function passivePresentsRegular(stem: string, first: boolean): string[] {
   const head = stem.slice(0, -1);
   if ('αεηιουω'.includes(last)) {
     if (!first) return [];
-    return [`${stem}ω`, ...(last === 'η' ? [`${head}εω`, `${head}αω`] : []), ...(last === 'ω' ? [`${head}οω`] : [])];
+    return [`${stem}ω`, ...(last === 'η' ? [`${head}εω`, `${head}αω`, ...(head.endsWith('ε') ? [`${head}ω`] : [])] : []), ...(last === 'ω' ? [`${head}οω`, `${head}αω`] : [])];
   }
   const out: string[] = [];
   for (const v of presentVowels(stem)) for (const e of PASSIVE_STEM_ENDINGS[last] ?? []) out.push(`${v.slice(0, -1)}${e}`);
@@ -578,6 +588,9 @@ function augmentIndex(lexicon: Lexicon): Map<string, string[]> {
   return index;
 }
 
+/** The endings of the aorist passive participle's feminine after -θεισ- (bare), with the case, number and gender. */
+const AORIST_PASSIVE_PARTICIPLE_FEMININE: ReadonlyArray<readonly [string, string]> = [['α', 'NSF'], ['ησ', 'GSF'], ['αν', 'ASF'], ['ων', 'GPF'], ['αισ', 'DPF'], ['ασ', 'APF'], ['αι', 'NPF']];
+
 /** The first aorist subjunctive's endings after the stem of a liquid verb (ὑφάνῃς), bare, with the person. */
 const LIQUID_SUBJUNCTIVE: ReadonlyArray<readonly [string, string]> = [['ω', '1S'], ['ησ', '2S'], ['η', '3S'], ['ωμεν', '1P'], ['ητε', '2P'], ['ωσιν', '3P'], ['ωσι', '3P']];
 
@@ -640,6 +653,9 @@ function aoristActiveLemmas(stem: string, lexicon: Lexicon): string[] {
   bares.push(...irregularBares(stem));
   if (mark === 'σ') {
     if (VOWEL_LETTERS.includes(head.slice(-1))) bares.push(...passivePresentsRegular(head, true));
+    // a stem in -η- that is another verb's (καταβοσκῆσαι of καταβόσκω), a liquid verb's or a nasal verb's (οἰκτειρῆσαι, ἐξαμαρτῆσαι: story mw-u2w5klk.527)
+    bares.push(...irregularBares(head));
+    if (head.endsWith('η') && head.length > 3) bares.push(...etaStemPresents(head.slice(0, -1)));
     // a dental or sibilant verb: ἐλπίζω, κατασπεύδω; a stem of one or two letters (Ἀσαί) is too short to be told
     if (head.length >= 3) for (const e of VOWEL_LETTERS.includes(head.slice(-1)) ? ['ζω', 'δω', 'τω', 'θω'] : ['ζω', 'δω', 'τω', 'θω', 'σσω', 'ττω']) bares.push(`${head}${e}`);
   } else if ('ξψ'.includes(mark)) {
@@ -771,8 +787,8 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       if (!first && stem.endsWith('θ')) continue;
       for (const spelling of new Set([stem, assimilatedStart(stem) ?? stem])) {
         for (const present of passivePresents(spelling, first)) {
-          // the first future passive of a deponent, where the verb has no active present (V-FOI beside V-FPI): κτηθήσονται, ἐπισκεφθήσεται
-          for (const lemma of new Set([verbOf(lexicon, present) ?? (first && present.endsWith('ω') ? verbOf(lexicon, `${present.slice(0, -1)}ομαι`) : undefined)])) {
+          // the future passive of a deponent, where the verb has no active present (V-FOI beside V-FPI): κτηθήσονται, ἐπισκεφθήσεται, and the second future ἐπισκεπήσεται
+          for (const lemma of new Set([verbOf(lexicon, present) ?? (present.endsWith('ω') ? verbOf(lexicon, `${present.slice(0, -1)}ομαι`) : undefined)])) {
             if (!lemma) continue;
             for (const voice of voicesOf('pass', 'F', lemma)) {
               offer(lemma, `V-F${voice}I-${person}`);
@@ -794,6 +810,19 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     };
     for (const e of ['εω', 'αω', 'οω', 'εομαι', 'αομαι', 'οομαι']) middle(verbOf(lexicon, `${stem}${e}`));
     for (const joined of compoundBares(stem, 'ιημι')) middle(verbOf(lexicon, joined));
+    // a verb in -ημαι whose future has the stem's -ησ- (ἐνκαθήσονται is ἐγκάθημαι), and a nasal verb's (ἁμαρτήσεται): story mw-u2w5klk.527
+    for (const spelling of new Set([stem, assimilatedStart(stem) ?? stem])) {
+      middle(verbOf(lexicon, `${spelling}ημαι`));
+      middle(verbOf(lexicon, `${spelling}ομαι`));
+      for (const present of etaStemPresents(spelling, true)) middle(verbOf(lexicon, present));
+    }
+    // the future of λανθάνω and its compounds, whose stem is λη- (λήσεται, ἐπιλήσομαι)
+    if (stem.endsWith('λ')) for (const present of compoundBares(stem.slice(0, -1), 'λανθανω')) middle(verbOf(lexicon, present) ?? verbOf(lexicon, `${present.slice(0, -1)}ομαι`));
+    // the future perfect of καλέω, which has no code of its own: κεκλήσεται is read as the future passive (story mw-u2w5klk.527)
+    if (stem.endsWith('κεκλ')) {
+      const lemma = compoundOf(lexicon, stem.slice(0, -4), 'καλεω');
+      if (lemma) for (const voice of voicesOf('pass', 'F', lemma)) offer(lemma, `V-F${voice}I-${person}`);
+    }
     if (stem.length > 2 && stem.endsWith('στ')) for (const joined of compoundBares(stem.slice(0, -2), 'ιστημι')) middle(verbOf(lexicon, joined));
     if (stem.length > 1 && stem.endsWith('θ')) for (const joined of compoundBares(stem.slice(0, -1), 'τιθημι')) middle(verbOf(lexicon, joined));
     if (stem.length > 1 && stem.endsWith('β')) for (const joined of compoundBares(stem.slice(0, -1), 'βαινω')) middle(verbOf(lexicon, joined));
@@ -899,7 +928,24 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     }
   }
   if (bare.endsWith('σαι') && bare.length > 6 && reduplicated(bare.slice(0, -3))) {
-    for (const lemma of perfectParticipleLemmas(bare.slice(0, -3), lexicon)) for (const voice of voicesOf('mp', 'R', lemma)) offer(lemma, `V-R${voice}I-2S`);
+    // a dental stem's -σ- is the perfect's own (κεκόμισαι is κομίζω: κεκομισ-), so the stem is tried with it too (story mw-u2w5klk.527)
+    const stems = [bare.slice(0, -3), ...(bare.slice(0, -3).endsWith('ι') ? [bare.slice(0, -2)] : [])];
+    for (const lemma of new Set(stems.flatMap((s) => perfectParticipleLemmas(s, lexicon)))) for (const voice of voicesOf('mp', 'R', lemma)) offer(lemma, `V-R${voice}I-2S`);
+  }
+  // 25b. the perfect middle second person singular of a contract verb whose stem is lengthened, not reduplicated (ᾔτησαι is αἰτέω, ἐξῄρησαι ἐξαιρέω; story mw-u2w5klk.527)
+  for (const [contract, long] of [['ε', 'η'], ['α', 'η'], ['ο', 'ω']]) {
+    if (!bare.endsWith(`${long}σαι`)) continue;
+    for (const lemma of augmentIndex(lexicon).get(`${contract}|${bare.slice(0, -(long.length + 3))}`) ?? []) for (const voice of voicesOf('mp', 'R', lemma)) offer(lemma, `V-R${voice}I-2S`);
+  }
+  // 25c. the aorist passive participle, feminine (ἀφορισθεῖσαι, καταλειφθεῖσαι), from the aorist passive's stem (story mw-u2w5klk.527)
+  for (const [ending, cng] of AORIST_PASSIVE_PARTICIPLE_FEMININE) {
+    if (!bare.endsWith(`θεισ${ending}`)) continue;
+    const stem = bare.slice(0, -(4 + ending.length));
+    if (stem.length < 2) continue;
+    for (const present of passivePresents(stem, true)) {
+      const lemma = verbOf(lexicon, present) ?? (present.endsWith('ω') ? verbOf(lexicon, `${present.slice(0, -1)}ομαι`) : undefined);
+      if (lemma) for (const voice of voicesOf('pass', 'A', lemma)) offer(lemma, `V-A${voice}P-${cng}`);
+    }
   }
   // 26. the optative of the first aorist (θηρεύσαισαν, ὀλέσαισαν, περιπατήσαισαν: the Septuagint's Aeolic -σαισαν; ἀπώσειεν: -σειεν) and of the second aorist (ἴδοισαν, ἔλθοισαν, γνοίη, γνῴην) (story mw-u2w5klk.475, .498)
   for (const [ending, person] of AORIST_OPTATIVE) {
