@@ -1,8 +1,8 @@
 // src/settings/entries/dials.ts — the registry entries of the Settings home's top rows: Which languages? and the two dials (SETTINGS slots 10 to 30, src/settings/entry.ts).
-import { getGreekInterest, getHebrewInterest, setGreekInterest, setHebrewInterest, setLanguages } from '../../data/repositories';
+import { getLanguages, setGreekInterest, setHebrewInterest, setLanguages } from '../../data/repositories';
 import { greekInterestSetting, greekLevelOf } from '../definitions/greekInterest';
 import { hebrewInterestSetting, hebrewLevelOf } from '../definitions/hebrewInterest';
-import { LANGUAGES_CHOICES, languagesOf, type Languages } from '../definitions/interest';
+import { LANGUAGES_CHOICES, type Languages } from '../definitions/interest';
 import { fromDefinition, slotted, type SettingEntry } from '../entry';
 
 /**
@@ -17,7 +17,7 @@ const languagesEntry: SettingEntry = {
   // PROVISIONAL (the Mayor's words, the Governor to confirm)
   hint: 'The Bible in English, or with its Greek, its Hebrew, or both',
   allowed: { kind: 'choice', values: LANGUAGES_CHOICES },
-  read: async () => languagesOf(await getGreekInterest(), await getHebrewInterest()),
+  read: getLanguages,
   write: (value) => setLanguages(String(value) as Languages),
   show: (value) => `Which languages?: ${LANGUAGES_CHOICES.find((c) => c.value === value)?.label ?? String(value)}`,
 };

@@ -29,7 +29,7 @@ import {
 } from '../../settings/definitions/greekInterest';
 import { HEBREW_TOP, hebrewInterestSetting, hebrewLevelOf, type HebrewLevel } from '../../settings/definitions/hebrewInterest';
 import { languagesOf, type InterestLang, type InterestLevel, type InterestLevels, type Languages } from '../../settings/definitions/interest';
-import { getSetting, setSetting } from '../../settings/store';
+import { getSetting, setSetting, settingRow } from '../../settings/store';
 import { BOOK_INDEX } from '../bookIndex';
 import { parseGoal } from '../goal';
 import { BRINGS, broughtUpTo } from './greekBrings';
@@ -127,7 +127,7 @@ async function moveDial(lang: InterestLang, to: InterestLevel): Promise<void> {
   const after = Math.max(to, other);
   for (const m of MANAGED) {
     if (m.from <= after) continue;
-    const row = await db.settings.get(m.key);
+    const row = await settingRow(m.key);
     if (row && before >= m.from) await db.settings.put({ key: KEPT_PREFIX + m.key, value: String(row.value) });
     if (m.always ? row?.value !== m.off : row !== undefined && row.value !== m.off) await m.write(m.off);
   }
@@ -137,7 +137,7 @@ async function moveDial(lang: InterestLang, to: InterestLevel): Promise<void> {
   // his own value of a setting that comes back wins over the step's starting value
   for (const m of MANAGED) {
     if (m.from <= before || m.from > after) continue;
-    const kept = await db.settings.get(KEPT_PREFIX + m.key);
+    const kept = await settingRow(KEPT_PREFIX + m.key);
     if (!kept) continue;
     await m.write(String(kept.value));
     await db.settings.delete(KEPT_PREFIX + m.key);
@@ -162,7 +162,7 @@ export async function getLanguages(): Promise<Languages> {
 
 /** The level a dial was left at when its language was dropped, at least 1 (the level choosing the language again puts it back to), or 1. */
 async function levelToRestore(lang: InterestLang): Promise<InterestLevel> {
-  const kept = await db.settings.get(keptLevelKey(lang));
+  const kept = await settingRow(keptLevelKey(lang));
   const level = kept ? Number(kept.value) : 1;
   return interestOrOne(level);
 }
@@ -192,7 +192,7 @@ export async function setLanguages(to: Languages): Promise<void> {
 /** Places the phone on the dial, once: the saved level if there is one, else the start level a test left in localStorage, else 0 for a phone with nothing of a reader
  * kept (nothing else is written: it is still a new reader for the welcome), else the level his own settings place him at (placementOf). Returns the level. */
 export async function placeGreekInterest(): Promise<GreekLevel> {
-  const saved = await db.settings.get(DIAL_KEY);
+  const saved = await settingRow(DIAL_KEY);
   if (saved) return greekLevelOf(saved.value);
   const seam = window.localStorage.getItem(GREEK_START_KEY);
   let level: GreekLevel;
@@ -220,8 +220,9 @@ export async function raiseHebrewInterest(to: HebrewLevel): Promise<void> {
  * test seam (HEBREW_START_KEY) says, else equal to the Greek one: everything Hebrew hung off the Greek step before, so nothing he could see vanishes (PROVISIONAL). A phone with
  * nothing of a reader starts both at 0. Returns the two levels. */
 export async function placeInterest(): Promise<{ greek: GreekLevel; hebrew: HebrewLevel }> {
-  const greek = await placeGreekInterest();
-  const saved = await db.settings.get(HEBREW_DIAL_KEY);
+  // both reads start together: a read made after an await of a native async function has left the run's Dexie zone, and would be a table read of its own (src/settings/store.ts readTogether);
+  // placing the Greek dial never writes the Hebrew row, so the one read of it is the same either way
+  const [greek, saved] = await Promise.all([placeGreekInterest(), settingRow(HEBREW_DIAL_KEY)]);
   if (saved) return { greek, hebrew: hebrewLevelOf(saved.value) };
   const seam = window.localStorage.getItem(HEBREW_START_KEY);
   const hebrew: HebrewLevel = seam !== null && seam !== '' && Number.isInteger(Number(seam)) && Number(seam) >= 0 && Number(seam) <= HEBREW_TOP ? hebrewLevelOf(seam) : greek;
