@@ -22,8 +22,8 @@ Jos.4:24#2	V-2AAS-3P	γινώσκω		0.80
 Jos.5:1#52	P-DPM	αὐτός		0.80	
 Jos.5:7#3	D-GPM	οὗτος		0.80	
 Jos.5:10#7	N-ASN	πάσχα		0.80	
-Jos.5:12#7	N-NSN	μάννα	guess	0.40	guess: the model chose outside the candidates
-Jos.5:12#23	N-NSN	μάννα	guess	0.40	guess: the model chose outside the candidates
+Jos.5:12#7	N-NSN	μάννα		0.80	
+Jos.5:12#23	N-NSN	μάννα		0.80	
 Jos.6:13#24	PREP	ὄπισθεν		0.80	
 Jos.6:18#10	V-AOP-NPM	ἐνθυμέομαι	unsure	0.50	model: unsure
 Jos.6:23#16	V-2AAI-3P	ἐξάγω		0.80	
@@ -84,9 +84,9 @@ Jos.13:30#4	N-NPN	ὅριον		0.80
 Jos.13:31#17	T-DPM	ὁ		0.80	
 Jos.13:32#9	N-DSF	Ἀραβώθ	unsure	0.50	model: unsure
 Jos.14:8#9	V-AAI-3P	μεθίστημι		0.80	
-Jos.14:10#10	A-NSN	τεσσαρακοστός	guess	0.40	guess: the model answered with no candidates
-Jos.15:3#6	N-GSM	Ἀκραβείν	guess	0.40	guess: the model answered with no candidates
-Jos.15:10#16	N-ASF	Ἰαρείν	guess	0.40	guess: the model answered with no candidates
+Jos.14:10#10	A-ASN	τεσσαρακοστός		0.80	
+Jos.15:3#6	N-GSF	Ἀκραβείν		0.80	
+Jos.15:10#16	N-ASF	Ἰαρείν		0.80	
 Jos.15:11#4	N-NSN	ὅριον		0.80	
 Jos.15:12#3	N-NPN	ὅριον	unsure	0.50	model: unsure
 Jos.15:14#14	N-ASM	Θοαλμεί		0.80	
@@ -95,7 +95,7 @@ Jos.15:27#2	N-NSF	Σερεί	unsure	0.50	model: unsure
 Jos.15:28#8	P-GPF	αὐτός	unsure	0.50	model: unsure
 Jos.15:29#3	N-NSF	Βακώκ	unsure	0.50	model: unsure
 Jos.15:38#6	N-NSF	Ἰακαρεήλ	unsure	0.50	model: unsure
-Jos.15:55#1	N-NSF	Μαώρ	guess	0.40	guess: the model answered with no candidates
+Jos.15:55#1	N-NSF	Μαώρ		0.80	
 Jos.15:55#7	N-NSF	Ἰτάν	unsure	0.50	model: unsure
 Jos.15:59#28	N-NSF	Εωβης	unsure	0.50	model: unsure
 Jos.16:1#18	N-GSF	Ἱεριχώ		0.80	
