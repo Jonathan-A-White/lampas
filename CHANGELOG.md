@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.524
+_2026-12-05_
+- Fixed: A reading goal can now end at the real last verse of Nehemiah 7, Luke 17 and some chapters of Acts, and links to those verses open them.
+
 ## 0.7.520
 _2026-12-05_
 - Fixed: 246 words in the Septuagint's Joshua, Psalms and Exodus that were drawn as guesses are now drawn as sure (4 take the Septuagint's own spelling of a name).
