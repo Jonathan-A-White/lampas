@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.514
+_2026-12-05_
+- Fixed: Looking up a verse in Psalms 77 no longer offers the Guzik Psalms book in Logos, which does not have that psalm; it opens Guzik's page on the web instead.
+
 ## 0.7.506
 _2026-12-04_
 - Fixed: the verses named at the end of the Tanakh seam note into Matthew can now be tapped to read them.

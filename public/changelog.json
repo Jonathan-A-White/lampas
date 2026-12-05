@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.514",
+    "date": "2026-12-05",
+    "story": "mw-qtu3zvz.293",
+    "kind": "fixed",
+    "text": "Looking up a verse in Psalms 77 no longer offers the Guzik Psalms book in Logos, which does not have that psalm; it opens Guzik's page on the web instead."
+  },
+  {
     "version": "0.7.506",
     "date": "2026-12-04",
     "story": "mw-fnvjof.17.395",
