@@ -457,7 +457,8 @@ function dativePluralLemmas(s: string): string[] {
     return [...new Set([`${head}ηρ`, ...(head.endsWith('δ') ? [`${head.slice(0, -1)}ηρ`] : [])])];
   }
   // a stem in -τ- or -δ- drops it before the -σιν (story mw-u2w5klk.554): αἰχμάλωσιν is the dative plural of αἰχμάλωτος, ἐλπίσιν of ἐλπίς (-ιδ-), λαμπάσιν of λαμπάς
-  if (/[αιυω]σ$/.test(s)) return [`${s.slice(0, -1)}τοσ`, ...(/[αι]σ$/.test(s) && s.length > 4 ? [s] : [])];
+  // (a stem of four letters is none of these: τρισίν is τρεῖς's, not τρίτος's)
+  if (/[αιυω]σ$/.test(s) && s.length > 4) return [`${s.slice(0, -1)}τοσ`, ...(/[αι]σ$/.test(s) ? [s] : [])];
   return [];
 }
 
