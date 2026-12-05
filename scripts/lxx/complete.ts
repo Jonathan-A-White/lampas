@@ -461,7 +461,7 @@ function dativePluralLemmas(s: string): string[] {
  * nominal endings of a comparative in -ων (ἥττονες of ἥσσων: the Septuagint writes -ττ- where TBESG has -σσ-, and TBESG heads the comparative that is a word of its own), each with the comparative's -C.
  * `bare` is the form's letters (bareOf), `offer` adds a reading when the lemma is not undefined. A lemma is offered only when `lexicon` (TBESG) has it.
  */
-function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: string | undefined, morph: string) => void): void {
+function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: string | undefined, morph: string) => void, alone?: string): void {
   const dative = /^(.*[σξψ])ιν?$/.exec(bare);
   if (dative) {
     for (const lemma of dativePluralLemmas(dative[1])) {
@@ -478,7 +478,11 @@ function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: st
   }
   // the accusative singular of a noun in -σις (ἔκθεσιν, ἐπικράτησιν, ἐκλύτρωσιν): the lemma is the form with its -ν as a -ς
   if (/[εηωα]σιν$/.test(bare)) {
-    for (const entry of lexicon.get(`${bare.slice(0, -1)}σ`) ?? []) if (/N-F/.test(entry.pos) && /ις$/.test(entry.lemma)) offer(entry.lemma, 'N-ASF');
+    const entries = lexicon.get(`${bare.slice(0, -1)}σ`) ?? [];
+    for (const entry of entries) if (/N-F/.test(entry.pos) && /ις$/.test(entry.lemma)) offer(entry.lemma, 'N-ASF');
+    // a noun TBESG lacks (ἐπικράτησιν, ἔκθεσιν; story mw-u2w5klk.553) is read from the form alone (`alone`, the form in its own spelling) when the word has no candidate, in -ησιν and -εσιν only: a form in -ωσιν
+    // is a verb's subjunctive as often (λύωσιν), in -ασιν a perfect's third plural or a dative plural, and a capital is a name
+    if (alone && entries.length === 0 && /[εη]σιν$/.test(bare) && bare.length > 6 && !isCapital(alone) && alone.normalize('NFC').endsWith('ν')) offer(`${alone.normalize('NFC').slice(0, -1)}ς`, 'N-ASF');
   }
   // the plural of a comparative in -ων (ἥττονες, ἥσσονας, κρείττονες, πλείονες, ἥττους): the lemma with its -σσ- or -ττ-, the parsing a comparative's -C
   for (const [ending, codes] of ON_ADJECTIVE_ENDINGS) {
@@ -881,7 +885,7 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     for (const present of presentsOfFutureStem(bare.slice(0, -ending.length))) offer(verbOf(lexicon, present), `V-FMI-${person}`);
   }
   // 15. the nominals' endings (nominalEndingReadings: the dative plural of the third declension, the accusative of a noun in -σις, the plural of a comparative)
-  nominalEndingReadings(bare, lexicon, offer);
+  nominalEndingReadings(bare, lexicon, offer, candidates.length === 0 ? form : undefined);
   // 16. the second aorist imperative of a verb whose aorist stem the rules cannot guess (ἐκλιπέτωσαν, φύγετε, φυγοῦ): the listed stems, and the stem with its ι or υ the present's ει or ευ (λιπ-/λειπ-, φυγ-/φευγ-)
   for (const [ending, morph] of SECOND_AORIST_IMPERATIVE) {
     if (!bare.endsWith(ending)) continue;
