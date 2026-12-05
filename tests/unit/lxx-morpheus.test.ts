@@ -1671,6 +1671,21 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       expect(listed('ἔκθεσιν')).toContain(nfc('ἔκθεσις N-ASF'));
     });
 
+    it('reads a noun in -σις from the form alone when TBESG lacks it and the word has no candidate: ἐπικράτησιν (mw-u2w5klk.553) is ἐπικράτησις N-ASF, as is ἔκθεσιν with no lexicon row', () => {
+      expect(listed('ἐπικράτησιν')).toContain(nfc('ἐπικράτησις N-ASF'));
+      const bare = readTbesg(row(0, 'δύω', 'V'));
+      const word = { ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+      const got = completeReadings([word], () => nfc('ἔκθεσιν'), undefined, { lexicon: bare, ntPos: new Map<string, Set<string>>() })[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+      expect(got).toContain(nfc('ἔκθεσις N-ASF'));
+    });
+
+    it('does not read a noun from the form alone when the word has a candidate or the form is a verb that ends in -ωσιν: λύωσιν, a name, a short stem', () => {
+      expect(listed('ἐπικράτησιν', [cand('ἐπικρατέω', 'V-AAS-3P')]).some((x) => x.includes('N-ASF'))).toBe(false);
+      expect(listed('λύωσιν').some((x) => x.includes('N-ASF'))).toBe(false);
+      expect(listed('Ἐπικράτησιν').some((x) => x.includes('ἐπικράτησις') || x.includes('Ἐπικράτησις'))).toBe(false);
+      expect(listed('ησιν').some((x) => x.includes('N-ASF'))).toBe(false);
+    });
+
     it('does not make a noun of a verb in -σιν: δύσουσιν, nor a dative of a form that is a nominative: θυγάτηρ', () => {
       expect(listed('δύσουσιν').some((x) => x.includes('N-'))).toBe(false);
       expect(listed('θυγάτηρ', [cand('θυγάτηρ', 'N-NSF')]).some((x) => x.includes('DP'))).toBe(false);
