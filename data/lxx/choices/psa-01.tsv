@@ -132,7 +132,7 @@ Psa.5:2#1	T-APN	ὁ		0.80
 Psa.5:2#2	N-APN	ῥῆμα		0.80	
 Psa.5:2#4	V-ADM-2S	ἐνωτίζομαι		0.80	
 Psa.5:2#6	V-2AAM-2S	συνίημι		0.80	
-Psa.5:3#1	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.5:3#1	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.5:4#1	T-ASN	ὁ		0.80	
 Psa.5:4#3	V-FDI-2S	εἰσακούω		0.80	
 Psa.5:4#7	T-ASN	ὁ		0.80	
@@ -191,7 +191,7 @@ Psa.6:11#11	V-APO-3P	αἰσχύνω		0.80
 Psa.7:1#1	N-NSM	ψαλμός		0.80	
 Psa.7:1#2	T-DSM	ὁ		0.80	
 Psa.7:1#3	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-Psa.7:1#5	V-AAI-3S	ᾄδω	guess	0.40	guess: the model chose outside the candidates
+Psa.7:1#5	V-AAI-3S	ᾄδω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.7:1#11	N-GSM	Χουσεί		0.80	
 Psa.7:1#13	N-GSM	Ἰεμενεί		0.80	
 Psa.7:2#11	A-GPM	πᾶς		0.80	
@@ -353,7 +353,7 @@ Psa.9:18#7	A-NPN	πᾶς		0.80
 Psa.9:18#8	T-NPN	ὁ		0.80	
 Psa.9:18#9	N-NPN	ἔθνος		0.80	
 Psa.9:18#10	T-NPN	ὁ		0.80	
-Psa.9:18#11	V-PNP-NPN	ἐπιλανθάνω	guess	0.40	guess: the model chose outside the candidates
+Psa.9:18#11	V-PNP-NPN	ἐπιλανθάνω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.9:19#4	N-ASN	τέλος		0.80	
 Psa.9:19#5	V-FPI-3S	ἐπιλανθάνομαι	unsure	0.50	model: unsure
 Psa.9:19#10	T-GPM	ὁ		0.80	
@@ -643,7 +643,7 @@ Psa.15:11#12	N-NPF	τερπνότης		0.80
 Psa.15:11#18	N-ASN	τέλος		0.80	
 Psa.16:1#2	T-GSM	ὁ		0.80	
 Psa.16:1#3	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-Psa.16:1#9	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.16:1#9	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.16:1#13	V-ADM-2S	ἐνωτίζομαι		0.80	
 Psa.16:2#4	T-NSN	ὁ		0.80	
 Psa.16:2#5	N-NSN	κρίμα		0.80	

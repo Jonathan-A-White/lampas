@@ -187,7 +187,7 @@ Psa.148:14#5	P-GSM	αὐτός		0.80
 Psa.148:14#8	N-GSM	Ἰσραήλ		0.80	
 Psa.148:14#11	P-DSM	αὐτός		0.80	
 Psa.149:1#1	PRT	ἀλληλουϊα		0.80	
-Psa.149:1#2	V-AAM-2P	ᾄδω	guess	0.40	guess: the model answered with no candidates
+Psa.149:1#2	V-AAM-2P	ᾄδω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.149:1#5	N-ASN	ᾆσμα		0.80	
 Psa.149:1#6	A-ASN	καινός		0.80	
 Psa.149:1#9	P-GSM	αὐτός		0.80	

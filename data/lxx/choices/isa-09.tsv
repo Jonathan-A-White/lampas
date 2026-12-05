@@ -511,7 +511,7 @@ Isa.60:7#13	A-NPN	δεκτός		0.80
 Isa.60:7#15	T-ASN	ὁ		0.80	
 Isa.60:7#16	N-ASN	θυσιαστήριον		0.80	
 Isa.60:7#24	V-FPI-3S	δοξάζω		0.80	
-Isa.60:8#2	D-NPM	ὅδε, ἥδε	guess	0.40	guess: the model chose outside the candidates
+Isa.60:8#2	D-NPM	ὅδε, ἥδε	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Isa.60:9#6	N-NPN	πλοῖον		0.80	
 Isa.60:9#7	N-GSM	Θαρσείς	guess	0.40	guess: the model chose outside the candidates
 Isa.60:9#9	A-DPM	πρῶτος	unsure	0.50	model: unsure

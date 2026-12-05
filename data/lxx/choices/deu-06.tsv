@@ -225,7 +225,7 @@ Deu.27:10#16	T-APN	ὁ		0.80
 Deu.27:10#17	N-APN	δικαίωμα		0.80	
 Deu.27:10#18	P-GSM	αὐτός		0.80	
 Deu.27:10#19	K-APN	ὅσος		0.80	
-Deu.27:12#8	N-DSN	Γαριζίν	guess	0.40	guess: the model answered with no candidates
+Deu.27:12#8	N-DSN	Γαριζίν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Deu.27:12#12	N-NSM	Συμεών		0.80	
 Deu.27:12#13	N-NSM	Λευΐ		0.80	
 Deu.27:12#14	N-NSM	Ἰούδας		0.80	

@@ -536,7 +536,7 @@ Dan.9:17#23	T-ASN	ὁ		0.80
 Dan.9:17#24	A-ASN	ἅγιος		0.80	
 Dan.9:17#26	T-ASN	ὁ		0.80	
 Dan.9:17#27	A-ASN	ἔρημος	guess	0.40	guess: the model chose outside the candidates
-Dan.9:18#1	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Dan.9:18#1	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Dan.9:18#3	T-ASN	ὁ		0.80	
 Dan.9:18#4	N-ASN	οὖς		0.80	
 Dan.9:18#14	V-2AAM-2S	εἴδω		0.80	

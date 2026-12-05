@@ -155,7 +155,7 @@ Exo.30:24#5	T-GSN	ὁ		0.80
 Exo.30:24#6	A-GSN	ἅγιος		0.80	
 Exo.30:24#8	N-ASN	ἔλαιον		0.80	
 Exo.30:24#10	N-GPF	ἐλαία	unsure	0.50	model: unsure
-Exo.30:24#11	N-ASM	εἵν	guess	0.40	guess: the model chose outside the candidates
+Exo.30:24#11	N-ASM	εἵν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.30:25#3	P-ASN	αὐτός		0.80	
 Exo.30:25#4	N-ASN	ἔλαιον		0.80	
 Exo.30:25#5	N-ASN	χρῖσμα		0.80	

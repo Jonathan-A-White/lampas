@@ -421,7 +421,7 @@ Gen.10:3#6	N-NSM	Ῥιφάθ		0.80
 Gen.10:3#8	N-NSM	Θεργαμά		0.80	
 Gen.10:4#3	N-GSM	Ἰωυάν		0.80	
 Gen.10:4#4	N-NSM	Ἐλισά		0.80	
-Gen.10:4#6	N-NSM	Θαρσίς	guess	0.40	guess: the model chose outside the candidates
+Gen.10:4#6	N-NSM	Θαρσίς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:4#7	N-NPM	Κήτιος	guess	0.40	guess: the model answered with no candidates
 Gen.10:4#8	A-NPM	Ῥόδιος		0.80	
 Gen.10:5#2	D-GPM	οὗτος		0.80	
@@ -430,11 +430,11 @@ Gen.10:5#10	P-GPM	αὐτός		0.80
 Gen.10:5#17	P-GPM	αὐτός		0.80	
 Gen.10:5#22	P-GPM	αὐτός		0.80	
 Gen.10:6#3	N-GSM	Χάμ		0.80	
-Gen.10:6#4	N-NSM	Χούς	guess	0.40	guess: the model chose outside the candidates
-Gen.10:6#6	N-NSM	Μεσράιμ	guess	0.40	guess: the model answered with no candidates
+Gen.10:6#4	N-NSM	Χούς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Gen.10:6#6	N-NSM	Μεσράιμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:6#7	N-NSM	Φούδ		0.80	
 Gen.10:6#9	N-NSF	Χαναάν		0.80	
-Gen.10:7#3	N-GSM	Χούς	guess	0.40	guess: the model chose outside the candidates
+Gen.10:7#3	N-GSM	Χούς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:7#4	N-NSM	Σαβά		0.80	
 Gen.10:7#6	N-NSM	Εὑιλά		0.80	
 Gen.10:7#8	N-NSM	Σαβαθά		0.80	
@@ -443,7 +443,7 @@ Gen.10:7#12	N-NSM	Σαβακαθά		0.80
 Gen.10:7#15	N-GSM	Ῥεγχμά		0.80	
 Gen.10:7#16	N-NSM	Σαβά		0.80	
 Gen.10:7#18	N-NSM	Δαδάν		0.80	
-Gen.10:8#1	N-NSM	Χούς	guess	0.40	guess: the model chose outside the candidates
+Gen.10:8#1	N-NSM	Χούς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:8#9	N-NSM	γίγας		0.80	
 Gen.10:9#3	N-NSM	γίγας		0.80	
 Gen.10:9#4	N-NSM	κυνηγός		0.80	
@@ -466,7 +466,7 @@ Gen.10:12#5	A-ASN	μέσος		0.80
 Gen.10:12#6	N-GSF	Νινευή		0.80	
 Gen.10:12#9	A-ASN	μέσος		0.80	
 Gen.10:12#10	N-GSF	Χάλαχ		0.80	
-Gen.10:13#2	N-NSM	Μεσράιμ	guess	0.40	guess: the model answered with no candidates
+Gen.10:13#2	N-NSM	Μεσράιμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:13#5	N-ASM	Λουδιείμ		0.80	
 Gen.10:13#8	N-ASM	Νεφθαλιείμ		0.80	
 Gen.10:13#11	N-ASM	Αἰνεμετιείμ		0.80	
@@ -508,7 +508,7 @@ Gen.10:21#13	N-DSM	Ἰάφεθ		0.80
 Gen.10:21#14	T-GSM	ὁ		0.80	
 Gen.10:21#15	A-GSM-C	μέγας		0.80	
 Gen.10:22#2	N-GSM	Σήμ		0.80	
-Gen.10:22#3	N-NSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Gen.10:22#3	N-NSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:22#5	N-NSM	Ἀσσούρ		0.80	
 Gen.10:22#9	N-NSM	Λούδ		0.80	
 Gen.10:22#11	N-NSM	Ἀράμ		0.80	

@@ -350,27 +350,27 @@ Num.33:36#23	N-ASF	Φαράν		0.80
 Num.33:36#26	N-NSM	Καδής	unsure	0.50	model: unsure
 Num.33:37#4	N-GSF	Καδής		0.80	
 Num.33:37#6	V-2AAI-3P	παρεμβάλλω		0.80	
-Num.33:37#8	N-ASN	Ὣρ	guess	0.40	guess: the model answered with no candidates
+Num.33:37#8	N-ASN	Ὣρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.33:37#9	T-ASN	ὁ		0.80	
 Num.33:37#10	N-ASN	ὄρος		0.80	
 Num.33:37#11	ADV	πλησίον		0.80	
 Num.33:37#13	N-GSF	Ἐδώμ		0.80	
 Num.33:38#3	N-NSM	Ἀαρών		0.80	
 Num.33:38#13	T-DSN	ὁ		0.80	
-Num.33:38#14	A-DSN	τεσσερακοστός	guess	0.40	guess: the model answered with no candidates
+Num.33:38#14	A-DSN	τεσσαρακοστός		0.80	
 Num.33:38#20	N-GSM	Ἰσραήλ		0.80	
 Num.33:39#2	N-NSM	Ἀαρών		0.80	
 Num.33:39#4	A-GPN	τρεῖς, τρία	guess	0.40	guess: the model chose outside the candidates
 Num.33:39#10	CONJ	ὅτε		0.80	
 Num.33:39#11	V-IAI-3S	ἀποθνήσκω		0.80	
-Num.33:39#13	N-DSN	Ὣρ	guess	0.40	guess: the model answered with no candidates
-Num.33:40#4	N-NSM	Χαναναῖος	guess	0.40	guess: the model answered with no candidates
+Num.33:39#13	N-DSN	Ὣρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Num.33:40#4	N-NSM	Χαναναῖος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.33:40#6	N-GSF	Ἀράδ		0.80	
 Num.33:40#9	V-IAI-3S	κατοικέω		0.80	
 Num.33:40#12	N-GSF	Χαναάν		0.80	
 Num.33:40#13	CONJ	ὅτε		0.80	
 Num.33:40#17	N-GSM	Ἰσραήλ		0.80	
-Num.33:41#4	N-GSN	Ὣρ	guess	0.40	guess: the model answered with no candidates
+Num.33:41#4	N-GSN	Ὣρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.33:41#8	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:41#10	N-ASF	Σελμωνά		0.80	
 Num.33:42#4	N-GSF	Σελμωνά		0.80	
@@ -515,7 +515,7 @@ Num.34:9#15	N-NPN	ὅριον		0.80
 Num.34:10#4	P-DPM	αὐτός		0.80	
 Num.34:10#5	T-APN	ὁ		0.80	
 Num.34:10#6	N-APN	ὅριον		0.80	
-Num.34:10#9	N-GSF	Ἁρσεναείμ	guess	0.40	guess: the model answered with no candidates
+Num.34:10#9	N-GSF	Ἁρσεναείμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.34:10#10	N-GSF	Σεπφάμαρ		0.80	
 Num.34:11#3	T-NPN	ὁ		0.80	
 Num.34:11#4	N-NPN	ὅριον		0.80	

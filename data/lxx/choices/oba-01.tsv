@@ -114,7 +114,7 @@ Oba.1:19#21	N-GSM	Ἐφραίμ		0.80
 Oba.1:19#23	T-ASN	ὁ		0.80	
 Oba.1:19#24	N-ASN	πεδίον		0.80	
 Oba.1:19#27	N-ASM	Βενιαμίν		0.80	
-Oba.1:19#30	N-ASF	Γαλααδεῖτις	guess	0.40	guess: the model answered with no candidates
+Oba.1:19#30	N-ASF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Oba.1:20#9	N-GSM	Ἰσραήλ		0.80	
 Oba.1:20#11	T-GPM	ὁ		0.80	
 Oba.1:20#12	A-GPM	Χανααναῖος		0.80	

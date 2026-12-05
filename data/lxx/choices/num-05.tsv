@@ -246,7 +246,7 @@ Num.16:14#6	N-ASN	γάλα		0.80
 Num.16:14#8	N-ASN	μέλι		0.80	
 Num.16:14#22	D-GPM	ἐκεῖνος		0.80	
 Num.16:14#24	V-AAI-2S	ἐκκόπτω		0.80	
-Num.16:15#10	V-2AAS-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Num.16:15#10	V-2AAS-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.16:15#14	P-GPM	αὐτός		0.80	
 Num.16:15#16	N-ASN	ἐπιθύμημα		0.80	
 Num.16:15#17	A-GSM	οὐδείς		0.80	
