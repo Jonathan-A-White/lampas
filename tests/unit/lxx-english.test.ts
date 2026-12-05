@@ -857,3 +857,20 @@ describe("a Lampas chapter with a skipped verse number (Neh 7, mw-u2w5klk.550)",
     expect(exists(lampas, 'neh 6:20')).toBe(false);
   });
 });
+
+// mw-u2w5klk.560: buildMaps keeps the problems of all three maps, not only toLampas's; a cell only one map reads (Brenton's, for LXX2012) is reported, and a cell two maps read is told once.
+describe('the problems of every map are kept (mw-u2w5klk.560)', () => {
+  const table = (cells: string): string => `#DataStart(Condensed)\n$Gen.1:1\tEnglish KJV\tGreek\tGreek2 (eg Brenton)\n${cells}\n#DataEnd(Condensed)\n`;
+  it('lists an unreadable English-side cell', () => {
+    const odd = buildMaps(parseTvtms(table('OneToOne\tGen.9:Q\tGen.1:1\tGen.1:1')));
+    expect(odd.problems.filter((p) => p.includes('unreadable cell') && p.includes('Gen.9:Q'))).toHaveLength(1);
+  });
+  it('lists an unreadable Brenton cell, which only the LXX2012 map reads', () => {
+    const odd = buildMaps(parseTvtms(table('OneToOne\tGen.1:1\tGen.1:1\tGen.9:Q')));
+    expect(odd.problems.filter((p) => p.includes('unreadable cell') && p.includes('Gen.9:Q'))).toHaveLength(1);
+  });
+  it('tells a row that both directions read once', () => {
+    const odd = buildMaps(parseTvtms(table('OneToOne\tGen.1:1\tGen.9:Q\tGen.1:1')));
+    expect(odd.problems.filter((p) => p.includes('Gen.9:Q'))).toHaveLength(1);
+  });
+});
