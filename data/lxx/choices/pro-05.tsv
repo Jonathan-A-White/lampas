@@ -88,7 +88,7 @@ Pro.26:22#8	N-APN	ταμεῖον		0.80
 Pro.26:23#1	N-NSN	ἀργύριον	unsure	0.50	model: unsure
 Pro.26:23#2	V-PPP-NSN	δίδωμι		0.80	
 Pro.26:23#6	N-ASN	ὄστρακον	unsure	0.50	model: unsure
-Pro.26:23#7	A-NSN	ἡγητέος	guess	0.40	guess: the model chose outside the candidates
+Pro.26:23#7	A-NSN	ἡγητέος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Pro.26:23#8	N-NPN	χεῖλος		0.80	
 Pro.26:23#9	A-NPN	λεῖος		0.80	
 Pro.26:23#12	A-ASF	λυπηρός		0.80	
