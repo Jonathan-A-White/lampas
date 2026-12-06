@@ -139,6 +139,6 @@ describe.skipIf(!real.run)('Proverbs with the model pass', () => {
     expect(greek(5, 19, /^loving$/)).toEqual(['φιλίας']);
     expect(greek(1, 13, /seize on$/)).toEqual(['καταλαβώμεθα,']);
     expect(greek(4, 27, /^turn away$/)).toEqual(['ἀπόστρεψον']);
-    expect(greek(9, 18, /^hasten away,$/)).toEqual(['ἀποπήδησον']);
+    expect(greek(9, 18, /^hasten away,$/)).toEqual(['ἀποπήδησον,']);
   });
 });
