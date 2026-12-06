@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.540
+_2026-12-06_
+- Fixed: Tapping an English word in Job chapters 1 to 11 now opens the Greek word it renders instead of the whole verse.
+
 ## 0.7.536
 _2026-12-06_
 - Fixed: In the Septuagint's Job 10, the last English line (a land of darkness where there is no light) now sits with the Greek verse it belongs to.

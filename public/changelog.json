@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.540",
+    "date": "2026-12-06",
+    "story": "mw-u2w5klk.349.179",
+    "kind": "fixed",
+    "text": "Tapping an English word in Job chapters 1 to 11 now opens the Greek word it renders instead of the whole verse."
+  },
+  {
     "version": "0.7.536",
     "date": "2026-12-06",
     "story": "mw-u2w5klk.591",
