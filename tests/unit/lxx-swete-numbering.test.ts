@@ -15,7 +15,7 @@ import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
 /** Lampas's verse counts (public/data/index.json) of the books the fixture's sections are in */
-const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31], '2ki': [...Array<number>(10).fill(10), 21, 21], '1ch': [54, 55, 24, 43, 26, 81, 40, 40, 44, 14, 47, 40], '2ch': [17, 18, 17, 22, 14, 42, 22, 18, 31, 19, 23, 16, 22, 15] };
+const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31], '2ki': [...Array<number>(10).fill(10), 21, 21], '1ch': [54, 55, 24, 43, 26, 81, 40, 40, 44, 14, 47, 40], '2ch': [17, 18, 17, 22, 14, 42, 22, 18, 31, 19, 23, 16, 22, 15], neh: [11, 20, 32, 23] };
 const refOf = (code: string, chapter: number, verse: number): string[] => lampasRefs(code === 'jol' ? 'joe' : code, chapter, verse, maps, COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
 
 describe("Swete's English-numbered chapters keep their own numbers in Lampas", () => {
@@ -168,6 +168,27 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
         expect(maps.lxx2012ToGreek(`2ch ${chapter}:${v}`).refs, `Brenton 2ch ${chapter}:${v}`).toEqual([`2ch ${chapter}:${v}`]);
       }
     }
+  });
+
+  // mw-u2w5klk.577: the table's Greek column ends Nehemiah 3 at 37 and 4 at 17 (Rahlfs: its Greek 3:33-37 are the English 4:1-5 and its 4:1-17 the English 4:7-23), but Swete's 3 has 32 verses and his 4 has 23, as Brenton's:
+  // his 3:32 ('καὶ ἀνὰ μέσον ἀναβάσεως τῆς πύλης τῆς προβατικῆς') is the English 3:32, his 4:1 ('Καὶ ἐγένετο ἡνίκα ἤκουσεν Ἀναβαλλὰτ') the English 4:1 and his 4:7 ('Καὶ ἐγένετο ὡς ἤκουσεν Σαναβαλλὰτ') the English 4:7.
+  // His 4:4-6 are the English 4:4-5 in three: 4:4 'ἄκουσον ὁ θεὸς ἡμῶν' and 4:5 'καὶ ἐπίστρεψον ὀνειδισμὸν αὐτῶν' are the English 4:4 (Brenton's 4:4), 4:6 'καὶ μὴ καλύψῃς ἐπὶ ἀνομίαν' the English 4:5 (Brenton's 4:5-6); the English 4:6 has no Greek.
+  it("puts Swete's Nehemiah 3:30-32 and 4:1-23 at the English verses, his 4:4-6 at the English 4:4-5", () => {
+    for (let v = 1; v <= 32; v++) expect(refOf('neh', 3, v), `Nehemiah 3:${v}`).toEqual([`neh 3:${v}`]);
+    for (let v = 1; v <= 4; v++) expect(refOf('neh', 4, v), `Nehemiah 4:${v}`).toEqual([`neh 4:${v}`]);
+    expect(refOf('neh', 4, 5)).toEqual(['neh 4:4']);
+    expect(refOf('neh', 4, 6)).toEqual(['neh 4:5']);
+    for (let v = 7; v <= 23; v++) expect(refOf('neh', 4, v), `Nehemiah 4:${v}`).toEqual([`neh 4:${v}`]);
+    expect(refOf('neh', 3, 33)).toEqual([]);
+    expect(refOf('neh', 4, 24)).toEqual([]);
+  });
+
+  it("answers the Greek verse of each Lampas Nehemiah 3:30-32 and 4:1-23 as itself but the English 4:4-6, which stand at Swete's 4:4-6", () => {
+    for (let v = 30; v <= 32; v++) expect(maps.toGreek(`neh 3:${v}`).refs, `neh 3:${v}`).toEqual([`neh 3:${v}`]);
+    for (const v of [1, 2, 3, 7, 8, 23]) expect(maps.toGreek(`neh 4:${v}`).refs, `neh 4:${v}`).toEqual([`neh 4:${v}`]);
+    expect(maps.toGreek('neh 4:4').refs).toEqual(['neh 4:4', 'neh 4:5']);
+    expect(maps.toGreek('neh 4:5').refs).toEqual(['neh 4:6']);
+    expect(maps.toGreek('neh 4:6').refs).toEqual([]);
   });
 
   it('answers the Greek verse of a Lampas verse the same way', () => {
