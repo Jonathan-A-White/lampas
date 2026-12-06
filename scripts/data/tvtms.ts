@@ -434,7 +434,7 @@ const sweteColumnOf = (row: TvtmsRow): TvtmsRow => {
  * Not here on purpose (mw-u2w5klk.531, read against Swete's verses, which keep the table's Greek column): Num.1:24-1:37 (his 1:24-25 are Judah, his 1:36-37 Gad), Num.12:16--13:33, Num.26:1-26:47 (his 26:24-27 are Gad),
  * Num.29:40--30:16 and 1Sa.23:29--24:22. An English-overlap score alone (Num 1: 0.21 against 0.17) is too small a signal to move a section here; read the verses.
  */
-export const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27', 'Jer.9:1-9:26', 'Hos.11:12--12:14']);
+export const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27', 'Jer.9:1-9:26', 'Hos.11:12--12:14', 'Neh.3:30--4:23']);
 
 export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
   [
@@ -463,6 +463,14 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
     // mw-u2w5klk.569: Swete's Hosea 12 has 14 verses as the English numbers them (his 11:12 is the whole of the English 11:12 and his 12:1 'ὁ δὲ Ἐφράιμ πονηρὸν πνεῦμα' the English 12:1), where the table's Greek has 15, its 12:1 the end of the English 11:12
     ['Hos.11:12--12:14', 'Hos.11:12'],
     ['Hos.11:12--12:14', 'Hos.12:1-14'],
+    // mw-u2w5klk.577: Swete's Nehemiah 3 has 32 verses and his 4 has 23 as the English numbers them (his 4:1 'Καὶ ἐγένετο ἡνίκα ἤκουσεν Ἀναβαλλὰτ' is the English 4:1, his 4:7 'Καὶ ἐγένετο ὡς ἤκουσεν Σαναβαλλὰτ' the English 4:7),
+    // where the table's Greek (Rahlfs) ends 3 at 37 and 4 at 17; his 4:4-6 are the English 4:4-5 in three (4:5 'καὶ ἐπίστρεψον ὀνειδισμὸν αὐτῶν' is the second half of the English 4:4, 4:6 'καὶ μὴ καλύψῃς ἐπὶ ἀνομίαν' the English 4:5), and the English 4:6 has no Greek
+    ['Neh.3:30--4:23', 'Neh.3:30-32'],
+    ['Neh.3:30--4:23', 'Neh.4:1-3'],
+    ['Neh.3:30--4:23', 'Neh.4:4', 'Neh.4:4-5'],
+    ['Neh.3:30--4:23', 'Neh.4:5', 'Neh.4:6'],
+    ['Neh.3:30--4:23', 'Neh.4:6', 'Absent'],
+    ['Neh.3:30--4:23', 'Neh.4:7-23'],
   ] as const satisfies ReadonlyArray<readonly [string, string, string?]>
 ).map(([section, english, greek]) => ({ section, type: 'OneToOne', cells: { 'English KJV': english, Greek: greek ?? english } }));
 
