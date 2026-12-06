@@ -1,0 +1,168 @@
+ref	run	text	g	mark	confidence
+Job.2:1	1	pass on a certain	-		0.80
+Job.2:1	2	that	6		0.80
+Job.2:1	3	of	10		0.80
+Job.2:1	4	came to	-		0.80
+Job.2:1	5	the	-		0.80
+Job.2:1	6	to	-		0.80
+Job.2:1	7	before	23		0.80
+Job.2:2	1	to	-		0.80
+Job.2:2	2	I am come from going through	-		0.80
+Job.2:2	3	about	-		0.80
+Job.2:3	1	Have you	-		0.80
+Job.2:3	2	observed	7,9		0.80
+Job.2:3	3	there	-		0.80
+Job.2:3	4	none	14		0.80
+Job.2:3	4	of men	18		0.80
+Job.2:3	5	like	16		0.80
+Job.2:3	6	a harmless,	23		0.80
+Job.2:3	7	cleaves to	-		0.80
+Job.2:3	8	whereas	-		0.80
+Job.2:3	9	told me to	-		0.80
+Job.2:3	10	his substance without cause?	-		0.80
+Job.2:4	1	answered	0		0.80
+Job.2:4	1	and	-		0.80
+Job.2:4	2	to	-		0.80
+Job.2:4	3	skin,	9		0.80
+Job.2:4	3	all that a	-		0.80
+Job.2:4	4	has	11		0.80
+Job.2:4	4	will he give	-		0.80
+Job.2:4	5	a ransom	-		0.80
+Job.2:5	1	Nay,	0,1		0.80
+Job.2:5	2	put forth	4,5		0.80
+Job.2:5	3	his	-		0.80
+Job.2:5	4	verily	16,17		0.80
+Job.2:5	5	will	-		0.80
+Job.2:5	6	your	-		0.80
+Job.2:6	1	to	-		0.80
+Job.2:6	2	I	-		0.80
+Job.2:6	3	up to	-		0.80
+Job.2:7	1	So	1		0.80
+Job.2:7	2	out	-		0.80
+Job.2:7	3	with	-		0.80
+Job.2:7	4	his	-		0.80
+Job.2:7	5	his	-		0.80
+Job.2:8	1	he	-		0.80
+Job.2:8	2	a	-		0.80
+Job.2:8	3	away	-		0.80
+Job.2:8	3	the discharge,	4,5		0.80
+Job.2:8	4	a	-		0.80
+Job.2:9	1	had passed,	-		0.80
+Job.2:9	2	wife	6,7		0.80
+Job.2:9	3	to	-		0.80
+Job.2:9	4	How long	9,10		0.80
+Job.2:9	4	will you	-		0.80
+Job.2:9	5	out,	-		0.80
+Job.2:9	6	I	-		0.80
+Job.2:9	7	yet a little while, expecting	-		0.80
+Job.2:9	8	of	21		0.80
+Job.2:9	9	deliverance?	22		0.80
+Job.2:9	10	is abolished	26		0.80
+Job.2:9	11	even your	-		0.80
+Job.2:9	12	the pangs	38		0.80
+Job.2:9	13	pains	40		0.80
+Job.2:9	13	of my	36		0.80
+Job.2:9	14	I bore	-		0.80
+Job.2:9	15	down to spend the nights	-		0.80
+Job.2:9	16	open	-		0.80
+Job.2:9	17	among the corruption of	-		0.80
+Job.2:9	18	I am a	-		0.80
+Job.2:9	19	a	-		0.80
+Job.2:9	20	to	-		0.80
+Job.2:9	21	to	-		0.80
+Job.2:9	22	setting of the	-		0.80
+Job.2:9	23	may	-		0.80
+Job.2:9	24	my	-		0.80
+Job.2:9	25	beset me:	-		0.80
+Job.2:9	26	some	87		0.80
+Job.2:9	26	word	88		0.80
+Job.2:9	26	against the	-		0.80
+Job.2:10	1	he	0		0.80
+Job.2:10	2	on her, and	-		0.80
+Job.2:10	3	to	-		0.80
+Job.2:10	4	You have	-		0.80
+Job.2:10	5	like	5		0.80
+Job.2:10	6	of	-		0.80
+Job.2:10	7	we have	-		0.80
+Job.2:10	8	things	12		0.80
+Job.2:10	9	the	-		0.80
+Job.2:10	10	of the	-		0.80
+Job.2:10	11	shall we	-		0.80
+Job.2:10	12	things?	18		0.80
+Job.2:10	13	things that	25		0.80
+Job.2:10	14	to	-		0.80
+Job.2:10	15	sinned	29		0.80
+Job.2:10	15	not at all	28		0.80
+Job.2:10	15	with his	31		0.80
+Job.2:10	16	before	33,34		0.80
+Job.2:11	1	having	-		0.80
+Job.2:11	2	of	-		0.80
+Job.2:11	3	that was	9	unsure	0.50
+Job.2:11	4	upon	-		0.80
+Job.2:11	5	him	-		0.80
+Job.2:11	6	his	-		0.80
+Job.2:11	7	of the	-		0.80
+Job.2:11	8	sovereign	27		0.80
+Job.2:11	8	of	-		0.80
+Job.2:11	9	of	-		0.80
+Job.2:11	10	they	-		0.80
+Job.2:11	11	with one accord,	36		0.80
+Job.2:11	11	to	37		0.80
+Job.2:11	12	to	-		0.80
+Job.2:12	1	when they	-		0.80
+Job.2:12	2	from a distance	3		0.80
+Job.2:12	2	they did	-		0.80
+Job.2:12	3	him;	-		0.80
+Job.2:12	4	they	-		0.80
+Job.2:12	5	with a	-		0.80
+Job.2:12	5	loud	9		0.80
+Job.2:12	6	and	-		0.80
+Job.2:12	7	and	-		0.80
+Job.2:12	7	tore	11		0.80
+Job.2:12	7	every one	12		0.80
+Job.2:12	8	sprinkled	17		0.80
+Job.2:12	8	dust	18		0.80
+Job.2:12	8	upon their heads,	-		0.80
+Job.2:13	1	and they	-		0.80
+Job.2:13	2	down beside	-		0.80
+Job.2:13	3	no	-		0.80
+Job.2:13	4	of	-		0.80
+Job.2:13	5	they	-		0.80
+Job.2:13	6	that his	-		0.80
+Job.2:13	6	affliction	13,14		0.80
+Job.2:13	7	dreadful	15		0.80
+Job.2:3	ok	abstaining	27		0.80
+Job.2:9	ok	sorrows;	47		0.80
+Job.2:9	ok	servant	60		0.80
+Job.2:9	ok	pangs	80		0.80
+Job.2:11	ok	his	5		0.80
+Job.2:12	ok	garment,	15		0.80
+Job.2:2	fix	I am come from going through the world,	16,17,18,19,24		0.80
+Job.2:2	fix	the whole earth.	22,23		0.80
+Job.2:3	fix	and he yet	31,32		0.80
+Job.2:3	fix	cleaves to innocence,	33,34		0.80
+Job.2:3	fix	whereas you have told me to	35,36,37		0.80
+Job.2:3	fix	his substance without cause?	38,39,40,41,42		0.80
+Job.2:4	fix	as a ransom	-		0.80
+Job.2:4	fix	all that a	10		0.80
+Job.2:4	fix	will he give	17		0.80
+Job.2:4	fix	for his life.	13,14,15,16		0.80
+Job.2:6	fix	save his life.	11,12,13,14		0.80
+Job.2:7	fix	sore boils	11,12		0.80
+Job.2:9	fix	when much time had passed,	0,2,3		0.80
+Job.2:9	fix	hold out,	11		0.80
+Job.2:9	fix	wait yet a little while, expecting	14,15,16,17,18		0.80
+Job.2:9	fix	I bore	45		0.80
+Job.2:9	fix	labors	75,76		0.80
+Job.2:9	fix	and you yourself	48,49,50		0.80
+Job.2:9	fix	sit down to spend the nights	54,55		0.80
+Job.2:9	fix	in the open air	56		0.80
+Job.2:9	fix	among the corruption of worms,	51,52,53		0.80
+Job.2:9	fix	from place to place	61,62,63		0.80
+Job.2:9	fix	and house to house,	64,65,66,67		0.80
+Job.2:9	fix	that I may rest from	73,74		0.80
+Job.2:9	fix	beset me:	82,84		0.80
+Job.2:9	fix	waiting for the setting of the sun,	68,69,70,71,72		0.80
+Job.2:9	fix	against the Lord,	89,90		0.80
+Job.2:11	fix	to him each	13,18,19		0.80
+Job.2:11	fix	of he Minaeans:	29,30		0.80

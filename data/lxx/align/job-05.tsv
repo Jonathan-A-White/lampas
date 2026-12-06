@@ -1,0 +1,164 @@
+ref	run	text	g	mark	confidence
+Job.5:1	1	any	8		0.80
+Job.5:1	2	will listen to	5		0.80
+Job.5:1	3	you shall	-		0.80
+Job.5:1	4	any of the	-		0.80
+Job.5:2	1	destroys	3		0.80
+Job.5:2	1	the	-		0.80
+Job.5:2	2	one,	-		0.80
+Job.5:2	3	envy slays him that has gone	-		0.80
+Job.5:3	1	have	-		0.80
+Job.5:3	2	ones	-		0.80
+Job.5:3	2	taking	5		0.80
+Job.5:3	3	suddenly	7		0.80
+Job.5:3	4	was devoured.	8		0.80
+Job.5:4	1	Let	-		0.80
+Job.5:4	1	their children	2,3		0.80
+Job.5:4	1	be	1		0.80
+Job.5:4	2	let	-		0.80
+Job.5:4	3	be	-		0.80
+Job.5:4	4	at the	9		0.80
+Job.5:4	5	of vile men,	11		0.80
+Job.5:4	6	let there	-		0.80
+Job.5:5	1	what	0		0.80
+Job.5:5	1	they	2		0.80
+Job.5:5	1	have collected,	3		0.80
+Job.5:5	1	the	-		0.80
+Job.5:5	2	shall	-		0.80
+Job.5:5	3	shall	-		0.80
+Job.5:5	4	be delivered	-		0.80
+Job.5:5	5	let	-		0.80
+Job.5:5	6	utterly exhausted.	-		0.80
+Job.5:6	1	can’t	0		0.80
+Job.5:6	1	by any means	2		0.80
+Job.5:6	2	of	-		0.80
+Job.5:6	3	shall	-		0.80
+Job.5:6	3	trouble	12		0.80
+Job.5:6	3	spring	11		0.80
+Job.5:6	4	of the	-		0.80
+Job.5:7	1	is	-		0.80
+Job.5:7	2	to	-		0.80
+Job.5:7	3	even so the	-		0.80
+Job.5:7	4	young	4		0.80
+Job.5:7	4	seek	-		0.80
+Job.5:8	1	Nevertheless	0,1,3		0.80
+Job.5:8	2	will	-		0.80
+Job.5:8	3	the	-		0.80
+Job.5:8	4	will	-		0.80
+Job.5:8	5	upon the	-		0.80
+Job.5:8	6	sovereign	11		0.80
+Job.5:8	6	of	-		0.80
+Job.5:9	1	who	0		0.80
+Job.5:9	1	does	1		0.80
+Job.5:9	2	things	-		0.80
+Job.5:9	3	untraceable,	4		0.80
+Job.5:9	3	glorious	5		0.80
+Job.5:9	3	things	-		0.80
+Job.5:9	3	also,	6		0.80
+Job.5:9	4	of	-		0.80
+Job.5:9	5	there	-		0.80
+Job.5:10	1	who	0		0.80
+Job.5:11	1	who exalts	1,3,4		0.80
+Job.5:11	2	up	-		0.80
+Job.5:11	2	them that are lost:	6		0.80
+Job.5:12	1	the	-		0.80
+Job.5:12	2	of the	-		0.80
+Job.5:12	3	shall	-		0.80
+Job.5:13	1	who takes	1		0.80
+Job.5:13	2	their wisdom,	5		0.80
+Job.5:13	3	subverts	9		0.80
+Job.5:13	4	counsel	6		0.80
+Job.5:13	4	of the	-		0.80
+Job.5:14	1	In the	-		0.80
+Job.5:14	2	shall come upon	1		0.80
+Job.5:14	3	let them grope in	7		0.80
+Job.5:14	4	noon-day	6		0.80
+Job.5:14	4	even as	8		0.80
+Job.5:14	4	in the	-		0.80
+Job.5:15	1	let them perish	0		0.80
+Job.5:15	2	let	-		0.80
+Job.5:15	2	the weak	4		0.80
+Job.5:15	2	escape	6		0.80
+Job.5:15	3	the	-		0.80
+Job.5:15	4	of the	-		0.80
+Job.5:16	1	let the	-		0.80
+Job.5:16	2	have	-		0.80
+Job.5:16	3	the	-		0.80
+Job.5:16	4	of the	-		0.80
+Job.5:17	1	is the	-		0.80
+Job.5:17	2	has	-		0.80
+Job.5:17	3	reject	11		0.80
+Job.5:17	4	you the chastening of the	-		0.80
+Job.5:18	1	causes	3		0.80
+Job.5:18	1	a man to be in pain,	2		0.80
+Job.5:18	2	him	-		0.80
+Job.5:18	3	his	-		0.80
+Job.5:19	1	time he shall deliver	-		0.80
+Job.5:19	2	distresses:	-		0.80
+Job.5:19	3	shall	-		0.80
+Job.5:20	1	he shall	-		0.80
+Job.5:20	2	he shall free you	12		0.80
+Job.5:20	3	the power of	10		0.80
+Job.5:20	4	sword.	11		0.80
+Job.5:21	1	He shall	-		0.80
+Job.5:21	2	the	-		0.80
+Job.5:21	3	of the	-		0.80
+Job.5:21	4	you shall	-		0.80
+Job.5:21	5	be	-		0.80
+Job.5:22	1	You shall laugh at	3		0.80
+Job.5:22	1	the unrighteous	0		0.80
+Job.5:22	2	the	-		0.80
+Job.5:22	3	you shall	-		0.80
+Job.5:22	4	be	-		0.80
+Job.5:23	1	the	-		0.80
+Job.5:23	2	of the field shall be	-		0.80
+Job.5:23	3	peace with	-		0.80
+Job.5:24	1	shall you	-		0.80
+Job.5:24	2	shall be	-		0.80
+Job.5:24	3	peace,	-		0.80
+Job.5:24	4	for	-		0.80
+Job.5:24	5	tabernacle shall	-		0.80
+Job.5:25	1	shall	-		0.80
+Job.5:25	2	your	-		0.80
+Job.5:25	3	shall be abundant;	3,4		0.80
+Job.5:25	4	shall	-		0.80
+Job.5:25	5	like	12		0.80
+Job.5:25	6	of	-		0.80
+Job.5:26	1	you shall	-		0.80
+Job.5:26	2	to the	-		0.80
+Job.5:26	3	like ripe corn	-		0.80
+Job.5:26	4	its	-		0.80
+Job.5:26	5	a heap of the corn-flour collected in proper	-		0.80
+Job.5:27	1	we have	-		0.80
+Job.5:27	2	sought out	3		0.80
+Job.5:27	3	matters;	-		0.80
+Job.5:27	4	what we have	6		0.80
+Job.5:27	5	do	-		0.80
+Job.5:27	6	with	-		0.80
+Job.5:27	7	you have	-		0.80
+Job.5:27	8	anything wrong.	13		0.80
+Job.5:6	ok	labor	7		0.80
+Job.5:9	ok	marvelous,	8		0.80
+Job.5:12	ok	frustrating	0		0.80
+Job.5:12	ok	perform	6		0.80
+Job.5:15	ok	mighty.	9		0.80
+Job.5:21	ok	afraid	8		0.80
+Job.5:24	ok	fail.	15		0.80
+Job.5:27	ok	reflect	10		0.80
+Job.5:2	fix	and	0,6		0.80
+Job.5:5	fix	be delivered out of calamities:	8,9,11		0.80
+Job.5:5	fix	utterly exhausted.	13		0.80
+Job.5:7	fix	seek the high places.	7,8,9		0.80
+Job.5:16	fix	be stopped.	7		0.80
+Job.5:16	fix	let the weak have hope,	0,2,3		0.80
+Job.5:17	fix	has reproved;	4		0.80
+Job.5:17	fix	you the chastening of the Almighty.	7,9		0.80
+Job.5:19	fix	he shall deliver you out of distresses:	1,2,3,4		0.80
+Job.5:22	fix	afraid of wild beasts.	4,6,7,10		0.80
+Job.5:24	fix	the provision for	7,9,10		0.80
+Job.5:24	fix	your tabernacle shall	11,12		0.80
+Job.5:25	fix	you	-		0.80
+Job.5:25	fix	your seed	5,6		0.80
+Job.5:26	fix	to the grave	2,3		0.80
+Job.5:26	fix	like ripe corn reaped in its season,	4,5,6,7,8,9		0.80
+Job.5:26	fix	as a heap of the corn-flour collected in proper time.	11,12,13,14,15,16		0.80
