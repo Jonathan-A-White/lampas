@@ -74,6 +74,25 @@ describe("the Greek verses at the end of Swete's chapters have the Lampas verse 
     for (let v = 91; v <= 97; v++) expect(refs('dan', 3, v), `Dan 3:${v}`).toEqual([`dan 3:${v - 67}`]);
     expect(refs('dan', 3, 98)).toEqual(['dan 4:1']);
   });
+
+  // mw-u2w5klk.601: the table's Greek column ends Daniel 3 at 97 (its Greek 3:98-100 are `Absent`), but Swete's Daniel 3 ends at 100: his 3:98-100 ('Ναβουχοδονόσορ ὁ βασιλεύς ...') are the English 4:1-3 (SUPPLEMENT_ROWS),
+  // and his Daniel 4 has 34 verses, its 4:1 the English 4:4 and its 4:34 the English 4:37.
+  it("puts Swete's Daniel 3:98-100 at the English 4:1-3, and his 4:1-34 at the English 4:4-37 (4:30-34 at 4:33-37)", () => {
+    expect(refs('dan', 3, 97)).toEqual(['dan 3:30']);
+    expect(refs('dan', 3, 98)).toEqual(['dan 4:1']);
+    expect(refs('dan', 3, 99)).toEqual(['dan 4:2']);
+    expect(refs('dan', 3, 100)).toEqual(['dan 4:3']);
+    expect(refs('dan', 3, 101)).toEqual([]);
+    for (let v = 1; v <= 34; v++) expect(refs('dan', 4, v), `Dan 4:${v}`).toEqual([`dan 4:${v + 3}`]);
+  });
+
+  it('answers the Greek verse of the English 4:1-3 as Swete 3:98-100 and of the English 4:4 and 4:37 as Swete 4:1 and 4:34', () => {
+    expect(maps.toGreek('dan 4:1').refs).toEqual(['dan 3:98']);
+    expect(maps.toGreek('dan 4:2').refs).toEqual(['dan 3:99']);
+    expect(maps.toGreek('dan 4:3').refs).toEqual(['dan 3:100']);
+    expect(maps.toGreek('dan 4:4').refs).toEqual(['dan 4:1']);
+    expect(maps.toGreek('dan 4:37').refs).toContain('dan 4:34');
+  });
 });
 
 describe('every Greek verse with no Lampas verse is one Lampas lacks', () => {
