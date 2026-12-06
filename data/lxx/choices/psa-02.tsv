@@ -42,7 +42,7 @@ Psa.17:9#14	P-GSM	αὐτός		0.80
 Psa.17:10#2	V-AAI-3S	κλίνω		0.80	
 Psa.17:10#7	N-NSM	γνόφος		0.80	
 Psa.17:10#11	P-GSM	αὐτός		0.80	
-Psa.17:11#4	N-APN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Psa.17:11#4	N-APN	χερουβίμ		0.80	
 Psa.17:11#6	V-API-3S	πετάννυμι	unsure	0.50	model: unsure
 Psa.17:11#7	V-API-3S	πετάννυμι	unsure	0.50	model: unsure
 Psa.17:12#3	N-ASN	σκότος		0.80	

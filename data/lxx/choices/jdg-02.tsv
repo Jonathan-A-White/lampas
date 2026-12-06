@@ -259,7 +259,7 @@ Jdg.6:15#11	I-DSN	τίς		0.80
 Jdg.6:15#12	V-FAI-1S	σῴζω	unsure	0.50	model: unsure
 Jdg.6:15#21	N-DSM	Μανασσῆς		0.80	
 Jdg.6:16#13	V-FAI-2S	πατάσσω		0.80	
-Jdg.6:16#15	N-ASF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
+Jdg.6:16#15	N-ASF	Μαδιάν		0.80	
 Jdg.6:17#5	N-NSM	Γεδεών		0.80	
 Jdg.6:17#8	V-2AAI-1S	εὑρίσκω		0.80	
 Jdg.6:17#9	N-ASN	ἔλεος		0.80	
@@ -406,7 +406,7 @@ Jdg.6:32#16	V-API-3S	καθαιρέω		0.80
 Jdg.6:32#17	T-NSN	ὁ		0.80	
 Jdg.6:32#18	N-NSN	θυσιαστήριον		0.80	
 Jdg.6:32#19	P-GSM	αὐτός		0.80	
-Jdg.6:33#3	N-NSF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
+Jdg.6:33#3	N-NSF	Μαδιάν		0.80	
 Jdg.6:33#5	N-NSM	Ἀμαλήκ		0.80	
 Jdg.6:33#11	T-ASN	ὁ		0.80	
 Jdg.6:33#12	P-ASN	αὐτός		0.80	
@@ -450,7 +450,7 @@ Jdg.7:1#22	P-DSM	αὐτός		0.80
 Jdg.7:1#26	N-GSF	Γαβααθαμωρά		0.80	
 Jdg.7:1#28	N-DSF	κοιλάς		0.80	
 Jdg.7:2#5	N-ASM	Γεδεών		0.80	
-Jdg.7:2#17	N-ASF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
+Jdg.7:2#17	N-ASF	Μαδιάν		0.80	
 Jdg.7:2#20	P-GPM	αὐτός		0.80	
 Jdg.7:2#24	N-NSM	Ἰσραήλ		0.80	
 Jdg.7:3#10	I-NSM	τίς		0.80	
@@ -489,7 +489,7 @@ Jdg.7:6#26	P-GPM	αὐτός		0.80
 Jdg.7:6#28	N-ASN	ὕδωρ, ὕδατος		0.80	
 Jdg.7:7#5	N-ASM	Γεδεών		0.80	
 Jdg.7:7#12	V-FAI-1S	σῴζω		0.80	
-Jdg.7:7#17	N-ASF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
+Jdg.7:7#17	N-ASF	Μαδιάν		0.80	
 Jdg.7:7#30	P-GSM	αὐτός		0.80	
 Jdg.7:8#2	V-2AAI-3P	λαμβάνω		0.80	
 Jdg.7:8#9	P-GPM	αὐτός		0.80	
@@ -535,7 +535,7 @@ Jdg.7:14#14	N-GSM	Γεδεών		0.80
 Jdg.7:14#16	N-GSM	Ἰωάς		0.80	
 Jdg.7:14#18	N-GSM	Ἰσραήλ		0.80	
 Jdg.7:14#24	P-GSM	αὐτός		0.80	
-Jdg.7:14#26	N-ASF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
+Jdg.7:14#26	N-ASF	Μαδιάν		0.80	
 Jdg.7:15#5	N-NSM	Γεδεών		0.80	
 Jdg.7:15#7	N-ASF	ἐξήγησις		0.80	
 Jdg.7:15#12	N-ASF	σύγκρισις	guess	0.40	guess: marked by the model

@@ -530,7 +530,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.4:12#17	T-NPN	ὁ		0.80	
 1Sa.4:12#18	N-NPN	ἱμάτιον		0.80	
 1Sa.4:12#19	P-GSM	αὐτός		0.80	
-1Sa.4:12#20	V-2RAP-NPN	διαρρήγνυμι	guess	0.40	guess: the model chose outside the candidates
+1Sa.4:12#20	V-2RAP-NPN	διαρρήγνυμι		0.80	
 1Sa.4:12#26	P-GSM	αὐτός		0.80	
 1Sa.4:13#5	N-NSM	Ἠλεί		0.80	
 1Sa.4:13#18	P-GSM	αὐτός		0.80	
