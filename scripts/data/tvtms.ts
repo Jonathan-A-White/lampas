@@ -352,6 +352,10 @@ const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
 const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
   // mw-u2w5klk.573: Swete's 1 Kings 4 has 33 verses, 5 has 17 and 6 has 34 (the table's Greek 19, 32 and 36): his 4:20-30 are Rahlfs' 4:27-34 with the English 4:22-24 between them, his 4:31-33 the Greek's added 3:1, 9:16 and 9:17,
   // his 5 is numbered as the English (5:1-16 the English 5:1-16, his 5:17 the end of the English 5:18) and his 6:2-5 are the English 5:17, 5:18, 6:37 and 6:38 (Rahlfs' 6:1a-d)
+  // mw-u2w5klk.601: Swete's Haggai 1 ends at 14 and his 2:1 ('τῇ τετράδι καὶ εἰκάδι τοῦ μηνὸς τοῦ ἕκτου ... Τῷ μηνὶ τῷ ἑβδόμῳ μιᾷ καὶ εἰκάδι') holds the English 1:15 as well as 2:1, where the table's Greek has a 1:15
+  'Hag.1:15|Hag.1:15': 'Hag.2:1',
+  // mw-u2w5klk.601: Swete's Nahum 1:15 ('ἰδοὺ ἐπὶ τὰ ὄρη οἱ πόδες') and his two-word 2:1 ('Συντετέλεσται, ἐξῆρται') are both the English 1:15, where the table's Greek (Rahlfs) has them as its 2:1
+  'Nam.1:15--2:13|Nam.1:15': 'Nam.1:15, Nam.2:1',
   '1Ki.2:8--7:23|1Ki.3:1': '1Ki.4:31',
   '1Ki.2:8--7:23|1Ki.4:22': '1Ki.4:22',
   '1Ki.2:8--7:23|1Ki.4:23': '1Ki.4:23',
@@ -416,6 +420,8 @@ const SWETE_GREEK_ROWS: readonly TvtmsRow[] = [
   // mw-u2w5klk.569: Swete's Jeremiah 46:4-13 are verse numbers with no word under them (the Greek lacks the English 39:4-13, which the table's Greek cell says: 'Absent [Jer.46:4-13]'), and with no row they took the Lampas verses of the same number,
   // which Swete's 26:4-13 (Egypt, the English 46:4-13) are; they have no Lampas verse
   { section: 'Jer.39:1-39:18', type: 'OneToOne', cells: { 'English KJV': 'NoVerse', Greek: 'Jer.46:4-13' } },
+  // mw-u2w5klk.601: Swete has no Haggai 1:15 (the English 1:15 is the first sentence of his 2:1: SWETE_GREEK_CELLS), so the table's Greek 1:15 has no Lampas verse
+  { section: 'Hag.1:15', type: 'OneToOne', cells: { 'English KJV': 'NoVerse', Greek: 'Hag.1:15' } },
 ];
 
 /** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows, or one of SWETE_GREEK_CELLS with Swete's cell; any other row as it is. */
@@ -437,7 +443,7 @@ const sweteColumnOf = (row: TvtmsRow): TvtmsRow => {
  * Not here on purpose (mw-u2w5klk.531, read against Swete's verses, which keep the table's Greek column): Num.1:24-1:37 (his 1:24-25 are Judah, his 1:36-37 Gad), Num.12:16--13:33, Num.26:1-26:47 (his 26:24-27 are Gad),
  * Num.29:40--30:16 and 1Sa.23:29--24:22. An English-overlap score alone (Num 1: 0.21 against 0.17) is too small a signal to move a section here; read the verses.
  */
-export const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27', 'Jer.9:1-9:26', 'Hos.11:12--12:14', 'Neh.3:30--4:23']);
+export const SWETE_ENGLISH_SECTIONS: ReadonlySet<string> = new Set(['Jol.2:28--3:21', 'Hos.1:10--2:23', 'Mic.5:1-5:15', 'Isa.9:1-9:21', 'Isa.63:19--64:12', 'Dan.5:31--6:28', '1Sa.20:42--21:15', 'Num.6:24-6:27', 'Num.10:34-10:36', 'Jos.24:29-24:31', 'Jos.8:30--9:27', 'Jer.9:1-9:26', 'Hos.11:12--12:14', 'Neh.3:30--4:23', 'Zec.1:18--2:13']);
 
 export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
   [
@@ -474,6 +480,10 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
     ['Neh.3:30--4:23', 'Neh.4:5', 'Neh.4:6'],
     ['Neh.3:30--4:23', 'Neh.4:6', 'Absent'],
     ['Neh.3:30--4:23', 'Neh.4:7-23'],
+    // mw-u2w5klk.601: Swete's Zechariah 1 has 21 verses and his 2 has 13 as the English numbers them (his 1:18 'Καὶ ἦρα τοὺς ὀφθαλμούς μου καὶ εἶδον, καὶ ἰδοὺ τέσσαρα κέρατα' and his 2:1 'Καὶ ἦρα τοὺς ὀφθαλμούς μου ... ἀνὴρ καὶ ἐν τῇ χειρὶ
+    // αὐτοῦ σχοινίον γεωμετρικόν' are the English 1:18 and 2:1, Brenton's 1:18 and 2:1), where the table's Greek (Rahlfs) has the English 1:18-21 at 2:1-4 and ends 2 at 17
+    ['Zec.1:18--2:13', 'Zec.1:18-21'],
+    ['Zec.1:18--2:13', 'Zec.2:1-13'],
   ] as const satisfies ReadonlyArray<readonly [string, string, string?]>
 ).map(([section, english, greek]) => ({ section, type: 'OneToOne', cells: { 'English KJV': english, Greek: greek ?? english } }));
 
@@ -589,6 +599,13 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Jer.2:37', 'Jer.2:36'],
   // mw-u2w5klk.591: Brenton's Job 10 has 22 verses and Swete 21: Swete's 10:21 holds Brenton's 10:21 and 10:22 (SUPPLEMENT_ROWS)
   ['Job.10:22', 'Job.10:21'],
+  // mw-u2w5klk.601: Brenton's Nahum 2 has 13 verses and Swete 14: Brenton's 2:1 ('It is all over with him, he has been removed, one who has been delivered from affliction has come up panting') holds Swete's 2:1 and 2:2, so his 2:2-13 are Swete's 2:3-14
+  ['Nam.2:1', 'Nam.2:1-2'],
+  ['Nam.2:2-13', 'Nam.2:3-14'],
+  // mw-u2w5klk.601: Brenton's Haggai 1:15 and 2:2 ('In the seventh month, on the twenty-first day') are the two sentences of Swete's 2:1; Brenton's chapter 2 has no 2:1, so his 2:3-24 are Swete's 2:2-23 (the table's Brenton column of Hag.2:1-23 is LXX2012_REPLACED)
+  ['Hag.1:15', 'Hag.2:1'],
+  ['Hag.2:2', 'Hag.2:1'],
+  ['Hag.2:3-24', 'Hag.2:2-23'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
@@ -675,7 +692,7 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */
-const LXX2012_REPLACED: ReadonlySet<string> = new Set(['Psa.11:1-11:7', 'Exo.35:8-35:27', 'Jos.8:30--9:27']);
+const LXX2012_REPLACED: ReadonlySet<string> = new Set(['Psa.11:1-11:7', 'Exo.35:8-35:27', 'Jos.8:30--9:27', 'Hag.2:1-23']);
 
 /** The three maps of the rows, each total: a reference the table lacks maps to itself with the state `same`. */
 export function buildMaps(tableRows: readonly TvtmsRow[]): TvtmsMaps {

@@ -740,3 +740,87 @@ describe("Swete's Job 10:21 holds the English 10:21 and 10:22", () => {
     expect(job.toGreek('job 10:22').refs).toEqual(['job 10:21']);
   });
 });
+
+// mw-u2w5klk.601: the last verses of Swete's Micah 4, Nahum 1 and 2, Haggai 1 and 2 and Zechariah 1 and 2 (the table's Greek column ends them at 14, 14, 14 and 17, 15 and 15, 17; Swete's end at 13, 15 and 14, 14 and 23, 13).
+// Read against Swete's words and Brenton's English (LXX2012):
+// - Mic 4: Swete's 4:13 ('καὶ κατακόψεις λαοὺς πολλούς') ends the chapter as the English 4:13 does, and his 5:1 is the English 5:1; the table's Greek 4:14 is the English 5:1 (Mic.5:1-5:15 is SWETE_ENGLISH_SECTIONS, .518).
+// - Nah: Swete's 1:15 ('ἰδοὺ ἐπὶ τὰ ὄρη οἱ πόδες εὐαγγελιζομένου') and his two-word 2:1 ('Συντετέλεσται, ἐξῆρται') are the English 1:15 (KJV 'he is utterly cut off'), his 2:2-14 the English 2:1-13. Brenton's 1:15 ends 'to your decay'
+//   (Swete's 1:15), and his 2:1 ('It is all over with him, he has been removed, one who has been delivered from affliction has come up panting') holds Swete's 2:1 and 2:2, so his 2:2-13 are Swete's 2:3-14.
+// - Hag: Swete's Haggai 1 ends at 14 and his 2:1 ('τῇ τετράδι καὶ εἰκάδι τοῦ μηνὸς τοῦ ἕκτου ... Τῷ μηνὶ τῷ ἑβδόμῳ μιᾷ καὶ εἰκάδι') holds the English 1:15 and 2:1; his 2:2-23 are the English 2:2-23. Brenton's 1:15 is the first
+//   sentence of Swete's 2:1, his 2:2 ('In the seventh month, on the twenty-first day') the rest; Brenton has no 2:1, so his 2:3-24 are Swete's 2:2-23 (the table's Brenton column is not this).
+// - Zec: Swete's Zechariah 1 has 21 verses and his 2 has 13, numbered as the English (his 2:1 'Καὶ ἦρα τοὺς ὀφθαλμούς μου καὶ εἶδον, καὶ ἰδοὺ ἀνήρ' the English 2:1, as Brenton's); the table's Greek (Rahlfs) has the English 1:18-21 at 2:1-4.
+const endMaps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
+const END_COUNTS: LampasVerses = { mic: [16, 13, 12, 13, 15, 16, 20], nam: [15, 13, 19], hag: [15, 23], zec: [21, 13, 10, 14, 11, 15, 14, 23, 17, 12, 17, 14, 9, 21] };
+const endRef = (code: string, chapter: number, verse: number): string[] => lampasRefs(code, chapter, verse, endMaps, END_COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+
+describe("Swete's Micah 4 ends at 13, and his Micah 5 begins at the English 5:1", () => {
+  it('puts Mic 4:13 at the English 4:13 and Mic 5:1 at the English 5:1', () => {
+    for (let v = 1; v <= 13; v++) expect(endRef('mic', 4, v), `Micah 4:${v}`).toEqual([`mic 4:${v}`]);
+    expect(endRef('mic', 4, 14)).toEqual([]);
+    expect(endRef('mic', 5, 1)).toEqual(['mic 5:1']);
+    expect(endMaps.toGreek('mic 4:13').refs).toEqual(['mic 4:13']);
+    expect(endMaps.toGreek('mic 5:1').refs).toEqual(['mic 5:1']);
+  });
+});
+
+describe("Swete's Nahum 1:15 and 2:1 are the English 1:15, his 2:2-14 the English 2:1-13", () => {
+  it('puts both of Swete 1:15 and 2:1 at the English 1:15, and 2:2-14 at 2:1-13', () => {
+    for (let v = 1; v <= 15; v++) expect(endRef('nah', 1, v), `Nahum 1:${v}`).toEqual(['nam 1:' + v]);
+    expect(endRef('nah', 2, 1)).toEqual(['nam 1:15']);
+    for (let v = 2; v <= 14; v++) expect(endRef('nah', 2, v), `Nahum 2:${v}`).toEqual([`nam 2:${v - 1}`]);
+  });
+
+  it('answers the Greek verses of the English 1:15 as Swete 1:15 and 2:1, and of the English 2:1-13 as 2:2-14', () => {
+    expect(endMaps.toGreek('nam 1:14').refs).toEqual(['nam 1:14']);
+    expect(endMaps.toGreek('nam 1:15').refs).toEqual(['nam 1:15', 'nam 2:1']);
+    for (let v = 1; v <= 13; v++) expect(endMaps.toGreek(`nam 2:${v}`).refs, `English Nahum 2:${v}`).toEqual([`nam 2:${v + 1}`]);
+  });
+
+  it("stands Brenton's Nahum 1:15 at Swete 1:15, his 2:1 at Swete 2:1 and 2:2, and his 2:2-13 at Swete 2:3-14", () => {
+    expect(endMaps.lxx2012ToGreek('nam 1:15').refs).toEqual(['nam 1:15']);
+    expect(endMaps.lxx2012ToGreek('nam 2:1').refs).toEqual(['nam 2:1', 'nam 2:2']);
+    for (let v = 2; v <= 13; v++) expect(endMaps.lxx2012ToGreek(`nam 2:${v}`).refs, `Brenton Nahum 2:${v}`).toEqual([`nam 2:${v + 1}`]);
+  });
+});
+
+describe("Swete's Haggai 2:1 holds the English 1:15 and 2:1, and his 2:2-23 the English 2:2-23", () => {
+  it('puts Swete 1:1-14 at the English 1:1-14, 2:1 at the English 1:15 and 2:1, and 2:2-23 at 2:2-23', () => {
+    for (let v = 1; v <= 14; v++) expect(endRef('hag', 1, v), `Haggai 1:${v}`).toEqual([`hag 1:${v}`]);
+    expect(endRef('hag', 1, 15)).toEqual([]);
+    expect(endRef('hag', 2, 1)).toEqual(['hag 1:15', 'hag 2:1']);
+    for (let v = 2; v <= 23; v++) expect(endRef('hag', 2, v), `Haggai 2:${v}`).toEqual([`hag 2:${v}`]);
+  });
+
+  it('answers the Greek verse of the English 1:15 and 2:1 as Swete 2:1, and of 2:2-23 as itself', () => {
+    expect(endMaps.toGreek('hag 1:14').refs).toEqual(['hag 1:14']);
+    expect(endMaps.toGreek('hag 1:15').refs).toEqual(['hag 2:1']);
+    expect(endMaps.toGreek('hag 2:1').refs).toEqual(['hag 2:1']);
+    for (let v = 2; v <= 23; v++) expect(endMaps.toGreek(`hag 2:${v}`).refs, `English Haggai 2:${v}`).toEqual([`hag 2:${v}`]);
+  });
+
+  it("stands Brenton's Haggai 1:15 and 2:2 at Swete 2:1 and his 2:3-24 at Swete 2:2-23", () => {
+    expect(endMaps.lxx2012ToGreek('hag 1:14').refs).toEqual(['hag 1:14']);
+    expect(endMaps.lxx2012ToGreek('hag 1:15').refs).toEqual(['hag 2:1']);
+    expect(endMaps.lxx2012ToGreek('hag 2:2').refs).toEqual(['hag 2:1']);
+    for (let v = 3; v <= 24; v++) expect(endMaps.lxx2012ToGreek(`hag 2:${v}`).refs, `Brenton Haggai 2:${v}`).toEqual([`hag 2:${v - 1}`]);
+  });
+});
+
+describe("Swete's Zechariah 1:18-21 and 2:1-13 are the English verses of the same number", () => {
+  it('puts every verse of Zechariah 1:18-21 and 2:1-13 at the English verse of its number', () => {
+    for (let v = 17; v <= 21; v++) expect(endRef('zec', 1, v), `Zechariah 1:${v}`).toEqual([`zec 1:${v}`]);
+    for (let v = 1; v <= 13; v++) expect(endRef('zec', 2, v), `Zechariah 2:${v}`).toEqual([`zec 2:${v}`]);
+    expect(endRef('zec', 2, 14)).toEqual([]);
+  });
+
+  it("answers the Greek verse of each as itself, and Brenton's too", () => {
+    for (let v = 18; v <= 21; v++) {
+      expect(endMaps.toGreek(`zec 1:${v}`).refs, `zec 1:${v}`).toEqual([`zec 1:${v}`]);
+      expect(endMaps.lxx2012ToGreek(`zec 1:${v}`).refs, `Brenton zec 1:${v}`).toEqual([`zec 1:${v}`]);
+    }
+    for (let v = 1; v <= 13; v++) {
+      expect(endMaps.toGreek(`zec 2:${v}`).refs, `zec 2:${v}`).toEqual([`zec 2:${v}`]);
+      expect(endMaps.lxx2012ToGreek(`zec 2:${v}`).refs, `Brenton zec 2:${v}`).toEqual([`zec 2:${v}`]);
+    }
+  });
+});

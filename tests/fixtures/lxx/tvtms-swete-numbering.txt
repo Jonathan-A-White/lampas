@@ -1,5 +1,5 @@
 TVTMS Translators Versification Traditions with Methodology for Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY												
-A slice for tests (mw-u2w5klk.518): the sections for Jol.2:28--3:21, Hos.1:10--2:23, Mic.5:1-5:15, Isa.9:1-9:21, Isa.63:19--64:12, Dan.5:31--6:28, 1Sa.20:42--21:15, Num.6:24-6:27, Num.10:34-10:36, Jos.24:29-24:31 and Gen.2:24--3:1 (mw-u2w5klk.570) and 2Sa.18:33--19:43 (mw-u2w5klk.571) and Ezk.20:45--21:32 (mw-u2w5klk.581) and 2Ki.11:21--12:21 (mw-u2w5klk.574) and 1Ch.6:1-6:81 and 1Ch.12:4-12:40 (mw-u2w5klk.575) and 2Ch.2:1-2:18 and 2Ch.14:1-14:15 (mw-u2w5klk.576) and Neh.3:30--4:23 (mw-u2w5klk.577) of the condensed data, copied unchanged from STEPBible-Data commit be4191f0082aeedddb0eff0c02c966292b2bd641 (CC BY 4.0, Tyndale House Cambridge, www.STEPBible.org).
+A slice for tests (mw-u2w5klk.518): the sections for Jol.2:28--3:21, Hos.1:10--2:23, Mic.5:1-5:15, Isa.9:1-9:21, Isa.63:19--64:12, Dan.5:31--6:28, 1Sa.20:42--21:15, Num.6:24-6:27, Num.10:34-10:36, Jos.24:29-24:31 and Gen.2:24--3:1 (mw-u2w5klk.570) and 2Sa.18:33--19:43 (mw-u2w5klk.571) and Ezk.20:45--21:32 (mw-u2w5klk.581) and 2Ki.11:21--12:21 (mw-u2w5klk.574) and 1Ch.6:1-6:81 and 1Ch.12:4-12:40 (mw-u2w5klk.575) and 2Ch.2:1-2:18 and 2Ch.14:1-14:15 (mw-u2w5klk.576) and Neh.3:30--4:23 (mw-u2w5klk.577) and Nam.1:15--2:13, Hag.1:15, Hag.2:1-23 and Zec.1:18--2:13 (mw-u2w5klk.601) of the condensed data, copied unchanged from STEPBible-Data commit be4191f0082aeedddb0eff0c02c966292b2bd641 (CC BY 4.0, Tyndale House Cambridge, www.STEPBible.org).
 #DataStart(Condensed)
 $1Sa.20:42--21:15	English KJV	Hebrew	Latin	Greek								
 TEST: If...	1Sa.21:15=Last	1Sa.21:16=Last	1Sa.21:15=Last	1Sa.21:16=Last								
@@ -134,6 +134,30 @@ SubdividedVerse	Neh.4:4	Neh.3:36	Neh.4:4	Neh.3:36	Neh.4:4	Neh.4:4
 OneToOne	Neh.4:5	Neh.3:37	Neh.4:5	Neh.3:37	Neh.4:5	Absent						
 OneToOne	Neh.4:6	Neh.3:38	Neh.4:6	Absent	Neh.4:6 [Empty]	Neh.4:6 [Empty]						
 OneToOne	Neh.4:7-23	Neh.4:1-17	Neh.4:7-23	Neh.4:1-17	Neh.4:7-23  	Neh.4:7-23						
+												
+$Nam.1:15--2:13	English KJV	Hebrew	Latin	Greek	Greek2 (eg.NETS)							
+TEST: If...	Nam.2:13=Last	Nam.2:14=Last	Nam.2:13=Last	Nam.2:14=Last	Nam.2:14=Last							
+TEST: & If...	Nam.1:15=Last	Nam.1:14=Last	Nam.1:15=Last	Nam.1:14=Last	Nam.1:15=Last							
+OneToOne	Nam.1:15	Nam.2:1	Nam.1:15	Nam.2:1	Nam.1:15							
+SubdividedVerse	Nam.2:1	Nam.2:2	Nam.2:1	Nam.2:2	Nam.2:1-2							
+OneToOne	Nam.2:2-13	Nam.2:3-14	Nam.2:2-13	Nam.2:3-14	Nam.2:3-14							
+												
+$Hag.1:15	English KJV	Hebrew	Latin	Greek	Greek2 (eg.NETS)							
+TEST: If...	Hag.1:15=Last	Hag.1:15=Last	Hag.1:14=Last	Hag.1:15=Last	Hag.1:14=Last							
+TEST: If...	Hag.2:23=Last	Hag.2:23=Last	Hag.2:24=Last	Hag.2:23=Last	Hag.2:23=Last							
+OneToOne	Hag.1:15	Hag.1:15	Hag.2:1	Hag.1:15	Absent							
+												
+$Hag.2:1-23	English KJV	Hebrew	Latin	Greek	Greek2 (eg Brenton)							
+TEST: If...	Hag.2:23=Last	Hag.2:23=Last	Hag.2:24=Last	Hag.2:23=Last	Hag.2:24=Last							
+TEST: & if... 	Hag.1:15=Last	Hag.1:15=Last	Hag.1:14=Last	Hag.1:15=Last	Hag.1:15=Last							
+OneToOne	Hag.2:1-5	Hag.2:1-5	Hag.2:2-6	Hag.2:1-5	Hag.2:1-5							
+SubdividedVerse	Hag.2:6	Hag.2:6	Hag.2:7	Hag.2:6	Hag.2:6-7							
+OneToOne	Hag.2:7-23	Hag.2:7-23	Hag.2:8-24	Hag.2:7-23	Hag.2:8-24							
+												
+$Zec.1:18--2:13	English KJV	Hebrew	Latin	Greek								
+TEST: If...	Zec.2:13=Last	Zec.2:17=Last	Zec.2:13=Last	Zec.2:17=Last								
+OneToOne	Zec.1:18-21	Zec.2:1-4	Zec.1:18-21	Zec.2:1-4								
+OneToOne	Zec.2:1-13	Zec.2:5-17	Zec.2:1-13	Zec.2:5-17								
 												
 $
 #DataEnd(Condensed)
