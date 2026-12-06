@@ -183,6 +183,25 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
     expect(refOf('neh', 4, 24)).toEqual([]);
   });
 
+  // mw-u2w5klk.623: the sweep of every Swete verse of Nehemiah 3 and 4 (mw-u2w5klk.569 found his 4:12-17 and 4:18-23 sharing Lampas 4:18-23 and Lampas 4:1-6 with no Greek verse): each Swete verse stands at one Lampas verse, none at no verse,
+  // and the only Lampas verse with two Greek verses is 4:4 (his 4:4 and 4:5 are the one English verse in two), the only one with none 4:6 (the English 4:6 has no Greek).
+  it("sweeps Swete's Nehemiah 3 and 4: every verse at one Lampas verse, none unmatched, 4:4 the one verse with two and 4:6 the one with none", () => {
+    const holders = new Map<string, string[]>();
+    for (const [chapter, count] of [[3, 32], [4, 23]] as const) {
+      for (let v = 1; v <= count; v++) {
+        const refs = refOf('neh', chapter, v);
+        expect(refs, `Swete Nehemiah ${chapter}:${v}`).toHaveLength(1);
+        holders.set(refs[0], [...(holders.get(refs[0]) ?? []), `${chapter}:${v}`]);
+      }
+    }
+    expect([...holders].filter(([, swete]) => swete.length > 1)).toEqual([['neh 4:4', ['4:4', '4:5']]]);
+    const missing: string[] = [];
+    for (const [chapter, count] of [[3, 32], [4, 23]] as const) {
+      for (let v = 1; v <= count; v++) if (!holders.has(`neh ${chapter}:${v}`)) missing.push(`${chapter}:${v}`);
+    }
+    expect(missing).toEqual(['4:6']);
+  });
+
   it("answers the Greek verse of each Lampas Nehemiah 3:30-32 and 4:1-23 as itself but the English 4:4-6, which stand at Swete's 4:4-6", () => {
     for (let v = 30; v <= 32; v++) expect(maps.toGreek(`neh 3:${v}`).refs, `neh 3:${v}`).toEqual([`neh 3:${v}`]);
     for (const v of [1, 2, 3, 7, 8, 23]) expect(maps.toGreek(`neh 4:${v}`).refs, `neh 4:${v}`).toEqual([`neh 4:${v}`]);
