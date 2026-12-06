@@ -50,7 +50,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.7% | 0.6 | 7.5% of 333 | 84 / 16 / 84 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 0.0% | 6,502 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 6502 |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 0.0% | 700 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 700 |
-| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 0.0% | 7,292 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 7292 |
+| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 2.4% | 6,594 | 0.0% | 0.0 | — | 1 / 0 / 6 | 18-21 of 48 | NOT: pending: 6594 |
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.4% | 0.0 | 3.1% of 130 | 8 / 4 / 32 | all | SHIPPABLE |
 | Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 17.7% | 343 | 0.2% | 0.0 | — | 1 / 1 / 7 | 1-9 of 14 | NOT: pending: 343 |
 | Joel (Joe) | 1,573 | 64.4% | 4.8% | 5.7% | 25.1% | 0 | 1.5% | 0.0 | — | 19 / 2 / 3 | all | SHIPPABLE |
@@ -65,6 +65,6 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 0.0% | 1,203 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1203 |
 | Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 0.0% | 340 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 340 |
 
-476,129 words in 39 books; 20 SHIPPABLE, 22 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
+476,129 words in 39 books; 20 SHIPPABLE, 23 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
 
 <!-- lxx-report:end -->
