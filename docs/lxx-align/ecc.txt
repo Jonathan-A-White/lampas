@@ -14,7 +14,12 @@ Morpheus mapping: 9.
 | Ecclesiastes 5 | 19 | 402 | 293 | 72.9% | 47.8% | — |
 | Ecclesiastes 6 | 11 | 201 | 137 | 68.2% | 44.3% | — |
 | Ecclesiastes 7 | 30 | 515 | 348 | 67.6% | 46.0% | — |
+| Ecclesiastes 8 | 17 | 408 | 292 | 71.6% | 48.0% | — |
+| Ecclesiastes 9 | 18 | 471 | 333 | 70.7% | 47.6% | — |
+| Ecclesiastes 10 | 20 | 291 | 199 | 68.4% | 43.0% | — |
+| Ecclesiastes 11 | 10 | 223 | 163 | 73.1% | 51.6% | — |
+| Ecclesiastes 12 | 14 | 290 | 199 | 68.6% | 44.8% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ecclesiastes | 143 | 2,835 | 1,995 | 70.4% | 47.3% | — |
+| Ecclesiastes | 222 | 4,518 | 3,181 | 70.4% | 47.2% | — |
