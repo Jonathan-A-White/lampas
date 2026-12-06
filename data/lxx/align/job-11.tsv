@@ -1,0 +1,129 @@
+ref	run	text	g	mark	confidence
+Job.11:1	1	answered	0		0.80
+Job.11:1	1	and	-		0.80
+Job.11:2	1	He that	0,1		0.80
+Job.11:2	2	should	-		0.80
+Job.11:2	2	also	4		0.80
+Job.11:2	2	hear on the other side:	5		0.80
+Job.11:2	3	does	7		0.80
+Job.11:2	4	fluent speaker	9		0.80
+Job.11:2	4	think himself	10		0.80
+Job.11:2	4	to be righteous?	12		0.80
+Job.11:2	4	blessed	-		0.80
+Job.11:2	5	the short lived offspring of woman.	-		0.80
+Job.11:3	1	a speaker of many words;	-		0.80
+Job.11:3	2	is there none	-		0.80
+Job.11:4	1	I am	3,5		0.80
+Job.11:4	1	pure	4		0.80
+Job.11:4	1	in my	6		0.80
+Job.11:4	2	before	10		0.80
+Job.11:5	1	oh that	1		0.80
+Job.11:5	2	would	2		0.80
+Job.11:5	3	to	12		0.80
+Job.11:6	1	shall he	-		0.80
+Job.11:6	2	to	-		0.80
+Job.11:6	3	the	-		0.80
+Job.11:6	4	of	-		0.80
+Job.11:6	5	it shall be	-		0.80
+Job.11:6	6	of that	-		0.80
+Job.11:6	7	with	-		0.80
+Job.11:6	8	shall you	-		0.80
+Job.11:6	9	a just recompence of your	-		0.80
+Job.11:6	10	has come to	17		0.80
+Job.11:6	11	the	-		0.80
+Job.11:7	1	Will you	0		0.80
+Job.11:7	2	out the	-		0.80
+Job.11:7	3	of the	-		0.80
+Job.11:7	4	have you come	8		0.80
+Job.11:7	5	end	7		0.80
+Job.11:7	5	of that	-		0.80
+Job.11:7	6	has	-		0.80
+Job.11:8	1	is	-		0.80
+Job.11:8	2	what will you	4		0.80
+Job.11:8	3	there are	-		0.80
+Job.11:8	4	things than those	-		0.80
+Job.11:8	5	what	11		0.80
+Job.11:8	5	do you know?	12		0.80
+Job.11:9	1	than the	-		0.80
+Job.11:9	2	of the	-		0.80
+Job.11:9	3	the	-		0.80
+Job.11:9	4	of the	-		0.80
+Job.11:10	1	he should overthrow	2		0.80
+Job.11:10	2	things,	3		0.80
+Job.11:10	2	who will	5		0.80
+Job.11:10	3	to	-		0.80
+Job.11:10	4	What have you	8		0.80
+Job.11:11	1	the	-		0.80
+Job.11:11	2	of transgressors;	4		0.80
+Job.11:11	3	when he	-		0.80
+Job.11:11	4	he will	-		0.80
+Job.11:11	5	it.	-		0.80
+Job.11:12	1	vainly	2		0.80
+Job.11:12	1	buoys himself up with	3		0.80
+Job.11:12	2	a mortal	5		0.80
+Job.11:12	3	of	-		0.80
+Job.11:12	4	is	-		0.80
+Job.11:12	5	an	-		0.80
+Job.11:12	6	in the	-		0.80
+Job.11:13	1	have made	4,5		0.80
+Job.11:13	1	your	-		0.80
+Job.11:13	2	pure,	3		0.80
+Job.11:13	3	lift	-		0.80
+Job.11:14	1	there	-		0.80
+Job.11:14	2	any	2		0.80
+Job.11:14	2	iniquity	1		0.80
+Job.11:14	3	let	-		0.80
+Job.11:14	4	lodge	18		0.80
+Job.11:15	1	shall	-		0.80
+Job.11:15	2	countenance	4,5		0.80
+Job.11:15	2	shine again,	2		0.80
+Job.11:15	3	pure	8		0.80
+Job.11:15	4	you shall dive yourself of	9		0.80
+Job.11:15	4	uncleanness,	11		0.80
+Job.11:15	5	shall	13		0.80
+Job.11:16	1	you shall	-		0.80
+Job.11:16	2	a	-		0.80
+Job.11:16	3	that has passed	-		0.80
+Job.11:16	4	you shall	-		0.80
+Job.11:16	5	be	-		0.80
+Job.11:17	1	your	0		0.80
+Job.11:17	2	shall be	-		0.80
+Job.11:17	3	morning	-		0.80
+Job.11:17	4	shall arise to	9		0.80
+Job.11:17	5	as	-		0.80
+Job.11:17	6	the	-		0.80
+Job.11:18	1	you shall	-		0.80
+Job.11:18	2	confident,	0		0.80
+Job.11:18	3	have	-		0.80
+Job.11:18	4	shall dawn	12		0.80
+Job.11:18	5	out of anxiety	9		0.80
+Job.11:18	6	care.	11		0.80
+Job.11:19	1	you shall be at ease,	0		0.80
+Job.11:19	2	there shall be	-		0.80
+Job.11:19	3	one	5		0.80
+Job.11:19	4	against	-		0.80
+Job.11:19	5	and	-		0.80
+Job.11:19	5	many	10		0.80
+Job.11:19	5	shall charge,	8		0.80
+Job.11:19	6	make supplication to	12		0.80
+Job.11:20	1	safety	0		0.80
+Job.11:20	1	shall fail	3		0.80
+Job.11:20	2	is	-		0.80
+Job.11:20	3	the	4		0.80
+Job.11:20	4	of the	-		0.80
+Job.11:20	5	shall waste away.	12		0.80
+Job.11:11	ok	wickedness,	7		0.80
+Job.11:12	ok	like	9		0.80
+Job.11:12	ok	desert.	11		0.80
+Job.11:14	ok	put	8		0.80
+Job.11:16	ok	scared.	9		0.80
+Job.11:17	ok	from	6		0.80
+Job.11:3	fix	Be not a speaker of many words;	4,5,6,7,8		0.80
+Job.11:3	fix	for is there none to answer you?	9,10,11,12,13,14		0.80
+Job.11:6	fix	it shall be double of that which is with you:	6,7,8,9,10		0.80
+Job.11:6	fix	a just recompence of your sins	15,20,21		0.80
+Job.11:13	fix	lift up	8		0.80
+Job.11:16	fix	you shall forget trouble,	1,2,3		0.80
+Job.11:17	fix	morning star,	5		0.80
+Job.11:18	fix	because you have hope;	3,4,5,6		0.80
+Job.11:18	fix	and peace shall dawn to you from out of anxiety and care.	7,8,9,10,11,12,13,14		0.80
