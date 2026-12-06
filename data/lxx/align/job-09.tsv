@@ -1,0 +1,205 @@
+ref	run	text	g	mark	confidence
+Job.9:1	1	answered	0		0.80
+Job.9:1	1	and	-		0.80
+Job.9:2	1	I know	2		0.80
+Job.9:2	1	of a	0		0.80
+Job.9:2	2	it	-		0.80
+Job.9:2	3	shall a	-		0.80
+Job.9:2	3	mortal man	10		0.80
+Job.9:2	4	before the	11		0.80
+Job.9:3	1	he would enter into	2		0.80
+Job.9:3	2	with	-		0.80
+Job.9:3	3	God would	-		0.80
+Job.9:3	4	to	-		0.80
+Job.9:3	5	so	-		0.80
+Job.9:3	6	he should answer	10,11		0.80
+Job.9:3	7	of	-		0.80
+Job.9:3	8	charges	14		0.80
+Job.9:3	9	a	-		0.80
+Job.9:4	1	he	-		0.80
+Job.9:4	2	in	-		0.80
+Job.9:4	3	who has	8		0.80
+Job.9:4	4	himself	10		0.80
+Job.9:4	4	against	11		0.80
+Job.9:4	5	and	-		0.80
+Job.9:5	1	Who wears out	1		0.80
+Job.9:5	2	and men know it	4		0.80
+Job.9:5	3	who	5		0.80
+Job.9:5	4	in	-		0.80
+Job.9:6	1	Who	0		0.80
+Job.9:6	2	earth	-		0.80
+Job.9:6	3	its	-		0.80
+Job.9:7	1	Who	0		0.80
+Job.9:7	2	it	-		0.80
+Job.9:7	3	up the	7		0.80
+Job.9:8	1	Who	0		0.80
+Job.9:8	2	has	-		0.80
+Job.9:8	3	out	-		0.80
+Job.9:8	4	and	-		0.80
+Job.9:8	5	the	-		0.80
+Job.9:8	6	firm	-		0.80
+Job.9:9	1	Who	0		0.80
+Job.9:9	2	the	-		0.80
+Job.9:9	3	of the	-		0.80
+Job.9:10	1	does	-		0.80
+Job.9:10	2	things;	-		0.80
+Job.9:10	2	glorious	5		0.80
+Job.9:10	2	also	6		0.80
+Job.9:11	1	ever he should go beyond	1		0.80
+Job.9:11	1	me,	-		0.80
+Job.9:11	2	shall	3		0.80
+Job.9:11	3	him:	-		0.80
+Job.9:11	4	he should	-		0.80
+Job.9:11	5	by me,	-		0.80
+Job.9:11	5	neither	10		0.80
+Job.9:11	5	thus	11		0.80
+Job.9:11	5	have	-		0.80
+Job.9:11	6	it.	-		0.80
+Job.9:12	1	he would take away,	1		0.80
+Job.9:12	1	who shall	2		0.80
+Job.9:12	2	him back?	-		0.80
+Job.9:12	3	who shall	5		0.80
+Job.9:12	4	to	-		0.80
+Job.9:12	5	What have you	8		0.80
+Job.9:13	1	if	-		0.80
+Job.9:13	2	has	-		0.80
+Job.9:13	3	anger,	-		0.80
+Job.9:13	4	whales	7		0.80
+Job.9:13	5	have stooped	-		0.80
+Job.9:13	6	him.	-		0.80
+Job.9:14	1	Oh	0		0.80
+Job.9:14	2	that he would	-		0.80
+Job.9:14	2	listen to	3		0.80
+Job.9:14	3	or	4		0.80
+Job.9:14	4	cause.	6,7		0.80
+Job.9:15	1	though I	0		0.80
+Job.9:15	2	will	-		0.80
+Job.9:15	3	to me:	-		0.80
+Job.9:15	4	will entreat his	-		0.80
+Job.9:16	1	I should	-		0.80
+Job.9:16	2	he should	-		0.80
+Job.9:16	3	listen,	5		0.80
+Job.9:16	3	I can’t believe	6,7		0.80
+Job.9:16	4	he has	-		0.80
+Job.9:16	5	to	-		0.80
+Job.9:16	6	voice.	-		0.80
+Job.9:17	1	Let him	-		0.80
+Job.9:17	2	crush	3		0.80
+Job.9:17	3	with a	-		0.80
+Job.9:17	4	storm:	-		0.80
+Job.9:17	5	he has	-		0.80
+Job.9:17	6	bruises	7,8		0.80
+Job.9:17	6	many	4		0.80
+Job.9:17	6	without cause.	11		0.80
+Job.9:18	1	he suffers	1		0.80
+Job.9:18	2	to take	-		0.80
+Job.9:18	3	he has	-		0.80
+Job.9:18	4	with	-		0.80
+Job.9:19	1	indeed	0,1		0.80
+Job.9:19	2	is	-		0.80
+Job.9:19	3	in	-		0.80
+Job.9:19	4	who	5		0.80
+Job.9:19	5	shall resist his	-		0.80
+Job.9:20	1	though I should seem righteous, my	-		0.80
+Job.9:20	2	will	-		0.80
+Job.9:20	3	profane:	7		0.80
+Job.9:20	4	though	8		0.80
+Job.9:20	5	should seem	-		0.80
+Job.9:20	6	I shall	-		0.80
+Job.9:21	1	even if	0		0.80
+Job.9:21	1	I have sinned,	2		0.80
+Job.9:21	1	I know it	4		0.80
+Job.9:21	2	in my	5		0.80
+Job.9:21	3	is taken away.	8		0.80
+Job.9:22	1	I	-		0.80
+Job.9:22	2	slays the	-		0.80
+Job.9:23	1	the worthless	1		0.80
+Job.9:23	1	die,	2,3,4		0.80
+Job.9:23	2	the righteous	6		0.80
+Job.9:23	2	are laughed to scorn.	7		0.80
+Job.9:24	1	they are	-		0.80
+Job.9:24	2	the	-		0.80
+Job.9:24	3	of the unrighteous man:	4		0.80
+Job.9:24	4	covers the	-		0.80
+Job.9:24	5	of the	-		0.80
+Job.9:24	6	of the	-		0.80
+Job.9:24	7	he, who	14		0.80
+Job.9:24	8	it?	-		0.80
+Job.9:25	1	my	-		0.80
+Job.9:25	2	swifter	5		0.80
+Job.9:25	2	than a post:	6		0.80
+Job.9:25	3	days have fled	-		0.80
+Job.9:25	4	they knew it	10		0.80
+Job.9:26	1	again,	1		0.80
+Job.9:26	2	there a	-		0.80
+Job.9:26	3	of their path	5		0.80
+Job.9:26	3	left by	-		0.80
+Job.9:26	4	is there one of the	-		0.80
+Job.9:26	5	as it	-		0.80
+Job.9:26	6	its	-		0.80
+Job.9:27	1	I should	-		0.80
+Job.9:27	2	I will	-		0.80
+Job.9:27	3	to	-		0.80
+Job.9:27	4	I will	-		0.80
+Job.9:27	5	down my	7	unsure	0.50
+Job.9:27	6	and	-		0.80
+Job.9:28	1	I	-		0.80
+Job.9:28	2	in	2		0.80
+Job.9:28	3	my limbs,	3		0.80
+Job.9:28	4	know	-		0.80
+Job.9:28	5	you will	-		0.80
+Job.9:28	6	leave me alone as	-		0.80
+Job.9:29	1	I am	2		0.80
+Job.9:29	2	why have I	4,5		0.80
+Job.9:30	1	I should	-		0.80
+Job.9:30	2	myself with	-		0.80
+Job.9:30	3	purge myself with	5		0.80
+Job.9:30	3	pure	7		0.80
+Job.9:31	1	you had thoroughly plunged me	-		0.80
+Job.9:31	2	had	-		0.80
+Job.9:32	1	you	-		0.80
+Job.9:32	2	like	4		0.80
+Job.9:32	3	with	-		0.80
+Job.9:32	4	I could contend,	7		0.80
+Job.9:32	5	we might	-		0.80
+Job.9:33	1	Would that	0		0.80
+Job.9:33	1	he our	-		0.80
+Job.9:33	2	present,	-		0.80
+Job.9:33	3	a	-		0.80
+Job.9:33	4	one who should	-		0.80
+Job.9:33	5	the cause	-		0.80
+Job.9:34	1	Let him	-		0.80
+Job.9:34	2	his	-		0.80
+Job.9:34	3	let	-		0.80
+Job.9:34	4	terrify	11		0.80
+Job.9:35	1	so shall I	0,1		0.80
+Job.9:35	2	be	-		0.80
+Job.9:35	3	I will	-		0.80
+Job.9:35	4	I am	-		0.80
+Job.9:35	5	of guilt.	-		0.80
+Job.9:6	ok	totter.	11		0.80
+Job.9:7	ok	commands	1		0.80
+Job.9:10	ok	excellent	8		0.80
+Job.9:19	ok	power:	4		0.80
+Job.9:26	ok	prey?	10		0.80
+Job.9:27	ok	forget	4		0.80
+Job.9:28	ok	quake	0		0.80
+Job.9:35	ok	afraid,	3		0.80
+Job.9:6	fix	the earth under heaven	2,3,4		0.80
+Job.9:10	fix	Who does	0,1		0.80
+Job.9:10	fix	things, innumerable.	9,10,11,12		0.80
+Job.9:13	fix	has turned away his anger,	2,3		0.80
+Job.9:13	fix	have stooped under him.	4,5,6		0.80
+Job.9:15	fix	he	-		0.80
+Job.9:15	fix	will entreat his judgment.	7,8,9,10		0.80
+Job.9:19	fix	he	-		0.80
+Job.9:19	fix	shall resist his	8,9		0.80
+Job.9:20	fix	though I should seem righteous, my	0,2,3,4		0.80
+Job.9:20	fix	I shall be proved perverse.	12,13		0.80
+Job.9:22	fix	slays the great and mighty man.	2,3,4,5		0.80
+Job.9:24	fix	he covers the faces of the judges of the earth:	5,6,7,8		0.80
+Job.9:28	fix	for I know	4,5		0.80
+Job.9:28	fix	leave me alone as innocent.	8,9,10		0.80
+Job.9:31	fix	you had thoroughly plunged me in filth,	0,1,2,3,4		0.80
+Job.9:31	fix	my garment had abhorred me.	5,7,8,9		0.80
+Job.9:33	fix	between both.	9,10,11		0.80
