@@ -888,3 +888,35 @@ describe("Swete's Zechariah 1:18-21 and 2:1-13 are the English verses of the sam
     }
   });
 });
+
+// mw-u2w5klk.625: the sweep of the finding "Zec 2, Nah 1-2, 2Ch 2 and 14 doubled or unnamed" (found while .569 was in flight; .576 and .601 had fixed all three): every Swete verse of these chapters, with Swete's own verse counts,
+// reaches its own Lampas verse, and every Lampas verse of them is reached. The one Lampas verse two Swete verses share is Nahum 1:15 (Swete's 1:15 and his two-word 2:1 are the English 1:15), named here.
+describe('a sweep of the Swete verses of Zechariah 1:17-2:13, Nahum 1-2 and 2 Chronicles 2 and 14 over the Lampas verses', () => {
+  type Sweep = { code: string; swete: Array<[number, number]>; lampas: Array<[number, number]>; at: (c: string, ch: number, v: number) => string[] };
+  const upTo = (chapter: number, from: number, to: number): Array<[number, number]> => Array.from({ length: to - from + 1 }, (_, i): [number, number] => [chapter, from + i]);
+  const sweeps: Sweep[] = [
+    { code: 'zec', swete: [...upTo(1, 17, 21), ...upTo(2, 1, 13)], lampas: [...upTo(1, 17, 21), ...upTo(2, 1, 13)], at: endRef },
+    { code: 'nah', swete: [...upTo(1, 1, 15), ...upTo(2, 1, 14)], lampas: [...upTo(1, 1, 15), ...upTo(2, 1, 13)], at: endRef },
+    { code: '2ch', swete: [...upTo(2, 1, 18), ...upTo(14, 1, 15)], lampas: [...upTo(2, 1, 18), ...upTo(14, 1, 15)], at: refOf },
+  ];
+  const NAMED_DOUBLED = new Set(['nam 1:15']);
+
+  for (const { code, swete, lampas, at } of sweeps) {
+    it(`gives each Lampas verse of ${code} one Swete verse (Nahum 1:15 two), and no Swete verse none`, () => {
+      const reached = new Map<string, string[]>();
+      for (const [chapter, verse] of swete) {
+        const refs = at(code, chapter, verse);
+        expect(refs.length, `${code} ${chapter}:${verse} has a Lampas verse`).toBeGreaterThan(0);
+        for (const ref of refs) reached.set(ref, [...(reached.get(ref) ?? []), `${chapter}:${verse}`]);
+      }
+      const lampasCode = code === 'nah' ? 'nam' : code;
+      for (const [chapter, verse] of lampas) {
+        const ref = `${lampasCode} ${chapter}:${verse}`;
+        const from = reached.get(ref) ?? [];
+        expect(from.length, `Lampas ${ref} has a Swete verse (${from.join(', ')})`).toBeGreaterThan(0);
+        if (!NAMED_DOUBLED.has(ref)) expect(from, `Lampas ${ref} has one Swete verse`).toHaveLength(1);
+      }
+      expect(reached.get('nam 1:15') ?? [], 'Nahum 1:15').toEqual(code === 'nah' ? ['1:15', '2:1'] : []);
+    });
+  }
+});
