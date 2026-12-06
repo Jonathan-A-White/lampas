@@ -1,0 +1,188 @@
+ref	run	text	g	mark	confidence
+Ecc.9:1	1	I	-		0.80
+Ecc.9:1	2	that	-		0.80
+Ecc.9:1	3	are	-		0.80
+Ecc.9:1	4	the	-		0.80
+Ecc.9:1	5	of	-		0.80
+Ecc.9:1	6	yes, there	-		0.80
+Ecc.9:1	7	that knows either	-		0.80
+Ecc.9:1	8	or	-		0.80
+Ecc.9:1	9	though	-		0.80
+Ecc.9:1	10	are	-		0.80
+Ecc.9:2	1	Vanity is in all: there is	-		0.80
+Ecc.9:2	2	to	-		0.80
+Ecc.9:2	3	to	-		0.80
+Ecc.9:2	4	to	-		0.80
+Ecc.9:2	5	to	-		0.80
+Ecc.9:2	6	bad;	11		0.80
+Ecc.9:2	6	both to	9		0.80
+Ecc.9:2	7	to	-		0.80
+Ecc.9:2	8	impure; both to him that	-		0.80
+Ecc.9:2	9	to him that	-		0.80
+Ecc.9:2	10	is	-		0.80
+Ecc.9:2	11	so is	28		0.80
+Ecc.9:2	12	is	-		0.80
+Ecc.9:2	13	even so is he that	34,35		0.80
+Ecc.9:2	14	an	-		0.80
+Ecc.9:3	1	There is	-		0.80
+Ecc.9:3	2	that is	-		0.80
+Ecc.9:3	3	there is	-		0.80
+Ecc.9:3	4	to	11		0.80
+Ecc.9:3	5	yes,	13,14		0.80
+Ecc.9:3	5	the	-		0.80
+Ecc.9:3	6	of the	17		0.80
+Ecc.9:3	7	of	-		0.80
+Ecc.9:3	8	is	-		0.80
+Ecc.9:3	9	is	-		0.80
+Ecc.9:3	10	during	-		0.80
+Ecc.9:3	11	that	-		0.80
+Ecc.9:3	12	go	-		0.80
+Ecc.9:4	1	who	1		0.80
+Ecc.9:4	1	is	-		0.80
+Ecc.9:4	2	has	-		0.80
+Ecc.9:4	3	there	-		0.80
+Ecc.9:4	4	of him:	-		0.80
+Ecc.9:4	5	a	11		0.80
+Ecc.9:4	6	is better	16		0.80
+Ecc.9:4	6	than	17		0.80
+Ecc.9:4	6	a	-		0.80
+Ecc.9:5	1	will	-		0.80
+Ecc.9:5	2	they shall	-		0.80
+Ecc.9:5	3	but	6		0.80
+Ecc.9:5	4	there	-		0.80
+Ecc.9:5	5	longer	17		0.80
+Ecc.9:5	5	any reward	18		0.80
+Ecc.9:5	6	memory	21,22		0.80
+Ecc.9:5	6	is lost.	20		0.80
+Ecc.9:6	1	also	0,1		0.80
+Ecc.9:6	2	have now	-		0.80
+Ecc.9:6	3	there	-		0.80
+Ecc.9:6	4	portion for	-		0.80
+Ecc.9:6	5	any more	20		0.80
+Ecc.9:6	6	that is	-		0.80
+Ecc.9:7	1	Go,	0		0.80
+Ecc.9:7	2	mirth,	3		0.80
+Ecc.9:7	3	a joyful	10		0.80
+Ecc.9:7	4	now	14		0.80
+Ecc.9:7	5	has favourably accepted	15		0.80
+Ecc.9:8	1	Let	-		0.80
+Ecc.9:8	2	garments	-		0.80
+Ecc.9:8	3	let	-		0.80
+Ecc.9:8	4	be	-		0.80
+Ecc.9:9	1	the	-		0.80
+Ecc.9:9	2	the	-		0.80
+Ecc.9:9	3	of the	-		0.80
+Ecc.9:9	4	of	-		0.80
+Ecc.9:9	5	vanity,	10		0.80
+Ecc.9:9	6	are	-		0.80
+Ecc.9:9	7	for	-		0.80
+Ecc.9:9	8	is	-		0.80
+Ecc.9:9	9	portion	25		0.80
+Ecc.9:9	10	labor	34		0.80
+Ecc.9:9	10	wherein	-		0.80
+Ecc.9:10	1	Whatsoever	-		0.80
+Ecc.9:10	2	shall	-		0.80
+Ecc.9:10	3	to	7		0.80
+Ecc.9:10	4	with	-		0.80
+Ecc.9:10	5	might;	11		0.80
+Ecc.9:10	6	nor	18		0.80
+Ecc.9:10	7	nor	20		0.80
+Ecc.9:10	8	nor	22		0.80
+Ecc.9:10	9	wither	-		0.80
+Ecc.9:11	1	I	-		0.80
+Ecc.9:11	2	the race	10		0.80
+Ecc.9:11	2	is	-		0.80
+Ecc.9:11	3	to	-		0.80
+Ecc.9:11	4	swift,	9		0.80
+Ecc.9:11	4	nor	11,12		0.80
+Ecc.9:11	5	battle	15		0.80
+Ecc.9:11	5	to	-		0.80
+Ecc.9:11	6	strong,	14		0.80
+Ecc.9:11	6	nor yet	16,17,18		0.80
+Ecc.9:11	7	to	-		0.80
+Ecc.9:11	8	nor yet	22,23		0.80
+Ecc.9:11	8	wealth	26		0.80
+Ecc.9:11	8	to men of understanding,	25		0.80
+Ecc.9:11	8	nor yet	27,28,29		0.80
+Ecc.9:11	8	favor	32		0.80
+Ecc.9:11	8	to men of	30		0.80
+Ecc.9:11	9	will	-		0.80
+Ecc.9:11	10	to	-		0.80
+Ecc.9:12	1	surely	1,2		0.80
+Ecc.9:12	2	also	3		0.80
+Ecc.9:12	3	that are	-		0.80
+Ecc.9:12	4	an evil	18		0.80
+Ecc.9:12	5	that are	-		0.80
+Ecc.9:12	6	a snare;	25		0.80
+Ecc.9:12	6	even thus	26		0.80
+Ecc.9:12	7	of	-		0.80
+Ecc.9:12	8	are snared	28		0.80
+Ecc.9:12	8	at an	-		0.80
+Ecc.9:13	1	I	-		0.80
+Ecc.9:13	1	also	0,1		0.80
+Ecc.9:13	2	be	-		0.80
+Ecc.9:13	3	it	-		0.80
+Ecc.9:13	4	before	-		0.80
+Ecc.9:14	1	suppose there were a	-		0.80
+Ecc.9:14	1	little	1		0.80
+Ecc.9:14	2	there should	-		0.80
+Ecc.9:14	3	a	-		0.80
+Ecc.9:14	4	mounds	20		0.80
+Ecc.9:15	1	should	-		0.80
+Ecc.9:15	2	a	-		0.80
+Ecc.9:15	3	should	-		0.80
+Ecc.9:15	4	through	12,13		0.80
+Ecc.9:15	5	yet	16		0.80
+Ecc.9:15	6	would	-		0.80
+Ecc.9:16	1	is better	3		0.80
+Ecc.9:16	1	than	5		0.80
+Ecc.9:16	2	yet	7		0.80
+Ecc.9:16	2	the	-		0.80
+Ecc.9:16	3	of	-		0.80
+Ecc.9:16	4	man is set at nothing,	11		0.80
+Ecc.9:16	5	to.	-		0.80
+Ecc.9:17	1	The	-		0.80
+Ecc.9:17	2	of the	-		0.80
+Ecc.9:17	3	are	-		0.80
+Ecc.9:17	4	quiet	3		0.80
+Ecc.9:17	4	more than	5		0.80
+Ecc.9:17	4	the cry	6		0.80
+Ecc.9:17	4	of them that rule	7		0.80
+Ecc.9:18	1	is better than weapons of	-		0.80
+Ecc.9:18	2	sinner	6		0.80
+Ecc.9:18	2	will	-		0.80
+Ecc.9:1	ok	hatred,	18		0.80
+Ecc.9:2	ok	wicked;	6		0.80
+Ecc.9:2	ok	sinner:	30		0.80
+Ecc.9:3	ok	with	26		0.80
+Ecc.9:4	ok	he	15		0.80
+Ecc.9:4	ok	fellowship	3		0.80
+Ecc.9:5	ok	nothing,	12		0.80
+Ecc.9:6	ok	their	7		0.80
+Ecc.9:6	ok	ever	22		0.80
+Ecc.9:7	ok	your	12		0.80
+Ecc.9:9	ok	you	22		0.80
+Ecc.9:9	ok	which	36		0.80
+Ecc.9:10	ok	device,	19		0.80
+Ecc.9:10	ok	go.	28		0.80
+Ecc.9:11	ok	chance	36		0.80
+Ecc.9:12	ok	taken	15		0.80
+Ecc.9:12	ok	it	27		0.80
+Ecc.9:17	ok	folly.	9		0.80
+Ecc.9:1	fix	I saw that	-		0.80
+Ecc.9:1	fix	that knows either love	15,21		0.80
+Ecc.9:2	fix	pure,	14		0.80
+Ecc.9:2	fix	impure; both to him that	15,17		0.80
+Ecc.9:6	fix	their envy,	10,11		0.80
+Ecc.9:6	fix	have now perished;	12,13		0.80
+Ecc.9:6	fix	yes,	14,15		0.80
+Ecc.9:6	fix	portion for	16		0.80
+Ecc.9:8	fix	garments be always	0,1,2,3,4		0.80
+Ecc.9:10	fix	with all your	9,12		0.80
+Ecc.9:10	fix	Whatsoever	0,1,2		0.80
+Ecc.9:10	fix	wither	26,29		0.80
+Ecc.9:10	fix	for there is	14,16		0.80
+Ecc.9:13	fix	before me:	11,12		0.80
+Ecc.9:13	fix	to be	-		0.80
+Ecc.9:18	fix	is better than weapons of	0,2,3		0.80
+Ecc.9:18	fix	much good.	9,10		0.80

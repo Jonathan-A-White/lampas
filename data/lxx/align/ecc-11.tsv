@@ -1,0 +1,93 @@
+ref	run	text	g	mark	confidence
+Ecc.11:1	1	forth your	-		0.80
+Ecc.11:1	2	the	-		0.80
+Ecc.11:1	3	of	-		0.80
+Ecc.11:1	4	shall	-		0.80
+Ecc.11:1	5	after many	9,10		0.80
+Ecc.11:2	1	a	-		0.80
+Ecc.11:2	2	to	-		0.80
+Ecc.11:2	3	also to	5		0.80
+Ecc.11:2	4	you	-		0.80
+Ecc.11:2	5	what	11		0.80
+Ecc.11:2	6	there shall	-		0.80
+Ecc.11:3	1	be filled	1		0.80
+Ecc.11:3	2	they pour it	-		0.80
+Ecc.11:3	3	a	-		0.80
+Ecc.11:3	4	or	16		0.80
+Ecc.11:3	5	it fall northward,	-		0.80
+Ecc.11:3	6	where	22		0.80
+Ecc.11:3	7	tree shall fall,	-		0.80
+Ecc.11:3	8	it shall	-		0.80
+Ecc.11:4	1	He that	-		0.80
+Ecc.11:4	2	the	-		0.80
+Ecc.11:4	3	he that	-		0.80
+Ecc.11:4	4	at	-		0.80
+Ecc.11:4	5	will	-		0.80
+Ecc.11:5	1	none	2		0.80
+Ecc.11:5	2	what	5		0.80
+Ecc.11:5	3	of	-		0.80
+Ecc.11:5	4	the	-		0.80
+Ecc.11:5	5	are hid	-		0.80
+Ecc.11:5	6	the womb	13		0.80
+Ecc.11:5	6	of a pregnant woman,	14		0.80
+Ecc.11:5	7	you shall	-		0.80
+Ecc.11:5	8	of	-		0.80
+Ecc.11:5	9	even all	-		0.80
+Ecc.11:5	10	whatever he shall	22		0.80
+Ecc.11:6	1	your	-		0.80
+Ecc.11:6	2	let	-		0.80
+Ecc.11:6	3	your	-		0.80
+Ecc.11:6	4	be slack:	11		0.80
+Ecc.11:6	4	for	-		0.80
+Ecc.11:6	5	sort	-		0.80
+Ecc.11:6	5	shall prosper,	19		0.80
+Ecc.11:6	5	whether	25		0.80
+Ecc.11:6	6	whether	-		0.80
+Ecc.11:6	6	both	27		0.80
+Ecc.11:6	6	shall be	-		0.80
+Ecc.11:6	7	alike.	-		0.80
+Ecc.11:7	1	Moreover	0		0.80
+Ecc.11:7	2	is	-		0.80
+Ecc.11:7	3	it is	-		0.80
+Ecc.11:7	4	for	-		0.80
+Ecc.11:7	5	to	-		0.80
+Ecc.11:8	1	even	1		0.80
+Ecc.11:8	2	a	-		0.80
+Ecc.11:8	3	many	-		0.80
+Ecc.11:8	4	rejoice	11		0.80
+Ecc.11:8	5	them	-		0.80
+Ecc.11:8	6	yet let	-		0.80
+Ecc.11:8	7	of	-		0.80
+Ecc.11:8	8	they shall	-		0.80
+Ecc.11:8	9	many.	19		0.80
+Ecc.11:8	10	that	-		0.80
+Ecc.11:8	11	is	-		0.80
+Ecc.11:9	1	Rejoice,	0		0.80
+Ecc.11:9	1	O	-		0.80
+Ecc.11:9	2	man,	-		0.80
+Ecc.11:9	3	let	-		0.80
+Ecc.11:9	4	cheer	6		0.80
+Ecc.11:9	5	the	-		0.80
+Ecc.11:9	6	of	-		0.80
+Ecc.11:9	7	the ways	18		0.80
+Ecc.11:9	7	of your heart	-		0.80
+Ecc.11:9	8	but	20		0.80
+Ecc.11:9	9	of your	-		0.80
+Ecc.11:9	10	yet	26		0.80
+Ecc.11:9	11	for	-		0.80
+Ecc.11:9	12	things	-		0.80
+Ecc.11:9	13	will	-		0.80
+Ecc.11:9	14	into	29		0.80
+Ecc.11:10	1	Therefore	0		0.80
+Ecc.11:10	1	remove	1		0.80
+Ecc.11:10	1	sorrow	2		0.80
+Ecc.11:10	2	put away	7		0.80
+Ecc.11:10	3	are	-		0.80
+Ecc.11:1	ok	you	3		0.80
+Ecc.11:3	ok	with	13		0.80
+Ecc.11:3	ok	tree	11		0.80
+Ecc.11:3	ok	fall	12		0.80
+Ecc.11:6	ok	that,	15		0.80
+Ecc.11:6	ok	or	20		0.80
+Ecc.11:8	ok	should	4		0.80
+Ecc.11:8	ok	and	12		0.80
