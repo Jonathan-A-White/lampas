@@ -1,5 +1,5 @@
 TVTMS Translators Versification Traditions with Methodology for Standardisation for Eng+Heb+Lat+Grk+Others - STEPBible.org CC BY												
-A slice for tests (mw-u2w5klk.518): the sections for Jol.2:28--3:21, Hos.1:10--2:23, Mic.5:1-5:15, Isa.9:1-9:21, Isa.63:19--64:12, Dan.5:31--6:28, 1Sa.20:42--21:15, Num.6:24-6:27, Num.10:34-10:36, Jos.24:29-24:31 and Gen.2:24--3:1 (mw-u2w5klk.570) and 2Sa.18:33--19:43 (mw-u2w5klk.571) and Ezk.20:45--21:32 (mw-u2w5klk.581) and 2Ki.11:21--12:21 (mw-u2w5klk.574) and 1Ch.6:1-6:81 and 1Ch.12:4-12:40 (mw-u2w5klk.575) and 2Ch.2:1-2:18 and 2Ch.14:1-14:15 (mw-u2w5klk.576) and Neh.3:30--4:23 (mw-u2w5klk.577) of the condensed data, copied unchanged from STEPBible-Data commit be4191f0082aeedddb0eff0c02c966292b2bd641 (CC BY 4.0, Tyndale House Cambridge, www.STEPBible.org).
+A slice for tests (mw-u2w5klk.518): the sections for Jol.2:28--3:21, Hos.1:10--2:23, Mic.5:1-5:15, Isa.9:1-9:21, Isa.63:19--64:12, Dan.5:31--6:28, 1Sa.20:42--21:15, Num.6:24-6:27, Num.10:34-10:36, Jos.24:29-24:31 and Gen.2:24--3:1 (mw-u2w5klk.570) and 2Sa.18:33--19:43 (mw-u2w5klk.571) and Ezk.20:45--21:32 (mw-u2w5klk.581) and 2Ki.11:21--12:21 (mw-u2w5klk.574) and 1Ch.6:1-6:81 and 1Ch.12:4-12:40 (mw-u2w5klk.575) and 2Ch.2:1-2:18 and 2Ch.14:1-14:15 (mw-u2w5klk.576) and Neh.3:30--4:23 (mw-u2w5klk.577) and Est.9:30-32 (mw-u2w5klk.578) of the condensed data, copied unchanged from STEPBible-Data commit be4191f0082aeedddb0eff0c02c966292b2bd641 (CC BY 4.0, Tyndale House Cambridge, www.STEPBible.org).
 #DataStart(Condensed)
 $1Sa.20:42--21:15	English KJV	Hebrew	Latin	Greek								
 TEST: If...	1Sa.21:15=Last	1Sa.21:16=Last	1Sa.21:15=Last	1Sa.21:16=Last								
@@ -134,6 +134,11 @@ SubdividedVerse	Neh.4:4	Neh.3:36	Neh.4:4	Neh.3:36	Neh.4:4	Neh.4:4
 OneToOne	Neh.4:5	Neh.3:37	Neh.4:5	Neh.3:37	Neh.4:5	Absent						
 OneToOne	Neh.4:6	Neh.3:38	Neh.4:6	Absent	Neh.4:6 [Empty]	Neh.4:6 [Empty]						
 OneToOne	Neh.4:7-23	Neh.4:1-17	Neh.4:7-23	Neh.4:1-17	Neh.4:7-23  	Neh.4:7-23						
+												
+$Est.9:30-32	English KJV	Hebrew	Latin	Greek	Greek2 (eg NETS)							
+TEST: If...	Est.9:32=Last	Est.9:32=Last	Est.9:32=Last	Est.9:32=Last	Est.9:31=Last							
+OneToOne	Est.9:30	Est.9:30	Est.9:30	Est.9:30	Absent							
+OneToOne	Est.9:31-32	Est.9:31-32	Est.9:31-32	Est.9:31-32	Est.9:30-31							
 												
 $
 #DataEnd(Condensed)

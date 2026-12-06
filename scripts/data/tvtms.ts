@@ -377,6 +377,10 @@ const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
   'Exo.37:1-37:29|Exo.37:24-28.0': 'Exo.38:17',
   // mw-u2w5klk.569: Swete's Jeremiah 30 has 16 verses, Ammon first (his 30:1-5 are the English 49:1-5, then Kedar at 30:6-11 and Damascus at 30:12-16); the table's Greek puts Ammon at 30:17-21, after them, and its Greek2 (NETS) at 30:1-5
   'Jer.49:1-49:39|Jer.49:1-5': 'Jer.30:1-5',
+  // mw-u2w5klk.578: Swete's Esther 9 has 31 verses (the table's Greek 32): his 9:29 is Brenton's 9:29-30 in one (the English 9:29 and 9:30), his 9:30 and 9:31 Brenton's 9:31 and 9:32 (the English 9:31 and 9:32); the table's Greek2 (NETS) column has
+  // 9:30-31 for the English 9:31-32 too, and 'Absent' for the English 9:30, which has no Greek verse of its own: it is the second half of Swete's 9:29 (SWETE_GREEK_ROWS)
+  'Est.9:30-32|Est.9:30': 'Absent',
+  'Est.9:30-32|Est.9:31-32': 'Est.9:30-31',
 };
 
 /** The rows Swete's 1 Kings 10:26-33 and the verses between the table's Greek 10:23-29 add: the English 10:23-25 and 10:27-29 are not in the table, whose Greek has them at their own numbers. */
@@ -413,6 +417,8 @@ const SWETE_GREEK_ROWS: readonly TvtmsRow[] = [
   // mw-u2w5klk.569: Swete's Jeremiah 46:4-13 are verse numbers with no word under them (the Greek lacks the English 39:4-13, which the table's Greek cell says: 'Absent [Jer.46:4-13]'), and with no row they took the Lampas verses of the same number,
   // which Swete's 26:4-13 (Egypt, the English 46:4-13) are; they have no Lampas verse
   { section: 'Jer.39:1-39:18', type: 'OneToOne', cells: { 'English KJV': 'NoVerse', Greek: 'Jer.46:4-13' } },
+  // mw-u2w5klk.578: the English Esther 9:29 and 9:30 are Swete's 9:29 (the table has no row for 9:29, and says 'Absent' of the 9:30, SWETE_GREEK_CELLS)
+  { section: 'Est.9:30-32', type: 'OneToOne', cells: { 'English KJV': 'Est.9:29-30', Greek: 'Est.9:29' } },
 ];
 
 /** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows, or one of SWETE_GREEK_CELLS with Swete's cell; any other row as it is. */
@@ -583,6 +589,10 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Pro.31:10-31', 'Pro.29:28-49'],
   // mw-u2w5klk.569: Brenton's Jeremiah 2 has 37 verses and Swete 36: Swete's 2:36 holds Brenton's 2:36 and 2:37 (SUPPLEMENT_ROWS)
   ['Jer.2:37', 'Jer.2:36'],
+  // mw-u2w5klk.578: Brenton's Esther 9 has 32 numbers, his 9:29-30 one verse (Swete's 9:29), and Swete's 9 has 31 (SWETE_GREEK_CELLS)
+  ['Est.9:30', 'Est.9:29'],
+  ['Est.9:31', 'Est.9:30'],
+  ['Est.9:32', 'Est.9:31'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
