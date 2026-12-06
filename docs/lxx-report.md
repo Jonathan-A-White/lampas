@@ -44,13 +44,13 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 0.0% | 1,516 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 1516 |
 | Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | 2.6% of 193 | 10 / 7 / 55 | all | SHIPPABLE |
 | Psalms (Psa) | 34,615 | 65.2% | 4.8% | 5.4% | 24.6% | 0 | 0.8% | 0.4 | 3.5% of 426 | 99 / 42 / 144 | all | SHIPPABLE |
-| Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 29.5% | 0 | 0.3% | 0.3 | — | 3 / 2 / 29 | all | SHIPPABLE |
+| Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 29.5% | 0 | 0.3% | 0.3 | 1.2% of 163 | 3 / 2 / 29 | all | SHIPPABLE |
 | Ecclesiastes (Ecc) | 4,518 | 64.9% | 3.7% | 4.6% | 26.8% | 0 | 0.2% | 0.0 | — | 0 / 1 / 6 | all | SHIPPABLE |
 | Song of Solomon (Sol) | 1,994 | 60.5% | 8.9% | 4.0% | 0.0% | 531 | 0.0% | 1.0 | — | 0 / 0 / 0 | none | NOT: pending: 531 |
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.7% | 0.6 | 7.5% of 333 | 84 / 16 / 84 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 0.0% | 6,502 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 6502 |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 0.0% | 700 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 700 |
-| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 2.4% | 6,594 | 0.0% | 0.0 | — | 0 / 1 / 9 | 1-6 of 48 | NOT: pending: 6594 |
+| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 4.8% | 5,894 | 0.1% | 0.0 | — | 0 / 1 / 16 | 1-6, 13-17 of 48 | NOT: pending: 5894 |
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.4% | 0.0 | 3.1% of 130 | 8 / 4 / 32 | all | SHIPPABLE |
 | Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 17.7% | 343 | 0.2% | 0.0 | — | 1 / 1 / 7 | 1-9 of 14 | NOT: pending: 343 |
 | Joel (Joe) | 1,573 | 64.4% | 4.8% | 5.7% | 25.1% | 0 | 1.5% | 0.0 | — | 19 / 2 / 3 | all | SHIPPABLE |
