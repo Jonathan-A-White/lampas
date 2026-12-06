@@ -266,7 +266,7 @@ Gen.44:11#2	V-AAI-3P	σπεύδω		0.80
 Gen.44:11#4	V-2AAI-3P	καθαιρέω		0.80	
 Gen.44:11#8	P-GSM	αὐτός		0.80	
 Gen.44:11#17	P-GSM	αὐτός		0.80	
-Gen.44:12#11	A-ASM-C	νέος	guess	0.40	guess: the model chose outside the candidates
+Gen.44:12#11	A-ASM-C	νέος		0.80	
 Gen.44:12#14	T-ASN	ὁ		0.80	
 Gen.44:12#15	N-ASN	κόνδυ		0.80	
 Gen.44:12#19	T-DSM	ὁ		0.80	

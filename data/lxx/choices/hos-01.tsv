@@ -102,7 +102,7 @@ Hos.2:6#2	D-ASN	οὗτος		0.80
 Hos.2:6#5	V-PAI-1S	φράσσω		0.80	
 Hos.2:7#2	V-FMI-3S	καταδιώκω		0.80	
 Hos.2:7#12	V-FAI-3S	ζητέω		0.80	
-Hos.2:7#29	A-ASM-C	πρότερος	guess	0.40	guess: the model chose outside the candidates
+Hos.2:7#29	A-ASM-C	πρότερος		0.80	
 Hos.2:8#15	T-ASN	ὁ		0.80	
 Hos.2:8#16	N-ASN	ἔλαιον		0.80	
 Hos.2:8#18	N-ASN	ἀργύριον		0.80	

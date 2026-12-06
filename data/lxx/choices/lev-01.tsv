@@ -497,7 +497,7 @@ Lev.4:20#16	V-FDI-3S	ἐξιλάσκομαι	unsure	0.50	model: unsure
 Lev.4:20#18	P-GPM	αὐτός		0.80	
 Lev.4:20#23	P-DPM	αὐτός		0.80	
 Lev.4:21#14	V-AAI-3P	κατακαίω		0.80	
-Lev.4:21#18	A-ASM-C	πρότερος	guess	0.40	guess: the model chose outside the candidates
+Lev.4:21#18	A-ASM-C	πρότερος		0.80	
 Lev.4:22#16	P-GPM	αὐτός		0.80	
 Lev.4:22#17	R-NSF	ὅς, ἥ		0.80	
 Lev.4:22#19	V-FPI-3S	ποιέω		0.80	

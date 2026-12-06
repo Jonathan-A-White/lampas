@@ -249,7 +249,7 @@ Gen.33:12#3	V-AAP-NPM	ἀπαίρω		0.80
 Gen.33:13#3	P-DSM	αὐτός		0.80	
 Gen.33:13#9	T-NPN	ὁ		0.80	
 Gen.33:13#10	N-NPN	παιδίον		0.80	
-Gen.33:13#11	A-NPN-C	ἁπαλός	guess	0.40	guess: the model chose outside the candidates
+Gen.33:13#11	A-NPN-C	ἁπαλός		0.80	
 Gen.33:13#13	T-NPN	ὁ		0.80	
 Gen.33:13#14	N-NPN	πρόβατον		0.80	
 Gen.33:13#17	N-NPF	βοῦς		0.80	

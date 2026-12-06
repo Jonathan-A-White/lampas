@@ -517,7 +517,7 @@ Job.5:27#14	X-ASN	τις		0.80
 Job.5:27#15	V-AAI-2S	πράσσω		0.80	
 Job.6:2#3	X-NSM	τις		0.80	
 Job.6:3#4	A-GSF	παράλιος		0.80	
-Job.6:3#5	A-NSF-C	βαρύς	guess	0.40	guess: the model chose outside the candidates
+Job.6:3#5	A-NSF-C	βαρύς		0.80	
 Job.6:3#10	T-NPN	ὁ		0.80	
 Job.6:3#11	N-NPN	ῥῆμα		0.80	
 Job.6:3#14	A-NPN	φαῦλος		0.80	
