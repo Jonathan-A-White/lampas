@@ -1,0 +1,151 @@
+{
+  "reasons": {
+    "added-job": "Brenton's English adds it to turn a Greek phrase into English (a word the Greek leaves understood, a particle of a phrasal verb, a word he repeats or supplies, or two English words for one Greek word), and each was read against its verse: no free Greek word renders it (mw-u2w5klk.349.179).",
+    "pair-job": "The Greek word that renders it is a pair the aligner made to another English word (the 'five hundred' of 1:3, 'came' and 'to' of 2:1, 'at' of 5:23 and 5:24, 'dark' of 9:17, 'away' of 9:25, 'mind' of 10:8, 'up' of 10:15, 'by' of 11:16), which the model pass does not touch (mw-u2w5klk.349.179).",
+    "neighbour-job": "The Greek that renders it stands in the neighbouring verse of Swete (Job 3:5's 'cursed be the day' and 11:3's 'blessed the short-lived offspring of woman'), and a model chunk cannot point out of its verse; it wants a LXX2012_SPLITS row (mw-u2w5klk.349.179)."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["1:3:five", "pair-job"],
+        ["1:3:hundred", "pair-job"],
+        ["1:3:men", "added-job"],
+        ["1:3:most", "added-job"],
+        ["1:12:presence", "added-job"],
+        ["1:13:certain", "added-job"],
+        ["1:14:near", "pair-job"]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["2:1:came", "pair-job"],
+        ["2:1:certain", "added-job"],
+        ["2:1:pass", "pair-job"],
+        ["2:4:ransom", "added-job"],
+        ["2:8:away", "added-job"],
+        ["2:12:heads", "added-job"],
+        ["2:13:beside", "added-job"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 3,
+      "leftovers": [
+        ["3:6:away", "added-job"],
+        ["3:6:cursed", "neighbour-job"],
+        ["3:6:day", "neighbour-job"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["4:6:founded", "added-job"],
+        ["4:11:old", "added-job"],
+        ["4:14:caused", "added-job"],
+        ["4:16:saying", "added-job"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["5:2:gone", "added-job"],
+        ["5:2:one", "added-job"],
+        ["5:3:ones", "added-job"],
+        ["5:9:things", "added-job"],
+        ["5:9:things", "added-job"],
+        ["5:19:time", "added-job"],
+        ["5:23:field", "added-job"],
+        ["5:23:peace", "pair-job"],
+        ["5:24:peace", "pair-job"],
+        ["5:27:matters", "added-job"]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["6:2:indeed", "added-job"],
+        ["6:8:desire", "added-job"],
+        ["6:16:used", "added-job"],
+        ["6:17:approach", "added-job"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 5,
+      "leftovers": [
+        ["7:4:say", "added-job"],
+        ["7:9:come", "added-job"],
+        ["7:14:scare", "pair-job"],
+        ["7:19:alone", "added-job"],
+        ["7:19:go", "added-job"]
+      ]
+    },
+    "8": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["8:2:how", "added-job"],
+        ["8:2:long", "added-job"],
+        ["8:2:things", "added-job"],
+        ["8:8:diligently", "added-job"],
+        ["8:12:though", "added-job"],
+        ["8:14:web", "added-job"],
+        ["8:18:things", "added-job"]
+      ]
+    },
+    "9": {
+      "gaps": 0,
+      "model": 16,
+      "leftovers": [
+        ["9:3:god", "added-job"],
+        ["9:8:firm", "added-job"],
+        ["9:10:things", "added-job"],
+        ["9:12:back", "added-job"],
+        ["9:16:voice", "added-job"],
+        ["9:17:storm", "pair-job"],
+        ["9:18:take", "added-job"],
+        ["9:20:seem", "added-job"],
+        ["9:25:days", "pair-job"],
+        ["9:25:fled", "pair-job"],
+        ["9:26:left", "added-job"],
+        ["9:26:one", "added-job"],
+        ["9:33:cause", "added-job"],
+        ["9:33:one", "added-job"],
+        ["9:33:present", "added-job"],
+        ["9:35:guilt", "added-job"]
+      ]
+    },
+    "10": {
+      "gaps": 0,
+      "model": 6,
+      "leftovers": [
+        ["10:8:change", "pair-job"],
+        ["10:13:things", "added-job"],
+        ["10:13:things", "added-job"],
+        ["10:15:lift", "pair-job"],
+        ["10:18:why", "added-job"],
+        ["10:19:become", "added-job"]
+      ]
+    },
+    "11": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["11:2:blessed", "neighbour-job"],
+        ["11:2:lived", "neighbour-job"],
+        ["11:2:offspring", "neighbour-job"],
+        ["11:2:short", "neighbour-job"],
+        ["11:2:woman", "neighbour-job"],
+        ["11:8:things", "added-job"],
+        ["11:16:passed", "pair-job"]
+      ]
+    }
+  }
+}

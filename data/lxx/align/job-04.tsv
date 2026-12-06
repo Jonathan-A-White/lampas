@@ -1,0 +1,140 @@
+ref	run	text	g	mark	confidence
+Job.4:1	1	answered	0		0.80
+Job.4:1	1	and	-		0.80
+Job.4:2	1	Have	0		0.80
+Job.4:2	2	been	-		0.80
+Job.4:2	3	to	-		0.80
+Job.4:2	4	distress?	5		0.80
+Job.4:2	5	who shall	10		0.80
+Job.4:2	6	force	6		0.80
+Job.4:2	6	of your words?	8		0.80
+Job.4:3	1	whereas	0		0.80
+Job.4:3	2	have	-		0.80
+Job.4:3	3	have strengthened the	-		0.80
+Job.4:3	4	of the	-		0.80
+Job.4:4	1	have supported	2		0.80
+Job.4:4	1	the failing	0		0.80
+Job.4:4	1	with words,	3		0.80
+Job.4:4	2	have	-		0.80
+Job.4:4	3	to	-		0.80
+Job.4:5	1	that	-		0.80
+Job.4:5	1	pain	5		0.80
+Job.4:5	1	has	-		0.80
+Job.4:5	2	are	-		0.80
+Job.4:6	1	founded	-		0.80
+Job.4:6	2	also,	8		0.80
+Job.4:6	3	mischief	14		0.80
+Job.4:6	3	of	15		0.80
+Job.4:6	4	way?	16		0.80
+Job.4:7	1	who	2		0.80
+Job.4:7	1	has perished,	5		0.80
+Job.4:7	1	being pure?	3		0.80
+Job.4:7	2	the	-		0.80
+Job.4:8	1	as I have	-		0.80
+Job.4:8	2	men	4		0.80
+Job.4:8	3	barren places,	6,7		0.80
+Job.4:8	4	they	8		0.80
+Job.4:8	5	will	-		0.80
+Job.4:8	6	sorrows	12		0.80
+Job.4:8	6	for	-		0.80
+Job.4:9	1	They shall perish by the command	-		0.80
+Job.4:9	2	the	-		0.80
+Job.4:9	3	shall be utterly consumed by the	-		0.80
+Job.4:10	1	The	-		0.80
+Job.4:10	2	of the	-		0.80
+Job.4:10	3	the	-		0.80
+Job.4:10	4	of the	-		0.80
+Job.4:10	5	the exulting cry	5		0.80
+Job.4:10	5	of serpents	7		0.80
+Job.4:10	5	are quenched.	8		0.80
+Job.4:11	1	The old	-		0.80
+Job.4:11	2	for	-		0.80
+Job.4:11	3	of	-		0.80
+Job.4:11	4	the	-		0.80
+Job.4:11	5	whelps have forsaken one	-		0.80
+Job.4:12	1	there had	-		0.80
+Job.4:12	2	any	2		0.80
+Job.4:12	2	truth	3,4		0.80
+Job.4:12	3	of	-		0.80
+Job.4:12	4	have	-		0.80
+Job.4:12	5	Shall	-		0.80
+Job.4:12	6	excellent revelations	21		0.80
+Job.4:13	1	as when	-		0.80
+Job.4:13	1	terror	0		0.80
+Job.4:13	2	with dread	6		0.80
+Job.4:13	3	a sound	3		0.80
+Job.4:13	3	in the	-		0.80
+Job.4:14	1	horror	0		0.80
+Job.4:14	2	seized	2		0.80
+Job.4:14	3	caused all	-		0.80
+Job.4:14	4	to	-		0.80
+Job.4:15	1	a	-		0.80
+Job.4:15	2	came	5		0.80
+Job.4:15	2	before	2		0.80
+Job.4:15	3	quivered.	6		0.80
+Job.4:16	1	I	-		0.80
+Job.4:16	2	it	-		0.80
+Job.4:16	3	I looked,	-		0.80
+Job.4:16	4	there,	-		0.80
+Job.4:16	5	my	-		0.80
+Job.4:16	6	only	13		0.80
+Job.4:16	7	a breath	14		0.80
+Job.4:16	8	a	-		0.80
+Job.4:16	9	saying,	-		0.80
+Job.4:17	1	What, shall a mortal	-		0.80
+Job.4:17	2	before	6		0.80
+Job.4:17	3	a	-		0.80
+Job.4:17	4	be	-		0.80
+Job.4:17	5	in regard to	10,11		0.80
+Job.4:18	1	in his servants,	-		0.80
+Job.4:18	2	perceives	12		0.80
+Job.4:18	2	perverseness	10,11		0.80
+Job.4:18	2	in	6		0.80
+Job.4:19	1	as for	-		0.80
+Job.4:19	2	that	0		0.80
+Job.4:19	3	in	-		0.80
+Job.4:19	4	of	-		0.80
+Job.4:19	5	we also	-		0.80
+Job.4:19	6	formed	-		0.80
+Job.4:19	7	same	-		0.80
+Job.4:19	8	smites	-		0.80
+Job.4:19	9	like a	-		0.80
+Job.4:20	1	the	-		0.80
+Job.4:20	2	they	-		0.80
+Job.4:20	3	longer exist:	-		0.80
+Job.4:20	3	they have perished,	14		0.80
+Job.4:20	3	because	7,8		0.80
+Job.4:20	4	can’t	9,10		0.80
+Job.4:21	1	blows upon them,	0		0.80
+Job.4:21	2	they	-		0.80
+Job.4:21	3	withered:	4		0.80
+Job.4:21	4	have perished	5		0.80
+Job.4:21	4	for lack of	6,7,8		0.80
+Job.4:3	ok	instructed	3		0.80
+Job.4:5	ok	troubled.	10		0.80
+Job.4:6	ok	folly,	7		0.80
+Job.4:7	ok	true-hearted	8		0.80
+Job.4:7	ok	utterly	9		0.80
+Job.4:13	ok	and	2		0.80
+Job.4:16	ok	arose	0		0.80
+Job.4:3	fix	have strengthened the hands of the weak one,	6,7,8		0.80
+Job.4:4	fix	imparted courage	7,8		0.80
+Job.4:4	fix	to feeble knees.	4,6		0.80
+Job.4:8	fix	that	-		0.80
+Job.4:8	fix	Accordingly as I have	0,1,2		0.80
+Job.4:9	fix	They shall perish by the command of	0,1,3		0.80
+Job.4:9	fix	shall be utterly consumed by the breath of	4,6,9		0.80
+Job.4:11	fix	has perished for lack of food,	1,2,3,4,5,6		0.80
+Job.4:11	fix	whelps have forsaken one	7,10		0.80
+Job.4:12	fix	would have befallen	10,14		0.80
+Job.4:12	fix	Shall not	15,16		0.80
+Job.4:16	fix	perceived it not:	2,3		0.80
+Job.4:16	fix	I looked,	4		0.80
+Job.4:17	fix	What, shall a mortal be pure	0,1,2,3,4,5		0.80
+Job.4:18	fix	Whereas he trust not in his servants,	0,1,2,3,4,5		0.80
+Job.4:19	fix	as for them that	0		0.80
+Job.4:19	fix	we also	7,8		0.80
+Job.4:19	fix	formed of the same clay,	9,10,11,12		0.80
+Job.4:19	fix	he smites them like a moth.	14,15,16,17		0.80
+Job.4:20	fix	morning to evening	2,3,4		0.80
+Job.4:20	fix	no longer exist:	5,6		0.80

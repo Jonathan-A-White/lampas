@@ -1,0 +1,151 @@
+ref	run	text	g	mark	confidence
+Job.10:1	1	in my	1		0.80
+Job.10:1	2	will pour	5		0.80
+Job.10:1	2	my words	8,9		0.80
+Job.10:1	2	with groans	4		0.80
+Job.10:1	3	will	-		0.80
+Job.10:1	4	being straitened in the	15		0.80
+Job.10:1	5	of	-		0.80
+Job.10:2	1	will	-		0.80
+Job.10:2	2	the	-		0.80
+Job.10:2	3	Do	-		0.80
+Job.10:2	4	me to be impious;	-		0.80
+Job.10:2	5	therefore have you	9,10		0.80
+Job.10:3	1	Is it	0		0.80
+Job.10:3	2	before	-		0.80
+Job.10:3	3	I be	-		0.80
+Job.10:3	4	have	-		0.80
+Job.10:3	5	the	-		0.80
+Job.10:3	6	of your	-		0.80
+Job.10:3	7	attended to	13		0.80
+Job.10:3	7	the counsel	10		0.80
+Job.10:3	7	of the	-		0.80
+Job.10:4	1	do you	-		0.80
+Job.10:4	2	a	-		0.80
+Job.10:4	3	will you look	-		0.80
+Job.10:4	4	a	-		0.80
+Job.10:5	1	years	-		0.80
+Job.10:5	2	of a	-		0.80
+Job.10:6	1	you have enquired into	-		0.80
+Job.10:6	2	iniquity,	-		0.80
+Job.10:6	3	out	-		0.80
+Job.10:7	1	know	-		0.80
+Job.10:7	2	I have	-		0.80
+Job.10:7	3	committed iniquity:	4		0.80
+Job.10:7	4	who	6		0.80
+Job.10:7	5	he that	8		0.80
+Job.10:7	5	can deliver	13		0.80
+Job.10:7	6	of your	-		0.80
+Job.10:8	1	Your	-		0.80
+Job.10:8	2	have	-		0.80
+Job.10:8	3	afterwards	8,9		0.80
+Job.10:8	4	did change your	-		0.80
+Job.10:8	5	and	-		0.80
+Job.10:9	1	you have made	4		0.80
+Job.10:9	2	as	-		0.80
+Job.10:9	3	you do	-		0.80
+Job.10:10	1	Have you	0		0.80
+Job.10:10	2	poured	5		0.80
+Job.10:10	3	out like	2		0.80
+Job.10:11	1	you did clothe	-		0.80
+Job.10:11	2	with skin	-		0.80
+Job.10:11	3	flesh,	-		0.80
+Job.10:11	4	frame	-		0.80
+Job.10:11	5	with	-		0.80
+Job.10:11	6	sinews.	-		0.80
+Job.10:12	1	did bestow upon	-		0.80
+Job.10:12	2	your	-		0.80
+Job.10:12	3	has	-		0.80
+Job.10:13	1	things	-		0.80
+Job.10:13	2	I	-		0.80
+Job.10:13	3	you can do	7		0.80
+Job.10:13	4	things;	-		0.80
+Job.10:13	4	for	9		0.80
+Job.10:13	4	nothing	11		0.80
+Job.10:13	4	is	-		0.80
+Job.10:13	5	with	-		0.80
+Job.10:14	1	I should	-		0.80
+Job.10:14	2	you	-		0.80
+Job.10:14	3	you have	-		0.80
+Job.10:15	1	Or	-		0.80
+Job.10:15	2	I should be	-		0.80
+Job.10:15	3	woe	-		0.80
+Job.10:15	4	me:	-		0.80
+Job.10:15	5	I should	-		0.80
+Job.10:15	6	righteous,	-		0.80
+Job.10:15	6	I can’t	9,10		0.80
+Job.10:15	6	lift myself	-		0.80
+Job.10:15	7	I am	-		0.80
+Job.10:15	8	of	-		0.80
+Job.10:16	1	am hunted	0		0.80
+Job.10:16	1	like a	2		0.80
+Job.10:16	2	you have	-		0.80
+Job.10:16	3	and are	-		0.80
+Job.10:16	4	me;	-		0.80
+Job.10:17	1	you have dealt with	-		0.80
+Job.10:17	2	in	-		0.80
+Job.10:17	3	you have	-		0.80
+Job.10:17	4	trials	15		0.80
+Job.10:18	1	Why	0,1		0.80
+Job.10:18	2	did you	-		0.80
+Job.10:18	3	of the	-		0.80
+Job.10:18	4	why did	-		0.80
+Job.10:18	5	me,	-		0.80
+Job.10:19	1	I become	-		0.80
+Job.10:19	2	if I had	-		0.80
+Job.10:19	3	why	5,6		0.80
+Job.10:19	4	I	-		0.80
+Job.10:19	5	carried	13		0.80
+Job.10:19	6	the	-		0.80
+Job.10:19	7	the grave?	11		0.80
+Job.10:20	1	of	6		0.80
+Job.10:20	2	short?	-		0.80
+Job.10:20	2	suffer	9		0.80
+Job.10:20	3	to	-		0.80
+Job.10:20	4	a	-		0.80
+Job.10:21	1	I shall	-		0.80
+Job.10:21	2	a	-		0.80
+Job.10:21	3	of	-		0.80
+Job.10:21	4	a land	13		0.80
+Job.10:21	4	of perpetual	15		0.80
+Job.10:21	5	where there	16		0.80
+Job.10:21	6	light,	19		0.80
+Job.10:21	6	neither can any one	20		0.80
+Job.10:21	7	the	-		0.80
+Job.10:21	8	of	-		0.80
+Job.10:3	ok	unrighteous?	4		0.80
+Job.10:4	ok	mortal	2		0.80
+Job.10:9	ok	to	5		0.80
+Job.10:10	ok	like	9		0.80
+Job.10:19	ok	not	12		0.80
+Job.10:21	ok	go	3		0.80
+Job.10:21	ok	gloominess;	11		0.80
+Job.10:21	ok	mortals.	23		0.80
+Job.10:2	fix	And I will say	0,1		0.80
+Job.10:2	fix	Do not teach me to be impious;	4,5,6,7		0.80
+Job.10:3	fix	for you have disowned	5,6		0.80
+Job.10:3	fix	the work of your hands,	7,8,9		0.80
+Job.10:4	fix	do you see	4		0.80
+Job.10:4	fix	will you look as a man sees?	6,7,8,9		0.80
+Job.10:5	fix	your years the years	7,8,9		0.80
+Job.10:6	fix	you have enquired into my iniquity,	1,2,3,4		0.80
+Job.10:6	fix	and searched out my sins?	5,6,7,8,9		0.80
+Job.10:7	fix	For you know	0,1		0.80
+Job.10:7	fix	of your hands?	10,11,12		0.80
+Job.10:8	fix	you	-		0.80
+Job.10:8	fix	Your hands	0,1,2		0.80
+Job.10:11	fix	you did clothe me with skin and flesh,	0,2,3,4,5		0.80
+Job.10:11	fix	frame me with bones and sinews.	6,8,9,10,11		0.80
+Job.10:12	fix	And you did bestow upon me	1,4,5,6		0.80
+Job.10:12	fix	and your oversight has preserved	7,8,9,10,11		0.80
+Job.10:14	fix	you have not cleared me from iniquity.	6,8,9,10,11,12		0.80
+Job.10:15	fix	Or if I should be ungodly,	0,1,2,3		0.80
+Job.10:15	fix	woe is me:	4		0.80
+Job.10:15	fix	I am	15		0.80
+Job.10:15	fix	and if I should be righteous,	5,6,7,8		0.80
+Job.10:16	fix	I	-		0.80
+Job.10:16	fix	and are terribly destroying me;	9,10,11		0.80
+Job.10:17	fix	my torture:	3,4,5		0.80
+Job.10:17	fix	you have dealt with me in great anger,	6,8,9,10		0.80
+Job.10:20	fix	short?	2		0.80
+Job.10:20	fix	a little,	12		0.80
