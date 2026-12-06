@@ -7,19 +7,19 @@ Morpheus mapping: 9.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ecclesiastes 1 | 18 | 314 | 224 | 71.3% | 45.2% | — |
-| Ecclesiastes 2 | 26 | 614 | 430 | 70.0% | 46.9% | — |
-| Ecclesiastes 3 | 22 | 435 | 317 | 72.9% | 53.6% | — |
-| Ecclesiastes 4 | 17 | 354 | 246 | 69.5% | 45.5% | — |
-| Ecclesiastes 5 | 19 | 402 | 293 | 72.9% | 47.8% | — |
-| Ecclesiastes 6 | 11 | 201 | 137 | 68.2% | 44.3% | — |
-| Ecclesiastes 7 | 30 | 515 | 348 | 67.6% | 46.0% | — |
-| Ecclesiastes 8 | 17 | 408 | 292 | 71.6% | 48.0% | — |
-| Ecclesiastes 9 | 18 | 471 | 333 | 70.7% | 47.6% | — |
-| Ecclesiastes 10 | 20 | 291 | 200 | 68.7% | 43.3% | — |
-| Ecclesiastes 11 | 10 | 223 | 163 | 73.1% | 51.6% | — |
-| Ecclesiastes 12 | 14 | 290 | 199 | 68.6% | 44.8% | — |
+| Ecclesiastes 1 | 18 | 314 | 289 | 92.0% | 68.5% | 83 (26.4%) |
+| Ecclesiastes 2 | 26 | 614 | 586 | 95.4% | 72.6% | 176 (28.7%) |
+| Ecclesiastes 3 | 22 | 435 | 413 | 94.9% | 77.5% | 115 (26.4%) |
+| Ecclesiastes 4 | 17 | 354 | 326 | 92.1% | 71.5% | 100 (28.2%) |
+| Ecclesiastes 5 | 19 | 402 | 387 | 96.3% | 76.9% | 138 (34.3%) |
+| Ecclesiastes 6 | 11 | 201 | 191 | 95.0% | 75.6% | 76 (37.8%) |
+| Ecclesiastes 7 | 30 | 515 | 482 | 93.6% | 73.2% | 145 (28.2%) |
+| Ecclesiastes 8 | 17 | 408 | 387 | 94.9% | 74.8% | 131 (32.1%) |
+| Ecclesiastes 9 | 18 | 471 | 424 | 90.0% | 69.0% | 109 (23.1%) |
+| Ecclesiastes 10 | 20 | 291 | 260 | 89.3% | 64.3% | 61 (21.0%) |
+| Ecclesiastes 11 | 10 | 223 | 194 | 87.0% | 65.0% | 31 (13.9%) |
+| Ecclesiastes 12 | 14 | 290 | 255 | 87.9% | 65.9% | 61 (21.0%) |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ecclesiastes | 222 | 4,518 | 3,182 | 70.4% | 47.2% | — |
+| Ecclesiastes | 222 | 4,518 | 4,194 | 92.8% | 71.8% | 1,226 (27.1%) |

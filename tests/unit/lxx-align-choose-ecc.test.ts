@@ -107,10 +107,11 @@ describe.skipIf(!real.run)('Eccs with the model pass', () => {
     }
   });
 
-  it('applies every fix row it has: none is stale, and each is a model chunk of its text with its Greek words', () => {
+  it('applies every fix row it has: none is stale, and each with Greek words is a model chunk of its text', () => {
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('ecc', n)), 'utf8')).filter((r) => r.run === FIX_RUN);
-      for (const r of rows) {
+      // a fix row with no Greek (`-`) only lets a Greek word go, and its chunk is joined to the verb after it: it has no chunk of its own text to hold
+      for (const r of rows.filter((x) => x.g.length > 0)) {
         const verse = withModel.get(n)!.verses.find((x) => `Ecc.${n}:${x.n}` === r.ref)!;
         expect(verse.e.some((c) => fixRowHeld(c, r)), `${r.ref} ${r.text}`).toBe(true);
       }
