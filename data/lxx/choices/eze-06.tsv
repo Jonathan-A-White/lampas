@@ -704,7 +704,7 @@ Eze.32:22#24	ADV	περικύκλῳ		0.80
 Eze.32:22#27	P-GSM	αὐτός		0.80	
 Eze.32:22#33	N-DSF	μάχαιρα		0.80	
 Eze.32:23#5	P-GPM	αὐτός		0.80	
-Eze.32:24#2	N-NSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Eze.32:24#2	N-NSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Eze.32:24#7	P-GSM	αὐτός		0.80	
 Eze.32:24#8	ADV	περικύκλῳ		0.80	
 Eze.32:24#11	P-GSM	αὐτός		0.80	
