@@ -457,7 +457,7 @@ Eze.4:11#2	N-ASN	ὕδωρ, ὕδατος		0.80
 Eze.4:11#6	T-ASN	ὁ		0.80	
 Eze.4:11#7	A-ASN	ἕκτος		0.80	
 Eze.4:11#8	T-GSM	ὁ	unsure	0.50	model: unsure
-Eze.4:11#9	N-GSM	εἵν	guess	0.40	guess: the model chose outside the candidates
+Eze.4:11#9	N-GSM	εἵν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Eze.4:12#2	N-ASM	ἐγκρυφίας	guess	0.40	guess: the model chose outside the candidates
 Eze.4:12#3	A-ASM	κρίθινος		0.80	
 Eze.4:12#5	P-APN	αὐτός		0.80	
