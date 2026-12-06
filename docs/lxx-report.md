@@ -50,7 +50,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.7% | 0.6 | 7.5% of 333 | 84 / 16 / 84 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 0.0% | 6,502 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 6502 |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 0.0% | 700 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 700 |
-| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 16.8% | 2,357 | 0.3% | 0.0 | — | 0 / 2 / 88 | 1-17, 27-43 of 48 | NOT: pending: 2357 |
+| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 19.2% | 1,659 | 0.3% | 0.0 | — | 1 / 2 / 91 | 1-21, 27-43 of 48 | NOT: pending: 1659 |
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.4% | 0.0 | 3.1% of 130 | 8 / 4 / 32 | all | SHIPPABLE |
 | Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 17.7% | 343 | 0.2% | 0.0 | — | 1 / 1 / 6 | 1-9 of 14 | NOT: pending: 343 |
 | Joel (Joe) | 1,573 | 64.4% | 4.8% | 5.7% | 25.1% | 0 | 1.5% | 0.0 | — | 19 / 2 / 3 | all | SHIPPABLE |
