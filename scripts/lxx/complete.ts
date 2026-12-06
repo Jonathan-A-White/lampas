@@ -38,7 +38,7 @@
 //      λανθάνω's λήσεται and the future perfect κεκλήσεται (13b); the perfect second person of a lengthened stem (ᾔτησαι, 25b) and of a dental (κεκόμισαι); and the aorist passive participle, feminine (ἀφορισθεῖσαι, 25c).
 //      Story mw-u2w5klk.539: the third plural in -οσαν of a verb whose stem is no New Testament form (παρενεβάλοσαν, ἐχέδοσαν, ἐπεδράμοσαν, κατέσθοσαν, ὑπερίπτοσαν) is paradigm reading 11c, one table (`OSAN_VERBS`) and one function (`osanReadings`).
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
-//  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; `possessiveReadings`, in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
+//  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; now `adjectiveReadings`, rule 16; in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
 //      and the neuter of the endings -ον, -ου, -ῳ, -ων, -οις, and a comparative in -ων each case, number and gender of its ending (βελτίους A-NPF, Job.42:15#8); and Morpheus's common word is no longer left out (completeReadings) or hidden (`madeUp`) for a name's
 //      having its letters (Βλάστος N-GSM and βλαστός N-GSM, Job.30:12#3).
@@ -50,6 +50,11 @@
 //      vocative has the other two, a plural vocative its nominative, a participle in -μενον its masculine accusative's neuter and one in -ντα or -οτα the neuter plural; its twins go with the reading they are made of when the
 //      junk judge hides one); the dative plural of a noun in -μα TBESG lacks (`maLemmas`), of a stem in -ντ- or -ν- (ἐλέφανσιν, ἄρνασι) and of μάστιξ spelled -γξιν (`dativePluralLemmas`, in `nominalEndingReadings`); the accusative of a
 //      noun in -σις whose TBESG row has no part of speech or a wrong one (`nominalGender`) and of one TBESG lacks in -τασιν, -βασιν or -φρασιν; and Μαδιάν written feminine (`SEPTUAGINT_FEMININE`).
+//  16. THE adjective widening (story mw-u2w5klk.631, a fold of .619, .489, .469, .490 and .633; `adjectiveReadings`, called from `shapeReadings`, rules 11, 12 and 14 are its cases): a candidate of any adjective (an -ος adjective in the three
+//      genders by its stem's -α or -η, an adjective in -ής, -ές, a comparative in -ων with its neuter plural, a possessive S- code, and a degree: σοφώτερα A-NPN-C beside the A-NSF-C a rule read, a superlative's A-NPN-S for ἐλάχιστα) is offered each
+//      case, number and gender its form's ending has, the iota subscript deciding the dative (ἀριστερᾷ); ἡμός, ὑμός and σφέτερος (Morpheus's and the third person's) are in the same table; ἐμός, ἡμέτερος, ὑμέτερος and σφέτερος are offered
+//      with no candidate of their own, as σός is (rule 14), but for ἐμοῦ, ἐμοί, ἐμέ (the pronoun's); the adverb TBESG heads beside the neuter an adjective is read as (ὕστερον ADV); and a lemma TBESG says is `Variant for` a headword
+//      (γένημα for γέννημα, `variantReadings`) is offered under the headword too, with the rules' junk of a stem that is the whole lemma (CONJ, PREP, V-PAI-1S) hidden by `junkReadings`. A reading made of one `madeUp` hides is hidden with it.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -195,6 +200,28 @@ function tidy(candidates: readonly WordCandidate[], form: string, parser: Pick<P
     return plausible(letters, c.lemma, c.morph, nt);
   });
   return kept.length ? kept : [...candidates];
+}
+
+export const VIA_VARIANT = 'the headword TBESG says this lemma is a variant for (γένημα, variant for γέννημα)';
+
+/**
+ * The headword of a lemma TBESG says is a variant for another (story mw-u2w5klk.631, from .469: Ecc.5:9#12 γένημα, `Variant for γέννημα (G1081)`; the model chose γέννημα, which the listing did not offer, a guess). The readings of
+ * the rules' candidates (`rule:`) of such a lemma are offered under the headword too, beside, in its gender when TBESG gives the headword one (a neuter's N-ASN, not a masculine's). A word with no such lemma is as it was.
+ */
+function variantReadings(candidates: readonly WordCandidate[], parser: Pick<Parser, 'lexicon'>): WordCandidate[] {
+  const out: WordCandidate[] = [];
+  for (const c of candidates) {
+    if (c.hidden || c.via?.[0]?.startsWith('rule:') !== true) continue;
+    const headword = (parser.lexicon.get(bareOf(c.lemma)) ?? []).find((e) => e.lemma === c.lemma && e.variantOf)?.variantOf;
+    const entry = headword ? (parser.lexicon.get(bareOf(headword)) ?? []).find((e) => e.lemma === headword && e.pos) : undefined;
+    if (!entry) continue;
+    const gender = /^G:N-([MFN])/.exec(entry.pos)?.[1];
+    const cng = cngOf(c.morph);
+    if (/^N-/.test(c.morph) && gender && cng && cng[2] !== gender) continue;
+    if (!/^(N-|A-)/.test(c.morph) || [...candidates, ...out].some((x) => x.lemma === entry.lemma && x.morph === c.morph)) continue;
+    out.push(beside(entry.lemma, c.morph, VIA_VARIANT));
+  }
+  return out;
 }
 
 /** The perfect middle/passive endings of a verb in -αίρω and -ωθέω, in bare letters: ἦρμαι, ἦρσαι, ἦρται, ἤρμεθα, ἦρνται. */
@@ -1194,7 +1221,10 @@ export function completeReadings(
       if (candidates.some(leads)) candidates.splice(0, candidates.length, ...candidates.filter(leads), ...candidates.filter((c) => !leads(c)));
     }
     if (!parser) return junkReadings(withNominalTwins(changed(word, personal(candidates)), form), form);
-    return junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
+    // the headword of a lemma TBESG says is a variant (γένημα for γέννημα), of the readings the junk judge left (story mw-u2w5klk.631)
+    const judged = junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
+    const variants = variantReadings(judged.candidates, parser);
+    return variants.length ? changed(judged, [...judged.candidates, ...variants]) : judged;
   });
 }
 
@@ -1274,6 +1304,16 @@ export function junkReadings(word: PendingWord, form: string, lexicon?: Lexicon)
   // (TBESG heads such a word with a name's N:N: οἰφί, μάν, δαβείρ)
   const name = (c: WordCandidate): boolean => isCapital(c.lemma) || (lexicon?.get(bareOf(c.lemma)) ?? []).some((e) => e.lemma === c.lemma && e.pos.startsWith('N:'));
   const noEnding = (c: WordCandidate): boolean => !c.hidden && !c.source && !c.beside && /^(N-|A-|ADV)/.test(c.morph) && !name(c) && NO_ENDING_RULE.exec(c.via?.[0] ?? '')?.[1] === bare;
+  // a stem that is the whole lemma of a lemma no lexicon gives a part of speech, or only another's (the form itself or its respelling), is no conjunction, preposition, particle or verb either (story mw-u2w5klk.631: γένημα came with CONJ, PREP, COND, V-PAI-1S;
+  // συνγυμνασίᾳ, 94 readings): only a noun's, an adjective's or an adverb's reading of it is one of the rules' guesses worth listing
+  for (const c of word.candidates) {
+    if (c.hidden || c.source || /^(N-|A-|ADV)/.test(c.morph) || isCapital(c.lemma)) continue;
+    const stem = NO_ENDING_RULE.exec(c.via?.[0] ?? '')?.[1];
+    if (stem === undefined || stem !== bareOf(c.lemma)) continue;
+    // the lemma has no part of speech in the lexicon, or only a noun's, an adjective's or a verb's that is not this reading's (γένημα is a noun: no CONJ, no V-PAI-1S)
+    const heads = (lexicon?.get(stem) ?? []).filter((e) => e.lemma === c.lemma && e.pos).map((e) => /^G:([A-Z]+)/.exec(e.pos)?.[1]);
+    if (heads.every((h) => h !== undefined && ['N', 'A', 'V', 'ADV'].includes(h)) && !heads.includes(posOf(c.morph))) hide.add(c);
+  }
   if (/[αεηιουωνρσξψ]$/.test(bare) && word.candidates.some(noEnding)) {
     const off = (c: WordCandidate): boolean => c.hidden === true || hide.has(c);
     const unfit = (c: WordCandidate): boolean => {
@@ -1453,6 +1493,13 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     // a name spelled with the same letters (Βλάστος beside βλαστός, story mw-u2w5klk.485) is a lemma of its own, not another ending of the stem
     const twin = real.some((d) => d.lemma !== c.lemma && !(bareOf(d.lemma) === bareOf(c.lemma) && isCapital(d.lemma) !== isCapital(c.lemma)) && sibling(c.lemma, d.lemma) && cngOf(d.morph) === cngOf(c.morph));
     if (own || twin) hide.add(c);
+  }
+  // the readings an adjective's widening made of a reading hidden go with it (story mw-u2w5klk.631: ἔνεδρος A-NSF, made of the A-APN hidden beside ἔνεδρον)
+  const widened = (c: WordCandidate): boolean => c.beside === true && (c.via?.[0] === VIA_ADJECTIVE_ENDING || c.via?.[0] === VIA_POSSESSIVE);
+  for (const c of cands) {
+    if (!widened(c) || c.hidden || hide.has(c)) continue;
+    const made = cands.filter((x) => x.lemma === c.lemma && !widened(x));
+    if (made.length > 0 && made.every((x) => x.hidden || hide.has(x))) hide.add(c);
   }
   if (capital && cands.some((c) => c.source === 'form' && !c.hidden && plain(c.lemma) === plain(form))) {
     for (const c of cands) if (!c.source && !c.beside && c.lemma === c.lemma.toLowerCase() && c.support <= 2 && plain(c.lemma) !== plain(form)) hide.add(c);
@@ -1656,92 +1703,125 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       }
     }
   }
-  // a possessive adjective in every gender and number its ending has (story mw-u2w5klk.462)
-  for (const c of [...out]) {
-    for (const reading of possessiveReadings(c, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_POSSESSIVE));
+  // the adverb TBESG heads under the neuter an adjective is read as (ὕστερον: TAGNT has ὕστερος A-ASN-C, TBESG the adverb ὕστερον of its own, story mw-u2w5klk.631)
+  if (parser) {
+    for (const c of [...out]) {
+      if (!/^A-/.test(c.morph) || !/(οσ|ησ|υσ|ων)$/.test(bareOf(c.lemma)) || !letters.startsWith(bareOf(c.lemma).slice(0, -2))) continue;
+      for (const e of parser.lexicon.get(letters) ?? []) {
+        if (!e.pos.includes('ADV') || owned(e.lemma, 'ADV')) continue;
+        out.push(beside(e.lemma, 'ADV', VIA_ADVERB));
+      }
+    }
   }
-  // σός where no candidate of the word is σός (story mw-u2w5klk.590): TAGNT has no row for σῶν, σὴ or σῆς, so the rule above had no σός to widen and the model's σός was a guess. A lower-case form
-  // that is σ- and an ending of the adjective, and not a short pronoun (σου, σοι, σε), is offered every case, number and gender its ending has, beside what the word had
-  if (!isCapital(form) && !SHORT_PRONOUNS.has(letters) && !out.some((c) => POSSESSIVES.has(c.lemma.normalize('NFC')))) {
-    const sigma = beside('σός'.normalize('NFC'), 'S-2SASN', VIA_POSSESSIVE);
-    for (const reading of possessiveReadings(sigma, form)) if (!owned(sigma.lemma, reading)) out.push(beside(sigma.lemma, reading, VIA_POSSESSIVE));
+  // a possessive's readings: the same widening as the adjectives' above (`adjectiveReadings`), in the possessor's person the lemma has
+  for (const c of [...out]) {
+    if (!c.morph.startsWith('S-')) continue;
+    for (const reading of adjectiveReadings(c, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_POSSESSIVE));
+  }
+  // a possessive where no candidate of the word is of its lemma (story mw-u2w5klk.590, .631): TAGNT has no row for σῶν, σὴ, σῆς, ἡμετέρων, ὑμετέρᾳ or ἐμῇ, so the rule above had no possessive to widen and the model's was a guess. A lower-case form
+  // that is the lemma's stem and an ending, and not a short pronoun (σου, σοι, σε, ἐμοῦ, ἐμοί, ἐμέ), is offered every case, number and gender its ending has, beside what the word had
+  if (!isCapital(form) && !SHORT_PRONOUNS.has(letters) && !PRONOUN_FORMS.has(letters)) {
+    for (const lemma of NO_CANDIDATE_POSSESSIVES) {
+      if (out.some((c) => c.lemma.normalize('NFC') === lemma)) continue;
+      const seed = beside(lemma, 'S-2SASN', VIA_POSSESSIVE);
+      for (const reading of adjectiveReadings(seed, form)) if (!owned(lemma, reading)) out.push(beside(lemma, reading, VIA_POSSESSIVE));
+    }
   }
   return out;
 }
 
 export const VIA_POSSESSIVE = 'a possessive adjective: the same form in each gender and number its ending has (TAGNT tags only the ones it shows)';
-/** The possessive adjectives TAGNT tags S-: each lemma's stem in bare letters, the possessor's person and number its code opens with, and whether the feminine singular is in -α (after ε, ι, ρ: ἡμετέρα) or -η (σή). By NFC lemma. */
+export const VIA_ADJECTIVE_ENDING = 'an adjective: the same form in each gender, number and case its ending has (TAGNT tags only the ones it shows: καθαρόν as the neuter alone)';
+export const VIA_ADVERB = 'the adverb TBESG heads of its own: the neuter of the adjective is also the adverb (ὕστερον)';
+/** The possessive adjectives TAGNT tags S- (and σφέτερος, the third person's, which it has no row for): each lemma's stem in bare letters, the possessor's person and number its code opens with, and whether the feminine singular is in -α (after ε, ι, ρ: ἡμετέρα) or -η (σή). By NFC lemma. */
 const POSSESSIVES: ReadonlyMap<string, readonly [stem: string, possessor: string, alpha: boolean]> = new Map(
-  ([['σός', 'σ', '2S', false], ['ἐμός', 'εμ', '1S', false], ['ἡμέτερος', 'ημετερ', '1P', true], ['ὑμέτερος', 'υμετερ', '2P', true]] as const).map(([lemma, stem, possessor, alpha]) => [lemma.normalize('NFC'), [stem, possessor, alpha]]),
+  ([['σός', 'σ', '2S', false], ['ἐμός', 'εμ', '1S', false], ['ἡμέτερος', 'ημετερ', '1P', true], ['ὑμέτερος', 'υμετερ', '2P', true], ['σφέτερος', 'σφετερ', '3P', true]] as const).map(([lemma, stem, possessor, alpha]) => [lemma.normalize('NFC'), [stem, possessor, alpha]]),
 );
-/** The endings of an adjective in -ος, -η/-α, -ον (σός, σή, σόν; ἡμέτερος, ἡμετέρα) in bare letters (final sigma σ, no iota subscript), each with the case, number and gender codes the ending is. */
-const POSSESSIVE_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
+/** The possessives whose A- codes are left alone: TAGNT's own S- code is theirs (the rules' A-ASN of σός is no reading). ἡμός, ὑμός and σφέτερος, Morpheus's lemmas, have A- codes, widened as any adjective. */
+const S_CODED_POSSESSIVES: ReadonlySet<string> = new Set(['σός', 'ἐμός', 'ἡμέτερος', 'ὑμέτερος'].map((l) => l.normalize('NFC')));
+/** The possessives a form with none of its lemma's candidates is offered (σῶν, ἡμετέρων, ἐμῇ): in the order of their stems. */
+const NO_CANDIDATE_POSSESSIVES: readonly string[] = ['σός', 'ἐμός', 'ἡμέτερος', 'ὑμέτερος', 'σφέτερος'].map((l) => l.normalize('NFC'));
+/** The forms of ἐμός that are the personal pronoun's too (ἐμοῦ, ἐμοί, ἐμέ), bare: TAGNT tags them ἐγώ, and the pronoun is their reading before the possessive's (`SHORT_PRONOUNS` has the weak forms). */
+const PRONOUN_FORMS: ReadonlySet<string> = new Set(['εμου', 'εμοι', 'εμε']);
+
+type Endings = ReadonlyArray<readonly [string, readonly string[]]>;
+/** The endings of an adjective in -ος, -η/-α, -ον (σός, σή, σόν; ἡμέτερος, ἡμετέρα) except the feminine singular, in bare letters (final sigma σ, no iota subscript), each with the case, number and gender codes the ending is. */
+const OS_ENDINGS: Endings = [
   ['οσ', ['NSM']], ['ε', ['VSM']], ['ον', ['ASM', 'NSN', 'ASN', 'VSN']], ['ου', ['GSM', 'GSN']], ['ω', ['DSM', 'DSN']],
   ['οι', ['NPM', 'VPM']], ['ων', ['GPM', 'GPF', 'GPN']], ['οισ', ['DPM', 'DPN']], ['ουσ', ['APM']],
   ['α', ['NPN', 'APN', 'VPN']], ['αι', ['NPF', 'VPF']], ['αισ', ['DPF']],
 ];
 /** The feminine singular's endings: -η, -ης, -ῃ, -ην (σή) or -α, -ας, -ᾳ, -αν (ἡμετέρα). The -ας of the alpha stems is also the accusative plural. */
-const POSSESSIVE_FEMININE: Readonly<Record<'eta' | 'alpha', ReadonlyArray<readonly [string, readonly string[]]>>> = {
+const OS_FEMININE: Readonly<Record<'eta' | 'alpha', Endings>> = {
   eta: [['η', ['NSF', 'VSF', 'DSF']], ['ησ', ['GSF']], ['ην', ['ASF']], ['ασ', ['APF']]],
   alpha: [['α', ['NSF', 'VSF', 'DSF']], ['ασ', ['GSF', 'APF']], ['αν', ['ASF']]],
 };
-
-/**
- * The parsings a possessive adjective's form has beyond the one TAGNT shows it as (σόν is S-2SASN in the New Testament, and the Septuagint's masculine σόν is S-2SASM; σοῖς of the neuter
- * is S-2SDPN): for a candidate of σός, ἐμός, ἡμέτερος or ὑμέτερος, the stem and ending of the form, each case, number and gender the ending is, in the possessor's person and number the lemma has
- * (a rule's candidate may carry another's). Nothing for another lemma or code, nor for a form that is not the lemma's stem and an ending.
- */
-function possessiveReadings(c: WordCandidate, form: string): string[] {
-  const possessive = POSSESSIVES.get(c.lemma.normalize('NFC'));
-  if (!possessive || !/^S-[123][SP][NGDAV][SP][MFN]$/.test(c.morph)) return [];
-  const [stem, possessor, alpha] = possessive;
-  const letters = bareOf(form);
-  if (!letters.startsWith(stem)) return [];
-  const tail = letters.slice(stem.length);
-  const endings = [...POSSESSIVE_ENDINGS, ...POSSESSIVE_FEMININE[alpha ? 'alpha' : 'eta']].filter(([e]) => e === tail);
-  const cngs = new Set(endings.flatMap(([, codes]) => codes));
-  // -α is also the neuter plural: a form in -α of an alpha stem is the singular feminine and the neuter plural (ἡμετέρα)
-  return [...cngs].map((cng) => `S-${possessor}${cng}`);
-}
-
-export const VIA_ADJECTIVE_ENDING = 'an adjective: the same form in each gender, number and case its ending has (TAGNT tags only the ones it shows: καθαρόν as the neuter alone)';
-/**
- * The endings an adjective in -ος shares between its masculine and its neuter (καθαρόν is the masculine accusative and the neuter nominative, accusative and vocative; καθαροῦ, καθαρῷ, καθαρῶν, καθαροῖς
- * are both genders'), in bare letters (final sigma σ, no iota subscript), each with the case, number and gender codes the ending is. The feminine of a two-ending adjective follows from its masculine
- * (VIA_TWO_ENDING); the feminine genitive plural of a three-ending adjective is a paradigm reading (paradigmReadings).
- */
-const OS_ADJECTIVE_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
-  ['ον', ['ASM', 'NSN', 'ASN', 'VSN']], ['ου', ['GSM', 'GSN']], ['ω', ['DSM', 'DSN']], ['ων', ['GPM', 'GPN']], ['οισ', ['DPM', 'DPN']],
+/** The endings of an adjective in -ής, -ές (ἀληθής, ἀσεβής) after its stem, bare: ἀληθῆ is the accusative singular of the masculine and feminine and the neuter plural, ἀσεβεῖς the nominative, vocative and accusative plural of both. */
+const ES_ENDINGS: Endings = [
+  ['ησ', ['NSM', 'NSF']], ['εσ', ['NSN', 'ASN', 'VSN', 'VSM', 'VSF']], ['ουσ', ['GSM', 'GSF', 'GSN']], ['ει', ['DSM', 'DSF', 'DSN']], ['η', ['ASM', 'ASF', 'NPN', 'APN', 'VPN']],
+  ['εισ', ['NPM', 'NPF', 'VPM', 'VPF', 'APM', 'APF']], ['ων', ['GPM', 'GPF', 'GPN']], ['εσι', ['DPM', 'DPF', 'DPN']], ['εσιν', ['DPM', 'DPF', 'DPN']],
 ];
 /**
  * The endings of an adjective in -ων (a comparative: βελτίων, κρείσσων, πλείων; σώφρων) after its stem, with the case, number and gender codes each is: the accusative singular in -ονα or contracted -ω, the
- * nominative and accusative plural in -ονες, -ονας or contracted -ους (βελτίους, Job.42:15#8), in bare letters.
+ * nominative and accusative plural in -ονες, -ονας or contracted -ους (βελτίους, Job.42:15#8), and the neuter plural in -ονα (μείζονα, σώφρονα), in bare letters.
  */
-const ON_ADJECTIVE_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
-  ['ονοσ', ['GSM', 'GSF', 'GSN']], ['ονι', ['DSM', 'DSF', 'DSN']], ['ονα', ['ASM', 'ASF']], ['ω', ['ASM', 'ASF']], ['ον', ['NSN', 'ASN', 'VSN']],
+const ON_ADJECTIVE_ENDINGS: Endings = [
+  ['ονοσ', ['GSM', 'GSF', 'GSN']], ['ονι', ['DSM', 'DSF', 'DSN']], ['ονα', ['ASM', 'ASF', 'NPN', 'APN', 'VPN']], ['ω', ['ASM', 'ASF']], ['ον', ['NSN', 'ASN', 'VSN', 'VSM', 'VSF']],
   ['ονεσ', ['NPM', 'NPF', 'VPM', 'VPF']], ['ονασ', ['APM', 'APF']], ['ουσ', ['NPM', 'NPF', 'VPM', 'VPF', 'APM', 'APF']],
   ['ονων', ['GPM', 'GPF', 'GPN']], ['οσι', ['DPM', 'DPF', 'DPN']], ['οσιν', ['DPM', 'DPF', 'DPN']],
 ];
+/** The endings that follow a degree's mark (-τερ- of the comparative, -τατ- and -ιστ- of the superlative: σοφώτερα, ἐλάχιστα): an adjective in -ος; the comparative's feminine is in -α (σοφωτέρα), the superlative's in -η. */
+const DEGREE_MARK = /^(.+)(τερ|τατ|ιστ)(.*)$/;
+
+/** The case, number and gender codes of the endings the `tail` of a form is, over the `endings` (each ending once); `subscript` is whether the form has an iota subscript. */
+const codesOf = (endings: Endings, tail: string, subscript: boolean): string[] => {
+  const codes = [...new Set(endings.filter(([e]) => e === tail).flatMap(([, codes]) => codes))];
+  // -ω, -η and -α are the dative singular only with the iota subscript (ῷ, ῇ, ᾷ): bare letters have none, so the form's own decides (ἀριστερᾷ is not the neuter plural, ἀριστερά is not the dative)
+  return ['ω', 'η', 'α'].includes(tail) ? codes.filter((code) => code.startsWith('DS') === subscript) : codes;
+};
+/** An -ος adjective's endings with the feminine singular its stem takes: -α after ε, ι or ρ (ἡμετέρα, ἰδία), -η after any other (ἄλλη, σοφή). `stem` is bare. */
+const threeEndings = (alpha: boolean): Endings => [...OS_ENDINGS, ...OS_FEMININE[alpha ? 'alpha' : 'eta']];
 
 /**
- * THE rule for an adjective's genders (story mw-u2w5klk.485, a fold of .473 and .465): TAGNT shows a form in the gender it has there (καθαρόν A-ASN, A-NSN: Job.22:25#9 is the masculine accusative), and Morpheus
- * has a form of its own the New Testament does not show. For a candidate of an adjective in -ος or -ων whose form is the lemma's stem and an ending, and whose reading is one of that ending's, each other
- * case, number and gender the ending is. Nothing for another lemma, a noun, a code that is not an adjective's case, number and gender (a comparative's -C), nor a form that is not the stem and an ending.
+ * THE rule for an adjective's genders, numbers and cases (story mw-u2w5klk.485, a fold of .473 and .465; widened by story mw-u2w5klk.631, a fold of .619, .489, .469, .490 and .633): TAGNT shows a form in the gender it has there
+ * (καθαρόν A-ASN, A-NSN: Job.22:25#9 is the masculine accusative; σόν S-2SASN: Pro.1:14#3 is the masculine), and Morpheus has a form of its own the New Testament does not show. For a candidate of an adjective whose form is the lemma's
+ * stem and an ending, each other case, number and gender the ending is, in the candidate's degree (-C, -S) and, for a lemma in -ιστος or -τατος, the superlative's (-S) too:
+ *   - a possessive (S-): the possessor's person and number the lemma has (σός, ἐμός, ἡμέτερος, ὑμέτερος, σφέτερος), all three genders of the table `threeEndings`;
+ *   - an adjective in -ος (ἴδιος, ἀλλότριος, ἄλλος, ἡμός, ὑμός; any of the three genders, the feminine -α or -η by its stem);
+ *   - an adjective in -ής, -ές (ἀληθῆ is the accusative masculine and feminine, ἀσεβεῖς the accusative plural) and in -ων (a comparative: μείζονα the neuter plural too);
+ *   - a comparative or superlative whatever its lemma (σοφώτερα of σοφός, the superlative's -ιστα of ἐλάχιστος): the endings after the degree's mark.
+ * Nothing for a noun, for the A- code of the four possessives TAGNT tags S-, for a code that is not an adjective's case, number and gender, nor for a form that is not the stem and an ending.
  */
 function adjectiveReadings(c: WordCandidate, form: string): string[] {
-  const cng = cngOf(c.morph);
-  if (!cng || !/^A-[NGDAV][SP][MFN]$/.test(c.morph)) return [];
-  // a possessive's genders are possessiveReadings' (σός, S-2SASN)
-  if (POSSESSIVES.has(c.lemma.normalize('NFC'))) return [];
-  const lemma = bareOf(c.lemma);
+  const lemma = c.lemma.normalize('NFC');
   const letters = bareOf(form);
-  const [suffix, endings] = lemma.endsWith('οσ') ? ['οσ', OS_ADJECTIVE_ENDINGS] : lemma.endsWith('ων') ? ['ων', ON_ADJECTIVE_ENDINGS] : [undefined, []];
-  if (!suffix) return [];
-  const stem = lemma.slice(0, -suffix.length);
-  if (!letters.startsWith(stem)) return [];
-  const tail = letters.slice(stem.length);
-  const same = endings.filter(([e, codes]) => e === tail && codes.includes(cng));
-  return [...new Set(same.flatMap(([, codes]) => codes))].map((code) => withCng(c.morph, code));
+  const subscript = form.normalize('NFD').includes('\u0345');
+  const possessive = POSSESSIVES.get(lemma);
+  if (possessive && /^S-[123][SP][NGDAV][SP][MFN]$/.test(c.morph)) {
+    const [stem, possessor, alpha] = possessive;
+    if (!letters.startsWith(stem)) return [];
+    return codesOf(threeEndings(alpha), letters.slice(stem.length), subscript).map((cng) => `S-${possessor}${cng}`);
+  }
+  if (!/^A-[NGDAV][SP][MFN](-[CS])?$/.test(c.morph) || S_CODED_POSSESSIVES.has(lemma)) return [];
+  const bare = bareOf(c.lemma);
+  const own = /-[CS]$/.exec(c.morph)?.[0] ?? '';
+  // a lemma that is a superlative's is the superlative's reading too (ἐλάχιστος A-NPN-C is also A-NPN-S); TAGNT lemmatizes a comparative under its positive (νέος A-ASN-C for νεώτερον), so a lemma in -τερος is not offered -C beside the reading it has
+  const degrees = [...new Set([own, ...(/(ιστοσ|τατοσ)$/.test(bare) ? ['-S'] : [])])];
+  let codes: string[] = [];
+  const mark = DEGREE_MARK.exec(letters);
+  if (own || degrees.length > 1) codes = mark ? codesOf(threeEndings(mark[2] === 'τερ'), mark[3], subscript) : [];
+  if (codes.length === 0) {
+    if (bare.endsWith('οσ') || bare.endsWith('ησ') || bare.endsWith('ων')) {
+      const stem = bare.slice(0, -2);
+      if (letters.startsWith(stem)) {
+        const tail = letters.slice(stem.length);
+        codes = codesOf(bare.endsWith('οσ') ? threeEndings(/[ειρ]$/.test(stem)) : bare.endsWith('ησ') ? ES_ENDINGS : ON_ADJECTIVE_ENDINGS, tail, subscript);
+      }
+    }
+  }
+  if (codes.length === 0) return [];
+  const base = c.morph.replace(/-[CS]$/, '');
+  return degrees.flatMap((degree) => codes.map((code) => `${withCng(base, code)}${degree}`));
 }
 
 /** Whether one of the first `count` letters of a form carries an accent (acute, grave or circumflex): the forms of an adjective in -ύς never accent the stem (πόλεις and βάρει are not πολύς and βαρύς). */

@@ -47,3 +47,30 @@ describe('the possessive adjective in every gender and number its form has (mw-u
     expect(names(listed('σόν', [cand('σός', 'A-ASN')]))).toEqual([nfc('σός A-ASN'), nfc('σός A-NSN'), nfc('σός A-VSN')]);
   });
 });
+
+describe('the possessives TAGNT has no row for: σφέτερος and Morpheus\'s ἡμός and ὑμός (mw-u2w5klk.631, from .489)', () => {
+  const parser = { lexicon: readTbesg(''), ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 0, share: 0, via: ['Morpheus: the second method, a build tool'], source: 'morpheus', beside: true, ...extra });
+  const listed = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x', candidates, notes: candidates.length ? [] : [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('lists ἡμῶν as ἡμός in each gender of the genitive plural, and ὑμῶν as ὑμός', () => {
+    expect(listed('ἡμῶν', [cand('ἡμός', 'A-GPM')])).toEqual(expect.arrayContaining([nfc('ἡμός A-GPM'), nfc('ἡμός A-GPF'), nfc('ἡμός A-GPN')]));
+    expect(listed('ὑμῶν', [cand('ὑμός', 'A-GPN')])).toEqual(expect.arrayContaining([nfc('ὑμός A-GPM'), nfc('ὑμός A-GPF'), nfc('ὑμός A-GPN')]));
+  });
+
+  it('lists σφετέρων as σφέτερος in each gender, in the Morpheus code (A-) and in a possessive\'s (S-3P)', () => {
+    expect(listed('σφετέρων', [cand('σφέτερος', 'A-GPM')])).toEqual(expect.arrayContaining([nfc('σφέτερος A-GPF'), nfc('σφέτερος A-GPN')]));
+    expect(listed('σφετέρων', [cand('σφέτερος', 'S-3PGPM', { source: undefined, beside: undefined })])).toEqual(expect.arrayContaining([nfc('σφέτερος S-3PGPF'), nfc('σφέτερος S-3PGPN')]));
+    expect(listed('σφετέρᾳ', [cand('σφέτερος', 'S-3PDSM', { source: undefined, beside: undefined })])).toEqual(expect.arrayContaining([nfc('σφέτερος S-3PDSF')]));
+  });
+
+  it('adds no gender a form has not: σφετέρους is the masculine accusative plural alone', () => {
+    const got = listed('σφετέρους', [cand('σφέτερος', 'A-APM')]);
+    expect(got).not.toContain(nfc('σφέτερος A-APF'));
+    expect(got).not.toContain(nfc('σφέτερος A-APN'));
+  });
+});
+
