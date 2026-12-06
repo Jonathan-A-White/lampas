@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { applyChoices, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
+import { applyChoices, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, readChoices } from '../../scripts/lxx/choices';
 import { deriveBook, loadInput, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
 import { rechooseText, spellingOf } from '../../scripts/lxx/rechoose';
@@ -243,18 +243,18 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
     input = await loadInput(real.rawDir);
   }, 20 * HOOK_TIMEOUT_MS);
 
-  /** per book: the rows rewritten, the rows naming another spelling, and the rows naming the listing's parsing under another lemma that no person has checked */
-  const countsOf = (books: readonly string[]): Record<string, [number, number, number]> => {
+  /** per book: the rows rewritten, the rows naming another spelling, and the rows naming the listing's parsing under another lemma that no person has checked; `dir` is data/lxx/choices (files <book>-N.tsv) or data/lxx/recheck (<book>.tsv) */
+  const countsOf = (books: readonly string[], dir: string = join('data', 'lxx', 'choices')): Record<string, [number, number, number]> => {
     const counts: Record<string, [number, number, number]> = {};
     for (const book of books) {
       const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
       const pending = new Map(result.pending.map((w) => [w.ref, w]));
-      const { files } = readChoiceDir(join('data', 'lxx', 'choices'), `${book}-`);
+      const files = readdirSync(dir).filter((f) => f.endsWith('.tsv') && (f === `${book}.tsv` || f.startsWith(`${book}-`))).sort();
       let plain = 0;
       let spellings = 0;
       let others = 0;
       for (const f of files) {
-        const text = readFileSync(join('data', 'lxx', 'choices', f), 'utf8');
+        const text = readFileSync(join(dir, f), 'utf8');
         const got = rechooseText(text, pending);
         plain += got.changed.length;
         spellings += got.spellings.length;
@@ -276,5 +276,14 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
       .filter((b, i, all) => all.indexOf(b) === i);
     const counts = countsOf(books);
     expect(Object.entries(counts).filter(([, [, , others]]) => others > 0)).toEqual([]);
+  }, 60 * HOOK_TIMEOUT_MS);
+
+  // mw-u2w5klk.626: the second pass's rows (data/lxx/recheck/<book>.tsv) are guess rows by the same rule and were left out of the sweeps over data/lxx/choices
+  it('holds no row of data/lxx/recheck that lxx:rechoose would rewrite, name under another spelling, or name under another lemma than the listing\'s unchecked', () => {
+    const dir = join('data', 'lxx', 'recheck');
+    const books = [...new Set(readdirSync(dir).filter((f) => f.endsWith('.tsv')).map((f) => f.replace(/\.tsv$/, '').split('-')[0]))].sort();
+    expect(books.length).toBeGreaterThan(0);
+    const none: [number, number, number] = [0, 0, 0];
+    expect(countsOf(books, dir)).toEqual(Object.fromEntries(books.map((b) => [b, none])));
   }, 60 * HOOK_TIMEOUT_MS);
 });

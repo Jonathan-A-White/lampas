@@ -230,7 +230,7 @@ Deu.32:49#7	D-ASN	οὗτος	unsure	0.50	model: unsure
 Deu.33:2#19	N-GSM	Κάδης		0.80	
 Deu.33:2#25	P-GSM	αὐτός		0.80	
 Deu.33:7#13	V-2AAO-2S	ἔρχομαι		0.80	
-Deu.33:8#3	N-DSM	Λευΐ	guess	0.40	guess: the model chose outside the candidates
+Deu.33:8#3	N-DSM	Λευΐ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Deu.33:9#15	V-2AAI-3S	ἐπιγινώσκω		0.80	
 Deu.33:10#2	T-APN	ὁ		0.80	
 Deu.33:10#11	T-DSM	ὁ		0.80	

@@ -90,7 +90,7 @@ Psa.36:32#7	V-PAI-3S	ζητέω		0.80
 Psa.36:40#9	V-2FMI-3S	ἐξαιρέω		0.80	
 Psa.37:9#3	V-API-1S	ταπεινόω		0.80	
 Psa.37:20#5	V-PAI-3P	ζάω		0.80	
-Psa.38:1#5	N-DSM	Ἰδιθούν	guess	0.40	guess: the model answered with no candidates
+Psa.38:1#5	N-DSM	Ἰδιθούν		0.80	
 Psa.38:14#12	V-AAS-1S	ὑπάρχω	unsure	0.50	model: unsure
 Psa.39:2#2	V-AAI-1S	ὑπομένω		0.80	
 Psa.39:3#21	N-APN	διάβημα		0.80	
@@ -388,7 +388,7 @@ Psa.140:6#9	N-APN	ῥῆμα		0.80
 Psa.140:10#13	V-2AAS-1S	παρέρχομαι		0.80	
 Psa.141:3#11	P-GSM	αὐτός		0.80	
 Psa.141:5#4	A-APN	δεξιός		0.80	
-Psa.141:7#1	V-2AAM-2S	προσέχω	guess	0.40	guess: the model chose outside the candidates
+Psa.141:7#1	V-2AAM-2S	προσέχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Psa.142:1#3	N-DSM	Δαυείδ		0.80	
 Psa.142:1#14	V-ADM-2S	ἐνωτίζομαι		0.80	
 Psa.142:5#7	A-DPN	πᾶς		0.80	
