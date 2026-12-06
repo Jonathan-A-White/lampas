@@ -11,6 +11,7 @@ import { septuagintSetting } from '../../src/settings/definitions/septuagint';
 import { stubChapterFetch } from '../support/chapter-fetch';
 import { buildMaps, parseTvtms, SWETE_ENGLISH_SECTIONS } from '../../scripts/data/tvtms';
 import { buildLxxBook, lampasRefs, type LampasVerses } from '../../scripts/data/lxxChapter';
+import { chapterFingerprint } from '../../scripts/data/chapterWriter';
 import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
@@ -919,4 +920,128 @@ describe('a sweep of the Swete verses of Zechariah 1:17-2:13, Nahum 1-2 and 2 Ch
       expect(reached.get('nam 1:15') ?? [], 'Nahum 1:15').toEqual(code === 'nah' ? ['1:15', '2:1'] : []);
     });
   }
+});
+
+// mw-u2w5klk.632: the sweep of Swete's Exodus 28 and 35-40 (the second finding mw-u2w5klk.569 left past its first two: 20 Greek verses at a Lampas verse another Greek verse had, and 41 Lampas verses with no Greek).
+// The Greek of the tabernacle's making is cut and ordered differently from the Hebrew (his 36:8-40 are the English 39:1-31, his 37 the curtains' end and the court, his 38 the furniture and the metal, his 39 the weighing and the bringing),
+// so a verse that two Greek verses share, or that no Greek verse reaches, is by design where the Greek says it so: each is named below with its reason, and the sweep fails on a verse not named and on a name that no longer holds.
+// Read against Swete's own verses and Lampas's English (the Laptop's data/raw; docs/lxx-tvtms-last-verse-audit.md).
+describe('a sweep of the Swete verses of Exodus 28 and 35-40 over the Lampas verses', () => {
+  const EXO_COUNTS: LampasVerses = { exo: [22, 25, 22, 31, 23, 30, 25, 32, 35, 29, 10, 51, 22, 31, 27, 36, 16, 27, 25, 26, 36, 31, 33, 18, 40, 37, 21, 43, 46, 38, 18, 35, 23, 35, 35, 38, 29, 31, 43, 38] };
+  const exoRef = (chapter: number, verse: number): string[] => lampasRefs('exo', chapter, verse, maps, EXO_COUNTS).map((r) => `${r.chapter}:${r.verse}`);
+  const range = (chapter: number, from: number, to: number): string[] => Array.from({ length: to - from + 1 }, (_, i) => `${chapter}:${from + i}`);
+  // Swete's verse counts (his 00-Swete_versification.csv)
+  const SWETE: Array<[number, number]> = [[28, 39], [35, 35], [36, 40], [37, 21], [38, 27], [39, 23], [40, 32]];
+  // the Lampas chapters these Greek chapters reach: 28, 35-40 whole
+  const LAMPAS = [28, 35, 36, 37, 38, 39, 40];
+
+  // a Lampas verse two Swete verses answer, and why
+  const DOUBLED: Record<string, { from: string[]; why: string }> = {
+    '37:18': { from: ['38:14', '38:15'], why: "Swete cuts the lampstand's six branches in two verses: his 38:14 the reeds on both sides, his 38:15 the shoots, three and three" },
+    '37:28': { from: ['38:17', '38:18'], why: "the table's Greek 38:17 runs on through the first half of the English 37:28 (SWETE_GREEK_CELLS, mw-u2w5klk.546) and his 38:18 is its second half (mw-u2w5klk.529)" },
+    '38:19': { from: ['37:17', '38:19', '38:20'], why: "the Greek tells the court's pillars, rings and bases twice: his 37:17 once, and again in the 'οὗτος ἐποίησεν' list of his 38:19-20" },
+    '38:20': { from: ['37:18', '38:21'], why: "the court's bronze pegs, told in his 37:18 and again in his 38:21 'οὗτος ἐποίησεν καὶ τοὺς πασσάλους'" },
+    '38:27': { from: ['39:4', '39:5'], why: "Swete cuts the hundred talents for the hundred bases in two verses: his 39:4 the casting, his 39:5 the hundred bases, a talent each" },
+    '39:1': { from: ['36:8', '39:13'], why: "the Greek has the English 39:1 in two places: the wise men making the garments (his 36:8) and the left-over blue, purple and scarlet made into Aaron's garments (his 39:13)" },
+    '39:16': { from: ['36:23', '36:24'], why: "Swete cuts the English 39:16 in two verses: his 36:23 makes the two settings and rings, his 36:24 puts the rings on the breastpiece's ends" },
+    '39:30': { from: ['36:38', '36:39'], why: "Swete cuts the plate of the holy crown in two verses: his 36:38 makes it, his 36:39 writes on it 'Ἁγίασμα Κυρίῳ'" },
+    '39:32': { from: ['39:11', '39:12'], why: "his 39:12, the left-over gold made into vessels for the ministry, is a Greek plus after the English 39:32 (the table's Greek 39:10,11 are the English 39:32)" },
+    '40:10': { from: ['40:8', '40:9'], why: "Swete cuts the anointing of the altar of burnt offerings in two verses: his 40:8 anoints it and its vessels, his 40:9 makes it holy" },
+  };
+  // a Lampas verse no Swete verse answers, and why
+  const UNMATCHED: Record<string, string> = {
+    '28:26': "the Greek has no gold rings at the breastpiece's inner corners, on the ephod's shoulder pieces or the blue cord (the English 28:26-28): his 28:25 goes on to the breastpiece's judgment (28:30)",
+    '28:27': 'as 28:26: the Greek lacks the English 28:26-28',
+    '28:28': 'as 28:26: the Greek lacks the English 28:26-28',
+    ...Object.fromEntries(range(36, 10, 34).map((r) => [r, "the Greek has no verse for the curtains' clasps, goats'-hair covers, frames, bars and the rest of the English 36:10-34: his 37:2 passes from the curtain's length (36:9) to the veil (his 37:3, the English 36:35)"])),
+    '37:12': "the Greek has no rim and molding for the table (the English 37:12): his 38:9 makes the table and his 38:10 the rings",
+    '40:7': "the Greek's command to set up the tabernacle has no basin (the English 40:7, 40:11) and no court (40:8): the basin comes at his 38:27 and the court at his 40:27",
+    '40:8': 'as 40:7: no court in the Greek command',
+    '40:11': 'as 40:7: no anointing of the basin in the Greek command',
+    '40:28': "the Greek has no curtain at the tabernacle's entrance (the English 40:28): his 40:26 sets only the altar of burnt offerings at the doors",
+  };
+
+  const reached = (): Map<string, string[]> => {
+    const map = new Map<string, string[]>();
+    for (const [chapter, count] of SWETE) {
+      for (let verse = 1; verse <= count; verse++) {
+        const refs = exoRef(chapter, verse);
+        expect(refs.length, `Swete Exo ${chapter}:${verse} has a Lampas verse`).toBeGreaterThan(0);
+        for (const ref of refs) map.set(ref, [...(map.get(ref) ?? []), `${chapter}:${verse}`]);
+      }
+    }
+    return map;
+  };
+
+  it('gives no two Swete verses one Lampas verse but the ones named, each with its reason', () => {
+    const map = reached();
+    const found: Record<string, string[]> = {};
+    for (const [ref, from] of map) if (from.length > 1) found[ref] = from;
+    expect(found).toEqual(Object.fromEntries(Object.entries(DOUBLED).map(([ref, { from }]) => [ref, from])));
+    for (const [ref, { why }] of Object.entries(DOUBLED)) expect(why.length, `a reason for ${ref}`).toBeGreaterThan(20);
+  });
+
+  it('leaves no Lampas verse of Exodus 28 and 35-40 with no Swete verse but the ones named, each with its reason', () => {
+    const map = reached();
+    const none: string[] = [];
+    for (const chapter of LAMPAS) for (let verse = 1; verse <= EXO_COUNTS.exo[chapter - 1]; verse++) if (!map.has(`${chapter}:${verse}`)) none.push(`${chapter}:${verse}`);
+    expect(none).toEqual(Object.keys(UNMATCHED).sort((a, b) => Number(a.split(':')[0]) - Number(b.split(':')[0]) || Number(a.split(':')[1]) - Number(b.split(':')[1])));
+    for (const [ref, why] of Object.entries(UNMATCHED)) expect(why.length, `a reason for ${ref}`).toBeGreaterThan(10);
+  });
+
+  it("puts Swete's Exodus 28:23-25 at the English 28:29 (Aaron bears the names) and 28:23-25, not three of them at 28:29", () => {
+    expect(exoRef(28, 22)).toEqual(['28:22']);
+    expect(exoRef(28, 23)).toEqual(['28:29']);
+    expect(exoRef(28, 24)).toEqual(['28:23', '28:24']);
+    expect(exoRef(28, 25)).toEqual(['28:25']);
+    expect(exoRef(28, 26)).toEqual(['28:30']);
+    expect(exoRef(28, 39)).toEqual(['28:43']);
+  });
+
+  it("puts Swete's 38:9-16 at the table and the lampstand's English verses their words are, and 39:12 only at 39:32", () => {
+    expect(exoRef(38, 9)).toEqual(['37:10', '37:11']);
+    expect(exoRef(38, 10)).toEqual(['37:13', '37:14']);
+    expect(exoRef(38, 11)).toEqual(['37:15']);
+    expect(exoRef(38, 12)).toEqual(['37:16']);
+    expect(exoRef(38, 13)).toEqual(['37:17']);
+    expect(exoRef(38, 16)).toEqual(['37:19', '37:20', '37:21', '37:22']);
+    expect(exoRef(39, 12)).toEqual(['39:32']);
+    expect(exoRef(39, 17)).toEqual(['39:37']);
+  });
+
+  it("puts Swete's 40:10-13 at the English 40:12-15, one each", () => {
+    expect(exoRef(40, 10)).toEqual(['40:12']);
+    expect(exoRef(40, 11)).toEqual(['40:13']);
+    expect(exoRef(40, 12)).toEqual(['40:14']);
+    expect(exoRef(40, 13)).toEqual(['40:15']);
+    expect(exoRef(40, 14)).toEqual(['40:16']);
+  });
+
+  it('answers the Greek verse of the English verses it moved, and none for the ones the Greek lacks', () => {
+    expect(maps.toGreek('exo 28:29').refs).toEqual(['exo 28:23']);
+    expect(maps.toGreek('exo 28:24').refs).toEqual(['exo 28:24']);
+    expect(maps.toGreek('exo 28:26').refs).toEqual([]);
+    expect(maps.toGreek('exo 37:10').refs).toEqual(['exo 38:9']);
+    expect(maps.toGreek('exo 37:14').refs).toEqual(['exo 38:10']);
+    expect(maps.toGreek('exo 37:21').refs).toEqual(['exo 38:16']);
+    expect(maps.toGreek('exo 40:14').refs).toEqual(['exo 40:12']);
+  });
+
+  // mw-u2w5klk.632: Exodus is shipped, and a phone keeps the chapter file it fetched (?v=<fingerprint>) until the index names a new one. The chapter's shape does not move (the same keys on a verse, `ref` and `refs` read as before); only
+  // the refs of a verse do, so the fingerprint, which is the chapter's own, must.
+  it('ships Exodus 28 in the shape the Reader already reads, with a new fingerprint for the verses that moved', () => {
+    const verses = [22, 23, 24, 25, 26];
+    const words: SweteWord[] = verses.map((v, i) => ({ ref: `Exo.28:${v}#1`, verse: `Exo.28:${v}`, line: i + 1, display: 'λόγος', form: 'λόγος' }));
+    const annotations = new Map(words.map((w) => [w.ref, { ref: w.ref, lemma: 'λόγος', parsing: 'N-NSM', layer: '1', confidence: 0.97 }]));
+    const book = buildLxxBook({ code: 'exo', words, translit: new Map(words.map((w) => [w.line, 'logos'])), annotations }, maps, EXO_COUNTS);
+    const file = book.chapters.find((c) => c.path === 'exo/28.json');
+    expect(file, 'exo/28.json is shipped').toBeDefined();
+    const chapter = file!.chapter;
+    // yesterday's chapter: Swete 28:23-25 all at the English 28:29
+    const yesterday = { ...chapter, verses: chapter.verses.map((v) => (v.n >= 23 && v.n <= 25 ? { ...v, ref: { book: 'exo', chapter: 28, verse: 29 }, refs: undefined } : v)) };
+    expect(chapter.verses.map((v) => Object.keys(v).filter((k) => k !== 'refs').sort())).toEqual(yesterday.verses.map((v) => Object.keys(v).filter((k) => k !== 'refs').sort()));
+    expect(chapter.verses.map((v) => refOfVerse(v))).toEqual(['exo 28:22', 'exo 28:29', 'exo 28:23', 'exo 28:25', 'exo 28:30']);
+    expect(book.info.fingerprints[27]).toBe(chapterFingerprint(chapter));
+    expect(chapterFingerprint(chapter)).not.toBe(chapterFingerprint(yesterday as typeof chapter));
+  });
 });

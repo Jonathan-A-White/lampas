@@ -382,6 +382,19 @@ const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
   '1Ki.8:12--10:26|1Ki.10:26': '1Ki.10:29-30',
   // mw-u2w5klk.546: Swete's Exodus 38:17 is one long verse, the table's Greek 38:17.0-12 (the English 37:23-28.0 stand at its parts 17.7-12), so the English 37:24-27 and the first half of 37:28 are at his 38:17
   'Exo.37:1-37:29|Exo.37:24-28.0': 'Exo.38:17',
+  // mw-u2w5klk.632: Swete's Exodus 28:23 ('καὶ λήμψεται Ἀαρὼν τὰ ὀνόματα τῶν υἱῶν Ἰσραήλ') is the English 28:29 (Aaron bears the names), his 28:24 ('θήσεις ἐπὶ τὸ λόγιον τῆς κρίσεως τοὺς κροσούς') the English 28:23-24 (the chains at the breastpiece's sides)
+  // and his 28:25 the English 28:25 (the settings on the shoulder pieces); the Greek has no verse for the English 28:26-28 (the rings and the cord), and the table's Greek 28:22.1-6 (Rahlfs' long verse) are no verses of Swete's. His 28:26 on are the English 28:30 on, as the table has them
+  'Exo.28:22-28:43|Exo.28:29': 'Exo.28:23',
+  'Exo.28:22-28:43|Exo.28:23-28': 'Absent',
+  // mw-u2w5klk.632: the table's Greek puts the English 37:10, 37:14 and 37:20-22 in the parts of a long verse (Rahlfs' 38:11 and 38:17, 38:11.1, 38:11.5 and 38:17.4-6), which Swete's verses are not: his 38:9 ('Καὶ ἐποίησεν τὴν τράπεζαν τὴν προκειμένην ἐκ χρυσίου καθαροῦ') is the English 37:10-11,
+  // his 38:10 (the four rings and the poles) the English 37:13-14 and his 38:16 (the lampstand's lamps, 'στερεὸν ὅλον χρυσοῦν') the English 37:19-22
+  'Exo.37:1-37:29|Exo.37:10': 'Exo.38:9',
+  'Exo.37:1-37:29|Exo.37:14': 'Exo.38:10',
+  'Exo.37:1-37:29|Exo.37:20-22': 'Exo.38:16',
+  // mw-u2w5klk.632: the Greek2 (NETS) cell of the English 39:37 is '39:17,12', but Swete's 39:12 ('Τὸ δὲ λοιπὸν χρυσίον τοῦ ἀφαιρέματος ἐποίησαν σκεύη') is a plus after the English 39:32 (the same column puts it there too), and his 39:17 the lampstand's lamps and oil
+  'Exo.39:1-39:43|Exo.39:37': 'Exo.39:17',
+  // mw-u2w5klk.632: the table's merged row for the English 40:12-15 sets them against Swete's 40:12-13, so each of them answered both; his 40:12 ('καὶ τοὺς υἱοὺς αὐτοῦ προσάξεις, καὶ ἐνδύσεις αὐτοὺς χιτῶνας') is the English 40:14 and his 40:13 (the anointing) the English 40:15 (SWETE_GREEK_ROWS)
+  'Exo.40:9-40:38|Exo.40:12-15': 'Absent',
   // mw-u2w5klk.569: Swete's Jeremiah 30 has 16 verses, Ammon first (his 30:1-5 are the English 49:1-5, then Kedar at 30:6-11 and Damascus at 30:12-16); the table's Greek puts Ammon at 30:17-21, after them, and its Greek2 (NETS) at 30:1-5
   'Jer.49:1-49:39|Jer.49:1-5': 'Jer.30:1-5',
 };
@@ -422,16 +435,22 @@ const SWETE_GREEK_ROWS: readonly TvtmsRow[] = [
   { section: 'Jer.39:1-39:18', type: 'OneToOne', cells: { 'English KJV': 'NoVerse', Greek: 'Jer.46:4-13' } },
   // mw-u2w5klk.601: Swete has no Haggai 1:15 (the English 1:15 is the first sentence of his 2:1: SWETE_GREEK_CELLS), so the table's Greek 1:15 has no Lampas verse
   { section: 'Hag.1:15', type: 'OneToOne', cells: { 'English KJV': 'NoVerse', Greek: 'Hag.1:15' } },
+  // mw-u2w5klk.632: Swete's Exodus 28:24 is the English 28:23-24 (the chains on the breastpiece, which the Greek gives no rings to hold) and 28:25 the English 28:25 (SWETE_GREEK_CELLS leaves the English 28:26-28 no Greek verse); his 40:12 and 40:13 are the English 40:14 and 40:15
+  { section: 'Exo.28:22-28:43', type: 'OneToOne', cells: { 'English KJV': 'Exo.28:23-24', Greek: 'Exo.28:24' } },
+  { section: 'Exo.28:22-28:43', type: 'OneToOne', cells: { 'English KJV': 'Exo.28:25', Greek: 'Exo.28:25' } },
+  { section: 'Exo.40:9-40:38', type: 'OneToOne', cells: { 'English KJV': 'Exo.40:14', Greek: 'Exo.40:12' } },
+  { section: 'Exo.40:9-40:38', type: 'OneToOne', cells: { 'English KJV': 'Exo.40:15', Greek: 'Exo.40:13' } },
 ];
 
 /** A row of a SWETE_COLUMN_SECTIONS section with its Greek cell the column Swete follows, or one of SWETE_GREEK_CELLS with Swete's cell; any other row as it is. */
 const sweteColumnOf = (row: TvtmsRow): TvtmsRow => {
   const own = SWETE_COLUMN_SECTIONS[row.section];
   const cell = own === undefined ? undefined : row.cells[own];
-  if (cell !== undefined && cell !== '') return { ...row, cells: { ...row.cells, Greek: cell } };
-  const english = column(row, (n) => /^English/.test(n));
+  const followed = cell !== undefined && cell !== '' ? { ...row, cells: { ...row.cells, Greek: cell } } : row;
+  // a row of a section that follows another column can still have Swete's own cell (Exo 39:37: the NETS column's second Greek verse is a plus, not the lampstand's oil)
+  const english = column(followed, (n) => /^English/.test(n));
   const swete = english === undefined ? undefined : SWETE_GREEK_CELLS[`${row.section}|${english}`];
-  return swete === undefined ? row : { ...row, cells: { ...row.cells, Greek: swete } };
+  return swete === undefined ? followed : { ...followed, cells: { ...followed.cells, Greek: swete } };
 };
 
 /**
