@@ -80,7 +80,7 @@ Jos.12:11#2	N-GSF	Ἰερειμούθ		0.80
 Jos.12:11#4	N-GSF	Λαχείς		0.80	
 Jos.12:12#2	N-GSF	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.12:12#4	N-GSF	Γάζερ		0.80	
-Jos.12:13#2	N-GSF	Δαβείρ	guess	0.40	guess: the model chose outside the candidates
+Jos.12:13#2	N-GSF	Δαβείρ		0.80	
 Jos.12:13#4	N-GSF	Ἄσει	guess	0.40	guess: the model answered with no candidates
 Jos.12:14#2	N-GSF	Ἑρμάθ		0.80	
 Jos.12:14#4	N-GSF	Αἰράθ		0.80	
@@ -555,10 +555,10 @@ Jos.15:14#6	N-GSM	Ἰεφοννή		0.80
 Jos.15:14#10	N-GSM	Ἐνάκ		0.80	
 Jos.15:14#14	N-ASM	Θοαλμεί		0.80	
 Jos.15:15#4	N-NSM	Χαλέβ		0.80	
-Jos.15:15#8	N-ASF	Δαβείρ	guess	0.40	guess: the model chose outside the candidates
+Jos.15:15#8	N-ASF	Δαβείρ		0.80	
 Jos.15:15#9	T-NSN	ὁ		0.80	
 Jos.15:15#11	N-NSN	ὄνομα		0.80	
-Jos.15:15#12	N-GSF	Δαβείρ	guess	0.40	guess: the model chose outside the candidates
+Jos.15:15#12	N-GSF	Δαβείρ		0.80	
 Jos.15:15#14	T-ASN	ὁ		0.80	
 Jos.15:15#15	ADV-C	πρότερον		0.80	
 Jos.15:15#16	N-NSF	πόλις		0.80	
@@ -684,7 +684,7 @@ Jos.15:48#7	N-NSF	Ἰεθέρ		0.80
 Jos.15:48#9	N-NSF	Σωχά		0.80	
 Jos.15:49#2	N-NSF	Ῥεννά		0.80	
 Jos.15:49#4	N-NSF	πόλις		0.80	
-Jos.15:49#7	N-NSF	Δαβείρ	guess	0.40	guess: the model chose outside the candidates
+Jos.15:49#7	N-NSF	Δαβείρ		0.80	
 Jos.15:50#2	N-NSF	Ἀνών		0.80	
 Jos.15:50#4	N-NSF	Ἐσκαιμάν		0.80	
 Jos.15:50#6	N-NSF	Αἰσάμ		0.80	

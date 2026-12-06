@@ -142,7 +142,7 @@ Num.11:2#15	N-NSN	πῦρ		0.80
 Num.11:3#3	T-NSN	ὁ		0.80	
 Num.11:3#4	N-NSN	ὄνομα		0.80	
 Num.11:3#7	D-GSM	ἐκεῖνος		0.80	
-Num.11:3#8	N-NSM	Ἐμπυρισμός	guess	0.40	guess: the model answered with no candidates
+Num.11:3#8	N-NSM	Ἐμπυρισμός		0.80	
 Num.11:3#10	V-API-3S	ἐκκαίω		0.80	
 Num.11:3#12	P-DPM	αὐτός		0.80	
 Num.11:3#13	N-NSN	πῦρ		0.80	

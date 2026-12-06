@@ -410,7 +410,7 @@ Psa.90:1#9	T-GSM	ὁ		0.80
 Psa.90:1#10	A-GSM-S	ὕψιστος		0.80	
 Psa.90:1#12	N-DSF	σκέπη		0.80	
 Psa.90:1#17	V-FPI-3S	αὐλίζομαι		0.80	
-Psa.90:2#4	N-NSM	ἀντιλήμπτωρ	guess	0.40	guess: the model chose outside the candidates
+Psa.90:2#4	N-NSM	ἀντιλήμπτωρ		0.80	
 Psa.90:2#8	N-NSF	καταφυγή		0.80	
 Psa.90:2#13	V-FAI-1S	ἐλπίζω		0.80	
 Psa.90:4#4	P-GSM	αὐτός		0.80	
