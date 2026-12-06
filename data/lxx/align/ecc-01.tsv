@@ -1,0 +1,149 @@
+ref	run	text	g	mark	confidence
+Ecc.1:1	1	The	-		0.80
+Ecc.1:1	2	of the	-		0.80
+Ecc.1:1	3	the	-		0.80
+Ecc.1:1	4	of	-		0.80
+Ecc.1:1	5	of	-		0.80
+Ecc.1:2	1	of	-		0.80
+Ecc.1:2	2	of	-		0.80
+Ecc.1:2	3	is	-		0.80
+Ecc.1:3	1	What advantage is there	0,1		0.80
+Ecc.1:3	1	to a	2		0.80
+Ecc.1:3	2	labor	6		0.80
+Ecc.1:3	3	he	-		0.80
+Ecc.1:4	1	A	-		0.80
+Ecc.1:4	2	a	-		0.80
+Ecc.1:4	3	but	5		0.80
+Ecc.1:4	4	ever.	9,10		0.80
+Ecc.1:5	1	arises,	1		0.80
+Ecc.1:5	2	goes down	5		0.80
+Ecc.1:6	1	arising there	-		0.80
+Ecc.1:6	1	it proceeds	0		0.80
+Ecc.1:6	2	goes round	4		0.80
+Ecc.1:6	3	north.	-		0.80
+Ecc.1:6	4	wind	11		0.80
+Ecc.1:6	4	goes round	7		0.80
+Ecc.1:6	5	round,	8,9		0.80
+Ecc.1:6	5	and the wind	17,18		0.80
+Ecc.1:6	5	returns	16		0.80
+Ecc.1:6	6	circuits.	14		0.80
+Ecc.1:7	1	yet	-		0.80
+Ecc.1:7	2	the	-		0.80
+Ecc.1:7	3	whence	-		0.80
+Ecc.1:8	1	things	1,2		0.80
+Ecc.1:8	1	are full of labor;	3		0.80
+Ecc.1:8	1	a	-		0.80
+Ecc.1:8	2	will	-		0.80
+Ecc.1:8	3	be	-		0.80
+Ecc.1:8	4	to	7		0.80
+Ecc.1:8	5	them:	-		0.80
+Ecc.1:8	6	shall the	-		0.80
+Ecc.1:8	7	be satisfied with	-		0.80
+Ecc.1:8	8	shall the	-		0.80
+Ecc.1:8	9	be filled with	-		0.80
+Ecc.1:9	1	What is that	1		0.80
+Ecc.1:9	2	has	-		0.80
+Ecc.1:9	3	very thing	3		0.80
+Ecc.1:9	3	which shall	-		0.80
+Ecc.1:9	4	what is that	8		0.80
+Ecc.1:9	5	has been	-		0.80
+Ecc.1:9	6	very thing	10		0.80
+Ecc.1:9	6	which shall be	-		0.80
+Ecc.1:9	7	there	-		0.80
+Ecc.1:9	8	thing	16		0.80
+Ecc.1:10	1	he that shall	-		0.80
+Ecc.1:10	2	Behold,	4		0.80
+Ecc.1:10	3	it has	-		0.80
+Ecc.1:10	4	that have passed	-		0.80
+Ecc.1:10	5	us.	17		0.80
+Ecc.1:11	1	There is	-		0.80
+Ecc.1:11	2	memorial	2		0.80
+Ecc.1:11	3	things;	-		0.80
+Ecc.1:11	3	neither	5,6,10		0.80
+Ecc.1:11	4	things that have	-		0.80
+Ecc.1:11	5	shall	-		0.80
+Ecc.1:11	6	memorial	13		0.80
+Ecc.1:11	7	them that shall	15,16		0.80
+Ecc.1:11	7	at	-		0.80
+Ecc.1:11	8	time.	-		0.80
+Ecc.1:12	1	the	-		0.80
+Ecc.1:13	1	my	-		0.80
+Ecc.1:13	2	to	5		0.80
+Ecc.1:13	3	out	-		0.80
+Ecc.1:13	4	things that	15		0.80
+Ecc.1:13	5	done	-		0.80
+Ecc.1:13	6	has	-		0.80
+Ecc.1:13	7	to	26		0.80
+Ecc.1:13	8	of	28		0.80
+Ecc.1:13	9	an	-		0.80
+Ecc.1:13	10	trouble	21		0.80
+Ecc.1:13	10	to be troubled	30,31		0.80
+Ecc.1:13	10	therewith.	32,33		0.80
+Ecc.1:14	1	I	-		0.80
+Ecc.1:14	2	that were	5		0.80
+Ecc.1:14	3	were	-		0.80
+Ecc.1:14	4	of	-		0.80
+Ecc.1:15	1	That which is crooked	0		0.80
+Ecc.1:15	1	can’t be made straight:	1,2,3		0.80
+Ecc.1:15	2	be	-		0.80
+Ecc.1:16	1	my	-		0.80
+Ecc.1:16	2	am	-		0.80
+Ecc.1:16	3	have	-		0.80
+Ecc.1:16	4	beyond	-		0.80
+Ecc.1:16	5	also	-		0.80
+Ecc.1:16	6	applied my heart	-		0.80
+Ecc.1:16	7	know wisdom and knowledge.	-		0.80
+Ecc.1:17	1	perceived	20		0.80
+Ecc.1:17	2	also	23,24		0.80
+Ecc.1:17	3	of	-		0.80
+Ecc.1:18	1	the	-		0.80
+Ecc.1:18	2	of	-		0.80
+Ecc.1:18	3	is	-		0.80
+Ecc.1:18	4	of	-		0.80
+Ecc.1:18	5	he that	7		0.80
+Ecc.1:18	6	will	-		0.80
+Ecc.1:1	ok	Preacher,	1		0.80
+Ecc.1:2	ok	Preacher,	4		0.80
+Ecc.1:3	ok	takes	9		0.80
+Ecc.1:4	ok	goes,	1		0.80
+Ecc.1:7	ok	rivers	2		0.80
+Ecc.1:7	ok	run	3		0.80
+Ecc.1:7	ok	filled:	12		0.80
+Ecc.1:7	ok	rivers	16		0.80
+Ecc.1:7	ok	come,	17		0.80
+Ecc.1:9	ok	no	14		0.80
+Ecc.1:12	ok	Preacher	1		0.80
+Ecc.1:13	ok	applied	1		0.80
+Ecc.1:13	ok	examine	9		0.80
+Ecc.1:14	ok	waywardness	16		0.80
+Ecc.1:15	ok	can’t	7		0.80
+Ecc.1:16	ok	Behold,	9		0.80
+Ecc.1:16	ok	increased,	10		0.80
+Ecc.1:16	ok	acquired	12		0.80
+Ecc.1:16	ok	who	16		0.80
+Ecc.1:16	ok	before	18		0.80
+Ecc.1:16	ok	me	19		0.80
+Ecc.1:16	ok	in	20		0.80
+Ecc.1:16	ok	Jerusalem:	21		0.80
+Ecc.1:17	ok	waywardness	27		0.80
+Ecc.1:18	ok	abundance	2		0.80
+Ecc.1:18	ok	abundance	4		0.80
+Ecc.1:18	ok	increases	8		0.80
+Ecc.1:18	ok	increase	10		0.80
+Ecc.1:18	ok	sorrow.	11		0.80
+Ecc.1:6	fix	the north.	6		0.80
+Ecc.1:7	fix	again.	21,22		0.80
+Ecc.1:8	fix	neither shall the eye be satisfied with	9,10,11,12		0.80
+Ecc.1:8	fix	neither shall the ear be filled with	15,16,17,18,19		0.80
+Ecc.1:8	fix	of them:	-		0.80
+Ecc.1:10	fix	is he that shall	-		0.80
+Ecc.1:10	fix	that have passed	13,14		0.80
+Ecc.1:10	fix	before	15,16		0.80
+Ecc.1:11	fix	to the things that have been	7,9		0.80
+Ecc.1:11	fix	at the last	17,18,19		0.80
+Ecc.1:13	fix	my heart	3,4		0.80
+Ecc.1:13	fix	I	-		0.80
+Ecc.1:16	fix	beyond	14		0.80
+Ecc.1:16	fix	to know wisdom and knowledge.	-		0.80
+Ecc.1:16	fix	in my heart,	2,3,4,5		0.80
+Ecc.1:16	fix	also I	-		0.80
