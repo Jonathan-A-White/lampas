@@ -129,7 +129,7 @@ Num.11:26#11	N-NSM	Ἐλδάδ		0.80
 Num.11:26#25	T-GPM	ὁ		0.80	
 Num.11:31#22	N-GSF	ἡμέρα		0.80	
 Num.11:31#28	A-ASN	δίπηχυς	unsure	0.50	model: unsure
-Num.12:1#12	N-GSF	Αἰθιόπισσα	guess	0.40	guess: the model answered with no candidates
+Num.12:1#12	N-GSF	Αἰθιόπισσα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.12:6#17	V-FPI-1S	γινώσκω		0.80	
 Num.12:11#3	N-NSM	Ἀαρών		0.80	
 Num.12:14#22	N-APF	ἡμέρα		0.80	
@@ -198,7 +198,7 @@ Num.19:15#8	V-RPI-3S	καταδέω		0.80
 Num.19:19#27	T-APN	ὁ		0.80	
 Num.20:8#27	V-FAI-2P	ἐκφέρω		0.80	
 Num.20:12#29	P-DPM	αὐτός		0.80	
-Num.20:14#6	N-GSF	Καδής	guess	0.40	guess: the model chose outside the candidates
+Num.20:14#6	N-GSF	Καδής		0.80	
 Num.20:15#12	N-APF	ἡμέρα		0.80	
 Num.20:17#24	V-FAI-1P	ἐκκλίνω		0.80	
 Num.20:19#28	A-NSN	οὐδείς		0.80	
@@ -242,7 +242,7 @@ Num.24:3#15	ADV	ἀληθινῶς	guess	0.40	guess: the model chose outside the
 Num.24:8#15	T-APN	ὁ		0.80	
 Num.24:10#20	V-RAI-1S	καλέω		0.80	
 Num.25:5#7	V-AAM-2P	ἀποκτείνω		0.80	
-Num.25:14#14	N-GSF	Μαδιανῖτις	guess	0.40	guess: the model answered with no candidates
+Num.25:14#14	N-GSF	Μαδιανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.25:15#8	V-2RAP-DSF	πλήσσω		0.80	
 Num.25:15#10	N-NSF	θυγάτηρ		0.80	
 Num.25:17#5	V-AAM-2P	πατάσσω		0.80	
