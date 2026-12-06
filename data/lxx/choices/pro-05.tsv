@@ -122,7 +122,7 @@ Pro.27:2#15	N-NPN	χεῖλος		0.80
 Pro.27:3#1	A-NSN	βαρύς		0.80	
 Pro.27:3#4	A-NSN	δυσβάστακτος		0.80	
 Pro.27:3#8	A-GSM	ἄφρων		0.80	
-Pro.27:3#9	βαρύς	A-NSF-C	guess	0.40	guess: the model chose outside the candidates
+Pro.27:3#9	A-NSF-C	βαρύς	guess	0.40	guess: the model chose outside the candidates
 Pro.27:3#10	A-GPM	ἀμφότερος	unsure	0.50	model: unsure
 Pro.27:4#1	A-NSM	ἀνελεήμων		0.80	
 Pro.27:4#7	A-ASM	οὐδείς		0.80	
@@ -447,7 +447,7 @@ Pro.29:42#5	N-APN	περίζωμα		0.80
 Pro.29:42#6	T-DPM	ὁ		0.80	
 Pro.29:42#7	N-DPM	Χαναναῖος		0.80	
 Pro.29:43#1	N-ASN	στόμα		0.80	
-Pro.29:43#6	ἔννομος	ADV	guess	0.40	guess: the model chose outside the candidates
+Pro.29:43#6	ADV	ἔννομος	guess	0.40	guess: the model chose outside the candidates
 Pro.29:43#9	V-AMI-3S	στέλλω	unsure	0.50	model: unsure
 Pro.29:44#6	V-API-3S	εὐφραίνω		0.80	
 Pro.29:45#2	N-NPF	διατριβή		0.80	
