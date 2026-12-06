@@ -44,7 +44,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 0.0% | 1,516 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 1516 |
 | Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | — | 10 / 7 / 55 | all | SHIPPABLE |
 | Psalms (Psa) | 34,615 | 65.2% | 4.8% | 5.4% | 24.6% | 0 | 0.8% | 0.4 | 3.5% of 426 | 99 / 42 / 146 | all | SHIPPABLE |
-| Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 5.9% | 2,615 | 0.1% | 0.3 | — | 3 / 0 / 4 | 1-7 of 29 | NOT: pending: 2615 |
+| Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 12.6% | 1,868 | 0.1% | 0.3 | — | 3 / 0 / 10 | 1-7, 15-21 of 29 | NOT: pending: 1868 |
 | Ecclesiastes (Ecc) | 4,518 | 64.9% | 3.7% | 4.6% | 16.7% | 458 | 0.1% | 0.0 | — | 0 / 1 / 2 | 1-7 of 12 | NOT: pending: 458 |
 | Song of Solomon (Sol) | 1,994 | 60.5% | 8.9% | 4.0% | 0.0% | 531 | 0.0% | 1.0 | — | 0 / 0 / 0 | none | NOT: pending: 531 |
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.7% | 0.6 | 7.5% of 333 | 84 / 18 / 84 | all | SHIPPABLE |
