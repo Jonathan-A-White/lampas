@@ -1,0 +1,178 @@
+ref	run	text	g	mark	confidence
+Pro.9:1	1	has	-		0.80
+Pro.9:1	2	a	-		0.80
+Pro.9:1	3	for	-		0.80
+Pro.9:1	4	up	-		0.80
+Pro.9:2	1	She has	-		0.80
+Pro.9:2	2	beasts;	1,3		0.80
+Pro.9:2	2	she has mingled	4		0.80
+Pro.9:2	3	a bowl,	6		0.80
+Pro.9:3	1	She has	-		0.80
+Pro.9:3	2	forth	-		0.80
+Pro.9:3	3	a	-		0.80
+Pro.9:3	4	the	-		0.80
+Pro.9:4	1	Whoso	-		0.80
+Pro.9:4	2	let him	-		0.80
+Pro.9:4	3	aside	-		0.80
+Pro.9:4	4	to them	-		0.80
+Pro.9:4	5	she	-		0.80
+Pro.9:5	1	of my	2,3		0.80
+Pro.9:5	2	I have	-		0.80
+Pro.9:5	3	for	-		0.80
+Pro.9:6	1	you⌃ may	-		0.80
+Pro.9:6	2	ever;	4,5		0.80
+Pro.9:6	3	wisdom,	-		0.80
+Pro.9:6	4	improve	-		0.80
+Pro.9:7	1	He that	0		0.80
+Pro.9:7	2	men	-		0.80
+Pro.9:7	2	shall get	3		0.80
+Pro.9:7	2	dishonor to	5		0.80
+Pro.9:7	3	he that	-		0.80
+Pro.9:7	4	an	8		0.80
+Pro.9:7	5	man	-		0.80
+Pro.9:7	5	shall disgrace	10		0.80
+Pro.9:8	1	men,	-		0.80
+Pro.9:8	2	they should	3		0.80
+Pro.9:8	3	a	-		0.80
+Pro.9:8	4	man,	-		0.80
+Pro.9:8	5	he will	-		0.80
+Pro.9:9	1	an	-		0.80
+Pro.9:9	2	to a	-		0.80
+Pro.9:9	3	man,	-		0.80
+Pro.9:9	4	he will	-		0.80
+Pro.9:9	5	wiser:	-		0.80
+Pro.9:9	5	instruct a	6		0.80
+Pro.9:9	6	man,	-		0.80
+Pro.9:9	7	he will	-		0.80
+Pro.9:9	8	more instruction.	9,10		0.80
+Pro.9:10	1	The	-		0.80
+Pro.9:10	2	of the	-		0.80
+Pro.9:10	3	is the	-		0.80
+Pro.9:10	4	of	-		0.80
+Pro.9:10	5	the	-		0.80
+Pro.9:10	6	of	-		0.80
+Pro.9:10	7	is	-		0.80
+Pro.9:10	8	to	8		0.80
+Pro.9:10	9	the	-		0.80
+Pro.9:10	10	the character of a	-		0.80
+Pro.9:10	10	sound	14		0.80
+Pro.9:11	1	in	2		0.80
+Pro.9:11	2	shall	-		0.80
+Pro.9:11	3	of your	-		0.80
+Pro.9:11	4	shall be	-		0.80
+Pro.9:11	5	to	-		0.80
+Pro.9:12	1	you	-		0.80
+Pro.9:12	2	for	-		0.80
+Pro.9:12	3	you shall also	-		0.80
+Pro.9:12	4	for your	8		0.80
+Pro.9:12	5	you should prove	11,13		0.80
+Pro.9:12	5	wicked,	12		0.80
+Pro.9:12	5	you	-		0.80
+Pro.9:12	6	will	15		0.80
+Pro.9:12	7	the	-		0.80
+Pro.9:12	8	stays himself	-		0.80
+Pro.9:12	9	falsehoods,	21		0.80
+Pro.9:12	9	attempts to rule the	-		0.80
+Pro.9:12	10	same will	-		0.80
+Pro.9:12	11	their fight:	-		0.80
+Pro.9:12	12	has	-		0.80
+Pro.9:12	13	ways of	-		0.80
+Pro.9:12	14	own	-		0.80
+Pro.9:12	15	he has caused	-		0.80
+Pro.9:12	16	of his	40		0.80
+Pro.9:12	17	husbandry	42		0.80
+Pro.9:12	17	to go	-		0.80
+Pro.9:12	18	he goes	44		0.80
+Pro.9:12	19	a	-		0.80
+Pro.9:12	20	a	-		0.80
+Pro.9:12	21	to	-		0.80
+Pro.9:12	22	he	-		0.80
+Pro.9:12	23	barrenness	57		0.80
+Pro.9:12	23	with his	-		0.80
+Pro.9:13	1	A	-		0.80
+Pro.9:13	2	modesty,	10		0.80
+Pro.9:13	2	comes	-		0.80
+Pro.9:13	3	lack	-		0.80
+Pro.9:13	3	a	-		0.80
+Pro.9:14	1	She sits at the	-		0.80
+Pro.9:14	2	of	3		0.80
+Pro.9:14	3	a	-		0.80
+Pro.9:14	4	openly	8		0.80
+Pro.9:14	5	the	-		0.80
+Pro.9:15	1	to	-		0.80
+Pro.9:15	2	by,	-		0.80
+Pro.9:15	3	to those that are going right	4		0.80
+Pro.9:15	4	ways;	6,7		0.80
+Pro.9:16	1	saying,	-		0.80
+Pro.9:16	1	Whoso	-		0.80
+Pro.9:16	2	most senseless of	3		0.80
+Pro.9:16	3	let him	-		0.80
+Pro.9:16	4	aside	-		0.80
+Pro.9:16	5	I exhort those	-		0.80
+Pro.9:16	6	lack	7		0.80
+Pro.9:16	6	prudence,	9		0.80
+Pro.9:17	1	Take and	3		0.80
+Pro.9:17	1	enjoy	2		0.80
+Pro.9:17	1	secret	1		0.80
+Pro.9:17	2	the	-		0.80
+Pro.9:17	3	of	-		0.80
+Pro.9:18	1	he	0		0.80
+Pro.9:18	2	mighty men	5		0.80
+Pro.9:18	2	die	8		0.80
+Pro.9:18	3	he falls in	-		0.80
+Pro.9:18	4	a snare of	-		0.80
+Pro.9:18	5	neither	21		0.80
+Pro.9:18	5	fix	22		0.80
+Pro.9:18	6	shall you go through strange	-		0.80
+Pro.9:18	7	do you	-		0.80
+Pro.9:18	8	strange	36		0.80
+Pro.9:18	9	of a strange fountain,	-		0.80
+Pro.9:18	10	you may	-		0.80
+Pro.9:18	11	of	-		0.80
+Pro.9:18	12	may be	-		0.80
+Pro.9:18	13	to	-		0.80
+Pro.9:2	ok	killed	0		0.80
+Pro.9:3	ok	servants,	3		0.80
+Pro.9:3	ok	loud	6		0.80
+Pro.9:3	ok	feast,	9		0.80
+Pro.9:4	ok	understanding	9		0.80
+Pro.9:6	ok	folly,	1		0.80
+Pro.9:7	ok	reproves	1		0.80
+Pro.9:10	ok	saints	6		0.80
+Pro.9:12	ok	bear	16		0.80
+Pro.9:12	ok	dry	47		0.80
+Pro.9:18	ok	for	29		0.80
+Pro.9:18	ok	not	42		0.80
+Pro.9:4	fix	Whoso is	0,1		0.80
+Pro.9:4	fix	to them that	7		0.80
+Pro.9:6	fix	improve understanding	11,14		0.80
+Pro.9:6	fix	wisdom,	9		0.80
+Pro.9:9	fix	wise	1		0.80
+Pro.9:9	fix	wiser:	4		0.80
+Pro.9:11	fix	you shall live	5		0.80
+Pro.9:11	fix	long,	4,6		0.80
+Pro.9:11	fix	to you.	9		0.80
+Pro.9:11	fix	of your	12		0.80
+Pro.9:12	fix	if you be wise	1,2,3		0.80
+Pro.9:12	fix	you shall also be wise	5,6		0.80
+Pro.9:12	fix	He that stays himself	18,19		0.80
+Pro.9:12	fix	attempts to rule the	22,23		0.80
+Pro.9:12	fix	birds in their fight:	29,30		0.80
+Pro.9:12	fix	the same will pursue	25,27,28		0.80
+Pro.9:12	fix	he has forsaken	31		0.80
+Pro.9:12	fix	the ways of	33,34		0.80
+Pro.9:12	fix	to drought,	52,53		0.80
+Pro.9:13	fix	comes to lack	4,6		0.80
+Pro.9:14	fix	a seat	7		0.80
+Pro.9:14	fix	She sits at the	0,1		0.80
+Pro.9:15	fix	to passers by,	1,2		0.80
+Pro.9:16	fix	Whoso is	0,1		0.80
+Pro.9:16	fix	I exhort those that	10		0.80
+Pro.9:18	fix	he falls in with	13		0.80
+Pro.9:18	fix	a snare of	10,11		0.80
+Pro.9:18	fix	upon her:	26,27		0.80
+Pro.9:18	fix	hasten away,	15		0.80
+Pro.9:18	fix	shall you go through strange water;	30,31,32		0.80
+Pro.9:18	fix	do you abstain from	33,37		0.80
+Pro.9:18	fix	of a strange fountain,	39,40,41		0.80
+Pro.9:18	fix	long,	45,47		0.80
