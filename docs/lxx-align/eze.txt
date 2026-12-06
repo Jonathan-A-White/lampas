@@ -18,7 +18,11 @@ Morpheus mapping: 9.
 | Ezekiel 15 | 8 | 164 | 113 | 68.9% | 45.1% | — |
 | Ezekiel 16 | 63 | 1,427 | 1,030 | 72.2% | 48.1% | — |
 | Ezekiel 17 | 24 | 570 | 411 | 72.1% | 47.7% | — |
+| Ezekiel 33 | 33 | 772 | 573 | 74.2% | 47.0% | — |
+| Ezekiel 34 | 31 | 725 | 580 | 80.0% | 53.9% | — |
+| Ezekiel 35 | 15 | 253 | 199 | 78.7% | 61.3% | — |
+| Ezekiel 36 | 38 | 871 | 659 | 75.7% | 52.6% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ezekiel | 254 | 5,896 | 4,382 | 74.3% | 50.8% | — |
+| Ezekiel | 371 | 8,517 | 6,393 | 75.1% | 51.2% | — |
