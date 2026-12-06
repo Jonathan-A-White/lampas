@@ -719,3 +719,24 @@ describe("Swete's Hosea 12 is numbered as the English Bible, and his 13 and 14 a
     for (let v = 2; v <= 10; v++) expect(hosRef(14, v), `Hosea 14:${v}`).toEqual([`hos 14:${v - 1}`]);
   });
 });
+
+// mw-u2w5klk.591: Swete's Job 10 has 21 verses and Brenton's (and the English's) 22: his 10:21 ('πρὸ τοῦ με πορευθῆναι ὅθεν οὐκ ἀναστρέψω, εἰς γῆν σκοτινὴν καὶ γνοφεράν, εἰς γῆν σκότους αἰωνίου, οὗ οὐκ ἔστιν φέγγος οὐδὲ ὁρᾷν ζωὴν βροτῶν')
+// holds the English 10:21 and 10:22, so LXX2012's 10:22 had no Greek verse to stand at. The table has no Job 10 section.
+const job = buildMaps([]);
+const JOB_COUNTS: LampasVerses = { job: [...Array<number>(9).fill(10), 22, 20] };
+const jobRef = (chapter: number, verse: number): string[] => lampasRefs('job', chapter, verse, job, JOB_COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+
+describe("Swete's Job 10:21 holds the English 10:21 and 10:22", () => {
+  it("puts Swete's Job 10:20 at the English 10:20 and his 10:21 at the English 10:21 and 10:22", () => {
+    expect(jobRef(10, 20)).toEqual(['job 10:20']);
+    expect(jobRef(10, 21)).toEqual(['job 10:21', 'job 10:22']);
+    expect(jobRef(11, 1)).toEqual(['job 11:1']);
+  });
+
+  it("stands LXX2012's Job 10:21 and 10:22 both at Swete's 10:21, and the English 10:22 too", () => {
+    expect(job.lxx2012ToGreek('job 10:20').refs).toEqual(['job 10:20']);
+    expect(job.lxx2012ToGreek('job 10:21').refs).toEqual(['job 10:21']);
+    expect(job.lxx2012ToGreek('job 10:22').refs).toEqual(['job 10:21']);
+    expect(job.toGreek('job 10:22').refs).toEqual(['job 10:21']);
+  });
+});

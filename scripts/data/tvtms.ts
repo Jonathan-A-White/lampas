@@ -307,6 +307,9 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
   // mw-u2w5klk.569: the table has no Jer.2 section either. Swete's Jeremiah 2 has 36 verses and his 2:36 ('ὅτι κατεφρόνησας σφόδρα ... καὶ αἱ χεῖρές σου ἐπὶ τῆς κεφαλῆς σου') holds the English 2:36 and 2:37 (Brenton's 2:36 and 2:37),
   // so the English 2:37 had no Greek verse
   { section: 'Jer.2:36-2:37 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Jer.2:36-37', Greek: 'Jer.2:36' } },
+  // mw-u2w5klk.591: the table has no Job.10 section. Swete's Job 10 has 21 verses and his 10:21 ('πρὸ τοῦ με πορευθῆναι ὅθεν οὐκ ἀναστρέψω ... εἰς γῆν σκότους αἰωνίου, οὗ οὐκ ἔστιν φέγγος οὐδὲ ὁρᾷν ζωὴν βροτῶν')
+  // holds the English 10:21 and 10:22 (Brenton's 10:21 and 10:22), so the English 10:22 had no Greek verse
+  { section: 'Job.10:21-10:22 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Job.10:21-22', Greek: 'Job.10:21' } },
 ];
 
 /**
@@ -509,6 +512,7 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
  * - Jos 20: Swete numbers 4-6 with no word and has the cities of refuge at 7-9, so Brenton's 20:4-6 are the Greek 20:7-9.
  * - Jos 21: Brenton's 36 (Reuben's four cities) holds the Greek 36-37 and his 37 (Gad's) the Greek 38-39, so his 38-43 are the Greek 40-45; his 40 holds the long ending the Greek 42 has.
  * mw-u2w5klk.569: Jer 2:37 (Swete's 2:36 holds Brenton's 2:36 and 2:37).
+ * mw-u2w5klk.591: Job 10:22 (Swete's 10:21 holds Brenton's 10:21 and 10:22).
  * mw-u2w5klk.552: Pro 24:23-34, 30 and 31 (Brenton numbers them as the Hebrew does, in the Greek's order) are SUPPLEMENT_ROWS' English runs again, with LXX2012's Brenton cell.
  * mw-u2w5klk.349.150, read against Swete's verses:
  * - Obad 1: LXX2012's 1:2 ('Arise you, and let us rise up against her to war') is the end of the Greek 1 (Ἀνάστητε ... εἰς πόλεμον), and its 1:3 holds the Greek 2 ('Behold, I have made you small ...') and 3 ('The pride of your heart ...'); both have 21 verses, so its 4-21 are the Greek 4-21.
@@ -583,6 +587,8 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Pro.31:10-31', 'Pro.29:28-49'],
   // mw-u2w5klk.569: Brenton's Jeremiah 2 has 37 verses and Swete 36: Swete's 2:36 holds Brenton's 2:36 and 2:37 (SUPPLEMENT_ROWS)
   ['Jer.2:37', 'Jer.2:36'],
+  // mw-u2w5klk.591: Brenton's Job 10 has 22 verses and Swete 21: Swete's 10:21 holds Brenton's 10:21 and 10:22 (SUPPLEMENT_ROWS)
+  ['Job.10:22', 'Job.10:21'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
