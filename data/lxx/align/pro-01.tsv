@@ -178,6 +178,7 @@ Pro.1:33	ok	confidence,	6		0.80
 Pro.1:33	ok	securely	9		0.80
 Pro.1:3	fix	also hard saying, and	1,2,3		0.80
 Pro.1:5	fix	wise man will be wiser,	3,4,5		0.80
+Pro.1:9	fix	chain of gold round	7,8,9		0.80
 Pro.1:12	fix	alive, as Hades would,	3,4,5		0.80
 Pro.1:13	fix	let us seize on	5		0.80
 Pro.1:13	fix	valuable property,	0,1,3,4		0.80
@@ -188,6 +189,7 @@ Pro.1:22	fix	being lovers of haughtiness,	12,13,14,15		0.80
 Pro.1:22	fix	having become ungodly	16,17		0.80
 Pro.1:22	fix	are become subject to reproofs.	-		0.80
 Pro.1:24	fix	spoke at length,	6,7		0.80
+Pro.1:24	fix	you⌃ gave no heed;	9,10		0.80
 Pro.1:25	fix	set at nothing	1,2		0.80
 Pro.1:25	fix	disregarded my reproofs;	5,7,8,9		0.80
 Pro.1:26	fix	also will laugh at	5		0.80
@@ -197,3 +199,5 @@ Pro.1:27	fix	ruin	24		0.80
 Pro.1:27	fix	your overthrow	7,9		0.80
 Pro.1:28	fix	but	13		0.80
 Pro.1:28	fix	will	6		0.80
+Pro.1:10	fix	lead you astray,	2,3		0.80
+Pro.1:15	fix	turn aside	6		0.80

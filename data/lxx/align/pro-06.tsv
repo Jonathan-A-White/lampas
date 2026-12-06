@@ -130,7 +130,7 @@ Pro.6:23	4	a	-		0.80
 Pro.6:23	5	a	-		0.80
 Pro.6:23	6	of	-		0.80
 Pro.6:23	7	also	8		0.80
-Pro.6:24	1	to	0		0.80
+Pro.6:24	1	to	-		0.80
 Pro.6:24	2	continually	-		0.80
 Pro.6:24	3	a	-		0.80
 Pro.6:24	4	the calumny of a	8		0.80
@@ -241,6 +241,7 @@ Pro.6:22	fix	you walk,	2		0.80
 Pro.6:22	fix	with you;	6,7,14		0.80
 Pro.6:22	fix	talk with you	17,18		0.80
 Pro.6:22	fix	when you wake.	9,16		0.80
+Pro.6:24	fix	to keep you continually	0,1,2		0.80
 Pro.6:25	fix	of beauty	3		0.80
 Pro.6:25	fix	be captivated with	10,11		0.80
 Pro.6:27	fix	any one	1		0.80
@@ -249,3 +250,7 @@ Pro.6:33	fix	reproach	5,7		0.80
 Pro.6:33	fix	disgrace,	3		0.80
 Pro.6:35	fix	enmity	5		0.80
 Pro.6:35	fix	neither	6,7		0.80
+Pro.6:13	fix	makes a sign	5		0.80
+Pro.6:16	fix	by reason of	9		0.80
+Pro.6:16	fix	all things which	2,3		0.80
+Pro.6:26	fix	as much as of	3		0.80

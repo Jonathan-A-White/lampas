@@ -28,7 +28,7 @@ Pro.9:7	2	men	-		0.80
 Pro.9:7	2	shall get	3		0.80
 Pro.9:7	2	dishonor to	5		0.80
 Pro.9:7	3	he that	-		0.80
-Pro.9:7	4	an	8		0.80
+Pro.9:7	4	an	-		0.80
 Pro.9:7	5	man	-		0.80
 Pro.9:7	5	shall disgrace	10		0.80
 Pro.9:8	1	men,	-		0.80
@@ -143,11 +143,12 @@ Pro.9:12	ok	bear	16		0.80
 Pro.9:12	ok	dry	47		0.80
 Pro.9:18	ok	for	29		0.80
 Pro.9:18	ok	not	42		0.80
+Pro.9:9	fix	wise	1		0.80
 Pro.9:4	fix	Whoso is	0,1		0.80
 Pro.9:4	fix	to them that	7		0.80
 Pro.9:6	fix	improve understanding	11,14		0.80
 Pro.9:6	fix	wisdom,	9		0.80
-Pro.9:9	fix	wise	1		0.80
+Pro.9:9	fix	wise man,	1		0.80
 Pro.9:9	fix	wiser:	4		0.80
 Pro.9:11	fix	you shall live	5		0.80
 Pro.9:11	fix	long,	4,6		0.80
@@ -176,3 +177,14 @@ Pro.9:18	fix	shall you go through strange water;	30,31,32		0.80
 Pro.9:18	fix	do you abstain from	33,37		0.80
 Pro.9:18	fix	of a strange fountain,	39,40,41		0.80
 Pro.9:18	fix	long,	45,47		0.80
+Pro.9:3	fix	sent forth	0		0.80
+Pro.9:4	fix	turn aside	3		0.80
+Pro.9:16	fix	turn aside	4		0.80
+Pro.9:7	fix	an ungodly man	8,9		0.80
+Pro.9:7	fix	evil men	2		0.80
+Pro.9:8	fix	evil men,	2		0.80
+Pro.9:8	fix	a wise man,	8		0.80
+Pro.9:9	fix	just man,	7		0.80
+Pro.9:12	fix	to go astray;	43		0.80
+Pro.9:12	fix	he has caused the axles	37,39		0.80
+Pro.9:12	fix	his own vineyard,	35,36		0.80

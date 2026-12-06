@@ -88,7 +88,7 @@ Pro.8:21	9	I will	-		0.80
 Pro.8:21	10	also	-		0.80
 Pro.8:21	11	recount	-		0.80
 Pro.8:21	12	things	-		0.80
-Pro.8:21	13	old.	22		0.80
+Pro.8:21	13	old.	-		0.80
 Pro.8:22	1	The	-		0.80
 Pro.8:22	2	the	-		0.80
 Pro.8:22	3	of	-		0.80
@@ -184,3 +184,7 @@ Pro.8:30	fix	that wherein he took delight;	6,7		0.80
 Pro.8:30	fix	in his presence	12,13,14		0.80
 Pro.8:30	fix	continually.	15,16,17		0.80
 Pro.8:34	fix	daily at my doors,	4,13,14,15,16,17		0.80
+Pro.8:11	fix	of equal worth	9		0.80
+Pro.8:21	fix	the things of old.	20,21,22		0.80
+Pro.8:21	fix	good things.	11		0.80
+Pro.8:26	fix	uninhabited tracks,	4		0.80
