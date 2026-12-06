@@ -586,6 +586,51 @@ describe("Swete's 1 Kings 4, 5 and 6 end at 33, 17 and 34, and every verse of th
   });
 });
 
+// mw-u2w5klk.607: Brenton's English (LXX2012) numbers 1 Kings 4 to 6 as the Hebrew does, not as Swete's Greek (above) does, and the table has no Brenton column for these sections, so lxx2012ToGreek fell back to 'same': Brenton 6:2 (the
+// house's size) stood at Swete's 6:2 (the stones), and Brenton 4:29 ('the Lord gave understanding to Solomon') at Swete's 4:29, 'Solomon rebuilt Gazer'. Read against Brenton's USFM (data/raw/lxx/eng-lxx2012/12-1KIeng-lxx2012.usfm) and Swete's verses:
+// 4:17-19 are Swete 4:19, 4:17, 4:18; the USFM range 4:24-28 is Swete 4:24; 4:29-34 are Swete 4:25-30; 5:17 (Alexandrian) is Swete 6:2 and 5:18 is 5:17; 6:1 holds Swete 6:1-5; 6:2-9 are 6:6-14 (6:3 holds 6:7-8);
+// 6:10-14 (one USFM verse) is 6:15; 6:15-18 are 6:16-18; 6:19-36 follow the English rows above.
+describe("Brenton's 1 Kings 4 to 6 stand at the Swete verses their words are", () => {
+  const brenton = buildMaps([]);
+  const at = (ref: string): string[] => brenton.lxx2012ToGreek(ref).refs;
+  const BRENTON_KINGS: Readonly<Record<string, readonly string[]>> = {
+    '4:16': ['4:16'], '4:17': ['4:19'], '4:18': ['4:17'], '4:19': ['4:18'],
+    '4:20': ['4:20'], '4:21': ['4:21'], '4:22': ['4:22'], '4:23': ['4:23'], '4:24': ['4:24'], '4:25': ['4:24'], '4:26': ['4:24'], '4:27': ['4:24'], '4:28': ['4:24'],
+    '4:29': ['4:25'], '4:30': ['4:26'], '4:31': ['4:27'], '4:32': ['4:28'], '4:33': ['4:29'], '4:34': ['4:30'],
+    '5:16': ['5:16'], '5:17': ['6:2'], '5:18': ['5:17'],
+    '6:1': ['6:1', '6:2', '6:3', '6:4', '6:5'], '6:2': ['6:6'], '6:3': ['6:7', '6:8'], '6:4': ['6:9'], '6:5': ['6:10'], '6:6': ['6:11'], '6:7': ['6:12'], '6:8': ['6:13'], '6:9': ['6:14'],
+    '6:10': ['6:15'], '6:11': ['6:15'], '6:12': ['6:15'], '6:13': ['6:15'], '6:14': ['6:15'], '6:15': ['6:16'], '6:16': ['6:17'], '6:17': ['6:18'], '6:18': ['6:18'], '6:19': ['6:18'],
+    '6:20': ['6:19', '6:20'], '6:21': ['6:21'], '6:22': ['6:21'], '6:23': ['6:22'], '6:24': ['6:23'], '6:25': ['6:24'], '6:26': ['6:25'], '6:27': ['6:26'], '6:28': ['6:27'], '6:29': ['6:28'], '6:30': ['6:29'],
+    '6:31': ['6:30'], '6:32': ['6:31'], '6:33': ['6:31'], '6:34': ['6:32'], '6:35': ['6:33'], '6:36': ['6:34'],
+  };
+
+  it("puts Brenton 6:2 (the house's size) at Swete 6:6 and Brenton 4:29 (the Lord gave Solomon understanding) at Swete 4:25", () => {
+    expect(at('1ki 6:2')).toEqual(['1ki 6:6']);
+    expect(at('1ki 4:29')).toEqual(['1ki 4:25']);
+  });
+
+  it('puts every verse of Brenton 4 to 6 at the Swete verse(s) it is', () => {
+    for (const [key, want] of Object.entries(BRENTON_KINGS)) expect(at(`1ki ${key}`).map((r) => r.slice(4)).sort(), `Brenton 1 Kings ${key}`).toEqual([...want].sort());
+  });
+
+  it("leaves no Brenton verse of chapters 4 to 6 at a Swete verse past the end of its chapter (33, 17 and 34 verses)", () => {
+    const last: Record<number, number> = { 4: 33, 5: 17, 6: 34 };
+    for (const c of [4, 5, 6]) {
+      for (let v = 1; v <= (c === 4 ? 34 : c === 5 ? 18 : 36); v++) {
+        for (const r of at(`1ki ${c}:${v}`)) {
+          const [, chapter, verse] = /^1ki (\d+):(\d+)$/.exec(r) as RegExpExecArray;
+          expect(Number(verse), `Brenton ${c}:${v} at ${r}`).toBeLessThanOrEqual(last[Number(chapter)] ?? Infinity);
+        }
+      }
+    }
+  });
+
+  it('leaves Brenton 1 Kings 1 to 3 and 7 on their own numbers', () => {
+    expect(at('1ki 3:1')).toEqual(['1ki 3:1']);
+    expect(at('1ki 7:1')).toEqual(['1ki 7:1']);
+  });
+});
+
 // mw-u2w5klk.569 (folds .564, .565, .566; all found by .549): Swete's Jeremiah, read verse by verse against Brenton's English and the English Bible (the Laptop's data/raw, his versification and words).
 // The table's Greek column is Rahlfs' for Jeremiah 25-51 and Swete follows it, in the Greek's order (Elam 25:14-19, Egypt 26, the Philistines and Edom 29, Ammon, Kedar and Damascus 30, then 31-51 the English 30-51 less the rest), except where it is
 // not Swete's number:

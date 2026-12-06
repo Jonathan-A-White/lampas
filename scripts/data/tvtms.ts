@@ -606,6 +606,34 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Hag.1:15', 'Hag.2:1'],
   ['Hag.2:2', 'Hag.2:1'],
   ['Hag.2:3-24', 'Hag.2:2-23'],
+  // mw-u2w5klk.607: Brenton's 1 Kings 4 to 6 keep the Hebrew's numbers where Swete's 33, 17 and 34 verses follow the Greek (SWETE_GREEK_CELLS, SWETE_GREEK_ROWS), and the table has no Brenton column for these sections. Read against Brenton's USFM and Swete's verses:
+  // 4:17-19 are Swete 4:19, 4:17, 4:18 and the USFM range 4:24-28 (the English 4:24) is Swete 4:24, so 4:29-34 are Swete 4:25-30 (Swete's 4:31-33, 'Solomon took Pharao's daughter', end Brenton's 4:34 as unnumbered text);
+  // 5:17 (the Alexandrian addition) is Swete 6:2 and 5:18 Swete 5:17; 6:1 holds Swete 6:1-5 (its unnumbered paragraphs 17) and 18) are the English 5:17-18 and 6:37-38); 6:2-9 are Swete 6:6-14 (6:3 holds 6:7-8, 'and he built the house and finished it'),
+  // the USFM verse 6:10-14 is Swete 6:15 and 6:15-36 follow the English numbers of SWETE_GREEK_ROWS (6:17-18, 6:21-22 and 6:31-33 are USFM ranges, 6:31 holding 6:30 and 6:32-33 Swete's 6:31)
+  ['1Ki.4:17', '1Ki.4:19'],
+  ['1Ki.4:18', '1Ki.4:17'],
+  ['1Ki.4:19', '1Ki.4:18'],
+  ['1Ki.4:24-28', '1Ki.4:24'],
+  ['1Ki.4:29-34', '1Ki.4:25-30'],
+  ['1Ki.5:17', '1Ki.6:2'],
+  ['1Ki.5:18', '1Ki.5:17'],
+  ['1Ki.6:1', '1Ki.6:1-5'],
+  ['1Ki.6:2', '1Ki.6:6'],
+  ['1Ki.6:3', '1Ki.6:7-8'],
+  ['1Ki.6:4-9', '1Ki.6:9-14'],
+  ['1Ki.6:10-14', '1Ki.6:15'],
+  ['1Ki.6:15', '1Ki.6:16'],
+  ['1Ki.6:16', '1Ki.6:17'],
+  ['1Ki.6:17-18', '1Ki.6:18'],
+  ['1Ki.6:19', '1Ki.6:18'],
+  ['1Ki.6:20', '1Ki.6:19-20'],
+  ['1Ki.6:21-22', '1Ki.6:21'],
+  ['1Ki.6:23-30', '1Ki.6:22-29'],
+  ['1Ki.6:31', '1Ki.6:30'],
+  ['1Ki.6:32-33', '1Ki.6:31'],
+  ['1Ki.6:34', '1Ki.6:32'],
+  ['1Ki.6:35', '1Ki.6:33'],
+  ['1Ki.6:36', '1Ki.6:34'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
