@@ -14,7 +14,14 @@ Morpheus mapping: 9.
 | Proverbs 5 | 23 | 302 | 213 | 70.5% | 43.0% | — |
 | Proverbs 6 | 35 | 486 | 341 | 70.2% | 48.1% | — |
 | Proverbs 7 | 27 | 326 | 226 | 69.3% | 42.6% | — |
+| Proverbs 8 | 36 | 417 | 297 | 71.2% | 44.1% | — |
+| Proverbs 9 | 18 | 298 | 223 | 74.8% | 47.7% | — |
+| Proverbs 10 | 32 | 314 | 247 | 78.7% | 53.5% | — |
+| Proverbs 11 | 31 | 321 | 223 | 69.5% | 41.4% | — |
+| Proverbs 12 | 28 | 319 | 233 | 73.0% | 40.8% | — |
+| Proverbs 13 | 25 | 295 | 203 | 68.8% | 41.4% | — |
+| Proverbs 14 | 35 | 375 | 282 | 75.2% | 42.7% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Proverbs | 202 | 2,541 | 1,822 | 71.7% | 46.4% | — |
+| Proverbs | 407 | 4,880 | 3,530 | 72.3% | 45.4% | — |
