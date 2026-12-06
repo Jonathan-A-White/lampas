@@ -52,7 +52,8 @@ describe("an adjective's masculine beside the neuter (mw-u2w5klk.485)", () => {
   });
 
   it('adds nothing for a form that is not the lemma\'s stem and an ending, a lemma that is no adjective in -ος or -ων, nor a noun', () => {
-    expect(names(listed('λόγον', [cand('καθαρός', 'A-ASN')]))).toEqual([nfc('καθαρός A-ASN')]);
+    // no masculine, and no other lemma: the neuter's own nominative and vocative, which are its accusative's form (mw-u2w5klk.630), are all it gets
+    expect(names(listed('λόγον', [cand('καθαρός', 'A-ASN')]))).toEqual([nfc('καθαρός A-ASN'), nfc('καθαρός A-NSN'), nfc('καθαρός A-VSN')]);
     expect(names(listed('λόγον', [cand('λόγος', 'N-ASM')]))).toEqual([nfc('λόγος N-ASM')]);
     expect(names(listed('ἀληθές', [cand('ἀληθής', 'A-ASN')]))).not.toContain(nfc('ἀληθής A-ASM'));
   });

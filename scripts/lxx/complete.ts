@@ -46,6 +46,10 @@
 //      with TBESG's own lemma and the -C parsing (Job.20:10#5 ἥττονες is ἥσσων A-NPM-C); and the neuter plural of τίνα and τινά (`shapeReadings`: Job.23:5#9 lacked I-APN).
 //  14. σός where the word has no σός candidate (story mw-u2w5klk.590; `shapeReadings`, after rule 11): σῶν, σὴ, σῆς are no TAGNT row, so rule 11 had nothing to widen and the model's σός was a guess; a lower-case form that is σ- and an ending
 //      of the adjective is offered each reading its ending has, but for the short pronouns (σου, σοι, σε). ἐμοί joins `SHORT_PRONOUNS` too: Swete's ἑμοί (Psa.27:1#13) is no TAGNT row.
+//  15. the noun forms the layers left out (story mw-u2w5klk.630, a fold of .617, .468, .628, .629, .434): the cases a neuter shares (`nominalTwinReadings`, run last, in `withNominalTwins`: a reading in one of its nominative, accusative and
+//      vocative has the other two, a plural vocative its nominative, a participle in -μενον its masculine accusative's neuter and one in -ντα or -οτα the neuter plural; its twins go with the reading they are made of when the
+//      junk judge hides one); the dative plural of a noun in -μα TBESG lacks (`maLemmas`), of a stem in -ντ- or -ν- (ἐλέφανσιν, ἄρνασι) and of μάστιξ spelled -γξιν (`dativePluralLemmas`, in `nominalEndingReadings`); the accusative of a
+//      noun in -σις whose TBESG row has no part of speech or a wrong one (`nominalGender`) and of one TBESG lacks in -τασιν, -βασιν or -φρασιν; and Μαδιάν written feminine (`SEPTUAGINT_FEMININE`).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -98,8 +102,8 @@ export const VIA_DICTIONARY = 'the dictionary lemma of the verb: TAGNT writes th
 export const VIA_JOINED = 'a compound Morpheus writes with a hyphen, joined as the lexicon has it';
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
 
-/** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3). By bare letters. */
-export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος'].map(bareOf));
+/** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3), and the name Μαδιάν the land, ἡ Μαδιάν (Jdg 6:16, 7:2). By bare letters. */
+export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν'].map(bareOf));
 
 /** The lemmas whose possessive TAGNT code (S-1SGSN) stands for the personal pronoun too (P-1GS): ἐγώ and σύ. By NFC lemma. */
 export const PERSONAL_PRONOUNS: ReadonlySet<string> = new Set(['ἐγώ', 'σύ'].map((l) => l.normalize('NFC')));
@@ -441,11 +445,71 @@ const SECOND_AORIST_IMPERATIVE: ReadonlyArray<readonly [string, string]> = [
 const SECOND_AORIST_IMPERATIVE_ES: ReadonlyArray<string> = ['σχ'];
 
 /**
+ * The gender a TBESG row gives a noun for the dative plural and the accusative of -σις: its own ('G:N-F'), or, for a row that gives no part of speech or a wrong one ('G:V' on ἀνθομολόγησις, 'G:N' on ἔγκτησις,
+ * '' on ῥῦσις and on γένημα; story mw-u2w5klk.630), the one its ending says: a noun in -μα is neuter, a noun in -σις feminine.
+ */
+function nominalGender(entry: LexEntry): 'M' | 'F' | 'N' | undefined {
+  const given = /N-([MFN])/.exec(entry.pos)?.[1];
+  if (given) return given as 'M' | 'F' | 'N';
+  if (!/^(G:[NV])?$/.test(entry.pos)) return undefined;
+  const lemma = bareOf(entry.lemma);
+  if (/μα$/.test(lemma) && !isVerbEntry(entry)) return 'N';
+  return /σισ$/.test(lemma) ? 'F' : undefined;
+}
+
+/** A noun in -σις whose TBESG row calls it masculine (ἄπωσις, ἀμφίασις): feminine all the same. */
+const sisNoun = (entry: LexEntry): boolean => /σισ$/.test(bareOf(entry.lemma)) && /^G:N-M$/.test(entry.pos);
+
+/** A form's own accent without the one a following enclitic gives it (κατάστασίν, Wis.12:12#25: κατάστασις, not κατάστασίς): where a form has two accents, the last goes. */
+function withoutEncliticAccent(form: string): string {
+  const nfd = [...form.normalize('NFD')];
+  const accents = nfd.flatMap((ch, i) => (/[\u0300\u0301\u0342]/u.test(ch) ? [i] : []));
+  if (accents.length >= 2) nfd.splice(accents[accents.length - 1], 1);
+  return nfd.join('').normalize('NFC');
+}
+
+/**
+ * The lemma a dative plural in -μασιν of a noun TBESG lacks can have (story mw-u2w5klk.630: ὀλισθρήμασιν, χρώμασιν, ψεύμασιν): the form without its -σιν, with the accent a nominative in -μα carries. The dative's accent is
+ * the genitive's, on the syllable before the -μα; the nominative's is the antepenult's where it has three syllables (ἐπιχείρημα, ὀλίσθημα, δαπάνημα, λεύκωμα, χρύσωμα) and the penult's, a circumflex where
+ * its vowel is long, where it has two (χρῶμα, ψεῦμα, ῥῆμα). The accent is a guess from the ending alone, the one reading a word with no candidate can have.
+ */
+function maLemmas(form: string): string[] {
+  const letters = form.normalize('NFD').replace(/[\u0300\u0301\u0342]/gu, '').replace(/[σς]ιν?$/u, '');
+  const chars = [...letters];
+  const isMark = (ch: string): boolean => /\p{M}/u.test(ch);
+  // the nuclei: each vowel, a diphthong as one; `at` is the character that carries the accent
+  const nuclei: Array<{ at: number; long: boolean }> = [];
+  for (let i = 0; i < chars.length; i++) {
+    if (!/[αεηιουω]/u.test(chars[i])) continue;
+    const marks = (from: number): string => { let m = ''; for (let k = from + 1; k < chars.length && isMark(chars[k]); k++) m += chars[k]; return m; };
+    let j = i + 1;
+    while (j < chars.length && isMark(chars[j])) j++;
+    if (j < chars.length && /[αεηιουω]/u.test(chars[j]) && ['αι', 'ει', 'οι', 'υι', 'αυ', 'ευ', 'ου', 'ηυ', 'ωυ'].includes(chars[i] + chars[j]) && !marks(j).includes('\u0308')) {
+      nuclei.push({ at: j, long: true });
+      i = j;
+    } else nuclei.push({ at: i, long: 'ηω'.includes(chars[i]) || marks(i).includes('\u0345') });
+  }
+  const n = nuclei.length;
+  if (n < 2) return [];
+  const accented = (k: number, mark: string): string => {
+    const out = [...chars];
+    out[nuclei[k].at] += mark;
+    return out.join('').normalize('NFC');
+  };
+  return [n >= 3 ? accented(n - 3, '\u0301') : accented(n - 2, nuclei[n - 2].long ? '\u0342' : '\u0301')];
+}
+
+/**
  * The lemmas (bare) a dative plural in -σι(ν) or -ξι(ν) can be of, from its form without the -ι(ν): the nominative of a stem in -κ-, -γ-, -χ-, -π-, -β- or -φ- (σάρξ), -ων, -ον and -ους (ἀνελεήμων, τετράπους),
  * -ην, -ις, -ος, -ης, -υς, -ηρ (ποιμέσιν, πόλεσιν, ἔθνεσιν, πήχεσιν), -μα (σώμασιν) and -ευς (βασιλεῦσιν); and of a stem that drops its vowel (story mw-u2w5klk.499): θυγατράσιν, μητράσιν and
  * ἀνδράσιν are -τηρ and -νηρ (the -ρα- is the stem's -ερ- or -ηρ- gone), and a stem in -ηρ keeps its η before the σ (μυκτῆρσιν).
  */
 function dativePluralLemmas(s: string): string[] {
+  // a stem in -γ- written -γξιν (μάστιγξιν of μάστιξ), and a stem in -ντ- or -ν- that keeps its ν before the σ (ἐλέφανσιν of ἐλέφας, λέοντσιν; story mw-u2w5klk.630): the ν goes and the rest is a dative plural of its own
+  if (/γξ$/.test(s)) return [s, `${s.slice(0, -2)}ξ`];
+  if (/[αο]νσ$/.test(s) && s.length > 4) return dativePluralLemmas(`${s.slice(0, -2)}σ`);
+  // ἀρήν, whose stem is ἀρν-: ἄρνασι
+  if (/ρνασ$/.test(s)) return [`${s.slice(0, -4)}ρην`];
   if (/[ξψ]$/.test(s)) return [s];
   if (s.endsWith('οσ')) return ['ων', 'ον', 'ουσ'].map((e) => `${s.slice(0, -2)}${e}`);
   if (s.endsWith('εσ')) return ['ην', 'ισ', 'οσ', 'ησ', 'υσ', 'ηρ'].map((e) => `${s.slice(0, -2)}${e}`);
@@ -470,26 +534,37 @@ function dativePluralLemmas(s: string): string[] {
  */
 function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: string | undefined, morph: string) => void, alone?: string): void {
   const dative = /^(.*[σξψ])ιν?$/.exec(bare);
+  let datived = false;
   if (dative) {
     for (const lemma of dativePluralLemmas(dative[1])) {
       for (const entry of lexicon.get(lemma) ?? []) {
-        if (entry.pos.includes('N-')) {
-          const gender = /N-([MFN])/.exec(entry.pos)?.[1];
-          if (gender) offer(entry.lemma, `N-DP${gender}`);
+        const gender = nominalGender(entry);
+        if (gender) {
+          offer(entry.lemma, `N-DP${gender}`);
+          datived = true;
         } else if (/(^|[ /])G:A\b/.test(entry.pos)) {
           for (const gender of 'MN') offer(entry.lemma, `A-DP${gender}`);
           if (entry.twoEnding || /ησ$/.test(lemma)) offer(entry.lemma, 'A-DPF');
+          datived = true;
         }
       }
     }
+    // a noun in -μα TBESG lacks (ὀλισθρήμασιν, χρώμασιν, ψεύμασιν; story mw-u2w5klk.630) is read from the form alone when the word has no candidate: the lemma is the form without its -σιν, in the accents it can have
+    if (alone && !datived && /μασιν?$/.test(bare) && bare.length > 6 && !isCapital(alone)) for (const lemma of maLemmas(alone)) offer(lemma, 'N-DPN');
   }
   // the accusative singular of a noun in -σις (ἔκθεσιν, ἐπικράτησιν, ἐκλύτρωσιν): the lemma is the form with its -ν as a -ς
   if (/[εηωα]σιν$/.test(bare)) {
     const entries = lexicon.get(`${bare.slice(0, -1)}σ`) ?? [];
-    for (const entry of entries) if (/N-F/.test(entry.pos) && /ις$/.test(entry.lemma)) offer(entry.lemma, 'N-ASF');
+    // a row with no part of speech, or a wrong one (ἀνθομολόγησις 'G:V'), counts for a word with no candidate and for a form in -ησιν or -εσιν: in -ωσιν and -ασιν it may be a verb's (ζῶσιν)
+    for (const entry of entries) {
+      const own = /N-F/.test(entry.pos);
+      if (/ις$/.test(entry.lemma) && (own || ((nominalGender(entry) === 'F' || sisNoun(entry)) && (alone || /[εη]σιν$/.test(bare))))) offer(entry.lemma, 'N-ASF');
+    }
     // a noun TBESG lacks (ἐπικράτησιν, ἔκθεσιν; story mw-u2w5klk.553) is read from the form alone (`alone`, the form in its own spelling) when the word has no candidate, in -ησιν and -εσιν only: a form in -ωσιν
-    // is a verb's subjunctive as often (λύωσιν), in -ασιν a perfect's third plural or a dative plural, and a capital is a name
-    if (alone && entries.length === 0 && /[εη]σιν$/.test(bare) && bare.length > 6 && !isCapital(alone) && alone.normalize('NFC').endsWith('ν')) offer(`${alone.normalize('NFC').slice(0, -1)}ς`, 'N-ASF');
+    // is a verb's subjunctive as often (λύωσιν), in -ασιν a perfect's third plural or a dative plural, and a capital is a name. In -τασιν, -βασιν and -φρασιν (κατάστασιν, πρόσβασιν, μετάφρασιν) it is a noun
+    // with its accent not on the α (a perfect's third plural is accented before the -κασιν, -νασιν; story mw-u2w5klk.630)
+    const noun = /[εη]σιν$/.test(bare) || (/(τ|β|φρ)ασιν$/.test(bare) && !/α[\u0300\u0301\u0342]σι/u.test(alone?.normalize('NFD') ?? ''));
+    if (alone && entries.length === 0 && noun && bare.length > 6 && !isCapital(alone) && alone.normalize('NFC').endsWith('ν')) offer(`${withoutEncliticAccent(alone.normalize('NFC').slice(0, -1))}ς`, 'N-ASF');
   }
   // the plural of a comparative in -ων (ἥττονες, ἥσσονας, κρείττονες, πλείονες, ἥττους): the lemma with its -σσ- or -ττ-, the parsing a comparative's -C
   for (const [ending, codes] of ON_ADJECTIVE_ENDINGS) {
@@ -1118,8 +1193,8 @@ export function completeReadings(
       const leads = (c: WordCandidate): boolean => c.morph === 'V-2AAI-3P' || (c.source === 'morpheus' && c.morph === 'V-AAI-3P');
       if (candidates.some(leads)) candidates.splice(0, candidates.length, ...candidates.filter(leads), ...candidates.filter((c) => !leads(c)));
     }
-    if (!parser) return junkReadings(changed(word, personal(candidates)), form);
-    return junkReadings(madeUp(withParadigm(word, personal(candidates), formOf(word.ref), parser), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
+    if (!parser) return junkReadings(withNominalTwins(changed(word, personal(candidates)), form), form);
+    return junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
   });
 }
 
@@ -1151,6 +1226,13 @@ const FINAL_LETTERS: Readonly<Record<string, RegExp>> = {
   NPN: /[αη]$/, VPN: /[αη]$/, APN: /[αη]$/, GPN: /ν$/, DPN: /[σιν]$/,
 };
 
+/** Whether two readings are the cases of one neuter's one form: the same lemma and parsing but for the case, which is in each the nominative, the accusative or the vocative of a neuter. */
+function neuterSisters(a: WordCandidate, b: WordCandidate): boolean {
+  const x = cngOf(a.morph);
+  const y = cngOf(b.morph);
+  return a.lemma === b.lemma && x !== undefined && y !== undefined && x !== y && x[2] === 'N' && y[2] === 'N' && x[1] === y[1] && 'NAV'.includes(x[0]) && 'NAV'.includes(y[0]) && withCng(a.morph, y) === b.morph;
+}
+
 /** The readings a twin (one the listing made of another: VIA_VOCATIVE, VIA_NOMINATIVE, VIA_NEUTER_PLURAL, VIA_FEMININE_PLURAL, VIA_TWO_ENDING, VIA_INDECLINABLE) is made of; undefined for any other reading. */
 function twinBases(c: WordCandidate): string[] | undefined {
   const cng = cngOf(c.morph);
@@ -1163,6 +1245,8 @@ function twinBases(c: WordCandidate): string[] | undefined {
     case VIA_TWO_ENDING: return [withCng(c.morph, `${cng.slice(0, 2)}M`)];
     // every case an indeclinable noun has is made of a genitive or a dative of its gender
     case VIA_INDECLINABLE: return [`N-GS${cng[2]}`, `N-DS${cng[2]}`];
+    // a neuter's other cases (nominalTwinReadings), a plural vocative's nominative's base: the vocative
+    case VIA_NOMINAL_TWIN: return cng[2] === 'N' ? [...'NAV'].filter((k) => k !== cng[0]).map((k) => withCng(c.morph, `${k}${cng.slice(1)}`)) : [withCng(c.morph, `V${cng.slice(1)}`)];
     default: return undefined;
   }
 }
@@ -1202,7 +1286,9 @@ export function junkReadings(word: PendingWord, form: string, lexicon?: Lexicon)
     const prune = (): void => {
       for (const t of word.candidates) {
         const bases = off(t) || !t.beside || t.source ? undefined : twinBases(t);
-        if (bases && !word.candidates.some((c) => !off(c) && c.lemma === t.lemma && bases.includes(c.morph))) hide.add(t);
+        // a neuter's twins are made of the readings the word had, not of each other (nominalTwinReadings): one made of a reading hidden is hidden with it
+        const twin = t.via?.[0] === VIA_NOMINAL_TWIN;
+        if (bases && !word.candidates.some((c) => !off(c) && c.lemma === t.lemma && bases.includes(c.morph) && !(twin && c.via?.[0] === VIA_NOMINAL_TWIN))) hide.add(t);
       }
     };
     // at most MAX_NO_ENDING of the rules' readings, the best supported first; and, for a word with nothing else to read (no other lemma's, not Morpheus's of another), at most that many listed in all
@@ -1213,7 +1299,9 @@ export function junkReadings(word: PendingWord, form: string, lexicon?: Lexicon)
     for (let keep = Math.min(fitting.length, MAX_NO_ENDING); keep >= 1; keep--) {
       hide.clear();
       base.forEach((c) => hide.add(c));
-      fitting.slice(keep).forEach((c) => hide.add(c));
+      // the cases of a neuter are one form: a reading kept keeps its sisters (ἀκατασκεύαστος A-ASN and its A-NSN, A-VSN), so the twin guard sees them together (story mw-u2w5klk.630)
+      const kept = fitting.slice(0, keep);
+      fitting.slice(keep).filter((c) => !kept.some((k) => neuterSisters(k, c))).forEach((c) => hide.add(c));
       prune();
       if (!alone || word.candidates.filter((c) => !off(c)).length <= MAX_NO_ENDING) break;
     }
@@ -1712,6 +1800,50 @@ export function numeralReadings(form: string): Array<{ lemma: string; morph: str
 
 const changed = (word: PendingWord, candidates: WordCandidate[]): PendingWord =>
   candidates.length === word.candidates.length && candidates.every((c, i) => c === word.candidates[i]) ? word : { ...word, candidates, notes: [...word.notes, NOTE_COMPLETED] };
+
+export const VIA_NOMINAL_TWIN = 'the same form: the nominative, accusative and vocative of a neuter are one, and a plural vocative is the nominative';
+
+/**
+ * THE rule for the cases a form shares (story mw-u2w5klk.630, a fold of .617, .468 and the twin guard of mw-u2w5klk.540): a neuter's nominative, accusative and vocative, in the singular and in the plural, are
+ * one form, so a noun, an adjective or a participle read in one of them is read in the other two with the same lemma (ἀνυπόστατον's accusative has its nominative, γενόμενον's accusative its nominative: Ecc.3:15#2),
+ * and a plural vocative of a masculine or feminine has its nominative; not where another lemma's candidate already has that parsing (the lemma-less row would be ambiguous). The layers' rules each offered one case; this is the one place that completes them,
+ * run last on every candidate there is. A participle has no vocative asked of it, but its masculine accusative in -μενον has the neuter's accusative and nominative, and one in -ντα or -οτα the neuter plural's (`bare` is the form's letters). `candidates` are the word's readings (a `hidden` one is no reading); the result is what they lack.
+ */
+export function nominalTwinReadings(candidates: readonly WordCandidate[], bare = ''): Array<{ lemma: string; morph: string }> {
+  const live = candidates.filter((c) => !c.hidden);
+  const have = new Set(live.map((c) => `${c.lemma}|${c.morph}`));
+  const parsings = new Set(live.map((c) => c.morph));
+  const add: Array<{ lemma: string; morph: string }> = [];
+  const need = (lemma: string, morph: string): void => {
+    // as with the vocative and the nominative beside it (completeReadings), a parsing another lemma's candidate already has is not offered again: the listing's lemma-less row would be ambiguous
+    if (have.has(`${lemma}|${morph}`) || parsings.has(morph)) return;
+    have.add(`${lemma}|${morph}`);
+    parsings.add(morph);
+    add.push({ lemma, morph });
+  };
+  for (const c of live) {
+    const cng = cngOf(c.morph);
+    // a participle (V-2ADP-ASN) and not an infinitive (V-2APN, which cngOf reads as an accusative plural neuter)
+    const participle = /^V-[^-]*P-/.test(c.morph);
+    if (!cng || !(/^[NA]-/.test(c.morph) || participle)) continue;
+    const [kase, number, gender] = cng;
+    const cases = participle ? 'NA' : 'NAV';
+    if (gender === 'N' && cases.includes(kase)) for (const other of cases) if (other !== kase) need(c.lemma, withCng(c.morph, `${other}${number}N`));
+    if (kase === 'V' && number === 'P' && gender !== 'N' && !participle) need(c.lemma, withCng(c.morph, `N${number}${gender}`));
+    // the masculine accusative of a participle is the neuter's too, in the one form (`bare`, the form's letters): -μενον (κινούμενον, γενόμενον) is the neuter singular, -ντα and -οτα (ὑπάρχοντα, γεγονότα) the neuter plural
+    if (participle && kase === 'A' && number === 'S' && gender === 'M') {
+      if (/μενον$/.test(bare)) for (const other of 'AN') need(c.lemma, withCng(c.morph, `${other}SN`));
+      if (/(ντα|οτα)$/.test(bare)) for (const other of 'AN') need(c.lemma, withCng(c.morph, `${other}PN`));
+    }
+  }
+  return add;
+}
+
+/** The word with the readings its own cases imply (`nominalTwinReadings`) beside its candidates. */
+function withNominalTwins(word: PendingWord, form: string): PendingWord {
+  const add = nominalTwinReadings(word.candidates, bareOf(form));
+  return add.length === 0 ? word : changed(word, [...word.candidates, ...add.map((a) => beside(a.lemma, a.morph, VIA_NOMINAL_TWIN))]);
+}
 
 /** The word with the paradigm readings (`paradigmReadings`) beside its `candidates`, the invented lemmas the infinitive replaces left out; a word that had none and gains one is no longer 'no candidate'. */
 function withParadigm(word: PendingWord, candidates: WordCandidate[], form: string, parser: Pick<Parser, 'lexicon'>): PendingWord {

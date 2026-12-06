@@ -43,6 +43,7 @@ describe('the possessive adjective in every gender and number its form has (mw-u
   it('adds nothing for a form that is not the lemma\'s stem and an ending, nor for another lemma, nor for a code that is not a possessive', () => {
     expect(names(listed('λόγον', [cand('σός', 'S-2SASN')]))).toEqual([nfc('σός S-2SASN')]);
     expect(names(listed('ἐμοῦ', [cand('ἐγώ', 'P-1GS')]))).toEqual([nfc('ἐγώ P-1GS')]);
-    expect(names(listed('σόν', [cand('σός', 'A-ASN')]))).toEqual([nfc('σός A-ASN')]);
+    // the neuter's nominative and vocative are its accusative's form (mw-u2w5klk.630); no masculine, no other code
+    expect(names(listed('σόν', [cand('σός', 'A-ASN')]))).toEqual([nfc('σός A-ASN'), nfc('σός A-NSN'), nfc('σός A-VSN')]);
   });
 });

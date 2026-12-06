@@ -966,8 +966,8 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       );
       expect(shown(got[0])).toEqual(['ἄστρον N-NPN', 'ἄστρον N-APN', 'ἄστρον N-VPN+']);
       expect(shown(got[1])).toEqual(['ἡμέρα N-NPF', 'ἡμέρα N-VPF+']);
-      expect(shown(got[2])).toEqual(['ὑψηλός A-NPN', 'ὑψηλός A-VPN']);
-      expect(shown(got[3])).toEqual(['σκεῦος N-NSN', 'σκεῦος N-VSN+']);
+      expect(shown(got[2])).toEqual(['ὑψηλός A-NPN', 'ὑψηλός A-VPN', 'ὑψηλός A-APN+']);
+      expect(shown(got[3])).toEqual(['σκεῦος N-NSN', 'σκεῦος N-VSN+', 'σκεῦος N-ASN+']);
       // a masculine singular has a vocative of its own, and not the nominative’s
       expect(shown(got[4])).toEqual(['λόγος N-NSM']);
       expect(shown(got[5])).toEqual(['ὁ T-NPN', 'τις X-NPN', 'ὁ T-VPN+', 'τις X-VPN+']);

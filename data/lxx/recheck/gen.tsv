@@ -81,7 +81,7 @@ Gen.18:7#8	V-2AAI-3P	λαμβάνω	unsure	0.50	model: unsure
 Gen.18:7#21	P-ASN	αὐτός		0.80	
 Gen.18:11#8	V-IAI-3S	ἐκλείπω		0.80	
 Gen.18:15#6	V-AAI-1S	γελάω		0.80	
-Gen.18:22#8	N-APN	Σόδομα	guess	0.40	guess: the model chose outside the candidates
+Gen.18:22#8	N-APN	Σόδομα		0.80	
 Gen.18:28#3	V-APS-3P	ἐλαττονόω		0.80	
 Gen.18:28#8	V-FAI-2S	ἀπολλύω		0.80	
 Gen.18:31#20	T-GPM	ὁ		0.80	

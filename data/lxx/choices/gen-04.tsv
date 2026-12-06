@@ -98,7 +98,7 @@ Gen.18:21#8	P-GPM	αὐτός		0.80
 Gen.18:21#13	V-PPI-3P	συντελέω		0.80	
 Gen.18:22#2	V-AAP-NPM	ἀποστρέφω		0.80	
 Gen.18:22#6	V-2AAI-3P	ἔρχομαι		0.80	
-Gen.18:22#8	N-APN	Σόδομα	guess	0.40	guess: the model chose outside the candidates
+Gen.18:22#8	N-APN	Σόδομα		0.80	
 Gen.18:22#9	N-NSM	Ἀβραάμ		0.80	
 Gen.18:22#13	PREP	ἐναντίον		0.80	
 Gen.18:23#3	N-NSM	Ἀβραάμ		0.80	
@@ -134,7 +134,7 @@ Gen.18:33#10	N-NSM	Ἀβραάμ		0.80
 Gen.18:33#11	V-AAI-3S	ἀποστρέφω		0.80	
 Gen.18:33#15	P-GSM	αὐτός		0.80	
 Gen.19:1#1	V-2AAI-3P	ἔρχομαι		0.80	
-Gen.19:1#7	N-APN	Σόδομα	guess	0.40	guess: the model chose outside the candidates
+Gen.19:1#7	N-APN	Σόδομα		0.80	
 Gen.19:1#9	N-NSM	Λώτ		0.80	
 Gen.19:1#18	N-NSM	Λώτ		0.80	
 Gen.19:1#22	P-DPM	αὐτός		0.80	
@@ -254,7 +254,7 @@ Gen.19:22#20	N-ASN	ὄνομα		0.80
 Gen.19:22#24	N-ASF	Σήγωρ	unsure	0.50	model: unsure
 Gen.19:23#8	N-NSM	Λώτ		0.80	
 Gen.19:23#11	N-ASF	Σήγωρ		0.80	
-Gen.19:24#5	N-APN	Σόδομα	guess	0.40	guess: the model chose outside the candidates
+Gen.19:24#5	N-APN	Σόδομα		0.80	
 Gen.19:24#8	N-ASN	θεῖον		0.80	
 Gen.19:24#10	N-ASN	πῦρ		0.80	
 Gen.19:25#8	V-IAI-3S	κατοικέω		0.80	

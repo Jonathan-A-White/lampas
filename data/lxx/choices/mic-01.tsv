@@ -320,7 +320,7 @@ Mic.4:4#23	D-APN	οὗτος		0.80
 Mic.4:5#9	P-GSM	αὐτός		0.80	
 Mic.4:6#16	V-ADI-1S	ἀπωθέω		0.80	
 Mic.4:7#2	V-FMI-1S	τίθημι	guess	0.40	guess: the model answered with no candidates
-Mic.4:7#6	N-ASN	ὑπόλειμμα	guess	0.40	guess: the model chose outside the candidates
+Mic.4:7#6	N-ASN	ὑπόλειμμα		0.80	
 Mic.4:7#9	V-RPP-ASF	ἀπωθέω	guess	0.40	guess: the model answered with no candidates
 Mic.4:7#11	N-ASN	ἔθνος		0.80	
 Mic.4:7#12	A-ASN	δυνατός		0.80	

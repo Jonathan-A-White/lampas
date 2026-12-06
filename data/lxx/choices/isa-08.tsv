@@ -16,10 +16,10 @@ Isa.48:3#2	A-APN	πρότερος		0.80
 Isa.48:3#4	V-AAI-1S	ἀναγγέλλω		0.80	
 Isa.48:3#12	A-NSN	ἀκουστός		0.80	
 Isa.48:4#6	N-NSN	νεῦρον		0.80	
-Isa.48:4#7	A-NSN	σιδήρεος	guess	0.40	guess: the model chose outside the candidates
+Isa.48:4#7	A-NSN	σιδήρεος		0.80	
 Isa.48:4#12	T-NSN	ὁ		0.80	
 Isa.48:4#13	N-NSN	μέτωπον		0.80	
-Isa.48:4#15	A-NSN	χάλκεος	guess	0.40	guess: the model chose outside the candidates
+Isa.48:4#15	A-NSN	χάλκεος		0.80	
 Isa.48:5#2	V-AAI-1S	ἀναγγέλλω		0.80	
 Isa.48:5#4	A-APN	παλαιός		0.80	
 Isa.48:5#5	ADV	πρίν	unsure	0.50	model: unsure

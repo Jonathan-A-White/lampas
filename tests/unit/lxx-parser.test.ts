@@ -1134,7 +1134,8 @@ describe('the listing offers the reading the form has: neuter plural nominative,
     expect(got).toContain(nfc('κεφάλαιος N-NSN'));
     // not twice, and a neuter of the sigma stem is as it was (ἔλεος, whose Septuagint accusative ἔλεον is a masculine's)
     expect(listed('κεφάλαιον', [cand('κεφάλαιος', 'N-NSN'), cand('κεφάλαιον', 'N-NSN')]).filter((c) => c === nfc('κεφάλαιον N-NSN'))).toHaveLength(1);
-    expect(listed('ἔλεον', [cand('ἔλεος', 'N-ASN')])).toEqual([nfc('ἔλεος N-ASN')]);
+    // (and its own nominative and vocative, the neuter's one form: mw-u2w5klk.630; the lemma in -ον is not offered)
+    expect(listed('ἔλεον', [cand('ἔλεος', 'N-ASN')])).toEqual([nfc('ἔλεος N-ASN'), nfc('ἔλεος N-NSN'), nfc('ἔλεος N-VSN')]);
   });
 
   it('writes the name of a capital mid-clause with its capital and drops the verb its letters also spell: Θαρσείς (Jon.1:3#7)', () => {

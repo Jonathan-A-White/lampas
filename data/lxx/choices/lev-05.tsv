@@ -222,7 +222,7 @@ Lev.16:3#16	N-ASN	ὁλοκαύτωμα		0.80
 Lev.16:4#4	V-RPP-ASM	ἁγιάζω		0.80	
 Lev.16:4#5	V-FMI-3S	ἐνδύω		0.80	
 Lev.16:4#7	A-NSN	περισκελής		0.80	
-Lev.16:4#8	A-NSN	λίνεος	guess	0.40	guess: the model chose outside the candidates
+Lev.16:4#8	A-NSN	λίνεος		0.80	
 Lev.16:4#13	P-GSM	αὐτός		0.80	
 Lev.16:4#15	N-DSF	ζώνη		0.80	
 Lev.16:4#16	A-DSF	λίνεος	guess	0.40	guess: the model chose outside the candidates

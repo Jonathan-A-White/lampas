@@ -612,7 +612,7 @@ Psa.82:9#10	N-ASF	ἀντίληψις		0.80
 Psa.82:9#13	N-GSM	Λώτ		0.80	
 Psa.82:9#14	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.82:10#2	P-DPM	αὐτός		0.80	
-Psa.82:10#5	N-DSF	Μαδιάν	guess	0.40	guess: the model chose outside the candidates
+Psa.82:10#5	N-DSF	Μαδιάν		0.80	
 Psa.82:10#7	T-DSM	ὁ		0.80	
 Psa.82:10#8	N-DSM	Σεισαρά		0.80	
 Psa.82:10#15	N-GSM	Κεισών		0.80	
