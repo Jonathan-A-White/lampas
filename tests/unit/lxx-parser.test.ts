@@ -899,8 +899,9 @@ describe('a lone candidate on thin support is not settled (mw-u2w5klk.28)', asyn
     const w = at('Ecc.2:16#9');
     expect(isDerived(w)).toBe(false);
     expect(w.notes).toContain(NOTE_THIN);
-    // analogy's reading is offered beside it (mw-u2w5klk.31), marked for the check to leave alone; the rules' candidate stays first; the listing adds the other genders the ending -ονος has (mw-u2w5klk.485)
-    expect(w.candidates.map((c) => `${c.lemma} ${c.morph}${c.beside ? '+' : ''}`)).toEqual(['ἄφρων A-GSF-C', 'ἄφρων A-GSM+', 'ἄφρων A-GSF+', 'ἄφρων A-GSN+']);
+    // analogy's reading is offered beside it (mw-u2w5klk.31), marked for the check to leave alone; the rules' candidate stays first; the listing adds the other genders the ending -ονος has (mw-u2w5klk.485),
+    // and those of the candidate's own degree (mw-u2w5klk.631: A-GSM-C, A-GSN-C beside A-GSF-C)
+    expect(w.candidates.map((c) => `${c.lemma} ${c.morph}${c.beside ? '+' : ''}`)).toEqual(['ἄφρων A-GSF-C', 'ἄφρων A-GSM+', 'ἄφρων A-GSM-C+', 'ἄφρων A-GSN-C+', 'ἄφρων A-GSF+', 'ἄφρων A-GSN+']);
     expect(w.notes).toContain(NOTE_BESIDE);
     // its article is masculine or neuter: left pending, and no break is counted, for nothing settled stands beside it
     expect(isDerived(at('Ecc.2:16#8'))).toBe(false);
@@ -1345,7 +1346,9 @@ describe('the nominative beside a vocative alone: the same form in the plural an
   it('offers ἀπερίτμητοι (1Sa.31:4#22, Acts 7:51 is its only New Testament use) its nominative beside the vocative, masculine and feminine, marked beside', () => {
     const got = listed('ἀπερίτμητοι', [cand('ἀπερίτμητος', 'A-VPM', { support: 1 }), cand('ἀπερίτμητος', 'A-VPF', { support: 0 })]);
     expect(got.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('ἀπερίτμητος A-VPM'), nfc('ἀπερίτμητος A-VPF'), nfc('ἀπερίτμητος A-NPM'), nfc('ἀπερίτμητος A-NPF')]);
-    expect(got.slice(2).every((c) => c.beside === true && c.via?.[0] === VIA_NOMINATIVE)).toBe(true);
+    // the nominative masculine is a reading the adjective's own endings give too (mw-u2w5klk.631, `adjectiveReadings`: -οι is NPM and VPM): beside as well, by that rule; the feminine is the nominative rule's
+    expect(got.slice(2).every((c) => c.beside === true)).toBe(true);
+    expect(got.filter((c) => c.beside).map((c) => [c.morph, c.via?.[0]])).toEqual([['A-NPM', VIA_ADJECTIVE_ENDING], ['A-NPF', VIA_NOMINATIVE]]);
   });
 
   it('does it for a neuter vocative, and not for a singular masculine or feminine vocative (a different form), nor twice', () => {

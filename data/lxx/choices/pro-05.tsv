@@ -122,7 +122,7 @@ Pro.27:2#15	N-NPN	χεῖλος		0.80
 Pro.27:3#1	A-NSN	βαρύς		0.80	
 Pro.27:3#4	A-NSN	δυσβάστακτος		0.80	
 Pro.27:3#8	A-GSM	ἄφρων		0.80	
-Pro.27:3#9	A-NSF-C	βαρύς	guess	0.40	guess: the model chose outside the candidates
+Pro.27:3#9	A-NSF-C	βαρύς		0.80	
 Pro.27:3#10	A-GPM	ἀμφότερος	unsure	0.50	model: unsure
 Pro.27:4#1	A-NSM	ἀνελεήμων		0.80	
 Pro.27:4#7	A-ASM	οὐδείς		0.80	

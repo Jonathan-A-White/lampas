@@ -43,7 +43,7 @@ Deu.19:6#8	PREP	ὀπίσω		0.80
 Deu.19:6#9	T-GSM	ὁ		0.80	
 Deu.19:6#10	V-AAP-GSM	φονεύω		0.80	
 Deu.19:6#12	V-RPI-3S	παραθερμαίνω		0.80	
-Deu.19:6#19	A-NSF-C	μακρός	guess	0.40	guess: the model chose outside the candidates
+Deu.19:6#19	A-NSF-C	μακρός		0.80	
 Deu.19:6#25	P-GSM	αὐτός		0.80	
 Deu.19:6#28	D-DSM	οὗτος		0.80	
 Deu.19:6#40	ADV	χθές		0.80	

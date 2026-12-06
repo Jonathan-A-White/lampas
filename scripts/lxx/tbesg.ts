@@ -17,6 +17,8 @@ export interface LexEntry {
   contracted?: true;
   /** the row gives the adjective two endings (`<b>ἀκάθαρτος</b>, -ον`): its feminine is its masculine, in every case (story mw-u2w5klk.380) */
   twoEnding?: true;
+  /** the row says it is a variant for another headword (`Variant for γέννημα (G1081)`, γένημα): that headword, NFC (story mw-u2w5klk.631) */
+  variantOf?: string;
 }
 
 /** bareOf(lemma) -> every one-word lemma TBESG has with those letters */
@@ -25,6 +27,13 @@ export type Lexicon = Map<string, LexEntry[]>;
 const ROW = /^G\d{4,5}[A-Za-z]?\t/;
 /** An adjective row that gives the one ending after its headword: `<b>ἀκάθαρτος</b>, -ον` (a three-ending one gives `-ά, -όν`). */
 const TWO_ENDING = /^\s*<b>[^<]+<\/b>\s*,\s*-ον(?![\p{L}])/u;
+
+/** A row that says it is a variant for a headword: `Variant for γέννημα (G1081)`. */
+const VARIANT_FOR = /Variant for\s+(\p{L}+)\s+\(G\d+/u;
+const variantOf = (text: string): { variantOf?: string } => {
+  const m = VARIANT_FOR.exec(text);
+  return m ? { variantOf: m[1].normalize('NFC') } : {};
+};
 
 /** Every one-word lemma of the TBESG file, keyed by its bare letters; a lemma written with a space is left out. */
 export function readTbesg(text: string): Lexicon {
@@ -37,7 +46,7 @@ export function readTbesg(text: string): Lexicon {
     const key = bareOf(lemma);
     let entries = byBare.get(key);
     if (!entries) byBare.set(key, (entries = []));
-    entries.push({ lemma, pos: (c[5] ?? '').trim(), ...(/contracted<\/i> for|contr\. for/.test(c[7] ?? '') ? { contracted: true as const } : {}), ...(TWO_ENDING.test(c[7] ?? '') ? { twoEnding: true as const } : {}) });
+    entries.push({ lemma, pos: (c[5] ?? '').trim(), ...(/contracted<\/i> for|contr\. for/.test(c[7] ?? '') ? { contracted: true as const } : {}), ...(TWO_ENDING.test(c[7] ?? '') ? { twoEnding: true as const } : {}), ...variantOf(c[7] ?? '') });
   }
   return byBare;
 }

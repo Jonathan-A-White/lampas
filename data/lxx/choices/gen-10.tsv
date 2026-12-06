@@ -239,7 +239,7 @@ Gen.41:19#24	T-DSN	ὁ		0.80
 Gen.41:19#25	N-DSN	ἄχει		0.80	
 Gen.41:19#26	K-APF	οἷος	guess	0.40	guess: the model answered with no candidates
 Gen.41:19#28	V-2AAI-1S	εἴδω		0.80	
-Gen.41:19#33	A-APF-C	αἰσχρός	guess	0.40	guess: the model chose outside the candidates
+Gen.41:19#33	A-APF-C	αἰσχρός		0.80	
 Gen.41:20#5	N-NPF	βοῦς		0.80	
 Gen.41:20#9	A-NPF	λεπτός		0.80	
 Gen.41:20#16	A-APF	καλός		0.80	
@@ -561,7 +561,7 @@ Gen.42:18#8	D-ASN	οὗτος		0.80
 Gen.42:19#2	A-NPM	εἰρηνικός		0.80	
 Gen.42:19#7	V-APM-3S	κατέχω	guess	0.40	guess: the model answered with no candidates
 Gen.42:19#15	V-2AAM-2P	ἀπάγω		0.80	
-Gen.42:20#6	A-ASM-C	νέος	guess	0.40	guess: the model chose outside the candidates
+Gen.42:20#6	A-ASM-C	νέος		0.80	
 Gen.42:20#7	V-2AAM-2P	κατάγω		0.80	
 Gen.42:20#11	V-FPI-3P	πιστεύω		0.80	
 Gen.42:20#12	T-NPN	ὁ		0.80	
@@ -636,7 +636,7 @@ Gen.42:33#11	D-DSN	οὗτος		0.80
 Gen.42:33#14	A-NPM	εἰρηνικός		0.80	
 Gen.42:33#21	S-1SGSN	ἐγώ		0.80	
 Gen.42:33#29	V-2AAM-2P	ἀπέρχομαι		0.80	
-Gen.42:34#9	A-ASM-C	νέος	guess	0.40	guess: the model chose outside the candidates
+Gen.42:34#9	A-ASM-C	νέος		0.80	
 Gen.42:34#14	N-NPM	κατάσκοπος		0.80	
 Gen.42:34#18	A-NPM	εἰρηνικός		0.80	
 Gen.42:34#29	V-PNM-2P	ἐμπορεύομαι		0.80	

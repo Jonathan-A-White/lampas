@@ -433,7 +433,7 @@ Jdg.3:9#12	T-DSM	ὁ		0.80
 Jdg.3:9#13	N-DSM	Ἰσραήλ		0.80	
 Jdg.3:9#20	N-GSM	Κενέζ		0.80	
 Jdg.3:9#22	N-GSM	Χαλέβ		0.80	
-Jdg.3:9#24	A-ASM-C	νέος	guess	0.40	guess: the model chose outside the candidates
+Jdg.3:9#24	A-ASM-C	νέος		0.80	
 Jdg.3:10#5	N-NSN	πνεῦμα		0.80	
 Jdg.3:10#16	N-ASM	Χουσαρσαθάιμ		0.80	
 Jdg.3:10#22	P-GSM	αὐτός		0.80	
