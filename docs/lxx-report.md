@@ -42,7 +42,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Ezra (Ezr) | 5,332 | 61.3% | 3.2% | 6.9% | 0.0% | 1,527 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1527 |
 | Nehemiah (Neh) | 7,336 | 64.3% | 4.2% | 5.6% | 0.0% | 1,896 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1896 |
 | Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 0.0% | 1,516 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 1516 |
-| Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | — | 10 / 7 / 55 | all | SHIPPABLE |
+| Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | 2.6% of 193 | 10 / 7 / 55 | all | SHIPPABLE |
 | Psalms (Psa) | 34,615 | 65.2% | 4.8% | 5.4% | 24.6% | 0 | 0.8% | 0.4 | 3.5% of 426 | 99 / 42 / 146 | all | SHIPPABLE |
 | Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 18.5% | 1,214 | 0.2% | 0.3 | — | 3 / 0 / 17 | 1-7, 15-25 of 29 | NOT: pending: 1214 |
 | Ecclesiastes (Ecc) | 4,518 | 64.9% | 3.7% | 4.6% | 16.7% | 458 | 0.1% | 0.0 | — | 0 / 1 / 2 | 1-7 of 12 | NOT: pending: 458 |
