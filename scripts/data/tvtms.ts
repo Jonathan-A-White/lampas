@@ -382,8 +382,8 @@ const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
   '1Ki.8:12--10:26|1Ki.10:26': '1Ki.10:29-30',
   // mw-u2w5klk.546: Swete's Exodus 38:17 is one long verse, the table's Greek 38:17.0-12 (the English 37:23-28.0 stand at its parts 17.7-12), so the English 37:24-27 and the first half of 37:28 are at his 38:17
   'Exo.37:1-37:29|Exo.37:24-28.0': 'Exo.38:17',
-  // mw-u2w5klk.632: Swete's Exodus 28:23-25 are the English 28:29 (Aaron bears the names), 28:24 and 28:25 (the chains and the settings on the shoulder pieces): his 28:24 'θήσεις ἐπὶ τὸ λόγιον τῆς κρίσεως τοὺς κροσούς' puts the chains on both sides of the
-  // breastpiece, and the Greek has no verse for the gold rings and the cord of the English 28:23 and 28:26-28; the table's Greek 28:22.1-6 (Rahlfs' long verse) are no verses of Swete's. His 28:26 on are the English 28:30 on, as the table has them
+  // mw-u2w5klk.632: Swete's Exodus 28:23 ('καὶ λήμψεται Ἀαρὼν τὰ ὀνόματα τῶν υἱῶν Ἰσραήλ') is the English 28:29 (Aaron bears the names), his 28:24 ('θήσεις ἐπὶ τὸ λόγιον τῆς κρίσεως τοὺς κροσούς') the English 28:23-24 (the chains at the breastpiece's sides)
+  // and his 28:25 the English 28:25 (the settings on the shoulder pieces); the Greek has no verse for the English 28:26-28 (the rings and the cord), and the table's Greek 28:22.1-6 (Rahlfs' long verse) are no verses of Swete's. His 28:26 on are the English 28:30 on, as the table has them
   'Exo.28:22-28:43|Exo.28:29': 'Exo.28:23',
   'Exo.28:22-28:43|Exo.28:23-28': 'Absent',
   // mw-u2w5klk.632: the table's Greek puts the English 37:10, 37:14 and 37:20-22 in the parts of a long verse (Rahlfs' 38:11 and 38:17, 38:11.1, 38:11.5 and 38:17.4-6), which Swete's verses are not: his 38:9 ('Καὶ ἐποίησεν τὴν τράπεζαν τὴν προκειμένην ἐκ χρυσίου καθαροῦ') is the English 37:10-11,
