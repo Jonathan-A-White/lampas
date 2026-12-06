@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.536
+_2026-12-06_
+- Fixed: In the Septuagint's Job 10, the last English line (a land of darkness where there is no light) now sits with the Greek verse it belongs to.
+
 ## 0.7.530
 _2026-12-05_
 - Fixed: 143 words in the Septuagint's Job, Daniel, Amos, Micah, 2 Samuel, Proverbs, Ruth, Joel, Hosea, Jonah and Ecclesiastes that were drawn as guesses are now drawn as sure, with the same lemma and parsing.
