@@ -87,6 +87,19 @@ export const VIA_NEUTER_PLURAL_PRONOUN = 'the interrogative or indefinite pronou
 export const VIA_INDECLINABLE = 'an indeclinable noun: the same form in every case';
 export const VIA_NEUTER_ON = 'a neuter in -ον that TBESG heads with -ος: the neuter is the lemma in -ον';
 export const VIA_TWO_ENDING = 'the feminine of an adjective with two endings: the masculine form';
+export const VIA_OTHER_CASE = 'the same letters in the other case: Swete prints this lemma in the case the lexicon and the rules do not have';
+/**
+ * The lemmas whose other case Swete's print has (story mw-u2w5klk.602, a finding of .557): the listing offered the lemma in the case the lexicon or a rule gave, and a choice that wrote the right case named no candidate,
+ * so it stayed a guess (0.40, drawn with a mark, never quizzed). The lemma in the listing, by NFC, to the lemma offered beside it in each of its readings: the name δαβείρ (Debir, TBESG's own N:N headword; the
+ * capital of Jos.12:13#2, 15:15#8, 15:15#12, 15:49#7) to Δαβείρ; Ἀντιλήμπτωρ (the name a capital mid-clause gave a form no lexicon has, Psa.90:2#4) to the common noun ἀντιλήμπτωρ, which Swete prints so seventeen
+ * times; ἐμπυρισμός (the respelling of Ἐνπυρισμός, Num.11:3#8) to the place's name Ἐμπυρισμός. A lemma offered with a capital is offered only for a form written with one: δαβείρ in lower case is no capital's. The
+ * reading is `beside`, last, so a choice that names no lemma takes the first reading as it did. One row a lemma, by the listing's own lemma: a new lemma of this kind is one row here, swept over the 60 books first.
+ */
+export const OTHER_CASE_LEMMAS: ReadonlyMap<string, string> = new Map([
+  ['δαβείρ', 'Δαβείρ'],
+  ['Ἀντιλήμπτωρ', 'ἀντιλήμπτωρ'],
+  ['ἐμπυρισμός', 'Ἐμπυρισμός'],
+].map(([from, to]) => [from.normalize('NFC'), to.normalize('NFC')] as const));
 export const VIA_NAME = 'a name written with a capital mid-clause: its own lemma, with the capital';
 export const VIA_RESPELLED = 'the Septuagint spelling for the New Testament one: the form read as respelled';
 export const VIA_UPSILON_ADJECTIVE = 'an adjective in -ύς: the case of one of its three endings (-ύς, -εῖα, -ύ)';
@@ -1219,6 +1232,11 @@ export function completeReadings(
     if (/οσαν$/u.test(bareOf(form))) {
       const leads = (c: WordCandidate): boolean => c.morph === 'V-2AAI-3P' || (c.source === 'morpheus' && c.morph === 'V-AAI-3P');
       if (candidates.some(leads)) candidates.splice(0, candidates.length, ...candidates.filter(leads), ...candidates.filter((c) => !leads(c)));
+    }
+    // the lemma in the other case, where Swete prints it so (OTHER_CASE_LEMMAS): a capital lemma only for a form with a capital
+    for (const c of [...candidates]) {
+      const other = c.hidden ? undefined : OTHER_CASE_LEMMAS.get(c.lemma.normalize('NFC'));
+      if (other && (!isCapital(other) || isCapital(form)) && !candidates.some((x) => x.lemma.normalize('NFC') === other && x.morph === c.morph)) candidates.push(beside(other, c.morph, VIA_OTHER_CASE));
     }
     if (!parser) return junkReadings(withNominalTwins(changed(word, personal(candidates)), form), form);
     // the headword of a lemma TBESG says is a variant (γένημα for γέννημα), of the readings the junk judge left (story mw-u2w5klk.631)
