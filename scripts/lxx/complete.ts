@@ -1893,6 +1893,10 @@ const IRREGULAR_COMPARATIVES: ReadonlyArray<readonly [stem: string, seed: string
   ['μειζ', 'μείζων', ['μέγας', 'μείζων']],
   ['πλει', 'πλείων', ['πολύς', 'πλείων, πλεῖον']],
   ['βελτι', 'βελτίων', ['ἀγαθός', 'βελτίων']],
+  // no positive of their own to offer: the comparative alone, with the Septuagint's ττ for σσ (ἧττον, Job 13:10; not χείρων, whose letters are χειρῶν, the hands')
+  ['ηττ', 'ἥσσων', ['ἥσσων']],
+  ['ελαττ', 'ἐλάσσων', ['ἐλάσσων']],
+  ['κρειττ', 'κρείσσων', ['κρείσσων']],
 ] as const).map(([stem, seed, lemmas]) => [stem, seed.normalize('NFC'), lemmas.map((l) => l.normalize('NFC'))] as const);
 
 /**
@@ -1909,7 +1913,7 @@ function degreeFamilies(letters: string, parser: Pick<Parser, 'lexicon'>): Array
   };
   const mark = DEGREE_MARK.exec(letters);
   // a comparative in -ων has no mark in its endings: a form with one (βέλτιστα, πλεῖστος) is the superlative of the stem
-  if (!mark) for (const [stem, seed, lemmas] of IRREGULAR_COMPARATIVES) if (letters.startsWith(stem)) family(lemmas, seed, '-C');
+  if (!mark) for (const [stem, seed, lemmas] of IRREGULAR_COMPARATIVES) if (SPELLED(letters).startsWith(stem)) family(lemmas, seed, '-C');
   if (!mark) return families;
   const [, prefix, kind] = mark;
   if (kind === 'ιστ') {

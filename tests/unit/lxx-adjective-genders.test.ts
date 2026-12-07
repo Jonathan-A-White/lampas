@@ -301,6 +301,13 @@ describe('a comparative or a superlative is offered under its positive and under
     has(got, 'νέος A-GSM-C', 'νέος A-GSN-C', 'νεώτερος A-GSM', 'νεώτερος A-GSN');
   });
 
+  it('reads a comparative in -ων with no candidate, the Septuagint\'s ττ for σσ: Job.13:10#2 ἧττον is ἥσσων A-ASN-C', () => {
+    has(listed('ἧττον'), 'ἥσσων A-ASN-C', 'ἥσσων A-NSN-C');
+    has(listed('ἐλάττονος'), 'ἐλάσσων A-GSM-C');
+    // the hands' genitive plural is no comparative
+    lacks(listed('χειρῶν'), 'χείρων A-NSM-C');
+  });
+
   it('gives a nominative in -ων its feminine: Dan.2:39#6 ἐλάττων is ἐλάσσων A-NSF-C beside the A-NSM-C', () => {
     has(listed('ἐλάττων', [cand('ἐλάσσων', 'A-NSM-C')]), 'ἐλάσσων A-NSF-C', 'ἐλάσσων A-NSM-C');
   });
