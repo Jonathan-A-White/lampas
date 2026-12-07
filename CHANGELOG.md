@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.558
+_2026-12-07_
+- Fixed: about thirty comparative and superlative words in the Greek Old Testament (such as "most prudent" in Genesis 3:1) are no longer marked as guesses.
+
 ## 0.7.552
 _2026-12-07_
 - Fixed: In the Septuagint, Proverbs 19 now shows each English verse beside its own Greek verse instead of three verses off.
