@@ -314,6 +314,19 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
   // runs three below it: 19:1 ('πλοῦτος προστίθησιν φίλους πολλούς') is the English 19:4, 19:14 the English 19:17 and 19:26 ('ἑτοιμάζονται ἀκολάστοις μάστιγες') the English 19:29, so the English 19:3 and 19:4-29 had Greek verses of other words
   { section: 'Pro.18:23--19:26 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.19:3', Greek: 'Pro.18:23' } },
   { section: 'Pro.18:23--19:26 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.19:4-29', Greek: 'Pro.19:1-26' } },
+  // mw-u2w5klk.634: the table has no Pro.15 or Pro.16 section. Swete's 15 has 29 verses and his 16 has 33, where the English's 15 has 33: the sentences that follow his 15:29 ('ἢ πολλὰ γενήματα μετὰ ἀδικίας') are his 16:1 ('καρδία δὲ ἀνδρὸς λογιζέσθω δίκαια',
+  // which Brenton's 15:29 goes on with), 16:2 ('θεωρῶν ὀφθαλμὸς καλὰ εὐφραίνει καρδίαν', the English 15:30), 16:3 ('ὃς ἀπωθεῖται παιδείαν μισεῖ ἑαυτόν', the English 15:32) and 16:4 ('φόβος θεοῦ παιδεία καὶ σοφία', the English 15:33); the English 15:31
+  // ('The ear that hears the reproof of life') and 16:1-4 have no Greek verse (his 16:5-33 keep the numbers they have)
+  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:29', Greek: 'Pro.15:29, Pro.16:1' } },
+  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:30', Greek: 'Pro.16:2' } },
+  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:31', Greek: 'Absent' } },
+  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:32-33', Greek: 'Pro.16:3-4' } },
+  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.16:1-4', Greek: 'Absent' } },
+  // mw-u2w5klk.634: Swete's Proverbs 20 has 24 verses, where the English's has 30: the table (Rahlfs) puts the English 20:20-22 at its 20:9a-c and gives 20:14-19 no Greek, but Swete numbers the Greek in the order it stands (SWETE_GREEK_CELLS):
+  // his 20:10-12 ('κακολογοῦντος πατέρα', 'μερὶς ἐπισπουδαζομένη', 'μὴ εἴπῃς Τίσομαι') are the English 20:20-22, his 20:13-16 ('στάθμιον μέγα καὶ μικρὸν', 'καὶ ὁ ποιῶν αὐτά', 'οὖς ἀκούει', 'μὴ ἀγάπα καταλαλεῖν') the English
+  // 20:10-13 and his 20:17-24 ('βδέλυγμα Κυρίῳ δισσὸν στάθμιον' to 'ὑπώπια καὶ συντρίμματα') the English 20:23-30
+  { section: 'Pro.20:10-30 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.20:10-13', Greek: 'Pro.20:13-16' } },
+  { section: 'Pro.20:10-30 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.20:23-30', Greek: 'Pro.20:17-24' } },
 ];
 
 /**
@@ -404,6 +417,10 @@ const SWETE_GREEK_CELLS: Readonly<Record<string, string>> = {
   'Exo.40:9-40:38|Exo.40:12-15': 'Absent',
   // mw-u2w5klk.569: Swete's Jeremiah 30 has 16 verses, Ammon first (his 30:1-5 are the English 49:1-5, then Kedar at 30:6-11 and Damascus at 30:12-16); the table's Greek puts Ammon at 30:17-21, after them, and its Greek2 (NETS) at 30:1-5
   'Jer.49:1-49:39|Jer.49:1-5': 'Jer.30:1-5',
+  // mw-u2w5klk.634: the table's Greek (Rahlfs) puts the English 20:20-22 at its 20:9a-c (the sub-verses 20:9.1-3, which Swete's Greek does not have); Swete's 20:10-12 are those three verses (SUPPLEMENT_ROWS)
+  'Pro.20:20-22|Pro.20:20': 'Pro.20:10',
+  'Pro.20:20-22|Pro.20:21': 'Pro.20:11',
+  'Pro.20:20-22|Pro.20:22': 'Pro.20:12',
 };
 
 /** The rows Swete's 1 Kings 10:26-33 and the verses between the table's Greek 10:23-29 add: the English 10:23-25 and 10:27-29 are not in the table, whose Greek has them at their own numbers. */
@@ -626,6 +643,18 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   // mw-u2w5klk.579: Brenton's Proverbs 19 begins at the verse 3 ('The folly of a man spoils his ways'), which Swete numbers 18:23, and runs to 29 where his 19 ends at 26 (SUPPLEMENT_ROWS)
   ['Pro.19:3', 'Pro.18:23'],
   ['Pro.19:4-29', 'Pro.19:1-26'],
+  // mw-u2w5klk.634: Brenton's Proverbs 15:29 goes on with Swete's 16:1 and 16:2 and has no 15:30-31; his 15:32-33 are Swete's 16:3-4, his 16:2 Swete's 16:5 and his 16:5 Swete's 16:6-9 (SUPPLEMENT_ROWS)
+  ['Pro.15:29', 'Pro.15:29, Pro.16:1-2'],
+  ['Pro.15:32-33', 'Pro.16:3-4'],
+  ['Pro.16:2', 'Pro.16:5'],
+  ['Pro.16:5', 'Pro.16:6-9'],
+  // mw-u2w5klk.634: Brenton's Proverbs 20 keeps the Hebrew's numbers in the Greek's order: his 20:10 ('A large and small weight ... and so is he that makes them') is Swete's 20:13 and the start of his 20:14, his 20:11 the end of 20:14, 20:12-13 his 20:15-16,
+  // 20:20-22 his 20:10-12 and 20:23-30 his 20:17-24; Brenton has no 20:14-19
+  ['Pro.20:10', 'Pro.20:13-14'],
+  ['Pro.20:11', 'Pro.20:14'],
+  ['Pro.20:12-13', 'Pro.20:15-16'],
+  ['Pro.20:20-22', 'Pro.20:10-12'],
+  ['Pro.20:23-30', 'Pro.20:17-24'],
   // mw-u2w5klk.569: Brenton's Jeremiah 2 has 37 verses and Swete 36: Swete's 2:36 holds Brenton's 2:36 and 2:37 (SUPPLEMENT_ROWS)
   ['Jer.2:37', 'Jer.2:36'],
   // mw-u2w5klk.591: Brenton's Job 10 has 22 verses and Swete 21: Swete's 10:21 holds Brenton's 10:21 and 10:22 (SUPPLEMENT_ROWS)
