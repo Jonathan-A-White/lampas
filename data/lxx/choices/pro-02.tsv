@@ -28,7 +28,7 @@ Pro.8:8#14	A-NSN	στραγγαλώδης	guess	0.40	guess: the model answered w
 Pro.8:9#1	A-NPN	πᾶς		0.80	
 Pro.8:9#2	A-NPN	ἐνώπιος		0.80	
 Pro.8:9#3	T-DPM	ὁ		0.80	
-Pro.8:9#4	V-PAP-DPM	συνίημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Pro.8:9#4	V-PAP-DPM	συνίημι		0.80	
 Pro.8:9#6	A-NPN	ὀρθός		0.80	
 Pro.8:9#7	T-DPM	ὁ		0.80	
 Pro.8:9#8	V-PAP-DPM	εὑρίσκω		0.80	
