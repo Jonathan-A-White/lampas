@@ -318,6 +318,8 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
  * - Job 16 and Ecc 7 (Latin): Swete's Job 16 has 23 verses (16:4 and 16:5 are the English 16:4, his 16:23 'ἔτη δὲ ἀριθμητὰ ἥκασιν' the English 16:22) and his Ecc 7 has 30 (7:30 'πλὴν ἴδε τοῦτο εὗρον' is the English 7:29, his 7:1 the English 6:12);
  * - Job 39:31-41:25 (Brenton): Swete's Job 39 has 35 verses ('Καὶ ἀπεκρίθη Κύριος ὁ θεὸς τῷ Ἰὼβ' at 39:31 is the English 40:1), his 40 has 27 and his 41 has 25;
  * - Gen 2 (Greek2, NETS; mw-u2w5klk.570): Swete's Genesis 2 has 24 verses and his 3:1 ('καὶ ἦσαν οἱ δύο γυμνοί ... Ὁ δὲ ὄφις ἦν φρονιμώτατος') holds the English 2:25 and 3:1, where the table's Greek has 2:25;
+ * - Est 9:30-32 (Greek2, NETS; mw-u2w5klk.578): Swete's Esther 9 has 31 verses, as Brenton's (whose 9:29-30 is one verse): his 9:29 ('καὶ ἔγραψεν Ἐσθὴρ ἡ βασίλισσα ... τῶν Φρουραί') holds the English 9:29-30, his 9:30 ('καὶ Μαρδοχαῖος καὶ Ἐσθὴρ ἡ βασίλισσα ἔστησαν ἑαυτοῖς')
+ *   is the English 9:31 and his 9:31 ('καὶ Ἐσθὴρ λόγῳ ἔστησεν εἰς τὸν αἰῶνα') the English 9:32, where the table's Greek has the English 9:30-32 at 9:30-32; Brenton's own 9:31-32 need LXX2012_ROWS (the section has no Brenton column);
  * - 2Sa 18:33--19:43 (Latin; mw-u2w5klk.571): Swete's 2 Samuel 19 has 43 verses and his 18:33 ('καὶ ἐταράχθη ὁ βασιλεύς ... Υἱέ μου υἱέ μου Ἀβεσσαλώμ') and 19:1 ('Καὶ ἀνηγγέλη τῷ Ἰωὰβ') are the English 18:33 and 19:1, where the table's Greek has them at 19:1 and 19:2;
  * - Ezk 20:45--21:32 (Latin; mw-u2w5klk.581): Swete's Ezekiel 20 has 49 verses and his 21 has 32, as the English: his 20:45 ('Καὶ ἐγένετο λόγος Κυρίου πρὸς μέ') and 21:1 are the English 20:45 and 21:1, where the table's Greek (Rahlfs) has them at 21:1 and 21:6, ending 21 at 37;
  * - 2Ki 11:21--12:21 (Latin; mw-u2w5klk.574): Swete's 2 Kings 12 has 21 verses and his 11:21 ('Υἱὸς ἐτῶν ἐπτὰ Ἰωὰς ἐν τῷ βασιλεύειν') and 12:1 ('ἐν ἔτει ἑβδόμῳ τῷ Εἰοὺ ἐβασίλευσεν Ἰωάς') are the English 11:21 and 12:1, where the table's Greek (Rahlfs) has 12:1 for the English 11:21 and ends 12 at 22;
@@ -333,6 +335,7 @@ const SWETE_COLUMN_SECTIONS: Readonly<Record<string, string>> = {
   'Job.40:1--41:34': 'Greek2 (eg Brenton)',
   'Exo.39:1-39:43': 'Greek2 (eg NETS)',
   'Gen.2:24--3:1': 'Greek2 (eg NETS)',
+  'Est.9:30-32': 'Greek2 (eg NETS)',
   '2Sa.18:33--19:43': 'Latin',
   'Ezk.20:45--21:32': 'Latin',
   '2Ki.11:21--12:21': 'Latin',
@@ -553,6 +556,8 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Psa.114:1-18', 'Psa.113:9-26'],
   ['Psa.115:1-9', 'Psa.114:1-9'],
   ['Psa.115:10-19', 'Psa.115:1-10'],
+  // mw-u2w5klk.578: Brenton's Esther 9:29-30 is one verse (Swete's 9:29), so his 9:31 and 9:32 are Swete's 9:30 and 9:31
+  ['Est.9:31-32', 'Est.9:30-31'],
   ['Gen.22:15', 'Gen.22:15-16'],
   ['Gen.22:16-23', 'Gen.22:17-24'],
   ['Gen.37:32', 'Gen.37:32-33'],
