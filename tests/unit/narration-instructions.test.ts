@@ -4,6 +4,7 @@
 // this pins the wording that keeps it caught, as a model reads it (the lines joined, as a paragraph is read).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import '../support/grinds-in-graph';
 
 const instructions = readFileSync('grinds/narration.instructions.md', 'utf8').replace(/\s*\n\s*/g, ' ');
 
