@@ -1079,3 +1079,62 @@ describe('a sweep of the Swete verses of Exodus 28 and 35-40 over the Lampas ver
     expect(chapterFingerprint(chapter)).not.toBe(chapterFingerprint(yesterday as typeof chapter));
   });
 });
+
+// mw-u2w5klk.579: the table's Greek column ends Proverbs 18 at 22 (Rahlfs), and Swete's has 23 verses: his 18:23 ('ἀφροσύνη ἀνδρὸς λυμαίνεται τὰς ὁδοὺς αὐτοῦ') is Brenton's 19:3 ('The folly of a man spoils his ways'), the Hebrew 19:3, which Rahlfs numbers 19:3
+// and Swete numbers as the end of 18. Swete's 19 then runs three verses below the Hebrew's, to 26 where Brenton's (the Hebrew's numbers) ends at 29: his 19:1 'πλοῦτος προστίθησιν φίλους πολλούς' is Brenton's 19:4, his 19:14 'δανίζει θεῷ ὁ ἐλεῶν πτωχόν'
+// Brenton's 19:17 and his 19:26 'ἑτοιμάζονται ἀκολάστοις μάστιγες' Brenton's 19:29. The table's Greek column has no verse for the English 18:23-24 and 19:1-2 (Absent), so the map gave Swete's 18:23 the Lampas 18:23 ('The poor use entreaties', the Hebrew's, which the Greek lacks)
+// and each Greek 19:n the Lampas 19:n, three Hebrew verses early; SUPPLEMENT_ROWS and LXX2012_ROWS set them right. The fixture holds the table's real Pro.18:8-24 section.
+describe("Swete's Greek Proverbs 18:23 is the Hebrew 19:3, and his 19:1-26 are the Hebrew 19:4-29", () => {
+  const table = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
+  const COUNTS_P18: LampasVerses = { pro: LAMPAS_PRO };
+  const at = (chapter: number, verse: number): string[] => lampasRefs('pro', chapter, verse, table, COUNTS_P18).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+
+  it('keeps Swete\'s Proverbs 18:1-22 at the Lampas 18:1-22, the English 18:22 with its Greek-only second half', () => {
+    for (let v = 1; v <= 22; v++) expect(at(18, v), `Swete Pro 18:${v}`).toEqual([`pro 18:${v}`]);
+  });
+
+  it("puts Swete's 18:23 ('ἀφροσύνη ἀνδρὸς') at the Lampas 19:3, where Brenton has it", () => {
+    expect(at(18, 23)).toEqual(['pro 19:3']);
+  });
+
+  it("puts Swete's 19:1-26 at the Lampas 19:4-29", () => {
+    expect(at(19, 1)).toEqual(['pro 19:4']);
+    expect(at(19, 2)).toEqual(['pro 19:5']);
+    expect(at(19, 14)).toEqual(['pro 19:17']);
+    expect(at(19, 23)).toEqual(['pro 19:26']);
+    expect(at(19, 26)).toEqual(['pro 19:29']);
+    for (let v = 1; v <= 26; v++) expect(at(19, v), `Swete Pro 19:${v}`).toEqual([`pro 19:${v + 3}`]);
+  });
+
+  it("sweeps Swete's Proverbs 18 and 19: every verse at one Lampas verse, none shared, and 18:23-24 and 19:1-2 the Lampas verses with no Greek", () => {
+    const holders = new Map<string, string>();
+    for (const [chapter, count] of [[18, 23], [19, 26]] as const) {
+      for (let v = 1; v <= count; v++) {
+        const refs = at(chapter, v);
+        expect(refs, `Swete Pro ${chapter}:${v}`).toHaveLength(1);
+        expect(holders.get(refs[0]), `${refs[0]} is at Swete ${chapter}:${v} and at ${holders.get(refs[0])}`).toBeUndefined();
+        holders.set(refs[0], `${chapter}:${v}`);
+      }
+    }
+    const missing: string[] = [];
+    for (const [chapter, count] of [[18, 24], [19, 29]] as const) for (let v = 1; v <= count; v++) if (!holders.has(`pro ${chapter}:${v}`)) missing.push(`pro ${chapter}:${v}`);
+    expect(missing).toEqual(['pro 18:23', 'pro 18:24', 'pro 19:1', 'pro 19:2']);
+  });
+
+  it("answers the Greek verse of each Lampas Proverbs 18:22-24 and 19:1-4, 19:17 and 19:29, and of Brenton's own 19:3-29", () => {
+    expect(table.toGreek('pro 18:22').refs).toEqual(['pro 18:22']);
+    expect(table.toGreek('pro 18:23').refs).toEqual([]);
+    expect(table.toGreek('pro 18:24').refs).toEqual([]);
+    expect(table.toGreek('pro 19:1').refs).toEqual([]);
+    expect(table.toGreek('pro 19:2').refs).toEqual([]);
+    expect(table.toGreek('pro 19:3').refs).toEqual(['pro 18:23']);
+    expect(table.toGreek('pro 19:4').refs).toEqual(['pro 19:1']);
+    expect(table.toGreek('pro 19:17').refs).toEqual(['pro 19:14']);
+    expect(table.toGreek('pro 19:29').refs).toEqual(['pro 19:26']);
+    expect(table.lxx2012ToGreek('pro 18:22').refs).toEqual(['pro 18:22']);
+    expect(table.lxx2012ToGreek('pro 19:3').refs).toEqual(['pro 18:23']);
+    expect(table.lxx2012ToGreek('pro 19:4').refs).toEqual(['pro 19:1']);
+    expect(table.lxx2012ToGreek('pro 19:17').refs).toEqual(['pro 19:14']);
+    expect(table.lxx2012ToGreek('pro 19:29').refs).toEqual(['pro 19:26']);
+  });
+});

@@ -310,6 +310,10 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
   // mw-u2w5klk.591: the table has no Job.10 section. Swete's Job 10 has 21 verses and his 10:21 ('πρὸ τοῦ με πορευθῆναι ὅθεν οὐκ ἀναστρέψω ... εἰς γῆν σκότους αἰωνίου, οὗ οὐκ ἔστιν φέγγος οὐδὲ ὁρᾷν ζωὴν βροτῶν')
   // holds the English 10:21 and 10:22 (Brenton's 10:21 and 10:22), so the English 10:22 had no Greek verse
   { section: 'Job.10:21-10:22 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Job.10:21-22', Greek: 'Job.10:21' } },
+  // mw-u2w5klk.579: the table's Greek column ends Proverbs 18 at 22 and gives the English 18:23-24 and 19:1-2 no Greek, but Swete's 18 has 23 verses: his 18:23 ('ἀφροσύνη ἀνδρὸς λυμαίνεται τὰς ὁδοὺς αὐτοῦ') is Brenton's 19:3, and his 19 (26 verses, where the Hebrew's has 29)
+  // runs three below it: 19:1 ('πλοῦτος προστίθησιν φίλους πολλούς') is the English 19:4, 19:14 the English 19:17 and 19:26 ('ἑτοιμάζονται ἀκολάστοις μάστιγες') the English 19:29, so the English 19:3 and 19:4-29 had Greek verses of other words
+  { section: 'Pro.18:23--19:26 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.19:3', Greek: 'Pro.18:23' } },
+  { section: 'Pro.18:23--19:26 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.19:4-29', Greek: 'Pro.19:1-26' } },
 ];
 
 /**
@@ -619,6 +623,9 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Pro.30:15-33', 'Pro.24:50-68'],
   ['Pro.31:1-9', 'Pro.24:69-77'],
   ['Pro.31:10-31', 'Pro.29:28-49'],
+  // mw-u2w5klk.579: Brenton's Proverbs 19 begins at the verse 3 ('The folly of a man spoils his ways'), which Swete numbers 18:23, and runs to 29 where his 19 ends at 26 (SUPPLEMENT_ROWS)
+  ['Pro.19:3', 'Pro.18:23'],
+  ['Pro.19:4-29', 'Pro.19:1-26'],
   // mw-u2w5klk.569: Brenton's Jeremiah 2 has 37 verses and Swete 36: Swete's 2:36 holds Brenton's 2:36 and 2:37 (SUPPLEMENT_ROWS)
   ['Jer.2:37', 'Jer.2:36'],
   // mw-u2w5klk.591: Brenton's Job 10 has 22 verses and Swete 21: Swete's 10:21 holds Brenton's 10:21 and 10:22 (SUPPLEMENT_ROWS)
