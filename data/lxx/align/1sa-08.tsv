@@ -157,14 +157,14 @@ ref	run	text	g	mark	confidence
 1sa.8:16	ok	he	25		0.80
 1sa.8:17	ok	servants.	9		0.80
 1sa.8:22	ok	appoint	10		0.80
-1Sa.8:1	fix	it came to pass	1		0.80
-1Sa.8:3	fix	turned aside	10		0.80
-1Sa.8:12	fix	gather his vintage,	12,13,14		0.80
-1Sa.8:16	fix	will take your servants,	1,2,3		0.80
-1Sa.8:18	fix	cry out	1		0.80
-1Sa.8:18	fix	because of	6,7		0.80
-1Sa.8:19	fix	would not	1,2		0.80
-1Sa.8:19	fix	Nay,	11		0.80
-1Sa.8:19	fix	but	12,13		0.80
-1Sa.8:20	fix	go out	14		0.80
-1Sa.8:22	fix	Let each man depart	19,20		0.80
+1sa.8:1	fix	it came to pass	1		0.80
+1sa.8:3	fix	turned aside	10		0.80
+1sa.8:12	fix	gather his vintage,	12,13,14		0.80
+1sa.8:16	fix	will take your servants,	1,2,3		0.80
+1sa.8:18	fix	cry out	1		0.80
+1sa.8:18	fix	because of	6,7		0.80
+1sa.8:19	fix	would not	1,2		0.80
+1sa.8:19	fix	Nay,	11		0.80
+1sa.8:19	fix	but	12,13		0.80
+1sa.8:20	fix	go out	14		0.80
+1sa.8:22	fix	Let each man depart	19,20		0.80

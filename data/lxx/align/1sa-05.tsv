@@ -174,26 +174,26 @@ ref	run	text	g	mark	confidence
 1sa.5:12	ok	struck	6		0.80
 1sa.5:12	ok	tumors;	9		0.80
 1sa.5:12	ok	and	10		0.80
-1Sa.5:3	fix	lifted up	23		0.80
-1Sa.5:4	fix	came to pass	1		0.80
-1Sa.5:4	fix	before the threshold,	27,28,29,30		0.80
-1Sa.5:4	fix	the floor of the porch;	41,42		0.80
-1Sa.5:5	fix	Therefore	0,1		0.80
-1Sa.5:5	fix	do not tread	2,3		0.80
-1Sa.5:6	fix	sprang up	20		0.80
-1Sa.5:8	fix	Let the ark of God come over	21,22,23,24		0.80
-1Sa.5:8	fix	the ark of the God of Israel came to Geth.	28,29,30,31,32,33		0.80
-1Sa.5:9	fix	it came to pass	1		0.80
-1Sa.5:9	fix	after it went about	2,3,4,5		0.80
-1Sa.5:9	fix	to Geth,	-		0.80
-1Sa.5:9	fix	comes upon	7		0.80
-1Sa.5:9	fix	the Gittites	35,36		0.80
-1Sa.5:9	fix	small and great,	6,22,23,24		0.80
-1Sa.5:9	fix	to themselves	34		0.80
-1Sa.5:10	fix	send away	1		0.80
-1Sa.5:10	fix	Why have you⌃ brought back	21,22		0.80
-1Sa.5:10	fix	it came to pass	9		0.80
-1Sa.5:10	fix	went into Ascalon,	11,14,15		0.80
-1Sa.5:10	fix	to us,	23,24		0.80
-1Sa.5:11	fix	Send away	10		0.80
-1Sa.5:12	fix	went up	11		0.80
+1sa.5:3	fix	lifted up	23		0.80
+1sa.5:4	fix	came to pass	1		0.80
+1sa.5:4	fix	before the threshold,	27,28,29,30		0.80
+1sa.5:4	fix	the floor of the porch;	41,42		0.80
+1sa.5:5	fix	Therefore	0,1		0.80
+1sa.5:5	fix	do not tread	2,3		0.80
+1sa.5:6	fix	sprang up	20		0.80
+1sa.5:8	fix	Let the ark of God come over	21,22,23,24		0.80
+1sa.5:8	fix	the ark of the God of Israel came to Geth.	28,29,30,31,32,33		0.80
+1sa.5:9	fix	it came to pass	1		0.80
+1sa.5:9	fix	after it went about	2,3,4,5		0.80
+1sa.5:9	fix	to Geth,	-		0.80
+1sa.5:9	fix	comes upon	7		0.80
+1sa.5:9	fix	the Gittites	35,36		0.80
+1sa.5:9	fix	small and great,	6,22,23,24		0.80
+1sa.5:9	fix	to themselves	34		0.80
+1sa.5:10	fix	send away	1		0.80
+1sa.5:10	fix	Why have you⌃ brought back	21,22		0.80
+1sa.5:10	fix	it came to pass	9		0.80
+1sa.5:10	fix	went into Ascalon,	11,14,15		0.80
+1sa.5:10	fix	to us,	23,24		0.80
+1sa.5:11	fix	Send away	10		0.80
+1sa.5:12	fix	went up	11		0.80

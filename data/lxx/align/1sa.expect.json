@@ -1,0 +1,196 @@
+{
+  "reasons": {
+    "other-verse-1sa": "It is English of the Greek verse beside this one: Brenton's verse and Swete's do not begin and end at the same words, so the English of Swete's neighbouring verse stands here (1 Samuel 1:25 renders Swete 1:24's last words, 2:9 renders 2:8's, 2:13 2:12's, 4:8 4:7's, 4:16 4:15's, 5:12 5:11's, 6:5 6:4's), and a model chunk cannot point at a Greek word of another verse; each was read against the verse before and after it (mw-u2w5klk.349.169).",
+    "added-1sa": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English (the Hebrew's repetition, 'sweet savor', 'go to sleep', 'a second time', the word the Greek leaves understood), each read against its verse and Swete's Greek (mw-u2w5klk.349.169).",
+    "second-word-1sa": "It is the second or later word of an English phrase for one Greek word that the aligner already put on a neighbouring word ('whole burnt offering' on ὁλοκαύτωσιν, 'first time', 'gathered together', 'grown old', 'olive yards'), a pair the model pass does not touch, so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.169)."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 25,
+      "leftovers": [
+        ["1:6:account", "second-word-1sa"],
+        ["1:9:anna", "added-1sa"],
+        ["1:10:abundantly", "added-1sa"],
+        ["1:11:drink", "second-word-1sa"],
+        ["1:11:indeed", "added-1sa"],
+        ["1:11:vow", "second-word-1sa"],
+        ["1:11:welt", "added-1sa"],
+        ["1:13:woman", "second-word-1sa"],
+        ["1:19:conceived", "other-verse-1sa"],
+        ["1:22:go", "added-1sa"],
+        ["1:24:flour", "second-word-1sa"],
+        ["1:24:old", "second-word-1sa"],
+        ["1:24:years", "second-word-1sa"],
+        ["1:25:brought", "other-verse-1sa"],
+        ["1:25:child", "other-verse-1sa"],
+        ["1:25:father", "other-verse-1sa"],
+        ["1:25:killed", "other-verse-1sa"],
+        ["1:25:killed", "other-verse-1sa"],
+        ["1:25:lord", "other-verse-1sa"],
+        ["1:25:lord", "other-verse-1sa"],
+        ["1:25:offered", "other-verse-1sa"],
+        ["1:25:offering", "other-verse-1sa"],
+        ["1:25:year", "other-verse-1sa"],
+        ["1:25:year", "other-verse-1sa"],
+        ["1:28:said", "other-verse-1sa"]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 20,
+      "leftovers": [
+        ["2:3:things", "second-word-1sa"],
+        ["2:9:blesses", "other-verse-1sa"],
+        ["2:9:granting", "other-verse-1sa"],
+        ["2:9:petition", "other-verse-1sa"],
+        ["2:9:prays", "other-verse-1sa"],
+        ["2:9:righteous", "other-verse-1sa"],
+        ["2:9:years", "other-verse-1sa"],
+        ["2:10:left", "other-verse-1sa"],
+        ["2:10:lord", "other-verse-1sa"],
+        ["2:10:man", "added-1sa"],
+        ["2:13:claim", "other-verse-1sa"],
+        ["2:13:one", "other-verse-1sa"],
+        ["2:13:people", "other-verse-1sa"],
+        ["2:13:priest", "other-verse-1sa"],
+        ["2:13:sacrificed", "other-verse-1sa"],
+        ["2:15:savor", "added-1sa"],
+        ["2:15:sweet", "added-1sa"],
+        ["2:16:things", "added-1sa"],
+        ["2:19:company", "added-1sa"],
+        ["2:30:nothing", "second-word-1sa"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["3:3:burning", "added-1sa"],
+        ["3:5:go", "added-1sa"],
+        ["3:5:went", "added-1sa"],
+        ["3:6:go", "added-1sa"],
+        ["3:6:time", "added-1sa"],
+        ["3:8:time", "added-1sa"],
+        ["3:9:go", "added-1sa"],
+        ["3:14:go", "added-1sa"],
+        ["3:17:more", "added-1sa"],
+        ["3:21:one", "added-1sa"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 23,
+      "leftovers": [
+        ["4:8:aforetime", "other-verse-1sa"],
+        ["4:8:deliver", "other-verse-1sa"],
+        ["4:8:happened", "other-verse-1sa"],
+        ["4:8:lord", "other-verse-1sa"],
+        ["4:8:thing", "other-verse-1sa"],
+        ["4:8:today", "other-verse-1sa"],
+        ["4:8:woe", "other-verse-1sa"],
+        ["4:9:behave", "added-1sa"],
+        ["4:9:hebrews", "added-1sa"],
+        ["4:9:like", "added-1sa"],
+        ["4:9:men", "added-1sa"],
+        ["4:9:philistines", "added-1sa"],
+        ["4:9:serve", "added-1sa"],
+        ["4:9:served", "added-1sa"],
+        ["4:9:yourselves", "added-1sa"],
+        ["4:9:yourselves", "added-1sa"],
+        ["4:16:heli", "other-verse-1sa"],
+        ["4:16:heli", "other-verse-1sa"],
+        ["4:16:round", "other-verse-1sa"],
+        ["4:16:said", "other-verse-1sa"],
+        ["4:16:sound", "other-verse-1sa"],
+        ["4:16:stood", "other-verse-1sa"],
+        ["4:16:voice", "other-verse-1sa"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 14,
+      "leftovers": [
+        ["5:3:early", "second-word-1sa"],
+        ["5:3:people", "added-1sa"],
+        ["5:6:evil", "added-1sa"],
+        ["5:7:israel", "added-1sa"],
+        ["5:9:geth", "added-1sa"],
+        ["5:10:men", "second-word-1sa"],
+        ["5:12:ark", "other-verse-1sa"],
+        ["5:12:city", "other-verse-1sa"],
+        ["5:12:confusion", "other-verse-1sa"],
+        ["5:12:entered", "other-verse-1sa"],
+        ["5:12:god", "other-verse-1sa"],
+        ["5:12:great", "other-verse-1sa"],
+        ["5:12:israel", "other-verse-1sa"],
+        ["5:12:very", "other-verse-1sa"]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 34,
+      "leftovers": [
+        ["6:2:away", "second-word-1sa"],
+        ["6:3:away", "second-word-1sa"],
+        ["6:3:offering", "added-1sa"],
+        ["6:3:send", "second-word-1sa"],
+        ["6:4:offering", "added-1sa"],
+        ["6:5:according", "other-verse-1sa"],
+        ["6:5:five", "other-verse-1sa"],
+        ["6:5:golden", "other-verse-1sa"],
+        ["6:5:lords", "other-verse-1sa"],
+        ["6:5:number", "other-verse-1sa"],
+        ["6:5:people", "other-verse-1sa"],
+        ["6:5:philistines", "other-verse-1sa"],
+        ["6:5:plague", "other-verse-1sa"],
+        ["6:5:rulers", "other-verse-1sa"],
+        ["6:5:tumors", "other-verse-1sa"],
+        ["6:7:away", "second-word-1sa"],
+        ["6:7:calved", "second-word-1sa"],
+        ["6:7:take", "added-1sa"],
+        ["6:7:time", "second-word-1sa"],
+        ["6:7:wood", "added-1sa"],
+        ["6:8:away", "second-word-1sa"],
+        ["6:10:time", "second-word-1sa"],
+        ["6:11:lord", "added-1sa"],
+        ["6:12:turned", "second-word-1sa"],
+        ["6:14:burnt", "second-word-1sa"],
+        ["6:14:offering", "second-word-1sa"],
+        ["6:15:burnt", "second-word-1sa"],
+        ["6:15:offerings", "second-word-1sa"],
+        ["6:17:philistines", "second-word-1sa"],
+        ["6:18:belonging", "added-1sa"],
+        ["6:19:lord", "added-1sa"],
+        ["6:20:god", "added-1sa"],
+        ["6:20:lord", "added-1sa"],
+        ["6:21:home", "added-1sa"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["7:2:time", "added-1sa"],
+        ["7:3:serve", "added-1sa"],
+        ["7:6:together", "second-word-1sa"],
+        ["7:9:burnt", "second-word-1sa"],
+        ["7:9:offering", "second-word-1sa"],
+        ["7:10:burnt", "second-word-1sa"],
+        ["7:10:offering", "second-word-1sa"]
+      ]
+    },
+    "8": {
+      "gaps": 0,
+      "model": 6,
+      "leftovers": [
+        ["8:5:old", "second-word-1sa"],
+        ["8:11:horsemen", "second-word-1sa"],
+        ["8:12:manner", "added-1sa"],
+        ["8:12:prepare", "added-1sa"],
+        ["8:14:yards", "second-word-1sa"],
+        ["8:15:take", "second-word-1sa"]
+      ]
+    }
+  }
+}

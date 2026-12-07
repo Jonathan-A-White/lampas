@@ -173,17 +173,17 @@ ref	run	text	g	mark	confidence
 1sa.3:20	ok	Samuel	11		0.80
 1sa.3:21	ok	other:	27		0.80
 1sa.3:21	ok	Heli	29		0.80
-1Sa.3:2	fix	came to pass	1		0.80
-1Sa.3:2	fix	at that time	2,3,4,5		0.80
-1Sa.3:9	fix	it shall come to pass	6		0.80
-1Sa.3:9	fix	lay down	22		0.80
-1Sa.3:12	fix	raise up	4		0.80
-1Sa.3:14	fix	And	-		0.80
-1Sa.3:14	fix	on	-		0.80
-1Sa.3:14	fix	with incense or sacrifices	9,10,11,12,13		0.80
-1Sa.3:14	fix	for ever.	14,15		0.80
-1Sa.3:14	fix	to the house	1,2		0.80
-1Sa.3:15	fix	till morning,	3,4		0.80
-1Sa.3:15	fix	to tell Heli	18,21		0.80
-1Sa.3:20	fix	as a prophet	12,13		0.80
-1Sa.3:20	fix	to the Lord.	14,15		0.80
+1sa.3:2	fix	came to pass	1		0.80
+1sa.3:2	fix	at that time	2,3,4,5		0.80
+1sa.3:9	fix	it shall come to pass	6		0.80
+1sa.3:9	fix	lay down	22		0.80
+1sa.3:12	fix	raise up	4		0.80
+1sa.3:14	fix	And	-		0.80
+1sa.3:14	fix	on	-		0.80
+1sa.3:14	fix	with incense or sacrifices	9,10,11,12,13		0.80
+1sa.3:14	fix	for ever.	14,15		0.80
+1sa.3:14	fix	to the house	1,2		0.80
+1sa.3:15	fix	till morning,	3,4		0.80
+1sa.3:15	fix	to tell Heli	18,21		0.80
+1sa.3:20	fix	as a prophet	12,13		0.80
+1sa.3:20	fix	to the Lord.	14,15		0.80
