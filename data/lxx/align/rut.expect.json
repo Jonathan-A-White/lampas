@@ -1,0 +1,122 @@
+{
+  "reasons": {
+    "added-rut": "No free Greek word of its verse renders it: it is English Brenton adds, from the Hebrew, where Swete's Greek has nothing ('and his wife's name Noemin', 'she lodged with her mother-in-law', 'when they arrived at Bethleem', 'I leave you', 'and she became his wife', 'went in to her'), each read against its verse and Swete's Greek (mw-u2w5klk.349.168).",
+    "repeat-rut": "It is the second word of an English phrase that Brenton repeats ('the barley harvest and the wheat harvest' for τὸν θερισμὸν τῶν κριθῶν καὶ τῶν πυρῶν), where the Greek has one word for it; read against its verse and Swete's Greek (mw-u2w5klk.349.168)."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 8,
+      "leftovers": [
+        ["1:2:names", "added-rut"],
+        ["1:2:noemin", "added-rut"],
+        ["1:2:wife", "added-rut"],
+        ["1:17:leave", "added-rut"],
+        ["1:19:arrived", "added-rut"],
+        ["1:19:bethleem", "added-rut"],
+        ["1:19:came", "added-rut"],
+        ["1:19:pass", "added-rut"]
+      ],
+      "placePairs": [
+        ["1:1 land @23", "read"],
+        ["1:1 sojourn @21", "read"],
+        ["1:2 Ephrathites @14", "read"],
+        ["1:2 land @22", "read"],
+        ["1:4 Moab; @4", "read"],
+        ["1:4 they lived @15", "read"],
+        ["1:6 they returned @9", "read"],
+        ["1:7 they went @16", "read"],
+        ["1:8 you⌃ have dealt @20", "read"],
+        ["1:14 again; @7", "read"],
+        ["1:16 go, @17", "read"],
+        ["1:16 will go, @18", "read"],
+        ["1:22 came @16", "read"]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 2,
+      "leftovers": [
+        ["2:18:food", "added-rut"],
+        ["2:23:harvest", "repeat-rut"]
+      ],
+      "placePairs": [
+        ["2:1 Booz. @20", "read"],
+        ["2:1 friend @3", "read"],
+        ["2:2 Go, @27", "read"],
+        ["2:2 I will glean @12", "read"],
+        ["2:2 go @7", "read"],
+        ["2:3 Booz, @17", "read"],
+        ["2:3 land @16", "read"],
+        ["2:3 she went; @1", "read"],
+        ["2:4 Booz @2", "read"],
+        ["2:6 land @21", "read"],
+        ["2:6 servant @3", "read"],
+        ["2:9 I have charged @14", "read"],
+        ["2:9 you shall go @26", "read"],
+        ["2:10 she fell @1", "read"],
+        ["2:11 came @37", "read"],
+        ["2:12 trust @17", "read"],
+        ["2:15 glean; @3", "read"],
+        ["2:15 she rose @1", "read"],
+        ["2:16 glean, @15", "read"],
+        ["2:17 barely. @15", "read"],
+        ["2:17 she gleaned @1", "read"],
+        ["2:17 she had gleaned, @10", "read"],
+        ["2:19 Booz. @35", "read"],
+        ["2:19 I wrought @33", "read"],
+        ["2:19 have you gleaned @7", "read"],
+        ["2:19 have you wrought? @11", "read"],
+        ["2:19 she had wrought, @24", "read"],
+        ["2:22 damsels; @14", "read"],
+        ["2:22 you went @11", "read"],
+        ["2:23 Booz @5", "read"],
+        ["2:23 damsels @4", "read"],
+        ["2:23 glean @6", "read"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 2,
+      "leftovers": [
+        ["3:1:lodged", "added-rut"],
+        ["3:1:motherinlaw", "added-rut"]
+      ],
+      "placePairs": [
+        ["3:2 Booz @3", "read"],
+        ["3:2 kinsman, @4", "read"],
+        ["3:8 lay @14", "read"],
+        ["3:14 she lay @1", "read"],
+        ["3:15 she held @10", "read"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 3,
+      "leftovers": [
+        ["4:13:became", "added-rut"],
+        ["4:13:went", "added-rut"],
+        ["4:13:wife", "added-rut"]
+      ],
+      "placePairs": [
+        ["4:4 Buy @7", "read"],
+        ["4:4 redeem @20", "read"],
+        ["4:4 redeem @24", "read"],
+        ["4:4 tell @25", "read"],
+        ["4:4 you will redeem @19", "read"],
+        ["4:6 redeem @22", "read"],
+        ["4:6 redeem @6", "read"],
+        ["4:9 I have bought @13", "read"],
+        ["4:9 belonged @21", "read"],
+        ["4:11 Lia, @29", "read"],
+        ["4:15 restorer @4", "read"],
+        ["4:18 Esrom: @8", "read"],
+        ["4:18 generations @3", "read"],
+        ["4:19 Aram @6", "read"],
+        ["4:19 Aram; @4", "read"],
+        ["4:21 Booz @6", "read"],
+        ["4:21 Booz; @4", "read"]
+      ]
+    }
+  }
+}
