@@ -37,8 +37,9 @@ nearby chapter adds): the passage is the whole standard.
 His narration is spoken English as a phone wrote it down: the app added the first capital and the last full stop and nothing else, so there
 is no punctuation to lean on, a name may be misheard (`jon` for John, `the lord` for a name) and a repeated or stumbling word may be in it. Read
 for what he means, as a listener would. A point is **caught** when his words say it, in any words of his own: a retelling in other words is the
-point of narration, so never ask for the passage's own words and never count a differently worded point as missed. A point he hints at but
-does not say is missed. A point he gets plainly wrong (he says the opposite, or changes who did it) is missed, not caught; do not
+point of narration, so never ask for the passage's own words and never count a differently worded point as missed. A point told by what it
+comes to, without its details, is caught: `and that was the end of the first day` tells `there was evening, and there was morning, the first
+day`, so it is not missed. A point he hints at but does not say is missed. A point he gets plainly wrong (he says the opposite, or changes who did it) is missed, not caught; do not
 list the wrong version anywhere. Something he adds that the passage does not say is not a point: pass over it without comment unless it is
 the whole of what he said.
 
