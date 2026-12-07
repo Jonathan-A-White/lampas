@@ -392,7 +392,7 @@ Gen.34:19#8	T-ASN	ὁ		0.80
 Gen.34:19#9	N-ASN	ῥῆμα		0.80	
 Gen.34:19#10	D-ASN	οὗτος		0.80	
 Gen.34:19#15	N-GSM	Ἰακώβ		0.80	
-Gen.34:19#19	A-NSM-S	ἔνδοξος	guess	0.40	guess: the model answered with no candidates
+Gen.34:19#19	A-NSM-S	ἔνδοξος		0.80	
 Gen.34:19#20	A-GPM	πᾶς		0.80	
 Gen.34:19#21	T-GPM	ὁ		0.80	
 Gen.34:19#27	P-GSM	αὐτός		0.80	

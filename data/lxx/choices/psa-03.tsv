@@ -338,7 +338,7 @@ Psa.34:10#1	A-NPN	πᾶς		0.80
 Psa.34:10#2	T-NPN	ὁ		0.80	
 Psa.34:10#3	N-NPN	ὀστέον		0.80	
 Psa.34:10#7	I-NSM	τίς		0.80	
-Psa.34:10#14	A-GPM-C	στερεός	guess	0.40	guess: the model answered with no candidates
+Psa.34:10#14	A-GPM-C	στερεός		0.80	
 Psa.34:10#15	P-GSM	αὐτός		0.80	
 Psa.34:10#19	N-ASM	πένης		0.80	
 Psa.34:10#21	T-GPM	ὁ		0.80	

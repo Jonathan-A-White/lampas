@@ -43,7 +43,7 @@ Job.11:14#19	V-AOM-3S	αὐλίζομαι		0.80
 Job.12:5#14	A-GPM	ἄνομος		0.80	
 Job.12:16#7	N-NSF	ἐπιστήμη		0.80	
 Job.13:2#9	A-NSM-C	ἀσύνετος		0.80	
-Job.13:10#2	A-ASN-C	ἥσσων	guess	0.40	guess: the model answered with no candidates
+Job.13:10#2	A-ASN-C	ἥσσων		0.80	
 Job.13:12#5	N-NSN	ἀγαυρίαμα		0.80	
 Job.13:14#10	V-FAI-1S	τίθημι		0.80	
 Job.14:16#4	T-APN	ὁ		0.80	

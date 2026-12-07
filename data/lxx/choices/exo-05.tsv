@@ -243,7 +243,7 @@ Exo.19:18#7	A-NSN	ὅλος		0.80
 Exo.19:18#9	T-ASN	ὁ		0.80	
 Exo.19:18#12	P-ASN	αὐτός		0.80	
 Exo.19:18#18	V-IAI-3S	ἀναβαίνω		0.80	
-Exo.19:19#8	A-NPF-C	ἰσχυρός	guess	0.40	guess: the model answered with no candidates
+Exo.19:19#8	A-NPF-C	ἰσχυρός		0.80	
 Exo.19:19#10	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.19:19#16	P-DSM	αὐτός		0.80	
 Exo.19:20#5	T-ASN	ὁ		0.80	
@@ -580,10 +580,10 @@ Exo.22:5#24	P-GSM	αὐτός		0.80
 Exo.22:5#27	A-ASM	πᾶς		0.80	
 Exo.22:5#30	V-AAS-3S	καταβόσκω		0.80	
 Exo.22:5#31	T-APN	ὁ		0.80	
-Exo.22:5#32	A-APN-S	ἀγαθός	guess	0.40	guess: the model answered with no candidates
+Exo.22:5#32	A-APN-S	ἀγαθός		0.80	
 Exo.22:5#35	P-GSM	αὐτός		0.80	
 Exo.22:5#37	T-APN	ὁ		0.80	
-Exo.22:5#38	A-APN-S	ἀγαθός	guess	0.40	guess: the model answered with no candidates
+Exo.22:5#38	A-APN-S	ἀγαθός		0.80	
 Exo.22:5#41	P-GSM	αὐτός		0.80	
 Exo.22:6#3	V-2AAP-NSN	ἐξέρχομαι		0.80	
 Exo.22:6#4	N-NSN	πῦρ		0.80	

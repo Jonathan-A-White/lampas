@@ -47,7 +47,7 @@ Gen.47:5#38	N-NSM	Φαραώ		0.80
 Gen.47:5#43	N-NSM	Φαραώ		0.80	
 Gen.47:5#45	N-ASM	Ἰωσήφ		0.80	
 Gen.47:6#5	PREP	ἐναντίον		0.80	
-Gen.47:6#10	A-DSF-S	βέλτιστος	guess	0.40	guess: the model answered with no candidates
+Gen.47:6#10	A-DSF-S	βέλτιστος		0.80	
 Gen.47:7#3	N-NSM	Ἰωσήφ		0.80	
 Gen.47:7#4	N-ASM	Ἰακώβ		0.80	
 Gen.47:7#7	P-GSM	αὐτός		0.80	
@@ -70,7 +70,7 @@ Gen.47:10#8	P-GSM	αὐτός		0.80
 Gen.47:11#3	N-NSM	Ἰωσήφ		0.80	
 Gen.47:11#9	P-GSM	αὐτός		0.80	
 Gen.47:11#12	P-DPM	αὐτός		0.80	
-Gen.47:11#19	A-DSF-S	βέλτιστος	guess	0.40	guess: the model answered with no candidates
+Gen.47:11#19	A-DSF-S	βέλτιστος		0.80	
 Gen.47:11#23	N-GSF	Ῥαμεσσή	unsure	0.50	model: unsure
 Gen.47:11#26	N-NSM	Φαραώ		0.80	
 Gen.47:12#3	N-NSM	Ἰωσήφ		0.80	

@@ -635,7 +635,7 @@ Gen.29:16#1	T-DSM	ὁ		0.80
 Gen.29:16#3	N-DSM	Λαβάν		0.80	
 Gen.29:16#6	N-NPF	θυγάτηρ		0.80	
 Gen.29:16#7	N-NSN	ὄνομα		0.80	
-Gen.29:16#9	A-DSF-C	μέγας	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Gen.29:16#9	A-DSF-C	μέγας		0.80	
 Gen.29:16#10	N-NSF	Λεία		0.80	
 Gen.29:16#12	N-NSN	ὄνομα		0.80	
 Gen.29:16#14	A-DSF-C	νέος		0.80	

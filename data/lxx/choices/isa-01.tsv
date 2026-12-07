@@ -374,7 +374,7 @@ Isa.3:24#20	N-ASN	φαλάκρωμα		0.80
 Isa.3:24#23	T-APN	ὁ		0.80	
 Isa.3:24#24	N-APN	ἔργον		0.80	
 Isa.3:24#32	V-FMI-2S	περιζώννυμι		0.80	
-Isa.3:25#6	A-NSM-S	καλός	guess	0.40	guess: the model answered with no candidates
+Isa.3:25#6	A-NSM-S	καλός		0.80	
 Isa.3:25#9	N-DSF	μάχαιρα		0.80	
 Isa.3:25#15	N-DSF	μάχαιρα		0.80	
 Isa.3:25#18	V-FPI-3P	ταπεινόω		0.80	

@@ -495,7 +495,7 @@ Jdg.3:19#29	F-3GSM	ἑαυτοῦ		0.80
 Jdg.3:20#2	N-NSM	Ἀώδ		0.80	
 Jdg.3:20#14	T-DSN	ὁ		0.80	
 Jdg.3:20#15	F-3GSM	ἑαυτοῦ		0.80	
-Jdg.3:20#16	A-NSM-S	μόνος	guess	0.40	guess: the model answered with no candidates
+Jdg.3:20#16	A-NSM-S	μόνος		0.80	
 Jdg.3:20#19	N-NSM	Ἀώδ		0.80	
 Jdg.3:20#27	V-2AAI-3S	ἐξανίστημι		0.80	
 Jdg.3:20#31	N-NSM	Ἐγλώμ		0.80	
