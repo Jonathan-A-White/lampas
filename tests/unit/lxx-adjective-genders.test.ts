@@ -131,3 +131,92 @@ describe('the adjective in every gender, number and case its ending has (mw-u2w5
     expect(listed('πᾶς', known)).toEqual(expect.arrayContaining([nfc('πᾶς A-NSM')]));
   });
 });
+
+// The noun and the adjective in the genders, cases and order their form allows (story mw-u2w5klk.661, a fold of .655, .636, .649, .650 and .656; scripts/lxx/complete.ts `shapeReadings`, `adjectiveReadings`,
+// `accentedAdjectiveFirst`; scripts/lxx/parser.ts `declinedNameReadings`). Each example is a real word of the Septuagint with the candidates the listing gave it, in its order.
+describe('the noun and the adjective in every gender, case and order their form allows (mw-u2w5klk.661)', () => {
+  const lexicon = readTbesg(
+    [
+      'G0770\tG0770 =\tG0770\tἀσθενής\tasthenēs\tG:A\tweak',
+      'G4245\tG4245G =\tG4245G\tπρεσβύτερος\tpresbuteros\tG:N\telder',
+      'G2255\tG2255 =\tG2255\tἥμισυς\themisus\tG:A\thalf',
+      'G6001\tG6001 =\tG6001\tκακόφρων\tkakophrōn\tG:A\tevil-minded',
+      'G3187\tG3187 =\tG3187\tμείζων\tmeizōn\tG:A\tgreater',
+      'G7001\tG7001 =\tG7001\tἐγκρυφίας\tegkruphias\tG:N-N\tcakes',
+      'G2768\tG2768 =\tG2768\tκέρας\tkeras\tG:N-N\thorn',
+      'G9824\tG9824 =\tG9824\tἵν\thin\tN:N\thin',
+      'G5579\tG5579 =\tG5579\tψεῦδος\tpseudos\tG:N-N\tlie',
+      'G5571\tG5571 =\tG5571\tψευδής\tpseudēs\tG:A\tfalse',
+    ].join('\n'),
+  );
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, support = 1, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support, share: 1, via: ['rule: an ending'], ...extra });
+  const listed = (form: string, candidates: WordCandidate[], capital = false): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: candidates.length ? [] : [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser, { capital: () => capital })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const has = (got: string[], ...wanted: string[]): void => expect(got).toEqual(expect.arrayContaining(wanted.map(nfc)));
+  const lacks = (got: string[], ...unwanted: string[]): void => {
+    for (const u of unwanted) expect(got).not.toContain(nfc(u));
+  };
+
+  it('lists ἀσθενῆ (Eze.17:14#5) as the feminine accusative too, as main already did', () => {
+    has(listed('ἀσθενῆ', [cand('ἀσθενής', 'A-APN', 2), cand('ἀσθενής', 'A-ASM', 1)]), 'ἀσθενής A-ASF', 'ἀσθενής A-APN', 'ἀσθενής A-ASM');
+  });
+
+  it('lists πρεσβυτέρα (Eze.16:46#5), which the rules read only as a noun, as the feminine of the adjective (an elder sister)', () => {
+    const got = listed('πρεσβυτέρα', [cand('πρεσβύτερος', 'N-APN', 16), cand('πρεσβύτερος', 'N-NPN', 4), cand('πρεσβύτερος', 'N-DSF', 2)]);
+    expect(got.filter((r) => r.startsWith(nfc('πρεσβύτερος A-NSF')))).not.toEqual([]);
+    // the noun's readings stay
+    has(got, 'πρεσβύτερος N-APN', 'πρεσβύτερος N-DSF');
+    // a noun in -ος that is no comparative is not read as an adjective
+    expect(listed('λόγοι', [cand('λόγος', 'N-NPM')]).some((r) => r.includes(' A-'))).toBe(false);
+  });
+
+  it('lists ἡμίσεις (Eze.16:51#5) in the feminine: ἥμισυς has its accent on the stem, which the form moves', () => {
+    const got = listed('ἡμίσεις', [cand('ἥμισυς', 'A-NPM', 3), cand('ἥμισυς', 'A-APM', 1), cand('ἥμισυς', 'A-VPM', 1)]);
+    has(got, 'ἥμισυς A-NPF', 'ἥμισυς A-APF');
+    // an adjective in -ύς whose stem is not accented in the lemma keeps the rule: the form's accent on the stem is another word's
+    expect(listed('πόλεις', [cand('πολύς', 'A-NPM')]).some((r) => r.includes('A-NPF'))).toBe(false);
+  });
+
+  it('lists κακόφρονι (Pro.11:22#8), a two-ending compound read as a comparative, in the positive and the feminine too', () => {
+    const got = listed('κακόφρονι', [cand('κακόφρων', 'A-DSM-C', 1)]);
+    has(got, 'κακόφρων A-DSF', 'κακόφρων A-DSM', 'κακόφρων A-DSF-C');
+    // a comparative of its own (μείζων) is no positive
+    lacks(listed('μείζονι', [cand('μείζων', 'A-DSM-C')]), 'μείζων A-DSM', 'μείζων A-DSF');
+  });
+
+  it('lists ἐγκρυφίας (Eze.4:12#2) in the masculine, a first declension TBESG heads as a neuter: N-ASM', () => {
+    const got = listed('ἐνκρυφίαν', [cand('ἐγκρυφίας', 'N-ASN', 7), cand('ἐγκρυφίας', 'N-NSN', 2)]);
+    has(got, 'ἐγκρυφίας N-ASM', 'ἐγκρυφίας N-ASN');
+    // a neuter in -ας (κέρας, -ατος) is a neuter
+    lacks(listed('κέρας', [cand('κέρας', 'N-ASN')]), 'κέρας N-ASM', 'κέρας N-NSM');
+  });
+
+  it('lists εἵν (Eze.4:11#9), the measure hin TBESG heads ἵν, as that indeclinable noun in every case, beside the rules\' unrelated lemmas', () => {
+    const got = listed('εἳν', [cand('εἷ', 'N-ASF', 388), cand('εἷς', 'A-ASM', 137), cand('εἶ', 'V-PAP-NSM', 123)]);
+    has(got, 'ἵν N-ASN', 'ἵν N-GSN', 'ἵν N-ASM');
+    expect(got.some((r) => r.startsWith(nfc('ἵν ')))).toBe(true);
+  });
+
+  it('lists Δεβλάθα (Eze.6:14#20), an indeclinable place name in -α after a consonant, in every case of the feminine', () => {
+    const got = listed('Δεβλάθα', [], true);
+    has(got, 'Δεβλάθα N-NSF', 'Δεβλάθα N-GSF', 'Δεβλάθα N-DSF', 'Δεβλάθα N-ASF', 'Δεβλάθα N-VSF');
+    // a Greek name in -ία keeps its own cases (the genitive and the vocative of a masculine in -ίας)
+    lacks(listed('Μειχαία', [], true), 'Μειχαία N-GSF');
+  });
+
+  it('ranks the adjective ahead of the noun for ψευδῆ (Eze.13:6#2), the circumflex being the adjective\'s; the noun\'s plural is ψεύδη', () => {
+    const rules = (): WordCandidate[] => [
+      cand('ψεῦδος', 'N-APN', 22), cand('ψευδής', 'A-ASM', 14), cand('ψεῦδος', 'N-NPN', 11), cand('ψευδής', 'A-ASN', 9), cand('ψευδής', 'A-ASF', 6), cand('ψευδής', 'A-NSN', 6), cand('ψευδής', 'A-APN', 4), cand('ψευδής', 'A-NPN', 2),
+    ];
+    const adjective = listed('ψευδῆ', rules());
+    expect(adjective[0]).toBe(nfc('ψευδής A-APN'));
+    // nothing is dropped
+    has(adjective, 'ψεῦδος N-APN', 'ψεῦδος N-NPN', 'ψευδής A-ASM');
+    expect(adjective.indexOf(nfc('ψεῦδος N-APN'))).toBeGreaterThan(adjective.indexOf(nfc('ψευδής A-ASM')));
+    // the acute on the stem is the noun's plural
+    expect(listed('ψεύδη', rules())[0]).toBe(nfc('ψεῦδος N-APN'));
+  });
+});
