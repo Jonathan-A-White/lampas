@@ -13,7 +13,7 @@ const row = (n: number, lemma: string, pos: string): string => `G${9500 + n}\tG$
 
 const lexicon = readTbesg(
   [
-    ['ἐλέφας', 'N-M'], ['ἀρήν', 'N-M'], ['μάστιξ', 'N-F'], ['ὀλίσθημα', 'N-N'], ['γένημα', ''], ['ἀνθομολόγησις', 'V'], ['ἔγκτησις', 'N'], ['ἕνωσις', ''], ['ἔκθεσις', 'N-F'], ['δύω', 'V'], ['λύω', 'V'],
+    ['ἐλέφας', 'N-M'], ['ἀρήν', 'N-M'], ['μάστιξ', 'N-F'], ['ὀλίσθημα', 'N-N'], ['γένημα', ''], ['ἀνθομολόγησις', 'V'], ['ἔγκτησις', 'N'], ['ἕνωσις', ''], ['ἔκθεσις', 'N-F'], ['δύω', 'V'], ['λύω', 'V'], ['γίνομαι', 'V'], ['πείθω', 'V'], ['ἀπολλύω', 'V'], ['συνίημι', 'V'], ['ἀφίημι', 'V'], ['ἔρχομαι', 'V'], ['συστρέφω', 'V'], ['ἀληθής', 'A'], ['ποιμήν', 'N-M'], ['παραγίνομαι', 'V'],
   ]
     .map(([l, p], i) => row(i, l, p))
     .join('\n'),
@@ -126,5 +126,54 @@ describe('an indeclinable name the Septuagint writes feminine (mw-u2w5klk.434)',
   it('offers Μαδιάν in each case of the feminine beside the masculine: Jdg.6:16#15 Μαδιὰμ is N-ASF', () => {
     const got = listed('Μαδιὰμ', [cand('Μαδιάν', 'N-ASM'), cand('Μαδιάν', 'N-GSM')]);
     expect(got).toEqual(expect.arrayContaining([nfc('Μαδιάν N-ASF'), nfc('Μαδιάν N-GSF')]));
+  });
+});
+
+// Story mw-u2w5klk.660, a fold of .644, .645, .648, .641 and .637: the endings the participle and -ής rules did not know. Each form is one the listing left with no reading, or without the one wanted.
+describe('the participles and the -ής adjectives the listing built no reading for (mw-u2w5klk.660)', () => {
+  it('reads the dative plural of a perfect active participle in -όσι(ν) from its stem: γεγονόσι (2Ma.11:1#21), ἀπολωλεκόσιν (Sir.2:14#4), πεποιθόσιν (Dat.3:40#28, Ode.9:40#30)', () => {
+    for (const [form, lemma] of [['γεγονόσι', 'γίνομαι'], ['ἀπολωλεκόσιν', 'ἀπολλύω'], ['πεποιθόσιν', 'πείθω'], ['πεποιθόσι', 'πείθω']]) {
+      expect(listed(form), form).toEqual(expect.arrayContaining([nfc(`${lemma} V-RAP-DPM`), nfc(`${lemma} V-RAP-DPN`)]));
+    }
+    // a second perfect (no -κ- before the ending) is TAGNT's V-2RAP too
+    expect(listed('γεγονόσι')).toContain(nfc('γίνομαι V-2RAP-DPM'));
+    expect(listed('ἀπολωλεκόσιν').some((x) => x.includes('2RAP'))).toBe(false);
+  });
+
+  it('reads a regular perfect in -κ- and a compound: λελυκόσιν, συμβεβηκόσιν; and no verb in a noun or an adjective in -οσιν: τέκτοσιν, ἀνελεήμοσιν', () => {
+    expect(listed('λελυκόσιν')).toContain(nfc('λύω V-RAP-DPM'));
+    expect(listed('παραγεγονόσιν')).toContain(nfc('παραγίνομαι V-2RAP-DPM'));
+    for (const form of ['τέκτοσιν', 'ἀνελεήμοσιν', 'γείτοσιν']) expect(listed(form).some((x) => x.includes('V-')), form).toBe(false);
+  });
+
+  it('reads the dative plural of an -ής adjective TBESG lacks: δυσμενέσι (3Ma.3:25#33), δαψιλέσι (3Ma.5:2#6) are A-DPM and A-DPN', () => {
+    for (const [form, lemma] of [['δυσμενέσι', 'δυσμενής'], ['δαψιλέσι', 'δαψιλής'], ['δαψιλέσιν', 'δαψιλής']]) {
+      expect(listed(form), form).toEqual(expect.arrayContaining([nfc(`${lemma} A-DPM`), nfc(`${lemma} A-DPN`), nfc(`${lemma} A-DPF`)]));
+    }
+    // TBESG has it: the lexicon's lemma; a word with a candidate, a name and a noun's accent (ἔκθεσιν, ἐπίσχεσιν) are not read as an adjective
+    expect(listed('ἀληθέσι')).toContain(nfc('ἀληθής A-DPM'));
+    expect(listed('δυσμενέσι', [cand('λύω', 'V-PAI-3S')]).some((x) => x.includes('A-DP'))).toBe(false);
+    expect(listed('Δυσμενέσι').some((x) => x.includes('A-DP'))).toBe(false);
+    expect(listed('ἐπίσχεσιν').some((x) => x.includes('A-DP'))).toBe(false);
+  });
+
+  it("reads a participle's genitive plural in -μενων in each gender: συστρεφομένων (Eze.1:13#14) has V-PPP-GPF beside the masculine and the neuter", () => {
+    const got = listed('συστρεφομένων', [cand('συστρέφω', 'V-PPP-GPM'), cand('συστρέφω', 'V-PPP-GPN')]);
+    expect(got).toContain(nfc('συστρέφω V-PPP-GPF'));
+    expect(listed('ἐρχομένων', [cand('ἔρχομαι', 'V-PNP-GPM')])).toEqual(expect.arrayContaining([nfc('ἔρχομαι V-PNP-GPF'), nfc('ἔρχομαι V-PNP-GPN')]));
+    // an active participle's feminine is another form (-ουσῶν): ὑπαρχόντων has none
+    expect(listed('ὑπαρχόντων', [cand('ὑπάρχω', 'V-PAP-GPM')]).some((x) => x.includes('GPF'))).toBe(false);
+  });
+
+  it("reads a participle's neuter nominative in -μενον beside its masculine accusative: ἐρχόμενον (Ecc.11:8#24) is V-PNP-NSN", () => {
+    expect(listed('ἐρχόμενον', [cand('ἔρχομαι', 'V-PNP-ASM')])).toContain(nfc('ἔρχομαι V-PNP-NSN'));
+    expect(listed('ἐρχόμενον', [cand('ἔρχομαι', 'V-PNP-ASM'), cand('ἔρχομαι', 'V-PNP-ASN')])).toContain(nfc('ἔρχομαι V-PNP-NSN'));
+  });
+
+  it('reads the contracted present participle of a verb in -ίημι: συνιοῦσιν (Pro.8:9#4) is συνίημι V-PAP-DPM, V-PAP-DPN, beside its third plural', () => {
+    expect(listed('συνιοῦσιν')).toEqual(expect.arrayContaining([nfc('συνίημι V-PAP-DPM'), nfc('συνίημι V-PAP-DPN'), nfc('συνίημι V-PAI-3P')]));
+    expect(listed('ἀφιοῦσιν')).toContain(nfc('ἀφίημι V-PAP-DPM'));
+    expect(listed('συνιοῦσι')).toContain(nfc('συνίημι V-PAP-DPM'));
+    expect(listed('ποιοῦσιν').some((x) => x.includes('ίημι'))).toBe(false);
   });
 });

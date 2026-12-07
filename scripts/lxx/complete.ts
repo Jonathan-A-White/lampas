@@ -592,6 +592,14 @@ function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: st
     // a noun in -μα TBESG lacks (ὀλισθρήμασιν, χρώμασιν, ψεύμασιν; story mw-u2w5klk.630) is read from the form alone when the word has no candidate: the lemma is the form without its -σιν, in the accents it can have
     if (alone && !datived && /μασιν?$/.test(bare) && bare.length > 6 && !isCapital(alone)) for (const lemma of maLemmas(alone)) offer(lemma, 'N-DPN');
   }
+  // an adjective in -ής TBESG lacks (δυσμενέσι, δαψιλέσι; story mw-u2w5klk.660) is read from the form alone when the word has no candidate and its -έσι(ν) has the accent on the ε (a noun's dative plural in -εσιν is accented
+  // earlier, ἔκθεσιν): the lemma is the stem with -ής, the one form of the -ής adjective's three genders
+  if (alone && !datived && /εσιν?$/.test(bare) && bare.length > 5 && !isCapital(alone)) {
+    const spelled = alone.normalize('NFC').replace(/ν$/, '');
+    if (spelled.endsWith('έσι')) for (const gender of 'MNF') offer(`${spelled.slice(0, -3)}ής`, `A-DP${gender}`);
+  }
+  // the dative plural of a perfect active participle (γεγονόσι, ἀπολωλεκόσιν, πεποιθόσιν) and of the contracted present participle of a verb in -ίημι (συνιοῦσιν; story mw-u2w5klk.660): the ending's own stem
+  for (const r of participleDativeReadings(bare, lexicon)) offer(r.lemma, r.morph);
   // the accusative singular of a noun in -σις (ἔκθεσιν, ἐπικράτησιν, ἐκλύτρωσιν): the lemma is the form with its -ν as a -ς
   if (/[εηωα]σιν$/.test(bare)) {
     const entries = lexicon.get(`${bare.slice(0, -1)}σ`) ?? [];
@@ -619,6 +627,48 @@ function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: st
       }
     }
   }
+}
+
+/**
+ * The perfect active stems the ending rules cannot guess from the present (story mw-u2w5klk.660): the bare presents (as TBESG spells them) and the stem of their perfect participle, before its -ως, -ότες, -όσι.
+ * A stem in -κ- is a first perfect (V-RAP), any other a second perfect, which TAGNT parses V-2RAP and the parser lists beside V-RAP. A regular perfect in -κ- (λελυκόσιν) needs no row: perfectParticipleLemmas takes the reduplication off.
+ */
+const PERFECT_ACTIVE_STEMS: ReadonlyArray<readonly [readonly string[], string]> = [
+  [['γινομαι'], 'γεγον'], [['πειθω'], 'πεποιθ'], [['ολλυω', 'ολλυμι'], 'ολωλεκ'], [['ερχομαι'], 'εληλυθ'], [['οραω'], 'εωρακ'], [['λεγω'], 'ειρηκ'], [['ευρισκω'], 'ευρηκ'], [['εχω'], 'εσχηκ'],
+  [['λαμβανω'], 'ειληφ'], [['βαινω'], 'βεβηκ'], [['θνησκω'], 'τεθνηκ'], [['ιστημι'], 'εστηκ'], [['τιθημι'], 'τεθεικ'], [['διδωμι'], 'δεδωκ'], [['γινωσκω'], 'εγνωκ'], [['γραφω'], 'γεγραφ'],
+];
+
+/**
+ * The readings of a dative plural of a participle the nominal rules miss (story mw-u2w5klk.660, a fold of .644 and .637): the perfect active participle in -όσι(ν), its stem from `PERFECT_ACTIVE_STEMS` (with a prefix:
+ * compoundOf) or a regular perfect in -κ-, as V-RAP-DPM and DPN, beside V-2RAP when the stem has no -κ-; and the contracted present participle of a verb in -ίημι (συνιοῦσιν, ἀφιοῦσιν), whose form is the third
+ * plural's too. Only a verb TBESG has is offered. `bare` is the form's letters.
+ */
+function participleDativeReadings(bare: string, lexicon: Lexicon): Array<{ lemma: string; morph: string }> {
+  const out: Array<{ lemma: string; morph: string }> = [];
+  const perfect = (lemma: string | undefined, second: boolean): void => {
+    if (!lemma) return;
+    for (const code of second ? ['R', '2R'] : ['R']) for (const gender of 'MN') out.push({ lemma, morph: `V-${code}AP-DP${gender}` });
+  };
+  const dative = /^(.{4,})οσιν?$/.exec(bare);
+  if (dative) {
+    const stem = dative[1];
+    let listed = false;
+    for (const [presents, perfectStem] of PERFECT_ACTIVE_STEMS) {
+      if (!stem.endsWith(perfectStem)) continue;
+      listed = true;
+      const prefix = stem.slice(0, -perfectStem.length);
+      if (prefix.length === 1) continue;
+      for (const present of presents) perfect(prefix === '' ? verbOf(lexicon, present) : compoundOf(lexicon, prefix, present), !perfectStem.endsWith('κ'));
+    }
+    // a stem in -κ- the table lacks is a regular perfect (λελυκόσιν); one it has is read only by its row (ἐφεστηκόσιν is not ἔστω's)
+    if (!listed && stem.endsWith('κ')) for (const lemma of perfectParticipleLemmas(stem.slice(0, -1), lexicon)) perfect(lemma, false);
+  }
+  const contracted = /^(.{2,})ιουσιν?$/.exec(bare);
+  if (contracted) {
+    const lemma = verbOf(lexicon, `${contracted[1]}ιημι`);
+    if (lemma) for (const morph of ['V-PAP-DPM', 'V-PAP-DPN', 'V-PAI-3P']) out.push({ lemma, morph });
+  }
+  return out.filter((o, i) => out.findIndex((p) => p.lemma === o.lemma && p.morph === o.morph) === i);
 }
 
 /** The verb of a prefix and a bare verb: the prefix as it is, or without its vowel before a verb that begins with one (ἐπι- and ἔχω are ἐπέχω, ἐπίσχωμεν its second aorist subjunctive). */
@@ -899,6 +949,9 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     // 8. an adjective's genitive plural is one form in all three genders (πονηρῶν)
     const gp = /^A-GP([MFN])$/.exec(c.morph);
     if (gp) for (const gender of 'MFN') if (gender !== gp[1]) offer(c.lemma, `A-GP${gender}`);
+    // 8a. a middle or passive participle's genitive plural in -μενων is one form in all three genders (συστρεφομένων; story mw-u2w5klk.660); an active participle's feminine is another form (-ουσῶν)
+    const pgp = /^V-(.*P)-GP([MFN])$/.exec(c.morph);
+    if (pgp && /μενων$/.test(bare)) for (const gender of 'MFN') if (gender !== pgp[2]) offer(c.lemma, `V-${pgp[1]}-GP${gender}`);
     // 8b. the aorist passive's indicative and subjunctive are one form without accent and iota subscript (παροξύνθη, παροξυνθῇ; -θης, -θητε)
     for (const [ending, person] of PASSIVE_AORIST_ENDINGS) {
       if (!bare.endsWith(ending)) continue;
