@@ -59,6 +59,10 @@
 //      comparative TAGNT heads as a noun, COMPARATIVE_NOUNS) as the adjective's feminine; ἡμίσεις (ἥμισυς, whose own stem is accented) in the feminine; κακόφρονι (a positive in -ων read as a comparative) in the positive; ἐγκρυφίας (a masculine in -ίας TBESG heads
 //      as a neuter) as the masculine; εἵν as TBESG's indeclinable ἵν (N:N); a name in -θα, -βα, -φα or -χα (Δεβλάθα) in every case of the feminine; the unassimilated nasal and ττ of a form meeting its lemma's stem (πανμιγέσιν, παμμιγής); and the adjective in -ής
 //      first of a form in a circumflex final η (ψευδῆ: the noun ψεῦδος's plural is ψεύδη), nothing dropped.
+//  18. the degree forms (story mw-u2w5klk.662, a fold of .657 and .658; `degreeFamilies`, in `shapeReadings`): ONE rule for the lemma a comparative's or superlative's readings carry. TAGNT lemmatizes a degree under its positive (νέος A-ASN-C, μέγας
+//      A-DSF-C) and TBESG and Morpheus head the comparative (νεώτερος, μείζων), so a form that is a degree's mark and an ending is offered, each case, number and gender its ending has, with -C or -S, under the positive's lemma and under its
+//      own where it is a word of its own (μείζων, 'πλείων, πλεῖον', βέλτιστος, κάλλιστος, ἔχθιστος), with no candidate of either needed: φρονιμώτατος, ἀφρονέστατος, ἀσεβέστατε, ἰσχυρότεραι, βέλτιστα (the positive found in TBESG by the
+//      form's stem and connecting vowel, -ος, -ής and -ων); the table of the irregular ones is IRREGULAR_SUPERLATIVES and IRREGULAR_COMPARATIVES; and a comparative's nominative in -ων has its feminine (ἐλάττων, `adjectiveReadings`).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1833,6 +1837,12 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       }
     }
   }
+  // a comparative or superlative under its positive and its own lemma, with no candidate of either needed (story mw-u2w5klk.662: Gen.3:1#20 φρονιμώτατος, Gen.29:16#9 μείζονι, Gen.44:2#12 νεωτέρου)
+  if (parser) {
+    for (const { lemmas, seed } of degreeFamilies(letters, parser)) {
+      for (const reading of adjectiveReadings(seed, form)) for (const lemma of lemmas) if (!owned(lemma, reading)) out.push(beside(lemma, reading, VIA_DEGREE));
+    }
+  }
   // a possessive's readings: the same widening as the adjectives' above (`adjectiveReadings`), in the possessor's person the lemma has
   for (const c of [...out]) {
     if (!c.morph.startsWith('S-')) continue;
@@ -1855,6 +1865,7 @@ export const VIA_MASCULINE_IAS = 'a masculine in -ίας TBESG heads as a neuter
 export const VIA_INDECLINABLE_WORD = 'an indeclinable noun TBESG heads (N:N) that Swete spells with a diphthong: the lemma in every case of every gender (εἵν for ἵν)';
 export const VIA_POSSESSIVE = 'a possessive adjective: the same form in each gender and number its ending has (TAGNT tags only the ones it shows)';
 export const VIA_ADJECTIVE_ENDING = 'an adjective: the same form in each gender, number and case its ending has (TAGNT tags only the ones it shows: καθαρόν as the neuter alone)';
+export const VIA_DEGREE = 'a comparative or superlative: the positive\'s lemma (TAGNT\'s) and its own (TBESG\'s, Morpheus\'s), each with the degree\'s parsing and the gender, number and case the ending has (φρονιμώτατος, μείζονι, νεωτέρου)';
 export const VIA_ADVERB = 'the adverb TBESG heads of its own: the neuter of the adjective is also the adverb (ὕστερον)';
 /** The possessive adjectives TAGNT tags S- (and σφέτερος, the third person's, which it has no row for): each lemma's stem in bare letters, the possessor's person and number its code opens with, and whether the feminine singular is in -α (after ε, ι, ρ: ἡμετέρα) or -η (σή). By NFC lemma. */
 const POSSESSIVES: ReadonlyMap<string, readonly [stem: string, possessor: string, alpha: boolean]> = new Map(
@@ -1866,6 +1877,58 @@ const S_CODED_POSSESSIVES: ReadonlySet<string> = new Set(['σός', 'ἐμός',
 const NO_CANDIDATE_POSSESSIVES: readonly string[] = ['σός', 'ἐμός', 'ἡμέτερος', 'ὑμέτερος', 'σφέτερος'].map((l) => l.normalize('NFC'));
 /** The forms of ἐμός that are the personal pronoun's too (ἐμοῦ, ἐμοί, ἐμέ), bare: TAGNT tags them ἐγώ, and the pronoun is their reading before the possessive's (`SHORT_PRONOUNS` has the weak forms). */
 const PRONOUN_FORMS: ReadonlySet<string> = new Set(['εμου', 'εμοι', 'εμε']);
+
+/**
+ * The superlatives in -ιστος that are no regular formation, by what stands before their mark (μέγιστος: μεγ-, πλεῖστος: πλε-, βέλτιστος, κάλλιστος, ἔχθιστος), bare: the positive's lemma and the superlative's own. TBESG has no
+ * βέλτιστος, κάλλιστος or ἔχθιστος, and TAGNT lemmatizes each under the positive (ἀγαθός, καλός, ἐχθρός), so the guess rows of the Septuagint write either; both are offered (story mw-u2w5klk.662). NFC.
+ */
+const IRREGULAR_SUPERLATIVES: ReadonlyMap<string, readonly string[]> = new Map(
+  ([['μεγ', 'μέγας', 'μέγιστος'], ['πλε', 'πολύς', 'πλεῖστος'], ['βελτ', 'ἀγαθός', 'βέλτιστος'], ['καλλ', 'καλός', 'κάλλιστος'], ['εχθ', 'ἐχθρός', 'ἔχθιστος']] as const).map(([stem, ...lemmas]) => [stem, lemmas.map((l) => l.normalize('NFC'))]),
+);
+/**
+ * The comparatives in -ων that are no regular formation, by the stem their endings follow (μείζονι: μειζ-, πλείους: πλει-, βελτίονι: βελτι-), bare: the lemma whose endings they are (TBESG's μείζων; TAGNT's 'πλείων, πλεῖον'),
+ * the positive's lemma and the comparative's own, in the order the lemmas are offered (story mw-u2w5klk.662).
+ */
+const IRREGULAR_COMPARATIVES: ReadonlyArray<readonly [stem: string, seed: string, lemmas: readonly string[]]> = ([
+  ['μειζ', 'μείζων', ['μέγας', 'μείζων']],
+  ['πλει', 'πλείων', ['πολύς', 'πλείων, πλεῖον']],
+  ['βελτι', 'βελτίων', ['ἀγαθός', 'βελτίων']],
+] as const).map(([stem, seed, lemmas]) => [stem, seed.normalize('NFC'), lemmas.map((l) => l.normalize('NFC'))] as const);
+
+/**
+ * THE rule for the lemma a degree form's readings carry (story mw-u2w5klk.662, a fold of .657 and .658): TAGNT lemmatizes a comparative or superlative under its positive (νέος A-ASN-C for νεώτερον, μέγας for μείζονι) and TBESG and
+ * Morpheus head the comparative (μείζων, νεώτερος), while a form with no candidate of either (φρονιμώτατος, ἰσχυρότεραι, βέλτιστα) was read from nothing. So a form that is a degree's mark with an ending (-τερ-, -τατ- of the regular
+ * formation, -ιστ- of the irregular superlatives, a comparative in -ων's endings) is offered, each case, number and gender its ending has, with the degree's parsing (-C, -S), under the positive's lemma (the lexicon's, whose stem
+ * and connecting vowel the form shows: ἰσχυρ-ότερ-αι, ἀσεβ-έστατ-ε, ἀφρ-ον-έστατ-ος) and under the degree's own lemma where it is a word of its own (μείζων, βέλτιστος). Each is a family: the lemmas, and the candidate whose
+ * endings `adjectiveReadings` reads. `letters` are the form's bare letters.
+ */
+function degreeFamilies(letters: string, parser: Pick<Parser, 'lexicon'>): Array<{ lemmas: string[]; seed: WordCandidate }> {
+  const families: Array<{ lemmas: string[]; seed: WordCandidate }> = [];
+  const family = (lemmas: readonly string[], seedLemma: string, degree: '-C' | '-S'): void => {
+    if (lemmas.length > 0) families.push({ lemmas: [...lemmas], seed: beside(seedLemma, `A-NSM${degree}`, VIA_DEGREE) });
+  };
+  const mark = DEGREE_MARK.exec(letters);
+  // a comparative in -ων has no mark in its endings: a form with one (βέλτιστα, πλεῖστος) is the superlative of the stem
+  if (!mark) for (const [stem, seed, lemmas] of IRREGULAR_COMPARATIVES) if (letters.startsWith(stem)) family(lemmas, seed, '-C');
+  if (!mark) return families;
+  const [, prefix, kind] = mark;
+  if (kind === 'ιστ') {
+    const lemmas = IRREGULAR_SUPERLATIVES.get(prefix);
+    if (lemmas) family(lemmas, lemmas[0], '-S');
+    return families;
+  }
+  // the positive: an -ος adjective after its connecting vowel (ἰσχυρ-ο-τερ-, φρονιμ-ω-τατ-), an adjective in -ής after -ες- (ἀσεβ-ές-τατ-) and one in -ων after -ον-ες- (ἀφρ-ον-έστατ-ος)
+  const stems = /[οω]$/.test(prefix) ? [`${prefix.slice(0, -1)}οσ`] : prefix.endsWith('εσ') ? [`${prefix.slice(0, -2)}ησ`, ...(prefix.endsWith('ονεσ') ? [`${prefix.slice(0, -4)}ων`] : [])] : [];
+  const lemmas = new Set<string>();
+  for (const key of stems) {
+    if (key.length < 4) continue;
+    for (const e of parser.lexicon.get(key) ?? []) {
+      if (bareOf(e.lemma) === key && !e.contracted && /(^|[^A-Z])A($|[^A-Z])/.test(e.pos)) lemmas.add(e.lemma.normalize('NFC'));
+    }
+  }
+  for (const lemma of lemmas) family([lemma], lemma, kind === 'τερ' ? '-C' : '-S');
+  return families;
+}
 
 type Endings = ReadonlyArray<readonly [string, readonly string[]]>;
 /** The endings of an adjective in -ος, -η/-α, -ον (σός, σή, σόν; ἡμέτερος, ἡμετέρα) except the feminine singular, in bare letters (final sigma σ, no iota subscript), each with the case, number and gender codes the ending is. */
@@ -1938,7 +2001,8 @@ function adjectiveReadings(c: WordCandidate, form: string): string[] {
     return codesOf(threeEndings(alpha), letters.slice(stem.length), subscript).map((cng) => `S-${possessor}${cng}`);
   }
   if (!/^A-[NGDAV][SP][MFN](-[CS])?$/.test(c.morph) || S_CODED_POSSESSIVES.has(lemma)) return [];
-  const bare = bareOf(c.lemma);
+  // TAGNT writes the comparative's lemma with its neuter after a comma ('πλείων, πλεῖον'): the first is the stem's
+  const bare = bareOf(c.lemma.split(',')[0]);
   const own = /-[CS]$/.exec(c.morph)?.[0] ?? '';
   // a lemma that is a superlative's is the superlative's reading too (ἐλάχιστος A-NPN-C is also A-NPN-S); TAGNT lemmatizes a comparative under its positive (νέος A-ASN-C for νεώτερον), so a lemma in -τερος is not offered -C beside the reading it has
   const degrees = [...new Set([own, ...(/(ιστοσ|τατοσ)$/.test(bare) ? ['-S'] : [])])];
@@ -1954,6 +2018,8 @@ function adjectiveReadings(c: WordCandidate, form: string): string[] {
       if (SPELLED(letters).startsWith(SPELLED(stem))) {
         const tail = letters.slice(stem.length);
         codes = codesOf(bare.endsWith('οσ') ? threeEndings(/[ειρ]$/.test(stem)) : bare.endsWith('ησ') ? ES_ENDINGS : ON_ADJECTIVE_ENDINGS, tail, subscript);
+        // a comparative's nominative in -ων is the masculine's and the feminine's (ἐλάττων, Dan.2:39#6: story mw-u2w5klk.662); no other adjective in -ων has it from a rule's reading, which gives it to a form that is the whole lemma
+        if (codes.length === 0 && tail === 'ων' && own === '-C' && bare.endsWith('ων') && COMPARATIVE_ON.test(bare)) codes = ['NSM', 'NSF'];
       }
     }
   }
