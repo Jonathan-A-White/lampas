@@ -10,7 +10,11 @@ import { setSetting } from '../../src/settings/store';
 import { septuagintSetting } from '../../src/settings/definitions/septuagint';
 import { stubChapterFetch } from '../support/chapter-fetch';
 import { buildMaps, parseTvtms, SWETE_ENGLISH_SECTIONS } from '../../scripts/data/tvtms';
-import { buildLxxBook, lampasRefs, type LampasVerses } from '../../scripts/data/lxxChapter';
+import { buildLxxBook, englishByGreekVerse, lampasRefs, type LampasVerses } from '../../scripts/data/lxxChapter';
+import { parseUsfm, usfmFileOf } from '../../scripts/data/lxx2012';
+import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, pinnedPath } from '../../scripts/lxx/sources';
+import { sweteVerses, verseSetGaps } from '../../scripts/lxx/versesets';
+import { lxxRawData } from '../support/lxx-real-data';
 import { chapterFingerprint } from '../../scripts/data/chapterWriter';
 import type { SweteWord } from '../../scripts/lxx/swete';
 
@@ -650,7 +654,7 @@ describe("Brenton's 1 Kings 4 to 6 stand at the Swete verses their words are", (
   const BRENTON_KINGS: Readonly<Record<string, readonly string[]>> = {
     '4:16': ['4:16'], '4:17': ['4:19'], '4:18': ['4:17'], '4:19': ['4:18'],
     '4:20': ['4:20'], '4:21': ['4:21'], '4:22': ['4:22'], '4:23': ['4:23'], '4:24': ['4:24'], '4:25': ['4:24'], '4:26': ['4:24'], '4:27': ['4:24'], '4:28': ['4:24'],
-    '4:29': ['4:25'], '4:30': ['4:26'], '4:31': ['4:27'], '4:32': ['4:28'], '4:33': ['4:29'], '4:34': ['4:30'],
+    '4:29': ['4:25'], '4:30': ['4:26'], '4:31': ['4:27'], '4:32': ['4:28'], '4:33': ['4:29'], '4:34': ['4:30', '4:31', '4:32', '4:33'],
     '5:16': ['5:16'], '5:17': ['6:2'], '5:18': ['5:17'],
     '6:1': ['6:1', '6:2', '6:3', '6:4', '6:5'], '6:2': ['6:6'], '6:3': ['6:7', '6:8'], '6:4': ['6:9'], '6:5': ['6:10'], '6:6': ['6:11'], '6:7': ['6:12'], '6:8': ['6:13'], '6:9': ['6:14'],
     '6:10': ['6:15'], '6:11': ['6:15'], '6:12': ['6:15'], '6:13': ['6:15'], '6:14': ['6:15'], '6:15': ['6:16'], '6:16': ['6:17'], '6:17': ['6:18'], '6:18': ['6:18'], '6:19': ['6:18'],
@@ -679,9 +683,11 @@ describe("Brenton's 1 Kings 4 to 6 stand at the Swete verses their words are", (
     }
   });
 
-  it('leaves Brenton 1 Kings 1 to 3 and 7 on their own numbers', () => {
-    expect(at('1ki 3:1')).toEqual(['1ki 3:1']);
-    expect(at('1ki 7:1')).toEqual(['1ki 7:1']);
+  // Brenton's 3:1 holds Swete's 2:35-46 and his 7:1-12 are empty (mw-u2w5klk.663, below), so they are no longer on their own numbers
+  it('leaves Brenton 1 Kings 1 and 2 and 3:2-28 on their own numbers', () => {
+    expect(at('1ki 2:35')).toEqual(['1ki 2:35']);
+    expect(at('1ki 3:2')).toEqual(['1ki 3:2']);
+    expect(at('1ki 3:28')).toEqual(['1ki 3:28']);
   });
 });
 
@@ -1223,5 +1229,136 @@ describe("Swete's Greek Proverbs 15:29-16:4 and 20:10-24 stand at the Lampas ver
         }
       }
     }
+  });
+});
+
+// mw-u2w5klk.663 (folds .651, .652, .653; found by .607): Brenton's 1 Kings 2, 4, 7 and 10 (LXX2012) put the Greek's added passages where the Hebrew does, so Swete's verses there were hit by no Brenton verse or by the wrong one.
+// Read against Swete's verses (the fixture is the real chapters 2-4, 7, 8 and 10 of the USFM, tests/fixtures/lxx/lxx2012-1ki-2-10.usfm):
+// - 2:35-46: Brenton's 3:1 holds, after its own sentence, the Greek's 2:35a-46 as unnumbered paragraphs (its \vp 36) to 46) are Swete's 2:36-46, and the paragraphs after 46) the Greek's 2:46a-l), so it is the Greek 2:35-46 and each of 2:36-46 has its sentence;
+// - 4:31-33: Brenton's 4:34 ends with an unnumbered paragraph, 'Solomon took Pharao's daughter', three sentences that are Swete's 4:31, 4:32 and 4:33 (his 4:30 is 'And all the nations came');
+// - 7: Brenton's 7:1-12 are empty and its 7:13-51 are Swete's 7:1-37 (7:18 holds Swete's 6-7, 7:25 and 7:26 are Swete's 13 and 12, 7:31-32 are his 18 and 7:47 his 32-33); the paragraphs after 7:51 (\vp 1) to 12)) are Swete's 7:38-50;
+// - 10: Brenton's 10:22 holds Swete's 10:22-25, his 10:23-25 are Swete's 10:26-28, 10:26 holds 10:29-30 ('and he ruled over all the kings from the river') and 10:27-29 are 10:31-33;
+// - 8: Swete numbers 8:12-13 and puts no word under them (the table's Greek 8:53.1: his 8:53 holds 'Then spoke Solomon concerning the house', which Brenton's 8:53 holds too), so there is nothing to put at them.
+describe("Brenton's 1 Kings 2, 4, 7 and 10 stand at the Swete verses their words are (mw-u2w5klk.663)", () => {
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-1ki-2-10.usfm', 'utf8'));
+  const brenton = buildMaps([]);
+  const { byGreek, placedAt } = englishByGreekVerse(book, brenton);
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+  const at = (ref: string): string[] => brenton.lxx2012ToGreek(ref).refs.map((r) => r.slice(4));
+
+  it("mw-u2w5klk.651: gives Swete 4:30 only 'And all the nations came', and 4:31, 4:32 and 4:33 each their sentence of Brenton's tail paragraph", () => {
+    expect(text('1ki 4:30')).toBe('And all the nations came to hear the wisdom of Solomon, and ambassadors from all the kings of the earth, as many as heard of his wisdom.');
+    expect(text('1ki 4:31')).toBe('And Solomon took to himself the daughter of Pharao to wife, and brought her into the city of David until he had finished the house of the Lord, and his own house, and the wall of Jerusalem.');
+    expect(text('1ki 4:32')).toBe('Then went up Pharao the king of Egypt, and took Gazer, and burnt it and the Chananite dwelling in Mergab; and Pharao gave them as a dowry to his daughter the wife of Solomon:');
+    expect(text('1ki 4:33')).toBe('and Solomon rebuilt Gazer.');
+  });
+
+  it("mw-u2w5klk.652: maps Brenton 3:1 (the Greek 2:35a-46) to Swete 2:35-46 and gives each of 2:36-46 its sentence", () => {
+    expect(at('1ki 3:1')).toEqual(Array.from({ length: 12 }, (_, i) => `2:${35 + i}`));
+    expect(at('1ki 3:2')).toEqual(['3:2']);
+    const SENTENCES: Readonly<Record<number, string>> = {
+      36: 'And the king called Semei, and said to him, Build you a house in Jerusalem, and dwell there, and you shall not go out thence any whither.',
+      37: 'And it shall come to pass in the day that you shall go forth and cross over the brook Kedron, know assuredly that you shall certainly die: your blood shall be upon your head. And the king caused him to swear in that day.',
+      38: 'And Semei said to the king, Good is the word that you have spoken, my lord O king: thus will your servant do. And Semei lived in Jerusalem three years.',
+      39: 'And it came to pass after the three years, that two servants of Semei ran away to Anchus son of Maacha king of Geth: and it was told Semei, saying, Behold, your servants are in Geth.',
+      40: 'And Semei rose up, and saddled his ass, and went to Geth to Anchus to seek out his servants: and Semei went, and brought his servants out of Geth.',
+      41: 'And it was told Solomon, saying, Semei is gone out of Jerusalem to Geth, and has brought back his servants.',
+      42: 'And the king sent and called Semei, and said to him, Did I not adjure you by the Lord, and testify to you, saying, In whatever day you shall go out of Jerusalem, and go to the right or left, know certainly that you shall assuredly die?',
+      43: 'And why have you not kept the oath of the Lord, and the commandment which I commanded you?',
+      44: 'And the king said to Semei, You know all your mischief which your heart knows, which you did to David my father: and the Lord has recompensed your mischief on your own head.',
+      45: 'And king Solomon is blessed, and the throne of David shall be established before the Lord for ever.',
+    };
+    for (const [verse, sentence] of Object.entries(SENTENCES)) expect(text(`1ki 2:${verse}`), `Swete 2:${verse}`).toBe(sentence);
+    expect(text('1ki 2:46')).toMatch(/^And Solomon commanded Banaeas the son of Jodae, and he went forth and killed him\. And king Solomon was very prudent and wise.* And these were the princes of Solomon.* And Solomon had forty thousand brood mares.* so Solomon the son of David reigned over Israel and Juda in Jerusalem\.$/);
+    // Brenton's own 2:35 and the first paragraphs of 3:1 (the wisdom, the building, David's charge about Semei) are Swete's 2:35
+    expect(text('1ki 2:35')).toMatch(/^And the king appointed Banaeas son of Jodae in his place.* as the sand by the sea-shore\. And the wisdom of Solomon abounded.* and you shall bring down his grey hairs with blood to the grave\.$/);
+    expect(byGreek.has('1ki 3:1')).toBe(false);
+    expect(placedAt.get('1ki 3:1')).toBe('1ki 2:35');
+  });
+
+  it('mw-u2w5klk.653: stands Brenton 7:13-51 at Swete 7:1-37 and the paragraphs after 7:51 at 7:38-50, none at a verse past 7:50', () => {
+    expect(at('1ki 7:1')).toEqual([]);
+    expect(at('1ki 7:12')).toEqual([]);
+    const AT: Readonly<Record<number, readonly string[]>> = {
+      13: ['7:1'], 14: ['7:2'], 15: ['7:3'], 16: ['7:4'], 17: ['7:5'], 18: ['7:6', '7:7'], 19: ['7:8'], 20: ['7:9'], 21: ['7:9'], 22: ['7:9'], 23: ['7:10'], 24: ['7:11'],
+      25: ['7:13'], 26: ['7:12'], 27: ['7:14'], 28: ['7:15'], 29: ['7:16'], 30: ['7:17'], 31: ['7:18'], 32: ['7:18'], 33: ['7:19'], 34: ['7:20'], 35: ['7:21'], 36: ['7:22'], 37: ['7:23'],
+      38: ['7:24'], 39: ['7:25'], 40: ['7:26'], 41: ['7:27'], 42: ['7:28'], 43: ['7:29'], 44: ['7:30'], 45: ['7:31'], 47: ['7:32', '7:33'], 48: ['7:34'], 49: ['7:35'], 50: ['7:36'],
+      51: Array.from({ length: 14 }, (_, i) => `7:${37 + i}`),
+    };
+    for (const [verse, want] of Object.entries(AT)) expect(at(`1ki 7:${verse}`), `Brenton 7:${verse}`).toEqual([...want]);
+    for (let v = 1; v <= 51; v++) for (const r of at(`1ki 7:${v}`)) expect(Number(r.split(':')[1]), `Brenton 7:${v} at ${r}`).toBeLessThanOrEqual(50);
+    expect(text('1ki 7:1')).toBe('And king Solomon sent, and took Chiram out of Tyre,');
+    expect(text('1ki 7:6')).toMatch(/^And hanging work, two rows of brazen pomegranates.* for the second chapiter\.$/);
+    expect(text('1ki 7:7')).toBe('And he set up the pillars of the porch of the temple: and he set up the one pillar, and called its name Jachum: and he set up the second pillar, and called its name Boloz.');
+    expect(text('1ki 7:12')).toMatch(/^and its rim was as the work of the rim of a cup/);
+    expect(text('1ki 7:13')).toMatch(/^And there were twelve oxen under the sea/);
+    expect(text('1ki 7:18')).toBe('And there were axles in the wheels under the base. And the height of one wheel was a cubit and a half.');
+    expect(text('1ki 7:32')).toMatch(/^There was no reckoning of the brass .* there was no end of the weight of the brass\.$/);
+    expect(text('1ki 7:33')).toBe('In the country round about Jordan did he cast them, in the clay land between Socchoth and Sira.');
+    expect(text('1ki 7:37')).toMatch(/^So the work of the house of the Lord which Solomon wrought was finished.* into the treasures of the house of the Lord\.$/);
+    expect(text('1ki 7:38')).toBe('And Solomon built a house for himself in thirteen years.');
+    expect(text('1ki 7:41')).toBe('and there were three chambers, and space against space in three rows.');
+    expect(text('1ki 7:46')).toBe('All these were of costly stones, sculptured at intervals within even from the foundation even to the top, and outward to the great court,');
+    expect(text('1ki 7:47')).toBe('founded with large costly stones, stones of ten cubits and eight cubits long.');
+    expect(text('1ki 7:49')).toBe('There were three rows of hewn stones round about the great hall, and a row of sculptured cedar:');
+    expect(text('1ki 7:50')).toBe('and Solomon finished all his house.');
+    for (let v = 1; v <= 50; v++) expect(byGreek.has(`1ki 7:${v}`), `Swete 7:${v} has Brenton's English`).toBe(true);
+  });
+
+  it("mw-u2w5klk.653: stands Brenton 10:22 at Swete 10:22-25, 10:23-29 at 10:26-33 (10:30 'and he ruled over all the kings from the river'), each Swete verse 10:22-33 with English", () => {
+    expect(at('1ki 10:21')).toEqual(['10:21']);
+    expect(at('1ki 10:22')).toEqual(['10:22', '10:23', '10:24', '10:25']);
+    expect(at('1ki 10:23')).toEqual(['10:26']);
+    expect(at('1ki 10:24')).toEqual(['10:27']);
+    expect(at('1ki 10:25')).toEqual(['10:28']);
+    expect(at('1ki 10:26')).toEqual(['10:29', '10:30']);
+    expect(at('1ki 10:27')).toEqual(['10:31']);
+    expect(at('1ki 10:28')).toEqual(['10:32']);
+    expect(at('1ki 10:29')).toEqual(['10:33']);
+    for (let v = 22; v <= 33; v++) expect(byGreek.has(`1ki 10:${v}`), `Swete 10:${v} has Brenton's English`).toBe(true);
+    expect(text('1ki 10:22')).toMatch(/^For Solomon had a ship of Tharsis.* wrought stones, and hewn stones\.$/);
+    expect(text('1ki 10:23')).toMatch(/^This was the arrangement of the provision which king Solomon fetched.* and all the cities of the horsemen,$/);
+    expect(text('1ki 10:24')).toMatch(/^and the fortification of Solomon which he purposed to build.* and Solomon made them tributaries until this day\.$/);
+    expect(text('1ki 10:25')).toMatch(/^But of the children of Israel Solomon made nothing.* and his horsemen\.$/);
+    expect(text('1ki 10:26')).toBe('And Solomon increased beyond all the kings of the earth in wealth and wisdom.');
+    expect(text('1ki 10:29')).toBe('And Solomon had four thousand mares for his chariots, and twelve thousand horsemen: and he put them in the cities of his chariots, and with the king in Jerusalem:');
+    expect(text('1ki 10:30')).toBe('and he ruled over all the kings from the river to the land of the Philistines, and to the borders of Egypt.');
+    expect(text('1ki 10:31')).toBe('And the king made gold and silver in Jerusalem as stones, and he made cedars as the sycamores in the plain for multitude.');
+    expect(text('1ki 10:33')).toMatch(/^And that which proceeded out of Egypt went up thus/);
+  });
+
+  it("mw-u2w5klk.653: leaves Brenton 8 on its own numbers: Swete's 8:12 and 8:13 have no word (his 8:53 holds 'Then spoke Solomon concerning the house'), and Brenton's 8:53 is at Swete's 8:53", () => {
+    for (let v = 14; v <= 66; v++) expect(at(`1ki 8:${v}`), `Brenton 8:${v}`).toEqual([`8:${v}`]);
+    expect(text('1ki 8:53')).toMatch(/^Because you have set them apart.*Then spoke Solomon concerning the house.* is not this written in the book of the song\?$/);
+    expect(byGreek.has('1ki 8:12')).toBe(false);
+    expect(byGreek.has('1ki 8:13')).toBe(false);
+  });
+});
+
+// mw-u2w5klk.663: the verse-set sweep of the whole of Brenton's 1 Kings against Swete's (scripts/lxx/versesets.ts, the real files). Before the rows it found, in chapters 2-10: 1ki 2 Swete 36-46 with no English, 1ki 3 Brenton 3:1 at Swete's 3:1 (no word), 1ki 4 Swete 31-33 with no English,
+// 1ki 7 Brenton 7:51 where Swete has no verse and Swete 46 with no English, 1ki 10 Swete 30-33 with no English; after them no Swete verse with words lacks English and no Brenton verse stands past a Swete chapter's end. What is left is Brenton's verses at Swete verses
+// his file numbers and puts no word under (the English stands at the number, the Greek is in the verse named): each is named with its reason.
+describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's 1 Kings finds no Swete verse without English and no Brenton verse past a Swete chapter's end (mw-u2w5klk.663)", () => {
+  const real = lxxRawData();
+  const NO_WORD: Readonly<Record<string, string>> = {
+    '1ki 9': "Swete numbers 9:15-25 and puts no word under them: Brenton's 9:14-25 is one USFM range, and its words are Swete's 9:14",
+    '1ki 11': "Swete numbers 11:23-25 and 11:39 and puts no word under them (the Greek 11:22 ends with Ader's return); Brenton has verses at them",
+    '1ki 12': 'Swete numbers 12:2 and 12:17 and puts no word under them; Brenton has verses at them',
+    '1ki 13': 'Swete numbers 13:27 and puts no word under it; Brenton has a verse at it',
+    '1ki 14': 'Swete numbers 14:1-20 and puts no word under them (his Greek has that story at 12:24); Brenton has them as the Hebrew does',
+    '1ki 15': 'Swete numbers 15:6 and 15:32 and puts no word under them; Brenton has verses at them',
+    '1ki 20': 'Swete numbers 20:11-12 and puts no word under them; Brenton has verses at them',
+    '1ki 22': 'Swete numbers 22:47-50 and puts no word under them; Brenton has them as the Hebrew does',
+  };
+  it('lists no verse of Swete without English and no Brenton verse past the end of a chapter, and names each Brenton verse at a Swete verse with no word', () => {
+    const swete = sweteVerses(readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_VERSIFICATION), 'utf8'), readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_WORDS), 'utf8'));
+    const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, '1ki')!, 'utf8'));
+    const gaps = verseSetGaps(book, buildMaps([]), swete);
+    expect(gaps.flatMap((g) => g.noEnglish.map((v) => `${g.chapter}:${v}`))).toEqual([]);
+    expect(gaps.flatMap((g) => g.noSuchVerse.map((v) => `${g.chapter}:${v}`))).toEqual([]);
+    expect(gaps.map((g) => g.chapter)).toEqual(Object.keys(NO_WORD));
+    expect(Object.fromEntries(gaps.map((g) => [g.chapter, g.noWord.join(',')]))).toEqual({
+      '1ki 9': '15,16,17,18,19,20,21,22,23,24,25', '1ki 11': '23,24,25,39', '1ki 12': '2,17', '1ki 13': '27', '1ki 14': Array.from({ length: 20 }, (_, i) => i + 1).join(','), '1ki 15': '6,32', '1ki 20': '11,12', '1ki 22': '47,48,49,50',
+    });
   });
 });
