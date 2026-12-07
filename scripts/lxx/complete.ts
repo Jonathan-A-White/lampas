@@ -55,6 +55,10 @@
 //      case, number and gender its form's ending has, the iota subscript deciding the dative (ἀριστερᾷ); ἡμός, ὑμός and σφέτερος (Morpheus's and the third person's) are in the same table; ἐμός, ἡμέτερος, ὑμέτερος and σφέτερος are offered
 //      with no candidate of their own, as σός is (rule 14), but for ἐμοῦ, ἐμοί, ἐμέ (the pronoun's); the adverb TBESG heads beside the neuter an adjective is read as (ὕστερον ADV); and a lemma TBESG says is `Variant for` a headword
 //      (γένημα for γέννημα, `variantReadings`) is offered under the headword too, with the rules' junk of a stem that is the whole lemma (CONJ, PREP, V-PAI-1S) hidden by `junkReadings`. A reading made of one `madeUp` hides is hidden with it.
+//  17. the noun and the adjective in the genders, cases and order a form allows (story mw-u2w5klk.661, a fold of .655, .636, .649, .650 and .656; `shapeReadings`, `adjectiveReadings`, `accentedAdjectiveFirst`, parser.ts `declinedNameReadings`): πρεσβυτέρα (a
+//      comparative TAGNT heads as a noun, COMPARATIVE_NOUNS) as the adjective's feminine; ἡμίσεις (ἥμισυς, whose own stem is accented) in the feminine; κακόφρονι (a positive in -ων read as a comparative) in the positive; ἐγκρυφίας (a masculine in -ίας TBESG heads
+//      as a neuter) as the masculine; εἵν as TBESG's indeclinable ἵν (N:N); a name in -θα, -βα, -φα or -χα (Δεβλάθα) in every case of the feminine; the unassimilated nasal and ττ of a form meeting its lemma's stem (πανμιγέσιν, παμμιγής); and the adjective in -ής
+//      first of a form in a circumflex final η (ψευδῆ: the noun ψεῦδος's plural is ψεύδη), nothing dropped.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
