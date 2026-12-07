@@ -1,0 +1,234 @@
+{
+  "reasons": {
+    "supplied-word": "A word Brenton supplies (or spreads over several words of his English, as 'man', 'things', 'case', 'kind'); the Greek of this verse has no word for it.",
+    "greek-in-the-next-verse": "The Greek this English renders stands in the next verse of Swete, so no word of this verse fits it.",
+    "greek-in-the-verse-before": "The Greek this English renders stands in the verse before in Swete, so no word of this verse fits it.",
+    "no-greek-word-left": "Read against the Greek of this verse: every Greek word that could say it is already paired to English that renders it better (Brenton's wording is freer than the Greek here), so the pass left it with no Greek rather than put a word on it that it does not render."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 8,
+      "leftovers": [
+        ["1:6:arising", "greek-in-the-verse-before"],
+        ["1:11:things", "supplied-word"],
+        ["1:11:time", "no-greek-word-left"],
+        ["1:16:applied", "greek-in-the-next-verse"],
+        ["1:16:heart", "greek-in-the-next-verse"],
+        ["1:16:know", "greek-in-the-next-verse"],
+        ["1:16:knowledge", "greek-in-the-next-verse"],
+        ["1:16:wisdom", "greek-in-the-next-verse"]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 17,
+      "leftovers": [
+        ["2:3:kind", "supplied-word"],
+        ["2:8:cupbearers", "no-greek-word-left"],
+        ["2:8:men", "supplied-word"],
+        ["2:8:women", "supplied-word"],
+        ["2:14:man", "supplied-word"],
+        ["2:16:forasmuch", "no-greek-word-left"],
+        ["2:16:man", "supplied-word"],
+        ["2:16:man", "supplied-word"],
+        ["2:18:took", "no-greek-word-left"],
+        ["2:19:grew", "no-greek-word-left"],
+        ["2:19:man", "supplied-word"],
+        ["2:19:power", "no-greek-word-left"],
+        ["2:19:wherein", "supplied-word"],
+        ["2:21:one", "supplied-word"],
+        ["2:22:happens", "no-greek-word-left"],
+        ["2:23:days", "no-greek-word-left"],
+        ["2:26:god", "no-greek-word-left"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 12,
+      "leftovers": [
+        ["3:5:together", "supplied-word"],
+        ["3:9:things", "supplied-word"],
+        ["3:9:wherein", "supplied-word"],
+        ["3:12:man", "supplied-word"],
+        ["3:13:case", "supplied-word"],
+        ["3:14:men", "supplied-word"],
+        ["3:15:appointed", "no-greek-word-left"],
+        ["3:16:one", "supplied-word"],
+        ["3:19:befalls", "no-greek-word-left"],
+        ["3:20:formed", "no-greek-word-left"],
+        ["3:20:go", "no-greek-word-left"],
+        ["3:22:thing", "supplied-word"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 8,
+      "leftovers": [
+        ["4:2:many", "no-greek-word-left"],
+        ["4:5:own", "supplied-word"],
+        ["4:5:together", "supplied-word"],
+        ["4:8:alone", "no-greek-word-left"],
+        ["4:9:seeing", "no-greek-word-left"],
+        ["4:11:alone", "no-greek-word-left"],
+        ["4:13:how", "no-greek-word-left"],
+        ["4:14:come", "no-greek-word-left"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 11,
+      "leftovers": [
+        ["5:3:vow", "no-greek-word-left"],
+        ["5:6:evil", "no-greek-word-left"],
+        ["5:7:one", "supplied-word"],
+        ["5:7:ones", "supplied-word"],
+        ["5:8:dependent", "no-greek-word-left"],
+        ["5:10:right", "no-greek-word-left"],
+        ["5:12:namely", "no-greek-word-left"],
+        ["5:13:man", "supplied-word"],
+        ["5:14:forth", "supplied-word"],
+        ["5:17:man", "supplied-word"],
+        ["5:17:seen", "no-greek-word-left"]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 5,
+      "leftovers": [
+        ["6:2:things", "supplied-word"],
+        ["6:5:more", "supplied-word"],
+        ["6:5:rest", "no-greek-word-left"],
+        ["6:8:direction", "no-greek-word-left"],
+        ["6:8:man", "supplied-word"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 24,
+      "leftovers": [
+        ["7:1:during", "no-greek-word-left"],
+        ["7:2:better", "no-greek-word-left"],
+        ["7:3:man", "supplied-word"],
+        ["7:3:warning", "no-greek-word-left"],
+        ["7:4:heart", "no-greek-word-left"],
+        ["7:4:made", "no-greek-word-left"],
+        ["7:6:man", "supplied-word"],
+        ["7:8:mad", "no-greek-word-left"],
+        ["7:8:man", "supplied-word"],
+        ["7:15:agree", "no-greek-word-left"],
+        ["7:15:one", "supplied-word"],
+        ["7:15:say", "no-greek-word-left"],
+        ["7:16:man", "supplied-word"],
+        ["7:16:man", "supplied-word"],
+        ["7:19:forth", "supplied-word"],
+        ["7:19:well", "no-greek-word-left"],
+        ["7:20:man", "supplied-word"],
+        ["7:22:men", "supplied-word"],
+        ["7:24:far", "no-greek-word-left"],
+        ["7:24:things", "supplied-word"],
+        ["7:26:man", "supplied-word"],
+        ["7:26:things", "supplied-word"],
+        ["7:27:more", "supplied-word"],
+        ["7:28:seeking", "no-greek-word-left"]
+      ]
+    },
+    "8": {
+      "gaps": 0,
+      "model": 15,
+      "leftovers": [
+        ["8:1:interpretation", "greek-in-the-verse-before"],
+        ["8:1:knows", "greek-in-the-verse-before"],
+        ["8:1:knows", "greek-in-the-verse-before"],
+        ["8:1:saying", "greek-in-the-verse-before"],
+        ["8:1:wise", "greek-in-the-verse-before"],
+        ["8:3:hasty", "no-greek-word-left"],
+        ["8:4:power", "no-greek-word-left"],
+        ["8:7:one", "supplied-word"],
+        ["8:9:power", "no-greek-word-left"],
+        ["8:10:place", "no-greek-word-left"],
+        ["8:11:part", "no-greek-word-left"],
+        ["8:13:forasmuch", "no-greek-word-left"],
+        ["8:17:however", "no-greek-word-left"],
+        ["8:17:labor", "no-greek-word-left"],
+        ["8:17:man", "supplied-word"]
+      ]
+    },
+    "9": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["9:1:saw", "no-greek-word-left"],
+        ["9:1:though", "no-greek-word-left"],
+        ["9:2:vanity", "no-greek-word-left"],
+        ["9:3:during", "no-greek-word-left"],
+        ["9:3:go", "no-greek-word-left"],
+        ["9:9:wherein", "supplied-word"],
+        ["9:14:suppose", "no-greek-word-left"]
+      ]
+    },
+    "10": {
+      "gaps": 0,
+      "model": 23,
+      "leftovers": [
+        ["10:1:corrupt", "no-greek-word-left"],
+        ["10:1:little", "no-greek-word-left"],
+        ["10:1:more", "supplied-word"],
+        ["10:1:ointment", "no-greek-word-left"],
+        ["10:1:preparation", "no-greek-word-left"],
+        ["10:1:sweet", "no-greek-word-left"],
+        ["10:2:hand", "no-greek-word-left"],
+        ["10:2:man", "supplied-word"],
+        ["10:3:folly", "no-greek-word-left"],
+        ["10:3:way", "no-greek-word-left"],
+        ["10:4:offenses", "no-greek-word-left"],
+        ["10:6:men", "supplied-word"],
+        ["10:6:one", "supplied-word"],
+        ["10:6:very", "no-greek-word-left"],
+        ["10:8:breaks", "no-greek-word-left"],
+        ["10:10:case", "supplied-word"],
+        ["10:10:man", "supplied-word"],
+        ["10:11:serpent", "no-greek-word-left"],
+        ["10:15:one", "supplied-word"],
+        ["10:18:brought", "no-greek-word-left"],
+        ["10:18:low", "no-greek-word-left"],
+        ["10:19:men", "supplied-word"],
+        ["10:19:things", "supplied-word"]
+      ]
+    },
+    "11": {
+      "gaps": 0,
+      "model": 14,
+      "leftovers": [
+        ["11:1:forth", "supplied-word"],
+        ["11:3:fall", "no-greek-word-left"],
+        ["11:3:fall", "no-greek-word-left"],
+        ["11:3:northward", "no-greek-word-left"],
+        ["11:3:pour", "no-greek-word-left"],
+        ["11:3:tree", "no-greek-word-left"],
+        ["11:5:hid", "no-greek-word-left"],
+        ["11:6:alike", "no-greek-word-left"],
+        ["11:6:sort", "supplied-word"],
+        ["11:6:whether", "supplied-word"],
+        ["11:8:many", "no-greek-word-left"],
+        ["11:9:heart", "no-greek-word-left"],
+        ["11:9:man", "supplied-word"],
+        ["11:9:things", "supplied-word"]
+      ]
+    },
+    "12": {
+      "gaps": 0,
+      "model": 8,
+      "leftovers": [
+        ["12:3:tremble", "no-greek-word-left"],
+        ["12:3:women", "supplied-word"],
+        ["12:4:because", "no-greek-word-left"],
+        ["12:4:mill", "no-greek-word-left"],
+        ["12:12:means", "no-greek-word-left"],
+        ["12:13:sun", "no-greek-word-left"],
+        ["12:14:whether", "supplied-word"],
+        ["12:14:whether", "supplied-word"]
+      ]
+    }
+  }
+}
