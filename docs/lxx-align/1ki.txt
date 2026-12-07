@@ -8,8 +8,8 @@ Morpheus mapping: 9.
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 Kings 1 | 53 | 1,251 | 1,032 | 82.5% | 57.0% | — |
-| 1 Kings 2 | 46 | 1,846 | 841 | 45.6% | 30.6% | — |
+| 1 Kings 2 | 46 | 1,846 | 1,506 | 81.6% | 55.9% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Kings | 99 | 3,097 | 1,873 | 60.5% | 41.2% | — |
+| 1 Kings | 99 | 3,097 | 2,538 | 82.0% | 56.3% | — |
