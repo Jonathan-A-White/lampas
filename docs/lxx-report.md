@@ -34,7 +34,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.5% | 0.1 | 8.6% of 187 | 7 / 5 / 71 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.6% | 1.0 | 0.0% of 25 | 2 / 2 / 9 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.6% | 25.2% | 0 | 0.4% | 0.4 | 7.9% of 253 | 0 / 9 / 67 | all | SHIPPABLE |
-| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 20.1% | 783 | 0.2% | 0.2 | — | 1 / 3 / 37 | 1-20 of 24 | NOT: pending: 783 |
+| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.3% | 0.2 | — | 5 / 6 / 42 | all | SHIPPABLE |
 | 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 0.0% | 5,170 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 5170 |
 | 2 Kings (2Ki) | 18,618 | 65.7% | 3.6% | 5.9% | 0.0% | 4,616 | 0.0% | 0.1 | — | 0 / 0 / 0 | none | NOT: pending: 4616 |
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 0.0% | 5,247 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 5247 |
@@ -65,6 +65,6 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 0.0% | 1,203 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1203 |
 | Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 0.0% | 340 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 340 |
 
-476,129 words in 39 books; 21 SHIPPABLE, 23 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
+476,129 words in 39 books; 22 SHIPPABLE, 23 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
 
 <!-- lxx-report:end -->
