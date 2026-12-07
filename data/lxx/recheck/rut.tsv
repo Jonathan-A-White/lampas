@@ -1,0 +1,26 @@
+ref	parsing	lemma	mark	confidence	note
+Rut.1:2#24	N-GSM	Μωάβ		0.80	
+Rut.2:2#18	R-GSM	ὅς, ἥ		0.80	
+Rut.2:4#3	N-NSM	Βοόζ		0.80	
+Rut.2:5#7	T-DSN	ὁ		0.80	
+Rut.2:6#5	T-NSN	ὁ		0.80	
+Rut.2:7#11	T-GPM	ὁ		0.80	
+Rut.2:9#23	R-ASN	ὅς, ἥ	unsure	0.50	model: unsure
+Rut.2:10#28	A-NSF	ξένος		0.80	
+Rut.2:11#38	V-AOI-2S	πορεύομαι		0.80	
+Rut.2:13#5	N-ASF	χάρις		0.80	
+Rut.2:15#7	N-NSM	Βοόζ		0.80	
+Rut.3:2#16	T-ASM	ὁ		0.80	
+Rut.3:4#5	V-APN	κοιμάω		0.80	
+Rut.3:10#19	A-ASN	πρῶτος		0.80	
+Rut.3:13#1	V-AOM-2S	αὐλίζομαι		0.80	
+Rut.3:17#4	T-APN	ὁ		0.80	
+Rut.3:17#8	D-APN	οὗτος		0.80	
+Rut.4:5#16	N-GSF	Ῥούθ		0.80	
+Rut.4:7#24	T-ASN	ὁ		0.80	
+Rut.4:9#20	A-APN	πᾶς		0.80	
+Rut.4:9#24	N-DSM	Χελαιών		0.80	
+Rut.4:9#26	T-DSM	ὁ		0.80	
+Rut.4:9#30	N-GSF	Νωεμείν		0.80	
+Rut.4:11#2	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
+Rut.4:12#9	N-GSM	Φάρες		0.80	
