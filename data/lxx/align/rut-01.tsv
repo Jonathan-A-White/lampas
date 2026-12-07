@@ -1,0 +1,200 @@
+ref	run	text	g	mark	confidence
+Rut.1:1	1	came	-		0.80
+Rut.1:1	2	pass	-		0.80
+Rut.1:1	2	when	2,3		0.80
+Rut.1:1	3	ruled,	4		0.80
+Rut.1:1	3	that there	-		0.80
+Rut.1:1	4	a	-		0.80
+Rut.1:1	5	a	-		0.80
+Rut.1:1	6	went	14		0.80
+Rut.1:1	7	to	-		0.80
+Rut.1:1	8	the	-		0.80
+Rut.1:1	9	of	-		0.80
+Rut.1:1	10	wife,	27,28		0.80
+Rut.1:1	11	his two	-		0.80
+Rut.1:2	1	his wife's	-		0.80
+Rut.1:2	2	Noemin, and	-		0.80
+Rut.1:2	3	names of	-		0.80
+Rut.1:2	4	of	17		0.80
+Rut.1:2	5	they	-		0.80
+Rut.1:2	6	the	-		0.80
+Rut.1:2	7	of	-		0.80
+Rut.1:2	8	remained	-		0.80
+Rut.1:3	1	of	5		0.80
+Rut.1:3	2	was	-		0.80
+Rut.1:4	1	they	-		0.80
+Rut.1:4	2	to	-		0.80
+Rut.1:4	3	wives,	-		0.80
+Rut.1:4	4	of	-		0.80
+Rut.1:4	5	the	-		0.80
+Rut.1:4	6	of	-		0.80
+Rut.1:4	7	was	-		0.80
+Rut.1:4	8	the	-		0.80
+Rut.1:4	9	of	-		0.80
+Rut.1:4	10	they	-		0.80
+Rut.1:4	11	about	17		0.80
+Rut.1:5	1	also;	2,3		0.80
+Rut.1:5	2	was	-		0.80
+Rut.1:5	3	husband	13,14		0.80
+Rut.1:6	1	rose up	1		0.80
+Rut.1:6	2	her	4		0.80
+Rut.1:6	3	of the	-		0.80
+Rut.1:6	4	of	-		0.80
+Rut.1:6	5	she	-		0.80
+Rut.1:6	6	the	-		0.80
+Rut.1:6	7	of	-		0.80
+Rut.1:6	8	the	-		0.80
+Rut.1:6	9	had	-		0.80
+Rut.1:6	10	to	-		0.80
+Rut.1:7	1	she	-		0.80
+Rut.1:7	2	forth	-		0.80
+Rut.1:7	3	of	-		0.80
+Rut.1:7	4	she	-		0.80
+Rut.1:7	5	they	-		0.80
+Rut.1:7	6	to	20		0.80
+Rut.1:7	7	of	-		0.80
+Rut.1:8	1	to	3		0.80
+Rut.1:8	2	daughter-in-law,	4		0.80
+Rut.1:8	2	Go	6		0.80
+Rut.1:8	2	now,	7		0.80
+Rut.1:8	2	return	8		0.80
+Rut.1:8	3	the	-		0.80
+Rut.1:8	4	of	-		0.80
+Rut.1:8	5	the	-		0.80
+Rut.1:8	6	deal	14		0.80
+Rut.1:8	6	mercifully	18		0.80
+Rut.1:8	7	you⌃ have	-		0.80
+Rut.1:9	1	The	-		0.80
+Rut.1:9	2	grant	0		0.80
+Rut.1:9	3	that you⌃ may	3		0.80
+Rut.1:9	4	of you	-		0.80
+Rut.1:9	5	the	-		0.80
+Rut.1:9	6	of	-		0.80
+Rut.1:9	7	husband:	9		0.80
+Rut.1:9	8	she	-		0.80
+Rut.1:9	9	they	-		0.80
+Rut.1:9	10	up	-		0.80
+Rut.1:10	1	they	-		0.80
+Rut.1:10	2	to	-		0.80
+Rut.1:10	3	We will return	5		0.80
+Rut.1:11	1	now,	4		0.80
+Rut.1:11	2	why	8,9		0.80
+Rut.1:11	2	do you⌃	-		0.80
+Rut.1:11	2	go	10		0.80
+Rut.1:11	3	have	-		0.80
+Rut.1:11	4	yet	-		0.80
+Rut.1:11	5	be	-		0.80
+Rut.1:12	1	now,	1		0.80
+Rut.1:12	1	my	-		0.80
+Rut.1:12	2	am too	-		0.80
+Rut.1:12	3	Suppose	-		0.80
+Rut.1:12	4	should	-		0.80
+Rut.1:13	1	would you⌃	0		0.80
+Rut.1:13	1	wait	-		0.80
+Rut.1:13	2	grown?	-		0.80
+Rut.1:13	3	would you⌃ refrain from being married for their sakes?	-		0.80
+Rut.1:13	4	am grieved	-		0.80
+Rut.1:13	5	the	-		0.80
+Rut.1:13	6	of the	-		0.80
+Rut.1:13	7	has	-		0.80
+Rut.1:13	8	forth against	24		0.80
+Rut.1:14	1	they	-		0.80
+Rut.1:14	2	up	2		0.80
+Rut.1:15	1	has	-		0.80
+Rut.1:15	2	now	18		0.80
+Rut.1:15	3	also	19		0.80
+Rut.1:16	1	Intreat me	-		0.80
+Rut.1:16	2	to	6		0.80
+Rut.1:16	3	to return	10		0.80
+Rut.1:16	3	from following	11		0.80
+Rut.1:16	4	wherever	15,16		0.80
+Rut.1:16	5	will	-		0.80
+Rut.1:16	6	wherever	20,21		0.80
+Rut.1:16	7	lodge,	22		0.80
+Rut.1:16	7	I will lodge;	23		0.80
+Rut.1:16	7	your	-		0.80
+Rut.1:16	8	shall be	-		0.80
+Rut.1:17	1	you	-		0.80
+Rut.1:17	2	I will	-		0.80
+Rut.1:17	3	and	-		0.80
+Rut.1:17	4	will I be	-		0.80
+Rut.1:17	5	the	-		0.80
+Rut.1:17	6	so	7		0.80
+Rut.1:17	6	to	-		0.80
+Rut.1:17	7	more also,	12,13		0.80
+Rut.1:17	8	I leave you,	-		0.80
+Rut.1:17	9	only shall divide	16		0.80
+Rut.1:18	1	was determined	4		0.80
+Rut.1:18	1	to go	6,7		0.80
+Rut.1:18	2	to	11		0.80
+Rut.1:18	3	any more.	15		0.80
+Rut.1:19	1	they went	0		0.80
+Rut.1:19	2	of them	-		0.80
+Rut.1:19	3	they	-		0.80
+Rut.1:19	4	came	-		0.80
+Rut.1:19	5	pass, when they arrived at Bethleem, that	-		0.80
+Rut.1:19	6	rang with	10		0.80
+Rut.1:19	7	they	-		0.80
+Rut.1:20	1	she	-		0.80
+Rut.1:20	2	Nay,	5		0.80
+Rut.1:20	2	do	-		0.80
+Rut.1:20	3	Mighty One	17		0.80
+Rut.1:20	3	has dealt	-		0.80
+Rut.1:20	4	bitterly	-		0.80
+Rut.1:21	1	went out	2		0.80
+Rut.1:21	2	has brought	-		0.80
+Rut.1:21	3	back	-		0.80
+Rut.1:21	4	why	10,11		0.80
+Rut.1:21	5	you⌃	-		0.80
+Rut.1:21	6	whereas	15		0.80
+Rut.1:21	6	the	-		0.80
+Rut.1:21	7	has	-		0.80
+Rut.1:21	8	Mighty One	21		0.80
+Rut.1:21	8	has afflicted	22		0.80
+Rut.1:22	1	So	0		0.80
+Rut.1:22	2	daughter-in-law,	7,8		0.80
+Rut.1:22	2	returned	1,10		0.80
+Rut.1:22	3	the	-		0.80
+Rut.1:22	4	of	-		0.80
+Rut.1:22	5	they	14		0.80
+Rut.1:22	6	the	-		0.80
+Rut.1:22	7	of	-		0.80
+Rut.1:1	ok	sojourn	21		0.80
+Rut.1:1	ok	land	23		0.80
+Rut.1:2	ok	Ephrathites	14		0.80
+Rut.1:2	ok	land	22		0.80
+Rut.1:4	ok	Moab;	4		0.80
+Rut.1:4	ok	lived	15		0.80
+Rut.1:7	ok	went	16		0.80
+Rut.1:8	ok	dealt	20		0.80
+Rut.1:14	ok	again;	7		0.80
+Rut.1:16	ok	go,	17		0.80
+Rut.1:16	ok	go,	18		0.80
+Rut.1:22	ok	came	16		0.80
+Rut.1:1	fix	came to pass	1		0.80
+Rut.1:1	fix	it	-		0.80
+Rut.1:1	fix	his two	31,33		0.80
+Rut.1:2	fix	was	-		0.80
+Rut.1:2	fix	remained	25		0.80
+Rut.1:4	fix	wives, women	3		0.80
+Rut.1:7	fix	went forth out	1,2		0.80
+Rut.1:11	fix	have I yet	13,14,15		0.80
+Rut.1:11	fix	to be your	22,23,24		0.80
+Rut.1:13	fix	wait for	2		0.80
+Rut.1:13	fix	till they should be grown?	3,4,5		0.80
+Rut.1:13	fix	would you⌃ refrain from being married for their sakes?	7,8,9,10,11,12		0.80
+Rut.1:13	fix	I am grieved	18,19		0.80
+Rut.1:16	fix	I	-		0.80
+Rut.1:16	fix	Intreat me	4,5		0.80
+Rut.1:17	fix	wherever	1,2		0.80
+Rut.1:17	fix	if	-		0.80
+Rut.1:17	fix	between	17,18		0.80
+Rut.1:20	fix	has dealt very bitterly	13,18		0.80
+Rut.1:21	fix	has brought me back	5,6		0.80
+Rut.1:12	fix	now, my daughters,	1,2,3		0.80
+Rut.1:12	fix	for I am too old	4,5		0.80
+Rut.1:12	fix	for I said,	10,11		0.80
+Rut.1:12	fix	to be married:	6,7,8,9		0.80
+Rut.1:12	fix	Suppose I were married,	12,13,14,15,16,17,18,19		0.80
+Rut.1:19	fix	came to pass, when they arrived at Bethleem, that	-		0.80
+Rut.1:19	fix	rang with them,	10,14,15		0.80
