@@ -7,11 +7,11 @@ Morpheus mapping: 9.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ruth 1 | 22 | 515 | 394 | 76.5% | 51.3% | — |
-| Ruth 2 | 23 | 609 | 456 | 74.9% | 48.6% | — |
-| Ruth 3 | 18 | 403 | 291 | 72.2% | 47.9% | — |
-| Ruth 4 | 22 | 539 | 396 | 73.5% | 50.1% | — |
+| Ruth 1 | 22 | 515 | 494 | 95.9% | 72.6% | 127 (24.7%) |
+| Ruth 2 | 23 | 609 | 597 | 98.0% | 78.3% | 233 (38.3%) |
+| Ruth 3 | 18 | 403 | 396 | 98.3% | 82.4% | 192 (47.6%) |
+| Ruth 4 | 22 | 539 | 516 | 95.7% | 77.9% | 188 (34.9%) |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ruth | 85 | 2,066 | 1,537 | 74.4% | 49.5% | — |
+| Ruth | 85 | 2,066 | 2,003 | 97.0% | 77.6% | 740 (35.8%) |
