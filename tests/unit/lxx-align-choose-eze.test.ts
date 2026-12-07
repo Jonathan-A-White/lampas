@@ -1,0 +1,141 @@
+// tests/unit/lxx-align-choose-eze.test.ts — the model pass over Ezekiel (story mw-u2w5klk.349.166, a batch of the pairing epic mw-u2w5klk.349; the Governor's report of 2026-11-10: 'I tap removed and get this').
+// A Builder's session cut every remainder of Ezekiel 1 to 10, the first chapters of the 48 the ship ships (data/lxx/align/eze-01.tsv to eze-10.tsv), paired each piece to the Swete Greek words no chunk had, and answered
+// every suspect pair of the aligner with an `ok` row or a `fix` row. The generic checks of every book (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under docs/lxx-align)
+// are in tests/unit/lxx-align-choose.test.ts; here what the pass promised for Ezekiel: it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word;
+// and no English content word sits where a tap opens the Verse view but those the sidecar names. Chapters 11 to 48 are still to do (the first chapter left is 11).
+// When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Chapter } from '../../src/data/chapter';
+import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
+import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
+import { runShip } from '../../scripts/lxx/ship';
+import { fixChunkText, joined } from '../support/lxx-align-choose';
+import { lxxRealData } from '../support/lxx-real-data';
+import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+
+const real = lxxRealData();
+const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
+const MODELLED = alignFileChapters('eze');
+
+describe('the model pass files of Ezekiel', () => {
+  it('has one file a chapter, the first ten (1 to 10), each with a row for a run and every row a model chunk', () => {
+    expect(MODELLED).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    for (const n of MODELLED) {
+      const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('eze', n)), 'utf8'));
+      expect(rows.length, `Eze ${n}`).toBeGreaterThan(0);
+      for (const row of rows) {
+        expect(['0.80', '0.50', '0.40'], `${row.ref}#${row.run}`).toContain(row.confidence.toFixed(2));
+        expect(row.g.every((g) => Number.isInteger(g) && g >= 0), `${row.ref}#${row.run}`).toBe(true);
+      }
+    }
+  });
+
+  it('names a reason for each English content word it leaves with no Greek word (the sidecar of the book)', () => {
+    const expectEze = readExpect('eze')!;
+    expect(Object.keys(expectEze.chapters).map(Number)).toEqual(MODELLED);
+    for (const [n, chapter] of Object.entries(expectEze.chapters)) {
+      expect(chapter.gaps, `Eze ${n}`).toBe(0);
+      expect(chapter.leftovers, `Eze ${n}`).toBeDefined();
+      for (const [key, why] of chapter.leftovers!) {
+        expect(why.trim(), `Eze ${n}: ${key}`).not.toBe('');
+        expect(expectEze.reasons[why] ?? why, `Eze ${n}: ${key}`).not.toBe('');
+      }
+    }
+  });
+});
+
+describe('the notes of Ezekiel', () => {
+  it('name the first chapter left, 11, which the report of the book shows shipped and still unpaired', () => {
+    const report = readFileSync(join('docs', 'lxx-align', 'eze.txt'), 'utf8');
+    expect(report).toMatch(/^\| Ezekiel 11 \|/m);
+    const notes = readFileSync(join('docs', 'lxx-align', 'eze-notes.txt'), 'utf8');
+    expect(notes).toContain('Ezekiel 11 is the first chapter left');
+    expect(readFileSync(join('data', 'lxx', 'pairing-status', 'eze.txt'), 'utf8')).toMatch(/^pending: mw-/);
+  });
+});
+
+describe.skipIf(!real.run)('Ezekiel with the model pass', () => {
+  const dirs: string[] = [];
+  let withModel: Map<number, Chapter>;
+  let base: Map<number, Chapter>;
+  let stale: string[] = [];
+  const read = (dir: string): Map<number, Chapter> => {
+    const out = new Map<number, Chapter>();
+    for (const n of MODELLED) out.set(n, JSON.parse(readFileSync(join(dir, 'eze', `${n}.json`), 'utf8')) as Chapter);
+    return out;
+  };
+  beforeAll(async () => {
+    const a = mkdtempSync(join(tmpdir(), 'lampas-lxx-eze-a-'));
+    const b = mkdtempSync(join(tmpdir(), 'lampas-lxx-eze-b-'));
+    dirs.push(a, b);
+    const log: string[] = [];
+    await runShip(['--out', a], { ...sources, alignDir: '', log: () => undefined });
+    await runShip(['--out', b], { ...sources, log: (l) => log.push(l) });
+    base = read(a);
+    withModel = read(b);
+    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Eze\./.test(l));
+  }, 10 * HOOK_TIMEOUT_MS);
+  afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
+
+  it('had remainders to re-choose in each of its chapters, and has none after the pass, no run stale', () => {
+    for (const [n, chapter] of base) {
+      expect(chapter.verses.some((v) => v.e.some((c) => c.y === 'align?')), `Eze ${n} before`).toBe(true);
+      expect(withModel.get(n)!.verses.flatMap((v) => v.e.filter((c) => c.y === 'align?')), `Eze ${n} after`).toEqual([]);
+    }
+    expect(stale).toEqual([]);
+  });
+
+  it('gives each model chunk its confidence and Greek positions inside the verse, free and used once', () => {
+    for (const [n, chapter] of withModel) {
+      for (const verse of chapter.verses) {
+        const used = verse.e.flatMap((c, i) => c.g.filter((g) => verse.g[g].e === i));
+        expect(new Set(used).size, `Eze ${n}:${verse.n}`).toBe(used.length);
+        for (const chunk of verse.e) {
+          chunk.g.forEach((g) => expect(g >= 0 && g < verse.g.length, `Eze ${n}:${verse.n} g ${g}`).toBe(true));
+          if (chunk.y === 'model') {
+            expect(chunk.c).toBeGreaterThan(0);
+            expect(chunk.c).toBeLessThanOrEqual(1);
+          }
+        }
+        verse.g.forEach((w, k) => w.e !== undefined && expect(verse.e[w.e].g, `Eze ${n}:${verse.n}`).toContain(k));
+      }
+    }
+  });
+
+  it("drops no word and no English word: the chunks joined are Brenton's whole verse as the aligner had it, and the Greek words are the same", () => {
+    for (const [n, chapter] of withModel) {
+      const was = base.get(n)!;
+      expect(chapter.verses).toHaveLength(was.verses.length);
+      chapter.verses.forEach((verse, i) => {
+        expect(joined(verse), `Eze ${n}:${verse.n}`).toBe(joined(was.verses[i]));
+        expect(verse.g.map((w) => w.t)).toEqual(was.verses[i].g.map((w) => w.t));
+      });
+    }
+  });
+
+  it('applies every fix row it has with Greek: none is stale, and each is a model chunk of its text with its Greek words (a row with no Greek, `@-`, only lets a word go to another fix)', () => {
+    for (const n of MODELLED) {
+      const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('eze', n)), 'utf8')).filter((r) => r.run === FIX_RUN && r.g.length > 0);
+      for (const r of rows) {
+        const verse = withModel.get(n)!.verses.find((x) => `Eze.${n}:${x.n}` === r.ref)!;
+        expect(verse.e.some((c) => c.y === 'model' && fixChunkText(c.t, r.text) && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
+      }
+    }
+  });
+
+  it("pairs 'lifted up' of 1:19 and 'went round' of 3:15, the words a tap used to open the Verse view on", () => {
+    const greekOf = (n: number, v: number, re: RegExp): string[] => {
+      const verse = withModel.get(n)!.verses.find((x) => x.n === v)!;
+      const chunk = verse.e.find((c) => re.test(c.t));
+      expect(chunk, `${n}:${v} ${re}`).toBeDefined();
+      return chunk!.g.map((g) => verse.g[g].t);
+    };
+    expect(greekOf(1, 21, /^when those stood,$/i)).toEqual(['ἐν', 'τῷ', 'ἑστάναι', 'αὐτὰ']);
+    expect(greekOf(3, 15, /^went round$/)).toEqual(['περιῆλθον']);
+    expect(greekOf(3, 15, /^lived$/)).toEqual(['κατοικοῦντας']);
+    expect(greekOf(5, 12, /^shall fall$/)).toEqual(['πεσοῦνται']);
+  });
+});
