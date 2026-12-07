@@ -31,7 +31,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 0.5% | 0.2 | 4.5% of 337 | 23 / 23 / 91 | all | SHIPPABLE |
 | Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 0.8% | 0.5 | 3.3% of 242 | 76 / 24 / 78 | all | SHIPPABLE |
 | Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 1.5% | 0.3 | 7.0% of 186 | 119 / 18 / 83 | all | SHIPPABLE |
-| Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.5% | 0.1 | — | 7 / 5 / 71 | all | SHIPPABLE |
+| Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.5% | 0.1 | 8.6% of 187 | 7 / 5 / 71 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.6% | 1.0 | 0.0% of 25 | 2 / 2 / 9 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.6% | 25.2% | 0 | 0.4% | 0.4 | 7.9% of 253 | 0 / 9 / 67 | all | SHIPPABLE |
 | 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 7.8% | 2,988 | 0.1% | 0.2 | — | 1 / 1 / 20 | 1-9 of 24 | NOT: pending: 2988 |
