@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 327,209 words of the shipped chapters, 1037 distinct parsing codes (115 of the gaps below are in no chapter of the New Testament).
 * **267 codes have a table but no cell for the form** (3,599 words), 91 have a cell in another table than the one the word sheet shows (9,582 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (83,613 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 2244 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 2243 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -507,7 +507,6 @@ None.
 | Μανῶε | 18 | Μανῶε, (Μανῶε) Jdg 13:2 |
 | Φυλιστιείμ | 18 | Φυλιστιείμ, (Φυλιστιείμ) Gen 10:14 |
 | Ὤγ | 18 | Ὢγ (Ὤγ) Num 21:33 |
-| εἵν | 17 | εἵν· (εἵν) Exo 30:24 |
 | Ἐλιάβ | 17 | Ἐλιὰβ (Ἐλιάβ) Exo 36:1 |
 | Γέθ | 16 | Γὲθ (Γέθ) 1sa 30:29 |
 | Μελχόλ | 16 | Μελχόλ (Μελχόλ) 1sa 19:17 |
@@ -585,8 +584,9 @@ None.
 | Σόρ | 10 | Σόρ (Σόρ) Eze 26:15 |
 | Αἰθιοπία | 9 | Αἰθιοπίᾳ, (Αἰθιοπία) Eze 30:4 |
 | Αἰλείμ | 9 | Αἰλεὶμ (Αἰλείμ) Num 33:9 |
+| Ἀκκαρών | 9 | Ἀκκαρὼν (Ἀκκαρών) Jos 19:43 |
 
-…and 2094 more.
+…and 2093 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
