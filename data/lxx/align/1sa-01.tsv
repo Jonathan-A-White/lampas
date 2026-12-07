@@ -1,0 +1,345 @@
+ref	run	text	g	mark	confidence
+1sa.1:1	1	There	-		0.80
+1sa.1:1	2	a	-		0.80
+1sa.1:1	3	was	-		0.80
+1sa.1:1	4	a	-		0.80
+1sa.1:1	5	of	-		0.80
+1sa.1:1	6	the	-		0.80
+1sa.1:1	7	of	-		0.80
+1sa.1:1	8	the	-		0.80
+1sa.1:1	9	of	-		0.80
+1sa.1:2	1	had	-		0.80
+1sa.1:2	2	the	-		0.80
+1sa.1:2	3	of	-		0.80
+1sa.1:2	4	the	-		0.80
+1sa.1:2	5	of	-		0.80
+1sa.1:2	6	had	-		0.80
+1sa.1:2	7	but	-		0.80
+1sa.1:2	8	had	22		0.80
+1sa.1:3	1	up	-		0.80
+1sa.1:3	2	to	-		0.80
+1sa.1:3	3	of	-		0.80
+1sa.1:3	4	at	-		0.80
+1sa.1:3	5	were	-		0.80
+1sa.1:3	6	the	-		0.80
+1sa.1:3	7	of	-		0.80
+1sa.1:4	1	the	-		0.80
+1sa.1:4	2	came,	-		0.80
+1sa.1:4	3	Helkana	5		0.80
+1sa.1:4	4	portions	-		0.80
+1sa.1:4	5	wife	10		0.80
+1sa.1:5	1	a	-		0.80
+1sa.1:5	2	had	-		0.80
+1sa.1:5	3	only	-		0.80
+1sa.1:5	3	Helkana	16		0.80
+1sa.1:5	4	Anna	14		0.80
+1sa.1:5	4	more than	17		0.80
+1sa.1:5	4	the other;	-		0.80
+1sa.1:5	5	had	-		0.80
+1sa.1:6	1	the	-		0.80
+1sa.1:6	2	in	6		0.80
+1sa.1:6	3	affliction,	8		0.80
+1sa.1:6	4	to	-		0.80
+1sa.1:6	5	despondency	13		0.80
+1sa.1:6	6	affliction;	15		0.80
+1sa.1:6	7	she was	-		0.80
+1sa.1:6	8	on	19		0.80
+1sa.1:6	9	account,	-		0.80
+1sa.1:6	10	the	-		0.80
+1sa.1:6	11	shut up	22		0.80
+1sa.1:6	12	so as	-		0.80
+1sa.1:6	13	to	29		0.80
+1sa.1:6	14	a	-		0.80
+1sa.1:7	1	she	-		0.80
+1sa.1:7	2	going	-		0.80
+1sa.1:7	3	the	-		0.80
+1sa.1:7	4	of the	-		0.80
+1sa.1:7	5	was	-		0.80
+1sa.1:7	6	did	-		0.80
+1sa.1:8	1	Helkana	3		0.80
+1sa.1:8	2	husband	4,5		0.80
+1sa.1:8	3	to	-		0.80
+1sa.1:8	4	she	-		0.80
+1sa.1:8	5	Here am	11		0.80
+1sa.1:8	6	my	-		0.80
+1sa.1:8	7	her,	-		0.80
+1sa.1:8	7	What ails	17		0.80
+1sa.1:8	8	you	-		0.80
+1sa.1:8	9	why do you	24		0.80
+1sa.1:8	10	why does	29		0.80
+1sa.1:8	11	am	-		0.80
+1sa.1:8	12	better	36		0.80
+1sa.1:8	13	than	39		0.80
+1sa.1:9	1	Anna	-		0.80
+1sa.1:9	1	rose up	1		0.80
+1sa.1:9	2	had	-		0.80
+1sa.1:9	3	the	-		0.80
+1sa.1:9	4	was	-		0.80
+1sa.1:9	5	a seat	-		0.80
+1sa.1:9	5	by	19		0.80
+1sa.1:9	6	of	-		0.80
+1sa.1:9	7	of the	-		0.80
+1sa.1:10	1	was very much grieved	2		0.80
+1sa.1:10	1	in spirit,	3		0.80
+1sa.1:10	2	the	-		0.80
+1sa.1:10	3	abundantly.	-		0.80
+1sa.1:11	1	she	1		0.80
+1sa.1:11	2	a vow to the	-		0.80
+1sa.1:11	3	of	-		0.80
+1sa.1:11	4	you welt indeed	-		0.80
+1sa.1:11	5	of	-		0.80
+1sa.1:11	6	handmaid,	-		0.80
+1sa.1:11	7	to	22		0.80
+1sa.1:11	8	a	-		0.80
+1sa.1:11	9	then will I	27		0.80
+1sa.1:11	10	till the	-		0.80
+1sa.1:11	11	of his	-		0.80
+1sa.1:11	12	shall drink	-		0.80
+1sa.1:11	13	nor	-		0.80
+1sa.1:11	14	razor shall come	44,46		0.80
+1sa.1:12	1	came	-		0.80
+1sa.1:12	2	pass,	-		0.80
+1sa.1:12	2	while she was long	2,3		0.80
+1sa.1:12	3	the	-		0.80
+1sa.1:12	4	that	7		0.80
+1sa.1:12	5	her	-		0.80
+1sa.1:13	1	was	-		0.80
+1sa.1:13	2	but	12		0.80
+1sa.1:13	3	was	-		0.80
+1sa.1:13	4	Heli	20		0.80
+1sa.1:13	4	accounted	18		0.80
+1sa.1:13	5	a	21		0.80
+1sa.1:13	6	woman.	-		0.80
+1sa.1:14	1	the servant of Heli	-		0.80
+1sa.1:14	2	will you be	-		0.80
+1sa.1:14	3	take	-		0.80
+1sa.1:14	4	your	-		0.80
+1sa.1:14	5	from	-		0.80
+1sa.1:14	6	out	-		0.80
+1sa.1:14	7	the	-		0.80
+1sa.1:14	8	of the	-		0.80
+1sa.1:15	1	Anna	2		0.80
+1sa.1:15	2	Nay,	-		0.80
+1sa.1:15	2	my	-		0.80
+1sa.1:15	3	I	-		0.80
+1sa.1:15	4	in a	-		0.80
+1sa.1:15	5	have	-		0.80
+1sa.1:15	6	or	-		0.80
+1sa.1:15	7	out my	-		0.80
+1sa.1:15	8	the	-		0.80
+1sa.1:16	1	Count	1		0.80
+1sa.1:16	2	handmaid	2,3		0.80
+1sa.1:16	3	a	-		0.80
+1sa.1:16	4	by reason of the abundance	10		0.80
+1sa.1:16	5	my	-		0.80
+1sa.1:16	5	importunity	11		0.80
+1sa.1:16	6	have continued my prayer	13		0.80
+1sa.1:17	1	Heli	2		0.80
+1sa.1:17	2	to	-		0.80
+1sa.1:17	3	of	-		0.80
+1sa.1:17	4	petition,	15		0.80
+1sa.1:17	5	you have	-		0.80
+1sa.1:17	6	of	19		0.80
+1sa.1:18	1	she	-		0.80
+1sa.1:18	2	handmaid has	3,4		0.80
+1sa.1:18	3	favor	6		0.80
+1sa.1:18	4	way,	-		0.80
+1sa.1:18	5	lodging,	21,22		0.80
+1sa.1:18	6	husband,	27,28		0.80
+1sa.1:18	7	countenance was	33,34		0.80
+1sa.1:19	1	they	-		0.80
+1sa.1:19	2	in the morning,	2		0.80
+1sa.1:19	3	they go	9		0.80
+1sa.1:19	4	way:	10,11		0.80
+1sa.1:19	5	Helkana	15		0.80
+1sa.1:19	6	at	-		0.80
+1sa.1:19	7	wife	25		0.80
+1sa.1:19	7	Anna;	23,24		0.80
+1sa.1:19	8	the	-		0.80
+1sa.1:19	9	her, and	-		0.80
+1sa.1:19	10	conceived.	-		0.80
+1sa.1:20	1	pass	-		0.80
+1sa.1:20	1	when	-		0.80
+1sa.1:20	2	was come,	6,7		0.80
+1sa.1:20	2	that	8		0.80
+1sa.1:20	2	she brought forth a	9		0.80
+1sa.1:20	3	his	-		0.80
+1sa.1:20	4	I	-		0.80
+1sa.1:20	5	of the	20		0.80
+1sa.1:20	6	of	-		0.80
+1sa.1:21	1	up to	-		0.80
+1sa.1:21	2	in	-		0.80
+1sa.1:21	3	yearly	14,15		0.80
+1sa.1:21	4	tithes of	23,24		0.80
+1sa.1:21	5	land.	25		0.80
+1sa.1:22	1	But	0		0.80
+1sa.1:22	2	did	-		0.80
+1sa.1:22	3	go	-		0.80
+1sa.1:22	4	she	-		0.80
+1sa.1:22	5	husband,	-		0.80
+1sa.1:22	5	I will not go up	-		0.80
+1sa.1:22	6	child goes	-		0.80
+1sa.1:22	7	I have	-		0.80
+1sa.1:22	8	he shall be	-		0.80
+1sa.1:22	9	before	22		0.80
+1sa.1:22	10	he shall	-		0.80
+1sa.1:23	1	Helkana	3		0.80
+1sa.1:23	2	husband	4,5		0.80
+1sa.1:23	3	to	-		0.80
+1sa.1:23	4	that which is	8		0.80
+1sa.1:23	5	your	-		0.80
+1sa.1:23	6	abide still	13		0.80
+1sa.1:23	7	shall have	15		0.80
+1sa.1:23	8	may the	-		0.80
+1sa.1:23	9	establish that which	19,21		0.80
+1sa.1:23	10	of	24		0.80
+1sa.1:23	11	tarried,	28		0.80
+1sa.1:23	12	she had	37		0.80
+1sa.1:24	1	she	-		0.80
+1sa.1:24	2	up	-		0.80
+1sa.1:24	3	a	-		0.80
+1sa.1:24	4	of	-		0.80
+1sa.1:24	5	years old,	-		0.80
+1sa.1:24	6	an	-		0.80
+1sa.1:24	7	of	-		0.80
+1sa.1:24	8	flour,	-		0.80
+1sa.1:24	9	a	-		0.80
+1sa.1:24	10	of	-		0.80
+1sa.1:24	11	the	-		0.80
+1sa.1:24	12	the	-		0.80
+1sa.1:25	1	they	-		0.80
+1sa.1:25	2	him before	-		0.80
+1sa.1:25	3	Lord;	-		0.80
+1sa.1:25	4	his father killed his offering which he offered from year to year to the Lord; and he	-		0.80
+1sa.1:25	5	child, and killed the	-		0.80
+1sa.1:25	6	and	-		0.80
+1sa.1:25	6	Anna the	-		0.80
+1sa.1:25	7	of	-		0.80
+1sa.1:25	8	child	10		0.80
+1sa.1:25	8	brought him	-		0.80
+1sa.1:26	1	she	-		0.80
+1sa.1:26	2	pray	2		0.80
+1sa.1:26	3	my	-		0.80
+1sa.1:26	4	as your	6		0.80
+1sa.1:26	5	am	-		0.80
+1sa.1:26	6	that	12		0.80
+1sa.1:26	7	presence	-		0.80
+1sa.1:26	8	while	-		0.80
+1sa.1:26	9	the	-		0.80
+1sa.1:27	1	child	1,2		0.80
+1sa.1:27	1	I	-		0.80
+1sa.1:27	2	the	-		0.80
+1sa.1:27	3	has	-		0.80
+1sa.1:27	4	me my	8		0.80
+1sa.1:27	5	of	13		0.80
+1sa.1:28	1	I	-		0.80
+1sa.1:28	2	to	-		0.80
+1sa.1:28	3	his	6		0.80
+1sa.1:28	4	a	-		0.80
+1sa.1:28	5	to	-		0.80
+1sa.1:28	6	and she said,	-		0.80
+1sa.1:1	ok	Helkana,	11		0.80
+1sa.1:1	ok	Elias	15		0.80
+1sa.1:2	ok	wives;	3		0.80
+1sa.1:3	ok	year	5		0.80
+1sa.1:3	ok	year	7		0.80
+1sa.1:3	ok	Heli	24		0.80
+1sa.1:3	ok	Ophni	30		0.80
+1sa.1:5	ok	he	9		0.80
+1sa.1:5	ok	closed	21		0.80
+1sa.1:6	ok	of	25		0.80
+1sa.1:6	ok	dispirited	18		0.80
+1sa.1:7	ok	she	8		0.80
+1sa.1:7	ok	dispirited,	13		0.80
+1sa.1:9	ok	Selom,	7		0.80
+1sa.1:9	ok	stood	9		0.80
+1sa.1:9	ok	Heli	13		0.80
+1sa.1:11	ok	O	5		0.80
+1sa.1:11	ok	God	7		0.80
+1sa.1:12	ok	it	14		0.80
+1sa.1:12	ok	Heli	8		0.80
+1sa.1:12	ok	marked	11		0.80
+1sa.1:13	ok	her	14		0.80
+1sa.1:14	ok	presence	16		0.80
+1sa.1:17	ok	Go	6		0.80
+1sa.1:19	ok	his	26		0.80
+1sa.1:20	ok	it	15		0.80
+1sa.1:20	ok	him	25		0.80
+1sa.1:21	ok	Helkana	4		0.80
+1sa.1:22	ok	abide	25		0.80
+1sa.1:24	ok	loaves,	10		0.80
+1sa.1:24	ok	ephah	12		0.80
+1sa.1:24	ok	fine	13		0.80
+1sa.1:24	ok	and	14		0.80
+1sa.1:24	ok	bottle	15		0.80
+1sa.1:24	ok	wine:	16		0.80
+1sa.1:24	ok	and	17		0.80
+1sa.1:24	ok	she	28		0.80
+1sa.1:24	ok	entered	18		0.80
+1sa.1:24	ok	into	19		0.80
+1sa.1:24	ok	house	20		0.80
+1sa.1:24	ok	Lord	21		0.80
+1sa.1:24	ok	in	22		0.80
+1sa.1:24	ok	Selom,	23		0.80
+1sa.1:24	ok	and	24		0.80
+1sa.1:24	ok	child	26		0.80
+1sa.1:24	ok	with	27		0.80
+1sa.1:24	ok	them.	37		0.80
+1sa.1:25	ok	brought	1		0.80
+1sa.1:25	ok	calf;	3		0.80
+1sa.1:25	ok	Heli.	12		0.80
+1sa.1:26	ok	stood	13		0.80
+1sa.1:28	ok	loan	11		0.80
+1sa.1:3	fix	went up	1		0.80
+1sa.1:3	fix	to the Lord God	16,17,18		0.80
+1sa.1:3	fix	at Selom:	20,21		0.80
+1sa.1:4	fix	to	8		0.80
+1sa.1:4	fix	came,	1		0.80
+1sa.1:4	fix	portions	16		0.80
+1sa.1:4	fix	her children.	13,14,15		0.80
+1sa.1:5	fix	only	11		0.80
+1sa.1:5	fix	but	19		0.80
+1sa.1:5	fix	she	-		0.80
+1sa.1:5	fix	the other;	18		0.80
+1sa.1:5	fix	prime portion,	4,5		0.80
+1sa.1:7	fix	going up	6,7		0.80
+1sa.1:8	fix	to him,	10		0.80
+1sa.1:8	fix	to you	38		0.80
+1sa.1:8	fix	why do you	23,24		0.80
+1sa.1:8	fix	why does	28,29		0.80
+1sa.1:9	fix	a seat	18		0.80
+1sa.1:9	fix	threshold	21		0.80
+1sa.1:11	fix	the humiliation of	12,13,14		0.80
+1sa.1:11	fix	your handmaid,	15,16		0.80
+1sa.1:11	fix	to your handmaid	22,23,24		0.80
+1sa.1:11	fix	a boy,	25,26		0.80
+1sa.1:11	fix	indeed dedicate	28,32		0.80
+1sa.1:11	fix	to you	30,31		0.80
+1sa.1:11	fix	till the	33		0.80
+1sa.1:12	fix	came to pass,	1		0.80
+1sa.1:14	fix	the servant of Heli	3,4,5		0.80
+1sa.1:14	fix	How long	6,7		0.80
+1sa.1:14	fix	to her,	2		0.80
+1sa.1:14	fix	take away	9		0.80
+1sa.1:14	fix	go out	14		0.80
+1sa.1:15	fix	Nay,	5		0.80
+1sa.1:15	fix	have not	17		0.80
+1sa.1:15	fix	live	7,12		0.80
+1sa.1:15	fix	drunk	18		0.80
+1sa.1:15	fix	strong drink,	16		0.80
+1sa.1:15	fix	pour out	20		0.80
+1sa.1:16	fix	pestilent woman,	6,7		0.80
+1sa.1:18	fix	went her way,	11,14,15,16,17		0.80
+1sa.1:18	fix	more sad.	37,38		0.80
+1sa.1:20	fix	came to pass	1,3		0.80
+1sa.1:21	fix	went up to	1		0.80
+1sa.1:22	fix	did not go up	2,3		0.80
+1sa.1:22	fix	to her husband,	8,9,10		0.80
+1sa.1:22	fix	continually.	27,28		0.80
+1sa.1:22	fix	child goes up,	13,14,15		0.80
+1sa.1:22	fix	when	16		0.80
+1sa.1:24	fix	went up	1		0.80
+1sa.1:25	fix	brought near	5		0.80
+1sa.1:25	fix	Anna the mother	6,8		0.80
+1sa.1:26	fix	in your presence	14,15		0.80
+1sa.1:26	fix	while praying	18,19,20		0.80

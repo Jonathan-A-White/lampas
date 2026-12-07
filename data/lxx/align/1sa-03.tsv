@@ -1,0 +1,189 @@
+ref	run	text	g	mark	confidence
+1sa.3:1	1	the	-		0.80
+1sa.3:1	2	of the	-		0.80
+1sa.3:1	3	there	-		0.80
+1sa.3:1	4	distinct	24		0.80
+1sa.3:2	1	came	-		0.80
+1sa.3:2	2	at	-		0.80
+1sa.3:2	3	time	-		0.80
+1sa.3:2	3	that	-		0.80
+1sa.3:2	3	Heli	7		0.80
+1sa.3:2	3	was sleeping	8		0.80
+1sa.3:2	4	his	-		0.80
+1sa.3:2	5	to	-		0.80
+1sa.3:2	6	could	21		0.80
+1sa.3:3	1	of	3		0.80
+1sa.3:3	2	was burning	-		0.80
+1sa.3:3	3	it was	-		0.80
+1sa.3:3	4	was	-		0.80
+1sa.3:3	5	of	16		0.80
+1sa.3:4	1	the	-		0.80
+1sa.3:4	2	he	-		0.80
+1sa.3:4	3	here am	-		0.80
+1sa.3:5	1	he	-		0.80
+1sa.3:5	2	Here am	6		0.80
+1sa.3:5	3	you did	-		0.80
+1sa.3:5	4	he	-		0.80
+1sa.3:5	5	I did	-		0.80
+1sa.3:5	6	go to	-		0.80
+1sa.3:5	7	he	-		0.80
+1sa.3:5	8	went to	-		0.80
+1sa.3:6	1	the	-		0.80
+1sa.3:6	2	again,	1		0.80
+1sa.3:6	3	he	-		0.80
+1sa.3:6	4	time,	-		0.80
+1sa.3:6	5	here am	-		0.80
+1sa.3:6	6	you did	-		0.80
+1sa.3:6	7	he	-		0.80
+1sa.3:6	8	I	-		0.80
+1sa.3:6	9	go to	-		0.80
+1sa.3:7	1	it was	-		0.80
+1sa.3:7	2	the	-		0.80
+1sa.3:7	3	before	-		0.80
+1sa.3:7	3	the word of the	8		0.80
+1sa.3:7	4	was	-		0.80
+1sa.3:7	5	to	-		0.80
+1sa.3:8	1	the	-		0.80
+1sa.3:8	2	again	1		0.80
+1sa.3:8	2	for the	5		0.80
+1sa.3:8	3	time:	-		0.80
+1sa.3:8	4	he	-		0.80
+1sa.3:8	5	am here,	-		0.80
+1sa.3:8	6	you did	-		0.80
+1sa.3:8	7	the	-		0.80
+1sa.3:8	8	had	-		0.80
+1sa.3:9	1	he	-		0.80
+1sa.3:9	2	go to	-		0.80
+1sa.3:9	3	it shall come	-		0.80
+1sa.3:9	4	pass	-		0.80
+1sa.3:9	5	shall	-		0.80
+1sa.3:9	6	that	10		0.80
+1sa.3:9	7	shall	-		0.80
+1sa.3:9	8	your servant	15,16		0.80
+1sa.3:9	9	went	19		0.80
+1sa.3:9	10	down	-		0.80
+1sa.3:9	11	his	-		0.80
+1sa.3:10	1	the	-		0.80
+1sa.3:10	2	before:	9,10,11		0.80
+1sa.3:10	3	servant	18,19		0.80
+1sa.3:11	1	the	-		0.80
+1sa.3:11	2	execute	7		0.80
+1sa.3:11	3	words	8,9		0.80
+1sa.3:11	4	shall tingle.	16		0.80
+1sa.3:12	1	I will	-		0.80
+1sa.3:12	2	up	-		0.80
+1sa.3:12	3	things that	8		0.80
+1sa.3:12	3	I have said	9		0.80
+1sa.3:12	3	against	10,11		0.80
+1sa.3:12	4	I will	-		0.80
+1sa.3:12	5	I will make an end.	16		0.80
+1sa.3:13	1	I have	-		0.80
+1sa.3:13	2	will be	-		0.80
+1sa.3:13	3	his	-		0.80
+1sa.3:13	4	perpetually	9,10		0.80
+1sa.3:13	4	for the iniquities of	12		0.80
+1sa.3:13	5	spoke evil against	16		0.80
+1sa.3:13	6	did	-		0.80
+1sa.3:14	1	it shall not go	-		0.80
+1sa.3:14	2	so; I have	-		0.80
+1sa.3:14	3	of	-		0.80
+1sa.3:14	4	the iniquity of the	6		0.80
+1sa.3:14	5	of	-		0.80
+1sa.3:14	6	shall not be atoned for	4,5		0.80
+1sa.3:14	7	or	-		0.80
+1sa.3:14	8	for	-		0.80
+1sa.3:15	1	till morning,	-		0.80
+1sa.3:15	2	in the morning,	7		0.80
+1sa.3:15	3	of the	-		0.80
+1sa.3:15	4	of the	-		0.80
+1sa.3:15	5	tell Heli	-		0.80
+1sa.3:16	1	Heli	2		0.80
+1sa.3:16	2	my	-		0.80
+1sa.3:16	3	he	-		0.80
+1sa.3:16	4	here am	-		0.80
+1sa.3:17	1	he	-		0.80
+1sa.3:17	2	What was	2		0.80
+1sa.3:17	3	that was	5		0.80
+1sa.3:17	4	I pray you	10		0.80
+1sa.3:17	5	it	-		0.80
+1sa.3:17	6	may	-		0.80
+1sa.3:17	7	these things to	14		0.80
+1sa.3:17	8	and more also,	-		0.80
+1sa.3:17	9	any thing	23		0.80
+1sa.3:17	10	the	-		0.80
+1sa.3:17	11	that were	27		0.80
+1sa.3:17	12	to	-		0.80
+1sa.3:17	13	your	31		0.80
+1sa.3:18	1	reported	1		0.80
+1sa.3:18	2	them	-		0.80
+1sa.3:18	3	Heli	13		0.80
+1sa.3:18	4	He is the	-		0.80
+1sa.3:18	5	shall	-		0.80
+1sa.3:18	6	that which is	16		0.80
+1sa.3:18	7	in	-		0.80
+1sa.3:18	8	sight.	18		0.80
+1sa.3:19	1	grew,	1		0.80
+1sa.3:19	2	the	-		0.80
+1sa.3:19	3	there did	-		0.80
+1sa.3:19	4	fall	10		0.80
+1sa.3:19	4	one	12,13		0.80
+1sa.3:20	1	even	6		0.80
+1sa.3:20	2	was	-		0.80
+1sa.3:20	3	as a	-		0.80
+1sa.3:21	1	the	-		0.80
+1sa.3:21	2	manifested himself again	1,3		0.80
+1sa.3:21	3	the	-		0.80
+1sa.3:21	4	himself	-		0.80
+1sa.3:21	5	accredited	12		0.80
+1sa.3:21	6	as a	-		0.80
+1sa.3:21	7	to	-		0.80
+1sa.3:21	8	one	-		0.80
+1sa.3:21	9	of	-		0.80
+1sa.3:21	10	the	-		0.80
+1sa.3:21	11	was	-		0.80
+1sa.3:21	12	kept advancing in wickedness,	36,37		0.80
+1sa.3:21	13	way was	40,41		0.80
+1sa.3:21	14	the	-		0.80
+1sa.3:1	ok	child	2		0.80
+1sa.3:1	ok	Heli	9		0.80
+1sa.3:2	ok	it	12		0.80
+1sa.3:2	ok	began	17		0.80
+1sa.3:2	ok	fail,	18		0.80
+1sa.3:3	ok	trimmed,	6		0.80
+1sa.3:5	ok	Heli,	3		0.80
+1sa.3:6	ok	went	8		0.80
+1sa.3:6	ok	Heli	10		0.80
+1sa.3:7	ok	Lord,	4		0.80
+1sa.3:8	ok	arose	8		0.80
+1sa.3:8	ok	went	10		0.80
+1sa.3:8	ok	Heli,	12		0.80
+1sa.3:8	ok	Heli	21		0.80
+1sa.3:8	ok	perceived	22		0.80
+1sa.3:8	ok	child.	27		0.80
+1sa.3:9	ok	he	26		0.80
+1sa.3:9	ok	for	13		0.80
+1sa.3:10	ok	stood,	4		0.80
+1sa.3:11	ok	whoever	13		0.80
+1sa.3:12	ok	Heli	6		0.80
+1sa.3:13	ok	told	1		0.80
+1sa.3:13	ok	his	8		0.80
+1sa.3:14	ok	sworn	0		0.80
+1sa.3:16	ok	son;	6		0.80
+1sa.3:17	ok	you	33		0.80
+1sa.3:20	ok	Samuel	11		0.80
+1sa.3:21	ok	other:	27		0.80
+1sa.3:21	ok	Heli	29		0.80
+1sa.3:2	fix	came to pass	1		0.80
+1sa.3:2	fix	at that time	2,3,4,5		0.80
+1sa.3:9	fix	it shall come to pass	6		0.80
+1sa.3:9	fix	lay down	22		0.80
+1sa.3:12	fix	raise up	4		0.80
+1sa.3:14	fix	And	-		0.80
+1sa.3:14	fix	on	-		0.80
+1sa.3:14	fix	with incense or sacrifices	9,10,11,12,13		0.80
+1sa.3:14	fix	for ever.	14,15		0.80
+1sa.3:14	fix	to the house	1,2		0.80
+1sa.3:15	fix	till morning,	3,4		0.80
+1sa.3:15	fix	to tell Heli	18,21		0.80
+1sa.3:20	fix	as a prophet	12,13		0.80
+1sa.3:20	fix	to the Lord.	14,15		0.80
