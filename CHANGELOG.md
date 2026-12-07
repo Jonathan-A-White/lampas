@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.548
+_2026-12-07_
+- Fixed: In the Septuagint book of Ecclesiastes, tapping an English word now opens the Greek word it renders, instead of the Verse view.
+
 ## 0.7.547
 _2026-12-06_
 - Fixed: six Septuagint words (Debir in Joshua, the helper of Psalm 90 and the place Burning in Numbers 11) are no longer drawn as guesses.

@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.548",
+    "date": "2026-12-07",
+    "story": "mw-u2w5klk.349.181",
+    "kind": "fixed",
+    "text": "In the Septuagint book of Ecclesiastes, tapping an English word now opens the Greek word it renders, instead of the Verse view."
+  },
+  {
     "version": "0.7.547",
     "date": "2026-12-06",
     "story": "mw-u2w5klk.602",
