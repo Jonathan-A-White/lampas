@@ -162,8 +162,8 @@ Pro.16:14#8	V-FDI-3S	ἐξιλάσκομαι	unsure	0.50	model: unsure
 Pro.16:15#9	P-DSM	αὐτός		0.80	
 Pro.16:15#11	N-NSN	νέφος	unsure	0.50	model: unsure
 Pro.16:15#12	A-NSN	ὄψιμος	unsure	0.50	model: unsure
-Pro.16:16#3	A-NPF-C	αἱρετός	guess	0.40	guess: the model answered with no candidates
-Pro.16:16#8	A-NPF-C	αἱρετός	guess	0.40	guess: the model answered with no candidates
+Pro.16:16#3	A-NPF-C	αἱρετός		0.80	
+Pro.16:16#8	A-NPF-C	αἱρετός		0.80	
 Pro.16:16#10	N-ASN	ἀργύριον		0.80	
 Pro.16:17#1	N-NPF	τρίβος		0.80	
 Pro.16:17#3	V-PAI-3P	ἐκκλίνω		0.80	

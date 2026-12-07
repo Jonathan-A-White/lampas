@@ -277,7 +277,7 @@ Gen.3:1#6	T-NSM	ὁ		0.80
 Gen.3:1#8	N-NSM	Ἀδάμ		0.80	
 Gen.3:1#12	P-GSM	αὐτός		0.80	
 Gen.3:1#15	V-IPI-3P	αἰσχύνω	unsure	0.50	model: unsure
-Gen.3:1#20	A-NSM-S	φρόνιμος	guess	0.40	guess: the model answered with no candidates
+Gen.3:1#20	A-NSM-S	φρόνιμος		0.80	
 Gen.3:1#21	A-GPN	πᾶς		0.80	
 Gen.3:1#24	T-GPN	ὁ		0.80	
 Gen.3:1#28	R-GPN	ὅς, ἥ		0.80	

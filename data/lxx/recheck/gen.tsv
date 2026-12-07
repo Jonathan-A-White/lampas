@@ -251,7 +251,7 @@ Gen.33:9#10	T-NPN	ὁ		0.80
 Gen.33:14#35	N-ASM	Σηείρ		0.80	
 Gen.33:20#9	N-GSM	Ἰσραήλ		0.80	
 Gen.34:1#14	T-GPM	ὁ		0.80	
-Gen.34:19#19	A-NSM-S	ἔνδοξος	guess	0.40	guess: the model answered with no candidates
+Gen.34:19#19	A-NSM-S	ἔνδοξος		0.80	
 Gen.34:23#2	T-NPN	ὁ		0.80	
 Gen.34:23#9	T-NPN	ὁ		0.80	
 Gen.34:28#3	N-APN	πρόβατον		0.80	

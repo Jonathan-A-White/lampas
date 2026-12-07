@@ -594,7 +594,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.17:2#9	V-RPP-NSM	ἐκλύω		0.80	
 2Sa.17:2#12	V-FAI-1S	ἐξίστημι		0.80	
 2Sa.17:2#21	P-GSM	αὐτός		0.80	
-2Sa.17:2#26	A-ASM-S	μόνος	guess	0.40	guess: the model answered with no candidates
+2Sa.17:2#26	A-ASM-S	μόνος		0.80	
 2Sa.17:3#3	A-ASM	πᾶς		0.80	
 2Sa.17:3#17	CONJ	πλήν		0.80	
 2Sa.17:3#19	A-GSM	εἷς		0.80	

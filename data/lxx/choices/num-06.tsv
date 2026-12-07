@@ -566,7 +566,7 @@ Num.22:14#6	V-2AAI-3P	ἔρχομαι		0.80
 Num.22:14#8	N-ASM	Βαλάκ		0.80	
 Num.22:14#13	N-NSM	Βαλαάμ		0.80	
 Num.22:15#3	N-NSM	Βαλάκ		0.80	
-Num.22:15#7	A-APM-C	πολύς	guess	0.40	guess: the model chose outside the candidates
+Num.22:15#7	A-APM-C	πολύς		0.80	
 Num.22:15#9	A-APM-C	ἔντιμος		0.80	
 Num.22:15#10	D-GPM	οὗτος		0.80	
 Num.22:16#2	V-2AAI-3P	ἔρχομαι		0.80	

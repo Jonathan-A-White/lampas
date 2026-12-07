@@ -225,3 +225,98 @@ describe('the noun and the adjective in every gender, case and order their form 
     expect(listed('ψεύδη', rules())[0]).toBe(nfc('ψεῦδος N-APN'));
   });
 });
+
+// The degree forms (story mw-u2w5klk.662, a fold of .657 and .658; scripts/lxx/complete.ts `degreeReadings`, `adjectiveReadings`): a comparative or superlative was read only from a candidate it already had, and
+// TAGNT lemmatizes it under its positive (νέος A-ASN-C for νεώτερον, μέγας A-DSF-C for μείζονι) where Morpheus and TBESG head the comparative (νεώτερος, μείζων). ONE rule decides the lemma of a degree form's readings:
+// the positive's (TAGNT's; the lemma the guess rows of data/lxx/choices write) and the comparative's or superlative's own (TBESG's or Morpheus's), each with the degree's parsing (-C, -S), beside what the word had.
+// Each example is a real word of the Septuagint, its ref the first of the guess rows that named it.
+describe('a comparative or a superlative is offered under its positive and under its own lemma (mw-u2w5klk.662)', () => {
+  const lexicon = readTbesg(
+    [
+      'G5429\tG5429 =\tG5429\tφρόνιμος\tphronimos\tG:A\tprudent',
+      'G1741\tG1741 =\tG1741\tἔνδοξος\tendoxos\tG:A\tglorious',
+      'G2478\tG2478 =\tG2478\tἰσχυρός\tischuros\tG:A\tstrong',
+      'G0018\tG0018 =\tG0018\tἀγαθός\tagathos\tG:A / G:ADV\tgood',
+      'G3173\tG3173 =\tG3173\tμέγας\tmegas\tG:A\tgreat',
+      'G3187\tG3187 =\tG3187\tμείζων\tmeizōn\tG:A--C\tgreater',
+      'G4183\tG4183 =\tG4183\tπολύς\tpolus\tG:A\tmuch',
+      'G3501\tG3501 =\tG3501\tνέος\tneos\tG:A\tnew',
+      'G0878\tG0878 =\tG0878\tἄφρων\taphrōn\tG:A\tfoolish',
+      'G0765\tG0765 =\tG0765\tἀσεβής\tasebēs\tG:A\tungodly',
+      'G1588\tG1588 =\tG1588\tἐχθρός\tekhthros\tG:A\thated',
+      'G2570\tG2570 =\tG2570\tκαλός\tkalos\tG:A\tgood',
+      'G2276\tG2276 =\tG2276\tἥσσων\themeōn\tG:A\tinferior',
+      'G2909\tG2909 =\tG2909\tκασσίτερος\tkassiteros\tG:N-M\ttin',
+    ].join('\n'),
+  );
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['rule: an ending'] });
+  const listed = (form: string, candidates: WordCandidate[] = []): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: candidates.length ? [] : [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const has = (got: string[], ...wanted: string[]): void => expect(got).toEqual(expect.arrayContaining(wanted.map(nfc)));
+  const lacks = (got: string[], ...unwanted: string[]): void => {
+    for (const u of unwanted) expect(got).not.toContain(nfc(u));
+  };
+
+  it('reads a superlative or comparative with no candidate from its positive: Gen.3:1#20 φρονιμώτατος, Gen.34:19#19 ἐνδοξότατος, Exo.19:19#8 ἰσχυρότεραι', () => {
+    has(listed('φρονιμώτατος'), 'φρόνιμος A-NSM-S');
+    has(listed('ἐνδοξότατος'), 'ἔνδοξος A-NSM-S');
+    has(listed('ἰσχυρότεραι'), 'ἰσχυρός A-NPF-C');
+    has(listed('ἰσχυροτάτους'), 'ἰσχυρός A-APM-S');
+    // the comparative's gender and number the ending has, not the one the model happened to write
+    has(listed('ἰσχυρότερον'), 'ἰσχυρός A-NSN-C', 'ἰσχυρός A-ASM-C');
+  });
+
+  it('reads the positives in -ής and -ων: Job.34:18#6 Ἀσεβέστατε, Pro.9:16#4 ἀφρονέστατος', () => {
+    has(listed('ἀσεβέστατε'), 'ἀσεβής A-VSM-S');
+    has(listed('ἀφρονέστατος'), 'ἄφρων A-NSM-S');
+    has(listed('ἀφρονέστατοί'), 'ἄφρων A-NPM-S');
+  });
+
+  it('reads an irregular superlative under its positive and its own lemma: Exo.22:5#32 βέλτιστα is ἀγαθός A-APN-S, Gen.47:6#10 βελτίστῃ is βέλτιστος A-DSF-S', () => {
+    has(listed('βέλτιστα'), 'ἀγαθός A-APN-S', 'ἀγαθός A-NPN-S', 'βέλτιστος A-APN-S');
+    has(listed('βελτίστῃ'), 'ἀγαθός A-DSF-S', 'βέλτιστος A-DSF-S');
+    has(listed('κάλλιστος'), 'καλός A-NSM-S', 'κάλλιστος A-NSM-S');
+    has(listed('ἐχθίστων'), 'ἐχθρός A-GPM-S', 'ἔχθιστος A-GPM-S');
+  });
+
+  it('offers a comparative of the positive beside the candidate of its own lemma: Gen.29:16#9 μείζονι is μέγας A-DSF-C and μείζων A-DSF-C', () => {
+    const got = listed('μείζονι', [cand('μείζων', 'A-DSM-C'), cand('μείζων', 'A-DSF-C'), cand('μείζων', 'A-DSN-C')]);
+    has(got, 'μέγας A-DSF-C', 'μέγας A-DSM-C', 'μείζων A-DSF-C');
+    has(listed('μείζονα', [cand('μείζων', 'A-ASM-C')]), 'μέγας A-NPN-C', 'μέγας A-ASF-C');
+  });
+
+  it('offers πολύς its comparative in -ους and -ονων: Num.22:15#7 πλείους is πολύς A-APM-C, Eze.38:8#3 πλειόνων is A-GPF-C', () => {
+    const many = listed('πλείους', [cand('πολύς', 'A-APF-C'), cand('πολύς', 'A-NPM-C'), cand('πολύς', 'A-NPF-C'), cand('πολύς', 'A-VPM-C'), cand('πολύς', 'A-VPF-C')]);
+    has(many, 'πολύς A-APM-C', 'πολύς A-APF-C');
+    // TAGNT's lemma of the comparative, written with its neuter after a comma
+    const more = listed('πλειόνων', [cand('πλείων, πλεῖον', 'A-GPN-C'), cand('πλείων, πλεῖον', 'A-GPM-C')]);
+    has(more, 'πλείων, πλεῖον A-GPF-C', 'πολύς A-GPF-C', 'πολύς A-GPM-C');
+  });
+
+  it('gives a Morpheus candidate under the comparative with the positive\'s parsing the degree beside it: Gen.44:2#12 νεωτέρου is νέος A-GSM-C', () => {
+    const got = listed('νεωτέρου', [cand('νεώτερος', 'A-GSM'), cand('νεώτερος', 'A-GSN')]);
+    has(got, 'νέος A-GSM-C', 'νέος A-GSN-C', 'νεώτερος A-GSM', 'νεώτερος A-GSN');
+  });
+
+  it('reads a comparative in -ων with no candidate, the Septuagint\'s ττ for σσ: Job.13:10#2 ἧττον is ἥσσων A-ASN-C', () => {
+    has(listed('ἧττον'), 'ἥσσων A-ASN-C', 'ἥσσων A-NSN-C');
+    has(listed('ἐλάττονος'), 'ἐλάσσων A-GSM-C');
+    // the hands' genitive plural is no comparative
+    lacks(listed('χειρῶν'), 'χείρων A-NSM-C');
+  });
+
+  it('gives a nominative in -ων its feminine: Dan.2:39#6 ἐλάττων is ἐλάσσων A-NSF-C beside the A-NSM-C', () => {
+    has(listed('ἐλάττων', [cand('ἐλάσσων', 'A-NSM-C')]), 'ἐλάσσων A-NSF-C', 'ἐλάσσων A-NSM-C');
+  });
+
+  it('reads no degree where there is none: no positive in the lexicon, a noun in -τερος, a form that is not the positive\'s stem and an ending', () => {
+    lacks(listed('λεπτότερον'), 'λεπτός A-NSN-C');
+    expect(listed('κασσίτερος').some((r) => / A-/.test(r))).toBe(false);
+    expect(listed('ἰσχυρότεραιν').some((r) => /ἰσχυρός/.test(r))).toBe(false);
+    // the positive of the form is no comparative
+    lacks(listed('ἰσχυραί', [cand('ἰσχυρός', 'A-NPF')]), 'ἰσχυρός A-NPF-C', 'ἰσχυρός A-NPF-S');
+  });
+});

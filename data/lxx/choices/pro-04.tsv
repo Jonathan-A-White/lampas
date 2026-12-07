@@ -335,7 +335,7 @@ Pro.24:24#9	V-PAM-2S	μετανοέω		0.80
 Pro.24:24#10	D-APN	ὅδε, ἥδε		0.80	
 Pro.24:24#14	T-DPM	ὁ		0.80	
 Pro.24:24#15	V-PAP-DPM	πιστεύω		0.80	
-Pro.24:25#1	A-NSM-S	ἄφρων	guess	0.40	guess: the model answered with no candidates
+Pro.24:25#1	A-NSM-S	ἄφρων		0.80	
 Pro.24:25#7	N-NSF	φρόνησις		0.80	
 Pro.24:26#2	V-RAI-3S	διδάσκω		0.80	
 Pro.24:26#6	N-ASF	γνῶσις		0.80	
@@ -596,7 +596,7 @@ Pro.25:13#17	P-DSM	αὐτός		0.80
 Pro.25:13#18	V-PNP-GPM	χράω	unsure	0.50	model: unsure
 Pro.25:14#4	N-NPN	νέφος		0.80	
 Pro.25:14#6	N-NPM	ὑετός		0.80	
-Pro.25:14#7	A-NPN-S	ἐπιφανής	guess	0.40	guess: the model answered with no candidates
+Pro.25:14#7	A-NPN-S	ἐπιφανής		0.80	
 Pro.25:15#3	N-NSF	εὐοδία		0.80	
 Pro.25:15#7	A-NSF	μαλακός		0.80	
 Pro.25:15#9	N-APN	ὀστέον		0.80	

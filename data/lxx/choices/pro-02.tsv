@@ -177,7 +177,7 @@ Pro.9:14#4	T-GSM	ὁ		0.80
 Pro.9:14#9	ADV	ἐμφανῶς		0.80	
 Pro.9:15#1	V-PMP-NSF	προσκαλέω	unsure	0.50	model: unsure
 Pro.9:15#9	P-GPM	αὐτός		0.80	
-Pro.9:16#4	A-NSM-S	ἄφρων	guess	0.40	guess: the model answered with no candidates
+Pro.9:16#4	A-NSM-S	ἄφρων		0.80	
 Pro.9:16#8	A-DPM	ἐνδεής		0.80	
 Pro.9:16#11	V-PNI-1S	παρακελεύομαι		0.80	
 Pro.9:17#2	A-GPM	κρύφιος		0.80	
@@ -258,7 +258,7 @@ Pro.10:17#9	V-PPI-3S	πλανάω		0.80
 Pro.10:18#1	V-PAI-3P	καλύπτω		0.80	
 Pro.10:18#3	N-NPN	χεῖλος		0.80	
 Pro.10:18#4	A-NPN	δίκαιος		0.80	
-Pro.10:18#9	A-NPM-S	ἄφρων	guess	0.40	guess: the model answered with no candidates
+Pro.10:18#9	A-NPM-S	ἄφρων		0.80	
 Pro.10:19#2	N-GSF	πολυλογία		0.80	
 Pro.10:19#9	A-NSM	νοήμων		0.80	
 Pro.10:20#2	V-RPP-NSM	πυρόω		0.80	

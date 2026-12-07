@@ -170,7 +170,7 @@ Eze.38:6#9	N-GSM	Θεργαμά		0.80
 Eze.38:6#19	N-NPN	ἔθνος		0.80	
 Eze.38:6#20	A-NPN	πολύς		0.80	
 Eze.38:7#1	V-APM-2S	ἑτοιμάζω		0.80	
-Eze.38:8#3	A-GPF-C	πλείων, πλεῖον	guess	0.40	guess: the model chose outside the candidates
+Eze.38:8#3	A-GPF-C	πλείων, πλεῖον		0.80	
 Eze.38:8#4	V-FPI-3S	ἑτοιμάζω		0.80	
 Eze.38:8#7	A-GSN	ἔσχατος	unsure	0.50	model: unsure
 Eze.38:8#16	V-RPP-ASF	ἀποστρέφω		0.80	

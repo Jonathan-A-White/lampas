@@ -698,7 +698,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.13:32#19	T-APN	ὁ		0.80	
 2Sa.13:32#20	N-APN	παιδάριον		0.80	
 2Sa.13:32#27	N-NSM	Ἀμνών		0.80	
-2Sa.13:32#28	A-NSM-S	μόνος	guess	0.40	guess: the model answered with no candidates
+2Sa.13:32#28	A-NSM-S	μόνος		0.80	
 2Sa.13:32#33	N-GSM	Ἀβεσσαλώμ		0.80	
 2Sa.13:32#41	N-ASF	Θημάρ		0.80	
 2Sa.13:32#44	P-GSM	αὐτός		0.80	
@@ -706,7 +706,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.13:33#13	P-GSM	αὐτός		0.80	
 2Sa.13:33#14	N-ASN	ῥῆμα		0.80	
 2Sa.13:33#25	N-NSM	Ἀμνών		0.80	
-2Sa.13:33#26	A-NSM-S	μόνος	guess	0.40	guess: the model answered with no candidates
+2Sa.13:33#26	A-NSM-S	μόνος		0.80	
 2Sa.13:34#2	V-2AAI-3S	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
 2Sa.13:34#3	N-NSM	Ἀβεσσαλώμ		0.80	
 2Sa.13:34#6	T-ASN	ὁ		0.80	

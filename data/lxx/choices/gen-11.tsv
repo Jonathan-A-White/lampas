@@ -198,7 +198,7 @@ Gen.44:2#5	T-ASN	ὁ		0.80
 Gen.44:2#6	A-ASN	ἀργύρεος		0.80	
 Gen.44:2#7	V-2AAM-2P	ἐμβάλλω		0.80	
 Gen.44:2#11	T-GSM	ὁ		0.80	
-Gen.44:2#12	A-GSM-C	νέος	guess	0.40	guess: the model chose outside the candidates
+Gen.44:2#12	A-GSM-C	νέος		0.80	
 Gen.44:2#18	P-GSM	αὐτός		0.80	
 Gen.44:2#22	T-ASN	ὁ		0.80	
 Gen.44:2#23	N-ASN	ῥῆμα		0.80	
