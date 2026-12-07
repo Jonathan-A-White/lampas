@@ -1,0 +1,600 @@
+ref	parsing	lemma	mark	confidence	note
+1Ki.3:2#1	V-PAP-NPM	θυμιάω		0.80	
+1Ki.3:2#3	T-DPN	ὁ		0.80	
+1Ki.3:2#4	A-DPN	ὑψηλός		0.80	
+1Ki.3:2#8	N-NSM	οἶκος		0.80	
+1Ki.3:3#3	N-NSM	Σαλωμών		0.80	
+1Ki.3:3#10	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.3:3#13	P-GSM	αὐτός		0.80	
+1Ki.3:3#14	CONJ	πλήν		0.80	
+1Ki.3:3#16	T-DPN	ὁ		0.80	
+1Ki.3:3#17	A-DPN	ὑψηλός		0.80	
+1Ki.3:3#18	V-IAI-3S	θύω		0.80	
+1Ki.3:4#6	N-ASF	Γαβαών	unsure	0.50	model: unsure
+1Ki.3:4#7	V-AAN	θύω		0.80	
+1Ki.3:4#11	A-NSF-S	ὑψηλός	guess	0.40	guess: the model answered with no candidates
+1Ki.3:4#13	A-NSF	μέγας		0.80	
+1Ki.3:4#14	N-ASF	χιλιάς	unsure	0.50	model: unsure
+1Ki.3:4#17	N-NSM	Σαλωμών		0.80	
+1Ki.3:4#19	T-ASN	ὁ		0.80	
+1Ki.3:4#20	N-ASN	θυσιαστήριον		0.80	
+1Ki.3:4#22	N-DSF	Γαβαών	unsure	0.50	model: unsure
+1Ki.3:5#2	V-API-3S	ὁράω		0.80	
+1Ki.3:5#4	T-DSM	ὁ		0.80	
+1Ki.3:5#5	N-DSM	Σαλωμών		0.80	
+1Ki.3:5#14	N-ASM	Σαλωμών		0.80	
+1Ki.3:5#16	X-ASN	τις		0.80	
+1Ki.3:5#17	N-ASN	αἴτημα		0.80	
+1Ki.3:5#18	F-2DSM	σεαυτοῦ	guess	0.40	guess: the model answered with no candidates
+1Ki.3:6#3	N-NSM	Σαλωμών		0.80	
+1Ki.3:6#10	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.3:6#14	N-ASN	ἔλεος		0.80	
+1Ki.3:6#15	A-ASN	μέγας		0.80	
+1Ki.3:6#28	N-GSF	καρδία		0.80	
+1Ki.3:6#32	V-AAI-2S	φυλάσσω		0.80	
+1Ki.3:6#33	P-DSM	αὐτός		0.80	
+1Ki.3:6#34	T-ASN	ὁ		0.80	
+1Ki.3:6#35	N-ASN	ἔλεος		0.80	
+1Ki.3:6#36	T-ASN	ὁ		0.80	
+1Ki.3:6#37	A-ASN	μέγας		0.80	
+1Ki.3:6#38	D-ASN	οὗτος		0.80	
+1Ki.3:6#42	P-GSM	αὐτός		0.80	
+1Ki.3:6#46	P-GSM	αὐτός		0.80	
+1Ki.3:7#13	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.3:7#20	N-NSN	παιδάριον		0.80	
+1Ki.3:7#21	A-NSN	μικρός		0.80	
+1Ki.3:7#24	V-RAI-1S	εἴδω		0.80	
+1Ki.3:8#6	A-DSN	μέσος		0.80	
+1Ki.3:9#19	A-ASN	μέσος		0.80	
+1Ki.3:9#20	A-GSN	ἀγαθός	unsure	0.50	model: unsure
+1Ki.3:9#22	A-GSN	κακός	unsure	0.50	model: unsure
+1Ki.3:9#24	I-NSM	τίς		0.80	
+1Ki.3:9#31	A-ASM	βαρύς		0.80	
+1Ki.3:10#7	N-NSM	Σαλωμών		0.80	
+1Ki.3:10#8	T-ASN	ὁ		0.80	
+1Ki.3:10#9	N-ASN	ῥῆμα		0.80	
+1Ki.3:10#10	D-ASN	οὗτος		0.80	
+1Ki.3:11#7	R-GPN	ὅς, ἥ		0.80	
+1Ki.3:11#8	V-AMI-2S	αἰτέω		0.80	
+1Ki.3:11#10	P-1GS	ἐγώ		0.80	
+1Ki.3:11#11	T-ASN	ὁ		0.80	
+1Ki.3:11#12	N-ASN	ῥῆμα		0.80	
+1Ki.3:11#13	D-ASN	οὗτος		0.80	
+1Ki.3:11#16	V-AMI-2S	αἰτέω		0.80	
+1Ki.3:11#17	F-2DSM	σεαυτοῦ	guess	0.40	guess: the model answered with no candidates
+1Ki.3:11#18	N-APF	ἡμέρα		0.80	
+1Ki.3:11#22	V-AMI-2S	αἰτέω		0.80	
+1Ki.3:11#25	V-AMI-2S	αἰτέω		0.80	
+1Ki.3:11#30	V-AMI-2S	αἰτέω		0.80	
+1Ki.3:11#31	F-2DSM	σεαυτοῦ	guess	0.40	guess: the model answered with no candidates
+1Ki.3:11#36	N-ASN	κρίμα		0.80	
+1Ki.3:12#3	T-ASN	ὁ		0.80	
+1Ki.3:12#4	N-ASN	ῥῆμα		0.80	
+1Ki.3:13#2	R-APN	ὅς, ἥ		0.80	
+1Ki.3:13#4	V-AMI-2S	αἰτέω		0.80	
+1Ki.3:14#3	V-AOS-2S	πορεύομαι		0.80	
+1Ki.3:14#13	T-APN	ὁ		0.80	
+1Ki.3:14#14	N-APN	πρόσταγμα		0.80	
+1Ki.3:14#18	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.3:15#3	N-NSM	Σαλωμών		0.80	
+1Ki.3:15#6	N-NSN	ἐνύπνιον		0.80	
+1Ki.3:15#12	N-ASF	Ἱερουσαλήμ		0.80	
+1Ki.3:15#16	N-ASN	πρόσωπον		0.80	
+1Ki.3:15#19	T-GSN	ὁ		0.80	
+1Ki.3:15#21	N-ASN	πρόσωπον		0.80	
+1Ki.3:15#26	N-DSF	Σειών	unsure	0.50	model: unsure
+1Ki.3:15#29	N-APF	ὁλοκαύτωσις		0.80	
+1Ki.3:15#32	A-APF	εἰρηνικός		0.80	
+1Ki.3:15#35	N-ASM	πότος		0.80	
+1Ki.3:15#37	F-3DSM	ἑαυτοῦ		0.80	
+1Ki.3:15#39	A-DPM	πᾶς		0.80	
+1Ki.3:15#42	F-3GSM	ἑαυτοῦ		0.80	
+1Ki.3:16#4	N-NPF	γυνή		0.80	
+1Ki.3:16#11	P-GSM	αὐτός		0.80	
+1Ki.3:18#8	V-2AAP-GSF	τίκτω		0.80	
+1Ki.3:18#19	T-ASN	ὁ		0.80	
+1Ki.3:18#20	P-ASN	αὐτός		0.80	
+1Ki.3:18#24	A-NSM	οὐθείς	unsure	0.50	model: unsure
+1Ki.3:18#27	PREP	πάρεξ		0.80	
+1Ki.3:18#28	A-GPF	ἀμφότερος		0.80	
+1Ki.3:19#11	V-AOI-3S	ἐπικοιμάομαι		0.80	
+1Ki.3:21#2	V-2AAI-1S	ἀνίστημι		0.80	
+1Ki.3:21#3	T-ASN	ὁ		0.80	
+1Ki.3:21#15	V-AAI-1S	κατανοέω		0.80	
+1Ki.3:21#26	V-2AAI-1S	τίκτω		0.80	
+1Ki.3:25#5	V-2AAM-2P	διαιρέω		0.80	
+1Ki.3:25#6	T-ASN	ὁ		0.80	
+1Ki.3:25#7	N-ASN	παιδίον		0.80	
+1Ki.3:25#8	T-ASN	ὁ		0.80	
+1Ki.3:25#9	V-PAP-ASN	θηλάζω		0.80	
+1Ki.3:25#10	T-ASN	ὁ		0.80	
+1Ki.3:25#11	V-PAP-ASN	ζάω		0.80	
+1Ki.3:25#16	T-ASN	ὁ		0.80	
+1Ki.3:25#17	A-ASN	ἥμισυς		0.80	
+1Ki.3:25#18	P-GSN	αὐτός	unsure	0.50	model: unsure
+1Ki.3:25#21	T-ASN	ὁ		0.80	
+1Ki.3:25#22	A-ASN	ἥμισυς		0.80	
+1Ki.3:25#23	P-GSN	αὐτός	unsure	0.50	model: unsure
+1Ki.3:26#32	T-ASN	ὁ		0.80	
+1Ki.3:26#33	N-ASN	παιδίον		0.80	
+1Ki.3:26#37	V-AAS-2P	θανατόω		0.80	
+1Ki.3:26#47	V-2AAM-2P	διαιρέω		0.80	
+1Ki.3:27#8	T-ASN	ὁ		0.80	
+1Ki.3:27#9	N-ASN	παιδίον		0.80	
+1Ki.3:27#14	P-ASN	αὐτός		0.80	
+1Ki.3:27#18	V-AAS-2P	θανατόω		0.80	
+1Ki.3:27#23	P-GSN	αὐτός	unsure	0.50	model: unsure
+1Ki.3:28#4	N-NSM	Ἰσραήλ		0.80	
+1Ki.3:28#5	T-ASN	ὁ		0.80	
+1Ki.3:28#6	N-ASN	κρίμα		0.80	
+1Ki.3:28#7	D-ASN	οὗτος		0.80	
+1Ki.3:28#8	R-ASN	ὅς, ἥ		0.80	
+1Ki.3:28#19	V-2AAI-3P	εἴδω		0.80	
+1Ki.3:28#21	N-NSF	φρόνησις		0.80	
+1Ki.3:28#24	P-DSM	αὐτός		0.80	
+1Ki.3:28#27	N-ASN	δικαίωμα		0.80	
+1Ki.4:1#5	N-NSM	Σαλωμών		0.80	
+1Ki.4:1#8	N-ASM	Ἰσραήλ		0.80	
+1Ki.4:2#3	N-NPM	ἄρχων		0.80	
+1Ki.4:2#4	R-NPM	ὅς, ἥ		0.80	
+1Ki.4:2#6	P-GSM	αὐτός		0.80	
+1Ki.4:2#7	N-NSM	Ἀζαρεί		0.80	
+1Ki.4:2#9	N-GSM	Σαδώκ		0.80	
+1Ki.4:3#2	N-NSM	Ἐλιάφ		0.80	
+1Ki.4:3#4	N-NSM	Ἀχειά		0.80	
+1Ki.4:3#6	N-GSM	Σαβά		0.80	
+1Ki.4:3#7	N-NPM	γραμματεύς		0.80	
+1Ki.4:3#9	N-NSM	Ἰωσαφάθ		0.80	
+1Ki.4:3#11	N-GSM	Ἀχειλιάδ		0.80	
+1Ki.4:4#2	N-NSM	Σαδούχ		0.80	
+1Ki.4:4#4	N-NSM	Ἀβιαθάρ		0.80	
+1Ki.4:4#5	N-NPM	ἱερεύς		0.80	
+1Ki.4:5#2	N-NSM	Ὀρνειά		0.80	
+1Ki.4:5#4	N-GSM	Ναθάν		0.80	
+1Ki.4:5#6	T-GPM	ὁ		0.80	
+1Ki.4:5#7	V-RPP-GPM	καθίστημι	unsure	0.50	model: unsure
+1Ki.4:5#9	N-NSM	Ζαβούθ		0.80	
+1Ki.4:5#11	N-GSM	Ναθάν		0.80	
+1Ki.4:5#12	N-NSM	ἑταῖρος		0.80	
+1Ki.4:6#2	N-NSM	Ἀχεί		0.80	
+1Ki.4:6#6	N-NSM	Ἐλιάκ		0.80	
+1Ki.4:6#10	N-NSM	Ἐλιάβ		0.80	
+1Ki.4:6#12	N-GSM	Σαφ		0.80	
+1Ki.4:6#17	N-NSM	Ἀδωνειράμ		0.80	
+1Ki.4:6#19	N-GSM	Ἐφρά		0.80	
+1Ki.4:6#21	T-GPM	ὁ		0.80	
+1Ki.4:6#22	N-GPM	φόρος		0.80	
+1Ki.4:7#2	T-DSM	ὁ		0.80	
+1Ki.4:7#3	N-DSM	Σαλωμών		0.80	
+1Ki.4:7#5	V-RPP-NPM	καθίστημι		0.80	
+1Ki.4:7#7	A-ASM	πᾶς		0.80	
+1Ki.4:7#8	N-ASM	Ἰσραήλ		0.80	
+1Ki.4:7#15	P-GSM	αὐτός		0.80	
+1Ki.4:8#2	D-NPN	οὗτος		0.80	
+1Ki.4:8#3	T-NPN	ὁ		0.80	
+1Ki.4:8#4	N-NPN	ὄνομα		0.80	
+1Ki.4:8#5	P-GPM	αὐτός		0.80	
+1Ki.4:8#6	N-NSM	Βαιώρ		0.80	
+1Ki.4:8#9	N-GSM	Ἐφραίμ		0.80	
+1Ki.4:9#2	N-NSM	Ῥῆχας	unsure	0.50	model: unsure
+1Ki.4:9#4	N-DSM	Μαχεμάς	unsure	0.50	model: unsure
+1Ki.4:9#6	N-DSM	Βηθαλαμεί	unsure	0.50	model: unsure
+1Ki.4:9#8	N-DSM	Βαιθσάμυς	unsure	0.50	model: unsure
+1Ki.4:9#10	N-DSM	Ἐλώμ	unsure	0.50	model: unsure
+1Ki.4:9#12	N-GSM	Βαιθλαμάν	unsure	0.50	model: unsure
+1Ki.4:10#2	N-GSM	Ἕσωθ		0.80	
+1Ki.4:10#3	N-NSM	Βηρνεμαλουσαμηνχά	unsure	0.50	model: unsure
+1Ki.4:10#5	N-NSM	Ῥησφαραχείν	unsure	0.50	model: unsure
+1Ki.4:11#2	N-ASM	Δάν	unsure	0.50	model: unsure
+1Ki.4:11#5	N-ASM	Φαθεί	unsure	0.50	model: unsure
+1Ki.4:11#7	N-NSM	Ταβληθεί	unsure	0.50	model: unsure
+1Ki.4:11#8	N-NSF	θυγάτηρ		0.80	
+1Ki.4:11#9	N-GSM	Σαλωμών		0.80	
+1Ki.4:11#11	P-DSM	αὐτός		0.80	
+1Ki.4:12#1	N-NSM	Βακχά		0.80	
+1Ki.4:12#3	N-GSM	Ἀχειμάχ		0.80	
+1Ki.4:12#4	N-ASM	Πολαμάχ	unsure	0.50	model: unsure
+1Ki.4:12#6	N-ASM	Μεκεδώ	unsure	0.50	model: unsure
+1Ki.4:12#11	N-GSM	Δάν	unsure	0.50	model: unsure
+1Ki.4:12#14	N-ASM	Σεσαθάν	unsure	0.50	model: unsure
+1Ki.4:12#16	T-GSM	ὁ	unsure	0.50	model: unsure
+1Ki.4:12#17	N-GSM	Ἐσρᾶε	unsure	0.50	model: unsure
+1Ki.4:12#20	N-GSM	Βαισαφούτ	unsure	0.50	model: unsure
+1Ki.4:12#21	N-GSM	Ἐβελμαωλά	unsure	0.50	model: unsure
+1Ki.4:12#23	N-GSM	Μαέβερ	unsure	0.50	model: unsure
+1Ki.4:12#24	N-GSM	Λουκάμ	unsure	0.50	model: unsure
+1Ki.4:13#2	N-GSM	Γάβερ		0.80	
+1Ki.4:13#3	N-DSF	Ἐρεμάθ	unsure	0.50	model: unsure
+1Ki.4:13#4	N-GSM	Γαλαάθ	unsure	0.50	model: unsure
+1Ki.4:13#5	D-DSM	οὗτος	unsure	0.50	model: unsure
+1Ki.4:13#6	N-NSN	σχοίνισμα		0.80	
+1Ki.4:13#7	N-GSM	Ἐρεταβάμ	unsure	0.50	model: unsure
+1Ki.4:13#12	N-NPF	πόλις		0.80	
+1Ki.4:13#14	A-NPF	τειχήρης		0.80	
+1Ki.4:13#16	N-NPM	μοχλός		0.80	
+1Ki.4:13#17	N-NPM	χάλκεος		0.80	
+1Ki.4:14#1	N-NSM	Ἀχειναάβ		0.80	
+1Ki.4:14#3	N-GSM	Ἀχέλ		0.80	
+1Ki.4:14#4	N-ASM	Μααναιεῖος		0.80	
+1Ki.4:15#1	N-NSM	Ἀχειμάας		0.80	
+1Ki.4:15#3	N-DSM	Νεφθαλεί	unsure	0.50	model: unsure
+1Ki.4:15#10	N-GSM	Σαλωμών		0.80	
+1Ki.4:16#1	N-NSM	Βαανά		0.80	
+1Ki.4:16#3	N-GSM	Χουσεί		0.80	
+1Ki.4:17#2	N-GSM	Ἠλά		0.80	
+1Ki.4:17#4	T-DSM	ὁ		0.80	
+1Ki.4:17#5	N-DSM	Βενιαμίν		0.80	
+1Ki.4:18#2	N-GSM	Ἀδαί	guess	0.40	guess: the model chose outside the candidates
+1Ki.4:18#6	N-GSM	Γάδ		0.80	
+1Ki.4:18#10	T-GSM	ὁ		0.80	
+1Ki.4:18#11	N-GSM	Ἑσεβών		0.80	
+1Ki.4:18#13	N-GSM	Ὤγ		0.80	
+1Ki.4:18#15	T-GSM	ὁ		0.80	
+1Ki.4:18#16	N-GSM	Βασάν		0.80	
+1Ki.4:18#18	N-NSM	νασέφ	guess	0.40	guess: the model answered with no candidates
+1Ki.4:18#22	N-GSM	Ἰούδας		0.80	
+1Ki.4:19#1	N-NSM	Ἰωσαφάτ		0.80	
+1Ki.4:19#3	N-GSM	Φουασούδ		0.80	
+1Ki.4:19#5	N-DSM	Ἰσαχάρ		0.80	
+1Ki.4:20#2	V-IAI-3P	χορηγέω		0.80	
+1Ki.4:20#4	V-RPP-NPM	καθίστημι		0.80	
+1Ki.4:20#6	T-DSM	ὁ		0.80	
+1Ki.4:20#7	N-DSM	βασιλεύς	guess	0.40	guess: the model answered with no candidates
+1Ki.4:20#8	N-DSM	Σαλωμών		0.80	
+1Ki.4:20#10	A-APN	πᾶς		0.80	
+1Ki.4:20#11	N-APN	διάγγελμα		0.80	
+1Ki.4:20#19	P-GSM	αὐτός		0.80	
+1Ki.4:20#21	V-PAI-3P	παραλλάσσω		0.80	
+1Ki.4:21#5	T-ASN	ὁ		0.80	
+1Ki.4:21#6	N-ASN	ἄχυρον		0.80	
+1Ki.4:21#12	V-IAI-3P	αἴρω		0.80	
+1Ki.4:21#16	ADV	οὗ		0.80	
+1Ki.4:21#25	P-GSM	αὐτός		0.80	
+1Ki.4:22#2	D-NPN	οὗτος		0.80	
+1Ki.4:22#3	T-NPN	ὁ		0.80	
+1Ki.4:22#4	V-PAP-NPN	δεῖ		0.80	
+1Ki.4:22#5	T-DSM	ὁ		0.80	
+1Ki.4:22#6	N-DSM	Σαλωμών		0.80	
+1Ki.4:22#11	N-NPM	κόρος		0.80	
+1Ki.4:22#15	N-NPM	κόρος		0.80	
+1Ki.4:22#17	V-RPP-GSN	κοπανίζω		0.80	
+1Ki.4:23#3	N-NPM	μόσχος		0.80	
+1Ki.4:23#7	N-NPM	βοῦς		0.80	
+1Ki.4:23#8	N-NPM	νομάς	unsure	0.50	model: unsure
+1Ki.4:23#11	N-NPN	πρόβατον		0.80	
+1Ki.4:23#15	N-GPF	δορκάς		0.80	
+1Ki.4:23#17	N-GPF	ὄρνις		0.80	
+1Ki.4:23#18	A-GPF	ἐκλεκτός		0.80	
+1Ki.4:23#19	A-NPN	σιτευτός	unsure	0.50	model: unsure
+1Ki.4:24#9	P-DSM	αὐτός		0.80	
+1Ki.4:24#12	A-GPN	πᾶς		0.80	
+1Ki.4:25#5	T-DSM	ὁ		0.80	
+1Ki.4:25#6	N-DSM	Σαλωμών		0.80	
+1Ki.4:25#12	N-ASN	χύμα		0.80	
+1Ki.4:25#13	N-GSF	καρδία		0.80	
+1Ki.4:26#3	N-NSM	Σαλωμών		0.80	
+1Ki.4:26#8	A-GPM	πᾶς		0.80	
+1Ki.4:26#14	A-APM	φρόνιμος		0.80	
+1Ki.4:27#2	V-ADI-3S	σοφίζω		0.80	
+1Ki.4:27#8	V-ADI-3S	σοφίζω		0.80	
+1Ki.4:27#10	N-ASM	Γαιθάν		0.80	
+1Ki.4:27#12	N-ASM	Ζαρείτης		0.80	
+1Ki.4:27#20	N-ASM	Δαραλά		0.80	
+1Ki.4:27#22	N-GSM	Μάλ		0.80	
+1Ki.4:28#3	N-NSM	Σαλωμών		0.80	
+1Ki.4:28#8	N-NPF	ᾠδή		0.80	
+1Ki.4:28#9	P-GSM	αὐτός		0.80	
+1Ki.4:28#10	A-NPF	πεντακισχίλιοι		0.80	
+1Ki.4:30#9	N-GSM	Σαλωμών		0.80	
+1Ki.4:30#12	A-GPM	πᾶς		0.80	
+1Ki.4:30#21	P-GSM	αὐτός		0.80	
+1Ki.4:31#3	N-NSM	Σαλωμών		0.80	
+1Ki.4:31#6	N-GSM	Φαραώ		0.80	
+1Ki.4:31#7	F-3DSM	ἑαυτοῦ		0.80	
+1Ki.4:31#16	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.4:31#18	V-AAN	συντελέω		0.80	
+1Ki.4:31#26	F-3GSM	ἑαυτοῦ		0.80	
+1Ki.4:31#28	T-ASN	ὁ		0.80	
+1Ki.4:31#29	N-ASN	τεῖχος		0.80	
+1Ki.4:31#30	N-GSF	Ἱερουσαλήμ		0.80	
+1Ki.4:32#1	CONJ	ὅτε		0.80	
+1Ki.4:32#3	N-NSM	Φαραώ		0.80	
+1Ki.4:32#7	V-2AMI-3S	προκαταλαμβάνω		0.80	
+1Ki.4:32#15	N-ASM	Χανανείτης		0.80	
+1Ki.4:32#19	N-DSM	Μεργαβ	unsure	0.50	model: unsure
+1Ki.4:32#23	N-NSM	Φαραώ		0.80	
+1Ki.4:32#26	P-GSM	αὐτός		0.80	
+1Ki.4:32#28	N-GSM	Σαλωμών		0.80	
+1Ki.4:33#2	N-NSM	Σαλωμών		0.80	
+1Ki.5:1#3	N-NSM	Χειράμ		0.80	
+1Ki.5:1#8	P-GSM	αὐτός		0.80	
+1Ki.5:1#9	V-AAN	χρίω		0.80	
+1Ki.5:1#13	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.5:1#16	P-GSM	αὐτός		0.80	
+1Ki.5:1#20	N-NSM	Χειράμ		0.80	
+1Ki.5:2#3	N-NSM	Σαλωμών		0.80	
+1Ki.5:2#5	N-ASM	Χειράμ		0.80	
+1Ki.5:3#2	V-RAI-2S	εἴδω		0.80	
+1Ki.5:3#3	N-ASM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.5:3#29	T-APN	ὁ		0.80	
+1Ki.5:3#30	N-APN	ἴχνος		0.80	
+1Ki.5:3#33	P-GSM	αὐτός		0.80	
+1Ki.5:4#12	N-NSM	ἐπίβουλος		0.80	
+1Ki.5:4#16	N-NSN	ἁμάρτημα		0.80	
+1Ki.5:4#17	A-NSN	πονηρός		0.80	
+1Ki.5:5#18	N-ASM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.5:6#5	V-AAM-3P	κόπτω		0.80	
+1Ki.5:6#7	N-APN	ξύλον		0.80	
+1Ki.5:6#25	A-APN	πᾶς		0.80	
+1Ki.5:6#26	K-APN	ὅσος		0.80	
+1Ki.5:6#31	V-RAI-2S	εἴδω		0.80	
+1Ki.5:6#36	ADV	ἰδίως	guess	0.40	guess: the model chose outside the candidates
+1Ki.5:6#37	N-APN	ξύλον		0.80	
+1Ki.5:7#5	N-NSM	Χειράμ		0.80	
+1Ki.5:7#8	N-GSM	Σαλωμών		0.80	
+1Ki.5:7#19	T-DSM	ὁ		0.80	
+1Ki.5:7#20	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+1Ki.5:7#22	A-ASM	φρόνιμος		0.80	
+1Ki.5:8#4	N-ASM	Σαλωμών		0.80	
+1Ki.5:8#6	V-2RAI-1S	ἀκούω		0.80	
+1Ki.5:8#8	A-GPN	πᾶς		0.80	
+1Ki.5:8#9	R-GPN	ὅς, ἥ		0.80	
+1Ki.5:8#10	V-RAI-2S	ἀποστέλλω		0.80	
+1Ki.5:8#14	V-FAI-1S	ποιέω		0.80	
+1Ki.5:8#15	A-ASN	πᾶς		0.80	
+1Ki.5:8#16	N-ASN	θέλημα		0.80	
+1Ki.5:8#18	N-APN	ξύλον		0.80	
+1Ki.5:8#19	A-APN	κέδρινος		0.80	
+1Ki.5:8#21	A-APN	πεύκινος		0.80	
+1Ki.5:9#4	V-FAI-3P	κατάγω		0.80	
+1Ki.5:9#5	P-APN	αὐτός		0.80	
+1Ki.5:9#13	V-FMI-1S	τίθημι		0.80	
+1Ki.5:9#14	P-APN	αὐτός		0.80	
+1Ki.5:9#15	N-APF	σχεδία		0.80	
+1Ki.5:9#19	ADV	οὗ		0.80	
+1Ki.5:9#21	V-AAS-2S	ἀποστέλλω		0.80	
+1Ki.5:9#25	V-FAI-1S	ἐκτινάσσω	unsure	0.50	model: unsure
+1Ki.5:9#26	P-APN	αὐτός		0.80	
+1Ki.5:9#30	V-FAI-2S	αἴρω		0.80	
+1Ki.5:9#33	T-ASN	ὁ		0.80	
+1Ki.5:9#34	N-ASN	θέλημα	guess	0.40	guess: the model answered with no candidates
+1Ki.5:10#3	N-NSM	Χειράμ		0.80	
+1Ki.5:10#5	T-DSM	ὁ		0.80	
+1Ki.5:10#6	N-DSM	Σαλωμών		0.80	
+1Ki.5:10#7	N-APF	κέδρος	unsure	0.50	model: unsure
+1Ki.5:10#9	A-ASN	πᾶς		0.80	
+1Ki.5:10#10	N-ASN	θέλημα		0.80	
+1Ki.5:10#11	P-GSM	αὐτός		0.80	
+1Ki.5:11#2	N-NSM	Σαλωμών		0.80	
+1Ki.5:11#4	T-DSM	ὁ		0.80	
+1Ki.5:11#5	N-DSM	Χειράμ		0.80	
+1Ki.5:11#7	N-APF	χιλιάς		0.80	
+1Ki.5:11#9	N-GSM	πυρός		0.80	
+1Ki.5:11#11	N-ASM	μαχείρ	guess	0.40	guess: the model answered with no candidates
+1Ki.5:11#14	P-GSM	αὐτός		0.80	
+1Ki.5:11#17	N-APF	χιλιάς		0.80	
+1Ki.5:11#18	N-APN	βαίθ	unsure	0.50	model: unsure
+1Ki.5:11#22	D-ASN	οὗτος		0.80	
+1Ki.5:11#24	N-NSM	Σαλωμών		0.80	
+1Ki.5:11#25	T-DSM	ὁ		0.80	
+1Ki.5:11#26	N-DSM	Χειράμ		0.80	
+1Ki.5:12#5	T-DSM	ὁ		0.80	
+1Ki.5:12#6	N-DSM	Σαλωμών		0.80	
+1Ki.5:12#9	P-DSM	αὐτός		0.80	
+1Ki.5:12#14	A-ASN	μέσος		0.80	
+1Ki.5:12#15	N-GSM	Χειράμ		0.80	
+1Ki.5:12#18	A-ASN	μέσος		0.80	
+1Ki.5:12#19	N-GSM	Σαλωμών		0.80	
+1Ki.5:12#21	V-2AMI-3P	διατίθημι		0.80	
+1Ki.5:12#24	A-ASN	μέσος		0.80	
+1Ki.5:12#25	F-3GPM	ἑαυτοῦ		0.80	
+1Ki.5:13#8	A-GSM	πᾶς		0.80	
+1Ki.5:13#9	N-GSM	Ἰσραήλ		0.80	
+1Ki.5:14#12	V-PMP-NPM	ἀλλάσσω	unsure	0.50	model: unsure
+1Ki.5:14#23	P-GPM	αὐτός		0.80	
+1Ki.5:14#25	N-NSM	Ἀδωνειράμ		0.80	
+1Ki.5:14#27	T-GSM	ὁ		0.80	
+1Ki.5:14#28	N-GSM	φόρος		0.80	
+1Ki.5:15#3	T-DSM	ὁ		0.80	
+1Ki.5:15#4	N-DSM	Σαλωμών		0.80	
+1Ki.5:15#12	N-GPM	λατόμος		0.80	
+1Ki.5:16#4	V-RPP-GPM	καθίστημι	unsure	0.50	model: unsure
+1Ki.5:16#8	T-GPN	ὁ		0.80	
+1Ki.5:16#9	N-GSM	Σαλωμών		0.80	
+1Ki.5:16#14	N-NPM	ἐπιστάτης		0.80	
+1Ki.5:16#17	T-APN	ὁ		0.80	
+1Ki.5:16#18	N-APN	ἔργον		0.80	
+1Ki.5:17#6	T-APN	ὁ		0.80	
+1Ki.5:17#7	N-APN	ξύλον		0.80	
+1Ki.5:17#8	A-APN	τρεῖς, τρία		0.80	
+1Ki.5:17#9	N-APN	ἔτος		0.80	
+1Ki.6:1#4	T-DSN	ὁ		0.80	
+1Ki.6:1#5	A-DSN	τεσσαρακοστός		0.80	
+1Ki.6:1#12	N-GSM	Ἰσραήλ		0.80	
+1Ki.6:1#23	V-PAP-GSM	βασιλεύω		0.80	
+1Ki.6:1#26	N-GSM	Σαλωμών		0.80	
+1Ki.6:1#28	N-ASM	Ἰσραήλ		0.80	
+1Ki.6:2#2	V-PAI-3P	αἴρω		0.80	
+1Ki.6:3#5	N-GSM	Σαλωμών		0.80	
+1Ki.6:3#9	N-GSM	Χειράμ		0.80	
+1Ki.6:4#6	V-AAI-3S	θεμελιόω		0.80	
+1Ki.6:4#12	N-DSM	Νεισώ	guess	0.40	guess: the model chose outside the candidates
+1Ki.6:5#6	N-DSM	Βαάδ	unsure	0.50	model: unsure
+1Ki.6:5#12	V-API-3S	συντελέω		0.80	
+1Ki.6:5#18	P-GSM	αὐτός		0.80	
+1Ki.6:5#23	P-GSM	αὐτός		0.80	
+1Ki.6:6#11	N-ASN	μῆκος	unsure	0.50	model: unsure
+1Ki.6:6#12	P-GSM	αὐτός		0.80	
+1Ki.6:6#16	N-DSM	πῆχυς		0.80	
+1Ki.6:6#17	N-ASN	πλάτος	unsure	0.50	model: unsure
+1Ki.6:6#18	P-GSM	αὐτός		0.80	
+1Ki.6:6#24	N-DSM	πῆχυς		0.80	
+1Ki.6:6#25	T-ASN	ὁ	unsure	0.50	model: unsure
+1Ki.6:6#26	N-ASN	ὕψος	unsure	0.50	model: unsure
+1Ki.6:6#27	P-GSM	αὐτός		0.80	
+1Ki.6:7#2	T-NSN	ὁ	unsure	0.50	model: unsure
+1Ki.6:7#3	N-NSN	αιλάμ	unsure	0.50	model: unsure
+1Ki.6:7#5	N-ASN	πρόσωπον		0.80	
+1Ki.6:7#10	N-DSM	πῆχυς		0.80	
+1Ki.6:7#11	N-ASN	μῆκος	unsure	0.50	model: unsure
+1Ki.6:7#12	P-GSN	αὐτός	unsure	0.50	model: unsure
+1Ki.6:7#14	T-ASN	ὁ		0.80	
+1Ki.6:7#15	N-ASN	πλάτος		0.80	
+1Ki.6:7#19	N-ASN	πρόσωπον		0.80	
+1Ki.6:9#6	V-PMP-APF	παρακύπτω	unsure	0.50	model: unsure
+1Ki.6:9#7	A-APF	κρυπτός		0.80	
+1Ki.6:10#8	N-APN	μέλαθρον		0.80	
+1Ki.6:10#13	T-DSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:10#14	N-DSM	δαβείρ	unsure	0.50	model: unsure
+1Ki.6:11#6	N-GPM	πῆχυς		0.80	
+1Ki.6:11#8	N-DSM	πῆχυς		0.80	
+1Ki.6:11#9	T-ASN	ὁ	unsure	0.50	model: unsure
+1Ki.6:11#10	N-ASN	πλάτος	unsure	0.50	model: unsure
+1Ki.6:11#13	T-NSN	ὁ	unsure	0.50	model: unsure
+1Ki.6:11#14	A-NSN	μέσος	unsure	0.50	model: unsure
+1Ki.6:11#21	N-DSM	πῆχυς		0.80	
+1Ki.6:11#22	T-ASN	ὁ	unsure	0.50	model: unsure
+1Ki.6:11#23	N-ASN	πλάτος	unsure	0.50	model: unsure
+1Ki.6:11#26	N-ASN	διάστημα		0.80	
+1Ki.6:11#36	V-PMS-3P	ἐπιλαμβάνω		0.80	
+1Ki.6:12#5	T-DSN	ὁ		0.80	
+1Ki.6:12#6	V-PPN	οἰκοδομέω		0.80	
+1Ki.6:12#9	A-DPM	ἀκρότομος		0.80	
+1Ki.6:12#10	A-DPM	ἀργός		0.80	
+1Ki.6:12#13	N-NSF	σφῦρα	guess	0.40	guess: marked by the model
+1Ki.6:12#15	N-NSM	πέλεκυς	guess	0.40	guess: the model chose outside the candidates
+1Ki.6:12#17	A-NSN	πᾶς		0.80	
+1Ki.6:12#18	N-NSN	σκεῦος		0.80	
+1Ki.6:12#19	A-NSN	σιδήρεος		0.80	
+1Ki.6:12#26	T-DSN	ὁ		0.80	
+1Ki.6:12#27	V-PPN	οἰκοδομέω		0.80	
+1Ki.6:13#16	A-NSF	ἑλικτός		0.80	
+1Ki.6:13#17	N-NSF	ἀνάβασις		0.80	
+1Ki.6:13#19	T-ASN	ὁ		0.80	
+1Ki.6:13#20	A-ASN	μέσος		0.80	
+1Ki.6:13#26	T-APN	ὁ		0.80	
+1Ki.6:13#27	A-APN	τριώροφος		0.80	
+1Ki.6:15#6	A-GSM	ὅλος		0.80	
+1Ki.6:15#11	N-DSM	πῆχυς		0.80	
+1Ki.6:15#12	T-ASN	ὁ	unsure	0.50	model: unsure
+1Ki.6:15#13	N-ASN	ὕψος	unsure	0.50	model: unsure
+1Ki.6:15#14	P-GSM	αὐτός		0.80	
+1Ki.6:15#16	V-2AAI-3S	συνέχω		0.80	
+1Ki.6:15#20	N-DPN	ξύλον		0.80	
+1Ki.6:15#21	A-DPN	κέδρινος		0.80	
+1Ki.6:16#17	T-GPF	ὁ		0.80	
+1Ki.6:16#24	V-PPP-NSM	συνέχω	unsure	0.50	model: unsure
+1Ki.6:16#25	N-DPN	ξύλον		0.80	
+1Ki.6:16#29	T-ASN	ὁ		0.80	
+1Ki.6:17#5	N-APM	πῆχυς		0.80	
+1Ki.6:17#10	T-ASN	ὁ		0.80	
+1Ki.6:17#11	N-ASN	πλευρόν		0.80	
+1Ki.6:17#12	T-ASN	ὁ		0.80	
+1Ki.6:17#13	A-ASN	εἷς		0.80	
+1Ki.6:17#18	T-GPF	ὁ		0.80	
+1Ki.6:17#23	T-GSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:17#24	N-GSM	δαβείρ	unsure	0.50	model: unsure
+1Ki.6:17#26	T-ASN	ὁ		0.80	
+1Ki.6:17#27	A-ASN	ἅγιος		0.80	
+1Ki.6:17#28	T-GPN	ὁ		0.80	
+1Ki.6:17#29	A-GPN	ἅγιος		0.80	
+1Ki.6:18#8	N-ASN	πρόσωπον		0.80	
+1Ki.6:18#9	T-GSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:18#10	N-GSM	δαβείρ	unsure	0.50	model: unsure
+1Ki.6:18#12	A-DSN	μέσος		0.80	
+1Ki.6:19#2	N-APM	πῆχυς	unsure	0.50	model: unsure
+1Ki.6:19#3	N-ASN	μῆκος	unsure	0.50	model: unsure
+1Ki.6:19#6	N-APM	πῆχυς	unsure	0.50	model: unsure
+1Ki.6:19#7	N-ASN	πλάτος	unsure	0.50	model: unsure
+1Ki.6:19#10	N-APM	πῆχυς	unsure	0.50	model: unsure
+1Ki.6:19#11	T-ASN	ὁ	unsure	0.50	model: unsure
+1Ki.6:19#12	N-ASN	ὕψος	unsure	0.50	model: unsure
+1Ki.6:19#13	P-GSM	αὐτός	unsure	0.50	model: unsure
+1Ki.6:20#5	V-RPP-DSN	συγκλείω	unsure	0.50	model: unsure
+1Ki.6:20#8	N-ASN	θυσιαστήριον		0.80	
+1Ki.6:20#10	N-ASN	πρόσωπον		0.80	
+1Ki.6:20#11	T-GSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:20#12	N-GSM	δαβείρ	unsure	0.50	model: unsure
+1Ki.6:21#2	A-ASM	ὅλος		0.80	
+1Ki.6:21#9	A-GSM	πᾶς		0.80	
+1Ki.6:22#4	T-DSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:22#5	N-DSM	δαβείρ	unsure	0.50	model: unsure
+1Ki.6:22#7	N-APN	χερουβίμ		0.80	
+1Ki.6:22#9	N-GPM	πῆχυς		0.80	
+1Ki.6:22#10	N-ASN	μέγεθος	unsure	0.50	model: unsure
+1Ki.6:22#11	V-RPP-ASN	σταθμόω		0.80	
+1Ki.6:23#3	N-GPM	πῆχυς		0.80	
+1Ki.6:23#4	N-NSN	πτερύγιον	unsure	0.50	model: unsure
+1Ki.6:23#5	P-GSM	αὐτός	unsure	0.50	model: unsure
+1Ki.6:23#6	T-NSN	ὁ	unsure	0.50	model: unsure
+1Ki.6:23#7	A-NSN	δεύτερος	unsure	0.50	model: unsure
+1Ki.6:23#10	N-DSM	πῆχυς		0.80	
+1Ki.6:23#15	P-GSM	αὐτός	unsure	0.50	model: unsure
+1Ki.6:24#2	T-DSM	ὁ		0.80	
+1Ki.6:24#3	N-DSM	χερούβ	unsure	0.50	model: unsure
+1Ki.6:24#4	T-DSM	ὁ		0.80	
+1Ki.6:24#5	A-DSM	δεύτερος		0.80	
+1Ki.6:24#8	A-DSN	εἷς		0.80	
+1Ki.6:24#11	A-DPM	ἀμφότερος	unsure	0.50	model: unsure
+1Ki.6:25#2	T-NSN	ὁ	unsure	0.50	model: unsure
+1Ki.6:25#3	N-NSN	ὕψος	unsure	0.50	model: unsure
+1Ki.6:25#4	T-GSN	ὁ	unsure	0.50	model: unsure
+1Ki.6:25#5	N-GSN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+1Ki.6:25#7	N-DSM	πῆχυς		0.80	
+1Ki.6:25#10	T-NSN	ὁ		0.80	
+1Ki.6:25#11	N-NPN	χερουβίμ	unsure	0.50	model: unsure
+1Ki.6:25#12	T-NSN	ὁ		0.80	
+1Ki.6:25#13	A-NSN	δεύτερος		0.80	
+1Ki.6:26#2	A-NPN	ἀμφότερος		0.80	
+1Ki.6:26#3	N-NPN	χερουβίμ		0.80	
+1Ki.6:26#5	A-DSN	μέσος		0.80	
+1Ki.6:26#9	A-GSM-S	ἐσώτατος		0.80	
+1Ki.6:26#11	V-AAI-3S	διαπετάννυμι		0.80	
+1Ki.6:26#14	P-GPN	αὐτός	unsure	0.50	model: unsure
+1Ki.6:26#16	V-IMI-3S	ἅπτω		0.80	
+1Ki.6:26#17	N-NSF	πτέρυξ		0.80	
+1Ki.6:26#22	N-NSF	πτέρυξ		0.80	
+1Ki.6:26#23	V-IMI-3S	ἅπτω		0.80	
+1Ki.6:26#31	P-GSN	αὐτός	unsure	0.50	model: unsure
+1Ki.6:26#34	A-DSN	μέσος		0.80	
+1Ki.6:26#37	V-IMI-3P	ἅπτω		0.80	
+1Ki.6:26#38	N-NSF	πτέρυξ		0.80	
+1Ki.6:26#39	N-GSF	πτέρυξ		0.80	
+1Ki.6:27#3	T-APN	ὁ		0.80	
+1Ki.6:27#4	N-APN	χερουβίμ		0.80	
+1Ki.6:28#7	A-APN	ἐκκολαπτός	guess	0.40	guess: the model answered with no candidates
+1Ki.6:28#10	N-APN	χερουβίμ		0.80	
+1Ki.6:28#13	T-DSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:28#16	T-DSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:28#17	A-DSM	ἐξώτερος	unsure	0.50	model: unsure
+1Ki.6:29#2	T-ASN	ὁ		0.80	
+1Ki.6:29#3	N-ASN	ἔδαφος		0.80	
+1Ki.6:29#8	T-GSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:29#9	A-GSM-S	ἐσώτατος	unsure	0.50	model: unsure
+1Ki.6:29#11	T-GSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:29#12	A-GSM-S	ἐξώτερος	guess	0.40	guess: the model chose outside the candidates
+1Ki.6:30#4	T-GSM	ὁ	unsure	0.50	model: unsure
+1Ki.6:30#5	N-GSM	δαβείρ	unsure	0.50	model: unsure
+1Ki.6:30#7	N-APF	θύρα		0.80	
+1Ki.6:30#8	A-GPN	ξύλινος		0.80	
+1Ki.6:30#9	A-GPN	ἀρκεύθινος		0.80	
+1Ki.6:32#5	N-APN	ξύλον	unsure	0.50	model: unsure
+1Ki.6:32#6	A-APN	πεύκινος	unsure	0.50	model: unsure
+1Ki.6:32#15	N-NPM	στροφεύς	unsure	0.50	model: unsure
+1Ki.6:32#16	P-GPF	αὐτός		0.80	
+1Ki.6:32#24	V-PMP-NPN	στρέφω	unsure	0.50	model: unsure
+1Ki.6:33#1	V-RPP-NPN	ἐκκολάπτω	unsure	0.50	model: unsure
+1Ki.6:33#2	N-NPN	χερουβίμ	unsure	0.50	model: unsure
+1Ki.6:33#6	V-RPP-NPN	διαπετάννυμι	unsure	0.50	model: unsure
+1Ki.6:33#7	N-NPN	πέταλον	unsure	0.50	model: unsure
+1Ki.6:33#9	V-PPP-NPN	περιέχω	unsure	0.50	model: unsure
+1Ki.6:33#11	V-PPP-DSN	κατάγω		0.80	
+1Ki.6:34#9	A-GPM	ἀπελέκητος		0.80	
+1Ki.6:34#11	N-NSM	στίχος	unsure	0.50	model: unsure
+1Ki.6:34#12	V-RPP-GSF	κατεργάζομαι		0.80	
+1Ki.6:34#13	N-GSF	κέδρος		0.80	
+1Ki.6:34#17	N-ASN	καταπέτασμα		0.80	
+1Ki.6:34#20	T-GSN	ὁ	unsure	0.50	model: unsure
+1Ki.6:34#21	N-GSN	αιλάμ	unsure	0.50	model: unsure
+1Ki.6:34#24	T-GSM	ὁ		0.80	
+1Ki.6:34#26	N-ASN	πρόσωπον		0.80	
