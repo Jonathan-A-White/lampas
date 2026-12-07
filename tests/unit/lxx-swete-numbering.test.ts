@@ -1138,3 +1138,90 @@ describe("Swete's Greek Proverbs 18:23 is the Hebrew 19:3, and his 19:1-26 are t
     expect(table.lxx2012ToGreek('pro 19:29').refs).toEqual(['pro 19:26']);
   });
 });
+
+// mw-u2w5klk.634: the ship listed Brenton's Proverbs 15:32-33, 19:27-29 (before .579) and 20:25-30 as having no Greek verse to stand at. Swete's Proverbs 15 has 29 verses, his 16 has 33 and his 20 has 24, where Brenton's (the Hebrew's numbers in
+// the Greek's order) end 15 at 33 and 20 at 30. Read against Swete's verses: his 15:29 ends 'ἢ πολλὰ γενήματα μετὰ ἀδικίας', and the sentences Brenton's 15:29 goes on with ('Let the heart of a man think justly', 'The eye that sees rightly rejoices the
+// heart') are his 16:1 and 16:2, Brenton's 15:32 ('He that rejects instruction hates himself') his 16:3 and 15:33 ('The fear of the Lord is instruction and wisdom') his 16:4; his 16:5 ('All the works of the humble') is Brenton's 16:2 and his 16:6-9 are
+// Brenton's 16:5 ('Every one that is proud in heart ... All of the works of the Lord are done with righteousness'). His 20:10-12 ('κακολογοῦντος πατέρα', 'μερὶς ἐπισπουδαζομένη', 'μὴ εἴπῃς Τίσομαι') are Brenton's 20:20-22, his 20:13-16 ('στάθμιον μέγα',
+// 'καὶ ὁ ποιῶν αὐτά', 'οὖς ἀκούει', 'μὴ ἀγάπα καταλαλεῖν') Brenton's 20:10-13 (his 20:10 ends with the 'ὁ ποιῶν αὐτά' that is the start of Swete's 20:14) and his 20:17-24 Brenton's 20:23-30; the Hebrew's 20:14-19 have no Greek.
+describe("Swete's Greek Proverbs 15:29-16:4 and 20:10-24 stand at the Lampas verses Brenton has their words at", () => {
+  const table = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
+  const COUNTS_P20: LampasVerses = { pro: LAMPAS_PRO };
+  const at = (chapter: number, verse: number): string[] => lampasRefs('pro', chapter, verse, table, COUNTS_P20).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+
+  it("puts Swete's 15:29 and 16:1-4 at the Lampas verses 15:29, 15:29, 15:30, 15:32 and 15:33, where Brenton has their words", () => {
+    expect(at(15, 29)).toEqual(['pro 15:29']);
+    expect(at(16, 1)).toEqual(['pro 15:29']);
+    expect(at(16, 2)).toEqual(['pro 15:30']);
+    expect(at(16, 3)).toEqual(['pro 15:32']);
+    expect(at(16, 4)).toEqual(['pro 15:33']);
+  });
+
+  it("puts Swete's 20:10-12 at the Lampas 20:20-22 and his 20:13-16 at 20:10-13, and gives the Lampas 20:14-19 no Greek verse", () => {
+    for (const [swete, lampas] of [[10, 20], [11, 21], [12, 22], [13, 10], [14, 11], [15, 12], [16, 13]]) expect(at(20, swete), `Swete Pro 20:${swete}`).toEqual([`pro 20:${lampas}`]);
+    for (let v = 14; v <= 19; v++) expect(table.toGreek(`pro 20:${v}`).refs, `Lampas pro 20:${v}`).toEqual([]);
+  });
+
+  it("puts Swete's 20:17-24 at the Lampas 20:23-30, where Brenton's 20:25-30 stand", () => {
+    for (let v = 17; v <= 24; v++) expect(at(20, v), `Swete Pro 20:${v}`).toEqual([`pro 20:${v + 6}`]);
+  });
+
+  it("gives every Swete verse of Proverbs 20 one Lampas verse, none shared, and the Lampas 20:14-19 the only verses with no Greek", () => {
+    const holders = new Map<string, number>();
+    for (let v = 1; v <= 24; v++) {
+      const refs = at(20, v);
+      expect(refs, `Swete Pro 20:${v}`).toHaveLength(1);
+      expect(holders.get(refs[0]), `${refs[0]} is at Swete 20:${v} and at ${holders.get(refs[0])}`).toBeUndefined();
+      holders.set(refs[0], v);
+    }
+    const missing: string[] = [];
+    for (let v = 1; v <= 30; v++) if (!holders.has(`pro 20:${v}`)) missing.push(`pro 20:${v}`);
+    expect(missing).toEqual(['pro 20:14', 'pro 20:15', 'pro 20:16', 'pro 20:17', 'pro 20:18', 'pro 20:19']);
+  });
+
+  it("answers the Greek verse of each Lampas Proverbs 15:29-33, 16:1-4 and 20:10-30", () => {
+    expect(table.toGreek('pro 15:29').refs).toEqual(['pro 15:29', 'pro 16:1']);
+    expect(table.toGreek('pro 15:30').refs).toEqual(['pro 16:2']);
+    expect(table.toGreek('pro 15:31').refs).toEqual([]);
+    expect(table.toGreek('pro 15:32').refs).toEqual(['pro 16:3']);
+    expect(table.toGreek('pro 15:33').refs).toEqual(['pro 16:4']);
+    for (let v = 1; v <= 4; v++) expect(table.toGreek(`pro 16:${v}`).refs, `Lampas pro 16:${v}`).toEqual([]);
+    for (const [lampas, swete] of [[10, 13], [11, 14], [12, 15], [13, 16], [20, 10], [21, 11], [22, 12], [23, 17], [26, 20], [30, 24]]) expect(table.toGreek(`pro 20:${lampas}`).refs, `Lampas pro 20:${lampas}`).toEqual([`pro 20:${swete}`]);
+  });
+
+  it("stands Brenton's Proverbs 15:29, 15:32-33, 16:2, 16:5 and 20 at the Greek verses Swete numbers their words as, and none at a verse Swete lacks", () => {
+    expect(table.lxx2012ToGreek('pro 15:29').refs).toEqual(['pro 15:29', 'pro 16:1', 'pro 16:2']);
+    expect(table.lxx2012ToGreek('pro 15:32').refs).toEqual(['pro 16:3']);
+    expect(table.lxx2012ToGreek('pro 15:33').refs).toEqual(['pro 16:4']);
+    expect(table.lxx2012ToGreek('pro 16:2').refs).toEqual(['pro 16:5']);
+    expect(table.lxx2012ToGreek('pro 16:5').refs).toEqual(['pro 16:6', 'pro 16:7', 'pro 16:8', 'pro 16:9']);
+    expect(table.lxx2012ToGreek('pro 16:10').refs).toEqual(['pro 16:10']);
+    expect(table.lxx2012ToGreek('pro 20:9').refs).toEqual(['pro 20:9']);
+    expect(table.lxx2012ToGreek('pro 20:10').refs).toEqual(['pro 20:13', 'pro 20:14']);
+    expect(table.lxx2012ToGreek('pro 20:11').refs).toEqual(['pro 20:14']);
+    expect(table.lxx2012ToGreek('pro 20:12').refs).toEqual(['pro 20:15']);
+    expect(table.lxx2012ToGreek('pro 20:13').refs).toEqual(['pro 20:16']);
+    for (let v = 20; v <= 30; v++) expect(table.lxx2012ToGreek(`pro 20:${v}`).refs, `Brenton pro 20:${v}`).toEqual([`pro 20:${v <= 22 ? v - 10 : v - 6}`]);
+    // Brenton's 19:26-29 are Swete's 19:23-26 (mw-u2w5klk.579)
+    for (let v = 26; v <= 29; v++) expect(table.lxx2012ToGreek(`pro 19:${v}`).refs, `Brenton pro 19:${v}`).toEqual([`pro 19:${v - 3}`]);
+  });
+
+  it("gives every verse of Brenton's Proverbs 15, 16, 19 and 20 a Greek verse Swete has words under", () => {
+    const BRENTON: Readonly<Record<number, readonly number[]>> = {
+      15: [...Array.from({ length: 29 }, (_, i) => i + 1), 32, 33],
+      16: [2, 5, ...Array.from({ length: 24 }, (_, i) => i + 10)],
+      19: Array.from({ length: 27 }, (_, i) => i + 3),
+      20: [...Array.from({ length: 13 }, (_, i) => i + 1), ...Array.from({ length: 11 }, (_, i) => i + 20)],
+    };
+    for (const [chapter, verses] of Object.entries(BRENTON)) {
+      for (const v of verses) {
+        const refs = table.lxx2012ToGreek(`pro ${chapter}:${v}`).refs;
+        expect(refs.length, `Brenton pro ${chapter}:${v}`).toBeGreaterThan(0);
+        for (const ref of refs) {
+          const [c, n] = ref.replace('pro ', '').split(':').map(Number);
+          expect(n, `Brenton pro ${chapter}:${v} stands at ${ref}`).toBeLessThanOrEqual(SWETE_PRO[c - 1]);
+        }
+      }
+    }
+  });
+});
