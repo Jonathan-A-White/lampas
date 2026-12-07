@@ -147,6 +147,7 @@ describe('the noun and the adjective in every gender, case and order their form 
       'G9824\tG9824 =\tG9824\tἵν\thin\tN:N\thin',
       'G5579\tG5579 =\tG5579\tψεῦδος\tpseudos\tG:N-N\tlie',
       'G5571\tG5571 =\tG5571\tψευδής\tpseudēs\tG:A\tfalse',
+      'G3825\tG3825 =\tG3825\tπαμμιγής\tpammigēs\tG:A\tmixed',
     ].join('\n'),
   );
   const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
@@ -198,6 +199,10 @@ describe('the noun and the adjective in every gender, case and order their form 
     const got = listed('εἳν', [cand('εἷ', 'N-ASF', 388), cand('εἷς', 'A-ASM', 137), cand('εἶ', 'V-PAP-NSM', 123)]);
     has(got, 'ἵν N-ASN', 'ἵν N-GSN', 'ἵν N-ASM');
     expect(got.some((r) => r.startsWith(nfc('ἵν ')))).toBe(true);
+  });
+
+  it('lists an adjective in -ής whose form the Septuagint spells with an unassimilated nasal in its feminine too: 2Ma.12:13#13 πανμιγέσιν of παμμιγής', () => {
+    has(listed('πανμιγέσιν', [cand('παμμιγής', 'A-DPM')]), 'παμμιγής A-DPF', 'παμμιγής A-DPN');
   });
 
   it('lists Δεβλάθα (Eze.6:14#20), an indeclinable place name in -α after a consonant, in every case of the feminine', () => {

@@ -1291,12 +1291,31 @@ export function completeReadings(
       const other = c.hidden ? undefined : OTHER_CASE_LEMMAS.get(c.lemma.normalize('NFC'));
       if (other && (!isCapital(other) || isCapital(form)) && !candidates.some((x) => x.lemma.normalize('NFC') === other && x.morph === c.morph)) candidates.push(beside(other, c.morph, VIA_OTHER_CASE));
     }
+    // the circumflex on a final η is the adjective's (ψευδῆ), the noun's plural in -η is accented on its stem (ψεύδη): the adjective's readings lead the noun's of the same stem (story mw-u2w5klk.661)
+    candidates.splice(0, candidates.length, ...accentedAdjectiveFirst(candidates, form));
     if (!parser) return junkReadings(withNominalTwins(changed(word, personal(candidates)), form), form);
     // the headword of a lemma TBESG says is a variant (γένημα for γέννημα), of the readings the junk judge left (story mw-u2w5klk.631)
     const judged = junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
     const variants = variantReadings(judged.candidates, parser);
     return variants.length ? changed(judged, [...judged.candidates, ...variants]) : judged;
   });
+}
+
+/**
+ * A form ending in a circumflex η is an adjective in -ής, -ές (ψευδῆ, ἀληθῆ: the accusative singular of the masculine and feminine, the plural of the neuter), never the plural in -η of the noun in -ος that shares its stem
+ * (ψεῦδος: ψεύδη, accented on the stem), though the rules count the noun's lemmas first (story mw-u2w5klk.661: Eze.13:6#2, 13:9#11, 13:23#3). Where a noun in -ος and an adjective in -ης of the same stem are both candidates, the adjective's
+ * readings come first, the ones in the case, number and gender of a noun reading first of them, and nothing is dropped. Any other form keeps its order.
+ */
+function accentedAdjectiveFirst(candidates: readonly WordCandidate[], form: string): WordCandidate[] {
+  if (!/η\u0342$/u.test(form.normalize('NFD'))) return [...candidates];
+  const nouns = candidates.filter((c) => c.morph.startsWith('N-') && /οσ$/.test(bareOf(c.lemma)));
+  const stems = new Set(nouns.map((c) => bareOf(c.lemma).slice(0, -2)));
+  const adjective = (c: WordCandidate): boolean => c.morph.startsWith('A-') && /ησ$/.test(bareOf(c.lemma)) && stems.has(bareOf(c.lemma).slice(0, -2));
+  if (!candidates.some(adjective)) return [...candidates];
+  const same = (c: WordCandidate): boolean => nouns.some((n) => cngOf(n.morph) === cngOf(c.morph));
+  const lead = candidates.filter((c) => adjective(c) && same(c));
+  const rest = candidates.filter((c) => adjective(c) && !same(c));
+  return [...lead, ...rest, ...candidates.filter((c) => !adjective(c))];
 }
 
 /** The names the New Testament lists under two or more spellings ('Μωϋσῆς, Μωσῆς', TAGNT's lemma), of a parser's ntPos; read once for each. */
@@ -1721,6 +1740,29 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       if (!owned(lemma, c.morph)) out.push({ ...c, lemma, via: [VIA_NEUTER_ON], beside: true });
     }
   }
+  // a comparative the rules read only as a noun (story mw-u2w5klk.661: Eze.16:46#5 πρεσβυτέρα, the elder sister; TAGNT has πρεσβύτερος as a noun and as the comparative's -C): the adjective's readings of the form, each gender and case its ending is
+  if (parser) {
+    for (const lemma of new Set(out.filter((c) => /^N-/.test(c.morph) && COMPARATIVE_NOUNS.has(c.lemma.normalize('NFC'))).map((c) => c.lemma))) {
+      if (out.some((c) => c.lemma === lemma && c.morph.startsWith('A-')) || entriesOf(lemma).length === 0) continue;
+      for (const reading of adjectiveReadings(beside(lemma, 'A-ASN-C', VIA_COMPARATIVE_NOUN), form)) if (!owned(lemma, reading)) out.push(beside(lemma, reading, VIA_COMPARATIVE_NOUN));
+    }
+    // a masculine in -ίας TBESG heads as a neuter (ἐγκρυφίας, Eze.4:12#2 ἐνκρυφίαν): the masculine's readings of the form, beside the neuter's the lexicon gave (a neuter in -ας, κέρας, has a stem in -ατ- and is no -ίας)
+    for (const lemma of new Set(out.filter((c) => /^N-[NGDAV]SN$/.test(c.morph) && /ιασ$/.test(bareOf(c.lemma)) && !isCapital(c.lemma)).map((c) => c.lemma))) {
+      if (out.some((c) => c.lemma === lemma && /^N-..[SP]M$/.test(c.morph)) || !entriesOf(lemma).some((e) => /N-N/.test(e.pos))) continue;
+      const stem = nasalsOf(bareOf(lemma).slice(0, -2));
+      const spelled = nasalsOf(letters);
+      if (!spelled.startsWith(stem)) continue;
+      for (const code of codesOf(MASCULINE_IAS_ENDINGS, spelled.slice(stem.length), form.normalize('NFD').includes('\u0345'))) if (!owned(lemma, `N-${code}`)) out.push(beside(lemma, `N-${code}`, VIA_MASCULINE_IAS));
+    }
+  }
+  // an indeclinable noun TBESG heads with a part of speech N:N, and Swete spells with a diphthong (εἵν, the measure hin: TBESG's ἵν; Exo.29:40#11, Eze.4:11#9, 18 words): the lemma in every case of every gender, beside the rules' readings
+  if (parser && !isCapital(form) && /^ει/.test(letters)) {
+    const key = letters.slice(1);
+    for (const e of parser.lexicon.get(key) ?? []) {
+      if (e.pos !== 'N:N' || bareOf(e.lemma) !== key || isCapital(e.lemma) || out.some((c) => bareOf(c.lemma) === key)) continue;
+      for (const n of formNameCandidates(e.lemma.normalize('NFC'))) if (!owned(n.lemma, n.morph)) out.push(beside(n.lemma, n.morph, VIA_INDECLINABLE_WORD));
+    }
+  }
   // the masculine of a neuter in -ον, -ου, -ῳ, -ων, -οις and the nominative of a comparative's -ους, and the other way (story mw-u2w5klk.485): before the loop below, so a two-ending adjective's feminine follows them
   for (const c of [...out]) {
     for (const reading of adjectiveReadings(c, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_ADJECTIVE_ENDING));
@@ -1749,10 +1791,13 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   // an adjective in -ύς (πραΰς, ὀξύς, βαρύς) in a case of its three endings (-ύς, -εῖα, -ύ): the stem and the ending of the form, the lemma TBESG's (story mw-u2w5klk.448: πραείᾳ was offered A-NSF alone)
   if (parser) {
     for (const [ending, cases] of UPSILON_ENDINGS) {
-      if (letters.length <= ending.length || !letters.endsWith(ending) || stemAccented(form, letters.length - ending.length)) continue;
-      const lemma = parser.lexicon.get(`${letters.slice(0, -ending.length)}υσ`)?.find((e) => e.pos.includes('A') && /[ύΰ]ς$/.test(e.lemma))?.lemma;
-      if (!lemma) continue;
-      for (const cng of cases) if (!owned(lemma, `A-${cng}`)) out.push(beside(lemma, `A-${cng}`, VIA_UPSILON_ADJECTIVE));
+      if (letters.length <= ending.length || !letters.endsWith(ending)) continue;
+      const lemma = parser.lexicon.get(`${letters.slice(0, -ending.length)}υσ`)?.find((e) => e.pos.includes('A') && /[υύΰ]ς$/.test(e.lemma))?.lemma;
+      // the stem is never accented in these forms, but for an adjective whose own stem is (ἥμισυς: ἡμίσεις, story mw-u2w5klk.661)
+      if (!lemma || (stemAccented(form, letters.length - ending.length) && !stemAccented(lemma, letters.length - ending.length))) continue;
+      // the Septuagint writes ἥμισυς's masculine plural for the feminine too (τὰς ἡμίσεις, Eze.16:51#5; story mw-u2w5klk.661)
+      const feminine = bareOf(lemma) === 'ημισυσ' && ending === 'εισ' ? ['NPF', 'VPF', 'APF'] : [];
+      for (const cng of [...cases, ...feminine]) if (!owned(lemma, `A-${cng}`)) out.push(beside(lemma, `A-${cng}`, VIA_UPSILON_ADJECTIVE));
     }
   }
   // the short forms of ἐγώ and σύ (story mw-u2w5klk.430): TAGNT has rows for μου, μοι, σου, σοι as it writes them, and a Septuagint accent (μοῦ, σοί, σέ) finds only
@@ -1801,6 +1846,9 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   return out;
 }
 
+export const VIA_COMPARATIVE_NOUN = 'a comparative the rules read as a noun: the adjective in each gender and case its ending has (πρεσβύτερος, πρεσβυτέρα the feminine)';
+export const VIA_MASCULINE_IAS = 'a masculine in -ίας TBESG heads as a neuter: the masculine first declension in each case its ending has (ἐγκρυφίας)';
+export const VIA_INDECLINABLE_WORD = 'an indeclinable noun TBESG heads (N:N) that Swete spells with a diphthong: the lemma in every case of every gender (εἵν for ἵν)';
 export const VIA_POSSESSIVE = 'a possessive adjective: the same form in each gender and number its ending has (TAGNT tags only the ones it shows)';
 export const VIA_ADJECTIVE_ENDING = 'an adjective: the same form in each gender, number and case its ending has (TAGNT tags only the ones it shows: καθαρόν as the neuter alone)';
 export const VIA_ADVERB = 'the adverb TBESG heads of its own: the neuter of the adjective is also the adverb (ὕστερον)';
@@ -1827,6 +1875,14 @@ const OS_FEMININE: Readonly<Record<'eta' | 'alpha', Endings>> = {
   eta: [['η', ['NSF', 'VSF', 'DSF']], ['ησ', ['GSF']], ['ην', ['ASF']], ['ασ', ['APF']]],
   alpha: [['α', ['NSF', 'VSF', 'DSF']], ['ασ', ['GSF', 'APF']], ['αν', ['ASF']]],
 };
+/** The endings of a masculine in -ίας after its stem through the iota (ἐγκρυφίας: stem ἐγκρυφι), bare, each with the case, number and gender codes it is. */
+const MASCULINE_IAS_ENDINGS: Endings = [
+  ['ασ', ['NSM', 'APM']], ['α', ['VSM', 'DSM']], ['αν', ['ASM']], ['ου', ['GSM']], ['αι', ['NPM', 'VPM']], ['ων', ['GPM']], ['αισ', ['DPM']],
+];
+/** A form's nasal as the Septuagint writes it, ν unassimilated before a velar or a labial (ἐνκρυφίαν for ἐγκρυφίας, πανμιγέσιν for παμμιγής), in bare letters: γ before κ, ξ, χ or γ and μ before π, β, φ, ψ or μ are written ν, so the two spellings meet. */
+const SPELLED = (bare: string): string => nasalsOf(bare).replace(/σσ/gu, 'ττ');
+const nasalsOf = (bare: string): string => bare.replace(/γ(?=[κξχγ])/gu, 'ν').replace(/μ(?=[πβφψμ])/gu, 'ν');
+
 /** The endings of an adjective in -ής, -ές (ἀληθής, ἀσεβής) after its stem, bare: ἀληθῆ is the accusative singular of the masculine and feminine and the neuter plural, ἀσεβεῖς the nominative, vocative and accusative plural of both. */
 const ES_ENDINGS: Endings = [
   ['ησ', ['NSM', 'NSF']], ['εσ', ['NSN', 'ASN', 'VSN', 'VSM', 'VSF']], ['ουσ', ['GSM', 'GSF', 'GSN']], ['ει', ['DSM', 'DSF', 'DSN']], ['η', ['ASM', 'ASF', 'NPN', 'APN', 'VPN']],
@@ -1841,6 +1897,10 @@ const ON_ADJECTIVE_ENDINGS: Endings = [
   ['ονεσ', ['NPM', 'NPF', 'VPM', 'VPF']], ['ονασ', ['APM', 'APF']], ['ουσ', ['NPM', 'NPF', 'VPM', 'VPF', 'APM', 'APF']],
   ['ονων', ['GPM', 'GPF', 'GPN']], ['οσι', ['DPM', 'DPF', 'DPN']], ['οσιν', ['DPM', 'DPF', 'DPN']],
 ];
+/** The comparatives TAGNT lemmatizes as a noun (πρεσβύτερος: the elders), which the Septuagint uses as the adjective too (πρεσβυτέρα, the elder sister); a noun in -τερος that is none (κασσίτερος, ἴκτερος) is not read so. By NFC lemma. */
+const COMPARATIVE_NOUNS: ReadonlySet<string> = new Set(['πρεσβύτερος'].map((l) => l.normalize('NFC')));
+/** The lemmas in -ων that are a comparative (μείζων, βελτίων, κρείσσων, ἥσσων, χείρων, ἀμείνων, ῥᾴων, πλείων), bare: the others (σώφρων, κακόφρων, ἐλεήμων) are positives. */
+const COMPARATIVE_ON = /(ιων|σσων|ττων|ζων|χειρων|αμεινων|ραων|πλεων)$/;
 /** The endings that follow a degree's mark (-τερ- of the comparative, -τατ- and -ιστ- of the superlative: σοφώτερα, ἐλάχιστα): an adjective in -ος; the comparative's feminine is in -α (σοφωτέρα), the superlative's in -η. */
 const DEGREE_MARK = /^(.+)(τερ|τατ|ιστ)(.*)$/;
 
@@ -1880,11 +1940,14 @@ function adjectiveReadings(c: WordCandidate, form: string): string[] {
   const degrees = [...new Set([own, ...(/(ιστοσ|τατοσ)$/.test(bare) ? ['-S'] : [])])];
   let codes: string[] = [];
   const mark = DEGREE_MARK.exec(letters);
+  // TAGNT reads the -ονι, -ονα, -ονος of a two-ending compound (κακόφρονι, Pro.11:22#8) as a comparative's: with no degree's mark in the form and no comparative's lemma (μείζων, βελτίων, κρείσσων) it is the positive's too (story mw-u2w5klk.661)
+  if (own === '-C' && !mark && bare.endsWith('ων') && !COMPARATIVE_ON.test(bare)) degrees.push('');
   if (own || degrees.length > 1) codes = mark ? codesOf(threeEndings(mark[2] === 'τερ'), mark[3], subscript) : [];
   if (codes.length === 0) {
     if (bare.endsWith('οσ') || bare.endsWith('ησ') || bare.endsWith('ων')) {
       const stem = bare.slice(0, -2);
-      if (letters.startsWith(stem)) {
+      // the Septuagint's unassimilated nasal and ττ for σσ (πανμιγέσιν of παμμιγής, 2Ma.12:13#13; ἐλάττων of ἐλάσσων) still meet the lemma's stem
+      if (SPELLED(letters).startsWith(SPELLED(stem))) {
         const tail = letters.slice(stem.length);
         codes = codesOf(bare.endsWith('οσ') ? threeEndings(/[ειρ]$/.test(stem)) : bare.endsWith('ησ') ? ES_ENDINGS : ON_ADJECTIVE_ENDINGS, tail, subscript);
       }
