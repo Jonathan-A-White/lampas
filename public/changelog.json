@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.551",
+    "date": "2026-12-07",
+    "story": "mw-u2w5klk.349.169",
+    "kind": "fixed",
+    "text": "In 1 Samuel chapters 1 to 8 of the Septuagint, tapping an English word now opens the Greek word that renders it, instead of the verse."
+  },
+  {
     "version": "0.7.548",
     "date": "2026-12-07",
     "story": "mw-u2w5klk.349.181",

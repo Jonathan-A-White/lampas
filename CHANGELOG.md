@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.551
+_2026-12-07_
+- Fixed: In 1 Samuel chapters 1 to 8 of the Septuagint, tapping an English word now opens the Greek word that renders it, instead of the verse.
+
 ## 0.7.548
 _2026-12-07_
 - Fixed: In the Septuagint book of Ecclesiastes, tapping an English word now opens the Greek word it renders, instead of the Verse view.
