@@ -179,7 +179,7 @@ Num.11:8#14	V-IAI-3P	τρίβω		0.80
 Num.11:8#19	V-IAI-3P	ἑψέω		0.80	
 Num.11:8#20	P-ASN	αὐτός		0.80	
 Num.11:8#26	P-ASN	αὐτός		0.80	
-Num.11:8#27	N-APM	ἐγκρυφίας	guess	0.40	guess: the model answered with no candidates
+Num.11:8#27	N-APM	ἐγκρυφίας		0.80	
 Num.11:8#32	P-GSN	αὐτός		0.80	
 Num.11:8#34	N-NSN	γεῦμα	unsure	0.50	model: unsure
 Num.11:8#35	N-NSF	ἐγκρίς		0.80	

@@ -474,7 +474,7 @@ Hos.7:8#1	N-NSM	Ἐφραίμ		0.80
 Hos.7:8#5	P-GSM	αὐτός		0.80	
 Hos.7:8#6	V-IPI-3S	συμμίγνυμι	unsure	0.50	model: unsure
 Hos.7:8#7	N-NSM	Ἐφραίμ		0.80	
-Hos.7:8#9	N-NSM	ἐγκρυφίας	guess	0.40	guess: the model answered with no candidates
+Hos.7:8#9	N-NSM	ἐγκρυφίας		0.80	
 Hos.7:8#11	V-PPP-NSM	μεταστρέφω		0.80	
 Hos.7:9#2	A-NPM	ἀλλότριος		0.80	
 Hos.7:9#5	P-GSM	αὐτός		0.80	

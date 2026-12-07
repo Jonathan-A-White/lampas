@@ -646,7 +646,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.5:8#17	N-GSM	Ἰσραήλ		0.80	
 1Sa.5:8#21	N-NPM	Γεθθαῖος		0.80	
 1Sa.5:8#22	V-2AAM-3S	μετέρχομαι		0.80	
-1Sa.5:8#34	N-ASF	Γέθθα	guess	0.40	guess: the model answered with no candidates
+1Sa.5:8#34	N-ASF	Γέθθα		0.80	
 1Sa.5:9#4	T-ASN	ὁ		0.80	
 1Sa.5:9#23	A-GSM	μικρός		0.80	
 1Sa.5:9#25	A-GSM	μέγας		0.80	

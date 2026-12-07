@@ -195,7 +195,7 @@ Lev.15:33#10	A-NSM	γονορρυής		0.80
 Lev.15:33#14	P-GSM	αὐτός		0.80	
 Lev.15:33#15	T-DSM	ὁ		0.80	
 Lev.15:33#16	A-DSM	ἄρρην, ἄρσην		0.80	
-Lev.15:33#19	A-DSF	θῆλυς	guess	0.40	guess: the model chose outside the candidates
+Lev.15:33#19	A-DSF	θῆλυς		0.80	
 Lev.16:1#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.16:1#7	T-ASN	ὁ		0.80	
 Lev.16:1#8	V-AAN	τελευτάω		0.80	

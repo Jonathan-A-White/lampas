@@ -384,7 +384,7 @@ Eze.45:23#26	N-GPF	αἴξ	unsure	0.50	model: unsure
 Eze.45:24#2	N-ASN	πέμμα		0.80	
 Eze.45:24#6	N-ASN	πέμμα		0.80	
 Eze.45:24#12	T-ASN	ὁ		0.80	
-Eze.45:24#13	N-ASN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Eze.45:24#13	N-ASN	ἵν		0.80	
 Eze.45:25#3	T-DSM	ὁ		0.80	
 Eze.45:25#4	A-DSM	ἕβδομος		0.80	
 Eze.45:25#5	A-DSF	πεντεκαιδέκατος		0.80	
@@ -426,7 +426,7 @@ Eze.46:5#3	N-ASN	πέμμα		0.80
 Eze.46:5#10	N-ASN	δόμα		0.80	
 Eze.46:5#12	P-GSM	αὐτός		0.80	
 Eze.46:5#15	T-ASN	ὁ		0.80	
-Eze.46:5#16	N-ASN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Eze.46:5#16	N-ASN	ἵν		0.80	
 Eze.46:6#8	A-ASM	ἄμωμος		0.80	
 Eze.46:6#13	N-NSM	κριός		0.80	
 Eze.46:7#2	N-NSN	πέμμα	unsure	0.50	model: unsure
@@ -434,7 +434,7 @@ Eze.46:7#6	N-NSN	πέμμα	unsure	0.50	model: unsure
 Eze.46:7#10	N-NSN	μαναά		0.80	
 Eze.46:7#19	P-GSM	αὐτός		0.80	
 Eze.46:7#22	T-ASN	ὁ		0.80	
-Eze.46:7#23	N-ASN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Eze.46:7#23	N-ASN	ἵν		0.80	
 Eze.46:8#3	T-DSN	ὁ		0.80	
 Eze.46:8#4	V-PNN	εἰσπορεύομαι		0.80	
 Eze.46:8#10	T-GSN	ὁ		0.80	
@@ -456,7 +456,7 @@ Eze.46:11#12	N-NSN	πέμμα	unsure	0.50	model: unsure
 Eze.46:11#16	N-NSN	πέμμα	unsure	0.50	model: unsure
 Eze.46:11#27	P-GSM	αὐτός		0.80	
 Eze.46:11#30	T-ASN	ὁ		0.80	
-Eze.46:11#31	N-ASN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Eze.46:11#31	N-ASN	ἵν		0.80	
 Eze.46:12#7	N-ASN	ὁλοκαύτωμα		0.80	
 Eze.46:12#13	F-3DSM	ἑαυτοῦ		0.80	
 Eze.46:12#19	N-APF	ἀνατολή		0.80	
@@ -475,7 +475,7 @@ Eze.46:14#6	T-ASN	ὁ		0.80
 Eze.46:14#8	A-ASN	ἕκτος		0.80	
 Eze.46:14#13	A-ASN	τρίτος		0.80	
 Eze.46:14#14	T-GSN	ὁ		0.80	
-Eze.46:14#15	N-GSN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Eze.46:14#15	N-GSN	ἵν		0.80	
 Eze.46:14#16	T-GSN	ὁ		0.80	
 Eze.46:14#17	V-AAN	ἀναμίσγω	guess	0.40	guess: the model chose outside the candidates
 Eze.46:14#20	N-NSN	μαναά	unsure	0.50	model: unsure

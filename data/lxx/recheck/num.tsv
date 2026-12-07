@@ -309,7 +309,7 @@ Num.33:15#6	V-2AAI-3P	παρεμβάλλω		0.80
 Num.33:21#4	N-GSF	Λεμωνά		0.80	
 Num.33:26#6	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:31#4	N-GSF	Μασσουρούθ		0.80	
-Num.33:33#10	N-ASF	Σετεβάθα	guess	0.40	guess: the model answered with no candidates
+Num.33:33#10	N-ASF	Σετεβάθα		0.80	
 Num.33:38#3	N-NSM	Ἀαρών		0.80	
 Num.33:46#4	N-GSF	Δαιβών		0.80	
 Num.33:54#5	P-GPM	αὐτός		0.80	

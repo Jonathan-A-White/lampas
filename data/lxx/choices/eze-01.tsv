@@ -101,7 +101,7 @@ Eze.1:13#3	A-DSN	μέσος		0.80
 Eze.1:13#6	N-NSF	ὅρασις		0.80	
 Eze.1:13#8	N-GPM	ἄνθραξ		0.80	
 Eze.1:13#10	V-PPP-GPM	καίω		0.80	
-Eze.1:13#14	V-PPP-GPF	συστρέφω	guess	0.40	guess: the model chose outside the candidates
+Eze.1:13#14	V-PPP-GPF	συστρέφω		0.80	
 Eze.1:13#16	A-ASN	μέσος		0.80	
 Eze.1:13#20	N-NSN	φέγγος		0.80	
 Eze.1:15#2	V-2AAI-1S	εἴδω		0.80	
@@ -457,8 +457,8 @@ Eze.4:11#2	N-ASN	ὕδωρ, ὕδατος		0.80
 Eze.4:11#6	T-ASN	ὁ		0.80	
 Eze.4:11#7	A-ASN	ἕκτος		0.80	
 Eze.4:11#8	T-GSM	ὁ	unsure	0.50	model: unsure
-Eze.4:11#9	N-GSM	εἵν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
-Eze.4:12#2	N-ASM	ἐγκρυφίας	guess	0.40	guess: the model chose outside the candidates
+Eze.4:11#9	N-GSM	ἵν		0.80	
+Eze.4:12#2	N-ASM	ἐγκρυφίας		0.80	
 Eze.4:12#3	A-ASM	κρίθινος		0.80	
 Eze.4:12#5	P-APN	αὐτός		0.80	
 Eze.4:12#10	V-FAI-2S	ἐγκρύπτω		0.80	
@@ -696,4 +696,4 @@ Eze.6:13#34	A-DPN	πᾶς		0.80
 Eze.6:13#37	P-GPM	αὐτός		0.80	
 Eze.6:14#2	V-FAI-1S	ἐκτείνω		0.80	
 Eze.6:14#9	V-FMI-1S	τίθημι		0.80	
-Eze.6:14#20	N-GSF	Δεβλάθα	guess	0.40	guess: the model chose outside the candidates
+Eze.6:14#20	N-GSF	Δεβλάθα		0.80	

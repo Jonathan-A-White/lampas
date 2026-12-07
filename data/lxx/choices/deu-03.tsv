@@ -277,7 +277,7 @@ Deu.10:6#22	PREP	ἀντί		0.80
 Deu.10:6#23	P-GSM	αὐτός		0.80	
 Deu.10:7#4	N-ASF	Γαδγάδ		0.80	
 Deu.10:7#7	N-GSF	Γαδγάδ		0.80	
-Deu.10:7#9	N-ASF	Ταιβάθα	guess	0.40	guess: the model answered with no candidates
+Deu.10:7#9	N-ASF	Ταιβάθα		0.80	
 Deu.10:7#11	N-NPM	χείμαρρος		0.80	
 Deu.10:8#2	D-DSM	ἐκεῖνος		0.80	
 Deu.10:8#10	N-GSM	Λευΐ		0.80	

@@ -370,7 +370,7 @@ Mic.5:1#16	T-GSM	ὁ		0.80
 Mic.5:1#17	N-GSM	Ἰσραήλ		0.80	
 Mic.5:2#3	N-VSF	Βηθλεέμ		0.80	
 Mic.5:2#4	N-VSM	οἶκος		0.80	
-Mic.5:2#5	N-GSF	Ἐφράθα	guess	0.40	guess: the model answered with no candidates
+Mic.5:2#5	N-GSF	Ἐφράθα		0.80	
 Mic.5:2#6	A-NSF	ὀλιγοστός	unsure	0.50	model: unsure
 Mic.5:2#12	N-GSM	Ἰούδας		0.80	
 Mic.5:2#14	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure

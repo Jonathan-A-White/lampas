@@ -571,7 +571,7 @@ Jdg.7:22#14	T-DSM	ὁ		0.80
 Jdg.7:22#15	ADV	πλησίον		0.80	
 Jdg.7:22#16	P-GSM	αὐτός		0.80	
 Jdg.7:22#26	N-GSF	Βηθσεεδτά		0.80	
-Jdg.7:22#27	N-GSF	Γαραγάθα	guess	0.40	guess: the model answered with no candidates
+Jdg.7:22#27	N-GSF	Γαραγάθα		0.80	
 Jdg.7:22#30	N-GSF	Ἀβωμεουλά		0.80	
 Jdg.7:22#32	N-ASF	Ταβάθ		0.80	
 Jdg.7:23#2	V-AAI-3P	βοάω		0.80	

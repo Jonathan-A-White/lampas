@@ -628,7 +628,7 @@ Eze.17:12#37	N-ASF	Βαβυλών		0.80
 Eze.17:13#9	V-FMI-3S	διατίθημι		0.80	
 Eze.17:13#14	V-FAI-3S	εἰσάγω		0.80	
 Eze.17:13#17	N-DSF	ἀρά		0.80	
-Eze.17:14#5	A-ASF	ἀσθενής	guess	0.40	guess: the model chose outside the candidates
+Eze.17:14#5	A-ASF	ἀσθενής		0.80	
 Eze.17:14#6	T-ASN	ὁ		0.80	
 Eze.17:14#9	V-PPN	ἐπαίρω	unsure	0.50	model: unsure
 Eze.17:14#14	P-GSM	αὐτός		0.80	
