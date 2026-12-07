@@ -252,7 +252,7 @@ Jdg.9:4#16	A-APM	δειλός		0.80
 Jdg.9:4#19	PREP	ὀπίσω		0.80	
 Jdg.9:4#20	P-GSM	αὐτός		0.80	
 Jdg.9:5#8	P-GSM	αὐτός		0.80	
-Jdg.9:5#10	N-ASF	Ἐφραθά	guess	0.40	guess: the model answered with no candidates
+Jdg.9:5#10	N-ASF	Ἐφραθά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.9:5#15	P-GSM	αὐτός		0.80	
 Jdg.9:5#17	N-GSM	Ἰεροβάαλ		0.80	
 Jdg.9:5#25	N-NSM	Ἰωαθάν		0.80	

@@ -592,7 +592,7 @@ Gen.35:16#5	N-GSM	Βαιθήλ		0.80
 Gen.35:16#9	P-GSM	αὐτός		0.80	
 Gen.35:16#13	N-GSM	Γάδερ		0.80	
 Gen.35:16#18	N-ASF	χαβραθά	guess	0.40	guess: the model answered with no candidates
-Gen.35:16#22	N-ASF	Ἐφράθα	guess	0.40	guess: the model answered with no candidates
+Gen.35:16#22	N-ASF	Ἐφράθα		0.80	
 Gen.35:16#24	N-NSF	Ῥαχήλ		0.80	
 Gen.35:17#4	T-DSN	ὁ		0.80	
 Gen.35:18#9	V-IAI-3S	ἀποθνήσκω		0.80	
@@ -603,7 +603,7 @@ Gen.35:18#16	N-GSF	ὀδύνη		0.80
 Gen.35:18#21	P-GSM	αὐτός		0.80	
 Gen.35:18#24	N-ASM	Βενιαμίν		0.80	
 Gen.35:19#3	N-NSF	Ῥαχήλ		0.80	
-Gen.35:19#9	N-GSF	Ἐφράθα	guess	0.40	guess: the model answered with no candidates
+Gen.35:19#9	N-GSF	Ἐφράθα		0.80	
 Gen.35:19#12	N-NSF	Βηθλεέμ		0.80	
 Gen.35:20#3	N-NSM	Ἰακώβ		0.80	
 Gen.35:20#11	N-NSF	στήλη		0.80	

@@ -423,7 +423,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.20:43#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Sa.20:43#7	N-NSM	Ἰωναθάν		0.80	
 1Sa.21:1#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-1Sa.21:1#5	N-ASF	Νόμβα	guess	0.40	guess: the model answered with no candidates
+1Sa.21:1#5	N-ASF	Νόμβα		0.80	
 1Sa.21:1#7	N-ASM	Ἀβιμέλεχ		0.80	
 1Sa.21:1#12	N-NSM	Ἀβειμέλεχ		0.80	
 1Sa.21:1#15	P-GSM	αὐτός		0.80	
@@ -605,7 +605,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.22:9#11	N-GSM	Σαούλ		0.80	
 1Sa.22:9#17	N-GSM	Ἰεσσαί		0.80	
 1Sa.22:9#18	V-PNP-ASM	παραγίνομαι		0.80	
-1Sa.22:9#20	N-ASF	Νόμβα	guess	0.40	guess: the model answered with no candidates
+1Sa.22:9#20	N-ASF	Νόμβα		0.80	
 1Sa.22:9#22	N-ASM	Ἀβειμέλεχ		0.80	
 1Sa.22:9#24	N-GSM	Ἀχιτώβ		0.80	
 1Sa.22:10#3	P-DSM	αὐτός		0.80	
@@ -666,7 +666,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.22:18#15	V-2API-3S	ἐπιστρέφω		0.80	
 1Sa.22:18#16	N-NSM	Δωήκ		0.80	
 1Sa.22:18#34	N-ASN	ἐφούδ	unsure	0.50	model: unsure
-1Sa.22:19#3	N-ASF	Νόμβα	guess	0.40	guess: the model answered with no candidates
+1Sa.22:19#3	N-ASF	Νόμβα		0.80	
 1Sa.22:19#11	N-GSF	ῥομφαία		0.80	
 1Sa.22:19#17	A-GSM	νήπιος		0.80	
 1Sa.22:19#19	V-PAP-GSM	θηλάζω		0.80	

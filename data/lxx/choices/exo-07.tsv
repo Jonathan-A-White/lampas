@@ -735,11 +735,11 @@ Exo.29:40#7	V-RPP-DSM	κόπτω	unsure	0.50	model: unsure
 Exo.29:40#8	T-DSN	ὁ		0.80	
 Exo.29:40#9	A-DSN	τέταρτος		0.80	
 Exo.29:40#10	T-GSN	ὁ		0.80	
-Exo.29:40#11	N-GSN	ἵν	guess	0.40	guess: the model chose outside the candidates
+Exo.29:40#11	N-GSN	ἵν		0.80	
 Exo.29:40#14	T-ASN	ὁ		0.80	
 Exo.29:40#15	A-ASN	τέταρτος		0.80	
 Exo.29:40#16	T-GSN	ὁ		0.80	
-Exo.29:40#17	N-GSN	ἵν	guess	0.40	guess: the model chose outside the candidates
+Exo.29:40#17	N-GSN	ἵν		0.80	
 Exo.29:41#5	A-ASM	δεύτερος	guess	0.40	guess: the model chose outside the candidates
 Exo.29:41#7	T-ASN	ὁ		0.80	
 Exo.29:41#8	A-ASN	δειλινός		0.80	

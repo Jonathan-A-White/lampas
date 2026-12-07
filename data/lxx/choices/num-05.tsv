@@ -15,11 +15,11 @@ Num.15:4#13	N-GSN	οἰφί		0.80
 Num.15:4#14	V-RPP-GSF	ἀνά-ποιέω		0.80	
 Num.15:4#18	A-DSN	τέταρτος		0.80	
 Num.15:4#19	T-GSN	ὁ		0.80	
-Num.15:4#20	N-GSN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Num.15:4#20	N-GSN	ἵν		0.80	
 Num.15:5#5	T-ASN	ὁ		0.80	
 Num.15:5#6	A-ASN	τέταρτος		0.80	
 Num.15:5#7	T-GSN	ὁ		0.80	
-Num.15:5#8	N-GSN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Num.15:5#8	N-GSN	ἵν		0.80	
 Num.15:5#22	K-ASN	τοσοῦτος		0.80	
 Num.15:5#23	N-ASN	κάρπωμα		0.80	
 Num.15:6#4	CONJ	ὅταν		0.80	
@@ -29,11 +29,11 @@ Num.15:6#18	V-RPP-GSF	ἀνά-ποιέω		0.80
 Num.15:6#21	T-ASN	ὁ		0.80	
 Num.15:6#22	A-ASN	τρίτος		0.80	
 Num.15:6#23	T-GSN	ὁ		0.80	
-Num.15:6#24	N-GSN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Num.15:6#24	N-GSN	ἵν		0.80	
 Num.15:7#5	T-ASN	ὁ		0.80	
 Num.15:7#6	A-ASN	τρίτος		0.80	
 Num.15:7#7	T-GSN	ὁ		0.80	
-Num.15:7#8	N-GSN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Num.15:7#8	N-GSN	ἵν		0.80	
 Num.15:7#9	V-FAI-2P	προσφέρω		0.80	
 Num.15:8#8	N-ASN	ὁλοκαύτωμα		0.80	
 Num.15:8#15	N-ASN	σωτήριον		0.80	
@@ -43,7 +43,7 @@ Num.15:9#9	A-APN	δέκατος		0.80
 Num.15:9#10	V-RPP-GSF	ἀνά-ποιέω		0.80	
 Num.15:9#13	A-ASN	ἥμισυς		0.80	
 Num.15:9#14	T-GSN	ὁ		0.80	
-Num.15:9#15	N-GSN	εἵν	guess	0.40	guess: the model chose outside the candidates
+Num.15:9#15	N-GSN	ἵν		0.80	
 Num.15:10#1	N-ASN	κάρπωμα		0.80	
 Num.15:11#22	T-GPF	ὁ		0.80	
 Num.15:11#23	N-GPF	αἴξ		0.80	

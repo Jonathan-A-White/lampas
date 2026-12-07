@@ -332,8 +332,8 @@ Num.33:32#9	N-ASN	ὄρος		0.80
 Num.33:32#10	N-GSM	Γαδγάδ	unsure	0.50	model: unsure
 Num.33:33#6	N-GSM	Γαδγάδ	unsure	0.50	model: unsure
 Num.33:33#8	V-2AAI-3P	παρεμβάλλω		0.80	
-Num.33:33#10	N-ASF	Σετεβάθα	guess	0.40	guess: the model answered with no candidates
-Num.33:34#4	N-GSF	Σετεβάθα	guess	0.40	guess: the model answered with no candidates
+Num.33:33#10	N-ASF	Σετεβάθα		0.80	
+Num.33:34#4	N-GSF	Σετεβάθα		0.80	
 Num.33:34#6	V-2AAI-3P	παρεμβάλλω		0.80	
 Num.33:34#8	N-ASF	Σεβρωνά		0.80	
 Num.33:35#4	N-GSF	Σεβρωνά		0.80	
@@ -440,7 +440,7 @@ Num.33:54#12	A-DPM-C	πλείων, πλεῖον		0.80
 Num.33:54#13	V-FAI-2P	πληθύνω		0.80	
 Num.33:54#16	P-GPM	αὐτός		0.80	
 Num.33:54#18	T-DPM	ὁ		0.80	
-Num.33:54#19	A-DPM-C	ἐλάσσων	guess	0.40	guess: the model chose outside the candidates
+Num.33:54#19	A-DPM-C	ἐλάσσων		0.80	
 Num.33:54#20	V-FAI-2P	ἐλαττόω		0.80	
 Num.33:54#23	P-GPM	αὐτός		0.80	
 Num.33:54#25	R-ASN	ὅς, ἥ		0.80	

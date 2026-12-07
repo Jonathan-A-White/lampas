@@ -75,7 +75,7 @@ Jdg.8:27#19	P-GSN	αὐτός	unsure	0.50	model: unsure
 Jdg.8:35#15	A-APN	ἀγαθός		0.80	
 Jdg.9:2#11	T-NSN	ὁ		0.80	
 Jdg.9:3#22	V-AAI-3S	κλίνω	unsure	0.50	model: unsure
-Jdg.9:5#10	N-ASF	Ἐφράθα	guess	0.40	guess: the model chose outside the candidates
+Jdg.9:5#10	N-ASF	Ἐφράθα		0.80	
 Jdg.9:6#4	N-NPM	ἀνήρ		0.80	
 Jdg.9:6#8	N-NSM	οἶκος		0.80	
 Jdg.9:6#9	N-GSM	Βηθμααλών		0.80	

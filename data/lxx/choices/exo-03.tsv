@@ -455,7 +455,7 @@ Exo.12:36#14	P-DPM	αὐτός		0.80
 Exo.12:37#1	V-AAP-NPM	ἀπαίρω		0.80	
 Exo.12:37#5	N-GSM	Ἰσραήλ		0.80	
 Exo.12:37#7	N-GSF	Ῥαμεσσή	unsure	0.50	model: unsure
-Exo.12:37#9	N-ASF	Σοκχώθ	guess	0.40	guess: the model answered with no candidates
+Exo.12:37#9	N-ASF	Σοκχώθ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Exo.12:37#11	A-APF	ἑξακόσιοι		0.80	
 Exo.12:37#12	N-APF	χιλιάς		0.80	
 Exo.12:37#13	A-GPM	πεζός		0.80	
@@ -471,7 +471,7 @@ Exo.12:39#2	V-AAI-3P	πέσσω		0.80
 Exo.12:39#3	T-ASN	ὁ		0.80	
 Exo.12:39#4	N-ASN	σταῖς		0.80	
 Exo.12:39#5	R-ASN	ὅς, ἥ		0.80	
-Exo.12:39#9	N-APM	ἐγκρυφίας	guess	0.40	guess: the model answered with no candidates
+Exo.12:39#9	N-APM	ἐγκρυφίας		0.80	
 Exo.12:39#10	A-APM	ἄζυμος		0.80	
 Exo.12:39#26	F-3DPM	ἑαυτοῦ		0.80	
 Exo.12:40#6	N-GSM	Ἰσραήλ		0.80	

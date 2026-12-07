@@ -538,7 +538,7 @@ Jdg.3:26#11	P-DSM	αὐτός		0.80
 Jdg.3:26#15	T-APN	ὁ		0.80	
 Jdg.3:26#16	A-APN	γλυπτός		0.80	
 Jdg.3:26#18	V-API-3S	διασῴζω		0.80	
-Jdg.3:26#20	N-ASF	Σετειρῶθα	guess	0.40	guess: the model answered with no candidates
+Jdg.3:26#20	N-ASF	Σετειρῶθα		0.80	
 Jdg.3:27#5	N-NSM	Ἀώδ		0.80	
 Jdg.3:27#8	N-GSM	Ἰσραήλ		0.80	
 Jdg.3:27#12	A-DSF	κεράτινος		0.80	

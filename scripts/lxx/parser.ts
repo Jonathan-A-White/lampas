@@ -585,6 +585,8 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     if (/ια$/.test(base.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) add(`${base}ς`, 'N-DSM');
   } else if (f.endsWith('α')) {
     add(f, 'N-NSF');
+    // a name in -θα, -βα, -φα or -χα (not a verb's -μεθα) is a Hebrew one that does not decline (Δεβλάθα, Eze.6:14#20, in the genitive: story mw-u2w5klk.661): every case of the feminine, as nameBesideMorpheus gives a name Morpheus has
+    if (/[θβφχ]α$/.test(bare) && !/μεθα$/.test(bare)) for (const k of NAME_CASES.filter((c) => c !== 'N')) add(f, `N-${k}SF`);
     // the genitive and the vocative of a masculine in -ίας (Μειχαία of Μειχαίας): only after an iota, as the Hebrew names in -ιας are
     if (/ια$/.test(bare)) {
       add(`${f}ς`, 'N-GSM');

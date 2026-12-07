@@ -642,7 +642,7 @@ Num.26:54#1	T-DPM	ὁ		0.80
 Num.26:54#2	A-DPM-C	πλείων, πλεῖον		0.80	
 Num.26:54#3	V-FAI-2S	πλεονάζω		0.80	
 Num.26:54#7	T-DPM	ὁ		0.80	
-Num.26:54#8	A-DPM-C	ἐλάσσων	guess	0.40	guess: the model chose outside the candidates
+Num.26:54#8	A-DPM-C	ἐλάσσων		0.80	
 Num.26:54#9	V-FAI-2S	ἐλαττόω		0.80	
 Num.26:54#12	P-GPM	αὐτός		0.80	
 Num.26:54#13	A-DSM	ἕκαστος		0.80	

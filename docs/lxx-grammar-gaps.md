@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 336,502 words of the shipped chapters, 1038 distinct parsing codes (115 of the gaps below are in no chapter of the New Testament).
 * **267 codes have a table but no cell for the form** (3,676 words), 91 have a cell in another table than the one the word sheet shows (9,789 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (86,120 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 2362 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 2361 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -511,7 +511,6 @@ None.
 | Μανῶε | 18 | Μανῶε, (Μανῶε) Jdg 13:2 |
 | Φυλιστιείμ | 18 | Φυλιστιείμ, (Φυλιστιείμ) Gen 10:14 |
 | Ὤγ | 18 | Ὢγ (Ὤγ) Num 21:33 |
-| εἵν | 17 | εἵν· (εἵν) Exo 30:24 |
 | ἀντιλήμπτωρ | 16 | ἀντιλήμπτωρ (ἀντιλήμπτωρ) 2sa 22:3 |
 | Βαιθλέεμ | 16 | Βαιθλέεμ. (Βαιθλέεμ) Jdg 12:10 |
 | Μαχείρ | 16 | Μαχεὶρ (Μαχείρ) Gen 46:20 |
@@ -585,8 +584,9 @@ None.
 | Μαμβρή | 10 | Μαμβρὴ (Μαμβρή) Gen 14:13 |
 | Μασσηφά | 10 | Μασσηφά. (Μασσηφά) Jdg 11:11 |
 | Νήρ | 10 | Νὴρ (Νήρ) 1sa 14:51 |
+| Ὀδολλάμ | 10 | Ὀδολλάμ, (Ὀδολλάμ) Jos 10:34 |
 
-…and 2212 more.
+…and 2211 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 

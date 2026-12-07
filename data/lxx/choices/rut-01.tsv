@@ -463,7 +463,7 @@ Rut.4:11#30	N-ASF	Λεία		0.80
 Rut.4:11#31	R-NPF	ὅς, ἥ		0.80	
 Rut.4:11#36	T-GSM	ὁ		0.80	
 Rut.4:11#37	N-GSM	Ἰσραήλ		0.80	
-Rut.4:11#42	N-DSF	Ἐφράθα	guess	0.40	guess: the model answered with no candidates
+Rut.4:11#42	N-DSF	Ἐφράθα		0.80	
 Rut.4:11#45	N-NSN	ὄνομα		0.80	
 Rut.4:11#47	N-DSF	Βαιθλέεμ		0.80	
 Rut.4:12#9	N-GSM	Φάρες		0.80	

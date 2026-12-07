@@ -272,7 +272,7 @@ Gen.48:7#10	N-NSF	Ῥαχήλ		0.80
 Gen.48:7#16	N-GSF	Χαναάν		0.80	
 Gen.48:7#17	V-PAP-GSM	ἐγγίζω		0.80	
 Gen.48:7#22	N-ASM	χαβραθά	guess	0.40	guess: the model answered with no candidates
-Gen.48:7#27	N-ASF	Ἐφράθα	guess	0.40	guess: the model answered with no candidates
+Gen.48:7#27	N-ASF	Ἐφράθα		0.80	
 Gen.48:7#29	V-AAI-1S	κατορύσσω		0.80	
 Gen.48:7#38	N-NSF	Βεθλέεμ		0.80	
 Gen.48:8#3	N-NSM	Ἰσραήλ		0.80	

@@ -384,7 +384,7 @@ Pro.11:20#13	P-GPM	αὐτός		0.80
 Pro.11:21#6	A-NSM	ἀτιμώρητος		0.80	
 Pro.11:22#2	N-NSN	ἐνώτιον		0.80	
 Pro.11:22#5	N-GSM	ὗς	unsure	0.50	model: unsure
-Pro.11:22#8	A-DSF	κακόφρων	guess	0.40	guess: the model chose outside the candidates
+Pro.11:22#8	A-DSF	κακόφρων		0.80	
 Pro.11:22#9	N-NSN	κάλλος		0.80	
 Pro.11:23#2	A-GPM	δίκαιος		0.80	
 Pro.11:23#7	A-GPM	ἀσεβής		0.80	
