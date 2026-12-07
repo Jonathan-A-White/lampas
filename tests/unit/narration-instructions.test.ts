@@ -2,11 +2,11 @@
 // The grist smoke of 2026-11-27 18:06Z: a narration of Genesis 1:3-5 ending "and that was the end of the first day" had the tutor list
 // "There was evening and morning, the first day" as missed. The live proof is grinds/examples/narration/genesis-1-3-5-told-in-full.json;
 // this pins the wording that keeps it caught, as a model reads it (the lines joined, as a paragraph is read).
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import '../support/grinds-in-graph';
+import { instructionsOf } from '../../scripts/grind-parts';
 
-const instructions = readFileSync('grinds/narration.instructions.md', 'utf8').replace(/\s*\n\s*/g, ' ');
+const instructions = instructionsOf('narration').replace(/\s*\n\s*/g, ' ');
 
 describe('the narration instructions on what is caught', () => {
   it('count a point told by what it comes to, without its details, as caught', () => {
