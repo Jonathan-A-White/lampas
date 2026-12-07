@@ -16,7 +16,7 @@ import type { SweteWord } from '../../scripts/lxx/swete';
 
 const maps = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
 /** Lampas's verse counts (public/data/index.json) of the books the fixture's sections are in */
-const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31], '2ki': [...Array<number>(10).fill(10), 21, 21], '1ch': [54, 55, 24, 43, 26, 81, 40, 40, 44, 14, 47, 40], '2ch': [17, 18, 17, 22, 14, 42, 22, 18, 31, 19, 23, 16, 22, 15], neh: [11, 20, 32, 23] };
+const COUNTS: LampasVerses = { jol: [20, 32, 21], hos: [11, 23], mic: [16, 13, 12, 13, 15], isa: [...Array<number>(8).fill(10), 21, ...Array<number>(53).fill(10), 19, 12], dan: [21, 49, 30, 37, 31, 28], '1sa': [...Array<number>(19).fill(10), 42, 15], '2sa': [...Array<number>(17).fill(10), 33, 43, 26], num: [...Array<number>(5).fill(10), 27, ...Array<number>(3).fill(10), 36], jos: [...Array<number>(23).fill(10), 33], gen: [31, 25, 24], ezk: [...Array<number>(19).fill(10), 49, 32, 31], '2ki': [...Array<number>(10).fill(10), 21, 21], '1ch': [54, 55, 24, 43, 26, 81, 40, 40, 44, 14, 47, 40], '2ch': [17, 18, 17, 22, 14, 42, 22, 18, 31, 19, 23, 16, 22, 15], neh: [11, 20, 32, 23], est: [...Array<number>(8).fill(10), 32] };
 const refOf = (code: string, chapter: number, verse: number): string[] => lampasRefs(code === 'jol' ? 'joe' : code, chapter, verse, maps, COUNTS).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
 
 describe("Swete's English-numbered chapters keep their own numbers in Lampas", () => {
@@ -209,6 +209,40 @@ describe("Swete's English-numbered chapters keep their own numbers in Lampas", (
     expect(maps.toGreek('neh 4:4').refs).toEqual(['neh 4:4', 'neh 4:5']);
     expect(maps.toGreek('neh 4:5').refs).toEqual(['neh 4:6']);
     expect(maps.toGreek('neh 4:6').refs).toEqual([]);
+  });
+
+  // mw-u2w5klk.578: the table's Greek column ends Esther 9 at 32 (Rahlfs, Hebrew's numbers), but Swete's has 31 verses, as Brenton's (Brenton's 9:29-30 is one verse): his 9:29 ('καὶ ἔγραψεν Ἐσθὴρ ἡ βασίλισσα ... τῶν Φρουραί') holds the English 9:29 and 9:30,
+  // his 9:30 ('καὶ Μαρδοχαῖος καὶ Ἐσθὴρ ἡ βασίλισσα ἔστησαν ἑαυτοῖς') is the English 9:31 and his 9:31 ('καὶ Ἐσθὴρ λόγῳ ἔστησεν εἰς τὸν αἰῶνα') the English 9:32: he follows the section's Greek2 (NETS) column
+  it("puts Swete's Esther 9:29-31 at the English 9:29-30, 9:31 and 9:32", () => {
+    expect(refOf('est', 9, 29)).toEqual(['est 9:29']);
+    expect(refOf('est', 9, 30)).toEqual(['est 9:31']);
+    expect(refOf('est', 9, 31)).toEqual(['est 9:32']);
+    for (let v = 1; v <= 28; v++) expect(refOf('est', 9, v), `Esther 9:${v}`).toEqual([`est 9:${v}`]);
+  });
+
+  // the sweep of every Swete verse of Esther 9: each stands at one Lampas verse, and the one Lampas verse with no Greek is 9:30 (the English 9:30 has none: the Greek's 9:29 holds it with 9:29)
+  it("sweeps Swete's Esther 9: every verse at one Lampas verse, none shared, 9:30 the one Lampas verse with none", () => {
+    const holders = new Map<string, number[]>();
+    for (let v = 1; v <= 31; v++) {
+      const refs = refOf('est', 9, v);
+      expect(refs, `Swete Esther 9:${v}`).toHaveLength(1);
+      holders.set(refs[0], [...(holders.get(refs[0]) ?? []), v]);
+    }
+    expect([...holders].filter(([, swete]) => swete.length > 1)).toEqual([]);
+    const missing: number[] = [];
+    for (let v = 1; v <= 32; v++) if (!holders.has(`est 9:${v}`)) missing.push(v);
+    expect(missing).toEqual([30]);
+  });
+
+  it("answers the Greek verse of each Lampas Esther 9:29-32 as Swete's, the English 9:30 as none, and Brenton's own 9:29-32 as Swete's too", () => {
+    expect(maps.toGreek('est 9:29').refs).toEqual(['est 9:29']);
+    expect(maps.toGreek('est 9:30').refs).toEqual([]);
+    expect(maps.toGreek('est 9:31').refs).toEqual(['est 9:30']);
+    expect(maps.toGreek('est 9:32').refs).toEqual(['est 9:31']);
+    expect(maps.lxx2012ToGreek('est 9:28').refs).toEqual(['est 9:28']);
+    expect(maps.lxx2012ToGreek('est 9:29').refs).toEqual(['est 9:29']);
+    expect(maps.lxx2012ToGreek('est 9:31').refs).toEqual(['est 9:30']);
+    expect(maps.lxx2012ToGreek('est 9:32').refs).toEqual(['est 9:31']);
   });
 
   it('answers the Greek verse of a Lampas verse the same way', () => {
