@@ -689,7 +689,8 @@ export function widerNameReadings(form: string, have: ReadonlyArray<{ lemma: str
   const letters = bareOf(f);
   const out: Array<{ lemma: string; morph: string }> = [];
   const lemmas = [...new Set(have.filter((c) => c.morph.startsWith('N-') && isCapital(c.lemma) && bareOf(c.lemma) === letters).map((c) => c.lemma))];
-  const hebrew = formNameLemma(f) !== undefined;
+  // (not a plural in -οί read as a Hebrew name by its acute last syllable: Ἁγγαρηνοί, Psa.82:7#11, is the people Ἁγγαρηνός, whose plural the article οἱ does not make a lemma's)
+  const hebrew = formNameLemma(f) !== undefined && !/οι$/.test(letters);
   for (const lemma of lemmas) {
     const own = new Set(have.filter((c) => c.lemma === lemma).map((c) => c.morph));
     const add = (morph: string): void => {

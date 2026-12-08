@@ -68,6 +68,8 @@ describe('a name is offered the gender and number of the article before it (mw-u
   it('is the one function: widerNameReadings gives the article’s readings for a name whose lemma is its form, and none for another word', () => {
     expect(names(widerNameReadings(nfc('Ἀβὲλ'), abel(), ['DSF']))).toEqual([nfc('Ἄβελ N-DSF')]);
     expect(widerNameReadings(nfc('Ἀβὲλ'), abel(), ['DSM', 'DSN'])).toEqual([]);
+    // a plural in -οί the ending rule reads as a Hebrew name (Ἁγγαρηνοί, Psa.82:7#11) is no name's article-agreeing reading
+    expect(widerNameReadings(nfc('Ἁγγαρηνοί'), [cand('Ἁγγαρηνοί', 'N-NSM')], ['NPM'])).toEqual([]);
     // a name that declines (Ἰούδας for Ἰούδα) is read as it is: the lemma's letters are not the form's
     expect(widerNameReadings(nfc('Ἰούδα'), [cand('Ἰούδας', 'N-GSM')], ['DSF'])).toEqual([]);
   });
