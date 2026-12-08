@@ -726,6 +726,11 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['1Ki.10:23-25', '1Ki.10:26-28'],
   ['1Ki.10:26', '1Ki.10:29-30'],
   ['1Ki.10:27-29', '1Ki.10:31-33'],
+  // mw-u2w5klk.718: Brenton's 11:2-3 are Swete's 11:2; his 11:4 holds Swete's 11:3-5 (LXX2012_SPLITS cuts the sentences of 11:4 and 11:5 off it), his 11:5 is Swete's 11:6 (Astarte) and his 11:6-8 are Swete's 11:7-8 (LXX2012_SPLITS cuts 11:8 off them); 11:9 on are at their own numbers.
+  ['1Ki.11:2-3', '1Ki.11:2'],
+  ['1Ki.11:4', '1Ki.11:3-5'],
+  ['1Ki.11:5', '1Ki.11:6'],
+  ['1Ki.11:6-8', '1Ki.11:7-8'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
@@ -846,6 +851,10 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: '1ki 7:51', tail: 'And he formed the house with chambers above on the sides of the pillars, and the number of the pillars was each row forty and five,', greek: '1ki 7:40' },
   { usfm: '1ki 7:51', tail: 'And he built the house with the wood of Libanus; its length was one hundred cubits, and its breadth was fifty cubits, and its height was of thirty cubits, and it was made with three rows of cedar pillars, and the pillars had side-pieces of cedar.', greek: '1ki 7:39' },
   { usfm: '1ki 7:51', tail: 'And Solomon built a house for himself in thirteen years.', greek: '1ki 7:38' },
+  // 1 Kings 11:4 holds Swete's 11:3 (old age), then, as unnumbered paragraphs, his 11:4 (the strange women turned away his heart) and 11:5 (the high place for Chamos); 11:6-8 holds his 11:7 and, as an unnumbered paragraph, his 11:8 (Solomon did evil).
+  { usfm: '1ki 11:4', tail: 'Then Solomon built a high place to Chamos the idol of Moab, and to their king the idol of the children of Ammon,', greek: '1ki 11:5' },
+  { usfm: '1ki 11:4', tail: 'And the strange women turned away his heart after their gods.', greek: '1ki 11:4' },
+  { usfm: '1ki 11:6', tail: 'And Solomon did that which was evil in the sight of the Lord: he went not after the Lord, as David his father.', greek: '1ki 11:8' },
   // 10:22 holds Swete's 10:22 and, from 'This was the arrangement of the provision', his 10:23-25; 10:26 ends with 'and he ruled over all the kings from the river' (his 10:30).
   { usfm: '1ki 10:22', tail: 'But of the children of Israel Solomon made nothing; for they were the warriors, and his servants and rulers, and captains of the third order, and the captains of his chariots, and his horsemen.', greek: '1ki 10:25' },
   { usfm: '1ki 10:22', tail: 'and the fortification of Solomon which he purposed to build in Jerusalem and in all the land, so that none of the people should rule over him that was left of the Chettite and the Amorite, and the Pherezite, and the Chananite, and the Evite, and the Jebusite, and the Gergesite, who were not of the children of Israel, their descendants who had been left with him in the land, whom the children of Israel could not utterly destroy; and Solomon made them tributaries until this day.', greek: '1ki 10:24' },

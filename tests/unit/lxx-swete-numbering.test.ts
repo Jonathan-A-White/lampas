@@ -1337,6 +1337,40 @@ describe("Brenton's 1 Kings 2, 4, 7 and 10 stand at the Swete verses their words
   });
 });
 
+// mw-u2w5klk.718 (found by .663): Brenton's 1 Kings 11:2-8 against Swete's 11:2-8 (the fixture is the real chapter 11 of the USFM, tests/fixtures/lxx/lxx2012-1ki-11.usfm). Swete's 11:2 is Brenton's 2-3 ('of the nations concerning whom the Lord forbade'), but his 11:3 (old age),
+// 11:4 (the strange women turned away his heart) and 11:5 (the high place for Chamos) are the three sentences of Brenton's 11:4 (the last two as unnumbered paragraphs, \vp 3 and \vp 7), his 11:6 (Astarte) is Brenton's 11:5 and his 11:7 and 11:8 are the two sentences of
+// Brenton's 11:6-8 ('And thus he acted ...', and the paragraph 'And Solomon did that which was evil'); his 11:9 on are Brenton's 11:9 on. Each Brenton verse stood at the Swete verse of its own number, so 11:5 'Astarte' stood under Swete's 'Chamos'.
+describe("Brenton's 1 Kings 11:2-8 stand at the Swete verses their words are (mw-u2w5klk.718)", () => {
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-1ki-11.usfm', 'utf8'));
+  const brenton = buildMaps([]);
+  const { byGreek } = englishByGreekVerse(book, brenton);
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+  const at = (ref: string): string[] => brenton.lxx2012ToGreek(ref).refs.map((r) => r.slice(4));
+
+  it('stands Brenton 11:2-3 at Swete 11:2, 11:4 at 11:3-5, 11:5 at 11:6, 11:6-8 at 11:7-8, and 11:9 on at their own numbers', () => {
+    expect(at('1ki 11:1')).toEqual(['11:1']);
+    expect(at('1ki 11:2')).toEqual(['11:2']);
+    expect(at('1ki 11:3')).toEqual(['11:2']);
+    expect(at('1ki 11:4')).toEqual(['11:3', '11:4', '11:5']);
+    expect(at('1ki 11:5')).toEqual(['11:6']);
+    expect(at('1ki 11:6')).toEqual(['11:7', '11:8']);
+    expect(at('1ki 11:7')).toEqual(['11:7', '11:8']);
+    expect(at('1ki 11:8')).toEqual(['11:7', '11:8']);
+    for (const v of [9, 10, 11, 12, 13, 14]) expect(at(`1ki 11:${v}`), `Brenton 11:${v}`).toEqual([`11:${v}`]);
+  });
+
+  it("gives Swete 11:3, 11:4 and 11:5 each its sentence of Brenton's 11:4, 11:6 'Astarte', 11:7 and 11:8 their sentences", () => {
+    expect(text('1ki 11:2')).toMatch(/^of the nations concerning whom the Lord forbade.* Solomon clave to these in love\.$/);
+    expect(text('1ki 11:3')).toBe('And it came to pass in the time of the old age of Solomon, that his heart was not perfect with the Lord his God, as was the heart of David his father.');
+    expect(text('1ki 11:4')).toBe('And the strange women turned away his heart after their gods.');
+    expect(text('1ki 11:5')).toMatch(/^Then Solomon built a high place to Chamos the idol of Moab, and to their king the .*idol of the children of Ammon,$/);
+    expect(text('1ki 11:6')).toBe('and to Astarte the abomination of the Sidonians.');
+    expect(text('1ki 11:7')).toBe('And thus he acted towards all his strange wives, who burnt incense and sacrificed to their idols.');
+    expect(text('1ki 11:8')).toBe('And Solomon did that which was evil in the sight of the Lord: he went not after the Lord, as David his father.');
+    expect(text('1ki 11:9')).toMatch(/^And the Lord was angry with Solomon/);
+  });
+});
+
 // mw-u2w5klk.663: the verse-set sweep of the whole of Brenton's 1 Kings against Swete's (scripts/lxx/versesets.ts, the real files). Before the rows it found, in chapters 2-10: 1ki 2 Swete 36-46 with no English, 1ki 3 Brenton 3:1 at Swete's 3:1 (no word), 1ki 4 Swete 31-33 with no English,
 // 1ki 7 Brenton 7:51 where Swete has no verse and Swete 46 with no English, 1ki 10 Swete 30-33 with no English; after them no Swete verse with words lacks English and no Brenton verse stands past a Swete chapter's end. What is left is Brenton's verses at Swete verses
 // his file numbers and puts no word under (the English stands at the number, the Greek is in the verse named): each is named with its reason.
