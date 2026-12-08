@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { TVTMS_RAW } from '../../scripts/data/tvtms';
+import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const SRC = '/laptop/lampas';
 const CWD = '/work/tree';
@@ -119,7 +120,7 @@ describe('a raw directory that exists but lacks a file a test reads (mw-fnvjof.1
     const p = own(dir);
     return lxxRawFile(rel, lxxRawData(decideLxxRealData(p), p), p);
   };
-  afterAll(() => made.forEach((d) => rmSync(d, { recursive: true, force: true })));
+  afterAll(() => made.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
   it('still says run for the directory, which is why the tests failed', () => {
     const dir = checkout([]);
