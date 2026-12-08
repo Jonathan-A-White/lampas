@@ -161,7 +161,7 @@ Dan.7:19#10	V-PAP-GSN	διαφθείρω		0.80
 Dan.7:19#11	A-APN	πᾶς		0.80	
 Dan.7:19#13	A-GSN	ὑπέρφοβος		0.80	
 Dan.7:19#18	P-GSN	αὐτός		0.80	
-Dan.7:19#19	A-NPM	σιδηροῦς	guess	0.40	guess: the model chose outside the candidates
+Dan.7:19#19	A-NPM	σιδήρεος	guess	0.40	guess: the model chose outside the candidates
 Dan.7:19#23	P-GSN	αὐτός		0.80	
 Dan.7:19#24	A-NPM	χαλκοῦς	guess	0.40	guess: the model chose outside the candidates
 Dan.7:19#30	T-DPM	ὁ		0.80	
