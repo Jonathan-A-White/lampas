@@ -316,12 +316,18 @@ export const SUPPLEMENT_ROWS: readonly TvtmsRow[] = [
   { section: 'Pro.18:23--19:26 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.19:4-29', Greek: 'Pro.19:1-26' } },
   // mw-u2w5klk.634: the table has no Pro.15 or Pro.16 section. Swete's 15 has 29 verses and his 16 has 33, where the English's 15 has 33: the sentences that follow his 15:29 ('ἢ πολλὰ γενήματα μετὰ ἀδικίας') are his 16:1 ('καρδία δὲ ἀνδρὸς λογιζέσθω δίκαια',
   // which Brenton's 15:29 goes on with), 16:2 ('θεωρῶν ὀφθαλμὸς καλὰ εὐφραίνει καρδίαν', the English 15:30), 16:3 ('ὃς ἀπωθεῖται παιδείαν μισεῖ ἑαυτόν', the English 15:32) and 16:4 ('φόβος θεοῦ παιδεία καὶ σοφία', the English 15:33); the English 15:31
-  // ('The ear that hears the reproof of life') and 16:1-4 have no Greek verse (his 16:5-33 keep the numbers they have)
-  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:29', Greek: 'Pro.15:29, Pro.16:1' } },
-  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:30', Greek: 'Pro.16:2' } },
-  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:31', Greek: 'Absent' } },
-  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:32-33', Greek: 'Pro.16:3-4' } },
-  { section: 'Pro.15:29--16:4 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.16:1-4', Greek: 'Absent' } },
+  // ('The ear that hears the reproof of life') has no Greek verse.
+  // mw-u2w5klk.704 (folds .702): his 16:5 ('πάντα τὰ ἔργα τοῦ ταπεινοῦ φανερὰ παρὰ τῷ θεῷ') is the English 16:2 ('All the works of the humble man are manifest with God') and his 16:6-9 ('ἀκάθαρτος παρὰ θεῷ πᾶς ὑψηλοκάρδιος' to
+  // 'φυλάσσεται δὲ ὁ ἀσεβὴς εἰς ἡμέραν κακήν') are the four sentences of the English 16:5, where they had stood at the English 16:5-9 by number; the English 16:1, 16:3-4 and 16:6-9 have no Greek verse (his 16:10-33 keep the numbers they have)
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:29', Greek: 'Pro.15:29, Pro.16:1' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:30', Greek: 'Pro.16:2' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:31', Greek: 'Absent' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.15:32-33', Greek: 'Pro.16:3-4' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.16:1', Greek: 'Absent' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.16:2', Greek: 'Pro.16:5' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.16:3-4', Greek: 'Absent' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.16:5', Greek: 'Pro.16:6-9' } },
+  { section: 'Pro.15:29--16:9 (Swete)', type: 'OneToOne', cells: { 'English KJV': 'Pro.16:6-9', Greek: 'Absent' } },
   // mw-u2w5klk.634: Swete's Proverbs 20 has 24 verses, where the English's has 30: the table (Rahlfs) puts the English 20:20-22 at its 20:9a-c and gives 20:14-19 no Greek, but Swete numbers the Greek in the order it stands (SWETE_GREEK_CELLS):
   // his 20:10-12 ('κακολογοῦντος πατέρα', 'μερὶς ἐπισπουδαζομένη', 'μὴ εἴπῃς Τίσομαι') are the English 20:20-22, his 20:13-16 ('στάθμιον μέγα καὶ μικρὸν', 'καὶ ὁ ποιῶν αὐτά', 'οὖς ἀκούει', 'μὴ ἀγάπα καταλαλεῖν') the English
   // 20:10-13 and his 20:17-24 ('βδέλυγμα Κυρίῳ δισσὸν στάθμιον' to 'ὑπώπια καὶ συντρίμματα') the English 20:23-30
@@ -845,6 +851,14 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: '1ki 10:22', tail: 'and the fortification of Solomon which he purposed to build in Jerusalem and in all the land, so that none of the people should rule over him that was left of the Chettite and the Amorite, and the Pherezite, and the Chananite, and the Evite, and the Jebusite, and the Gergesite, who were not of the children of Israel, their descendants who had been left with him in the land, whom the children of Israel could not utterly destroy; and Solomon made them tributaries until this day.', greek: '1ki 10:24' },
   { usfm: '1ki 10:22', tail: 'This was the arrangement of the provision which king Solomon fetched to build the house of the Lord, and the house of the king, and the wall of Jerusalem, and the citadel; to fortify the city of David, and Assur, and Magdal, and Gazer, and Baethoron the upper, and Jethermath, and all the cities of the chariots, and all the cities of the horsemen,', greek: '1ki 10:23' },
   { usfm: '1ki 10:26', tail: 'and he ruled over all the kings from the river to the land of the Philistines, and to the borders of Egypt.', greek: '1ki 10:30' },
+  // mw-u2w5klk.704, Proverbs (each read against Swete's verses, written from the last sentence back): Brenton's 15:29 holds, after its own two sentences (Swete's 15:29), the Greek 16:1 (καρδία δὲ ἀνδρὸς λογιζέσθω δίκαια) and 16:2 (θεωρῶν ὀφθαλμὸς καλὰ εὐφραίνει καρδίαν);
+  // his 16:5 holds the Greek 16:6 (ἀκάθαρτος παρὰ θεῷ πᾶς ὑψηλοκάρδιος), 16:7 (ἀρχὴ ὁδοῦ ἀγαθῆς), 16:8 (ὁ ζητῶν τὸν κύριον) and 16:9 (πάντα τὰ ἔργα τοῦ κυρίου), one sentence each; his 20:10 ends with 'and so is he that makes them.', Swete's 20:14 (καὶ ὁ ποιῶν αὐτά).
+  { usfm: 'pro 15:29', tail: 'The eye that sees rightly rejoices the heart; and a good report fattens the bones.', greek: 'pro 16:2' },
+  { usfm: 'pro 15:29', tail: 'Let the heart of a man think justly, that his steps may be rightly ordered of God.', greek: 'pro 16:1' },
+  { usfm: 'pro 16:5', tail: 'All of the works of the Lord are done with righteousness; and the ungodly man is kept for the evil day.', greek: 'pro 16:9' },
+  { usfm: 'pro 16:5', tail: 'He that seeks the Lord shall find knowledge with righteousness: and they that rightly seek him shall find peace.', greek: 'pro 16:8' },
+  { usfm: 'pro 16:5', tail: 'The beginning of a good way is to do justly; and it is more acceptable with God than to offer sacrifices.', greek: 'pro 16:7' },
+  { usfm: 'pro 20:10', tail: 'and so is he that makes them.', greek: 'pro 20:14' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

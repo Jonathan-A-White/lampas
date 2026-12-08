@@ -1191,7 +1191,9 @@ describe("Swete's Greek Proverbs 15:29-16:4 and 20:10-24 stand at the Lampas ver
     expect(table.toGreek('pro 15:31').refs).toEqual([]);
     expect(table.toGreek('pro 15:32').refs).toEqual(['pro 16:3']);
     expect(table.toGreek('pro 15:33').refs).toEqual(['pro 16:4']);
-    for (let v = 1; v <= 4; v++) expect(table.toGreek(`pro 16:${v}`).refs, `Lampas pro 16:${v}`).toEqual([]);
+    // Lampas 16:2 holds Swete's 16:5 (mw-u2w5klk.704): the Lampas 16:1, 16:3 and 16:4 have no Greek verse
+    for (const v of [1, 3, 4]) expect(table.toGreek(`pro 16:${v}`).refs, `Lampas pro 16:${v}`).toEqual([]);
+    expect(table.toGreek('pro 16:2').refs).toEqual(['pro 16:5']);
     for (const [lampas, swete] of [[10, 13], [11, 14], [12, 15], [13, 16], [20, 10], [21, 11], [22, 12], [23, 17], [26, 20], [30, 24]]) expect(table.toGreek(`pro 20:${lampas}`).refs, `Lampas pro 20:${lampas}`).toEqual([`pro 20:${swete}`]);
   });
 
@@ -1360,5 +1362,81 @@ describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's 1 Kings fin
     expect(Object.fromEntries(gaps.map((g) => [g.chapter, g.noWord.join(',')]))).toEqual({
       '1ki 9': '15,16,17,18,19,20,21,22,23,24,25', '1ki 11': '23,24,25,39', '1ki 12': '2,17', '1ki 13': '27', '1ki 14': Array.from({ length: 20 }, (_, i) => i + 1).join(','), '1ki 15': '6,32', '1ki 20': '11,12', '1ki 22': '47,48,49,50',
     });
+  });
+});
+
+// mw-u2w5klk.704 (folds .687, .702 and .703): Swete's Proverbs 16 and the verses of Brenton's English (the Hebrew's numbers in the Greek's order) that hold more than one of his. Read against Swete's verses (the fixture is the real chapters 15, 16 and 20 of the USFM,
+// tests/fixtures/lxx/lxx2012-pro-15-16-20.usfm):
+// - .703: Brenton's 15:29 holds, after its own two sentences (Swete's 15:29), 'Let the heart of a man think justly, that his steps may be rightly ordered of God.' (Swete's 16:1 καρδία δὲ ἀνδρὸς λογιζέσθω δίκαια) and 'The eye that sees rightly rejoices the heart;
+//   and a good report fattens the bones.' (his 16:2 θεωρῶν ὀφθαλμὸς καλὰ εὐφραίνει καρδίαν), so Swete's 16:1 and 16:2 had no English of their own and were drawn alone;
+// - .702: Swete's 16:5 ('All the works of the humble are manifest with God') is Brenton's 16:2 and Swete's 16:6-9 are the four sentences of Brenton's 16:5 (the Hebrew's numbers for 'Every one that is proud in heart'); Swete's 16:5-9 stood at the Lampas 16:5-9 by number, where
+//   the Lampas 16:2 and 16:5 are the verses that hold their words, and Swete's 16:7-9 had no English of their own;
+// - .687: Swete's Proverbs 20 and 21 were read against Brenton's: every verse of 21 stands at the Lampas verse of its own number and has its English, and Swete's 20:13 and 20:14 divide Brenton's 20:10 ('... unclean before the Lord; and so is he that makes them').
+describe("Swete's Greek Proverbs 16:1-9 and 20:13-14 stand where Brenton has their words (mw-u2w5klk.704)", () => {
+  const table = buildMaps(parseTvtms(readFileSync('tests/fixtures/lxx/tvtms-swete-numbering.txt', 'utf8')));
+  const at = (chapter: number, verse: number): string[] => lampasRefs('pro', chapter, verse, table, COUNTS_PRO).map((r) => `${r.book} ${r.chapter}:${r.verse}`);
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-pro-15-16-20.usfm', 'utf8'));
+  const { byGreek } = englishByGreekVerse(book, buildMaps([]));
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+
+  it("mw-u2w5klk.702: stands Swete's 16:5 at the Lampas 16:2 and his 16:6-9 at the Lampas 16:5, where Brenton has their words, and his 16:10-33 at their own numbers", () => {
+    expect(at(16, 5)).toEqual(['pro 16:2']);
+    for (let v = 6; v <= 9; v++) expect(at(16, v), `Swete Pro 16:${v}`).toEqual(['pro 16:5']);
+    for (let v = 10; v <= 33; v++) expect(at(16, v), `Swete Pro 16:${v}`).toEqual([`pro 16:${v}`]);
+  });
+
+  it("mw-u2w5klk.702: answers the Greek verses of the Lampas Proverbs 16:1-9 as Brenton's 16:2 and 16:5 hold them, and gives the Lampas 16:1, 16:3-4 and 16:6-9 none", () => {
+    expect(table.toGreek('pro 16:2').refs).toEqual(['pro 16:5']);
+    expect(table.toGreek('pro 16:5').refs).toEqual(['pro 16:6', 'pro 16:7', 'pro 16:8', 'pro 16:9']);
+    for (const v of [1, 3, 4, 6, 7, 8, 9]) expect(table.toGreek(`pro 16:${v}`).refs, `Lampas pro 16:${v}`).toEqual([]);
+    expect(table.toGreek('pro 16:10').refs).toEqual(['pro 16:10']);
+  });
+
+  it("gives every Swete verse of Proverbs 16 a Lampas verse and the Lampas verses with no Greek verse are 16:1, 16:3, 16:4 and 16:6-9", () => {
+    const holders = new Set<string>();
+    for (let v = 1; v <= 33; v++) for (const ref of at(16, v)) holders.add(ref);
+    for (let v = 1; v <= 33; v++) expect(at(16, v), `Swete Pro 16:${v}`).not.toEqual([]);
+    expect(Array.from({ length: 33 }, (_, i) => `pro 16:${i + 1}`).filter((r) => !holders.has(r))).toEqual(['pro 16:1', 'pro 16:3', 'pro 16:4', 'pro 16:6', 'pro 16:7', 'pro 16:8', 'pro 16:9']);
+  });
+
+  it("mw-u2w5klk.703: gives Swete's 16:1 and 16:2 their sentences of Brenton's 15:29, after his own two for 15:29", () => {
+    expect(text('pro 15:29')).toBe('God is far from the ungodly; but he hearkens to the prayers of the righteous. Better are small receipts with righteousness, than abundant fruits with unrighteousness.');
+    expect(text('pro 16:1')).toBe('Let the heart of a man think justly, that his steps may be rightly ordered of God.');
+    expect(text('pro 16:2')).toBe('The eye that sees rightly rejoices the heart; and a good report fattens the bones.');
+  });
+
+  it("mw-u2w5klk.702: gives Swete's 16:5 Brenton's 16:2 and his 16:6-9 the four sentences of Brenton's 16:5, one each", () => {
+    expect(text('pro 16:5')).toBe('All the works of the humble man are manifest with God; but the ungodly shall perish in an evil day.');
+    expect(text('pro 16:6')).toBe('Every one that is proud in heart is unclean before God, and he that unjustly strikes hands with hand shall not be held guiltless.');
+    expect(text('pro 16:7')).toBe('The beginning of a good way is to do justly; and it is more acceptable with God than to offer sacrifices.');
+    expect(text('pro 16:8')).toBe('He that seeks the Lord shall find knowledge with righteousness: and they that rightly seek him shall find peace.');
+    expect(text('pro 16:9')).toBe('All of the works of the Lord are done with righteousness; and the ungodly man is kept for the evil day.');
+    expect(text('pro 16:10')).toBe('There is an oracle upon the lips of a king; and his mouth shall not err in judgment.');
+  });
+
+  it("mw-u2w5klk.687: gives Swete's 20:13 the two clauses of Brenton's 20:10 that are Swete's 20:13, and his 20:14 'and so is he that makes them' before Brenton's 20:11", () => {
+    expect(text('pro 20:13')).toBe('A large and small weight, and various measures, are even both of them unclean before the Lord;');
+    expect(text('pro 20:14')).toBe('and so is he that makes them. A youth when in company with a godly man, will be restrained in his devices, and then his way will be straight.');
+    expect(text('pro 20:15')).toBe("The ear hears, and the eye sees: even both of them are the Lord's work.");
+  });
+
+  it("mw-u2w5klk.687: stands every Swete verse of Proverbs 21 at the Lampas verse of its number, and none at another", () => {
+    for (let v = 1; v <= 31; v++) expect(at(21, v), `Swete Pro 21:${v}`).toEqual([`pro 21:${v}`]);
+    for (let v = 1; v <= 31; v++) expect(table.toGreek(`pro 21:${v}`).refs, `Lampas pro 21:${v}`).toEqual([`pro 21:${v}`]);
+  });
+});
+
+// mw-u2w5klk.704: the verse-set sweep of the whole of Brenton's Proverbs against Swete's (scripts/lxx/versesets.ts, the real files). Swete's Greek verses that no Brenton verse stands at (the ship's 'Greek verses with no English') are the six he numbers and puts no word under
+// (4:7, 13:6, 21:5, 22:6, 23:23, 24:23: the Hebrew's verse is not in his Greek; Brenton has no verse at them either); no Swete verse with words is without English, and no Brenton verse stands past a Swete chapter's end.
+describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's Proverbs finds no Swete verse with words and without English (mw-u2w5klk.704)", () => {
+  const real = lxxRawData();
+  it('lists no Swete verse with words that no Brenton verse stands at, and no Brenton verse at a Swete verse with no word or past a chapter end', () => {
+    const swete = sweteVerses(readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_VERSIFICATION), 'utf8'), readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_WORDS), 'utf8'));
+    const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, 'pro')!, 'utf8'));
+    const gaps = verseSetGaps(book, buildMaps([]), swete);
+    expect(gaps.flatMap((g) => g.noEnglish.map((v) => `${g.chapter}:${v}`))).toEqual([]);
+    expect(gaps.flatMap((g) => g.noSuchVerse.map((v) => `${g.chapter}:${v}`))).toEqual([]);
+    // Swete numbers 1:16, 8:33 and 11:4 (verses of the Hebrew his Greek lacks) and puts no word under them; Brenton has a verse at each, which the ship names unplaced
+    expect(gaps.flatMap((g) => g.noWord.map((v) => `${g.chapter}:${v}`))).toEqual(['pro 1:16', 'pro 8:33', 'pro 11:4']);
   });
 });
