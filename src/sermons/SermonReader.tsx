@@ -43,7 +43,7 @@ function PauseIcon() {
 type Load = { status: 'loading' } | { status: 'ready'; text: SermonText } | { status: 'failed' };
 
 /** The sheet's frame: the backdrop, the handle and Close, the title; the phone's Back, Escape and a swipe down on the handle close it as every sheet does. */
-function Frame({ title, credit, children }: { title: string; credit?: string; children: React.ReactNode }) {
+function Frame({ title, credit, original, children }: { title: string; credit?: string; original?: string; children: React.ReactNode }) {
   const { drag, handle } = useSheetDrag(closeSermonText);
   useEscapeToClose(closeSermonText, true);
   useSheetBack(closeSermonText);
@@ -71,6 +71,14 @@ function Frame({ title, credit, children }: { title: string; credit?: string; ch
           <p data-enduring-credit className="shrink-0 px-4 pb-1 text-sm text-muted">
             <a href={ENDURING_WORD_HOME} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
               {credit}
+            </a>
+          </p>
+        ) : null}
+        {original ? (
+          // while the words are shown: the page they came from, in a new tab; reading goes on (mw-ecpivg5.10)
+          <p className="shrink-0 px-4 pb-1 text-sm">
+            <a data-sermon-original href={original} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-2">
+              Open the original ↗
             </a>
           </p>
         ) : null}
@@ -336,7 +344,7 @@ function ReaderSheet({ opened }: { opened: OpenedText }) {
   const title = load.status === 'ready' ? load.text.title : opened.title;
   const commentary = opened.source === ENDURING_WORD_SOURCE;
   return (
-    <Frame title={title} credit={commentary ? ENDURING_WORD_CREDIT : undefined}>
+    <Frame title={title} credit={commentary ? ENDURING_WORD_CREDIT : undefined} original={load.status === 'ready' ? href : undefined}>
       {load.status === 'ready' ? <Reading opened={opened} text={load.text} /> : null}
       {load.status === 'loading' ? (
         <p role="status" className="px-4 py-3 text-base text-muted">
