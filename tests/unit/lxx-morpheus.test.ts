@@ -372,6 +372,15 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
     expect(codes('N ka/neon  neut nom/voc/acc pl⇥⇥contr⇥eos_eou')).toEqual(['κάνεον/N-NPN', 'κάνεον/N-VPN', 'κάνεον/N-APN']);
   });
 
+  it('a verbal adjective (verb_adj1, verb_adj2: -τός, -τέος) and a u-stem adjective (us_u) are adjectives by their tables, not nouns (mw-u2w5klk.721)', () => {
+    expect(codes('N dokimasto/s  masc nom sg⇥⇥⇥verb_adj1')).toEqual(['δοκιμαστός/A-NSM']);
+    expect(codes('N dokimasto/s  fem gen pl⇥⇥⇥verb_adj1')).toEqual(['δοκιμαστός/A-GPF']);
+    expect(codes('N lhkto/s  neut acc sg⇥⇥⇥verb_adj2')).toEqual(['ληκτός/A-ASN']);
+    expect(codes('N polu/s  masc nom sg⇥⇥⇥us_u')).toEqual(['πολύς/A-NSM']);
+    // us_uos holds mostly nouns (ἔγχελυς, πάχυς: 145 noun stems to 14 adjective), so it stays a noun's table
+    expect(codes('N e)/gxelus  fem nom sg⇥⇥⇥us_uos')).toEqual(['ἔγχελυς/N-NSF']);
+  });
+
   it('says why a reading is left out, in the words the coverage count groups them by', () => {
     const why = (segment: string): string | undefined => unmappedWhy(parseAnalysis(segment.replaceAll('⇥', '\t'))!);
     expect(why('V lu/w  futperf ind mp 3rd sg⇥⇥⇥perfp_vow')).toBe('future perfect');
