@@ -51,7 +51,9 @@ readable is read as far as it can be, and judged on what is there. When `how` is
 ## `present` and `missing`
 
 - A point is **present** when his summary says it, in any words of his own: a summary is in his own words, so never ask for the passage's
-  words and never count a differently worded point as missing. A point he only hints at, or gets plainly wrong (he says the opposite, or
+  words and never count a differently worded point as missing. A point told by what it comes to, without its details, is present: a summary
+  tells most points that way, so `and that was the end of the first day` tells `there was evening, and there was morning, the first day`, so
+  it is not missing. A point he only hints at without saying it, or gets plainly wrong (he says the opposite, or
   changes who did it), is **missing**, not present; do not list the wrong version anywhere. Something he adds that the passage does not say is
   not a point: pass over it without comment unless it is all he wrote.
 - Each entry is one short plain phrase naming the point, in your words or the passage's, never his errors: `The Word was with God`,
