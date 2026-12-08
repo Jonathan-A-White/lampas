@@ -1,0 +1,95 @@
+ref	run	text	g	mark	confidence
+Eze.2:1	1	was	-		0.80
+Eze.2:1	2	of the	-		0.80
+Eze.2:1	3	of the	-		0.80
+Eze.2:1	4	of the	-		0.80
+Eze.2:1	5	my	-		0.80
+Eze.2:1	6	the	-		0.80
+Eze.2:1	7	of one	-		0.80
+Eze.2:1	8	he	-		0.80
+Eze.2:1	9	of	-		0.80
+Eze.2:1	10	I will	-		0.80
+Eze.2:2	1	the	-		0.80
+Eze.2:2	2	up,	-		0.80
+Eze.2:2	3	my	-		0.80
+Eze.2:3	1	of	-		0.80
+Eze.2:3	2	forth	-		0.80
+Eze.2:3	3	of	12		0.80
+Eze.2:3	4	them that	14		0.80
+Eze.2:3	5	have	-		0.80
+Eze.2:3	6	their	-		0.80
+Eze.2:3	7	this	27		0.80
+Eze.2:4	1	you shall	-		0.80
+Eze.2:4	2	Thus	4		0.80
+Eze.2:4	3	the	-		0.80
+Eze.2:5	1	Whether	0		0.80
+Eze.2:5	1	then	1		0.80
+Eze.2:5	1	indeed they shall	-		0.80
+Eze.2:5	2	fear,	4		0.80
+Eze.2:5	2	(for	5		0.80
+Eze.2:5	2	it	-		0.80
+Eze.2:5	3	a	-		0.80
+Eze.2:5	3	provoking	7		0.80
+Eze.2:5	4	yet	9		0.80
+Eze.2:5	4	they shall	-		0.80
+Eze.2:5	5	a	-		0.80
+Eze.2:5	6	the	-		0.80
+Eze.2:5	7	of	-		0.80
+Eze.2:6	1	be	-		0.80
+Eze.2:6	2	at their	-		0.80
+Eze.2:6	3	(for	12		0.80
+Eze.2:6	4	will	-		0.80
+Eze.2:6	5	will	-		0.80
+Eze.2:6	6	up	-		0.80
+Eze.2:6	7	round about,	18		0.80
+Eze.2:6	8	the	-		0.80
+Eze.2:6	9	of	-		0.80
+Eze.2:6	10	be	-		0.80
+Eze.2:6	11	afraid	29		0.80
+Eze.2:6	12	their	-		0.80
+Eze.2:6	13	nor be dismayed at	-		0.80
+Eze.2:6	14	countenance,	32		0.80
+Eze.2:6	14	for	36		0.80
+Eze.2:6	15	a	-		0.80
+Eze.2:7	1	you shall	-		0.80
+Eze.2:7	2	whether	7,8		0.80
+Eze.2:7	2	they will	-		0.80
+Eze.2:7	3	it	-		0.80
+Eze.2:7	4	a	-		0.80
+Eze.2:7	4	provoking	14		0.80
+Eze.2:8	1	of	-		0.80
+Eze.2:8	2	him	5		0.80
+Eze.2:8	3	provoking	16		0.80
+Eze.2:8	4	open	17		0.80
+Eze.2:8	4	your	-		0.80
+Eze.2:8	5	what	-		0.80
+Eze.2:9	1	I	-		0.80
+Eze.2:9	2	a	-		0.80
+Eze.2:9	3	stretched	-		0.80
+Eze.2:9	4	a	-		0.80
+Eze.2:9	5	of a	-		0.80
+Eze.2:10	1	he	-		0.80
+Eze.2:10	2	front	11		0.80
+Eze.2:10	3	upon:	-		0.80
+Eze.2:10	4	there was	-		0.80
+Eze.2:10	5	in it	-		0.80
+Eze.2:10	6	mournful song,	19		0.80
+Eze.2:2	ok	raised	9		0.80
+Eze.2:6	ok	dismayed	8		0.80
+Eze.2:6	ok	madden	13		0.80
+Eze.2:7	ok	fear:	11		0.80
+Eze.2:9	ok	looked,	1		0.80
+Eze.2:9	ok	volume	11		0.80
+Eze.2:3	fix	he	-		0.80
+Eze.2:3	fix	their	24		0.80
+Eze.2:6	fix	son of man,	2,3		0.80
+Eze.2:6	fix	at their face;	9,10,11		0.80
+Eze.2:6	fix	nor be dismayed at their	30,33,35		0.80
+Eze.2:6	fix	their words,	26,27		0.80
+Eze.2:6	fix	provoking	38		0.80
+Eze.2:8	fix	him that speaks	5,6		0.80
+Eze.2:8	fix	what	23		0.80
+Eze.2:8	fix	you	-		0.80
+Eze.2:8	fix	open your	17,20		0.80
+Eze.2:6	fix	they	-		0.80
+Eze.2:6	fix	it	-		0.80
