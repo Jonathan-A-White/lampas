@@ -312,6 +312,18 @@ describe('a comparative or a superlative is offered under its positive and under
     has(listed('ἐλάττων', [cand('ἐλάσσων', 'A-NSM-C')]), 'ἐλάσσων A-NSF-C', 'ἐλάσσων A-NSM-C');
   });
 
+  it('reads a degree from a positive TBESG heads only as a noun of its own: Dan.2:35#22 λεπτότερον is λεπτός A-NSN-C (TBESG has λεπτός G:N-N, the coin) (mw-u2w5klk.707)', () => {
+    const coin = readTbesg('G3016\tG3016 =\tG3016\tλεπτός\tleptos\tG:N-N\tthe small coin');
+    const word: PendingWord = { ref: 'Dan.2:35#22', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+    const got = completeReadings([word], () => nfc('λεπτότερον'), undefined, { lexicon: coin, ntPos: new Map<string, Set<string>>() })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+    has(got, 'λεπτός A-NSN-C', 'λεπτός A-ASN-C', 'λεπτός A-ASM-C');
+    // a noun in -τερος whose letters before the mark are no connecting vowel stays no degree
+    const tin = readTbesg('G2909\tG2909 =\tG2909\tκασσίτερος\tkassiteros\tG:N-M\ttin');
+    const tinWord: PendingWord = { ref: 'x#1', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+    const tinGot = completeReadings([tinWord], () => nfc('κασσίτερος'), undefined, { lexicon: tin, ntPos: new Map<string, Set<string>>() })[0].candidates.filter((c) => !c.hidden);
+    expect(tinGot.some((c) => / A-/.test(c.morph))).toBe(false);
+  });
+
   it('reads no degree where there is none: no positive in the lexicon, a noun in -τερος, a form that is not the positive\'s stem and an ending', () => {
     lacks(listed('λεπτότερον'), 'λεπτός A-NSN-C');
     expect(listed('κασσίτερος').some((r) => / A-/.test(r))).toBe(false);

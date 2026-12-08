@@ -1940,7 +1940,8 @@ function degreeFamilies(letters: string, parser: Pick<Parser, 'lexicon'>): Array
   for (const key of stems) {
     if (key.length < 4) continue;
     for (const e of parser.lexicon.get(key) ?? []) {
-      if (bareOf(e.lemma) === key && !e.contracted && /(^|[^A-Z])A($|[^A-Z])/.test(e.pos)) lemmas.add(e.lemma.normalize('NFC'));
+      // an adjective TBESG heads as a noun (G:N-N λεπτός, the coin) is the positive too where the connecting vowel and the mark follow its -ος (Dan.2:35#22 λεπτότερον, story mw-u2w5klk.707)
+      if (bareOf(e.lemma) === key && !e.contracted && (/(^|[^A-Z])A($|[^A-Z])/.test(e.pos) || (key.endsWith('οσ') && /(^|[^A-Z])N-[MFN]($|[^A-Z])/.test(e.pos)))) lemmas.add(e.lemma.normalize('NFC'));
     }
   }
   for (const lemma of lemmas) family([lemma], lemma, kind === 'τερ' ? '-C' : '-S');
