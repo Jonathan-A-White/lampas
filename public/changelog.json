@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.562",
+    "date": "2026-12-08",
+    "story": "mw-fnvjof.17.402",
+    "kind": "fixed",
+    "text": "swiping the Resume button away on a Bible reference card now forgets your place, like the other Resume bars, until you listen there again."
+  },
+  {
     "version": "0.7.561",
     "date": "2026-12-08",
     "story": "mw-u2w5klk.349.235",

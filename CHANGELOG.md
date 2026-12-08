@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.562
+_2026-12-08_
+- Fixed: swiping the Resume button away on a Bible reference card now forgets your place, like the other Resume bars, until you listen there again.
+
 ## 0.7.561
 _2026-12-08_
 - Fixed: In Ezekiel 1:22, tapping "spread out" in Brenton's translation now opens its Greek word.
