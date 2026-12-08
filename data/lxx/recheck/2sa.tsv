@@ -125,7 +125,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.15:33#15	N-ASN	βάσταγμα		0.80	
 2Sa.15:36#15	T-DSM	ὁ		0.80	
 2Sa.15:37#11	N-NSM	Ἀβεσσαλώμ		0.80	
-2Sa.16:1#8	N-GSF	Ῥοώς	guess	0.40	guess: the model chose outside the candidates
+2Sa.16:1#8	N-GSF	Ῥοώς		0.80	
 2Sa.16:1#13	N-NSN	παιδάριον		0.80	
 2Sa.16:1#14	N-GSM	Μεμφιβόσθε		0.80	
 2Sa.16:5#18	N-NSN	ὄνομα		0.80	
@@ -148,7 +148,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.18:18#35	N-ASN	ὄνομα		0.80	
 2Sa.18:23#3	I-NSN	τίς	unsure	0.50	model: unsure
 2Sa.18:26#7	V-PAP-ASM	τρέχω		0.80	
-2Sa.18:27#13	N-GSM	Ἀχειμάας	guess	0.40	guess: the model chose outside the candidates
+2Sa.18:27#13	N-GSM	Ἀχειμάας		0.80	
 2Sa.18:32#12	T-DSM	ὁ	unsure	0.50	model: unsure
 2Sa.19:4#17	N-VSM	Ἀβεσσαλώμ		0.80	
 2Sa.19:17#25	P-GSM	αὐτός		0.80	
