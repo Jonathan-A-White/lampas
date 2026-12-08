@@ -25,16 +25,16 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 
 | Book | Words | Layer 1 | Layer 2 | Layer 2a | Layer 3 | Pending | Guesses | Breaks per 1,000 | Second pass differs | Morpheus agreed / differed / unknown | Shipped chapters | Bar |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.5% | 0.5 | 2.2% of 415 | 0 / 43 / 117 | all | SHIPPABLE |
+| Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.5% | 0.5 | 2.2% of 415 | 0 / 41 / 113 | all | SHIPPABLE |
 | Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 0.7% | 0.6 | 3.0% of 329 | 62 / 22 / 85 | all | SHIPPABLE |
 | Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.6% | 0 | 0.5% | 0.3 | 0.8% of 253 | 34 / 13 / 41 | all | SHIPPABLE |
-| Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 0.5% | 0.2 | 4.5% of 337 | 23 / 12 / 86 | all | SHIPPABLE |
-| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 0.8% | 0.5 | 3.3% of 242 | 76 / 24 / 77 | all | SHIPPABLE |
-| Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 1.5% | 0.3 | 7.0% of 186 | 119 / 18 / 83 | all | SHIPPABLE |
-| Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.5% | 0.1 | 8.6% of 187 | 7 / 5 / 63 | all | SHIPPABLE |
+| Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 0.5% | 0.2 | 4.5% of 337 | 23 / 12 / 85 | all | SHIPPABLE |
+| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 0.8% | 0.5 | 3.3% of 242 | 76 / 24 / 72 | all | SHIPPABLE |
+| Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 1.5% | 0.3 | 7.0% of 186 | 119 / 15 / 82 | all | SHIPPABLE |
+| Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.5% | 0.1 | 8.6% of 187 | 7 / 5 / 60 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.6% | 1.0 | 0.0% of 25 | 2 / 2 / 8 | all | SHIPPABLE |
-| 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.6% | 25.2% | 0 | 0.4% | 0.4 | 7.9% of 253 | 0 / 9 / 63 | all | SHIPPABLE |
-| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.3% | 0.2 | 4.6% of 219 | 5 / 6 / 39 | all | SHIPPABLE |
+| 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.6% | 25.2% | 0 | 0.3% | 0.4 | 7.9% of 253 | 0 / 6 / 62 | all | SHIPPABLE |
+| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.3% | 0.2 | 4.6% of 219 | 5 / 5 / 36 | all | SHIPPABLE |
 | 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 16.2% | 1,850 | 0.3% | 0.3 | — | 2 / 19 / 47 | 1-13 of 22 | NOT: pending: 1850 |
 | 2 Kings (2Ki) | 18,618 | 65.7% | 3.6% | 5.9% | 0.0% | 4,616 | 0.0% | 0.1 | — | 0 / 0 / 0 | none | NOT: pending: 4616 |
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 0.0% | 5,247 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 5247 |
@@ -50,9 +50,9 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.7% | 0.6 | 7.5% of 333 | 84 / 16 / 83 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 0.0% | 6,502 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 6502 |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 0.0% | 700 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 700 |
-| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 24.8% | 0 | 0.3% | 0.0 | 4.4% of 365 | 1 / 3 / 95 | all | SHIPPABLE |
+| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 24.8% | 0 | 0.3% | 0.0 | 4.4% of 365 | 1 / 3 / 92 | all | SHIPPABLE |
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.4% | 0.0 | 3.1% of 130 | 8 / 4 / 28 | all | SHIPPABLE |
-| Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 17.7% | 343 | 0.2% | 0.0 | — | 1 / 1 / 5 | 1-9 of 14 | NOT: pending: 343 |
+| Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 17.7% | 343 | 0.2% | 0.0 | — | 1 / 0 / 5 | 1-9 of 14 | NOT: pending: 343 |
 | Joel (Joe) | 1,573 | 64.4% | 4.8% | 5.7% | 25.1% | 0 | 1.5% | 0.0 | — | 19 / 2 / 3 | all | SHIPPABLE |
 | Amos (Amo) | 3,200 | 66.6% | 5.7% | 4.5% | 23.3% | 0 | 1.8% | 0.3 | — | 47 / 5 / 5 | all | SHIPPABLE |
 | Obadiah (Oba) | 456 | 64.0% | 3.1% | 4.6% | 28.3% | 0 | 2.2% | 0.0 | — | 6 / 1 / 3 | all | SHIPPABLE |

@@ -176,7 +176,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.18:26#7	V-PAP-ASM	τρέχω		0.80	
 2Sa.18:27#9	T-GSM	ὁ		0.80	
 2Sa.18:27#10	A-GSM	πρῶτος		0.80	
-2Sa.18:27#13	N-GSM	Ἀχειμάας	guess	0.40	guess: the model chose outside the candidates
+2Sa.18:27#13	N-GSM	Ἀχειμάας		0.80	
 2Sa.18:27#15	N-GSM	Σαδώκ		0.80	
 2Sa.18:28#3	N-NSM	Ἀχειμάας		0.80	
 2Sa.18:28#15	N-ASN	πρόσωπον		0.80	
@@ -667,6 +667,6 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.20:25#6	N-NSM	Σαδώκ		0.80	
 2Sa.20:25#8	N-NSM	Ἀβιαθάρ		0.80	
 2Sa.20:25#9	N-NPM	ἱερεύς		0.80	
-2Sa.20:26#3	N-NSM	Εἴρας	guess	0.40	guess: the model chose outside the candidates
+2Sa.20:26#3	N-NSM	Εἴρας		0.80	
 2Sa.20:26#8	T-GSM	ὁ		0.80	
 2Sa.20:26#9	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	

@@ -152,12 +152,12 @@ Eze.38:2#5	N-ASN	πρόσωπον		0.80
 Eze.38:2#8	N-ASM	Γώγ		0.80	
 Eze.38:2#12	T-GSM	ὁ		0.80	
 Eze.38:2#13	N-GSM	Μαγώγ		0.80	
-Eze.38:2#15	N-GSM	Ῥώς	guess	0.40	guess: the model chose outside the candidates
+Eze.38:2#15	N-GSM	Ῥώς		0.80	
 Eze.38:2#16	N-GSM	Μέσοχ		0.80	
 Eze.38:2#18	N-GSM	Θοβέλ		0.80	
 Eze.38:3#3	P-DSM	αὐτός		0.80	
 Eze.38:3#4	D-APN	ὅδε, ἥδε		0.80	
-Eze.38:3#11	N-GSM	Ῥώς	guess	0.40	guess: the model chose outside the candidates
+Eze.38:3#11	N-GSM	Ῥώς		0.80	
 Eze.38:3#12	N-GSM	Μέσοχ		0.80	
 Eze.38:3#14	N-GSM	Θοβέλ		0.80	
 Eze.38:5#1	N-NPM	Πέρσης		0.80	
@@ -279,7 +279,7 @@ Eze.38:23#9	PREP	ἐναντίον		0.80
 Eze.39:1#7	N-ASM	Γώγ		0.80	
 Eze.39:1#10	D-APN	ὅδε, ἥδε		0.80	
 Eze.39:1#17	N-VSM	Γώγ		0.80	
-Eze.39:1#19	N-GSM	Ῥώς	guess	0.40	guess: the model chose outside the candidates
+Eze.39:1#19	N-GSM	Ῥώς		0.80	
 Eze.39:1#20	N-GSM	Μέσοχ		0.80	
 Eze.39:1#22	N-GSM	Θοβέλ		0.80	
 Eze.39:2#5	V-FAI-1S	καθοδηγέω		0.80	

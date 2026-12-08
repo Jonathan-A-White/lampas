@@ -275,7 +275,7 @@ Jdg.2:8#5	N-GSM	Ναυή		0.80
 Jdg.2:9#8	P-GSM	αὐτός		0.80	
 Jdg.2:9#10	N-DSF	Θαμναθάρες	guess	0.40	guess: the model answered with no candidates
 Jdg.2:9#13	N-GSM	Ἐφραίμ		0.80	
-Jdg.2:9#18	N-GSM	Γάας	guess	0.40	guess: the model answered with no candidates
+Jdg.2:9#18	N-GSM	Γάας		0.80	
 Jdg.2:10#11	P-GPM	αὐτός		0.80	
 Jdg.2:10#14	N-NSF	γενεά		0.80	
 Jdg.2:10#18	R-NPM	ὅς, ἥ		0.80	
@@ -288,7 +288,7 @@ Jdg.2:11#5	N-GSM	Ἰσραήλ		0.80
 Jdg.2:11#6	T-ASN	ὁ		0.80	
 Jdg.2:11#7	A-ASN	πονηρός		0.80	
 Jdg.2:11#12	T-DPM	ὁ		0.80	
-Jdg.2:11#13	N-DPM	Βααλείμ	guess	0.40	guess: the model chose outside the candidates
+Jdg.2:11#13	N-DPM	Βααλείμ		0.80	
 Jdg.2:12#2	V-2AAI-3P	ἐγκαταλείπω		0.80	
 Jdg.2:12#9	P-GPM	αὐτός		0.80	
 Jdg.2:12#18	PREP	ὀπίσω		0.80	
@@ -419,7 +419,7 @@ Jdg.3:7#7	A-ASN	πονηρός		0.80
 Jdg.3:7#8	PREP	ἐναντίον		0.80	
 Jdg.3:7#15	P-GPM	αὐτός		0.80	
 Jdg.3:7#18	T-DPM	ὁ		0.80	
-Jdg.3:7#19	N-DPM	Βααλείμ	guess	0.40	guess: the model chose outside the candidates
+Jdg.3:7#19	N-DPM	Βααλείμ		0.80	
 Jdg.3:8#6	T-DSM	ὁ		0.80	
 Jdg.3:8#7	N-DSM	Ἰσραήλ		0.80	
 Jdg.3:8#9	V-2AMI-3S	ἀποδίδωμι		0.80	

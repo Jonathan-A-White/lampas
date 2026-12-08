@@ -371,7 +371,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.15:31#19	N-GSM	Ἀχειτόφελ		0.80	
 2Sa.15:32#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.15:32#6	T-GSM	ὁ		0.80	
-2Sa.15:32#7	N-GSM	Ῥοώς	guess	0.40	guess: the model chose outside the candidates
+2Sa.15:32#7	N-GSM	Ῥοώς		0.80	
 2Sa.15:32#8	ADV	οὗ		0.80	
 2Sa.15:32#17	P-DSM	αὐτός		0.80	
 2Sa.15:32#18	N-NSM	Χουσεί		0.80	
@@ -427,7 +427,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.16:1#2	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.16:1#4	A-ASN	βραχύς		0.80	
 2Sa.16:1#5	X-ASN	τις		0.80	
-2Sa.16:1#8	N-GSF	Ῥοώς	guess	0.40	guess: the model chose outside the candidates
+2Sa.16:1#8	N-GSF	Ῥοώς		0.80	
 2Sa.16:1#11	N-NSM	Σειβά		0.80	
 2Sa.16:1#12	T-NSN	ὁ		0.80	
 2Sa.16:1#13	N-NSN	παιδάριον		0.80	

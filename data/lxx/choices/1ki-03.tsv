@@ -558,7 +558,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.8:39#3	V-FDI-2S	εἰσακούω		0.80	
 1Ki.8:39#22	P-GSM	αὐτός		0.80	
 1Ki.8:39#28	P-GSM	αὐτός		0.80	
-1Ki.8:39#31	A-NSM-S	μόνος	guess	0.40	guess: the model answered with no candidates
+1Ki.8:39#31	A-NSM-S	μόνος		0.80	
 1Ki.8:39#32	V-RAI-2S	εἴδω		0.80	
 1Ki.8:39#35	A-GPM	πᾶς		0.80	
 1Ki.8:40#2	V-PPS-3P	φοβέω	unsure	0.50	model: unsure

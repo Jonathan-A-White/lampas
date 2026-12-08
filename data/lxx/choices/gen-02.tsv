@@ -460,7 +460,7 @@ Gen.10:10#11	N-NSF	Ἀρχάδ		0.80
 Gen.10:10#13	N-NSF	Χαλαννή		0.80	
 Gen.10:10#17	N-GSF	Σενναάρ	unsure	0.50	model: unsure
 Gen.10:11#6	N-NSM	Ἀσσούρ		0.80	
-Gen.10:11#13	N-GSF	Ῥοωβώς	guess	0.40	guess: the model answered with no candidates
+Gen.10:11#13	N-GSF	Ῥοωβώς		0.80	
 Gen.10:11#16	N-ASF	Χάλαχ		0.80	
 Gen.10:12#5	A-ASN	μέσος		0.80	
 Gen.10:12#6	N-GSF	Νινευή		0.80	
@@ -490,7 +490,7 @@ Gen.10:18#17	A-GPM	Χανααναῖος		0.80
 Gen.10:19#3	T-NPN	ὁ		0.80	
 Gen.10:19#4	N-NPN	ὅριον		0.80	
 Gen.10:19#5	A-GPM	Χανααναῖος		0.80	
-Gen.10:19#11	N-APN	Γέραρα	guess	0.40	guess: the model chose outside the candidates
+Gen.10:19#11	N-APN	Γέραρα		0.80	
 Gen.10:19#20	N-GSF	Ἀδαμά	guess	0.40	guess: the model chose outside the candidates
 Gen.10:19#22	N-GSF	Σεβωίμ		0.80	
 Gen.10:19#24	N-GSF	Δασά		0.80	

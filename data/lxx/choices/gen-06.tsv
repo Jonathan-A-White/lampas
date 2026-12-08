@@ -9,7 +9,7 @@ Gen.26:1#18	N-GSM	Ἀβραάμ		0.80
 Gen.26:1#21	N-NSM	Ἰσαάκ		0.80	
 Gen.26:1#23	N-ASM	Ἀβιμέλεχ		0.80	
 Gen.26:1#25	N-GSM	Φυλιστιείμ	unsure	0.50	model: unsure
-Gen.26:1#27	N-APN	Γέραρα	guess	0.40	guess: the model chose outside the candidates
+Gen.26:1#27	N-APN	Γέραρα		0.80	
 Gen.26:2#1	V-API-3S	ὁράω		0.80	
 Gen.26:2#3	P-DSM	αὐτός		0.80	
 Gen.26:2#8	V-2AAS-2S	καταβαίνω		0.80	
