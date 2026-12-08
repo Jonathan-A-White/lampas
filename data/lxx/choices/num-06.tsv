@@ -438,7 +438,7 @@ Num.21:28#13	N-GSM	Μωάβ		0.80
 Num.21:28#17	N-GSM	Ἀρνών		0.80	
 Num.21:29#3	N-VSM	Μωάβ		0.80	
 Num.21:29#4	V-2AMI-2S	ἀπόλλυμι		0.80	
-Num.21:29#6	N-GSM	Χαμώς	guess	0.40	guess: the model answered with no candidates
+Num.21:29#6	N-GSM	Χαμώς		0.80	
 Num.21:29#7	V-API-3P	ἀποδίδωμι		0.80	
 Num.21:29#10	P-GPM	αὐτός		0.80	
 Num.21:29#11	V-PPN	διασῴζω		0.80	

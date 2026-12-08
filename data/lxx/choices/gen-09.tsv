@@ -474,7 +474,7 @@ Gen.38:1#18	X-ASM	τις		0.80
 Gen.38:1#19	N-ASM	Ὀδολλαμίτης		0.80	
 Gen.38:1#20	R-DSM	ὅς, ἥ		0.80	
 Gen.38:1#21	N-NSN	ὄνομα		0.80	
-Gen.38:1#22	N-NSM	Εἱρᾶς	guess	0.40	guess: the model chose outside the candidates
+Gen.38:1#22	N-NSM	Εἱρᾶς		0.80	
 Gen.38:2#9	N-NSN	ὄνομα		0.80	
 Gen.38:2#10	N-NSF	Σαύα		0.80	
 Gen.38:3#7	T-ASN	ὁ		0.80	
@@ -526,7 +526,7 @@ Gen.38:12#10	N-GSM	Ἰούδας		0.80
 Gen.38:12#18	T-APN	ὁ		0.80	
 Gen.38:12#19	N-APN	πρόβατον		0.80	
 Gen.38:12#20	P-GSM	αὐτός		0.80	
-Gen.38:12#23	N-NSM	Εἱρᾶς	guess	0.40	guess: the model chose outside the candidates
+Gen.38:12#23	N-NSM	Εἱρᾶς		0.80	
 Gen.38:12#26	P-GSM	αὐτός		0.80	
 Gen.38:12#28	N-NSM	Ὀδολλαμείτης		0.80	
 Gen.38:12#30	N-ASF	Θαμνά		0.80	

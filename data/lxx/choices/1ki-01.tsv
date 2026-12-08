@@ -18,7 +18,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:4#4	A-NSF	καλός		0.80	
 1Ki.1:4#9	V-PAP-NSF	θάλπω		0.80	
 1Ki.1:4#14	P-DSM	αὐτός		0.80	
-1Ki.1:5#2	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:5#2	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:5#4	N-GSF	Ἁγγείθ		0.80	
 1Ki.1:5#5	V-IPI-3S	ἐπαίρω	unsure	0.50	model: unsure
 1Ki.1:5#8	V-FAI-1S	βασιλεύω		0.80	
@@ -60,7 +60,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:11#3	N-NSM	Ναθάν		0.80	
 1Ki.1:11#5	N-ASF	Βηρσάβεε		0.80	
 1Ki.1:11#7	N-GSM	Σαλωμών		0.80	
-1Ki.1:11#13	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:11#13	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:11#15	N-GSF	Ἁγγείθ		0.80	
 1Ki.1:11#20	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Ki.1:12#4	V-AAS-1S	συμβουλεύω	unsure	0.50	model: unsure
@@ -71,7 +71,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:13#26	N-NSM	Σαλωμών		0.80	
 1Ki.1:13#32	V-FMI-3S	καθίζω		0.80	
 1Ki.1:13#38	I-NSN	τίς	unsure	0.50	model: unsure
-1Ki.1:13#41	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:13#41	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:14#13	ADV	ὀπίσω		0.80	
 1Ki.1:14#15	V-FAI-1S	πληρόω		0.80	
 1Ki.1:15#3	N-NSF	Βηρσάβεε		0.80	
@@ -84,7 +84,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:16#12	I-NSN	τίς		0.80	
 1Ki.1:17#6	V-AAI-2S	ὄμνυμι		0.80	
 1Ki.1:17#19	N-NSM	Σαλωμών		0.80	
-1Ki.1:18#4	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:18#4	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:19#7	N-APN	πρόβατον		0.80	
 1Ki.1:19#9	N-ASN	πλῆθος		0.80	
 1Ki.1:19#18	N-ASM	Ἀβιαθάρ		0.80	
@@ -102,7 +102,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:23#20	N-ASN	πρόσωπον		0.80	
 1Ki.1:23#21	P-GSM	αὐτός		0.80	
 1Ki.1:24#3	N-NSM	Ναθάν		0.80	
-1Ki.1:24#9	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:24#9	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:24#11	PREP	ὀπίσω		0.80	
 1Ki.1:25#10	N-APN	πρόβατον		0.80	
 1Ki.1:25#12	N-ASN	πλῆθος		0.80	
@@ -177,7 +177,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:40#13	V-PPP-NPM	εὐφραίνω	unsure	0.50	model: unsure
 1Ki.1:40#17	V-2API-3S	ῥήγνυμι	unsure	0.50	model: unsure
 1Ki.1:40#23	P-GPM	αὐτός		0.80	
-1Ki.1:41#3	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:41#3	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:41#8	P-GSM	αὐτός		0.80	
 1Ki.1:41#15	N-NSM	Ἰωάβ		0.80	
 1Ki.1:41#22	I-NSF	τίς		0.80	
@@ -186,7 +186,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:42#3	V-PAP-GSM	λαλέω		0.80	
 1Ki.1:42#6	N-NSM	Ἰωναθάν		0.80	
 1Ki.1:42#8	N-GSM	Ἀβιαθάρ		0.80	
-1Ki.1:42#14	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:42#14	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:42#22	A-APN	ἀγαθός		0.80	
 1Ki.1:42#23	V-ADM-2S	εὐαγγελίζομαι	unsure	0.50	model: unsure
 1Ki.1:43#3	N-NSM	Ἰωναθάν		0.80	
@@ -217,11 +217,11 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:49#6	N-GSM	Ἀδωνειού		0.80	
 1Ki.1:49#8	V-2AAI-3P	ἔρχομαι		0.80	
 1Ki.1:49#13	P-GSM	αὐτός		0.80	
-1Ki.1:50#2	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:50#2	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:50#6	N-GSM	Σαλωμών		0.80	
 1Ki.1:51#3	T-DSM	ὁ		0.80	
 1Ki.1:51#4	N-DSM	Σαλωμών		0.80	
-1Ki.1:51#7	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.1:51#7	N-NSM	Ἀδωνείας		0.80	
 1Ki.1:51#11	N-ASM	Σαλωμών		0.80	
 1Ki.1:51#13	V-PAI-3S	κατέχω		0.80	
 1Ki.1:51#22	N-NSM	Σαλωμών		0.80	
@@ -318,7 +318,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.2:12#6	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Ki.2:12#9	P-GSM	αὐτός		0.80	
 1Ki.2:12#14	P-GSM	αὐτός		0.80	
-1Ki.2:13#3	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.2:13#3	N-NSM	Ἀδωνείας		0.80	
 1Ki.2:13#5	N-ASF	Βηρσάβεε		0.80	
 1Ki.2:13#7	N-GSM	Σαλωμών		0.80	
 1Ki.2:14#7	P-DSM	αὐτός		0.80	
@@ -380,7 +380,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.2:25#3	N-NSM	Σαλωμών		0.80	
 1Ki.2:25#8	N-GSM	Βαναιού		0.80	
 1Ki.2:25#10	N-GSM	Ἰωδᾶε		0.80	
-1Ki.2:25#16	N-NSM	Ἀδωνείας	guess	0.40	guess: the model chose outside the candidates
+1Ki.2:25#16	N-NSM	Ἀδωνείας		0.80	
 1Ki.2:26#2	T-DSM	ὁ		0.80	
 1Ki.2:26#3	N-DSM	Ἀβιαθάρ		0.80	
 1Ki.2:26#12	N-ASF	Ἀναθώθ	unsure	0.50	model: unsure

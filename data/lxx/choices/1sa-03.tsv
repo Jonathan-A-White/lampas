@@ -277,7 +277,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.13:8#4	N-APF	ἡμέρα		0.80	
 1Sa.13:8#9	N-NSM	Σαμουήλ		0.80	
 1Sa.13:8#13	N-NSM	Σαμουήλ		0.80	
-1Sa.13:8#15	N-APN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:8#15	N-APN	Γάλγαλα		0.80	
 1Sa.13:8#17	V-2API-3S	διασπείρω		0.80	
 1Sa.13:8#20	P-GSM	αὐτός		0.80	
 1Sa.13:8#22	P-GSM	αὐτός		0.80	
@@ -298,7 +298,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.13:11#20	V-2ADI-2S	παραγίνομαι		0.80	
 1Sa.13:11#22	V-AMI-2S	διατάσσω		0.80	
 1Sa.13:11#33	N-ASF	Μαχεμάς		0.80	
-1Sa.13:12#10	N-APN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
+1Sa.13:12#10	N-APN	Γάλγαλα		0.80	
 1Sa.13:12#19	V-AMI-1S	ἐγκρατεύομαι		0.80	
 1Sa.13:12#21	V-AAI-1S	ἀναφέρω		0.80	
 1Sa.13:13#3	N-NSM	Σαμουήλ		0.80	
@@ -763,7 +763,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.14:50#5	P-GSM	αὐτός		0.80	
 1Sa.14:50#6	N-NSF	Ἀχινόομ		0.80	
 1Sa.14:50#7	N-NSF	θυγάτηρ		0.80	
-1Sa.14:50#8	N-GSM	Ἀχεινάας	guess	0.40	guess: the model answered with no candidates
+1Sa.14:50#8	N-GSM	Ἀχεινάας		0.80	
 1Sa.14:50#10	N-NSN	ὄνομα		0.80	
 1Sa.14:50#13	N-NSM	Ἀβεννήρ		0.80	
 1Sa.14:50#17	A-GSM	οἰκεῖος		0.80	

@@ -413,7 +413,7 @@ Jos.5:9#12	V-2AAI-1S	ἀφαιρέω		0.80
 Jos.5:9#20	T-ASN	ὁ		0.80	
 Jos.5:9#21	N-ASN	ὄνομα		0.80	
 Jos.5:9#24	D-GSM	ἐκεῖνος		0.80	
-Jos.5:9#25	N-APN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.5:9#25	N-APN	Γάλγαλα		0.80	
 Jos.5:10#5	N-GSM	Ἰσραήλ		0.80	
 Jos.5:10#6	T-ASN	ὁ		0.80	
 Jos.5:10#7	N-ASN	πάσχα		0.80	

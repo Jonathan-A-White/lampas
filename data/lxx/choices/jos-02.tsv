@@ -214,7 +214,7 @@ Jos.9:11#28	P-GPM	αὐτός		0.80
 Jos.9:11#31	A-NSM	ξηρός		0.80	
 Jos.9:11#35	V-RPP-NSM	βιβρώσκω	guess	0.40	guess: the model answered with no candidates
 Jos.9:12#8	N-GSM	Ἰσραήλ		0.80	
-Jos.9:12#10	N-APN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.9:12#10	N-APN	Γάλγαλα		0.80	
 Jos.9:12#16	N-ASM	Ἰσραήλ		0.80	
 Jos.9:12#20	V-2AAI-1P	ἥκω		0.80	
 Jos.9:12#23	V-2AMM-2P	διατίθημι		0.80	
@@ -357,7 +357,7 @@ Jos.10:5#27	P-GPM	αὐτός		0.80
 Jos.10:5#33	V-IAI-3P	ἐκπολιορκέω		0.80	
 Jos.10:6#5	N-ASF	Γαβαών	unsure	0.50	model: unsure
 Jos.10:6#11	N-GSM	Ἰσραήλ		0.80	
-Jos.10:6#13	N-APN	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Jos.10:6#13	N-APN	Γάλγαλα		0.80	
 Jos.10:6#24	V-2AAM-2S	ἀναβαίνω		0.80	
 Jos.10:6#27	T-ASN	ὁ		0.80	
 Jos.10:6#28	N-ASN	τάχος		0.80	
@@ -674,7 +674,7 @@ Jos.11:20#20	N-NSN	ἔλεος		0.80
 Jos.11:20#23	V-APS-3P	ἐξολεθρεύω		0.80	
 Jos.11:20#29	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Jos.11:21#7	D-DSM	ἐκεῖνος		0.80	
-Jos.11:21#11	N-APM	Ἐνακείμ	guess	0.40	guess: the model chose outside the candidates
+Jos.11:21#11	N-APM	Ἐνακείμ		0.80	
 Jos.11:21#16	N-GSF	Χεβρών		0.80	
 Jos.11:21#19	N-GSF	δαβείρ	unsure	0.50	model: unsure
 Jos.11:21#22	N-GSF	Ἀναβώθ	unsure	0.50	model: unsure

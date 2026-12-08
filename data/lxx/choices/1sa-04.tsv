@@ -84,7 +84,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:12#21	P-DSM	αὐτός		0.80	
 1Sa.15:12#25	T-ASN	ὁ		0.80	
 1Sa.15:12#26	N-ASN	ἅρμα		0.80	
-1Sa.15:12#30	N-APN	Γάλγαλα	guess	0.40	guess: the model chose outside the candidates
+1Sa.15:12#30	N-APN	Γάλγαλα		0.80	
 1Sa.15:13#2	N-ASM	Σαούλ		0.80	
 1Sa.15:13#6	V-IAI-3S	ἀναφέρω		0.80	
 1Sa.15:13#10	T-APN	ὁ		0.80	

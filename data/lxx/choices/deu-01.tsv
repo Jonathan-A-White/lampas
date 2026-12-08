@@ -257,14 +257,14 @@ Deu.2:9#12	V-AAS-2P	συνάπτω		0.80
 Deu.2:9#18	V-2AAS-1S	δίδωμι	guess	0.40	guess: the model answered with no candidates
 Deu.2:9#22	P-GPM	αὐτός		0.80	
 Deu.2:9#29	N-GSM	Λώτ		0.80	
-Deu.2:10#2	N-NPM	Ὀμμείν	guess	0.40	guess: the model answered with no candidates
+Deu.2:10#2	N-NPM	Ὀμμείν		0.80	
 Deu.2:10#3	A-NPM	πρότερος		0.80	
 Deu.2:10#7	N-NSN	ἔθνος		0.80	
 Deu.2:10#8	A-NSN	μέγας		0.80	
 Deu.2:10#10	A-NSN	πολύς		0.80	
-Deu.2:10#15	N-NPM	Ἐνακείμ	guess	0.40	guess: the model chose outside the candidates
+Deu.2:10#15	N-NPM	Ἐνακείμ		0.80	
 Deu.2:11#1	N-NPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
-Deu.2:11#7	N-NPM	Ἐνακείμ	guess	0.40	guess: the model chose outside the candidates
+Deu.2:11#7	N-NPM	Ἐνακείμ		0.80	
 Deu.2:11#10	N-NPM	Μωαβείτης		0.80	
 Deu.2:11#11	V-PAI-3P	ἐπονομάζω		0.80	
 Deu.2:11#13	N-APM	Ὀμμείν	guess	0.40	guess: the model answered with no candidates
@@ -317,7 +317,7 @@ Deu.2:19#18	V-2AAS-1S	δίδωμι	guess	0.40	guess: the model answered with no 
 Deu.2:19#23	N-GSM	Ἀμμάν		0.80	
 Deu.2:19#30	N-GSM	Λώτ		0.80	
 Deu.2:20#2	N-GPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
-Deu.2:20#10	N-NPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
+Deu.2:20#10	N-NPM	Ῥαφαείν		0.80	
 Deu.2:20#11	T-ASN	ὁ		0.80	
 Deu.2:20#12	A-ASN-C	πρότερος		0.80	
 Deu.2:20#15	N-NPM	Ἀμμανείτης		0.80	
@@ -327,7 +327,7 @@ Deu.2:21#1	N-NSN	ἔθνος		0.80
 Deu.2:21#2	A-NSN	μέγας		0.80	
 Deu.2:21#4	A-NSN	πολύς		0.80	
 Deu.2:21#6	A-NSN-C	δυνατός		0.80	
-Deu.2:21#10	N-NPM	Ἐνακείμ	guess	0.40	guess: the model chose outside the candidates
+Deu.2:21#10	N-NPM	Ἐνακείμ		0.80	
 Deu.2:21#17	P-GPM	αὐτός		0.80	
 Deu.2:21#22	PREP	ἀντί		0.80	
 Deu.2:21#23	P-GPM	αὐτός		0.80	
