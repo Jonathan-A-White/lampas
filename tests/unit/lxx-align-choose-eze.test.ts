@@ -58,6 +58,13 @@ describe('a phrase that stands twice in a verse (mw-u2w5klk.349.236)', () => {
   });
 });
 
+describe("a leftover whose reason says a neighbouring English word holds the Greek word (mw-u2w5klk.349.237)", () => {
+  it("leaves no leftover of Ezekiel 1 for 'pass' of 1:1, 'back' of 1:12, 'near' of 1:15 or 'reaching' of 1:23: a fix row gives the phrase its Greek", () => {
+    const keys = readExpect('eze')!.chapters['1'].leftovers!.map(([key]) => key);
+    for (const key of ['1:1:pass', '1:12:back', '1:15:near', '1:23:reaching']) expect(keys, key).not.toContain(key);
+  });
+});
+
 describe('the notes of Ezekiel', () => {
   it('name the first chapter left, 11, which the report of the book shows shipped and still unpaired', () => {
     const report = readFileSync(join('docs', 'lxx-align', 'eze.txt'), 'utf8');
@@ -144,6 +151,21 @@ describe.skipIf(!real.run)('Ezekiel with the model pass', () => {
       expect(chunks, `1:${v}`).toHaveLength(2);
       for (const c of chunks) expect(c.g.map((g) => verse.g[g].l), `1:${v} ${c.t}`).toEqual(['ζῷον']);
     }
+  });
+
+  it("gives 'pass' of 1:1, 'back' of 1:12, 'near' of 1:15 and 'reaching' of 1:23 the Greek word of their phrase, in a model chunk with it", () => {
+    const greek = (v: number, re: RegExp): string[] => {
+      const verse = withModel.get(1)!.verses.find((x) => x.n === v)!;
+      const chunk = verse.e.find((c) => c.y === 'model' && re.test(c.t));
+      expect(chunk, `1:${v} ${re}`).toBeDefined();
+      return chunk!.g.map((g) => verse.g[g].l);
+    };
+    expect(greek(1, /\bpass\b/)).toContain('γίνομαι');
+    expect(greek(12, /\bback\b/)).toContain('ἐπιστρέφω');
+    expect(greek(15, /\bnear\b/)).toContain('ἔχω');
+    expect(greek(23, /\breaching\b/)).toEqual(expect.arrayContaining(['ἕτερος']));
+    const had = withModel.get(1)!.verses.find((x) => x.n === 15)!.e.find((c) => /\bhad\b/.test(c.t))!;
+    expect(had.g, "'had' of 1:15 holds no Greek word of ἐχόμενος").toEqual(expect.not.arrayContaining([9]));
   });
 
   it("pairs 'lifted up' of 1:19 and 'went round' of 3:15, the words a tap used to open the Verse view on", () => {

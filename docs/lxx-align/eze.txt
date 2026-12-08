@@ -7,7 +7,7 @@ Morpheus mapping: 10.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ezekiel 1 | 28 | 550 | 490 | 89.1% | 68.5% | 100 (18.2%) |
+| Ezekiel 1 | 28 | 550 | 490 | 89.1% | 68.9% | 106 (19.3%) |
 | Ezekiel 2 | 10 | 228 | 219 | 96.1% | 74.6% | 40 (17.5%) |
 | Ezekiel 3 | 27 | 648 | 598 | 92.3% | 68.1% | 141 (21.8%) |
 | Ezekiel 4 | 17 | 421 | 393 | 93.3% | 71.7% | 72 (17.1%) |
@@ -58,4 +58,4 @@ Morpheus mapping: 10.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ezekiel | 1,273 | 29,364 | 23,019 | 78.4% | 53.2% | 877 (3.0%) |
+| Ezekiel | 1,273 | 29,364 | 23,019 | 78.4% | 53.2% | 883 (3.0%) |
