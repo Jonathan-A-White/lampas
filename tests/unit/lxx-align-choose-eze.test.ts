@@ -47,6 +47,17 @@ describe('the model pass files of Ezekiel', () => {
   });
 });
 
+describe('a phrase that stands twice in a verse (mw-u2w5klk.349.236)', () => {
+  it("leaves no leftover saying a fix is not possible where the phrase stands twice: a fix row names each occurrence by its Greek word (mw-u2w5klk.349.235), 'living creatures' of 1:13 and 1:19 has its rows", () => {
+    const sidecar = readExpect('eze')!;
+    for (const [n, chapter] of Object.entries(sidecar.chapters)) {
+      for (const [key, why] of chapter.leftovers ?? []) expect(why, `Eze ${n}: ${key}`).not.toContain('stands twice');
+    }
+    const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('eze', 1)), 'utf8')).filter((r) => r.run === FIX_RUN && /^living creatures/.test(r.text));
+    for (const ref of ['Eze.1:13', 'Eze.1:19']) expect(rows.filter((r) => r.ref === ref && r.g.length === 1), ref).toHaveLength(2);
+  });
+});
+
 describe('the notes of Ezekiel', () => {
   it('name the first chapter left, 11, which the report of the book shows shipped and still unpaired', () => {
     const report = readFileSync(join('docs', 'lxx-align', 'eze.txt'), 'utf8');
@@ -123,6 +134,15 @@ describe.skipIf(!real.run)('Ezekiel with the model pass', () => {
         const verse = withModel.get(n)!.verses.find((x) => `Eze.${n}:${x.n}` === r.ref)!;
         expect(verse.e.some((c) => c.y === 'model' && fixChunkText(c.t, r.text) && c.g.join(',') === r.g.join(',')), `${r.ref} ${r.text}`).toBe(true);
       }
+    }
+  });
+
+  it("gives both 'living creatures' of 1:13 and of 1:19 their Greek word ζῷον, each a model chunk of its own", () => {
+    for (const v of [13, 19]) {
+      const verse = withModel.get(1)!.verses.find((x) => x.n === v)!;
+      const chunks = verse.e.filter((c) => c.y === 'model' && /^living creatures/.test(c.t));
+      expect(chunks, `1:${v}`).toHaveLength(2);
+      for (const c of chunks) expect(c.g.map((g) => verse.g[g].l), `1:${v} ${c.t}`).toEqual(['ζῷον']);
     }
   });
 

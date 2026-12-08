@@ -5,7 +5,7 @@
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 28,
+      "model": 24,
       "leftovers": [
         ["1:1:day", "'the fifth day of the month' renders πέμπτῃ τοῦ μηνός; the Greek has no word for 'day'."],
         ["1:1:pass", "'it came to pass' renders ἐγένετο, which 'to' holds."],
@@ -25,12 +25,8 @@
         ["1:11:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["1:12:back", "'turned not back': ἐπέστρεφον is on 'turned'."],
         ["1:12:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
-        ["1:13:creatures", "'creatures' is the second word of 'living creatures'; ζῷον is on 'living' (a fix is not possible where the phrase stands twice in the verse)."],
-        ["1:13:creatures", "'creatures' is the second word of 'living creatures'; ζῷον is on 'living' (a fix is not possible where the phrase stands twice in the verse)."],
         ["1:15:near", "'near the living creatures' renders ἐχόμενος, which the aligner paired to 'had'."],
         ["1:18:turn", "'did their backs turn' renders no Greek word of this verse (ἐπέστρεφον is in the next clause)."],
-        ["1:19:creatures", "'creatures' is the second word of 'living creatures'; ζῷον is on 'living' (a fix is not possible where the phrase stands twice in the verse)."],
-        ["1:19:creatures", "'creatures' is the second word of 'living creatures'; ζῷον is on 'living' (a fix is not possible where the phrase stands twice in the verse)."],
         ["1:21:wheels", "Brenton names the subject 'the wheels' of a verb the Greek has alone (ἐπορεύοντο, ἱστήκεισαν); the Greek has no τροχοί here."],
         ["1:21:wheels", "Brenton names the subject 'the wheels' of a verb the Greek has alone (ἐπορεύοντο, ἱστήκεισαν); the Greek has no τροχοί here."],
         ["1:23:reaching", "'reaching one to the other' renders ἑτέρα τῇ ἑτέρᾳ, held by 'one' and 'the other'."],
