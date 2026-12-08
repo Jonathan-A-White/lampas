@@ -2,7 +2,7 @@
 // button on a verse, and the line shown while a reading is going. The header's button is Play while nothing is read; while
 // the chapter is read it is Pause and Stop, and while paused Play and Stop. The state is src/speech/readAloud.ts's.
 import { oneTap } from '../ui/settle';
-import { SWIPE_AWAY_CLASS, useSwipeAway } from '../ui/swipeAway';
+import { SWIPE_AWAY_CLASS, SWIPE_HINT_CLASS, SWIPE_LEAVING_CLASS, useSwipeAway } from '../ui/swipeAway';
 import type { Place } from './passagePlace';
 import { pauseReading, resumeReading, stopReading, type ReadingState } from './readAloud';
 
@@ -86,12 +86,20 @@ export function ReadingBar({ reading }: { reading: ReadingState }) {
   );
 }
 
-/** Where he left the chapter (src/speech/passagePlace.ts chapterKey, mw-5r3p30.1239): Resume goes on from that verse, 'From the start' forgets it and reads from verse 1. Drawn while nothing is read. A swipe up on the bar puts it away for this visit (src/ui/swipeAway.ts, mw-fnvjof.17.390): the place stays saved and is offered again at the next opening. */
-export function ResumeOffer({ kept, onResume, onStart }: { kept: Place; onResume: () => void; onStart: () => void }) {
-  const { away, bind } = useSwipeAway(kept.label);
+/** Where he left the chapter (src/speech/passagePlace.ts chapterKey, mw-5r3p30.1239): Resume goes on from that verse, 'From the start' forgets it and reads from verse 1. Drawn while nothing is read. A swipe up on the bar (src/ui/swipeAway.ts) forgets the saved place for good, 'From the start' without the reading (mw-fnvjof.17.399, his word): the bar slides up and fades, then `onForget` clears the place, and it is offered again only after he next listens in the chapter and a new place is saved. A small grab handle on its top edge hints that it can be swiped. */
+export function ResumeOffer({ kept, onResume, onStart, onForget }: { kept: Place; onResume: () => void; onStart: () => void; onForget?: () => void }) {
+  const { away, leaving, bind } = useSwipeAway(kept.label, onForget);
   if (away) return null;
   return (
-    <div role="group" aria-label="Where you left off" data-resume-offer {...bind} className={`flex shrink-0 items-center gap-2 border-b border-line bg-surface px-3 py-1 ${SWIPE_AWAY_CLASS}`}>
+    <div
+      role="group"
+      aria-label="Where you left off"
+      data-resume-offer
+      data-leaving={leaving ? '' : undefined}
+      {...bind}
+      className={`relative flex shrink-0 items-center gap-2 border-b border-line bg-surface px-3 py-1 ${SWIPE_AWAY_CLASS} ${leaving ? SWIPE_LEAVING_CLASS : ''}`}
+    >
+      <span aria-hidden="true" data-swipe-hint className={SWIPE_HINT_CLASS} />
       <button type="button" onClick={() => oneTap('resume-offer', onResume)} className="inline-flex min-h-11 min-w-0 items-center gap-1 rounded-lg px-2 chrome-text font-medium text-accent active:bg-line">
         <span aria-hidden="true">▶</span>
         <span className="truncate">Resume · {kept.label}</span>

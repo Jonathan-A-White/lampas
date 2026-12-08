@@ -1,7 +1,7 @@
 // tests/unit/chapter-place.test.tsx — the Reader's own Play (a chapter read aloud) keeps where he stopped across leaving the screen (mw-5r3p30.1239), the way Play all
 // does (src/speech/passagePlace.ts, mw-5r3p30.1236): opening the chapter again offers 'Resume · John 1:3' and goes on from that verse. The engine is the honest fake on a manual clock.
 import { readFileSync } from 'node:fs';
-import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Chapter } from '../../src/data/chapter';
@@ -101,27 +101,79 @@ describe('the offer', () => {
   });
 });
 
-describe('a swipe up puts the Resume bar away (mw-fnvjof.17.390)', () => {
+describe('a swipe up forgets the Resume bar’s place for good (mw-fnvjof.17.399)', () => {
   const KEPT = { heading: 'John 1', verse: 3, label: 'John 1:3' };
-  const offer = () => <ResumeOffer kept={KEPT} onResume={vi.fn()} onStart={vi.fn()} />;
+  const offer = (onForget?: () => void) => <ResumeOffer kept={KEPT} onResume={vi.fn()} onStart={vi.fn()} onForget={onForget} />;
+  const bar = () => screen.getByRole('group', { name: 'Where you left off' });
+  const gone = () => waitFor(() => expect(screen.queryByRole('group', { name: 'Where you left off' })).toBeNull());
 
-  it('the bar is gone, the place for the chapter is still saved, and reopening the chapter draws it again', () => {
+  /** Leaves the chapter at verse 3 and returns the hook of its next opening. */
+  function leftAtThree() {
     const first = open();
     act(() => first.result.current.readFrom(1, true, false));
     readUntil(3);
     act(() => first.unmount());
     stopReading();
-    const again = open();
-    const kept = again.result.current.kept;
-    expect(kept).toMatchObject({ verse: 3 });
-    const shown = render(<ResumeOffer kept={kept!} onResume={vi.fn()} onStart={vi.fn()} />);
-    swipeUp(screen.getByRole('group', { name: 'Where you left off' }));
-    expect(screen.queryByRole('group', { name: 'Where you left off' })).toBeNull();
-    expect(getPlace(chapterKey('jhn', 1))).toMatchObject({ verse: 3, label: 'John 1:3' });
+    return open();
+  }
+
+  it('the bar goes and the chapter’s place is cleared; reopening the chapter shows no Resume bar (AC 1)', async () => {
+    const again = leftAtThree();
+    expect(again.result.current.kept).toMatchObject({ verse: 3 });
+    const shown = render(<ResumeOffer kept={again.result.current.kept!} onResume={vi.fn()} onStart={vi.fn()} onForget={again.result.current.forgetKept} />);
+    swipeUp(bar());
+    await gone();
+    expect(getPlace(chapterKey('jhn', 1))).toBeNull();
     shown.unmount();
-    // the next opening of the chapter
-    render(<ResumeOffer kept={open().result.current.kept!} onResume={vi.fn()} onStart={vi.fn()} />);
-    expect(screen.getByRole('button', { name: /Resume · John 1:3/ })).toBeInTheDocument();
+    // the next opening of the chapter: nothing kept, so the Reader draws no bar
+    expect(open().result.current.kept).toBeNull();
+  });
+
+  it('listening in the chapter again saves a new place, and the bar returns (AC 2)', async () => {
+    const again = leftAtThree();
+    const shown = render(<ResumeOffer kept={again.result.current.kept!} onResume={vi.fn()} onStart={vi.fn()} onForget={again.result.current.forgetKept} />);
+    swipeUp(bar());
+    await gone();
+    shown.unmount();
+    expect(getPlace(chapterKey('jhn', 1))).toBeNull();
+    const next = open();
+    act(() => next.result.current.readFrom(1, true, false));
+    readUntil(4);
+    act(() => next.unmount());
+    stopReading();
+    const kept = open().result.current.kept;
+    expect(kept).toMatchObject({ verse: 4, label: 'John 1:4' });
+    render(<ResumeOffer kept={kept!} onResume={vi.fn()} onStart={vi.fn()} />);
+    expect(screen.getByRole('button', { name: /Resume · John 1:4/ })).toBeInTheDocument();
+  });
+
+  it('the place is forgotten once the bar has gone, not before: the bar slides up and fades first (AC 8)', async () => {
+    const forget = vi.fn();
+    render(offer(forget));
+    expect(bar()).not.toHaveAttribute('data-leaving');
+    swipeUp(bar());
+    expect(bar()).toHaveAttribute('data-leaving');
+    expect(bar().className).toContain('opacity-0');
+    expect(bar().className).toContain('-translate-y-4');
+    expect(forget).not.toHaveBeenCalled();
+    await gone();
+    expect(forget).toHaveBeenCalledTimes(1);
+  });
+
+  it('under prefers-reduced-motion the bar goes at once, with no motion class (AC 8)', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce'), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    const forget = vi.fn();
+    render(offer(forget));
+    swipeUp(bar());
+    expect(screen.queryByRole('group', { name: 'Where you left off' })).toBeNull();
+    expect(forget).toHaveBeenCalledTimes(1);
+  });
+
+  it('the bar carries a grab handle, the hint that it can be swiped away (AC 7)', () => {
+    render(offer());
+    const hint = bar().querySelector('[data-swipe-hint]');
+    expect(hint).not.toBeNull();
+    expect(hint).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('a swipe that is short, sideways, down or too slow does not put it away', () => {
