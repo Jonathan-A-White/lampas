@@ -1128,6 +1128,28 @@ describe('the listing offers the reading the form has: neuter plural nominative,
     expect(listed('ὄνομα', [cand('ὄνομα', 'N-NSN'), cand('ὄνομα', 'N-ASN')])).not.toContain(nfc('ὄνομα N-GSN'));
   });
 
+  it('gives an indeclinable noun the plural cases of the genders it has a plural in: μεχωνώθ (1Ki.7:24#25, ταῖς δέκα μεχωνώθ) is also N-DPF (mw-u2w5klk.705)', () => {
+    const got = listed('μεχωνώθ', [cand('μεχωνώθ', 'N-GSF'), cand('μεχωνώθ', 'N-DSF'), cand('μεχωνώθ', 'N-APF', { support: 2 }), cand('μεχωνώθ', 'N-GPF'), cand('μεχωνώθ', 'N-NPN')]);
+    for (const code of ['N-DPF', 'N-NPF', 'N-VPF', 'N-DPN', 'N-GPN', 'N-APN']) expect(got).toContain(nfc(`μεχωνώθ ${code}`));
+    // a gender the word has no plural in is not given one, and a noun with no genitive or dative of its lemma's form is not made indeclinable
+    expect(got).not.toContain(nfc('μεχωνώθ N-DPM'));
+    expect(listed('ὄνομα', [cand('ὄνομα', 'N-NSN'), cand('ὄνομα', 'N-ASN'), cand('ὄνομα', 'N-NPN')])).not.toContain(nfc('ὄνομα N-DPN'));
+  });
+
+  it('gives χερουβίμ, a Hebrew plural Swete spells -είν, every case of both numbers in the gender it has: τῶν χερουβείν N-GPN (1Ki.8:6#25), τοῦ χερουβείν N-GSN (1Ki.6:25#5)', () => {
+    for (const form of ['χερουβείν', 'χερουβεὶν', 'χερουβίμ']) {
+      const got = listed(form, [cand('χερουβίμ', 'N-NPN', { support: 1 }), cand('χερουβίμ', 'N-APN'), cand('χερουβίμ', 'N-VPN')]);
+      for (const code of ['N-GPN', 'N-DPN', 'N-GSN', 'N-DSN', 'N-NSN', 'N-ASN', 'N-VSN']) expect(got).toContain(nfc(`χερουβίμ ${code}`));
+      expect(got.filter((c) => c === nfc('χερουβίμ N-NPN'))).toHaveLength(1);
+      // the masculine and feminine are not offered where the word has only the neuter
+      expect(got).not.toContain(nfc('χερουβίμ N-GPM'));
+    }
+    // a masculine plural keeps its gender (Exo.25:19#29 N-GPM)
+    expect(listed('χερουβείν', [cand('χερουβίμ', 'N-NPM')])).toContain(nfc('χερουβίμ N-GPM'));
+    // a lemma in -ιμ is not made indeclinable where the form is not its spelling
+    expect(listed('κλίμακες', [cand('κλίμαξ', 'N-NPF'), cand('σεραφίμ', 'N-NPN')])).not.toContain(nfc('σεραφίμ N-GPN'));
+  });
+
   it('offers a neuter in -ον that TBESG heads with -ος under its own lemma, beside the lemma in -ος a choice may name: κεφάλαιον N-NSN (Dan.11:41#20)', () => {
     const got = listed('κεφάλαιον', [cand('κεφάλαιος', 'N-NSN'), cand('κεφάλαιος', 'N-ASN'), cand('κεφάλαιος', 'N-VSN')]);
     expect(got).toContain(nfc('κεφάλαιον N-NSN'));

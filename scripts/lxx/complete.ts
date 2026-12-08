@@ -93,6 +93,7 @@ const SHORT_PRONOUNS: ReadonlyMap<string, readonly [string, string]> = new Map<s
 export const VIA_NEUTER_PLURAL ='the neuter plural nominative beside the accusative: the same form';
 export const VIA_NEUTER_PLURAL_PRONOUN = 'the interrogative or indefinite pronoun in the neuter plural: τίνα and τινά are its nominative and accusative as well as the masculine and feminine accusative singular';
 export const VIA_INDECLINABLE = 'an indeclinable noun: the same form in every case';
+export const VIA_INDECLINABLE_PLURAL = 'an indeclinable noun: the same form in every case of the plural too, in the genders it has a plural in, and a Hebrew plural in -ίμ (χερουβίμ) in the singular too';
 export const VIA_NEUTER_ON = 'a neuter in -ον that TBESG heads with -ος: the neuter is the lemma in -ον';
 export const VIA_TWO_ENDING = 'the feminine of an adjective with two endings: the masculine form';
 export const VIA_OTHER_CASE = 'the same letters in the other case: Swete prints this lemma in the case the lexicon and the rules do not have';
@@ -1752,6 +1753,24 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   const doesNotDecline = same.filter((c) => /^N-[GD]/.test(c.morph) && !(c.morph === 'N-GSM' && /ασ$/.test(bareOf(c.lemma))));
   for (const c of doesNotDecline) {
     for (const k of 'NGDAV') if (!owned(c.lemma, `N-${k}S${c.morph.slice(-1)}`)) out.push(beside(c.lemma, `N-${k}S${c.morph.slice(-1)}`, VIA_INDECLINABLE));
+  }
+  // and its plural, in each gender it has a plural reading of (story mw-u2w5klk.705: ταῖς δέκα μεχωνώθ, N-DPF, had the plural's nominative, genitive and accusative from the New Testament and no dative)
+  for (const lemma of new Set(doesNotDecline.map((c) => c.lemma))) {
+    for (const g of new Set(out.filter((c) => c.lemma === lemma && /^N-[NGDAV]P[MFN]$/.test(c.morph)).map((c) => c.morph.slice(-1)))) {
+      for (const k of 'NGDAV') if (!owned(lemma, `N-${k}P${g}`)) out.push(beside(lemma, `N-${k}P${g}`, VIA_INDECLINABLE_PLURAL));
+    }
+  }
+  // a Hebrew plural in -ίμ that Swete spells -είν or -ίν (χερουβίμ: 1Ki.8:6#25 τῶν χερουβείν, N-GPN; 1Ki.6:25#5 τοῦ χερουβείν, N-GSN, a cherub alone): the New Testament has it in the nominative and accusative of one gender, and the word is the same in
+  // every case of both numbers
+  {
+    const spelled = (s: string): string => bareOf(s).replaceAll('ει', 'ι');
+    const heard = spelled(form);
+    for (const c of [...out]) {
+      if (!/^N-[NAV]P[MFN]$/.test(c.morph) || !/ιμ$/.test(bareOf(c.lemma)) || isCapital(c.lemma)) continue;
+      const own = spelled(c.lemma);
+      if (heard !== own && heard !== `${own.slice(0, -1)}ν`) continue;
+      for (const number of 'SP') for (const k of 'NGDAV') if (!owned(c.lemma, `N-${k}${number}${c.morph.slice(-1)}`)) out.push(beside(c.lemma, `N-${k}${number}${c.morph.slice(-1)}`, VIA_INDECLINABLE_PLURAL));
+    }
   }
   // the neuter TBESG heads with -ος (κεφάλαιος G:N-N, `-αιον, τό`; ἐφόδιος, ἐξόδιος): the form in -ον is also the lemma in -ον, beside the lemma in -ος (a choice that names it, as the rows of Deuteronomy do, still finds it)
   if (parser) {
