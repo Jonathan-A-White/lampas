@@ -567,6 +567,8 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
  * mw-u2w5klk.569: Jer 2:37 (Swete's 2:36 holds Brenton's 2:36 and 2:37).
  * mw-u2w5klk.591: Job 10:22 (Swete's 10:21 holds Brenton's 10:21 and 10:22).
  * mw-u2w5klk.552: Pro 24:23-34, 30 and 31 (Brenton numbers them as the Hebrew does, in the Greek's order) are SUPPLEMENT_ROWS' English runs again, with LXX2012's Brenton cell.
+ * mw-u2w5klk.663, 1 Kings read against Swete's verses (LXX2012_SPLITS cuts the verses' unnumbered paragraphs off): Brenton's 3:1 holds the Greek 2:35a-46, its 4:34 ends with Swete's 4:31-33, its 7:1-12 are empty and its 7:13-51 are Swete's 7:1-37 (the
+ *   paragraphs after 7:51 his 7:38-50), its 10:22 holds Swete's 10:22-25 and its 10:23-29 are Swete's 10:26-33; Swete's 8:12-13 have no word under them (his 8:53 holds that Greek), so Brenton's 8 stays on its own numbers.
  * mw-u2w5klk.349.150, read against Swete's verses:
  * - Obad 1: LXX2012's 1:2 ('Arise you, and let us rise up against her to war') is the end of the Greek 1 (Ἀνάστητε ... εἰς πόλεμον), and its 1:3 holds the Greek 2 ('Behold, I have made you small ...') and 3 ('The pride of your heart ...'); both have 21 verses, so its 4-21 are the Greek 4-21.
  */
@@ -667,14 +669,15 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Hag.2:2', 'Hag.2:1'],
   ['Hag.2:3-24', 'Hag.2:2-23'],
   // mw-u2w5klk.607: Brenton's 1 Kings 4 to 6 keep the Hebrew's numbers where Swete's 33, 17 and 34 verses follow the Greek (SWETE_GREEK_CELLS, SWETE_GREEK_ROWS), and the table has no Brenton column for these sections. Read against Brenton's USFM and Swete's verses:
-  // 4:17-19 are Swete 4:19, 4:17, 4:18 and the USFM range 4:24-28 (the English 4:24) is Swete 4:24, so 4:29-34 are Swete 4:25-30 (Swete's 4:31-33, 'Solomon took Pharao's daughter', end Brenton's 4:34 as unnumbered text);
+  // 4:17-19 are Swete 4:19, 4:17, 4:18 and the USFM range 4:24-28 (the English 4:24) is Swete 4:24, so 4:29-33 are Swete 4:25-29 and 4:34 Swete 4:30-33 (Swete's 4:31-33, 'Solomon took Pharao's daughter', end Brenton's 4:34 as unnumbered text: mw-u2w5klk.663's LXX2012_SPLITS cut its three sentences off it);
   // 5:17 (the Alexandrian addition) is Swete 6:2 and 5:18 Swete 5:17; 6:1 holds Swete 6:1-5 (its unnumbered paragraphs 17) and 18) are the English 5:17-18 and 6:37-38); 6:2-9 are Swete 6:6-14 (6:3 holds 6:7-8, 'and he built the house and finished it'),
   // the USFM verse 6:10-14 is Swete 6:15 and 6:15-36 follow the English numbers of SWETE_GREEK_ROWS (6:17-18, 6:21-22 and 6:31-33 are USFM ranges, 6:31 holding 6:30 and 6:32-33 Swete's 6:31)
   ['1Ki.4:17', '1Ki.4:19'],
   ['1Ki.4:18', '1Ki.4:17'],
   ['1Ki.4:19', '1Ki.4:18'],
   ['1Ki.4:24-28', '1Ki.4:24'],
-  ['1Ki.4:29-34', '1Ki.4:25-30'],
+  ['1Ki.4:29-33', '1Ki.4:25-29'],
+  ['1Ki.4:34', '1Ki.4:30-33'],
   ['1Ki.5:17', '1Ki.6:2'],
   ['1Ki.5:18', '1Ki.5:17'],
   ['1Ki.6:1', '1Ki.6:1-5'],
@@ -694,6 +697,29 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['1Ki.6:34', '1Ki.6:32'],
   ['1Ki.6:35', '1Ki.6:33'],
   ['1Ki.6:36', '1Ki.6:34'],
+  // mw-u2w5klk.663: Brenton's 3:1 holds the Greek 2:35a-46 (LXX2012_SPLITS cuts the sentences of 2:36-46 off it); his 7:1-12 are empty and his 7:13-51 are Swete's 7:1-37, the unnumbered paragraphs after 7:51 his 7:38-50 (LXX2012_SPLITS); his 10:22 holds Swete's 10:22-25
+  // and his 10:23-29 are Swete's 10:26-33. Brenton's 4:34 is Swete's 4:30-33 (the .607 rows above; LXX2012_SPLITS cuts the three sentences of 4:31-33 off it).
+  ['1Ki.3:1', '1Ki.2:35-46'],
+  ['1Ki.7:1-12', 'NoVerse'],
+  ['1Ki.7:13-17', '1Ki.7:1-5'],
+  ['1Ki.7:18', '1Ki.7:6-7'],
+  ['1Ki.7:19', '1Ki.7:8'],
+  ['1Ki.7:20-22', '1Ki.7:9'],
+  ['1Ki.7:23', '1Ki.7:10'],
+  ['1Ki.7:24', '1Ki.7:11'],
+  ['1Ki.7:25', '1Ki.7:13'],
+  ['1Ki.7:26', '1Ki.7:12'],
+  ['1Ki.7:27-30', '1Ki.7:14-17'],
+  ['1Ki.7:31-32', '1Ki.7:18'],
+  ['1Ki.7:33-44', '1Ki.7:19-30'],
+  ['1Ki.7:45', '1Ki.7:31'],
+  ['1Ki.7:47', '1Ki.7:32-33'],
+  ['1Ki.7:48-50', '1Ki.7:34-36'],
+  ['1Ki.7:51', '1Ki.7:37-50'],
+  ['1Ki.10:22', '1Ki.10:22-25'],
+  ['1Ki.10:23-25', '1Ki.10:26-28'],
+  ['1Ki.10:26', '1Ki.10:29-30'],
+  ['1Ki.10:27-29', '1Ki.10:31-33'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
@@ -777,6 +803,48 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'gen 44:5', head: 'Why have you⌃ stolen my silver cup?', greek: 'gen 44:4' },
   { usfm: 'gen 46:13', head: 'And the sons of Phares were Esron, and Jemuel.', greek: 'gen 46:12' },
   { usfm: 'gen 49:2', head: 'Assemble yourselves, that I may tell you what shall happen to you in the last days.', greek: 'gen 49:1' },
+  // mw-u2w5klk.663 (1 Kings, each read against Swete's verses; each row cuts the end of the verse, so they run from the last sentence back):
+  // Brenton's 3:1 holds, after its own first sentences (Swete's 2:35), the Greek's 2:35a-46 as unnumbered paragraphs: its \vp 36) to 45) are Swete's 2:36-45, 46) and the paragraphs after it ('And king Solomon was very prudent', 'And these were the princes',
+  // 'And Solomon had forty thousand brood mares') Swete's 2:46.
+  { usfm: '1ki 3:1', tail: 'And Solomon had forty thousand brood mares for his chariots, and twelve thousand horses. And he reigned over all the kings from the river and to the land of the Philistines, and to the borders of Egypt: so Solomon the son of David reigned over Israel and Juda in Jerusalem.', greek: '1ki 2:46' },
+  { usfm: '1ki 3:1', tail: 'And these were the princes of Solomon; Azariu son of Sadoc the priest, and Orniu son of Nathan chief of the officers, and he went to his house; and Suba the scribe, and Basa son of Achithalam recorder, and Abi son of Joab commander-in-chief, and Achire son of Edrai was over the levies, and Banaeas son of Jodae over the household and over the brick work, and Cachur the son of Nathan was counsellor.', greek: '1ki 2:46' },
+  { usfm: '1ki 3:1', tail: 'And king Solomon was very prudent and wise: and Juda and Israel were very many, as the sand which is by the sea for multitude, eating, and drinking, and rejoicing: and Solomon was chief in all the kingdoms, and they brought gifts, and served Solomon all the days of his life. And Solomon began to open the domains of Libanus, and he built Thermae in the wilderness. And this was the daily provision of Solomon, thirty measures of fine flour, and sixty measures of ground meal, ten choice calves, and twenty oxen from the pastures, and one hundred sheep, besides stags, and does, and choice fed birds. For he ruled in all the country on this side the river, from Raphi to Gaza, over all the kings on this side the river: and he was at peace on all sides round about; and Juda and Israel lived safely, every one under his vine and under his fig tree, eating and drinand feasting, from Dan even to Bersabee, all the days of Solomon.', greek: '1ki 2:46' },
+  { usfm: '1ki 3:1', tail: 'And Solomon commanded Banaeas the son of Jodae, and he went forth and killed him.', greek: '1ki 2:46' },
+  { usfm: '1ki 3:1', tail: 'And king Solomon is blessed, and the throne of David shall be established before the Lord for ever.', greek: '1ki 2:45' },
+  { usfm: '1ki 3:1', tail: 'And the king said to Semei, You know all your mischief which your heart knows, which you did to David my father: and the Lord has recompensed your mischief on your own head.', greek: '1ki 2:44' },
+  { usfm: '1ki 3:1', tail: 'And why have you not kept the oath of the Lord, and the commandment which I commanded you?', greek: '1ki 2:43' },
+  { usfm: '1ki 3:1', tail: 'And the king sent and called Semei, and said to him, Did I not adjure you by the Lord, and testify to you, saying, In whatever day you shall go out of Jerusalem, and go to the right or left, know certainly that you shall assuredly die?', greek: '1ki 2:42' },
+  { usfm: '1ki 3:1', tail: 'And it was told Solomon, saying, Semei is gone out of Jerusalem to Geth, and has brought back his servants.', greek: '1ki 2:41' },
+  { usfm: '1ki 3:1', tail: 'And Semei rose up, and saddled his ass, and went to Geth to Anchus to seek out his servants: and Semei went, and brought his servants out of Geth.', greek: '1ki 2:40' },
+  { usfm: '1ki 3:1', tail: 'And it came to pass after the three years, that two servants of Semei ran away to Anchus son of Maacha king of Geth: and it was told Semei, saying, Behold, your servants are in Geth.', greek: '1ki 2:39' },
+  { usfm: '1ki 3:1', tail: 'And Semei said to the king, Good is the word that you have spoken, my lord O king: thus will your servant do. And Semei lived in Jerusalem three years.', greek: '1ki 2:38' },
+  { usfm: '1ki 3:1', tail: 'And it shall come to pass in the day that you shall go forth and cross over the brook Kedron, know assuredly that you shall certainly die: your blood shall be upon your head. And the king caused him to swear in that day.', greek: '1ki 2:37' },
+  { usfm: '1ki 3:1', tail: 'And the king called Semei, and said to him, Build you a house in Jerusalem, and dwell there, and you shall not go out thence any whither.', greek: '1ki 2:36' },
+  // 4:34 ends with three sentences that are Swete's 4:31 (Pharao's daughter), 4:32 (Pharao took Gazer) and 4:33 (Solomon rebuilt Gazer).
+  { usfm: '1ki 4:34', tail: 'and Solomon rebuilt Gazer.', greek: '1ki 4:33' },
+  { usfm: '1ki 4:34', tail: 'Then went up Pharao the king of Egypt, and took Gazer, and burnt it and the Chananite dwelling in Mergab; and Pharao gave them as a dowry to his daughter the wife of Solomon:', greek: '1ki 4:32' },
+  { usfm: '1ki 4:34', tail: 'And Solomon took to himself the daughter of Pharao to wife, and brought her into the city of David until he had finished the house of the Lord, and his own house, and the wall of Jerusalem.', greek: '1ki 4:31' },
+  // 7:18 ends with the setting up of the two pillars (Swete's 7:7); 7:47 ends with 'In the country round about Jordan' (his 7:33); 7:51 holds Swete's 7:37 and, as its unnumbered paragraphs \vp 1) to 12), his 7:38-50.
+  { usfm: '1ki 7:18', tail: 'And he set up the pillars of the porch of the temple: and he set up the one pillar, and called its name Jachum: and he set up the second pillar, and called its name Boloz.', greek: '1ki 7:7' },
+  { usfm: '1ki 7:47', tail: 'In the country round about Jordan did he cast them, in the clay land between Socchoth and Sira.', greek: '1ki 7:33' },
+  { usfm: '1ki 7:51', tail: 'and Solomon finished all his house.', greek: '1ki 7:50' },
+  { usfm: '1ki 7:51', tail: 'There were three rows of hewn stones round about the great hall, and a row of sculptured cedar:', greek: '1ki 7:49' },
+  { usfm: '1ki 7:51', tail: 'And above with costly stones, according to the measure of hewn stones, and with cedars.', greek: '1ki 7:48' },
+  { usfm: '1ki 7:51', tail: 'founded with large costly stones, stones of ten cubits and eight cubits long.', greek: '1ki 7:47' },
+  { usfm: '1ki 7:51', tail: 'All these were of costly stones, sculptured at intervals within even from the foundation even to the top, and outward to the great court,', greek: '1ki 7:46' },
+  { usfm: '1ki 7:51', tail: 'And their house where he would dwell, had one court communicating with these according to this work; and he built the house for the daughter of Pharao whom Solomon had taken, according to this porch.', greek: '1ki 7:45' },
+  { usfm: '1ki 7:51', tail: 'And there was the Porch of seats where he would judge, the porch of judgment.', greek: '1ki 7:44' },
+  { usfm: '1ki 7:51', tail: 'And he made the porch of the pillars, they were fifty cubits long and fifty broad, the porch joining them in front; and the other pillars and the thick beam were in front of the house by the porches.', greek: '1ki 7:43' },
+  { usfm: '1ki 7:51', tail: 'And all the doors and spaces formed like chambers were square, and from door to door was a correspondence in three rows.', greek: '1ki 7:42' },
+  { usfm: '1ki 7:51', tail: 'and there were three chambers, and space against space in three rows.', greek: '1ki 7:41' },
+  { usfm: '1ki 7:51', tail: 'And he formed the house with chambers above on the sides of the pillars, and the number of the pillars was each row forty and five,', greek: '1ki 7:40' },
+  { usfm: '1ki 7:51', tail: 'And he built the house with the wood of Libanus; its length was one hundred cubits, and its breadth was fifty cubits, and its height was of thirty cubits, and it was made with three rows of cedar pillars, and the pillars had side-pieces of cedar.', greek: '1ki 7:39' },
+  { usfm: '1ki 7:51', tail: 'And Solomon built a house for himself in thirteen years.', greek: '1ki 7:38' },
+  // 10:22 holds Swete's 10:22 and, from 'This was the arrangement of the provision', his 10:23-25; 10:26 ends with 'and he ruled over all the kings from the river' (his 10:30).
+  { usfm: '1ki 10:22', tail: 'But of the children of Israel Solomon made nothing; for they were the warriors, and his servants and rulers, and captains of the third order, and the captains of his chariots, and his horsemen.', greek: '1ki 10:25' },
+  { usfm: '1ki 10:22', tail: 'and the fortification of Solomon which he purposed to build in Jerusalem and in all the land, so that none of the people should rule over him that was left of the Chettite and the Amorite, and the Pherezite, and the Chananite, and the Evite, and the Jebusite, and the Gergesite, who were not of the children of Israel, their descendants who had been left with him in the land, whom the children of Israel could not utterly destroy; and Solomon made them tributaries until this day.', greek: '1ki 10:24' },
+  { usfm: '1ki 10:22', tail: 'This was the arrangement of the provision which king Solomon fetched to build the house of the Lord, and the house of the king, and the wall of Jerusalem, and the citadel; to fortify the city of David, and Assur, and Magdal, and Gazer, and Baethoron the upper, and Jethermath, and all the cities of the chariots, and all the cities of the horsemen,', greek: '1ki 10:23' },
+  { usfm: '1ki 10:26', tail: 'and he ruled over all the kings from the river to the land of the Philistines, and to the borders of Egypt.', greek: '1ki 10:30' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */
