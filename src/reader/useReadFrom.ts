@@ -162,6 +162,8 @@ export function useReadFrom(book: string, chapterN: number, chapter: Chapter | n
     clearPlace(chapterKey(book, chapterN));
     readFrom(1, true);
   }, [readFrom, book, chapterN]);
+  // a swipe away of the Resume bar: the chapter's place is forgotten for good (mw-fnvjof.17.399); listening here again saves a new one
+  const forgetKept = useCallback(() => clearPlace(chapterKey(book, chapterN)), [book, chapterN]);
   const listenedView = useListenCompleted() === viewKey && viewKey !== null;
-  return { plan, readFrom, listenTo, listenVerse, listenedView, kept, resumeKept, fromTheStart };
+  return { plan, readFrom, listenTo, listenVerse, listenedView, kept, resumeKept, fromTheStart, forgetKept };
 }

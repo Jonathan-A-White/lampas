@@ -166,6 +166,7 @@ describe('Play resumes where he stopped (mw-5r3p30.1236)', () => {
     savePlace(refKey('Hebrews 7:1-3'), HEB);
     const card = await openCard('Heb 7:1-3', 'Heb 7:1-3', 'Hebrews 7:1-3');
     swipeUp(await within(card).findByRole('button', { name: 'Resume · Hebrews 7:2' }));
+    expect(await within(card).findByRole('button', { name: 'Play' })).toBeInTheDocument();
     expect(within(card).queryByRole('button', { name: /Resume/ })).toBeNull();
     expect(within(card).queryByRole('button', { name: 'From the start' })).toBeNull();
     expect(within(card).getByRole('button', { name: 'Play' })).toBeInTheDocument();

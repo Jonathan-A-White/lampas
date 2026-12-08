@@ -194,16 +194,51 @@ describe('Play all resumes where he stopped (mw-5r3p30.1236)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
   });
 
-  it('a swipe up on the Resume row puts it away: Play all is left and the place is still kept (mw-fnvjof.17.390)', async () => {
+  it('a swipe up on the Resume row forgets the list’s place for good: the row slides up, then Play all is left (mw-fnvjof.17.399)', async () => {
     const list = await createVerseList('Refuge', ['Rom.8.1', 'Heb.7.24-25'], 1);
     savePlace(listKey(list.id), HEB);
     render(<VerseListScreen id={list.id} />);
     const resume = await screen.findByRole('button', { name: 'Resume · Hebrews 7:25' });
+    // the hint that it can be swiped away
+    expect(resume.parentElement!.querySelector('[data-swipe-hint]')).not.toBeNull();
     swipeUp(resume.parentElement!);
+    // the exit: a class and a state while it goes, the place still kept until it has
+    expect(resume.parentElement).toHaveAttribute('data-leaving');
+    expect(resume.parentElement!.className).toContain('opacity-0');
+    expect(getPlace(listKey(list.id))).toMatchObject({ verse: 25 });
+    expect(await screen.findByRole('button', { name: 'Play all' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Resume/ })).toBeNull();
     expect(screen.queryByRole('button', { name: 'From the start' })).toBeNull();
+    expect(getPlace(listKey(list.id))).toBeNull();
+  });
+
+  it('under prefers-reduced-motion the Resume row goes at once, with no motion (mw-fnvjof.17.399)', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce'), media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    const list = await createVerseList('Refuge', ['Rom.8.1', 'Heb.7.24-25'], 1);
+    savePlace(listKey(list.id), HEB);
+    render(<VerseListScreen id={list.id} />);
+    swipeUp((await screen.findByRole('button', { name: 'Resume · Hebrews 7:25' })).parentElement!);
+    expect(screen.queryByRole('button', { name: /Resume/ })).toBeNull();
     expect(screen.getByRole('button', { name: 'Play all' })).toBeInTheDocument();
-    expect(getPlace(listKey(list.id))).toMatchObject({ verse: 25 });
+    expect(getPlace(listKey(list.id))).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it('listening to the list again after a swipe away saves a new place, and Resume returns (mw-fnvjof.17.399)', async () => {
+    const list = await createVerseList('Refuge', ['Rom.8.1', 'Heb.7.24-25'], 1);
+    savePlace(listKey(list.id), HEB);
+    const view = render(<VerseListScreen id={list.id} />);
+    swipeUp((await screen.findByRole('button', { name: 'Resume · Hebrews 7:25' })).parentElement!);
+    await screen.findByRole('button', { name: 'Play all' });
+    await userEvent.click(screen.getByRole('button', { name: 'Play all' }));
+    await listenUntil('Reading Hebrews 7:24-25 · 2 of 2');
+    await vi.waitFor(() => expect(getPlace(listKey(list.id))?.heading).toBe('Hebrews 7:24-25'), { timeout });
+    await vi.waitFor(() => expect(synth.speaking).toBe(true), { timeout });
+    act(() => synth.finish());
+    await vi.waitFor(() => expect(getPlace(listKey(list.id))?.verse).toBe(24), { timeout });
+    view.unmount();
+    render(<VerseListScreen id={list.id} />);
+    expect(await screen.findByRole('button', { name: 'Resume · Hebrews 7:24' })).toBeInTheDocument();
   });
 
   it("'From the start' starts at the first reference and clears the place", async () => {
