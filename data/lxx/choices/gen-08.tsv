@@ -357,7 +357,7 @@ Gen.34:11#18	R-ASN	ὅς, ἥ		0.80
 Gen.34:12#1	V-AAM-2P	πληθύνω		0.80	
 Gen.34:12#12	V-FAI-2P	δίδωμι		0.80	
 Gen.34:12#14	T-ASF	ὁ		0.80	
-Gen.34:12#15	N-ASF	παῖς		0.80	
+Gen.34:12#15	N-ASF	παῖς	guess	0.40	guess: the model chose outside the candidates
 Gen.34:13#5	N-GSM	Ἰακώβ		0.80	
 Gen.34:13#6	T-DSM	ὁ		0.80	
 Gen.34:13#7	N-DSF	Συχέμ	unsure	0.50	model: unsure
