@@ -1,7 +1,10 @@
 // tests/support/lxx-real-data.ts: when the gate runs the Septuagint tests that read the real, git-ignored sources, and the one line it prints (story mw-cv2w9um).
-import { describe, expect, it } from 'vitest';
-import { decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, WATCHED } from '../support/lxx-real-data';
-import { readdirSync, readFileSync } from 'node:fs';
+import { afterAll, describe, expect, it } from 'vitest';
+import { decideLxxRealData, type LxxProbe, lxxRawData, lxxRawFile, mappingDir, realProbe, WATCHED } from '../support/lxx-real-data';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { TVTMS_RAW } from '../../scripts/data/tvtms';
 
 const SRC = '/laptop/lampas';
 const CWD = '/work/tree';
@@ -93,5 +96,54 @@ describe('the tests that need the pinned raw sources alone, Psalms and Isaiah wi
     const rawOnly = [`${CWD}/data/raw/lxx`];
     expect(asked({ have: rawOnly })).toEqual({ run: true, rawDir: `${CWD}/data/raw/lxx` });
     expect(asked({ have: rawOnly, env: { LAMPAS_LXX_REAL: 'skip' } }).run).toBe(false);
+  });
+});
+
+// mw-fnvjof.17.403: batch 914 on cloud1 had a data/raw/lxx that existed without lxx/eng-lxx2012 or lxx/tvtms.txt, so lxxRawData said run and the tests that read those files failed with ENOENT instead of skipping
+describe('a raw directory that exists but lacks a file a test reads (mw-fnvjof.17.403)', () => {
+  const EXISTS = 'lxx/eng-lxx2012';
+  const made: string[] = [];
+  const checkout = (files: string[]): string => {
+    const dir = mkdtempSync(join(tmpdir(), 'lampas-lxx-raw-partial-'));
+    made.push(dir);
+    mkdirSync(join(dir, 'data/raw/lxx'), { recursive: true });
+    for (const f of files) {
+      mkdirSync(dirname(join(dir, 'data/raw/lxx', f)), { recursive: true });
+      writeFileSync(join(dir, 'data/raw/lxx', f), 'x');
+    }
+    return dir;
+  };
+  // the real probe, but with no Laptop checkout to lend its sources, so the temp dir's own data/raw/lxx is the only one
+  const own = (dir: string, env: Record<string, string> = {}): LxxProbe => ({ ...realProbe(dir, env), source: join(dir, 'no-laptop') });
+  const ask = (dir: string, rel: string): string | undefined => {
+    const p = own(dir);
+    return lxxRawFile(rel, lxxRawData(decideLxxRealData(p), p), p);
+  };
+  afterAll(() => made.forEach((d) => rmSync(d, { recursive: true, force: true })));
+
+  it('still says run for the directory, which is why the tests failed', () => {
+    const dir = checkout([]);
+    const p = own(dir);
+    expect(lxxRawData(decideLxxRealData(p), p)).toEqual({ run: true, rawDir: join(dir, 'data/raw/lxx') });
+  });
+
+  it('reports the Brenton directory and the verse table absent, so the tests that read them skip', () => {
+    const dir = checkout([]);
+    expect(ask(dir, EXISTS)).toBeUndefined();
+    expect(ask(dir, TVTMS_RAW)).toBeUndefined();
+  });
+
+  it('gives the path of each file that is there, and only of it', () => {
+    const dir = checkout([`${EXISTS}/00-GENgen.usfm`, TVTMS_RAW]);
+    expect(ask(dir, EXISTS)).toBe(join(dir, 'data/raw/lxx', EXISTS));
+    expect(ask(dir, TVTMS_RAW)).toBe(join(dir, 'data/raw/lxx', TVTMS_RAW));
+    expect(existsSync(join(dir, 'data/raw/lxx/lxx/other'))).toBe(false);
+    expect(ask(dir, 'lxx/other')).toBeUndefined();
+  });
+
+  it('gives nothing when the run is skipped, whatever is on the disk', () => {
+    const dir = checkout([TVTMS_RAW]);
+    const p = own(dir, { LAMPAS_LXX_REAL: 'skip' });
+    expect(lxxRawFile(TVTMS_RAW, lxxRawData(decideLxxRealData(p), p), p)).toBeUndefined();
   });
 });

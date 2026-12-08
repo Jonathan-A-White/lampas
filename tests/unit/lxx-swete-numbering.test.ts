@@ -14,7 +14,7 @@ import { buildLxxBook, englishByGreekVerse, lampasRefs, type LampasVerses } from
 import { parseUsfm, usfmFileOf } from '../../scripts/data/lxx2012';
 import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, pinnedPath } from '../../scripts/lxx/sources';
 import { sweteVerses, verseSetGaps } from '../../scripts/lxx/versesets';
-import { lxxRawData } from '../support/lxx-real-data';
+import { lxxRawFile } from '../support/lxx-real-data';
 import { chapterFingerprint } from '../../scripts/data/chapterWriter';
 import type { SweteWord } from '../../scripts/lxx/swete';
 
@@ -1338,8 +1338,12 @@ describe("Brenton's 1 Kings 2, 4, 7 and 10 stand at the Swete verses their words
 // mw-u2w5klk.663: the verse-set sweep of the whole of Brenton's 1 Kings against Swete's (scripts/lxx/versesets.ts, the real files). Before the rows it found, in chapters 2-10: 1ki 2 Swete 36-46 with no English, 1ki 3 Brenton 3:1 at Swete's 3:1 (no word), 1ki 4 Swete 31-33 with no English,
 // 1ki 7 Brenton 7:51 where Swete has no verse and Swete 46 with no English, 1ki 10 Swete 30-33 with no English; after them no Swete verse with words lacks English and no Brenton verse stands past a Swete chapter's end. What is left is Brenton's verses at Swete verses
 // his file numbers and puts no word under (the English stands at the number, the Greek is in the verse named): each is named with its reason.
-describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's 1 Kings finds no Swete verse without English and no Brenton verse past a Swete chapter's end (mw-u2w5klk.663)", () => {
-  const real = lxxRawData();
+// the raw files the sweep reads: a raw directory that lacks one skips it, not ENOENT (mw-fnvjof.17.403)
+const BRENTON_RAW = 'lxx/eng-lxx2012';
+const SWETE_VERSIFICATION_RAW = pinnedPath('', SWETE, SWETE_VERSIFICATION);
+const SWETE_WORDS_RAW = pinnedPath('', SWETE, SWETE_WORDS);
+const SWEEP_FILES = [BRENTON_RAW, SWETE_VERSIFICATION_RAW, SWETE_WORDS_RAW];
+describe.skipIf(!SWEEP_FILES.every((f) => lxxRawFile(f)))("the verse-set sweep of Brenton's 1 Kings finds no Swete verse without English and no Brenton verse past a Swete chapter's end (mw-u2w5klk.663)", () => {
   const NO_WORD: Readonly<Record<string, string>> = {
     '1ki 9': "Swete numbers 9:15-25 and puts no word under them: Brenton's 9:14-25 is one USFM range, and its words are Swete's 9:14",
     '1ki 11': "Swete numbers 11:23-25 and 11:39 and puts no word under them (the Greek 11:22 ends with Ader's return); Brenton has verses at them",
@@ -1351,8 +1355,8 @@ describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's 1 Kings fin
     '1ki 22': 'Swete numbers 22:47-50 and puts no word under them; Brenton has them as the Hebrew does',
   };
   it('lists no verse of Swete without English and no Brenton verse past the end of a chapter, and names each Brenton verse at a Swete verse with no word', () => {
-    const swete = sweteVerses(readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_VERSIFICATION), 'utf8'), readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_WORDS), 'utf8'));
-    const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, '1ki')!, 'utf8'));
+    const swete = sweteVerses(readFileSync(lxxRawFile(SWETE_VERSIFICATION_RAW)!, 'utf8'), readFileSync(lxxRawFile(SWETE_WORDS_RAW)!, 'utf8'));
+    const book = parseUsfm(readFileSync(usfmFileOf(lxxRawFile(BRENTON_RAW)!, '1ki')!, 'utf8'));
     const gaps = verseSetGaps(book, buildMaps([]), swete);
     expect(gaps.flatMap((g) => g.noEnglish.map((v) => `${g.chapter}:${v}`))).toEqual([]);
     expect(gaps.flatMap((g) => g.noSuchVerse.map((v) => `${g.chapter}:${v}`))).toEqual([]);

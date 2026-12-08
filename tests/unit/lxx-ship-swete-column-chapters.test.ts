@@ -9,11 +9,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { runShip } from '../../scripts/lxx/ship';
-import { buildMaps, parseTvtms } from '../../scripts/data/tvtms';
+import { buildMaps, parseTvtms, TVTMS_RAW } from '../../scripts/data/tvtms';
 import { lampasRefs, type LampasVerses } from '../../scripts/data/lxxChapter';
 import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, readPinned } from '../../scripts/lxx/sources';
 import { bareOf, sweteTokens } from '../../scripts/lxx/swete';
-import { lxxRealData } from '../support/lxx-real-data';
+import { lxxRawFile, lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
 
@@ -35,7 +35,9 @@ const CASES: Case[] = [
 /** a shipped chapter is a Swete chapter: a verse is his number `n`, with the Lampas verse `ref` it stands at */
 interface ShippedVerse { n: number; ref: { book: string; chapter: number; verse: number }; g: Array<{ t: string }>; e: Array<{ t: string }> }
 
-const cached = real.run && CASES.every((c) => existsSync(morpheusCacheFile(real.morpheusDir, c.book.toLowerCase())));
+// the raw files this test reads itself, besides what the ship reads: a raw directory that lacks one skips it, not ENOENT (mw-fnvjof.17.403)
+const TABLE = lxxRawFile(TVTMS_RAW);
+const cached = real.run && !!TABLE && CASES.every((c) => existsSync(morpheusCacheFile(real.morpheusDir, c.book.toLowerCase())));
 
 describe.skipIf(!cached)('the shipped chapters of the sections Swete numbers by another column', () => {
   const dirs: string[] = [];
@@ -50,7 +52,7 @@ describe.skipIf(!cached)('the shipped chapters of the sections Swete numbers by 
     const tokens = sweteTokens(readPinned(real.rawDir, SWETE, SWETE_VERSIFICATION), readPinned(real.rawDir, SWETE, SWETE_WORDS));
     swete = new Map();
     for (const w of tokens.words) swete.set(w.verse, [...(swete.get(w.verse) ?? []), bareOf(w.form)]);
-    maps = buildMaps(parseTvtms(readFileSync(join(real.rawDir, 'tvtms.txt'), 'utf8')));
+    maps = buildMaps(parseTvtms(readFileSync(TABLE!, 'utf8')));
     const index = JSON.parse(readFileSync(join('public', 'data', 'index.json'), 'utf8')) as { books: Array<{ code: string; lang: string; verses: number[] }> };
     counts = Object.fromEntries(index.books.filter((b) => b.lang === 'hbo').map((b) => [b.code, b.verses]));
   }, 10 * HOOK_TIMEOUT_MS);

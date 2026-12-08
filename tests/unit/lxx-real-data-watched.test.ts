@@ -144,7 +144,7 @@ describe('what makes the gate run the real-data Septuagint tests', () => {
       .map((name) => `tests/unit/${name}`)
       // the helper's own test imports lxxRawData to give it a made-up probe: it reads no real data
       .filter((path) => path !== 'tests/unit/lxx-real-data.test.ts')
-      .filter((path) => isFile(path) && /^import \{[^}]*\b(?:lxxRealData|lxxRawData)\b[^}]*\} from '\.\.\/support\/lxx-real-data';/m.test(readFileSync(path, 'utf8')));
+      .filter((path) => isFile(path) && /^import \{[^}]*\b(?:lxxRealData|lxxRawData|lxxRawFile)\b[^}]*\} from '\.\.\/support\/lxx-real-data';/m.test(readFileSync(path, 'utf8')));
     expect(readers).toEqual(expect.arrayContaining(['tests/unit/lxx-unpaired.test.ts', 'tests/unit/lxx-align-choose-psa.test.ts']));
     expect(readers.filter((path) => !watched(path))).toEqual([]);
   });

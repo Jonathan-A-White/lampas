@@ -136,3 +136,14 @@ export function lxxRawData(real: LxxRealData = lxxRealData(), probe: LxxProbe = 
   const own = join(probe.cwd, 'data/raw/lxx');
   return probe.env.LAMPAS_LXX_REAL !== 'skip' && probe.exists(own) ? { run: true, rawDir: own } : { run: false, rawDir: '' };
 }
+
+/**
+ * The path of a file under the raw directory that a test reads (`lxx/eng-lxx2012`, TVTMS_RAW, a pinned Swete file), or undefined when the run is skipped or the file is not on the disk. lxxRawData says run for a data/raw/lxx
+ * that merely exists, and a partial one (fetched with --no-morpheus, or linked in by a landing) made the tests that read these files fail with ENOENT, not skip (mw-fnvjof.17.403, batch 914 on cloud1): a test that reads
+ * a file itself asks for it here, `describe.skipIf(!lxxRawFile(rel))`.
+ */
+export function lxxRawFile(rel: string, raw: Pick<LxxRealData, 'run' | 'rawDir'> = lxxRawData(), probe: LxxProbe = realProbe()): string | undefined {
+  if (!raw.run || !raw.rawDir) return undefined;
+  const path = join(raw.rawDir, rel);
+  return probe.exists(path) ? path : undefined;
+}

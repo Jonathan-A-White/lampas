@@ -3,10 +3,9 @@
 // Swete follows another column in places (Joel and Hosea, mw-u2w5klk.518; Job 16, Exo 36 and 39, mw-u2w5klk.529), and a Greek verse then maps to a Lampas verse that exists but is the wrong one:
 // no sweep for the ref `none` can see it, but the section's `TEST: If... X=Last` line for the Greek column, set against Swete's own last verse of the chapter, can.
 // The small cases run on a fixture; the last describe reads the real, git-ignored files (the table and Swete's versification) and is skipped, with the gate's line, where they are not on the disk.
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { lxxRawData } from '../support/lxx-real-data';
+import { lxxRawFile } from '../support/lxx-real-data';
 import { SWETE, SWETE_VERSIFICATION, pinnedPath } from '../../scripts/lxx/sources';
 import { TVTMS_RAW } from '../../scripts/data/tvtms';
 import { auditTvtms, renderAudit, sweteLastVerses, type Audit } from '../../scripts/data/tvtms-last-verse-audit';
@@ -116,15 +115,14 @@ describe('the audit of the Greek column against Swete', () => {
   });
 });
 
-const real = lxxRawData();
-describe.skipIf(!real.run)('the audit of the real table against the real Swete', () => {
+// the two raw files the audit reads: a raw directory that lacks one skips it, not ENOENT (mw-fnvjof.17.403)
+const SWETE_RAW = pinnedPath('', SWETE, SWETE_VERSIFICATION);
+const table = lxxRawFile(TVTMS_RAW);
+const swete = lxxRawFile(SWETE_RAW);
+describe.skipIf(!table || !swete)('the audit of the real table against the real Swete', () => {
   let audit: Audit;
   beforeAll(() => {
-    const table = join(real.rawDir, TVTMS_RAW);
-    const swete = pinnedPath(real.rawDir, SWETE, SWETE_VERSIFICATION);
-    expect(existsSync(table), table).toBe(true);
-    expect(existsSync(swete), swete).toBe(true);
-    audit = auditTvtms(readFileSync(table, 'utf8'), sweteLastVerses(readFileSync(swete, 'utf8')));
+    audit = auditTvtms(readFileSync(table!, 'utf8'), sweteLastVerses(readFileSync(swete!, 'utf8')));
   });
 
   it("still lists Joel and Hosea, the sections mw-u2w5klk.518 found by hand: the table's Greek column is Rahlfs', Swete's is the English numbering", () => {

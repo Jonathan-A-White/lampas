@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { carriedAsGreek, parseUsfm } from '../../scripts/data/lxx2012';
 import { LXX2012_SPLITS, TVTMS_RAW, buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
 import { usfmFileOf } from '../../scripts/data/lxx2012';
-import { lxxRawData } from '../support/lxx-real-data';
+import { lxxRawFile } from '../support/lxx-real-data';
 import { bookReport, formatLine, exists } from '../../scripts/lxx/english';
 import { sweteVerses, verseSetGaps, formatGap } from '../../scripts/lxx/versesets';
 import { lampasVerseNumbers, aloneNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
@@ -750,14 +750,17 @@ describe("LXX2012's Genesis 47:4 ends with the English of the Greek 47:5", () =>
   });
 });
 
+// Brenton's USFM directory under the raw sources: a raw directory that lacks it skips these tests, not ENOENT (mw-fnvjof.17.403)
+const BRENTON_RAW = 'lxx/eng-lxx2012';
+
 // mw-u2w5klk.349.208: the table is the one place a Brenton verse edge is named, so each row must fit the real text: englishByGreekVerse throws when a head, a tail or a mid is not in its verse, and stands each at a Greek verse
 // that exists in the Greek's own numbering (a row cannot send English to a verse of no chapter).
-describe.skipIf(!lxxRawData().run)('LXX2012_SPLITS against the real Brenton text (mw-u2w5klk.349.208)', () => {
-  const real = lxxRawData();
+describe.skipIf(!lxxRawFile(BRENTON_RAW))('LXX2012_SPLITS against the real Brenton text (mw-u2w5klk.349.208)', () => {
+  const brenton = lxxRawFile(BRENTON_RAW);
   const books = [...new Set(LXX2012_SPLITS.map((s) => s.usfm.slice(0, 3)))];
   for (const code of books) {
     it(`fits every row of ${code} and puts its words at the Greek verse the row names`, () => {
-      const file = usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, code)!;
+      const file = usfmFileOf(brenton!, code)!;
       const book = parseUsfm(readFileSync(file, 'utf8'));
       const { byGreek } = englishByGreekVerse(book, buildMaps([]));
       for (const row of LXX2012_SPLITS.filter((r) => r.usfm.startsWith(code))) {
@@ -787,12 +790,12 @@ const GENESIS_EDGES: ReadonlyArray<{ usfm: string; words: string; greek: string;
   { usfm: 'gen 49:2', at: 'head', words: 'Assemble yourselves, that I may tell you what shall happen to you in the last days.', greek: 'gen 49:1' },
 ];
 
-describe.skipIf(!lxxRawData().run)("Genesis's verse edges stand at the Greek verse they render (mw-u2w5klk.349.209)", () => {
-  const real = lxxRawData();
+describe.skipIf(!lxxRawFile(BRENTON_RAW))("Genesis's verse edges stand at the Greek verse they render (mw-u2w5klk.349.209)", () => {
+  const brenton = lxxRawFile(BRENTON_RAW);
   // read in beforeAll, not here: vitest runs the body of a skipped describe to collect its tests, and a host with no sources has no file to read (mw-gavqez6)
   let byGreek: ReturnType<typeof englishByGreekVerse>['byGreek'];
   beforeAll(() => {
-    const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, 'gen')!, 'utf8'));
+    const book = parseUsfm(readFileSync(usfmFileOf(brenton!, 'gen')!, 'utf8'));
     byGreek = englishByGreekVerse(book, buildMaps([])).byGreek;
   });
   for (const edge of GENESIS_EDGES) {
@@ -829,8 +832,8 @@ describe('a range that ends at a sub-verse (Exo.37:24-28.0, mw-u2w5klk.546)', ()
     expect(exo.toGreek('exo 37:28').refs).toContain('exo 38:18');
     expect(exo.toLampas('exo 38:18').refs).toEqual(['exo 37:28']);
   });
-  it.skipIf(!lxxRawData().run)('reads it in the real table too', () => {
-    const real = buildMaps(parseTvtms(readFileSync(`${lxxRawData().rawDir}/${TVTMS_RAW}`, 'utf8')));
+  it.skipIf(!lxxRawFile(TVTMS_RAW))('reads it in the real table too', () => {
+    const real = buildMaps(parseTvtms(readFileSync(lxxRawFile(TVTMS_RAW)!, 'utf8')));
     expect(real.toGreek('exo 37:24').refs).toEqual(['exo 38:17']);
     expect(real.problems.filter((p) => p.includes('Exo.37:24-28.0'))).toEqual([]);
   });
