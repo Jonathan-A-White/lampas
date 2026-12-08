@@ -306,7 +306,7 @@ Psa.44:13#8	T-ASN	ὁ		0.80
 Psa.44:13#9	N-ASN	πρόσωπον		0.80	
 Psa.44:14#7	N-GSF	Ἑσεβών	unsure	0.50	model: unsure
 Psa.44:14#9	A-DPM	κροσσωτός	guess	0.40	guess: the model answered with no candidates
-Psa.44:14#10	A-DPM	χρυσοῦς	guess	0.40	guess: the model chose outside the candidates
+Psa.44:14#10	A-DPM	χρύσεος	guess	0.40	guess: the model chose outside the candidates
 Psa.44:14#11	V-REP-NSF	περιβάλλω		0.80	
 Psa.44:14#12	V-RPP-NSF	ποικίλλω	unsure	0.50	model: unsure
 Psa.44:15#1	V-FPI-3P	ἀποφέρω		0.80	
