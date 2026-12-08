@@ -473,6 +473,21 @@ describe('derive.ts with the cache of the sample file (the seven forms with no c
     expect(calls).toHaveLength(1);
   });
 
+  // mw-u2w5klk.725: a chosen row (no `guess` mark) whose reading the rules do not list was written when Morpheus's cache held its form (ὑδρίας N-GSF, παῖς N-NSF: Gen.24:17#16, 24:28#4). A cache rebuilt for
+  // a new mapping asks only what this step asks, so the form was dropped, the row was refused and Genesis 24 and 34 were held back. The form of every such row is asked too.
+  it('also asks about the forms of chosen rows the rules do not back, so a cache rebuilt at a new mapping keeps them', async () => {
+    const calls: string[][] = [];
+    const base = await runDerive(['--book', 'gen'], { input: GEN_1, outDir: tmp() });
+    const word = base.pending.find((w) => w.candidates.length > 0 && w.candidates.every((c) => c.source !== 'form'))!;
+    const form = base.words.find((w) => w.ref === word.ref)!.form;
+    const outDir = tmp();
+    mkdirSync(join(outDir, 'choices'), { recursive: true });
+    // a reading no candidate has, no guess mark: the row can be applied only when a cache offers it
+    writeFileSync(join(outDir, 'choices', 'gen-01.tsv'), `ref\tparsing\tlemma\tmark\n${word.ref}\tN-GPN\t${word.candidates[0].lemma}\t\n`);
+    await runDerive(['--book', 'gen'], { input: GEN_1, outDir, morpheus: fakeEngine(calls) });
+    expect(calls[0].map(fromBeta).map(nfc)).toContain(nfc(morpheusKey(form)));
+  });
+
   it('also asks about the guesses in the choices files, and --no-morpheus leaves the step off', async () => {
     const calls: string[][] = [];
     const outDir = tmp();

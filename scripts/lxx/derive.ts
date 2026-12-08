@@ -16,7 +16,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { readChoiceDir } from './choices';
+import { applyChoices, readChoiceDir } from './choices';
 import { completeReadings, unattested } from './complete';
 import { NOTE_MORPHEUS, dockerEngine, ensureCache, morpheusKey, type MorpheusCache, type MorpheusEngine, type MorpheusForm, type MorpheusState } from './morpheus';
 import { RAW_DIR, STEP, SWETE, SWETE_VERSIFICATION, SWETE_WORDS, TAGNT_FILES, fetchPinned, readPinned, type Fetcher } from './sources';
@@ -541,7 +541,7 @@ export interface MorpheusStep extends MorpheusState {
 }
 
 /**
- * A book with Morpheus's analyses: its forms with no candidate, its forms with one candidate on thin support, its pending words the New Testament does not show, and its guessed words (the choices files' `guess` marks) are asked of Morpheus unless the cache
+ * A book with Morpheus's analyses: its forms with no candidate, its forms with one candidate on thin support, its pending words the New Testament does not show, its guessed words (the choices files' `guess` marks) and the chosen rows the rules do not back (mw-u2w5klk.725) are asked of Morpheus unless the cache
  * under <outDir>/morpheus has them, and the book is derived again with the cache. A step that is skipped, or a cache with nothing in it, leaves `result` as it was.
  */
 export function withMorpheus(result: BookResult, again: (cache: MorpheusCache) => BookResult, outDir: string, step: MorpheusStep | undefined, log: (line: string) => void): BookResult {
@@ -549,12 +549,16 @@ export function withMorpheus(result: BookResult, again: (cache: MorpheusCache) =
   const formOf = new Map(result.words.map((w) => [w.ref, w.form]));
   // a word given a name from its form alone is asked of Morpheus too: a reading from a lexicon outranks it
   const noCandidate = result.pending.filter((w) => w.candidates.every((c) => c.source === 'form')).map((w) => w.ref);
-  const guessed = [...readChoiceDir(step.choicesDir, `${result.book}-`).choices.values()].filter((c) => c.mark === 'guess').map((c) => c.ref);
+  const rows = readChoiceDir(step.choicesDir, `${result.book}-`).choices;
+  const guessed = [...rows.values()].filter((c) => c.mark === 'guess').map((c) => c.ref);
+  // and a chosen row (no guess mark) whose reading the rules do not list: it was written when the cache held the form (Gen.24:17#16 ὑδρίας N-GSF, 24:28#4 παῖς N-NSF), and a cache rebuilt for a new mapping asks only what
+  // this step asks, so the form was dropped, applyChoices refused the row and the chapter was held back (story mw-u2w5klk.725)
+  const owed = applyChoices(result.pending, rows).refused.map((r) => r.ref);
   // a form whose one candidate is thin (isThinLone) is asked too, as the first pass left it, before the agreement check (which may settle it)
   const thin = result.beforeCheck.pending.filter((w) => isThinLone(w.candidates)).map((w) => w.ref);
   // and so is a pending word the New Testament does not show (complete.ts): its candidates are the rules' guess at a stem, and Morpheus's readings of the form go beside them
   const unshown = result.pending.filter(unattested).map((w) => w.ref);
-  const forms = [...noCandidate, ...thin, ...guessed, ...unshown].flatMap((ref) => (formOf.has(ref) ? [morpheusKey(formOf.get(ref)!)] : []));
+  const forms = [...noCandidate, ...thin, ...guessed, ...owed, ...unshown].flatMap((ref) => (formOf.has(ref) ? [morpheusKey(formOf.get(ref)!)] : []));
   const cache = ensureCache(step.engine, join(outDir, 'morpheus'), result.book, forms, log, step);
   return cache.size === 0 ? result : again(cache);
 }
