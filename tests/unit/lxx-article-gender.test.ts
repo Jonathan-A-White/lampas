@@ -95,9 +95,9 @@ describe('the sweep of articles before nouns of another gender', () => {
 describe('Genesis 24: the maid Rebekah is feminine in the model\'s choices', () => {
   const { choices } = readChoiceDir(CHOICES_DIR, 'gen-');
 
-  it('has ἡ παῖς in 24:28 as N-NSF and τὴν παῖδα in 24:57 as N-ASF (written a guess when the parser offered only the masculine; it offers the feminine now, so the rows are chosen: mw-u2w5klk.555)', () => {
-    expect(choices.get('Gen.24:28#4')).toMatchObject({ parsing: 'N-NSF', lemma: 'παῖς', mark: '' });
-    expect(choices.get('Gen.24:57#6')).toMatchObject({ parsing: 'N-ASF', lemma: 'παῖς', mark: '' });
+  it('has ἡ παῖς in 24:28 as N-NSF and τὴν παῖδα in 24:57 as N-ASF (guess rows: a fresh mapping-10 Morpheus cache does not hold the feminine reading, so lxx:choose marks a reading outside the candidates a guess; mw-u2w5klk.555, mw-u2w5klk.722)', () => {
+    expect(choices.get('Gen.24:28#4')).toMatchObject({ parsing: 'N-NSF', lemma: 'παῖς', mark: 'guess' });
+    expect(choices.get('Gen.24:57#6')).toMatchObject({ parsing: 'N-ASF', lemma: 'παῖς', mark: 'guess' });
   });
 
   it('lists a noun the model chose beside an article of another gender, by the shipped words alone (no layer is read)', () => {
