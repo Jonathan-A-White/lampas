@@ -171,9 +171,13 @@ const PERSONS: Readonly<Record<string, string>> = { '1st': '1', '2nd': '2', '3rd
 const TENSES: Readonly<Record<string, string>> = { pres: 'P', imperf: 'I', fut: 'F' };
 const VOICES: ReadonlySet<string> = new Set(['act', 'mid', 'pass', 'mp']);
 const MOODS: Readonly<Record<string, string>> = { ind: 'I', subj: 'S', opt: 'O', imperat: 'M', inf: 'N', part: 'P' };
-/** Morpheus's ending tables of adjectives (stemlib/Greek/endtables); every other table that holds a case and number is a noun's. */
+/**
+ * Morpheus's ending tables of adjectives (stemlib/Greek/endtables); every other table that holds a case and number is a noun's. Tables that hold only adjective stems are in it: the verbal
+ * adjectives in -τός and -τέος (`verb_adj1`, `verb_adj2`) and the u-stem `us_u` (πολύς). Tables that hold both kinds are not (stemsrc/nom*: `us_uos` 145 noun stems to 14 adjective, `is_idos`, `s_tos`,
+ * `s_dos`, `c_kos`, `pous_podos` 61 to 25 the other way), for a reading names its table and not its stem's kind.
+ */
 const ADJECTIVE_TABLES: ReadonlySet<string> = new Set([
-  'os_h_on', 'os_a_on', 'os_on', 'oos_oh_oon', 'oos_oon', 'eos_eh_eon', 'us_eia_u', 'hs_es', 'wn_on', 'wn_on_comp', 'wn_ousa_on', 'ws_wn', 'ws_wn_long', 'as_asa_an', 'eis_essa',
+  'os_h_on', 'os_a_on', 'os_on', 'oos_oh_oon', 'oos_oon', 'eos_eh_eon', 'us_eia_u', 'us_u', 'verb_adj1', 'verb_adj2', 'hs_es', 'wn_on', 'wn_on_comp', 'wn_ousa_on', 'ws_wn', 'ws_wn_long', 'as_asa_an', 'eis_essa',
   'hn_eina_en', 'heis_hessa', 'oeis_oessa', 'ous_ontos', 'is_idos_adj', 'is_itos_adj', 'n_nos_adj', 'art_adj', 'irreg_adj3',
 ]);
 /** The class after `indeclform`: the indeclinable words the mapping covers. */
@@ -544,9 +548,9 @@ export const CACHE_HEADER = ['form', 'analyses'];
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
  * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again (`npm run lxx:morpheus-check -- --all` rebuilds every host's stale cache; run it on each host after the landing, then `npm run lxx:align`, whose book reports record the mapping). 1 is every file made
- * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494). 7 leaves the unaugmented -θητε reading out where its verb does not begin as the form does (ἐφορεύω for ἐπορεύθητε, story mw-u2w5klk.436). 8 leaves out ἐπαραρίσκω, a verb Morpheus offers beside ἐπαίρω for every aorist passive of it, which the two-letter guard of 7 keeps (story mw-u2w5klk.517). 9 leaves out κριθάω, "to be barley-fed", a verb Morpheus offers beside κρίνω for κρίθητε and the other passive and future forms of κρίνω, which no Septuagint form wants (story mw-u2w5klk.541). 10 maps a contracted adjective in -εος (χρυσοῦς, ἀργυροῦς, χαλκοῦς: table `eos_eh_eon`) as an adjective, A-, where 9 gave it a noun's N- (story mw-u2w5klk.712).
+ * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494). 7 leaves the unaugmented -θητε reading out where its verb does not begin as the form does (ἐφορεύω for ἐπορεύθητε, story mw-u2w5klk.436). 8 leaves out ἐπαραρίσκω, a verb Morpheus offers beside ἐπαίρω for every aorist passive of it, which the two-letter guard of 7 keeps (story mw-u2w5klk.517). 9 leaves out κριθάω, "to be barley-fed", a verb Morpheus offers beside κρίνω for κρίθητε and the other passive and future forms of κρίνω, which no Septuagint form wants (story mw-u2w5klk.541). 10 maps a contracted adjective in -εος (χρυσοῦς, ἀργυροῦς, χαλκοῦς: table `eos_eh_eon`) as an adjective, A-, where 9 gave it a noun's N- (story mw-u2w5klk.712). 11 does the same for the verbal adjectives (tables `verb_adj1`, `verb_adj2`) and the u-stem adjectives (`us_u`), which 10 still gave N- (story mw-u2w5klk.721).
  */
-export const MAPPING_VERSION = 10;
+export const MAPPING_VERSION = 11;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */
