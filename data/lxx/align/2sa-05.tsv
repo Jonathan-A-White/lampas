@@ -1,0 +1,196 @@
+ref	run	text	g	mark	confidence
+2sa.5:1	1	of	-		0.80
+2sa.5:1	2	they	-		0.80
+2sa.5:1	3	to	-		0.80
+2sa.5:1	4	are	-		0.80
+2sa.5:2	1	heretofore	1,2,3		0.80
+2sa.5:2	2	being	4		0.80
+2sa.5:2	3	us,	-		0.80
+2sa.5:2	4	he that did lead	-		0.80
+2sa.5:2	5	in	-		0.80
+2sa.5:2	6	the	-		0.80
+2sa.5:2	7	shall	-		0.80
+2sa.5:2	8	shall	-		0.80
+2sa.5:2	9	for a	-		0.80
+2sa.5:2	10	people	-		0.80
+2sa.5:3	1	of	-		0.80
+2sa.5:3	2	David	16		0.80
+2sa.5:3	3	a	-		0.80
+2sa.5:3	4	with	-		0.80
+2sa.5:3	5	the	-		0.80
+2sa.5:3	6	they	-		0.80
+2sa.5:4	1	was	-		0.80
+2sa.5:4	2	old	-		0.80
+2sa.5:4	2	when	4,5		0.80
+2sa.5:4	2	he began to	-		0.80
+2sa.5:5	1	he	-		0.80
+2sa.5:5	2	he	-		0.80
+2sa.5:6	1	his	-		0.80
+2sa.5:6	2	Jebusite	11		0.80
+2sa.5:6	3	inhabited	-		0.80
+2sa.5:6	4	land:	14,15		0.80
+2sa.5:6	5	was	-		0.80
+2sa.5:6	6	to	18		0.80
+2sa.5:6	7	You shall	-		0.80
+2sa.5:6	8	in	-		0.80
+2sa.5:6	9	withstood him,	24		0.80
+2sa.5:6	10	David shall	34		0.80
+2sa.5:6	11	in hither.	35		0.80
+2sa.5:7	1	David	2		0.80
+2sa.5:7	1	took first	1		0.80
+2sa.5:7	2	of	-		0.80
+2sa.5:7	3	is	-		0.80
+2sa.5:7	4	of	9		0.80
+2sa.5:8	1	David	2		0.80
+2sa.5:8	2	on that	3		0.80
+2sa.5:8	3	Every one	6		0.80
+2sa.5:8	4	smites	7		0.80
+2sa.5:8	4	the Jebusite,	8		0.80
+2sa.5:8	4	let him attack	9		0.80
+2sa.5:8	5	the	-		0.80
+2sa.5:8	6	both	12		0.80
+2sa.5:8	7	those that	19		0.80
+2sa.5:8	8	of David.	23		0.80
+2sa.5:8	8	Therefore	24,25		0.80
+2sa.5:8	8	they	-		0.80
+2sa.5:8	9	The	-		0.80
+2sa.5:8	10	the	-		0.80
+2sa.5:8	11	shall	-		0.80
+2sa.5:8	12	the	-		0.80
+2sa.5:8	13	of the	-		0.80
+2sa.5:9	1	was	-		0.80
+2sa.5:9	2	of	-		0.80
+2sa.5:9	3	the	-		0.80
+2sa.5:9	4	itself round about	-		0.80
+2sa.5:9	5	built his own	-		0.80
+2sa.5:10	1	David	2		0.80
+2sa.5:10	1	advanced	1,3		0.80
+2sa.5:10	2	became great,	5		0.80
+2sa.5:10	3	the	-		0.80
+2sa.5:10	4	was	-		0.80
+2sa.5:11	1	of	-		0.80
+2sa.5:11	2	carpenters,	-		0.80
+2sa.5:11	3	they	-		0.80
+2sa.5:11	4	a	-		0.80
+2sa.5:11	5	for	20		0.80
+2sa.5:12	1	David	2		0.80
+2sa.5:12	2	the	-		0.80
+2sa.5:12	3	had prepared	4		0.80
+2sa.5:12	4	be	-		0.80
+2sa.5:12	5	was exalted	13		0.80
+2sa.5:12	6	sake of	-		0.80
+2sa.5:13	1	David	2		0.80
+2sa.5:13	2	again	3		0.80
+2sa.5:13	2	wives	4		0.80
+2sa.5:13	3	of	-		0.80
+2sa.5:13	4	from	13		0.80
+2sa.5:13	5	had	-		0.80
+2sa.5:13	6	more	-		0.80
+2sa.5:13	7	born	-		0.80
+2sa.5:13	8	him.	17		0.80
+2sa.5:14	1	are	-		0.80
+2sa.5:14	2	of those that were	4		0.80
+2sa.5:14	3	to	-		0.80
+2sa.5:17	1	the Philistines	2		0.80
+2sa.5:17	2	David was	5		0.80
+2sa.5:17	3	up to	-		0.80
+2sa.5:17	4	David	19		0.80
+2sa.5:17	5	of it,	-		0.80
+2sa.5:17	6	went	-		0.80
+2sa.5:17	7	strong hold.	24		0.80
+2sa.5:18	1	of	-		0.80
+2sa.5:19	1	of the	3		0.80
+2sa.5:19	2	Shall I	6		0.80
+2sa.5:19	3	up against	8		0.80
+2sa.5:19	4	will	-		0.80
+2sa.5:19	5	my	-		0.80
+2sa.5:19	6	the	-		0.80
+2sa.5:19	7	up,	-		0.80
+2sa.5:19	8	will	-		0.80
+2sa.5:19	9	your	-		0.80
+2sa.5:20	1	David	2		0.80
+2sa.5:20	2	Upper	4,5		0.80
+2sa.5:20	3	David	14		0.80
+2sa.5:20	4	The	-		0.80
+2sa.5:20	5	has destroyed	15		0.80
+2sa.5:20	6	is dispersed;	23		0.80
+2sa.5:20	6	therefore	25,26		0.80
+2sa.5:20	7	of	30		0.80
+2sa.5:20	8	was	-		0.80
+2sa.5:21	1	they	-		0.80
+2sa.5:21	2	him	-		0.80
+2sa.5:22	1	Philistines	3		0.80
+2sa.5:22	1	came	1		0.80
+2sa.5:22	2	yet again,	2		0.80
+2sa.5:22	3	of	11		0.80
+2sa.5:23	1	of the	3		0.80
+2sa.5:23	2	the	-		0.80
+2sa.5:23	3	You shall	-		0.80
+2sa.5:23	4	up	-		0.80
+2sa.5:23	5	you shall	-		0.80
+2sa.5:23	6	place of	-		0.80
+2sa.5:24	1	it shall come	-		0.80
+2sa.5:24	2	pass	-		0.80
+2sa.5:24	2	when	-		0.80
+2sa.5:24	3	of a clashing together	8,9		0.80
+2sa.5:24	4	of	13		0.80
+2sa.5:24	5	you shall go	-		0.80
+2sa.5:24	6	the	-		0.80
+2sa.5:24	7	shall	-		0.80
+2sa.5:24	8	forth	-		0.80
+2sa.5:24	9	to make havoc	25		0.80
+2sa.5:25	1	David	2		0.80
+2sa.5:25	2	the	-		0.80
+2sa.5:25	3	commanded	4		0.80
+2sa.5:25	4	as far as	13		0.80
+2sa.5:25	5	of	-		0.80
+2sa.5:1	ok	we	19		0.80
+2sa.5:2	ok	feed	23		0.80
+2sa.5:2	ok	leader	32		0.80
+2sa.5:3	ok	them	13		0.80
+2sa.5:5	ok	months	4		0.80
+2sa.5:7	ok	hold	4		0.80
+2sa.5:9	ok	hold,	5		0.80
+2sa.5:9	ok	citadel,	19		0.80
+2sa.5:16	ok	Elidae,	3		0.80
+2sa.5:17	ok	Philistines	13		0.80
+2sa.5:18	ok	Philistines	2		0.80
+2sa.5:18	ok	assembled	5		0.80
+2sa.5:18	ok	giants.	10		0.80
+2sa.5:19	ok	Philistines?	10		0.80
+2sa.5:19	ok	Philistines	28		0.80
+2sa.5:20	ok	Philistines	10		0.80
+2sa.5:20	ok	Philistines	19		0.80
+2sa.5:22	ok	assembled	7		0.80
+2sa.5:22	ok	Giants.	12		0.80
+2sa.5:23	ok	meet	17		0.80
+2sa.5:24	ok	Philistines.	30		0.80
+2sa.5:25	ok	Philistines	10		0.80
+2sa.5:2	fix	over us,	7,8		0.80
+2sa.5:2	fix	to my people Israel.	33,34,35		0.80
+2sa.5:2	fix	he that did lead out	11,12		0.80
+2sa.5:2	fix	bring in	14,15		0.80
+2sa.5:4	fix	David was	0,3		0.80
+2sa.5:4	fix	thirty years old	1,2		0.80
+2sa.5:4	fix	he reigned	11		0.80
+2sa.5:4	fix	he began to reign,	6,7		0.80
+2sa.5:6	fix	his men,	4,5,6		0.80
+2sa.5:6	fix	that inhabited	13		0.80
+2sa.5:6	fix	saying,	30,31		0.80
+2sa.5:6	fix	it was said	17		0.80
+2sa.5:9	fix	David lived	1,2		0.80
+2sa.5:9	fix	he built the city itself round about	13,14,15,16		0.80
+2sa.5:9	fix	he built his own house.	21,22,23		0.80
+2sa.5:11	fix	cedar wood,	9,10		0.80
+2sa.5:11	fix	carpenters,	12,13		0.80
+2sa.5:11	fix	stone-masons:	15,16		0.80
+2sa.5:19	fix	David enquired	1,2		0.80
+2sa.5:19	fix	will you deliver	12		0.80
+2sa.5:19	fix	my hands?	15,16,17		0.80
+2sa.5:19	fix	I will surely deliver	25,26		0.80
+2sa.5:19	fix	your hands.	30,31,32		0.80
+2sa.5:23	fix	David enquired	1,2		0.80
+2sa.5:23	fix	the place of weeping.	20,21		0.80
+2sa.5:24	fix	with	-		0.80
+2sa.5:24	fix	when	2,3		0.80
+2sa.5:24	fix	it shall come to pass	1		0.80
