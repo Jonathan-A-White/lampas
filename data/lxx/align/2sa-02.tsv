@@ -1,0 +1,312 @@
+ref	run	text	g	mark	confidence
+2sa.2:1	1	it came	-		0.80
+2sa.2:1	2	pass	-		0.80
+2sa.2:1	3	that	4		0.80
+2sa.2:1	4	of the	7		0.80
+2sa.2:1	5	Shall I	10		0.80
+2sa.2:1	6	up	-		0.80
+2sa.2:1	7	of	-		0.80
+2sa.2:1	8	of	-		0.80
+2sa.2:1	9	the	-		0.80
+2sa.2:1	10	Go	-		0.80
+2sa.2:1	11	David	-		0.80
+2sa.2:1	12	shall I	-		0.80
+2sa.2:1	13	up?	-		0.80
+2sa.2:1	14	he	-		0.80
+2sa.2:2	1	David	3		0.80
+2sa.2:2	2	up	-		0.80
+2sa.2:2	3	he	-		0.80
+2sa.2:2	4	wives,	8,9		0.80
+2sa.2:2	5	of	-		0.80
+2sa.2:3	1	that were	3		0.80
+2sa.2:3	2	every one	6		0.80
+2sa.2:3	3	family;	8,9		0.80
+2sa.2:3	4	they	-		0.80
+2sa.2:3	5	of	-		0.80
+2sa.2:4	1	the	-		0.80
+2sa.2:4	2	of	3		0.80
+2sa.2:4	3	to	10		0.80
+2sa.2:4	4	of	-		0.80
+2sa.2:4	5	they	-		0.80
+2sa.2:4	6	to	18		0.80
+2sa.2:4	7	of	-		0.80
+2sa.2:4	8	of	-		0.80
+2sa.2:4	9	country of Galaad	26		0.80
+2sa.2:4	9	have	-		0.80
+2sa.2:5	1	David	2		0.80
+2sa.2:5	2	messengers	3		0.80
+2sa.2:5	3	of	-		0.80
+2sa.2:5	4	of	-		0.80
+2sa.2:5	5	country of Galaad,	9		0.80
+2sa.2:5	6	David	-		0.80
+2sa.2:5	7	be	-		0.80
+2sa.2:5	8	of	-		0.80
+2sa.2:5	9	you⌃ have	-		0.80
+2sa.2:5	10	this	20		0.80
+2sa.2:5	11	toward	24		0.80
+2sa.2:5	11	your lord, even toward	-		0.80
+2sa.2:5	12	of	-		0.80
+2sa.2:5	13	and	-		0.80
+2sa.2:5	14	have	-		0.80
+2sa.2:5	15	him	-		0.80
+2sa.2:5	16	Jonathan	-		0.80
+2sa.2:5	17	son.	-		0.80
+2sa.2:6	1	may the	-		0.80
+2sa.2:6	2	deal in	2		0.80
+2sa.2:6	3	towards	4		0.80
+2sa.2:6	4	also	10		0.80
+2sa.2:6	4	will requite towards	12,13		0.80
+2sa.2:6	5	deed,	21		0.80
+2sa.2:6	6	you⌃ have	-		0.80
+2sa.2:7	1	let	-		0.80
+2sa.2:7	2	be made strong,	2		0.80
+2sa.2:7	3	valiant;	8,9,10		0.80
+2sa.2:7	4	master	13,14		0.80
+2sa.2:7	5	is	-		0.80
+2sa.2:7	6	moreover	18		0.80
+2sa.2:7	7	of	-		0.80
+2sa.2:7	8	have	-		0.80
+2sa.2:7	9	be	26		0.80
+2sa.2:7	10	over them.	25		0.80
+2sa.2:8	1	But	0		0.80
+2sa.2:8	2	the	-		0.80
+2sa.2:8	3	of	-		0.80
+2sa.2:8	4	the	-		0.80
+2sa.2:8	5	of	-		0.80
+2sa.2:8	6	army,	-		0.80
+2sa.2:8	7	of	-		0.80
+2sa.2:8	8	brought	-		0.80
+2sa.2:9	1	king	-		0.80
+2sa.2:9	2	land of Galaad,	5		0.80
+2sa.2:10	1	old,	-		0.80
+2sa.2:10	2	he	-		0.80
+2sa.2:10	3	he	-		0.80
+2sa.2:10	4	not over	-		0.80
+2sa.2:10	5	of	-		0.80
+2sa.2:10	6	followed David.	-		0.80
+2sa.2:11	1	of	-		0.80
+2sa.2:12	1	the	-		0.80
+2sa.2:12	2	of	-		0.80
+2sa.2:12	3	forth,	-		0.80
+2sa.2:12	4	of	-		0.80
+2sa.2:12	5	the	-		0.80
+2sa.2:12	6	of	-		0.80
+2sa.2:13	1	the	-		0.80
+2sa.2:13	2	of	-		0.80
+2sa.2:13	3	of	-		0.80
+2sa.2:13	4	forth	-		0.80
+2sa.2:13	5	at	14		0.80
+2sa.2:13	6	of	-		0.80
+2sa.2:13	7	at	-		0.80
+2sa.2:13	8	same place:	-		0.80
+2sa.2:13	9	sat down by	23		0.80
+2sa.2:13	10	side,	30		0.80
+2sa.2:13	11	those by	-		0.80
+2sa.2:13	12	that	-		0.80
+2sa.2:14	1	Let	-		0.80
+2sa.2:14	1	now	6		0.80
+2sa.2:14	1	the young men	7,8		0.80
+2sa.2:14	2	us.	-		0.80
+2sa.2:14	3	Let them	-		0.80
+2sa.2:15	1	there	-		0.80
+2sa.2:15	2	over	-		0.80
+2sa.2:15	3	of	-		0.80
+2sa.2:15	4	of	-		0.80
+2sa.2:15	5	belonging to	10		0.80
+2sa.2:15	6	the	-		0.80
+2sa.2:15	7	of	-		0.80
+2sa.2:15	8	of	-		0.80
+2sa.2:16	1	they	-		0.80
+2sa.2:16	2	every one	2		0.80
+2sa.2:16	3	of his	7		0.80
+2sa.2:16	4	with	3		0.80
+2sa.2:16	5	was thrust	-		0.80
+2sa.2:16	6	the	15		0.80
+2sa.2:16	7	of	-		0.80
+2sa.2:16	8	together:	-		0.80
+2sa.2:16	9	of	27		0.80
+2sa.2:16	10	was	-		0.80
+2sa.2:16	11	The	-		0.80
+2sa.2:16	12	of	-		0.80
+2sa.2:16	13	treacherous ones,	32		0.80
+2sa.2:17	1	the battle	2,3		0.80
+2sa.2:17	2	very severe	4,5,6		0.80
+2sa.2:17	3	the	-		0.80
+2sa.2:17	4	of	-		0.80
+2sa.2:17	5	were worsted	12		0.80
+2sa.2:17	6	the	-		0.80
+2sa.2:17	7	of	-		0.80
+2sa.2:18	1	there	-		0.80
+2sa.2:18	2	the	-		0.80
+2sa.2:18	3	of	-		0.80
+2sa.2:18	4	was	-		0.80
+2sa.2:18	5	in	14		0.80
+2sa.2:18	6	a roe	18,19		0.80
+2sa.2:18	7	the	-		0.80
+2sa.2:19	1	followed	1		0.80
+2sa.2:19	2	to go	9		0.80
+2sa.2:19	3	hand	-		0.80
+2sa.2:19	3	or	12		0.80
+2sa.2:19	4	the	-		0.80
+2sa.2:19	5	from following	15		0.80
+2sa.2:20	1	behind	3,4,5		0.80
+2sa.2:20	2	himself?	-		0.80
+2sa.2:20	3	am.	17		0.80
+2sa.2:21	1	to	-		0.80
+2sa.2:21	2	hand	-		0.80
+2sa.2:21	3	lay	-		0.80
+2sa.2:21	4	for	-		0.80
+2sa.2:21	5	on	-		0.80
+2sa.2:21	6	of	-		0.80
+2sa.2:21	7	young men,	18		0.80
+2sa.2:21	8	to	-		0.80
+2sa.2:21	9	but	25		0.80
+2sa.2:21	10	would	27		0.80
+2sa.2:21	11	back	-		0.80
+2sa.2:21	12	following	31,32		0.80
+2sa.2:22	1	yet again	1,2		0.80
+2sa.2:22	2	Stand aloof	7		0.80
+2sa.2:22	3	I	-		0.80
+2sa.2:22	4	should	-		0.80
+2sa.2:22	5	lift	-		0.80
+2sa.2:22	6	my	-		0.80
+2sa.2:23	1	does	-		0.80
+2sa.2:23	2	mean?	-		0.80
+2sa.2:23	2	return	4		0.80
+2sa.2:23	3	But	-		0.80
+2sa.2:23	4	would	-		0.80
+2sa.2:23	5	smites him	-		0.80
+2sa.2:23	6	hinder end of	-		0.80
+2sa.2:23	7	behind	32,33		0.80
+2sa.2:23	8	he	-		0.80
+2sa.2:23	9	on the spot:	-		0.80
+2sa.2:23	10	came	-		0.80
+2sa.2:23	11	pass	-		0.80
+2sa.2:23	11	that every one that	44,45		0.80
+2sa.2:23	12	fell	51		0.80
+2sa.2:23	13	still.	-		0.80
+2sa.2:24	1	pursued	1		0.80
+2sa.2:24	2	down:	-		0.80
+2sa.2:24	3	as far as	14		0.80
+2sa.2:24	4	of	-		0.80
+2sa.2:24	5	in the	20		0.80
+2sa.2:24	6	of	-		0.80
+2sa.2:24	7	by the	-		0.80
+2sa.2:24	8	way of	23		0.80
+2sa.2:25	1	the children of	2		0.80
+2sa.2:25	2	who followed	4,5		0.80
+2sa.2:25	3	gather themselves together,	1		0.80
+2sa.2:25	4	they formed themselves	8		0.80
+2sa.2:25	5	body,	10		0.80
+2sa.2:25	6	the	-		0.80
+2sa.2:25	7	of a	17		0.80
+2sa.2:26	1	Shall	6		0.80
+2sa.2:26	2	perpetually?	7,8		0.80
+2sa.2:26	2	know you	14		0.80
+2sa.2:26	3	it will	-		0.80
+2sa.2:26	4	at	-		0.80
+2sa.2:26	5	How long then	21,23		0.80
+2sa.2:26	5	will you refuse	24,25		0.80
+2sa.2:26	6	following	31,32		0.80
+2sa.2:26	6	our brethren?	-		0.80
+2sa.2:27	1	As the	-		0.80
+2sa.2:27	2	you had	-		0.80
+2sa.2:27	3	even	10		0.80
+2sa.2:27	4	the	-		0.80
+2sa.2:27	5	had	-		0.80
+2sa.2:27	6	up	-		0.80
+2sa.2:27	6	every one	16		0.80
+2sa.2:27	6	from following	17,18		0.80
+2sa.2:28	1	departed,	6		0.80
+2sa.2:28	2	did	-		0.80
+2sa.2:28	3	did	-		0.80
+2sa.2:28	4	any longer.	18,19		0.80
+2sa.2:29	1	departed	-		0.80
+2sa.2:29	1	at evening,	7,8		0.80
+2sa.2:29	1	and	-		0.80
+2sa.2:29	2	over	-		0.80
+2sa.2:29	3	whole adjacent country,	-		0.80
+2sa.2:29	4	they	-		0.80
+2sa.2:30	1	following	3		0.80
+2sa.2:30	2	he	-		0.80
+2sa.2:30	3	there were	-		0.80
+2sa.2:30	4	of	-		0.80
+2sa.2:30	5	people	15		0.80
+2sa.2:30	5	of David,	16		0.80
+2sa.2:30	5	nineteen	17,19		0.80
+2sa.2:30	6	Asael.	-		0.80
+2sa.2:31	1	servants of David	-		0.80
+2sa.2:31	2	of	-		0.80
+2sa.2:31	3	of	-		0.80
+2sa.2:31	4	of	-		0.80
+2sa.2:31	5	of	-		0.80
+2sa.2:31	6	three	-		0.80
+2sa.2:31	7	belonging to	16		0.80
+2sa.2:32	1	they	-		0.80
+2sa.2:32	2	up	-		0.80
+2sa.2:32	3	of	10		0.80
+2sa.2:32	4	went	16		0.80
+2sa.2:32	5	the morning rose upon	28		0.80
+2sa.2:3	ok	lived	12		0.80
+2sa.2:4	ok	Judea	4		0.80
+2sa.2:5	ok	wrought	19		0.80
+2sa.2:5	ok	Saul	28		0.80
+2sa.2:6	ok	you:	5		0.80
+2sa.2:11	ok	were	1		0.80
+2sa.2:11	ok	months.	17		0.80
+2sa.2:12	ok	servants	7		0.80
+2sa.2:13	ok	servants	6		0.80
+2sa.2:15	ok	arose	1		0.80
+2sa.2:15	ok	servants	18		0.80
+2sa.2:17	ok	servants	18		0.80
+2sa.2:18	ok	swift	13		0.80
+2sa.2:23	ok	loins,	26		0.80
+2sa.2:25	ok	top	15		0.80
+2sa.2:26	ok	tell	26		0.80
+2sa.2:30	ok	missing	13		0.80
+2sa.2:31	ok	and	2		0.80
+2sa.2:1	fix	it came to pass	1		0.80
+2sa.2:1	fix	David enquired	5,6		0.80
+2sa.2:1	fix	Go up.	22		0.80
+2sa.2:1	fix	Whither	26		0.80
+2sa.2:1	fix	David said,	24,25		0.80
+2sa.2:5	fix	the anointed of the Lord,	22,23,25,26		0.80
+2sa.2:8	fix	commander-in-chief of Saul's army,	4,5,6		0.80
+2sa.2:8	fix	brought him up	13,14		0.80
+2sa.2:9	fix	made him king	1,2		0.80
+2sa.2:10	fix	forty years old,	0,1		0.80
+2sa.2:10	fix	was	-		0.80
+2sa.2:10	fix	who followed David.	18,19,20,21		0.80
+2sa.2:12	fix	went forth,	1		0.80
+2sa.2:13	fix	went forth	8		0.80
+2sa.2:13	fix	at the same place:	19,20,21		0.80
+2sa.2:14	fix	before us.	11,12		0.80
+2sa.2:16	fix	they fall down together:	19,20,21,22		0.80
+2sa.2:19	fix	right hand	11		0.80
+2sa.2:20	fix	he	-		0.80
+2sa.2:20	fix	Asael himself?	12,13		0.80
+2sa.2:21	fix	the right hand	7,8		0.80
+2sa.2:21	fix	lay hold	14		0.80
+2sa.2:21	fix	turn back	29		0.80
+2sa.2:22	fix	to Asael,	5,6		0.80
+2sa.2:22	fix	lest	10,11		0.80
+2sa.2:22	fix	I lift up	19		0.80
+2sa.2:22	fix	my face	20,21,22		0.80
+2sa.2:23	fix	on the spot:	40,41		0.80
+2sa.2:23	fix	where	50		0.80
+2sa.2:23	fix	what does	1,2		0.80
+2sa.2:23	fix	he would not stand aloof;	11,12,13,14		0.80
+2sa.2:23	fix	it came to pass	43		0.80
+2sa.2:23	fix	smites him	16,17		0.80
+2sa.2:23	fix	stood still.	56,57		0.80
+2sa.2:24	fix	went down:	10		0.80
+2sa.2:26	fix	our brethren?	33,34		0.80
+2sa.2:26	fix	to turn	29		0.80
+2sa.2:26	fix	at last?	18,19,20		0.80
+2sa.2:27	fix	gone up	13		0.80
+2sa.2:29	fix	departed at evening, and went	6,7,8		0.80
+2sa.2:29	fix	went along the whole adjacent country,	18,19,20,21		0.80
+2sa.2:31	fix	three hundred	13		0.80
+2sa.2:31	fix	children	8		0.80
+2sa.2:31	fix	the servants of David	3,4,5		0.80
+2sa.2:32	fix	take up	1		0.80
