@@ -35,7 +35,7 @@ import { MARGIN, WIDTH, spotFor, type Spot } from './cardSpot';
 import { DialogAskTutor } from '../AskTutor';
 import { useSheetTalk } from '../tutor/sheetTalk';
 import { useOnline } from '../ui/online';
-import { SWIPE_AWAY_CLASS, SWIPE_LEAVING_CLASS, useSwipeAway } from '../ui/swipeAway';
+import { SWIPE_AWAY_CLASS, SWIPE_HINT_CLASS, SWIPE_LEAVING_CLASS, useSwipeAway } from '../ui/swipeAway';
 import { KeepOnPhoneLink } from '../ui/KeepOnPhoneLink';
 import { cardOf, elsewhereOf, referenceHash, type HeldPlace, type ReferenceCard as Card } from './verseLinks';
 
@@ -166,15 +166,17 @@ function PlayControls({ card }: { card: Card }) {
   );
   const key = refKey(card.heading);
   const place = useSyncExternalStore(subscribePlace, () => getPlace(key), () => null);
-  // a swipe up on the Resume pair puts it away for this visit: Play is left, and the saved place stays (src/ui/swipeAway.ts)
-  const { away, leaving, bind } = useSwipeAway(place?.label ?? '');
+  // a swipe up on the Resume pair forgets the saved place for good (mw-fnvjof.17.402, his word on mw-fnvjof.17.399): the pair slides up and fades, then the place is cleared and Play is left;
+  // Resume is offered again only after he next listens to this reference and a new place is saved (src/ui/swipeAway.ts). A small grab handle on the pair hints that it can be swiped.
+  const { away, leaving, bind } = useSwipeAway(place?.label ?? '', () => clearPlace(key));
   const going = leaving ? ` ${SWIPE_LEAVING_CLASS}` : '';
   if (player.state === 'idle' || player.current !== card) {
     // where he stopped reading this reference is kept: Resume goes on from that verse, 'From the start' clears it (mw-5r3p30.1236)
     const kept = place && place.heading === card.heading && place.verse > 0 && !away ? place : null;
     return (
       <span {...(kept ? bind : {})} className="contents">
-        <button type="button" onClick={() => playPassages([card], kept ? { verse: kept.verse, place: key } : { place: key })} className={kept ? `${PLAY_BUTTON} ${SWIPE_AWAY_CLASS}${going}` : PLAY_BUTTON}>
+        <button type="button" onClick={() => playPassages([card], kept ? { verse: kept.verse, place: key } : { place: key })} className={kept ? `${PLAY_BUTTON} relative pt-2 ${SWIPE_AWAY_CLASS}${going}` : PLAY_BUTTON}>
+          {kept ? <span aria-hidden="true" data-swipe-hint className={SWIPE_HINT_CLASS} /> : null}
           <span aria-hidden="true">▶ </span>
           {kept ? `Resume · ${kept.label}` : 'Play'}
         </button>
