@@ -365,6 +365,13 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
     expect(codes('N *)oni/as  masc acc sg⇥⇥poetic⇥hs_ou')).toEqual(['Ὀνίας/N-ASM']);
   });
 
+  it('a contracted adjective in -εος (χρυσοῦς, ἀργυροῦς) is an adjective by its table eos_eh_eon, not a noun (mw-u2w5klk.712)', () => {
+    expect(codes('N xru/seos  masc nom/voc pl⇥attic⇥contr⇥eos_eh_eon')).toEqual(['χρύσεος/A-NPM', 'χρύσεος/A-VPM']);
+    expect(codes('N a)rgu/reos  masc/neut dat pl⇥attic⇥contr⇥eos_eh_eon')).toEqual(['ἀργύρεος/A-DPM', 'ἀργύρεος/A-DPN']);
+    // the noun table of the same ending shape stays a noun's
+    expect(codes('N ka/neon  neut nom/voc/acc pl⇥⇥contr⇥eos_eou')).toEqual(['κάνεον/N-NPN', 'κάνεον/N-VPN', 'κάνεον/N-APN']);
+  });
+
   it('says why a reading is left out, in the words the coverage count groups them by', () => {
     const why = (segment: string): string | undefined => unmappedWhy(parseAnalysis(segment.replaceAll('⇥', '\t'))!);
     expect(why('V lu/w  futperf ind mp 3rd sg⇥⇥⇥perfp_vow')).toBe('future perfect');
