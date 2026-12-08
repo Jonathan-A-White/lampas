@@ -1,11 +1,11 @@
 {
-  "description": "Genesis 1:3-5 summarised as \"God made light and split it from the dark, and that was the end of the first day.\": the end of the first day is told in sum, so all three points are present, in order, and nothing is missing.",
+  "description": "Genesis 1:3-5 summarised with the end of the first day told in sum (\"and that was the end of the first day\"): that point is present, so all the points are present, in order, and nothing is missing.",
   "schemaVersion": "1",
   "request": {
     "reference": "Genesis 1:3-5",
     "passage": "And God said, “Let there be light,” and there was light. And God saw that the light was good, and He separated the light from the darkness. God called the light “day,” and the darkness He called “night.” And there was evening, and there was morning — the first day.",
     "how": "typed",
-    "summary": "God made light and split it from the dark, calling them day and night, and that was the end of the first day."
+    "summary": "God made light and saw that it was good, split it from the dark and called them day and night, and that was the end of the first day."
   },
   "expect": {
     "readable": {
