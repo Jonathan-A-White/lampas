@@ -212,7 +212,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.4:13#12	N-NPF	πόλις		0.80	
 1Ki.4:13#14	A-NPF	τειχήρης		0.80	
 1Ki.4:13#16	N-NPM	μοχλός		0.80	
-1Ki.4:13#17	N-NPM	χάλκεος		0.80	
+1Ki.4:13#17	A-NPM	χάλκεος		0.80	
 1Ki.4:14#1	N-NSM	Ἀχειναάβ		0.80	
 1Ki.4:14#3	N-GSM	Ἀχέλ		0.80	
 1Ki.4:14#4	N-ASM	Μααναιεῖος		0.80	
