@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.559
+_2026-12-08_
+- Fixed: In Ezekiel 1 to 10, tapping an English word of Brenton's translation now opens the Greek word it renders.
+- Fixed: when you tell a passage back in full, the tutor no longer lists a line you told in your own shorter words as missed.
+
 ## 0.7.558
 _2026-12-07_
 - Fixed: about thirty comparative and superlative words in the Greek Old Testament (such as "most prudent" in Genesis 3:1) are no longer marked as guesses.

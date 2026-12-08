@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.559",
+    "date": "2026-12-08",
+    "story": "mw-u2w5klk.349.166",
+    "kind": "fixed",
+    "text": "In Ezekiel 1 to 10, tapping an English word of Brenton's translation now opens the Greek word it renders."
+  },
+  {
+    "version": "0.7.559",
+    "date": "2026-12-08",
+    "story": "mw-fnvjof.17.358",
+    "kind": "fixed",
+    "text": "when you tell a passage back in full, the tutor no longer lists a line you told in your own shorter words as missed."
+  },
+  {
     "version": "0.7.558",
     "date": "2026-12-07",
     "story": "mw-u2w5klk.662",
