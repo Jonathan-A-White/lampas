@@ -362,7 +362,7 @@ Dan.2:35#8	T-NSN	ὁ		0.80
 Dan.2:35#9	N-NSN	ὄστρακον		0.80	
 Dan.2:35#17	T-NSN	ὁ		0.80	
 Dan.2:35#18	N-NSN	χρυσίον		0.80	
-Dan.2:35#22	A-NSN-C	λεπτός	guess	0.40	guess: the model answered with no candidates
+Dan.2:35#22	A-NSN-C	λεπτός		0.80	
 Dan.2:35#28	P-APN	αὐτός		0.80	
 Dan.2:35#32	A-ASN-N	μηδείς	unsure	0.50	model: unsure
 Dan.2:35#35	P-GPN	αὐτός		0.80	
