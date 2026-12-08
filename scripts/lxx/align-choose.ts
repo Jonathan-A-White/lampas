@@ -321,6 +321,8 @@ export function applyModel(chapter: Chapter, allRows: readonly ModelRow[]): Mode
  * the Greek positions they render: the chunks that read so are replaced by ONE chunk `{ t, g, s?, c, y: 'model' }` (the supplied words go to it); `g` `-` makes of them a chunk that renders no Greek word.
  * A fix's words are whole chunks; where no whole chunks read so, a fix may begin or end inside a chunk that renders no Greek word (Genesis 17:13: 'money' of the run's chunk 'money shall'), and the words it
  * leaves are a chunk of their own, of the same kind. A chunk that renders a Greek word is never cut.
+ * Where a fix's words read in several places of the verse (a phrase that stands twice, 'living creatures' of Ezekiel 1:13), the place whose chunks hold one of the Greek words the row gives is the one it names;
+ * if that does not leave one place, the fix is stale (mw-u2w5klk.349.235).
  * Fixes come after the runs and before joinSupplied, so a run's number is still the aligner's own. A verse's fixes are applied together and kept only if every one finds its words once in the verse, no
  * Greek word is then in two chunks, and no Greek word that had English is left without; otherwise the verse is kept as it was and named as stale (the aligner changed since the fix), never dropped.
  */
@@ -356,7 +358,12 @@ export function applyFixes(chapter: Chapter, rows: readonly ModelRow[]): Modelle
       }
       // a fix whose words are whole chunks reads as it always did; only when none is, may it cut into a chunk of no Greek word
       const whole = found.filter((f) => f.whole);
-      const at = whole.length > 0 ? whole : found;
+      let at = whole.length > 0 ? whole : found;
+      // a phrase that stands twice in a verse ('living creatures', Ezekiel 1:13) finds its words in several places: the row names the one whose chunks hold a Greek word the row gives (mw-u2w5klk.349.235)
+      if (at.length > 1) {
+        const mine = at.filter((f) => e.slice(spots[f.from].i, spots[f.to].i + 1).some((c) => c.g.some((k) => r.g.includes(k))));
+        if (mine.length === 1) at = mine;
+      }
       if (at.length !== 1) {
         stale.push(`${ref} fix '${r.text}' ${at.length === 0 ? 'finds no such chunks' : 'finds them in several places'}: the verse is kept as the model pass left it`);
         return verse;

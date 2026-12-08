@@ -5,7 +5,7 @@
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 29,
+      "model": 28,
       "leftovers": [
         ["1:1:day", "'the fifth day of the month' renders πέμπτῃ τοῦ μηνός; the Greek has no word for 'day'."],
         ["1:1:pass", "'it came to pass' renders ἐγένετο, which 'to' holds."],
@@ -33,7 +33,6 @@
         ["1:19:creatures", "'creatures' is the second word of 'living creatures'; ζῷον is on 'living' (a fix is not possible where the phrase stands twice in the verse)."],
         ["1:21:wheels", "Brenton names the subject 'the wheels' of a verb the Greek has alone (ἐπορεύοντο, ἱστήκεισαν); the Greek has no τροχοί here."],
         ["1:21:wheels", "Brenton names the subject 'the wheels' of a verb the Greek has alone (ἐπορεύοντο, ἱστήκεισαν); the Greek has no τροχοί here."],
-        ["1:22:spread", "'spread out' renders ἐκτεταμένον, which 'out' holds."],
         ["1:23:reaching", "'reaching one to the other' renders ἑτέρα τῇ ἑτέρᾳ, held by 'one' and 'the other'."],
         ["1:26:head", "'over their head' renders ὑπὲρ κεφαλῆς, which is in the Greek of 1:25; Brenton's 1:26 begins with it."]
       ]

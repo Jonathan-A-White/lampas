@@ -11,7 +11,7 @@ import { alignReportFile, lettersOf, renderBookReport, stemOf } from '../../scri
 import { FUNCTION_WORDS } from '../../scripts/lxx/unpaired';
 import { mappingWord, morpheusCacheFile, recordedMapping, recordedWithout, withoutList } from '../../scripts/lxx/morpheus';
 import { alignFileChapters, checkFiles, checkLeftovers, expectBooks, expectCommand, measureShipped, readExpect } from '../../scripts/lxx/align-expect';
-import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
+import { ALIGN_CHOICES_DIR, alignChoicesName, applyFixes, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
 import { OLD_TESTAMENT, REPORT_DOC, REPORT_END, runReport } from '../../scripts/lxx/report';
 import { GAPS_DOC, runGrammarGaps, SHIPPED_DIRS } from '../../scripts/lxx/grammar-gaps';
@@ -1253,5 +1253,57 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
       });
     }
     expect(modelWoven).toBeGreaterThan(40);
+  });
+});
+
+/**
+ * A fix row can name the second occurrence of a phrase that stands twice in a verse (mw-u2w5klk.349.235), Ezekiel 1:13 and 1:19 in miniature: 'living creatures' is two words of the aligner's 'living' on ζῷα
+ * and the model's 'creatures' with no Greek, twice over. The fix's text finds both places; the Greek word the row gives is held by the chunks of one of them, and that place is the one it names.
+ * These are in miniature on purpose (no sources needed), so they run wherever the suite does.
+ */
+describe('a fix row names one occurrence of a phrase that repeats in a verse', () => {
+  const word = (t: string): Chapter['verses'][number]['g'][number] => ({ t, tr: t, s: '', l: t, p: 'N-NPN', y: '1', c: 0.9 });
+  const GREEK = ['τὰ', 'ζῷα', 'καὶ', 'ζῷα'];
+  const chunks = (): EnglishChunk[] => [
+    { t: 'the', g: [0], c: 0.85, y: 'align' },
+    { t: 'living', g: [1], c: 0.85, y: 'align' },
+    { t: 'creatures', g: [], c: 0.8, y: 'model' },
+    { t: 'and', g: [2], c: 0.85, y: 'align' },
+    { t: 'living', g: [3], c: 0.85, y: 'align' },
+    { t: 'creatures', g: [], c: 0.8, y: 'model' },
+  ];
+  const chapter = (e: EnglishChunk[] = chunks()): Chapter => {
+    const g = GREEK.map(word);
+    e.forEach((chunk, i) => chunk.g.forEach((k) => (g[k].e = i)));
+    return { code: 'eze', book: 'Ezekiel', chapter: 1, verses: [{ n: 13, g, e }] } as unknown as Chapter;
+  };
+  const row = (text: string, g: number[]): Parameters<typeof applyFixes>[1][number] => ({ ref: 'Eze.1:13', run: FIX_RUN, text, g, mark: '' as const, confidence: 0.8 });
+  const shown = (done: ReturnType<typeof applyFixes>): Array<[string, number[]]> => done.chapter.verses[0].e.map((c) => [c.t, c.g]);
+
+  it('gives the second occurrence its Greek word: the row names the Greek word that chunks of that place hold', () => {
+    const done = applyFixes(chapter(), [row('living creatures', [3])]);
+    expect(done.stale).toEqual([]);
+    expect(shown(done)).toEqual([['the', [0]], ['living', [1]], ['creatures', []], ['and', [2]], ['living creatures', [3]]]);
+    expect(done.chapter.verses[0].e[4].y).toBe('model');
+    expect(done.chapter.verses[0].g.map((w) => w.e)).toEqual([0, 1, 3, 4]);
+    expect(septuagintChunkLinked(done.chapter.verses[0].e[4])).toBe(true);
+  });
+
+  it('gives the first occurrence its own, and both rows together mend both', () => {
+    const first = applyFixes(chapter(), [row('living creatures', [1])]);
+    expect(first.stale).toEqual([]);
+    expect(shown(first)).toEqual([['the', [0]], ['living creatures', [1]], ['and', [2]], ['living', [3]], ['creatures', []]]);
+    const both = applyFixes(chapter(), [row('living creatures', [1]), row('living creatures', [3])]);
+    expect(both.stale).toEqual([]);
+    expect(shown(both)).toEqual([['the', [0]], ['living creatures', [1]], ['and', [2]], ['living creatures', [3]]]);
+  });
+
+  it('still refuses a fix whose words stand in several places when no chunk of one of them holds its Greek word (or it has none)', () => {
+    for (const g of [[0], []]) {
+      const was = chapter().verses[0];
+      const done = applyFixes(chapter(), [row('living creatures', g)]);
+      expect(done.chapter.verses[0]).toEqual(was);
+      expect(done.stale.join(' ')).toContain('finds them in several places');
+    }
   });
 });
