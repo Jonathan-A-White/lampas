@@ -538,8 +538,8 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
     // Μειχαία is a case of the name Μειχαίας (story mw-u2w5klk.448): beside, never settling
     expect(outOf(got, at('Μειχαία')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toContain(nfc('Μειχαίας N-GSM'));
     expect(outOf(got, at('Μειχαία')).candidates.every((c) => c.beside === true)).toBe(true);
-    // a name in -ς: its nominative, and (story mw-u2w5klk.448) the genitive of the feminine in -α it may be
-    expect(outOf(got, at('Βαναίας')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Βαναίας N-NSM'), nfc('Βαναίας N-NSF'), nfc('Βαναία N-GSF')]);
+    // a name in -ς: its nominative, (story mw-u2w5klk.448) the genitive of the feminine in -α it may be, and (story mw-u2w5klk.698) the masculine genitive Swete writes as the nominative
+    expect(outOf(got, at('Βαναίας')).candidates.map((c) => `${c.lemma} ${c.morph}`)).toEqual([nfc('Βαναίας N-NSM'), nfc('Βαναίας N-NSF'), nfc('Βαναία N-GSF'), nfc('Βαναίας N-GSM')]);
   });
 
   it('takes the ending rule on the form alone', () => {

@@ -66,7 +66,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, type Candidate, type Parser } from './parser';
+import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -1263,7 +1263,8 @@ export function completeReadings(
       for (const n of formNameReadings(form)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
     // a name the lexicons or Morpheus read as a common word, or in the one gender a lexicon has it (story mw-u2w5klk.438: Λεία as λεῖος and λεία, Καδής as κάδος, Ἅνναν as Ἄννας N-ASM): the name's own readings of its shape beside them
-    if (parser && context.capital?.(word.ref) && candidates.some((c) => !c.source) && candidates.every((c) => /^(N-|A-|ADV)/.test(c.morph))) {
+    // (a verb among the readings does not keep a form in -ας from being a name when none of them is a capital's but Morpheus's: Εἴρας, 2Sa.20:26#3, was εἰρ, ἐρῶ and εἴρω; not -σας, -ξας, -ψας, -κας, which a participle or a perfect ends in; story mw-u2w5klk.698)
+    if (parser && context.capital?.(word.ref) && candidates.some((c) => !c.source) && candidates.every((c) => /^(N-|A-|ADV)/.test(c.morph) || (c.morph.startsWith('V-') && /ασ$/.test(bareOf(form)) && !/[σξψκ]ασ$/.test(bareOf(form)) && !candidates.some((x) => isCapital(x.lemma) && x.source !== 'morpheus')))) {
       const parserName = candidates.some((c) => isCapital(c.lemma) && c.source !== 'morpheus' && c.source !== 'form');
       const owed = parserName ? [...nameOtherGender(form, candidates), ...nameOtherCase(form, candidates)] : context.lowerCase?.(form) ? [] : nameBesideMorpheus(form, candidates);
       for (const n of owed) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
@@ -1271,6 +1272,10 @@ export function completeReadings(
     // a gentilic the lexicon or Morpheus reads as an adjective (story mw-u2w5klk.542: Ἀμορραίων as Ἀμορραῖος A-GPM) is the noun for the man too: the capital mid-clause says so, and the masculine noun is offered beside the adjective
     if (parser && context.capital?.(word.ref) && !context.lowerCase?.(form) && candidates.every((c) => /^(N-|A-|ADV)/.test(c.morph))) {
       for (const n of nameFromAdjective(candidates)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
+    }
+    // a name that does not decline takes its article's gender and number, a place named in the neuter plural its plural (story mw-u2w5klk.698: τῇ Ἀβέλ, τὰ Βαλλάθ, Γάλγαλα; parser.ts widerNameReadings)
+    if (parser && context.capital?.(word.ref) && isCapital(form)) {
+      for (const n of widerNameReadings(form, candidates, articleBefore(word.ref, formOf) ?? [])) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_WIDER), source: 'form' });
     }
     // a name Morpheus reads only as a lower-case noun it makes up (story mw-u2w5klk.519: Job.42:17#56 Ζάρε as ζάρος N-VSM, a lemma neither TBESG nor the New Testament has): the capital in mid-clause says a name, and its ending is
     // none a rule reads (-ε after a consonant with the accent earlier, a vocative's or an imperative's in Greek), so the form is the name's own lemma in every case of every gender, beside Morpheus's
@@ -1458,15 +1463,21 @@ const ARTICLE_FORMS: Readonly<Record<string, readonly string[]>> = {
   τουσ: ['APM'], τασ: ['APF'], των: ['GPM', 'GPF', 'GPN'], τοισ: ['DPM', 'DPN'], ταισ: ['DPF'],
 };
 
+/** The article's readings ('DSF', 'NPN' and 'APN') when the word before `ref` is one, undefined for another word or the first of a verse. */
+function articleBefore(ref: string, formOf: (ref: string) => string): readonly string[] | undefined {
+  const at = /#(\d+)$/.exec(ref);
+  if (!at || Number(at[1]) < 2) return undefined;
+  return ARTICLE_FORMS[bareOf(formOf(ref.replace(/#\d+$/, `#${Number(at[1]) - 1}`)) ?? '')];
+}
+
 /**
  * The same case and number in the article's gender, for each noun Morpheus gives in another gender only (story mw-u2w5klk.449: Morpheus lists ἅλως as N-APF and N-NSF, and τοὺς before it is masculine, which is how
  * Swete has the noun). The article is the word just before; only Morpheus's readings are matched, and only where the article's case and number are the reading's own.
  */
 function articleGender(candidates: readonly WordCandidate[], ref: string, formOf: (ref: string) => string): WordCandidate[] {
-  const at = /#(\d+)$/.exec(ref);
   // only a noun of Morpheus's has the word before it asked for
-  if (!at || Number(at[1]) < 2 || !candidates.some((c) => c.source === 'morpheus' && c.morph.startsWith('N-'))) return [];
-  const article = ARTICLE_FORMS[bareOf(formOf(ref.replace(/#\d+$/, `#${Number(at[1]) - 1}`)) ?? '')];
+  if (!candidates.some((c) => c.source === 'morpheus' && c.morph.startsWith('N-'))) return [];
+  const article = articleBefore(ref, formOf);
   if (!article) return [];
   const out: WordCandidate[] = [];
   for (const c of candidates) {
@@ -1710,6 +1721,7 @@ const lowerFirst = (form: string): string => {
 const OPENING_NAME_ENDING = /(ς|ου|ῳ)$/u;
 const OPENING_VERB_ENDING = /(εις|ῃς|ῇς)$/u;
 const VIA_MORPHEUS_LOWER = 'Morpheus: the second method, a build tool, on the form in lower case (the capital only opens a clause)';
+const VIA_NAME_WIDER = 'a name that does not decline: the gender and number of its article, or the plural of a place named in the neuter plural';
 const VIA_NAME_FORM = 'a name no lexicon has: the form itself as the lemma, a Greek nominative or a Hebrew name\'s ending';
 
 /**
@@ -1736,7 +1748,8 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   }
   // an indeclinable noun: the form is its lemma, and a case no declined noun has (genitive, dative) says it does not decline: every case of its genders
   const same = out.filter((c) => /^N-[NGDAV]S[MFN]$/.test(c.morph) && plain(c.lemma) === plain(form));
-  const doesNotDecline = same.filter((c) => /^N-[GD]/.test(c.morph));
+  // (not a masculine in -ας in the genitive: Ἀχειμάας N-GSM is the Hebrew name Swete writes so in the genitive, parser.ts declinedNameReadings; its other cases are not the form; story mw-u2w5klk.698)
+  const doesNotDecline = same.filter((c) => /^N-[GD]/.test(c.morph) && !(c.morph === 'N-GSM' && /ασ$/.test(bareOf(c.lemma))));
   for (const c of doesNotDecline) {
     for (const k of 'NGDAV') if (!owned(c.lemma, `N-${k}S${c.morph.slice(-1)}`)) out.push(beside(c.lemma, `N-${k}S${c.morph.slice(-1)}`, VIA_INDECLINABLE));
   }
