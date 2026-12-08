@@ -1,7 +1,7 @@
 // src/ui/swipeAway.ts — a swipe up on a small bar puts it away (mw-fnvjof.17.390): the Reader's 'Resume · <place>' bar, the Play all row of a verse list and the
 // Resume of a reference card share this one piece. By itself putting it away is for this visit only: the bar is offered again the next time its screen opens, or when its
 // `key` (the place it offers) changes. A bar that offers a saved place passes `onAway`, which runs once the bar has gone and forgets that place for good (mw-fnvjof.17.399:
-// the Reader's chapter bar and Play all do; the reference card's Resume does not yet). The bar goes with a slide up and a fade (EXIT_MS; none under prefers-reduced-motion):
+// the Reader's chapter bar, Play all and the reference card's Resume all do, mw-fnvjof.17.402). The bar goes with a slide up and a fade (EXIT_MS; none under prefers-reduced-motion):
 // `leaving` is true while it does, and the bar takes `SWIPE_LEAVING_CLASS` then. `SWIPE_HINT_CLASS` draws a small grab handle on the bar, the hint that it can be swiped. Pointer events, as the chapter swipe (src/reader/useChapterSwipe.ts)
 // has them, with that swipe's length and time: at least SWIPE_MIN_PX up, more up than across, finished within SWIPE_MAX_MS. A tap on a button of the bar is not
 // one, and the bar takes `SWIPE_AWAY_CLASS` so the browser leaves a drag on it to the page (no scrolling starts on it).
