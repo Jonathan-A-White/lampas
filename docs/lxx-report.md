@@ -25,7 +25,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 
 | Book | Words | Layer 1 | Layer 2 | Layer 2a | Layer 3 | Pending | Guesses | Breaks per 1,000 | Second pass differs | Morpheus agreed / differed / unknown | Shipped chapters | Bar |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.5% | 0.5 | 2.2% of 415 | 0 / 41 / 118 | all | SHIPPABLE |
+| Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.5% | 0.5 | 2.2% of 415 | 5 / 41 / 113 | all | SHIPPABLE |
 | Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 0.7% | 0.6 | 3.0% of 329 | 63 / 21 / 85 | all | SHIPPABLE |
 | Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.5% | 0 | 0.5% | 0.3 | 0.8% of 253 | 39 / 7 / 41 | all | SHIPPABLE |
 | Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.3% | 26.9% | 0 | 0.5% | 0.2 | 4.5% of 337 | 23 / 12 / 85 | all | SHIPPABLE |
