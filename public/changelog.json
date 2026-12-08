@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.560",
+    "date": "2026-12-08",
+    "story": "mw-fnvjof.17.399",
+    "kind": "new",
+    "text": "Swiping the Resume bar up now forgets your place for good, the bar slides away, and a small handle hints that you can swipe it."
+  },
+  {
+    "version": "0.7.560",
+    "date": "2026-12-08",
+    "story": "mw-u2w5klk.663",
+    "kind": "fixed",
+    "text": "Brenton's English for 1 Kings 2 now sits under the Greek verses it translates, instead of leaving the Greek of Shimei's story without English."
+  },
+  {
     "version": "0.7.559",
     "date": "2026-12-08",
     "story": "mw-u2w5klk.349.166",

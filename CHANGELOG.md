@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.560
+_2026-12-08_
+- New: Swiping the Resume bar up now forgets your place for good, the bar slides away, and a small handle hints that you can swipe it.
+- Fixed: Brenton's English for 1 Kings 2 now sits under the Greek verses it translates, instead of leaving the Greek of Shimei's story without English.
+
 ## 0.7.559
 _2026-12-08_
 - Fixed: In Ezekiel 1 to 10, tapping an English word of Brenton's translation now opens the Greek word it renders.
