@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.569
+_2026-12-08_
+- Fixed: In the Greek Proverbs, the English now sits under the right Greek verses in chapters 15, 16 and 20.
+
 ## 0.7.567
 _2026-12-08_
 - New: The sermon read-aloud sheet now has an "Open the original" link under the title that opens the page the words came from.
