@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.567
+_2026-12-08_
+- New: The sermon read-aloud sheet now has an "Open the original" link under the title that opens the page the words came from.
+
 ## 0.7.564
 _2026-12-08_
 - Fixed: Tapping an English word in 2 Samuel chapters 1 to 7 now opens the Greek word it renders.
