@@ -499,7 +499,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.20:19#15	D-ASN	οὗτος		0.80	
 1Ki.20:19#16	D-APN	ὅδε, ἥδε		0.80	
 1Ki.20:19#22	R-DSM	ὅς, ἥ		0.80	
-1Ki.20:19#23	V-AAI-3P	λείχω	guess	0.40	guess: the model chose outside the candidates
+1Ki.20:19#23	V-AAI-3P	λείχω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Ki.20:19#29	T-ASN	ὁ		0.80	
 1Ki.20:19#30	N-ASN	αἷμα		0.80	
 1Ki.20:19#31	N-GSM	Ναβουθαί		0.80	
