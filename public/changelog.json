@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.564",
+    "date": "2026-12-08",
+    "story": "mw-u2w5klk.349.170",
+    "kind": "fixed",
+    "text": "Tapping an English word in 2 Samuel chapters 1 to 7 now opens the Greek word it renders."
+  },
+  {
     "version": "0.7.562",
     "date": "2026-12-08",
     "story": "mw-fnvjof.17.402",

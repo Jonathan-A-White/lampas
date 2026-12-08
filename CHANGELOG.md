@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.564
+_2026-12-08_
+- Fixed: Tapping an English word in 2 Samuel chapters 1 to 7 now opens the Greek word it renders.
+
 ## 0.7.562
 _2026-12-08_
 - Fixed: swiping the Resume button away on a Bible reference card now forgets your place, like the other Resume bars, until you listen there again.
