@@ -99,7 +99,7 @@ ref	run	text	g	mark	confidence
 2sa.1:13	5	he	-		0.80
 2sa.1:13	6	am the	-		0.80
 2sa.1:13	7	of an	-		0.80
-2sa.1:13	8	sojourner.	-		0.80
+2sa.1:13	8	sojourner.	15		0.80
 2sa.1:14	1	David	3		0.80
 2sa.1:14	2	to	-		0.80
 2sa.1:14	3	was it	-		0.80
