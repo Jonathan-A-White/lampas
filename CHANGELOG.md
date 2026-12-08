@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.561
+_2026-12-08_
+- Fixed: In Ezekiel 1:22, tapping "spread out" in Brenton's translation now opens its Greek word.
+
 ## 0.7.560
 _2026-12-08_
 - New: Swiping the Resume bar up now forgets your place for good, the bar slides away, and a small handle hints that you can swipe it.
