@@ -94,6 +94,13 @@ describe('a name beside a lexicon’s adjective, and beside verbs (mw-u2w5klk.69
     expect(got).toEqual(expect.arrayContaining([nfc('Ἀδωνείας N-NSM'), nfc('Ἀδωνείας N-GSM')]));
   });
 
+  it('reads Σαμαίαν (1Ki.12:22#6) as the accusative of the name Σαμαίας (Shemaiah): Morpheus’s adjective Σαμαῖος A-ASF is no man (mw-u2w5klk.708)', () => {
+    const have = [cand('Σαμαῖος', 'A-ASF', 'morpheus')];
+    expect(names(nameBesideMorpheus(nfc('Σαμαίαν'), have))).toContain(nfc('Σαμαίας N-ASM'));
+    // the listing's own candidate (the lower-case lemma the parser makes of it) beside Morpheus's
+    expect(listed('Σαμαίαν', [cand('σαμαῖος', 'A-ASF'), ...have], undefined)).toContain(nfc('Σαμαίας N-ASM'));
+  });
+
   it('still reads a gentilic Morpheus gives as a Greek adjective right: Ἀμορραίων stays as it was', () => {
     expect(nameBesideMorpheus(nfc('Ἀμορραίων'), [cand('Ἀμορραῖος', 'A-GPM', 'morpheus')])).toEqual([]);
   });

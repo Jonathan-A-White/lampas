@@ -631,8 +631,9 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
   // a reading is owned by its lemma's letters, its capital and its parsing: Λεία (the name) is not λεία (the word), which Morpheus gives under the same letters (story mw-u2w5klk.438)
   const ownedKey = (c: { lemma: string; morph: string }): string => `${bareOf(c.lemma)}|${isCapital(c.lemma)}|${c.morph}`;
   const owned = new Set(have.map(ownedKey));
-  // (a capital adjective in -ος does not stand for the masculine name of a form in -ας: Morpheus's Ἀδώνειος A-GSF is no reading of Ἀδωνείας, Adonijah; story mw-u2w5klk.698)
-  const capitals = have.filter((c) => isCapital(c.lemma) && !(c.morph.startsWith('A-') && /ασ$/.test(bareOf(form))));
+  // (a capital adjective in -ος does not stand for the masculine name of a form in -ας: Morpheus's Ἀδώνειος A-GSF is no reading of Ἀδωνείας, Adonijah; story mw-u2w5klk.698;
+  // nor for the accusative of a name in -ίας: Σαμαῖος A-ASF is no reading of Σαμαίαν, Shemaiah; story mw-u2w5klk.708)
+  const capitals = have.filter((c) => isCapital(c.lemma) && !(c.morph.startsWith('A-') && /(ασ|ιαν)$/.test(bareOf(form))));
   // a lemma with a capital that is not the form (Λυδός for Λυδοί, a Greek name Morpheus declines) or that is the form of no noun (Συριστί, an adverb) is a name Morpheus has right: it keeps what it gives
   // (not Εἴρα N-GSF for Εἴρας, 2Sa.20:26#3: a feminine's genitive is also the masculine in -ας, the name's nominative; story mw-u2w5klk.698)
   const genitiveOfFeminine = capitals.some((c) => c.morph === 'N-GSF' && `${bareOf(c.lemma)}σ` === bareOf(form));
