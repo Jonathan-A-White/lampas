@@ -35,24 +35,47 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
   let stale: string[] = [];
   let shipped: Shipped;
   let shippedDir = '';
+  // the chapters of a book's model files that a ship left out, with the ship's own line of why, per ship ('plain' is the ship with no model pass); mw-u2w5klk.725: a Morpheus mapping that no longer offers a reading a
+  // choices row names leaves that chapter pending, so the ship drops it, and this block used to end in 'ENOENT: gen/24.json' with the reason only in the ship's log
+  let notShipped: string[] = [];
+  // a chapter the ship did not write is left out of the map (the test above says which and why), so the other tests are not hidden behind an ENOENT
   const read = (dir: string): Map<number, Chapter> => {
     const out = new Map<number, Chapter>();
-    for (const n of MODELLED) out.set(n, JSON.parse(readFileSync(join(dir, 'gen', `${n}.json`), 'utf8')) as Chapter);
+    for (const n of MODELLED) {
+      const file = join(dir, 'gen', `${n}.json`);
+      if (existsSync(file)) out.set(n, JSON.parse(readFileSync(file, 'utf8')) as Chapter);
+    }
     return out;
   };
+  const leftOut = (which: string, ran: Shipped, log: string[]): string[] =>
+    expectBooks().flatMap((code) => {
+      const got = ran.books.find((b) => b.code === code)?.shipped ?? [];
+      return alignFileChapters(code).filter((n) => !got.includes(n)).map((n) => {
+        const why = log.find((l) => l.startsWith(`${code}: chapter ${n} is not shipped`));
+        return `${which} ship: ${code} ${n} has a model file and no shipped chapter. ${why ?? '(the ship says nothing of it)'}`;
+      });
+    });
   beforeAll(async () => {
     const a = mkdtempSync(join(tmpdir(), 'lampas-lxx-model-a-'));
     const b = mkdtempSync(join(tmpdir(), 'lampas-lxx-model-b-'));
     dirs.push(a, b);
     const log: string[] = [];
-    await runShip(['--out', a], { ...sources, alignDir: '', log: () => undefined });
+    const plainLog: string[] = [];
+    const plain = await runShip(['--out', a], { ...sources, alignDir: '', log: (l) => plainLog.push(l) });
     shipped = await runShip(['--out', b], { ...sources, log: (l) => log.push(l) });
     shippedDir = b;
+    notShipped = [...leftOut('plain', plain, plainLog), ...leftOut('model-pass', shipped, log)];
     base = read(a);
     withModel = read(b);
     stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
+
+  // every chapter that has a model file ships, with and without the model pass (mw-u2w5klk.725: a mapping bump left Genesis 24's rows naming readings the new cache did not offer, the chapter was pending, and main went red
+  // as 'ENOENT: gen/24.json'); the fix is the book's choices rows (npm run lxx:choose --recheck), which the line names the words of
+  it('ships each chapter that has a model file, with and without the model pass', () => {
+    expect(notShipped).toEqual([]);
+  });
 
   it('has a model file for each chapter its sidecar names (and the sidecar names no other), and none of its runs is stale', () => {
     const problems = expectBooks().flatMap((code) => checkFiles(code, readExpect(code)!, alignFileChapters(code)));
