@@ -1,0 +1,89 @@
+{
+  "reasons": {
+    "other-verse-2sa": "It is English of the Greek verse beside this one: Brenton's verse and Swete's do not begin and end at the same words (2 Samuel 2:31's 'Asael' is the last word of Swete 2:30, 3:35's 'assembled to weep' is Swete 3:34's last words, 6:3's 'with the ark' is the first words of Swete 6:4), and a model chunk cannot point at a Greek word of another verse; each was read against the verse before and after it (mw-u2w5klk.349.170).",
+    "added-2sa": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English ('son' before a name, 'put' and 'yourselves', 'free' of 'an inheritance on every side', the name or the word the Greek leaves understood), each read against its verse and Swete's Greek (mw-u2w5klk.349.170).",
+    "second-word-2sa": "It is the second or later word of an English phrase for one Greek word that the aligner already put on a neighbouring word ('hinder end', 'brought' of 'brought the tidings', 'go forth', 'together with', 'too hard'), a pair the model pass does not touch, so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.170)."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["1:5:brought", "second-word-2sa"],
+        ["1:6:brought", "second-word-2sa"],
+        ["1:13:brought", "second-word-2sa"],
+        ["1:24:together", "second-word-2sa"]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["2:5:david", "added-2sa"],
+        ["2:5:jonathan", "added-2sa"],
+        ["2:5:lord", "added-2sa"],
+        ["2:5:son", "added-2sa"],
+        ["2:16:thrust", "added-2sa"],
+        ["2:23:end", "second-word-2sa"],
+        ["2:23:hinder", "second-word-2sa"],
+        ["2:23:mean", "second-word-2sa"],
+        ["2:30:asael", "other-verse-2sa"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["3:2:son", "added-2sa"],
+        ["3:3:son", "added-2sa"],
+        ["3:3:son", "added-2sa"],
+        ["3:4:son", "added-2sa"],
+        ["3:5:son", "added-2sa"],
+        ["3:31:yourselves", "added-2sa"],
+        ["3:34:put", "second-word-2sa"],
+        ["3:35:assembled", "other-verse-2sa"],
+        ["3:35:weep", "other-verse-2sa"],
+        ["3:39:too", "second-word-2sa"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["4:1:ner", "added-2sa"],
+        ["4:1:son", "added-2sa"],
+        ["4:4:way", "added-2sa"],
+        ["4:6:house", "added-2sa"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 6,
+      "leftovers": [
+        ["5:12:sake", "added-2sa"],
+        ["5:13:born", "added-2sa"],
+        ["5:13:more", "added-2sa"],
+        ["5:17:went", "second-word-2sa"],
+        ["5:24:forth", "second-word-2sa"],
+        ["5:24:go", "second-word-2sa"]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 2,
+      "leftovers": [
+        ["6:3:ark", "other-verse-2sa"],
+        ["6:3:lived", "added-2sa"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 3,
+      "leftovers": [
+        ["7:1:free", "added-2sa"],
+        ["7:19:lord", "added-2sa"],
+        ["7:21:wrought", "added-2sa"]
+      ]
+    }
+  }
+}
