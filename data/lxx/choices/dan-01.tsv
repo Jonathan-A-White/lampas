@@ -343,8 +343,8 @@ Dan.2:31#21	V-LAI-3S	ἵστημι		0.80
 Dan.2:31#22	PREP	ἐναντίον		0.80	
 Dan.2:32#9	T-NSN	ὁ		0.80	
 Dan.2:32#10	N-NSN	στῆθος		0.80	
-Dan.2:32#14	N-NPM	ἀργύρεος	unsure	0.50	model: unsure
-Dan.2:32#20	N-NPM	χάλκεος	unsure	0.50	model: unsure
+Dan.2:32#14	A-NPM	ἀργύρεος	unsure	0.50	model: unsure
+Dan.2:32#20	A-NPM	χάλκεος	unsure	0.50	model: unsure
 Dan.2:33#1	T-NPN	ὁ		0.80	
 Dan.2:33#3	N-NPN	σκέλος		0.80	
 Dan.2:33#4	A-NPN	σιδήρεος		0.80	
@@ -389,7 +389,7 @@ Dan.2:41#21	A-NSF	διμερής		0.80
 Dan.2:41#29	V-RPP-ASM	ἀναμίσγω		0.80	
 Dan.2:42#6	N-NSN	μέρος		0.80	
 Dan.2:42#8	X-NSN	τις		0.80	
-Dan.2:42#9	N-NSN	σιδήρεος	unsure	0.50	model: unsure
+Dan.2:42#9	A-NSN	σιδήρεος	unsure	0.50	model: unsure
 Dan.2:42#10	N-NSN	μέρος		0.80	
 Dan.2:42#12	X-NSN	τις		0.80	
 Dan.2:42#13	A-NSN	ὀστράκινος		0.80	
@@ -481,7 +481,7 @@ Dan.3:5#1	CONJ	ὅταν		0.80
 Dan.3:5#7	N-GSF	σῦριγξ		0.80	
 Dan.3:5#10	N-GSF	σαμβύκη		0.80	
 Dan.3:5#17	A-GPN	μουσικός	unsure	0.50	model: unsure
-Dan.3:5#23	N-DSF	χρύσεος	unsure	0.50	model: unsure
+Dan.3:5#23	A-DSF	χρύσεος	unsure	0.50	model: unsure
 Dan.3:5#26	N-NSM	Ναβουχοδονοσόρ		0.80	
 Dan.3:7#5	D-DSM	ἐκεῖνος		0.80	
 Dan.3:7#6	CONJ	ὅτε		0.80	
@@ -495,7 +495,7 @@ Dan.3:7#27	V-PAP-NPN	πίπτω		0.80
 Dan.3:7#28	A-NPN	πᾶς		0.80	
 Dan.3:7#29	T-NPN	ὁ		0.80	
 Dan.3:7#30	N-NPN	ἔθνος		0.80	
-Dan.3:7#38	N-DSF	χρύσεος	unsure	0.50	model: unsure
+Dan.3:7#38	A-DSF	χρύσεος	unsure	0.50	model: unsure
 Dan.3:7#41	N-NSM	Ναβουχοδονοσόρ		0.80	
 Dan.3:7#44	PREP	κατέναντι		0.80	
 Dan.3:7#45	D-GSM	οὗτος		0.80	
@@ -510,7 +510,7 @@ Dan.3:10#11	V-AAS-3S	ἀκούω		0.80
 Dan.3:10#16	N-GSF	σῦριγξ		0.80	
 Dan.3:10#19	N-GSF	σαμβύκη		0.80	
 Dan.3:10#26	A-GPN	μουσικός	unsure	0.50	model: unsure
-Dan.3:10#32	N-DSF	χρύσεος	unsure	0.50	model: unsure
+Dan.3:10#32	A-DSF	χρύσεος	unsure	0.50	model: unsure
 Dan.3:11#7	V-FPI-3S	ἐμβάλλω		0.80	
 Dan.3:12#1	V-PAI-3P	εἰμί		0.80	
 Dan.3:12#3	X-NPM	τις		0.80	
@@ -519,7 +519,7 @@ Dan.3:12#5	N-NPM	Ἰουδαῖος	unsure	0.50	model: unsure
 Dan.3:12#13	N-NSM	Σεδράχ		0.80	
 Dan.3:12#14	N-NSM	Μισάχ		0.80	
 Dan.3:12#15	N-NSM	Ἀβδεναγώ		0.80	
-Dan.3:12#35	N-DSF	χρύσεος	unsure	0.50	model: unsure
+Dan.3:12#35	A-DSF	χρύσεος	unsure	0.50	model: unsure
 Dan.3:12#37	V-AAI-2S	ἵστημι	unsure	0.50	model: unsure
 Dan.3:13#2	N-NSM	Ναβουχοδονοσόρ		0.80	
 Dan.3:13#3	V-APP-NSM	θυμόω		0.80	
@@ -533,12 +533,12 @@ Dan.3:14#11	N-VSM	Σεδράχ		0.80
 Dan.3:14#12	N-VSM	Μισάχ		0.80	
 Dan.3:14#13	N-VSM	Ἀβδεναγώ		0.80	
 Dan.3:14#18	V-PAI-2P	λατρεύω		0.80	
-Dan.3:14#23	N-DSF	χρύσεος	unsure	0.50	model: unsure
+Dan.3:14#23	A-DSF	χρύσεος	unsure	0.50	model: unsure
 Dan.3:15#5	V-PAI-2P	ἔχω		0.80	
 Dan.3:15#12	N-GSF	σῦριγξ		0.80	
 Dan.3:15#16	N-GSF	σαμβύκη	guess	0.40	guess: the model answered with no candidates
 Dan.3:15#25	A-GPN	μουσικός	unsure	0.50	model: unsure
-Dan.3:15#31	N-DSF	χρύσεος	unsure	0.50	model: unsure
+Dan.3:15#31	A-DSF	χρύσεος	unsure	0.50	model: unsure
 Dan.3:15#38	V-PAM-2P	γινώσκω	unsure	0.50	model: unsure
 Dan.3:15#41	V-AAP-GPM	προσκυνέω		0.80	
 Dan.3:15#44	V-FPI-2P	ἐμβάλλω		0.80	
@@ -552,7 +552,7 @@ Dan.3:17#1	V-PAI-3S	εἰμί		0.80
 Dan.3:17#12	V-PAI-3S	εἰμί		0.80	
 Dan.3:17#29	V-2FMI-3S	ἐξαιρέω		0.80	
 Dan.3:18#3	A-NSN	φανερός		0.80	
-Dan.3:18#21	N-DSF	χρύσεος	unsure	0.50	model: unsure
+Dan.3:18#21	A-DSF	χρύσεος	unsure	0.50	model: unsure
 Dan.3:18#23	V-AAI-2S	ἵστημι	unsure	0.50	model: unsure
 Dan.3:19#2	N-NSM	Ναβουχοδονοσόρ		0.80	
 Dan.3:19#10	P-GSM	αὐτός		0.80	

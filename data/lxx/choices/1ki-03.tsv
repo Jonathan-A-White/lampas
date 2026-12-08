@@ -127,7 +127,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.7:16#29	N-NSN	ἔργον		0.80	
 1Ki.7:17#2	A-NPM	τέσσαρες		0.80	
 1Ki.7:17#3	N-NPM	τροχός		0.80	
-1Ki.7:17#4	N-NPM	χάλκεος	unsure	0.50	model: unsure
+1Ki.7:17#4	A-NPM	χάλκεος	unsure	0.50	model: unsure
 1Ki.7:17#10	T-NPN	ὁ		0.80	
 1Ki.7:17#11	V-PAP-NPN	προσέχω		0.80	
 1Ki.7:17#12	A-NPN	χάλκεος		0.80	
