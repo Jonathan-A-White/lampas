@@ -17,7 +17,15 @@ const accentsOf = (nfd: string): number => [...nfd].filter((c) => c === ACUTE ||
 
 /** The look-up key: no punctuation or brackets, lower case, grave as acute, an enclitic's second accent dropped (ἐξέθρεψέν -> ἐξέθρεψεν), elision as ’, NFC. */
 export function keyOf(word: string): string {
-  let d = word.replace(PUNCT, '').replace(ELISION, '\u2019').normalize('NFD').toLowerCase().replaceAll(GRAVE, ACUTE);
+  // A grave and an iota subscript on the word's last vowel (\u03c4\u1fc2, \u03b1\u1f50\u03c4\u1fc2: Swete's slip for \u03c4\u1fc7, \u03b1\u1f50\u03c4\u1fc7, 1Ki.12:26#5; story mw-u2w5klk.710) is a circumflex, as the dative's ending is
+  // written: an acute with a subscript (\u03c4\u1fc4) is no Greek word.
+  let d = word
+    .replace(PUNCT, '')
+    .replace(ELISION, '\u2019')
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/([\u03b1\u03b7\u03c9])\u0300(\u0345)$/u, `$1${CIRC}$2`)
+    .replaceAll(GRAVE, ACUTE);
   const accents = accentsOf(d);
   if (accents >= 2) {
     const i = Math.max(d.lastIndexOf(ACUTE), d.lastIndexOf(CIRC));
