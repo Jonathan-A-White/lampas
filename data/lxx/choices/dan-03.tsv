@@ -56,7 +56,7 @@ Dan.7:7#24	V-PAP-ASN	κοπανίζω		0.80
 Dan.7:7#26	T-DPM	ὁ		0.80	
 Dan.7:7#27	N-DPM	πούς		0.80	
 Dan.7:7#28	V-PAP-ASN	καταπατέω		0.80	
-Dan.7:7#29	ADV	διαφόρως	guess	0.40	guess: the model chose outside the candidates
+Dan.7:7#29	ADV	διαφόρως		0.80	
 Dan.7:7#30	V-PNP-ASN	χράομαι		0.80	
 Dan.7:7#32	A-APN	πᾶς		0.80	
 Dan.7:7#33	T-APN	ὁ		0.80	

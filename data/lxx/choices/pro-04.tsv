@@ -465,7 +465,7 @@ Pro.24:53#9	A-ASN	τέταρτος		0.80
 Pro.24:53#11	V-PAI-1S	ἐπιγινώσκω		0.80	
 Pro.24:54#1	N-APN	ἴχνος		0.80	
 Pro.24:54#8	N-GSF	πέτρα		0.80	
-Pro.24:54#11	N-GSF	ναῦς	guess	0.40	guess: the model answered with no candidates
+Pro.24:54#11	N-GSF	ναῦς		0.80	
 Pro.24:55#5	R-NSF	ὅς, ἥ		0.80	
 Pro.24:55#6	CONJ	ὅταν		0.80	
 Pro.24:55#8	V-AMP-NSF	ἀπονίζω		0.80	

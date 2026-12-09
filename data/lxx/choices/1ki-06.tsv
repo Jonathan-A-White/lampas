@@ -576,7 +576,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.16:28#164	N-ASM	Ἰωσαφάθ		0.80	
 1Ki.16:28#170	T-APN	ὁ		0.80	
 1Ki.16:28#171	N-APN	παιδάριον		0.80	
-1Ki.16:28#175	N-DSF	ναῦς	guess	0.40	guess: the model answered with no candidates
+1Ki.16:28#175	N-DSF	ναῦς		0.80	
 1Ki.16:28#179	N-NSM	Ἰωσαφάθ		0.80	
 1Ki.16:28#182	N-NSM	Ἰωσαφάθ		0.80	
 1Ki.16:28#186	P-GSM	αὐτός		0.80	

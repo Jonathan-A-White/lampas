@@ -269,7 +269,7 @@ Dan.2:19#3	N-DSM	Δανιήλ		0.80
 Dan.2:19#10	T-NSN	ὁ		0.80	
 Dan.2:19#11	N-NSN	μυστήριον		0.80	
 Dan.2:19#14	V-API-3S	ἐκφαίνω		0.80	
-Dan.2:19#15	ADV	εὐσήμως	guess	0.40	guess: the model chose outside the candidates
+Dan.2:19#15	ADV	εὐσήμως		0.80	
 Dan.2:19#17	N-NSM	Δανιήλ		0.80	
 Dan.2:19#22	A-ASM-S	ὕψιστος	unsure	0.50	model: unsure
 Dan.2:19#24	V-AAP-NSM	ἐκφωνέω		0.80	
