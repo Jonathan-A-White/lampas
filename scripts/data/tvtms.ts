@@ -722,6 +722,8 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['1Ki.7:47', '1Ki.7:32-33'],
   ['1Ki.7:48-50', '1Ki.7:34-36'],
   ['1Ki.7:51', '1Ki.7:37-50'],
+  // mw-u2w5klk.720: a Brenton verse that is one USFM range holds the words of the range's first number in Swete (his file numbers the later ones and puts no word under them), so the whole range stands at that verse: 9:14-25 at 9:14.
+  ['1Ki.9:14-25', '1Ki.9:14'],
   ['1Ki.10:22', '1Ki.10:22-25'],
   ['1Ki.10:23-25', '1Ki.10:26-28'],
   ['1Ki.10:26', '1Ki.10:29-30'],
@@ -731,6 +733,13 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['1Ki.11:4', '1Ki.11:3-5'],
   ['1Ki.11:5', '1Ki.11:6'],
   ['1Ki.11:6-8', '1Ki.11:7-8'],
+  // mw-u2w5klk.720: Brenton's 11:23-25 ('So Ader returned to his country ... he reigned in the land of Edom') are the end of Swete's 11:22, and his 11:38-39 are Swete's 11:38; likewise 12:1-2 at 12:1, 12:16-17 at 12:16, 15:5-6 at 15:5 and 22:46-50 at 22:46.
+  ['1Ki.11:23-25', '1Ki.11:22'],
+  ['1Ki.11:38-39', '1Ki.11:38'],
+  ['1Ki.12:1-2', '1Ki.12:1'],
+  ['1Ki.12:16-17', '1Ki.12:16'],
+  ['1Ki.15:5-6', '1Ki.15:5'],
+  ['1Ki.22:46-50', '1Ki.22:46'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
