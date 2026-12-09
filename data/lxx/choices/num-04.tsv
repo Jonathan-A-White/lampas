@@ -465,7 +465,7 @@ Num.13:20#15	A-NSF	πονηρός		0.80
 Num.13:20#23	V-PAI-3P	κατοικέω	guess	0.40	guess: the model chose outside the candidates
 Num.13:20#28	A-DPF	τειχήρης		0.80	
 Num.13:21#2	I-NSF	τίς		0.80	
-Num.13:21#6	A-NSF	πίων	guess	0.40	guess: the model chose outside the candidates
+Num.13:21#6	A-NSF	πίων		0.80	
 Num.13:21#8	V-RPP-NSF	παρίημι		0.80	
 Num.13:21#13	N-NPN	δένδρον		0.80	
 Num.13:21#28	N-GSN	ἔαρ		0.80	

@@ -254,7 +254,7 @@ Psa.90:1#2	N-GSF	ᾠδή		0.80
 Psa.91:5#2	V-AAI-2S	εὐφραίνω	guess	0.40	guess: the model chose outside the candidates
 Psa.91:11#4	N-GSM	μονόκερως		0.80	
 Psa.91:11#9	T-NSN	ὁ		0.80	
-Psa.91:11#14	A-DSN	πίων	guess	0.40	guess: the model chose outside the candidates
+Psa.91:11#14	A-DSN	πίων		0.80	
 Psa.91:12#18	T-NSN	ὁ		0.80	
 Psa.93:17#8	A-ASN	βραχύς		0.80	
 Psa.93:23#10	P-GPM	αὐτός		0.80	

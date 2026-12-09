@@ -153,7 +153,7 @@ Isa.64:10#11	N-NSF	Ἱερουσαλήμ		0.80
 Isa.64:11#3	T-NSN	ὁ		0.80	
 Isa.64:11#4	A-NSN	ἅγιος		0.80	
 Isa.64:11#10	V-AAI-3P	εὐλογέω		0.80	
-Isa.64:11#15	A-NSF	πυρίκαυστος	guess	0.40	guess: the model chose outside the candidates
+Isa.64:11#15	A-NSF	πυρίκαυστος		0.80	
 Isa.64:11#17	A-NPN	πᾶς		0.80	
 Isa.64:11#18	A-NPN	ἔνδοξος		0.80	
 Isa.64:12#3	A-DPN	πᾶς		0.80	

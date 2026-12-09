@@ -723,7 +723,7 @@ Gen.46:29#13	P-GSM	αὐτός		0.80
 Gen.46:29#15	N-GPM	ἥρως		0.80	
 Gen.46:29#19	P-DSM	αὐτός		0.80	
 Gen.46:29#24	P-GSM	αὐτός		0.80	
-Gen.46:29#28	A-DSM	πίων	guess	0.40	guess: the model chose outside the candidates
+Gen.46:29#28	A-DSM	πίων		0.80	
 Gen.46:30#3	N-NSM	Ἰσραήλ		0.80	
 Gen.46:30#5	N-ASM	Ἰωσήφ		0.80	
 Gen.46:30#6	V-FDI-1S	ἀποθνῄσκω	guess	0.40	guess: the model chose outside the candidates

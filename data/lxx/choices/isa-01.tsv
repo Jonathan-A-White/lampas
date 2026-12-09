@@ -28,7 +28,7 @@ Isa.1:6#8	N-NSM	μώλωψ		0.80
 Isa.1:6#14	N-NSN	μάλαγμα		0.80	
 Isa.1:6#17	N-ASN	ἔλαιον		0.80	
 Isa.1:7#4	A-NSF	ἔρημος		0.80	
-Isa.1:7#8	A-NPF	πυρίκαυστος	guess	0.40	guess: the model chose outside the candidates
+Isa.1:7#8	A-NPF	πυρίκαυστος		0.80	
 Isa.1:7#14	A-NPM	ἀλλότριος		0.80	
 Isa.1:7#18	V-RPI-3S	ἐρημόω		0.80	
 Isa.1:7#19	V-RPP-NSF	καταστρέφω	guess	0.40	guess: the model chose outside the candidates

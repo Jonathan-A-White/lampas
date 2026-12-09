@@ -456,7 +456,7 @@ Isa.52:1#24	A-NSM	ἀπερίτμητος		0.80
 Isa.52:2#1	V-AMM-2S	ἐκτινάσσω	guess	0.40	guess: the model chose outside the candidates
 Isa.52:2#7	N-VSF	Ἱερουσαλήμ		0.80	
 Isa.52:2#8	V-AMM-2S	ἐκλύω		0.80	
-Isa.52:2#15	A-NSF	αἰχμάλωτος	guess	0.40	guess: the model chose outside the candidates
+Isa.52:2#15	A-NSF	αἰχμάλωτος		0.80	
 Isa.52:2#16	N-NSF	θυγάτηρ		0.80	
 Isa.52:2#17	N-GSF	Σειών		0.80	
 Isa.52:3#2	D-APN	ὅδε, ἥδε		0.80	

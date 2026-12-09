@@ -433,7 +433,7 @@ Gen.49:14#3	A-ASN	καλός		0.80
 Gen.49:14#5	V-PMP-NSM	ἀναπαύω	unsure	0.50	model: unsure
 Gen.49:14#7	A-ASN	μέσος		0.80	
 Gen.49:15#6	A-NSF	καλός		0.80	
-Gen.49:15#11	A-NSF	πίων	guess	0.40	guess: the model chose outside the candidates
+Gen.49:15#11	A-NSF	πίων		0.80	
 Gen.49:15#12	V-AAI-3S	ὑποτίθημι		0.80	
 Gen.49:15#14	N-ASM	ὦμος		0.80	
 Gen.49:15#15	P-GSM	αὐτός		0.80	
@@ -451,7 +451,7 @@ Gen.49:19#1	N-NSM	Γάδ		0.80
 Gen.49:19#2	N-NSN	πειρατήριον		0.80	
 Gen.49:19#8	P-GPM	αὐτός		0.80	
 Gen.49:20#1	N-NSM	Ἀσήρ		0.80	
-Gen.49:20#2	A-NSM	πίων	guess	0.40	guess: the model chose outside the candidates
+Gen.49:20#2	A-NSM	πίων		0.80	
 Gen.49:20#3	P-GSM	αὐτός		0.80	
 Gen.49:21#1	N-NSM	Νεφθαλεί		0.80	
 Gen.49:21#2	N-NSN	στέλεχος		0.80	
