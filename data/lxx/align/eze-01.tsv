@@ -246,6 +246,7 @@ Eze.1:27	ok	resemblance	3		0.80
 Eze.1:28	ok	form	13		0.80
 Eze.1:1	fix	on	-		0.80
 Eze.1:1	fix	by	18		0.80
+Eze.1:1	fix	Now it came to pass	0,1		0.80
 Eze.1:2	fix	On	23	guess	0.40
 Eze.1:4	fix	sweeping wind	4,5		0.80
 Eze.1:5	fix	living creatures.	7		0.80
@@ -254,9 +255,12 @@ Eze.1:5	fix	their	12		0.80
 Eze.1:11	fix	spread out	4		0.80
 Eze.1:12	fix	they	-		0.80
 Eze.1:12	fix	forward:	3,4		0.80
+Eze.1:12	fix	turned not back.	14,15		0.80
 Eze.1:13	fix	living creatures there was an	4		0.80
 Eze.1:13	fix	living creatures;	17		0.80
 Eze.1:15	fix	living creatures.	11		0.80
+Eze.1:15	fix	had	-		0.80
+Eze.1:15	fix	near	9		0.80
 Eze.1:19	fix	living creatures	5		0.80
 Eze.1:19	fix	living creatures	16		0.80
 Eze.1:19	fix	were	-		0.80
@@ -274,6 +278,7 @@ Eze.1:21	fix	when those stood,	6,7,8,9		0.80
 Eze.1:22	fix	living creatures	6		0.80
 Eze.1:22	fix	spread out	12		0.80
 Eze.1:23	fix	spread out	7		0.80
+Eze.1:23	fix	reaching one to the other;	9,10,11		0.80
 Eze.1:24	fix	when they went,	7,8,9,10		0.80
 Eze.1:27	fix	it	-		0.80
 Eze.1:27	fix	thereof	24		0.80
