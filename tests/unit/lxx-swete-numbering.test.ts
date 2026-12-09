@@ -1430,14 +1430,10 @@ describe("Brenton's Esther 8:13 stands at the Swete verses its words are: the le
 describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's 1 Kings finds no Swete verse without English and no Brenton verse past a Swete chapter's end (mw-u2w5klk.663)", () => {
   const real = lxxRawData();
   const NO_WORD: Readonly<Record<string, string>> = {
-    '1ki 9': "Swete numbers 9:15-25 and puts no word under them: Brenton's 9:14-25 is one USFM range, and its words are Swete's 9:14",
-    '1ki 11': "Swete numbers 11:23-25 and 11:39 and puts no word under them (the Greek 11:22 ends with Ader's return); Brenton has verses at them",
-    '1ki 12': 'Swete numbers 12:2 and 12:17 and puts no word under them; Brenton has verses at them',
     '1ki 13': 'Swete numbers 13:27 and puts no word under it; Brenton has a verse at it',
     '1ki 14': 'Swete numbers 14:1-20 and puts no word under them (his Greek has that story at 12:24); Brenton has them as the Hebrew does',
-    '1ki 15': 'Swete numbers 15:6 and 15:32 and puts no word under them; Brenton has verses at them',
+    '1ki 15': 'Swete numbers 15:32 and puts no word under it; Brenton has a verse at it',
     '1ki 20': 'Swete numbers 20:11-12 and puts no word under them; Brenton has verses at them',
-    '1ki 22': 'Swete numbers 22:47-50 and puts no word under them; Brenton has them as the Hebrew does',
   };
   it('lists no verse of Swete without English and no Brenton verse past the end of a chapter, and names each Brenton verse at a Swete verse with no word', () => {
     const swete = sweteVerses(readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_VERSIFICATION), 'utf8'), readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_WORDS), 'utf8'));
@@ -1447,8 +1443,22 @@ describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's 1 Kings fin
     expect(gaps.flatMap((g) => g.noSuchVerse.map((v) => `${g.chapter}:${v}`))).toEqual([]);
     expect(gaps.map((g) => g.chapter)).toEqual(Object.keys(NO_WORD));
     expect(Object.fromEntries(gaps.map((g) => [g.chapter, g.noWord.join(',')]))).toEqual({
-      '1ki 9': '15,16,17,18,19,20,21,22,23,24,25', '1ki 11': '23,24,25,39', '1ki 12': '2,17', '1ki 13': '27', '1ki 14': Array.from({ length: 20 }, (_, i) => i + 1).join(','), '1ki 15': '6,32', '1ki 20': '11,12', '1ki 22': '47,48,49,50',
+      '1ki 13': '27', '1ki 14': Array.from({ length: 20 }, (_, i) => i + 1).join(','), '1ki 15': '32', '1ki 20': '11,12',
     });
+  });
+
+  // mw-u2w5klk.720: a Brenton verse that is one USFM range (\v 23-25) with the words of the first verse is put at that verse, not at each number of the range: before it, the sweep found each later number of the range at a Swete verse with no word.
+  it("stands the ranges 9:14-25, 11:23-25, 11:38-39, 12:1-2, 12:16-17, 15:5-6 and 22:46-50 at the Swete verse that holds their words, and leaves the numbers after the first of each with no English", () => {
+    const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, '1ki')!, 'utf8'));
+    const { byGreek } = englishByGreekVerse(book, buildMaps([]));
+    const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+    expect(text('1ki 11:22')).toMatch(/^And Pharao said to Ader.* By all means let me go\. So Ader returned to his country;.* he reigned in the land of Edom\.$/);
+    for (const ref of ['1ki 11:23', '1ki 11:24', '1ki 11:25']) expect(text(ref), ref).toBe('');
+    expect(text('1ki 11:38')).toMatch(/^And it shall come to pass, if you will keep all the commandments.*as I built to David\.$/);
+    for (const [first, rest] of [['1ki 9:14', ['1ki 9:15', '1ki 9:25']], ['1ki 12:1', ['1ki 12:2']], ['1ki 12:16', ['1ki 12:17']], ['1ki 15:5', ['1ki 15:6']], ['1ki 22:46', ['1ki 22:47', '1ki 22:50']], ['1ki 11:38', ['1ki 11:39']]] as const) {
+      expect(text(first), first).not.toBe('');
+      for (const ref of rest) expect(text(ref), ref).toBe('');
+    }
   });
 });
 
