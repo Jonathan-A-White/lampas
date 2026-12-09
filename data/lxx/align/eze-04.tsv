@@ -183,12 +183,16 @@ Eze.4:16	ok	weight	17		0.80
 Eze.4:16	ok	drink	28		0.80
 Eze.4:17	ok	be	2		0.80
 Eze.4:2	fix	besiege	1,2,4		0.80
+Eze.4:2	fix	throw up a mound round about	11,12,14		0.80
 Eze.4:6	fix	then shall lie	4		0.80
 Eze.4:6	fix	I have appointed	23		0.80
 Eze.4:8	fix	bonds	6		0.80
 Eze.4:8	fix	land	7		0.80
 Eze.4:9	fix	bread-corn;	14		0.80
+Eze.4:4	fix	during which	25		0.80
 Eze.4:9	fix	loaves	27		0.80
+Eze.4:9	fix	during which	33		0.80
+Eze.4:13	fix	unclean things	14		0.80
 Eze.4:12	fix	bake them	9,10		0.80
 Eze.4:12	fix	their	13		0.80
 Eze.4:12	fix	man's dung.	6,7,8		0.80
@@ -200,3 +204,4 @@ Eze.4:14	fix	nor	19		0.80
 Eze.4:14	fix	neither	27		0.80
 Eze.4:14	fix	that which died of itself	18		0.80
 Eze.4:14	fix	flesh	34		0.80
+Eze.4:14	fix	or was torn of beasts	16		0.80

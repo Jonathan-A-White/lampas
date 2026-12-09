@@ -31,48 +31,35 @@
     },
     "2": {
       "gaps": 0,
-      "model": 4,
+      "model": 3,
       "leftovers": [
         ["2:1:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["2:3:forth", "'forth' completes a verb ('send forth', 'go forth', 'stretched forth') whose Greek (ἐξαποστέλλω, ἔξελθε, ἐξέτεινεν) is on the verb's first word."],
-        ["2:5:indeed", "'whether then indeed' renders ἐὰν ἄρα, held by 'whether' and 'then'."],
-        ["2:9:stretched", "'stretched out' renders ἐκτεταμένη, which 'out' holds."]
+        ["2:5:indeed", "'whether then indeed' renders ἐὰν ἄρα, held by 'whether' and 'then'."]
       ]
     },
     "3": {
       "gaps": 0,
-      "model": 15,
+      "model": 8,
       "leftovers": [
         ["3:2:man", "'man' of 'wicked man' or 'Son of man'; ἄνομος is on 'wicked', and a 'Son of man' at a verse's end has its Greek in the next verse."],
         ["3:2:said", "Brenton's 'he said to me, Son of man,' at the end of 3:2 renders the Greek that begins 3:3."],
         ["3:2:son", "Brenton's 'Son of man,' at the end of this verse has its Greek υἱὲ ἀνθρώπου at the start of the next verse."],
         ["3:12:saying", "'saying, Blessed be' renders Εὐλογημένη; 'saying' has no Greek word."],
         ["3:13:near", "'the sound of the wheels was near them' renders ἐχομένη αὐτῶν, held by 'was' and 'them'."],
-        ["3:15:passed", "'Then I passed through the air' renders μετέωρος, which 'the air' holds; 'passed through' has no Greek word of its own."],
         ["3:16:man", "'man' of 'wicked man' or 'Son of man'; ἄνομος is on 'wicked', and a 'Son of man' at a verse's end has its Greek in the next verse."],
         ["3:16:son", "Brenton's 'Son of man,' at the end of this verse has its Greek υἱὲ ἀνθρώπου at the start of the next verse."],
-        ["3:18:man", "'wicked man' renders ὁ ἄνομος, which 'wicked' holds."],
-        ["3:19:man", "'wicked man' renders ὁ ἄνομος, which 'wicked' holds."],
-        ["3:22:forth", "'go forth' renders ἔξελθε, which 'go' holds."],
-        ["3:23:forth", "'went forth' renders ἐξῆλθον, which 'went' holds."],
-        ["3:23:lord", "'of the Lord' repeats κυρίου; the Greek 'δόξα Κυρίου' has its Lord at 11 (held by the first 'Lord')."],
-        ["3:24:shut", "'shut yourself up' renders ἐγκλείσθητι, which 'up' holds."],
-        ["3:25:come", "'come forth' renders ἐξέλθῃς, which 'forth' holds."]
+        ["3:23:lord", "'of the Lord' repeats κυρίου; the Greek 'δόξα Κυρίου' has its Lord at 11 (held by the first 'Lord')."]
       ]
     },
     "4": {
       "gaps": 0,
-      "model": 10,
+      "model": 5,
       "leftovers": [
-        ["4:2:round", "'round about' renders κύκλῳ, which 'about' holds."],
-        ["4:4:during", "'during which' renders ἃς, which 'which' holds."],
         ["4:5:one", "'one hundred and ninety' renders ἐνενήκοντα καὶ ἑκατόν; ἑκατόν is on 'hundred'."],
         ["4:8:one", "'your one side to the other' renders ἀπὸ τοῦ πλευροῦ σου ἐπὶ τὸ πλευρόν σου; 'one' is Brenton's addition."],
-        ["4:9:during", "'during which' renders ἃς, which 'which' holds."],
         ["4:9:one", "'one hundred and ninety' renders ἐνενήκοντα καὶ ἑκατόν; ἑκατόν is on 'hundred'."],
         ["4:11:part", "'the sixth part of a hin' renders τὸ ἕκτον τοῦ εἵν; 'part' completes 'sixth'."],
-        ["4:13:things", "'unclean things' renders ἀκάθαρτα (neuter plural), which 'unclean' holds."],
-        ["4:14:torn", "'or was torn of beasts' renders θηριάλωτον, which 'beasts' holds."],
         ["4:16:state", "'in a state of ruin' renders ἐν ἀφανισμῷ, held by 'ruin'."]
       ]
     },

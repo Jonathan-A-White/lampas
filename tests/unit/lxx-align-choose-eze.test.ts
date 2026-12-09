@@ -65,6 +65,18 @@ describe("a leftover whose reason says a neighbouring English word holds the Gre
   });
 });
 
+describe("a leftover of Ezekiel 2 to 4 whose reason says a neighbouring English word holds the Greek word (mw-u2w5klk.349.241)", () => {
+  it("leaves none of the thirteen keys: a fix row on the whole phrase gives the Greek word to every English word of it", () => {
+    const keys = (n: string): string[] => readExpect('eze')!.chapters[n].leftovers!.map(([key]) => key);
+    const gone = {
+      '2': ['2:9:stretched'],
+      '3': ['3:15:passed', '3:18:man', '3:19:man', '3:22:forth', '3:23:forth', '3:24:shut', '3:25:come'],
+      '4': ['4:2:round', '4:4:during', '4:9:during', '4:13:things', '4:14:torn'],
+    };
+    for (const [n, list] of Object.entries(gone)) for (const key of list) expect(keys(n), key).not.toContain(key);
+  });
+});
+
 describe('the notes of Ezekiel', () => {
   it('name the first chapter left, 11, which the report of the book shows shipped and still unpaired', () => {
     const report = readFileSync(join('docs', 'lxx-align', 'eze.txt'), 'utf8');
@@ -166,6 +178,27 @@ describe.skipIf(!real.run)('Ezekiel with the model pass', () => {
     expect(greek(23, /\breaching\b/)).toEqual(expect.arrayContaining(['ἕτερος']));
     const had = withModel.get(1)!.verses.find((x) => x.n === 15)!.e.find((c) => /\bhad\b/.test(c.t))!;
     expect(had.g, "'had' of 1:15 holds no Greek word of ἐχόμενος").toEqual(expect.not.arrayContaining([9]));
+  });
+
+  it("gives the phrases of Ezekiel 2 to 4 whose Greek word sat on a neighbouring English word that word's Greek, in one model chunk (mw-u2w5klk.349.241)", () => {
+    const greek = (n: number, v: number, re: RegExp): string[] => {
+      const verse = withModel.get(n)!.verses.find((x) => x.n === v)!;
+      const chunk = verse.e.find((c) => c.y === 'model' && re.test(c.t));
+      expect(chunk, `${n}:${v} ${re}`).toBeDefined();
+      return chunk!.g.map((g) => verse.g[g].l);
+    };
+    expect(greek(2, 9, /\bstretched out\b/)).toContain('ἐκτείνω');
+    expect(greek(3, 15, /\bpassed through\b/)).toContain('μετέωρος');
+    expect(greek(3, 18, /\bwicked man\b/)).toContain('ἄνομος');
+    expect(greek(3, 19, /\bwicked man\b/)).toContain('ἄνομος');
+    expect(greek(3, 22, /\bgo forth\b/)).toContain('ἐξέρχομαι');
+    expect(greek(3, 23, /\bwent forth\b/)).toContain('ἐξέρχομαι');
+    expect(greek(3, 24, /\bshut yourself up\b/)).toContain('ἐγκλείω');
+    expect(greek(3, 25, /\bcome forth\b/)).toContain('ἐξέρχομαι');
+    expect(greek(4, 4, /\bduring which\b/)).toContain('ὅς, ἥ');
+    expect(greek(4, 9, /\bduring which\b/)).toContain('ὅς, ἥ');
+    expect(greek(4, 13, /\bunclean things\b/)).toContain('ἀκάθαρτος');
+    expect(greek(4, 14, /\btorn of beasts\b/)).toContain('θηριάλωτος');
   });
 
   it("pairs 'lifted up' of 1:19 and 'went round' of 3:15, the words a tap used to open the Verse view on", () => {
