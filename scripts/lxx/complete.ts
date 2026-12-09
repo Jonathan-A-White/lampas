@@ -1755,7 +1755,9 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
     for (const k of 'NGDAV') if (!owned(c.lemma, `N-${k}S${c.morph.slice(-1)}`)) out.push(beside(c.lemma, `N-${k}S${c.morph.slice(-1)}`, VIA_INDECLINABLE));
   }
   // and its plural, in each gender it has a plural reading of (story mw-u2w5klk.705: ταῖς δέκα μεχωνώθ, N-DPF, had the plural's nominative, genitive and accusative from the New Testament and no dative)
-  for (const lemma of new Set(doesNotDecline.map((c) => c.lemma))) {
+  // (not for a form the no-ending rules read from a stem that is the whole form, which the listing then trims to a few readings: στρέμμα with its genitive guessed is no indeclinable noun, completeReadings' MAX_NO_ENDING)
+  const guessed = (c: WordCandidate): boolean => !c.source && !c.beside && NO_ENDING_RULE.test(c.via?.[0] ?? '') && /[αεηιουωνρσξψ]$/.test(letters) && !isCapital(c.lemma) && !entriesOf(c.lemma).some((e) => e.pos.startsWith('N:'));
+  for (const lemma of new Set(doesNotDecline.filter((c) => !guessed(c)).map((c) => c.lemma))) {
     for (const g of new Set(out.filter((c) => c.lemma === lemma && /^N-[NGDAV]P[MFN]$/.test(c.morph)).map((c) => c.morph.slice(-1)))) {
       for (const k of 'NGDAV') if (!owned(lemma, `N-${k}P${g}`)) out.push(beside(lemma, `N-${k}P${g}`, VIA_INDECLINABLE_PLURAL));
     }
