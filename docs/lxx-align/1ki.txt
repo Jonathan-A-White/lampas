@@ -24,7 +24,8 @@ Morpheus mapping: 11.
 | 1 Kings 19 | 21 | 568 | 472 | 83.1% | 58.8% | — |
 | 1 Kings 20 | 29 | 633 | 517 | 81.7% | 59.9% | — |
 | 1 Kings 21 | 43 | 1,186 | 913 | 77.0% | 54.0% | — |
+| 1 Kings 22 | 54 | 1,154 | 951 | 82.4% | 60.1% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Kings | 637 | 16,783 | 13,246 | 78.9% | 54.2% | — |
+| 1 Kings | 691 | 17,937 | 14,197 | 79.1% | 54.6% | — |
