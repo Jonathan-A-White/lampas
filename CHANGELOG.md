@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.578
+_2026-12-09_
+- Fixed: In the Septuagint English view of 1 Kings 22, Josaphat's answer "As I am, so are you" now sits under the verse where the Greek has it.
+
 ## 0.7.572
 _2026-12-09_
 - Fixed: In the Septuagint English view of 1 Kings 11, the lines about Solomon's old age, the foreign women turning his heart, and the high place for Chamos now sit under the right Greek verses.
