@@ -68,3 +68,11 @@ Feature: A new licensed reader is welcomed in plain English
     When he opens Settings and turns Developer mode on
     And he taps "Show the welcome again"
     Then the welcome talk is open and the tutor asks "Why are you here: to read, to study, or to learn the Greek or the Hebrew?"
+
+  Scenario: Asked in the welcome to be taken to a chapter, the tutor opens it and Back brings the welcome back
+    Given a new phone whose licence is found when Lampas opens
+    When he answers "take me to John 3" and the tutor's answer takes him to "John" 3
+    Then the Reader is open on John 3 and the welcome talk is closed
+    And no turn of the welcome says "Could not open" and the turn says it opened "John 3"
+    When he presses the phone's Back
+    Then the welcome talk is open again with the line "Opened John 3"

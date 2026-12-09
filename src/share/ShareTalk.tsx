@@ -1,7 +1,8 @@
 // src/share/ShareTalk.tsx — the talk Share > Lampas placed its share in (mw-y3qno5.2): the Talk sheet opened on the conversation `talkRef` names, outside the
 // Reader, over a scope made from the key (src/share/talkPlace.ts): a chapter, a verse or a passage of the Bible (the chapter fetched like the Reader's), a quiz
 // on one, a screen's talk, or a talk of its own. It is scrolled to its end like any talk; `shared` waits in the composer and its field, not sent. A Greek word
-// of an answer opens its word sheet, and Help with this word and a grammar term ask the tutor here, in this talk.
+// of an answer opens its word sheet, and Help with this word and a grammar term ask the tutor here, in this talk. A `go` in the answer opens its place while the sheet is open, as the
+// round Ask button's does (src/AskTutor.tsx).
 // The scope is made BEFORE the sheet is drawn (src/share/talkScope.ts useTalkScope).
 import { useCallback, useEffect, useRef } from 'react';
 import { helpQuestion, scopeTitle, termQuestion, type TalkScope, type WordFocus } from '../services/talk';
@@ -22,6 +23,10 @@ export function TalkHost({ scope, talkRef, book, chapter, shared, onClose }: { s
   const { states, say, resume } = useTalk(book, chapter, (ref, id, answer, info) => {
     if (openRef.current !== ref || isHolding()) return;
     spokenAnswer(id, answer, info.links, (words) => speakTutor(id, answerRuns(words), () => openRef.current === ref));
+  }, {
+    // the tutor takes him to a chapter or another place (the answer's `go`) while this sheet is open (mw-bwvd21a: a talk started from a shared photo had no door, and every go said
+    // 'Could not open'): the place opens as a new Back step over the screen this sheet is on (Share, Conversations, Ask for more), which goes with it, and Back returns to that screen
+    allowed: (ref) => openRef.current === ref,
   });
   useEffect(() => {
     openRef.current = talkRef;

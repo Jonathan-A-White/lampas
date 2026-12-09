@@ -100,3 +100,12 @@ Feature: Lampas is a share target
     When he taps "New talk"
     Then the talk sheet "Talk with the tutor" is open with nothing said yet
     And the composer shows no thumbnails and the field holds "ἀγάπη in BDAG"
+
+  Scenario: Asked in a talk started from a shared photo, the tutor takes him to the chapter it names
+    Given the Share screen is opened with no past talk and a shared photo, and the tutor answers with go "Acts" 8
+    When he taps "New talk"
+    And he sends "Take me to the passage in Acts." with the photo
+    Then the Reader is open on Acts 8 and says "Opened Acts 8"
+    And no talk turn says "Could not open"
+    When he presses the phone's Back
+    Then the talk sheet "Talk with the tutor" is open with the answer and the line "Opened Acts 8"
