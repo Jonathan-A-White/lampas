@@ -65,7 +65,7 @@
     },
     "5": {
       "gaps": 0,
-      "model": 28,
+      "model": 25,
       "leftovers": [
         ["5:1:pair", "'a pair of scales' renders ζυγὸν σταθμίων, held by 'scales' and 'of'."],
         ["5:2:draw", "'draw out a sword' renders ἐκκενώσω, which the aligner paired to 'out'."],
@@ -74,7 +74,6 @@
         ["5:2:part", "'part' completes 'a fourth part'; τέταρτον is on 'fourth'."],
         ["5:2:part", "'part' completes 'a fourth part'; τέταρτον is on 'fourth'."],
         ["5:3:garment", "'the fold of your garment' renders τῇ ἀναβολῇ σου; 'garment' is Brenton's gloss of the fold."],
-        ["5:4:come", "'shall come forth' renders ἐξελεύσεται, which 'forth' holds."],
         ["5:6:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["5:6:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["5:6:sinful", "'the sinful one of the countries' renders τῶν χωρῶν; 'sinful' is Brenton's gloss and has no Greek word."],
@@ -92,22 +91,14 @@
         ["5:12:part", "'part' completes 'a fourth part'; τέταρτον is on 'fourth'."],
         ["5:14:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["5:14:passes", "'every one that passes through' renders παντὸς διοδεύοντος, held by 'every' and 'through'."],
-        ["5:17:bring", "'I will bring a sword' renders ῥομφαίαν ἐπάξω, held by 'sword' and 'upon'."],
-        ["5:17:forth", "'send forth' renders ἐξαποστελῶ, which 'send' holds."],
-        ["5:17:pass", "'shall pass through' renders διελεύσονται, which 'through' holds."]
+        ["5:17:bring", "'I will bring a sword' renders ῥομφαίαν ἐπάξω, held by 'sword' and 'upon'."]
       ]
     },
     "6": {
       "gaps": 0,
-      "model": 7,
+      "model": 1,
       "leftovers": [
-        ["6:4:cast", "'I will cast down' renders καταβαλῶ, which 'down' holds."],
-        ["6:4:consecrated", "'consecrated plats' renders τὰ τεμένη; 'plats' holds it."],
-        ["6:6:consecrated", "'consecrated plats' renders τὰ τεμένη; 'plats' holds it."],
-        ["6:6:made", "'shall be made desolate' renders ἐξερημωθήσονται, which 'desolate' holds."],
-        ["6:7:men", "'slain men' renders τραυματίαι, held by 'slain'."],
-        ["6:9:carried", "'they were carried captive' renders ᾐχμαλωτεύθησαν, which 'captive' holds."],
-        ["6:9:oath", "'have sworn an oath' renders ὀμώμοκα, which 'sworn' holds."]
+        ["6:7:men", "'slain men' renders τραυματίαι, held by 'slain'."]
       ]
     },
     "7": {
