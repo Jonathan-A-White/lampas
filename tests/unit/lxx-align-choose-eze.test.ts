@@ -77,6 +77,17 @@ describe("a leftover of Ezekiel 2 to 4 whose reason says a neighbouring English 
   });
 });
 
+describe("a leftover of Ezekiel 5 and 6 whose reason says a neighbouring English word holds the Greek word (mw-u2w5klk.349.242)", () => {
+  it("leaves none of the nine keys: a fix row on the whole phrase gives the Greek word to every English word of it", () => {
+    const keys = (n: string): string[] => readExpect('eze')!.chapters[n].leftovers!.map(([key]) => key);
+    const gone = {
+      '5': ['5:4:come', '5:17:forth', '5:17:pass'],
+      '6': ['6:4:cast', '6:4:consecrated', '6:6:consecrated', '6:6:made', '6:9:carried', '6:9:oath'],
+    };
+    for (const [n, list] of Object.entries(gone)) for (const key of list) expect(keys(n), key).not.toContain(key);
+  });
+});
+
 describe('the notes of Ezekiel', () => {
   it('name the first chapter left, 11, which the report of the book shows shipped and still unpaired', () => {
     const report = readFileSync(join('docs', 'lxx-align', 'eze.txt'), 'utf8');
@@ -199,6 +210,24 @@ describe.skipIf(!real.run)('Ezekiel with the model pass', () => {
     expect(greek(4, 9, /\bduring which\b/)).toContain('ὅς, ἥ');
     expect(greek(4, 13, /\bunclean things\b/)).toContain('ἀκάθαρτος');
     expect(greek(4, 14, /\btorn of beasts\b/)).toContain('θηριάλωτος');
+  });
+
+  it("gives the phrases of Ezekiel 5 and 6 whose Greek word sat on a neighbouring English word that word's Greek, in one model chunk (mw-u2w5klk.349.242)", () => {
+    const greek = (n: number, v: number, re: RegExp): string[] => {
+      const verse = withModel.get(n)!.verses.find((x) => x.n === v)!;
+      const chunk = verse.e.find((c) => c.y === 'model' && re.test(c.t));
+      expect(chunk, `${n}:${v} ${re}`).toBeDefined();
+      return chunk!.g.map((g) => verse.g[g].l);
+    };
+    expect(greek(5, 4, /\bshall come forth\b/)).toContain('ἐξέρχομαι');
+    expect(greek(5, 17, /\bsend forth\b/)).toContain('ἐξαποστέλλω');
+    expect(greek(5, 17, /\bshall pass through\b/)).toContain('διέρχομαι');
+    expect(greek(6, 4, /\bcast down\b/)).toContain('καταβάλλω');
+    expect(greek(6, 4, /\bconsecrated plats\b/)).toContain('τέμενος');
+    expect(greek(6, 6, /\bconsecrated plats\b/)).toContain('τέμενος');
+    expect(greek(6, 6, /\bmade desolate\b/)).toContain('ἐξερημόω');
+    expect(greek(6, 9, /\bcarried captive\b/)).toContain('αἰχμαλωτεύω');
+    expect(greek(6, 9, /\bsworn an oath\b/)).toContain('ὄμνυμι');
   });
 
   it("pairs 'lifted up' of 1:19 and 'went round' of 3:15, the words a tap used to open the Verse view on", () => {
