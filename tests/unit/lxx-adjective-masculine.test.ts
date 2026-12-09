@@ -70,4 +70,15 @@ describe("an adjective's masculine beside the neuter (mw-u2w5klk.485)", () => {
     // not hidden as another ending of the name's stem: the listing prints it
     expect(noun?.hidden).toBeUndefined();
   });
+
+  it('keeps the common noun βλαστός N-NSM when the form is its own letters, beside the name Βλάστος: 1Ki.7:12#9 βλαστὸς (mw-u2w5klk.706)', () => {
+    const morpheus: MorpheusCache = new Map([[nfc('βλαστός'), { analyses: [{ lemma: nfc('βλαστός'), code: 'N-NSM' }], unmapped: 0 }]]);
+    const named = { lexicon: parser.lexicon, ntPos: new Map([[nfc('Βλάστος'), new Set(['N'])]]) };
+    const word: PendingWord = { ref: 'x#1', candidates: [cand('Βλάστος', 'N-NSM', { support: 429 })], notes: [] };
+    const got = completeReadings([word], () => nfc('βλαστὸς'), morpheus, named)[0].candidates;
+    const noun = got.find((c) => c.lemma === nfc('βλαστός') && c.morph === 'N-NSM');
+    expect(noun).toBeDefined();
+    expect(noun?.hidden).toBeUndefined();
+    expect(got.find((c) => c.lemma === nfc('Βλάστος') && c.morph === 'N-NSM')?.hidden).toBeUndefined();
+  });
 });

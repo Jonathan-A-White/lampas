@@ -1599,7 +1599,8 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     if (hide.has(c) || c.hidden || !noun(c) || c.source === 'form' || c.source === 'name' || knownLemma(c.lemma, parser) || isCapital(c.lemma)) continue;
     // the form itself as a lemma (ἀνατολάς: TBESG lists it with no part of speech, under ἀνατολή), or a reading of the same case, number and gender as a lemma TBESG has among the candidates, that lemma only another ending of the same stem
     // (ἔνεδρος A-APN beside ἔνεδρον N-APN): not a second lemma. Another gender or case is another word (νομός beside νομή, χίλιος beside χιλιάς).
-    const own = plain(c.lemma) === plain(form) && real.some((d) => sibling(c.lemma, d.lemma));
+    // (a name of the same letters is no such lemma: βλαστός N-NSM beside the name Βλάστος, story mw-u2w5klk.706)
+    const own = plain(c.lemma) === plain(form) && real.some((d) => !(bareOf(d.lemma) === bareOf(c.lemma) && isCapital(d.lemma) !== isCapital(c.lemma)) && sibling(c.lemma, d.lemma));
     // a name spelled with the same letters (Βλάστος beside βλαστός, story mw-u2w5klk.485) is a lemma of its own, not another ending of the stem
     const twin = real.some((d) => d.lemma !== c.lemma && !(bareOf(d.lemma) === bareOf(c.lemma) && isCapital(d.lemma) !== isCapital(c.lemma)) && sibling(c.lemma, d.lemma) && cngOf(d.morph) === cngOf(c.morph));
     if (own || twin) hide.add(c);
