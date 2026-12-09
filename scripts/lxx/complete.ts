@@ -18,7 +18,7 @@
 //   6. the personal pronoun beside TAGNT's possessive (story mw-u2w5klk.391; `PERSONAL_PRONOUNS`): TAGNT tags ἐμοῦ and μου S-1SGSN (ἐγώ) in all its 114 words, so the layers offer no P-1GS, and
 //      the Septuagint's ἐμοῦ, μου, σου are the personal pronoun as often (the choices guessed P-1GS 85 times). Story mw-u2w5klk.393: `ἐγώ S-1SGSN` is then listed as `ἐγώ P-1GS`
 //      with its count (`personal`), for the lemma ἐγώ with a possessive tag is no reading (the possessive is ἐμός); a shipped choice that names the old code still settles its word and ships the pronoun's code (choices.ts, story mw-u2w5klk.349.211).
-//   7. the shape readings (story mw-u2w5klk.380; `shapeReadings`, `fromTheForm`): the neuter plural nominative beside an accusative alone (ἰσχυρά, κατακεκαλυμμένα), the cases an indeclinable noun lacks (μάννα),
+//   7. the shape readings (story mw-u2w5klk.380; `shapeReadings`, `fromTheForm`): the neuter plural nominative beside an accusative alone (ἰσχυρά, κατακεκαλυμμένα), the cases an indeclinable noun lacks (μάννα; its plural's, μεχωνώθ N-DPF; χερουβίμ in both numbers, story mw-u2w5klk.705),
 //      a neuter in -ον that TBESG heads with -ος (κεφάλαιον, listed under the lemma κεφάλαιος), the feminine of a two-ending adjective (ἀκάθαρτος), a name's capital (Θαρσείς, not θαρσέω) and nominative (Μαχμάς),
 //      and, for a word with no candidate, the reading under the spelling the Septuagint prefers (ἐνκαταλείψω for ἐγκαταλείψω), a name from its form, and the paradigm's perfect participle (κατακεκαλυμμένα),
 //      second aorist subjunctive (φύγῃ), aorist passive indicative beside the subjunctive (παροξύνθη) and first aorist middle imperative (ἐπιμαρτύρασθε). All beside the candidates, as the rest.
@@ -93,6 +93,7 @@ const SHORT_PRONOUNS: ReadonlyMap<string, readonly [string, string]> = new Map<s
 export const VIA_NEUTER_PLURAL ='the neuter plural nominative beside the accusative: the same form';
 export const VIA_NEUTER_PLURAL_PRONOUN = 'the interrogative or indefinite pronoun in the neuter plural: τίνα and τινά are its nominative and accusative as well as the masculine and feminine accusative singular';
 export const VIA_INDECLINABLE = 'an indeclinable noun: the same form in every case';
+export const VIA_INDECLINABLE_PLURAL = 'an indeclinable noun: the same form in every case of the plural too, in the genders it has a plural in, and a Hebrew plural in -ίμ (χερουβίμ) in the singular too';
 export const VIA_NEUTER_ON = 'a neuter in -ον that TBESG heads with -ος: the neuter is the lemma in -ον';
 export const VIA_TWO_ENDING = 'the feminine of an adjective with two endings: the masculine form';
 export const VIA_OTHER_CASE = 'the same letters in the other case: Swete prints this lemma in the case the lexicon and the rules do not have';
@@ -1752,6 +1753,26 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   const doesNotDecline = same.filter((c) => /^N-[GD]/.test(c.morph) && !(c.morph === 'N-GSM' && /ασ$/.test(bareOf(c.lemma))));
   for (const c of doesNotDecline) {
     for (const k of 'NGDAV') if (!owned(c.lemma, `N-${k}S${c.morph.slice(-1)}`)) out.push(beside(c.lemma, `N-${k}S${c.morph.slice(-1)}`, VIA_INDECLINABLE));
+  }
+  // and its plural, in each gender it has a plural reading of (story mw-u2w5klk.705: ταῖς δέκα μεχωνώθ, N-DPF, had the plural's nominative, genitive and accusative from the New Testament and no dative)
+  // (not for a form the no-ending rules read from a stem that is the whole form, which the listing then trims to a few readings: στρέμμα with its genitive guessed is no indeclinable noun, completeReadings' MAX_NO_ENDING)
+  const guessed = (c: WordCandidate): boolean => !c.source && !c.beside && NO_ENDING_RULE.test(c.via?.[0] ?? '') && /[αεηιουωνρσξψ]$/.test(letters) && !isCapital(c.lemma) && !entriesOf(c.lemma).some((e) => e.pos.startsWith('N:'));
+  for (const lemma of new Set(doesNotDecline.filter((c) => !guessed(c)).map((c) => c.lemma))) {
+    for (const g of new Set(out.filter((c) => c.lemma === lemma && /^N-[NGDAV]P[MFN]$/.test(c.morph)).map((c) => c.morph.slice(-1)))) {
+      for (const k of 'NGDAV') if (!owned(lemma, `N-${k}P${g}`)) out.push(beside(lemma, `N-${k}P${g}`, VIA_INDECLINABLE_PLURAL));
+    }
+  }
+  // a Hebrew plural in -ίμ that Swete spells -είν or -ίν (χερουβίμ: 1Ki.8:6#25 τῶν χερουβείν, N-GPN; 1Ki.6:25#5 τοῦ χερουβείν, N-GSN, a cherub alone): the New Testament has it in the nominative and accusative of one gender, and the word is the same in
+  // every case of both numbers
+  {
+    const spelled = (s: string): string => bareOf(s).replaceAll('ει', 'ι');
+    const heard = spelled(form);
+    for (const c of [...out]) {
+      if (!/^N-[NAV]P[MFN]$/.test(c.morph) || !/ιμ$/.test(bareOf(c.lemma)) || isCapital(c.lemma)) continue;
+      const own = spelled(c.lemma);
+      if (heard !== own && heard !== `${own.slice(0, -1)}ν`) continue;
+      for (const number of 'SP') for (const k of 'NGDAV') if (!owned(c.lemma, `N-${k}${number}${c.morph.slice(-1)}`)) out.push(beside(c.lemma, `N-${k}${number}${c.morph.slice(-1)}`, VIA_INDECLINABLE_PLURAL));
+    }
   }
   // the neuter TBESG heads with -ος (κεφάλαιος G:N-N, `-αιον, τό`; ἐφόδιος, ἐξόδιος): the form in -ον is also the lemma in -ον, beside the lemma in -ος (a choice that names it, as the rows of Deuteronomy do, still finds it)
   if (parser) {

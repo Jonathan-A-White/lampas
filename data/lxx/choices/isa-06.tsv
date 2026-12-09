@@ -194,7 +194,7 @@ Isa.37:14#19	P-ASN	αὐτός		0.80
 Isa.37:14#20	PREP	ἐναντίον		0.80	
 Isa.37:16#5	N-GSM	Ἰσραήλ		0.80	
 Isa.37:16#9	T-GPN	ὁ		0.80	
-Isa.37:16#10	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Isa.37:16#10	N-GPN	χερουβίμ		0.80	
 Isa.37:16#17	N-GSF	βασιλεία		0.80	
 Isa.37:17#1	V-AAM-2S	κλίνω		0.80	
 Isa.37:17#3	T-ASN	ὁ		0.80	

@@ -661,7 +661,7 @@ Isa.6:5#22	V-PAI-1S	οἰκέω		0.80
 Isa.6:5#28	V-2AAI-1S	εἴδω		0.80	
 Isa.6:6#5	A-NSN	εἷς	unsure	0.50	model: unsure
 Isa.6:6#6	T-GPN	ὁ	unsure	0.50	model: unsure
-Isa.6:6#7	N-GPN	σεραφίμ	guess	0.40	guess: the model chose outside the candidates
+Isa.6:6#7	N-GPN	σεραφίμ		0.80	
 Isa.6:6#13	N-ASM	ἄνθραξ		0.80	
 Isa.6:7#10	D-NSN	οὗτος		0.80	
 Isa.6:7#23	V-FAI-3S	περικαθαρίζω		0.80	

@@ -201,7 +201,7 @@ Eze.9:2#43	V-PMP-NPM	ἔχω		0.80
 Eze.9:3#4	T-GSM	ὁ		0.80	
 Eze.9:3#5	N-GSM	Ἰσραήλ		0.80	
 Eze.9:3#8	T-GPN	ὁ		0.80	
-Eze.9:3#9	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.9:3#9	N-GPN	χερουβίμ		0.80	
 Eze.9:3#13	P-GPN	αὐτός	unsure	0.50	model: unsure
 Eze.9:3#15	T-ASN	ὁ		0.80	
 Eze.9:3#16	A-ASN	αἴθριος	unsure	0.50	model: unsure
@@ -255,19 +255,19 @@ Eze.9:11#21	V-ADI-2S	ἐντέλλω		0.80
 Eze.10:1#2	V-2AAI-1S	εἴδω		0.80	
 Eze.10:1#8	T-GSN	ὁ		0.80	
 Eze.10:1#11	T-GPN	ὁ		0.80	
-Eze.10:1#12	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:1#12	N-GPN	χερουβίμ		0.80	
 Eze.10:1#16	N-NSN	ὁμοίωμα	unsure	0.50	model: unsure
 Eze.10:1#19	P-GPN	αὐτός	unsure	0.50	model: unsure
 Eze.10:2#12	T-ASN	ὁ		0.80	
 Eze.10:2#13	A-ASN	μέσος		0.80	
 Eze.10:2#16	T-GPM	ὁ		0.80	
 Eze.10:2#18	T-GPN	ὁ		0.80	
-Eze.10:2#19	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:2#19	N-GPN	χερουβίμ		0.80	
 Eze.10:2#23	N-APF	δράξ		0.80	
 Eze.10:2#25	N-GPM	ἄνθραξ		0.80	
 Eze.10:2#28	A-GSN	μέσος		0.80	
 Eze.10:2#29	T-GPN	ὁ		0.80	
-Eze.10:2#30	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:2#30	N-GPN	χερουβίμ		0.80	
 Eze.10:3#2	T-NPN	ὁ		0.80	
 Eze.10:3#3	N-NPN	χερουβίμ		0.80	
 Eze.10:3#6	A-GPN	δεξιός		0.80	
@@ -275,11 +275,11 @@ Eze.10:3#10	T-DSN	ὁ		0.80
 Eze.10:3#11	V-PNN	εἰσπορεύομαι		0.80	
 Eze.10:4#2	V-AAI-3S	ἀπαίρω		0.80	
 Eze.10:4#7	T-GPN	ὁ		0.80	
-Eze.10:4#8	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:4#8	N-GPN	χερουβίμ		0.80	
 Eze.10:4#10	T-ASN	ὁ		0.80	
 Eze.10:4#11	A-ASN	αἴθριος	unsure	0.50	model: unsure
 Eze.10:5#5	T-GPN	ὁ		0.80	
-Eze.10:5#6	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:5#6	N-GPN	χερουβίμ		0.80	
 Eze.10:5#7	V-IPI-3S	ἀκούω		0.80	
 Eze.10:5#16	N-GSM	Σαδδαΐ		0.80	
 Eze.10:5#17	V-PAP-GSM	λαλέω		0.80	
@@ -289,13 +289,13 @@ Eze.10:6#17	N-ASN	πῦρ		0.80
 Eze.10:6#19	A-GSN	μέσος		0.80	
 Eze.10:6#23	A-GSN	μέσος		0.80	
 Eze.10:6#24	T-GPN	ὁ		0.80	
-Eze.10:6#25	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:6#25	N-GPN	χερουβίμ		0.80	
 Eze.10:6#30	V-PMP-NSM	ἔχω		0.80	
 Eze.10:7#5	P-GSM	αὐτός		0.80	
 Eze.10:7#7	A-ASN	μέσος		0.80	
 Eze.10:7#13	A-DSN	μέσος		0.80	
 Eze.10:7#14	T-GPN	ὁ		0.80	
-Eze.10:7#15	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:7#15	N-GPN	χερουβίμ		0.80	
 Eze.10:7#23	T-GSM	ὁ		0.80	
 Eze.10:7#24	V-RAP-GSM	ἐνδύω		0.80	
 Eze.10:8#2	V-2AAI-1S	εἴδω		0.80	
@@ -309,7 +309,7 @@ Eze.10:9#6	A-NPM	τέσσαρες		0.80
 Eze.10:9#7	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
 Eze.10:9#8	V-PMP-NPM	ἔχω		0.80	
 Eze.10:9#9	T-GPN	ὁ		0.80	
-Eze.10:9#10	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Eze.10:9#10	N-GPN	χερουβίμ		0.80	
 Eze.10:9#11	N-NSM	τροχός		0.80	
 Eze.10:9#13	V-PMP-NSM	ἔχω		0.80	
 Eze.10:9#14	N-GSM	χερούβ		0.80	
