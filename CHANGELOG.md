@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.572
+_2026-12-09_
+- Fixed: In the Septuagint English view of 1 Kings 11, the lines about Solomon's old age, the foreign women turning his heart, and the high place for Chamos now sit under the right Greek verses.
+
 ## 0.7.569
 _2026-12-08_
 - Fixed: In the Greek Proverbs, the English now sits under the right Greek verses in chapters 15, 16 and 20.
