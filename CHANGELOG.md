@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.580
+_2026-12-09_
+- Fixed: the tutor can now take you to a chapter from a talk you started by sharing a photo, from Conversations and from the welcome, and when it cannot open a place it says why.
+
 ## 0.7.578
 _2026-12-09_
 - Fixed: In the Septuagint English view of 1 Kings 22, Josaphat's answer "As I am, so are you" now sits under the verse where the Greek has it.

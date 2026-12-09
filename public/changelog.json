@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.580",
+    "date": "2026-12-09",
+    "story": "mw-bwvd21a",
+    "kind": "fixed",
+    "text": "the tutor can now take you to a chapter from a talk you started by sharing a photo, from Conversations and from the welcome, and when it cannot open a place it says why."
+  },
+  {
     "version": "0.7.578",
     "date": "2026-12-09",
     "story": "mw-u2w5klk.719",
