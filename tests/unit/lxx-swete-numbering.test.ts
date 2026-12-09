@@ -1371,6 +1371,25 @@ describe("Brenton's 1 Kings 11:2-8 stand at the Swete verses their words are (mw
   });
 });
 
+// mw-u2w5klk.719 (found by .663): Brenton's 1 Kings 22:4-5 against Swete's 22:4-5 (the fixture is the real chapter 22 of the USFM, tests/fixtures/lxx/lxx2012-1ki-22.usfm). Swete's 22:4 is the king's question and Josaphat's answer ('Καθὼς ἐγώ, καὶ σὺ οὕτως'), his 22:5 Josaphat's 'Ἐπερωτήσατε δὴ σήμερον τὸν κύριον'
+// (13 words); Brenton's 22:4 is the question only and his 22:5 holds the answer ('As I am, so are you also ...') and then the 'Enquire, I pray you, of the Lord today', so the answer stood at Swete's 22:5 and 22:4 had no answer.
+describe("Brenton's 1 Kings 22:4-5 stand at the Swete verses their words are (mw-u2w5klk.719)", () => {
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-1ki-22.usfm', 'utf8'));
+  const brenton = buildMaps([]);
+  const { byGreek } = englishByGreekVerse(book, brenton);
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+
+  it("gives Swete 22:4 the question and Josaphat's answer, and 22:5 his 'Enquire, I pray you, of the Lord today'", () => {
+    expect(text('1ki 22:4')).toBe('And the king of Israel said to Josaphat, Will you go up with us to Remmath Galaad to battle? And Josaphat said, As I am, so are you also; as my people, so is your people; as my horses, so are your horses.');
+    expect(text('1ki 22:5')).toBe('And Josaphat king of Juda said to the king of Israel, Enquire, I pray you, of the Lord today.');
+  });
+
+  it('leaves 22:3 and 22:6 at their own numbers', () => {
+    expect(text('1ki 22:3')).toMatch(/^And the king of Israel said to his servants, Know you.* that Remmath Galaad is ours/);
+    expect(text('1ki 22:6')).toMatch(/^And the king of Israel gathered all the prophets together/);
+  });
+});
+
 // mw-u2w5klk.737 (found by .718): Brenton's Esther 8:13 holds the Greek's Addition E (the king's letter, unnumbered in his bracket) as well as the Hebrew's 13, 723 words where Swete's 8:13 has 23. Swete puts the letter in his 8:12, after the Hebrew's 12
 // ('on one day in all the kingdom of Artaxerxes ... Adar', 20 words, then 'Ὧν ἐστιν ἀντίγραφον τῆς ἐπιστολῆς τὰ ὑπογεγραμμένα', 486 words in all) and ends his 8:13 with the sentence 'τὰ δὲ ἀντίγραφα ἐκτιθέσθωσαν ...' (23 words). Brenton's 8:13 reads that sentence, 'And the following is the copy of
 // the letter of the orders.', the bracketed letter and the sentence again, so the letter stood at 8:13 and 8:12 had a fifth of its Greek's English (the length correlation of the English against Swete's verses was -0.08 at shift 0, the verses' counts below are Swete's own).
