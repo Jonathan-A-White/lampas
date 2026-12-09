@@ -24,6 +24,8 @@ import { waitForGrists } from '../../tests/support/wait-progress';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern, type ReceivedGrist } from '../../tests/support/fake-postern';
 import { openSettingsGroup } from '../../tests/support/settings-pages';
 import { openSettings } from '../../tests/unit/openSettings';
+import { readerOf } from '../../tests/support/routes';
+import { WELCOME_REF } from '../../src/data/repositories/welcome';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -289,5 +291,37 @@ describeFeature(feature, ({ Scenario }) => {
     });
     And('he taps {string}', taps);
     Then('the welcome talk is open and the tutor asks {string}', asksFirst);
+  });
+
+  Scenario('Asked in the welcome to be taken to a chapter, the tutor opens it and Back brings the welcome back', ({ Given, When, Then, And }) => {
+    const GO_ANSWER = 'Taking you to John 3, where Jesus talks with Nicodemus.';
+    Given('a new phone whose licence is found when Lampas opens', newPhone);
+    When("he answers {string} and the tutor's answer takes him to {string} {int}", async (_, words: string, book: string, chapter: number) => {
+      const sheet = await welcome();
+      await waitFor(() => expect(turns(sheet).length).toBeGreaterThan(0));
+      fake.autoReply = { status: 'answered', answer: { answer: GO_ANSWER, words: [], go: { book, chapter } } };
+      await user.type(within(sheet).getByRole('textbox', { name: 'Your message' }), words);
+      await user.click(within(sheet).getByRole('button', { name: 'Send' }));
+    });
+    Then('the Reader is open on John 3 and the welcome talk is closed', async () => {
+      await waitFor(() => expect(readerOf(window.location.hash)).toMatchObject({ book: 'jhn', chapter: 3 }));
+      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Welcome' })).toBeNull());
+    });
+    And('no turn of the welcome says {string} and the turn says it opened {string}', async (_, words: string, title: string) => {
+      const kept = await db.talks.where('ref').equals(WELCOME_REF).toArray();
+      const last = kept.at(-1);
+      expect(last?.a).toBe(GO_ANSWER);
+      expect(last?.opened).toBe(title);
+      for (const turn of kept) expect(turn.refused ?? []).not.toContainEqual(expect.stringContaining(words));
+    });
+    When("he presses the phone's Back", async () => {
+      window.history.back();
+    });
+    Then('the welcome talk is open again with the line {string}', async (_, line: string) => {
+      const sheet = await welcome();
+      await waitFor(() => expect(sheet).toHaveTextContent(GO_ANSWER));
+      expect(within(sheet).getByText(line)).toBeInTheDocument();
+      await waitFor(() => expect(readerOf(window.location.hash)).toMatchObject({ book: 'rom', chapter: 8 }));
+    });
   });
 });

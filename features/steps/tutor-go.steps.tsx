@@ -80,6 +80,9 @@ async function send(question: string): Promise<void> {
   await user.click(within(sheet()).getByRole('button', { name: 'Send' }));
 }
 
+/** Back from the chapter lands on the sheet's old entry, and the app steps back over it (src/ui/sheetBack.ts skipStale): that step lands late, and the next scenario's address would be
+ * taken back to this screen by it, so a scenario that ends there waits for it. */
+const backLanded = () => waitFor(() => expect((window.history.state as { sheet?: number } | null)?.sheet ?? 0).toBe(0));
 const readerIsOn = (book: string, chapter: number) => waitFor(() => expect(here()).toMatchObject({ book, chapter }));
 const PLACES: Record<string, { book: string; chapter: number }> = { 'Colossians 1': { book: 'col', chapter: 1 }, 'Romans 8': { book: 'rom', chapter: 8 }, 'Psalms 23': { book: 'psa', chapter: 23 } };
 
@@ -262,6 +265,36 @@ describeFeature(feature, ({ Scenario }) => {
     });
     Then('Settings is open', async () => {
       expect(await findSettingsHeading()).toBeInTheDocument();
+      await backLanded();
+    });
+  });
+
+  Scenario('Asked from Today, the tutor opens the chapter there and Back returns to Today', ({ Given, And, When, Then }) => {
+    const todayHeading = () => screen.findByRole('heading', { name: 'Today', level: 1 });
+    Given('Lampas is opened on Romans 8 and the tutor answers with go {string} {int}', goTo as never);
+    And('he opens Today and the round Ask button', async () => {
+      await act(async () => {
+        window.location.hash = '#/today';
+      });
+      await todayHeading();
+      await openTutor();
+      await screen.findByRole('dialog', { name: 'Ask the tutor: Today' });
+    });
+    When('he sends {string} from Today', async (_, question: string) => {
+      const dialog = screen.getByRole('dialog', { name: 'Ask the tutor: Today' });
+      await user.type(within(dialog).getByRole('textbox', { name: 'Your message' }), question);
+      await user.click(within(dialog).getByRole('button', { name: 'Send' }));
+    });
+    Then('the Reader is open on {string}', onThe);
+    And('the Reader says {string}', async (_, line: string) => {
+      expect(await findStatusLine()).toHaveTextContent(line);
+    });
+    When("he taps the phone's Back", async () => {
+      window.history.back();
+    });
+    Then('Today is open', async () => {
+      expect(await todayHeading()).toBeInTheDocument();
+      await backLanded();
     });
   });
 });

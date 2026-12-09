@@ -26,7 +26,7 @@ import { TutorError } from './services/tutor';
 import { checkedSyllables } from './speech/greekSyllables';
 import { stopAnswer } from './speech/readAloud';
 import { wasSpoken } from './speech/spoken';
-import { readTarget, type GoPlace } from './talk/go';
+import { readTarget, refusedGoLine, type GoPlace } from './talk/go';
 import { addWord, askBack, askedNames, bibleTalkClient, bibleTalkRegistry, changeSettings, lookingLine, noteLateAsks, previousAnswerOf, withPreviousAnswer, withTalkSermons, withTutorFacts } from './tutor/registry';
 import { doneLinesOf } from './talk/doneLines';
 import { holdUndo } from './talk/doneUndo';
@@ -292,7 +292,16 @@ export function useTalk(
           const target = go?.ok && door?.allowed(ref) && !chapterHere ? go.target : undefined;
           const stayed = chapterHere?.title;
           const unopened = go?.ok && door && !door.allowed(ref) && !stayed ? go.target.chapter : undefined;
-          if (go && !target && !stayed && !unopened) refused.push(`Could not open ${go.ok ? go.target.title : go.title}`);
+          // a go not taken says why (mw-bwvd21a): what the app could not read, a screen with no way to move him, or a place other than a chapter that came after he closed the sheet
+          if (go && !target && !stayed && !unopened) {
+            refused.push(
+              !go.ok
+                ? refusedGoLine(answer.go, bibleTalkRegistry())
+                : !door
+                  ? `Could not open ${go.target.title}: this talk cannot take you to another place`
+                  : `Could not open ${go.target.title}: you closed the talk before the answer came`,
+            );
+          }
           // The table open-paradigm held (mw-5r3p30.1249) opens as a go does: only while this talk's sheet is open (or Hands-free waits for the answer), and never beside a place; else the turn says it did not.
           if (hasQueuedParadigm() && (target || !door?.allowed(ref))) {
             dropQueuedParadigm();

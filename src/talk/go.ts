@@ -67,3 +67,34 @@ export function readTarget(go: unknown, registry: Registry): TargetReading | und
   const { book, chapter, title } = read.place;
   return { ok: true, target: { name: 'chapter', args: { book, chapter }, title, chapter: read.place } };
 }
+
+/** What a refused line says when the go came in no shape the app reads as a place. */
+const NO_SHAPE = 'the tutor did not give it as a book and a chapter';
+
+/** The words a chapter the app cannot open is named by, as the tutor wrote its book and chapter, and why it cannot be opened. */
+function chapterRefusal(bookName: unknown, raw: unknown): { title: string; why: string } {
+  const name = typeof bookName === 'string' ? bookName.trim() : '';
+  const chapter = typeof raw === 'number' ? raw : typeof raw === 'string' && /^\d{1,3}$/.test(raw.trim()) ? Number(raw) : NaN;
+  if (!name || !Number.isInteger(chapter)) return { title: name && raw !== undefined ? clip(`${name} ${String(raw)}`) : 'that chapter', why: NO_SHAPE };
+  const title = clip(`${name} ${chapter}`);
+  const book = bookNamed(fold(name));
+  if (!book) return { title, why: `the app has no book called ${clip(name)}` };
+  return { title, why: `${book.name} has ${book.chapters} chapter${book.chapters === 1 ? '' : 's'}` };
+}
+
+/**
+ * The line a turn shows for a `go` that readTarget refused (mw-bwvd21a): what it was and why the app could not open it, in his words ('Could not open Colossians 9: Colossians has 4 chapters'),
+ * never a bare 'Could not open Colossians 9' that leaves him guessing.
+ */
+export function refusedGoLine(go: unknown, registry: Registry): string {
+  const line = ({ title, why }: { title: string; why: string }): string => `Could not open ${title}: ${why}`;
+  const fields = (value: unknown): Record<string, unknown> => (typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {});
+  if (isNamed(go)) {
+    const name = go.name.trim();
+    if (name === 'chapter') return line(chapterRefusal(fields(go.args).book, fields(go.args).chapter));
+    if (!registry.place(name)) return line({ title: clip(name) || 'that place', why: 'the app has no place by that name' });
+    return line({ title: titleOfPlace(name, go.args ?? {}) ?? clip(name), why: 'the tutor asked for it in a way the app cannot open' });
+  }
+  if (typeof go === 'object' && go !== null) return line(chapterRefusal(fields(go).book, fields(go).chapter));
+  return line({ title: typeof go === 'string' && go.trim() ? clip(go.trim()) : 'that chapter', why: NO_SHAPE });
+}

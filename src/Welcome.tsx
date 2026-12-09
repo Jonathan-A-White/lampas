@@ -44,6 +44,14 @@ export function Welcome() {
   const { states, say, resume } = useTalk('', 0, (_ref, id, answer, info) => {
     if (!open.current || isHolding()) return;
     spokenAnswer(id, answer, info.links, (words) => speakTutor(id, answerRuns(words), () => open.current));
+  }, {
+    // the tutor takes him to a chapter or another place (the answer's `go`) while the welcome is open (mw-bwvd21a: it had no door, and every go said 'Could not open'): the sheet
+    // closes, the place opens as a new Back step, and Back opens the welcome again, the talk as it was
+    allowed: () => open.current,
+    leave: () => {
+      setShown(false);
+      return () => setShown(true);
+    },
   });
   useEffect(() => {
     open.current = shown;

@@ -60,3 +60,9 @@ Feature: Teaching a new word on the spot
     Then the teach sheet is gone and the Talk sheet is titled "Talk about Romans 8:9"
     And the Talk sheet is on top of the screen
     And the grist carries a question that names "αὐτός"
+
+  Scenario: The tutor's answer to the teach sheet's question can take him to another chapter
+    When he taps New words
+    And the tutor will answer with go "Acts" 8
+    And he taps the floating ? on the teach sheet
+    Then the Reader is open on Acts 8 and the talk's turn says it opened "Acts 8" and nothing it could not open

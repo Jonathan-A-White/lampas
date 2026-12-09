@@ -17,6 +17,8 @@ import { stopReading } from '../../src/speech/readAloud';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech } from '../../tests/support/fake-speech';
+import { findStatusLine } from '../../tests/support/status';
+import { readerOf } from '../../tests/support/routes';
 import { closeDatabase } from './close-database';
 
 const realSeam = { ...imageSeam };
@@ -33,13 +35,14 @@ const user = userEvent.setup();
 const PHONE_KEY = '00'.repeat(31) + '02';
 const SHARE_ID = 'share-1';
 const SHARED_WORDS = 'ἀγάπη in BDAG';
+const GO_ANSWER = 'Taking you to Acts 8. The verse your testimony quotes is Acts 8:12.';
 const HOUR = 3_600_000;
 let fake: FakePostern;
 
 const picture = (name: string): { name: string; type: string; bytes: ArrayBuffer } => ({ name, type: 'image/png', bytes: new Uint8Array([1, 2, 3]).buffer });
 
 /** Opens the app at the Share screen with the share parked and the past talks kept, as the worker and earlier sessions leave them. */
-async function open(options: { talks: boolean; files: number; text: string; other?: { name: string; type: string } }): Promise<void> {
+async function open(options: { talks: boolean; files: number; text: string; other?: { name: string; type: string }; go?: unknown }): Promise<void> {
   cleanup();
   stopReading();
   clearBus();
@@ -51,6 +54,8 @@ async function open(options: { talks: boolean; files: number; text: string; othe
   window.history.replaceState(null, '', `/#/share?s=${SHARE_ID}`);
   fake = makeFakePostern();
   fake.autoReply = { status: 'answered', answer: { answer: 'Noted.', words: [] } };
+  // a talk's answer that takes him to a chapter (the tutor's `go`); the find-refs reading of the picture keeps its plain answer
+  if (options.go) fake.kindReplies['bible-talk'] = { status: 'answered', answer: { answer: GO_ANSWER, words: [], go: options.go } };
   stubChapterFetch();
   const chapterFetch = globalThis.fetch;
   vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) =>
@@ -328,6 +333,40 @@ describeFeature(feature, ({ Scenario }) => {
       const sheet = screen.getByRole('dialog', { name: 'Talk with the tutor' });
       await waitFor(() => expect(field(sheet)).toHaveValue(words));
       expect(thumbs(sheet)).toHaveLength(0);
+    });
+  });
+
+  Scenario('Asked in a talk started from a shared photo, the tutor takes him to the chapter it names', ({ Given, When, And, Then }) => {
+    Given('the Share screen is opened with no past talk and a shared photo, and the tutor answers with go {string} {int}', async (_, book: string, chapter: number) => {
+      await open({ talks: false, files: 1, text: '', go: { book, chapter } });
+    });
+    When('he taps {string}', async (_, label: string) => user.click(within(chooser()).getByRole('button', { name: label })));
+    And('he sends {string} with the photo', async (_, question: string) => {
+      const sheet = await screen.findByRole('dialog', { name: 'Talk with the tutor' });
+      await waitFor(() => expect(thumbs(sheet)).toHaveLength(1));
+      await user.type(field(sheet), question);
+      await user.click(within(sheet).getByRole('button', { name: 'Send' }));
+    });
+    Then('the Reader is open on Acts 8 and says {string}', async (_, line: string) => {
+      await waitFor(() => expect(readerOf(window.location.hash)).toMatchObject({ book: 'act', chapter: 8 }));
+      expect(await findStatusLine()).toHaveTextContent(line);
+      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Talk with the tutor' })).toBeNull());
+    });
+    And('no talk turn says {string}', async (_, words: string) => {
+      const turns = await db.talks.toArray();
+      expect(turns).toHaveLength(1);
+      expect(turns[0].a).toBe(GO_ANSWER);
+      expect(turns[0].refused ?? []).not.toContainEqual(expect.stringContaining(words));
+      expect(turns[0].opened).toBe('Acts 8');
+    });
+    When("he presses the phone's Back", async () => {
+      window.history.back();
+    });
+    Then('the talk sheet {string} is open with the answer and the line {string}', async (_, name: string, line: string) => {
+      const sheet = await screen.findByRole('dialog', { name });
+      await waitFor(() => expect(sheet).toHaveTextContent(GO_ANSWER));
+      expect(within(sheet).getByText(line)).toBeInTheDocument();
+      expect(sheet).not.toHaveTextContent('Could not open');
     });
   });
 });
