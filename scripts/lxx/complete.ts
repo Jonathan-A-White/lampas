@@ -1287,6 +1287,18 @@ export function completeReadings(
       const lemma = form.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
       for (const n of formNameCandidates(lemma)) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FORM), source: 'form' });
     }
+    let guessedName = false;
+    // a capital that does not open a clause on a word the New Testament does not show, which the ending rules alone read (story mw-u2w5klk.716: 1Ki.6:4#12 Νεισῷ as νίζω, 4:18#2 Ἀδαί as ᾍδης and ᾄδω): the rules' readings of a name are a guess
+    // at a stem, so they are hidden (still candidates a choice may name) and the name's own readings follow, a Greek name's by its ending or, with none, the form as the lemma in every case of every gender
+    if (parser && context.capital?.(word.ref) && isCapital(form) && !context.lowerCase?.(form) && word.notes.includes(NOTE_NOT_IN_NT) && candidates.length > 0 && !candidates.some((c) => c.hidden)
+      && candidates.every((c) => !c.source && !c.beside && c.via?.[0]?.startsWith('rule:') === true && c.morph !== 'N-PRI' && !plain(c.lemma).startsWith(plain(form)) && !(/^N-/.test(c.morph) && plain(c.lemma) === plain(form)))
+      && [...form.normalize('NFC')].length >= 3 && /^[\p{Script=Greek}]+$/u.test(form.normalize('NFC'))) {
+      const readings = formNameReadings(form);
+      const named = readings.length > 0 ? readings : formNameCandidates(form.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC'));
+      for (let i = 0; i < candidates.length; i++) candidates[i] = { ...candidates[i], hidden: true };
+      for (const n of named) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FOR_JUNK), source: 'form' });
+      guessedName = true;
+    }
     // a name the lexicon lists under two spellings ('Μωϋσῆς, Μωσῆς') is one lemma, whichever spelling a form rule read it under (story mw-u2w5klk.543: Μωσῆν, Μωσεῖ): the lexicon's lemma
     if (parser && candidates.some((c) => c.source === 'form')) {
       const names = twoSpellingNames(parser.ntPos);
@@ -1311,9 +1323,11 @@ export function completeReadings(
     candidates.splice(0, candidates.length, ...accentedAdjectiveFirst(candidates, form));
     if (!parser) return junkReadings(withNominalTwins(changed(word, personal(candidates)), form), form);
     // the headword of a lemma TBESG says is a variant (γένημα for γέννημα), of the readings the junk judge left (story mw-u2w5klk.631)
-    const judged = junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
+    const judged = junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true, known?.analyses ?? []), form, parser.lexicon);
     const variants = variantReadings(judged.candidates, parser);
-    return variants.length ? changed(judged, [...judged.candidates, ...variants]) : judged;
+    const done = variants.length ? changed(judged, [...judged.candidates, ...variants]) : judged;
+    // the readings the paradigm and the rest added to a name the rules guessed at (ᾄδω V-AMM-2S beside Ἀδαί) are as much a guess: only the name's own are listed
+    return guessedName ? { ...done, candidates: done.candidates.map((c) => (c.source === 'form' || c.hidden ? c : { ...c, hidden: true as const })) } : done;
   });
 }
 
@@ -1564,7 +1578,7 @@ const moodPerson = (morph: string): string | undefined => {
  * adjective neither TBESG nor the New Testament has that is only another ending of the stem of a lemma TBESG has among the candidates (ἔνεδρον and ἔνεδρος beside ἐνέδρα, ἀνατολάς beside ἀνατολή); and a thin common word under a name the form
  * itself spells (σειρά under Σεειράμ). `capital`: the word's capital is a name's (the capital rule's own test).
  */
-export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, capital: boolean): PendingWord {
+export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, capital: boolean, morpheus: ReadonlyArray<{ lemma: string; code: string }> = []): PendingWord {
   const cands = word.candidates;
   const hide = new Set<WordCandidate>();
   const adds: WordCandidate[] = [];
@@ -1586,6 +1600,9 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     } else if (c.lemma === 'φαγεῖν'.normalize('NFC') && dictionary && c.morph.startsWith('V-')) {
       hide.add(c);
       add(dictionary, c.morph, VIA_DICTIONARY);
+    } else if (!c.source && !c.beside && c.morph.startsWith('V-') && /(τατω|τερω)$/.test(bareOf(c.lemma)) && !parser.ntPos.has(c.lemma) && (parser.lexicon.get(bareOf(c.lemma)) ?? []).every((e) => e.lemma !== c.lemma || !e.pos)) {
+      // an adverb TBESG lists in -τατω or -τερω with no part of speech (ἐξωτάτω, outermost; ἐξωτέρω) is no verb, though its letters end as a verb's do (story mw-u2w5klk.716: 1Ki.6:29#12 ἐξωτάτου)
+      hide.add(c);
     }
   }
   const sibling = (a: string, b: string): boolean => {
@@ -1597,8 +1614,10 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
   };
   const noun = (c: WordCandidate): boolean => /^[NA]-/.test(c.morph);
   const real = cands.filter((c) => !hide.has(c) && !c.hidden && noun(c) && knownLemma(c.lemma, parser));
+  // a lemma Morpheus gives for the form in this parsing is a lemma of its own, not another ending of a real stem (story mw-u2w5klk.715: σφῦρα, the hammer, TBESG's row with no part of speech, beside σφυρόν, the ankle)
+  const corroborated = (c: WordCandidate): boolean => morpheus.some((m) => m.code === c.morph && bareOf(m.lemma) === bareOf(c.lemma) && isCapital(m.lemma) === isCapital(c.lemma));
   for (const c of cands) {
-    if (hide.has(c) || c.hidden || !noun(c) || c.source === 'form' || c.source === 'name' || knownLemma(c.lemma, parser) || isCapital(c.lemma)) continue;
+    if (hide.has(c) || c.hidden || !noun(c) || c.source === 'form' || c.source === 'name' || knownLemma(c.lemma, parser) || isCapital(c.lemma) || corroborated(c)) continue;
     // the form itself as a lemma (ἀνατολάς: TBESG lists it with no part of speech, under ἀνατολή), or a reading of the same case, number and gender as a lemma TBESG has among the candidates, that lemma only another ending of the same stem
     // (ἔνεδρος A-APN beside ἔνεδρον N-APN): not a second lemma. Another gender or case is another word (νομός beside νομή, χίλιος beside χιλιάς).
     // (a name of the same letters is no such lemma: βλαστός N-NSM beside the name Βλάστος, story mw-u2w5klk.706)
@@ -1727,6 +1746,16 @@ const OPENING_VERB_ENDING = /(εις|ῃς|ῇς)$/u;
 const VIA_MORPHEUS_LOWER = 'Morpheus: the second method, a build tool, on the form in lower case (the capital only opens a clause)';
 const VIA_NAME_WIDER = 'a name that does not decline: the gender and number of its article, or the plural of a place named in the neuter plural';
 const VIA_NAME_FORM = 'a name no lexicon has: the form itself as the lemma, a Greek nominative or a Hebrew name\'s ending';
+export const VIA_NUMERAL_COMPOUND = 'an indeclinable numeral in -καίδεκα (ἑκκαίδεκα, τρισκαίδεκα): TAGNT has none of them, so the rules\' A-NUI (the form is its own lemma) is no reading of a word the New Testament does not show';
+export const VIA_IONIC_SHIP = 'the Ionic forms of ναῦς (νηί, νηῶν, νῆες): the Septuagint has them, TBESG lists the Attic lemma only';
+export const VIA_MASCULINE_YS = 'a noun in -υς the rules read only as a neuter: the nominative in the masculine and the feminine (πέλεκυς, the battle-axe)';
+export const VIA_NAME_FOR_JUNK = 'a name written with a capital mid-clause that the New Testament does not show: its own lemma, where the rules read only a verb or a noun of other letters (Νεισῷ, Ἀδαί)';
+export const VIA_ADVERB_OF_ADJECTIVE = 'the adverb in -ως of an adjective TBESG has, itself no row of TBESG (ἰδίως of ἴδιος)';
+/** The Ionic forms of ναῦς (bare letters), each with the cases of the feminine it is: TBESG has the lemma, the New Testament only its Attic forms (ναῦν, 27:41), and Swete's Kings write νηῶν, νηί, νῆες. */
+const IONIC_SHIP: ReadonlyMap<string, readonly string[]> = new Map([
+  ['νηοσ', ['GSF']], ['νηι', ['DSF']], ['νηα', ['ASF']], ['νηεσ', ['NPF', 'VPF']], ['νηων', ['GPF']], ['νηυσι', ['DPF']], ['νηυσιν', ['DPF']], ['νηασ', ['APF']],
+  ['ναυσι', ['DPF']], ['ναυσιν', ['DPF']],
+]);
 
 /**
  * The readings a form's shape gives beside the candidates it has (story mw-u2w5klk.380; the cases are in the header, 7): the neuter plural nominative beside the accusative (ἰσχυρά, κατακεκαλυμμένα, ἔργα), the cases of
@@ -1861,6 +1890,30 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       for (const cng of [...cases, ...feminine]) if (!owned(lemma, `A-${cng}`)) out.push(beside(lemma, `A-${cng}`, VIA_UPSILON_ADJECTIVE));
     }
   }
+  // an indeclinable numeral in -καίδεκα (story mw-u2w5klk.709: 1Ki.12:24#69 ἑκκαίδεκα had an adverb and the adjective's cases and never the numeral's A-NUI): the rules' A-NUI of a lemma the New Testament does not show is dropped by `tidy`
+  // (`plausible`), and TAGNT has none of these numbers (the New Testament writes δεκαπέντε, δεκαέξ), so the form in lower case is its own lemma, indeclinable
+  if (/.καιδεκα$/.test(letters)) {
+    const lemma = plain(form);
+    if (!owned(lemma, 'A-NUI')) out.push(beside(lemma, 'A-NUI', VIA_NUMERAL_COMPOUND));
+  }
+  // the Ionic forms of ναῦς (story mw-u2w5klk.711: νηί had no candidate, νηῶν only νηέω, to put, to heap up): the lemma TBESG has, in the case of the form
+  if (parser && IONIC_SHIP.has(letters)) {
+    const ship = entriesOf('ναῦς'.normalize('NFC')).find((e) => /(^|[^A-Z])N($|[^A-Z])/.test(e.pos));
+    if (ship) for (const code of IONIC_SHIP.get(letters) ?? []) if (!owned(ship.lemma, `N-${code}`)) out.push(beside(ship.lemma, `N-${code}`, VIA_IONIC_SHIP));
+  }
+  // a noun in -υς the rules read from the whole form as a neuter and nothing else (story mw-u2w5klk.715: 1Ki.6:12#15 πέλεκυς, the battle-axe, which TBESG's added row (G8685) heads N-N): no neuter has -υς in the nominative, a third declension's is masculine or feminine
+  if (!isCapital(form) && /υσ$/.test(letters) && letters.length > 4) {
+    const own = out.filter((c) => /^N-NSN$/.test(c.morph) && plain(c.lemma) === plain(form) && !c.source && !c.beside && NO_ENDING_RULE.test(c.via?.[0] ?? ''));
+    if (own.length > 0 && !out.some((c) => c.morph.startsWith('A-') && bareOf(c.lemma) === letters)) {
+      for (const g of 'MF') if (!owned(own[0].lemma, `N-NS${g}`)) out.push(beside(own[0].lemma, `N-NS${g}`, VIA_MASCULINE_YS));
+    }
+  }
+  // the adverb in -ως of an adjective TBESG has (story mw-u2w5klk.716: 1Ki.5:6#36 ἰδίως, TBESG has ἴδιος and no adverb of it): the form is its own lemma, an adverb, where the lexicon has neither a row of those letters nor any ADV reading of them is listed
+  if (parser && !isCapital(form) && /ωσ$/.test(letters) && letters.length >= 5 && !out.some((c) => bareOf(c.lemma) === letters && c.morph === 'ADV') && (parser.lexicon.get(letters) ?? []).every((e) => !e.pos)) {
+    const stem = letters.slice(0, -2);
+    const adjective = [...(parser.lexicon.get(`${stem}οσ`) ?? []), ...(parser.lexicon.get(`${stem}ησ`) ?? [])].some((e) => /(^|[^A-Z])A($|[^A-Z])/.test(e.pos) && !e.contracted);
+    if (adjective) out.push(beside(plain(form), 'ADV', VIA_ADVERB_OF_ADJECTIVE));
+  }
   // the short forms of ἐγώ and σύ (story mw-u2w5klk.430): TAGNT has rows for μου, μοι, σου, σοι as it writes them, and a Septuagint accent (μοῦ, σοί, σέ) finds only
   // what TAGNT's lemmas of that spelling are (1Sa.22:23#12 μοῦ: P-1NS, P-2NS, P-NSM and μής), so the pronoun's own reading is added beside them
   const short = SHORT_PRONOUNS.get(letters);
@@ -1986,6 +2039,15 @@ function degreeFamilies(letters: string, parser: Pick<Parser, 'lexicon'>): Array
     }
   }
   for (const lemma of lemmas) family([lemma], lemma, kind === 'τερ' ? '-C' : '-S');
+  // a superlative of a comparative TBESG heads (ἐξώτερος: ἐξωτάτου, 1Ki.6:29#12; story mw-u2w5klk.716): the comparative, and the superlative's own lemma, its -τερος made -τατος, which TBESG has no row of (its ἐξωτάτω is no part of speech)
+  if (kind === 'τατ' && prefix.length >= 3) {
+    for (const e of parser.lexicon.get(`${prefix}τεροσ`) ?? []) {
+      if (bareOf(e.lemma) !== `${prefix}τεροσ` || e.contracted || !/(^|[^A-Z])A($|[^A-Z])/.test(e.pos)) continue;
+      const comparative = e.lemma.normalize('NFC');
+      const own = comparative.replace(/τερος$/u, 'τατος');
+      family([comparative, own], own, '-S');
+    }
+  }
   return families;
 }
 
