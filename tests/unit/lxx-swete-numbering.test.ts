@@ -1617,3 +1617,34 @@ describe("Brenton's Tobit 5:8-6:17 stand at the Swete verses their words are (mw
     expect(text('tob 7:17')).toMatch(/^Be of good comfort, my daughter; the Lord of heaven and earth/);
   });
 });
+
+// mw-u2w5klk.738 (found by .718): Brenton's 1 Esdras 6:8-34 against Swete's 6:8-33 (the fixture is the real chapter 6 of the USFM, tests/fixtures/lxx/lxx2012-1es-6.usfm). Brenton's 6:8 and 6:9 divide the one sentence that is Swete's 6:8 ('... the ancients of the Jews that were of the
+// captivity' and 'Building an house to the Lord, great and new', οἰκοδομοῦντας οἶκον τῷ κυρίῳ μέγαν καινόν), so his 6:10-34 are Swete's 6:9-33, one verse early (the length correlation of the English against Swete's verses read 0.36 at shift 0 and 0.73 at +1).
+describe("Brenton's 1 Esdras 6:8-34 stand at the Swete verses their words are (mw-u2w5klk.738)", () => {
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-1es-6.usfm', 'utf8'));
+  const brenton = buildMaps([]);
+  const { byGreek } = englishByGreekVerse(book, brenton);
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+  const at = (ref: string): string[] => brenton.lxx2012ToGreek(ref).refs.map((r) => r.slice(4));
+
+  it("stands Brenton's 6:1-7 at their own numbers, 6:8-9 at Swete's 6:8 and 6:10-34 at 6:9-33", () => {
+    for (let v = 1; v <= 7; v++) expect(at(`1es 6:${v}`), `Brenton 6:${v}`).toEqual([`6:${v}`]);
+    expect(at('1es 6:8')).toEqual(['6:8']);
+    expect(at('1es 6:9')).toEqual(['6:8']);
+    for (let v = 10; v <= 34; v++) expect(at(`1es 6:${v}`), `Brenton 6:${v}`).toEqual([`6:${v - 1}`]);
+  });
+
+  it("gives Swete's 6:8 both of Brenton's 6:8 and 6:9, and 6:9-33 the verses of Brenton's 6:10-34", () => {
+    expect(text('1es 6:7')).toMatch(/^The copy of the letters which Sisinnes/);
+    expect(text('1es 6:8')).toMatch(/^Let all things be known to our lord the king.* that were of the captivity Building an house to the Lord, great and new, of hewn and costly stones, and the timber already laid upon the walls\.$/);
+    expect(text('1es 6:9')).toMatch(/^And those works are done with great speed/);
+    expect(text('1es 6:10')).toMatch(/^Then asked we these elders, saying, By whose commandment build you.* this house/);
+    expect(text('1es 6:14')).toMatch(/^But when our fathers provoked God to wrath/);
+    expect(text('1es 6:18')).toMatch(/^With commandment that he should carry away the same vessels/);
+    expect(text('1es 6:22')).toMatch(/^Then commanded king Darius to seek among the records at Babylon/);
+    expect(text('1es 6:26')).toMatch(/^And also he commanded that Sisinnes the governor of Syria and Phenice/);
+    expect(text('1es 6:31')).toMatch(/^And he commanded that whoever should transgress/);
+    expect(text('1es 6:32')).toMatch(/^The Lord therefore, whose name is there called upon, utterly destroy every king and nation/);
+    expect(text('1es 6:33')).toMatch(/^I Darius the king have ordained that according to these things it be done with diligence\.$/);
+  });
+});

@@ -755,6 +755,9 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Tob.7:9-10', 'Tob.7:10'],
   ['Tob.7:11-12', 'Tob.7:11'],
   ['Tob.7:13-18', 'Tob.7:12-17'],
+  // mw-u2w5klk.738: Brenton's 1 Esdras 6:8 and 6:9 are the one sentence of Swete's 6:8 ('... the ancients of the Jews that were of the captivity' and 'Building an house to the Lord, great and new'), so his 6:10-34 are Swete's 6:9-33
+  ['1Es.6:8-9', '1Es.6:8'],
+  ['1Es.6:10-34', '1Es.6:9-33'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
