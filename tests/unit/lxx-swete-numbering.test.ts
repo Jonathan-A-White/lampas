@@ -1537,3 +1537,62 @@ describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's Proverbs fi
     expect(gaps.flatMap((g) => g.noWord.map((v) => `${g.chapter}:${v}`))).toEqual(['pro 1:16', 'pro 8:33', 'pro 11:4']);
   });
 });
+
+// mw-u2w5klk.738 (found by .718): Brenton's Tobit 5:8-6:17 against Swete's 5:8-6:18 (the fixture is the real chapters 5 and 6 of the USFM, tests/fixtures/lxx/lxx2012-tob-5-6.usfm). Swete's Tobit (the text of his 'Tob', a shorter Greek than Brenton's long English
+// in places) has a verse for each sentence where Brenton's 5:8 holds two: Brenton's 5:8 is Swete's 5:8 ('Go and wait not') and 5:9 ('So he went in and said to his father'), so his 5:9-21 are Swete's 5:10-22 and his 5:22 ('Then she made an end of weeping') is
+// Swete's 6:1 (καὶ ἐπαύσατο κλαίουσα); his 6:1-9 are Swete's 6:2-10, his 6:10 is Swete's 6:11 and, as its last sentence, the start of his 6:12 (λαλήσω περὶ αὐτῆς), his 6:11 the middle of Swete's 6:12 and the first words of his 6:12 ('And the maid is fair and wise:')
+// the end of it, so the rest of his 6:12 is Swete's 6:13, and his 6:13-17 are Swete's 6:14-18. Each stood at the Swete verse of its own number, one verse early from 5:8 (the length correlation of the English against Swete's verses read -0.10 at shift 0 and 0.90 at -1 in
+// chapter 5, 0.00 and 0.94 in chapter 6).
+describe("Brenton's Tobit 5:8-6:17 stand at the Swete verses their words are (mw-u2w5klk.738)", () => {
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-tob-5-6.usfm', 'utf8'));
+  const brenton = buildMaps([]);
+  const { byGreek } = englishByGreekVerse(book, brenton);
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+  const at = (ref: string): string[] => brenton.lxx2012ToGreek(ref).refs.map((r) => r.slice(4));
+
+  it("stands Brenton's 5:1-7 at their own numbers, 5:8 at Swete's 5:8-9, 5:9-21 at 5:10-22 and 5:22 at 6:1", () => {
+    for (let v = 1; v <= 7; v++) expect(at(`tob 5:${v}`), `Brenton 5:${v}`).toEqual([`5:${v}`]);
+    expect(at('tob 5:8')).toEqual(['5:8', '5:9']);
+    for (let v = 9; v <= 21; v++) expect(at(`tob 5:${v}`), `Brenton 5:${v}`).toEqual([`5:${v + 1}`]);
+    expect(at('tob 5:22')).toEqual(['6:1']);
+  });
+
+  it("stands Brenton's 6:1-9 at Swete's 6:2-10, 6:10 at 6:11-12, 6:11 at 6:12, 6:12 at 6:13 (its first words 'And the maid is fair and wise:' stand at 6:12) and 6:13-17 at 6:14-18", () => {
+    for (let v = 1; v <= 9; v++) expect(at(`tob 6:${v}`), `Brenton 6:${v}`).toEqual([`6:${v + 1}`]);
+    expect(at('tob 6:10')).toEqual(['6:11', '6:12']);
+    expect(at('tob 6:11')).toEqual(['6:12']);
+    expect(at('tob 6:12')).toEqual(['6:13']);
+    for (let v = 13; v <= 17; v++) expect(at(`tob 6:${v}`), `Brenton 6:${v}`).toEqual([`6:${v + 1}`]);
+  });
+
+  it("gives Swete's 5:8 and 5:9 the two sentences of Brenton's 5:8, and 5:10-13 the verses of Brenton's 5:9-12", () => {
+    expect(text('tob 5:7')).toBe('Then Tobias said to him, Tarry for me, till I tell my father.');
+    expect(text('tob 5:8')).toBe('Then he said to him, Go and wait not.');
+    expect(text('tob 5:9')).toBe('So he went in and said to his father, Behold, I have found one which will go with me. Then he said, Call him to me, that I may know of what tribe he is, and whether he be a trusty man to go with you.');
+    expect(text('tob 5:10')).toBe('So he called him, and he came in, and they saluted one another.');
+    expect(text('tob 5:11')).toBe('Then Tobit said to him, Brother, show me of what tribe and family you are.');
+    expect(text('tob 5:13')).toBe('Then he said, I am Azarias, the son of Ananias the great, and of your brethren.');
+    expect(text('tob 5:14')).toMatch(/^Then Tobit said, You are welcome, brother;.* my brother, you are of a good stock\.$/);
+    expect(text('tob 5:22')).toBe('For the good angel will keep him company, and his journey shall be prosperous, and he shall return safe.');
+  });
+
+  it("gives Swete's 6:1 'Then she made an end of weeping' and his 6:2 the journey to the river Tigris", () => {
+    expect(text('tob 6:1')).toBe('Then she made an end of weeping.');
+    expect(text('tob 6:2')).toMatch(/^And as they went on their journey, they came in the evening to the river Tigris/);
+    expect(text('tob 6:3')).toMatch(/^And when the young man went down to wash himself, a fish leaped out of the river/);
+    expect(text('tob 6:7')).toMatch(/^Then the young man said to the angel, Brother Azarias, to what use is the heart and the liver/);
+    expect(text('tob 6:9')).toMatch(/^As for the gall, it is good to anoint a man/);
+    expect(text('tob 6:10')).toBe('And when they were come near to Rages,');
+  });
+
+  it("divides Swete's 6:11-13 as the Greek does: Raguel and his daughter, 'I will speak for her', the right of her inheritance and 'the maid is fair and wise', then 'now therefore hear me'", () => {
+    expect(text('tob 6:11')).toBe('The angel said to the young man, Brother, to day we shall lodge with Raguel, who is your cousin; he also has one only daughter, named Sara;');
+    expect(text('tob 6:12')).toBe('I will speak for her, that she may be given you for a wife. For to you does the right of her appertain, seeing you only are of her kindred. And the maid is fair and wise:');
+    expect(text('tob 6:13')).toMatch(/^now therefore hear me, and I will speak to her father;.* than to any other\.$/);
+    expect(text('tob 6:14')).toBe('Then the young man answered the angel, I have heard, brother Azarias that this maid has been given to seven men, who all died in the marriage chamber.');
+    expect(text('tob 6:15')).toMatch(/^And now I am the only son of my father/);
+    expect(text('tob 6:16')).toMatch(/^Then the angel said to him, Do you not remember the precepts/);
+    expect(text('tob 6:17')).toMatch(/^And when you shall come into the marriage chamber/);
+    expect(text('tob 6:18')).toMatch(/^And the devil shall smell it, and flee away.* his heart was effectually joined to her\.$/);
+  });
+});
