@@ -756,6 +756,15 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Tob.7:11-12', 'Tob.7:11'],
   ['Tob.7:13-18', 'Tob.7:12-17'],
   // mw-u2w5klk.738: Brenton's 1 Esdras 6:8 and 6:9 are the one sentence of Swete's 6:8 ('... the ancients of the Jews that were of the captivity' and 'Building an house to the Lord, great and new'), so his 6:10-34 are Swete's 6:9-33
+  // and his 1 Esdras 1 (58 verses against Swete's 55): 1:5 begins with the end of Swete's 1:4 (LXX2012_SPLITS), 1:10-11 are Swete's 1:10, 1:12 is Swete's 1:11 with the first words of 1:13 (LXX2012_SPLITS), 1:13-16 are Swete's 1:12-15,
+  // 1:17-18 are Swete's 1:16, 1:19-50 are Swete's 1:17-48, 1:51-52 are Swete's 1:49 and 1:53-58 are Swete's 1:50-55
+  ['1Es.1:10-11', '1Es.1:10'],
+  ['1Es.1:12', '1Es.1:11'],
+  ['1Es.1:13-16', '1Es.1:12-15'],
+  ['1Es.1:17-18', '1Es.1:16'],
+  ['1Es.1:19-50', '1Es.1:17-48'],
+  ['1Es.1:51-52', '1Es.1:49'],
+  ['1Es.1:53-58', '1Es.1:50-55'],
   ['1Es.6:8-9', '1Es.6:8'],
   ['1Es.6:10-34', '1Es.6:9-33'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
@@ -904,6 +913,9 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'tob 6:12', head: 'And the maid is fair and wise:', greek: 'tob 6:12' },
   // 7:8 ends, after 'Moreover they entertained them cheerfully;' (Swete's 7:8), with his 7:9 (καὶ ἔθυσαν κριὸν προβάτων ... καὶ τελεσθήτω τὸ πρᾶγμα)
   { usfm: 'tob 7:8', tail: 'and after that they had killed a ram of the flock, they set store of meat on the table. Then said Tobias to Raphael, Brother Azarias, speak of those things of which you did talk in the way, and let this business be dispatched.', greek: 'tob 7:9' },
+  // 1 Esdras 1:5 begins with the end of Swete's 1:4 (καὶ κατὰ τὴν γραφὴν Δαυεὶδ βασιλέως Ἰσραὴλ καὶ κατὰ τὴν μεγαλειότητα Σαλωμὼν τοῦ υἱοῦ αὐτοῦ), 1:13 with the end of his 1:11 (καὶ ἀπήνεγκαν πᾶσι τοῖς ἐκ τοῦ λαοῦ; the map puts 1:13 at his 1:12)
+  { usfm: '1es 1:5', head: 'According as David the king of Israel prescribed, and according to the magnificence of Solomon his son:', greek: '1es 1:4' },
+  { usfm: '1es 1:13', head: 'And set them before all the people:', greek: '1es 1:11' },
   // mw-u2w5klk.737, Esther 8 (read against Swete's verses): Brenton's 8:13 holds, after the Hebrew's 'And let the copies be posted ...' sentence, the Greek's Addition E (the letter, which Swete has in his 8:12 after the Hebrew's 12), and ends with that sentence again, which is
   // Swete's 8:13 (τὰ δὲ ἀντίγραφα ἐκτιθέσθωσαν ...). The first copy of the sentence (the head) stands, in Brenton's own order, before the letter at 8:12 and the letter (the mid) after it; the second stays at 8:13, 27 words against Swete's 23 (both copies there would be 54, over twice his Greek). The head is taken first, so it is written first.
   { usfm: 'est 8:13', head: 'And let the copies be posted in conspicuous places throughout the kingdom, and let all the Jews be ready against this day, to fight against their enemies.', greek: 'est 8:12' },
