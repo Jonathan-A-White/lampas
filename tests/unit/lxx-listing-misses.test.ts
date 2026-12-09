@@ -14,7 +14,7 @@ const row = (n: number, lemma: string, pos: string): string => `G${9600 + n}\tG$
 
 const lexicon = readTbesg(
   [
-    ['ναῦς', 'N-F'], ['σφῦρα', ''], ['σφυρόν', 'N-N'], ['ἐξωτάτω', ''], ['ἐξώτερος', 'A'], ['ἐσώτερος', 'A'], ['ἴδιος', 'A'], ['ἀδίκως', 'ADV'], ['ἄδικος', 'A'], ['δώδεκα', 'A'], ['ἔξω', 'PREP'], ['λαός', 'N-M'], ['πέλεκυς', 'N-N'],
+    ['ναῦς', 'N-F'], ['σφῦρα', ''], ['σφυρόν', 'N-N'], ['ἐξωτάτω', ''], ['ἐξώτερος', 'A'], ['ἐσώτερος', 'A'], ['ἴδιος', 'A'], ['ἀδίκως', 'ADV'], ['ἄδικος', 'A'], ['δώδεκα', 'A'], ['ἔξω', 'PREP'], ['λαός', 'N-M'], ['πέλεκυς', 'N-N'], ['χάλκεος', 'A'],
   ]
     .map(([l, p], i) => row(i, l, p))
     .join('\n'),
@@ -72,7 +72,7 @@ describe("the Ionic forms of ναῦς are its readings (mw-u2w5klk.711)", () =>
 });
 
 describe('σφῦρα and πέλεκυς are offered in their own genders (mw-u2w5klk.715)', () => {
-  // 1Ki.6:12#13 σφῦρα: TBESG has the lemma (G9376, an adz) with no part of speech, the rules read it from the whole form (every reading hidden as another ending of σφυρόν), Morpheus has σφῦρα N-NSF
+  // 1Ki.6:12#13 σφῦρα: TBESG has the lemma (G9376, an adz) with no part of speech, the rules read it from the whole form (every reading hidden as another ending of σφυρόν)
   const hammer = (): WordCandidate[] => [
     cand('σφῦρα', 'N-NSM', 429, 'rule: σφυρα- as σφυρα- (429 lemmas)'),
     cand('σφῦρα', 'N-NSF', 389, 'rule: σφυρα- as σφυρα- (389 lemmas)'),
@@ -81,14 +81,11 @@ describe('σφῦρα and πέλεκυς are offered in their own genders (mw-u2
     cand('σφυρόν', 'N-APN', 65, 'rule: σφυρ-α as σφυρ-ον (65 lemmas)'),
     cand('σφυρόν', 'N-NPN', 31, 'rule: σφυρ-α as σφυρ-ον (31 lemmas)'),
   ];
-  const hammerMorpheus: MorpheusCache = new Map([[morpheusKey('σφῦρα'), { analyses: [{ lemma: nfc('σφῦρα'), code: 'N-NSF' }, { lemma: nfc('σφῦρα'), code: 'N-VSF' }, { lemma: nfc('σφῦρον'), code: 'N-APN' }], unmapped: 0 }]]);
 
-  it('lists σφῦρα N-NSF, the hammer, beside σφυρόν, the ankle, where Morpheus gives σφῦρα as a lemma of its own', () => {
-    has(listed('σφῦρα', hammer(), [], {}, hammerMorpheus), 'σφῦρα N-NSF', 'σφυρόν N-APN');
-  });
-
-  it('still hides the rules\' σφῦρα where Morpheus does not give it: ἔνεδρος-like readings are another ending of a real stem', () => {
-    expect(listed('σφῦρα', hammer(), [], {}, new Map([[morpheusKey('σφῦρα'), { analyses: [{ lemma: nfc('σφυρόν'), code: 'N-APN' }], unmapped: 0 }]])).some((r) => r.startsWith(nfc('σφῦρα')))).toBe(false);
+  it('lists σφῦρα N-NSF, the hammer, beside σφυρόν, the ankle', () => {
+    has(listed('σφῦρα', hammer()), 'σφῦρα N-NSF', 'σφυρόν N-APN');
+    // a lemma of another stem is still hidden as another ending of a real one (ἔνεδρος beside ἔνεδρον)
+    expect(listed('σφύρα', [cand('σφύρα', 'N-NSF', 3, 'rule: σφυρα- as σφυρα- (3 lemmas)'), cand('σφυρόν', 'N-APN', 65, 'rule: σφυρ-α as σφυρ-ον (65 lemmas)')]).some((r) => r.startsWith(nfc('σφύρα ')))).toBe(false);
   });
 
   // 1Ki.6:12#15 πέλεκυς: no TBESG row; the rules' readings are all neuter, Morpheus's N-NSF; the battle-axe is masculine
@@ -148,6 +145,18 @@ describe('a mid-clause capital the New Testament does not show is a name, not a 
     expect(listed('Νεισῷ', [...rules, cand('νίζω', 'V-AAS-1S', 0, 'Morpheus: the second method, a build tool', { source: 'morpheus', beside: true })], [], capital, morpheus)).toContain(nfc('νίζω V-AAS-1S'));
   });
 
+  it('keeps a name\'s own stem (Ῥεβέκκας, the genitive of Ῥεβέκκα) and a verb opening a quotation (Καταφιλήσω, 1Ki.19:20#12), which Morpheus reads', () => {
+    expect(listed('Ῥεβέκκας', [cand('Ῥεβέκκα', 'N-GSF', 3, 'rule: ρεβεκκα-σ as ρεβεκκα- (3 lemmas)')], [], capital)).toEqual([nfc('Ῥεβέκκα N-GSF')]);
+    const morpheus: MorpheusCache = new Map([[morpheusKey('Καταφιλήσω'), { analyses: [{ lemma: nfc('καταφιλέω'), code: 'V-FAI-1S' }], unmapped: 0 }]]);
+    expect(listed('Καταφιλήσω', [cand('καταφιλέω', 'V-FAI-1S', 6, 'rule: καταφιλ-ησω as καταφιλ-εω (6 lemmas)')], [], capital, morpheus)).toEqual([nfc('καταφιλέω V-FAI-1S')]);
+    // a verb Morpheus does not read, of another stem than the form's: Ἁγνίσασθε-like but unknown, is still the guess of its own stem
+    expect(listed('Καταφιλήσω', [cand('καταφιλέω', 'V-FAI-1S', 6, 'rule: καταφιλ-ησω as καταφιλ-εω (6 lemmas)')], [], capital)).toEqual([nfc('καταφιλέω V-FAI-1S')]);
+    // a verb opening a quotation whose accent is on its last syllable (Κέχρικά, 2Ki.9:3#18, before the enclitic σε), and one with the accent earlier (Ἐξένεγκε, Jdg.6:30#9), are the rules' verbs
+    expect(listed('Κέχρικά', [cand('χρίω', 'V-RAI-1S', 3, 'rule: χρι-κα as χρι-ω, reduplication undone (3 lemmas)')], [], capital)).toEqual([nfc('χρίω V-RAI-1S')]);
+    expect(listed('Ἐξένεγκε', [cand('ἐκφέρω', 'V-2AAM-2S', 1, 'rule: εκ-νεγκε as εκ-φερω, augment undone (1 lemma)')], [], capital)).toEqual([nfc('ἐκφέρω V-2AAM-2S')]);
+    expect(listed('Ἔκβητε', [cand('ἐκβαίνω', 'V-2AAM-2P', 1, 'rule: εκβ-ητε as εκβ-αινω (1 lemma)')], [], capital)).toEqual([nfc('ἐκβαίνω V-2AAM-2P')]);
+  });
+
   it('lists ἐξωτάτου (1Ki.6:29#12) as the superlative of ἐξώτερος and not as the verb ἐξωτάτω', () => {
     const got = listed(
       'ἐξωτάτου',
@@ -170,6 +179,8 @@ describe('an adverb in -ως of an adjective TBESG has is listed under its own l
 
   it('offers it once where TBESG heads the adverb itself, and none where it has no such adjective or for a capital that is a name', () => {
     expect(listed('ἀδίκως', [cand('ἄδικος', 'A-APN', 1, 'rule: αδικ-ωσ as αδικ-οσ (1 lemma)')]).filter((r) => r.endsWith('ADV'))).toEqual([nfc('ἀδίκως ADV')]);
+    // not the genitive in -έως of a noun in -εύς (χαλκεύς, the smith: Job.32:19#13 χαλκέως)
+    expect(listed('χαλκέως', [cand('χαλκεύς', 'N-GSM', 2, 'rule: χαλκε-ως as χαλκε-υσ (2 lemmas)')]).filter((r) => r.endsWith('ADV'))).toEqual([]);
     expect(listed('σοφῶς', [cand('σοφός', 'A-APN', 1, 'rule: σοφ-ωσ as σοφ-οσ (1 lemma)')]).filter((r) => r.endsWith('ADV'))).toEqual([]);
     expect(listed('Ἰδίως', [cand('Ἴδιος', 'N-APN', 1, 'rule: ιδι-ωσ as ιδι-οσ (1 lemma)')], [], { capital: () => true }).filter((r) => r.endsWith('ADV'))).toEqual([]);
   });
