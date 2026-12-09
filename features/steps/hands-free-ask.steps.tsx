@@ -76,7 +76,7 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
   const spokenTexts = (): string[] => engine().spoken.map((s) => squash(s.text));
 
   /** Opens the app on `place` ('John 3', or a passage 'John 17:6-19') with the tutor answering `answer`. */
-  async function open(place: string, answer: string, layout?: 'verse'): Promise<void> {
+  async function open(place: string, answer: string, layout?: 'verse', go?: unknown): Promise<void> {
     const [reference, range] = place.split(':');
     const [name, chapter] = [reference.slice(0, reference.lastIndexOf(' ')), reference.slice(reference.lastIndexOf(' ') + 1)];
     const code = BOOKS.find((b) => b.name === name)?.code;
@@ -98,7 +98,7 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
     synth = stubSpeech([ENGLISH_VOICE]);
     tutorTimings.pollMs = 20;
     fake = makeFakePostern();
-    fake.autoReply = { status: 'answered', answer: { answer, words: [] } };
+    fake.autoReply = { status: 'answered', answer: { answer, words: [], ...(go ? { go } : {}) } };
     stubChapterFetch();
     const chapterFetch = globalThis.fetch;
     vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) =>
@@ -253,6 +253,21 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
       if (!sheet) throw new Error('no Talk sheet');
       await waitFor(() => expect(within(sheet).getByText(answer, { exact: false })).toBeTruthy());
       expect(sheet.querySelector('[data-talk-q]')).toHaveTextContent(question);
+    });
+  });
+
+  Scenario("'ask take me to Acts 8' on John 3 opens Acts 8 with the Talk sheet closed", ({ Given, When, And, Then }) => {
+    Given(`${given} with go {string} {int}`, (_, place: string, answer: string, book: string, chapter: number) => open(place, answer, undefined, { book, chapter }));
+    When('he says the wake word', sayWake);
+    And(says, (_, words: string) => command(words));
+    Then('the phone says {string} in English', (_, text: string) => saysInEnglish(text));
+    When('the phone has said it', hasSaid);
+    Then("the Reader is open on {string} and the talk's turn says it opened {string} and nothing it could not open", async (_, place: string, opened: string) => {
+      await waitFor(() => expect(title()).toBe(place));
+      const kept = await db.talks.toArray();
+      expect(kept).toHaveLength(1);
+      expect(kept[0].opened).toBe(opened);
+      expect(kept[0].refused ?? []).toEqual([]);
     });
   });
 

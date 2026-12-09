@@ -19,6 +19,15 @@ Feature: Hands-free asks the tutor by voice: 'ask who was Nicodemus', a follow-u
     When he opens the tutor's Talk sheet
     Then the Talk shows the question "who was Nicodemus" and the answer "Nicodemus was a Pharisee and a ruler of the Jews."
 
+  # mw-bwvd21a: a go in the answer to a question asked by voice opens its chapter though the Talk sheet is closed (the Reader's door lets a voice turn through)
+  Scenario: 'ask take me to Acts 8' on John 3 opens Acts 8 with the Talk sheet closed
+    Given Hands-free is On and "John 3" is open in English on a phone that speaks English and the tutor answers "Taking you to Acts 8." with go "Acts" 8
+    When he says the wake word
+    And he says "ask take me to Acts 8" and is quiet for 1.5 seconds
+    Then the phone says "Asking the tutor" in English
+    When the phone has said it
+    Then the Reader is open on "Acts 8" and the talk's turn says it opened "Acts 8" and nothing it could not open
+
   # mw-fnvjof.17.393: the row a hold on a verse number draws (features/copy-hold.feature) is what 'ask' is about while it is up, and a pericope that runs into the next chapter is asked about whole
   Scenario: 'ask' while the row of Isaiah 3:16-4:1 is up asks about the whole run, and the Talk holds it
     Given Hands-free is On and "Isaiah 3" is open in English verse by verse on a phone that speaks English and the tutor answers "They were proud."

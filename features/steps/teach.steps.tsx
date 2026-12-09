@@ -22,6 +22,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { GRAMMAR_TERM_ANSWER, makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { seedHisWords } from '../../tests/support/his-words';
 import { openTool } from '../../tests/unit/openSettings';
+import { readerOf } from '../../tests/support/routes';
 import { closeDatabase } from './close-database';
 
 const chapter8 = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
@@ -275,6 +276,23 @@ describeFeature(feature, ({ Background, Scenario }) => {
     And('the grist carries a question that names {string}', async (_, lemma: string) => {
       await waitFor(() => expect(fake.received).toHaveLength(1));
       expect(nfc(String(fake.received[0].input.question))).toContain(nfc(lemma));
+    });
+  });
+
+  Scenario("The tutor's answer to the teach sheet's question can take him to another chapter", ({ When, And, Then }) => {
+    When('he taps New words', openSheet);
+    And('the tutor will answer with go {string} {int}', (_, book: string, chapter: number) => {
+      fake.autoReply = { status: 'answered', answer: { ...GRAMMAR_TERM_ANSWER, answer: `Taking you to ${book} ${chapter}.`, go: { book, chapter } } };
+    });
+    And('he taps the floating ? on the teach sheet', async () => {
+      await user.click(await screen.findByRole('button', { name: 'Ask the tutor about what is on screen', exact: true }));
+    });
+    Then("the Reader is open on Acts 8 and the talk's turn says it opened {string} and nothing it could not open", async (_, opened: string) => {
+      await waitFor(() => expect(readerOf(window.location.hash)).toMatchObject({ book: 'act', chapter: 8 }));
+      const kept = await db.talks.toArray();
+      expect(kept).toHaveLength(1);
+      expect(kept[0].opened).toBe(opened);
+      expect(kept[0].refused ?? []).toEqual([]);
     });
   });
 });

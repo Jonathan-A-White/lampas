@@ -264,4 +264,32 @@ describeFeature(feature, ({ Scenario }) => {
       expect(await findSettingsHeading()).toBeInTheDocument();
     });
   });
+
+  Scenario('Asked from Today, the tutor opens the chapter there and Back returns to Today', ({ Given, And, When, Then }) => {
+    const todayHeading = () => screen.findByRole('heading', { name: 'Today', level: 1 });
+    Given('Lampas is opened on Romans 8 and the tutor answers with go {string} {int}', goTo as never);
+    And('he opens Today and the round Ask button', async () => {
+      await act(async () => {
+        window.location.hash = '#/today';
+      });
+      await todayHeading();
+      await openTutor();
+      await screen.findByRole('dialog', { name: 'Ask the tutor: Today' });
+    });
+    When('he sends {string} from Today', async (_, question: string) => {
+      const dialog = screen.getByRole('dialog', { name: 'Ask the tutor: Today' });
+      await user.type(within(dialog).getByRole('textbox', { name: 'Your message' }), question);
+      await user.click(within(dialog).getByRole('button', { name: 'Send' }));
+    });
+    Then('the Reader is open on {string}', onThe);
+    And('the Reader says {string}', async (_, line: string) => {
+      expect(await findStatusLine()).toHaveTextContent(line);
+    });
+    When("he taps the phone's Back", async () => {
+      window.history.back();
+    });
+    Then('Today is open', async () => {
+      expect(await todayHeading()).toBeInTheDocument();
+    });
+  });
 });
