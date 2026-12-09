@@ -139,6 +139,17 @@ describe("layer 1 on Swete's Greek Ps 22", async () => {
     expect(keyOf('ἐνώπιόν')).toBe('ἐνώπιον');
   });
 
+  it('looks a last syllable Swete wrote with a grave and an iota subscript up with its circumflex: τῂ (1Ki.12:26#5) as τῇ, αὐτῂ as αὐτῇ (mw-u2w5klk.710)', () => {
+    expect(keyOf('τῂ')).toBe(nfc('τῇ'));
+    expect(keyOf('αὐτῂ')).toBe(nfc('αὐτῇ'));
+    expect(keyOf('ᾲ')).toBe(nfc('ᾷ'));
+    expect(keyOf('θεῲ')).toBe(nfc('θεῷ'));
+    // a grave with no subscript is still an acute, and a subscript with an acute or a circumflex stays as it is
+    expect(keyOf('καὶ')).toBe(nfc('καί'));
+    expect(keyOf('τῇ')).toBe(nfc('τῇ'));
+    expect(keyOf('ᾄδω')).toBe(nfc('ᾄδω'));
+  });
+
   it('reaches Δαυείδ by reading its ει as ι', () => {
     const w = wordOf(psa, 'Δαυείδ.');
     expect(w.out.notes).toContain('spelling: i written ei');
