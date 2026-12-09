@@ -1371,6 +1371,40 @@ describe("Brenton's 1 Kings 11:2-8 stand at the Swete verses their words are (mw
   });
 });
 
+// mw-u2w5klk.737 (found by .718): Brenton's Esther 8:13 holds the Greek's Addition E (the king's letter, unnumbered in his bracket) as well as the Hebrew's 13, 723 words where Swete's 8:13 has 23. Swete puts the letter in his 8:12, after the Hebrew's 12
+// ('on one day in all the kingdom of Artaxerxes ... Adar', 20 words, then 'Ὧν ἐστιν ἀντίγραφον τῆς ἐπιστολῆς τὰ ὑπογεγραμμένα', 486 words in all) and ends his 8:13 with the sentence 'τὰ δὲ ἀντίγραφα ἐκτιθέσθωσαν ...' (23 words). Brenton's 8:13 reads that sentence, 'And the following is the copy of
+// the letter of the orders.', the bracketed letter and the sentence again, so the letter stood at 8:13 and 8:12 had a fifth of its Greek's English (the length correlation of the English against Swete's verses was -0.08 at shift 0, the verses' counts below are Swete's own).
+describe("Brenton's Esther 8:13 stands at the Swete verses its words are: the letter at 8:12 (mw-u2w5klk.737)", () => {
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-est-8.usfm', 'utf8'));
+  const brenton = buildMaps([]);
+  const { byGreek } = englishByGreekVerse(book, brenton);
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+  const words = (ref: string): number => text(ref).split(/\s+/).filter(Boolean).length;
+  /** the words Swete's file puts under each verse of 8:1-17 (8:12 holds the letter) */
+  const SWETE_WORDS_OF: readonly number[] = [27, 21, 23, 15, 28, 19, 29, 30, 48, 16, 25, 486, 23, 19, 22, 7, 34];
+  const COPIES = 'And let the copies be posted in conspicuous places throughout the kingdom';
+
+  it("gives no verse of Swete's Esther 8 more than twice the words of its Greek, and none of the 17 without English", () => {
+    SWETE_WORDS_OF.forEach((greek, i) => {
+      const english = words(`est 8:${i + 1}`);
+      expect(english, `Swete 8:${i + 1} has an English`).toBeGreaterThan(0);
+      expect(english, `Swete 8:${i + 1}: ${english} English words against ${greek} Greek`).toBeLessThanOrEqual(2 * greek);
+    });
+  });
+
+  it("stands Brenton's 8:12 and the letter of 8:13 (its bracketed Addition E and the line that brings it in) at Swete's 8:12, and the copies sentence at 8:13", () => {
+    expect(text('est 8:12')).toMatch(/^on one day in all the kingdom of Artaxerxes, on the thirteenth day of the twelfth month, which is Adar\. And let the copies be posted .* to fight against their enemies\. And the following is the copy of the letter of the orders\. \[The great king Artaxerxes sends greetings .* birds for ever\.\]$/);
+    expect(text('est 8:13')).toBe(`${COPIES} and let all the Jews be ready against this day, to fight against their enemies.`);
+    expect(text('est 8:14')).toMatch(/^So the horsemen went forth with haste/);
+    expect(text('est 8:11')).toMatch(/^wherein he charged them to use their own laws in every city/);
+  });
+
+  it("leaves Brenton's 8:1-11 and 8:14-17 at their own numbers", () => {
+    for (let v = 1; v <= 17; v++) if (v !== 12 && v !== 13) expect(byGreek.has(`est 8:${v}`), `Swete 8:${v}`).toBe(true);
+    expect(brenton.lxx2012ToGreek('est 8:13').refs).toEqual(['est 8:13']);
+  });
+});
+
 // mw-u2w5klk.663: the verse-set sweep of the whole of Brenton's 1 Kings against Swete's (scripts/lxx/versesets.ts, the real files). Before the rows it found, in chapters 2-10: 1ki 2 Swete 36-46 with no English, 1ki 3 Brenton 3:1 at Swete's 3:1 (no word), 1ki 4 Swete 31-33 with no English,
 // 1ki 7 Brenton 7:51 where Swete has no verse and Swete 46 with no English, 1ki 10 Swete 30-33 with no English; after them no Swete verse with words lacks English and no Brenton verse stands past a Swete chapter's end. What is left is Brenton's verses at Swete verses
 // his file numbers and puts no word under (the English stands at the number, the Greek is in the verse named): each is named with its reason.
