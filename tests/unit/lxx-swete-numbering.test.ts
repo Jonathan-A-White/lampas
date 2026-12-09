@@ -1538,13 +1538,13 @@ describe.skipIf(!lxxRawData().run)("the verse-set sweep of Brenton's Proverbs fi
   });
 });
 
-// mw-u2w5klk.738 (found by .718): Brenton's Tobit 5:8-6:17 against Swete's 5:8-6:18 (the fixture is the real chapters 5 and 6 of the USFM, tests/fixtures/lxx/lxx2012-tob-5-6.usfm). Swete's Tobit (the text of his 'Tob', a shorter Greek than Brenton's long English
+// mw-u2w5klk.738 (found by .718): Brenton's Tobit 5:8-6:17 against Swete's 5:8-6:18 (the fixture is the real chapters 5 to 7 of the USFM, tests/fixtures/lxx/lxx2012-tob-5-7.usfm). Swete's Tobit (the text of his 'Tob', a shorter Greek than Brenton's long English
 // in places) has a verse for each sentence where Brenton's 5:8 holds two: Brenton's 5:8 is Swete's 5:8 ('Go and wait not') and 5:9 ('So he went in and said to his father'), so his 5:9-21 are Swete's 5:10-22 and his 5:22 ('Then she made an end of weeping') is
 // Swete's 6:1 (καὶ ἐπαύσατο κλαίουσα); his 6:1-9 are Swete's 6:2-10, his 6:10 is Swete's 6:11 and, as its last sentence, the start of his 6:12 (λαλήσω περὶ αὐτῆς), his 6:11 the middle of Swete's 6:12 and the first words of his 6:12 ('And the maid is fair and wise:')
 // the end of it, so the rest of his 6:12 is Swete's 6:13, and his 6:13-17 are Swete's 6:14-18. Each stood at the Swete verse of its own number, one verse early from 5:8 (the length correlation of the English against Swete's verses read -0.10 at shift 0 and 0.90 at -1 in
 // chapter 5, 0.00 and 0.94 in chapter 6).
 describe("Brenton's Tobit 5:8-6:17 stand at the Swete verses their words are (mw-u2w5klk.738)", () => {
-  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-tob-5-6.usfm', 'utf8'));
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-tob-5-7.usfm', 'utf8'));
   const brenton = buildMaps([]);
   const { byGreek } = englishByGreekVerse(book, brenton);
   const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
@@ -1594,5 +1594,26 @@ describe("Brenton's Tobit 5:8-6:17 stand at the Swete verses their words are (mw
     expect(text('tob 6:16')).toMatch(/^Then the angel said to him, Do you not remember the precepts/);
     expect(text('tob 6:17')).toMatch(/^And when you shall come into the marriage chamber/);
     expect(text('tob 6:18')).toMatch(/^And the devil shall smell it, and flee away.* his heart was effectually joined to her\.$/);
+  });
+
+  // the sweep's tob 7 (the correlation read 0.29 at shift 0, 0.42 at +1): Brenton's 7:8 holds Swete's 7:8 and 7:9 (the ram and 'Then said Tobias to Raphael'), his 7:9-10 are Swete's 7:10, his 7:11-12 Swete's 7:11 and his 7:13-18 are Swete's 7:12-17 (Brenton has 18 verses, Swete 17)
+  it("stands Brenton's Tobit 7:1-7 at their own numbers, 7:8 at Swete's 7:8-9, 7:9-10 at 7:10, 7:11-12 at 7:11 and 7:13-18 at 7:12-17", () => {
+    for (let v = 1; v <= 7; v++) expect(at(`tob 7:${v}`), `Brenton 7:${v}`).toEqual([`7:${v}`]);
+    expect(at('tob 7:8')).toEqual(['7:8', '7:9']);
+    expect(at('tob 7:9')).toEqual(['7:10']);
+    expect(at('tob 7:10')).toEqual(['7:10']);
+    expect(at('tob 7:11')).toEqual(['7:11']);
+    expect(at('tob 7:12')).toEqual(['7:11']);
+    for (let v = 13; v <= 18; v++) expect(at(`tob 7:${v}`), `Brenton 7:${v}`).toEqual([`7:${v - 1}`]);
+  });
+
+  it("gives Swete's 7:8 and 7:9 the sentences of Brenton's 7:8, 7:10 his 7:9-10, 7:11 his 7:11-12 and 7:17 his 7:18", () => {
+    expect(text('tob 7:8')).toBe('And likewise Edna his wife and Sara his daughter wept. Moreover they entertained them cheerfully;');
+    expect(text('tob 7:9')).toMatch(/^and after that they had killed a ram of the flock, they set store of meat on the table\. Then said Tobias to Raphael.* let this business be dispatched\.$/);
+    expect(text('tob 7:10')).toBe('So he communicated the matter with Raguel: and Raguel said to Tobias, Eat and drink, and make merry: For it is meet that you should marry my daughter: nevertheless I will declare to you the truth.');
+    expect(text('tob 7:11')).toMatch(/^I have given my daughter in marriage to seven men.* But Tobias said, I will eat nothing here.* Raguel said, Then take her from henceforth.* success in all things\.$/);
+    expect(text('tob 7:12')).toMatch(/^Then he called his daughter Sara/);
+    expect(text('tob 7:15')).toMatch(/^After Raguel called his wife Edna/);
+    expect(text('tob 7:17')).toMatch(/^Be of good comfort, my daughter; the Lord of heaven and earth/);
   });
 });

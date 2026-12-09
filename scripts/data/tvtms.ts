@@ -750,6 +750,11 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Tob.6:11', 'Tob.6:12'],
   ['Tob.6:12', 'Tob.6:13'],
   ['Tob.6:13-17', 'Tob.6:14-18'],
+  // and his Tobit 7:8 holds Swete's 7:8 and 7:9 (LXX2012_SPLITS), his 7:9-10 are Swete's 7:10, his 7:11-12 Swete's 7:11 and his 7:13-18 (Brenton has 18 verses, Swete 17) Swete's 7:12-17
+  ['Tob.7:8', 'Tob.7:8-9'],
+  ['Tob.7:9-10', 'Tob.7:10'],
+  ['Tob.7:11-12', 'Tob.7:11'],
+  ['Tob.7:13-18', 'Tob.7:12-17'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
@@ -894,6 +899,8 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'tob 5:8', tail: 'So he went in and said to his father, Behold, I have found one which will go with me. Then he said, Call him to me, that I may know of what tribe he is, and whether he be a trusty man to go with you.', greek: 'tob 5:9' },
   { usfm: 'tob 6:10', tail: 'I will speak for her, that she may be given you for a wife.', greek: 'tob 6:12' },
   { usfm: 'tob 6:12', head: 'And the maid is fair and wise:', greek: 'tob 6:12' },
+  // 7:8 ends, after 'Moreover they entertained them cheerfully;' (Swete's 7:8), with his 7:9 (καὶ ἔθυσαν κριὸν προβάτων ... καὶ τελεσθήτω τὸ πρᾶγμα)
+  { usfm: 'tob 7:8', tail: 'and after that they had killed a ram of the flock, they set store of meat on the table. Then said Tobias to Raphael, Brother Azarias, speak of those things of which you did talk in the way, and let this business be dispatched.', greek: 'tob 7:9' },
   // mw-u2w5klk.737, Esther 8 (read against Swete's verses): Brenton's 8:13 holds, after the Hebrew's 'And let the copies be posted ...' sentence, the Greek's Addition E (the letter, which Swete has in his 8:12 after the Hebrew's 12), and ends with that sentence again, which is
   // Swete's 8:13 (τὰ δὲ ἀντίγραφα ἐκτιθέσθωσαν ...). The first copy of the sentence (the head) stands, in Brenton's own order, before the letter at 8:12 and the letter (the mid) after it; the second stays at 8:13, 27 words against Swete's 23 (both copies there would be 54, over twice his Greek). The head is taken first, so it is written first.
   { usfm: 'est 8:13', head: 'And let the copies be posted in conspicuous places throughout the kingdom, and let all the Jews be ready against this day, to fight against their enemies.', greek: 'est 8:12' },
