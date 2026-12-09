@@ -80,6 +80,9 @@ async function send(question: string): Promise<void> {
   await user.click(within(sheet()).getByRole('button', { name: 'Send' }));
 }
 
+/** Back from the chapter lands on the sheet's old entry, and the app steps back over it (src/ui/sheetBack.ts skipStale): that step lands late, and the next scenario's address would be
+ * taken back to this screen by it, so a scenario that ends there waits for it. */
+const backLanded = () => waitFor(() => expect((window.history.state as { sheet?: number } | null)?.sheet ?? 0).toBe(0));
 const readerIsOn = (book: string, chapter: number) => waitFor(() => expect(here()).toMatchObject({ book, chapter }));
 const PLACES: Record<string, { book: string; chapter: number }> = { 'Colossians 1': { book: 'col', chapter: 1 }, 'Romans 8': { book: 'rom', chapter: 8 }, 'Psalms 23': { book: 'psa', chapter: 23 } };
 
@@ -262,6 +265,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
     Then('Settings is open', async () => {
       expect(await findSettingsHeading()).toBeInTheDocument();
+      await backLanded();
     });
   });
 
@@ -290,6 +294,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
     Then('Today is open', async () => {
       expect(await todayHeading()).toBeInTheDocument();
+      await backLanded();
     });
   });
 });
