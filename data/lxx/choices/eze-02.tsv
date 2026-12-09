@@ -148,7 +148,7 @@ Eze.8:11#11	T-GSM	ὁ		0.80
 Eze.8:11#12	N-GSM	Σαφάν		0.80	
 Eze.8:11#14	A-DSN	μέσος		0.80	
 Eze.8:11#15	P-GPM	αὐτός		0.80	
-Eze.8:11#16	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Eze.8:11#16	V-LAI-3S	ἵστημι		0.80	
 Eze.8:11#19	P-GPM	αὐτός		0.80	
 Eze.8:11#22	N-ASN	θυμιατήριον		0.80	
 Eze.8:11#23	P-GSM	αὐτός		0.80	
@@ -306,7 +306,7 @@ Eze.10:8#11	P-GPN	αὐτός	unsure	0.50	model: unsure
 Eze.10:9#2	V-2AAI-1S	εἴδω		0.80	
 Eze.10:9#5	N-NPM	τροχός		0.80	
 Eze.10:9#6	A-NPM	τέσσαρες		0.80	
-Eze.10:9#7	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Eze.10:9#7	V-LAI-3P	ἵστημι		0.80	
 Eze.10:9#8	V-PMP-NPM	ἔχω		0.80	
 Eze.10:9#9	T-GPN	ὁ		0.80	
 Eze.10:9#10	N-GPN	χερουβίμ		0.80	
@@ -325,7 +325,7 @@ Eze.10:10#13	N-NSM	τροχός		0.80
 Eze.10:10#15	A-DSN	μέσος		0.80	
 Eze.10:11#4	P-APN	αὐτός		0.80	
 Eze.10:11#6	T-APN	ὁ		0.80	
-Eze.10:11#7	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.10:11#7	A-APN	τέσσαρες		0.80	
 Eze.10:11#8	N-APN	μέρος		0.80	
 Eze.10:11#9	P-GPN	αὐτός	unsure	0.50	model: unsure
 Eze.10:11#12	V-IAI-3P	ἐπιστρέφω		0.80	
@@ -363,7 +363,7 @@ Eze.10:16#24	V-PPN	μετεωρίζω		0.80
 Eze.10:16#29	V-IAI-3P	ἐπιστρέφω		0.80	
 Eze.10:16#32	P-GPN	αὐτός	unsure	0.50	model: unsure
 Eze.10:17#4	P-APN	αὐτός		0.80	
-Eze.10:17#5	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Eze.10:17#5	V-LAI-3P	ἵστημι		0.80	
 Eze.10:17#8	T-DSN	ὁ		0.80	
 Eze.10:17#9	V-PPN	μετεωρίζω		0.80	
 Eze.10:17#10	P-APN	αὐτός		0.80	

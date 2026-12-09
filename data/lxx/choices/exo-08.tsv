@@ -539,7 +539,7 @@ Exo.33:6#16	N-GSN	Χωρήβ		0.80
 Exo.33:7#6	P-GSM	αὐτός		0.80	
 Exo.33:7#11	ADV	μακρός		0.80	
 Exo.33:8#5	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
-Exo.33:8#12	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Exo.33:8#12	V-LAI-3S	ἵστημι		0.80	
 Exo.33:8#23	P-GSM	αὐτός		0.80	
 Exo.33:8#25	V-IAI-3P	κατανοέω		0.80	
 Exo.33:8#26	V-PAP-GSM	ἄπειμι		0.80	

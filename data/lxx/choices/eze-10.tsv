@@ -527,7 +527,7 @@ Eze.46:20#28	T-GSN	ὁ		0.80
 Eze.46:20#35	A-ASF	ἐξώτερος		0.80	
 Eze.46:21#8	A-ASF	ἐξώτερος		0.80	
 Eze.46:21#13	T-APN	ὁ		0.80	
-Eze.46:21#14	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.46:21#14	A-APN	τέσσαρες		0.80	
 Eze.46:21#15	N-APN	μέρος		0.80	
 Eze.46:21#20	N-NSF	αὐλή		0.80	
 Eze.46:21#22	T-APN	ὁ		0.80	

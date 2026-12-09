@@ -304,7 +304,6 @@ Num.29:6#16	N-APN	ὁλοκαύτωμα	unsure	0.50	model: unsure
 Num.29:6#18	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:6#22	P-GPN	αὐτός		0.80	
 Num.29:6#26	P-GPN	αὐτός	unsure	0.50	model: unsure
-Num.29:6#29	N-ASF	σύγκρισις		0.80	
 Num.29:6#30	P-GPN	αὐτός	unsure	0.50	model: unsure
 Num.29:7#6	D-GSM	οὗτος		0.80	
 Num.29:7#7	A-NSF	ἐπίκλητος		0.80	
@@ -328,7 +327,6 @@ Num.29:11#8	V-ADN	ἐξιλάσκομαι		0.80
 Num.29:11#11	PREP	πλήν		0.80	
 Num.29:11#12	T-ASN	ὁ		0.80	
 Num.29:11#23	A-GSN	πᾶς	unsure	0.50	model: unsure
-Num.29:11#33	N-ASF	σύγκρισις		0.80	
 Num.29:11#37	N-ASN	κάρπωμα		0.80	
 Num.29:12#9	D-GSM	οὗτος		0.80	
 Num.29:12#10	A-NSF	ἐπίκλητος		0.80	
@@ -363,7 +361,6 @@ Num.29:17#12	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:18#3	P-GPM	αὐτός		0.80	
 Num.29:18#7	P-GPM	αὐτός		0.80	
 Num.29:18#18	P-GPM	αὐτός		0.80	
-Num.29:18#21	N-ASF	σύγκρισις		0.80	
 Num.29:18#22	P-GPM	αὐτός		0.80	
 Num.29:19#4	N-GPF	αἴξ		0.80	
 Num.29:19#7	N-GSF	ἁμαρτία		0.80	
@@ -375,7 +372,6 @@ Num.29:20#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:21#3	P-GPM	αὐτός		0.80	
 Num.29:21#7	P-GPM	αὐτός		0.80	
 Num.29:21#18	P-GPM	αὐτός		0.80	
-Num.29:21#21	N-ASF	σύγκρισις		0.80	
 Num.29:21#22	P-GPM	αὐτός		0.80	
 Num.29:22#4	N-GPF	αἴξ		0.80	
 Num.29:22#7	N-GSF	ἁμαρτία		0.80	
@@ -387,7 +383,6 @@ Num.29:23#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:24#3	P-GPM	αὐτός		0.80	
 Num.29:24#7	P-GPM	αὐτός		0.80	
 Num.29:24#18	P-GPM	αὐτός		0.80	
-Num.29:24#21	N-ASF	σύγκρισις		0.80	
 Num.29:24#22	P-GPM	αὐτός		0.80	
 Num.29:25#4	N-GPF	αἴξ		0.80	
 Num.29:25#7	N-GSF	ἁμαρτία		0.80	
@@ -400,7 +395,6 @@ Num.29:26#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:27#3	P-GPM	αὐτός		0.80	
 Num.29:27#7	P-GPM	αὐτός		0.80	
 Num.29:27#18	P-GPM	αὐτός		0.80	
-Num.29:27#21	N-ASF	σύγκρισις		0.80	
 Num.29:27#22	P-GPM	αὐτός		0.80	
 Num.29:28#4	N-GPF	αἴξ		0.80	
 Num.29:28#7	N-GSF	ἁμαρτία		0.80	
@@ -412,7 +406,6 @@ Num.29:29#12	A-NPM	τέσσαρες	unsure	0.50	model: unsure
 Num.29:30#3	P-GPM	αὐτός		0.80	
 Num.29:30#7	P-GPM	αὐτός		0.80	
 Num.29:30#18	P-GPM	αὐτός		0.80	
-Num.29:30#21	N-ASF	σύγκρισις		0.80	
 Num.29:30#22	P-GPM	αὐτός		0.80	
 Num.29:31#4	N-GPF	αἴξ		0.80	
 Num.29:31#7	N-GSF	ἁμαρτία		0.80	
@@ -424,7 +417,6 @@ Num.29:32#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose ou
 Num.29:33#3	P-GPM	αὐτός		0.80	
 Num.29:33#7	P-GPM	αὐτός		0.80	
 Num.29:33#18	P-GPM	αὐτός		0.80	
-Num.29:33#21	N-ASF	σύγκρισις		0.80	
 Num.29:33#22	P-GPM	αὐτός		0.80	
 Num.29:34#4	N-GPF	αἴξ		0.80	
 Num.29:34#7	N-GSF	ἁμαρτία		0.80	
@@ -442,7 +434,6 @@ Num.29:36#7	N-APN	κάρπωμα		0.80
 Num.29:37#3	P-GPM	αὐτός		0.80	
 Num.29:37#7	P-GPM	αὐτός		0.80	
 Num.29:37#18	P-GPM	αὐτός		0.80	
-Num.29:37#21	N-ASF	σύγκρισις		0.80	
 Num.29:37#22	P-GPM	αὐτός		0.80	
 Num.29:38#4	N-GPF	αἴξ		0.80	
 Num.29:38#7	N-GSF	ἁμαρτία		0.80	

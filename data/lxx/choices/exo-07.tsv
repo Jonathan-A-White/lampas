@@ -37,7 +37,7 @@ Exo.27:4#3	P-DSN	αὐτός		0.80
 Exo.27:4#7	A-ASF	χάλκεος		0.80	
 Exo.27:4#12	A-NPM	τέσσαρες		0.80	
 Exo.27:4#16	T-APN	ὁ		0.80	
-Exo.27:4#17	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Exo.27:4#17	A-APN	τέσσαρες		0.80	
 Exo.27:4#18	N-APN	κλίτος		0.80	
 Exo.27:5#2	V-FAI-2S	ὑποτίθημι		0.80	
 Exo.27:5#15	T-GSN	ὁ		0.80	

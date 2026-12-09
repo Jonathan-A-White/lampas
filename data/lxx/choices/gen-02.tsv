@@ -632,7 +632,7 @@ Gen.11:15#6	V-AAN	γεννάω		0.80
 Gen.11:15#10	A-APN	τριακόσιοι		0.80	
 Gen.11:15#12	N-APN	ἔτος		0.80	
 Gen.11:16#3	N-NSM	Ἐβέρ		0.80	
-Gen.11:16#6	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Gen.11:16#6	A-APN	τέσσαρες		0.80	
 Gen.11:16#7	N-APN	ἔτος		0.80	
 Gen.11:17#3	N-NSM	Ἐβέρ		0.80	
 Gen.11:17#5	T-ASN	ὁ		0.80	

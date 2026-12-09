@@ -229,7 +229,7 @@ Lev.27:5#4	A-GSM	πενταετής		0.80
 Lev.27:5#11	T-GSM	ὁ		0.80	
 Lev.27:5#12	N-GSM	ἄρσην		0.80	
 Lev.27:5#14	N-NPN	δίδραχμος	unsure	0.50	model: unsure
-Lev.27:5#19	A-NPN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Lev.27:5#19	A-NPN	τέσσαρες		0.80	
 Lev.27:5#20	N-NPN	δίδραχμος	unsure	0.50	model: unsure
 Lev.27:6#3	A-GSM	μηνιαῖος		0.80	
 Lev.27:6#5	A-GSM	πενταετής		0.80	

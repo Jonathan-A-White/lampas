@@ -91,7 +91,7 @@ Lev.11:19#9	A-APN	ὅμοιος		0.80
 Lev.11:24#10	P-GPN	αὐτός		0.80	
 Lev.11:26#6	R-NSN	ὅς, ἥ		0.80	
 Lev.11:26#23	T-GPN	ὁ		0.80	
-Lev.11:27#14	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Lev.11:27#14	A-APN	τέσσαρες		0.80	
 Lev.11:28#5	A-GPN	θνησιμαῖος		0.80	
 Lev.11:31#8	T-GPN	ὁ		0.80	
 Lev.11:31#16	V-RAP-GPN	θνήσκω	unsure	0.50	model: unsure

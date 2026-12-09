@@ -483,7 +483,7 @@ Eze.40:3#14	N-NSF	ὅρασις		0.80
 Eze.40:3#21	P-GSM	αὐτός		0.80	
 Eze.40:3#23	N-NSN	σπαρτίον		0.80	
 Eze.40:3#27	N-NSN	μέτρον	unsure	0.50	model: unsure
-Eze.40:3#30	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Eze.40:3#30	V-LAI-3S	ἵστημι		0.80	
 Eze.40:4#14	V-2AAM-2S	εἴδω		0.80	
 Eze.40:4#22	V-AAM-2S	τάσσω		0.80	
 Eze.40:4#27	A-APN	πᾶς		0.80	
@@ -800,7 +800,7 @@ Eze.40:47#6	N-GPM	πῆχυς		0.80
 Eze.40:47#9	N-ASN	εὖρος		0.80	
 Eze.40:47#10	N-APM	πῆχυς		0.80	
 Eze.40:47#13	T-APN	ὁ		0.80	
-Eze.40:47#14	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.40:47#14	A-APN	τέσσαρες		0.80	
 Eze.40:47#15	N-APN	μέρος		0.80	
 Eze.40:47#18	T-ASN	ὁ		0.80	
 Eze.40:47#19	N-ASN	θυσιαστήριον		0.80	

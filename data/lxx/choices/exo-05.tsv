@@ -350,7 +350,7 @@ Exo.20:20#4	N-NSM	Μωϋσῆς, Μωσῆς		0.80
 Exo.20:20#11	V-2AOI-3S	παραγίνομαι	unsure	0.50	model: unsure
 Exo.20:20#21	P-GSM	αὐτός		0.80	
 Exo.20:20#26	V-PAS-2P	ἁμαρτάνω		0.80	
-Exo.20:21#1	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Exo.20:21#1	V-LAI-3S	ἵστημι		0.80	
 Exo.20:21#12	ADV	οὗ		0.80	
 Exo.20:22#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Exo.20:22#6	D-APN	ὅδε, ἥδε		0.80	
@@ -550,7 +550,7 @@ Exo.22:1#4	V-AAS-3S	κλέπτω		0.80
 Exo.22:1#7	N-ASN	πρόβατον		0.80	
 Exo.22:1#9	V-AAS-3S	σφάζω		0.80	
 Exo.22:1#11	V-2AMS-3S	ἀποδίδωμι	guess	0.40	guess: the model answered with no candidates
-Exo.22:1#19	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Exo.22:1#19	A-APN	τέσσαρες		0.80	
 Exo.22:1#20	N-APN	πρόβατον		0.80	
 Exo.22:2#10	V-2APP-NSM	πλήσσω		0.80	
 Exo.22:2#14	P-DSM	αὐτός		0.80	

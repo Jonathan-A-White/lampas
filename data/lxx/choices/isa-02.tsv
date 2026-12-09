@@ -212,7 +212,6 @@ Isa.8:18#13	N-NPN	σημεῖον		0.80
 Isa.8:18#15	N-NPN	τέρας		0.80	
 Isa.8:18#19	N-GSM	Ἰσραήλ		0.80	
 Isa.8:18#28	N-GSF	Σειών	unsure	0.50	model: unsure
-Isa.8:19#8	N-APM	ἐγγαστρίμυθος	guess	0.40	guess: the model answered with no candidates
 Isa.8:19#17	R-NPM	ὅς, ἥ		0.80	
 Isa.8:19#23	N-NSN	ἔθνος		0.80	
 Isa.8:19#26	P-GSN	αὐτός		0.80	

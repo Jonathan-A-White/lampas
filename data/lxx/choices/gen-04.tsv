@@ -8,7 +8,7 @@ Gen.18:1#19	N-GSF	μεσημβρία		0.80
 Gen.18:2#5	P-GSM	αὐτός		0.80	
 Gen.18:2#9	A-NPM	τρεῖς, τρία		0.80	
 Gen.18:2#10	N-NPM	ἀνήρ		0.80	
-Gen.18:2#11	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Gen.18:2#11	V-LAI-3P	ἵστημι		0.80	
 Gen.18:2#13	P-GSM	αὐτός		0.80	
 Gen.18:2#16	V-2AAI-3S	προστρέχω		0.80	
 Gen.18:2#19	P-DPM	αὐτός		0.80	
@@ -271,7 +271,7 @@ Gen.19:26#12	N-GSM	ἅλς		0.80
 Gen.19:27#3	N-NSM	Ἀβραάμ		0.80	
 Gen.19:27#4	T-ASN	ὁ		0.80	
 Gen.19:27#9	ADV	οὗ		0.80	
-Gen.19:27#10	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Gen.19:27#10	V-LAI-3S	ἵστημι		0.80	
 Gen.19:27#11	PREP	ἐναντίον		0.80	
 Gen.19:28#4	N-ASN	πρόσωπον		0.80	
 Gen.19:28#10	N-ASN	πρόσωπον		0.80	
