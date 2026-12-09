@@ -76,7 +76,7 @@ Gen.30:14#30	T-GPM	ὁ		0.80
 Gen.30:14#31	N-GPM	μανδραγόρας	guess	0.40	guess: the model answered with no candidates
 Gen.30:15#3	N-NSF	Λεία		0.80	
 Gen.30:15#5	A-NSN	ἱκανός		0.80	
-Gen.30:15#15	N-APM	μανδραγόρας		0.80	
+Gen.30:15#15	N-APM	μανδραγόρας	guess	0.40	guess: the model chose outside the candidates
 Gen.30:15#19	V-FDI-2S	λαμβάνω		0.80	
 Gen.30:15#22	N-NSF	Ῥαχήλ		0.80	
 Gen.30:15#32	T-GPM	ὁ		0.80	
