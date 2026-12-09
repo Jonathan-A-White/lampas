@@ -418,7 +418,6 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.12:25#11	V-IAI-3S	κατοικέω		0.80	
 1Ki.12:25#20	N-ASM	Φανουήλ	unsure	0.50	model: unsure
 1Ki.12:26#3	N-NSM	Ἰεροβοάμ		0.80	
-1Ki.12:26#5	T-DSF	ὁ	guess	0.40	guess: the model answered with no candidates
 1Ki.12:26#7	P-GSM	αὐτός		0.80	
 1Ki.12:26#15	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Ki.12:27#2	V-2AAS-3S	ἀναβαίνω		0.80	
