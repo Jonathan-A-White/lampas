@@ -311,7 +311,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.12:24#640	T-GSN	ὁ		0.80	
 1Ki.12:24#641	V-2AMN	περιβάλλω		0.80	
 1Ki.12:24#645	N-NSM	Ἰεροβοάμ		0.80	
-1Ki.12:24#648	N-NSM	Σαμαίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.12:24#648	N-NSM	Σαμαίας		0.80	
 1Ki.12:24#649	D-APN	ὅδε, ἥδε		0.80	
 1Ki.12:24#656	T-GSM	ὁ		0.80	
 1Ki.12:24#657	N-GSM	Ἰσραήλ		0.80	

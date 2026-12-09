@@ -176,7 +176,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.7:24#10	N-ASM	χυτρόκαυλος	guess	0.40	guess: the model answered with no candidates
 1Ki.7:24#13	N-DSF	μέτρησις		0.80	
 1Ki.7:24#15	N-NSM	χυτρόκαυλος	guess	0.40	guess: the model answered with no candidates
-1Ki.7:24#25	N-DPF	μεχωνώθ	guess	0.40	guess: the model chose outside the candidates
+1Ki.7:24#25	N-DPF	μεχωνώθ		0.80	
 1Ki.7:25#5	N-APF	μεχωνώθ		0.80	
 1Ki.7:25#12	A-GPN	ἀριστερός		0.80	
 1Ki.7:25#22	A-GPN	δεξιός		0.80	
@@ -389,7 +389,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.8:6#19	T-GPN	ὁ		0.80	
 1Ki.8:6#20	A-GPN	ἅγιος		0.80	
 1Ki.8:6#24	T-GPN	ὁ		0.80	
-1Ki.8:6#25	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+1Ki.8:6#25	N-GPN	χερουβίμ		0.80	
 1Ki.8:7#2	T-NPN	ὁ		0.80	
 1Ki.8:7#3	N-NPN	χερουβίμ		0.80	
 1Ki.8:7#4	V-RPP-NPN	διαπετάννυμι	unsure	0.50	model: unsure

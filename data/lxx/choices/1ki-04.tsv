@@ -375,7 +375,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.11:5#3	N-NSM	Σαλωμών		0.80	
 1Ki.11:5#4	A-ASN	ὑψηλός		0.80	
 1Ki.11:5#5	T-DSM	ὁ		0.80	
-1Ki.11:5#6	N-DSM	Χαμώς	guess	0.40	guess: the model chose outside the candidates
+1Ki.11:5#6	N-DSM	Χαμώς		0.80	
 1Ki.11:5#8	N-GSM	Μωάβ		0.80	
 1Ki.11:5#12	P-GPM	αὐτός		0.80	
 1Ki.11:5#15	N-GSM	Ἀμμών		0.80	
@@ -563,7 +563,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.11:33#2	R-GPN	ὅς, ἥ		0.80	
 1Ki.11:33#10	N-GPM	Σιδώνιος		0.80	
 1Ki.11:33#12	T-DSM	ὁ		0.80	
-1Ki.11:33#13	N-DSM	Χαμώς	guess	0.40	guess: the model chose outside the candidates
+1Ki.11:33#13	N-DSM	Χαμώς		0.80	
 1Ki.11:33#18	N-GSM	Μωάβ		0.80	
 1Ki.11:33#22	P-GPM	αὐτός		0.80	
 1Ki.11:33#25	N-GSM	Ἀμμών		0.80	

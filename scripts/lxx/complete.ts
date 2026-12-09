@@ -18,7 +18,7 @@
 //   6. the personal pronoun beside TAGNT's possessive (story mw-u2w5klk.391; `PERSONAL_PRONOUNS`): TAGNT tags ἐμοῦ and μου S-1SGSN (ἐγώ) in all its 114 words, so the layers offer no P-1GS, and
 //      the Septuagint's ἐμοῦ, μου, σου are the personal pronoun as often (the choices guessed P-1GS 85 times). Story mw-u2w5klk.393: `ἐγώ S-1SGSN` is then listed as `ἐγώ P-1GS`
 //      with its count (`personal`), for the lemma ἐγώ with a possessive tag is no reading (the possessive is ἐμός); a shipped choice that names the old code still settles its word and ships the pronoun's code (choices.ts, story mw-u2w5klk.349.211).
-//   7. the shape readings (story mw-u2w5klk.380; `shapeReadings`, `fromTheForm`): the neuter plural nominative beside an accusative alone (ἰσχυρά, κατακεκαλυμμένα), the cases an indeclinable noun lacks (μάννα),
+//   7. the shape readings (story mw-u2w5klk.380; `shapeReadings`, `fromTheForm`): the neuter plural nominative beside an accusative alone (ἰσχυρά, κατακεκαλυμμένα), the cases an indeclinable noun lacks (μάννα; its plural's, μεχωνώθ N-DPF; χερουβίμ in both numbers, story mw-u2w5klk.705),
 //      a neuter in -ον that TBESG heads with -ος (κεφάλαιον, listed under the lemma κεφάλαιος), the feminine of a two-ending adjective (ἀκάθαρτος), a name's capital (Θαρσείς, not θαρσέω) and nominative (Μαχμάς),
 //      and, for a word with no candidate, the reading under the spelling the Septuagint prefers (ἐνκαταλείψω for ἐγκαταλείψω), a name from its form, and the paradigm's perfect participle (κατακεκαλυμμένα),
 //      second aorist subjunctive (φύγῃ), aorist passive indicative beside the subjunctive (παροξύνθη) and first aorist middle imperative (ἐπιμαρτύρασθε). All beside the candidates, as the rest.

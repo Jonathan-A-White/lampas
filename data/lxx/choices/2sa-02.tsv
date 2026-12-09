@@ -274,7 +274,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.6:2#30	N-NSN	ὄνομα		0.80	
 2Sa.6:2#34	V-PNP-GSM	κάθημαι		0.80	
 2Sa.6:2#36	T-GPN	ὁ	unsure	0.50	model: unsure
-2Sa.6:2#37	N-GPN	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+2Sa.6:2#37	N-GPN	χερουβίμ		0.80	
 2Sa.6:3#14	N-GSM	Ἀμιναδάβ		0.80	
 2Sa.6:3#15	T-GSM	ὁ		0.80	
 2Sa.6:3#20	N-NSM	Ὀζά		0.80	
