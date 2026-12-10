@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.589
+_2026-12-10_
+- Fixed: a verse list's Play all now reads a range of chapters like Ezra 1-10 in David's voice, one chapter at a time, instead of in the phone voice.
+
 ## 0.7.588
 _2026-12-10_
 - New: Timeline is now a word on the Verse view's line beside Maps and Split, so the timeline opens in one tap from a verse.

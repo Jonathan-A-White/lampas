@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.589",
+    "date": "2026-12-10",
+    "story": "mw-zbgo4ep.71",
+    "kind": "fixed",
+    "text": "a verse list's Play all now reads a range of chapters like Ezra 1-10 in David's voice, one chapter at a time, instead of in the phone voice."
+  },
+  {
     "version": "0.7.588",
     "date": "2026-12-10",
     "story": "mw-fnvjof.17.413",
