@@ -6,6 +6,9 @@
 // 3:16-4:1, and the row's Pericope end from a verse of it goes on into 4:1, the next chapter loaded for it (the chapter shown stays the one chapter).
 // A phone that refuses the clipboard opens the Verse view for the same verse, passage or chapter with its text shown selected to copy by hand (askByHand, taken
 // by the view as it opens), never nothing.
+// Drag to copy (mw-fnvjof.17.418, docs/design/drag-to-copy.md): the held verse is one end of a range and the verse his finger is dragged to the other (src/copy/useCopyDrag.ts binds the
+// gesture, src/kit/drag-select). `range` copies it as an end of the row does, `nameOf` names it while the finger is still down, and `press` keeps the row from timing out under a finger
+// that is down. `extend` is the way without dragging: a tap on another verse's number while the row is up.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadChapter, type Chapter } from '../data/chapter';
 import { loadPericope, pericopeAt, type Pericope, type Place } from '../data/passage';
@@ -43,7 +46,8 @@ export interface HoldRowState {
   said: string;
   /** the ends that differ, nearest first; the current one is `unit` */
   ends: HoldEnd[];
-  unit: EndUnit;
+  /** the end the copy stands at; null when the range is his own (a drag, a tap on another verse) and no end of the row */
+  unit: EndUnit | null;
 }
 
 export interface CopyHold {
@@ -62,6 +66,14 @@ export interface CopyHold {
   /** the row goes now */
   closeRow: () => void;
   verse: (n: number) => void;
+  /** a drag let go: copy from verse `first` of the chapter shown to `last` (which may be in a later chapter); `n` is the verse that was held, one of the two ends or `first` */
+  range: (n: number, first: number, last: Place) => void;
+  /** the reference a copy from `first` to `last` would be said with ('Ezra 7:25-8:3'), for the label of a drag still going on; null when a chapter of it cannot be had */
+  nameOf: (first: Place, last: Place) => Promise<string | null>;
+  /** a finger went down in a hold (true) or lifted (false): while it is down the row does not time out, and its time starts when the finger lifts */
+  press: (down: boolean) => void;
+  /** while the row is up, a tap on another verse's number: the copy runs from the held verse to that one, either way. False when no row is up (the tap is then the Verse view's). */
+  extend: (n: number) => boolean;
   /** the passage a section heading starts at verse `first` */
   passage: (first: number) => void;
   /** the whole chapter, as the place line holds it */
@@ -75,10 +87,15 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
   const [said, setSaid] = useState<string | null>(null);
   // the row: the verse held, the last verse copied (and its chapter, a later one when the copy ran on across a chapter end), the reference said, what Share sends, the end of the held verse's pericope
   // (undefined while the chapter it may run into is being fetched, null when it has none), and a note when the phone could not share
-  const [held, setHeld] = useState<{ n: number; last: number; lastChapter: number; reference: string; share: RangeCopy['share']; pericope?: Place | null; note?: string } | null>(null);
+  // `first` is the first verse copied: the held verse, or an earlier verse of the chapter when he dragged up from it
+  const [held, setHeld] = useState<{ n: number; first: number; last: number; lastChapter: number; reference: string; share: RangeCopy['share']; pericope?: Place | null; note?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const rowTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const alive = useRef(true);
+  // a finger is down in a hold: the row's time does not run
+  const pressed = useRef(false);
+  // the copies asked for, counted: an older one that comes back after a newer one says nothing
+  const asked = useRef(0);
   useEffect(() => {
     alive.current = true;
     return () => {
@@ -93,8 +110,15 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
   }, []);
   const touch = useCallback(() => {
     clearTimeout(rowTimer.current);
-    rowTimer.current = setTimeout(() => setHeld(null), ROW_MS);
+    if (!pressed.current) rowTimer.current = setTimeout(() => setHeld(null), ROW_MS);
   }, []);
+  const press = useCallback(
+    (down: boolean) => {
+      pressed.current = down;
+      touch();
+    },
+    [touch],
+  );
   /** Copies `made`; once on the clipboard `done` says it (the toast, or the row); a refusal opens the Verse view for it to copy by hand. */
   const put = useCallback(
     (made: RangeCopy, refused: () => void, done?: () => void) => {
@@ -178,22 +202,24 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
       current = false;
     };
   }, [pendingN, pericopeOf]);
-  /** Copies from verse `n` to verse `last` (of chapter `lastChapter`) and shows the row on it; `pericope` is the end of the held verse's pericope when known. */
+  /** Copies from verse `first` (the held verse `n` unless he dragged up from it) to verse `last` (of chapter `lastChapter`) and shows the row on it; `pericope` is the end of the held verse's pericope when known. */
   const reachTo = useCallback(
-    (n: number, last: number, lastChapter: number, pericope?: Place | null) => {
+    (n: number, last: number, lastChapter: number, pericope?: Place | null, first: number = n) => {
       if (!chapter) return;
       const refused = () => {
         const here = readerOf(window.location.hash);
         // the Verse view is of one chapter: a copy that ran on into the next is shown to copy by hand as far as this chapter's end
         const to = lastChapter === chapter.chapter ? last : (verses?.[verses.length - 1]?.n ?? n);
-        if (to === n) openVerse(n);
-        else openVerseRange({ book: chapter.code, chapter: chapter.chapter, from: n, to, view: here.view, weave: here.weave });
+        if (to === first) openVerse(first);
+        else openVerseRange({ book: chapter.code, chapter: chapter.chapter, from: first, to, view: here.view, weave: here.weave });
       };
-      void copyOf({ chapter: chapter.chapter, verse: n }, { chapter: lastChapter, verse: last }).then((made) => {
-        if (!made || !alive.current) return;
+      const mine = ++asked.current;
+      void copyOf({ chapter: chapter.chapter, verse: first }, { chapter: lastChapter, verse: last }).then((made) => {
+        if (!made || !alive.current || mine !== asked.current) return;
         put(made, refused, () => {
+          if (mine !== asked.current) return;
           setSaid(null);
-          setHeld({ n, last, lastChapter, reference: made.name, share: made.share, pericope });
+          setHeld({ n, first, last, lastChapter, reference: made.name, share: made.share, pericope });
           touch();
         });
       });
@@ -201,15 +227,22 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
     [chapter, verses, copyOf, put, touch],
   );
   const heldEnds = held ? endsOf(held.n, held.pericope) : [];
-  const heldUnit: EndUnit = heldEnds.find((e) => e.last === held?.last && (e.chapter ?? chapter?.chapter) === held.lastChapter)?.unit ?? 'verse';
+  // a range of his own (dragged up from the held verse, or to a verse that is no end of the row) stands at no end
+  const heldUnit: EndUnit | null = !held ? null : held.first !== held.n ? null : (heldEnds.find((e) => e.last === held.last && (e.chapter ?? chapter?.chapter) === held.lastChapter)?.unit ?? (heldEnds.length ? null : 'verse'));
+  // the pericope end a later copy from the same held verse keeps: what the row already knows, else what the chapter shown tells
+  const pericopeFor = (n: number): Place | null | undefined => {
+    if (held && held.n === n) return held.pericope;
+    const near = pericopeNear(n);
+    return near && 'need' in near ? undefined : (near?.to ?? null);
+  };
   return {
     said,
     row: held ? { said: `Copied ${held.reference}${held.note ? `. ${held.note}` : ''}`, ends: heldEnds.length > 1 ? heldEnds : [], unit: heldUnit } : null,
     // the tutor's range: a copy that ran on into a later chapter is this chapter's part (`last` its last verse) and where it ends (`across`, as a passage's Verse says it), asked about whole
     held: held
       ? held.lastChapter === chapter?.chapter
-        ? { first: held.n, last: held.last }
-        : { first: held.n, last: verses?.[verses.length - 1]?.n ?? held.last, across: { chapter: held.lastChapter, to: held.last } }
+        ? { first: held.first, last: held.last }
+        : { first: held.first, last: verses?.[verses.length - 1]?.n ?? held.last, across: { chapter: held.lastChapter, to: held.last } }
       : null,
     reach: (to) => {
       const end = held ? heldEnds.find((e) => e.unit === to) : undefined;
@@ -233,6 +266,14 @@ export function useCopyHold(chapter: Chapter | null, read: ReadView | undefined,
     },
     touch,
     closeRow,
+    range: (n, first, last) => reachTo(n, last.verse, last.chapter, pericopeFor(n), Math.min(first, n)),
+    nameOf: (first, last) => copyOf(first, last).then((made) => made?.name ?? null),
+    press,
+    extend: (n) => {
+      if (!held || !chapter) return false;
+      reachTo(held.n, Math.max(held.n, n), chapter.chapter, held.pericope, Math.min(held.n, n));
+      return true;
+    },
     verse: (n) => {
       const near = pericopeNear(n);
       // a pericope that runs into a chapter not at hand is settled once that is fetched (pendingN), the copy not waiting for it
