@@ -281,7 +281,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.12:13#2	V-AAI-3S	κατισχύω		0.80	
 2Ch.12:13#3	N-NSM	Ῥοβοάμ		0.80	
 2Ch.12:13#5	N-DSF	Ἱερουσαλήμ		0.80	
-2Ch.12:13#11	A-GSM	εἷς	unsure	0.50	model: unsure
+2Ch.12:13#11	A-GSN	εἷς		0.80	
 2Ch.12:13#13	N-NSM	Ῥοβοάμ		0.80	
 2Ch.12:13#22	N-APN	ἔτος		0.80	
 2Ch.12:13#25	N-DSF	Ἱερουσαλήμ		0.80	
