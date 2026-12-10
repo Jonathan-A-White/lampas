@@ -23,6 +23,11 @@ Morpheus mapping: 11.
 | 2 Chronicles 14 | 15 | 344 | 273 | 79.4% | 53.8% | — |
 | 2 Chronicles 15 | 19 | 385 | 294 | 76.4% | 54.0% | — |
 | 2 Chronicles 16 | 14 | 387 | 302 | 78.0% | 51.9% | — |
+| 2 Chronicles 17 | 19 | 369 | 301 | 81.6% | 59.1% | — |
+| 2 Chronicles 18 | 34 | 812 | 684 | 84.2% | 60.1% | — |
+| 2 Chronicles 19 | 11 | 280 | 227 | 81.1% | 58.9% | — |
+| 2 Chronicles 20 | 37 | 891 | 711 | 79.8% | 52.1% | — |
+| 2 Chronicles 21 | 20 | 495 | 390 | 78.8% | 56.4% | — |
 | 2 Chronicles 22 | 12 | 348 | 276 | 79.3% | 57.8% | — |
 | 2 Chronicles 23 | 21 | 624 | 524 | 84.0% | 54.8% | — |
 | 2 Chronicles 24 | 27 | 706 | 580 | 82.2% | 55.4% | — |
@@ -36,4 +41,4 @@ Morpheus mapping: 11.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2 Chronicles | 560 | 14,112 | 11,164 | 79.1% | 53.4% | — |
+| 2 Chronicles | 681 | 16,959 | 13,477 | 79.5% | 54.0% | — |
