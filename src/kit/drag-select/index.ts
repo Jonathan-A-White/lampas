@@ -7,4 +7,4 @@ export { createEdgeScroller, edgeSpeed, zoneOf, EDGE_DEFAULTS, type EdgeOptions,
 export { itemAt, orderOf, markItems, type Bounds } from './hit';
 export { bindHold, type BindHoldOptions, type BoundHold } from './bindHold';
 export { bindDragSelect, type DragSelectOptions } from './dragSelect';
-export { useDragSelect, useEdgeScroll, useHold, usePickedRange } from './react';
+export { useDragSelect, useEdgeScroll, useHoldGesture, usePickedRange } from './react';

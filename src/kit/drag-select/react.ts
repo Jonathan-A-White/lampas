@@ -25,8 +25,8 @@ export function usePickedRange<K>(order: readonly K[]): { range: PickedRange<K> 
   return { range, begin, extend, clear };
 }
 
-/** The hold (bindHold) on `root` while it is given and `options` is not null. */
-export function useHold(root: HTMLElement | null, options: BindHoldOptions | null): void {
+/** The hold (bindHold) on `root` while it is given and `options` is not null. (Named for the gesture: the shorter name is voice-kit's hold-to-talk hook in the apps this kit is for, and Lampas's tests keep that name to it.) */
+export function useHoldGesture(root: HTMLElement | null, options: BindHoldOptions | null): void {
   const latest = useLatest(options);
   const on = options !== null;
   const handle = options?.handle;

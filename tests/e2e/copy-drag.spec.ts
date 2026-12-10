@@ -80,7 +80,7 @@ async function dragOnto(page: Page, target: Locator, text: string) {
     await page.mouse.move(to.x, to.y, { steps: 3 });
     await page.clock.runFor(to.where === 'in' ? 60 : 200);
     expect(to.where).toBe('in');
-    await expect(live(page)).toHaveText(text, { timeout: 300 });
+    await expect(live(page)).toHaveText(text, { timeout: 300 }); // one look for each step of the page's clock: the toPass around it is the wait (45 s), and it moves the finger and the clock on between looks
   }).toPass({ timeout: 45_000, intervals: [0] });
 }
 
@@ -162,7 +162,7 @@ test('a finger resting at the bottom edge scrolls the page and the range grows; 
       // resting at the edge: the page scrolls by itself, and the range grows to the chapter's end, then on into the next chapter, drawn under the last verse
       await expect(async () => {
         await page.clock.runFor(250);
-        await expect(live(page)).toHaveText(/^Ezra 7:27-8:\d+$/, { timeout: 250 });
+        await expect(live(page)).toHaveText(/^Ezra 7:27-8:\d+$/, { timeout: 250 }); // one look for each step of the page's clock: the toPass around it is the wait (30 s), and the page scrolls on between looks
       }).toPass({ timeout: 30_000 });
       expect(await scrollTop()).toBeGreaterThan(before);
       await expect(page.locator('[data-reader] [data-onward="8"]')).toContainText('Ezra 8');

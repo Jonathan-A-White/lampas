@@ -239,7 +239,7 @@ outside. A later story can lift the folder into pwa-kit as it stands.
 | `itemAt`, `orderOf`, `markItems` | `hit.ts` | the item under a point (or the nearest), the list's order, marking a run | the DOM |
 | `bindHold` | `bindHold.ts` | `createHold` wired to a page's pointers, kept apart from the page's scroll | the DOM |
 | `bindDragSelect` | `dragSelect.ts` | the pieces together: hold an item, drag to another | the DOM |
-| `usePickedRange`, `useHold`, `useEdgeScroll`, `useDragSelect` | `react.ts` | a thin hook over each | React |
+| `usePickedRange`, `useHoldGesture`, `useEdgeScroll`, `useDragSelect` | `react.ts` | a thin hook over each | React |
 
 The examples below pick rows of a table, not verses.
 
@@ -400,5 +400,6 @@ useDragSelect<string>(tbody, {
   edge, the next chapter, a plain hold, and with real touches (through the browser's own touch pipeline)
   a scroll that copies nothing and a finger drag that does not scroll the page; and the tap way.
 - `features/copy-drag.feature`: the behaviours that need no layout, and the tap that sets the other end.
-- `tests/unit/kit-drag-select-core.test.ts`, `kit-drag-select-bind.test.ts`: the kit by itself, over rows
-  of a table; `kit-drag-select-self-contained.test.ts`: the folder imports nothing from outside itself.
+- `tests/unit/kit-drag-select-core.test.ts`, `kit-drag-select-bind.test.ts`, `kit-drag-select-react.test.tsx`:
+  the kit by itself, over rows of a table; `kit-drag-select-self-contained.test.ts`: the folder imports
+  nothing from outside itself.

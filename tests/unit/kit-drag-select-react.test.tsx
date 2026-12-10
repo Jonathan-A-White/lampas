@@ -3,7 +3,7 @@
 import { act, cleanup, render, renderHook } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useDragSelect, useEdgeScroll, useHold, usePickedRange } from '../../src/kit/drag-select';
+import { useDragSelect, useEdgeScroll, useHoldGesture, usePickedRange } from '../../src/kit/drag-select';
 
 afterEach(() => {
   cleanup();
@@ -43,7 +43,7 @@ function Table({ onPicked, onHeld }: { onPicked: (keys: string[], label: string)
     // the handler of the latest render is the one called: it sees the label the hold set
     onRelease: (range) => onPicked(range.keys, label),
   });
-  useHold(root, onHeld ? { handle: '[data-grip]', onHold: onHeld } : null);
+  useHoldGesture(root, onHeld ? { handle: '[data-grip]', onHold: onHeld } : null);
   return (
     <div ref={setRoot}>
       <div data-row="r1">
@@ -53,7 +53,7 @@ function Table({ onPicked, onHeld }: { onPicked: (keys: string[], label: string)
   );
 }
 
-describe('useDragSelect and useHold', () => {
+describe('useDragSelect and useHoldGesture', () => {
   it('bind to the element once it is there, call the latest handlers, and unbind when the component goes', () => {
     vi.useFakeTimers();
     const picked: [string[], string][] = [];
