@@ -1748,7 +1748,8 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
     const known = lowered === form.normalize('NFC') ? undefined : morpheus?.get(morpheusKey(lowered));
     if (known?.analyses.length) return known.analyses.map((m) => ({ lemma: m.lemma, morph: m.code, support: 0, share: 0, via: [VIA_MORPHEUS_LOWER], source: 'morpheus' as const }));
     const hebrew = hebrewNameReadings(form);
-    const readings = hebrew.length ? hebrew : formNameReadings(form).filter((c) => OPENING_NAME_ENDING.test(form.normalize('NFC')) && !OPENING_VERB_ENDING.test(form.normalize('NFC')) && !/^N-[NVAG]P/.test(c.morph));
+    // a plural is not a clause opener's name, but the accusative plural of a name in -ίτις is (Μωαβείτιδας after a high point, 1Ki.11:1#23; story mw-u2w5klk.713)
+    const readings = hebrew.length ? hebrew : formNameReadings(form).filter((c) => OPENING_NAME_ENDING.test(form.normalize('NFC')) && !OPENING_VERB_ENDING.test(form.normalize('NFC')) && (!/^N-[NVAG]P/.test(c.morph) || (c.morph === 'N-APF' && /ιτιδασ$/.test(bareOf(form)))));
     return readings.map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
   }
   // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender (formNameReadings, the one rule of the three places)

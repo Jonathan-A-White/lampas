@@ -424,8 +424,12 @@ function hiatus(d: string): boolean {
   return before[1] === 'ε' || /[\u0300\u0301\u0342]/.test(before[2]);
 }
 
-/** The readings a name from its form alone is offered: its form as the lemma, in every case of every gender (FORM_NAME_MORPHS). */
-export const formNameCandidates = (lemma: string): Array<{ lemma: string; morph: string }> => FORM_NAME_MORPHS.map((morph) => ({ lemma, morph }));
+/** The readings a name from its form alone is offered: its form as the lemma, in every case of every gender (FORM_NAME_MORPHS), and a name in -είν the masculine plural besides. */
+export const formNameCandidates = (lemma: string): Array<{ lemma: string; morph: string }> => [
+  ...FORM_NAME_MORPHS.map((morph) => ({ lemma, morph })),
+  // a name in -είν is also a people in the Hebrew plural (Χεττιείν, Ῥαφαείν, Ὀμμείν; story mw-u2w5klk.713): the masculine plural in each case
+  ...(/[εέὲ][ιίὶ]ν$/u.test(lemma.normalize('NFC')) ? NAME_CASES.map((c) => ({ lemma, morph: `N-${c}PM` })) : []),
+];
 
 const acuteOf = (f: string): string => f.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
 
@@ -437,12 +441,12 @@ const INDECLINABLE_S_CASES = ['G', 'D', 'A'] as const;
  * Γαλααδεῖτιν; -τῶν carries its own accent, Μωαβειτῶν), and the ending bare. Undefined for another form, for one whose ι follows a vowel other than ε or α (a verb's -οιται), and for one with an accent
  * before the ι and another on it.
  */
-function itisParts(f: string): { stem: string; end: 'αι' | 'ιν' | 'ιδι' | 'ων' } | undefined {
+function itisParts(f: string): { stem: string; end: 'αι' | 'ιν' | 'ιδι' | 'ιδας' | 'ων' } | undefined {
   const m = /^(.+)ι([\u0300\u0301\u0342]?)τ(.*)$/u.exec(f.normalize('NFD'));
   if (!m) return undefined;
   const [, before, mark, tail] = m;
   const end = tail.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  if (end !== 'αι' && end !== 'ιν' && end !== 'ιδι' && end !== 'ων') return undefined;
+  if (end !== 'αι' && end !== 'ιν' && end !== 'ιδι' && end !== 'ιδας' && end !== 'ων') return undefined;
   const letter = /(\p{L})[\u0300-\u036f]*$/u.exec(before)?.[1]?.toLowerCase() ?? '';
   if (!letter || ('αεηιουω'.includes(letter) && letter !== 'ε' && letter !== 'α')) return undefined;
   const early = /[\u0300\u0301\u0342]/.test(before);
@@ -541,6 +545,9 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     if (/ας$/.test(bare) && !lastAccented) add(f.slice(0, -1), 'N-GSF');
     // a masculine in -ας after a vowel (Ἀχειμάας, Σαρουίας, Βαναίας) is a Hebrew name Swete writes in the genitive as in the nominative (story mw-u2w5klk.698: υἱοῦ Ἀχειμάας, 2Sa.18:27#13)
     if (/[αεηιουω]ας$/.test(bare) && !lastAccented) add(f, 'N-GSM');
+    // the accusative plural of a name in -ίτις (Μωαβείτιδας, Ἀμμανίτιδας, 1Ki.11:1#23-24: women of Moab and Ammon; story mw-u2w5klk.713), feminine, under the nominative singular
+    const itisPlural = itisParts(f);
+    if (itisPlural?.end === 'ιδας') add(`${itisPlural.stem}ις`, 'N-APF');
     if (third) {
       add(`${third[1]}ις`, 'N-GSF');
       add(`${third[1]}ις`, 'N-GSM');

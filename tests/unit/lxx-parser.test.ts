@@ -1434,6 +1434,25 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     expect(listed('Γαλααδείτιδος', [], named)).toContain(nfc('Γαλααδείτις N-GSF'));
   });
 
+  it('offers the accusative plural of a name in -ις its case under the nominative: Μωαβείτιδας, Ἀμμανίτιδας (1Ki.11:1#23-24; story mw-u2w5klk.713)', () => {
+    expect(listed('Μωαβείτιδας', [], named)).toContain(nfc('Μωαβείτις N-APF'));
+    expect(listed('Ἀμμανίτιδας', [], named)).toContain(nfc('Ἀμμανίτις N-APF'));
+    // the genitive of a name in -ις is still read (Ἰσραηλίτιδος), and a word in lower case is not a name
+    expect(listed('Ἰσραηλίτιδος', [], named)).toContain(nfc('Ἰσραηλίτις N-GSF'));
+    expect(listed('μωαβείτιδας', [], named)).toEqual([]);
+  });
+
+  it('offers a name in -είν the plural masculine too: Χεττιείν (1Ki.10:33#21), Ῥαφαείν, Ὀμμείν, a people the Septuagint writes in the Hebrew plural (story mw-u2w5klk.713)', () => {
+    for (const form of ['Χεττιεὶν', 'Ῥαφαεὶν', 'Ὀμμεὶν', 'Σαττεὶν']) {
+      const got = listed(form, [], { capital: () => true });
+      const lemma = nfc(form).normalize('NFD').replaceAll('̀', '́').normalize('NFC');
+      for (const c of ['N', 'G', 'D', 'A', 'V']) expect(got, form).toContain(`${lemma} N-${c}PM`);
+      expect(got, form).toContain(`${lemma} N-DSM`);
+    }
+    // a name in another Hebrew ending is not given a plural
+    expect(listed('Γαιδάδ', [], { capital: () => true }).some((c) => /N-.PM$/.test(c))).toBe(false);
+  });
+
   it('offers a name in -ῖται, -ῖτιν, -ῖτιδι, -ειτῶν its case under the nominative in -ίτης/-ίτις (story mw-u2w5klk.491): Γαλααδεῖτιν, Γαβαωνεῖται, Μωαβειτῶν, Σουμανείτιδι', () => {
     const want: Array<[string, string[]]> = [
       ['Γαλααδεῖτιν', ['Γαλααδείτις N-ASF', 'Γαλααδείτις N-ASM']],
@@ -1505,6 +1524,13 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     // a clause's first word that is not a Hebrew name's is read as a Greek name only by the endings that are a name's (-ς, the genitive -ου and the dative -ῳ), see the next test
     expect(listed('Μειχαία', [], opening)).toEqual([]);
     expect(listed('Ἰωναθάν', [], { capital: () => false })).toEqual([]);
+  });
+
+  it('reads the accusative plural of a name in -ίτις at the start of a clause too: Μωαβείτιδας after a high point (1Ki.11:1#23; story mw-u2w5klk.713)', () => {
+    const opening = { capital: () => false, opening: () => true };
+    expect(listed('Μωαβείτιδας', [], opening)).toContain(nfc('Μωαβείτις N-APF'));
+    // another plural a clause's first word may be is still not read as a name's
+    expect(listed('Ἀσπίδας', [], opening).some((c) => /N-.P/.test(c))).toBe(false);
   });
 
   it('reads a Greek-declined name at the start of a clause as a name too: Ἐλιοῦς (Job.32:4#1), Μωσῆς (Exo.11:10#1), Ἁγγαίου (Psa.145:1#2), Μειχαίας (Jer.33:18#1); a verb that opens one is not (mw-u2w5klk.484)', () => {
