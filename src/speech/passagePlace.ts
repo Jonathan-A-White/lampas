@@ -4,14 +4,14 @@
 export interface Place {
   /** the reference being read, as the player heads it ('1 Samuel 12-17'): how the list finds it again */
   heading: string;
-  /** the verse in the reading's plan (a later chapter of a reference read through is stepped by 1000, passagePlayer.ts CHAPTER_STEP); 0 is the reference's start */
+  /** the verse in the reading's plan (a later chapter of a reference read through is stepped by 1000, CHAPTER_STEP below); 0 is the reference's start */
   verse: number;
   /** the place in words: '1 Samuel 14:6' */
   label: string;
 }
 
 const STORE = 'lampas.passagePlaces';
-/** the plan's verse numbers of a later chapter are stepped by this (passagePlayer.ts) */
+/** a later chapter of a reference read through has its verse kept stepped by this (passagePlayer.ts reads each chapter as its own plan) */
 export const CHAPTER_STEP = 1000;
 
 export const listKey = (id: number): string => `list:${id}`;
