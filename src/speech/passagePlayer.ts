@@ -14,7 +14,7 @@ import { loadChapter, sourceLanguage, type Chapter } from '../data/chapter';
 import { lampasChapter, lampasNumber } from '../reader/septuagint';
 import { readViewSettings, settingsFor } from '../reader/useViewSettings';
 import { wovenOf } from '../reader/useWoven';
-import { clearPlace, labelOf, savePlace } from './passagePlace';
+import { CHAPTER_STEP, clearPlace, labelOf, savePlace } from './passagePlace';
 import { getReading, listenCompletedNow, pauseReading, planOf, resumeReading, startReading, stopReading, subscribeReading, type PlanVerse } from './readAloud';
 import { bibleVoiceChosen } from './recordedVoice';
 import { spokenReference } from './spokenReference';
@@ -55,6 +55,8 @@ let gapPaused = false;
 let startNext: (() => void) | null = null;
 /** the reading that ended by itself has been handed on to the next reference, whose own reading has not begun */
 let handedOff = false;
+/** the chapter of the reference being read that the player is at, counted from the reference's first (a reference read through, 'Ezra 1-10', is read a chapter at a time; 0 otherwise) */
+let sub = 0;
 /** where this play() keeps its place (passagePlace.ts), or null: the key of the verse list or of the reference */
 let placeKey: string | null = null;
 /** the verse the first reference is to be read from, instead of its start: the place he left it at (mw-5r3p30.1236) */
@@ -79,26 +81,20 @@ function set(next: PassagePlayer): void {
   [...listeners].forEach((l) => l(next.state, next.current));
 }
 
-/** Each chapter after the first of a reference read through, its verses numbered from here up so that one plan holds them all (read aloud finds a verse by its number). */
-const CHAPTER_STEP = 1000;
+/** How many chapters after its first a reference reads on through (0 for the verses of one chapter, a chapter alone, or an Old Testament card with no place). */
+const lastSubOf = (ref: PassageRef, held: HeldPlace): number => (ref.through !== undefined && ref.through > held.chapter ? ref.through - held.chapter : 0);
 
-/** The verses `ref` names, as read aloud reads them in the Reader's view and weave now: the verses of one chapter, or, for a reference read through, every verse of each chapter. */
-async function planOfReference(ref: PassageRef, held: HeldPlace): Promise<ReferencePlan> {
-  if (ref.through === undefined || ref.through <= held.chapter) return planOfChapter(held, ref.through !== undefined);
-  const chapters = Array.from({ length: ref.through - held.chapter + 1 }, (_, i) => held.chapter + i);
-  const plans = await Promise.all(chapters.map((chapter) => planOfChapter({ ...held, chapter }, true)));
-  return {
-    chapter: null,
-    plan: plans.flatMap(({ plan }, k) => plan.map((v) => ({ ...v, n: k * CHAPTER_STEP + v.n }))),
-    shown: new Map(plans.flatMap(({ shown }, k) => [...shown].map(([n, shownN]): [number, number] => [k * CHAPTER_STEP + n, k * CHAPTER_STEP + shownN]))),
-    shownChapter: new Map(plans.flatMap(({ shownChapter }, k) => [...shownChapter].map(([n, c]): [number, number] => [k * CHAPTER_STEP + n, c]))),
-  };
+/** The chapter of `ref` the player is at, `sub` chapters on from its first: the verses `ref` names (one chapter), or, for a reference read through, every verse of that one chapter. A chapter's
+ * verses are numbered as the chapter has them, so each chapter is its own plan and its own voice decision (mw-zbgo4ep.71); a kept place steps a later chapter's verse by CHAPTER_STEP (passagePlace.ts). */
+function planOfReference(ref: PassageRef, held: HeldPlace, sub: number): Promise<ReferencePlan> {
+  if (ref.through === undefined) return planOfChapter(held, false);
+  return planOfChapter({ ...held, chapter: held.chapter + sub }, true);
 }
 
 /** A reference's plan, and for each of its verses (by plan number) the verse number Lampas shows it by: a Septuagint verse's Greek number is not the verse he knows it by (Greek 9:22 is Psalm 10:1). */
 interface ReferencePlan {
-  /** the one chapter this plan is of, for the voice's decision; null for a range of chapters (read in the phone's voice) */
-  chapter: Chapter | null;
+  /** the one chapter this plan is of, for the voice's decision */
+  chapter: Chapter;
   plan: PlanVerse[];
   shown: Map<number, number>;
   /** for each verse (by plan number) the Lampas chapter it is in (Greek Psalm 9:22 is in Psalm 10) */
@@ -129,24 +125,32 @@ function say(line: string): void {
  * the heading and the verses are one reading and one Listen: the heading's end is not the reference's end, and Pause, Resume and Stop reach it as they reach a verse. */
 const HEADING_N = 0;
 
+/** The reference cannot be read (not fetched, or no verses): said so, and, the line over, the reference's remaining chapters are not tried: the list goes on to its next reference. */
+function giveUp(ref: PassageRef, held: HeldPlace | null): void {
+  if (held) sub = lastSubOf(ref, held);
+  say(OFFLINE(ref.heading));
+}
+
+/** Begins the chapter `sub` of `ref` (the reference's only chapter, unless it is read through a range): `held` is the reference's place, whose chapter is the first. */
 function begin(ref: PassageRef, { chapter, plan, shown, shownChapter }: ReferencePlan, held: HeldPlace): void {
-  if (!plan[0]) return say(OFFLINE(ref.heading));
+  if (!plan[0]) return giveUp(ref, held);
   shownNow = shown;
   shownChapterNow = shownChapter;
-  // the voice, decided as the Reader decides it (no question: a list reads on by itself, mayAsk false, so on mobile data the phone's voice reads with the one-time notice)
-  const voice = chapter ? decideVoice(held.book, chapter, plan, false) : {};
-  if (voice.recorded) {
-    // David's recording: the verses only, from where he left off or the reference's first verse; a chapter's announcement is not played (title false) as it is for a Listen on a pericope
-    const resumed = startVerse !== null && ref === queue[0] && at === 0 && plan.some((v) => v.n === startVerse);
-    const first = resumed && startVerse !== null ? startVerse : plan[0].n;
-    startVerse = null;
-    return startReading({ chapter: held.chapter, plan, from: first, continuous: true, inBook: held.book, span: 'chapter', title: false, answer: PASSAGE_ID, listen: KEY, recorded: voice.recorded, notice: voice.notice });
-  }
-  const heading: PlanVerse = { n: HEADING_N, runs: [{ text: spokenReference(ref.heading), language: 'english' }] };
-  // read on from the verse he left off at when it is still in the plan (the view or weave may have changed it since), without saying the heading again
-  const from = startVerse !== null && ref === queue[0] && at === 0 && plan.some((v) => v.n === startVerse) ? startVerse : HEADING_N;
+  const here = held.chapter + sub;
+  // the voice, decided as the Reader decides it, for this chapter alone (no question: a list reads on by itself, mayAsk false, so on mobile data the phone's voice reads with the one-time notice)
+  const voice = decideVoice(held.book, chapter, plan, false);
+  // where he left off: the first reference's first chapter's verse he was at, when it is still in the plan (the view or weave may have changed it since)
+  const resumed = startVerse !== null && ref === queue[0] && at === 0 && plan.some((v) => v.n === startVerse);
+  const resumeAt = resumed && startVerse !== null ? startVerse : null;
   startVerse = null;
-  startReading({ chapter: held.chapter, plan: [heading, ...plan], from, continuous: true, inBook: held.book, span: 'chapter', answer: PASSAGE_ID, listen: KEY, notice: voice.notice });
+  if (voice.recorded) {
+    // David's recording: the verses only, from where he left off or the chapter's first verse; a chapter's announcement is not played (title false) as it is for a Listen on a pericope
+    return startReading({ chapter: here, plan, from: resumeAt ?? plan[0].n, continuous: true, inBook: held.book, span: 'chapter', title: false, answer: PASSAGE_ID, listen: KEY, recorded: voice.recorded, notice: voice.notice });
+  }
+  // the phone's voice says the heading where it starts the reference, not before a later chapter of it, nor again where he left off
+  if (resumeAt !== null || sub > 0) return startReading({ chapter: here, plan, from: resumeAt ?? plan[0].n, continuous: true, inBook: held.book, span: 'chapter', answer: PASSAGE_ID, listen: KEY, notice: voice.notice });
+  const heading: PlanVerse = { n: HEADING_N, runs: [{ text: spokenReference(ref.heading), language: 'english' }] };
+  startReading({ chapter: here, plan: [heading, ...plan], from: HEADING_N, continuous: true, inBook: held.book, span: 'chapter', answer: PASSAGE_ID, listen: KEY, notice: voice.notice });
 }
 
 /** Starts a reference's reading now, or, when Pause was pressed in the wait before it, when Resume is. */
@@ -166,10 +170,15 @@ function readNext(mine: number): void {
   set({ state: gapPaused ? 'paused' : 'playing', current: ref });
   const { held } = ref;
   if (!held) return startOrHold(mine, () => say(skippedLine(ref.heading)));
+  // a place kept beyond the range (the reference was edited since) starts the reference over
+  if (sub > lastSubOf(ref, held)) {
+    sub = 0;
+    startVerse = null;
+  }
   // the book's timings are waited for (a list starts by itself, with no Reader warming them): decideVoice finds them in, or the phone's voice reads
-  planOfReference(ref, held).then(
+  planOfReference(ref, held, sub).then(
     (plan) => void timingsReady(held.book, bibleVoiceChosen()).then(() => startOrHold(mine, () => begin(ref, plan, held))),
-    () => startOrHold(mine, () => say(OFFLINE(ref.heading))),
+    () => startOrHold(mine, () => giveUp(ref, held)),
   );
 }
 
@@ -184,7 +193,15 @@ function onReading(): void {
     if (handedOff) return;
     handedOff = true;
     const mine = turn;
+    const ref = queue[at];
+    // a reference read through goes on to its next chapter, read and voiced on its own, before the list's next reference
+    if (ref?.held && sub < lastSubOf(ref, ref.held)) {
+      sub++;
+      queueMicrotask(() => readNext(mine));
+      return;
+    }
     at++;
+    sub = 0;
     // the next reference is where he is now, at its start; past the last one the list or reference is done
     const next = queue[at];
     if (placeKey) {
@@ -205,7 +222,9 @@ function onReading(): void {
 function keepPlace(verse: number | null): void {
   const ref = player.current;
   if (!placeKey || !ref?.held || verse === null || verse < 0) return;
-  savePlace(placeKey, { heading: ref.heading, verse, label: labelOf(ref.heading, ref.held.chapter, ref.through !== undefined, shownNow.get(verse) ?? verse, shownChapterNow.get(verse)) });
+  // the place's verse is the chapter's plan number, a later chapter's stepped by CHAPTER_STEP (passagePlace.ts)
+  const kept = sub * CHAPTER_STEP + verse;
+  savePlace(placeKey, { heading: ref.heading, verse: kept, label: labelOf(ref.heading, ref.held.chapter, ref.through !== undefined, sub * CHAPTER_STEP + (shownNow.get(verse) ?? verse), shownChapterNow.get(verse)) });
 }
 
 function end(): void {
@@ -214,6 +233,7 @@ function end(): void {
   gapPaused = false;
   startNext = null;
   handedOff = false;
+  sub = 0;
   startVerse = null;
   placeKey = null;
   shownNow = new Map();
@@ -235,7 +255,10 @@ export function playPassages(refs: PassageRef[], options: PlayOptions = {}): voi
   turn++;
   queue = refs;
   placeKey = options.place ?? null;
-  startVerse = options.verse !== undefined && options.verse > HEADING_N ? options.verse : null;
+  // the kept verse is the chapter's plan number, a later chapter's stepped by CHAPTER_STEP: it names the chapter of a range he left off in, and the verse in it
+  const kept = options.verse !== undefined && options.verse > HEADING_N ? options.verse : null;
+  sub = kept === null ? 0 : Math.floor(kept / CHAPTER_STEP);
+  startVerse = kept === null ? null : kept - sub * CHAPTER_STEP;
   at = 0;
   gapPaused = false;
   startNext = null;

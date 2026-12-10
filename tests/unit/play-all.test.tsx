@@ -341,8 +341,8 @@ describe("Play all in David's recording", () => {
     // the timings index is built at ship time: this one lists the two books of the lists below; Hebrews is not timed
     vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
       const url = String(input);
-      if (url === '/data/audio/msb-david/index.json') return Response.json({ v: 1, edition: 'msb-david', voice: 'David', books: { '1sa': [31], rom: [8] } });
-      const book = /^\/data\/audio\/msb-david\/(1sa|rom)\.json$/.exec(url)?.[1];
+      if (url === '/data/audio/msb-david/index.json') return Response.json({ v: 1, edition: 'msb-david', voice: 'David', books: { '1sa': [31], rom: [8], ezr: [1, 2, 4] } });
+      const book = /^\/data\/audio\/msb-david\/(1sa|rom|ezr)\.json$/.exec(url)?.[1];
       if (book) return Response.json(timed(book));
       return chapters(input);
     });
@@ -373,6 +373,126 @@ describe("Play all in David's recording", () => {
     expect(synth.spoken).toEqual([]);
     act(() => audio.advanceTo(sa.verses.find((v) => v[0] === 4)![2]));
     await waitFor(() => expect(screen.queryByRole('status', { name: 'Playing the list' })).toBeNull(), { timeout });
+  });
+
+  // a range of chapters ('Ezra 1-10') is read a chapter at a time, each decided as the Reader decides it (mw-zbgo4ep.71)
+  describe('a range of chapters in a list', () => {
+    const ezr = () => timed('ezr').chapters;
+    const ezraEnglish = (chapter: number, verse: number): string =>
+      (JSON.parse(readFileSync(`public/data/ezr/${chapter}.json`, 'utf8')) as { verses: { n: number; e: { t: string }[] }[] }).verses
+        .find((v) => v.n === verse)!
+        .e.map((c) => c.t)
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 40);
+    const lastEnd = (chapter: string): number => ezr()[chapter].verses.at(-1)![2];
+
+    it("reads 'Ezra 1-2' chapter by chapter in David's recording, then the list's next reference, the bar counting references", async () => {
+      setBibleVoice('msb-david');
+      const list = await createVerseList('Institute', ['Ezra.1-2', 'Rom.8.1'], 1);
+      render(<VerseListScreen id={list.id} />);
+      await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+      await reading('Reading Ezra 1-2 · 1 of 2');
+      await vi.waitFor(() => expect(files()).toEqual([ezr()['1'].audio]), { timeout });
+      expect(getReading().recorded).toBe(true);
+      expect(audio.playedAt[0]).toBe(ezr()['1'].verses[0][1]);
+      expect(synth.spoken).toEqual([]);
+      act(() => audio.advanceTo(lastEnd('1')));
+      // chapter 1's natural end goes on to chapter 2, still the same reference
+      await vi.waitFor(() => expect(files()).toEqual([ezr()['1'].audio, ezr()['2'].audio]), { timeout });
+      expect(getReading().recorded).toBe(true);
+      expect(audio.playedAt[1]).toBe(ezr()['2'].verses[0][1]);
+      expect(screen.getByRole('status', { name: 'Playing the list' })).toHaveTextContent('Reading Ezra 1-2 · 1 of 2');
+      act(() => audio.advanceTo(lastEnd('2')));
+      // after the last chapter, the list's next reference
+      await reading('Reading Romans 8:1 · 2 of 2');
+      await vi.waitFor(() => expect(files()).toHaveLength(3), { timeout });
+      expect(files()[2]).toBe(timed('rom').chapters['8'].audio);
+      expect(synth.spoken).toEqual([]);
+    });
+
+    it('reads a chapter David has not timed in the phone voice, the chapters beside it in his, and says the heading once, at the start', async () => {
+      setBibleVoice('msb-david');
+      const list = await createVerseList('Institute', ['Ezra.1-4'], 1);
+      render(<VerseListScreen id={list.id} />);
+      await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+      await vi.waitFor(() => expect(files()).toEqual([ezr()['1'].audio]), { timeout });
+      act(() => audio.advanceTo(lastEnd('1')));
+      await vi.waitFor(() => expect(files()).toEqual([ezr()['1'].audio, ezr()['2'].audio]), { timeout });
+      expect(synth.spoken).toEqual([]);
+      act(() => audio.advanceTo(lastEnd('2')));
+      // chapter 3 has no timings: the phone's voice reads it, with no heading before it
+      await vi.waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0), { timeout });
+      expect(getReading().recorded).toBe(false);
+      expect(files()).toHaveLength(2);
+      expect(synth.spoken.map((s) => s.text).join(' ')).toContain(ezraEnglish(3, 1));
+      expect(synth.spoken.every((s) => s.text !== spokenReference('Ezra 1-4'))).toBe(true);
+      await vi.waitFor(() => expect(synth.speaking).toBe(true), { timeout });
+      for (let i = 0; i < 200 && getReading().recorded === false; i++) {
+        act(() => synth.finishAll());
+        await Promise.resolve();
+      }
+      // chapter 4 is David's again
+      await vi.waitFor(() => expect(files()).toEqual([ezr()['1'].audio, ezr()['2'].audio, ezr()['4'].audio]), { timeout });
+      expect(getReading().recorded).toBe(true);
+    }, 60_000);
+
+    it('says the heading where the phone voice starts the reference, and not before its later chapters', async () => {
+      setBibleVoice('phone');
+      const list = await createVerseList('Institute', ['Ezra.1-2'], 1);
+      render(<VerseListScreen id={list.id} />);
+      await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+      await vi.waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0), { timeout });
+      expect(synth.spoken[0].text).toBe(spokenReference('Ezra 1-2'));
+      for (let i = 0; i < 400 && getPassagePlayer().state !== 'idle'; i++) {
+        act(() => synth.finishAll());
+        await Promise.resolve();
+      }
+      expect(synth.spoken.filter((s) => s.text === spokenReference('Ezra 1-2'))).toHaveLength(1);
+      expect(files()).toEqual([]);
+    }, 60_000);
+
+    it("Pause, Resume at the verse of the same chapter, Stop, and From the start, in the middle of a range", async () => {
+      setBibleVoice('msb-david');
+      const list = await createVerseList('Institute', ['Ezra.1-2'], 1);
+      render(<VerseListScreen id={list.id} />);
+      await userEvent.click(await screen.findByRole('button', { name: 'Play all' }));
+      await vi.waitFor(() => expect(files()).toEqual([ezr()['1'].audio]), { timeout });
+      act(() => audio.advanceTo(lastEnd('1')));
+      await vi.waitFor(() => expect(files()).toHaveLength(2), { timeout });
+      // into chapter 2, a few verses in
+      const v3 = ezr()['2'].verses.find((v) => v[0] === 3)!;
+      act(() => audio.advanceTo(v3[1] + 0.5));
+      await vi.waitFor(() => expect(getReading().verse).toBe(3), { timeout });
+      await userEvent.click(screen.getByRole('button', { name: 'Pause' }));
+      expect(getPassagePlayer().state).toBe('paused');
+      expect(getReading()).toMatchObject({ status: 'paused', recorded: true, verse: 3 });
+      await userEvent.click(screen.getByRole('button', { name: 'Play' }));
+      expect(getPassagePlayer().state).toBe('playing');
+      expect(getReading()).toMatchObject({ recorded: true, verse: 3 });
+      // the same chapter's recording goes on (Resume plays the element again), not another chapter's
+      expect(new Set(files())).toEqual(new Set([ezr()['1'].audio, ezr()['2'].audio]));
+      expect(files().at(-1)).toBe(ezr()['2'].audio);
+      // the place kept is chapter 2's verse 3
+      expect(getPlace(listKey(list.id))).toMatchObject({ heading: 'Ezra 1-2', verse: 1000 + 3, label: 'Ezra 2:3' });
+      // Stop keeps the place; Resume starts in chapter 2 at verse 3
+      await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+      await waitFor(() => expect(getPassagePlayer().state).toBe('idle'), { timeout });
+      const before = files().length;
+      await userEvent.click(await screen.findByRole('button', { name: 'Resume · Ezra 2:3' }));
+      await vi.waitFor(() => expect(files()).toHaveLength(before + 1), { timeout });
+      expect(files().at(-1)).toBe(ezr()['2'].audio);
+      expect(audio.playedAt.at(-1)).toBe(v3[1]);
+      // From the start: Ezra 1:1 again
+      await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'From the start' }));
+      await vi.waitFor(() => expect(files()).toHaveLength(before + 2), { timeout });
+      expect(files().at(-1)).toBe(ezr()['1'].audio);
+      expect(audio.playedAt.at(-1)).toBe(ezr()['1'].verses[0][1]);
+      await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+      await waitFor(() => expect(getPassagePlayer().state).toBe('idle'), { timeout });
+    }, 60_000);
   });
 
   it('reads a whole chapter of the list in the recording too', async () => {
