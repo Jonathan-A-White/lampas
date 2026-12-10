@@ -180,7 +180,7 @@ Num.24:2#18	P-DSM	αὐτός		0.80
 Num.24:3#5	P-GSM	αὐτός		0.80	
 Num.24:3#8	N-NSM	Βαλαάμ		0.80	
 Num.24:3#10	N-GSM	Βεώρ		0.80	
-Num.24:3#15	ADV	ἀληθινῶς		0.80	
+Num.24:3#15	ADV	ἀληθινῶς	guess	0.40	guess: the model chose outside the candidates
 Num.24:4#3	N-APN	λόγιον		0.80	
 Num.24:4#11	V-RPP-NPM	ἀποκαλύπτω		0.80	
 Num.24:4#14	P-GSM	αὐτός		0.80	
@@ -511,7 +511,7 @@ Num.26:25#6	T-DSM	ὁ		0.80
 Num.26:26#1	T-DSM	ὁ		0.80	
 Num.26:26#2	N-DSM	Ἀροδεί		0.80	
 Num.26:26#6	T-DSM	ὁ		0.80	
-Num.26:26#7	N-DSM	αριήλ		0.80	
+Num.26:26#7	N-DSM	Ἀριήλ		0.80	
 Num.26:27#2	N-NPM	δῆμος		0.80	
 Num.26:27#4	N-GSM	Γάδ		0.80	
 Num.26:27#7	P-GPM	αὐτός		0.80	

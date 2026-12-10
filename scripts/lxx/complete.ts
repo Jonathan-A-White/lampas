@@ -69,6 +69,7 @@
 //      νηῶν, νῆες); a lemma Morpheus gives for the form in the very parsing the rules read it (σφῦρα N-NSF, TBESG's row with no part of speech, beside σφυρόν) is no `madeUp` ending of a real stem; a noun in -υς the rules read as a neuter alone is masculine and feminine
 //      in the nominative (πέλεκυς, whose TBESG row says N-N); a mid-clause capital the New Testament does not show whose readings are all the rules' guess is a name, the guesses `hidden` (Νεισῷ, Ἀδαί); a superlative of a comparative TBESG heads (ἐξωτάτου: ἐξώτερος, ἐξώτατος,
 //      not the verb TBESG's ἐξωτάτω would be); and an adverb in -ως of an adjective TBESG has (ἰδίως of ἴδιος).
+//  21. the noun in the listing (story mw-u2w5klk.699, a fold of .693, .695, .696 and .697; `nounAsAdjective` and `madeUp`'s `sibling`, `SEPTUAGINT_MASCULINE`, `OTHER_CASE_LEMMAS`, `adjectiveReadings`): φύλαξ is no other ending of φυλακή (two stem consonants differ); ἅλων is masculine too; Ἀριὴλ is the name Ἀριήλ; φιλελεήμων has its feminine (and keeps it past the no-ending trim); a noun in -της, a name in -ων or the form of a participle in -ων has no A- reading.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -114,6 +115,8 @@ export const OTHER_CASE_LEMMAS: ReadonlyMap<string, string> = new Map([
   ['δαβείρ', 'Δαβείρ'],
   ['Ἀντιλήμπτωρ', 'ἀντιλήμπτωρ'],
   ['ἐμπυρισμός', 'Ἐμπυρισμός'],
+  // the name Ariel (2Sa.23:20#17 Ἀριὴλ, the two lions of Ariel): Swete prints it in lower case in Isaiah, so the capital rule leaves the form its rules' lower-case lemma (story mw-u2w5klk.699)
+  ['αριήλ', 'Ἀριήλ'],
 ].map(([from, to]) => [from.normalize('NFC'), to.normalize('NFC')] as const));
 /**
  * The lemmas `madeUp` never hides as another ending of a real stem (story mw-u2w5klk.715): a word of the same letters as a real lemma's stem that is a word of its own. σφῦρα (TBESG G9376 with no part of speech, the hammer)
@@ -143,6 +146,9 @@ export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the for
 
 /** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3), and the name Μαδιάν the land, ἡ Μαδιάν (Jdg 6:16, 7:2). By bare letters. */
 export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν'].map(bareOf));
+/** Nouns the lexicon gives feminine that the Septuagint writes masculine too: ἅλων, the threshing-floor, TBESG's ἡ ἅλων, is τὸν ἅλωνα (2Sa.24:21#23, 24:24#30; Rut.3:3#17). By bare letters (story mw-u2w5klk.699). */
+export const SEPTUAGINT_MASCULINE: ReadonlySet<string> = new Set(['ἅλων'].map(bareOf));
+export const VIA_MASCULINE = 'the masculine beside the feminine: the Septuagint writes this noun masculine too';
 
 /** The lemmas whose possessive TAGNT code (S-1SGSN) stands for the personal pronoun too (P-1GS): ἐγώ and σύ. By NFC lemma. */
 export const PERSONAL_PRONOUNS: ReadonlySet<string> = new Set(['ἐγώ', 'σύ'].map((l) => l.normalize('NFC')));
@@ -1269,6 +1275,12 @@ export function completeReadings(
       const feminine = withCng(c.morph, `${cng.slice(0, 2)}F`);
       if (!candidates.some((x) => x.morph === feminine && x.lemma === c.lemma)) candidates.push(beside(c.lemma, feminine, VIA_FEMININE));
     }
+    for (const c of [...candidates]) {
+      const cng = cngOf(c.morph);
+      if (!cng || cng[2] !== 'F' || !c.morph.startsWith('N-') || !SEPTUAGINT_MASCULINE.has(bareOf(c.lemma))) continue;
+      const masculine = withCng(c.morph, `${cng.slice(0, 2)}M`);
+      if (!candidates.some((x) => x.morph === masculine && x.lemma === c.lemma)) candidates.push(beside(c.lemma, masculine, VIA_MASCULINE));
+    }
     // a noun Morpheus gives in one gender where the article before it is of another (story mw-u2w5klk.449: τοὺς ἅλως, Morpheus's N-APF)
     for (const c of articleGender(candidates, word.ref, formOf)) candidates.push(c);
     // a name the New Testament's other person has taken: the form itself beside it (Βαρακεί beside Βαράκ)
@@ -1395,6 +1407,11 @@ function neuterSisters(a: WordCandidate, b: WordCandidate): boolean {
   return a.lemma === b.lemma && x !== undefined && y !== undefined && x !== y && x[2] === 'N' && y[2] === 'N' && x[1] === y[1] && 'NAV'.includes(x[0]) && 'NAV'.includes(y[0]) && withCng(a.morph, y) === b.morph;
 }
 
+/** Whether two readings are the one form of an adjective in -ων with two endings: the same lemma, an A- reading in the nominative singular, one the masculine and the other the feminine. */
+function twoEndingSisters(a: WordCandidate, b: WordCandidate): boolean {
+  return a.lemma === b.lemma && /^A-NS[MF]$/.test(a.morph) && /^A-NS[MF]$/.test(b.morph) && a.morph !== b.morph && /ων$/.test(bareOf(a.lemma));
+}
+
 /** The readings a twin (one the listing made of another: VIA_VOCATIVE, VIA_NOMINATIVE, VIA_NEUTER_PLURAL, VIA_FEMININE_PLURAL, VIA_TWO_ENDING, VIA_INDECLINABLE) is made of; undefined for any other reading. */
 function twinBases(c: WordCandidate): string[] | undefined {
   const cng = cngOf(c.morph);
@@ -1473,7 +1490,8 @@ export function junkReadings(word: PendingWord, form: string, lexicon?: Lexicon)
       base.forEach((c) => hide.add(c));
       // the cases of a neuter are one form: a reading kept keeps its sisters (ἀκατασκεύαστος A-ASN and its A-NSN, A-VSN), so the twin guard sees them together (story mw-u2w5klk.630)
       const kept = fitting.slice(0, keep);
-      fitting.slice(keep).filter((c) => !kept.some((k) => neuterSisters(k, c))).forEach((c) => hide.add(c));
+      // and so are the masculine's and the feminine's nominative of an adjective in -ων (φιλελεήμων A-NSM and A-NSF: story mw-u2w5klk.699)
+      fitting.slice(keep).filter((c) => !kept.some((k) => neuterSisters(k, c) || twoEndingSisters(k, c))).forEach((c) => hide.add(c));
       prune();
       if (!alone || word.candidates.filter((c) => !off(c)).length <= MAX_NO_ENDING) break;
     }
@@ -1583,6 +1601,35 @@ const moodPerson = (morph: string): string | undefined => {
   return tvm && pn ? `${tvm.slice(-1)}-${pn}` : undefined;
 };
 
+/** Whether TBESG or the New Testament has a lemma as an adjective (TBESG's G:A, G:A-NUI, 'G:A / G:ADV'; TAGNT's A-): the rules' A- readings of it are an adjective's. */
+function headedAsAdjective(lemma: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>): boolean {
+  return (parser.lexicon.get(bareOf(lemma)) ?? []).some((e) => e.lemma === lemma && /(^|\/\s*)[A-Z]:A(?![A-Z])/.test(e.pos)) || parser.ntPos.get(lemma)?.has('A') === true;
+}
+
+/**
+ * THE rule for an A- reading of a noun (story mw-u2w5klk.699, a fold of .695, .696 and .697): the ending rules and Morpheus offer an adjective's reading (A-NPM, A-NSM) of a lemma in -της or -ων that is a noun: ψάλτης and
+ * ἱεροψάλτης (a masculine in -της read as an -ης adjective, with none of the feminine: 1Es.5:41#25 ψάλται), the city Καρχηδών (Morpheus's A-NPM beside Καρχηδόνιος, Eze.27:12#1), μαδών (Eze.29:18#20 μαδῶν is the participle of μαδάω, and
+ * the rules read a form that is its own stem as any lemma in -ων). Those readings are junk, hidden (still a candidate for a choice that names one), and the other readings of the lemma are left alone. Which: a lemma in -της that has a
+ * noun's reading among the word's own and that TBESG and the New Testament do not have as an adjective (ἀκρατής is one); a lemma in -ων that is a name, with a capital, when neither has it as an adjective (TBESG heads
+ * νοήμων, μεγαλόφρων and αὐτόχθων as nouns, though the Septuagint's are adjectives: its N- heading is no proof, and λέων and τρυγών keep the A- readings the rules give them); and a reading the rules make of a form that is its own stem (`rule: μαδων- as μαδων-`) in -ων when the form is also the nominative of a participle of a verb the lexicon has (μαδάω V-PAP-NSM). A compound adjective
+ * in -ων no lexicon has (φιλελεήμων) is none of these: its A- readings stay, and `adjectiveReadings` gives it the feminine. Returns the readings to hide; `hide` are those already hidden.
+ */
+function nounAsAdjective(cands: readonly WordCandidate[], hide: ReadonlySet<WordCandidate>, parser: Pick<Parser, 'lexicon' | 'ntPos'>): WordCandidate[] {
+  const out: WordCandidate[] = [];
+  const live = cands.filter((c) => !c.hidden && !hide.has(c));
+  // a participle in -ων of a verb the lexicon has: the word's own reading of the form as a verb
+  const participle = live.some((c) => /^V-[^-]*P-[NV]SM$/.test(c.morph) && knownLemma(c.lemma, parser));
+  for (const c of live) {
+    if (!c.morph.startsWith('A-') || c.beside === true && (c.via?.[0] === VIA_COMPARATIVE_NOUN || c.via?.[0] === VIA_DEGREE)) continue;
+    const lemma = c.lemma.normalize('NFC');
+    const bare = bareOf(lemma);
+    if (!/(τησ|ων)$/.test(bare) || COMPARATIVE_NOUNS.has(lemma) || headedAsAdjective(lemma, parser)) continue;
+    const own = NO_ENDING_RULE.exec(c.via?.[0] ?? '')?.[1];
+    if (bare.endsWith('τησ') ? live.some((x) => x.lemma === c.lemma && x.morph.startsWith('N-')) : isCapital(lemma) || (participle && own === bare && !c.source)) out.push(c);
+  }
+  return out;
+}
+
 /**
  * THE judge of a reading's lemma (story mw-u2w5klk.449, a fold of .395, .411, .446, .453, .456, .464, .443): a lemma that is no lemma, or the wrong one, is `hidden`: still a candidate (a choice an earlier session wrote that
  * names it still settles its word, applyChoices), not printed in the listing (pending.ts). Which: a prefixed compound Morpheus writes with a hyphen (ἀνά-ὀχλέω, ἐκ-κεντέω: the compound TBESG has, joined, is offered in its place); a verb
@@ -1622,7 +1669,9 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     const y = bareOf(b);
     let p = 0;
     while (p < x.length && p < y.length && x[p] === y[p]) p++;
-    return p >= 4 && x.length - p <= 3 && y.length - p <= 3;
+    // a stem's own consonant that differs is no ending: φύλαξ, the guard, is no other ending of φυλακή, the guarding (ξ and κ; story mw-u2w5klk.699); an ending's σ, ν, ρ is (ἐνύπνιος, ἐνύπνιον)
+    const stemLetter = (tail: string): boolean => /^[^αεηιουωσνρ]/.test(tail);
+    return p >= 4 && x.length - p <= 3 && y.length - p <= 3 && !(stemLetter(x.slice(p)) && stemLetter(y.slice(p)));
   };
   const noun = (c: WordCandidate): boolean => /^[NA]-/.test(c.morph);
   const real = cands.filter((c) => !hide.has(c) && !c.hidden && noun(c) && knownLemma(c.lemma, parser));
@@ -1637,6 +1686,8 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     const twin = real.some((d) => d.lemma !== c.lemma && !(bareOf(d.lemma) === bareOf(c.lemma) && isCapital(d.lemma) !== isCapital(c.lemma)) && sibling(c.lemma, d.lemma) && cngOf(d.morph) === cngOf(c.morph));
     if (own || twin) hide.add(c);
   }
+  // THE judge of an A- reading of a noun (story mw-u2w5klk.699, a fold of .695, .696 and .697): see `nounAsAdjective`
+  for (const c of nounAsAdjective(cands, hide, parser)) hide.add(c);
   // the readings an adjective's widening made of a reading hidden go with it (story mw-u2w5klk.631: ἔνεδρος A-NSF, made of the A-APN hidden beside ἔνεδρον)
   const widened = (c: WordCandidate): boolean => c.beside === true && (c.via?.[0] === VIA_ADJECTIVE_ENDING || c.via?.[0] === VIA_POSSESSIVE);
   for (const c of cands) {
@@ -2173,6 +2224,8 @@ function adjectiveReadings(c: WordCandidate, form: string): string[] {
         codes = codesOf(bare.endsWith('οσ') ? threeEndings(/[ειρ]$/.test(stem)) : bare.endsWith('ησ') ? ES_ENDINGS : ON_ADJECTIVE_ENDINGS, tail, subscript);
         // a comparative's nominative in -ων is the masculine's and the feminine's (ἐλάττων, Dan.2:39#6: story mw-u2w5klk.662); no other adjective in -ων has it from a rule's reading, which gives it to a form that is the whole lemma
         if (codes.length === 0 && tail === 'ων' && own === '-C' && bare.endsWith('ων') && COMPARATIVE_ON.test(bare)) codes = ['NSM', 'NSF'];
+        // and a two-ending adjective in -ων, a compound no lexicon has (φιλελεήμων, Tob.14:9#11), has the masculine's nominative for the feminine's (story mw-u2w5klk.699; a noun's A- reading is hidden first, `nounAsAdjective`)
+        if (codes.length === 0 && tail === 'ων' && own === '' && bare.endsWith('ων') && !COMPARATIVE_ON.test(bare)) codes = ['NSM', 'NSF'];
       }
     }
   }
