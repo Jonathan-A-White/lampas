@@ -97,7 +97,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.13:27#23	N-ASM	πότος		0.80	
 2Sa.13:29#24	N-ASF	ἡμίονος		0.80	
 2Sa.13:30#4	V-PAP-GPM	εἰμί		0.80	
-2Sa.13:32#5	N-GSM	Σαμά	guess	0.40	guess: the model chose outside the candidates
+2Sa.13:32#5	N-GSM	Σαμά		0.80	
 2Sa.13:34#2	V-2AAI-3S	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
 2Sa.13:39#13	N-DSM	Ἀμνών	unsure	0.50	model: unsure
 2Sa.14:7#3	V-2AAI-3S	ἐπανίστημι		0.80	

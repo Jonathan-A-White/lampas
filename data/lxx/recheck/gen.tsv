@@ -388,7 +388,7 @@ Gen.47:26#25	T-DSM	ὁ		0.80
 Gen.47:28#18	P-GSM	αὐτός		0.80	
 Gen.47:29#11	P-GSM	αὐτός		0.80	
 Gen.47:30#23	V-FAI-1S	ποιέω		0.80	
-Gen.48:3#12	N-DSF	Λοῦζα	guess	0.40	guess: the model answered with no candidates
+Gen.48:3#12	N-DSF	Λοῦζα		0.80	
 Gen.48:10#8	N-GSN	γῆρος		0.80	
 Gen.48:16#22	T-NSN	ὁ		0.80	
 Gen.48:16#23	N-NSN	ὄνομα		0.80	
