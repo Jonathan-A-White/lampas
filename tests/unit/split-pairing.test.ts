@@ -2,7 +2,7 @@
 // Pure: no page, no fetch. The e2e (tests/e2e/reader-split-text.spec.ts) draws the same rows.
 import { describe, expect, it } from 'vitest';
 import type { Verse } from '../../src/data/chapter';
-import { lampasOfDockVerse, pairVerses, passageNumbers } from '../../src/reader/split/splitPairing';
+import { dockBlocks, lampasOfDockVerse, pairVerses, passageMarks, passageNumbers } from '../../src/reader/split/splitPairing';
 import { isSeptuagintText, noTextFor, notInText, splitTextNamed, splitTextOf, splitTextsFor, splitTextView } from '../../src/reader/split/splitTexts';
 
 const verse = (n: number, ref?: Verse['ref'], refs?: Verse['refs']): Verse => ({ n, ...(ref === undefined ? {} : { ref }), ...(refs ? { refs } : {}), g: [], e: [] });
@@ -73,5 +73,39 @@ describe('the pairing of a passage verse to the dock text\'s verse', () => {
     const lxx = { edition: 'swete', verses: [verse(1, psa(23, 1)), verse(2, 'none'), verse(3, psa(23, 2))] };
     expect(passageNumbers(lxx)).toEqual([1, 2]);
     expect(passageNumbers({ verses: [verse(1), verse(2)] })).toEqual([1, 2]);
+  });
+});
+
+describe('the dock set in the passage\'s paragraphs and under its headings (mw-fnvjof.17.407)', () => {
+  const marked = (n: number, mark: { h?: string; p?: 1 } = {}, ref?: Verse['ref']): Verse => ({ ...verse(n, ref), ...mark });
+  const shape = (blocks: ReturnType<typeof dockBlocks>): string[] => blocks.map((b) => `${b.heading ?? ''}|${b.rows.map((r) => (r.kind === 'missing' ? `-${r.lampas}` : r.verse.n)).join(',')}`);
+  const main = passageMarks({ edition: undefined, verses: [marked(1, { h: 'One', p: 1 }), marked(2), marked(3, { p: 1 }), marked(4, { h: 'Two', p: 1 }), marked(5)] });
+  const dock = [1, 2, 3, 4, 5].map((n) => verse(n));
+  it('the passage\'s marks are read at each verse\'s Lampas number, a Septuagint verse by its ref', () => {
+    expect([...main.entries()].map(([n, m]) => `${n}${m.h ? `:${m.h}` : ''}${m.p ? '¶' : ''}`)).toEqual(['1:One¶', '2', '3¶', '4:Two¶', '5']);
+    const greek = passageMarks({ edition: 'swete', verses: [marked(9, { h: 'Psalm Heading' }, psa(10, 1)), marked(10, {}, 'none'), marked(11, { p: 1 }, psa(10, 2))] });
+    expect([...greek.entries()].map(([n, m]) => `${n}${m.h ? `:${m.h}` : ''}${m.p ? '¶' : ''}`)).toEqual(['1:Psalm Heading', '2¶']);
+  });
+  it('a paragraph layout cuts at the passage\'s paragraph starts and headings, whatever the dock text marks itself', () => {
+    const rows = pairVerses([1, 2, 3, 4, 5], dock, 'isa', 7);
+    expect(shape(dockBlocks(rows, 'isa', 7, 'paragraph', main))).toEqual(['One|1,2', '|3', 'Two|4,5']);
+  });
+  it('verse by verse makes every verse a block, with the headings above theirs', () => {
+    const rows = pairVerses([1, 2, 3, 4, 5], dock, 'isa', 7);
+    expect(shape(dockBlocks(rows, 'isa', 7, 'verse', main))).toEqual(['One|1', '|2', '|3', 'Two|4', '|5']);
+  });
+  it('without the passage\'s marks each verse\'s own h and p are used', () => {
+    const own = [marked(1, { h: 'Own', p: 1 }), marked(2), marked(3, { p: 1 })];
+    expect(shape(dockBlocks(pairVerses([1, 2, 3], own, 'isa', 7), 'isa', 7, 'paragraph'))).toEqual(['Own|1,2', '|3']);
+  });
+  it('a missing row is a block of its own: the paragraph is cut around it, and a heading at its verse stands above it', () => {
+    const lacking = [marked(1), marked(3)];
+    const marks = passageMarks({ edition: undefined, verses: [marked(1), marked(2, { h: 'Gap' }), marked(3)] });
+    expect(shape(dockBlocks(pairVerses([1, 2, 3], lacking, 'isa', 7), 'isa', 7, 'paragraph', marks))).toEqual(['|1', 'Gap|-2', '|3']);
+  });
+  it('a Septuagint verse that answers two Lampas verses stands under the heading of either, and starts the paragraph either starts', () => {
+    const greek = [marked(1, {}, psa(23, 1)), { ...marked(2, {}, psa(23, 2)), refs: [psa(23, 3)] }, marked(3, {}, psa(23, 4))];
+    const marks = passageMarks({ edition: undefined, verses: [marked(1), marked(2), marked(3, { h: 'Late' }), marked(4, { p: 1 })] });
+    expect(shape(dockBlocks(pairVerses([1, 2, 3, 4], greek, 'psa', 23), 'psa', 23, 'paragraph', marks))).toEqual(['|1', 'Late|2', '|3']);
   });
 });

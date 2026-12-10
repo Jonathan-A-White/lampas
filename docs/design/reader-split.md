@@ -133,9 +133,12 @@ On moving chapter (the buttons, a swipe, the picker, a link) the dock stays. The
 else the dock shows the new chapter's first map in the Maps sheet's order; else the row reads `No map for Genesis 15` (quiet, muted) over an empty body, no
 picture fetched, and the dock keeps its size: the split never shuts itself and comes back.
 
-**A text pane** holds the chosen text's verses of the open chapter, drawn by the Reader's own `VerseText` in one plain view: no weave, no section headings, no
-Variants braces, no reading highlight. Verse numbers are the Reader's; a Septuagint verse whose numbering differs shows both, `1 (22:1)`, as the Reader does
-(`septuagintNumber`). Hebrew runs right to left in the Hebrew face; the Text size setting applies. The Septuagint of a Hebrew chapter is the Greek chapter(s)
+**A text pane** holds the chosen text's verses of the open chapter, drawn by the Reader's own `VerseText` and set as the Reader sets the passage (mw-fnvjof.17.407): his
+Layout applies (a verse to a line, or the verses of a paragraph run on, each number a small raised one, `ParagraphView`'s), his Section headings apply (the
+passage's own, at the verse each stands at: the Septuagint has none of its own, and every text is cut at the passage's paragraph starts, `passageMarks` and `dockBlocks` in
+`splitPairing.ts`; with the Section headings setting Off neither pane shows them) and his Verse numbers apply (Jewish numbers the dock's Old Testament verses by the Hebrew Bible's, as the passage's).
+Each verse is in one plain view: no weave, no Variants braces, no reading highlight (these are the passage's alone). A verse number is the Reader's; a Septuagint verse whose numbering differs shows both, `1 (22:1)`, as the Reader does
+(`septuagintNumber`). Text size, the face and the theme are the page's and apply; Immersive's book look (`[data-reader][data-immersive]`) is the passage's alone. Hebrew runs right to left in the Hebrew face; the Text size setting applies. The Septuagint of a Hebrew chapter is the Greek chapter(s)
 whose verses are in this Lampas chapter (`public/data-lxx/index.json`; Psalm 23 is Greek Psalm 22) and only those verses. A passage verse with no partner in
 the chosen text gets a muted row at its place in the dock, `15 · Not in the Septuagint`, so the dock's sequence is the passage's and nothing is ever blank; a
 dock verse with no Lampas number is drawn with its own number alone, as the Reader draws it today. A chapter the text does not exist for (Romans 8 with
@@ -173,7 +176,7 @@ One switch for two panes: no link-set letters, no three-state icon.
 - A hold on a word copies as today (`src/copy/useCopyHold.ts`): in the dock, that pane's verse in that pane's text.
 - A tap on a verse number in the passage opens the Verse view as today, over both panes; the dock stays underneath and is there when the view closes. A tap on a
   verse number in the dock brings the passage to that verse (`useBringVerse`), and linked, the dock follows to its top: a quiet way to jump both panes.
-- The dock has no section headings, so no passage opens from it; the Verse view stays the passage's.
+- A section heading in the dock (`[data-dock-heading]`) is plain text, not a button: no passage opens from it; the Verse view stays the passage's.
 - The floating ? sits where the Hand setting puts it, over the dock's lower corner; he double-taps to hide it as ever (never a bug). The tutor is told what is
   beside the passage (below).
 
