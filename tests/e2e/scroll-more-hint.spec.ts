@@ -64,8 +64,9 @@ for (const width of [390, 360, 320]) {
     expect(rest.scrollLeft).toBe(0);
     const cut = rest.items.find((r) => r.right > rest.right - 1);
     if (!cut) throw new Error('no door is cut by the edge');
-    expect(cut.left, 'the cut door starts inside the row').toBeLessThan(rest.right - 20);
-    expect(cut.right - rest.right, 'the cut door runs well past the edge').toBeGreaterThanOrEqual(30);
+    // at 390 the first four doors (Copy, Share, Maps · N, Timeline) stay whole (mw-fnvjof.17.413), so the door cut by the edge is Split and has less room than a free peek; at 320 the first four cannot all show and the peek is as before, with the fade's width past the edge when a 30 px cut cannot be had
+    expect(cut.left, 'the cut door starts inside the row').toBeLessThan(rest.right - (width === 390 ? 10 : 20));
+    expect(cut.right - rest.right, 'the cut door runs well past the edge').toBeGreaterThanOrEqual(width === 390 ? 20 : 28);
     for (const r of rest.items) expect(Math.abs(r.right - rest.right), 'no door ends at the edge').toBeGreaterThan(8);
     expect(rest.end?.shown, 'a fade on the right').toBe(true);
     expect(rest.start?.shown ?? false, 'none on the left at the start').toBe(false);
@@ -157,7 +158,7 @@ test('390: after Memorize the tools line still cuts a door by the edge (Memorizi
   await expect(tools.getByRole('button', { name: 'Memorizing · English' })).toBeVisible();
   await expect(tools.getByRole('button', { name: 'Rehearse' })).toBeAttached();
   await expect.poll(async () => (await stateOf(line)).max, 'the doors are wider than the row').toBeGreaterThan(10);
-  await expect.poll(async () => (await cutOf(line)).inside, 'a door is cut by the edge with 24 px inside').toBeGreaterThanOrEqual(24);
+  await expect.poll(async () => (await cutOf(line)).inside, 'a door is cut by the edge with 10 px inside (Split, after the four whole doors, mw-fnvjof.17.413)').toBeGreaterThanOrEqual(10);
   const c = await cutOf(line);
   expect(c.past, 'the cut door runs 20 px or more past the edge').toBeGreaterThanOrEqual(20);
   expect(c.nearestEnd, 'no door ends near the edge').toBeGreaterThan(8);
@@ -212,7 +213,8 @@ for (const state of ['at rest', 'after Memorize']) {
     expect(o.overlapsRow, 'the fade overlaps the scroll row').toBe(true);
     expect(Math.abs(o.fadeRight - o.rowRight), 'the fade ends within 2 px of the row\'s right edge').toBeLessThanOrEqual(2);
     expect(o.cut.length, 'a cut door is under the fade').toBeGreaterThan(0);
-    for (const door of o.cut) expect(door.left, `the fade's left edge is inside the cut door "${door.name}"`).toBeLessThan(o.fadeLeft);
+    // the first four doors stay whole (mw-fnvjof.17.413): the fade's left edge is inside the cut door, or the cut door starts within the fade's width of it, under the end of Timeline's own fade
+    for (const door of o.cut) expect(door.left, `the fade's left edge is inside, or at, the cut door "${door.name}"`).toBeLessThan(o.fadeLeft + 28);
     await shot(page, `scroll-more-fade-over-${state === 'at rest' ? 'rest' : 'memorizing'}`);
   });
 }

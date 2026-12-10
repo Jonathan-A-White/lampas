@@ -137,6 +137,8 @@ const CELL_CHOSEN = 'border-accent bg-accent/15 text-fg';
 const CELL_REST = 'border-line text-fg active:bg-line';
 /** The tools line pinned above the foot: one row that scrolls sideways, its doors (and Copy and Share's own row) never squeezed or wrapped (the In Logos group is drawn with display: contents, so `>*` does not reach its doors: mw-5r3p30.1228); while the text to copy by hand shows it wraps,
  * the field taking a line of its own (mw-fnvjof.17.32). */
+/** The doors at the head of the tools line that the peek never cuts where the line can show them whole: Copy, Share, Maps · N and Timeline (mw-fnvjof.17.413). */
+const TOOLS_WHOLE = 4;
 const TOOLS_ROW =
   'flex items-center gap-x-[calc(0.25rem+var(--scroll-more-extra,0px))] overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-6 [scrollbar-width:none] [&>*]:shrink-0 [&_[data-in-logos]>*]:shrink-0 whitespace-nowrap [&_[data-link-actions]>div]:shrink-0 [&_[data-link-actions]>div]:gap-x-[calc(0.25rem+var(--scroll-more-extra,0px))] ' +
   'has-[[data-link-actions]>:is(textarea,input)]:flex-wrap has-[[data-link-actions]>:is(textarea,input)]:overflow-visible';
@@ -163,7 +165,7 @@ const OPENING_MOMENTS = 600 / SETTLE_MS;
 export function VerseView(props: VerseViewProps) {
   const { title, book, chapter, chapterText, onLook, verse, view, immersive, text, previous, next, onClose, action: chosen, onAction, listen, checks, read, weave, wovenChapter, onRetryRead, quiz, lesson } = props;
   const backButton = useRef<HTMLButtonElement | null>(null);
-  const [attachTools, toolsMore] = useScrollMore<HTMLDivElement>();
+  const [attachTools, toolsMore] = useScrollMore<HTMLDivElement>({ keep: TOOLS_WHOLE });
   // ‹ Reader is no door of the screen: leaving it is what a tap right after opening may mean, and a tap on it closes the view at once (tests/e2e/double-tap-guard.spec.ts, mw-5r3p30.446)
   const dropEarlyTap = useOpeningGuard('verse-view-opened', OPENING_MOMENTS, () => backButton.current);
   // a stable ref callback: one that changed every render would focus the button again each time
@@ -276,14 +278,28 @@ export function VerseView(props: VerseViewProps) {
           className="contents [&_button]:min-h-11 [&_button]:px-2.5 [&_button]:text-sm [&_:is(input,textarea)]:basis-full"
           statusClassName="absolute right-0 bottom-full mb-1 rounded-lg border border-line bg-surface px-2 py-0.5 text-sm text-muted"
         />
-        <MemorizeControl canonical={memorizeRef} quiet />
-        <InLogosDoors place={{ book, chapter, verse: lampas.n }} name={`${title}:${verse.n}`} quiet />
-        <EnduringWordDoor place={{ book, chapter, verse: lampas.n }} />
+        {/* Maps, Timeline and Split come right after Copy and Share, so the three ways to see the verse beside what else is known stand in the first doors of the line (mw-fnvjof.17.413, docs/reach-timeline-split.md Story 1) */}
         <MapsDoor mapRef={{ book, chapter, from: lampas.n, ...(lampas.to === undefined ? {} : { to: lampas.to }) }} quiet />
-        <SermonsDoor place={sermonPlace} quiet />
+        <button
+          type="button"
+          data-timeline-door
+          onClick={() => {
+            // the timeline goes to the dock as the Split sheet's row sends it: beside the passage at this verse, then the Verse view closed
+            keepVerseBeside(verse.n);
+            void openSplitWithTimeline();
+            closeVerse();
+          }}
+          className="inline-flex min-h-11 items-center justify-center rounded-lg px-2.5 text-sm font-medium text-accent active:bg-line"
+        >
+          Timeline
+        </button>
         <button type="button" aria-haspopup="dialog" data-split-door onClick={() => setSplitting(true)} className="inline-flex min-h-11 items-center justify-center rounded-lg px-2.5 text-sm font-medium text-accent active:bg-line">
           Split
         </button>
+        <MemorizeControl canonical={memorizeRef} quiet />
+        <InLogosDoors place={{ book, chapter, verse: lampas.n }} name={`${title}:${verse.n}`} quiet />
+        <EnduringWordDoor place={{ book, chapter, verse: lampas.n }} />
+        <SermonsDoor place={sermonPlace} quiet />
         </div>
         {/* the sign that the line scrolls: the next door peeks past the edge and a fade sits on the side with more (src/ScrollMore.tsx) */}
         <ScrollFades start={toolsMore.start} end={toolsMore.end} />

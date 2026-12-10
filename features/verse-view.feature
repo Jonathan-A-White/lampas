@@ -1,7 +1,7 @@
 @uc-verse-view @greek
 Feature: The Verse view
   Tapping a verse number opens the verse on a screen of its own (mw-5r3p30.79): the verse big at the top, woven as the Reader
-  weaves it, a quiet line of tools under the text (Copy, Share, Memorize, the Logos doors, Maps; mw-5r3p30.896), a row of actions under that (Listen, Read it aloud,
+  weaves it, a quiet line of tools under the text (Copy, Share, Maps, Timeline, Split, Memorize, the Logos doors; mw-5r3p30.896, mw-fnvjof.17.413), a row of actions under that (Listen, Read it aloud,
   Practise, Diagram; the chosen one is marked, not filled; no Ask the tutor of its own, the floating ? is the one door, mw-5r3p30.882) and ONE control at the bottom, the one filled control on the screen, that
   does the chosen action: Listen's Play button, or the hold bar of Read it aloud. The phone's Back returns to the Reader where it was. The Reader's Talk bar is not shown under it.
 
@@ -31,6 +31,15 @@ Feature: The Verse view
     And "Copy" is one of the tools under the text, not an action
     And exactly one control sits at the foot, the Play button of Listen, and there is no hold bar
     And the Reader's Talk bar is not on screen
+
+  Scenario: Timeline is a door of the tools line, beside Maps and Split, and a tap on it docks the timeline at the verse (mw-fnvjof.17.413)
+    Given Lampas is opened on Romans 8 in the English view with the weave "Off"
+    When he taps the number of verse 11
+    Then the tools under the text begin with "Copy", then "Share" and "Maps · N" where there are, then "Timeline" and "Split"
+    And "Memorize" comes after "Split"
+    When he taps "Timeline" in the tools
+    Then the Verse view is closed
+    And the Reader holds the timeline in the dock
 
   Scenario: Listen: Play reads the verse aloud to its end by itself
     Given Lampas is opened on Romans 8 in the English view with the weave "Off" and a phone that speaks

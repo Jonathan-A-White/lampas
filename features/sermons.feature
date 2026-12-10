@@ -31,7 +31,7 @@ Feature: Sermons on the screen (mw-qtu3zvz.2, docs/sermons.md)
   Scenario: The door comes after the Maps door
     Given Lampas is opened on "Romans 5" with the Maps door
     When he taps verse 8
-    Then the tools line reads "Maps · 1" and then "Sermons · 4"
+    Then the tools line reads "Maps · 1" and, further along, "Sermons · 4"
 
   @uc-sermons @greek
   Scenario: A chapter whose sermons are none has no door

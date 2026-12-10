@@ -33,16 +33,27 @@ function candidates(gap: number): number[] {
 
 /** The extra gap with which the first door past the edge is cut by CUT_MIN beyond it (else PAST_MIN) with SHOWN_MIN inside; 0 when everything fits. Of the extras it tries (widening 0 to MAX_EXTRA,
  * then narrowing the row's own `gap`, then widening further) it takes the first that does, and when none does the one that falls shortest: a row that overflows never falls back to 0 with no cue
- * (mw-fnvjof.17.121). `rights` and `lefts` are the doors' edges in the row's content, with no extra gap, `width` the row's visible width, `gap` its own gap. Door i has i gaps before it, so an extra of e moves it by i * e. */
-export function peekExtra(lefts: number[], rights: number[], width: number, gap = 0): number {
+ * (mw-fnvjof.17.121). `rights` and `lefts` are the doors' edges in the row's content, with no extra gap, `width` the row's visible width, `gap` its own gap. Door i has i gaps before it, so an extra of e moves it by i * e.
+ * `keep` is how many of the first doors must stay whole inside the row (the Verse view's Maps and Timeline, mw-fnvjof.17.413): an extra that cuts one of them is not tried, unless none that leaves them whole can be had. */
+export function peekExtra(lefts: number[], rights: number[], width: number, gap = 0, keep = 0): number {
   if (!rights.some((r) => r > width + SLOP)) return 0; // everything fits: no peek is wanted
+  if (keep > 0) {
+    const kept = peekFrom(lefts, rights, width, gap, keep);
+    if (kept !== null) return kept;
+  }
+  return peekFrom(lefts, rights, width, gap, 0) ?? 0;
+}
+
+/** peekExtra's search: the best extra among those that cut no door before the `keep`th, or null when every extra does (or narrows the row until all fit). */
+function peekFrom(lefts: number[], rights: number[], width: number, gap: number, keep: number): number | null {
   const list = candidates(gap);
-  let best = 0;
+  let best: number | null = null;
   let bestShort = Infinity;
   for (const past of [CUT_MIN, PAST_MIN]) {
     for (const extra of list) {
       const cutAt = rights.findIndex((r, i) => r + i * extra > width + SLOP);
       if (cutAt === -1) continue; // narrowed so far that all fit: not a peek
+      if (cutAt < keep) continue; // a door that must stay whole would be cut
       const short = shortfall(lefts[cutAt] + cutAt * extra, rights[cutAt] + cutAt * extra, width, past);
       if (short === 0) return extra;
       if (short < bestShort) {

@@ -1,5 +1,5 @@
 // tests/e2e/verse-tools-line.spec.ts — the Verse view's tools line stays one row where the controls stand pinned above the foot (mw-fnvjof.17.32). Luke 15:11 draws every door
-// (Copy, Share, Memorize, Maps · N and Sermons · N): a fifth door wrapped the line onto a second row, the pinned controls grew 44 px and five layout specs lost their room (the
+// (Copy, Share, Maps · N, Timeline, Split, Memorize and Sermons · N): a fifth door wrapped the line onto a second row, the pinned controls grew 44 px and five layout specs lost their room (the
 // Audio Bible link sideways, the Summary field with the keyboard up, a reading's message sideways, the Next word card at 360x740, Diagram under the ? at 390x400). Where the doors
 // are wider than the line it scrolls sideways, each door still whole and a thumb's size when scrolled to.
 import { expect, test } from '@playwright/test';
@@ -28,6 +28,7 @@ for (const size of SIZES) {
     for (const name of ['Copy', 'Share', 'Memorize']) await expect(tools.getByRole('button', { name, exact: true })).toBeVisible();
     await expect(tools.getByRole('button', { name: /^Maps · \d+$/ })).toBeVisible();
     await expect(tools.getByRole('button', { name: /^Sermons · \d+$/ })).toBeVisible();
+    await expect(tools.getByRole('button', { name: 'Timeline', exact: true })).toBeVisible();
     const doors = await tools.getByRole('button').all();
     // one row: every door's box has the same top
     const tops = new Set<number>();
