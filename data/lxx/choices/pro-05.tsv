@@ -447,7 +447,7 @@ Pro.29:42#5	N-APN	περίζωμα		0.80
 Pro.29:42#6	T-DPM	ὁ		0.80	
 Pro.29:42#7	N-DPM	Χαναναῖος		0.80	
 Pro.29:43#1	N-ASN	στόμα		0.80	
-Pro.29:43#6	ADV	ἔννομος	guess	0.40	guess: the model chose outside the candidates
+Pro.29:43#6	ADV	ἐννόμως		0.80	
 Pro.29:43#9	V-AMI-3S	στέλλω	unsure	0.50	model: unsure
 Pro.29:44#6	V-API-3S	εὐφραίνω		0.80	
 Pro.29:45#2	N-NPF	διατριβή		0.80	

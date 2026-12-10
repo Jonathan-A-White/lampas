@@ -418,7 +418,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.6:3#5	N-GSM	Σαλωμών		0.80	
 1Ki.6:3#9	N-GSM	Χειράμ		0.80	
 1Ki.6:4#6	V-AAI-3S	θεμελιόω		0.80	
-1Ki.6:4#12	N-DSM	Νεισώ	guess	0.40	guess: the model chose outside the candidates
+1Ki.6:4#12	N-DSM	Νεισώ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Ki.6:5#6	N-DSM	Βαάδ	unsure	0.50	model: unsure
 1Ki.6:5#12	V-API-3S	συντελέω		0.80	
 1Ki.6:5#18	P-GSM	αὐτός		0.80	

@@ -85,7 +85,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:15#3	N-GSM	Χαλέβ		0.80	
 1Ch.4:15#5	N-GSM	Ἰεφοννή		0.80	
 1Ch.4:15#6	N-NSM	Ἤρ		0.80	
-1Ch.4:15#7	N-NSM	Ἀδαί	guess	0.40	guess: the model chose outside the candidates
+1Ch.4:15#7	N-NSM	Ἀδαί		0.80	
 1Ch.4:15#9	N-NSM	Νόομ		0.80	
 1Ch.4:15#13	N-NSM	Κενέζ		0.80	
 1Ch.4:16#3	P-GSM	αὐτός		0.80	
@@ -739,7 +739,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:60#23	T-APN	ὁ		0.80	
 1Ch.6:60#24	N-APN	περισπόρια		0.80	
 1Ch.6:60#29	P-GPM	αὐτός		0.80	
-1Ch.6:60#30	A-NUI	τρισκαίδεκα	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:60#30	A-NUI	τρισκαίδεκα		0.80	
 1Ch.6:60#31	N-NPF	πόλις		0.80	
 1Ch.6:60#33	N-APF	πατριά		0.80	
 1Ch.6:60#34	P-GPM	αὐτός		0.80	
@@ -760,7 +760,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:62#16	N-GSM	Νεφθαλεί		0.80	
 1Ch.6:62#19	N-GSM	Μανασσῆς		0.80	
 1Ch.6:62#23	N-APF	πόλις		0.80	
-1Ch.6:62#24	A-NUI	τρισκαίδεκα	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:62#24	A-NUI	τρισκαίδεκα		0.80	
 1Ch.6:63#4	N-GSM	Μεραρεί		0.80	
 1Ch.6:63#6	N-APF	πατριά		0.80	
 1Ch.6:63#7	P-GPM	αὐτός		0.80	

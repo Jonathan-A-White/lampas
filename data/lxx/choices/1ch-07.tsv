@@ -230,7 +230,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.26:11#9	N-NPM	ἀδελφός		0.80	
 1Ch.26:11#10	T-DSM	ὁ		0.80	
 1Ch.26:11#11	N-DSM	Ἱοσσά		0.80	
-1Ch.26:11#12	A-NUI	τρισκαίδεκα	guess	0.40	guess: the model chose outside the candidates
+1Ch.26:11#12	A-NUI	τρισκαίδεκα		0.80	
 1Ch.26:12#1	D-DPM	οὗτος	unsure	0.50	model: unsure
 1Ch.26:12#4	T-GPF	ὁ		0.80	
 1Ch.26:12#5	N-GPF	πύλη		0.80	
@@ -570,7 +570,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.27:29#21	N-DPM	αὐλών		0.80	
 1Ch.27:29#22	N-NSM	Σωφάν		0.80	
 1Ch.27:29#24	T-GSM	ὁ		0.80	
-1Ch.27:29#25	N-GSM	Ἀδαί	guess	0.40	guess: the model chose outside the candidates
+1Ch.27:29#25	N-GSM	Ἀδαί		0.80	
 1Ch.27:30#3	T-GPF	ὁ		0.80	
 1Ch.27:30#4	N-GPF	κάμηλος		0.80	
 1Ch.27:30#5	N-NSM	Ἀβιά		0.80	
