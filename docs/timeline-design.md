@@ -146,6 +146,22 @@ in his events' cards.
 844x390, two lanes of events and two of lives. On a tablet the lanes simply go on: at 1024x768 nine lanes of events over three of lives. Nothing changes shape; there is one layout,
 dealt from the box.
 
+## Labels at the sides
+
+A name or a year is never cut by a side of the strip, and never stands under the edge fade (mw-fnvjof.17.317.17; his pictures showed `Prophecies of Ho` and `Amo` cut at the right, `eign of Jehu` and `ash` at the left). The strip is a canvas, so `Strip.shapes` gives every label, bar, dot and piece of the ruler with its box, and `tests/e2e/timeline-labels.spec.ts` walks five zooms, each from Creation to the end of the axis, at the phone, sideways and wide. The rules, in `LABEL` (`src/timeline/design.ts`; not the prototype's numbers):
+
+| Constant | Value | What it is |
+| --- | --- | --- |
+| `EDGE` | 16 | a name or a year is never nearer a side than the edge fade's width |
+| `MIN` | 40 | a name that must be cut to fit is shown when this many px of it can be (an ellipsis and a letter or two); with less room it is left out |
+| `INSIDE` | 20 | a bar with no room for its name beside it carries a cut name inside when `MIN` and this (10 px each side) of the bar is in view |
+| `LIFE_MIN` | 8 | a life shorter than this is drawn this long, so its dot and its cap never stand on each other (Abel lived 63 of 4,100 years: 4 px at the whole Bible) |
+
+- **A name that does not fit** is cut with an ellipsis to the room it has: its end when its start is in view (`Prophecies of Mi…`), its start when the left side cuts that (`…of Jehu`). With less than `MIN` px of room it is left out. A bar whose name has no room beside it carries a cut name inside it when enough of the bar is in view; **the one rule that leaves a bar nameless** is that less than `MIN` plus `INSIDE` px of it is in view and there is no room beside it. A day's dot with no room beside it is nameless the same way.
+- **The ruler stops where the zoom buttons' group begins**: its line, ticks, years, hairlines and the ribbon are drawn only left of the width less `ZOOM_BOX`, so the `−` and `+` never stand over a year or a tick. A year is kept whole between the left room and that end, a little off its tick where it must (`AD 1` in the widest view).
+- **Creation is a start, not a side**: the left fade is drawn only as far as time lies beyond the left edge, and a life or a day that begins at Creation is drawn a dot's radius in, so Adam's dot is whole.
+- **The chapter's highlight** is painted first, under every bar and name, as a 10% tint of the accent; the spec holds the paint order.
+
 ## Type
 
 Two sizes and the app's own face, so the strip reads as the dock's handle row does.

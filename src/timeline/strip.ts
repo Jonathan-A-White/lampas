@@ -6,7 +6,7 @@
 // made after a chapter turn begins where the last chapter's stood (`from`, follow.ts) and flies to its own chapter's time.
 import { K_MAX, T0, T1, boundView, clamp, fitView, kMin, tAt, ticks, wholeView, xOf, yearLabel, yearOf, type View } from './axis';
 import { eventCard, listCard, personCard, type Card } from './card';
-import { LAYOUT, MOTION, TYPE_SCALE_MAX } from './design';
+import { LABEL, LAYOUT, MOTION, TYPE_SCALE_MAX } from './design';
 import { dealLanes, packLanes, type Deal, type LaneMark } from './lanes';
 import { chapterYears, marksOf, newTold, take, type Mark } from './marks';
 import { easeInOut, easeOut, flyAt, flyMs, glideAt, glideRest, snapRest } from './motion';
@@ -72,6 +72,24 @@ export interface StripOptions {
   stress?: number;
 }
 
+/**
+ * One thing the strip draws, in px from the strip's own corner, as a test reads it (`Strip.shapes`): the picture is a canvas, so what stands where is otherwise unseen. They come in the
+ * order they are painted, so the chapter's highlight (`highlight`) is first and every `label` after it is painted over it.
+ */
+export interface Shape {
+  kind: 'highlight' | 'rule' | 'tick' | 'bar' | 'dot' | 'cap' | 'life' | 'label';
+  /** a label's kind: the name of an event or of a person, a year of the ruler, the chapter's name */
+  of?: 'event' | 'person' | 'year' | 'chapter';
+  /** the mark's id, for what belongs to a mark */
+  mark?: string;
+  /** a label's words as drawn (cut, when it did not fit) */
+  text?: string;
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
 interface Timing {
   mean: number;
   p95: number;
@@ -101,6 +119,11 @@ export interface Strip {
   toggleWhole(): void;
   /** flies back to the chapter */
   goHome(): void;
+  /**
+   * What the strip draws at its view, or at `at` (a view the strip is put at for one frame, at once, and brought back from): every label, bar, dot, life and piece of the ruler, with its
+   * box. For tests (tests/e2e/timeline-labels.spec.ts): nothing in the app reads it.
+   */
+  shapes(at?: View): Shape[];
   /** The budget's run (docs/timeline-design.md 'The budget check'): `frames` frames of a pan across six widths at the chapter's zoom, then `frames` of a zoom out to the whole Bible and in to a day. */
   bench(frames?: number): { marks: number; width: number; height: number; ratio: number; pan: Timing; zoom: Timing } | null;
   destroy(): void;
@@ -347,12 +370,20 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     else c.rect(x, y, Math.max(0, w), h);
   }
 
+  /** While `shapes` runs, every frame's shapes are put here. */
+  let trace: Shape[] | null = null;
+  /** `shapes` has the eases land at once, so its frames show where every mark belongs and the strip is left there. */
+  let snap = false;
+  const note = (shape: Shape): void => {
+    trace?.push(shape);
+  };
+
   function draw(now: number = performance.now()): boolean {
     if (!ctx || !width) return false;
     const began = performance.now();
     const dt = lastDraw ? Math.min(64, now - lastDraw) : 16.7;
     lastDraw = now;
-    const ease = reduced() ? 1 : 1 - Math.exp(-dt / MOTION.EASE_MS);
+    const ease = reduced() || snap ? 1 : 1 - Math.exp(-dt / MOTION.EASE_MS);
     const { reaches, lanes } = pack();
     const k = view.k;
     const origin = width / 2 - view.c * k; // a mark at px X from the axis's 0 is drawn at origin + X
@@ -370,33 +401,45 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       if (b > 0 && a < width) {
         ctx.fillStyle = tint.column;
         ctx.fillRect(a, 0, b - a, height);
+        if (trace) note({ kind: 'highlight', x0: a, y0: 0, x1: b, y1: height });
         ctx.fillStyle = colours.accent;
         ctx.fillRect(a, 0, b - a, 2);
       }
     }
 
     // the ruler: a hairline down the strip at each written year, the line, the ticks, the years
+    // the ruler stops where the zoom buttons' group begins, so no year or tick of it is ever under them (docs/timeline-design.md 'Labels at the sides')
+    const rulerEnd = width - LAYOUT.ZOOM_BOX;
     const rule = ticks(view, width);
     ctx.fillStyle = colours.line;
-    for (const tick of rule.major) ctx.fillRect(Math.round(origin + tick.t * k), LAYOUT.FLAG, 1, height - LAYOUT.FLAG);
-    ctx.fillRect(0, spine + 12, width, 1);
+    for (const tick of rule.major) if (Math.round(origin + tick.t * k) < rulerEnd) ctx.fillRect(Math.round(origin + tick.t * k), LAYOUT.FLAG, 1, height - LAYOUT.FLAG);
+    ctx.fillRect(0, spine + 12, rulerEnd, 1);
+    if (trace) note({ kind: 'rule', x0: 0, y0: spine + 12, x1: rulerEnd, y1: spine + 13 });
     ctx.fillStyle = colours.muted;
-    for (const t of rule.minor) ctx.fillRect(Math.round(origin + t * k), spine + 12, 1, 4);
+    for (const t of rule.minor) {
+      if (Math.round(origin + t * k) >= rulerEnd) continue;
+      ctx.fillRect(Math.round(origin + t * k), spine + 12, 1, 4);
+      if (trace) note({ kind: 'tick', x0: Math.round(origin + t * k), y0: spine + 12, x1: Math.round(origin + t * k) + 1, y1: spine + 16 });
+    }
     ctx.font = fonts.small;
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
     // months and days carry no year: the year at the left edge stays written there, and no tick is written under it
     const year = k >= 2 * LAYOUT.TICK_GAP ? yearLabel(tAt(0, view, width)) : '';
-    const kept = year ? ctx.measureText(year).width + 44 : 0;
+    const kept = year ? LABEL.EDGE + ctx.measureText(year).width + 36 : 0;
     // the ruler starts at Creation, at the left edge: a year written there is kept whole (a hair in from the edge) unless that would run into the year written before it
     let lastRight = -Infinity;
     for (const tick of rule.major) {
       const x = Math.round(origin + tick.t * k);
+      if (x >= rulerEnd) continue;
       ctx.fillRect(x, spine + 12, 1, 7);
+      if (trace) note({ kind: 'tick', x0: x, y0: spine + 12, x1: x + 1, y1: spine + 19 });
       const half = ctx.measureText(tick.label).width / 2;
-      const at = Math.max(x, 4 + half);
-      if (x >= kept && at - half >= lastRight + 4) {
+      // a year stays whole between the left side's room and the ruler's end, a little off its tick where it must
+      const at = clamp(x, LABEL.EDGE + half, Math.max(LABEL.EDGE + half, rulerEnd - half));
+      if (x >= kept && at - half >= lastRight + 4 && at + half <= rulerEnd) {
         ctx.fillText(tick.label, at, spine + 30);
+        if (trace) note({ kind: 'label', of: 'year', text: tick.label, x0: at - half, y0: spine + 30 - smallPx / 2, x1: at + half, y1: spine + 30 + smallPx / 2 });
         lastRight = at + half;
       }
     }
@@ -404,7 +447,8 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     if (year) {
       ctx.fillStyle = colours.fg;
       ctx.font = fonts.smallStrong;
-      ctx.fillText(year, 8, spine + 30);
+      ctx.fillText(year, LABEL.EDGE, spine + 30);
+      if (trace) note({ kind: 'label', of: 'year', text: year, x0: LABEL.EDGE, y0: spine + 30 - smallPx / 2, x1: LABEL.EDGE + ctx.measureText(year).width, y1: spine + 30 + smallPx / 2 });
     }
 
     // the marks
@@ -445,16 +489,19 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       if (state.in < 0.98) {
         ctx.globalAlpha = (1 - state.in) * (mark.rank < 2 ? 0.9 : 0.55);
         ctx.fillStyle = tone;
-        if (event) {
-          if (b - a >= 4) ctx.fillRect(a, spine + 5, b - a, 2);
-          else {
-            ctx.beginPath();
-            ctx.arc(a, spine + 6, 2, 0, 7);
-            ctx.fill();
+        // the ribbon stops where the ruler does: the zoom buttons stand over what is right of it
+        if (a <= rulerEnd) {
+          if (event) {
+            if (b - a >= 4) ctx.fillRect(a, spine + 5, Math.min(b, rulerEnd) - a, 2);
+            else {
+              ctx.beginPath();
+              ctx.arc(a, spine + 6, 2, 0, 7);
+              ctx.fill();
+            }
+          } else {
+            ctx.globalAlpha = (1 - state.in) * 0.35;
+            ctx.fillRect(Math.max(a, -2), spine + LAYOUT.SPINE - 5 + (mark.person.key.length % 2) * 3, Math.max(3, Math.min(b, rulerEnd) - Math.max(a, -2)), 1);
           }
-        } else {
-          ctx.globalAlpha = (1 - state.in) * 0.35;
-          ctx.fillRect(Math.max(a, -2), spine + LAYOUT.SPINE - 5 + (mark.person.key.length % 2) * 3, Math.max(3, Math.min(b, width + 2) - Math.max(a, -2)), 1);
         }
         ctx.globalAlpha = 1;
       }
@@ -474,17 +521,23 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
         ctx.font = fonts.smallStrong;
         const w = ctx.measureText(chapterName).width;
         ctx.fillStyle = colours.accent;
-        ctx.fillText(chapterName, clamp(Math.max(a + 6, 8), 8, Math.max(8, Math.min(width - w - 8, Math.max(b - w - 6, a + 6)))), LAYOUT.FLAG / 2 + 3);
+        const at = clamp(Math.max(a + 6, 8), 8, Math.max(8, Math.min(width - w - 8, Math.max(b - w - 6, a + 6))));
+        ctx.fillText(chapterName, at, LAYOUT.FLAG / 2 + 3);
+        if (trace) note({ kind: 'label', of: 'chapter', text: chapterName, x0: at, y0: LAYOUT.FLAG / 2 + 3 - smallPx / 2, x1: at + w, y1: LAYOUT.FLAG / 2 + 3 + smallPx / 2 });
       }
     }
 
-    // time goes on past both sides
-    for (const [x, from, to] of [[0, 1, 0], [width - LAYOUT.EDGE_FADE, 0, 1]] as const) {
+    // time goes on past both sides; at Creation it does not, so the left side fades only as far as time lies beyond it
+    const beyond = clamp(-(origin + T0 * k) / LAYOUT.EDGE_FADE, 0, 1);
+    for (const [x, from, to, share] of [[0, 1, 0, beyond], [width - LAYOUT.EDGE_FADE, 0, 1, 1]] as const) {
+      if (share <= 0) continue;
       const fade = ctx.createLinearGradient(x, 0, x + LAYOUT.EDGE_FADE, 0);
       fade.addColorStop(0, from ? tint.ground : tint.clear);
       fade.addColorStop(1, to ? tint.ground : tint.clear);
       ctx.fillStyle = fade;
+      ctx.globalAlpha = share;
       ctx.fillRect(x, LAYOUT.FLAG, LAYOUT.EDGE_FADE, height - LAYOUT.FLAG);
+      ctx.globalAlpha = 1;
     }
     stats.frames++;
     stats.last = performance.now() - began;
@@ -499,14 +552,46 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     c.font = to;
   }
 
+  /** A name cut to `room` px with an ellipsis, keeping its `start` (its end is cut) or its `end` (its start is cut); null where not a letter of it fits. Measured with the canvas's font as it is set. */
+  function cut(c: CanvasRenderingContext2D, text: string, room: number, keep: 'start' | 'end'): { shown: string; w: number } | null {
+    const base = text.replace(/…$/, '');
+    const made = (n: number): string => (keep === 'start' ? `${base.slice(0, n).trimEnd()}…` : `…${base.slice(base.length - n).trimStart()}`);
+    let low = 0;
+    let high = base.length - 1;
+    while (low < high) {
+      const mid = (low + high + 1) >> 1;
+      if (c.measureText(made(mid)).width <= room) low = mid;
+      else high = mid - 1;
+    }
+    return low > 0 ? { shown: made(low), w: Math.ceil(c.measureText(made(low)).width) } : null;
+  }
+
+  /**
+   * Where a name that wants to stand at `x` stands within `lo` to `hi` (docs/timeline-design.md 'Labels at the sides'): where it is, when it is whole in there; else cut with an ellipsis to the
+   * room it has (its end, when its start is in view; its start, when the side cuts that), and left out (null) when that room is under LABEL.MIN px. A name is never cut mid-word by the side.
+   * The canvas's font is the name's.
+   */
+  function fit(c: CanvasRenderingContext2D, label: { shown: string; w: number }, x: number, lo: number, hi: number): { x: number; shown: string; w: number } | null {
+    if (x >= lo && x + label.w <= hi) return { x, shown: label.shown, w: label.w };
+    const from = Math.max(x, lo);
+    const to = Math.min(x + label.w, hi);
+    if (to - from < LABEL.MIN) return null;
+    // its start is cut off at the left and its end is in view: the start is what is cut; otherwise the end is
+    const made = cut(c, label.shown, to - from, x < lo && x + label.w <= hi ? 'end' : 'start');
+    return made && { x: from, ...made };
+  }
+
   function drawEvent(c: CanvasRenderingContext2D, mark: Mark, r: Reach, a: number, b: number, y: number, tone: string, labelShare: number): void {
     setFont(c, mark.rank === 0 ? fonts.strong : fonts.title);
-    let textX: number;
+    const lo = LABEL.EDGE;
+    const hi = width - LABEL.EDGE;
     let textTone = tone;
+    let put: { x: number; shown: string; w: number } | null;
     if (r.bar) {
       const x = Math.max(a + 1, -12);
       const w = Math.min(b - 1, width + 12) - x;
       roundRect(c, x, y - LAYOUT.BAR / 2, w, LAYOUT.BAR, 8);
+      if (trace) note({ kind: 'bar', mark: mark.id, x0: Math.max(0, x), y0: y - LAYOUT.BAR / 2, x1: Math.min(width, x + w), y1: y + LAYOUT.BAR / 2 });
       if (mark.rank === 0) {
         c.fillStyle = tone;
         c.fill();
@@ -523,11 +608,25 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
         c.lineWidth = 1;
         c.stroke();
       }
-      // a title inside its bar keeps in view while the bar is: it slides along as the bar leaves by the left
-      textX = r.inside ? clamp(Math.max(a + 10, 10), a + 10, Math.max(a + 10, b - r.label.w - 10)) : r.flip ? a - 6 - r.label.w : b + 6;
+      if (r.inside) {
+        // a title inside its bar keeps in view while the bar is: it slides along as the bar leaves by the left, and is cut where the bar's end or the side leaves it less room
+        const at = clamp(Math.max(a + 10, lo), a + 10, Math.max(a + 10, b - r.label.w - 10));
+        put = fit(c, r.label, at, lo, Math.min(hi, b - 10));
+      } else {
+        // beside its bar, whole or cut by the side; with no room there, a cut name inside the bar when enough of the bar is in view; else none (the rule the spec names)
+        put = fit(c, r.label, r.flip ? a - 6 - r.label.w : b + 6, lo, hi);
+        const seen = Math.min(b, hi) - Math.max(a, lo);
+        if (!put && seen >= LABEL.MIN + LABEL.INSIDE) {
+          put = fit(c, r.label, Math.max(a, lo) + 10, Math.max(a, lo) + 10, Math.min(b, hi) - 10);
+          if (mark.rank === 0) textTone = colours['accent-fg'];
+        }
+      }
     } else {
+      // a day's dot: not nearer the start of time than its own radius, so one at Creation is whole
+      const at = Math.max(a, xOf(T0, view, width) + LAYOUT.DOT / 2);
       c.beginPath();
-      c.arc(a, y, LAYOUT.DOT / 2, 0, 7);
+      c.arc(at, y, LAYOUT.DOT / 2, 0, 7);
+      if (trace) note({ kind: 'dot', mark: mark.id, x0: at - LAYOUT.DOT / 2, y0: y - LAYOUT.DOT / 2, x1: at + LAYOUT.DOT / 2, y1: y + LAYOUT.DOT / 2 });
       if (mark.rank < 2) {
         c.fillStyle = tone;
         c.fill();
@@ -536,7 +635,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
         c.lineWidth = 1.5;
         c.stroke();
       }
-      textX = r.flip ? a - LAYOUT.DOT / 2 - 6 - r.label.w : a + LAYOUT.DOT / 2 + 6;
+      put = fit(c, r.label, r.flip ? at - LAYOUT.DOT / 2 - 6 - r.label.w : at + LAYOUT.DOT / 2 + 6, lo, hi);
     }
     // the mark its card is open on: a ring of the accent round it
     if (mark.id === selected) {
@@ -547,15 +646,19 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       c.lineWidth = 2;
       c.stroke();
     }
-    if (labelShare > 0.02) {
+    if (labelShare > 0.02 && put) {
       c.globalAlpha *= labelShare;
       c.fillStyle = textTone;
-      c.fillText(r.label.shown, textX, y + 1);
+      c.fillText(put.shown, put.x, y + 1);
+      if (trace) note({ kind: 'label', of: 'event', mark: mark.id, text: put.shown, x0: put.x, y0: y + 1 - titlePx / 2, x1: put.x + put.w, y1: y + 1 + titlePx / 2 });
     }
   }
 
-  function drawLife(c: CanvasRenderingContext2D, mark: Mark & { kind: 'person' }, r: Reach, a: number, b: number, y: number, tone: string, labelShare: number): void {
+  function drawLife(c: CanvasRenderingContext2D, mark: Mark & { kind: 'person' }, r: Reach, a0: number, b0: number, y: number, tone: string, labelShare: number): void {
     const line = y + 11;
+    // a life starts no nearer the start of time than its dot's radius, and is never shorter than its dot and its cap side by side: Abel's, at the whole Bible, is whole
+    const a = mark.openStart ? a0 : Math.max(a0, xOf(T0, view, width) + 5);
+    const b = mark.openEnd || mark.openStart ? b0 : Math.max(b0, a + LABEL.LIFE_MIN);
     const from = mark.openStart ? a - OPEN_END : a;
     const to = mark.openEnd ? b + OPEN_END : b;
     // a life with no known birth or death fades out at that end
@@ -571,13 +674,18 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     const x = Math.max(from, -8);
     roundRect(c, x, line - LAYOUT.LIFE / 2, Math.max(2, Math.min(to, width + 8) - x), LAYOUT.LIFE, 2);
     c.fill();
+    if (trace) note({ kind: 'life', mark: mark.id, x0: Math.max(0, x), y0: line - LAYOUT.LIFE / 2, x1: Math.min(width, to), y1: line + LAYOUT.LIFE / 2 });
     c.fillStyle = tone;
     if (!mark.openStart) {
       c.beginPath();
       c.arc(a, line, 5, 0, 7);
       c.fill();
+      if (trace) note({ kind: 'dot', mark: mark.id, x0: a - 5, y0: line - 5, x1: a + 5, y1: line + 5 });
     }
-    if (!mark.openEnd) c.fillRect(b - 1, line - 6, 2, 12);
+    if (!mark.openEnd) {
+      c.fillRect(b - 1, line - 6, 2, 12);
+      if (trace) note({ kind: 'cap', mark: mark.id, x0: b - 1, y0: line - 6, x1: b + 1, y1: line + 6 });
+    }
     if (mark.id === selected) {
       roundRect(c, x - 4, y - 20, Math.min(to, width + 8) - x + 8, 40, 10);
       c.strokeStyle = colours.accent;
@@ -585,10 +693,13 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       c.stroke();
     }
     if (labelShare > 0.02) {
-      c.globalAlpha *= labelShare;
       setFont(c, mark.rank === 0 ? fonts.strong : fonts.title);
-      // the name rides its line: at the line's start, or at the strip's left edge while the start is out of view
-      c.fillText(r.label.shown, clamp(Math.max(from, 10), from, Math.max(from, to - r.label.w)), y - 7);
+      // the name rides its line: at the line's start, or at the strip's left side while the start is out of view; cut or left out where a side leaves it too little room
+      const put = fit(c, r.label, clamp(Math.max(from, LABEL.EDGE), from, Math.max(from, to - r.label.w)), LABEL.EDGE, width - LABEL.EDGE);
+      if (!put) return;
+      c.globalAlpha *= labelShare;
+      c.fillText(put.shown, put.x, y - 7);
+      if (trace) note({ kind: 'label', of: 'person', mark: mark.id, text: put.shown, x0: put.x, y0: y - 7 - titlePx / 2, x1: put.x + put.w, y1: y - 7 + titlePx / 2 });
     }
   }
 
@@ -681,12 +792,13 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       const y = event ? spine - (place.lane + 1) * LAYOUT.LANE : spine + LAYOUT.SPINE + place.lane * LAYOUT.LANE;
       hits.push({ key: mark.id, mark: mark.id, label: nameOf(mark), x: Math.round(x0), y: Math.round(y), w: Math.round(Math.max(x1 - x0, Math.min(LAYOUT.TARGET, width - x0))), h: LAYOUT.LANE, names: [nameOf(mark)], ids: [mark.id] });
     }
-    // the ribbon: what found no lane, a thumb's width at a time
+    // the ribbon: what found no lane, a thumb's width at a time; it stops where the ruler does, the zoom buttons standing right of that
+    const rulerEnd = width - LAYOUT.ZOOM_BOX;
     const crowd = [...ribbons.event, ...ribbons.person]
       .map((id) => byId.get(id))
       .filter((mark): mark is Mark => mark !== undefined)
-      .map((mark) => ({ mark, x0: Math.max(0, origin + mark.a * view.k), x1: Math.min(width, Math.max(origin + mark.b * view.k, origin + mark.a * view.k + 1)) }))
-      .filter((m) => m.x1 >= 0 && m.x0 <= width)
+      .map((mark) => ({ mark, x0: Math.max(0, origin + mark.a * view.k), x1: Math.min(rulerEnd, Math.max(origin + mark.b * view.k, origin + mark.a * view.k + 1)) }))
+      .filter((m) => m.x1 >= 0 && m.x0 <= rulerEnd)
       .sort((a, b) => a.x0 - b.x0);
     for (let i = 0; i < crowd.length; ) {
       let j = i;
@@ -699,7 +811,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       const group = crowd.slice(i, j + 1).map((m) => m.mark).sort((a, b) => a.rank - b.rank || a.a - b.a);
       const x0 = crowd[i].x0;
       const w = Math.max(LAYOUT.TARGET, end - x0);
-      const x = clamp(x0 - (w - (end - x0)) / 2, 0, Math.max(0, width - w));
+      const x = clamp(x0 - (w - (end - x0)) / 2, 0, Math.max(0, rulerEnd - w));
       const near = yearLabel(tAt(x + w / 2, view, width));
       hits.push({ key: `ribbon${i}`, mark: 'ribbon', label: group.length === 1 ? nameOf(group[0]) : `${group.length} near ${near}`, x: Math.round(x), y: Math.round(spine), w: Math.round(w), h: LAYOUT.SPINE, names: group.map(nameOf), ids: group.map((mark) => mark.id) });
       i = j + 1;
@@ -1088,6 +1200,31 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       flyTo(whole);
     },
     goHome,
+    shapes(at) {
+      if (!ctx || !width) return [];
+      const kept = { ...view };
+      const out: Shape[] = [];
+      if (at) {
+        view = bounded(at);
+        packed = null;
+        dealAgain();
+      }
+      snap = true;
+      trace = out;
+      try {
+        draw();
+        trace = null;
+        view = kept;
+        packed = null;
+        lastDraw = 0;
+        dealAgain();
+        draw();
+      } finally {
+        trace = null;
+        snap = false;
+      }
+      return out;
+    },
     bench(frames = 240) {
       if (!ctx || !width) return null;
       const kept = { ...view };

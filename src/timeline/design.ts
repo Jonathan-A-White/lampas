@@ -85,6 +85,20 @@ export const LAYOUT = {
   SUIT_LIFE: 160,
 } as const;
 
+/**
+ * What a name or a year may do at the strip's sides (docs/timeline-design.md 'Labels at the sides'). Not the prototype's numbers: the prototype has no sides to cut a name.
+ */
+export const LABEL = {
+  /** a name or a year is never nearer a side of the strip than this, the edge fade's own width, so it is never under the fade */
+  EDGE: LAYOUT.EDGE_FADE,
+  /** a name that must be cut to fit is shown when this many px of it can be (an ellipsis and a letter or two); with less room it is left out */
+  MIN: 40,
+  /** a bar needs this much of itself in view, over MIN, to carry a name inside it when there is no room beside it (10 px each side) */
+  INSIDE: 20,
+  /** a life shorter than this is drawn this long, so its start dot and its end cap never stand on each other (a dot is 10 px across, a cap 2) */
+  LIFE_MIN: 8,
+} as const;
+
 /** The picture's type follows Settings > Appearance > Text size up to this, where a 16 px title is still inside its 28 px bar; the lanes stay 44 px, as the app's tap heights do (docs/timeline-design.md 'Type'). */
 export const TYPE_SCALE_MAX = 1.3;
 
