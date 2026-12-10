@@ -161,4 +161,4 @@ Pro.29:34#10	N-ASN	κτῆμα		0.80
 Pro.29:36#4	A-NSN	καλός		0.80	
 Pro.29:39#10	ADV	πού		0.80	
 Pro.29:39#17	V-PPI-3P	ἐνδιδύσκω		0.80	
-Pro.29:43#6	ADV	ἔννομος	guess	0.40	guess: the model chose outside the candidates
+Pro.29:43#6	ADV	ἐννόμως		0.80	
