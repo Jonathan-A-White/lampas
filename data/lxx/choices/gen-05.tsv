@@ -502,7 +502,7 @@ Gen.25:15#2	N-NSM	Χοδδάν		0.80
 Gen.25:15#4	N-NSM	Θαιμάν		0.80	
 Gen.25:15#6	N-NSM	Ἰετούρ		0.80	
 Gen.25:15#8	N-NSM	Ναφές		0.80	
-Gen.25:15#10	N-NSM	Κέδμα	guess	0.40	guess: the model answered with no candidates
+Gen.25:15#10	N-NSM	Κέδμα		0.80	
 Gen.25:16#5	N-GSM	Ἰσμαήλ		0.80	
 Gen.25:16#7	D-NPN	οὗτος		0.80	
 Gen.25:16#8	T-NPN	ὁ		0.80	

@@ -40,7 +40,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:7#4	N-NSM	Ἄρεθ		0.80	
 1Ch.4:7#6	N-NSM	Σάαρ		0.80	
 1Ch.4:7#8	N-NSM	Σεννών		0.80	
-1Ch.4:8#2	N-NSM	Κῶε	guess	0.40	guess: the model chose outside the candidates
+1Ch.4:8#2	N-NSM	Κῶε		0.80	
 1Ch.4:8#10	N-NPF	γέννησις		0.80	
 1Ch.4:8#12	N-GSM	Ῥηχάβ		0.80	
 1Ch.4:8#14	N-GSM	Ἱαρείμ		0.80	
@@ -104,7 +104,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:18#4	P-GSM	αὐτός		0.80	
 1Ch.4:18#6	N-NSF	Ἁδειά		0.80	
 1Ch.4:18#11	N-GSM	Γεδώρ		0.80	
-1Ch.4:18#16	N-GSM	Σωχών	guess	0.40	guess: the model chose outside the candidates
+1Ch.4:18#16	N-GSM	Σωχών		0.80	
 1Ch.4:18#21	N-GSM	Ζαμών		0.80	
 1Ch.4:18#25	N-GSF	Γελιά		0.80	
 1Ch.4:18#27	N-GSM	Φαραώ		0.80	
@@ -173,14 +173,14 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:27#20	P-GPF	αὐτός		0.80	
 1Ch.4:27#25	N-GSM	Ἰούδας		0.80	
 1Ch.4:28#4	N-DSF	Βηρσάβεε		0.80	
-1Ch.4:28#6	N-DSF	Σάμα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Ch.4:28#6	N-DSF	Σάμα		0.80	
 1Ch.4:28#8	N-DSF	Μωαλδά		0.80	
 1Ch.4:28#10	N-DSF	Ἑσηρεουλάβ		0.80	
 1Ch.4:29#1	N-DSF	Ἀβελλά		0.80	
 1Ch.4:29#3	N-DSF	Βοόσαλ		0.80	
 1Ch.4:29#5	N-DSF	Θουλάεμ		0.80	
 1Ch.4:30#2	N-DSF	Βαθούν		0.80	
-1Ch.4:30#4	N-DSF	Ἑρμά	guess	0.40	guess: the model chose outside the candidates
+1Ch.4:30#4	N-DSF	Ἑρμά		0.80	
 1Ch.4:30#6	N-DSF	Ὠκλά		0.80	
 1Ch.4:31#2	N-DSF	Βαιθμαρειμώθ		0.80	
 1Ch.4:31#4	N-DSF	Ἡμισυσεσοράμ		0.80	
@@ -211,9 +211,9 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:35#8	N-GSM	Σαρααύ		0.80	
 1Ch.4:35#10	N-GSM	Ἀσιήλ		0.80	
 1Ch.4:36#2	N-NSM	Ἐλιωναί		0.80	
-1Ch.4:36#4	N-NSM	Ἰωκάβα	guess	0.40	guess: the model chose outside the candidates
+1Ch.4:36#4	N-NSM	Ἰωκάβα		0.80	
 1Ch.4:36#6	N-NSM	Ἰασουιά		0.80	
-1Ch.4:36#8	N-NSM	Ἀσιά	guess	0.40	guess: the model chose outside the candidates
+1Ch.4:36#8	N-NSM	Ἀσιά		0.80	
 1Ch.4:36#10	N-GSM	Ἀωσάλ		0.80	
 1Ch.4:36#12	N-GSM	Σαφάλ		0.80	
 1Ch.4:37#2	N-GSM	Ἀμών		0.80	
@@ -312,7 +312,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.5:7#18	N-NSM	Ζαχαρίας		0.80	
 1Ch.5:8#2	N-NSM	Βάλεκ		0.80	
 1Ch.5:8#4	N-GSM	Ὀζούζ		0.80	
-1Ch.5:8#6	N-GSM	Σάμα	guess	0.40	guess: the model chose outside the candidates
+1Ch.5:8#6	N-GSM	Σάμα		0.80	
 1Ch.5:8#8	N-GSM	Ἰωήλ		0.80	
 1Ch.5:8#12	N-DSF	Ἀροήρ		0.80	
 1Ch.5:8#15	N-ASM	Ναβαύ	unsure	0.50	model: unsure
@@ -471,7 +471,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:7#7	N-NSM	Ἀμαρειά		0.80	
 1Ch.6:8#2	N-NSM	Ἀχειτώβ		0.80	
 1Ch.6:8#7	N-NSM	Σαδώκ		0.80	
-1Ch.6:8#10	N-ASM	Ἀχειμάας	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:8#10	N-ASM	Ἀχειμάας		0.80	
 1Ch.6:9#2	N-NSM	Ἀχειμάας		0.80	
 1Ch.6:9#7	N-NSM	Ἀζαρίας		0.80	
 1Ch.6:9#10	N-ASM	Ἰωανάς		0.80	
@@ -529,7 +529,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:21#3	P-GSM	αὐτός		0.80	
 1Ch.6:21#4	N-NSM	Ἀδεί		0.80	
 1Ch.6:21#6	P-GSM	αὐτός		0.80	
-1Ch.6:21#7	N-NSM	Ἰαάρα	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:21#7	N-NSM	Ἰαάρα		0.80	
 1Ch.6:21#9	P-GSM	αὐτός		0.80	
 1Ch.6:21#10	N-NSM	Ἰεθρεί		0.80	
 1Ch.6:21#12	P-GSM	αὐτός		0.80	
@@ -690,7 +690,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:52#9	P-GSM	αὐτός		0.80	
 1Ch.6:53#1	N-NSM	Σαδώκ		0.80	
 1Ch.6:53#3	P-GSM	αὐτός		0.80	
-1Ch.6:53#4	N-NSM	Ἀχεισάμα	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:53#4	N-NSM	Ἀχεισάμα		0.80	
 1Ch.6:53#6	P-GSM	αὐτός		0.80	
 1Ch.6:54#5	P-GPM	αὐτός		0.80	
 1Ch.6:54#9	P-GPM	αὐτός		0.80	
@@ -854,7 +854,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:79#3	N-ASF	Καδαμώς		0.80	
 1Ch.6:79#5	T-APN	ὁ		0.80	
 1Ch.6:79#6	N-APN	περισπόρια		0.80	
-1Ch.6:79#10	N-ASF	Μαέφλα	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:79#10	N-ASF	Μαέφλα		0.80	
 1Ch.6:79#12	T-APN	ὁ		0.80	
 1Ch.6:79#13	N-APN	περισπόρια		0.80	
 1Ch.6:80#4	N-GSM	Γάδ		0.80	

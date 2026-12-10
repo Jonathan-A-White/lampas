@@ -161,7 +161,7 @@ Isa.15:3#8	V-PMM-2P	κόπτω	unsure	0.50	model: unsure
 Isa.15:3#19	V-PAM-2P	ὀλολύζω		0.80	
 Isa.15:4#3	N-NSM	Ἑσεβών		0.80	
 Isa.15:4#5	N-NSM	Ἐλεαλή		0.80	
-Isa.15:4#7	N-GSF	Ἰάσσα	guess	0.40	guess: the model answered with no candidates
+Isa.15:4#7	N-GSF	Ἰάσσα		0.80	
 Isa.15:4#11	P-GPM	αὐτός		0.80	
 Isa.15:4#13	D-ASN	οὗτος		0.80	
 Isa.15:4#17	N-GSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept

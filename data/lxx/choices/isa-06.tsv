@@ -165,7 +165,7 @@ Isa.37:8#9	V-PAP-ASM	πολιορκέω		0.80
 Isa.37:8#10	N-ASF	Λόβνα		0.80	
 Isa.37:8#14	V-AAI-3S	ἀπαίρω		0.80	
 Isa.37:8#16	N-GSF	Λαχείς		0.80	
-Isa.37:9#3	N-NSM	Θαράκα	guess	0.40	guess: the model answered with no candidates
+Isa.37:9#3	N-NSM	Θαράκα		0.80	
 Isa.37:9#10	V-AAI-3S	ἀποστρέφω		0.80	
 Isa.37:10#3	N-DSM	Ἐζεκίας		0.80	
 Isa.37:10#14	R-DSM	ὅς, ἥ		0.80	

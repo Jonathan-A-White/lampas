@@ -66,7 +66,7 @@ Exo.14:9#19	T-NPN	ὁ		0.80
 Exo.14:9#20	N-NPN	ἅρμα		0.80	
 Exo.14:9#21	N-GSM	Φαραώ		0.80	
 Exo.14:9#23	T-NPM	ὁ		0.80	
-Exo.14:9#24	N-NPM	ἱππεύς	guess	0.40	guess: the model chose outside the candidates
+Exo.14:9#24	N-NPM	ἱππεύς		0.80	
 Exo.14:9#27	N-NSF	στρατιά		0.80	
 Exo.14:9#28	P-GSM	αὐτός		0.80	
 Exo.14:9#34	N-GSM	Βεελσεπφών		0.80	

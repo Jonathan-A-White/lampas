@@ -93,7 +93,7 @@ Jdg.11:20#12	V-AAI-3S	συνάγω		0.80
 Jdg.11:20#13	N-NSM	Σηών		0.80	
 Jdg.11:20#17	P-GSM	αὐτός		0.80	
 Jdg.11:20#19	V-2AAI-3P	παρεμβάλλω		0.80	
-Jdg.11:20#21	N-ASF	Ἰάσα	guess	0.40	guess: the model answered with no candidates
+Jdg.11:20#21	N-ASF	Ἰάσα		0.80	
 Jdg.11:20#23	V-AMI-3S	παρατάσσω		0.80	
 Jdg.11:20#25	N-ASM	Ἰσραήλ		0.80	
 Jdg.11:21#6	N-GSM	Ἰσραήλ		0.80	

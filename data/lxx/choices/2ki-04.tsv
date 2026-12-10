@@ -626,7 +626,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.15:13#14	N-GSM	Ἰούδας		0.80	
 2Ki.15:13#16	N-NSM	Σελλούμ		0.80	
 2Ki.15:13#17	N-APF	ἡμέρα		0.80	
-2Ki.15:14#3	N-NSM	Μαναήν	guess	0.40	guess: the model chose outside the candidates
+2Ki.15:14#3	N-NSM	Μαναήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ki.15:14#5	N-GSM	Γαδδεί		0.80	
 2Ki.15:14#7	N-GSF	Θαρσειλά		0.80	
 2Ki.15:14#17	N-GSM	Ἰαβείς		0.80	
@@ -637,7 +637,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.15:15#12	V-2API-3S	συστρέφω		0.80	
 2Ki.15:15#15	V-RPP-NPN	γράφω		0.80	
 2Ki.15:15#23	N-GSM	Ἰσραήλ		0.80	
-2Ki.15:16#3	N-NSM	Μαναήν	guess	0.40	guess: the model chose outside the candidates
+2Ki.15:16#3	N-NSM	Μαναήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ki.15:16#8	A-APN	πᾶς		0.80	
 2Ki.15:16#9	T-APN	ὁ		0.80	
 2Ki.15:16#13	T-APN	ὁ		0.80	
@@ -649,7 +649,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.15:17#5	A-DSN	ἔννατος		0.80	
 2Ki.15:17#6	N-DSM	Ἀζαρίας		0.80	
 2Ki.15:17#8	N-GSM	Ἰούδας		0.80	
-2Ki.15:17#10	N-NSM	Μαναήν	guess	0.40	guess: the model chose outside the candidates
+2Ki.15:17#10	N-NSM	Μαναήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ki.15:17#12	N-GSM	Γαδδεί		0.80	
 2Ki.15:17#14	N-ASM	Ἰσραήλ		0.80	
 2Ki.15:17#16	N-APN	ἔτος		0.80	
@@ -661,14 +661,14 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.15:19#4	P-GSM	αὐτός		0.80	
 2Ki.15:19#6	N-NSM	Φουά		0.80	
 2Ki.15:19#8	N-GPM	Ἀσσύριος		0.80	
-2Ki.15:19#13	N-NSM	Μαναήν	guess	0.40	guess: the model chose outside the candidates
+2Ki.15:19#13	N-NSM	Μαναήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ki.15:19#15	T-DSM	ὁ		0.80	
 2Ki.15:19#16	N-DSM	Φουά		0.80	
 2Ki.15:19#17	A-APN	χίλιοι		0.80	
 2Ki.15:19#18	N-APN	τάλαντον		0.80	
 2Ki.15:19#23	P-GSM	αὐτός		0.80	
 2Ki.15:19#25	P-GSM	αὐτός		0.80	
-2Ki.15:20#3	N-NSM	Μαναήν	guess	0.40	guess: the model chose outside the candidates
+2Ki.15:20#3	N-NSM	Μαναήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ki.15:20#4	T-ASN	ὁ		0.80	
 2Ki.15:20#5	N-ASN	ἀργύριον		0.80	
 2Ki.15:20#10	A-ASN	πᾶς		0.80	
@@ -686,7 +686,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.15:21#13	D-NPN	οὗτος		0.80	
 2Ki.15:21#14	V-RPP-NPN	γράφω		0.80	
 2Ki.15:21#22	N-GSM	Ἰσραήλ		0.80	
-2Ki.15:22#3	N-NSM	Μαναήν	guess	0.40	guess: the model chose outside the candidates
+2Ki.15:22#3	N-NSM	Μαναήν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ki.15:22#7	P-GSM	αὐτός		0.80	
 2Ki.15:22#10	N-NSM	Φακεσίας		0.80	
 2Ki.15:22#12	P-GSM	αὐτός		0.80	

@@ -445,7 +445,7 @@ Num.13:15#4	N-NSM	Ναβεί		0.80
 Num.13:15#6	N-GSM	Ἰαβεί		0.80	
 Num.13:16#3	N-GSM	Γάδ		0.80	
 Num.13:16#4	N-NSM	Γουδιήλ		0.80	
-Num.13:16#6	N-GSM	Μακχί	guess	0.40	guess: the model chose outside the candidates
+Num.13:16#6	N-GSM	Μακχί		0.80	
 Num.13:17#1	D-NPN	οὗτος		0.80	
 Num.13:17#2	T-NPN	ὁ		0.80	
 Num.13:17#3	N-NPN	ὄνομα		0.80	

@@ -20,7 +20,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.10:2#42	N-GSM	Ἀμμών		0.80	
 2Sa.10:3#2	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 2Sa.10:3#6	N-GSM	Ἀμμών		0.80	
-2Sa.10:3#8	N-ASM	Ἁννών	guess	0.40	guess: the model chose outside the candidates
+2Sa.10:3#8	N-ASM	Ἁννών		0.80	
 2Sa.10:3#11	P-GPM	αὐτός		0.80	
 2Sa.10:3#14	T-ASN	ὁ		0.80	
 2Sa.10:3#16	N-ASM	Δαυείδ, Δαυίδ, Δαβίδ	unsure	0.50	model: unsure
@@ -692,7 +692,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.13:31#25	N-APN	ἱμάτιον		0.80	
 2Sa.13:31#26	P-GPM	αὐτός		0.80	
 2Sa.13:32#3	N-NSM	Ἰωναδάβ		0.80	
-2Sa.13:32#5	N-GSM	Σαμά	guess	0.40	guess: the model chose outside the candidates
+2Sa.13:32#5	N-GSM	Σαμά		0.80	
 2Sa.13:32#7	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.13:32#18	A-APN	πᾶς		0.80	
 2Sa.13:32#19	T-APN	ὁ		0.80	

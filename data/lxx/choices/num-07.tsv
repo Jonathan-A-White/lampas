@@ -579,12 +579,12 @@ Num.26:38#6	P-GPM	αὐτός		0.80
 Num.26:38#12	A-NPM	ἑπτακόσιοι		0.80	
 Num.26:39#4	N-GSM	Ἐφραίμ		0.80	
 Num.26:39#5	T-DSM	ὁ		0.80	
-Num.26:39#6	N-DSM	Σουτάλα	guess	0.40	guess: the model answered with no candidates
+Num.26:39#6	N-DSM	Σουτάλα		0.80	
 Num.26:39#10	T-DSM	ὁ		0.80	
 Num.26:39#11	N-DSM	Τάναχ		0.80	
-Num.26:40#3	N-GSM	Σουτάλα	guess	0.40	guess: the model answered with no candidates
+Num.26:40#3	N-GSM	Σουτάλα		0.80	
 Num.26:40#4	T-DSM	ὁ		0.80	
-Num.26:40#5	N-DSM	Ἐδέν	guess	0.40	guess: the model chose outside the candidates
+Num.26:40#5	N-DSM	Ἐδέν		0.80	
 Num.26:41#2	N-NPM	δῆμος		0.80	
 Num.26:41#3	N-GSM	Ἐφραίμ		0.80	
 Num.26:41#6	P-GPM	αὐτός		0.80	

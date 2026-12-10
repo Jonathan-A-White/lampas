@@ -6,7 +6,7 @@ Jos.16:1#10	T-GSM	ὁ		0.80
 Jos.16:1#12	N-ASF	Ἱεριχώ		0.80	
 Jos.16:1#18	N-GSF	Ἱεριχώ		0.80	
 Jos.16:1#25	N-ASM	Βαιθήλ		0.80	
-Jos.16:1#26	N-ASM	Λοῦζα	guess	0.40	guess: the model answered with no candidates
+Jos.16:1#26	N-ASM	Λοῦζα		0.80	
 Jos.16:2#4	N-ASM	Βαιθήλ		0.80	
 Jos.16:2#8	T-APN	ὁ		0.80	
 Jos.16:2#9	N-APN	ὅριον		0.80	
@@ -38,7 +38,7 @@ Jos.16:6#13	V-FDI-3S	περιέρχομαι		0.80
 Jos.16:6#15	N-APF	ἀνατολή		0.80	
 Jos.16:6#17	N-ASM	Θηνασά		0.80	
 Jos.16:6#19	N-ASM	Σελλησά		0.80	
-Jos.16:6#25	N-ASM	Ἰανώκα	guess	0.40	guess: the model answered with no candidates
+Jos.16:6#25	N-ASM	Ἰανώκα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.16:7#3	N-ASM	Μαχώ		0.80	
 Jos.16:7#5	N-ASM	Ἀσταρώθ		0.80	
 Jos.16:7#9	P-GPM	αὐτός	unsure	0.50	model: unsure
@@ -279,8 +279,8 @@ Jos.18:12#32	N-NSF	Μαβδαρεῖτις		0.80
 Jos.18:12#33	N-GSM	Βαιθών		0.80	
 Jos.18:13#4	T-NPN	ὁ		0.80	
 Jos.18:13#5	N-NPN	ὅριον		0.80	
-Jos.18:13#6	N-GSM	Λοῦζα	guess	0.40	guess: the model answered with no candidates
-Jos.18:13#9	N-GSM	Λοῦζα	guess	0.40	guess: the model answered with no candidates
+Jos.18:13#6	N-GSM	Λοῦζα		0.80	
+Jos.18:13#9	N-GSM	Λοῦζα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.18:13#11	N-GSM	λίψ	guess	0.40	guess: the model answered with no candidates
 Jos.18:13#15	N-NSF	Βαιθήλ		0.80	
 Jos.18:13#18	T-NPN	ὁ		0.80	
@@ -391,7 +391,7 @@ Jos.19:3#4	N-NSM	Βωλά		0.80
 Jos.19:3#6	N-NSM	Ἰάσον	guess	0.40	guess: the model answered with no candidates
 Jos.19:4#2	N-NSM	Ἐλθουλά		0.80	
 Jos.19:4#4	N-NSM	Βουλά		0.80	
-Jos.19:4#6	N-NSM	Ἑρμά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.19:4#6	N-NSM	Ἑρμά		0.80	
 Jos.19:5#2	N-NSM	Σικελάκ		0.80	
 Jos.19:5#4	N-NSM	Βαιθμαχερέβ		0.80	
 Jos.19:5#6	N-NSM	Σαρσουσείν		0.80	
@@ -560,7 +560,7 @@ Jos.19:34#3	T-NPN	ὁ		0.80
 Jos.19:34#4	N-NPN	ὅριον		0.80	
 Jos.19:34#7	N-GSM	Ἐνάθ		0.80	
 Jos.19:34#8	N-GSM	Θαβώρ		0.80	
-Jos.19:34#12	N-ASM	Ἱακάνα	guess	0.40	guess: the model answered with no candidates
+Jos.19:34#12	N-ASM	Ἱακάνα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.19:34#15	T-DSM	ὁ		0.80	
 Jos.19:34#16	N-DSM	Ζαβουλών		0.80	
 Jos.19:34#20	N-NSM	Ἀσήρ		0.80	
@@ -595,7 +595,7 @@ Jos.19:42#2	N-NSM	Σαλαβείν		0.80
 Jos.19:42#4	N-NSM	Ἀμμών		0.80	
 Jos.19:42#6	N-NSM	Σειλαθά		0.80	
 Jos.19:43#2	N-NSM	Αἰλών		0.80	
-Jos.19:43#4	N-NSM	Θαμνᾶθα	guess	0.40	guess: the model answered with no candidates
+Jos.19:43#4	N-NSM	Θαμνᾶθα		0.80	
 Jos.19:43#6	N-NSM	Ἀκκαρών		0.80	
 Jos.19:44#2	N-NSM	Ἀλκαθά		0.80	
 Jos.19:44#4	N-NSM	Βεγεθών		0.80	

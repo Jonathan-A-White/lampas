@@ -476,10 +476,10 @@ Num.34:4#21	N-GSF	Καδής		0.80
 Num.34:4#22	T-GSM	ὁ		0.80	
 Num.34:4#23	N-GSM	Βαρνή		0.80	
 Num.34:4#28	N-GSF	Ἀράδ		0.80	
-Num.34:4#31	N-ASF	Ἀσεμῶνα	guess	0.40	guess: the model answered with no candidates
+Num.34:4#31	N-ASF	Ἀσεμῶνα		0.80	
 Num.34:5#3	T-NPN	ὁ		0.80	
 Num.34:5#4	N-NPN	ὅριον		0.80	
-Num.34:5#6	N-GSF	Ἀσεμῶνα	guess	0.40	guess: the model answered with no candidates
+Num.34:5#6	N-GSF	Ἀσεμῶνα		0.80	
 Num.34:6#2	T-NPN	ὁ		0.80	
 Num.34:6#3	N-NPN	ὅριον		0.80	
 Num.34:6#12	V-FAI-3S	ὁρίζω		0.80	
@@ -505,7 +505,7 @@ Num.34:8#18	N-NPN	ὅριον		0.80
 Num.34:8#19	N-GSF	Σαράδακ		0.80	
 Num.34:9#3	T-NPN	ὁ		0.80	
 Num.34:9#4	N-NPN	ὅριον		0.80	
-Num.34:9#5	N-ASF	Δεφρῶνα	guess	0.40	guess: the model answered with no candidates
+Num.34:9#5	N-ASF	Δεφρῶνα		0.80	
 Num.34:9#10	P-GSN	αὐτός	unsure	0.50	model: unsure
 Num.34:9#11	N-NSF	Ἁρσεναείμ		0.80	
 Num.34:9#12	D-NSN	οὗτος		0.80	
@@ -522,7 +522,7 @@ Num.34:11#7	N-ASF	Βηλά	unsure	0.50	model: unsure
 Num.34:11#14	T-NPN	ὁ		0.80	
 Num.34:11#15	N-NPN	ὅριον		0.80	
 Num.34:11#16	N-ASF	Βηλά	unsure	0.50	model: unsure
-Num.34:11#20	N-GSF	Χενάρα	guess	0.40	guess: the model answered with no candidates
+Num.34:11#20	N-GSF	Χενάρα		0.80	
 Num.34:12#3	T-NPN	ὁ		0.80	
 Num.34:12#4	N-NPN	ὅριον		0.80	
 Num.34:12#14	A-NSF	ἁλυκός		0.80	

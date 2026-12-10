@@ -172,7 +172,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.7:23#11	N-ASN	μέτρον		0.80	
 1Ki.7:23#12	A-ASN	εἷς		0.80	
 1Ki.7:24#4	N-APM	χυτρόκαυλος	guess	0.40	guess: the model answered with no candidates
-1Ki.7:24#7	N-APM	χοεύς	guess	0.40	guess: the model chose outside the candidates
+1Ki.7:24#7	N-APM	χοεύς		0.80	
 1Ki.7:24#10	N-ASM	χυτρόκαυλος	guess	0.40	guess: the model answered with no candidates
 1Ki.7:24#13	N-DSF	μέτρησις		0.80	
 1Ki.7:24#15	N-NSM	χυτρόκαυλος	guess	0.40	guess: the model answered with no candidates

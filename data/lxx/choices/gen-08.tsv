@@ -531,7 +531,7 @@ Gen.35:5#18	V-AAI-3P	καταδιώκω		0.80
 Gen.35:5#19	PREP	ὀπίσω		0.80	
 Gen.35:5#22	N-GSM	Ἰσραήλ		0.80	
 Gen.35:6#3	N-NSM	Ἰακώβ		0.80	
-Gen.35:6#5	N-ASF	Λοῦζα	guess	0.40	guess: the model answered with no candidates
+Gen.35:6#5	N-ASF	Λοῦζα		0.80	
 Gen.35:6#6	R-NSF	ὅς, ἥ		0.80	
 Gen.35:6#10	N-GSF	Χαναάν		0.80	
 Gen.35:6#11	R-NSF	ὅς, ἥ		0.80	
@@ -554,7 +554,7 @@ Gen.35:8#16	N-ASN	ὄνομα		0.80
 Gen.35:8#18	N-ASF	βάλανος		0.80	
 Gen.35:9#1	V-API-3S	ὁράω		0.80	
 Gen.35:9#5	N-DSM	Ἰακώβ		0.80	
-Gen.35:9#8	N-DSF	Λοῦζα	guess	0.40	guess: the model answered with no candidates
+Gen.35:9#8	N-DSF	Λοῦζα		0.80	
 Gen.35:9#9	CONJ	ὅτε		0.80	
 Gen.35:9#12	N-GSF	Μεσοποταμία		0.80	
 Gen.35:10#3	P-DSM	αὐτός		0.80	

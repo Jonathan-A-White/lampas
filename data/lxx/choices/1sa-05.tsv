@@ -616,7 +616,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.22:10#18	P-DSM	αὐτός		0.80	
 1Sa.22:11#9	N-GSM	Ἀχιτώβ		0.80	
 1Sa.22:11#16	P-GSM	αὐτός		0.80	
-1Sa.22:11#21	N-DSF	Νόμμα	guess	0.40	guess: the model answered with no candidates
+1Sa.22:11#21	N-DSF	Νόμμα		0.80	
 1Sa.22:12#3	N-NSM	Σαούλ		0.80	
 1Sa.22:12#7	N-GSM	Ἀχιτώβ		0.80	
 1Sa.22:13#3	P-DSM	αὐτός		0.80	

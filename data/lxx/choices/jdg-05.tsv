@@ -312,7 +312,7 @@ Jdg.18:5#19	V-PNI-1P	πορεύομαι		0.80
 Jdg.18:6#3	P-DPM	αὐτός		0.80	
 Jdg.18:7#5	N-NPM	ἀνήρ		0.80	
 Jdg.18:7#7	V-2AAI-3P	ἔρχομαι		0.80	
-Jdg.18:7#9	N-ASF	Λάισα	guess	0.40	guess: the model answered with no candidates
+Jdg.18:7#9	N-ASF	Λάισα		0.80	
 Jdg.18:7#16	A-DSN	μέσος		0.80	
 Jdg.18:7#18	V-PNP-ASM	κάθημαι		0.80	
 Jdg.18:7#23	N-GPM	Σιδώνιος		0.80	
@@ -359,7 +359,7 @@ Jdg.18:13#10	N-GSM	Μειχαίας		0.80
 Jdg.18:14#5	N-NPM	ἀνήρ		0.80	
 Jdg.18:14#7	V-RNP-NPM	πορεύομαι	unsure	0.50	model: unsure
 Jdg.18:14#8	V-ADN	κατασκέπτομαι		0.80	
-Jdg.18:14#11	N-ASF	Λάισα	guess	0.40	guess: the model answered with no candidates
+Jdg.18:14#11	N-ASF	Λάισα		0.80	
 Jdg.18:14#17	P-GPM	αὐτός		0.80	
 Jdg.18:14#18	V-2AAI-2P	γινώσκω	unsure	0.50	model: unsure
 Jdg.18:14#24	D-DSM	οὗτος		0.80	
@@ -453,7 +453,7 @@ Jdg.18:27#6	R-ASN	ὅς, ἥ		0.80
 Jdg.18:27#8	N-NSM	Μειχαίας		0.80	
 Jdg.18:27#14	P-DSM	αὐτός		0.80	
 Jdg.18:27#16	V-2AAI-3P	ἔρχομαι		0.80	
-Jdg.18:27#18	N-ASF	Λάισα	guess	0.40	guess: the model answered with no candidates
+Jdg.18:27#18	N-ASF	Λάισα		0.80	
 Jdg.18:27#23	V-2RAP-ASM	πείθω		0.80	
 Jdg.18:27#31	N-GSF	ῥομφαία		0.80	
 Jdg.18:27#35	V-AAI-3P	ἐμπρήθω		0.80	

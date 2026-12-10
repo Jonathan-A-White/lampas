@@ -523,7 +523,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.8:2#32	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.8:2#36	N-APN	ξένιος		0.80	
 2Sa.8:3#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-2Sa.8:3#7	N-GSM	Ῥαάβ	guess	0.40	guess: the model chose outside the candidates
+2Sa.8:3#7	N-GSM	Ῥαάβ		0.80	
 2Sa.8:3#9	N-GSM	Σουβά		0.80	
 2Sa.8:3#10	V-PNP-GSM	πορεύομαι		0.80	
 2Sa.8:3#11	P-GSM	αὐτός		0.80	
@@ -608,7 +608,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.8:12#16	A-GPM	ἀλλόφυλος		0.80	
 2Sa.8:12#19	N-GSM	Ἀμαλήκ		0.80	
 2Sa.8:12#24	N-GSM	Ἁδραάζαρ		0.80	
-2Sa.8:12#26	N-GSM	Ῥαάβ	guess	0.40	guess: the model chose outside the candidates
+2Sa.8:12#26	N-GSM	Ῥαάβ		0.80	
 2Sa.8:12#28	N-GSM	Σουβά		0.80	
 2Sa.8:13#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.8:13#4	N-ASN	ὄνομα		0.80	

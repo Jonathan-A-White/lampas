@@ -334,7 +334,7 @@ Gen.20:1#10	V-AAI-3S	οἰκέω		0.80
 Gen.20:1#12	A-ASN	μέσος		0.80	
 Gen.20:1#13	N-GSF	Καδής		0.80	
 Gen.20:1#16	A-ASN	μέσος		0.80	
-Gen.20:1#17	N-GSF	Σούρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Gen.20:1#17	N-GSF	Σούρ		0.80	
 Gen.20:1#21	N-DPN	Γέραρα		0.80	
 Gen.20:2#3	N-NSM	Ἀβραάμ		0.80	
 Gen.20:2#8	P-GSM	αὐτός		0.80	

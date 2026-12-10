@@ -395,7 +395,7 @@ Num.21:23#15	A-ASM	πᾶς		0.80
 Num.21:23#18	P-GSM	αὐτός		0.80	
 Num.21:23#21	V-AMN	παρατάσσω		0.80	
 Num.21:23#22	N-DSM	Ἰσραήλ	unsure	0.50	model: unsure
-Num.21:23#29	N-ASF	Εἴσσα	guess	0.40	guess: the model answered with no candidates
+Num.21:23#29	N-ASF	Εἴσσα		0.80	
 Num.21:23#31	V-AMI-3S	παρατάσσω		0.80	
 Num.21:23#32	T-DSM	ὁ		0.80	
 Num.21:23#33	N-DSM	Ἰσραήλ		0.80	
@@ -510,7 +510,7 @@ Num.22:4#30	N-GSM	Μωάβ		0.80
 Num.22:5#3	N-APM	πρέσβυς		0.80	
 Num.22:5#5	N-ASM	Βαλαάμ		0.80	
 Num.22:5#7	N-GSM	Βεώρ		0.80	
-Num.22:5#8	N-ASF	Φαθούρα	guess	0.40	guess: the model answered with no candidates
+Num.22:5#8	N-ASF	Φαθούρα		0.80	
 Num.22:5#9	R-NSN	ὅς, ἥ		0.80	
 Num.22:5#17	P-GSM	αὐτός		0.80	
 Num.22:5#35	V-PNI-3S	ἐγκάθημαι		0.80	

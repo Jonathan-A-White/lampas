@@ -542,7 +542,7 @@ Gen.10:29#6	N-ASM	Ἰωβάβ		0.80
 Gen.10:29#10	N-GSM	Ἰεκτάν		0.80	
 Gen.10:30#5	P-GPM	αὐτός		0.80	
 Gen.10:30#7	N-GSF	Μασσηέ		0.80	
-Gen.10:30#11	N-ASF	Σωφήρα	guess	0.40	guess: the model answered with no candidates
+Gen.10:30#11	N-ASF	Σωφήρα		0.80	
 Gen.10:30#12	N-ASN	ὄρος		0.80	
 Gen.10:31#4	N-GSM	Σήμ		0.80	
 Gen.10:31#8	P-GPM	αὐτός		0.80	
