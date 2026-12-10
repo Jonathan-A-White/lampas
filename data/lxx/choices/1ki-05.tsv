@@ -148,7 +148,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.12:24#63	PREP	ἀντί		0.80	
 1Ki.12:24#64	P-GSM	αὐτός		0.80	
 1Ki.12:24#66	N-DSF	Ἱερουσαλήμ		0.80	
-1Ki.12:24#69	A-NUI	ἑκκαίδεκα	guess	0.40	guess: the model chose outside the candidates
+1Ki.12:24#69	A-NUI	ἑκκαίδεκα		0.80	
 1Ki.12:24#77	N-APN	ἔτος		0.80	
 1Ki.12:24#80	N-DSF	Ἱερουσαλήμ		0.80	
 1Ki.12:24#82	N-NSN	ὄνομα		0.80	

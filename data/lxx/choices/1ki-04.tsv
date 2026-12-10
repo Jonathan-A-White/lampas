@@ -97,7 +97,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.9:26#15	N-GSF	Αἰλάθ		0.80	
 1Ki.9:26#24	N-GSM	Ἐδώμ		0.80	
 1Ki.9:27#3	N-NSM	Χειράμ		0.80	
-1Ki.9:27#6	N-DSF	ναῦς	guess	0.40	guess: the model answered with no candidates
+1Ki.9:27#6	N-DSF	ναῦς		0.80	
 1Ki.9:27#9	P-GSM	αὐτός		0.80	
 1Ki.9:27#18	N-GSM	Σαλωμών		0.80	
 1Ki.9:28#2	V-2AAI-3P	ἔρχομαι		0.80	
@@ -250,7 +250,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.10:22#2	N-NSF	ναῦς		0.80	
 1Ki.10:22#3	N-GSM	Θαρσείς		0.80	
 1Ki.10:22#10	T-GPF	ὁ		0.80	
-1Ki.10:22#11	N-GPF	ναῦς	guess	0.40	guess: the model chose outside the candidates
+1Ki.10:22#11	N-GPF	ναῦς		0.80	
 1Ki.10:22#12	N-GSM	Χειράμ		0.80	
 1Ki.10:22#15	A-GPN	τρεῖς, τρία		0.80	
 1Ki.10:22#17	V-INI-3S	ἔρχομαι		0.80	

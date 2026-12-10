@@ -344,7 +344,7 @@ Num.29:14#4	N-NSF	σεμίδαλις		0.80
 Num.29:14#5	V-RPP-NSF	ἀνά-ποιέω		0.80	
 Num.29:14#8	A-APN	τρεῖς, τρία		0.80	
 Num.29:14#9	A-APN	δέκατος		0.80	
-Num.29:14#15	A-NUI	τρισκαίδεκα	guess	0.40	guess: the model chose outside the candidates
+Num.29:14#15	A-NUI	τρισκαίδεκα		0.80	
 Num.29:14#19	A-APN	δέκατος		0.80	
 Num.29:15#1	A-ASN	δέκατος		0.80	
 Num.29:15#2	A-ASN	δέκατος		0.80	
@@ -699,7 +699,7 @@ Num.31:39#2	N-NPM	ὄνος		0.80
 Num.31:39#6	A-NPM	πεντακόσιοι		0.80	
 Num.31:39#8	T-NSN	ὁ		0.80	
 Num.31:39#9	N-NSN	τέλος		0.80	
-Num.31:40#4	A-NUI	ἑκκαίδεκα	guess	0.40	guess: the model chose outside the candidates
+Num.31:40#4	A-NUI	ἑκκαίδεκα		0.80	
 Num.31:40#7	T-NSN	ὁ		0.80	
 Num.31:40#8	N-NSN	τέλος		0.80	
 Num.31:40#9	P-GPF	αὐτός		0.80	

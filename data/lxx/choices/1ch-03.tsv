@@ -346,7 +346,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.8:22#6	N-NSM	Ἐλεήλ		0.80	
 1Ch.8:23#2	N-NSM	Ἀβαδδών		0.80	
 1Ch.8:23#4	N-NSM	Ζεχρεί		0.80	
-1Ch.8:23#6	N-NSM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.8:23#6	N-NSM	Ἁνάν		0.80	
 1Ch.8:24#2	N-NSM	Ἀνανίας		0.80	
 1Ch.8:24#4	N-NSM	Ἀμβρεί		0.80	
 1Ch.8:24#6	N-NSM	αιλάμ		0.80	
@@ -422,7 +422,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.8:38#15	N-NSM	Ἰσμαήλ		0.80	
 1Ch.8:38#17	N-NSM	Σαραιά		0.80	
 1Ch.8:38#19	N-NSM	Ἀβδειά		0.80	
-1Ch.8:38#21	N-NSM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.8:38#21	N-NSM	Ἁνάν		0.80	
 1Ch.8:38#25	N-GSM	Ἐσήλ		0.80	
 1Ch.8:39#3	N-GSM	Ἄσηλ		0.80	
 1Ch.8:39#5	P-GSM	αὐτός		0.80	
@@ -678,5 +678,5 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.9:44#14	N-NSM	Ἰσμαήλ		0.80	
 1Ch.9:44#16	N-NSM	Σαριά		0.80	
 1Ch.9:44#18	N-NSM	Ἀβδειά		0.80	
-1Ch.9:44#20	N-NSM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.9:44#20	N-NSM	Ἁνάν		0.80	
 1Ch.9:44#23	N-GSM	Ἐσήλ		0.80	

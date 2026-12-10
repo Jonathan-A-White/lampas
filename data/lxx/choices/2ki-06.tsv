@@ -54,7 +54,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.19:13#5	N-GSF	Μάθ	unsure	0.50	model: unsure
 2Ki.19:13#9	N-GSF	Ἀρφάθ	unsure	0.50	model: unsure
 2Ki.19:13#12	N-NSF	Σεφφαρουάιν	unsure	0.50	model: unsure
-2Ki.19:13#13	N-NSF	Ἁνές	guess	0.40	guess: the model chose outside the candidates
+2Ki.19:13#13	N-NSF	Ἁνές		0.80	
 2Ki.19:13#15	N-NSF	Οὐδού	unsure	0.50	model: unsure
 2Ki.19:14#4	T-APN	ὁ		0.80	
 2Ki.19:14#5	N-APN	βιβλίον		0.80	

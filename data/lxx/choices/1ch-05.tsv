@@ -568,14 +568,14 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.18:17#15	N-NPM	διάδοχος		0.80	
 1Ch.19:1#4	D-APN	οὗτος		0.80	
 1Ch.19:1#8	N-GSM	Ἀμμών		0.80	
-1Ch.19:1#11	N-NSM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.19:1#11	N-NSM	Ἁνάν		0.80	
 1Ch.19:1#13	P-GSM	αὐτός		0.80	
 1Ch.19:1#14	PREP	ἀντί		0.80	
 1Ch.19:1#15	P-GSM	αὐτός		0.80	
 1Ch.19:2#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Ch.19:2#4	V-FAI-1S	ποιέω		0.80	
 1Ch.19:2#5	N-ASN	ἔλεος		0.80	
-1Ch.19:2#7	N-ASM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.19:2#7	N-ASM	Ἁνάν		0.80	
 1Ch.19:2#9	N-GSM	Ἁνάς	guess	0.40	guess: the model chose outside the candidates
 1Ch.19:2#14	P-GSM	αὐτός		0.80	
 1Ch.19:2#16	P-1GS	ἐγώ		0.80	
@@ -593,13 +593,13 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.19:3#2	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 1Ch.19:3#3	N-NPM	ἄρχων		0.80	
 1Ch.19:3#4	N-GSM	Ἀμμών		0.80	
-1Ch.19:3#6	N-ASM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.19:3#6	N-ASM	Ἁνάν		0.80	
 1Ch.19:3#12	PREP	ἐναντίον		0.80	
 1Ch.19:3#19	V-AAS-3P	ἐξερευνάω		0.80	
 1Ch.19:3#26	V-2AAI-3P	ἔρχομαι		0.80	
 1Ch.19:3#27	N-NPM	παῖς		0.80	
 1Ch.19:3#28	P-GSM	αὐτός		0.80	
-1Ch.19:4#3	N-NSM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.19:4#3	N-NSM	Ἁνάν		0.80	
 1Ch.19:4#6	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Ch.19:4#12	T-GPM	ὁ		0.80	
 1Ch.19:4#13	N-GPM	μανδύας	guess	0.40	guess: the model answered with no candidates
@@ -616,7 +616,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.19:6#2	V-2AAI-3P	εἴδω		0.80	
 1Ch.19:6#5	N-GSM	Ἀμμών		0.80	
 1Ch.19:6#9	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-1Ch.19:6#12	N-NSM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.19:6#12	N-NSM	Ἁνάν		0.80	
 1Ch.19:6#16	N-GSM	Ἀμμών		0.80	
 1Ch.19:6#17	A-APN	χίλιοι		0.80	
 1Ch.19:6#18	N-APN	τάλαντον		0.80	

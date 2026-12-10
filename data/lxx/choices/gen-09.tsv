@@ -4,7 +4,7 @@ Gen.36:1#8	N-NSM	Ἐδώμ		0.80
 Gen.36:2#1	N-NSM	Ἠσαῦ		0.80	
 Gen.36:2#5	F-3DSM	ἑαυτοῦ		0.80	
 Gen.36:2#11	T-ASF	ὁ		0.80	
-Gen.36:2#12	N-ASF	Ἀδά	guess	0.40	guess: the model chose outside the candidates
+Gen.36:2#12	N-ASF	Ἀδά		0.80	
 Gen.36:2#14	N-GSM	Ἐλώμ		0.80	
 Gen.36:2#15	T-GSM	ὁ		0.80	
 Gen.36:2#16	A-GSM	Χετταῖος		0.80	

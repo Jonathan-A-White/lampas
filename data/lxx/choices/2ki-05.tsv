@@ -5,12 +5,12 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.16:1#10	N-GSM	Ἰωάθαμ		0.80	
 2Ki.16:1#12	N-GSM	Ἰουδά		0.80	
 2Ki.16:2#5	N-NSM	Ἀχάζ		0.80	
-2Ki.16:2#11	A-NUI	ἑκκαίδεκα	guess	0.40	guess: the model chose outside the candidates
+2Ki.16:2#11	A-NUI	ἑκκαίδεκα		0.80	
 2Ki.16:2#12	N-APN	ἔτος		0.80	
 2Ki.16:2#15	N-DSF	Ἱερουσαλήμ		0.80	
 2Ki.16:2#19	T-ASN	ὁ		0.80	
 2Ki.16:2#20	A-ASN	εὐθής		0.80	
-2Ki.16:2#25	ADV	πιστῶς	guess	0.40	guess: the model chose outside the candidates
+2Ki.16:2#25	ADV	πιστῶς		0.80	
 2Ki.16:2#27	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Ki.16:2#30	P-GSM	αὐτός		0.80	
 2Ki.16:3#6	N-GSM	Ἰσραήλ		0.80	
