@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.588",
+    "date": "2026-12-10",
+    "story": "mw-fnvjof.17.413",
+    "kind": "new",
+    "text": "Timeline is now a word on the Verse view's line beside Maps and Split, so the timeline opens in one tap from a verse."
+  },
+  {
     "version": "0.7.587",
     "date": "2026-12-10",
     "story": "mw-fnvjof.17.317.17",

@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.588
+_2026-12-10_
+- New: Timeline is now a word on the Verse view's line beside Maps and Split, so the timeline opens in one tap from a verse.
+
 ## 0.7.587
 _2026-12-10_
 - Fixed: On the Timeline, names and years are no longer cut off at the sides of the panel, bars that are wide enough show their name, and the zoom buttons no longer sit over the years.
