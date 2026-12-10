@@ -437,7 +437,8 @@ describe('an indeclinable name offers every case of its gender (B6)', async () =
     const alone = outOf(without, IOBEL);
     expect(isDerived(alone)).toBe(false);
     expect(alone.notes).toContain(NOTE_THIN);
-    expect(alone.candidates).toHaveLength(1);
+    // (the listing's own shape rule, complete.ts gapReadings, offers the form Ἰωβέλ as a name beside a rule's guess at another spelling, mw-u2w5klk.787: those are `beside`; the parser's reading is still the one without the names rule)
+    expect(alone.candidates.filter((c) => !c.beside)).toHaveLength(1);
     expect(outOf(got, IOBEL).candidates.length).toBeGreaterThan(1);
   });
 

@@ -70,10 +70,11 @@
 //      in the nominative (πέλεκυς, whose TBESG row says N-N); a mid-clause capital the New Testament does not show whose readings are all the rules' guess is a name, the guesses `hidden` (Νεισῷ, Ἀδαί); a superlative of a comparative TBESG heads (ἐξωτάτου: ἐξώτερος, ἐξώτατος,
 //      not the verb TBESG's ἐξωτάτω would be); and an adverb in -ως of an adjective TBESG has (ἰδίως of ἴδιος).
 //  21. the noun in the listing (story mw-u2w5klk.699, a fold of .693, .695, .696 and .697; `nounAsAdjective` and `madeUp`'s `sibling`, `SEPTUAGINT_MASCULINE`, `OTHER_CASE_LEMMAS`, `adjectiveReadings`): φύλαξ is no other ending of φυλακή (two stem consonants differ); ἅλων is masculine too; Ἀριὴλ is the name Ἀριήλ; φιλελεήμων has its feminine (and keeps it past the no-ending trim); a noun in -της, a name in -ων or the form of a participle in -ων has no A- reading.
+//  22. the gaps of the Septuagint's names and of two nouns in -εύς (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763; `gapReadings`, called from `completeReadings`): χοεύς (TBESG's χοῦς N-M, the measure) and the -εῖς of a noun in -εύς in the nominative, vocative and accusative (ἱππεῖς); a mid-clause capital whose readings are all a rule's guess or Morpheus's (Μαναὴμ as Μαναήν, Σάμα as the island Σάμος, Ἀρά as the curse ἀρά) is also the name itself, in every case of both genders; a name only the listing's guess reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα) in the masculine too; Ἀχειμάας in the dative and accusative; an indeclinable name in one gender (Χαναάν the land) in the other.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { formNameCandidates, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
+import { formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -1323,6 +1324,8 @@ export function completeReadings(
       for (const n of named) candidates.push({ ...beside(n.lemma, n.morph, VIA_NAME_FOR_JUNK), source: 'form' });
       guessedName = true;
     }
+    // the readings a form's own shape is owed that no rule above gave (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763): after the junk rule, which reads the candidates as they were
+    if (parser && !guessedName) for (const g of gapReadings(candidates, form, word.ref, parser, context)) candidates.push(g);
     // a name the lexicon lists under two spellings ('Μωϋσῆς, Μωσῆς') is one lemma, whichever spelling a form rule read it under (story mw-u2w5klk.543: Μωσῆν, Μωσεῖ): the lexicon's lemma
     if (parser && candidates.some((c) => c.source === 'form')) {
       const names = twoSpellingNames(parser.ntPos);
@@ -1353,6 +1356,79 @@ export function completeReadings(
     // the readings the paradigm and the rest added to a name the rules guessed at (ᾄδω V-AMM-2S beside Ἀδαί) are as much a guess: only the name's own are listed
     return guessedName ? { ...done, candidates: done.candidates.map((c) => (c.source === 'form' || c.hidden ? c : { ...c, hidden: true as const })) } : done;
   });
+}
+
+export const VIA_EUS_PLURAL = 'a noun in -εύς: the plural in -εῖς is the nominative, the vocative and the accusative alike (TAGNT shows the one case a form has: ἱππεῖς)';
+export const VIA_MEASURE_EUS = 'a measure the Septuagint writes as a noun in -εύς (χοεύς, TBESG\'s χοῦς N-M): the noun in each case its ending has';
+export const VIA_NAME_OF_ITS_SHAPE = 'a name the rules read as another name or as a common word, or write in one gender: the form itself as the lemma, in every case of the masculine and the feminine (Μαναήμ, Σάμα, Ἰωκάβα, Ἀρά)';
+export const VIA_NAME_OTHER_GENDER = 'an indeclinable name TAGNT or TBESG has in one gender: every case of the other (Χαναάν the land, Χανάαν the man)';
+export const VIA_NAME_ACCUSATIVE = 'a Hebrew name in -ας after a vowel that Swete writes in every case with the nominative\'s letters: also the dative and the accusative (Ἀχειμάας, τὸν Ἀχειμάας)';
+/** The endings of a noun in -εύς (ἱππεύς, ἁλιεύς, χοεύς) after its stem, bare letters. */
+const EUS_ENDINGS: Endings = [
+  ['ευσ', ['NSM']], ['ευ', ['VSM']], ['εωσ', ['GSM']], ['ει', ['DSM']], ['εα', ['ASM']], ['εισ', ['NPM', 'VPM', 'APM']], ['εασ', ['APM']], ['εων', ['GPM']], ['ευσι', ['DPM']], ['ευσιν', ['DPM']],
+];
+/** The measures the Septuagint writes as a noun in -εύς that TBESG heads under the contracted lemma (χοεύς, χοεῖς 1Ki.7:24#7: TBESG's χοῦς G9753, N-M, 'a measurement of liquid'): the Septuagint's lemma, then TBESG's. NFC. */
+const MEASURES_IN_EUS: ReadonlyArray<readonly [lemma: string, headed: string]> = [['χοεύς', 'χοῦς']].map(([a, b]) => [a.normalize('NFC'), b.normalize('NFC')] as const);
+
+/**
+ * THE rule for the readings a form's own shape is owed that the listing left out (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763: a guess row had the right reading and no candidate offered it). What it adds, beside
+ * the candidates and only what the word lacks:
+ *   - a noun in -εύς in the plural: -εῖς is the nominative, the vocative and the accusative (ἱππεῖς had N-APM alone, Isa.22:7#11), and a measure TBESG heads as χοῦς N-M is the Septuagint's χοεύς in each case its ending has (`MEASURES_IN_EUS`; χοεῖς, 1Ki.7:24#7, had the adjective χοῦς);
+ *   - a name a capital mid-clause says (`context.capital`) whose readings are all a rule's guess or Morpheus's (Μαναὴμ read as Μαναήν N-GSM, Σάμα as the island Σάμος, Ἑρμὰ as Ἑρμᾶς) and whose shape is a Hebrew name's (formNameLemma) or a consonant and an α: the form as
+ *     the lemma in each case of both genders. A form Swete writes in lower case elsewhere (Ἰδού) only where a common noun of its letters is among them (ἀρά, the man Ἀρά, 1Ch.7:38#8): a quotation's first word is a particle or a verb;
+ *   - a name only the listing's own guess reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα in the feminine alone): the masculine too, and every case;
+ *   - a name in -ας after a vowel that the listing read in the genitive too (Ἀχειμάας): the dative and the accusative (τὸν Ἀχειμάας, 1Ch.6:8#10);
+ *   - an indeclinable name a `name` reading has in one gender (Χαναάν N-ASF, N-GSF: the land): every case of the other, for the man (Χανάαν, 1Ch.7:10#14).
+ * A word the junk rule took for a name (`guessedName`) is not asked: the rule's own readings are its answer.
+ */
+export function gapReadings(candidates: readonly WordCandidate[], form: string, ref: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, context: CompleteContext): WordCandidate[] {
+  const out: WordCandidate[] = [];
+  const letters = bareOf(form);
+  const has = (lemma: string, morph: string): boolean => candidates.some((c) => c.lemma === lemma && c.morph === morph) || out.some((c) => c.lemma === lemma && c.morph === morph);
+  const add = (lemma: string, morph: string, via: string, source?: 'form'): void => {
+    if (!has(lemma, morph)) out.push(source ? { ...beside(lemma, morph, via), source } : beside(lemma, morph, via));
+  };
+  // a noun in -εύς: the plural's three cases are one form
+  if (/εισ$/.test(letters)) {
+    for (const c of candidates) {
+      if (!/^N-[NAV]PM$/.test(c.morph) || !bareOf(c.lemma).endsWith('ευσ') || letters !== `${bareOf(c.lemma).slice(0, -3)}εισ`) continue;
+      for (const k of 'NAV') add(c.lemma, `N-${k}PM`, VIA_EUS_PLURAL);
+    }
+  }
+  // a measure TBESG heads as a contracted noun
+  for (const [lemma, headed] of MEASURES_IN_EUS) {
+    const stem = bareOf(lemma).slice(0, -3);
+    if (!letters.startsWith(stem) || !(parser.lexicon.get(bareOf(headed)) ?? []).some((e) => e.lemma === headed && /N-M/.test(e.pos))) continue;
+    for (const code of codesOf(EUS_ENDINGS, letters.slice(stem.length), false)) add(lemma, `N-${code}`, VIA_MEASURE_EUS);
+  }
+  if (!context.capital?.(ref) || !isCapital(form) || !/^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) || [...form.normalize('NFC')].length < 3) return out;
+  const lemma = form.normalize('NFD').replaceAll('̀', '́').normalize('NFC');
+  const own = candidates.filter((c) => c.morph.startsWith('N-') && isCapital(c.lemma) && plain(c.lemma) === plain(form));
+  const shaped = (formNameLemma(form) !== undefined && !/οι$/.test(letters)) || /[^αεηιουω]α$/.test(letters);
+  const everyCase = (via: string): void => {
+    for (const g of 'MF') for (const k of 'NGDAV') add(lemma, `N-${k}S${g}`, via, 'form');
+  };
+  // a guess of the rules or Morpheus's, never a reading the lexicon or the New Testament gives or a name's own reading the listing made
+  const guess = (c: WordCandidate): boolean => c.source === 'morpheus' || c.beside === true || (!c.source && c.via?.[0]?.startsWith('rule:') === true);
+  // (not a word with a verb among its readings: Swete's capital opens a quotation's verb, Κέχρικά, Ἀναστάσα; the junk rule above and the name rules before it read those)
+  if (candidates.some((c) => c.morph.startsWith('V-'))) return out;
+  if (shaped && own.length === 0 && candidates.length > 0 && candidates.every(guess)) {
+    const common = candidates.some((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && plain(c.lemma) === plain(form));
+    if (!context.lowerCase?.(form) || common) everyCase(VIA_NAME_OF_ITS_SHAPE);
+  } else if (shaped && own.length > 0 && own.every((c) => c.source === 'form')) {
+    everyCase(VIA_NAME_OF_ITS_SHAPE);
+  }
+  if (/[αεηοω]ασ$/.test(letters) && !LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD').replace(/ς$/, '')) && own.some((c) => c.morph === 'N-GSM' && c.source === 'form')) {
+    for (const morph of ['N-DSM', 'N-ASM']) add(lemma, morph, VIA_NAME_ACCUSATIVE, 'form');
+  }
+  // an indeclinable name in one gender
+  for (const named of new Set(candidates.filter((c) => c.source === 'name' && c.morph.startsWith('N-') && isCapital(c.lemma) && bareOf(c.lemma) === letters).map((c) => c.lemma))) {
+    const genders = new Set(candidates.filter((c) => c.lemma === named && c.morph.startsWith('N-')).map((c) => c.morph.slice(-1)));
+    if (genders.size !== 1) continue;
+    const other = genders.has('F') ? 'M' : undefined;
+    if (other) for (const k of 'NGDAV') add(named, `N-${k}S${other}`, VIA_NAME_OTHER_GENDER, 'form');
+  }
+  return out;
 }
 
 /**
