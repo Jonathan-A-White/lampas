@@ -103,23 +103,18 @@
     },
     "7": {
       "gaps": 0,
-      "model": 21,
+      "model": 16,
       "leftovers": [
         ["7:1:man", "Brenton's 'saying, Also, you, son of man,' renders Greek that begins 7:2 (Καὶ σύ, υἱὲ ἀνθρώπου)."],
         ["7:1:saying", "Brenton's 'saying, Also, you, son of man,' renders Greek that begins 7:2 (Καὶ σύ, υἱὲ ἀνθρώπου)."],
         ["7:1:son", "Brenton's 'saying, Also, you, son of man,' renders Greek that begins 7:2 (Καὶ σύ, υἱὲ ἀνθρώπου)."],
-        ["7:4:drawn", "'has drawn near' renders ἤγγικεν, which 'near' holds."],
-        ["7:4:near", "'has drawn near' renders ἤγγικεν, which the aligner paired to 'has'."],
-        ["7:5:hand", "'near at hand' renders ἐγγύθεν, which 'near' holds."],
         ["7:7:come", "'the end is come' renders no word of this verse (ἥκει is in the next)."],
-        ["7:7:judgment", "'I will send judgment' renders ἀποστελῶ, which 'send' holds."],
         ["7:9:come", "'Behold, the end is come.' renders the Greek of 7:10 (Ἰδοὺ τὸ πέρας ἥκει), not of 7:9."],
         ["7:9:end", "'Behold, the end is come.' renders the Greek of 7:10 (Ἰδοὺ τὸ πέρας ἥκει), not of 7:9."],
         ["7:11:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["7:11:pride", "'pride has sprung up' renders ἡ ὕβρις ἐξανέστηκεν, the Greek of 7:10."],
         ["7:11:sprung", "'pride has sprung up' renders ἡ ὕβρις ἐξανέστηκεν, the Greek of 7:10."],
         ["7:13:hope", "'the eye of hope to his life' renders ἐν ὀφθαλμῷ ζωῆς αὐτοῦ; 'hope' is Brenton's gloss."],
-        ["7:14:together", "'all together' renders τὰ σύμπαντα, which 'all' holds."],
         ["7:16:rest", "'all the rest' renders πάντας; 'rest' is Brenton's gloss."],
         ["7:21:prey", "'to make them a prey' renders τοῦ διαρπάσαι αὐτά, held by 'make' and 'them'."],
         ["7:22:away", "'turn away my face' renders ἀποστρέψω τὸ πρόσωπόν μου, held by 'turn' and 'face'."],
@@ -130,33 +125,27 @@
     },
     "8": {
       "gaps": 0,
-      "model": 15,
+      "model": 11,
       "leftovers": [
-        ["8:1:came", "'it came to pass' renders ἐγένετο, which 'to' holds."],
         ["8:1:day", "'the fifth day of the month' renders πέμπτῃ τοῦ μηνός; the Greek has no word for 'day'."],
-        ["8:1:pass", "'it came to pass' renders ἐγένετο, which 'to' holds."],
         ["8:3:crown", "'the crown of my head' renders τῆς κορυφῆς μου; 'crown' is the Greek's κορυφῆς (held by 'head')."],
         ["8:3:forth", "'forth' completes a verb ('send forth', 'go forth', 'stretched forth') whose Greek (ἐξαποστέλλω, ἔξελθε, ἐξέτεινεν) is on the verb's first word."],
         ["8:5:north", "'the north' renders βορρᾶν/βορρᾶ, which the aligner paired to the article 'the' before it."],
         ["8:5:north", "'the north' renders βορρᾶν/βορρᾶ, which the aligner paired to the article 'the' before it."],
         ["8:5:north", "'the north' renders βορρᾶν/βορρᾶ, which the aligner paired to the article 'the' before it."],
-        ["8:11:went", "'went up' renders ἀνέβαινεν, which 'up' holds."],
         ["8:12:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["8:14:north", "'the north' renders βορρᾶν, which the aligner paired to the article 'the' before it."],
         ["8:15:evil", "'evil practices' renders ἐπιτηδεύματα; 'evil' is Brenton's gloss."],
         ["8:16:turned", "'their faces turned the opposite way' renders τὰ πρόσωπα αὐτῶν ἀπέναντι, held by 'faces' and 'opposite'."],
-        ["8:16:way", "'their faces turned the opposite way' renders τὰ πρόσωπα αὐτῶν ἀπέναντι, held by 'faces' and 'opposite'."],
-        ["8:17:thing", "'a little thing' renders μικρά, which 'little' holds."]
+        ["8:16:way", "'their faces turned the opposite way' renders τὰ πρόσωπα αὐτῶν ἀπέναντι, held by 'faces' and 'opposite'."]
       ]
     },
     "9": {
       "gaps": 0,
-      "model": 7,
+      "model": 5,
       "leftovers": [
-        ["9:1:drawn", "'has drawn near' renders ἤγγικεν, which 'near' holds."],
         ["9:2:near", "'near' renders ἐχόμενος (or ἤγγικεν), which the aligner paired to a neighbouring English word."],
         ["9:2:one", "'each one's axe' renders ἑκάστου πέλυξ, held by 'each' and 'axe'."],
-        ["9:4:go", "'Go through the midst' renders Δίελθε, which 'through' holds."],
         ["9:5:first", "'to the first in my hearing' renders τούτοις ... ἀκούοντός μου; 'first' is Brenton's addition."],
         ["9:6:go", "'go you not near' renders μὴ ἐγγίσητε, held by 'not' and 'near'."],
         ["9:9:great", "'exceedingly great' renders σφόδρα σφόδρα, held by 'very' and 'exceedingly'."]
@@ -164,15 +153,12 @@
     },
     "10": {
       "gaps": 0,
-      "model": 11,
+      "model": 8,
       "leftovers": [
         ["10:2:long", "'the long robe' renders τὴν στολήν, held by 'robe'."],
         ["10:3:hand", "'on the right hand' renders ἐκ δεξιῶν, held by 'right'."],
-        ["10:6:came", "'it came to pass' renders ἐγένετο, which 'to' holds."],
-        ["10:6:pass", "'it came to pass' renders ἐγένετο, which 'to' holds."],
         ["10:7:forth", "'stretched forth his hand' renders ἐξέτεινεν τὴν χεῖρα, held by 'stretched' and 'hand'."],
         ["10:7:thereof", "'took thereof' renders ἔλαβεν; 'thereof' is Brenton's addition."],
-        ["10:7:went", "'went out' renders ἐξῆλθεν, which 'out' holds."],
         ["10:16:close", "'close to them' renders ἐχόμενοι αὐτῶν, held by 'were' and 'them'."],
         ["10:19:sight", "'in my sight' renders ἐνώπιον ἐμοῦ, held by 'my'."],
         ["10:20:creature", "'creature' is the second word of 'living creature'; ζῷον is on 'living'."],
