@@ -25,6 +25,11 @@ Morpheus mapping: 11.
 | 1 Chronicles 17 | 27 | 586 | 451 | 77.0% | 53.4% | — |
 | 1 Chronicles 18 | 17 | 351 | 255 | 72.6% | 53.6% | — |
 | 1 Chronicles 19 | 19 | 472 | 366 | 77.5% | 53.2% | — |
+| 1 Chronicles 20 | 8 | 219 | 183 | 83.6% | 58.9% | — |
+| 1 Chronicles 21 | 30 | 722 | 570 | 78.9% | 55.7% | — |
+| 1 Chronicles 22 | 19 | 467 | 381 | 81.6% | 56.5% | — |
+| 1 Chronicles 23 | 32 | 513 | 423 | 82.5% | 54.8% | — |
+| 1 Chronicles 24 | 31 | 428 | 323 | 75.5% | 52.3% | — |
 | 1 Chronicles 25 | 31 | 456 | 375 | 82.2% | 45.0% | — |
 | 1 Chronicles 26 | 32 | 583 | 448 | 76.8% | 48.0% | — |
 | 1 Chronicles 27 | 34 | 682 | 502 | 73.6% | 40.9% | — |
@@ -32,4 +37,4 @@ Morpheus mapping: 11.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Chronicles | 749 | 12,222 | 9,856 | 80.6% | 55.7% | — |
+| 1 Chronicles | 869 | 14,571 | 11,736 | 80.5% | 55.6% | — |
