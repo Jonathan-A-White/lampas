@@ -3,6 +3,7 @@
 // every other text's verses are numbered as Lampas numbers them. The dock's sequence is the passage's: a passage verse with no partner gets a `missing` row at its place, so nothing is ever blank, and a dock
 // verse with no Lampas number (an Addition, a Psalm's extra title) is drawn with its own number alone, where the dock's order puts it.
 import type { Chapter, Verse } from '../../data/chapter';
+import type { ReadingLayout } from '../../layout/layouts';
 import { lampasNumber } from '../septuagint';
 
 /** A row of the dock: a verse of its text, or the place of a passage verse the text lacks. */
@@ -42,3 +43,50 @@ export function pairVerses(passage: readonly number[], dock: readonly Verse[], b
 
 /** The Lampas verse number each verse of a chapter is known by, in the chapter's order: the passage's list for `pairVerses`. A Septuagint passage's verses with no Lampas verse have none and are left out. */
 export const passageNumbers = (chapter: Pick<Chapter, 'edition' | 'verses'>): number[] => chapter.verses.flatMap((verse) => (verse.ref === 'none' ? [] : [lampasNumber(chapter, verse)]));
+
+/** What the passage's chapter says at one Lampas verse: the section heading that stands there and whether an MSB paragraph starts there. */
+export interface PassageMark {
+  h?: string;
+  p: boolean;
+}
+/** The marks of the passage's chapter by Lampas's verse number: the dock sets its text in the passage's own paragraphs and under the passage's own headings (mw-fnvjof.17.407). */
+export type PassageMarks = ReadonlyMap<number, PassageMark>;
+
+/** The marks of `chapter` (the passage's), at each verse's Lampas number; a Septuagint verse with no Lampas verse has none. A verse's own heading wins where two verses answer one Lampas verse. */
+export function passageMarks(chapter: Pick<Chapter, 'edition' | 'verses'>): Map<number, PassageMark> {
+  const marks = new Map<number, PassageMark>();
+  for (const verse of chapter.verses) {
+    if (verse.ref === 'none') continue;
+    const at = lampasNumber(chapter, verse);
+    const held = marks.get(at);
+    marks.set(at, { h: held?.h ?? verse.h, p: (held?.p ?? false) || verse.p === 1 });
+  }
+  return marks;
+}
+
+/** A block of the dock: the rows drawn together (a paragraph of verses, a verse alone, a missing row alone) and the section heading that stands above it. */
+export interface DockBlock {
+  heading?: string;
+  rows: DockRow[];
+}
+
+/**
+ * The dock's rows cut into blocks, as the Reader cuts the passage's (blocksOf, src/layout/layouts.ts): a verse with a heading always starts a block, so does a paragraph start, and under `verse` every
+ * verse is a block of its own; a missing row is a block of its own (it is a muted line, never run on with a verse). With `marks` (the passage's chapter) the headings and paragraph starts are the passage's, at the
+ * Lampas verse a row answers (the first heading of the verses it answers, so a Septuagint verse that answers two stands under the heading of either); without them (the dock in another chapter than the
+ * passage) each verse's own `h` and `p` are used.
+ */
+export function dockBlocks(rows: readonly DockRow[], book: string, chapter: number, layout: ReadingLayout, marks?: PassageMarks): DockBlock[] {
+  const blocks: DockBlock[] = [];
+  rows.forEach((row, index) => {
+    const answers = row.kind === 'missing' ? [row.lampas] : lampasOfDockVerse(row.verse, book, chapter);
+    const own = row.kind === 'verse' ? row.verse : null;
+    const heading = marks ? answers.map((n) => marks.get(n)?.h).find((h) => h !== undefined) : own?.h;
+    const paragraph = marks ? answers.some((n) => marks.get(n)?.p) : own?.p === 1;
+    const previous = rows[index - 1];
+    const starts = index === 0 || heading !== undefined || row.kind === 'missing' || previous.kind === 'missing' || layout === 'verse' || paragraph;
+    if (starts) blocks.push({ ...(heading === undefined ? {} : { heading }), rows: [row] });
+    else blocks[blocks.length - 1].rows.push(row);
+  });
+  return blocks;
+}

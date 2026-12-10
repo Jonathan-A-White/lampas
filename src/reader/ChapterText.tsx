@@ -13,6 +13,7 @@ import { VerseNumber, VerseText, type VerseProps } from './VerseText';
 import { isOrdered, rowAttrs } from './sourceText';
 import { isPoetryShown } from './poetryText';
 import { septuagintNumber } from './septuagint';
+import { raisedNumberClass, wideNumber } from './raisedNumber';
 import { useShownNumber } from './verseNumbering';
 import { NO_SELECT, useLongPress } from '../ui/longPress';
 import type { ChosenUnit } from './chosenReading';
@@ -103,8 +104,7 @@ export function ParagraphView({ verses, view, source = 'grc', septuagint, gaps, 
   return (
     <p data-paragraph {...rowAttrs(view, source, isOrdered(woven))} className={`mb-2 break-words px-2 leading-(--lp-leading) ${textClass(view, source)}`}>
       {verses.map((verse, i) => {
-        // a label with the Greek number beside it ('1 (22:1)') or a range ('15-16', a row englishRows folded: mw-u2w5klk.329) is wider than the 44 px box the -mx-3 pull-in is made for (a bare number leaves slack on each side): pulled in, the verse's words would start under it (mw-u2w5klk.279)
-        const wide = septuagint !== undefined && (septuagintNumber(verse, septuagint).greek !== undefined || verse.through !== undefined);
+        const wide = wideNumber(verse, septuagint);
         // a verse the table sets as poetry is drawn in its lines (mw-5r3p30.1164): its number stands at the start of its first line and the play button at the end of its last
         const poetic = isPoetryShown(verse, view, woven[i]);
         const number = (
@@ -115,7 +115,7 @@ export function ParagraphView({ verses, view, source = 'grc', septuagint, gaps, 
             selected={selected === verse.n}
             onSelect={() => onSelect(verse.n)}
             onCopy={onCopy ? () => onCopy(verse.n) : undefined}
-            className={`${wide ? `${verse.through !== undefined ? 'me-2 px-2' : 'me-1 px-1'} whitespace-nowrap` : '-mx-3'} inline-block min-h-(--lp-tap) min-w-(--lp-tap) text-center align-baseline font-sans leading-(--lp-tap)`}
+            className={raisedNumberClass(wide, verse.through !== undefined)}
           >
             <sup className="text-xs font-semibold text-muted">
               <ShownNumber verse={verse} septuagint={septuagint} />

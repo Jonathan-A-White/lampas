@@ -27,7 +27,7 @@ import { SplitChooser } from './reader/split/SplitChooser';
 import { useDockedText } from './reader/split/useDockedText';
 import { OWN_NUMBERS, topVerse, useLinkedScroll, type PassageNumbers } from './reader/split/useLinkedScroll';
 import { noTextFor, splitTextNamed } from './reader/split/splitTexts';
-import { passageNumbers } from './reader/split/splitPairing';
+import { passageMarks, passageNumbers } from './reader/split/splitPairing';
 import { openMaps } from './maps/openMaps';
 import { MapDockBody } from './maps/MapDock';
 import { LAYOUT as TIMELINE } from './timeline/design';
@@ -658,6 +658,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     };
   }, [chapter, septuagint]);
   const passageVerses = useMemo(() => (chapter ? passageNumbers(chapter) : []), [chapter]);
+  // the passage's own headings and paragraph starts, by Lampas's verse: the dock's text is set under and in them (mw-fnvjof.17.407)
+  const dockMarks = useMemo(() => (chapter ? passageMarks(chapter) : undefined), [chapter]);
   // A verse chip of the timeline's card (mw-fnvjof.17.317.3, src/timeline/EventCard.tsx) moves the text by the Reader's own way to a verse, as Choose a book's Go to does: a verse of the open
   // chapter is brought to the top of the reading box; another chapter or book opens as a new Back step with the verse there, and the strip follows to that chapter's time (src/timeline/follow.ts).
   const timelineVerse = useCallback(
@@ -893,6 +895,9 @@ function ReaderBody({ open }: { open: OpenChapter }) {
                 passage={apart ? NO_VERSES : passageVerses}
                 onLook={(lookup, at) => setLinked({ chapter: at, lookup })}
                 onNumber={apart ? undefined : (n) => showVerse(numbers.fromLampas(n) ?? n)}
+                layout={layout}
+                headings={headings}
+                marks={apart ? undefined : dockMarks}
               />
             ) : textDocked?.status === 'failed' ? (
               <p role="status" className="px-4 py-3 text-base text-muted">
