@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 394,014 words of the shipped chapters, 1049 distinct parsing codes (119 of the gaps below are in no chapter of the New Testament).
 * **269 codes have a table but no cell for the form** (4,040 words), 93 have a cell in another table than the one the word sheet shows (10,780 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (100,702 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 3803 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 3804 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -590,7 +590,7 @@ None.
 | Δαρεῖος | 13 | Δαρεῖος (Δαρεῖος) Dan 6:1 |
 | Θαρσείς | 13 | Θαρσείς, (Θαρσείς) 1ch 1:7 |
 
-…and 3653 more.
+…and 3654 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
@@ -599,12 +599,12 @@ Only the ideas that say which form a word is (a case, a gender, a number, a pers
 | Idea | Words | Codes | Tables | In a Reading lesson | In the New Testament |
 | --- | ---: | ---: | ---: | --- | --- |
 | number-singular | 211,126 | 556 | 19 | no | yes |
-| gender-masculine | 112,971 | 266 | 9 | no | yes |
+| gender-masculine | 112,973 | 266 | 9 | no | yes |
 | number-plural | 76,006 | 472 | 19 | no | yes |
 | case-genitive | 70,158 | 145 | 9 | no | yes |
 | case-accusative | 69,481 | 163 | 8 | no | yes |
 | case-nominative | 62,094 | 179 | 9 | no | yes |
-| gender-feminine | 60,641 | 184 | 9 | no | yes |
+| gender-feminine | 60,639 | 184 | 9 | no | yes |
 | voice-active | 44,692 | 211 | 11 | no | yes |
 | gender-neuter | 43,924 | 177 | 9 | no | yes |
 | mood-indicative | 42,561 | 193 | 9 | no | yes |
