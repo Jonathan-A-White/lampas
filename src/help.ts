@@ -100,8 +100,8 @@ export const HELP_PAGES: HelpPage[] = [
     title: 'Memorize',
     line: 'Learn a verse by heart.',
     body: [
-      'A Memorize button on a verse, a passage or a row of a verse list puts it on the schedule, in English or in the language of the verse your dials allow. Memorize, in Tools beside Verse lists, shows Due today with Start, and Your verses with the step each is on. With the Septuagint on (see Greek and Hebrew), an Old Testament verse is learned in Swete’s Greek.',
-      'In a session, hold the bar to say the verse, or Type it. A verse list holds references you save; it has Play, Play all and Memorize this list. Tick Follow along beside Play all and the Reader opens at the passage being read, highlights the verse as it is read, and moves to the next passage (and book) by itself; Pause, Resume and Stop are on the speaking bar over the Reader. Untick it, or open another chapter yourself, and the reading goes on without taking you anywhere. Today has a Memorize piece too (Settings > Daily > Memorize).',
+      'A Memorize button on a verse, a passage or a row of a verse list puts it on the schedule, in English or in the language of the verse your dials allow. Memorize, in Tools, shows Due today with Start, and Your verses with the step each is on. With the Septuagint on (see Greek and Hebrew), an Old Testament verse is learned in Swete’s Greek.',
+      'In a session, hold the bar to say the verse, or Type it. Tick Follow along by a list’s Play all and the Reader goes to each passage as it is read, and on to the next book; Pause, Resume and Stop stay on screen.',
     ],
   },
   {
