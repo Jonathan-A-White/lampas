@@ -116,7 +116,7 @@ export function ShareReferences({ text, picture, retry }: { text?: string; pictu
         ))}
       </div>
       <SaveAsList refs={listed.map(canonicalOf)} text={text} />
-      <PlayAll refs={listed} />
+      <PlayAll refs={listed} followable={false} />
       {order === 'page' ? (
         <ul className="space-y-2">
           {listed.map((r) => (

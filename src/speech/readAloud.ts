@@ -91,6 +91,9 @@ export function planOf(verses: Verse[], view: ReaderView, woven: (WovenVerse | n
   return verses.map((v, i) => ({ n: v.n, runs: runsOf(v, view, woven?.[i] ?? null, source), heading: Boolean(v.h) }));
 }
 
+/** The key of the Listen the passage player's readings are (passagePlayer.ts): a list's Play all, a reference card's Play. */
+export const PASSAGE_LISTEN = 'passage-player';
+
 export type ReadingStatus = 'idle' | 'reading' | 'paused';
 
 export interface ReadingState {
@@ -823,7 +826,8 @@ export function stopReading(): void {
 /** The chapter is shown differently now (the view or the weave changed): the verses still to be read follow it, from the
  * next verse on (the one being spoken is finished as it began). */
 export function updatePlan(next: PlanVerse[]): void {
-  if (state.status !== 'idle' && state.answer === null) queued = next;
+  // the passage player's reading (Follow along) is of the verses of its reference, not the Reader's whole chapter: its plan is not replaced
+  if (state.status !== 'idle' && state.answer === null && state.listen !== PASSAGE_LISTEN) queued = next;
 }
 
 /** Reads a Bible talk answer aloud (`id` names it), its Greek words in Greek and the rest in English. It takes the speech
