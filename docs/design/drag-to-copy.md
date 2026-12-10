@@ -17,6 +17,30 @@ Contents: [The gesture](#the-gesture) · [What he sees](#what-he-sees-while-drag
 [Left out](#what-is-left-out) · [Lego pieces](#lego-pieces) · [Other holds](#the-other-places-a-hold-copies) ·
 [Where it is proven](#where-it-is-proven)
 
+<!-- toc -->
+
+- [The gesture](#the-gesture)
+- [What he sees while dragging](#what-he-sees-while-dragging)
+- [The scroll at the edge](#the-scroll-at-the-edge)
+- [Into the next or previous chapter](#into-the-next-or-previous-chapter)
+- [Letting go](#letting-go)
+- [The Weave, the Hebrew and the Greek views](#the-weave-the-hebrew-and-the-greek-views)
+- [One hand and two](#one-hand-and-two)
+- [Accessibility: a way without dragging](#accessibility-a-way-without-dragging)
+- [What is left out](#what-is-left-out)
+- [Lego pieces](#lego-pieces)
+  - [`rangeBetween` — the range](#rangebetween--the-range)
+  - [`createHold` — hold or scroll](#createhold--hold-or-scroll)
+  - [`edgeSpeed` and `createEdgeScroller` — the scroll at the edge](#edgespeed-and-createedgescroller--the-scroll-at-the-edge)
+  - [`itemAt`, `orderOf`, `markItems` — the items on the page](#itemat-orderof-markitems--the-items-on-the-page)
+  - [`bindHold` — the hold on a page](#bindhold--the-hold-on-a-page)
+  - [`bindDragSelect` and `useDragSelect` — all of it](#binddragselect-and-usedragselect--all-of-it)
+  - [What stays in Lampas](#what-stays-in-lampas)
+- [The other places a hold copies](#the-other-places-a-hold-copies)
+- [Where it is proven](#where-it-is-proven)
+
+<!-- /toc -->
+
 ## The gesture
 
 Nothing he already does changes. A hold on a verse number is still half a second with the finger inside
