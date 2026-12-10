@@ -29,8 +29,8 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 0.7% | 0.6 | 3.0% of 329 | 63 / 21 / 78 | all | SHIPPABLE |
 | Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.5% | 0 | 0.4% | 0.3 | 0.8% of 253 | 39 / 7 / 36 | all | SHIPPABLE |
 | Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.4% | 26.9% | 0 | 0.5% | 0.2 | 4.5% of 337 | 23 / 11 / 81 | all | SHIPPABLE |
-| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.0% | 21.6% | 0 | 0.8% | 0.5 | 3.3% of 242 | 76 / 24 / 72 | all | SHIPPABLE |
-| Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 1.4% | 0.3 | 7.0% of 186 | 119 / 15 / 80 | all | SHIPPABLE |
+| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.1% | 21.5% | 0 | 0.7% | 0.5 | 3.3% of 242 | 76 / 24 / 66 | all | SHIPPABLE |
+| Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 1.4% | 0.3 | 7.0% of 186 | 119 / 15 / 79 | all | SHIPPABLE |
 | Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.4% | 0.1 | 8.6% of 187 | 7 / 5 / 58 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.6% | 1.0 | 0.0% of 25 | 2 / 2 / 8 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.7% | 25.2% | 0 | 0.3% | 0.4 | 7.9% of 253 | 0 / 6 / 59 | all | SHIPPABLE |
@@ -40,7 +40,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 31.7% | 191 | 0.7% | 0.2 | — | 0 / 17 / 94 | 1-15, 17-28 of 29 | NOT: pending: 191 |
 | 2 Chronicles (2Ch) | 21,059 | 65.3% | 3.8% | 6.6% | 6.2% | 3,800 | 0.1% | 0.5 | — | 0 / 1 / 23 | 1-5, 10-16 of 36 | NOT: pending: 3800 |
 | Ezra (Ezr) | 5,332 | 61.3% | 3.2% | 6.9% | 0.0% | 1,527 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1527 |
-| Nehemiah (Neh) | 7,336 | 64.3% | 4.2% | 5.6% | 0.0% | 1,896 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1896 |
+| Nehemiah (Neh) | 7,336 | 64.3% | 4.2% | 5.7% | 0.0% | 1,894 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1894 |
 | Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 0.0% | 1,516 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 1516 |
 | Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | 2.6% of 193 | 10 / 7 / 53 | all | SHIPPABLE |
 | Psalms (Psa) | 34,615 | 65.2% | 4.8% | 5.4% | 24.6% | 1 | 0.8% | 0.4 | 3.5% of 426 | 99 / 39 / 142 | 1-104, 106-151 of 151 | NOT: pending: 1 |
