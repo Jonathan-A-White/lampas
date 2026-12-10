@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.585
+_2026-12-10_
+- Fixed: the Timeline now starts at Creation, 4004 BC, instead of running thousands of years before it, and it cannot be dragged or zoomed out past it.
+- Fixed: The second text beside the passage now has the same small verse numbers, section headings and paragraph or verse-by-verse layout as the passage.
+
 ## 0.7.580
 _2026-12-09_
 - Fixed: the tutor can now take you to a chapter from a talk you started by sharing a photo, from Conversations and from the welcome, and when it cannot open a place it says why.
