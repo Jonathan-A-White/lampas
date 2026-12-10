@@ -386,3 +386,85 @@ describe('a comparative or a superlative is offered under its positive and under
     expect(empty.some((c) => /^A-/.test(c.morph))).toBe(false);
   });
 });
+
+// The noun and adjective listing's wrong lemma, missing gender and junk A- readings (story mw-u2w5klk.699, a fold of .693, .695, .696 and .697; scripts/lxx/complete.ts `madeUp`'s noun-not-adjective judge,
+// `adjectiveReadings`, SEPTUAGINT_MASCULINE and OTHER_CASE_LEMMAS)
+describe('the noun listing: a noun of its own stem, a gender the Septuagint has, a name\'s case, no adjective for a noun (mw-u2w5klk.699)', () => {
+  const lexicon = readTbesg(
+    [
+      'G5438\tG5438 =\tG5438\tφυλακή\tphulakē\tG:N-F\tguard',
+      'G0257\tG0257 =\tG0257\tἅλων\thalōn\tG:N-F\tthreshing-floor',
+      'G0248\tG0248 =\tG0248\tμαδάω\tmadaō\tG:V\tto pluck',
+      'G1655\tG1655 =\tG1655\tἐλεήμων\teleēmōn\tG:A\tmerciful',
+    ].join('\n'),
+  );
+  const parser = { lexicon, ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support: 1, share: 1, via: ['rule: an ending'], ...extra });
+  /** the rules' reading of a form that is its own stem: no ending on either side (`rule: μαδων- as μαδων-`), as the listing of the book has them */
+  const stem = (form: string, lemma: string, morph: string, support: number): WordCandidate => cand(lemma, morph, { support, via: [`rule: ${form}- as ${form}- (${support} lemmas)`] });
+  const morpheus = (lemma: string, morph: string): WordCandidate => cand(lemma, morph, { support: 0, share: 0, via: ['Morpheus: the second method, a build tool'], source: 'morpheus', beside: true });
+  const listed = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: [] };
+    return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const has = (got: string[], ...wanted: string[]): void => expect(got).toEqual(expect.arrayContaining(wanted.map(nfc)));
+
+  it('lists φύλαξ, the guard, beside φυλακή, the guarding: 2Sa.22:3#4 φύλαξ is N-NSM (mw-u2w5klk.693)', () => {
+    const got = listed('φύλαξ', [cand('φυλακή', 'N-NSF', { analogy: true }), morpheus('φύλαξ', 'N-NSM'), morpheus('φύλαξ', 'N-VSM')]);
+    has(got, 'φύλαξ N-NSM', 'φύλαξ N-VSM', 'φυλακή N-NSF');
+  });
+
+  it('keeps ἀνατολάς beside ἀνατολή a second ending of one stem, hidden: only a stem\'s own ending makes a sibling', () => {
+    const east = readTbesg('G0395\tG0395 =\tG0395\tἀνατολή\tanatolē\tG:N-F\tthe east');
+    const word: PendingWord = { ref: 'x#1', candidates: [cand('ἀνατολή', 'N-APF'), morpheus('ἀνατολάς', 'N-NSF')], notes: [] };
+    const got = completeReadings([word], () => nfc('ἀνατολάς'), undefined, { lexicon: east, ntPos: new Map<string, Set<string>>() })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+    expect(got).not.toContain(nfc('ἀνατολάς N-NSF'));
+  });
+
+  it('offers ἅλων the masculine the Septuagint writes: 2Sa.24:21#23 ἅλωνα is N-ASM beside the lexicon\'s N-ASF, and ἅλωνος the genitive (mw-u2w5klk.695)', () => {
+    has(listed('ἅλωνα', [cand('ἅλων', 'N-ASF')]), 'ἅλων N-ASM', 'ἅλων N-ASF');
+    has(listed('ἅλωνος', [cand('ἅλων', 'N-GSF')]), 'ἅλων N-GSM', 'ἅλων N-GSF');
+  });
+
+  it('lists the name Ἀριήλ with its capital and accent: 2Sa.23:20#17 Ἀριὴλ is Ἀριήλ N-GSM beside αριήλ (mw-u2w5klk.695)', () => {
+    const got = listed('Ἀριὴλ', [cand('αριήλ', 'N-GSM'), cand('αριήλ', 'N-NSM')]);
+    has(got, 'Ἀριήλ N-GSM', 'Ἀριήλ N-NSM');
+    // a lower-case form is no capital's
+    expect(listed('ἀριὴλ', [cand('αριήλ', 'N-GSM')])).not.toContain(nfc('Ἀριήλ N-GSM'));
+  });
+
+  it('gives a compound in -ων its feminine: Tob.14:9#11 φιλελεήμων is A-NSF as well as A-NSM, among the rules\' readings too (mw-u2w5klk.696)', () => {
+    has(listed('φιλελεήμων', [cand('φιλελεήμων', 'A-NSM')]), 'φιλελεήμων A-NSM', 'φιλελεήμων A-NSF');
+    // the form is its own stem: the rules' dozens of readings are cut to a few, and the feminine stays with the masculine
+    const form = 'φιλελεημων';
+    const rules = [['N-NSM', 429], ['N-NSF', 389], ['A-NSM', 239], ['N-ASN', 233], ['N-NSN', 165], ['N-ASM', 43], ['A-NSF', 40], ['N-VSM', 20]] as const;
+    const got = listed('φιλελεήμων', rules.map(([morph, support]) => stem(form, 'φιλελεήμων', morph, support)));
+    has(got, 'φιλελεήμων A-NSM', 'φιλελεήμων A-NSF');
+    expect(got.length).toBeLessThanOrEqual(6);
+  });
+
+  it('lists no A- reading of a noun in -της: 1Es.5:41#25 ψάλται is ψάλτης N-NPM, not A-NPM (mw-u2w5klk.697)', () => {
+    const got = listed('ψάλται', [stem('ψαλτ', 'ψάλτης', 'N-NPM', 45), cand('ψαλτός', 'A-NPF'), cand('ψάλτης', 'N-VPM'), cand('ψάλτης', 'A-NPM')]);
+    has(got, 'ψάλτης N-NPM');
+    expect(got.filter((r) => r.startsWith(nfc('ψάλτης A-')))).toEqual([]);
+    // the same of a compound
+    expect(listed('ἱεροψάλται', [cand('ἱεροψάλτης', 'N-NPM'), cand('ἱεροψάλτης', 'A-NPM')]).filter((r) => r.startsWith(nfc('ἱεροψάλτης A-')))).toEqual([]);
+  });
+
+  it('keeps an adjective in -της the lexicon heads as one: ἀκρατής stays A-', () => {
+    const lex = readTbesg('G0193\tG0193 =\tG0193\tἀκρατής\takratēs\tG:A\tintemperate');
+    const word: PendingWord = { ref: 'x#1', candidates: [cand('ἀκρατής', 'N-NSM'), cand('ἀκρατής', 'A-NSM')], notes: [] };
+    const got = completeReadings([word], () => nfc('ἀκρατής'), undefined, { lexicon: lex, ntPos: new Map<string, Set<string>>() })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+    has(got, 'ἀκρατής A-NSM');
+  });
+
+  it('lists no A- reading of a name or a word that is a participle in -ων: Eze.27:12#1 Καρχηδόνιοι, Eze.29:18#20 μαδῶν (mw-u2w5klk.697)', () => {
+    const city = listed('Καρχηδόνιοι', [morpheus('Καρχηδόνιος', 'A-NPM'), morpheus('Καρχηδών', 'A-NPM'), morpheus('Καρχηδών', 'A-VPM')]);
+    has(city, 'Καρχηδόνιος A-NPM');
+    expect(city.filter((r) => r.startsWith(nfc('Καρχηδών A-')))).toEqual([]);
+    const form = 'μαδων';
+    const bald = listed('μαδῶν', [stem(form, 'μαδών', 'N-NSM', 429), stem(form, 'μαδών', 'N-NSF', 389), stem(form, 'μαδών', 'A-NSM', 239), stem(form, 'μαδών', 'A-NSF', 40), cand('μαδάω', 'V-PAP-NSM', { via: ['rule: μαδ-ων as μαδ-αω (15 lemmas)'] })]);
+    has(bald, 'μαδάω V-PAP-NSM');
+    expect(bald.filter((r) => r.startsWith(nfc('μαδών A-')))).toEqual([]);
+  });
+});

@@ -213,7 +213,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.22:1#26	N-GSM	Σαούλ		0.80	
 2Sa.22:2#3	N-NSF	ᾠδή		0.80	
 2Sa.22:2#8	N-VSN	ὀχύρωμα	unsure	0.50	model: unsure
-2Sa.22:3#4	N-NSM	φύλαξ	guess	0.40	guess: marked by the model
+2Sa.22:3#4	N-NSM	φύλαξ		0.80	
 2Sa.22:3#10	P-DSM	αὐτός		0.80	
 2Sa.22:3#11	N-NSM	ὑπερασπιστής		0.80	
 2Sa.22:3#14	N-NSN	κέρας		0.80	
@@ -344,8 +344,8 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.22:45#3	V-ADI-3P	ψεύδομαι		0.80	
 2Sa.22:46#3	V-2FPI-3P	ἀπορρίπτω		0.80	
 2Sa.22:46#9	P-GPM	αὐτός		0.80	
-2Sa.22:47#6	N-NSM	φύλαξ	guess	0.40	guess: marked by the model
-2Sa.22:47#14	N-NSM	φύλαξ	guess	0.40	guess: marked by the model
+2Sa.22:47#6	N-NSM	φύλαξ		0.80	
+2Sa.22:47#14	N-NSM	φύλαξ		0.80	
 2Sa.22:48#5	N-APF	ἐκδίκησις		0.80	
 2Sa.22:49#9	T-GPM	ὁ		0.80	
 2Sa.22:49#10	V-PMP-GPM	ἐπεγείρω	unsure	0.50	model: unsure
@@ -371,7 +371,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.23:2#1	N-NSN	πνεῦμα		0.80	
 2Sa.23:2#9	P-GSM	αὐτός		0.80	
 2Sa.23:3#4	N-GSM	Ἰσραήλ		0.80	
-2Sa.23:3#7	N-NSM	φύλαξ	guess	0.40	guess: marked by the model
+2Sa.23:3#7	N-NSM	φύλαξ		0.80	
 2Sa.23:3#9	N-GSM	Ἰσραήλ		0.80	
 2Sa.23:3#15	V-AAS-2P	κραταιόω		0.80	
 2Sa.23:3#17	N-GSM	Χριστός		0.80	
@@ -508,7 +508,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.23:20#4	N-GSM	Ἰωδᾶε		0.80	
 2Sa.23:20#7	A-NSM	πολλοστός		0.80	
 2Sa.23:20#10	N-GSF	Καβεσεήλ		0.80	
-2Sa.23:20#17	N-GSM	αριήλ		0.80	
+2Sa.23:20#17	N-GSM	Ἀριήλ		0.80	
 2Sa.23:20#18	T-GSM	ὁ		0.80	
 2Sa.23:20#19	N-GSM	Μωάβ		0.80	
 2Sa.23:20#28	A-DSN	μέσος		0.80	
@@ -743,7 +743,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.24:21#18	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.24:21#19	V-ADN	κτάομαι		0.80	
 2Sa.24:21#22	T-ASM	ὁ		0.80	
-2Sa.24:21#23	N-ASF	ἅλων	unsure	0.50	model: unsure
+2Sa.24:21#23	N-ASM	ἅλων		0.80	
 2Sa.24:21#26	N-ASN	θυσιαστήριον		0.80	
 2Sa.24:21#30	V-API-3S	συνέχω		0.80	
 2Sa.24:22#3	N-NSM	Ὀρνά		0.80	
@@ -769,7 +769,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.24:24#25	ADV	δωρεάν		0.80	
 2Sa.24:24#28	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.24:24#29	T-ASM	ὁ		0.80	
-2Sa.24:24#30	N-ASF	ἅλων	unsure	0.50	model: unsure
+2Sa.24:24#30	N-ASM	ἅλων		0.80	
 2Sa.24:25#4	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.24:25#5	N-ASN	θυσιαστήριον		0.80	
 2Sa.24:25#9	N-APF	ὁλοκαύτωσις		0.80	

@@ -34,7 +34,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.4% | 0.1 | 8.6% of 187 | 7 / 5 / 58 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.6% | 1.0 | 0.0% of 25 | 2 / 2 / 8 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.7% | 25.2% | 0 | 0.3% | 0.4 | 7.9% of 253 | 0 / 6 / 59 | all | SHIPPABLE |
-| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.3% | 0.2 | 4.6% of 219 | 5 / 5 / 35 | all | SHIPPABLE |
+| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.2% | 0.2 | 4.6% of 219 | 1 / 5 / 35 | all | SHIPPABLE |
 | 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 25.3% | 0 | 0.5% | 0.3 | 3.5% of 259 | 5 / 2 / 105 | all | SHIPPABLE |
 | 2 Kings (2Ki) | 18,618 | 65.7% | 3.6% | 5.9% | 24.8% | 0 | 0.6% | 0.1 | 6.5% of 231 | 0 / 6 / 100 | 1, 3-25 of 25 | SHIPPABLE |
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 32.8% | 0 | 0.7% | 0.2 | — | 0 / 17 / 97 | 1-15, 17-29 of 29 | SHIPPABLE |
