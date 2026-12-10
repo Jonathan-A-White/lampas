@@ -469,6 +469,19 @@ html {
   }
 }
 
+/* The range a hold or a drag to copy holds (src/copy/useCopyDrag.ts, mw-fnvjof.17.418): the words of every verse of it are washed in the accent while the finger is down and while the
+ * row is up, in the chapter shown and in a chapter drawn on under it. It is a highlight (the CSS Custom Highlight API, as the word being said is), not a background on the verse: a
+ * verse in a paragraph is an inline box with a 44 px number in it, and a background makes the browser draw that box, which changes where the verse measures from (12 px,
+ * tests/e2e/copy-hold-row.spec.ts). A highlight paints behind the words and takes no room. [data-held] on the verse says the same to a test and to a browser with no highlights. */
+::highlight(copy-held) {
+  background-color: color-mix(in srgb, var(--lp-accent) 24%, transparent);
+}
+@supports not selector(::highlight(copy-held)) {
+  [data-reader] [data-held] {
+    background-color: color-mix(in srgb, var(--lp-accent) 24%, transparent);
+  }
+}
+
 .screen {
   overflow-y: auto;
   overscroll-behavior: contain;

@@ -42,3 +42,40 @@ export async function holdFor(page: Page, target: Locator | PressAt, ms: number,
   await page.mouse.up();
   await page.clock.resume();
 }
+
+export interface DragOptions {
+  /** How long the press is held before the finger moves, in the page's ms; past the app's half second by default. */
+  ms?: number;
+  /** The moves each leg of the drag is made in. */
+  steps?: number;
+  /** Runs with the finger still down at the last point, before the release: what the spec asserts mid-drag. It may move the finger on (page.mouse.move) and run the page's clock. */
+  during?: () => Promise<void>;
+}
+
+const middleOf = async (target: Locator | PressAt): Promise<{ x: number; y: number }> => {
+  const box = 'boundingBox' in target ? await target.boundingBox() : target;
+  if (!box) throw new Error('the drag target is not on the page');
+  return { x: box.x + (box.width ?? 0) / 2, y: box.y + (box.height ?? 0) / 2 };
+};
+
+/**
+ * Holds a press on `from` for `ms` of the page's clock, then drags through each of `to` in turn without lifting, and lets go (mw-fnvjof.17.418: drag to copy).
+ * The page's clock stays paused for the whole press, as in holdFor: only `ms` and what `during` runs pass on it. The spec must call page.clock.install() before the page opens.
+ */
+export async function holdAndDrag(page: Page, from: Locator | PressAt, to: readonly (Locator | PressAt)[], { ms = 650, steps = 6, during }: DragOptions = {}): Promise<void> {
+  const start = await middleOf(from);
+  await page.mouse.move(start.x, start.y);
+  await pauseNow(page);
+  await page.mouse.down();
+  await page.clock.runFor(ms);
+  try {
+    for (const target of to) {
+      const point = await middleOf(target);
+      await page.mouse.move(point.x, point.y, { steps });
+    }
+    if (during) await during();
+  } finally {
+    await page.mouse.up();
+    await page.clock.resume();
+  }
+}

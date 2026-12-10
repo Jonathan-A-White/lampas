@@ -15,7 +15,9 @@ import { Away } from './Away';
 import { setImmersiveReader } from './appearance/appearanceSync';
 import { moveBox, useImmersive, useImmersiveSetting, useScrolledPercent } from './immersive';
 import { PlaceLine } from './PlaceLine';
-import { HoldRow } from './copy/HoldRow';
+import { HoldRow, LiveRange } from './copy/HoldRow';
+import { Onward } from './copy/Onward';
+import { useCopyDrag } from './copy/useCopyDrag';
 import { useCopyHold } from './copy/useCopyHold';
 import { ImmersiveHint } from './ImmersiveHint';
 import { ReaderControls } from './ReaderControls';
@@ -284,7 +286,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     if (link) takeLink(link);
   }, [link]);
   const [notice, setNotice] = useState(link?.notice ?? (request?.action === 'opened' ? `Opened ${TITLE}` : null));
-  // Swiping the text goes to the next or previous chapter (src/reader/useChapterSwipe.ts); past Genesis 1 or Revelation 22 a short note says so.
+  // Swiping the text goes to the next or previous chapter (useChapterSwipe, bound below beside the drag to copy); past Genesis 1 or Revelation 22 a short note says so.
   const sheetOpen = useSheetOpen();
   // The split (src/reader/split/): a dock below the passage, side by side sideways and wide, whose handle row is the divider. The box is the passage and the dock in one column; shut, it is no box at all.
   // The dock holds the timeline (mw-fnvjof.17.317.2, src/timeline/), else a text beside the passage (mw-5r3p30.1130) or, while it holds none, a map (mw-5r3p30.1129.2).
@@ -318,7 +320,6 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const paging = readingMode === 'pages';
   // how far through the chapter he is, for the place line (Scroll only: Turn pages says the page)
   const percent = useScrolledPercent(!paging, main);
-  useChapterSwipe(main, inner, BOOK, CHAPTER, swipeBlocked(sheetOpen, readingMode), setSwipeEnd);
   // with the Immersive reader On, turning to the next page puts the bars away, as scrolling down does (src/immersive.ts, mw-5r3p30.611)
   const hideBars = bars.hide;
   const onTurned = useCallback((by: 1 | -1) => {
@@ -391,6 +392,14 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const openKey = useCallback(() => setKeyOpen(true), []);
   // A hold on a verse number, a section heading or the place line copies its verse, passage or the chapter in the view the Reader is in (src/copy/useCopyHold.ts)
   const copyHold = useCopyHold(chapter, view ? { view, woven, variants } : undefined, openChapter, layout);
+  // Drag to copy (src/copy/useCopyDrag.ts, docs/design/drag-to-copy.md): the hold on a verse number is heard on the text box, and a drag from it holds a range, which may run on into the next chapter
+  const copyDrag = useCopyDrag(mainEl, chapter, copyHold, paging);
+  // a tap on a verse number while the row of a hold is up makes that verse the other end of the copy (the way without dragging); any other tap opens the Verse view
+  const pickVerse = (n: number) => {
+    if (!copyHold.extend(n)) selectVerse(n);
+  };
+  // Swiping the text goes to the next or previous chapter (src/reader/useChapterSwipe.ts); a finger down in a hold is dragging a range, not swiping
+  useChapterSwipe(main, inner, BOOK, CHAPTER, swipeBlocked(sheetOpen, readingMode) || copyDrag.pressing, setSwipeEnd);
   const closeSheet = useCallback(() => setLookup(null), []);
   // a row that holds several Greek verses (englishRows) is opened by any of them
   const viewVerse = chapter && selected !== null ? chapter.verses.find((v) => v.n === selected || (v.through !== undefined && selected > v.n && selected <= (v.to ?? v.n))) : undefined;
@@ -794,7 +803,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           {copyHold.said}
         </p>
       ) : null}
-      {copyHold.row ? <HoldRow row={copyHold.row} onReach={copyHold.reach} onShare={copyHold.share} onTouch={copyHold.touch} /> : null}
+      {copyDrag.live ? <LiveRange name={copyDrag.live.name} side={copyDrag.live.side} /> : copyHold.row ? <HoldRow row={copyHold.row} onReach={copyHold.reach} onShare={copyHold.share} onTouch={copyHold.touch} /> : null}
       {notice ? <LinkNotice text={notice} onDismiss={() => setNotice(null)} /> : null}
       {swipeEnd ? <SwipeNote end={swipeEnd} lastBook={BOOKS[BOOKS.length - 1].name} onDismiss={dismissSwipeNote} /> : null}
       <ReadingBar reading={reading} />
@@ -825,8 +834,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
                       woven={block.map(wovenOf)}
                       selected={selected}
                       reading={readingVerse}
-                      onSelect={selectVerse}
-                      onCopy={copyHold.verse}
+                      onSelect={pickVerse}
                       onPlay={(n) => readFrom(n, false)}
                       onLook={setLookup}
                       variantsOf={variantsOf}
@@ -844,8 +852,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
                       woven={wovenOf(first)}
                       selected={selected === first.n}
                       reading={readingVerse === first.n}
-                      onSelect={() => selectVerse(first.n)}
-                      onCopy={() => copyHold.verse(first.n)}
+                      onSelect={() => pickVerse(first.n)}
                       onPlay={() => readFrom(first.n, false)}
                       onLook={setLookup}
                       variants={variantsOf(first.n)}
@@ -858,6 +865,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
               );
             })}
             <ChapterNav book={BOOK} chapter={CHAPTER} />
+            {/* a drag to copy that runs past the last verse: the next chapter drawn on under this one, to drag over (src/copy/Onward.tsx) */}
+            <Onward chapters={copyDrag.onward} layout={layout} />
           </VerseNumberingProvider>
         ) : (
           stillLoading ? (
