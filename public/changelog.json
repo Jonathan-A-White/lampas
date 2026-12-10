@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.587",
+    "date": "2026-12-10",
+    "story": "mw-fnvjof.17.317.17",
+    "kind": "fixed",
+    "text": "On the Timeline, names and years are no longer cut off at the sides of the panel, bars that are wide enough show their name, and the zoom buttons no longer sit over the years."
+  },
+  {
     "version": "0.7.585",
     "date": "2026-12-10",
     "story": "mw-fnvjof.17.317.16",

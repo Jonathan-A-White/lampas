@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.587
+_2026-12-10_
+- Fixed: On the Timeline, names and years are no longer cut off at the sides of the panel, bars that are wide enough show their name, and the zoom buttons no longer sit over the years.
+
 ## 0.7.585
 _2026-12-10_
 - Fixed: the Timeline now starts at Creation, 4004 BC, instead of running thousands of years before it, and it cannot be dragged or zoomed out past it.
