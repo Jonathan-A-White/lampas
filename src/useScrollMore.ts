@@ -12,10 +12,10 @@ function itemsOf(row: HTMLElement): Element[] {
 }
 
 export type Sides = { start: boolean; end: boolean };
-type Options = { peek?: boolean };
+type Options = { peek?: boolean; keep?: number };
 
-/** Which sides of a sideways scroller have more, and (with `peek`, the default) the spacing that makes a door peek past the edge. Pass the first of the pair as the scroller's ref. */
-export function useScrollMore<T extends HTMLElement = HTMLDivElement>({ peek = true }: Options = {}): readonly [(el: T | null) => void, Sides] {
+/** Which sides of a sideways scroller have more, and (with `peek`, the default) the spacing that makes a door peek past the edge, which cuts none of the first `keep` doors where that can be had. Pass the first of the pair as the scroller's ref. */
+export function useScrollMore<T extends HTMLElement = HTMLDivElement>({ peek = true, keep = 0 }: Options = {}): readonly [(el: T | null) => void, Sides] {
   const [row, setRow] = useState<T | null>(null);
   const [sides, setSides] = useState<Sides>({ start: false, end: false });
   useEffect(() => {
@@ -38,7 +38,7 @@ export function useScrollMore<T extends HTMLElement = HTMLDivElement>({ peek = t
           const lefts = items.map((el, i) => el.getBoundingClientRect().left - origin - i * current);
           const rights = items.map((el, i) => el.getBoundingClientRect().right - origin - i * current);
           const gap = parseFloat(getComputedStyle(row).columnGap) - current; // the row's own gap, without the extra
-          extra = peekExtra(lefts, rights, row.clientWidth, Number.isFinite(gap) ? Math.max(0, gap) : 0);
+          extra = peekExtra(lefts, rights, row.clientWidth, Number.isFinite(gap) ? Math.max(0, gap) : 0, keep);
         }
         if (extra !== current) row.style.setProperty('--scroll-more-extra', `${extra}px`);
       }
@@ -63,7 +63,7 @@ export function useScrollMore<T extends HTMLElement = HTMLDivElement>({ peek = t
       resize?.disconnect();
       mutate?.disconnect();
     };
-  }, [row, peek]);
+  }, [row, peek, keep]);
   return [setRow, sides];
 }
 

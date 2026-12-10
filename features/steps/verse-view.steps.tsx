@@ -196,6 +196,36 @@ describeFeature(feature, ({ Scenario }) => {
     });
   });
 
+  Scenario('Timeline is a door of the tools line, beside Maps and Split, and a tap on it docks the timeline at the verse (mw-fnvjof.17.413)', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8 in the English view with the weave {string}', openWith);
+    When('he taps the number of verse 11', (ctx) => tapNumber(ctx, 11));
+    Then('the tools under the text begin with {string}, then {string} and {string} where there are, then {string} and {string}', async (_, copy: string, share: string, maps: string, timeline: string, split: string) => {
+      const tools = within(viewEl()).getByRole('group', { name: 'Tools' });
+      // Maps · N takes its number from the verse's maps; Share is there where the phone has it
+      await waitFor(() => {
+        const names = within(tools)
+          .getAllByRole('button')
+          .map((button) => squash(button.textContent).replace(/ · \d+$/, ' · N'));
+        const head = names.slice(0, names.indexOf(split) + 1);
+        expect(head.filter((name) => name !== share && name !== maps)).toEqual([copy, timeline, split]);
+        expect(head.indexOf(copy)).toBe(0);
+      });
+    });
+    And('{string} comes after {string}', (_, later: string, earlier: string) => {
+      const names = within(within(viewEl()).getByRole('group', { name: 'Tools' }))
+        .getAllByRole('button')
+        .map((button) => squash(button.textContent));
+      expect(names.indexOf(later)).toBeGreaterThan(names.indexOf(earlier));
+    });
+    When('he taps {string} in the tools', async (_, name: string) => {
+      await user.click(within(within(viewEl()).getByRole('group', { name: 'Tools' })).getByRole('button', { name, exact: true }));
+    });
+    Then('the Verse view is closed', closed);
+    And('the Reader holds the timeline in the dock', async () => {
+      await waitFor(() => expect(document.querySelector('[data-dock] [data-dock-title]')).toHaveTextContent('Timeline'));
+    });
+  });
+
   Scenario('Listen: Play reads the verse aloud to its end by itself', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on Romans 8 in the English view with the weave {string} and a phone that speaks', (_, weave: string) => open(weaveOf(weave), { speaks: true }));
     When('he taps the number of verse 11', (ctx) => tapNumber(ctx, 11));
