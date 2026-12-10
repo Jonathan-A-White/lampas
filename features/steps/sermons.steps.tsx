@@ -260,12 +260,13 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('The door comes after the Maps door', ({ Given, When, Then }) => {
     Given('Lampas is opened on {string} with the Maps door', (_, title: string) => openOn(title, { maps: true }));
     When('he taps verse {int}', tapVerse);
-    Then('the tools line reads {string} and then {string}', async (_, first: string, then: string) => {
+    Then('the tools line reads {string} and, further along, {string}', async (_, first: string, then: string) => {
       await findButton(then);
       const tools = within(screen.getByRole('group', { name: 'Tools' })).getAllByRole('button');
       const names = tools.map((b) => squash(b.textContent));
       expect(names.indexOf(first)).toBeGreaterThanOrEqual(0);
-      expect(names.indexOf(then)).toBe(names.indexOf(first) + 1);
+      // Timeline, Split, Memorize and the Logos doors stand between them (mw-fnvjof.17.413)
+      expect(names.indexOf(then)).toBeGreaterThan(names.indexOf(first));
     });
   });
 
