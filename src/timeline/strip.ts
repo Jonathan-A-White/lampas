@@ -4,12 +4,12 @@
 // (performance.now) times the finger's speed and every motion. The card (mw-fnvjof.17.317.3, EventCard.tsx) is the page's too: the strip is told the mark it is open on and the room it
 // takes at the foot (`choose`), deals its lanes for the height left above it, keeps that mark in a lane and rings it; and it says what a card says of a mark (`cardOf`, card.ts). A strip
 // made after a chapter turn begins where the last chapter's stood (`from`, follow.ts) and flies to its own chapter's time.
-import { K_MAX, T0, T1, clamp, fitView, kMin, tAt, ticks, wholeView, xOf, yearLabel, yearOf, type View } from './axis';
+import { K_MAX, T0, T1, boundView, clamp, fitView, kMin, tAt, ticks, wholeView, xOf, yearLabel, yearOf, type View } from './axis';
 import { eventCard, listCard, personCard, type Card } from './card';
 import { LAYOUT, MOTION, TYPE_SCALE_MAX } from './design';
 import { dealLanes, packLanes, type Deal, type LaneMark } from './lanes';
 import { chapterYears, marksOf, newTold, take, type Mark } from './marks';
-import { easeInOut, easeOut, flyAt, flyMs, glideAt, glideRest, rubberC, rubberK, snapRest } from './motion';
+import { easeInOut, easeOut, flyAt, flyMs, glideAt, glideRest, snapRest } from './motion';
 import type { BookTimeline } from './types';
 import { lifeWords, standsWords, whenOf } from './words';
 
@@ -275,7 +275,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     const end = bar ? mark.b * k : start + LAYOUT.DOT;
     const inside = bar && end - start >= label.w + 20;
     // a title that would run past the end of the Bible's time, where the widest view stops, stands before its mark instead: the New Testament's titles are never cut by the edge
-    const flip = !inside && end + 6 + label.w > T1 * k + LAYOUT.ZOOM_BOX - 8 && start - 6 - label.w >= T0 * k - LAYOUT.WHOLE_PAD + 8;
+    const flip = !inside && end + 6 + label.w > T1 * k + LAYOUT.ZOOM_BOX - 8 && start - 6 - label.w >= T0 * k + 8;
     const x0 = flip ? start - 6 - label.w : start;
     // a bar that holds its title needs no room after it: a reign that ends the year the next begins stands in the same lane, a hair between them
     const x1 = Math.max(inside || flip ? end : end + 6 + label.w, x0 + LAYOUT.TARGET) + (inside ? 0 : LAYOUT.GAP);
@@ -388,10 +388,17 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     // months and days carry no year: the year at the left edge stays written there, and no tick is written under it
     const year = k >= 2 * LAYOUT.TICK_GAP ? yearLabel(tAt(0, view, width)) : '';
     const kept = year ? ctx.measureText(year).width + 44 : 0;
+    // the ruler starts at Creation, at the left edge: a year written there is kept whole (a hair in from the edge) unless that would run into the year written before it
+    let lastRight = -Infinity;
     for (const tick of rule.major) {
       const x = Math.round(origin + tick.t * k);
       ctx.fillRect(x, spine + 12, 1, 7);
-      if (x >= kept) ctx.fillText(tick.label, x, spine + 30);
+      const half = ctx.measureText(tick.label).width / 2;
+      const at = Math.max(x, 4 + half);
+      if (x >= kept && at - half >= lastRight + 4) {
+        ctx.fillText(tick.label, at, spine + 30);
+        lastRight = at + half;
+      }
     }
     ctx.textAlign = 'left';
     if (year) {
@@ -606,7 +613,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     else lastDraw = 0;
   }
 
-  const bounded = (next: View): View => ({ c: clamp(next.c, T0, T1), k: clamp(next.k, kMin(width), K_MAX) });
+  const bounded = (next: View): View => boundView(next, width);
   let hidden = false;
   /** The strip moves: the buttons over the picture go until it rests. Said once a move. */
   function moves(): void {
@@ -631,7 +638,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     const began = performance.now();
     anim = (now) => {
       const p = clamp((now - began) / ms, 0, 1);
-      view = fly ? flyAt(from, to, width, easeInOut(p)) : { c: from.c + (to.c - from.c) * easeOut(p), k: Math.exp(Math.log(from.k) + (Math.log(to.k) - Math.log(from.k)) * easeOut(p)) };
+      view = fly ? bounded(flyAt(from, to, width, easeInOut(p))) : { c: from.c + (to.c - from.c) * easeOut(p), k: Math.exp(Math.log(from.k) + (Math.log(to.k) - Math.log(from.k)) * easeOut(p)) };
       if (p >= 1) view = to;
       return p >= 1;
     };
@@ -769,8 +776,9 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
       if (pinch && fingers.size >= 2) {
         const [a, b] = [...fingers.values()];
         const mid = (a.x + b.x) / 2;
-        const k = rubberK(pinch.k * (Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)) / pinch.span), width);
-        view = { c: pinch.t - (mid - width / 2) / k, k };
+        // a hard stop at Creation, AD 100 and the two ends of the zoom: the strip never shows a year before the first
+        const k = clamp(pinch.k * (Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)) / pinch.span), kMin(width), K_MAX);
+        view = bounded({ c: pinch.t - (mid - width / 2) / k, k });
         ask();
         return;
       }
@@ -790,7 +798,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
         }
         moves();
       }
-      view = { c: rubberC(pan.c - dx / view.k), k: view.k };
+      view = bounded({ c: pan.c - dx / view.k, k: view.k });
       const now = performance.now();
       pan.trail.push([now, finger.x]);
       while (pan.trail.length > 2 && now - pan.trail[0][0] > MOTION.SPEED_WINDOW_MS) pan.trail.shift();
@@ -850,13 +858,14 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
   /** A finger let go at `velocity` px/ms: glide to rest (on the chapter when it would rest near it), or come back from past an end. */
   function settle(velocity: number): void {
     const k = clamp(view.k, kMin(width), K_MAX);
-    if (k !== view.k || view.c < T0 || view.c > T1) return go({ c: view.c, k }, MOTION.SPRING_MS);
+    const inside = bounded(view);
+    if (inside.k !== view.k || inside.c !== view.c) return go(inside, MOTION.SPRING_MS);
     const fling = Math.abs(velocity) >= MOTION.FLING_MIN && !reduced();
     // in px: the strip's middle now is 0, the chapter's middle is where the snap looks
     let restPx = fling ? glideRest(0, -velocity) : 0;
     const snaps = home !== null && chapterSpan !== null && (chapterSpan.b - chapterSpan.a) * k < width && Math.abs(Math.log(k / home.k)) < Math.log(1.5);
     if (snaps && home) restPx = snapRest(restPx, (home.c - view.c) * k);
-    const to = clamp(view.c + restPx / k, T0, T1);
+    const to = bounded({ c: view.c + restPx / k, k }).c;
     if (Math.abs(to - view.c) * k < 0.5) {
       rest();
       ask();
@@ -944,7 +953,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     whole = wholeView(width);
-    home = chapterSpan ? fitView(chapterSpan.a, chapterSpan.b, width) : null;
+    home = chapterSpan ? bounded(fitView(chapterSpan.a, chapterSpan.b, width)) : null;
     if (first) view = cameFrom ?? whole;
     else if (wasWhole) view = whole;
     if (begun && first) firstPicture();
@@ -961,7 +970,7 @@ export function mountStrip(root: StripRoot, canvas: HTMLCanvasElement, options: 
    * there, so the eye keeps its place as the column and its name move; under reduced motion it is there at once.
    */
   function firstPicture(): void {
-    home = chapterSpan ? fitView(chapterSpan.a, chapterSpan.b, width) : null;
+    home = chapterSpan ? bounded(fitView(chapterSpan.a, chapterSpan.b, width)) : null;
     const to = bounded(home ?? whole);
     const came = cameFrom ? bounded(cameFrom) : null;
     cameFrom = null;

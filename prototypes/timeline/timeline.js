@@ -41,7 +41,6 @@ export const LAYOUT = {
   HOME_SHARE: 0.62, // the share of the width the chapter's years take when the strip opens
   PEOPLE_SHARE: 0.6, // people never take more than this share of the lanes
   EDGE_FADE: 16, // the fade at each side, where time goes on
-  WHOLE_PAD: 32, // the room left of the whole Bible, so its first year is written whole
   ZOOM_BOX: 104, // the room right of it: the two zoom buttons at the ruler's end and a fade, so AD 1 is never under them
   TITLE_PX: 16, // titles and names (text-base)
   SMALL_PX: 14, // years, the chapter's name (text-sm)
@@ -79,7 +78,7 @@ export const T0 = tOf(-4004);
 export const T1 = 100;
 export const K_MAX = LAYOUT.DAY_PX * 365;
 /** The widest view: the whole Bible in the width. */
-export const kMin = (width) => (width - LAYOUT.WHOLE_PAD - LAYOUT.ZOOM_BOX) / (T1 - T0);
+export const kMin = (width) => (width - LAYOUT.ZOOM_BOX) / (T1 - T0);
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 
 /** A view is the year at the middle of the strip (`c`, on the axis) and the px one year takes (`k`). */
@@ -98,7 +97,7 @@ export function homeView(span, width) {
 }
 
 /** The whole Bible in the width: 4004 BC a little in from the left, AD 100 short of the zoom buttons. */
-export const wholeView = (width) => ({ c: T0 + (width / 2 - LAYOUT.WHOLE_PAD) / kMin(width), k: kMin(width) });
+export const wholeView = (width) => ({ c: T0 + width / 2 / kMin(width), k: kMin(width) });
 
 const YEAR_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
 const MINOR_OF = { 1: 0, 2: 1, 5: 1, 10: 5, 20: 10, 50: 10, 100: 50, 200: 100, 500: 100, 1000: 500, 2000: 1000 };
@@ -440,7 +439,7 @@ export async function mount(root, options) {
     const end = bar ? mark.b * k : start + LAYOUT.DOT;
     const inside = bar && end - start >= label.w + 20;
     // a title that would run past the end of the Bible's time, where the widest view stops, stands before its mark instead: the New Testament's titles are never cut by the edge
-    const flip = !inside && end + 6 + label.w > T1 * k + LAYOUT.ZOOM_BOX - 8 && start - 6 - label.w >= T0 * k - LAYOUT.WHOLE_PAD + 8;
+    const flip = !inside && end + 6 + label.w > T1 * k + LAYOUT.ZOOM_BOX - 8 && start - 6 - label.w >= T0 * k + 8;
     const x0 = flip ? start - 6 - label.w : start;
     // a bar that holds its title needs no room after it: a reign that ends the year the next begins stands in the same lane, a hair between them
     const x1 = Math.max(inside || flip ? end : end + 6 + label.w, x0 + LAYOUT.TARGET) + (inside ? 0 : LAYOUT.GAP);

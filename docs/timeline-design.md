@@ -124,8 +124,7 @@ Reading down, each row has at its left the constant that is its height (the tabl
 | `HOME_SHARE` | 0.62 | the share of the width the chapter's years take when the strip opens |
 | `PEOPLE_SHARE` | 0.6 | lives never take more than this share of the lanes |
 | `EDGE_FADE` | 16 | the fade at each side, where time goes on |
-| `WHOLE_PAD` | 32 | the room left of 4004 BC in the widest view, so the first year is written whole |
-| `ZOOM_BOX` | 104 | the room right of AD 100 in the widest view: the zoom buttons and their fade never cover AD 1 |
+| `ZOOM_BOX` | 104 | the room right of AD 100 in the widest view (the widest view starts at Creation, 4004 BC, at the strip's left edge, with no room before it): the zoom buttons and their fade never cover AD 1 |
 | `DPR_MAX` | 2 | the picture is drawn at no more than two device px to one |
 | `DAY_PX` | 48 | the closest zoom: one day this wide |
 | `SUIT_EVENT` | 120 | among other books' events, the bar nearest this width chooses a lane first |
@@ -193,7 +192,7 @@ The strip moves the way a list on the phone moves, and it is never animated for 
 | `FLING_MIN` | 0.05 | px/ms: slower than this is not a fling |
 | `FLING_MAX` | 6 | px/ms: no fling is faster |
 | `SNAP_PX` | 28 | a glide or a let-go that would rest this near the chapter settles on it |
-| `RUBBER` | 0.35 | past an end of the Bible's time, or of the zoom, the strip follows 0.35 of the finger (the chapter swipe's `FOLLOW_SHARE`) |
+| `RUBBER` | 0.35 | the prototype's give past an end; the app's strip has none: it stops hard at Creation and at the ends of the zoom (see Zoom) |
 | `SPRING_MS` | 200 | back from past an end, a settle on the chapter, an arrow key's move: the bars' own 200 ms |
 | `ZOOM_STEP` | 2 | one tap of `−` or `+`, one press of - or + |
 | `ZOOM_MS` | 240 | a zoom step |
@@ -208,7 +207,7 @@ The strip moves the way a list on the phone moves, and it is never animated for 
 - **Under the finger.** A drag moves time one to one from the 8th px. Sideways is the strip's; up and down are the page's (the dock's body scrolls to the credit), told apart as the Reader tells a chapter swipe from a scroll: `touch-action: pan-y`, and a pan that has taken hold holds the fingers (a `touchmove` that is not passive, docs/pwa-best-practices.md).
 - **Momentum.** Let go moving and the strip glides: fast at first and slowing, most of the way in the first half second and at rest within about two (`rest - (rest - from) * e^(-t / GLIDE_MS)`), as a flung list is. A finger on a gliding strip catches it at once.
 - **Snap to the chapter.** Where the glide would end is known the moment the finger lifts. If that is within `SNAP_PX` of the chapter's place, the glide is aimed at the chapter instead, so it arrives there in one motion with no second move; a slow let-go that near it settles on it in 200 ms. As a glide lands there the phone gives the hold's own 10 ms tick (decision D4). The snap is off while the chapter's column is wider than the strip, or the zoom is over one and a half times closer or further than the opening one. So the chapter is a place the hand finds without aiming, and never a place it cannot leave: 29 px is away.
-- **Zoom.** Two fingers zoom about the place between them, one to one with their spread; ctrl and the wheel (a trackpad's pinch) about the pointer; `−` and `+` at the ruler's end about the middle, doubling or halving in 240 ms. From the whole Bible in the width to a day 48 px wide is 18 doublings, so a pinch alone would be work: the buttons and the flights do the long hauls. Past either end the zoom gives like rubber and comes back.
+- **Zoom.** Two fingers zoom about the place between them, one to one with their spread; ctrl and the wheel (a trackpad's pinch) about the pointer; `−` and `+` at the ruler's end about the middle, doubling or halving in 240 ms. From the whole Bible in the width to a day 48 px wide is 18 doublings, so a pinch alone would be work: the buttons and the flights do the long hauls. The axis starts at Creation (4004 BC, the data's own first year) and ends at AD 100 with the zoom buttons' room after it: a pan, a fling, a pinch, the wheel, the buttons and a flight all stop there, with no give, so no year before Creation is ever shown or written on the ruler (`boundView` in `src/timeline/axis.ts`).
 - **Flights.** `Whole Bible`, the chapter's name at the side, the Home key, a row of a list and a chapter change all fly: van Wijk and Nuij's smooth zoom-and-pan (the path of d3's `interpolateZoom`), in one dimension. Going far it draws back, crosses and closes in, so the eye keeps its place; near, it is a plain zoom. `Whole Bible` pressed again flies back to where he was.
 - **The lanes ease.** Zooming changes which marks have room. A mark changing lane slides there, a name fades, a mark losing its lane fades into the ribbon, over `EASE_MS`; nothing pops.
 - **Reduced motion.** Under `prefers-reduced-motion` there is no momentum, no flight, no easing and no card slide: the strip follows the finger and everything else happens at once. The snap still applies, as a plain set.

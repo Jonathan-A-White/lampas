@@ -1,15 +1,15 @@
 // The timeline strip's pure half (mw-fnvjof.17.317.2, docs/timeline-design.md 'For the build stories' item 1): src/timeline/ carries the prototype's time, ruler, motion and lanes as
 // TypeScript, with the design's numbers as named constants. The constants are held to the prototype's (which tests/unit/timeline-design.test.ts holds to the doc's tables), and the cases
 // that test runs on the prototype pass here on the app's own functions. Also here: the strip's height from the dock's body (item 10), which marks the files make, and where a chapter opens.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { K_MAX, T0, T1, homeView, kMin, tAt, tOf, ticks, wholeView, xOf, yearLabel, yearOf } from '../../src/timeline/axis';
+import { K_MAX, T0, T1, boundView, fitView, homeView, kMin, tAt, tOf, ticks, wholeView, xOf, yearLabel, yearOf } from '../../src/timeline/axis';
 import { LAYOUT, MOTION, stripHeight } from '../../src/timeline/design';
 import { dealLanes, packLanes, type LaneMark } from '../../src/timeline/lanes';
 import { chapterYears, marksOf, newTold, take } from '../../src/timeline/marks';
-import { flyAt, flyMs, glideAt, glideRest, rubberC, rubberK, snapRest } from '../../src/timeline/motion';
+import { flyAt, flyMs, glideAt, glideRest, snapRest } from '../../src/timeline/motion';
 import { lifeWords, spanWords, standsWords, whenOf } from '../../src/timeline/words';
 import type { BookTimeline } from '../../src/timeline/types';
 
@@ -59,12 +59,65 @@ describe('time on the strip (src/timeline/axis.ts)', () => {
     expect(tAt(195, home, 390)).toBeCloseTo(home.c, 9);
   });
 
-  it('holds the whole Bible in the width: 4004 BC a little in from the left, AD 100 short of the zoom buttons', () => {
+  it('holds the whole Bible in the width: 4004 BC at the left edge, AD 100 short of the zoom buttons', () => {
     const whole = wholeView(390);
     expect(whole.k).toBe(kMin(390));
-    expect(xOf(T0, whole, 390)).toBeCloseTo(LAYOUT.WHOLE_PAD, 6);
+    expect(xOf(T0, whole, 390)).toBeCloseTo(0, 6);
     expect(xOf(T1, whole, 390)).toBeCloseTo(390 - LAYOUT.ZOOM_BOX, 6);
     expect(K_MAX).toBe(LAYOUT.DAY_PX * 365);
+  });
+
+  describe("the axis starts at Creation, the first date of the data (mw-fnvjof.17.317.16: it ran back to 6000 BC)", () => {
+    // the dataset's own earliest and latest years, read from the files: events and dated people
+    const years: number[] = [];
+    for (const name of readdirSync('src/timeline/data')) {
+      const timeline = file(name.replace('.json', ''));
+      for (const event of timeline.events) years.push(event.year);
+      for (const person of Object.values(timeline.people)) for (const year of [person.born, person.died]) if (year !== undefined) years.push(year);
+    }
+    const creation = tOf(Math.min(...years));
+    const last = tOf(Math.max(...years));
+    const widths = [320, 390, 600, 844, 1280];
+
+    it("is the data's earliest year, and the axis ends at or after the data's last", () => {
+      expect(Math.min(...years)).toBeLessThan(-4000);
+      expect(T0).toBe(creation);
+      expect(T1).toBeGreaterThanOrEqual(last);
+    });
+
+    it("starts Whole Bible's left edge and its first tick no earlier than Creation, at every width", () => {
+      for (const width of widths) {
+        const whole = wholeView(width);
+        expect(tAt(0, whole, width)).toBeGreaterThanOrEqual(creation - 1e-9);
+        const rule = ticks(whole, width);
+        for (const t of [...rule.major.map((tick) => tick.t), ...rule.minor]) {
+          expect(t).toBeGreaterThanOrEqual(creation);
+          expect(t).toBeLessThanOrEqual(T1);
+        }
+        expect(Math.min(...rule.major.map((tick) => tick.t))).toBeGreaterThanOrEqual(creation);
+      }
+    });
+
+    it('never shows a year before Creation after a pan to the left, a zoom out, or a wheel/pinch past the widest zoom', () => {
+      for (const width of widths) {
+        for (const k of [kMin(width), kMin(width) * 3, 1, K_MAX]) {
+          const panned = boundView({ c: -1e9, k }, width);
+          expect(tAt(0, panned, width)).toBeCloseTo(creation, 6);
+        }
+        // the deepest zoom out, from anywhere, shows the whole Bible from Creation
+        for (const c of [creation, 0, T1, 1e9]) {
+          const out = boundView({ c, k: kMin(width) / 1000 }, width);
+          expect(out.k).toBeCloseTo(kMin(width), 12);
+          expect(tAt(0, out, width)).toBeCloseTo(creation, 6);
+        }
+        // a home view of the first events, zoomed out by fitView, stays inside too
+        const home = boundView(fitView(creation, creation + 1, width), width);
+        expect(tAt(0, home, width)).toBeGreaterThanOrEqual(creation - 1e-9);
+        // and the right end: no empty strip past AD 100 but the room the zoom buttons take
+        const right = boundView({ c: 1e9, k: kMin(width) * 4 }, width);
+        expect(tAt(width, right, width)).toBeLessThanOrEqual(T1 + LAYOUT.ZOOM_BOX / right.k + 1e-6);
+      }
+    });
   });
 
   it('rules the whole Bible in round years, a lifetime in tens, and a week in days', () => {
@@ -105,15 +158,6 @@ describe('motion (src/timeline/motion.ts)', () => {
     expect(flyMs(from, to, 390)).toBeGreaterThanOrEqual(MOTION.FLY_MIN_MS);
     expect(flyMs(from, to, 390)).toBeLessThanOrEqual(MOTION.FLY_MAX_MS);
     expect(flyMs(from, from, 390)).toBe(MOTION.FLY_MIN_MS);
-  });
-
-  it("follows 0.35 of the finger past an end of the Bible's time and of the zoom", () => {
-    expect(rubberC(-1000)).toBe(-1000);
-    expect(rubberC(T1 + 10)).toBeCloseTo(T1 + 10 * MOTION.RUBBER, 9);
-    expect(rubberC(T0 - 10)).toBeCloseTo(T0 - 10 * MOTION.RUBBER, 9);
-    expect(rubberK(1, 390)).toBe(1);
-    expect(rubberK(K_MAX * 4, 390)).toBeCloseTo(K_MAX * 4 ** MOTION.RUBBER, 6);
-    expect(rubberK(kMin(390) / 4, 390)).toBeCloseTo(kMin(390) * 0.25 ** MOTION.RUBBER, 9);
   });
 });
 

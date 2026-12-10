@@ -288,6 +288,14 @@ test('a pinch of two fingers zooms about the place between them; Zoom in and Zoo
   await pageTime(page, 1000);
   const out = await stands(page);
   expect(out.k).toBeLessThan(home.k / 20);
+  // the axis starts at Creation (4004 BC, place -4003) at the strip's left edge: no empty years before Adam (mw-fnvjof.17.317.16)
+  expect(out.c - out.width / 2 / out.k).toBeCloseTo(-4003, 3);
+  // and dragged right as far as it goes, or zoomed out again, it never shows an earlier year
+  await drag(page, [60, y], [360, y], { steps: 8, ms: 600 });
+  await pageTime(page, 1000);
+  const dragged = await stands(page);
+  expect(dragged.c - dragged.width / 2 / dragged.k).toBeGreaterThanOrEqual(-4003 - 1e-6);
+  await expect(zoomOut).toHaveAttribute('aria-disabled', 'true');
   await expect(wholeBible(page)).toHaveAttribute('aria-pressed', 'true');
   await expect(strip(page)).toHaveAccessibleDescription('4004 BC to AD 100');
   await expect(zoomOut).toHaveAttribute('aria-disabled', 'true');
