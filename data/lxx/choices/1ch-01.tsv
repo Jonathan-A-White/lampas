@@ -252,7 +252,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.2:6#6	N-NSM	Αἰθάμ		0.80	
 1Ch.2:6#8	N-NSM	Αἱμουάν		0.80	
 1Ch.2:6#10	N-NSM	Χαλκά		0.80	
-1Ch.2:6#12	N-NSM	Δάρα	guess	0.40	guess: the model chose outside the candidates
+1Ch.2:6#12	N-NSM	Δάρα		0.80	
 1Ch.2:7#3	N-GSM	Χαρμεί		0.80	
 1Ch.2:7#4	N-NSM	Ἀχάρ		0.80	
 1Ch.2:7#7	N-GSM	Ἰσραήλ		0.80	
