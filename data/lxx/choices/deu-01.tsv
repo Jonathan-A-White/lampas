@@ -255,17 +255,15 @@ Deu.2:9#12	V-AAS-2P	συνάπτω		0.80
 Deu.2:9#18	V-2AAS-1S	δίδωμι	guess	0.40	guess: the model answered with no candidates
 Deu.2:9#22	P-GPM	αὐτός		0.80	
 Deu.2:9#29	N-GSM	Λώτ		0.80	
-Deu.2:10#2	N-NPM	Ὀμμείν		0.80	
-Deu.2:10#3	A-NPM	πρότερος		0.80	
 Deu.2:10#7	N-NSN	ἔθνος		0.80	
 Deu.2:10#8	A-NSN	μέγας		0.80	
 Deu.2:10#10	A-NSN	πολύς		0.80	
 Deu.2:10#15	N-NPM	Ἐνακείμ		0.80	
-Deu.2:11#1	N-NPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
+Deu.2:11#1	N-NPM	Ῥαφαείν		0.80	
 Deu.2:11#7	N-NPM	Ἐνακείμ		0.80	
 Deu.2:11#10	N-NPM	Μωαβείτης		0.80	
 Deu.2:11#11	V-PAI-3P	ἐπονομάζω		0.80	
-Deu.2:11#13	N-APM	Ὀμμείν	guess	0.40	guess: the model answered with no candidates
+Deu.2:11#13	N-APM	Ὀμμείν		0.80	
 Deu.2:12#3	N-DSN	Σηείρ		0.80	
 Deu.2:12#4	V-INI-3S	ἐγκάθημαι		0.80	
 Deu.2:12#6	N-NSM	Χορραῖος		0.80	
@@ -314,13 +312,12 @@ Deu.2:19#12	P-DPM	αὐτός		0.80
 Deu.2:19#18	V-2AAS-1S	δίδωμι	guess	0.40	guess: the model answered with no candidates
 Deu.2:19#23	N-GSM	Ἀμμάν		0.80	
 Deu.2:19#30	N-GSM	Λώτ		0.80	
-Deu.2:20#2	N-GPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
-Deu.2:20#10	N-NPM	Ῥαφαείν		0.80	
+Deu.2:20#2	N-GPM	Ῥαφαείν		0.80	
 Deu.2:20#11	T-ASN	ὁ		0.80	
 Deu.2:20#12	A-ASN-C	πρότερος		0.80	
 Deu.2:20#15	N-NPM	Ἀμμανείτης		0.80	
 Deu.2:20#16	V-PAI-3P	ὀνομάζω		0.80	
-Deu.2:20#18	N-APM	Ζοχομείν	guess	0.40	guess: the model answered with no candidates
+Deu.2:20#18	N-APM	Ζοχομείν		0.80	
 Deu.2:21#1	N-NSN	ἔθνος		0.80	
 Deu.2:21#2	A-NSN	μέγας		0.80	
 Deu.2:21#4	A-NSN	πολύς		0.80	
@@ -507,7 +504,7 @@ Deu.3:11#2	CONJ	πλήν		0.80
 Deu.3:11#3	N-NSM	Ὤγ		0.80	
 Deu.3:11#5	N-GSF	Βασάν		0.80	
 Deu.3:11#8	T-GPM	ὁ		0.80	
-Deu.3:11#9	N-GPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
+Deu.3:11#9	N-GPM	Ῥαφαείν		0.80	
 Deu.3:11#13	P-GSM	αὐτός		0.80	
 Deu.3:11#14	N-NSF	κλίνη		0.80	
 Deu.3:11#15	A-NSF	σιδήρεος	guess	0.40	guess: the model chose outside the candidates
@@ -541,7 +538,7 @@ Deu.3:13#14	A-DSN	ἥμισυς		0.80
 Deu.3:13#16	N-GSM	Μανασσῆς		0.80	
 Deu.3:13#20	N-GSF	Ἀργόβ		0.80	
 Deu.3:13#23	N-GSF	Βασάν		0.80	
-Deu.3:13#26	N-GPM	Ῥαφαείν	guess	0.40	guess: the model answered with no candidates
+Deu.3:13#26	N-GPM	Ῥαφαείν		0.80	
 Deu.3:14#2	N-NSM	Ἰαείρ		0.80	
 Deu.3:14#4	N-GSM	Μανασσῆς		0.80	
 Deu.3:14#8	N-GSF	Ἀρβόκ		0.80	

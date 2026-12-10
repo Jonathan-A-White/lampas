@@ -601,9 +601,9 @@ Only the ideas that say which form a word is (a case, a gender, a number, a pers
 
 | Idea | Words | Codes | Tables | In a Reading lesson | In the New Testament |
 | --- | ---: | ---: | ---: | --- | --- |
-| number-singular | 215,958 | 559 | 19 | no | yes |
+| number-singular | 215,957 | 559 | 19 | no | yes |
 | gender-masculine | 116,438 | 268 | 9 | no | yes |
-| number-plural | 78,132 | 473 | 19 | no | yes |
+| number-plural | 78,133 | 473 | 19 | no | yes |
 | case-genitive | 72,146 | 146 | 9 | no | yes |
 | case-accusative | 71,249 | 164 | 8 | no | yes |
 | case-nominative | 63,365 | 179 | 9 | no | yes |
