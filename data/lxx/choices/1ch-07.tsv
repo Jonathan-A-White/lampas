@@ -362,8 +362,6 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.26:31#9	N-APF	γένεσις		0.80	
 1Ch.26:31#10	P-GPM	αὐτός		0.80	
 1Ch.26:31#12	N-APF	πατριά		0.80	
-1Ch.26:31#14	T-DSN	ὁ		0.80	
-1Ch.26:31#15	A-DSN	τεσσαρακοστός		0.80	
 1Ch.26:31#19	P-GSM	αὐτός		0.80	
 1Ch.26:31#20	V-2AOI-3P	ἐπισκέπτομαι	unsure	0.50	model: unsure
 1Ch.26:31#26	P-DPM	αὐτός		0.80	
