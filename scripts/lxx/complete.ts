@@ -1376,7 +1376,7 @@ const MEASURES_IN_EUS: ReadonlyArray<readonly [lemma: string, headed: string]> =
  *   - a noun in -εύς in the plural: -εῖς is the nominative, the vocative and the accusative (ἱππεῖς had N-APM alone, Isa.22:7#11), and a measure TBESG heads as χοῦς N-M is the Septuagint's χοεύς in each case its ending has (`MEASURES_IN_EUS`; χοεῖς, 1Ki.7:24#7, had the adjective χοῦς);
  *   - a name a capital mid-clause says (`context.capital`) whose readings are all a rule's guess or Morpheus's (Μαναὴμ read as Μαναήν N-GSM, Σάμα as the island Σάμος, Ἑρμὰ as Ἑρμᾶς) and whose shape is a Hebrew name's (formNameLemma) or a consonant and an α: the form as
  *     the lemma in each case of both genders. A form Swete writes in lower case elsewhere (Ἰδού) only where a common noun of its letters is among them (ἀρά, the man Ἀρά, 1Ch.7:38#8): a quotation's first word is a particle or a verb;
- *   - a name only the listing's own guess reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα in the feminine alone): the masculine too, and every case;
+ *   - a name only the listing's own guess or Morpheus reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα, Ἄζα, Δάρα in the feminine alone), also where a capital opens a clause: the masculine too, and every case;
  *   - a name in -ας after a vowel that the listing read in the genitive too (Ἀχειμάας): the dative and the accusative (τὸν Ἀχειμάας, 1Ch.6:8#10);
  *   - an indeclinable name a `name` reading has in one gender (Χαναάν N-ASF, N-GSF: the land): every case of the other, for the man (Χανάαν, 1Ch.7:10#14).
  * A word the junk rule took for a name (`guessedName`) is not asked: the rule's own readings are its answer.
@@ -1401,7 +1401,9 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
     if (!letters.startsWith(stem) || !(parser.lexicon.get(bareOf(headed)) ?? []).some((e) => e.lemma === headed && /N-M/.test(e.pos))) continue;
     for (const code of codesOf(EUS_ENDINGS, letters.slice(stem.length), false)) add(lemma, `N-${code}`, VIA_MEASURE_EUS);
   }
-  if (!context.capital?.(ref) || !isCapital(form) || !/^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) || [...form.normalize('NFC')].length < 3) return out;
+  // (a capital that opens a clause says nothing, Swete capitalises it whatever it is: only a name the listing's own rules already read from the form, below)
+  const mid = context.capital?.(ref) === true;
+  if (!(mid || context.opening?.(ref)) || !isCapital(form) || !/^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) || [...form.normalize('NFC')].length < 3) return out;
   const lemma = form.normalize('NFD').replaceAll('̀', '́').normalize('NFC');
   const own = candidates.filter((c) => c.morph.startsWith('N-') && isCapital(c.lemma) && plain(c.lemma) === plain(form));
   const shaped = (formNameLemma(form) !== undefined && !/οι$/.test(letters)) || /[^αεηιουω]α$/.test(letters);
@@ -1412,10 +1414,10 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   const guess = (c: WordCandidate): boolean => c.source === 'morpheus' || c.beside === true || (!c.source && c.via?.[0]?.startsWith('rule:') === true);
   // (not a word with a verb among its readings: Swete's capital opens a quotation's verb, Κέχρικά, Ἀναστάσα; the junk rule above and the name rules before it read those)
   if (candidates.some((c) => c.morph.startsWith('V-'))) return out;
-  if (shaped && own.length === 0 && candidates.length > 0 && candidates.every(guess)) {
+  if (mid && shaped && own.length === 0 && candidates.length > 0 && candidates.every(guess)) {
     const common = candidates.some((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && plain(c.lemma) === plain(form));
     if (!context.lowerCase?.(form) || common) everyCase(VIA_NAME_OF_ITS_SHAPE);
-  } else if (shaped && own.length > 0 && own.every((c) => c.source === 'form')) {
+  } else if (shaped && own.length > 0 && own.every((c) => c.source === 'form' || c.source === 'morpheus')) {
     everyCase(VIA_NAME_OF_ITS_SHAPE);
   }
   if (/[αεηοω]ασ$/.test(letters) && !LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD').replace(/ς$/, '')) && own.some((c) => c.morph === 'N-GSM' && c.source === 'form')) {
