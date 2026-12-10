@@ -30,7 +30,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.4:20#14	N-ASN	πρόσωπον		0.80	
 2Ch.5:3#7	N-NSM	Ἰσραήλ		0.80	
 2Ch.5:6#4	N-NSM	Σαλωμών		0.80	
-2Ch.5:12#9	N-GSM	Ἀσάφ	guess	0.40	guess: the model chose outside the candidates
+2Ch.5:12#9	N-GSM	Ἀσά		0.80	
 2Ch.6:11#14	N-DSM	Ἰσραήλ		0.80	
 2Ch.6:13#18	N-NSN	μῆκος	unsure	0.50	model: unsure
 2Ch.6:13#23	T-NSN	ὁ	unsure	0.50	model: unsure
