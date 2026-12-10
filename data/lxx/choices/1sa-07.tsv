@@ -293,7 +293,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.28:3#16	P-GSM	αὐτός		0.80	
 1Sa.28:3#18	N-NSM	Σαούλ		0.80	
 1Sa.28:3#19	V-2AAI-3S	περιαιρέω		0.80	
-1Sa.28:3#21	N-APM	ἐγγαστρίμυθος	guess	0.40	guess: the model answered with no candidates
 1Sa.28:4#2	V-PPI-3P	συναθροίζω		0.80	
 1Sa.28:4#8	V-PAI-3P	παρεμβάλλω		0.80	
 1Sa.28:4#10	N-ASF	Σωμάν		0.80	
@@ -311,7 +310,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.28:6#17	A-DPM	δῆλος	unsure	0.50	model: unsure
 1Sa.28:7#3	N-NSM	Σαούλ		0.80	
 1Sa.28:7#6	P-GSM	αὐτός		0.80	
-1Sa.28:7#10	A-ASF	ἐγγαστρίμυθος		0.80	
 1Sa.28:7#16	V-FAI-1S	ζητέω		0.80	
 1Sa.28:7#22	N-NPM	παῖς		0.80	
 1Sa.28:7#23	P-GSM	αὐτός		0.80	
@@ -329,7 +327,6 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.28:9#10	V-RAI-2S	εἴδω		0.80	
 1Sa.28:9#11	K-APN	ὅσος		0.80	
 1Sa.28:9#13	N-NSM	Σαούλ		0.80	
-1Sa.28:9#17	N-APM	ἐγγαστρίμυθος	guess	0.40	guess: the model answered with no candidates
 1Sa.28:9#26	I-ASN	τίς		0.80	
 1Sa.28:10#4	N-NSM	Σαούλ		0.80	
 1Sa.28:10#9	V-FMI-3S	ἀπαντάω		0.80	

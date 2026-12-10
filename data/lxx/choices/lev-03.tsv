@@ -425,12 +425,12 @@ Lev.11:20#2	A-NPN	πᾶς		0.80
 Lev.11:20#3	T-NPN	ὁ		0.80	
 Lev.11:20#4	N-NPN	ἑρπετόν		0.80	
 Lev.11:20#7	R-NPN	ὅς, ἥ		0.80	
-Lev.11:20#10	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Lev.11:20#10	A-APN	τέσσαρες		0.80	
 Lev.11:20#11	N-NPN	βδέλυγμα		0.80	
 Lev.11:21#2	D-APN	οὗτος		0.80	
 Lev.11:21#3	V-FDI-2P	φαγεῖν		0.80	
 Lev.11:21#9	R-NPN	ὅς, ἥ		0.80	
-Lev.11:21#12	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Lev.11:21#12	A-APN	τέσσαρες		0.80	
 Lev.11:21#14	N-APN	σκέλος		0.80	
 Lev.11:21#15	A-ASN-C	ἀνώτερος		0.80	
 Lev.11:21#18	P-GSN	αὐτός		0.80	
@@ -476,7 +476,7 @@ Lev.11:26#24	A-GPN	θνησιμαῖος		0.80
 Lev.11:26#25	P-GPN	αὐτός		0.80	
 Lev.11:27#8	A-DPN	πᾶς		0.80	
 Lev.11:27#11	R-NPN	ὅς, ἥ		0.80	
-Lev.11:27#14	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Lev.11:27#14	A-APN	τέσσαρες		0.80	
 Lev.11:27#15	A-NPN	ἀκάθαρτος		0.80	
 Lev.11:27#20	V-PMP-NSM	ἅπτω		0.80	
 Lev.11:27#21	T-GPN	ὁ		0.80	
@@ -607,7 +607,7 @@ Lev.11:41#4	R-NSN	ὅς, ἥ		0.80
 Lev.11:41#9	N-NSN	βδέλυγμα		0.80	
 Lev.11:41#10	D-NSN	οὗτος		0.80	
 Lev.11:41#14	V-FPI-3S	βιβρώσκω		0.80	
-Lev.11:42#12	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Lev.11:42#12	A-APN	τέσσαρες		0.80	
 Lev.11:42#14	A-GSN	πᾶς	unsure	0.50	model: unsure
 Lev.11:42#15	R-NSN	ὅς, ἥ		0.80	
 Lev.11:42#16	V-PAI-3S	πολυπληθέω		0.80	

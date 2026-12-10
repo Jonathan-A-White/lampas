@@ -59,6 +59,12 @@ export const hasLower = (word: string): boolean => word !== word.toUpperCase();
 export function spellings(form: string): Array<[string, string]> {
   const d = form.normalize('NFD');
   const out: Array<[string, string]> = [];
+  // The three that read a shape of Swete's own come first, so the ει read as ι does not offer a stem of the wrong word for them (ἱστήκει as ἱστήκι; story mw-u2w5klk.746):
+  // a pluperfect of ἵστημι without its augment (ἱστήκει for the New Testament's εἱστήκει), -ερ- for -αρ- in τέσσαρες (τέσσερα), and ν written before a velar at the start of a word
+  // (Ἐνκαταλέλοιπεν, σύνκαμψον for Ἐγκ-, σύγκ-).
+  if (/^ι[\u0313\u0314]στηκει(?:σαν)?$/.test(d.replace(/[\u0300\u0301\u0342]/g, ''))) out.push(['augment added to a pluperfect', `ε${d}`.normalize('NFC')]);
+  if (/τε[\u0300-\u0345]*σσε[\u0300-\u0345]*ρ/.test(d.toLowerCase())) out.push(['ερ written αρ', d.replace(/(σσ)ε([\u0300-\u0345]*)ρ/g, '$1α$2ρ').normalize('NFC')]);
+  if (/^(?:[εΕ][\u0300-\u036F]*|[σΣ]υ[\u0300-\u036F]*)ν[κγχξΚΓΧΞ]/.test(d)) out.push(['ν written before a velar', d.replace(/^([εΕ][\u0300-\u036F]*|[σΣ]υ[\u0300-\u036F]*)ν/, '$1γ').normalize('NFC')]);
   if (/ε[\u0301\u0342]?ι/.test(d)) out.push(['ει read as ι', d.replace(/ε([\u0301\u0342]?)ι/g, 'ι$1').normalize('NFC')]);
   if (/ι/.test(d) && !/ει/.test(d)) out.push(['ι read as ει', d.replace(/(^|[^ε])ι/, '$1ει').normalize('NFC')]);
   if (/([σξψ]ι|ε)[\u0300-\u036F]*$/.test(d)) out.push(['movable ν added', `${form}ν`]);

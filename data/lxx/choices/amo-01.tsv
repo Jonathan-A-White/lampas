@@ -247,7 +247,7 @@ Amo.3:14#17	N-GSF	Βαιθήλ		0.80
 Amo.3:14#19	V-2FPI-3S	κατασκάπτω		0.80	
 Amo.3:14#20	T-NPN	ὁ		0.80	
 Amo.3:14#21	N-NPN	κέρας		0.80	
-Amo.3:15#1	V-FAI-1S	συγχέω	guess	0.40	guess: the model answered with no candidates
+Amo.3:15#1	V-FAI-1S	συγχέω		0.80	
 Amo.3:15#7	A-ASM	περίπτερος		0.80	
 Amo.3:15#12	A-ASM	θερινός		0.80	
 Amo.3:15#15	N-NPM	οἶκος		0.80	

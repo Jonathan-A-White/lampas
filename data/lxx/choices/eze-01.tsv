@@ -122,7 +122,7 @@ Eze.1:16#16	N-NSN	ἔργον		0.80
 Eze.1:16#17	P-GPM	αὐτός	unsure	0.50	model: unsure
 Eze.1:16#22	N-NSM	τροχός		0.80	
 Eze.1:17#2	T-APN	ὁ		0.80	
-Eze.1:17#3	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.1:17#3	A-APN	τέσσαρες		0.80	
 Eze.1:17#4	N-APN	μέρος		0.80	
 Eze.1:17#5	P-GPN	αὐτός		0.80	
 Eze.1:17#8	V-IAI-3P	ἐπιστρέφω		0.80	
@@ -155,7 +155,7 @@ Eze.1:20#17	P-DPN	αὐτός	unsure	0.50	model: unsure
 Eze.1:20#19	N-NSN	πνεῦμα		0.80	
 Eze.1:21#4	P-APN	αὐτός		0.80	
 Eze.1:21#10	P-APN	αὐτός		0.80	
-Eze.1:21#11	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Eze.1:21#11	V-LAI-3P	ἵστημι		0.80	
 Eze.1:21#14	T-DSN	ὁ		0.80	
 Eze.1:21#15	V-PAN	ἐξαίρω		0.80	
 Eze.1:21#16	P-APN	αὐτός		0.80	

@@ -22,7 +22,7 @@ Psa.75:4#2	V-AAI-3S	συντρίβω	guess	0.40	guess: the model answered with n
 Psa.75:4#3	T-APN	ὁ		0.80	
 Psa.75:4#4	N-APN	κράτος		0.80	
 Psa.75:4#7	N-ASN	ὅπλον		0.80	
-Psa.75:4#13	V-FAI-3S	συγκλάω	guess	0.40	guess: the model answered with no candidates
+Psa.75:4#13	V-FAI-3S	συγκλάω		0.80	
 Psa.75:4#14	T-APN	ὁ		0.80	
 Psa.75:4#15	N-APN	κέρας		0.80	
 Psa.75:4#16	N-NSN	διάψαλμα	unsure	0.50	model: unsure

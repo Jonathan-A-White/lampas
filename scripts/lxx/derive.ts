@@ -30,11 +30,18 @@ export const OUT_DIR = join('data', 'lxx');
 
 /** The spelling fallbacks' notes, in words without Greek letters (no column but the lemma and the candidates holds Greek). */
 const SPELLING_NOTE: Readonly<Record<string, string>> = {
+  'augment added to a pluperfect': 'spelling: augment added to a pluperfect',
+  'ερ written αρ': 'spelling: er written ar',
+  'ν written before a velar': 'spelling: nu written before a velar',
   'ει read as ι': 'spelling: i written ei',
   'ι read as ει': 'spelling: ei written i',
   'movable ν added': 'spelling: movable nu added',
   'movable ν dropped': 'spelling: movable nu dropped',
 };
+/** Swete's own shapes among the spellings (swete.ts spellings, story mw-u2w5klk.746): the ones Morpheus's cache is asked about too, as it may know the word the other spelling is. */
+const OWN_SPELLINGS: ReadonlySet<string> = new Set(['augment added to a pluperfect', 'ερ written αρ', 'ν written before a velar']);
+const OWN_SPELLING_NOTES: ReadonlySet<string> = new Set([...OWN_SPELLINGS].map((why) => SPELLING_NOTE[why]));
+export const NOTE_OWN_SPELLING = "Swete's own spelling of a form the New Testament lacks: for the model";
 export const NOTE_UNACCENTED = 'unaccented: matched without accents';
 export const NOTE_CAPITALS = 'capitals';
 export const NOTE_BRACKETS = 'brackets: letters Swete supplied';
@@ -100,7 +107,11 @@ export function deriveWord(
   cache: ParseCache = new Map(),
   morpheus?: MorpheusCache,
 ): DerivedWord | PendingWord {
-  const out = layersOneAndTwo(word, index, parser, cache, morpheus);
+  const found = layersOneAndTwo(word, index, parser, cache, morpheus);
+  // A form read through one of Swete's own shapes (OWN_SPELLINGS) is offered, never settled: an ending two parsings share (ἐνκατέλιπόν, 1S or 3P; ἐνκλοίωσαι, an infinitive or a
+  // middle imperative) is the model's to choose, and the layers' dominance rules read the other spelling's counts, not this word's (story mw-u2w5klk.746)
+  const own = 'layer' in found && found.notes.some((n) => OWN_SPELLING_NOTES.has(n));
+  const out: DerivedWord | PendingWord = own ? { ref: found.ref, candidates: found.candidates, notes: [...found.notes, NOTE_OWN_SPELLING] } : found;
   const owed = nameCandidates(word.form, out.candidates, parser.names);
   if (owed.length === 0) return out;
   // An indeclinable name has one form for every case: what the New Testament or the parser settled it on is one case of several, so it waits for the agreement check or the model
@@ -162,7 +173,19 @@ function layersOneAndTwo(
   }
   const settled = settleParsed(fromParser);
   if (!settled) {
-    const given = fromParser.length === 0 ? morpheusCandidates(word.form, morpheus) : [];
+    let given = fromParser.length === 0 ? morpheusCandidates(word.form, morpheus) : [];
+    // Morpheus is asked the form as Swete prints it (a capital kept, Ἐνκαταλέλοιπεν, Eze.9:9#29: it knows nothing of it) and may know the same word's other spelling from another place in the book
+    // (ἐγκαταλέλοιπεν), so each of Swete's other spellings is looked up in the cache, as the form is, when the form's own gave nothing (story mw-u2w5klk.746)
+    if (fromParser.length === 0 && given.length === 0) {
+      for (const [why, alt] of spellings(word.form).filter(([w]) => OWN_SPELLINGS.has(w))) {
+        const own = morpheusCandidates(alt, morpheus);
+        given = own.length ? own : morpheusCandidates(keyOf(alt), morpheus);
+        if (given.length) {
+          notes.push(SPELLING_NOTE[why]);
+          break;
+        }
+      }
+    }
     if (given.length) return { ref: word.ref, candidates: given, notes: [...notes, NOTE_MORPHEUS] };
     return { ref: word.ref, candidates: fromParser, notes: [...notes, fromParser.length ? NOTE_CANDIDATES : NOTE_NO_CANDIDATE] };
   }

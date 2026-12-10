@@ -538,7 +538,7 @@ Gen.31:39#12	N-APN	κλέμμα		0.80
 Gen.31:40#4	V-PPP-NSM	συγκαίω		0.80	
 Gen.31:41#1	D-APN	οὗτος		0.80	
 Gen.31:41#4	N-APN	ἔτος		0.80	
-Gen.31:41#15	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Gen.31:41#15	A-APN	τέσσαρες		0.80	
 Gen.31:41#16	N-APN	ἔτος		0.80	
 Gen.31:41#18	T-GPF	ὁ		0.80	
 Gen.31:41#24	N-APN	ἔτος		0.80	

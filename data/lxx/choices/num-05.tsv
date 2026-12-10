@@ -311,7 +311,7 @@ Num.16:27#6	N-GSM	Κορέ		0.80
 Num.16:27#9	N-NSM	Δαθάν		0.80	
 Num.16:27#11	N-NSM	Ἀβειρών		0.80	
 Num.16:27#12	V-2AAI-3P	ἐξέρχομαι		0.80	
-Num.16:27#14	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Num.16:27#14	V-LAI-3P	ἵστημι		0.80	
 Num.16:27#18	T-GPF	ὁ		0.80	
 Num.16:27#19	N-GPF	σκηνή		0.80	
 Num.16:27#20	P-GPM	αὐτός		0.80	

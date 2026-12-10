@@ -177,7 +177,6 @@ Exo.23:30#9	V-APS-2S	αὐξάνω		0.80
 Exo.23:31#2	V-FAI-1S	τίθημι		0.80	
 Exo.23:31#3	T-APN	ὁ		0.80	
 Exo.23:31#4	N-APN	ὅριον		0.80	
-Exo.23:31#31	V-PNP-APM	ἐγκάθημαι		0.80	
 Exo.23:31#36	V-FAI-1S	ἐκβάλλω		0.80	
 Exo.23:32#2	V-FMI-2S	συγκατατίθημι		0.80	
 Exo.23:32#3	P-DPM	αὐτός		0.80	
@@ -238,7 +237,7 @@ Exo.24:9#9	N-NSM	Ἀβιούδ		0.80
 Exo.24:9#14	N-GSM	Ἰσραήλ		0.80	
 Exo.24:10#2	V-2AAI-3P	εἴδω		0.80	
 Exo.24:10#5	ADV	οὗ		0.80	
-Exo.24:10#6	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Exo.24:10#6	V-LAI-3S	ἵστημι		0.80	
 Exo.24:10#9	T-GSM	ὁ		0.80	
 Exo.24:10#10	N-GSM	Ἰσραήλ		0.80	
 Exo.24:10#12	T-APN	ὁ		0.80	
@@ -346,7 +345,7 @@ Exo.25:11#2	V-FAI-2S	ἐλαύνω		0.80
 Exo.25:11#4	A-NPM	τέσσαρες	unsure	0.50	model: unsure
 Exo.25:11#8	V-FAI-2S	ἐπιτίθημι		0.80	
 Exo.25:11#10	T-APN	ὁ		0.80	
-Exo.25:11#11	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Exo.25:11#11	A-APN	τέσσαρες		0.80	
 Exo.25:11#12	N-APN	κλίτος		0.80	
 Exo.25:11#16	T-ASN	ὁ		0.80	
 Exo.25:11#17	N-ASN	κλίτος		0.80	
@@ -449,7 +448,7 @@ Exo.25:25#3	A-NPM	τέσσαρες	unsure	0.50	model: unsure
 Exo.25:25#7	V-FAI-2S	ἐπιτίθημι		0.80	
 Exo.25:25#9	A-NPM	τέσσαρες	unsure	0.50	model: unsure
 Exo.25:25#12	T-APN	ὁ		0.80	
-Exo.25:25#13	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Exo.25:25#13	A-APN	τέσσαρες		0.80	
 Exo.25:25#14	N-APN	μέρος		0.80	
 Exo.25:26#10	V-PAN	αἴρω		0.80	
 Exo.25:26#12	P-DPM	αὐτός		0.80	

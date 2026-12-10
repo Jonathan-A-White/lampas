@@ -257,7 +257,7 @@ Jos.3:16#27	N-GSM	ἅλς		0.80
 Jos.3:16#30	T-ASN	ὁ		0.80	
 Jos.3:16#31	N-ASN	τέλος		0.80	
 Jos.3:16#32	V-2AAI-3S	ἐκλείπω		0.80	
-Jos.3:16#36	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Jos.3:16#36	V-LAI-3S	ἵστημι		0.80	
 Jos.3:16#38	N-GSF	Ἱεριχώ		0.80	
 Jos.3:17#15	A-DSN	μέσος		0.80	
 Jos.3:17#22	N-GSM	Ἰσραήλ		0.80	
@@ -305,7 +305,7 @@ Jos.4:9#9	P-DSM	αὐτός		0.80
 Jos.4:9#13	T-DSM	ὁ		0.80	
 Jos.4:9#14	V-2ADP-DSM	γίνομαι		0.80	
 Jos.4:9#34	N-GSF	ἡμέρα		0.80	
-Jos.4:10#1	V-LAI-3P	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Jos.4:10#1	V-LAI-3P	ἵστημι		0.80	
 Jos.4:10#15	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
 Jos.4:10#18	A-APN	πᾶς		0.80	
 Jos.4:10#19	R-APN	ὅς, ἥ		0.80	

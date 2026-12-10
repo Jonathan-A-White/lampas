@@ -480,7 +480,7 @@ Pro.24:58#2	N-NSF	οἰκέτις		0.80
 Pro.24:58#7	N-ASF	Κυρία		0.80	
 Pro.24:58#9	A-NSF	μισητός		0.80	
 Pro.24:58#12	V-2AAS-3S	τυγχάνω		0.80	
-Pro.24:59#1	A-NPN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Pro.24:59#1	A-NPN	τέσσαρες		0.80	
 Pro.24:59#3	A-NPN	ἐλάχιστος	unsure	0.50	model: unsure
 Pro.24:59#7	D-NPN	οὗτος		0.80	
 Pro.24:59#10	A-NPN-C	σοφός		0.80	

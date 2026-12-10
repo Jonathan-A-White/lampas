@@ -347,7 +347,7 @@ Eze.42:18#7	T-ASN	ὁ		0.80
 Eze.42:18#9	N-ASN	πρόσωπον		0.80	
 Eze.42:19#7	PREP	κατέναντι		0.80	
 Eze.42:20#1	T-NPN	ὁ	unsure	0.50	model: unsure
-Eze.42:20#2	A-NPN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.42:20#2	A-NPN	τέσσαρες		0.80	
 Eze.42:20#3	N-NPN	μέρος		0.80	
 Eze.42:20#4	T-GSM	ὁ		0.80	
 Eze.42:20#5	P-GSM	αὐτός		0.80	
@@ -384,7 +384,7 @@ Eze.43:4#16	N-APF	ἀνατολή		0.80
 Eze.43:5#4	N-NSN	πνεῦμα		0.80	
 Eze.43:5#15	A-NSM	πλήρης		0.80	
 Eze.43:6#2	V-2AAI-1S	ἵστημι		0.80	
-Eze.43:6#15	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Eze.43:6#15	V-LAI-3S	ἵστημι		0.80	
 Eze.43:6#16	V-PMP-NSM	ἔχω	unsure	0.50	model: unsure
 Eze.43:7#22	R-DPM	ὅς, ἥ	unsure	0.50	model: unsure
 Eze.43:7#24	T-NSN	ὁ		0.80	
@@ -512,7 +512,7 @@ Eze.43:16#3	N-NSN	αριήλ		0.80
 Eze.43:16#8	N-APM	πῆχυς		0.80	
 Eze.43:16#10	A-NSN	τετράγωνος		0.80	
 Eze.43:16#12	T-APN	ὁ		0.80	
-Eze.43:16#13	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.43:16#13	A-APN	τέσσαρες		0.80	
 Eze.43:16#14	N-APN	μέρος		0.80	
 Eze.43:16#15	P-GSN	αὐτός		0.80	
 Eze.43:17#2	T-NSN	ὁ		0.80	
@@ -524,7 +524,7 @@ Eze.43:17#10	N-APM	πῆχυς		0.80
 Eze.43:17#12	A-NPM	τέσσαρες		0.80	
 Eze.43:17#13	T-NSN	ὁ		0.80	
 Eze.43:17#14	N-NSN	εὖρος		0.80	
-Eze.43:17#16	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.43:17#16	A-APN	τέσσαρες		0.80	
 Eze.43:17#17	N-APN	μέρος		0.80	
 Eze.43:17#18	P-GSN	αὐτός		0.80	
 Eze.43:17#20	T-NSN	ὁ		0.80	
@@ -558,7 +558,7 @@ Eze.43:19#13	V-PAP-DPM	ἐγγίζω	guess	0.40	guess: the model chose outside t
 Eze.43:19#27	N-GSF	ἁμαρτία		0.80	
 Eze.43:20#6	P-GSM	αὐτός		0.80	
 Eze.43:20#10	T-APN	ὁ		0.80	
-Eze.43:20#11	A-APN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Eze.43:20#11	A-APN	τέσσαρες		0.80	
 Eze.43:20#12	N-APN	κέρας		0.80	
 Eze.43:20#19	N-APF	γωνία		0.80	
 Eze.43:20#20	T-GSN	ὁ		0.80	

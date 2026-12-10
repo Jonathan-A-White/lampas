@@ -156,7 +156,11 @@ export function checkChoices(
     const exact = same.length ? same : named;
     // a lemma written in lower case for a listed capitalised name (δορκάς for Δορκάς, Pro.6:5#4) is that candidate's reading, as applyChoices takes it, and keeps the lemma the line wrote
     const letters = exact.length ? [] : word.candidates.filter((c) => reads(c) && sameLetters(c.lemma, line.lemma));
-    const hits = exact.length ? exact : letters;
+    // a lemma the listing hides (`hidden`, complete.ts madeUp: a made-up or wrong reading kept for an earlier session's choice) is not a second lemma to a line that names none: it chooses among the shown readings
+    // (story mw-u2w5klk.746: Dan.8:4#9 ἀνατολάς N-APF was refused 'more than one lemma' with ἀνατολή the only one in the listing); a line that names the hidden lemma still takes it
+    const reading = exact.length ? exact : letters;
+    const shownHits = reading.filter((c) => !c.hidden);
+    const hits = !line.lemma && shownHits.length ? shownHits : reading;
     const guess = line.mark === 'guess';
     if (hits.length === 0 && !guess) {
       offences.push(

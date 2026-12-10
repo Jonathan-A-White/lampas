@@ -564,7 +564,6 @@ Mic.7:4#20	P-GPM	αὐτός		0.80
 Mic.7:5#2	V-PAM-2P	καταπιστεύω		0.80	
 Mic.7:5#4	A-DPM	φίλος		0.80	
 Mic.7:5#9	V-PNP-DPM	ἡγέομαι		0.80	
-Mic.7:5#12	N-GSF	σύγκοιτος	guess	0.40	guess: the model answered with no candidates
 Mic.7:5#14	V-AMM-2S	φυλάσσω	guess	0.40	guess: the model chose outside the candidates
 Mic.7:5#15	T-GSN	ὁ		0.80	
 Mic.7:5#16	V-2AMN	ἀνατίθημι		0.80	

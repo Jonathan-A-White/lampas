@@ -131,7 +131,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.7:17#10	T-NPN	ὁ		0.80	
 1Ki.7:17#11	V-PAP-NPN	προσέχω		0.80	
 1Ki.7:17#12	A-NPN	χάλκεος		0.80	
-1Ki.7:17#14	A-NPN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+1Ki.7:17#14	A-NPN	τέσσαρες		0.80	
 1Ki.7:17#15	N-NPN	μέρος		0.80	
 1Ki.7:17#16	P-GPM	αὐτός		0.80	
 1Ki.7:18#7	T-DSM	ὁ		0.80	
@@ -424,7 +424,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.8:14#12	A-ASM	πᾶς		0.80	
 1Ki.8:14#13	N-ASM	Ἰσραήλ		0.80	
 1Ki.8:14#17	N-GSM	Ἰσραήλ		0.80	
-1Ki.8:14#18	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+1Ki.8:14#18	V-LAI-3S	ἵστημι		0.80	
 1Ki.8:15#7	N-GSM	Ἰσραήλ		0.80	
 1Ki.8:15#14	P-GSM	αὐτός		0.80	
 1Ki.8:15#16	N-ASM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	

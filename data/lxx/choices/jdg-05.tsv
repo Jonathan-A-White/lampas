@@ -187,7 +187,7 @@ Jdg.16:28#31	T-DPM	ὁ		0.80
 Jdg.16:28#32	A-DPM	ἀλλόφυλος		0.80	
 Jdg.16:29#3	N-NSM	Σαμψών		0.80	
 Jdg.16:29#6	N-APM	κίων		0.80	
-Jdg.16:29#13	V-LAI-3S	ἵστημι	guess	0.40	guess: the model answered with no candidates
+Jdg.16:29#13	V-LAI-3S	ἵστημι		0.80	
 Jdg.16:29#15	V-API-3S	ἐπιστηρίζω		0.80	
 Jdg.16:29#23	P-GSM	αὐτός		0.80	
 Jdg.16:29#27	A-DSF	ἀριστερός		0.80	

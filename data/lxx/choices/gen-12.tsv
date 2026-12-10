@@ -187,7 +187,7 @@ Gen.47:24#9	N-ASN	μέρος		0.80
 Gen.47:24#10	T-DSM	ὁ		0.80	
 Gen.47:24#11	N-DSM	Φαραώ		0.80	
 Gen.47:24#12	T-NPN	ὁ		0.80	
-Gen.47:24#14	A-NPN	τέσσαρες	guess	0.40	guess: the model answered with no candidates
+Gen.47:24#14	A-NPN	τέσσαρες		0.80	
 Gen.47:24#15	N-NPN	μέρος		0.80	
 Gen.47:24#18	P-DPM	αὐτός		0.80	
 Gen.47:24#20	N-ASN	σπέρμα		0.80	
