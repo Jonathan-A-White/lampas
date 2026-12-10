@@ -1,6 +1,6 @@
 // src/timeline/motion.ts — how the timeline strip moves, as pure maths (mw-fnvjof.17.317.2, docs/timeline-design.md 'Motion'; ported from prototypes/timeline/timeline.js): a fling's
-// glide and where it rests, the snap to the chapter, the give past an end, and a flight from one view to another.
-import { K_MAX, T0, T1, clamp, kMin, type View } from './axis';
+// glide and where it rests, the snap to the chapter, and a flight from one view to another.
+import { clamp, type View } from './axis';
 import { MOTION } from './design';
 
 /** Where a fling let go at `x` with `velocity` px/ms comes to rest. */
@@ -9,14 +9,6 @@ export const glideRest = (x: number, velocity: number): number => x + velocity *
 export const glideAt = (from: number, rest: number, ms: number): number => rest - (rest - from) * Math.exp(-ms / MOTION.GLIDE_MS);
 /** Snap to the chapter: a rest within SNAP_PX of the chapter's place is the chapter's place. Both in px. */
 export const snapRest = (rest: number, home: number): number => (Math.abs(rest - home) < MOTION.SNAP_PX ? home : rest);
-
-/** Past an end of the Bible's time the strip follows the finger by RUBBER of its travel. */
-export const rubberC = (c: number): number => (c < T0 ? T0 + (c - T0) * MOTION.RUBBER : c > T1 ? T1 + (c - T1) * MOTION.RUBBER : c);
-/** And past an end of the zoom, in a strip `width` px wide. */
-export function rubberK(k: number, width: number): number {
-  const low = kMin(width);
-  return k < low ? low * (k / low) ** MOTION.RUBBER : k > K_MAX ? K_MAX * (k / K_MAX) ** MOTION.RUBBER : k;
-}
 
 /**
  * A flight from one view to another, `share` 0 to 1 of the way: van Wijk and Nuij's smooth zoom-and-pan (the path d3-interpolate's interpolateZoom takes), in one dimension. Far

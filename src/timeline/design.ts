@@ -69,8 +69,6 @@ export const LAYOUT = {
   PEOPLE_SHARE: 0.6,
   /** the fade at each side, where time goes on */
   EDGE_FADE: 16,
-  /** the room left of the whole Bible, so its first year is written whole */
-  WHOLE_PAD: 32,
   /** the room right of it: the two zoom buttons at the ruler's end and a fade, so AD 1 is never under them */
   ZOOM_BOX: 104,
   /** titles and names (text-base) */

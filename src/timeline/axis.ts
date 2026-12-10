@@ -42,13 +42,17 @@ export function yearLabel(t: number): string {
   return year <= 0 ? `${1 - year} BC` : `AD ${year}`;
 }
 
-/** The Bible's time on the axis: 4004 BC (the first year of the data) to AD 100. */
+/**
+ * The Bible's time on the axis: Creation, 4004 BC (the first year of the data, Ussher's dating), to AD 100. The strip never shows a year before T0 (tests/unit/timeline-strip.test.ts
+ * reads the data's earliest year and holds T0 to it). T1 is AD 100, a round year after the data's last date (about AD 60, Paul's last dated events): the last books (Revelation,
+ * about AD 95) have no dated event, and a round end keeps AD 1 and the New Testament's last years clear of the zoom buttons' box.
+ */
 export const T0 = tOf(-4004);
 export const T1 = 100;
 /** The closest zoom: a day DAY_PX wide. */
 export const K_MAX = LAYOUT.DAY_PX * 365;
 /** The widest zoom: the whole Bible in the width. */
-export const kMin = (width: number): number => (width - LAYOUT.WHOLE_PAD - LAYOUT.ZOOM_BOX) / (T1 - T0);
+export const kMin = (width: number): number => (width - LAYOUT.ZOOM_BOX) / (T1 - T0);
 
 export const xOf = (t: number, view: View, width: number): number => (t - view.c) * view.k + width / 2;
 export const tAt = (x: number, view: View, width: number): number => view.c + (x - width / 2) / view.k;
@@ -64,8 +68,18 @@ export function homeView(span: { from: number; to: number }, width: number): Vie
   return fitView(a, Math.max(tOf(span.to), a + 1), width);
 }
 
-/** The whole Bible in the width: 4004 BC a little in from the left, AD 100 short of the zoom buttons. */
-export const wholeView = (width: number): View => ({ c: T0 + (width / 2 - LAYOUT.WHOLE_PAD) / kMin(width), k: kMin(width) });
+/** The whole Bible in the width: 4004 BC (Creation) at the left edge, AD 100 short of the zoom buttons. */
+export const wholeView = (width: number): View => ({ c: T0 + width / 2 / kMin(width), k: kMin(width) });
+
+/**
+ * The nearest view the strip may show: the zoom between the widest and the closest, and the middle placed so the left edge is no earlier than Creation (T0) and the right edge no later
+ * than AD 100 (T1) with the room the zoom buttons take (ZOOM_BOX px). At the widest zoom that is exactly the whole Bible's view.
+ */
+export function boundView(view: View, width: number): View {
+  const k = clamp(view.k, kMin(width), K_MAX);
+  const half = width / 2 / k;
+  return { c: clamp(view.c, T0 + half, T1 + LAYOUT.ZOOM_BOX / k - half), k };
+}
 
 const YEAR_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
 const MINOR_OF: Record<number, number> = { 1: 0, 2: 1, 5: 1, 10: 5, 20: 10, 50: 10, 100: 50, 200: 100, 500: 100, 1000: 500, 2000: 1000 };
@@ -92,8 +106,9 @@ export interface Tick {
  */
 export function ticks(view: View, width: number): { major: Tick[]; minor: number[] } {
   const { k } = view;
-  const from = tAt(-LAYOUT.TICK_GAP, view, width);
-  const to = tAt(width + LAYOUT.TICK_GAP, view, width);
+  // no year is written before Creation or after AD 100, so none is looked for there
+  const from = Math.max(T0, tAt(-LAYOUT.TICK_GAP, view, width));
+  const to = Math.min(T1, tAt(width + LAYOUT.TICK_GAP, view, width));
   const major: Tick[] = [];
   let minor: number[] = [];
   if (k < 2 * LAYOUT.TICK_GAP) {
