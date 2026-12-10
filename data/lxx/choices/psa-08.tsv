@@ -474,7 +474,7 @@ Psa.91:11#5	T-NSN	ὁ		0.80
 Psa.91:11#6	N-NSN	κέρας		0.80	
 Psa.91:11#9	T-NSN	ὁ		0.80	
 Psa.91:11#10	N-NSN	γῆρας		0.80	
-Psa.91:11#14	A-DSN	πίων	guess	0.40	guess: the model chose outside the candidates
+Psa.91:11#14	A-DSN	πίων		0.80	
 Psa.91:12#12	T-DPM	ὁ		0.80	
 Psa.91:12#13	V-PMP-DPM	ἐπανίστημι	guess	0.40	guess: the model answered with no candidates
 Psa.91:12#16	V-PNP-DPM	πονηρεύομαι		0.80	
@@ -485,7 +485,7 @@ Psa.91:13#3	N-NSM	φοῖνιξ		0.80
 Psa.91:13#12	V-FPI-3S	πληθύνω		0.80	
 Psa.91:14#1	V-RPP-NPM	φυτεύω		0.80	
 Psa.91:15#2	V-FPI-3P	πληθύνω		0.80	
-Psa.91:15#5	A-DSN	πίων	guess	0.40	guess: the model chose outside the candidates
+Psa.91:15#5	A-DSN	πίων		0.80	
 Psa.91:16#4	A-NSM	εὐθής		0.80	
 Psa.91:16#14	P-DSM	αὐτός		0.80	
 Psa.92:1#6	CONJ	ὅτε		0.80	

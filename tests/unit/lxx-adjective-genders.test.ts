@@ -331,4 +331,58 @@ describe('a comparative or a superlative is offered under its positive and under
     // the positive of the form is no comparative
     lacks(listed('ἰσχυραί', [cand('ἰσχυρός', 'A-NPF')]), 'ἰσχυρός A-NPF-C', 'ἰσχυρός A-NPF-S');
   });
+  // the rows TBESG really gives: πίων G:N (no gender), πυρίκαυστος G:N-M, αἰχμάλωτος G:N-M with `-ον`, λοιμός G:N-M: each headed as a noun, and used as an adjective by the Septuagint
+  const NOUN_HEADED = readTbesg(
+    [
+      'G8798\tG8798 =\tG8798\tπίων\tpiōn\tG:N\tplenty\t1. <i>neuter</i> πῖον, <i>genitive</i> πίονος, <b>fat, plump </b>, Lat. <i>pinguis</i>, (Homer)',
+      'G8993\tG8993 =\tG8993\tπυρίκαυστος\tpurikaustos\tG:N-M\tscorched\tor -καυτος, <b>burnt in fire </b>, (Iliad by Homer) (ML)',
+      'G0164\tG0164 =\tG0164\tαἰχμάλωτος\taichmalōtos\tG:N-M\tcaptive\t<b>αἰχμάλωτος</b>, -ον <BR /> (αἰχμή, <b>a spear</b>), <BR /><b>captive</b>: <ref=\'Luk.4.18\'>Luk.4:18</ref> (LXX).†<BR /> (AS)',
+      'G3061\tG3061 =\tG3061\tλοιμός\tloimos\tG:N-M\tpestilence\t <b>λοιμός</b>, -οῦ, ὁ <BR /> <b>pestilence</b>: pl., Luk.21:11; of persons, <b>a pest</b>',
+    ].join('\n'),
+  );
+  const noun = (form: string): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc(form), undefined, { lexicon: NOUN_HEADED, ntPos: new Map<string, Set<string>>() })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('reads πίων, TBESG heads it only as a noun (G:N), as the adjective in each case and gender its ending has: Num.13:21#6, Gen.49:15#11 A-NSF, Gen.49:20#2 A-NSM, Isa.17:4#15 πίονα, Psa.91:11#14 πίονι (mw-u2w5klk.735)', () => {
+    has(noun('πίων'), 'πίων A-NSM', 'πίων A-NSF');
+    has(noun('πίονα'), 'πίων A-ASM', 'πίων A-ASF', 'πίων A-NPN', 'πίων A-APN');
+    has(noun('πίονι'), 'πίων A-DSM', 'πίων A-DSF', 'πίων A-DSN');
+    has(noun('πῖον'), 'πίων A-NSN', 'πίων A-ASN');
+    has(noun('πίονος'), 'πίων A-GSM', 'πίων A-GSN');
+  });
+
+  it('reads πυρίκαυστος and αἰχμάλωτος, TBESG heads them only as nouns (G:N-M), as the adjective: Isa.1:7#8 πυρίκαυστοι A-NPM and A-NPF, Isa.52:2#15 αἰχμάλωτος A-NSF, A-NSM (mw-u2w5klk.735)', () => {
+    has(noun('πυρίκαυστοι'), 'πυρίκαυστος A-NPM', 'πυρίκαυστος A-NPF');
+    has(noun('πυρίκαυστος'), 'πυρίκαυστος A-NSM', 'πυρίκαυστος A-NSF');
+    has(noun('αἰχμάλωτος'), 'αἰχμάλωτος A-NSM', 'αἰχμάλωτος A-NSF');
+    has(noun('αἰχμαλώτους'), 'αἰχμάλωτος A-APM', 'αἰχμάλωτος A-APF');
+    has(noun('αἰχμαλώτων'), 'αἰχμάλωτος A-GPM', 'αἰχμάλωτος A-GPF', 'αἰχμάλωτος A-GPN');
+  });
+
+  it('reads λοιμήν, a pest said of a daughter, as λοιμός A-ASF: 1Sa.1:16#8 (mw-u2w5klk.735)', () => {
+    has(noun('λοιμήν'), 'λοιμός A-ASF');
+    has(noun('λοιμοί'), 'λοιμός A-NPM');
+  });
+
+  it('takes the place of a reading only Morpheus\'s cache has, so a host with no cache offers it too: Isa.1:7#8 πυρίκαυστοι A-NPF (mw-u2w5klk.735)', () => {
+    const cached: WordCandidate = { lemma: nfc('πυρίκαυστος'), morph: 'A-NPF', support: 0, share: 0, via: ['Morpheus'], source: 'morpheus' };
+    const word: PendingWord = { ref: 'Isa.1:7#8', candidates: [cached], notes: [] };
+    const got = completeReadings([word], () => nfc('πυρίκαυστοι'), undefined, { lexicon: NOUN_HEADED, ntPos: new Map<string, Set<string>>() })[0].candidates.filter((c) => !c.hidden);
+    const feminine = got.filter((c) => c.morph === 'A-NPF');
+    expect(feminine).toHaveLength(1);
+    expect(feminine[0].source).toBeUndefined();
+  });
+
+  it('keeps these nouns nouns and the rest of the nouns untouched: no adjective for a form that is not the stem and an ending, a lexicon without the lemma, or a noun not on the list (mw-u2w5klk.735)', () => {
+    expect(noun('πίστις').some((r) => / A-/.test(r))).toBe(false);
+    expect(noun('πιονεῖον').some((r) => / A-/.test(r))).toBe(false);
+    const none = readTbesg('G3056\tG3056 =\tG3056\tλόγος\tlogos\tG:N-M\tword');
+    const word: PendingWord = { ref: 'x#1', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+    const got = completeReadings([word], () => nfc('λόγος'), undefined, { lexicon: none, ntPos: new Map<string, Set<string>>() })[0].candidates.filter((c) => !c.hidden);
+    expect(got.some((c) => /^A-/.test(c.morph))).toBe(false);
+    const empty = completeReadings([{ ref: 'x#1', candidates: [], notes: [NOTE_NO_CANDIDATE] }], () => nfc('πίων'), undefined, { lexicon: none, ntPos: new Map<string, Set<string>>() })[0].candidates;
+    expect(empty.some((c) => /^A-/.test(c.morph))).toBe(false);
+  });
 });

@@ -63,6 +63,8 @@
 //      A-DSF-C) and TBESG and Morpheus head the comparative (νεώτερος, μείζων), so a form that is a degree's mark and an ending is offered, each case, number and gender its ending has, with -C or -S, under the positive's lemma and under its
 //      own where it is a word of its own (μείζων, 'πλείων, πλεῖον', βέλτιστος, κάλλιστος, ἔχθιστος), with no candidate of either needed: φρονιμώτατος, ἀφρονέστατος, ἀσεβέστατε, ἰσχυρότεραι, βέλτιστα (the positive found in TBESG by the
 //      form's stem and connecting vowel, -ος, -ής and -ων); the table of the irregular ones is IRREGULAR_SUPERLATIVES and IRREGULAR_COMPARATIVES; and a comparative's nominative in -ων has its feminine (ἐλάττων, `adjectiveReadings`).
+//  19. an adjective TBESG heads only as a noun (story mw-u2w5klk.735; `NOUN_ADJECTIVES`, in `shapeReadings`): πίων (G:N), πυρίκαυστος, αἰχμάλωτος and λοιμός (G:N-M) are offered the adjective's A- reading of each case, number and gender the form's
+//      ending has, with no candidate needed, and in place of a reading only Morpheus's cache had; a lemma not in the table is never read so (a noun in -ος is no adjective).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1789,6 +1791,22 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       if (out.some((c) => c.lemma === lemma && c.morph.startsWith('A-')) || entriesOf(lemma).length === 0) continue;
       for (const reading of adjectiveReadings(beside(lemma, 'A-ASN-C', VIA_COMPARATIVE_NOUN), form)) if (!owned(lemma, reading)) out.push(beside(lemma, reading, VIA_COMPARATIVE_NOUN));
     }
+    // an adjective TBESG heads only as a noun (πίων G:N, πυρίκαυστος and αἰχμάλωτος G:N-M, λοιμός G:N-M, story mw-u2w5klk.735): the adjective's readings of the form, each case, number and gender its ending has, with no candidate needed
+    for (const [lemma, kind] of NOUN_ADJECTIVES) {
+      if (entriesOf(lemma).length === 0) continue;
+      const seed = beside(lemma, 'A-NSM', VIA_NOUN_ADJECTIVE);
+      const readings = adjectiveReadings(seed, form);
+      // a form that is the whole lemma in -ων is the nominative of the masculine and the feminine (adjectiveReadings gives it to a comparative only)
+      if (readings.length === 0 && letters === bareOf(lemma) && letters.endsWith('ων')) readings.push('A-NSM', 'A-NSF');
+      // an adjective of two endings has no feminine of its own: the masculine's form is the feminine's
+      if (kind === 'two') for (const reading of [...readings]) if (/^A-[NGDAV][SP]M$/.test(reading)) readings.push(withCng(reading, `${reading.slice(2, 4)}F`));
+      // a reading only Morpheus's cache has (Isa.1:7#8 πυρίκαυστος A-NPF) is the parser's too, so a host with no cache holds the row's reading: it takes the cache's place
+      for (const reading of readings) {
+        const cached = out.findIndex((c) => c.lemma === lemma && c.morph === reading && c.source === 'morpheus');
+        if (cached >= 0) out[cached] = beside(lemma, reading, VIA_NOUN_ADJECTIVE);
+        else if (!owned(lemma, reading)) out.push(beside(lemma, reading, VIA_NOUN_ADJECTIVE));
+      }
+    }
     // a masculine in -ίας TBESG heads as a neuter (ἐγκρυφίας, Eze.4:12#2 ἐνκρυφίαν): the masculine's readings of the form, beside the neuter's the lexicon gave (a neuter in -ας, κέρας, has a stem in -ατ- and is no -ίας)
     for (const lemma of new Set(out.filter((c) => /^N-[NGDAV]SN$/.test(c.morph) && /ιασ$/.test(bareOf(c.lemma)) && !isCapital(c.lemma)).map((c) => c.lemma))) {
       if (out.some((c) => c.lemma === lemma && /^N-..[SP]M$/.test(c.morph)) || !entriesOf(lemma).some((e) => /N-N/.test(e.pos))) continue;
@@ -1895,6 +1913,7 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   return out;
 }
 
+export const VIA_NOUN_ADJECTIVE = 'an adjective TBESG heads only as a noun: the adjective in each case, number and gender its ending has (πίων, πυρίκαυστος, αἰχμάλωτος, λοιμός)';
 export const VIA_COMPARATIVE_NOUN = 'a comparative the rules read as a noun: the adjective in each gender and case its ending has (πρεσβύτερος, πρεσβυτέρα the feminine)';
 export const VIA_MASCULINE_IAS = 'a masculine in -ίας TBESG heads as a neuter: the masculine first declension in each case its ending has (ἐγκρυφίας)';
 export const VIA_INDECLINABLE_WORD = 'an indeclinable noun TBESG heads (N:N) that Swete spells with a diphthong: the lemma in every case of every gender (εἵν for ἵν)';
@@ -2006,6 +2025,16 @@ const ON_ADJECTIVE_ENDINGS: Endings = [
 ];
 /** The comparatives TAGNT lemmatizes as a noun (πρεσβύτερος: the elders), which the Septuagint uses as the adjective too (πρεσβυτέρα, the elder sister); a noun in -τερος that is none (κασσίτερος, ἴκτερος) is not read so. By NFC lemma. */
 const COMPARATIVE_NOUNS: ReadonlySet<string> = new Set(['πρεσβύτερος'].map((l) => l.normalize('NFC')));
+/**
+ * The adjectives the Septuagint uses that TBESG heads only as a noun (story mw-u2w5klk.735): πίων (G:N, 'fat', of a land, a bread, oil), πυρίκαυστος and αἰχμάλωτος (G:N-M, 'burnt' and 'captive': one ending for the masculine and the feminine),
+ * λοιμός (G:N-M, 'a pest', in the feminine λοιμή). By NFC lemma, 'two' for an adjective whose feminine is its masculine's form, 'three' for one with a feminine of its own. A lemma is offered only when the lexicon has it.
+ */
+const NOUN_ADJECTIVES: ReadonlyMap<string, 'two' | 'three'> = new Map([
+  ['πίων', 'two'],
+  ['πυρίκαυστος', 'two'],
+  ['αἰχμάλωτος', 'two'],
+  ['λοιμός', 'three'],
+].map(([lemma, kind]) => [lemma.normalize('NFC'), kind as 'two' | 'three']));
 /** The lemmas in -ων that are a comparative (μείζων, βελτίων, κρείσσων, ἥσσων, χείρων, ἀμείνων, ῥᾴων, πλείων), bare: the others (σώφρων, κακόφρων, ἐλεήμων) are positives. */
 const COMPARATIVE_ON = /(ιων|σσων|ττων|ζων|χειρων|αμεινων|ραων|πλεων)$/;
 /** The endings that follow a degree's mark (-τερ- of the comparative, -τατ- and -ιστ- of the superlative: σοφώτερα, ἐλάχιστα): an adjective in -ος; the comparative's feminine is in -α (σοφωτέρα), the superlative's in -η. */
