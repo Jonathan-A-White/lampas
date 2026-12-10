@@ -443,3 +443,65 @@ test('with the Link off the dock keeps its own scroll place while the main pane 
   await expect(page.getByRole('heading', { name: 'Ezra 1', level: 1 })).toBeVisible();
   await expect(page.locator('[data-dock-text][data-dock-place="ezr/1"]')).toBeAttached();
 });
+
+/** Puts a setting in the app's store through raw IndexedDB, as the app wrote it. */
+async function keep(page: Page, key: string, value: string) {
+  await page.evaluate(
+    ([k, v]) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open('lampas');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction('settings', 'readwrite');
+          tx.objectStore('settings').put({ key: k, value: v });
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+      }),
+    [key, value],
+  );
+}
+
+test('Isaiah 7 in paragraphs with the English docked: the dock has the passage\'s small raised numbers and its headings at the same verses, runs its verses on, and follows Verse by verse (mw-fnvjof.17.407)', async ({ page }) => {
+  await openUnlocked(page);
+  await page.goto('/');
+  await expect(page.locator('[data-verse="1"]')).toBeVisible();
+  await keep(page, 'layout', 'paragraph');
+  await keep(page, 'splitText', 'english');
+  await keep(page, 'readerSplit', 'on');
+  await page.reload();
+  await page.goto('/#/?b=isa&c=7');
+  await expect(page.locator('[data-reader]')).toHaveAttribute('data-layout', 'paragraph');
+  await expect(page.locator('[data-dock-verse="17"]')).toBeAttached();
+  const main = page.locator('[data-reader]');
+  const body = page.locator('[data-dock-body]');
+  // raised numbers: the same small type in both panes, a sup inside the button
+  const size = (loc: ReturnType<Page['locator']>) => loc.first().evaluate((el) => getComputedStyle(el).fontSize);
+  expect(await size(body.locator('[data-verse-number] sup'))).toBe(await size(main.locator('[data-verse-number] sup')));
+  await expect(body.locator('[data-verse-number]:not(:has(sup))')).toHaveCount(0);
+  // the heading stands at the same verse, in the same type
+  await expect(main.locator('[data-heading]', { hasText: 'Judgment to Come' })).toHaveCount(1);
+  const heading = body.locator('[data-dock-heading]', { hasText: 'Judgment to Come' });
+  await expect(heading).toHaveCount(1);
+  expect(await size(heading)).toBe(await size(main.locator('[data-heading]')));
+  await expect(heading.locator('xpath=following-sibling::*[1]').locator('[data-dock-verse="17"]')).toHaveCount(1);
+  // verses run on in a block: the MSB paragraph of verses 3 and 4 is one paragraph
+  await expect(body.locator('[data-dock-paragraph]:has([data-dock-verse="3"]):has([data-dock-verse="4"])')).toHaveCount(1);
+  await shot(page, 'reader-split-text-paragraphs');
+
+  // Verse by verse: each verse a line of its own in both panes
+  await keep(page, 'layout', 'verse');
+  await page.reload();
+  await expect(page.locator('[data-reader]')).toHaveAttribute('data-layout', 'verse');
+  await expect(page.locator('[data-dock-verse="17"]')).toBeAttached();
+  await expect(body.locator('[data-dock-paragraph]')).toHaveCount(0);
+  await expect(body.locator('[data-dock-verse="1"]')).toHaveCount(1);
+  const [one, two] = [(await body.locator('[data-dock-verse="1"]').boundingBox())!, (await body.locator('[data-dock-verse="2"]').boundingBox())!];
+  expect(two.y).toBeGreaterThanOrEqual(one.y + one.height - 1);
+  // the heading is still above verse 17
+  await expect(body.locator('[data-dock-heading]', { hasText: 'Judgment to Come' })).toHaveCount(1);
+});
