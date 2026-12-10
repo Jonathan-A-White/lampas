@@ -20,6 +20,7 @@ the prototype disagree: what is written is what was tried. Where something was r
 
 - [The one idea](#the-one-idea)
 - [Layout](#layout)
+- [Labels at the sides](#labels-at-the-sides)
 - [Type](#type)
 - [Colour](#colour)
 - [Motion](#motion)
