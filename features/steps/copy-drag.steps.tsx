@@ -12,6 +12,7 @@ import { FLOATING_TUTOR_LABEL } from '../../src/AskTutor';
 import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { db } from '../../src/data/db';
 import { setGreekInterest, setReaderView, setWeave } from '../../src/data/repositories';
+import { ROW_MS } from '../../src/copy/useCopyHold';
 import { clearBus } from '../../src/events/bus';
 import { stopReading } from '../../src/speech/readAloud';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
@@ -25,7 +26,21 @@ const forgetFinger = () => {
   else delete (document as { elementsFromPoint?: unknown }).elementsFromPoint;
 };
 
+// The row stays ROW_MS (3 s) from its last touch, on the real clock, and a loaded host takes longer than that between two steps (features/steps/copy-hold.steps.tsx met it,
+// mw-indx1x6.25). No scenario here waits for the row to go by itself, so its timer is held back for good: a timer set for ROW_MS never fires. Every other timer is the real one.
+let rowTimers: { mockRestore: () => void } | null = null;
+const holdRowOpen = () => {
+  rowTimers?.mockRestore();
+  const realSet = globalThis.setTimeout; // clock: the row's timer alone is held back; every other delay is the real timer
+  rowTimers = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: TimerHandler, ms?: number, ...args: unknown[]) => { // clock: a timer set for ROW_MS is never started
+    if (ms !== ROW_MS) return realSet(fn, ms, ...args);
+    return realSet(() => undefined, 0);
+  }) as unknown as typeof setTimeout); // clock: the type of the held-back setTimeout
+};
+
 afterAll(async () => {
+  rowTimers?.mockRestore();
+  rowTimers = null;
   forgetFinger();
   cleanup();
   stopReading();
@@ -69,6 +84,7 @@ async function open(): Promise<void> {
   await setReaderView('english');
   await seedHisWords();
   await setWeave('off');
+  holdRowOpen();
   render(<App />);
   await waitFor(() => expect(document.querySelectorAll('[data-verse]').length).toBeGreaterThan(0));
 }
@@ -104,10 +120,7 @@ const tapOnRow = async (_: unknown, name: string) => {
   await user.click(button);
   await waitFor(() => expect(copied.length).toBeGreaterThan(before));
 };
-// the row stays 3 s from its last touch: touching it and tapping the number in one tick keeps a loaded host from outrunning it
 const tapNumber = async (_: unknown, n: number) => {
-  const held = row();
-  if (held) fireEvent.pointerDown(held);
   fireEvent.click(numberOf(n));
 };
 const rowSays = async (_: unknown, words: string) => {
@@ -241,8 +254,6 @@ describeFeature(feature, ({ Scenario }) => {
     When('he holds the number of verse {int}', holdNumber);
     And('the row is closed by the question mark', async () => {
       await waitFor(() => expect(markedVerses()).toEqual([13]));
-      const held = row();
-      if (held) fireEvent.pointerDown(held);
       fireEvent.click(await screen.findByRole('button', { name: FLOATING_TUTOR_LABEL }));
       await waitFor(() => expect(row()).toBeNull());
     });

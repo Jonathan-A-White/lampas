@@ -97,6 +97,8 @@ test('a hold on 7:25 dragged down to 7:28 marks the range, names it as it grows,
       await shot(page, 'copy-drag');
     },
   });
+  // the page's time stands still from here, so a slow host cannot run the row's three seconds out under the checks
+  await pauseNow(page);
   await expect(row(page).getByRole('status')).toHaveText('Copied Ezra 7:25-28');
   await expect(live(page)).toHaveCount(0);
   const text = await clipboard(page);
@@ -136,6 +138,7 @@ test('dragging up from 7:25 to 7:20 copies 7:20-25: the held verse is the end', 
 test('a hold let go without moving behaves as before, and now marks the held verse while the row is up', async ({ page }) => {
   await openEzra(page, 'paragraph', 25);
   await holdFor(page, number(page, 25), 650);
+  await pauseNow(page);
   await expect(row(page).getByRole('status')).toHaveText('Copied Ezra 7:25');
   expect((await clipboard(page)).split('\n')).toContain('— Ezra 7:25 (MSB)');
   expect(await marked(page)).toEqual([25]);
@@ -189,6 +192,8 @@ test('a finger resting at the bottom edge scrolls the page and the range grows; 
 test('without dragging: the row stays while he scrolls the text, and a tap on another verse number copies as far as that verse', async ({ page }) => {
   await openEzra(page, 'verse', 25, 120);
   await holdFor(page, number(page, 25), 650);
+  // the page's time moves only as the test runs it, so the row's three seconds are counted, not raced
+  await pauseNow(page);
   await expect(row(page).getByRole('status')).toHaveText('Copied Ezra 7:25');
   // he scrolls on to find the verse: each scroll gives the row its three seconds again
   for (let i = 0; i < 3; i++) {
@@ -209,6 +214,7 @@ test('without dragging: the row stays while he scrolls the text, and a tap on an
   // left alone, the row goes by itself and the next tap on a number is the Verse view's again
   await page.clock.runFor(3200);
   await expect(row(page)).toHaveCount(0);
+  await page.clock.resume();
   await number(page, 27).click();
   await expect(page.getByRole('region', { name: 'Verse view' })).toBeVisible();
 });
