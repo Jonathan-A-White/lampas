@@ -598,9 +598,9 @@ Only the ideas that say which form a word is (a case, a gender, a number, a pers
 
 | Idea | Words | Codes | Tables | In a Reading lesson | In the New Testament |
 | --- | ---: | ---: | ---: | --- | --- |
-| number-singular | 211,126 | 556 | 19 | no | yes |
+| number-singular | 211,125 | 556 | 19 | no | yes |
 | gender-masculine | 112,971 | 266 | 9 | no | yes |
-| number-plural | 76,006 | 472 | 19 | no | yes |
+| number-plural | 76,007 | 472 | 19 | no | yes |
 | case-genitive | 70,158 | 145 | 9 | no | yes |
 | case-accusative | 69,481 | 163 | 8 | no | yes |
 | case-nominative | 62,094 | 179 | 9 | no | yes |
