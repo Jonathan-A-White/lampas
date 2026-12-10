@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.592",
+    "date": "2026-12-10",
+    "story": "mw-fnvjof.17.418",
+    "kind": "new",
+    "text": "Hold a verse number and drag up or down to copy a range of verses; the page scrolls under your finger, the range is shaded as you go and it can run on into the next chapter."
+  },
+  {
     "version": "0.7.589",
     "date": "2026-12-10",
     "story": "mw-zbgo4ep.71",

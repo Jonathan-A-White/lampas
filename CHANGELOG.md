@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.592
+_2026-12-10_
+- New: Hold a verse number and drag up or down to copy a range of verses; the page scrolls under your finger, the range is shaded as you go and it can run on into the next chapter.
+
 ## 0.7.589
 _2026-12-10_
 - Fixed: a verse list's Play all now reads a range of chapters like Ezra 1-10 in David's voice, one chapter at a time, instead of in the phone voice.
