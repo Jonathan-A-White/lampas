@@ -71,6 +71,7 @@
 //      not the verb TBESG's ἐξωτάτω would be); and an adverb in -ως of an adjective TBESG has (ἰδίως of ἴδιος).
 //  21. the noun in the listing (story mw-u2w5klk.699, a fold of .693, .695, .696 and .697; `nounAsAdjective` and `madeUp`'s `sibling`, `SEPTUAGINT_MASCULINE`, `OTHER_CASE_LEMMAS`, `adjectiveReadings`): φύλαξ is no other ending of φυλακή (two stem consonants differ); ἅλων is masculine too; Ἀριὴλ is the name Ἀριήλ; φιλελεήμων has its feminine (and keeps it past the no-ending trim); a noun in -της, a name in -ων or the form of a participle in -ων has no A- reading.
 //  22. the gaps of the Septuagint's names and of two nouns in -εύς (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763; `gapReadings`, called from `completeReadings`): χοεύς (TBESG's χοῦς N-M, the measure) and the -εῖς of a noun in -εύς in the nominative, vocative and accusative (ἱππεῖς); a mid-clause capital whose readings are all a rule's guess or Morpheus's (Μαναὴμ as Μαναήν, Σάμα as the island Σάμος, Ἀρά as the curse ἀρά) is also the name itself, in every case of both genders; a name only the listing's guess reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα) in the masculine too; Ἀχειμάας in the dative and accusative; an indeclinable name in one gender (Χαναάν the land) in the other.
+//  23. the misses of the listing in 2 Chronicles (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786; `missedReadings`, the end of `shapeReadings`, and `UNBREATHED_LEMMAS` in `madeUp`): χιλίαν is χίλιοι's feminine beside the noun χιλιάς; πράξεις of a noun in -ις is the nominative, vocative and accusative; Λευείας is Λευΐτης N-APM; συνιόντων is συνίημι's participle; Ἀσάφ is a name beside the king Ἀσά; ἀριήλ is the name Ἀριήλ and the common noun ἀριήλ, never the lemma with no breathing.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -116,8 +117,7 @@ export const OTHER_CASE_LEMMAS: ReadonlyMap<string, string> = new Map([
   ['δαβείρ', 'Δαβείρ'],
   ['Ἀντιλήμπτωρ', 'ἀντιλήμπτωρ'],
   ['ἐμπυρισμός', 'Ἐμπυρισμός'],
-  // the name Ariel (2Sa.23:20#17 Ἀριὴλ, the two lions of Ariel): Swete prints it in lower case in Isaiah, so the capital rule leaves the form its rules' lower-case lemma (story mw-u2w5klk.699)
-  ['αριήλ', 'Ἀριήλ'],
+  // (the name Ariel, Swete's Ἀριήλ and ἀριήλ: `missedReadings`, story mw-u2w5klk.788)
 ].map(([from, to]) => [from.normalize('NFC'), to.normalize('NFC')] as const));
 /**
  * The lemmas `madeUp` never hides as another ending of a real stem (story mw-u2w5klk.715): a word of the same letters as a real lemma's stem that is a word of its own. σφῦρα (TBESG G9376 with no part of speech, the hammer)
@@ -1737,6 +1737,9 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     } else if (c.lemma === 'φαγεῖν'.normalize('NFC') && dictionary && c.morph.startsWith('V-')) {
       hide.add(c);
       add(dictionary, c.morph, VIA_DICTIONARY);
+    } else if (UNBREATHED_LEMMAS.get(c.lemma.normalize('NFC'))?.some((l) => cands.some((x) => x.lemma === l))) {
+      // the rules' lemma with no breathing, once the accented lemmas are beside it (story mw-u2w5klk.788)
+      hide.add(c);
     } else if (!c.source && !c.beside && c.morph.startsWith('V-') && /(τατω|τερω)$/.test(bareOf(c.lemma)) && !parser.ntPos.has(c.lemma) && (parser.lexicon.get(bareOf(c.lemma)) ?? []).every((e) => e.lemma !== c.lemma || !e.pos)) {
       // an adverb TBESG lists in -τατω or -τερω with no part of speech (ἐξωτάτω, outermost; ἐξωτέρω) is no verb, though its letters end as a verb's do (story mw-u2w5klk.716: 1Ki.6:29#12 ἐξωτάτου)
       hide.add(c);
@@ -2115,8 +2118,96 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
       for (const reading of adjectiveReadings(seed, form)) if (!owned(lemma, reading)) out.push(beside(lemma, reading, VIA_POSSESSIVE));
     }
   }
+  return missedReadings(out, form, parser);
+}
+
+export const VIA_NUMERAL_FEMININE = 'the feminine of the numeral adjective χίλιοι (χιλίαν, χιλίας): a noun in -ιάς (χιλιάς, the thousand) has the same ending and hides it';
+export const VIA_PLURAL_IS = 'a noun in -ις: its plural in -εις is the nominative, the vocative and the accusative alike (πράξεις)';
+export const VIA_LOST_LETTER = 'a spelling of Swete\'s that lost a letter of the lemma (Λευείας for Λευείτας, the Levites in the accusative)';
+export const VIA_CONTRACTED_PARTICIPLE = 'the present participle of a verb in -ίημι in -ιών, -ιόντων, -ιοῦσα (συνιόντων: συνίημι, to understand): TAGNT and Morpheus have the verb in -ιέντ- only';
+export const VIA_NAME_WITH_PHI = 'a name TAGNT lists under the other name its letters spell (Ἀσάφ, the psalmist, under Ἀσά, the king): the form itself in each case of the masculine';
+export const VIA_ACCENTED_LEMMA = 'a lemma the rules write with no breathing (αριήλ) is no lemma: the common noun ἀριήλ (the altar hearth) in lower case, the name Ἀριήλ in either; the rules\' own is hidden';
+/**
+ * The lemmas the rules write with no breathing or capital where Swete's print has them (story mw-u2w5klk.788): αριήλ is the name Ἀριήλ, Ariel (1Ch.11:22#17 ἀριὴλ, the lions of Moab's Ariel, which Swete writes in lower case too)
+ * and the common noun ἀριήλ, the altar hearth (Eze.43:15#3); the rules' own is hidden (`madeUp`) beside them. The lemma, by NFC, to the lemmas offered: a capital form is offered the name alone.
+ */
+const UNBREATHED_LEMMAS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([['αριήλ'.normalize('NFC'), ['ἀριήλ'.normalize('NFC'), 'Ἀριήλ'.normalize('NFC')]]]);
+const NAME_IN_LOWER_CASE: ReadonlySet<string> = new Set(['Ἀριήλ'].map((l) => l.normalize('NFC')));
+/** The numeral adjectives the rules give no feminine of when a noun of the same stem (χιλιάς) is the only reading: TAGNT's lemma, by NFC. Only a lemma the New Testament has is offered. */
+const NUMERAL_FEMININES: readonly string[] = ['χίλιοι'].map((l) => l.normalize('NFC'));
+/** The endings of the contracted present active participle of a verb in -ίημι (συνιόντος, συνιοῦσα) after its prefix and ι, bare, each with the codes it is; -ντων is also the imperative's third plural. The nominative in -ιών and -ιον is left out (ἀφίων, πάριον are other words), the dative plural is `participleDativeReadings`'s. */
+const IEMI_PARTICIPLE_ENDINGS: Endings = [
+  ['οντοσ', ['GSM', 'GSN']], ['οντι', ['DSM', 'DSN']], ['οντα', ['ASM', 'NPN', 'APN', 'VPN']], ['οντεσ', ['NPM', 'VPM']], ['οντων', ['GPM', 'GPN']], ['οντασ', ['APM']],
+  ['ουσα', ['NSF', 'VSF']], ['ουσησ', ['GSF']], ['ουση', ['DSF']], ['ουσαν', ['ASF']], ['ουσαι', ['NPF', 'VPF']], ['ουσων', ['GPF']], ['ουσαισ', ['DPF']], ['ουσασ', ['APF']],
+];
+/** The readings no rule offers for a form, by its letters (bare, final sigma σ): the lemma, and the parsings (or 'name': the masculine in each case, indeclinable). */
+interface FormReading {
+  lemma: string;
+  morphs: readonly string[] | 'name';
+  via: string;
+}
+const FORM_READINGS: ReadonlyMap<string, FormReading> = new Map<string, FormReading>([
+  ['λευειασ', { lemma: 'Λευΐτης'.normalize('NFC'), morphs: ['N-APM'], via: VIA_LOST_LETTER }],
+  ['ασαφ', { lemma: 'Ἀσάφ'.normalize('NFC'), morphs: 'name', via: VIA_NAME_WITH_PHI }],
+]);
+
+/**
+ * THE rule for a form the listing leaves a reading out of (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786: a Builder had no right candidate and guessed). Each is a reading added beside the others:
+ *   - the feminine of χίλιοι (2Ch.1:6#21 χιλίαν: only the noun χιλιάς, whose ending is the same; the adjective's own was hidden as another ending of that noun's stem): TAGNT's lemma, the feminine's cases;
+ *   - the plural of a noun in -ις in -εις (2Ch.28:26#8 πράξεις: TAGNT shows the accusative alone): the nominative, the vocative and the accusative, in the gender the candidate has;
+ *   - the contracted present participle of a verb in -ίημι (2Ch.30:22#11 συνιόντων: σύνειμι alone): the verb TBESG has, in each case the ending is (`IEMI_PARTICIPLE_ENDINGS`);
+ *   - a form of `FORM_READINGS`: Λευείας (2Ch.29:25#4, Λευΐτης N-APM) and Ἀσάφ (2Ch.29:30#18, which TAGNT lists under Ἀσά, the king);
+ *   - ἀριήλ (the rules' lemma has no breathing, 1Ch.11:22#17, Eze.43:15#3): the name Ἀριήλ and, in lower case, the common noun ἀριήλ, the altar hearth; the rules' αριήλ is hidden.
+ */
+function missedReadings(candidates: readonly WordCandidate[], form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'> | undefined): WordCandidate[] {
+  let out = [...candidates];
+  const owned = (lemma: string, morph: string): boolean => out.some((c) => c.morph === morph && c.lemma === lemma);
+  const letters = bareOf(form);
+  const nfc = (s: string): string => s.normalize('NFC');
+  if (parser && /^χιλι/.test(letters) && !isCapital(form)) {
+    const seed = beside('χίλιος'.normalize('NFC'), 'A-ASN', VIA_NUMERAL_FEMININE);
+    for (const lemma of NUMERAL_FEMININES) {
+      if (!parser.ntPos.has(lemma)) continue;
+      // the accent is on the ι (χιλίαν, χιλίας, χιλίᾳ), not on the α: χίλια is the neuter plural, χιλιάς the noun
+      if (!stemAccented(form, 4) || stemAccented(form, 3)) continue;
+      for (const reading of adjectiveReadings(seed, form)) if (/^A-..F$/.test(reading) && !owned(lemma, reading)) out.push(beside(lemma, reading, VIA_NUMERAL_FEMININE));
+    }
+  }
+  for (const c of [...out]) {
+    const nouns = /^N-[NVA]P([MF])$/.exec(c.morph);
+    if (!nouns || c.hidden || isCapital(c.lemma) || !/ισ$/.test(bareOf(c.lemma)) || letters !== `${bareOf(c.lemma).slice(0, -2)}εισ`) continue;
+    for (const k of 'NVA') if (!owned(c.lemma, `N-${k}P${nouns[1]}`)) out.push(beside(c.lemma, `N-${k}P${nouns[1]}`, VIA_PLURAL_IS));
+  }
+  if (parser) {
+    const verb = /^(.{2,})ι(οντ\p{L}*|ουσ\p{L}*)$/u.exec(letters);
+    const lemma = verb ? parser.lexicon.get(`${verb[1]}ιημι`)?.find((e) => /(^|[^A-Z])V($|[^A-Z])/.test(e.pos))?.lemma : undefined;
+    if (verb && lemma) {
+      const codes = codesOf(IEMI_PARTICIPLE_ENDINGS, verb[2], false);
+      for (const code of codes) if (!owned(lemma, `V-PAP-${code}`)) out.push(beside(lemma, `V-PAP-${code}`, VIA_CONTRACTED_PARTICIPLE));
+      if (verb[2] === 'οντων' && !owned(lemma, 'V-PAM-3P')) out.push(beside(lemma, 'V-PAM-3P', VIA_CONTRACTED_PARTICIPLE));
+    }
+    const own = FORM_READINGS.get(letters);
+    if (own && (own.morphs !== 'name' || isCapital(form))) {
+      const morphs = own.morphs === 'name' ? formNameCandidates(own.lemma).map((n) => n.morph).filter((m) => /^N-.SM$/.test(m)) : own.morphs;
+      if (own.morphs === 'name' || (parser.lexicon.get(bareOf(own.lemma)) ?? []).some((e) => e.lemma === own.lemma)) {
+        for (const morph of morphs) if (!owned(own.lemma, morph)) out.push(beside(own.lemma, morph, own.via));
+      }
+    }
+  }
+  // the rules' lemma ἀριήλ has no breathing: the accented lemmas lead, so the vocative the listing derives is theirs too; `madeUp` hides the rules' own (UNBREATHED_LEMMAS)
+  const rules = out.filter((c) => !c.hidden && UNBREATHED_LEMMAS.has(nfc(c.lemma)));
+  const made: WordCandidate[] = [];
+  for (const c of rules) {
+    for (const lemma of UNBREATHED_LEMMAS.get(nfc(c.lemma)) ?? []) {
+      if ((isCapital(lemma) && !isCapital(form) && !NAME_IN_LOWER_CASE.has(nfc(lemma))) || (!isCapital(lemma) && isCapital(form))) continue;
+      if (owned(lemma, c.morph) || made.some((m) => m.lemma === lemma && m.morph === c.morph)) continue;
+      made.push(beside(lemma, c.morph, VIA_ACCENTED_LEMMA));
+    }
+  }
+  if (made.length) out = [...made.sort((x, y) => Number(isCapital(x.lemma)) - Number(isCapital(y.lemma))), ...out];
   return out;
 }
+
 
 export const VIA_NOUN_ADJECTIVE = 'an adjective TBESG heads only as a noun: the adjective in each case, number and gender its ending has (πίων, πυρίκαυστος, αἰχμάλωτος, λοιμός)';
 export const VIA_COMPARATIVE_NOUN = 'a comparative the rules read as a noun: the adjective in each gender and case its ending has (πρεσβύτερος, πρεσβυτέρα the feminine)';

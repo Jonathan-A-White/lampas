@@ -426,11 +426,11 @@ describe('the noun listing: a noun of its own stem, a gender the Septuagint has,
     has(listed('ἅλωνος', [cand('ἅλων', 'N-GSF')]), 'ἅλων N-GSM', 'ἅλων N-GSF');
   });
 
-  it('lists the name Ἀριήλ with its capital and accent: 2Sa.23:20#17 Ἀριὴλ is Ἀριήλ N-GSM beside αριήλ (mw-u2w5klk.695)', () => {
+  it('lists the name Ἀριήλ with its capital and accent: 2Sa.23:20#17 Ἀριὴλ is Ἀριήλ N-GSM, the rules lemma αριήλ hidden (mw-u2w5klk.695, .788)', () => {
     const got = listed('Ἀριὴλ', [cand('αριήλ', 'N-GSM'), cand('αριήλ', 'N-NSM')]);
     has(got, 'Ἀριήλ N-GSM', 'Ἀριήλ N-NSM');
-    // a lower-case form is no capital's
-    expect(listed('ἀριὴλ', [cand('αριήλ', 'N-GSM')])).not.toContain(nfc('Ἀριήλ N-GSM'));
+    // a lower-case form is offered both the name and the common noun (story mw-u2w5klk.788: 1Ch.11:22#17 is the name, Eze.43:15#3 the altar hearth), never the lemma with no breathing
+    expect(listed('ἀριὴλ', [cand('αριήλ', 'N-GSM')])).toEqual([nfc('ἀριήλ N-GSM'), nfc('Ἀριήλ N-GSM')]);
   });
 
   it('gives a compound in -ων its feminine: Tob.14:9#11 φιλελεήμων is A-NSF as well as A-NSM, among the rules\' readings too (mw-u2w5klk.696)', () => {

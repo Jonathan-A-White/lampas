@@ -44,9 +44,9 @@ describe('the other case of a lemma Swete prints so (mw-u2w5klk.602)', () => {
     expect(got.findIndex((c) => c.lemma === nfc('δαβείρ') && c.morph === 'N-GSF')).toBeLessThan(got.findIndex((c) => c.lemma === nfc('Δαβείρ') && c.morph === 'N-GSF'));
   });
 
-  it('adds nothing to any other lemma, and holds only the four words (the fourth is αριήλ, story mw-u2w5klk.699)', () => {
+  it('adds nothing to any other lemma, and holds only the three words (αριήλ left it for `missedReadings`, story mw-u2w5klk.788)', () => {
     expect(readings(listed('Σίν', [cand('Σίν', 'N-NSF')]))).toEqual([nfc('Σίν N-NSF')]);
-    expect([...OTHER_CASE_LEMMAS.keys()].sort()).toEqual([nfc('αριήλ'), nfc('δαβείρ'), nfc('ἐμπυρισμός'), nfc('Ἀντιλήμπτωρ')].sort());
+    expect([...OTHER_CASE_LEMMAS.keys()].sort()).toEqual([nfc('δαβείρ'), nfc('ἐμπυρισμός'), nfc('Ἀντιλήμπτωρ')].sort());
   });
 
   it('settles a row that names the right case as a chosen row that ships the lemma it wrote', () => {
