@@ -259,12 +259,12 @@ Lev.24:9#22	T-GPN	ὁ		0.80
 Lev.24:9#23	V-PPP-GPN	θυσιάζω	unsure	0.50	model: unsure
 Lev.24:9#26	A-NSN	νόμιμος	unsure	0.50	model: unsure
 Lev.24:9#27	A-NSN	αἰώνιος	unsure	0.50	model: unsure
-Lev.24:10#5	N-GSF	Ἰσραηλῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Lev.24:10#5	N-GSF	Ἰσραηλείτις		0.80	
 Lev.24:10#10	A-GSM	Αἰγύπτιος		0.80	
 Lev.24:10#14	N-GSM	Ἰσραήλ		0.80	
 Lev.24:10#16	V-ADI-3P	μάχομαι	guess	0.40	guess: the model answered with no candidates
-Lev.24:10#23	N-GSF	Ἰσραηλῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
-Lev.24:11#8	N-GSF	Ἰσραηλῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Lev.24:10#23	N-GSF	Ἰσραηλείτις		0.80	
+Lev.24:11#8	N-GSF	Ἰσραηλείτις		0.80	
 Lev.24:11#9	T-ASN	ὁ		0.80	
 Lev.24:11#10	N-ASN	ὄνομα		0.80	
 Lev.24:11#11	V-ADI-3S	καταράομαι	unsure	0.50	model: unsure

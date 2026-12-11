@@ -201,10 +201,10 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.2:4#19	T-DSM	ὁ		0.80	
 2Sa.2:4#20	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.2:4#25	N-GSM	Ἰαβείς		0.80	
-2Sa.2:4#27	N-GSF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Sa.2:4#27	N-GSF	Γαλααδείτις		0.80	
 2Sa.2:5#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.2:5#8	N-GSM	Ἰαβείς		0.80	
-2Sa.2:5#10	N-GSF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Sa.2:5#10	N-GSF	Γαλααδείτις		0.80	
 2Sa.2:5#21	T-ASN	ὁ		0.80	
 2Sa.2:5#22	N-ASN	ἔλεος		0.80	
 2Sa.2:5#29	N-ASM	Σαούλ		0.80	
@@ -227,7 +227,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.2:8#7	N-GSM	Σαούλ		0.80	
 2Sa.2:8#12	N-GSM	Σαούλ		0.80	
 2Sa.2:8#20	N-ASM	Μανάεμ		0.80	
-2Sa.2:9#6	N-ASF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Sa.2:9#6	N-ASF	Γαλααδείτις		0.80	
 2Sa.2:9#25	A-ASM	πᾶς		0.80	
 2Sa.2:9#26	N-ASM	Ἰσραήλ		0.80	
 2Sa.2:10#3	N-NSM	Ἰεβόσθε		0.80	
@@ -420,7 +420,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.3:2#7	N-DSM	Χεβρών		0.80	
 2Sa.3:2#12	P-GSM	αὐτός		0.80	
 2Sa.3:2#13	N-NSM	Ἀμνών		0.80	
-2Sa.3:2#17	N-GSF	Ἰσραηλῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Sa.3:2#17	N-GSF	Ἰσραηλίτις		0.80	
 2Sa.3:3#4	P-GSM	αὐτός		0.80	
 2Sa.3:3#5	N-NSM	Δαλουιά		0.80	
 2Sa.3:3#7	N-GSF	Ἀβειγαία		0.80	

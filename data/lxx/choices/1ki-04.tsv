@@ -348,8 +348,8 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.11:1#9	P-DSM	αὐτός		0.80	
 1Ki.11:1#11	A-NPF	ἑπτακόσιοι		0.80	
 1Ki.11:1#22	N-GSM	Φαραώ		0.80	
-1Ki.11:1#23	N-APF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
-1Ki.11:1#24	N-APF	Ἀμμανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Ki.11:1#23	N-APF	Μωαβείτις		0.80	
+1Ki.11:1#24	N-APF	Ἀμμανίτις		0.80	
 1Ki.11:1#25	N-APF	Σύρος		0.80	
 1Ki.11:1#28	A-APF	Χετταῖος		0.80	
 1Ki.11:1#30	A-APF	Ἀμορραῖος		0.80	

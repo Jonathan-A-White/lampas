@@ -18,7 +18,7 @@ Rut.1:2#24	N-GSM	Μωάβ		0.80
 Rut.1:3#3	N-NSM	Ἀβειμέλεχ		0.80	
 Rut.1:4#2	V-2AAI-3P	λαμβάνω		0.80	
 Rut.1:4#3	F-3DPM	ἑαυτοῦ		0.80	
-Rut.1:4#5	N-APF	Μωαβεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Rut.1:4#5	N-APF	Μωαβείτις		0.80	
 Rut.1:4#6	N-NSN	ὄνομα		0.80	
 Rut.1:4#9	N-NSF	Ὀρφά		0.80	
 Rut.1:4#11	N-NSN	ὄνομα		0.80	
@@ -380,7 +380,7 @@ Rut.4:5#6	T-GSN	ὁ		0.80
 Rut.4:5#7	V-ADN	κτάομαι		0.80	
 Rut.4:5#13	N-GSF	Νωεμείν		0.80	
 Rut.4:5#16	N-GSF	Ῥούθ		0.80	
-Rut.4:5#18	N-GSF	Μωαβεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Rut.4:5#18	N-GSF	Μωαβείτις		0.80	
 Rut.4:5#20	T-GSM	ὁ		0.80	
 Rut.4:5#21	V-RAP-GSM	θνῄσκω		0.80	
 Rut.4:5#24	V-ADN	κτάομαι		0.80	
@@ -439,7 +439,7 @@ Rut.4:9#26	T-DSM	ὁ		0.80
 Rut.4:9#27	N-DSM	Μααλών		0.80	
 Rut.4:9#30	N-GSF	Νωεμείν		0.80	
 Rut.4:10#3	N-ASF	Ῥούθ		0.80	
-Rut.4:10#5	N-ASF	Μωαβεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Rut.4:10#5	N-ASF	Μωαβείτις		0.80	
 Rut.4:10#8	N-GSM	Μααλών		0.80	
 Rut.4:10#9	V-RNI-1S	κτάομαι		0.80	
 Rut.4:10#10	F-1DSM	ἐμαυτοῦ		0.80	
