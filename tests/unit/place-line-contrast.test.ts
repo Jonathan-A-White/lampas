@@ -63,3 +63,32 @@ describe('the place line', () => {
     expect(blockOf(":root[data-theme='dark']:has([data-reader][data-immersive='on'])")).toMatch(/--lp-canvas:\s*#000;/);
   });
 });
+
+// The dock's door at the end of the line (src/reader/split/DockDoor.tsx, `.dock-door` in src/index.css, mw-fnvjof.17.414): a picture, so 3:1 is what WCAG asks of it (1.4.11), against each theme's page, at rest
+// (the line's own muted colour at the line's opacity) and pressed (the accent).
+describe('the dock door', () => {
+  const door = blockOf('.dock-door {');
+  const pressed = blockOf(".dock-door[aria-pressed='true'] {");
+  const NON_TEXT = 3;
+  const rest = (muted: string, page: string): number => contrastOn(muted, page);
+  const themes: Array<[string, string, string]> = [
+    ['light', ':root[data-theme="light"]', variable(blockOf(':root[data-theme="light"]'), '--lp-canvas')],
+    ['dark, in the Immersive reader (pure black)', ':root {', '#000000'],
+    ['dark, with Turn pages (the dark canvas)', ':root {', variable(blockOf(':root {'), '--lp-canvas')],
+    ['sepia', ':root[data-theme="sepia"]', variable(blockOf(':root[data-theme="sepia"]'), '--lp-canvas')],
+    ['high contrast', ':root[data-theme="contrast"]', variable(blockOf(':root[data-theme="contrast"]'), '--lp-canvas')],
+  ];
+
+  it('is drawn in the line\'s own muted colour at rest and the accent pressed', () => {
+    expect(door).toMatch(/color:\s*var\(--lp-muted/);
+    expect(pressed).toMatch(/color:\s*var\(--lp-accent/);
+  });
+
+  for (const [name, selector, page] of themes) {
+    it(`meets ${NON_TEXT}:1 at rest and pressed in ${name}`, () => {
+      const block = blockOf(selector);
+      expect(rest(variable(block, '--lp-muted'), page)).toBeGreaterThanOrEqual(NON_TEXT);
+      expect(ratio(rgb(variable(block, '--lp-accent')), rgb(page))).toBeGreaterThanOrEqual(NON_TEXT);
+    });
+  }
+});

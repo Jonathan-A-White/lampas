@@ -23,7 +23,9 @@ import { ImmersiveHint } from './ImmersiveHint';
 import { ReaderControls } from './ReaderControls';
 import { Dock } from './reader/split/Dock';
 import { useSplit } from './reader/split/useSplit';
-import { keepSplitLink, noteDockVerse, openSplitWithText, openSplitWithTimeline, partDock, takeVerseBeside, useDockHold, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
+import { closeSplit, keepSplitLink, noteDockVerse, openSplitWithMap, openSplitWithText, openSplitWithTimeline, partDock, takeVerseBeside, useDockDoorOpens, useDockHold, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
+import { useHandAtOnce } from './settings/hand';
+import { DockDoor } from './reader/split/DockDoor';
 import { TextDock } from './reader/split/TextDock';
 import { SplitChooser } from './reader/split/SplitChooser';
 import { useDockedText } from './reader/split/useDockedText';
@@ -720,6 +722,20 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     resumeAt.current = dockBody ? topVerse(dockBody, '[data-dock-verse]', (el) => (el.dataset.dockVerse ? Number(el.dataset.dockVerse) : null)) : null;
     void openSplitWithText(key);
   };
+  // The dock's door on the chapter line (mw-fnvjof.17.414): pressed while the dock is open, a tap closes it; else it brings back what the dock held, or opens the sheet 'Beside <chapter>' while it has held nothing
+  const doorOpens = useDockDoorOpens();
+  const hand = useHandAtOnce();
+  const pressDoor = () => {
+    if (splitOn) {
+      void closeSplit();
+      return;
+    }
+    if (doorOpens.opens === 'timeline') void openSplitWithTimeline();
+    else if (doorOpens.opens === 'text') void openSplitWithText(doorOpens.key);
+    else if (doorOpens.opens === 'map') void openSplitWithMap(doorOpens.map);
+    else setChoosing(true);
+  };
+  const dockDoor = <DockDoor open={splitOn} hand={hand} covered={sheetOpen} onPress={pressDoor} />;
   const dockBookName = bookOf(dockBook)?.name ?? dockBook;
   // the dock's name: the text's, or what the chapter lacks of it ('No Septuagint for Romans'), which is also true before the text has been asked for
   const textNamed = dockText === null ? undefined : splitTextNamed(dockBook, dockText);
@@ -925,11 +941,11 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         </Dock>
       ) : null}
       </div>
-      {paging && placeShown ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} /> : null}
+      {paging && placeShown ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} /> : null}
       {/* Scroll: the one line is at the foot in every mode (mw-5r3p30.1247, his words: "I should see the chapter at the bottom regardless of whether it's immersive or not"): the Immersive reader
           Off or On, the bars up or away, the split open or not (mw-5r3p30.1028 had it Off always, and On only with the bars away). It is one row that stays where it is as the bars come and go,
           so the text's box is never a row taller or shorter for a moment (mw-5r3p30.472), and a spec finds one line, not two sliding past each other. */}
-      {readingMode !== undefined && !paging && placeShown ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} /> : null}
+      {readingMode !== undefined && !paging && placeShown ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} /> : null}
       <BarSlot level={1} inset />
       {chapter && !failed && !viewUnit ? <LicenceTip /> : null}
       {ai && talkScope && talkAbout !== undefined ? (

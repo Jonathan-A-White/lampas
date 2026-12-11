@@ -252,4 +252,27 @@ describeFeature(feature, ({ Scenario }) => {
     Then("the dock's name is {string}", nameIs);
     And('the strip stands on {string}', standsOn);
   });
+
+  Scenario("Closed with the timeline held, the door on the chapter line brings it back", ({ Given, When, Then, And }) => {
+    const door = () => document.querySelector<HTMLElement>('[data-dock-door]');
+    const doorIs = (on: boolean) => async (_: unknown, name: string) => {
+      await waitFor(() => expect(door()).not.toBeNull());
+      expect(door()).toHaveAccessibleName(name);
+      await waitFor(() => expect(door()).toHaveAttribute('aria-pressed', String(on)));
+    };
+    Given('the Timeline is docked beside {string}', docked);
+    Then('the door {string} at the foot is pressed', doorIs(true));
+    When('he presses {string}', press);
+    Then('the dock is closed', async () => {
+      await waitFor(() => expect(dockEl()).toBeNull());
+    });
+    And('the door {string} at the foot is not pressed', doorIs(false));
+    When('he presses the door {string} at the foot', async () => {
+      await user.click(door()!);
+      await act(async () => {});
+    });
+    Then('the dock\'s row reads {string}, {string} and {string}', rowReads);
+    And('the door {string} at the foot is pressed', doorIs(true));
+    And('the strip stands on {string}', standsOn);
+  });
 });
