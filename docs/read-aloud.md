@@ -36,6 +36,7 @@ The section heading is read from the data whether or not Settings > Section head
 - [Read lessons to me (mw-5r3p30.366)](#read-lessons-to-me-mw-5r3p30366)
 - [A Hebrew reading (mw-gdcyf98.14)](#a-hebrew-reading-mw-gdcyf9814)
 - [Play all: Follow along (mw-zbgo4ep.72)](#play-all-follow-along-mw-zbgo4ep72)
+- [Play all: a reference sheet moves it (mw-zbgo4ep.73)](#play-all-a-reference-sheet-moves-it-mw-zbgo4ep73)
 
 <!-- /toc -->
 
@@ -306,3 +307,15 @@ A verse list's Play all has a **Follow along** tick beside it, and on its bar wh
 - **The Share sheet's Bible references** have no Follow along (`PlayAll followable={false}`): the Reader opens there in the sheet's place and Back would cancel the share.
 
 Tests: `tests/unit/play-all-follow.test.tsx`, `tests/e2e/play-all-follow.spec.ts`.
+
+## Play all: a reference sheet moves it (mw-zbgo4ep.73)
+
+While a list's Play all is going (playing or paused), a tap on one of that list's references opens its sheet as ever, but the sheet's Play does not start a reading of its own: the button reads **Play all from here** and moves Play all to that reference, at its start. The bar then reads 'Reading <reference> · k of N', Play all goes on to the next reference after it, and the list's place (the '► Resume · <place>' row once it is stopped) follows. PROVISIONAL, the Governor's to confirm.
+
+- **One reading**: the move is a `playPassages` of the rest of the list from that reference (`PlayAllBar.tsx` `play`, reached through the handle in `src/lists/playAllHandle.ts` that the bar registers while it is mounted), so one Listen key (`passage-player`) runs, not a second reading beside it. The sheet asks only for a card opened from a list (`ReferenceLink listed`: the verse lists' and the Share sheet's references, `RefLink`); the tutor's reference links are not the list's and play on their own.
+- **The reference being read**: its sheet shows Pause (Resume once paused) and Stop, which are Play all's, as they are for a reading of its own. Closing a sheet leaves Play all going.
+- **A verse**: `movePlayAllTo(heading, verse)` moves Play all to a verse of the reference (the reading's plan number, as a kept place has it). The sheet does not draw its verses as buttons, so no screen offers a verse yet; the sheet's button starts the reference's first verse.
+- **No Play all going**, or a reference not in the going list: the sheet's Play, Resume and From the start are unchanged. A verse played from somewhere else (the Reader, another list, a tutor's card) stops Play all as it did.
+- **The Share sheet's references** (`PlayAll followable={false}`) behave the same.
+
+Tests: `tests/unit/play-all-move.test.tsx`.
