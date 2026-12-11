@@ -177,7 +177,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.28:8#24	N-APN	σκῦλον		0.80	
 2Ch.28:23#30	N-DSM	Ἰσραήλ		0.80	
 2Ch.28:25#21	P-GPM	αὐτός		0.80	
-2Ch.28:26#8	N-NPF	πρᾶξις	guess	0.40	guess: the model chose outside the candidates
+2Ch.28:26#8	N-NPF	πρᾶξις		0.80	
 2Ch.29:9#21	N-DSF	αἰχμαλωσία		0.80	
 2Ch.29:22#25	T-ASN	ὁ		0.80	
 2Ch.29:24#7	V-ADI-3P	ἐξιλάσκομαι		0.80	
