@@ -162,6 +162,24 @@ test('with no gesture the split can be made larger and smaller, moved with the k
   await expect(page.getByRole('button', { name: 'Larger split' })).toHaveCount(0);
 });
 
+test('with no gesture the dock comes back from the foot: the Split button on the chapter line opens it with what it held and closes it, by the keyboard alone (the pull up on that line has it, mw-fnvjof.17.417)', async ({ page }) => {
+  await openMark12(page, { splitTimeline: 'on' });
+  const dock = page.locator('[data-dock]');
+  await expect(dock).toHaveCount(0);
+  const split = page.getByRole('button', { name: 'Split', exact: true });
+  await expect(split).toHaveAttribute('aria-pressed', 'false');
+  await split.focus();
+  await page.keyboard.press('Enter');
+  await expect(dock).toBeVisible();
+  await expect(page.locator('[data-timeline-strip]')).toBeVisible();
+  await expect(split).toHaveAttribute('aria-pressed', 'true');
+  await shot(page, 'no-gesture-split-door');
+  await split.focus();
+  await page.keyboard.press('Enter');
+  await expect(dock).toHaveCount(0);
+  await expect(split).toHaveAttribute('aria-pressed', 'false');
+});
+
 test('with no gesture the timeline moves through time and zooms: Earlier and Later, Zoom in and Zoom out, and on the focused strip the arrows, + and - and Home (mw-fnvjof.17.317.2)', async ({ page }) => {
   await openMark12(page, { readerSplit: 'on', splitTimeline: 'on' });
   const strip = page.locator('[data-timeline-strip]');
