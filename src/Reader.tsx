@@ -903,10 +903,10 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           footRef={footRef}
           bodyRef={setDockBody}
           title={dockTimeline ? timeline.title : dockTitle}
-          onTitle={dockTimeline || dockText !== null ? () => setChoosing(true) : undefined}
+          onTitle={() => setChoosing(true)}
           link={dockTimeline ? timeline.whole : dockText !== null && textReady ? { on: linkOn, toggle: toggleLink } : undefined}
           quiet={dockTimeline ? timeline.quiet : dockText !== null ? textLacking : docked?.card === null}
-          faint={dockTimeline && timeline.quiet}
+          faint={dockTimeline ? timeline.quiet : dockText === null && docked?.card === null}
           inert={sheetOpen || viewUnit !== undefined}
         >
           {dockTimeline ? (
@@ -1054,6 +1054,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           title={apart ? `${dockBookName} ${dockChapter}` : TITLE}
           current={dockText}
           timeline={dockTimeline}
+          map={!dockTimeline && dockText === null && split.open}
           onClose={() => setChoosing(false)}
           onChoose={swapText}
           onTimeline={() => {

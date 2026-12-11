@@ -13,7 +13,7 @@ import { useSeptuagintShipped } from './useDockedText';
 
 const ROW = 'flex min-h-11 w-full items-center gap-2 rounded-xl border border-line px-4 py-2 text-left active:bg-line';
 
-function Sheet({ book, chapter, title, current, timeline = false, onChoose, onTimeline, onMap, onClose }: SplitChooserProps) {
+function Sheet({ book, chapter, title, current, timeline = false, map = false, onChoose, onTimeline, onMap, onClose }: SplitChooserProps) {
   const { drag, handle } = useSheetDrag(onClose);
   useEscapeToClose(onClose);
   useSheetBack(onClose);
@@ -67,12 +67,12 @@ function Sheet({ book, chapter, title, current, timeline = false, onChoose, onTi
             {timeline ? <span aria-hidden="true" className="text-accent">✓</span> : null}
           </button>
           {maps && maps.length > 0 ? (
-            <button type="button" data-split-text="map" onClick={onMap} className={ROW}>
+            <button type="button" data-split-text="map" aria-current={map ? 'true' : undefined} onClick={onMap} className={`${ROW} ${map ? 'bg-accent/15' : ''}`}>
               <span className="min-w-0 flex-1">
                 <span className="block text-base font-medium text-fg">A map</span>
                 <span className="block text-sm text-muted">{`Maps for ${title} · ${maps.length}`}</span>
               </span>
-              <span aria-hidden="true" className="text-muted">›</span>
+              {map ? <span aria-hidden="true" className="text-accent">✓</span> : <span aria-hidden="true" className="text-muted">›</span>}
             </button>
           ) : null}
         </div>
@@ -92,6 +92,8 @@ export interface SplitChooserProps {
   current?: SplitTextKey | null;
   /** the dock holds the timeline now: its row is the ticked one */
   timeline?: boolean;
+  /** the dock holds a map now: the 'A map' row is the present one */
+  map?: boolean;
   onChoose(key: SplitTextKey): void;
   /** the Timeline row: the dated events and lives on a strip under the passage (src/timeline/) */
   onTimeline(): void;

@@ -419,6 +419,34 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the map is headed {string} with the period {string}', mapHeaded);
   });
 
+  Scenario("A docked map's name is a button that opens the chooser with A map as the present one", ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on {string}', opened);
+    When('he taps verse {int}', tapVerse);
+    And('he taps {string}', tapDoor);
+    And('he taps the map {string}', tapMap);
+    And("he taps the map's {string}", async (_, label: string) => {
+      await user.click(within(await mapEl()).getByRole('button', { name: label, exact: true }));
+    });
+    Then("the dock's name {string} is a button", async (_, name: string) => {
+      const dock = await waitFor(() => {
+        const found = document.querySelector<HTMLElement>('[data-dock]');
+        if (!found) throw new Error('no dock');
+        return found;
+      });
+      const button = within(dock.querySelector<HTMLElement>('[data-dock-handle]') as HTMLElement).getByRole('button', { name });
+      expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+      expect(button.textContent).toContain('▾');
+    });
+    When("he taps the dock's name", async () => {
+      await user.click(document.querySelector<HTMLElement>('[data-dock-handle] button[aria-haspopup="dialog"]') as HTMLElement);
+    });
+    Then('the sheet {string} marks {string} as the present one', async (_, sheet: string, row: string) => {
+      const box = await screen.findByRole('dialog', { name: sheet });
+      const rows = [...box.querySelectorAll<HTMLElement>('[data-split-text][aria-current="true"]')];
+      expect(rows.map((r) => squash(r.querySelector('span > span')?.textContent))).toEqual([row]);
+    });
+  });
+
   Scenario('Back from the map returns to the sheet, then to the verse', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on {string}', opened);
     When('he taps verse {int}', tapVerse);

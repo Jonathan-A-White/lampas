@@ -406,3 +406,51 @@ test.describe('beside the passage', () => {
     await expect.poll(async () => Math.abs((await widthOf(page)) - box.width * 0.4)).toBeLessThanOrEqual(2);
   });
 });
+
+// The dock's name opens the chooser for a map too (mw-fnvjof.17.415, docs/reach-timeline-split.md story 4): a name that is a button with ▾, as a text's is, and 'A map' the present row.
+test.describe('the name of a docked map opens the chooser', () => {
+  test('Genesis 14: the name is a button with ▾; the sheet marks A map as the present one; Timeline docks the timeline; A map opens the Maps sheet, where another map’s Split swaps the map', async ({ page }) => {
+    await openDocked(page, { splitMap: BATTLE, splitSize: '0.45' }, { book: 'gen', chapter: 14, heading: 'Genesis 14' });
+    const name = dock(page).locator('[data-dock-handle]').getByRole('button', { name: new RegExp(TITLE) });
+    await expect(name).toBeVisible();
+    await expect(name).toContainText('▾'); // aria-hidden, so the button's name is the map's alone
+    await name.click();
+    const sheet = page.getByRole('dialog', { name: 'Beside Genesis 14' });
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator('[data-split-text="map"]')).toHaveAttribute('aria-current', 'true');
+    await expect(sheet.locator('[data-split-text="timeline"]')).not.toHaveAttribute('aria-current', 'true');
+    await shot(page, 'map-split-chooser');
+
+    // A map: the Maps sheet, where another map's Split swaps the map
+    await sheet.locator('[data-split-text="map"]').click();
+    const maps = page.getByRole('dialog', { name: 'Maps for Genesis 14' });
+    await expect(maps).toBeVisible();
+    const another = maps.getByRole('button', { name: /^(?!Done|Close|Ask)/ }).filter({ hasNotText: new RegExp(TITLE) }).first();
+    await another.click();
+    const map = page.getByRole('dialog').last();
+    await map.getByRole('button', { name: 'Split', exact: true }).click();
+    await expect(dock(page)).toBeVisible();
+    await expect(title(page)).not.toHaveText(TITLE);
+    await expect(title(page)).not.toHaveText(/^No map/);
+
+    // Timeline: the timeline goes in the dock
+    await dock(page).locator('[data-dock-handle] button[aria-haspopup="dialog"]').click();
+    const again = page.getByRole('dialog', { name: 'Beside Genesis 14' });
+    await expect(again.locator('[data-split-text="map"]')).toHaveAttribute('aria-current', 'true');
+    await again.locator('[data-split-text="timeline"]').click();
+    await expect(page.locator('[data-timeline-strip]')).toBeVisible();
+    await expect(title(page)).toHaveText(/Timeline/);
+    await shot(page, 'map-split-chooser-timeline');
+  });
+
+  test('a chapter with no map: the muted name is still a button that opens the sheet', async ({ page }) => {
+    await openDocked(page, { splitMap: BATTLE, splitSize: '0.45' }, { book: 'nam', chapter: 2, heading: 'Nahum 2' });
+    await expect(title(page)).toHaveText('No map for Nahum 2');
+    const name = dock(page).locator('[data-dock-handle]').getByRole('button', { name: /No map for Nahum 2/ });
+    await expect(name).toBeVisible();
+    await expect(name).toHaveClass(/text-muted/);
+    await name.click();
+    await expect(page.getByRole('dialog', { name: 'Beside Nahum 2' })).toBeVisible();
+    await shot(page, 'map-split-no-map-chooser');
+  });
+});
