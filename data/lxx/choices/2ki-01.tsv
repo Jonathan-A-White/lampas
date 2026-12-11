@@ -632,7 +632,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.4:41#28	A-NSN	πονηρός		0.80	
 2Ki.4:41#30	T-DSM	ὁ		0.80	
 2Ki.4:41#31	N-DSM	λέβης		0.80	
-2Ki.4:42#5	N-GSF	Βαιθσαρεῖσα	guess	0.40	guess: the model chose outside the candidates
+2Ki.4:42#5	N-GSF	Βαιθσαρεῖσα		0.80	
 2Ki.4:42#13	N-GPN	πρωτογένημα		0.80	
 2Ki.4:42#25	V-PAM-3P	ἐσθίω		0.80	
 2Ki.4:43#5	P-GSM	αὐτός		0.80	

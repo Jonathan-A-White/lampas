@@ -788,10 +788,18 @@ describe('the twin-reading guard: a form offered one reading of a pair is offere
         { ref: 'Deu.7:19#6', listing: () => listed('ἴδοσαν', [], { parsed: parsedIdon, known }), wanted: ['ὁράω V-2AAI-3P', 'εἴδω V-2AAI-3P'] },
       ],
     },
+    {
+      sighting: 'mw-u2w5klk.787',
+      rule: 'the plural in -εῖς of a noun in -εύς is its nominative and its accusative, and a name the rules read as another name is also its own nominative',
+      words: [
+        { ref: 'Isa.22:7#11', listing: () => listed('ἱππεῖς', [cand('ἱππεύς', 'N-APM', { support: 2 })]), wanted: ['ἱππεύς N-APM', 'ἱππεύς N-NPM'] },
+        { ref: '2Ki.15:14#3', listing: () => listed('Μαναὴμ', [cand('Μαναήν', 'N-GSM', { support: 3, via: ['rule: μαναη-μ as μαναη-ν (3 lemmas)'] })], capital), wanted: ['Μαναήν N-GSM', 'Μαναήμ N-NSM'] },
+      ],
+    },
   ];
 
-  it('has a case for each of the five stories that fixed one such rule', () => {
-    expect(TWIN_CASES.map((c) => c.sighting)).toEqual(['mw-u2w5klk.380', 'mw-u2w5klk.419', 'mw-u2w5klk.470', 'mw-u2w5klk.510', 'mw-u2w5klk.515']);
+  it('has a case for each of the six stories that fixed one such rule', () => {
+    expect(TWIN_CASES.map((c) => c.sighting)).toEqual(['mw-u2w5klk.380', 'mw-u2w5klk.419', 'mw-u2w5klk.470', 'mw-u2w5klk.510', 'mw-u2w5klk.515', 'mw-u2w5klk.787']);
   });
 
   it.each(TWIN_CASES)('$sighting lists both readings of each form: $rule', ({ words }) => {

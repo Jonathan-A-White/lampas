@@ -248,7 +248,7 @@ Gen.48:3#3	N-NSM	Ἰακώβ		0.80
 Gen.48:3#4	T-DSM	ὁ		0.80	
 Gen.48:3#5	N-DSM	Ἰωσήφ		0.80	
 Gen.48:3#6	V-API-3S	ὁράω		0.80	
-Gen.48:3#12	N-DSF	Λοῦζα	guess	0.40	guess: the model answered with no candidates
+Gen.48:3#12	N-DSF	Λοῦζα		0.80	
 Gen.48:3#15	N-GSF	Χαναάν		0.80	
 Gen.48:4#7	V-FAI-1S	αὐξάνω		0.80	
 Gen.48:4#11	V-FAI-1S	ποιέω		0.80	

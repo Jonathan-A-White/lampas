@@ -115,7 +115,7 @@ Job.1:17#2	D-GSM	οὗτος		0.80
 Job.1:17#3	V-PAP-GSM	λαλέω		0.80	
 Job.1:17#10	N-ASM	Ἰώβ		0.80	
 Job.1:17#11	T-NPM	ὁ		0.80	
-Job.1:17#12	N-NPM	ἱππεύς	guess	0.40	guess: the model chose outside the candidates
+Job.1:17#12	N-NPM	ἱππεύς		0.80	
 Job.1:17#16	A-APF	τρεῖς		0.80	
 Job.1:17#34	V-2AAI-1S	ἔρχομαι		0.80	
 Job.1:18#2	D-GSM	οὗτος		0.80	

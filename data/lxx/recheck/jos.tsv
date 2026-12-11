@@ -99,7 +99,7 @@ Jos.15:55#1	N-NSF	Μαώρ		0.80
 Jos.15:55#7	N-NSF	Ἰτάν	unsure	0.50	model: unsure
 Jos.15:59#28	N-NSF	Εωβης	unsure	0.50	model: unsure
 Jos.16:1#18	N-GSF	Ἱεριχώ		0.80	
-Jos.16:6#25	N-ASF	Ἰανώκα	guess	0.40	guess: the model answered with no candidates
+Jos.16:6#25	N-ASF	Ἰανώκα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.16:10#52	N-DSF	φερνή		0.80	
 Jos.17:3#19	N-GSM	Σαλπαάδ		0.80	
 Jos.17:6#20	T-DPM	ὁ		0.80	

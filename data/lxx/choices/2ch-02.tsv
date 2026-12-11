@@ -484,7 +484,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.8:18#8	N-APN	πλοῖον		0.80	
 2Ch.8:18#14	V-INI-3S	οἴχομαι		0.80	
 2Ch.8:18#18	N-GSM	Σαλωμών		0.80	
-2Ch.8:18#20	N-ASF	Σωφείρα	guess	0.40	guess: the model chose outside the candidates
+2Ch.8:18#20	N-ASF	Σωφείρα		0.80	
 2Ch.8:18#24	T-APN	ὁ		0.80	
 2Ch.8:18#25	A-APN	τετρακόσιοι		0.80	
 2Ch.8:18#28	N-APN	τάλαντον		0.80	

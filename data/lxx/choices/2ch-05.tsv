@@ -354,7 +354,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.24:25#41	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Ch.24:26#6	N-NSM	Ζαβέλ		0.80	
 2Ch.24:26#8	T-GSM	ὁ		0.80	
-2Ch.24:26#9	N-GSM	Σαμά	guess	0.40	guess: the model chose outside the candidates
+2Ch.24:26#9	N-GSM	Σαμά		0.80	
 2Ch.24:26#11	N-NSM	Ἀμμανείτης		0.80	
 2Ch.24:26#13	N-NSM	Ζωζαβέδ		0.80	
 2Ch.24:26#15	T-GSM	ὁ		0.80	
@@ -678,7 +678,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.27:2#14	P-GSM	αὐτός		0.80	
 2Ch.27:2#26	V-IPI-3S	καταφθείρω		0.80	
 2Ch.27:3#12	P-GSN	αὐτός		0.80	
-2Ch.27:3#13	N-GSF	Ὄπλα	guess	0.40	guess: the model chose outside the candidates
+2Ch.27:3#13	N-GSF	Ὄπλα		0.80	
 2Ch.27:3#15	A-APN	πολύς		0.80	
 2Ch.27:4#2	N-APF	πόλις		0.80	
 2Ch.27:4#6	N-GSM	Ἰούδας		0.80	

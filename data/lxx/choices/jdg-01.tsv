@@ -150,7 +150,7 @@ Jdg.1:25#21	P-GSM	αὐτός		0.80
 Jdg.1:26#7	N-GSM	Χεττείν		0.80	
 Jdg.1:26#14	T-ASN	ὁ		0.80	
 Jdg.1:26#15	N-ASN	ὄνομα		0.80	
-Jdg.1:26#17	N-ASF	Λοῦζα	guess	0.40	guess: the model answered with no candidates
+Jdg.1:26#17	N-ASF	Λοῦζα		0.80	
 Jdg.1:26#18	D-NSN	οὗτος		0.80	
 Jdg.1:26#19	T-NSN	ὁ		0.80	
 Jdg.1:26#20	N-NSN	ὄνομα		0.80	

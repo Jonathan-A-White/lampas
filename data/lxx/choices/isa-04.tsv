@@ -29,7 +29,7 @@ Isa.22:6#5	N-APF	φαρέτρα		0.80
 Isa.22:6#6	N-NPM	ἀναβάτης		0.80	
 Isa.22:7#5	N-NPF	φάραγξ		0.80	
 Isa.22:7#9	T-NPM	ὁ		0.80	
-Isa.22:7#11	N-NPM	ἱππεύς	guess	0.40	guess: the model chose outside the candidates
+Isa.22:7#11	N-NPM	ἱππεύς		0.80	
 Isa.22:7#12	V-FAI-3P	ἐμφράσσω		0.80	
 Isa.22:8#2	V-FAI-3P	ἀνακαλύπτω		0.80	
 Isa.22:8#5	N-GSM	Ἰούδας		0.80	
@@ -152,7 +152,7 @@ Isa.23:11#11	N-APM	βασιλεύς		0.80
 Isa.23:11#16	N-GSF	Χαναάν	unsure	0.50	model: unsure
 Isa.23:12#5	V-APS-2P	προστίθημι		0.80	
 Isa.23:12#15	V-2AAS-2S	ἀπέρχομαι		0.80	
-Isa.23:12#17	N-APM	Κιτιεύς	guess	0.40	guess: the model chose outside the candidates
+Isa.23:12#17	N-APM	Κιτιεύς		0.80	
 Isa.23:12#20	N-NSF	ἀνάπαυσις		0.80	
 Isa.23:13#7	V-RPI-3S	ἐρημόω		0.80	
 Isa.23:13#9	T-GPM	ὁ		0.80	

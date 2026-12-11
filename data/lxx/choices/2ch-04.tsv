@@ -164,7 +164,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.18:9#29	P-GPM	αὐτός		0.80	
 2Ch.18:10#3	F-3DSM	ἑαυτοῦ		0.80	
 2Ch.18:10#4	N-NSM	Σεδεκίας		0.80	
-2Ch.18:10#6	N-GSM	Χαναάν	guess	0.40	guess: the model chose outside the candidates
+2Ch.18:10#6	N-GSM	Χαναάν		0.80	
 2Ch.18:10#7	N-APN	κέρας		0.80	
 2Ch.18:10#8	A-APN	σιδήρεος		0.80	
 2Ch.18:10#11	D-APN	ὅδε, ἥδε		0.80	
@@ -232,7 +232,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.18:22#13	D-GPM	οὗτος		0.80	
 2Ch.18:22#19	A-APN	κακός		0.80	
 2Ch.18:23#3	N-NSM	Σεδεκίας		0.80	
-2Ch.18:23#5	N-GSM	Χαναάν	guess	0.40	guess: the model chose outside the candidates
+2Ch.18:23#5	N-GSM	Χαναάν		0.80	
 2Ch.18:23#9	N-ASM	Μειχαίας		0.80	
 2Ch.18:23#15	P-DSM	αὐτός		0.80	
 2Ch.18:23#19	N-NSN	πνεῦμα		0.80	
@@ -357,7 +357,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.20:2#11	N-NSN	πλῆθος		0.80	
 2Ch.20:2#12	A-NSN	πολύς		0.80	
 2Ch.20:2#23	N-DSF	Ἁσάμ		0.80	
-2Ch.20:2#24	N-DSF	Θάμαρ	guess	0.40	guess: the model chose outside the candidates
+2Ch.20:2#24	N-DSF	Θάμαρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ch.20:2#27	N-NSF	Ἐγγαδί	guess	0.40	guess: the model answered with no candidates
 2Ch.20:3#5	N-NSM	Ἰωσαφάτ		0.80	
 2Ch.20:3#6	T-ASN	ὁ		0.80	

@@ -97,7 +97,7 @@ Jdg.10:18#29	V-PAP-DPM	κατοικέω		0.80
 Jdg.11:3#22	P-GSM	αὐτός		0.80	
 Jdg.11:5#5	N-GSM	Γαλαάδ		0.80	
 Jdg.11:5#12	N-GSM	Τώβ		0.80	
-Jdg.11:20#21	N-ASF	Ἰάσα	guess	0.40	guess: the model chose outside the candidates
+Jdg.11:20#21	N-ASF	Ἰάσα		0.80	
 Jdg.11:25#9	N-ASM	Βαλάκ		0.80	
 Jdg.11:27#12	P-1GS	ἐγώ		0.80	
 Jdg.11:27#28	A-ASN	μέσος		0.80	
@@ -142,7 +142,7 @@ Jdg.17:3#11	P-GSM	αὐτός		0.80
 Jdg.17:3#33	A-ASN	χωνευτός	unsure	0.50	model: unsure
 Jdg.17:9#3	P-DSM	αὐτός		0.80	
 Jdg.18:2#17	N-GSM	Ἐσθαόλ	unsure	0.50	model: unsure
-Jdg.18:7#9	N-ASF	Λάισα	guess	0.40	guess: the model chose outside the candidates
+Jdg.18:7#9	N-ASF	Λάισα		0.80	
 Jdg.18:10#5	V-FDI-2P	εἰσέρχομαι		0.80	
 Jdg.18:11#6	T-GSM	ὁ		0.80	
 Jdg.18:12#24	N-GSF	Καριαθιαρείμ	unsure	0.50	model: unsure

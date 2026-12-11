@@ -690,7 +690,7 @@ Gen.46:22#3	N-GSF	Ῥαχήλ		0.80
 Gen.46:22#6	N-NSM	Ἰακώβ		0.80	
 Gen.46:23#3	N-GSM	Δάν		0.80	
 Gen.46:23#4	N-NSM	Ἁσόμ		0.80	
-Gen.46:24#3	N-GSM	Νεφθαλί	guess	0.40	guess: the model chose outside the candidates
+Gen.46:24#3	N-GSM	Νεφθαλί		0.80	
 Gen.46:24#4	N-NSM	Ἁσιήλ		0.80	
 Gen.46:24#6	N-NSM	Γωυνί		0.80	
 Gen.46:24#8	N-NSM	Ἴσσααρ		0.80	

@@ -257,7 +257,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:8#9	N-ASN	πρόσωπον		0.80	
 1Sa.16:8#10	N-GSM	Σαμουήλ		0.80	
 1Sa.16:9#3	N-NSM	Ἰεσσαί		0.80	
-1Sa.16:9#5	N-ASM	Σαμά	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:9#5	N-ASM	Σαμά		0.80	
 1Sa.16:9#10	D-DSM	οὗτος		0.80	
 1Sa.16:10#3	N-NSM	Ἰεσσαί		0.80	
 1Sa.16:10#7	P-GSM	αὐτός		0.80	

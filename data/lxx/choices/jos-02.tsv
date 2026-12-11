@@ -337,7 +337,7 @@ Jos.10:3#7	N-ASM	αιλάμ		0.80
 Jos.10:3#9	N-GSF	Χεβρών		0.80	
 Jos.10:3#12	N-ASM	Φειδών		0.80	
 Jos.10:3#14	N-GSF	Ἰερειμούθ	unsure	0.50	model: unsure
-Jos.10:3#17	N-ASM	Ἰέφθα	guess	0.40	guess: the model answered with no candidates
+Jos.10:3#17	N-ASM	Ἰέφθα		0.80	
 Jos.10:3#19	N-GSF	Λαχείς		0.80	
 Jos.10:3#22	N-ASM	Δαβείν		0.80	
 Jos.10:3#24	N-GSF	Ὀδολλάμ	unsure	0.50	model: unsure

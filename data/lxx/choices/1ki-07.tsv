@@ -713,7 +713,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.21:25#34	P-GSM	αὐτός		0.80	
 1Ki.21:26#3	V-AAP-GSM	ἐπιστρέφω		0.80	
 1Ki.21:26#9	N-GSM	Ἁδέρ		0.80	
-1Ki.21:26#15	N-ASF	Ἀφέκα	guess	0.40	guess: the model chose outside the candidates
+1Ki.21:26#15	N-ASF	Ἀφέκα		0.80	
 1Ki.21:26#19	N-ASM	Ἰσραήλ		0.80	
 1Ki.21:27#4	N-GSM	Ἰσραήλ		0.80	
 1Ki.21:27#5	V-2AOI-3P	ἐπισκέπτομαι	unsure	0.50	model: unsure
@@ -735,7 +735,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.21:29#21	N-NSM	Ἰσραήλ		0.80	
 1Ki.21:29#25	N-APF	χιλιάς		0.80	
 1Ki.21:29#26	A-GPM	πεζός		0.80	
-1Ki.21:30#6	N-ASF	Ἀφέκα	guess	0.40	guess: the model chose outside the candidates
+1Ki.21:30#6	N-ASF	Ἀφέκα		0.80	
 1Ki.21:30#12	T-NSN	ὁ		0.80	
 1Ki.21:30#13	N-NSN	τεῖχος		0.80	
 1Ki.21:30#18	N-APF	χιλιάς		0.80	
