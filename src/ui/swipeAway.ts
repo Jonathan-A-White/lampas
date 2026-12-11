@@ -4,12 +4,15 @@
 // the Reader's chapter bar, Play all and the reference card's Resume all do, mw-fnvjof.17.402). The bar goes with a slide up and a fade (EXIT_MS; none under prefers-reduced-motion):
 // `leaving` is true while it does, and the bar takes `SWIPE_LEAVING_CLASS` then. `SWIPE_HINT_CLASS` draws a small grab handle on the bar, the hint that it can be swiped. Pointer events, as the chapter swipe (src/reader/useChapterSwipe.ts)
 // has them, with that swipe's length and time: at least SWIPE_MIN_PX up, more up than across, finished within SWIPE_MAX_MS. A tap on a button of the bar is not
-// one, and the bar takes `SWIPE_AWAY_CLASS` so the browser leaves a drag on it to the page (no scrolling starts on it).
+// one (isSwipeUp, which the pull up on the Reader's foot row shares), and the bar takes `SWIPE_AWAY_CLASS` so the browser leaves a drag on it to the page (no scrolling starts on it).
 import { type PointerEvent as ReactPointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 /** A swipe is at least this far (px) and finished within this long (ms): the one measure of the chapter swipe (src/reader/useChapterSwipe.ts re-exports them) and of the swipe away. */
 export const SWIPE_MIN_PX = 60;
 export const SWIPE_MAX_MS = 600;
+
+/** Whether a move of (dx, dy) px that took `ms` is a swipe up: at least SWIPE_MIN_PX up, more up than across, within SWIPE_MAX_MS. The one measure of the swipe that puts a bar away and of the pull up on the Reader's foot row (src/reader/split/useDockPull.ts). */
+export const isSwipeUp = (dx: number, dy: number, ms: number): boolean => dy <= -SWIPE_MIN_PX && Math.abs(dy) > Math.abs(dx) && ms <= SWIPE_MAX_MS;
 
 /** Put on the bar: a vertical drag on it is the page's, not the browser's scroll. */
 export const SWIPE_AWAY_CLASS = 'touch-none';
@@ -86,7 +89,7 @@ export function useSwipeAway(key: string, onAway?: () => void): SwipeAway {
         end();
         const dx = up.clientX - press.x;
         const dy = up.clientY - press.y;
-        if (dy <= -SWIPE_MIN_PX && Math.abs(dy) > Math.abs(dx) && Date.now() - press.at <= SWIPE_MAX_MS) away(key);
+        if (isSwipeUp(dx, dy, Date.now() - press.at)) away(key);
       }
       window.addEventListener('pointerup', onUp);
       window.addEventListener('pointercancel', end);
