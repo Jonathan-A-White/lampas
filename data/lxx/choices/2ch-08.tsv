@@ -26,7 +26,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.35:4#22	N-GSM	Σαλωμών		0.80	
 2Ch.35:4#24	P-GSM	αὐτός		0.80	
 2Ch.35:5#7	T-APF	ὁ		0.80	
-2Ch.35:5#8	N-APF	διαίρεσις	guess	0.40	guess: the model chose outside the candidates
+2Ch.35:5#8	N-APF	διαίρεσις		0.80	
 2Ch.35:5#10	N-GPF	πατριά		0.80	
 2Ch.35:6#3	T-ASN	ὁ		0.80	
 2Ch.35:6#4	N-ASN	πάσχα	guess	0.40	guess: the model answered with no candidates
@@ -68,7 +68,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.35:9#26	A-APN	πεντακισχίλιοι		0.80	
 2Ch.35:10#12	P-GPM	αὐτός		0.80	
 2Ch.35:10#17	T-APF	ὁ		0.80	
-2Ch.35:10#18	N-APF	διαίρεσις	guess	0.40	guess: the model chose outside the candidates
+2Ch.35:10#18	N-APF	διαίρεσις		0.80	
 2Ch.35:10#19	P-GPM	αὐτός		0.80	
 2Ch.35:11#3	T-ASN	ὁ		0.80	
 2Ch.35:11#4	N-ASN	πάσχα	guess	0.40	guess: the model answered with no candidates
@@ -95,10 +95,10 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.35:14#26	F-3DPM	αὑτοῦ		0.80	
 2Ch.35:14#30	P-GPM	αὐτός		0.80	
 2Ch.35:14#32	N-GSM	Ἀαρών		0.80	
-2Ch.35:15#5	N-GSM	Ἀσά		0.80	
+2Ch.35:15#5	N-GSM	Ἀσάφ		0.80	
 2Ch.35:15#9	P-GPM	αὐτός		0.80	
 2Ch.35:15#13	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-2Ch.35:15#15	N-NSM	Ἀσά		0.80	
+2Ch.35:15#15	N-NSM	Ἀσάφ		0.80	
 2Ch.35:15#17	N-NSM	Αἱμάν		0.80	
 2Ch.35:15#19	N-NSM	Ἰδειθώμ		0.80	
 2Ch.35:15#35	P-DPM	αὐτός		0.80	

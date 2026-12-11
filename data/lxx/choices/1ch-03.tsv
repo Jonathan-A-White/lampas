@@ -71,7 +71,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.7:9#10	N-GPF	πατριά		0.80	
 1Ch.7:9#11	P-GPM	αὐτός		0.80	
 1Ch.7:9#17	A-NPM	διακόσιοι		0.80	
-1Ch.7:10#3	N-GSM	αριήλ		0.80	
+1Ch.7:10#3	N-GSM	Ἀριήλ		0.80	
 1Ch.7:10#4	N-NSM	Βαλαάν		0.80	
 1Ch.7:10#7	N-GSM	Βαλαάν		0.80	
 1Ch.7:10#8	N-NSM	Ἰαούς		0.80	
@@ -81,7 +81,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.7:10#16	N-NSM	Ζαιθάν		0.80	
 1Ch.7:10#18	N-NSM	Ῥαμεσσαί		0.80	
 1Ch.7:10#20	N-NSM	Ἀχεισάδαρ		0.80	
-1Ch.7:11#4	N-GSM	αριήλ		0.80	
+1Ch.7:11#4	N-GSM	Ἀριήλ		0.80	
 1Ch.7:11#5	N-NPM	ἄρχων		0.80	
 1Ch.7:11#6	T-GPF	ὁ		0.80	
 1Ch.7:11#7	N-GPF	πατριά		0.80	
@@ -526,7 +526,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.9:15#7	N-NSM	Μανθανίας		0.80	
 1Ch.9:15#9	N-GSM	Μειχά		0.80	
 1Ch.9:15#11	N-GSM	Ζεχρεί		0.80	
-1Ch.9:15#13	N-GSM	Ἀσά		0.80	
+1Ch.9:15#13	N-GSM	Ἀσάφ		0.80	
 1Ch.9:16#2	N-NSM	Ἀβδειά		0.80	
 1Ch.9:16#4	N-GSM	Σαμειά		0.80	
 1Ch.9:16#6	N-GSM	Γαλαάδ		0.80	

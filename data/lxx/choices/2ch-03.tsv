@@ -440,7 +440,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.13:21#9	A-APF	τέσσαρες		0.80	
 2Ch.13:22#5	N-GSM	Ἀβιά		0.80	
 2Ch.13:22#7	T-NPF	ὁ		0.80	
-2Ch.13:22#8	N-NPF	πρᾶξις	guess	0.40	guess: the model chose outside the candidates
+2Ch.13:22#8	N-NPF	πρᾶξις		0.80	
 2Ch.13:22#9	P-GSM	αὐτός		0.80	
 2Ch.13:22#13	P-GSM	αὐτός		0.80	
 2Ch.13:22#19	N-GSM	Ἀδώ		0.80	

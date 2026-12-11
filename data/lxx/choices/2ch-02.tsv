@@ -460,13 +460,13 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.8:13#43	N-GPF	σκηνή		0.80	
 2Ch.8:14#6	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Ch.8:14#7	T-APF	ὁ		0.80	
-2Ch.8:14#8	N-APF	διαίρεσις	guess	0.40	guess: the model chose outside the candidates
+2Ch.8:14#8	N-APF	διαίρεσις		0.80	
 2Ch.8:14#14	P-GPM	αὐτός		0.80	
 2Ch.8:14#21	P-GPM	αὐτός		0.80	
 2Ch.8:14#26	PREP	κατέναντι		0.80	
 2Ch.8:14#32	N-GSF	ἡμέρα		0.80	
 2Ch.8:14#40	T-APF	ὁ		0.80	
-2Ch.8:14#41	N-APF	διαίρεσις	guess	0.40	guess: the model chose outside the candidates
+2Ch.8:14#41	N-APF	διαίρεσις		0.80	
 2Ch.8:14#42	P-GPM	αὐτός		0.80	
 2Ch.8:14#50	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Ch.8:15#11	T-GPM	ὁ		0.80	

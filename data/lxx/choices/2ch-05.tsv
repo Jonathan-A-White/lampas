@@ -705,7 +705,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.27:6#12	P-GSM	αὐτός		0.80	
 2Ch.27:7#5	N-GSM	Ἰωάθαμ		0.80	
 2Ch.27:7#10	T-NPF	ὁ		0.80	
-2Ch.27:7#11	N-NPF	πρᾶξις	guess	0.40	guess: the model chose outside the candidates
+2Ch.27:7#11	N-NPF	πρᾶξις		0.80	
 2Ch.27:7#12	P-GSM	αὐτός		0.80	
 2Ch.27:7#18	N-GSM	Ἰούδας		0.80	
 2Ch.27:7#20	N-GSM	Ἰσραήλ		0.80	

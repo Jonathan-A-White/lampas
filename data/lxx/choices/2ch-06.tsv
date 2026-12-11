@@ -133,7 +133,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.28:25#21	P-GPM	αὐτός		0.80	
 2Ch.28:26#5	P-GSM	αὐτός		0.80	
 2Ch.28:26#7	T-NPF	ὁ		0.80	
-2Ch.28:26#8	N-NPF	πρᾶξις	guess	0.40	guess: the model chose outside the candidates
+2Ch.28:26#8	N-NPF	πρᾶξις		0.80	
 2Ch.28:26#9	P-GSM	αὐτός		0.80	
 2Ch.28:26#16	V-RPP-NPF	γράφω		0.80	
 2Ch.28:26#20	N-GSM	Ἰουδά		0.80	
@@ -285,7 +285,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.29:24#22	N-GSM	Ἰσραήλ		0.80	
 2Ch.29:24#29	T-NPN	ὁ		0.80	
 2Ch.29:24#31	N-GSF	ἁμαρτία		0.80	
-2Ch.29:25#4	N-APM	Λευΐτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Ch.29:25#4	N-APM	Λευΐτης		0.80	
 2Ch.29:25#19	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Ch.29:25#23	N-GSM	Γάδ		0.80	
 2Ch.29:25#27	N-GSM	Ναθάν		0.80	
@@ -300,7 +300,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.29:28#13	ADV	οὗ		0.80	
 2Ch.29:28#14	V-API-3S	συντελέω		0.80	
 2Ch.29:30#16	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-2Ch.29:30#18	N-GSM	Ἀσά		0.80	
+2Ch.29:30#18	N-GSM	Ἀσάφ		0.80	
 2Ch.29:30#24	N-DSF	εὐφροσύνη		0.80	
 2Ch.29:30#26	V-2AAI-3P	πίπτω		0.80	
 2Ch.29:31#7	V-AAI-2P	πληρόω		0.80	
@@ -470,7 +470,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.30:22#7	T-GPM	ὁ		0.80	
 2Ch.30:22#8	N-GPM	Λευΐτης		0.80	
 2Ch.30:22#10	T-GPM	ὁ		0.80	
-2Ch.30:22#11	V-PAP-GPM	συνίημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Ch.30:22#11	V-PAP-GPM	συνίημι		0.80	
 2Ch.30:22#20	T-GPN	ὁ		0.80	
 2Ch.30:22#21	A-GPN	ἄζυμος		0.80	
 2Ch.30:22#23	N-APF	ἡμέρα		0.80	
