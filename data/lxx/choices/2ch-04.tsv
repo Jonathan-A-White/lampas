@@ -417,7 +417,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.20:14#9	N-GSM	Ἐλεαήλ		0.80	
 2Ch.20:14#10	T-GSM	ὁ		0.80	
 2Ch.20:14#11	N-GSM	Μανθανίας		0.80	
-2Ch.20:14#17	N-GSM	Ἀσάφ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Ch.20:14#17	N-GSM	Ἀσάφ		0.80	
 2Ch.20:14#21	N-NSN	πνεῦμα		0.80	
 2Ch.20:15#5	N-VSM	Ἰουδά		0.80	
 2Ch.20:15#9	N-ASF	Ἱερουσαλήμ		0.80	

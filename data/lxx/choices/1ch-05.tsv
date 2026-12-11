@@ -58,7 +58,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.15:16#23	N-ASN	ὕψος		0.80	
 1Ch.15:17#8	N-GSM	Ἰωήλ		0.80	
 1Ch.15:17#12	P-GSM	αὐτός		0.80	
-1Ch.15:17#13	N-ASM	Ἀσά		0.80	
+1Ch.15:17#13	N-ASM	Ἀσάφ		0.80	
 1Ch.15:17#15	N-GSM	Βαραχίας		0.80	
 1Ch.15:17#20	N-GSM	Μερραεί		0.80	
 1Ch.15:17#22	P-GSM	αὐτός		0.80	
@@ -80,7 +80,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.15:18#30	N-NSM	Ἀβαεδόμ		0.80	
 1Ch.15:18#32	N-NSM	Ἰεειήλ		0.80	
 1Ch.15:19#4	N-NSM	Αἱμάν		0.80	
-1Ch.15:19#5	N-NSM	Ἀσά		0.80	
+1Ch.15:19#5	N-NSM	Ἀσάφ		0.80	
 1Ch.15:19#7	N-NSM	Αἰθάν		0.80	
 1Ch.15:19#11	T-GSN	ὁ		0.80	
 1Ch.15:19#12	V-2APN	ἀκούω	unsure	0.50	model: unsure
@@ -160,7 +160,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.16:4#10	T-GPM	ὁ		0.80	
 1Ch.16:4#11	N-GPM	Λευΐτης		0.80	
 1Ch.16:4#21	N-GSM	Ἰσραήλ		0.80	
-1Ch.16:5#1	N-NSM	Ἀσά		0.80	
+1Ch.16:5#1	N-NSM	Ἀσάφ		0.80	
 1Ch.16:5#6	P-DSM	αὐτός		0.80	
 1Ch.16:5#8	N-NSM	Εἰειήλ		0.80	
 1Ch.16:5#9	N-NSM	Σαμαρειμώθ		0.80	
@@ -170,13 +170,13 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.16:5#14	N-NSM	Βαναίας		0.80	
 1Ch.16:5#16	N-NSM	Ἀβδοδόμ		0.80	
 1Ch.16:5#18	N-NSM	Εἰειήλ		0.80	
-1Ch.16:5#24	N-NSM	Ἀσά		0.80	
+1Ch.16:5#24	N-NSM	Ἀσάφ		0.80	
 1Ch.16:6#2	N-NSM	Βαναίας		0.80	
 1Ch.16:6#4	N-NSM	Ὀζειήλ		0.80	
 1Ch.16:6#11	A-GSN	πᾶς		0.80	
 1Ch.16:6#12	PREP	ἐναντίον		0.80	
 1Ch.16:7#7	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-1Ch.16:7#16	N-GSM	Ἀσά		0.80	
+1Ch.16:7#16	N-GSM	Ἀσάφ		0.80	
 1Ch.16:7#20	P-GSM	αὐτός		0.80	
 1Ch.16:7#21	N-NSF	ᾠδή		0.80	
 1Ch.16:8#6	P-GSM	αὐτός		0.80	

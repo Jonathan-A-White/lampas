@@ -245,7 +245,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:22#9	N-NPN	ἔργον	unsure	0.50	model: unsure
 1Ch.11:22#10	P-GSM	αὐτός		0.80	
 1Ch.11:22#12	N-ASF	Καβασαήλ	unsure	0.50	model: unsure
-1Ch.11:22#17	N-APN	αριήλ	unsure	0.50	model: unsure
+1Ch.11:22#17	N-APN	Ἀριήλ	unsure	0.50	model: unsure
 1Ch.11:22#18	N-GSF	Μωάβ	unsure	0.50	model: unsure
 1Ch.11:22#31	N-GSF	χιών		0.80	
 1Ch.11:23#9	A-ASM	ὁρατός		0.80	

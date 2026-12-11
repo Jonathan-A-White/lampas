@@ -2,19 +2,19 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.25:1#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Ch.25:1#12	T-APN	ὁ		0.80	
 1Ch.25:1#13	N-APN	ἔργον		0.80	
-1Ch.25:1#16	N-GSM	Ἀσά		0.80	
+1Ch.25:1#16	N-GSM	Ἀσάφ		0.80	
 1Ch.25:1#18	N-GSM	Αἱμάν		0.80	
 1Ch.25:1#20	N-GSM	Ἰδειθών		0.80	
 1Ch.25:1#35	P-GPM	αὐτός		0.80	
 1Ch.25:1#38	P-GPM	αὐτός		0.80	
 1Ch.25:1#39	V-PNP-GPM	ἐργάζομαι		0.80	
 1Ch.25:1#43	P-GPM	αὐτός		0.80	
-1Ch.25:2#2	N-GSM	Ἀσά		0.80	
+1Ch.25:2#2	N-GSM	Ἀσάφ		0.80	
 1Ch.25:2#3	N-NSM	Σακχούς		0.80	
 1Ch.25:2#4	N-NSM	Ἰωσήφ		0.80	
 1Ch.25:2#6	N-NSM	Ναθαλίας		0.80	
 1Ch.25:2#8	N-NSM	Ἐραήλ		0.80	
-1Ch.25:2#10	N-GSM	Ἀσά		0.80	
+1Ch.25:2#10	N-GSM	Ἀσάφ		0.80	
 1Ch.25:2#11	V-PMP-NPM	ἔχω	unsure	0.50	model: unsure
 1Ch.25:3#1	T-DSM	ὁ		0.80	
 1Ch.25:3#2	N-DSM	Ἰδειθών		0.80	
@@ -56,7 +56,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.25:5#22	A-NUI	τέσσαρες		0.80	
 1Ch.25:6#6	P-GPM	αὐτός		0.80	
 1Ch.25:6#19	V-PMP-APN	ἔχω	unsure	0.50	model: unsure
-1Ch.25:6#23	N-GSM	Ἀσά		0.80	
+1Ch.25:6#23	N-GSM	Ἀσάφ		0.80	
 1Ch.25:6#25	N-GSM	Ἰδειθών		0.80	
 1Ch.25:6#27	N-GSM	Αἱμανεί		0.80	
 1Ch.25:7#5	P-GPM	αὐτός		0.80	
@@ -69,7 +69,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.25:9#8	P-GSM	αὐτός		0.80	
 1Ch.25:9#11	P-GSM	αὐτός		0.80	
 1Ch.25:9#12	T-DSM	ὁ		0.80	
-1Ch.25:9#13	N-DSM	Ἀσά		0.80	
+1Ch.25:9#13	N-DSM	Ἀσάφ		0.80	
 1Ch.25:9#14	T-DSM	ὁ		0.80	
 1Ch.25:9#15	N-DSM	Ἰωσήφ		0.80	
 1Ch.25:9#16	N-NSM	Γαλουιά		0.80	
@@ -175,7 +175,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.25:31#7	P-GSM	αὐτός		0.80	
 1Ch.25:31#9	N-NPM	ἀδελφός		0.80	
 1Ch.25:31#10	P-GSM	αὐτός		0.80	
-1Ch.26:1#2	N-APF	διαίρεσις	guess	0.40	guess: the model chose outside the candidates
+1Ch.26:1#2	N-APF	διαίρεσις		0.80	
 1Ch.26:1#3	T-GPF	ὁ		0.80	
 1Ch.26:1#4	N-GPF	πύλη		0.80	
 1Ch.26:1#6	N-GSM	Κορεείμ		0.80	
@@ -386,7 +386,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.27:1#13	N-NPM	ἑκατόνταρχος		0.80	
 1Ch.27:1#15	N-NPM	γραμματεύς		0.80	
 1Ch.27:1#22	A-ASN	πᾶς		0.80	
-1Ch.27:1#27	N-APF	διαίρεσις	guess	0.40	guess: the model chose outside the candidates
+1Ch.27:1#27	N-APF	διαίρεσις		0.80	
 1Ch.27:1#28	A-ASN	πᾶς		0.80	
 1Ch.27:1#30	T-GSM	ὁ		0.80	
 1Ch.27:1#31	V-PNP-GSM	εἰσπορεύομαι		0.80	

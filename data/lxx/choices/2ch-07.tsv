@@ -296,7 +296,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.33:14#11	N-GSM	λίψ		0.80	
 2Ch.33:14#13	N-ASM	Γιών	guess	0.40	guess: the model answered with no candidates
 2Ch.33:14#18	V-PNP-GPM	ἐκπορεύομαι	unsure	0.50	model: unsure
-2Ch.33:14#26	N-ASF	Ὄπλα	guess	0.40	guess: the model chose outside the candidates
+2Ch.33:14#26	N-ASF	Ὄπλα		0.80	
 2Ch.33:14#40	A-DPF	τειχήρης		0.80	
 2Ch.33:15#2	V-2AAI-3S	περιαιρέω		0.80	
 2Ch.33:15#8	T-ASN	ὁ		0.80	
