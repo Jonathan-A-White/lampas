@@ -59,6 +59,33 @@ async function letTimelineGo(): Promise<void> {
   if ((await getSetting(splitTimelineSetting)) === 'on') await setSetting(splitTimelineSetting, 'off');
 }
 
+/** What the dock's door on the chapter line brings back (mw-fnvjof.17.414): the timeline, a text, a map, or the sheet 'Beside <chapter>' when the dock has never held anything. */
+export type DockDoorOpens = { opens: 'timeline' } | { opens: 'text'; key: SplitTextKey } | { opens: 'map'; map: string } | { opens: 'sheet' };
+
+/** The split's kept settings as the store gives them: a value not read yet, or never kept, is undefined. */
+export interface DockKept {
+  splitTimeline: string | undefined;
+  splitText: string | undefined;
+  splitMap: string | undefined;
+}
+
+/** Which of the three the door opens, from what the split keeps: the timeline while `splitTimeline` is on, else the text, else the map, else the sheet. A text or a map it cannot read counts as none. Pure. */
+export function dockDoorOpens(kept: DockKept): DockDoorOpens {
+  if (kept.splitTimeline === 'on') return { opens: 'timeline' };
+  const key = splitTextOf(kept.splitText ?? '');
+  if (key !== null) return { opens: 'text', key };
+  if (kept.splitMap && decodeSplitMap(kept.splitMap) !== null) return { opens: 'map', map: kept.splitMap };
+  return { opens: 'sheet' };
+}
+
+/** What the door opens now, following every change. */
+export function useDockDoorOpens(): DockDoorOpens {
+  const splitTimeline = useSetting(splitTimelineSetting);
+  const splitText = useSetting(splitTextSetting);
+  const splitMap = useSetting(splitMapSetting);
+  return dockDoorOpens({ splitTimeline, splitText, splitMap });
+}
+
 /** Whether the Link is on, following every change; true until the setting has been read (it is on by default). */
 export const useSplitLink = (): boolean => useSetting(splitLinkSetting) !== 'off';
 /** Keeps the Link: pressing it on brings the dock back to the passage's place (the hold below is let go), as the passage leads at that moment. */
