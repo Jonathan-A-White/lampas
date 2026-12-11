@@ -149,7 +149,7 @@ Eze.18:30#12	V-2APM-2P	ἐπιστρέφω	unsure	0.50	model: unsure
 Eze.18:30#14	V-AAM-2P	ἀποστρέφω		0.80	
 Eze.18:31#1	V-AAM-2P	ἀπορρίπτω		0.80	
 Eze.18:31#3	F-2GPM	ἑαυτοῦ		0.80	
-Eze.18:31#6	N-APF	ἀσέβεια	guess	0.40	guess: the model chose outside the candidates
+Eze.18:31#6	N-APF	ἀσέβεια		0.80	
 Eze.18:31#14	F-2DPM	ἑαυτοῦ		0.80	
 Eze.18:31#18	N-ASN	πνεῦμα		0.80	
 Eze.18:31#19	A-ASN	καινός		0.80	

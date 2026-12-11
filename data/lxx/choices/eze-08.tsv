@@ -89,7 +89,7 @@ Eze.37:18#17	D-NPN	οὗτος		0.80
 Eze.37:19#5	D-APN	ὅδε, ἥδε		0.80	
 Eze.37:19#13	N-GSM	Ἰωσήφ		0.80	
 Eze.37:19#17	N-GSM	Ἐφραίμ		0.80	
-Eze.37:19#21	N-GSM	Ἰσραήλ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Eze.37:19#21	N-GSM	Ἰσραήλ		0.80	
 Eze.37:19#32	N-GSM	Ἰούδας		0.80	
 Eze.37:19#40	N-GSM	Ἰούδας		0.80	
 Eze.37:20#8	V-AAI-2S	γράφω		0.80	
