@@ -1151,6 +1151,26 @@ describe('the listing offers the reading the form has: neuter plural nominative,
     expect(listed('κλίμακες', [cand('κλίμαξ', 'N-NPF'), cand('σεραφίμ', 'N-NPN')])).not.toContain(nfc('σεραφίμ N-GPN'));
   });
 
+  it('reads a form with a breathing as the lemma the no-ending rules write without one, so αἰλάμ (τῶν αἰλάμ, Eze.8:16#21; τοῖς αἰλάμ, Eze.40:10#21) is an indeclinable noun in the plural too (mw-u2w5klk.744)', () => {
+    const rule = (n: number): Partial<WordCandidate> => ({ via: [`rule: αιλαμ- as αιλαμ- (${n} lemmas)`] });
+    const rules = [cand('αιλάμ', 'N-NSM', rule(429)), cand('αιλάμ', 'N-GSM', rule(79)), cand('αιλάμ', 'N-DSF', rule(219)), cand('αιλάμ', 'N-GSN', rule(4)), cand('αιλάμ', 'N-NPN', rule(3)), cand('αιλάμ', 'N-APF', rule(2)), cand('αιλάμ', 'N-GPF', rule(1)), cand('αιλάμ', 'N-GPM', rule(1))];
+    for (const form of ['αἰλὰμ', 'αἰλάμ', 'αιλάμ']) {
+      const got = listed(form, rules);
+      for (const code of ['N-DPF', 'N-DPM', 'N-DPN', 'N-GPN', 'N-APM', 'N-NPF']) expect(got, `${form} ${code}`).toContain(nfc(`αιλάμ ${code}`));
+    }
+  });
+
+  it('offers the accusative plural beside the genitive singular of a noun in -ας, whichever spelling of the iota: ὑδρείας (Jdg.7:16#16) is ὑδρία N-GSF and N-APF', () => {
+    const got = listed('ὑδρείας', [cand('ὑδρία', 'N-GSF', { support: 2, via: ['rule: υδρ-ειασ as υδρ-ια (2 lemmas)'] }), cand('ὑδρεία', 'N-APF', { source: 'morpheus' }), cand('ὑδρεία', 'N-GSF', { source: 'morpheus' })]);
+    expect(got).toContain(nfc('ὑδρία N-GSF'));
+    expect(got).toContain(nfc('ὑδρία N-APF'));
+    // the lemma in -α whose genitive is -ης (impure) has no -ας genitive, so its -ας is the accusative plural alone; and the form is not offered a genitive it does not have
+    expect(listed('θαλάσσας', [cand('θάλασσα', 'N-APF')])).not.toContain(nfc('θάλασσα N-GSF'));
+    // a genitive singular that is not the form's ending is no accusative plural
+    expect(listed('σοφίας', [cand('σοφία', 'N-GSF')])).toContain(nfc('σοφία N-APF'));
+    expect(listed('ἀρχῆς', [cand('ἀρχή', 'N-GSF')])).not.toContain(nfc('ἀρχή N-APF'));
+  });
+
   it('offers a neuter in -ον that TBESG heads with -ος under its own lemma, beside the lemma in -ος a choice may name: κεφάλαιον N-NSN (Dan.11:41#20)', () => {
     const got = listed('κεφάλαιον', [cand('κεφάλαιος', 'N-NSN'), cand('κεφάλαιος', 'N-ASN'), cand('κεφάλαιος', 'N-VSN')]);
     expect(got).toContain(nfc('κεφάλαιον N-NSN'));
