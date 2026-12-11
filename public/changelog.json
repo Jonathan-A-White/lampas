@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.597",
+    "date": "2026-12-11",
+    "story": "mw-fnvjof.17.415",
+    "kind": "new",
+    "text": "The name of a docked map now opens the same sheet as a docked text's, so you can switch to the timeline or another text from it."
+  },
+  {
+    "version": "0.7.597",
+    "date": "2026-12-11",
+    "story": "mw-zbgo4ep.73",
+    "kind": "fixed",
+    "text": "Tapping Play on a reference of a list while Play all is going now moves Play all there, instead of starting a second reading that left the list's Resume pointing at the old place."
+  },
+  {
     "version": "0.7.595",
     "date": "2026-12-11",
     "story": "mw-zbgo4ep.72",

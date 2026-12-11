@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.597
+_2026-12-11_
+- New: The name of a docked map now opens the same sheet as a docked text's, so you can switch to the timeline or another text from it.
+- Fixed: Tapping Play on a reference of a list while Play all is going now moves Play all there, instead of starting a second reading that left the list's Resume pointing at the old place.
+
 ## 0.7.595
 _2026-12-11_
 - New: Play all on a verse list can now follow along: tick Follow along and the Reader opens at the passage being read, highlights each verse, and moves to the next passage and book by itself.
