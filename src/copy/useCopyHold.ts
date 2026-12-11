@@ -7,7 +7,7 @@
 // A phone that refuses the clipboard opens the Verse view for the same verse, passage or chapter with its text shown selected to copy by hand (askByHand, taken
 // by the view as it opens), never nothing.
 // Drag to copy (mw-fnvjof.17.418, docs/design/drag-to-copy.md): the held verse is one end of a range and the verse his finger is dragged to the other (src/copy/useCopyDrag.ts binds the
-// gesture, src/kit/drag-select). `range` copies it as an end of the row does, `nameOf` names it while the finger is still down, and `press` keeps the row from timing out under a finger
+// gesture, pwa-kit/drag-select). `range` copies it as an end of the row does, `nameOf` names it while the finger is still down, and `press` keeps the row from timing out under a finger
 // that is down. `extend` is the way without dragging: a tap on another verse's number while the row is up.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadChapter, type Chapter } from '../data/chapter';
