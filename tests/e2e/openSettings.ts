@@ -1,5 +1,5 @@
 // tests/e2e/openSettings.ts — the one place a Playwright spec names the Reader header's Menu, the doors in it (Settings, Tools) and the headings of the screens they open (mw-5r3p30.839, mw-5r3p30.754).
-// The Menu (three lines) stood where the gear was: Tools and Settings are its two rows. When a door moves again, this file changes and the specs do not. The jsdom twin is tests/unit/openSettings.tsx.
+// The Menu (three lines) stood where the gear was: Split, Tools and Settings are its three rows. When a door moves again, this file changes and the specs do not. The jsdom twin is tests/unit/openSettings.tsx.
 import { expect, type Locator, type Page } from '@playwright/test';
 
 /** Where to look: the whole page, or a box on it (the Reader's header). */
@@ -8,8 +8,8 @@ type Scope = Page | Locator;
 /** The Reader header's Menu button, for a check of where it sits or whether it shows. */
 export const menuButton = (where: Scope): Locator => where.getByRole('button', { name: 'Menu', exact: true });
 
-/** One row of the open Menu: 'Settings' or 'Tools'. */
-export const menuRow = (where: Scope, name: 'Settings' | 'Tools'): Locator => where.getByRole('menuitem', { name, exact: true });
+/** One row of the open Menu: 'Split', 'Tools' or 'Settings'. */
+export const menuRow = (where: Scope, name: 'Split' | 'Settings' | 'Tools'): Locator => where.getByRole('menuitem', { name, exact: true });
 
 /** The Settings screen's heading, for a check that Settings is open (or is not). */
 export const settingsHeading = (where: Scope): Locator => where.getByRole('heading', { name: 'Settings', exact: true, level: 1 });

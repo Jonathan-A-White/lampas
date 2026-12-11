@@ -56,7 +56,7 @@ for (const size of WIDTHS) {
       expect(tools.width).toBeCloseTo(settings.width, 0);
       // each row: an icon (an svg) beside its word, the icons the same size
       const icons = await page.getByRole('menuitem').evaluateAll((rows) => rows.map((row) => { const r = row.querySelector('svg')!.getBoundingClientRect(); return [r.width, r.height, row.textContent]; }));
-      expect(icons).toEqual([[24, 24, 'Tools'], [24, 24, 'Settings']]);
+      expect(icons).toEqual([[24, 24, 'Split'], [24, 24, 'Tools'], [24, 24, 'Settings']]);
       // the Menu sits under the button, inside the window, over the text
       expect((await menu.boundingBox())!.y).toBeGreaterThanOrEqual(box.y + box.height - 0.5);
       await shot(page, `menu-${size.width}`);

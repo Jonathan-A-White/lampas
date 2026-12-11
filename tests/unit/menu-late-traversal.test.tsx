@@ -47,7 +47,7 @@ it("the Menu's Settings row leaves Settings open when the Menu's step Back lands
   const onPop = () => (landed += 1);
   window.addEventListener('popstate', onPop);
   try {
-    render(<ReaderMenu />);
+    render(<ReaderMenu onSplit={() => undefined} />);
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Menu' }));
     await waitFor(() => expect(window.history.state?.sheet).toBe(1));

@@ -28,6 +28,7 @@ const props = (extra: Partial<ReaderHeaderProps> = {}): ReaderHeaderProps => ({
   from: null,
   canRead: false,
   inert: false,
+  onSplit: () => undefined,
   onPick: () => undefined,
   onRead: () => undefined,
   ...extra,
