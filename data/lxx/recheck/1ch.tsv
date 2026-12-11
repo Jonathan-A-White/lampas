@@ -83,7 +83,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.8:6#9	V-PAP-DPM	κατοικέω		0.80	
 1Ch.8:6#15	N-ASM	Μαχαναθεί	unsure	0.50	model: unsure
 1Ch.8:8#12	N-ASF	Σωσίν		0.80	
-1Ch.8:9#5	N-GSF	Ἅδα	guess	0.40	guess: the model chose outside the candidates
+1Ch.8:9#5	N-GSF	Ἅδα		0.80	
 1Ch.8:28#11	N-DSF	Ἱερουσαλήμ		0.80	
 1Ch.8:37#14	P-GSM	αὐτός		0.80	
 1Ch.8:39#3	N-GSM	Ἄσηλ		0.80	
