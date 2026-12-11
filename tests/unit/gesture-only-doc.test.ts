@@ -27,6 +27,7 @@ const CONTROLS = [
   'Zoom in',
   'Zoom out',
   'Whole Bible',
+  'Split',
 ];
 
 function sources(dir: string): string {
@@ -38,7 +39,7 @@ function sources(dir: string): string {
 describe('the gesture-only actions', () => {
   it('docs/accessibility.md has the section, with a row for each gesture of the app', () => {
     expect(section).not.toBe('');
-    for (const gesture of ['Tap with two fingers', 'Tap with three fingers', 'Tap on the outer thirds', 'Swipe left or right: the next or previous chapter', 'Long press on a word', 'Hold a bar', 'Swipe down on a sheet', 'Drag the split', 'Drag the timeline strip', 'Pinch the timeline strip', 'Pinch and drag the grammar ladder graph', 'Double tap']) {
+    for (const gesture of ['Tap with two fingers', 'Tap with three fingers', 'Tap on the outer thirds', 'Swipe left or right: the next or previous chapter', 'Long press on a word', 'Hold a bar', 'Swipe down on a sheet', 'Drag the split', 'Drag the timeline strip', 'Pinch the timeline strip', 'Pinch and drag the grammar ladder graph', 'Pull up on the chapter line', 'Double tap']) {
       expect(section, `no row for: ${gesture}`).toContain(gesture);
     }
   });

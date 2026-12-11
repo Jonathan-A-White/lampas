@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react';
 import { getTips } from '../data/repositories';
 import { hints } from './hints';
 
-export function HintCard({ event, className }: { event: string; className?: string }) {
+/** `once`: the tip is counted as seen as it is drawn, so it never comes back, with Got it or without (a tip about a state that is left, not a screen that opens again). */
+export function HintCard({ event, className, once = false }: { event: string; className?: string; once?: boolean }) {
   const setting = useLiveQuery(getTips, []);
   const [tip, setTip] = useState<tips.Tip | null>(null);
   useEffect(() => {
@@ -16,7 +17,12 @@ export function HintCard({ event, className }: { event: string; className?: stri
       current = false;
     };
   }, [event]);
-  if (setting !== 'on' || !tip) return null;
+  const shown = setting === 'on' && tip !== null;
+  const id = tip?.id;
+  useEffect(() => {
+    if (once && shown && id) void hints.dismiss(id);
+  }, [once, shown, id]);
+  if (!shown || !tip) return null;
   return (
     <aside role="note" data-hint-card={tip.id} className={`flex items-center gap-2 rounded-xl border border-line px-3 ${className ?? ''}`}>
       <p className="min-w-0 flex-1 py-1 text-sm">

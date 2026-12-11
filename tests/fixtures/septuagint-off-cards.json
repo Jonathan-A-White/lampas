@@ -75,9 +75,9 @@
   "Your Logos library, maps and sermons",
   "Books you own, maps and sermons.",
   "If you own Logos, Your Logos library (in Tools) lists the books Lampas opens, each Off, On or Pinned; Import reads your list. On a verse, In Logos opens it in your Bible.",
-  "Maps · N on a verse or heading opens its maps. Timeline and Split dock; the name changes it; the Menu’s Split reopens it.",
+  "Maps · N opens a verse’s maps. Timeline and Split dock; the name changes it; the Menu’s Split, or pulling the chapter line up, reopens it.",
   "Sermons · N lists sermons on the verse, then its chapter; videos play here, Spurgeon's read aloud, others open on the web. Online, it adds newer ones and a search.",
-  "Switch map sources in Settings > Study resources; sermons in Settings > Study resources > Sermons > Sermon sources."
+  "Map sources: Settings > Study resources; sermons: Settings > Study resources > Sermons > Sermon sources."
  ],
  "help licence": [
   "The licence",
@@ -89,6 +89,7 @@
   "Tips",
   "The one-line tips, to read again.",
   "A tip shows once on its screen until you tap Got it. Settings > Tips turns them off. All of them:",
-  "Long-press a word to hear it. Swipe the text left or right to change chapter. Pick a goal, then Learn next opens the lesson that gets you there. Your words live here; Test quizzes you on them. Review asks what is due; say how well you knew each word. Verses you Memorize come here; Start all asks those due. Tap a form in a table to open the Reader where it is used."
+  "Long-press a word to hear it. Swipe the text left or right to change chapter. Pick a goal, then Learn next opens the lesson that gets you there. Your words live here; Test quizzes you on them. Review asks what is due; say how well you knew each word. Verses you Memorize come here; Start all asks those due. Tap a form in a table to open the Reader where it is used.",
+  "Pull the chapter line up to bring the split back."
  ]
 }

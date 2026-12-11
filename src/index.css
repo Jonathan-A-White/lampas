@@ -602,6 +602,8 @@ textarea,
   flex-shrink: 0;
   /* min-height: the round button's room it holds with Turn pages (src/PlaceLine.tsx `room`), gone with the bars as the box's margin is with Scroll */
   transition: grid-template-rows 200ms ease, min-height 200ms ease, visibility 0s;
+  /* a drag up from the row is the pull that raises the dock (src/reader/split/useDockPull.ts), not the browser's */
+  touch-action: none;
 }
 .place-box[data-closed] {
   grid-template-rows: 0fr;
