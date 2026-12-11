@@ -6,7 +6,7 @@
 // (note 'guess: marked by the model'; the model chose the guess though it saw the reading). Which candidate a row names is `candidateOf` (choices.ts), the rule the ship settles the word by, and a
 // rewritten row is held against that ship (`applyChoices` must settle its word with the candidate's parsing, unmarked), so the book ships the lemma and parsing it did, at the chosen confidence.
 // A row that names the lemma under another spelling (Σίν for the form's own Σείν, Ἰσμαηλίτης for Ἰσμαηλείτης, Σαρουΐα for Σαρουία) is counted always and rewritten with the listing's spelling only under
-// `--spellings`: that changes the lemma the word ships. A spelling is the same letters but for ι for ει (the Septuagint's own spelling of Σείν, Ἰσμαηλείτης); an accent that differs, a doubled letter (Σάρρα, Σάρα), a changed ending, another word or a name
+// `--spellings`: that changes the lemma the word ships. A spelling is the same letters but for ι for ει (the Septuagint's own spelling of Σείν, Ἰσμαηλείτης) and, in a name in -ίτις or -ίτης, a circumflex on the ι for the listing's acute (Μωαβῖτις, Μωαβεῖτις for Μωαβείτις, story mw-u2w5klk.806); another accent, a doubled letter (Σάρρα, Σάρα), a changed ending, another word or a name
 // written in lower case is another lemma, never this rule's.
 // A row that names another lemma than the listing's for its parsing (ἥκατε V-AAI-2P guessed ἥκω while Morpheus offers ἵημι, Gen.42:7#20; story mw-u2w5klk.600) is never rewritten: which of the two is the word is a person's to say
 // (TAGNT's own lemma, the form's spelling, another word). It is counted always, as 'unchecked', until the row's note is `NOTE_GUESS_CHECKED`: the person who looked wrote the note, and the row stays a guess.
@@ -23,10 +23,16 @@ import { requireSources } from './sources';
 const REF = /^[1-3A-Za-z]{3}\.\d+:\d+#\d+$/;
 
 /**
- * A lemma with ι for ει, its accents, breathings and diaereses left where they stand: Σίν and Σείν are one spelling, Χανανῖτις and Χανανίτις (the circumflex moved to an acute) and Ὠνάς and Ὠνᾶς are not.
- * An accent alone is no spelling: the listing's accent for a name no lexicon has is the parser's own guess from the form, and as likely wrong as the model's. The case is kept: Χούς and χοῦς are two lemmas.
+ * A lemma with ι for ει, and the circumflex on the ι of a name in -ίτις or -ίτης as the acute the listing gives it, its other accents, breathings and diaereses left where they stand: Σίν and Σείν are one
+ * spelling, Μωαβῖτις, Μωαβεῖτις and Μωαβείτις are one (the listing writes the acute, Μωαβείτις; a circumflex there is the short endings' accent, Μωαβεῖτιν, carried over to the lemma, story mw-u2w5klk.806),
+ * and Ὠνάς and Ὠνᾶς are not, nor Σάρρα and Σάρα, nor Χεβρών and Χεβρῶν.
+ * An accent elsewhere is no spelling: the listing's accent for a name no lexicon has is the parser's own guess from the form, and as likely wrong as the model's. The case is kept: Χούς and χοῦς are two lemmas.
  */
-const letters = (lemma: string): string => lemma.normalize('NFD').replace(/ει/g, 'ι');
+const letters = (lemma: string): string =>
+  lemma
+    .normalize('NFD')
+    .replace(/ι\u0342(?=τ(?:ις|ης)$)/u, 'ι\u0301')
+    .replace(/ει/g, 'ι');
 
 /** Whether `guess` and `listed` are one lemma spelt two ways (see the file's note). */
 export const spellingOf = (guess: string, listed: string): boolean => letters(guess) === letters(listed);
