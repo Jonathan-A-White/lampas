@@ -112,7 +112,7 @@ import { useTalk } from './useTalk';
 import { voiceTurnWaits } from './handsFree/voiceTurn';
 import { useVoiceTutor } from './reader/useVoiceTutor';
 import { speakTutor, startAnswerWhenSeen } from './speech/tutorVoice';
-import { continueReading, getReading, isReadingOf, pauseReading, stopReading, updatePlan, useReading } from './speech/readAloud';
+import { continueReading, getReading, isReadingOf, pauseReading, PASSAGE_LISTEN, stopReading, updatePlan, useReading } from './speech/readAloud';
 import { decideVoice } from './speech/voiceDecision';
 import { DataVoiceQuestion } from './speech/DataVoiceQuestion';
 import { answerRuns, syllableRuns } from './speech/answerRuns';
@@ -616,6 +616,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     if (paused.status === 'paused' && paused.answer === null && !paused.crossing && !isReadingOf(BOOK, CHAPTER)) stopReading();
     return () => {
       if (getReading().crossing) return;
+      // the list's reading that follows along (Play all, src/speech/passagePlayer.ts) has moved on to the next chapter and carried the Reader with it: it is not this chapter's to pause or stop
+      if (getReading().listen === PASSAGE_LISTEN && !isReadingOf(BOOK, CHAPTER)) return;
       if (routeOf(window.location.hash) === 'home') stopReading();
       else pauseReading();
     };

@@ -35,6 +35,7 @@ The section heading is read from the data whether or not Settings > Section head
 - [A speaker on any text he may want heard (mw-5r3p30.238)](#a-speaker-on-any-text-he-may-want-heard-mw-5r3p30238)
 - [Read lessons to me (mw-5r3p30.366)](#read-lessons-to-me-mw-5r3p30366)
 - [A Hebrew reading (mw-gdcyf98.14)](#a-hebrew-reading-mw-gdcyf9814)
+- [Play all: Follow along (mw-zbgo4ep.72)](#play-all-follow-along-mw-zbgo4ep72)
 
 <!-- /toc -->
 
@@ -293,3 +294,15 @@ dropped, as a Greek reading's is), in the phone's Hebrew voice, and `Me` plays h
 
 The miss tally and the drill: a Hebrew reading is tallied by the word itself (`hebrewUnit`: pointed, no cantillation, no maqaf), as an English one is, and the words missed in two of the last five readings are offered as
 *Drill these words*; the drill sheet reads them in Hebrew, and finishing schedules them in Review (`he:<word>`), where the card is a Hebrew flashcard (`SoundWordCard`).
+
+## Play all: Follow along (mw-zbgo4ep.72)
+
+A verse list's Play all has a **Follow along** tick beside it, and on its bar while it plays (`src/lists/PlayAllBar.tsx`, the choice is `src/speech/followAlong.ts`, `lampas.followAlong` in localStorage). It is off until he turns it on, and a sitting later it is still as he left it. PROVISIONAL, the Governor's to confirm.
+
+- **On**: the reference being read is the Reader's own chapter reading, not an answer reading (`passagePlayer.ts` `begin` leaves out `answer`; the key is still `passage-player`, `readAloud.ts` `PASSAGE_LISTEN`). So the Reader opens at that chapter, the verse being read is highlighted and kept in view, the 'Reading verse N' line shows, `verse-reading` is published, and the speaking bar's Pause, Resume, Restart and Stop are the list's reading's controls (a Stop ends the list's player and the list offers 'Resume · <place>' again). The first move to the Reader is a new Back step, the later ones replace it, so Back returns to the list (leaving the Reader there pauses the reading, as it does for the Reader's own Play). When the reading ends by itself the player goes on to the next reference, or the next chapter of a range, and the Reader is taken there too, across books, at its first verse. The reference's own verses are read, not the Reader's whole chapter: `updatePlan` leaves a `passage-player` reading's plan alone.
+- **Turned on while Play all is reading**: the chapter being read starts again as the Reader's own from the verse it is at (the heading is said again if it was still being said); turned on during a Pause or in the wait between two references, it takes hold at the next reference.
+- **Off, or he goes elsewhere**: off, Play all stays on the list screen as it always did. Turned off (the tick is on the list's bar, so on the list screen), the reading goes on and the Reader is not moved again. If he opens another chapter or screen by hand while following (the address is no longer the chapter he was taken to), the reading goes on in the list's way and he is not taken again: the player does not pull him back. A manual scroll inside the chapter is not tracked: the Reader keeps the verse being read in view as it does for its own Play.
+- **The list screen** is gone while he follows (the Reader replaced it), so it no longer stops the reading when it unmounts (`isFollowing`); Back to the list pauses the reading (the Reader's leave) and the list's 'Resume · <place>' row picks it up.
+- **The Share sheet's Bible references** have no Follow along (`PlayAll followable={false}`): the Reader opens there in the sheet's place and Back would cancel the share.
+
+Tests: `tests/unit/play-all-follow.test.tsx`, `tests/e2e/play-all-follow.spec.ts`.
