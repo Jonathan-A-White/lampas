@@ -5,6 +5,8 @@
 // 'Follow along' (mw-zbgo4ep.72, src/speech/followAlong.ts: off until he turns it on, kept on the device) is a checkbox beside the button and on the bar: on, the Reader is taken to the reference being
 // read, its verse highlighted as the Reader's own Play does, and to each next reference by itself, across books; this screen is then left behind and no longer stops the reading, whose Pause, Resume,
 // Restart and Stop are the Reader's speaking bar (passagePlayer.ts). The Share sheet's references have none (`followable` false): the Reader there takes the sheet's place and Back would cancel the share.
+// A sheet of one of the list's references (ReferenceCard.tsx) that is tapped while Play all is going moves it there instead of starting a second reading (playAllHandle.ts, mw-zbgo4ep.73): the bar's
+// 'k of N' and the list's place follow.
 // While it plays the button gives way to a bar, 'Reading <reference> · k of N', with Pause (Play once paused) and Stop. The bar belongs to the references this screen started: if another
 // reading takes the voice, the bar goes and 'Play all' returns. Leaving the screen (this unmounting, also when the list is put into Edit) stops what it started.
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
@@ -14,6 +16,7 @@ import { useFollow, setFollow } from '../speech/followAlong';
 import { getPassagePlayer, isFollowing, onPassageChange, pausePassage, playPassages, resumePassage, stopPassage, type PassageRef } from '../speech/passagePlayer';
 import { SWIPE_AWAY_CLASS, SWIPE_HINT_CLASS, SWIPE_LEAVING_CLASS, useSwipeAway } from '../ui/swipeAway';
 import { playableOf } from './passageOf';
+import { registerPlayAll } from './playAllHandle';
 
 const BUTTON = 'min-h-12 rounded-lg border border-line px-4 text-base font-medium';
 
@@ -56,6 +59,23 @@ export function PlayAll({ refs, placeKey, followable = true }: { refs: readonly 
     setStarted({ given, base: from });
     playPassages(given, { verse, place: placeKey, follow: followable });
   };
+  // what a reference sheet of this list moves Play all with while it is going (playAllHandle.ts, mw-zbgo4ep.73): it reads the latest list and `play` through refs
+  const latest = useRef({ passages, play });
+  useEffect(() => {
+    latest.current = { passages, play };
+  });
+  useEffect(
+    () =>
+      registerPlayAll({
+        going: () => {
+          const current = getPassagePlayer().current;
+          return mirror.current !== null && current !== null && mirror.current.includes(current);
+        },
+        indexOf: (heading) => latest.current.passages.findIndex((p) => p.heading === heading),
+        move: (index, verse) => latest.current.play(index, verse),
+      }),
+    [],
+  );
   useEffect(
     () => () => {
       const mine = mirror.current;

@@ -61,7 +61,7 @@ export function RefLink({ r, replacing = true }: { r: ListedReference; replacing
   // the card shows the first verse of a chapter or of a range of chapters, and its Play reads them whole (mw-fnvjof.18)
   const found = playableOf(r);
   return (
-    <ReferenceLink {...common} found={found}>
+    <ReferenceLink {...common} found={found} listed>
       <Printed r={r} />
     </ReferenceLink>
   );

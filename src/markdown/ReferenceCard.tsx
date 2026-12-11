@@ -15,6 +15,7 @@ import { isHebrewBook, otBookOf } from '../data/books';
 import { AnotherBookButton } from '../library/InLogosDoors';
 import { getLogosBibles, getStudyResources, ownedResources } from '../data/repositories';
 import { offeredBibleFor } from '../library/bibleParts';
+import { playAllIndexOf, movePlayAllTo } from '../lists/playAllHandle';
 import { openAtVerse } from '../nav/readerRequest';
 import { useOffRun } from '../overRun';
 import { openSettingsSection } from '../settings/link';
@@ -157,8 +158,9 @@ function onReference(reference: HTMLElement | null, x: number, y: number): boole
 const PLAY_BUTTON = 'inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-base font-medium text-accent active:bg-line';
 
 /** Play, Pause and Stop for the card's passage (mw-9q8wp1.4): Play reads it through the passage player, in the language he reads in; an Old Testament card's Play says that no
- *  Old Testament is present. While the card's own reference is being read, Play is Pause (Resume once paused) and Stop. Closing the card stops it (ReferenceCardView). */
-function PlayControls({ card }: { card: Card }) {
+ *  Old Testament is present. While the card's own reference is being read, Play is Pause (Resume once paused) and Stop. Closing the card stops it (ReferenceCardView). A card of a list's reference (`listed`) while that list's Play all is going has no reading of its own: its button, 'Play all from here',
+ *  moves Play all there (src/lists/playAllHandle.ts, mw-zbgo4ep.73), and the reference Play all is at has Play all's Pause, Resume and Stop. */
+function PlayControls({ card, listed }: { card: Card; listed: boolean }) {
   const player = useSyncExternalStore(
     (listener) => onPassageChange(listener),
     getPassagePlayer,
@@ -170,7 +172,18 @@ function PlayControls({ card }: { card: Card }) {
   // Resume is offered again only after he next listens to this reference and a new place is saved (src/ui/swipeAway.ts). A small grab handle on the pair hints that it can be swiped.
   const { away, leaving, bind } = useSwipeAway(place?.label ?? '', () => clearPlace(key));
   const going = leaving ? ` ${SWIPE_LEAVING_CLASS}` : '';
-  if (player.state === 'idle' || player.current !== card) {
+  // a reference of a list whose Play all is going (playing or paused): that Play all is the reading, so this card's controls are its own, or, for another reference, a move of Play all here (mw-zbgo4ep.73)
+  const inPlayAll = listed && player.state !== 'idle' && playAllIndexOf(card.heading) >= 0;
+  const readNow = inPlayAll && player.current?.heading === card.heading;
+  if (inPlayAll && !readNow) {
+    return (
+      <button type="button" onClick={() => movePlayAllTo(card.heading)} className={PLAY_BUTTON}>
+        <span aria-hidden="true">▶ </span>
+        Play all from here
+      </button>
+    );
+  }
+  if (!readNow && (player.state === 'idle' || player.current !== card)) {
     // where he stopped reading this reference is kept: Resume goes on from that verse, 'From the start' clears it (mw-5r3p30.1236)
     const kept = place && place.heading === card.heading && place.verse > 0 && !away ? place : null;
     return (
@@ -207,7 +220,7 @@ function PlayControls({ card }: { card: Card }) {
   );
 }
 
-function ReferenceCardView({ card, place, mark, anchor, onClose, onOpen, onSettings }: { card: Card; place: ElsewherePlace | null; mark?: string; anchor: RefObject<HTMLElement | null>; onClose: () => void; onOpen?: () => void; onSettings?: () => void }) {
+function ReferenceCardView({ card, listed, place, mark, anchor, onClose, onOpen, onSettings }: { card: Card; listed: boolean; place: ElsewherePlace | null; mark?: string; anchor: RefObject<HTMLElement | null>; onClose: () => void; onOpen?: () => void; onSettings?: () => void }) {
   useSheetBack(onClose);
   const { held } = card;
   const online = useOnline();
@@ -353,7 +366,7 @@ function ReferenceCardView({ card, place, mark, anchor, onClose, onOpen, onSetti
           {held ? <span className="text-sm text-muted">{view === 'greek' ? (passage !== null && passage !== 'failed' && sourceLanguage(passage) === 'hbo' ? HEBREW_TEXT : GREEK_TEXT) : TRANSLATION_NAME[otBookOf(held.book) ? 'bsb' : 'msb']}</span> : null}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <PlayControls card={card} />
+              <PlayControls card={card} listed={listed} />
             </div>
             {held && onOpen ? (
               <button type="button" onClick={onOpen} className="min-h-11 rounded-lg bg-accent px-5 text-base font-medium text-accent-fg">
@@ -383,7 +396,7 @@ function ReferenceCardView({ card, place, mark, anchor, onClose, onOpen, onSetti
  *  entries Back must find again: src/nav/route.ts replaceReader).
  *  A reference found by name rather than written for the tutor's `cardOf` (Share to Lampas lists 'Song of Solomon 2:1', 'Gen. 1:28' with their book known) gives
  *  its `old` Testament place and `heading`, or, for the New Testament, its `found` card (what `referencesIn` gives), and a `className`, `href` (what a long press has) and `data` of its own. */
-export function ReferenceLink({ written, onLeave, replacing, old, found, mark, className, href, data, children }: { written: string; onLeave?: () => void; replacing?: boolean; mark?: string; old?: { heading: string; place: ElsewherePlace }; found?: Card; className?: string; href?: string; data?: Record<string, string>; children: ReactNode }) {
+export function ReferenceLink({ written, onLeave, replacing, listed, old, found, mark, className, href, data, children }: { written: string; onLeave?: () => void; replacing?: boolean; listed?: boolean; mark?: string; old?: { heading: string; place: ElsewherePlace }; found?: Card; className?: string; href?: string; data?: Record<string, string>; children: ReactNode }) {
   const card = useMemo(() => (old ? { heading: old.heading, held: null } : found ?? cardOf(written, mark !== undefined)), [written, old, found, mark]);
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLAnchorElement>(null);
@@ -409,6 +422,7 @@ export function ReferenceLink({ written, onLeave, replacing, old, found, mark, c
       {open ? (
         <ReferenceCardView
           card={card}
+          listed={listed === true}
           place={old ? old.place : found ? null : elsewhereOf(written)}
           mark={mark}
           anchor={anchor}
