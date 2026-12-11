@@ -659,6 +659,13 @@ textarea,
 .place-line[data-tap]::after {
   inset: -8px 33.4% 100%;
 }
+/* With the dock's door in the row (src/reader/split/DockDoor.tsx: 3 rem wide, 1 rem from the side) the line's box stands clear of it at both sides, so the words stay centred and the two controls' boxes never meet
+ * (tests/e2e/split-screen-walk.spec.ts); the margin takes the place of the 1 rem of padding the line has without a door. */
+.place-line[data-door] {
+  width: calc(100% - 8rem);
+  margin-inline: 4rem;
+  padding-inline: 0;
+}
 /* The lowest row on the screen keeps the floor of a three-button navigation bar under it (mw-5r3p30.473, --lp-bar-inset). */
 .place-line[data-floor] {
   padding-bottom: calc(0.25rem + var(--lp-bar-inset));

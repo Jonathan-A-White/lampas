@@ -19,6 +19,7 @@
 // type, padding and place, so it is no bigger than it was; an underline is all that says it can be tapped, as a heading's active tint does.
 // `door` is the dock's door (src/reader/split/DockDoor.tsx, mw-fnvjof.17.414): a button at the Hand's end of the row, drawn over the row's end and no taller than the row, so it changes neither the row's height nor
 // where the line's words stand, and takes no pixel of the text's box above it.
+// With a door the line's own box stands clear of the door's (`.place-line[data-door]`: 4 rem of margin at each side, so the words stay centred and no two controls' boxes meet, tests/e2e/split-screen-walk.spec.ts).
 // `pull` is the pull up on the row that raises the dock (src/reader/split/useDockPull.ts, mw-fnvjof.17.417): its pointer handler is on the whole row, which takes `touch-action: none` (`.place-box`) so the browser leaves a drag up from it
 // to the page; a tap on the line and a hold on it are the line's own and stay (a pull moves past the hold's 10 px, and a drag drops the tap's click).
 // A hold on it copies the whole chapter (`onCopy`, src/copy/useCopyHold.ts, useLongPress). Its tap area is 44 px tall (--lp-tap, mw-5r3p30.703), a hit box that paints nothing and reaches above the row, so the row is not clipped once it has slid in.
@@ -55,13 +56,13 @@ export function PlaceLine({ title, at, visible = true, floor = false, room, door
     <div className="place-box" style={room ? { minHeight: room } : undefined} data-slides={slides ? '' : undefined} data-closed={visible ? undefined : ''} aria-hidden={visible ? undefined : true} inert={!visible} {...pull}>
       <div className="place-inner">
         {onOpen ? (
-          <button type="button" {...(onCopy ? press : { onClick: onOpen })} data-place-line data-tap data-floor={floor ? '' : undefined} style={room ? { paddingInline: `max(1rem, ${room})` } : undefined} className={`place-line block w-full ${onCopy ? NO_SELECT : ''}`}>
+          <button type="button" {...(onCopy ? press : { onClick: onOpen })} data-place-line data-tap data-floor={floor ? '' : undefined} data-door={door ? '' : undefined} style={room ? { paddingInline: `max(1rem, ${room})` } : undefined} className={`place-line block ${door ? '' : 'w-full'} ${onCopy ? NO_SELECT : ''}`}>
             <span className="underline decoration-dotted underline-offset-2">
               {title} · {at}
             </span>
           </button>
         ) : (
-          <p data-place-line data-floor={floor ? '' : undefined} style={room ? { paddingInline: `max(1rem, ${room})` } : undefined} className="place-line">
+          <p data-place-line data-floor={floor ? '' : undefined} data-door={door ? '' : undefined} style={room ? { paddingInline: `max(1rem, ${room})` } : undefined} className="place-line">
             {title} · {at}
           </p>
         )}

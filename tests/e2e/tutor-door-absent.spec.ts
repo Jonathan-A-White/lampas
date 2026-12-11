@@ -83,13 +83,13 @@ test('Revelation 1 has no Talk bar and no round Ask button, and the ? is its one
   await expect(sheet).toBeVisible();
 });
 
-/** Buttons drawn in the lower part of the window outside the text, but the place line and the ?: what a bottom button (an exit, a Talk bar) would be. */
+/** Buttons drawn in the lower part of the window outside the text, but the place line, its dock door and the ?: what a bottom button (an exit, a Talk bar) would be. */
 const bottomButtons = (page: Page) =>
   page.evaluate(() =>
     Array.from(document.querySelectorAll('button'))
       .filter((b) => {
         const r = b.getBoundingClientRect();
-        return r.width > 2 && r.height > 2 && r.top > window.innerHeight * 0.6 && !b.closest('[data-reader], [data-place-line], [data-floating-tutor]');
+        return r.width > 2 && r.height > 2 && r.top > window.innerHeight * 0.6 && !b.closest('[data-reader], [data-place-line], [data-dock-door], [data-floating-tutor]');
       })
       .map((b) => b.textContent?.trim() ?? ''),
   );
