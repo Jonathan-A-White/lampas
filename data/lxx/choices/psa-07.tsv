@@ -128,7 +128,7 @@ Psa.77:2#8	N-APN	πρόβλημα		0.80
 Psa.77:3#1	K-APN	ὅσος		0.80	
 Psa.77:3#5	P-APN	αὐτός		0.80	
 Psa.77:4#6	P-GPM	αὐτός		0.80	
-Psa.77:4#16	N-APF	δυναστεία	guess	0.40	guess: the model chose outside the candidates
+Psa.77:4#16	N-APF	δυναστεία		0.80	
 Psa.77:4#17	P-GSM	αὐτός		0.80	
 Psa.77:4#19	T-APN	ὁ		0.80	
 Psa.77:4#20	A-APN	θαυμάσιος		0.80	

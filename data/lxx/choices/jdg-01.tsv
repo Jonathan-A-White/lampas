@@ -381,7 +381,7 @@ Jdg.3:2#11	CONJ	πλήν		0.80
 Jdg.3:2#13	ADV	ἔμπροθεν		0.80	
 Jdg.3:2#14	P-GPM	αὐτός		0.80	
 Jdg.3:2#17	P-APN	αὐτός		0.80	
-Jdg.3:3#3	N-APF	σατραπεία	guess	0.40	guess: the model chose outside the candidates
+Jdg.3:3#3	N-APF	σατραπεία		0.80	
 Jdg.3:3#4	T-GPM	ὁ		0.80	
 Jdg.3:3#5	A-GPM	ἀλλόφυλος		0.80	
 Jdg.3:3#7	A-ASM	πᾶς		0.80	
