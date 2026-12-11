@@ -92,6 +92,16 @@ Feature: Maps on the screen (mw-zbjgn3r.2, docs/maps.md)
     When he taps the map's picture again
     Then the picture is shown at the width of the box
 
+  Scenario: A docked map's name is a button that opens the chooser with A map as the present one
+    Given Lampas is opened on "Genesis 10"
+    When he taps verse 19
+    And he taps "Maps · 6"
+    And he taps the map "Mesopotamia"
+    And he taps the map's "Split"
+    Then the dock's name "Mesopotamia" is a button
+    When he taps the dock's name
+    Then the sheet "Beside Genesis 10" marks "A map" as the present one
+
   Scenario: The sheet opens before a slow source has answered, and a step that taps a map waits for its row
     Given Lampas is opened on "Genesis 10" with a source that can be slow to answer
     When he taps verse 19

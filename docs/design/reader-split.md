@@ -77,8 +77,7 @@ under the Hebrew while the switch stays on Hebrew is a fair want. Why the Verse 
 already lives (Maps, Sermons, In Logos; his rule of 2026-11-03 kept the Reader's foot clear of doors), the dock opens at the verse he tapped, and the Reader shows
 nothing new to a reader who wants "just English". Decision D2 weighs the alternative, a chip.
 
-**Swapping.** The dock's name, at the left of its handle row (`Septuagint · Greek ▾`, or a map's title `▾`), opens the same chooser (a text) or the Maps sheet for
-the chapter (a map), with the current one ticked. So a second text changes without leaving the split, and a map is swapped for the chapter's other maps.
+**Swapping.** The dock's name, at the left of its handle row (`Septuagint · Greek ▾`, or a map's title `▾`), opens the same chooser for a text, the timeline or a map (mw-fnvjof.17.415), with the present one ticked (`A map` for a map; its `Maps for Genesis 14 · N` row opens the Maps sheet, where another map's `Split` swaps it). A chapter with no map (`No map for Genesis 15`) keeps the name as a muted button to the same sheet. So a second text changes without leaving the split, and a map is swapped for the chapter's other maps.
 
 **Closing**, three ways, all the sheets' own:
 
@@ -97,7 +96,7 @@ over the text's box, and it is there with the bars away, with Turn pages and wit
 ## The divider
 
 The handle row is the divider: 44 px tall, the pill in the middle (the sheets' own `h-1.5 w-10 rounded-full bg-line`), the dock's name at the left (a button:
-the chooser or the Maps sheet), `Link` and `Close` at the right (`Link` for a text only). The whole row is the drag surface (`touch-none`, pointer events so a
+the chooser, for a text, the timeline and a map alike), `Link` and `Close` at the right (`Link` for a text only). The whole row is the drag surface (`touch-none`, pointer events so a
 mouse drags it too), as a sheet's handle row is. Nothing else resizes the split: a scroll inside either pane never moves the divider (`overscroll-contain` in both).
 
 **A free divider, not three sizes** (his answer on D4, 2026-11-06: "Do a, but allow for dynamic sizes (not just 3 fixed ones)"; the card on mw-5r3p30.1129, by Postern,
