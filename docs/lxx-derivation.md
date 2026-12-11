@@ -193,6 +193,8 @@ reading for no information. **A capitalised word that still has no candidate aft
 its own form as its lemma**: `formNameLemma` and `formNameCandidates` in `parser.ts`, applied in `derive.ts` (`withFormNames`) to the words layers 1 and 2 left without a candidate
 (Morpheus's candidates, when its cache is there, come first: a word it knows is not touched). Γαιδάδ (Gen 4:18), Σελλά (Gen 4:19), Θόβελ (Gen 4:22) and Εὑειλάτ (Gen 2:11) are such words.
 
+A form that is Swete's misprint of a name that does not decline (his last letter γ for λ: Ἰσραὴγ for Ἰσραήλ, Eze 37:19, story mw-u2w5klk.671; `misprintedNameForm`) is read as that name, in every case of its gender (support `name`), and not as a name of its own.
+
 | The form ends in | Taken | Why (the numbers are on the New Testament's own names: rows of TAGNT that are a noun tagged a person or a place, capitalised, that this rule takes; the form's letters equal the lemma's) |
 | --- | --- | --- |
 | a consonant other than ς and ν (Γαιδάδ, Θόβελ, Ἰεροβοάμ) | yes: 4,563 words (1,669 forms) | the indeclinable look; Greek has no other word ending so but ρ, ξ, ψ (a capital name in them is a Hebrew one in the Septuagint) |

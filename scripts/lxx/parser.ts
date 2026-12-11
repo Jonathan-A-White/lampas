@@ -431,6 +431,17 @@ export const formNameCandidates = (lemma: string): Array<{ lemma: string; morph:
   ...(/[εέὲ][ιίὶ]ν$/u.test(lemma.normalize('NFC')) ? NAME_CASES.map((c) => ({ lemma, morph: `N-${c}PM` })) : []),
 ];
 
+/**
+ * The name a capitalised form is Swete's misprint of (story mw-u2w5klk.671): the form with its last letter γ written for λ (Ἰσραὴγ, Eze.37:19#21, for Ἰσραήλ) is a spelling of a name that does not decline (names.spelling),
+ * and the form itself is none. The corrected form carries the form's own accents and breathings; undefined for any other word.
+ */
+export function misprintedNameForm(form: string, names: NameIndex): string | undefined {
+  const f = form.normalize('NFC');
+  if (!isCapital(f) || names.spelling.has(bareOf(f)) || !/γ$/u.test(f)) return undefined;
+  const corrected = `${f.slice(0, -1)}λ`;
+  return names.spelling.has(bareOf(corrected)) ? corrected : undefined;
+}
+
 const acuteOf = (f: string): string => f.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
 
 /** The cases an indeclinable name in -ς (Ἰαβείς, Ἀγχούς, Ἀμείς, Σελλής) is offered besides its nominative, in the order of the cases: the Septuagint writes it after a genitive, a dative or an accusative as it writes it alone. */
