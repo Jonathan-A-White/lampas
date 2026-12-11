@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.599",
+    "date": "2026-12-11",
+    "story": "mw-fnvjof.17.416",
+    "kind": "new",
+    "text": "The Reader's Menu now has a Split row, the first of three, that opens the choice of what to read beside the chapter."
+  },
+  {
     "version": "0.7.597",
     "date": "2026-12-11",
     "story": "mw-fnvjof.17.415",

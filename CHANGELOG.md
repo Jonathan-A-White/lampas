@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.599
+_2026-12-11_
+- New: The Reader's Menu now has a Split row, the first of three, that opens the choice of what to read beside the chapter.
+
 ## 0.7.597
 _2026-12-11_
 - New: The name of a docked map now opens the same sheet as a docked text's, so you can switch to the timeline or another text from it.
