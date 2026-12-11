@@ -206,16 +206,16 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.16:34#25	T-ASN	ὁ		0.80	
 1Ki.17:4#7	N-ASN	ὕδωρ, ὕδατος		0.80	
 1Ki.17:6#10	N-APN	κρέας		0.80	
-1Ki.17:11#8	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.17:11#8	N-NSM	Ἡλίας		0.80	
 1Ki.17:16#17	N-ASN	ῥῆμα		0.80	
 1Ki.17:20#6	INJ	οἴμοι		0.80	
 1Ki.18:6#9	N-NSM	Ἀχαάβ		0.80	
 1Ki.18:12#11	V-FAI-3S	αἴρω		0.80	
 1Ki.18:21#13	V-FAI-2P	χωλαίνω		0.80	
 1Ki.18:26#2	V-2AAI-3P	λαμβάνω		0.80	
-1Ki.18:31#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:31#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:35#3	T-NSN	ὁ		0.80	
-1Ki.18:41#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:41#3	N-NSM	Ἡλίας		0.80	
 1Ki.19:3#15	N-ASF	Βηρσάβεε	unsure	0.50	model: unsure
 1Ki.19:3#17	N-GSM	Ἰούδας		0.80	
 1Ki.19:12#5	N-NSN	πῦρ	unsure	0.50	model: unsure

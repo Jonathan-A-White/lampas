@@ -2,7 +2,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:4#17	V-FMI-2S	ἀποθνήσκω	unsure	0.50	model: unsure
 2Ki.1:6#31	T-ASN	ὁ		0.80	
 2Ki.1:7#16	V-AAP-GSM	λαλέω		0.80	
-2Ki.1:12#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:12#3	N-NSM	Ἡλίας		0.80	
 2Ki.1:12#15	N-NSN	πῦρ		0.80	
 2Ki.1:16#27	V-2AAI-2S	ἀναβαίνω		0.80	
 2Ki.1:18#45	CONJ	πλήν		0.80	

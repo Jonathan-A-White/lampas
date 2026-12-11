@@ -11,7 +11,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:2#11	N-NSM	Ἴεθ		0.80	
 1Ch.4:2#21	T-GSM	ὁ		0.80	
 1Ch.4:2#22	N-GSM	Ἀραθεί		0.80	
-1Ch.4:3#4	N-GSM	Αιταν		0.80	
+1Ch.4:3#4	N-GSM	Αἰτάν		0.80	
 1Ch.4:3#5	N-NSM	Ἀζραήλ		0.80	
 1Ch.4:3#7	N-NSM	Ῥαγμά		0.80	
 1Ch.4:3#9	N-NSM	Ἰαβάς		0.80	
@@ -69,7 +69,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:11#10	N-GSM	Ἀσσαθών		0.80	
 1Ch.4:12#3	N-ASM	Βαθραίας		0.80	
 1Ch.4:12#12	N-GSM	Ναάς		0.80	
-1Ch.4:12#14	N-GSM	Εσελων		0.80	
+1Ch.4:12#14	N-GSM	Ἐσελών		0.80	
 1Ch.4:12#15	T-GSM	ὁ		0.80	
 1Ch.4:12#16	N-GSM	Χενεζεί		0.80	
 1Ch.4:12#18	N-NPM	ἀνήρ		0.80	
@@ -114,7 +114,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:19#9	N-NSM	Δαλειλά		0.80	
 1Ch.4:19#11	N-GSM	Κεειλά		0.80	
 1Ch.4:19#13	N-NSM	Σεμεγών		0.80	
-1Ch.4:19#15	N-GSM	Ιωμαν		0.80	
+1Ch.4:19#15	N-GSM	Ἰωμάν		0.80	
 1Ch.4:19#17	N-GSM	Μαναήν	unsure	0.50	model: unsure
 1Ch.4:19#19	N-GSM	Κεειλά		0.80	
 1Ch.4:19#20	N-GSM	Ἁταμεί	unsure	0.50	model: unsure
@@ -190,7 +190,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:31#13	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Ch.4:32#2	N-NPF	ἔπαυλις		0.80	
 1Ch.4:32#3	P-GPM	αὐτός		0.80	
-1Ch.4:32#4	N-NSF	Αιταν		0.80	
+1Ch.4:32#4	N-NSF	Αἰτάν		0.80	
 1Ch.4:32#6	N-NSF	Ῥεμμών		0.80	
 1Ch.4:32#8	N-NSF	Θόκκα		0.80	
 1Ch.4:32#10	N-NSF	Αἰσάρ		0.80	
