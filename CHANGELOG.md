@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.595
+_2026-12-11_
+- New: Play all on a verse list can now follow along: tick Follow along and the Reader opens at the passage being read, highlights each verse, and moves to the next passage and book by itself.
+- New: A small Split button at the end of the chapter line at the foot of the Reader closes the timeline or a split text or map and brings it back as it was.
+
 ## 0.7.592
 _2026-12-10_
 - New: Hold a verse number and drag up or down to copy a range of verses; the page scrolls under your finger, the range is shaded as you go and it can run on into the next chapter.
