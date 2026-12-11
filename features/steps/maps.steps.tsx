@@ -433,7 +433,7 @@ describeFeature(feature, ({ Scenario }) => {
         if (!found) throw new Error('no dock');
         return found;
       });
-      const button = within(dock.querySelector<HTMLElement>('[data-dock-handle]') as HTMLElement).getByRole('button', { name });
+      const button = await within(dock.querySelector<HTMLElement>('[data-dock-handle]') as HTMLElement).findByRole('button', { name });
       expect(button).toHaveAttribute('aria-haspopup', 'dialog');
       expect(button.textContent).toContain('▾');
     });
