@@ -385,7 +385,7 @@ Neh.13:18#34	N-ASN	σάββατον		0.80
 Neh.13:19#4	V-2AAI-3P	καθίστημι	unsure	0.50	model: unsure
 Neh.13:19#6	N-GSF	Ἱερουσαλήμ		0.80	
 Neh.13:19#11	V-AAI-1S	κλείω		0.80	
-Neh.13:19#18	V-2APN	ἀνοίγω	guess	0.40	guess: the model answered with no candidates
+Neh.13:19#18	V-2APN	ἀνοίγω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Neh.13:19#20	PREP	ὀπίσω		0.80	
 Neh.13:19#30	V-PAN	αἴρω		0.80	
 Neh.13:19#31	N-APN	βάσταγμα		0.80	
