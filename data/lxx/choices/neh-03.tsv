@@ -1,0 +1,445 @@
+ref	parsing	lemma	mark	confidence	note
+Neh.11:1#8	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.11:1#14	V-2AAI-3P	λαμβάνω		0.80	
+Neh.11:1#19	T-GPM	ὁ	unsure	0.50	model: unsure
+Neh.11:1#23	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.11:1#29	N-APN	μέρος	unsure	0.50	model: unsure
+Neh.11:2#12	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.11:3#7	R-NPM	ὅς, ἥ		0.80	
+Neh.11:3#10	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.11:3#14	N-GSM	Ἰούδας		0.80	
+Neh.11:3#19	P-GSM	αὐτός		0.80	
+Neh.11:3#22	P-GPM	αὐτός		0.80	
+Neh.11:3#23	N-NSM	Ἰσραήλ	unsure	0.50	model: unsure
+Neh.11:3#33	N-GSM	Σαλωμών		0.80	
+Neh.11:4#3	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.11:4#7	N-GSM	Ἰούδας		0.80	
+Neh.11:4#11	N-GSM	Βενιαμίν		0.80	
+Neh.11:4#14	N-GSM	Ἰούδας		0.80	
+Neh.11:4#15	N-NSM	Ἀθεά	guess	0.40	guess: the model chose outside the candidates
+Neh.11:4#17	N-GSM	Ἀζέδ		0.80	
+Neh.11:4#19	N-GSM	Ζαχαρίας		0.80	
+Neh.11:4#21	N-GSM	Σαμαρειά		0.80	
+Neh.11:4#23	N-GSM	Σαφατιά		0.80	
+Neh.11:4#25	N-GSM	Μαλελήμ		0.80	
+Neh.11:4#29	N-GSM	Φάρες		0.80	
+Neh.11:5#2	N-NSM	Μαασειά		0.80	
+Neh.11:5#4	N-GSM	Βαρούχ		0.80	
+Neh.11:5#6	N-GSM	Χαλεά		0.80	
+Neh.11:5#8	N-GSM	Ὀζίας		0.80	
+Neh.11:5#10	N-GSM	Δαλεά		0.80	
+Neh.11:5#12	N-GSM	Ἰωρείβ		0.80	
+Neh.11:5#14	N-GSM	Θηζειά		0.80	
+Neh.11:5#16	T-GSM	ὁ		0.80	
+Neh.11:5#17	N-GSM	Δηλωνέ		0.80	
+Neh.11:6#3	N-GSM	Σέρες	guess	0.40	guess: the model chose outside the candidates
+Neh.11:6#7	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.11:6#8	A-NPM	τετρακόσιοι		0.80	
+Neh.11:6#11	N-NPM	ἀνήρ		0.80	
+Neh.11:7#4	N-GSM	Βενιαμίν		0.80	
+Neh.11:7#5	N-NSM	Σηλώ		0.80	
+Neh.11:7#7	N-GSM	Ἀμεσουλά		0.80	
+Neh.11:7#8	N-NSM	Ἰωάδ		0.80	
+Neh.11:7#10	N-GSM	Φαλαιά		0.80	
+Neh.11:7#12	N-GSM	Κοδιά		0.80	
+Neh.11:7#14	N-GSM	Μαγαήλ		0.80	
+Neh.11:7#16	N-GSM	Αἰθιήλ		0.80	
+Neh.11:7#18	N-GSM	Ἰεσιά		0.80	
+Neh.11:8#2	PREP	ὀπίσω		0.80	
+Neh.11:8#3	P-GSM	αὐτός		0.80	
+Neh.11:8#4	N-NSM	Γηβή		0.80	
+Neh.11:8#5	N-NSM	Σηλεί		0.80	
+Neh.11:8#6	A-NPM	ἐννακόσιοι		0.80	
+Neh.11:9#2	N-NSM	Ἰωήλ		0.80	
+Neh.11:9#4	N-GSM	Ζεχρεί		0.80	
+Neh.11:9#5	N-NSM	ἐπίσκοπος		0.80	
+Neh.11:9#11	N-GSM	Ἁσανά		0.80	
+Neh.11:10#5	N-NSM	Δαδειά		0.80	
+Neh.11:10#7	N-GSM	Ἰωρείβ		0.80	
+Neh.11:10#8	N-NSM	Ἰαχείν		0.80	
+Neh.11:11#1	N-NSM	Σαραιά		0.80	
+Neh.11:11#3	N-GSM	Ἑλκειά		0.80	
+Neh.11:11#5	N-GSM	Μεισουλάμ		0.80	
+Neh.11:11#7	N-GSM	Σαδδούκ		0.80	
+Neh.11:11#9	N-GSM	Μαριώθ		0.80	
+Neh.11:11#11	N-GSM	Ἀπωβώχ		0.80	
+Neh.11:12#2	N-NPM	ἀδελφός		0.80	
+Neh.11:12#3	P-GPM	αὐτός		0.80	
+Neh.11:12#5	T-ASN	ὁ		0.80	
+Neh.11:12#6	N-ASN	ἔργον		0.80	
+Neh.11:12#9	N-NSM	Ἀμασεί	guess	0.40	guess: the model chose outside the candidates
+Neh.11:12#13	N-GSM	Φασσούρ		0.80	
+Neh.11:12#15	N-GSM	Μελχειά		0.80	
+Neh.11:13#1	N-NPM	ἄρχων		0.80	
+Neh.11:13#2	N-GPF	πατριά		0.80	
+Neh.11:13#3	A-NPM	διακόσιοι		0.80	
+Neh.11:13#7	N-NSM	Ἀμασειά		0.80	
+Neh.11:13#9	N-GSM	Ἐσδριήλ		0.80	
+Neh.11:14#2	N-NPM	ἀδελφός		0.80	
+Neh.11:14#3	P-GSM	αὐτός		0.80	
+Neh.11:14#10	N-NSM	ἐπίσκοπος		0.80	
+Neh.11:14#11	N-NSM	Βαδιήλ		0.80	
+Neh.11:15#3	T-GPM	ὁ		0.80	
+Neh.11:15#4	N-GPM	Λευΐτης		0.80	
+Neh.11:15#5	N-NSM	Σαμαιά		0.80	
+Neh.11:15#7	N-GSM	Ἁσούβ		0.80	
+Neh.11:15#9	N-GSM	Ἐζερεί		0.80	
+Neh.11:17#2	N-NSM	Μαθανιά		0.80	
+Neh.11:17#4	N-GSM	Μαχά		0.80	
+Neh.11:17#6	N-NSM	Ὠβήβ		0.80	
+Neh.11:17#8	N-GSM	Σαμουεί		0.80	
+Neh.11:18#1	A-NPM	διακόσιοι		0.80	
+Neh.11:18#3	A-NPM	τέσσαρες		0.80	
+Neh.11:19#4	N-NSM	Ἀκούβ		0.80	
+Neh.11:19#5	N-NSM	Τελαμείν		0.80	
+Neh.11:19#9	P-GPM	αὐτός		0.80	
+Neh.11:22#2	N-NSM	ἐπίσκοπος		0.80	
+Neh.11:22#3	N-GPM	Λευΐτης		0.80	
+Neh.11:22#5	N-GSM	Βανεί		0.80	
+Neh.11:22#6	N-NSM	Ὀζεί		0.80	
+Neh.11:22#8	N-GSM	Ἁσαβιά		0.80	
+Neh.11:22#10	N-GSM	Μειχά		0.80	
+Neh.11:22#13	N-GSM	Ἀσάβ		0.80	
+Neh.11:22#14	T-GPM	ὁ		0.80	
+Neh.11:22#15	V-PAP-GPM	ᾄδω		0.80	
+Neh.11:24#2	N-NSM	Παθαιά		0.80	
+Neh.11:24#4	N-GSM	Βασηζά		0.80	
+Neh.11:24#10	A-ASN	πᾶς		0.80	
+Neh.11:24#11	N-ASN	χρῆμα		0.80	
+Neh.11:25#7	P-GPF	αὐτός	unsure	0.50	model: unsure
+Neh.11:25#11	N-GSM	Ἰούδας		0.80	
+Neh.11:25#14	N-DSF	Καριαθάρ	unsure	0.50	model: unsure
+Neh.11:26#3	N-DSM	Ἰησοῦς	unsure	0.50	model: unsure
+Neh.11:27#3	N-DSF	Βεηρσάβεε	unsure	0.50	model: unsure
+Neh.11:30#2	N-NPF	ἔπαυλις	unsure	0.50	model: unsure
+Neh.11:30#3	P-GPM	αὐτός	unsure	0.50	model: unsure
+Neh.11:30#4	N-NSF	Λαχείς	unsure	0.50	model: unsure
+Neh.11:30#6	N-NPM	ἀγρός		0.80	
+Neh.11:30#9	V-2AAI-3P	παρεμβάλλω		0.80	
+Neh.11:30#11	N-DSF	Βεηρσάβεε	unsure	0.50	model: unsure
+Neh.11:31#4	N-GSM	Βενιαμίν		0.80	
+Neh.11:31#6	N-GSF	Γάλα	guess	0.40	guess: the model chose outside the candidates
+Neh.11:31#7	N-GSF	Μαχαμάς	unsure	0.50	model: unsure
+Neh.11:36#3	T-GPM	ὁ		0.80	
+Neh.11:36#4	N-GPM	Λευΐτης		0.80	
+Neh.11:36#5	N-NPF	μερίς		0.80	
+Neh.11:36#6	N-GSM	Ἰούδας		0.80	
+Neh.11:36#7	T-DSM	ὁ		0.80	
+Neh.11:36#8	N-DSM	Βενιαμίν		0.80	
+Neh.12:1#11	N-GSM	Ζοροβάβελ		0.80	
+Neh.12:1#13	N-GSM	Σαλαθιήλ		0.80	
+Neh.12:1#15	N-GSM	Ἰησοῦς		0.80	
+Neh.12:1#16	N-NSM	Σαραιά		0.80	
+Neh.12:1#17	N-NSM	Ἰερμιά		0.80	
+Neh.12:1#18	N-NSM	Ἐσδρά		0.80	
+Neh.12:2#1	N-NSM	Μαριά	guess	0.40	guess: the model chose outside the candidates
+Neh.12:2#2	N-NSM	Μαλούλ		0.80	
+Neh.12:3#1	N-NSM	Σεχενιά		0.80	
+Neh.12:7#2	N-NPM	ἄρχων		0.80	
+Neh.12:7#6	N-NPM	ἀδελφός		0.80	
+Neh.12:7#7	P-GPM	αὐτός		0.80	
+Neh.12:8#4	N-NSM	Ἰησοῦς		0.80	
+Neh.12:8#5	N-NSM	Βανουί		0.80	
+Neh.12:8#6	N-NSM	Καδμιήλ		0.80	
+Neh.12:8#7	N-NSM	Σαραβιά		0.80	
+Neh.12:8#8	N-NSM	Ἰούδας		0.80	
+Neh.12:8#9	N-NSM	Μαχανιά		0.80	
+Neh.12:8#17	P-GSM	αὐτός		0.80	
+Neh.12:10#7	N-NSM	Ἰωακείμ		0.80	
+Neh.12:10#12	N-NSM	Ἐλειασείβ		0.80	
+Neh.12:11#7	N-NSM	Ἰωναθάν		0.80	
+Neh.12:12#4	N-GSM	Ἰωακείμ		0.80	
+Neh.12:12#5	N-NPM	ἀδελφός		0.80	
+Neh.12:12#6	P-GSM	αὐτός		0.80	
+Neh.12:12#12	T-GPF	ὁ		0.80	
+Neh.12:12#13	N-GPF	πατριά		0.80	
+Neh.12:12#14	T-DSM	ὁ		0.80	
+Neh.12:12#15	N-DSM	Σαραιά		0.80	
+Neh.12:12#16	N-NSM	Μαρεά		0.80	
+Neh.12:12#17	T-DSM	ὁ		0.80	
+Neh.12:12#18	N-DSM	Ἱερεμίας		0.80	
+Neh.12:13#1	T-DSM	ὁ		0.80	
+Neh.12:13#2	N-DSM	Ἔσρᾳ		0.80	
+Neh.12:13#3	N-NSM	Μεσουλάμ		0.80	
+Neh.12:13#4	T-DSM	ὁ		0.80	
+Neh.12:13#5	N-DSM	Ἀμαρειά		0.80	
+Neh.12:13#6	N-NSM	Ἰωαννᾶς		0.80	
+Neh.12:14#1	T-DSM	ὁ		0.80	
+Neh.12:14#2	N-DSM	Μαλούχ		0.80	
+Neh.12:22#5	N-GSM	Ἐλιασείβ		0.80	
+Neh.12:22#6	N-GSM	Ἰωαδά		0.80	
+Neh.12:22#8	N-GSM	Ἰωά		0.80	
+Neh.12:22#10	N-GSM	Ἰωαννᾶς		0.80	
+Neh.12:22#12	N-GSM	Ἰαδού		0.80	
+Neh.12:22#14	N-NPM	ἄρχων		0.80	
+Neh.12:22#15	N-GPF	πατριά		0.80	
+Neh.12:22#21	N-GSM	Δαρεῖος		0.80	
+Neh.12:22#22	T-GSM	ὁ		0.80	
+Neh.12:22#23	N-GSM	Πέρσος		0.80	
+Neh.12:23#2	N-GSM	Λευΐ		0.80	
+Neh.12:23#3	N-NPM	ἄρχων		0.80	
+Neh.12:23#4	T-GPF	ὁ		0.80	
+Neh.12:23#5	N-GPF	πατριά		0.80	
+Neh.12:23#15	N-GSM	Ἰωαννᾶς		0.80	
+Neh.12:23#17	N-GSM	Ἐλεισοῦε		0.80	
+Neh.12:24#2	N-NPM	ἄρχων		0.80	
+Neh.12:24#3	T-GPM	ὁ		0.80	
+Neh.12:24#4	N-GPM	Λευΐτης		0.80	
+Neh.12:24#5	N-NSM	Ἀβιά		0.80	
+Neh.12:24#7	N-NSM	Σαραβιά		0.80	
+Neh.12:24#9	N-NSM	Ἰησοῦς		0.80	
+Neh.12:24#12	N-GSM	Καδμιήλ		0.80	
+Neh.12:24#16	P-GPM	αὐτός		0.80	
+Neh.12:24#17	PREP	κατεναντίον	guess	0.40	guess: the model answered with no candidates
+Neh.12:24#18	P-GPM	αὐτός		0.80	
+Neh.12:24#22	N-DSF	ἐντολή		0.80	
+Neh.12:24#23	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Neh.12:24#27	N-NSF	ἐφημερία		0.80	
+Neh.12:26#3	N-GSM	Ἰωακείμ		0.80	
+Neh.12:26#5	N-GSM	Ἰησοῦς		0.80	
+Neh.12:26#6	N-GSM	Εἰωσεδέκ		0.80	
+Neh.12:26#9	N-GSM	Νεεμίας		0.80	
+Neh.12:26#11	N-NSM	Ἔσρας		0.80	
+Neh.12:27#3	N-DPN	ἐγκαίνια		0.80	
+Neh.12:27#5	N-GSF	Ἱερουσαλήμ		0.80	
+Neh.12:27#12	P-GPM	αὐτός		0.80	
+Neh.12:27#17	N-ASF	Ἱερουσαλήμ		0.80	
+Neh.12:27#19	N-APN	ἐγκαίνια		0.80	
+Neh.12:27#23	N-DSF	θωλαθά	guess	0.40	guess: the model answered with no candidates
+Neh.12:27#29	N-APN	ψαλτήριον	unsure	0.50	model: unsure
+Neh.12:28#5	T-GPM	ὁ		0.80	
+Neh.12:28#6	V-PAP-GPM	ᾄδω		0.80	
+Neh.12:28#13	N-ASF	Ἱερουσαλήμ		0.80	
+Neh.12:29#5	N-APF	ἔπαυλις		0.80	
+Neh.12:29#6	V-AAI-3P	οἰκοδομέω		0.80	
+Neh.12:29#7	F-3DPM	ἑαυτοῦ		0.80	
+Neh.12:29#11	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.12:30#16	T-ASN	ὁ		0.80	
+Neh.12:30#17	N-ASN	τεῖχος		0.80	
+Neh.12:31#5	N-GSM	Ἰούδας		0.80	
+Neh.12:32#3	PREP	ὀπίσω		0.80	
+Neh.12:32#4	P-GPM	αὐτός		0.80	
+Neh.12:32#5	N-NSM	Ὡσαιά		0.80	
+Neh.12:32#7	A-NSN	ἥμισυς		0.80	
+Neh.12:32#9	N-GSM	Ἰούδας		0.80	
+Neh.12:33#3	N-NSM	Ἔσρας		0.80	
+Neh.12:33#5	N-NSM	Μεσουλάμ		0.80	
+Neh.12:34#1	N-NSM	Ἰούδας		0.80	
+Neh.12:34#3	N-NSM	Βενιαμίν		0.80	
+Neh.12:34#5	N-NSM	Σαραιά		0.80	
+Neh.12:34#7	N-NSM	Ἱερεμίας		0.80	
+Neh.12:35#10	N-GSM	Ἰωαννᾶς		0.80	
+Neh.12:35#12	N-GSM	Σαμαιά		0.80	
+Neh.12:35#14	N-GSM	Ναθανιά		0.80	
+Neh.12:35#16	N-GSM	Μειχαιά		0.80	
+Neh.12:35#18	N-GSM	Ζακχούρ		0.80	
+Neh.12:35#20	N-GSM	Ἀσάφ		0.80	
+Neh.12:36#2	N-NPM	ἀδελφός		0.80	
+Neh.12:36#3	P-GSM	αὐτός		0.80	
+Neh.12:36#4	N-NSM	Σαμαιά		0.80	
+Neh.12:36#6	N-NSM	Ὀζειήλ		0.80	
+Neh.12:36#10	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Neh.12:36#15	N-NSM	Ἔσρας		0.80	
+Neh.12:36#19	P-GSM	αὐτός		0.80	
+Neh.12:37#5	PREP	κατέναντι		0.80	
+Neh.12:37#6	P-GPM	αὐτός		0.80	
+Neh.12:37#9	N-APF	κλῖμαξ		0.80	
+Neh.12:37#11	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Neh.12:37#19	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Neh.12:39#1	N-GSM	Ἐφραίμ	unsure	0.50	model: unsure
+Neh.12:39#6	A-ASF	ἰχθυηρός		0.80	
+Neh.12:39#9	N-GSM	Ἁνανεήλ		0.80	
+Neh.12:42#2	V-API-3P	ἀκούω		0.80	
+Neh.12:42#6	V-2API-3P	ἐπισκέπτομαι	guess	0.40	guess: the model answered with no candidates
+Neh.12:43#7	N-APN	θυσίασμα		0.80	
+Neh.12:43#8	A-APN	μέγας		0.80	
+Neh.12:43#10	V-API-3P	εὐφραίνω		0.80	
+Neh.12:43#20	P-GPM	αὐτός		0.80	
+Neh.12:43#22	T-NPN	ὁ		0.80	
+Neh.12:43#23	N-NPN	τέκνον		0.80	
+Neh.12:43#24	P-GPM	αὐτός		0.80	
+Neh.12:43#25	V-API-3P	εὐφραίνω		0.80	
+Neh.12:43#31	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.12:44#2	V-AAI-3P	καθίστημι	unsure	0.50	model: unsure
+Neh.12:44#19	T-DPM	ὁ		0.80	
+Neh.12:44#20	V-RPP-DPM	συνάγω		0.80	
+Neh.12:44#22	P-DPM	αὐτός		0.80	
+Neh.12:44#27	T-DPM	ὁ		0.80	
+Neh.12:44#33	N-NSF	εὐφροσύνη		0.80	
+Neh.12:45#5	P-GPM	αὐτός		0.80	
+Neh.12:45#18	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Neh.12:45#20	N-GSM	Σαλωμών		0.80	
+Neh.12:45#22	P-GSM	αὐτός		0.80	
+Neh.12:46#4	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Neh.12:46#5	N-NSM	Ἀσάφ		0.80	
+Neh.12:46#8	A-NSM	πρῶτος		0.80	
+Neh.12:46#9	T-GPM	ὁ		0.80	
+Neh.12:46#10	V-PAP-GPM	ᾄδω		0.80	
+Neh.12:47#3	N-NSM	Ἰσραήλ		0.80	
+Neh.12:47#6	N-GSM	Ζοροβάβελ		0.80	
+Neh.12:47#9	T-GPM	ὁ		0.80	
+Neh.12:47#10	V-PAP-GPM	ᾄδω		0.80	
+Neh.12:47#15	N-GSF	ἡμέρα		0.80	
+Neh.12:47#18	P-GSM	αὐτός		0.80	
+Neh.12:47#29	N-GSM	Ἀαρών		0.80	
+Neh.13:1#5	V-2API-3S	ἀναγινώσκω		0.80	
+Neh.13:1#8	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
+Neh.13:1#15	V-RPP-NSN	γράφω		0.80	
+Neh.13:1#17	P-DSN	αὐτός		0.80	
+Neh.13:1#21	N-NPM	Ἀμμανείτης		0.80	
+Neh.13:1#23	N-NPM	Μωαβείτης		0.80	
+Neh.13:2#6	N-GSM	Ἰσραήλ		0.80	
+Neh.13:2#18	V-ADN	καταράομαι		0.80	
+Neh.13:3#10	N-NSM	ἐπίμικτος		0.80	
+Neh.13:3#12	N-DSM	Ἰσραήλ		0.80	
+Neh.13:4#3	D-GSN	οὗτος	unsure	0.50	model: unsure
+Neh.13:4#4	N-NSM	Ἐλιασείβ		0.80	
+Neh.13:4#14	N-DSM	Τωβιά	unsure	0.50	model: unsure
+Neh.13:5#3	F-3DSM	ἑαυτοῦ		0.80	
+Neh.13:5#4	N-ASN	γαζοφυλάκιον		0.80	
+Neh.13:5#5	A-ASN	μέγας		0.80	
+Neh.13:5#9	T-ASN	ὁ		0.80	
+Neh.13:5#10	ADV-C	πρότερον		0.80	
+Neh.13:5#18	T-APN	ὁ		0.80	
+Neh.13:5#19	N-APN	σκεῦος		0.80	
+Neh.13:5#32	T-GPM	ὁ		0.80	
+Neh.13:5#33	N-GPM	Λευΐτης		0.80	
+Neh.13:5#35	T-GPM	ὁ		0.80	
+Neh.13:5#36	V-PAP-GPM	ᾄδω		0.80	
+Neh.13:6#3	A-DSN	πᾶς		0.80	
+Neh.13:6#4	D-DSN	οὗτος		0.80	
+Neh.13:6#8	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.13:6#14	A-DSN	δεύτερος		0.80	
+Neh.13:6#15	T-GSM	ὁ		0.80	
+Neh.13:6#16	N-GSM	Ἀρσασαθά		0.80	
+Neh.13:6#19	V-2AAI-1S	ἔρχομαι		0.80	
+Neh.13:6#25	N-ASN	τέλος		0.80	
+Neh.13:6#27	V-AMI-1S	αἰτέω		0.80	
+Neh.13:7#2	V-2AAI-1S	ἔρχομαι		0.80	
+Neh.13:7#4	N-ASF	Ἱερουσαλήμ		0.80	
+Neh.13:7#6	V-AAI-1S	συνίημι		0.80	
+Neh.13:7#10	P-DSM	αὐτός		0.80	
+Neh.13:7#11	N-ASN	γαζοφυλάκιον		0.80	
+Neh.13:8#2	A-NSN	πονηρός	unsure	0.50	model: unsure
+Neh.13:8#7	V-AAI-1S	ῥίπτω		0.80	
+Neh.13:8#8	A-APN	πᾶς		0.80	
+Neh.13:8#9	T-APN	ὁ		0.80	
+Neh.13:8#10	N-APN	σκεῦος		0.80	
+Neh.13:8#12	N-GSM	Τωβιά		0.80	
+Neh.13:9#5	T-APN	ὁ		0.80	
+Neh.13:9#6	N-APN	γαζοφυλάκιον		0.80	
+Neh.13:9#10	N-APN	σκεῦος		0.80	
+Neh.13:9#15	N-ASN	μάννα	unsure	0.50	model: unsure
+Neh.13:10#4	N-NPF	μερίς		0.80	
+Neh.13:10#5	T-GPM	ὁ		0.80	
+Neh.13:10#6	N-GPM	Λευΐτης		0.80	
+Neh.13:10#10	V-2AAI-3P	φεύγω		0.80	
+Neh.13:10#14	P-GSM	αὐτός		0.80	
+Neh.13:10#21	T-ASN	ὁ		0.80	
+Neh.13:10#22	N-ASN	ἔργον		0.80	
+Neh.13:11#2	V-ADI-1S	μάχομαι	guess	0.40	guess: the model answered with no candidates
+Neh.13:11#6	I-ASN	τίς		0.80	
+Neh.13:11#21	P-GPM	αὐτός		0.80	
+Neh.13:12#6	T-GSM	ὁ		0.80	
+Neh.13:12#7	N-GSM	πυρός		0.80	
+Neh.13:13#3	N-GSM	Σελεμιά		0.80	
+Neh.13:13#7	N-GSM	Σαδδούκ		0.80	
+Neh.13:13#11	N-GSM	Φαδαιά		0.80	
+Neh.13:13#13	T-GPM	ὁ		0.80	
+Neh.13:13#14	N-GPM	Λευΐτης		0.80	
+Neh.13:13#18	P-GPM	αὐτός		0.80	
+Neh.13:13#19	N-NSM	Ἁνάν		0.80	
+Neh.13:13#21	N-GSM	Ζακχούρ		0.80	
+Neh.13:13#23	N-GSM	Ναθανιά		0.80	
+Neh.13:13#26	V-API-3P	λογίζομαι		0.80	
+Neh.13:13#32	P-GPM	αὐτός		0.80	
+Neh.13:14#9	V-APM-3S	ἐξαλείφω		0.80	
+Neh.13:14#10	N-NSN	ἔλεος		0.80	
+Neh.13:14#12	R-ASN	ὅς, ἥ		0.80	
+Neh.13:15#5	V-2AAI-1S	εἴδω		0.80	
+Neh.13:15#15	N-APN	δράγμα		0.80	
+Neh.13:15#26	N-APN	σῦκον		0.80	
+Neh.13:15#28	A-ASN	πᾶς		0.80	
+Neh.13:15#29	N-ASN	βάσταγμα		0.80	
+Neh.13:15#33	N-ASF	Ἱερουσαλήμ		0.80	
+Neh.13:15#39	V-ADI-1S	ἐπιμαρτύρομαι	guess	0.40	guess: the model answered with no candidates
+Neh.13:15#43	P-GPM	αὐτός		0.80	
+Neh.13:16#16	N-GSM	Ἰούδας		0.80	
+Neh.13:16#19	N-DSF	Ἱερουσαλήμ		0.80	
+Neh.13:17#2	V-ADI-1S	μάχομαι	guess	0.40	guess: the model answered with no candidates
+Neh.13:17#5	N-GSM	Ἰούδας		0.80	
+Neh.13:17#6	T-DPM	ὁ		0.80	
+Neh.13:17#7	A-DPM	ἐλεύθερος		0.80	
+Neh.13:17#10	P-DPM	αὐτός		0.80	
+Neh.13:17#11	I-NSM	τίς		0.80	
+Neh.13:17#19	V-PAI-2P	ποιέω		0.80	
+Neh.13:17#21	V-PAI-2P	βεβηλόω		0.80	
+Neh.13:18#17	A-APN	πᾶς		0.80	
+Neh.13:18#18	T-APN	ὁ		0.80	
+Neh.13:18#19	A-APN	κακός		0.80	
+Neh.13:18#20	D-APN	οὗτος		0.80	
+Neh.13:18#28	V-PAI-2P	προστίθημι		0.80	
+Neh.13:18#31	N-ASM	Ἰσραήλ		0.80	
+Neh.13:18#33	T-ASN	ὁ		0.80	
+Neh.13:18#34	N-ASN	σάββατον		0.80	
+Neh.13:19#4	V-2AAI-3P	καθίστημι	unsure	0.50	model: unsure
+Neh.13:19#6	N-GSF	Ἱερουσαλήμ		0.80	
+Neh.13:19#11	V-AAI-1S	κλείω		0.80	
+Neh.13:19#18	V-2APN	ἀνοίγω	guess	0.40	guess: the model answered with no candidates
+Neh.13:19#20	PREP	ὀπίσω		0.80	
+Neh.13:19#30	V-PAN	αἴρω		0.80	
+Neh.13:19#31	N-APN	βάσταγμα		0.80	
+Neh.13:20#2	V-AOI-3P	αὐλίζομαι	unsure	0.50	model: unsure
+Neh.13:20#8	N-GSF	Ἱερουσαλήμ		0.80	
+Neh.13:21#2	V-ADI-1S	ἐπιμαρτύρομαι	guess	0.40	guess: the model answered with no candidates
+Neh.13:21#4	P-DPM	αὐτός		0.80	
+Neh.13:21#10	I-ASN	τίς		0.80	
+Neh.13:21#12	V-PNI-2P	αὐλίζομαι		0.80	
+Neh.13:21#17	V-AAS-2P	δευτερόω		0.80	
+Neh.13:21#18	V-FAI-1S	ἐκτείνω		0.80	
+Neh.13:21#26	D-GSM	ἐκεῖνος		0.80	
+Neh.13:22#5	R-NPM	ὅς, ἥ		0.80	
+Neh.13:22#7	V-PPP-NPM	καθαρίζω	unsure	0.50	model: unsure
+Neh.13:22#19	D-APN	οὗτος		0.80	
+Neh.13:22#25	V-ADM-2S	φείδομαι		0.80	
+Neh.13:22#28	T-ASN	ὁ		0.80	
+Neh.13:22#29	N-ASN	πλῆθος		0.80	
+Neh.13:23#6	V-2AAI-1S	εἴδω		0.80	
+Neh.13:23#9	R-NPM	ὅς, ἥ		0.80	
+Neh.13:23#12	N-GSF	Ἀζωτία	unsure	0.50	model: unsure
+Neh.13:23#13	N-APF	Ἀμμανείτις		0.80	
+Neh.13:23#14	N-APF	Μωαβείτις		0.80	
+Neh.13:24#4	P-GPM	αὐτός		0.80	
+Neh.13:24#5	A-NSN	ἥμισυς	unsure	0.50	model: unsure
+Neh.13:24#7	ADV	Ἀζωτιστί	guess	0.40	guess: the model chose outside the candidates
+Neh.13:24#13	ADV	Ἰουδαϊστί	guess	0.40	guess: the model chose outside the candidates
+Neh.13:25#2	V-ADI-1S	μάχομαι	guess	0.40	guess: the model answered with no candidates
+Neh.13:25#4	P-GPM	αὐτός		0.80	
+Neh.13:25#6	V-ADI-1S	καταράομαι	guess	0.40	guess: the model answered with no candidates
+Neh.13:25#9	V-AAI-1S	πατάσσω		0.80	
+Neh.13:25#11	P-DPM	αὐτός		0.80	
+Neh.13:25#26	P-GPM	αὐτός	unsure	0.50	model: unsure
+Neh.13:25#33	P-GPM	αὐτός	unsure	0.50	model: unsure
+Neh.13:26#4	N-NSM	Σαλωμών		0.80	
+Neh.13:26#6	N-GSM	Ἰσραήλ		0.80	
+Neh.13:26#15	P-DSM	αὐτός		0.80	
+Neh.13:26#17	V-PPP-NSM	ἀγαπάω		0.80	
+Neh.13:26#29	A-ASM	πᾶς		0.80	
+Neh.13:26#30	N-ASM	Ἰσραήλ		0.80	
+Neh.13:28#4	N-GSM	Ἰωαδά		0.80	
+Neh.13:28#5	T-GSM	ὁ		0.80	
+Neh.13:28#6	N-GSM	Ἐλεισούβ		0.80	
+Neh.13:28#12	T-GSM	ὁ		0.80	
+Neh.13:28#13	N-GSM	Σαναβαλλάτ		0.80	
+Neh.13:28#18	P-1GS	ἐγώ		0.80	
+Neh.13:29#2	P-DPM	αὐτός		0.80	
+Neh.13:29#6	N-DSF	ἀγχιστεία		0.80	
+Neh.13:30#17	T-ASN	ὁ	unsure	0.50	model: unsure
+Neh.13:30#18	N-ASN	ἔργον	unsure	0.50	model: unsure
+Neh.13:30#19	P-GSM	αὐτός		0.80	
+Neh.13:31#2	T-ASN	ὁ		0.80	
+Neh.13:31#3	N-ASN	δῶρον		0.80	
+Neh.13:31#4	T-GPM	ὁ		0.80	
+Neh.13:31#5	N-GPM	ξυλοφόρος		0.80	
+Neh.13:31#12	T-DPN	ὁ		0.80	
+Neh.13:31#13	N-DPN	βακχούρια		0.80	
