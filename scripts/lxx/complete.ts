@@ -72,6 +72,7 @@
 //  21. the noun in the listing (story mw-u2w5klk.699, a fold of .693, .695, .696 and .697; `nounAsAdjective` and `madeUp`'s `sibling`, `SEPTUAGINT_MASCULINE`, `OTHER_CASE_LEMMAS`, `adjectiveReadings`): φύλαξ is no other ending of φυλακή (two stem consonants differ); ἅλων is masculine too; Ἀριὴλ is the name Ἀριήλ; φιλελεήμων has its feminine (and keeps it past the no-ending trim); a noun in -της, a name in -ων or the form of a participle in -ων has no A- reading.
 //  22. the gaps of the Septuagint's names and of two nouns in -εύς (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763; `gapReadings`, called from `completeReadings`): χοεύς (TBESG's χοῦς N-M, the measure) and the -εῖς of a noun in -εύς in the nominative, vocative and accusative (ἱππεῖς); a mid-clause capital whose readings are all a rule's guess or Morpheus's (Μαναὴμ as Μαναήν, Σάμα as the island Σάμος, Ἀρά as the curse ἀρά) is also the name itself, in every case of both genders; a name only the listing's guess reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα) in the masculine too; Ἀχειμάας in the dative and accusative; an indeclinable name in one gender (Χαναάν the land) in the other.
 //  23. the misses of the listing in 2 Chronicles (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786; `missedReadings`, the end of `shapeReadings`, and `UNBREATHED_LEMMAS` in `madeUp`): χιλίαν is χίλιοι's feminine beside the noun χιλιάς; πράξεις of a noun in -ις is the nominative, vocative and accusative; Λευείας is Λευΐτης N-APM; συνιόντων is συνίημι's participle; Ἀσάφ is a name beside the king Ἀσά; ἀριήλ is the name Ἀριήλ and the common noun ἀριήλ, never the lemma with no breathing.
+//  24. the case and number slots the listing lacked (story mw-u2w5klk.744, a fold of .432, .435, .673, .674 and .675; the first, δεύτερος and χερουβίμ were fixed on main by .705 and the paradigm rules): a form with a breathing (αἰλάμ) is the same word as the rules' lemma written without one, so the indeclinable noun has its plural cases (`shapeReadings`' `unbreathed`); and the -ας of a first-declension feminine in -α is its genitive singular and its accusative plural, whichever spelling of the iota (ὑδρείας: `VIA_GENITIVE_ACCUSATIVE`, in `missedReadings`).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1935,7 +1936,9 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
     }
   }
   // an indeclinable noun: the form is its lemma, and a case no declined noun has (genitive, dative) says it does not decline: every case of its genders
-  const same = out.filter((c) => /^N-[NGDAV]S[MFN]$/.test(c.morph) && plain(c.lemma) === plain(form));
+  // (the lemma of a form the no-ending rules read is written with no breathing, and Swete's αἰλάμ has one: the breathing is no part of being the same word, for a word in lower case; a name's breathing tells Ἰ from Ἱ, and the rules' lemma of a name (αριήλ) is no indeclinable noun; story mw-u2w5klk.744)
+  const unbreathed = (s: string): string => plain(s).normalize('NFD').replace(/[\u0313\u0314]/g, '').normalize('NFC');
+  const same = out.filter((c) => /^N-[NGDAV]S[MFN]$/.test(c.morph) && (isCapital(c.lemma) || isCapital(form) || UNBREATHED_LEMMAS.has(c.lemma.normalize('NFC')) ? plain(c.lemma) === plain(form) : unbreathed(c.lemma) === unbreathed(form)));
   // (not a masculine in -ας in the genitive: Ἀχειμάας N-GSM is the Hebrew name Swete writes so in the genitive, parser.ts declinedNameReadings; its other cases are not the form; story mw-u2w5klk.698)
   const doesNotDecline = same.filter((c) => /^N-[GD]/.test(c.morph) && !(c.morph === 'N-GSM' && /ασ$/.test(bareOf(c.lemma))));
   for (const c of doesNotDecline) {
@@ -2122,6 +2125,7 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
 }
 
 export const VIA_NUMERAL_FEMININE = 'the feminine of the numeral adjective χίλιοι (χιλίαν, χιλίας): a noun in -ιάς (χιλιάς, the thousand) has the same ending and hides it';
+export const VIA_GENITIVE_ACCUSATIVE = 'a first-declension feminine in -α: the -ας of its genitive singular is also its accusative plural (ὑδρείας)';
 export const VIA_PLURAL_IS = 'a noun in -ις: its plural in -εις is the nominative, the vocative and the accusative alike (πράξεις)';
 export const VIA_LOST_LETTER = 'a spelling of Swete\'s that lost a letter of the lemma (Λευείας for Λευείτας, the Levites in the accusative)';
 export const VIA_CONTRACTED_PARTICIPLE = 'the present participle of a verb in -ίημι in -ιών, -ιόντων, -ιοῦσα (συνιόντων: συνίημι, to understand): TAGNT and Morpheus have the verb in -ιέντ- only';
@@ -2177,6 +2181,17 @@ function missedReadings(candidates: readonly WordCandidate[], form: string, pars
     const nouns = /^N-[NVA]P([MF])$/.exec(c.morph);
     if (!nouns || c.hidden || isCapital(c.lemma) || !/ισ$/.test(bareOf(c.lemma)) || letters !== `${bareOf(c.lemma).slice(0, -2)}εισ`) continue;
     for (const k of 'NVA') if (!owned(c.lemma, `N-${k}P${nouns[1]}`)) out.push(beside(c.lemma, `N-${k}P${nouns[1]}`, VIA_PLURAL_IS));
+  }
+  // the -ας of a first-declension feminine in -α (ὑδρία, σοφία, ἡμέρα) is its genitive singular and its accusative plural (story mw-u2w5klk.744: Jdg.7:16#16 ὑδρείας, which the rules read as the genitive alone, and
+  // Morpheus as another lemma's accusative); the iota is the lemma's whether Swete writes it ι or ει, and a noun in -σσα or -ττα has -ης in the genitive, so its -ας is the plural alone
+  {
+    const spelled = (b: string): string => b.replaceAll('ει', 'ι');
+    for (const c of [...out]) {
+      const pure = /[ιερ]α$/.test(bareOf(c.lemma));
+      if (c.hidden || isCapital(c.lemma) || !/ασ$/.test(letters) || !/α$/.test(bareOf(c.lemma)) || spelled(letters.slice(0, -2)) !== spelled(bareOf(c.lemma).slice(0, -1))) continue;
+      const other = c.morph === 'N-GSF' ? 'N-APF' : c.morph === 'N-APF' && pure ? 'N-GSF' : undefined;
+      if (other && !owned(c.lemma, other)) out.push(beside(c.lemma, other, VIA_GENITIVE_ACCUSATIVE));
+    }
   }
   if (parser) {
     const verb = /^(.{2,})ι(οντ\p{L}*|ουσ\p{L}*)$/u.exec(letters);

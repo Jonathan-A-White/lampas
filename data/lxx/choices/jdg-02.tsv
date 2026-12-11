@@ -543,7 +543,7 @@ Jdg.7:15#22	N-GSM	Ἰσραήλ		0.80
 Jdg.7:15#25	V-2AAM-2P	ἀνίστημι		0.80	
 Jdg.7:15#34	N-GSM	Μαδιάν		0.80	
 Jdg.7:16#14	A-GPM	πᾶς		0.80	
-Jdg.7:16#16	N-APF	ὑδρία	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jdg.7:16#16	N-APF	ὑδρία		0.80	
 Jdg.7:16#17	A-APF	κενός		0.80	
 Jdg.7:17#6	P-1GS	ἐγώ		0.80	
 Jdg.7:17#14	V-PNI-1S	εἰσπορεύομαι		0.80	
@@ -556,10 +556,10 @@ Jdg.7:18#25	N-DSM	Γεδεών		0.80
 Jdg.7:19#3	N-NSM	Γεδεών		0.80	
 Jdg.7:19#7	N-NPM	ἀνήρ		0.80	
 Jdg.7:19#10	P-GSM	αὐτός		0.80	
-Jdg.7:19#33	N-APF	ὑδρία	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jdg.7:19#33	N-APF	ὑδρία		0.80	
 Jdg.7:19#38	P-GPM	αὐτός		0.80	
 Jdg.7:20#10	V-AAI-3P	συντρίβω		0.80	
-Jdg.7:20#12	N-APF	ὑδρία	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jdg.7:20#12	N-APF	ὑδρία		0.80	
 Jdg.7:20#18	P-GPM	αὐτός		0.80	
 Jdg.7:20#25	P-GPM	αὐτός		0.80	
 Jdg.7:20#36	T-DSM	ὁ		0.80	

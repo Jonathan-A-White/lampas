@@ -796,10 +796,19 @@ describe('the twin-reading guard: a form offered one reading of a pair is offere
         { ref: '2Ki.15:14#3', listing: () => listed('Μαναὴμ', [cand('Μαναήν', 'N-GSM', { support: 3, via: ['rule: μαναη-μ as μαναη-ν (3 lemmas)'] })], capital), wanted: ['Μαναήν N-GSM', 'Μαναήμ N-NSM'] },
       ],
     },
+    {
+      sighting: 'mw-u2w5klk.744',
+      rule: 'an indeclinable noun in the plural too (a form with a breathing, αἰλάμ, as the rules\' lemma without one), χερουβίμ in the genitive plural, and the accusative plural beside the genitive singular of a noun in -ας',
+      words: [
+        { ref: 'Eze.8:16#21', listing: () => listed('αἰλὰμ', [cand('αιλάμ', 'N-GSN', { via: ['rule: αιλαμ- as αιλαμ- (4 lemmas)'] }), cand('αιλάμ', 'N-NPN', { via: ['rule: αιλαμ- as αιλαμ- (3 lemmas)'] }), cand('αιλάμ', 'N-GPF', { via: ['rule: αιλαμ- as αιλαμ- (1 lemma)'] })]), wanted: ['αιλάμ N-GPN', 'αιλάμ N-DPN', 'αιλάμ N-GPF'] },
+        { ref: 'Eze.9:3#9', listing: () => listed('χερουβείν', [cand('χερουβίμ', 'N-NPN', { support: 1 }), cand('χερουβίμ', 'N-APN')]), wanted: ['χερουβίμ N-NPN', 'χερουβίμ N-GPN'] },
+        { ref: 'Jdg.7:16#16', listing: () => listed('ὑδρείας', [cand('ὑδρία', 'N-GSF', { support: 2, via: ['rule: υδρ-ειασ as υδρ-ια (2 lemmas)'] }), cand('ὑδρεία', 'N-APF', { source: 'morpheus' })]), wanted: ['ὑδρία N-GSF', 'ὑδρία N-APF'] },
+      ],
+    },
   ];
 
-  it('has a case for each of the six stories that fixed one such rule', () => {
-    expect(TWIN_CASES.map((c) => c.sighting)).toEqual(['mw-u2w5klk.380', 'mw-u2w5klk.419', 'mw-u2w5klk.470', 'mw-u2w5klk.510', 'mw-u2w5klk.515', 'mw-u2w5klk.787']);
+  it('has a case for each of the seven stories that fixed one such rule', () => {
+    expect(TWIN_CASES.map((c) => c.sighting)).toEqual(['mw-u2w5klk.380', 'mw-u2w5klk.419', 'mw-u2w5klk.470', 'mw-u2w5klk.510', 'mw-u2w5klk.515', 'mw-u2w5klk.787', 'mw-u2w5klk.744']);
   });
 
   it.each(TWIN_CASES)('$sighting lists both readings of each form: $rule', ({ words }) => {
