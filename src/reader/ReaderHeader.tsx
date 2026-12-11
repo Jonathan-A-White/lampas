@@ -113,6 +113,8 @@ export interface ReaderHeaderProps {
   inert: boolean;
   onPick(): void;
   onRead(): void;
+  /** the Menu's Split row: opens the sheet 'Beside <chapter>' over the Reader (Reader.tsx; mw-fnvjof.17.416) */
+  onSplit(): void;
   /** a long press on the switch's last button (Greek or Hebrew): flips the Septuagint setting and answers the words for the toast (src/reader/flipSeptuagint.ts); without it the button takes only a tap */
   onFlip?: () => Promise<string>;
 }
@@ -193,7 +195,7 @@ function titleRoom(size: string, unitEm: number, lastEm: number): string {
 
 // The room is the widest unit at the floor, as the switch's wrap under 390 px has it (the switch goes to a line of its own, mw-5r3p30.768); from 390 px up it is the widest unit at the smallest size, so a long name
 // shrinks before it drops the Menu to a row of its own (mw-fnvjof.17.79).
-export function ReaderHeader({ title, view, source = 'grc', weave, weaveShown, weaves = true, weaveOrder, chapterReading, reading, from, canRead, inert, onPick, onRead, onFlip }: ReaderHeaderProps) {
+export function ReaderHeader({ title, view, source = 'grc', weave, weaveShown, weaves = true, weaveOrder, chapterReading, reading, from, canRead, inert, onPick, onRead, onSplit, onFlip }: ReaderHeaderProps) {
   const headerButtons = chapterReading && !reading.onBar;
   // a long press on the title switches the book order (Settings > Reading > Book order) and says which is on now; a tap opens Choose a book as ever. Verse numbers are a setting of their own and stay (mw-fnvjof.17.385)
   const [toast, setToast] = useState<{ text: string; top: number } | null>(null);
@@ -256,7 +258,7 @@ export function ReaderHeader({ title, view, source = 'grc', weave, weaveShown, w
       {headerButtons ? <span className="flex-1" /> : null}
       {view ? <ViewSwitch view={view} weave={weave} weaveShown={weaveShown} weaves={weaves} weaveOrder={weaveOrder} source={source} onFlip={onFlip} /> : null}
       {canRead ? <ReadFromButton from={from} reading={reading} onRead={onRead} /> : null}
-      <ReaderMenu />
+      <ReaderMenu onSplit={onSplit} />
       {toast ? (
         <p role="status" style={{ top: toast.top + 8 }} className="pointer-events-none fixed inset-x-3 z-20 rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg shadow-lg">
           {toast.text}

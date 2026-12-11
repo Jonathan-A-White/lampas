@@ -1,6 +1,7 @@
 // src/reader/ReaderMenu.tsx — the Reader header's Menu (mw-5r3p30.754, his words of 2026-11-03: "the three lines for the menu, you could choose tools or settings under that"). A three-line button, where the
-// gear was, opens a small menu of two rows, Tools and Settings, each an icon beside its word, the same size and style (the wrench beside Tools, the gear beside Settings). A tap outside, Escape and the phone's
-// Back close it (useSheetBack, as a sheet); a row closes it and opens its screen, so Back from that screen returns to the Reader.
+// gear was, opens a small menu of three rows, Split, Tools and Settings, each an icon beside its word, the same size and style (the split page beside Split, the wrench beside Tools, the gear beside Settings). A tap outside,
+// Escape and the phone's Back close it (useSheetBack, as a sheet); Tools and Settings close it and open their screen, so Back from that screen returns to the Reader. Split (mw-fnvjof.17.416, docs/reach-timeline-split.md
+// 'Should Split be in Tools?': no, a row here) closes it and opens the sheet 'Beside <chapter>' over the Reader (the Reader's `onSplit`), so Back from the sheet shows the Reader with no menu.
 import { useState, type ReactNode } from 'react';
 import { navigate } from '../nav/route';
 import { useNoDoor } from '../tutor/door';
@@ -35,6 +36,16 @@ function WrenchIcon() {
   );
 }
 
+function SplitIcon() {
+  return (
+    <svg {...ICON}>
+      <rect x="4" y="4" width="16" height="16" rx="2.5" />
+      <path d="M4 12h16" />
+      <path d="M5 13.2h14v4.3a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 17.5Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 function Row({ icon, label, onGo, first }: { icon: ReactNode; label: string; onGo: () => void; first?: boolean }) {
   return (
     <button
@@ -50,7 +61,7 @@ function Row({ icon, label, onGo, first }: { icon: ReactNode; label: string; onG
   );
 }
 
-function MenuPanel({ onClose }: { onClose: () => void }) {
+function MenuPanel({ onClose, onSplit }: { onClose: () => void; onSplit: () => void }) {
   useSheetBack(onClose);
   useEscapeToClose(onClose);
   useNoDoor(); // keeps no door (mw-5r3p30.1124): a menu of buttons, nothing on it to ask about
@@ -58,19 +69,24 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
   const go = (route: 'tools' | 'settings') => () => {
     leaveSheetsThen(() => navigate(route));
   };
+  // Split stays on the Reader: the menu closes and, once its entry has gone, the sheet opens (its own entry is then the one Back takes off, leaving nothing behind it)
+  const split = () => {
+    leaveSheetsThen(onSplit);
+  };
   return (
     <>
       <div data-testid="menu-backdrop" aria-hidden="true" onClick={onClose} className="fixed inset-0 z-30" />
       <div role="menu" aria-label="Menu" className="absolute right-0 top-full z-40 mt-1 w-48 overflow-hidden rounded-xl border border-line bg-surface py-1 shadow-lg">
-        <Row first icon={<WrenchIcon />} label="Tools" onGo={go('tools')} />
+        <Row first icon={<SplitIcon />} label="Split" onGo={split} />
+        <Row icon={<WrenchIcon />} label="Tools" onGo={go('tools')} />
         <Row icon={<GearIcon />} label="Settings" onGo={go('settings')} />
       </div>
     </>
   );
 }
 
-/** The button that stood as the gear: three lines, labelled Menu, 48 px square. */
-export function ReaderMenu() {
+/** The button that stood as the gear: three lines, labelled Menu, 48 px square. `onSplit` opens the sheet 'Beside <chapter>' (Reader.tsx). */
+export function ReaderMenu({ onSplit }: { onSplit: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative shrink-0">
@@ -84,7 +100,7 @@ export function ReaderMenu() {
       >
         <MenuIcon />
       </button>
-      {open ? <MenuPanel onClose={() => setOpen(false)} /> : null}
+      {open ? <MenuPanel onClose={() => setOpen(false)} onSplit={onSplit} /> : null}
     </div>
   );
 }

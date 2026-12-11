@@ -720,7 +720,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   };
   const swapText = (key: Parameters<typeof openSplitWithText>[0]) => {
     setChoosing(false);
-    if (key === dockText) return;
+    if (splitOn && key === dockText) return;
     resumeAt.current = dockBody ? topVerse(dockBody, '[data-dock-verse]', (el) => (el.dataset.dockVerse ? Number(el.dataset.dockVerse) : null)) : null;
     void openSplitWithText(key);
   };
@@ -764,6 +764,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         inert={viewUnit !== undefined}
         onPick={() => setPicking(true)}
         onRead={() => readFrom(selected ?? 1, true)}
+        onSplit={() => setChoosing(true)}
         onFlip={flipText}
       />
       {septuagint && !chapterReading ? (
@@ -1052,8 +1053,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           book={dockBook}
           chapter={dockChapter}
           title={apart ? `${dockBookName} ${dockChapter}` : TITLE}
-          current={dockText}
-          timeline={dockTimeline}
+          current={splitOn ? dockText : null}
+          timeline={splitOn && dockTimeline}
           map={!dockTimeline && dockText === null && split.open}
           onClose={() => setChoosing(false)}
           onChoose={swapText}

@@ -12,7 +12,7 @@ import { ROWS, writeSetting } from '../../tests/support/settings';
 import { seedHisWords } from '../../tests/support/his-words';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { stubSpeech } from '../../tests/support/fake-speech';
-import { openSettings, openTools, findMenuButton, findToolsHeading, findSettingsHeading } from '../../tests/unit/openSettings';
+import { openSettings, openSplit, openTools, findMenuButton, findToolsHeading, findSettingsHeading } from '../../tests/unit/openSettings';
 import { closeDatabase } from './close-database';
 
 const user = userEvent.setup();
@@ -50,20 +50,45 @@ const toolButton = async (tool: string) => within(await toolsList()).findByRole(
 const feature = await loadFeature('features/tools.feature');
 
 describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
-  Scenario('The Menu holds Tools and Settings, each with an icon, and Back closes it', ({ Given, When, Then, And }) => {
+  Scenario('The Menu holds Split, Tools and Settings, each with an icon, and Back closes it', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on Romans 8', () => openReader(false));
     When('he opens the Menu', async () => {
       await user.click(await findMenuButton());
     });
-    Then('the Menu has the rows "Tools" and "Settings", each with an icon', async () => {
+    Then('the Menu has the rows "Split", "Tools" and "Settings", each with an icon', async () => {
       const rows = within(await screen.findByRole('menu', { name: 'Menu' })).getAllByRole('menuitem');
-      expect(rows.map((r) => r.textContent)).toEqual(['Tools', 'Settings']);
+      expect(rows.map((r) => r.textContent)).toEqual(['Split', 'Tools', 'Settings']);
       for (const row of rows) expect(row.querySelector('svg'), row.textContent ?? '').not.toBeNull();
     });
     When("he taps the phone's Back", async () => {
       window.history.back();
     });
     Then('the Menu is closed', async () => {
+      await waitFor(() => expect(menu()).toBeNull());
+    });
+    And('the reader is shown', () => {
+      expect(screen.getByRole('heading', { name: 'Romans 8', level: 1 })).toBeVisible();
+    });
+  });
+
+  Scenario('Split in the Menu opens the sheet Beside Romans 8, and Back shows the reader', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => openReader(false));
+    When("he opens Split from the reader's Menu", async () => {
+      await openSplit(user);
+    });
+    Then('the sheet {string} is shown', async (_, name: string) => {
+      expect(await screen.findByRole('dialog', { name })).toBeVisible();
+    });
+    And('the Menu is closed', async () => {
+      await waitFor(() => expect(menu()).toBeNull());
+    });
+    When("he taps the phone's Back", async () => {
+      window.history.back();
+    });
+    Then('the sheet {string} is not shown', async (_, name: string) => {
+      await waitFor(() => expect(screen.queryByRole('dialog', { name })).toBeNull());
+    });
+    And('no Menu is shown', async () => {
       await waitFor(() => expect(menu()).toBeNull());
     });
     And('the reader is shown', () => {

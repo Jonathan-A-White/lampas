@@ -34,7 +34,7 @@ export const queryMenuButton = (): HTMLElement | null => screen.queryByRole('but
 export const findToolsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', { name: 'Tools', level: 1 });
 
 /** Taps the Menu (waiting for it) and then its row `name`. */
-async function chooseFromMenu(user: UserEvent, name: 'Settings' | 'Tools', where: Scope): Promise<void> {
+async function chooseFromMenu(user: UserEvent, name: 'Split' | 'Settings' | 'Tools', where: Scope): Promise<void> {
   await user.click(await findMenuButton(where));
   // inside `where`: given the Reader's header the menu panel is looked for there alone, not through the chapter behind it (mw-indx1x6.38)
   await user.click(await where.findByRole('menuitem', { name }));
@@ -45,6 +45,9 @@ export async function openSettings(user: UserEvent, where: Scope = screen): Prom
   await chooseFromMenu(user, 'Settings', where);
   return findSettingsHeading();
 }
+
+/** Taps the Menu's Split row: the menu closes and the sheet 'Beside <chapter>' opens (the caller waits for it). */
+export const openSplit = (user: UserEvent, where: Scope = screen): Promise<void> => chooseFromMenu(user, 'Split', where);
 
 /** Opens Tools through the Menu and waits for the Tools heading, which it returns. */
 export async function openTools(user: UserEvent, where: Scope = screen): Promise<HTMLElement> {

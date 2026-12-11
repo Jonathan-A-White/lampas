@@ -1,14 +1,24 @@
 Feature: Tools
-  The Reader's header has a Menu (three lines) where the gear was. It opens a small menu of two rows, Tools and Settings, each an icon beside its word.
+  The Reader's header has a Menu (three lines) where the gear was. It opens a small menu of three rows, Split, Tools and Settings, each an icon beside its word. Split (mw-fnvjof.17.416) opens the sheet 'Beside <chapter>' over the Reader.
   Tools (mw-5r3p30.754) holds what works on the Bible without being the Bible: Your Logos library, Verse lists, Memorize, Paradigms, Words and Review.
   They left Settings; each opens the screen it always opened and Back returns to Tools. The Settings search still finds them, 'in Tools'.
 
-  Scenario: The Menu holds Tools and Settings, each with an icon, and Back closes it
+  Scenario: The Menu holds Split, Tools and Settings, each with an icon, and Back closes it
     Given Lampas is opened on Romans 8
     When he opens the Menu
-    Then the Menu has the rows "Tools" and "Settings", each with an icon
+    Then the Menu has the rows "Split", "Tools" and "Settings", each with an icon
     When he taps the phone's Back
     Then the Menu is closed
+    And the reader is shown
+
+  Scenario: Split in the Menu opens the sheet Beside Romans 8, and Back shows the reader
+    Given Lampas is opened on Romans 8
+    When he opens Split from the reader's Menu
+    Then the sheet "Beside Romans 8" is shown
+    And the Menu is closed
+    When he taps the phone's Back
+    Then the sheet "Beside Romans 8" is not shown
+    And no Menu is shown
     And the reader is shown
 
   Scenario: Settings in the Menu opens Settings
