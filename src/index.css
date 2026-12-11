@@ -617,6 +617,7 @@ textarea,
   }
 }
 .place-inner {
+  position: relative;
   min-height: 0;
   overflow: hidden;
 }
@@ -659,6 +660,35 @@ textarea,
 /* The lowest row on the screen keeps the floor of a three-button navigation bar under it (mw-5r3p30.473, --lp-bar-inset). */
 .place-line[data-floor] {
   padding-bottom: calc(0.25rem + var(--lp-bar-inset));
+}
+/* The dock's door at the Hand's end of the place line (src/reader/split/DockDoor.tsx, mw-fnvjof.17.414): the row's own height (22 px; 70 px where the installed app keeps its floor under it) and 48 px wide, never reaching
+ * above the row, because with Turn pages every point of the text's outer thirds turns the page. Its 16 px picture stands 32 px from the glass's side (24 or more: clear of the round corner and Android's back swipe), at
+ * the line's own colour and weight so the foot stays one quiet line; pressed it takes the accent (3:1 or more against every theme's page, tests/unit/place-line-contrast.test.ts). */
+.dock-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 3rem;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0.1875rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--lp-muted, currentColor);
+  opacity: 0.9;
+  touch-action: manipulation;
+  user-select: none;
+}
+.dock-door[data-hand='right'] {
+  right: 1rem;
+}
+.dock-door[data-hand='left'] {
+  left: 1rem;
+}
+.dock-door[aria-pressed='true'] {
+  color: var(--lp-accent, currentColor);
+  opacity: 1;
 }
 /* The Reader's controls for what is otherwise a gesture (src/ReaderControls.tsx): laid out as a row at the top of the screen but clipped to one pixel of height
  * until focus is inside, so the buttons keep their real size and place (a screen reader finds them; nothing is squeezed) and only the clip hides them. */

@@ -17,14 +17,16 @@
 //
 // A tap on the line opens the whole chapter in the view a section heading opens (`onOpen`, mw-5r3p30.699). The line is then a button with the row's own
 // type, padding and place, so it is no bigger than it was; an underline is all that says it can be tapped, as a heading's active tint does.
+// `door` is the dock's door (src/reader/split/DockDoor.tsx, mw-fnvjof.17.414): a button at the Hand's end of the row, drawn over the row's end and no taller than the row, so it changes neither the row's height nor
+// where the line's words stand, and takes no pixel of the text's box above it.
 // A hold on it copies the whole chapter (`onCopy`, src/copy/useCopyHold.ts, useLongPress). Its tap area is 44 px tall (--lp-tap, mw-5r3p30.703), a hit box that paints nothing and reaches above the row, so the row is not clipped once it has slid in.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { NO_SELECT, useLongPress } from './ui/longPress';
 
 /** How long the row takes to slide: `.place-box` in src/index.css. */
 const SLIDE_MS = 200;
 
-export function PlaceLine({ title, at, visible = true, floor = false, room, onOpen, onCopy }: { title: string; at: string; visible?: boolean; floor?: boolean; room?: string; onOpen?: () => void; onCopy?: () => void }) {
+export function PlaceLine({ title, at, visible = true, floor = false, room, door, onOpen, onCopy }: { title: string; at: string; visible?: boolean; floor?: boolean; room?: string; door?: ReactNode; onOpen?: () => void; onCopy?: () => void }) {
   const press = useLongPress(() => onOpen?.(), () => onCopy?.());
   // `drawn`: in the page, from the moment it is wanted until it has slid out. A row wanted while the page is up slides in (`slides`, a CSS animation that
   // starts with the bars' own slide, so the box never grows past its end); one drawn with the Reader is at full height from the start.
@@ -61,6 +63,7 @@ export function PlaceLine({ title, at, visible = true, floor = false, room, onOp
             {title} · {at}
           </p>
         )}
+        {door}
       </div>
     </div>
   );

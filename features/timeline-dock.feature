@@ -69,3 +69,14 @@ Feature: The timeline in the Reader's split
     Given the Timeline is docked beside "3 John 1"
     Then the dock's name is "No dates for 3 John"
     And the strip stands on "4004 BC to AD 100"
+
+  Scenario: Closed with the timeline held, the door on the chapter line brings it back
+    Given the Timeline is docked beside "Isaiah 1"
+    Then the door "Split" at the foot is pressed
+    When he presses "Close"
+    Then the dock is closed
+    And the door "Split" at the foot is not pressed
+    When he presses the door "Split" at the foot
+    Then the dock's row reads "Timeline", "Whole Bible" and "Close"
+    And the door "Split" at the foot is pressed
+    And the strip stands on "778 to 678 BC, Isaiah 1"

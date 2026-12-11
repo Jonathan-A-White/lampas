@@ -88,6 +88,12 @@ the chapter (a map), with the current one ticked. So a second text changes witho
 
 Not Back, not Escape: the split is a layout, not a sheet on top of one (decision D3). Not the chooser: it has no 'Close the split' row, because Close is already on the row.
 
+**Opening it again: the dock's door** (mw-fnvjof.17.414, docs/reach-timeline-split.md 'The way in: the dock's door at the foot'). `Close` leaves the dock's settings as they were (`readerSplit` `off`; `splitTimeline`, `splitText`, `splitMap` and
+`splitSize` kept), so the Reader's foot row now holds a button, `Split` (`src/reader/split/DockDoor.tsx`), at the Hand's end of the chapter line. Open, it is pressed and a tap closes the dock as `Close` does, with the
+passage's top verse unchanged. Closed, a tap opens the dock with what it held, at the size it had and with no sheet: the timeline while `splitTimeline` is `on`, else the text, else the map (one pure function of the kept
+settings, `dockDoorOpens` in `splitSettings.ts`). A phone that has docked nothing gets the sheet `Beside Isaiah 8`, as the Verse view's `Split` gives it. The button is as tall as the foot row (22 px) and 48 px wide, never
+over the text's box, and it is there with the bars away, with Turn pages and with Hand left (at the left end); a sheet over the Reader makes it inert and the Verse view hides the row. Still not Back: the door is a button, not a step.
+
 ## The divider
 
 The handle row is the divider: 44 px tall, the pill in the middle (the sheets' own `h-1.5 w-10 rounded-full bg-line`), the dock's name at the left (a button:
