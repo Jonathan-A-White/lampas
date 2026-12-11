@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lampas: cross-references (mockups)</title>
+<style>
+  /* Static mockups for docs/design/cross-references.md (mw-fnvjof.17.425). No app code, no script. The colours are src/index.css's light and dark tokens, copied by hand. */
+  :root { --fg: #111827; --muted: #525c70; --line: #dde2ec; --surface: #ffffff; --bg: #eef1f6; --accent: #8a5706; --accent-fg: #ffffff; --wash: rgba(138, 87, 6, 0.16); }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e7ebf3; --muted: #9aa5ba; --line: #232c40; --surface: #111725; --bg: #0a0e18; --accent: #f2b544; --accent-fg: #1a1204; --wash: rgba(242, 181, 68, 0.22); } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { padding: 12px 12px calc(32px + env(safe-area-inset-bottom)); max-width: 430px; margin: 0 auto; }
+  h1 { font-size: 1.3rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.05rem; margin: 28px 0 4px; }
+  p.lead, p.note { color: var(--muted); margin: 4px 0 10px; font-size: 0.95rem; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  nav.toc a { color: var(--accent); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 12px; text-decoration: none; font-size: 0.9rem; }
+
+  /* one phone */
+  .phone { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; height: 640px; display: flex; flex-direction: column; }
+  .phone.short { height: auto; }
+  .head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .head .title { font-weight: 600; font-size: 1.05rem; flex: 1; }
+  .switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 0.85rem; }
+  .switch span { padding: 6px 9px; color: var(--muted); }
+  .switch span.on { background: var(--accent); color: var(--accent-fg); }
+  .head .title { white-space: nowrap; }
+  .head.tight { gap: 4px; }
+  .head.tight .title { font-size: 0.92rem; }
+  .head.tight .switch { font-size: 0.78rem; }
+  .head.tight .switch span { padding: 6px 6px; }
+  .head.tight .icon { width: 30px; }
+  .icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--muted); font-size: 1.1rem; }
+  .chips { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 8px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+  .chip { display: inline-flex; align-items: center; gap: 3px; height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; color: var(--fg); background: var(--surface); }
+  .chip.dim { color: var(--muted); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .chip.back { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .chip sup { font-size: 0.8em; font-weight: 700; line-height: 0; position: relative; top: -0.25em; }
+  .text { flex: 1; overflow: hidden; padding: 10px 16px 0; font: 20px/1.55 Literata, Georgia, "Times New Roman", serif; }
+  .text p { margin: 0 0 10px; }
+  .text .heading { font: 600 0.8em/1.3 system-ui, sans-serif; color: var(--muted); margin: 4px 0 6px; }
+  .vn { font: 600 0.62em/0 system-ui, sans-serif; color: var(--muted); vertical-align: super; margin-right: 2px; }
+  /* the letter: raised, accent, sans, about 0.7 of the text; its box adds no height to the line */
+  .x { font: 700 0.68em/0 system-ui, sans-serif; color: var(--accent); vertical-align: super; padding: 0 1px; }
+  .x.open { background: var(--accent); color: var(--accent-fg); border-radius: 5px; padding: 1px 4px; }
+  .wash { background: var(--wash); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .variant { background-image: radial-gradient(circle, var(--accent) 1px, transparent 1.2px); background-size: 4px 2px; background-repeat: repeat-x; background-position: 0 100%; }
+  .brace { font: 0.8em/1 system-ui, sans-serif; color: var(--muted); }
+  .wit { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 5px; padding: 0 4px; font-size: 0.8em; }
+  .foot { display: flex; justify-content: space-between; align-items: center; padding: 4px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+
+  /* the sheet */
+  .scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.18); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 6px 14px 12px; box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18); }
+  .pill { width: 40px; height: 6px; border-radius: 999px; background: var(--line); margin: 2px auto 4px; }
+  .row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  .row h3 { margin: 0; font-size: 1.05rem; }
+  .row .close { color: var(--muted); }
+  .group { border-top: 1px solid var(--line); padding: 8px 0; }
+  .group .phrase { display: flex; gap: 8px; align-items: baseline; }
+  .group .letter { font-weight: 700; color: var(--accent); min-width: 1em; }
+  .group.open .letter { background: var(--accent); color: var(--accent-fg); border-radius: 5px; padding: 0 5px; }
+  .group .words { flex: 1; font: 1rem/1.35 Literata, Georgia, serif; }
+  .group.closed .words { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+  .group .count { color: var(--muted); font-size: 0.9rem; }
+  .refs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .ref { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--accent); font-size: 0.95rem; background: var(--surface); }
+  .ref.picked { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .ref.more { color: var(--muted); border-style: dashed; }
+  .credit { color: var(--muted); font-size: 0.78rem; margin-top: 8px; }
+
+  /* the card (the app's own reference card) */
+  .card { position: absolute; left: 12px; right: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); padding: 4px 14px 10px; }
+  .card .body { font: 19px/1.45 Literata, Georgia, serif; padding: 2px 0 8px; }
+  .card .whose { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 8px; }
+  .card .acts { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); font-size: 1rem; }
+  .btn.go { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+
+  /* settings */
+  .settings { padding: 4px 14px 14px; }
+  .settings h4 { margin: 14px 0 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .setrow { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .setrow .label { font-weight: 600; }
+  .setrow .hint { color: var(--muted); font-size: 0.9rem; margin: 2px 0 8px; }
+  .choice { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; margin-right: 6px; }
+  .choice.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+  .states { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; padding: 12px 14px; }
+  .states span.say { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>Cross-references: mockups</h1>
+<p class="lead">For <code>docs/design/cross-references.md</code>. Drawn by hand to the app's sizes and colours; nothing here is app code. Ezra 3 in the Berean Standard Bible; the references are the real ones of the chosen data.</p>
+<nav class="toc" aria-label="Mockups">
+  <a href="#letters">1 The letters</a><a href="#list">2 The list</a><a href="#peek">3 The peek</a><a href="#back">4 Go and back</a><a href="#setting">5 The setting</a><a href="#switch">6 The quick switch</a><a href="#beside">7 Beside variants</a>
+</nav>
+
+<h2 id="letters">1 The letters in the text</h2>
+<p class="note">A raised letter in the accent colour before each phrase another passage bears on. Lettered again at each verse.</p>
+<div class="phone" role="img" aria-label="Ezra 3 with small raised letters before phrases">
+  <div class="head"><span class="title">Ezra 3</span><span class="switch"><span class="on">English</span><span>Hebrew</span></span><span class="icon">▶</span><span class="icon">≡</span></div>
+  <div class="chips"><span class="chip">Today · 2 of 6</span><span class="chip">New 2</span><span class="chip on"><sup>a</sup> Refs</span></div>
+  <div class="text">
+    <p><span class="vn">10</span>When the builders had <span class="x">a</span>laid the foundation of the temple of the LORD, the <span class="x">b</span>priests in their apparel with <span class="x">c</span>trumpets, and the Levites (the <span class="x">d</span>sons of Asaph) with cymbals, took their positions to praise the LORD, as <span class="x">e</span>David king of Israel had prescribed. <span class="vn">11</span>And they <span class="x">a</span>sang responsively with praise and thanksgiving to the LORD: “For <span class="x">b</span>He is good; for His loving devotion to Israel endures forever.” Then all the people gave a <span class="x">c</span>great shout of praise to the LORD, because the <span class="x">d</span>foundation of the house of the LORD had been laid.</p>
+    <p><span class="vn">12</span>But many of the <span class="x">a</span>older priests, Levites, and family heads who had seen the first temple <span class="x">b</span>wept loudly when they saw the <span class="x">c</span>foundation of this temple.</p>
+  </div>
+  <div class="foot"><span>Ezra 3 · 71%</span><span>Split</span></div>
+</div>
+
+<h2 id="list">2 The list</h2>
+<p class="note">A tap on <b>b</b> of verse 11. The letter is filled, its phrase is washed, and the sheet holds all four groups of the verse with the tapped one open.</p>
+<div class="phone" role="img" aria-label="The list of references for Ezra 3:11, in a sheet at the bottom">
+  <div class="head"><span class="title">Ezra 3</span><span class="switch"><span class="on">English</span><span>Hebrew</span></span><span class="icon">▶</span><span class="icon">≡</span></div>
+  <div class="chips"><span class="chip">Today · 2 of 6</span><span class="chip">New 2</span><span class="chip on"><sup>a</sup> Refs</span></div>
+  <div class="text">
+    <p><span class="vn">11</span>And they <span class="x">a</span>sang responsively with praise and thanksgiving to the LORD: “For <span class="x open">b</span><span class="wash">He is good; for His loving devotion to Israel endures forever</span>.” Then all the people gave a <span class="x">c</span>great shout of praise to the LORD…</p>
+  </div>
+  <div class="scrim"></div>
+  <div class="sheet">
+    <div class="pill"></div>
+    <div class="row"><h3>Ezra 3:11</h3><span class="close">Close</span></div>
+    <div class="group open">
+      <div class="phrase"><span class="letter">b</span><span class="words">“He is good; for His loving devotion to Israel endures forever”</span></div>
+      <div class="refs"><span class="ref">1 Chr 16:34</span><span class="ref">1 Chr 16:41</span><span class="ref">2 Chr 7:3</span><span class="ref">Ps 103:17</span><span class="ref">Ps 106:1</span><span class="ref">Ps 107:1</span><span class="ref">Ps 135:3</span><span class="ref">Ps 136:1-26</span><span class="ref">Ps 145:1-11</span><span class="ref">Jer 33:11</span><span class="ref">Luke 1:50</span></div>
+    </div>
+    <div class="group closed"><div class="phrase"><span class="letter">a</span><span class="words">“sang responsively”</span><span class="count">5</span></div></div>
+    <div class="group closed"><div class="phrase"><span class="letter">c</span><span class="words">“great shout of praise”</span><span class="count">8</span></div></div>
+    <div class="group closed"><div class="phrase"><span class="letter">d</span><span class="words">“foundation of the house of the LORD had been laid”</span><span class="count">2</span></div></div>
+    <div class="credit">Treasury of Scripture Knowledge · CrossReferences.org</div>
+  </div>
+</div>
+<p class="note">A group over 12 ends with a chip like this one: <span class="ref more">+ 44 more</span></p>
+
+<h2 id="peek">3 The peek</h2>
+<p class="note">A tap on <b>Ps 106:1</b>. The card is the one every reference in Lampas already opens, over the list. Close leaves the list as it was.</p>
+<div class="phone" role="img" aria-label="The reference card for Psalm 106:1 over the list">
+  <div class="head"><span class="title">Ezra 3</span><span class="switch"><span class="on">English</span><span>Hebrew</span></span><span class="icon">▶</span><span class="icon">≡</span></div>
+  <div class="chips"><span class="chip">Today · 2 of 6</span><span class="chip">New 2</span><span class="chip on"><sup>a</sup> Refs</span></div>
+  <div class="text">
+    <p><span class="vn">11</span>And they <span class="x">a</span>sang responsively with praise and thanksgiving to the LORD: “For <span class="x open">b</span><span class="wash">He is good; for His loving devotion to Israel endures forever</span>.”</p>
+  </div>
+  <div class="scrim"></div>
+  <div class="sheet">
+    <div class="pill"></div>
+    <div class="row"><h3>Ezra 3:11</h3><span class="close">Close</span></div>
+    <div class="group open">
+      <div class="phrase"><span class="letter">b</span><span class="words">“He is good; for His loving devotion to Israel endures forever”</span></div>
+      <div class="refs"><span class="ref">1 Chr 16:34</span><span class="ref">1 Chr 16:41</span><span class="ref">2 Chr 7:3</span><span class="ref">Ps 103:17</span><span class="ref picked">Ps 106:1</span><span class="ref">Ps 107:1</span><span class="ref">Ps 135:3</span><span class="ref">Ps 136:1-26</span><span class="ref">Ps 145:1-11</span><span class="ref">Jer 33:11</span><span class="ref">Luke 1:50</span></div>
+    </div>
+    <div class="group closed"><div class="phrase"><span class="letter">a</span><span class="words">“sang responsively”</span><span class="count">5</span></div></div>
+  </div>
+  <div class="card" style="top: 96px;">
+    <div class="row"><h3>Psalm 106:1</h3><span class="close">Close</span></div>
+    <div class="body">Hallelujah! Give thanks to the LORD, for He is good; His loving devotion endures forever.</div>
+    <div class="whose">Berean Standard Bible</div>
+    <div class="acts"><span class="btn">▶ Play</span><span class="btn go">Open ›</span></div>
+  </div>
+</div>
+
+<h2 id="back">4 Go there, and the way back</h2>
+<p class="note">After <b>Open ›</b>. The first chip names the verse he left; a tap on it, or the phone's Back, comes home to Ezra 3:11 with the list open on group b.</p>
+<div class="phone" role="img" aria-label="Psalm 106 in the Reader with a chip that goes back to Ezra 3:11">
+  <div class="head"><span class="title">Psalm 106</span><span class="switch"><span class="on">English</span><span>Hebrew</span></span><span class="icon">▶</span><span class="icon">≡</span></div>
+  <div class="chips"><span class="chip back">‹ Ezra 3:11</span><span class="chip">Today · 2 of 6</span><span class="chip on"><sup>a</sup> Refs</span></div>
+  <div class="text">
+    <p class="heading">Give Thanks to the LORD, for He Is Good</p>
+    <p><span class="vn">1</span><span class="x">a</span>Hallelujah! <span class="x">b</span>Give thanks to the LORD, for <span class="x">c</span>He is good; His loving devotion endures forever. <span class="vn">2</span>Who can <span class="x">a</span>describe the mighty acts of the LORD or fully <span class="x">b</span>proclaim His praise? <span class="vn">3</span>Blessed are those who uphold justice, who practice righteousness at all times.</p>
+  </div>
+  <div class="foot"><span>Psalm 106 · 0%</span><span>Split</span></div>
+</div>
+
+<h2 id="setting">5 The setting</h2>
+<p class="note">Settings &gt; Reading, a section after Variants. Off as it starts.</p>
+<div class="phone short" role="img" aria-label="The Cross-references row in Settings">
+  <div class="head"><span class="icon">‹</span><span class="title">Reading</span></div>
+  <div class="settings">
+    <h4>Variants</h4>
+    <div class="setrow"><div class="label">Variants</div><div class="hint">Whether the Reader shows where the manuscripts differ.</div><span class="choice on">Off</span><span class="choice">Those that change the English</span></div>
+    <h4>Cross-references</h4>
+    <div class="setrow"><div class="label">Cross-references</div><div class="hint">Small letters where other passages bear on a phrase.</div><span class="choice">Off</span><span class="choice on">On</span></div>
+  </div>
+</div>
+
+<h2 id="switch">6 The quick switch</h2>
+<p class="note">The chip in the Reader's row. One tap hides the letters, one tap shows them. With the setting Off there is no chip.</p>
+<div class="phone short" role="img" aria-label="The three states of the chip">
+  <div class="states">
+    <span class="chip on"><sup>a</sup> Refs</span><span class="say">On in Settings, letters shown</span>
+    <span class="chip dim"><sup>a</sup> Refs</span><span class="say">On in Settings, letters hidden by a tap</span>
+    <span class="say">(no chip)</span><span class="say">Off in Settings</span>
+  </div>
+</div>
+
+<h2 id="beside">7 Beside variants</h2>
+<p class="note">Both on. A letter stands before its phrase; a variant keeps its dotted line and its brace after the words. The two chips stand side by side.</p>
+<div class="phone short" role="img" aria-label="A verse with both a variant and cross-reference letters">
+  <div class="head tight"><span class="title">Revelation 3</span><span class="switch"><span class="on">English</span><span>Weave</span><span>Greek</span></span><span class="icon">▶</span><span class="icon">≡</span></div>
+  <div class="chips"><span class="chip">Today · 2 of 6</span><span class="chip on">⁑ 3</span><span class="chip on"><sup>a</sup> Refs</span></div>
+  <div class="text" style="padding-bottom: 12px;">
+    <p><span class="vn">2</span><span class="x">a</span>Wake up and <span class="x">b</span><span class="variant">strengthen</span> <span class="brace">{ keep <span class="wit">B</span> }</span> what remains, which is about to die; for I have found <span class="x">c</span>your deeds incomplete in the sight of My God.</p>
+  </div>
+</div>
+</body>
+</html>
