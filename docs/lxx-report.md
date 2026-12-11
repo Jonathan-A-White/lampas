@@ -35,11 +35,11 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.4% | 1.0 | 0.0% of 25 | 2 / 2 / 5 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.7% | 25.2% | 0 | 0.3% | 0.4 | 7.9% of 253 | 0 / 6 / 56 | all | SHIPPABLE |
 | 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.2% | 0.2 | 4.1% of 219 | 1 / 5 / 27 | all | SHIPPABLE |
-| 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 25.3% | 0 | 0.5% | 0.3 | 3.5% of 259 | 5 / 2 / 100 | all | SHIPPABLE |
+| 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 25.3% | 0 | 0.5% | 0.3 | 3.5% of 259 | 4 / 2 / 101 | all | SHIPPABLE |
 | 2 Kings (2Ki) | 18,618 | 65.7% | 3.6% | 5.9% | 24.8% | 0 | 0.6% | 0.1 | 6.5% of 231 | 0 / 6 / 99 | 1, 3-25 of 25 | SHIPPABLE |
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 32.8% | 0 | 0.6% | 0.2 | 2.7% of 262 | 0 / 10 / 79 | 1-15, 17-29 of 29 | SHIPPABLE |
 | 2 Chronicles (2Ch) | 21,059 | 65.3% | 3.8% | 6.6% | 24.2% | 0 | 0.4% | 0.5 | 3.1% of 255 | 2 / 5 / 73 | all | SHIPPABLE |
-| Ezra (Ezr) | 5,332 | 61.3% | 3.2% | 6.9% | 0.0% | 1,527 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1527 |
+| Ezra (Ezr) | 5,332 | 61.3% | 3.2% | 6.9% | 12.5% | 860 | 0.3% | 0.0 | — | 0 / 2 / 16 | 1-5 of 10 | NOT: pending: 860 |
 | Nehemiah (Neh) | 7,336 | 64.3% | 4.2% | 5.7% | 19.8% | 444 | 0.4% | 0.0 | — | 2 / 5 / 23 | 1-4, 6-7, 9-10 of 13 | NOT: pending: 444 |
 | Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 0.0% | 1,516 | 0.0% | 0.2 | — | 0 / 0 / 0 | none | NOT: pending: 1516 |
 | Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | 2.6% of 193 | 10 / 7 / 52 | all | SHIPPABLE |
@@ -65,6 +65,6 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 0.0% | 1,203 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1203 |
 | Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 0.0% | 340 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 340 |
 
-476,129 words in 39 books; 25 SHIPPABLE, 28 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
+476,129 words in 39 books; 25 SHIPPABLE, 29 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
 
 <!-- lxx-report:end -->
