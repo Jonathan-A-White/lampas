@@ -141,17 +141,17 @@ Isa.14:32#13	V-FPI-3P	σῴζω		0.80
 Isa.15:1#1	T-NSN	ὁ	unsure	0.50	model: unsure
 Isa.15:1#2	N-NSN	ῥῆμα	unsure	0.50	model: unsure
 Isa.15:1#3	T-NSN	ὁ	unsure	0.50	model: unsure
-Isa.15:1#6	N-GSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.15:1#6	N-GSF	Μωαβείτις		0.80	
 Isa.15:1#10	N-NSF	Μωαβεῖτις		0.80	
 Isa.15:1#14	T-NSN	ὁ		0.80	
 Isa.15:1#15	N-NSN	τεῖχος		0.80	
-Isa.15:1#17	N-GSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.15:1#17	N-GSF	Μωαβείτις		0.80	
 Isa.15:2#1	V-PPM-2P	λυπέω	unsure	0.50	model: unsure
 Isa.15:2#3	F-2APM	ἑαυτοῦ		0.80	
 Isa.15:2#7	N-NSM	Δηβών		0.80	
 Isa.15:2#8	ADV	οὗ		0.80	
 Isa.15:2#16	N-ASM	Ναβαύ	unsure	0.50	model: unsure
-Isa.15:2#18	N-GSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.15:2#18	N-GSF	Μωαβείτις		0.80	
 Isa.15:2#19	V-AAM-2P	ὀλολύζω		0.80	
 Isa.15:2#23	N-NSN	φαλάκρωμα		0.80	
 Isa.15:2#25	N-NPM	βραχίων		0.80	
@@ -164,9 +164,9 @@ Isa.15:4#5	N-NSM	Ἐλεαλή		0.80
 Isa.15:4#7	N-GSF	Ἰάσσα		0.80	
 Isa.15:4#11	P-GPM	αὐτός		0.80	
 Isa.15:4#13	D-ASN	οὗτος		0.80	
-Isa.15:4#17	N-GSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.15:4#17	N-GSF	Μωαβείτις		0.80	
 Isa.15:4#18	V-PAI-3S	βοάω		0.80	
-Isa.15:5#4	N-GSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.15:5#4	N-GSF	Μωαβείτις		0.80	
 Isa.15:5#5	V-PAI-3S	βοάω		0.80	
 Isa.15:5#9	N-GSM	Σήγωρ	unsure	0.50	model: unsure
 Isa.15:5#10	N-NSF	δάμαλις		0.80	
@@ -181,7 +181,7 @@ Isa.15:6#5	A-NSF	ἔρημος	unsure	0.50	model: unsure
 Isa.15:7#6	V-FAI-1S	ἐπάγω		0.80	
 Isa.15:8#5	T-ASN	ὁ		0.80	
 Isa.15:8#6	N-ASN	ὅριον		0.80	
-Isa.15:8#8	N-GSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.15:8#8	N-GSF	Μωαβείτις		0.80	
 Isa.15:8#12	N-NSM	ὀλολυγμός		0.80	
 Isa.15:8#17	T-GSN	ὁ		0.80	
 Isa.15:8#18	N-GSM	Αἰλείμ	unsure	0.50	model: unsure
@@ -225,7 +225,7 @@ Isa.16:6#5	N-NSM	ὑβριστής	unsure	0.50	model: unsure
 Isa.16:6#9	V-AAI-1S	ἐξαίρω		0.80	
 Isa.16:7#1	V-FAI-3S	ὀλολύζω		0.80	
 Isa.16:7#2	N-NSM	Μωάβ		0.80	
-Isa.16:7#6	N-DSF	Μωαβῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Isa.16:7#6	N-DSF	Μωαβείτις		0.80	
 Isa.16:7#8	V-FAI-3P	ὀλολύζω		0.80	
 Isa.16:7#9	T-DPM	ὁ		0.80	
 Isa.16:7#10	V-PAP-DPM	κατοικέω		0.80	

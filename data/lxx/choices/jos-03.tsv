@@ -186,10 +186,10 @@ Jos.13:11#10	N-GSM	Μαχατεί		0.80
 Jos.13:11#11	A-ASN	πᾶς		0.80	
 Jos.13:11#12	N-ASN	ὄρος		0.80	
 Jos.13:11#13	N-ASM	Ἁερμών	unsure	0.50	model: unsure
-Jos.13:11#17	N-ASF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.13:11#17	N-ASF	Βασανείτις		0.80	
 Jos.13:11#19	N-GSF	Ἀχά		0.80	
 Jos.13:12#4	N-GSM	Ὤγ		0.80	
-Jos.13:12#7	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.13:12#7	N-DSF	Βασανείτις		0.80	
 Jos.13:12#11	N-DSF	Ἐδράειν		0.80	
 Jos.13:12#14	N-DSF	Ἀσταρώθ		0.80	
 Jos.13:12#18	T-GPM	ὁ		0.80	
@@ -310,7 +310,7 @@ Jos.13:30#15	N-GSM	Ὤγ		0.80
 Jos.13:30#17	N-GSF	Βασάν		0.80	
 Jos.13:30#22	N-GSM	Ἰαείρ		0.80	
 Jos.13:30#23	R-NPF	ὅς, ἥ		0.80	
-Jos.13:30#27	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.13:30#27	N-DSF	Βασανείτις		0.80	
 Jos.13:30#29	N-APF	πόλις		0.80	
 Jos.13:31#2	T-ASN	ὁ		0.80	
 Jos.13:31#3	A-ASN	ἥμισυς		0.80	
@@ -319,7 +319,7 @@ Jos.13:31#11	N-DSF	Ἐδράειν		0.80
 Jos.13:31#12	N-APF	πόλις	unsure	0.50	model: unsure
 Jos.13:31#13	N-GSF	βασιλεία		0.80	
 Jos.13:31#14	N-GSM	Ὤγ		0.80	
-Jos.13:31#16	N-DSF	Βασανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.13:31#16	N-DSF	Βασανείτις		0.80	
 Jos.13:31#17	T-DPM	ὁ		0.80	
 Jos.13:31#18	N-GSM	Μαχείρ		0.80	
 Jos.13:31#20	N-GSM	Μανασσῆς		0.80	

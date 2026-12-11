@@ -242,7 +242,7 @@ Num.24:3#15	ADV	ἀληθινῶς		0.80
 Num.24:8#15	T-APN	ὁ		0.80	
 Num.24:10#20	V-RAI-1S	καλέω		0.80	
 Num.25:5#7	V-AAM-2P	ἀποκτείνω		0.80	
-Num.25:14#14	N-GSF	Μαδιανῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Num.25:14#14	N-GSF	Μαδιανείτις		0.80	
 Num.25:15#8	V-2RAP-DSF	πλήσσω		0.80	
 Num.25:15#10	N-NSF	θυγάτηρ		0.80	
 Num.25:17#5	V-AAM-2P	πατάσσω		0.80	

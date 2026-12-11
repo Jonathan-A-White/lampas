@@ -412,7 +412,7 @@ Deu.22:17#25	PREP	ἐναντίον		0.80
 Deu.22:19#2	V-FAI-3P	ζημιόω		0.80	
 Deu.22:19#14	N-ASN	ὄνομα		0.80	
 Deu.22:19#15	A-ASN	πονηρός		0.80	
-Deu.22:19#18	N-ASF	Ἰσραηλῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Deu.22:19#18	N-ASF	Ἰσραηλείτις		0.80	
 Deu.22:19#20	P-GSM	αὐτός		0.80	
 Deu.22:20#12	N-NPN	παρθένιον	unsure	0.50	model: unsure
 Deu.22:21#2	V-FAI-3P	ἐξάγω		0.80	

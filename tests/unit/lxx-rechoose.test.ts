@@ -109,9 +109,20 @@ describe('another spelling of the lemma (Σίν for Σείν)', () => {
     expect(spelt('Ἀβιγαία', 'Ἀβειγαία')).toBe(true);
   });
 
+  it('is a circumflex for the acute on the ι of a name in -ίτις or -ίτης (story mw-u2w5klk.806: Μωαβῖτις, Μωαβεῖτις for the listing\'s Μωαβείτις)', () => {
+    expect(spelt('Μωαβῖτις', 'Μωαβείτις')).toBe(true);
+    expect(spelt('Μωαβεῖτις', 'Μωαβείτις')).toBe(true);
+    expect(spelt('Μωαβῖτις', 'Μωαβεῖτις')).toBe(true);
+    expect(spelt('Ἀμμανῖτις', 'Ἀμμανείτις')).toBe(true);
+    expect(spelt('Γαλααδεῖτις', 'Γαλααδείτις')).toBe(true);
+    expect(spelt('Χανανῖτις', 'Χανανίτις')).toBe(true);
+    expect(spelt('Ἰσμαηλῖτης', 'Ἰσμαηλείτης')).toBe(true);
+  });
+
   it('is not another accent, a changed ending, a doubled letter or a name written in lower case', () => {
     expect(spelt('Ὠνάς', 'Ὠνᾶς')).toBe(false);
-    expect(spelt('Γαλααδεῖτις', 'Γαλααδείτις')).toBe(false);
+    expect(spelt('Γαλααδεῖτις', 'Γαλααδεῖτιν')).toBe(false);
+    expect(spelt('Μωαβῖτις', 'Μωάβιτις')).toBe(false);
     expect(spelt('Καρμήλιος', 'Καρμηλίος')).toBe(false);
     expect(spelt('ἥκω', 'ἵημι')).toBe(false);
     expect(spelt('Ἀμαληκίτης', 'Ἀμαληκείτος')).toBe(false);
@@ -138,6 +149,16 @@ describe('another spelling of the lemma (Σίν for Σείν)', () => {
     expect(got.text).toBe(text);
     expect(got.changed).toEqual([]);
     expect(got.spellings.map((s) => s.ref)).toEqual(['Gen.19:4#10', '1Sa.26:6#14']);
+  });
+
+  it('counts a circumflex row of a name in -ίτις as a spelling, and takes the listing\'s lemma when asked (story mw-u2w5klk.806)', () => {
+    const pend = pendingOf(word('1Ki.11:1#23', [cand('Μωαβείτις', 'N-APF')]), word('Rut.1:4#5', [cand('Μωαβείτις', 'N-APF')]));
+    const rows = file(`1Ki.11:1#23\tN-APF\tΜωαβῖτις\tguess\t0.40\t${NO_CANDIDATE}`, `Rut.1:4#5\tN-APF\tΜωαβεῖτις\tguess\t0.40\t${NO_CANDIDATE}`);
+    const plain = rechooseText(rows, pend);
+    expect(plain.text).toBe(rows);
+    expect(plain.spellings.map((s) => s.ref)).toEqual(['1Ki.11:1#23', 'Rut.1:4#5']);
+    const asked = rechooseText(rows, pend, { spellings: true });
+    expect(asked.text).toBe(file('1Ki.11:1#23\tN-APF\tΜωαβείτις\t\t0.80\t', 'Rut.1:4#5\tN-APF\tΜωαβείτις\t\t0.80\t'));
   });
 
   it('takes the listing\'s spelling when asked, and no other row', () => {

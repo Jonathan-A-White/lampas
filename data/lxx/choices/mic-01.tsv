@@ -608,8 +608,8 @@ Mic.7:14#15	A-DSN	μέσος		0.80
 Mic.7:14#16	T-GSM	ὁ		0.80	
 Mic.7:14#17	N-GSM	Κάρμηλος	guess	0.40	guess: the model answered with no candidates
 Mic.7:14#18	V-FMI-3P	νέμω	guess	0.40	guess: the model answered with no candidates
-Mic.7:14#20	N-ASF	Βασανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
-Mic.7:14#23	N-ASF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Mic.7:14#20	N-ASF	Βασανείτις		0.80	
+Mic.7:14#23	N-ASF	Γαλααδείτις		0.80	
 Mic.7:15#5	N-GSF	ἐξοδία		0.80	
 Mic.7:15#10	A-APN	θαυμαστός		0.80	
 Mic.7:16#2	N-NPN	ἔθνος		0.80	

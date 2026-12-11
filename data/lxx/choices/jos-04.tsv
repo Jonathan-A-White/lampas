@@ -77,8 +77,8 @@ Jos.17:1#15	A-DSM	πρωτότοκος		0.80
 Jos.17:1#16	N-GSM	Μανασσῆς		0.80	
 Jos.17:1#18	N-GSM	Γαλαάδ		0.80	
 Jos.17:1#21	N-NSM	πολεμιστής		0.80	
-Jos.17:1#25	N-DSF	Γαλααδεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
-Jos.17:1#29	N-DSF	Βασανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.17:1#25	N-DSF	Γαλααδείτις		0.80	
+Jos.17:1#29	N-DSF	Βασανείτις		0.80	
 Jos.17:2#5	N-GSM	Μανασσῆς		0.80	
 Jos.17:2#6	T-DPM	ὁ		0.80	
 Jos.17:2#7	A-DPM	λοιπός		0.80	
@@ -681,7 +681,7 @@ Jos.20:8#8	N-ASM	Βοσόρ		0.80
 Jos.20:8#18	N-GSM	Ῥουβήν		0.80	
 Jos.20:8#20	N-ASM	Ἀρημώθ		0.80	
 Jos.20:8#27	N-GSM	Γάδ		0.80	
-Jos.20:8#33	N-DSF	Βασανεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.20:8#33	N-DSF	Βασανείτις		0.80	
 Jos.20:8#37	N-GSM	Μανασσῆς		0.80	
 Jos.20:9#8	N-GSM	Ἰσραήλ		0.80	
 Jos.20:9#13	V-PNP-DSM	πρόσκειμαι		0.80	
