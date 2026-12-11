@@ -14,7 +14,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:2#32	N-GSM	Ἀκκαρών		0.80	
 2Ki.1:2#34	V-FMI-1S	ζάω		0.80	
 2Ki.1:2#44	P-GSM	αὐτός		0.80	
-2Ki.1:3#5	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:3#5	N-ASM	Ἡλίας		0.80	
 2Ki.1:3#7	N-ASM	Θεσβείτης		0.80	
 2Ki.1:3#15	N-GSM	Ὀχοζείας	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ki.1:3#24	T-ASN	ὁ		0.80	
@@ -25,7 +25,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:4#2	D-APN	ὅδε, ἥδε		0.80	
 2Ki.1:4#9	V-2AAI-2S	ἀναβαίνω		0.80	
 2Ki.1:4#17	V-FMI-2S	ἀποθνήσκω		0.80	
-2Ki.1:4#20	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:4#20	N-NSM	Ἡλίας		0.80	
 2Ki.1:5#2	V-2API-3P	ἐπιστρέφω		0.80	
 2Ki.1:5#11	I-NSN	τίς	unsure	0.50	model: unsure
 2Ki.1:6#15	V-2APM-2P	ἐπιστρέφω		0.80	
@@ -42,13 +42,13 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:8#6	A-NSM	δασύς		0.80	
 2Ki.1:8#10	V-RNP-NSM	περιζώννυμαι	unsure	0.50	model: unsure
 2Ki.1:8#13	P-GSM	αὐτός		0.80	
-2Ki.1:8#16	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:8#16	N-NSM	Ἡλίας		0.80	
 2Ki.1:8#18	N-NSM	Θεσβείτης		0.80	
 2Ki.1:9#5	N-ASM	πεντηκόνταρχος		0.80	
 2Ki.1:9#9	P-GSM	αὐτός		0.80	
-2Ki.1:9#16	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:9#16	N-NSM	Ἡλίας		0.80	
 2Ki.1:9#26	N-NSM	πεντηκόνταρχος		0.80	
-2Ki.1:10#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:10#3	N-NSM	Ἡλίας		0.80	
 2Ki.1:10#8	N-ASM	πεντηκόνταρχος		0.80	
 2Ki.1:10#15	N-NSN	πῦρ		0.80	
 2Ki.1:10#28	N-NSN	πῦρ		0.80	
@@ -58,7 +58,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:11#14	P-GSM	αὐτός		0.80	
 2Ki.1:11#18	N-NSM	πεντηκόνταρχος		0.80	
 2Ki.1:11#26	D-APN	ὅδε, ἥδε		0.80	
-2Ki.1:12#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:12#3	N-NSM	Ἡλίας		0.80	
 2Ki.1:12#15	N-NSN	πῦρ		0.80	
 2Ki.1:12#28	N-NSN	πῦρ		0.80	
 2Ki.1:12#38	P-GSM	αὐτός		0.80	
@@ -75,12 +75,12 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:13#48	D-GPM	οὗτος		0.80	
 2Ki.1:14#3	N-NSN	πῦρ		0.80	
 2Ki.1:14#16	V-AOM-3S	ἐντιμόομαι	unsure	0.50	model: unsure
-2Ki.1:15#6	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:15#6	N-ASM	Ἡλίας		0.80	
 2Ki.1:15#11	P-GSM	αὐτός		0.80	
 2Ki.1:15#16	P-GPM	αὐτός		0.80	
-2Ki.1:15#19	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:15#19	N-NSM	Ἡλίας		0.80	
 2Ki.1:15#23	P-GSM	αὐτός		0.80	
-2Ki.1:16#7	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:16#7	N-NSM	Ἡλίας		0.80	
 2Ki.1:16#8	D-APN	ὅδε, ἥδε		0.80	
 2Ki.1:16#11	I-NSN	τίς	unsure	0.50	model: unsure
 2Ki.1:16#20	N-GSM	Ἀκκαρών		0.80	
@@ -89,7 +89,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:17#4	T-ASN	ὁ		0.80	
 2Ki.1:17#5	N-ASN	ῥῆμα		0.80	
 2Ki.1:17#7	R-ASN	ὅς, ἥ		0.80	
-2Ki.1:17#9	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.1:17#9	N-NSM	Ἡλίας		0.80	
 2Ki.1:18#2	T-NPN	ὁ		0.80	
 2Ki.1:18#3	A-NPN	λοιπός		0.80	
 2Ki.1:18#6	N-GSM	Ὀχοζείας	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
@@ -117,12 +117,12 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.1:18#77	V-2AAI-3S	ἐξαμαρτάνω		0.80	
 2Ki.1:18#84	P-GPF	αὐτός		0.80	
 2Ki.1:18#92	N-GSM	Ἀχαάβ		0.80	
-2Ki.2:1#8	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:1#8	N-ASM	Ἡλίας		0.80	
 2Ki.2:1#10	N-DSM	συσσεισμός	guess	0.40	guess: the model answered with no candidates
-2Ki.2:1#17	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:1#17	N-NSM	Ἡλίας		0.80	
 2Ki.2:1#19	N-NSM	Ἐλεισαῖε		0.80	
 2Ki.2:1#21	N-GSF	Ἱεριχώ		0.80	
-2Ki.2:2#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:2#3	N-NSM	Ἡλίας		0.80	
 2Ki.2:2#5	N-ASM	Ἐλεισαῖε		0.80	
 2Ki.2:2#8	ADV	ἐνταῦθα		0.80	
 2Ki.2:2#16	N-GSM	Βαιθήλ		0.80	
@@ -135,7 +135,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.2:3#13	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 2Ki.2:3#25	ADV	ἀπάνωθεν		0.80	
 2Ki.2:3#33	V-PAM-2P	σιωπάω		0.80	
-2Ki.2:4#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:4#3	N-NSM	Ἡλίας		0.80	
 2Ki.2:4#5	N-ASM	Ἐλεισαῖε		0.80	
 2Ki.2:4#8	ADV	ἐνταῦθα		0.80	
 2Ki.2:4#14	N-ASF	Ἱεριχώ		0.80	
@@ -146,11 +146,11 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.2:5#11	N-ASM	Ἐλεισαῖε		0.80	
 2Ki.2:5#35	V-PAM-2P	σιωπάω		0.80	
 2Ki.2:6#3	P-DSM	αὐτός		0.80	
-2Ki.2:6#4	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:6#4	N-NSM	Ἡλίας		0.80	
 2Ki.2:6#18	N-NSM	Ἐλεισαῖε		0.80	
 2Ki.2:6#27	V-FAI-1S	ἐγκαταλείπω	unsure	0.50	model: unsure
 2Ki.2:7#3	N-NPM	ἀνήρ		0.80	
-2Ki.2:8#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:8#3	N-NSM	Ἡλίας		0.80	
 2Ki.2:8#6	P-GSM	αὐτός		0.80	
 2Ki.2:8#11	T-ASN	ὁ		0.80	
 2Ki.2:8#12	N-ASN	ὕδωρ, ὕδατος		0.80	
@@ -159,7 +159,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.2:8#16	N-NSN	ὕδωρ, ὕδατος		0.80	
 2Ki.2:8#17	ADV	ἔνθα		0.80	
 2Ki.2:8#19	ADV	ἔνθα		0.80	
-2Ki.2:9#8	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:9#8	N-NSM	Ἡλίας		0.80	
 2Ki.2:9#11	N-ASM	Ἐλεισαῖε		0.80	
 2Ki.2:9#12	I-ASN	τίς		0.80	
 2Ki.2:9#13	V-FAI-1S	ποιέω	unsure	0.50	model: unsure
@@ -167,7 +167,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.2:9#17	V-APN	ἀναλαμβάνω		0.80	
 2Ki.2:9#23	N-NSM	Ἐλεισαῖε		0.80	
 2Ki.2:9#26	A-NPN	διπλοῦς	unsure	0.50	model: unsure
-2Ki.2:10#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:10#3	N-NSM	Ἡλίας		0.80	
 2Ki.2:10#4	V-AAI-2S	σκληρύνω		0.80	
 2Ki.2:10#5	T-GSN	ὁ		0.80	
 2Ki.2:10#6	V-AMN	αἰτέω		0.80	
@@ -178,7 +178,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.2:11#10	N-NSN	ἅρμα		0.80	
 2Ki.2:11#18	A-ASN	μέσος		0.80	
 2Ki.2:11#19	A-GPM	ἀμφότερος		0.80	
-2Ki.2:11#22	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.2:11#22	N-NSM	Ἡλίας		0.80	
 2Ki.2:11#24	N-DSM	συσσεισμός	guess	0.40	guess: the model answered with no candidates
 2Ki.2:12#2	N-NSM	Ἐλεισαῖε		0.80	
 2Ki.2:12#3	V-IAI-3S	ὁράω		0.80	

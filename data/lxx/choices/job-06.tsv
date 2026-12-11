@@ -426,11 +426,11 @@ Job.42:17#45	N-ASF	Ἀράβισσα	guess	0.40	guess: the model answered with n
 Job.42:17#46	V-PAI-3S	γεννάω		0.80	
 Job.42:17#48	R-DSM	ὅς, ἥ		0.80	
 Job.42:17#49	N-NSN	ὄνομα		0.80	
-Job.42:17#50	N-NSM	Εννων	unsure	0.50	model: unsure
+Job.42:17#50	N-NSM	Ἐννών	unsure	0.50	model: unsure
 Job.42:17#56	N-GSM	Ζάρε		0.80	
 Job.42:17#58	T-GPM	ὁ		0.80	
 Job.42:17#59	N-GSM	Ἠσαῦ		0.80	
-Job.42:17#64	N-GSF	Βοσορρας		0.80	
+Job.42:17#64	N-GSF	Βοσόρρας		0.80	
 Job.42:17#68	A-ASM	πέμπτος		0.80	
 Job.42:17#70	N-GSM	Ἀβραάμ		0.80	
 Job.42:17#78	N-DSF	Ἐδώμ	unsure	0.50	model: unsure

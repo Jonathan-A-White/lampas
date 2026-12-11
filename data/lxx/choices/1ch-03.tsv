@@ -162,7 +162,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.7:24#4	T-DPM	ὁ		0.80	
 1Ch.7:24#5	A-DPM	κατάλοιπος		0.80	
 1Ch.7:24#8	N-ASF	Βαιθωρών		0.80	
-1Ch.7:24#16	N-GSM	Οζαν		0.80	
+1Ch.7:24#16	N-GSM	Ὀζάν		0.80	
 1Ch.7:24#17	N-NSF	Σεηρά		0.80	
 1Ch.7:25#2	N-NSM	Ῥάφη		0.80	
 1Ch.7:25#4	P-GSM	αὐτός		0.80	
@@ -382,8 +382,8 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.8:31#2	N-NSM	Δούρ		0.80	
 1Ch.8:31#5	P-GSM	αὐτός		0.80	
 1Ch.8:31#7	N-NSM	Ζάχουρ		0.80	
-1Ch.8:31#9	N-NSM	Μακαλωθ		0.80	
-1Ch.8:32#2	N-NSM	Μακαλωθ		0.80	
+1Ch.8:31#9	N-NSM	Μακαλώθ		0.80	
+1Ch.8:32#2	N-NSM	Μακαλώθ		0.80	
 1Ch.8:32#9	PREP	κατέναντι		0.80	
 1Ch.8:32#12	P-GPM	αὐτός		0.80	
 1Ch.8:32#15	N-DSF	Ἱερουσαλήμ		0.80	

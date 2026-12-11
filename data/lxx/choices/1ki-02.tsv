@@ -159,7 +159,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.4:6#2	N-NSM	Ἀχεί		0.80	
 1Ki.4:6#6	N-NSM	Ἐλιάκ		0.80	
 1Ki.4:6#10	N-NSM	Ἐλιάβ		0.80	
-1Ki.4:6#12	N-GSM	Σαφ		0.80	
+1Ki.4:6#12	N-GSM	Σάφ		0.80	
 1Ki.4:6#17	N-NSM	Ἀδωνειράμ		0.80	
 1Ki.4:6#19	N-GSM	Ἐφρά		0.80	
 1Ki.4:6#21	T-GPM	ὁ		0.80	
@@ -301,7 +301,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.4:32#3	N-NSM	Φαραώ		0.80	
 1Ki.4:32#7	V-2AMI-3S	προκαταλαμβάνω		0.80	
 1Ki.4:32#15	N-ASM	Χανανείτης		0.80	
-1Ki.4:32#19	N-DSM	Μεργαβ	unsure	0.50	model: unsure
+1Ki.4:32#19	N-DSM	Μεργάβ	unsure	0.50	model: unsure
 1Ki.4:32#23	N-NSM	Φαραώ		0.80	
 1Ki.4:32#26	P-GSM	αὐτός		0.80	
 1Ki.4:32#28	N-GSM	Σαλωμών		0.80	

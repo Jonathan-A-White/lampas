@@ -73,6 +73,7 @@
 //  22. the gaps of the Septuagint's names and of two nouns in -εύς (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763; `gapReadings`, called from `completeReadings`): χοεύς (TBESG's χοῦς N-M, the measure) and the -εῖς of a noun in -εύς in the nominative, vocative and accusative (ἱππεῖς); a mid-clause capital whose readings are all a rule's guess or Morpheus's (Μαναὴμ as Μαναήν, Σάμα as the island Σάμος, Ἀρά as the curse ἀρά) is also the name itself, in every case of both genders; a name only the listing's guess reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα) in the masculine too; Ἀχειμάας in the dative and accusative; an indeclinable name in one gender (Χαναάν the land) in the other.
 //  23. the misses of the listing in 2 Chronicles (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786; `missedReadings`, the end of `shapeReadings`, and `UNBREATHED_LEMMAS` in `madeUp`): χιλίαν is χίλιοι's feminine beside the noun χιλιάς; πράξεις of a noun in -ις is the nominative, vocative and accusative; Λευείας is Λευΐτης N-APM; συνιόντων is συνίημι's participle; Ἀσάφ is a name beside the king Ἀσά; ἀριήλ is the name Ἀριήλ and the common noun ἀριήλ, never the lemma with no breathing.
 //  24. the case and number slots the listing lacked (story mw-u2w5klk.744, a fold of .432, .435, .673, .674 and .675; the first, δεύτερος and χερουβίμ were fixed on main by .705 and the paradigm rules): a form with a breathing (αἰλάμ) is the same word as the rules' lemma written without one, so the indeclinable noun has its plural cases (`shapeReadings`' `unbreathed`); and the -ας of a first-declension feminine in -α is its genitive singular and its accusative plural, whichever spelling of the iota (ὑδρείας: `VIA_GENITIVE_ACCUSATIVE`, in `missedReadings`).
+//  25. a name and the common word its letters spell, and the cases of a name (story mw-u2w5klk.774, a fold of .466, .680 and .727; `nameVersusCommon`, last in `completeReadings`, and `madeUp`'s `ofName`): an indeclinable name's lemma TBESG writes with no accent (Εννων) takes the form's own (Ἐννών); a form in lower case leads with its lower-case lemmas (ἐραστῶν: ἐραστής before the name Ἔραστος) and has the common word under a name the rules read (τύραννος, εὐοδία, κυρία: `madeUp` no longer hides κυρία N-ASF beside the name Κυρία); a capital mid-clause leads with the names (Ἀμμών before ἄμμος); Elijah's Ἠλειού is Ἡλίας in every case.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1355,7 +1356,10 @@ export function completeReadings(
     const variants = variantReadings(judged.candidates, parser);
     const done = variants.length ? changed(judged, [...judged.candidates, ...variants]) : judged;
     // the readings the paradigm and the rest added to a name the rules guessed at (ᾄδω V-AMM-2S beside Ἀδαί) are as much a guess: only the name's own are listed
-    return guessedName ? { ...done, candidates: done.candidates.map((c) => (c.source === 'form' || c.hidden ? c : { ...c, hidden: true as const })) } : done;
+    const marked = guessedName ? { ...done, candidates: done.candidates.map((c) => (c.source === 'form' || c.hidden ? c : { ...c, hidden: true as const })) } : done;
+    // a name and the common word its letters spell, and a name's cases (story mw-u2w5klk.774): last, on the readings as they stand
+    const settled = nameVersusCommon(marked.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true);
+    return settled.added ? { ...marked, candidates: settled.candidates, notes: marked.notes.includes(NOTE_COMPLETED) ? marked.notes : [...marked.notes, NOTE_COMPLETED] } : { ...marked, candidates: settled.candidates };
   });
 }
 
@@ -1432,6 +1436,66 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
     if (other) for (const k of 'NGDAV') add(named, `N-${k}S${other}`, VIA_NAME_OTHER_GENDER, 'form');
   }
   return out;
+}
+
+export const VIA_COMMON_OF_NAME = 'a common word the name\'s letters also spell: the name\'s readings, in each case, under the lower-case lemma (a form in lower case is the common word\'s)';
+export const VIA_NAME_ONE_FORM = 'a name Swete writes with one form in every case (Ἠλειού for Ἡλίας): the lexicon\'s name in the cases its genitive reading lacks';
+
+const hasMark = (s: string): boolean => /[\u0300\u0301\u0342]/.test(s.normalize('NFD'));
+/** The form as a name's lemma: its grave an acute, and a breathing only on its first vowel (a diphthong's second letter bears it: Αἰτάν; Swete's Θἐκώ, Jos.15:59#13, has one on the ε: a misprint; a ρ may carry one inside a word). */
+const acuteForm = (s: string): string => {
+  const units = [...s.normalize('NFD').replaceAll('\u0300', '\u0301').matchAll(/(\p{L})([\u0300-\u036f]*)/gu)];
+  const diphthong = units.length > 1 && 'ιυ'.includes(units[1][1].toLowerCase()) && 'αεοηυ'.includes(units[0][1].toLowerCase());
+  return units
+    .map((m, k) => (k === 0 || (k === 1 && diphthong) || m[1].toLowerCase() === 'ρ' ? m[0] : `${m[1]}${m[2].replace(/[\u0313\u0314]/g, '')}`))
+    .join('')
+    .normalize('NFC');
+};
+
+/**
+ * THE rule for a name and the common word its letters spell, and for the cases a name is offered in (story mw-u2w5klk.774, a fold of .466, .680 and .727), run last on every pending word. `mid`: the word's capital is a name's
+ * (CompleteContext.capital); `lowerCase`: Swete also writes the form in lower case (a capital on it is then a clause's first word, not a name). What it does, and only what the word lacks:
+ *   - an indeclinable name's lemma, which TBESG writes with no accent (Εννων, G21444), takes the accent and breathing of the form that spells it (Ἐννών, Job.42:17#50), its grave an acute, where the form has an accent;
+ *   - a form in lower case is a common word's: a name the rules read under a capital lemma (Τύραννος, Εὐοδία, Κυρία, Ἔραστος) is also read under the lower-case lemma, in each parsing the name has from the rules or the New Testament (not the paradigm's), when a reading of the word already
+ *     has that lower-case lemma (τύραννος and εὐοδία from Morpheus, κυρία from the rules; a name with no common word among the readings is not given one), and the lower-case lemmas come before the capital ones, which keep their order
+ *     (ἐραστῶν: ἐραστής N-GPM (24) before the name Ἔραστος N-GPM (96), the count of lemmas that show the ending, Eze.23:9#8);
+ *   - a capital mid-clause that Swete writes in lower case nowhere is a name's: the capital lemmas come before the lower-case ones (Ἀμμών before ἄμμος, Eze.25:2#10; Ἡλίας before ἥλιος);
+ *   - a name Swete writes in -ειού or -ιού with the accent on the ου (Ἠλειού, Ἠλειοὺ: 85 words of 1 and 2 Kings) is one form in every case: a capital lemma in -ίας the rules read in the genitive (Ἡλίας N-GSM, i written ei) has its nominative, dative,
+ *     accusative and vocative (2Ki.1:3#5, 1:4#20). Another name of that ending (Βαναιού, Ἀβδειού) is the form-name rule's and every case already.
+ * The word's order and readings are otherwise as they were; the `added` readings come beside the others, the note only for them.
+ */
+export function nameVersusCommon(candidates: readonly WordCandidate[], form: string, mid: boolean, lowerCase: boolean): { candidates: WordCandidate[]; added: boolean } {
+  let out = [...candidates];
+  const letters = bareOf(form);
+  const capitalForm = isCapital(form);
+  // an indeclinable name's lemma with no accent takes the form's own
+  if (capitalForm && hasMark(form)) {
+    out = out.map((c) => (c.source === 'name' && isCapital(c.lemma) && !hasMark(c.lemma) && bareOf(c.lemma) === letters ? { ...c, lemma: acuteForm(form) } : c));
+  }
+  const live = (c: WordCandidate): boolean => !c.hidden && c.morph.startsWith('N-');
+  const added: WordCandidate[] = [];
+  const owns = (lemma: string, morph: string): boolean => out.some((c) => c.lemma === lemma && c.morph === morph) || added.some((c) => c.lemma === lemma && c.morph === morph);
+  if (!capitalForm) {
+    // the common word under the name's readings
+    for (const c of out) {
+      if (!live(c) || c.beside || !isCapital(c.lemma) || c.source === 'form' || c.source === 'name') continue;
+      const common = lowerFirst(c.lemma);
+      if (common !== c.lemma.normalize('NFC') && out.some((x) => !x.hidden && x.lemma === common && x.morph.startsWith('N-')) && !owns(common, c.morph)) added.push(beside(common, c.morph, VIA_COMMON_OF_NAME));
+    }
+  } else if (mid && !lowerCase && /ου$/.test(letters) && formNameLemma(form) !== undefined) {
+    // Elijah's one form in every case
+    const stem = letters.slice(0, -2).replaceAll('ει', 'ι');
+    for (const c of [...out]) {
+      if (!live(c) || c.morph !== 'N-GSM' || !isCapital(c.lemma) || c.source || !/ασ$/.test(bareOf(c.lemma)) || bareOf(c.lemma).slice(0, -2) !== stem) continue;
+      for (const k of 'NDAV') if (!owns(c.lemma, `N-${k}SM`)) added.push({ ...beside(c.lemma, `N-${k}SM`, VIA_NAME_ONE_FORM), source: 'form' });
+    }
+  }
+  out = [...out, ...added];
+  // the order: a form in lower case leads with the common words, a capital that is a name's with the names
+  const named = (c: WordCandidate): boolean => isCapital(c.lemma);
+  if (!capitalForm) out = [...out.filter((c) => !named(c)), ...out.filter(named)];
+  else if (mid && !lowerCase) out = [...out.filter(named), ...out.filter((c) => !named(c))];
+  return { candidates: out, added: added.length > 0 };
 }
 
 /**
@@ -1770,7 +1834,9 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
     const own = plain(c.lemma) === plain(form) && real.some((d) => !(bareOf(d.lemma) === bareOf(c.lemma) && isCapital(d.lemma) !== isCapital(c.lemma)) && sibling(c.lemma, d.lemma));
     // a name spelled with the same letters (Βλάστος beside βλαστός, story mw-u2w5klk.485) is a lemma of its own, not another ending of the stem
     const twin = real.some((d) => d.lemma !== c.lemma && !(bareOf(d.lemma) === bareOf(c.lemma) && isCapital(d.lemma) !== isCapital(c.lemma)) && sibling(c.lemma, d.lemma) && cngOf(d.morph) === cngOf(c.morph));
-    if (own || twin) hide.add(c);
+    // (a common word whose name of the same letters has the same parsing among the readings is that name's lower-case reading, not another ending of the stem: κυρία N-ASF beside Κυρία N-ASF and κύριος A-ASF, Pro.24:58#7; story mw-u2w5klk.774)
+    const ofName = cands.some((x) => !x.hidden && x.morph === c.morph && isCapital(x.lemma) && !x.source && lowerFirst(x.lemma) === c.lemma.normalize('NFC'));
+    if ((own || twin) && !ofName) hide.add(c);
   }
   // THE judge of an A- reading of a noun (story mw-u2w5klk.699, a fold of .695, .696 and .697): see `nounAsAdjective`
   for (const c of nounAsAdjective(cands, hide, parser)) hide.add(c);

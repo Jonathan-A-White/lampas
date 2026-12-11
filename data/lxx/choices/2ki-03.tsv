@@ -360,7 +360,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.10:17#19	T-ASN	ὁ		0.80	
 2Ki.10:17#20	N-ASN	ῥῆμα		0.80	
 2Ki.10:17#22	R-ASN	ὅς, ἥ		0.80	
-2Ki.10:17#25	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+2Ki.10:17#25	N-ASM	Ἡλίας		0.80	
 2Ki.10:18#3	N-NSM	Εἰού		0.80	
 2Ki.10:18#4	A-ASM	πᾶς		0.80	
 2Ki.10:18#11	N-NSM	Ἀχαάβ		0.80	

@@ -1,11 +1,11 @@
 ref	parsing	lemma	mark	confidence	note
 1Ki.18:1#4	N-APF	ἡμέρα		0.80	
 1Ki.18:1#7	N-NSN	ῥῆμα		0.80	
-1Ki.18:1#11	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:1#11	N-ASM	Ἡλίας		0.80	
 1Ki.18:1#21	T-DSM	ὁ		0.80	
 1Ki.18:1#22	N-DSM	Ἀχαάβ		0.80	
 1Ki.18:1#27	N-ASN	πρόσωπον		0.80	
-1Ki.18:2#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:2#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:2#4	T-GSN	ὁ		0.80	
 1Ki.18:2#6	T-DSM	ὁ		0.80	
 1Ki.18:2#7	N-DSM	Ἀχαάβ		0.80	
@@ -23,16 +23,16 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:6#9	N-NSM	Ἀχαάβ		0.80	
 1Ki.18:6#15	N-NSM	Ἀβδειού		0.80	
 1Ki.18:7#3	N-NSM	Ἀβδειού		0.80	
-1Ki.18:7#10	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:7#10	N-NSM	Ἡλίας		0.80	
 1Ki.18:7#13	P-GSM	αὐτός		0.80	
 1Ki.18:7#16	N-NSM	Ἀβδειού		0.80	
 1Ki.18:7#17	V-AAI-3S	σπεύδω		0.80	
 1Ki.18:7#21	N-ASN	πρόσωπον		0.80	
 1Ki.18:7#22	P-GSM	αὐτός		0.80	
-1Ki.18:7#31	N-VSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
-1Ki.18:8#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:7#31	N-VSM	Ἡλίας		0.80	
+1Ki.18:8#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:8#4	P-DSM	αὐτός		0.80	
-1Ki.18:8#12	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:8#12	N-NSM	Ἡλίας		0.80	
 1Ki.18:9#3	N-NSM	Ἀβδειού		0.80	
 1Ki.18:9#4	I-ASN	τίς	unsure	0.50	model: unsure
 1Ki.18:9#7	V-PAI-2S	δίδωμι		0.80	
@@ -49,8 +49,8 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:13#8	K-APN	οἷος		0.80	
 1Ki.18:13#13	N-ASF	Ἰεζαβήλ		0.80	
 1Ki.18:13#30	V-AAI-1S	τρέφω		0.80	
-1Ki.18:14#12	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
-1Ki.18:15#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:14#12	N-NSM	Ἡλίας		0.80	
+1Ki.18:15#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:15#8	R-DSM	ὅς, ἥ		0.80	
 1Ki.18:15#9	V-2AAI-1S	παρίστημι		0.80	
 1Ki.18:15#11	P-GSM	αὐτός		0.80	
@@ -63,10 +63,10 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:16#13	N-NSM	Ἀχαάβ		0.80	
 1Ki.18:16#18	N-GSM	Ἡλίας		0.80	
 1Ki.18:17#5	N-NSM	Ἀχαάβ		0.80	
-1Ki.18:17#7	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:17#7	N-ASM	Ἡλίας		0.80	
 1Ki.18:17#10	N-NSM	Ἀχαάβ		0.80	
-1Ki.18:17#12	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
-1Ki.18:18#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:17#12	N-ASM	Ἡλίας		0.80	
+1Ki.18:18#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:18#5	V-PAI-1S	διαστρέφω		0.80	
 1Ki.18:18#27	V-AOI-2S	πορεύομαι	unsure	0.50	model: unsure
 1Ki.18:18#28	PREP	ὀπίσω		0.80	
@@ -88,16 +88,16 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:20#13	N-ASN	ὄρος		0.80	
 1Ki.18:20#14	T-ASN	ὁ		0.80	
 1Ki.18:20#15	A-ASN	Καρμήλιος	guess	0.40	guess: the model chose outside the candidates
-1Ki.18:21#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:21#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:21#8	P-DPM	αὐτός		0.80	
-1Ki.18:21#9	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:21#9	N-NSM	Ἡλίας		0.80	
 1Ki.18:21#13	V-FAI-2P	χωλαίνω		0.80	
 1Ki.18:21#24	PREP	ὀπίσω		0.80	
 1Ki.18:21#25	P-GSM	αὐτός		0.80	
 1Ki.18:21#28	N-NSM	Βάαλ		0.80	
 1Ki.18:21#30	PREP	ὀπίσω		0.80	
 1Ki.18:21#31	P-GSM	αὐτός		0.80	
-1Ki.18:22#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:22#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:22#8	V-RPI-1S	ὑπολείπω		0.80	
 1Ki.18:22#12	A-NSM-S	μόνος		0.80	
 1Ki.18:22#16	T-GSM	ὁ		0.80	
@@ -123,7 +123,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:24#35	T-NSN	ὁ		0.80	
 1Ki.18:24#36	N-NSN	ῥῆμα		0.80	
 1Ki.18:24#37	R-ASN	ὅς, ἥ		0.80	
-1Ki.18:25#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:25#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:25#8	V-AMM-2P	ἐκλέγω		0.80	
 1Ki.18:25#9	F-2DPM	ἑαυτοῦ		0.80	
 1Ki.18:25#21	V-AMM-2P	ἐπικαλέω		0.80	
@@ -140,7 +140,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:26#34	V-IAI-3P	διατρέχω		0.80	
 1Ki.18:26#38	R-GSN	ὅς, ἥ	unsure	0.50	model: unsure
 1Ki.18:27#3	N-NSF	μεσημβρία		0.80	
-1Ki.18:27#7	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:27#7	N-NSM	Ἡλίας		0.80	
 1Ki.18:27#9	N-NSM	Θεσβείτης		0.80	
 1Ki.18:27#20	N-NSF	ἀδολεσχία		0.80	
 1Ki.18:27#21	P-DSM	αὐτός		0.80	
@@ -153,7 +153,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:29#7	A-NSN	δειλινός		0.80	
 1Ki.18:29#13	T-GSN	ὁ		0.80	
 1Ki.18:29#14	V-2AAN	ἀναβαίνω		0.80	
-1Ki.18:29#19	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:29#19	N-NSM	Ἡλίας		0.80	
 1Ki.18:29#26	V-2AAM-2P	μεθίστημι		0.80	
 1Ki.18:29#28	T-GSN	ὁ	unsure	0.50	model: unsure
 1Ki.18:29#32	V-FAI-1S	ποιέω		0.80	
@@ -161,9 +161,9 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:29#34	N-ASN	ὁλοκαύτωμα		0.80	
 1Ki.18:29#37	V-2AAI-3P	μεθίστημι		0.80	
 1Ki.18:29#39	V-2AAI-3P	ἀπέρχομαι		0.80	
-1Ki.18:30#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:30#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:30#7	V-2AAM-2P	προσάγω		0.80	
-1Ki.18:31#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:31#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:31#9	N-GSM	Ἰσραήλ		0.80	
 1Ki.18:31#16	N-NSM	Ἰσραήλ		0.80	
 1Ki.18:31#18	T-NSN	ὁ		0.80	
@@ -185,7 +185,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:34#12	N-ASN	ὁλοκαύτωμα		0.80	
 1Ki.18:35#3	T-NSN	ὁ		0.80	
 1Ki.18:35#4	N-NSN	ὕδωρ, ὕδατος		0.80	
-1Ki.18:36#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:36#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:36#12	N-GSM	Ἀβραάμ		0.80	
 1Ki.18:36#14	N-GSM	Ἰσαάκ		0.80	
 1Ki.18:36#16	N-GSM	Ἰσραήλ		0.80	
@@ -209,21 +209,21 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:39#7	N-ASN	πρόσωπον		0.80	
 1Ki.18:39#8	P-GPM	αὐτός		0.80	
 1Ki.18:39#10	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
-1Ki.18:40#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:40#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:40#7	V-2AAM-2P	συλλαμβάνω		0.80	
 1Ki.18:40#10	T-GSM	ὁ		0.80	
 1Ki.18:40#11	N-GSM	Βάαλ		0.80	
 1Ki.18:40#12	A-NSM	μηδείς		0.80	
 1Ki.18:40#13	V-APM-3S	σῴζω		0.80	
 1Ki.18:40#15	P-GPM	αὐτός		0.80	
-1Ki.18:40#22	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:40#22	N-NSM	Ἡλίας		0.80	
 1Ki.18:40#26	N-ASM	Κεισών		0.80	
-1Ki.18:41#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:41#3	N-NSM	Ἡλίας		0.80	
 1Ki.18:41#4	T-DSM	ὁ		0.80	
 1Ki.18:41#5	N-DSM	Ἀχαάβ		0.80	
 1Ki.18:41#6	V-2AAM-2S	ἀναβαίνω		0.80	
 1Ki.18:42#3	N-NSM	Ἀχαάβ		0.80	
-1Ki.18:42#9	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:42#9	N-NSM	Ἡλίας		0.80	
 1Ki.18:42#15	V-AAI-3S	κύπτω		0.80	
 1Ki.18:42#21	T-ASN	ὁ		0.80	
 1Ki.18:42#22	N-ASN	πρόσωπον		0.80	
@@ -236,7 +236,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:43#14	T-NSN	ὁ		0.80	
 1Ki.18:43#15	N-NSN	παιδάριον		0.80	
 1Ki.18:43#20	A-NSN	οὐδείς		0.80	
-1Ki.18:43#23	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:43#23	N-NSM	Ἡλίας		0.80	
 1Ki.18:43#26	V-AAM-2S	ἐπιστρέφω		0.80	
 1Ki.18:43#27	ADV	ἑπτάκις		0.80	
 1Ki.18:43#30	ADV	ἑπτάκις		0.80	
@@ -258,7 +258,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:45#20	V-IAI-3S	κλαίω		0.80	
 1Ki.18:45#23	N-NSM	Ἀχαάβ		0.80	
 1Ki.18:45#25	N-ASM	Ἰσραήλ		0.80	
-1Ki.18:46#6	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:46#6	N-ASM	Ἡλίας		0.80	
 1Ki.18:46#8	V-AAI-3S	συσφίγγω		0.80	
 1Ki.18:46#11	P-GSM	αὐτός		0.80	
 1Ki.18:46#13	V-IAI-3S	τρέχω		0.80	
@@ -268,10 +268,10 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:1#7	P-GSM	αὐτός		0.80	
 1Ki.19:1#8	A-APN	πᾶς		0.80	
 1Ki.19:1#9	R-APN	ὅς, ἥ		0.80	
-1Ki.19:1#11	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:1#11	N-NSM	Ἡλίας		0.80	
 1Ki.19:2#3	N-NSF	Ἰεζαβήλ		0.80	
-1Ki.19:2#5	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
-1Ki.19:2#11	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:2#5	N-ASM	Ἡλίας		0.80	
+1Ki.19:2#11	N-NSM	Ἡλίας		0.80	
 1Ki.19:2#14	N-NSF	Ἰεζαβήλ		0.80	
 1Ki.19:2#15	D-APN	ὅδε, ἥδε		0.80	
 1Ki.19:2#21	D-APN	ὅδε, ἥδε		0.80	
@@ -279,7 +279,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:2#28	V-FMI-1S	τίθημι		0.80	
 1Ki.19:2#34	A-GSM	εἷς		0.80	
 1Ki.19:2#36	P-GPM	αὐτός		0.80	
-1Ki.19:3#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:3#3	N-NSM	Ἡλίας		0.80	
 1Ki.19:3#11	F-3GSM	ἑαυτοῦ		0.80	
 1Ki.19:3#15	N-ASF	Βηρσάβεε		0.80	
 1Ki.19:3#17	N-GSM	Ἰούδας		0.80	
@@ -296,7 +296,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:5#10	X-NSM	τις		0.80	
 1Ki.19:5#12	P-GSM	αὐτός		0.80	
 1Ki.19:5#15	P-DSM	αὐτός		0.80	
-1Ki.19:6#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:6#3	N-NSM	Ἡλίας		0.80	
 1Ki.19:6#7	N-GSF	κεφαλή		0.80	
 1Ki.19:6#8	P-GSM	αὐτός		0.80	
 1Ki.19:6#9	N-NSM	ἐγκρυφίας		0.80	
@@ -313,8 +313,8 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:9#12	N-NSN	ῥῆμα		0.80	
 1Ki.19:9#18	I-NSN	τίς	unsure	0.50	model: unsure
 1Ki.19:9#20	ADV	ἐνταῦθα		0.80	
-1Ki.19:9#21	N-VSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
-1Ki.19:10#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:9#21	N-VSM	Ἡλίας		0.80	
+1Ki.19:10#3	N-NSM	Ἡλίας		0.80	
 1Ki.19:10#4	V-PAP-NSM	ζηλόω		0.80	
 1Ki.19:10#5	V-RAI-1S	ζηλόω		0.80	
 1Ki.19:10#8	N-DSM	παντοκράτωρ		0.80	
@@ -344,7 +344,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:12#14	N-ASN	πῦρ		0.80	
 1Ki.19:12#16	N-GSF	αὔρα		0.80	
 1Ki.19:12#17	A-GSF	λεπτός		0.80	
-1Ki.19:13#5	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:13#5	N-NSM	Ἡλίας		0.80	
 1Ki.19:13#8	T-ASN	ὁ		0.80	
 1Ki.19:13#9	N-ASN	πρόσωπον		0.80	
 1Ki.19:13#10	P-GSM	αὐτός		0.80	
@@ -352,8 +352,8 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:13#20	N-ASN	σπήλαιον		0.80	
 1Ki.19:13#28	I-NSN	τίς	unsure	0.50	model: unsure
 1Ki.19:13#30	ADV	ἐνταῦθα		0.80	
-1Ki.19:13#31	N-VSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
-1Ki.19:14#3	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:13#31	N-VSM	Ἡλίας		0.80	
+1Ki.19:14#3	N-NSM	Ἡλίας		0.80	
 1Ki.19:14#4	V-PAP-NSM	ζηλόω		0.80	
 1Ki.19:14#5	V-RAI-1S	ζηλόω		0.80	
 1Ki.19:14#8	N-DSM	παντοκράτωρ		0.80	
@@ -407,7 +407,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:20#9	N-GSM	Ἡλίας		0.80	
 1Ki.19:20#12	V-FAI-1S	καταφιλέω		0.80	
 1Ki.19:20#18	PREP	ὀπίσω		0.80	
-1Ki.19:20#22	N-NSM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:20#22	N-NSM	Ἡλίας		0.80	
 1Ki.19:21#2	V-AAI-3S	ἀναστρέφω		0.80	
 1Ki.19:21#4	P-GSM	αὐτός		0.80	
 1Ki.19:21#7	T-APN	ὁ		0.80	
@@ -488,7 +488,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.20:16#22	D-APN	οὗτος		0.80	
 1Ki.20:16#27	N-NSM	Ἀχαάβ		0.80	
 1Ki.20:16#31	N-GSM	Ναβουθαί		0.80	
-1Ki.20:17#5	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.20:17#5	N-ASM	Ἡλίας		0.80	
 1Ki.20:17#7	N-ASM	Θεσβείτης		0.80	
 1Ki.20:18#6	N-GSM	Ἀχαάβ		0.80	
 1Ki.20:18#8	N-GSM	Ἰσραήλ		0.80	
@@ -508,7 +508,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.20:19#37	N-ASN	αἷμα		0.80	
 1Ki.20:19#42	V-FMI-3P	λούω		0.80	
 1Ki.20:20#3	N-NSM	Ἀχαάβ		0.80	
-1Ki.20:20#5	N-ASM	Ἡλίας	guess	0.40	guess: the model chose outside the candidates
+1Ki.20:20#5	N-ASM	Ἡλίας		0.80	
 1Ki.20:20#7	V-RAI-2S	εὑρίσκω		0.80	
 1Ki.20:20#17	V-RPI-2S	πιπράσκω		0.80	
 1Ki.20:20#19	T-ASN	ὁ		0.80	
