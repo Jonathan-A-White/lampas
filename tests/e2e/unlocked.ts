@@ -35,7 +35,7 @@ function today(): string {
 async function dismissScreenHints(page: Page): Promise<void> {
   await page.addInitScript(() => {
     if (window.localStorage.getItem('lampas.tipsDismissed') === null) {
-      window.localStorage.setItem('lampas.tipsDismissed', JSON.stringify(['goal-screen', 'words-screen', 'review-screen', 'memorize-screen', 'paradigms-screen']));
+      window.localStorage.setItem('lampas.tipsDismissed', JSON.stringify(['goal-screen', 'words-screen', 'review-screen', 'memorize-screen', 'paradigms-screen', 'dock-pull']));
     }
   });
 }

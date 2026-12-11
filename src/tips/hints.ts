@@ -18,6 +18,8 @@ export const WORDS_OPENED = 'words-opened';
 export const REVIEW_OPENED = 'review-opened';
 export const MEMORIZE_OPENED = 'memorize-opened';
 export const PARADIGMS_OPENED = 'paradigms-opened';
+/** The first time he closes the Reader's dock (mw-fnvjof.17.417): the Reader draws one HintCard (src/reader/split/DockPullHint.tsx) saying the chapter line can be pulled up to bring it back. */
+export const DOCK_CLOSED = 'dock-closed';
 
 export const HINTS: readonly tips.Tip[] = [
   { id: 'long-press-word', text: 'Long-press a word to hear it', event: WORD_SHEET_OPENED },
@@ -28,6 +30,7 @@ export const HINTS: readonly tips.Tip[] = [
   { id: 'review-screen', text: 'Review asks what is due; say how well you knew each word', event: REVIEW_OPENED },
   { id: 'memorize-screen', text: 'Verses you Memorize come here; Start all asks those due', event: MEMORIZE_OPENED },
   { id: 'paradigms-screen', text: 'Tap a form in a table to open the Reader where it is used', event: PARADIGMS_OPENED },
+  { id: 'dock-pull', text: 'Pull the chapter line up to bring the split back', event: DOCK_CLOSED },
 ];
 
 /** The hints Help lists under 'Tips' (src/help.ts): all but the offer, which is a question and not a tip. */
