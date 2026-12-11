@@ -13,12 +13,14 @@ import { seedHisWords } from '../../tests/support/his-words';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { stubSpeech } from '../../tests/support/fake-speech';
 import { openSettings, openSplit, openTools, findMenuButton, findToolsHeading, findSettingsHeading } from '../../tests/unit/openSettings';
+import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { closeDatabase } from './close-database';
 
 const user = userEvent.setup();
 
 async function openReader(logos: boolean): Promise<void> {
   cleanup();
+  await sheetEntriesGone();
   clearBus();
   forgetTrail();
   localStorage.clear();
