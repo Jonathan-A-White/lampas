@@ -23,7 +23,7 @@ import { RAW_DIR, STEP, SWETE, SWETE_VERSIFICATION, SWETE_WORDS, TAGNT_FILES, fe
 import { AGREEMENT_LAYER, checkAgreement, type AgreementStats } from './agreement';
 import { bareOf, bookOf, hasAccent, hasLower, hasTwoAccents, keyOf, spellings, sweteTokens, type EditorSign, type SweteWord } from './swete';
 import { analysesOf, formIndex, readTagnt, settle, type Analysis, type FormIndex } from './tagnt';
-import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type Parser } from './parser';
+import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, misprintedNameForm, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type NameIndex, type Parser } from './parser';
 import { TBESG_FILE, lemmaCount, readTbesg, readTbesgNames } from './tbesg';
 
 export const OUT_DIR = join('data', 'lxx');
@@ -324,11 +324,18 @@ export function isWholeClause(words: ReadonlyArray<Pick<SweteWord, 'verse' | 'di
  * its lemma, in every case of every gender, support `form`, and is pending with the note NOTE_FORM_NAME: a reading from the form alone, no lexicon's, for the agreement
  * check or the model. Every other word is as layers 1 and 2 left it.
  */
-function withFormNames(words: readonly SweteWord[], outs: ReadonlyArray<DerivedWord | PendingWord>): Array<DerivedWord | PendingWord> {
+function withFormNames(words: readonly SweteWord[], outs: ReadonlyArray<DerivedWord | PendingWord>, names: NameIndex): Array<DerivedWord | PendingWord> {
   return outs.map((out, i) => {
     if (isDerived(out) || out.candidates.length > 0 || (opensClause(words, i) && !isWholeClause(words, i))) return out;
     const lemma = formNameLemma(words[i].form);
     if (!lemma) return out;
+    // Swete's misprint of a known name (Ἰσραὴγ for Ἰσραήλ) is that name's, in every case of its gender, and no name of its own (story mw-u2w5klk.671)
+    const misprint = misprintedNameForm(words[i].form, names);
+    const printed = misprint ? nameCandidates(misprint, [], names) : [];
+    if (printed.length > 0) {
+      const via = [`Swete's misprint of ${misprint}: its last letter γ for λ`];
+      return { ref: out.ref, candidates: printed.map((c) => ({ ...c, support: 0, share: 0, via, source: 'name' as const })), notes: [...out.notes.filter((n) => n !== NOTE_NO_CANDIDATE), NOTE_INDECLINABLE] };
+    }
     const via = ['a name no lexicon has: the form itself as the lemma (an ending a Hebrew name has, no reading of the New Testament or of TBESG)'];
     const candidates = formNameCandidates(lemma).map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const }));
     return { ref: out.ref, candidates, notes: [...out.notes.filter((n) => n !== NOTE_NO_CANDIDATE), NOTE_FORM_NAME] };
@@ -398,7 +405,7 @@ export function deriveBook(
   const { index, parser } = trained;
   const cache: ParseCache = new Map();
   const parsed = (form: string): Candidate[] => parsedOnce(form, parser, cache);
-  const layers = withCapitalNames(words, withFormNames(words, words.map((word) => deriveWord(word, index, parser, cache, morpheus))), trained, parsed);
+  const layers = withCapitalNames(words, withFormNames(words, words.map((word) => deriveWord(word, index, parser, cache, morpheus)), parser.names), trained, parsed);
   const checked = checkAgreement(words, layers, { names: index.names, parse: parsed, governs: parser.governs, genders: (lemma) => [...(parser.ntPos.get(lemma) ?? [])].filter((k) => k.startsWith('N:')).map((k) => k.slice(2)) });
   // readings a rule can add to a word still waiting (complete.ts): after the check, so no word's answer changes
   const formOfRef = new Map(words.map((w) => [w.ref, w.form]));

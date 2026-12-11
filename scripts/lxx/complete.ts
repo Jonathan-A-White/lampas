@@ -76,7 +76,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
+import { caseOf, formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -1527,6 +1527,10 @@ export function junkReadings(word: PendingWord, form: string, lexicon?: Lexicon)
     hide.add(c);
     const morph = `F-${person}${m[2]}`;
     if (!word.candidates.some((x) => x.lemma === c.lemma && x.morph === morph) && !adds.some((x) => x.morph === morph)) adds.push(beside(c.lemma, morph, VIA_REFLEXIVE));
+  }
+  // an iota subscript before the final ν (ὁρᾷν, ζῇν, Eze.41:6#24) is a verb's: no declined word ends so, but the rules' endings are read with the subscript dropped (bareOf), so ὁρᾷν came with ὅρος A-ASF, a lemma TBESG gives no part of speech (story mw-u2w5klk.667)
+  if (/\u0345ν$/u.test(form.normalize('NFD'))) {
+    for (const c of word.candidates) if (!c.hidden && !c.source && !c.morph.startsWith('V-') && caseOf(c.morph) !== undefined) hide.add(c);
   }
   // a noun, adjective or adverb the rules read from a stem that is the whole form; not a name or a loan word that does not decline (Ἐφραίμ, ἐφούδ: every case is its one form), which ends in no letter a declined word ends in
   // (TBESG heads such a word with a name's N:N: οἰφί, μάν, δαβείρ)
