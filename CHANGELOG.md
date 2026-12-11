@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.601
+_2026-12-11_
+- New: Pull the chapter line at the foot of the Reader up to bring the split (the timeline, a text or a map) back.
+
 ## 0.7.599
 _2026-12-11_
 - New: The Reader's Menu now has a Split row, the first of three, that opens the choice of what to read beside the chapter.
