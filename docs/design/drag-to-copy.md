@@ -250,10 +250,11 @@ The Verse view's Copy is the way for those.
 
 ## Lego pieces
 
-All of it lives in one folder, `src/kit/drag-select/`, which imports nothing from the rest of Lampas and
+All of it lives in pwa-kit as `pwa-kit/drag-select` (0.15.0; built in Lampas's `src/kit/drag-select/` in mw-fnvjof.17.418, lifted in
+mw-fnvjof.17.421 and read from the package since mw-fnvjof.17.422, the folder removed). It imports nothing from Lampas and
 no package but React (and that in one file). It knows nothing of verses, chapters or the clipboard: its
-items are "elements matching a selector, each with a key". A test fails the build if a file in it reaches
-outside. A later story can lift the folder into pwa-kit as it stands.
+items are "elements matching a selector, each with a key". Its tests and a test that fails the build if a file in it reaches
+outside live in pwa-kit (`packages/drag-select/tests/`); the files below are the package's `src/`.
 
 | Piece | File | What it is | Needs |
 | --- | --- | --- | --- |

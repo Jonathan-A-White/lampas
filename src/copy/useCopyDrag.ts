@@ -1,4 +1,4 @@
-// src/copy/useCopyDrag.ts — drag to copy (mw-fnvjof.17.418, docs/design/drag-to-copy.md): Lampas's side of src/kit/drag-select. The kit knows a list of items, a hold, a drag and a
+// src/copy/useCopyDrag.ts — drag to copy (mw-fnvjof.17.418, docs/design/drag-to-copy.md): Lampas's side of pwa-kit/drag-select. The kit knows a list of items, a hold, a drag and a
 // box that scrolls; this file says what they are here: the items are the verses the Reader draws ('7:25', keyed by chapter and verse), a hold begins on a verse's number, and the range
 // is copied by the one copy there is (src/copy/useCopyHold.ts: verse at the hold, as ever; range at the release).
 //   the hold takes        the verse is copied and the row comes up, as before the drag was built; the verse is marked in the text ([data-held])
@@ -10,7 +10,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { loadChapter, type Chapter } from '../data/chapter';
 import { neighbours } from '../data/neighbours';
 import type { Place } from '../data/passage';
-import { markItems, useDragSelect, type PickedRange } from '../kit/drag-select';
+import { markItems, useDragSelect, type PickedRange } from 'pwa-kit/drag-select';
 import { LONG_PRESS_MS, LONG_PRESS_SLOP_PX } from '../ui/longPress';
 import type { ReadView } from './format';
 import { readerReadOf } from './rangeText';
