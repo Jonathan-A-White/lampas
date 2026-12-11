@@ -84,9 +84,11 @@ async function openChooser(page: Page, url: string, n: number, title: string) {
   const tools = view.getByRole('group', { name: 'Tools' });
   const split = tools.getByRole('button', { name: 'Split', exact: true });
   await expect(split).toBeVisible();
-  // Split is the last word of the Tools line
+  // Split stands right after Timeline in the Tools line (Copy, Share, Maps, Timeline, Split, Memorize, Sermons), not last
   const labels = await tools.getByRole('button').evaluateAll((buttons) => buttons.map((b) => b.textContent?.trim() ?? ''));
-  expect(labels[labels.length - 1]).toBe('Split');
+  const at = labels.indexOf('Split');
+  expect(at).toBeGreaterThan(0);
+  expect(labels[at - 1]).toBe('Timeline');
   await split.click();
   const sheet = page.getByRole('dialog', { name: `Beside ${title}` });
   await expect(sheet).toBeVisible();
