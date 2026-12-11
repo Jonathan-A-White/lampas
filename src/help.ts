@@ -120,9 +120,9 @@ export const HELP_PAGES: HelpPage[] = [
     line: 'Books you own, maps and sermons.',
     body: [
       'If you own Logos, Your Logos library (in Tools) lists the books Lampas opens, each Off, On or Pinned; Import reads your list. On a verse, In Logos opens it in your Bible.',
-      'Maps · N on a verse or heading opens them. Timeline and Split dock; the name changes it; the Menu’s Split or a pull up on the chapter line reopens it.',
+      'Maps · N opens a verse’s maps. Timeline and Split dock; the name changes it; the Menu’s Split, or pulling the chapter line up, reopens it.',
       'Sermons · N lists sermons on the verse, then its chapter; videos play here, Spurgeon\'s read aloud, others open on the web. Online, it adds newer ones and a search.',
-      'Switch map sources in Settings > Study resources; sermon sources under Sermons.',
+      'Map sources: Settings > Study resources; sermons: Settings > Study resources > Sermons > Sermon sources.',
     ],
   },
   {
