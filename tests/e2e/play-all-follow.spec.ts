@@ -49,7 +49,7 @@ test('Follow along off: Play all stays on the list screen', async ({ page }) => 
   await expect(page.getByRole('checkbox', { name: 'Follow along' })).not.toBeChecked();
   await page.getByRole('button', { name: 'Play all' }).click();
   await expect(page.getByRole('status', { name: 'Playing the list' })).toContainText('Reading Psalm 79 · 1 of 2');
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(500); // a real-time wait: a window in which nothing must happen: the list screen must still be there (not the Reader) after the reading has begun
   await expect(page.getByRole('heading', { name: 'Two books', level: 1 })).toBeVisible();
   await page.getByRole('main').getByRole('button', { name: 'Stop' }).click();
 });
