@@ -75,9 +75,9 @@
   "Your Logos library, maps and sermons",
   "Books you own, maps and sermons.",
   "If you own Logos, Your Logos library (in Tools) lists the books Lampas opens, each Off, On or Pinned; Import reads your list, and Lampas keeps only that. On a verse, In Logos opens it in your Bible.",
-  "Maps · N on a verse or heading opens its maps. Timeline and Split dock; Split at the foot brings it back.",
+  "Maps · N on a verse or heading opens its maps. Timeline and Split dock; the foot’s Split reopens it.",
   "Sermons · N lists sermons on the verse, then its chapter; videos play here, Spurgeon's read aloud, others open on the web. Online, it adds newer ones and a search.",
-  "Switch map sources in Settings > Study resources, sermon sources under it in Sermons > Sermon sources."
+  "Switch map sources in Settings > Study resources; sermons in Settings > Study resources > Sermons > Sermon sources."
  ],
  "help licence": [
   "The licence",
