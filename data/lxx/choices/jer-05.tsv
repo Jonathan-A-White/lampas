@@ -323,21 +323,21 @@ Jer.25:14#3	N-NSM	Ἱερεμίας		0.80
 Jer.25:14#5	T-APN	ὁ		0.80	
 Jer.25:14#6	N-APN	ἔθνος		0.80	
 Jer.25:14#7	T-APN	ὁ		0.80	
-Jer.25:14#8	N-GSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jer.25:14#8	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.25:15#1	D-APN	ὅδε, ἥδε		0.80	
 Jer.25:15#5	T-NSN	ὁ		0.80	
 Jer.25:15#6	N-NSN	τόξον		0.80	
-Jer.25:15#7	N-GSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jer.25:15#7	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.25:15#9	N-GSF	δυναστεία		0.80	
 Jer.25:15#10	P-GPM	αὐτός		0.80	
 Jer.25:16#2	V-FAI-1S	ἐπάγω		0.80	
-Jer.25:16#4	N-ASM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jer.25:16#4	N-ASM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.25:16#14	V-FAI-1S	διασπείρω		0.80	
 Jer.25:16#17	A-DPM	πᾶς		0.80	
 Jer.25:16#20	D-DPM	οὗτος		0.80	
 Jer.25:16#24	N-NSN	ἔθνος		0.80	
 Jer.25:16#25	R-NSN	ὅς, ἥ		0.80	
-Jer.25:16#31	N-GSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jer.25:16#31	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.25:17#2	V-FAI-1S	πτοέω		0.80	
 Jer.25:17#4	PREP	ἐναντίον		0.80	
 Jer.25:17#7	P-GPM	αὐτός		0.80	
@@ -351,13 +351,13 @@ Jer.25:17#26	P-GPM	αὐτός		0.80
 Jer.25:17#31	T-GSN	ὁ		0.80	
 Jer.25:17#32	V-AAN	ἐξαναλίσκω		0.80	
 Jer.25:18#2	V-FAI-1S	τίθημι		0.80	
-Jer.25:18#7	N-DSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jer.25:18#7	N-DSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.25:19#4	A-GSN	ἔσχατος	unsure	0.50	model: unsure
 Jer.25:19#8	V-FAI-1S	ἀποστρέφω		0.80	
-Jer.25:19#11	N-GSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jer.25:19#11	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.26:1#3	V-PAP-GSM	βασιλεύω		0.80	
 Jer.26:1#4	N-GSM	Σεδεκίας	guess	0.40	guess: the model chose outside the candidates
-Jer.26:1#11	N-GSM	Αἰλάμ	guess	0.40	guess: the model chose outside the candidates
+Jer.26:1#11	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.26:2#5	N-GSM	Φαραώ		0.80	
 Jer.26:2#6	N-GSM	Νεχαώ		0.80	
 Jer.26:2#16	N-DSF	Χαρμείς	unsure	0.50	model: unsure
