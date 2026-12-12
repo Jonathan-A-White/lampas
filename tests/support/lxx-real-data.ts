@@ -6,6 +6,7 @@
 //   - they are the cwd's own real directories (the Laptop's main checkout): the tests run, whatever the diff;
 //   - they are borrowed (a symlink a Builder left with `npm run lxx:link`, or the Laptop's checkout): the tests run only when the work touches what they check (WATCHED, below: the scripts the ship runs, the
 //     files it reads, the tests), so a leftover link cannot fail a gate on data the story did not change;
+//   - the raw directory must be whole (RAW_MARKERS: TVTMS and Brenton's English, not Swete and TAGNT alone, which `lxx:pending --no-morpheus` fetches; mw-u2w5klk.816);
 //   - no sources anywhere: skipped, with one line saying so; never a failure.
 //   - the Morpheus cache must be whole: a cache file for every book that has a choices file (a ship derives a book with no cache without Morpheus and leaves its chapters pending, which a test reads as 'ENOENT .../gen/24.json'),
 //     and it is copied once when the run starts (snapshotMorpheus), so a cache another checkout rebuilds or prunes while a gate runs changes nothing this one reads (mw-u2w5klk.501);
@@ -32,6 +33,12 @@ export const WATCHED = [
   // the tests that read the real data, and what they share
   'tests/support/lxx-real-data.ts', 'tests/unit/lxx-align-choose', 'tests/support/lxx-align-choose.ts', 'tests/unit/lxx-english.test.ts', 'tests/unit/lxx-unpaired.test.ts', 'tests/unit/lxx-choices-refused.test.ts', 'tests/unit/lxx-choices-batch-files.test.ts', 'tests/unit/lxx-choices-names-read.test.ts', 'tests/unit/lxx-rechoose.test.ts', 'tests/unit/lxx-gen-sara.test.ts', 'tests/unit/lxx-choices-unused.test.ts', 'tests/unit/lxx-recheck-unused.test.ts', 'tests/unit/lxx-known-unused.test.ts', 'tests/unit/lxx-ship-jos-chapters.test.ts', 'tests/unit/lxx-ship-held-chapters.test.ts', 'tests/unit/lxx-ship-swete-column-chapters.test.ts', 'tests/unit/lxx-align-low-confidence.test.ts', 'tests/unit/lxx-tvtms-last-verse-audit.test.ts', 'tests/unit/lxx-swete-numbering.test.ts', 'tests/unit/weave-lxx-every-word.test.ts',
 ] as const;
+
+/**
+ * What data/raw/lxx must hold, beside Swete and TAGNT, for it to count as the sources: TVTMS (scripts/data/tvtms.ts TVTMS_RAW) and Brenton's English. `npm run lxx:pending -- --no-morpheus` fetches Swete and TAGNT
+ * alone, and a directory like that is no sources: the tests that read TVTMS or Brenton failed on it instead of skipping (mw-u2w5klk.816). Paths under the raw directory; not imported, as this file imports nothing of the scripts.
+ */
+export const RAW_MARKERS = ['lxx/tvtms.txt', 'eng-lxx2012'] as const;
 
 export interface LxxRealData {
   /** run the real-data tests */
@@ -72,9 +79,15 @@ export const chosenBooks = (root: string): string[] => {
   return [...new Set(readdirSync(dir).filter((f) => f.endsWith('.tsv') && f.includes('-')).map((f) => f.slice(0, f.indexOf('-'))))].sort();
 };
 
+/** Whether `<root>/data/raw/lxx` holds the sources: the directory and each of RAW_MARKERS (a directory fetched by `lxx:pending --no-morpheus` alone has Swete and TAGNT only). */
+const rawWhole = (probe: LxxProbe, root: string): boolean => {
+  const raw = join(root, 'data/raw/lxx');
+  return probe.exists(raw) && RAW_MARKERS.every((m) => probe.exists(join(raw, m)));
+};
+
 /** The books with a choices file whose cache file is not under `<root>/data/lxx/morpheus/m<MAPPING_VERSION>`; every book when the raw sources are not there, or the cache's gen.tsv is not. */
 const missingCache = (probe: LxxProbe, root: string): string[] => {
-  if (!probe.exists(join(root, 'data/raw/lxx'))) return ['data/raw/lxx'];
+  if (!rawWhole(probe, root)) return ['data/raw/lxx'];
   return [...new Set(['gen', ...probe.books()])].filter((book) => !probe.exists(join(root, 'data/lxx/morpheus', mappingDir(), `${book}.tsv`)));
 };
 
@@ -175,5 +188,5 @@ export function lxxRealData(): LxxRealData {
 export function lxxRawData(real: LxxRealData = lxxRealData(), probe: LxxProbe = realProbe()): Pick<LxxRealData, 'run' | 'rawDir'> {
   if (real.rawDir) return { run: real.run, rawDir: real.rawDir };
   const own = join(probe.cwd, 'data/raw/lxx');
-  return probe.env.LAMPAS_LXX_REAL !== 'skip' && probe.exists(own) ? { run: true, rawDir: own } : { run: false, rawDir: '' };
+  return probe.env.LAMPAS_LXX_REAL !== 'skip' && rawWhole(probe, probe.cwd) ? { run: true, rawDir: own } : { run: false, rawDir: '' };
 }
