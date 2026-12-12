@@ -8,6 +8,9 @@ import { DockPullHint } from '../../src/reader/split/DockPullHint';
 import { dockPulled, PULL_EDGE_PX } from '../../src/reader/split/useDockPull';
 import { DOCK_CLOSED, HINTS, hints, LISTED_HINTS } from '../../src/tips/hints';
 import { isSwipeUp, SWIPE_MAX_MS, SWIPE_MIN_PX } from '../../src/ui/swipeAway';
+import { ASYNC_WAIT_MS } from '../support/timeouts';
+
+const timeout = ASYNC_WAIT_MS;
 
 beforeEach(() => window.localStorage.removeItem('lampas.tipsDismissed'));
 afterEach(() => {
@@ -62,7 +65,7 @@ describe('the hint of the pull', () => {
     expect(await screen.findByText(HINTS.find((h) => h.event === DOCK_CLOSED)!.text)).toBeTruthy();
     first.unmount();
     // HintCard marks a `once` hint seen as a fire-and-forget write: wait for it to land, as the next open will
-    await vi.waitFor(async () => expect(await hints.nextTip(DOCK_CLOSED)).toBeNull());
+    await vi.waitFor(async () => expect(await hints.nextTip(DOCK_CLOSED)).toBeNull(), { timeout });
     render(<DockPullHint />);
     await Promise.resolve();
     expect(screen.queryByRole('note')).toBeNull();
@@ -83,6 +86,6 @@ describe('the hint of the pull', () => {
     // the write has not landed: asking now still gets the tip (the window the old test read in)
     expect((await hints.nextTip(DOCK_CLOSED))?.id).toBe('dock-pull');
     release();
-    await vi.waitFor(async () => expect(await hints.nextTip(DOCK_CLOSED)).toBeNull());
+    await vi.waitFor(async () => expect(await hints.nextTip(DOCK_CLOSED)).toBeNull(), { timeout });
   });
 });
