@@ -418,7 +418,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.30:14#9	N-DSF	Ἱερουσαλήμ		0.80	
 2Ch.30:14#11	A-APN	πᾶς		0.80	
 2Ch.30:14#13	R-DPN	ὅς, ἥ		0.80	
-2Ch.30:14#14	V-IAI-3P	θυμιάω	guess	0.40	guess: the model answered with no candidates
+2Ch.30:14#14	V-IAI-3P	θυμιάω		0.80	
 2Ch.30:14#15	T-DPM	ὁ	unsure	0.50	model: unsure
 2Ch.30:14#16	A-DPM	ψευδής	unsure	0.50	model: unsure
 2Ch.30:14#17	V-AAI-3P	κατασπάω		0.80	

@@ -131,7 +131,7 @@ Ezr.2:12#3	A-NPM	τρισχίλιοι		0.80
 Ezr.2:12#4	A-NPM	διακόσιοι		0.80	
 Ezr.2:13#2	N-GSM	Ἀδωνικάν		0.80	
 Ezr.2:14#2	N-GSM	Βαογεί		0.80	
-Ezr.2:15#2	N-GSM	Ἀδίν	guess	0.40	guess: the model chose outside the candidates
+Ezr.2:15#2	N-GSM	Ἀδίν		0.80	
 Ezr.2:15#3	A-NPM	τετρακόσιοι		0.80	
 Ezr.2:15#5	A-NPM	τέσσαρες		0.80	
 Ezr.2:16#2	N-GSM	Ἀτήρ		0.80	

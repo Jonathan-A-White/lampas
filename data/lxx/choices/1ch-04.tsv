@@ -283,7 +283,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:27#1	N-NSM	Σαμαώθ		0.80	
 1Ch.11:27#3	N-NSM	Ἁδί		0.80	
 1Ch.11:27#4	N-NSM	Χέλλης		0.80	
-1Ch.11:28#1	N-NSM	Ὠραί	guess	0.40	guess: the model chose outside the candidates
+1Ch.11:28#1	N-NSM	Ὠραί		0.80	
 1Ch.11:28#6	N-NSM	Ἀβιέζερ		0.80	
 1Ch.11:29#1	N-NSM	Σοβοχαί		0.80	
 1Ch.11:29#3	N-NSM	Ἁθεί		0.80	
@@ -291,11 +291,11 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:30#1	N-NSM	Νεερέ		0.80	
 1Ch.11:30#4	N-NSM	Χθάοδ		0.80	
 1Ch.11:30#6	N-GSM	Νοοζά		0.80	
-1Ch.11:31#1	N-NSM	Αἰρεί	guess	0.40	guess: the model chose outside the candidates
+1Ch.11:31#1	N-NSM	Αἰρεί		0.80	
 1Ch.11:31#3	N-GSM	Ῥεβιέ		0.80	
 1Ch.11:31#6	N-GSM	Βενιαμίν		0.80	
 1Ch.11:31#7	N-NSM	Βαναίας		0.80	
-1Ch.11:32#1	N-NSM	Οὑρεί	guess	0.40	guess: the model chose outside the candidates
+1Ch.11:32#1	N-NSM	Οὑρεί		0.80	
 1Ch.11:32#3	N-GSM	ναχαλεί	guess	0.40	guess: the model answered with no candidates
 1Ch.11:32#4	N-GSM	Γάας		0.80	
 1Ch.11:32#5	N-NSM	Ἀβιήλ		0.80	
@@ -325,7 +325,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:40#1	N-NSM	Ἰρά		0.80	
 1Ch.11:40#4	N-NSM	Γαρηοβαί		0.80	
 1Ch.11:40#5	N-NSM	Ἰοθηρεί		0.80	
-1Ch.11:41#1	N-NSM	Οὐρεί	guess	0.40	guess: the model chose outside the candidates
+1Ch.11:41#1	N-NSM	Οὐρεί		0.80	
 1Ch.11:41#4	N-NSM	Ζαβέτ		0.80	
 1Ch.11:41#6	N-GSM	Ἀχαιά		0.80	
 1Ch.11:42#1	N-NSM	Ἀδεινά		0.80	
@@ -416,7 +416,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.12:9#7	N-NSM	Ἐλιάβ		0.80	
 1Ch.12:10#1	N-NSM	Μασεμμανή		0.80	
 1Ch.12:10#4	N-NSM	Ἱερεμίας		0.80	
-1Ch.12:11#1	N-NSM	Ἐθοί	guess	0.40	guess: the model chose outside the candidates
+1Ch.12:11#1	N-NSM	Ἐθοί		0.80	
 1Ch.12:11#4	N-NSM	Ἐλιάβ		0.80	
 1Ch.12:12#1	N-NSM	Ἰωάν	guess	0.40	guess: the model chose outside the candidates
 1Ch.12:12#4	N-NSM	Ἐλιαζέρ		0.80	

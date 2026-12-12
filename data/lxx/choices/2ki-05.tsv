@@ -575,7 +575,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.18:26#9	N-NSM	Ἰώας		0.80	
 2Ki.18:26#11	N-ASM	Ῥαψάκης		0.80	
 2Ki.18:26#18	ADV	Συριστί		0.80	
-2Ki.18:26#26	ADV	Ἰουδαϊστί	guess	0.40	guess: the model chose outside the candidates
+2Ki.18:26#26	ADV	Ἰουδαϊστί		0.80	
 2Ki.18:26#29	I-ASN	τίς		0.80	
 2Ki.18:26#36	T-GSM	ὁ		0.80	
 2Ki.18:27#5	N-NSM	Ῥαψάκης		0.80	
@@ -584,7 +584,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.18:27#40	N-ASN	οὖρον		0.80	
 2Ki.18:27#41	P-GPM	αὐτός		0.80	
 2Ki.18:28#3	N-NSM	Ῥαψάκης		0.80	
-2Ki.18:28#7	ADV	Ἰουδαϊστί	guess	0.40	guess: the model chose outside the candidates
+2Ki.18:28#7	ADV	Ἰουδαϊστί		0.80	
 2Ki.18:28#15	T-GSM	ὁ		0.80	
 2Ki.18:28#16	A-GSM	μέγας		0.80	
 2Ki.18:28#18	N-GPM	Ἀσσύριοι		0.80	

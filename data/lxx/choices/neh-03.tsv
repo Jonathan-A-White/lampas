@@ -67,7 +67,7 @@ Neh.11:12#2	N-NPM	ἀδελφός		0.80
 Neh.11:12#3	P-GPM	αὐτός		0.80	
 Neh.11:12#5	T-ASN	ὁ		0.80	
 Neh.11:12#6	N-ASN	ἔργον		0.80	
-Neh.11:12#9	N-NSM	Ἀμασεί	guess	0.40	guess: the model chose outside the candidates
+Neh.11:12#9	N-NSM	Ἀμασεί		0.80	
 Neh.11:12#13	N-GSM	Φασσούρ		0.80	
 Neh.11:12#15	N-GSM	Μελχειά		0.80	
 Neh.11:13#1	N-NPM	ἄρχων		0.80	
@@ -412,7 +412,7 @@ Neh.13:23#14	N-APF	Μωαβείτις		0.80
 Neh.13:24#4	P-GPM	αὐτός		0.80	
 Neh.13:24#5	A-NSN	ἥμισυς	unsure	0.50	model: unsure
 Neh.13:24#7	ADV	Ἀζωτιστί	guess	0.40	guess: the model chose outside the candidates
-Neh.13:24#13	ADV	Ἰουδαϊστί	guess	0.40	guess: the model chose outside the candidates
+Neh.13:24#13	ADV	Ἰουδαϊστί		0.80	
 Neh.13:25#2	V-ADI-1S	μάχομαι	guess	0.40	guess: the model answered with no candidates
 Neh.13:25#4	P-GPM	αὐτός		0.80	
 Neh.13:25#6	V-ADI-1S	καταράομαι	guess	0.40	guess: the model answered with no candidates

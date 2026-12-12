@@ -85,14 +85,14 @@ Isa.36:11#5	N-NSM	Ἐλιακείμ		0.80
 Isa.36:11#7	N-NSM	Σόμνας		0.80	
 Isa.36:11#9	N-NSM	Ἰώας		0.80	
 Isa.36:11#15	ADV	Συριστί		0.80	
-Isa.36:11#24	ADV	Ἰουδαϊστί	guess	0.40	guess: the model chose outside the candidates
+Isa.36:11#24	ADV	Ἰουδαϊστί		0.80	
 Isa.36:11#27	I-ASN	τίς		0.80	
 Isa.36:11#30	T-APN	ὁ		0.80	
 Isa.36:11#31	N-APN	οὖς		0.80	
 Isa.36:12#3	N-NSM	Ῥαβσάκης		0.80	
 Isa.36:12#37	N-ASN	οὖρον		0.80	
 Isa.36:13#3	N-NSM	Ῥαψάκης		0.80	
-Isa.36:13#8	ADV	Ἰουδαϊστί	guess	0.40	guess: the model chose outside the candidates
+Isa.36:13#8	ADV	Ἰουδαϊστί		0.80	
 Isa.36:13#19	N-GPM	Ἀσσύριοι		0.80	
 Isa.36:14#1	D-APN	ὅδε, ἥδε		0.80	
 Isa.36:14#13	V-ADN	ῥύομαι		0.80	

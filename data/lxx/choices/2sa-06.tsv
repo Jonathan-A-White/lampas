@@ -549,7 +549,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.23:24#1	N-NSM	Ἀσαήλ		0.80	
 2Sa.23:24#3	N-GSM	Ἰωάβ		0.80	
 2Sa.23:24#6	T-DPM	ὁ		0.80	
-2Sa.23:24#8	N-NSM	Ἐλεανάν	guess	0.40	guess: the model chose outside the candidates
+2Sa.23:24#8	N-NSM	Ἐλεανάν		0.80	
 2Sa.23:24#10	N-GSM	Δουδεί		0.80	
 2Sa.23:24#12	P-GSM	αὐτός		0.80	
 2Sa.23:24#14	N-DSF	Βαιθλέεμ		0.80	

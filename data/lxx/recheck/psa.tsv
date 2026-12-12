@@ -162,7 +162,7 @@ Psa.60:6#14	N-ASN	ὄνομα		0.80
 Psa.61:1#2	T-ASN	ὁ		0.80	
 Psa.61:3#16	A-ASN-C	πλείων, πλεῖον		0.80	
 Psa.61:5#12	P-GPM	αὐτός		0.80	
-Psa.61:5#13	V-IAI-3P	εὐλογέω	guess	0.40	guess: the model chose outside the candidates
+Psa.61:5#13	V-IAI-3P	εὐλογέω		0.80	
 Psa.61:7#12	V-AAS-1S	μεταναστεύω	unsure	0.50	model: unsure
 Psa.62:10#11	T-APN	ὁ		0.80	
 Psa.62:11#5	N-NPF	μερίς		0.80	

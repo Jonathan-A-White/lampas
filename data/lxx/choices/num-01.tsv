@@ -76,7 +76,7 @@ Num.1:17#5	N-NSM	Ἀαρών		0.80
 Num.1:17#10	V-APP-APM	ἀνακαλέω		0.80	
 Num.1:18#10	T-GSM	ὁ		0.80	
 Num.1:18#11	A-GSM	δεύτερος		0.80	
-Num.1:18#14	V-IAI-3P	ἐπαξονέω	guess	0.40	guess: the model answered with no candidates
+Num.1:18#14	V-IAI-3P	ἐπαξονέω		0.80	
 Num.1:18#16	N-APF	γένεσις		0.80	
 Num.1:18#17	P-GPM	αὐτός		0.80	
 Num.1:18#19	N-APF	πατριά		0.80	
