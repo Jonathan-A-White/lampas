@@ -11,7 +11,7 @@ import { bookOf } from '../data/books';
 import type { Chapter } from '../data/chapter';
 import type { BibleVoice } from '../settings/definitions/bibleVoice';
 import { bibleVoiceChosen, heldBackByData, recordingEligible, recordingWanted, wantsRecording } from './recordedVoice';
-import type { PlanVerse } from './readAloud';
+import { RECORDING_FAILED_NOTICE, type PlanVerse } from './readAloud';
 
 /** The MP3s are 192 kbps mono: 24 KB a second, 1.44 MB a minute, about 86 MB an hour. */
 export const DATA_QUESTION = 'Play David over mobile data? It uses about 1.4 MB a minute (about 86 MB an hour).';
@@ -100,7 +100,12 @@ export interface VoiceDecision {
   notice?: string;
   /** ask the question before reading (only with `mayAsk`); `recorded` is then what Play David on data plays */
   ask?: boolean;
+  /** a reading David began cannot go on in him: the phone's voice says this line aloud before it reads (and `notice` shows it), mw-fnvjof.17.436 */
+  spoken?: string;
 }
+
+/** The line said, and shown, where a reading in David cannot reach the chapter's recording (offline, or the timings did not come). */
+export const RECORDING_UNREACHABLE = RECORDING_FAILED_NOTICE;
 
 function dataNotice(): VoiceDecision {
   if (kept(NOTICED)) return {};
@@ -108,9 +113,28 @@ function dataNotice(): VoiceDecision {
   return { notice: DATA_NOTICE };
 }
 
+/** A reading David began meets the next chapter (mw-fnvjof.17.436): he goes on in it while it is recorded, whatever is woven into it (the recording reads the English; woven Greek and Hebrew stay on
+ * screen, not spoken). Where he cannot go on (Recording on Wi-Fi only and the phone now on mobile data, the chapter not recorded, the recording not reachable) the phone's voice reads, and a line
+ * says so aloud first and shows too: he may be driving, so a change of voice is never silent, and the line is given every time (the one-time notices of a start are not). */
+function stayInDavid(book: string, chapter: Chapter | null, verses: readonly PlanVerse[]): VoiceDecision {
+  if (bibleVoiceChosen() === 'phone') return {}; // he chose the phone's voice meanwhile
+  const line = (text: string): VoiceDecision => ({ notice: text, spoken: text });
+  if (!chapter || verses.length === 0) return {};
+  // not the MSB's English (a Septuagint chapter: David has none of it): the phone's voice reads, and says so; the MSB's chapter on a phone that is offline is the recording not reached
+  if (chapter.translation !== 'msb') return line(notRecordedNotice(bookOf(book)?.name ?? book));
+  if (!recordingEligible(chapter, verses, true)) return line(RECORDING_UNREACHABLE);
+  if (!wantsRecording()) return heldBackByData() ? line(DATA_NOTICE) : {};
+  const timings = chapterTimingsNow(book, chapter.chapter);
+  if (timings !== null && verses.every((v) => spanOf(timings, v.n) !== null)) return { recorded: timings };
+  if (chapterListedNow(book, chapter.chapter) === null) return line(RECORDING_UNREACHABLE);
+  return line(notRecordedNotice(bookOf(book)?.name ?? book));
+}
+
 /** Which voice reads `verses` of this chapter, and what is said about it; decided at the tap with nothing awaited. `mayAsk` is false for a crossing into the next chapter (no tap to
- * play from, and a question in the middle of a reading is no question): the phone's voice reads, with the notice. */
-export function decideVoice(book: string, chapter: Chapter | null, verses: readonly PlanVerse[], mayAsk: boolean): VoiceDecision {
+ * play from, and a question in the middle of a reading is no question): the phone's voice reads, with the notice. `inDavid`: the reading that goes on into this chapter is David's, which stays so
+ * (stayInDavid). */
+export function decideVoice(book: string, chapter: Chapter | null, verses: readonly PlanVerse[], mayAsk: boolean, inDavid = false): VoiceDecision {
+  if (inDavid) return stayInDavid(book, chapter, verses);
   if (bibleVoiceChosen() === 'phone' || !recordingEligible(chapter, verses)) return {};
   const timings = chapterTimingsNow(book, chapter.chapter);
   const has = timings !== null && verses.every((v) => spanOf(timings, v.n) !== null);

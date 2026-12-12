@@ -148,6 +148,11 @@ let completed: string | null = null;
 let recording: ChapterTimings | null = null;
 /** the last verse the recording plays to: at its end the reading goes on as at the end of a spoken verse (afterVerse) */
 let recordedUntil = 0;
+/** The reading in hand is, or was just, heard in David: the chapter it crosses into is read in him while it is recorded (src/speech/crossing.ts, mw-fnvjof.17.436). A natural end keeps it for the
+ * list that reads on (passagePlayer.ts); any other end, a start and the phone's voice taking over clear it. */
+let inDavid = false;
+/** The recording plays whatever the plan holds in Greek or Hebrew (a reading that went on into a chapter with woven words): those words are on screen, not spoken. */
+let davidThrough = false;
 /** A paused recorded reading was skipped on past a chapter's last verse (skipRecordedVerse): the next chapter is opened for it and waits there, paused (mw-82lb97i.47). */
 let holdOnCross = false;
 /** The lock screen shows this reading (src/speech/mediaSession.ts, mw-82lb97i.7): a recording is, or was just, its sound, and it goes on into the next chapter's recording. The phone's voice never has one. */
@@ -199,7 +204,9 @@ export function useReading(): ReadingState {
 function finish(my: number, natural = false): void {
   if (my !== epoch) return;
   epoch++;
+  const was = inDavid;
   dropRecording();
+  inDavid = natural && was;
   lockScreen = false;
   letSleep();
   suspended = null;
@@ -385,19 +392,27 @@ function lastIndexFrom(at: number): number {
 
 const englishOnly = (verses: PlanVerse[]): boolean => verses.every((v) => v.runs.every((r) => r.language === 'english'));
 
+/** Whether the recording reads these verses: English only, unless it went on into a chapter whose woven words are not spoken (davidThrough). */
+const recordable = (verses: PlanVerse[]): boolean => davidThrough || englishOnly(verses);
+
+/** Whether the reading in hand is, or was just, David's (src/speech/crossing.ts). */
+export const readingInDavid = (): boolean => inDavid;
+
 /** Stops the recording, if one plays, and forgets it. */
 function dropRecording(): void {
+  inDavid = false;
   if (!recording) return;
   recording = null;
   stopRecording();
 }
 
 /** Plays the reading from verse `from` in `timings`; false when it cannot (the verse or the span's last verse is not in them), and the phone's voice reads instead. */
-function playFromRecording(timings: ChapterTimings, from: number, my: number, title: boolean, held = false): boolean {
+function playFromRecording(timings: ChapterTimings, from: number, my: number, title: boolean, held = false, through = false): boolean {
   const at = plan.findIndex((v) => v.n === from);
   const last = plan[lastIndexFrom(at)];
   const end = at >= 0 && last ? spanOf(timings, last.n)?.end : undefined;
-  if (end === undefined || !englishOnly(plan.slice(at, lastIndexFrom(at) + 1))) return false;
+  if (end === undefined || !(through || englishOnly(plan.slice(at, lastIndexFrom(at) + 1)))) return false;
+  davidThrough = through;
   recording = timings;
   recordedUntil = last.n;
   const played = playRecording(
@@ -418,6 +433,7 @@ function playFromRecording(timings: ChapterTimings, from: number, my: number, ti
   }
   // a play() that threw at once has already handed the verse to the phone's voice (recordingFailed)
   if (recording === timings) {
+    inDavid = true;
     lockScreen = true;
     set({ ...state, onBar: true, recorded: true });
     markVerse(from, at);
@@ -432,7 +448,7 @@ function recordedVerse(n: number, my: number): void {
   const at = plan.findIndex((v) => v.n === n);
   if (at <= now) return;
   if (queued) {
-    if (!englishOnly(queued.filter((v) => v.n >= n))) {
+    if (!recordable(queued.filter((v) => v.n >= n))) {
       dropRecording();
       set({ ...state, onBar: false, recorded: false });
       return readVerse(n, my);
@@ -462,6 +478,7 @@ function recordingReached(my: number): void {
 function recordingFailed(my: number): void {
   if (my !== epoch || !recording) return;
   recording = null;
+  inDavid = false;
   lockScreen = false;
   set({ ...state, notice: RECORDING_FAILED_NOTICE, onBar: false, recorded: false });
   // a paused reading goes on in the phone's voice when he taps Play (resumeReading reads the verse it waits at)
@@ -555,7 +572,7 @@ export function setAnswerGate(gate: ((go: () => void) => void) | null): void {
 
 /** The Reader that opened the chapter a reading was going on into hands over that chapter's plan, and the voice starts its
  * first verse. Nothing happens unless this is the chapter the reading is waiting for (and not paused). */
-export function continueReading(options: { book: string; chapter: number; plan: PlanVerse[]; recorded?: ChapterTimings; notice?: string }): void {
+export function continueReading(options: { book: string; chapter: number; plan: PlanVerse[]; recorded?: ChapterTimings; notice?: string; say?: string; through?: boolean }): void {
   const to = state.crossing;
   const first = options.plan[0];
   const held = holdOnCross && state.status === 'paused';
@@ -567,12 +584,22 @@ export function continueReading(options: { book: string; chapter: number; plan: 
   planBook = options.book;
   queued = null;
   if (!first) return finish(epoch);
-  const notice = noVoiceNotice(first.n, true) ?? options.notice ?? state.notice;
+  // a change of voice from David's is never left unshown: its line comes first, with the missing voice's line after it
+  const missing = noVoiceNotice(first.n, true);
+  const notice = options.say && options.notice ? (missing ? `${options.notice} ${missing}` : options.notice) : missing ?? options.notice ?? state.notice;
   set({ ...state, verse: first.n, notice, crossing: null });
-  if (options.recorded && playFromRecording(options.recorded, first.n, epoch, true, held)) return;
+  if (options.recorded && playFromRecording(options.recorded, first.n, epoch, true, held, options.through === true)) return;
   // no recording for this chapter: the phone's voice has the verse, and a paused reading waits for his Resume
+  inDavid = false;
+  // a reading that was in David and now cannot be says so aloud first (`say`, voiceDecision.ts stayInDavid): a change of voice is never silent
   if (held) set({ ...state, status: 'reading' });
-  readVerse(first.n, epoch);
+  if (options.say) {
+    // the line is handed to the voice with the first verse's runs, and is no part of the plan: going back to the verse later does not say it again
+    const chapterPlan = plan;
+    plan = chapterPlan.map((v, i) => (i === 0 ? { ...v, runs: [{ text: options.say as string, language: 'english' as const }, ...v.runs] } : v));
+    readVerse(first.n, epoch);
+    plan = chapterPlan;
+  } else readVerse(first.n, epoch);
   if (held) pauseReading();
 }
 
@@ -735,7 +762,7 @@ export function skipRecordedVerse(by: -1 | 1): boolean {
   if (queued) {
     // the weave turned on since: a verse that would no longer be English is not skipped to, the reading goes on as it was
     const ahead = queued.filter((v) => v.n >= target.n);
-    if (!englishOnly(ahead)) return false;
+    if (!recordable(ahead)) return false;
     plan = queued;
     queued = null;
     target = plan.find((v) => v.n === target.n) ?? target;
