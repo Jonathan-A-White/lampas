@@ -1,13 +1,14 @@
 // tests/support/lxx-real-data.ts: when the gate runs the Septuagint tests that read the real, git-ignored sources, and the one line it prints (story mw-cv2w9um).
 import { describe, expect, it } from 'vitest';
-import { chosenBooks, decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, snapshotMorpheus, WATCHED } from '../support/lxx-real-data';
+import { chosenBooks, decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, RAW_MARKERS, snapshotMorpheus, WATCHED } from '../support/lxx-real-data';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const SRC = '/laptop/lampas';
 const CWD = '/work/tree';
-const sourcesIn = (root: string): string[] => [`${root}/data/raw/lxx`, `${root}/data/lxx/morpheus/${mappingDir()}/gen.tsv`];
+const rawIn = (root: string): string[] => [`${root}/data/raw/lxx`, ...RAW_MARKERS.map((m) => `${root}/data/raw/lxx/${m}`)];
+const sourcesIn = (root: string): string[] => [...rawIn(root), `${root}/data/lxx/morpheus/${mappingDir()}/gen.tsv`];
 
 const probe = (over: { have?: string[]; links?: string[]; changed?: string[] | null; env?: Record<string, string>; cwd?: string; books?: string[] } = {}): LxxProbe => {
   const have = new Set(over.have ?? []);
@@ -92,9 +93,30 @@ describe('the tests that need the pinned raw sources alone, Psalms and Isaiah wi
   });
 
   it('still run on a checkout that holds the raw sources and no Morpheus cache, which the decision counts as no sources, unless told to skip', () => {
-    const rawOnly = [`${CWD}/data/raw/lxx`];
+    const rawOnly = rawIn(CWD);
     expect(asked({ have: rawOnly })).toEqual({ run: true, rawDir: `${CWD}/data/raw/lxx` });
     expect(asked({ have: rawOnly, env: { LAMPAS_LXX_REAL: 'skip' } }).run).toBe(false);
+  });
+});
+
+// Story mw-u2w5klk.816: `npm run lxx:pending -- --no-morpheus` fetches Swete and TAGNT into data/raw/lxx and nothing else, and the decision took the directory for the whole sources: the tests that read TVTMS then failed
+describe('a data/raw/lxx that holds only some of the sources (mw-u2w5klk.816)', () => {
+  const asked = (over: Parameters<typeof probe>[0]): { run: boolean; rawDir: string } => lxxRawData(decideLxxRealData(probe(over)), probe(over));
+  const partial = [`${CWD}/data/raw/lxx`, `${CWD}/data/raw/lxx/eliranwong/LXX-Swete-1930`, `${CWD}/data/raw/lxx/STEPBible/STEPBible-Data`];
+
+  it('is not the sources for the raw-only tests: TVTMS and Brenton are missing, so they skip and fail nothing', () => {
+    expect(asked({ have: partial })).toEqual({ run: false, rawDir: '' });
+    expect(asked({ have: [...partial, `${CWD}/data/raw/lxx/lxx/tvtms.txt`] }).run).toBe(false);
+  });
+
+  it('is not the sources for the decision either, even with a Morpheus cache beside it', () => {
+    const r = decideLxxRealData(probe({ have: [...partial, `${CWD}/data/lxx/morpheus/${mappingDir()}/gen.tsv`], changed: ['scripts/lxx/ship.ts'] }));
+    expect(r.run).toBe(false);
+    expect(r.line).toMatch(/SKIPPED/);
+  });
+
+  it('is whole once TVTMS and Brenton are there', () => {
+    expect(asked({ have: rawIn(CWD) })).toEqual({ run: true, rawDir: `${CWD}/data/raw/lxx` });
   });
 });
 
@@ -102,7 +124,7 @@ describe('the tests that need the pinned raw sources alone, Psalms and Isaiah wi
 // a book has no Morpheus cache (it is derived without one, and its chapters are pending), and the cache is read from the Laptop's checkout, which other checkouts rebuild and prune while a gate reads it.
 describe('the Morpheus cache the real-data tests read (mw-u2w5klk.501)', () => {
   it('is not sources until every book that has a choices file has its cache file: a half-built cache skips, naming the books, and fails nothing', () => {
-    const have = [`${SRC}/data/raw/lxx`, `${SRC}/data/lxx/morpheus/${mappingDir()}/gen.tsv`];
+    const have = sourcesIn(SRC);
     const whole = decideLxxRealData(probe({ have, books: ['gen'], changed: ['scripts/lxx/ship.ts'] }));
     expect(whole.run).toBe(true);
     const half = decideLxxRealData(probe({ have, books: ['gen', 'exo', 'lev'], changed: ['scripts/lxx/ship.ts'] }));
@@ -116,7 +138,7 @@ describe('the Morpheus cache the real-data tests read (mw-u2w5klk.501)', () => {
   });
 
   it('counts a checkout\'s own complete cache over the lent one, and a lent complete one over an incomplete cwd cache', () => {
-    const cache = (root: string, books: string[]): string[] => [`${root}/data/raw/lxx`, ...books.map((b) => `${root}/data/lxx/morpheus/${mappingDir()}/${b}.tsv`)];
+    const cache = (root: string, books: string[]): string[] => [...rawIn(root), ...books.map((b) => `${root}/data/lxx/morpheus/${mappingDir()}/${b}.tsv`)];
     const lent = decideLxxRealData(probe({ have: [...cache(CWD, ['gen']), ...cache(SRC, ['gen', 'exo'])], books: ['gen', 'exo'], changed: ['scripts/lxx/ship.ts'] }));
     expect(lent.run).toBe(true);
     expect(lent.morpheusDir).toBe(`${SRC}/data/lxx/morpheus`);
