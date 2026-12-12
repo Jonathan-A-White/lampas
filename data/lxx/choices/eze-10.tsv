@@ -237,7 +237,7 @@ Eze.45:4#8	V-PAP-DPM	λειτουργέω		0.80
 Eze.45:4#10	T-DSN	ὁ		0.80	
 Eze.45:4#11	A-DSN	ἅγιος		0.80	
 Eze.45:4#14	T-DPM	ὁ		0.80	
-Eze.45:4#15	V-PAP-DPM	ἐγγίζω	guess	0.40	guess: the model chose outside the candidates
+Eze.45:4#15	V-PAP-DPM	ἐγγίζω		0.80	
 Eze.45:4#21	P-DPM	αὐτός		0.80	
 Eze.45:4#28	P-GPM	αὐτός		0.80	
 Eze.45:5#4	N-APF	χιλιάς		0.80	
@@ -477,7 +477,7 @@ Eze.46:14#13	A-ASN	τρίτος		0.80
 Eze.46:14#14	T-GSN	ὁ		0.80	
 Eze.46:14#15	N-GSN	ἵν		0.80	
 Eze.46:14#16	T-GSN	ὁ		0.80	
-Eze.46:14#17	V-AAN	ἀναμίσγω	guess	0.40	guess: the model chose outside the candidates
+Eze.46:14#17	V-AAN	ἀναμίσγω		0.80	
 Eze.46:14#20	N-NSN	μαναά	unsure	0.50	model: unsure
 Eze.46:14#23	N-NSN	πρόσταγμα	unsure	0.50	model: unsure
 Eze.46:14#25	A-GSN	πᾶς		0.80	
@@ -601,7 +601,7 @@ Eze.47:9#29	N-NSN	ὕδωρ, ὕδατος		0.80
 Eze.47:9#30	D-NSN	οὗτος		0.80	
 Eze.47:9#35	A-NSN	πᾶς		0.80	
 Eze.47:9#37	R-ASN	ὅς, ἥ		0.80	
-Eze.47:10#4	N-NPM	ἁλιεύς	guess	0.40	guess: the model chose outside the candidates
+Eze.47:10#4	N-NPM	ἁλιεύς		0.80	
 Eze.47:10#6	N-GSM	Ἰνγαδείν	unsure	0.50	model: unsure
 Eze.47:10#8	N-GSM	Ἐναγαλείμ	unsure	0.50	model: unsure
 Eze.47:10#9	N-NSM	ψυγμός		0.80	

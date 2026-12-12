@@ -553,7 +553,7 @@ Isa.60:14#16	N-NSF	Σειών		0.80
 Isa.60:14#17	A-GSM	ἅγιος		0.80	
 Isa.60:14#18	N-GSM	Ἰσραήλ		0.80	
 Isa.60:15#2	T-ASN	ὁ		0.80	
-Isa.60:15#5	V-RPP-ASF	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Isa.60:15#5	V-RPP-ASF	ἐγκαταλείπω		0.80	
 Isa.60:15#7	V-RPP-ASF	μισέω		0.80	
 Isa.60:15#14	V-FAI-1S	τίθημι		0.80	
 Isa.60:15#16	N-ASN	ἀγαλλίαμα		0.80	

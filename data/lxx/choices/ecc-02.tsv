@@ -195,7 +195,7 @@ Ecc.9:11#27	N-NSM	πλοῦτος		0.80
 Ecc.9:11#31	T-DPM	ὁ		0.80	
 Ecc.9:11#32	V-PAP-DPM	γινώσκω		0.80	
 Ecc.9:11#37	N-NSN	ἀπάντημα		0.80	
-Ecc.9:11#38	V-FMI-3S	συναντάω	guess	0.40	guess: the model answered with no candidates
+Ecc.9:11#38	V-FMI-3S	συναντάω		0.80	
 Ecc.9:11#39	A-DPM	σύμπας		0.80	
 Ecc.9:11#40	P-DPM	αὐτός		0.80	
 Ecc.9:12#11	P-GSM	αὐτός		0.80	

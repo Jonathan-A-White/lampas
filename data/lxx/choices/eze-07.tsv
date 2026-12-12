@@ -472,7 +472,7 @@ Eze.36:4#8	D-APN	ὅδε, ἥδε		0.80
 Eze.36:4#23	T-DPN	ὁ	unsure	0.50	model: unsure
 Eze.36:4#24	V-RPP-DPN	ἐξερημόω	unsure	0.50	model: unsure
 Eze.36:4#26	V-RPP-DPN	ἀφανίζω	unsure	0.50	model: unsure
-Eze.36:4#31	V-RPP-DPF	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Eze.36:4#31	V-RPP-DPF	ἐγκαταλείπω		0.80	
 Eze.36:4#38	N-ASN	καταπάτημα		0.80	
 Eze.36:4#42	ADV	περικύκλῳ		0.80	
 Eze.36:5#2	D-ASN	οὗτος		0.80	

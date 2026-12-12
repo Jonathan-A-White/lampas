@@ -524,7 +524,7 @@ Psa.36:24#9	P-GSM	αὐτός		0.80
 Psa.36:25#5	V-AAI-1S	γηράσκω		0.80	
 Psa.36:25#8	V-2AAI-1S	εἴδω		0.80	
 Psa.36:25#9	A-ASM	δίκαιος		0.80	
-Psa.36:25#10	V-RPP-ASM	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Psa.36:25#10	V-RPP-ASM	ἐγκαταλείπω		0.80	
 Psa.36:25#12	T-ASN	ὁ		0.80	
 Psa.36:25#13	N-ASN	σπέρμα		0.80	
 Psa.36:25#14	P-GSM	αὐτός		0.80	

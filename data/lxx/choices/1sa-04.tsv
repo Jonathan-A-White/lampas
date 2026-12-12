@@ -433,7 +433,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:11#11	D-APN	οὗτος		0.80	
 1Sa.17:32#3	N-NSM	Δαυείδ		0.80	
 1Sa.17:32#5	N-ASM	Σαούλ		0.80	
-1Sa.17:32#8	V-2AAM-3S	συμπίτνω		0.80	
+1Sa.17:32#8	V-2AAM-3S	συμπίπτω		0.80	
 1Sa.17:32#22	T-GSM	ὁ		0.80	
 1Sa.17:32#23	A-GSM	ἀλλόφυλος		0.80	
 1Sa.17:32#24	D-GSM	οὗτος		0.80	

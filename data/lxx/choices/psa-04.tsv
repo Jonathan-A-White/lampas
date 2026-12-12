@@ -208,7 +208,7 @@ Psa.43:5#12	V-PNP-NSM	ἐντέλλω		0.80
 Psa.43:5#15	N-GSM	Ἰακώβ		0.80	
 Psa.43:6#6	V-FAI-1P	κερατίζω		0.80	
 Psa.43:6#12	V-FAI-1P	ἐξουθενόω		0.80	
-Psa.43:6#14	V-PMP-APM	ἐπανίστημι	guess	0.40	guess: the model answered with no candidates
+Psa.43:6#14	V-PMP-APM	ἐπανίστημι		0.80	
 Psa.43:7#7	V-FAI-1S	ἐλπίζω		0.80	
 Psa.43:9#4	V-FPI-1P	ἐπαινέω		0.80	
 Psa.43:9#13	V-FDI-1P	ἐξομολογέομαι		0.80	
@@ -651,7 +651,7 @@ Psa.50:13#9	T-ASN	ὁ		0.80
 Psa.50:13#10	N-ASN	πνεῦμα		0.80	
 Psa.50:13#11	T-ASN	ὁ		0.80	
 Psa.50:13#12	A-ASN	ἅγιος		0.80	
-Psa.50:13#15	V-2AAS-2S	ἀνταναιρέω	guess	0.40	guess: the model answered with no candidates
+Psa.50:13#15	V-2AAS-2S	ἀνταναιρέω		0.80	
 Psa.50:13#17	S-1SGSN	ἐγώ		0.80	
 Psa.50:15#1	V-FAI-1S	διδάσκω		0.80	
 Psa.50:15#10	V-FAI-3P	ἐπιστρέφω		0.80	

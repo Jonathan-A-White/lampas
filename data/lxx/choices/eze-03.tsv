@@ -486,7 +486,7 @@ Eze.16:44#4	K-APN	ὅσος		0.80
 Eze.16:45#4	N-NSF	θυγάτηρ		0.80	
 Eze.16:45#16	T-APN	ὁ		0.80	
 Eze.16:45#17	N-APN	τέκνον		0.80	
-Eze.16:45#25	V-AMP-NPF	ἀπωθέω	guess	0.40	guess: the model answered with no candidates
+Eze.16:45#25	V-AMP-NPF	ἀπωθέω		0.80	
 Eze.16:45#28	P-GPF	αὐτός		0.80	
 Eze.16:45#30	T-APN	ὁ		0.80	
 Eze.16:45#31	N-APN	τέκνον		0.80	

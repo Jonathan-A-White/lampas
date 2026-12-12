@@ -470,7 +470,7 @@ Isa.19:7#13	V-PPP-NSN	σπείρω		0.80
 Isa.19:7#17	V-FPI-3S	ξηραίνω		0.80	
 Isa.19:7#18	A-NSN	ἀνεμόφθορος		0.80	
 Isa.19:8#2	V-FAI-3P	στενάζω		0.80	
-Isa.19:8#4	N-NPM	ἁλιεύς	guess	0.40	guess: the model chose outside the candidates
+Isa.19:8#4	N-NPM	ἁλιεύς		0.80	
 Isa.19:8#6	V-FAI-3P	στενάζω		0.80	
 Isa.19:8#10	N-APN	ἄγκιστρον		0.80	
 Isa.19:9#6	T-ASN	ὁ		0.80	

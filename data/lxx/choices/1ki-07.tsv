@@ -522,7 +522,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.20:21#14	N-GSM	Ἀχαάβ		0.80	
 1Ki.20:21#15	V-PAP-ASM	οὐρέω		0.80	
 1Ki.20:21#19	V-PPP-ASM	συνέχω		0.80	
-1Ki.20:21#21	V-RPP-ASM	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+1Ki.20:21#21	V-RPP-ASM	ἐγκαταλείπω		0.80	
 1Ki.20:21#23	N-DSM	Ἰσραήλ		0.80	
 1Ki.20:22#9	N-GSM	Ἰεροβοάμ		0.80	
 1Ki.20:22#11	N-GSM	Ναβάθ		0.80	
