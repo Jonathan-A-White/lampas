@@ -673,7 +673,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.16:6#19	R-APN	ὅς, ἥ		0.80	
 2Ch.16:6#21	N-NSM	Βαασά		0.80	
 2Ch.16:6#25	P-DPM	αὐτός	unsure	0.50	model: unsure
-2Ch.16:6#27	N-ASF	Γάβαε	guess	0.40	guess: the model answered with no candidates
+2Ch.16:6#27	N-ASF	Γάβαε		0.80	
 2Ch.16:7#5	D-DSM	ἐκεῖνος		0.80	
 2Ch.16:7#7	N-NSM	Ἁναμεί		0.80	
 2Ch.16:7#11	N-ASM	Ἀσά		0.80	

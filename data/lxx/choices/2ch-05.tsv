@@ -208,7 +208,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.24:1#14	N-DSF	Ἱερουσαλήμ		0.80	
 2Ch.24:1#16	N-NSN	ὄνομα		0.80	
 2Ch.24:1#19	P-GSM	αὐτός		0.80	
-2Ch.24:1#20	N-NSF	Ἀβιά	guess	0.40	guess: the model chose outside the candidates
+2Ch.24:1#20	N-NSF	Ἀβιά		0.80	
 2Ch.24:1#22	N-GSF	Βηρσάβεε		0.80	
 2Ch.24:2#3	N-NSM	Ἰωάς		0.80	
 2Ch.24:2#4	T-ASN	ὁ		0.80	

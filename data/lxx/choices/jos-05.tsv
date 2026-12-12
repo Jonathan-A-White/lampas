@@ -217,7 +217,7 @@ Jos.21:31#14	A-NPF	τέσσαρες		0.80
 Jos.21:32#5	N-GSM	Νεφθαλεί		0.80	
 Jos.21:32#10	T-DSM	ὁ		0.80	
 Jos.21:32#11	V-AAP-DSM	φονεύω		0.80	
-Jos.21:32#13	N-ASF	Κάδες	guess	0.40	guess: the model answered with no candidates
+Jos.21:32#13	N-ASF	Κάδες		0.80	
 Jos.21:32#18	T-APN	ὁ		0.80	
 Jos.21:32#19	V-RPP-APN	ἀφορίζω		0.80	
 Jos.21:32#25	T-APN	ὁ		0.80	

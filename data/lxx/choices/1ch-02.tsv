@@ -724,7 +724,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:58#6	N-APN	περισπόρια		0.80	
 1Ch.6:58#12	T-APN	ὁ		0.80	
 1Ch.6:58#13	N-APN	περισπόρια		0.80	
-1Ch.6:59#3	N-ASF	Ἀσάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:59#3	N-ASF	Ἀσάν		0.80	
 1Ch.6:59#5	T-APN	ὁ		0.80	
 1Ch.6:59#6	N-APN	περισπόρια		0.80	
 1Ch.6:59#12	T-APN	ὁ		0.80	
@@ -814,7 +814,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:71#22	T-APN	ὁ		0.80	
 1Ch.6:71#23	N-APN	περισπόρια		0.80	
 1Ch.6:72#4	N-GSM	Ἰσαχάρ		0.80	
-1Ch.6:72#6	N-ASF	Κέδες	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:72#6	N-ASF	Κέδες		0.80	
 1Ch.6:72#8	T-APN	ὁ		0.80	
 1Ch.6:72#9	N-APN	περισπόρια		0.80	
 1Ch.6:72#15	T-APN	ὁ		0.80	
@@ -831,7 +831,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:75#12	T-APN	ὁ		0.80	
 1Ch.6:75#13	N-APN	περισπόρια		0.80	
 1Ch.6:76#4	N-GSM	Νεφθαλεί		0.80	
-1Ch.6:76#6	N-ASF	Κέδες	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:76#6	N-ASF	Κέδες		0.80	
 1Ch.6:76#11	T-APN	ὁ		0.80	
 1Ch.6:76#12	N-APN	περισπόρια		0.80	
 1Ch.6:76#18	T-APN	ὁ		0.80	

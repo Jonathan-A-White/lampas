@@ -215,7 +215,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.33:3#12	P-GSM	αὐτός		0.80	
 2Ch.33:3#15	N-ASF	στήλη	guess	0.40	guess: the model answered with no candidates
 2Ch.33:3#16	T-DPM	ὁ	guess	0.40	guess: the model answered with no candidates
-2Ch.33:3#17	N-DPM	Βααλείμ	guess	0.40	guess: the model chose outside the candidates
+2Ch.33:3#17	N-DPM	Βααλείμ		0.80	
 2Ch.33:3#20	N-APN	ἄλσος		0.80	
 2Ch.33:3#25	N-DSF	στρατιά	unsure	0.50	model: unsure
 2Ch.33:3#30	P-DPM	αὐτός		0.80	
@@ -392,7 +392,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.34:4#7	T-APN	ὁ		0.80	
 2Ch.34:4#8	N-APN	θυσιαστήριον		0.80	
 2Ch.34:4#9	T-GPM	ὁ		0.80	
-2Ch.34:4#10	N-GPM	Βααλείμ	guess	0.40	guess: the model chose outside the candidates
+2Ch.34:4#10	N-GPM	Βααλείμ		0.80	
 2Ch.34:4#12	T-APN	ὁ		0.80	
 2Ch.34:4#13	A-APN	ὑψηλός		0.80	
 2Ch.34:4#14	T-APN	ὁ		0.80	

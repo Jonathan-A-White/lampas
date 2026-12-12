@@ -344,7 +344,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:44#10	N-GSM	Ἀραρεί		0.80	
 1Ch.11:45#1	N-NSM	Ἐλθειήλ		0.80	
 1Ch.11:45#3	N-GSM	Σαμερεί		0.80	
-1Ch.11:45#5	N-NSM	Ἰωάζαε	guess	0.40	guess: the model answered with no candidates
+1Ch.11:45#5	N-NSM	Ἰωάζαε		0.80	
 1Ch.11:45#8	P-GSM	αὐτός		0.80	
 1Ch.11:46#1	N-NSM	Λειήλ		0.80	
 1Ch.11:46#5	N-NSM	Ἰαριβεί		0.80	
