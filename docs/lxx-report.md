@@ -41,7 +41,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | 2 Chronicles (2Ch) | 21,059 | 65.3% | 3.8% | 6.6% | 24.2% | 0 | 0.4% | 0.5 | 3.1% of 255 | 3 / 8 / 69 | all | SHIPPABLE |
 | Ezra (Ezr) | 5,332 | 61.3% | 3.2% | 6.9% | 28.6% | 0 | 0.7% | 0.0 | 3.9% of 76 | 0 / 4 / 32 | all | SHIPPABLE |
 | Nehemiah (Neh) | 7,336 | 64.3% | 4.2% | 5.7% | 25.8% | 2 | 0.6% | 0.0 | 4.2% of 95 | 5 / 9 / 33 | 1-4, 6-7, 9-11, 13 of 13 | NOT: pending: 2 |
-| Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 24.7% | 76 | 0.3% | 0.2 | — | 1 / 1 / 15 | 1-9 of 10 | NOT: pending: 76 |
+| Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 26.0% | 0 | 0.3% | 0.2 | — | 1 / 1 / 16 | all | SHIPPABLE |
 | Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | 2.6% of 193 | 10 / 7 / 51 | all | SHIPPABLE |
 | Psalms (Psa) | 34,615 | 65.2% | 4.8% | 5.4% | 24.6% | 1 | 0.8% | 0.4 | 3.8% of 426 | 99 / 39 / 132 | 1-104, 106-151 of 151 | NOT: pending: 1 |
 | Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 29.5% | 0 | 0.2% | 0.3 | 1.2% of 163 | 3 / 1 / 15 | all | SHIPPABLE |
@@ -65,6 +65,6 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 0.0% | 1,203 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 1203 |
 | Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 0.0% | 340 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 340 |
 
-476,129 words in 39 books; 27 SHIPPABLE, 31 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
+476,129 words in 39 books; 28 SHIPPABLE, 31 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
 
 <!-- lxx-report:end -->

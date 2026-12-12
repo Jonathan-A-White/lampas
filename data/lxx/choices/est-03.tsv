@@ -1,0 +1,77 @@
+ref	parsing	lemma	mark	confidence	note
+Est.10:2#4	P-GSM	αὐτός		0.80	
+Est.10:2#13	P-GSM	αὐτός		0.80	
+Est.10:2#19	N-GPM	Πέρσης		0.80	
+Est.10:2#21	N-GPM	Μῆδος		0.80	
+Est.10:2#23	N-ASN	μνημόσυνον		0.80	
+Est.10:3#7	N-ASM	Ἀρταξέρξης		0.80	
+Est.10:3#15	V-RPP-NSM	δοξάζω		0.80	
+Est.10:3#20	V-PPP-NSM	φιλέω		0.80	
+Est.10:3#21	V-INI-3S	διηγέομαι		0.80	
+Est.10:3#24	A-DSN	πᾶς		0.80	
+Est.10:3#27	P-GSM	αὐτός		0.80	
+Est.10:3#30	N-NSM	Μαρδοχαῖος		0.80	
+Est.10:3#35	D-NPN	οὗτος		0.80	
+Est.10:3#41	R-GSN	ὅς, ἥ		0.80	
+Est.10:3#42	V-2AAI-1S	εἴδω		0.80	
+Est.10:3#46	D-GPM	οὗτος		0.80	
+Est.10:3#51	P-GPM	αὐτός		0.80	
+Est.10:3#56	R-NSF	ὅς, ἥ		0.80	
+Est.10:3#61	N-NSN	φῶς		0.80	
+Est.10:3#65	N-NSN	ὕδωρ, ὕδατος		0.80	
+Est.10:3#66	A-NSN	πολύς		0.80	
+Est.10:3#67	N-NSF	Ἐσθήρ		0.80	
+Est.10:3#81	N-NPM	δράκων		0.80	
+Est.10:3#85	N-NSM	Ἁμάν		0.80	
+Est.10:3#86	T-NPN	ὁ		0.80	
+Est.10:3#88	N-NPN	ἔθνος		0.80	
+Est.10:3#89	T-NPN	ὁ		0.80	
+Est.10:3#90	V-APP-NPN	ἐπισυνάγω		0.80	
+Est.10:3#92	T-ASN	ὁ		0.80	
+Est.10:3#93	N-ASN	ὄνομα		0.80	
+Est.10:3#96	T-NSN	ὁ		0.80	
+Est.10:3#98	N-NSN	ἔθνος		0.80	
+Est.10:3#99	T-NSN	ὁ		0.80	
+Est.10:3#100	S-1SNSN	ἐμός		0.80	
+Est.10:3#103	N-NSM	Ἰσραήλ		0.80	
+Est.10:3#110	V-APP-NPM	σῴζω		0.80	
+Est.10:3#116	P-GSM	αὐτός		0.80	
+Est.10:3#122	A-GPN	πᾶς		0.80	
+Est.10:3#123	T-GPN	ὁ		0.80	
+Est.10:3#124	A-GPN	κακός		0.80	
+Est.10:3#125	D-GPN	οὗτος		0.80	
+Est.10:3#130	T-APN	ὁ		0.80	
+Est.10:3#131	N-APN	σημεῖον		0.80	
+Est.10:3#133	T-APN	ὁ		0.80	
+Est.10:3#134	N-APN	τέρας		0.80	
+Est.10:3#135	T-APN	ὁ		0.80	
+Est.10:3#136	A-APN	μέγας		0.80	
+Est.10:3#137	R-NPN	ὅς, ἥ		0.80	
+Est.10:3#144	D-ASN	οὗτος		0.80	
+Est.10:3#155	A-DPN	πᾶς		0.80	
+Est.10:3#159	V-2AAI-3P	ἔρχομαι		0.80	
+Est.10:3#162	N-NPM	κλῆρος		0.80	
+Est.10:3#176	A-DPN	πᾶς		0.80	
+Est.10:3#185	P-GSM	αὐτός		0.80	
+Est.10:3#190	F-3GSM	ἑαυτοῦ		0.80	
+Est.10:3#193	P-DPM	αὐτός		0.80	
+Est.10:3#199	N-DSM	Ἀδάρ		0.80	
+Est.10:3#205	T-GSM	ὁ		0.80	
+Est.10:3#206	P-GSM	αὐτός		0.80	
+Est.10:3#225	P-GSM	αὐτός		0.80	
+Est.10:3#226	N-DSM	Ἰσραήλ		0.80	
+Est.10:3#229	V-PAP-GSM	βασιλεύω		0.80	
+Est.10:3#230	N-GSM	Πτολεμαῖος		0.80	
+Est.10:3#232	N-GSF	Κλεοπάτρη		0.80	
+Est.10:3#233	V-2AAI-3S	εἰσφέρω		0.80	
+Est.10:3#234	N-NSM	Δοσίθεος		0.80	
+Est.10:3#242	N-NSM	Πτολεμαῖος		0.80	
+Est.10:3#245	P-GSM	αὐτός		0.80	
+Est.10:3#249	T-GPF	ὁ	unsure	0.50	model: unsure
+Est.10:3#250	N-GPF	Φρουραί	unsure	0.50	model: unsure
+Est.10:3#252	V-IAI-3P	φημί		0.80	
+Est.10:3#255	V-RAN	ἑρμηνεύω	guess	0.40	guess: the model answered with no candidates
+Est.10:3#256	N-ASM	Λυσίμαχος		0.80	
+Est.10:3#257	N-GSM	Πτολεμαῖος		0.80	
+Est.10:3#258	T-GPM	ὁ		0.80	
+Est.10:3#260	N-DSF	Ἱερουσαλήμ		0.80	
