@@ -12,7 +12,8 @@ Morpheus mapping: 11.
 | Ezra 3 | 13 | 393 | 307 | 78.1% | 51.7% | — |
 | Ezra 4 | 24 | 538 | 420 | 78.1% | 53.5% | — |
 | Ezra 5 | 17 | 448 | 361 | 80.6% | 55.6% | — |
+| Ezra 10 | 44 | 708 | 574 | 81.1% | 55.8% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ezra | 135 | 2,239 | 1,760 | 78.6% | 52.3% | — |
+| Ezra | 179 | 2,947 | 2,334 | 79.2% | 53.1% | — |
