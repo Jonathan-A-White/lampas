@@ -334,7 +334,6 @@ export const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
     ['ὑπέρ-εἶδον', 'ὑπεροράω'],
     ['ὑπέρ-ἰδέω', 'ὑπεροράω'],
     ['μετά-ἐπιμελέομαι', 'μεταμέλλομαι'],
-    ['ἀπό-σχάω', ''],
     ['εἰσ-χάω', ''],
     ['ἀπό-ἰσχνέομαι', ''],
     ['κατά-ἁγιάζω', 'καθαγιάζω'],
@@ -423,16 +422,30 @@ export const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
   ].map(([wrong, right]) => [wrong.normalize('NFC'), right.normalize('NFC')] as const),
 );
 
+/**
+ * Verbs Morpheus makes up whose PERFECT is a real verb's, by the lemma it prints and the dictionary lemma of that perfect (story mw-u2w5klk.775): ἀπό-σχάω is printed for ἀπεσχήμεθα (1Sa.21:5#12), the perfect middle of
+ * ἀπέχω (ἔσχημαι is ἔχω's); its other tenses (a made-up imperfect and pluperfect of σχάω) are no reading of any form here, and stay left out (MORPHEUS_LEMMAS says '').
+ */
+const PERFECT_ONLY_LEMMAS: ReadonlyMap<string, string> = new Map([['ἀπό-σχάω', 'ἀπέχω']].map(([wrong, right]) => [wrong.normalize('NFC'), right.normalize('NFC')] as const));
+
+/** A verb Morpheus lists under its Aeolic or poetic present in -πίτνω (ἐμπίτνω, ἐκπίτνω, συμπίτνω, προσπίτνω: every form of ἐμπίπτω and the others, story mw-u2w5klk.775) is the dictionary's -πίπτω. */
+const POETIC_PRESENT = /^(.*)πίτνω$/u;
+
 /** The lemma Morpheus printed, as the dictionary has it (MORPHEUS_LEMMAS; '' when the reading is no verb's at all: mapReading leaves it out); a perfect of κατά-λίπτομαι asked of a form that begins ἐγκατ- is ἐγκαταλείπω's. */
-function morpheusLemma(lemma: string, form?: string): string {
-  const right = MORPHEUS_LEMMAS.get(lemma.normalize('NFC'));
+function morpheusLemma(lemma: string, form?: string, tense?: string): string {
+  const printed = lemma.normalize('NFC');
+  const perfect = PERFECT_ONLY_LEMMAS.get(printed);
+  if (perfect !== undefined) return tense === 'perf' ? perfect : '';
+  const right = MORPHEUS_LEMMAS.get(printed);
   if (right === 'καταλείπω'.normalize('NFC') && form && /^εγκατ/u.test(bareForm(form))) return 'ἐγκαταλείπω'.normalize('NFC');
+  const poetic = POETIC_PRESENT.exec(right ?? printed);
+  if (poetic) return `${poetic[1]}πίπτω`.normalize('NFC');
   return right ?? lemma;
 }
 
 function mapReading(raw: RawAnalysis, form?: string): Mapped[] | string {
   // Morpheus lists a middle deponent under its active -ω (πορεύω); the dictionary lemma has the -μαι voicesOf looks for (story mw-u2w5klk.372)
-  const lemma = dictionaryLemma(morpheusLemma(fromBeta(raw.lemma), form));
+  const lemma = dictionaryLemma(morpheusLemma(fromBeta(raw.lemma), form, words(raw.features)[0]));
   const imperative = aoristPassiveImperative(raw, form, lemma);
   const dialects = words(raw.dialects);
   if (dialects.length && !dialects.includes('attic') && !imperative) return 'a dialect without Attic';
@@ -548,9 +561,9 @@ export const CACHE_HEADER = ['form', 'analyses'];
 /**
  * Which mapping made a cache file. The cache holds the mapped readings, not Morpheus's own output, so a change to the mapping leaves every file made before it with
  * the old readings (a perfect `unmapped`): raise this when mapAnalysis changes what it returns for a form, and `ensureCache` asks the forms again (`npm run lxx:morpheus-check -- --all` rebuilds every host's stale cache; run it on each host after the landing, then `npm run lxx:align`, whose book reports record the mapping). 1 is every file made
- * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494). 7 leaves the unaugmented -θητε reading out where its verb does not begin as the form does (ἐφορεύω for ἐπορεύθητε, story mw-u2w5klk.436). 8 leaves out ἐπαραρίσκω, a verb Morpheus offers beside ἐπαίρω for every aorist passive of it, which the two-letter guard of 7 keeps (story mw-u2w5klk.517). 9 leaves out κριθάω, "to be barley-fed", a verb Morpheus offers beside κρίνω for κρίθητε and the other passive and future forms of κρίνω, which no Septuagint form wants (story mw-u2w5klk.541). 10 maps a contracted adjective in -εος (χρυσοῦς, ἀργυροῦς, χαλκοῦς: table `eos_eh_eon`) as an adjective, A-, where 9 gave it a noun's N- (story mw-u2w5klk.712). 11 does the same for the verbal adjectives (tables `verb_adj1`, `verb_adj2`) and the u-stem adjectives (`us_u`), which 10 still gave N- (story mw-u2w5klk.721).
+ * before the marker existed; 2 maps the perfects (story mw-u2w5klk.32); 3 maps an athematic aorist, a future middle in -ει also as the active, and an α-verb's present subjunctive also as the indicative (story mw-u2w5klk.287); 4 maps the aorist passive imperative second plural in -θητε, which Morpheus prints as an unaugmented Ionic indicative (story mw-u2w5klk.405); 5 names ἐπέχω and the perfect of καταλείπω, ἐκλείπω and ὑπολείπω as the dictionary does, where Morpheus prints ἐπώχατο and κατά-λίπτομαι (story mw-u2w5klk.477); 6 names the verbs Morpheus lists by a later principal part (ἀφεστήξω is ἀφίστημι), a made-up verb or a hyphenated compound TBESG has none of (κατά-λιπάω is καταλείπω) as the dictionary does, or leaves the reading out (story mw-u2w5klk.494). 7 leaves the unaugmented -θητε reading out where its verb does not begin as the form does (ἐφορεύω for ἐπορεύθητε, story mw-u2w5klk.436). 8 leaves out ἐπαραρίσκω, a verb Morpheus offers beside ἐπαίρω for every aorist passive of it, which the two-letter guard of 7 keeps (story mw-u2w5klk.517). 9 leaves out κριθάω, "to be barley-fed", a verb Morpheus offers beside κρίνω for κρίθητε and the other passive and future forms of κρίνω, which no Septuagint form wants (story mw-u2w5klk.541). 10 maps a contracted adjective in -εος (χρυσοῦς, ἀργυροῦς, χαλκοῦς: table `eos_eh_eon`) as an adjective, A-, where 9 gave it a noun's N- (story mw-u2w5klk.712). 11 does the same for the verbal adjectives (tables `verb_adj1`, `verb_adj2`) and the u-stem adjectives (`us_u`), which 10 still gave N- (story mw-u2w5klk.721). 12 names the perfect of ἀπό-σχάω as ἀπέχω's (ἀπεσχήμεθα; its other tenses stay left out) and every -πίτνω verb (ἐμπίτνω, ἐκπίτνω, συμπίτνω) as the -πίπτω the dictionary has (story mw-u2w5klk.775).
  */
-export const MAPPING_VERSION = 11;
+export const MAPPING_VERSION = 12;
 const MARKER = /^# mapping (\d+)$/m;
 
 /** The file's text: tab-separated, a header row, a line `# mapping N`, one row a form in order, `lemma/code` readings joined by ` | ` and one `unmapped` for each reading left out. */
