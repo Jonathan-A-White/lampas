@@ -1,0 +1,77 @@
+ref	parsing	lemma	mark	confidence	note
+Est.1:1#4	N-GSM	Ἀρταξέρξης		0.80	
+Est.1:1#176	P-ASN	αὐτός		0.80	
+Est.1:1#217	P-GPM	αὐτός		0.80	
+Est.1:2#6	V-API-3S	θρονίζομαι		0.80	
+Est.1:3#17	N-GPM	Πέρσης		0.80	
+Est.1:9#10	T-DPN	ὁ		0.80	
+Est.1:18#19	V-FAI-3P	τολμάω		0.80	
+Est.1:18#24	P-GPF	αὐτός		0.80	
+Est.2:4#11	N-GSF	Ἀστίν		0.80	
+Est.2:7#12	N-NSN	ὄνομα		0.80	
+Est.2:7#24	F-3DSM	ἑαυτοῦ		0.80	
+Est.2:7#31	A-NSN	καλός		0.80	
+Est.2:13#19	T-GPN	ὁ		0.80	
+Est.2:14#30	V-APS-3S	καλέω		0.80	
+Est.2:16#8	T-DSM	ὁ		0.80	
+Est.2:17#17	N-ASN	διάδημα		0.80	
+Est.2:18#14	N-APF	ἡμέρα		0.80	
+Est.2:21#12	N-NSM	Μαρδοχαῖος		0.80	
+Est.2:23#21	N-DSF	βιβλιοθήκη		0.80	
+Est.3:1#10	N-ASM	Βουγαῖος	unsure	0.50	model: unsure
+Est.3:1#18	A-GPM	φίλος		0.80	
+Est.3:4#8	V-IAI-3S	ὑπακούω		0.80	
+Est.3:7#27	N-GSM	Μαρδοχαῖος		0.80	
+Est.3:13#67	V-PPP-NSM	ἐπαίρω		0.80	
+Est.3:13#68	A-ASN-C	ἐπιεικής	unsure	0.50	model: unsure
+Est.3:13#95	V-PPP-ASF	ποθέω		0.80	
+Est.3:13#212	V-RPP-GSM	τάσσω		0.80	
+Est.3:13#235	N-GSF	φειδώ		0.80	
+Est.3:15#7	N-ASF	Σουσάν	unsure	0.50	model: unsure
+Est.4:5#19	T-ASN	ὁ		0.80	
+Est.4:8#37	V-2API-2S	τρέφω		0.80	
+Est.4:14#26	I-NSM	τίς		0.80	
+Est.4:15#3	N-NSF	Ἐσθήρ		0.80	
+Est.4:16#29	V-FAI-1P	ἀσιτέω		0.80	
+Est.4:17#22	A-GPN	πᾶς	unsure	0.50	model: unsure
+Est.4:17#342	R-GPN	ὅς, ἥ		0.80	
+Est.4:17#382	N-ASN	θυσιαστήριον		0.80	
+Est.4:17#524	N-GSF	ὀπτασία		0.80	
+Est.5:1#12	T-APN	ὁ		0.80	
+Est.5:1#88	P-GSM	αὐτός		0.80	
+Est.5:9#15	N-ASM	Μαρδοχαῖος		0.80	
+Est.5:10#13	P-GSM	αὐτός		0.80	
+Est.5:14#5	N-NSF	Ζωσάρα		0.80	
+Est.6:13#27	N-NSM	Μαρδοχαῖος		0.80	
+Est.7:2#5	N-DSF	Ἐσθήρ		0.80	
+Est.7:2#24	N-NSN	ἀξίωμα		0.80	
+Est.7:7#4	V-2AAI-3S	ἐξανίστημι		0.80	
+Est.7:8#14	V-PAP-NSM	ἀξιόω		0.80	
+Est.7:9#35	P-GSN	αὐτός	unsure	0.50	model: unsure
+Est.7:10#3	N-NSM	Ἁμάν		0.80	
+Est.8:7#27	I-ASN	τίς	unsure	0.50	model: unsure
+Est.8:9#40	N-DPF	σατραπεία		0.80	
+Est.8:10#14	N-APN	γράμμα		0.80	
+Est.8:12#26	N-NSM	Ἀρταξέρξης		0.80	
+Est.8:12#53	V-PPP-NPM	τιμάω		0.80	
+Est.8:12#95	V-PAP-GSM	κατοπτεύω		0.80	
+Est.8:12#145	N-GPF	ἱστορία		0.80	
+Est.8:12#204	V-RAP-NSM	διΐστημι		0.80	
+Est.8:12#338	N-GSM	Ἁμάν		0.80	
+Est.8:12#366	P-DSM	αὐτός		0.80	
+Est.8:12#389	P-DPM	αὐτός		0.80	
+Est.8:14#19	N-DPN	Σοῦσα		0.80	
+Est.8:17#9	N-NSN	πρόσταγμα		0.80	
+Est.9:1#15	T-NPN	ὁ		0.80	
+Est.9:3#12	N-NPM	γραμματεύς		0.80	
+Est.9:9#2	N-ASM	Μαρμασιμά	unsure	0.50	model: unsure
+Est.9:16#17	T-GPM	ὁ		0.80	
+Est.9:17#2	V-AMI-3P	ἀναπαύω		0.80	
+Est.9:19#35	A-ASF	πέμπτος	unsure	0.50	model: unsure
+Est.9:22#29	N-GSF	ὀδύνη		0.80	
+Est.9:29#11	N-NSM	Ἰουδαῖος		0.80	
+Est.9:29#19	T-GPF	ὁ	unsure	0.50	model: unsure
+Est.10:3#100	S-1SNSN	ἐμός	unsure	0.50	model: unsure
+Est.10:3#124	A-GPN	κακός		0.80	
+Est.10:3#199	N-DSM	Ἀδάρ	unsure	0.50	model: unsure
+Est.10:3#229	V-PAP-GSM	βασιλεύω		0.80	
