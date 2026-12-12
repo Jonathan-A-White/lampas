@@ -1,0 +1,625 @@
+ref	parsing	lemma	mark	confidence	note
+Ezr.6:1#2	N-NSM	Δαρεῖος		0.80	
+Ezr.6:1#11	CONJ	ὅπου		0.80	
+Ezr.6:1#13	N-NSF	γάζα		0.80	
+Ezr.6:2#7	N-DSF	βᾶρις		0.80	
+Ezr.6:2#8	N-NSF	κεφαλίς		0.80	
+Ezr.6:2#11	D-NSN	οὗτος	unsure	0.50	model: unsure
+Ezr.6:2#12	V-RPP-NSN	γράφω		0.80	
+Ezr.6:2#15	N-NSN	ὑπόμνημα	unsure	0.50	model: unsure
+Ezr.6:3#4	N-GSM	Κῦρος		0.80	
+Ezr.6:3#6	N-NSM	Κῦρος		0.80	
+Ezr.6:3#14	T-GSM	ὁ		0.80	
+Ezr.6:3#16	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.6:3#19	ADV	οὗ		0.80	
+Ezr.6:3#20	V-PAI-3P	θυσιάζω		0.80	
+Ezr.6:3#21	T-APN	ὁ		0.80	
+Ezr.6:3#22	N-APN	θυσίασμα		0.80	
+Ezr.6:3#25	N-ASN	ἔπαρμα		0.80	
+Ezr.6:3#26	N-ASN	ὕψος	unsure	0.50	model: unsure
+Ezr.6:3#27	N-APM	πῆχυς		0.80	
+Ezr.6:4#2	N-NPM	δόμος		0.80	
+Ezr.6:4#3	A-NPM	λίθινος		0.80	
+Ezr.6:4#4	A-NPM	τρεῖς, τρία		0.80	
+Ezr.6:4#6	N-NSM	δόμος		0.80	
+Ezr.6:4#7	A-NSM	ξύλινος		0.80	
+Ezr.6:5#2	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.6:5#3	N-NPN	σκεῦος	unsure	0.50	model: unsure
+Ezr.6:5#6	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.6:5#7	A-NPN	ἀργύρεος	unsure	0.50	model: unsure
+Ezr.6:5#9	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.6:5#10	A-NPN	χρύσεος	unsure	0.50	model: unsure
+Ezr.6:5#11	R-APN	ὅς, ἥ		0.80	
+Ezr.6:5#12	N-NSM	Ναβουχοδονοσόρ		0.80	
+Ezr.6:5#16	T-GSM	ὁ		0.80	
+Ezr.6:5#18	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.6:6#2	V-FAI-2P	δίδωμι		0.80	
+Ezr.6:6#3	N-VPM	ἔπαρχος		0.80	
+Ezr.6:6#7	N-VSM	Σαθαρβουζανά		0.80	
+Ezr.6:6#11	P-GPM	αὐτός		0.80	
+Ezr.6:6#12	N-VPM	Ἀφαρσαχαῖος		0.80	
+Ezr.6:6#14	ADV	πέρα	unsure	0.50	model: unsure
+Ezr.6:6#16	ADV	μακρός		0.80	
+Ezr.6:7#2	T-ASN	ὁ		0.80	
+Ezr.6:7#3	N-ASN	ἔργον		0.80	
+Ezr.6:7#19	P-GSM	αὐτός		0.80	
+Ezr.6:8#3	P-1GS	ἐγώ		0.80	
+Ezr.6:8#5	N-NSF	γνώμη		0.80	
+Ezr.6:8#8	X-ASN	τις		0.80	
+Ezr.6:8#22	V-PAP-GPN	ὑπάρχω		0.80	
+Ezr.6:8#24	T-GPM	ὁ		0.80	
+Ezr.6:8#25	N-GPM	φόρος		0.80	
+Ezr.6:8#30	N-NSF	δαπάνη		0.80	
+Ezr.6:8#32	V-PPP-NSF	δίδωμι		0.80	
+Ezr.6:8#35	D-DPM	ἐκεῖνος		0.80	
+Ezr.6:8#36	T-ASN	ὁ		0.80	
+Ezr.6:9#2	R-NSN	ὅς, ἥ	unsure	0.50	model: unsure
+Ezr.6:9#4	N-NSN	ὑστέρημα	unsure	0.50	model: unsure
+Ezr.6:9#13	N-APF	ὁλοκαύτωσις		0.80	
+Ezr.6:9#18	N-APM	πυρός		0.80	
+Ezr.6:9#19	N-ASN	ἅλας		0.80	
+Ezr.6:9#21	N-ASN	ἔλαιον		0.80	
+Ezr.6:9#23	T-ASN	ὁ		0.80	
+Ezr.6:9#24	N-ASN	ῥῆμα		0.80	
+Ezr.6:9#26	T-GPM	ὁ		0.80	
+Ezr.6:9#28	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.6:9#30	V-PPP-NSN	δίδωμι		0.80	
+Ezr.6:9#31	P-DPM	αὐτός		0.80	
+Ezr.6:9#35	R-ASN	ὅς, ἥ		0.80	
+Ezr.6:10#10	V-PNS-3P	προσεύχομαι		0.80	
+Ezr.6:10#17	P-GSM	αὐτός		0.80	
+Ezr.6:11#3	P-1GS	ἐγώ		0.80	
+Ezr.6:11#5	N-NSF	γνώμη		0.80	
+Ezr.6:11#11	T-ASN	ὁ		0.80	
+Ezr.6:11#12	N-ASN	ῥῆμα		0.80	
+Ezr.6:11#13	D-ASN	οὗτος		0.80	
+Ezr.6:11#15	V-FPI-3S	καθαιρέω		0.80	
+Ezr.6:11#16	N-NSN	ξύλον		0.80	
+Ezr.6:11#20	P-GSM	αὐτός		0.80	
+Ezr.6:11#22	V-RPP-NSM	ὀρθόω		0.80	
+Ezr.6:11#23	V-2FPI-3S	πλήσσω		0.80	
+Ezr.6:11#25	P-GSN	αὐτός	unsure	0.50	model: unsure
+Ezr.6:11#29	P-GSM	αὐτός		0.80	
+Ezr.6:11#30	T-ASN	ὁ	unsure	0.50	model: unsure
+Ezr.6:11#33	V-FPI-3S	ποιέω		0.80	
+Ezr.6:12#4	R-GSM	ὅς, ἥ		0.80	
+Ezr.6:12#5	V-PAI-3S	κατασκηνόω		0.80	
+Ezr.6:12#6	T-NSN	ὁ		0.80	
+Ezr.6:12#7	N-NSN	ὄνομα		0.80	
+Ezr.6:12#9	V-FAI-3S	καταστρέφω		0.80	
+Ezr.6:12#15	V-FAI-3S	ἐκτείνω		0.80	
+Ezr.6:12#18	P-GSM	αὐτός		0.80	
+Ezr.6:12#26	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.6:12#28	N-NSM	Δαρεῖος		0.80	
+Ezr.6:13#2	N-NSM	Τανθαναί		0.80	
+Ezr.6:13#3	N-NSM	ἔπαρχος		0.80	
+Ezr.6:13#7	N-NSM	Σαθαρβουζάν		0.80	
+Ezr.6:13#11	P-GSM	αὐτός		0.80	
+Ezr.6:13#13	R-ASN	ὅς, ἥ		0.80	
+Ezr.6:13#15	N-NSM	Δαρεῖος		0.80	
+Ezr.6:14#6	V-PAI-3P	οἰκοδομέω		0.80	
+Ezr.6:14#12	N-GSM	Ἁγγαῖος		0.80	
+Ezr.6:14#18	N-GSM	Ἀδώ		0.80	
+Ezr.6:14#22	V-AMI-3P	καταρτίζω		0.80	
+Ezr.6:14#26	N-GSM	Ἰσραήλ		0.80	
+Ezr.6:14#30	N-GSM	Κῦρος		0.80	
+Ezr.6:14#32	N-GSM	Δαρεῖος		0.80	
+Ezr.6:14#34	N-GSM	Ἀσταρθά		0.80	
+Ezr.6:14#36	N-GPM	Πέρσης		0.80	
+Ezr.6:15#7	N-GSF	ἡμέρα		0.80	
+Ezr.6:15#10	N-GSM	Ἀδάρ		0.80	
+Ezr.6:15#13	N-NSN	ἔτος		0.80	
+Ezr.6:15#14	A-NSN	ἕκτος		0.80	
+Ezr.6:15#17	N-GSM	Δαρεῖος		0.80	
+Ezr.6:16#5	N-GSM	Ἰσραήλ		0.80	
+Ezr.6:16#15	N-GSF	ἀποικεσία		0.80	
+Ezr.6:16#16	N-APN	ἐγκαίνια		0.80	
+Ezr.6:16#22	N-DSF	εὐφροσύνη		0.80	
+Ezr.6:17#4	T-APN	ὁ		0.80	
+Ezr.6:17#5	N-APN	ἐγκαίνια		0.80	
+Ezr.6:17#17	N-GPF	αἴξ	unsure	0.50	model: unsure
+Ezr.6:17#19	N-GSF	ἁμαρτία		0.80	
+Ezr.6:17#21	A-GSM	πᾶς		0.80	
+Ezr.6:17#22	N-GSM	Ἰσραήλ		0.80	
+Ezr.6:17#27	N-GSM	Ἰσραήλ		0.80	
+Ezr.6:18#6	N-DSF	διαίρεσις		0.80	
+Ezr.6:18#7	P-GPM	αὐτός		0.80	
+Ezr.6:18#13	P-GPM	αὐτός		0.80	
+Ezr.6:18#15	N-DSF	δουλεία		0.80	
+Ezr.6:18#17	T-GSM	ὁ		0.80	
+Ezr.6:18#19	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.6:18#24	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
+Ezr.6:19#7	T-ASN	ὁ		0.80	
+Ezr.6:19#8	N-ASN	πάσχα		0.80	
+Ezr.6:20#2	V-API-3P	καθαρίζω	guess	0.40	guess: the model answered with no candidates
+Ezr.6:20#13	V-AAI-3P	σφάζω		0.80	
+Ezr.6:20#14	T-ASN	ὁ		0.80	
+Ezr.6:20#15	N-ASN	πάσχα		0.80	
+Ezr.6:20#24	P-GPM	αὐτός		0.80	
+Ezr.6:20#28	F-3DPM	ἑαυτοῦ		0.80	
+Ezr.6:21#2	V-AAI-3P	ἐσθίω		0.80	
+Ezr.6:21#5	N-GSM	Ἰσραήλ		0.80	
+Ezr.6:21#6	T-ASN	ὁ		0.80	
+Ezr.6:21#7	N-ASN	πάσχα		0.80	
+Ezr.6:21#14	V-PMP-NSM	χωρίζω	unsure	0.50	model: unsure
+Ezr.6:21#16	N-APF	ἀκαθαρσία		0.80	
+Ezr.6:21#26	N-GSM	Ἰσραήλ		0.80	
+Ezr.6:22#5	T-GPN	ὁ		0.80	
+Ezr.6:22#6	A-GPN	ἄζυμος		0.80	
+Ezr.6:22#8	N-APF	ἡμέρα		0.80	
+Ezr.6:22#10	N-DSF	εὐφροσύνη		0.80	
+Ezr.6:22#12	V-AAI-3S	εὐφραίνω	guess	0.40	guess: the model answered with no candidates
+Ezr.6:22#18	N-GSM	Ἀσσούρ		0.80	
+Ezr.6:22#24	P-GPM	αὐτός		0.80	
+Ezr.6:22#29	N-GSM	Ἰσραήλ		0.80	
+Ezr.7:1#3	T-APN	ὁ		0.80	
+Ezr.7:1#4	N-APN	ῥῆμα		0.80	
+Ezr.7:1#7	N-GSM	Ἀρθασεσθά		0.80	
+Ezr.7:1#9	N-GPM	Πέρσης		0.80	
+Ezr.7:1#11	N-NSM	Ἔσρας		0.80	
+Ezr.7:1#13	N-GSM	Σαραῖος		0.80	
+Ezr.7:1#15	N-GSM	Ζαρεῖος		0.80	
+Ezr.7:1#17	N-GSM	Ἑλκειά		0.80	
+Ezr.7:2#2	N-GSM	Σαλούμ		0.80	
+Ezr.7:2#4	N-GSM	Σαδδούκ		0.80	
+Ezr.7:2#6	N-GSM	Ἀχειτώβ		0.80	
+Ezr.7:3#2	N-GSM	Σαμαρειά		0.80	
+Ezr.7:3#4	N-GSM	Ἐσρειά		0.80	
+Ezr.7:3#6	N-GSM	Μαρερώθ		0.80	
+Ezr.7:4#2	N-GSM	Ζαραιά		0.80	
+Ezr.7:4#4	N-GSM	Σαουιά		0.80	
+Ezr.7:4#6	N-GSM	Βοκκεί		0.80	
+Ezr.7:5#2	N-GSM	Ἀβεισοῦε		0.80	
+Ezr.7:5#4	N-GSM	Φινεές		0.80	
+Ezr.7:5#6	N-GSM	Ἐλεάζαρ		0.80	
+Ezr.7:5#8	N-GSM	Ἀαρών		0.80	
+Ezr.7:6#10	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
+Ezr.7:6#16	N-GSM	Ἰσραήλ		0.80	
+Ezr.7:6#19	P-DSM	αὐτός		0.80	
+Ezr.7:6#25	P-GSM	αὐτός		0.80	
+Ezr.7:6#29	A-DPN	πᾶς		0.80	
+Ezr.7:6#30	R-DPN	ὅς, ἥ		0.80	
+Ezr.7:7#5	N-GSM	Ἰσραήλ		0.80	
+Ezr.7:7#12	T-GPM	ὁ		0.80	
+Ezr.7:7#13	N-GPM	Λευΐτης		0.80	
+Ezr.7:7#22	N-NPM	Ναθινείμ		0.80	
+Ezr.7:7#24	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.7:7#28	T-DSM	ὁ		0.80	
+Ezr.7:7#29	N-DSM	Ἀσαρθαθά		0.80	
+Ezr.7:8#4	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.7:8#9	D-ASN	οὗτος	unsure	0.50	model: unsure
+Ezr.7:8#10	T-ASN	ὁ	unsure	0.50	model: unsure
+Ezr.7:8#11	N-ASN	ἔτος	unsure	0.50	model: unsure
+Ezr.7:8#12	A-ASN	ἕβδομος	unsure	0.50	model: unsure
+Ezr.7:9#7	A-GSM	πέμπτος		0.80	
+Ezr.7:9#10	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.7:9#14	P-GSM	αὐτός		0.80	
+Ezr.7:10#2	N-NSM	Ἔσρας		0.80	
+Ezr.7:10#6	P-GSM	αὐτός		0.80	
+Ezr.7:10#15	N-DSM	Ἰσραήλ		0.80	
+Ezr.7:10#16	N-APN	πρόσταγμα		0.80	
+Ezr.7:10#18	N-ASN	κρίμα		0.80	
+Ezr.7:11#7	R-GSN	ὅς, ἥ		0.80	
+Ezr.7:11#9	N-NSM	Ἀρσαρθαθά		0.80	
+Ezr.7:11#10	T-DSM	ὁ		0.80	
+Ezr.7:11#11	N-DSM	Ἔσρᾳ		0.80	
+Ezr.7:11#22	P-GSM	αὐτός		0.80	
+Ezr.7:12#1	N-NSM	Ἀρσαρθαθά		0.80	
+Ezr.7:12#4	N-DSM	Ἔσρᾳ		0.80	
+Ezr.7:12#11	V-INI-3S	τελέω		0.80	
+Ezr.7:13#2	P-1GS	ἐγώ		0.80	
+Ezr.7:13#4	N-NSF	γνώμη		0.80	
+Ezr.7:13#13	N-GSM	Ἰσραήλ		0.80	
+Ezr.7:13#17	N-GPM	Λευΐτης		0.80	
+Ezr.7:13#20	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.7:14#6	T-GPM	ὁ		0.80	
+Ezr.7:14#13	N-ASF	Ἰουδαία		0.80	
+Ezr.7:14#16	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.7:14#19	P-GPM	αὐτός		0.80	
+Ezr.7:14#20	T-DSM	ὁ		0.80	
+Ezr.7:15#5	N-ASN	ἀργύριον		0.80	
+Ezr.7:15#7	N-ASN	χρυσίον		0.80	
+Ezr.7:15#8	R-ASN	ὅς, ἥ		0.80	
+Ezr.7:15#13	V-ADI-3P	ἑκουσιάζομαι	unsure	0.50	model: unsure
+Ezr.7:15#16	T-GSM	ὁ		0.80	
+Ezr.7:15#17	N-GSM	Ἰσραήλ		0.80	
+Ezr.7:15#18	T-DSM	ὁ		0.80	
+Ezr.7:15#20	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.7:15#21	V-PAP-DSM	κατασκηνόω		0.80	
+Ezr.7:16#2	A-ASN	πᾶς		0.80	
+Ezr.7:16#3	N-ASN	ἀργύριον		0.80	
+Ezr.7:16#5	N-ASN	χρυσίον		0.80	
+Ezr.7:16#6	R-ASN	ὅς, ἥ		0.80	
+Ezr.7:16#7	X-ASN	τις		0.80	
+Ezr.7:16#9	V-2AAS-2S	εὑρίσκω		0.80	
+Ezr.7:16#21	V-PNP-GPM	ἑκουσιάζομαι	unsure	0.50	model: unsure
+Ezr.7:16#27	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.7:17#2	A-ASN	πᾶς		0.80	
+Ezr.7:17#3	V-PNP-ASN	προσπορεύομαι		0.80	
+Ezr.7:17#6	V-AAM-2S	ἐντάσσω		0.80	
+Ezr.7:17#9	D-DSN	οὗτος		0.80	
+Ezr.7:17#14	N-APF	θυσία		0.80	
+Ezr.7:17#15	P-GPM	αὐτός		0.80	
+Ezr.7:17#18	P-GPM	αὐτός		0.80	
+Ezr.7:17#20	V-FAI-2S	προσφέρω		0.80	
+Ezr.7:17#21	P-APN	αὐτός		0.80	
+Ezr.7:17#29	T-GSM	ὁ		0.80	
+Ezr.7:17#31	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.7:18#11	A-DSN	κατάλοιπος		0.80	
+Ezr.7:18#19	A-NSN	ἀρεστός	unsure	0.50	model: unsure
+Ezr.7:19#2	T-APN	ὁ		0.80	
+Ezr.7:19#3	N-APN	σκεῦος		0.80	
+Ezr.7:19#4	T-APN	ὁ		0.80	
+Ezr.7:19#5	V-PPP-APN	δίδωμι		0.80	
+Ezr.7:19#11	V-2AAM-2S	παραδίδωμι		0.80	
+Ezr.7:19#15	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.7:20#2	A-ASN	κατάλοιπος		0.80	
+Ezr.7:20#3	N-GSF	χρεία		0.80	
+Ezr.7:20#6	R-ASN	ὅς, ἥ		0.80	
+Ezr.7:21#3	P-1GS	ἐγώ		0.80	
+Ezr.7:21#4	P-1NS	ἔγωγε	guess	0.40	guess: the model answered with no candidates
+Ezr.7:21#5	N-NSM	Ἀρσαρθαθά		0.80	
+Ezr.7:21#11	N-DPF	γάζα		0.80	
+Ezr.7:21#14	ADV	πέρα	unsure	0.50	model: unsure
+Ezr.7:21#18	A-NSN	πᾶς	unsure	0.50	model: unsure
+Ezr.7:21#19	R-ASN	ὅς, ἥ		0.80	
+Ezr.7:21#23	N-NSM	Ἔσρας		0.80	
+Ezr.7:22#6	N-GSM	πυρός		0.80	
+Ezr.7:22#7	N-GPM	κόρος		0.80	
+Ezr.7:22#15	N-ASN	ἅλας	unsure	0.50	model: unsure
+Ezr.7:22#16	R-GSN	ὅς, ἥ		0.80	
+Ezr.7:23#1	A-NSN	πᾶς		0.80	
+Ezr.7:23#2	R-NSN	ὅς, ἥ		0.80	
+Ezr.7:23#30	P-GSM	αὐτός		0.80	
+Ezr.7:24#3	V-RPI-3S	γνωρίζω		0.80	
+Ezr.7:24#5	A-DPM	πᾶς		0.80	
+Ezr.7:24#13	N-DPM	Ναθεινείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.7:24#18	D-GSM	οὗτος		0.80	
+Ezr.7:24#19	N-NSM	φόρος		0.80	
+Ezr.7:24#24	V-FAI-2S	ἐξουσιάζω		0.80	
+Ezr.7:24#25	V-PMN	καταδουλόω	unsure	0.50	model: unsure
+Ezr.7:25#3	N-VSM	Ἔσρα		0.80	
+Ezr.7:25#4	R-DSM	ὅς, ἥ		0.80	
+Ezr.7:25#12	V-AAM-2S	καθίστημι		0.80	
+Ezr.7:25#13	N-APM	γραμματεύς		0.80	
+Ezr.7:25#19	A-DSM	πᾶς		0.80	
+Ezr.7:25#22	T-DSM	ὁ		0.80	
+Ezr.7:25#24	ADV	πέρα	unsure	0.50	model: unsure
+Ezr.7:25#27	A-DPM	πᾶς		0.80	
+Ezr.7:25#28	T-DPM	ὁ		0.80	
+Ezr.7:25#29	V-RAP-DPM	εἴδω		0.80	
+Ezr.7:25#34	T-DSM	ὁ		0.80	
+Ezr.7:25#36	V-RAP-DSM	εἴδω		0.80	
+Ezr.7:25#37	V-FAI-2P	γνωρίζω		0.80	
+Ezr.7:26#16	T-NSN	ὁ		0.80	
+Ezr.7:26#17	N-NSN	κρίμα		0.80	
+Ezr.7:26#19	V-PNP-NSN	γίνομαι		0.80	
+Ezr.7:26#21	P-GSM	αὐτός		0.80	
+Ezr.7:27#15	T-GSM	ὁ		0.80	
+Ezr.7:27#16	V-AAP-GSM	δοξάζω		0.80	
+Ezr.7:27#20	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.7:28#4	V-AAI-3S	κλίνω	unsure	0.50	model: unsure
+Ezr.7:28#5	N-ASN	ἔλεος		0.80	
+Ezr.7:28#13	P-GSM	αὐτός		0.80	
+Ezr.7:28#15	A-GPM	πᾶς		0.80	
+Ezr.7:28#20	T-GPM	ὁ		0.80	
+Ezr.7:28#21	V-RPP-GPM	ἐπαίρω		0.80	
+Ezr.7:28#24	V-API-1S	κραταιόω		0.80	
+Ezr.7:28#33	V-AAI-1S	συνάγω		0.80	
+Ezr.7:28#35	N-GSM	Ἰσραήλ		0.80	
+Ezr.7:28#37	V-2AAN	ἀναβαίνω		0.80	
+Ezr.7:28#39	P-1GS	ἐγώ		0.80	
+Ezr.8:1#5	N-GPF	πατριά		0.80	
+Ezr.8:1#6	P-GPM	αὐτός	unsure	0.50	model: unsure
+Ezr.8:1#11	P-1GS	ἐγώ		0.80	
+Ezr.8:1#14	N-GSM	Ἀρθασθά		0.80	
+Ezr.8:2#3	N-GSM	Φεινεές		0.80	
+Ezr.8:2#4	N-NSM	Γηρσώμ		0.80	
+Ezr.8:2#7	N-GSM	Ἰθαμάρ		0.80	
+Ezr.8:2#8	N-NSM	Δανιήλ		0.80	
+Ezr.8:2#11	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Ezr.8:3#3	N-GSM	Σαναχιά		0.80	
+Ezr.8:3#6	N-GSM	Φορός	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Ezr.8:3#10	P-GSM	αὐτός		0.80	
+Ezr.8:3#11	T-NSN	ὁ	unsure	0.50	model: unsure
+Ezr.8:3#12	N-NSN	σύστρεμμα	unsure	0.50	model: unsure
+Ezr.8:4#3	N-GSM	Φααθμωάβ		0.80	
+Ezr.8:4#4	N-NSM	Ἐλιανά		0.80	
+Ezr.8:4#6	N-GSM	Ζαρειά		0.80	
+Ezr.8:4#9	P-GSM	αὐτός		0.80	
+Ezr.8:4#10	A-NPM	διακόσιοι		0.80	
+Ezr.8:4#11	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:4#12	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:6#4	N-GSM	Ἀδείν		0.80	
+Ezr.8:6#5	N-NSM	Ὠβήθ		0.80	
+Ezr.8:6#7	N-GSM	Ἰωναθάν		0.80	
+Ezr.8:6#10	P-GSM	αὐτός		0.80	
+Ezr.8:6#12	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:6#13	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:7#4	N-GSM	Ἠλά		0.80	
+Ezr.8:7#5	N-NSM	Ἰοσειά		0.80	
+Ezr.8:7#7	N-GSM	Ἀθελεί		0.80	
+Ezr.8:7#10	P-GSM	αὐτός		0.80	
+Ezr.8:7#12	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:7#13	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:8#4	N-GSM	Σαφατειά		0.80	
+Ezr.8:8#5	N-NSM	Ζαβδειά		0.80	
+Ezr.8:8#7	N-GSM	Μιχαήλ		0.80	
+Ezr.8:8#10	P-GSM	αὐτός		0.80	
+Ezr.8:8#12	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:8#13	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:9#4	N-GSM	Ἰωάβ		0.80	
+Ezr.8:9#5	N-NSM	Ἀδειά		0.80	
+Ezr.8:9#7	N-GSM	Ἰεμά		0.80	
+Ezr.8:9#10	P-GSM	αὐτός		0.80	
+Ezr.8:9#11	A-NPM	διακόσιοι		0.80	
+Ezr.8:9#14	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:9#15	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:10#4	N-GSM	Σαλειμούθ		0.80	
+Ezr.8:10#6	N-NSM	Ἰωσεφειά		0.80	
+Ezr.8:10#9	P-GSM	αὐτός		0.80	
+Ezr.8:10#12	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:10#13	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:11#4	N-GSM	Βαβεί		0.80	
+Ezr.8:11#6	N-NSM	Ἀζαριά		0.80	
+Ezr.8:11#8	N-GSM	Βαβεί		0.80	
+Ezr.8:11#11	P-GSM	αὐτός		0.80	
+Ezr.8:11#14	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:11#15	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:12#4	N-GSM	Ἀστάδ		0.80	
+Ezr.8:12#5	N-NSM	Ἰωνάν		0.80	
+Ezr.8:12#7	N-GSM	Ἁκατάν		0.80	
+Ezr.8:12#10	P-GSM	αὐτός		0.80	
+Ezr.8:12#13	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:12#14	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:13#4	N-GSM	Ἀδανεικάμ		0.80	
+Ezr.8:13#7	D-NPN	οὗτος		0.80	
+Ezr.8:13#8	T-NPN	ὁ		0.80	
+Ezr.8:13#9	N-NPN	ὄνομα		0.80	
+Ezr.8:13#10	P-GPM	αὐτός		0.80	
+Ezr.8:13#11	N-NSM	Ἀλειφάτ		0.80	
+Ezr.8:13#13	N-NSM	Εὐειά		0.80	
+Ezr.8:13#15	N-NSM	Σαμαιά		0.80	
+Ezr.8:13#17	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:13#18	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:14#4	N-GSM	Βαγό		0.80	
+Ezr.8:14#5	N-NSM	Οὐθί		0.80	
+Ezr.8:14#8	P-GSM	αὐτός		0.80	
+Ezr.8:14#10	T-NPN	ὁ	unsure	0.50	model: unsure
+Ezr.8:14#11	A-NPN	ἀρσενικός	unsure	0.50	model: unsure
+Ezr.8:15#2	V-AAI-1S	συνάγω		0.80	
+Ezr.8:15#13	V-2AAI-1P	παρεμβάλλω		0.80	
+Ezr.8:15#15	N-APF	ἡμέρα		0.80	
+Ezr.8:15#16	A-APF	τρεῖς, τρία		0.80	
+Ezr.8:15#18	V-AAI-1S	συνίημι		0.80	
+Ezr.8:15#29	N-GSM	Λευΐ		0.80	
+Ezr.8:15#31	V-2AAI-1S	εὑρίσκω		0.80	
+Ezr.8:16#3	T-DSM	ὁ		0.80	
+Ezr.8:16#4	N-DSM	Ἐλεάζαρ		0.80	
+Ezr.8:16#5	T-DSM	ὁ		0.80	
+Ezr.8:16#6	N-DSM	Ἀριήλ		0.80	
+Ezr.8:16#7	T-DSM	ὁ		0.80	
+Ezr.8:16#8	N-DSM	Σαμαιά		0.80	
+Ezr.8:16#10	T-DSM	ὁ		0.80	
+Ezr.8:16#11	N-DSM	Ἀλωνάμ		0.80	
+Ezr.8:16#13	T-DSM	ὁ		0.80	
+Ezr.8:16#14	N-DSM	Ἀρέβ		0.80	
+Ezr.8:16#16	T-DSM	ὁ		0.80	
+Ezr.8:16#17	N-DSM	Ἐλναθάμ		0.80	
+Ezr.8:16#19	T-DSM	ὁ		0.80	
+Ezr.8:16#20	N-DSM	Ναθάν		0.80	
+Ezr.8:16#22	T-DSM	ὁ		0.80	
+Ezr.8:16#23	N-DSM	Ζαχαρίας		0.80	
+Ezr.8:16#25	T-DSM	ὁ		0.80	
+Ezr.8:16#26	N-DSM	Μεσουάμ		0.80	
+Ezr.8:16#29	T-DSM	ὁ		0.80	
+Ezr.8:16#30	N-DSM	Ἀρείβ		0.80	
+Ezr.8:16#32	T-DSM	ὁ		0.80	
+Ezr.8:16#33	N-DSM	Ἐαναθάν		0.80	
+Ezr.8:17#14	P-GPM	αὐτός		0.80	
+Ezr.8:17#20	P-GPM	αὐτός		0.80	
+Ezr.8:17#21	T-GPM	ὁ		0.80	
+Ezr.8:17#22	N-GPM	Ἀθανείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.8:18#12	N-NSM	σαχώχ	guess	0.40	guess: the model answered with no candidates
+Ezr.8:18#15	N-GSM	Μοολεί		0.80	
+Ezr.8:18#17	N-GSM	Λευΐ		0.80	
+Ezr.8:18#19	N-GSM	Ἰσραήλ		0.80	
+Ezr.8:18#24	P-GSM	αὐτός		0.80	
+Ezr.8:18#26	N-NPM	ἀδελφός		0.80	
+Ezr.8:18#27	P-GSM	αὐτός		0.80	
+Ezr.8:19#6	N-ASM	Ὠσαίας		0.80	
+Ezr.8:19#9	N-GSM	Μεραρεί	guess	0.40	guess: the model answered with no candidates
+Ezr.8:19#10	N-NPM	ἀδελφός		0.80	
+Ezr.8:19#11	P-GSM	αὐτός		0.80	
+Ezr.8:19#14	P-GPM	αὐτός		0.80	
+Ezr.8:20#3	T-GPM	ὁ		0.80	
+Ezr.8:20#4	N-GPM	Ναθεινείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.8:20#5	R-GPM	ὅς, ἥ		0.80	
+Ezr.8:20#7	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Ezr.8:20#13	T-GPM	ὁ		0.80	
+Ezr.8:20#14	N-GPM	Λευΐτης		0.80	
+Ezr.8:20#15	N-NPM	Ναθεινείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.8:20#16	A-NPM	διακόσιοι		0.80	
+Ezr.8:21#8	N-ASM	Θουέ	unsure	0.50	model: unsure
+Ezr.8:21#9	T-GSN	ὁ		0.80	
+Ezr.8:21#16	P-GSM	αὐτός		0.80	
+Ezr.8:22#2	V-API-1S	αἰσχύνω		0.80	
+Ezr.8:22#3	V-AMN	αἰτέω		0.80	
+Ezr.8:22#31	A-ASN	ἀγαθός		0.80	
+Ezr.8:22#33	N-NSN	κράτος		0.80	
+Ezr.8:22#34	P-GSM	αὐτός		0.80	
+Ezr.8:22#37	P-GSM	αὐτός		0.80	
+Ezr.8:22#41	V-PAP-APM	καταλείπω		0.80	
+Ezr.8:23#2	V-AAI-1P	νηστεύω		0.80	
+Ezr.8:23#10	D-GSN	οὗτος		0.80	
+Ezr.8:24#2	V-AAI-1S	διαστέλλω		0.80	
+Ezr.8:24#8	T-DSM	ὁ		0.80	
+Ezr.8:24#9	N-DSM	Σαραιά		0.80	
+Ezr.8:24#10	N-DSM	Ἁσαβιά	unsure	0.50	model: unsure
+Ezr.8:24#13	P-GPM	αὐτός		0.80	
+Ezr.8:24#16	P-GPM	αὐτός		0.80	
+Ezr.8:25#3	P-DPM	αὐτός		0.80	
+Ezr.8:25#4	T-ASN	ὁ		0.80	
+Ezr.8:25#5	N-ASN	ἀργύριον		0.80	
+Ezr.8:25#7	T-ASN	ὁ		0.80	
+Ezr.8:25#8	N-ASN	χρυσίον		0.80	
+Ezr.8:25#10	T-APN	ὁ		0.80	
+Ezr.8:25#11	N-APN	σκεῦος		0.80	
+Ezr.8:25#12	N-GSF	ἀπαρχή		0.80	
+Ezr.8:25#16	R-APN	ὅς, ἥ		0.80	
+Ezr.8:25#23	P-GSM	αὐτός		0.80	
+Ezr.8:25#27	P-GSM	αὐτός		0.80	
+Ezr.8:25#30	N-NSM	Ἰσραήλ		0.80	
+Ezr.8:25#32	V-PPP-NPM	εὑρίσκω	unsure	0.50	model: unsure
+Ezr.8:26#5	P-GPM	αὐτός		0.80	
+Ezr.8:26#7	N-APN	τάλαντον		0.80	
+Ezr.8:26#8	A-APN	ἑξακόσιοι		0.80	
+Ezr.8:26#12	N-APN	σκεῦος		0.80	
+Ezr.8:26#13	A-APN	ἀργύρεος		0.80	
+Ezr.8:26#16	N-APN	τάλαντον		0.80	
+Ezr.8:27#2	N-APM	καφουδήθ	guess	0.40	guess: the model answered with no candidates
+Ezr.8:27#3	A-NPM	χρύσεος	unsure	0.50	model: unsure
+Ezr.8:27#8	N-NPM	χαμανείμ	guess	0.40	guess: the model answered with no candidates
+Ezr.8:27#9	A-NPM	χίλιοι		0.80	
+Ezr.8:27#11	N-APN	σκεῦος		0.80	
+Ezr.8:27#14	A-GSM	ἀγαθός		0.80	
+Ezr.8:27#15	A-APN	διάφορος		0.80	
+Ezr.8:27#16	A-APN	ἐπιθυμητός		0.80	
+Ezr.8:28#6	A-NPM	ἅγιος		0.80	
+Ezr.8:28#10	T-NPN	ὁ		0.80	
+Ezr.8:28#11	N-NPN	σκεῦος		0.80	
+Ezr.8:28#12	A-NPN	ἅγιος		0.80	
+Ezr.8:28#14	T-NSN	ὁ		0.80	
+Ezr.8:28#15	N-NSN	ἀργύριον		0.80	
+Ezr.8:28#17	T-NSN	ὁ		0.80	
+Ezr.8:28#18	N-NSN	χρυσίον		0.80	
+Ezr.8:28#19	A-NPN	ἑκούσιος	unsure	0.50	model: unsure
+Ezr.8:29#11	T-GPM	ὁ		0.80	
+Ezr.8:29#12	N-GPM	Λευΐτης		0.80	
+Ezr.8:29#16	T-GPF	ὁ		0.80	
+Ezr.8:29#17	N-GPF	πατριά		0.80	
+Ezr.8:29#19	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.8:30#15	T-GPN	ὁ		0.80	
+Ezr.8:30#16	N-GPN	σκεῦος		0.80	
+Ezr.8:30#17	V-2AAN	φέρω		0.80	
+Ezr.8:30#19	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.8:31#2	V-AAI-1P	ἐξαίρω		0.80	
+Ezr.8:31#6	N-GSM	Θουέ		0.80	
+Ezr.8:31#17	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.8:31#26	V-ADI-3S	ῥύομαι	unsure	0.50	model: unsure
+Ezr.8:31#32	A-GSM	πολέμιος		0.80	
+Ezr.8:32#4	N-ASF	Ἱερουσαλήμ		0.80	
+Ezr.8:32#8	N-APF	ἡμέρα		0.80	
+Ezr.8:32#9	A-APF	τρεῖς, τρία		0.80	
+Ezr.8:33#8	T-ASN	ὁ		0.80	
+Ezr.8:33#9	N-ASN	ἀργύριον		0.80	
+Ezr.8:33#11	T-ASN	ὁ		0.80	
+Ezr.8:33#12	N-ASN	χρυσίον		0.80	
+Ezr.8:33#14	T-APN	ὁ		0.80	
+Ezr.8:33#15	N-APN	σκεῦος		0.80	
+Ezr.8:33#22	N-GSM	Μερειμώθ		0.80	
+Ezr.8:33#24	N-GSM	Οὐρίας		0.80	
+Ezr.8:33#29	P-GSM	αὐτός		0.80	
+Ezr.8:33#30	N-NSM	Ἐλεάζαρ		0.80	
+Ezr.8:33#32	N-GSM	Φεινεές		0.80	
+Ezr.8:33#35	P-GPM	αὐτός		0.80	
+Ezr.8:33#36	N-NSM	Ἰωζαβάδ		0.80	
+Ezr.8:33#38	N-GSM	Ἰησοῦς		0.80	
+Ezr.8:33#40	N-NSM	Νοαδεί		0.80	
+Ezr.8:33#42	N-GSM	Ἐβανναιά		0.80	
+Ezr.8:34#6	T-APN	ὁ	unsure	0.50	model: unsure
+Ezr.8:34#7	A-APN	πᾶς	unsure	0.50	model: unsure
+Ezr.8:34#16	D-DSM	ἐκεῖνος		0.80	
+Ezr.8:35#9	N-APF	ὁλοκαύτωσις		0.80	
+Ezr.8:35#12	N-GSM	Ἰσραήλ		0.80	
+Ezr.8:35#16	A-GSM	πᾶς		0.80	
+Ezr.8:35#17	N-GSM	Ἰσραήλ		0.80	
+Ezr.8:35#27	N-GSF	ἁμαρτία		0.80	
+Ezr.8:35#29	T-APN	ὁ	unsure	0.50	model: unsure
+Ezr.8:35#30	A-APN	πᾶς	unsure	0.50	model: unsure
+Ezr.8:36#3	T-ASN	ὁ		0.80	
+Ezr.8:36#4	N-ASN	νόμισμα		0.80	
+Ezr.9:1#4	D-NPN	οὗτος		0.80	
+Ezr.9:1#15	N-GSM	Ἰσραήλ		0.80	
+Ezr.9:1#28	P-GPM	αὐτός		0.80	
+Ezr.9:1#29	T-DSM	ὁ		0.80	
+Ezr.9:1#30	N-DSM	Χανανεί		0.80	
+Ezr.9:1#32	N-NSM	Ἑθεί		0.80	
+Ezr.9:2#2	V-2AAI-3P	λαμβάνω		0.80	
+Ezr.9:2#5	P-GPM	αὐτός		0.80	
+Ezr.9:2#6	P-DPM	αὐτός		0.80	
+Ezr.9:2#10	P-GPM	αὐτός		0.80	
+Ezr.9:2#12	V-API-3S	παράγω		0.80	
+Ezr.9:2#13	N-NSN	σπέρμα		0.80	
+Ezr.9:2#14	T-NSN	ὁ		0.80	
+Ezr.9:2#15	A-NSN	ἅγιος		0.80	
+Ezr.9:3#8	T-APN	ὁ		0.80	
+Ezr.9:3#9	N-APN	ἱμάτιον		0.80	
+Ezr.9:3#12	V-IPI-1S	πάλλω	unsure	0.50	model: unsure
+Ezr.9:4#10	N-GSM	Ἰσραήλ		0.80	
+Ezr.9:4#12	N-DSF	ἀσυνθεσία		0.80	
+Ezr.9:5#6	V-2AAI-1S	ἀνίστημι		0.80	
+Ezr.9:5#15	T-APN	ὁ		0.80	
+Ezr.9:5#16	N-APN	ἱμάτιον		0.80	
+Ezr.9:5#19	V-IPI-1S	πάλλω	unsure	0.50	model: unsure
+Ezr.9:5#21	V-PAI-1S	κλίνω		0.80	
+Ezr.9:5#23	T-APN	ὁ		0.80	
+Ezr.9:5#24	N-APN	γόνυ		0.80	
+Ezr.9:5#27	V-PAI-1S	ἐκπετάζω		0.80	
+Ezr.9:6#3	V-API-1S	αἰσχύνω		0.80	
+Ezr.9:6#5	V-2API-1S	ἐντρέπω		0.80	
+Ezr.9:6#8	T-ASN	ὁ		0.80	
+Ezr.9:6#9	N-ASN	πρόσωπον		0.80	
+Ezr.9:6#17	V-API-3P	πληθύνω		0.80	
+Ezr.9:6#25	V-API-3P	μεγαλύνω		0.80	
+Ezr.9:7#7	N-DSF	πλημμέλεια		0.80	
+Ezr.9:7#37	N-DSF	αἰχμαλωσία		0.80	
+Ezr.9:7#39	N-DSF	διαρπαγή		0.80	
+Ezr.9:8#3	V-AMI-3S	ἐπισκευάζω		0.80	
+Ezr.9:8#16	N-ASN	στήρισμα	guess	0.40	guess: the model answered with no candidates
+Ezr.9:8#20	P-GSM	αὐτός		0.80	
+Ezr.9:8#27	N-ASF	ζωοποίησις		0.80	
+Ezr.9:9#2	N-NPM	δοῦλος		0.80	
+Ezr.9:9#10	V-IAI-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Ezr.9:9#17	V-AAI-3S	κλίνω	unsure	0.50	model: unsure
+Ezr.9:9#20	N-ASN	ἔλεος		0.80	
+Ezr.9:9#23	N-GPM	Πέρσης		0.80	
+Ezr.9:9#26	N-ASF	ζωοποίησις		0.80	
+Ezr.9:9#36	V-AAN	ἀνίστημι		0.80	
+Ezr.9:9#37	T-APN	ὁ		0.80	
+Ezr.9:9#38	A-APN	ἔρημος		0.80	
+Ezr.9:9#49	N-DSF	Ἱερουσαλήμ		0.80	
+Ezr.9:10#1	I-ASN	τίς		0.80	
+Ezr.9:10#7	D-ASN	οὗτος		0.80	
+Ezr.9:10#9	V-2AAI-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Ezr.9:11#14	V-PNI-2P	εἰσπορεύομαι		0.80	
+Ezr.9:11#18	V-PPP-NSF	μετακινέω	unsure	0.50	model: unsure
+Ezr.9:11#21	N-DSF	μετακίνησις		0.80	
+Ezr.9:11#27	P-GPM	αὐτός		0.80	
+Ezr.9:11#28	R-GPN	ὅς, ἥ		0.80	
+Ezr.9:11#34	N-ASN	στόμα		0.80	
+Ezr.9:11#37	P-GPM	αὐτός		0.80	
+Ezr.9:12#10	P-GPM	αὐτός		0.80	
+Ezr.9:12#14	P-GPM	αὐτός		0.80	
+Ezr.9:12#24	P-GPM	αὐτός		0.80	
+Ezr.9:12#26	A-ASN	ἀγαθός		0.80	
+Ezr.9:12#27	P-GPM	αὐτός		0.80	
+Ezr.9:12#34	T-APN	ὁ		0.80	
+Ezr.9:12#35	A-APN	ἀγαθός		0.80	
+Ezr.9:13#3	A-ASN	πᾶς		0.80	
+Ezr.9:13#4	T-ASN	ὁ		0.80	
+Ezr.9:13#5	V-PNP-ASN	ἔρχομαι		0.80	
+Ezr.9:13#11	T-DPN	ὁ		0.80	
+Ezr.9:13#12	A-DPN	πονηρός		0.80	
+Ezr.9:13#15	N-DSF	πλημμέλεια		0.80	
+Ezr.9:14#3	V-AAN	διασκεδάζω		0.80	
+Ezr.9:14#7	V-AAN	γαμβρεύω		0.80	
+Ezr.9:14#11	V-APS-2S	παροξύνω		0.80	
+Ezr.9:14#16	T-GSN	ὁ		0.80	
+Ezr.9:14#19	N-NSN	ἐγκατάλειμμα		0.80	
+Ezr.9:14#21	V-PPP-NSN	διασῴζω	unsure	0.50	model: unsure
+Ezr.9:15#4	N-GSM	Ἰσραήλ		0.80	
+Ezr.9:15#8	V-API-1P	καταλείπω		0.80	
+Ezr.9:15#9	V-PPP-NPM	διασῴζω	unsure	0.50	model: unsure
+Ezr.9:15#14	PREP	ἐναντίον		0.80	
+Ezr.9:15#26	D-DSN	οὗτος		0.80	
