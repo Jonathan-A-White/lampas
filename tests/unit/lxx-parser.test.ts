@@ -1474,6 +1474,24 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     expect(listed('Γαιδάδ', [], { capital: () => true }).some((c) => /N-.PM$/.test(c))).toBe(false);
   });
 
+  it('offers a name in -είν or -είμ the feminine and neuter plural too, in every case: Χεττιείν N-APN (2Ki.23:7#12 writes the women who wove so in lower case, χεττιεὶν), Βααλείμ N-DPM and N-GPM (2Ch.33:3#17, 34:4#10) (story mw-u2w5klk.802, from .790 and .793)', () => {
+    for (const form of ['Χεττιεὶν', 'Ῥαφαεὶν', 'Βααλεὶμ']) {
+      const got = listed(form, [], { capital: () => true });
+      const lemma = nfc(form).normalize('NFD').replaceAll('̀', '́').normalize('NFC');
+      for (const k of ['N', 'G', 'D', 'A', 'V']) for (const g of ['M', 'F', 'N']) expect(got, form).toContain(`${lemma} N-${k}P${g}`);
+    }
+    // a name of another Hebrew ending, or one in -αίμ (Ἐφραίμ), has no plural
+    for (const form of ['Γαιδάδ', 'Ἐφραίμ']) expect(listed(form, [], { capital: () => true }).some((c) => /N-.P[MFN]$/.test(c)), form).toBe(false);
+  });
+
+  it('offers the genitive of a name in -είας under it as well as under -εῖος: Ἀμεσσείου (2Ki.14:15#15, Amaziah), Ὀχοζείου (2Ki.1:3#15) (story mw-u2w5klk.802, the guess rows of 1 and 2 Kings)', () => {
+    for (const [form, lemma, greek] of [['Ἀμεσσείου', 'Ἀμεσσείας', 'Ἀμεσσεῖος'], ['Ὀχοζείου', 'Ὀχοζείας', 'Ὀχοζεῖος']]) {
+      expect(listed(form, [], { capital: () => true }), form).toEqual(expect.arrayContaining([nfc(`${lemma} N-GSM`), nfc(`${greek} N-GSM`)]));
+    }
+    // Haggai's -αίου is a Greek -αῖος name's alone
+    expect(listed('Ἁγγαίου', [], { capital: () => true }).some((c) => c.startsWith(nfc('Ἁγγαίας')))).toBe(false);
+  });
+
   it('offers a name in -ῖται, -ῖτιν, -ῖτιδι, -ειτῶν its case under the nominative in -ίτης/-ίτις (story mw-u2w5klk.491): Γαλααδεῖτιν, Γαβαωνεῖται, Μωαβειτῶν, Σουμανείτιδι', () => {
     const want: Array<[string, string[]]> = [
       ['Γαλααδεῖτιν', ['Γαλααδείτις N-ASF', 'Γαλααδείτις N-ASM']],
