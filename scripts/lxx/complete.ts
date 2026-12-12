@@ -74,6 +74,7 @@
 //  23. the misses of the listing in 2 Chronicles (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786; `missedReadings`, the end of `shapeReadings`, and `UNBREATHED_LEMMAS` in `madeUp`): χιλίαν is χίλιοι's feminine beside the noun χιλιάς; πράξεις of a noun in -ις is the nominative, vocative and accusative; Λευείας is Λευΐτης N-APM; συνιόντων is συνίημι's participle; Ἀσάφ is a name beside the king Ἀσά; ἀριήλ is the name Ἀριήλ and the common noun ἀριήλ, never the lemma with no breathing.
 //  24. the case and number slots the listing lacked (story mw-u2w5klk.744, a fold of .432, .435, .673, .674 and .675; the first, δεύτερος and χερουβίμ were fixed on main by .705 and the paradigm rules): a form with a breathing (αἰλάμ) is the same word as the rules' lemma written without one, so the indeclinable noun has its plural cases (`shapeReadings`' `unbreathed`); and the -ας of a first-declension feminine in -α is its genitive singular and its accusative plural, whichever spelling of the iota (ὑδρείας: `VIA_GENITIVE_ACCUSATIVE`, in `missedReadings`).
 //  25. a name and the common word its letters spell, and the cases of a name (story mw-u2w5klk.774, a fold of .466, .680 and .727; `nameVersusCommon`, last in `completeReadings`, and `madeUp`'s `ofName`): an indeclinable name's lemma TBESG writes with no accent (Εννων) takes the form's own (Ἐννών); a form in lower case leads with its lower-case lemmas (ἐραστῶν: ἐραστής before the name Ἔραστος) and has the common word under a name the rules read (τύραννος, εὐοδία, κυρία: `madeUp` no longer hides κυρία N-ASF beside the name Κυρία); a capital mid-clause leads with the names (Ἀμμών before ἄμμος); Elijah's Ἠλειού is Ἡλίας in every case.
+//  26. the verb forms the listing had no right reading for (story mw-u2w5klk.775, a fold of .431, .594, .681, .684 and .694; `paradigmReadings` 7b, 10b, 13b and 17, `middleParticipleReadings`, `septuagintSpellings`, `gapReadings`, and morpheus.ts's `MORPHEUS_PERFECT_LEMMAS`, `MORPHEUS_LEMMAS`): the third plural of the present beside the dative plural participle (ἐγγίζουσι), the Aeolic optative beside the infinitive (ἀναμίξαι), a future with the ν of its stem dropped (συνατήσεται), a middle or passive participle in -μεν- of the present, the first aorist or a verb in -μι (ἐπανιστανομένων, ῥυσάμενον), a perfect participle in Swete's spelling (ἐνκαταλελιμμένον), a noun in -ιεύς with -εε- (ἁλεεῖς) and, in Morpheus's mapping, the perfect of ἀπέχω (ἀπεσχήμεθα) and the compounds of πίπτω (ἐμπεσοῦμαι).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -308,6 +309,21 @@ const PERFECT_STEM_ENDINGS: Readonly<Record<string, readonly string[]>> = {
   λ: ['λω'],
 };
 
+/**
+ * The spellings of a verb's bare letters the Septuagint writes where the dictionary does not (story mw-u2w5klk.775, from .684: ἐνκαταλελειμμένον, ἐνκαταλελιμμένον for ἐγκαταλελειμμένον): the nasal not assimilated before a stop
+ * (ἐνκ- for ἐγκ-, ἐνπ- for ἐμπ-) and an ι written for the ει of the stem (λελιμμ- for λελειμμ-); the letters as written first, then each. A lookup of each is a verb TBESG has or none.
+ */
+function septuagintSpellings(bare: string): string[] {
+  const out = new Set([bare]);
+  const assimilated = bare.replace(/ν(?=[κγξχ])/g, 'γ').replace(/ν(?=[πβφψμ])/g, 'μ');
+  for (const letters of new Set([bare, assimilated])) {
+    out.add(letters);
+    // an ι that stands alone between consonants is the ει of the dictionary's stem
+    for (const m of letters.matchAll(/(?<=[^αεηιουω])ι(?=[^αεηιουω])/g)) out.add(`${letters.slice(0, m.index)}ει${letters.slice(m.index + 1)}`);
+  }
+  return [...out];
+}
+
 /** The lemmas, as TBESG has them, a perfect participle's stem (the form without its -μεν- ending, bare) can be the perfect of: the reduplication (κε-) is taken off, and the stem's end read as each present stem it can be. */
 function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
   const vowels = 'αεηιουω';
@@ -322,7 +338,7 @@ function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
   // a deponent has no active present stem in -ω: πεπορευμένοι is πορεύομαι (story mw-u2w5klk.450)
   for (const base of [...bases]) if (base.endsWith('ω')) bases.push(`${base.slice(0, -1)}ομαι`);
   const lemmas: string[] = [];
-  for (const base of bases) {
+  for (const written of bases) for (const base of septuagintSpellings(written)) {
     const spellings = [base];
     // the reduplication: a consonant and ε (κε-, πε-, λε-), after a prefix or at the start
     for (let i = 0; i + 1 < base.length; i++) if (!vowels.includes(base[i]) && base[i + 1] === 'ε') spellings.push(`${base.slice(0, i)}${base.slice(i + 2)}`);
@@ -412,6 +428,12 @@ function compoundBares(prefix: string, base: string): string[] {
     if (assimilated) out.push(`${prefix.slice(0, -1)}${assimilated}${base}`);
   }
   return [...new Set(out)];
+}
+
+/** The stem as written and with the ν a verb has before a dental restored: Swete writes συνατήσεται (Ecc.9:11#38) for συναντήσεται, ἐνπατῶ-type forms keep theirs; only a τ, δ or θ after a vowel gets one, and the lookup is TBESG's. */
+function withoutNu(stem: string): string[] {
+  const m = /^(.+[αεηιουω])([τδθ])$/.exec(stem);
+  return m ? [stem, `${m[1]}ν${m[2]}`] : [stem];
 }
 
 /** The stem as the Septuagint spells a compound of ἐν- or συν- before a consonant it is assimilated to in the dictionary (ἐνπλησθήσονται is ἐμπίμπλημι, συνπλακήσονται συμπλέκω). */
@@ -891,6 +913,16 @@ const FIRST_AORIST_WITHOUT_SIGMA: ReadonlyArray<readonly [string, string]> = [['
  * whose present has another stem (IRREGULAR_STEMS: ἐξιλασ- is ἐξιλάσκομαι, ὀλεσ- ὄλλυμι, ἀπωσ- ἀπωθέω), a vowel verb (θηρευσ-, περιπατησ-), a dental (ἐλπισ-, ἐλπίζω) and a labial or guttural (ψ, ξ).
  */
 function aoristActiveLemmas(stem: string, lexicon: Lexicon): string[] {
+  const lemmas: string[] = [];
+  for (const bare of aoristPresents(stem)) {
+    const lemma = verbOf(lexicon, bare);
+    if (lemma && !lemmas.includes(lemma)) lemmas.push(lemma);
+  }
+  return lemmas;
+}
+
+/** The present stems (bare, with -ω) a first aorist's stem can come from (`aoristActiveLemmas`; the lookup in TBESG is the caller's). */
+function aoristPresents(stem: string): string[] {
   const mark = stem.slice(-1);
   const bares: string[] = [];
   // the first aorists whose stem has no -σ-: ἤνεγκα of φέρω, εἶπα of λέγω (ἐνέγκαισαν, εἴπαισαν)
@@ -913,12 +945,57 @@ function aoristActiveLemmas(stem: string, lexicon: Lexicon): string[] {
     bares.push(...presentsOfFutureStem(stem));
     if (mark === 'ξ') bares.push(`${head}ζω`);
   }
-  const lemmas: string[] = [];
-  for (const bare of bares) {
-    const lemma = verbOf(lexicon, bare);
-    if (lemma && !lemmas.includes(lemma)) lemmas.push(lemma);
+  return bares;
+}
+
+/**
+ * The middle or passive participle of the present and of the first aorist that a bare form in -μεν- is (`middleParticipleReadings`, story mw-u2w5klk.775): the letters before the ending's -μεν- say the tense and the verb, and TBESG says whether the verb is one:
+ *   -ομεν- the present of a verb in -ω (`stem`+ω) or -ομαι (a deponent); -ουμεν- of one in -εω, -οω (-εομαι, -οομαι); -ωμεν- of one in -αω (-αομαι); -αμεν- the first aorist of a verb whose aorist stem aoristActiveLemmas can read (ῥυσάμενος, κτησάμενος),
+ *   and of the verbs in -μι: -ιστάμεν- and -ιστανομεν- (ἵστημι, ἐπανίστημι: Swete's ἐπανιστανομένων has the nasal ἱστάνω has), -τιθέμεν- (τίθημι), -διδόμεν- (δίδωμι).
+ * Present tense V-P: a passive and a middle (voicesOf), a deponent's N; the aorist V-A with the middle and, for a deponent, the D.
+ */
+export function middleParticipleReadings(bare: string, lexicon: Lexicon): Array<{ lemma: string; morph: string }> {
+  const out: Array<{ lemma: string; morph: string }> = [];
+  for (const [ending, cases] of PERFECT_PARTICIPLE_ENDINGS) {
+    if (!bare.endsWith(ending)) continue;
+    const head = bare.slice(0, -ending.length);
+    const offered: Array<readonly [string, string]> = [];
+    const present = (...bares: string[]): void => {
+      for (const b of bares) {
+        const lemma = verbOf(lexicon, b);
+        if (lemma) offered.push([lemma, 'P']);
+      }
+    };
+    if (head.endsWith('ο')) {
+      const stem = head.slice(0, -1);
+      // (a stem of one or two letters is too short to be told: ἐσόμενος is no participle of ἔσω)
+      if (stem.length > 2) present(`${stem}ω`, `${stem}ομαι`);
+      if (stem.endsWith('ισταν')) present(`${stem.slice(0, -2)}ημι`);
+      if (stem.endsWith('διδ')) present(`${stem}ωμι`);
+    } else if (head.endsWith('ου')) {
+      const stem = head.slice(0, -2);
+      present(`${stem}εω`, `${stem}οω`, `${stem}εομαι`, `${stem}οομαι`);
+    } else if (head.endsWith('ω')) {
+      const stem = head.slice(0, -1);
+      present(`${stem}αω`, `${stem}αομαι`);
+    } else if (head.endsWith('α')) {
+      const stem = head.slice(0, -1);
+      if (stem.endsWith('ιστ')) present(`${stem}ημι`);
+      for (const b of aoristPresents(stem)) {
+        for (const lemma of new Set([verbOf(lexicon, b), b.endsWith('ω') ? verbOf(lexicon, `${b.slice(0, -1)}ομαι`) : undefined])) if (lemma) offered.push([lemma, 'A']);
+      }
+    } else if (head.endsWith('ε')) {
+      const stem = head.slice(0, -1);
+      if (stem.endsWith('τιθ')) present(`${stem}ημι`);
+    }
+    for (const [lemma, tense] of offered) {
+      for (const voice of voicesOf(tense === 'P' ? 'mp' : 'mid', tense, lemma)) {
+        for (const cng of cases) if (!out.some((o) => o.lemma === lemma && o.morph === `V-${tense}${voice}P-${cng}`)) out.push({ lemma, morph: `V-${tense}${voice}P-${cng}` });
+      }
+    }
+    break;
   }
-  return lemmas;
+  return out;
 }
 
 /**
@@ -976,6 +1053,12 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     if ((tail === '2AAI-1S' || tail === 'IAI-1S') && /(ον|ουν|ων)$/.test(bare)) offer(c.lemma, `V-${tail.replace('1S', '3P')}`);
     // 7. a dative plural participle of the present and the third plural of the present are one form (κατοικοῦσιν)
     if (/^PAP-DP[MN]$/.test(tail ?? '') && /(ουσιν|ουσι|ωσιν|ωσι|ασιν|ασι)$/.test(bare)) offer(c.lemma, 'V-PAI-3P');
+    // 7b. and the other way: the third plural of the present is also the dative plural participle, masculine and neuter (ἐγγίζουσι, Eze.45:4#15: ἐγγίζω V-PAI-3P alone; story mw-u2w5klk.775, from .681). A verb in -ω and its contracts end in -ουσι(ν),
+    // a verb in -άω also in -ῶσι(ν) (ὁρῶσι), a verb in -μι in -ᾶσι(ν) (ἱστᾶσι); the -ωσι of any other verb is the subjunctive's, no participle's
+    if (tail === 'PAI-3P') {
+      const present = bareOf(c.lemma);
+      if (/ουσιν?$/.test(bare) || (/ωσιν?$/.test(bare) && present.endsWith('αω')) || (/ασιν?$/.test(bare) && present.endsWith('μι'))) for (const gender of 'MN') offer(c.lemma, `V-PAP-DP${gender}`);
+    }
     // 8. an adjective's genitive plural is one form in all three genders (πονηρῶν)
     const gp = /^A-GP([MFN])$/.exec(c.morph);
     if (gp) for (const gender of 'MFN') if (gender !== gp[1]) offer(c.lemma, `A-GP${gender}`);
@@ -1005,6 +1088,9 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     }
     break;
   }
+  // 10b. the present and the first aorist middle or passive participle of a verb TBESG has (story mw-u2w5klk.775, from .684: ἐπανιστανομένων, ἐπανισταμένοις, ῥυσαμένων, κτησάμενον): the thematic -ομεν- (λυόμενος), the contracted -ουμεν- and
+  // -ωμεν- (ποιούμενος, ὁρώμενος), the first aorist -αμεν-, and the verbs in -μι (ἐπανισταμένων, ἐπιτιθέμενος, ἀποδιδόμενος; ἐπανιστανομένων, ἱστάνω's present with its ν); the cases each ending has, a deponent's N voice (voicesOf)
+  for (const r of middleParticipleReadings(bare, lexicon)) offer(r.lemma, r.morph);
   // 11. the second aorist subjunctive of a verb whose aorist stem the rules cannot guess (φύγῃ, λάβῃ, ἴδῃ), with its compounds
   for (const [lemmaBare, stem] of SECOND_AORIST_STEMS) {
     for (const [ending, morphs] of SECOND_AORIST_SUBJUNCTIVE) {
@@ -1064,7 +1150,14 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     const middle = (lemma: string | undefined): void => {
       if (lemma) for (const voice of voicesOf('mid', 'F', lemma)) offer(lemma, `V-F${voice}I-${person}`);
     };
-    for (const e of ['εω', 'αω', 'οω', 'εομαι', 'αομαι', 'οομαι']) middle(verbOf(lexicon, `${stem}${e}`));
+    // (a verb spelled without its ν before a dental: συνατήσεται is συναντάω's, Ecc.9:11#38; story mw-u2w5klk.775, from .594)
+    // only for a stem that is no verb of TBESG's as it stands (ἀπατήσει is ἀπατάω's, not ἀπαντάω's)
+    const contract = ['εω', 'αω', 'οω', 'εομαι', 'αομαι', 'οομαι'];
+    for (const spelling of withoutNu(stem)) {
+      const found = contract.map((e) => verbOf(lexicon, `${spelling}${e}`)).filter((lemma) => lemma !== undefined);
+      for (const lemma of found) middle(lemma);
+      if (found.length) break;
+    }
     for (const joined of compoundBares(stem, 'ιημι')) middle(verbOf(lexicon, joined));
     // a verb in -ημαι whose future has the stem's -ησ- (ἐνκαθήσονται is ἐγκάθημαι), and a nasal verb's (ἁμαρτήσεται): story mw-u2w5klk.527
     for (const spelling of new Set([stem, assimilatedStart(stem) ?? stem])) {
@@ -1121,6 +1214,11 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     const [, tail] = /^V-(.*)$/.exec(c.morph) ?? [];
     if (tail === 'AAN' && bare.endsWith('αι')) offer(c.lemma, 'V-AMM-2S');
     if (tail === 'AMM-2S' && bare.endsWith('αι')) offer(c.lemma, 'V-AAN');
+    // and the Aeolic optative's third person, which has the infinitive's letters (ἀναμίξαι, Eze.46:14#17: Morpheus's V-AAO-3S alone; story mw-u2w5klk.775, from .681)
+    if (tail === 'AAO-3S' && bare.endsWith('αι')) {
+      offer(c.lemma, 'V-AAN');
+      offer(c.lemma, 'V-AMM-2S');
+    }
   }
   // 18. the augmented compound (story mw-u2w5klk.449): the aorist of a contract verb whose augment stands inside its prefix and before its own vowel (παρηνώχλησάς and ἠνωχλήθην are παρενοχλέω and ἐνοχλέω, not an ἀνά-ὀχλέω)
   const index = augmentIndex(lexicon);
@@ -1364,6 +1462,7 @@ export function completeReadings(
 }
 
 export const VIA_EUS_PLURAL = 'a noun in -εύς: the plural in -εῖς is the nominative, the vocative and the accusative alike (TAGNT shows the one case a form has: ἱππεῖς)';
+export const VIA_EUS_IONIC = 'a noun in -ιεύς the Septuagint writes with -εε- (ἁλεεῖς for ἁλιεῖς): the noun in each case its ending has';
 export const VIA_MEASURE_EUS = 'a measure the Septuagint writes as a noun in -εύς (χοεύς, TBESG\'s χοῦς N-M): the noun in each case its ending has';
 export const VIA_NAME_OF_ITS_SHAPE = 'a name the rules read as another name or as a common word, or write in one gender: the form itself as the lemma, in every case of the masculine and the feminine (Μαναήμ, Σάμα, Ἰωκάβα, Ἀρά)';
 export const VIA_NAME_OTHER_GENDER = 'an indeclinable name TAGNT or TBESG has in one gender: every case of the other (Χαναάν the land, Χανάαν the man)';
@@ -1398,6 +1497,14 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
     for (const c of candidates) {
       if (!/^N-[NAV]PM$/.test(c.morph) || !bareOf(c.lemma).endsWith('ευσ') || letters !== `${bareOf(c.lemma).slice(0, -3)}εισ`) continue;
       for (const k of 'NAV') add(c.lemma, `N-${k}PM`, VIA_EUS_PLURAL);
+    }
+  }
+  // a noun in -ιεύς the Septuagint writes with -εε- (ἁλεεῖς, Eze.47:10#4, for ἁλιεῖς; ἁλιεύς in TBESG): each case its ending has, under the lexicon's lemma (story mw-u2w5klk.775, from .681)
+  const ionic = /^(.+)ε(εισ|εων|ευσ|ευσιν?|εασ|εα|ευ|εωσ|ει)$/.exec(letters);
+  if (ionic) {
+    for (const entry of parser.lexicon.get(`${ionic[1]}ιευσ`) ?? []) {
+      if (!/N-M/.test(entry.pos)) continue;
+      for (const code of codesOf(EUS_ENDINGS, ionic[2], false)) add(entry.lemma, `N-${code}`, VIA_EUS_IONIC);
     }
   }
   // a measure TBESG heads as a contracted noun
