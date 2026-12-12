@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.603
+_2026-12-12_
+- Fixed: the Split button at the foot of the Reader no longer sits on top of the chapter line in a short window.
+
 ## 0.7.601
 _2026-12-11_
 - New: Pull the chapter line at the foot of the Reader up to bring the split (the timeline, a text or a map) back.

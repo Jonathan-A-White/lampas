@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.603",
+    "date": "2026-12-12",
+    "story": "mw-fnvjof.17.424",
+    "kind": "fixed",
+    "text": "the Split button at the foot of the Reader no longer sits on top of the chapter line in a short window."
+  },
+  {
     "version": "0.7.601",
     "date": "2026-12-11",
     "story": "mw-fnvjof.17.417",
