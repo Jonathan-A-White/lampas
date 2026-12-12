@@ -1,16 +1,18 @@
 // tests/support/lxx-real-data.ts: when the gate runs the Septuagint tests that read the real, git-ignored sources, and the one line it prints (story mw-cv2w9um).
 import { describe, expect, it } from 'vitest';
-import { decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, WATCHED } from '../support/lxx-real-data';
-import { readdirSync, readFileSync } from 'node:fs';
+import { chosenBooks, decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, snapshotMorpheus, WATCHED } from '../support/lxx-real-data';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const SRC = '/laptop/lampas';
 const CWD = '/work/tree';
 const sourcesIn = (root: string): string[] => [`${root}/data/raw/lxx`, `${root}/data/lxx/morpheus/${mappingDir()}/gen.tsv`];
 
-const probe = (over: { have?: string[]; links?: string[]; changed?: string[] | null; env?: Record<string, string>; cwd?: string } = {}): LxxProbe => {
+const probe = (over: { have?: string[]; links?: string[]; changed?: string[] | null; env?: Record<string, string>; cwd?: string; books?: string[] } = {}): LxxProbe => {
   const have = new Set(over.have ?? []);
   const links = new Set(over.links ?? []);
-  return { cwd: over.cwd ?? CWD, source: SRC, env: over.env ?? {}, exists: (p) => have.has(p), isLink: (p) => links.has(p), changed: () => (over.changed === undefined ? [] : over.changed) };
+  return { cwd: over.cwd ?? CWD, source: SRC, env: over.env ?? {}, exists: (p) => have.has(p), isLink: (p) => links.has(p), changed: () => (over.changed === undefined ? [] : over.changed), books: () => over.books ?? ['gen'] };
 };
 
 describe('the real-data Septuagint tests in the gate', () => {
@@ -93,5 +95,80 @@ describe('the tests that need the pinned raw sources alone, Psalms and Isaiah wi
     const rawOnly = [`${CWD}/data/raw/lxx`];
     expect(asked({ have: rawOnly })).toEqual({ run: true, rawDir: `${CWD}/data/raw/lxx` });
     expect(asked({ have: rawOnly, env: { LAMPAS_LXX_REAL: 'skip' } }).run).toBe(false);
+  });
+});
+
+// Story mw-u2w5klk.501: the real-data tests failed in the gate with 'ENOENT .../gen/24.json' (a chapter the ship left out) when run beside others and passed alone. The ship leaves a chapter out when
+// a book has no Morpheus cache (it is derived without one, and its chapters are pending), and the cache is read from the Laptop's checkout, which other checkouts rebuild and prune while a gate reads it.
+describe('the Morpheus cache the real-data tests read (mw-u2w5klk.501)', () => {
+  it('is not sources until every book that has a choices file has its cache file: a half-built cache skips, naming the books, and fails nothing', () => {
+    const have = [`${SRC}/data/raw/lxx`, `${SRC}/data/lxx/morpheus/${mappingDir()}/gen.tsv`];
+    const whole = decideLxxRealData(probe({ have, books: ['gen'], changed: ['scripts/lxx/ship.ts'] }));
+    expect(whole.run).toBe(true);
+    const half = decideLxxRealData(probe({ have, books: ['gen', 'exo', 'lev'], changed: ['scripts/lxx/ship.ts'] }));
+    expect(half.run).toBe(false);
+    expect(half.line).toMatch(/SKIPPED/);
+    expect(half.line).toContain('exo, lev');
+    expect(half.line).not.toContain('gen,');
+    expect(half.line).not.toContain('\n');
+    // forced to run changes nothing: a run with books missing is the failure this refuses
+    expect(decideLxxRealData(probe({ have, books: ['gen', 'exo'], env: { LAMPAS_LXX_REAL: 'run' } })).run).toBe(false);
+  });
+
+  it('counts a checkout\'s own complete cache over the lent one, and a lent complete one over an incomplete cwd cache', () => {
+    const cache = (root: string, books: string[]): string[] => [`${root}/data/raw/lxx`, ...books.map((b) => `${root}/data/lxx/morpheus/${mappingDir()}/${b}.tsv`)];
+    const lent = decideLxxRealData(probe({ have: [...cache(CWD, ['gen']), ...cache(SRC, ['gen', 'exo'])], books: ['gen', 'exo'], changed: ['scripts/lxx/ship.ts'] }));
+    expect(lent.run).toBe(true);
+    expect(lent.morpheusDir).toBe(`${SRC}/data/lxx/morpheus`);
+  });
+
+  it('reads the books that have a choices file from the checkout\'s data/lxx/choices', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lampas-real-data-books-'));
+    try {
+      mkdirSync(join(dir, 'data/lxx/choices'), { recursive: true });
+      for (const f of ['gen-01.tsv', 'gen-02.tsv', 'exo-01.tsv', '1sa-03.tsv', 'README.md']) writeFileSync(join(dir, 'data/lxx/choices', f), '');
+      expect(chosenBooks(dir)).toEqual(['1sa', 'exo', 'gen']);
+      expect(chosenBooks(join(dir, 'nowhere'))).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('is read from a copy made when the run starts: a cache rebuilt or pruned beside the run changes nothing it reads', () => {
+    const lent = mkdtempSync(join(tmpdir(), 'lampas-real-data-lent-'));
+    const scratch = mkdtempSync(join(tmpdir(), 'lampas-real-data-scratch-'));
+    try {
+      const cacheDir = join(lent, 'morpheus', mappingDir());
+      mkdirSync(cacheDir, { recursive: true });
+      writeFileSync(join(cacheDir, 'gen.tsv'), 'form\tanalyses\n');
+      const real = { run: true, rawDir: '/raw/lxx', morpheusDir: join(lent, 'morpheus'), line: 'lxx real-data tests: RUN on the sources of /laptop' };
+      const snap = snapshotMorpheus(real, scratch);
+      expect(snap.real.rawDir).toBe('/raw/lxx');
+      expect(snap.real.morpheusDir).not.toBe(real.morpheusDir);
+      expect(snap.real.morpheusDir.endsWith('/morpheus')).toBe(true);
+      expect(snap.real.line).toMatch(/^lxx real-data tests: RUN on the sources of \/laptop/);
+      expect(snap.real.line).not.toContain('\n');
+      rmSync(join(lent, 'morpheus'), { recursive: true, force: true });
+      expect(readFileSync(join(snap.real.morpheusDir, mappingDir(), 'gen.tsv'), 'utf8')).toBe('form\tanalyses\n');
+      snap.cleanup();
+      expect(existsSync(snap.real.morpheusDir)).toBe(false);
+      expect(readdirSync(scratch)).toEqual([]);
+    } finally {
+      rmSync(lent, { recursive: true, force: true });
+      rmSync(scratch, { recursive: true, force: true });
+    }
+  });
+
+  it('copies nothing when the tests are not run, and keeps the original directory when the copy cannot be made', () => {
+    const scratch = mkdtempSync(join(tmpdir(), 'lampas-real-data-scratch-'));
+    try {
+      const skipped = { run: false, rawDir: '', morpheusDir: '', line: 'SKIPPED' };
+      expect(snapshotMorpheus(skipped, scratch).real).toEqual(skipped);
+      const missing = { run: true, rawDir: '/raw', morpheusDir: join(scratch, 'no-such-cache'), line: 'RUN' };
+      expect(snapshotMorpheus(missing, scratch).real).toEqual(missing);
+      expect(readdirSync(scratch)).toEqual([]);
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
   });
 });

@@ -7,9 +7,12 @@
 //   - they are borrowed (a symlink a Builder left with `npm run lxx:link`, or the Laptop's checkout): the tests run only when the work touches what they check (WATCHED, below: the scripts the ship runs, the
 //     files it reads, the tests), so a leftover link cannot fail a gate on data the story did not change;
 //   - no sources anywhere: skipped, with one line saying so; never a failure.
+//   - the Morpheus cache must be whole: a cache file for every book that has a choices file (a ship derives a book with no cache without Morpheus and leaves its chapters pending, which a test reads as 'ENOENT .../gen/24.json'),
+//     and it is copied once when the run starts (snapshotMorpheus), so a cache another checkout rebuilds or prunes while a gate runs changes nothing this one reads (mw-u2w5klk.501);
 // tests/global-setup.ts prints the decision as one line (the gate's log) and hands it to the workers in LAMPAS_LXX_REAL_DATA; LAMPAS_LXX_REAL=run|skip forces it (run still skips when there are no sources).
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 /** The Laptop's checkout, where the git-ignored data lives (the same as scripts/lxx/link.ts SOURCE_CHECKOUT; not imported, so global-setup stays free of the scripts). */
@@ -47,6 +50,8 @@ export interface LxxProbe {
   exists: (path: string) => boolean;
   /** whether the path is a symlink */
   isLink: (path: string) => boolean;
+  /** the books (lower-case code) that have a choices file in this checkout: each needs its Morpheus cache file */
+  books: () => string[];
   /** the files the work changed against main (committed on the branch, staged or not), or null when git cannot say */
   changed: () => string[] | null;
 }
@@ -60,18 +65,34 @@ export const mappingDir = (): string => {
   return `m${/^export const MAPPING_VERSION = (\d+);/m.exec(text)?.[1] ?? '0'}`;
 };
 
-const hasSources = (probe: LxxProbe, root: string): boolean => probe.exists(join(root, 'data/raw/lxx')) && probe.exists(join(root, 'data/lxx/morpheus', mappingDir(), 'gen.tsv'));
+/** The books that have a choices file under `<root>/data/lxx/choices` (`<book>-<anything>.tsv`, as the ship names them), sorted; none where the directory is not there. */
+export const chosenBooks = (root: string): string[] => {
+  const dir = join(root, 'data/lxx/choices');
+  if (!existsSync(dir)) return [];
+  return [...new Set(readdirSync(dir).filter((f) => f.endsWith('.tsv') && f.includes('-')).map((f) => f.slice(0, f.indexOf('-'))))].sort();
+};
+
+/** The books with a choices file whose cache file is not under `<root>/data/lxx/morpheus/m<MAPPING_VERSION>`; every book when the raw sources are not there, or the cache's gen.tsv is not. */
+const missingCache = (probe: LxxProbe, root: string): string[] => {
+  if (!probe.exists(join(root, 'data/raw/lxx'))) return ['data/raw/lxx'];
+  return [...new Set(['gen', ...probe.books()])].filter((book) => !probe.exists(join(root, 'data/lxx/morpheus', mappingDir(), `${book}.tsv`)));
+};
 
 const touches = (files: string[]): string[] => files.filter((f) => WATCHED.some((w) => f === w || f.startsWith(w)));
 
 export function decideLxxRealData(probe: LxxProbe): LxxRealData {
   const none = { rawDir: '', morpheusDir: '' };
   const forced = probe.env.LAMPAS_LXX_REAL;
-  const here = hasSources(probe, probe.cwd);
-  const lent = !here && resolve(probe.cwd) !== resolve(probe.source) && hasSources(probe, probe.source);
+  const gapsHere = missingCache(probe, probe.cwd);
+  const here = gapsHere.length === 0;
+  const gapsLent = here || resolve(probe.cwd) === resolve(probe.source) ? gapsHere : missingCache(probe, probe.source);
+  const lent = !here && resolve(probe.cwd) !== resolve(probe.source) && gapsLent.length === 0;
   const root = here ? probe.cwd : lent ? probe.source : '';
   if (!root) {
-    return { run: false, ...none, line: 'lxx real-data tests (lxx-align-choose.test.ts, Genesis 1 to 11 with the model pass): SKIPPED, the git-ignored sources data/raw/lxx and data/lxx/morpheus are not here or in ' + probe.source + ' (npm run lxx:link, or npm run lxx:link -- --from <archive> from npm run lxx:pack on the Laptop)' };
+    // a cache with some books missing is told apart from no cache: the one is `npm run lxx:morpheus-check -- --all` (a rebuild may be running), the other the link
+    const half = gapsLent.filter((g) => g !== 'data/raw/lxx');
+    const why = half.length > 0 && half.length < probe.books().length + 1 ? `; the Morpheus cache ${mappingDir()} has no file for ${half.join(', ')} (npm run lxx:morpheus-check -- --all, 165 s, may still be running)` : '';
+    return { run: false, ...none, line: 'lxx real-data tests (lxx-align-choose.test.ts, Genesis 1 to 11 with the model pass): SKIPPED, the git-ignored sources data/raw/lxx and data/lxx/morpheus are not here or in ' + probe.source + why + ' (npm run lxx:link, or npm run lxx:link -- --from <archive> from npm run lxx:pack on the Laptop)' };
   }
   const dirs = { rawDir: join(root, 'data/raw/lxx'), morpheusDir: join(root, 'data/lxx/morpheus') };
   const where = root === probe.cwd ? 'this checkout' : root;
@@ -117,7 +138,27 @@ const isLink = (path: string): boolean => {
 };
 
 export function realProbe(cwd: string = process.cwd(), env: Record<string, string | undefined> = process.env): LxxProbe {
-  return { cwd, source: SOURCE_CHECKOUT, env, exists: existsSync, isLink, changed: () => changedAgainstMain(cwd) };
+  return { cwd, source: SOURCE_CHECKOUT, env, exists: existsSync, isLink, books: () => chosenBooks(cwd), changed: () => changedAgainstMain(cwd) };
+}
+
+/**
+ * The decision with its Morpheus cache copied (about 2 MB, the current mapping's directory only) into a scratch directory laid out as the original, so what a gate reads does not move under it: the Laptop's checkout is
+ * the cache of every worktree's gate, and `lxx:morpheus-check --all` rebuilds it and `--prune` removes a mapping while another story's gate is mid-run (mw-u2w5klk.501). Tests that are not run, or a copy that cannot be made, keep
+ * the decision as it was. `cleanup` removes the copy.
+ */
+export function snapshotMorpheus(real: LxxRealData, scratch: string = tmpdir()): { real: LxxRealData; cleanup: () => void } {
+  const keep = { real, cleanup: () => undefined };
+  if (!real.run || !real.morpheusDir) return keep;
+  let dir = '';
+  try {
+    dir = mkdtempSync(join(scratch, 'lampas-lxx-morpheus-'));
+    mkdirSync(join(dir, 'morpheus'));
+    cpSync(join(real.morpheusDir, mappingDir()), join(dir, 'morpheus', mappingDir()), { recursive: true });
+    return { real: { ...real, morpheusDir: join(dir, 'morpheus'), line: `${real.line}; its Morpheus cache copied at the start` }, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
+  } catch {
+    if (dir) rmSync(dir, { recursive: true, force: true });
+    return keep;
+  }
 }
 
 /** The decision global-setup made (LAMPAS_LXX_REAL_DATA), or made now when a test runs without it. */
