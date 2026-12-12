@@ -476,7 +476,7 @@ Psa.91:11#9	T-NSN	ὁ		0.80
 Psa.91:11#10	N-NSN	γῆρας		0.80	
 Psa.91:11#14	A-DSN	πίων		0.80	
 Psa.91:12#12	T-DPM	ὁ		0.80	
-Psa.91:12#13	V-PMP-DPM	ἐπανίστημι	guess	0.40	guess: the model answered with no candidates
+Psa.91:12#13	V-PMP-DPM	ἐπανίστημι		0.80	
 Psa.91:12#16	V-PNP-DPM	πονηρεύομαι		0.80	
 Psa.91:12#17	V-FDI-3S	εἰσακούω		0.80	
 Psa.91:12#18	T-NSN	ὁ		0.80	

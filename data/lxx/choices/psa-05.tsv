@@ -256,7 +256,7 @@ Psa.58:1#12	N-NSM	Σαούλ		0.80
 Psa.58:1#17	P-GSM	αὐτός		0.80	
 Psa.58:2#1	V-2AMM-2S	ἐξαιρέω		0.80	
 Psa.58:2#11	T-GPM	ὁ		0.80	
-Psa.58:2#12	V-PMP-GPM	ἐπανίστημι	guess	0.40	guess: the model answered with no candidates
+Psa.58:2#12	V-PMP-GPM	ἐπανίστημι		0.80	
 Psa.58:3#4	T-GPM	ὁ		0.80	
 Psa.58:3#5	V-PNP-GPM	ἐργάζομαι		0.80	
 Psa.58:4#10	A-NPM	κραταιός		0.80	

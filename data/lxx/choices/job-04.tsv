@@ -189,7 +189,7 @@ Job.27:7#2	PRT	μήν		0.80
 Job.27:7#5	V-PAO-3P	εἰμί		0.80	
 Job.27:7#12	T-GPM	ὁ		0.80	
 Job.27:7#13	A-GPM	ἀσεβής		0.80	
-Job.27:7#18	V-PMP-NPM	ἐπανίστημι	guess	0.40	guess: the model answered with no candidates
+Job.27:7#18	V-PMP-NPM	ἐπανίστημι		0.80	
 Job.27:7#22	T-GPM	ὁ		0.80	
 Job.27:7#23	A-GPM	παράνομος		0.80	
 Job.27:8#2	I-NSF	τίς	unsure	0.50	model: unsure

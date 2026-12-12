@@ -655,7 +655,7 @@ Isa.47:9#9	N-DSF	φαρμακία		0.80
 Isa.47:9#13	N-DSF	ἰσχύς		0.80	
 Isa.47:10#18	D-GPN	οὗτος		0.80	
 Isa.47:11#10	N-NSM	βόθυνος		0.80	
-Isa.47:11#12	V-FMI-2S	ἐμπίτνω	unsure	0.50	model: unsure
+Isa.47:11#12	V-FMI-2S	ἐμπίπτω	unsure	0.50	model: unsure
 Isa.47:11#24	A-NSF	καθαρός		0.80	
 Isa.47:11#30	ADV	ἐξαπίνης		0.80	
 Isa.47:11#31	N-NSF	ἀπώλεια		0.80	

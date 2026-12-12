@@ -489,7 +489,7 @@ Psa.140:7#4	V-2API-3S	διαρρήγνυμι		0.80
 Psa.140:7#9	T-NPN	ὁ		0.80	
 Psa.140:7#10	N-NPN	ὀστέον		0.80	
 Psa.140:7#14	N-ASM	ᾍδης		0.80	
-Psa.140:8#13	V-2AAS-2S	ἀνταναιρέω	guess	0.40	guess: the model answered with no candidates
+Psa.140:8#13	V-2AAS-2S	ἀνταναιρέω		0.80	
 Psa.140:9#6	V-AMI-3P	συνίστημι		0.80	
 Psa.140:10#4	P-GSM	αὐτός		0.80	
 Psa.140:10#5	A-NPM	ἁμαρτωλός		0.80	

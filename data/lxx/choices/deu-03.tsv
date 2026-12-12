@@ -460,7 +460,7 @@ Deu.11:19#9	P-DPN	αὐτός		0.80
 Deu.11:19#10	V-PNP-GSM	κάθημαι		0.80	
 Deu.11:19#15	V-PNP-GSM	πορεύω		0.80	
 Deu.11:19#20	V-PAP-GSM	καθεύδω		0.80	
-Deu.11:19#23	V-PMP-GSM	διανίστημι	guess	0.40	guess: the model answered with no candidates
+Deu.11:19#23	V-PMP-GSM	διανίστημι		0.80	
 Deu.11:20#2	V-FAI-2P	γράφω		0.80	
 Deu.11:20#3	P-APN	αὐτός		0.80	
 Deu.11:20#11	T-GPF	ὁ		0.80	

@@ -43,7 +43,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.16:7#16	V-2AAM-2S	ἀναβαίνω		0.80	
 2Ki.16:7#27	N-GSM	Ἰσραήλ		0.80	
 2Ki.16:7#28	T-GPM	ὁ		0.80	
-2Ki.16:7#29	V-PMP-GPM	ἐπανίστημι	guess	0.40	guess: the model answered with no candidates
+2Ki.16:7#29	V-PMP-GPM	ἐπανίστημι		0.80	
 2Ki.16:8#3	N-NSM	Ἀχάζ		0.80	
 2Ki.16:8#4	N-ASN	ἀργύριον		0.80	
 2Ki.16:8#6	N-ASN	χρυσίον		0.80	

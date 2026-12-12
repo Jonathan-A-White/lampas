@@ -91,7 +91,7 @@ Eze.16:10#16	A-DSN	τρίχαπτος		0.80
 Eze.16:39#35	V-PAP-ASF	ἀσχημονέω		0.80	
 Eze.16:40#2	V-FAI-3P	ἄγω		0.80	
 Eze.16:45#16	T-APN	ὁ		0.80	
-Eze.16:45#25	V-AMP-NPF	ἀπωθέω	guess	0.40	guess: the model answered with no candidates
+Eze.16:45#25	V-AMP-NPF	ἀπωθέω		0.80	
 Eze.16:59#13	T-GSN	ὁ		0.80	
 Eze.17:4#1	T-APN	ὁ		0.80	
 Eze.17:9#23	V-PAP-NPN	προανατέλλω		0.80	
