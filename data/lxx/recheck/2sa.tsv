@@ -209,7 +209,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.24:1#13	P-DPM	αὐτός		0.80	
 2Sa.24:12#18	F-2DSM	σεαυτοῦ		0.80	
 2Sa.24:13#53	V-AOS-1S	ἀποκρίνω		0.80	
-2Sa.24:14#11	V-FDI-1S	ἐμπίπτω	guess	0.40	guess: the model chose outside the candidates
+2Sa.24:14#11	V-FDI-1S	ἐμπίπτω		0.80	
 2Sa.24:15#38	N-GSF	Βηρσάβεε		0.80	
 2Sa.24:17#26	I-ASN	τίς		0.80	
 2Sa.24:18#3	N-NSM	Γάδ		0.80	
