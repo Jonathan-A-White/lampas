@@ -71,7 +71,7 @@ Ezr.10:15#16	N-NSM	Σαβαθαί		0.80
 Ezr.10:16#8	V-2API-3P	διαστέλλω		0.80	
 Ezr.10:21#13	N-NSM	Ὀζίας		0.80	
 Ezr.10:23#5	N-NSM	Ἰωζαβάδ		0.80	
-Ezr.10:30#7	N-NSM	Βαναίας	guess	0.40	guess: the model chose outside the candidates
+Ezr.10:30#7	N-GSM	Βαναίας	unsure	0.50	model: unsure
 Ezr.10:31#4	N-GSM	Ἡράμ		0.80	
 Ezr.10:35#3	N-NSM	Χελκειά		0.80	
 Ezr.10:44#3	V-2AAI-3P	λαμβάνω		0.80	
