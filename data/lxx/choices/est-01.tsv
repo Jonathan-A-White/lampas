@@ -1,0 +1,752 @@
+ref	parsing	lemma	mark	confidence	note
+Est.1:1#3	V-PAP-GSM	βασιλεύω		0.80	
+Est.1:1#4	N-GSM	Ἀρταξέρξης		0.80	
+Est.1:1#10	T-GSM	ὁ		0.80	
+Est.1:1#11	N-GSM	Νεισά		0.80	
+Est.1:1#12	N-ASN	ἐνύπνιον		0.80	
+Est.1:1#14	N-NSM	Μαρδοχαῖος		0.80	
+Est.1:1#18	T-GSM	ὁ		0.80	
+Est.1:1#19	N-GSM	Σεμεεῖος		0.80	
+Est.1:1#20	T-GSM	ὁ		0.80	
+Est.1:1#21	N-GSM	Κεισαῖος		0.80	
+Est.1:1#24	N-GSM	Βενιαμίν		0.80	
+Est.1:1#26	N-NSM	Ἰουδαῖος	unsure	0.50	model: unsure
+Est.1:1#29	N-DPN	Σοῦσα		0.80	
+Est.1:1#47	N-NSM	Ναβουχοδονοσόρ		0.80	
+Est.1:1#51	N-GSF	Ἱερουσαλήμ		0.80	
+Est.1:1#59	D-NSN	οὗτος		0.80	
+Est.1:1#60	P-GSM	αὐτός		0.80	
+Est.1:1#61	T-NSN	ὁ		0.80	
+Est.1:1#62	N-NSN	ἐνύπνιον		0.80	
+Est.1:1#78	N-NPM	δράκων		0.80	
+Est.1:1#79	A-NPM	μέγας		0.80	
+Est.1:1#80	A-NPM	ἕτοιμος		0.80	
+Est.1:1#86	P-GPM	αὐτός		0.80	
+Est.1:1#92	P-GPM	αὐτός		0.80	
+Est.1:1#94	A-NSN	πᾶς		0.80	
+Est.1:1#95	N-NSN	ἔθνος		0.80	
+Est.1:1#100	A-GPM	δίκαιος		0.80	
+Est.1:1#101	N-ASN	ἔθνος		0.80	
+Est.1:1#108	N-NSF	θλῖψις		0.80	
+Est.1:1#111	N-NSF	κάκωσις		0.80	
+Est.1:1#120	A-NSN	δίκαιος		0.80	
+Est.1:1#121	A-NSN	πᾶς		0.80	
+Est.1:1#122	N-NSN	ἔθνος		0.80	
+Est.1:1#123	V-PNP-NPM	φοβέω		0.80	
+Est.1:1#124	T-APN	ὁ		0.80	
+Est.1:1#125	F-3GPM	ἑαυτοῦ		0.80	
+Est.1:1#126	A-APN	κακός		0.80	
+Est.1:1#131	V-AAI-3P	βοάω		0.80	
+Est.1:1#139	P-GPM	αὐτός		0.80	
+Est.1:1#141	CONJ	ὡσανεί	unsure	0.50	model: unsure
+Est.1:1#147	N-NSN	ὕδωρ, ὕδατος	unsure	0.50	model: unsure
+Est.1:1#148	A-NSN	πολύς	unsure	0.50	model: unsure
+Est.1:1#149	N-NSN	φῶς		0.80	
+Est.1:1#157	V-API-3P	ὑψόω		0.80	
+Est.1:1#164	N-NSM	Μαρδοχαῖος		0.80	
+Est.1:1#166	T-ASN	ὁ		0.80	
+Est.1:1#167	N-ASN	ἐνύπνιον		0.80	
+Est.1:1#168	D-ASN	οὗτος		0.80	
+Est.1:1#170	I-ASN	τίς		0.80	
+Est.1:1#173	V-RMI-3S	βουλεύω	unsure	0.50	model: unsure
+Est.1:1#176	P-ASN	αὐτός		0.80	
+Est.1:1#186	P-ASN	αὐτός		0.80	
+Est.1:1#192	N-NSM	Μαρδοχαῖος		0.80	
+Est.1:1#197	N-GSM	Γαβάθα		0.80	
+Est.1:1#199	N-GSM	Θαρρά		0.80	
+Est.1:1#200	T-GPM	ὁ		0.80	
+Est.1:1#205	T-GPM	ὁ		0.80	
+Est.1:1#206	V-PAP-GPM	φυλάσσω		0.80	
+Est.1:1#211	P-GPM	αὐτός		0.80	
+Est.1:1#217	P-GPM	αὐτός		0.80	
+Est.1:1#222	V-PAI-3P	ἑτοιμάζω		0.80	
+Est.1:1#226	N-DSM	Ἀρταξέρξης		0.80	
+Est.1:1#234	P-GPM	αὐτός		0.80	
+Est.1:1#244	V-API-3P	ἀπάγω		0.80	
+Est.1:1#253	N-ASN	μνημόσυνον		0.80	
+Est.1:1#255	N-NSM	Μαρδοχαῖος		0.80	
+Est.1:1#260	D-GPM	οὗτος		0.80	
+Est.1:1#265	N-DSM	Μαρδοχαῖος		0.80	
+Est.1:1#272	P-DSM	αὐτός		0.80	
+Est.1:1#273	N-APN	δόμα		0.80	
+Est.1:1#275	D-GPN	οὗτος	unsure	0.50	model: unsure
+Est.1:1#278	N-NSM	Ἁμάν		0.80	
+Est.1:1#279	N-GSM	Ἁμαδάθος		0.80	
+Est.1:1#280	N-NSM	Βουγαῖος		0.80	
+Est.1:1#281	A-NSM	ἔνδοξος		0.80	
+Est.1:1#293	P-GSM	αὐτός		0.80	
+Est.1:1#295	T-GPM	ὁ		0.80	
+Est.1:1#309	N-GSM	Ἀρταξέρξης		0.80	
+Est.1:1#319	N-GPF	χώρα		0.80	
+Est.1:2#5	CONJ	ὅτε		0.80	
+Est.1:2#6	V-API-3S	θρονίζομαι	unsure	0.50	model: unsure
+Est.1:2#9	N-NSM	Ἀρταξέρξης		0.80	
+Est.1:2#11	N-DPN	Σοῦσα		0.80	
+Est.1:3#5	V-PAP-GSM	βασιλεύω		0.80	
+Est.1:3#6	P-GSM	αὐτός		0.80	
+Est.1:3#9	T-DPM	ὁ		0.80	
+Est.1:3#10	A-DPM	φίλος		0.80	
+Est.1:3#16	T-DPM	ὁ		0.80	
+Est.1:3#17	N-GPM	Πέρσης		0.80	
+Est.1:3#19	N-GPM	Μῆδος		0.80	
+Est.1:3#20	A-DPM	ἔνδοξος		0.80	
+Est.1:4#3	D-APN	οὗτος		0.80	
+Est.1:4#5	T-ASN	ὁ		0.80	
+Est.1:4#7	P-DPM	αὐτός		0.80	
+Est.1:4#12	P-GSM	αὐτός		0.80	
+Est.1:4#20	P-GSM	αὐτός		0.80	
+Est.1:5#1	CONJ	ὅτε		0.80	
+Est.1:5#11	N-ASM	πότος		0.80	
+Est.1:5#20	N-APF	ἡμέρα		0.80	
+Est.1:6#2	A-DPN	βύσσινος	unsure	0.50	model: unsure
+Est.1:6#5	V-RPP-DPN	τείνω	unsure	0.50	model: unsure
+Est.1:6#10	A-DPN	πορφύρεος	unsure	0.50	model: unsure
+Est.1:6#13	A-DPM	χρύσεος		0.80	
+Est.1:6#18	A-DPM	πάρινος	guess	0.40	guess: the model chose outside the candidates
+Est.1:6#20	A-DPM	λίθινος		0.80	
+Est.1:6#21	N-NPF	κλίνη		0.80	
+Est.1:6#22	A-NPF	χρύσεος		0.80	
+Est.1:6#26	A-GSN	λιθόστρωτος	unsure	0.50	model: unsure
+Est.1:6#30	A-GSM	πίννινος	guess	0.40	guess: the model answered with no candidates
+Est.1:6#32	A-GSM	πάρινος	guess	0.40	guess: the model answered with no candidates
+Est.1:6#38	V-RPP-NPF	διανθίζω	unsure	0.50	model: unsure
+Est.1:6#40	N-NPN	ῥόδον	unsure	0.50	model: unsure
+Est.1:6#41	V-RPP-NPN	πάσσω	unsure	0.50	model: unsure
+Est.1:7#1	N-NPN	ποτήριον	unsure	0.50	model: unsure
+Est.1:7#2	A-NPN	χρύσεος	unsure	0.50	model: unsure
+Est.1:7#4	A-NPN	ἀργύρεος	unsure	0.50	model: unsure
+Est.1:7#6	A-NSN	ἀνθράκινος	unsure	0.50	model: unsure
+Est.1:7#7	N-NSN	κυλίκιον	unsure	0.50	model: unsure
+Est.1:7#8	V-PNP-NSN	πρόκειμαι	unsure	0.50	model: unsure
+Est.1:7#15	A-NSM	ἡδύς		0.80	
+Est.1:7#20	V-IAI-3S	πίνω		0.80	
+Est.1:8#3	N-NSM	πότος		0.80	
+Est.1:8#20	T-ASN	ὁ		0.80	
+Est.1:8#21	N-ASN	θέλημα		0.80	
+Est.1:8#22	P-GSM	αὐτός		0.80	
+Est.1:9#2	N-NSF	Ἀστίν		0.80	
+Est.1:9#6	N-ASM	πότος		0.80	
+Est.1:9#10	T-DPN	ὁ		0.80	
+Est.1:9#11	A-DPN	βασίλειον		0.80	
+Est.1:9#12	CONJ	ὅπου		0.80	
+Est.1:9#15	N-NSM	Ἀρταξέρξης		0.80	
+Est.1:10#12	T-DSM	ὁ		0.80	
+Est.1:10#13	N-DSM	Ἁμάν		0.80	
+Est.1:10#15	N-DSM	Μαζάν		0.80	
+Est.1:10#17	N-DSM	Θαρρά		0.80	
+Est.1:10#19	N-DSM	Βωραζή		0.80	
+Est.1:10#21	N-DSM	Ζαθολθά		0.80	
+Est.1:10#23	N-DSM	Ἀβαταζά		0.80	
+Est.1:10#25	N-DSM	Θαραβά		0.80	
+Est.1:10#26	T-DPM	ὁ		0.80	
+Est.1:10#33	N-GSM	Ἀρταξέρξης		0.80	
+Est.1:11#9	V-2AAN	περιτίθημι		0.80	
+Est.1:11#11	T-ASN	ὁ		0.80	
+Est.1:11#12	N-ASN	διάδημα		0.80	
+Est.1:11#21	T-ASN	ὁ		0.80	
+Est.1:11#22	N-ASN	κάλλος		0.80	
+Est.1:11#25	A-NSF	καλός		0.80	
+Est.1:12#4	P-GSM	αὐτός		0.80	
+Est.1:12#5	N-NSF	Ἀστίν		0.80	
+Est.1:13#3	T-DPM	ὁ		0.80	
+Est.1:13#4	A-DPM	φίλος		0.80	
+Est.1:13#5	P-GSM	αὐτός		0.80	
+Est.1:13#7	D-APN	οὗτος		0.80	
+Est.1:13#9	N-NSF	Ἀστίν		0.80	
+Est.1:13#13	D-GSN	οὗτος	unsure	0.50	model: unsure
+Est.1:14#3	P-DSM	αὐτός		0.80	
+Est.1:14#4	N-NSM	Ἁρκεσαῖος		0.80	
+Est.1:14#6	N-NSM	Σαρσαθαῖος		0.80	
+Est.1:14#8	N-NSM	Μαλησεάρ		0.80	
+Est.1:14#11	N-GPM	Πέρσης		0.80	
+Est.1:14#13	N-GPM	Μῆδος		0.80	
+Est.1:14#20	V-PNP-NPM	παρακάθημαι		0.80	
+Est.1:15#3	P-DSM	αὐτός		0.80	
+Est.1:15#10	N-DSF	Ἀστίν		0.80	
+Est.1:15#16	T-APN	ὁ		0.80	
+Est.1:15#20	V-APP-APN	προστάσσω		0.80	
+Est.1:16#4	N-NSM	Μουχαῖος		0.80	
+Est.1:16#16	N-NSF	Ἀστίν		0.80	
+Est.1:17#4	P-DPM	αὐτός		0.80	
+Est.1:17#5	T-APN	ὁ		0.80	
+Est.1:17#6	N-APN	ῥῆμα		0.80	
+Est.1:17#11	V-2AAI-3S	ἀντεῖπον		0.80	
+Est.1:17#16	V-2AAI-3S	ἀντεῖπον		0.80	
+Est.1:17#19	N-DSM	Ἀρταξέρξης		0.80	
+Est.1:18#9	N-GPM	Πέρσης		0.80	
+Est.1:18#11	N-GPM	Μῆδος		0.80	
+Est.1:18#12	V-AAP-NPF	ἀκούω		0.80	
+Est.1:18#13	T-APN	ὁ		0.80	
+Est.1:18#16	V-APP-APN	λέγω		0.80	
+Est.1:18#19	V-FAI-3P	τολμάω		0.80	
+Est.1:18#24	P-GPM	αὐτός		0.80	
+Est.1:19#6	V-AAM-3S	προστάσσω		0.80	
+Est.1:19#7	A-ASN	βασιλικός	unsure	0.50	model: unsure
+Est.1:19#9	V-2APM-3S	γράφω		0.80	
+Est.1:19#13	N-GPM	Μῆδος		0.80	
+Est.1:19#15	N-GPM	Πέρσης		0.80	
+Est.1:19#19	V-ADM-3S	χράω	unsure	0.50	model: unsure
+Est.1:19#20	CONJ-N	μηδέ		0.80	
+Est.1:19#35	A-DSF-C	κρείττων		0.80	
+Est.1:20#15	P-GSM	αὐτός		0.80	
+Est.1:20#21	V-FAI-3P	περιτίθημι		0.80	
+Est.1:20#25	F-3GPF	ἑαυτοῦ		0.80	
+Est.1:20#27	A-GSM	πτωχός	unsure	0.50	model: unsure
+Est.1:20#29	A-GSM	πλούσιος		0.80	
+Est.1:21#8	T-DPM	ὁ		0.80	
+Est.1:21#9	N-DPM	ἄρχων		0.80	
+Est.1:21#17	N-NSM	Μουχαῖος		0.80	
+Est.1:22#12	P-GPM	αὐτός		0.80	
+Est.1:22#16	P-DPM	αὐτός		0.80	
+Est.1:22#20	P-GPM	αὐτός		0.80	
+Est.2:1#17	K-APN	οἷος		0.80	
+Est.2:2#7	V-APM-3S	ζητέω		0.80	
+Est.2:2#10	N-NPN	κοράσιον		0.80	
+Est.2:2#11	A-NPN	ἄφθορος		0.80	
+Est.2:2#12	A-NPN	καλός		0.80	
+Est.2:3#12	P-GSM	αὐτός		0.80	
+Est.2:3#14	V-AAM-3P	ἐπιλέγω		0.80	
+Est.2:3#15	N-APN	κοράσιον		0.80	
+Est.2:3#16	A-APN	παρθενικός		0.80	
+Est.2:3#17	A-APN	καλός		0.80	
+Est.2:3#21	N-ASF	Σουσάν	unsure	0.50	model: unsure
+Est.2:3#28	V-APM-3P	παραδίδωμι		0.80	
+Est.2:3#33	T-DSM	ὁ		0.80	
+Est.2:3#34	N-DSM	φύλαξ		0.80	
+Est.2:3#39	N-NSN	σμῆγμα		0.80	
+Est.2:3#42	A-NSF	λοιπός		0.80	
+Est.2:3#43	N-NSF	ἐπιμέλεια		0.80	
+Est.2:4#4	R-NSF	ὅς, ἥ		0.80	
+Est.2:4#11	N-GSF	Ἀστίν		0.80	
+Est.2:4#16	T-NSN	ὁ		0.80	
+Est.2:4#17	N-NSN	πρόσταγμα		0.80	
+Est.2:5#4	N-NSM	Ἰουδαῖος	unsure	0.50	model: unsure
+Est.2:5#6	N-DPN	Σοῦσα		0.80	
+Est.2:5#10	N-NSN	ὄνομα		0.80	
+Est.2:5#11	P-DSM	αὐτός		0.80	
+Est.2:5#12	N-NSM	Μαρδοχαῖος		0.80	
+Est.2:5#16	T-GSM	ὁ		0.80	
+Est.2:5#17	N-GSM	Σεμεεῖος		0.80	
+Est.2:5#18	T-GSM	ὁ		0.80	
+Est.2:5#19	N-GSM	Κεισαῖος		0.80	
+Est.2:5#22	N-GSM	Βενιαμίν		0.80	
+Est.2:6#3	N-NSM	αἰχμάλωτος	unsure	0.50	model: unsure
+Est.2:6#5	N-GSF	Ἱερουσαλήμ		0.80	
+Est.2:6#8	N-NSM	Ναβουχοδονοσόρ		0.80	
+Est.2:7#3	D-DSM	οὗτος		0.80	
+Est.2:7#4	N-NSF	παῖς	guess	0.40	guess: the model chose outside the candidates
+Est.2:7#5	A-NSF	θρεπτός	unsure	0.50	model: unsure
+Est.2:7#6	N-NSF	θυγάτηρ		0.80	
+Est.2:7#7	N-GSM	Ἀμιναδάβ		0.80	
+Est.2:7#10	P-GSM	αὐτός		0.80	
+Est.2:7#12	N-NSN	ὄνομα		0.80	
+Est.2:7#14	N-NSF	Ἐσθήρ		0.80	
+Est.2:7#17	T-DSN	ὁ		0.80	
+Est.2:7#18	V-AAN	μεταλλάσσω		0.80	
+Est.2:7#24	F-3DSM	ἑαυτοῦ		0.80	
+Est.2:7#29	T-NSN	ὁ		0.80	
+Est.2:7#30	N-NSN	κοράσιον		0.80	
+Est.2:7#31	A-NSN	καλός		0.80	
+Est.2:8#2	CONJ	ὅτε		0.80	
+Est.2:8#4	T-NSN	ὁ		0.80	
+Est.2:8#7	N-NSN	πρόσταγμα		0.80	
+Est.2:8#9	N-NPN	κοράσιον		0.80	
+Est.2:8#10	A-NPN	πολύς		0.80	
+Est.2:8#12	N-ASF	Σουσάν	unsure	0.50	model: unsure
+Est.2:8#17	N-GSM	Γαί		0.80	
+Est.2:8#20	N-NSF	Ἐσθήρ		0.80	
+Est.2:8#22	N-ASM	Γαί		0.80	
+Est.2:9#3	P-DSM	αὐτός		0.80	
+Est.2:9#4	T-NSN	ὁ		0.80	
+Est.2:9#5	N-NSN	κοράσιον		0.80	
+Est.2:9#8	N-ASF	χάρις		0.80	
+Est.2:9#10	P-GSM	αὐτός		0.80	
+Est.2:9#12	V-AAI-3S	σπεύδω		0.80	
+Est.2:9#15	T-ASN	ὁ		0.80	
+Est.2:9#16	N-ASN	σμῆγμα		0.80	
+Est.2:9#21	T-APN	ὁ		0.80	
+Est.2:9#23	N-APN	κοράσιον		0.80	
+Est.2:9#24	T-APN	ὁ		0.80	
+Est.2:9#25	V-RPP-APN	ἀποδείκνυμι	guess	0.40	guess: the model answered with no candidates
+Est.2:9#28	A-GSN	βασιλικός	unsure	0.50	model: unsure
+Est.2:9#30	V-AMI-3S	χράω	unsure	0.50	model: unsure
+Est.2:10#4	N-NSF	Ἐσθήρ		0.80	
+Est.2:10#5	T-ASN	ὁ		0.80	
+Est.2:10#6	N-ASN	γένος		0.80	
+Est.2:11#12	A-ASF	γυναικεῖος		0.80	
+Est.2:11#13	V-PAP-NSM	ἐπισκοπέω		0.80	
+Est.2:11#14	I-NSN	τίς		0.80	
+Est.2:11#15	N-DSF	Ἐσθήρ	unsure	0.50	model: unsure
+Est.2:12#10	CONJ	ὅταν		0.80	
+Est.2:12#13	A-NUI	δώδεκα	guess	0.40	guess: the model chose outside the candidates
+Est.2:12#16	V-PPI-3P	ἀναπληρόω		0.80	
+Est.2:12#23	V-PPP-NPF	ἀλείφω		0.80	
+Est.2:13#8	R-DSM	ὅς, ἥ		0.80	
+Est.2:13#13	V-PNN	συνεισέρχομαι		0.80	
+Est.2:13#14	P-DSM	αὐτός		0.80	
+Est.2:13#19	T-GPN	ὁ		0.80	
+Est.2:13#20	N-GPN	βασίλειον		0.80	
+Est.2:14#1	N-GSF	δείλη		0.80	
+Est.2:14#11	A-ASM	δεύτερος		0.80	
+Est.2:14#12	ADV	οὗ		0.80	
+Est.2:14#13	N-NSM	Γαί		0.80	
+Est.2:14#19	N-NSM	φύλαξ		0.80	
+Est.2:14#30	V-APS-3S	καλέω		0.80	
+Est.2:15#3	T-DSN	ὁ		0.80	
+Est.2:15#4	V-PPN	ἀναπληρόω		0.80	
+Est.2:15#7	N-GSF	Ἐσθήρ		0.80	
+Est.2:15#10	N-GSM	Ἀμιναδάβ		0.80	
+Est.2:15#18	A-ASN	οὐδείς		0.80	
+Est.2:15#20	R-GPN	ὅς, ἥ		0.80	
+Est.2:15#25	N-NSM	φύλαξ		0.80	
+Est.2:15#30	N-NSF	Ἐσθήρ		0.80	
+Est.2:15#31	V-PAP-NSF	εὑρίσκω		0.80	
+Est.2:15#32	N-ASF	χάρις		0.80	
+Est.2:15#34	A-GPM	πᾶς		0.80	
+Est.2:15#35	T-GPM	ὁ		0.80	
+Est.2:15#36	V-PAP-GPM	βλέπω		0.80	
+Est.2:16#3	N-NSF	Ἐσθήρ		0.80	
+Est.2:16#5	N-ASM	Ἀρταξέρξης		0.80	
+Est.2:16#8	T-DSM	ὁ		0.80	
+Est.2:16#9	A-DSM	δωδέκατος		0.80	
+Est.2:16#13	N-NSM	Ἀδάρ		0.80	
+Est.2:16#19	P-GSM	αὐτός		0.80	
+Est.2:17#2	V-API-3S	ἐράω		0.80	
+Est.2:17#5	N-GSF	Ἐσθήρ	unsure	0.50	model: unsure
+Est.2:17#8	N-ASF	χάρις		0.80	
+Est.2:17#14	V-2AAI-3S	ἐπιτίθημι		0.80	
+Est.2:17#16	T-ASN	ὁ		0.80	
+Est.2:17#17	N-ASN	διάδημα		0.80	
+Est.2:17#18	T-ASN	ὁ		0.80	
+Est.2:17#19	A-ASN	γυναικεῖος		0.80	
+Est.2:18#5	N-ASM	πότος		0.80	
+Est.2:18#6	A-DPM	πᾶς		0.80	
+Est.2:18#7	T-DPM	ὁ		0.80	
+Est.2:18#8	A-DPM	φίλος		0.80	
+Est.2:18#9	P-GSM	αὐτός		0.80	
+Est.2:18#14	N-APF	ἡμέρα		0.80	
+Est.2:18#20	N-GSF	Ἐσθήρ		0.80	
+Est.2:18#24	T-DPM	ὁ		0.80	
+Est.2:18#28	P-GSM	αὐτός		0.80	
+Est.2:20#13	N-NSM	Μαρδοχαῖος		0.80	
+Est.2:20#19	T-APN	ὁ		0.80	
+Est.2:20#20	N-APN	πρόσταγμα		0.80	
+Est.2:20#21	P-GSM	αὐτός		0.80	
+Est.2:20#25	P-GSM	αὐτός		0.80	
+Est.2:20#27	N-NSF	Ἐσθήρ		0.80	
+Est.2:21#11	V-API-3S	προάγω		0.80	
+Est.2:21#12	N-NSM	Μαρδοχαῖος		0.80	
+Est.2:21#16	N-ASM	Ἀρταξέρξης		0.80	
+Est.2:22#3	N-DSM	Μαρδοχαῖος		0.80	
+Est.2:22#8	N-DSF	Ἐσθήρ		0.80	
+Est.2:22#14	T-APN	ὁ		0.80	
+Est.2:23#17	N-ASN	μνημόσυνον		0.80	
+Est.2:23#21	N-DSF	βιβλιοθήκη		0.80	
+Est.2:23#25	N-GSM	Μαρδοχαῖος		0.80	
+Est.3:1#3	D-APN	οὗτος		0.80	
+Est.3:1#7	N-NSM	Ἀρταξέρξης		0.80	
+Est.3:1#8	N-ASM	Ἁμάν		0.80	
+Est.3:1#9	N-GSM	Ἁμαδάθος		0.80	
+Est.3:1#10	N-ASM	Βουγαῖος		0.80	
+Est.3:1#16	A-GPM	πᾶς		0.80	
+Est.3:1#17	T-GPM	ὁ		0.80	
+Est.3:1#18	A-GPM	φίλος		0.80	
+Est.3:1#19	P-GSM	αὐτός		0.80	
+Est.3:2#8	P-DSM	αὐτός		0.80	
+Est.3:2#20	P-DSM	αὐτός		0.80	
+Est.3:3#9	T-DSM	ὁ		0.80	
+Est.3:3#10	N-DSM	Μαρδοχαῖος		0.80	
+Est.3:3#11	N-VSM	Μαρδοχαῖος		0.80	
+Est.3:3#12	I-ASN	τίς		0.80	
+Est.3:3#14	T-APN	ὁ		0.80	
+Est.3:3#18	V-PPP-APN	λέγω		0.80	
+Est.3:4#4	V-IAI-3P	λαλέω		0.80	
+Est.3:4#5	P-DSM	αὐτός		0.80	
+Est.3:4#8	V-IAI-3S	ὑπακούω		0.80	
+Est.3:4#9	P-GPM	αὐτός		0.80	
+Est.3:4#12	T-DSM	ὁ		0.80	
+Est.3:4#13	N-DSM	Ἁμάν		0.80	
+Est.3:4#14	N-ASM	Μαρδοχαῖος		0.80	
+Est.3:4#15	T-DPM	ὁ		0.80	
+Est.3:4#19	V-PMP-ASM	ἀντιτάσσω	unsure	0.50	model: unsure
+Est.3:4#22	P-DPM	αὐτός		0.80	
+Est.3:4#26	N-NSM	Ἰουδαῖος	unsure	0.50	model: unsure
+Est.3:5#3	N-NSM	Ἁμάν		0.80	
+Est.3:5#7	P-DSM	αὐτός		0.80	
+Est.3:5#8	N-NSM	Μαρδοχαῖος		0.80	
+Est.3:6#2	V-ADI-3S	βουλεύω		0.80	
+Est.3:6#8	N-GSM	Ἀρταξέρξης		0.80	
+Est.3:7#3	N-ASN	ψήφισμα		0.80	
+Est.3:7#9	N-GSM	Ἀρταξέρξης		0.80	
+Est.3:7#15	N-GSF	ἡμέρα		0.80	
+Est.3:7#25	T-ASN	ὁ		0.80	
+Est.3:7#26	N-ASN	γένος		0.80	
+Est.3:7#27	N-GSM	Μαρδοχαῖος		0.80	
+Est.3:7#39	N-NSM	Ἀδάρ		0.80	
+Est.3:8#6	N-ASM	Ἀρταξέρξης		0.80	
+Est.3:8#9	N-NSN	ἔθνος		0.80	
+Est.3:8#10	V-RPP-NSN	διασπείρω		0.80	
+Est.3:8#21	N-NPM	νόμος		0.80	
+Est.3:8#22	P-GPM	αὐτός		0.80	
+Est.3:8#23	A-NPM	ἔξαλλος		0.80	
+Est.3:8#25	A-APN	πᾶς		0.80	
+Est.3:8#26	T-APN	ὁ		0.80	
+Est.3:8#27	N-APN	ἔθνος		0.80	
+Est.3:8#28	T-GPM	ὁ		0.80	
+Est.3:8#30	N-GPM	νόμος		0.80	
+Est.3:8#33	V-PAI-3P	παρακούω		0.80	
+Est.3:8#39	V-AAN	ἐάω		0.80	
+Est.3:9#5	V-AAM-3S	δογματίζω		0.80	
+Est.3:9#9	V-FAI-1S	διαγράφω		0.80	
+Est.3:9#11	T-ASN	ὁ		0.80	
+Est.3:9#12	N-ASN	γαζοφυλάκιον		0.80	
+Est.3:9#16	N-APN	τάλαντον		0.80	
+Est.3:9#17	A-APN	μύριοι		0.80	
+Est.3:10#2	V-2AMP-NSM	περιαιρέω		0.80	
+Est.3:10#10	T-DSM	ὁ		0.80	
+Est.3:10#11	N-DSM	Ἁμάν		0.80	
+Est.3:10#14	T-GPN	ὁ		0.80	
+Est.3:10#15	V-RPP-GPN	γράφω		0.80	
+Est.3:11#5	T-DSM	ὁ		0.80	
+Est.3:11#6	N-DSM	Ἁμάν		0.80	
+Est.3:11#7	T-ASN	ὁ		0.80	
+Est.3:11#9	N-ASN	ἀργύριον		0.80	
+Est.3:12#15	N-NSM	Ἁμάν		0.80	
+Est.3:12#25	A-GSF	Ἰνδικός		0.80	
+Est.3:12#28	N-GSF	Αἰθιοπία		0.80	
+Est.3:12#34	T-DPM	ὁ		0.80	
+Est.3:12#36	N-DPM	ἄρχων		0.80	
+Est.3:12#41	P-GPM	αὐτός		0.80	
+Est.3:12#44	N-GSM	Ἀρταξέρξης		0.80	
+Est.3:13#4	N-GPM	βιβλιαφόρος		0.80	
+Est.3:13#7	N-GSM	Ἀρταξέρξης		0.80	
+Est.3:13#10	T-ASN	ὁ		0.80	
+Est.3:13#11	N-ASN	γένος		0.80	
+Est.3:13#18	A-GSM	δωδέκατος		0.80	
+Est.3:13#21	N-NSM	Ἀδάρ		0.80	
+Est.3:13#24	T-APN	ὁ		0.80	
+Est.3:13#25	V-PAP-APN	ὑπάρχω		0.80	
+Est.3:13#26	P-GPM	αὐτός		0.80	
+Est.3:13#31	T-NSN	ὁ		0.80	
+Est.3:13#32	N-NSN	ἀντίγραφος		0.80	
+Est.3:13#33	D-NSN	ὅδε		0.80	
+Est.3:13#36	N-NSM	Ἀρταξέρξης		0.80	
+Est.3:13#37	T-DPM	ὁ		0.80	
+Est.3:13#43	N-GSF	Αἰθιοπία		0.80	
+Est.3:13#47	N-GPF	χώρα		0.80	
+Est.3:13#48	N-DPM	ἄρχων		0.80	
+Est.3:13#52	D-APN	ὅδε, ἥδε		0.80	
+Est.3:13#54	A-GPN	πολύς		0.80	
+Est.3:13#55	V-AAP-NSM	ἐπάρχω		0.80	
+Est.3:13#63	T-DSN	ὁ		0.80	
+Est.3:13#64	N-DSN	θράσος		0.80	
+Est.3:13#67	V-PPP-NSM	ἐπαίρω		0.80	
+Est.3:13#68	A-ASN-C	ἐπιεικής	unsure	0.50	model: unsure
+Est.3:13#72	N-GSF	ἠπιότης		0.80	
+Est.3:13#76	T-GPM	ὁ		0.80	
+Est.3:13#77	V-RPP-GPM	ὑποτάσσω		0.80	
+Est.3:13#78	A-APM	ἀκύματος		0.80	
+Est.3:13#80	A-GSN	πᾶς	unsure	0.50	model: unsure
+Est.3:13#86	A-ASF	ἥμερος	guess	0.40	guess: the model chose outside the candidates
+Est.3:13#88	A-ASF	πορευτός		0.80	
+Est.3:13#91	V-FMP-NSM	παρέχω		0.80	
+Est.3:13#92	V-ADN	ἀνανεόομαι	unsure	0.50	model: unsure
+Est.3:13#95	V-PPP-ASF	ποθέω		0.80	
+Est.3:13#100	V-2ADP-GSM	πυνθάνομαι		0.80	
+Est.3:13#107	V-APO-3S	ἄγω		0.80	
+Est.3:13#108	D-NSN	οὗτος		0.80	
+Est.3:13#110	N-ASN	πέρας		0.80	
+Est.3:13#111	N-DSF	σωφροσύνη		0.80	
+Est.3:13#114	V-2AAP-NSM	διαφέρω		0.80	
+Est.3:13#119	ADV	ἀπαραλλάκτως	guess	0.40	guess: the model chose outside the candidates
+Est.3:13#121	A-DSF	βέβαιος		0.80	
+Est.3:13#123	V-RPP-NSM	ἀποδείκνυμι	guess	0.40	guess: the model answered with no candidates
+Est.3:13#125	A-ASN	δεύτερος		0.80	
+Est.3:13#126	T-GPF	ὁ		0.80	
+Est.3:13#127	N-GPF	βασιλεία		0.80	
+Est.3:13#128	N-ASN	γέρας		0.80	
+Est.3:13#129	V-RPP-NSM	ἀποφέρω	unsure	0.50	model: unsure
+Est.3:13#130	N-NSM	Ἁμάν		0.80	
+Est.3:13#131	V-AAI-3S	ἐπιδείκνυμι		0.80	
+Est.3:13#140	V-RPN	ἀναμίσγω		0.80	
+Est.3:13#143	X-ASM	τις		0.80	
+Est.3:13#144	T-DPM	ὁ		0.80	
+Est.3:13#145	N-DPM	νόμος		0.80	
+Est.3:13#146	A-ASM	ἀντίθετος		0.80	
+Est.3:13#148	A-ASN	πᾶς		0.80	
+Est.3:13#149	N-ASN	ἔθνος		0.80	
+Est.3:13#150	T-APN	ὁ		0.80	
+Est.3:13#154	V-PAP-APM	παραπέμπω		0.80	
+Est.3:13#155	ADV	διηνεκῶς		0.80	
+Est.3:13#156	N-APN	πρόσταγμα		0.80	
+Est.3:13#158	T-ASN	ὁ		0.80	
+Est.3:13#160	V-PMN	κατατίθημι	unsure	0.50	model: unsure
+Est.3:13#164	V-PPP-ASF	κατευθύνω		0.80	
+Est.3:13#166	N-ASF	συναρχία		0.80	
+Est.3:13#167	V-2RAP-NPM	διαλαμβάνω	unsure	0.50	model: unsure
+Est.3:13#169	D-ASN	ὅδε		0.80	
+Est.3:13#170	T-ASN	ὁ		0.80	
+Est.3:13#171	N-ASN	ἔθνος		0.80	
+Est.3:13#172	A-ASN-S	μόνος		0.80	
+Est.3:13#174	N-DSF	ἀντιπαραγωγή		0.80	
+Est.3:13#175	A-DSM	πᾶς		0.80	
+Est.3:13#177	A-GSN	πᾶς	unsure	0.50	model: unsure
+Est.3:13#179	V-PNP-ASN	κεῖμαι		0.80	
+Est.3:13#180	N-ASF	διαγωγή		0.80	
+Est.3:13#181	N-GPM	νόμος		0.80	
+Est.3:13#183	V-PAP-ASN	παραλλάσσω		0.80	
+Est.3:13#185	V-PAP-ASN	δυσνοέω		0.80	
+Est.3:13#186	T-DPN	ὁ		0.80	
+Est.3:13#187	S-1PDPN	ἡμέτερος		0.80	
+Est.3:13#189	T-APN	ὁ		0.80	
+Est.3:13#190	A-APN-S	χείριστος	unsure	0.50	model: unsure
+Est.3:13#191	V-PAP-ASN	συντελέω		0.80	
+Est.3:13#192	A-APN	κακός		0.80	
+Est.3:13#195	T-ASN	ὁ		0.80	
+Est.3:13#199	N-GSF	εὐστάθεια		0.80	
+Est.3:13#201	V-RAI-1P	προστάσσω		0.80	
+Est.3:13#204	V-PPP-APM	σημαίνω		0.80	
+Est.3:13#207	T-DPN	ὁ		0.80	
+Est.3:13#208	V-RPP-DPN	γράφω		0.80	
+Est.3:13#210	N-GSM	Ἁμάν		0.80	
+Est.3:13#211	T-GSM	ὁ		0.80	
+Est.3:13#212	V-RPP-GSM	τάσσω		0.80	
+Est.3:13#226	ADV	ὁλορριζί		0.80	
+Est.3:13#235	N-GSF	φειδώ		0.80	
+Est.3:13#237	A-DSF	τεσσαρεσκαιδέκατος	guess	0.40	guess: the model answered with no candidates
+Est.3:13#239	A-GSM	δωδέκατος		0.80	
+Est.3:13#241	N-GSM	Ἀδάρ		0.80	
+Est.3:13#250	A-NPM	δυσμενής		0.80	
+Est.3:13#257	N-ASM	ᾍδης		0.80	
+Est.3:13#265	A-APN	ἀτάραχος		0.80	
+Est.3:13#270	T-APN	ὁ		0.80	
+Est.3:13#271	N-APN	πρᾶγμα		0.80	
+Est.3:14#1	T-NPN	ὁ		0.80	
+Est.3:14#3	N-NPN	ἀντίγραφος		0.80	
+Est.3:14#10	V-2API-3S	προστάσσω		0.80	
+Est.3:14#11	A-DPN	πᾶς		0.80	
+Est.3:15#1	V-IPI-3S	σπεύδω		0.80	
+Est.3:15#3	T-NSN	ὁ		0.80	
+Est.3:15#4	N-NSN	πρᾶγμα		0.80	
+Est.3:15#7	N-ASF	Σουσάν	unsure	0.50	model: unsure
+Est.3:15#12	N-NSM	Ἁμάν		0.80	
+Est.3:15#13	V-IPI-3P	κωθωνίζω	unsure	0.50	model: unsure
+Est.3:15#14	V-IPI-3S	ταράσσω		0.80	
+Est.4:1#5	T-ASN	ὁ		0.80	
+Est.4:1#6	V-PPP-ASN	συντελέω		0.80	
+Est.4:1#8	T-APN	ὁ		0.80	
+Est.4:1#9	N-APN	ἱμάτιον		0.80	
+Est.4:1#10	F-3GSM	ἑαυτοῦ		0.80	
+Est.4:1#15	V-AMI-3S	καταπάσσω		0.80	
+Est.4:1#28	N-NSN	ἔθνος		0.80	
+Est.4:1#29	A-ASN-N	μηδείς	unsure	0.50	model: unsure
+Est.4:1#30	V-RAP-NSN	ἀδικέω		0.80	
+Est.4:2#13	V-PAP-NSN	ἔξεστι, ἐξόν		0.80	
+Est.4:2#14	P-DSM	αὐτός		0.80	
+Est.4:2#20	V-PAP-DSM	ἔχω		0.80	
+Est.4:3#5	ADV	οὗ		0.80	
+Est.4:3#7	T-NPN	ὁ		0.80	
+Est.4:3#8	N-NPN	γράμμα		0.80	
+Est.4:3#11	N-NSM	κοπετός		0.80	
+Est.4:3#13	N-NSN	πένθος		0.80	
+Est.4:3#14	A-NSN	μέγας		0.80	
+Est.4:3#21	F-3DPM	ἑαυτοῦ		0.80	
+Est.4:4#2	V-2AAI-3P	εἰσέρχομαι		0.80	
+Est.4:4#16	T-ASN	ὁ		0.80	
+Est.4:4#17	V-2RAP-ASN	γίνομαι		0.80	
+Est.4:4#24	V-2AMN	ἀφαιρέω		0.80	
+Est.4:4#25	P-GSM	αὐτός		0.80	
+Est.4:4#31	V-API-3S	πείθω		0.80	
+Est.4:5#5	N-ASM	Ἁχραθαῖος		0.80	
+Est.4:5#10	V-LAI-3S	παρίστημι	guess	0.40	guess: the model answered with no candidates
+Est.4:5#17	T-GSM	ὁ		0.80	
+Est.4:5#18	N-GSM	Μαρδοχαῖος		0.80	
+Est.4:5#19	T-ASN	ὁ		0.80	
+Est.4:5#20	A-ASN	ἀκριβής		0.80	
+Est.4:7#5	P-DSM	αὐτός		0.80	
+Est.4:7#6	T-ASN	ὁ		0.80	
+Est.4:7#7	V-2RAP-ASN	γίνομαι		0.80	
+Est.4:7#13	N-NSM	Ἁμάν		0.80	
+Est.4:7#18	N-ASF	γάζα		0.80	
+Est.4:8#2	T-ASN	ὁ		0.80	
+Est.4:8#3	N-ASN	ἀντίγραφος		0.80	
+Est.4:8#4	T-ASN	ὁ		0.80	
+Est.4:8#6	N-DPN	Σοῦσα		0.80	
+Est.4:8#7	V-APP-ASN	ἐκτίθημι		0.80	
+Est.4:8#13	P-DSM	αὐτός		0.80	
+Est.4:8#19	P-DSM	αὐτός		0.80	
+Est.4:8#20	V-AMN	ἐντέλλω		0.80	
+Est.4:8#22	V-2AAP-DSF	εἰσέρχομαι		0.80	
+Est.4:8#23	V-ADN	παραιτέομαι	unsure	0.50	model: unsure
+Est.4:8#32	V-APP-NSF	μιμνήσκω		0.80	
+Est.4:8#37	V-2API-2S	τρέφω		0.80	
+Est.4:8#42	N-NSM	Ἁμάν		0.80	
+Est.4:8#52	V-AMM-2S	ἐπικαλέω		0.80	
+Est.4:9#4	N-NSM	Ἁχραθαῖος		0.80	
+Est.4:10#3	N-NSF	Ἐσθήρ		0.80	
+Est.4:10#5	N-ASM	Ἁχραθαῖος		0.80	
+Est.4:10#8	N-ASM	Μαρδοχαῖος		0.80	
+Est.4:11#2	T-NPN	ὁ		0.80	
+Est.4:11#3	N-NPN	ἔθνος		0.80	
+Est.4:11#4	A-NPN	πᾶς		0.80	
+Est.4:11#23	A-NSM	ἄκλητος		0.80	
+Est.4:11#26	P-DSM	αὐτός		0.80	
+Est.4:11#28	CONJ	πλήν	unsure	0.50	model: unsure
+Est.4:11#29	R-DSM	ὅς, ἥ		0.80	
+Est.4:11#40	V-RPI-1S	καλέω		0.80	
+Est.4:12#3	N-NSM	Ἁχραθαῖος		0.80	
+Est.4:12#4	N-DSM	Μαρδοχαῖος		0.80	
+Est.4:12#8	N-GSF	Ἐσθήρ		0.80	
+Est.4:13#3	N-NSM	Μαρδοχαῖος		0.80	
+Est.4:13#5	N-ASM	Ἁχραθαῖος		0.80	
+Est.4:13#10	N-VSF	Ἐσθήρ		0.80	
+Est.4:13#13	F-2DSF	σεαυτοῦ		0.80	
+Est.4:13#16	A-NSF	μόνος		0.80	
+Est.4:14#6	D-DSM	οὗτος		0.80	
+Est.4:14#9	ADV	ἄλλοθεν		0.80	
+Est.4:14#10	N-NSF	βοήθεια		0.80	
+Est.4:14#12	N-NSF	σκέπη		0.80	
+Est.4:14#26	I-NSM	τίς		0.80	
+Est.4:14#27	V-RAI-3S	εἴδω		0.80	
+Est.4:15#3	N-NSF	Ἐσθήρ		0.80	
+Est.4:15#9	N-ASM	Μαρδοχαῖος		0.80	
+Est.4:16#7	N-DPN	Σοῦσα		0.80	
+Est.4:16#9	V-AAM-2P	νηστεύω		0.80	
+Est.4:16#15	CONJ-N	μηδέ		0.80	
+Est.4:16#18	N-APF	ἡμέρα		0.80	
+Est.4:16#19	A-APF	τρεῖς, τρία		0.80	
+Est.4:16#29	V-FAI-1P	ἀσιτέω		0.80	
+Est.4:17#3	N-NSM	Μαρδοχαῖος		0.80	
+Est.4:17#5	K-APN	ὅσος		0.80	
+Est.4:17#7	P-DSM	αὐτός		0.80	
+Est.4:17#8	N-NSF	Ἐσθήρ		0.80	
+Est.4:17#13	A-APN	πᾶς		0.80	
+Est.4:17#14	T-APN	ὁ		0.80	
+Est.4:17#15	N-APN	ἔργον		0.80	
+Est.4:17#22	A-GPM	πᾶς	unsure	0.50	model: unsure
+Est.4:17#28	T-NSN	ὁ		0.80	
+Est.4:17#29	A-NSN	πᾶς		0.80	
+Est.4:17#35	V-PAP-NSM	ἀντιδοξέω		0.80	
+Est.4:17#53	A-ASN	πᾶς		0.80	
+Est.4:17#54	V-PPP-ASN	θαυμάζω		0.80	
+Est.4:17#62	A-GPM	πᾶς	unsure	0.50	model: unsure
+Est.4:17#67	V-FMI-3S	ἀντιτάσσω		0.80	
+Est.4:17#72	A-APN	πᾶς		0.80	
+Est.4:17#75	V-RAI-2S	εἴδω		0.80	
+Est.4:17#83	N-DSF	ὑπερηφανία		0.80	
+Est.4:17#86	N-DSF	φιλοδοξία		0.80	
+Est.4:17#88	D-ASN	οὗτος		0.80	
+Est.4:17#89	T-ASN	ὁ		0.80	
+Est.4:17#93	A-ASM	ὑπερήφανος		0.80	
+Est.4:17#94	N-ASM	Ἁμάν		0.80	
+Est.4:17#96	V-IAI-1S	εὐδοκέω		0.80	
+Est.4:17#98	N-APN	πέλμα		0.80	
+Est.4:17#100	P-GSM	αὐτός		0.80	
+Est.4:17#103	N-GSM	Ἰσραήλ		0.80	
+Est.4:17#106	D-ASN	οὗτος		0.80	
+Est.4:17#118	A-ASM	οὐδείς		0.80	
+Est.4:17#119	PREP	πλήν		0.80	
+Est.4:17#126	V-FAI-1S	ποιέω		0.80	
+Est.4:17#127	P-APN	αὐτός		0.80	
+Est.4:17#129	N-DSF	ὑπερηφανία		0.80	
+Est.4:17#139	N-GSM	Ἀβραάμ		0.80	
+Est.4:17#140	V-ADM-2S	φείδομαι	unsure	0.50	model: unsure
+Est.4:17#145	V-PAI-3P	ἐπιβλέπω		0.80	
+Est.4:17#158	V-2AAS-2S	ὑπεροράω		0.80	
+Est.4:17#163	F-2DSM	σεαυτοῦ		0.80	
+Est.4:17#164	V-AMI-2S	λυτρόω		0.80	
+Est.4:17#179	T-ASN	ὁ		0.80	
+Est.4:17#180	N-ASN	πένθος		0.80	
+Est.4:17#183	N-ASF	εὐωχία		0.80	
+Est.4:17#188	T-ASN	ὁ		0.80	
+Est.4:17#189	N-ASN	ὄνομα		0.80	
+Est.4:17#193	V-AAS-2S	ἀφανίζω		0.80	
+Est.4:17#194	N-ASN	στόμα		0.80	
+Est.4:17#195	V-PAP-GPM	αἰνέω		0.80	
+Est.4:17#199	N-NSM	Ἰσραήλ		0.80	
+Est.4:17#203	P-GPM	αὐτός		0.80	
+Est.4:17#206	P-GPM	αὐτός		0.80	
+Est.4:17#209	P-GPM	αὐτός		0.80	
+Est.4:17#211	N-NSF	Ἐσθήρ		0.80	
+Est.4:17#221	V-RPP-NSF	καταλαμβάνω		0.80	
+Est.4:17#223	V-2AMP-NSF	ἀφαιρέω		0.80	
+Est.4:17#224	T-APN	ὁ		0.80	
+Est.4:17#225	N-APN	ἱμάτιον		0.80	
+Est.4:17#230	N-APN	ἱμάτιον		0.80	
+Est.4:17#231	N-GSF	στενοχωρία		0.80	
+Est.4:17#241	N-GPF	κοπρία		0.80	
+Est.4:17#246	T-ASN	ὁ		0.80	
+Est.4:17#247	N-ASN	σῶμα		0.80	
+Est.4:17#264	N-GSM	Ἰσραήλ		0.80	
+Est.4:17#278	A-DSF	μόνος		0.80	
+Est.4:17#298	N-DSF	φυλή		0.80	
+Est.4:17#308	A-GPN	πᾶς		0.80	
+Est.4:17#316	A-GPM	πᾶς		0.80	
+Est.4:17#319	P-GPM	αὐτός		0.80	
+Est.4:17#325	P-DPM	αὐτός		0.80	
+Est.4:17#326	K-APN	ὅσος		0.80	
+Est.4:17#342	R-GPN	ὅς, ἥ		0.80	
+Est.4:17#343	V-AAI-1P	δοξάζω		0.80	
+Est.4:17#346	P-GPM	αὐτός		0.80	
+Est.4:17#355	N-DSM	πικρασμός		0.80	
+Est.4:17#362	P-GPM	αὐτός		0.80	
+Est.4:17#363	V-AAN	ἐξαίρω		0.80	
+Est.4:17#372	V-AAN	ἐμφράσσω		0.80	
+Est.4:17#373	N-ASN	στόμα		0.80	
+Est.4:17#374	V-PAP-GPM	αἰνέω		0.80	
+Est.4:17#382	N-ASN	θυσιαστήριον		0.80	
+Est.4:17#386	N-ASN	στόμα		0.80	
+Est.4:17#390	A-GPN	μάταιος		0.80	
+Est.4:17#394	A-ASM	σάρκινος		0.80	
+Est.4:17#398	V-2AAS-2S	παραδίδωμι		0.80	
+Est.4:17#400	T-ASN	ὁ		0.80	
+Est.4:17#401	N-ASN	σκῆπτρον		0.80	
+Est.4:17#403	T-DPM	ὁ	unsure	0.50	model: unsure
+Est.4:17#405	V-PAP-DPM	εἰμί	unsure	0.50	model: unsure
+Est.4:17#408	V-AAM-3P	καταγελάω		0.80	
+Est.4:17#417	P-GPM	αὐτός		0.80	
+Est.4:17#428	V-APM-2S	γινώσκω		0.80	
+Est.4:17#435	V-AAM-2S	θαρσύνω		0.80	
+Est.4:17#437	T-GPM	ὁ		0.80	
+Est.4:17#438	N-GPM	θεός		0.80	
+Est.4:17#447	T-ASN	ὁ		0.80	
+Est.4:17#448	N-ASN	στόμα		0.80	
+Est.4:17#454	V-2AAM-2S	μετατίθημι		0.80	
+Est.4:17#457	P-GSM	αὐτός		0.80	
+Est.4:17#459	N-ASN	μῖσος		0.80	
+Est.4:17#460	T-GSM	ὁ		0.80	
+Est.4:17#461	V-PAP-GSM	πολεμέω		0.80	
+Est.4:17#465	P-GSM	αὐτός		0.80	
+Est.4:17#467	T-GPM	ὁ		0.80	
+Est.4:17#468	V-PAP-GPM	ὁμονοέω		0.80	
+Est.4:17#469	P-DSM	αὐτός		0.80	
+Est.4:17#480	A-DSF	μόνος		0.80	
+Est.4:17#488	A-GPN	πᾶς	unsure	0.50	model: unsure
+Est.4:17#489	N-ASF	γνῶσις		0.80	
+Est.4:17#492	V-RAI-2S	εἴδω		0.80	
+Est.4:17#496	A-GPM	ἄνομος		0.80	
+Est.4:17#498	V-PNI-1S	βδελύσσομαι	unsure	0.50	model: unsure
+Est.4:17#500	A-GPM	ἀπερίτμητος		0.80	
+Est.4:17#502	A-GSM	πᾶς		0.80	
+Est.4:17#503	A-GSM	ἀλλότριος		0.80	
+Est.4:17#505	V-RAI-2S	εἴδω		0.80	
+Est.4:17#510	V-PNI-1S	βδελύσσομαι	unsure	0.50	model: unsure
+Est.4:17#511	T-ASN	ὁ		0.80	
+Est.4:17#512	N-ASN	σημεῖον		0.80	
+Est.4:17#516	R-NSN	ὅς, ἥ		0.80	
+Est.4:17#524	N-GSF	ὀπτασία		0.80	
+Est.4:17#526	V-PNI-1S	βδελύσσομαι	unsure	0.50	model: unsure
+Est.4:17#527	P-ASN	αὐτός		0.80	
+Est.4:17#529	N-ASN	ῥάκος		0.80	
+Est.4:17#530	A-GPN	καταμήνιος	unsure	0.50	model: unsure
+Est.4:17#533	V-PAI-1S	φορέω		0.80	
+Est.4:17#534	P-ASN	αὐτός		0.80	
+Est.4:17#546	N-GSM	Ἁμάν		0.80	
+Est.4:17#550	N-ASN	συμπόσιον		0.80	
+Est.4:17#563	N-GSF	ἡμέρα		0.80	
+Est.4:17#564	N-GSF	μεταβολή		0.80	
+Est.4:17#568	PREP	πλήν	unsure	0.50	model: unsure
+Est.4:17#574	N-GSM	Ἀβραάμ		0.80	
+Est.4:17#583	V-RPP-GPM	ἀπελπίζω		0.80	
+Est.4:17#589	T-GPM	ὁ		0.80	
+Est.4:17#590	V-PNP-GPM	πονηρεύομαι		0.80	
