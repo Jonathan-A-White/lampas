@@ -1062,6 +1062,8 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     // 6. the first person singular and the third plural of a second aorist and an imperfect are one form (ἀνέσχον, ἔλυον)
     if ((tail === '2AAI-3P' || tail === 'IAI-3P') && /(ον|ουν|ων)$/.test(bare)) offer(c.lemma, `V-${tail.replace('3P', '1S')}`);
     if ((tail === '2AAI-1S' || tail === 'IAI-1S') && /(ον|ουν|ων)$/.test(bare)) offer(c.lemma, `V-${tail.replace('1S', '3P')}`);
+    // 6b. the imperfect third plural of a verb in -έω or -όω that the Septuagint writes -ουσαν for -ουν (οἰκοδομοῦσαν, Neh.4:18#11; Psa.61:5#13 εὐλογοῦσαν) is the present participle's feminine accusative in letters (story mw-u2w5klk.803, .810)
+    if (tail === 'PAP-ASF' && bare.endsWith('ουσαν') && /(εω|οω)$/.test(bareOf(c.lemma))) offer(c.lemma, 'V-IAI-3P');
     // 7. a dative plural participle of the present and the third plural of the present are one form (κατοικοῦσιν)
     if (/^PAP-DP[MN]$/.test(tail ?? '') && /(ουσιν|ουσι|ωσιν|ωσι|ασιν|ασι)$/.test(bare)) offer(c.lemma, 'V-PAI-3P');
     // 7b. and the third plural of the present is a dative plural participle's (ἐγγίζουσι, Eze.45:4#15: the masculine and the neuter; story mw-u2w5klk.775)
@@ -1236,6 +1238,11 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       if (!bare.endsWith(ending)) continue;
       for (const lemma of index.get(`${contract}|${bare.slice(0, -ending.length)}`) ?? []) offer(lemma, morph);
     }
+  }
+  // 18b. the imperfect third plural of a contract verb with its augment, in -οῦσαν (-έω, -όω) or -ῶσαν (-άω): ἠνομοῦσαν, ἐγεννῶσαν, ἐθυμιῶσαν (story mw-u2w5klk.803, the sweep of .810; the augmentless -ουσαν is rule 6b's)
+  for (const [contract, ending] of [['ε', 'ουσαν'], ['ο', 'ουσαν'], ['α', 'ωσαν']] as const) {
+    if (!bare.endsWith(ending)) continue;
+    for (const lemma of index.get(`${contract}|${bare.slice(0, -ending.length)}`) ?? []) offer(lemma, 'V-IAI-3P');
   }
   // 19. the first aorist subjunctive of a liquid verb in -αίνω, whose stem has no iota (ὑφάνῃς, σημάνῃ)
   for (const [ending, person] of LIQUID_SUBJUNCTIVE) {
@@ -1492,6 +1499,23 @@ const EUS_ENDINGS: Endings = [
 ];
 /** The measures the Septuagint writes as a noun in -εύς that TBESG heads under the contracted lemma (χοεύς, χοεῖς 1Ki.7:24#7: TBESG's χοῦς G9753, N-M, 'a measurement of liquid'): the Septuagint's lemma, then TBESG's. NFC. */
 const MEASURES_IN_EUS: ReadonlyArray<readonly [lemma: string, headed: string]> = [['χοεύς', 'χοῦς']].map(([a, b]) => [a.normalize('NFC'), b.normalize('NFC')] as const);
+/** The endings of a verb's form that no Hebrew name takes, in bare letters: the first plural's -μεθα, the middle's -ται, the perfect's -κα, the participle's -ουσα, and an aorist participle's -σα after three letters or more (Παραπορευόμεθα, Μεματαίωταί, Κέχρικά, Ἁγιάζουσα, Ἀναστάσα; not the name Ἄσα). */
+const VERBAL_ENDING = /(μεθα|ται|κα|ουσα|.{3}(ασα|ησα|υσα|ωσα|ισα))$/;
+export const VIA_ADVERB_IN_ISTI = 'an adverb in -ιστί of a nation the lexicon names (Ἰουδαϊστί, in the language of Judah; TBESG has Ἑλληνιστί and Ἑβραϊστί): the lexicon\'s spelling, with its diaeresis and its accent on the last syllable';
+/** The adverb in -ιστί of a form that spells one, as TBESG writes it (Ἑβραϊστί): the first letter a capital with its breathing, a diaeresis on the ι of -ιστί after a vowel, the acute on the last letter; other marks off. */
+function nationAdverb(form: string): string {
+  const units = [...form.normalize('NFD').matchAll(/(\p{L})([\u0300-\u036f]*)/gu)].map((m) => ({ base: m[1], marks: m[2] }));
+  const last = units.length - 1;
+  return units
+    .map(({ base, marks }, i) => {
+      const letter = i === 0 ? base.toUpperCase() : base;
+      const breathing = i === 0 ? marks.replace(/[^\u0313\u0314]/g, '') : '';
+      const diaeresis = i === last - 3 && i > 0 && VOWEL_LETTERS.includes(plain(units[i - 1].base)) ? '\u0308' : '';
+      return `${letter}${breathing}${diaeresis}${i === last ? '\u0301' : ''}`;
+    })
+    .join('')
+    .normalize('NFC');
+}
 
 /**
  * THE rule for the readings a form's own shape is owed that the listing left out (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763: a guess row had the right reading and no candidate offered it). What it adds, beside
@@ -1504,6 +1528,9 @@ const MEASURES_IN_EUS: ReadonlyArray<readonly [lemma: string, headed: string]> =
  *   - an indeclinable name a `name` reading has in one gender (Χαναάν N-ASF, N-GSF: the land): every case of the other, for the man (Χανάαν, 1Ch.7:10#14); a masculine in -α or -ιά also the feminine (Ἀβιά, 1Ch.2:24#14, a woman; story mw-u2w5klk.802);
  *   - the forms of a Hebrew name the shape rule left out (story mw-u2w5klk.802, a fold of .790, .793, .800 and .801): a name in -αα, -αε or -ες after a consonant (Σεμάα, Σάγαε, Κέδες) is shaped as a name in -α is, with no candidate needed; a `name` reading under the form's letters less a final ν
  *     (Ἀσά for Ἀσάν) is a guess at the form; a name in -ίμ, -είμ or -είν (Βααλείμ, Χεττιείν) has the plural in every case and gender (VIA_NAME_HEBREW_PLURAL).
+ *   - (story mw-u2w5klk.803, a fold of .799, .794, .795, .748 and .810) a name beside the verbs the rules or Morpheus read its letters as (Ἦχα, 1Ch.6:43#2; Ἀλεί, 1Ch.8:3#6; Κάιν, Σεὶν, Ἀδίν): when every reading is a guess, Swete writes the form in no lower case, no
+ *     verb's ending shapes it (`VERBAL_ENDING`: -μεθα, -ται, -κα, -ουσα, an aorist participle's -σα) and it is a name's by its shape (mid-clause, as above) or, opening a clause, a Hebrew name's (formNameLemma); not an aorist imperative's -ες with the accent before it (Πάρες, Κάθες);
+ *   - an adverb in -ιστί of a nation the lexicon names (Ἰουδαϊστί, 2Ch.32:18#5, which TBESG lacks and the rules read as nouns of a made-up lemma; Ἑλληνιστί, Ἑβραϊστί): the adverb, as TBESG spells it (`nationAdverb`), unless the listing already has it under the form's own spelling.
  * A word the junk rule took for a name (`guessedName`) is not asked: the rule's own readings are its answer.
  */
 export function gapReadings(candidates: readonly WordCandidate[], form: string, ref: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, context: CompleteContext): WordCandidate[] {
@@ -1531,6 +1558,12 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
     if (!letters.startsWith(stem) || !(parser.lexicon.get(bareOf(headed)) ?? []).some((e) => e.lemma === headed && /N-M/.test(e.pos))) continue;
     for (const code of codesOf(EUS_ENDINGS, letters.slice(stem.length), false)) add(lemma, `N-${code}`, VIA_MEASURE_EUS);
   }
+  // an adverb in -ιστί of a nation the lexicon names (Ἰουδαϊστί, 2Ch.32:18#5; Ἑλληνιστί, Ἑβραϊστί): TBESG has the last two, as adverbs, and not the first; the rules read the letters as a noun of a stem they make up
+  // (story mw-u2w5klk.803, .794). The adverb is the lemma, written as the lexicon writes it: a capital, the breathing, a diaeresis on the ι after a vowel, the accent on the last syllable.
+  const nation = /^(.+)ιστι$/.exec(letters)?.[1];
+  if (nation && !candidates.some((c) => c.morph === 'ADV' && bareOf(c.lemma) === letters) && /^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) && ['ιοσ', 'ικοσ', ''].some((e) => (parser.lexicon.get(`${nation}${e}`) ?? []).some((x) => /[NG]:[NA]/.test(x.pos) && isCapital(x.lemma)))) {
+    add(nationAdverb(form), 'ADV', VIA_ADVERB_IN_ISTI);
+  }
   // (a capital that opens a clause says nothing, Swete capitalises it whatever it is: only a name the listing's own rules already read from the form, below)
   const mid = context.capital?.(ref) === true;
   if (!(mid || context.opening?.(ref)) || !isCapital(form) || !/^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) || [...form.normalize('NFC')].length < 3) return out;
@@ -1544,8 +1577,15 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   // a guess of the rules or Morpheus's, never a reading the lexicon or the New Testament gives or a name's own reading the listing made
   // (a `name` reading under the form's letters less a final ν is a guess at the form too: Ἀσάν, 1Ch.6:59#3, read as TAGNT's Ἀσά; not another spelling of the name, Ἰωβέλ for Ἰωβήλ, which TAGNT gives the masculine; story mw-u2w5klk.802)
   const guess = (c: WordCandidate): boolean => c.source === 'morpheus' || c.beside === true || (!c.source && c.via?.[0]?.startsWith('rule:') === true) || (c.source === 'name' && letters === `${bareOf(c.lemma)}ν`);
-  // (not a word with a verb among its readings: Swete's capital opens a quotation's verb, Κέχρικά, Ἀναστάσα; the junk rule above and the name rules before it read those)
-  if (candidates.some((c) => c.morph.startsWith('V-'))) return out;
+  // (a word with a verb among its readings: Swete's capital opens a quotation's verb, Κέχρικά, Ἀναστάσα, which the junk rule above and the name rules before it read; only a form no verb's ending shapes, that Swete writes in
+  // no lower case, with the readings all a guess, and a Hebrew name's by its shape where it opens a clause, and not an aorist imperative's -ες with the accent before it (Πάρες, Κάθες): Ἦχα, 1Ch.6:43#2; Ἀλεί, 1Ch.8:3#6, an acute on the last syllable no ἀλέω has; story mw-u2w5klk.803, .799)
+  const verbs = candidates.filter((c) => c.morph.startsWith('V-'));
+  const besideVerbs = verbs.length > 0 && !context.lowerCase?.(form) && !VERBAL_ENDING.test(letters) && verbs.every((c) => plain(c.lemma) !== plain(form)) && !(/εσ$/.test(letters) && !LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD'))) && candidates.every(guess) && own.length === 0 && (mid ? shaped : formNameLemma(form) !== undefined);
+  if (verbs.length > 0 && !besideVerbs) return out;
+  if (besideVerbs) {
+    everyCase(VIA_NAME_OF_ITS_SHAPE);
+    return out;
+  }
   if (mid && shaped && own.length === 0 && candidates.every(guess)) {
     const common = candidates.some((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && plain(c.lemma) === plain(form));
     if (!context.lowerCase?.(form) || common) everyCase(VIA_NAME_OF_ITS_SHAPE);

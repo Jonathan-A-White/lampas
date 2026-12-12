@@ -137,3 +137,79 @@ describe('the forms of a Hebrew name the listing missed (mw-u2w5klk.802)', () =>
     hasNot(listed('βααλεὶμ', [], {}), 'βααλείμ N-DPM');
   });
 });
+
+// The listing's other gaps (story mw-u2w5klk.803, a fold of .799, .794, .795, .748 and .810; `gapReadings`, `paradigmReadings`): a name a capital mid-clause says that has a verb among its readings (Ἦχα, Ἀλεὶ), the adverb in -ιστί (Ἰουδαιστί), the singer Ἀσάφ for Ἀσὰφ,
+// and the imperfect third plural in -ουσαν (οἰκοδομοῦσαν) beside the participle. Each candidate list is the real one of the listing before the fix (`npm run lxx:pending -- --book 1ch --batch 2`, 1ch 3, 2ch 7, 2ch 8, neh 1).
+describe('a name with a verb among its readings, an adverb in -ιστί, a singer and an imperfect in -ουσαν (mw-u2w5klk.803)', () => {
+  const nations = readTbesg([['Ἰουδαῖος', 'N-M'], ['Ἑβραῖος', 'N-M'], ['Ἕλλην', 'N-M'], ['Ἑβραϊστί', 'ADV-T'], ['οἰκοδομέω', 'V'], ['γεννάω', 'V'], ['ἀνομέω', 'V'], ['θυμιάω', 'V']].map(([l, p], i) => row(100 + i, l, p)).join('\n'));
+  const listedIn = (lex: typeof lexicon, form: string, candidates: WordCandidate[], context: CompleteContext = {}, morpheus?: MorpheusCache): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: candidates.length ? [NOTE_NOT_IN_NT] : [NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), morpheus, { lexicon: lex, ntPos: new Map<string, Set<string>>() }, context)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('lists Ἦχα (1Ch.6:43#2) as a name, beside the verbs the rules and Morpheus read it as (.799)', () => {
+    const rules = [
+      cand('ἦχος', 'N-APN', 8, 'rule: ηχα- as ηχο- (8 lemmas)'), cand('ἔχω', 'V-AAI-1S', 3, 'rule: ηχα- as εχ-α (3 lemmas)'), cand('ἦχος', 'N-NPN', 2, 'rule: ηχα- as ηχο- (2 lemmas)'),
+      cand('ἠχέω', 'V-PAM-2S', 1, 'rule: ηχα- as ηχε-ω (1 lemma)'), cand('ἦχος', 'N-VPN', 0, 'rule: ηχα- as ηχο- (0 lemmas)'),
+    ];
+    const morpheus: MorpheusCache = new Map([[morpheusKey('Ἦχα'), { analyses: [{ lemma: nfc('ἄγω'), code: 'V-2RAI-1S' }, { lemma: nfc('ἄγω'), code: 'V-RAI-1S' }], unmapped: 0 }]]);
+    has(listedIn(lexicon, 'Ἦχα', rules, name, morpheus), 'Ἦχα N-GSM', 'Ἦχα N-NSM', 'Ἦχα N-NSF');
+  });
+
+  it('lists Ἀλεί (1Ch.8:3#6) as a name, beside the verb ἀλέω the rules read it as (.799)', () => {
+    const rules = [cand('ἀλέω', 'V-PAI-3S', 76, 'rule: αλει- as αλε-ω (76 lemmas)'), cand('ἀλέω', 'V-PAM-2S', 21, 'rule: αλει- as αλε-ω (21 lemmas)'), cand('ἀλέω', 'V-FAI-3S', 1, 'rule: αλει- as αλε-ω (1 lemma)'), cand('ἀλέω', 'V-IAI-3S', 1, 'rule: αλει- as αλε-ω (1 lemma)')];
+    has(listedIn(lexicon, 'Ἀλεὶ', rules, name), 'Ἀλεί N-NSM', 'Ἀλεί N-GSM');
+  });
+
+  it('adds no name to a verb that opens a quotation, which Swete writes with a capital (Κέχρικά, Ἀναστάσα, Ἐξένεγκε) (.799)', () => {
+    const quoted = listedIn(lexicon, 'Ἐξένεγκε', [cand('ἐκφέρω', 'V-2AAM-2S', 4, 'rule: εξενεγκε- as εξενεγκ-ε (4 lemmas)')], { capital: () => true, lowerCase: () => true });
+    hasNot(quoted, 'Ἐξένεγκε N-NSM', 'Ἐξένεγκε N-GSM');
+    hasNot(listedIn(lexicon, 'Ἀναστάσα', [cand('ἀνίστημι', 'V-2AAP-NSF', 5, 'rule: αναστασα- as αναστα-σα (5 lemmas)')], { capital: () => true, lowerCase: () => true }), 'Ἀναστάσα N-NSM');
+    // (Κέχρικά, Παραπορευόμεθα and Μεματαίωταί end as a verb does; the aorist imperative Πάρες, Κάθες has its accent before the ending; Swete writes the quotation's other verbs in lower case too)
+    const ownOnly: CompleteContext = { capital: () => true };
+    hasNot(listedIn(lexicon, 'Κέχρικά', [cand('χρίω', 'V-RAI-1S', 3, 'rule: κεχρικα- as χρι-κα, reduplication undone (3 lemmas)')], ownOnly), 'Κέχρικά N-NSM');
+    hasNot(listedIn(lexicon, 'Παραπορευόμεθα', [cand('παραπορεύομαι', 'V-PNI-1P', 3, 'rule: παραπορευομεθα- as παραπορευ-ομαι (3 lemmas)')], ownOnly), 'Παραπορευόμεθα N-NSM');
+    hasNot(listedIn(lexicon, 'Κάθες', [cand('καθίημι', 'V-2AAM-2S', 3, 'rule: καθες- as καθ-ες (3 lemmas)')], ownOnly), 'Κάθες N-NSM');
+    hasNot(listedIn(lexicon, 'Ἀλεὶ', [cand('ἀλέω', 'V-PAI-3S', 76, 'rule: αλει- as αλε-ω (76 lemmas)')], { capital: () => true, lowerCase: () => true }), 'Ἀλεί N-NSM');
+  });
+
+  it('lists the adverb Ἰουδαϊστί (2Ch.32:18#5, in the language of Judah) for Ἰουδαιστί, where the rules gave nouns of a made-up lemma (.794)', () => {
+    const rules = [cand('Ιοὐδαϊστί', 'N-NSM', 429, 'rule: ιουδαιστι- as ιουδαιστι- (429 lemmas)'), cand('Ιοὐδαϊστί', 'N-NSF', 389, 'rule: ιουδαιστι- as ιουδαιστι- (389 lemmas)')];
+    has(listedIn(nations, 'Ἰουδαιστὶ', rules), 'Ἰουδαϊστί ADV');
+  });
+
+  it('lists an adverb in -ιστί for the other nations (Ἑλληνιστί, Ἑβραϊστί) and for no other word in -ιστι (.794)', () => {
+    has(listedIn(nations, 'Ἑλληνιστί', []), 'Ἑλληνιστί ADV');
+    has(listedIn(nations, 'Ἑβραϊστί', []), 'Ἑβραϊστί ADV');
+    hasNot(listedIn(nations, 'ἐπιστί', []), 'Ἐπιστί ADV');
+  });
+
+  it('adds no second spelling of an adverb the listing already reads from the form (Χαλδαιστί, Dan.2:26#10)', () => {
+    const chaldean = readTbesg([['Χαλδαῖος', 'N-M']].map(([l, p], i) => row(200 + i, l, p)).join('\n'));
+    hasNot(listedIn(chaldean, 'Χαλδαιστὶ', [cand('Χαλδαιστί', 'ADV', 0, '', { source: 'form' as const })]), 'Χαλδαϊστί ADV');
+  });
+
+  it('lists the singer Ἀσάφ (2Ch.35:15#5, Ἀσὰφ) beside the king Ἀσά the rules read it as (.795, which main already did)', () => {
+    const rules = [
+      ...['N-ASM', 'N-NSM'].map((m) => cand('Ἀσά', m, 1, 'rule: ασα- as ασα- (1 lemma)')),
+      ...['N-GSM', 'N-DSM', 'N-VSM'].map((m) => cand('Ἀσά', m, 0, 'an indeclinable name: every case of its gender', { source: 'name' as const })),
+    ];
+    has(listedIn(lexicon, 'Ἀσὰφ', rules, name), 'Ἀσάφ N-NSM', 'Ἀσάφ N-GSM', 'Ἀσάφ N-ASM');
+  });
+
+  it('lists the imperfect third plural οἰκοδομέω for οἰκοδομοῦσαν (Neh.4:18#11), which had the participle alone (.810)', () => {
+    has(listedIn(nations, 'οἰκοδομοῦσαν', [cand('οἰκοδομέω', 'V-PAP-ASF', 2, 'rule: οικοδομουσαν- as οικοδομε-ουσαν (2 lemmas)')]), 'οἰκοδομέω V-PAP-ASF', 'οἰκοδομέω V-IAI-3P');
+  });
+
+  it('lists the imperfect third plural with its augment for ἐγεννῶσαν (Gen.6:4#28), ἠνομοῦσαν (Eze.22:11#7) and ἐθυμιῶσαν (2Ch.30:14#14), which had no candidate (the sweep of .810)', () => {
+    has(listedIn(nations, 'ἐγεννῶσαν', []), 'γεννάω V-IAI-3P');
+    has(listedIn(nations, 'ἠνομοῦσαν', []), 'ἀνομέω V-IAI-3P');
+    has(listedIn(nations, 'Ἐθυμιῶσαν', []), 'θυμιάω V-IAI-3P');
+    hasNot(listedIn(nations, 'ἐγεννῶσαν', []), 'ἀνομέω V-IAI-3P');
+  });
+
+  it('gives the imperfect to no participle that is not of a verb in -έω or -όω (τεκοῦσάν, ἐξαίρουσαν), nor to a form that is not in -ουσαν (.810)', () => {
+    hasNot(listedIn(nations, 'ἐξαίρουσαν', [cand('ἐξαίρω', 'V-PAP-ASF', 2, '')]), 'ἐξαίρω V-IAI-3P');
+    hasNot(listedIn(nations, 'οἰκοδομούσας', [cand('οἰκοδομέω', 'V-PAP-APF', 2, '')]), 'οἰκοδομέω V-IAI-3P');
+  });
+});
