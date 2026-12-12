@@ -95,3 +95,45 @@ describe('an indeclinable name listed in one gender, and a name spelled as a com
     hasNot(listed('Ἰδού', [cand('ἰδού', 'INJ', 100, 'rule: ιδου- as ιδου- (100 lemmas)')], { capital: () => true, lowerCase: () => true }), 'Ἰδού N-NSM');
   });
 });
+
+// The Hebrew-name forms the listing missed (story mw-u2w5klk.802, a fold of .790, .793, .800 and .801; `gapReadings`): a name TAGNT lists in one gender and not the other (Ἀβιά, a woman), a plural in -είμ or -είν in every gender, an ending the shape rule did
+// not take (Σεμάα, Σάγαε, Κέδες), and a name whose candidates are another name's lemma (Ἀσάν beside Ἀσά). Each candidate list is the real one of the listing before the fix (`npm run lxx:pending -- --book 1ch --batch 1`).
+describe('the forms of a Hebrew name the listing missed (mw-u2w5klk.802)', () => {
+  it('lists Ἀβιά (1Ch.2:24#14, Abijah the woman) in the feminine, where TAGNT has the masculine alone (.800)', () => {
+    const rules = [
+      ...['N-ASM', 'N-GSM', 'N-NSM'].map((m) => cand('Ἀβιά', m, 1, '')),
+      ...['N-DSM', 'N-VSM'].map((m) => cand('Ἀβιά', m, 0, 'an indeclinable name: every case of its gender', { source: 'name' as const })),
+    ];
+    has(listed('Ἀβιά', rules, name), 'Ἀβιά N-NSF', 'Ἀβιά N-GSF', 'Ἀβιά N-DSF', 'Ἀβιά N-ASF', 'Ἀβιά N-VSF');
+  });
+
+  it('lists the plural of Βααλείμ (2Ch.33:3#17, 34:4#10, the Baals) in every case and gender, and of a name in -είν (.793, .790)', () => {
+    for (const form of ['Βααλεὶμ', 'Χεττιεὶν']) {
+      const lemma = nfc(form).normalize('NFD').replaceAll('̀', '́').normalize('NFC');
+      for (const k of 'NGDAV') for (const g of 'MFN') has(listed(form, [], name), `${lemma} N-${k}P${g}`);
+    }
+    // a name that is no Hebrew plural has none (Ἐφραίμ, Γαιδάδ, Ἀβιά)
+    for (const form of ['Ἐφραίμ', 'Γαιδάδ']) hasNot(listed(form, [], name), `${nfc(form)} N-DPM`, `${nfc(form)} N-GPM`);
+  });
+
+  it('lists Σεμάα (1Ch.2:43#10), Σάγαε (2:47#14, no candidate) and Κέδες (6:72#6, a town) in every case of both genders (.801)', () => {
+    has(listed('Σεμάα', [cand('Σεμάα', 'N-NSF', 0, '', { source: 'form' as const })], name), 'Σεμάα N-NSM', 'Σεμάα N-GSM', 'Σεμάα N-ASF');
+    has(listed('Σὰγαε', [], name), 'Σάγαε N-NSM', 'Σάγαε N-ASM', 'Σάγαε N-GSF');
+    const kedes = [cand('Κέδες', 'N-NSM', 0, '', { source: 'form' as const }), cand('Κέδες', 'N-NSF', 0, '', { source: 'form' as const })];
+    has(listed('Κέδες', kedes, name), 'Κέδες N-ASF', 'Κέδες N-ASM', 'Κέδες N-GSM', 'Κέδες N-DSF');
+  });
+
+  it('lists Ἀσάν (1Ch.6:59#3) as itself, beside the NT\'s Ἀσά the listing read it as (.801)', () => {
+    const rules = [
+      ...['N-ASM', 'N-GSM'].map((m) => cand('Ἀσά', m, 1, 'rule: ασα- as ασα- (1 lemma)')),
+      ...['N-NSM', 'N-DSM', 'N-VSM'].map((m) => cand('Ἀσά', m, 0, 'an indeclinable name: every case of its gender', { source: 'name' as const })),
+    ];
+    has(listed('Ἀσὰν', rules, name), 'Ἀσάν N-ASF', 'Ἀσάν N-NSM', 'Ἀσάν N-ASM');
+    has(listed('Ἀσὰν', rules, name), 'Ἀσά N-ASM');
+  });
+
+  it('adds no Hebrew name to a Greek word that opens a quotation or a form written in lower case', () => {
+    hasNot(listed('Ἄνδρες', [cand('ἀνήρ', 'N-NPM', 40, 'rule: ανδρες- as ανδρες- (40 lemmas)')], { capital: () => true, lowerCase: () => true }), 'Ἄνδρες N-ASM', 'Ἄνδρες N-ASF');
+    hasNot(listed('βααλεὶμ', [], {}), 'βααλείμ N-DPM');
+  });
+});

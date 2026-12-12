@@ -73,6 +73,7 @@
 //      not the verb TBESG's ἐξωτάτω would be); and an adverb in -ως of an adjective TBESG has (ἰδίως of ἴδιος).
 //  21. the noun in the listing (story mw-u2w5klk.699, a fold of .693, .695, .696 and .697; `nounAsAdjective` and `madeUp`'s `sibling`, `SEPTUAGINT_MASCULINE`, `OTHER_CASE_LEMMAS`, `adjectiveReadings`): φύλαξ is no other ending of φυλακή (two stem consonants differ); ἅλων is masculine too; Ἀριὴλ is the name Ἀριήλ; φιλελεήμων has its feminine (and keeps it past the no-ending trim); a noun in -της, a name in -ων or the form of a participle in -ων has no A- reading.
 //  22. the gaps of the Septuagint's names and of two nouns in -εύς (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763; `gapReadings`, called from `completeReadings`): χοεύς (TBESG's χοῦς N-M, the measure) and the -εῖς of a noun in -εύς in the nominative, vocative and accusative (ἱππεῖς); a mid-clause capital whose readings are all a rule's guess or Morpheus's (Μαναὴμ as Μαναήν, Σάμα as the island Σάμος, Ἀρά as the curse ἀρά) is also the name itself, in every case of both genders; a name only the listing's guess reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα) in the masculine too; Ἀχειμάας in the dative and accusative; an indeclinable name in one gender (Χαναάν the land) in the other.
+//     Story mw-u2w5klk.802 (a fold of .790, .793, .800 and .801; also in `gapReadings`): a masculine in -α or -ιά also in the feminine (Ἀβιά), a name in -αα, -αε or -ες (Σεμάα, Σάγαε, Κέδες) and Ἀσάν beside Ἀσά in the cases of both genders, a plural name in -ίμ, -είμ or -είν (Βααλείμ) in every case and gender of the plural; parser.ts declinedNameReadings: -είου also under -είας (Ἀμεσσείου).
 //  23. the misses of the listing in 2 Chronicles (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786; `missedReadings`, the end of `shapeReadings`, and `UNBREATHED_LEMMAS` in `madeUp`): χιλίαν is χίλιοι's feminine beside the noun χιλιάς; πράξεις of a noun in -ις is the nominative, vocative and accusative; Λευείας is Λευΐτης N-APM; συνιόντων is συνίημι's participle; Ἀσάφ is a name beside the king Ἀσά; ἀριήλ is the name Ἀριήλ and the common noun ἀριήλ, never the lemma with no breathing.
 //  24. the case and number slots the listing lacked (story mw-u2w5klk.744, a fold of .432, .435, .673, .674 and .675; the first, δεύτερος and χερουβίμ were fixed on main by .705 and the paradigm rules): a form with a breathing (αἰλάμ) is the same word as the rules' lemma written without one, so the indeclinable noun has its plural cases (`shapeReadings`' `unbreathed`); and the -ας of a first-declension feminine in -α is its genitive singular and its accusative plural, whichever spelling of the iota (ὑδρείας: `VIA_GENITIVE_ACCUSATIVE`, in `missedReadings`).
 //  25. a name and the common word its letters spell, and the cases of a name (story mw-u2w5klk.774, a fold of .466, .680 and .727; `nameVersusCommon`, last in `completeReadings`, and `madeUp`'s `ofName`): an indeclinable name's lemma TBESG writes with no accent (Εννων) takes the form's own (Ἐννών); a form in lower case leads with its lower-case lemmas (ἐραστῶν: ἐραστής before the name Ἔραστος) and has the common word under a name the rules read (τύραννος, εὐοδία, κυρία: `madeUp` no longer hides κυρία N-ASF beside the name Κυρία); a capital mid-clause leads with the names (Ἀμμών before ἄμμος); Elijah's Ἠλειού is Ἡλίας in every case.
@@ -1483,6 +1484,7 @@ export const VIA_EUS_SPELLED = 'a noun in -ιεύς that Swete spells -εεύς 
 export const VIA_MEASURE_EUS = 'a measure the Septuagint writes as a noun in -εύς (χοεύς, TBESG\'s χοῦς N-M): the noun in each case its ending has';
 export const VIA_NAME_OF_ITS_SHAPE = 'a name the rules read as another name or as a common word, or write in one gender: the form itself as the lemma, in every case of the masculine and the feminine (Μαναήμ, Σάμα, Ἰωκάβα, Ἀρά)';
 export const VIA_NAME_OTHER_GENDER = 'an indeclinable name TAGNT or TBESG has in one gender: every case of the other (Χαναάν the land, Χανάαν the man)';
+export const VIA_NAME_HEBREW_PLURAL = 'a name in the Hebrew plural -ίμ, -είμ or -είν (Βααλείμ, the Baals; Χεττιείν): every case of the plural, in each gender'
 export const VIA_NAME_ACCUSATIVE = 'a Hebrew name in -ας after a vowel that Swete writes in every case with the nominative\'s letters: also the dative and the accusative (Ἀχειμάας, τὸν Ἀχειμάας)';
 /** The endings of a noun in -εύς (ἱππεύς, ἁλιεύς, χοεύς) after its stem, bare letters. */
 const EUS_ENDINGS: Endings = [
@@ -1499,7 +1501,9 @@ const MEASURES_IN_EUS: ReadonlyArray<readonly [lemma: string, headed: string]> =
  *     the lemma in each case of both genders. A form Swete writes in lower case elsewhere (Ἰδού) only where a common noun of its letters is among them (ἀρά, the man Ἀρά, 1Ch.7:38#8): a quotation's first word is a particle or a verb;
  *   - a name only the listing's own guess or Morpheus reads (Ἰωκάβα, Ἰαάρα, Ἀχεισάμα, Ἄζα, Δάρα in the feminine alone), also where a capital opens a clause: the masculine too, and every case;
  *   - a name in -ας after a vowel that the listing read in the genitive too (Ἀχειμάας): the dative and the accusative (τὸν Ἀχειμάας, 1Ch.6:8#10);
- *   - an indeclinable name a `name` reading has in one gender (Χαναάν N-ASF, N-GSF: the land): every case of the other, for the man (Χανάαν, 1Ch.7:10#14).
+ *   - an indeclinable name a `name` reading has in one gender (Χαναάν N-ASF, N-GSF: the land): every case of the other, for the man (Χανάαν, 1Ch.7:10#14); a masculine in -α or -ιά also the feminine (Ἀβιά, 1Ch.2:24#14, a woman; story mw-u2w5klk.802);
+ *   - the forms of a Hebrew name the shape rule left out (story mw-u2w5klk.802, a fold of .790, .793, .800 and .801): a name in -αα, -αε or -ες after a consonant (Σεμάα, Σάγαε, Κέδες) is shaped as a name in -α is, with no candidate needed; a `name` reading under the form's letters less a final ν
+ *     (Ἀσά for Ἀσάν) is a guess at the form; a name in -ίμ, -είμ or -είν (Βααλείμ, Χεττιείν) has the plural in every case and gender (VIA_NAME_HEBREW_PLURAL).
  * A word the junk rule took for a name (`guessedName`) is not asked: the rule's own readings are its answer.
  */
 export function gapReadings(candidates: readonly WordCandidate[], form: string, ref: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, context: CompleteContext): WordCandidate[] {
@@ -1532,15 +1536,17 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   if (!(mid || context.opening?.(ref)) || !isCapital(form) || !/^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) || [...form.normalize('NFC')].length < 3) return out;
   const lemma = form.normalize('NFD').replaceAll('̀', '́').normalize('NFC');
   const own = candidates.filter((c) => c.morph.startsWith('N-') && isCapital(c.lemma) && plain(c.lemma) === plain(form));
-  const shaped = (formNameLemma(form) !== undefined && !/οι$/.test(letters)) || /[^αεηιουω]α$/.test(letters);
+  // (a name in -αα or -αε, which no Greek word ends in, and in -ες after a consonant: Σεμάα, Σάγαε, Ἰωάζαε, Κέδες, story mw-u2w5klk.802)
+  const shaped = (formNameLemma(form) !== undefined && !/οι$/.test(letters)) || /[^αεηιουω]α$/.test(letters) || /(αα|αε)$/.test(letters) || /[^αεηιουω]εσ$/.test(letters);
   const everyCase = (via: string): void => {
     for (const g of 'MF') for (const k of 'NGDAV') add(lemma, `N-${k}S${g}`, via, 'form');
   };
   // a guess of the rules or Morpheus's, never a reading the lexicon or the New Testament gives or a name's own reading the listing made
-  const guess = (c: WordCandidate): boolean => c.source === 'morpheus' || c.beside === true || (!c.source && c.via?.[0]?.startsWith('rule:') === true);
+  // (a `name` reading under the form's letters less a final ν is a guess at the form too: Ἀσάν, 1Ch.6:59#3, read as TAGNT's Ἀσά; not another spelling of the name, Ἰωβέλ for Ἰωβήλ, which TAGNT gives the masculine; story mw-u2w5klk.802)
+  const guess = (c: WordCandidate): boolean => c.source === 'morpheus' || c.beside === true || (!c.source && c.via?.[0]?.startsWith('rule:') === true) || (c.source === 'name' && letters === `${bareOf(c.lemma)}ν`);
   // (not a word with a verb among its readings: Swete's capital opens a quotation's verb, Κέχρικά, Ἀναστάσα; the junk rule above and the name rules before it read those)
   if (candidates.some((c) => c.morph.startsWith('V-'))) return out;
-  if (mid && shaped && own.length === 0 && candidates.length > 0 && candidates.every(guess)) {
+  if (mid && shaped && own.length === 0 && candidates.every(guess)) {
     const common = candidates.some((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && plain(c.lemma) === plain(form));
     if (!context.lowerCase?.(form) || common) everyCase(VIA_NAME_OF_ITS_SHAPE);
   } else if (shaped && own.length > 0 && own.every((c) => c.source === 'form' || c.source === 'morpheus')) {
@@ -1553,8 +1559,14 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   for (const named of new Set(candidates.filter((c) => c.source === 'name' && c.morph.startsWith('N-') && isCapital(c.lemma) && bareOf(c.lemma) === letters).map((c) => c.lemma))) {
     const genders = new Set(candidates.filter((c) => c.lemma === named && c.morph.startsWith('N-')).map((c) => c.morph.slice(-1)));
     if (genders.size !== 1) continue;
-    const other = genders.has('F') ? 'M' : undefined;
+    // (TAGNT lists Ἀβιά in the masculine alone, and Abijah is a woman too, 1Ch.2:24#14: a feminine gives the masculine and a masculine in -α the feminine; story mw-u2w5klk.802)
+    // (a masculine in -α, or in -ιά with the accent on the α, alone: the rest are men's, Ἀδάμ, Ἐνώχ, Καϊνάν, and keep the gender TAGNT gives them; a Greek name in -ία has its accent on the ι)
+    const other = genders.has('F') ? 'M' : genders.has('M') && (/[^αεηιουω]α$/.test(letters) || (/ια$/.test(letters) && LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD')))) ? 'F' : undefined;
     if (other) for (const k of 'NGDAV') add(named, `N-${k}S${other}`, VIA_NAME_OTHER_GENDER, 'form');
+  }
+  // a name in the Hebrew plural -ίμ, -είμ or -είν (Βααλείμ, Χεττιείν, Ῥαφαείν): the plural in every case, masculine, feminine and neuter, beside the singular it was read as (not -αίμ, Ἐφραίμ: a place)
+  if (/(ειμ|ειν|[^αεηιουω]ιμ)$/.test(letters) && (own.length > 0 || out.some((c) => c.lemma === lemma))) {
+    for (const g of 'MFN') for (const k of 'NGDAV') add(lemma, `N-${k}P${g}`, VIA_NAME_HEBREW_PLURAL, 'form');
   }
   return out;
 }

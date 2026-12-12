@@ -326,7 +326,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.2:24#7	N-NSM	Χαλέβ		0.80	
 1Ch.2:24#9	N-ASF	Ἐφράθα		0.80	
 1Ch.2:24#13	N-GSM	Ἑσερών		0.80	
-1Ch.2:24#14	N-NSF	Ἀβιά	guess	0.40	guess: the model chose outside the candidates
+1Ch.2:24#14	N-NSF	Ἀβιά		0.80	
 1Ch.2:24#17	P-DSM	αὐτός		0.80	
 1Ch.2:24#21	N-GSM	Θεκῶε	unsure	0.50	model: unsure
 1Ch.2:25#4	N-GSM	Ἰραμεήλ		0.80	
@@ -421,8 +421,8 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.2:43#4	N-NSM	Κόρεε		0.80	
 1Ch.2:43#6	N-NSM	Θαπούς		0.80	
 1Ch.2:43#8	N-NSM	Ῥέκομ		0.80	
-1Ch.2:43#10	N-NSM	Σεμάα	guess	0.40	guess: the model chose outside the candidates
-1Ch.2:44#2	N-NSM	Σεμάα	guess	0.40	guess: the model chose outside the candidates
+1Ch.2:43#10	N-NSM	Σεμάα		0.80	
+1Ch.2:44#2	N-NSM	Σεμάα		0.80	
 1Ch.2:44#7	N-GSM	Ἰακλάν		0.80	
 1Ch.2:44#9	N-NSM	Ἰεκλάν		0.80	
 1Ch.2:45#3	P-GSM	αὐτός		0.80	
@@ -439,10 +439,10 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.2:47#8	N-NSM	Σωγάρ		0.80	
 1Ch.2:47#10	N-NSM	Φάλεκ		0.80	
 1Ch.2:47#12	N-NSM	Γαιφά		0.80	
-1Ch.2:47#14	N-NSM	Σάγαε	guess	0.40	guess: the model answered with no candidates
+1Ch.2:47#14	N-NSM	Σάγαε		0.80	
 1Ch.2:48#4	N-GSM	Χαλέβ		0.80	
 1Ch.2:48#5	N-NSF	Μωχά		0.80	
-1Ch.2:49#3	N-NSM	Σάγαε	guess	0.40	guess: the model answered with no candidates
+1Ch.2:49#3	N-NSM	Σάγαε		0.80	
 1Ch.2:49#5	N-GSM	Μαρμηνά		0.80	
 1Ch.2:49#10	N-GSM	Μαχαβηνά		0.80	
 1Ch.2:49#13	N-GSM	Γαιβάλ		0.80	

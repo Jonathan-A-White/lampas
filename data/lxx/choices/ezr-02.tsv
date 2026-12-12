@@ -273,7 +273,7 @@ Ezr.7:23#2	R-NSN	ὅς, ἥ		0.80
 Ezr.7:23#30	P-GSM	αὐτός		0.80	
 Ezr.7:24#3	V-RPI-3S	γνωρίζω		0.80	
 Ezr.7:24#5	A-DPM	πᾶς		0.80	
-Ezr.7:24#13	N-DPM	Ναθεινείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.7:24#13	N-DPM	Ναθεινείμ		0.80	
 Ezr.7:24#18	D-GSM	οὗτος		0.80	
 Ezr.7:24#19	N-NSM	φόρος		0.80	
 Ezr.7:24#24	V-FAI-2S	ἐξουσιάζω		0.80	
@@ -419,7 +419,7 @@ Ezr.8:16#33	N-DSM	Ἐαναθάν		0.80
 Ezr.8:17#14	P-GPM	αὐτός		0.80	
 Ezr.8:17#20	P-GPM	αὐτός		0.80	
 Ezr.8:17#21	T-GPM	ὁ		0.80	
-Ezr.8:17#22	N-GPM	Ἀθανείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.8:17#22	N-GPM	Ἀθανείμ		0.80	
 Ezr.8:18#12	N-NSM	σαχώχ	guess	0.40	guess: the model answered with no candidates
 Ezr.8:18#15	N-GSM	Μοολεί		0.80	
 Ezr.8:18#17	N-GSM	Λευΐ		0.80	
@@ -433,12 +433,12 @@ Ezr.8:19#10	N-NPM	ἀδελφός		0.80
 Ezr.8:19#11	P-GSM	αὐτός		0.80	
 Ezr.8:19#14	P-GPM	αὐτός		0.80	
 Ezr.8:20#3	T-GPM	ὁ		0.80	
-Ezr.8:20#4	N-GPM	Ναθεινείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.8:20#4	N-GPM	Ναθεινείμ		0.80	
 Ezr.8:20#5	R-GPM	ὅς, ἥ		0.80	
 Ezr.8:20#7	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Ezr.8:20#13	T-GPM	ὁ		0.80	
 Ezr.8:20#14	N-GPM	Λευΐτης		0.80	
-Ezr.8:20#15	N-NPM	Ναθεινείμ	guess	0.40	guess: the model chose outside the candidates
+Ezr.8:20#15	N-NPM	Ναθεινείμ		0.80	
 Ezr.8:20#16	A-NPM	διακόσιοι		0.80	
 Ezr.8:21#8	N-ASM	Θουέ	unsure	0.50	model: unsure
 Ezr.8:21#9	T-GSN	ὁ		0.80	

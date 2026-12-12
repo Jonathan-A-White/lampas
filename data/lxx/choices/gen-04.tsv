@@ -586,14 +586,14 @@ Gen.21:32#16	P-GSM	αὐτός		0.80
 Gen.21:32#18	N-NSM	Φικόλ		0.80	
 Gen.21:32#23	P-GSM	αὐτός		0.80	
 Gen.21:32#29	T-GPM	ὁ		0.80	
-Gen.21:32#30	N-GPM	Φυλιστιείμ	guess	0.40	guess: the model chose outside the candidates
+Gen.21:32#30	N-GPM	Φυλιστιείμ		0.80	
 Gen.21:33#3	N-NSM	Ἀβραάμ		0.80	
 Gen.21:33#11	V-AMI-3S	ἐπικαλέω	unsure	0.50	model: unsure
 Gen.21:33#13	T-ASN	ὁ		0.80	
 Gen.21:33#14	N-ASN	ὄνομα		0.80	
 Gen.21:34#3	N-NSM	Ἀβραάμ		0.80	
 Gen.21:34#7	T-GPM	ὁ		0.80	
-Gen.21:34#8	N-GPM	Φυλιστιείμ	guess	0.40	guess: the model chose outside the candidates
+Gen.21:34#8	N-GPM	Φυλιστιείμ		0.80	
 Gen.21:34#9	N-APF	ἡμέρα		0.80	
 Gen.22:1#4	T-APN	ὁ		0.80	
 Gen.22:1#5	N-APN	ῥῆμα		0.80	

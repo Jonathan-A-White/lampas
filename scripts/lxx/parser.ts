@@ -585,7 +585,8 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     const gender = f.endsWith('ου') ? 'GSM' : 'DSM';
     add(`${stem.normalize('NFD').replace(/([αεο]ι)\u0301$/u, '$1\u0342').normalize('NFC')}ος`, `N-${gender}`);
     const before = /(\p{L})ι\u0301$/u.exec(stem.normalize('NFD').toLowerCase())?.[1];
-    if (before && !'αεηιουω'.includes(before)) add(`${stem}ας`, `N-${gender}`);
+    // (after an ε too, a name in -είας: Ἀμεσσείου, Ὀχοζείου, which TBESG's -εῖος does not name; story mw-u2w5klk.802)
+    if (before && (!'αεηιουω'.includes(before) || before === 'ε')) add(`${stem}ας`, `N-${gender}`);
   } else if (f.endsWith('ῃ')) {
     // the dative of a masculine in -ης with the accent earlier (Παθούρῃ, Κορείτῃ, Μαδιανείτῃ: story mw-u2w5klk.510)
     add(`${f.slice(0, -1)}ης`, 'N-DSM');

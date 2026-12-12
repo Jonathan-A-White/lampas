@@ -199,7 +199,7 @@ Neh.3:2#11	N-GSM	Ζαβαούρ		0.80
 Neh.3:2#13	N-GSM	Ἀμαρεί		0.80	
 Neh.3:3#5	A-ASF	ἰχθυηρός		0.80	
 Neh.3:3#6	V-AAI-3P	οἰκοδομέω		0.80	
-Neh.3:3#8	N-GSM	Ἁσάν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Neh.3:3#8	N-GSM	Ἁσάν		0.80	
 Neh.3:3#14	N-APF	θύρα		0.80	
 Neh.3:3#17	N-APN	κλεῖθρον		0.80	
 Neh.3:4#4	P-GPM	αὐτός		0.80	

@@ -75,7 +75,7 @@ Jdg.8:12#15	N-GSM	Μαδιάν		0.80
 Jdg.8:12#25	V-AAI-3S	ἐξίστημι		0.80	
 Jdg.8:13#3	N-NSM	Γεδεών		0.80	
 Jdg.8:13#5	N-GSM	Ἰωάς		0.80	
-Jdg.8:13#13	N-GSM	Ἅρες	guess	0.40	guess: the model chose outside the candidates
+Jdg.8:13#13	N-GSM	Ἅρες		0.80	
 Jdg.8:14#3	N-ASN	παιδάριον		0.80	
 Jdg.8:14#7	N-GSF	Σοκχώθ	unsure	0.50	model: unsure
 Jdg.8:14#15	T-APN	ὁ		0.80	

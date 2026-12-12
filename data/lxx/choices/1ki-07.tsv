@@ -71,7 +71,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.18:18#27	V-AOI-2S	πορεύομαι	unsure	0.50	model: unsure
 1Ki.18:18#28	PREP	ὀπίσω		0.80	
 1Ki.18:18#29	T-GPM	ὁ		0.80	
-1Ki.18:18#30	N-GPM	Βααλείμ	guess	0.40	guess: the model chose outside the candidates
+1Ki.18:18#30	N-GPM	Βααλείμ		0.80	
 1Ki.18:19#7	A-ASM	πᾶς		0.80	
 1Ki.18:19#8	N-ASM	Ἰσραήλ		0.80	
 1Ki.18:19#10	N-ASN	ὄρος		0.80	

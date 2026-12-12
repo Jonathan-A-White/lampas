@@ -32,7 +32,7 @@ Neh.11:5#12	N-GSM	Ἰωρείβ		0.80
 Neh.11:5#14	N-GSM	Θηζειά		0.80	
 Neh.11:5#16	T-GSM	ὁ		0.80	
 Neh.11:5#17	N-GSM	Δηλωνέ		0.80	
-Neh.11:6#3	N-GSM	Σέρες	guess	0.40	guess: the model chose outside the candidates
+Neh.11:6#3	N-GSM	Σέρες		0.80	
 Neh.11:6#7	N-DSF	Ἱερουσαλήμ		0.80	
 Neh.11:6#8	A-NPM	τετρακόσιοι		0.80	
 Neh.11:6#11	N-NPM	ἀνήρ		0.80	

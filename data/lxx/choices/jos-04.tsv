@@ -358,7 +358,7 @@ Jos.18:23#6	N-NSM	Ἰεφραθά		0.80
 Jos.18:24#2	N-NSM	Καραφά		0.80	
 Jos.18:24#4	N-NSM	Κεφειρά		0.80	
 Jos.18:24#6	N-NSM	Μονεί		0.80	
-Jos.18:24#8	N-NSM	Γάβαα	guess	0.40	guess: the model answered with no candidates
+Jos.18:24#8	N-NSM	Γάβαα		0.80	
 Jos.18:24#9	N-NPF	πόλις		0.80	
 Jos.18:24#15	P-GPF	αὐτός		0.80	
 Jos.18:25#1	N-NSM	Γαβαών		0.80	
@@ -384,7 +384,7 @@ Jos.19:1#15	A-ASN	μέσος		0.80
 Jos.19:1#18	N-GSM	Ἰούδας		0.80	
 Jos.19:2#5	P-GPM	αὐτός		0.80	
 Jos.19:2#6	N-NSM	Βηρσάβεε		0.80	
-Jos.19:2#8	N-NSM	Σάμαα	guess	0.40	guess: the model answered with no candidates
+Jos.19:2#8	N-NSM	Σάμαα		0.80	
 Jos.19:2#10	N-NSM	Κωλαδάμ		0.80	
 Jos.19:3#2	N-NSM	Ἁρσωλά		0.80	
 Jos.19:3#4	N-NSM	Βωλά		0.80	
@@ -403,7 +403,7 @@ Jos.19:6#13	P-GPF	αὐτός		0.80
 Jos.19:7#1	N-NSM	Ἐρεμμών		0.80	
 Jos.19:7#3	N-NSM	Θαλχά		0.80	
 Jos.19:7#5	N-NSM	Ἰέθερ		0.80	
-Jos.19:7#7	N-NSM	Ἀσάν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.19:7#7	N-NSM	Ἀσάν		0.80	
 Jos.19:7#8	N-NPF	πόλις		0.80	
 Jos.19:7#9	A-NPF	τέσσαρες		0.80	
 Jos.19:7#13	P-GPF	αὐτός		0.80	

@@ -682,7 +682,7 @@ Jos.11:21#27	N-GSM	Ἰσραήλ		0.80
 Jos.11:21#32	N-GSM	Ἰούδας		0.80	
 Jos.11:21#36	P-GPM	αὐτός		0.80	
 Jos.11:22#3	T-GPM	ὁ		0.80	
-Jos.11:22#4	N-GPM	Ἐνακείμ	guess	0.40	guess: the model chose outside the candidates
+Jos.11:22#4	N-GPM	Ἐνακείμ		0.80	
 Jos.11:22#8	N-GSM	Ἰσραήλ		0.80	
 Jos.11:22#10	CONJ	πλήν	unsure	0.50	model: unsure
 Jos.11:22#12	N-DSF	Γάζα		0.80	
