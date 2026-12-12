@@ -696,7 +696,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.24:14#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.24:14#5	N-ASM	Γάδ		0.80	
 2Sa.24:14#6	A-NPN	στενός		0.80	
-2Sa.24:14#11	V-FMI-1S	ἐμπίτνω	unsure	0.50	model: unsure
+2Sa.24:14#11	V-FMI-1S	ἐμπίπτω	unsure	0.50	model: unsure
 2Sa.24:14#20	P-GSM	αὐτός		0.80	
 2Sa.24:14#28	V-2AAS-1S	ἐμπίπτω		0.80	
 2Sa.24:15#3	F-3DSM	ἑαυτοῦ		0.80	
