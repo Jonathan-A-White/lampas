@@ -586,7 +586,7 @@ Jer.16:5#8	P-GPM	αὐτός		0.80
 Jer.16:5#11	V-AOS-2S	πορεύομαι		0.80	
 Jer.16:5#12	T-GSN	ὁ		0.80	
 Jer.16:5#13	V-AMN	κόπτω		0.80	
-Jer.16:5#19	V-RAI-1S	ἀφίστημι	guess	0.40	guess: the model chose outside the candidates
+Jer.16:5#19	V-RAI-1S	ἀφίστημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.16:5#26	D-GSM	οὗτος		0.80	
 Jer.16:6#12	V-FPI-3P	ξυράω		0.80	
 Jer.16:7#4	V-APS-3S	κλάω		0.80	
