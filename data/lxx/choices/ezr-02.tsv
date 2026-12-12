@@ -257,7 +257,7 @@ Ezr.7:20#2	A-ASN	κατάλοιπος		0.80
 Ezr.7:20#3	N-GSF	χρεία		0.80	
 Ezr.7:20#6	R-ASN	ὅς, ἥ		0.80	
 Ezr.7:21#3	P-1GS	ἐγώ		0.80	
-Ezr.7:21#4	P-1NS	ἐγώ	guess	0.40	guess: the model answered with no candidates
+Ezr.7:21#4	P-1NS	ἔγωγε	guess	0.40	guess: the model answered with no candidates
 Ezr.7:21#5	N-NSM	Ἀρσαρθαθά		0.80	
 Ezr.7:21#11	N-DPF	γάζα		0.80	
 Ezr.7:21#14	ADV	πέρα	unsure	0.50	model: unsure
