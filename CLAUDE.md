@@ -184,6 +184,7 @@ docs/design/bible-talk-trim-map.md # bible-talk rules before the 100,000-byte tr
 docs/design/reader-split.md # the Reader split: design, mockups
 docs/design/sermon-sources.md # the one Sermons list
 docs/design/drag-to-copy.md # drag to copy: gesture, next chapter, pwa-kit/drag-select's pieces
+docs/design/cross-references.md # cross-references: source, letters, list, peek, back, the chip; build stories
 docs/sources/septuagint-and-webster.md # Septuagint and Webster 1828 sources and licences
 docs/sources/lxx-derivation-probe.md # the LXX derivation probe
 docs/sources/lxx-morph-probe.md # lxx-morph: verdict
