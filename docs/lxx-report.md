@@ -46,7 +46,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Psalms (Psa) | 34,615 | 65.2% | 4.8% | 5.4% | 24.6% | 1 | 0.8% | 0.4 | 3.8% of 426 | 99 / 39 / 132 | 1-104, 106-151 of 151 | NOT: pending: 1 |
 | Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 29.5% | 0 | 0.2% | 0.3 | 1.2% of 163 | 3 / 1 / 15 | all | SHIPPABLE |
 | Ecclesiastes (Ecc) | 4,518 | 64.9% | 3.7% | 4.6% | 26.8% | 0 | 0.1% | 0.0 | 4.9% of 61 | 0 / 0 / 5 | all | SHIPPABLE |
-| Song of Solomon (Sol) | 1,994 | 60.5% | 8.9% | 4.0% | 26.6% | 0 | 0.4% | 1.0 | — | 0 / 0 / 7 | all | SHIPPABLE |
+| Song of Solomon (Sol) | 1,994 | 60.5% | 8.9% | 4.0% | 26.6% | 0 | 0.4% | 1.0 | 3.7% of 27 | 0 / 0 / 7 | all | SHIPPABLE |
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.6% | 0.6 | 7.5% of 333 | 81 / 13 / 68 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 0.0% | 6,502 | 0.0% | 0.3 | — | 0 / 0 / 0 | none | NOT: pending: 6502 |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 0.0% | 700 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 700 |

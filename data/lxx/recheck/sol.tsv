@@ -1,0 +1,28 @@
+ref	parsing	lemma	mark	confidence	note
+Sol.1:3#11	N-NSN	ὄνομα		0.80	
+Sol.1:4#7	N-GPN	μύρον		0.80	
+Sol.1:4#16	N-ASN	ταμεῖον		0.80	
+Sol.1:6#2	V-AAS-2P	βλέπω		0.80	
+Sol.1:16#10	N-DSF	κλίνη	unsure	0.50	model: unsure
+Sol.2:3#12	A-ASN	μέσος		0.80	
+Sol.2:8#10	N-APN	ὄρος		0.80	
+Sol.2:9#26	T-GPN	ὁ		0.80	
+Sol.2:10#14	N-VSF	περιστερά		0.80	
+Sol.3:4#2	A-ASN	μικρός		0.80	
+Sol.3:10#2	P-GSM	αὐτός		0.80	
+Sol.3:10#11	N-NSF	πορφύρα	unsure	0.50	model: unsure
+Sol.3:11#25	N-GSF	καρδία		0.80	
+Sol.4:4#11	N-NPM	θυρεός		0.80	
+Sol.4:6#7	V-APS-3P	κινέω		0.80	
+Sol.4:13#3	N-NSM	παράδεισος		0.80	
+Sol.5:1#10	N-GPN	ἀκρόδρυα		0.80	
+Sol.5:2#2	V-PAI-1S	καθεύδω		0.80	
+Sol.5:5#13	N-ASF	σμύρνα		0.80	
+Sol.5:15#7	N-APF	βάσις		0.80	
+Sol.6:3#9	N-NSF	Ἱερουσαλήμ	unsure	0.50	model: unsure
+Sol.7:1#1	I-ASN	τίς		0.80	
+Sol.7:2#4	A-NSM	τορευτός		0.80	
+Sol.7:2#6	V-PPP-NSM	ὑστερέω		0.80	
+Sol.7:9#15	V-PPP-NSM	ἱκανόω	unsure	0.50	model: unsure
+Sol.8:5#25	V-2AAP-NSF	τίκτω		0.80	
+Sol.8:11#1	N-NSM	ἀμπελών		0.80	
