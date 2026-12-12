@@ -286,8 +286,9 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Then('the Reader shows John 4', async () => {
       await screen.findByRole('heading', { name: 'John 4', level: 1 });
     });
-    And('the phone\'s voice is handed the English of John 4:1', async () => {
-      await waitFor(() => expect(spokenTexts().join(' ')).toBe(englishIn('jhn/4', 1)));
+    // the reading was David's and the phone has gone on to mobile data: it says so aloud before it reads (mw-fnvjof.17.436), where it was silent about it before
+    And('the phone\'s voice says why first, then is handed the English of John 4:1', async () => {
+      await waitFor(() => expect(spokenTexts().join(' ')).toBe(`On mobile data Lampas reads in the phone voice. David plays on Wi-Fi. ${englishIn('jhn/4', 1)}`));
       expect(audio.playing()).toBeNull();
     });
     And('the audio element was given only John 3', () => {

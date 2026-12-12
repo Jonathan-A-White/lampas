@@ -60,7 +60,7 @@ Feature: The Bible voice setting (mw-82lb97i.6)
     Then the audio element is still playing the recording of John 3
     When the recording passes the end of verse 36
     Then the Reader shows John 4
-    And the phone's voice is handed the English of John 4:1
+    And the phone's voice says why first, then is handed the English of John 4:1
     And the audio element was given only John 3
 
   Scenario: A chapter that began in the recording finishes in it when the Bible voice is changed to Phone voice, and the next Play is the phone's voice
