@@ -463,21 +463,24 @@ describeFeature(feature, ({ Scenario }) => {
 
   // ---- the word card of a Septuagint word (mw-u2w5klk.12)
   const sheet = (): HTMLElement => screen.getByRole('dialog', { name: 'Word' });
+  // the card is drawn a moment after its dialog (under load, rows later still): every read of it waits and reads the dialog afresh each try (mw-fnvjof.17.317.19)
+  const inCard = <T,>(read: (card: HTMLElement) => T): Promise<T> => waitFor(() => read(sheet()));
   const taps = async (_: unknown, text: string, verse: number): Promise<void> => {
     await user.click(within(verseEl(verse)).getByRole('button', { name: new RegExp(`^${text}`) }));
     await screen.findByRole('dialog', { name: 'Word' });
+    await inCard((card) => within(card).getByTestId('sheet-word'));
   };
   const shows = (testId: string) => async (_: unknown, text: string): Promise<void> => {
-    await waitFor(() => expect(squash(within(sheet()).getByTestId(testId).textContent)).toBe(text));
+    await inCard((card) => expect(squash(within(card).getByTestId(testId).textContent)).toBe(text));
   };
-  const cardHas = (_: unknown, name: string): void => {
-    expect(within(sheet()).getByRole('button', { name })).toBeInTheDocument();
+  const cardHas = async (_: unknown, name: string): Promise<void> => {
+    await inCard((card) => expect(within(card).getByRole('button', { name })).toBeInTheDocument());
   };
-  const cardReads = (_: unknown, text: string): void => {
-    expect(squash(within(sheet()).getByRole('group', { name: 'How Lampas read this word' }).querySelector('[data-reading-line]')?.textContent)).toBe(text);
+  const cardReads = async (_: unknown, text: string): Promise<void> => {
+    await inCard((card) => expect(squash(within(card).getByRole('group', { name: 'How Lampas read this word' }).querySelector('[data-reading-line]')?.textContent)).toBe(text));
   };
   const tapsOnCard = async (_: unknown, name: string): Promise<void> => {
-    await user.click(within(sheet()).getByRole('button', { name }));
+    await user.click(await inCard((card) => within(card).getByRole('button', { name })));
   };
 
   Scenario('A tap on ἐποίησεν opens its card from the lemma lexicon, with no Strong\'s row and no empty Study tile', ({ Given, When, Then, And }) => {
@@ -487,7 +490,9 @@ describeFeature(feature, ({ Scenario }) => {
     And('the card shows the Parsing {string}', shows('sheet-parse'));
     And('the card shows the Meaning {string}', shows('sheet-gloss'));
     And('the card has {string}', cardHas);
-    And('the card has no Strong\'s row and no Study tile without a link', () => {
+    And('the card has no Strong\'s row and no Study tile without a link', async () => {
+      // an absence is only proof once the card is drawn: wait for its last fact first
+      await inCard((card) => within(card).getByTestId('sheet-gloss'));
       expect(within(sheet()).queryByTestId('sheet-strongs')).toBeNull();
       expect(within(sheet()).queryByText(/^Strong's$/)).toBeNull();
       const study = within(sheet()).queryByRole('group', { name: 'Study', exact: true });
@@ -523,7 +528,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
     When('he taps the word {string} in verse {int}', taps);
     Then('the card begins {string}', async (_: unknown, text: string) => {
-      const first = within(sheet()).getByTestId('sheet-guess');
+      const first = await inCard((card) => within(card).getByTestId('sheet-guess'));
       expect(first.parentElement?.firstElementChild).toBe(first);
       expect(squash(first?.textContent)).toBe(text);
     });
@@ -534,7 +539,7 @@ describeFeature(feature, ({ Scenario }) => {
       await user.click(await within(sheet()).findByRole('button', { name }));
     });
     Then('the card says {string}', async (_: unknown, text: string) => {
-      await waitFor(() => expect(squash(within(sheet()).getByRole('status').textContent)).toBe(text));
+      await inCard((card) => expect(squash(within(card).getByRole('status').textContent)).toBe(text));
     });
     And('the word {string} is not on his list', async (_: unknown, lemma: string) => {
       expect((await db.words.toArray()).filter((w) => w.lemma === lemma)).toEqual([]);
@@ -590,8 +595,8 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('Tapping a punctuated word shows its heading without the mark', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on Genesis 1 with the Septuagint on and the saved view {string}', (_: unknown, view: string) => openOn('Genesis 1', 'on', { readerView: view }));
     When('he taps the word {string} in verse {int}', taps);
-    Then('the card heading reads {string}', (_: unknown, text: string) => {
-      expect(squash(within(sheet()).getByTestId('sheet-word').textContent)).toBe(text);
+    Then('the card heading reads {string}', async (_: unknown, text: string) => {
+      await inCard((card) => expect(squash(within(card).getByTestId('sheet-word').textContent)).toBe(text));
     });
     And('verse {int} still ends with {string}', (_: unknown, n: number, text: string) => {
       expect(greekOf(n).endsWith(text)).toBe(true);
