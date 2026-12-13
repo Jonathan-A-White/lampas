@@ -112,6 +112,10 @@ test('the dock stands below the passage at Half, its handle row 44 px with a tit
   expect(Math.abs(row.y - at.y)).toBeLessThanOrEqual(1);
   await expect(handle(page).getByText('Split', { exact: true })).toBeVisible();
   await expect(handle(page).getByRole('button', { name: 'Close', exact: true })).toBeVisible();
+  // the phone's bar is kept clear once, by the place line under the box: the dock above it keeps no 48 px of its own (mw-fnvjof.17.317.18), so its body is all of the dock under the row
+  const body = (await page.locator('[data-dock-body]').boundingBox())!;
+  expect(Math.abs(body.y + body.height - (at.y + at.height))).toBeLessThanOrEqual(1);
+  expect(Math.abs(body.height - (at.height - row.height))).toBeLessThanOrEqual(2);
 
   // the passage keeps the other half and scrolls on its own
   const passage = (await page.locator('[data-reader]').boundingBox())!;
@@ -127,7 +131,8 @@ test('the divider drags to any height and rests there, clamps to its smallest an
   await openSplit(page);
   const reader = await box(page);
   const { min, max } = await limits(page);
-  expect(min).toBeGreaterThanOrEqual(44 + 2 * 44);
+  // the smallest is the handle row and two lines: with the place line under the box there is no foot of the dock's own in it (mw-fnvjof.17.317.18: it was 180, the 48 px counted again)
+  expect(min).toBe(44 + 2 * 44);
   expect(Math.abs(max - (reader.height - 2 * 44))).toBeLessThanOrEqual(2);
 
   // two heights that are neither a third, a half nor two thirds of the box: no snapping
@@ -207,4 +212,22 @@ test('turning the phone keeps the fraction: sideways the dock stands at the righ
   await page.setViewportSize({ width: 390, height: 844 });
   const back = await box(page);
   await expect.poll(async () => Math.abs((await dockBox(page)).height / back.height - 0.4)).toBeLessThan(0.01);
+});
+
+test("a chapter that cannot be loaded has no place line under the box: the dock is then the lowest thing on the screen and keeps the bar's 48 px at its own foot", async ({ page }) => {
+  await openUnlocked(page);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Romans 8', level: 1 })).toBeVisible();
+  await keep(page, { readerSplit: 'on' });
+  await page.route(/\/data\/mrk\/12\.json/, (route) => route.abort());
+  await page.goto('/#/?b=mrk&c=12');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible();
+  await expect(dock(page)).toBeVisible();
+  await expect(page.locator('[data-place-line]')).toHaveCount(0);
+  // nothing under the box stands on the floor here, so the foot is the dock's (src/reader/split/Dock.tsx `floor`): its body ends 48 px above the foot of the screen
+  const at = await dockBox(page);
+  expect(at.y + at.height).toBe(844);
+  const body = (await page.locator('[data-dock-body]').boundingBox())!;
+  expect(Math.abs(at.y + at.height - (body.y + body.height) - 48)).toBeLessThanOrEqual(1);
 });

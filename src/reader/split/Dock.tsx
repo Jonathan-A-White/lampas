@@ -15,9 +15,11 @@ export interface DockLink {
   label?: string;
 }
 
-export function Dock({ split, footRef, bodyRef, title, onTitle, link, quiet = false, faint = false, inert, children }: {
+export function Dock({ split, footRef, floor, bodyRef, title, onTitle, link, quiet = false, faint = false, inert, children }: {
   split: Split;
   footRef: (el: HTMLElement | null) => void;
+  /** the dock is the lowest thing on the screen, so its foot keeps the room the phone's bar covers; false while a row under the Reader's box stands on that floor (the place line, the speaking bar) */
+  floor: boolean;
   /** the dock's scroll box (the body), for the Link */
   bodyRef?: (el: HTMLElement | null) => void;
   title: string;
@@ -99,8 +101,9 @@ export function Dock({ split, footRef, bodyRef, title, onTitle, link, quiet = fa
       <div ref={bodyRef} data-dock-body style={{ opacity: closing ? 0.35 : 1 }} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         {children}
       </div>
-      {/* the room the phone's bar keeps clear at the dock's foot (--lp-bar-inset): its height is part of the dock's smallest size */}
-      <div ref={footRef} aria-hidden="true" style={{ height: 'var(--lp-bar-inset)' }} className="shrink-0" />
+      {/* the room the phone's bar keeps clear at the dock's foot (--lp-bar-inset): its height is part of the dock's smallest size. Only while the dock is the lowest thing on the screen (`floor`):
+          with the place line or the speaking bar under the Reader's box that row stands on the floor, and a foot here cleared the bar a second time, 48 px off the body (mw-fnvjof.17.317.18) */}
+      <div ref={footRef} data-dock-foot data-floor={floor ? '' : undefined} aria-hidden="true" style={{ height: floor ? 'var(--lp-bar-inset)' : 0 }} className="shrink-0" />
     </aside>
   );
 }

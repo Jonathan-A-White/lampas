@@ -102,8 +102,9 @@ mouse drags it too), as a sheet's handle row is. Nothing else resizes the split:
 **A free divider, not three sizes** (his answer on D4, 2026-11-06: "Do a, but allow for dynamic sizes (not just 3 fixed ones)"; the card on mw-5r3p30.1129, by Postern,
 txid `direct:df71a5dca5d9a0018405fabe5f35885e0b30923a462535cf34a8570a6deba100`). The handle row drags the divider live to any height and letting go leaves it there: no snapping. The dock
 opens at Half (half the box under the chips; at 390x844 the box is 748 px, so 374 px, the row included) the first time, and after that at the size he last left it. The bounds: never
-smaller than its handle row plus two text lines (or the body's own minimum a map passes, its credit row), and the room the phone's bar keeps clear at its foot; never so large that the
-passage above shows fewer than two lines (at 390x844, from 180 to 660 px). A drag past the smallest size by 80 px (`CLOSE_DISTANCE`) closes, as above; a drag under the smallest short of that
+smaller than its handle row plus two text lines (or the body's own minimum a map passes, its credit row), and the room the phone's bar keeps clear at its foot while the dock is the lowest
+thing on the screen (with the place line or the speaking bar under the box that row keeps it, and the dock has no foot: `floor` in `Dock.tsx`, mw-fnvjof.17.317.18); never so large that the
+passage above shows fewer than two lines (at 390x844 in the installed app, from 132 to 595 px). A drag past the smallest size by 80 px (`CLOSE_DISTANCE`) closes, as above; a drag under the smallest short of that
 rests at the smallest. Both a map and a text open at Half: a map at the box's width (382 px) is about 240 px tall and fits Half with its credit; Half gives two text panes of about seven 44 px
 lines each. The size is kept as a fraction of the box, not a name, so the Immersive bars going away or the phone turning works it out from the box again with no drift. The maths is pure
 (`src/reader/split/splitSize.ts`, `tests/unit/split-size.test.ts`). Size details PROVISIONAL, the Governor to confirm: the bounds, Half as the first opening, the one-tenth keyboard

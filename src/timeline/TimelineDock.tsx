@@ -2,7 +2,7 @@
 // data asks for wherever it is shown, then the link to Bible Mapper's own timeline, opened at the year in the middle of the strip. The body scrolls up and down as a map's does. The strip's
 // height is worked out from the body's and the credit's (stripHeight, decision D2): it keeps its five lanes while the body has them and grows with a taller dock, so the credit is in view
 // whole from a 350 px body up and one small scroll down on the installed phone at Half. The design's sums are of the room under the handle row (Half at 390x844 is 374 px: the 44 px row and
-// 330 px), and the dock's own 1 px top border is part of that room: it is counted with the body's height, so the installed phone's body (281 px inside the border) still has its five lanes.
+// 330 px), and the dock's own 1 px top border is part of that room: it is counted with the body's height, so a body 281 px inside the border still has its five lanes (the installed phone's at Half is 296 px, mw-fnvjof.17.317.18).
 // A tap on a mark raises its card at the strip's foot (mw-fnvjof.17.317.3, EventCard.tsx); a verse chip of it moves the Reader's text (`onVerse`).
 import { useCallback, useLayoutEffect, useState } from 'react';
 import { LAYOUT, stripHeight } from './design';

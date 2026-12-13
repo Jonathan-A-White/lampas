@@ -76,8 +76,10 @@ Three things carry it:
 ## Layout
 
 The strip is the body of the Reader's dock (`src/reader/split/Dock.tsx`), so the dock's own rules stand: the 44 px handle row is the divider, the body scrolls on its own, the
-size is his and is kept as a fraction. At 390x844 the box under the chips is 748 px and the dock opens at Half, 374 px: the 44 px row and a 330 px body in a browser tab, a 282 px
-body in the installed app, where the phone's bar keeps 48 px at the foot (`--lp-bar-inset`).
+size is his and is kept as a fraction. As designed, at 390x844 the box under the chips was 748 px and the dock opened at Half, 374 px: the 44 px row and a 330 px body in a browser
+tab, a 282 px body in the installed app, where the dock kept 48 px at its foot for the phone's bar (`--lp-bar-inset`). Since the place line stays under the box (mw-5r3p30.1247) that
+line stands on the bar's 48 px, and the dock above it keeps no foot of its own (`floor` in `Dock.tsx`, mw-fnvjof.17.317.18: it kept one too, and Half had 250 px, four lanes): the box
+is 731 px in a tab and 683 px in the installed app, and Half leaves 321 px and 297 px under the row, so the strip has its five lanes in both.
 
 **The handle row** reads `Timeline ▾` at the left (the chooser, as a text's name), the pill, then `Whole Bible` where a text has `Link` (a button with `aria-pressed`, drawn as
 `Link` is: muted when off, amber on a tint when on), then `Close`.

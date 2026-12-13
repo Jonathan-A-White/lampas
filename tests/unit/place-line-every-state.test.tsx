@@ -115,5 +115,12 @@ it.each(ROWS)('the place line is at the foot: $label', async ({ mode, text }) =>
     expect(lines).toHaveLength(1);
     expect(lines[0].textContent).toMatch(says);
   });
-  if (mode.split) expect(document.querySelector('[data-dock-handle]'), 'the split is open').not.toBeNull();
+  if (mode.split) {
+    expect(document.querySelector('[data-dock-handle]'), 'the split is open').not.toBeNull();
+    // one row keeps the phone's bar clear, the place line under the box: the dock above it keeps no foot of its own (mw-fnvjof.17.317.18; the px are tests/e2e/timeline-dock.spec.ts 'installed app')
+    expect(document.querySelector('[data-place-line]')).toHaveAttribute('data-floor');
+    const foot = document.querySelector<HTMLElement>('[data-dock-foot]');
+    expect(foot).not.toHaveAttribute('data-floor');
+    expect(foot?.style.height).toBe('0px');
+  }
 }, 60_000);
