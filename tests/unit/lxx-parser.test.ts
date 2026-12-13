@@ -1142,8 +1142,8 @@ describe('the listing offers the reading the form has: neuter plural nominative,
       const got = listed(form, [cand('χερουβίμ', 'N-NPN', { support: 1 }), cand('χερουβίμ', 'N-APN'), cand('χερουβίμ', 'N-VPN')]);
       for (const code of ['N-GPN', 'N-DPN', 'N-GSN', 'N-DSN', 'N-NSN', 'N-ASN', 'N-VSN']) expect(got).toContain(nfc(`χερουβίμ ${code}`));
       expect(got.filter((c) => c === nfc('χερουβίμ N-NPN'))).toHaveLength(1);
-      // the masculine and feminine are not offered where the word has only the neuter
-      expect(got).not.toContain(nfc('χερουβίμ N-GPM'));
+      // (the masculine and feminine were not offered where the rules read the neuter alone; story mw-u2w5klk.807 offers them too, for the Septuagint has χερουβίμ in the masculine plural: Exo.25:19#29 N-GPM, Psa.79:2#16 N-GPM)
+      expect(got).toContain(nfc('χερουβίμ N-GPM'));
     }
     // a masculine plural keeps its gender (Exo.25:19#29 N-GPM)
     expect(listed('χερουβείν', [cand('χερουβίμ', 'N-NPM')])).toContain(nfc('χερουβίμ N-GPM'));
