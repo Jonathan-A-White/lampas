@@ -58,6 +58,21 @@ reading in every case, crossing included. A Listen (a verse, a section, a chapte
 The verse being read keeps doing what it did: `verse-reading` on the bus per verse, the highlight, the scroll that keeps it in
 view, and the wake lock.
 
+### From David to the phone voice, and back (mw-fnvjof.17.437)
+
+His car went silent when the phone voice took over from David at Nehemiah 8 ("it read a little bit ... and then it was silent"). Two things held the phone's audio there, and both are let
+go before the phone voice is handed a word, at every hand-over (`readVerse` in `src/speech/readAloud.ts` is the one place the phone voice is handed a verse):
+
+1. **David's element.** It was only paused at the end of his chapter: it kept its src, so the browser kept its player and, with it, the media session and audio focus. Now
+   `releaseRecording` (`src/speech/recordedVoice.ts`) pauses it, takes the src off and empties it (`load()`), and the lock screen's session goes to `'none'`.
+2. **The Hands-free microphone on the car.** The wake listens on the car's hands-free microphone (`wakeInput.ts`), and an open microphone on a Bluetooth input puts the phone on the
+   call route: the browser's own sound (David) goes there, the phone voice (Android's TTS engine, another app) does not. While the phone voice reads and the wake's input is the car's
+   (`wakeOnCarInput`), the wake lets go of the microphone; the voice waits at the same gate a tutor's answer does (close, then 150 ms to settle), and the wake listens again when David takes the
+   reading back or it ends. So in the car "Hey Lampas" is not heard while the phone voice reads; on the phone's own microphone it is, as before.
+
+The other way, the phone voice has always stopped before David's element plays (`startReading` stops the engine; a crossing starts David after the last spoken verse has ended).
+`tests/unit/recorded-handover.test.ts` and `tests/unit/hands-free-car-phone-voice.test.tsx` hold each hand-over.
+
 ## The recorded voice
 
 A chapter of the Majority Standard Bible that has verse timings (`public/data/audio/msb-david/`, `src/data/audioTimings.ts`, `docs/data.md`) can be read by the publisher's own recording, David's reading

@@ -19,6 +19,9 @@
 //    between inputs as it speaks cuts the voice off. The wake lets go of its microphone as the reading begins, the voice starts MIC_SETTLE_MS after (readAloud's answer
 //    gate), and the wake listens again when the reading is over or stopped; a command's recogniser open at that moment (the follow-up window) is put down too. So the
 //    wake word is not heard while the tutor speaks: the speaking bar's Stop (or a tap on the answer) stops it, and a wake while the answer is still awaited cuts it as before.
+//  - While the phone voice reads a chapter or a Listen and the wake's input is the car's Bluetooth or hands-free microphone, no microphone is open either (mw-fnvjof.17.437): his car carried
+//    David on the call route the open microphone makes, but not the phone voice after him (Android's TTS engine, another app). The voice waits at the same gate; on the phone's own microphone
+//    the wake is heard over the phone voice, as before.
 //  - No microphone opens at a voice's end event either (mw-rl10piw.76): the end event comes while the last of the sound is still in the phone's audio buffer, and a microphone opening there moves
 //    the route and cuts it ('Hands-free on' heard as 'Hands-free'; an answer's last words). The session's start after a sentence of the setting (sync), the wake's opening again after the tutor spoke (followReading) and the
 //    kit's next microphone after a command (commandDone: the follow-up's recogniser, the wake) wait SPEECH_TAIL_MS after the voice's last end (speech/greek.ts whenVoiceSettled). A voice that starts
@@ -35,12 +38,12 @@ import { handsFreePauseMs, type HandsFreePauseValue } from '../settings/definiti
 import { getSetting, onSetting, setSetting } from '../settings/store';
 import { openMicInput } from '../audio/recorder';
 import { SETTING_SAID_KEY, speakText, whenSaid, whenVoiceSettled } from '../speech/greek';
-import { getReading, setAnswerGate, subscribeReading } from '../speech/readAloud';
+import { getReading, phoneVoiceReads, setAnswerGate, subscribeReading } from '../speech/readAloud';
 import { forgetAsk, interruptAsk } from './ask';
 import { runCommand } from './commands';
 import { isMicBusy, onMicBusy } from './micBusy';
 import { forgetPlayback, goOnAtClose, SAID_KEY, silenceAtWake, takeSound } from './playback';
-import { forgetWakeInputs, startOnLiveInput, wakeFoundSilent, wakeLiveInput } from './wakeInput';
+import { forgetWakeInputs, startOnLiveInput, wakeFoundSilent, wakeLiveInput, wakeOnCarInput } from './wakeInput';
 import { logWake } from './wakeLog';
 
 /** Where the build serves the wake model (a hashed asset, fetched only when Hands-free is first turned On). */
@@ -160,6 +163,15 @@ const tutorSpeaks = (): boolean => {
   return reading.status !== 'idle' && reading.answer !== null && reading.listen === null;
 };
 
+/** Whether the phone's voice reads a chapter (or a Listen) while the wake's input is the car's Bluetooth or hands-free microphone (wakeInput.ts wakeOnCarInput): the microphone is shut meanwhile
+ * too (mw-fnvjof.17.437). His car carried David (the browser's own sound goes on the call route the open microphone makes) but not the phone voice after him, which Android's TTS engine
+ * speaks as another app: it "read a little bit ... and then it was silent". So on the car's microphone the wake is not heard while the phone voice reads (the screen's Pause and Stop are), and
+ * listens again when David takes the reading back or it ends. On the phone's own microphone the wake is heard over the phone voice, as before, to pause it. */
+const phoneVoiceOnCar = (): boolean => getReading().answer === null && phoneVoiceReads() && wakeOnCarInput();
+
+/** The microphone stays shut: the tutor speaks, or the phone voice reads on the car's microphone. */
+const micMustShut = (): boolean => tutorSpeaks() || phoneVoiceOnCar();
+
 let micShut = false;
 const shutListeners = new Set<() => void>();
 
@@ -189,11 +201,11 @@ const FOLLOW_UP_FIRST_MS = 50;
  * when it ends the wake opens again once the voice's last sound has left the phone (SPEECH_TAIL_MS, mw-rl10piw.76: a microphone opening at the end event cuts the answer's last words),
  * a moment after a follow-up that opens then. */
 function followReading(): void {
-  const shut = tutorSpeaks();
+  const shut = micMustShut();
   if (shut === micShut) return;
   micShut = shut;
   if (shut) {
-    logWake('the tutor speaks: no microphone until it has done');
+    logWake(tutorSpeaks() ? 'the tutor speaks: no microphone until it has done' : "the phone voice reads on the car's microphone: no microphone until David or the end takes it back");
     putDownRecogniser();
     shutListeners.forEach((listener) => listener());
   } else {
@@ -641,7 +653,7 @@ export function resetHandsFree(): void {
   forgetWakeInputs();
   wakesOpen = 0;
   closedAt = Number.NEGATIVE_INFINITY;
-  micShut = tutorSpeaks();
+  micShut = micMustShut();
   forgetSaying();
   closeWaiters.clear();
   setNotice(null);

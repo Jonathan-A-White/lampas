@@ -64,6 +64,14 @@ export function wakeLiveInput(): { id: string; label: string } | null {
   return liveInput;
 }
 
+/** Whether the input the wake listens on, or last listened on, is the car's (or a headset's) Bluetooth or hands-free microphone, as the shared chooser names one, and not found silent since.
+ * On Android an open microphone on such an input puts the phone on the call route (Bluetooth SCO): the browser's own sound goes with it to the car, but the phone's voice, which Android's
+ * TTS engine speaks as another app, is not carried there (mw-fnvjof.17.437). It stays true while the wake is let go, until the list of inputs changes. */
+export function wakeOnCarInput(): boolean {
+  if (!liveInput || silentInputs.has(liveInput.id)) return false;
+  return chooseInput([{ kind: 'audioinput', deviceId: liveInput.id, label: liveInput.label }]) !== undefined;
+}
+
 /** The marks hold only for the list they were made among: the car connecting or going changes the list, and every input may be heard again. */
 function keepMarksFor(devices: readonly InputDevice[]): void {
   const print = devices
