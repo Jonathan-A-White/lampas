@@ -580,11 +580,20 @@ function playLoneLetter(url: string, key: string, after?: (cut: boolean) => void
   else if (getSpeech().status !== 'idle') stopEngine();
   else synthesis()?.cancel();
   setBeside({ key, interrupted: interrupted || (beside?.interrupted ?? false) });
-  return playLetterClip(url, (cut) => {
-    if (mine !== besideEpoch) return;
-    after?.(cut);
-    if (mine === besideEpoch) setBeside(null);
+  const start = (): boolean =>
+    playLetterClip(url, (cut) => {
+      if (mine !== besideEpoch) return;
+      after?.(cut);
+      if (mine === besideEpoch) setBeside(null);
+    });
+  // The clip is another player of the phone's audio, and on the car's hands-free input it may be silent as a word the phone's voice says is (mw-fnvjof.17.445, as mw-fnvjof.17.443): it waits at
+  // the same gate for the wake to let go of the microphone. Another word asked, or a stop, drops it while it waits (wordWaits, besideEpoch).
+  const asked = ++wordWaits;
+  const waits = wordGate?.(() => {
+    if (mine !== besideEpoch || asked !== wordWaits) return;
+    if (!start()) setBeside(null);
   });
+  return waits ? true : start();
 }
 
 /** A stretch of speech: text for the voice, or the clip of a one-letter word. */

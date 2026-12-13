@@ -38,7 +38,7 @@ import { handsFreePauseMs, type HandsFreePauseValue } from '../settings/definiti
 import { getSetting, onSetting, setSetting } from '../settings/store';
 import { openMicInput } from '../audio/recorder';
 import { getSpeech, subscribe as subscribeSpeech } from 'voice-kit/speech';
-import { isWordSpeech, SETTING_SAID_KEY, setWordGate, speakText, whenSaid, whenVoiceSettled } from '../speech/greek';
+import { besideNow, isWordSpeech, SETTING_SAID_KEY, setWordGate, subscribeBeside, speakText, whenSaid, whenVoiceSettled } from '../speech/greek';
 import { getReading, phoneVoiceReads, recordedReads, setAnswerGate, subscribeReading } from '../speech/readAloud';
 import { forgetAsk, interruptAsk } from './ask';
 import { runCommand } from './commands';
@@ -179,7 +179,8 @@ let wordsHeld = 0;
 const wordOnCar = (): boolean => {
   if (!recordedReads() || !wakeOnCarInput()) return false;
   const speech = getSpeech();
-  return wordsHeld > 0 || (speech.status !== 'idle' && isWordSpeech(speech.key));
+  // a one-letter word's clip is held as a word beside the reading (besideNow) while it waits and while it plays (mw-fnvjof.17.445)
+  return wordsHeld > 0 || besideNow() !== null || (speech.status !== 'idle' && isWordSpeech(speech.key));
 };
 
 /** The microphone stays shut: the tutor speaks, or the phone voice reads on the car's microphone, or a word is said beside David on it. */
@@ -240,6 +241,7 @@ if (typeof window !== 'undefined') {
   subscribeReading(followReading);
   // a word said beside David begins and ends without the reading changing
   subscribeSpeech(followReading);
+  subscribeBeside(followReading);
 }
 
 // a word is handed to the engine once the car's microphone is shut and has settled (mw-fnvjof.17.443); with no recorded reading in hand, or the phone's own microphone, at once
