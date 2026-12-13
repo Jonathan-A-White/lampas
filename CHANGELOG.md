@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.612
+_2026-12-13_
+- Fixed: a reading that David began now stays with David when it goes on into the next chapter, even where Hebrew or Greek words are woven in, and if he cannot go on, the phone voice says so aloud first.
+
 ## 0.7.603
 _2026-12-12_
 - Fixed: the Split button at the foot of the Reader no longer sits on top of the chapter line in a short window.
