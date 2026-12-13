@@ -52,10 +52,11 @@ export const heldBackByData = (): boolean => chosen === 'msb-david-wifi' && conn
 
 /** Whether this chapter and these verses could be read by a recording at all, whatever he chose: the MSB's English (the New Testament, whose source is Greek, and the Old Testament, whose
  * source is Hebrew: David's Genesis, mw-zbgo4ep.38; never the Septuagint, whose English is Brenton's), every run English, and the phone online. Whether David recorded the chapter is the timings' say. */
-export function recordingEligible(chapter: Chapter | null, verses: readonly PlanVerse[]): chapter is Chapter {
+export function recordingEligible(chapter: Chapter | null, verses: readonly PlanVerse[], anyRuns = false): chapter is Chapter {
   if (!chapter || verses.length === 0) return false;
   if (chapter.translation !== 'msb') return false;
-  if (!verses.every((v) => v.runs.every((r) => r.language === 'english'))) return false;
+  // `anyRuns`: a reading David began goes on in him whatever is woven into the next chapter (the recording reads the English; woven words stay on screen, not spoken: mw-fnvjof.17.436)
+  if (!anyRuns && !verses.every((v) => v.runs.every((r) => r.language === 'english'))) return false;
   return !(typeof navigator !== 'undefined' && navigator.onLine === false);
 }
 

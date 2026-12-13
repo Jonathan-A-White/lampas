@@ -114,8 +114,8 @@ import { useTalk } from './useTalk';
 import { voiceTurnWaits } from './handsFree/voiceTurn';
 import { useVoiceTutor } from './reader/useVoiceTutor';
 import { speakTutor, startAnswerWhenSeen } from './speech/tutorVoice';
-import { continueReading, getReading, isReadingOf, pauseReading, PASSAGE_LISTEN, stopReading, updatePlan, useReading } from './speech/readAloud';
-import { decideVoice } from './speech/voiceDecision';
+import { getReading, isReadingOf, pauseReading, PASSAGE_LISTEN, stopReading, updatePlan, useReading } from './speech/readAloud';
+import { continueInto } from './speech/crossing';
 import { DataVoiceQuestion } from './speech/DataVoiceQuestion';
 import { answerRuns, syllableRuns } from './speech/answerRuns';
 import { spokenAnswer } from './talk/drawnLinks';
@@ -567,9 +567,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     let live = true;
     void timingsReady(BOOK, bibleVoice).then(() => {
       if (!live) return;
-      // a crossing asks nothing (decideVoice's mayAsk is false): the phone's voice reads on data, with the one-time notice
-      const say = decideVoice(BOOK, chapter, plan, false);
-      continueReading({ book: BOOK, chapter: CHAPTER, plan, recorded: say.recorded, notice: say.notice });
+      // a crossing asks nothing (decideVoice's mayAsk is false); a reading David began stays in him while the chapter is recorded, and says so aloud where it cannot (src/speech/crossing.ts, mw-fnvjof.17.436)
+      continueInto(BOOK, CHAPTER, chapter, plan);
     });
     return () => {
       live = false;

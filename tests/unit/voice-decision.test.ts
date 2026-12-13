@@ -114,3 +114,31 @@ describe('on Wi-Fi', () => {
     expect(decideVoice('act', other, verses, true)).toEqual({});
   });
 });
+
+describe('a reading David began, at the turn into the next chapter (mw-fnvjof.17.436)', () => {
+  const woven: PlanVerse[] = [{ n: 1, runs: [{ text: 'וַיֵּאָסְפ֤וּ', language: 'hebrew' }, { text: 'verse 1', language: 'english' }] }, verses[1]];
+  beforeEach(() => setConnectionForTests({ type: 'wifi' }));
+  it('keeps David over woven words, where a start does not', () => {
+    setBibleVoice('msb-david-wifi');
+    expect(decideVoice('jhn', chapter, woven, false)).toEqual({});
+    expect(decideVoice('jhn', chapter, woven, false, true)).toEqual({ recorded: expect.objectContaining({ audio: expect.stringMatching(/openbible/) }) });
+  });
+  it('says the line, aloud and shown, every time: on mobile data with Wi-Fi only, in a chapter not recorded, and offline', () => {
+    setBibleVoice('msb-david-wifi');
+    setConnectionForTests({ type: 'cellular' });
+    window.localStorage.setItem('lampas.dataVoiceNoticed', '1');
+    expect(decideVoice('jhn', chapter, woven, false, true)).toEqual({ notice: DATA_NOTICE, spoken: DATA_NOTICE });
+    setConnectionForTests({ type: 'wifi' });
+    const missing = notRecordedNotice('Acts');
+    expect(decideVoice('act', other, woven, false, true)).toEqual({ notice: missing, spoken: missing });
+    expect(decideVoice('act', other, woven, false, true)).toEqual({ notice: missing, spoken: missing });
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    const offline = decideVoice('jhn', chapter, woven, false, true);
+    expect(offline.spoken).toBe(offline.notice);
+    expect(offline.spoken).toMatch(/phone voice/);
+  });
+  it('leaves the phone voice a reading that he chose it for', () => {
+    setBibleVoice('phone');
+    expect(decideVoice('jhn', chapter, woven, false, true)).toEqual({});
+  });
+});

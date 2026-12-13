@@ -50,7 +50,7 @@ Feature: The recorded voice reads a chapter that has timings
     When he selects verse 36 and taps "Read from here"
     And the recording passes the end of verse 36
     Then the Reader shows John 4
-    And the phone's voice is handed the English of John 4:1
+    And the phone's voice says David has not recorded John, then is handed the English of John 4:1
 
   Scenario: A recording that fails hands the verse in hand to the phone's voice
     Given John 3 is open in English with the recorded voice chosen
