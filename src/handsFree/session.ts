@@ -37,8 +37,9 @@ import { handsFreeSetting } from '../settings/definitions/handsFree';
 import { handsFreePauseMs, type HandsFreePauseValue } from '../settings/definitions/handsFreePause';
 import { getSetting, onSetting, setSetting } from '../settings/store';
 import { openMicInput } from '../audio/recorder';
-import { SETTING_SAID_KEY, speakText, whenSaid, whenVoiceSettled } from '../speech/greek';
-import { getReading, phoneVoiceReads, setAnswerGate, subscribeReading } from '../speech/readAloud';
+import { getSpeech, subscribe as subscribeSpeech } from 'voice-kit/speech';
+import { isWordSpeech, SETTING_SAID_KEY, setWordGate, speakText, whenSaid, whenVoiceSettled } from '../speech/greek';
+import { getReading, phoneVoiceReads, recordedReads, setAnswerGate, subscribeReading } from '../speech/readAloud';
 import { forgetAsk, interruptAsk } from './ask';
 import { runCommand } from './commands';
 import { isMicBusy, onMicBusy } from './micBusy';
@@ -169,8 +170,20 @@ const tutorSpeaks = (): boolean => {
  * listens again when David takes the reading back or it ends. On the phone's own microphone the wake is heard over the phone voice, as before, to pause it. */
 const phoneVoiceOnCar = (): boolean => getReading().answer === null && phoneVoiceReads() && wakeOnCarInput();
 
-/** The microphone stays shut: the tutor speaks, or the phone voice reads on the car's microphone. */
-const micMustShut = (): boolean => tutorSpeaks() || phoneVoiceOnCar();
+/** Words (src/speech/greek.ts speakText: a tapped word, a sentence of Hands-free's) waiting at the word gate for the microphone to shut. */
+let wordsHeld = 0;
+
+/** Whether a word is said, or about to be, beside a RECORDED reading while the wake's input is the car's (mw-fnvjof.17.443): the word is the phone's voice too (Android's TTS engine, another app),
+ * and with David paused or playing and the wake's microphone open on the car's input it may be silent as the phone voice after David was (phoneVoiceOnCar). The microphone is shut for the word
+ * and opens again once it has been said; David's element is let go meanwhile (src/speech/readAloud.ts interruptRecorded). */
+const wordOnCar = (): boolean => {
+  if (!recordedReads() || !wakeOnCarInput()) return false;
+  const speech = getSpeech();
+  return wordsHeld > 0 || (speech.status !== 'idle' && isWordSpeech(speech.key));
+};
+
+/** The microphone stays shut: the tutor speaks, or the phone voice reads on the car's microphone, or a word is said beside David on it. */
+const micMustShut = (): boolean => tutorSpeaks() || phoneVoiceOnCar() || wordOnCar();
 
 let micShut = false;
 const shutListeners = new Set<() => void>();
@@ -205,7 +218,13 @@ function followReading(): void {
   if (shut === micShut) return;
   micShut = shut;
   if (shut) {
-    logWake(tutorSpeaks() ? 'the tutor speaks: no microphone until it has done' : "the phone voice reads on the car's microphone: no microphone until David or the end takes it back");
+    logWake(
+      tutorSpeaks()
+        ? 'the tutor speaks: no microphone until it has done'
+        : phoneVoiceOnCar()
+          ? "the phone voice reads on the car's microphone: no microphone until David or the end takes it back"
+          : "a word is said beside David on the car's microphone: no microphone until it has been said",
+    );
     putDownRecogniser();
     shutListeners.forEach((listener) => listener());
   } else {
@@ -217,7 +236,24 @@ function followReading(): void {
   }
 }
 
-if (typeof window !== 'undefined') subscribeReading(followReading);
+if (typeof window !== 'undefined') {
+  subscribeReading(followReading);
+  // a word said beside David begins and ends without the reading changing
+  subscribeSpeech(followReading);
+}
+
+// a word is handed to the engine once the car's microphone is shut and has settled (mw-fnvjof.17.443); with no recorded reading in hand, or the phone's own microphone, at once
+setWordGate((go) => {
+  if (!recordedReads() || !wakeOnCarInput()) return false;
+  wordsHeld++;
+  followReading();
+  whenMicClosed(() => {
+    wordsHeld = Math.max(0, wordsHeld - 1);
+    go();
+    followReading();
+  });
+  return true;
+});
 
 // an answer's voice starts once the wake has let go of the microphone and the phone's audio has settled (at once when none is open)
 setAnswerGate((go) => {

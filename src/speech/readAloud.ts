@@ -26,7 +26,7 @@ import type { SpeechLanguage } from './languages';
 import { hebrewVoiceForm } from './pronunciation';
 import type { ReadSpan } from './readSpan';
 import { showSession } from './mediaSession';
-import { pauseRecording, playRecording, releaseRecording, resumeRecording, seekToVerse, stopRecording } from './recordedVoice';
+import { parkRecording, pauseRecording, playRecording, releaseRecording, resumeRecording, seekToVerse, stopRecording } from './recordedVoice';
 import { titleOf } from '../data/books';
 import { dropWaiting } from './tutorWaiting';
 import { keepAwake, letSleep } from './wakeLock';
@@ -160,6 +160,8 @@ let byPhone = false;
 let holdOnCross = false;
 /** The lock screen shows this reading (src/speech/mediaSession.ts, mw-82lb97i.7): a recording is, or was just, its sound, and it goes on into the next chapter's recording. The phone's voice never has one. */
 let lockScreen = false;
+/** A word is said beside the recorded reading: its element is let go (parkRecording) and the lock screen's session is off while it is said (mw-fnvjof.17.443). */
+let wordLetGo = false;
 const listeners = new Set<() => void>();
 
 const lockActions = {
@@ -175,7 +177,7 @@ function syncLockScreen(): void {
   const to = state.crossing;
   const book = bookCode ?? planBook;
   const title = to ? titleOf(to.book, to.chapter) : book !== null ? titleOf(book, chapterNumber) : null;
-  showSession(lockScreen && state.status !== 'idle' && title !== null ? { title, paused: state.status === 'paused' } : null, lockActions);
+  showSession(lockScreen && !wordLetGo && state.status !== 'idle' && title !== null ? { title, paused: state.status === 'paused' } : null, lockActions);
 }
 
 function set(next: ReadingState): void {
@@ -418,6 +420,9 @@ export const readingInDavid = (): boolean => inDavid;
 
 /** Whether the phone's voice has the reading in hand (read or paused, or at a chapter's door after a chapter it read): not a recording (src/handsFree/session.ts, mw-fnvjof.17.437). */
 export const phoneVoiceReads = (): boolean => byPhone && state.status !== 'idle';
+
+/** Whether a recording (David) is the reading in hand, playing or paused: a word the phone's voice says now is said beside it (src/handsFree/session.ts, mw-fnvjof.17.443). */
+export const recordedReads = (): boolean => state.status !== 'idle' && state.recorded;
 
 /** Stops the recording, if one plays, and forgets it. */
 function dropRecording(): void {
@@ -666,6 +671,7 @@ let generation = 0;
 let besideEnd: (() => void) | null = null;
 
 function resetInterrupts(): void {
+  wordLetGo = false;
   held = 0;
   autoPaused = false;
   besideEnd = null;
@@ -702,6 +708,10 @@ export function interruptListen(): (() => void) | null {
 function endBeside(): void {
   const end = besideEnd;
   besideEnd = null;
+  if (wordLetGo) {
+    wordLetGo = false;
+    syncLockScreen();
+  }
   end?.();
 }
 
@@ -711,6 +721,12 @@ function interruptRecorded(): void {
   if (besideEnd) return;
   const resume = interruptListen();
   if (!resume) pauseReading();
+  // The word is the phone's voice, which Android's TTS engine speaks as another app: a paused element that still has its src keeps its player, media session and audio focus, and on his
+  // car's Bluetooth the word may be silent (mw-fnvjof.17.443, as mw-fnvjof.17.437 found for the chapter's voice). The element is let go for the word, keeping the second it was paused at:
+  // his Resume (or the Listen's own, when the word is over) puts it back there. This runs as the package publishes the word, before the engine is handed it.
+  parkRecording();
+  wordLetGo = true;
+  syncLockScreen();
   besideEnd = resume ?? (() => undefined);
 }
 

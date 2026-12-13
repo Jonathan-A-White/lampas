@@ -74,6 +74,12 @@ go before the phone voice is handed a word, at every hand-over (`readVerse` in `
 The other way, the phone voice has always stopped before David's element plays (`startReading` stops the engine; a crossing starts David after the last spoken verse has ended).
 `tests/unit/recorded-handover.test.ts` and `tests/unit/hands-free-car-phone-voice.test.tsx` hold each hand-over.
 
+**A word beside David (mw-fnvjof.17.443).** A word tapped, or a Hands-free sentence ("Go ahead", the place it says), while David is paused or playing is the phone's voice too, and was
+heard beside an element that still had its src and a microphone open on the car. Now `interruptRecorded` (`readAloud.ts`) lets the element go for the word (`parkRecording` in
+`recordedVoice.ts`: src off, the second kept; the lock screen's session off while the word is said) and Resume (or the Listen's own) puts the src back at that second. On the car's
+microphone the word is handed to the engine only once the wake has let go of it (`setWordGate` in `greek.ts`, taken by `session.ts`, `wordOnCar`); the wake listens again when the word is said.
+On the phone's own microphone the word is said at once. `tests/unit/hands-free-car-word-beside-david.test.tsx` holds it.
+
 ## The recorded voice
 
 A chapter of the Majority Standard Bible that has verse timings (`public/data/audio/msb-david/`, `src/data/audioTimings.ts`, `docs/data.md`) can be read by the publisher's own recording, David's reading
