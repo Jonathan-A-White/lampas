@@ -29,7 +29,12 @@ Morpheus mapping: 12.
 | Jeremiah 20 | 18 | 420 | 331 | 78.8% | 51.2% | — |
 | Jeremiah 21 | 14 | 340 | 260 | 76.5% | 52.1% | — |
 | Jeremiah 22 | 30 | 645 | 482 | 74.7% | 47.6% | — |
+| Jeremiah 39 | 44 | 1,038 | 833 | 80.3% | 54.7% | — |
+| Jeremiah 40 | 13 | 338 | 276 | 81.7% | 57.4% | — |
+| Jeremiah 41 | 22 | 527 | 415 | 78.7% | 52.0% | — |
+| Jeremiah 42 | 19 | 454 | 339 | 74.7% | 53.3% | — |
+| Jeremiah 43 | 32 | 796 | 655 | 82.3% | 59.9% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Jeremiah | 537 | 11,837 | 8,826 | 74.6% | 48.2% | — |
+| Jeremiah | 667 | 14,990 | 11,344 | 75.7% | 49.8% | — |
