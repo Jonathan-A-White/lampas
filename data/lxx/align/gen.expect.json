@@ -16,17 +16,251 @@
     "added-49-50": "Brenton adds them to make English of a Greek phrase, or English the Greek does not have: 49:1 'yourselves,' (Swete: Συνάχθητε, 'Assemble'), 50:6 'to Joseph,' (Swete: Εἶπεν Φαραώ Ἀνάβηθι), 50:15 'Let us take heed,' (Swete: Μή ποτε begins the speech), 50:20 'the matter' (Swete: ὅπως ἂν γενηθῇ ὡς σήμερον) and 50:26 'aged' (Swete: ἐτῶν ἑκατὸν δέκα, whose 'years' is the aligner's) (mw-u2w5klk.349.51)."
   },
   "chapters": {
-    "1": { "gaps": 0, "model": 11 },
-    "2": { "gaps": 0, "model": 9 },
-    "3": { "gaps": 0, "model": 13 },
-    "4": { "gaps": 0, "model": 17 },
-    "5": { "gaps": 0, "model": 33 },
-    "6": { "gaps": 0, "model": 18 },
-    "7": { "gaps": 0, "model": 23 },
-    "8": { "gaps": 0, "model": 40 },
-    "9": { "gaps": 0, "model": 12 },
-    "10": { "gaps": 0, "model": 6 },
-    "11": { "gaps": 0, "model": 31 },
+    "1": {
+      "gaps": 0,
+      "model": 11,
+      "placePairs": [
+        ["1:2 deep, @11", "read"],
+        ["1:2 moved @15", "read"],
+        ["1:2 unfurnished, @6", "read"],
+        ["1:2 unsightly @4", "read"],
+        ["1:6 division @12", "read"],
+        ["1:10 gatherings @9", "read"],
+        ["1:11 bearing @9", "read"],
+        ["1:11 kind @30", "read"],
+        ["1:12 bearing @6", "read"],
+        ["1:16 regulating @14", "read"],
+        ["1:16 regulating @23", "read"],
+        ["1:18 regulate @1", "read"],
+        ["1:24 quadrupeds @11", "read"],
+        ["1:25 cattle @12", "read"],
+        ["1:26 cattle @25", "read"],
+        ["1:26 let them have dominion @13", "read"],
+        ["1:28 cattle @30", "read"],
+        ["1:28 have dominion @17", "read"],
+        ["1:28 subdue @14", "read"],
+        ["1:29 tree @20", "read"]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 8,
+      "placePairs": [
+        ["2:2 he ceased @15", "read"],
+        ["2:4 generation @3", "read"],
+        ["2:5 herb @2", "read"],
+        ["2:5 it sprang @16", "read"],
+        ["2:8 he had formed. @16", "read"],
+        ["2:9 tree @19", "read"],
+        ["2:9 tree @9", "read"],
+        ["2:10 heads. @12", "read"],
+        ["2:10 proceeds @2", "read"],
+        ["2:12 carbuncle @11", "read"],
+        ["2:15 he had formed, @8", "read"],
+        ["2:16 freely @15", "read"],
+        ["2:16 tree @10", "read"],
+        ["2:17 surely @20", "read"],
+        ["2:17 tree @3", "read"],
+        ["2:19 whatever @30", "read"],
+        ["2:20 cattle @6", "read"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 12,
+      "placePairs": [
+        ["3:1 tree @48", "read"],
+        ["3:3 tree @4", "read"],
+        ["3:4 surely @7", "read"],
+        ["3:6 contemplate, @20", "read"],
+        ["3:6 look @15", "read"],
+        ["3:7 both @5", "read"],
+        ["3:7 they perceived @7", "read"],
+        ["3:8 afternoon; @12", "read"],
+        ["3:8 trees @30", "read"],
+        ["3:11 I charged @15", "read"],
+        ["3:11 told @4", "read"],
+        ["3:12 tree @15", "read"],
+        ["3:14 brutes @20", "read"],
+        ["3:14 cattle @15", "read"],
+        ["3:14 you shall go, @30", "read"],
+        ["3:16 I will greatly @4", "read"],
+        ["3:17 I charged @17", "read"],
+        ["3:17 eat—of @22", "read"],
+        ["3:17 you have listened @5", "read"],
+        ["3:18 herb @8", "read"],
+        ["3:19 you shall return. @25", "read"],
+        ["3:22 forever— @36", "read"],
+        ["3:22 tree @27", "read"],
+        ["3:23 Delight @10", "read"],
+        ["3:23 cultivate @11", "read"],
+        ["3:24 caused @5", "read"],
+        ["3:24 fiery @18", "read"],
+        ["3:24 he cast @1", "read"],
+        ["3:24 stationed @13", "read"],
+        ["3:24 tree @26", "read"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 12,
+      "placePairs": [
+        ["4:1 I have gained @15", "read"],
+        ["4:2 she again @1", "read"],
+        ["4:2 tiller @16", "read"],
+        ["4:7 shall rule @17", "read"],
+        ["4:11 opened @8", "read"],
+        ["4:14 you cast @1", "read"],
+        ["4:15 one @27", "read"],
+        ["4:16 lived @8", "read"],
+        ["4:18 Maleleel @11", "read"],
+        ["4:18 Maleleel; @9", "read"],
+        ["4:19 Ada, @9", "read"],
+        ["4:19 wives; @5", "read"],
+        ["4:23 Ada @6", "read"],
+        ["4:23 consider @15", "read"],
+        ["4:23 wives @13", "read"],
+        ["4:23 wives, @5", "read"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 32,
+      "placePairs": [
+        ["5:2 he called @9", "read"],
+        ["5:3 he called @19", "read"],
+        ["5:21 became @9", "read"],
+        ["5:25 sixty @5", "read"],
+        ["5:29 he called @1", "read"],
+        ["5:29 toils @17", "read"]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 14,
+      "placePairs": [
+        ["6:2 sons @3", "read"],
+        ["6:2 they chose. @19", "read"],
+        ["6:2 wives @15", "read"],
+        ["6:3 ever, @17", "read"],
+        ["6:4 old, @35", "read"],
+        ["6:4 renown. @39", "read"],
+        ["6:7 I will blot @4", "read"],
+        ["6:7 cattle, @16", "read"],
+        ["6:7 grieved @26", "read"],
+        ["6:9 generations @3", "read"],
+        ["6:14 you shall pitch @12", "read"],
+        ["6:16 You shall narrow @0", "read"],
+        ["6:17 shall die. @30", "read"],
+        ["6:18 will establish @1", "read"],
+        ["6:19 cattle @4", "read"],
+        ["6:20 cattle @12", "read"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 20,
+      "placePairs": [
+        ["7:11 flood-gates @28", "read"],
+        ["7:13 wives @18", "read"],
+        ["7:14 cattle @9", "read"],
+        ["7:18 abounded @5", "read"],
+        ["7:21 cattle, @12", "read"],
+        ["7:22 whatever @7", "read"],
+        ["7:23 offspring @4", "read"]
+      ]
+    },
+    "8": {
+      "gaps": 0,
+      "model": 38,
+      "placePairs": [
+        ["8:1 cattle, @13", "read"],
+        ["8:4 month. @17", "read"],
+        ["8:4 tenth @15", "read"],
+        ["8:5 month, @17", "read"],
+        ["8:5 month, @8", "read"],
+        ["8:11 sprig @13", "read"],
+        ["8:13 covering @30", "read"],
+        ["8:13 day @17", "read"],
+        ["8:19 cattle @7", "read"],
+        ["8:19 creeping @14", "read"],
+        ["8:20 Lord, @5", "read"],
+        ["8:21 imagination @28", "read"]
+      ]
+    },
+    "9": {
+      "gaps": 0,
+      "model": 10,
+      "placePairs": [
+        ["9:1 have dominion @21", "read"],
+        ["9:2 dread @2", "read"],
+        ["9:6 sheds @1", "read"],
+        ["9:7 have dominion @10", "read"],
+        ["9:9 establish @2", "read"],
+        ["9:11 will establish @1", "read"],
+        ["9:12 set @14", "read"],
+        ["9:16 will look @9", "read"],
+        ["9:22 told @13", "read"],
+        ["9:23 backward, @27", "read"],
+        ["9:23 both @10", "read"],
+        ["9:23 went @14", "read"],
+        ["9:27 habitations @9", "read"]
+      ]
+    },
+    "10": {
+      "gaps": 0,
+      "model": 6,
+      "placePairs": [
+        ["10:1 generations @3", "read"],
+        ["10:2 Jovan, @8", "read"],
+        ["10:4 Cetians, @6", "read"],
+        ["10:4 Jovan, @2", "read"],
+        ["10:4 Rhodians. @7", "read"],
+        ["10:7 Evila, @5", "read"],
+        ["10:7 Rhegma, @14", "read"],
+        ["10:7 Rhegma, @9", "read"],
+        ["10:8 began @6", "read"],
+        ["10:11 Ninevi, @9", "read"],
+        ["10:12 Dase @2", "read"],
+        ["10:12 Ninevi @5", "read"],
+        ["10:14 forth @8", "read"],
+        ["10:15 Chettite, @8", "read"],
+        ["10:16 Amorite, @5", "read"],
+        ["10:16 Jebusite, @2", "read"],
+        ["10:17 Arukite, @5", "read"],
+        ["10:17 Asennite, @8", "read"],
+        ["10:17 Evite, @2", "read"],
+        ["10:18 Amathite; @8", "read"],
+        ["10:21 elder. @14", "read"],
+        ["10:23 Ul, @5", "read"],
+        ["10:23 Uz, @3", "read"],
+        ["10:26 Jarach, @12", "read"],
+        ["10:27 Aibel, @3", "read"],
+        ["10:27 Odorrha, @1", "read"],
+        ["10:29 Evila, @3", "read"]
+      ]
+    },
+    "11": {
+      "gaps": 0,
+      "model": 27,
+      "placePairs": [
+        ["11:2 they lived @14", "read"],
+        ["11:4 top @10", "read"],
+        ["11:6 they have begun @12", "read"],
+        ["11:6 undertaken @23", "read"],
+        ["11:7 understand @10", "read"],
+        ["11:9 languages @12", "read"],
+        ["11:10 generations @3", "read"],
+        ["11:26 Arrhan. @14", "read"],
+        ["11:27 Arrhan @17", "read"],
+        ["11:27 Arrhan; @15", "read"],
+        ["11:27 generations @3", "read"],
+        ["11:29 Arrhan, @19", "read"],
+        ["11:29 wives, @6", "read"],
+        ["11:31 Arrhan, @12", "read"],
+        ["11:31 he lived @45", "read"]
+      ]
+    },
     "12": {
       "gaps": 0,
       "model": 2,
@@ -1048,6 +1282,30 @@
         ["37:8:indeed", "added-37-39"],
         ["37:8:more", "added-37-39"],
         ["37:24:empty", "added-37-39"]
+      ],
+      "placePairs": [
+        ["37:2 Balla, @22", "read"],
+        ["37:2 generations @3", "read"],
+        ["37:4 anything @23", "read"],
+        ["37:7 I thought @0", "read"],
+        ["37:7 field, @7", "read"],
+        ["37:11 observed @10", "read"],
+        ["37:14 Go @4", "read"],
+        ["37:15 field; @7", "read"],
+        ["37:17 Let us go @11", "read"],
+        ["37:17 They have departed @5", "read"],
+        ["37:21 kill @12", "read"],
+        ["37:22 lay @21", "read"],
+        ["37:22 wilderness, @17", "read"],
+        ["37:25 resin, @23", "read"],
+        ["37:27 let us sell @1", "read"],
+        ["37:28 lifted @11", "read"],
+        ["37:28 sold @18", "read"],
+        ["37:28 they drew @9", "read"],
+        ["37:31 coat @12", "read"],
+        ["37:31 coat @3", "read"],
+        ["37:31 they killed @6", "read"],
+        ["37:33 he recognized @1", "read"]
       ]
     },
     "38": {
@@ -1056,6 +1314,26 @@
       "leftovers": [
         ["38:9:wife", "added-37-39"],
         ["38:17:well", "added-37-39"]
+      ],
+      "placePairs": [
+        ["38:1 Iras. @21", "read"],
+        ["38:1 Odollam, @18", "read"],
+        ["38:2 Sava; @9", "read"],
+        ["38:12 Iras @22", "read"],
+        ["38:13 told @1", "read"],
+        ["38:14 she put @8", "read"],
+        ["38:14 veil, @9", "read"],
+        ["38:17 flock; @10", "read"],
+        ["38:18 bracelet, @16", "read"],
+        ["38:19 she arose @1", "read"],
+        ["38:19 veil @6", "read"],
+        ["38:20 pledge @16", "read"],
+        ["38:21 wayside? @18", "read"],
+        ["38:22 he returned @1", "read"],
+        ["38:23 ridiculed; @8", "read"],
+        ["38:25 See @21", "read"],
+        ["38:25 bracelet @27", "read"],
+        ["38:28 first. @24", "read"]
       ]
     },
     "39": {
@@ -1063,9 +1341,44 @@
       "model": 1,
       "leftovers": [
         ["39:12:hands", "added-37-39"]
+      ],
+      "placePairs": [
+        ["39:6 handsome @25", "read"],
+        ["39:6 he committed @1", "read"],
+        ["39:7 Lie @20", "read"],
+        ["39:8 nothing @19", "read"],
+        ["39:10 she talked @2", "read"],
+        ["39:12 Lie @7", "read"],
+        ["39:12 he fled, @15", "read"],
+        ["39:13 fled, @14", "read"],
+        ["39:14 Lie @22", "read"],
+        ["39:17 will lie @24", "read"],
+        ["39:20 kept, @20", "read"],
+        ["39:20 prison, @10", "read"],
+        ["39:20 prison. @24", "read"]
       ]
     },
-    "40": { "gaps": 0, "model": 0 },
+    "40": {
+      "gaps": 0,
+      "model": 0,
+      "placePairs": [
+        ["40:10 stems; @5", "read"],
+        ["40:12 interpretation @6", "read"],
+        ["40:12 stems @10", "read"],
+        ["40:13 cupbearer. @33", "read"],
+        ["40:15 nothing, @10", "read"],
+        ["40:15 they have cast @12", "read"],
+        ["40:17 air @21", "read"],
+        ["40:17 basket @26", "read"],
+        ["40:18 baskets @11", "read"],
+        ["40:18 interpretation @7", "read"],
+        ["40:19 tree, @14", "read"],
+        ["40:20 banquet @13", "read"],
+        ["40:20 cupbearer @23", "read"],
+        ["40:20 office @21", "read"],
+        ["40:20 office @26", "read"]
+      ]
+    },
     "41": {
       "gaps": 0,
       "model": 5,
@@ -1075,6 +1388,30 @@
         ["41:27:seven", "conflated-40-42"],
         ["41:27:years", "conflated-40-42"],
         ["41:52:said", "added-40-42"]
+      ],
+      "placePairs": [
+        ["41:1 He thought @9", "read"],
+        ["41:2 sedge. @20", "read"],
+        ["41:3 bank @23", "read"],
+        ["41:5 again. @3", "read"],
+        ["41:12 he interpreted @14", "read"],
+        ["41:13 he interpreted @3", "read"],
+        ["41:14 prison, @11", "read"],
+        ["41:17 bank @14", "read"],
+        ["41:18 sedge. @19", "read"],
+        ["41:23 close @8", "read"],
+        ["41:28 I have told @4", "read"],
+        ["41:30 plenty @10", "read"],
+        ["41:30 they shall forget @8", "read"],
+        ["41:32 accomplish @22", "read"],
+        ["41:34 plenty. @21", "read"],
+        ["41:41 I set @6", "read"],
+        ["41:45 Petephres, @13", "read"],
+        ["41:46 presence @15", "read"],
+        ["41:48 fields @25", "read"],
+        ["41:48 plenty @12", "read"],
+        ["41:50 Petephres, @19", "read"],
+        ["41:55 Go @21", "read"]
       ]
     },
     "42": {
@@ -1082,6 +1419,25 @@
       "model": 1,
       "leftovers": [
         ["42:4:jacob", "added-40-42"]
+      ],
+      "placePairs": [
+        ["42:3 brethren @3", "read"],
+        ["42:4 brethren; @10", "read"],
+        ["42:6 brethren @16", "read"],
+        ["42:9 marks @15", "read"],
+        ["42:12 marks @6", "read"],
+        ["42:21 anguish @19", "read"],
+        ["42:22 required. @22", "read"],
+        ["42:22 you⌃ heard @15", "read"],
+        ["42:23 interpreter @9", "read"],
+        ["42:27 bundle @15", "read"],
+        ["42:27 sack. @25", "read"],
+        ["42:30 spies @16", "read"],
+        ["42:32 youngest @13", "read"],
+        ["42:35 bundles @23", "read"],
+        ["42:38 afflicted @22", "read"],
+        ["42:38 dead, @14", "read"],
+        ["42:38 you⌃ go, @28", "read"]
       ]
     },
     "43": {
@@ -1092,12 +1448,66 @@
         ["43:3:lord", "added-43-45"],
         ["43:6:inasmuch", "added-43-45"],
         ["43:32:bread", "added-43-45"]
+      ],
+      "placePairs": [
+        ["43:1 prevailed @3", "read"],
+        ["43:2 they had brought @8", "read"],
+        ["43:2 they had finished @3", "read"],
+        ["43:5 go: @10", "read"],
+        ["43:7 we answered @24", "read"],
+        ["43:8 go, @15", "read"],
+        ["43:8 store. @27", "read"],
+        ["43:9 you require @7", "read"],
+        ["43:11 frankincense, @32", "read"],
+        ["43:11 gum @28", "read"],
+        ["43:11 stacte, @34", "read"],
+        ["43:11 turpentine, @36", "read"],
+        ["43:14 bereaved, @24", "read"],
+        ["43:14 bereaved. @25", "read"],
+        ["43:16 beasts @27", "read"],
+        ["43:16 he said @13", "read"],
+        ["43:16 kill @26", "read"],
+        ["43:18 servants, @34", "read"],
+        ["43:20 Sir; @2", "read"],
+        ["43:21 hands. @30", "read"],
+        ["43:21 sacks, @10", "read"],
+        ["43:21 unlade, @6", "read"],
+        ["43:22 sacks. @16", "read"],
+        ["43:23 afraid; @8", "read"],
+        ["43:24 he brought @1", "read"],
+        ["43:29 mercy @31", "read"],
+        ["43:29 son. @33", "read"],
+        ["43:30 chamber, @19", "read"]
       ]
     },
     "44": {
       "gaps": 0,
       "model": 0,
-      "leftovers": []
+      "leftovers": [],
+      "placePairs": [
+        ["44:1 Fill @10", "read"],
+        ["44:1 put @21", "read"],
+        ["44:1 they can @18", "read"],
+        ["44:2 sack @9", "read"],
+        ["44:4 you shall overtake @23", "read"],
+        ["44:9 servants @14", "read"],
+        ["44:10 servant, @20", "read"],
+        ["44:13 laid @6", "read"],
+        ["44:16 revealed @16", "read"],
+        ["44:17 servant; @20", "read"],
+        ["44:19 Sir, @0", "read"],
+        ["44:20 dead, @17", "read"],
+        ["44:24 we reported @11", "read"],
+        ["44:28 until @14", "read"],
+        ["44:29 grave. @23", "read"],
+        ["44:31 grave. @29", "read"],
+        ["44:31 he will die, @12", "read"],
+        ["44:31 sorrow @27", "read"],
+        ["44:33 brethren. @17", "read"],
+        ["44:33 domestic @8", "read"],
+        ["44:34 being @9", "read"],
+        ["44:34 will befall @18", "read"]
+      ]
     },
     "45": {
       "gaps": 0,
@@ -1110,6 +1520,22 @@
         ["45:4:near", "hebrew-only-45"],
         ["45:4:near", "hebrew-only-45"],
         ["45:4:said", "hebrew-only-45"]
+      ],
+      "placePairs": [
+        ["45:1 Dismiss @11", "read"],
+        ["45:2 he uttered @1", "read"],
+        ["45:4 sold @9", "read"],
+        ["45:5 you⌃ sold @9", "read"],
+        ["45:6 mowing. @19", "read"],
+        ["45:14 wept @9", "read"],
+        ["45:19 wives; @15", "read"],
+        ["45:20 property, @7", "read"],
+        ["45:20 regard @4", "read"],
+        ["45:21 children @4", "read"],
+        ["45:21 journey. @24", "read"],
+        ["45:23 journey. @26", "read"],
+        ["45:24 they went; @6", "read"],
+        ["45:26 ruler @12", "read"]
       ]
     },
     "46": {
@@ -1120,6 +1546,28 @@
         ["46:7:daughters", "added-46-48"],
         ["46:8:father", "added-46-48"],
         ["46:27:joseph", "added-46-48"]
+      ],
+      "placePairs": [
+        ["46:5 baggage, @18", "read"],
+        ["46:9 Asron, @6", "read"],
+        ["46:10 Achin, @9", "read"],
+        ["46:10 Saul, @13", "read"],
+        ["46:12 Esron, @24", "read"],
+        ["46:13 Asum, @7", "read"],
+        ["46:14 Achoel. @7", "read"],
+        ["46:14 Allon, @5", "read"],
+        ["46:15 Lea, @2", "read"],
+        ["46:16 Angis, @5", "read"],
+        ["46:20 Petephres, @12", "read"],
+        ["46:21 Anchis, @16", "read"],
+        ["46:21 Bochor, @5", "read"],
+        ["46:23 Asom. @3", "read"],
+        ["46:24 Asiel, @3", "read"],
+        ["46:25 Balla, @2", "read"],
+        ["46:28 Ramesses. @15", "read"],
+        ["46:31 tell @8", "read"],
+        ["46:32 cattle, @11", "read"],
+        ["46:32 kine, @14", "read"]
       ]
     },
     "47": {
@@ -1128,6 +1576,35 @@
       "leftovers": [
         ["47:18:destitute", "added-46-48"],
         ["47:18:indeed", "added-46-48"]
+      ],
+      "placePairs": [
+        ["47:1 brethren, @11", "read"],
+        ["47:1 cattle, @14", "read"],
+        ["47:1 told @3", "read"],
+        ["47:3 brethren @4", "read"],
+        ["47:4 sojourn @4", "read"],
+        ["47:5 cattle. @23", "read"],
+        ["47:5 overseers @20", "read"],
+        ["47:9 attained @29", "read"],
+        ["47:9 few @17", "read"],
+        ["47:9 they sojourned. @42", "read"],
+        ["47:10 departed @5", "read"],
+        ["47:11 Ramesses, @22", "read"],
+        ["47:11 best @18", "read"],
+        ["47:12 brethren, @8", "read"],
+        ["47:17 cattle @3", "read"],
+        ["47:17 oxen, @21", "read"],
+        ["47:18 possessions, @32", "read"],
+        ["47:19 servants @24", "read"],
+        ["47:21 extremity @9", "read"],
+        ["47:21 one @8", "read"],
+        ["47:21 other, @13", "read"],
+        ["47:21 servants, @6", "read"],
+        ["47:22 portion @21", "read"],
+        ["47:23 I have bought @7", "read"],
+        ["47:25 servants @12", "read"],
+        ["47:29 put @20", "read"],
+        ["47:29 shall execute @29", "read"]
       ]
     },
     "48": {
@@ -1136,6 +1613,19 @@
       "leftovers": [
         ["48:5:land", "added-46-48"],
         ["48:11:seeing", "added-46-48"]
+      ],
+      "placePairs": [
+        ["48:1 ill; @13", "read"],
+        ["48:1 things, @4", "read"],
+        ["48:4 multitudes @13", "read"],
+        ["48:6 brethren; @14", "read"],
+        ["48:7 Chabratha @21", "read"],
+        ["48:14 laid @7", "read"],
+        ["48:19 I know @5", "read"],
+        ["48:19 I know @7", "read"],
+        ["48:19 son, @6", "read"],
+        ["48:21 restore @15", "read"],
+        ["48:22 Amorites @14", "read"]
       ]
     },
     "49": {
@@ -1143,6 +1633,23 @@
       "model": 1,
       "leftovers": [
         ["49:1:yourselves", "added-49-50"]
+      ],
+      "placePairs": [
+        ["49:1 tell @11", "read"],
+        ["49:10 prince @6", "read"],
+        ["49:13 haven @6", "read"],
+        ["49:13 shall extend @9", "read"],
+        ["49:14 inheritances. @8", "read"],
+        ["49:15 fertile, @10", "read"],
+        ["49:19 shall plunder @6", "read"],
+        ["49:20 princes. @9", "read"],
+        ["49:20 shall yield @7", "read"],
+        ["49:25 possessing @16", "read"],
+        ["49:29 Chettite, @25", "read"],
+        ["49:30 Chettite, @19", "read"],
+        ["49:31 Lea; @18", "read"],
+        ["49:32 portion @1", "read"],
+        ["49:33 gathered @17", "read"]
       ]
     },
     "50": {
@@ -1154,6 +1661,18 @@
         ["50:15:take", "added-49-50"],
         ["50:20:matter", "added-49-50"],
         ["50:26:aged", "added-49-50"]
+      ],
+      "placePairs": [
+        ["50:2 embalm @8", "read"],
+        ["50:3 embalming @11", "read"],
+        ["50:7 servants @13", "read"],
+        ["50:8 oxen @25", "read"],
+        ["50:13 Chettite, @28", "read"],
+        ["50:15 brethren @3", "read"],
+        ["50:17 pardon @17", "read"],
+        ["50:23 sides @16", "read"],
+        ["50:24 will bring @16", "read"],
+        ["50:25 you⌃ shall carry @16", "read"]
       ]
     }
   }
