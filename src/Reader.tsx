@@ -532,6 +532,9 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   // speaking bar's slot or the Turn pages line above it. No bar of the tutor's sits under them any more (the Talk bar is gone, mw-5r3p30.882), licensed or not.
   const barUp = useBarShown();
   const placeShown = chapter && !failed && !viewUnit;
+  // the place line is drawn once the reading mode is known. While it is, or the speaking bar is up, that row stands on the floor under the box, so the dock above keeps none of its own (mw-fnvjof.17.317.18)
+  const placeDrawn = Boolean(placeShown) && readingMode !== undefined;
+  const dockFloor = !placeDrawn && !barUp;
   const percentLine = !paging && immersive && placeShown;
   const passages = useMemo(() => (chapter ? passagesOf(chapter.verses) : []), [chapter]);
   const blocks = useMemo(() => (chapter && layout ? blocksOf(chapter.verses, layout) : []), [chapter, layout]);
@@ -913,6 +916,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         <Dock
           split={split}
           footRef={footRef}
+          floor={dockFloor}
           bodyRef={setDockBody}
           title={dockTimeline ? timeline.title : dockTitle}
           onTitle={() => setChoosing(true)}
@@ -955,11 +959,11 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         </Dock>
       ) : null}
       </div>
-      {paging && placeShown ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} pull={dockPull} /> : null}
+      {placeDrawn && paging ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} pull={dockPull} /> : null}
       {/* Scroll: the one line is at the foot in every mode (mw-5r3p30.1247, his words: "I should see the chapter at the bottom regardless of whether it's immersive or not"): the Immersive reader
           Off or On, the bars up or away, the split open or not (mw-5r3p30.1028 had it Off always, and On only with the bars away). It is one row that stays where it is as the bars come and go,
           so the text's box is never a row taller or shorter for a moment (mw-5r3p30.472), and a spec finds one line, not two sliding past each other. */}
-      {readingMode !== undefined && !paging && placeShown ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} pull={dockPull} /> : null}
+      {placeDrawn && !paging ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} pull={dockPull} /> : null}
       <BarSlot level={1} inset />
       {chapter && !failed && !viewUnit ? <LicenceTip /> : null}
       {ai && talkScope && talkAbout !== undefined ? (

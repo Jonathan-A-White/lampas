@@ -31,7 +31,7 @@ export interface Split {
   axis: Axis;
   /** the Reader's box: the element holding the passage and the dock */
   setBox(el: HTMLElement | null): void;
-  /** the dock's foot, whose height is the room the phone's bar keeps clear (--lp-bar-inset) */
+  /** the dock's foot, whose height is the room the phone's bar keeps clear (--lp-bar-inset; 0 while a row under the box keeps it, Dock's `floor`) */
   setFoot(el: HTMLElement | null): void;
   /** the dock's length along the box's axis in px, as it is drawn now (null until the box has been measured) */
   size: number | null;

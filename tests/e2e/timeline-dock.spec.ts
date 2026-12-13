@@ -377,17 +377,26 @@ test('the dock pulled to its smallest keeps the least strip: the name, one lane 
   await shot(page, 'timeline-dock-small');
 });
 
-test('in the installed app at Half the strip takes all the room under the handle row, and the credit and the link are one scroll down', async ({ page }) => {
-  // the installed app keeps 48 px clear at the dock's foot for the phone's bar (src/layout/barFloor.ts) and the Reader's own foot is 70 px there, so at 390x844 the room under the
-  // handle row at Half is 250 px (the dock's 1 px top border and a 249 px body), not the 282 of docs/timeline-design.md 'Layout': four lanes, until he pulls the dock taller
+test("in the installed app at Half the phone's bar is kept clear once, under the place line: the dock keeps no foot of its own, the strip has its five lanes, and the credit and the link are one scroll down", async ({ page }) => {
+  // the installed app keeps 48 px clear at the foot of the screen for the phone's bar (src/layout/barFloor.ts). The place line under the Reader's box stands on that floor (its row is 70 px at
+  // 390x844), so the dock above it keeps none of its own (mw-fnvjof.17.317.18: it kept 48 px too, the bar cleared twice, and the room under the handle row at Half was 250 px, four lanes):
+  // all of Half under the row is the body's, the 282 of docs/timeline-design.md 'Layout' and more
   await asInstalledApp(page);
   await openDocked(page);
   const body = page.locator('[data-dock-body]');
   const room = (await body.evaluate((el) => el.clientHeight)) + 1;
-  expect(room).toBe(250);
-  expect((await strip(page).boundingBox())!.height).toBe(room);
-  const dealt = (await stands(page)).deal;
-  expect(dealt.events + dealt.people).toBe(4);
+  expect(room).toBeGreaterThanOrEqual(STRIP_FULL);
+  const at = (await dock(page).boundingBox())!;
+  expect(Math.abs(room - (at.height - HANDLE_ROW))).toBeLessThanOrEqual(1);
+  // once: the body ends where the dock ends, the dock where the place line begins, and the line's 48 px of floor reach the foot of the screen
+  const inside = (await body.boundingBox())!;
+  expect(Math.abs(inside.y + inside.height - (at.y + at.height))).toBeLessThanOrEqual(1);
+  const place = (await page.locator('[data-place-line]').boundingBox())!;
+  expect(Math.abs(at.y + at.height - place.y)).toBeLessThanOrEqual(2);
+  expect(place.height).toBeGreaterThanOrEqual(48 + 20);
+  expect(place.y + place.height).toBe(844);
+  expect((await strip(page).boundingBox())!.height).toBe(STRIP_FULL);
+  expect((await stands(page)).deal).toEqual({ events: 2, people: 3 });
   await expect(strip(page).getByRole('button', { name: /^Prophecies of Isaiah, about 759 to 697 BC$/ })).toBeVisible();
   await body.evaluate((el) => el.scrollTo(0, el.scrollHeight));
   await expect(page.locator('[data-timeline-credit]')).toBeInViewport({ ratio: 1 });
