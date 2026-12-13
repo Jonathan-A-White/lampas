@@ -180,6 +180,8 @@ interface Beside {
 let beside: Beside | null = null;
 /** counts the words said beside a reading, so the events of one cut off by the next do nothing */
 let besideEpoch = 0;
+/** Counts the words asked of speakText: one that waits at the gate for the car's microphone (setWordGate) is dropped when another is asked or the speech is stopped. */
+let wordWaits = 0;
 const besideListeners = new Set<() => void>();
 
 function setBeside(next: Beside | null): void {
@@ -208,11 +210,13 @@ function stopBeside(): void {
 
 /** Stops a word said beside a reading, and nothing else. */
 export function stopWordSaid(): void {
+  wordWaits++;
   if (beside) stopBeside();
 }
 
 /** Stops whatever is being said: a word said beside a reading (the reading stays paused where it was), else the reading or word the package holds. */
 export function stopSpeaking(): void {
+  wordWaits++;
   if (beside) stopBeside();
   else stopEngine();
 }
@@ -334,13 +338,39 @@ export function speakText(written: string, key: string, options: { onEnd?: () =>
   slow = options.slowly ?? false;
   forced = options.language ? langOf(options.language) : null;
   // anything that is not a reading, said while a reading is under way (playing or paused), interrupts it instead of replacing it
-  if (key !== READ_KEY && getSpeech().key === READ_KEY) return speakBeside(synth, text, key, options.onEnd);
-  if (beside) {
-    besideEpoch++;
-    setBeside(null);
+  if (key !== READ_KEY && getSpeech().key === READ_KEY) {
+    wordWaits++;
+    return speakBeside(synth, text, key, options.onEnd);
   }
-  engineSpeak(text, { key, lang: LANGUAGES[0].lang, onEnd: options.onEnd });
+  const say = (): void => {
+    if (beside) {
+      besideEpoch++;
+      setBeside(null);
+    }
+    engineSpeak(text, { key, lang: LANGUAGES[0].lang, onEnd: options.onEnd });
+  };
+  // a word the phone's voice says may have to wait (Hands-free on the car's microphone lets go of it first, mw-fnvjof.17.443): the choices made above are put back as it is said
+  const slowly = slow;
+  const language = forced;
+  const mine = ++wordWaits;
+  const waits =
+    key !== READ_KEY &&
+    wordGate?.(() => {
+      if (mine !== wordWaits) return;
+      slow = slowly;
+      forced = language;
+      say();
+    });
+  if (!waits) say();
   return true;
+}
+
+let wordGate: ((go: () => void) => boolean) | null = null;
+
+/** Hands-free (src/handsFree/session.ts) takes the word's start: with a recorded reading in hand on the car's microphone the word is handed to `go` once the microphone is shut (it calls `go` and
+ * returns true), otherwise it returns false and the word is said at once. */
+export function setWordGate(gate: ((go: () => void) => boolean) | null): void {
+  wordGate = gate;
 }
 
 /** Says `text` beside the reading the package holds: the reading is paused (or already is) and keeps its sentence, the text goes to the phone itself.

@@ -19,6 +19,8 @@
 // and David stopped 111 to 185 ms before a span's end (mw-ar5k42b.23, carrySpeed).
 // Whether he wants it is his Bible voice setting (wantsRecording(), mw-82lb97i.6); recordingFor() is the rule a tap decides by, with no wait.
 // Before the phone's voice reads, the element is let go (releaseRecording, mw-fnvjof.17.437): paused, its src taken off and emptied, so no player of the page holds the phone's audio.
+// A word said while the reading is held (parkRecording, mw-fnvjof.17.443) lets the element go the same way but keeps the reading's place: the second it was paused at is remembered and
+// the next play (or seek) puts the src back there.
 import type { Chapter } from '../data/chapter';
 import { chapterTimingsNow, spanOf, verseAt, type ChapterTimings } from '../data/audioTimings';
 import { bibleVoiceSetting, type BibleVoice } from '../settings/definitions/bibleVoice';
@@ -133,6 +135,8 @@ let lastVerse: number | null = null;
 let pendingStart: number | null = null;
 /** the src the element was given (without the media fragment): the chapter's recording that is loaded */
 let loadedAudio: string | null = null;
+/** The element was let go for a word said beside the reading (parkRecording): the second it was paused at, to put its src back at; null when it is not parked. */
+let parkedAt: number | null = null;
 /** the reading began at the chapter's beginning (a chapter, a book or the Bible, from its first verse; a chapter a reading goes on into): its first verse is played from
  * second 0, the narrator's announcement ('Audio Bible, John chapter one') included. A verse, a pericope or a reading from the middle of a chapter has none (mw-82lb97i.28). */
 let withTitle = true;
@@ -281,6 +285,7 @@ function fail(): void {
 
 /** Pauses the element and drops the listener: nothing more is told. */
 function halt(): void {
+  parkedAt = null;
   wantPlaying = false;
   playToken++;
   listener = null;
@@ -369,6 +374,7 @@ export const recordingElement = (): HTMLAudioElement | null => element;
 /** Plays the element now: from a tap, nothing may be awaited before this. A refusal, or no 'playing' in time, is a failure. */
 function play(): void {
   const el = audio();
+  unpark(el);
   wantPlaying = true;
   const mine = ++playToken;
   el.playbackRate = rate;
@@ -435,6 +441,12 @@ export function seekToVerse(n: number): boolean {
   const start = startOf(timings, n, withTitle);
   if (start === null) return false;
   pendingStart = start;
+  // a parked element has no src to seek: the place it goes back to moves
+  if (parkedAt !== null) {
+    parkedAt = start;
+    lastVerse = n;
+    return true;
+  }
   element.currentTime = start;
   lastVerse = n;
   holdStill();
@@ -452,6 +464,30 @@ export function pauseRecording(): void {
   mute(false);
   element.pause();
   holdStill();
+}
+
+/** Lets go of the element for a word the phone's voice says beside the reading (mw-fnvjof.17.443), keeping the reading's place: held at its second, then paused, its src taken off and emptied
+ * (releaseRecording's why: a paused element that still has its src keeps its player, session and audio focus, and the phone's voice may be silent on his car's Bluetooth). The next play
+ * (resumeRecording) and seek put the src back at that second. Nothing when no recording is loaded or it is parked already. */
+export function parkRecording(): void {
+  if (!element || !listener || parkedAt !== null || element.getAttribute('src') === null) return;
+  pauseRecording();
+  parkedAt = element.currentTime;
+  element.removeAttribute('src');
+  element.load();
+  pendingStart = null;
+  holdStill();
+}
+
+/** Puts the src back where a parked element was let go: the next play starts from that second (silent until its seek has landed, as a cold element is). */
+function unpark(el: HTMLAudioElement): void {
+  if (parkedAt === null) return;
+  const at = parkedAt;
+  parkedAt = null;
+  if (loadedAudio === null) return;
+  pendingStart = at;
+  el.src = at > 0 ? `${loadedAudio}#t=${at}` : loadedAudio;
+  el.currentTime = at;
 }
 
 /** Plays on from the second it was paused at. */
