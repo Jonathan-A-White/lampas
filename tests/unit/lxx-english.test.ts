@@ -546,7 +546,9 @@ describe("LXX2012's Amos 6 and Judges 5 stand at the Greek verses their text is"
   it("weaves 'I will raise up against you a nation' at the Greek Amos 6:14, nothing unplaced and no verse of the six left without English", () => {
     const { byGreek, placedAt } = woven('amo');
     const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
-    expect(text('amo 6:10')).toMatch(/^But a remnant shall be left behind.* And he shall say, No one else\./);
+    // mw-u2w5klk.853: 'But a remnant shall be left behind,' is the end of Swete's 6:9 (LXX2012_SPLITS), so the Greek 6:10 begins with the next words
+    expect(text('amo 6:9')).toMatch(/But a remnant shall be left behind,$/);
+    expect(text('amo 6:10')).toMatch(/^and their relations shall take them.* And he shall say, No one else\./);
     expect(text('amo 6:11')).toMatch(/^For, behold, the Lord commands, and he will strike the great house/);
     expect(text('amo 6:12')).toMatch(/^Will horses run upon rocks\?/);
     expect(text('amo 6:13')).toMatch(/^you⌃ who rejoice at vanity/);
