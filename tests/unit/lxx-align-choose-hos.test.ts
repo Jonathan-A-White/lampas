@@ -49,12 +49,13 @@ describe('the model pass files of Hosea', () => {
 
 describe('the sidecar of Hosea 6 (story mw-u2w5klk.349.200)', () => {
   // Brenton's 6:3 ends 'and shall know him:' and his 6:10 ends 'in the house of Israel.', the first words of the Greek 6:3 and 6:10: LXX2012_SPLITS stands them there, so they are no leftover
-  it('leaves only 6:8 "despised" as a leftover: "know" of 6:2 and "house" and "israel" of 6:9 stand at the Greek that renders them', () => {
+  it('leaves no leftover in chapter 6: "know" of 6:2, "house" and "israel" of 6:9 and "despised" of 6:8 stand at the Greek that renders them (mw-u2w5klk.852)', () => {
     const leftovers = readExpect('hos')!.chapters['6'].leftovers!.map(([key]) => key);
     expect(leftovers).not.toContain('6:2:know');
     expect(leftovers).not.toContain('6:9:house');
     expect(leftovers).not.toContain('6:9:israel');
-    expect(leftovers).toEqual(['6:8:despised']);
+    expect(leftovers).not.toContain('6:8:despised');
+    expect(leftovers).toEqual([]);
   });
 });
 

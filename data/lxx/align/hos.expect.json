@@ -17,10 +17,8 @@
     },
     "6": {
       "gaps": 0,
-      "model": 1,
-      "leftovers": [
-        ["6:8:despised", "'despised me' renders κατεφρόνησέν μου, the end of the Greek 6:7, which Brenton's English puts in his 6:8."]
-      ]
+      "model": 0,
+      "leftovers": []
     }
   }
 }

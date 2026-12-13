@@ -815,6 +815,47 @@ describe.skipIf(!lxxRawData().run)("Genesis's verse edges stand at the Greek ver
   });
 });
 
+// mw-u2w5klk.852: the verse edges of Hosea 6, Job 3 and 11 and Micah 2 and 7 (folds of mw-u2w5klk.349.201, .229, .203 and .204), each read against Swete's verses: Brenton's English at a verse's edge or middle renders the
+// neighbouring Greek verse, so a row of LXX2012_SPLITS stands it there and the sidecar names it as no leftover.
+const EDGES_852: ReadonlyArray<{ usfm: string; words: string; greek: string; kind: 'head' | 'tail' | 'mid'; at?: 'end' | 'start' }> = [
+  { usfm: 'hos 6:9', kind: 'head', words: 'there', greek: 'hos 6:7' },
+  { usfm: 'hos 6:9', kind: 'mid', at: 'end', words: 'despised me,', greek: 'hos 6:7' },
+  { usfm: 'job 3:6', kind: 'head', words: 'let that day', greek: 'job 3:5' },
+  { usfm: 'job 3:6', kind: 'mid', at: 'end', words: 'be cursed,', greek: 'job 3:5' },
+  { usfm: 'job 11:2', kind: 'tail', words: 'blessed is the short lived offspring of woman.', greek: 'job 11:3' },
+  { usfm: 'mic 2:6', kind: 'mid', at: 'end', words: 'in the assembly of the Lord,', greek: 'mic 2:5' },
+  { usfm: 'mic 2:12', kind: 'tail', words: 'through the breach made before them:', greek: 'mic 2:13' },
+  { usfm: 'mic 7:4', kind: 'head', words: 'therefore I will take away their goods', greek: 'mic 7:3' },
+];
+
+describe.skipIf(!lxxRawData().run)('the verse edges of Hosea 6, Job 3 and 11 and Micah 2 and 7 stand at the Greek verse they render (mw-u2w5klk.852)', () => {
+  const real = lxxRawData();
+  const byGreekOf = new Map<string, ReturnType<typeof englishByGreekVerse>['byGreek']>();
+  beforeAll(() => {
+    for (const code of ['hos', 'job', 'mic']) {
+      const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, code)!, 'utf8'));
+      byGreekOf.set(code, englishByGreekVerse(book, buildMaps([])).byGreek);
+    }
+  });
+  for (const edge of EDGES_852) {
+    it(`${edge.usfm}: "${edge.words}" stands at ${edge.greek}, and LXX2012_SPLITS has its ${edge.kind} row`, () => {
+      const there = (byGreekOf.get(edge.usfm.slice(0, 3))!.get(edge.greek) ?? []).map((seg) => seg.text);
+      expect(there, `${edge.usfm} -> ${edge.greek}`).toContain(edge.words);
+      const row = LXX2012_SPLITS.find((s) => s.usfm === edge.usfm && s[edge.kind] === edge.words);
+      expect(row, `${edge.usfm} has a ${edge.kind} row in LXX2012_SPLITS`).toMatchObject({ greek: edge.greek });
+      if (edge.at) expect(row?.at).toBe(edge.at);
+    });
+  }
+  it("stands Hosea 6:9's 'there' and 'despised me,' after the English of the Greek 6:7, and Job 3:6's 'let that day' and 'be cursed,' after that of the Greek 3:5", () => {
+    const text = (code: string, ref: string): string => (byGreekOf.get(code)!.get(ref) ?? []).map((s) => s.text).join(' | ');
+    // buildMaps([]) is the identity (Brenton's 6:7 is the Greek 6:7 here; the real map puts his 6:8 'But they are as a man transgressing a covenant:' there): what is proved is the two edges end that verse's English, in this order
+    expect(text('hos', 'hos 6:7')).toMatch(/ \| there \| despised me,$/);
+    expect(text('job', 'job 3:5')).toMatch(/come upon it; \| let that day \| be cursed,$/);
+    expect(text('job', 'job 3:6')).toMatch(/^and night let darkness carry them away;/);
+    expect(text('job', 'job 11:3')).toBe('blessed is the short lived offspring of woman. | Be not a speaker of many words; for is there none to answer you?');
+  });
+});
+
 // mw-u2w5klk.546: the table's English cell `Exo.37:24-28.0` is a range that ends at a sub-verse (the verse itself, `.0`); PIECE did not read it, so the row was dropped and the English 37:24-27 mapped to themselves.
 // Swete's Greek 38:17 holds the Greek 38:17.8-12 these verses render.
 describe('a range that ends at a sub-verse (Exo.37:24-28.0, mw-u2w5klk.546)', () => {

@@ -47,9 +47,10 @@ describe('the model pass files of Micah', () => {
     }
   });
 
-  it("has no leftover but the English whose Greek stands in the next or the previous verse: 'assembly' and 'Lord' of 2:6, 'breach' and 'made' of 2:12, 'away', 'goods', 'take' and 'therefore' of 7:4", () => {
+  // mw-u2w5klk.852: Brenton's 2:6 'in the assembly of the Lord,' (mid), 2:12 'through the breach made before them:' (tail) and 7:4 'therefore I will take away their goods' (head) stand at the Greek verse they render (LXX2012_SPLITS)
+  it("has no leftover: the English whose Greek stands in the next or the previous verse ('assembly' and 'Lord' of 2:6, 'breach' and 'made' of 2:12, 'away', 'goods', 'take' and 'therefore' of 7:4) stands at that verse", () => {
     const keys = Object.entries(readExpect('mic')!.chapters).flatMap(([, c]) => (c.leftovers ?? []).map(([key]) => key));
-    expect(keys).toEqual(['2:6:assembly', '2:6:lord', '2:12:breach', '2:12:made', '7:4:away', '7:4:goods', '7:4:take', '7:4:therefore']);
+    expect(keys).toEqual([]);
   });
 });
 

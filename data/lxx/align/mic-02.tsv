@@ -40,8 +40,9 @@ Mic.2:4	15	have been	-		0.80
 Mic.2:5	1	Therefore you shall have	1		0.80
 Mic.2:5	2	one	-		0.80
 Mic.2:5	3	cast a line	5,6		0.80
+Mic.2:5	4	the	-		0.80
+Mic.2:5	5	of the	-		0.80
 Mic.2:6	1	with	-		0.80
-Mic.2:6	2	in the assembly of the Lord,	-		0.80
 Mic.2:6	2	neither let any	3		0.80
 Mic.2:6	3	for	5		0.80
 Mic.2:6	4	things;	-		0.80
@@ -90,21 +91,20 @@ Mic.2:11	8	pass, that	-		0.80
 Mic.2:11	9	of	-		0.80
 Mic.2:11	10	of	17		0.80
 Mic.2:12	1	shall be completely	-		0.80
-Mic.2:12	2	his people:	-		0.80
-Mic.2:12	2	I will surely receive	5,6		0.80
-Mic.2:12	3	of	9		0.80
-Mic.2:12	4	I will cause	-		0.80
-Mic.2:12	5	a	-		0.80
-Mic.2:12	6	the	-		0.80
-Mic.2:12	7	of	-		0.80
-Mic.2:12	8	shall rush forth	28		0.80
-Mic.2:12	9	among	-		0.80
-Mic.2:12	10	through the breach made before them:	-		0.80
-Mic.2:13	1	have broken	-		0.80
-Mic.2:13	2	the	-		0.80
-Mic.2:13	3	gone	-		0.80
-Mic.2:13	4	has	-		0.80
-Mic.2:13	5	out	-		0.80
+Mic.2:12	2	his	-		0.80
+Mic.2:12	3	I will	-		0.80
+Mic.2:12	4	remnant of	-		0.80
+Mic.2:12	5	I will cause	-		0.80
+Mic.2:12	6	a	-		0.80
+Mic.2:12	7	the	-		0.80
+Mic.2:12	8	of	-		0.80
+Mic.2:12	9	shall rush forth	28		0.80
+Mic.2:12	10	among	-		0.80
+Mic.2:13	1	made	-		0.80
+Mic.2:13	2	them:	-		0.80
+Mic.2:13	3	have broken	-		0.80
+Mic.2:13	4	the	-		0.80
+Mic.2:13	5	has gone out	-		0.80
 Mic.2:13	6	shall	-		0.80
 Mic.2:1	fix	on their beds,	6,7,8,9		0.80
 Mic.2:1	fix	they put it in execution	14,15		0.80
@@ -127,6 +127,7 @@ Mic.2:4	fix	your fields have been divided.	30,31,32,33		0.80
 Mic.2:5	fix	Therefore you shall have	0,1		0.80
 Mic.2:5	fix	no one to	2,3		0.80
 Mic.2:5	fix	cast a line for the lot.	4,5,6,7,8		0.80
+Mic.2:5	fix	in the assembly of the Lord,	9,10,11		0.80
 Mic.2:6	fix	for these things;	5,6		0.80
 Mic.2:7	fix	are not these his practices? Are	7,8,9,10,11,12		0.80
 Mic.2:7	fix	not the Lord's words right	13,14,15,16,17,18		0.80
@@ -143,10 +144,14 @@ Mic.2:11	fix	strong drink.	11		0.80
 Mic.2:11	fix	But it shall come to pass, that	12,13		0.80
 Mic.2:12	fix	shall be completely gathered	0,1		0.80
 Mic.2:12	fix	with all his people:	3,4		0.80
+Mic.2:12	fix	I will surely receive	5,6		0.80
+Mic.2:12	fix	the remnant of	7,8,9		0.80
 Mic.2:12	fix	together,	11,12,13		0.80
 Mic.2:12	fix	I will cause them to return	14,15,16,17		0.80
 Mic.2:12	fix	their fold: they	26,27		0.80
-Mic.2:13	fix	they have broken through,	5,6		0.80
+Mic.2:13	fix	breach made	2		0.80
+Mic.2:13	fix	before them:	3,4,5		0.80
+Mic.2:13	fix	they have broken through,	6		0.80
 Mic.2:13	fix	gone out by it:	11,12,13		0.80
 Mic.2:13	fix	has gone out	15		0.80
 Mic.2:13	fix	their king	16,17,18		0.80
