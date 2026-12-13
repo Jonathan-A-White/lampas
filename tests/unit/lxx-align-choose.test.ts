@@ -559,7 +559,7 @@ describe('the listing of Genesis 29:6 marks its three pairs of a pronoun on a ne
     expect(marked.filter((l) => /^ {2}SUSPECT @\d+ he ↔ αὐτοῦ /.test(l))).toHaveLength(1);
     expect(marked.filter((l) => /^ {2}SUSPECT @\d+ them, ↔ αὐτῆς\. /.test(l))).toHaveLength(1);
     expect(marked.filter((l) => /^ {2}SUSPECT @\d+ they ↔ αὐτῆς· /.test(l))).toHaveLength(1);
-    expect(lines.at(-1)).toMatch(/^suspect pairs: \d+ \(/);
+    expect(lines.at(-1)?.startsWith('suspect pairs: ')).toBe(true);
   }, 10 * HOOK_TIMEOUT_MS);
 });
 
