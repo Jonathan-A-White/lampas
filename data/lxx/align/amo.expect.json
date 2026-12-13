@@ -1,8 +1,6 @@
 {
   "reasons": {
-    "supplied-word": "A word Brenton supplies; the Greek of this verse has no word for it.",
-    "greek-in-the-next-verse": "The Greek this English renders stands in the next verse of Swete, so no word of this verse fits it.",
-    "greek-in-the-verse-before": "The Greek this English renders stands in the verse before in Swete, so no word of this verse fits it."
+    "supplied-word": "A word Brenton supplies; the Greek of this verse has no word for it."
   },
   "chapters": {
     "1": {
@@ -55,10 +53,9 @@
     },
     "3": {
       "gaps": 0,
-      "model": 2,
+      "model": 1,
       "leftovers": [
-        ["3:12:foreign", "supplied-word"],
-        ["3:13:priests", "greek-in-the-verse-before"]
+        ["3:12:foreign", "supplied-word"]
       ],
       "placePairs": [
         ["3:1 I brought @16", "read"],
@@ -97,11 +94,8 @@
     },
     "5": {
       "gaps": 0,
-      "model": 7,
+      "model": 4,
       "leftovers": [
-        ["5:1:fallen", "greek-in-the-next-verse"],
-        ["5:1:more", "greek-in-the-next-verse"],
-        ["5:1:rise", "greek-in-the-next-verse"],
         ["5:3:one", "'one' goes with the numeral ρ᾽, which 'hundred' renders."],
         ["5:11:fists", "'with their fists' spells out κατεκονδύλιζον, which 'they have struck' renders."],
         ["5:12:judgment", "supplied-word"],
@@ -120,25 +114,20 @@
     },
     "6": {
       "gaps": 0,
-      "model": 11,
+      "model": 6,
       "leftovers": [
-        ["6:2:house", "greek-in-the-verse-before"],
-        ["6:2:israel", "greek-in-the-verse-before"],
         ["6:2:see", "supplied-word"],
         ["6:6:occasion", "supplied-word"],
         ["6:8:saying", "supplied-word"],
-        ["6:10:behind", "greek-in-the-verse-before"],
         ["6:10:else", "supplied-word"],
-        ["6:10:left", "greek-in-the-verse-before"],
         ["6:10:one", "supplied-word"],
-        ["6:10:other", "supplied-word"],
-        ["6:10:remnant", "greek-in-the-verse-before"]
+        ["6:10:other", "supplied-word"]
       ],
       "placePairs": [
         ["6:1 heads @12", "read"],
-        ["6:1 trust @6", "read"],
         ["6:2 coasts. @31", "read"],
         ["6:2 descend @12", "read"],
+        ["6:2 pass @0", "read"],
         ["6:2 thence @11", "read"],
         ["6:3 adopting @8", "read"],
         ["6:4 calves @17", "read"],
@@ -162,14 +151,8 @@
     },
     "7": {
       "gaps": 0,
-      "model": 5,
-      "leftovers": [
-        ["7:5:lord", "greek-in-the-next-verse"],
-        ["7:5:repent", "greek-in-the-next-verse"],
-        ["7:17:god", "greek-in-the-next-verse"],
-        ["7:17:lord", "greek-in-the-next-verse"],
-        ["7:17:showed", "greek-in-the-next-verse"]
-      ],
+      "model": 0,
+      "leftovers": [],
       "placePairs": [
         ["7:1 east; @11", "read"],
         ["7:1 swarm @8", "read"],
@@ -184,14 +167,8 @@
     },
     "8": {
       "gaps": 0,
-      "model": 9,
+      "model": 3,
       "leftovers": [
-        ["8:2:amos", "greek-in-the-verse-before"],
-        ["8:2:basket", "greek-in-the-verse-before"],
-        ["8:2:fowler", "greek-in-the-verse-before"],
-        ["8:2:said", "greek-in-the-verse-before"],
-        ["8:2:said", "greek-in-the-verse-before"],
-        ["8:2:see", "greek-in-the-verse-before"],
         ["8:4:tyranny", "'by tyranny' finishes καταδυναστεύοντες, which 'drive' renders, with 'the needy ones' between."],
         ["8:12:men", "supplied-word"],
         ["8:12:sea", "The Greek has one θαλάσσης, which the first 'sea' renders."]

@@ -1,14 +1,18 @@
 ref	run	text	g	mark	confidence
-Amo.8:1	1	a	-		0.80
-Amo.8:1	2	basket.	7		0.80
-Amo.8:2	1	he	-		0.80
-Amo.8:2	2	What see you, Amos? And I said, A fowler's basket. And the	-		0.80
-Amo.8:2	3	said	-		0.80
-Amo.8:2	4	is	-		0.80
-Amo.8:2	5	my	-		0.80
-Amo.8:2	6	will	-		0.80
-Amo.8:2	7	pass	-		0.80
-Amo.8:2	8	any more.	14,15		0.80
+Amo.8:1	1	has the	-		0.80
+Amo.8:1	2	me.	-		0.80
+Amo.8:1	3	a	-		0.80
+Amo.8:1	4	basket.	7		0.80
+Amo.8:1	5	he	-		0.80
+Amo.8:1	6	What	11		0.80
+Amo.8:1	7	A	-		0.80
+Amo.8:1	8	basket.	17		0.80
+Amo.8:2	1	the	-		0.80
+Amo.8:2	2	is	-		0.80
+Amo.8:2	3	my	-		0.80
+Amo.8:2	4	will	-		0.80
+Amo.8:2	5	pass	-		0.80
+Amo.8:2	6	any more.	14,15		0.80
 Amo.8:3	1	of	-		0.80
 Amo.8:3	2	shall howl	1		0.80
 Amo.8:3	3	the	-		0.80

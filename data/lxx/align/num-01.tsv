@@ -18,7 +18,6 @@ Num.1:2	7	their fathers'	-		0.80
 Num.1:2	8	to their	-		0.80
 Num.1:2	9	by their	-		0.80
 Num.1:2	10	to	-		0.80
-Num.1:2	11	every male	-		0.80
 Num.1:3	1	twenty	-		0.80
 Num.1:3	2	old	-		0.80
 Num.1:3	3	upwards, every one that goes forth	5,6,7,8		0.80
@@ -53,10 +52,14 @@ Num.1:8	3	of	-		0.80
 Num.1:9	1	Of	0		0.80
 Num.1:9	2	the	-		0.80
 Num.1:9	3	of	-		0.80
-Num.1:10	1	Of	-		0.80
-Num.1:10	2	sons of Joseph, of Ephraim, Elisama the son of Emiud: of	-		0.80
-Num.1:10	3	the	-		0.80
-Num.1:10	4	of	-		0.80
+Num.1:9	4	Of	-		0.80
+Num.1:9	5	of	-		0.80
+Num.1:9	6	of	8		0.80
+Num.1:9	7	the	-		0.80
+Num.1:9	8	of	-		0.80
+Num.1:10	1	of	0		0.80
+Num.1:10	2	the	-		0.80
+Num.1:10	3	of	-		0.80
 Num.1:11	1	Of	0		0.80
 Num.1:11	2	the	-		0.80
 Num.1:11	3	of	-		0.80

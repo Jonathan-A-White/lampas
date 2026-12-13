@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
-import { alignFileChapters } from '../../scripts/lxx/align-expect';
+import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
 import { runShip, type Shipped } from '../../scripts/lxx/ship';
 import { joined } from '../support/lxx-align-choose';
 import { lxxRawData } from '../support/lxx-real-data';
@@ -86,5 +86,16 @@ describe.skipIf(!real.run)('Isaiah with the model pass', () => {
   it('settles more of the Greek: more words have English than the aligner alone gave, in every chapter', () => {
     const paired = (c: Chapter): number => c.verses.reduce((a, v) => a + v.g.filter((w) => w.e !== undefined).length, 0);
     for (const [n, chapter] of withModel) expect(paired(chapter), `Isa ${n}`).toBeGreaterThan(paired(base.get(n)!));
+  });
+});
+
+// mw-u2w5klk.853: the three leftovers the sidecar had under 'other-verse-2-20' (3:8 'spoken', 13:21 'beasts', 18:3 'land') are English Brenton adds, with no Greek in Swete's verse (their neighbour-verse English stands at its Greek verse since LXX2012_SPLITS); none names a neighbouring verse.
+describe('Isaiah: no verse-edge leftover in the sidecar', () => {
+  it("names no reason that says the English renders the Greek of another verse, and says of each of those three that the word has no Greek in Swete's verse", () => {
+    const expectIsa = readExpect('isa')!;
+    expect(Object.keys(expectIsa.reasons).filter((k) => /other-verse|previous-verse|next-verse|greek-in-the/.test(k))).toEqual([]);
+    const kept = Object.values(expectIsa.chapters).flatMap((c) => (c.leftovers ?? []).filter(([key]) => ['3:8:spoken', '13:21:beasts', '18:3:land'].includes(key)));
+    expect(kept.map(([key]) => key)).toEqual(['3:8:spoken', '13:21:beasts', '18:3:land']);
+    for (const [key, why] of kept) expect(expectIsa.reasons[why], key).toMatch(/no Greek/);
   });
 });
