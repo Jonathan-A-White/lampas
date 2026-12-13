@@ -8,11 +8,12 @@ Job.11:2	2	hear on the other side:	5		0.80
 Job.11:2	3	does	7		0.80
 Job.11:2	4	fluent speaker	9		0.80
 Job.11:2	4	think himself	10		0.80
-Job.11:2	4	to be righteous?	12		0.80
-Job.11:2	4	blessed	-		0.80
-Job.11:2	5	the short lived offspring of woman.	-		0.80
-Job.11:3	1	a speaker of many words;	-		0.80
-Job.11:3	2	is there none	-		0.80
+Job.11:2	5	be	-		0.80
+Job.11:3	1	is the	-		0.80
+Job.11:3	2	lived	-		0.80
+Job.11:3	2	offspring of	1		0.80
+Job.11:3	3	a speaker of many words;	-		0.80
+Job.11:3	4	there none to answer	-		0.80
 Job.11:4	1	I am	3,5		0.80
 Job.11:4	1	pure	4		0.80
 Job.11:4	1	in my	6		0.80
@@ -118,6 +119,7 @@ Job.11:12	ok	desert.	11		0.80
 Job.11:14	ok	put	8		0.80
 Job.11:16	ok	scared.	9		0.80
 Job.11:17	ok	from	6		0.80
+Job.11:3	fix	short lived	3		0.80
 Job.11:3	fix	Be not a speaker of many words;	4,5,6,7,8		0.80
 Job.11:3	fix	for is there none to answer you?	9,10,11,12,13,14		0.80
 Job.11:6	fix	it shall be double of that which is with you:	6,7,8,9,10		0.80

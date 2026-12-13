@@ -1025,6 +1025,20 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(48, 22, 'Sicima, a select portion')).toEqual(['σίκιμα', 'ἐξαίρετον']);
   });
 
+  // mw-u2w5klk.852 (fold of mw-u2w5klk.349.93): Brenton's 49:1 'said to them,' has its 'to' and the English of the Greek 49:1's end ('Assemble yourselves, that I may tell you what shall happen to you in the last days.', the head row of 49:2 in
+  // LXX2012_SPLITS) stands after it: the 'to' of 'said to them,' renders no Greek word, and ἐπ᾽ (the Greek 'in the last days') is the 'in' of 'in the', not the 'to' of 'to you'.
+  it("gives no Greek word to the 'to' of 'said to them,' in Genesis 49:1, and ἐπ᾽ to the 'in the' of 'in the last days', not to the 'to' of 'happen to you'", () => {
+    const verse = withModel.get(49)!.verses.find((x) => x.n === 1)!;
+    const greekOf = (c: EnglishChunk): string[] => c.g.map((i) => verse.g[i].t);
+    const tos = verse.e.filter((c) => c.t === 'to');
+    expect(tos, "the chunk 'to' of 'said to them,'").toHaveLength(1);
+    expect(tos[0].g).toEqual([]);
+    const epi = verse.e.filter((c) => greekOf(c).includes('ἐπ᾽'));
+    expect(epi.map((c) => c.t)).toEqual(['in the']);
+    expect(greekOf(epi[0])).toEqual(['ἐπ᾽', 'τῶν']);
+    expect(greekOf(verse.e.find((c) => c.t === 'to you')!)).toEqual(['ὑμῖν']);
+  });
+
   // mw-u2w5klk.349.51's sweep of the aligner's pairs in Genesis 49 to 50: a Greek word the aligner gave to a neighbouring English word, so the word that renders it had no Greek or a neighbour's ('you went up' of 49:4 on
   // the second ἀνέβης alone, 'sons' of 49:8 on a swapped σὲ and σοι, 'they killed' and 'they houghed' of 49:6 on αὐτῶν, 'the foal of his ass' of 49:11 on ἕλικι and the branch's article, 'he blessed' of 49:28 on πατήρ,
   // 'commanded' of 50:2 on παισὶν, 'when' and 'were past,' of 50:4 on each other's word, 'a mourning' and 'they bewailed' of 50:10 on ἐκόψαντο and 'he' on αὐτοῦ, 'therefore he called' of 50:11, 'kindly' and 'to them.' of 50:21).

@@ -46,6 +46,12 @@ describe('the model pass files of Job', () => {
       }
     }
   });
+
+  // mw-u2w5klk.852: Job 3:6's 'let that day' and 'be cursed,' (the Greek 3:5's ἡμέρα and καταραθείη) and 11:2's 'blessed is the short lived offspring of woman.' (the Greek 11:3) stand at the Greek verse they render (LXX2012_SPLITS)
+  it("names no leftover under 'neighbour-job': 3:6 'cursed' and 'day' and 11:2 'blessed', 'short', 'lived', 'offspring' and 'woman' stand at their Greek verse", () => {
+    const named = Object.values(readExpect('job')!.chapters).flatMap((c) => (c.leftovers ?? []).filter(([, why]) => why === 'neighbour-job').map(([key]) => key));
+    expect(named).toEqual([]);
+  });
 });
 
 describe.skipIf(!real.run)('Job with the model pass', () => {

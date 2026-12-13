@@ -20,17 +20,17 @@ Job.3:5	4	seize	0		0.80
 Job.3:5	5	let	-		0.80
 Job.3:5	5	blackness	10		0.80
 Job.3:5	5	come	7		0.80
+Job.3:5	6	let that	-		0.80
+Job.3:5	7	be	-		0.80
 Job.3:6	1	let	-		0.80
-Job.3:6	2	day	-		0.80
-Job.3:6	3	be cursed, let	-		0.80
-Job.3:6	4	them away; let	-		0.80
-Job.3:6	5	come	-		0.80
-Job.3:6	6	the	-		0.80
-Job.3:6	7	of the	-		0.80
-Job.3:6	8	neither	12		0.80
-Job.3:6	8	let it	-		0.80
-Job.3:6	9	with the	14	unsure	0.50
-Job.3:6	10	of the	-		0.80
+Job.3:6	2	them away; let	-		0.80
+Job.3:6	3	come	-		0.80
+Job.3:6	4	the	-		0.80
+Job.3:6	5	of the	-		0.80
+Job.3:6	6	neither	12		0.80
+Job.3:6	6	let it	-		0.80
+Job.3:6	7	with the	14	unsure	0.50
+Job.3:6	8	of the	-		0.80
 Job.3:7	1	let	-		0.80
 Job.3:7	2	let	-		0.80
 Job.3:7	3	mirth	11		0.80
@@ -125,7 +125,6 @@ Job.3:26	3	nor had	4		0.80
 Job.3:26	4	upon me.	-		0.80
 Job.3:3	ok	boy!	13		0.80
 Job.3:5	ok	it;	2		0.80
-Job.3:6	ok	that	3		0.80
 Job.3:6	ok	months.	16		0.80
 Job.3:9	ok	arise:	16		0.80
 Job.3:14	ok	gloried	5		0.80

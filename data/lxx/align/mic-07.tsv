@@ -18,18 +18,18 @@ Mic.7:2	6	every one	16		0.80
 Mic.7:3	1	they	-		0.80
 Mic.7:3	2	for	-		0.80
 Mic.7:3	3	a reward,	-		0.80
-Mic.7:3	4	of	-		0.80
-Mic.7:4	1	therefore I will take	-		0.80
-Mic.7:4	2	their goods	-		0.80
-Mic.7:4	3	a devouring	-		0.80
-Mic.7:4	4	as one who acts	4		0.80
-Mic.7:4	4	by a rigid	5		0.80
-Mic.7:4	5	a	-		0.80
-Mic.7:4	6	of	-		0.80
-Mic.7:4	7	times of	-		0.80
-Mic.7:4	8	are	-		0.80
-Mic.7:4	9	shall	-		0.80
-Mic.7:4	10	lamentations.	-		0.80
+Mic.7:3	4	the desire of their	-		0.80
+Mic.7:3	5	therefore I will	-		0.80
+Mic.7:3	6	away	-		0.80
+Mic.7:4	1	a devouring	-		0.80
+Mic.7:4	2	as one who acts	4		0.80
+Mic.7:4	2	by a rigid	5		0.80
+Mic.7:4	3	a	-		0.80
+Mic.7:4	4	of	-		0.80
+Mic.7:4	5	times of	-		0.80
+Mic.7:4	6	are	-		0.80
+Mic.7:4	7	shall	-		0.80
+Mic.7:4	8	lamentations.	-		0.80
 Mic.7:5	1	Trust	-		0.80
 Mic.7:5	2	in	-		0.80
 Mic.7:5	3	wife, so as not	-		0.80
@@ -168,8 +168,10 @@ Mic.7:2	fix	every one his neighbor:	16,17,18,19		0.80
 Mic.7:3	fix	they prepare their hands for mischief,	0,1,2,3,4,5,6		0.80
 Mic.7:3	fix	asks a reward,	9		0.80
 Mic.7:3	fix	speaks flattering words;	13,14,15		0.80
-Mic.7:3	fix	it is the desire of their soul:	16,17,18,19,22,23,24		0.80
-Mic.7:4	fix	away	-		0.80
+Mic.7:3	fix	it is the desire of their soul:	16,17,18,19		0.80
+Mic.7:3	fix	therefore	20		0.80
+Mic.7:3	fix	I will take away	21		0.80
+Mic.7:3	fix	their goods	22,23,24		0.80
 Mic.7:4	fix	as a devouring moth,	0,1,2		0.80
 Mic.7:4	fix	your times of vengeance are come;	12,13,14,15		0.80
 Mic.7:4	fix	shall be their lamentations.	17,18,19		0.80
