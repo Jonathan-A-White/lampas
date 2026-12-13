@@ -116,7 +116,7 @@ Gen.30:20#29	N-ASM	Ζαβουλών		0.80
 Gen.30:21#3	D-ASN	οὗτος		0.80	
 Gen.30:21#8	T-ASN	ὁ		0.80	
 Gen.30:21#9	N-ASN	ὄνομα		0.80	
-Gen.30:21#11	N-ASF	Δεινά	guess	0.40	guess: the model chose outside the candidates
+Gen.30:21#11	N-ASF	Δεινά		0.80	
 Gen.30:22#5	N-GSF	Ῥαχήλ		0.80	
 Gen.30:23#4	T-DSM	ὁ		0.80	
 Gen.30:23#5	N-DSM	Ἰακώβ		0.80	

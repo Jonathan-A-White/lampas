@@ -390,10 +390,10 @@ Exo.25:18#7	D-GSN	οὗτος		0.80
 Exo.25:18#9	N-NSM	χερούβ		0.80	
 Exo.25:18#16	T-GSN	ὁ		0.80	
 Exo.25:18#17	N-GSN	ἱλαστήριος		0.80	
-Exo.25:18#22	N-APM	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Exo.25:18#22	N-APM	χερουβίμ		0.80	
 Exo.25:18#24	T-APN	ὁ		0.80	
 Exo.25:18#26	N-APN	κλίτος		0.80	
-Exo.25:19#3	N-NPM	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Exo.25:19#3	N-NPM	χερουβίμ		0.80	
 Exo.25:19#12	P-GPM	αὐτός		0.80	
 Exo.25:19#14	T-GSN	ὁ		0.80	
 Exo.25:19#15	N-GSN	ἱλαστήριος		0.80	
@@ -406,7 +406,7 @@ Exo.25:19#24	N-ASN	ἱλαστήριος		0.80
 Exo.25:19#26	T-NPN	ὁ		0.80	
 Exo.25:19#27	N-NPN	πρόσωπον		0.80	
 Exo.25:19#28	T-GPM	ὁ	unsure	0.50	model: unsure
-Exo.25:19#29	N-GPM	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Exo.25:19#29	N-GPM	χερουβίμ		0.80	
 Exo.25:20#2	V-FAI-2S	ἐπιτίθημι		0.80	
 Exo.25:20#3	T-ASN	ὁ		0.80	
 Exo.25:20#4	N-ASN	ἱλαστήριος		0.80	
@@ -421,7 +421,7 @@ Exo.25:21#9	T-GSN	ὁ		0.80
 Exo.25:21#10	N-GSN	ἱλαστήριος		0.80	
 Exo.25:21#12	A-ASN	μέσος		0.80	
 Exo.25:21#13	T-GPM	ὁ	unsure	0.50	model: unsure
-Exo.25:21#15	N-GPM	χερουβίμ	guess	0.40	guess: the model chose outside the candidates
+Exo.25:21#15	N-GPM	χερουβίμ		0.80	
 Exo.25:21#16	T-GPM	ὁ	unsure	0.50	model: unsure
 Exo.25:21#17	V-PAP-GPM	εἰμί	unsure	0.50	model: unsure
 Exo.25:21#25	A-APN	πᾶς		0.80	

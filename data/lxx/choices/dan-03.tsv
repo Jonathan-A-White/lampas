@@ -595,7 +595,7 @@ Dan.9:26#25	N-GSM	Χριστός		0.80
 Dan.9:26#30	P-GSM	αὐτός		0.80	
 Dan.9:27#13	N-ASN	πλάτος		0.80	
 Dan.9:27#15	N-ASN	μῆκος		0.80	
-Dan.9:27#27	A-NUI	ἑξήκοντα	guess	0.40	guess: the model answered with no candidates
+Dan.9:27#27	A-NUI	ἑξήκοντα		0.80	
 Dan.9:27#38	T-DSN	ὁ		0.80	
 Dan.9:27#39	V-AAN	κατισχύω		0.80	
 Dan.9:27#44	N-APF	ἑβδομάς		0.80	

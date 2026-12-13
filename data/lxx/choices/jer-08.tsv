@@ -130,7 +130,7 @@ Jer.39:27#11	X-NSN	τις		0.80
 Jer.39:28#2	D-ASN	οὗτος		0.80	
 Jer.39:28#8	N-GSM	Ἰσραήλ		0.80	
 Jer.39:29#11	V-FAI-3P	καίω		0.80	
-Jer.39:29#23	V-IAI-3P	θυμιάω	guess	0.40	guess: the model answered with no candidates
+Jer.39:29#23	V-IAI-3P	θυμιάω		0.80	
 Jer.39:29#27	P-GPM	αὐτός		0.80	
 Jer.39:29#31	V-IAI-3P	σπένδω		0.80	
 Jer.39:29#36	T-ASN	ὁ		0.80	

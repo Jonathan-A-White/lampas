@@ -78,7 +78,7 @@ Jos.12:10#2	N-GSF	Ἱερουσαλήμ		0.80
 Jos.12:10#4	N-GSF	Χεβρών		0.80	
 Jos.12:11#2	N-GSF	Ἰερειμούθ		0.80	
 Jos.12:11#4	N-GSF	Λαχείς		0.80	
-Jos.12:12#2	N-GSF	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.12:12#2	N-GSF	Αἰλάμ		0.80	
 Jos.12:12#4	N-GSF	Γάζερ		0.80	
 Jos.12:13#2	N-GSF	Δαβείρ		0.80	
 Jos.12:13#4	N-GSF	Ἄσει	guess	0.40	guess: the model answered with no candidates
@@ -620,7 +620,7 @@ Jos.15:32#2	N-NSF	Λαβώς	guess	0.40	guess: the model chose outside the candi
 Jos.15:32#4	N-NSF	Σαλή		0.80	
 Jos.15:32#6	N-NSF	Ἐρωμώθ		0.80	
 Jos.15:32#7	N-NPF	πόλις		0.80	
-Jos.15:32#8	A-NUI	εἴκοσι	guess	0.40	guess: the model answered with no candidates
+Jos.15:32#8	A-NUI	εἴκοσι		0.80	
 Jos.15:32#12	P-GPF	αὐτός		0.80	
 Jos.15:33#4	N-NSF	Ἀσταώλ		0.80	
 Jos.15:33#6	N-NSF	Ῥαά		0.80	

@@ -53,7 +53,7 @@ Gen.13:3#26	N-GSM	Ἁγγαί	unsure	0.50	model: unsure
 Gen.13:9#22	A-APN	δεξιός		0.80	
 Gen.13:10#19	V-AAN	καταστρέφω		0.80	
 Gen.13:12#6	N-GSF	Χαναάν		0.80	
-Gen.14:1#17	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Gen.14:1#17	N-GSM	Αἰλάμ		0.80	
 Gen.14:2#9	N-GSM	Βαρσά		0.80	
 Gen.14:7#11	N-NSM	Καδής		0.80	
 Gen.14:11#16	V-2AAI-3P	ἀπέρχομαι		0.80	

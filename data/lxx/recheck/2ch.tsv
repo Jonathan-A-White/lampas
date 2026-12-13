@@ -11,7 +11,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.2:12#8	N-GSM	Ἰσραήλ		0.80	
 2Ch.2:12#23	V-PNP-ASM	ἐπίσταμαι		0.80	
 2Ch.2:14#12	N-NSM	Τύριος	unsure	0.50	model: unsure
-2Ch.2:14#13	V-RAP-ASM	εἴδω	guess	0.40	guess: the model chose outside the candidates
+2Ch.2:14#13	V-RAP-ASM	εἴδω		0.80	
 2Ch.3:4#4	N-ASN	πρόσωπον		0.80	
 2Ch.3:6#12	T-GSN	ὁ		0.80	
 2Ch.3:6#14	N-GSF	Φαρουάιμ	unsure	0.50	model: unsure

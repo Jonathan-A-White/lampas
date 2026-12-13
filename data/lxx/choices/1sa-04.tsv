@@ -294,7 +294,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:15#10	N-NSN	πνεῦμα		0.80	
 1Sa.16:15#12	A-NSN	πονηρός		0.80	
 1Sa.16:16#9	V-AAM-3P	ζητέω		0.80	
-1Sa.16:16#14	V-RAP-ASM	εἴδω	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:16#14	V-RAP-ASM	εἴδω		0.80	
 1Sa.16:16#17	N-DSF	κινύρα		0.80	
 1Sa.16:16#23	N-NSN	πνεῦμα		0.80	
 1Sa.16:16#24	A-NSN	πονηρός		0.80	
@@ -309,7 +309,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.16:18#12	T-DSM	ὁ		0.80	
 1Sa.16:18#13	N-DSM	Ἰεσσαί		0.80	
 1Sa.16:18#14	N-ASM	Βηθλεεμείτης		0.80	
-1Sa.16:18#17	V-RAP-ASM	εἴδω	guess	0.40	guess: the model chose outside the candidates
+1Sa.16:18#17	V-RAP-ASM	εἴδω		0.80	
 1Sa.16:18#22	A-NSM	συνετός		0.80	
 1Sa.16:18#26	N-NSM	πολεμιστής		0.80	
 1Sa.16:18#38	P-GSM	αὐτός		0.80	
