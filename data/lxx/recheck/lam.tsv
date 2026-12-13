@@ -1,0 +1,36 @@
+ref	parsing	lemma	mark	confidence	note
+Lam.1:6#24	N-DSF	ἰσχύς		0.80	
+Lam.1:6#27	V-PAP-GSM	διώκω		0.80	
+Lam.1:7#14	K-NPN	ὅσος		0.80	
+Lam.1:10#13	N-APN	ἔθνος		0.80	
+Lam.1:10#16	T-ASN	ὁ		0.80	
+Lam.1:15#17	V-AAN	συντρίβω		0.80	
+Lam.1:15#25	N-GSM	Ἰούδας	unsure	0.50	model: unsure
+Lam.1:17#2	V-AAI-3S	διαπετάννυμι		0.80	
+Lam.1:18#6	N-ASN	στόμα		0.80	
+Lam.1:21#18	A-APN	κακός		0.80	
+Lam.2:1#23	P-GSM	αὐτός		0.80	
+Lam.2:3#7	A-ASN	πᾶς		0.80	
+Lam.2:3#9	N-GSM	Ἰσραήλ		0.80	
+Lam.2:4#4	P-GSM	αὐτός		0.80	
+Lam.2:4#12	A-NSM	ὑπεναντίος		0.80	
+Lam.2:6#17	N-DSF	Σειών		0.80	
+Lam.2:12#11	T-DSN	ὁ		0.80	
+Lam.2:13#22	N-GSF	συντριβή		0.80	
+Lam.2:17#4	R-APN	ὅς, ἥ		0.80	
+Lam.2:18#21	V-AMO-3S	σιωπάω		0.80	
+Lam.3:6#2	A-DPN	σκοτεινός	unsure	0.50	model: unsure
+Lam.3:8#6	V-FAI-1S	βοάω		0.80	
+Lam.3:28#5	V-FMI-3S	σιωπάω		0.80	
+Lam.3:39#3	V-AAS-3S	γογγύζω		0.80	
+Lam.3:40#9	V-AAS-1P	ἐπιστρέφω		0.80	
+Lam.3:50#2	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
+Lam.3:54#7	V-RPI-1S	ἀπωθέω		0.80	
+Lam.4:11#5	P-GSM	αὐτός		0.80	
+Lam.4:12#19	N-GSF	Ἱερουσαλήμ		0.80	
+Lam.4:13#12	A-ASN	δίκαιος		0.80	
+Lam.4:16#2	N-NSN	πρόσωπον		0.80	
+Lam.4:19#25	V-2AAI-3P	ἐκπέτομαι	guess	0.40	guess: the model answered with no candidates
+Lam.5:18#3	N-ASF	Σειών	unsure	0.50	model: unsure
+Lam.5:20#7	V-FAI-2S	καταλείπω		0.80	
+Lam.5:22#5	V-API-2S	ὀργίζω		0.80	
