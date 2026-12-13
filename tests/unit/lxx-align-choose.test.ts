@@ -518,6 +518,51 @@ describe('the suspect pairs of a chapter: listed, answered by ok or fix, and ref
   });
 });
 
+/**
+ * Genesis 29:6 as the aligner leaves it (mw-u2w5klk.854, fold of mw-u2w5klk.349.54): 'he' on the wrong αὐτοῦ, 'them,' and 'they' on αὐτῆς, each a pronoun whose lemma the entry does say, so only its place marks it. The listing marks the three
+ * SUSPECT, and its count line says how many. The fixture is the verse's shape (the Greek words and the chunks, at their places); the real chapter, listed by the command, is the test after it.
+ */
+describe('the listing of Genesis 29:6 marks its three pairs of a pronoun on a neighbour\'s Greek word SUSPECT', () => {
+  const g = (t: string, l: string, p: string): GreekWord => ({ t, tr: t, s: '', l, p, y: '1', c: 0.9 });
+  const LEXICON: Lexicon = { αὐτός: { g: 'he, him, his, she, her, it, its, they, them, their', d: 'αὐτός, he, himself' }, λέγω: { g: 'to say', d: 'λέγω, to say' } };
+  const chapter = (): Chapter => {
+    const greek = [g('αὐτῆς', 'αὐτός', 'P-GSF'), g('εἶπεν', 'λέγω', 'V-AAI-3S'), g('αὐτοῦ', 'αὐτός', 'P-GSM'), g('εἶπεν', 'λέγω', 'V-AAI-3S'), g('αὐτῆς', 'αὐτός', 'P-GSF'), g('αὐτῆς', 'αὐτός', 'P-GSF')];
+    const fill = (n: number): EnglishChunk => ({ t: Array.from({ length: n }, (_, i) => `w${i}`).join(' '), g: [], y: 'align?' });
+    // 'he' (the first of 23 English words) on the 5th of 6 Greek words, 'they' (the 12th) on the 6th, 'them,' (the 22nd) on the 1st
+    const e: EnglishChunk[] = [{ t: 'he', g: [4], c: 0.5, y: 'align' }, fill(10), { t: 'they', g: [5], c: 0.3, y: 'align' }, fill(8), { t: 'them,', g: [0], c: 0.3, y: 'align' }, fill(2)];
+    e.forEach((chunk, i) => chunk.g.forEach((k) => (greek[k].e = i)));
+    return { book: 'Genesis', code: 'gen', chapter: 29, lang: 'grc', translation: 'LXX2012', edition: 'swete', lex: {}, parse: {}, verses: [{ n: 6, g: greek, e }] } as unknown as Chapter;
+  };
+
+  it('lists three SUSPECT lines, each a function pair, and says three', () => {
+    const listed = listRemainders(chapter(), [], { suspects: suspectPairs(chapter(), LEXICON), rows: [] });
+    expect(listed.split('\n').filter((l) => l.startsWith('  SUSPECT '))).toHaveLength(3);
+    expect(listed).toContain('  SUSPECT @4 he ↔ αὐτῆς ');
+    expect(listed).toContain('  SUSPECT @5 they ↔ αὐτῆς ');
+    expect(listed).toContain('  SUSPECT @0 them, ↔ αὐτῆς ');
+    expect(listed.split('\n').at(-1)).toBe('suspect pairs: 3 (3 function)');
+  });
+
+  it.skipIf(!haveSources)('lists the real chapter, as lxx:align-choose --list --book gen --chapter 29 prints it: the three of 29:6 are SUSPECT', async () => {
+    const printed: string[] = [];
+    const dir = mkdtempSync(join(tmpdir(), 'lampas-lxx-gen29-'));
+    try {
+      await runAlignChoose(['--list', '--book', 'gen', '--chapter', '29'], { outDir: dir, ship: sources, print: (t) => printed.push(t) });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+    const lines = printed.join('\n').split('\n');
+    const start = lines.indexOf('Gen.29:6');
+    expect(start).toBeGreaterThanOrEqual(0);
+    const verse = lines.slice(start + 1, lines.findIndex((l, i) => i > start && /^Gen\.29:\d+$/.test(l)));
+    const marked = verse.filter((l) => l.startsWith('  SUSPECT '));
+    expect(marked.filter((l) => /^ {2}SUSPECT @\d+ he ↔ αὐτοῦ /.test(l))).toHaveLength(1);
+    expect(marked.filter((l) => /^ {2}SUSPECT @\d+ them, ↔ αὐτῆς\. /.test(l))).toHaveLength(1);
+    expect(marked.filter((l) => /^ {2}SUSPECT @\d+ they ↔ αὐτῆς· /.test(l))).toHaveLength(1);
+    expect(lines.at(-1)).toMatch(/^suspect pairs: \d+ \(/);
+  }, 10 * HOOK_TIMEOUT_MS);
+});
+
 /** The `ok` lines that answer every SUSPECT line of a listing (`Gen.5:3` block, then `  SUSPECT @2 ...`): one line a verse, `Gen.5:3 ok @2,7`. */
 function okLinesOf(listing: string, chapterRef: string): string[] {
   const out: string[] = [];

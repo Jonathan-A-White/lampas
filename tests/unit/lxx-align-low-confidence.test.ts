@@ -104,6 +104,70 @@ describe('the suspect pairs of the aligner: by place, a function word under 0.6,
   });
 });
 
+// The widened marking (story mw-u2w5klk.854, fold of mw-u2w5klk.349.54, .101, .102, .112, .113, .136): two more kinds, each the shape of members' examples the three kinds above did not mark. Each on a verse of Greek words and chunks as the aligner leaves it.
+describe('the suspect pairs of the aligner: a neighbour may own the English (owner), the rest of its phrase stands unpaired next to it (phrase)', () => {
+  const LEX: Lexicon = {
+    ἵππος: { g: 'horse', d: 'ἵππος, a horse' },
+    ἱππεύς: { g: 'horseman', d: 'ἱππεύς, a horseman' },
+    ἐναντίος: { g: 'hostile', d: 'ἐναντίος, over against, hostile' },
+    στρατιά: { g: 'army', d: 'στρατιά, an army, a host' },
+    βοάω: { g: 'to cry out', d: 'βοάω, to cry, call out' },
+    ἐκεῖθεν: { g: 'from there', d: 'ἐκεῖθεν adv., of place, thence' },
+    ὑδρεύω: { g: 'to draw water', d: 'ὑδρεύω, to draw water' },
+    αὐτός: { g: 'he, him, his, she, her, it, its, they, them, their', d: 'αὐτός, he' },
+    χείρ: { g: 'hand', d: 'χείρ, the hand' },
+  };
+  const own = (t: string, g: number[], c: number): EnglishChunk => ({ t, g, c, y: 'align' });
+  const rest = (t: string): EnglishChunk => ({ t, g: [], y: 'align?' });
+  const chapterOf = (greekWords: GreekWord[], e: EnglishChunk[]): Chapter => {
+    e.forEach((chunk, i) => chunk.g.forEach((k) => (greekWords[k].e = i)));
+    return { book: 'Exodus', code: 'exo', chapter: 14, lang: 'grc', translation: 'LXX2012', edition: 'swete', lex: {}, parse: {}, verses: [{ n: 9, g: greekWords, e }] } as unknown as Chapter;
+  };
+  const found = (greekWords: GreekWord[], e: EnglishChunk[]): string[] => suspectPairs(chapterOf(greekWords, e), LEX).map((x) => `${x.kind}:${x.text}@${x.g}`);
+
+  it("owner: 'horsemen,' on ἵππος while ἱππεύς has no English, 'host' on ἐναντίας while στρατιά has none (Exodus 14:9); not when each Greek word owns its own", () => {
+    const g = () => [greek('ἵππος', 'ἵππος', 'N-NSM'), greek('ἱππεύς', 'ἱππεύς', 'N-NPM'), greek('στρατιὰ', 'στρατιά', 'N-NSF'), greek('ἐναντίας', 'ἐναντίος', 'A-GSF')];
+    expect(found(g(), [own('horsemen,', [0], 0.6), rest('and'), own('host', [3], 0.65)])).toEqual(['owner:horsemen,@0', 'owner:host@3']);
+    // each owns its English: nothing to read
+    expect(found(g(), [own('horse', [0], 0.85), own('horsemen,', [1], 0.85), own('host', [2], 0.85), own('over against', [3], 0.4)])).toEqual([]);
+  });
+
+  it("owner: a function word under 0.6 on a Greek word whose twin of the lemma has no English and is nearer to it; two pairs of one lemma that run against the Greek's order", () => {
+    const g = () => [greek('αὐτοῦ', 'αὐτός', 'P-GSM'), greek('ἀνήρ', 'ἀνήρ', 'N-NSM'), greek('ἐλθεῖν', 'ἔρχομαι', 'V-AAN'), greek('ἄρτον', 'ἄρτος', 'N-ASM'), greek('αὐτοῦ', 'αὐτός', 'P-GSM')];
+    // 'his' near the end of the verse is on the first αὐτοῦ; the last αὐτοῦ, near it, holds no English
+    expect(found(g(), [rest('w0 w1 w2 w3'), own('his', [0], 0.5), rest('and w5 w6')])).toEqual(['owner:his@0']);
+    // the pair the Greek's order has first is later: both are marked, 'his' being the first by place
+    const cross = found(g(), [own('his', [4], 0.5), rest('w0 w1'), own('he', [0], 0.5)]);
+    expect(cross).toEqual(['owner:his@4', 'owner:he@0']);
+    // in the Greek's order, each its own twin: nothing
+    expect(found(g(), [own('he', [0], 0.5), rest('w0 w1'), own('his', [4], 0.5)])).toEqual([]);
+  });
+
+  it("phrase: 'out,' on the βοᾶτε of 'Cry not out' and 'from' on the ἐκεῖθεν of 'from thence' (Joshua 6:10, 4:5), the rest of the phrase a chunk with no Greek; not a word that does not end a phrase, not when the rest is paired", () => {
+    const g = () => [greek('μή', 'μή', 'PRT-N'), greek('βοᾶτε', 'βοάω', 'V-PAM-2P'), greek('ἐκεῖθεν', 'ἐκεῖθεν', 'ADV'), greek('ὕδωρ', 'ὕδωρ', 'N-ASN')];
+    expect(found(g(), [rest('Cry'), own('not', [0], 0.7), own('out,', [1], 0.85), rest('and')])).toEqual(['phrase:out,@1']);
+    expect(found(g(), [own('from', [2], 0.8), rest('thence, let him carry')])).toEqual(['phrase:from@2']);
+    expect(found(g(), [own('Cry', [1], 0.85), own('not', [0], 0.7), own('out,', [], 0.85)])).toEqual([]);
+    // 'water' is not a particle of the English: 'to draw water' pairs it to ὑδρεύω with 'draw' left over (not marked by this)
+    expect(found([greek('ὑδρεύσαι', 'ὑδρεύω', 'V-AAN')], [rest('to draw'), own('water.', [0], 0.85)])).toEqual([]);
+    // the rest is paired to another Greek word: nothing is left over
+    expect(found(g(), [own('Cry', [0], 0.85), own('out,', [1], 0.85)])).toEqual([]);
+  });
+
+  it("Joshua 8:18 'hands;' on a χεῖρα of the next clause: a gloss pair far from its place is marked (the member's verse no longer pairs so; the shape is)", () => {
+    const g = [greek('χεῖράς', 'χείρ', 'N-APF'), ...Array.from({ length: 18 }, (_, i) => greek(`w${i}`, `w${i}`, 'V-AAI-3S')), greek('χεῖρα', 'χείρ', 'N-ASF')];
+    expect(found(g, [own('hands;', [19], 0.8), rest(Array.from({ length: 30 }, (_, i) => `w${i}`).join(' '))])).toEqual(['gloss:hands;@19']);
+  });
+
+  it('the pairs by place of the sidecar (placePairs) stay the place kind: an owner or a phrase pair adds no name to it', () => {
+    const g = [greek('μή', 'μή', 'PRT-N'), greek('βοᾶτε', 'βοάω', 'V-PAM-2P')];
+    const chapter = chapterOf(g, [rest('Cry'), own('not', [0], 0.7), own('out,', [1], 0.85)]);
+    expect(suspectPairs(chapter, LEX).map((x) => x.kind)).toEqual(['phrase']);
+    expect(placePairs(chapter, LEX)).toEqual([]);
+    expect(suspectCountLine(suspectPairs(chapter, LEX))).toBe('suspect pairs: 1 (1 phrase)');
+  });
+});
+
 describe('the listing of lxx:align-choose with the fix rows of a chapter', () => {
   it("shows an aligner pair a fix moves on the Greek words the fix gives: 'Peradventure⟨0,1 fix⟩' for 'Peradventure⟨2⟩', and leaves the run numbers as the ship has them", () => {
     const chapter = fixture();
@@ -147,6 +211,46 @@ describe('the sidecar of Genesis names the pairs by place of chapters 12 to 23 a
     const list = expectGen.chapters[String(n)].placePairs;
     expect(list, `gen.expect.json chapter ${n} has no placePairs: npm run lxx:align-expect -- --book gen, then read each pair`).toBeDefined();
     expect(list!.filter(([, why]) => why !== 'read').map(([k]) => k)).toEqual([]);
+  });
+});
+
+// The examples of the six members of mw-u2w5klk.854 (.54, .101, .102, .112, .113, .136), each `[book, chapter, verse, English, Greek position, the kind it is marked as]`, as the aligner leaves the real chapter (no model pass, no fix row).
+// Which cause marked each is in the closing comment of the story: all but four were marked by the three kinds of mw-u2w5klk.349.74 once it landed; the four (Exodus 14:9 'horsemen,' and 'host', Joshua 4:5 'from' for 'thence', 6:10 'out,' for 'Cry') are the owner and the phrase kinds.
+// Joshua 8:18 'hands' on χεῖρα of the next clause is not in the aligner's chapter any more (its 'hand' and 'hands;' sit on their own χείρ): the fixture above holds its shape.
+const MEMBERS: Array<[string, number, number, string, number, string]> = [
+  ['gen', 29, 6, 'he', 16, 'function'], ['gen', 29, 6, 'them,', 31, 'function'], ['gen', 29, 6, 'they', 23, 'function'],
+  ['gen', 24, 14, 'she', 36, 'function'], ['gen', 24, 14, 'you', 22, 'function'],
+  ['exo', 8, 22, 'I', 13, 'function'], ['exo', 14, 9, 'horsemen,', 16, 'owner'], ['exo', 14, 9, 'host', 32, 'owner'], ['exo', 8, 26, 'Lord', 8, 'place'],
+  ['jos', 3, 16, 'heap', 11, 'place'], ['jos', 4, 5, 'from', 14, 'phrase'], ['jos', 6, 10, 'out,', 7, 'phrase'],
+  ['num', 1, 51, 'Levites', 5, 'place'], ['num', 2, 9, 'forces.', 18, 'place'], ['num', 3, 15, 'upwards.', 17, 'place'],
+  ['isa', 8, 8, 'camp', 20, 'place'], ['isa', 6, 11, 'deserted', 26, 'gloss'],
+];
+
+describe.skipIf(!real.run)("the members' examples of the aligner's pairs on a neighbour's Greek word, as the aligner leaves the real chapters", () => {
+  let runsDir = '';
+  let lexicon: Lexicon;
+  const chapters = new Map<string, Chapter>();
+  beforeAll(async () => {
+    runsDir = mkdtempSync(join(tmpdir(), 'lampas-lxx-members-'));
+    await runShip(['--out', runsDir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => ['Gen', 'Exo', 'Jos', 'Num', 'Isa'].includes(code)), log: () => undefined });
+    lexicon = JSON.parse(readFileSync(join(runsDir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
+    for (const key of new Set(MEMBERS.map(([b, c]) => `${b} ${c}`))) {
+      const [book, n] = key.split(' ');
+      chapters.set(key, JSON.parse(readFileSync(join(runsDir, book, `${n}.json`), 'utf8')) as Chapter);
+    }
+  }, 20 * HOOK_TIMEOUT_MS);
+  afterAll(() => rmSync(runsDir, { recursive: true, force: true }), HOOK_TIMEOUT_MS);
+
+  it.each(MEMBERS)("%s %i:%i: '%s' on Greek word %i is a suspect pair (%s)", (book, n, v, english, at, kind) => {
+    const found = suspectPairs(chapters.get(`${book} ${n}`)!, lexicon).filter((x) => x.verse === v && x.g === at);
+    expect(found.map((x) => [x.text, x.kind]), `${book} ${n}:${v} @${at} is not a suspect pair`).toEqual([[english, kind]]);
+  });
+
+  it('lists a chapter of each of exo, jos, num and isa with suspect pairs, the count line saying how many, as --list prints it', () => {
+    for (const [book, n] of [['exo', 8], ['jos', 4], ['num', 1], ['isa', 6]] as const) {
+      const line = suspectCountLine(suspectPairs(chapters.get(`${book} ${n}`)!, lexicon));
+      expect(line, `${book} ${n}`).toMatch(/^suspect pairs: [1-9]\d* \(/);
+    }
   });
 });
 
