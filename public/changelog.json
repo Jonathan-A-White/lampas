@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.617",
+    "date": "2026-12-13",
+    "story": "mw-u2w5klk.239",
+    "kind": "new",
+    "text": "The Septuagint's Hosea chapters 10 to 14 now have their word-by-word grammar, so all of Hosea can be read with it."
+  },
+  {
+    "version": "0.7.617",
+    "date": "2026-12-13",
+    "story": "mw-fnvjof.17.443",
+    "kind": "fixed",
+    "text": "a word tapped while David's reading is paused is now heard on the car's Bluetooth, and David goes on from where he was."
+  },
+  {
     "version": "0.7.616",
     "date": "2026-12-13",
     "story": "mw-fnvjof.17.317.18",

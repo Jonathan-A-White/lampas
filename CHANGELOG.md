@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.617
+_2026-12-13_
+- New: The Septuagint's Hosea chapters 10 to 14 now have their word-by-word grammar, so all of Hosea can be read with it.
+- Fixed: a word tapped while David's reading is paused is now heard on the car's Bluetooth, and David goes on from where he was.
+
 ## 0.7.616
 _2026-12-13_
 - Fixed: In the installed app the split under the text no longer leaves an empty band above the chapter line, so the timeline shows its five rows at Half.
