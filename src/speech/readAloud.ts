@@ -26,7 +26,7 @@ import type { SpeechLanguage } from './languages';
 import { hebrewVoiceForm } from './pronunciation';
 import type { ReadSpan } from './readSpan';
 import { showSession } from './mediaSession';
-import { pauseRecording, playRecording, resumeRecording, seekToVerse, stopRecording } from './recordedVoice';
+import { pauseRecording, playRecording, releaseRecording, resumeRecording, seekToVerse, stopRecording } from './recordedVoice';
 import { titleOf } from '../data/books';
 import { dropWaiting } from './tutorWaiting';
 import { keepAwake, letSleep } from './wakeLock';
@@ -153,6 +153,9 @@ let recordedUntil = 0;
 let inDavid = false;
 /** The recording plays whatever the plan holds in Greek or Hebrew (a reading that went on into a chapter with woven words): those words are on screen, not spoken. */
 let davidThrough = false;
+/** The phone's voice has the reading (its last verse was handed to it, not to a recording): Hands-free lets go of the car's microphone meanwhile (src/handsFree/session.ts, mw-fnvjof.17.437).
+ * Set where the phone's voice is handed a verse (readVerse), cleared where a recording plays and where the reading ends, so a reading in David never reads as the phone's for a moment. */
+let byPhone = false;
 /** A paused recorded reading was skipped on past a chapter's last verse (skipRecordedVerse): the next chapter is opened for it and waits there, paused (mw-82lb97i.47). */
 let holdOnCross = false;
 /** The lock screen shows this reading (src/speech/mediaSession.ts, mw-82lb97i.7): a recording is, or was just, its sound, and it goes on into the next chapter's recording. The phone's voice never has one. */
@@ -207,6 +210,7 @@ function finish(my: number, natural = false): void {
   const was = inDavid;
   dropRecording();
   inDavid = natural && was;
+  byPhone = false;
   lockScreen = false;
   letSleep();
   suspended = null;
@@ -369,11 +373,25 @@ function readVerse(verse: number, my: number): void {
   const at = plan.findIndex((v) => v.n === verse);
   const entry = plan[at];
   if (!entry) return finish(my);
-  // the phone's voice reads from here: the lock screen has nothing of a recording to show
+  // the phone's voice reads from here: the lock screen has nothing of a recording to show, and David's element lets go of the phone's audio before the voice is handed a word
+  // (mw-fnvjof.17.437: a paused element kept its player, session and focus, and on his car's Bluetooth the phone voice went silent after David)
   if (lockScreen) holdLockScreen(false);
+  releaseRecording();
+  byPhone = true;
   markVerse(verse, at);
   if (entry.runs.length === 0) return afterVerse(at, my);
-  playPieces(piecesOf(entry.runs), my, () => afterVerse(at, my), entry.runs.every((r) => r.slow));
+  const speak = (): void => playPieces(piecesOf(entry.runs), my, () => afterVerse(at, my), entry.runs.every((r) => r.slow));
+  // Hands-free on the car's microphone lets go of it as the phone's voice takes the reading, and the voice waits for it to close and settle (the gate, src/handsFree/session.ts); with no
+  // microphone to let go the gate goes on at once. An answer waited at the gate already (startReading).
+  if (!answerGate || state.answer !== null) return speak();
+  gatedEpoch = my;
+  answerGate(() => {
+    if (gatedEpoch === my) gatedEpoch = -1;
+    if (my !== epoch) return;
+    // paused while it waited: his Resume reads the verse from its start (resumeReading)
+    if (state.status !== 'reading') return;
+    speak();
+  });
 }
 
 // The recorded voice (mw-82lb97i.3, docs/read-aloud.md 'The recorded voice'): the state, the verses, the span and the crossing are the same as the phone's; only
@@ -397,6 +415,9 @@ const recordable = (verses: PlanVerse[]): boolean => davidThrough || englishOnly
 
 /** Whether the reading in hand is, or was just, David's (src/speech/crossing.ts). */
 export const readingInDavid = (): boolean => inDavid;
+
+/** Whether the phone's voice has the reading in hand (read or paused, or at a chapter's door after a chapter it read): not a recording (src/handsFree/session.ts, mw-fnvjof.17.437). */
+export const phoneVoiceReads = (): boolean => byPhone && state.status !== 'idle';
 
 /** Stops the recording, if one plays, and forgets it. */
 function dropRecording(): void {
@@ -434,6 +455,7 @@ function playFromRecording(timings: ChapterTimings, from: number, my: number, ti
   // a play() that threw at once has already handed the verse to the phone's voice (recordingFailed)
   if (recording === timings) {
     inDavid = true;
+    byPhone = false;
     lockScreen = true;
     set({ ...state, onBar: true, recorded: true });
     markVerse(from, at);
@@ -532,6 +554,7 @@ export function startReading(options: StartOptions): void {
   holdOnCross = false;
   resetInterrupts();
   dropRecording();
+  byPhone = false;
   lockScreen = false;
   if (getSpeech().status !== 'idle') engineStop();
   plan = options.plan;
@@ -560,7 +583,8 @@ export function startReading(options: StartOptions): void {
   } else begin();
 }
 
-/** Waits, before an answer's voice starts, for the microphone to be let go (src/handsFree/session.ts sets it): `go` is called once, at once when no microphone is open. */
+/** Waits, before an answer's voice starts and before the phone's voice is handed each verse of a reading, for the microphone to be let go where it must be (src/handsFree/session.ts sets it:
+ * the tutor's answer, and the phone's voice while the wake listens on the car's microphone, mw-fnvjof.17.437): `go` is called once, at once when no microphone need close. */
 let answerGate: ((go: () => void) => void) | null = null;
 /** The reading of this epoch waits at the gate: the engine is silent meanwhile, and the reading is not over. */
 let gatedEpoch = -1;
@@ -838,6 +862,7 @@ export function stopReading(): void {
   }
   epoch++;
   dropRecording();
+  byPhone = false;
   lockScreen = false;
   letSleep();
   suspended = null;

@@ -1,7 +1,8 @@
 // tests/support/fake-audio.ts — the phone's audio element for the jsdom steps (jsdom plays nothing): play() is recorded with the path of the
 // src it was asked to play and resolves, as the sound starts, and 'playing' follows it; the sound ends when the test says (end(), which fires 'ended' as a phone does) and
 // pause() stops it. Used where the app plays a bundled clip (a one-letter Greek word's sound, mw-5r3p30.347) and the recorded voice (mw-82lb97i.3): the element's
-// time moves only when the test moves it (advanceTo, which fires 'timeupdate' every quarter second of the recording as a phone does), and fail() fires 'error'.
+// time moves only when the test moves it (advanceTo, which fires 'timeupdate' every quarter second of the recording as a phone does), and fail() fires 'error'. load() is
+// recorded with the src it loaded ('' when the src was taken off: the element let go of its player, mw-fnvjof.17.437).
 // Undo with vi.restoreAllMocks().
 import { vi } from 'vitest';
 
@@ -24,6 +25,8 @@ export interface FakeAudio {
   advanceTo(second: number): void;
   /** the last element played fails to load or play ('error') */
   fail(): void;
+  /** the src of each element at each load(), in order ('' for one with no src: an element emptied, its player let go) */
+  loads: string[];
 }
 
 const pathOf = (src: string): string => (src.startsWith('blob:') ? src : decodeURIComponent(new URL(src, 'http://localhost/').pathname));
@@ -39,6 +42,7 @@ export function stubAudio(): FakeAudio {
     sources: [],
     playedAt: [],
     onPlay: null,
+    loads: [],
     playing: () => now,
     last: () => lastPlayed,
     end() {
@@ -80,6 +84,11 @@ export function stubAudio(): FakeAudio {
   });
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (this: HTMLMediaElement) {
     if (now === this) now = null;
+  });
+  // load() (jsdom has none) starts the element afresh from its src as a browser does: what played stops, and with no src the element holds nothing
+  vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(function (this: HTMLMediaElement) {
+    if (now === this) now = null;
+    fake.loads.push(this.getAttribute('src') ?? '');
   });
   return fake;
 }

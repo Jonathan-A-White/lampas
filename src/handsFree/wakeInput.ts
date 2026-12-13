@@ -46,12 +46,15 @@ const silentInputs = new Set<string>();
 let silentAmong = '';
 /** The input the wake last settled on as live (not the default, which is whatever the phone picks), kept with the marks for the command that follows. */
 let liveInput: { id: string; label: string } | null = null;
+/** The input the wake last opened, live or still on trial (wakeOnCarInput): kept while the wake is let go, forgotten with the marks. */
+let openedInput: { id: string; label: string } | null = null;
 
 /** Forgets every silent input (tests; a reload does the same). */
 export function forgetWakeInputs(): void {
   silentInputs.clear();
   silentAmong = '';
   liveInput = null;
+  openedInput = null;
 }
 
 /** Whether the wake found this input (by deviceId) silent: the command's own choice leaves it too (mw-5r3p30.1235). */
@@ -64,6 +67,16 @@ export function wakeLiveInput(): { id: string; label: string } | null {
   return liveInput;
 }
 
+/** Whether the input the wake listens on, or last opened (live, or still on trial: the route is made as it opens), is the car's (or a headset's) Bluetooth or hands-free microphone, as the
+ * shared chooser names one, and not found silent since.
+ * On Android an open microphone on such an input puts the phone on the call route (Bluetooth SCO): the browser's own sound goes with it to the car, but the phone's voice, which Android's
+ * TTS engine speaks as another app, is not carried there (mw-fnvjof.17.437). It stays true while the wake is let go, until the list of inputs changes. */
+export function wakeOnCarInput(): boolean {
+  const input = openedInput ?? liveInput;
+  if (!input || silentInputs.has(input.id)) return false;
+  return chooseInput([{ kind: 'audioinput', deviceId: input.id, label: input.label }]) !== undefined;
+}
+
 /** The marks hold only for the list they were made among: the car connecting or going changes the list, and every input may be heard again. */
 function keepMarksFor(devices: readonly InputDevice[]): void {
   const print = devices
@@ -73,6 +86,7 @@ function keepMarksFor(devices: readonly InputDevice[]): void {
   if (print === silentAmong) return;
   silentInputs.clear();
   liveInput = null;
+  openedInput = null;
   silentAmong = print;
 }
 
@@ -240,6 +254,8 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
     }
     const track = stream.getAudioTracks()[0];
     const label = track?.label || name;
+    // the phone's route is made as the input opens, live or not yet judged (wakeOnCarInput)
+    openedInput = { id, label };
     let running: RunningWake | null = null;
     let verdict: Verdict | null = watch === 'off' ? 'live' : null;
     const openedAt = Date.now();

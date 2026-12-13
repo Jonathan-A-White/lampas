@@ -18,6 +18,7 @@
 // load 1.03 s a second at 1.25x, the audio itself slow) it is carried at the second's own speed, never slower than real time, or the sound was put 0.14 s ahead of itself
 // and David stopped 111 to 185 ms before a span's end (mw-ar5k42b.23, carrySpeed).
 // Whether he wants it is his Bible voice setting (wantsRecording(), mw-82lb97i.6); recordingFor() is the rule a tap decides by, with no wait.
+// Before the phone's voice reads, the element is let go (releaseRecording, mw-fnvjof.17.437): paused, its src taken off and emptied, so no player of the page holds the phone's audio.
 import type { Chapter } from '../data/chapter';
 import { chapterTimingsNow, spanOf, verseAt, type ChapterTimings } from '../data/audioTimings';
 import { bibleVoiceSetting, type BibleVoice } from '../settings/definitions/bibleVoice';
@@ -462,6 +463,26 @@ export function resumeRecording(): void {
 /** Stops the recording and forgets its listener: every new reading and every Stop comes here. */
 export function stopRecording(): void {
   halt();
+}
+
+/** Lets go of the recording altogether before the phone's voice reads (mw-fnvjof.17.437): the element is paused, its src taken off and emptied (load()), so the browser drops its player
+ * and, with it, the media session and audio focus a player holds even paused (Chrome on Android keeps both for a paused element that still has its src). The phone's voice is another app's
+ * sound there (Android's TTS engine), and his car went silent when it began after David's. The element itself is kept (made once, for the app's life); the next recording sets its src afresh.
+ * Nothing when no recording is loaded. */
+export function releaseRecording(): void {
+  if (!element) return;
+  if (wantPlaying || listener) halt();
+  if (element.getAttribute('src') === null) return;
+  element.pause();
+  mute(false);
+  if (element.volume !== 1) element.volume = 1; // a stop at a span's end left it faded to silence
+  element.removeAttribute('src');
+  element.load();
+  loadedAudio = null;
+  timings = null;
+  lastVerse = null;
+  pendingStart = null;
+  holdStill();
 }
 
 /** His English speed: the recording plays at it, keeping its pitch; a change while it plays takes effect at once. */
