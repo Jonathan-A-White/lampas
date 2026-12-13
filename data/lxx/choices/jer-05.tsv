@@ -1,0 +1,712 @@
+ref	parsing	lemma	mark	confidence	note
+Jer.23:1#1	INJ	ὦ	guess	0.40	guess: the model answered with no candidates
+Jer.23:1#7	T-APN	ὁ		0.80	
+Jer.23:1#8	N-APN	πρόβατον		0.80	
+Jer.23:1#10	N-GSF	νομή		0.80	
+Jer.23:1#11	P-GPM	αὐτός		0.80	
+Jer.23:2#2	D-ASN	οὗτος		0.80	
+Jer.23:2#3	D-APN	ὅδε, ἥδε		0.80	
+Jer.23:2#13	V-AAI-2P	διασκορπίζω		0.80	
+Jer.23:2#14	T-APN	ὁ		0.80	
+Jer.23:2#15	N-APN	πρόβατον		0.80	
+Jer.23:2#19	P-APN	αὐτός		0.80	
+Jer.23:2#23	P-APN	αὐτός		0.80	
+Jer.23:2#26	V-PAI-1S	ἐκδικέω		0.80	
+Jer.23:2#30	T-APN	ὁ		0.80	
+Jer.23:2#31	A-APN	πονηρός		0.80	
+Jer.23:2#32	N-APN	ἐπιτήδευμα		0.80	
+Jer.23:3#13	ADV	οὗ		0.80	
+Jer.23:3#23	P-GPM	αὐτός		0.80	
+Jer.23:3#27	V-FPI-3P	πληθύνω		0.80	
+Jer.23:4#2	V-FAI-1S	ἀνίστημι		0.80	
+Jer.23:4#3	P-DPM	αὐτός		0.80	
+Jer.23:4#5	R-NPM	ὅς, ἥ		0.80	
+Jer.23:4#6	V-FAI-3P	ποιμαίνω		0.80	
+Jer.23:4#10	V-FOI-3P	φοβέω		0.80	
+Jer.23:4#13	V-FPI-3P	πτοέω		0.80	
+Jer.23:5#7	V-FAI-1S	ἀνίστημι		0.80	
+Jer.23:5#8	T-DSM	ὁ		0.80	
+Jer.23:5#9	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
+Jer.23:5#16	V-FAI-3S	συνίημι		0.80	
+Jer.23:5#19	N-ASN	κρίμα		0.80	
+Jer.23:6#4	P-GSM	αὐτός		0.80	
+Jer.23:6#9	N-NSM	Ἰσραήλ		0.80	
+Jer.23:6#13	D-NSN	οὗτος		0.80	
+Jer.23:6#14	T-NSN	ὁ		0.80	
+Jer.23:6#15	N-NSN	ὄνομα		0.80	
+Jer.23:6#16	P-GSM	αὐτός		0.80	
+Jer.23:6#17	R-ASN	ὅς, ἥ		0.80	
+Jer.23:6#21	N-NSM	Ἰωσέδεκ	unsure	0.50	model: unsure
+Jer.23:7#2	D-ASN	οὗτος		0.80	
+Jer.23:7#18	N-GSM	Ἰσραήλ		0.80	
+Jer.23:8#6	A-ASN	ἅπας		0.80	
+Jer.23:8#7	T-ASN	ὁ		0.80	
+Jer.23:8#8	N-ASN	σπέρμα		0.80	
+Jer.23:8#9	N-GSM	Ἰσραήλ		0.80	
+Jer.23:8#16	T-GPF	ὁ		0.80	
+Jer.23:8#17	N-GPF	χώρα		0.80	
+Jer.23:8#18	ADV	οὗ		0.80	
+Jer.23:8#23	V-AAI-3S	ἀποκαθίστημι		0.80	
+Jer.23:8#28	P-GPM	αὐτός		0.80	
+Jer.23:9#11	A-NPN	πᾶς		0.80	
+Jer.23:9#12	T-NPN	ὁ		0.80	
+Jer.23:9#13	N-NPN	ὀστέον		0.80	
+Jer.23:9#22	V-PPP-NSM	συνέχω		0.80	
+Jer.23:9#31	N-GSF	εὐπρέπεια		0.80	
+Jer.23:9#33	P-GSM	αὐτός		0.80	
+Jer.23:10#4	D-GPN	οὗτος	unsure	0.50	model: unsure
+Jer.23:10#8	V-API-3P	ξηραίνω		0.80	
+Jer.23:10#10	N-NPF	νομή		0.80	
+Jer.23:10#17	P-GPM	αὐτός		0.80	
+Jer.23:10#22	P-GPM	αὐτός		0.80	
+Jer.23:11#11	V-2AAI-1S	εἴδω		0.80	
+Jer.23:11#13	P-GPM	αὐτός		0.80	
+Jer.23:12#2	D-ASN	οὗτος		0.80	
+Jer.23:12#6	P-GPM	αὐτός		0.80	
+Jer.23:12#7	P-DPM	αὐτός		0.80	
+Jer.23:12#9	N-ASN	ὀλίσθημα		0.80	
+Jer.23:12#19	V-FAI-1S	ἐπάγω		0.80	
+Jer.23:12#22	A-APN	κακός		0.80	
+Jer.23:12#26	P-GPM	αὐτός		0.80	
+Jer.23:13#6	V-2AAI-1S	εἴδω		0.80	
+Jer.23:13#7	N-APN	ἀνόμημα		0.80	
+Jer.23:13#17	N-ASM	Ἰσραήλ		0.80	
+Jer.23:14#5	N-GSF	Ἱερουσαλήμ		0.80	
+Jer.23:14#7	A-APN	φρικτός		0.80	
+Jer.23:14#8	V-PMP-APM	μοιχάω		0.80	
+Jer.23:14#12	N-DPN	ψεῦδος		0.80	
+Jer.23:14#14	V-PNP-APM	ἀντιλαμβάνω		0.80	
+Jer.23:14#17	T-GSN	ὁ		0.80	
+Jer.23:14#19	V-2APN	ἀποστρέφω		0.80	
+Jer.23:14#20	A-ASM	ἕκαστος		0.80	
+Jer.23:14#24	P-GSM	αὐτός		0.80	
+Jer.23:14#31	N-NPN	Σόδομα		0.80	
+Jer.23:15#2	D-ASN	οὗτος		0.80	
+Jer.23:15#3	D-APN	ὅδε, ἥδε		0.80	
+Jer.23:15#12	V-FAI-1S	ποτίζω		0.80	
+Jer.23:15#14	N-ASN	ὕδωρ, ὕδατος		0.80	
+Jer.23:15#15	A-ASN	πικρός		0.80	
+Jer.23:15#20	N-GSF	Ἱερουσαλήμ		0.80	
+Jer.23:15#22	N-NSM	μολυσμός		0.80	
+Jer.23:16#4	N-NSM	παντοκράτωρ		0.80	
+Jer.23:16#6	V-PAM-2P	ἀκούω		0.80	
+Jer.23:16#13	F-3DPM	ἑαυτοῦ		0.80	
+Jer.23:16#16	N-GSF	καρδία		0.80	
+Jer.23:16#17	P-GPM	αὐτός		0.80	
+Jer.23:17#2	T-DPM	ὁ		0.80	
+Jer.23:17#3	V-PMP-DPM	ἀπωθέω	unsure	0.50	model: unsure
+Jer.23:17#11	A-DPM	πᾶς		0.80	
+Jer.23:17#12	T-DPM	ὁ		0.80	
+Jer.23:17#13	V-PNP-DPM	πορεύομαι		0.80	
+Jer.23:17#16	P-GPM	αὐτός		0.80	
+Jer.23:17#17	A-DSM	πᾶς		0.80	
+Jer.23:17#18	T-DSM	ὁ		0.80	
+Jer.23:17#19	V-PNP-DSM	πορεύομαι		0.80	
+Jer.23:17#21	N-GSF	καρδία		0.80	
+Jer.23:17#22	P-GSM	αὐτός		0.80	
+Jer.23:17#28	A-NPN	κακός		0.80	
+Jer.23:18#2	I-NSM	τίς		0.80	
+Jer.23:18#11	P-GSM	αὐτός		0.80	
+Jer.23:18#12	I-NSM	τίς		0.80	
+Jer.23:18#13	V-ADI-3S	ἐνωτίζομαι		0.80	
+Jer.23:19#9	N-ASM	συσσεισμός	guess	0.40	guess: the model answered with no candidates
+Jer.23:19#10	V-PPP-NSF	συστρέφω		0.80	
+Jer.23:19#12	T-APM	ὁ		0.80	
+Jer.23:19#13	A-APM	ἀσεβής		0.80	
+Jer.23:20#9	P-ASN	αὐτός		0.80	
+Jer.23:20#12	N-GSF	καρδία		0.80	
+Jer.23:20#13	P-GSM	αὐτός		0.80	
+Jer.23:20#15	A-GSN	ἔσχατος	unsure	0.50	model: unsure
+Jer.23:20#18	V-FAI-3P	νοέω		0.80	
+Jer.23:20#19	P-ASN	αὐτός		0.80	
+Jer.23:21#2	V-IAI-1S	ἀποστέλλω		0.80	
+Jer.23:22#19	V-IAI-3P	ἀποστρέφω		0.80	
+Jer.23:22#25	P-GPM	αὐτός		0.80	
+Jer.23:24#2	V-FPI-3S	κρύπτω		0.80	
+Jer.23:24#3	X-NSM	τις		0.80	
+Jer.23:24#5	A-DPN	κρυφαῖος	unsure	0.50	model: unsure
+Jer.23:24#19	V-PAI-1S	πληρόω		0.80	
+Jer.23:25#2	R-APN	ὅς, ἥ		0.80	
+Jer.23:25#6	V-PAI-3P	προφητεύω		0.80	
+Jer.23:25#11	A-APN	ψευδής		0.80	
+Jer.23:25#13	V-AMI-1S	ἐνυπνιάζω		0.80	
+Jer.23:25#14	N-ASN	ἐνύπνιον		0.80	
+Jer.23:26#10	A-APN	ψευδής		0.80	
+Jer.23:26#15	T-APN	ὁ		0.80	
+Jer.23:26#16	N-APN	θέλημα		0.80	
+Jer.23:26#17	N-GSF	καρδία		0.80	
+Jer.23:26#18	P-GPM	αὐτός		0.80	
+Jer.23:27#1	T-GPM	ὁ		0.80	
+Jer.23:27#2	V-PNP-GPM	λογίζομαι		0.80	
+Jer.23:27#11	P-GPM	αὐτός		0.80	
+Jer.23:27#12	R-APN	ὅς, ἥ		0.80	
+Jer.23:27#13	V-INI-3P	διηγέομαι		0.80	
+Jer.23:27#15	T-DSM	ὁ		0.80	
+Jer.23:27#16	ADV	πλησίον		0.80	
+Jer.23:27#17	P-GSM	αὐτός		0.80	
+Jer.23:27#22	P-GPM	αὐτός		0.80	
+Jer.23:28#4	R-DSM	ὅς, ἥ		0.80	
+Jer.23:28#5	T-NSN	ὁ		0.80	
+Jer.23:28#6	N-NSN	ἐνύπνιον		0.80	
+Jer.23:28#8	V-ADM-3S	διηγέομαι		0.80	
+Jer.23:28#9	T-ASN	ὁ		0.80	
+Jer.23:28#10	N-ASN	ἐνύπνιον		0.80	
+Jer.23:28#11	P-GSM	αὐτός		0.80	
+Jer.23:28#14	R-DSM	ὅς, ἥ		0.80	
+Jer.23:28#20	V-ADM-3S	διηγέομαι		0.80	
+Jer.23:28#26	I-NSN	τίς	unsure	0.50	model: unsure
+Jer.23:28#27	T-NSN	ὁ		0.80	
+Jer.23:28#28	N-NSN	ἄχυρον		0.80	
+Jer.23:29#13	N-NSN	πῦρ		0.80	
+Jer.23:29#16	N-NSM	πέλυξ		0.80	
+Jer.23:32#2	D-ASN	οὗτος		0.80	
+Jer.23:32#10	N-APN	ἐνύπνιον		0.80	
+Jer.23:32#11	A-APN	ψευδής		0.80	
+Jer.23:32#14	V-INI-3P	διηγέομαι		0.80	
+Jer.23:32#15	P-APN	αὐτός		0.80	
+Jer.23:32#22	T-DPN	ὁ		0.80	
+Jer.23:32#23	N-DPN	ψεῦδος		0.80	
+Jer.23:32#24	P-GPM	αὐτός		0.80	
+Jer.23:32#27	T-DPM	ὁ		0.80	
+Jer.23:32#28	A-DPM	πλάνος	unsure	0.50	model: unsure
+Jer.23:32#29	P-GPM	αὐτός		0.80	
+Jer.23:32#38	P-DPM	αὐτός		0.80	
+Jer.23:33#12	I-NSN	τίς	unsure	0.50	model: unsure
+Jer.23:33#13	T-NSN	ὁ		0.80	
+Jer.23:33#14	N-NSN	λῆμμα		0.80	
+Jer.23:33#18	P-DPM	αὐτός		0.80	
+Jer.23:33#21	T-NSN	ὁ		0.80	
+Jer.23:33#22	N-NSN	λῆμμα		0.80	
+Jer.23:33#24	V-FAI-1S	ῥάσσω	unsure	0.50	model: unsure
+Jer.23:34#9	R-NPM	ὅς, ἥ		0.80	
+Jer.23:34#12	N-ASN	λῆμμα		0.80	
+Jer.23:34#22	P-GSM	αὐτός		0.80	
+Jer.23:35#6	ADV	πλησίον		0.80	
+Jer.23:35#7	P-GSM	αὐτός		0.80	
+Jer.23:35#13	P-GSM	αὐτός		0.80	
+Jer.23:35#14	I-ASN	τίς		0.80	
+Jer.23:35#18	I-ASN	τίς		0.80	
+Jer.23:36#2	N-ASN	λῆμμα		0.80	
+Jer.23:36#5	V-PAM-2P	ὀνομάζω		0.80	
+Jer.23:36#8	T-NSN	ὁ		0.80	
+Jer.23:36#9	N-NSN	λῆμμα		0.80	
+Jer.23:36#15	P-GSM	αὐτός		0.80	
+Jer.23:37#3	I-ASN	τίς		0.80	
+Jer.23:38#2	D-ASN	οὗτος		0.80	
+Jer.23:38#3	D-APN	ὅδε, ἥδε		0.80	
+Jer.23:38#10	R-GPN	ὅς, ἥ		0.80	
+Jer.23:38#11	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον		0.80	
+Jer.23:38#15	N-ASN	λῆμμα		0.80	
+Jer.23:38#24	N-ASN	λῆμμα		0.80	
+Jer.23:39#2	D-ASN	οὗτος		0.80	
+Jer.23:39#7	V-PAI-1S	ῥάσσω		0.80	
+Jer.23:40#12	V-FPI-3S	ἐπιλανθάνομαι		0.80	
+Jer.24:1#9	N-ASN	πρόσωπον		0.80	
+Jer.24:1#13	T-ASN	ὁ		0.80	
+Jer.24:1#15	N-ASM	Ναβουχοδονόσορ		0.80	
+Jer.24:1#21	N-GSM	Ἰωακείμ		0.80	
+Jer.24:1#23	N-GSM	Ἰούδας		0.80	
+Jer.24:1#37	N-GSF	Ἱερουσαλήμ		0.80	
+Jer.24:1#42	N-ASF	Βαβυλών		0.80	
+Jer.24:2#9	T-NPN	ὁ		0.80	
+Jer.24:2#10	N-NPN	σῦκον		0.80	
+Jer.24:2#11	T-NPN	ὁ		0.80	
+Jer.24:2#12	A-NPN	πρώϊμος		0.80	
+Jer.24:2#21	R-NPN	ὅς, ἥ		0.80	
+Jer.24:2#23	V-FPI-3S	βιβρώσκω		0.80	
+Jer.24:2#26	P-GPN	αὐτός		0.80	
+Jer.24:3#6	I-ASN	τίς		0.80	
+Jer.24:3#8	V-PAI-2S	ὁράω		0.80	
+Jer.24:3#9	N-VSM	Ἱερεμίας		0.80	
+Jer.24:3#12	N-APN	σῦκον	unsure	0.50	model: unsure
+Jer.24:3#13	T-NPN	ὁ		0.80	
+Jer.24:3#14	A-NPN	χρηστός		0.80	
+Jer.24:3#15	A-NPN	χρηστός		0.80	
+Jer.24:3#18	T-NPN	ὁ		0.80	
+Jer.24:3#19	A-NPN	πονηρός		0.80	
+Jer.24:3#20	A-NPN	πονηρός		0.80	
+Jer.24:3#22	R-NPN	ὅς, ἥ		0.80	
+Jer.24:3#24	V-FPI-3S	βιβρώσκω		0.80	
+Jer.24:3#27	P-GPN	αὐτός		0.80	
+Jer.24:5#1	D-APN	ὅδε, ἥδε		0.80	
+Jer.24:5#6	N-GSM	Ἰσραήλ		0.80	
+Jer.24:5#8	T-NPN	ὁ		0.80	
+Jer.24:5#9	N-NPN	σῦκον		0.80	
+Jer.24:5#10	T-NPN	ὁ		0.80	
+Jer.24:5#11	A-NPN	χρηστός		0.80	
+Jer.24:5#12	D-NPN	οὗτος		0.80	
+Jer.24:5#19	V-RAI-1S	ἐξαποστέλλω		0.80	
+Jer.24:5#23	D-GSM	οὗτος		0.80	
+Jer.24:5#28	A-APN	ἀγαθός		0.80	
+Jer.24:6#2	V-FAI-1S	στηρίζω		0.80	
+Jer.24:6#9	A-APN	ἀγαθός		0.80	
+Jer.24:6#11	V-FAI-1S	ἀποκαθίστημι		0.80	
+Jer.24:6#18	A-APN	ἀγαθός		0.80	
+Jer.24:6#28	V-FAI-1S	καταφυτεύω		0.80	
+Jer.24:6#33	V-AAS-1S	ἐκτίλλω		0.80	
+Jer.24:7#3	P-DPM	αὐτός		0.80	
+Jer.24:7#5	T-GSN	ὁ		0.80	
+Jer.24:7#6	V-RAN	εἴδω		0.80	
+Jer.24:7#21	P-DPM	αὐτός		0.80	
+Jer.24:7#25	V-2FPI-3P	ἐπιστρέφω		0.80	
+Jer.24:7#32	P-GPM	αὐτός		0.80	
+Jer.24:8#3	T-NPN	ὁ		0.80	
+Jer.24:8#4	N-NPN	σῦκον		0.80	
+Jer.24:8#5	T-NPN	ὁ		0.80	
+Jer.24:8#6	A-NPN	πονηρός		0.80	
+Jer.24:8#7	R-NPN	ὅς, ἥ		0.80	
+Jer.24:8#9	V-FPI-3S	βιβρώσκω		0.80	
+Jer.24:8#12	P-GPN	αὐτός		0.80	
+Jer.24:8#13	D-APN	ὅδε, ἥδε		0.80	
+Jer.24:8#19	N-ASM	Σεδεκίας		0.80	
+Jer.24:8#21	N-GSM	Ἰούδας		0.80	
+Jer.24:8#25	P-GSM	αὐτός		0.80	
+Jer.24:8#27	T-ASN	ὁ		0.80	
+Jer.24:8#28	A-ASN	κατάλοιπος		0.80	
+Jer.24:8#29	N-GSF	Ἱερουσαλήμ		0.80	
+Jer.24:8#31	V-RPP-APM	ὑπολείπω	unsure	0.50	model: unsure
+Jer.24:9#5	N-ASM	διασκορπισμός		0.80	
+Jer.24:9#20	N-ASN	μῖσος		0.80	
+Jer.24:9#27	ADV	οὗ		0.80	
+Jer.24:10#5	T-ASM	ὁ		0.80	
+Jer.24:10#6	N-ASM	λιμός	guess	0.40	guess: the model chose outside the candidates
+Jer.24:10#21	P-DPM	αὐτός		0.80	
+Jer.25:1#8	A-ASM	πᾶς		0.80	
+Jer.25:1#11	N-GSM	Ἰούδας		0.80	
+Jer.25:1#17	T-GSM	ὁ		0.80	
+Jer.25:1#18	N-GSM	Ἰωακείμ		0.80	
+Jer.25:1#20	N-GSM	Ἰωσίας		0.80	
+Jer.25:1#22	N-GSM	Ἰούδας		0.80	
+Jer.25:2#4	A-ASM	πᾶς		0.80	
+Jer.25:2#7	N-GSM	Ἰούδας		0.80	
+Jer.25:2#12	N-ASF	Ἱερουσαλήμ		0.80	
+Jer.25:3#4	N-GSM	Ἰωσίας		0.80	
+Jer.25:3#6	N-GSM	Ἀμώς		0.80	
+Jer.25:3#8	N-GSM	Ἰούδας		0.80	
+Jer.25:3#16	A-APN	τρεῖς, τρία		0.80	
+Jer.25:3#17	N-APN	ἔτος		0.80	
+Jer.25:4#2	V-IAI-1S	ἀποστέλλω		0.80	
+Jer.25:4#17	V-2AAI-2P	προσέχω		0.80	
+Jer.25:5#2	V-2APM-2P	ἀποστρέφω		0.80	
+Jer.25:5#7	P-GSM	αὐτός		0.80	
+Jer.25:6#3	PREP	ὀπίσω		0.80	
+Jer.25:6#4	N-GPM	θεός		0.80	
+Jer.25:6#5	A-GPM	ἀλλότριος		0.80	
+Jer.25:6#8	P-DPM	αὐτός		0.80	
+Jer.25:6#12	P-DPM	αὐτός		0.80	
+Jer.25:6#15	V-PAS-2P	παροργίζω		0.80	
+Jer.25:8#2	D-ASN	οὗτος		0.80	
+Jer.25:8#3	D-APN	ὅδε, ἥδε		0.80	
+Jer.25:9#10	V-FAI-1S	ἄγω		0.80	
+Jer.25:9#23	A-APN	πᾶς		0.80	
+Jer.25:9#24	T-APN	ὁ		0.80	
+Jer.25:9#25	N-APN	ἔθνος		0.80	
+Jer.25:9#26	T-APN	ὁ		0.80	
+Jer.25:9#30	V-FAI-1S	ἐξερημόω		0.80	
+Jer.25:9#39	N-ASM	συριγμός		0.80	
+Jer.25:10#4	P-GPM	αὐτός		0.80	
+Jer.25:10#18	N-ASN	φῶς		0.80	
+Jer.25:11#14	N-APN	ἔτος		0.80	
+Jer.25:12#3	T-DSN	ὁ		0.80	
+Jer.25:12#6	N-APN	ἔτος		0.80	
+Jer.25:12#8	T-ASN	ὁ		0.80	
+Jer.25:12#9	N-ASN	ἔθνος		0.80	
+Jer.25:12#10	D-ASN	ἐκεῖνος		0.80	
+Jer.25:12#12	V-FMI-1S	τίθημι		0.80	
+Jer.25:13#2	V-FAI-1S	ἐπάγω		0.80	
+Jer.25:13#15	A-APN	πᾶς		0.80	
+Jer.25:13#16	T-APN	ὁ		0.80	
+Jer.25:13#17	V-RPP-APN	γράφω		0.80	
+Jer.25:13#21	D-DSN	οὗτος		0.80	
+Jer.25:14#1	R-APN	ὅς, ἥ		0.80	
+Jer.25:14#3	N-NSM	Ἱερεμίας		0.80	
+Jer.25:14#5	T-APN	ὁ		0.80	
+Jer.25:14#6	N-APN	ἔθνος		0.80	
+Jer.25:14#7	T-APN	ὁ		0.80	
+Jer.25:14#8	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jer.25:15#1	D-APN	ὅδε, ἥδε		0.80	
+Jer.25:15#5	T-NSN	ὁ		0.80	
+Jer.25:15#6	N-NSN	τόξον		0.80	
+Jer.25:15#7	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jer.25:15#9	N-GSF	δυναστεία		0.80	
+Jer.25:15#10	P-GPM	αὐτός		0.80	
+Jer.25:16#2	V-FAI-1S	ἐπάγω		0.80	
+Jer.25:16#4	N-ASM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jer.25:16#14	V-FAI-1S	διασπείρω		0.80	
+Jer.25:16#17	A-DPM	πᾶς		0.80	
+Jer.25:16#20	D-DPM	οὗτος		0.80	
+Jer.25:16#24	N-NSN	ἔθνος		0.80	
+Jer.25:16#25	R-NSN	ὅς, ἥ		0.80	
+Jer.25:16#31	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jer.25:17#2	V-FAI-1S	πτοέω		0.80	
+Jer.25:17#4	PREP	ἐναντίον		0.80	
+Jer.25:17#7	P-GPM	αὐτός		0.80	
+Jer.25:17#8	T-GPM	ὁ		0.80	
+Jer.25:17#9	V-PAP-GPM	ζητέω		0.80	
+Jer.25:17#12	P-GPM	αὐτός		0.80	
+Jer.25:17#14	V-FAI-1S	ἐπάγω		0.80	
+Jer.25:17#24	V-FAI-1S	ἐπαποστέλλω		0.80	
+Jer.25:17#25	PREP	ὀπίσω		0.80	
+Jer.25:17#26	P-GPM	αὐτός		0.80	
+Jer.25:17#31	T-GSN	ὁ		0.80	
+Jer.25:17#32	V-AAN	ἐξαναλίσκω		0.80	
+Jer.25:18#2	V-FAI-1S	τίθημι		0.80	
+Jer.25:18#7	N-DSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jer.25:19#4	A-GSN	ἔσχατος	unsure	0.50	model: unsure
+Jer.25:19#8	V-FAI-1S	ἀποστρέφω		0.80	
+Jer.25:19#11	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jer.26:1#3	V-PAP-GSM	βασιλεύω		0.80	
+Jer.26:1#4	N-GSM	Σεδεκίας	guess	0.40	guess: the model chose outside the candidates
+Jer.26:1#11	N-GSM	Αἰλάμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jer.26:2#5	N-GSM	Φαραώ		0.80	
+Jer.26:2#6	N-GSM	Νεχαώ		0.80	
+Jer.26:2#16	N-DSF	Χαρμείς	unsure	0.50	model: unsure
+Jer.26:2#19	N-NSM	Ναβουχοδονόσορ		0.80	
+Jer.26:2#27	N-GSM	Ἰωακείμ		0.80	
+Jer.26:2#29	N-GSM	Ἰούδας		0.80	
+Jer.26:3#2	N-APN	ὅπλον		0.80	
+Jer.26:3#6	V-2AAM-2P	προσάγω		0.80	
+Jer.26:4#2	V-AAM-2P	ἐπισάττω		0.80	
+Jer.26:4#5	V-2AAM-2P	ἐπιβαίνω		0.80	
+Jer.26:4#6	T-VPM	ὁ		0.80	
+Jer.26:4#7	N-VPM	ἱππεύς		0.80	
+Jer.26:4#9	V-2AAM-2P	καθίστημι		0.80	
+Jer.26:4#14	V-2AAM-2P	προσβάλλω		0.80	
+Jer.26:4#15	T-APN	ὁ		0.80	
+Jer.26:4#16	N-APN	δόρυ		0.80	
+Jer.26:5#1	I-ASN	τίς		0.80	
+Jer.26:5#4	V-PPI-3P	πτοέω		0.80	
+Jer.26:5#6	V-PAI-3P	ἀποχωρέω		0.80	
+Jer.26:5#8	T-ASN	ὁ		0.80	
+Jer.26:5#9	ADV	ὀπίσω	guess	0.40	guess: the model answered with no candidates
+Jer.26:5#12	P-GPM	αὐτός		0.80	
+Jer.26:5#13	V-2FPI-3P	κόπτω		0.80	
+Jer.26:5#14	N-DSF	φυγή		0.80	
+Jer.26:5#18	V-AAI-3P	ἀναστρέφω		0.80	
+Jer.26:5#19	V-PPP-NPM	περιέχω	unsure	0.50	model: unsure
+Jer.26:6#4	A-NSM	κοῦφος		0.80	
+Jer.26:6#7	V-PPM-3S	ἀνασῴζω	unsure	0.50	model: unsure
+Jer.26:6#12	T-NPN	ὁ		0.80	
+Jer.26:7#1	I-NSM	τίς		0.80	
+Jer.26:7#9	V-PAI-3P	κυμαίνω		0.80	
+Jer.26:7#10	N-ASN	ὕδωρ, ὕδατος	unsure	0.50	model: unsure
+Jer.26:8#1	N-NPN	ὕδωρ, ὕδατος		0.80	
+Jer.26:8#10	V-FAI-1S	κατακαλύπτω		0.80	
+Jer.26:9#1	V-2AAM-2P	ἐπιβαίνω		0.80	
+Jer.26:9#6	T-APN	ὁ		0.80	
+Jer.26:9#7	N-APN	ἅρμα		0.80	
+Jer.26:9#13	N-VPM	Λίβυς	unsure	0.50	model: unsure
+Jer.26:9#14	V-RPP-VPM	καθοπλίζω	unsure	0.50	model: unsure
+Jer.26:9#17	N-VPM	Λυδός	unsure	0.50	model: unsure
+Jer.26:9#19	V-AAM-2P	ἐντείνω		0.80	
+Jer.26:9#20	N-ASN	τόξον		0.80	
+Jer.26:10#15	P-GSM	αὐτός		0.80	
+Jer.26:10#24	V-FPI-3S	μεθύσκω		0.80	
+Jer.26:10#28	P-GPM	αὐτός		0.80	
+Jer.26:11#1	V-2AAM-2S	ἀναβαίνω		0.80	
+Jer.26:11#2	N-VSM	Γαλαάδ	unsure	0.50	model: unsure
+Jer.26:11#11	T-ASN	ὁ		0.80	
+Jer.26:11#12	A-ASN	κενός		0.80	
+Jer.26:11#13	V-AAI-2S	πληθύνω		0.80	
+Jer.26:11#14	N-APN	ἴαμα		0.80	
+Jer.26:12#2	N-NPN	ἔθνος		0.80	
+Jer.26:12#13	N-NSM	μαχητής		0.80	
+Jer.26:12#18	T-ASN	ὁ		0.80	
+Jer.26:12#19	P-ASN	αὐτός		0.80	
+Jer.26:13#1	R-APN	ὅς, ἥ		0.80	
+Jer.26:13#12	T-GSN	ὁ		0.80	
+Jer.26:13#13	V-AAN	κόπτω		0.80	
+Jer.26:14#1	V-AAM-2P	ἀναγγέλλω		0.80	
+Jer.26:14#3	N-ASM	Μάγδωλος	unsure	0.50	model: unsure
+Jer.26:14#5	V-AAM-2P	παραγγέλλω		0.80	
+Jer.26:14#7	N-ASF	Μέμφις		0.80	
+Jer.26:14#8	V-2AAM-2P	ἔπω, ἐρῶ, εἶπον		0.80	
+Jer.26:15#2	I-ASN	τίς		0.80	
+Jer.26:15#7	N-NSM	Ἆπις		0.80	
+Jer.26:16#2	T-NSN	ὁ		0.80	
+Jer.26:16#3	N-NSN	πλῆθος		0.80	
+Jer.26:16#12	ADV	πλησίον		0.80	
+Jer.26:16#13	P-GSM	αὐτός		0.80	
+Jer.26:16#17	V-AAS-1P	ἀναστρέφω		0.80	
+Jer.26:16#28	N-GSF	μάχαιρα		0.80	
+Jer.26:16#29	A-GSF	Ἑλληνικός		0.80	
+Jer.26:17#2	T-ASN	ὁ		0.80	
+Jer.26:17#3	N-ASN	ὄνομα		0.80	
+Jer.26:17#4	N-GSM	Φαραώ		0.80	
+Jer.26:17#5	N-GSM	Νεχαώ		0.80	
+Jer.26:17#8	N-ASM	Σαών	unsure	0.50	model: unsure
+Jer.26:17#9	N-ASM	Ἑσβεί	unsure	0.50	model: unsure
+Jer.26:17#10	N-ASM	Ἑμωήδ	unsure	0.50	model: unsure
+Jer.26:18#9	T-NSN	ὁ		0.80	
+Jer.26:18#10	N-NSN	Ἰταβύριον		0.80	
+Jer.26:19#1	N-APN	σκεῦος		0.80	
+Jer.26:19#4	F-2DSF	σεαυτοῦ		0.80	
+Jer.26:19#9	N-NSF	Μέμφις		0.80	
+Jer.26:19#17	T-ASN	ὁ		0.80	
+Jer.26:20#1	N-NSF	δάμαλις		0.80	
+Jer.26:20#2	V-RPP-NSF	καλλωπίζω	unsure	0.50	model: unsure
+Jer.26:20#4	N-NSN	ἀπόσπασμα		0.80	
+Jer.26:21#8	N-NPM	μόσχος		0.80	
+Jer.26:21#9	A-NPM	σιτευτός		0.80	
+Jer.26:21#10	V-PPP-NPM	τρέφω		0.80	
+Jer.26:21#31	P-GPM	αὐτός		0.80	
+Jer.26:23#3	N-APN	ξύλον		0.80	
+Jer.26:23#4	V-FAI-3P	ἐκκόπτω		0.80	
+Jer.26:23#13	V-APS-3S	εἰκάζω		0.80	
+Jer.26:23#21	P-DPM	αὐτός		0.80	
+Jer.26:25#3	V-PAI-1S	ἐκδικέω		0.80	
+Jer.26:25#10	N-ASM	Φαραώ		0.80	
+Jer.26:25#16	P-DSM	αὐτός		0.80	
+Jer.26:27#7	N-VSM	Ἰακώβ		0.80	
+Jer.26:27#8	CONJ-N	μηδέ		0.80	
+Jer.26:27#9	V-APS-2S	πτοέω		0.80	
+Jer.26:27#10	N-VSM	Ἰσραήλ		0.80	
+Jer.26:27#18	T-ASN	ὁ		0.80	
+Jer.26:27#19	N-ASN	σπέρμα		0.80	
+Jer.26:27#24	P-GPM	αὐτός		0.80	
+Jer.26:27#26	V-FAI-3S	ἀναστρέφω		0.80	
+Jer.26:27#27	N-NSM	Ἰακώβ		0.80	
+Jer.26:28#3	N-NSM	παῖς	unsure	0.50	model: unsure
+Jer.26:28#5	N-VSM	Ἰακώβ		0.80	
+Jer.26:28#14	A-NSF	ἀπτόητος		0.80	
+Jer.26:28#16	A-NSF	τρυφερός		0.80	
+Jer.26:28#19	V-FAI-1S	ποιέω		0.80	
+Jer.26:28#22	A-DSM	πᾶς	unsure	0.50	model: unsure
+Jer.26:28#32	V-AAS-1S	ποιέω		0.80	
+Jer.26:28#35	V-FAI-1S	παιδεύω		0.80	
+Jer.26:28#38	N-ASN	κρίμα		0.80	
+Jer.26:28#40	A-ASM	ἀθῷος	unsure	0.50	model: unsure
+Jer.26:28#42	V-FAI-1S	ἀθῳόω		0.80	
+Jer.27:1#6	N-ASF	Βαβυλών		0.80	
+Jer.27:2#1	V-AAM-2P	ἀναγγέλλω		0.80	
+Jer.27:2#6	A-APN	ἀκουστός		0.80	
+Jer.27:2#11	V-2AAM-2P	ἔπω, ἐρῶ, εἶπον		0.80	
+Jer.27:2#12	V-RAI-3S	ἁλίσκομαι		0.80	
+Jer.27:2#13	N-NSF	Βαβυλών		0.80	
+Jer.27:2#15	N-NSM	Βῆλος		0.80	
+Jer.27:2#17	A-NSF	ἀπτόητος		0.80	
+Jer.27:2#21	N-NSM	Μαιωδάκ		0.80	
+Jer.27:3#5	N-NSN	ἔθνος		0.80	
+Jer.27:4#9	D-DSM	ἐκεῖνος		0.80	
+Jer.27:4#13	N-GSM	Ἰσραήλ		0.80	
+Jer.27:4#18	N-GSM	Ἰούδας		0.80	
+Jer.27:4#20	T-ASN	ὁ		0.80	
+Jer.27:4#21	P-ASN	αὐτός		0.80	
+Jer.27:4#29	P-GPM	αὐτός		0.80	
+Jer.27:5#2	N-ASF	Σειών	unsure	0.50	model: unsure
+Jer.27:5#3	V-FAI-3P	ἐρωτάω		0.80	
+Jer.27:5#8	T-ASN	ὁ		0.80	
+Jer.27:5#9	N-ASN	πρόσωπον		0.80	
+Jer.27:5#10	P-GPM	αὐτός		0.80	
+Jer.27:5#15	V-FDI-3P	καταφεύγω		0.80	
+Jer.27:5#24	V-FPI-3S	ἐπιλανθάνομαι		0.80	
+Jer.27:6#1	N-NPN	πρόβατον		0.80	
+Jer.27:6#2	V-2RAP-NPN	ἀπολλύω		0.80	
+Jer.27:6#9	P-GPM	αὐτός		0.80	
+Jer.27:6#10	V-AAI-3P	ἐξωθέω		0.80	
+Jer.27:6#13	T-APN	ὁ		0.80	
+Jer.27:6#14	N-APN	ὄρος		0.80	
+Jer.27:6#21	V-INI-3P	οἴχομαι		0.80	
+Jer.27:6#23	N-GSF	κοίτη		0.80	
+Jer.27:6#24	P-GPM	αὐτός		0.80	
+Jer.27:7#5	V-IAI-3P	καταναλίσκω		0.80	
+Jer.27:7#9	P-GPM	αὐτός		0.80	
+Jer.27:7#12	V-2AAS-1P	ἀνίημι		0.80	
+Jer.27:7#15	R-GPN	ὅς, ἥ		0.80	
+Jer.27:7#16	V-2AAI-3P	ἁμαρτάνω		0.80	
+Jer.27:7#19	N-NSF	νομή		0.80	
+Jer.27:7#21	T-DSM	ὁ		0.80	
+Jer.27:7#22	V-2AAP-DSM	συνάγω		0.80	
+Jer.27:7#25	P-GPM	αὐτός		0.80	
+Jer.27:8#1	V-APM-2P	ἀπαλλοτριόω		0.80	
+Jer.27:8#3	A-GSN	μέσος		0.80	
+Jer.27:8#12	V-2AMM-2P	γίνομαι		0.80	
+Jer.27:8#14	N-NPM	δράκων		0.80	
+Jer.27:8#16	N-ASN	πρόσωπον		0.80	
+Jer.27:9#4	V-PAI-1S	ἐγείρω		0.80	
+Jer.27:9#6	N-ASF	Βαβυλών		0.80	
+Jer.27:9#13	V-FMI-3P	παρατάσσω		0.80	
+Jer.27:9#16	V-FDI-3S	ἁλίσκομαι		0.80	
+Jer.27:9#18	N-NSF	βολίς		0.80	
+Jer.27:9#20	A-GSM	συνετός		0.80	
+Jer.27:10#4	N-NSF	Χαλδαία		0.80	
+Jer.27:10#11	V-FPI-3P	ἐμπίμπλημι		0.80	
+Jer.27:11#2	V-IPI-2P	εὐφραίνω	unsure	0.50	model: unsure
+Jer.27:11#4	V-INI-2P	κατακαυχάομαι		0.80	
+Jer.27:11#10	V-IAI-2P	σκιρτάω		0.80	
+Jer.27:11#12	N-NPN	βοΐδιον		0.80	
+Jer.27:11#14	N-DSF	βοτάνη		0.80	
+Jer.27:12#8	A-APN	ἀγαθός		0.80	
+Jer.27:12#11	A-NSF	ἔρημος		0.80	
+Jer.27:14#1	V-AMM-2P	παρατάσσω		0.80	
+Jer.27:14#3	N-ASF	Βαβυλών		0.80	
+Jer.27:14#7	N-ASN	τόξον		0.80	
+Jer.27:14#8	V-AAM-2P	τοξεύω		0.80	
+Jer.27:14#12	V-ADS-2P	φείδομαι	unsure	0.50	model: unsure
+Jer.27:15#13	V-2API-3S	κατασκάπτω		0.80	
+Jer.27:15#14	T-NSN	ὁ		0.80	
+Jer.27:15#15	N-NSN	τεῖχος		0.80	
+Jer.27:15#22	V-PAM-2P	ἐκδικέω		0.80	
+Jer.27:16#1	V-AAM-2P	ἐξολεθρεύω		0.80	
+Jer.27:16#2	N-ASN	σπέρμα		0.80	
+Jer.27:16#5	V-PAP-ASM	κατέχω	unsure	0.50	model: unsure
+Jer.27:16#6	N-ASN	δρέπανον		0.80	
+Jer.27:16#12	N-GSF	μάχαιρα		0.80	
+Jer.27:16#13	A-GSF	Ἑλληνικός		0.80	
+Jer.27:16#18	P-GSM	αὐτός		0.80	
+Jer.27:16#25	P-GSM	αὐτός		0.80	
+Jer.27:17#1	N-NSN	πρόβατον		0.80	
+Jer.27:17#2	V-PPP-NSN	πλανάω		0.80	
+Jer.27:17#3	N-NSM	Ἰσραήλ		0.80	
+Jer.27:17#4	N-NPM	λέων		0.80	
+Jer.27:17#5	V-AAI-3P	ἐξωθέω		0.80	
+Jer.27:17#8	A-NSM	πρῶτος		0.80	
+Jer.27:17#12	N-GSM	Ἀσσούρ		0.80	
+Jer.27:17#15	ADV	ὕστερον		0.80	
+Jer.27:17#16	T-APN	ὁ		0.80	
+Jer.27:17#17	N-APN	ὀστέον		0.80	
+Jer.27:17#18	P-GSM	αὐτός		0.80	
+Jer.27:18#2	D-ASN	οὗτος		0.80	
+Jer.27:18#3	D-APN	ὅδε, ἥδε		0.80	
+Jer.27:18#8	V-PAI-1S	ἐκδικέω		0.80	
+Jer.27:18#16	P-GSM	αὐτός		0.80	
+Jer.27:18#22	N-GSM	Ἀσσούρ		0.80	
+Jer.27:19#2	V-FAI-1S	ἀποκαθίστημι		0.80	
+Jer.27:19#8	P-GSM	αὐτός		0.80	
+Jer.27:19#10	V-FMI-3S	νέμω		0.80	
+Jer.27:19#12	T-DSM	ὁ		0.80	
+Jer.27:19#13	N-DSM	Κάρμηλος		0.80	
+Jer.27:19#17	N-GSM	Ἐφραίμ		0.80	
+Jer.27:19#20	T-DSM	ὁ		0.80	
+Jer.27:19#21	N-DSM	Γαλαάδ		0.80	
+Jer.27:19#26	P-GSM	αὐτός		0.80	
+Jer.27:20#9	D-DSM	ἐκεῖνος		0.80	
+Jer.27:20#13	N-GSM	Ἰσραήλ		0.80	
+Jer.27:20#20	N-GSM	Ἰούδας		0.80	
+Jer.27:20#28	T-DPM	ὁ		0.80	
+Jer.27:20#29	V-RPP-DPM	ὑπολείπω	unsure	0.50	model: unsure
+Jer.27:21#2	V-2AAM-2S	ἐπιβαίνω		0.80	
+Jer.27:21#20	A-APN	πᾶς		0.80	
+Jer.27:21#21	K-APN	ὅσος		0.80	
+Jer.27:22#4	N-NSF	συντριβή		0.80	
+Jer.27:22#5	A-NSF	μέγας		0.80	
+Jer.27:23#2	V-API-3S	κλάω		0.80	
+Jer.27:23#6	N-NSF	σφῦρα		0.80	
+Jer.27:23#14	N-NSF	Βαβυλών		0.80	
+Jer.27:24#1	V-FMI-3P	ἐπιβαίνω		0.80	
+Jer.27:24#7	N-VSF	Βαβυλών	unsure	0.50	model: unsure
+Jer.27:24#9	V-FDI-2S	ἁλίσκομαι		0.80	
+Jer.27:24#10	V-API-2S	εὑρίσκω		0.80	
+Jer.27:24#12	V-API-2S	λαμβάνω		0.80	
+Jer.27:24#16	V-2AAI-2S	ἀνθίστημι		0.80	
+Jer.27:25#5	P-GSM	αὐτός		0.80	
+Jer.27:25#8	T-APN	ὁ		0.80	
+Jer.27:25#9	N-APN	σκεῦος		0.80	
+Jer.27:25#11	P-GSM	αὐτός		0.80	
+Jer.27:25#13	N-NSN	ἔργον		0.80	
+Jer.27:26#2	V-2RAI-3P	ἔρχομαι		0.80	
+Jer.27:26#6	V-AAM-2P	ἀνοίγω		0.80	
+Jer.27:26#13	N-ASN	σπήλαιον		0.80	
+Jer.27:26#15	V-AAM-2P	ἐξολεθρεύω		0.80	
+Jer.27:26#20	N-NSN	κατάλειμμα		0.80	
+Jer.27:27#1	V-AAM-2P	ἀναξηραίνω		0.80	
+Jer.27:27#7	V-2AAM-3P	καταβαίνω	guess	0.40	guess: the model answered with no candidates
+Jer.27:27#11	P-DPM	αὐτός		0.80	
+Jer.27:27#16	P-GPM	αὐτός		0.80	
+Jer.27:27#20	P-GPM	αὐτός		0.80	
+Jer.27:28#2	V-PAP-GPM	φεύγω		0.80	
+Jer.27:28#4	V-PPP-GPM	ἀνασῴζω		0.80	
+Jer.27:28#11	N-ASF	Σειών	unsure	0.50	model: unsure
+Jer.27:29#1	V-AAM-2P	παραγγέλλω		0.80	
+Jer.27:29#3	N-ASF	Βαβυλών		0.80	
+Jer.27:29#4	A-DPM	πολύς		0.80	
+Jer.27:29#5	A-DSM	πᾶς		0.80	
+Jer.27:29#6	V-PAP-DSM	ἐντείνω		0.80	
+Jer.27:29#7	N-ASN	τόξον		0.80	
+Jer.27:29#8	V-2AAM-2P	παρεμβάλλω		0.80	
+Jer.27:29#15	V-PPP-NSM	ἀνασῴζω		0.80	
+Jer.27:29#16	V-2AAM-2P	ἀνταποδίδωμι		0.80	
+Jer.27:29#19	T-APN	ὁ		0.80	
+Jer.27:29#20	N-APN	ἔργον		0.80	
+Jer.27:29#23	A-APN	πᾶς		0.80	
+Jer.27:29#24	K-APN	ὅσος		0.80	
+Jer.27:29#34	T-GSM	ὁ		0.80	
+Jer.27:29#35	N-GSM	Ἰσραήλ		0.80	
+Jer.27:30#2	D-ASN	οὗτος		0.80	
+Jer.27:30#18	V-2FPI-3P	ῥίπτω		0.80	
+Jer.27:32#15	V-FAI-1S	ἀνάπτω		0.80	
+Jer.27:32#16	N-ASN	πῦρ		0.80	
+Jer.27:32#23	A-APN	πᾶς		0.80	
+Jer.27:32#24	T-APN	ὁ		0.80	
+Jer.27:33#1	D-APN	ὅδε, ἥδε		0.80	
+Jer.27:33#4	V-RPI-3P	καταδυναστεύω		0.80	
+Jer.27:33#7	N-GSM	Ἰσραήλ		0.80	
+Jer.27:33#11	N-GSM	Ἰούδας		0.80	
+Jer.27:34#7	N-NSM	παντοκράτωρ		0.80	
+Jer.27:34#8	N-NSN	ὄνομα		0.80	
+Jer.27:34#9	P-DSM	αὐτός		0.80	
+Jer.27:34#15	P-GSM	αὐτός		0.80	
+Jer.27:34#17	V-AAS-3S	ἐξαίρω		0.80	
+Jer.27:34#22	T-DPM	ὁ		0.80	
+Jer.27:34#23	V-PAP-DPM	κατοικέω		0.80	
+Jer.27:34#24	N-ASF	Βαβυλών		0.80	
+Jer.27:35#9	N-ASF	Βαβυλών		0.80	
+Jer.27:36#7	V-FPI-3P	παραλύω		0.80	
+Jer.27:36#12	P-GPM	αὐτός		0.80	
+Jer.27:36#15	T-APN	ὁ		0.80	
+Jer.27:36#16	N-APN	ἅρμα		0.80	
+Jer.27:36#17	P-GPM	αὐτός		0.80	
+Jer.27:37#5	P-GPM	αὐτός		0.80	
+Jer.27:37#12	A-DSN	μέσος		0.80	
+Jer.27:37#17	N-NPF	γυνή		0.80	
+Jer.27:38#6	V-FPI-3P	καταισχύνω		0.80	
+Jer.27:38#9	T-GPN	ὁ		0.80	
+Jer.27:38#10	A-GPN	γλυπτός		0.80	
+Jer.27:38#16	ADV	οὗ		0.80	
+Jer.27:38#17	V-INI-3P	κατακαυχάομαι		0.80	
+Jer.27:39#2	D-ASN	οὗτος		0.80	
+Jer.27:39#4	N-NPN	ἴνδαλμα		0.80	
+Jer.27:39#12	N-NPF	θυγάτηρ		0.80	
+Jer.27:39#13	N-GPF	σειρήν	guess	0.40	guess: the model answered with no candidates
+Jer.27:39#16	V-APS-3S	κατοικέω		0.80	
+Jer.27:40#5	N-APN	Σόδομα		0.80	
+Jer.27:40#22	V-FAI-3S	παροικέω		0.80	
+Jer.27:41#7	N-NSN	ἔθνος		0.80	
+Jer.27:41#8	A-NSN	μέγας		0.80	
+Jer.27:41#10	N-NPM	βασιλεύς		0.80	
+Jer.27:41#12	V-FPI-3P	ἐξεγείρω		0.80	
+Jer.27:41#14	A-GSN	ἔσχατος	unsure	0.50	model: unsure
+Jer.27:42#1	N-ASN	τόξον		0.80	
+Jer.27:42#3	N-ASN	ἐγχειρίδιος		0.80	
+Jer.27:42#5	A-NSM	ἰταμός		0.80	
+Jer.27:42#12	P-GPM	αὐτός		0.80	
+Jer.27:42#18	V-FDI-3P	ἱππάζομαι	unsure	0.50	model: unsure
+Jer.27:42#19	V-RPP-NPM	παρασκευάζω	unsure	0.50	model: unsure
+Jer.27:42#21	N-NSN	πῦρ		0.80	
+Jer.27:43#6	P-GPM	αὐτός		0.80	
+Jer.27:43#11	P-GSM	αὐτός		0.80	
+Jer.27:43#12	N-NSF	θλῖψις		0.80	
+Jer.27:43#14	P-GSM	αὐτός		0.80	
+Jer.27:43#15	N-NPF	ὠδίν		0.80	
+Jer.27:44#9	N-ASF	Γαιθάν	unsure	0.50	model: unsure
+Jer.27:44#12	V-FAI-1S	ἐκδιώκω		0.80	
+Jer.27:44#21	V-FAI-1S	ἐφίστημι		0.80	
+Jer.27:44#23	I-NSM	τίς		0.80	
+Jer.27:44#27	I-NSM	τίς		0.80	
+Jer.27:44#28	V-FDI-3S	ἀνθίστημι		0.80	
+Jer.27:44#31	I-NSM	τίς		0.80	
+Jer.27:44#35	V-FMI-3S	ἵστημι		0.80	
+Jer.27:44#37	N-ASN	πρόσωπον		0.80	
+Jer.27:45#2	D-ASN	οὗτος		0.80	
+Jer.27:45#8	V-RMI-3S	βουλεύω	unsure	0.50	model: unsure
+Jer.27:45#10	N-ASF	Βαβυλών		0.80	
+Jer.27:45#13	P-GSM	αὐτός		0.80	
+Jer.27:45#15	V-ADI-3S	λογίζομαι		0.80	
+Jer.27:45#19	N-APM	Χαλδαῖος		0.80	
+Jer.27:45#22	V-2APS-3S	διαφθείρω		0.80	
+Jer.27:45#23	T-NPN	ὁ		0.80	
+Jer.27:45#24	N-NPN	ἀρνίον		0.80	
+Jer.27:45#27	P-GPM	αὐτός		0.80	
+Jer.27:45#31	N-NSF	νομή		0.80	
+Jer.27:45#33	P-GPM	αὐτός		0.80	
+Jer.27:46#6	V-FPI-3S	σείω		0.80	
