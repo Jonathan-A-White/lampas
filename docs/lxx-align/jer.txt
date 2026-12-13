@@ -54,7 +54,8 @@ Morpheus mapping: 12.
 | Jeremiah 49 | 22 | 516 | 412 | 79.8% | 56.2% | — |
 | Jeremiah 50 | 13 | 291 | 254 | 87.3% | 61.5% | — |
 | Jeremiah 51 | 35 | 919 | 721 | 78.5% | 52.2% | — |
+| Jeremiah 52 | 34 | 684 | 539 | 78.8% | 52.6% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Jeremiah | 1,160 | 25,386 | 19,609 | 77.2% | 51.5% | — |
+| Jeremiah | 1,194 | 26,070 | 20,148 | 77.3% | 51.6% | — |
