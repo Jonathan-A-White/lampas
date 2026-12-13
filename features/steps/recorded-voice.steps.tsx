@@ -299,8 +299,9 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Then('the Reader shows John 4', async () => {
       await screen.findByRole('heading', { name: 'John 4', level: 1 });
     });
-    And("the phone's voice is handed the English of John 4:1", async () => {
-      await handedOnly(englishIn('jhn/4', 1));
+    // the reading was David's: where he has no recording the phone's voice says so aloud before it reads (mw-fnvjof.17.436), where it was silent about it before
+    And("the phone's voice says David has not recorded John, then is handed the English of John 4:1", async () => {
+      await handedOnly(`David hasn't recorded John here yet: the phone voice reads it. ${englishIn('jhn/4', 1)}`);
       expect(audio.playing()).toBeNull();
       expect(givenAudio()).toEqual([audioOf(3)]);
     });
