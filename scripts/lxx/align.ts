@@ -31,7 +31,7 @@ export const SURE = 0.6;
 // ---------------------------------------------------------------- the English
 
 /** The English words that carry no meaning of their own to pair a Greek content word with: the residual pass by place never pairs one of them. */
-const FUNCTION_ENGLISH = new Set(
+export const FUNCTION_ENGLISH = new Set(
   ('the a an and of in on upon to from by with for into over under before after at that this these those it he she they we you i his her their its my our your thy thou thee thine him them me us ' +
     'was were is are be been am but or nor so then there which who whom whose not no as if out up down all also yea even thus now ye unto shall will may let hath have has had do did does').split(' '),
 );

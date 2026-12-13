@@ -9,7 +9,7 @@
 // `lxx:ship` reads the rows (align.ts alignChapter → applyModel): each run is replaced by the model's chunks, `{ t, g, s?, c, y: 'model' }`, and each paired Greek word's `e` points at its chunk; a run whose
 // text is no longer what the aligner leaves (the aligner has changed) is kept as the aligner left it and named in the ship's notes as stale, never dropped. PROVISIONAL, Governor to confirm: the shape, `c`, `y`.
 // The model is a Lampas Builder's own session; no paid API is called.
-// The aligner's own SUSPECT pairs (align-suspect.ts: by place, a function word under 0.6, a gloss pair outside its phrase) are answered in the same session (mw-u2w5klk.349.74): `--list` marks each `SUSPECT` and ends with
+// The aligner's own SUSPECT pairs (align-suspect.ts: by place, a function word under 0.6, a gloss pair outside its phrase, an owner that may be another Greek word's, the rest of a phrase left next to it) are answered in the same session (mw-u2w5klk.349.74): `--list` marks each `SUSPECT` and ends with
 // `suspect pairs: N (...)`; `--from` takes, for each, `Gen.27:12 ok @2,5` (the pair is right: an `ok` row of the file, which changes nothing) or `Gen.27:12 fix Peradventure @0,1,2` (a fix row, applyFixes), and refuses
 // a chapter with one unanswered, naming it, and writes nothing.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
