@@ -1,7 +1,7 @@
 {
   "reasons": {
     "added-jos": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English (a particle, an auxiliary, a noun the Greek leaves understood), or the second word of an English phrase for one Greek word that the aligner already put on the first word or on a neighbour ('young men', 'took' and 'pass', 'by siege'), a pair the model pass does not touch; each was read against its verse (mw-u2w5klk.349.12).",
-    "other-verse-jos": "The words of the verse edge that rendered the neighbouring Greek verse stand there since LXX2012_SPLITS (mw-u2w5klk.349.208: 6:14, 7:2, 8:19, 13:8); what is left here is English Brenton adds: 6:14 'back' (ἀπῆλθεν πάλιν is 'went again') and 13:8 'two' ('the two tribes' for ταῖς φυλαῖς)."
+    "brenton-adds-jos": "English Brenton adds, with no Greek word in Swete's verse (the words of the verse edge that rendered the neighbouring Greek verse stand there since LXX2012_SPLITS, mw-u2w5klk.349.208 and .853): 6:14 'back' (ἀπῆλθεν πάλιν is 'went again') and 13:8 'two' ('the two tribes' for ταῖς φυλαῖς)."
   },
   "chapters": {
     "1": {
@@ -106,7 +106,7 @@
         ["6:13:six", "Brenton's 'six times' has no Greek word (the Greek says only 'compassed the city from near'); it stands at the Greek 6:13 with the clause that LXX2012_SPLITS moved there."],
         ["6:13:times", "Brenton's 'six times' has no Greek word (the Greek says only 'compassed the city from near'); it stands at the Greek 6:13 with the clause that LXX2012_SPLITS moved there."],
         ["6:13:went", "added-jos"],
-        ["6:14:back", "other-verse-jos"],
+        ["6:14:back", "brenton-adds-jos"],
         ["6:15:day", "added-jos"],
         ["6:15:seven", "added-jos"],
         ["6:16:came", "added-jos"],
@@ -167,7 +167,7 @@
       "leftovers": [
         ["13:3:inhabitant", "added-jos"],
         ["13:8:inheritance", "added-jos"],
-        ["13:8:two", "other-verse-jos"],
+        ["13:8:two", "brenton-adds-jos"],
         ["13:14:side", "added-jos"],
         ["13:15:land", "added-jos"],
         ["13:23:wereeven", "added-jos"],
