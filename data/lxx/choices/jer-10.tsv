@@ -1,0 +1,139 @@
+ref	parsing	lemma	mark	confidence	note
+Jer.52:1#1	V-PAP-GSM	εἰμί		0.80	
+Jer.52:1#2	A-GSN	εἰκοστός		0.80	
+Jer.52:1#6	N-GSM	Σεδεκίας		0.80	
+Jer.52:1#13	N-APN	ἔτος		0.80	
+Jer.52:1#16	N-DSF	Ἱερουσαλήμ		0.80	
+Jer.52:1#18	N-NSN	ὄνομα		0.80	
+Jer.52:1#21	P-GSM	αὐτός		0.80	
+Jer.52:1#22	N-NSF	Ἁμειταάλ		0.80	
+Jer.52:1#23	N-NSF	θυγάτηρ		0.80	
+Jer.52:1#26	N-GSF	Λοβενά		0.80	
+Jer.52:4#9	P-GSM	αὐτός		0.80	
+Jer.52:4#14	A-DSF	δέκατος		0.80	
+Jer.52:4#18	N-NSM	Ναβουχοδονοσόρ		0.80	
+Jer.52:4#25	P-GSM	αὐτός		0.80	
+Jer.52:4#27	N-ASF	Ἱερουσαλήμ		0.80	
+Jer.52:4#32	V-AAI-3P	περιοικοδομέω		0.80	
+Jer.52:4#34	A-DPN	τετράπους	unsure	0.50	model: unsure
+Jer.52:5#12	N-DSM	Σεδεκίας		0.80	
+Jer.52:6#7	V-API-3S	στερεόω		0.80	
+Jer.52:7#2	V-2API-3S	διακόπτω		0.80	
+Jer.52:7#11	V-2AAI-3P	ἐξέρχομαι		0.80	
+Jer.52:7#19	A-ASN	μέσος		0.80	
+Jer.52:7#25	R-NSN	ὅς, ἥ		0.80	
+Jer.52:7#44	N-ASF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+Jer.52:8#7	PREP	ὀπίσω		0.80	
+Jer.52:8#11	V-2AAI-3P	καταλαμβάνω		0.80	
+Jer.52:8#14	T-DSN	ὁ		0.80	
+Jer.52:8#16	N-GSF	Ἱεριχώ		0.80	
+Jer.52:8#20	N-NPM	παῖς		0.80	
+Jer.52:8#21	P-GSM	αὐτός		0.80	
+Jer.52:8#24	P-GSM	αὐτός		0.80	
+Jer.52:9#13	N-ASF	Δεβλάθα		0.80	
+Jer.52:9#16	P-DSM	αὐτός		0.80	
+Jer.52:10#7	N-GSM	Σεδεκίας		0.80	
+Jer.52:10#10	P-GSM	αὐτός		0.80	
+Jer.52:10#15	N-GSM	Ἰούδας		0.80	
+Jer.52:10#18	N-DSF	Δεβλάθα		0.80	
+Jer.52:11#4	N-GSM	Σεδεκίας		0.80	
+Jer.52:11#17	N-ASF	Βαβυλών		0.80	
+Jer.52:11#25	N-GSF	ἡμέρα		0.80	
+Jer.52:12#5	A-DSF	δέκατος		0.80	
+Jer.52:12#9	N-NSM	Ναβουζαρδάν		0.80	
+Jer.52:12#14	N-ASN	πρόσωπον		0.80	
+Jer.52:12#19	N-ASF	Ἱερουσαλήμ		0.80	
+Jer.52:14#2	A-ASN	πᾶς		0.80	
+Jer.52:14#3	N-ASN	τεῖχος		0.80	
+Jer.52:14#4	N-GSF	Ἱερουσαλήμ		0.80	
+Jer.52:16#6	V-IAI-3S	καταλείπω		0.80	
+Jer.52:17#11	T-APF	ὁ		0.80	
+Jer.52:17#12	N-APF	βάσις		0.80	
+Jer.52:17#22	V-AAI-3P	συντρίβω		0.80	
+Jer.52:17#26	V-2AAI-3P	λαμβάνω		0.80	
+Jer.52:17#29	P-GPM	αὐτός	unsure	0.50	model: unsure
+Jer.52:17#33	N-ASF	Βαβυλών		0.80	
+Jer.52:18#11	A-APN	πᾶς		0.80	
+Jer.52:18#12	T-APN	ὁ		0.80	
+Jer.52:18#13	N-APN	σκεῦος		0.80	
+Jer.52:18#14	T-APN	ὁ		0.80	
+Jer.52:18#15	A-APN	χάλκεος		0.80	
+Jer.52:18#17	R-DPN	ὅς, ἥ		0.80	
+Jer.52:18#18	V-IAI-3P	λειτουργέω		0.80	
+Jer.52:18#20	P-DPN	αὐτός		0.80	
+Jer.52:19#2	T-APN	ὁ		0.80	
+Jer.52:19#3	N-APN	σαφφώθ		0.80	
+Jer.52:19#5	T-APN	ὁ		0.80	
+Jer.52:19#6	N-APN	μασμαρώθ		0.80	
+Jer.52:19#19	R-NPN	ὅς, ἥ		0.80	
+Jer.52:19#21	A-NPN	χρύσεος		0.80	
+Jer.52:19#22	A-NPN	χρύσεος		0.80	
+Jer.52:19#24	R-NPN	ὅς, ἥ		0.80	
+Jer.52:19#26	A-NPN	ἀργύρεος		0.80	
+Jer.52:19#27	A-NPN	ἀργύρεος		0.80	
+Jer.52:20#13	A-NPM	χάλκεος		0.80	
+Jer.52:20#17	R-APN	ὅς, ἥ		0.80	
+Jer.52:20#21	N-NSM	Σαλωμών		0.80	
+Jer.52:20#27	N-NSM	σταθμός		0.80	
+Jer.52:20#30	P-GPN	αὐτός	unsure	0.50	model: unsure
+Jer.52:21#7	N-ASN	ὕψος	unsure	0.50	model: unsure
+Jer.52:21#13	N-NSN	σπαρτίον		0.80	
+Jer.52:21#15	N-GPM	πῆχυς		0.80	
+Jer.52:21#16	V-IAI-3S	περικυκλόω		0.80	
+Jer.52:21#19	T-NSN	ὁ		0.80	
+Jer.52:21#20	N-NSN	πάχος		0.80	
+Jer.52:21#21	P-GSM	αὐτός		0.80	
+Jer.52:22#2	N-NSN	γεῖσος	unsure	0.50	model: unsure
+Jer.52:22#4	P-DPM	αὐτός		0.80	
+Jer.52:22#5	A-NSN	χάλκεος	unsure	0.50	model: unsure
+Jer.52:22#8	N-GPM	πῆχυς		0.80	
+Jer.52:22#9	T-NSN	ὁ		0.80	
+Jer.52:22#10	N-NSN	μῆκος		0.80	
+Jer.52:22#11	N-NSF	ὑπεροχή		0.80	
+Jer.52:22#17	N-NSN	δίκτυον		0.80	
+Jer.52:22#24	T-NPN	ὁ	unsure	0.50	model: unsure
+Jer.52:22#25	A-NPN	πᾶς	unsure	0.50	model: unsure
+Jer.52:22#26	A-NPN	χάλκεος	unsure	0.50	model: unsure
+Jer.52:22#29	D-APN	οὗτος		0.80	
+Jer.52:22#36	T-DSM	ὁ		0.80	
+Jer.52:22#37	N-DSM	πῆχυς		0.80	
+Jer.52:22#38	T-DPM	ὁ		0.80	
+Jer.52:22#40	N-DPM	πῆχυς		0.80	
+Jer.52:23#7	A-ASN	εἷς	unsure	0.50	model: unsure
+Jer.52:23#8	N-ASN	μέρος	unsure	0.50	model: unsure
+Jer.52:24#8	A-ASM	πρῶτος		0.80	
+Jer.52:25#6	N-NSM	ἐπιστάτης		0.80	
+Jer.52:25#46	A-DSN	μέσος		0.80	
+Jer.52:26#4	N-NSM	Ναβουζαρδάν		0.80	
+Jer.52:26#14	N-ASF	Δεβλάθα		0.80	
+Jer.52:27#7	N-DSF	Δεβλάθα		0.80	
+Jer.52:27#10	N-GSF	Αἱμάθ		0.80	
+Jer.52:31#4	T-DSN	ὁ		0.80	
+Jer.52:31#5	A-DSN	τριακοστός		0.80	
+Jer.52:31#9	V-APP-GSM	ἀποικίζω		0.80	
+Jer.52:31#10	T-GSM	ὁ		0.80	
+Jer.52:31#11	N-GSM	Ἰωακείμ		0.80	
+Jer.52:31#13	N-GSM	Ἰούδας		0.80	
+Jer.52:31#22	N-DSF	εἰκάς		0.80	
+Jer.52:31#26	N-NSM	Οὐλαιμαδαχάρ		0.80	
+Jer.52:31#32	R-DSM	ὅς, ἥ		0.80	
+Jer.52:31#36	N-GSM	Ἰωακείμ		0.80	
+Jer.52:31#38	N-GSM	Ἰούδας		0.80	
+Jer.52:31#40	V-AAI-3S	κείρω	unsure	0.50	model: unsure
+Jer.52:31#46	N-GSF	οἰκία		0.80	
+Jer.52:31#48	V-IPI-3S	φυλάσσω		0.80	
+Jer.52:32#3	P-DSM	αὐτός		0.80	
+Jer.52:32#4	A-APN	χρηστός		0.80	
+Jer.52:32#7	P-GSM	αὐτός		0.80	
+Jer.52:32#13	T-GPM	ὁ		0.80	
+Jer.52:32#15	P-GSM	αὐτός		0.80	
+Jer.52:33#7	P-GSM	αὐτός		0.80	
+Jer.52:33#9	V-IAI-3S	ἐσθίω		0.80	
+Jer.52:33#12	A-GSM	πᾶς		0.80	
+Jer.52:33#14	N-ASN	πρόσωπον		0.80	
+Jer.52:33#15	P-GSM	αὐτός		0.80	
+Jer.52:34#4	P-DSM	αὐτός		0.80	
+Jer.52:34#5	V-IPI-3S	δίδωμι		0.80	
+Jer.52:34#7	A-GSM	πᾶς		0.80	
+Jer.52:34#13	N-GSF	ἡμέρα		0.80	
+Jer.52:34#17	N-GSF	ἡμέρα		0.80	
