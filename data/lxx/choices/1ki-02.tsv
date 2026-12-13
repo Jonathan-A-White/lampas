@@ -461,7 +461,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.6:12#6	V-PPN	οἰκοδομέω		0.80	
 1Ki.6:12#9	A-DPM	ἀκρότομος		0.80	
 1Ki.6:12#10	A-DPM	ἀργός		0.80	
-1Ki.6:12#13	N-NSF	σφῦρα	guess	0.40	guess: marked by the model
+1Ki.6:12#13	N-NSF	σφῦρα		0.80	
 1Ki.6:12#15	N-NSM	πέλεκυς		0.80	
 1Ki.6:12#17	A-NSN	πᾶς		0.80	
 1Ki.6:12#18	N-NSN	σκεῦος		0.80	

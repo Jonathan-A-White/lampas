@@ -45,7 +45,7 @@ Eze.22:10#10	V-IAI-3P	ταπεινόω		0.80
 Eze.22:11#4	T-GSM	ὁ		0.80	
 Eze.22:11#5	ADV	πλησίον		0.80	
 Eze.22:11#6	P-GSM	αὐτός		0.80	
-Eze.22:11#7	V-IAI-3P	ἀνομέω	guess	0.40	guess: the model answered with no candidates
+Eze.22:11#7	V-IAI-3P	ἀνομέω		0.80	
 Eze.22:11#12	P-GSM	αὐτός		0.80	
 Eze.22:11#13	V-IAI-3S	μιαίνω		0.80	
 Eze.22:11#15	N-DSF	ἀσέβεια		0.80	

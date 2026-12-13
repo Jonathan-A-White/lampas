@@ -657,7 +657,7 @@ Job.15:29#9	V-PAP-NPN	ὑπάρχω		0.80
 Job.15:30#3	V-2AAS-3S	ἐκφεύγω		0.80	
 Job.15:30#4	T-ASN	ὁ		0.80	
 Job.15:30#5	N-ASN	σκότος		0.80	
-Job.15:30#7	N-ASM	βλαστός	guess	0.40	guess: marked by the model
+Job.15:30#7	N-ASM	βλαστός		0.80	
 Job.15:30#8	P-GSM	αὐτός		0.80	
 Job.15:30#9	V-AAO-3S	μαραίνω	guess	0.40	guess: the model chose outside the candidates
 Job.15:30#11	V-2AAO-3S	ἐκπίπτω		0.80	

@@ -102,7 +102,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.32:17#21	V-2AMI-3P	ἐξαιρέω		0.80	
 2Ch.32:17#23	P-GPM	αὐτός		0.80	
 2Ch.32:17#35	P-GSM	αὐτός		0.80	
-2Ch.32:18#5	ADV	Ἰουδαϊστί	guess	0.40	guess: the model chose outside the candidates
+2Ch.32:18#5	ADV	Ἰουδαϊστί		0.80	
 2Ch.32:18#8	N-GSF	Ἱερουσαλήμ		0.80	
 2Ch.32:18#15	P-DPM	αὐτός		0.80	
 2Ch.32:18#17	V-AAN	κατασπάω		0.80	

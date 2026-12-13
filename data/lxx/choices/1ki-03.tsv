@@ -83,7 +83,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.7:12#2	T-NSN	ὁ		0.80	
 1Ki.7:12#3	N-NSN	χεῖλος		0.80	
 1Ki.7:12#6	N-NSN	ἔργον		0.80	
-1Ki.7:12#9	N-NSM	βλαστός	guess	0.40	guess: marked by the model
+1Ki.7:12#9	N-NSM	βλαστός		0.80	
 1Ki.7:12#10	N-GSN	κρίνον		0.80	
 1Ki.7:12#12	T-NSN	ὁ		0.80	
 1Ki.7:12#13	N-NSN	πάχος		0.80	
@@ -291,7 +291,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.7:37#28	N-ASN	χρυσίον		0.80	
 1Ki.7:38#4	F-3DSM	ἑαυτοῦ		0.80	
 1Ki.7:38#6	N-NSM	Σαλωμών		0.80	
-1Ki.7:38#7	A-APN	τρισκαίδεκα	guess	0.40	guess: marked by the model
+1Ki.7:38#7	A-APN	τρισκαίδεκα		0.80	
 1Ki.7:38#8	N-APN	ἔτος		0.80	
 1Ki.7:39#9	N-NPM	πῆχυς		0.80	
 1Ki.7:39#10	N-NSN	μῆκος		0.80	

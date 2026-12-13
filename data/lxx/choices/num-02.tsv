@@ -475,7 +475,7 @@ Num.5:20#11	X-NSM	τις		0.80
 Num.5:20#14	P-GSM	αὐτός		0.80	
 Num.5:20#17	PREP	πλήν		0.80	
 Num.5:21#2	V-FAI-3S	ὁρκίζω		0.80	
-Num.5:21#23	N-DSF	ἀρά	guess	0.40	guess: marked by the model
+Num.5:21#23	N-DSF	ἀρά		0.80	
 Num.5:21#27	A-DSN	μέσος		0.80	
 Num.5:21#38	V-RAP-ASM	διαπίπτω		0.80	
 Num.5:21#43	V-RPP-ASF	πίμπρημι		0.80	
@@ -601,7 +601,7 @@ Num.6:14#15	A-ASF	ἐνιαύσιος		0.80
 Num.6:14#16	A-ASF	ἄμωμος	guess	0.40	guess: the model chose outside the candidates
 Num.6:14#23	A-ASM	ἄμωμος		0.80	
 Num.6:14#25	N-ASN	σωτήριον		0.80	
-Num.6:15#2	N-ASN	κανοῦν	guess	0.40	guess: marked by the model
+Num.6:15#2	N-ASN	κανοῦν		0.80	
 Num.6:15#3	A-GPN	ἄζυμος	unsure	0.50	model: unsure
 Num.6:15#6	V-RPP-APM	ἀνά-ποιέω	unsure	0.50	model: unsure
 Num.6:15#10	N-APN	λάγανον		0.80	

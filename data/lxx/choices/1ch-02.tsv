@@ -632,7 +632,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.6:42#2	N-GSM	Αἰθάν		0.80	
 1Ch.6:42#4	N-GSM	Ζαμμάμ		0.80	
 1Ch.6:42#6	N-GSM	Σεμεΐ		0.80	
-1Ch.6:43#2	N-GSM	Ἦχα	guess	0.40	guess: the model chose outside the candidates
+1Ch.6:43#2	N-GSM	Ἦχα		0.80	
 1Ch.6:43#4	N-GSM	Γεεδσών		0.80	
 1Ch.6:43#6	N-GSM	Λευΐ		0.80	
 1Ch.6:44#3	N-GSM	Μεραρεί		0.80	

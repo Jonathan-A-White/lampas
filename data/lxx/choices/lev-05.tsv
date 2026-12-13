@@ -289,7 +289,7 @@ Lev.16:13#20	T-GPN	ὁ		0.80
 Lev.16:13#21	N-GPN	μαρτύριον		0.80	
 Lev.16:14#13	T-ASN	ὁ		0.80	
 Lev.16:14#14	N-ASN	ἱλαστήριος		0.80	
-Lev.16:14#16	N-APF	ἀνατολή	guess	0.40	guess: marked by the model
+Lev.16:14#16	N-APF	ἀνατολή		0.80	
 Lev.16:14#18	N-ASN	πρόσωπον		0.80	
 Lev.16:14#19	T-GSN	ὁ		0.80	
 Lev.16:14#20	N-GSN	ἱλαστήριος		0.80	

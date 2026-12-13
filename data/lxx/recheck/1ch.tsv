@@ -120,7 +120,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:23#19	V-PAP-GPM	ὑφαίνω		0.80	
 1Ch.11:24#1	D-APN	οὗτος		0.80	
 1Ch.11:25#11	V-INI-3S	ἔρχομαι		0.80	
-1Ch.11:28#1	N-NSM	Ὠραί	guess	0.40	guess: the model chose outside the candidates
+1Ch.11:28#1	N-NSM	Ὠραί		0.80	
 1Ch.11:33#1	N-NSM	Ἀζβών		0.80	
 1Ch.11:35#3	N-GSM	Ἀχάρ		0.80	
 1Ch.11:36#2	N-NSM	Μοχόρ		0.80	

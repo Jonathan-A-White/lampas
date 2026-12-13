@@ -409,7 +409,7 @@ Psa.61:4#13	V-RPP-DSM	ὠθέω	guess	0.40	guess: the model answered with no can
 Psa.61:5#1	CONJ	πλήν		0.80	
 Psa.61:5#7	V-2AAI-3P	τρέχω		0.80	
 Psa.61:5#12	P-GPM	αὐτός		0.80	
-Psa.61:5#13	V-IAI-3P	εὐλογέω	guess	0.40	guess: the model chose outside the candidates
+Psa.61:5#13	V-IAI-3P	εὐλογέω		0.80	
 Psa.61:5#17	P-GPM	αὐτός		0.80	
 Psa.61:5#18	V-INI-3P	καταράομαι		0.80	
 Psa.61:5#19	N-NSN	διάψαλμα	unsure	0.50	model: unsure

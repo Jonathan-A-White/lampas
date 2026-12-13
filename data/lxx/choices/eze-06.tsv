@@ -491,7 +491,7 @@ Eze.31:6#6	A-NPN	πᾶς		0.80
 Eze.31:6#7	T-NPN	ὁ		0.80	
 Eze.31:6#8	N-NPN	πετεινός		0.80	
 Eze.31:6#15	P-GSM	αὐτός		0.80	
-Eze.31:6#16	V-IAI-3P	γεννάω	guess	0.40	guess: the model answered with no candidates
+Eze.31:6#16	V-IAI-3P	γεννάω		0.80	
 Eze.31:6#17	A-NPN	πᾶς		0.80	
 Eze.31:6#18	T-NPN	ὁ		0.80	
 Eze.31:6#19	N-NPN	θηρίον		0.80	

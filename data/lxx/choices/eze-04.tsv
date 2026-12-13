@@ -203,7 +203,7 @@ Eze.19:9#28	N-GSM	Ἰσραήλ		0.80
 Eze.19:10#8	N-NSN	ἄνθος		0.80	
 Eze.19:10#10	N-DSF	ῥόα		0.80	
 Eze.19:10#13	V-RPP-NSF	φυτεύω		0.80	
-Eze.19:10#19	N-NSM	βλαστός	guess	0.40	guess: marked by the model
+Eze.19:10#19	N-NSM	βλαστός		0.80	
 Eze.19:11#7	V-PNP-GPM	ἡγέομαι		0.80	
 Eze.19:11#14	A-DSN	μέσος		0.80	
 Eze.19:11#18	T-ASN	ὁ		0.80	

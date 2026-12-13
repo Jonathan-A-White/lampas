@@ -597,7 +597,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.20:15#8	N-DSM	Ἄβελ		0.80	
 2Sa.20:15#13	N-ASN	πρόσχωμα		0.80	
 2Sa.20:15#28	N-GSM	Ἰωάβ		0.80	
-2Sa.20:15#29	V-IAI-3P	ἐννοέω	guess	0.40	guess: the model answered with no candidates
+2Sa.20:15#29	V-IAI-3P	ἐννοέω	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Sa.20:15#31	T-ASN	ὁ		0.80	
 2Sa.20:15#32	N-ASN	τεῖχος		0.80	
 2Sa.20:16#4	A-NSF	σοφός		0.80	

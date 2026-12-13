@@ -486,7 +486,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.2:54#11	N-GSF	Μαλαθεί	guess	0.40	guess: the model answered with no candidates
 1Ch.2:54#12	N-NSM	Ἡσαρεί		0.80	
 1Ch.2:55#3	V-PAP-NPM	κατοικέω		0.80	
-1Ch.2:55#4	N-ASF	Γαμές	guess	0.40	guess: the model chose outside the candidates
+1Ch.2:55#4	N-ASF	Γαμές		0.80	
 1Ch.2:55#5	N-NSM	Ἀργαθιείμ	unsure	0.50	model: unsure
 1Ch.2:55#6	N-NSM	Σαμαθιείμ	unsure	0.50	model: unsure
 1Ch.2:55#7	N-NSM	Σωκαθιείμ	unsure	0.50	model: unsure

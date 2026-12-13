@@ -265,7 +265,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.8:2#5	N-ASM	Ῥαφή		0.80	
 1Ch.8:2#7	A-ASM	πέμπτος		0.80	
 1Ch.8:3#4	T-DSM	ὁ		0.80	
-1Ch.8:3#6	N-NSM	Ἀλεί	guess	0.40	guess: the model chose outside the candidates
+1Ch.8:3#6	N-NSM	Ἀλεί		0.80	
 1Ch.8:3#8	N-NSM	Γηρά		0.80	
 1Ch.8:3#10	N-NSM	Ἀβιούδ		0.80	
 1Ch.8:4#2	N-NSM	Ἀβεισάμας		0.80	

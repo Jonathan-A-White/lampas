@@ -447,7 +447,7 @@ Job.30:10#1	V-ADI-3P	βδελύσσομαι		0.80
 Job.30:10#5	ADV	μακρός		0.80	
 Job.30:11#4	P-GSM	αὐτός		0.80	
 Job.30:12#2	A-GPN	δεξιός	unsure	0.50	model: unsure
-Job.30:12#3	N-GSM	βλαστός	guess	0.40	guess: marked by the model
+Job.30:12#3	N-GSM	βλαστός		0.80	
 Job.30:12#4	V-2AAI-3P	ἐπανίστημι		0.80	
 Job.30:12#6	P-GPM	αὐτός		0.80	
 Job.30:12#9	V-AAI-3P	ὁδοποιέω		0.80	
