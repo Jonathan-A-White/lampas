@@ -168,7 +168,9 @@ describe("Hands-free on the car's Bluetooth, at the hand-over from David to the 
     await handsFreeOn(CAR, 'Car kit (hands-free)');
     await davidThenThePhoneVoice();
     stopReading();
+    // the wake is open again (its stream opens a moment before the wake itself is running)
     await waitFor(() => expect(phone?.openLabels()).toEqual(['Car kit (hands-free)']));
+    await waitFor(() => expect(wake.listening).toBe(true));
     const say = decideVoice('neh', neh7, plain(neh7), true);
     startReading({ chapter: 7, plan: plain(neh7), from: 1, continuous: true, book: 'neh', span: 'book', recorded: say.recorded });
     expect(getReading().recorded).toBe(true);
