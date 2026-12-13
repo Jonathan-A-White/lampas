@@ -49,7 +49,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Song of Solomon (Sol) | 1,994 | 60.5% | 8.9% | 4.0% | 26.6% | 0 | 0.4% | 1.0 | 3.7% of 27 | 0 / 0 / 7 | all | SHIPPABLE |
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.6% | 0.6 | 7.5% of 333 | 81 / 13 / 66 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 22.6% | 0 | 0.3% | 0.3 | — | 0 / 3 / 73 | all | SHIPPABLE |
-| Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 28.4% | 0 | 0.6% | 0.0 | — | 0 / 4 / 10 | all | SHIPPABLE |
+| Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 28.4% | 0 | 0.6% | 0.0 | 2.9% of 35 | 0 / 4 / 10 | all | SHIPPABLE |
 | Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 24.8% | 0 | 0.2% | 0.0 | 4.4% of 365 | 0 / 1 / 60 | all | SHIPPABLE |
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.3% | 0.0 | 3.1% of 130 | 10 / 2 / 25 | all | SHIPPABLE |
 | Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 26.5% | 0 | 0.2% | 0.0 | — | 1 / 0 / 7 | all | SHIPPABLE |
