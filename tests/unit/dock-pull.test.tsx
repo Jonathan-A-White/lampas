@@ -2,15 +2,21 @@
 // and the one hint that tells him of it the first time he closes the dock (src/tips/hints.ts). The drag itself is tests/e2e/dock-door-pull.spec.ts.
 import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { helpPageById } from '../../src/help';
 import { DockPullHint } from '../../src/reader/split/DockPullHint';
 import { dockPulled, PULL_EDGE_PX } from '../../src/reader/split/useDockPull';
 import { DOCK_CLOSED, HINTS, hints, LISTED_HINTS } from '../../src/tips/hints';
 import { isSwipeUp, SWIPE_MAX_MS, SWIPE_MIN_PX } from '../../src/ui/swipeAway';
+import { ASYNC_WAIT_MS } from '../support/timeouts';
+
+const timeout = ASYNC_WAIT_MS;
 
 beforeEach(() => window.localStorage.removeItem('lampas.tipsDismissed'));
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 describe('the measure of a swipe up (the one the chapter swipe and the swipe away share)', () => {
   it('is 60 px or more up, more up than across, within 600 ms', () => {
@@ -58,9 +64,28 @@ describe('the hint of the pull', () => {
     const first = render(<DockPullHint />);
     expect(await screen.findByText(HINTS.find((h) => h.event === DOCK_CLOSED)!.text)).toBeTruthy();
     first.unmount();
-    await hints.nextTip(DOCK_CLOSED).then((next) => expect(next).toBeNull());
+    // HintCard marks a `once` hint seen as a fire-and-forget write: wait for it to land, as the next open will
+    await vi.waitFor(async () => expect(await hints.nextTip(DOCK_CLOSED)).toBeNull(), { timeout });
     render(<DockPullHint />);
     await Promise.resolve();
     expect(screen.queryByRole('note')).toBeNull();
+  });
+  it('is counted as seen even when the write that says so lands late (a loaded host): the test waits for it, it does not race it', async () => {
+    const real = hints.dismiss.bind(hints);
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    vi.spyOn(hints, 'dismiss').mockImplementation(async (id) => {
+      await held;
+      return real(id);
+    });
+    const first = render(<DockPullHint />);
+    expect(await screen.findByText(HINTS.find((h) => h.event === DOCK_CLOSED)!.text)).toBeTruthy();
+    first.unmount();
+    // the write has not landed: asking now still gets the tip (the window the old test read in)
+    expect((await hints.nextTip(DOCK_CLOSED))?.id).toBe('dock-pull');
+    release();
+    await vi.waitFor(async () => expect(await hints.nextTip(DOCK_CLOSED)).toBeNull(), { timeout });
   });
 });
