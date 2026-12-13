@@ -1,5 +1,11 @@
 # What's new
 
+## 0.7.616
+_2026-12-13_
+- Fixed: In the installed app the split under the text no longer leaves an empty band above the chapter line, so the timeline shows its five rows at Half.
+- Fixed: In a few verses of Hosea, Job, Micah and Genesis, tapping an English word of the Septuagint now opens the Greek word it renders, not a neighbour's or none.
+- Fixed: When David hands the reading to the phone voice in your car, the phone voice now comes through the car's speakers instead of going silent.
+
 ## 0.7.612
 _2026-12-13_
 - Fixed: a reading that David began now stays with David when it goes on into the next chapter, even where Hebrew or Greek words are woven in, and if he cannot go on, the phone voice says so aloud first.
