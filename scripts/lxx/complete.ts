@@ -77,6 +77,9 @@
 //  23. the misses of the listing in 2 Chronicles (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786; `missedReadings`, the end of `shapeReadings`, and `UNBREATHED_LEMMAS` in `madeUp`): χιλίαν is χίλιοι's feminine beside the noun χιλιάς; πράξεις of a noun in -ις is the nominative, vocative and accusative; Λευείας is Λευΐτης N-APM; συνιόντων is συνίημι's participle; Ἀσάφ is a name beside the king Ἀσά; ἀριήλ is the name Ἀριήλ and the common noun ἀριήλ, never the lemma with no breathing.
 //  24. the case and number slots the listing lacked (story mw-u2w5klk.744, a fold of .432, .435, .673, .674 and .675; the first, δεύτερος and χερουβίμ were fixed on main by .705 and the paradigm rules): a form with a breathing (αἰλάμ) is the same word as the rules' lemma written without one, so the indeclinable noun has its plural cases (`shapeReadings`' `unbreathed`); and the -ας of a first-declension feminine in -α is its genitive singular and its accusative plural, whichever spelling of the iota (ὑδρείας: `VIA_GENITIVE_ACCUSATIVE`, in `missedReadings`).
 //  25. a name and the common word its letters spell, and the cases of a name (story mw-u2w5klk.774, a fold of .466, .680 and .727; `nameVersusCommon`, last in `completeReadings`, and `madeUp`'s `ofName`): an indeclinable name's lemma TBESG writes with no accent (Εννων) takes the form's own (Ἐννών); a form in lower case leads with its lower-case lemmas (ἐραστῶν: ἐραστής before the name Ἔραστος) and has the common word under a name the rules read (τύραννος, εὐοδία, κυρία: `madeUp` no longer hides κυρία N-ASF beside the name Κυρία); a capital mid-clause leads with the names (Ἀμμών before ἄμμος); Elijah's Ἠλειού is Ἡλίας in every case.
+//  26. the slots the listing lacked for words that do not decline (story mw-u2w5klk.807, a fold of .679, .753, .779, .781, .669, .740, .804 and .809; `gapReadings` and `numeralReadings`): a noun whose lemma is the form's letters and ends in a letter no Greek word ends in
+//      (χερουβίμ, αἰλάμ) in every case, number and gender (`VIA_INDECLINABLE_SLOTS`), Αἰλὰμ mid-clause also under its capital lemma, a capital mid-clause in -εῖς as the plural of a noun in -εύς (Ἀμαζονεῖς), a name in -ας written -α (Νεεμία) in its other cases,
+//      the perfect participle in -ότα as the masculine accusative singular (εἰδότα) and the numerals of two letters or more (ιβ᾽ δώδεκα, κθ᾽ εἴκοσι, ιδ᾽ δεκατέσσαρες) with the lexicon's τεσσαράκοντα. Ὀόλιβα's vocative (.679) and ἑκκαίδεκα's A-NUI (.753) already passed on main.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1493,6 +1496,10 @@ export const VIA_NAME_OF_ITS_SHAPE = 'a name the rules read as another name or a
 export const VIA_NAME_OTHER_GENDER = 'an indeclinable name TAGNT or TBESG has in one gender: every case of the other (Χαναάν the land, Χανάαν the man)';
 export const VIA_NAME_HEBREW_PLURAL = 'a name in the Hebrew plural -ίμ, -είμ or -είν (Βααλείμ, the Baals; Χεττιείν): every case of the plural, in each gender'
 export const VIA_NAME_ACCUSATIVE = 'a Hebrew name in -ας after a vowel that Swete writes in every case with the nominative\'s letters: also the dative and the accusative (Ἀχειμάας, τὸν Ἀχειμάας)';
+export const VIA_INDECLINABLE_SLOTS = 'a noun that does not decline (it ends in a letter no Greek word ends in: αἰλάμ, χερουβίμ, whose form the rules read in a few cases): the lemma in every case, number and gender';
+export const VIA_NAME_EUS_PLURAL = 'a capital mid-clause in -εῖς that no lexicon has: the plural of a noun in -εύς, its nominative, vocative and accusative (Ἀμαζονεῖς, the Amazons)';
+export const VIA_NAME_IN_AS = 'a name in -ας that Swete writes with a final α (Νεεμία for Νεεμίας) and the listing read in the vocative alone: its other cases';
+export const VIA_PERFECT_PARTICIPLE_ASM = 'a perfect active participle in -ότα: the neuter plural\'s form is the masculine accusative singular too (εἰδότα)';
 /** The endings of a noun in -εύς (ἱππεύς, ἁλιεύς, χοεύς) after its stem, bare letters. */
 const EUS_ENDINGS: Endings = [
   ['ευσ', ['NSM']], ['ευ', ['VSM']], ['εωσ', ['GSM']], ['ει', ['DSM']], ['εα', ['ASM']], ['εισ', ['NPM', 'VPM', 'APM']], ['εασ', ['APM']], ['εων', ['GPM']], ['ευσι', ['DPM']], ['ευσιν', ['DPM']],
@@ -1564,6 +1571,18 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   if (nation && !candidates.some((c) => c.morph === 'ADV' && bareOf(c.lemma) === letters) && /^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) && ['ιοσ', 'ικοσ', ''].some((e) => (parser.lexicon.get(`${nation}${e}`) ?? []).some((x) => /[NG]:[NA]/.test(x.pos) && isCapital(x.lemma)))) {
     add(nationAdverb(form), 'ADV', VIA_ADVERB_IN_ISTI);
   }
+  // a noun that does not decline (story mw-u2w5klk.807, a fold of .740 and .669): the rules read αἰλάμ and χερουβίμ in the cases and numbers the New Testament shows of other nouns, so a form's own case or number is not among them (the genitive plural masculine of
+  // χερουβείν, Exo.25:19#29). The lemma is the form's own letters (ει and ι are one letter, and -είν is -ίμ) and ends in a letter no Greek word ends in: every case, number and gender of it, beside the others
+  const spelledAs = (s: string): string => s.replaceAll('ει', 'ι');
+  const hebrewEnd = (s: string): boolean => !/[αεηιουωνρσςξψ]$/.test(s);
+  for (const lemma of new Set(candidates.filter((c) => !c.hidden && c.morph.startsWith('N-') && !isCapital(c.lemma)).map((c) => c.lemma))) {
+    const own = spelledAs(bareOf(lemma));
+    if (!hebrewEnd(own) || [...own].length < 4) continue;
+    if (own !== spelledAs(letters) && !(own.endsWith('ιμ') && spelledAs(letters).replace(/ιν$/, 'ιμ') === own)) continue;
+    for (const g of 'MFN') for (const n of 'SP') for (const k of 'NGDAV') add(lemma, `N-${k}${n}${g}`, VIA_INDECLINABLE_SLOTS);
+  }
+  // the perfect active participle's -ότα is the masculine accusative singular as well as the neuter plural (εἰδότα, 2Ch.2:14#13: story mw-u2w5klk.804)
+  if (/οτα$/.test(letters)) for (const c of candidates) if (/^V-RAP-[NAV]PN$/.test(c.morph) && !c.hidden) add(c.lemma, 'V-RAP-ASM', VIA_PERFECT_PARTICIPLE_ASM);
   // (a capital that opens a clause says nothing, Swete capitalises it whatever it is: only a name the listing's own rules already read from the form, below)
   const mid = context.capital?.(ref) === true;
   if (!(mid || context.opening?.(ref)) || !isCapital(form) || !/^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) || [...form.normalize('NFC')].length < 3) return out;
@@ -1571,6 +1590,19 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   const own = candidates.filter((c) => c.morph.startsWith('N-') && isCapital(c.lemma) && plain(c.lemma) === plain(form));
   // (a name in -αα or -αε, which no Greek word ends in, and in -ες after a consonant: Σεμάα, Σάγαε, Ἰωάζαε, Κέδες, story mw-u2w5klk.802)
   const shaped = (formNameLemma(form) !== undefined && !/οι$/.test(letters)) || /[^αεηιουω]α$/.test(letters) || /(αα|αε)$/.test(letters) || /[^αεηιουω]εσ$/.test(letters);
+  // a name in -ας that Swete writes with a final α (Νεεμία for Νεεμίας, Neh.1:1#2; story mw-u2w5klk.809): Morpheus reads the form as the vocative of the name alone, and the listing offers no case besides: the name's other cases of the one form
+  if (/α$/.test(letters)) {
+    for (const c of candidates) {
+      if (c.source !== 'morpheus' || c.morph !== 'N-VSM' || !isCapital(c.lemma) || bareOf(c.lemma) !== `${letters}σ`) continue;
+      for (const k of 'NGDA') add(c.lemma, `N-${k}SM`, VIA_NAME_IN_AS, 'form');
+    }
+  }
+  // a plural people's name in -εῖς that no lexicon has (Ἀμαζονεῖς, 2Ch.14:15#6: the listing's name reads it in the singular alone): the plural of a noun in -εύς, in the three cases its ending has (story mw-u2w5klk.781)
+  if (mid && !context.lowerCase?.(form) && /[^αεηιουω]εισ$/.test(letters) && [...letters].length >= 5 && /^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) && /ει\u0342ς$/.test(form.normalize('NFD'))
+    && candidates.every((c) => c.morph.startsWith('N-') && isCapital(c.lemma) && c.source !== 'form' && !bareOf(c.lemma).endsWith('ευσ'))) {
+    const people = form.normalize('NFC').replace(/εῖς$/, 'εύς');
+    for (const k of 'NVA') add(people, `N-${k}PM`, VIA_NAME_EUS_PLURAL, 'form');
+  }
   const everyCase = (via: string): void => {
     for (const g of 'MF') for (const k of 'NGDAV') add(lemma, `N-${k}S${g}`, via, 'form');
   };
@@ -1587,7 +1619,8 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
     return out;
   }
   if (mid && shaped && own.length === 0 && candidates.every(guess)) {
-    const common = candidates.some((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && plain(c.lemma) === plain(form));
+    // (the common noun's lemma has no breathing, αιλάμ for Αἰλὰμ, Eze.32:24#2: its letters are the form's, story mw-u2w5klk.669)
+    const common = candidates.some((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && bareOf(c.lemma) === letters);
     if (!context.lowerCase?.(form) || common) everyCase(VIA_NAME_OF_ITS_SHAPE);
   } else if (shaped && own.length > 0 && own.every((c) => c.source === 'form' || c.source === 'morpheus')) {
     everyCase(VIA_NAME_OF_ITS_SHAPE);
@@ -2681,7 +2714,7 @@ const UPSILON_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [
  */
 const LETTER_NUMERALS: Readonly<Record<string, readonly [cardinal: string, ordinal: string]>> = {
   α: ['εἷς', 'πρῶτος'], β: ['δύο', 'δεύτερος'], γ: ['τρεῖς', 'τρίτος'], δ: ['τέσσαρες', 'τέταρτος'], ε: ['πέντε', 'πέμπτος'], ϛ: ['ἕξ', 'ἕκτος'], ς: ['ἕξ', 'ἕκτος'], ζ: ['ἑπτά', 'ἕβδομος'],
-  η: ['ὀκτώ', 'ὄγδοος'], θ: ['ἐννέα', 'ἔνατος'], ι: ['δέκα', 'δέκατος'], κ: ['εἴκοσι', 'εἰκοστός'], λ: ['τριάκοντα', 'τριακοστός'], μ: ['τεσσεράκοντα', 'τεσσαρακοστός'],
+  η: ['ὀκτώ', 'ὄγδοος'], θ: ['ἐννέα', 'ἔνατος'], ι: ['δέκα', 'δέκατος'], κ: ['εἴκοσι', 'εἰκοστός'], λ: ['τριάκοντα', 'τριακοστός'], μ: ['τεσσαράκοντα', 'τεσσαρακοστός'],
   ν: ['πεντήκοντα', 'πεντηκοστός'], ξ: ['ἑξήκοντα', 'ἑξηκοστός'], ο: ['ἑβδομήκοντα', 'ἑβδομηκοστός'], π: ['ὀγδοήκοντα', 'ὀγδοηκοστός'], ϙ: ['ἐνενήκοντα', 'ἐνενηκοστός'], ϟ: ['ἐνενήκοντα', 'ἐνενηκοστός'],
   ρ: ['ἑκατόν', 'ἑκατοστός'],
   σ: ['διακόσιοι', ''], τ: ['τριακόσιοι', ''], υ: ['τετρακόσιοι', ''], φ: ['πεντακόσιοι', ''], χ: ['ἑξακόσιοι', ''], ψ: ['ἑπτακόσιοι', ''], ω: ['ὀκτακόσιοι', ''], ϡ: ['ἐνακόσιοι', ''],
@@ -2700,19 +2733,62 @@ const DECLINED_CARDINALS: Readonly<Record<string, readonly string[]>> = {
   ὀκτακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
   ἐνακόσιοι: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'],
 };
+/** What each letter of a numeral is worth (the stigma and the final sigma are 6, the koppa 90). */
+const LETTER_VALUES: Readonly<Record<string, number>> = {
+  α: 1, β: 2, γ: 3, δ: 4, ε: 5, ϛ: 6, ς: 6, ζ: 7, η: 8, θ: 9, ι: 10, κ: 20, λ: 30, μ: 40, ν: 50, ξ: 60, ο: 70, π: 80, ϙ: 90, ϟ: 90, ρ: 100, σ: 200, τ: 300, υ: 400, φ: 500, χ: 600, ψ: 700, ω: 800, ϡ: 900,
+};
+/** The indeclinable cardinals of 11 to 19 and their ordinals (TBESG heads ἕνδεκα and δώδεκα; the Septuagint's ἑκκαίδεκα, τρισκαίδεκα and the rest are the form its own lemma, story mw-u2w5klk.709), by the units' value. */
+const TEENS: Readonly<Record<number, readonly [cardinal: string, ordinal: string]>> = {
+  1: ['ἕνδεκα', 'ἑνδέκατος'], 2: ['δώδεκα', 'δωδέκατος'], 3: ['τρισκαίδεκα', 'τρισκαιδέκατος'], 4: ['τεσσαρεσκαίδεκα', 'τεσσαρεσκαιδέκατος'], 5: ['πεντεκαίδεκα', 'πεντεκαιδέκατος'], 6: ['ἑκκαίδεκα', 'ἑκκαιδέκατος'],
+  7: ['ἑπτακαίδεκα', 'ἑπτακαιδέκατος'], 8: ['ὀκτωκαίδεκα', 'ὀκτωκαιδέκατος'], 9: ['ἐννεακαίδεκα', 'ἐννεακαιδέκατος'],
+};
+/** The other lemmas TBESG has for a number of 11 to 19, with the parsings they take (δεκατέσσαρες declines like τέσσαρες), by the units' value. */
+const TEEN_VARIANTS: Readonly<Record<number, ReadonlyArray<{ lemma: string; morphs: readonly string[] }>>> = {
+  4: [{ lemma: 'δεκατέσσαρες', morphs: ['NPM', 'NPF', 'NPN', 'APM', 'APF', 'APN'].map((c) => `A-${c}`) }],
+  5: [{ lemma: 'δεκαπέντε', morphs: ['A-NUI'] }],
+  8: [{ lemma: 'δεκαοκτώ', morphs: ['A-NUI'] }],
+};
 /** A letter and the tick after it: the apostrophe (᾽ U+1FBD), the numeral sign (ʹ U+0374), the right quotation mark and a plain apostrophe. */
-const LETTER_WITH_TICK = /^([α-ωϛϙϟϡ])[᾽ʹʹ’']$/u;
+const LETTER_WITH_TICK = /^([α-ωϛϙϟϡ])[᾽ʹʹ’']$/u;
+/** Two letters or more and the tick: ιβ᾽ (12), κθ᾽ (29), ξβ᾽ (62). */
+const LETTERS_WITH_TICK = /^([α-ωϛϙϟϡ]{2,})[᾽ʹʹ’']$/u;
 
-/** The readings of a word that is one letter and a tick, the number it stands for: the cardinal and the ordinal (see LETTER_NUMERALS); none for any other word. `form` is any spelling. */
+/**
+ * The readings of a word that is a letter, or letters, and a tick: the number it stands for, the cardinal and the ordinal (see LETTER_NUMERALS); none for any other word. `form` is any spelling. Letters of more than one are a number when each is worth no more than
+ * the one before (ιβ᾽ is 12, ξβ᾽ 62; not ντ᾽): 11 to 19 is the one indeclinable compound (δώδεκα, τρισκαίδεκα: TEENS); from 20 the cardinal and the ordinal of each letter, the tens first (εἴκοσι, ἐννέα for κθ᾽), as the model chose a numeral in a count
+ * (story mw-u2w5klk.779: the guess rows of Num.7:2#6, Deu.1:23#11, Jos.15:32#8, Dan.9:27#27, Jos.21:4#30).
+ */
 export function numeralReadings(form: string): Array<{ lemma: string; morph: string }> {
-  const m = LETTER_WITH_TICK.exec(form.normalize('NFC').toLowerCase());
-  const pair = m ? LETTER_NUMERALS[m[1]] : undefined;
-  if (!pair) return [];
+  const one = LETTER_WITH_TICK.exec(form.normalize('NFC').toLowerCase());
+  const many = LETTERS_WITH_TICK.exec(form.normalize('NFC').toLowerCase());
+  const letterReadings = (letter: string): Array<{ lemma: string; morph: string }> => {
+    const pair = LETTER_NUMERALS[letter];
+    if (!pair) return [];
+    const out: Array<{ lemma: string; morph: string }> = [];
+    const [cardinal, ordinal] = pair.map((l) => l.normalize('NFC'));
+    for (const cng of DECLINED_CARDINALS[pair[0]] ?? []) out.push({ lemma: cardinal, morph: `A-${cng}` });
+    if (!DECLINED_CARDINALS[pair[0]]) out.push({ lemma: cardinal, morph: 'A-NUI' });
+    if (ordinal) for (const k of 'NGDA') for (const g of 'MFN') out.push({ lemma: ordinal, morph: `A-${k}S${g}` });
+    return out;
+  };
+  if (one) return letterReadings(one[1]);
+  if (!many) return [];
+  const letters = [...many[1]];
+  const values = letters.map((l) => LETTER_VALUES[l] ?? 0);
+  if (values.some((v, i) => v === 0 || (i > 0 && v > values[i - 1]))) return [];
   const out: Array<{ lemma: string; morph: string }> = [];
-  const [cardinal, ordinal] = pair.map((l) => l.normalize('NFC'));
-  for (const cng of DECLINED_CARDINALS[pair[0]] ?? []) out.push({ lemma: cardinal, morph: `A-${cng}` });
-  if (!DECLINED_CARDINALS[pair[0]]) out.push({ lemma: cardinal, morph: 'A-NUI' });
-  if (ordinal) for (const k of 'NGDA') for (const g of 'MFN') out.push({ lemma: ordinal, morph: `A-${k}S${g}` });
+  const total = values.reduce((a, b) => a + b, 0);
+  if (total > 10 && total < 20 && letters.length === 2 && values[0] === 10) {
+    const [cardinal, ordinal] = TEENS[values[1]]?.map((l) => l.normalize('NFC')) ?? [];
+    if (cardinal) {
+      out.push({ lemma: cardinal, morph: 'A-NUI' });
+      // (TBESG's δεκατέσσαρες for 14, which declines, and its δεκαπέντε and δεκαοκτώ: the Septuagint's ιδ᾽ of Num.29:13#23 was chosen as the first)
+      for (const alt of TEEN_VARIANTS[values[1]] ?? []) for (const r of alt.morphs) out.push({ lemma: alt.lemma.normalize('NFC'), morph: r });
+      for (const k of 'NGDA') for (const g of 'MFN') out.push({ lemma: ordinal, morph: `A-${k}S${g}` });
+    }
+    return out;
+  }
+  for (const letter of letters) for (const r of letterReadings(letter)) if (!out.some((o) => o.lemma === r.lemma && o.morph === r.morph)) out.push(r);
   return out;
 }
 

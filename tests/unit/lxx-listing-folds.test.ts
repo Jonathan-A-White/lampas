@@ -107,3 +107,98 @@ describe('ἀριήλ carries its breathing and its accent (mw-u2w5klk.786)', ()
     expect(got.some((r) => r.startsWith(nfc('αριήλ')) || r.startsWith(nfc('ἀριήλ')))).toBe(false);
   });
 });
+
+// Story mw-u2w5klk.807 (a fold of .679, .753, .779, .781, .669, .740, .804 and .809): the listing built no case, number or gender slots for the words that do not decline, nor the numbers a
+// two-letter numeral writes. Each candidate list below is the real one of the listing before the fix (lxx:pending on the Laptop).
+describe('a numeral of two letters or more is the cardinal TAGNT has (mw-u2w5klk.779)', () => {
+  it('lists δώδεκα A-NUI for ιβ᾽ (Num.7:2#6, Deu.1:23#11), and the compounds of 13 to 19 as their own lemmas', () => {
+    has(listed('ιβ᾽', []), 'δώδεκα A-NUI', 'δωδέκατος A-DSF');
+    has(listed('ιγ᾽', []), 'τρισκαίδεκα A-NUI');
+    has(listed('ιζ᾽', []), 'ἑπτακαίδεκα A-NUI');
+  });
+
+  it('lists the tens, then the units, for a number from 20 (κθ᾽ is 29, Jos.15:32#8; ξβ᾽ is 62, Dan.9:27#27)', () => {
+    has(listed('κθ᾽', []), 'εἴκοσι A-NUI', 'ἐννέα A-NUI');
+    has(listed('ξβ᾽', []), 'ἑξήκοντα A-NUI', 'δύο A-NUI');
+  });
+
+  it('lists the lexicon\'s spelling for forty (Amo.2:10#14: TBESG heads τεσσαράκοντα)', () => {
+    has(listed('μ᾽', []), 'τεσσαράκοντα A-NUI');
+    expect(listed('μ᾽', []).some((r) => r.startsWith(nfc('τεσσεράκοντα')))).toBe(false);
+  });
+
+  it('reads no number in letters that stand in the wrong order, or in a word that is no numeral', () => {
+    expect(listed('ντ᾽', []).some((r) => r.endsWith('A-NUI'))).toBe(false);
+    expect(listed('ἀνθ᾽', []).some((r) => r.endsWith('A-NUI'))).toBe(false);
+  });
+});
+
+describe('a noun that does not decline has every case of both numbers and each gender (mw-u2w5klk.740, .669)', () => {
+  // the real candidates of Exo.25:19#3 χερουβεὶμ (a guess row N-NPM) and of Exo.25:19#29 χερουβείν (N-GPM): the singular, and a few cases of the plural
+  const cherubim = (): WordCandidate[] => [cand('χερουβίμ', 'N-NSM', 429, 'rule: x'), cand('χερουβίμ', 'N-NSF', 389, 'rule: x'), cand('χερουβίμ', 'N-GPM', 1, 'rule: x'), cand('χερουβίμ', 'N-NPN', 1, 'rule: x')];
+
+  it('lists χερουβίμ in the plural of each gender for χερουβεὶμ (Exo.25:18#22 N-APM, 25:19#3 N-NPM)', () => {
+    has(listed('χερουβεὶμ', cherubim()), 'χερουβίμ N-NPM', 'χερουβίμ N-APM', 'χερουβίμ N-VPM', 'χερουβίμ N-DPM', 'χερουβίμ N-GPF', 'χερουβίμ N-NPF');
+  });
+
+  it('lists the genitive plural masculine for χερουβείν (Exo.25:19#29, 25:21#15), which had the neuter alone', () => {
+    const got = listed('χερουβείν', [cand('χερουβίμ', 'N-NPN', 1, 'rule: x'), cand('χερουβίμ', 'N-APN', 0, 'rule: x')]);
+    has(got, 'χερουβίμ N-GPM', 'χερουβίμ N-NPM', 'χερουβίμ N-APM');
+  });
+
+  it('adds none to a noun that declines (λόγος), a form that is not its own lemma, or a lemma ending as Greek words do', () => {
+    expect(listed('λόγος', [cand('λόγος', 'N-NSM', 99, 'rule: x')])).toEqual([nfc('λόγος N-NSM')]);
+    expect(listed('λόγους', [cand('λόγος', 'N-APM', 99, 'rule: x')]).some((r) => r.endsWith('N-NPM'))).toBe(false);
+  });
+
+  it('lists a capital lemma for Αἰλὰμ, a nation named mid-clause (Eze.32:24#2), beside the common noun αἰλάμ whose letters it has', () => {
+    const rules = (): WordCandidate[] => [cand('αιλάμ', 'N-NSM', 429, 'rule: x'), cand('αιλάμ', 'N-NSF', 389, 'rule: x'), cand('αιλάμ', 'N-ASN', 233, 'rule: x')];
+    const got = listed('Αἰλὰμ', rules(), { capital: () => true, lowerCase: () => true });
+    has(got, 'Αἰλάμ N-NSM', 'Αἰλάμ N-GSM', 'Αἰλάμ N-NSF');
+    // opening a clause, the capital says nothing
+    expect(listed('Αἰλὰμ', rules(), { capital: () => false, lowerCase: () => true }).some((r) => r.startsWith(nfc('Αἰλάμ')))).toBe(false);
+  });
+});
+
+describe('a name in -εῖς is the plural of a noun in -εύς (mw-u2w5klk.781)', () => {
+  it('lists Ἀμαζονεύς N-NPM, N-VPM and N-APM for Ἀμαζονεῖς (2Ch.14:15#6), which was a name offered in the singular alone', () => {
+    const name = (morph: string): WordCandidate => ({ ...cand('Αμαζονεῖς', morph, 0, 'a name no lexicon has'), source: 'name' });
+    const got = listed('Ἀμαζονεῖς', [name('N-NSM'), name('N-GSM'), name('N-NSF')], { capital: () => true });
+    has(got, 'Ἀμαζονεύς N-NPM', 'Ἀμαζονεύς N-VPM', 'Ἀμαζονεύς N-APM');
+  });
+
+  it('is offered for no form that is not a capital mid-clause, and none for a noun in -εύς the listing already has', () => {
+    expect(listed('βασιλεῖς', [cand('βασιλεύς', 'N-NPM', 5, 'rule: x')]).some((r) => r.startsWith(nfc('Βασιλεύς')))).toBe(false);
+    expect(listed('Ἀμαζονεῖς', [cand('Ἀμαζονεύς', 'N-NPM', 5, 'rule: x')], { capital: () => true }).filter((r) => r.startsWith(nfc('Ἀμαζονεύς N-NPM')))).toHaveLength(1);
+  });
+});
+
+describe('the perfect participle in -ότα is the masculine accusative singular too (mw-u2w5klk.804)', () => {
+  it('lists εἴδω V-RAP-ASM for εἰδότα (2Ch.2:14#13), which had the neuter plural alone', () => {
+    const got = listed('εἰδότα', [cand('εἴδω', 'V-RAP-NPN', 1, 'rule: x'), cand('εἴδω', 'V-RAP-APN', 0, 'rule: x')]);
+    has(got, 'εἴδω V-RAP-ASM');
+  });
+
+  it('adds none to a form that is no perfect participle in -ότα', () => {
+    expect(listed('ὄντα', [cand('εἰμί', 'V-PAP-NPN', 1, 'rule: x')]).some((r) => r.endsWith('V-RAP-ASM'))).toBe(false);
+  });
+});
+
+describe('a name in -ας that Swete writes with a final α has its other cases (mw-u2w5klk.809)', () => {
+  it('lists Νεεμίας N-GSM, N-DSM, N-ASM and N-NSM for Νεεμία (Neh.1:1#2), which had the vocative alone', () => {
+    const morpheus = (): WordCandidate => ({ ...cand('Νεεμίας', 'N-VSM', 0, 'morpheus'), source: 'morpheus' });
+    const got = listed('Νεεμία', [morpheus()], { capital: () => true });
+    has(got, 'Νεεμίας N-VSM', 'Νεεμίας N-GSM', 'Νεεμίας N-DSM', 'Νεεμίας N-ASM', 'Νεεμίας N-NSM');
+  });
+});
+
+describe('the teens that TBESG heads under another lemma (mw-u2w5klk.779)', () => {
+  it('lists δεκατέσσαρες in the cases of τέσσαρες for ιδ᾽ (Num.29:13#23, a guess row A-APM), beside τεσσαρεσκαίδεκα', () => {
+    has(listed('ιδ᾽', []), 'δεκατέσσαρες A-APM', 'δεκατέσσαρες A-NPM', 'τεσσαρεσκαίδεκα A-NUI');
+  });
+
+  it('lists the hundreds in the plural and the tens beside them for σν᾽ (Exo.30:23#17), and each of τοβ᾽ (Ezr.2:58#7)', () => {
+    has(listed('σν᾽', []), 'διακόσιοι A-APM', 'πεντήκοντα A-NUI');
+    has(listed('τοβ᾽', []), 'τριακόσιοι A-NPM', 'ἑβδομήκοντα A-NUI', 'δύο A-NUI');
+  });
+});
