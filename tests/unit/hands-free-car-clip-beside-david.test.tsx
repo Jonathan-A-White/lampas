@@ -1,12 +1,7 @@
 // tests/unit/hands-free-car-clip-beside-david.test.tsx — mw-fnvjof.17.445, found by mw-fnvjof.17.443. A one-letter Greek word's CLIP (a phone with no Greek voice: playLoneLetter) is played by
 // ClipPlayer's own audio element beside David, another player on the phone's audio. Like the phone's voice for a word (mw-fnvjof.17.443) it may be silent on the car's hands-free input while the wake's
 // microphone is open, so on the car's input the clip is played only once the wake has let go of the microphone and David's element is let go. Same fakes as hands-free-car-word-beside-david.test.tsx.
-// (the file it was written from, mw-fnvjof.17.443: found by mw-fnvjof.17.437 (his Nehemiah 7 in David on the car's Bluetooth, then the phone voice silent). A word tapped, or a
-// Hands-free sentence ('Go ahead', the place it says), while a David reading is PAUSED (or playing) is the phone's voice too, said by Android's TTS engine as another app. Held the way David's element
-// was kept before 437 (paused, but with its src, its player, the media session and audio focus) and with the wake's open microphone on the car's hands-free input (the call route), that word may be
-// silent on the car. So the word is handed to the engine only once the wake has let go of the car's microphone, David's element is let go (its src taken off, the lock screen's session off), and Resume
-// goes on from the second David was paused at. On the phone's own microphone nothing changes. The phone is voice-kit's honest microphone with named inputs (stubPhoneInputs), the wake the kit's fake
-// fed by that stream (hearStreams), the speech engine, the audio element and the media session tests/support's honest fakes.
+// The phone is voice-kit's honest microphone with named inputs (stubPhoneInputs), the wake the kit's fake fed by that stream (hearStreams), the audio element and the media session tests/support's honest fakes.
 import 'fake-indexeddb/auto';
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,7 +15,7 @@ import { setHandsFree } from '../../src/handsFree/switch';
 import { setConnectionForTests } from '../../src/speech/connection';
 import { speak, speakWord } from '../../src/speech/greek';
 import { resetMediaSession } from '../../src/speech/mediaSession';
-import { getReading, pauseReading, planOf, resumeReading, startReading, stopReading, type PlanVerse } from '../../src/speech/readAloud';
+import { getReading, pauseReading, planOf, startReading, stopReading, type PlanVerse } from '../../src/speech/readAloud';
 import { recordingElement, resetRecordedVoice, setBibleVoice } from '../../src/speech/recordedVoice';
 import { decideVoice, forgetVoiceNotices } from '../../src/speech/voiceDecision';
 import { stubAudio, type FakeAudio } from '../support/fake-audio';
@@ -64,7 +59,6 @@ let atSpeak: AtSpeak[] = [];
 interface AtClip {
   path: string;
   micOpen: boolean;
-  davidPlaying: boolean;
   src: string | null;
   session: string;
 }
@@ -125,7 +119,7 @@ beforeEach(async () => {
   audio.onPlay = (path) => {
     if (path.includes('neh-7')) return;
     const el = recordingElement();
-    atClip.push({ path, micOpen: wake.listening, davidPlaying: false, src: el?.getAttribute('src') ?? null, session: session.playbackState });
+    atClip.push({ path, micOpen: wake.listening, src: el?.getAttribute('src') ?? null, session: session.playbackState });
   };
   await db.open();
   await db.settings.clear();
