@@ -850,6 +850,20 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'gen 44:5', head: 'Why have you⌃ stolen my silver cup?', greek: 'gen 44:4' },
   { usfm: 'gen 46:13', head: 'And the sons of Phares were Esron, and Jemuel.', greek: 'gen 46:12' },
   { usfm: 'gen 49:2', head: 'Assemble yourselves, that I may tell you what shall happen to you in the last days.', greek: 'gen 49:1' },
+  // mw-u2w5klk.852 (the verse edges of Hosea 6, Job 3 and 11 and Micah 2 and 7, each read against Swete's verses):
+  // Hosea 6:9 (the Greek 6:8) opens 'there the city Galaad despised me,' but Swete's 6:7 ends ἐκεῖ κατεφρόνησέν μου, so 'there' and 'despised me,' stand at the Greek 6:7, 'the city Galaad working vanity' at its own 6:8.
+  { usfm: 'hos 6:9', head: 'there', greek: 'hos 6:7' },
+  { usfm: 'hos 6:9', mid: 'despised me,', at: 'end', greek: 'hos 6:7' },
+  // Job 3:6 opens 'let that day and night be cursed,' but Swete's 3:5 ends καταραθείη ἡ ἡμέρα, so 'let that day' and 'be cursed,' stand at the Greek 3:5 and 'and night' (καὶ ἡ νὺξ ἐκείνη) stays at 3:6.
+  // Job 11:2 ends 'blessed is the short lived offspring of woman.' which is the start of Swete's 11:3 (εὐλογημένος γεννητὸς γυναικὸς ὀλιγόβιος).
+  { usfm: 'job 3:6', head: 'let that day', greek: 'job 3:5' },
+  { usfm: 'job 3:6', mid: 'be cursed,', at: 'end', greek: 'job 3:5' },
+  { usfm: 'job 11:2', tail: 'blessed is the short lived offspring of woman.', greek: 'job 11:3' },
+  // Micah 2:6 holds in its middle 'in the assembly of the Lord,' (Swete's 2:5 ends ἐν ἐκκλησίᾳ Κυρίου), 2:12 ends 'through the breach made before them:' (the start of Swete's 2:13, διὰ τῆς διακοπῆς πρὸ προσώπου αὐτῶν) and
+  // 7:4 begins 'therefore I will take away their goods' (the end of Swete's 7:3, καὶ ἐξελοῦμαι τὰ ἀγαθὰ αὐτῶν).
+  { usfm: 'mic 2:6', mid: 'in the assembly of the Lord,', at: 'end', greek: 'mic 2:5' },
+  { usfm: 'mic 2:12', tail: 'through the breach made before them:', greek: 'mic 2:13' },
+  { usfm: 'mic 7:4', head: 'therefore I will take away their goods', greek: 'mic 7:3' },
   // mw-u2w5klk.663 (1 Kings, each read against Swete's verses; each row cuts the end of the verse, so they run from the last sentence back):
   // Brenton's 3:1 holds, after its own first sentences (Swete's 2:35), the Greek's 2:35a-46 as unnumbered paragraphs: its \vp 36) to 45) are Swete's 2:36-45, 46) and the paragraphs after it ('And king Solomon was very prudent', 'And these were the princes',
   // 'And Solomon had forty thousand brood mares') Swete's 2:46.
