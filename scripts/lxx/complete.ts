@@ -77,8 +77,8 @@
 //  23. the misses of the listing in 2 Chronicles (story mw-u2w5klk.788, a fold of .776, .783, .784, .785 and .786; `missedReadings`, the end of `shapeReadings`, and `UNBREATHED_LEMMAS` in `madeUp`): χιλίαν is χίλιοι's feminine beside the noun χιλιάς; πράξεις of a noun in -ις is the nominative, vocative and accusative; Λευείας is Λευΐτης N-APM; συνιόντων is συνίημι's participle; Ἀσάφ is a name beside the king Ἀσά; ἀριήλ is the name Ἀριήλ and the common noun ἀριήλ, never the lemma with no breathing.
 //  24. the case and number slots the listing lacked (story mw-u2w5klk.744, a fold of .432, .435, .673, .674 and .675; the first, δεύτερος and χερουβίμ were fixed on main by .705 and the paradigm rules): a form with a breathing (αἰλάμ) is the same word as the rules' lemma written without one, so the indeclinable noun has its plural cases (`shapeReadings`' `unbreathed`); and the -ας of a first-declension feminine in -α is its genitive singular and its accusative plural, whichever spelling of the iota (ὑδρείας: `VIA_GENITIVE_ACCUSATIVE`, in `missedReadings`).
 //  25. a name and the common word its letters spell, and the cases of a name (story mw-u2w5klk.774, a fold of .466, .680 and .727; `nameVersusCommon`, last in `completeReadings`, and `madeUp`'s `ofName`): an indeclinable name's lemma TBESG writes with no accent (Εννων) takes the form's own (Ἐννών); a form in lower case leads with its lower-case lemmas (ἐραστῶν: ἐραστής before the name Ἔραστος) and has the common word under a name the rules read (τύραννος, εὐοδία, κυρία: `madeUp` no longer hides κυρία N-ASF beside the name Κυρία); a capital mid-clause leads with the names (Ἀμμών before ἄμμος); Elijah's Ἠλειού is Ἡλίας in every case.
-//  26. the slots the listing lacked for words that do not decline (story mw-u2w5klk.807, a fold of .679, .753, .779, .781, .669, .740, .804 and .809; `gapReadings` and `numeralReadings`): a noun whose lemma is the form's letters and ends in a letter no Greek word ends in
-//      (χερουβίμ, αἰλάμ) in every case, number and gender (`VIA_INDECLINABLE_SLOTS`), Αἰλὰμ mid-clause also under its capital lemma, a capital mid-clause in -εῖς as the plural of a noun in -εύς (Ἀμαζονεῖς), a name in -ας written -α (Νεεμία) in its other cases,
+//  26. the slots the listing lacked for words that do not decline (story mw-u2w5klk.807, a fold of .679, .753, .779, .781, .669, .740, .804 and .809; `gapReadings` and `numeralReadings`): a noun in the Hebrew plural -ίμ whose lemma is the form's letters
+//      (χερουβίμ) in every case, number and gender (`VIA_INDECLINABLE_SLOTS`), Αἰλὰμ mid-clause also under its capital lemma, a capital mid-clause in -εῖς as the plural of a noun in -εύς (Ἀμαζονεῖς), a name in -ας written -α (Νεεμία) in its other cases,
 //      the perfect participle in -ότα as the masculine accusative singular (εἰδότα) and the numerals of two letters or more (ιβ᾽ δώδεκα, κθ᾽ εἴκοσι, ιδ᾽ δεκατέσσαρες) with the lexicon's τεσσαράκοντα. Ὀόλιβα's vocative (.679) and ἑκκαίδεκα's A-NUI (.753) already passed on main.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
@@ -1496,7 +1496,7 @@ export const VIA_NAME_OF_ITS_SHAPE = 'a name the rules read as another name or a
 export const VIA_NAME_OTHER_GENDER = 'an indeclinable name TAGNT or TBESG has in one gender: every case of the other (Χαναάν the land, Χανάαν the man)';
 export const VIA_NAME_HEBREW_PLURAL = 'a name in the Hebrew plural -ίμ, -είμ or -είν (Βααλείμ, the Baals; Χεττιείν): every case of the plural, in each gender'
 export const VIA_NAME_ACCUSATIVE = 'a Hebrew name in -ας after a vowel that Swete writes in every case with the nominative\'s letters: also the dative and the accusative (Ἀχειμάας, τὸν Ἀχειμάας)';
-export const VIA_INDECLINABLE_SLOTS = 'a noun that does not decline (it ends in a letter no Greek word ends in: αἰλάμ, χερουβίμ, whose form the rules read in a few cases): the lemma in every case, number and gender';
+export const VIA_INDECLINABLE_SLOTS = 'a noun in the Hebrew plural -ίμ (χερουβίμ, whose form the rules read in a few cases): the lemma in every case, number and gender';
 export const VIA_NAME_EUS_PLURAL = 'a capital mid-clause in -εῖς that no lexicon has: the plural of a noun in -εύς, its nominative, vocative and accusative (Ἀμαζονεῖς, the Amazons)';
 export const VIA_NAME_IN_AS = 'a name in -ας that Swete writes with a final α (Νεεμία for Νεεμίας) and the listing read in the vocative alone: its other cases';
 export const VIA_PERFECT_PARTICIPLE_ASM = 'a perfect active participle in -ότα: the neuter plural\'s form is the masculine accusative singular too (εἰδότα)';
@@ -1571,13 +1571,14 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   if (nation && !candidates.some((c) => c.morph === 'ADV' && bareOf(c.lemma) === letters) && /^[\p{Script=Greek}]+$/u.test(form.normalize('NFC')) && ['ιοσ', 'ικοσ', ''].some((e) => (parser.lexicon.get(`${nation}${e}`) ?? []).some((x) => /[NG]:[NA]/.test(x.pos) && isCapital(x.lemma)))) {
     add(nationAdverb(form), 'ADV', VIA_ADVERB_IN_ISTI);
   }
-  // a noun that does not decline (story mw-u2w5klk.807, a fold of .740 and .669): the rules read αἰλάμ and χερουβίμ in the cases and numbers the New Testament shows of other nouns, so a form's own case or number is not among them (the genitive plural masculine of
+  // a noun in the Hebrew plural -ίμ (story mw-u2w5klk.807, a fold of .740): the rules read χερουβίμ in the cases and numbers the New Testament shows of other nouns, so a form's own case or number is not among them (the genitive plural masculine of
   // χερουβείν, Exo.25:19#29). The lemma is the form's own letters (ει and ι are one letter, and -είν is -ίμ) and ends in a letter no Greek word ends in: every case, number and gender of it, beside the others
   const spelledAs = (s: string): string => s.replaceAll('ει', 'ι');
   const hebrewEnd = (s: string): boolean => !/[αεηιουωνρσςξψ]$/.test(s);
   for (const lemma of new Set(candidates.filter((c) => !c.hidden && c.morph.startsWith('N-') && !isCapital(c.lemma)).map((c) => c.lemma))) {
     const own = spelledAs(bareOf(lemma));
-    if (!hebrewEnd(own) || [...own].length < 4) continue;
+    // (the Hebrew plural -ίμ alone: αἰλάμ has its cases from `shapeReadings`' `unbreathed`, and ἀριήλ, the altar hearth, keeps the readings the rules give, 2Sa.23:20#17)
+    if (!own.endsWith('ιμ') || !hebrewEnd(own) || [...own].length < 4) continue;
     if (own !== spelledAs(letters) && !(own.endsWith('ιμ') && spelledAs(letters).replace(/ιν$/, 'ιμ') === own)) continue;
     for (const g of 'MFN') for (const n of 'SP') for (const k of 'NGDAV') add(lemma, `N-${k}${n}${g}`, VIA_INDECLINABLE_SLOTS);
   }
