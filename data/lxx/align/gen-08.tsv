@@ -136,3 +136,9 @@ Gen.8:22	2	shall	-		0.80
 Gen.8:22	3	cease	18		0.80
 Gen.8:22	3	by	-		0.80
 Gen.8:22	4	or	15	unsure	0.50
+Gen.8:14	fix	And	1		0.80
+Gen.8:14	fix	second month	3,4,5		0.80
+Gen.8:14	fix	on the twenty-seventh day of	6,7,8,9		0.80
+Gen.8:14	fix	the earth	12,13		0.80
+Gen.8:14	fix	the month.	10		0.80
+Gen.8:21	fix	I will not any more	13,14,15		0.80
