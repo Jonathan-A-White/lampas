@@ -24,6 +24,7 @@ import {
   readModelRows,
   runsOf,
   modelRowsTsv,
+  ALIGN_CHOOSE_USAGE,
   parseAlignChooseArgs,
   runAlignChoose,
 } from '../../scripts/lxx/align-choose';
@@ -585,7 +586,25 @@ describe('the command', () => {
     expect(() => parseAlignChooseArgs(['--book', 'gen', '--chapter', '2'])).toThrow(/usage/);
     expect(() => parseAlignChooseArgs(['--list', '--book', 'gen', '--from', 'x'])).toThrow(/usage/);
     expect(() => parseAlignChooseArgs(['--list', '--book', 'genesis', '--chapter', '1'])).toThrow(/usage/);
+    // several chapters for a listing (mw-u2w5klk.880; tests/unit/lxx-align-choose-list-chapters.test.ts runs them); a file is one chapter's
+    expect(parseAlignChooseArgs(['--list', '--book', 'gen', '--chapter', '1-3,5'])).toMatchObject({ chapters: [1, 2, 3, 5], list: true });
+    expect(() => parseAlignChooseArgs(['--book', 'gen', '--chapter', '1-3', '--from', 'x.txt'])).toThrow(/usage/);
+    expect(ALIGN_CHOOSE_USAGE).toMatch(/--chapter <n> \| <n>-<m> \| <n>,<m>/);
   });
+
+  it.skipIf(!haveSources)('lists Genesis 5 and 6 in one run as the two one-chapter runs, each under its heading (mw-u2w5klk.880)', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lampas-lxx-model-multi-'));
+    try {
+      const one = async (chapters: string): Promise<string[]> => {
+        const printed: string[] = [];
+        await runAlignChoose(['--list', '--book', 'gen', '--chapter', chapters], { outDir: dir, ship: sources, print: (t) => printed.push(t) });
+        return printed;
+      };
+      expect(await one('5,6')).toEqual(['== Gen 5 ==', ...(await one('5')), '== Gen 6 ==', ...(await one('6'))]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 10 * HOOK_TIMEOUT_MS);
 
   it.skipIf(!haveSources)('lists the runs of a shipped chapter, refuses a file that misses a run and writes nothing, and writes the file of one that holds up', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'lampas-lxx-model-cmd-'));

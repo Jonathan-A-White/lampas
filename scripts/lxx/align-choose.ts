@@ -1,4 +1,4 @@
-// scripts/lxx/align-choose.ts — npm run lxx:align-choose -- --list --book <code> --chapter <n>   |   --book <code> --chapter <n> --from <file>   (story mw-u2w5klk.274.2; docs/lxx-align.md, 'The model pass')
+// scripts/lxx/align-choose.ts — npm run lxx:align-choose -- --list --book <code> [--chapter <n> | 1-8 | 1,2,4]   |   --book <code> --chapter <n> --from <file>   (story mw-u2w5klk.274.2; docs/lxx-align.md, 'The model pass')
 // The model pass over what the aligner (align.ts) could not pair. A verse's English the aligner left in remainder chunks (y 'align?', one for each run of unpaired English words) and the Greek words it
 // left with no English: a Builder's own session reads each verse (`--list` prints it) and writes one line a run, the probe's way (choose.ts):
 //   `ref#run text @positions [?|guess]`    `Gen.1:2#1 was @3 / and unfurnished, @5,6 ?`
@@ -554,7 +554,8 @@ export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = []
 
 // ---------------------------------------------------------------- the command
 
-export const ALIGN_CHOOSE_USAGE = 'usage: npm run lxx:align-choose -- --list --book <code> --chapter <n>   |   npm run lxx:align-choose -- --book <code> --chapter <n> --from <file>';
+export const ALIGN_CHOOSE_USAGE =
+  'usage: npm run lxx:align-choose -- --list --book <code> [--chapter <n> | <n>-<m> | <n>,<m>,...]   (one run for a book\'s chapters; no --chapter lists every shipped chapter)   |   npm run lxx:align-choose -- --book <code> --chapter <n> --from <file>';
 
 export interface AlignChooseOptions {
   /** where the model's files are written; default data/lxx/align */
@@ -568,14 +569,32 @@ export interface AlignChooseOptions {
 
 export interface AlignChooseArgs {
   book: string;
+  /** the first chapter asked for, 0 when `--list` asks for every shipped chapter; `--from` has exactly this one */
   chapter: number;
+  /** the chapters asked for, ascending and each once; empty: every shipped chapter of the book (`--list` only) */
+  chapters: number[];
   list: boolean;
   from?: string;
   rest: string[];
 }
 
+/** `6`, `1-8`, `1,2,4` or `1-3,6`: the chapters, ascending and each once; undefined for anything else (a zero, a backwards range, an empty part). */
+export function parseChapterList(value: string): number[] | undefined {
+  const out = new Set<number>();
+  for (const part of value.split(',')) {
+    const m = /^(\d+)(?:-(\d+))?$/.exec(part);
+    if (!m) return undefined;
+    const from = Number(m[1]);
+    const to = m[2] === undefined ? from : Number(m[2]);
+    if (from < 1 || to < from || to > 999) return undefined;
+    for (let n = from; n <= to; n++) out.add(n);
+  }
+  return [...out].sort((a, b) => a - b);
+}
+
 export function parseAlignChooseArgs(argv: readonly string[]): AlignChooseArgs {
-  const args: AlignChooseArgs = { book: '', chapter: 0, list: false, rest: [] };
+  const args: AlignChooseArgs = { book: '', chapter: 0, chapters: [], list: false, rest: [] };
+  let given = false;
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     if (flag === '--list') args.list = true;
@@ -584,11 +603,17 @@ export function parseAlignChooseArgs(argv: readonly string[]): AlignChooseArgs {
       const value = argv[++i];
       if (!value || value.startsWith('--')) throw new Error(ALIGN_CHOOSE_USAGE);
       if (flag === '--book') args.book = value.toLowerCase();
-      else if (flag === '--chapter') args.chapter = Number(value);
-      else args.from = value;
+      else if (flag === '--chapter') {
+        const chapters = parseChapterList(value);
+        if (!chapters) throw new Error(ALIGN_CHOOSE_USAGE);
+        args.chapters = chapters;
+        given = true;
+      } else args.from = value;
     } else throw new Error(ALIGN_CHOOSE_USAGE);
   }
-  if (!/^[1-3a-z]{3}$/.test(args.book) || !Number.isInteger(args.chapter) || args.chapter < 1 || (args.list === (args.from !== undefined))) throw new Error(ALIGN_CHOOSE_USAGE);
+  // --from writes one chapter's file: exactly one chapter; --list may take a list, a range, or none (every shipped chapter)
+  if (!/^[1-3a-z]{3}$/.test(args.book) || args.list === (args.from !== undefined) || (args.from !== undefined && args.chapters.length !== 1) || (!given && args.from !== undefined)) throw new Error(ALIGN_CHOOSE_USAGE);
+  args.chapter = args.chapters[0] ?? 0;
   return args;
 }
 
@@ -607,19 +632,36 @@ export function missingMorpheusLink(book: string, dir: string): string | undefin
   return `lxx:align-choose: no Morpheus cache for ${book} (${file}): run npm run lxx:link (or build it: ${morpheusBuildCommand(book)}); --no-morpheus goes on without it. Nothing was downloaded.`;
 }
 
-/** The chapter as the aligner leaves it, at the stage `lxx:ship` applies the rows at: no rows, and before joinSupplied (align.ts alignRuns; a ship into a temporary directory). */
-async function chapterWithoutModel(args: AlignChooseArgs, options: AlignChooseOptions): Promise<{ chapter: Chapter; lexicon: Lexicon }> {
+/**
+ * The chapters as the aligner leaves them, at the stage `lxx:ship` applies the rows at: no rows, and before joinSupplied (align.ts alignRuns; a ship into a temporary directory). The ship runs once, whatever the
+ * number of chapters (mw-u2w5klk.880: a process a chapter held the same ~650 MB each time). No chapters asked for gives every shipped chapter of the book; a chapter asked for that is not shipped is refused, naming them all.
+ */
+async function chaptersWithoutModel(args: AlignChooseArgs, options: AlignChooseOptions): Promise<{ chapters: Chapter[]; lexicon: Lexicon }> {
   const { scratch = tmpdir(), ...ship } = options.ship ?? {};
   const dir = mkdtempSync(join(scratch, 'lampas-lxx-align-choose-'));
   try {
     const { runShip } = await import('./ship');
-    await runShip(['--out', dir, ...args.rest], { ...ship, scratch, alignDir: '', runsOnly: true, log: () => undefined });
-    const file = join(dir, args.book, `${args.chapter}.json`);
-    if (!existsSync(file)) throw new Error(`lxx:align-choose: ${args.book} ${args.chapter} is not a shipped chapter`);
+    // the book alone is derived and aligned (as align-expect does): every book with a choices file held ~1.6 GB, and a book's chapters read nothing of the others (mw-u2w5klk.880)
+    const { OLD_TESTAMENT } = await import('./report');
+    const books = (ship.books ?? OLD_TESTAMENT).filter(([code]) => code.toLowerCase() === args.book);
+    if (books.length === 0) throw new Error(`lxx:align-choose: no book '${args.book}' in the Old Testament's list`);
+    await runShip(['--out', dir, ...args.rest], { ...ship, books, scratch, alignDir: '', runsOnly: true, log: () => undefined });
+    const bookDir = join(dir, args.book);
+    const shipped = existsSync(bookDir)
+      ? readdirSync(bookDir)
+          .map((f) => /^(\d+)\.json$/.exec(f))
+          .filter((m): m is RegExpExecArray => m !== null)
+          .map((m) => Number(m[1]))
+          .sort((a, b) => a - b)
+      : [];
+    const wanted = args.chapters.length > 0 ? args.chapters : shipped;
+    const missing = wanted.filter((n) => !shipped.includes(n));
+    if (missing.length > 0) throw new Error(`lxx:align-choose: ${args.book} ${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} not shipped (shipped: ${shipped.length > 0 ? shipped.join(', ') : 'none'})`);
+    if (wanted.length === 0) throw new Error(`lxx:align-choose: ${args.book} has no shipped chapter`);
     // the lexicon the suspect pairs are judged by (align-suspect.ts): the one the ship wrote beside the chapters; a ship that wrote none (a test's fake) has no entries
     const lexiconFile = join(dir, LEXICON_FILE);
     const lexicon = existsSync(lexiconFile) ? (JSON.parse(readFileSync(lexiconFile, 'utf8')) as Lexicon) : {};
-    return { chapter: JSON.parse(readFileSync(file, 'utf8')) as Chapter, lexicon };
+    return { chapters: wanted.map((n) => JSON.parse(readFileSync(join(bookDir, `${n}.json`), 'utf8')) as Chapter), lexicon };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -639,19 +681,26 @@ export async function runAlignChoose(argv: readonly string[], options: AlignChoo
       throw new Error(`lxx:align-choose: cannot read ${args.from}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
-  const { chapter, lexicon } = await chapterWithoutModel(args, options);
+  const { chapters, lexicon } = await chaptersWithoutModel(args, options);
+  if (args.list) {
+    // one chapter prints as it always did; several print each under a heading of its own (`== Jos 6 ==`), in order, all from the one ship above
+    // an English pronoun shows no Greek pronoun it does not agree with (align.ts settlePronouns, as the ship has it; the runs stay the aligner's own)
+    const { settlePronouns } = await import('./align');
+    for (const chapter of chapters) {
+      const path = join(outDir, alignChoicesName(args.book, chapter.chapter));
+      // the chapter's file may hold rows already: fix rows (applyFixes, mw-u2w5klk.349.32) and `ok` rows (mw-u2w5klk.349.74); the listing marks the pairs they answer (previewFixes)
+      const held = existsSync(path) ? readModelRows(readFileSync(path, 'utf8'), path) : [];
+      const shown = { ...chapter, verses: chapter.verses.map((verse) => settlePronouns(verse)) };
+      if (chapters.length > 1) print(`== ${capital(args.book)} ${chapter.chapter} ==`);
+      print(listRemainders(shown, held.filter((r) => r.run === FIX_RUN), { suspects: suspectPairs(chapter, lexicon), rows: held }));
+    }
+    return { rows: [] };
+  }
+  const chapter = chapters[0];
   const suspects = suspectPairs(chapter, lexicon);
   const path = join(outDir, alignChoicesName(args.book, args.chapter));
   // the chapter's file may hold rows already: fix rows (applyFixes, mw-u2w5klk.349.32), kept when --from writes the runs again (mw-u2w5klk.349.39), and `ok` rows (mw-u2w5klk.349.74)
   const held = existsSync(path) ? readModelRows(readFileSync(path, 'utf8'), path) : [];
-  if (args.list) {
-    // the listing shows the aligner pairs the fix rows move (previewFixes) and the suspect pairs, each marked where the file answers it
-    // an English pronoun shows no Greek pronoun it does not agree with (align.ts settlePronouns, as the ship has it; the runs stay the aligner's own)
-    const { settlePronouns } = await import('./align');
-    const shown = { ...chapter, verses: chapter.verses.map((verse) => settlePronouns(verse)) };
-    print(listRemainders(shown, held.filter((r) => r.run === FIX_RUN), { suspects, rows: held }));
-    return { rows: [] };
-  }
   const parsed = parseModelLines(text);
   const checked = checkModelLines(chapter, parsed.lines);
   const answered = checked.offences.length > 0 || parsed.offences.length > 0 ? { rows: [] as ModelRow[], offences: [] as string[] } : checkSuspectAnswers(chapter, suspects, parsed.answers, checked.rows, held);
