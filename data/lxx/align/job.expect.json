@@ -75,10 +75,9 @@
     },
     "7": {
       "gaps": 0,
-      "model": 5,
+      "model": 4,
       "leftovers": [
         ["7:4:say", "added-job"],
-        ["7:9:come", "added-job"],
         ["7:14:scare", "pair-job"],
         ["7:19:alone", "added-job"],
         ["7:19:go", "added-job"]
@@ -121,12 +120,11 @@
     },
     "10": {
       "gaps": 0,
-      "model": 6,
+      "model": 5,
       "leftovers": [
         ["10:8:change", "pair-job"],
         ["10:13:things", "added-job"],
         ["10:13:things", "added-job"],
-        ["10:15:lift", "pair-job"],
         ["10:18:why", "added-job"],
         ["10:19:become", "added-job"]
       ]
