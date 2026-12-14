@@ -105,7 +105,7 @@ Jer.15:8#16	V-AAI-3P	ἐπιρριπτέω		0.80
 Jer.15:11#4	P-GPM	αὐτός		0.80	
 Jer.15:14#2	V-FAI-1S	καταδουλόω		0.80	
 Jer.16:4#24	T-DPN	ὁ		0.80	
-Jer.16:5#19	V-RAI-1S	ἀφίστημι	guess	0.40	guess: the model chose outside the candidates
+Jer.16:5#19	V-RAI-1S	ἀφίστημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jer.16:10#23	T-APN	ὁ		0.80	
 Jer.16:11#3	P-DPM	αὐτός		0.80	
 Jer.16:14#18	N-GSM	Ἰσραήλ		0.80	
