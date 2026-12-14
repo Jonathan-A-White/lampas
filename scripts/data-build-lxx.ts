@@ -13,7 +13,7 @@ import { parseLexicon } from './data-build';
 import { alignChapter, alignRuns, type AlignSink } from './lxx/align';
 import { chapterFingerprint, removeStale, sortedKeys, writeIfChanged } from './data/chapterWriter';
 import { LXX2012_RELEASE, ensureLxx2012, parseUsfm, usfmFileOf, type UsfmBook } from './data/lxx2012';
-import { buildLxxBook, chapterRanges, parseAnnotations, parseTranslit, shippedChaptersLine, sweteBooks, sweteEmptyVerses, usfmCodeOf, aloneNote, withoutEnglishNote, type LampasVerses, type LxxBookInfo } from './data/lxxChapter';
+import { buildLxxBook, chapterRanges, parseAnnotations, parseTranslit, shippedChaptersLine, sweteBooks, sweteEmptyVerses, usfmCodeOf, aloneNote, emptyVersesNote, withoutEnglishNote, type LampasVerses, type LxxBookInfo } from './data/lxxChapter';
 import { TVTMS_COMMIT, buildMaps, ensureTvtms, parseTvtms, type TvtmsMaps } from './data/tvtms';
 import { ANNOTATIONS_DIR } from './lxx/release';
 import {
@@ -93,9 +93,19 @@ function lemmaTable(tbesg: string): Map<string, LxxLexiconEntry> {
   return table;
 }
 
-/** The TBESG entry of a lemma. A lemma the derivation writes as several forms ('ὕδωρ, ὕδατος', 'οὕτω, οὕτως') is looked up whole and then by each form in turn. */
+/** The TBESG entry of a lemma. A lemma the derivation writes as several forms ('ὕδωρ, ὕδατος', 'οὕτω, οὕτως') is looked up whole and then by each form in turn. This is the gloss the aligner is given. */
 export function lexiconEntry(table: ReadonlyMap<string, LxxLexiconEntry>, lemma: string): LxxLexiconEntry | undefined {
   return table.get(lemma) ?? lemma.split(',').map((part) => table.get(part.trim())).find((entry) => entry !== undefined);
+}
+
+/**
+ * The entry the shipped lexicon file holds: `lexiconEntry`'s, and failing that, for a deponent in -ομαι that TBESG heads by its active stem (πορεύομαι is G4198's πορεύω there, mw-u2w5klk.862), the -ω verb's.
+ * The aligner is not given these glosses (lexiconEntry): that would move every book's model rows, which a story of its own re-chooses.
+ */
+export function shippedEntry(table: ReadonlyMap<string, LxxLexiconEntry>, lemma: string): LxxLexiconEntry | undefined {
+  const own = lexiconEntry(table, lemma);
+  if (own || !lemma.endsWith('ομαι')) return own;
+  return table.get(`${lemma.slice(0, -'ομαι'.length)}ω`);
 }
 
 /**
@@ -151,6 +161,7 @@ export function buildLxx(input: LxxInput, align?: AlignSink): BuiltLxx {
     if (book.unplaced.length) notes.push(`${code}: LXX2012 verses with no Greek verse to stand at: ${book.unplaced.join(', ')}`);
     if (book.noEnglish.length) notes.push(withoutEnglishNote(code, book.noEnglish));
     if (book.alone.length) notes.push(aloneNote(code, book.alone));
+    if (book.empty.length) notes.push(emptyVersesNote(code, book.empty));
     infos.push(book.info);
     shipped.push(code);
   }
@@ -161,7 +172,7 @@ export function buildLxx(input: LxxInput, align?: AlignSink): BuiltLxx {
   const missing: string[] = [];
   const lexiconFile: Record<string, LxxLexiconEntry> = {};
   for (const lemma of lemmas) {
-    const entry = lexiconEntry(lexicon, lemma);
+    const entry = shippedEntry(lexicon, lemma);
     if (!entry) missing.push(lemma);
     lexiconFile[lemma] = entry ?? { g: '', d: '', s: '' };
   }

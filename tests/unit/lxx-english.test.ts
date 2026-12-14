@@ -9,7 +9,7 @@ import { usfmFileOf } from '../../scripts/data/lxx2012';
 import { lxxRawData } from '../support/lxx-real-data';
 import { bookReport, formatLine, exists } from '../../scripts/lxx/english';
 import { sweteVerses, verseSetGaps, formatGap } from '../../scripts/lxx/versesets';
-import { lampasVerseNumbers, aloneNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
+import { lampasVerseNumbers, aloneNote, emptyVersesNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
 
 const fixture = (name: string): string => readFileSync(`tests/fixtures/lxx/${name}`, 'utf8');
 const gen = parseUsfm(fixture('lxx2012-gen-1.usfm'));
@@ -337,9 +337,17 @@ describe("LXX2012's Genesis 22, 31 and 37 and Psalm 149 stand at the Greek verse
       { chapter: 37, verses: [{ n: 1, e: [] }, { n: 2, e: chunk }, { n: 3, e: [] }, { n: 4, e: [] }, { n: 5, e: chunk }] },
       { chapter: 38, verses: [{ n: 1, e: [] }] },
     ];
-    expect(noEnglishSplit(chapters, 'gen')).toEqual({ joined: ['gen 37:3', 'gen 37:4'], alone: ['gen 37:1', 'gen 38:1'] });
+    expect(noEnglishSplit(chapters, 'gen')).toEqual({ joined: ['gen 37:3', 'gen 37:4'], alone: ['gen 37:1', 'gen 38:1'], empty: [] });
     expect(aloneNote('gen', ['gen 37:1'])).toMatch(/^gen: Verses with nothing to join in the English view/);
     expect(aloneNote('gen', ['gen 37:1'])).not.toMatch(/Greek verses with no English/);
+  });
+
+  it("names a verse number Swete has with no Greek word under it (Lam 3:29) apart from the Greek verses with no English (mw-u2w5klk.862)", () => {
+    const chunk = [{ t: 'x', g: [0] }];
+    const word = [{ t: 'λόγος' }];
+    const chapters = [{ chapter: 3, verses: [{ n: 28, e: chunk, g: word }, { n: 29, e: [], g: [] }, { n: 30, e: chunk, g: word }, { n: 31, e: [], g: word }] }];
+    expect(noEnglishSplit(chapters, 'lam')).toEqual({ joined: ['lam 3:31'], alone: [], empty: ['lam 3:29'] });
+    expect(emptyVersesNote('lam', ['lam 3:29'])).toMatch(/^lam: Verse numbers Swete's text has with no Greek word under them.*not Greek verses with no English.*: lam 3:29$/);
   });
 
   it('runs the verse-set sweep: after the rows, Genesis 22 and Psalm 149 reach every verse of the verses of Swete, Genesis 37 all but its 1 (the 36:44 of Brenton), and Genesis 31:51 is the numbered verse with no word', () => {
