@@ -3,7 +3,7 @@
 import '@testing-library/react/dont-cleanup-after-each';
 import { render, screen, cleanup, waitFor, within, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterAll, expect, vi } from 'vitest';
+import { afterAll, beforeAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
 import { APPROACHES } from '../../src/approaches';
@@ -30,6 +30,24 @@ const user = userEvent.setup();
 // A tap on a Logos link arms a wait for the page to stay in front: nothing here waits for real time or leaves the page.
 const real = { ...browserEnv };
 browserEnv.after = () => () => {};
+
+// The file's first idea sheet pays a cold start (the sheet's first render, the frequency table and a chapter read from disk): about 0.8 s of the first
+// scenario's 'he opens the idea sheet of "noun"' on a quiet host, and it stretched past that step's limit on a loaded one (mw-u2w5klk.879). One sheet is
+// opened and closed here, once, with a limit of its own, so no scenario's step carries it.
+beforeAll(async () => {
+  stubChapterFetch();
+  await db.open();
+  await keepImport(EVERY_BOOK_IDS);
+  await db.settings.put({ key: 'resource.logos', value: 'on' });
+  await db.settings.put({ key: 'grammarBooks', value: JSON.stringify(['black']) });
+  render(<IdeaSheet idea={ideaOfAny('noun')} onClose={() => undefined} onWord={() => undefined} />);
+  await screen.findByRole('dialog', { name: 'Idea' });
+  await screen.findByRole('region', { name: 'Read more' });
+  await waitFor(() => expect(within(screen.getByRole('dialog', { name: 'Idea' })).queryByTestId('idea-loading')).toBeNull());
+  cleanup();
+  clearBus();
+  vi.unstubAllGlobals();
+}, 120_000);
 
 afterAll(async () => {
   Object.assign(browserEnv, real);
