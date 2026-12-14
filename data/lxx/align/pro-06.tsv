@@ -195,12 +195,10 @@ Pro.6:35	3	will he be	-		0.80
 Pro.6:35	4	for	-		0.80
 Pro.6:5	ok	doe	3		0.80
 Pro.6:5	ok	toils,	5		0.80
-Pro.6:10	ok	and	10		0.80
 Pro.6:11	ok	swift	12		0.80
 Pro.6:11	ok	courier:	13		0.80
 Pro.6:12	ok	transgressor	3		0.80
 Pro.6:12	ok	goes	4		0.80
-Pro.6:13	ok	and	9		0.80
 Pro.6:13	ok	his	2		0.80
 Pro.6:13	ok	beckonings	10		0.80
 Pro.6:15	ok	overthrow	7		0.80
@@ -249,7 +247,11 @@ Pro.6:33	fix	reproach	5,7		0.80
 Pro.6:33	fix	disgrace,	3		0.80
 Pro.6:35	fix	enmity	5		0.80
 Pro.6:35	fix	neither	6,7		0.80
-Pro.6:13	fix	makes a sign	5		0.80
 Pro.6:16	fix	by reason of	9		0.80
 Pro.6:16	fix	all things which	2,3		0.80
 Pro.6:26	fix	as much as of	3		0.80
+Pro.6:10	fix	and you rest a	4,5		0.80
+Pro.6:10	fix	and you slumber a short time,	6,7,8		0.80
+Pro.6:10	fix	and you fold your arms over your breast a	10,11,12,13		0.80
+Pro.6:13	fix	and makes a sign	5,6		0.80
+Pro.6:13	fix	and teaches	8,9		0.80

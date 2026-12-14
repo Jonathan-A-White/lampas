@@ -123,7 +123,7 @@ Pro.7:6	ok	into	7		0.80
 Pro.7:6	ok	streets,	9		0.80
 Pro.7:7	ok	passing	2		0.80
 Pro.7:11	ok	debauched,	4		0.80
-Pro.7:17	ok	I	8		0.80
+Pro.7:17	ok	my	3		0.80
 Pro.7:18	ok	love	3		0.80
 Pro.7:18	ok	morning;	5		0.80
 Pro.7:18	ok	embrace	8		0.80
@@ -131,6 +131,7 @@ Pro.7:22	ok	and	6		0.80
 Pro.7:22	ok	dog	13		0.80
 Pro.7:22	ok	to	14		0.80
 Pro.7:23	ok	and	9		0.80
+Pro.7:23	ok	into	12		0.80
 Pro.7:25	ok	your	8		0.80
 Pro.7:27	ok	Her	4		0.80
 Pro.7:1	fix	fear none	20,21,22		0.80
@@ -153,3 +154,5 @@ Pro.7:15	fix	I came forth	2		0.80
 Pro.7:25	fix	turn aside	1		0.80
 Pro.7:26	fix	and cast down	3		0.80
 Pro.7:27	fix	leading down	5		0.80
+Pro.7:17	fix	I have sprinkled	0		0.80
+Pro.7:17	fix	my house	7,8		0.80
