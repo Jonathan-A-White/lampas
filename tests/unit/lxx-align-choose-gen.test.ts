@@ -1252,6 +1252,30 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(39, 21, 'he gave')).toEqual(['ἔδωκεν']);
   });
 
+  // mw-u2w5klk.349.247: in Genesis 38:14 ('Selom was grown') the aligner crossed μέγας and υἱός: the 'she' of 'she saw' sat on αὐτοῦ (31) and 'grown;' on υἱὸς (30). The two fix rows of gen-38.tsv ('Selom' on Σηλὼμ ὁ υἱὸς,
+  // 'grown;' on μέγας) give each chunk its own Greek word; 'she saw' reads joined (joinSupplied) to the ἴδεν that the 'she' renders with.
+  it("gives 'she saw' and 'grown;' of Genesis 38:14 (Selom was grown) their own Greek words, μέγας for 'grown;' and Σηλὼμ ὁ υἱὸς for 'Selom', and no chunk the αὐτοῦ or υἱὸς of the neighbour", () => {
+    const verse = withModel.get(38)!.verses.find((x) => x.n === 14)!;
+    const greek = (text: string): string[] => {
+      const chunks = verse.e.filter((c) => c.t === text);
+      expect(chunks, `38:14 '${text}' is one chunk`).toHaveLength(1);
+      return chunks[0].g.map((i) => verse.g[i].t);
+    };
+    expect(greek('she saw')).toEqual(['ἴδεν']);
+    expect(greek('grown;')).toEqual(['μέγας']);
+    expect(greek('Selom')).toEqual(['Σηλὼμ', 'ὁ', 'υἱὸς']);
+    // the sweep: no chunk of Genesis that renders 'son' holds a μέγας, and none that renders 'grown', 'grew' or 'great' holds a υἱός
+    const wrong = [...withModel].flatMap(([n, chapter]) => chapter.verses.flatMap((v) => v.e.flatMap((c) => {
+      const greekOf = c.g.map((i) => v.g[i].t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase());
+      const has = (re: RegExp): boolean => greekOf.some((w) => re.test(w));
+      const son = /\b(son|sons)\b/i.test(c.t) && !/\b(grown|grew|great)\b/i.test(c.t);
+      const big = /\b(grown|grew|great|greater|greatly)\b/i.test(c.t) && !/\b(son|sons)\b/i.test(c.t);
+      return (big && has(/^υιο|^υι[ωε]/)) || (son && has(/^μεγα|^μειζ/)) ? [`${n}:${v.n} '${c.t}' on ${c.g.map((i) => v.g[i].t).join(' ')}`] : [];
+    })));
+    expect(wrong).toEqual([]);
+  });
+
+
   // mw-u2w5klk.349.153: the aligner paired every English pronoun to an αὐτός by place, whatever its case and number (align.ts settlePronouns, the table pronounFits)
   it('gives no pronoun chunk of Genesis 1 to 11 an αὐτός of the wrong case or number', () => {
     const wrong = [...withModel].filter(([n]) => n <= 11).flatMap(([n, chapter]) => chapter.verses.flatMap((verse) => pronounMisfits(`${n}:${verse.n}`, verse)));
