@@ -251,7 +251,7 @@ Exo.31:4#6	N-ASN	χρυσίον		0.80
 Exo.31:4#8	T-ASN	ὁ		0.80	
 Exo.31:4#9	N-ASN	ἀργύριον		0.80	
 Exo.31:4#14	T-ASF	ὁ		0.80	
-Exo.31:4#15	N-ASM	ὑάκινθος	unsure	0.50	model: unsure
+Exo.31:4#15	N-ASF	ὑάκινθος	guess	0.40	guess: the model chose outside the candidates
 Exo.31:4#20	T-ASN	ὁ		0.80	
 Exo.31:4#21	A-ASN	κόκκινος		0.80	
 Exo.31:4#22	T-ASN	ὁ		0.80	

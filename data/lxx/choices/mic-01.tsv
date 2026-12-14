@@ -169,7 +169,7 @@ Mic.2:11#4	N-NSN	πνεῦμα		0.80
 Mic.2:11#6	N-ASN	ψεῦδος		0.80	
 Mic.2:11#12	N-ASN	μέθυσμα		0.80	
 Mic.2:11#16	T-GSF	ὁ		0.80	
-Mic.2:11#17	N-GSM	σταγών		0.80	
+Mic.2:11#17	N-GSF	σταγών	guess	0.40	guess: the model chose outside the candidates
 Mic.2:11#20	D-GSM	οὗτος		0.80	
 Mic.2:12#1	V-PPP-NSM	συνάγω		0.80	
 Mic.2:12#3	N-NSM	Ἰακώβ		0.80	

@@ -458,7 +458,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.17:35#13	P-GSM	αὐτός		0.80	
 1Sa.17:35#16	V-IMI-3S	ἐπανίστημι		0.80	
 1Sa.17:35#21	T-GSM	ὁ		0.80	
-1Sa.17:35#22	N-GSF	φάρυγξ		0.80	
+1Sa.17:35#22	N-GSM	φάρυγξ		0.80	
 1Sa.17:35#23	P-GSM	αὐτός		0.80	
 1Sa.17:35#25	V-AAI-1S	πατάσσω		0.80	
 1Sa.17:35#27	V-AAI-1S	θανατόω		0.80	

@@ -358,7 +358,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.24:26#11	N-NSM	Ἀμμανείτης		0.80	
 2Ch.24:26#13	N-NSM	Ζωζαβέδ		0.80	
 2Ch.24:26#15	T-GSM	ὁ		0.80	
-2Ch.24:26#16	N-GSF	Σομαιώθ		0.80	
+2Ch.24:26#16	N-GSM	Σομαιώθ		0.80	
 2Ch.24:26#18	N-NSM	Μωαβείτης		0.80	
 2Ch.24:27#4	P-GSM	αὐτός		0.80	
 2Ch.24:27#8	P-DSM	αὐτός		0.80	

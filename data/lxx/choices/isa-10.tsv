@@ -31,7 +31,7 @@ Isa.63:6#8	V-2AAI-1S	κατάγω		0.80
 Isa.63:6#9	T-ASN	ὁ		0.80	
 Isa.63:6#10	N-ASN	αἷμα		0.80	
 Isa.63:6#11	P-GPM	αὐτός		0.80	
-Isa.63:7#2	N-ASN	ἔλεος		0.80	
+Isa.63:7#2	N-ASM	ἔλεος	guess	0.40	guess: the model chose outside the candidates
 Isa.63:7#9	A-DPN	πᾶς	unsure	0.50	model: unsure
 Isa.63:7#10	R-DPN	ὅς, ἥ	unsure	0.50	model: unsure
 Isa.63:7#12	V-PAI-3S	ἀνταποδίδωμι		0.80	

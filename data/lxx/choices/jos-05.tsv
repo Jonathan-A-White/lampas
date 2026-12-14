@@ -252,7 +252,7 @@ Jos.21:36#14	T-ASN	ὁ		0.80
 Jos.21:36#15	N-ASN	φυγαδευτήριον		0.80	
 Jos.21:36#16	T-GSM	ὁ		0.80	
 Jos.21:36#17	V-AAP-GSM	φονεύω		0.80	
-Jos.21:36#19	N-ASM	Βοσόρ	unsure	0.50	model: unsure
+Jos.21:36#19	N-ASF	Βοσόρ	unsure	0.50	model: unsure
 Jos.21:36#24	N-ASF	Μεισώ		0.80	
 Jos.21:36#26	T-APN	ὁ		0.80	
 Jos.21:36#27	N-APN	περισπόρια		0.80	

@@ -219,7 +219,7 @@ Jdg.17:1#9	P-DSM	αὐτός		0.80
 Jdg.17:1#10	N-NSM	Μειχαίας		0.80	
 Jdg.17:2#5	P-GSM	αὐτός		0.80	
 Jdg.17:2#7	A-NPM	χίλιοι		0.80	
-Jdg.17:2#13	F-3DSF	σεαυτοῦ	unsure	0.50	model: unsure
+Jdg.17:2#13	F-2DSF	σεαυτοῦ	unsure	0.50	model: unsure
 Jdg.17:2#16	V-ADI-2S	ἀράομαι	unsure	0.50	model: unsure
 Jdg.17:2#18	V-2AAI-2S	προσεῖπον	guess	0.40	guess: the model answered with no candidates
 Jdg.17:2#23	T-NSN	ὁ		0.80	

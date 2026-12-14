@@ -224,7 +224,7 @@ Deu.4:42#9	ADV	πλησίον		0.80
 Deu.4:42#19	ADV	ἐχθές		0.80	
 Deu.4:42#25	V-FDI-3S	καταφεύγω	unsure	0.50	model: unsure
 Deu.4:42#30	D-GPF	οὗτος		0.80	
-Deu.4:43#2	N-ASM	Βοσόρ	unsure	0.50	model: unsure
+Deu.4:43#2	N-ASF	Βοσόρ	unsure	0.50	model: unsure
 Deu.4:43#11	T-DSM	ὁ		0.80	
 Deu.4:43#12	N-DSM	Ῥουβήν		0.80	
 Deu.4:43#17	N-DSF	Γαλαάδ	unsure	0.50	model: unsure

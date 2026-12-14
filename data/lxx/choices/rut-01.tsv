@@ -258,7 +258,7 @@ Rut.3:2#7	R-GSM	ὅς, ἥ		0.80
 Rut.3:2#12	P-GSM	αὐτός		0.80	
 Rut.3:2#15	V-PAI-3S	λικμάω		0.80	
 Rut.3:2#16	T-ASM	ὁ		0.80	
-Rut.3:2#17	N-ASF	ἅλων	unsure	0.50	model: unsure
+Rut.3:2#17	N-ASM	ἅλων	unsure	0.50	model: unsure
 Rut.3:3#3	V-FMI-2S	λούω	unsure	0.50	model: unsure
 Rut.3:3#5	V-FMI-2S	ἀλείφω	unsure	0.50	model: unsure
 Rut.3:3#7	V-FAI-2S	περιτίθημι		0.80	

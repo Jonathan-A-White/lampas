@@ -118,7 +118,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:17#6	A-NPF	χρύσεος		0.80	
 1Sa.6:17#8	V-2AAI-3P	ἀποδίδωμι		0.80	
 1Sa.6:17#19	N-GSF	Γάζα		0.80	
-1Sa.6:17#22	N-GSM	Ἀσκάλων		0.80	
+1Sa.6:17#22	N-GSF	Ἀσκάλων		0.80	
 1Sa.6:18#2	N-NPM	μῦς		0.80	
 1Sa.6:18#11	T-GPM	ὁ		0.80	
 1Sa.6:18#16	V-RPP-GSF	στερεόω		0.80	

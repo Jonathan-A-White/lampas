@@ -379,7 +379,7 @@ Deu.11:4#8	T-APN	ὁ		0.80
 Deu.11:4#9	N-APN	ἅρμα		0.80	
 Deu.11:4#10	P-GPM	αὐτός		0.80	
 Deu.11:4#12	T-ASF	ὁ		0.80	
-Deu.11:4#13	N-ASM	ἵππος	unsure	0.50	model: unsure
+Deu.11:4#13	N-ASF	ἵππος	guess	0.40	guess: the model chose outside the candidates
 Deu.11:4#14	P-GPM	αὐτός		0.80	
 Deu.11:4#18	P-GPM	αὐτός		0.80	
 Deu.11:4#21	T-ASN	ὁ		0.80	

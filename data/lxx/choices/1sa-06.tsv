@@ -4,7 +4,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.23:1#9	V-PAI-3P	πολεμέω		0.80	
 1Sa.23:1#15	V-PAI-3P	διαρπάζω		0.80	
 1Sa.23:1#16	V-PAI-3P	καταπατέω		0.80	
-1Sa.23:1#18	N-APF	ἅλως	unsure	0.50	model: unsure
+1Sa.23:1#18	N-APM	ἅλως	unsure	0.50	model: unsure
 1Sa.23:2#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Sa.23:2#20	V-FAI-2S	πατάσσω		0.80	
 1Sa.23:2#22	T-DPM	ὁ		0.80	

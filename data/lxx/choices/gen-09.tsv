@@ -403,7 +403,7 @@ Gen.37:25#9	V-2AAI-3P	εἴδω		0.80
 Gen.37:25#12	N-NPM	ὁδοιπόρος		0.80	
 Gen.37:25#13	N-NPM	Ἰσμαηλείτης		0.80	
 Gen.37:25#16	N-GSF	Γαλαάδ		0.80	
-Gen.37:25#19	N-NPF	κάμηλος		0.80	
+Gen.37:25#19	N-NPM	κάμηλος	guess	0.40	guess: the model chose outside the candidates
 Gen.37:25#20	P-GPM	αὐτός		0.80	
 Gen.37:25#21	V-IAI-3P	γέμω		0.80	
 Gen.37:25#24	N-GSF	ῥητίνη	guess	0.40	guess: the model answered with no candidates

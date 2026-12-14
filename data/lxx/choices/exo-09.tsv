@@ -24,7 +24,7 @@ Exo.34:3#7	V-APM-3S	ὁράω		0.80
 Exo.34:3#9	A-DSN	πᾶς		0.80	
 Exo.34:3#13	T-NPN	ὁ		0.80	
 Exo.34:3#14	N-NPN	πρόβατον		0.80	
-Exo.34:3#17	N-NPM	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Exo.34:3#17	N-NPF	βοῦς	guess	0.40	guess: the model chose outside the candidates
 Exo.34:3#19	V-PPM-3P	νέμω		0.80	
 Exo.34:3#20	ADV	πλησίον		0.80	
 Exo.34:3#23	D-GSN	ἐκεῖνος		0.80	
