@@ -179,6 +179,9 @@ Job.9:35	4	I am	-		0.80
 Job.9:35	5	of guilt.	-		0.80
 Job.9:6	ok	totter.	11		0.80
 Job.9:7	ok	commands	1		0.80
+Job.9:7	ok	and	8		0.80
+Job.9:8	ok	on	7		0.80
+Job.9:8	ok	on	9		0.80
 Job.9:10	ok	excellent	8		0.80
 Job.9:19	ok	power:	4		0.80
 Job.9:26	ok	prey?	10		0.80
