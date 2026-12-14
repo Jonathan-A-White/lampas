@@ -13,8 +13,8 @@ Pro.4:4	1	Let	-		0.80
 Pro.4:4	2	speech	6,8		0.80
 Pro.4:4	2	be fixed	-		0.80
 Pro.4:4	3	our	-		0.80
-Pro.4:4	4	forget them not:	-		0.80
-Pro.4:5	1	and do	2		0.80
+Pro.4:5	1	forget them	1		0.80
+Pro.4:5	2	and do not	2		0.80
 Pro.4:5	2	neglect	3		0.80
 Pro.4:5	2	the speech of	4		0.80
 Pro.4:6	1	And	0		0.80

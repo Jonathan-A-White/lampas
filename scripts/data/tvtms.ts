@@ -669,6 +669,9 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Pro.20:12-13', 'Pro.20:15-16'],
   ['Pro.20:20-22', 'Pro.20:10-12'],
   ['Pro.20:23-30', 'Pro.20:17-24'],
+  // mw-u2w5klk.349.244: Brenton's Proverbs 7:6 holds Swete's 7:6 and, as its last words, 7:7 (LXX2012_SPLITS stands them at 7:7); his 7:7 ('passing by the corner in the passages near her house,') is Swete's 7:8 whole, whose 'and speaking,' is Brenton's 7:8 (the end of his 7:8 is Swete's 7:9)
+  ['Pro.7:6', 'Pro.7:6-7'],
+  ['Pro.7:7', 'Pro.7:8'],
   // mw-u2w5klk.569: Brenton's Jeremiah 2 has 37 verses and Swete 36: Swete's 2:36 holds Brenton's 2:36 and 2:37 (SUPPLEMENT_ROWS)
   ['Jer.2:37', 'Jer.2:36'],
   // mw-u2w5klk.591: Brenton's Job 10 has 22 verses and Swete 21: Swete's 10:21 holds Brenton's 10:21 and 10:22 (SUPPLEMENT_ROWS)
@@ -870,6 +873,17 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'mic 2:6', mid: 'in the assembly of the Lord,', at: 'end', greek: 'mic 2:5' },
   { usfm: 'mic 2:12', tail: 'through the breach made before them:', greek: 'mic 2:13' },
   { usfm: 'mic 7:4', head: 'therefore I will take away their goods', greek: 'mic 7:3' },
+  // mw-u2w5klk.349.244 (Proverbs 1 to 8, each read against Swete's verses): Brenton's 1:22 ends 'and are become subject to reproofs.' (Swete's 1:23 καὶ ὑπεύθυνοι ἐγένοντο ἐλέγχοις); his 3:4 begins 'so shall you find favor:' (the end of Swete's 3:3, καὶ εὑρήσεις χάριν);
+  // 4:4 ends 'forget them not:' (Swete's 4:5 μὴ ἐπιλάθῃ); 5:2 ends 'Give no heed to a worthless woman;' (Swete's 5:3 μὴ πρόσεχε φαύλῃ γυναικί); 7:6 ends 'at one whom she may see ... void of understanding,' (Swete's 7:7); 7:8 ends 'in the dark of the evening,' (Swete's 7:9 ἐν σκότει ἑσπερινῷ,
+  // 7:7 is Swete's 7:8: LXX2012_ROWS); 7:22 ends 'or as a hart shot in the liver with an arrow:' (Swete's 7:23) and 8:32 ends 'blessed is the man who shall listen to me, and the mortal who shall keep my ways;' (Swete's 8:34, the verse after the 8:33 Swete does not have).
+  { usfm: 'pro 1:22', tail: 'and are become subject to reproofs.', greek: 'pro 1:23' },
+  { usfm: 'pro 3:4', head: 'so shall you find favor:', greek: 'pro 3:3' },
+  { usfm: 'pro 4:4', tail: 'forget them not:', greek: 'pro 4:5' },
+  { usfm: 'pro 5:2', tail: 'Give no heed to a worthless woman;', greek: 'pro 5:3' },
+  { usfm: 'pro 7:6', tail: 'at one whom she may see of the senseless ones, a young man void of understanding,', greek: 'pro 7:7' },
+  { usfm: 'pro 7:8', tail: 'in the dark of the evening,', greek: 'pro 7:9' },
+  { usfm: 'pro 7:22', tail: 'or as a hart shot in the liver with an arrow:', greek: 'pro 7:23' },
+  { usfm: 'pro 8:32', tail: 'blessed is the man who shall listen to me, and the mortal who shall keep my ways;', greek: 'pro 8:34' },
   // mw-u2w5klk.663 (1 Kings, each read against Swete's verses; each row cuts the end of the verse, so they run from the last sentence back):
   // Brenton's 3:1 holds, after its own first sentences (Swete's 2:35), the Greek's 2:35a-46 as unnumbered paragraphs: its \vp 36) to 45) are Swete's 2:36-45, 46) and the paragraphs after it ('And king Solomon was very prudent', 'And these were the princes',
   // 'And Solomon had forty thousand brood mares') Swete's 2:46.

@@ -47,9 +47,9 @@ describe('the model pass files of Proverbs', () => {
     }
   });
 
-  it("has no leftover but the English whose Greek stands in the next or the previous verse (or in none), and Brenton's own glosses: the verses are named here", () => {
+  it("has no leftover but the English with no Greek verse (1:16, 8:33) and Brenton's own glosses: the verses are named here (the English of a verse that stands a verse before or after its Greek is a LXX2012_SPLITS row, mw-u2w5klk.349.244)", () => {
     const verses = new Set(Object.entries(readExpect('pro')!.chapters).flatMap(([, c]) => (c.leftovers ?? []).map(([key]) => key.split(':').slice(0, 2).join(':'))));
-    expect([...verses]).toEqual(['1:16', '1:22', '3:4', '3:15', '3:18', '3:28', '4:4', '5:2', '5:18', '6:2', '6:3', '6:18', '7:2', '7:6', '7:7', '7:8', '7:22', '8:3', '8:29', '8:32', '8:33', '9:10', '9:16']);
+    expect([...verses]).toEqual(['1:16', '3:15', '3:18', '3:28', '4:4', '5:18', '6:2', '6:3', '6:18', '7:2', '8:3', '8:29', '8:33', '9:10', '9:16']);
   });
 });
 
