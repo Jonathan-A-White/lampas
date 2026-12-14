@@ -78,7 +78,7 @@ Nah.1:15#4	N-APN	ὄρος		0.80
 Nah.1:15#7	V-PMP-GSM	εὐαγγελίζομαι		0.80	
 Nah.1:15#9	V-PAP-GSM	ἀπαγγέλλω		0.80	
 Nah.1:15#12	N-VSM	Ἰούδας		0.80	
-Nah.1:15#23	V-AAS-3P	προστίθημι	guess	0.40	guess: the model chose outside the candidates
+Nah.1:15#23	V-AAS-3P	προστίθημι	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Nah.2:1#1	V-RPI-3S	συντελέω		0.80	
 Nah.2:1#2	V-RPI-3S	ἐξαίρω		0.80	
 Nah.2:2#4	N-ASN	πρόσωπον		0.80	
