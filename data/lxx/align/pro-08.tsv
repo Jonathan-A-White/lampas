@@ -128,13 +128,15 @@ Pro.8:31	2	he had	-		0.80
 Pro.8:31	3	the	-		0.80
 Pro.8:31	4	of	-		0.80
 Pro.8:32	1	my	-		0.80
-Pro.8:32	2	me: blessed is the man who shall listen to me, and the mortal who shall keep	-		0.80
-Pro.8:32	3	ways;	-		0.80
 Pro.8:33	1	Hear wisdom and be wise, and be not strangers to it.	-		0.80
-Pro.8:34	1	daily at	-		0.80
-Pro.8:34	2	waiting at	18		0.80
-Pro.8:34	2	the posts of	19		0.80
-Pro.8:34	2	my entrances.	20,21		0.80
+Pro.8:34	1	is the	-		0.80
+Pro.8:34	2	shall	-		0.80
+Pro.8:34	3	shall	-		0.80
+Pro.8:34	4	my ways;	-		0.80
+Pro.8:34	5	daily at my	-		0.80
+Pro.8:34	6	waiting at	18		0.80
+Pro.8:34	6	the posts of	19		0.80
+Pro.8:34	6	my entrances.	20,21		0.80
 Pro.8:35	1	outgoings	0,2		0.80
 Pro.8:35	1	are the outgoings of	4		0.80
 Pro.8:35	2	in them is	-		0.80
@@ -184,7 +186,10 @@ Pro.8:30	fix	daily I rejoiced	8,9,11		0.80
 Pro.8:30	fix	that wherein he took delight;	6,7		0.80
 Pro.8:30	fix	in his presence	12,13,14		0.80
 Pro.8:30	fix	continually.	15,16,17		0.80
-Pro.8:34	fix	daily at my doors,	4,13,14,15,16,17		0.80
+Pro.8:34	fix	daily at my doors,	13,14,15,16,17		0.80
+Pro.8:34	fix	listen to	3		0.80
+Pro.8:34	fix	the mortal	6		0.80
+Pro.8:34	fix	my ways;	8,9,10		0.80
 Pro.8:11	fix	of equal worth	9		0.80
 Pro.8:21	fix	the things of old.	20,21,22		0.80
 Pro.8:21	fix	good things.	11		0.80

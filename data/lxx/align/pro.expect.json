@@ -1,26 +1,17 @@
 {
   "reasons": {
     "no Greek verse 1:16": "Swete's text has no verse 1:16 (Brenton's 'For their feet run to do evil, and are swift to shed blood.' is the verse Rahlfs's text holds in the Greek 1:16): the ship has no Greek word of this verse to point at.",
-    "1:22 ends in the Greek 1:23": "Brenton's 1:22 ends 'and are become subject to reproofs', which renders the start of Swete's 1:23 (καὶ ὑπεύθυνοι ἐγένοντο ἐλέγχοις); the English stands a verse before its Greek and a model chunk cannot point out of its verse.",
-    "3:4 starts in the Greek 3:3": "Brenton's 3:4 begins 'so shall you find favor:', which renders the end of Swete's 3:3 (καὶ εὑρήσεις χάριν); the English stands a verse after its Greek and a model chunk cannot point out of its verse.",
     "3:15 spells the comparative": "Brenton spells out 'more valuable' and adds 'in value': the Greek τιμιωτέρα and ἄξιον are on 'valuable' and 'equal', and no Greek word is left for 'more' or 'value'.",
     "3:18 secure help": "Brenton's 'she is a secure help' (to all that stay themselves on her) has no Greek word of its own in Swete's 3:18: the Greek has only ἐστι and the particles the aligner paired.",
     "3:28 another time": "'Come back another time' renders Ἐπανελθὼν ἐπάνηκε, which 'Come' and 'back' hold; 'another time' is Brenton's gloss of the idiom and has no Greek word.",
-    "4:4 ends in the Greek 4:5": "Brenton's 4:4 ends 'forget them not:', which renders the start of Swete's 4:5 (μὴ ἐπιλάθῃ); the English stands a verse before its Greek and a model chunk cannot point out of its verse.",
     "4:4 saying": "Brenton's 'saying,' introduces the speech 'Let our speech be fixed in your heart'; Swete's Greek has Ἐρειδέτω (on 'be fixed') and no word for 'saying'.",
-    "5:2 ends in the Greek 5:3": "Brenton's 5:2 ends 'a charge. Give no heed to a worthless woman;', which renders the start of Swete's 5:3 (μὴ πρόσεχε φαύλῃ γυναικί); the English stands a verse before its Greek and a model chunk cannot point out of its verse.",
     "5:18 truly": "'truly' renders no Greek word: ἔστω σοι ἰδία is 'be your own' and Brenton adds 'truly'.",
     "6:2 become": "Swete's 6:2 has no verb ('a strong snare to a man, his own lips'); 'become' is supplied by Brenton.",
     "6:3 men": "'evil men' renders the genitive κακῶν ('of evil'); 'men' is supplied by Brenton.",
     "6:18 hateful to God": "'—are hateful to God.' closes Brenton's list of 6:16-19; Swete's 6:18 ends with κακοποιεῖν and has no Greek word for it.",
     "7:2 keep": "Brenton repeats the verb 'keep' for the second clause (τοὺς δὲ ἐμοὺς λόγους ...); Swete's Greek has no verb there.",
-    "7:6 ends in the Greek 7:7": "Brenton's 7:6 ends 'at one whom she may see of the senseless ones, a young man void of understanding,', which renders Swete's 7:7 (ὃν ἂν ἴδῃ τῶν ἀφρόνων τέκνων νεανίαν ἐνδεῆ φρενῶν); the English stands a verse before its Greek and a model chunk cannot point out of its verse.",
-    "7:7 ends in the Greek 7:8": "Brenton's 7:7 'passing by the corner in the passages near her house,' renders the start of Swete's 7:8 (παραπορευόμενον παρὰ γωνίαν ἐν διόδοις οἴκων αὐτῆς); the English stands a verse before its Greek and a model chunk cannot point out of its verse.",
-    "7:8 ends in the Greek 7:9": "Brenton's 7:8 ends 'in the dark of the evening,', which renders the start of Swete's 7:9 (ἐν σκότει ἑσπερινῷ); the English stands a verse before its Greek and a model chunk cannot point out of its verse.",
-    "7:22 ends in the Greek 7:23": "Brenton's 7:22 ends 'or as a hart shot in the liver with an arrow:', which renders the start of Swete's 7:23 (ἢ ὡς ἔλαφος τοξεύματι πεπληγὼς εἰς τὸ ἧπαρ); the English stands a verse before its Greek and a model chunk cannot point out of its verse.",
     "8:3 saying": "'saying,' ends Brenton's 8:3 and introduces the speech of 8:4; Swete's 8:3 has no Greek word for it (ὑμνεῖται is on 'sings').",
     "8:29 decree": "'decree.' begins Brenton's 8:29 and closes the sentence of 8:28; Swete's 8:29 has no Greek word for it.",
-    "8:32 is the Greek 8:34": "Brenton's 8:32 continues 'blessed is the man who shall listen to me, and the mortal who shall keep my ways', which renders Swete's 8:34 (μακάριος ἀνὴρ ὃς εἰσακούσεταί μου, καὶ ἄνθρωπος ὃς τὰς ἐμὰς ὁδοὺς φυλάξει); the English stands two verses before its Greek and a model chunk cannot point out of its verse.",
     "8:33 has no Greek verse": "Swete's text has no verse 8:33 (Brenton's 'Hear wisdom and be wise, and be not strangers to it.' is the verse Rahlfs's text holds in the Greek 8:33): the ship has no Greek word of this verse to point at.",
     "9:10 character": "'to know the law is the character of a sound mind' paraphrases τὸ ... γνῶναι νόμον διανοίας ἐστὶν ἀγαθῆς: 'mind', 'sound' and 'is' hold the Greek; 'character' is Brenton's word and has none.",
     "9:16 saying": "The first 'saying,' (before 'Whoso is most senseless of you') has no Greek word: Swete's 9:16 ends with λέγουσα, which holds the second 'saying,'."
@@ -28,23 +19,22 @@
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 9,
+      "model": 6,
       "leftovers": [
         ["1:16:blood", "no Greek verse 1:16"],
         ["1:16:evil", "no Greek verse 1:16"],
         ["1:16:feet", "no Greek verse 1:16"],
         ["1:16:run", "no Greek verse 1:16"],
         ["1:16:shed", "no Greek verse 1:16"],
-        ["1:16:swift", "no Greek verse 1:16"],
-        ["1:22:become", "1:22 ends in the Greek 1:23"],
-        ["1:22:reproofs", "1:22 ends in the Greek 1:23"],
-        ["1:22:subject", "1:22 ends in the Greek 1:23"]
+        ["1:16:swift", "no Greek verse 1:16"]
       ],
       "placePairs": [
         ["1:4 understanding. @10", "read"],
         ["1:6 speech; @5", "read"],
         ["1:7 practise @9", "read"],
         ["1:21 boldly @14", "read"],
+        ["1:22 knowledge, @19", "read"],
+        ["1:23 reproofs. @3", "read"],
         ["1:23 speech. @15", "read"],
         ["1:32 slain; @5", "read"],
         ["1:32 they wronged @3", "read"],
@@ -72,10 +62,8 @@
     },
     "3": {
       "gaps": 0,
-      "model": 8,
+      "model": 6,
       "leftovers": [
-        ["3:4:favor", "3:4 starts in the Greek 3:3"],
-        ["3:4:find", "3:4 starts in the Greek 3:3"],
         ["3:15:more", "3:15 spells the comparative"],
         ["3:15:value", "3:15 spells the comparative"],
         ["3:18:help", "3:18 secure help"],
@@ -85,6 +73,8 @@
       ],
       "placePairs": [
         ["3:2 existence, @2", "read"],
+        ["3:3 forsake @4", "read"],
+        ["3:3 truth @2", "read"],
         ["3:5 Trust @1", "read"],
         ["3:12 he receives. @10", "read"],
         ["3:15 approach @14", "read"],
@@ -108,9 +98,8 @@
     },
     "4": {
       "gaps": 0,
-      "model": 2,
+      "model": 1,
       "leftovers": [
-        ["4:4:forget", "4:4 ends in the Greek 4:5"],
         ["4:4:saying", "4:4 saying"]
       ],
       "placePairs": [
@@ -130,12 +119,8 @@
     },
     "5": {
       "gaps": 0,
-      "model": 5,
+      "model": 1,
       "leftovers": [
-        ["5:2:give", "5:2 ends in the Greek 5:3"],
-        ["5:2:heed", "5:2 ends in the Greek 5:3"],
-        ["5:2:woman", "5:2 ends in the Greek 5:3"],
-        ["5:2:worthless", "5:2 ends in the Greek 5:3"],
         ["5:18:truly", "5:18 truly"]
       ],
       "placePairs": [
@@ -179,31 +164,13 @@
     },
     "7": {
       "gaps": 0,
-      "model": 19,
+      "model": 1,
       "leftovers": [
-        ["7:2:keep", "7:2 keep"],
-        ["7:6:man", "7:6 ends in the Greek 7:7"],
-        ["7:6:one", "7:6 ends in the Greek 7:7"],
-        ["7:6:ones", "7:6 ends in the Greek 7:7"],
-        ["7:6:see", "7:6 ends in the Greek 7:7"],
-        ["7:6:senseless", "7:6 ends in the Greek 7:7"],
-        ["7:6:understanding", "7:6 ends in the Greek 7:7"],
-        ["7:6:void", "7:6 ends in the Greek 7:7"],
-        ["7:6:young", "7:6 ends in the Greek 7:7"],
-        ["7:7:corner", "7:7 ends in the Greek 7:8"],
-        ["7:7:house", "7:7 ends in the Greek 7:8"],
-        ["7:7:near", "7:7 ends in the Greek 7:8"],
-        ["7:7:passages", "7:7 ends in the Greek 7:8"],
-        ["7:8:dark", "7:8 ends in the Greek 7:9"],
-        ["7:8:evening", "7:8 ends in the Greek 7:9"],
-        ["7:22:arrow", "7:22 ends in the Greek 7:23"],
-        ["7:22:hart", "7:22 ends in the Greek 7:23"],
-        ["7:22:liver", "7:22 ends in the Greek 7:23"],
-        ["7:22:shot", "7:22 ends in the Greek 7:23"]
+        ["7:2:keep", "7:2 keep"]
       ],
       "placePairs": [
         ["7:3 table @9", "read"],
-        ["7:7 passing @2", "read"],
+        ["7:7 ones, @5", "read"],
         ["7:11 debauched, @4", "read"],
         ["7:18 let us embrace @8", "read"],
         ["7:18 love @3", "read"],
@@ -212,16 +179,10 @@
     },
     "8": {
       "gaps": 0,
-      "model": 12,
+      "model": 6,
       "leftovers": [
         ["8:3:saying", "8:3 saying"],
         ["8:29:decree", "8:29 decree"],
-        ["8:32:blessed", "8:32 is the Greek 8:34"],
-        ["8:32:keep", "8:32 is the Greek 8:34"],
-        ["8:32:listen", "8:32 is the Greek 8:34"],
-        ["8:32:man", "8:32 is the Greek 8:34"],
-        ["8:32:mortal", "8:32 is the Greek 8:34"],
-        ["8:32:ways", "8:32 is the Greek 8:34"],
         ["8:33:hear", "8:33 has no Greek verse"],
         ["8:33:strangers", "8:33 has no Greek verse"],
         ["8:33:wisdom", "8:33 has no Greek verse"],
