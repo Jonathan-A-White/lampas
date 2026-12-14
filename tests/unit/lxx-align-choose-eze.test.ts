@@ -101,6 +101,15 @@ describe("a leftover of Ezekiel 7 to 10 whose reason says a neighbouring English
   });
 });
 
+describe("'your' of 'pouring out your wrath' in Ezekiel 9:8 (mw-u2w5klk.867)", () => {
+  it("has a fix row 'your wrath' on the Greek words 28 and 29 (θυμόν, σου), and no ok row leaves 'your' on σε (26)", () => {
+    const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('eze', 9)), 'utf8'));
+    const fix = rows.filter((r) => r.ref === 'Eze.9:8' && r.run === FIX_RUN && r.text === 'your wrath');
+    expect(fix.map((r) => r.g)).toEqual([[28, 29]]);
+    expect(rows.filter((r) => r.ref === 'Eze.9:8' && r.run !== FIX_RUN && r.text === 'your' && r.g.includes(26))).toEqual([]);
+  });
+});
+
 describe('the notes of Ezekiel', () => {
   it('name the first chapter left, 11, which the report of the book shows shipped and still unpaired', () => {
     const report = readFileSync(join('docs', 'lxx-align', 'eze.txt'), 'utf8');

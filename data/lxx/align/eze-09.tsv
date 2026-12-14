@@ -112,7 +112,6 @@ Eze.9:3	ok	porch	15		0.80
 Eze.9:4	ok	set	8		0.80
 Eze.9:5	ok	Go	5		0.80
 Eze.9:7	ok	fill	8		0.80
-Eze.9:8	ok	your	26		0.80
 Eze.9:9	ok	become	10		0.80
 Eze.9:9	ok	filled	22		0.80
 Eze.9:1	fix	he	-		0.80
@@ -134,7 +133,8 @@ Eze.9:8	fix	as they were striking,	2,3,4,5		0.80
 Eze.9:8	fix	cried out,	12		0.80
 Eze.9:8	fix	destroy	17		0.80
 Eze.9:8	fix	the remnant of	19,20,21		0.80
-Eze.9:8	fix	pouring out	24,25		0.80
+Eze.9:8	fix	pouring out	24,25,26		0.80
+Eze.9:8	fix	your wrath	28,29		0.80
 Eze.9:10	fix	I have recompensed	15		0.80
 Eze.9:10	fix	ways	9,10		0.80
 Eze.9:11	fix	clothed with the long robe,	4,5,6,7		0.80
