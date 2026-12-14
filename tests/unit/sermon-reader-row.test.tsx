@@ -81,8 +81,9 @@ describe('a row of the Sermons sheet', () => {
   it('opens the reader under the default, and says Read aloud here under the title', async () => {
     const sheet = await openSheet();
     const link = await waitFor(() => rowOf(sheet, /Beginning, Increase/), { timeout });
-    expect(link).toHaveAttribute('data-sermon-reads');
-    expect(link.querySelector('[data-sermon-meta]')?.textContent).toMatch(/Read aloud here/);
+    // the row is drawn before the sermon index and the setting say it is read here: wait for what they set (mw-u2w5klk.882)
+    await waitFor(() => expect(link).toHaveAttribute('data-sermon-reads'), { timeout });
+    await waitFor(() => expect(link.querySelector('[data-sermon-meta]')?.textContent).toMatch(/Read aloud here/), { timeout });
     await user.click(link);
     expect(await screen.findByRole('heading', { name: 'Read Aloud Title' }, { timeout })).toBeInTheDocument();
     expect(screen.getByRole('dialog', { name: 'Read Aloud Title' })).toBeInTheDocument();
