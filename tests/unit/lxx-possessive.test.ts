@@ -74,3 +74,28 @@ describe('the possessives TAGNT has no row for: σφέτερος and Morpheus\'s
   });
 });
 
+
+describe('the possessives Morpheus codes A- are offered the S- codes the choices use (mw-u2w5klk.857, from .631)', () => {
+  const parser = { lexicon: readTbesg(''), ntPos: new Map<string, Set<string>>() };
+  const cand = (lemma: string, morph: string): WordCandidate => ({ lemma: nfc(lemma), morph, support: 0, share: 0, via: ['Morpheus: the second method, a build tool'], source: 'morpheus', beside: true });
+  const listed = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x', candidates, notes: [] };
+    return completeReadings([word], () => nfc(form), undefined, parser)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('offers ἡμέτερα, whose only candidate is Morpheus\'s ἡμέτερος A-NPN, S-1PNPN beside it', () => {
+    const got = listed('ἡμέτερα', [cand('ἡμέτερος', 'A-NPN')]);
+    expect(got).toContain(nfc('ἡμέτερος S-1PNPN'));
+    expect(got).toContain(nfc('ἡμέτερος A-NPN'));
+  });
+
+  it('does it for ὑμέτερος and ἐμός in their own person and number', () => {
+    expect(listed('ὑμετέρων', [cand('ὑμέτερος', 'A-GPM')])).toEqual(expect.arrayContaining([nfc('ὑμέτερος S-2PGPM'), nfc('ὑμέτερος S-2PGPF'), nfc('ὑμέτερος S-2PGPN')]));
+    expect(listed('ἐμῶν', [cand('ἐμός', 'A-GPN')])).toEqual(expect.arrayContaining([nfc('ἐμός S-1SGPM'), nfc('ἐμός S-1SGPF'), nfc('ἐμός S-1SGPN')]));
+  });
+
+  it('adds no S- code for σός\'s A- code or for an adjective that is no possessive', () => {
+    expect(listed('σόν', [cand('σός', 'A-ASN')]).filter((r) => r.includes(' S-'))).toEqual([]);
+    expect(listed('καθαρόν', [cand('καθαρός', 'A-ASN')]).filter((r) => r.includes(' S-'))).toEqual([]);
+  });
+});
