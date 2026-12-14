@@ -1,15 +1,17 @@
 ref	run	text	g	mark	confidence
 Amo.6:1	1	them that set at nothing	2		0.80
-Amo.6:1	2	that	5		0.80
-Amo.6:1	3	in	-		0.80
-Amo.6:1	4	of	-		0.80
-Amo.6:1	5	they have gathered the	-		0.80
+Amo.6:1	2	that	-		0.80
+Amo.6:1	2	trust	6		0.80
+Amo.6:1	2	in	-		0.80
+Amo.6:1	3	of	-		0.80
+Amo.6:1	4	they have gathered the	-		0.80
+Amo.6:1	5	of the	-		0.80
 Amo.6:1	6	of the	-		0.80
-Amo.6:1	7	of the	-		0.80
-Amo.6:1	8	they have	-		0.80
-Amo.6:1	9	in	-		0.80
-Amo.6:2	1	O house of Israel,	-		0.80
-Amo.6:2	1	pass by	0		0.80
+Amo.6:1	7	they have	-		0.80
+Amo.6:1	8	in	-		0.80
+Amo.6:1	9	O	-		0.80
+Amo.6:1	10	of	-		0.80
+Amo.6:2	1	by	-		0.80
 Amo.6:2	2	of you,	-		0.80
 Amo.6:2	3	by	-		0.80
 Amo.6:2	4	Ematrabba;	8,9		0.80
@@ -62,24 +64,26 @@ Amo.6:9	3	there be	-		0.80
 Amo.6:9	4	men	-		0.80
 Amo.6:9	5	house,	6		0.80
 Amo.6:9	5	that they shall	8		0.80
-Amo.6:10	1	But a remnant shall be left behind,	-		0.80
-Amo.6:10	2	their relations shall	-		0.80
-Amo.6:10	3	shall strenuously endeavor to	7,8		0.80
-Amo.6:10	4	forth	-		0.80
-Amo.6:10	4	their	-		0.80
-Amo.6:10	5	one shall	-		0.80
-Amo.6:10	6	to	-		0.80
-Amo.6:10	7	of	-		0.80
-Amo.6:10	8	Is there	22,24		0.80
-Amo.6:10	8	yet	23		0.80
-Amo.6:10	8	any one else	-		0.80
-Amo.6:10	9	shall	-		0.80
-Amo.6:10	10	one else.	30		0.80
-Amo.6:10	11	the other shall	-		0.80
-Amo.6:10	12	Be	-		0.80
-Amo.6:10	13	that	34,35		0.80
-Amo.6:10	13	you	-		0.80
-Amo.6:10	14	of the	-		0.80
+Amo.6:9	6	But	10		0.80
+Amo.6:9	6	a remnant	12		0.80
+Amo.6:9	6	shall be	-		0.80
+Amo.6:10	1	their relations shall	-		0.80
+Amo.6:10	2	shall strenuously endeavor to	7,8		0.80
+Amo.6:10	3	forth	-		0.80
+Amo.6:10	3	their	-		0.80
+Amo.6:10	4	one shall	-		0.80
+Amo.6:10	5	to	-		0.80
+Amo.6:10	6	of	-		0.80
+Amo.6:10	7	Is there	22,24		0.80
+Amo.6:10	7	yet	23		0.80
+Amo.6:10	7	any one else	-		0.80
+Amo.6:10	8	shall	-		0.80
+Amo.6:10	9	one else.	30		0.80
+Amo.6:10	10	the other shall	-		0.80
+Amo.6:10	11	Be	-		0.80
+Amo.6:10	12	that	34,35		0.80
+Amo.6:10	12	you	-		0.80
+Amo.6:10	13	of the	-		0.80
 Amo.6:11	1	For,	0		0.80
 Amo.6:11	2	the	-		0.80
 Amo.6:11	3	he will	-		0.80
@@ -129,7 +133,6 @@ Amo.6:5	fix	fleeting pleasures;	13		0.80
 Amo.6:7	fix	shall they depart into captivity	3,4		0.80
 Amo.6:7	fix	shall be cut off	9		0.80
 Amo.6:9	fix	it shall come to pass,	1		0.80
-Amo.6:9	fix	left	3,11		0.80
 Amo.6:9	fix	ten men	4		0.80
 Amo.6:10	fix	their relations shall	2,3,4,5		0.80
 Amo.6:10	fix	them,	-		0.80
@@ -142,3 +145,6 @@ Amo.6:10	fix	Be silent,	33		0.80
 Amo.6:13	fix	Have we not possessed	7,12		0.80
 Amo.6:13	fix	our own	11		0.80
 Amo.6:14	fix	will raise up	3		0.80
+Amo.6:1	fix	that	5		0.80
+Amo.6:9	fix	left behind,	11		0.80
+Amo.6:9	fix	a remnant	12,13		0.80

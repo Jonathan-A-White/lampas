@@ -157,3 +157,14 @@ describe.skipIf(!real.run)('Amos with the model pass', () => {
     expect(greek(7, 17, /your land/)).toEqual(['ἡ', 'γῆ', 'σου']);
   });
 });
+
+// mw-u2w5klk.853: Brenton's 3:13 'priests,' (mid), 5:1 'is fallen; it shall no more rise.' (tail), 6:2 'O house of Israel,' (head), 6:10 'But a remnant shall be left behind,' (head), 7:5 'Repent, O Lord, for this.' (tail), 7:17 'Thus has the Lord God showed me.' (tail)
+// and 8:2 'And he said, What see you, Amos? And I said, A fowler's basket.' (head) stand at the Greek verse they render (LXX2012_SPLITS), so the sidecar names no leftover with its Greek in the next or the verse before.
+describe('Amos: no verse-edge leftover in the sidecar', () => {
+  it("names no reason that says the Greek stands in the next verse or the verse before ('priests', 'fallen', 'house', 'Israel', 'remnant', 'repent', 'showed', 'fowler', 'basket' stand at their Greek verse)", () => {
+    const expectAmo = readExpect('amo')!;
+    expect(Object.keys(expectAmo.reasons).filter((k) => /greek-in-the|other-verse|previous-verse|next-verse/.test(k))).toEqual([]);
+    const edge = Object.entries(expectAmo.chapters).flatMap(([n, c]) => (c.leftovers ?? []).filter(([, why]) => /greek-in-the|other-verse|previous-verse|next-verse/.test(why)).map(([key]) => `${n}/${key}`));
+    expect(edge).toEqual([]);
+  });
+});

@@ -113,3 +113,18 @@ describe('The head of the Psalms real-data test', () => {
     else expect(head).not.toMatch(/Psalms has a Morpheus cache/);
   });
 });
+
+// mw-u2w5klk.853: Brenton's 30:16 (his USFM numbering, Swete's 30:17) begins 'and from them that persecute me.', the end of Swete's 30:16 (LXX2012_SPLITS stands it there), so 'persecute' has its Greek (καταδιωκόντων);
+// the two words of 15:2 that remain ('need', 'goodness') have no Greek in Swete's verse, and the sidecar names no reason of a neighbouring verse.
+describe('the Psalms: no verse-edge leftover in the sidecar', () => {
+  it("names no reason that says the English renders the Greek of another verse, and says of the two words of 15:2 that they have no Greek in Swete's verse", () => {
+    const expectPsa = readExpect('psa')!;
+    expect(Object.keys(expectPsa.reasons).filter((k) => /other-verse|previous-verse|next-verse|greek-in-the/.test(k))).toEqual([]);
+    const all = Object.values(expectPsa.chapters).flatMap((c) => c.leftovers ?? []);
+    expect(all.some(([key]) => key === '30:17:persecute')).toBe(false);
+    for (const key of ['15:2:need', '15:2:goodness']) {
+      const why = all.find(([k]) => k === key)![1];
+      expect(expectPsa.reasons[why], key).toMatch(/no Greek/);
+    }
+  });
+});

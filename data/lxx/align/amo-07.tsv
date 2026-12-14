@@ -34,10 +34,11 @@ Amo.7:5	3	who	5		0.80
 Amo.7:5	3	shall raise up	6		0.80
 Amo.7:5	4	he	-		0.80
 Amo.7:5	5	small in number.	10		0.80
-Amo.7:5	5	Repent, O Lord, for this.	-		0.80
-Amo.7:6	1	also	-		0.80
-Amo.7:6	1	shall	-		0.80
-Amo.7:6	2	the	-		0.80
+Amo.7:6	1	O	-		0.80
+Amo.7:6	2	for	2		0.80
+Amo.7:6	3	also	4		0.80
+Amo.7:6	3	shall	-		0.80
+Amo.7:6	4	the	-		0.80
 Amo.7:7	1	the	-		0.80
 Amo.7:7	2	a	-		0.80
 Amo.7:7	3	of	-		0.80
@@ -116,10 +117,7 @@ Amo.7:17	9	an	-		0.80
 Amo.7:17	10	shall be led	40		0.80
 Amo.7:17	11	out	-		0.80
 Amo.7:17	12	land.	-		0.80
-Amo.7:17	12	Thus has	-		0.80
-Amo.7:17	13	Lord God showed me.	-		0.80
 Amo.7:2	fix	it came to pass when he had finished	1,2,3,4		0.80
-Amo.7:6	fix	This also	3,4,5		0.80
 Amo.7:7	fix	he stood	6		0.80
 Amo.7:7	fix	his hand	13,14		0.80
 Amo.7:8	fix	of my people	23,24		0.80
@@ -140,4 +138,3 @@ Amo.7:17	fix	the line;	28		0.80
 Amo.7:17	fix	shall die	35		0.80
 Amo.7:17	fix	land;	33		0.80
 Amo.7:17	fix	land.	42,43		0.80
-Amo.7:17	fix	Thus has the	-		0.80

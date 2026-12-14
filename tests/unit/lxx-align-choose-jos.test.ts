@@ -13,6 +13,10 @@ import { ALIGN_CHOICES_DIR, alignChoicesName, answerOf, readModelRows } from '..
 import { suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
 import { OLD_TESTAMENT } from '../../scripts/lxx/report';
 import { runShip } from '../../scripts/lxx/ship';
+import { buildMaps } from '../../scripts/data/tvtms';
+import { parseUsfm, usfmFileOf } from '../../scripts/data/lxx2012';
+import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, pinnedPath } from '../../scripts/lxx/sources';
+import { sweteVerses, verseSetGaps } from '../../scripts/lxx/versesets';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -250,5 +254,21 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
       }
     }
     expect(wrong).toEqual([]);
+  });
+});
+
+// mw-u2w5klk.853 (fold of .349.192): Brenton's 12:22 ('the king of Maredoth, the king of Jecom of Chermel') is the end of Swete's 12:21 (Swete numbers 12:22 and puts no word under it), and his USFM ranges 8:12-13, 8:25-26 and
+// 10:14-15 are one verse of Swete's each (his 8:13, 8:26 and 10:15 are numbered with no word): LXX2012_ROWS stands each at the Swete verse that holds its words, so the verse-set sweep reads no verse of Joshua at a Swete verse with no word.
+describe.skipIf(!real.run)('the verse-set sweep of Brenton\'s Joshua', () => {
+  it('finds no Brenton verse at a Swete verse with no word, none past a chapter end and no Swete verse without English', () => {
+    const swete = sweteVerses(readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_VERSIFICATION), 'utf8'), readFileSync(pinnedPath(real.rawDir, SWETE, SWETE_WORDS), 'utf8'));
+    const book = parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, 'jos')!, 'utf8'));
+    expect(verseSetGaps(book, buildMaps([]), swete)).toEqual([]);
+  });
+
+  it("leaves no leftover of the sidecar that names the neighbouring verse: the two that remain say the English is Brenton's and has no Greek in Swete", () => {
+    const expectJos = readExpect('jos')!;
+    const edge = Object.entries(expectJos.chapters).flatMap(([n, c]) => (c.leftovers ?? []).filter(([, why]) => /other-verse|previous-verse|greek-in-the-verse-after|next-verse/.test(why)).map(([key]) => `${n}/${key}`));
+    expect(edge).toEqual([]);
   });
 });

@@ -143,3 +143,14 @@ describe.skipIf(!real.run)('Numbers with the model pass', () => {
     }
   });
 });
+
+// mw-u2w5klk.853: Brenton's 1:2 'every male' (tail), 1:10 'Of the sons of Joseph, of Ephraim, Elisama the son of Emiud:' (head) and 3:27 'according to number.' (tail) stand at the Greek verse they render (LXX2012_SPLITS: Swete's 1:3, 1:9 and 3:28),
+// so the sidecar's nine leftovers under 'other-verse-num' have their Greek and the reason is gone.
+describe('Numbers: no verse-edge leftover in the sidecar', () => {
+  it("names no reason that says the English renders the Greek of the neighbouring verse ('male', 'Elisama', 'Emiud', 'Ephraim', 'Joseph', 'sons', 'according' and 'number' stand at their Greek verse)", () => {
+    const expectNum = readExpect('num')!;
+    expect(Object.keys(expectNum.reasons).filter((k) => /other-verse|previous-verse|next-verse|greek-in-the/.test(k))).toEqual([]);
+    const edge = Object.entries(expectNum.chapters).flatMap(([n, c]) => (c.leftovers ?? []).filter(([, why]) => /other-verse|previous-verse|next-verse|greek-in-the/.test(why)).map(([key]) => `${n}/${key}`));
+    expect(edge).toEqual([]);
+  });
+});

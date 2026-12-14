@@ -1,6 +1,6 @@
 {
   "reasons": {
-    "other-verse-2-20": "Brenton's English with no Greek word of its verse after LXX2012_SPLITS (mw-u2w5klk.349.208) stood the English of the neighbouring Greek verse (3:9, 3:10, 3:17, 3:21 to 3:23, 6:8, 13:21, 18:3) at its Greek verse: 3:8 'have spoken' (Swete has 'their tongues with iniquity' and no verb), 13:21 'wild beasts' ('beasts' is Brenton's; θηρία is 'wild') and 18:3 'their land shall be' (Swete: ἡ χώρα αὐτῶν without a verb).",
+    "no-greek-2-20": "Brenton's English with no Greek word in Swete's verse (the English of the neighbouring Greek verse that stood at the verse edge stands at its own Greek verse since LXX2012_SPLITS, mw-u2w5klk.349.208: 3:9, 3:10, 3:17, 3:21 to 3:23, 6:8, 13:21, 18:3): 3:8 'have spoken' (Swete has 'their tongues with iniquity' and no verb), 13:21 'wild beasts' ('beasts' is Brenton's; θηρία is 'wild') and 18:3 'their land shall be' (Swete: ἡ χώρα αὐτῶν without a verb).",
     "added-2-20": "Either Brenton adds it to make English of a Greek phrase ('reason' of 'by reason of', 'order' of 'in order to', 'forth' of 'go forth', 'aside', 'become', 'own', 'only', 'anything', 'back', 'away', 'together', 'soon') or the Greek word that renders it is a pair the aligner made to another English word that the model pass does not move (the Greek of 'camp' of 8:8, 'deserted' of 6:11, 'rise up' and the like), each read against its verse (mw-u2w5klk.349.14)."
   },
   "chapters": {
@@ -25,7 +25,7 @@
       "gaps": 0,
       "model": 4,
       "leftovers": [
-        ["3:8:spoken", "other-verse-2-20"],
+        ["3:8:spoken", "no-greek-2-20"],
         ["3:13:enter", "added-2-20"],
         ["3:14:fire", "added-2-20"],
         ["3:14:why", "added-2-20"]
@@ -156,7 +156,7 @@
         ["13:15:together", "added-2-20"],
         ["13:16:eyes", "added-2-20"],
         ["13:18:men", "added-2-20"],
-        ["13:21:beasts", "other-verse-2-20"],
+        ["13:21:beasts", "no-greek-2-20"],
         ["13:22:make", "Brenton's 'shall make their nests' renders one Greek verb (νοσσοποιήσουσιν, paired to 'nests'), so 'make' has none."]
       ]
     },
@@ -182,7 +182,7 @@
       "model": 7,
       "leftovers": [
         ["18:2:looked", "added-2-20"],
-        ["18:3:land", "other-verse-2-20"],
+        ["18:3:land", "no-greek-2-20"],
         ["18:5:blossomed", "added-2-20"],
         ["18:5:cut", "added-2-20"],
         ["18:5:formed", "added-2-20"],
