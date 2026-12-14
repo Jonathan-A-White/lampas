@@ -29,7 +29,7 @@ Lam.1:4#16	V-RPP-NPF	ἀφανίζω		0.80
 Lam.1:4#20	V-PAI-3P	ἀναστενάζω		0.80	
 Lam.1:4#24	V-PPP-NPF	ἄγω		0.80	
 Lam.1:4#27	V-PPP-NSF	πικραίνω		0.80	
-Lam.1:5#1	N-NSN	Ἥ	guess	0.40	guess: the model chose outside the candidates
+Lam.1:5#1	N-NSN	Ἥ		0.80	
 Lam.1:5#12	V-IAI-3P	εὐθηνέω	unsure	0.50	model: unsure
 Lam.1:5#17	T-ASN	ὁ		0.80	
 Lam.1:5#18	N-ASN	πλῆθος		0.80	
@@ -119,7 +119,7 @@ Lam.1:16#1	N-NSN	Ἄιν	unsure	0.50	model: unsure
 Lam.1:16#6	N-ASN	ὕδωρ, ὕδατος		0.80	
 Lam.1:16#10	P-1GS	ἐγώ		0.80	
 Lam.1:16#22	V-RPP-NPM	ἀφανίζω		0.80	
-Lam.1:17#1	N-NSN	Φή	guess	0.40	guess: the model chose outside the candidates
+Lam.1:17#1	N-NSN	Φή		0.80	
 Lam.1:17#2	V-AAI-3S	διαπετάννυμι		0.80	
 Lam.1:17#3	N-NSF	Σειών		0.80	
 Lam.1:17#13	T-DSM	ὁ		0.80	
@@ -203,7 +203,7 @@ Lam.2:4#17	N-APN	ἐπιθύμημα		0.80
 Lam.2:4#23	N-GSF	Σειών		0.80	
 Lam.2:4#26	N-ASN	πῦρ	unsure	0.50	model: unsure
 Lam.2:4#29	P-GSM	αὐτός		0.80	
-Lam.2:5#1	N-NSN	Ἥ	guess	0.40	guess: the model chose outside the candidates
+Lam.2:5#1	N-NSN	Ἥ		0.80	
 Lam.2:5#7	N-ASM	Ἰσραήλ		0.80	
 Lam.2:5#12	V-AAI-3S	διαφθείρω		0.80	
 Lam.2:5#13	T-APN	ὁ		0.80	
@@ -298,7 +298,7 @@ Lam.2:16#13	V-AAI-3P	βρύκω		0.80
 Lam.2:16#17	V-2AAI-1P	καταπίνω		0.80	
 Lam.2:16#19	CONJ	πλήν		0.80	
 Lam.2:16#24	V-IAI-1P	προσδοκάω		0.80	
-Lam.2:17#1	N-NSN	Φή	guess	0.40	guess: the model chose outside the candidates
+Lam.2:17#1	N-NSN	Φή		0.80	
 Lam.2:17#4	R-APN	ὅς, ἥ		0.80	
 Lam.2:17#5	V-AOI-3S	ἐνθυμέομαι	unsure	0.50	model: unsure
 Lam.2:17#7	N-APN	ῥῆμα		0.80	
@@ -357,7 +357,7 @@ Lam.3:4#1	V-AAI-3S	παλαιόω		0.80
 Lam.3:4#5	N-ASN	δέρμα		0.80	
 Lam.3:4#7	N-APN	ὀστέον		0.80	
 Lam.3:4#9	V-AAI-3S	συντρίβω		0.80	
-Lam.3:5#1	N-NSN	Βή	guess	0.40	guess: the model answered with no candidates
+Lam.3:5#1	N-NSN	Βή		0.80	
 Lam.3:5#2	V-AAI-3S	ἀνοικοδομέω		0.80	
 Lam.3:5#4	P-1GS	ἐγώ		0.80	
 Lam.3:6#2	A-DPN	σκοτεινός	unsure	0.50	model: unsure
@@ -375,7 +375,7 @@ Lam.3:10#2	V-PAP-NSF	ἐνεδρεύω		0.80
 Lam.3:10#7	A-DPN	κρυφαῖος	unsure	0.50	model: unsure
 Lam.3:11#2	V-RAP-ASM	ἀφίστημι	unsure	0.50	model: unsure
 Lam.3:11#8	V-RPP-ASF	ἀφανίζω		0.80	
-Lam.3:12#1	N-NSN	Ἥ	guess	0.40	guess: the model chose outside the candidates
+Lam.3:12#1	N-NSN	Ἥ		0.80	
 Lam.3:12#2	V-AAI-3S	ἐντείνω		0.80	
 Lam.3:12#3	N-ASN	τόξον		0.80	
 Lam.3:12#4	P-GSM	αὐτός		0.80	
@@ -459,7 +459,7 @@ Lam.3:48#1	N-APF	ἄφεσις		0.80
 Lam.3:48#3	V-FAI-3S	κατάγω		0.80	
 Lam.3:48#8	T-ASN	ὁ		0.80	
 Lam.3:48#9	N-ASN	σύντριμμα		0.80	
-Lam.3:49#1	N-NSN	Φή	guess	0.40	guess: the model chose outside the candidates
+Lam.3:49#1	N-NSN	Φή		0.80	
 Lam.3:49#8	V-FMI-1S	σιγάω	unsure	0.50	model: unsure
 Lam.3:49#9	T-GSN	ὁ		0.80	
 Lam.3:50#2	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
@@ -513,7 +513,7 @@ Lam.4:1#7	N-NSN	ἀργύριον		0.80
 Lam.4:1#8	T-NSN	ὁ		0.80	
 Lam.4:1#9	A-NSN	ἀγαθός		0.80	
 Lam.4:1#16	N-GPF	ἔξοδος		0.80	
-Lam.4:2#1	N-NSN	Βή	guess	0.40	guess: the model answered with no candidates
+Lam.4:2#1	N-NSN	Βή		0.80	
 Lam.4:2#3	N-GSF	Σειών		0.80	
 Lam.4:2#11	V-API-3P	λογίζομαι		0.80	
 Lam.4:2#13	N-APN	ἀγγεῖον		0.80	
@@ -531,7 +531,7 @@ Lam.4:4#8	N-ASF	φάρυγξ		0.80
 Lam.4:4#9	P-GSM	αὐτός		0.80	
 Lam.4:4#12	A-NPN	νήπιος		0.80	
 Lam.4:4#19	P-DPM	αὐτός		0.80	
-Lam.4:5#1	N-NSN	Ἥ	guess	0.40	guess: the model chose outside the candidates
+Lam.4:5#1	N-NSN	Ἥ		0.80	
 Lam.4:5#11	V-PPP-NPM	τιθηνέω	unsure	0.50	model: unsure
 Lam.4:5#14	V-2AMI-3P	περιβάλλω		0.80	
 Lam.4:5#15	N-APF	κοπρία		0.80	
@@ -603,7 +603,7 @@ Lam.4:16#9	P-DPM	αὐτός		0.80
 Lam.4:16#10	N-ASN	πρόσωπον		0.80	
 Lam.4:16#13	V-2AAI-3P	λαμβάνω		0.80	
 Lam.4:16#16	V-AAI-3P	ἐλεέω		0.80	
-Lam.4:17#1	N-NSN	Φή	guess	0.40	guess: the model chose outside the candidates
+Lam.4:17#1	N-NSN	Φή		0.80	
 Lam.4:17#3	V-PAP-GPM	εἰμί		0.80	
 Lam.4:17#5	V-2AAI-3P	ἐκλείπω		0.80	
 Lam.4:17#13	A-APN	μάταιος		0.80	
