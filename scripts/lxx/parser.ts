@@ -544,6 +544,27 @@ export function indeclinableSReadings(form: string): Array<{ lemma: string; morp
 }
 
 /**
+ * The readings of a name in -ς that indeclinableSReadings does not take (story mw-u2w5klk.843, a fold of .670 .819): Φαθωρῆς with the circumflex, Τάφναις and every name in -ις with its acute earlier, Φορός with the acute on
+ * its -ός. The genitive, dative and accusative of both genders (of the masculine alone for -ός, a man's name; the genitive alone for -ῆς), the form as the lemma, in the order of the cases. None for another form: a name in -ῆς that
+ * carries no circumflex, a name in -ιδος, a lower-case word. A Greek name such as Μωσῆς is read by its own declension elsewhere; these readings are offered beside it only where the listing has no candidate.
+ */
+function undeclinedSReadings(form: string): Array<{ lemma: string; morph: string }> {
+  const f = acuteOf(form.normalize('NFC'));
+  const d = f.normalize('NFD');
+  const bare = d.replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (!f.endsWith('ς') || /^(.+)ιδος$/u.test(f)) return [];
+  // (Μωσῆς, Μωϋσῆς is the one name in -ῆς the Septuagint declines, Μωσέως, Μωσεῖ, Μωσῆν: it has no genitive of its own letters)
+  const circumflexEs = /η\u0342ς$/.test(d) && !/^μωυ?σης$/.test(bare);
+  const earlierIs = /ις$/.test(bare) && !/\u0342/.test(d) && /\u0301/.test(d) && !/\u0301ς$/.test(d);
+  const acuteOs = /ος$/.test(bare) && /ο\u0301ς$/.test(d);
+  if (!circumflexEs && !earlierIs && !acuteOs) return [];
+  // the circumflex -ῆς is a Greek name's (Μωσῆς, declined) except in the genitive, which is all the Septuagint writes of Φαθωρῆς; -ός is a man's (the masculine)
+  const out: Array<{ lemma: string; morph: string }> = [];
+  for (const g of acuteOs ? 'M' : 'MF') for (const k of circumflexEs ? ['G'] : INDECLINABLE_S_CASES) out.push({ lemma: f, morph: `N-${k}S${g}` });
+  return out;
+}
+
+/**
  * The readings a name in a Greek ending has (story mw-u2w5klk.448, a fold of the names whose genitive, dative and accusative were guessed: Ἀβειγαίας, Ἰαβείς, Ἀγχούς, Ἰσραηλίτιδος, Μειχαία). A name in -ς is
  * (1) a Greek nominative, masculine or feminine (Μαχμάς, Ἰαβείς: the form is the lemma); (2) the genitive of a feminine in -α whose accent is not on the last syllable, the lemma the form without
  * its -ς (Ἀβειγαίας of Ἀβειγαία, Σαρουίας of Σαρουία, Καρμηλίας of Καρμηλία); (3) the genitive of a name in -ις, feminine or masculine (Ἰσραηλίτιδος of Ἰσραηλίτις, Γαλααδείτιδος of Γαλααδείτις);
@@ -579,6 +600,9 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     for (const c of indeclinableSReadings(f)) if (!c.morph.startsWith('N-NS')) out.push(c);
     // the genitive of a name in -ών (Σαλωμῶντος of Σαλωμών, Pro.1:1#2; story mw-u2w5klk.562): -ῶντος, the stem's -ωντ- dropped before the nominative's -ν
     if (/ῶντος$/u.test(f) && [...f].length > 6) add(`${f.slice(0, -5)}ών`, 'N-GSM');
+    // a Hebrew name Swete writes in a Greek ending that indeclinableSReadings does not take (story mw-u2w5klk.843; the one place the three kinds are made): -ῆς with the circumflex (Φαθωρῆς, Eze.29:14#12: a place
+    // after γῇ), -ις with the accent earlier (Τάφναις, Eze.30:18#3) and -ός with the acute (Φορός, Ezr.10:25#6: a man's name after υἱῶν); the genitive, dative and accusative, as the other names that do not decline are read
+    for (const c of undeclinedSReadings(f)) add(c.lemma, c.morph);
   } else if (itisParts(f)) {
     // a name in -ίτης or -ίτις (Γαλααδείτης, Γαλααδείτις): the plural nominative and vocative in -ῖται, the accusative in -ῖτιν, the dative in -ίτιδι, the genitive plural in -ειτῶν (Γαβαωνεῖται, Βασανεῖτιν, Σουμανείτιδι, Μωαβειτῶν)
     const { stem, end } = itisParts(f) as NonNullable<ReturnType<typeof itisParts>>;
@@ -591,6 +615,13 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     // the accusative of a masculine in -ος, -ας or -ης (Φερεζαῖον, Σεδεκίαν, Μωσῆν), and of the feminine in -α or -η (an acute on the last α or ω is a Hebrew name's, read before: formNameLemma; not the verbs' -σαν, -καν, -θην: Γενηθήτωσαν opens a quotation as a name does)
     add(`${f.slice(0, -1)}ς`, 'N-ASM');
     if (!f.endsWith('ον') && !f.endsWith('ᾶν')) add(f.slice(0, -1), 'N-ASF');
+    if (f.endsWith('ον')) {
+      // a form in -ίον after a consonant is also the genitive of a masculine in -ίας that Swete spells with the ending -ον (Σεδεκίον, Jer.26:1#4, after βασιλεύοντος; story mw-u2w5klk.843), as -ίου is
+      const before = /(\p{L})ι\u0301$/u.exec(f.slice(0, -2).normalize('NFD').toLowerCase())?.[1];
+      if (before && (!'αεηιουω'.includes(before) || before === 'ε')) add(`${f.slice(0, -2)}ας`, 'N-GSM');
+      // and a neuter in -ιον (Καρμήλιον, 2Ki.2:25#8: τὸ ὄρος τὸ Καρμήλιον): the form is its own lemma, in the cases that share its ending
+      if (/ιον$/.test(bare)) for (const k of ['N', 'A', 'V']) add(f, `N-${k}SN`);
+    }
   } else if (/(ου|ῳ)$/.test(f)) {
     // the genitive in -ου and the dative in -ῳ of a masculine in -ος (Ἁγγαίου, Ἁγγαίῳ), and of one in -ας after a consonant and an iota (Ἀζαρίου of Ἀζαρίας, Ἰωσίου, Σεδεκίου); the long ending's acute on a diphthong is the circumflex of the nominative
     const stem = f.endsWith('ου') ? f.slice(0, -2) : f.slice(0, -1);
