@@ -1,0 +1,34 @@
+ref	parsing	lemma	mark	confidence	note
+Mic.1:1#9	N-GSM	Μωρασθεί		0.80	
+Mic.1:6#9	N-ASF	φυτεία		0.80	
+Mic.1:10#16	N-ASM	κατάγελως		0.80	
+Mic.1:15#9	N-GSF	Ὀδολλάμ	unsure	0.50	model: unsure
+Mic.2:2#2	V-IAI-3P	ἐπιθυμέω		0.80	
+Mic.2:2#11	V-IAI-3P	διαρπάζω		0.80	
+Mic.2:3#18	V-AAS-2P	αἴρω		0.80	
+Mic.2:6#4	CONJ-N	μηδέ		0.80	
+Mic.2:7#21	P-GSM	αὐτός		0.80	
+Mic.2:9#4	V-FPI-3P	ἀπορρίπτω		0.80	
+Mic.2:9#8	N-GSF	τρυφή		0.80	
+Mic.2:12#14	P-ASN	αὐτός		0.80	
+Mic.3:3#17	T-APN	ὁ		0.80	
+Mic.3:4#7	V-FDI-3S	εἰσακούω		0.80	
+Mic.3:7#14	P-GPM	αὐτός		0.80	
+Mic.4:7#9	V-RPP-ASF	ἀπωθέω		0.80	
+Mic.4:13#9	N-APN	κέρας		0.80	
+Mic.5:7#6	N-GSM	Ἰακώβ		0.80	
+Mic.5:8#10	A-DSN	μέσος		0.80	
+Mic.5:8#22	N-NSM	σκύμνος		0.80	
+Mic.5:10#8	V-FAI-1S	ἐξολεθρεύω		0.80	
+Mic.5:15#13	R-GPN	ὅς, ἥ		0.80	
+Mic.6:3#14	V-AOM-2S	ἀποκρίνω		0.80	
+Mic.6:9#13	N-VSF	φυλή		0.80	
+Mic.7:1#16	N-GSM	βότρυς		0.80	
+Mic.7:2#16	V-PMI-3P	δικάζω	unsure	0.50	model: unsure
+Mic.7:8#8	V-RAI-1S	πίπτω		0.80	
+Mic.7:8#10	V-FMI-1S	ἀνίστημι		0.80	
+Mic.7:10#21	V-FMI-3P	ἐποράω		0.80	
+Mic.7:12#5	V-FAI-3P	εἴκω		0.80	
+Mic.7:17#1	V-FAI-3P	λείχω		0.80	
+Mic.7:18#9	N-APF	ἀσέβεια		0.80	
+Mic.7:18#23	N-NSM	θελητής		0.80	

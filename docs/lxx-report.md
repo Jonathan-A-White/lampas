@@ -57,7 +57,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Amos (Amo) | 3,200 | 66.6% | 5.7% | 4.5% | 23.3% | 0 | 1.7% | 0.3 | 2.7% of 37 | 46 / 5 / 3 | all | SHIPPABLE |
 | Obadiah (Oba) | 456 | 64.0% | 3.1% | 4.6% | 28.3% | 0 | 2.0% | 0.0 | 0.0% of 6 | 6 / 1 / 2 | all | SHIPPABLE |
 | Jonah (Jon) | 1,080 | 73.2% | 3.1% | 5.0% | 18.7% | 0 | 0.3% | 0.0 | — | 2 / 0 / 1 | all | SHIPPABLE |
-| Micah (Mic) | 2,342 | 63.5% | 4.9% | 3.9% | 27.8% | 0 | 2.0% | 0.4 | — | 35 / 8 / 3 | all | SHIPPABLE |
+| Micah (Mic) | 2,342 | 63.5% | 4.9% | 3.9% | 27.8% | 0 | 2.0% | 0.4 | 6.1% of 33 | 35 / 8 / 3 | all | SHIPPABLE |
 | Nahum (Nah) | 931 | 60.6% | 7.8% | 4.6% | 0.0% | 251 | 0.0% | 1.1 | — | 0 / 0 / 0 | none | NOT: pending: 251 |
 | Habakkuk (Hab) | 1,090 | 59.9% | 6.6% | 3.7% | 0.0% | 325 | 0.0% | 1.8 | — | 0 / 0 / 0 | none | NOT: pending: 325 |
 | Zephaniah (Zep) | 1,223 | 66.6% | 5.0% | 5.6% | 0.0% | 279 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 279 |
