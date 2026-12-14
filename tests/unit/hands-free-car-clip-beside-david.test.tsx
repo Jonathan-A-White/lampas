@@ -1,0 +1,224 @@
+// tests/unit/hands-free-car-clip-beside-david.test.tsx — mw-fnvjof.17.445, found by mw-fnvjof.17.443. A one-letter Greek word's CLIP (a phone with no Greek voice: playLoneLetter) is played by
+// ClipPlayer's own audio element beside David, another player on the phone's audio. Like the phone's voice for a word (mw-fnvjof.17.443) it may be silent on the car's hands-free input while the wake's
+// microphone is open, so on the car's input the clip is played only once the wake has let go of the microphone and David's element is let go. Same fakes as hands-free-car-word-beside-david.test.tsx.
+// The phone is voice-kit's honest microphone with named inputs (stubPhoneInputs), the wake the kit's fake fed by that stream (hearStreams), the audio element and the media session tests/support's honest fakes.
+import 'fake-indexeddb/auto';
+import { act, cleanup, render, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { forgetTimings, loadBookTimings } from '../../src/data/audioTimings';
+import { forgetChapters, loadChapter, type Chapter } from '../../src/data/chapter';
+import { db } from '../../src/data/db';
+import { clearBus } from '../../src/events/bus';
+import { HandsFreeGate } from '../../src/handsFree/HandsFreeGate';
+import { handsFreeSeam, resetHandsFree } from '../../src/handsFree/session';
+import { setHandsFree } from '../../src/handsFree/switch';
+import { setConnectionForTests } from '../../src/speech/connection';
+import { speak, speakWord } from '../../src/speech/greek';
+import { resetMediaSession } from '../../src/speech/mediaSession';
+import { getReading, pauseReading, planOf, startReading, stopReading, type PlanVerse } from '../../src/speech/readAloud';
+import { recordingElement, resetRecordedVoice, setBibleVoice } from '../../src/speech/recordedVoice';
+import { decideVoice, forgetVoiceNotices } from '../../src/speech/voiceDecision';
+import { stubAudio, type FakeAudio } from '../support/fake-audio';
+import { stubChapterFetch } from '../support/chapter-fetch';
+import { stubMediaSession, unstubMediaSession, type FakeMediaSession } from '../support/fake-media-session';
+import { stubPhoneInputs, type PhoneInput, type PhoneInputs } from '../support/fake-mic';
+import { stubRecognizer } from '../support/fake-recognizer';
+import { ENGLISH_VOICE, HEBREW_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
+import { hearStreams, serveWakeModel, stubWake, type WakeFake } from '../support/fake-wake';
+import { ASYNC_WAIT_MS } from '../support/timeouts';
+
+const timeout = ASYNC_WAIT_MS;
+const CLIP_RATE = 16_000;
+const EACH = 10;
+
+const CAR: PhoneInput[] = [
+  { deviceId: 'default', label: 'Default', groupId: 'phone-route', silent: true },
+  { deviceId: 'car-hf', label: 'Car kit (hands-free)', groupId: 'car' },
+  { deviceId: 'phone-mic', label: 'Phone microphone', groupId: 'phone' },
+];
+const NO_CAR: PhoneInput[] = [
+  { deviceId: 'default', label: 'Default', groupId: 'phone' },
+  { deviceId: 'phone-mic', label: 'Phone microphone', groupId: 'phone' },
+];
+
+let wake: WakeFake;
+let synth: FakeSynth;
+let audio: FakeAudio;
+let session: FakeMediaSession;
+let phone: PhoneInputs | null = null;
+let neh7: Chapter;
+/** The wake's microphone, David's element and the lock screen's session as each utterance was handed to the engine. */
+interface AtSpeak {
+  text: string;
+  micOpen: boolean;
+  elementPlaying: boolean;
+  src: string | null;
+  session: string;
+}
+let atSpeak: AtSpeak[] = [];
+interface AtClip {
+  path: string;
+  micOpen: boolean;
+  src: string | null;
+  session: string;
+}
+/** The wake's microphone, David's element and the lock screen's session as each CLIP (not David's recording) was played. */
+let atClip: AtClip[] = [];
+
+const stamps = (verses: Chapter['verses']): [number, number, number][] => verses.map((v, i) => [v.n, 5 + i * EACH, 5 + (i + 1) * EACH]);
+const plain = (chapter: Chapter): PlanVerse[] => planOf(chapter.verses, 'english', null, 'hbo');
+
+/** David has Nehemiah 7 only; everything else is the chapters' own fetch, and the wake model. */
+function stubDavidsNeh7(): void {
+  stubChapterFetch();
+  const chapters = globalThis.fetch;
+  vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.endsWith('/msb-david/index.json')) return Promise.resolve(Response.json({ v: 1, edition: 'msb-david', voice: 'David', books: { neh: [7] } }));
+    if (url.endsWith('/msb-david/neh.json'))
+      return Promise.resolve(
+        Response.json({ v: 1, edition: 'msb-david', book: 'neh', chapters: { 7: { audio: 'https://example.test/neh-7.mp3', duration: 5 + neh7.verses.length * EACH, verses: stamps(neh7.verses) } } }),
+      );
+    return chapters(input, init);
+  });
+  serveWakeModel();
+}
+
+beforeEach(async () => {
+  cleanup();
+  stopReading();
+  resetHandsFree();
+  clearBus();
+  window.localStorage.clear();
+  forgetVoiceNotices();
+  forgetTimings();
+  forgetChapters();
+  resetRecordedVoice();
+  wake = stubWake({ label: 'Default' });
+  hearStreams(wake, CLIP_RATE);
+  handsFreeSeam.quietMs = 300;
+  stubRecognizer();
+  synth = stubSpeech([ENGLISH_VOICE, HEBREW_VOICE]);
+  audio = stubAudio();
+  resetMediaSession();
+  session = stubMediaSession();
+  setConnectionForTests({ type: 'wifi' });
+  stubChapterFetch();
+  neh7 = await loadChapter('neh', 7);
+  stubDavidsNeh7();
+  Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => ({ addEventListener: () => {}, release: async () => {} }) } });
+  vi.spyOn(console, 'info').mockImplementation(() => undefined);
+  atSpeak = [];
+  const speak = synth.honest.synth.speak.bind(synth.honest.synth);
+  synth.honest.synth.speak = (u) => {
+    const el = recordingElement();
+    atSpeak.push({ text: u.text, micOpen: wake.listening, elementPlaying: el !== null && audio.playing() === el, src: el?.getAttribute('src') ?? null, session: session.playbackState });
+    speak(u);
+  };
+  atClip = [];
+  audio.onPlay = (path) => {
+    if (path.includes('neh-7')) return;
+    const el = recordingElement();
+    atClip.push({ path, micOpen: wake.listening, src: el?.getAttribute('src') ?? null, session: session.playbackState });
+  };
+  await db.open();
+  await db.settings.clear();
+});
+
+afterEach(() => {
+  cleanup();
+  stopReading();
+  resetHandsFree();
+  delete handsFreeSeam.quietMs;
+  wake.uninstall();
+  phone?.uninstall();
+  phone = null;
+  setConnectionForTests(undefined);
+  resetRecordedVoice();
+  resetMediaSession();
+  unstubMediaSession();
+  forgetTimings();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+/** Hands-free is On with these inputs and the wake has settled on `label`. */
+async function handsFreeOn(inputs: PhoneInput[], label: string): Promise<void> {
+  phone = stubPhoneInputs(inputs);
+  render(<HandsFreeGate />);
+  await act(async () => {
+    await setHandsFree(true);
+  });
+  await waitFor(() => expect(wake.listening).toBe(true));
+  await waitFor(() => expect(phone?.openLabels()).toEqual([label]));
+}
+
+/** David reads Nehemiah 7 (the wake listening all through), is at verse 2's second `at`, and is PAUSED there. */
+async function davidPausedAt(at: number): Promise<void> {
+  setBibleVoice('msb-david');
+  await loadBookTimings('neh');
+  const say = decideVoice('neh', neh7, plain(neh7), true);
+  expect(say.recorded).toBeDefined();
+  startReading({ chapter: 7, plan: plain(neh7), from: 1, continuous: true, book: 'neh', span: 'book', recorded: say.recorded });
+  audio.advanceTo(at);
+  expect(getReading().recorded).toBe(true);
+  pauseReading();
+  expect(getReading().status).toBe('paused');
+  expect(wake.listening).toBe(true);
+  atSpeak = [];
+}
+
+/** Every clip found the wake's microphone shut, David's element let go (no src) and the lock screen's session not 'playing'. */
+function expectLetGoAtEveryClip(): void {
+  expect(atClip.length).toBeGreaterThan(0);
+  for (const at of atClip) {
+    expect(at, `at "${at.path}"`).toMatchObject({ micOpen: false, src: null });
+    expect(at.session).not.toBe('playing');
+  }
+}
+
+describe("a one-letter word's clip beside a PAUSED David reading, on the car's Bluetooth", () => {
+  it("is played with the car's microphone shut and David's element let go, and the wake listens again after it", async () => {
+    await handsFreeOn(CAR, 'Car kit (hands-free)');
+    await davidPausedAt(5 + EACH + 3);
+    act(() => {
+      speakWord('ὁ', 'greek');
+    });
+    await vi.waitFor(() => expect(atClip.length).toBeGreaterThan(0), { timeout });
+    expectLetGoAtEveryClip();
+    expect(phone?.openLabels()).toEqual([]);
+    // the clip is over: the wake is heard again, and the reading is still David's, paused
+    act(() => audio.end());
+    await waitFor(() => expect(wake.listening).toBe(true), { timeout });
+    expect(getReading()).toMatchObject({ status: 'paused', recorded: true });
+  });
+
+  it('a speaker (speak) plays its clip the same way', async () => {
+    await handsFreeOn(CAR, 'Car kit (hands-free)');
+    await davidPausedAt(5 + EACH + 3);
+    act(() => void speak('ὁ', 'speaker:ὁ', 'greek'));
+    await vi.waitFor(() => expect(atClip.length).toBeGreaterThan(0), { timeout });
+    expectLetGoAtEveryClip();
+  });
+
+  it('a phrase with a one-letter word in it plays each clip the same way', async () => {
+    await handsFreeOn(CAR, 'Car kit (hands-free)');
+    await davidPausedAt(5 + EACH + 3);
+    act(() => {
+      speakWord('ὁ λόγος', 'greek');
+    });
+    await vi.waitFor(() => expect(atClip.length).toBeGreaterThan(0), { timeout });
+    expectLetGoAtEveryClip();
+  });
+
+  it("on the phone's own microphone the clip plays at once, with the wake listening", async () => {
+    await handsFreeOn(NO_CAR, 'Default');
+    await davidPausedAt(5 + EACH + 3);
+    act(() => {
+      speakWord('ὁ', 'greek');
+    });
+    expect(atClip.length).toBeGreaterThan(0);
+    for (const at of atClip) expect(at).toMatchObject({ micOpen: true, src: null });
+    expect(wake.listening).toBe(true);
+  });
+});

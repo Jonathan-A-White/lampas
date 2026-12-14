@@ -79,6 +79,8 @@ heard beside an element that still had its src and a microphone open on the car.
 `recordedVoice.ts`: src off, the second kept; the lock screen's session off while the word is said) and Resume (or the Listen's own) puts the src back at that second. On the car's
 microphone the word is handed to the engine only once the wake has let go of it (`setWordGate` in `greek.ts`, taken by `session.ts`, `wordOnCar`); the wake listens again when the word is said.
 On the phone's own microphone the word is said at once. `tests/unit/hands-free-car-word-beside-david.test.tsx` holds it.
+A one-letter word's clip (`playLoneLetter` in `greek.ts`, a phone with no Greek voice) is the same: it waits at the same gate, and `wordOnCar` counts `besideNow()` so the microphone stays
+shut while it plays (mw-fnvjof.17.445). `tests/unit/hands-free-car-clip-beside-david.test.tsx` holds it.
 
 ## The recorded voice
 
