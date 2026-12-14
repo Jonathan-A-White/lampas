@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.620
+_2026-12-14_
+- Fixed: a one-letter Greek word's sound, tapped while a recorded reading is paused in the car, is now played with the car's microphone shut so it is not lost.
+- Fixed: In the Septuagint, English words at the start or end of a verse in Joshua, Amos, Numbers and one Psalm now open the Greek word they translate, not a neighbouring verse's.
+
 ## 0.7.617
 _2026-12-13_
 - New: The Septuagint's Hosea chapters 10 to 14 now have their word-by-word grammar, so all of Hosea can be read with it.

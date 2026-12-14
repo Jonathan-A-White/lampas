@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.620",
+    "date": "2026-12-14",
+    "story": "mw-fnvjof.17.445",
+    "kind": "fixed",
+    "text": "a one-letter Greek word's sound, tapped while a recorded reading is paused in the car, is now played with the car's microphone shut so it is not lost."
+  },
+  {
+    "version": "0.7.620",
+    "date": "2026-12-14",
+    "story": "mw-u2w5klk.853",
+    "kind": "fixed",
+    "text": "In the Septuagint, English words at the start or end of a verse in Joshua, Amos, Numbers and one Psalm now open the Greek word they translate, not a neighbouring verse's."
+  },
+  {
     "version": "0.7.617",
     "date": "2026-12-13",
     "story": "mw-u2w5klk.239",
