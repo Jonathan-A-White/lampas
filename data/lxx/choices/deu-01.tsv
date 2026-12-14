@@ -106,7 +106,7 @@ Deu.1:23#3	PREP	ἐναντίον		0.80
 Deu.1:23#5	T-NSN	ὁ		0.80	
 Deu.1:23#6	N-NSN	ῥῆμα		0.80	
 Deu.1:23#8	V-2AAI-1S	λαμβάνω		0.80	
-Deu.1:23#11	A-NUI	δώδεκα	guess	0.40	guess: the model chose outside the candidates
+Deu.1:23#11	A-NUI	δώδεκα		0.80	
 Deu.1:24#2	V-2APP-NPM	ἐπιστρέφω		0.80	
 Deu.1:24#5	T-ASN	ὁ		0.80	
 Deu.1:24#6	N-ASN	ὄρος		0.80	

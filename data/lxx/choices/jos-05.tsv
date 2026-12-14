@@ -24,7 +24,7 @@ Jos.21:4#23	N-GSM	Συμεών		0.80
 Jos.21:4#27	N-GSM	Βενιαμίν		0.80	
 Jos.21:4#28	ADV	κληρωτί		0.80	
 Jos.21:4#29	N-NPF	πόλις	unsure	0.50	model: unsure
-Jos.21:4#30	A-NUI	τρισκαίδεκα	guess	0.40	guess: the model answered with no candidates
+Jos.21:4#30	A-NUI	τρισκαίδεκα		0.80	
 Jos.21:5#4	N-GSM	Καάθ		0.80	
 Jos.21:5#5	T-DPM	ὁ		0.80	
 Jos.21:5#6	V-RPP-DPM	καταλείπω	guess	0.40	guess: the model answered with no candidates

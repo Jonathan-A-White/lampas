@@ -150,7 +150,7 @@ Exo.30:23#6	N-ASN	ἄνθος	unsure	0.50	model: unsure
 Exo.30:23#14	T-ASN	ὁ		0.80	
 Exo.30:23#15	A-ASN	ἥμισυς		0.80	
 Exo.30:23#16	D-GSN	οὗτος		0.80	
-Exo.30:23#17	A-APM	διακόσιοι	guess	0.40	guess: the model answered with no candidates
+Exo.30:23#17	A-APM	διακόσιοι		0.80	
 Exo.30:24#5	T-GSN	ὁ		0.80	
 Exo.30:24#6	A-GSN	ἅγιος		0.80	
 Exo.30:24#8	N-ASN	ἔλαιον		0.80	

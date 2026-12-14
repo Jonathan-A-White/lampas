@@ -492,7 +492,7 @@ Num.17:6#17	T-DSM	ὁ		0.80
 Num.17:6#18	A-DSM	εἷς		0.80	
 Num.17:6#24	N-GPF	πατριά		0.80	
 Num.17:6#25	P-GPM	αὐτός		0.80	
-Num.17:6#26	A-NUI	δώδεκα	guess	0.40	guess: the model chose outside the candidates
+Num.17:6#26	A-NUI	δώδεκα		0.80	
 Num.17:6#31	N-GSM	Ἀαρών		0.80	
 Num.17:6#33	A-ASN	μέσος		0.80	
 Num.17:6#34	T-GPF	ὁ		0.80	

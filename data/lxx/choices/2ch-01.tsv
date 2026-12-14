@@ -142,7 +142,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.2:6#31	PREP	κατέναντι		0.80	
 2Ch.2:6#32	P-GSM	αὐτός		0.80	
 2Ch.2:7#6	A-ASM	σοφός		0.80	
-2Ch.2:7#8	V-RAP-ASM	εἴδω	guess	0.40	guess: the model chose outside the candidates
+2Ch.2:7#8	V-RAP-ASM	εἴδω		0.80	
 2Ch.2:7#28	N-DSF	πορφύρα		0.80	
 2Ch.2:7#31	T-DSN	ὁ		0.80	
 2Ch.2:7#32	A-DSN	κόκκινος		0.80	
@@ -192,12 +192,12 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.2:12#23	V-PNP-ASM	ἐπίσταμαι		0.80	
 2Ch.2:12#36	P-GSM	αὐτός		0.80	
 2Ch.2:13#6	A-ASM	σοφός		0.80	
-2Ch.2:13#8	V-RAP-ASM	εἴδω	guess	0.40	guess: the model chose outside the candidates
+2Ch.2:13#8	V-RAP-ASM	εἴδω		0.80	
 2Ch.2:14#3	P-GSM	αὐτός		0.80	
 2Ch.2:14#6	N-GSM	Δάν		0.80	
 2Ch.2:14#10	P-GSM	αὐτός		0.80	
 2Ch.2:14#12	N-NSM	Τύριος		0.80	
-2Ch.2:14#13	V-RAP-ASM	εἴδω	guess	0.40	guess: the model chose outside the candidates
+2Ch.2:14#13	V-RAP-ASM	εἴδω		0.80	
 2Ch.2:14#29	N-DPN	ξύλον		0.80	
 2Ch.2:14#34	N-DSF	πορφύρα		0.80	
 2Ch.2:14#37	T-DSF	ὁ		0.80	

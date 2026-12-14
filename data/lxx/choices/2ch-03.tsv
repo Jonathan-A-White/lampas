@@ -533,7 +533,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.14:14#21	A-NPN	πολύς		0.80	
 2Ch.14:14#22	N-NPN	σκῦλον		0.80	
 2Ch.14:14#24	P-DPM	αὐτός		0.80	
-2Ch.14:15#6	N-APM	Ἀμαζονεύς	guess	0.40	guess: the model chose outside the candidates
+2Ch.14:15#6	N-APM	Ἀμαζονεύς		0.80	
 2Ch.14:15#7	V-AAI-3P	ἐκκόπτω		0.80	
 2Ch.14:15#9	V-2AAI-3P	λαμβάνω		0.80	
 2Ch.14:15#10	N-APN	πρόβατον		0.80	

@@ -166,7 +166,7 @@ Amo.2:9#21	N-NSF	δρῦς		0.80
 Amo.2:9#26	P-GSM	αὐτός		0.80	
 Amo.2:9#31	P-GSM	αὐτός		0.80	
 Amo.2:10#9	V-2AAI-1S	περιάγω		0.80	
-Amo.2:10#14	A-NUI	τεσσαράκοντα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Amo.2:10#14	A-NUI	τεσσαράκοντα		0.80	
 Amo.2:10#15	N-APN	ἔτος		0.80	
 Amo.2:10#20	T-GPM	ὁ		0.80	
 Amo.2:10#21	A-GPM	Ἀμορραῖος		0.80	
@@ -435,7 +435,7 @@ Amo.5:24#5	N-NSN	κρίμα		0.80
 Amo.5:24#10	A-NSM	ἄβατος		0.80	
 Amo.5:25#2	N-APN	σφάγιον		0.80	
 Amo.5:25#4	N-APF	θυσία		0.80	
-Amo.5:25#10	A-NUI	τεσσαράκοντα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Amo.5:25#10	A-NUI	τεσσαράκοντα		0.80	
 Amo.5:25#11	N-APN	ἔτος		0.80	
 Amo.5:25#12	N-VSM	οἶκος		0.80	
 Amo.5:25#13	N-GSM	Ἰσραήλ		0.80	

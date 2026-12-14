@@ -338,7 +338,7 @@ Num.29:13#2	V-FAI-2P	προσάγω		0.80
 Num.29:13#3	N-APN	ὁλοκαύτωμα		0.80	
 Num.29:13#4	N-APN	κάρπωμα		0.80	
 Num.29:13#16	A-APM	τρεῖς, τρία		0.80	
-Num.29:13#23	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Num.29:13#23	A-APM	δεκατέσσαρες		0.80	
 Num.29:14#3	P-GPM	αὐτός		0.80	
 Num.29:14#4	N-NSF	σεμίδαλις		0.80	
 Num.29:14#5	V-RPP-NSF	ἀνά-ποιέω		0.80	
@@ -348,16 +348,16 @@ Num.29:14#15	A-NUI	τρισκαίδεκα		0.80
 Num.29:14#19	A-APN	δέκατος		0.80	
 Num.29:15#1	A-ASN	δέκατος		0.80	
 Num.29:15#2	A-ASN	δέκατος		0.80	
-Num.29:15#9	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Num.29:15#9	A-APM	δεκατέσσαρες		0.80	
 Num.29:16#4	N-GPF	αἴξ		0.80	
 Num.29:16#7	N-GSF	ἁμαρτία		0.80	
 Num.29:16#8	PREP	πλήν		0.80	
 Num.29:16#13	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:16#16	P-GPM	αὐτός		0.80	
 Num.29:16#20	P-GPM	αὐτός		0.80	
-Num.29:17#7	A-NUI	δώδεκα	guess	0.40	guess: the model chose outside the candidates
+Num.29:17#7	A-NUI	δώδεκα		0.80	
 Num.29:17#9	A-NUI	δύο		0.80	
-Num.29:17#12	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Num.29:17#12	A-APM	δεκατέσσαρες		0.80	
 Num.29:18#3	P-GPM	αὐτός		0.80	
 Num.29:18#7	P-GPM	αὐτός		0.80	
 Num.29:18#18	P-GPM	αὐτός		0.80	
@@ -368,7 +368,7 @@ Num.29:19#8	PREP	πλήν		0.80
 Num.29:19#13	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:19#16	P-GPM	αὐτός		0.80	
 Num.29:19#20	P-GPM	αὐτός		0.80	
-Num.29:20#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Num.29:20#11	A-APM	δεκατέσσαρες		0.80	
 Num.29:21#3	P-GPM	αὐτός		0.80	
 Num.29:21#7	P-GPM	αὐτός		0.80	
 Num.29:21#18	P-GPM	αὐτός		0.80	
@@ -379,7 +379,7 @@ Num.29:22#8	PREP	πλήν		0.80
 Num.29:22#13	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:22#16	P-GPM	αὐτός		0.80	
 Num.29:22#20	P-GPM	αὐτός		0.80	
-Num.29:23#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Num.29:23#11	A-APM	δεκατέσσαρες		0.80	
 Num.29:24#3	P-GPM	αὐτός		0.80	
 Num.29:24#7	P-GPM	αὐτός		0.80	
 Num.29:24#18	P-GPM	αὐτός		0.80	
@@ -391,7 +391,7 @@ Num.29:25#13	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:25#16	P-GPM	αὐτός		0.80	
 Num.29:25#20	P-GPM	αὐτός		0.80	
 Num.29:26#8	A-NUI	δύο		0.80	
-Num.29:26#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Num.29:26#11	A-APM	δεκατέσσαρες		0.80	
 Num.29:27#3	P-GPM	αὐτός		0.80	
 Num.29:27#7	P-GPM	αὐτός		0.80	
 Num.29:27#18	P-GPM	αὐτός		0.80	
@@ -413,7 +413,7 @@ Num.29:31#8	PREP	πλήν		0.80
 Num.29:31#13	A-GSN	πᾶς	unsure	0.50	model: unsure
 Num.29:31#16	P-GPM	αὐτός		0.80	
 Num.29:31#20	P-GPM	αὐτός		0.80	
-Num.29:32#11	A-APM	δεκατέσσαρες	guess	0.40	guess: the model chose outside the candidates
+Num.29:32#11	A-APM	δεκατέσσαρες		0.80	
 Num.29:33#3	P-GPM	αὐτός		0.80	
 Num.29:33#7	P-GPM	αὐτός		0.80	
 Num.29:33#18	P-GPM	αὐτός		0.80	

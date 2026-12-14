@@ -40,7 +40,7 @@ Neh.7:6#23	N-ASF	Ἰουδά		0.80
 Neh.7:6#28	P-GSM	αὐτός		0.80	
 Neh.7:7#2	N-GSM	Ζοροβάβελ		0.80	
 Neh.7:7#4	N-GSM	Ἰησοῦς		0.80	
-Neh.7:7#6	N-GSM	Νεεμίας	guess	0.40	guess: the model chose outside the candidates
+Neh.7:7#6	N-GSM	Νεεμίας		0.80	
 Neh.7:7#7	N-NSM	Ἀζαριά	unsure	0.50	model: unsure
 Neh.7:7#8	N-NSM	Νααμιά	unsure	0.50	model: unsure
 Neh.7:7#9	N-NSM	Ναεμάνει	guess	0.40	guess: the model answered with no candidates

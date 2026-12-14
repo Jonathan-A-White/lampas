@@ -278,7 +278,7 @@ Est.2:11#13	V-PAP-NSM	ἐπισκοπέω		0.80
 Est.2:11#14	I-NSN	τίς		0.80	
 Est.2:11#15	N-DSF	Ἐσθήρ	unsure	0.50	model: unsure
 Est.2:12#10	CONJ	ὅταν		0.80	
-Est.2:12#13	A-NUI	δώδεκα	guess	0.40	guess: the model chose outside the candidates
+Est.2:12#13	A-NUI	δώδεκα		0.80	
 Est.2:12#16	V-PPI-3P	ἀναπληρόω		0.80	
 Est.2:12#23	V-PPP-NPF	ἀλείφω		0.80	
 Est.2:13#8	R-DSM	ὅς, ἥ		0.80	
