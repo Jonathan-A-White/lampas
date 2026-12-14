@@ -338,6 +338,7 @@ describe('a comparative or a superlative is offered under its positive and under
       'G8993\tG8993 =\tG8993\tπυρίκαυστος\tpurikaustos\tG:N-M\tscorched\tor -καυτος, <b>burnt in fire </b>, (Iliad by Homer) (ML)',
       'G0164\tG0164 =\tG0164\tαἰχμάλωτος\taichmalōtos\tG:N-M\tcaptive\t<b>αἰχμάλωτος</b>, -ον <BR /> (αἰχμή, <b>a spear</b>), <BR /><b>captive</b>: <ref=\'Luk.4.18\'>Luk.4:18</ref> (LXX).†<BR /> (AS)',
       'G3061\tG3061 =\tG3061\tλοιμός\tloimos\tG:N-M\tpestilence\t <b>λοιμός</b>, -οῦ, ὁ <BR /> <b>pestilence</b>: pl., Luk.21:11; of persons, <b>a pest</b>',
+      'G3016\tG3016 =\tG3016\tλεπτός\tleptos\tG:N-N\tcoin\t <b>λεπτός</b>, -ή, -όν<BR /> (λέπω, to peel), <BR />__2. <b>fine, thin, small, light</b>; hence, in late Gk., as subst. τὸ λ., <b>a small coin </b>',
     ].join('\n'),
   );
   const noun = (form: string): string[] => {
@@ -364,6 +365,12 @@ describe('a comparative or a superlative is offered under its positive and under
   it('reads λοιμήν, a pest said of a daughter, as λοιμός A-ASF: 1Sa.1:16#8 (mw-u2w5klk.735)', () => {
     has(noun('λοιμήν'), 'λοιμός A-ASF');
     has(noun('λοιμοί'), 'λοιμός A-NPM');
+  });
+
+  it('reads λεπτός, TBESG heads it only as a noun (G:N-N, the coin), as the adjective of three endings: Lev.13:30#20 λεπτή is A-NSF, a thin patch of the skin (mw-u2w5klk.770)', () => {
+    has(noun('λεπτή'), 'λεπτός A-NSF', 'λεπτός A-VSF');
+    has(noun('λεπτόν'), 'λεπτός A-NSN', 'λεπτός A-ASM');
+    has(noun('λεπταί'), 'λεπτός A-NPF');
   });
 
   it('takes the place of a reading only Morpheus\'s cache has, so a host with no cache offers it too: Isa.1:7#8 πυρίκαυστοι A-NPF (mw-u2w5klk.735)', () => {

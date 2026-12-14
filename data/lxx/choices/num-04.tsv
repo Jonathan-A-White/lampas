@@ -105,7 +105,7 @@ Num.10:29#34	A-APN	καλός		0.80
 Num.10:29#36	N-GSM	Ἰσραήλ		0.80	
 Num.10:31#4	V-2AAS-2S	ἐγκαταλείπω		0.80	
 Num.10:31#6	R-GSN	ὅς, ἥ		0.80	
-Num.10:32#4	V-AOS-2S	πορεύω		0.80	
+Num.10:32#4	V-AOS-2S	πορεύομαι		0.80	
 Num.10:32#9	T-NPN	ὁ		0.80	
 Num.10:32#10	A-NPN	ἀγαθός		0.80	
 Num.10:32#11	D-NPN	ἐκεῖνος		0.80	
@@ -370,7 +370,7 @@ Num.12:11#9	V-2AAS-3S	συνεπιτίθημι		0.80
 Num.12:11#13	V-AAI-1P	ἀγνοέω		0.80	
 Num.12:12#4	A-NSN	ἴσος	unsure	0.50	model: unsure
 Num.12:12#7	N-NSN	ἔκτρωμα		0.80	
-Num.12:12#8	V-PNP-NSN	ἐκπορεύω		0.80	
+Num.12:12#8	V-PNP-NSN	ἐκπορεύομαι		0.80	
 Num.12:12#13	T-ASN	ὁ		0.80	
 Num.12:12#14	A-ASN	ἥμισυς		0.80	
 Num.12:13#11	V-ADM-2S	ἰάομαι		0.80	
@@ -473,7 +473,7 @@ Num.13:21#30	N-GSF	σταφυλή		0.80
 Num.13:22#3	V-ADI-3P	κατά-σκέπτομαι	unsure	0.50	model: unsure
 Num.13:22#9	N-GSM	Σείν		0.80	
 Num.13:22#11	N-GSF	Ῥαάβ	unsure	0.50	model: unsure
-Num.13:22#12	V-PNP-GPM	εἰσπορεύω		0.80	
+Num.13:22#12	V-PNP-GPM	εἰσπορεύομαι		0.80	
 Num.13:22#13	N-ASM	Ἑφαάθ	unsure	0.50	model: unsure
 Num.13:23#7	V-2AAI-3P	ἔρχομαι		0.80	
 Num.13:23#9	N-GSF	Χεβρών		0.80	
@@ -715,7 +715,7 @@ Num.14:38#6	N-NSM	Χαλέβ		0.80
 Num.14:38#8	N-GSM	Ἰεφοννή		0.80	
 Num.14:38#13	D-GPM	ἐκεῖνος		0.80	
 Num.14:38#14	T-GPM	ὁ		0.80	
-Num.14:38#15	V-RPP-GPM	πορεύω	unsure	0.50	model: unsure
+Num.14:38#15	V-RPP-GPM	πορεύομαι	unsure	0.50	model: unsure
 Num.14:38#16	V-ADN	κατασκέπτομαι		0.80	
 Num.14:39#4	T-APN	ὁ		0.80	
 Num.14:39#5	N-APN	ῥῆμα		0.80	

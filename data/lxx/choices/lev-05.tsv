@@ -204,7 +204,7 @@ Lev.16:1#17	N-ASN	πῦρ		0.80
 Lev.16:1#18	A-ASN	ἀλλότριος		0.80	
 Lev.16:2#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Lev.16:2#8	N-ASM	Ἀαρών		0.80	
-Lev.16:2#14	V-PNM-3S	εἰσπορεύω	unsure	0.50	model: unsure
+Lev.16:2#14	V-PNM-3S	εἰσπορεύομαι	unsure	0.50	model: unsure
 Lev.16:2#18	T-ASN	ὁ		0.80	
 Lev.16:2#19	A-ASN	ἅγιος		0.80	
 Lev.16:2#20	A-ASN-C	ἐσωτέρω		0.80	
@@ -319,7 +319,7 @@ Lev.16:16#20	P-GPM	αὐτός		0.80
 Lev.16:16#31	P-DPM	αὐτός		0.80	
 Lev.16:16#33	A-DSN	μέσος		0.80	
 Lev.16:16#36	P-GPM	αὐτός		0.80	
-Lev.16:17#11	V-PNP-GSM	εἰσπορεύω		0.80	
+Lev.16:17#11	V-PNP-GSM	εἰσπορεύομαι		0.80	
 Lev.16:17#12	P-GSM	αὐτός		0.80	
 Lev.16:17#13	V-ADN	ἐξιλάσκομαι	unsure	0.50	model: unsure
 Lev.16:17#15	T-DSN	ὁ		0.80	
@@ -358,7 +358,7 @@ Lev.16:22#9	P-GPM	αὐτός		0.80
 Lev.16:23#3	N-NSM	Ἀαρών		0.80	
 Lev.16:23#10	V-FMI-3S	ἐκδύω		0.80	
 Lev.16:23#16	V-LAI-3S	ἐνδύω	guess	0.40	guess: the model answered with no candidates
-Lev.16:23#17	V-PNP-GSM	εἰσπορεύω		0.80	
+Lev.16:23#17	V-PNP-GSM	εἰσπορεύομαι		0.80	
 Lev.16:23#18	P-GSM	αὐτός		0.80	
 Lev.16:23#20	T-ASN	ὁ		0.80	
 Lev.16:23#21	A-ASN	ἅγιος		0.80	

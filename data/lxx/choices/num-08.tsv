@@ -637,7 +637,7 @@ Num.31:23#1	A-NSN	πᾶς		0.80
 Num.31:23#2	N-NSN	πρᾶγμα		0.80	
 Num.31:23#16	A-NPN	πᾶς		0.80	
 Num.31:23#17	K-NPN	ὅσος		0.80	
-Num.31:23#20	V-PMS-3S	διαπορεύω	unsure	0.50	model: unsure
+Num.31:23#20	V-PMS-3S	διαπορεύομαι	unsure	0.50	model: unsure
 Num.31:24#2	V-FMI-2P	πλύνω		0.80	
 Num.31:24#3	T-APN	ὁ		0.80	
 Num.31:24#4	N-APN	ἱμάτιον		0.80	

@@ -86,7 +86,7 @@ Gen.7:15#11	A-NSN	θῆλυς	unsure	0.50	model: unsure
 Gen.7:15#16	R-DSN	ὅς, ἥ	unsure	0.50	model: unsure
 Gen.7:15#18	N-NSN	πνεῦμα		0.80	
 Gen.7:16#2	T-NPN	ὁ		0.80	
-Gen.7:16#3	V-PNP-NPN	εἰσπορεύω	unsure	0.50	model: unsure
+Gen.7:16#3	V-PNP-NPN	εἰσπορεύομαι	unsure	0.50	model: unsure
 Gen.7:16#4	A-NSN	ἄρρην, ἄρσην		0.80	
 Gen.7:16#6	A-NSN	θῆλυς		0.80	
 Gen.7:16#15	T-DSM	ὁ		0.80	
@@ -147,7 +147,7 @@ Gen.8:2#13	V-API-3S	συνέχω		0.80
 Gen.8:3#2	V-IAI-3S	ἐνδίδωμι		0.80	
 Gen.8:3#3	T-NSN	ὁ		0.80	
 Gen.8:3#4	N-NSN	ὕδωρ, ὕδατος		0.80	
-Gen.8:3#5	V-PNP-NSN	πορεύω		0.80	
+Gen.8:3#5	V-PNP-NSN	πορεύομαι		0.80	
 Gen.8:3#9	V-IAI-3S	ἐνδίδωμι		0.80	
 Gen.8:3#10	T-NSN	ὁ		0.80	
 Gen.8:3#11	N-NSN	ὕδωρ, ὕδατος		0.80	
@@ -160,7 +160,7 @@ Gen.8:4#17	T-APN	ὁ		0.80
 Gen.8:4#18	N-ASN	Ἀραράτ	unsure	0.50	model: unsure
 Gen.8:5#1	T-NSN	ὁ		0.80	
 Gen.8:5#3	N-NSN	ὕδωρ, ὕδατος		0.80	
-Gen.8:5#4	V-PNP-NSN	πορεύω		0.80	
+Gen.8:5#4	V-PNP-NSN	πορεύομαι		0.80	
 Gen.8:5#5	V-IPI-3S	ἐλαττονόω		0.80	
 Gen.8:5#8	A-GSM	δέκατος		0.80	
 Gen.8:6#5	N-APF	ἡμέρα		0.80	

@@ -63,7 +63,7 @@ Num.15:16#12	V-PNP-DSM	πρόσκειμαι		0.80
 Num.15:17#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Num.15:18#4	N-GSM	Ἰσραήλ		0.80	
 Num.15:18#10	T-DSN	ὁ		0.80	
-Num.15:18#11	V-PNN	εἰσπορεύω	unsure	0.50	model: unsure
+Num.15:18#11	V-PNN	εἰσπορεύομαι	unsure	0.50	model: unsure
 Num.15:18#19	V-PAI-1S	εἰσάγω		0.80	
 Num.15:19#3	CONJ	ὅταν		0.80	
 Num.15:19#11	V-FAI-2P	ἀφαιρέω		0.80	

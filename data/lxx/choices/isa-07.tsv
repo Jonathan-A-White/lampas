@@ -223,7 +223,7 @@ Isa.44:2#21	N-VSM	Ἰακώβ		0.80
 Isa.44:2#25	N-NSM	Ἰσραήλ	unsure	0.50	model: unsure
 Isa.44:3#4	N-ASN	ὕδωρ, ὕδατος		0.80	
 Isa.44:3#7	T-DPM	ὁ		0.80	
-Isa.44:3#8	V-PNP-DPM	πορεύω		0.80	
+Isa.44:3#8	V-PNP-DPM	πορεύομαι		0.80	
 Isa.44:3#10	A-DSF	ἄνυδρος	unsure	0.50	model: unsure
 Isa.44:3#11	V-FAI-1S	ἐπιτίθημι		0.80	
 Isa.44:3#12	T-ASN	ὁ		0.80	

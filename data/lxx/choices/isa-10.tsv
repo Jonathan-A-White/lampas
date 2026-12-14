@@ -169,7 +169,7 @@ Isa.65:1#17	R-NPM	ὅς, ἥ		0.80
 Isa.65:1#21	T-ASN	ὁ		0.80	
 Isa.65:1#22	N-ASN	ὄνομα		0.80	
 Isa.65:2#13	T-DPM	ὁ		0.80	
-Isa.65:2#14	V-PNP-DPM	πορεύω	unsure	0.50	model: unsure
+Isa.65:2#14	V-PNP-DPM	πορεύομαι	unsure	0.50	model: unsure
 Isa.65:2#19	PREP	ὀπίσω		0.80	
 Isa.65:2#22	P-GPM	αὐτός		0.80	
 Isa.65:3#7	PREP	ἐναντίον		0.80	

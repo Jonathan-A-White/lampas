@@ -254,7 +254,7 @@ Amo.3:15#15	N-NPM	οἶκος		0.80
 Amo.3:15#16	A-NPM	ἐλεφάντινος		0.80	
 Amo.3:15#20	N-NPM	οἶκος		0.80	
 Amo.4:1#5	N-VPF	δάμαλις		0.80	
-Amo.4:1#7	N-GSF	Βασανῖτις	guess	0.40	guess: the model answered with no candidates
+Amo.4:1#7	N-GSF	Βασανίτις	guess	0.40	guess: the model answered with no candidates
 Amo.4:1#19	N-APM	πένης	guess	0.40	guess: the model answered with no candidates
 Amo.4:1#24	P-GPF	αὐτός		0.80	
 Amo.4:1#25	V-2AAM-2P	ἐπιδίδωμι		0.80	
@@ -340,7 +340,7 @@ Amo.5:4#8	N-GSM	Ἰσραήλ		0.80
 Amo.5:5#3	V-PAM-2P	ἐκζητέω		0.80	
 Amo.5:5#4	N-ASF	Βαιθήλ		0.80	
 Amo.5:5#7	N-ASF	Γάλγαλα		0.80	
-Amo.5:5#9	V-PNM-2P	εἰσπορεύω	unsure	0.50	model: unsure
+Amo.5:5#9	V-PNM-2P	εἰσπορεύομαι	unsure	0.50	model: unsure
 Amo.5:5#12	T-ASN	ὁ		0.80	
 Amo.5:5#13	N-ASN	φρέαρ		0.80	
 Amo.5:5#17	V-PAM-2P	διαβαίνω		0.80	

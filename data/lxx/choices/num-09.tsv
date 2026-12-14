@@ -114,7 +114,7 @@ Num.32:24#4	P-DPM	αὐτός		0.80
 Num.32:24#5	N-APF	πόλις		0.80	
 Num.32:24#10	N-APF	ἔπαυλις		0.80	
 Num.32:24#15	T-NSN	ὁ	unsure	0.50	model: unsure
-Num.32:24#16	V-PNP-NSN	ἐκπορεύω	unsure	0.50	model: unsure
+Num.32:24#16	V-PNP-NSN	ἐκπορεύομαι	unsure	0.50	model: unsure
 Num.32:24#21	D-ASN	οὗτος		0.80	
 Num.32:25#5	N-GSM	Ῥουβήν		0.80	
 Num.32:25#9	N-GSM	Γάδ		0.80	
@@ -398,7 +398,7 @@ Num.33:47#7	V-2AAI-3P	παρεμβάλλω		0.80
 Num.33:47#9	T-APN	ὁ		0.80	
 Num.33:47#10	N-APN	ὄρος		0.80	
 Num.33:47#11	T-APN	ὁ		0.80	
-Num.33:47#12	N-ASN	Ἀβαρείμ	unsure	0.50	model: unsure
+Num.33:47#12	N-APN	Ἀβαρείμ		0.80	
 Num.33:47#14	N-GSF	Ναβαύ		0.80	
 Num.33:48#5	N-GSN	Ἀβαρείμ	unsure	0.50	model: unsure
 Num.33:48#7	V-2AAI-3P	παρεμβάλλω		0.80	
@@ -497,7 +497,7 @@ Num.34:7#21	N-ASN	ὄρος		0.80
 Num.34:8#5	T-ASN	ὁ		0.80	
 Num.34:8#6	N-ASN	ὄρος		0.80	
 Num.34:8#8	P-DPM	αὐτός		0.80	
-Num.34:8#9	V-PNP-GPM	εἰσπορεύω		0.80	
+Num.34:8#9	V-PNP-GPM	εἰσπορεύομαι		0.80	
 Num.34:8#11	N-ASF	Ἑμάθ		0.80	
 Num.34:8#16	P-GPN	αὐτός	unsure	0.50	model: unsure
 Num.34:8#17	T-NPN	ὁ		0.80	

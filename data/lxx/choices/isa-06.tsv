@@ -100,7 +100,7 @@ Isa.36:15#21	N-GPM	Ἀσσύριοι		0.80
 Isa.36:16#2	V-PAM-2P	ἀκούω		0.80	
 Isa.36:16#4	D-APN	ὅδε, ἥδε		0.80	
 Isa.36:16#8	N-GPM	Ἀσσύριοι		0.80	
-Isa.36:16#12	V-PNM-2P	ἐκπορεύω	unsure	0.50	model: unsure
+Isa.36:16#12	V-PNM-2P	ἐκπορεύομαι	unsure	0.50	model: unsure
 Isa.36:16#16	V-FDI-2P	φαγεῖν		0.80	
 Isa.36:16#20	P-GSM	αὐτός		0.80	
 Isa.36:16#26	N-ASN	ὕδωρ, ὕδατος		0.80	
@@ -331,7 +331,7 @@ Isa.38:2#2	V-AAI-3S	ἀποστρέφω		0.80
 Isa.38:2#4	T-ASN	ὁ		0.80	
 Isa.38:2#5	N-ASN	πρόσωπον		0.80	
 Isa.38:2#6	P-GSM	αὐτός		0.80	
-Isa.38:3#5	V-AOI-1S	πορεύω	unsure	0.50	model: unsure
+Isa.38:3#5	V-AOI-1S	πορεύομαι	unsure	0.50	model: unsure
 Isa.38:3#14	T-APN	ὁ		0.80	
 Isa.38:3#15	A-APN	ἀρεστός		0.80	
 Isa.38:5#4	N-DSM	Ἐζεκίας		0.80	

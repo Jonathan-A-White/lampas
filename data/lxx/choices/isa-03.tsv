@@ -515,7 +515,7 @@ Isa.19:17#16	P-DPM	αὐτός		0.80
 Isa.19:17#17	V-FOI-3P	φοβέω		0.80	
 Isa.19:17#22	V-RMI-3S	βουλεύω	unsure	0.50	model: unsure
 Isa.19:18#6	N-NPF	πόλις		0.80	
-Isa.19:18#13	A-DSF	Χαναανῖτις	guess	0.40	guess: the model answered with no candidates
+Isa.19:18#13	A-DSF	Χαναανείτις	guess	0.40	guess: the model answered with no candidates
 Isa.19:18#15	V-PAP-NPM	ὄμνυμι		0.80	
 Isa.19:18#19	N-NSF	πόλις		0.80	
 Isa.19:18#20	N-NSF	ἀσεδέκ	guess	0.40	guess: the model answered with no candidates
@@ -561,7 +561,7 @@ Isa.20:2#19	T-APN	ὁ		0.80
 Isa.20:2#20	N-APN	σανδάλιον		0.80	
 Isa.20:2#22	V-AMM-2S	ὑπολύω		0.80	
 Isa.20:2#33	A-NSM	ἀνυπόδετος		0.80	
-Isa.20:3#6	V-RMI-3S	πορεύω	guess	0.40	guess: the model chose outside the candidates
+Isa.20:3#6	V-RMI-3S	πορεύομαι	guess	0.40	guess: the model chose outside the candidates
 Isa.20:3#10	N-NSM	Ἡσαΐας		0.80	
 Isa.20:3#13	A-NSM	ἀνυπόδετος		0.80	
 Isa.20:3#14	A-APN	τρεῖς, τρία		0.80	

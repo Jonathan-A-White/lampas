@@ -145,7 +145,7 @@ Rut.2:6#4	N-NSN	παιδάριον		0.80
 Rut.2:6#5	T-NSN	ὁ		0.80	
 Rut.2:6#6	V-2RAP-NSN	ἐφίστημι		0.80	
 Rut.2:6#13	N-NSF	παῖς	guess	0.40	guess: the model chose outside the candidates
-Rut.2:6#15	N-NSF	Μωαβεῖτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Rut.2:6#15	N-NSF	Μωαβείτις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Rut.2:6#20	N-GSF	Νωεμείν		0.80	
 Rut.2:6#23	N-GSM	Μωάβ		0.80	
 Rut.2:7#3	V-AAS-1S	συλλέγω	unsure	0.50	model: unsure

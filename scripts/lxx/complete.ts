@@ -2630,13 +2630,14 @@ const ON_ADJECTIVE_ENDINGS: Endings = [
 const COMPARATIVE_NOUNS: ReadonlySet<string> = new Set(['πρεσβύτερος'].map((l) => l.normalize('NFC')));
 /**
  * The adjectives the Septuagint uses that TBESG heads only as a noun (story mw-u2w5klk.735): πίων (G:N, 'fat', of a land, a bread, oil), πυρίκαυστος and αἰχμάλωτος (G:N-M, 'burnt' and 'captive': one ending for the masculine and the feminine),
- * λοιμός (G:N-M, 'a pest', in the feminine λοιμή). By NFC lemma, 'two' for an adjective whose feminine is its masculine's form, 'three' for one with a feminine of its own. A lemma is offered only when the lexicon has it.
+ * λοιμός (G:N-M, 'a pest', in the feminine λοιμή), λεπτός (G:N-N, the coin: 'thin', of a patch of the skin, Lev.13:30#20 λεπτή; story mw-u2w5klk.770). By NFC lemma, 'two' for an adjective whose feminine is its masculine's form, 'three' for one with a feminine of its own. A lemma is offered only when the lexicon has it.
  */
 const NOUN_ADJECTIVES: ReadonlyMap<string, 'two' | 'three'> = new Map([
   ['πίων', 'two'],
   ['πυρίκαυστος', 'two'],
   ['αἰχμάλωτος', 'two'],
   ['λοιμός', 'three'],
+  ['λεπτός', 'three'],
 ].map(([lemma, kind]) => [lemma.normalize('NFC'), kind as 'two' | 'three']));
 /** The lemmas in -ων that are a comparative (μείζων, βελτίων, κρείσσων, ἥσσων, χείρων, ἀμείνων, ῥᾴων, πλείων), bare: the others (σώφρων, κακόφρων, ἐλεήμων) are positives. */
 const COMPARATIVE_ON = /(ιων|σσων|ττων|ζων|χειρων|αμεινων|ραων|πλεων)$/;

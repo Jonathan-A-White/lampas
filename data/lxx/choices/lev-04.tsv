@@ -133,7 +133,7 @@ Lev.13:28#17	A-NSF	ἀμαυρός		0.80
 Lev.13:29#8	P-DPM	αὐτός		0.80	
 Lev.13:29#9	N-NSF	ἁφή		0.80	
 Lev.13:30#12	A-NSF-C	κοῖλος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
-Lev.13:30#20	A-NSF	λεπτός	guess	0.40	guess: the model chose outside the candidates
+Lev.13:30#20	A-NSF	λεπτός		0.80	
 Lev.13:30#22	V-FAI-3S	μιαίνω		0.80	
 Lev.13:30#26	N-NSN	θραῦσμα		0.80	
 Lev.13:31#15	A-NSF-C	κοῖλος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept

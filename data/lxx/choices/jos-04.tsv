@@ -409,7 +409,7 @@ Jos.19:7#9	A-NPF	τέσσαρες		0.80
 Jos.19:7#13	P-GPF	αὐτός		0.80	
 Jos.19:8#4	P-GPF	αὐτός		0.80	
 Jos.19:8#6	N-GSM	Βαρέκ		0.80	
-Jos.19:8#7	V-PNP-GPM	πορεύω	unsure	0.50	model: unsure
+Jos.19:8#7	V-PNP-GPM	πορεύομαι	unsure	0.50	model: unsure
 Jos.19:8#8	N-GSM	Βάμεθ	unsure	0.50	model: unsure
 Jos.19:8#16	N-GSM	Συμεών		0.80	
 Jos.19:8#19	P-GPM	αὐτός		0.80	
