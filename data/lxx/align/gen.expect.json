@@ -203,7 +203,6 @@
         ["9:22 told @13", "read"],
         ["9:23 backward, @27", "read"],
         ["9:23 both @10", "read"],
-        ["9:23 went @14", "read"],
         ["9:27 habitations @9", "read"]
       ]
     },
@@ -274,7 +273,6 @@
         ["12:6 Chananites @18", "read"],
         ["12:7 appeared @22", "read"],
         ["12:8 he departed @1", "read"],
-        ["12:9 went @4", "read"],
         ["12:9 wilderness. @8", "read"],
         ["12:10 sojourn @11", "read"],
         ["12:15 princes @4", "read"],
@@ -545,7 +543,6 @@
         ["22:22:rebecca", "paired-or-added-12-23"]
       ],
       "placePairs": [
-        ["22:2 go @13", "read"],
         ["22:3 servants, @14", "read"],
         ["22:5 far, @18", "read"],
         ["22:5 will proceed @16", "read"],
@@ -575,13 +572,11 @@
         ["23:6 Sir, @1", "read"],
         ["23:10 Chettite @12", "read"],
         ["23:10 children @6", "read"],
-        ["23:10 entered @23", "read"],
         ["23:10 sitting @2", "read"],
         ["23:13 price @20", "read"],
         ["23:16 didrachmas @21", "read"],
         ["23:16 he mentioned @13", "read"],
-        ["23:17 opposite @14", "read"],
-        ["23:18 entered @11", "read"]
+        ["23:17 opposite @14", "read"]
       ]
     },
     "24": {
@@ -629,7 +624,6 @@
         ["24:3 Chananites, @23", "read"],
         ["24:8 come @6", "read"],
         ["24:10 he arose @23", "read"],
-        ["24:10 went @24", "read"],
         ["24:11 he rested @1", "read"],
         ["24:12 deal @13", "read"],
         ["24:15 daughter @15", "read"],
@@ -677,9 +671,7 @@
         ["24:59 servant @12", "read"],
         ["24:60 enemies. @24", "read"],
         ["24:61 maidens, @5", "read"],
-        ["24:61 went @12", "read"],
         ["24:62 lived @13", "read"],
-        ["24:62 went @2", "read"],
         ["24:62 wilderness @5", "read"],
         ["24:65 servant @20", "read"],
         ["24:65 servant, @3", "read"],
@@ -806,7 +798,6 @@
         ["27:7 eat @8", "read"],
         ["27:7 prepare @4", "read"],
         ["27:7 venison, @2", "read"],
-        ["27:9 go @1", "read"],
         ["27:9 he likes. @21", "read"],
         ["27:13 son; @10", "read"],
         ["27:14 he went @0", "read"],
@@ -847,7 +838,6 @@
         ["28:3 you shall become @13", "read"],
         ["28:5 he went @6", "read"],
         ["28:6 Chananites; @31", "read"],
-        ["28:7 went @10", "read"],
         ["28:10 departed @9", "read"],
         ["28:12 top @11", "read"],
         ["28:13 lie, @26", "read"],
@@ -1057,7 +1047,6 @@
         ["32:16 drove. @25", "read"],
         ["32:17 he charged @1", "read"],
         ["32:19 charged @1", "read"],
-        ["32:19 went @13", "read"],
         ["32:20 going @20", "read"],
         ["32:22 wives @8", "read"],
         ["32:23 passed @4", "read"],
@@ -1290,7 +1279,6 @@
         ["37:7 I thought @0", "read"],
         ["37:7 field, @7", "read"],
         ["37:11 observed @10", "read"],
-        ["37:14 Go @4", "read"],
         ["37:15 field; @7", "read"],
         ["37:17 Let us go @11", "read"],
         ["37:17 They have departed @5", "read"],
@@ -1410,8 +1398,7 @@
         ["41:46 presence @15", "read"],
         ["41:48 fields @25", "read"],
         ["41:48 plenty @12", "read"],
-        ["41:50 Petephres, @19", "read"],
-        ["41:55 Go @21", "read"]
+        ["41:50 Petephres, @19", "read"]
       ]
     },
     "42": {
@@ -1453,9 +1440,7 @@
         ["43:1 prevailed @3", "read"],
         ["43:2 they had brought @8", "read"],
         ["43:2 they had finished @3", "read"],
-        ["43:5 go: @10", "read"],
         ["43:7 we answered @24", "read"],
-        ["43:8 go, @15", "read"],
         ["43:8 store. @27", "read"],
         ["43:9 you require @7", "read"],
         ["43:11 frankincense, @32", "read"],
