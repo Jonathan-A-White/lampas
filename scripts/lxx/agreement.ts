@@ -49,6 +49,18 @@ export function withCng(morph: string, cng: string): string {
   return morph;
 }
 
+/**
+ * The genders an article of this parsing may be of, by its form: τοῦ, τῷ and τοῖς are masculine or neuter whichever the parsing says, τῶν masculine, feminine or neuter; the other forms (ὁ, τόν, τήν, τῆς, τῇ, τάς, τά …)
+ * are the parsing's own. A neuter τοῦ before a masculine name is no disagreement: the model read the ambiguous form so (rechoose.ts, article-gender.ts; story mw-u2w5klk.855).
+ */
+export function articleGenders(parsing: string): string[] {
+  const cng = cngOf(parsing);
+  if (!cng) return [];
+  if (cng.slice(0, 2) === 'GP') return ['M', 'F', 'N'];
+  if (['GS', 'DS', 'DP'].includes(cng.slice(0, 2)) && cng[2] !== 'F') return ['M', 'N'];
+  return [cng[2]];
+}
+
 const bare = (s: string): string =>
   s
     .normalize('NFD')

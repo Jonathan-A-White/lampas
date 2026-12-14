@@ -4,9 +4,12 @@
 // article (T-xxx) standing directly before a noun (N-xxx) of another gender, within a verse. It prints `0 articles stand before a noun of another gender` when none does; each
 // one found is a line with why (`why`): the noun's case is not the article's (no pair for agreement, not claimed), or the parsing's gender is the New Testament's or a guess (open). Exits 1 while any is open. A mismatch in another case is listed, not claimed.
 // Every shipped noun is read whatever layer gave its parsing, the model's choices (data/lxx/choices, layer 3 and guesses) included; each line names who gave the noun its parsing (mw-u2w5klk.349.53).
+// Two arrangements are no mismatch of the noun's: an article that is the noun before it repeated (τὸ ὄρος τὸ Ἁερμών, τῆς διπλοΐδος τῆς Σαούλ: the article is that noun's), and an article form of two genders (τοῦ, τῷ, τοῖς: masculine
+// or neuter; τῶν any) beside a noun of one of them: both are listed and not claimed (mw-u2w5klk.855). The data/lxx/choices rows that disagree are read by `npm run lxx:rechoose`, which rewrites the ones a candidate corrects.
 // Writes nothing. Since mw-u2w5klk.349.34 a settled parser noun whose lemma has another gender in the New Testament takes the article's (agreement.ts `regender`), which cleared παιδί.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { articleGenders, cngOf } from './agreement';
 import { SHIPPED_DIRS, readShipped, type ShippedChapter } from './grammar-gaps';
 
 export type { ShippedChapter };
@@ -23,6 +26,8 @@ export interface Mismatch {
   index: number;
   /** the layer that gave the noun its parsing as the chapter file records it (`y`: '1', '2', '2a', '3', or 'g' for a guess); a noun the model chose is '3' or 'g' (mw-u2w5klk.349.53) */
   layer?: string;
+  /** the word before the article is a noun of the article's own case, number and gender: the article is that noun's, repeated before this one (mw-u2w5klk.855) */
+  repeated?: true;
 }
 
 /** Who gave the noun its parsing, in words: the sweep reads every shipped noun whatever its layer, the model's choices (data/lxx/choices) included. */
@@ -50,6 +55,12 @@ export function why(m: Mismatch): Why {
   if (caseOf(m.articleParse) !== caseOf(m.nounParse)) {
     return { kind: 'phrase', fault: false, text: "the noun's case is not the article's, so no agreement is claimed here (τὸ ἑσπέρας: an article before a genitive of its own phrase); not read word by word" };
   }
+  if (m.repeated) {
+    return { kind: 'phrase', fault: false, text: "the article is the noun before it repeated (τὸ ὄρος τὸ Ἁερμών), so it has that noun's gender, not this one's; not claimed" };
+  }
+  if (articleGenders(m.articleParse).includes(genderOf(m.nounParse) ?? '')) {
+    return { kind: 'phrase', fault: false, text: "the article's form is of the noun's gender too (τοῦ, τῷ, τοῖς are masculine or neuter, τῶν any): the article's parsing is the model's pick of the two, not evidence; not claimed" };
+  }
   if (m.lemma !== m.lemma.toLowerCase()) {
     return { kind: 'name', fault: true, text: "a name: its gender is the parser's or the model's guess (TBESG gives a name no gender), the article's is the text's; the article's gender is the thing named's" };
   }
@@ -69,7 +80,9 @@ export function genderMismatches(chapters: readonly ShippedChapter[]): Mismatch[
         if (!next || !word.p.startsWith('T-') || !next.p.startsWith('N-')) return;
         const [a, n] = [genderOf(word.p), genderOf(next.p)];
         if (!a || !n || a === n) return;
-        found.push({ ref: `${bookName(chapter.code)} ${chapter.chapter}:${verse.n}`, article: word.t, articleParse: word.p, noun: next.t, lemma: next.l, nounParse: next.p, index: i, layer: (next as { y?: string }).y });
+        const head = verse.g[i - 1];
+        const repeated = head?.p.startsWith('N-') && cngOf(head.p) !== undefined && cngOf(head.p) === cngOf(word.p);
+        found.push({ ref: `${bookName(chapter.code)} ${chapter.chapter}:${verse.n}`, article: word.t, articleParse: word.p, noun: next.t, lemma: next.l, nounParse: next.p, index: i, layer: (next as { y?: string }).y, ...(repeated ? { repeated: true as const } : {}) });
       });
   return found;
 }

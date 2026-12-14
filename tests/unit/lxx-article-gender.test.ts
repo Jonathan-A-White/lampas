@@ -90,6 +90,25 @@ describe('the sweep of articles before nouns of another gender', () => {
   });
 });
 
+describe('the sweep does not claim a repeated article or an article form of the noun\'s gender too (story mw-u2w5klk.855)', () => {
+  const w = (t: string, l: string, p: string) => ({ t, l, p });
+  const one = (g: ReturnType<typeof w>[]) => genderMismatches([{ code: 'jos', chapter: 13, verses: [{ n: 5, g }] }]);
+
+  it('is no fault when the article is the noun before it repeated (Jos 13:5 τὸ ὄρος τὸ Ἁερμών)', () => {
+    const [m] = one([w('τὸ', 'ὁ', 'T-ASN'), w('ὄρος', 'ὄρος', 'N-ASN'), w('τὸ', 'ὁ', 'T-ASN'), w('Ἁερμών', 'Ἁερμών', 'N-ASM')]);
+    expect(m.repeated).toBe(true);
+    expect(why(m)).toMatchObject({ kind: 'phrase', fault: false });
+  });
+
+  it('is no fault when the article\'s form is masculine or neuter and the noun one of them (Isa 15:8 τοῦ Αἰλείμ), and is one when the noun is neither (Gen 34:13 τῷ Συχέμ N-DSF)', () => {
+    const [ok] = one([w('τοῦ', 'ὁ', 'T-GSN'), w('Αἰλείμ', 'Αἰλείμ', 'N-GSM')]);
+    expect(why(ok).fault).toBe(false);
+    const [bad] = one([w('τῷ', 'ὁ', 'T-DSM'), w('Συχέμ', 'Συχέμ', 'N-DSF')]);
+    expect(why(bad)).toMatchObject({ kind: 'name', fault: true });
+    expect(bad.repeated).toBeUndefined();
+  });
+});
+
 // Genesis 24:28 ἡ παῖς and 24:57 τὴν παῖδα (Rebekah the maid, mw-u2w5klk.349.53): the model's choices (layer 3, 'unsure') kept the masculine of the New Testament's παῖδα beside a
 // feminine article, so the word sheet read 'noun, masculine'. The choices file is what ships for these two (the parser's regender only touches layer 2).
 describe('Genesis 24: the maid Rebekah is feminine in the model\'s choices', () => {

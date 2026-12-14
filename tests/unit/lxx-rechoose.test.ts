@@ -5,10 +5,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { applyChoices, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, readChoices } from '../../scripts/lxx/choices';
+import { applyChoices, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
 import { deriveBook, loadInput, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
-import { rechooseText, spellingOf } from '../../scripts/lxx/rechoose';
+import { parsingsOf, REFLEXIVE_PERSON, rechooseText, spellingOf } from '../../scripts/lxx/rechoose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -255,6 +255,142 @@ describe('lxx:rechoose leaves a row whose reading only the Morpheus cache offers
   });
 });
 
+describe('lxx:rechoose reads a choice against its article (story mw-u2w5klk.855, fold of .349.70 .349.71)', () => {
+  // Exo.14:7 τὴν ἵππον (the cavalry, feminine): the row chose the masculine the New Testament has; the listing offers the feminine beside it, from Morpheus's cache. Gen.34:13 τῷ Συχέμ: a name of every gender.
+  const article = (...pairs: Array<[string, string]>): Map<string, string> => new Map(pairs);
+  const horse = [cand('ἵππος', 'N-ASM'), { ...cand('ἵππος', 'N-ASF'), beside: true as const }];
+  const morpheusHorse = [cand('ἵππος', 'N-ASM'), { ...cand('ἵππος', 'N-ASF'), beside: true as const, source: 'morpheus' as const }];
+  const name = [cand('Συχέμ', 'N-DSM'), cand('Συχέμ', 'N-DSF'), cand('Συχέμ', 'N-DSN')];
+  const noFeminine = [cand('ἵππος', 'N-GSM')];
+
+  it('takes the candidate that agrees with the article, the row\'s own case and number kept, at the row\'s confidence', () => {
+    const pending = pendingOf(word('Exo.14:7#9', horse), word('Gen.34:13#7', name));
+    const text = file('Exo.14:7#9\tN-ASM\tἵππος\t\t0.80\t', 'Gen.34:13#7\tN-DSF\tΣυχέμ\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: article(['Exo.14:7#8', 'T-ASF'], ['Gen.34:13#6', 'T-DSM']) });
+    expect(got.text).toBe(file('Exo.14:7#9\tN-ASF\tἵππος\t\t0.80\t', 'Gen.34:13#7\tN-DSM\tΣυχέμ\t\t0.80\t'));
+    expect(got.agreed.map((a) => [a.ref, a.kind])).toEqual([['Exo.14:7#9', 'article'], ['Gen.34:13#7', 'article']]);
+    expect(got.disagrees).toEqual([]);
+  });
+
+  it('keeps an unsure row unsure, and a guess row a guess', () => {
+    const pending = pendingOf(word('Deu.11:4#13', horse), word('Exo.14:7#9', horse));
+    const unsure = 'Deu.11:4#13\tN-ASM\tἵππος\tunsure\t0.50\tmodel: unsure';
+    const guess = `Exo.14:7#9\tN-ASM\tἵππος\tguess\t0.40\t${MARKED}`;
+    const got = rechooseText(file(unsure, guess), pending, { parsings: article(['Deu.11:4#12', 'T-ASF'], ['Exo.14:7#8', 'T-ASF']) });
+    expect(got.text).toBe(file(unsure.replace('N-ASM', 'N-ASF'), guess.replace('N-ASM', 'N-ASF')));
+  });
+
+  it('writes a guess row for a reading only the Morpheus cache offers, so a host without the cache ships it as the Laptop does', () => {
+    const pending = pendingOf(word('Exo.14:7#9', morpheusHorse));
+    const got = rechooseText(file('Exo.14:7#9\tN-ASM\tἵππος\t\t0.80\t'), pending, { parsings: article(['Exo.14:7#8', 'T-ASF']) });
+    expect(got.text).toBe(file(`Exo.14:7#9\tN-ASF\tἵππος\tguess\t0.40\t${OUTSIDE}`));
+    expect(got.agreed).toHaveLength(1);
+  });
+
+  it('lists a row no candidate agrees for, "disagrees with its article", and leaves it as it is', () => {
+    const pending = pendingOf(word('1Ki.16:9#11', noFeminine));
+    const text = file('1Ki.16:9#11\tN-GSM\tἵππος\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: article(['1Ki.16:9#10', 'T-GSF']) });
+    expect(got.text).toBe(text);
+    expect(got.agreed).toEqual([]);
+    expect(got.disagrees.map((d) => [d.ref, d.kind, d.text])).toEqual([['1Ki.16:9#11', 'article', 'N-GSM ἵππος disagrees with its article T-GSF']]);
+  });
+
+  it('leaves a noun that agrees, a noun in another case than its article (a phrase, not claimed), and a word with no article before it', () => {
+    const pending = pendingOf(word('Exo.14:7#9', horse), word('Gen.1:1#3', [cand('ἑσπέρα', 'N-GSF'), cand('ἑσπέρα', 'N-GSM')]), word('Gen.1:1#5', horse));
+    const text = file('Exo.14:7#9\tN-ASF\tἵππος\t\t0.80\t', 'Gen.1:1#3\tN-GSF\tἑσπέρα\t\t0.80\t', 'Gen.1:1#5\tN-ASM\tἵππος\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: article(['Exo.14:7#8', 'T-ASF'], ['Gen.1:1#2', 'T-ASN']) });
+    expect(got.text).toBe(text);
+    expect(got.agreed).toEqual([]);
+    expect(got.disagrees).toEqual([]);
+  });
+
+  it('leaves a noun that fits one of the genders an ambiguous article form has (a neuter τοῦ before a masculine name: the form is masculine or neuter)', () => {
+    const pending = pendingOf(word('2Sa.18:5#19', [cand('Ἀβεσσαλώμ', 'N-GSM'), cand('Ἀβεσσαλώμ', 'N-GSF')]));
+    const text = file('2Sa.18:5#19\tN-GSM\tἈβεσσαλώμ\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: article(['2Sa.18:5#18', 'T-GSN']) });
+    expect(got.text).toBe(text);
+    expect(got.agreed).toEqual([]);
+    expect(got.disagrees).toEqual([]);
+  });
+
+  it('takes, for such an article, the gender its parsing says before the other the form may be of', () => {
+    const pending = pendingOf(word('Gen.34:13#7', name));
+    const got = rechooseText(file('Gen.34:13#7\tN-DSF\tΣυχέμ\t\t0.80\t'), pending, { parsings: article(['Gen.34:13#6', 'T-DSN']) });
+    expect(got.text).toBe(file('Gen.34:13#7\tN-DSN\tΣυχέμ\t\t0.80\t'));
+  });
+
+  it('leaves an article that is the noun before it repeated (1Sa.24:5 τῆς διπλοΐδος τῆς Σαούλ: the second τῆς is the robe\'s)', () => {
+    const pending = pendingOf(word('1Sa.24:5#43', [cand('Σαούλ', 'N-GSM'), cand('Σαούλ', 'N-GSF')]));
+    const text = file('1Sa.24:5#43\tN-GSM\tΣαούλ\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: article(['1Sa.24:5#42', 'T-GSF'], ['1Sa.24:5#41', 'N-GSF']) });
+    expect(got.text).toBe(text);
+    expect(got.disagrees).toEqual([]);
+  });
+
+  it('writes a row the ship settles with the candidate\'s parsing', () => {
+    const pending = pendingOf(word('Exo.14:7#9', horse));
+    const got = rechooseText(file('Exo.14:7#9\tN-ASM\tἵππος\t\t0.80\t'), pending, { parsings: article(['Exo.14:7#8', 'T-ASF']) });
+    const done = applyChoices([...pending.values()], readChoices(got.text));
+    expect(done.refused).toEqual([]);
+    expect(done.chosen.map((w) => [w.ref, w.morph, w.confidence, isGuess(w)])).toEqual([['Exo.14:7#9', 'N-ASF', CONFIDENCE_CHOSEN, false]]);
+  });
+
+  it('is its own fixed point: a second run changes nothing', () => {
+    const pending = pendingOf(word('Exo.14:7#9', horse), word('Deu.11:4#13', morpheusHorse), word('1Ki.16:9#11', noFeminine));
+    const parsings = article(['Exo.14:7#8', 'T-ASF'], ['Deu.11:4#12', 'T-ASF'], ['1Ki.16:9#10', 'T-GSF']);
+    const once = rechooseText(file('Exo.14:7#9\tN-ASM\tἵππος\t\t0.80\t', 'Deu.11:4#13\tN-ASM\tἵππος\t\t0.80\t', '1Ki.16:9#11\tN-GSM\tἵππος\t\t0.80\t'), pending, { parsings });
+    const twice = rechooseText(once.text, pending, { parsings });
+    expect(twice.text).toBe(once.text);
+    expect(twice.agreed).toEqual([]);
+    expect(twice.disagrees.map((d) => d.ref)).toEqual(['1Ki.16:9#11']);
+  });
+});
+
+describe('lxx:rechoose reads a reflexive pronoun\'s person against its lemma (story mw-u2w5klk.855, fold of .481)', () => {
+  // σεαυτοῦ is of the second person, ἐμαυτοῦ of the first: Num.5:19#24 gave σεαυτοῦ the third person (F-3GSF), the listing offers F-2GSF beside it
+  const pending = pendingOf(
+    word('Num.5:19#24', [cand('σεαυτοῦ', 'F-3GSF'), { ...cand('σεαυτοῦ', 'F-2GSF'), beside: true as const }]),
+    word('Jdg.17:2#13', [cand('σεαυτοῦ', 'F-3DSF')]),
+    word('Gen.1:1#9', [cand('ἐμαυτοῦ', 'F-2ASM'), cand('ἐμαυτοῦ', 'F-1ASM')]),
+    word('Gen.1:1#10', [cand('σαυτοῦ', 'F-2GSM')]),
+  );
+
+  it('takes the candidate with the lemma\'s person, the case, number and gender kept', () => {
+    const got = rechooseText(file('Num.5:19#24\tF-3GSF\tσεαυτοῦ\t\t0.80\t', 'Gen.1:1#9\tF-2ASM\tἐμαυτοῦ\t\t0.80\t'), pending);
+    expect(got.text).toBe(file('Num.5:19#24\tF-2GSF\tσεαυτοῦ\t\t0.80\t', 'Gen.1:1#9\tF-1ASM\tἐμαυτοῦ\t\t0.80\t'));
+    expect(got.agreed.map((a) => [a.ref, a.kind])).toEqual([['Num.5:19#24', 'person'], ['Gen.1:1#9', 'person']]);
+  });
+
+  it('lists a row the listing offers no such candidate for, "disagrees with its person"', () => {
+    const text = file('Jdg.17:2#13\tF-3DSF\tσεαυτοῦ\tunsure\t0.50\tmodel: unsure');
+    const got = rechooseText(text, pending);
+    expect(got.text).toBe(text);
+    expect(got.disagrees.map((d) => [d.ref, d.kind, d.text])).toEqual([['Jdg.17:2#13', 'person', 'F-3DSF σεαυτοῦ disagrees with its person (the lemma is of the second)']]);
+  });
+
+  it('leaves a reflexive of the lemma\'s own person, and ἑαυτοῦ of any', () => {
+    const text = file('Gen.1:1#10\tF-2GSM\tσαυτοῦ\t\t0.80\t', 'Gen.1:1#9\tF-1ASM\tἐμαυτοῦ\t\t0.80\t', 'Gen.1:1#3\tF-3GSM\tἑαυτοῦ\t\t0.80\t');
+    const got = rechooseText(text, pending);
+    expect(got.text).toBe(text);
+    expect(got.agreed).toEqual([]);
+    expect(got.disagrees).toEqual([]);
+  });
+});
+
+describe('no row of data/lxx/choices gives a reflexive pronoun another person than its lemma\'s (story mw-u2w5klk.855, .481: σεαυτοῦ in the third person, Num.5:19#24 and Jdg.17:2#13)', () => {
+  const { choices } = readChoiceDir(join('data', 'lxx', 'choices'), '');
+
+  it('has σεαυτοῦ and σαυτοῦ of the second person and ἐμαυτοῦ of the first, in every book', () => {
+    const wrong = [...choices.values()].filter((c) => {
+      const person = REFLEXIVE_PERSON.get(c.lemma);
+      return person !== undefined && /^F-\d/.test(c.parsing) && c.parsing[2] !== person;
+    });
+    expect(wrong.map((c) => `${c.ref} ${c.parsing} ${c.lemma}`)).toEqual([]);
+    expect([...choices.values()].filter((c) => REFLEXIVE_PERSON.has(c.lemma)).length).toBeGreaterThan(0);
+  });
+});
+
 const real = lxxRealData();
 const BOOKS = ['gen', '1sa', 'jos', 'psa', 'exo', 'isa', 'num', 'deu', 'jdg', 'lev', 'job', 'dan', 'amo', 'mic', '2sa', 'pro', 'rut', 'joe', 'hos', 'oba', 'jon', 'ecc'];
 
@@ -264,9 +400,9 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
     input = await loadInput(real.rawDir);
   }, 20 * HOOK_TIMEOUT_MS);
 
-  /** per book: the rows rewritten, the rows naming another spelling, and the rows naming the listing's parsing under another lemma that no person has checked; `dir` is data/lxx/choices (files <book>-N.tsv) or data/lxx/recheck (<book>.tsv) */
-  const countsOf = (books: readonly string[], dir: string = join('data', 'lxx', 'choices')): Record<string, [number, number, number]> => {
-    const counts: Record<string, [number, number, number]> = {};
+  /** per book: the rows rewritten, the rows naming another spelling, the rows naming the listing's parsing under another lemma that no person has checked, and (for data/lxx/choices) the rows a candidate that agrees with their article or person would rewrite; `dir` is data/lxx/choices (files <book>-N.tsv) or data/lxx/recheck (<book>.tsv) */
+  const countsOf = (books: readonly string[], dir: string = join('data', 'lxx', 'choices')): Record<string, [number, number, number, number]> => {
+    const counts: Record<string, [number, number, number, number]> = {};
     for (const book of books) {
       const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
       const pending = new Map(result.pending.map((w) => [w.ref, w]));
@@ -274,20 +410,24 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
       let plain = 0;
       let spellings = 0;
       let others = 0;
+      let agreed = 0;
+      // the choices of the book are read against the article before them; the second pass's rows (data/lxx/recheck) are not shipped and are not
+      const parsings = dir === join('data', 'lxx', 'choices') ? parsingsOf(result.derived, readChoiceDir(dir, `${book}-`).choices.values()) : undefined;
       for (const f of files) {
         const text = readFileSync(join(dir, f), 'utf8');
-        const got = rechooseText(text, pending);
+        const got = rechooseText(text, pending, { parsings });
         plain += got.changed.length;
         spellings += got.spellings.length;
         others += got.others.length;
+        agreed += got.agreed.length;
       }
-      counts[book] = [plain, spellings, others];
+      counts[book] = [plain, spellings, others, agreed];
     }
     return counts;
   };
 
-  it('counts none, under the lemma written or under another spelling of it, once the model\'s own guesses are set aside', () => {
-    const none: [number, number, number] = [0, 0, 0];
+  it('counts none, under the lemma written or under another spelling of it, once the model\'s own guesses are set aside, and no row a candidate that agrees with its article or person would rewrite (mw-u2w5klk.855)', () => {
+    const none: [number, number, number, number] = [0, 0, 0, 0];
     expect(countsOf(BOOKS)).toEqual(Object.fromEntries(BOOKS.map((b) => [b, none])));
   }, 20 * HOOK_TIMEOUT_MS);
 
@@ -297,6 +437,7 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
       .filter((b, i, all) => all.indexOf(b) === i);
     const counts = countsOf(books);
     expect(Object.entries(counts).filter(([, [, , others]]) => others > 0)).toEqual([]);
+    expect(Object.entries(counts).filter(([, [, , , agreed]]) => agreed > 0)).toEqual([]);
   }, 60 * HOOK_TIMEOUT_MS);
 
   // mw-u2w5klk.626: the second pass's rows (data/lxx/recheck/<book>.tsv) are guess rows by the same rule and were left out of the sweeps over data/lxx/choices
@@ -304,7 +445,7 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
     const dir = join('data', 'lxx', 'recheck');
     const books = [...new Set(readdirSync(dir).filter((f) => f.endsWith('.tsv')).map((f) => f.replace(/\.tsv$/, '').split('-')[0]))].sort();
     expect(books.length).toBeGreaterThan(0);
-    const none: [number, number, number] = [0, 0, 0];
+    const none: [number, number, number, number] = [0, 0, 0, 0];
     expect(countsOf(books, dir)).toEqual(Object.fromEntries(books.map((b) => [b, none])));
   }, 60 * HOOK_TIMEOUT_MS);
 });
