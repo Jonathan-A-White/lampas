@@ -79,7 +79,7 @@ Deu.8:17#12	N-NSN	κράτος		0.80
 Deu.8:18#2	V-FPI-2S	μιμνήσκω		0.80	
 Deu.8:19#4	N-DSF	λήθη		0.80	
 Deu.8:19#5	V-2ADS-2S	ἐπιλανθάνομαι	guess	0.40	guess: the model answered with no candidates
-Deu.8:19#11	V-AOS-2S	πορεύω		0.80	
+Deu.8:19#11	V-AOS-2S	πορεύομαι		0.80	
 Deu.8:19#12	PREP	ὀπίσω		0.80	
 Deu.8:19#13	N-GPM	θεός		0.80	
 Deu.8:19#14	A-GPM	ἕτερος		0.80	
@@ -112,7 +112,7 @@ Deu.9:4#9	V-AAN	ἐξαναλίσκω		0.80
 Deu.9:4#14	T-APN	ὁ		0.80	
 Deu.9:4#15	N-APN	ἔθνος		0.80	
 Deu.9:4#16	D-APN	οὗτος		0.80	
-Deu.9:5#14	V-PNI-2S	εἰσπορεύω		0.80	
+Deu.9:5#14	V-PNI-2S	εἰσπορεύομαι		0.80	
 Deu.9:5#18	P-GPM	αὐτός	unsure	0.50	model: unsure
 Deu.9:5#25	D-GPN	οὗτος		0.80	
 Deu.9:5#37	P-GSM	αὐτός		0.80	
@@ -296,7 +296,7 @@ Deu.10:10#24	V-AAN	ἐξολεθρεύω		0.80
 Deu.10:11#7	V-AAM-2S	ἀπαίρω		0.80	
 Deu.10:11#8	PREP	ἐναντίον		0.80	
 Deu.10:11#11	D-GSM	οὗτος		0.80	
-Deu.10:11#13	V-PNM-3P	εἰσπορεύω		0.80	
+Deu.10:11#13	V-PNM-3P	εἰσπορεύομαι		0.80	
 Deu.10:11#22	P-GPM	αὐτός		0.80	
 Deu.10:11#24	P-DPM	αὐτός		0.80	
 Deu.10:12#3	N-VSM	Ἰσραήλ		0.80	
@@ -419,13 +419,13 @@ Deu.11:9#13	P-DPM	αὐτός		0.80
 Deu.11:9#17	P-GPM	αὐτός		0.80	
 Deu.11:9#22	N-ASN	γάλα		0.80	
 Deu.11:9#24	N-ASN	μέλι		0.80	
-Deu.11:10#7	V-PNI-2S	εἰσπορεύω		0.80	
+Deu.11:10#7	V-PNI-2S	εἰσπορεύομαι		0.80	
 Deu.11:10#16	CONJ	ὅθεν		0.80	
-Deu.11:10#17	V-RNI-2P	ἐκπορεύω	guess	0.40	guess: the model answered with no candidates
+Deu.11:10#17	V-RNI-2P	ἐκπορεύομαι	guess	0.40	guess: the model answered with no candidates
 Deu.11:10#19	CONJ	ὅταν		0.80	
 Deu.11:10#27	P-GPM	αὐτός		0.80	
 Deu.11:10#30	N-GSF	λαχανεία		0.80	
-Deu.11:11#6	V-PNI-2S	εἰσπορεύω		0.80	
+Deu.11:11#6	V-PNI-2S	εἰσπορεύομαι		0.80	
 Deu.11:11#11	A-NSF	ὀρεινός		0.80	
 Deu.11:11#13	A-NSF	πεδινός		0.80	
 Deu.11:11#20	N-ASN	ὕδωρ, ὕδατος		0.80	
@@ -458,7 +458,7 @@ Deu.11:19#4	T-APN	ὁ		0.80
 Deu.11:19#5	N-APN	τέκνον		0.80	
 Deu.11:19#9	P-DPN	αὐτός		0.80	
 Deu.11:19#10	V-PNP-GSM	κάθημαι		0.80	
-Deu.11:19#15	V-PNP-GSM	πορεύω		0.80	
+Deu.11:19#15	V-PNP-GSM	πορεύομαι		0.80	
 Deu.11:19#20	V-PAP-GSM	καθεύδω		0.80	
 Deu.11:19#23	V-PMP-GSM	διανίστημι		0.80	
 Deu.11:20#2	V-FAI-2P	γράφω		0.80	
@@ -688,7 +688,7 @@ Deu.12:28#30	PREP	ἐναντίον		0.80
 Deu.12:29#3	V-AAS-3S	ἐξολεθρεύω		0.80	
 Deu.12:29#8	T-APN	ὁ		0.80	
 Deu.12:29#9	N-APN	ἔθνος		0.80	
-Deu.12:29#12	V-PNI-2S	εἰσπορεύω		0.80	
+Deu.12:29#12	V-PNI-2S	εἰσπορεύομαι		0.80	
 Deu.12:29#17	P-GPM	αὐτός		0.80	
 Deu.12:29#29	P-GPM	αὐτός		0.80	
 Deu.12:30#2	F-2DSM	σεαυτοῦ		0.80	

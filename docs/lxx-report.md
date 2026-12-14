@@ -27,9 +27,9 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.4% | 0.5 | 2.2% of 415 | 5 / 35 / 97 | all | SHIPPABLE |
 | Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 0.6% | 0.6 | 3.0% of 329 | 63 / 21 / 71 | all | SHIPPABLE |
-| Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.5% | 0 | 0.4% | 0.3 | 0.8% of 253 | 38 / 7 / 33 | all | SHIPPABLE |
+| Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.5% | 0 | 0.4% | 0.3 | 0.8% of 253 | 37 / 7 / 33 | all | SHIPPABLE |
 | Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.4% | 26.9% | 0 | 0.3% | 0.2 | 3.9% of 337 | 22 / 9 / 40 | all | SHIPPABLE |
-| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.1% | 21.5% | 0 | 0.7% | 0.5 | 3.3% of 242 | 76 / 23 / 62 | all | SHIPPABLE |
+| Deuteronomy (Deu) | 22,501 | 69.6% | 3.8% | 5.1% | 21.5% | 0 | 0.7% | 0.5 | 3.3% of 242 | 77 / 22 / 62 | all | SHIPPABLE |
 | Joshua (Jos) | 14,815 | 64.8% | 4.2% | 5.8% | 25.2% | 0 | 1.3% | 0.3 | 7.0% of 186 | 119 / 15 / 52 | all | SHIPPABLE |
 | Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.4% | 0.1 | 8.6% of 187 | 7 / 2 / 49 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.4% | 1.0 | 0.0% of 25 | 2 / 2 / 5 | all | SHIPPABLE |

@@ -281,7 +281,7 @@ Psa.88:34#9	P-GSM	αὐτός		0.80
 Psa.88:34#12	V-AAS-1S	ἀδικέω	unsure	0.50	model: unsure
 Psa.88:35#3	V-AAS-1S	βεβηλόω	unsure	0.50	model: unsure
 Psa.88:35#8	T-APN	ὁ		0.80	
-Psa.88:35#9	V-PNP-APN	ἐκπορεύω		0.80	
+Psa.88:35#9	V-PNP-APN	ἐκπορεύομαι		0.80	
 Psa.88:36#4	T-DSN	ὁ	unsure	0.50	model: unsure
 Psa.88:36#5	A-DSN	ἅγιος	unsure	0.50	model: unsure
 Psa.88:36#8	T-DSM	ὁ		0.80	
@@ -631,7 +631,7 @@ Psa.95:6#8	N-NSF	μεγαλοπρέπεια		0.80
 Psa.95:6#12	P-GSM	αὐτός		0.80	
 Psa.95:8#6	P-GSM	αὐτός		0.80	
 Psa.95:8#8	N-APF	θυσία		0.80	
-Psa.95:8#10	V-PNM-2P	εἰσπορεύω		0.80	
+Psa.95:8#10	V-PNM-2P	εἰσπορεύομαι		0.80	
 Psa.95:8#14	P-GSM	αὐτός		0.80	
 Psa.95:9#7	P-GSM	αὐτός		0.80	
 Psa.95:9#8	V-APM-3S	σαλεύω		0.80	

@@ -31,7 +31,7 @@ Deu.1:6#10	V-PPM-3S	ἱκανόω	unsure	0.50	model: unsure
 Deu.1:6#16	D-DSN	οὗτος		0.80	
 Deu.1:7#1	V-2APM-2P	ἐπιστρέφω		0.80	
 Deu.1:7#3	V-AAM-2P	ἀπαίρω		0.80	
-Deu.1:7#6	V-PNM-2P	εἰσπορεύω		0.80	
+Deu.1:7#6	V-PNM-2P	εἰσπορεύομαι		0.80	
 Deu.1:7#8	N-ASN	ὄρος		0.80	
 Deu.1:7#9	A-GPM	Ἀμορραῖος		0.80	
 Deu.1:7#15	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
@@ -41,7 +41,7 @@ Deu.1:7#24	A-ASF	παράλιος		0.80
 Deu.1:7#26	A-GPM	Χαναναῖος		0.80	
 Deu.1:7#28	N-ASM	Ἀντιλίβανος		0.80	
 Deu.1:8#2	V-RAI-3S	παραδίδωμι		0.80	
-Deu.1:8#7	V-AOP-NPM	εἰσπορεύω		0.80	
+Deu.1:8#7	V-AOP-NPM	εἰσπορεύομαι		0.80	
 Deu.1:8#16	T-DSM	ὁ		0.80	
 Deu.1:8#17	N-DSM	Ἀβραάμ		0.80	
 Deu.1:8#19	N-DSM	Ἰσαάκ		0.80	
@@ -88,7 +88,7 @@ Deu.1:17#39	V-FDI-1S	ἀκούω		0.80
 Deu.1:18#7	D-DSM	ἐκεῖνος		0.80	
 Deu.1:19#2	V-AAP-NPM	ἀπαίρω		0.80	
 Deu.1:19#4	N-GSN	Χωρήβ		0.80	
-Deu.1:19#5	V-AOI-1P	πορεύω		0.80	
+Deu.1:19#5	V-AOI-1P	πορεύομαι		0.80	
 Deu.1:19#13	A-ASF	φοβερός		0.80	
 Deu.1:19#31	N-NSM	Καδής	unsure	0.50	model: unsure
 Deu.1:19#32	N-GSF	Βαρνή	unsure	0.50	model: unsure
@@ -101,7 +101,7 @@ Deu.1:22#6	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον		0.80
 Deu.1:22#7	V-AAS-1P	ἀποστέλλω		0.80	
 Deu.1:22#12	V-AAM-3P	ἐφοδεύω		0.80	
 Deu.1:22#17	V-AAM-3P	ἀπαγγέλλω		0.80	
-Deu.1:22#32	V-FDI-1P	εἰσπορεύω		0.80	
+Deu.1:22#32	V-FDI-1P	εἰσπορεύομαι		0.80	
 Deu.1:23#3	PREP	ἐναντίον		0.80	
 Deu.1:23#5	T-NSN	ὁ		0.80	
 Deu.1:23#6	N-NSN	ῥῆμα		0.80	
@@ -136,7 +136,7 @@ Deu.1:30#16	A-APN	πᾶς		0.80
 Deu.1:30#17	K-APN	ὅσος		0.80	
 Deu.1:31#21	X-NSM	τις		0.80	
 Deu.1:31#26	P-GSM	αὐτός		0.80	
-Deu.1:31#33	V-API-2P	πορεύω		0.80	
+Deu.1:31#33	V-API-2P	πορεύομαι		0.80	
 Deu.1:32#5	D-DSM	οὗτος		0.80	
 Deu.1:33#3	A-NSM	πρότερος		0.80	
 Deu.1:33#8	V-PMN	ἐκλέγω		0.80	
@@ -567,7 +567,7 @@ Deu.3:17#12	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the cand
 Deu.3:17#16	N-ASF	Ἀσηδώθ	unsure	0.50	model: unsure
 Deu.3:18#7	D-DSM	ἐκεῖνος		0.80	
 Deu.3:18#20	V-AMP-NPM	ἐνοπλίζω		0.80	
-Deu.3:18#21	V-PNM-2P	προπορεύω		0.80	
+Deu.3:18#21	V-PNM-2P	προπορεύομαι		0.80	
 Deu.3:18#28	N-GSM	Ἰσραήλ		0.80	
 Deu.3:19#1	CONJ	πλήν		0.80	
 Deu.3:19#6	T-NPN	ὁ		0.80	

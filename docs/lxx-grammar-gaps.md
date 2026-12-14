@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 462,107 words of the shipped chapters, 1075 distinct parsing codes (128 of the gaps below are in no chapter of the New Testament).
 * **281 codes have a table but no cell for the form** (4,625 words), 94 have a cell in another table than the one the word sheet shows (12,445 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (118,251 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 4679 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 4677 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -62,7 +62,7 @@ How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the 
 | V-RMI-2S | 10 | future-and-aorist | tense-perfect | no | διαμεμαρτύρησαι (διαμαρτυρέω) Exo 19:23 |
 | V-PMI-2P | 7 | eimi | voice-middle | no | δικάζεσθε (δικάζω) Jdg 6:31 |
 | V-FNI-3S | 6 | eimi | voice-middle-or-passive | no | ἐντελεῖται (ἐντέλλω) Num 9:8 |
-| V-PPI-2P | 5 | eimi | voice-passive | no | ἐκπορεύεσθε (ἐκπορεύω) Exo 13:4 |
+| V-PPI-2P | 5 | eimi | voice-passive | no | ἐκπορεύεσθε (ἐκπορεύομαι) Exo 13:4 |
 | V-RDI-3S | 5 | perfect-and-pluperfect | voice-middle | yes | Παρῄτηται (παραιτέομαι) 1sa 20:28 |
 | V-IDI-3P | 4 | eimi | voice-middle | no | παρεγίνοντο (παραγίνομαι) Exo 36:4 |
 | V-IPI-2S | 4 | eimi | voice-passive | yes | ἐνεπίπλω. (ἐμπίπλημι) Eze 16:28 |
@@ -184,7 +184,7 @@ How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the 
 | V-PPP-APF | 6 | participle | voice-passive | no | ἀλλασσομένας (ἀλλάσσω) Jdg 14:13 |
 | V-PPP-GSN | 6 | eimi | voice-passive | no | φερομένου, (φέρω) Lev 26:36 |
 | V-PPP-NPN | 6 | participle | voice-passive | no | ἀναπαυόμενα (ἀναπαύω) Gen 29:2 |
-| V-RMP-APM | 6 | participle | tense-perfect | yes | εἰσπεπορευμένους (εἰσπορεύω) Exo 14:28 |
+| V-RMP-APM | 6 | participle | tense-perfect | yes | εἰσπεπορευμένους (εἰσπορεύομαι) Exo 14:28 |
 | V-PMP-DSM | 5 | participle | voice-middle | no | ἐπιδεομένῳ, (ἐπιδέω) Deu 15:9 |
 | V-PMP-NSF | 5 | eimi | voice-middle | no | ἁπτομένη (ἅπτω) Num 19:22 |
 | V-PNP-VPM | 5 | participle | case-vocative | yes | φοβούμενοι (φοβέω) Psa 65:16 |
@@ -452,15 +452,15 @@ None.
 
 | Lemma | Words | Example |
 | --- | ---: | --- |
-| πορεύομαι | 987 | πορευθήτω (πορεύομαι) 2sa 13:24 |
+| πορεύομαι | 988 | πορευθήτω (πορεύομαι) 2sa 13:24 |
 | Σαλωμών | 314 | Σαλωμών, (Σαλωμών) 2sa 5:14 |
 | Μωυσῆς | 305 | Μωυσῆν (Μωυσῆς) Exo 2:10 |
 | Μωάβ | 161 | Μωάβ. (Μωάβ) Jer 31:1 |
 | ἐξολεθρεύω | 154 | ἐξωλέθρευσεν (ἐξολεθρεύω) Deu 31:4 |
 | Ἰωάβ | 153 | Ἰωὰβ (Ἰωάβ) 2sa 2:13 |
+| εἰσπορεύομαι | 136 | εἰσπορεύσεται (εἰσπορεύομαι) Jer 43:29 |
+| ἐκπορεύομαι | 135 | ἐκπορευόμενα (ἐκπορεύομαι) Deu 23:23 |
 | Δαυείδ | 133 | Δαυεὶδ (Δαυείδ) 1sa 16:21 |
-| εἰσπορεύομαι | 133 | εἰσπορεύσεται (εἰσπορεύομαι) Jer 43:29 |
-| ἐκπορεύομαι | 133 | ἐκπορευόμενα (ἐκπορεύομαι) Deu 23:23 |
 | Σειών | 126 | Σειών, (Σειών) 1ki 3:15 |
 | Γαλαάδ | 124 | Γαλαὰδ (Γαλαάδ) Deu 4:43 |
 | Ἰωναθάν | 116 | Ἰωναθὰν (Ἰωναθάν) 1sa 13:3 |
@@ -603,7 +603,7 @@ None.
 | Σειβά | 16 | Σειβά, (Σειβά) 2sa 9:2 |
 | Σοκχώθ | 16 | Σοκχὼθ (Σοκχώθ) 1ki 21:16 |
 
-…and 4529 more.
+…and 4527 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
@@ -611,9 +611,9 @@ Only the ideas that say which form a word is (a case, a gender, a number, a pers
 
 | Idea | Words | Codes | Tables | In a Reading lesson | In the New Testament |
 | --- | ---: | ---: | ---: | --- | --- |
-| number-singular | 244,692 | 566 | 19 | no | yes |
+| number-singular | 244,690 | 566 | 19 | no | yes |
 | gender-masculine | 134,396 | 272 | 9 | no | yes |
-| number-plural | 91,665 | 489 | 19 | no | yes |
+| number-plural | 91,667 | 489 | 19 | no | yes |
 | case-genitive | 83,061 | 152 | 9 | no | yes |
 | case-accusative | 81,219 | 167 | 8 | no | yes |
 | case-nominative | 72,135 | 182 | 9 | no | yes |

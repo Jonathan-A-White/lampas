@@ -19,7 +19,7 @@ Deu.4:3#21	V-AAI-3S	ἐκτρίβω		0.80
 Deu.4:4#4	V-PNP-NPM	πρόσκειμαι		0.80	
 Deu.4:5#2	V-RAI-1S	δείκνυμι		0.80	
 Deu.4:5#4	N-APN	δικαίωμα		0.80	
-Deu.4:5#19	V-PNI-2P	εἰσπορεύω	unsure	0.50	model: unsure
+Deu.4:5#19	V-PNI-2P	εἰσπορεύομαι	unsure	0.50	model: unsure
 Deu.4:6#2	V-FDI-2P	φυλάσσω	unsure	0.50	model: unsure
 Deu.4:6#13	PREP	ἐναντίον		0.80	
 Deu.4:6#19	A-APN	πᾶς		0.80	
@@ -81,7 +81,7 @@ Deu.4:13#20	A-APF	λίθινος		0.80
 Deu.4:14#8	D-DSM	ἐκεῖνος		0.80	
 Deu.4:14#11	N-APN	δικαίωμα		0.80	
 Deu.4:14#15	P-APN	αὐτός		0.80	
-Deu.4:14#23	V-PNI-2P	εἰσπορεύω	unsure	0.50	model: unsure
+Deu.4:14#23	V-PNI-2P	εἰσπορεύομαι	unsure	0.50	model: unsure
 Deu.4:15#2	V-FDI-2P	φυλάσσω	unsure	0.50	model: unsure
 Deu.4:15#10	N-ASN	ὁμοίωμα		0.80	
 Deu.4:15#20	N-DSM	Χωρήβ	unsure	0.50	model: unsure
@@ -430,7 +430,7 @@ Deu.6:1#7	N-NPN	δικαίωμα		0.80
 Deu.6:1#9	T-NPN	ὁ		0.80	
 Deu.6:1#10	N-NPN	κρίμα		0.80	
 Deu.6:1#11	K-APN	ὅσος		0.80	
-Deu.6:1#26	V-PNI-2P	εἰσπορεύω	unsure	0.50	model: unsure
+Deu.6:1#26	V-PNI-2P	εἰσπορεύομαι	unsure	0.50	model: unsure
 Deu.6:2#2	V-PPS-2P	φοβέω	unsure	0.50	model: unsure
 Deu.6:2#8	A-APN	πᾶς		0.80	
 Deu.6:2#9	T-APN	ὁ		0.80	
@@ -529,7 +529,7 @@ Deu.6:24#9	D-APN	οὗτος		0.80
 Deu.6:24#23	V-PAS-1P	ζάω		0.80	
 Deu.6:25#6	V-PMS-1P	φυλάσσω	unsure	0.50	model: unsure
 Deu.6:25#12	PREP	ἐναντίον		0.80	
-Deu.7:1#14	V-PNI-2S	εἰσπορεύω		0.80	
+Deu.7:1#14	V-PNI-2S	εἰσπορεύομαι		0.80	
 Deu.7:1#18	V-FAI-3S	ἐξαίρω		0.80	
 Deu.7:1#19	N-APN	ἔθνος		0.80	
 Deu.7:1#20	A-APN	μέγας		0.80	

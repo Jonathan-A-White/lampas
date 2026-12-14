@@ -286,7 +286,7 @@ Isa.30:24#15	N-DSF	κριθή		0.80
 Isa.30:24#16	V-RPP-DSF	λικμάω		0.80	
 Isa.30:25#11	A-GSM	μετέωρος		0.80	
 Isa.30:25#12	N-NSN	ὕδωρ, ὕδατος		0.80	
-Isa.30:25#13	V-PNP-NSN	διαπορεύω	unsure	0.50	model: unsure
+Isa.30:25#13	V-PNP-NSN	διαπορεύομαι	unsure	0.50	model: unsure
 Isa.30:25#18	CONJ	ὅταν		0.80	
 Isa.30:25#21	CONJ	ὅταν		0.80	
 Isa.30:25#23	N-NPM	πύργος		0.80	
@@ -329,7 +329,7 @@ Isa.30:28#25	N-NSF	πλάνησις		0.80
 Isa.30:28#30	N-ASN	πρόσωπον		0.80	
 Isa.30:28#31	P-GPM	αὐτός		0.80	
 Isa.30:29#3	A-GSN	πᾶς	unsure	0.50	model: unsure
-Isa.30:29#8	V-PNN	εἰσπορεύω	unsure	0.50	model: unsure
+Isa.30:29#8	V-PNN	εἰσπορεύομαι	unsure	0.50	model: unsure
 Isa.30:29#10	T-APN	ὁ		0.80	
 Isa.30:29#11	A-APN	ἅγιος		0.80	
 Isa.30:29#14	A-GSN	πᾶς	unsure	0.50	model: unsure

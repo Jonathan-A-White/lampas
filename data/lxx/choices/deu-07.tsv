@@ -58,7 +58,7 @@ Deu.30:16#28	P-GSM	αὐτός		0.80
 Deu.30:16#30	T-APF	ὁ		0.80	
 Deu.30:16#31	N-APF	κρίσις	guess	0.40	guess: the model chose outside the candidates
 Deu.30:16#32	P-GSM	αὐτός		0.80	
-Deu.30:16#51	V-PNI-2S	εἰσπορεύω	unsure	0.50	model: unsure
+Deu.30:16#51	V-PNI-2S	εἰσπορεύομαι	unsure	0.50	model: unsure
 Deu.30:17#3	V-2AAS-3S	μεθίστημι		0.80	
 Deu.30:17#11	V-APP-NSM	πλανάω		0.80	
 Deu.30:17#17	P-DPM	αὐτός		0.80	
@@ -80,7 +80,7 @@ Deu.30:20#38	N-DSM	Ἰσαάκ		0.80
 Deu.30:20#40	N-DSM	Ἰακώβ		0.80	
 Deu.30:20#42	P-DPM	αὐτός		0.80	
 Deu.31:1#12	N-GSM	Ἰσραήλ		0.80	
-Deu.31:2#15	V-PNN	εἰσπορεύω		0.80	
+Deu.31:2#15	V-PNN	εἰσπορεύομαι		0.80	
 Deu.31:2#24	V-FDI-2S	διαβαίνω		0.80	
 Deu.31:3#12	T-APN	ὁ		0.80	
 Deu.31:3#13	N-APN	ἔθνος		0.80	

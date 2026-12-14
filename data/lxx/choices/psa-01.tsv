@@ -280,7 +280,7 @@ Psa.8:8#9	N-APN	κτῆνος		0.80
 Psa.8:9#1	T-APN	ὁ		0.80	
 Psa.8:9#2	N-APN	πετεινός		0.80	
 Psa.8:9#10	T-APN	ὁ		0.80	
-Psa.8:9#11	V-PMP-APN	διαπορεύω	unsure	0.50	model: unsure
+Psa.8:9#11	V-PMP-APN	διαπορεύομαι	unsure	0.50	model: unsure
 Psa.8:10#6	A-NSN	θαυμαστός		0.80	
 Psa.8:10#7	T-NSN	ὁ		0.80	
 Psa.8:10#8	N-NSN	ὄνομα		0.80	

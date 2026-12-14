@@ -530,7 +530,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.2:35#213	T-APN	ὁ		0.80	
 1Ki.2:35#214	N-APN	ἔργον		0.80	
 1Ki.2:35#230	T-APN	ὁ		0.80	
-1Ki.2:35#231	N-ASN	Βαλλάθ	unsure	0.50	model: unsure
+1Ki.2:35#231	N-APN	Βαλλάθ		0.80	
 1Ki.2:35#232	CONJ	πλήν	unsure	0.50	model: unsure
 1Ki.2:35#234	T-ASN	ὁ		0.80	
 1Ki.2:35#242	T-ASN	ὁ		0.80	

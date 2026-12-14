@@ -488,7 +488,7 @@ Gen.28:14#4	N-NSN	σπέρμα		0.80
 Gen.28:14#12	V-FPI-3S	πλατύνω		0.80	
 Gen.28:14#23	N-APF	ἀνατολή		0.80	
 Gen.28:15#12	ADV	οὗ	unsure	0.50	model: unsure
-Gen.28:15#14	V-AOS-2S	πορεύω		0.80	
+Gen.28:15#14	V-AOS-2S	πορεύομαι		0.80	
 Gen.28:15#16	V-FAI-1S	ἀποστρέφω		0.80	
 Gen.28:15#26	V-PAS-1S	ἐγκαταλείπω	unsure	0.50	model: unsure
 Gen.28:15#31	A-APN	πᾶς		0.80	

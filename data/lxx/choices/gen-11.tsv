@@ -351,7 +351,7 @@ Gen.44:29#17	V-FAI-2P	κατάγω		0.80
 Gen.44:29#19	T-ASN	ὁ		0.80	
 Gen.44:29#20	N-ASN	γῆρας		0.80	
 Gen.44:29#24	N-GSM	ᾍδης		0.80	
-Gen.44:30#4	V-PNI-1S	εἰσπορεύω	unsure	0.50	model: unsure
+Gen.44:30#4	V-PNI-1S	εἰσπορεύομαι	unsure	0.50	model: unsure
 Gen.44:30#13	T-NSN	ὁ		0.80	
 Gen.44:30#14	N-NSN	παιδάριον		0.80	
 Gen.44:30#22	P-GSM	αὐτός		0.80	

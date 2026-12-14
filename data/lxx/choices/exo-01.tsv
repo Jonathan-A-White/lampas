@@ -4,7 +4,7 @@ Exo.1:1#2	T-NPN	ὁ		0.80
 Exo.1:1#3	N-NPN	ὄνομα		0.80	
 Exo.1:1#6	N-GSM	Ἰσραήλ		0.80	
 Exo.1:1#7	T-GPM	ὁ		0.80	
-Exo.1:1#8	V-RPP-GPM	εἰσπορεύω		0.80	
+Exo.1:1#8	V-RPP-GPM	εἰσπορεύομαι		0.80	
 Exo.1:1#12	N-ASM	Ἰακώβ		0.80	
 Exo.1:1#15	P-GPM	αὐτός		0.80	
 Exo.1:1#18	P-GPM	αὐτός		0.80	
@@ -351,7 +351,7 @@ Exo.3:18#12	N-GSM	Ἰσραήλ		0.80
 Exo.3:18#14	N-ASM	Φαραώ		0.80	
 Exo.3:18#23	T-GPM	ὁ		0.80	
 Exo.3:18#24	N-GPM	Ἑβραῖος		0.80	
-Exo.3:18#27	V-AMS-1P	πορεύω	unsure	0.50	model: unsure
+Exo.3:18#27	V-AMS-1P	πορεύομαι	unsure	0.50	model: unsure
 Exo.3:18#30	A-GPF	τρεῖς, τρία		0.80	
 Exo.3:18#36	V-AAS-1P	θύω		0.80	
 Exo.3:19#3	V-RAI-1S	εἴδω		0.80	
@@ -483,7 +483,7 @@ Exo.4:20#12	T-APN	ὁ		0.80
 Exo.4:20#13	N-APN	ὑποζύγιον		0.80	
 Exo.4:20#30	P-GSM	αὐτός		0.80	
 Exo.4:21#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
-Exo.4:21#6	V-PNP-GSM	πορεύω		0.80	
+Exo.4:21#6	V-PNP-GSM	πορεύομαι		0.80	
 Exo.4:21#9	V-PAP-GSM	ἀποστρέφω		0.80	
 Exo.4:21#13	A-APN	πᾶς		0.80	
 Exo.4:21#14	T-APN	ὁ		0.80	
@@ -567,7 +567,7 @@ Exo.5:5#11	V-AAS-1P	καταπαύω		0.80
 Exo.5:6#3	N-NSM	Φαραώ		0.80	
 Exo.5:7#4	N-ASN	ἄχυρον		0.80	
 Exo.5:7#11	ADV	χθές		0.80	
-Exo.5:7#16	V-PNM-3P	πορεύω		0.80	
+Exo.5:7#16	V-PNM-3P	πορεύομαι		0.80	
 Exo.5:7#18	V-2AAM-3P	συνάγω		0.80	
 Exo.5:7#19	F-3DPM	ἑαυτοῦ		0.80	
 Exo.5:7#20	N-APN	ἄχυρον		0.80	
@@ -646,7 +646,7 @@ Exo.5:20#3	N-DSM	Μωϋσῆς, Μωσῆς		0.80
 Exo.5:20#5	N-DSM	Ἀαρών		0.80	
 Exo.5:20#6	V-PNP-DPM	ἔρχομαι		0.80	
 Exo.5:20#9	P-DPM	αὐτός		0.80	
-Exo.5:20#10	V-PNP-GPM	ἐκπορεύω		0.80	
+Exo.5:20#10	V-PNP-GPM	ἐκπορεύομαι		0.80	
 Exo.5:20#11	P-GPM	αὐτός		0.80	
 Exo.5:20#13	N-GSM	Φαραώ		0.80	
 Exo.5:21#3	P-DPM	αὐτός		0.80	
@@ -664,7 +664,7 @@ Exo.5:22#11	V-AAI-2S	κακόω		0.80
 Exo.5:22#17	I-ASN	τίς		0.80	
 Exo.5:22#18	V-RAI-2S	ἀποστέλλω		0.80	
 Exo.5:23#3	R-GSM	ὅς, ἥ	unsure	0.50	model: unsure
-Exo.5:23#4	V-RPI-1S	πορεύω	unsure	0.50	model: unsure
+Exo.5:23#4	V-RPI-1S	πορεύομαι	unsure	0.50	model: unsure
 Exo.5:23#6	N-ASM	Φαραώ		0.80	
 Exo.5:23#9	T-DSN	ὁ		0.80	
 Exo.5:23#10	S-2SDSN	σός		0.80	

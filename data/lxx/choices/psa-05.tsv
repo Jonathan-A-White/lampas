@@ -86,7 +86,7 @@ Psa.54:15#3	T-ASN	ὁ		0.80
 Psa.54:15#4	P-ASN	αὐτός		0.80	
 Psa.54:15#5	V-AAI-2S	γλυκαίνω	guess	0.40	guess: the model answered with no candidates
 Psa.54:15#6	N-APN	ἔδεσμα		0.80	
-Psa.54:15#12	V-AOI-1P	πορεύω		0.80	
+Psa.54:15#12	V-AOI-1P	πορεύομαι		0.80	
 Psa.54:15#14	N-DSF	ὁμόνοια		0.80	
 Psa.54:16#6	V-2AAM-3P	καταβαίνω	guess	0.40	guess: the model answered with no candidates
 Psa.54:16#8	N-GSM	ᾍδης		0.80	
@@ -224,7 +224,7 @@ Psa.57:7#6	P-GPM	αὐτός		0.80
 Psa.57:7#10	P-GPM	αὐτός		0.80	
 Psa.57:8#1	V-FPI-3P	ἐξουδενόω		0.80	
 Psa.57:8#3	N-NSN	ὕδωρ, ὕδατος		0.80	
-Psa.57:8#4	V-PNP-NSN	διαπορεύω		0.80	
+Psa.57:8#4	V-PNP-NSN	διαπορεύομαι		0.80	
 Psa.57:8#5	V-FAI-3S	ἐντείνω		0.80	
 Psa.57:8#6	T-ASN	ὁ		0.80	
 Psa.57:8#7	N-ASN	τόξον		0.80	
