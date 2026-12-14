@@ -23,7 +23,7 @@ import { RAW_DIR, STEP, SWETE, SWETE_VERSIFICATION, SWETE_WORDS, TAGNT_FILES, fe
 import { AGREEMENT_LAYER, checkAgreement, type AgreementStats } from './agreement';
 import { bareOf, bookOf, hasAccent, hasLower, hasTwoAccents, keyOf, spellings, sweteTokens, type EditorSign, type SweteWord } from './swete';
 import { analysesOf, formIndex, readTagnt, settle, type Analysis, type FormIndex } from './tagnt';
-import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, misprintedNameForm, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type NameIndex, type Parser } from './parser';
+import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, letterNameLemma, misprintedNameForm, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type NameIndex, type Parser } from './parser';
 import { TBESG_FILE, lemmaCount, readTbesg, readTbesgNames } from './tbesg';
 
 export const OUT_DIR = join('data', 'lxx');
@@ -327,7 +327,7 @@ export function isWholeClause(words: ReadonlyArray<Pick<SweteWord, 'verse' | 'di
 function withFormNames(words: readonly SweteWord[], outs: ReadonlyArray<DerivedWord | PendingWord>, names: NameIndex): Array<DerivedWord | PendingWord> {
   return outs.map((out, i) => {
     if (isDerived(out) || out.candidates.length > 0 || (opensClause(words, i) && !isWholeClause(words, i))) return out;
-    const lemma = formNameLemma(words[i].form);
+    const lemma = formNameLemma(words[i].form) ?? (isWholeClause(words, i) ? letterNameLemma(words[i].form) : undefined);
     if (!lemma) return out;
     // Swete's misprint of a known name (Ἰσραὴγ for Ἰσραήλ) is that name's, in every case of its gender, and no name of its own (story mw-u2w5klk.671)
     const misprint = misprintedNameForm(words[i].form, names);
@@ -382,8 +382,10 @@ function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<Deriv
     if (own.length || named.length) {
       more = named.map((c) => ({ ...c, via: [VIA_CAPITAL_LEXICON, ...c.via] }));
     } else {
-      if (trained.lowerCase.has(keyOf(word.form)) || hasTwoAccents(word.form)) return out;
-      const lemma = formNameLemma(word.form);
+      // a letter name of the acrostic that is all of its clause (Ἥ, Φή) is a name by that, the common word it spells (ἥ, φή) being written in lower case elsewhere
+      const letter = isWholeClause(words, i) ? letterNameLemma(word.form) : undefined;
+      if (!letter && (trained.lowerCase.has(keyOf(word.form)) || hasTwoAccents(word.form))) return out;
+      const lemma = letter ?? formNameLemma(word.form);
       if (!lemma) return out;
       more = formNameCandidates(lemma).map((c) => ({ ...c, support: 0, share: 0, via: [VIA_CAPITAL_FORM], source: 'form' as const }));
     }

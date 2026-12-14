@@ -676,6 +676,57 @@ describe("the editor's verse numbers are not words, and a letter name that is a 
   });
 });
 
+// The acrostic's two-letter letter names (story mw-u2w5klk.861): Ἥ (Heh, Lam.1:5#1), Φή (Pe, 1:17#1), Βή (Beth, 3:5#1) end in an accented vowel and are all of their clause, but formNameLemma
+// refuses a word of two letters that ends in a vowel (Ὤ, Ἦ), so they had no name candidate: Βή none at all, Ἥ and Φή only the common words' (ὅς, φημί).
+describe('the two-letter letter names of the acrostic are names (mw-u2w5klk.861)', () => {
+  const row = (ref: string, form: string, strong: string, morph: string, lemma: string): string => `${ref}=NKO\t${form} (x)\tgloss\t${strong}=${morph}\t${lemma}=gloss\tNA28+`;
+  const verses: Record<string, string[]> = {
+    'Lam.1:1': ['καὶ', 'ἣ', 'ἐστιν', 'φησὶν'],
+    'Lam.1:2': ['Ἥ.', 'Κλαίουσα', 'ἔκλαυσεν'],
+    'Lam.1:3': ['Φή.', 'Διεπέτασεν'],
+    'Lam.1:4': ['Βή.', 'Ἀνῳκοδόμησεν'],
+    'Lam.1:5': ['Ὁ', 'Ἥ', 'καὶ', 'Βή', 'καὶ', 'Ὤ.'],
+    'Lam.1:6': ['Ὤ.', 'Ἦ.', 'Ἥ'],
+  };
+  const lines: string[] = [];
+  const starts: string[] = [];
+  for (const [ref, ws] of Object.entries(verses)) {
+    starts.push(`${lines.length + 1}\t${ref}`);
+    for (const w of ws) lines.push(`${lines.length + 1}\t${w}`);
+  }
+  const lam = deriveBook(
+    {
+      versification: starts.join('\n'),
+      words: lines.join('\n'),
+      tagnt: [
+        row('Mat.1.2#2', 'καὶ', 'G2532', 'CONJ', 'καί'),
+        row('Mat.1.3#1', 'ἣ', 'G3739', 'R-NSF', 'ὅς'),
+        row('Mat.1.4#1', 'ἐστιν', 'G1510', 'V-PAI-3S', 'εἰμί'),
+        row('Mat.1.5#1', 'φησίν', 'G5346', 'V-PAI-3S', 'φημί'),
+      ],
+      tbesg: [
+        'G2532\tG2532 =\tG2532\tκαί\tkai\tG:CONJ\tand\t <b>καί</b>',
+        'G3739\tG3739 =\tG3739\tὅς, ἥ, ὅ\the\tG:R\twho\t <b>ὅς</b>',
+        'G5346\tG5346 =\tG5346\tφημί\tphemi\tG:V\tsay\t <b>φημί</b>',
+      ].join('\n'),
+    },
+    'lam',
+  );
+  const names = (ref: string): string[] => [...new Set(outOf(lam, ref).candidates.filter((c) => c.source === 'form').map((c) => c.lemma))];
+
+  it('gives Ἥ, Φή and Βή, each all of its clause, the form as the lemma, beside any common word its letters spell', () => {
+    for (const [ref, lemma] of [['Lam.1:2#1', 'Ἥ'], ['Lam.1:3#1', 'Φή'], ['Lam.1:4#1', 'Βή']] as const) {
+      expect(names(ref), ref).toEqual([nfc(lemma)]);
+      expect(outOf(lam, ref).candidates.filter((c) => c.source === 'form'), ref).toHaveLength(15);
+    }
+  });
+
+  it('holds out the same words when they do not stand alone, and Ὤ, Ἦ, which are interjections', () => {
+    // Ἥ, Βή inside a clause or ending a verse with no mark (not a whole clause), and Ὤ. Ἦ. (not an η with an acute or a grave)
+    for (const ref of ['Lam.1:5#2', 'Lam.1:5#4', 'Lam.1:6#3']) expect(names(ref), ref).toEqual([]);
+  });
+});
+
 describe('a name written with a capital mid-clause is not settled on the common word its letters spell (mw-u2w5klk.25)', async () => {
   const tagntRow = (ref: string, form: string, strong: string, morph: string, lemma: string): string => `${ref}=NKO\t${form} (x)\tgloss\t${strong}=${morph}\t${lemma}=gloss\tNA28+`;
   // the rules the parser learns: -ων for -ς N-GPM (ἰχθύων), -ων for -ος N-GPF (ὁδῶν), -ης for -α N-GSF (γάζης, which layer 1 also has, Acts 8:27)

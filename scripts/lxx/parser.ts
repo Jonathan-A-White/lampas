@@ -416,6 +416,18 @@ export function formNameLemma(form: string): string | undefined {
   return acute && 'αιηωυο'.includes(m[1]) ? lemma : undefined;
 }
 
+/**
+ * The lemma of an acrostic's letter name of one or two letters, which formNameLemma refuses for its length (Ἥ, Φή, Βή of Lamentations; story mw-u2w5klk.861): a capitalised Greek word of one or two
+ * letters that ends in η with the acute or grave on it (the Hebrew he, pe and beth; a circumflex Ἦ, an unaccented Ἡ and a lone Ὤ are Greek's). The caller must have the word all of its clause (derive.ts
+ * isWholeClause), as the other letter names are read; the form in NFC, its grave an acute, is the lemma. Undefined for any other word.
+ */
+export function letterNameLemma(form: string): string | undefined {
+  const f = form.normalize('NFC');
+  if (!isCapital(f) || !/^[\p{Script=Greek}]+$/u.test(f) || [...f].length > 2) return undefined;
+  const m = /η([\u0313\u0314]?)([\u0300\u0301])$/.exec(f.normalize('NFD').toLowerCase());
+  return m ? f.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC') : undefined;
+}
+
 /** Whether a form (NFD, lower case) ends in ε right after a vowel that is an ε, or that has an acute, grave or circumflex on it (a diaeresis is not an accent). */
 function hiatus(d: string): boolean {
   const units = [...d.matchAll(/(\p{L})([\u0300-\u036f]*)/gu)];
