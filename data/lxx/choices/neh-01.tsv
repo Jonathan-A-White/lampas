@@ -339,7 +339,7 @@ Neh.3:25#1	N-GSM	Φαλάλ	unsure	0.50	model: unsure
 Neh.3:25#3	N-GSM	Εὐεί		0.80	
 Neh.3:25#19	A-NSM	ἀνώτερος		0.80	
 Neh.3:25#28	N-NSM	Φαδαιά		0.80	
-Neh.3:25#30	N-GSM	Φορός	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Neh.3:25#30	N-GSM	Φορός		0.80	
 Neh.3:26#3	N-NPM	Καθεινείμ		0.80	
 Neh.3:26#7	T-DSM	ὁ	unsure	0.50	model: unsure
 Neh.3:26#8	N-DSM	Ὦφαλ	unsure	0.50	model: unsure

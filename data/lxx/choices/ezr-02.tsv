@@ -319,7 +319,7 @@ Ezr.8:2#7	N-GSM	Ἰθαμάρ		0.80
 Ezr.8:2#8	N-NSM	Δανιήλ		0.80	
 Ezr.8:2#11	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Ezr.8:3#3	N-GSM	Σαναχιά		0.80	
-Ezr.8:3#6	N-GSM	Φορός	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Ezr.8:3#6	N-GSM	Φορός		0.80	
 Ezr.8:3#10	P-GSM	αὐτός		0.80	
 Ezr.8:3#11	T-NSN	ὁ	unsure	0.50	model: unsure
 Ezr.8:3#12	N-NSN	σύστρεμμα	unsure	0.50	model: unsure

@@ -356,7 +356,7 @@ Jer.25:19#4	A-GSN	ἔσχατος	unsure	0.50	model: unsure
 Jer.25:19#8	V-FAI-1S	ἀποστρέφω		0.80	
 Jer.25:19#11	N-GSM	Αἰλάμ		0.80	
 Jer.26:1#3	V-PAP-GSM	βασιλεύω		0.80	
-Jer.26:1#4	N-GSM	Σεδεκίας	guess	0.40	guess: the model chose outside the candidates
+Jer.26:1#4	N-GSM	Σεδεκίας		0.80	
 Jer.26:1#11	N-GSM	Αἰλάμ		0.80	
 Jer.26:2#5	N-GSM	Φαραώ		0.80	
 Jer.26:2#6	N-GSM	Νεχαώ		0.80	

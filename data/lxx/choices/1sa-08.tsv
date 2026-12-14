@@ -77,7 +77,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.31:10#4	N-APN	σκεῦος		0.80	
 1Sa.31:10#5	P-GSM	αὐτός		0.80	
 1Sa.31:10#7	T-ASN	ὁ		0.80	
-1Sa.31:10#8	N-ASN	Ἀσταρτεῖον	guess	0.40	guess: the model answered with no candidates
+1Sa.31:10#8	N-ASN	Ἀσταρτεῖον		0.80	
 1Sa.31:10#10	T-ASN	ὁ		0.80	
 1Sa.31:10#11	N-ASN	σῶμα		0.80	
 1Sa.31:10#12	P-GSM	αὐτός		0.80	
