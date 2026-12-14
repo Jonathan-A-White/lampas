@@ -546,7 +546,7 @@ export function indeclinableSReadings(form: string): Array<{ lemma: string; morp
 /**
  * The readings of a name in -ς that indeclinableSReadings does not take (story mw-u2w5klk.843, a fold of .670 .819): Φαθωρῆς with the circumflex, Τάφναις and every name in -ις with its acute earlier, Φορός with the acute on
  * its -ός. The genitive, dative and accusative of both genders (of the masculine alone for -ός, a man's name; the genitive alone for -ῆς), the form as the lemma, in the order of the cases. None for another form: a name in -ῆς that
- * carries no circumflex, a name in -ιδος, a lower-case word. A Greek name such as Μωσῆς is read by its own declension elsewhere; these readings are offered beside it only where the listing has no candidate.
+ * carries no circumflex, a name in -ιδος, a lower-case word. Μωσῆς, Μωϋσῆς is none (a Greek name, declined).
  */
 function undeclinedSReadings(form: string): Array<{ lemma: string; morph: string }> {
   const f = acuteOf(form.normalize('NFC'));
@@ -601,7 +601,7 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
     // the genitive of a name in -ών (Σαλωμῶντος of Σαλωμών, Pro.1:1#2; story mw-u2w5klk.562): -ῶντος, the stem's -ωντ- dropped before the nominative's -ν
     if (/ῶντος$/u.test(f) && [...f].length > 6) add(`${f.slice(0, -5)}ών`, 'N-GSM');
     // a Hebrew name Swete writes in a Greek ending that indeclinableSReadings does not take (story mw-u2w5klk.843; the one place the three kinds are made): -ῆς with the circumflex (Φαθωρῆς, Eze.29:14#12: a place
-    // after γῇ), -ις with the accent earlier (Τάφναις, Eze.30:18#3) and -ός with the acute (Φορός, Ezr.10:25#6: a man's name after υἱῶν); the genitive, dative and accusative, as the other names that do not decline are read
+    // after γῇ), -ις with the accent earlier (Τάφναις, Eze.30:18#3) and -ός with the acute (Φορός, Ezr.10:25#6: a man's name after υἱῶν); the genitive (the dative and accusative too but for -ῆς), as the other names that do not decline are read
     for (const c of undeclinedSReadings(f)) add(c.lemma, c.morph);
   } else if (itisParts(f)) {
     // a name in -ίτης or -ίτις (Γαλααδείτης, Γαλααδείτις): the plural nominative and vocative in -ῖται, the accusative in -ῖτιν, the dative in -ίτιδι, the genitive plural in -ειτῶν (Γαβαωνεῖται, Βασανεῖτιν, Σουμανείτιδι, Μωαβειτῶν)
