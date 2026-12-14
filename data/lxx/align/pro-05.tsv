@@ -115,7 +115,7 @@ Pro.5:5	ok	established.	19		0.80
 Pro.5:9	ok	to	0		0.80
 Pro.5:9	ok	substance	8		0.80
 Pro.5:12	ok	I	10		0.80
-Pro.5:13	ok	I	12		0.80
+Pro.5:13	ok	me,	4		0.80
 Pro.5:13	ok	apply	9		0.80
 Pro.5:16	ok	you,	2		0.80
 Pro.5:16	ok	into	8		0.80
@@ -149,3 +149,7 @@ Pro.5:21	fix	he looks on	9,15		0.80
 Pro.5:23	fix	he is cast forth	10		0.80
 Pro.5:23	fix	Such a man dies	0,1		0.80
 Pro.5:22	fix	his own	6		0.80
+Pro.5:13	fix	I apply	9		0.80
+Pro.5:13	fix	my ear.	10,11,12		0.80
+Pro.5:13	fix	I heard	1		0.80
+Pro.5:13	fix	me, neither did	7,8		0.80
