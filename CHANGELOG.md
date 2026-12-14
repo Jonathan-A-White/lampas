@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.624
+_2026-12-14_
+- Fixed: In Genesis, about sixty English words in the Septuagint now open the Greek word they translate instead of a neighbouring word's.
+
 ## 0.7.620
 _2026-12-14_
 - Fixed: a one-letter Greek word's sound, tapped while a recorded reading is paused in the car, is now played with the car's microphone shut so it is not lost.
