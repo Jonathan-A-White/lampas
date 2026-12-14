@@ -113,7 +113,7 @@
     },
     "18": {
       "gaps": 0,
-      "model": 8,
+      "model": 7,
       "leftovers": [
         ["18:3:father", "added-exo"],
         ["18:5:forth", "particle-exo"],
@@ -121,7 +121,6 @@
         ["18:9:things", "added-exo"],
         ["18:16:give", "pair-exo"],
         ["18:23:own", "added-exo"],
-        ["18:25:people", "added-exo"],
         ["18:27:own", "added-exo"]
       ]
     },

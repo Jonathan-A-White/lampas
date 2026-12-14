@@ -191,16 +191,41 @@ Exo.18:27	1	dismissed	0		0.80
 Exo.18:27	2	he	-		0.80
 Exo.18:27	3	own	-		0.80
 Exo.18:27	3	land.	9,10		0.80
+Exo.18:1	ok	heard	0		0.80
+Exo.18:5	ok	went	1		0.80
+Exo.18:5	ok	wilderness,	16		0.80
+Exo.18:12	ok	came	11		0.80
+Exo.18:12	ok	eat	19		0.80
+Exo.18:16	ok	teach	12		0.80
 Exo.18:18	ok	you	11		0.80
+Exo.18:20	ok	show	12		0.80
+Exo.18:22	ok	relieve	22		0.80
+Exo.18:23	ok	attend,	11		0.80
+Exo.18:25	ok	them	10		0.80
+Exo.18:25	ok	over	11		0.80
+Exo.18:27	ok	returned	7		0.80
+Exo.18:3	fix	strange	15		0.80
+Exo.18:3	fix	land;	14		0.80
 Exo.18:4	fix	he has rescued me out	16,17		0.80
+Exo.18:4	fix	my father	11,12		0.80
+Exo.18:4	fix	my helper,	13,14		0.80
 Exo.18:8	fix	to	-		0.80
 Exo.18:8	fix	that had befallen	22,23		0.80
 Exo.18:9	fix	rescued them out	12,13		0.80
+Exo.18:9	fix	at	3		0.80
+Exo.18:9	fix	to	-		0.80
+Exo.18:9	fix	them,	9		0.80
+Exo.18:9	fix	forasmuch as	11		0.80
+Exo.18:9	fix	he	-		0.80
 Exo.18:10	fix	has rescued them	6,7		0.80
 Exo.18:10	fix	he	-		0.80
 Exo.18:12	fix	whole burnt offerings	6		0.80
 Exo.18:13	fix	it came to pass	1		0.80
 Exo.18:13	fix	the morrow that	3,4		0.80
+Exo.18:14	fix	to the people?	14,15		0.80
+Exo.18:14	fix	till evening?	29,30		0.80
+Exo.18:14	fix	stand by	25		0.80
+Exo.18:14	fix	therefore	16,17		0.80
 Exo.18:21	fix	fearing God,	10		0.80
 Exo.18:21	fix	captains of fifties,	23		0.80
 Exo.18:21	fix	captains of tens.	25		0.80
@@ -208,4 +233,6 @@ Exo.18:23	fix	do this thing,	1,2,3,4		0.80
 Exo.18:23	fix	shall strengthen	5		0.80
 Exo.18:25	fix	captains of fifties	17		0.80
 Exo.18:25	fix	captains of tens	19		0.80
+Exo.18:25	fix	he	-		0.80
+Exo.18:25	fix	the people.	12		0.80
 Exo.18:26	fix	every light matter they	13,15,16		0.80

@@ -164,15 +164,12 @@ Psa.30:3	ok	Incline	0		0.80
 Psa.30:3	ok	rescue	8		0.80
 Psa.30:4	ok	you	7		0.80
 Psa.30:6	ok	commit	3		0.80
-Psa.30:8	ok	I	18		0.80
 Psa.30:8	ok	from	13		0.80
-Psa.30:10	ok	I	13		0.80
-Psa.30:10	ok	my	17		0.80
 Psa.30:10	ok	with	6		0.80
 Psa.30:10	ok	indignation,	7		0.80
-Psa.30:11	ok	my	22		0.80
 Psa.30:13	ok	forgotten	0		0.80
 Psa.30:13	ok	mind:	4		0.80
+Psa.30:16	ok	persecute	16		0.80
 Psa.30:19	ok	scorn.	15		0.80
 Psa.30:20	ok	laid	9		0.80
 Psa.30:20	ok	wrought	13		0.80
@@ -189,13 +186,25 @@ Psa.30:7	fix	persist	2		0.80
 Psa.30:7	fix	vanities:	3		0.80
 Psa.30:8	fix	upon	-		0.80
 Psa.30:8	fix	in your	3,4		0.80
+Psa.30:8	fix	I	-		0.80
+Psa.30:8	fix	my soul	16,17,18		0.80
+Psa.30:10	fix	I	-		0.80
+Psa.30:10	fix	my eye	8,9,10		0.80
+Psa.30:10	fix	my soul	11,12,13		0.80
+Psa.30:10	fix	by belly.	15,16,17		0.80
+Psa.30:11	fix	my life	4,5,6		0.80
+Psa.30:11	fix	my years	8,9,10		0.80
+Psa.30:11	fix	my strength	16,17,18		0.80
+Psa.30:11	fix	my bones	20,21,22		0.80
 Psa.30:12	fix	neighbors,	8,9		0.80
 Psa.30:12	fix	exceedingly so	11		0.80
 Psa.30:14	fix	life.	15,16		0.80
 Psa.30:14	fix	counsel	18		0.80
+Psa.30:16	fix	My lots	4,5,6		0.80
+Psa.30:16	fix	deliver me	7,8		0.80
 Psa.30:17	fix	shine	0		0.80
 Psa.30:17	fix	servant:	6		0.80
+Psa.30:17	fix	Make	-		0.80
 Psa.30:21	fix	secret	3		0.80
 Psa.30:21	fix	presence	5		0.80
 Psa.30:23	fix	therefore	8,14,15		0.80
-Psa.30:17	fix	Make	-		0.80
