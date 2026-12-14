@@ -2386,8 +2386,12 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   }
   // a possessive's readings: the same widening as the adjectives' above (`adjectiveReadings`), in the possessor's person the lemma has
   for (const c of [...out]) {
-    if (!c.morph.startsWith('S-')) continue;
-    for (const reading of adjectiveReadings(c, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_POSSESSIVE));
+    // Morpheus's A- code of ἐμός, ἡμέτερος or ὑμέτερος (ἡμέτερος A-NPN) is offered as the S- codes the choices use (story mw-u2w5klk.857); σός's A- code stays no reading
+    const aCoded = /^A-[NGDAV][SP][MFN]$/.test(c.morph) && A_CODED_POSSESSIVES.has(c.lemma.normalize('NFC'));
+    if (!c.morph.startsWith('S-') && !aCoded) continue;
+    // the possessive's branch of `adjectiveReadings` takes any S- code of the lemma: the lemma names the possessor's person
+    const seed = aCoded ? { ...c, morph: 'S-1SNSM' } : c;
+    for (const reading of adjectiveReadings(seed, form)) if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_POSSESSIVE));
   }
   // a possessive where no candidate of the word is of its lemma (story mw-u2w5klk.590, .631): TAGNT has no row for σῶν, σὴ, σῆς, ἡμετέρων, ὑμετέρᾳ or ἐμῇ, so the rule above had no possessive to widen and the model's was a guess. A lower-case form
   // that is the lemma's stem and an ending, and not a short pronoun (σου, σοι, σε, ἐμοῦ, ἐμοί, ἐμέ), is offered every case, number and gender its ending has, beside what the word had
@@ -2513,8 +2517,10 @@ export const VIA_ADVERB = 'the adverb TBESG heads of its own: the neuter of the 
 const POSSESSIVES: ReadonlyMap<string, readonly [stem: string, possessor: string, alpha: boolean]> = new Map(
   ([['σός', 'σ', '2S', false], ['ἐμός', 'εμ', '1S', false], ['ἡμέτερος', 'ημετερ', '1P', true], ['ὑμέτερος', 'υμετερ', '2P', true], ['σφέτερος', 'σφετερ', '3P', true]] as const).map(([lemma, stem, possessor, alpha]) => [lemma.normalize('NFC'), [stem, possessor, alpha]]),
 );
-/** The possessives whose A- codes are left alone: TAGNT's own S- code is theirs (the rules' A-ASN of σός is no reading). ἡμός, ὑμός and σφέτερος, Morpheus's lemmas, have A- codes, widened as any adjective. */
+/** The possessives whose A- codes `adjectiveReadings` leaves alone: TAGNT's own S- code is theirs (the rules' A-ASN of σός is no reading; the A- code of the other three is offered S- codes in `shapeReadings`, story mw-u2w5klk.857). ἡμός, ὑμός and σφέτερος, Morpheus's lemmas, have A- codes, widened as any adjective. */
 const S_CODED_POSSESSIVES: ReadonlySet<string> = new Set(['σός', 'ἐμός', 'ἡμέτερος', 'ὑμέτερος'].map((l) => l.normalize('NFC')));
+/** The possessives whose A- code Morpheus gives (ἡμέτερος A-NPN) and the choices write S- (S-1PNPN): `shapeReadings` offers the S- codes beside it. σός is not one: its A- code is no reading (tests/unit/lxx-possessive.test.ts). */
+const A_CODED_POSSESSIVES: ReadonlySet<string> = new Set(['ἐμός', 'ἡμέτερος', 'ὑμέτερος'].map((l) => l.normalize('NFC')));
 /** The possessives a form with none of its lemma's candidates is offered (σῶν, ἡμετέρων, ἐμῇ): in the order of their stems. */
 const NO_CANDIDATE_POSSESSIVES: readonly string[] = ['σός', 'ἐμός', 'ἡμέτερος', 'ὑμέτερος', 'σφέτερος'].map((l) => l.normalize('NFC'));
 /** The forms of ἐμός that are the personal pronoun's too (ἐμοῦ, ἐμοί, ἐμέ), bare: TAGNT tags them ἐγώ, and the pronoun is their reading before the possessive's (`SHORT_PRONOUNS` has the weak forms). */
