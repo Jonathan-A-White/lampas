@@ -35,14 +35,24 @@ afterEach(() => {
 });
 
 describe('Tools', () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it('reads the values at most twice when a dial moves, whatever the number of writes', async () => {
     render(<ToolsScreen />);
     await screen.findByRole('list', { name: 'Tools' });
     await waitFor(() => expect(counter.reads).toBeGreaterThanOrEqual(1));
+    // The settled query measures its quiet window by performance.now (src/settings/useSettledQuery.ts), so the burst is held on that clock: however slow the host writes, no window closes inside it.
+    const clock = { at: performance.now() };
+    vi.spyOn(performance, 'now').mockImplementation(() => clock.at);
     // a dial move: a dozen writes, one after the other
     for (let n = 1; n <= 12; n += 1) await db.settings.put({ key: 'tools-test-dial', value: String(n) });
-    // let the burst be read, and a little longer for a read that should not come
-    await new Promise((resolve) => setTimeout(resolve, 1500)); // a real-time wait: nothing must read in this window, which the settled query would otherwise let a late read into
+    expect(counter.reads).toBeLessThanOrEqual(2);
+    // the burst ends: the quiet window (100 ms) goes by, and the longest wait (2 s) does not need to
+    clock.at += 500;
+    await waitFor(() => expect(counter.reads).toBe(2));
+    // the runs the burst started find a newer one and read nothing: a read that should not come would show here
+    clock.at += 5000;
+    await new Promise((resolve) => setTimeout(resolve, 300)); // a real-time wait: nothing must read in this window, and the waiting runs look again within 100 ms of it
     expect(counter.reads).toBeLessThanOrEqual(2);
   });
 });
