@@ -782,6 +782,7 @@ describe.skipIf(!lxxRawData().run)('LXX2012_SPLITS against the real Brenton text
 // mw-u2w5klk.349.209: the Genesis verse edges mw-u2w5klk.349.208 left undone. Each is the words of a Brenton verse's edge that render the Greek verse next to it (read against Swete's verses): a row of LXX2012_SPLITS
 // stands them at that Greek verse, so the sidecar names none of them as a leftover of 'the other verse'.
 const GENESIS_EDGES: ReadonlyArray<{ usfm: string; words: string; greek: string; at: 'head' | 'tail' }> = [
+  { usfm: 'gen 8:3', at: 'tail', words: 'and the ark rested in the seventh month, on the twenty-seventh day of the month, on the mountains of Ararat.', greek: 'gen 8:4' },
   { usfm: 'gen 13:11', at: 'tail', words: 'And Abram lived in the land of Chanaan.', greek: 'gen 13:12' },
   { usfm: 'gen 22:15', at: 'tail', words: 'saying, I have sworn by myself, says the Lord, because you have done this thing, and on my account have not spared your beloved son,', greek: 'gen 22:16' },
   { usfm: 'gen 23:5', at: 'tail', words: 'Not so, Sir,', greek: 'gen 23:6' },
@@ -813,6 +814,16 @@ describe.skipIf(!lxxRawData().run)("Genesis's verse edges stand at the Greek ver
       expect(row?.[edge.at]).toBe(edge.words);
     });
   }
+  // mw-u2w5klk.349.248: Brenton's 8:4 is the first clause of Swete's 8:5 (καὶ τὸ ὕδωρ ἦν ἐλαττούμενον ἕως τοῦ δεκάτου μηνός), so the whole verse stands at the Greek 8:5 beside his 8:5 ('And in the tenth month ...'), and Swete's 8:4 has Brenton's 8:3 tail
+  it("Brenton's Genesis 8:4 stands at the Greek 8:5 and no verse of his is left at a Greek verse with no English (mw-u2w5klk.349.248)", () => {
+    expect((byGreek.get('gen 8:5') ?? []).map((seg) => seg.text)).toContain('And the water continued to decrease until the tenth month.');
+    expect((byGreek.get('gen 8:4') ?? []).map((seg) => seg.text).join(' ')).not.toContain('tenth month');
+  });
+  it("gen.expect.json no longer names '8:4 tenth @15' and '8:4 month. @17' as pairs read by hand (mw-u2w5klk.349.248)", () => {
+    const sidecar = JSON.parse(readFileSync('data/lxx/align/gen.expect.json', 'utf8')) as { chapters: Record<string, { placePairs?: [string, string][] }> };
+    const named = (sidecar.chapters['8']?.placePairs ?? []).map(([key]) => key).filter((key) => key === '8:4 tenth @15' || key === '8:4 month. @17');
+    expect(named).toEqual([]);
+  });
   it("gen.expect.json names none of those verses' words under a verse-edge reason (a word with no Greek in Swete is not an edge)", () => {
     const sidecar = JSON.parse(readFileSync('data/lxx/align/gen.expect.json', 'utf8')) as { chapters: Record<string, { leftovers?: [string, string][] }> };
     const verses = new Set(GENESIS_EDGES.map((e) => e.usfm.slice(4)).concat(['31:50', '31:51', '31:52', '31:53']));
