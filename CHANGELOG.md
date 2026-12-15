@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.634
+_2026-12-15_
+- Fixed: In Exodus 15:2, "my father's" now points at the Greek words "of my father" together, where "my" had landed on the wrong word.
+
 ## 0.7.632
 _2026-12-15_
 - Fixed: In the Septuagint view of Genesis 8, the ark resting on Ararat and the water decreasing to the tenth month now sit under the right Greek verses.
