@@ -318,7 +318,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:38#3	N-GSM	Ναθάν		0.80	
 1Ch.11:38#4	N-NSM	Μεβαάλ		0.80	
 1Ch.11:38#6	N-GSM	Ἁγαρεί		0.80	
-1Ch.11:39#1	N-NSM	Σέλη	guess	0.40	guess: the model answered with no candidates
+1Ch.11:39#1	N-NSM	Σέλη		0.80	
 1Ch.11:39#4	N-NSM	Ναχώρ		0.80	
 1Ch.11:39#8	N-APN	σκεῦος		0.80	
 1Ch.11:39#10	N-GSF	Σαρουιά	guess	0.40	guess: the model chose outside the candidates
@@ -333,7 +333,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.11:42#4	T-GSM	ὁ		0.80	
 1Ch.11:42#5	N-GSM	Ῥουβήν		0.80	
 1Ch.11:42#9	P-DSM	αὐτός		0.80	
-1Ch.11:43#1	N-NSM	Ἁνάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.11:43#1	N-NSM	Ἁνάν		0.80	
 1Ch.11:43#3	N-GSM	Μοωχά		0.80	
 1Ch.11:43#5	N-NSM	Ἰωσαφάτ		0.80	
 1Ch.11:44#1	N-NSM	Ὀζίας		0.80	
@@ -418,7 +418,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.12:10#4	N-NSM	Ἱερεμίας		0.80	
 1Ch.12:11#1	N-NSM	Ἐθοί		0.80	
 1Ch.12:11#4	N-NSM	Ἐλιάβ		0.80	
-1Ch.12:12#1	N-NSM	Ἰωάν	guess	0.40	guess: the model chose outside the candidates
+1Ch.12:12#1	N-NSM	Ἰωάν		0.80	
 1Ch.12:12#4	N-NSM	Ἐλιαζέρ		0.80	
 1Ch.12:13#1	N-NSM	Ἱερεμίας		0.80	
 1Ch.12:13#4	N-NSM	Μελχαβανναί		0.80	
@@ -666,7 +666,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.14:4#14	N-NSM	Ἰσοβοάμ		0.80	
 1Ch.14:4#15	N-NSM	Ναθάν		0.80	
 1Ch.14:4#16	N-NSM	Σαλωμών		0.80	
-1Ch.14:5#2	N-NSM	Βαάρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Ch.14:5#2	N-NSM	Βαάρ		0.80	
 1Ch.14:5#4	N-NSM	Ἐκτᾶε		0.80	
 1Ch.14:5#6	N-NSM	Ἐλειφάλεθ		0.80	
 1Ch.14:6#2	N-NSM	Νάγεθ		0.80	

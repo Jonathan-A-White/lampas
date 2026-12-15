@@ -206,7 +206,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.26:6#15	A-ASM	πατρικός		0.80	
 1Ch.26:6#16	P-GSM	αὐτός		0.80	
 1Ch.26:7#2	N-GSM	Σαμαί		0.80	
-1Ch.26:7#3	N-NSM	Γοονεί	guess	0.40	guess: the model chose outside the candidates
+1Ch.26:7#3	N-NSM	Γοονεί		0.80	
 1Ch.26:7#5	N-NSM	Ῥαφαήλ		0.80	
 1Ch.26:7#7	N-NSM	Ὠβήδ		0.80	
 1Ch.26:7#9	N-NSM	Ἐληζαβάθ		0.80	

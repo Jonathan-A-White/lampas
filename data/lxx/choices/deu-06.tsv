@@ -684,7 +684,7 @@ Deu.29:23#18	A-NSN	πᾶς		0.80
 Deu.29:23#19	A-NSN	χλωρός		0.80	
 Deu.29:23#21	V-2API-3S	καταστρέφω		0.80	
 Deu.29:23#22	N-NPN	Σόδομα		0.80	
-Deu.29:23#25	N-NSF	Ἀδαμά	guess	0.40	guess: the model chose outside the candidates
+Deu.29:23#25	N-NSF	Ἀδαμά		0.80	
 Deu.29:23#27	N-NSM	Σεβωείμ	unsure	0.50	model: unsure
 Deu.29:24#3	A-NPN	πᾶς		0.80	
 Deu.29:24#4	T-NPN	ὁ		0.80	

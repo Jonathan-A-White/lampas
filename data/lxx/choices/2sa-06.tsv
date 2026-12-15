@@ -565,7 +565,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.23:27#8	N-GSM	Ἀνωθείτος		0.80	
 2Sa.23:28#1	N-NSM	Ἐλλών		0.80	
 2Sa.23:28#3	N-NSM	Ἀωείτης		0.80	
-2Sa.23:28#4	N-NSM	Νοερέ	guess	0.40	guess: the model chose outside the candidates
+2Sa.23:28#4	N-NSM	Νοερέ		0.80	
 2Sa.23:28#6	N-NSM	Ἐντωφατείτης		0.80	
 2Sa.23:29#3	N-GSM	Ῥειβά		0.80	
 2Sa.23:29#5	N-GSF	Γαβαέθ		0.80	
@@ -584,7 +584,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.23:32#6	N-NSM	Ἰωναθάν	unsure	0.50	model: unsure
 2Sa.23:33#1	N-NSM	Σαμνάν		0.80	
 2Sa.23:33#3	N-NSM	Ἁρωδείτης		0.80	
-2Sa.23:33#4	N-NSM	Ἀμνάν	guess	0.40	guess: the model chose outside the candidates
+2Sa.23:33#4	N-NSM	Ἀμνάν		0.80	
 2Sa.23:33#7	N-NSM	Σαραουρείτης		0.80	
 2Sa.23:34#1	N-NSM	Ἀλειφάλεθ		0.80	
 2Sa.23:34#3	T-GSM	ὁ		0.80	

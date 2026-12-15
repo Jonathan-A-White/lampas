@@ -252,7 +252,7 @@ Jos.3:16#12	ADV	μακρός		0.80
 Jos.3:16#17	N-GSF	Καθιαιρείν		0.80	
 Jos.3:16#18	T-NSN	ὁ		0.80	
 Jos.3:16#20	V-PAP-NSN	καταβαίνω		0.80	
-Jos.3:16#25	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+Jos.3:16#25	N-GSF	Ἀραβά		0.80	
 Jos.3:16#27	N-GSM	ἅλς		0.80	
 Jos.3:16#30	T-ASN	ὁ		0.80	
 Jos.3:16#31	N-ASN	τέλος		0.80	

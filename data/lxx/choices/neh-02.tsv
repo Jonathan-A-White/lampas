@@ -43,7 +43,7 @@ Neh.7:7#4	N-GSM	Ἰησοῦς		0.80
 Neh.7:7#6	N-GSM	Νεεμίας		0.80	
 Neh.7:7#7	N-NSM	Ἀζαριά	unsure	0.50	model: unsure
 Neh.7:7#8	N-NSM	Νααμιά	unsure	0.50	model: unsure
-Neh.7:7#9	N-NSM	Ναεμάνει	guess	0.40	guess: the model answered with no candidates
+Neh.7:7#9	N-NSM	Ναεμάνει		0.80	
 Neh.7:7#10	N-NSM	Μαλδόχεος		0.80	
 Neh.7:7#11	N-NSM	Βαλσάν	unsure	0.50	model: unsure
 Neh.7:7#12	N-ASM	Μασφέρας	unsure	0.50	model: unsure
@@ -57,7 +57,7 @@ Neh.7:7#20	N-GSM	Ἰσραήλ		0.80
 Neh.7:8#2	N-GSM	Φορός	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Neh.7:9#2	N-GSM	Σαφατιά		0.80	
 Neh.7:9#3	A-NPM	τριακόσιοι		0.80	
-Neh.7:10#2	N-GSM	Ἠρά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Neh.7:10#2	N-GSM	Ἠρά		0.80	
 Neh.7:11#2	N-GSM	Φααθμωάβ		0.80	
 Neh.7:11#5	N-GSM	Ἰησοῦς		0.80	
 Neh.7:11#6	N-GSM	Ἰωβάβ		0.80	
@@ -152,7 +152,7 @@ Neh.7:47#2	N-GSM	Κειρά		0.80
 Neh.7:47#4	N-GSM	Ἀσουιά		0.80	
 Neh.7:47#6	N-GSM	Φαδών		0.80	
 Neh.7:48#2	N-GSM	Λαβανά		0.80	
-Neh.7:48#4	N-GSM	Ἁγαβά	guess	0.40	guess: the model chose outside the candidates
+Neh.7:48#4	N-GSM	Ἁγαβά		0.80	
 Neh.7:49#2	N-GSM	Ἁνάν		0.80	
 Neh.7:49#4	N-GSM	Γαδήλ		0.80	
 Neh.7:50#2	N-GSM	Ῥαεά		0.80	
@@ -193,7 +193,7 @@ Neh.7:60#8	A-NPM	τριακόσιοι		0.80
 Neh.7:61#5	N-GSF	Θελμέλεθ	unsure	0.50	model: unsure
 Neh.7:61#6	N-GSF	Ἁρησά	unsure	0.50	model: unsure
 Neh.7:61#7	N-GSF	Χαρούβ	unsure	0.50	model: unsure
-Neh.7:61#8	N-GSF	Ἠρών	guess	0.40	guess: the model chose outside the candidates
+Neh.7:61#8	N-GSF	Ἠρών		0.80	
 Neh.7:61#9	N-GSF	Ἰεμήρ	unsure	0.50	model: unsure
 Neh.7:61#12	V-AOI-3P	δύναμαι	guess	0.40	guess: the model answered with no candidates
 Neh.7:61#15	N-GPF	πατριά		0.80	

@@ -109,7 +109,7 @@ Ezr.2:2#16	N-GSM	Ἰσραήλ		0.80
 Ezr.2:3#2	N-GSM	Φαρές		0.80	
 Ezr.2:4#3	N-GSM	Ἀσάφ		0.80	
 Ezr.2:4#4	A-NPM	τετρακόσιοι		0.80	
-Ezr.2:5#2	N-GSM	Ἠρά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Ezr.2:5#2	N-GSM	Ἠρά		0.80	
 Ezr.2:5#3	A-NPM	ἑπτακόσιοι		0.80	
 Ezr.2:6#2	N-GSM	Φαλαβμωάβ		0.80	
 Ezr.2:6#5	N-GSM	Ἰησοῦε		0.80	
@@ -206,7 +206,7 @@ Ezr.2:44#2	N-GSM	Καδής		0.80
 Ezr.2:44#4	N-GSM	Σωήλ		0.80	
 Ezr.2:44#6	N-GSM	Φαδών		0.80	
 Ezr.2:45#2	N-GSM	Λαβανώ		0.80	
-Ezr.2:45#4	N-GSM	Ἁγαβά	guess	0.40	guess: the model chose outside the candidates
+Ezr.2:45#4	N-GSM	Ἁγαβά		0.80	
 Ezr.2:45#6	N-GSM	Ἀκαβώθ		0.80	
 Ezr.2:46#2	N-GSM	Ἁγάβ		0.80	
 Ezr.2:46#4	N-GSM	Σαμαάν		0.80	

@@ -165,7 +165,7 @@ Jdg.20:33#15	T-NSN	ὁ		0.80
 Jdg.20:33#16	N-NSN	ἔνεδρον		0.80	
 Jdg.20:33#17	N-GSM	Ἰσραήλ		0.80	
 Jdg.20:33#22	P-GSN	αὐτός	unsure	0.50	model: unsure
-Jdg.20:33#24	N-GSM	Μαρααγάβε	guess	0.40	guess: the model answered with no candidates
+Jdg.20:33#24	N-GSM	Μαρααγάβε		0.80	
 Jdg.20:34#2	V-2AAI-3P	ἔρχομαι		0.80	
 Jdg.20:34#5	N-GSF	Γαβαά		0.80	
 Jdg.20:34#11	A-GSM	πᾶς		0.80	

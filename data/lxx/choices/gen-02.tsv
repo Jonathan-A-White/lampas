@@ -491,7 +491,7 @@ Gen.10:19#3	T-NPN	ὁ		0.80
 Gen.10:19#4	N-NPN	ὅριον		0.80	
 Gen.10:19#5	A-GPM	Χανααναῖος		0.80	
 Gen.10:19#11	N-APN	Γέραρα		0.80	
-Gen.10:19#20	N-GSF	Ἀδαμά	guess	0.40	guess: the model chose outside the candidates
+Gen.10:19#20	N-GSF	Ἀδαμά		0.80	
 Gen.10:19#22	N-GSF	Σεβωίμ		0.80	
 Gen.10:19#24	N-GSF	Δασά		0.80	
 Gen.10:20#3	N-GSM	Χάμ		0.80	
