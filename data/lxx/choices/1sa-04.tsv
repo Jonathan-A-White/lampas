@@ -40,7 +40,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.15:6#9	V-AAM-2S	ἐκκλίνω		0.80	
 1Sa.15:6#11	A-GSN	μέσος		0.80	
 1Sa.15:6#12	T-GSM	ὁ		0.80	
-1Sa.15:6#13	N-GSM	Ἀμαληκείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Sa.15:6#13	N-GSM	Ἀμαληκείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: the listing's Ἀμαληκείτος is the genitive -ου read as -ος; Ἀμαληκείτης is the lemma of the same man's other rows (1Sa.27:8, 1Sa.30:18, 2Sa.1:8)
 1Sa.15:6#15	V-2AAS-1S	προστίθημι		0.80	
 1Sa.15:6#18	P-GSM	αὐτός		0.80	
 1Sa.15:6#22	N-ASN	ἔλεος		0.80	

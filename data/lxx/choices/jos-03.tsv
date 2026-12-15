@@ -128,7 +128,7 @@ Jos.13:3#29	N-DSM	Ἀσκαλωνείτης		0.80
 Jos.13:3#31	T-DSM	ὁ		0.80	
 Jos.13:3#32	N-DSM	Γεθθαῖος		0.80	
 Jos.13:3#34	T-DSM	ὁ		0.80	
-Jos.13:3#35	N-DSM	Ἀκκαρωνείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.13:3#35	N-DSM	Ἀκκαρωνείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: the listing's Ακκαρωνείτης is the same word without its breathing, which the parser cannot know; the city's own rows (Ἀκκαρών) carry it
 Jos.13:3#37	T-DSM	ὁ		0.80	
 Jos.13:3#38	N-DSM	Εὐαῖος		0.80	
 Jos.13:4#2	N-GSF	Θαιμάν		0.80	
