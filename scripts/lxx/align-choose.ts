@@ -543,8 +543,9 @@ export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = []
       ref,
       `  Greek: ${verse.g.map((w, i) => `${i}:${w.t}${w.e === undefined && !unsettled(i) ? '*' : ''}`).join(' ')}`,
       `  no English yet: ${free.length === 0 ? '(none)' : free.map(({ w, i }) => `${i} ${w.l} ${w.p}`).join(' · ')}`,
-      ...(settled.length === 0 ? [] : [`  held by an English pronoun the ship settles: ${settled.map(({ w, i }) => `${i} ${w.l} ${w.p}`).join(' · ')} (write the English pronoun with no Greek: the ship gives it the word)`]),
       `  English: ${english.join(' ')}`,
+      // after the English, so the lines a session and the tests count from the verse's reference stay where they were
+      ...(settled.length === 0 ? [] : [`  held by an English pronoun the ship settles: ${settled.map(({ w, i }) => `${i} ${w.l} ${w.p}`).join(' · ')} (write the English pronoun with no Greek: the ship gives it the word)`]),
     );
     for (const s of mine) {
       const answer = answerOf(s, view!.rows);
