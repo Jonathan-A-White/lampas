@@ -61,7 +61,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Nahum (Nah) | 931 | 60.6% | 7.8% | 4.6% | 27.0% | 0 | 0.3% | 1.1 | 0.0% of 13 | 0 / 1 / 2 | all | SHIPPABLE |
 | Habakkuk (Hab) | 1,090 | 59.9% | 6.6% | 3.7% | 29.8% | 0 | 0.4% | 1.8 | 0.0% of 16 | 0 / 1 / 3 | all | SHIPPABLE |
 | Zephaniah (Zep) | 1,223 | 66.6% | 5.0% | 5.6% | 22.8% | 0 | 0.2% | 0.0 | 0.0% of 14 | 0 / 1 / 2 | all | SHIPPABLE |
-| Haggai (Hag) | 948 | 65.7% | 3.7% | 7.5% | 23.1% | 0 | 0.1% | 0.0 | — | 0 / 0 / 1 | all | SHIPPABLE |
+| Haggai (Hag) | 948 | 65.7% | 3.7% | 7.5% | 23.1% | 0 | 0.1% | 0.0 | 0.0% of 11 | 0 / 0 / 1 | all | SHIPPABLE |
 | Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 14.1% | 505 | 0.1% | 0.0 | — | 0 / 0 / 3 | 1-9 of 14 | NOT: pending: 505 |
 | Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 0.0% | 340 | 0.0% | 0.0 | — | 0 / 0 / 0 | none | NOT: pending: 340 |
 
