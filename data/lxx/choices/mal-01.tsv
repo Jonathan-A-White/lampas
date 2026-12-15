@@ -1,0 +1,341 @@
+ref	parsing	lemma	mark	confidence	note
+Mal.1:1#1	N-NSN	λῆμμα		0.80	
+Mal.1:1#10	P-GSM	αὐτός		0.80	
+Mal.1:2#6	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.1:2#8	I-DSN	τίς		0.80	
+Mal.1:2#14	N-NSM	Ἠσαῦ		0.80	
+Mal.1:2#15	T-GSM	ὁ		0.80	
+Mal.1:2#16	N-GSM	Ἰακώβ		0.80	
+Mal.1:3#6	V-AAI-1S	τάσσω		0.80	
+Mal.1:3#7	T-APN	ὁ		0.80	
+Mal.1:3#8	N-APN	ὅριον		0.80	
+Mal.1:3#9	P-GSM	αὐτός		0.80	
+Mal.1:3#15	P-GSM	αὐτός		0.80	
+Mal.1:3#17	N-APN	δόμα		0.80	
+Mal.1:4#5	V-RPI-3S	καταστρέφω		0.80	
+Mal.1:4#7	V-AAS-1P	ἐπιστρέφω		0.80	
+Mal.1:4#9	V-AAS-1P	ἀνοικοδομέω		0.80	
+Mal.1:4#12	D-APN	ὅδε, ἥδε		0.80	
+Mal.1:4#15	N-NSM	παντοκράτωρ		0.80	
+Mal.1:4#20	V-FAI-1S	καταστρέφω		0.80	
+Mal.1:4#23	P-DPM	αὐτός		0.80	
+Mal.1:4#24	N-NPN	ὅριον		0.80	
+Mal.1:4#30	V-RPI-3S	παρατάσσω		0.80	
+Mal.1:5#13	T-GSM	ὁ		0.80	
+Mal.1:5#14	N-GSM	Ἰσραήλ		0.80	
+Mal.1:6#8	P-GSM	αὐτός		0.80	
+Mal.1:6#31	N-NSM	παντοκράτωρ		0.80	
+Mal.1:6#37	T-ASN	ὁ		0.80	
+Mal.1:6#38	N-ASN	ὄνομα		0.80	
+Mal.1:6#41	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.1:6#43	I-DSN	τίς		0.80	
+Mal.1:6#45	T-ASN	ὁ		0.80	
+Mal.1:6#46	N-ASN	ὄνομα		0.80	
+Mal.1:7#3	T-ASN	ὁ		0.80	
+Mal.1:7#4	N-ASN	θυσιαστήριον		0.80	
+Mal.1:7#7	V-RPP-APM	ἀλισγέω		0.80	
+Mal.1:7#9	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.1:7#11	I-DSN	τίς		0.80	
+Mal.1:7#20	V-RPP-NSF	ἀλισγέω		0.80	
+Mal.1:7#23	T-APN	ὁ		0.80	
+Mal.1:7#24	V-PPP-APN	ἐπιτίθημι		0.80	
+Mal.1:8#3	V-2AAS-2P	προσάγω		0.80	
+Mal.1:8#4	A-ASM	τυφλός	unsure	0.50	model: unsure
+Mal.1:8#8	A-NSN	κακός	unsure	0.50	model: unsure
+Mal.1:8#11	V-2AAS-2P	προσάγω		0.80	
+Mal.1:8#12	A-ASM	χωλός	unsure	0.50	model: unsure
+Mal.1:8#14	A-ASM	ἄρρωστος	unsure	0.50	model: unsure
+Mal.1:8#16	A-NSN	κακός	unsure	0.50	model: unsure
+Mal.1:8#19	P-ASN	αὐτός		0.80	
+Mal.1:8#20	T-DSM	ὁ		0.80	
+Mal.1:8#21	V-PNP-DSM	ἡγέομαι		0.80	
+Mal.1:8#24	V-FDI-3S	προσδέχομαι		0.80	
+Mal.1:8#28	N-ASN	πρόσωπον		0.80	
+Mal.1:8#32	N-NSM	παντοκράτωρ		0.80	
+Mal.1:9#3	V-PNM-2P	ἐξιλάσκομαι		0.80	
+Mal.1:9#4	T-ASN	ὁ		0.80	
+Mal.1:9#5	N-ASN	πρόσωπον		0.80	
+Mal.1:9#11	P-GSM	αὐτός		0.80	
+Mal.1:9#16	D-NPN	οὗτος		0.80	
+Mal.1:9#21	N-APN	πρόσωπον		0.80	
+Mal.1:9#25	N-NSM	παντοκράτωρ		0.80	
+Mal.1:10#5	V-FPI-3P	συγκλείω		0.80	
+Mal.1:10#9	V-FMI-3S	ἀνάπτω		0.80	
+Mal.1:10#10	T-NSN	ὁ	unsure	0.50	model: unsure
+Mal.1:10#11	N-NSN	θυσιαστήριον	unsure	0.50	model: unsure
+Mal.1:10#13	ADV	δωρεάν		0.80	
+Mal.1:10#17	N-NSN	θέλημα		0.80	
+Mal.1:10#22	N-NSM	παντοκράτωρ		0.80	
+Mal.1:10#26	V-FDI-1S	προσδέχομαι		0.80	
+Mal.1:11#8	T-NSN	ὁ		0.80	
+Mal.1:11#9	N-NSN	ὄνομα		0.80	
+Mal.1:11#19	N-NSN	θυμίαμα		0.80	
+Mal.1:11#20	V-PPI-3S	προσάγω		0.80	
+Mal.1:11#28	A-NSN	μέγας		0.80	
+Mal.1:11#29	T-NSN	ὁ		0.80	
+Mal.1:11#30	N-NSN	ὄνομα		0.80	
+Mal.1:11#37	N-NSM	παντοκράτωρ		0.80	
+Mal.1:12#3	V-PAI-2P	βεβηλόω		0.80	
+Mal.1:12#4	P-ASN	αὐτός		0.80	
+Mal.1:12#11	V-RPP-NSF	ἀλισγέω		0.80	
+Mal.1:12#14	T-NPN	ὁ		0.80	
+Mal.1:12#15	V-PPP-NPN	ἐπιτίθημι		0.80	
+Mal.1:12#16	V-RPI-3P	ἐξουδενόω		0.80	
+Mal.1:12#17	N-NPN	βρῶμα	unsure	0.50	model: unsure
+Mal.1:12#18	P-GSM	αὐτός		0.80	
+Mal.1:13#2	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.1:13#3	D-NPN	οὗτος		0.80	
+Mal.1:13#5	N-GSF	κακοπάθεια		0.80	
+Mal.1:13#9	P-APN	αὐτός		0.80	
+Mal.1:13#12	N-NSM	παντοκράτωρ		0.80	
+Mal.1:13#15	N-APN	ἅρπαγμα		0.80	
+Mal.1:13#17	T-APN	ὁ		0.80	
+Mal.1:13#18	A-APN	χωλός		0.80	
+Mal.1:13#20	T-APN	ὁ		0.80	
+Mal.1:13#21	V-PPP-APN	ἐνοχλέω		0.80	
+Mal.1:13#28	V-FDI-1S	προσδέχομαι		0.80	
+Mal.1:13#29	P-APN	αὐτός		0.80	
+Mal.1:13#36	N-NSM	παντοκράτωρ		0.80	
+Mal.1:14#11	P-GSM	αὐτός		0.80	
+Mal.1:14#12	A-NSN	ἄρρην, ἄρσην		0.80	
+Mal.1:14#15	P-GSM	αὐτός		0.80	
+Mal.1:14#17	P-DSM	αὐτός		0.80	
+Mal.1:14#20	V-2RPP-ASN	διαφθείρω		0.80	
+Mal.1:14#30	N-NSM	παντοκράτωρ		0.80	
+Mal.1:14#32	T-NSN	ὁ		0.80	
+Mal.1:14#33	N-NSN	ὄνομα		0.80	
+Mal.1:14#35	A-NSN	ἐπιφανής		0.80	
+Mal.2:2#7	V-2AMS-2P	τίθημι		0.80	
+Mal.2:2#20	N-NSM	παντοκράτωρ		0.80	
+Mal.2:2#28	V-FDI-1S	ἐπικαταράομαι		0.80	
+Mal.2:2#33	V-FDI-1S	καταράομαι		0.80	
+Mal.2:2#36	V-FAI-1S	διασκεδάζω		0.80	
+Mal.2:2#48	V-PMI-2P	τίθημι		0.80	
+Mal.2:3#3	V-PAI-1S	ἀφορίζω		0.80	
+Mal.2:3#6	N-ASM	ὦμος		0.80	
+Mal.2:3#9	N-ASN	ἔνυστρον		0.80	
+Mal.2:3#11	T-APN	ὁ		0.80	
+Mal.2:3#12	N-APN	πρόσωπον		0.80	
+Mal.2:3#14	N-ASN	ἔνυστρον		0.80	
+Mal.2:3#20	T-ASN	ὁ		0.80	
+Mal.2:3#21	P-ASN	αὐτός		0.80	
+Mal.2:4#5	V-RAI-1S	ἐξαποστέλλω		0.80	
+Mal.2:4#21	N-NSM	παντοκράτωρ		0.80	
+Mal.2:5#6	P-GSM	αὐτός		0.80	
+Mal.2:5#14	P-DSM	αὐτός		0.80	
+Mal.2:6#7	P-GSM	αὐτός		0.80	
+Mal.2:6#14	P-GSM	αὐτός		0.80	
+Mal.2:6#20	P-1GS	ἐγώ		0.80	
+Mal.2:7#2	N-NPN	χεῖλος		0.80	
+Mal.2:7#4	V-FMI-3S	φυλάσσω		0.80	
+Mal.2:7#5	N-ASF	γνῶσις		0.80	
+Mal.2:7#11	P-GSM	αὐτός		0.80	
+Mal.2:8#3	V-AAI-2P	ἐκκλίνω		0.80	
+Mal.2:8#12	V-AAI-2P	διαφθείρω		0.80	
+Mal.2:8#15	T-GSM	ὁ		0.80	
+Mal.2:8#16	N-GSM	Λευΐ		0.80	
+Mal.2:8#19	N-NSM	παντοκράτωρ		0.80	
+Mal.2:9#4	V-RPP-APM	ἐξουδενόω		0.80	
+Mal.2:9#6	V-RPP-APM	ἀπορρίπτω		0.80	
+Mal.2:9#8	A-APN	πᾶς		0.80	
+Mal.2:9#9	T-APN	ὁ		0.80	
+Mal.2:9#10	N-APN	ἔθνος		0.80	
+Mal.2:9#12	R-GPN	ὅς, ἥ		0.80	
+Mal.2:9#21	N-APN	πρόσωπον		0.80	
+Mal.2:10#9	A-GPM	πᾶς		0.80	
+Mal.2:10#11	I-ASN	τίς		0.80	
+Mal.2:10#13	V-2AAI-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.2:10#17	P-GSM	αὐτός		0.80	
+Mal.2:11#1	V-API-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.2:11#4	N-NSN	βδέλυγμα		0.80	
+Mal.2:11#7	T-DSM	ὁ		0.80	
+Mal.2:11#8	N-DSM	Ἰσραήλ		0.80	
+Mal.2:11#11	N-DSF	Ἱερουσαλήμ		0.80	
+Mal.2:11#15	T-APN	ὁ		0.80	
+Mal.2:11#16	A-APN	ἅγιος		0.80	
+Mal.2:11#19	R-DPN	ὅς, ἥ		0.80	
+Mal.2:12#7	D-APN	οὗτος		0.80	
+Mal.2:12#13	N-GSM	Ἰακώβ		0.80	
+Mal.2:12#16	V-PAP-GPM	προσάγω		0.80	
+Mal.2:12#20	N-DSM	παντοκράτωρ		0.80	
+Mal.2:13#2	D-APN	οὗτος		0.80	
+Mal.2:13#3	R-APN	ὅς, ἥ		0.80	
+Mal.2:13#8	T-ASN	ὁ		0.80	
+Mal.2:13#9	N-ASN	θυσιαστήριον		0.80	
+Mal.2:13#18	A-NSN	ἄξιος		0.80	
+Mal.2:13#24	A-ASN	δεκτός	unsure	0.50	model: unsure
+Mal.2:14#2	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.2:14#4	I-GSN	τίς		0.80	
+Mal.2:14#9	A-ASN	μέσος		0.80	
+Mal.2:14#13	A-ASN	μέσος		0.80	
+Mal.2:14#18	V-2AAI-2S	ἐγκαταλείπω		0.80	
+Mal.2:15#3	A-ASN	καλός	unsure	0.50	model: unsure
+Mal.2:15#6	N-ASN	ὑπόλειμμα	unsure	0.50	model: unsure
+Mal.2:15#8	P-GSM	αὐτός		0.80	
+Mal.2:15#10	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.2:15#11	I-ASN	τίς		0.80	
+Mal.2:15#12	A-ASN	ἄλλος		0.80	
+Mal.2:15#14	N-ASN	σπέρμα		0.80	
+Mal.2:15#15	V-PAI-3S	ζητέω		0.80	
+Mal.2:15#19	V-AMM-2P	φυλάσσω		0.80	
+Mal.2:15#29	V-2AAS-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.2:16#4	V-AAS-2S	ἐξαποστέλλω		0.80	
+Mal.2:16#9	T-GSM	ὁ		0.80	
+Mal.2:16#10	N-GSM	Ἰσραήλ		0.80	
+Mal.2:16#13	N-NSF	ἀσέβεια		0.80	
+Mal.2:16#15	T-APN	ὁ		0.80	
+Mal.2:16#16	N-APN	ἐνθύμημα		0.80	
+Mal.2:16#20	N-NSM	παντοκράτωρ		0.80	
+Mal.2:16#22	V-AMM-2P	φυλάσσω		0.80	
+Mal.2:16#30	V-2AAS-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.2:17#10	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.2:17#12	I-DSN	τίς		0.80	
+Mal.2:17#13	V-AAI-1P	παροξύνω		0.80	
+Mal.2:17#21	A-ASN	πονηρός		0.80	
+Mal.2:17#22	A-NSN	καλός		0.80	
+Mal.2:17#27	P-DPM	αὐτός		0.80	
+Mal.3:1#2	V-PAI-1S	ἐξαποστέλλω		0.80	
+Mal.3:1#7	V-FMI-3S	ἐπιβλέπω		0.80	
+Mal.3:1#13	ADV	ἐξαίφνης	guess	0.40	guess: the model answered with no candidates
+Mal.3:1#18	F-3GSM	ἑαυτοῦ		0.80	
+Mal.3:1#22	V-PAI-2P	ζητέω		0.80	
+Mal.3:1#35	N-NSM	παντοκράτωρ		0.80	
+Mal.3:2#2	I-NSM	τίς		0.80	
+Mal.3:2#6	P-GSM	αὐτός		0.80	
+Mal.3:2#8	I-NSM	τίς		0.80	
+Mal.3:2#9	V-FMI-3S	ὑφίστημι		0.80	
+Mal.3:2#13	P-GSM	αὐτός		0.80	
+Mal.3:2#18	N-NSN	πῦρ	unsure	0.50	model: unsure
+Mal.3:2#23	V-PAP-GPM	πλύνω		0.80	
+Mal.3:3#1	V-FMI-3S	καθίζω		0.80	
+Mal.3:3#6	T-ASN	ὁ	unsure	0.50	model: unsure
+Mal.3:3#7	N-ASN	ἀργύριον	unsure	0.50	model: unsure
+Mal.3:3#10	T-ASN	ὁ	unsure	0.50	model: unsure
+Mal.3:3#11	N-ASN	χρυσίον	unsure	0.50	model: unsure
+Mal.3:3#13	V-FAI-3S	καθαρίζω		0.80	
+Mal.3:3#16	N-GSM	Λευΐ		0.80	
+Mal.3:3#21	T-ASN	ὁ	unsure	0.50	model: unsure
+Mal.3:3#22	N-ASN	χρυσίον	unsure	0.50	model: unsure
+Mal.3:3#25	T-ASN	ὁ	unsure	0.50	model: unsure
+Mal.3:3#26	N-ASN	ἀργύριον	unsure	0.50	model: unsure
+Mal.3:4#2	V-FAI-3S	ἀρέσκω		0.80	
+Mal.3:4#6	N-GSM	Ἰούδας		0.80	
+Mal.3:4#8	N-GSF	Ἱερουσαλήμ		0.80	
+Mal.3:4#16	T-NPN	ὁ		0.80	
+Mal.3:4#17	N-NPN	ἔτος		0.80	
+Mal.3:4#18	T-NPN	ὁ		0.80	
+Mal.3:5#2	V-FAI-1S	προσάγω		0.80	
+Mal.3:5#13	N-APM	φάρμακος	unsure	0.50	model: unsure
+Mal.3:5#17	N-APF	μοιχαλίς		0.80	
+Mal.3:5#49	V-PPP-APM	φοβέω		0.80	
+Mal.3:5#53	N-NSM	παντοκράτωρ		0.80	
+Mal.3:6#9	V-RPI-1S	ἀλλοιόω		0.80	
+Mal.3:7#4	N-GSM	Ἰακώβ		0.80	
+Mal.3:7#13	V-AAI-2P	ἐκκλίνω		0.80	
+Mal.3:7#14	A-APN	νόμιμος		0.80	
+Mal.3:7#18	V-AMI-2P	φυλάσσω		0.80	
+Mal.3:7#23	V-2FPI-1S	ἐπιστρέφω	unsure	0.50	model: unsure
+Mal.3:7#31	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.3:7#33	I-DSN	τίς		0.80	
+Mal.3:7#34	V-AAS-1P	ἐπιστρέφω		0.80	
+Mal.3:8#2	V-FAI-3S	πτερνίζω		0.80	
+Mal.3:8#7	V-PAI-2P	πτερνίζω		0.80	
+Mal.3:8#12	I-DSN	τίς		0.80	
+Mal.3:8#16	T-NPN	ὁ		0.80	
+Mal.3:8#17	A-NPN	ἐπιδέκατος		0.80	
+Mal.3:9#4	V-PAI-2P	ἀποβλέπω		0.80	
+Mal.3:9#8	V-PAI-2P	πτερνίζω		0.80	
+Mal.3:9#9	T-NSN	ὁ		0.80	
+Mal.3:9#10	N-NSN	ἔτος		0.80	
+Mal.3:9#11	V-API-3S	συντελέω		0.80	
+Mal.3:10#2	V-AAI-2P	εἰσφέρω		0.80	
+Mal.3:10#3	A-APN	πᾶς		0.80	
+Mal.3:10#4	N-APN	ἐκφόριον		0.80	
+Mal.3:10#12	P-GSM	αὐτός	unsure	0.50	model: unsure
+Mal.3:10#16	P-GSM	αὐτός	unsure	0.50	model: unsure
+Mal.3:10#20	D-DSN	οὗτος		0.80	
+Mal.3:10#23	N-NSM	παντοκράτωρ		0.80	
+Mal.3:10#29	N-APM	καταρράκτης	guess	0.40	guess: the model answered with no candidates
+Mal.3:10#39	T-GSN	ὁ		0.80	
+Mal.3:11#2	V-FAI-1S	διαστέλλω		0.80	
+Mal.3:11#9	V-AAS-1S	διαφθείρω		0.80	
+Mal.3:11#28	N-NSM	παντοκράτωρ		0.80	
+Mal.3:12#4	A-NPN	πᾶς		0.80	
+Mal.3:12#5	T-NPN	ὁ		0.80	
+Mal.3:12#6	N-NPN	ἔθνος		0.80	
+Mal.3:12#11	A-NSF	θελητός		0.80	
+Mal.3:12#14	N-NSM	παντοκράτωρ		0.80	
+Mal.3:13#1	V-AAI-2P	βαρύνω		0.80	
+Mal.3:13#10	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.3:13#12	I-DSN	τίς		0.80	
+Mal.3:14#1	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
+Mal.3:14#7	I-NSN	τίς	unsure	0.50	model: unsure
+Mal.3:14#8	A-NSN-C	πλείων, πλεῖον	unsure	0.50	model: unsure
+Mal.3:14#10	V-AAI-1P	φυλάσσω		0.80	
+Mal.3:14#11	T-APN	ὁ		0.80	
+Mal.3:14#12	N-APN	φύλαγμα		0.80	
+Mal.3:14#13	P-GSM	αὐτός		0.80	
+Mal.3:14#16	V-AOI-1P	πορεύομαι		0.80	
+Mal.3:14#17	N-NPM	ἱκέτης		0.80	
+Mal.3:15#5	A-APM	ἀλλότριος		0.80	
+Mal.3:15#7	V-PPI-3P	ἀνοικοδομέω		0.80	
+Mal.3:15#10	A-APN	ἄνομος		0.80	
+Mal.3:15#15	V-API-3P	σῴζω		0.80	
+Mal.3:16#1	D-APN	οὗτος		0.80	
+Mal.3:16#10	ADV	πλησίον		0.80	
+Mal.3:16#11	P-GSM	αὐτός		0.80	
+Mal.3:16#13	V-2AAI-3S	προσέχω		0.80	
+Mal.3:16#19	N-ASN	βιβλίον		0.80	
+Mal.3:16#20	N-GSN	μνημόσυνον		0.80	
+Mal.3:16#22	P-GSM	αὐτός		0.80	
+Mal.3:16#23	T-DPM	ὁ		0.80	
+Mal.3:16#24	V-PNP-DPM	φοβέω		0.80	
+Mal.3:16#28	V-PNP-DPM	εὐλαβέομαι		0.80	
+Mal.3:16#29	T-ASN	ὁ		0.80	
+Mal.3:16#30	N-ASN	ὄνομα		0.80	
+Mal.3:16#31	P-GSM	αὐτός		0.80	
+Mal.3:17#6	N-NSM	παντοκράτωρ		0.80	
+Mal.3:17#15	V-FAI-1S	αἱρετίζω		0.80	
+Mal.3:17#23	P-GSM	αὐτός		0.80	
+Mal.3:17#26	P-DSM	αὐτός		0.80	
+Mal.3:18#2	V-2FPI-2P	ἐπιστρέφω	unsure	0.50	model: unsure
+Mal.3:18#6	A-ASN	μέσος		0.80	
+Mal.3:18#7	A-GSM	δίκαιος		0.80	
+Mal.3:18#10	A-ASN	μέσος		0.80	
+Mal.3:18#11	A-GSM	ἄνομος		0.80	
+Mal.3:18#14	A-ASN	μέσος		0.80	
+Mal.3:18#15	T-GSM	ὁ		0.80	
+Mal.3:18#16	V-PAP-GSM	δουλεύω		0.80	
+Mal.4:1#2	T-GSM	ὁ		0.80	
+Mal.4:1#4	V-PAP-GSM	δουλεύω		0.80	
+Mal.4:1#11	N-NSM	κλίβανος		0.80	
+Mal.4:1#13	V-FAI-3S	φλέγω		0.80	
+Mal.4:1#24	A-APN	ἄνομος		0.80	
+Mal.4:1#25	N-NSF	καλάμη		0.80	
+Mal.4:1#27	V-FAI-3S	ἀνάπτω		0.80	
+Mal.4:1#34	N-NSM	παντοκράτωρ		0.80	
+Mal.4:1#38	V-APS-3S	ὑπολείπω		0.80	
+Mal.4:1#40	P-GPM	αὐτός		0.80	
+Mal.4:1#43	N-NSN	κλῆμα		0.80	
+Mal.4:2#4	T-DPM	ὁ		0.80	
+Mal.4:2#5	V-PNP-DPM	φοβέω		0.80	
+Mal.4:2#6	T-ASN	ὁ		0.80	
+Mal.4:2#7	N-ASN	ὄνομα		0.80	
+Mal.4:2#12	N-NSF	ἴασις		0.80	
+Mal.4:2#16	P-GSM	αὐτός		0.80	
+Mal.4:2#20	V-FAI-2P	σκιρτάω		0.80	
+Mal.4:2#22	N-NPN	μοσχάριον		0.80	
+Mal.4:2#24	N-GPM	δεσμός		0.80	
+Mal.4:2#25	V-RPP-NPN	ἀνίημι		0.80	
+Mal.4:3#19	N-NSM	παντοκράτωρ		0.80	
+Mal.4:4#8	N-ASM	Θεσβίτης		0.80	
+Mal.4:4#9	PREP	πρίν	unsure	0.50	model: unsure
+Mal.4:5#12	ADV	πλησίον		0.80	
+Mal.4:5#13	P-GSM	αὐτός		0.80	
+Mal.4:5#20	ADV	ἄρδην		0.80	
+Mal.4:6#3	N-GSM	Μωϋσῆς, Μωσῆς		0.80	
+Mal.4:6#9	P-DSM	αὐτός		0.80	
+Mal.4:6#11	N-DSM	Χωρήβ	unsure	0.50	model: unsure
+Mal.4:6#13	A-ASM	πᾶς		0.80	
+Mal.4:6#16	N-APN	πρόσταγμα		0.80	
+Mal.4:6#18	N-APN	δικαίωμα		0.80	
