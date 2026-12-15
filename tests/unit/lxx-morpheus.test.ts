@@ -1073,8 +1073,9 @@ describe('what the listing lacked (mw-u2w5klk.287): the readings of the Psalms b
       );
       expect(shown(got)).toContain(`${reading}+`);
       expect(shown(got).filter((s) => s.startsWith(reading))).toHaveLength(1);
-      // beside, so a word whose other candidates it does not change keeps them
-      expect(shown(got).slice(0, 3)).toEqual([`μοῦ P-1NS`, `μοῦ P-2NS`, `μοῦ P-NSM`]);
+      // first (mw-u2w5klk.865), the candidates a word has kept after it: the ones this fixture gives no `rule:` reason (a rule's lemma that is the form itself is hidden, tests/unit/lxx-short-pronoun-first.test.ts)
+      expect(shown(got)[0]).toBe(`${reading}+`);
+      expect(shown(got).slice(1, 4)).toEqual([`μοῦ P-1NS`, `μοῦ P-2NS`, `μοῦ P-NSM`]);
     });
 
     it('does not offer the pronoun twice where the listing has it (TAGNT’s possessive code listed as P-1GS, or the reading already beside), and not for another word', () => {

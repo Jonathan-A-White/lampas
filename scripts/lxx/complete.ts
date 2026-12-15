@@ -39,7 +39,7 @@
 //      Story mw-u2w5klk.539: the third plural in -οσαν of a verb whose stem is no New Testament form (παρενεβάλοσαν, ἐχέδοσαν, ἐπεδράμοσαν, κατέσθοσαν, ὑπερίπτοσαν) is paradigm reading 11c, one table (`OSAN_VERBS`) and one function (`osanReadings`).
 //      Story mw-u2w5klk.775: the verbs IV of `paradigmReadings`: the middle and passive participle of the present, first aorist, future and second aorist (ὀλοφυρομένων, ῥυσάμενον, κοινολογησόμενον, μεταθέμενον: 10b, `middleParticipleLemmas`), a third plural in -ουσι as the dative plural participle (7b),
 //      the future of ἐμπίπτω as a deponent's too (9b), a verb spelled without its ν before a dental (συνατήσεται: 27), the perfect participle with the nasal unassimilated or ι for ει (ἐνκαταλελιμμένον), a noun in -ιεύς spelled -εεύς (ἁλεεῖς, `gapReadings`), and the verbs TBESG lacks (`LEXICON_LACKS`).
-//  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`).
+//  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`); it leads the listing, and the lemma the rules made of the form itself (μοῦ) and Morpheus's other lemma (μής) are hidden (story mw-u2w5klk.865: Hos.13:14#24).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; now `adjectiveReadings`, rule 16; in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
 //      and the neuter of the endings -ον, -ου, -ῳ, -ων, -οις, and a comparative in -ων each case, number and gender of its ending (βελτίους A-NPF, Job.42:15#8); and Morpheus's common word is no longer left out (completeReadings) or hidden (`madeUp`) for a name's
@@ -2355,7 +2355,15 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   if (short) {
     const [lemma, morph] = short;
     // already listed as it is (ἐγώ P-1GS), or as TAGNT's possessive code of it, which `personal` lists as that
-    if (!out.some((c) => c.lemma.normalize('NFC') === lemma && (c.morph === morph || pronounCode(c.lemma, c.morph) === morph))) out.push(beside(lemma, morph, VIA_SHORT_PRONOUN));
+    const listed = out.some((c) => c.lemma.normalize('NFC') === lemma && (c.morph === morph || pronounCode(c.lemma, c.morph) === morph));
+    // the pronoun leads its own listing (story mw-u2w5klk.865: Hos.13:14#24 μοῦ was P-1NS, P-2NS, P-NSM, μής N-GSM and the pronoun last): the lemma the rules made of the form itself (μοῦ, by `rule:`) and Morpheus's reading of another
+    // lemma (μής) are no reading of a short pronoun's letters. They are hidden, not dropped: a choice an earlier session wrote may name one (the listing prints no hidden candidate, pending.ts)
+    out = out.map((c) => {
+      const own = c.lemma.normalize('NFC') === lemma;
+      const made = !c.source && !c.beside && (c.via?.[0] ?? '').startsWith('rule:') && bareOf(c.lemma) === letters && !isCapital(c.lemma);
+      return !c.hidden && !own && (made || c.source === 'morpheus') ? { ...c, hidden: true } : c;
+    });
+    if (!listed) out.unshift(beside(lemma, morph, VIA_SHORT_PRONOUN));
   }
   // τίνα and τινά of the interrogative and the indefinite pronoun are the neuter plural, nominative and accusative, as well as the masculine and feminine accusative singular (story mw-u2w5klk.499:
   // Job.23:5#9 τίνα was I-ASM, I-ASF, I-NPN); TAGNT shows the neuter plural of the one kind in the other's case. Each in the pronoun's own kind (I- or X-) of the readings the word has
