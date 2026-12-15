@@ -158,9 +158,9 @@ export const VIA_JOINED = 'a compound Morpheus writes with a hyphen, joined as t
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
 
 /** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3), and the name Μαδιάν the land, ἡ Μαδιάν (Jdg 6:16, 7:2). By bare letters. */
-export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν'].map(bareOf));
+export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν', 'παῖς'].map(bareOf));
 /** Nouns the lexicon gives feminine that the Septuagint writes masculine too: ἅλων, the threshing-floor, TBESG's ἡ ἅλων, is τὸν ἅλωνα (2Sa.24:21#23, 24:24#30; Rut.3:3#17). By bare letters (story mw-u2w5klk.699). */
-export const SEPTUAGINT_MASCULINE: ReadonlySet<string> = new Set(['ἅλων'].map(bareOf));
+export const SEPTUAGINT_MASCULINE: ReadonlySet<string> = new Set(['ἅλων', 'λιμός'].map(bareOf));
 export const VIA_MASCULINE = 'the masculine beside the feminine: the Septuagint writes this noun masculine too';
 
 /** The lemmas whose possessive TAGNT code (S-1SGSN) stands for the personal pronoun too (P-1GS): ἐγώ and σύ. By NFC lemma. */
@@ -1879,10 +1879,13 @@ export function junkReadings(word: PendingWord, form: string, lexicon?: Lexicon)
     if (heads.every((h) => h !== undefined && ['N', 'A', 'V', 'ADV'].includes(h)) && !heads.includes(posOf(c.morph))) hide.add(c);
   }
   if (/[αεηιουωνρσξψ]$/.test(bare) && word.candidates.some(noEnding)) {
+    const subscripted = /\u0345$/u.test(form.normalize('NFD'));
     const off = (c: WordCandidate): boolean => c.hidden === true || hide.has(c);
     const unfit = (c: WordCandidate): boolean => {
       if (/-[CS]$/.test(c.morph) && !DEGREE_ENDING.test(bare)) return true;
       const cng = cngOf(c.morph);
+      // a last letter with an iota subscript (μαλακίᾳ, κουρᾷ) is a dative singular: the rules read it with the subscript dropped, as any case of the stem, and the dative lost its place to the best supported (story mw-u2w5klk.845)
+      if (cng !== undefined && subscripted && cng[0] !== 'D') return true;
       return cng !== undefined && !FINAL_LETTERS[cng]?.test(bare);
     };
     for (const c of word.candidates) if (noEnding(c) && unfit(c)) hide.add(c);
@@ -2142,6 +2145,9 @@ export interface CompleteContext {
 /** A form in lower case, its grave an acute and in NFC: the spelling a lemma is written in, for comparing a form with a lemma. */
 const plain = (s: string): string => s.normalize('NFD').replaceAll('̀', '́').normalize('NFC').toLowerCase();
 
+/** A word in lower case with no breathing: the rules' lemma of a form that is its own stem has none (αριήλ for ἀριήλ), and the form is the same word with it. */
+const unbreathed = (s: string): string => plain(s).normalize('NFD').replace(/[\u0313\u0314]/g, '').normalize('NFC');
+
 /** A form accented on its last syllable (an acute, a grave or a circumflex followed by no vowel but an iota subscript: Ἀδαί, Νεισῷ): a name Swete writes with a Greek ending and the Hebrew name's stress; a verb's recessive accent is earlier (Ἐξένεγκε, Ἔκβητε). NFD. */
 const LAST_SYLLABLE_ACCENTED = /[\u0300\u0301\u0342]\u0345?[βγδζθκλμνξπρσςτφχψ]*$/u;
 
@@ -2251,6 +2257,35 @@ const IONIC_SHIP: ReadonlyMap<string, readonly string[]> = new Map([
   ['ναυσι', ['DPF']], ['ναυσιν', ['DPF']],
 ]);
 
+export const VIA_ACCUSATIVE_PLURAL_AS = 'a masculine in -ας whose lemma is its form: the -ας of its nominative singular is also its accusative plural (μανδραγόρας, μανδύας)';
+
+/**
+ * THE function for the slots of a common noun the listing left out (story mw-u2w5klk.845, a fold of .741, .811, .821, .837 and .841; the last two are `SEPTUAGINT_MASCULINE` (λιμός) and `junkReadings`' subscript rule (μαλακίᾳ), .821 παῖς
+ * was fixed on main: Morpheus has its feminine). The readings to add beside the candidates, for a form in lower case, none a candidate has already:
+ *   - a noun in -υς the rules read from the whole form as a neuter and nothing else (story mw-u2w5klk.715: 1Ki.6:12#15 πέλεκυς, which TBESG's added row (G8685) heads N-N): no neuter has -υς in the nominative, a third declension's is
+ *     masculine or feminine; the rules' lemma has no breathing, so a form that has one (ὀφρύς) is compared without it (story mw-u2w5klk.811);
+ *   - a masculine in -ας the rules read in the singular alone, whose lemma is the form (Gen.30:15#15 μανδραγόρας, 2Sa.10:4#15 μανδύας): its -ας is the accusative plural too (story mw-u2w5klk.741); not a name's, whose plural no text has.
+ */
+function commonNounSlots(out: readonly WordCandidate[], form: string): WordCandidate[] {
+  const letters = bareOf(form);
+  const added: WordCandidate[] = [];
+  const owned = (lemma: string, morph: string): boolean => out.some((c) => c.morph === morph && c.lemma === lemma) || added.some((c) => c.morph === morph && c.lemma === lemma);
+  if (isCapital(form)) return added;
+  if (/υσ$/.test(letters) && letters.length > 4) {
+    const own = out.filter((c) => /^N-NSN$/.test(c.morph) && unbreathed(c.lemma) === unbreathed(form) && !c.source && !c.beside && NO_ENDING_RULE.test(c.via?.[0] ?? ''));
+    if (own.length > 0 && !out.some((c) => c.morph.startsWith('A-') && bareOf(c.lemma) === letters)) {
+      for (const g of 'MF') if (!owned(own[0].lemma, `N-NS${g}`)) added.push(beside(own[0].lemma, `N-NS${g}`, VIA_MASCULINE_YS));
+    }
+  }
+  if (/ασ$/.test(letters)) {
+    for (const c of out) {
+      if (c.morph !== 'N-NSM' || c.hidden || isCapital(c.lemma) || !/ασ$/.test(bareOf(c.lemma)) || unbreathed(c.lemma) !== unbreathed(form)) continue;
+      if (!owned(c.lemma, 'N-APM')) added.push(beside(c.lemma, 'N-APM', VIA_ACCUSATIVE_PLURAL_AS));
+    }
+  }
+  return added;
+}
+
 /**
  * The readings a form's shape gives beside the candidates it has (story mw-u2w5klk.380; the cases are in the header, 7): the neuter plural nominative beside the accusative (ἰσχυρά, κατακεκαλυμμένα, ἔργα), the cases of
  * an indeclinable noun (μάννα is N-ASN and N-GSN in the New Testament: also the nominative, dative and vocative), the neuter in -ον TBESG heads with -ος (κεφάλαιον, ἱλαστήριον), the feminine of a two-ending
@@ -2275,7 +2310,6 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   }
   // an indeclinable noun: the form is its lemma, and a case no declined noun has (genitive, dative) says it does not decline: every case of its genders
   // (the lemma of a form the no-ending rules read is written with no breathing, and Swete's αἰλάμ has one: the breathing is no part of being the same word, for a word in lower case; a name's breathing tells Ἰ from Ἱ, and the rules' lemma of a name (αριήλ) is no indeclinable noun; story mw-u2w5klk.744)
-  const unbreathed = (s: string): string => plain(s).normalize('NFD').replace(/[\u0313\u0314]/g, '').normalize('NFC');
   const same = out.filter((c) => /^N-[NGDAV]S[MFN]$/.test(c.morph) && (isCapital(c.lemma) || isCapital(form) || UNBREATHED_LEMMAS.has(c.lemma.normalize('NFC')) ? plain(c.lemma) === plain(form) : unbreathed(c.lemma) === unbreathed(form)));
   // (not a masculine in -ας in the genitive: Ἀχειμάας N-GSM is the Hebrew name Swete writes so in the genitive, parser.ts declinedNameReadings; its other cases are not the form; story mw-u2w5klk.698)
   const doesNotDecline = same.filter((c) => /^N-[GD]/.test(c.morph) && !(c.morph === 'N-GSM' && /ασ$/.test(bareOf(c.lemma))));
@@ -2397,13 +2431,8 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
     const ship = entriesOf('ναῦς'.normalize('NFC')).find((e) => /(^|[^A-Z])N($|[^A-Z])/.test(e.pos));
     if (ship) for (const code of IONIC_SHIP.get(letters) ?? []) if (!owned(ship.lemma, `N-${code}`)) out.push(beside(ship.lemma, `N-${code}`, VIA_IONIC_SHIP));
   }
-  // a noun in -υς the rules read from the whole form as a neuter and nothing else (story mw-u2w5klk.715: 1Ki.6:12#15 πέλεκυς, the battle-axe, which TBESG's added row (G8685) heads N-N): no neuter has -υς in the nominative, a third declension's is masculine or feminine
-  if (!isCapital(form) && /υσ$/.test(letters) && letters.length > 4) {
-    const own = out.filter((c) => /^N-NSN$/.test(c.morph) && plain(c.lemma) === plain(form) && !c.source && !c.beside && NO_ENDING_RULE.test(c.via?.[0] ?? ''));
-    if (own.length > 0 && !out.some((c) => c.morph.startsWith('A-') && bareOf(c.lemma) === letters)) {
-      for (const g of 'MF') if (!owned(own[0].lemma, `N-NS${g}`)) out.push(beside(own[0].lemma, `N-NS${g}`, VIA_MASCULINE_YS));
-    }
-  }
+  // the slots a common noun was owed: the masculine and feminine nominative of a noun in -υς the rules read as a neuter, the accusative plural of a masculine in -ας (`commonNounSlots`)
+  for (const slot of commonNounSlots(out, form)) out.push(slot);
   // the adverb in -ως of an adjective TBESG has (story mw-u2w5klk.716: 1Ki.5:6#36 ἰδίως, TBESG has ἴδιος and no adverb of it): the form is its own lemma, an adverb, where the lexicon has neither a row of those letters nor any ADV reading of them is listed
   if (parser && !isCapital(form) && /ωσ$/.test(letters) && letters.length >= 5 && !/εωσ$/.test(letters) && !out.some((c) => bareOf(c.lemma) === letters && c.morph === 'ADV') && (parser.lexicon.get(letters) ?? []).every((e) => !e.pos)) {
     const stem = letters.slice(0, -2);

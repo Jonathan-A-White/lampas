@@ -1161,6 +1161,13 @@ describe('the listing offers the reading the form has: neuter plural nominative,
     expect(listed('ἔργα', [cand('ἔργον', 'N-APN')])).toContain(nfc('ἔργον N-NPN'));
   });
 
+  // story mw-u2w5klk.811 (folded into .845): the rules' lemma of a form that is its own stem has no breathing, so a breathed form in -υς was never the πέλεκυς case
+  it('offers the masculine and the feminine nominative beside the rules\' neuter for a breathed form in -υς (ὀφρύς)', () => {
+    const got = listed('ὀφρύς', [cand('οφρύς', 'N-ASN', { via: ['rule: οφρυσ- as οφρυσ- (233 lemmas)'] }), cand('οφρύς', 'N-NSN', { via: ['rule: οφρυσ- as οφρυσ- (165 lemmas)'] })]);
+    expect(got).toContain(nfc('οφρύς N-NSM'));
+    expect(got).toContain(nfc('οφρύς N-NSF'));
+  });
+
   it('does not offer it twice, or for a masculine or feminine accusative plural', () => {
     expect(listed('ἰσχυρά', [cand('ἰσχυρός', 'A-APN'), cand('ἰσχυρός', 'A-NPN')]).filter((c) => c.endsWith('A-NPN'))).toHaveLength(1);
     expect(listed('ἰσχυρούς', [cand('ἰσχυρός', 'A-APM')])).not.toContain(nfc('ἰσχυρός A-NPM'));
