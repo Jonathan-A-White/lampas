@@ -58,12 +58,10 @@
     },
     "5": {
       "gaps": 0,
-      "model": 6,
+      "model": 4,
       "leftovers": [
         ["5:12:sake", "added-2sa"],
-        ["5:13:born", "added-2sa"],
         ["5:13:more", "added-2sa"],
-        ["5:17:went", "second-word-2sa"],
         ["5:24:forth", "second-word-2sa"],
         ["5:24:go", "second-word-2sa"]
       ]

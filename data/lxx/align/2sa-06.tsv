@@ -184,6 +184,7 @@ ref	run	text	g	mark	confidence
 2sa.6:13	ok	bands,	8		0.80
 2sa.6:13	ok	lambs.	13		0.80
 2sa.6:14	ok	sounded	2		0.80
+2sa.6:17	ok	its	12		0.80
 2sa.6:18	ok	Hosts.	17		0.80
 2sa.6:19	ok	host	8		0.80
 2sa.6:19	ok	cake	25		0.80
