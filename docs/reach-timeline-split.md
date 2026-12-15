@@ -28,7 +28,6 @@ The answers in short:
 - [Timeline at Map and Split's level](#timeline-at-map-and-splits-level)
 - [The way in: the dock's door at the foot](#the-way-in-the-docks-door-at-the-foot)
 - [The gesture](#the-gesture)
-- [Should Split be in Tools?](#should-split-be-in-tools)
 - [States](#states)
 - [Not done](#not-done)
 - [Decisions](#decisions)
