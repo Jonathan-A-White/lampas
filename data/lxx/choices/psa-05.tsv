@@ -557,7 +557,7 @@ Psa.64:10#20	P-GPM	αὐτός		0.80
 Psa.64:11#5	V-AAM-2S	πληθύνω		0.80	
 Psa.64:11#6	T-APN	ὁ		0.80	
 Psa.64:11#7	N-APN	γένημα		0.80	
-Psa.64:11#11	N-DPM	σταγών		0.80	
+Psa.64:11#11	N-DPF	σταγών	guess	0.40	guess: the model chose outside the candidates
 Psa.64:11#13	V-FPI-3S	εὐφραίνω		0.80	
 Psa.64:11#14	V-PAP-NSF	ἀνατέλλω		0.80	
 Psa.64:12#3	N-ASM	στέφανος		0.80	

@@ -193,7 +193,7 @@ Isa.30:10#11	N-APN	ὅραμα		0.80
 Isa.30:10#12	V-PAP-DPM	ὁράω		0.80	
 Isa.30:10#20	V-PAM-2P	ἀναγγέλλω		0.80	
 Isa.30:11#2	V-AAM-2P	ἀποστρέφω		0.80	
-Isa.30:11#12	N-ASF	τρίβος		0.80	
+Isa.30:11#12	N-ASM	τρίβος	guess	0.40	guess: the model chose outside the candidates
 Isa.30:11#18	T-ASN	ὁ		0.80	
 Isa.30:11#19	N-ASN	λόγιον		0.80	
 Isa.30:11#20	T-GSM	ὁ		0.80	

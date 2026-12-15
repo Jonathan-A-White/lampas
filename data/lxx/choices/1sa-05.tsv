@@ -145,7 +145,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.19:22#4	N-NSM	Σαούλ		0.80	
 1Sa.19:22#10	N-ASF	Ἁρμαθάιμ	unsure	0.50	model: unsure
 1Sa.19:22#16	T-GSM	ὁ		0.80	
-1Sa.19:22#17	N-GSF	ἅλως	unsure	0.50	model: unsure
+1Sa.19:22#17	N-GSM	ἅλως	unsure	0.50	model: unsure
 1Sa.19:22#18	T-GSN	ὁ		0.80	
 1Sa.19:22#20	T-DSM	ὁ	unsure	0.50	model: unsure
 1Sa.19:22#21	N-DSM	Σεφεί	unsure	0.50	model: unsure

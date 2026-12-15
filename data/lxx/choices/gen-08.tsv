@@ -360,7 +360,7 @@ Gen.34:12#14	T-ASF	ὁ		0.80
 Gen.34:12#15	N-ASF	παῖς	guess	0.40	guess: the model chose outside the candidates
 Gen.34:13#5	N-GSM	Ἰακώβ		0.80	
 Gen.34:13#6	T-DSM	ὁ		0.80	
-Gen.34:13#7	N-DSF	Συχέμ	unsure	0.50	model: unsure
+Gen.34:13#7	N-DSM	Συχέμ	unsure	0.50	model: unsure
 Gen.34:13#9	N-DSM	Ἐμμόρ		0.80	
 Gen.34:13#12	P-GSM	αὐτός		0.80	
 Gen.34:13#17	P-DPM	αὐτός		0.80	
@@ -446,13 +446,13 @@ Gen.34:25#26	P-GSM	αὐτός		0.80
 Gen.34:25#28	V-2AAI-3P	εἰσέρχομαι		0.80	
 Gen.34:25#35	A-ASN	πᾶς		0.80	
 Gen.34:25#36	A-ASN	ἀρσενικός		0.80	
-Gen.34:26#6	N-ASF	Συχέμ	unsure	0.50	model: unsure
+Gen.34:26#6	N-ASM	Συχέμ	unsure	0.50	model: unsure
 Gen.34:26#9	P-GSM	αὐτός		0.80	
 Gen.34:26#13	N-GSF	μάχαιρα		0.80	
 Gen.34:26#15	V-2AAI-3P	λαμβάνω		0.80	
 Gen.34:26#17	N-ASF	Δεινά		0.80	
 Gen.34:26#21	T-GSM	ὁ		0.80	
-Gen.34:26#22	N-GSF	Συχέμ	unsure	0.50	model: unsure
+Gen.34:26#22	N-GSM	Συχέμ	unsure	0.50	model: unsure
 Gen.34:26#24	V-2AAI-3P	ἐξέρχομαι		0.80	
 Gen.34:27#4	N-GSM	Ἰακώβ		0.80	
 Gen.34:27#5	V-2AAI-3P	εἰσέρχομαι		0.80	

@@ -10,12 +10,20 @@
 // written in lower case is another lemma, never this rule's.
 // A row that names another lemma than the listing's for its parsing (ἥκατε V-AAI-2P guessed ἥκω while Morpheus offers ἵημι, Gen.42:7#20; story mw-u2w5klk.600) is never rewritten: which of the two is the word is a person's to say
 // (TAGNT's own lemma, the form's spelling, another word). It is counted always, as 'unchecked', until the row's note is `NOTE_GUESS_CHECKED`: the person who looked wrote the note, and the row stays a guess.
+// A second reading, of agreement (story mw-u2w5klk.855, a fold of .349.70, .349.71 and .481): a shipped choice that disagrees with the word it stands beside, which nothing after the model reads (the ship accepts any
+// candidate the listing offered). (1) A noun whose gender is not the gender of the article directly before it, the article in the noun's own case and number (Gen 34:13 τῷ Συχέμ N-DSF, Exo 14:7 τὴν ἵππον N-ASM, 'the cavalry'),
+// takes the candidate that has the article's gender and its own case and number, and is listed 'disagrees with its article' where the listing offers none. A noun in another case or number than its article is a phrase
+// (τὸ ἑσπέρας), not claimed, as lxx:article-gender does not claim it; nor is an article that is another noun's, repeated before its genitive (τῆς διπλοΐδος τῆς Σαούλ, 1Sa 24:5: the second τῆς is the robe's), and nor is a noun that
+// fits one of the genders an ambiguous article form has (τοῦ, τῷ, τοῖς are masculine or neuter, τῶν any: the parsing that reads τοῦ neuter before Ἀβεσσαλώμ is the model's own, not evidence). (2) A reflexive σεαυτοῦ, σαυτοῦ (second person) or ἐμαυτοῦ (first) whose parsing has another person takes the candidate with the lemma's person, else is listed
+// 'disagrees with its person'. A row rewritten keeps its mark, confidence and note, but a reading only the Morpheus cache offers is written as a guess row (the rule above: a chosen row for it holds its chapter on a host with no cache).
+// A word's parsing is that of the settled word, else of the row the choices files hold for it (`parsingsOf`); an article with neither is no article here. A listed row is left as it is, for a person to read.
 // No paid API is called; the files are rewritten in place and a second run changes nothing.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { derivedBook, type RunOptions } from './batches';
-import { applyChoices, candidateOf, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, NOTE_GUESS_MARKED, type Choice } from './choices';
+import { applyChoices, candidateOf, CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, isGuess, NOTE_GUESS_CHECKED, NOTE_GUESS_MARKED, NOTE_GUESS_OUTSIDE, readChoiceFiles, sameLemma, type Choice, type ChoiceMark } from './choices';
+import { articleGenders, cngOf, partOf } from './agreement';
 import { OUT_DIR, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { pronounCode, shippedLemma } from './complete';
 import { requireSources } from './sources';
@@ -59,6 +67,29 @@ export interface Rechosen {
   cacheOnly: number;
   /** the guess rows whose parsing is a candidate under another lemma (not a spelling of theirs) that no person has checked: left as they are, listed for a person */
   others: RechoseOther[];
+  /** the rows rewritten because they disagreed with their article or their person, a candidate agreeing (mw-u2w5klk.855) */
+  agreed: AgreementChange[];
+  /** the rows that disagree with their article or person where the listing offers no candidate that agrees: left as they are, listed for a person */
+  disagrees: Disagreement[];
+}
+
+/** What a row disagreed with: the article before its noun, or the person of its reflexive lemma. */
+export type DisagreeKind = 'article' | 'person';
+
+/** One row rewritten for agreement. */
+export interface AgreementChange {
+  ref: string;
+  kind: DisagreeKind;
+  before: string;
+  after: string;
+}
+
+/** One row left as it is that disagrees, and no candidate agrees: `text` is the line for a person ('N-GSM ἵππος disagrees with its article T-GSF'). */
+export interface Disagreement {
+  ref: string;
+  kind: DisagreeKind;
+  row: string;
+  text: string;
 }
 
 /** One guess row that names another lemma than the listing's for its parsing. */
@@ -72,6 +103,33 @@ export interface RechoseOther {
 export interface RechoseOptions {
   /** also rewrite a row whose lemma is another spelling of a candidate's */
   spellings?: boolean;
+  /** the parsing of each word of the book by its reference (`parsingsOf`): a noun row is read against the article directly before it. Without it only the reflexives are read. */
+  parsings?: ReadonlyMap<string, string>;
+}
+
+/** The person each reflexive lemma is of: σεαυτοῦ, 'of yourself', is of the second, ἐμαυτοῦ of the first. ἑαυτοῦ is of any, and not read. */
+export const REFLEXIVE_PERSON: ReadonlyMap<string, string> = new Map([
+  ['σεαυτοῦ', '2'],
+  ['σαυτοῦ', '2'],
+  ['ἐμαυτοῦ', '1'],
+]);
+const PERSONS = ['', 'first', 'second', 'third'];
+
+/** The reference of the word before this one in its verse (`Gen.34:13#7` is `Gen.34:13#6`), or undefined for a verse's first word. */
+export const wordBefore = (ref: string): string | undefined => {
+  const at = ref.indexOf('#');
+  const n = Number(ref.slice(at + 1));
+  return n > 1 ? `${ref.slice(0, at)}#${n - 1}` : undefined;
+};
+
+/**
+ * The parsing of each word of a book by its reference: the settled words' and, for a pending one, the row the choices hold for it (the ship settles the word by that row). A pending word that nobody chose has none.
+ */
+export function parsingsOf(derived: ReadonlyArray<{ ref: string; morph: string }>, choices: Iterable<Pick<Choice, 'ref' | 'parsing'>>): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const w of derived) out.set(w.ref, w.morph);
+  for (const c of choices) out.set(c.ref, c.parsing);
+  return out;
 }
 
 const rowText = (cols: readonly string[]): string => cols.join('\t');
@@ -85,9 +143,13 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
   const changed: RechoseChange[] = [];
   const spellings: RechoseChange[] = [];
   const others: RechoseOther[] = [];
+  const agreed: AgreementChange[] = [];
+  const disagrees: Disagreement[] = [];
   let marked = 0;
   let cacheOnly = 0;
-  const lines = text.split('\n').map((line) => {
+  // agreement first: a guess row whose reading it corrects is then read by the rule below as the row it has become, so a second run changes nothing
+  const rows = text.split('\n').map((line) => agreeRow(line, pending, options, agreed, disagrees));
+  const lines = rows.map((line) => {
     const c = line.split('\t');
     if (c.length !== 6 || !REF.test(c[0]) || c[3] !== 'guess') return line;
     const word = pending.get(c[0]);
@@ -139,7 +201,66 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
     changed.push(change);
     return after;
   });
-  return { text: lines.join('\n'), changed, spellings, marked, cacheOnly, others };
+  return { text: lines.join('\n'), changed, spellings, marked, cacheOnly, others, agreed, disagrees };
+}
+
+/**
+ * One row read against its article or its person (see the file's note): the row itself, or its rewrite pushed to `agreed`, or the row left and pushed to `disagrees` where no candidate agrees.
+ * The rewrite is held against the ship: `applyChoices` must settle the word with the candidate's parsing.
+ */
+function agreeRow(line: string, pending: ReadonlyMap<string, PendingWord>, options: RechoseOptions, agreed: AgreementChange[], disagrees: Disagreement[]): string {
+  const c = line.split('\t');
+  if (c.length !== 6 || !REF.test(c[0])) return line;
+  const word = pending.get(c[0]);
+  if (!word) return line;
+  const lemma = c[2].normalize('NFC');
+  let wanted: (x: WordCandidate) => boolean;
+  let rank: (x: WordCandidate) => number = () => 0;
+  let kind: DisagreeKind;
+  let why: string;
+  if (REFLEXIVE_PERSON.has(lemma)) {
+    const person = REFLEXIVE_PERSON.get(lemma)!;
+    const own = /^F-(\d)(.*)$/.exec(c[1]);
+    if (!own || own[1] === person) return line;
+    kind = 'person';
+    wanted = (x) => x.morph === `F-${person}${own[2]}` && sameLemma(x.lemma, lemma);
+    why = `disagrees with its person (the lemma is of the ${PERSONS[Number(person)]})`;
+  } else {
+    const before = wordBefore(c[0]);
+    const article = before ? options.parsings?.get(before) : undefined;
+    const [theirs, mine] = [article && partOf(article) === 'T' ? cngOf(article) : undefined, partOf(c[1]) === 'N' ? cngOf(c[1]) : undefined];
+    // the article's own case and number: another is a phrase (τὸ ἑσπέρας), not claimed; only the gender is read
+    if (!article || !theirs || !mine || theirs.slice(0, 2) !== mine.slice(0, 2) || articleGenders(article).includes(mine[2])) return line;
+    // an article that is the noun before it repeated (τῆς διπλοΐδος τῆς Σαούλ): the article is that noun's, and the noun after it has the gender it has
+    const head = wordBefore(before!);
+    const headParsing = head ? options.parsings?.get(head) : undefined;
+    if (headParsing && partOf(headParsing) === 'N' && cngOf(headParsing) === theirs) return line;
+    const base = lemma ? undefined : candidateOf(word, { parsing: c[1], lemma: '' });
+    kind = 'article';
+    // the gender the article's parsing says, and then the ones its form may be of
+    const genders = [theirs[2], ...articleGenders(article).filter((g) => g !== theirs[2])];
+    wanted = (x) => partOf(x.morph) === 'N' && cngOf(x.morph)?.slice(0, 2) === mine.slice(0, 2) && genders.includes(cngOf(x.morph)![2]) && (lemma ? sameLemma(x.lemma, lemma) : !base || x.lemma === base.lemma);
+    rank = (x) => genders.indexOf(cngOf(x.morph)![2]);
+    why = `disagrees with its article ${article}`;
+  }
+  // the article's own gender first, then the other genders its form may be of; among those, a candidate the listing has over one it holds beside, over one only Morpheus offers
+  const fits = word.candidates.filter(wanted).sort((x, y) => rank(x) - rank(y));
+  const best = fits.filter((x) => rank(x) === (fits[0] ? rank(fits[0]) : 0));
+  const hit = best.find((x) => !x.beside && x.source !== 'morpheus') ?? best.find((x) => !x.beside) ?? best[0];
+  const mark = c[3] as ChoiceMark;
+  const [outMark, confidence, note] = hit?.source === 'morpheus' ? (['guess', CONFIDENCE_GUESS.toFixed(2), NOTE_GUESS_OUTSIDE] as const) : ([mark, c[4], c[5]] as const);
+  const after = hit ? rowText([c[0], hit.morph, c[2], outMark, confidence, note]) : undefined;
+  // the word as the ship would settle it with the rewritten row
+  const settles = (): boolean => {
+    const got = applyChoices([word], new Map([[c[0], { ref: c[0], parsing: hit!.morph, lemma, mark: outMark as ChoiceMark }]]));
+    return got.refused.length === 0 && got.chosen.length === 1 && got.chosen[0].morph === hit!.morph;
+  };
+  if (after && settles()) {
+    agreed.push({ ref: c[0], kind, before: line, after });
+    return after;
+  }
+  disagrees.push({ ref: c[0], kind, row: line, text: `${c[1]} ${lemma} ${why}` });
+  return line;
 }
 
 export const RECHOOSE_USAGE = 'usage: npm run lxx:rechoose -- <book>... [--spellings]';
@@ -156,6 +277,9 @@ export interface RechoseBook {
   cacheOnly: number;
   /** the guess rows naming another lemma than the listing's for their parsing that no person has checked, by reference and the lemmas listed */
   others: RechoseOther[];
+  /** the rows rewritten for agreeing with their article or person, and the rows left that disagree (mw-u2w5klk.855) */
+  agreed: AgreementChange[];
+  disagrees: Disagreement[];
 }
 
 /** The books named on the command line, the flags apart. */
@@ -177,15 +301,20 @@ export async function runRechoose(argv: readonly string[], options: RunOptions =
     const dir = join(outDir, 'choices');
     const files = readdirSync(dir).filter((f) => f.startsWith(`${book}-`) && f.endsWith('.tsv')).sort();
     if (files.length === 0) throw new Error(`lxx:rechoose: no choices file for ${book} under ${dir}`);
-    const done: RechoseBook = { book, files: [], changed: [], spellings: 0, marked: 0, cacheOnly: 0, others: [] };
+    const done: RechoseBook = { book, files: [], changed: [], spellings: 0, marked: 0, cacheOnly: 0, others: [], agreed: [], disagrees: [] };
+    // the articles are read over the whole book: the word before a file's first row is in the file before it
+    const texts = new Map(files.map((f) => [f, readFileSync(join(dir, f), 'utf8')]));
+    const parsings = parsingsOf(result.derived, readChoiceFiles([...texts].map(([f, text]) => ({ path: join(dir, f), text }))).values());
     for (const f of files) {
       const path = join(dir, f);
-      const got = rechooseText(readFileSync(path, 'utf8'), pending, { spellings: args.spellings });
+      const got = rechooseText(texts.get(f)!, pending, { spellings: args.spellings, parsings });
+      done.agreed.push(...got.agreed);
+      done.disagrees.push(...got.disagrees);
       done.marked += got.marked;
       done.cacheOnly += got.cacheOnly;
       done.others.push(...got.others);
       done.spellings += got.spellings.filter((s) => !got.changed.includes(s)).length;
-      if (got.changed.length === 0) continue;
+      if (got.changed.length === 0 && got.agreed.length === 0) continue;
       writeFileSync(path, got.text);
       done.files.push(path);
       done.changed.push(...got.changed);
@@ -193,11 +322,14 @@ export async function runRechoose(argv: readonly string[], options: RunOptions =
     }
     // the count after the run, by the same derive: what this run would still rewrite
     let left = 0;
-    for (const f of files) left += rechooseText(readFileSync(join(dir, f), 'utf8'), pending, { spellings: args.spellings }).changed.length;
+    for (const f of files) left += rechooseText(readFileSync(join(dir, f), 'utf8'), pending, { spellings: args.spellings, parsings }).changed.length;
     log(
       `${book}: ${done.changed.length} guess rows rechosen in ${done.files.length} files (${done.changed.filter((c) => c.spelling).length} under the listing's spelling of the lemma); ` +
-        `${done.marked} marked by the model stay; ${done.cacheOnly} name a reading only the Morpheus cache offers and stay; ${done.spellings} name another spelling and stay; ${left} such guess rows left; ${done.others.length} name another lemma than the listing's and are not checked`,
+        `${done.marked} marked by the model stay; ${done.cacheOnly} name a reading only the Morpheus cache offers and stay; ${done.spellings} name another spelling and stay; ${left} such guess rows left; ${done.others.length} name another lemma than the listing's and are not checked; ` +
+        `${done.agreed.length} disagreed with their article or person and are rewritten; ${done.disagrees.length} disagree and are listed for a person`,
     );
+    for (const a of done.agreed) log(`  ${a.ref}: ${a.before.split('\t').slice(1, 3).join(' ')} is ${a.after.split('\t').slice(1, 3).join(' ')} (its ${a.kind})`);
+    for (const d of done.disagrees) log(`  ${d.ref}: ${d.text}`);
     for (const o of done.others) log(`  ${o.ref}: ${o.row.split('\t').slice(1, 3).join(' ')} is listed under ${o.listed.join(' | ')}`);
     out.push(done);
   }

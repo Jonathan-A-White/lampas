@@ -610,7 +610,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.20:17#29	V-PAI-1S	ἀκούω		0.80	
 2Sa.20:18#7	A-DPM	πρῶτος	unsure	0.50	model: unsure
 2Sa.20:18#9	V-RPP-NSM	ἐρωτάω		0.80	
-2Sa.20:18#13	N-DSM	Ἄβελ	unsure	0.50	model: unsure
+2Sa.20:18#13	N-DSF	Ἄβελ	unsure	0.50	model: unsure
 2Sa.20:18#16	N-DSM	Δάν		0.80	
 2Sa.20:18#18	V-2AAI-3P	ἐκλείπω		0.80	
 2Sa.20:18#19	R-APN	ὅς, ἥ		0.80	

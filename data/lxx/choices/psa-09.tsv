@@ -375,7 +375,7 @@ Psa.103:18#1	N-NPN	ὄρος		0.80
 Psa.103:18#2	T-NPN	ὁ		0.80	
 Psa.103:18#3	A-NPN	ὑψηλός		0.80	
 Psa.103:18#4	T-DPF	ὁ		0.80	
-Psa.103:18#5	N-DPM	ἔλαφος	unsure	0.50	model: unsure
+Psa.103:18#5	N-DPF	ἔλαφος	guess	0.40	guess: the model chose outside the candidates
 Psa.103:18#7	N-NSF	καταφυγή		0.80	
 Psa.103:19#10	P-GSM	αὐτός		0.80	
 Psa.103:20#2	N-ASN	σκότος		0.80	

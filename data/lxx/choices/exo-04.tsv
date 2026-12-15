@@ -44,7 +44,7 @@ Exo.14:7#3	A-APN	ἑξακόσιοι		0.80
 Exo.14:7#4	N-APN	ἅρμα		0.80	
 Exo.14:7#5	A-APN	ἐκλεκτός		0.80	
 Exo.14:7#8	T-ASF	ὁ		0.80	
-Exo.14:7#9	N-ASM	ἵππος		0.80	
+Exo.14:7#9	N-ASF	ἵππος	guess	0.40	guess: the model chose outside the candidates
 Exo.14:7#10	T-GPM	ὁ		0.80	
 Exo.14:7#11	A-GPM	Αἰγύπτιος		0.80	
 Exo.14:7#15	A-GPM	πᾶς	unsure	0.50	model: unsure
@@ -61,7 +61,7 @@ Exo.14:9#5	PREP	ὀπίσω		0.80
 Exo.14:9#6	P-GPM	αὐτός		0.80	
 Exo.14:9#10	V-RAP-APM	παρεμβάλλω		0.80	
 Exo.14:9#16	T-NSF	ὁ		0.80	
-Exo.14:9#17	N-NSM	ἵππος		0.80	
+Exo.14:9#17	N-NSF	ἵππος	guess	0.40	guess: the model chose outside the candidates
 Exo.14:9#19	T-NPN	ὁ		0.80	
 Exo.14:9#20	N-NPN	ἅρμα		0.80	
 Exo.14:9#21	N-GSM	Φαραώ		0.80	
