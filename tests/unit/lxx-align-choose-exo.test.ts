@@ -126,6 +126,15 @@ describe.skipIf(!real.run)('Exodus with the model pass', () => {
     for (const n of PASS) expect(want.chapters[String(n)].gaps, `Exo ${n}`).toBe(0);
   });
 
+  // mw-u2w5klk.349.251: 'my' of "God of my father's" sat on τοῦ (the article of πατρός) and μου, the Greek 'my', had no English: the chunk is 'my father's' on τοῦ πατρός μου.
+  it("gives Exodus 15:2's \"my father's\" the Greek τοῦ πατρός μου, and no 'my' chunk is left on τοῦ alone", () => {
+    const verse = withModel.get(15)!.verses.find((x) => x.n === 2)!;
+    const chunk = verse.e.find((c) => c.t === "my father's");
+    expect(chunk, "15:2 my father's").toBeDefined();
+    expect(chunk!.g.map((i) => verse.g[i].t.replace(/[·,.;]/g, ''))).toEqual(['τοῦ', 'πατρός', 'μου']);
+    expect(verse.e.filter((c) => c.t === 'my' && c.g.some((i) => verse.g[i].t.startsWith('τοῦ'))), '15:2 my on τοῦ').toEqual([]);
+  });
+
   // The Governor's report was a tap on 'removed' that opened the Verse view; these are the same kind of tap in Exodus: a content word of a remainder that had no Greek word of its own.
   it("pairs a content word of each kind (Exodus 1:8 knew, 14:19 removed, 14:30 delivered, 15:5 sank, 19:3 went up, 8:6 frogs brought up) to a Greek word the Reader links", () => {
     const cases: [number, number, string, string][] = [
