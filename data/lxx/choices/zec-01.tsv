@@ -1,0 +1,699 @@
+ref	parsing	lemma	mark	confidence	note
+Zec.1:1#8	N-GSM	Δαρεῖος		0.80	
+Zec.1:1#18	N-GSM	Ἀδδώ	unsure	0.50	model: unsure
+Zec.1:3#5	D-APN	ὅδε, ἥδε		0.80	
+Zec.1:3#8	N-NSM	παντοκράτωρ		0.80	
+Zec.1:3#17	V-2FPI-1S	ἐπιστρέφω		0.80	
+Zec.1:4#8	R-DPM	ὅς, ἥ		0.80	
+Zec.1:4#10	P-DPM	αὐτός		0.80	
+Zec.1:4#15	D-APN	ὅδε, ἥδε		0.80	
+Zec.1:4#18	N-NSM	παντοκράτωρ		0.80	
+Zec.1:4#19	V-AAM-2P	ἀποστρέφω		0.80	
+Zec.1:4#24	T-GPF	ὁ		0.80	
+Zec.1:4#25	A-GPF	πονηρός		0.80	
+Zec.1:4#31	T-GPN	ὁ		0.80	
+Zec.1:4#32	A-GPN	πονηρός		0.80	
+Zec.1:4#38	V-2AAI-3P	προσέχω		0.80	
+Zec.1:4#39	T-GSN	ὁ		0.80	
+Zec.1:4#40	V-AAN	εἰσακούω		0.80	
+Zec.1:5#12	V-FDI-3P	ζάω		0.80	
+Zec.1:6#1	CONJ	πλήν		0.80	
+Zec.1:6#6	T-APN	ὁ		0.80	
+Zec.1:6#7	A-APN	νόμιμος		0.80	
+Zec.1:6#9	V-PNM-2P	δέχομαι		0.80	
+Zec.1:6#10	K-APN	ὅσος		0.80	
+Zec.1:6#21	R-NPM	ὅς, ἥ		0.80	
+Zec.1:6#22	V-2AAI-3P	καταλαμβάνω		0.80	
+Zec.1:6#31	V-RMI-3S	παρατάσσω	unsure	0.50	model: unsure
+Zec.1:6#33	N-NSM	παντοκράτωρ		0.80	
+Zec.1:6#43	T-APN	ὁ		0.80	
+Zec.1:6#44	N-APN	ἐπιτήδευμα		0.80	
+Zec.1:7#4	N-DSF	εἰκάς		0.80	
+Zec.1:7#12	N-NSM	Σαβάτ		0.80	
+Zec.1:7#18	N-GSM	Δαρεῖος		0.80	
+Zec.1:7#28	N-GSM	Ἀδδώ	unsure	0.50	model: unsure
+Zec.1:8#10	A-ASM	πυρρός		0.80	
+Zec.1:8#13	V-LAI-3S	ἵστημι		0.80	
+Zec.1:8#15	A-ASN	μέσος		0.80	
+Zec.1:8#21	PREP	ὀπίσω		0.80	
+Zec.1:8#22	P-GSM	αὐτός		0.80	
+Zec.1:8#23	N-NPM	ἵππος		0.80	
+Zec.1:8#24	A-NPM	πυρρός		0.80	
+Zec.1:8#26	A-NPM	ψαρός		0.80	
+Zec.1:8#28	A-NPM	ποικίλος		0.80	
+Zec.1:8#30	A-NPM	λευκός		0.80	
+Zec.1:9#3	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.1:9#17	V-FAI-1S	δεικνύω		0.80	
+Zec.1:9#19	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.1:9#21	D-NPN	οὗτος		0.80	
+Zec.1:10#8	A-ASN	μέσος		0.80	
+Zec.1:10#20	V-AAN	περιοδεύω		0.80	
+Zec.1:11#6	T-DSM	ὁ		0.80	
+Zec.1:11#7	V-RAP-DSM	ἐφίστημι		0.80	
+Zec.1:11#9	A-ASN	μέσος		0.80	
+Zec.1:11#13	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
+Zec.1:11#14	V-AAI-1P	περιοδεύω		0.80	
+Zec.1:11#23	V-PPI-3S	κατοικέω		0.80	
+Zec.1:12#9	N-VSM	παντοκράτωρ		0.80	
+Zec.1:12#11	I-GSM	τίς	unsure	0.50	model: unsure
+Zec.1:12#14	V-AAS-2S	ἐλεέω		0.80	
+Zec.1:12#20	N-GSM	Ἰούδας		0.80	
+Zec.1:12#22	V-2AAI-2S	ὑπεροράω		0.80	
+Zec.1:12#23	D-ASN	οὗτος		0.80	
+Zec.1:12#24	A-ASN	ἑβδομηκοστός		0.80	
+Zec.1:12#25	N-ASN	ἔτος		0.80	
+Zec.1:13#4	N-NSM	παντοκράτωρ		0.80	
+Zec.1:13#11	N-APN	ῥῆμα		0.80	
+Zec.1:13#12	A-APN	καλός		0.80	
+Zec.1:14#11	V-2AAM-2S	ἀνακράζω		0.80	
+Zec.1:14#13	D-APN	ὅδε, ἥδε		0.80	
+Zec.1:14#16	N-NSM	παντοκράτωρ		0.80	
+Zec.1:14#17	V-RAI-1S	ζηλόω		0.80	
+Zec.1:15#5	V-PPI-1S	ὀργίζω		0.80	
+Zec.1:15#7	T-APN	ὁ		0.80	
+Zec.1:15#8	N-APN	ἔθνος		0.80	
+Zec.1:15#9	T-APN	ὁ		0.80	
+Zec.1:15#10	V-PMP-APN	συνεπιτίθημι	unsure	0.50	model: unsure
+Zec.1:15#12	R-GPN	ὅς, ἥ		0.80	
+Zec.1:15#15	V-API-1S	ὀργίζω		0.80	
+Zec.1:15#16	A-APN	ὀλίγος		0.80	
+Zec.1:15#21	A-APN	κακός		0.80	
+Zec.1:16#2	D-ASN	οὗτος		0.80	
+Zec.1:16#3	D-APN	ὅδε, ἥδε		0.80	
+Zec.1:16#6	V-FAI-1S	ἐπιβλέπω		0.80	
+Zec.1:16#8	N-ASF	Ἱερουσαλήμ		0.80	
+Zec.1:16#20	N-NSM	παντοκράτωρ		0.80	
+Zec.1:16#22	N-NSN	μέτρον		0.80	
+Zec.1:16#23	V-FPI-3S	ἐκτείνω		0.80	
+Zec.1:16#25	N-ASF	Ἱερουσαλήμ		0.80	
+Zec.1:17#11	V-2AAM-2S	ἀνακράζω		0.80	
+Zec.1:17#13	D-APN	ὅδε, ἥδε		0.80	
+Zec.1:17#16	N-NSM	παντοκράτωρ		0.80	
+Zec.1:17#18	V-FPI-3P	διαχέω		0.80	
+Zec.1:17#19	N-NPF	πόλις		0.80	
+Zec.1:17#21	A-DPN	ἀγαθός		0.80	
+Zec.1:17#23	V-FAI-3S	ἐλεέω		0.80	
+Zec.1:17#29	V-FAI-3S	αἱρετίζω		0.80	
+Zec.1:18#2	V-AAI-1S	αἴρω		0.80	
+Zec.1:18#7	V-2AAI-1S	εἴδω		0.80	
+Zec.1:18#10	A-NPN	τέσσαρες		0.80	
+Zec.1:18#11	N-NPN	κέρας		0.80	
+Zec.1:19#10	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.1:19#12	D-NPN	οὗτος		0.80	
+Zec.1:19#18	D-NPN	οὗτος		0.80	
+Zec.1:19#19	T-NPN	ὁ		0.80	
+Zec.1:19#20	N-NPN	κέρας		0.80	
+Zec.1:19#21	T-NPN	ὁ		0.80	
+Zec.1:19#22	V-AAP-NPN	διασκορπίζω		0.80	
+Zec.1:19#29	N-ASF	Ἱερουσαλήμ		0.80	
+Zec.1:20#5	A-APM	τέσσαρες		0.80	
+Zec.1:21#3	I-ASN	τίς		0.80	
+Zec.1:21#9	D-NPN	οὗτος		0.80	
+Zec.1:21#10	T-NPN	ὁ		0.80	
+Zec.1:21#11	N-NPN	κέρας		0.80	
+Zec.1:21#12	T-NPN	ὁ		0.80	
+Zec.1:21#13	V-AAP-NPN	διασκορπίζω		0.80	
+Zec.1:21#22	P-GPM	αὐτός	unsure	0.50	model: unsure
+Zec.1:21#30	P-APN	αὐτός		0.80	
+Zec.1:21#33	P-GPM	αὐτός	unsure	0.50	model: unsure
+Zec.1:21#34	T-APN	ὁ		0.80	
+Zec.1:21#35	A-APN	τέσσαρες		0.80	
+Zec.1:21#36	N-APN	κέρας		0.80	
+Zec.1:21#37	T-APN	ὁ		0.80	
+Zec.1:21#38	N-APN	ἔθνος		0.80	
+Zec.1:21#39	T-APN	ὁ		0.80	
+Zec.1:21#40	V-PMP-APN	ἐπαίρω	unsure	0.50	model: unsure
+Zec.1:21#41	N-ASN	κέρας		0.80	
+Zec.2:1#2	V-AAI-1S	αἴρω		0.80	
+Zec.2:1#7	V-2AAI-1S	εἴδω		0.80	
+Zec.2:1#15	P-GSM	αὐτός		0.80	
+Zec.2:1#16	N-NSN	σχοινίον	unsure	0.50	model: unsure
+Zec.2:1#17	A-NSN	γεωμετρικός	unsure	0.50	model: unsure
+Zec.2:2#7	V-PNI-2S	πορεύομαι		0.80	
+Zec.2:2#17	A-NSN	πηλίκος		0.80	
+Zec.2:2#18	T-NSN	ὁ		0.80	
+Zec.2:2#19	N-NSN	πλάτος		0.80	
+Zec.2:2#23	A-NSN	πηλίκος		0.80	
+Zec.2:2#24	T-NSN	ὁ		0.80	
+Zec.2:2#25	N-NSN	μῆκος		0.80	
+Zec.2:3#9	V-LAI-3S	ἵστημι		0.80	
+Zec.2:3#16	P-DSM	αὐτός		0.80	
+Zec.2:4#14	ADV	κατακάρπως		0.80	
+Zec.2:4#16	N-NSF	Ἱερουσαλήμ		0.80	
+Zec.2:4#23	A-DSN	μέσος		0.80	
+Zec.2:5#7	N-NSN	τεῖχος		0.80	
+Zec.2:5#15	A-DSN	μέσος		0.80	
+Zec.2:6#1	INJ	ὦ	guess	0.40	guess: the model answered with no candidates
+Zec.2:6#2	INJ	ὦ	guess	0.40	guess: the model answered with no candidates
+Zec.2:7#2	N-ASF	Σειών		0.80	
+Zec.2:7#3	V-PMM-2P	ἀνασῴζω	unsure	0.50	model: unsure
+Zec.2:8#2	D-APN	ὅδε, ἥδε		0.80	
+Zec.2:8#5	N-NSM	παντοκράτωρ		0.80	
+Zec.2:8#6	PREP	ὀπίσω		0.80	
+Zec.2:8#11	T-APN	ὁ		0.80	
+Zec.2:8#12	N-APN	ἔθνος		0.80	
+Zec.2:8#13	T-APN	ὁ		0.80	
+Zec.2:8#14	V-AAP-APN	σκυλεύω		0.80	
+Zec.2:8#18	V-PMP-NSM	ἅπτω		0.80	
+Zec.2:8#21	V-PMP-NSM	ἅπτω		0.80	
+Zec.2:8#23	N-GSF	κόρη		0.80	
+Zec.2:8#26	P-GSM	αὐτός		0.80	
+Zec.2:9#4	V-PAI-1S	ἐπιφέρω		0.80	
+Zec.2:9#12	N-NPN	σκῦλον		0.80	
+Zec.2:9#13	T-DPM	ὁ		0.80	
+Zec.2:9#15	P-DPM	αὐτός		0.80	
+Zec.2:9#20	N-NSM	παντοκράτωρ		0.80	
+Zec.2:10#1	V-PMM-2S	τέρπω	unsure	0.50	model: unsure
+Zec.2:10#5	N-GSF	Σειών	unsure	0.50	model: unsure
+Zec.2:10#11	V-FAI-1S	κατασκηνόω		0.80	
+Zec.2:10#13	A-DSN	μέσος		0.80	
+Zec.2:11#2	V-FDI-3P	καταφεύγω		0.80	
+Zec.2:11#3	N-NPN	ἔθνος		0.80	
+Zec.2:11#4	A-NPN	πολύς		0.80	
+Zec.2:11#14	P-DSM	αὐτός		0.80	
+Zec.2:11#20	A-DSN	μέσος		0.80	
+Zec.2:11#23	V-FDI-2S	ἐπιγινώσκω		0.80	
+Zec.2:11#26	N-NSM	παντοκράτωρ		0.80	
+Zec.2:11#27	V-RAI-3S	ἐξαποστέλλω		0.80	
+Zec.2:12#8	P-GSM	αὐτός		0.80	
+Zec.2:12#15	V-FAI-3S	αἱρετίζω		0.80	
+Zec.2:13#1	V-PNM-3S	εὐλαβέομαι		0.80	
+Zec.2:13#8	V-RPI-3S	ἐξεγείρω		0.80	
+Zec.2:13#11	A-GPF	ἅγιος		0.80	
+Zec.2:13#12	P-GSM	αὐτός		0.80	
+Zec.3:1#11	V-RAP-ASM	ἵστημι		0.80	
+Zec.3:1#19	V-LAI-3S	ἵστημι		0.80	
+Zec.3:1#21	A-GPN	δεξιός		0.80	
+Zec.3:1#22	P-GSM	αὐτός		0.80	
+Zec.3:1#23	T-GSN	ὁ		0.80	
+Zec.3:1#24	V-PNN	ἀντίκειμαι		0.80	
+Zec.3:1#25	P-DSM	αὐτός		0.80	
+Zec.3:2#23	D-NSN	οὗτος		0.80	
+Zec.3:2#25	N-NSM	δαλός		0.80	
+Zec.3:2#26	V-RPP-NSM	ἐκσπάω		0.80	
+Zec.3:3#5	N-APN	ἱμάτιον		0.80	
+Zec.3:3#6	A-APN	ῥυπαρός		0.80	
+Zec.3:3#8	V-LAI-3S	ἵστημι		0.80	
+Zec.3:4#10	P-GSM	αὐτός		0.80	
+Zec.3:4#13	T-APN	ὁ		0.80	
+Zec.3:4#14	N-APN	ἱμάτιον		0.80	
+Zec.3:4#15	T-APN	ὁ		0.80	
+Zec.3:4#16	A-APN	ῥυπαρός		0.80	
+Zec.3:4#18	P-GSM	αὐτός		0.80	
+Zec.3:4#24	V-RAI-1S	ἀφαιρέω		0.80	
+Zec.3:5#4	A-ASF	καθαρός		0.80	
+Zec.3:5#8	P-GSM	αὐτός		0.80	
+Zec.3:5#12	A-ASF	καθαρός		0.80	
+Zec.3:5#16	P-GSM	αὐτός		0.80	
+Zec.3:5#20	N-APN	ἱμάτιον		0.80	
+Zec.3:5#25	V-LAI-3S	ἵστημι		0.80	
+Zec.3:7#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.3:7#4	N-NSM	παντοκράτωρ		0.80	
+Zec.3:7#9	V-PNI-2S	πορεύομαι	unsure	0.50	model: unsure
+Zec.3:7#24	V-PAS-2S	διαφυλάσσω		0.80	
+Zec.3:7#33	A-DSN	μέσος		0.80	
+Zec.3:7#34	T-GPM	ὁ		0.80	
+Zec.3:7#35	V-RAP-GPM	ἵστημι		0.80	
+Zec.3:7#36	D-GPM	οὗτος		0.80	
+Zec.3:8#11	ADV	πλησίον		0.80	
+Zec.3:8#18	N-NPM	ἀνήρ		0.80	
+Zec.3:8#19	N-NPM	τερατοσκόπος		0.80	
+Zec.3:8#20	V-PAI-3P	εἰμί		0.80	
+Zec.3:9#8	N-GSM	Ἰησοῦς		0.80	
+Zec.3:9#19	V-PAI-1S	ὀρύσσω		0.80	
+Zec.3:9#23	N-NSM	παντοκράτωρ		0.80	
+Zec.3:9#25	V-FAI-1S	ψηλαφάω		0.80	
+Zec.3:10#7	N-NSM	παντοκράτωρ		0.80	
+Zec.3:10#8	V-FAI-2P	συγκαλέω		0.80	
+Zec.3:10#11	ADV	πλησίον		0.80	
+Zec.3:10#12	P-GSM	αὐτός		0.80	
+Zec.4:1#10	V-AAI-3S	ἐξαίρω		0.80	
+Zec.4:1#14	CONJ	ὅταν		0.80	
+Zec.4:1#15	V-APS-3S	ἐξεγείρω		0.80	
+Zec.4:1#19	P-GSM	αὐτός		0.80	
+Zec.4:2#5	I-ASN	τίς		0.80	
+Zec.4:2#17	T-NSN	ὁ		0.80	
+Zec.4:2#18	N-NSN	λαμπάδιον		0.80	
+Zec.4:2#28	N-NPF	ἐπαρυστρίς		0.80	
+Zec.4:2#31	T-DPM	ὁ		0.80	
+Zec.4:3#8	A-GPN	δεξιός		0.80	
+Zec.4:3#15	A-GPN	εὐώνυμος		0.80	
+Zec.4:4#4	V-2AAI-1S	ἔπω, ἐρῶ, εἶπον		0.80	
+Zec.4:4#13	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.4:4#15	D-NPN	οὗτος		0.80	
+Zec.4:5#16	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.4:5#18	D-NPN	οὗτος		0.80	
+Zec.4:6#13	N-ASM	Ζοροβάβελ		0.80	
+Zec.4:6#21	N-DSF	ἰσχύς		0.80	
+Zec.4:6#29	N-NSM	παντοκράτωρ		0.80	
+Zec.4:7#1	I-NSM	τίς		0.80	
+Zec.4:7#4	T-NSN	ὁ	unsure	0.50	model: unsure
+Zec.4:7#5	N-NSN	ὄρος	unsure	0.50	model: unsure
+Zec.4:7#6	T-NSN	ὁ	unsure	0.50	model: unsure
+Zec.4:7#7	A-NSN	μέγας	unsure	0.50	model: unsure
+Zec.4:7#8	T-NSN	ὁ		0.80	
+Zec.4:7#11	N-GSM	Ζοροβάβελ		0.80	
+Zec.4:7#15	V-FAI-1S	ἐκφέρω		0.80	
+Zec.4:9#3	N-GSM	Ζοροβάβελ		0.80	
+Zec.4:9#4	V-AAI-3S	θεμελιόω		0.80	
+Zec.4:9#11	P-GSM	αὐτός		0.80	
+Zec.4:9#12	V-FAI-3P	ἐπιτελέω		0.80	
+Zec.4:9#15	V-FDI-2S	ἐπιγινώσκω		0.80	
+Zec.4:9#18	N-NSM	παντοκράτωρ		0.80	
+Zec.4:9#19	V-RAI-3S	ἐξαποστέλλω		0.80	
+Zec.4:10#2	I-NSM	τίς		0.80	
+Zec.4:10#5	N-APF	ἡμέρα		0.80	
+Zec.4:10#6	A-APF	μικρός		0.80	
+Zec.4:10#8	V-FMI-3P	χαίρω	unsure	0.50	model: unsure
+Zec.4:10#14	A-ASM	κασσιτέρινος		0.80	
+Zec.4:10#17	N-GSM	Ζοροβάβελ		0.80	
+Zec.4:11#7	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.4:11#14	A-GPN	δεξιός		0.80	
+Zec.4:11#19	A-GPN	εὐώνυμος		0.80	
+Zec.4:12#4	A-GSN	δεύτερος		0.80	
+Zec.4:12#9	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.4:12#13	T-GPF	ὁ		0.80	
+Zec.4:12#14	N-GPF	ἐλαία		0.80	
+Zec.4:12#19	T-GPM	ὁ		0.80	
+Zec.4:12#21	N-GPM	μυξωτῆρες		0.80	
+Zec.4:12#22	T-GPM	ὁ		0.80	
+Zec.4:12#23	A-GPM	χρύσεος		0.80	
+Zec.4:12#24	T-GPM	ὁ		0.80	
+Zec.4:12#25	V-PAP-GPM	ἐπιχέω		0.80	
+Zec.4:12#27	V-PAP-GPM	ἐπανάγω		0.80	
+Zec.4:13#6	V-RAI-2S	εἴδω		0.80	
+Zec.4:13#7	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.4:13#9	D-NPN	οὗτος		0.80	
+Zec.5:1#4	V-AAI-1S	αἴρω		0.80	
+Zec.5:1#9	V-2AAI-1S	εἴδω		0.80	
+Zec.5:1#12	N-NSN	δρέπανον		0.80	
+Zec.5:1#13	V-PNP-NSN	πέτομαι		0.80	
+Zec.5:2#5	I-ASN	τίς		0.80	
+Zec.5:2#12	N-ASN	δρέπανον		0.80	
+Zec.5:2#13	V-PNP-ASN	πέτομαι		0.80	
+Zec.5:2#15	N-GPM	πῆχυς		0.80	
+Zec.5:2#19	N-GPM	πῆχυς		0.80	
+Zec.5:3#11	N-ASN	πρόσωπον		0.80	
+Zec.5:3#20	D-GSN	οὗτος	unsure	0.50	model: unsure
+Zec.5:3#27	A-NSM	ἐπίορκος		0.80	
+Zec.5:3#29	D-GSN	οὗτος	unsure	0.50	model: unsure
+Zec.5:4#2	V-FAI-1S	ἐκφέρω		0.80	
+Zec.5:4#3	P-ASN	αὐτός		0.80	
+Zec.5:4#6	N-NSM	παντοκράτωρ		0.80	
+Zec.5:4#12	T-GSM	ὁ		0.80	
+Zec.5:4#13	N-GSM	κλέπτης		0.80	
+Zec.5:4#18	T-GSM	ὁ		0.80	
+Zec.5:4#19	V-PAP-GSM	ὄμνυμι		0.80	
+Zec.5:4#28	A-DSN	μέσος		0.80	
+Zec.5:4#31	P-GSM	αὐτός		0.80	
+Zec.5:4#33	V-FAI-3S	συντελέω		0.80	
+Zec.5:4#36	T-APN	ὁ		0.80	
+Zec.5:4#37	N-APN	ξύλον		0.80	
+Zec.5:4#38	P-GSM	αὐτός		0.80	
+Zec.5:4#42	P-GSM	αὐτός		0.80	
+Zec.5:5#18	V-2AAM-2S	εἴδω	unsure	0.50	model: unsure
+Zec.5:5#19	T-ASN	ὁ		0.80	
+Zec.5:5#20	V-PNP-ASN	ἐκπορεύομαι		0.80	
+Zec.5:5#21	D-ASN	οὗτος		0.80	
+Zec.5:6#3	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.5:6#7	D-NSN	οὗτος		0.80	
+Zec.5:6#8	T-NSN	ὁ		0.80	
+Zec.5:6#9	N-NSN	μέτρον		0.80	
+Zec.5:6#10	T-NSN	ὁ		0.80	
+Zec.5:6#11	V-PNP-NSN	ἐκπορεύομαι		0.80	
+Zec.5:6#17	P-GPM	αὐτός		0.80	
+Zec.5:7#3	N-NSN	τάλαντον		0.80	
+Zec.5:7#4	N-GSM	μόλιβος	unsure	0.50	model: unsure
+Zec.5:7#5	V-PPP-NSN	ἐξαίρω		0.80	
+Zec.5:7#12	A-DSN	μέσος		0.80	
+Zec.5:8#11	A-DSN	μέσος		0.80	
+Zec.5:8#18	T-GSM	ὁ		0.80	
+Zec.5:8#19	N-GSM	μόλιβος	unsure	0.50	model: unsure
+Zec.5:8#21	T-ASN	ὁ		0.80	
+Zec.5:8#22	N-ASN	στόμα		0.80	
+Zec.5:9#2	V-AAI-1S	αἴρω		0.80	
+Zec.5:9#7	V-2AAI-1S	εἴδω		0.80	
+Zec.5:9#11	N-NPF	γυνή		0.80	
+Zec.5:9#14	N-NSN	πνεῦμα		0.80	
+Zec.5:9#18	P-GPF	αὐτός		0.80	
+Zec.5:9#21	V-IAI-3P	ἔχω		0.80	
+Zec.5:9#23	N-GSM	ἔποψ		0.80	
+Zec.5:9#25	V-2AAI-3P	ἀναλαμβάνω		0.80	
+Zec.5:9#26	T-ASN	ὁ		0.80	
+Zec.5:9#27	N-ASN	μέτρον		0.80	
+Zec.5:9#29	A-ASN	μέσος		0.80	
+Zec.5:9#34	A-ASN	μέσος		0.80	
+Zec.5:10#12	V-PAI-3P	ἀποφέρω		0.80	
+Zec.5:10#13	T-ASN	ὁ		0.80	
+Zec.5:10#14	N-ASN	μέτρον		0.80	
+Zec.5:11#6	P-DSN	αὐτός	unsure	0.50	model: unsure
+Zec.5:11#14	V-FAI-3P	τίθημι		0.80	
+Zec.5:11#15	P-ASN	αὐτός		0.80	
+Zec.5:11#20	P-GSN	αὐτός	unsure	0.50	model: unsure
+Zec.6:1#4	V-AAI-1S	αἴρω		0.80	
+Zec.6:1#9	V-2AAI-1S	εἴδω		0.80	
+Zec.6:1#12	A-NPN	τέσσαρες		0.80	
+Zec.6:1#13	N-NPN	ἅρμα		0.80	
+Zec.6:1#14	V-PNP-NPN	ἐκπορεύομαι		0.80	
+Zec.6:1#16	A-GSN	μέσος		0.80	
+Zec.6:1#20	T-NPN	ὁ		0.80	
+Zec.6:1#21	N-NPN	ὄρος		0.80	
+Zec.6:1#23	N-NPN	ὄρος		0.80	
+Zec.6:1#24	A-NPN	χάλκεος		0.80	
+Zec.6:2#6	N-NPM	ἵππος		0.80	
+Zec.6:2#7	A-NPM	πυρρός		0.80	
+Zec.6:2#14	N-NPM	ἵππος		0.80	
+Zec.6:2#15	N-NPM	μέλας		0.80	
+Zec.6:3#7	N-NPM	ἵππος		0.80	
+Zec.6:3#8	A-NPM	λευκός		0.80	
+Zec.6:3#15	N-NPM	ἵππος		0.80	
+Zec.6:3#16	A-NPM	ποικίλος		0.80	
+Zec.6:3#17	A-NPM	ψαρός		0.80	
+Zec.6:4#12	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.6:4#14	D-NPN	οὗτος		0.80	
+Zec.6:5#11	D-NPN	οὗτος		0.80	
+Zec.6:6#2	R-DSN	ὅς, ἥ		0.80	
+Zec.6:6#17	P-GPM	αὐτός		0.80	
+Zec.6:7#6	V-IAI-3P	ἐπιβλέπω		0.80	
+Zec.6:7#9	T-GSN	ὁ		0.80	
+Zec.6:7#10	V-AAN	περιοδεύω		0.80	
+Zec.6:7#17	V-AAM-2P	περιοδεύω		0.80	
+Zec.6:8#2	V-AAI-3P	ἀναβοάω		0.80	
+Zec.6:10#2	T-APN	ὁ		0.80	
+Zec.6:10#11	T-GPM	ὁ		0.80	
+Zec.6:10#12	A-GPM	χρήσιμος		0.80	
+Zec.6:10#16	T-GPM	ὁ		0.80	
+Zec.6:10#17	V-RAP-GPM	ἐπιγινώσκω		0.80	
+Zec.6:10#20	V-FDI-2S	εἰσέρχομαι		0.80	
+Zec.6:10#30	T-GSM	ὁ		0.80	
+Zec.6:10#31	N-GSM	Σοφονίας		0.80	
+Zec.6:10#32	T-GSM	ὁ		0.80	
+Zec.6:10#33	V-PAP-GSM	ἥκω		0.80	
+Zec.6:11#2	V-FMI-2S	λαμβάνω		0.80	
+Zec.6:11#3	N-ASN	ἀργύριον		0.80	
+Zec.6:11#5	N-ASN	χρυσίον		0.80	
+Zec.6:11#10	V-FAI-2S	ἐπιτίθημι		0.80	
+Zec.6:11#14	N-GSM	Ἰησοῦς		0.80	
+Zec.6:11#15	T-GSM	ὁ		0.80	
+Zec.6:11#16	N-GSM	Ἰωσεδέκ		0.80	
+Zec.6:12#5	D-APN	ὅδε, ἥδε		0.80	
+Zec.6:12#8	N-NSM	παντοκράτωρ		0.80	
+Zec.6:12#12	N-NSN	ὄνομα		0.80	
+Zec.6:12#13	P-DSM	αὐτός		0.80	
+Zec.6:12#16	P-GSM	αὐτός		0.80	
+Zec.6:13#6	V-FMI-3S	καθίζω		0.80	
+Zec.6:13#8	V-FAI-3S	κατάρχω		0.80	
+Zec.6:13#12	P-GSM	αὐτός		0.80	
+Zec.6:13#18	A-GPN	δεξιός		0.80	
+Zec.6:13#19	P-GSM	αὐτός		0.80	
+Zec.6:13#25	A-ASN	μέσος		0.80	
+Zec.6:13#26	A-GPM	ἀμφότερος		0.80	
+Zec.6:14#3	N-NSM	στέφανος		0.80	
+Zec.6:14#5	T-DPM	ὁ		0.80	
+Zec.6:14#6	V-PAP-DPM	ὑπομένω		0.80	
+Zec.6:14#8	T-DPM	ὁ		0.80	
+Zec.6:14#9	A-DPM	χρήσιμος		0.80	
+Zec.6:14#12	T-DPM	ὁ		0.80	
+Zec.6:14#13	V-RAP-DPM	ἐπιγινώσκω		0.80	
+Zec.6:14#19	N-GSM	Σοφονίας		0.80	
+Zec.6:15#3	ADV	μακρός		0.80	
+Zec.6:15#5	P-GPM	αὐτός		0.80	
+Zec.6:15#17	N-NSM	παντοκράτωρ		0.80	
+Zec.7:1#8	N-GSM	Δαρεῖος		0.80	
+Zec.7:1#16	N-DSF	τετράς		0.80	
+Zec.7:1#20	A-GSM	ἔννατος		0.80	
+Zec.7:1#23	N-NSM	Χασελεύ		0.80	
+Zec.7:2#4	N-ASF	Βαιθήλ		0.80	
+Zec.7:2#5	N-NSM	Σαράσαρ		0.80	
+Zec.7:2#7	N-NSM	Ἀρβεσεέρ		0.80	
+Zec.7:2#13	P-GSM	αὐτός		0.80	
+Zec.7:2#14	V-ADN	ἐξιλάσκομαι		0.80	
+Zec.7:3#16	V-2RAI-3S	εἰσέρχομαι		0.80	
+Zec.7:3#23	T-NSN	ὁ		0.80	
+Zec.7:3#24	N-NSN	ἁγίασμα		0.80	
+Zec.7:3#28	A-APN	ἱκανός		0.80	
+Zec.7:3#29	N-APN	ἔτος		0.80	
+Zec.7:5#3	A-ASM	ἅπας		0.80	
+Zec.7:5#16	V-AMS-2P	κόπτω		0.80	
+Zec.7:5#23	A-DPF	ἕβδομος		0.80	
+Zec.7:5#27	N-APN	ἔτος		0.80	
+Zec.7:5#29	N-ASF	νηστεία		0.80	
+Zec.7:5#30	V-RAI-2P	νηστεύω		0.80	
+Zec.7:6#8	V-PAI-2P	ἔσθω		0.80	
+Zec.7:7#13	T-GPM	ὁ		0.80	
+Zec.7:7#15	CONJ	ὅτε		0.80	
+Zec.7:7#17	N-NSF	Ἱερουσαλήμ		0.80	
+Zec.7:7#18	V-PPP-NSF	κατοικέω		0.80	
+Zec.7:7#28	A-NSF	ὀρεινός		0.80	
+Zec.7:7#31	A-NSF	πεδινός		0.80	
+Zec.7:7#32	V-IPI-3S	κατοικέω		0.80	
+Zec.7:9#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.7:9#4	N-NSM	παντοκράτωρ		0.80	
+Zec.7:9#5	N-ASN	κρίμα		0.80	
+Zec.7:9#6	A-ASN	δίκαιος		0.80	
+Zec.7:9#9	N-ASN	ἔλεος		0.80	
+Zec.7:9#12	V-PAM-2P	ποιέω		0.80	
+Zec.7:9#17	P-GSM	αὐτός		0.80	
+Zec.7:10#4	A-ASM	ὀρφανός		0.80	
+Zec.7:10#8	N-ASM	πένης		0.80	
+Zec.7:10#10	V-PAM-2P	καταδυναστεύω		0.80	
+Zec.7:10#16	P-GSM	αὐτός		0.80	
+Zec.7:11#10	T-APN	ὁ		0.80	
+Zec.7:11#11	N-APN	οὖς		0.80	
+Zec.7:11#12	P-GPM	αὐτός		0.80	
+Zec.7:11#14	T-GSN	ὁ		0.80	
+Zec.7:12#4	P-GPM	αὐτός		0.80	
+Zec.7:12#6	A-ASF	ἀπειθής		0.80	
+Zec.7:12#7	T-GSN	ὁ		0.80	
+Zec.7:12#19	N-NSM	παντοκράτωρ		0.80	
+Zec.7:12#22	P-GSM	αὐτός		0.80	
+Zec.7:12#27	T-GPM	ὁ		0.80	
+Zec.7:13#10	V-FDI-3P	κράζω	guess	0.40	guess: the model answered with no candidates
+Zec.7:13#14	V-AAS-1S	εἰσακούω		0.80	
+Zec.7:13#17	N-NSM	παντοκράτωρ		0.80	
+Zec.7:14#2	V-FAI-1S	ἐκβάλλω		0.80	
+Zec.7:14#5	A-APN	πᾶς		0.80	
+Zec.7:14#6	T-APN	ὁ		0.80	
+Zec.7:14#7	N-APN	ἔθνος		0.80	
+Zec.7:14#8	R-APN	ὅς, ἥ		0.80	
+Zec.7:14#16	P-GPM	αὐτός		0.80	
+Zec.7:14#18	V-PAP-GSM	διοδεύω		0.80	
+Zec.7:14#21	V-PAP-GSM	ἀναστρέφω		0.80	
+Zec.8:2#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:2#4	N-NSM	παντοκράτωρ		0.80	
+Zec.8:2#5	V-RAI-1S	ζηλόω		0.80	
+Zec.8:2#16	V-RAI-1S	ζηλόω		0.80	
+Zec.8:3#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:3#6	N-ASF	Σειών		0.80	
+Zec.8:3#8	V-FAI-1S	κατασκηνόω		0.80	
+Zec.8:3#10	A-DSN	μέσος		0.80	
+Zec.8:3#11	N-GSF	Ἱερουσαλήμ		0.80	
+Zec.8:3#16	N-NSF	πόλις		0.80	
+Zec.8:3#20	T-NSN	ὁ		0.80	
+Zec.8:3#21	N-NSN	ὄρος		0.80	
+Zec.8:3#24	N-NSN	ὄρος		0.80	
+Zec.8:3#25	A-NSN	ἅγιος		0.80	
+Zec.8:4#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:4#4	N-NSM	παντοκράτωρ		0.80	
+Zec.8:4#13	N-GSF	Ἱερουσαλήμ		0.80	
+Zec.8:4#17	P-GSM	αὐτός		0.80	
+Zec.8:4#22	P-GSM	αὐτός		0.80	
+Zec.8:5#3	N-NPF	πλατεῖα		0.80	
+Zec.8:6#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:6#4	N-NSM	παντοκράτωρ		0.80	
+Zec.8:6#8	T-GPM	ὁ		0.80	
+Zec.8:6#9	A-GPM	κατάλοιπος		0.80	
+Zec.8:6#12	D-GSM	οὗτος		0.80	
+Zec.8:6#20	P-1GS	ἐγώ		0.80	
+Zec.8:6#24	N-NSM	παντοκράτωρ		0.80	
+Zec.8:7#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:7#4	N-NSM	παντοκράτωρ		0.80	
+Zec.8:7#7	V-PAI-1S	σῴζω		0.80	
+Zec.8:8#2	V-FAI-1S	εἰσάγω		0.80	
+Zec.8:8#5	V-FAI-1S	κατασκηνόω		0.80	
+Zec.8:8#7	A-DSN	μέσος		0.80	
+Zec.8:8#8	N-GSF	Ἱερουσαλήμ		0.80	
+Zec.8:8#16	P-DPM	αὐτός		0.80	
+Zec.8:9#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:9#4	N-NSM	παντοκράτωρ		0.80	
+Zec.8:9#5	V-PAM-3P	κατισχύω		0.80	
+Zec.8:9#9	T-GPM	ὁ		0.80	
+Zec.8:9#10	V-PAP-GPM	ἀκούω		0.80	
+Zec.8:9#24	N-GSF	ἡμέρα		0.80	
+Zec.8:9#25	V-RPI-3S	θεμελιόω		0.80	
+Zec.8:9#34	R-GSM	ὅς, ἥ		0.80	
+Zec.8:9#35	V-RPI-3S	οἰκοδομέω		0.80	
+Zec.8:10#5	D-GPF	ἐκεῖνος		0.80	
+Zec.8:10#22	T-DSM	ὁ		0.80	
+Zec.8:10#23	V-PNP-DSM	ἐκπορεύομαι		0.80	
+Zec.8:10#25	T-DSM	ὁ		0.80	
+Zec.8:10#26	V-PNP-DSM	εἰσπορεύομαι		0.80	
+Zec.8:10#38	A-ASM	ἕκαστος		0.80	
+Zec.8:10#41	ADV	πλησίον		0.80	
+Zec.8:10#42	P-GSM	αὐτός		0.80	
+Zec.8:11#11	T-DPM	ὁ		0.80	
+Zec.8:11#12	A-DPM	κατάλοιπος		0.80	
+Zec.8:11#15	D-GSM	οὗτος		0.80	
+Zec.8:11#18	N-NSM	παντοκράτωρ		0.80	
+Zec.8:12#3	V-FAI-1S	δεικνύω		0.80	
+Zec.8:12#15	T-APN	ὁ		0.80	
+Zec.8:12#16	N-APN	γένημα		0.80	
+Zec.8:12#24	P-GSM	αὐτός		0.80	
+Zec.8:12#26	V-FAI-1S	κατακληρονομέω		0.80	
+Zec.8:12#27	T-DPM	ὁ		0.80	
+Zec.8:12#28	A-DPM	κατάλοιπος		0.80	
+Zec.8:12#32	D-GSM	οὗτος		0.80	
+Zec.8:12#33	D-APN	οὗτος		0.80	
+Zec.8:12#34	A-APN	πᾶς		0.80	
+Zec.8:13#5	V-IAI-2P	εἰμί		0.80	
+Zec.8:13#7	N-DSF	κατάρα		0.80	
+Zec.8:13#11	N-NSM	οἶκος		0.80	
+Zec.8:13#12	N-GSM	Ἰούδας		0.80	
+Zec.8:13#14	N-NSM	οἶκος		0.80	
+Zec.8:13#15	N-GSM	Ἰσραήλ		0.80	
+Zec.8:13#17	V-FAI-1S	διασῴζω		0.80	
+Zec.8:13#25	V-PAM-2P	κατισχύω		0.80	
+Zec.8:14#2	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:14#5	N-NSM	παντοκράτωρ		0.80	
+Zec.8:14#8	V-AOI-1S	διανοέομαι	unsure	0.50	model: unsure
+Zec.8:14#21	N-NSM	παντοκράτωρ		0.80	
+Zec.8:14#24	V-AAI-1S	μετανοέω		0.80	
+Zec.8:15#2	V-RMI-1S	παρατάσσω	unsure	0.50	model: unsure
+Zec.8:15#4	V-RNI-1S	διανοέομαι	unsure	0.50	model: unsure
+Zec.8:15#9	T-GSN	ὁ		0.80	
+Zec.8:15#17	N-GSM	Ἰούδας		0.80	
+Zec.8:16#11	ADV	πλησίον		0.80	
+Zec.8:16#12	P-GSM	αὐτός		0.80	
+Zec.8:16#15	N-ASN	κρίμα		0.80	
+Zec.8:16#16	A-ASN	εἰρηνικός		0.80	
+Zec.8:17#5	T-GSM	ὁ		0.80	
+Zec.8:17#6	ADV	πλησίον		0.80	
+Zec.8:17#7	P-GSM	αὐτός		0.80	
+Zec.8:17#9	V-PNM-2P	λογίζομαι		0.80	
+Zec.8:17#18	V-PAM-2P	ἀγαπάω		0.80	
+Zec.8:17#20	D-APN	οὗτος		0.80	
+Zec.8:17#21	A-APN	πᾶς		0.80	
+Zec.8:17#25	N-NSM	παντοκράτωρ		0.80	
+Zec.8:19#3	N-NSM	παντοκράτωρ		0.80	
+Zec.8:19#4	N-NSF	νηστεία		0.80	
+Zec.8:19#8	N-NSF	νηστεία		0.80	
+Zec.8:19#10	A-NSF	πέμπτος		0.80	
+Zec.8:19#12	N-NSF	νηστεία		0.80	
+Zec.8:19#14	A-NSF	ἕβδομος		0.80	
+Zec.8:19#16	N-NSF	νηστεία		0.80	
+Zec.8:19#22	N-GSM	Ἰούδας		0.80	
+Zec.8:20#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:20#4	N-NSM	παντοκράτωρ		0.80	
+Zec.8:20#10	V-PAP-NPM	κατοικέω		0.80	
+Zec.8:20#11	N-APF	πόλις		0.80	
+Zec.8:21#3	V-PAP-NPM	κατοικέω		0.80	
+Zec.8:21#5	N-APF	πόλις		0.80	
+Zec.8:21#11	V-AON	δέομαι		0.80	
+Zec.8:21#17	T-ASN	ὁ		0.80	
+Zec.8:21#18	N-ASN	πρόσωπον		0.80	
+Zec.8:22#6	N-NPN	ἔθνος		0.80	
+Zec.8:22#7	A-NPN	πολύς		0.80	
+Zec.8:22#9	T-ASN	ὁ		0.80	
+Zec.8:22#10	N-ASN	πρόσωπον		0.80	
+Zec.8:22#14	N-DSF	Ἱερουσαλήμ		0.80	
+Zec.8:22#16	V-ADN	ἐξιλάσκομαι		0.80	
+Zec.8:22#17	T-ASN	ὁ		0.80	
+Zec.8:22#18	N-ASN	πρόσωπον		0.80	
+Zec.8:23#1	D-APN	ὅδε, ἥδε		0.80	
+Zec.8:23#4	N-NSM	παντοκράτωρ		0.80	
+Zec.8:23#12	N-NPM	ἀνήρ		0.80	
+Zec.8:23#24	A-GSM	Ἰουδαῖος	unsure	0.50	model: unsure
+Zec.9:1#1	N-NSN	λῆμμα		0.80	
+Zec.9:1#6	N-GSM	Σεδράχ	unsure	0.50	model: unsure
+Zec.9:1#10	P-GSM	αὐτός	unsure	0.50	model: unsure
+Zec.9:1#13	V-PAI-3S	ἐφοράω		0.80	
+Zec.9:1#18	T-GSM	ὁ		0.80	
+Zec.9:1#19	N-GSM	Ἰσραήλ		0.80	
+Zec.9:2#3	N-DSF	Ἑμάθ		0.80	
+Zec.9:2#8	N-NSF	Τύρος		0.80	
+Zec.9:2#10	N-NSF	Σιδών		0.80	
+Zec.9:3#3	N-NSF	Τύρος		0.80	
+Zec.9:3#4	N-APN	ὀχύρωμα		0.80	
+Zec.9:3#5	F-3DSF	αὑτοῦ		0.80	
+Zec.9:3#8	N-ASN	ἀργύριον		0.80	
+Zec.9:3#12	N-ASN	χρυσίον		0.80	
+Zec.9:4#3	D-ASN	οὗτος		0.80	
+Zec.9:4#8	V-FAI-3S	πατάσσω		0.80	
+Zec.9:4#17	V-FPI-3S	καταναλίσκω		0.80	
+Zec.9:5#2	N-NSM	Ἀσκάλων		0.80	
+Zec.9:5#6	N-NSF	Γάζα		0.80	
+Zec.9:5#8	V-FPI-3S	ὀδυνάω		0.80	
+Zec.9:5#11	N-NSM	Ἀκκαρών		0.80	
+Zec.9:5#22	N-GSF	Γάζα		0.80	
+Zec.9:5#24	N-NSM	Ἀσκάλων		0.80	
+Zec.9:5#27	V-APS-3S	κατοικέω		0.80	
+Zec.9:6#3	A-NPM	ἀλλογενής		0.80	
+Zec.9:6#9	A-GPM	ἀλλόφυλος		0.80	
+Zec.9:7#2	V-FAI-1S	ἐξαίρω		0.80	
+Zec.9:7#3	T-ASN	ὁ		0.80	
+Zec.9:7#4	N-ASN	αἷμα		0.80	
+Zec.9:7#5	P-GPM	αὐτός		0.80	
+Zec.9:7#8	P-GPM	αὐτός		0.80	
+Zec.9:7#10	T-APN	ὁ		0.80	
+Zec.9:7#11	N-APN	βδέλυγμα		0.80	
+Zec.9:7#12	P-GPM	αὐτός		0.80	
+Zec.9:7#14	A-GSN	μέσος		0.80	
+Zec.9:7#16	P-GPM	αὐτός		0.80	
+Zec.9:7#18	V-FPI-3P	ὑπολείπω		0.80	
+Zec.9:7#31	N-NSM	Ἀκκαρών		0.80	
+Zec.9:8#2	V-FMI-1S	ὑφίστημι		0.80	
+Zec.9:8#6	N-ASN	ἀνάστημα		0.80	
+Zec.9:8#7	T-GSN	ὁ		0.80	
+Zec.9:8#10	CONJ-N	μηδέ		0.80	
+Zec.9:9#4	N-GSF	Σειών	unsure	0.50	model: unsure
+Zec.9:9#7	N-GSF	Ἱερουσαλήμ	unsure	0.50	model: unsure
+Zec.9:9#18	A-NSM	πραΰς		0.80	
+Zec.9:9#22	N-ASN	ὑποζύγιον		0.80	
+Zec.9:10#3	N-APN	ἅρμα		0.80	
+Zec.9:10#5	N-GSM	Ἐφραίμ		0.80	
+Zec.9:10#9	N-GSF	Ἱερουσαλήμ		0.80	
+Zec.9:10#11	V-FMI-3S	ἐξολεθρεύω	unsure	0.50	model: unsure
+Zec.9:10#12	N-NSN	τόξον		0.80	
+Zec.9:10#13	A-NSN	πολεμικός		0.80	
+Zec.9:10#15	N-NSN	πλῆθος		0.80	
+Zec.9:10#21	V-FAI-3S	κατάρχω		0.80	
+Zec.9:11#7	V-AAI-2S	ἐξαποστέλλω		0.80	
+Zec.9:11#13	V-PAP-GSM	ἔχω		0.80	
+Zec.9:11#14	N-ASN	ὕδωρ, ὕδατος		0.80	
+Zec.9:12#10	N-GSF	ἡμέρα		0.80	
+Zec.9:12#11	N-GSF	παροικεσία		0.80	
+Zec.9:12#13	A-APN	διπλοῦς		0.80	
+Zec.9:13#2	V-AAI-1S	ἐντείνω		0.80	
+Zec.9:13#4	N-VSM	Ἰούδας	unsure	0.50	model: unsure
+Zec.9:13#5	F-1DSM	ἐμαυτοῦ		0.80	
+Zec.9:13#6	N-ASN	τόξον		0.80	
+Zec.9:13#11	V-FAI-1S	ἐξεγείρω		0.80	
+Zec.9:13#12	T-APN	ὁ		0.80	
+Zec.9:13#13	N-APN	τέκνον		0.80	
+Zec.9:13#15	N-VSF	Σειών		0.80	
+Zec.9:13#17	T-APN	ὁ		0.80	
+Zec.9:13#18	N-APN	τέκνον		0.80	
+Zec.9:13#22	V-FAI-1S	ψηλαφάω		0.80	
+Zec.9:14#10	N-NSF	βολίς		0.80	
+Zec.9:14#13	N-NSM	παντοκράτωρ		0.80	
+Zec.9:14#16	V-FAI-3S	σαλπίζω		0.80	
+Zec.9:14#22	P-GSM	αὐτός		0.80	
+Zec.9:15#2	N-NSM	παντοκράτωρ		0.80	
+Zec.9:15#3	V-FAI-3S	ὑπερασπίζω		0.80	
+Zec.9:15#6	V-FAI-3P	καταναλίσκω		0.80	
+Zec.9:15#9	V-FAI-3P	καταχώννυμι		0.80	
+Zec.9:15#13	N-GSF	σφενδόνη		0.80	
+Zec.9:15#15	V-FMI-3P	ἐκπίνω		0.80	
+Zec.9:15#24	N-ASN	θυσιαστήριον	unsure	0.50	model: unsure
+Zec.9:16#7	P-GPM	αὐτός		0.80	
+Zec.9:16#13	N-APN	πρόβατον		0.80	
+Zec.9:16#15	P-GSM	αὐτός		0.80	
+Zec.9:16#19	V-PPI-3P	κυλίω		0.80	
+Zec.9:16#23	P-GSM	αὐτός		0.80	
+Zec.9:17#3	X-NSN	τις		0.80	
+Zec.9:17#4	A-NSN	ἀγαθός		0.80	
+Zec.9:17#5	P-GSM	αὐτός		0.80	
+Zec.9:17#8	X-NSN	τις		0.80	
+Zec.9:17#9	A-NSN	καλός		0.80	
+Zec.9:17#10	P-GSM	αὐτός		0.80	
+Zec.9:17#11	N-NSM	σῖτος		0.80	
