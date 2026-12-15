@@ -1,7 +1,7 @@
 {
   "reasons": {
     "added-clause-lev-1-8": "Brenton prints the list of Leviticus 8:30 twice, once for the sprinkling and again after a clause 'And he sanctified Aaron'; Swete's 8:30 has the list once and no sanctifying clause, so the second printing has no Greek word to point at (mw-u2w5klk.349.134).",
-    "paired-or-added-lev-1-8": "Either the Greek word that renders it is a pair the aligner made to another English word of its phrase that no fix row has yet moved (the 'offering' and 'whole' of 'whole burnt offering' beside ὁλοκαύτωμα, the 'flour' of 'fine flour' beside σεμίδαλις, 'take away', 'pour out' and 'brought near' beside one Greek verb), or Brenton's English adds it to turn a Greek phrase into English ('forth', 'thing', 'things', 'matter', 'seven' of 'seven times', 'redress' and 'restore' where Brenton supplies the verb of an 'or the injury', 'pass' of 'it shall come to pass', 'part' and 'besides' of 'a fifth part besides'), or is the 'again' of 'called Moses again', the ἀνα- of the one Greek verb ἀνεκάλεσεν that 'called' holds; each was read against its verse (mw-u2w5klk.349.9, mw-u2w5klk.876)."
+    "paired-or-added-lev-1-8": "Either the Greek word that renders it is a pair the aligner made to another English word of its phrase that no fix row has yet moved (the 'offering' and 'whole' of 'whole burnt offering' beside ὁλοκαύτωμα, the 'flour' of 'fine flour' beside σεμίδαλις, 'take away', 'pour out' and 'brought near' beside one Greek verb), or Brenton's English adds it to turn a Greek phrase into English ('forth', 'thing', 'things', 'matter', 'seven' of 'seven times', 'redress' and 'restore' where Brenton supplies the verb of an 'or the injury', 'pass' of 'it shall come to pass', 'part' and 'besides' of 'a fifth part besides', 'saying' of 'Speak to the children of Israel, saying' in 7:13, 'sin' of 'his sin shall be forgiven him' in 5:16), or is the 'again' of 'called Moses again', the ἀνα- of the one Greek verb ἀνεκάλεσεν that 'called' holds; each was read against its verse (mw-u2w5klk.349.9, mw-u2w5klk.876)."
   },
   "chapters": {
     "1": {
@@ -57,15 +57,13 @@
     },
     "4": {
       "gaps": 0,
-      "model": 58,
+      "model": 48,
       "leftovers": [
         ["4:2:concerning", "paired-or-added-lev-1-8"],
         ["4:2:things", "paired-or-added-lev-1-8"],
-        ["4:2:unwillingly", "paired-or-added-lev-1-8"],
         ["4:3:cause", "paired-or-added-lev-1-8"],
         ["4:6:seven", "paired-or-added-lev-1-8"],
         ["4:7:offerings", "paired-or-added-lev-1-8"],
-        ["4:7:pour", "paired-or-added-lev-1-8"],
         ["4:7:whole", "paired-or-added-lev-1-8"],
         ["4:9:away", "paired-or-added-lev-1-8"],
         ["4:10:away", "paired-or-added-lev-1-8"],
@@ -75,11 +73,7 @@
         ["4:13:thing", "paired-or-added-lev-1-8"],
         ["4:13:trespass", "paired-or-added-lev-1-8"],
         ["4:14:become", "paired-or-added-lev-1-8"],
-        ["4:14:congregation", "paired-or-added-lev-1-8"],
         ["4:17:seven", "paired-or-added-lev-1-8"],
-        ["4:18:pour", "paired-or-added-lev-1-8"],
-        ["4:19:offer", "paired-or-added-lev-1-8"],
-        ["4:19:take", "paired-or-added-lev-1-8"],
         ["4:21:forth", "paired-or-added-lev-1-8"],
         ["4:21:whole", "paired-or-added-lev-1-8"],
         ["4:22:doing", "paired-or-added-lev-1-8"],
@@ -90,10 +84,8 @@
         ["4:24:whole", "paired-or-added-lev-1-8"],
         ["4:25:burnt", "paired-or-added-lev-1-8"],
         ["4:25:offerings", "paired-or-added-lev-1-8"],
-        ["4:25:pour", "paired-or-added-lev-1-8"],
         ["4:25:whole", "paired-or-added-lev-1-8"],
         ["4:25:whole", "paired-or-added-lev-1-8"],
-        ["4:26:offer", "paired-or-added-lev-1-8"],
         ["4:27:contrary", "paired-or-added-lev-1-8"],
         ["4:27:ought", "paired-or-added-lev-1-8"],
         ["4:29:offerings", "paired-or-added-lev-1-8"],
@@ -104,7 +96,6 @@
         ["4:30:whole", "paired-or-added-lev-1-8"],
         ["4:31:away", "paired-or-added-lev-1-8"],
         ["4:31:take", "paired-or-added-lev-1-8"],
-        ["4:32:offer", "paired-or-added-lev-1-8"],
         ["4:33:offerings", "paired-or-added-lev-1-8"],
         ["4:33:victims", "paired-or-added-lev-1-8"],
         ["4:33:whole", "paired-or-added-lev-1-8"],
@@ -112,7 +103,6 @@
         ["4:34:burnt", "paired-or-added-lev-1-8"],
         ["4:34:offering", "paired-or-added-lev-1-8"],
         ["4:34:offerings", "paired-or-added-lev-1-8"],
-        ["4:34:pour", "paired-or-added-lev-1-8"],
         ["4:35:away", "paired-or-added-lev-1-8"],
         ["4:35:burnt", "paired-or-added-lev-1-8"],
         ["4:35:taken", "paired-or-added-lev-1-8"],
@@ -121,7 +111,7 @@
     },
     "5": {
       "gaps": 0,
-      "model": 28,
+      "model": 23,
       "leftovers": [
         ["5:4:afterwards", "paired-or-added-lev-1-8"],
         ["5:4:things", "paired-or-added-lev-1-8"],
@@ -132,7 +122,6 @@
         ["5:8:pinch", "paired-or-added-lev-1-8"],
         ["5:10:offering", "paired-or-added-lev-1-8"],
         ["5:10:whole", "paired-or-added-lev-1-8"],
-        ["5:11:fine", "paired-or-added-lev-1-8"],
         ["5:11:part", "paired-or-added-lev-1-8"],
         ["5:12:offerings", "paired-or-added-lev-1-8"],
         ["5:12:whole", "paired-or-added-lev-1-8"],
@@ -141,21 +130,17 @@
         ["5:15:according", "paired-or-added-lev-1-8"],
         ["5:15:things", "paired-or-added-lev-1-8"],
         ["5:15:transgression", "paired-or-added-lev-1-8"],
-        ["5:15:wherein", "paired-or-added-lev-1-8"],
-        ["5:16:compensation", "paired-or-added-lev-1-8"],
-        ["5:16:make", "paired-or-added-lev-1-8"],
         ["5:16:part", "paired-or-added-lev-1-8"],
-        ["5:16:sinned", "paired-or-added-lev-1-8"],
+        ["5:16:sin", "paired-or-added-lev-1-8"],
         ["5:16:wherein", "paired-or-added-lev-1-8"],
         ["5:17:thing", "paired-or-added-lev-1-8"],
         ["5:18:price", "paired-or-added-lev-1-8"],
-        ["5:18:transgression", "paired-or-added-lev-1-8"],
         ["5:18:trespassed", "paired-or-added-lev-1-8"]
       ]
     },
     "6": {
       "gaps": 0,
-      "model": 43,
+      "model": 40,
       "leftovers": [
         ["6:2:matter", "paired-or-added-lev-1-8"],
         ["6:3:things", "paired-or-added-lev-1-8"],
@@ -172,14 +157,12 @@
         ["6:9:offering", "paired-or-added-lev-1-8"],
         ["6:9:offering", "paired-or-added-lev-1-8"],
         ["6:10:burnt", "paired-or-added-lev-1-8"],
-        ["6:10:near", "paired-or-added-lev-1-8"],
         ["6:10:offering", "paired-or-added-lev-1-8"],
         ["6:12:burnt", "paired-or-added-lev-1-8"],
         ["6:12:kept", "paired-or-added-lev-1-8"],
         ["6:12:offering", "paired-or-added-lev-1-8"],
         ["6:14:near", "paired-or-added-lev-1-8"],
         ["6:15:fine", "paired-or-added-lev-1-8"],
-        ["6:15:offer", "paired-or-added-lev-1-8"],
         ["6:20:flour", "paired-or-added-lev-1-8"],
         ["6:21:rolls", "paired-or-added-lev-1-8"],
         ["6:22:one", "paired-or-added-lev-1-8"],
@@ -187,7 +170,6 @@
         ["6:23:thoroughly", "paired-or-added-lev-1-8"],
         ["6:25:offering", "paired-or-added-lev-1-8"],
         ["6:25:whole", "paired-or-added-lev-1-8"],
-        ["6:27:whoever", "paired-or-added-lev-1-8"],
         ["6:30:place", "paired-or-added-lev-1-8"],
         ["6:32:offering", "paired-or-added-lev-1-8"],
         ["6:32:whole", "paired-or-added-lev-1-8"],
@@ -204,19 +186,13 @@
     },
     "7": {
       "gaps": 0,
-      "model": 19,
+      "model": 13,
       "leftovers": [
         ["7:2:flour", "paired-or-added-lev-1-8"],
-        ["7:2:flour", "paired-or-added-lev-1-8"],
-        ["7:2:kneaded", "paired-or-added-lev-1-8"],
-        ["7:4:belong", "paired-or-added-lev-1-8"],
         ["7:4:forth", "paired-or-added-lev-1-8"],
-        ["7:5:till", "paired-or-added-lev-1-8"],
-        ["7:9:consumed", "paired-or-added-lev-1-8"],
         ["7:9:thing", "paired-or-added-lev-1-8"],
-        ["7:11:unclean", "paired-or-added-lev-1-8"],
+        ["7:13:saying", "paired-or-added-lev-1-8"],
         ["7:14:seized", "paired-or-added-lev-1-8"],
-        ["7:19:offers", "paired-or-added-lev-1-8"],
         ["7:22:piece", "paired-or-added-lev-1-8"],
         ["7:24:due", "paired-or-added-lev-1-8"],
         ["7:25:forward", "paired-or-added-lev-1-8"],
@@ -229,11 +205,9 @@
     },
     "8": {
       "gaps": 0,
-      "model": 25,
+      "model": 19,
       "leftovers": [
-        ["8:5:thing", "paired-or-added-lev-1-8"],
         ["8:6:near", "paired-or-added-lev-1-8"],
-        ["8:7:coat", "paired-or-added-lev-1-8"],
         ["8:8:according", "paired-or-added-lev-1-8"],
         ["8:8:clasped", "paired-or-added-lev-1-8"],
         ["8:8:closely", "paired-or-added-lev-1-8"],
@@ -245,17 +219,13 @@
         ["8:11:seven", "paired-or-added-lev-1-8"],
         ["8:13:near", "paired-or-added-lev-1-8"],
         ["8:14:near", "paired-or-added-lev-1-8"],
-        ["8:15:poured", "paired-or-added-lev-1-8"],
         ["8:30:aaron", "added-clause-lev-1-8"],
         ["8:30:garments", "added-clause-lev-1-8"],
         ["8:30:garments", "added-clause-lev-1-8"],
         ["8:30:sanctified", "added-clause-lev-1-8"],
         ["8:30:sons", "added-clause-lev-1-8"],
         ["8:30:sons", "added-clause-lev-1-8"],
-        ["8:31:lord", "paired-or-added-lev-1-8"],
-        ["8:33:consecration", "paired-or-added-lev-1-8"],
-        ["8:33:go", "paired-or-added-lev-1-8"],
-        ["8:35:remain", "paired-or-added-lev-1-8"]
+        ["8:31:lord", "paired-or-added-lev-1-8"]
       ]
     }
   }

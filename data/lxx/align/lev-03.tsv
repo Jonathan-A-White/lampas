@@ -139,3 +139,25 @@ Lev.3:17	1	throughout	4,5		0.80
 Lev.3:17	2	your	-		0.80
 Lev.3:17	3	shall	-		0.80
 Lev.3:17	4	no	12		0.80
+Lev.3:2	ok	kill	10		0.80
+Lev.3:4	ok	away	24		0.80
+Lev.3:5	ok	priests	7		0.80
+Lev.3:5	ok	it	2		0.80
+Lev.3:6	ok	he	7		0.80
+Lev.3:8	ok	kill	11		0.80
+Lev.3:9	ok	he	20		0.80
+Lev.3:9	ok	away	19		0.80
+Lev.3:13	ok	he	7		0.80
+Lev.3:13	ok	kill	9		0.80
+Lev.3:15	ok	caul	17		0.80
+Lev.3:15	ok	away.	23		0.80
+Lev.3:17	ok	habitations;	10		0.80
+Lev.3:1	fix	And if	0,1		0.80
+Lev.3:1	fix	oxen, whether	13,16,17		0.80
+Lev.3:1	fix	before the Lord.	25,26		0.80
+Lev.3:1	fix	if he should bring	9,10,15		0.80
+Lev.3:12	fix	And if	0,1		0.80
+Lev.3:12	fix	then	8		0.80
+Lev.3:14	fix	of it	2,3		0.80
+Lev.3:14	fix	to the Lord,	5		0.80
+Lev.3:1	fix	his gift	4,5,6		0.80
