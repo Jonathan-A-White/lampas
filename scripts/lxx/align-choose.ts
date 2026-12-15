@@ -516,14 +516,19 @@ export interface SuspectView {
  * file (applyFixes): an aligner pair a fix row moves is shown on the Greek positions the fix gives and marked `fix`. With a `view` (mw-u2w5klk.349.74) each verse lists the aligner's suspect pairs after its English,
  * one a line with its Greek word and why, marked `ok` or `fix` where the file answers it, and the chapter ends with the count line: `suspect pairs: 0` where it has none.
  */
-export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = [], view?: SuspectView): string {
+export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = [], view?: SuspectView, aligned?: Chapter): string {
   const out: string[] = [];
   for (const verse of chapter.verses) {
     const runs = runsOf(verse);
     const mine = (view?.suspects ?? []).filter((s) => s.verse === verse.n);
     if (runs.length === 0 && mine.length === 0) continue;
     const ref = verseRef(chapter, verse);
-    const free = verse.g.map((w, i) => ({ w, i })).filter(({ w }) => w.e === undefined);
+    // a Greek word is free only if it is free in the chapter `--from` checks a run against (`aligned`, before settlePronouns) as well: a genitive αὐτῶν the aligner holds on 'they' is let go of
+    // in `chapter`, but a run line that gives it is refused ('already paired by the aligner'), and the model's `their` with no Greek takes it from settlePronouns (mw-u2w5klk.349.254)
+    const before = aligned?.verses.find((v) => v.n === verse.n);
+    const unsettled = (i: number): boolean => before !== undefined && verse.g[i].e === undefined && before.g[i]?.e !== undefined;
+    const free = verse.g.map((w, i) => ({ w, i })).filter(({ w, i }) => w.e === undefined && !unsettled(i));
+    const settled = verse.g.map((w, i) => ({ w, i })).filter(({ i }) => unsettled(i));
     const fixed = previewFixes(verse, ref, fixes);
     const english: string[] = [];
     for (let i = 0; i < verse.e.length; i++) {
@@ -536,8 +541,9 @@ export function listRemainders(chapter: Chapter, fixes: readonly ModelRow[] = []
     }
     out.push(
       ref,
-      `  Greek: ${verse.g.map((w, i) => `${i}:${w.t}${w.e === undefined ? '*' : ''}`).join(' ')}`,
+      `  Greek: ${verse.g.map((w, i) => `${i}:${w.t}${w.e === undefined && !unsettled(i) ? '*' : ''}`).join(' ')}`,
       `  no English yet: ${free.length === 0 ? '(none)' : free.map(({ w, i }) => `${i} ${w.l} ${w.p}`).join(' · ')}`,
+      ...(settled.length === 0 ? [] : [`  held by an English pronoun the ship settles: ${settled.map(({ w, i }) => `${i} ${w.l} ${w.p}`).join(' · ')} (write the English pronoun with no Greek: the ship gives it the word)`]),
       `  English: ${english.join(' ')}`,
     );
     for (const s of mine) {
@@ -692,7 +698,7 @@ export async function runAlignChoose(argv: readonly string[], options: AlignChoo
       const held = existsSync(path) ? readModelRows(readFileSync(path, 'utf8'), path) : [];
       const shown = { ...chapter, verses: chapter.verses.map((verse) => settlePronouns(verse)) };
       if (chapters.length > 1) print(`== ${capital(args.book)} ${chapter.chapter} ==`);
-      print(listRemainders(shown, held.filter((r) => r.run === FIX_RUN), { suspects: suspectPairs(chapter, lexicon), rows: held }));
+      print(listRemainders(shown, held.filter((r) => r.run === FIX_RUN), { suspects: suspectPairs(chapter, lexicon), rows: held }, chapter));
     }
     return { rows: [] };
   }

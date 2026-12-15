@@ -8,13 +8,25 @@ import type { Chapter, GreekWord } from '../../src/data/chapter';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { putCache } from '../support/morpheus-cache';
 
-const word = (t: string, tr: string, l: string, p: string): GreekWord => ({ t, tr, s: '', l, p, y: '2', c: 0.9 });
+const word = (t: string, tr: string, l: string, p: string, e?: number): GreekWord => ({ t, tr, s: '', l, p, y: '2', c: 0.9, ...(e === undefined ? {} : { e }) });
 const chapter = (n: number): Chapter =>
   ({
     book: 'Joshua',
     code: 'jos',
     chapter: n,
-    verses: [{ n: 1, g: [word('Σάρρας', 'sarras', 'Σάρρα', 'N-GSF')], e: [{ t: `of Sarah ${n}`, g: [], y: 'align?' }] }],
+    verses: [
+      { n: 1, g: [word('Σάρρας', 'sarras', 'Σάρρα', 'N-GSF')], e: [{ t: `of Sarah ${n}`, g: [], y: 'align?' }] },
+      // Jeremiah 2:11 as the aligner leaves it: 'they' holds the genitive αὐτῶν by place, and the 'their' that renders it is a remainder (settlePronouns lets the 'they' go: it is no genitive)
+      {
+        n: 2,
+        g: [word('θεοὺς', 'theous', 'θεός', 'N-APM', 0), word('αὐτῶν,', 'autōn', 'αὐτός', 'P-GPM', 2)],
+        e: [
+          { t: 'gods,', g: [0], c: 0.85, y: 'align' },
+          { t: 'their', g: [], y: 'align?' },
+          { t: 'they', g: [1], c: 0.5, y: 'align' },
+        ],
+      },
+    ],
   }) as unknown as Chapter;
 
 const SHIPPED = [1, 2, 3, 6, 8];
@@ -57,6 +69,15 @@ describe('lxx:align-choose --list over several chapters in one process', () => {
     expect(both).toEqual(['== Jos 6 ==', ...one6, '== Jos 8 ==', ...one8]);
     expect(both.join('\n')).toContain('of Sarah 6');
     expect(both.join('\n')).toContain('of Sarah 8');
+  });
+
+  it('does not list as having no English a Greek pronoun the aligner holds on an English pronoun the ship lets go (Jeremiah 2:11 αὐτῶν): --from refuses a run line that gives it', async () => {
+    const [one] = await list(['--chapter', '6']);
+    const verse2 = one.split('\n').slice(one.split('\n').findIndex((l) => l === 'Jos.6:2'));
+    const free = verse2.find((l) => l.startsWith('  no English yet:'));
+    expect(free).toBe('  no English yet: (none)');
+    expect(verse2.find((l) => l.startsWith('  Greek:'))).not.toMatch(/αὐτῶν,\*/);
+    expect(verse2.join('\n')).toMatch(/held by an English pronoun the ship settles: 1 αὐτός P-GPM/);
   });
 
   it('prints one chapter as it always did, with no heading', async () => {
