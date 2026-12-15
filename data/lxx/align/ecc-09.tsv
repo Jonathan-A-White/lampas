@@ -160,8 +160,6 @@ Ecc.9:4	ok	fellowship	3		0.80
 Ecc.9:5	ok	nothing,	12		0.80
 Ecc.9:6	ok	their	7		0.80
 Ecc.9:6	ok	ever	22		0.80
-Ecc.9:7	ok	your	12		0.80
-Ecc.9:9	ok	you	22		0.80
 Ecc.9:9	ok	which	36		0.80
 Ecc.9:10	ok	device,	19		0.80
 Ecc.9:10	ok	go.	28		0.80
@@ -186,3 +184,9 @@ Ecc.9:13	fix	before me:	11,12		0.80
 Ecc.9:13	fix	to be	-		0.80
 Ecc.9:18	fix	is better than weapons of	0,2,3		0.80
 Ecc.9:18	fix	much good.	9,10		0.80
+Ecc.9:3	fix	their heart	24,25		0.80
+Ecc.9:3	fix	their life,	27,28		0.80
+Ecc.9:7	fix	your bread	4,5		0.80
+Ecc.9:7	fix	your wine	11,12		0.80
+Ecc.9:9	fix	you love	6		0.80
+Ecc.9:9	fix	of your vanity,	10,11,21,22		0.80
