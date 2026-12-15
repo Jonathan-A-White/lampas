@@ -180,7 +180,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.24:1#3	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 1Sa.24:1#8	T-DPN	ὁ		0.80	
 1Sa.24:1#9	A-DPN	στενός		0.80	
-1Sa.24:1#10	N-DSF	Ἐνγαδδί	guess	0.40	guess: the model answered with no candidates
+1Sa.24:1#10	N-DSF	Ἐνγαδδί	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.24:2#4	V-AAI-3S	ἀναστρέφω		0.80	
 1Sa.24:2#5	N-NSM	Σαούλ		0.80	
 1Sa.24:2#8	T-GPM	ὁ		0.80	
@@ -188,7 +188,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.24:2#12	P-DSM	αὐτός		0.80	
 1Sa.24:2#13	V-PAP-GPM	λέγω		0.80	
 1Sa.24:2#15	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
-1Sa.24:2#19	N-DSF	Ἐνγαδδί	guess	0.40	guess: the model answered with no candidates
+1Sa.24:2#19	N-DSF	Ἐνγαδδί	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Sa.24:3#4	F-3GSM	ἑαυτοῦ		0.80	
 1Sa.24:3#5	A-APF	τρεῖς, τρία		0.80	
 1Sa.24:3#6	N-APF	χιλιάς		0.80	

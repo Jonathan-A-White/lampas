@@ -358,7 +358,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.20:2#12	A-NSN	πολύς		0.80	
 2Ch.20:2#23	N-DSF	Ἁσάμ		0.80	
 2Ch.20:2#24	N-DSF	Θάμαρ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
-2Ch.20:2#27	N-NSF	Ἐγγαδί	guess	0.40	guess: the model answered with no candidates
+2Ch.20:2#27	N-NSF	Ἐγγαδί	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ch.20:3#5	N-NSM	Ἰωσαφάτ		0.80	
 2Ch.20:3#6	T-ASN	ὁ		0.80	
 2Ch.20:3#7	N-ASN	πρόσωπον		0.80	

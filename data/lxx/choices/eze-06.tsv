@@ -399,7 +399,7 @@ Eze.30:14#4	N-GSF	Φαθωρῆς		0.80
 Eze.30:14#7	N-ASN	πῦρ		0.80	
 Eze.30:14#9	N-ASF	Τάνις		0.80	
 Eze.30:14#11	V-FAI-1S	ποιέω		0.80	
-Eze.30:14#14	N-DSF	Διόσπολις	guess	0.40	guess: the model answered with no candidates
+Eze.30:14#14	N-DSF	Διόσπολις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Eze.30:15#7	N-ASF	Σάιν		0.80	
 Eze.30:15#13	T-ASN	ὁ		0.80	
 Eze.30:15#14	N-ASN	πλῆθος		0.80	
@@ -407,7 +407,7 @@ Eze.30:15#15	N-GSF	Μέμφις		0.80
 Eze.30:16#3	N-ASN	πῦρ		0.80	
 Eze.30:16#8	V-FPI-3S	ταράσσω		0.80	
 Eze.30:16#9	N-NSF	Συήνη		0.80	
-Eze.30:16#12	N-DSF	Διόσπολις	guess	0.40	guess: the model answered with no candidates
+Eze.30:16#12	N-DSF	Διόσπολις	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Eze.30:16#14	N-NSN	ἔκρημα	guess	0.40	guess: the model answered with no candidates
 Eze.30:16#16	V-FPI-3S	διαχέω		0.80	
 Eze.30:16#17	N-NPN	ὕδωρ, ὕδατος		0.80	

@@ -565,12 +565,12 @@ Jos.15:15#16	N-NSF	πόλις		0.80
 Jos.15:16#3	N-NSM	Χαλέβ		0.80	
 Jos.15:16#8	V-AAS-3S	ἐκκόπτω		0.80	
 Jos.15:16#17	P-DSM	αὐτός		0.80	
-Jos.15:16#19	N-ASF	Ἄσχα	guess	0.40	guess: the model answered with no candidates
+Jos.15:16#19	N-ASF	Ἄσχα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.15:17#4	N-NSM	Γοθονιήλ		0.80	
 Jos.15:17#6	N-GSM	Κενέζ		0.80	
 Jos.15:17#8	N-GSM	Χαλέβ		0.80	
 Jos.15:17#11	P-DSM	αὐτός		0.80	
-Jos.15:17#13	N-ASF	Ἄσχα	guess	0.40	guess: the model answered with no candidates
+Jos.15:17#13	N-ASF	Ἄσχα	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.15:17#15	P-GSM	αὐτός		0.80	
 Jos.15:18#8	V-AMI-3S	συμβουλεύω	unsure	0.50	model: unsure
 Jos.15:18#9	P-DSM	αὐτός		0.80	

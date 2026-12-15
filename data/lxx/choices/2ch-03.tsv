@@ -212,7 +212,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.11:20#9	N-GSM	Ἀβεσσαλώμ		0.80	
 2Ch.11:20#12	P-DSM	αὐτός		0.80	
 2Ch.11:21#3	N-NSM	Ῥοβοάμ		0.80	
-2Ch.11:21#5	N-ASF	Μααχά	guess	0.40	guess: the model answered with no candidates
+2Ch.11:21#5	N-ASF	Μααχά	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 2Ch.11:21#7	N-GSM	Ἀβεσσαλώμ		0.80	
 2Ch.11:21#12	P-GSM	αὐτός		0.80	
 2Ch.11:21#16	P-GSM	αὐτός		0.80	

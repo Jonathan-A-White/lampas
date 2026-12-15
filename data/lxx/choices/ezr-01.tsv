@@ -62,7 +62,7 @@ Ezr.1:8#3	P-APN	αὐτός		0.80
 Ezr.1:8#4	N-NSM	Κῦρος		0.80	
 Ezr.1:8#6	N-GPM	Πέρσης		0.80	
 Ezr.1:8#9	N-GSM	Μιθραδάτης		0.80	
-Ezr.1:8#10	N-GSM	Τασβαρηνός	guess	0.40	guess: the model answered with no candidates
+Ezr.1:8#10	N-GSM	Τασβαρηνός	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Ezr.1:8#13	P-APN	αὐτός		0.80	
 Ezr.1:8#14	T-DSM	ὁ		0.80	
 Ezr.1:8#15	N-DSM	Σαβανασάρ		0.80	

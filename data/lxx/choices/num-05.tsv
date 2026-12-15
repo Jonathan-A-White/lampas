@@ -179,7 +179,7 @@ Num.16:1#9	N-GSM	Λευΐ		0.80
 Num.16:1#11	N-NSM	Δαθάν		0.80	
 Num.16:1#13	N-NSM	Ἀβειρών		0.80	
 Num.16:1#15	N-GSM	Ἐλιάβ		0.80	
-Num.16:1#17	N-NSM	Αὒν	guess	0.40	guess: the model answered with no candidates
+Num.16:1#17	N-NSM	Αὒν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Num.16:1#19	N-GSM	Φάλεθ		0.80	
 Num.16:1#21	N-GSM	Ῥουβήν		0.80	
 Num.16:2#4	N-GSM	Μωϋσῆς, Μωσῆς		0.80	

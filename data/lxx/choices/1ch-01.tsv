@@ -483,7 +483,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.2:54#5	N-NSM	Ἀταρώθ		0.80	
 1Ch.2:54#7	N-GSM	Ἰωάβ		0.80	
 1Ch.2:54#9	A-NSN	ἥμισυς	unsure	0.50	model: unsure
-1Ch.2:54#11	N-GSF	Μαλαθεί	guess	0.40	guess: the model answered with no candidates
+1Ch.2:54#11	N-GSF	Μαλαθεί	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 1Ch.2:54#12	N-NSM	Ἡσαρεί		0.80	
 1Ch.2:55#3	V-PAP-NPM	κατοικέω		0.80	
 1Ch.2:55#4	N-ASF	Γαμές		0.80	

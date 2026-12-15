@@ -428,7 +428,7 @@ Ezr.8:18#24	P-GSM	αὐτός		0.80
 Ezr.8:18#26	N-NPM	ἀδελφός		0.80	
 Ezr.8:18#27	P-GSM	αὐτός		0.80	
 Ezr.8:19#6	N-ASM	Ὠσαίας		0.80	
-Ezr.8:19#9	N-GSM	Μεραρεί	guess	0.40	guess: the model answered with no candidates
+Ezr.8:19#9	N-GSM	Μεραρεί	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Ezr.8:19#10	N-NPM	ἀδελφός		0.80	
 Ezr.8:19#11	P-GSM	αὐτός		0.80	
 Ezr.8:19#14	P-GPM	αὐτός		0.80	

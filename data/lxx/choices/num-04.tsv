@@ -477,7 +477,7 @@ Num.13:22#12	V-PNP-GPM	εἰσπορεύομαι		0.80
 Num.13:22#13	N-ASM	Ἑφαάθ	unsure	0.50	model: unsure
 Num.13:23#7	V-2AAI-3P	ἔρχομαι		0.80	
 Num.13:23#9	N-GSF	Χεβρών		0.80	
-Num.13:23#12	N-NSM	Ἀχιμάν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Num.13:23#12	N-NSM	Ἀχειμάν		0.80	
 Num.13:23#14	N-NSM	Σεσσεί		0.80	
 Num.13:23#16	N-NSM	Θελαμείν		0.80	
 Num.13:23#18	N-GSM	Ἐνάχ		0.80	
