@@ -393,7 +393,7 @@ Jer.41:17#16	ADV	πλησίον		0.80
 Jer.41:17#17	P-GSM	αὐτός		0.80	
 Jer.41:17#20	V-PAI-1S	καλέω		0.80	
 Jer.41:17#31	T-ASM	ὁ		0.80	
-Jer.41:17#32	N-ASM	λιμός	guess	0.40	guess: the model chose outside the candidates
+Jer.41:17#32	N-ASM	λιμός		0.80	
 Jer.41:17#40	N-DPF	βασιλεία		0.80	
 Jer.41:18#12	V-AAP-APM	ἵστημι		0.80	
 Jer.41:18#19	N-ASN	πρόσωπον		0.80	
