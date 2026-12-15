@@ -547,6 +547,7 @@ export const SWETE_ENGLISH_ROWS: readonly TvtmsRow[] = (
  * - Gen 22: LXX2012 22:15 holds the Greek 15-16 ("... called Abraam the second time out of heaven, saying, I have sworn by myself"), so its 16-23 are the Greek 17-24.
  * - Gen 37: LXX2012 37:32 holds the Greek 32-33 ("... know if it be your son's coat ... It is my son's coat"; LXX2012_SPLITS stands the words from 'And he recognized it' at the Greek 37:33), so its 33-35 are the Greek 34-36 (TVTMS's section for 36:43--37:2
  *   already carries Brenton's 36:44 = Greek 37:1 and 37:1 = Greek 37:2).
+ * - Gen 8 (mw-u2w5klk.349.248): LXX2012 8:3 holds the Greek 3-4 (LXX2012_SPLITS stands its tail, 'and the ark rested ...', at the Greek 8:4) and its 8:4 is the first clause of the Greek 8:5, beside its own 8:5.
  * - Ps 149: LXX2012 has 8 verses; its 8 holds the Greek 8-9 ("... to execute on them the judgment written: this honor have all his saints").
  * - Deu 5:17-18 (mw-u2w5klk.349.110): LXX2012 has 'murder' then 'adultery', the English Bible's order, and Swete μοιχεύσεις then φονεύσεις; the table's section Deu.5:17-5:18 says so but has no Brenton column.
  * mw-u2w5klk.349.130, each read against Swete's verses (a Brenton verse that answers two Greek verses stands at the first; one that spans several of its own numbers, a USFM `6-8`, has them all answer the one):
@@ -587,6 +588,9 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['Psa.115:10-19', 'Psa.115:1-10'],
   // mw-u2w5klk.578: Brenton's Esther 9:29-30 is one verse (Swete's 9:29), so his 9:31 and 9:32 are Swete's 9:30 and 9:31
   ['Est.9:31-32', 'Est.9:30-31'],
+  // mw-u2w5klk.349.248: Brenton's Genesis 8:4 ('And the water continued to decrease until the tenth month.') is the first clause of Swete's 8:5 and his 8:3 holds Swete's 8:3 and, as its tail, 8:4 (the ark resting on Ararat: LXX2012_SPLITS)
+  ['Gen.8:3', 'Gen.8:3-4'],
+  ['Gen.8:4', 'Gen.8:5'],
   ['Gen.22:15', 'Gen.22:15-16'],
   ['Gen.22:16-23', 'Gen.22:17-24'],
   ['Gen.37:32', 'Gen.37:32-33'],
@@ -845,6 +849,8 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   // 30:9 ends 'and he went in to her.' (the Greek 30:10's εἰσῆλθεν δὲ πρὸς αὐτὴν Ἰακώβ); 31:53 ends 'and Jacob swore by the Fear of his father Isaac.' (the Greek 31:54's καὶ ὤμοσεν Ἰακὼβ κατὰ τοῦ φόβου τοῦ πατρὸς αὐτοῦ Ἰσαάκ);
   // 44:5 begins 'Why have you stolen my silver cup?' (the end of the Greek 44:4, ἵνα τί ἐκλέψατέ μου τὸ κόνδυ τὸ ἀργυροῦν); 46:13 begins 'And the sons of Phares were Esron, and Jemuel.' (the end of the Greek 46:12) and 49:2 begins
   // 'Assemble yourselves, that I may tell you ... in the last days.' (the end of the Greek 49:1, Συνάχθητε ... ἐπ᾽ ἐσχάτων τῶν ἡμέρων). Genesis 31:50's 'God is witness between me and you.' and all of 31:51 have no Greek in Swete: not edges.
+  // mw-u2w5klk.349.248: Genesis 8:3 ends 'and the ark rested in the seventh month, on the twenty-seventh day of the month, on the mountains of Ararat.' (Swete's 8:4, καὶ ἐκάθισεν ἡ κιβωτὸς ἐν τῷ μηνὶ τῷ ἑβδόμῳ ... ἐπὶ τὰ ὄρη τὰ Ἀραράτ), and his 8:4 is the Greek 8:5's first clause (LXX2012_ROWS)
+  { usfm: 'gen 8:3', tail: 'and the ark rested in the seventh month, on the twenty-seventh day of the month, on the mountains of Ararat.', greek: 'gen 8:4' },
   { usfm: 'gen 13:11', tail: 'And Abram lived in the land of Chanaan.', greek: 'gen 13:12' },
   { usfm: 'gen 22:15', tail: 'saying, I have sworn by myself, says the Lord, because you have done this thing, and on my account have not spared your beloved son,', greek: 'gen 22:16' },
   { usfm: 'gen 23:5', tail: 'Not so, Sir,', greek: 'gen 23:6' },

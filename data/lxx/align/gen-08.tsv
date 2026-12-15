@@ -11,19 +11,19 @@ Gen.8:2	3	flood-gates	8		0.80
 Gen.8:2	3	of	-		0.80
 Gen.8:2	4	was withheld.	12		0.80
 Gen.8:3	1	subsided,	1		0.80
-Gen.8:3	1	and went off	4		0.80
+Gen.8:3	1	and went off	4,5		0.80
 Gen.8:3	2	one	-		0.80
-Gen.8:3	3	and	-		0.80
-Gen.8:3	4	days	-		0.80
-Gen.8:3	5	was diminished,	12		0.80
-Gen.8:3	6	the ark rested in the seventh month, on the twenty-seventh	-		0.80
-Gen.8:3	7	the month, on the mountains of Ararat.	-		0.80
-Gen.8:4	1	water continued	-		0.80
-Gen.8:4	2	decrease until	-		0.80
-Gen.8:5	1	in	-		0.80
-Gen.8:5	2	day of	-		0.80
-Gen.8:5	3	of	-		0.80
-Gen.8:5	4	were	-		0.80
+Gen.8:3	3	was diminished,	8,12		0.80
+Gen.8:4	1	rested	1		0.80
+Gen.8:4	2	month,	5		0.80
+Gen.8:4	2	on the twenty-seventh	8,9		0.80
+Gen.8:4	3	of	-		0.80
+Gen.8:4	4	of	16		0.80
+Gen.8:5	1	to	-		0.80
+Gen.8:5	2	on	-		0.80
+Gen.8:5	3	day of	-		0.80
+Gen.8:5	4	of	-		0.80
+Gen.8:5	5	were	-		0.80
 Gen.8:6	1	it came	-		0.80
 Gen.8:6	2	pass	-		0.80
 Gen.8:6	3	of	-		0.80
