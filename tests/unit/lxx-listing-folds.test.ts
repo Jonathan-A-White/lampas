@@ -202,3 +202,21 @@ describe('the teens that TBESG heads under another lemma (mw-u2w5klk.779)', () =
     has(listed('τοβ᾽', []), 'τριακόσιοι A-NPM', 'ἑβδομήκοντα A-NUI', 'δύο A-NUI');
   });
 });
+
+describe('Δαρίου, Haggai\'s spelling of the king, is offered as the lemma the other books ship, Δαρεῖος (mw-u2w5klk.899)', () => {
+  // Hag.1:1#6, Hag.2:1#13, Hag.2:10#10: the listing before the fix held only the two names the form builds (Δαρίος, Δαρίας)
+  const built = (): WordCandidate[] => [cand('Δαρίος', 'N-GSM', 1, 'form name'), cand('Δαρίας', 'N-GSM', 1, 'form name')];
+  it('lists Δαρεῖος N-GSM beside Δαρίος and Δαρίας for Δαρίου', () => {
+    has(listed('Δαρίου', built()), 'Δαρεῖος N-GSM', 'Δαρίος N-GSM', 'Δαρίας N-GSM');
+  });
+
+  it('lists it where the form has no candidate, and for a capital alone', () => {
+    has(listed('Δαρίου', []), 'Δαρεῖος N-GSM');
+    expect(listed('δαρίου', []).some((r) => r.startsWith(nfc('Δαρεῖος')))).toBe(false);
+  });
+
+  it('adds nothing to Δαρείου, which Morpheus reads, nor to another form', () => {
+    expect(listed('Δαρείου', [cand('Δαρεῖος', 'N-GSM', 1, 'morpheus')]).filter((r) => r === nfc('Δαρεῖος N-GSM'))).toHaveLength(1);
+    expect(listed('Δαρίῳ', built()).some((r) => r.startsWith(nfc('Δαρεῖος')))).toBe(false);
+  });
+});

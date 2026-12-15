@@ -2434,6 +2434,7 @@ export const VIA_GENITIVE_ACCUSATIVE = 'a first-declension feminine in -α: the 
 export const VIA_PLURAL_IS = 'a noun in -ις: its plural in -εις is the nominative, the vocative and the accusative alike (πράξεις)';
 export const VIA_LOST_LETTER = 'a spelling of Swete\'s that lost a letter of the lemma (Λευείας for Λευείτας, the Levites in the accusative)';
 export const VIA_CONTRACTED_PARTICIPLE = 'the present participle of a verb in -ίημι in -ιών, -ιόντων, -ιοῦσα (συνιόντων: συνίημι, to understand): TAGNT and Morpheus have the verb in -ιέντ- only';
+export const VIA_NAME_WRITTEN_I = 'a name Swete writes with ι where the other books write ει (Haggai\'s Δαρίου for Δαρείου, the king Δαρεῖος, whom the form-built names Δαρίος and Δαρίας do not give)';
 export const VIA_NAME_WITH_PHI = 'a name TAGNT lists under the other name its letters spell (Ἀσάφ, the psalmist, under Ἀσά, the king): the form itself in each case of the masculine';
 export const VIA_ACCENTED_LEMMA = 'a lemma the rules write with no breathing (αριήλ) is no lemma: the common noun ἀριήλ (the altar hearth) in lower case, the name Ἀριήλ in either; the rules\' own is hidden';
 /**
@@ -2454,10 +2455,13 @@ interface FormReading {
   lemma: string;
   morphs: readonly string[] | 'name';
   via: string;
+  /** the lemma is in no lexicon (TBESG and TAGNT lack the king Δαρεῖος: the New Testament never names him), so the lexicon is not asked for it; the form must be a capital */
+  unlisted?: boolean;
 }
 const FORM_READINGS: ReadonlyMap<string, FormReading> = new Map<string, FormReading>([
   ['λευειασ', { lemma: 'Λευΐτης'.normalize('NFC'), morphs: ['N-APM'], via: VIA_LOST_LETTER }],
   ['ασαφ', { lemma: 'Ἀσάφ'.normalize('NFC'), morphs: 'name', via: VIA_NAME_WITH_PHI }],
+  ['δαριου', { lemma: 'Δαρεῖος'.normalize('NFC'), morphs: ['N-GSM'], via: VIA_NAME_WRITTEN_I, unlisted: true }],
 ]);
 
 /**
@@ -2507,9 +2511,9 @@ function missedReadings(candidates: readonly WordCandidate[], form: string, pars
       if (verb[2] === 'οντων' && !owned(lemma, 'V-PAM-3P')) out.push(beside(lemma, 'V-PAM-3P', VIA_CONTRACTED_PARTICIPLE));
     }
     const own = FORM_READINGS.get(letters);
-    if (own && (own.morphs !== 'name' || isCapital(form))) {
+    if (own && (own.morphs !== 'name' || isCapital(form)) && (!own.unlisted || isCapital(form))) {
       const morphs = own.morphs === 'name' ? formNameCandidates(own.lemma).map((n) => n.morph).filter((m) => /^N-.SM$/.test(m)) : own.morphs;
-      if (own.morphs === 'name' || (parser.lexicon.get(bareOf(own.lemma)) ?? []).some((e) => e.lemma === own.lemma)) {
+      if (own.morphs === 'name' || own.unlisted || (parser.lexicon.get(bareOf(own.lemma)) ?? []).some((e) => e.lemma === own.lemma)) {
         for (const morph of morphs) if (!owned(own.lemma, morph)) out.push(beside(own.lemma, morph, own.via));
       }
     }
