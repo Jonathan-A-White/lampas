@@ -129,12 +129,11 @@
     },
     "6": {
       "gaps": 0,
-      "model": 34,
+      "model": 33,
       "leftovers": [
         ["6:2:away", "second-word-1sa"],
         ["6:3:away", "second-word-1sa"],
         ["6:3:offering", "added-1sa"],
-        ["6:3:send", "second-word-1sa"],
         ["6:4:offering", "added-1sa"],
         ["6:5:according", "other-verse-1sa"],
         ["6:5:five", "other-verse-1sa"],

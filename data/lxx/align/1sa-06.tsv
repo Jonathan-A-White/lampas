@@ -235,6 +235,7 @@ ref	run	text	g	mark	confidence
 1sa.6:21	ok	take	15		0.80
 1sa.6:1	fix	seven months	8,9		0.80
 1sa.6:1	fix	in the country of the Philistines,	4,5,6,7		0.80
+1sa.6:3	fix	send away	3		0.80
 1sa.6:5	fix	off your land.	30,31,32		0.80
 1sa.6:7	fix	to the	18,19		0.80
 1sa.6:7	fix	them home.	27,28,29		0.80

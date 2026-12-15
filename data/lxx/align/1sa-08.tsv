@@ -149,6 +149,8 @@ ref	run	text	g	mark	confidence
 1sa.8:11	ok	he	29		0.80
 1sa.8:11	ok	manner	5		0.80
 1sa.8:11	ok	he	21		0.80
+1sa.8:11	ok	them	18		0.80
+1sa.8:11	ok	his	24		0.80
 1sa.8:11	ok	among	23		0.80
 1sa.8:11	ok	running	26		0.80
 1sa.8:12	ok	make	16		0.80
