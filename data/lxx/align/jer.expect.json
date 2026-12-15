@@ -1,0 +1,166 @@
+{
+  "reasons": {
+
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["1:4:saying", "Brenton's 'saying,' ends 1:4 where Swete's verse ends (πρὸς αὐτόν); the Greek has no word for it."],
+        ["1:5:womb", "Brenton's 'from the womb' has no Greek words in Swete's 1:5 (ἐπίσταμαί σε ... ἡγίακά σε)."],
+        ["1:6:how", "'how' of Brenton's 'I know not how to speak' has no Greek word of its own (οὐκ ἐπίσταμαι λαλεῖν)."],
+        ["1:16:own", "'own' of Brenton's 'their own hands' has no Greek word of its own (τοῖς ἔργοις τῶν χειρῶν αὐτῶν)."]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 15,
+      "leftovers": [
+        ["2:1:lord", "Brenton's 2:1 ('And he said, Thus says the Lord,') is the English of the first Greek words of Swete's 2:2 (Καὶ εἶπεν Τάδε λέγει Κύριος); the Greek verse 2:1 has no word, and a model chunk cannot point at a Greek word of another verse."],
+        ["2:1:said", "Brenton's 2:1 ('And he said, Thus says the Lord,') is the English of the first Greek words of Swete's 2:2 (Καὶ εἶπεν Τάδε λέγει Κύριος); the Greek verse 2:1 has no word, and a model chunk cannot point at a Greek word of another verse."],
+        ["2:1:says", "Brenton's 2:1 ('And he said, Thus says the Lord,') is the English of the first Greek words of Swete's 2:2 (Καὶ εἶπεν Τάδε λέγει Κύριος); the Greek verse 2:1 has no word, and a model chunk cannot point at a Greek word of another verse."],
+        ["2:3:following", "Brenton's 2:3 renders Swete's ἅγιος Ἰσραὴλ τῷ κυρίῳ, ἀρχὴ γενημάτων αὐτοῦ with the longer 'Israel was the holy people to the Lord, and the first fruits of his increase' and a leading 'in following the Holy One of Israel, says the Lord'; the words other than those paired to a Greek word have none of their own."],
+        ["2:3:holy", "Brenton's 2:3 renders Swete's ἅγιος Ἰσραὴλ τῷ κυρίῳ, ἀρχὴ γενημάτων αὐτοῦ with the longer 'Israel was the holy people to the Lord, and the first fruits of his increase' and a leading 'in following the Holy One of Israel, says the Lord'; the words other than those paired to a Greek word have none of their own."],
+        ["2:3:israel", "Brenton's 2:3 renders Swete's ἅγιος Ἰσραὴλ τῷ κυρίῳ, ἀρχὴ γενημάτων αὐτοῦ with the longer 'Israel was the holy people to the Lord, and the first fruits of his increase' and a leading 'in following the Holy One of Israel, says the Lord'; the words other than those paired to a Greek word have none of their own."],
+        ["2:3:lord", "Brenton's 2:3 renders Swete's ἅγιος Ἰσραὴλ τῷ κυρίῳ, ἀρχὴ γενημάτων αὐτοῦ with the longer 'Israel was the holy people to the Lord, and the first fruits of his increase' and a leading 'in following the Holy One of Israel, says the Lord'; the words other than those paired to a Greek word have none of their own."],
+        ["2:3:one", "Brenton's 2:3 renders Swete's ἅγιος Ἰσραὴλ τῷ κυρίῳ, ἀρχὴ γενημάτων αὐτοῦ with the longer 'Israel was the holy people to the Lord, and the first fruits of his increase' and a leading 'in following the Holy One of Israel, says the Lord'; the words other than those paired to a Greek word have none of their own."],
+        ["2:3:people", "Brenton's 2:3 renders Swete's ἅγιος Ἰσραὴλ τῷ κυρίῳ, ἀρχὴ γενημάτων αὐτοῦ with the longer 'Israel was the holy people to the Lord, and the first fruits of his increase' and a leading 'in following the Holy One of Israel, says the Lord'; the words other than those paired to a Greek word have none of their own."],
+        ["2:3:says", "Brenton's 2:3 renders Swete's ἅγιος Ἰσραὴλ τῷ κυρίῳ, ἀρχὴ γενημάτων αὐτοῦ with the longer 'Israel was the holy people to the Lord, and the first fruits of his increase' and a leading 'in following the Holy One of Israel, says the Lord'; the words other than those paired to a Greek word have none of their own."],
+        ["2:10:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["2:13:faults", "Brenton's 'faults' is the noun he supplies for the adjective πονηρά ('evil'), which the word 'evil' holds."],
+        ["2:17:brought", "Brenton's long English for 2:17 ('Has not your forsaking me brought these things upon you?') has no Greek words: Swete's 2:17 is only λέγει Κύριος ὁ θεός σου."],
+        ["2:17:forsaking", "Brenton's long English for 2:17 ('Has not your forsaking me brought these things upon you?') has no Greek words: Swete's 2:17 is only λέγει Κύριος ὁ θεός σου."],
+        ["2:17:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 8,
+      "leftovers": [
+        ["3:2:forward", "Brenton's 'look straight forward' / 'utterly defiled' spread εἰς εὐθεῖαν and ἐξεφύρθης over more English words than the Greek has; these have no Greek word of their own."],
+        ["3:2:look", "Brenton's 'look straight forward' / 'utterly defiled' spread εἰς εὐθεῖαν and ἐξεφύρθης over more English words than the Greek has; these have no Greek word of their own."],
+        ["3:2:utterly", "Brenton's 'look straight forward' / 'utterly defiled' spread εἰς εὐθεῖαν and ἐξεφύρθης over more English words than the Greek has; these have no Greek word of their own."],
+        ["3:3:stumbling", "'a stumbling block' renders πρόσκομμα; the aligner put the Greek word on 'block'."],
+        ["3:8:sins", "Brenton's 'the sins' stands for the Greek 'περὶ πάντων ὧν' ('of all which'); the Greek has no word for 'sins'."],
+        ["3:16:one", "'One' of Brenton's 'Holy One of Israel' has no Greek word of its own (Ἁγίου Ἰσραήλ)."],
+        ["3:18:north", "'north' and 'the' share one Greek word, βορρᾶ, which the aligner put on 'the'."],
+        ["3:21:one", "'One' of Brenton's 'their Holy One' has no Greek word of its own (Ἁγίου αὐτῶν)."]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 18,
+      "leftovers": [
+        ["4:1:swear", "Brenton's 4:1 ends 'and swear', the English of the first Greek words of Swete's 4:2 (καὶ ὀμόσῃ); a model chunk cannot point at a Greek word of another verse."],
+        ["4:5:together", "Brenton's 'yourselves together' renders the one passive imperative Συνάχθητε; the Greek word is paired to 'Gather'."],
+        ["4:5:yourselves", "Brenton's 'yourselves together' renders the one passive imperative Συνάχθητε; the Greek word is paired to 'Gather'."],
+        ["4:6:wares", "'your wares' has no Greek word in Swete's 4:6 (ἀναλαβόντες φεύγετε)."],
+        ["4:8:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["4:8:yourselves", "Brenton's 'yourselves' renders the reflexive sense of a Greek middle or passive verb (περιζώσασθε, Συνάχθητε, παρασκευάσασθε); it has no Greek word of its own."],
+        ["4:18:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["4:19:calls", "Brenton's 4:19 ends 'and of distress: it calls on destruction', the English of the first Greek words of Swete's 4:20 (καὶ ταλαιπωρίαν συντριμμὸν ἐπικαλεῖται), which has no English of its own; a model chunk cannot point at a Greek word of another verse."],
+        ["4:19:destruction", "Brenton's 4:19 ends 'and of distress: it calls on destruction', the English of the first Greek words of Swete's 4:20 (καὶ ταλαιπωρίαν συντριμμὸν ἐπικαλεῖται), which has no English of its own; a model chunk cannot point at a Greek word of another verse."],
+        ["4:19:distress", "Brenton's 4:19 ends 'and of distress: it calls on destruction', the English of the first Greek words of Swete's 4:20 (καὶ ταλαιπωρίαν συντριμμὸν ἐπικαλεῖται), which has no English of its own; a model chunk cannot point at a Greek word of another verse."],
+        ["4:24:saw", "Brenton repeats 'I saw' for Swete's one verb εἶδον ('I saw the mountains ... and all the hills'); the second 'saw' has no Greek word."],
+        ["4:26:utterly", "'utterly' of Brenton's 'were utterly destroyed' has no Greek word of its own (ἠφανίσθησαν)."],
+        ["4:28:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["4:31:brings", "Brenton spreads 'of her that brings forth her first child' and 'fail through weakness ... lose the strength of her hands' over more English words than Swete's πρωτοτοκούσης, ἐκλυθήσεται and παρήσει have Greek words; these have none of their own."],
+        ["4:31:child", "Brenton spreads 'of her that brings forth her first child' and 'fail through weakness ... lose the strength of her hands' over more English words than Swete's πρωτοτοκούσης, ἐκλυθήσεται and παρήσει have Greek words; these have none of their own."],
+        ["4:31:forth", "Brenton spreads 'of her that brings forth her first child' and 'fail through weakness ... lose the strength of her hands' over more English words than Swete's πρωτοτοκούσης, ἐκλυθήσεται and παρήσει have Greek words; these have none of their own."],
+        ["4:31:strength", "Brenton spreads 'of her that brings forth her first child' and 'fail through weakness ... lose the strength of her hands' over more English words than Swete's πρωτοτοκούσης, ἐκλυθήσεται and παρήσει have Greek words; these have none of their own."],
+        ["4:31:weakness", "Brenton spreads 'of her that brings forth her first child' and 'fail through weakness ... lose the strength of her hands' over more English words than Swete's πρωτοτοκούσης, ἐκλυθήσεται and παρήσει have Greek words; these have none of their own."]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 13,
+      "leftovers": [
+        ["5:1:one", "'one' of Brenton's 'any one that does' has no Greek word of its own (ποιῶν)."],
+        ["5:7:committed", "'committed' of Brenton's 'they committed adultery' has no Greek word of its own (ἐμοιχῶντο; the Greek word is on 'adultery')."],
+        ["5:12:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["5:17:devour", "Brenton's 5:17 begins 'they shall devour your harvest, and', the English of the Greek that ends Swete's 5:16 (κατέδονται τὸν θερισμὸν ὑμῶν); a model chunk cannot point at a Greek word of another verse."],
+        ["5:17:harvest", "Brenton's 5:17 begins 'they shall devour your harvest, and', the English of the Greek that ends Swete's 5:16 (κατέδονται τὸν θερισμὸν ὑμῶν); a model chunk cannot point at a Greek word of another verse."],
+        ["5:19:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["5:20:house", "Brenton's 'the house of Juda' renders ἐν τῷ Ἰούδᾳ; 'house' has no Greek word."],
+        ["5:20:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["5:21:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["5:25:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["5:25:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["5:26:men", "'men' of Brenton's 'ungodly men' is the noun he supplies after the adjective (ἀσεβεῖς)."],
+        ["5:28:rule", "'rule' of Brenton's 'transgressed the rule of judgment' has no Greek word of its own (παρέβησαν κρίσιν)."]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["6:1:flee", "'flee' of Brenton's 'to flee out of the midst of Jerusalem' has no Greek word of its own (ἐκ μέσου τῆς Ἰερουσαλήμ)."],
+        ["6:4:yourselves", "Brenton's 'yourselves' renders the reflexive sense of a Greek middle or passive verb (περιζώσασθε, Συνάχθητε, παρασκευάσασθε); it has no Greek word of its own."],
+        ["6:8:pain", "Brenton's 6:8 'with pain and the scourge' is the English of the Greek that ends Swete's 6:7 (πόνῳ καὶ μάστιγι); a model chunk cannot point at a Greek word of another verse."],
+        ["6:8:scourge", "Brenton's 6:8 'with pain and the scourge' is the English of the Greek that ends Swete's 6:7 (πόνῳ καὶ μάστιγι); a model chunk cannot point at a Greek word of another verse."],
+        ["6:11:men", "'men' of Brenton's 'young men' renders the one word νεανίσκων; the Greek word is on 'young'."],
+        ["6:17:saying", "The aligner put 'saying,' on σκοπούς, which 'watchmen' now holds; Swete's 6:17 has no word for Brenton's 'saying,'."],
+        ["6:20:offerings", "'offerings' of Brenton's 'whole burnt offerings' renders the one word ὁλοκαυτώματα, which 'burnt' holds."],
+        ["6:25:go", "'go' of Brenton's 'Go not forth' has no Greek word of its own (μὴ ἐκπορεύεσθε)."],
+        ["6:26:son", "'son' of Brenton's 'beloved son' has no Greek word of its own (ἀγαπητοῦ)."]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["7:9:adultery", "'adultery' of Brenton's 'commit adultery' has no Greek word of its own (μοιχᾶσθε; the aligner put the Greek word on 'commit')."],
+        ["7:19:provoke", "Brenton's 'provoke' repeats the verb of Swete's παροργίζουσιν; the aligner put the Greek word on 'anger'."],
+        ["7:19:provoke", "Brenton's 'provoke' repeats the verb of Swete's παροργίζουσιν; the aligner put the Greek word on 'anger'."],
+        ["7:24:heed", "'heed' of Brenton's 'gave no heed' has no Greek word of its own (οὐ προσέσχεν)."],
+        ["7:26:heed", "'heed' of Brenton's 'gave no heed' has no Greek word of its own (οὐ προσέσχεν)."],
+        ["7:27:speak", "Brenton's 7:27 ('Therefore you shall speak this word to them') is the English of the Greek that opens Swete's 7:28 (Καὶ ἐρεῖς αὐτοῖς τὸν λόγον τοῦτον); Swete's 7:27 has no Greek word."],
+        ["7:27:therefore", "Brenton's 7:27 ('Therefore you shall speak this word to them') is the English of the Greek that opens Swete's 7:28 (Καὶ ἐρεῖς αὐτοῖς τὸν λόγον τοῦτον); Swete's 7:27 has no Greek word."],
+        ["7:27:word", "Brenton's 7:27 ('Therefore you shall speak this word to them') is the English of the Greek that opens Swete's 7:28 (Καὶ ἐρεῖς αὐτοῖς τὸν λόγον τοῦτον); Swete's 7:27 has no Greek word."],
+        ["7:29:things", "Brenton's 'things' is the noun he supplies after a Greek demonstrative or adjective (ταῦτα, τοιαῦτα, τούτοις); it has no Greek word of its own."],
+        ["7:33:beasts", "'beasts' of Brenton's 'wild beasts' renders τοῖς θηρίοις, which 'wild' holds."]
+      ]
+    },
+    "8": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["8:8:used", "'used' of Brenton's 'have the scribes used a false pen' has no Greek word of its own (ἐγενήθη σχοῖνος ψευδὴς)."],
+        ["8:9:men", "'men' of Brenton's 'wise men' is the noun he supplies after the adjective (σοφοί)."],
+        ["8:14:still", "'still' of Brenton's 'sit still' has no Greek word of its own (καθήμεθα)."],
+        ["8:14:yourselves", "'still' of Brenton's 'sit still' has no Greek word of its own (καθήμεθα)."]
+      ]
+    },
+    "9": {
+      "gaps": 0,
+      "model": 13,
+      "leftovers": [
+        ["9:2:commit", "'commit' of Brenton's 'commit adultery' has no Greek word of its own (μοιχῶνται)."],
+        ["9:3:lord", "Brenton's 9:3 ends 'says the Lord', which Swete's 9:3 does not have (the Greek of 9:3 stops at οὐκ ἔγνωσαν)."],
+        ["9:3:says", "Brenton's 9:3 ends 'says the Lord', which Swete's 9:3 does not have (the Greek of 9:3 stops at οὐκ ἔγνωσαν)."],
+        ["9:6:lord", "Brenton's 9:6 ends 'says the Lord', which Swete's 9:6 does not have (the Greek of 9:6 stops at οὐκ ἤθελον εἰδέναι με)."],
+        ["9:6:says", "Brenton's 9:6 ends 'says the Lord', which Swete's 9:6 does not have (the Greek of 9:6 stops at οὐκ ἤθελον εἰδέναι με)."],
+        ["9:7:fire", "'fire' of Brenton's 'try them with fire' has no Greek word of its own (πυρώσω αὐτούς)."],
+        ["9:8:one", "'one' of Brenton's 'one speaks' has no Greek word of its own (λαλεῖ)."],
+        ["9:12:addressed", "'addressed' of Brenton's 'has the word of the mouth of the Lord addressed to him' has no Greek word of its own (πρὸς αὐτόν)."],
+        ["9:14:worship", "'worship' of Brenton's 'taught them to worship' has no Greek word of its own (ἐδίδαξαν αὐτούς)."],
+        ["9:17:women", "'women' of Brenton's 'mourning women' renders τὰς θρηνούσας; Brenton supplies the noun."],
+        ["9:23:man", "'man' of Brenton's 'the wise man' / 'the strong man' / 'the rich man' is the noun he supplies after the adjective (ὁ σοφός, ὁ ἰσχυρός, ὁ πλούσιος)."],
+        ["9:23:man", "'man' of Brenton's 'the wise man' / 'the strong man' / 'the rich man' is the noun he supplies after the adjective (ὁ σοφός, ὁ ἰσχυρός, ὁ πλούσιος)."],
+        ["9:23:man", "'man' of Brenton's 'the wise man' / 'the strong man' / 'the rich man' is the noun he supplies after the adjective (ὁ σοφός, ὁ ἰσχυρός, ὁ πλούσιος)."]
+      ]
+    },
+    "10": {
+      "gaps": 0,
+      "model": 5,
+      "leftovers": [
+        ["10:5:evil", "'evil' of Brenton's 'any evil' has no Greek word of its own (κακοποιήσωσιν)."],
+        ["10:14:gods", "'gods' of Brenton's 'false gods' has no Greek word of its own (ψευδῆ ἐχώνευσεν)."],
+        ["10:20:more", "'more' of Brenton's 'no more' (twice) has no Greek word of its own (οὐκ εἰσίν ... οὐκ ἔστιν ἔτι)."],
+        ["10:21:sheep", "'sheep' of Brenton's 'the sheep have been scattered' is the subject Brenton supplies (διεσκορπίσθησαν)."],
+        ["10:25:made", "'made' of Brenton's 'have made his pasture desolate' has no Greek word of its own (ἠρήμωσαν)."]
+      ]
+    }
+  }
+}
