@@ -29,7 +29,9 @@ Lev.6:4	1	it shall come	0		0.80
 Lev.6:4	2	pass,	-		0.80
 Lev.6:4	2	whenever	2,3		0.80
 Lev.6:4	2	he shall have sinned,	4		0.80
+Lev.6:4	3	transgressed,	6		0.80
 Lev.6:4	3	that he shall	-		0.80
+Lev.6:4	3	restore	8		0.80
 Lev.6:4	4	he has	-		0.80
 Lev.6:4	5	redress	-		0.80
 Lev.6:4	6	he has	-		0.80
@@ -38,8 +40,20 @@ Lev.6:4	8	was	-		0.80
 Lev.6:4	9	to	-		0.80
 Lev.6:4	10	lost article	26		0.80
 Lev.6:4	11	he has	-		0.80
-Lev.6:4	12	of any kind, about which he swore unjustly, he shall even restore it in full;	-		0.80
-Lev.6:4	13	he shall add to it a fifth part besides; he shall restore it to him whose it is in the day in which he happens to be convicted.	-		0.80
+Lev.6:5	1	he	-		0.80
+Lev.6:5	3	in full;	11,12		0.80
+Lev.6:5	4	shall	-		0.80
+Lev.6:5	5	it	-		0.80
+Lev.6:5	5	a	14		0.80
+Lev.6:5	6	part besides;	-		0.80
+Lev.6:5	6	he shall	-		0.80
+Lev.6:5	6	restore	-		0.80
+Lev.6:5	7	it is	-		0.80
+Lev.6:5	7	in the	-		0.80
+Lev.6:5	8	in	-		0.80
+Lev.6:5	9	he happens to be convicted.	25		0.80
+Lev.6:5	2	he shall even	-		0.80
+Lev.6:5	2	restore	9		0.80
 Lev.6:6	1	shall	-		0.80
 Lev.6:6	2	to	-		0.80
 Lev.6:6	3	for	1		0.80
@@ -324,6 +338,13 @@ Lev.6:40	3	shall belong to	9		0.80
 Lev.6:40	4	of	-		0.80
 Lev.6:40	5	an	15		0.80
 Lev.6:40	6	portion	-		0.80
+Lev.6:4	ok	plunder	10		0.80
+Lev.6:4	ok	committed,	17		0.80
+Lev.6:4	ok	entrusted	22		0.80
+Lev.6:5	ok	any	1		0.80
+Lev.6:5	ok	kind,	2		0.80
+Lev.6:5	ok	about	5		0.80
+Lev.6:5	ok	add	16		0.80
 Lev.6:6	fix	he shall bring	4		0.80
 Lev.6:6	fix	his	3		0.80
 Lev.6:6	fix	which	14,16		0.80
@@ -340,3 +361,7 @@ Lev.6:20	fix	they	-		0.80
 Lev.6:20	fix	his	7		0.80
 Lev.6:27	fix	shall have been sprinkled,	10		0.80
 Lev.6:27	fix	whoever shall have it sprinkled,	18,19,20,22		0.80
+Lev.6:5	fix	restore it to him	21,22		0.80
+Lev.6:5	fix	whose it is	19,20		0.80
+Lev.6:5	fix	in which	23		0.80
+Lev.6:5	fix	to it	17,18		0.80

@@ -23,9 +23,6 @@ const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 const plain = (t: string): string => t.normalize('NFD').replace(/[^\p{L}]/gu, '');
 // The verses the shared LXX2012 map moved (mw-u2w5klk.349.130: its 6:4 holds the Greek 4-5 and its 5-7 are the Greek 6-8; its 8:18 holds the Greek 18-19 and its 19-28 are the Greek 20-29): Lev 6:4-9 and 8:18-30 (mw-u2w5klk.349.134).
 const MOVED = /^(6:[4-9]|8:(1[89]|2\d|30))(?!\d)/;
-// Of those, only these still have English that renders a Greek word of another verse: 6:4 and 8:18 hold the English of two Greek verses, and Brenton cuts 8:20 and 8:22 a clause later than Swete.
-const OTHER_VERSE = new Set(['6:4', '8:18', '8:20', '8:22']);
-
 describe('the model pass files of Leviticus', () => {
   it('has one file a chapter, the chapters in order from 1, each with a row for a run and every row a model chunk', () => {
     expect(MODELLED.length).toBeGreaterThan(0);
@@ -53,12 +50,13 @@ describe('the model pass files of Leviticus', () => {
     }
   });
 
-  it('calls a leftover of Lev 6:4-9 or 8:18-30 another verse\'s only in 6:4, 8:18, 8:20 and 8:22', () => {
-    const wrong = Object.values(readExpect('lev')!.chapters)
-      .flatMap((c) => c.leftovers ?? [])
-      .filter(([key, why]) => MOVED.test(key) && /^other-verse/.test(why) && !OTHER_VERSE.has(key.split(':').slice(0, 2).join(':')))
-      .map(([key]) => key);
-    expect(wrong).toEqual([]);
+  // mw-u2w5klk.876: Brenton's 1:1 (tail), 1:11 (head), 2:9 (mid), 6:4 (tail), 8:18 (tail), 8:19 (tail) and 8:21 (tail) hold the English of the neighbouring Swete verse (LXX2012_SPLITS), so the sidecar's 41 leftovers
+  // under 'other-verse-lev-1-8' have their Greek and the reason is gone.
+  it("names no leftover of Leviticus whose reason says the English renders the Greek of the neighbouring verse (Brenton's 1:1, 1:11, 2:9, 6:4, 8:18, 8:19 and 8:21 stand at the Greek verse they render)", () => {
+    const expectLev = readExpect('lev')!;
+    expect(Object.keys(expectLev.reasons).filter((k) => /other-verse|previous-verse|next-verse|greek-in-the/.test(k))).toEqual([]);
+    const edge = Object.entries(expectLev.chapters).flatMap(([n, c]) => (c.leftovers ?? []).filter(([, why]) => /other-verse|previous-verse|next-verse|greek-in-the/.test(why)).map(([key]) => `${n}/${key}`));
+    expect(edge).toEqual([]);
   });
 });
 
@@ -139,6 +137,21 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
     [8, 26, 'λάγανον', 'cake'],
     [8, 28, 'ἀνήνεγκεν', 'offered'],
     [8, 30, 'στολάς', 'garments'],
+    // mw-u2w5klk.876: the English that stood a verse before or after its Greek stands at it
+    [1, 2, 'Λάλησον', 'Speak'],
+    [1, 2, 'ἐρεῖς', 'say'],
+    [1, 10, 'ἐπιθήσει', 'lay'],
+    [1, 10, 'κεφαλὴν', 'head'],
+    [1, 11, 'σφάξουσιν', 'kill'],
+    [1, 11, 'βορρᾶν', 'north'],
+    [2, 8, 'προσεγγίσας', 'approach'],
+    [2, 8, 'θυσιαστήριον', 'altar'],
+    [6, 5, 'ὤμοσεν', 'swore'],
+    [6, 5, 'πέμπτον', 'fifth'],
+    [8, 19, 'ἔσφαξεν', 'killed'],
+    [8, 19, 'προσέχεεν', 'poured'],
+    [8, 21, 'ἔπλυνεν', 'washed'],
+    [8, 23, 'ἔσφαξεν', 'killed'],
   ])('pairs the English of Leviticus %i:%i with its own Greek verse: %s is under "%s"', (chapter, n, greek, english) => {
     const verse = withModel.get(chapter)!.verses.find((v) => v.n === n)!;
     const word = verse.g.find((w) => plain(w.t) === plain(greek));
