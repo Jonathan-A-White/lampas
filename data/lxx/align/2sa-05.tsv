@@ -149,11 +149,14 @@ ref	run	text	g	mark	confidence
 2sa.5:2	ok	leader	32		0.80
 2sa.5:3	ok	them	13		0.80
 2sa.5:5	ok	months	4		0.80
+2sa.5:6	ok	for	23		0.80
 2sa.5:7	ok	hold	4		0.80
 2sa.5:9	ok	hold,	5		0.80
 2sa.5:9	ok	citadel,	19		0.80
+2sa.5:13	ok	to	16		0.80
 2sa.5:16	ok	Elidae,	3		0.80
 2sa.5:17	ok	Philistines	13		0.80
+2sa.5:17	ok	down	21		0.80
 2sa.5:18	ok	Philistines	2		0.80
 2sa.5:18	ok	assembled	5		0.80
 2sa.5:18	ok	giants.	10		0.80
@@ -161,6 +164,7 @@ ref	run	text	g	mark	confidence
 2sa.5:19	ok	Philistines	28		0.80
 2sa.5:20	ok	Philistines	10		0.80
 2sa.5:20	ok	Philistines	19		0.80
+2sa.5:22	ok	up	5		0.80
 2sa.5:22	ok	assembled	7		0.80
 2sa.5:22	ok	Giants.	12		0.80
 2sa.5:23	ok	meet	17		0.80

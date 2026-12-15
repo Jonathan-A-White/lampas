@@ -300,6 +300,7 @@ ref	run	text	g	mark	confidence
 2sa.3:14	ok	Philistines.	21		0.80
 2sa.3:16	ok	Go,	17		0.80
 2sa.3:18	ok	perform	2		0.80
+2sa.3:19	ok	in	12		0.80
 2sa.3:21	ok	go,	8		0.80
 2sa.3:21	ok	departed	38		0.80
 2sa.3:22	ok	servants	3		0.80
