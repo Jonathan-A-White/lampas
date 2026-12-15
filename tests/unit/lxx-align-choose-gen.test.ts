@@ -1252,6 +1252,25 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(39, 21, 'he gave')).toEqual(['ἔδωκεν']);
   });
 
+  // mw-u2w5klk.349.246 (found by .84): the 'I' of Genesis 37:35, 38:26, 39:15 and 39:18 sat on μου ('I lifted up my voice' had 'my' on τὴν), the shape of 37:16's
+  // 'my brethren;'. Each 'my X' is the chunk a fix row of gen-37.tsv, gen-38.tsv or gen-39.tsv gives its noun and μου (38:26's 'to' keeps τῷ); the 'I' goes with the verb after it ('I will', 'I gave', 'I lifted up', 'I lifted').
+  it("gives the 'my' of Genesis 37:35, 38:26, 39:15 and 39:18 the μου it renders, with its noun (and article); the 'I' before it no longer holds it", () => {
+    const greek = (n: number, v: number, text: string): string[] => {
+      const verse = withModel.get(n)!.verses.find((x) => x.n === v)!;
+      const chunks = verse.e.filter((c) => c.t === text);
+      expect(chunks, `${n}:${v} '${text}' is one chunk`).toHaveLength(1);
+      return chunks[0].g.map((i) => verse.g[i].t);
+    };
+    expect(greek(37, 35, 'my son')).toEqual(['τὸν', 'υἱόν', 'μου']);
+    expect(greek(38, 26, 'my son:')).toEqual(['υἱῷ', 'μου·']);
+    expect(greek(39, 15, 'my voice')).toEqual(['τὴν', 'φωνήν', 'μου']);
+    expect(greek(39, 18, 'my voice')).toEqual(['τὴν', 'φωνήν', 'μου']);
+    expect(greek(37, 35, 'I will')).toEqual(['ἤθελεν']);
+    expect(greek(38, 26, 'I gave')).toEqual(['ἔδωκα']);
+    expect(greek(39, 15, 'I lifted up')).toEqual(['ὕψωσα']);
+    expect(greek(39, 18, 'I lifted')).toEqual(['ὕψωσα']);
+  });
+
   // mw-u2w5klk.349.153: the aligner paired every English pronoun to an αὐτός by place, whatever its case and number (align.ts settlePronouns, the table pronounFits)
   it('gives no pronoun chunk of Genesis 1 to 11 an αὐτός of the wrong case or number', () => {
     const wrong = [...withModel].filter(([n]) => n <= 11).flatMap(([n, chapter]) => chapter.verses.flatMap((verse) => pronounMisfits(`${n}:${verse.n}`, verse)));
