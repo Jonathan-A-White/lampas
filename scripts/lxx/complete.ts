@@ -80,6 +80,10 @@
 //  26. the slots the listing lacked for words that do not decline (story mw-u2w5klk.807, a fold of .679, .753, .779, .781, .669, .740, .804 and .809; `gapReadings` and `numeralReadings`): a noun in the Hebrew plural -ίμ whose lemma is the form's letters
 //      (χερουβίμ) in every case, number and gender (`VIA_INDECLINABLE_SLOTS`), Αἰλὰμ mid-clause also under its capital lemma, a capital mid-clause in -εῖς as the plural of a noun in -εύς (Ἀμαζονεῖς), a name in -ας written -α (Νεεμία) in its other cases,
 //      the perfect participle in -ότα as the masculine accusative singular (εἰδότα) and the numerals of two letters or more (ιβ᾽ δώδεκα, κθ᾽ εἴκοσι, ιδ᾽ δεκατέσσαρες) with the lexicon's τεσσαράκοντα. Ὀόλιβα's vocative (.679) and ἑκκαίδεκα's A-NUI (.753) already passed on main.
+//  27. a capital name offered under its own spelling (story mw-u2w5klk.844, a fold of .829, .765, .830, .820 and .840; `gapReadings`, the one function): a `name` reading the listing made from a `rule:` reading's lemma, and an analogy's reading of a Hebrew-shaped form, are a guess
+//      (Λωτάν as Λώτ, Βαάρ as Βάαλ, Ἠρά as Ἤρ, Ἀρειά as Ἄρειος Πάγος; not Ἰσσαχάρ beside TAGNT's Ἰσαχάρ, nor Ἰωβήλ beside Ἰωβέλ); a verse's or clause's first word with a Hebrew name's ending is the name where every reading is a guess (Ἁνάν, Ἰωάν); a name in -ία or
+//      -εῖς beside a verb (Σαρουία, Ῥαφείς); a Hebrew name written in lower case elsewhere (Ἀραβά); a name TAGNT has in the nominative alone where the preposition's case fits no reading (Μακεδών after ἐκ); a capital word no rule, lexicon or Morpheus reads at
+//      all (Νάγαι, Ἁσουβέ, Σάμαν, Ῥεμέλε, Βαναία at Ezr.10:35#1) is the form as its lemma in every case of both genders (not a verb's ending: `ZERO_VERBAL_ENDING`, and at a clause's start only an ending no verb has: a Hebrew name's, -αα, -αε, -αν, -ία, -η).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1469,7 +1473,7 @@ export function completeReadings(
       guessedName = true;
     }
     // the readings a form's own shape is owed that no rule above gave (story mw-u2w5klk.787, a fold of .747, .750, .759, .760 and .763): after the junk rule, which reads the candidates as they were
-    if (parser && !guessedName) for (const g of gapReadings(candidates, form, word.ref, parser, context)) candidates.push(g);
+    if (parser && !guessedName) for (const g of gapReadings(candidates, form, word.ref, parser, context, word.notes)) candidates.push(g);
     // a name the lexicon lists under two spellings ('Μωϋσῆς, Μωσῆς') is one lemma, whichever spelling a form rule read it under (story mw-u2w5klk.543: Μωσῆν, Μωσεῖ): the lexicon's lemma
     if (parser && candidates.some((c) => c.source === 'form')) {
       const names = twoSpellingNames(parser.ntPos);
@@ -1524,6 +1528,8 @@ const EUS_ENDINGS: Endings = [
 const MEASURES_IN_EUS: ReadonlyArray<readonly [lemma: string, headed: string]> = [['χοεύς', 'χοῦς']].map(([a, b]) => [a.normalize('NFC'), b.normalize('NFC')] as const);
 /** The endings of a verb's form that no Hebrew name takes, in bare letters: the first plural's -μεθα, the middle's -ται, the perfect's -κα, the participle's -ουσα, and an aorist participle's -σα after three letters or more (Παραπορευόμεθα, Μεματαίωταί, Κέχρικά, Ἁγιάζουσα, Ἀναστάσα; not the name Ἄσα). */
 const VERBAL_ENDING = /(μεθα|ται|κα|ουσα|.{3}(ασα|ησα|υσα|ωσα|ισα))$/;
+/** The endings of a verb the rules read nothing of (an imperative in -τωσαν, -σθω, -σθε, a plural in -τε, a third plural in -σαν): a capital word with no candidate and one of them opens a quotation, it is no name (Γενηθήτωσαν, Ἰκανούσθω; story mw-u2w5klk.844). */
+const ZERO_VERBAL_ENDING = /(σαν|σθ(ω|ε|αι)|[ηεα]τε)$/;
 export const VIA_ADVERB_IN_ISTI = 'an adverb in -ιστί of a nation the lexicon names (Ἰουδαϊστί, in the language of Judah; TBESG has Ἑλληνιστί and Ἑβραϊστί): the lexicon\'s spelling, with its diaeresis and its accent on the last syllable';
 /** The adverb in -ιστί of a form that spells one, as TBESG writes it (Ἑβραϊστί): the first letter a capital with its breathing, a diaeresis on the ι of -ιστί after a vowel, the acute on the last letter; other marks off. */
 function nationAdverb(form: string): string {
@@ -1556,7 +1562,7 @@ function nationAdverb(form: string): string {
  *   - an adverb in -ιστί of a nation the lexicon names (Ἰουδαϊστί, 2Ch.32:18#5, which TBESG lacks and the rules read as nouns of a made-up lemma; Ἑλληνιστί, Ἑβραϊστί): the adverb, as TBESG spells it (`nationAdverb`), unless the listing already has it under the form's own spelling.
  * A word the junk rule took for a name (`guessedName`) is not asked: the rule's own readings are its answer.
  */
-export function gapReadings(candidates: readonly WordCandidate[], form: string, ref: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, context: CompleteContext): WordCandidate[] {
+export function gapReadings(candidates: readonly WordCandidate[], form: string, ref: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, context: CompleteContext, notes: readonly string[] = []): WordCandidate[] {
   const out: WordCandidate[] = [];
   const letters = bareOf(form);
   const has = (lemma: string, morph: string): boolean => candidates.some((c) => c.lemma === lemma && c.morph === morph) || out.some((c) => c.lemma === lemma && c.morph === morph);
@@ -1625,21 +1631,60 @@ export function gapReadings(candidates: readonly WordCandidate[], form: string, 
   };
   // a guess of the rules or Morpheus's, never a reading the lexicon or the New Testament gives or a name's own reading the listing made
   // (a `name` reading under the form's letters less a final ν is a guess at the form too: Ἀσάν, 1Ch.6:59#3, read as TAGNT's Ἀσά; not another spelling of the name, Ἰωβέλ for Ἰωβήλ, which TAGNT gives the masculine; story mw-u2w5klk.802)
-  const guess = (c: WordCandidate): boolean => c.source === 'morpheus' || c.beside === true || (!c.source && c.via?.[0]?.startsWith('rule:') === true) || (c.source === 'name' && letters === `${bareOf(c.lemma)}ν`);
+  // (an analogy's reading is a guess at a stem too where the form has a Hebrew name's ending, Ἀρειά as Ἄρειος Πάγος, Ἁγαβά as Ἄγαβος; and a `name` reading, which the listing made from a lemma another candidate gave, is the guess of that
+  // candidate: Λώτ for Λωτάν, Βάαλ for Βαάρ, Ἤρ for Ἠρά, whose `rule:` reading has the lemma. Not TAGNT's own spelling of the name, a reading with no `rule:` behind it (Ἰσαχάρ for Ἰσσαχάρ), nor the name's own letters with another accent
+  // (Ἐλεάζαρ for Ἐλεαζάρ); story mw-u2w5klk.844)
+  const ruleLemmas = new Set(candidates.filter((c) => !c.source && !c.beside && c.via?.[0]?.startsWith('rule:') === true).map((c) => c.lemma));
+  const hebrewShape = formNameLemma(form) !== undefined;
+  // (the name's own letters with another accent or another vowel for a vowel is its spelling, no other name: Ἐλεάζαρ, Ἰωβέλ for Ἰωβήλ, which TAGNT gives the masculine)
+  const vowelPattern = (s: string): string => s.replace(/[αεηιουω]/g, 'V');
+  const variantSpelling = (lemma: string): boolean => bareOf(lemma).length === letters.length && vowelPattern(bareOf(lemma)) === vowelPattern(letters);
+  const guess = (c: WordCandidate): boolean =>
+    c.source === 'morpheus' || c.beside === true || (!c.source && c.via?.[0]?.startsWith('rule:') === true)
+    || (hebrewShape && (c.analogy === true || (!c.source && c.via?.[0]?.startsWith('analogy:') === true)))
+    || (c.source === 'name' && (letters === `${bareOf(c.lemma)}ν` || (ruleLemmas.has(c.lemma) && !variantSpelling(c.lemma))));
   // (a word with a verb among its readings: Swete's capital opens a quotation's verb, Κέχρικά, Ἀναστάσα, which the junk rule above and the name rules before it read; only a form no verb's ending shapes, that Swete writes in
   // no lower case, with the readings all a guess, and a Hebrew name's by its shape where it opens a clause, and not an aorist imperative's -ες with the accent before it (Πάρες, Κάθες): Ἦχα, 1Ch.6:43#2; Ἀλεί, 1Ch.8:3#6, an acute on the last syllable no ἀλέω has; story mw-u2w5klk.803, .799)
   const verbs = candidates.filter((c) => c.morph.startsWith('V-'));
-  const besideVerbs = verbs.length > 0 && !context.lowerCase?.(form) && !VERBAL_ENDING.test(letters) && verbs.every((c) => plain(c.lemma) !== plain(form)) && !(/εσ$/.test(letters) && !LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD'))) && candidates.every(guess) && own.length === 0 && (mid ? shaped : formNameLemma(form) !== undefined);
+  // (story mw-u2w5klk.844: a name in -ία or -ιά (Σαρουία, beside σαρόω) and in -εῖς after a consonant, accented there and no aorist participle's -θείς (Ῥαφείς), is a name's shape beside guesses as a Hebrew one is; and a capital that opens a
+  // clause or stands mid-clause with a Hebrew name's ending (formNameLemma: Ἁνάν, Ἰωάν) says the name where the rules read it as another's)
+  // (the case the preposition before the word takes, when no reading fits it: Μακεδών after ἐκ, a genitive, with the nominative alone)
+  const owedCases = notes.some((n) => /no reading fits/.test(n)) ? [...(/takes the ([^;:]*?);/.exec(notes.find((n) => /no reading fits/.test(n)) ?? '')?.[1] ?? '').matchAll(/(genitive|dative|accusative)/g)].map((m) => ({ genitive: 'G', dative: 'D', accusative: 'A' })[m[1] as 'genitive']) : [];
+  const nameShaped = shaped || /ι[\u0300\u0301]?α[\u0300\u0301]?$/.test(form.normalize('NFD').toLowerCase()) || (/[^αεηιουωθ]εισ$/.test(letters) && LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD').replace(/ς$/, '')));
+  // (at a clause's start the capital says nothing: a word the rules read as the very word with another accent (ᾠδή for ᾨδὴ) or a name of the same consonants (Ἐφραίμ for Ἐφράιμ, Ἠσαῦ for Ἠσαύ) is no new name)
+  const consonants = (t: string): string => t.replace(/[αεηιουω]/g, '');
+  const knownWord = !mid && candidates.some((c) => bareOf(c.lemma) === letters || (isCapital(c.lemma) && c.morph.startsWith('N-') && consonants(bareOf(c.lemma)) === consonants(letters)));
+  const named = mid ? (verbs.length > 0 ? nameShaped : shaped) : hebrewShape && !knownWord;
+  const besideVerbs = verbs.length > 0 && !context.lowerCase?.(form) && !VERBAL_ENDING.test(letters) && verbs.every((c) => plain(c.lemma) !== plain(form)) && !(/εσ$/.test(letters) && !LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD'))) && candidates.every(guess) && own.length === 0 && named;
   if (verbs.length > 0 && !besideVerbs) return out;
   if (besideVerbs) {
     everyCase(VIA_NAME_OF_ITS_SHAPE);
     return out;
   }
-  if (mid && shaped && own.length === 0 && candidates.every(guess)) {
+  // a word no rule, lexicon or Morpheus reads at all (Νάγαι, Ἁσουβέ, Βαιθλάδεν, Σάμαν, Ῥεμέλε; story mw-u2w5klk.844): Swete writes the form in no lower case, a verb's ending does not shape it and it is no nominative in -ς (a Greek name's
+  // is read by `formNameReadings`): a name, the form as the lemma in every case of both genders, or the Greek name's own readings where the form has them (Βαναία, Ezr.10:35#1, as at 10:30#7) and no Hebrew shape
+  if (candidates.length === 0) {
+    if (context.lowerCase?.(form) || VERBAL_ENDING.test(letters) || /σ$/.test(letters) || (ZERO_VERBAL_ENDING.test(letters) && !hebrewShape)) return out;
+    // (a word that opens a clause is read only by an ending no verb has: a Hebrew name's, -αα, -αε, -αν after a consonant (Σάμαν), and a Greek name's -ία or -ιά (Βαναία, Ezr.10:35#1, the first word of its verse): the perfect participle's -υῖα excepted)
+    // (-η after a consonant too (Σέλη, 1Ch.11:39#1), but not the aorist passive's -θη nor a form that opens with a vowel, an augment's)
+    const openedByName = hebrewShape || /(αα|αε)$/.test(letters) || /[^αεηιουω]αν$/.test(letters) || (/[^υ]ια$/.test(letters) && !/ι\u0342α/.test(form.normalize('NFD'))) || (/[^αεηιουωθ]η$/.test(letters) && !/^[αεηιουω]/.test(letters));
+    if (!mid && !openedByName) return out;
+    const readings = shaped || hebrewShape ? [] : formNameReadings(form);
+    for (const n of readings) add(n.lemma, n.morph, VIA_NAME_OF_ITS_SHAPE, 'form');
+    // (not beside a Greek name's -ία, whose readings are all of the name: the same as the form's other places have, Βαναία, Ezr.10:30#7 and 10:35#1)
+    if (readings.length === 0 || !/ια$/.test(letters)) everyCase(VIA_NAME_OF_ITS_SHAPE);
+    return out;
+  }
+  if (named && own.length === 0 && candidates.every(guess)) {
     // (the common noun's lemma has no breathing, αιλάμ for Αἰλὰμ, Eze.32:24#2: its letters are the form's, story mw-u2w5klk.669)
     const common = candidates.some((c) => c.morph.startsWith('N-') && !isCapital(c.lemma) && bareOf(c.lemma) === letters);
-    if (!context.lowerCase?.(form) || common) everyCase(VIA_NAME_OF_ITS_SHAPE);
-  } else if (shaped && own.length > 0 && own.every((c) => c.source === 'form' || c.source === 'morpheus')) {
+    // (a form Swete writes in lower case too: a Hebrew name's own letters where every reading is a noun's guess and no word's: Ἀραβά, the Arabah, 2Ki.14:25#13 beside the plain ἀραβά; a quotation's opening particle or verb is not one)
+    const hebrewNouns = hebrewShape && candidates.every((c) => c.morph.startsWith('N-'));
+    if (!context.lowerCase?.(form) || common || hebrewNouns) everyCase(VIA_NAME_OF_ITS_SHAPE);
+  } else if (mid && shaped && own.length > 0 && (own.every((c) => c.source === 'form' || c.source === 'morpheus') || (owedCases.length > 0 && !own.some((c) => owedCases.includes(c.morph[2])) && own.every((c) => /^N-.S/.test(c.morph))))) {
+    // (or the only reading the New Testament shows of a name is the one case the preposition before it does not take: Μακεδών, 2Ki.23:30#9, after ἐκ; story mw-u2w5klk.844)
+    everyCase(VIA_NAME_OF_ITS_SHAPE);
+  } else if (!mid && shaped && own.length > 0 && own.every((c) => c.source === 'form' || c.source === 'morpheus')) {
     everyCase(VIA_NAME_OF_ITS_SHAPE);
   }
   if (/[αεηοω]ασ$/.test(letters) && !LAST_SYLLABLE_ACCENTED.test(form.normalize('NFD').replace(/ς$/, '')) && own.some((c) => c.morph === 'N-GSM' && c.source === 'form')) {
