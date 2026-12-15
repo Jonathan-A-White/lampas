@@ -153,8 +153,10 @@ ref	run	text	g	mark	confidence
 2sa.5:7	ok	hold	4		0.80
 2sa.5:9	ok	hold,	5		0.80
 2sa.5:9	ok	citadel,	19		0.80
+2sa.5:13	ok	to	16		0.80
 2sa.5:16	ok	Elidae,	3		0.80
 2sa.5:17	ok	Philistines	13		0.80
+2sa.5:17	ok	down	21		0.80
 2sa.5:18	ok	Philistines	2		0.80
 2sa.5:18	ok	assembled	5		0.80
 2sa.5:18	ok	giants.	10		0.80
@@ -162,6 +164,7 @@ ref	run	text	g	mark	confidence
 2sa.5:19	ok	Philistines	28		0.80
 2sa.5:20	ok	Philistines	10		0.80
 2sa.5:20	ok	Philistines	19		0.80
+2sa.5:22	ok	up	5		0.80
 2sa.5:22	ok	assembled	7		0.80
 2sa.5:22	ok	Giants.	12		0.80
 2sa.5:23	ok	meet	17		0.80
@@ -185,14 +188,11 @@ ref	run	text	g	mark	confidence
 2sa.5:11	fix	cedar wood,	9,10		0.80
 2sa.5:11	fix	carpenters,	12,13		0.80
 2sa.5:11	fix	stone-masons:	15,16		0.80
-2sa.5:13	fix	born to him.	16,17		0.80
-2sa.5:17	fix	went down	21		0.80
 2sa.5:19	fix	David enquired	1,2		0.80
 2sa.5:19	fix	will you deliver	12		0.80
 2sa.5:19	fix	my hands?	15,16,17		0.80
 2sa.5:19	fix	I will surely deliver	25,26		0.80
 2sa.5:19	fix	your hands.	30,31,32		0.80
-2sa.5:22	fix	came up	1,5		0.80
 2sa.5:23	fix	David enquired	1,2		0.80
 2sa.5:23	fix	the place of weeping.	20,21		0.80
 2sa.5:24	fix	with	-		0.80
