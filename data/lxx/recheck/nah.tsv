@@ -1,0 +1,14 @@
+ref	parsing	lemma	mark	confidence	note
+Nah.1:3#11	V-FAI-3S	ἀθῳόω		0.80	
+Nah.1:3#20	P-GSM	αὐτός		0.80	
+Nah.1:3#23	N-NSM	κονιορτός		0.80	
+Nah.1:10#13	N-NSF	καλάμη		0.80	
+Nah.1:14#17	V-FAI-1S	ἐξολεθρεύω		0.80	
+Nah.1:14#22	V-FMI-1S	τίθημι		0.80	
+Nah.1:15#23	V-AAS-3P	προστίθημι	guess	0.40	guess: the model chose outside the candidates
+Nah.2:7#7	N-NPN	βασίλειον		0.80	
+Nah.2:8#18	P-GPF	αὐτός	unsure	0.50	model: unsure
+Nah.2:13#12	P-GSM	αὐτός		0.80	
+Nah.3:6#14	N-ASN	παράδειγμα		0.80	
+Nah.3:14#1	N-ASN	ὕδωρ, ὕδατος		0.80	
+Nah.3:15#15	N-NSM	βροῦχος		0.80	
