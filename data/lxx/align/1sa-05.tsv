@@ -147,6 +147,7 @@ ref	run	text	g	mark	confidence
 1sa.5:4	ok	stump	45		0.80
 1sa.5:5	ok	threshold	15		0.80
 1sa.5:6	ok	he	19		0.80
+1sa.5:6	ok	them,	8		0.80
 1sa.5:7	ok	it	20		0.80
 1sa.5:7	ok	not	10		0.80
 1sa.5:8	ok	lords	5		0.80

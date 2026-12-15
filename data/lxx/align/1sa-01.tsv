@@ -259,7 +259,6 @@ ref	run	text	g	mark	confidence
 1sa.1:12	ok	it	14		0.80
 1sa.1:12	ok	Heli	8		0.80
 1sa.1:12	ok	marked	11		0.80
-1sa.1:13	ok	her	14		0.80
 1sa.1:14	ok	presence	16		0.80
 1sa.1:17	ok	Go	6		0.80
 1sa.1:19	ok	his	26		0.80
@@ -317,6 +316,8 @@ ref	run	text	g	mark	confidence
 1sa.1:11	fix	to you	30,31		0.80
 1sa.1:11	fix	till the	33		0.80
 1sa.1:12	fix	came to pass,	1		0.80
+1sa.1:13	fix	her lips	9,10		0.80
+1sa.1:13	fix	her voice	13,14		0.80
 1sa.1:14	fix	the servant of Heli	3,4,5		0.80
 1sa.1:14	fix	How long	6,7		0.80
 1sa.1:14	fix	to her,	2		0.80
