@@ -63,7 +63,7 @@
     },
     "4": {
       "gaps": 0,
-      "model": 8,
+      "model": 7,
       "leftovers": [
         ["4:2:many", "no-greek-word-left"],
         ["4:5:own", "supplied-word"],
@@ -71,8 +71,7 @@
         ["4:8:alone", "no-greek-word-left"],
         ["4:9:seeing", "no-greek-word-left"],
         ["4:11:alone", "no-greek-word-left"],
-        ["4:13:how", "no-greek-word-left"],
-        ["4:14:come", "no-greek-word-left"]
+        ["4:13:how", "no-greek-word-left"]
       ]
     },
     "5": {
@@ -198,13 +197,12 @@
     },
     "11": {
       "gaps": 0,
-      "model": 14,
+      "model": 13,
       "leftovers": [
         ["11:1:forth", "supplied-word"],
         ["11:3:fall", "no-greek-word-left"],
         ["11:3:fall", "no-greek-word-left"],
         ["11:3:northward", "no-greek-word-left"],
-        ["11:3:pour", "no-greek-word-left"],
         ["11:3:tree", "no-greek-word-left"],
         ["11:5:hid", "no-greek-word-left"],
         ["11:6:alike", "no-greek-word-left"],
