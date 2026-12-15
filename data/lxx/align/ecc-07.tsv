@@ -237,7 +237,11 @@ Ecc.7:30	1	have I	-		0.80
 Ecc.7:30	2	but	12		0.80
 Ecc.7:30	3	have	-		0.80
 Ecc.7:30	4	out	-		0.80
-Ecc.7:30	4	many devices.	15,16		0.80
+Ecc.7:30	5	Who	17		0.80
+Ecc.7:30	6	the	-		0.80
+Ecc.7:30	7	who	21		0.80
+Ecc.7:30	8	the	-		0.80
+Ecc.7:30	9	of a	-		0.80
 Ecc.7:1	ok	tell	25		0.80
 Ecc.7:3	ok	go	7		0.80
 Ecc.7:5	ok	mirth.	10		0.80
@@ -259,6 +263,7 @@ Ecc.7:27	ok	sinner	32		0.80
 Ecc.7:27	ok	caught	33		0.80
 Ecc.7:28	ok	account,	11		0.80
 Ecc.7:29	ok	found	13		0.80
+Ecc.7:30	ok	interpretation	23		0.80
 Ecc.7:3	fix	It is better	0		0.80
 Ecc.7:3	fix	than	5,6		0.80
 Ecc.7:3	fix	since	11		0.80
@@ -270,3 +275,4 @@ Ecc.7:18	fix	very wicked;	1,2		0.80
 Ecc.7:22	fix	Also take no heed	0,1,8,9,10		0.80
 Ecc.7:22	fix	lest	12,13		0.80
 Ecc.7:28	fix	at a time	7,8		0.80
+Ecc.7:30	fix	many devices.	15,16		0.80
