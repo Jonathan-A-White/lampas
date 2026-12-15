@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.632
+_2026-12-15_
+- Fixed: In the Septuagint view of Genesis 8, the ark resting on Ararat and the water decreasing to the tenth month now sit under the right Greek verses.
+
 ## 0.7.631
 _2026-12-15_
 - Fixed: Swiping up from the bottom of the screen to go Home no longer opens the split in the Reader; the Split button is the way.
