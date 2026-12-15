@@ -84,6 +84,8 @@
 //      (Λωτάν as Λώτ, Βαάρ as Βάαλ, Ἠρά as Ἤρ, Ἀρειά as Ἄρειος Πάγος; not Ἰσσαχάρ beside TAGNT's Ἰσαχάρ, nor Ἰωβήλ beside Ἰωβέλ); a verse's or clause's first word with a Hebrew name's ending is the name where every reading is a guess (Ἁνάν, Ἰωάν); a name in -ία or
 //      -εῖς beside a verb (Σαρουία, Ῥαφείς); a Hebrew name written in lower case elsewhere (Ἀραβά); a name TAGNT has in the nominative alone where the preposition's case fits no reading (Μακεδών after ἐκ); a capital word no rule, lexicon or Morpheus reads at
 //      all (Νάγαι, Ἁσουβέ, Σάμαν, Ῥεμέλε, Βαναία at Ezr.10:35#1) is the form as its lemma in every case of both genders (not a verb's ending: `ZERO_VERBAL_ENDING`, and at a clause's start only an ending no verb has: a Hebrew name's, -αα, -αε, -αν, -ία, -η).
+//  28. the slots a common noun was owed (story mw-u2w5klk.845, a fold of .741, .811, .821, .837 and .841; `commonNounSlots`): the accusative plural of a masculine in -ας whose lemma is its form (μανδραγόρας), the nominative of a breathed noun in -υς (ὀφρύς),
+//      λιμός in the masculine and παῖς in the feminine (`SEPTUAGINT_MASCULINE`, `SEPTUAGINT_FEMININE`), and the dative of a form with an iota subscript (μαλακίᾳ), whose other cases `junkReadings` no longer lets crowd it out of the six readings kept.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -2260,8 +2262,9 @@ const IONIC_SHIP: ReadonlyMap<string, readonly string[]> = new Map([
 export const VIA_ACCUSATIVE_PLURAL_AS = 'a masculine in -ας whose lemma is its form: the -ας of its nominative singular is also its accusative plural (μανδραγόρας, μανδύας)';
 
 /**
- * THE function for the slots of a common noun the listing left out (story mw-u2w5klk.845, a fold of .741, .811, .821, .837 and .841; the last two are `SEPTUAGINT_MASCULINE` (λιμός) and `junkReadings`' subscript rule (μαλακίᾳ), .821 παῖς
- * was fixed on main: Morpheus has its feminine). The readings to add beside the candidates, for a form in lower case, none a candidate has already:
+ * THE function for the slots of a common noun the listing left out (story mw-u2w5klk.845, a fold of .741, .811, .821, .837 and .841). Beside it, three small tables and rules of the same story: λιμός in `SEPTUAGINT_MASCULINE` (.837), παῖς in
+ * `SEPTUAGINT_FEMININE` (.821: Morpheus had the feminine of Est.2:7#4 on main; the table gives it to a form Morpheus does not read) and the iota subscript of `junkReadings` (.841: a form with one is a dative, whose reading was cut with the
+ * rules' other cases). The readings to add beside the candidates, for a form in lower case, none a candidate has already:
  *   - a noun in -υς the rules read from the whole form as a neuter and nothing else (story mw-u2w5klk.715: 1Ki.6:12#15 πέλεκυς, which TBESG's added row (G8685) heads N-N): no neuter has -υς in the nominative, a third declension's is
  *     masculine or feminine; the rules' lemma has no breathing, so a form that has one (ὀφρύς) is compared without it (story mw-u2w5klk.811);
  *   - a masculine in -ας the rules read in the singular alone, whose lemma is the form (Gen.30:15#15 μανδραγόρας, 2Sa.10:4#15 μανδύας): its -ας is the accusative plural too (story mw-u2w5klk.741); not a name's, whose plural no text has.
