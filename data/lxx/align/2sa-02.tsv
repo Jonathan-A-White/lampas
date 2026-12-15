@@ -233,15 +233,15 @@ ref	run	text	g	mark	confidence
 2sa.2:30	4	of	-		0.80
 2sa.2:30	5	people	15		0.80
 2sa.2:30	5	of David,	16		0.80
-2sa.2:30	5	nineteen	17,19		0.80
-2sa.2:30	6	Asael.	-		0.80
+2sa.2:30	5	nineteen	17,18,19		0.80
 2sa.2:31	1	servants of David	-		0.80
 2sa.2:31	2	of	-		0.80
 2sa.2:31	3	of	-		0.80
 2sa.2:31	4	of	-		0.80
 2sa.2:31	5	of	-		0.80
 2sa.2:31	6	three	-		0.80
-2sa.2:31	7	belonging to	16		0.80
+2sa.2:31	7	and	-		0.80
+2sa.2:31	8	belonging to	16		0.80
 2sa.2:32	1	they	-		0.80
 2sa.2:32	2	up	-		0.80
 2sa.2:32	3	of	10		0.80
@@ -264,7 +264,6 @@ ref	run	text	g	mark	confidence
 2sa.2:25	ok	top	15		0.80
 2sa.2:26	ok	tell	26		0.80
 2sa.2:30	ok	missing	13		0.80
-2sa.2:31	ok	and	2		0.80
 2sa.2:1	fix	it came to pass	1		0.80
 2sa.2:1	fix	David enquired	5,6		0.80
 2sa.2:1	fix	Go up.	22		0.80

@@ -241,24 +241,23 @@ ref	run	text	g	mark	confidence
 2sa.3:33	4	of	-		0.80
 2sa.3:34	1	Your	-		0.80
 2sa.3:34	2	were	-		0.80
-2sa.3:34	3	your	-		0.80
+2sa.3:34	3	and your	-		0.80
 2sa.3:34	4	were	-		0.80
 2sa.3:34	5	put	-		0.80
 2sa.3:34	6	one brought	-		0.80
 2sa.3:34	7	did fall	-		0.80
 2sa.3:34	8	children of iniquity.	16,17		0.80
-2sa.3:35	1	assembled to weep	-		0.80
-2sa.3:35	2	him. And	-		0.80
-2sa.3:35	3	the people	-		0.80
-2sa.3:35	4	to cause David to	-		0.80
-2sa.3:35	5	it	-		0.80
-2sa.3:35	6	yet	-		0.80
-2sa.3:35	7	David	14		0.80
-2sa.3:35	8	so to	16		0.80
-2sa.3:35	9	also,	22		0.80
-2sa.3:35	10	I eat	30,31,32		0.80
-2sa.3:35	11	any thing else before	-		0.80
-2sa.3:35	12	goes down.	26,27		0.80
+2sa.3:34	9	to	24		0.80
+2sa.3:34	10	for	-		0.80
+2sa.3:35	1	to cause David to	-		0.80
+2sa.3:35	2	it	-		0.80
+2sa.3:35	3	yet	-		0.80
+2sa.3:35	4	David	14		0.80
+2sa.3:35	5	so to	16		0.80
+2sa.3:35	6	also,	22		0.80
+2sa.3:35	7	I eat	30,31,32		0.80
+2sa.3:35	8	any thing else before	-		0.80
+2sa.3:35	9	goes down.	26,27		0.80
 2sa.3:36	1	took notice,	1		0.80
 2sa.3:36	2	things that	10		0.80
 2sa.3:36	3	were	-		0.80
@@ -375,10 +374,9 @@ ref	run	text	g	mark	confidence
 2sa.3:34	fix	you did fall	18		0.80
 2sa.3:34	fix	Your hands	0,1,2		0.80
 2sa.3:34	fix	one brought you not near	11,12		0.80
-2sa.3:34	fix	and your feet	5,6,7,19		0.80
-2sa.3:35	fix	for	-		0.80
+2sa.3:34	fix	and your feet	5,6,7		0.80
 2sa.3:35	fix	if	24,25		0.80
-2sa.3:35	fix	all the people came	1		0.80
+2sa.3:35	fix	all the people came	1,2,3,4		0.80
 2sa.3:35	fix	to cause David to eat bread	5,6,7,8		0.80
 2sa.3:35	fix	while it was yet day:	9,10,11		0.80
 2sa.3:35	fix	any thing else before	35,36,37		0.80

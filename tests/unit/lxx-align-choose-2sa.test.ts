@@ -47,13 +47,19 @@ describe('the model pass files of 2 Samuel', () => {
     }
   });
 
-  it("keeps the notes file's counts of the three kinds of reason in step with the sidecar", () => {
+  it("has no 'other-verse-2sa' reason left (mw-u2w5klk.877): LXX2012_SPLITS stands 2:30's 'and Asael.', 3:35's 'And all the people assembled to weep for him.' and 6:3's 'with the ark.' at the Swete verse each renders", () => {
+    const expect2Sa = readExpect('2sa')!;
+    expect(Object.keys(expect2Sa.reasons).filter((k) => /other-verse|previous-verse|next-verse|greek-in-the/.test(k))).toEqual([]);
+    const edge = Object.entries(expect2Sa.chapters).flatMap(([n, c]) => (c.leftovers ?? []).filter(([, why]) => /other-verse|previous-verse|next-verse|greek-in-the/.test(why)).map(([key]) => `${n}/${key}`));
+    expect(edge).toEqual([]);
+  });
+
+  it("keeps the notes file's counts of the two kinds of reason in step with the sidecar", () => {
     const all = Object.values(readExpect('2sa')!.chapters).flatMap((chapter) => chapter.leftovers ?? []);
     const kind = (why: string): number => all.filter(([, w]) => w === why).length;
-    expect(kind('other-verse-2sa') + kind('added-2sa') + kind('second-word-2sa'), 'every leftover has one of the three reasons').toBe(all.length);
+    expect(kind('added-2sa') + kind('second-word-2sa'), 'every leftover has one of the two reasons').toBe(all.length);
     const notes = readFileSync(join('docs', 'lxx-align', '2sa-notes.txt'), 'utf8');
     expect(notes).toContain(`The ${all.length} English content words settled as rendering no Greek word`);
-    expect(notes).toContain(`${kind('other-verse-2sa')} are English of the Greek verse beside it`);
     expect(notes).toContain(`${kind('added-2sa')} are English Brenton adds`);
     expect(notes).toContain(`${kind('second-word-2sa')} are the second word of a phrase`);
   });
