@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.630
+_2026-12-15_
+- Fixed: A few Greek words in the Old Testament that were shown with the wrong gender or person (such as Shechem, the horses of Exodus 14 and "of yourself") now show the right one.
+- Fixed: in Leviticus 1, 2, 6 and 8 a tap on some English words (such as "Speak", "north" or "killed") now opens its own Greek word instead of the neighbouring verse's.
+
 ## 0.7.629
 _2026-12-15_
 - Fixed: In four Genesis verses (37:35, 38:26, 39:15, 39:18) tapping "my" in the English now opens the Greek word for "my".

@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.630",
+    "date": "2026-12-15",
+    "story": "mw-u2w5klk.855",
+    "kind": "fixed",
+    "text": "A few Greek words in the Old Testament that were shown with the wrong gender or person (such as Shechem, the horses of Exodus 14 and \"of yourself\") now show the right one."
+  },
+  {
+    "version": "0.7.630",
+    "date": "2026-12-15",
+    "story": "mw-u2w5klk.876",
+    "kind": "fixed",
+    "text": "in Leviticus 1, 2, 6 and 8 a tap on some English words (such as \"Speak\", \"north\" or \"killed\") now opens its own Greek word instead of the neighbouring verse's."
+  },
+  {
     "version": "0.7.629",
     "date": "2026-12-15",
     "story": "mw-u2w5klk.349.246",
