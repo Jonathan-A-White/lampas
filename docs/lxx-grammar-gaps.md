@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 465,351 words of the shipped chapters, 1078 distinct parsing codes (129 of the gaps below are in no chapter of the New Testament).
 * **282 codes have a table but no cell for the form** (4,669 words), 95 have a cell in another table than the one the word sheet shows (12,556 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (119,075 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 4681 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 4663 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -454,14 +454,11 @@ None.
 
 | Lemma | Words | Example |
 | --- | ---: | --- |
-| πορεύομαι | 994 | πορευθήτω (πορεύομαι) 2sa 13:24 |
 | Σαλωμών | 314 | Σαλωμών, (Σαλωμών) 2sa 5:14 |
 | Μωυσῆς | 305 | Μωυσῆν (Μωυσῆς) Exo 2:10 |
 | Μωάβ | 163 | Μωάβ. (Μωάβ) Jer 31:1 |
 | ἐξολεθρεύω | 159 | ἐξωλέθρευσεν (ἐξολεθρεύω) Deu 31:4 |
 | Ἰωάβ | 153 | Ἰωὰβ (Ἰωάβ) 2sa 2:13 |
-| εἰσπορεύομαι | 136 | εἰσπορεύσεται (εἰσπορεύομαι) Jer 43:29 |
-| ἐκπορεύομαι | 135 | ἐκπορευόμενα (ἐκπορεύομαι) Deu 23:23 |
 | Δαυείδ | 133 | Δαυεὶδ (Δαυείδ) 1sa 16:21 |
 | Σειών | 128 | Σειών, (Σειών) 1ki 3:15 |
 | Γαλαάδ | 124 | Γαλαὰδ (Γαλαάδ) Deu 4:43 |
@@ -488,7 +485,6 @@ None.
 | Εἰού | 51 | Εἰού, (Εἰού) 1ki 19:17 |
 | Ἁμάν | 50 | Ἁμὰν (Ἁμάν) Est 1:1 |
 | Ἰωδᾶε | 50 | Ἰωδᾶε (Ἰωδᾶε) 1ki 2:34 |
-| ἐπιλανθάνομαι | 49 | ἐπελήσθη· (ἐπιλανθάνομαι) Ecc 2:16 |
 | Ἀμαλήκ | 48 | Ἀμαλήκ· (Ἀμαλήκ) Gen 36:16 |
 | Μειχαίας | 47 | Μειχαίας. (Μειχαίας) Jdg 17:1 |
 | Καάθ | 46 | Καὰθ (Καάθ) Gen 46:11 |
@@ -508,14 +504,12 @@ None.
 | Ἁδέρ | 37 | Ἁδὲρ (Ἁδέρ) 1ki 11:14 |
 | Βασάν | 37 | Βασάν· (Βασάν) Deu 3:4 |
 | Σηείρ | 37 | Σηείρ. (Σηείρ) Gen 33:14 |
-| διαπορεύομαι | 35 | διαπορεύεσθαι (διαπορεύομαι) Isa 11:15 |
 | Ἠλεί | 35 | Ἠλεὶ (Ἠλεί) 1sa 1:3 |
 | Ἰεβουσαῖος | 35 | Ἰεβουσαῖον (Ἰεβουσαῖος) 1ch 11:6 |
 | Σηών | 35 | Σηὼν (Σηών) 1ki 4:18 |
 | Ἀζαρίας | 34 | Ἀζαρίας (Ἀζαρίας) 2ki 14:29 |
 | διασκεδάζω | 34 | διεσκέδασεν. (διασκεδάζω) Gen 17:14 |
 | Ἑσεβών | 34 | Ἑσεβὼν (Ἑσεβών) Deu 1:4 |
-| προπορεύομαι | 34 | προπορεύσεται, (προπορεύομαι) Psa 84:14 |
 | Χειράμ | 34 | Χειρὰμ (Χειράμ) 2sa 5:11 |
 | Ἀσάφ | 33 | Ἀσὰφ (Ἀσάφ) 1ch 6:39 |
 | Βηρσάβεε | 33 | Βηρσάβεε. (Βηρσάβεε) 1sa 8:2 |
@@ -540,7 +534,6 @@ None.
 | Λεία | 26 | Λείᾳ (Λεία) Gen 29:24 |
 | ἀείδω | 25 | ᾖσεν (ἀείδω) Num 21:17 |
 | Βαασά | 25 | Βαασὰ (Βαασά) 1ki 15:17 |
-| διανοέομαι | 25 | διανοεῖσθαι (διανοέομαι) 2ch 2:14 |
 | Ἐλιάβ | 25 | Ἐλιὰβ (Ἐλιάβ) Exo 36:1 |
 | Λαχείς | 25 | Λαχείς· (Λαχείς) Jos 10:33 |
 | Φερεζαῖος | 25 | Φερεζαῖος (Φερεζαῖος) Jos 24:11 |
@@ -604,8 +597,15 @@ None.
 | Νήρ | 16 | Νὴρ (Νήρ) 1sa 14:51 |
 | Ὀζειήλ | 16 | Ὀζειήλ· (Ὀζειήλ) Exo 6:18 |
 | Ῥαγουήλ | 16 | Ῥαγουὴλ (Ῥαγουήλ) Gen 25:3 |
+| Σειβά | 16 | Σειβά, (Σειβά) 2sa 9:2 |
+| Σοκχώθ | 16 | Σοκχὼθ (Σοκχώθ) 1ki 21:16 |
+| Ἀδάρ | 15 | Ἀδάρ, (Ἀδάρ) Est 2:16 |
+| Αἰθιοπία | 15 | Αἰθιοπίᾳ, (Αἰθιοπία) Eze 30:4 |
+| ἀρνός | 15 | ἄρνα (ἀρνός) Exo 23:19 |
+| Ἀσκάλων | 15 | Ἀσκάλων (Ἀσκάλων) Zep 2:4 |
+| Βαβυλώνιος | 15 | Βαβυλωνίαν (Βαβυλώνιος) Isa 14:23 |
 
-…and 4531 more.
+…and 4513 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 

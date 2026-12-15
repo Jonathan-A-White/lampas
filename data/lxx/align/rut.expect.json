@@ -28,7 +28,6 @@
         ["1:7 they went @16", "read"],
         ["1:8 you⌃ have dealt @20", "read"],
         ["1:14 again; @7", "read"],
-        ["1:16 go, @17", "read"],
         ["1:16 will go, @18", "read"],
         ["1:22 came @16", "read"]
       ]
@@ -43,9 +42,7 @@
       "placePairs": [
         ["2:1 Booz. @20", "read"],
         ["2:1 friend @3", "read"],
-        ["2:2 Go, @27", "read"],
         ["2:2 I will glean @12", "read"],
-        ["2:2 go @7", "read"],
         ["2:3 Booz, @17", "read"],
         ["2:3 land @16", "read"],
         ["2:3 she went; @1", "read"],

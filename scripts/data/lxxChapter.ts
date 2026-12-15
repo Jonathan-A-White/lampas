@@ -220,18 +220,28 @@ export function aloneNote(code: string, refs: readonly string[]): string {
   return `${code}: Verses with nothing to join in the English view (no English, and no verse before them with English; the Greek is drawn alone): ${refs.join(', ')}`;
 }
 
-/** The Greek verses of the chapters (verses in order) with no English chunk, split: those with a verse before them that has English, which the English view folds into its row (`joined`), and those with none (`alone`). */
-export function noEnglishSplit(chapters: ReadonlyArray<{ chapter: number; verses: ReadonlyArray<{ n: number; e: readonly unknown[] }> }>, code: string): { joined: string[]; alone: string[] } {
+/** The log line naming the verse numbers Swete's text has with no Greek word under them, where Brenton has no verse either: there is no Greek and no English in them to draw (Lam 3:29, mw-u2w5klk.862). */
+export function emptyVersesNote(code: string, refs: readonly string[]): string {
+  return `${code}: Verse numbers Swete's text has with no Greek word under them, and Brenton has no English for (nothing to draw; they are not Greek verses with no English): ${refs.join(', ')}`;
+}
+
+/**
+ * The Greek verses of the chapters (verses in order) with no English chunk, split: those with a verse before them that has English, which the English view folds into its row (`joined`),
+ * those with none (`alone`), and those with no Greek word either (`empty`: a verse number Swete's file has with nothing under it; a verse given without `g` has words).
+ */
+export function noEnglishSplit(chapters: ReadonlyArray<{ chapter: number; verses: ReadonlyArray<{ n: number; e: readonly unknown[]; g?: readonly unknown[] }> }>, code: string): { joined: string[]; alone: string[]; empty: string[] } {
   const joined: string[] = [];
   const alone: string[] = [];
+  const empty: string[] = [];
   for (const chapter of chapters) {
     let open = false;
     for (const v of chapter.verses) {
       if (v.e.length > 0) open = true;
+      else if (v.g?.length === 0) empty.push(refOf(code, chapter.chapter, v.n));
       else (open ? joined : alone).push(refOf(code, chapter.chapter, v.n));
     }
   }
-  return { joined, alone };
+  return { joined, alone, empty };
 }
 
 /** The segments of one Greek verse as one chunk: their texts joined by a space, the supplied positions moved on by the words before. */
@@ -335,6 +345,8 @@ export interface BuiltLxxBook {
   noEnglish: string[];
   /** the Greek verses of the shipped chapters with no English and no verse before them with English: nothing to join in the English view */
   alone: string[];
+  /** the verse numbers of the shipped chapters that Swete's file has with no Greek word and that no Brenton verse stands at: no Greek and no English to draw (mw-u2w5klk.862) */
+  empty: string[];
 }
 
 /**
@@ -463,7 +475,8 @@ export function buildLxxBook(src: LxxBookSource, maps: TvtmsMaps, counts?: Lampa
   const split = noEnglishSplit(built.map((b) => b.chapter), usfm);
   const noEnglish = split.joined.filter((ref) => without.has(ref));
   const alone = split.alone.filter((ref) => without.has(ref));
-  return { chapters: built, info, lemmas: [...lemmas], unplaced, noEnglish, alone };
+  const empty = split.empty.filter((ref) => without.has(ref));
+  return { chapters: built, info, lemmas: [...lemmas], unplaced, noEnglish, alone, empty };
 }
 
 /** The verses Swete's versification numbers that have no word under them in the word file, by book code (lower case): `Gen.31:51`, in the form of a SweteWord's `verse` (mw-u2w5klk.282). */

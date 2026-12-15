@@ -13,7 +13,7 @@ import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import type { Chapter } from '../../src/data/chapter';
 import { syntheticGenesis } from '../support/lxx-genesis';
 import { greekChapterOf, type LxxIndex as AppLxxIndex } from '../../src/data/lxxChapter';
-import { LEXICON_FILE, buildLxx, lexiconEntry, writeLxx, type LxxIndex, type LxxInput, type LxxLexiconEntry } from '../../scripts/data-build-lxx';
+import { LEXICON_FILE, buildLxx, lexiconEntry, shippedEntry, writeLxx, type LxxIndex, type LxxInput, type LxxLexiconEntry } from '../../scripts/data-build-lxx';
 import { GUESS_BELOW, layerKey, parseAnnotations, parseTranslit, sweteBooks } from '../../scripts/data/lxxChapter';
 import { ANNOTATION_HEADER } from '../../scripts/lxx/release';
 
@@ -245,6 +245,19 @@ describe('the index and the lexicon', () => {
     expect(lexicon['ἀρχή']).toMatchObject({ g: 'beginning', s: 'G746' });
     expect(lexicon['ἀρχή'].d).not.toBe('');
     expect(lexicon['λόγος'].g).not.toBe('');
+  });
+
+  it("looks a deponent lemma up by the active verb TBESG heads its Strong's number with (πορεύομαι, G4198, is πορεύω there), and prefers its own entry", () => {
+    const table = new Map<string, LxxLexiconEntry>([
+      ['πορεύω', { g: 'to travel', d: 'to travel', s: 'G4198' }],
+      ['ἔρχομαι', { g: 'to come', d: 'to come', s: 'G2064' }],
+      ['ἔρχω', { g: 'wrong', d: 'wrong', s: 'G9999' }],
+    ]);
+    expect(shippedEntry(table, 'πορεύομαι')?.s).toBe('G4198');
+    expect(shippedEntry(table, 'ἔρχομαι')?.g).toBe('to come');
+    expect(shippedEntry(table, 'ξξξομαι')).toBeUndefined();
+    // the aligner's gloss is unchanged, so no book's model rows move
+    expect(lexiconEntry(table, 'πορεύομαι')).toBeUndefined();
   });
 
   it("looks a lemma of several forms up by each form, and gives one TBESG lacks an empty entry, named", () => {
