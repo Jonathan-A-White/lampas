@@ -26,8 +26,7 @@ import { useSplit } from './reader/split/useSplit';
 import { closeSplit, keepSplitLink, noteDockVerse, openSplitWithMap, openSplitWithText, openSplitWithTimeline, partDock, takeVerseBeside, useDockDoorOpens, useDockHold, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
 import { useHandAtOnce } from './settings/hand';
 import { DockDoor } from './reader/split/DockDoor';
-import { DockPullHint } from './reader/split/DockPullHint';
-import { useDockPull } from './reader/split/useDockPull';
+import { DockBackHint } from './reader/split/DockBackHint';
 import { TextDock } from './reader/split/TextDock';
 import { SplitChooser } from './reader/split/SplitChooser';
 import { useDockedText } from './reader/split/useDockedText';
@@ -742,9 +741,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     else setChoosing(true);
   };
   const dockDoor = <DockDoor open={splitOn} hand={hand} covered={sheetOpen} onPress={pressDoor} />;
-  // A pull up on the chapter line does what a tap on the button does (mw-fnvjof.17.417): only while the dock is shut, stands under the passage (not at the side) and no sheet is open
-  const dockPull = useDockPull(pressDoor, !splitOn && split.axis === 'column' && !sheetOpen);
-  // The first time he closes the dock a Tip says the line can be pulled up: drawn from the close until the dock is open again (adjusting state while rendering), once (HintCard `once`)
+  // The first time he closes the dock a Tip names the Split button that brings it back: drawn from the close until the dock is open again (adjusting state while rendering), once (HintCard `once`)
   const [dockWasOpen, setDockWasOpen] = useState(splitOn);
   const [dockClosed, setDockClosed] = useState(false);
   if (splitOn !== dockWasOpen) {
@@ -841,7 +838,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
       <ReadingBar reading={reading} />
       {kept && plan && (reading.status === 'idle' || reading.answer !== null) && viewUnit === undefined ? <ResumeOffer kept={kept} onResume={resumeKept} onStart={fromTheStart} onForget={forgetKept} /> : null}
       {chapter && !failed ? <ImmersiveHint enabled={immersive} away={away} mode={paging ? 'pages' : 'scroll'} /> : null}
-      {dockClosed && !splitOn ? <DockPullHint /> : null}
+      {dockClosed && !splitOn ? <DockBackHint /> : null}
       <div ref={boxRef} data-reader-box className={split.open ? `flex min-h-0 min-w-0 flex-1 ${split.axis === 'column' ? 'flex-col' : 'flex-row'}` : 'contents'}>
       <main ref={mainRef} inert={viewUnit !== undefined} data-reader data-view={view} data-weave={weave} data-layout={layout} data-headings={headings} data-read-span={readSpan} data-immersive={immersive ? 'on' : 'off'} data-paging={paging ? 'pages' : 'scroll'} data-place-below={percentLine && away ? '' : undefined} className="screen min-h-0 min-w-0 flex-1 touch-pan-y px-1 pt-2">
         <div ref={inner} data-reader-text data-pages={paging ? '' : undefined}>
@@ -959,11 +956,11 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         </Dock>
       ) : null}
       </div>
-      {placeDrawn && paging ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} pull={dockPull} /> : null}
+      {placeDrawn && paging ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} /> : null}
       {/* Scroll: the one line is at the foot in every mode (mw-5r3p30.1247, his words: "I should see the chapter at the bottom regardless of whether it's immersive or not"): the Immersive reader
           Off or On, the bars up or away, the split open or not (mw-5r3p30.1028 had it Off always, and On only with the bars away). It is one row that stays where it is as the bars come and go,
           so the text's box is never a row taller or shorter for a moment (mw-5r3p30.472), and a spec finds one line, not two sliding past each other. */}
-      {placeDrawn && !paging ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} pull={dockPull} /> : null}
+      {placeDrawn && !paging ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} /> : null}
       <BarSlot level={1} inset />
       {chapter && !failed && !viewUnit ? <LicenceTip /> : null}
       {ai && talkScope && talkAbout !== undefined ? (

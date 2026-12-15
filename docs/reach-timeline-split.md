@@ -17,7 +17,7 @@ The answers in short:
 1. **Timeline at Map and Split's level.** `Timeline` becomes a word of the Verse view's line beside `Maps · N` and `Split`, and the three move up the line to where they are seen
    without a scroll. That is the least. The real lift is the next answer, which puts all three one move from the text.
 2. **The elegant way in.** The dock already goes away downward: he drags its row down into the foot of the screen. So it comes back from there. The chapter line at the foot gains
-   one quiet button, `Split`, and a pull up on that line: either brings the dock back with what it held (his timeline), in every state of the Reader, the Immersive reader with its bars
+   one quiet button, `Split`: it brings the dock back with what it held (his timeline), in every state of the Reader, the Immersive reader with its bars
    away included. The first time, it asks what to put beside the text.
 3. **Should Split be in Tools?** No. Tools is the shelf of things that have a screen of their own and take the Reader's place; the split is the Reader. But he looked for it under the
    three lines, so the Menu gets a row of its own, `Split`, above `Tools`.
@@ -28,7 +28,6 @@ The answers in short:
 - [Timeline at Map and Split's level](#timeline-at-map-and-splits-level)
 - [The way in: the dock's door at the foot](#the-way-in-the-docks-door-at-the-foot)
 - [The gesture](#the-gesture)
-- [Should Split be in Tools?](#should-split-be-in-tools)
 - [States](#states)
 - [Not done](#not-done)
 - [Decisions](#decisions)
@@ -42,7 +41,7 @@ The answers in short:
 - [Build stories](#build-stories)
   - [Story 1: Timeline is a word of the Verse view's line, beside Maps and Split](#story-1-timeline-is-a-word-of-the-verse-views-line-beside-maps-and-split)
   - [Story 2: The dock's door on the chapter line: Split at the Reader's foot brings the dock back as it was](#story-2-the-docks-door-on-the-chapter-line-split-at-the-readers-foot-brings-the-dock-back-as-it-was)
-  - [Story 3: A pull up on the chapter line raises the dock](#story-3-a-pull-up-on-the-chapter-line-raises-the-dock)
+  - [Story 3: A pull on the chapter line raises the dock (taken out)](#story-3-a-pull-on-the-chapter-line-raises-the-dock-taken-out)
   - [Story 4: A docked map's name opens the chooser](#story-4-a-docked-maps-name-opens-the-chooser)
   - [Story 5: Split is a row of the Reader's Menu](#story-5-split-is-a-row-of-the-readers-menu)
 - [How this was measured and drawn](#how-this-was-measured-and-drawn)
@@ -106,7 +105,7 @@ plain reading of "at least". Option 2's `Timeline` and `Maps` rows are left out:
 
 | After the build stories | From the Reader | Moves |
 | --- | --- | --- |
-| The timeline (or whatever the dock held) | the `Split` button on the chapter line, or a pull up on that line | 1 |
+| The timeline (or whatever the dock held) | the `Split` button on the chapter line | 1 |
 | The timeline at a verse | the verse's number, `Timeline` | 2 |
 | A map | the verse's number, `Maps · N`, a map's row | 3, no scroll |
 | Something else beside the text | the dock's name `▾`, a row (a map's name too) | 2 from an open dock |
@@ -137,7 +136,7 @@ At rest (the bars up; with the bars away the header, the chips and the `?` are g
 +----------------------------+
 ```
 
-After a tap on `[=]`, or a pull up on the line:
+After a tap on `[=]`:
 
 ```
 +----------------------------+
@@ -165,7 +164,6 @@ The foot row itself, 22 px tall and 390 px wide:
  edge    tap: the     tap: the
  kept    chapter.     dock, up
  clear   hold: copy   or down
-  <-- pull up: the dock -->
 ```
 
 | The same, drawn over the real build | Picture |
@@ -197,83 +195,45 @@ chapter line itself is; decision D5 gives the other way.
 
 ## The gesture
 
-**One gesture fits: a pull up on the chapter line.** Up from the row at the foot, at least 60 px, more up than across, done within 600 ms: the dock opens as the button opens it. It is the
-app's own measure of a swipe (`SWIPE_MIN_PX`, `SWIPE_MAX_MS` in `src/ui/swipeAway.ts`), the one the chapter swipe and the swipe that puts the `Resume` bar away already use. It is the reverse
-of the move that closes the dock, on the row the dock went into, so there is nothing to remember: what was pushed down there is pulled up from there. The button is its twin, so the pull is
-never the only way (docs/accessibility.md 'Gesture-only actions').
+**None.** This design first had an upward pull on the chapter line (up from the row at the foot, 60 px in 600 ms, more up than across) as the button's twin, built as mw-fnvjof.17.417. It was taken out
+(mw-fnvjof.17.446, his word of 2026-12-14): on Android with gesture navigation, a swipe up from the bottom edge to reach Home or Recents starts on that row and raised the dock. The `Split`
+button is the way, and a tap on it is never confused with a phone gesture. The row has its normal touch behaviour again (it no longer takes `touch-action: none`). What stays:
+`isSwipeUp` in `src/ui/swipeAway.ts`, which the swipe that puts the `Resume` bar away uses (that bar is under the header, not at the foot), and the drag that closes the dock, on the dock's own handle row.
 
-What it meets:
+A different motion would have to start where Android's does not and mean something no other swipe means; none was found that is plainly better than a button, so there is none.
 
-| What is already there | Its gesture | Does the pull collide? |
+What the foot row meets now:
+
+| What is already there | Its gesture | Anything to collide with? |
 | --- | --- | --- |
-| The chapter swipe, Scroll (`src/reader/useChapterSwipe.ts`) | left or right on the text, 60 px in 600 ms, more across than down | No. It listens on the text's box; the pull starts on the foot row, outside that box, and must be more up than across. |
-| Turning a page, Turn pages (`src/reader/usePages.ts`) | a swipe across the text; a tap on its outer thirds | No. The same box; the button's box and the pull stay on the foot row and take no pixel of it. |
-| The text's own scroll | a drag up or down in the text's box | No. A drag that starts in the text scrolls the text and never raises the dock; the foot row is not part of the scroll box and takes `touch-action: none`. A finger that lands a little high scrolls, which harms nothing. |
-| Choosing text, and the hold | a hold of 500 ms: on a word it says it, on the chapter line it copies the chapter (`src/ui/longPress.ts`) | No. The chapter line cannot be selected (`user-select: none`), and a hold gives up once the finger has moved 10 px (`LONG_PRESS_SLOP_PX`); a pull is moving by then. A tap on the line still opens the chapter. |
-| The two-finger tap (`src/immersive.ts`, `src/tutor/doorHidden.ts`) | in the Reader's text it puts the bars away and brings them back; elsewhere it puts the `?` away | No. The pull is one finger, and a second finger landing ends it. The two-finger tap listens on the text's box. |
-| The three-finger tap (`src/handsFree/HandsFreeGate.tsx`) | Hands-free on or off | No, for the same reason. |
-| The phone's Back, and Android's back swipe | Back closes a sheet or the Verse view; Android reads a swipe in from either side edge | No. The dock is not a Back step and stays so (reader-split.md D3): Back never opens or closes it. The pull does not start within 24 px of a side edge (`EDGE_PX`), as the chapter swipe does not. |
-| The dock's own row (`src/reader/split/useSplit.ts`) | a drag sizes the dock; 80 px past its smallest closes it | No. With the dock open the pull does nothing; the row is the dock's handle then. |
-| The `Resume` bar (`src/ui/swipeAway.ts`) | a swipe up on the bar, under the header, puts it away | No. Another row, at the top. The sense agrees: a thing goes the way it is pushed. |
-| **Android's swipe up from the bottom edge** | Home; in full screen it shows the phone's own bars | **Yes, at the very edge.** See below. |
-
-**The one real neighbour is the phone's own edge.** `src/immersive.ts` says it: "No gesture from a screen's edge: Android's gesture navigation owns the edges." The pull is not from the edge,
-it is from a row, but that row can be the last 22 px of glass. Where it stands, by case:
-
-- The installed app with the three-button bar (his phone, bars up): the row stands on the 48 px floor, well above the edge. The pull is the app's.
-- A browser tab: the phone's bar is outside the page. The pull is the app's.
-- Full screen, which the Immersive reader asks for (his picture): the row is the bottom edge of the glass. A pull that starts in the lowest few millimetres may be read by Android as its own:
-  it shows its bars for a moment, or goes Home. Nothing in the app breaks, and nothing is lost, but the pull may not land.
-
-So the pull is an extra, and the button is the sure way: a tap at the edge is always the app's. How often the pull lands in full screen cannot be learned from Chromium on a desk; it is
-tried on his phone when the story lands (its HOW TO CHECK IT says how). If it lands poorly there, the pull stays for the other cases and nothing else changes.
-
-**Gestures weighed and left out:**
-
-- A swipe up from the very bottom edge, or in from a side: the phone's own.
-- Two fingers dragged up in the text: it needs the second hand, sits beside the two-finger tap, and is TalkBack's scroll.
-- A hold on the chapter line: it copies the chapter already.
-- A double tap: Lampas has none anywhere, and the tap guard drops a second quick tap.
-- A swipe across the foot row to change what the dock holds: a riddle, and the row's ends are the back swipe's.
-- A pull past the end of the chapter: it would work only at the last verse.
-- A drag up anywhere in the text with Turn pages (where up and down are free): one gesture must mean one thing in Scroll and Turn pages alike.
-
-## Should Split be in Tools?
-
-**No.** Every row of Tools (`Your Logos library`, `Verse lists`, `Memorize`, `Paradigms`, `Words`, `Review`) opens a screen of its own that takes the Reader's place, and Back returns to
-Tools (`src/tools.ts`). Its own line says "What you use on the Bible, beside the Bible itself". The split is not such a place. It is the Reader, in two parts: it needs the open chapter, it
-is chosen, sized and closed where he reads, and a `Split` row in Tools would have to send him back out of Tools to the screen he came from before it could do anything. From the Reader that
-is `Menu`, `Tools`, `Split`, then the sheet: four taps to where one will do.
-
-**But the place he looked should hold a door.** He asked because the three lines are where he goes for such things. So the Menu itself, which today reads `Tools`, `Settings`, gains a first
-row `Split`: it closes the menu and opens `Beside Isaiah 8` over the Reader (menu.png). The Menu holds what the Reader can do and where it can go; Tools stays the shelf.
-
-The Verse view's line of doors is called Tools only to a screen reader (its `aria-label`); `Split` stays on it, since a split asked for at a verse opens at that verse.
-
-A timeline with a screen of its own, to roam with no chapter open, would be a true Tools row. Nobody has asked for it and it is not proposed here.
+| Android's swipe up from the bottom edge | Home; in full screen it shows the phone's own bars | The row does not answer it any more: nothing on the row reads a swipe up. |
+| The chapter swipe, Scroll (`src/reader/useChapterSwipe.ts`) | left or right on the text, 60 px in 600 ms, more across than down | No. It listens on the text's box. |
+| Turning a page, Turn pages (`src/reader/usePages.ts`) | a swipe across the text; a tap on its outer thirds | No. The button's box takes no pixel of the text's. |
+| Choosing text, and the hold | a hold of 500 ms: on the chapter line it copies the chapter (`src/ui/longPress.ts`) | No. A tap on the line still opens the chapter. |
+| The phone's Back, and Android's back swipe | Back closes a sheet or the Verse view | No. The dock is not a Back step and stays so (reader-split.md D3). |
 
 ## States
 
 The foot row and the door in every state of the Reader. "Held" is what the settings keep after the dock is closed.
 
-| State | The foot row | A tap on `Split` | A pull up |
-| --- | --- | --- | --- |
-| Nothing ever docked | the line, the button at rest | the sheet `Beside <chapter>` | the same sheet |
-| Closed, the timeline held | the same | the dock, with the timeline at the chapter's time | the same |
-| Closed, a text held | the same | the dock, with the text at the passage's top verse | the same |
-| Closed, a map held | the same | the dock, with his map if the chapter has it, else the chapter's first | the same |
-| Closed, a held thing the chapter lacks | the same | the dock, its row saying so (`No Septuagint for Romans`, `No map for Genesis 15`, `No dates for 3 John`); its name opens the sheet | the same |
-| Open | the line, the button pressed | the dock closes; the passage's top verse stays | nothing |
-| Open, the row dragged past its smallest | as today: `Let go to close` | (a finger is down) | nothing |
-| Immersive reader, bars away | the same row; no header, chips or `?` | as above; the bars stay away | as above |
-| Turn pages | the same row, the line reading `Page 2 of 8` | as above; the page is laid out again in the shorter box, as when the dock opens today | as above |
-| A chapter being read aloud | the row above the speaking bar | as above | as above |
-| Hand: Left | the button at the left end | as above | as above |
-| Sideways or wide (the dock stands at the side) | the same row | the dock opens at the side | nothing: there is no down to reverse |
-| The Verse view over the Reader | not drawn (as today) | the view's own `Timeline`, `Maps · N`, `Split` | none |
-| A sheet open (a word, the Talk sheet, the chooser) | under the sheet, inert | none | none |
-| The chapter loading or failed | not drawn (as today) | none | none |
-| No licence | as any other: the split and the timeline ask for none | as above | as above |
+| State | The foot row | A tap on `Split` |
+| --- | --- | --- |
+| Nothing ever docked | the line, the button at rest | the sheet `Beside <chapter>` |
+| Closed, the timeline held | the same | the dock, with the timeline at the chapter's time |
+| Closed, a text held | the same | the dock, with the text at the passage's top verse |
+| Closed, a map held | the same | the dock, with his map if the chapter has it, else the chapter's first |
+| Closed, a held thing the chapter lacks | the same | the dock, its row saying so (`No Septuagint for Romans`, `No map for Genesis 15`, `No dates for 3 John`); its name opens the sheet |
+| Open | the line, the button pressed | the dock closes; the passage's top verse stays |
+| Open, the row dragged past its smallest | as today: `Let go to close` | (a finger is down) |
+| Immersive reader, bars away | the same row; no header, chips or `?` | as above; the bars stay away |
+| Turn pages | the same row, the line reading `Page 2 of 8` | as above; the page is laid out again in the shorter box, as when the dock opens today |
+| A chapter being read aloud | the row above the speaking bar | as above |
+| Hand: Left | the button at the left end | as above |
+| Sideways or wide (the dock stands at the side) | the same row | the dock opens at the side |
+| The Verse view over the Reader | not drawn (as today) | the view's own `Timeline`, `Maps · N`, `Split` |
+| A sheet open (a word, the Talk sheet, the chooser) | under the sheet, inert | none |
+| The chapter loading or failed | not drawn (as today) | none |
+| No licence | as any other: the split and the timeline ask for none | as above |
 
 ## Not done
 
@@ -285,7 +245,7 @@ The foot row and the door in every state of the Reader. "Held" is what the setti
 - No `Timeline` and `Maps` rows in the Menu, because the door at the foot and the sheet already lead there.
 - No new setting, because the door reads what the split already keeps.
 - No change to what the chapter line's tap and hold do: a tap opens the chapter, a hold copies it.
-- No dock that follows the finger as it is pulled up, in the first build (decision D6).
+- No swipe on the chapter line (taken out, mw-fnvjof.17.446), and so no dock that follows a finger pulled up (decision D6).
 - No words on the button (`Timeline`, `Split`), because the foot is one quiet line and his rule of 2026-11-03 took the doors out of the chapter's foot; a picture as dim as the line is the least that can be seen.
 - Not his picture's other fault, the timeline's names cut at the dock's edge: that is mw-fnvjof.17.317.17.
 
@@ -295,7 +255,7 @@ Each with the recommended answer; the Governor's to change.
 
 ### D1 Where the way in stands
 
-- A: On the chapter line at the foot, a button and a pull up.
+- A: On the chapter line at the foot, a button (it had a pull up too, taken out by mw-fnvjof.17.446).
 - B: In the Menu only (`Timeline`, `Split`, `Maps` rows).
 - C: A chip in the chips row.
 - Recommended: A. It is the only one of the three that is there with the bars away.
@@ -370,18 +330,9 @@ Size M. Files: `src/reader/split/DockDoor.tsx` (new), `src/PlaceLine.tsx`, `src/
 9. A scenario in `features/timeline-dock.feature` holds: closed with the timeline held, the door brings it back (`npm run test:bdd`).
 10. The gate passes. The closing comment's HOW TO CHECK IT asks him to open and close the timeline from the foot on his phone, bars up and bars away.
 
-### Story 3: A pull up on the chapter line raises the dock
+### Story 3: A pull on the chapter line raises the dock (taken out)
 
-Size M. Needs story 2. Files: `src/reader/split/useDockPull.ts` (new), `src/PlaceLine.tsx`, `src/ui/swipeAway.ts` (the measure, shared), `src/tips/hints.ts`, `docs/accessibility.md`, `tests/unit/gesture-only-doc.test.ts`, `tests/e2e/dock-door-pull.spec.ts` (new), `tests/e2e/no-gesture-only.spec.ts`, `src/help.ts`, `docs/layout/reader.md`.
-
-1. With touch, a finger put down on the middle of the foot row and moved up 60 px or more within 600 ms, more up than across, opens what story 2's tap opens: the dock with what it held, or the sheet on a phone that has docked nothing (`npx playwright test tests/e2e/dock-door-pull.spec.ts --project=shots`; the drag is `tests/support/gesture.ts`'s, from the row's middle, ended with a short rest).
-2. None of these opens anything: a pull of 30 px; a pull that takes over 600 ms; a move more across than up; a start within 24 px of either side edge; a second finger landing. After each, a tap on the chapter line still opens the chapter and a hold of 500 ms still copies it (the same spec).
-3. A drag that starts in the text's box scrolls the text and opens nothing; the chapter swipe, the page turn and the two-finger tap do what they did (the same spec asserts the first; `tests/e2e/turn-pages.spec.ts` and `tests/e2e/immersive-reader.spec.ts` pass unchanged).
-4. With the dock open the pull does nothing, and at 844x390 (the dock at the side) the pull does nothing while the button opens it (the same spec).
-5. Under reduced motion the dock opens with no slide (the same spec, `reducedMotion: 'reduce'`).
-6. docs/accessibility.md 'Gesture-only actions' has the pull's row with `Split` as its control (`TZ=UTC npx vitest run tests/unit/gesture-only-doc.test.ts`), and `tests/e2e/no-gesture-only.spec.ts` opens and closes the dock by that button with no touch.
-7. The first time he closes the dock, one hint under Tips says the line can be pulled up to bring it back; it is shown once (a unit test on `src/tips/hints.ts`, and the spec).
-8. The gate passes. The closing comment's HOW TO CHECK IT asks him to try the pull on his phone in full screen and say whether it lands.
+Built as mw-fnvjof.17.417 and taken out by mw-fnvjof.17.446: the pull fired on Android's swipe up for Home. Nothing on the foot row reads a swipe up now; `tests/e2e/dock-door-pull.spec.ts` proves a swipe up from the row opens nothing and a tap on `Split` still does. The first close's hint names the `Split` button (`src/reader/split/DockBackHint.tsx`).
 
 ### Story 4: A docked map's name opens the chooser
 
