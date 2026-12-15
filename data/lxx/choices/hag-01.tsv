@@ -1,0 +1,220 @@
+ref	parsing	lemma	mark	confidence	note
+Hag.1:1#6	N-GSM	Δαρίος		0.80	
+Hag.1:1#22	N-GSM	Ἁγγαῖος		0.80	
+Hag.1:1#28	N-ASM	Ζοροβάβελ		0.80	
+Hag.1:1#30	T-GSM	ὁ		0.80	
+Hag.1:1#31	N-GSM	Σαλαθιήλ		0.80	
+Hag.1:1#34	N-GSM	Ἰούδας		0.80	
+Hag.1:1#39	T-GSM	ὁ		0.80	
+Hag.1:1#40	N-GSM	Ἰωσεδέκ		0.80	
+Hag.1:2#1	D-APN	ὅδε, ἥδε		0.80	
+Hag.1:2#4	N-NSM	παντοκράτωρ		0.80	
+Hag.1:3#7	N-GSM	Ἁγγαῖος		0.80	
+Hag.1:4#16	V-RPI-3S	ἐξερημόω		0.80	
+Hag.1:5#3	D-APN	ὅδε, ἥδε		0.80	
+Hag.1:5#6	N-NSM	παντοκράτωρ		0.80	
+Hag.1:5#7	V-AAM-2P	τάσσω		0.80	
+Hag.1:6#1	V-AAI-2P	σπείρω		0.80	
+Hag.1:6#2	A-APN	πολύς		0.80	
+Hag.1:6#4	V-AAI-2P	εἰσφέρω		0.80	
+Hag.1:6#5	A-APN	ὀλίγος		0.80	
+Hag.1:6#11	V-2AAI-2P	πίνω		0.80	
+Hag.1:6#16	V-2AMI-2P	περιβάλλω		0.80	
+Hag.1:6#19	V-API-2P	θερμαίνω		0.80	
+Hag.1:6#21	P-DPN	αὐτός	unsure	0.50	model: unsure
+Hag.1:7#1	D-APN	ὅδε, ἥδε		0.80	
+Hag.1:7#4	N-NSM	παντοκράτωρ		0.80	
+Hag.1:8#3	T-ASN	ὁ		0.80	
+Hag.1:8#4	N-ASN	ὄρος		0.80	
+Hag.1:8#6	V-AAM-2P	κόπτω		0.80	
+Hag.1:8#7	N-APN	ξύλον		0.80	
+Hag.1:8#13	V-FAI-1S	εὐδοκέω		0.80	
+Hag.1:8#15	P-DSM	αὐτός		0.80	
+Hag.1:9#1	V-AAI-2P	ἐπιβλέπω		0.80	
+Hag.1:9#3	A-APN	πολύς		0.80	
+Hag.1:9#6	A-NPN	ὀλίγος	unsure	0.50	model: unsure
+Hag.1:9#8	V-API-3S	εἰσφέρω		0.80	
+Hag.1:9#14	P-APN	αὐτός		0.80	
+Hag.1:9#16	D-ASN	οὗτος		0.80	
+Hag.1:9#17	D-APN	ὅδε, ἥδε		0.80	
+Hag.1:9#20	N-NSM	παντοκράτωρ		0.80	
+Hag.1:9#22	R-GPN	ὅς, ἥ		0.80	
+Hag.1:9#27	A-NSM	ἔρημος		0.80	
+Hag.1:9#35	P-GSM	αὐτός		0.80	
+Hag.1:10#2	D-ASN	οὗτος		0.80	
+Hag.1:10#3	V-FAI-3S	ἀνέχω		0.80	
+Hag.1:10#11	V-FMI-3S	ὑποστέλλω	unsure	0.50	model: unsure
+Hag.1:10#12	T-APN	ὁ		0.80	
+Hag.1:10#13	N-APN	ἐκφόριον		0.80	
+Hag.1:11#2	V-FAI-1S	ἐπάγω		0.80	
+Hag.1:11#9	T-APN	ὁ		0.80	
+Hag.1:11#10	N-APN	ὄρος		0.80	
+Hag.1:11#21	T-ASN	ὁ		0.80	
+Hag.1:11#22	N-ASN	ἔλαιον		0.80	
+Hag.1:11#24	K-APN	ὅσος		0.80	
+Hag.1:11#34	T-APN	ὁ		0.80	
+Hag.1:11#35	N-APN	κτῆνος		0.80	
+Hag.1:11#43	P-GPM	αὐτός		0.80	
+Hag.1:12#3	N-NSM	Ζοροβάβελ		0.80	
+Hag.1:12#5	T-GSM	ὁ		0.80	
+Hag.1:12#6	N-GSM	Σαλαθιήλ		0.80	
+Hag.1:12#9	N-GSM	Ἰούδας		0.80	
+Hag.1:12#13	T-GSM	ὁ		0.80	
+Hag.1:12#14	N-GSM	Ἰωσεδέκ		0.80	
+Hag.1:12#30	P-GPM	αὐτός		0.80	
+Hag.1:12#34	N-GSM	Ἁγγαῖος		0.80	
+Hag.1:12#43	P-GPM	αὐτός		0.80	
+Hag.1:13#3	N-NSM	Ἁγγαῖος		0.80	
+Hag.1:14#2	V-AAI-3S	ἐξεγείρω		0.80	
+Hag.1:14#4	T-ASN	ὁ		0.80	
+Hag.1:14#5	N-ASN	πνεῦμα		0.80	
+Hag.1:14#6	N-GSM	Ζοροβάβελ		0.80	
+Hag.1:14#7	T-GSM	ὁ		0.80	
+Hag.1:14#8	N-GSM	Σαλαθιήλ		0.80	
+Hag.1:14#11	N-GSM	Ἰσύδα		0.80	
+Hag.1:14#13	T-ASN	ὁ		0.80	
+Hag.1:14#14	N-ASN	πνεῦμα		0.80	
+Hag.1:14#15	N-GSM	Ἰησοῦς		0.80	
+Hag.1:14#16	T-GSM	ὁ		0.80	
+Hag.1:14#17	N-GSM	Ἰωσεδέκ		0.80	
+Hag.1:14#23	T-ASN	ὁ		0.80	
+Hag.1:14#24	N-ASN	πνεῦμα		0.80	
+Hag.1:14#25	T-GPM	ὁ		0.80	
+Hag.1:14#26	A-GPM	κατάλοιπος		0.80	
+Hag.1:14#27	A-GSM	πᾶς		0.80	
+Hag.1:14#31	V-2AAI-3P	εἰσέρχομαι		0.80	
+Hag.1:14#34	N-APN	ἔργον		0.80	
+Hag.1:14#41	P-GPM	αὐτός		0.80	
+Hag.2:1#4	N-DSF	εἰκάς		0.80	
+Hag.2:1#8	A-GSM	ἕκτος		0.80	
+Hag.2:1#13	N-GSM	Δαρίος		0.80	
+Hag.2:1#22	N-DSF	εἰκάς		0.80	
+Hag.2:1#29	N-GSM	Ἁγγαῖος		0.80	
+Hag.2:2#4	N-ASM	Ζοροβάβελ		0.80	
+Hag.2:2#9	N-GSM	Ἰούδας		0.80	
+Hag.2:2#14	T-GSM	ὁ		0.80	
+Hag.2:2#15	N-GSM	Ἰωσεδέκ		0.80	
+Hag.2:3#1	I-NSM	τίς		0.80	
+Hag.2:3#12	P-GSM	αὐτός		0.80	
+Hag.2:3#18	V-PAI-2P	βλέπω		0.80	
+Hag.2:3#23	V-PAP-ASM	ὑπάρχω	unsure	0.50	model: unsure
+Hag.2:4#4	N-VSM	Ζοροβάβελ		0.80	
+Hag.2:4#9	N-VSM	Ἰησοῦς		0.80	
+Hag.2:4#11	T-GSM	ὁ		0.80	
+Hag.2:4#12	N-GSM	Ἰωσεδέκ		0.80	
+Hag.2:4#27	V-PAM-2P	ποιέω	unsure	0.50	model: unsure
+Hag.2:5#2	T-NSN	ὁ		0.80	
+Hag.2:5#3	N-NSN	πνεῦμα		0.80	
+Hag.2:5#7	A-DSN	μέσος		0.80	
+Hag.2:6#4	N-NSM	παντοκράτωρ		0.80	
+Hag.2:7#2	V-FAI-1S	συσσείω	guess	0.40	guess: the model answered with no candidates
+Hag.2:7#3	A-APN	πᾶς		0.80	
+Hag.2:7#4	T-APN	ὁ		0.80	
+Hag.2:7#5	N-APN	ἔθνος		0.80	
+Hag.2:7#8	T-NPN	ὁ		0.80	
+Hag.2:7#9	A-NPN	ἐκλεκτός		0.80	
+Hag.2:7#10	A-GPN	πᾶς		0.80	
+Hag.2:7#14	V-FAI-1S	πίμπλημι		0.80	
+Hag.2:7#21	N-NSM	παντοκράτωρ		0.80	
+Hag.2:8#1	S-1SNSN	ἐμός		0.80	
+Hag.2:8#2	T-NSN	ὁ		0.80	
+Hag.2:8#3	N-NSN	ἀργύριον		0.80	
+Hag.2:8#5	S-1SNSN	ἐμός		0.80	
+Hag.2:8#6	T-NSN	ὁ		0.80	
+Hag.2:8#7	N-NSN	χρυσίον		0.80	
+Hag.2:8#10	N-NSM	παντοκράτωρ		0.80	
+Hag.2:9#2	A-NSF	μέγας		0.80	
+Hag.2:9#8	D-GSM	οὗτος		0.80	
+Hag.2:9#16	N-NSM	παντοκράτωρ		0.80	
+Hag.2:9#21	D-DSM	οὗτος		0.80	
+Hag.2:9#26	N-NSM	παντοκράτωρ		0.80	
+Hag.2:9#32	A-DSM	πᾶς		0.80	
+Hag.2:9#33	T-DSM	ὁ		0.80	
+Hag.2:9#34	V-PAP-DSM	κτίζω		0.80	
+Hag.2:9#35	T-GSN	ὁ		0.80	
+Hag.2:9#36	V-AAN	ἀνίστημι		0.80	
+Hag.2:10#1	N-DSF	τετράς		0.80	
+Hag.2:10#3	N-DSF	εἰκάς		0.80	
+Hag.2:10#5	A-GSM	ἔννατος		0.80	
+Hag.2:10#10	N-GSM	Δαρίος		0.80	
+Hag.2:10#15	N-ASM	Ἁγγαῖος		0.80	
+Hag.2:11#1	D-APN	ὅδε, ἥδε		0.80	
+Hag.2:11#4	N-NSM	παντοκράτωρ		0.80	
+Hag.2:12#4	N-ASN	κρέας		0.80	
+Hag.2:12#5	A-ASN	ἅγιος		0.80	
+Hag.2:12#7	T-DSN	ὁ		0.80	
+Hag.2:12#8	N-DSN	ἄκρον		0.80	
+Hag.2:12#11	P-GSM	αὐτός		0.80	
+Hag.2:12#14	T-NSN	ὁ	unsure	0.50	model: unsure
+Hag.2:12#15	N-NSN	ἄκρον	unsure	0.50	model: unsure
+Hag.2:12#18	P-GSM	αὐτός		0.80	
+Hag.2:12#30	V-FPI-3S	ἁγιάζω		0.80	
+Hag.2:13#3	N-NSM	Ἁγγαῖος		0.80	
+Hag.2:13#6	V-RPP-NSM	μιαίνω		0.80	
+Hag.2:13#11	A-GSN	πᾶς	unsure	0.50	model: unsure
+Hag.2:13#12	D-GPN	οὗτος		0.80	
+Hag.2:13#14	V-FPI-3S	μιαίνω		0.80	
+Hag.2:13#21	V-FPI-3S	μιαίνω		0.80	
+Hag.2:14#3	N-NSM	Ἁγγαῖος		0.80	
+Hag.2:14#12	T-NSN	ὁ	unsure	0.50	model: unsure
+Hag.2:14#13	N-NSN	ἔθνος	unsure	0.50	model: unsure
+Hag.2:14#14	D-NSN	οὗτος	unsure	0.50	model: unsure
+Hag.2:14#16	P-1GS	ἐγώ		0.80	
+Hag.2:14#21	A-NPN	πᾶς	unsure	0.50	model: unsure
+Hag.2:14#22	T-NPN	ὁ	unsure	0.50	model: unsure
+Hag.2:14#23	N-NPN	ἔργον	unsure	0.50	model: unsure
+Hag.2:14#26	P-GPM	αὐτός		0.80	
+Hag.2:14#32	V-FPI-3S	μιαίνω		0.80	
+Hag.2:14#36	P-GPM	αὐτός	unsure	0.50	model: unsure
+Hag.2:14#37	T-GPN	ὁ		0.80	
+Hag.2:14#38	A-GPN	ὀρθρινός		0.80	
+Hag.2:14#39	V-FPI-3P	ὀδυνάω		0.80	
+Hag.2:14#43	P-GPM	αὐτός		0.80	
+Hag.2:14#45	V-IAI-2P	μισέω		0.80	
+Hag.2:16#2	V-IAI-2P	εἰμί		0.80	
+Hag.2:16#3	CONJ	ὅτε		0.80	
+Hag.2:16#7	N-GSF	κριθή		0.80	
+Hag.2:16#9	N-APN	σάτον		0.80	
+Hag.2:16#12	N-GSF	κριθή		0.80	
+Hag.2:16#14	N-NPN	σάτον	unsure	0.50	model: unsure
+Hag.2:16#16	V-INI-2P	εἰσπορεύομαι		0.80	
+Hag.2:16#18	T-ASN	ὁ		0.80	
+Hag.2:16#19	N-ASN	ὑπολήνιον		0.80	
+Hag.2:17#1	V-AAI-1S	πατάσσω		0.80	
+Hag.2:17#4	N-DSF	ἀφορία		0.80	
+Hag.2:17#7	N-DSF	ἀνεμοφθορία		0.80	
+Hag.2:17#11	A-APN	πᾶς		0.80	
+Hag.2:17#12	T-APN	ὁ		0.80	
+Hag.2:17#13	N-APN	ἔργον		0.80	
+Hag.2:18#1	V-AAM-2P	ὑποτάσσω		0.80	
+Hag.2:18#16	N-GSF	εἰκάς		0.80	
+Hag.2:18#18	A-GSM	ἔννατος		0.80	
+Hag.2:18#25	V-RPI-3S	θεμελιόω		0.80	
+Hag.2:19#2	V-FPI-3S	ἐπιγινώσκω		0.80	
+Hag.2:19#5	N-GSF	ἅλως		0.80	
+Hag.2:19#18	T-NPN	ὁ		0.80	
+Hag.2:19#19	N-NPN	ξύλον		0.80	
+Hag.2:19#22	T-NPN	ὁ		0.80	
+Hag.2:20#6	A-GSN	δεύτερος		0.80	
+Hag.2:20#8	N-ASM	Ἁγγαῖος		0.80	
+Hag.2:20#11	N-DSF	τετράς		0.80	
+Hag.2:20#13	N-DSF	εἰκάς		0.80	
+Hag.2:21#3	N-ASM	Ζοροβάβελ		0.80	
+Hag.2:21#5	T-GSM	ὁ		0.80	
+Hag.2:21#6	N-GSM	Σαλαθιήλ		0.80	
+Hag.2:21#9	N-GSM	Ἰούδας		0.80	
+Hag.2:21#12	V-PAI-1S	σείω		0.80	
+Hag.2:22#2	V-FAI-1S	καταστρέφω		0.80	
+Hag.2:22#6	V-FAI-1S	ὀλεθρεύω		0.80	
+Hag.2:22#12	V-FAI-1S	καταστρέφω		0.80	
+Hag.2:22#13	N-APN	ἅρμα		0.80	
+Hag.2:22#18	N-NPM	ἵππος		0.80	
+Hag.2:22#20	N-NPM	ἀναβάτης		0.80	
+Hag.2:22#21	P-GPM	αὐτός		0.80	
+Hag.2:22#28	P-GSM	αὐτός		0.80	
+Hag.2:23#7	N-NSM	παντοκράτωρ		0.80	
+Hag.2:23#10	N-ASM	Ζοροβάβελ		0.80	
+Hag.2:23#12	T-GSM	ὁ		0.80	
+Hag.2:23#13	N-GSM	Σαλαθιήλ		0.80	
+Hag.2:23#20	V-FMI-1S	τίθημι		0.80	
+Hag.2:23#29	N-NSM	παντοκράτωρ		0.80	
