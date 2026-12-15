@@ -1,0 +1,17 @@
+ref	parsing	lemma	mark	confidence	note
+Hab.1:4#17	D-GSN	οὗτος		0.80	
+Hab.1:5#24	X-NSM	τις		0.80	
+Hab.1:10#8	N-NPN	παίγνιον		0.80	
+Hab.1:14#14	T-APN	ὁ		0.80	
+Hab.1:14#16	V-PAP-APN	ἔχω		0.80	
+Hab.1:16#3	V-FPI-3S	εὐφραίνω		0.80	
+Hab.1:17#4	T-ASN	ὁ		0.80	
+Hab.2:6#22	P-GSM	αὐτός		0.80	
+Hab.2:7#15	P-DPM	αὐτός		0.80	
+Hab.2:13#8	V-2AAI-3P	ἐκλείπω		0.80	
+Hab.2:19#19	N-NSN	ἔλασμα		0.80	
+Hab.2:19#24	A-NSN	πᾶς		0.80	
+Hab.3:5#12	P-GSM	αὐτός		0.80	
+Hab.3:9#2	V-AAI-2S	ἐντείνω		0.80	
+Hab.3:12#9	N-APN	ἔθνος		0.80	
+Hab.3:16#3	V-API-3S	πτοέω		0.80	
