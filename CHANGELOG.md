@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.629
+_2026-12-15_
+- Fixed: In four Genesis verses (37:35, 38:26, 39:15, 39:18) tapping "my" in the English now opens the Greek word for "my".
+
 ## 0.7.624
 _2026-12-14_
 - Fixed: In Genesis, about sixty English words in the Septuagint now open the Greek word they translate instead of a neighbouring word's.
