@@ -307,7 +307,7 @@ Eze.29:14#2	V-FAI-1S	ἀποστρέφω		0.80
 Eze.29:14#5	T-GPM	ὁ		0.80	
 Eze.29:14#6	A-GPM	Αἰγύπτιος		0.80	
 Eze.29:14#8	V-FAI-1S	κατοικίζω		0.80	
-Eze.29:14#12	N-GSF	Φαθωρῆς	guess	0.40	guess: the model chose outside the candidates
+Eze.29:14#12	N-GSF	Φαθωρῆς		0.80	
 Eze.29:14#16	CONJ	ὅθεν		0.80	
 Eze.29:14#17	V-API-3P	λαμβάνω		0.80	
 Eze.29:14#21	A-NSF	ταπεινός		0.80	
@@ -395,7 +395,7 @@ Eze.30:12#17	A-GPM	ἀλλότριος		0.80
 Eze.30:13#2	D-APN	ὅδε, ἥδε		0.80	
 Eze.30:13#10	N-GSF	Μέμφις		0.80	
 Eze.30:13#13	N-GSF	Μέμφις		0.80	
-Eze.30:14#4	N-GSF	Φαθωρῆς	guess	0.40	guess: the model chose outside the candidates
+Eze.30:14#4	N-GSF	Φαθωρῆς		0.80	
 Eze.30:14#7	N-ASN	πῦρ		0.80	
 Eze.30:14#9	N-ASF	Τάνις		0.80	
 Eze.30:14#11	V-FAI-1S	ποιέω		0.80	

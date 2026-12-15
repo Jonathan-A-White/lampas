@@ -1924,3 +1924,57 @@ describe('the third plural in -οσαν of a compound the parser and the New Tes
     expect(listed('ἀπέδοσαν')).toEqual([]);
   });
 });
+
+// A name read by its ending is offered its oblique cases and its gender (story mw-u2w5klk.843, a fold of .670 .819 .838; the readings of one shared function, scripts/lxx/parser.ts `indeclinableSReadings`
+// and the -ον branch of `declinedNameReadings`): a name in -ῆς or -ις with an earlier accent, in -ός, a genitive in -ον and a neuter in -ιον had one case only.
+describe('a name read by its ending is offered more than one case (mw-u2w5klk.843)', () => {
+  const readings = (form: string): string[] => formNameReadings(nfc(form)).map((c) => `${c.lemma} ${c.morph}`);
+
+  it('reads Φαθωρῆς (Eze.29:14#12, 30:14#4) in the genitive too, beside its nominative', () => {
+    const got = readings('Φαθωρῆς');
+    expect(got).toContain(nfc('Φαθωρῆς N-GSF'));
+    expect(got).toContain(nfc('Φαθωρῆς N-NSM'));
+  });
+
+  it('reads Τάφναις (Eze.30:18#3), a name in -ις with the accent earlier, in the genitive, dative and accusative', () => {
+    const got = readings('Τάφναις');
+    for (const morph of ['N-NSF', 'N-GSF', 'N-DSF', 'N-ASF']) expect(got, morph).toContain(nfc(`Τάφναις ${morph}`));
+  });
+
+  it('reads Φορός (Ezr.10:25#6), a name in -ός, as a masculine genitive too', () => {
+    expect(readings('Φορός')).toContain(nfc('Φορός N-GSM'));
+  });
+
+  it('lists Φορός beside the common noun φόρος: the name is no reading Morpheus gave, so it is added', () => {
+    const word: PendingWord = { ref: 'Ezr.10:25#6', candidates: [{ lemma: nfc('φόρος'), morph: 'N-NSM', support: 0, share: 0, via: ['rule'] }], notes: [] };
+    const parser = { lexicon: readTbesg(''), ntPos: new Map<string, Set<string>>() };
+    const got = completeReadings([word], () => nfc('Φορός'), undefined, parser, { capital: () => true })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+    expect(got).toContain(nfc('Φορός N-GSM'));
+  });
+
+  it('reads Σεδεκίον (Jer.26:1#4) as the genitive of Σεδεκίας as well as the accusative of Σεδεκίος', () => {
+    const got = readings('Σεδεκίον');
+    expect(got).toContain(nfc('Σεδεκίας N-GSM'));
+    expect(got).toContain(nfc('Σεδεκίος N-ASM'));
+  });
+
+  it('reads Καρμήλιον (2Ki.2:25#8, 4:25#15: τὸ ὄρος τὸ Καρμήλιον) as a neuter, the form its own lemma', () => {
+    const got = readings('Καρμήλιον');
+    for (const morph of ['N-NSN', 'N-ASN']) expect(got, morph).toContain(nfc(`Καρμήλιον ${morph}`));
+  });
+
+  it('keeps the feminine in -εῖσα (Βαιθσαρεῖσα, 2Ki.4:42#5) in the genitive and the genitive of Ὀχοζείου (2Ki.1:3#15) under its masculine in -ίας', () => {
+    const word: PendingWord = { ref: 'x', candidates: [], notes: [NOTE_NO_CANDIDATE] };
+    const parser = { lexicon: readTbesg(''), ntPos: new Map<string, Set<string>>() };
+    const listed = completeReadings([word], () => nfc('Βαιθσαρεῖσα'), undefined, parser, { capital: () => true })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+    expect(listed).toContain(nfc('Βαιθσαρεῖσα N-GSF'));
+    expect(readings('Ὀχοζείου')).toContain(nfc('Ὀχοζείας N-GSM'));
+  });
+
+  it('adds nothing to a lower-case word, to a verb in -ον, or to a Greek name that declines in -ης with its accent on the ending', () => {
+    expect(readings('φόρος')).toEqual([]);
+    expect(readings('Ἔλαβον')).not.toContain(nfc('Ἔλαβον N-NSN'));
+    expect(readings('Μωσῆς')).not.toContain(nfc('Μωσῆς N-ASF'));
+    expect(readings('Μωσῆς')).not.toContain(nfc('Μωσῆς N-DSF'));
+  });
+});
