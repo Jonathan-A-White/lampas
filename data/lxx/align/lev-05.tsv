@@ -214,3 +214,67 @@ Lev.5:18	11	him.	-		0.80
 Lev.5:19	1	he has surely been guilty	0		0.80
 Lev.5:19	1	of transgression	2		0.80
 Lev.5:19	2	the	-		0.80
+Lev.5:1	ok	swearing,	7		0.80
+Lev.5:1	ok	bear	18		0.80
+Lev.5:1	ok	iniquity.	20		0.80
+Lev.5:2	ok	any	5		0.80
+Lev.5:2	ok	carcass,	9		0.80
+Lev.5:3	ok	whatever	6		0.80
+Lev.5:3	ok	kind,	7		0.80
+Lev.5:6	ok	he	25		0.80
+Lev.5:6	ok	kid	17		0.80
+Lev.5:6	ok	sin-offering;	21		0.80
+Lev.5:6	ok	sinned,	33		0.80
+Lev.5:7	ok	which	17		0.80
+Lev.5:7	ok	sinned,	18		0.80
+Lev.5:7	ok	pigeons	24		0.80
+Lev.5:7	ok	sin-offering,	28		0.80
+Lev.5:7	ok	other	30		0.80
+Lev.5:8	ok	them	21		0.80
+Lev.5:8	ok	sin-offering	13		0.80
+Lev.5:8	ok	first;	14		0.80
+Lev.5:9	ok	sprinkle	1		0.80
+Lev.5:9	ok	sin-offering	8		0.80
+Lev.5:9	ok	side	11		0.80
+Lev.5:9	ok	rest	16		0.80
+Lev.5:10	ok	sinned,	16		0.80
+Lev.5:11	ok	pigeons,	12		0.80
+Lev.5:13	ok	sinned	11		0.80
+Lev.5:15	ok	really	2		0.80
+Lev.5:15	ok	unconscious,	4		0.80
+Lev.5:15	ok	his	3		0.80
+Lev.5:15	ok	he	16		0.80
+Lev.5:16	ok	transgression,	29		0.80
+Lev.5:17	ok	right	16		0.80
+Lev.5:17	ok	transgressed,	22		0.80
+Lev.5:17	ok	contracted	24		0.80
+Lev.5:18	ok	he	17		0.80
+Lev.5:3	fix	and be defiled by,	12		0.80
+Lev.5:3	fix	he shall have transgressed.	20,21		0.80
+Lev.5:11	fix	And if	0,1		0.80
+Lev.5:11	fix	then shall he bring	13,14		0.80
+Lev.5:11	fix	a pair of turtledoves,	7,8		0.80
+Lev.5:11	fix	a sin-offering.	39,40		0.80
+Lev.5:11	fix	of an ephah	23,24		0.80
+Lev.5:11	fix	of fine flour	25		0.80
+Lev.5:11	fix	for a sin-offering;	26,27		0.80
+Lev.5:11	fix	for his sin,	17,18,19,20		0.80
+Lev.5:13	fix	one of these	13,14		0.80
+Lev.5:13	fix	for his sin,	6,7,8		0.80
+Lev.5:13	fix	of fine flour.	27,28		0.80
+Lev.5:13	fix	shall make atonement for him	1,2,3		0.80
+Lev.5:15	fix	soul which	0		0.80
+Lev.5:15	fix	really	2,3		0.80
+Lev.5:15	fix	his transgression,	15,16		0.80
+Lev.5:15	fix	of the sanctuary,	29,30		0.80
+Lev.5:15	fix	wherein he transgressed.	31,32,33		0.80
+Lev.5:16	fix	he shall make compensation	6,7		0.80
+Lev.5:16	fix	holy things;	5		0.80
+Lev.5:16	fix	of transgression,	28,29		0.80
+Lev.5:16	fix	shall make atonement for him	22,23,24		0.80
+Lev.5:16	fix	he has sinned	2		0.80
+Lev.5:16	fix	his sin	-		0.80
+Lev.5:18	fix	of silver	8		0.80
+Lev.5:18	fix	shall make atonement for	15,16		0.80
+Lev.5:18	fix	for his transgression	9,10		0.80
+Lev.5:18	fix	his trespass	21		0.80

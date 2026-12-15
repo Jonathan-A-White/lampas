@@ -99,6 +99,7 @@ Lev.8:21	9	commanded	28		0.80
 Lev.8:22	1	of	-		0.80
 Lev.8:22	2	laid	10		0.80
 Lev.8:22	3	of	-		0.80
+Lev.8:23	1	killed him;	-		0.80
 Lev.8:23	2	his	-		0.80
 Lev.8:23	3	of	15		0.80
 Lev.8:23	4	of	24		0.80
@@ -106,7 +107,6 @@ Lev.8:23	4	his	-		0.80
 Lev.8:23	5	great toe	31		0.80
 Lev.8:23	5	of	32		0.80
 Lev.8:23	5	his	-		0.80
-Lev.8:23	1	killed him;	-		0.80
 Lev.8:24	1	near	-		0.80
 Lev.8:24	2	of	-		0.80
 Lev.8:24	3	of	15		0.80
@@ -214,9 +214,56 @@ Lev.8:36	1	performed	1		0.80
 Lev.8:36	2	these	8		0.80
 Lev.8:36	3	the	-		0.80
 Lev.8:36	4	commanded	11		0.80
+Lev.8:2	ok	sin-offering,	21		0.80
+Lev.8:2	ok	basket	28		0.80
+Lev.8:3	ok	assemble	4		0.80
+Lev.8:4	ok	congregation	11		0.80
+Lev.8:7	ok	him	12		0.80
+Lev.8:7	ok	on	17		0.80
+Lev.8:7	ok	him	23		0.80
+Lev.8:8	ok	put	1		0.80
+Lev.8:8	ok	upon	2		0.80
+Lev.8:8	ok	it	3		0.80
+Lev.8:8	ok	oracle,	5		0.80
+Lev.8:8	ok	and	6		0.80
+Lev.8:8	ok	put	7		0.80
+Lev.8:8	ok	upon	8		0.80
+Lev.8:9	ok	most	21		0.80
+Lev.8:11	ok	hallowed	13		0.80
+Lev.8:11	ok	things	18		0.80
+Lev.8:11	ok	on	37		0.80
+Lev.8:11	ok	laver,	22		0.80
+Lev.8:11	ok	hallowed	40		0.80
+Lev.8:13	ok	coats	9		0.80
+Lev.8:13	ok	bonnets,	17		0.80
+Lev.8:14	ok	sin-offering,	8		0.80
+Lev.8:14	ok	sin-offering.	25		0.80
+Lev.8:15	ok	killed	1		0.80
+Lev.8:15	ok	purified	20		0.80
+Lev.8:15	ok	bottom	29		0.80
+Lev.8:16	ok	inwards,	9		0.80
 Lev.8:22	ok	consecration,	8		0.80
 Lev.8:23	ok	tip	14		0.80
 Lev.8:23	ok	thumb	23		0.80
+Lev.8:24	ok	tips	14		0.80
+Lev.8:24	ok	thumbs	22		0.80
+Lev.8:25	ok	rump,	6		0.80
+Lev.8:26	ok	basket	3		0.80
+Lev.8:26	ok	consecration,	5		0.80
+Lev.8:27	ok	wave-offering	17		0.80
+Lev.8:28	ok	consecration,	18		0.80
+Lev.8:29	ok	separated	5		0.80
+Lev.8:29	ok	heave-offering	7		0.80
+Lev.8:29	ok	consecration;	14		0.80
+Lev.8:30	ok	Aaron,	19		0.80
+Lev.8:31	ok	loaves	28		0.80
+Lev.8:31	ok	it	43		0.80
+Lev.8:32	ok	loaves	7		0.80
+Lev.8:33	ok	not	8		0.80
+Lev.8:35	ok	seven	9		0.80
+Lev.8:35	ok	days	10		0.80
+Lev.8:35	ok	ordinances	16		0.80
+Lev.8:36	ok	commands	9		0.80
 Lev.8:14	fix	his	15		0.80
 Lev.8:14	fix	their	-		0.80
 Lev.8:14	fix	sons	13,14		0.80
@@ -261,3 +308,22 @@ Lev.8:30	fix	of his sons	31,32,33		0.80
 Lev.8:30	fix	with him.	34,35		0.80
 Lev.8:23	fix	and he killed him;	0,1,2		0.80
 Lev.8:23	fix	it	-		0.80
+Lev.8:2	fix	for the sin-offering,	18,19,20,21		0.80
+Lev.8:2	fix	of unleavened bread,	29,30		0.80
+Lev.8:5	fix	to the congregation,	3,4		0.80
+Lev.8:5	fix	the thing	5,6,7,8		0.80
+Lev.8:7	fix	put on him	1,2,31,32		0.80
+Lev.8:7	fix	the coat,	3,4		0.80
+Lev.8:7	fix	the tunic,	13,14		0.80
+Lev.8:9	fix	he put	1		0.80
+Lev.8:9	fix	his head,	6,7		0.80
+Lev.8:9	fix	in front	13,14,15		0.80
+Lev.8:14	fix	of the calf	21,22		0.80
+Lev.8:14	fix	for the sin-offering,	5,6,7,8		0.80
+Lev.8:15	fix	poured out	26		0.80
+Lev.8:15	fix	at the bottom	27,28,29		0.80
+Lev.8:15	fix	to make atonement	36		0.80
+Lev.8:33	fix	go out	9		0.80
+Lev.8:33	fix	the day of your consecration;	15,16		0.80
+Lev.8:35	fix	you⌃ shall remain	8		0.80
+Lev.8:35	fix	of the tabernacle of witness,	4,5,6,7		0.80
