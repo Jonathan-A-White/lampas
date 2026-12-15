@@ -29,24 +29,30 @@ ref	run	text	g	mark	confidence
 1sa.6:3	16	off	-		0.80
 1sa.6:4	1	they	-		0.80
 1sa.6:4	2	What is	-		0.80
-1sa.6:4	3	offering	-		0.80
+1sa.6:4	3	offering for	-		0.80
 1sa.6:4	4	we shall	-		0.80
 1sa.6:4	5	to	-		0.80
 1sa.6:4	6	they	-		0.80
-1sa.6:5	1	According to the number of the lords of the Philistines, five golden tumors, for the plague was on	-		0.80
-1sa.6:5	2	on your rulers, and on the people; and	-		0.80
-1sa.6:5	3	mice,	1		0.80
-1sa.6:5	3	the	-		0.80
-1sa.6:5	4	of	-		0.80
-1sa.6:5	5	mice that	4,5		0.80
-1sa.6:5	6	your	-		0.80
-1sa.6:5	7	shall	-		0.80
-1sa.6:5	8	to	-		0.80
-1sa.6:5	9	may	-		0.80
-1sa.6:5	10	his	-		0.80
-1sa.6:5	11	off	-		0.80
-1sa.6:5	12	off your	-		0.80
-1sa.6:5	13	land.	-		0.80
+1sa.6:4	7	to the	-		0.80
+1sa.6:4	8	of	-		0.80
+1sa.6:4	9	of	-		0.80
+1sa.6:4	10	tumors,	17		0.80
+1sa.6:4	11	the plague	20,21		0.80
+1sa.6:4	11	was on	-		0.80
+1sa.6:4	12	on	24		0.80
+1sa.6:4	13	on	-		0.80
+1sa.6:5	1	mice,	1		0.80
+1sa.6:5	1	the	-		0.80
+1sa.6:5	2	of	-		0.80
+1sa.6:5	3	that	-		0.80
+1sa.6:5	4	your	-		0.80
+1sa.6:5	5	shall	-		0.80
+1sa.6:5	6	to	-		0.80
+1sa.6:5	7	may	-		0.80
+1sa.6:5	8	his	-		0.80
+1sa.6:5	9	off	-		0.80
+1sa.6:5	10	off	-		0.80
+1sa.6:5	11	land.	-		0.80
 1sa.6:6	1	why do	2		0.80
 1sa.6:6	2	harden your	3,4		0.80
 1sa.6:6	3	hardened their	8,12		0.80
@@ -194,27 +200,9 @@ ref	run	text	g	mark	confidence
 1sa.6:3	ok	plague;	21		0.80
 1sa.6:4	ok	plague	5		0.80
 1sa.6:4	ok	which	2		0.80
-1sa.6:4	ok	it?	7		0.80
-1sa.6:4	ok	and	8		0.80
-1sa.6:4	ok	said,	9		0.80
-1sa.6:5	ok	you,	6		0.80
-1sa.6:5	ok	and	0		0.80
-1sa.6:5	ok	golden	2		0.80
-1sa.6:5	ok	likeness	3		0.80
-1sa.6:5	ok	destroy	8		0.80
-1sa.6:5	ok	and	11		0.80
-1sa.6:5	ok	you⌃	27		0.80
-1sa.6:5	ok	give	12		0.80
-1sa.6:5	ok	glory	15		0.80
-1sa.6:5	ok	Lord,	14		0.80
-1sa.6:5	ok	that	16		0.80
-1sa.6:5	ok	he	20		0.80
-1sa.6:5	ok	lighten	17		0.80
-1sa.6:5	ok	hand	19		0.80
-1sa.6:5	ok	from	21		0.80
-1sa.6:5	ok	you,	22		0.80
-1sa.6:5	ok	and	23		0.80
-1sa.6:5	ok	from	24		0.80
+1sa.6:4	ok	lords	13		0.80
+1sa.6:4	ok	Philistines,	15		0.80
+1sa.6:5	ok	mice	5		0.80
 1sa.6:6	ok	you⌃	6		0.80
 1sa.6:6	ok	that	1		0.80
 1sa.6:7	ok	calves;	13		0.80
@@ -236,6 +224,8 @@ ref	run	text	g	mark	confidence
 1sa.6:1	fix	seven months	8,9		0.80
 1sa.6:1	fix	in the country of the Philistines,	4,5,6,7		0.80
 1sa.6:3	fix	send away	3		0.80
+1sa.6:5	fix	your land:	6,10		0.80
+1sa.6:5	fix	you⌃ shall give	12		0.80
 1sa.6:5	fix	off your land.	30,31,32		0.80
 1sa.6:7	fix	to the	18,19		0.80
 1sa.6:7	fix	them home.	27,28,29		0.80

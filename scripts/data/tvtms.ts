@@ -988,6 +988,21 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'num 1:2', tail: 'every male', greek: 'num 1:3' },
   { usfm: 'num 1:10', head: 'Of the sons of Joseph, of Ephraim, Elisama the son of Emiud:', greek: 'num 1:9' },
   { usfm: 'num 3:27', tail: 'according to number.', greek: 'num 3:28' },
+  // mw-u2w5klk.875 (the 1 Samuel rows .853 read against Swete's verses and did not land; 1 Samuel 1 to 8): Brenton's 1:19 ends 'and she conceived.' (the start of Swete's 1:20, καὶ συνέλαβεν), his 1:25 begins with the end of Swete's 1:24
+  // ('And they brought him before the Lord; and his father killed his offering ... and he brought near the child,'), his 1:28 ends 'and she said,' (the start of Swete's 2:1), 2:9 begins 'granting his petition to him that prays; and he blesses the years of the righteous,'
+  // (the end of Swete's 2:8), 2:10 ends 'And she left him there before the Lord,' (the start of Swete's 2:11), 2:13 begins "And the priest's claim from every one of the people that sacrificed was this:" (the end of Swete's 2:12), 4:8 begins 'Woe to us, O Lord,
+  // deliver us today for such a thing has not happened aforetime:' (the end of Swete's 4:7), 4:16 begins 'And Heli said to them that stood round about him, What is the voice of this sound?' (the end of Swete's 4:15), 5:12 begins 'For there was a very great
+  // confusion in all the city, when the ark of the God of Israel entered there;' (the end of Swete's 5:11) and 6:5 begins 'According to the number of the lords of the Philistines, five golden tumors, for the plague was on you, and on your rulers, and on the people;' (the end of Swete's 6:4).
+  { usfm: '1sa 1:19', tail: 'and she conceived.', greek: '1sa 1:20' },
+  { usfm: '1sa 1:25', head: 'And they brought him before the Lord; and his father killed his offering which he offered from year to year to the Lord; and he brought near the child,', greek: '1sa 1:24' },
+  { usfm: '1sa 1:28', tail: 'and she said,', greek: '1sa 2:1' },
+  { usfm: '1sa 2:9', head: 'granting his petition to him that prays; and he blesses the years of the righteous,', greek: '1sa 2:8' },
+  { usfm: '1sa 2:10', tail: 'And she left him there before the Lord,', greek: '1sa 2:11' },
+  { usfm: '1sa 2:13', head: "And the priest's claim from every one of the people that sacrificed was this:", greek: '1sa 2:12' },
+  { usfm: '1sa 4:8', head: 'Woe to us, O Lord, deliver us today for such a thing has not happened aforetime:', greek: '1sa 4:7' },
+  { usfm: '1sa 4:16', head: 'And Heli said to them that stood round about him, What is the voice of this sound?', greek: '1sa 4:15' },
+  { usfm: '1sa 5:12', head: 'For there was a very great confusion in all the city, when the ark of the God of Israel entered there;', greek: '1sa 5:11' },
+  { usfm: '1sa 6:5', head: 'According to the number of the lords of the Philistines, five golden tumors, for the plague was on you, and on your rulers, and on the people;', greek: '1sa 6:4' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */
