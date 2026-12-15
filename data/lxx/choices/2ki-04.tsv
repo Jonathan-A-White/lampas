@@ -381,7 +381,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.14:6#20	N-NPM	πατήρ		0.80	
 2Ki.14:6#26	V-FNI-3P	ἀποθνήσκω		0.80	
 2Ki.14:6#35	P-GSM	αὐτός		0.80	
-2Ki.14:7#6	N-DSF	Ῥεμέλε	guess	0.40	guess: the model answered with no candidates
+2Ki.14:7#6	N-DSF	Ῥεμέλε		0.80	
 2Ki.14:7#8	N-APF	χιλιάς		0.80	
 2Ki.14:7#18	T-ASN	ὁ		0.80	
 2Ki.14:7#19	N-ASN	ὄνομα		0.80	
@@ -506,7 +506,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.14:25#4	N-ASN	ὅριον		0.80	
 2Ki.14:25#5	N-GSM	Ἰσραήλ		0.80	
 2Ki.14:25#8	N-GSF	Αἱμάθ		0.80	
-2Ki.14:25#13	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+2Ki.14:25#13	N-GSF	Ἀραβά		0.80	
 2Ki.14:25#15	T-ASN	ὁ		0.80	
 2Ki.14:25#16	N-ASN	ῥῆμα		0.80	
 2Ki.14:25#19	N-GSM	Ἰσραήλ		0.80	
@@ -712,7 +712,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.15:25#21	T-GSM	ὁ		0.80	
 2Ki.15:25#22	N-GSM	Ἀργόβ		0.80	
 2Ki.15:25#25	P-GSM	αὐτός		0.80	
-2Ki.15:25#26	N-GSM	Ἀρειά	guess	0.40	guess: the model chose outside the candidates
+2Ki.15:25#26	N-GSM	Ἀρειά		0.80	
 2Ki.15:25#29	P-GSM	αὐτός		0.80	
 2Ki.15:25#31	N-NPM	ἀνήρ		0.80	
 2Ki.15:25#33	T-GPM	ὁ		0.80	

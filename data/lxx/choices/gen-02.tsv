@@ -491,7 +491,7 @@ Gen.10:19#3	T-NPN	ὁ		0.80
 Gen.10:19#4	N-NPN	ὅριον		0.80	
 Gen.10:19#5	A-GPM	Χανααναῖος		0.80	
 Gen.10:19#11	N-APN	Γέραρα		0.80	
-Gen.10:19#20	N-GSF	Ἀδαμά	guess	0.40	guess: the model chose outside the candidates
+Gen.10:19#20	N-GSF	Ἀδαμά		0.80	
 Gen.10:19#22	N-GSF	Σεβωίμ		0.80	
 Gen.10:19#24	N-GSF	Δασά		0.80	
 Gen.10:20#3	N-GSM	Χάμ		0.80	
@@ -535,7 +535,7 @@ Gen.10:27#2	N-ASM	Ὁδορρά		0.80
 Gen.10:27#4	N-ASM	Αἰζήλ		0.80	
 Gen.10:27#6	N-ASM	Δεκλά		0.80	
 Gen.10:28#2	N-ASM	Ἀβιμεήλ		0.80	
-Gen.10:28#4	N-ASM	Σαβεύ	guess	0.40	guess: the model answered with no candidates
+Gen.10:28#4	N-ASM	Σαβεύ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:29#2	N-ASM	Οὐφείρ		0.80	
 Gen.10:29#4	N-ASM	Εὑειλά		0.80	
 Gen.10:29#6	N-ASM	Ἰωβάβ		0.80	

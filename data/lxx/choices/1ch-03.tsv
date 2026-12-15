@@ -169,7 +169,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.7:25#5	N-NSM	Σάραφ		0.80	
 1Ch.7:25#7	N-NSM	Θάλεες		0.80	
 1Ch.7:25#9	P-GSM	αὐτός		0.80	
-1Ch.7:25#10	N-NSM	Θάεν	guess	0.40	guess: the model answered with no candidates
+1Ch.7:25#10	N-NSM	Θάεν		0.80	
 1Ch.7:25#12	P-GSM	αὐτός		0.80	
 1Ch.7:26#1	T-DSM	ὁ		0.80	
 1Ch.7:26#2	N-DSM	Λαδδάν		0.80	
@@ -342,7 +342,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.8:21#8	N-NSM	Σαμαράθ		0.80	
 1Ch.8:21#10	N-GSM	Σαμαείθ		0.80	
 1Ch.8:22#2	N-NSM	Ἰσφάν		0.80	
-1Ch.8:22#4	N-NSM	Ὤβδη	guess	0.40	guess: the model answered with no candidates
+1Ch.8:22#4	N-NSM	Ὤβδη		0.80	
 1Ch.8:22#6	N-NSM	Ἐλεήλ		0.80	
 1Ch.8:23#2	N-NSM	Ἀβαδδών		0.80	
 1Ch.8:23#4	N-NSM	Ζεχρεί		0.80	

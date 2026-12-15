@@ -213,3 +213,82 @@ describe('a name with a verb among its readings, an adverb in -ιστί, a singe
     hasNot(listedIn(nations, 'οἰκοδομούσας', [cand('οἰκοδομέω', 'V-PAP-APF', 2, '')]), 'οἰκοδομέω V-IAI-3P');
   });
 });
+
+// The capital names the listing offered no reading under their own spelling (story mw-u2w5klk.844, a fold of .829, .765, .830, .820 and .840; `gapReadings`): a name whose only readings are another name's lemma (Λωτάν as Λώτ,
+// Ἁνάν as Ἄννας, Βαάρ as Βάαλ), a name with no candidate at all (Νάγαι, Σάμαν, Ῥεμέλε), a name in -ία beside a verb (Σαρουία), a name an analogy or a rule reads as a common noun. Each candidate list is the real one of the
+// listing before the fix (`npm run lxx:pending -- --book 1ch --batch 1`, 3, 4, 2ki 2, ezr 3, neh 1).
+describe('a capital name is offered under its own spelling when the listing has none (mw-u2w5klk.844)', () => {
+  const asName = (lemma: string, ms: string[]): WordCandidate[] => ms.map((m) => cand(lemma, m, 0, 'an indeclinable name: every case of its gender (TAGNT shows one spelling in several cases)', { source: 'name' as const }));
+  const listedNoted = (form: string, candidates: WordCandidate[], notes: string[], context: CompleteContext): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes };
+    return completeReadings([word], () => nfc(form), undefined, parser, context)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const mid: CompleteContext = { capital: () => true };
+  const opening: CompleteContext = { opening: () => true };
+  const everyCase = (form: string): string[] => ['M', 'F'].flatMap((g) => 'NGDAV'.split('').map((k) => `${nfc(form)} N-${k}S${g}`));
+
+  it('lists Λωτάν (1Ch.1:38#3) and Βαάρ (1Ch.3:6#2) as themselves, where the rules read them as Λώτ and Βάαλ and the name rule gave that lemma every case', () => {
+    const lot = [cand('Λώτ', 'N-ASM', 1, 'rule: λωτ-αν as λωτ- (1 lemma)'), ...asName('Λώτ', ['N-NSM', 'N-GSM', 'N-DSM', 'N-VSM'])];
+    has(listed('Λωτάν', lot, mid), ...everyCase('Λωτάν'));
+    const baal = [cand('Βάαλ', 'N-ASM', 1, 'rule: βαα-ρ as βαα-λ (1 lemma)'), ...asName('Βάαλ', ['N-NSM', 'N-GSM', 'N-DSM', 'N-VSM', 'N-NSF', 'N-GSF'])];
+    has(listed('Βαὰρ', baal, mid), 'Βαάρ N-NSM', 'Βαάρ N-GSM', 'Βαάρ N-GSF');
+  });
+
+  it('lists Ἁνάν and Ἰωάν (1Ch.11:43#1, 12:12#1), the first word of a verse, as themselves, where the rules read Ἄννας and Ἰωνᾶς', () => {
+    has(listed('Ἁνὰν', [cand('Ἄννας', 'N-GSM', 1, 'rule: αν-αν as αν-νασ (1 lemma)')], opening), 'Ἁνάν N-GSM', 'Ἁνάν N-NSM');
+    has(listed('Ἰωὰν', [cand('Ἰωνᾶς', 'N-GSM', 3, 'rule: ιω-αν as ιω-νασ (1 lemma)')], opening), 'Ἰωάν N-GSM', 'Ἰωάν N-NSM');
+  });
+
+  it('lists Ἠρά and Ἠρών (Neh.7:10#2, 7:61#8) beside the verbs and the common noun the rules read them as', () => {
+    const era = [cand('Ἤρ', 'N-ASM', 20, 'rule: ηρ-α as ηρ- (20 lemmas)'), ...asName('Ἤρ', ['N-NSM', 'N-GSM']), cand('ἐράω', 'V-IAI-3S', 7, 'rule: ερα- as ερα-ω, augment undone (7 lemmas)'), cand('αἴρω', 'V-AAI-1S', 3, 'rule: αιρ-α as αιρ-ω, augment undone (3 lemmas)')];
+    has(listed('Ἠρά', era, mid), 'Ἠρά N-GSM', 'Ἠρά N-NSM');
+    const eron = [cand('Ἤρ', 'N-GPM', 4, 'rule: ηρ-ων as ηρ- (4 lemmas)'), ...asName('Ἤρ', ['N-NSM', 'N-GSM']), cand('ἥρως', 'N-ASM', 297, 'rule: ηρω-ν as ηρω-σ (297 lemmas)')];
+    has(listed('Ἠρών', eron, mid), 'Ἠρών N-GSF', 'Ἠρών N-NSM');
+  });
+
+  it('lists a name an analogy reads as another (Ἀρειά, 2Ki.15:25#26; Ἁγαβά, Neh.7:48#4) and Ἀραβά (2Ki.14:25#13, written in lower case elsewhere) as themselves', () => {
+    const analogy = (lemma: string, m: string): WordCandidate => cand(lemma, m, 2, 'analogy: a sibling form in the New Testament', { analogy: true });
+    has(listed('Ἀρειά', [analogy('Ἄρειος Πάγος', 'N-APN'), analogy('Ἄρειος Πάγος', 'N-DSM')], mid), 'Ἀρειά N-GSM', 'Ἀρειά N-NSF');
+    has(listed('Ἁγαβά', [analogy('Ἄγαβος', 'N-APN'), analogy('Ἄγαβος', 'N-DSF')], mid), 'Ἁγαβά N-GSM');
+    has(listed('Ἀραβά', [cand('Ἄραψ', 'N-ASM', 1, 'rule: αρα-βα as αρα-ψ (1 lemma)')], { capital: () => true, lowerCase: () => true }), 'Ἀραβά N-GSF', 'Ἀραβά N-NSM');
+  });
+
+  it('lists Ῥαφείς (2Ki.18:17#9) as a name beside ῥαφίς and the verb Morpheus reads it as', () => {
+    const rules = [cand('ῥαφίς', 'N-APF', 23, 'rule: ραφ-εισ as ραφ-ισ (23 lemmas)'), cand('ῥαφίς', 'N-NPF', 10, 'rule: ραφ-εισ as ραφ-ισ (10 lemmas)'), cand('ῥάπτω', 'V-2APP-NSM', 0, 'Morpheus: the second method, a build tool', { source: 'morpheus' as const })];
+    has(listed('Ῥαφεὶς', rules, mid), 'Ῥαφείς N-ASM', 'Ῥαφείς N-NSM');
+  });
+
+  it('lists Σαρουία (1Ch.11:39#10) as a name, where the rules read it as the verb σαρόω alone', () => {
+    has(listed('Σαρουία', [cand('σαρόω', 'V-RAP-NSF', 1, 'rule: σαρο-υια as σαρο-ω (1 lemma)')], mid), 'Σαρουία N-GSF', 'Σαρουία N-NSF', 'Σαρουία N-GSM');
+  });
+
+  it('lists Μακεδών (2Ki.23:30#9) in every case, where TAGNT has the nominative and the genitive after ἐκ fits no reading', () => {
+    const notes = [NOTE_NOT_IN_NT, "a preposition's case: ἐκ (2Ki.23:30#8) takes the genitive; no reading fits: for the model"];
+    has(listedNoted('Μακεδών', [cand('Μακεδών', 'N-NSM', 1, '')], notes, mid), 'Μακεδών N-GSF', 'Μακεδών N-GSM');
+    hasNot(listedNoted('Μακεδών', [cand('Μακεδών', 'N-NSM', 1, '')], [NOTE_NOT_IN_NT], mid), 'Μακεδών N-GSF');
+  });
+
+  it('lists a name no rule or lexicon reads at all (Νάγαι, Ἁσουβέ, Βαιθλάδεν, Θάεν, Ὤβδη, Σέλη, Ῥεμέλε) as itself in every case of both genders', () => {
+    for (const form of ['Νάγαι', 'Ἁσουβὲ', 'Βαιθλάδεν', 'Θάεν', 'Ὤβδη', 'Σέλη', 'Ῥεμέλε']) {
+      const lemma = nfc(form).normalize('NFD').replaceAll('̀', '́').normalize('NFC');
+      has(listed(form, [], mid), ...everyCase(lemma));
+    }
+  });
+
+  it('lists a name with no candidate that opens a clause (Σάμαν, Σαμάα: 1Ch.3:5#7, 14:4#13) as itself, and Βαναία (Ezr.10:35#1) as it is listed mid-clause (Ezr.10:30#7)', () => {
+    has(listed('Σάμαν', [], opening), ...everyCase('Σάμαν'));
+    has(listed('Σαμάα', [], opening), ...everyCase('Σαμάα'));
+    has(listed('Σέλη', [], opening), ...everyCase('Σέλη'));
+    // (no verb's aorist passive -θη, nor a form that opens with an augment's vowel)
+    hasNot(listed('Ἐστάλη', [], opening), 'Ἐστάλη N-NSM');
+    has(listed('Βαναία', [], opening), 'Βαναία N-NSF', 'Βαναίας N-GSM', 'Βαναίας N-VSM');
+    has(listed('Βαναία', [], mid), 'Βαναία N-NSF', 'Βαναίας N-GSM', 'Βαναίας N-VSM');
+  });
+
+  it('adds no name where the word is no name\'s: a spelling TAGNT gives for the name, a form written in lower case with no candidate, a verb that opens a quotation, a word with no capital', () => {
+    hasNot(listed('Ἰσσαχάρ', [cand('Ἰσαχάρ', 'N-GSM', 1, ''), ...asName('Ἰσαχάρ', ['N-NSM', 'N-DSM'])], mid), 'Ἰσσαχάρ N-NSM', 'Ἰσσαχάρ N-GSM');
+    hasNot(listed('Νάγαι', [], { capital: () => true, lowerCase: () => true }), 'Νάγαι N-NSM');
+    hasNot(listed('Νάγαι', [], {}), 'Νάγαι N-NSM');
+    hasNot(listed('Ἀναστάσα', [cand('ἀνίστημι', 'V-2AAP-NSF', 5, 'rule: αναστασα- as αναστα-σα (5 lemmas)')], opening), 'Ἀναστάσα N-NSM');
+  });
+});

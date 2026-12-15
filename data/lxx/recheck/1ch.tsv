@@ -140,7 +140,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.12:40#35	N-APN	πρόβατον		0.80	
 1Ch.13:5#6	N-ASM	Ἰσραήλ		0.80	
 1Ch.13:9#11	P-GSM	αὐτός		0.80	
-1Ch.14:4#13	N-NSM	Σαμάα	guess	0.40	guess: the model answered with no candidates
+1Ch.14:4#13	N-NSM	Σαμάα		0.80	
 1Ch.14:4#16	N-NSM	Σαλωμών		0.80	
 1Ch.14:9#3	V-2AAI-3P	ἔρχομαι		0.80	
 1Ch.14:11#24	D-ASN	οὗτος		0.80	

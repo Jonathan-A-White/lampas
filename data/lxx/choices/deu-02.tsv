@@ -271,7 +271,7 @@ Deu.4:48#14	T-GSN	ὁ		0.80
 Deu.4:48#15	N-GSN	Σηών		0.80	
 Deu.4:48#16	R-NSN	ὅς, ἥ		0.80	
 Deu.4:48#18	N-NSN	Ἁερμών		0.80	
-Deu.4:49#3	N-ASF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+Deu.4:49#3	N-ASF	Ἀραβά		0.80	
 Deu.4:49#8	N-APF	ἀνατολή		0.80	
 Deu.4:49#11	N-GSF	Ἀσηδώθ	unsure	0.50	model: unsure
 Deu.5:1#4	A-ASM	πᾶς		0.80	

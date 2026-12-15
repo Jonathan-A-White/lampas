@@ -7,7 +7,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.1:1#12	N-NSM	Ἐλκανά		0.80	
 1Sa.1:1#14	N-GSM	Ἰερεμεήλ		0.80	
 1Sa.1:1#16	N-GSM	Ἡλίας	unsure	0.50	model: unsure
-1Sa.1:1#18	N-GSM	Θόκε	guess	0.40	guess: the model answered with no candidates
+1Sa.1:1#18	N-GSM	Θόκε		0.80	
 1Sa.1:1#20	N-DSF	Νασείβ		0.80	
 1Sa.1:1#21	N-GSM	Ἐφραίμ	unsure	0.50	model: unsure
 1Sa.1:2#2	D-DSM	οὗτος		0.80	

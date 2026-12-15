@@ -16,7 +16,7 @@ Neh.11:4#3	N-DSF	Ἱερουσαλήμ		0.80
 Neh.11:4#7	N-GSM	Ἰούδας		0.80	
 Neh.11:4#11	N-GSM	Βενιαμίν		0.80	
 Neh.11:4#14	N-GSM	Ἰούδας		0.80	
-Neh.11:4#15	N-NSM	Ἀθεά	guess	0.40	guess: the model chose outside the candidates
+Neh.11:4#15	N-NSM	Ἀθεά		0.80	
 Neh.11:4#17	N-GSM	Ἀζέδ		0.80	
 Neh.11:4#19	N-GSM	Ζαχαρίας		0.80	
 Neh.11:4#21	N-GSM	Σαμαρειά		0.80	

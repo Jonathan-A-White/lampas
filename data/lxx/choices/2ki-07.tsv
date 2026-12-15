@@ -287,7 +287,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.23:30#5	N-NPM	παῖς		0.80	
 2Ki.23:30#6	P-GSM	αὐτός		0.80	
 2Ki.23:30#7	A-ASM	νεκρός		0.80	
-2Ki.23:30#9	N-GSF	Μακεδών	guess	0.40	guess: the model chose outside the candidates
+2Ki.23:30#9	N-GSF	Μακεδών		0.80	
 2Ki.23:30#14	N-ASF	Ἱερουσαλήμ		0.80	
 2Ki.23:30#21	P-GSM	αὐτός		0.80	
 2Ki.23:30#29	N-ASM	Ἰωαχάς		0.80	
@@ -490,7 +490,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.25:4#18	T-GPN	ὁ		0.80	
 2Ki.25:4#19	N-GPN	τεῖχος		0.80	
 2Ki.25:4#21	R-NSF	ὅς, ἥ		0.80	
-2Ki.25:4#38	N-ASF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+2Ki.25:4#38	N-ASF	Ἀραβά		0.80	
 2Ki.25:5#7	PREP	ὀπίσω		0.80	
 2Ki.25:5#11	V-2AAI-3P	καταλαμβάνω		0.80	
 2Ki.25:5#14	N-DPF	Ἀραβώθ	unsure	0.50	model: unsure
@@ -498,7 +498,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.25:5#20	P-GSM	αὐτός		0.80	
 2Ki.25:5#21	V-2API-3S	διασπείρω		0.80	
 2Ki.25:5#23	P-GSM	αὐτός		0.80	
-2Ki.25:6#11	N-ASF	Ἰερδεβλάθαν	guess	0.40	guess: the model answered with no candidates
+2Ki.25:6#11	N-ASF	Ἰερδεβλάθαν		0.80	
 2Ki.25:6#15	P-GSM	αὐτός		0.80	
 2Ki.25:7#4	N-GSM	Σεδεκίας		0.80	
 2Ki.25:7#8	P-GSM	αὐτός		0.80	

@@ -463,7 +463,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.4:17#2	T-DSN	ὁ		0.80	
 2Ch.4:17#7	P-APN	αὐτός		0.80	
 2Ch.4:17#17	N-GSF	Σεχχώθ	unsure	0.50	model: unsure
-2Ch.4:17#19	N-GSF	Ἀναμεσιρδάθαι	guess	0.40	guess: the model answered with no candidates
+2Ch.4:17#19	N-GSF	Ἀναμεσιρδάθαι		0.80	
 2Ch.4:18#3	N-NSM	Σαλωμών		0.80	
 2Ch.4:18#4	A-APN	πᾶς		0.80	
 2Ch.4:18#5	T-APN	ὁ		0.80	

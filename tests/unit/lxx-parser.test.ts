@@ -1611,8 +1611,10 @@ describe('the cases a name, an adjective and a letter numeral have that the list
     const opening = { capital: () => false, opening: () => true };
     expect(listed('Ἰωναθάν', [], opening)).toEqual(expect.arrayContaining([nfc('Ἰωναθάν N-VSM'), nfc('Ἰωναθάν N-GSM')]));
     expect(listed('Ἰωὰβ', [], opening)).toContain(nfc('Ἰωάβ N-NSM'));
-    // a clause's first word that is not a Hebrew name's is read as a Greek name only by the endings that are a name's (-ς, the genitive -ου and the dative -ῳ), see the next test
-    expect(listed('Μειχαία', [], opening)).toEqual([]);
+    // a clause's first word that is not a Hebrew name's is read as a Greek name only by the endings that are a name's (-ς, the genitive -ου and the dative -ῳ), see the next test; and, with no reading from any rule at all, the -ία of
+    // a verse's first word (Βαναία, Ezr.10:35#1, listed as at 10:30#7), which no verb ends in (story mw-u2w5klk.844; this line said [] before it)
+    expect(listed('Μειχαία', [], opening)).toEqual(expect.arrayContaining([nfc('Μειχαία N-NSF'), nfc('Μειχαίας N-GSM')]));
+    expect(listed('Ἐνκαταλέλοιπα', [], opening)).toEqual([]);
     expect(listed('Ἰωναθάν', [], { capital: () => false })).toEqual([]);
   });
 

@@ -64,7 +64,7 @@ Jdg.8:10#31	V-PMP-GPM	σπάω		0.80
 Jdg.8:11#3	N-NSM	Γεδεών		0.80	
 Jdg.8:11#5	T-GPM	ὁ		0.80	
 Jdg.8:11#6	V-PAP-GPM	σκηνόω		0.80	
-Jdg.8:11#12	N-GSF	Ναβαί	guess	0.40	guess: the model answered with no candidates
+Jdg.8:11#12	N-GSF	Ναβαί	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jdg.8:11#14	N-GSF	Ἰεγεβάλ		0.80	
 Jdg.8:12#3	N-NSM	Ζέβεε		0.80	
 Jdg.8:12#5	N-NSM	Σελμανά		0.80	

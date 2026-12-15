@@ -15,7 +15,7 @@ Gen.12:4#6	P-DSM	αὐτός		0.80
 Gen.12:4#9	V-INI-3S	οἴχομαι		0.80	
 Gen.12:4#11	P-GSM	αὐτός		0.80	
 Gen.12:4#12	N-NSM	Λώτ		0.80	
-Gen.12:4#13	N-NSM	Ἀβράμ	guess	0.40	guess: the model chose outside the candidates
+Gen.12:4#13	N-NSM	Ἀβράμ		0.80	
 Gen.12:4#19	CONJ	ὅτε		0.80	
 Gen.12:4#22	N-GSF	Χαρράν	unsure	0.50	model: unsure
 Gen.12:5#3	N-NSM	Ἀβράμ		0.80	
@@ -109,7 +109,7 @@ Gen.13:1#13	T-NPN	ὁ		0.80
 Gen.13:1#14	P-GSM	αὐτός		0.80	
 Gen.13:1#16	N-NSM	Λώτ		0.80	
 Gen.13:1#18	P-GSM	αὐτός		0.80	
-Gen.13:2#1	N-NSM	Ἀβράμ	guess	0.40	guess: the model chose outside the candidates
+Gen.13:2#1	N-NSM	Ἀβράμ		0.80	
 Gen.13:3#3	CONJ	ὅθεν		0.80	
 Gen.13:3#9	N-GSF	Βαιθήλ	unsure	0.50	model: unsure
 Gen.13:3#13	ADV	οὗ		0.80	
@@ -173,7 +173,7 @@ Gen.13:11#4	N-NSM	Λώτ		0.80
 Gen.13:11#11	V-AAI-3S	ἀπαίρω		0.80	
 Gen.13:11#12	N-NSM	Λώτ		0.80	
 Gen.13:11#21	P-GSM	αὐτός		0.80	
-Gen.13:12#1	N-NSM	Ἀβράμ	guess	0.40	guess: the model chose outside the candidates
+Gen.13:12#1	N-NSM	Ἀβράμ		0.80	
 Gen.13:12#6	N-GSF	Χαναάν	unsure	0.50	model: unsure
 Gen.13:12#7	N-NSM	Λώτ		0.80	
 Gen.13:12#12	T-GPF	ὁ		0.80	
@@ -211,7 +211,7 @@ Gen.14:1#19	N-NSM	Θαλγά		0.80
 Gen.14:2#4	N-GSM	Βάλλα	guess	0.40	guess: the model chose outside the candidates
 Gen.14:2#9	N-GSM	Βαρσά		0.80	
 Gen.14:2#13	N-GSM	Σενναάρ		0.80	
-Gen.14:2#15	N-GSF	Ἀδαμά	guess	0.40	guess: the model chose outside the candidates
+Gen.14:2#15	N-GSF	Ἀδαμά		0.80	
 Gen.14:2#17	N-GSM	Συμόβορ		0.80	
 Gen.14:2#19	N-GSF	Σεβωείμ	unsure	0.50	model: unsure
 Gen.14:2#23	N-GSM	Βαλάκ	unsure	0.50	model: unsure
@@ -240,7 +240,7 @@ Gen.14:7#11	N-NSF	Καδής		0.80
 Gen.14:7#13	V-AAI-3P	κατακόπτω		0.80	
 Gen.14:7#17	N-GSM	Ἀμαλήκ		0.80	
 Gen.14:7#24	N-DSF	Ἁσασάν	unsure	0.50	model: unsure
-Gen.14:8#10	N-GSF	Ἀδαμά	guess	0.40	guess: the model chose outside the candidates
+Gen.14:8#10	N-GSF	Ἀδαμά		0.80	
 Gen.14:8#13	N-GSF	Σεβωείμ	unsure	0.50	model: unsure
 Gen.14:8#16	N-GSM	Βαλάκ	unsure	0.50	model: unsure
 Gen.14:8#19	N-NSF	Σήγωρ		0.80	
@@ -508,7 +508,7 @@ Gen.16:15#14	P-GSM	αὐτός		0.80
 Gen.16:15#17	P-DSM	αὐτός		0.80	
 Gen.16:15#18	N-NSF	Ἄγαρ		0.80	
 Gen.16:15#19	N-ASM	Ἰσμαήλ		0.80	
-Gen.16:16#1	N-NSM	Ἀβράμ	guess	0.40	guess: the model chose outside the candidates
+Gen.16:16#1	N-NSM	Ἀβράμ		0.80	
 Gen.16:16#9	N-NSF	Ἄγαρ		0.80	
 Gen.16:16#12	T-DSM	ὁ		0.80	
 Gen.16:16#13	N-DSM	Ἀβράμ		0.80	

@@ -520,7 +520,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.18:16#20	P-APN	αὐτός		0.80	
 2Ki.18:16#22	N-GPM	Ἀσσύριοι		0.80	
 2Ki.18:17#4	N-GPM	Ἀσσύριοι		0.80	
-2Ki.18:17#9	N-ASM	Ῥαφείς	guess	0.40	guess: the model chose outside the candidates
+2Ki.18:17#9	N-ASM	Ῥαφείς		0.80	
 2Ki.18:17#12	N-ASM	Ῥαψάκης		0.80	
 2Ki.18:17#14	N-GSF	Λαχείς		0.80	
 2Ki.18:17#21	A-DSF	βαρύς		0.80	

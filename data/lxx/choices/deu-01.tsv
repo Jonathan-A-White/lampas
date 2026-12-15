@@ -34,7 +34,7 @@ Deu.1:7#3	V-AAM-2P	ἀπαίρω		0.80
 Deu.1:7#6	V-PNM-2P	εἰσπορεύομαι		0.80	
 Deu.1:7#8	N-ASN	ὄρος		0.80	
 Deu.1:7#9	A-GPM	Ἀμορραῖος		0.80	
-Deu.1:7#15	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+Deu.1:7#15	N-GSF	Ἀραβά		0.80	
 Deu.1:7#17	N-ASN	ὄρος		0.80	
 Deu.1:7#19	N-ASN	πεδίον		0.80	
 Deu.1:7#24	A-ASF	παράλιος		0.80	
@@ -242,7 +242,7 @@ Deu.2:7#36	V-API-2S	ἐπιδέω	unsure	0.50	model: unsure
 Deu.2:8#2	V-2AAI-1P	παρέρχομαι		0.80	
 Deu.2:8#7	N-GSM	Ἠσαῦ		0.80	
 Deu.2:8#11	N-DSN	Σηείρ		0.80	
-Deu.2:8#16	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+Deu.2:8#16	N-GSF	Ἀραβά		0.80	
 Deu.2:8#18	N-GSF	Αἰλών		0.80	
 Deu.2:8#21	N-GSF	Γασιών		0.80	
 Deu.2:8#22	N-GSF	Γάβερ		0.80	
@@ -560,10 +560,10 @@ Deu.3:16#18	T-NSM	ὁ		0.80
 Deu.3:16#19	N-NSM	χείμαρρος	guess	0.40	guess: the model chose outside the candidates
 Deu.3:16#20	N-NSN	ὅριον		0.80	
 Deu.3:16#23	N-GSM	Ἀμμάν		0.80	
-Deu.3:17#3	N-NSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+Deu.3:17#3	N-NSF	Ἀραβά		0.80	
 Deu.3:17#7	N-NSN	ὅριον		0.80	
 Deu.3:17#8	N-GSF	Μαχανάρεθ	unsure	0.50	model: unsure
-Deu.3:17#12	N-GSF	Ἀραβά	guess	0.40	guess: the model chose outside the candidates
+Deu.3:17#12	N-GSF	Ἀραβά		0.80	
 Deu.3:17#16	N-ASF	Ἀσηδώθ	unsure	0.50	model: unsure
 Deu.3:18#7	D-DSM	ἐκεῖνος		0.80	
 Deu.3:18#20	V-AMP-NPM	ἐνοπλίζω		0.80	

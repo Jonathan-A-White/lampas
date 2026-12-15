@@ -26,7 +26,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:4#12	T-GSM	ὁ		0.80	
 1Ch.4:4#13	A-GSM	πρωτότοκος		0.80	
 1Ch.4:4#14	N-GSF	Ἐφράθα		0.80	
-1Ch.4:4#16	N-GSM	Βαιθλάδεν	guess	0.40	guess: the model answered with no candidates
+1Ch.4:4#16	N-GSM	Βαιθλάδεν		0.80	
 1Ch.4:5#2	T-DSM	ὁ		0.80	
 1Ch.4:5#3	N-DSM	Σαρά		0.80	
 1Ch.4:5#5	N-GSM	Θεκῶε		0.80	

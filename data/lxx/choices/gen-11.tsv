@@ -594,7 +594,7 @@ Gen.46:9#7	N-NSM	Ἁσρών		0.80
 Gen.46:9#9	N-NSM	Χαρμί		0.80	
 Gen.46:10#3	N-GSM	Συμεών		0.80	
 Gen.46:10#4	N-NSM	Ἰεμουήλ		0.80	
-Gen.46:10#6	N-NSM	Ἰαμίν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Gen.46:10#6	N-NSM	Ἰαμείν		0.80	
 Gen.46:10#8	N-NSM	Ἄωδ		0.80	
 Gen.46:10#10	N-NSM	Ἰαχείμ		0.80	
 Gen.46:10#12	N-NSM	Σάαρ		0.80	
@@ -631,7 +631,7 @@ Gen.46:15#13	N-ASF	Δείνα		0.80
 Gen.46:15#16	P-GSM	αὐτός		0.80	
 Gen.46:15#25	A-NPF	τρεῖς, τρία	unsure	0.50	model: unsure
 Gen.46:16#3	N-GSM	Γάδ		0.80	
-Gen.46:16#4	N-NSM	Σαφών	guess	0.40	guess: the model chose outside the candidates
+Gen.46:16#4	N-NSM	Σαφών		0.80	
 Gen.46:16#6	N-NSM	Ἁγγείς		0.80	
 Gen.46:16#8	N-NSM	Σαυνίς		0.80	
 Gen.46:16#10	N-NSM	Θασοβάν		0.80	
@@ -685,7 +685,7 @@ Gen.46:21#15	N-NSM	Νοεμάν		0.80
 Gen.46:21#19	N-NSM	Ῥώς		0.80	
 Gen.46:21#21	N-NSM	Μαμφείν		0.80	
 Gen.46:21#23	N-NSM	Ὁφιμίν		0.80	
-Gen.46:21#24	N-NSM	Γηρά	guess	0.40	guess: the model chose outside the candidates
+Gen.46:21#24	N-NSM	Γηρά		0.80	
 Gen.46:22#3	N-GSF	Ῥαχήλ		0.80	
 Gen.46:22#6	N-NSM	Ἰακώβ		0.80	
 Gen.46:23#3	N-GSM	Δάν		0.80	

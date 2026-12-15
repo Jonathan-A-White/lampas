@@ -83,7 +83,7 @@ Jos.17:2#5	N-GSM	Μανασσῆς		0.80
 Jos.17:2#6	T-DPM	ὁ		0.80	
 Jos.17:2#7	A-DPM	λοιπός		0.80	
 Jos.17:2#10	P-GPM	αὐτός		0.80	
-Jos.17:2#13	N-GSM	Ἰέζει	guess	0.40	guess: the model answered with no candidates
+Jos.17:2#13	N-GSM	Ἰέζει		0.80	
 Jos.17:2#17	N-GSM	Κέλεζ		0.80	
 Jos.17:2#21	N-GSM	Ἰεζειήλ		0.80	
 Jos.17:2#25	N-GSM	Συχέμ		0.80	
@@ -473,7 +473,7 @@ Jos.19:18#6	N-NSM	Ἰαζήλ		0.80
 Jos.19:18#8	N-NSM	Χασαλώθ		0.80	
 Jos.19:18#10	N-NSM	Σουνάν		0.80	
 Jos.19:19#2	N-NSM	Ἁγείν		0.80	
-Jos.19:19#4	N-NSM	Σιωνά	guess	0.40	guess: the model chose outside the candidates
+Jos.19:19#4	N-NSM	Σιωνά		0.80	
 Jos.19:19#6	N-NSM	Ῥεηρώθ		0.80	
 Jos.19:19#8	N-NSM	Ἀναχερέθ		0.80	
 Jos.19:20#2	N-NSM	Δαβειρών		0.80	
@@ -574,7 +574,7 @@ Jos.19:36#2	N-NSM	Ἀρμαίθ		0.80
 Jos.19:36#4	N-NSM	Ἁραήλ		0.80	
 Jos.19:36#6	N-NSM	Ἁσώρ		0.80	
 Jos.19:37#2	N-NSM	Κάδες		0.80	
-Jos.19:37#4	N-NSM	Ἀσσαρέι	guess	0.40	guess: the model answered with no candidates
+Jos.19:37#4	N-NSM	Ἀσσαρέι		0.80	
 Jos.19:37#7	N-NSM	Ἁσόρ		0.80	
 Jos.19:38#2	N-NSM	Κερωέ		0.80	
 Jos.19:38#4	N-NSM	Μεγαλά		0.80	

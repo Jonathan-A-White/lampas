@@ -506,7 +506,7 @@ Job.37:23#14	V-PNI-2S	οἴομαι		0.80
 Job.37:24#2	V-FOI-3P	φοβέω	unsure	0.50	model: unsure
 Job.37:24#6	V-FOI-3P	φοβέω	unsure	0.50	model: unsure
 Job.38:1#3	T-ASN	ὁ		0.80	
-Job.38:1#5	N-ASM	Ἐλιοῦς	guess	0.40	guess: the model answered with no candidates
+Job.38:1#5	N-ASM	Ἐλιοῦς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Job.38:1#11	T-DSM	ὁ		0.80	
 Job.38:2#1	I-NSM	τίς		0.80	
 Job.38:2#9	N-APN	ῥῆμα		0.80	
