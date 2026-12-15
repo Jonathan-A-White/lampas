@@ -1,0 +1,15 @@
+ref	parsing	lemma	mark	confidence	note
+Zep.1:3#6	T-NPN	ὁ		0.80	
+Zep.1:13#11	P-GPM	αὐτός		0.80	
+Zep.1:18#4	P-GPM	αὐτός		0.80	
+Zep.1:18#21	N-GSN	ζῆλος		0.80	
+Zep.2:3#13	V-PNM-2P	ἀποκρίνω	unsure	0.50	model: unsure
+Zep.2:10#10	V-API-3P	μεγαλύνω		0.80	
+Zep.2:13#20	A-ASF	ἔρημος	unsure	0.50	model: unsure
+Zep.2:14#2	V-FMI-3P	νέμω		0.80	
+Zep.3:3#8	V-PNP-NPM	ὠρύομαι		0.80	
+Zep.3:4#14	V-PAI-3P	ἀσεβέω		0.80	
+Zep.3:7#16	K-APN	ὅσος		0.80	
+Zep.3:10#4	N-GSF	Αἰθιοπία		0.80	
+Zep.3:12#6	A-ASM	πραΰς		0.80	
+Zep.3:13#25	V-FMI-3P	νέμω		0.80	
