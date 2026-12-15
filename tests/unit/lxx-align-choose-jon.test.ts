@@ -175,6 +175,8 @@ describe.skipIf(!real.run)('Jonah with the model pass', () => {
     expect(verse(8)).not.toMatch(/you,⟨7[,⟩ ]/);
     expect(verse(10)).toContain('he⟨⟩');
     expect(verse(10)).not.toMatch(/\bhe⟨25/);
-    expect(verse(10)).toMatch(/no English yet:.*25 αὐτός P-DPM/);
+    // the aligner's 'he' holds αὐτοῖς and the ship lets it go: a run line that gave it would be refused ('already paired by the aligner'), so it is not listed as having no English (mw-u2w5klk.349.254)
+    expect(verse(10)).not.toMatch(/no English yet:.*25 αὐτός P-DPM/);
+    expect(verse(10)).toMatch(/held by an English pronoun the ship settles: 25 αὐτός P-DPM/);
   }, 10 * HOOK_TIMEOUT_MS);
 });
