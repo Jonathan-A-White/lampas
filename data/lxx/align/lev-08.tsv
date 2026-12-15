@@ -73,37 +73,40 @@ Lev.8:17	5	the	-		0.80
 Lev.8:17	6	commanded	23		0.80
 Lev.8:18	1	near	-		0.80
 Lev.8:18	2	a	-		0.80
-Lev.8:18	2	whole burnt	-		0.80
-Lev.8:18	3	laid	9		0.80
-Lev.8:18	4	of the ram. And Moses killed	-		0.80
-Lev.8:18	5	and Moses poured the blood on the altar round about.	-		0.80
+Lev.8:18	2	whole	-		0.80
+Lev.8:18	3	offering,	-		0.80
+Lev.8:18	4	laid	9		0.80
+Lev.8:18	5	of	-		0.80
+Lev.8:19	1	killed	1		0.80
+Lev.8:19	2	round about.	13		0.80
 Lev.8:20	1	he divided	3		0.80
 Lev.8:20	2	its	-		0.80
 Lev.8:20	3	offered	7		0.80
-Lev.8:20	4	and he washed the belly and the feet with water.	-		0.80
-Lev.8:21	1	whole	-		0.80
-Lev.8:21	2	it	18		0.80
-Lev.8:21	2	is a	-		0.80
-Lev.8:21	2	whole burnt	-		0.80
-Lev.8:21	3	a	-		0.80
-Lev.8:21	3	sweet smelling	22		0.80
-Lev.8:21	3	savor;	21		0.80
-Lev.8:21	3	it	-		0.80
-Lev.8:21	4	a burnt offering	23		0.80
-Lev.8:21	5	the	-		0.80
-Lev.8:21	6	commanded	28		0.80
+Lev.8:21	1	he	-		0.80
+Lev.8:21	2	with	-		0.80
+Lev.8:21	3	whole	-		0.80
+Lev.8:21	4	it	18		0.80
+Lev.8:21	4	is a	-		0.80
+Lev.8:21	4	whole	-		0.80
+Lev.8:21	5	offering	-		0.80
+Lev.8:21	6	a	-		0.80
+Lev.8:21	6	sweet smelling	22		0.80
+Lev.8:21	6	savor;	21		0.80
+Lev.8:21	6	it	-		0.80
+Lev.8:21	7	a burnt offering	23		0.80
+Lev.8:21	8	the	-		0.80
+Lev.8:21	9	commanded	28		0.80
 Lev.8:22	1	of	-		0.80
-Lev.8:22	2	his	-		0.80
-Lev.8:22	3	laid	10		0.80
-Lev.8:22	4	of	-		0.80
-Lev.8:22	5	and	-		0.80
-Lev.8:22	6	killed him;	-		0.80
-Lev.8:23	1	of	15		0.80
-Lev.8:23	2	of	24		0.80
+Lev.8:22	2	laid	10		0.80
+Lev.8:22	3	of	-		0.80
 Lev.8:23	2	his	-		0.80
-Lev.8:23	3	great toe	31		0.80
-Lev.8:23	3	of	32		0.80
-Lev.8:23	3	his	-		0.80
+Lev.8:23	3	of	15		0.80
+Lev.8:23	4	of	24		0.80
+Lev.8:23	4	his	-		0.80
+Lev.8:23	5	great toe	31		0.80
+Lev.8:23	5	of	32		0.80
+Lev.8:23	5	his	-		0.80
+Lev.8:23	1	killed him;	-		0.80
 Lev.8:24	1	near	-		0.80
 Lev.8:24	2	of	-		0.80
 Lev.8:24	3	of	15		0.80
@@ -211,6 +214,9 @@ Lev.8:36	1	performed	1		0.80
 Lev.8:36	2	these	8		0.80
 Lev.8:36	3	the	-		0.80
 Lev.8:36	4	commanded	11		0.80
+Lev.8:22	ok	consecration,	8		0.80
+Lev.8:23	ok	tip	14		0.80
+Lev.8:23	ok	thumb	23		0.80
 Lev.8:14	fix	his	15		0.80
 Lev.8:14	fix	their	-		0.80
 Lev.8:14	fix	sons	13,14		0.80
@@ -228,9 +234,7 @@ Lev.8:21	fix	it is	24		0.80
 Lev.8:21	fix	is a	19		0.80
 Lev.8:22	fix	his	15		0.80
 Lev.8:22	fix	their	18		0.80
-Lev.8:22	fix	he killed him;	-		0.80
 Lev.8:23	fix	his blood,	8,9		0.80
-Lev.8:23	fix	it	2		0.80
 Lev.8:24	fix	brought near	1		0.80
 Lev.8:26	fix	of	4		0.80
 Lev.8:26	fix	with	16		0.80
@@ -255,3 +259,5 @@ Lev.8:30	fix	and his sons,	24,25,26,27		0.80
 Lev.8:30	fix	and the garments	28,29,30		0.80
 Lev.8:30	fix	of his sons	31,32,33		0.80
 Lev.8:30	fix	with him.	34,35		0.80
+Lev.8:23	fix	and he killed him;	0,1,2		0.80
+Lev.8:23	fix	it	-		0.80

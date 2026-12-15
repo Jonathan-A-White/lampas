@@ -57,8 +57,9 @@ Lev.2:8	1	he shall	-		0.80
 Lev.2:8	2	he shall	5		0.80
 Lev.2:8	3	shall	-		0.80
 Lev.2:8	4	it	-		0.80
+Lev.2:8	5	shall	-		0.80
 Lev.2:9	1	And	-		0.80
-Lev.2:9	2	shall approach the altar, and shall	-		0.80
+Lev.2:9	2	and shall	-		0.80
 Lev.2:9	2	take	0		0.80
 Lev.2:9	3	from	-		0.80
 Lev.2:9	4	a	6		0.80
@@ -127,3 +128,6 @@ Lev.2:16	4	its	15		0.80
 Lev.2:16	5	is a	-		0.80
 Lev.2:16	5	burnt offering	18		0.80
 Lev.2:16	6	the	-		0.80
+Lev.2:8	ok	offer	1		0.80
+Lev.2:8	fix	shall approach	17,18		0.80
+Lev.2:8	fix	to the Lord,	9,10		0.80

@@ -966,6 +966,17 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'amo 8:2', head: "And he said, What see you, Amos? And I said, A fowler's basket.", greek: 'amo 8:1' },
   // Psalm 30:17 (the USFM's 30:16, a verse after the title) begins 'and from them that persecute me.' (Swete's 30:16 ends καὶ ἐκ τῶν καταδιωκόντων με).
   { usfm: 'psa 30:16', head: 'and from them that persecute me.', greek: 'psa 30:16' },
+  // mw-u2w5klk.876 (Leviticus, each edge read against Swete's verses): 1:1 ends 'Speak to the children of Israel, and you shall say to them,' (Swete's 1:2, Λάλησον τοῖς υἱοῖς Ἰσραὴλ καὶ ἐρεῖς πρὸς αὐτούς); 1:11 begins
+  // 'And he shall lay his hand on its head;' (the end of Swete's 1:10, καὶ ἐπιθήσει τὴν χεῖρα ἐπὶ τὴν κεφαλὴν αὐτοῦ); 2:9 holds 'shall approach the altar,' (the end of Swete's 2:8, καὶ προσεγγίσας πρὸς τὸ θυσιαστήριον);
+  // 6:4 holds Swete's 6:4 and 6:5 (LXX2012_ROWS) and from 'of any kind,' it is the Greek 6:5 (ἀπὸ παντὸς πράγματος οὗ ὤμοσεν ...); 8:18 holds Swete's 8:18 and 8:19 and from 'And Moses killed the ram:' it is the Greek 8:19;
+  // 8:19 ends 'and he washed the belly and the feet with water.' (the start of Swete's 8:21, καὶ τὴν κοιλίαν καὶ τοὺς πόδας ἔπλυνεν ὕδατι) and 8:21 ends 'and he killed him;' (the start of Swete's 8:23, καὶ ἔσφαξεν αὐτόν).
+  { usfm: 'lev 1:1', tail: 'Speak to the children of Israel, and you shall say to them,', greek: 'lev 1:2' },
+  { usfm: 'lev 1:11', head: 'And he shall lay his hand on its head;', greek: 'lev 1:10' },
+  { usfm: 'lev 2:9', mid: 'shall approach the altar,', at: 'end', greek: 'lev 2:8' },
+  { usfm: 'lev 6:4', tail: 'of any kind, about which he swore unjustly, he shall even restore it in full; and he shall add to it a fifth part besides; he shall restore it to him whose it is in the day in which he happens to be convicted.', greek: 'lev 6:5' },
+  { usfm: 'lev 8:18', tail: 'And Moses killed the ram: and Moses poured the blood on the altar round about.', greek: 'lev 8:19' },
+  { usfm: 'lev 8:19', tail: 'and he washed the belly and the feet with water.', greek: 'lev 8:21' },
+  { usfm: 'lev 8:21', tail: 'and he killed him;', greek: 'lev 8:23' },
   // Numbers 1:2 ends 'every male' (the start of Swete's 1:3, πᾶς ἄρσην), 1:10 begins 'Of the sons of Joseph, of Ephraim, Elisama the son of Emiud:' (the end of Swete's 1:9, τῶν υἱῶν Ἰωσήφ, τῶν Ἐφράιμ Ἐλεισαμὰ υἱὸς Ἐμιούδ)
   // and 3:27 ends 'according to number.' (the start of Swete's 3:28, κατὰ ἀριθμόν).
   { usfm: 'num 1:2', tail: 'every male', greek: 'num 1:3' },

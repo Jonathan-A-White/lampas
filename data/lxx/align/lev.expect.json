@@ -1,37 +1,26 @@
 {
   "reasons": {
-    "other-verse-lev-1-8": "LXX2012's English of this verse renders the Greek of the neighbouring verse, so the Greek words that render it are in that verse and have no chunk here to point at (Leviticus 1:1's 'Speak to the children of Israel' is Swete's 1:2 Λάλησον τοῖς υἱοῖς Ἰσραήλ; 1:11's 'lay his hand on its head' is Swete's 1:10; 2:9's 'approach the altar' Swete's 2:8; the English under Swete's 6:4 also renders Swete's 6:5, and that under 8:18 also 8:19; the English under 8:20 ends with the washing that opens Swete's 8:21, and that under 8:22 with the killing that opens 8:23): the like of Genesis 37:32 (mw-u2w5klk.349.9, mw-u2w5klk.349.134).",
     "added-clause-lev-1-8": "Brenton prints the list of Leviticus 8:30 twice, once for the sprinkling and again after a clause 'And he sanctified Aaron'; Swete's 8:30 has the list once and no sanctifying clause, so the second printing has no Greek word to point at (mw-u2w5klk.349.134).",
-    "paired-or-added-lev-1-8": "Either the Greek word that renders it is a pair the aligner made to another English word of its phrase that no fix row has yet moved (the 'offering' and 'whole' of 'whole burnt offering' beside ὁλοκαύτωμα, the 'flour' of 'fine flour' beside σεμίδαλις, 'take away', 'pour out' and 'brought near' beside one Greek verb), or Brenton's English adds it to turn a Greek phrase into English ('forth', 'thing', 'things', 'matter', 'seven' of 'seven times'); each was read against its verse (mw-u2w5klk.349.9)."
+    "paired-or-added-lev-1-8": "Either the Greek word that renders it is a pair the aligner made to another English word of its phrase that no fix row has yet moved (the 'offering' and 'whole' of 'whole burnt offering' beside ὁλοκαύτωμα, the 'flour' of 'fine flour' beside σεμίδαλις, 'take away', 'pour out' and 'brought near' beside one Greek verb), or Brenton's English adds it to turn a Greek phrase into English ('forth', 'thing', 'things', 'matter', 'seven' of 'seven times', 'redress' and 'restore' where Brenton supplies the verb of an 'or the injury', 'pass' of 'it shall come to pass', 'part' and 'besides' of 'a fifth part besides'), or is the 'again' of 'called Moses again', the ἀνα- of the one Greek verb ἀνεκάλεσεν that 'called' holds; each was read against its verse (mw-u2w5klk.349.9, mw-u2w5klk.876)."
   },
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 18,
+      "model": 8,
       "leftovers": [
-        ["1:1:again", "other-verse-lev-1-8"],
-        ["1:1:children", "other-verse-lev-1-8"],
-        ["1:1:israel", "other-verse-lev-1-8"],
-        ["1:1:saying", "other-verse-lev-1-8"],
-        ["1:1:speak", "other-verse-lev-1-8"],
+        ["1:1:again", "paired-or-added-lev-1-8"],
         ["1:3:offering", "paired-or-added-lev-1-8"],
         ["1:3:whole", "paired-or-added-lev-1-8"],
         ["1:4:thing", "paired-or-added-lev-1-8"],
         ["1:6:burnt", "paired-or-added-lev-1-8"],
         ["1:6:whole", "paired-or-added-lev-1-8"],
-        ["1:10:blemish", "paired-or-added-lev-1-8"],
-        ["1:10:whole", "paired-or-added-lev-1-8"],
-        ["1:11:hand", "other-verse-lev-1-8"],
-        ["1:11:head", "other-verse-lev-1-8"],
-        ["1:11:lay", "other-verse-lev-1-8"],
-        ["1:11:north", "other-verse-lev-1-8"],
         ["1:15:wring", "paired-or-added-lev-1-8"],
         ["1:16:forth", "paired-or-added-lev-1-8"]
       ]
     },
     "2": {
       "gaps": 0,
-      "model": 12,
+      "model": 10,
       "leftovers": [
         ["2:1:flour", "paired-or-added-lev-1-8"],
         ["2:2:fine", "paired-or-added-lev-1-8"],
@@ -41,8 +30,6 @@
         ["2:5:offerings", "paired-or-added-lev-1-8"],
         ["2:7:fine", "paired-or-added-lev-1-8"],
         ["2:7:flour", "paired-or-added-lev-1-8"],
-        ["2:9:altar", "other-verse-lev-1-8"],
-        ["2:9:approach", "other-verse-lev-1-8"],
         ["2:11:gift", "paired-or-added-lev-1-8"],
         ["2:16:taken", "paired-or-added-lev-1-8"]
       ]
@@ -168,26 +155,15 @@
     },
     "6": {
       "gaps": 0,
-      "model": 54,
+      "model": 43,
       "leftovers": [
         ["6:2:matter", "paired-or-added-lev-1-8"],
         ["6:3:things", "paired-or-added-lev-1-8"],
-        ["6:4:add", "other-verse-lev-1-8"],
-        ["6:4:besides", "other-verse-lev-1-8"],
-        ["6:4:convicted", "other-verse-lev-1-8"],
-        ["6:4:day", "other-verse-lev-1-8"],
-        ["6:4:fifth", "other-verse-lev-1-8"],
-        ["6:4:full", "other-verse-lev-1-8"],
-        ["6:4:happens", "other-verse-lev-1-8"],
-        ["6:4:kind", "other-verse-lev-1-8"],
-        ["6:4:part", "other-verse-lev-1-8"],
-        ["6:4:pass", "other-verse-lev-1-8"],
-        ["6:4:redress", "other-verse-lev-1-8"],
-        ["6:4:restore", "other-verse-lev-1-8"],
-        ["6:4:restore", "other-verse-lev-1-8"],
-        ["6:4:restore", "other-verse-lev-1-8"],
-        ["6:4:swore", "other-verse-lev-1-8"],
-        ["6:4:unjustly", "other-verse-lev-1-8"],
+        ["6:4:pass", "paired-or-added-lev-1-8"],
+        ["6:4:redress", "paired-or-added-lev-1-8"],
+        ["6:4:restore", "paired-or-added-lev-1-8"],
+        ["6:5:besides", "paired-or-added-lev-1-8"],
+        ["6:5:part", "paired-or-added-lev-1-8"],
         ["6:6:amount", "paired-or-added-lev-1-8"],
         ["6:6:thing", "paired-or-added-lev-1-8"],
         ["6:7:things", "paired-or-added-lev-1-8"],
@@ -253,7 +229,7 @@
     },
     "8": {
       "gaps": 0,
-      "model": 38,
+      "model": 25,
       "leftovers": [
         ["8:5:thing", "paired-or-added-lev-1-8"],
         ["8:6:near", "paired-or-added-lev-1-8"],
@@ -270,19 +246,6 @@
         ["8:13:near", "paired-or-added-lev-1-8"],
         ["8:14:near", "paired-or-added-lev-1-8"],
         ["8:15:poured", "paired-or-added-lev-1-8"],
-        ["8:18:altar", "other-verse-lev-1-8"],
-        ["8:18:blood", "other-verse-lev-1-8"],
-        ["8:18:killed", "other-verse-lev-1-8"],
-        ["8:18:moses", "other-verse-lev-1-8"],
-        ["8:18:moses", "other-verse-lev-1-8"],
-        ["8:18:poured", "other-verse-lev-1-8"],
-        ["8:18:ram", "other-verse-lev-1-8"],
-        ["8:18:round", "other-verse-lev-1-8"],
-        ["8:20:belly", "other-verse-lev-1-8"],
-        ["8:20:feet", "other-verse-lev-1-8"],
-        ["8:20:washed", "other-verse-lev-1-8"],
-        ["8:20:water", "other-verse-lev-1-8"],
-        ["8:22:killed", "other-verse-lev-1-8"],
         ["8:30:aaron", "added-clause-lev-1-8"],
         ["8:30:garments", "added-clause-lev-1-8"],
         ["8:30:garments", "added-clause-lev-1-8"],
