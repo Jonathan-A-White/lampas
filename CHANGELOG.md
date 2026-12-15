@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.635
+_2026-12-15_
+- Fixed: In the Septuagint's 1 Samuel 1 to 6, English words at the start or end of ten verses now open the Greek word they translate, not a neighbouring verse's.
+
 ## 0.7.634
 _2026-12-15_
 - Fixed: In Exodus 15:2, "my father's" now points at the Greek words "of my father" together, where "my" had landed on the wrong word.
