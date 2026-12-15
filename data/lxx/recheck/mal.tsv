@@ -1,0 +1,18 @@
+ref	parsing	lemma	mark	confidence	note
+Mal.1:2#14	N-NSM	Ἠσαῦ		0.80	
+Mal.1:3#17	N-APN	δόμα		0.80	
+Mal.1:6#8	P-GSM	αὐτός		0.80	
+Mal.1:6#46	N-ASN	ὄνομα		0.80	
+Mal.1:10#22	N-NSM	παντοκράτωρ		0.80	
+Mal.1:14#11	P-GSM	αὐτός	unsure	0.50	model: unsure
+Mal.2:3#3	V-PAI-1S	ἀφορίζω		0.80	
+Mal.2:15#3	A-ASN	καλός	unsure	0.50	model: unsure
+Mal.2:16#9	T-GSM	ὁ		0.80	
+Mal.2:16#30	V-2AAS-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.3:1#13	ADV	ἐξαίφνης	guess	0.40	guess: the model answered with no candidates
+Mal.3:4#8	N-GSF	Ἱερουσαλήμ		0.80	
+Mal.3:7#13	V-AAI-2P	ἐκκλίνω		0.80	
+Mal.3:7#23	V-FPI-1S	ἐπιστρέφω		0.80	
+Mal.3:7#33	I-DSN	τίς	unsure	0.50	model: unsure
+Mal.3:18#15	T-GSM	ὁ		0.80	
+Mal.4:2#16	P-GSM	αὐτός		0.80	
