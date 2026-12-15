@@ -687,6 +687,12 @@ function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: st
         }
       }
     }
+    // the dative plural of a noun whose stem has a ν the nominative lacks (ῥισίν, Wis.2:2#16: ῥίς, stem ῥιν-): TBESG heads the stem (ῥίν, N-F), so the lemma is its ν as a ς; read only when the word has no candidate
+    if (alone && !datived && /ισ$/.test(dative[1])) {
+      for (const entry of lexicon.get(`${dative[1].slice(0, -1)}ν`) ?? []) {
+        if (/ιν$/.test(bareOf(entry.lemma)) && nominalGender(entry) === 'F') offer(`${entry.lemma.slice(0, -1)}ς`, 'N-DPF');
+      }
+    }
     // a noun in -μα TBESG lacks (ὀλισθρήμασιν, χρώμασιν, ψεύμασιν; story mw-u2w5klk.630) is read from the form alone when the word has no candidate: the lemma is the form without its -σιν, in the accents it can have
     if (alone && !datived && /μασιν?$/.test(bare) && bare.length > 6 && !isCapital(alone)) for (const lemma of maLemmas(alone)) offer(lemma, 'N-DPN');
   }
@@ -707,7 +713,7 @@ function nominalEndingReadings(bare: string, lexicon: Lexicon, offer: (lemma: st
       if (/ις$/.test(entry.lemma) && (own || ((nominalGender(entry) === 'F' || sisNoun(entry)) && (alone || /[εη]σιν$/.test(bare))))) offer(entry.lemma, 'N-ASF');
     }
     // a noun TBESG lacks (ἐπικράτησιν, ἔκθεσιν; story mw-u2w5klk.553) is read from the form alone (`alone`, the form in its own spelling) when the word has no candidate, in -ησιν and -εσιν only: a form in -ωσιν
-    // is a verb's subjunctive as often (λύωσιν), in -ασιν a perfect's third plural or a dative plural, and a capital is a name. In -τασιν, -βασιν and -φρασιν (κατάστασιν, πρόσβασιν, μετάφρασιν) it is a noun
+    // is a verb's subjunctive as often (λύωσιν; paradigmReadings' last step reads it when no rule gave the word a verb's reading), in -ασιν a perfect's third plural or a dative plural, and a capital is a name. In -τασιν, -βασιν and -φρασιν (κατάστασιν, πρόσβασιν, μετάφρασιν) it is a noun
     // with its accent not on the α (a perfect's third plural is accented before the -κασιν, -νασιν; story mw-u2w5klk.630)
     const noun = /[εη]σιν$/.test(bare) || (/(τ|β|φρ)ασιν$/.test(bare) && !/α[\u0300\u0301\u0342]σι/u.test(alone?.normalize('NFD') ?? ''));
     if (alone && entries.length === 0 && noun && bare.length > 6 && !isCapital(alone) && alone.normalize('NFC').endsWith('ν')) offer(`${withoutEncliticAccent(alone.normalize('NFC').slice(0, -1))}ς`, 'N-ASF');
@@ -1340,6 +1346,16 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       if (!'τδθ'.includes(bare[i]) || !'αεηιουω'.includes(bare[i - 1])) continue;
       const spelled = `${bare.slice(0, i)}ν${bare.slice(i)}`;
       for (const r of paradigmReadings(spelled, [], tbesg, true).add) if (r.morph.startsWith('V-')) offer(r.lemma, r.morph);
+    }
+  }
+  // 28. a noun in -ωσις TBESG lacks (στοιχείωσιν, 2Ma.7:22#21), the last rule, for a word no rule above read: a form in -ωσιν is a verb's subjunctive as often, and the verb's rules (second aorists: φύγωσιν) and
+  // the dative plural of another noun (αἰχμάλωσιν) read it first. It is no verb's when its ω has no accent (an aorist passive's or second aorist's is -θῶσιν, -γῶσιν), the letter before is no σ, ξ or ψ (an
+  // aorist's -σωσιν) or a liquid verb's -ανωσιν, -ηνωσιν (ἐκφάνωσιν, Sir.38:33#18, of ἐκφαίνω), and TBESG has no verb of the form without its -σιν (λύωσιν is λύω's); story mw-u2w5klk.858
+  if (!respelled && candidates.length === 0 && add.length === 0 && /ωσιν$/.test(bare) && bare.length > 6 && !isCapital(form) && form.normalize('NFC').endsWith('ν')) {
+    const nfd = form.normalize('NFD');
+    const verbs = lexicon.get(bare.slice(0, -3)) ?? [];
+    if (!/ω[\u0300\u0301\u0342]/u.test(nfd) && !/[σξψ]ωσιν$/.test(bare) && !/[αη]νωσιν$/.test(bare) && !lexicon.has(`${bare.slice(0, -1)}σ`) && !verbs.some((e) => /(^|[ /])G:V\b/.test(e.pos))) {
+      offer(`${withoutEncliticAccent(form.normalize('NFC').slice(0, -1))}ς`, 'N-ASF');
     }
   }
   return { add, drop };

@@ -13,7 +13,7 @@ const row = (n: number, lemma: string, pos: string): string => `G${9500 + n}\tG$
 
 const lexicon = readTbesg(
   [
-    ['ἐλέφας', 'N-M'], ['ἀρήν', 'N-M'], ['μάστιξ', 'N-F'], ['ὀλίσθημα', 'N-N'], ['γένημα', ''], ['ἀνθομολόγησις', 'V'], ['ἔγκτησις', 'N'], ['ἕνωσις', ''], ['ἔκθεσις', 'N-F'], ['δύω', 'V'], ['λύω', 'V'], ['γίνομαι', 'V'], ['πείθω', 'V'], ['ἀπολλύω', 'V'], ['συνίημι', 'V'], ['ἀφίημι', 'V'], ['ἔρχομαι', 'V'], ['συστρέφω', 'V'], ['ἀληθής', 'A'], ['ποιμήν', 'N-M'], ['παραγίνομαι', 'V'],
+    ['ἐλέφας', 'N-M'], ['ἀρήν', 'N-M'], ['μάστιξ', 'N-F'], ['ὀλίσθημα', 'N-N'], ['γένημα', ''], ['ἀνθομολόγησις', 'V'], ['ἔγκτησις', 'N'], ['ἕνωσις', ''], ['ἔκθεσις', 'N-F'], ['δύω', 'V'], ['λύω', 'V'], ['γίνομαι', 'V'], ['πείθω', 'V'], ['ἀπολλύω', 'V'], ['συνίημι', 'V'], ['ἀφίημι', 'V'], ['ἔρχομαι', 'V'], ['συστρέφω', 'V'], ['ἀληθής', 'A'], ['ποιμήν', 'N-M'], ['παραγίνομαι', 'V'], ['ῥίν', 'N-F'], ['στοιχεῖον', 'N-N'], ['ἐνδύω', 'V'], ['φεύγω', 'V'], ['αἰχμάλωτος', 'N-M'],
   ]
     .map(([l, p], i) => row(i, l, p))
     .join('\n'),
@@ -175,5 +175,36 @@ describe('the participles and the -ής adjectives the listing built no reading 
     expect(listed('ἀφιοῦσιν')).toContain(nfc('ἀφίημι V-PAP-DPM'));
     expect(listed('συνιοῦσι')).toContain(nfc('συνίημι V-PAP-DPM'));
     expect(listed('ποιοῦσιν').some((x) => x.includes('ίημι'))).toBe(false);
+  });
+});
+
+// Story mw-u2w5klk.858: στοιχείωσιν (2Ma.7:22#21) and ῥισίν (Wis.2:2#16) had no candidate in the listing.
+describe('the noun in -ωσις and the dative plural of ῥίς the listing built no reading for (mw-u2w5klk.858)', () => {
+  it('reads a noun in -ωσις TBESG lacks from the form alone: στοιχείωσιν (2Ma.7:22#21) is στοιχείωσις N-ASF', () => {
+    expect(listed('στοιχείωσιν')).toContain(nfc('στοιχείωσις N-ASF'));
+    expect(listed('φανέρωσιν')).toContain(nfc('φανέρωσις N-ASF'));
+  });
+
+  it("does not read a verb's subjunctive in -ωσιν as a noun: the present of a verb TBESG has, an accent on the ω, an aorist in -σωσιν, a word with a candidate, a name", () => {
+    for (const form of ['λύωσιν', 'ἐνδύωσιν', 'ἀποπλανηθῶσιν', 'φυλαχθῶσιν', 'ἀπαλλαγῶσι', 'ἐπευθυμήσωσιν', 'ἐπιθυμήσωσιν', 'ἐκφάνωσιν', 'ἱστᾶσιν']) {
+      expect(listed(form).some((x) => x.includes('N-ASF')), form).toBe(false);
+    }
+    // a word another rule reads is not read as a noun beside it: φύγωσιν (1Ma.10:43#4) is φεύγω's second aorist, αἰχμάλωσιν (Ezr.5:5#8) the dative plural of αἰχμάλωτος
+    expect(listed('φύγωσιν').some((x) => x.includes('N-ASF'))).toBe(false);
+    expect(listed('φύγωσιν')).toContain(nfc('φεύγω V-2AAS-3P'));
+    expect(listed('αἰχμάλωσιν').some((x) => x.includes('N-ASF'))).toBe(false);
+    expect(listed('στοιχείωσιν', [cand('λύω', 'V-PAS-3P')]).some((x) => x.includes('N-ASF'))).toBe(false);
+    expect(listed('Στοιχείωσιν').some((x) => x.includes('N-ASF'))).toBe(false);
+  });
+
+  it('reads the dative plural of ῥίς, whose stem is ῥιν-: ῥισὶν (Wis.2:2#16) is ῥίς N-DPF', () => {
+    expect(listed('ῥισὶν')).toContain(nfc('ῥίς N-DPF'));
+    expect(listed('ῥισίν')).toContain(nfc('ῥίς N-DPF'));
+    expect(listed('ῥισί')).toContain(nfc('ῥίς N-DPF'));
+  });
+
+  it('gives ῥισίν no reading when the word has a candidate, or when TBESG has no stem in -ιν for the form', () => {
+    expect(listed('ῥισίν', [cand('λύω', 'V-PAI-3S')]).some((x) => x.includes('N-DPF'))).toBe(false);
+    expect(listed('κρισίν').some((x) => x.includes('N-DPF'))).toBe(false);
   });
 });
