@@ -37,6 +37,11 @@ export const NOTE_GUESS_MARKED = 'guess: marked by the model';
  * form's own spelling, another word altogether). The note is documentation: the reader and the ship ignore it, `lxx:rechoose` counts the rows that lack it.
  */
 export const NOTE_GUESS_CHECKED = 'guess: checked, the listing offers this parsing under another lemma and this one is kept';
+/**
+ * A checked note may go on with ': <the listing's lemma and why this one is kept>' (story mw-u2w5klk.878: Ἀμαληκείτης for the listing's form-built Ἀμαληκείτος). The reason must be there: the bare note is the first form, a note that
+ * only begins like it is no check.
+ */
+export const isCheckedNote = (note: string): boolean => note === NOTE_GUESS_CHECKED || (note.startsWith(`${NOTE_GUESS_CHECKED}: `) && note.length > NOTE_GUESS_CHECKED.length + 2 && note.trim() === note);
 export const NOTE_UNSURE = 'model: unsure';
 
 const MARKS: readonly string[] = ['', 'unsure', 'guess'];

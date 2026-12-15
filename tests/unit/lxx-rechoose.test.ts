@@ -199,6 +199,16 @@ describe('a guess row whose parsing the listing offers under another lemma (stor
     expect(got.others.map((o) => o.ref)).toEqual(['Gen.44:16#5']);
   });
 
+  it('does not list a row whose note carries the checked note and then says why the lemma is kept (mw-u2w5klk.878)', () => {
+    const text = file(ἥκατε.replace(OUTSIDE, `${NOTE_GUESS_CHECKED}: the listing's ἵημι is another word`), ἀντεροῦμεν);
+    const got = rechooseText(text, pending);
+    expect(got.text).toBe(text);
+    expect(got.others.map((o) => o.ref)).toEqual(['Gen.44:16#5']);
+    // a note that only begins like it, or has no reason after it, is not a person's check
+    expect(rechooseText(file(ἥκατε.replace(OUTSIDE, `${NOTE_GUESS_CHECKED}ish`)), pending).others).toHaveLength(1);
+    expect(rechooseText(file(ἥκατε.replace(OUTSIDE, `${NOTE_GUESS_CHECKED}: `)), pending).others).toHaveLength(1);
+  });
+
   it('does not list a row whose parsing no candidate reads, one the tool rewrites, or one that names another spelling', () => {
     const text = file(
       `Gen.42:7#20\tV-AAI-1S\tἥκω\tguess\t0.40\t${OUTSIDE}`,
