@@ -1271,6 +1271,24 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(39, 18, 'I lifted')).toEqual(['ὕψωσα']);
   });
 
+  // mw-u2w5klk.349.247 (found by .84): in Genesis 38:14 'Selom was grown;' the aligner's gloss crossed μέγας and υἱός: 'grown;' sat on υἱὸς 30 and the 'she' of 'she saw' on αὐτοῦ 31 ('Selom ὁ υἱὸς αὐτοῦ',
+  // Brenton's 'Selom'). Two fix rows of gen-38.tsv give 'Selom' its ὁ υἱὸς and 'grown;' its μέγας; the 'she' goes with 'saw' (ἴδεν) and holds no αὐτοῦ. 38:11's 'grown;' is the same μέγας.
+  it("gives 'grown;' of Genesis 38:11 and 38:14 its μέγας, 'Selom' of 38:14 its υἱὸς, and the 'she' of 'she saw' no αὐτοῦ", () => {
+    const greek = (n: number, v: number, text: string): string[] => {
+      const verse = withModel.get(n)!.verses.find((x) => x.n === v)!;
+      const chunks = verse.e.filter((c) => c.t === text);
+      expect(chunks, `${n}:${v} '${text}' is one chunk`).toHaveLength(1);
+      return chunks[0].g.map((i) => verse.g[i].t);
+    };
+    expect(greek(38, 14, 'grown;')).toEqual(['μέγας']);
+    expect(greek(38, 14, 'Selom')).toEqual(['Σηλὼμ', 'ὁ', 'υἱὸς']);
+    expect(greek(38, 14, 'she saw')).toEqual(['ἴδεν']);
+    expect(greek(38, 11, 'grown;')).toEqual(['μέγας']);
+    const verse = withModel.get(38)!.verses.find((x) => x.n === 14)!;
+    expect(verse.g[31].t).toMatch(/^αὐτοῦ/);
+    expect(verse.e.filter((c) => c.g.includes(31)).map((c) => c.t)).toEqual([]);
+  });
+
   // mw-u2w5klk.349.153: the aligner paired every English pronoun to an αὐτός by place, whatever its case and number (align.ts settlePronouns, the table pronounFits)
   it('gives no pronoun chunk of Genesis 1 to 11 an αὐτός of the wrong case or number', () => {
     const wrong = [...withModel].filter(([n]) => n <= 11).flatMap(([n, chapter]) => chapter.verses.flatMap((verse) => pronounMisfits(`${n}:${verse.n}`, verse)));
