@@ -141,6 +141,11 @@ describe.skipIf(!real.run)('Job with the model pass', () => {
     expect(greek(9, 22, /slays the great/)).toEqual(['Μέγαν', 'καὶ', 'δυνάστην', 'ἀπολλύει']);
   });
 
+  // mw-u2w5klk.349.252: Job 7:21 'my sin?' was 'my' on τῆς and 'sin?' on ἁμαρτίας, with μου (13) no English
+  it('gives "my sin?" of Job 7:21 the three Greek words that say it, τῆς ἁμαρτίας μου', () => {
+    expect(greek(7, 21, /my sin/)).toEqual(['τῆς', 'ἁμαρτίας', 'μου;']);
+  });
+
   it('gives "went out" of Job 1:12 the verb that says it, and "Neither will your reproof cause" of Job 6:26 its four words', () => {
     expect(greek(1, 12, /went out/)).toEqual(['ἐξῆλθεν']);
     expect(greek(6, 26, /Neither will your reproof/)).toEqual(['οὐδὲ', 'ὁ', 'ἔλεγχος', 'ὑμῶν']);
