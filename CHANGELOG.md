@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.631
+_2026-12-15_
+- Fixed: Swiping up from the bottom of the screen to go Home no longer opens the split in the Reader; the Split button is the way.
+
 ## 0.7.630
 _2026-12-15_
 - Fixed: A few Greek words in the Old Testament that were shown with the wrong gender or person (such as Shechem, the horses of Exodus 14 and "of yourself") now show the right one.

@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.631",
+    "date": "2026-12-15",
+    "story": "mw-fnvjof.17.446",
+    "kind": "fixed",
+    "text": "Swiping up from the bottom of the screen to go Home no longer opens the split in the Reader; the Split button is the way."
+  },
+  {
     "version": "0.7.630",
     "date": "2026-12-15",
     "story": "mw-u2w5klk.855",
