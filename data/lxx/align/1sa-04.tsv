@@ -57,8 +57,13 @@ ref	run	text	g	mark	confidence
 1sa.4:6	10	was	-		0.80
 1sa.4:7	1	the Philistines	2,3		0.80
 1sa.4:7	2	are	-		0.80
-1sa.4:7	3	camp.	14		0.80
-1sa.4:8	1	to us, O Lord, deliver us today for such a thing has not happened aforetime: woe to us,	-		0.80
+1sa.4:7	3	that are	-		0.80
+1sa.4:7	4	us,	-		0.80
+1sa.4:7	5	deliver us	-		0.80
+1sa.4:7	6	a thing has	-		0.80
+1sa.4:7	7	happened	-		0.80
+1sa.4:7	7	aforetime:	25,26,27		0.80
+1sa.4:8	1	to us,	1		0.80
 1sa.4:8	1	who	2		0.80
 1sa.4:8	1	shall deliver us	-		0.80
 1sa.4:8	2	the	7		0.80
@@ -113,20 +118,23 @@ ref	run	text	g	mark	confidence
 1sa.4:15	1	Heli	1		0.80
 1sa.4:15	1	was	-		0.80
 1sa.4:15	2	old,	2		0.80
-1sa.4:15	3	were	-		0.80
-1sa.4:16	1	Heli said to them that stood round about him, What is	-		0.80
-1sa.4:16	2	voice of this sound? And the	-		0.80
-1sa.4:16	3	advanced	4		0.80
-1sa.4:16	3	to Heli,	5		0.80
-1sa.4:16	3	and	-		0.80
-1sa.4:16	4	to	-		0.80
-1sa.4:16	5	am he that	11		0.80
-1sa.4:16	6	of	-		0.80
-1sa.4:16	7	I have	-		0.80
-1sa.4:16	8	Heli	-		0.80
-1sa.4:16	9	What	24		0.80
-1sa.4:16	10	the even,	25,27		0.80
-1sa.4:16	10	my son?	28		0.80
+1sa.4:15	3	his	-		0.80
+1sa.4:15	4	were	-		0.80
+1sa.4:15	5	Heli	15		0.80
+1sa.4:15	6	to them that	16,17,18		0.80
+1sa.4:15	7	round about	-		0.80
+1sa.4:15	8	What is	21		0.80
+1sa.4:15	9	of	24		0.80
+1sa.4:16	1	and	-		0.80
+1sa.4:16	2	to	-		0.80
+1sa.4:16	3	to	-		0.80
+1sa.4:16	4	am he that	11		0.80
+1sa.4:16	5	of	-		0.80
+1sa.4:16	6	I have	-		0.80
+1sa.4:16	7	Heli	-		0.80
+1sa.4:16	8	What	24		0.80
+1sa.4:16	9	the even,	25,27		0.80
+1sa.4:16	9	my son?	28		0.80
 1sa.4:17	1	they young man	2,3		0.80
 1sa.4:17	2	The	-		0.80
 1sa.4:17	3	of	-		0.80
@@ -189,14 +197,6 @@ ref	run	text	g	mark	confidence
 1sa.4:3	ok	Philistines?	19		0.80
 1sa.4:3	ok	proceed	29		0.80
 1sa.4:6	ok	this	15		0.80
-1sa.4:7	ok	them	11		0.80
-1sa.4:7	ok	into	12		0.80
-1sa.4:8	ok	of	5		0.80
-1sa.4:8	ok	hand	6		0.80
-1sa.4:8	ok	these	11		0.80
-1sa.4:8	ok	Gods?	8		0.80
-1sa.4:8	ok	these	12		0.80
-1sa.4:8	ok	Gods	14		0.80
 1sa.4:8	ok	wilderness.	25		0.80
 1sa.4:9	ok	be	2		0.80
 1sa.4:9	ok	men	4		0.80
@@ -209,16 +209,8 @@ ref	run	text	g	mark	confidence
 1sa.4:13	ok	Heli	4		0.80
 1sa.4:14	ok	Heli.	23		0.80
 1sa.4:15	ok	fixed,	9		0.80
-1sa.4:15	ok	not.	11		0.80
-1sa.4:16	ok	man	2		0.80
-1sa.4:16	ok	hasted	3		0.80
-1sa.4:16	ok	and	6		0.80
-1sa.4:16	ok	said	7		0.80
-1sa.4:16	ok	him,	8		0.80
-1sa.4:16	ok	I	9		0.80
-1sa.4:16	ok	is	10		0.80
-1sa.4:16	ok	come	12		0.80
-1sa.4:16	ok	out	13		0.80
+1sa.4:16	ok	advanced	4		0.80
+1sa.4:16	ok	Heli,	5		0.80
 1sa.4:16	ok	fled	17		0.80
 1sa.4:17	ok	Philistines,	11		0.80
 1sa.4:18	ok	mentioned	3		0.80
@@ -237,7 +229,12 @@ ref	run	text	g	mark	confidence
 1sa.4:3	fix	caused us to fall	14		0.80
 1sa.4:5	fix	it came to pass	1		0.80
 1sa.4:5	fix	entered	3		0.80
-1sa.4:8	fix	shall deliver us out	3		0.80
+1sa.4:7	fix	to us,	16		0.80
+1sa.4:7	fix	O Lord,	19		0.80
+1sa.4:7	fix	deliver us	17,18		0.80
+1sa.4:7	fix	a thing has not happened	22,23		0.80
+1sa.4:8	fix	shall deliver us out	3,4		0.80
+1sa.4:15	fix	stood round about	19		0.80
 1sa.4:18	fix	it came to pass,	1		0.80
 1sa.4:18	fix	his back was	19,20		0.80
 1sa.4:18	fix	near	14		0.80

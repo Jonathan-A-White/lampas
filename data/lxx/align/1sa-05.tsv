@@ -129,13 +129,17 @@ ref	run	text	g	mark	confidence
 1sa.5:11	9	let it	23		0.80
 1sa.5:11	10	us	-		0.80
 1sa.5:11	11	our	-		0.80
-1sa.5:12	1	For there was a very great confusion	-		0.80
-1sa.5:12	2	all the city, when the ark of the God of Israel entered there;	-		0.80
-1sa.5:12	3	those, who	1		0.80
-1sa.5:12	4	were	-		0.80
-1sa.5:12	5	with	-		0.80
-1sa.5:12	6	of	-		0.80
-1sa.5:12	7	up	-		0.80
+1sa.5:11	12	there	-		0.80
+1sa.5:11	13	a	-		0.80
+1sa.5:11	14	great	38		0.80
+1sa.5:11	15	the	-		0.80
+1sa.5:11	16	of the	-		0.80
+1sa.5:11	17	of	-		0.80
+1sa.5:12	1	those, who	1		0.80
+1sa.5:12	2	were	-		0.80
+1sa.5:12	3	with	7,8		0.80
+1sa.5:12	4	of	-		0.80
+1sa.5:12	5	up	-		0.80
 1sa.5:1	ok	Philistines	1		0.80
 1sa.5:2	ok	set	13		0.80
 1sa.5:3	ok	looked,	10		0.80
@@ -155,26 +159,9 @@ ref	run	text	g	mark	confidence
 1sa.5:8	ok	we	26		0.80
 1sa.5:11	ok	lords	5		0.80
 1sa.5:11	ok	Philistines,	7		0.80
-1sa.5:11	ok	Israel,	15		0.80
-1sa.5:11	ok	and	16		0.80
-1sa.5:11	ok	it	21		0.80
 1sa.5:11	ok	lodge	17		0.80
-1sa.5:11	ok	in	18		0.80
-1sa.5:11	ok	place;	20		0.80
-1sa.5:11	ok	and	22		0.80
-1sa.5:11	ok	not	24		0.80
-1sa.5:11	ok	kill	25		0.80
-1sa.5:11	ok	and	27		0.80
-1sa.5:11	ok	people.	29		0.80
-1sa.5:12	ok	in	7		0.80
-1sa.5:12	ok	and	0		0.80
-1sa.5:12	ok	lived	2		0.80
-1sa.5:12	ok	and	3		0.80
-1sa.5:12	ok	died	5		0.80
-1sa.5:12	ok	not	4		0.80
-1sa.5:12	ok	struck	6		0.80
+1sa.5:11	ok	very	39		0.80
 1sa.5:12	ok	tumors;	9		0.80
-1sa.5:12	ok	and	10		0.80
 1sa.5:3	fix	lifted up	23		0.80
 1sa.5:4	fix	came to pass	1		0.80
 1sa.5:4	fix	before the threshold,	27,28,29,30		0.80

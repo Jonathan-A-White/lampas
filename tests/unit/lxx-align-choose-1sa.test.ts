@@ -47,13 +47,19 @@ describe('the model pass files of 1 Samuel', () => {
     }
   });
 
-  it("keeps the notes file's counts of the three kinds of reason in step with the sidecar", () => {
+  it("has no 'other-verse-1sa' reason left (mw-u2w5klk.875): LXX2012_SPLITS stands each verse-edge English at the Swete verse it renders, so the words have Greek of their own", () => {
+    const expect1Sa = readExpect('1sa')!;
+    expect(Object.keys(expect1Sa.reasons)).not.toContain('other-verse-1sa');
+    const all = Object.values(expect1Sa.chapters).flatMap((chapter) => chapter.leftovers ?? []);
+    expect(all.filter(([, why]) => why === 'other-verse-1sa')).toEqual([]);
+  });
+
+  it("keeps the notes file's counts of the two kinds of reason in step with the sidecar", () => {
     const all = Object.values(readExpect('1sa')!.chapters).flatMap((chapter) => chapter.leftovers ?? []);
     const kind = (why: string): number => all.filter(([, w]) => w === why).length;
-    expect(kind('other-verse-1sa') + kind('added-1sa') + kind('second-word-1sa'), 'every leftover has one of the three reasons').toBe(all.length);
+    expect(kind('added-1sa') + kind('second-word-1sa'), 'every leftover has one of the two reasons').toBe(all.length);
     const notes = readFileSync(join('docs', 'lxx-align', '1sa-notes.txt'), 'utf8');
     expect(notes).toContain(`The ${all.length} English content words settled as rendering no Greek word`);
-    expect(notes).toContain(`${kind('other-verse-1sa')} are English of the Greek verse beside it`);
     expect(notes).toContain(`${kind('added-1sa')} are English Brenton adds`);
     expect(notes).toContain(`${kind('second-word-1sa')} are the second word of a phrase`);
   });
@@ -152,5 +158,19 @@ describe.skipIf(!real.run)('1 Samuel with the model pass', () => {
   it('gives "Nay" of 2:24 the μή the aligner put on the first "not", and "went up" of 1:3 its ἀνέβαινεν', () => {
     expect(greek(2, 24, /^Nay/)).toEqual(['μή,']);
     expect(greek(1, 3, /^went up/)).toEqual(['ἀνέβαινεν']);
+  });
+
+  it('gives the English LXX2012_SPLITS stood at the Swete verse it renders its Greek there (mw-u2w5klk.875)', () => {
+    expect(greek(1, 20, /conceived/)).toEqual(['συνέλαβεν,']);
+    expect(greek(1, 24, /killed/)).toEqual(['ἔσφαξεν']);
+    expect(greek(1, 25, /killed/)).toEqual(['ἔσφαξεν']);
+    expect(greek(2, 8, /^petition/)).toEqual(['εὐχὴν']);
+    expect(greek(2, 8, /^causing them to inherit/)).toEqual(['κατακληρονομῶν', 'αὐτοῖς.']);
+    expect(greek(2, 12, /^claim/)).toEqual(['δικαίωμα']);
+    expect(greek(4, 7, /^deliver us/)).toEqual(['ἐξελοῦ', 'ἡμᾶς,']);
+    expect(greek(4, 7, /^aforetime/)).toEqual(['ἐχθὲς', 'καὶ', 'τρίτην.']);
+    expect(greek(4, 15, /^stood round about/)).toEqual(['περιεστηκόσιν']);
+    expect(greek(5, 11, /^great/)).toEqual(['βαρεῖα']);
+    expect(greek(6, 4, /^tumors,/)).toEqual(['ἕδρας']);
   });
 });
