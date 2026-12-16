@@ -47,6 +47,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { GRAMMAR_TERM_ANSWER, makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { EVERY_BOOK_IDS, keepImport } from '../../tests/support/logos-import';
 import { sheetDepth } from '../../tests/support/sheet-history';
+import { oneTurn } from '../../tests/support/turns';
 import { LONG_STEP_TEST_MS } from '../../tests/support/timeouts';
 import { closeDatabase } from './close-database';
 
@@ -495,12 +496,28 @@ async function noControlLeaves(deep = 2): Promise<string[]> {
     walkedUp.add(name);
     return true;
   };
+  /**
+   * Lets the effects of the last draw run before the walk moves again. A sheet that is drawn takes its history entry in an effect (src/ui/sheetBack.ts useSheetBack), which React
+   * runs in a task of its own after the draw: the draw is seen at once (a MutationObserver), the effect is not, and a walk that taps or steps Back in between moves with the
+   * sheets unregistered, which closes the word's sheet and every sheet under it on a loaded host (mw-u2w5klk.912: 'the word's sheet is closed, after a tap on "ἀγάπη"').
+   * Turns of the task queue, not milliseconds (tests/support/turns.ts), inside act so the draw they bring is flushed too.
+   */
+  const settled = async (): Promise<void> => {
+    await act(async () => {
+      await oneTurn();
+      await oneTurn();
+    });
+  };
   /** Steps Back until the sheets show `here` again; `floor` is the history depth they stood at. */
   const backTo = async (here: string, floor: number, name: string): Promise<void> => {
     for (let was = shown(); was !== here; was = shown()) {
       if (sheetDepth() <= floor) throw new Error(`Back does not undo the tap on "${name}": the sheets showed ${here} and now show ${was}`);
+      const depthThen = sheetDepth();
       act(() => window.history.back());
+      // the traversal lands a task later, and the sheets are drawn after it: wait for each, never take a draw for the landing (mw-u2w5klk.912)
+      await waitFor(() => expect(sheetDepth(), `Back after a tap on "${name}" lands`).toBeLessThan(depthThen));
       await waitFor(() => expect(shown(), `Back after a tap on "${name}" changes what the sheets show`).not.toBe(was));
+      await settled();
     }
   };
   /** A lesson draws 'Finding examples…' until its passage is here, and its examples and what they lead to after: the walk lists and taps a sheet's controls once it is gone. */
@@ -525,6 +542,7 @@ async function noControlLeaves(deep = 2): Promise<string[]> {
       expect(top().querySelector('[data-testid="idea-loading"]'), `a tap on "${next.name}" of ${here} while the sheet is still finding its examples`).toBeNull();
       await user.click(next.button);
       tapped.push(next.name);
+      await settled();
       expect(window.location.href, `after a tap on "${next.name}"`).toBe(before);
       const now = shown();
       if (now === here) continue;
