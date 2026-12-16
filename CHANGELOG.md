@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.638
+_2026-12-16_
+- Fixed: the Amalekite, Odollamite and Elamite names in the Septuagint now count as one word each instead of two spellings.
+
 ## 0.7.635
 _2026-12-15_
 - Fixed: In the Septuagint's 1 Samuel 1 to 6, English words at the start or end of ten verses now open the Greek word they translate, not a neighbouring verse's.
