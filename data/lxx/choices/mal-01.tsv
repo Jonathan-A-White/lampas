@@ -225,7 +225,7 @@ Mal.3:4#16	T-NPN	ὁ		0.80
 Mal.3:4#17	N-NPN	ἔτος		0.80	
 Mal.3:4#18	T-NPN	ὁ		0.80	
 Mal.3:5#2	V-FAI-1S	προσάγω		0.80	
-Mal.3:5#13	N-APM	φάρμακος	unsure	0.50	model: unsure
+Mal.3:5#13	N-APF	φάρμακος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: Morpheus has φαρμακός; φάρμακος is the lemma the other rows of the book name
 Mal.3:5#17	N-APF	μοιχαλίς		0.80	
 Mal.3:5#49	V-PPP-APM	φοβέω		0.80	
 Mal.3:5#53	N-NSM	παντοκράτωρ		0.80	

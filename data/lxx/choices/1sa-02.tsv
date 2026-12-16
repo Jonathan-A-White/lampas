@@ -42,7 +42,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:7#11	V-PAP-APF	πρωτοτοκέω		0.80	
 1Sa.6:7#16	V-AAM-2P	ζεύγνυμι		0.80	
 1Sa.6:7#17	T-APF	ὁ	unsure	0.50	model: unsure
-1Sa.6:7#18	N-APM	βοῦς	unsure	0.50	model: unsure
+1Sa.6:7#18	N-APF	βοῦς	guess	0.40	guess: the model chose outside the candidates
 1Sa.6:7#23	V-2AAM-2P	ἀπάγω		0.80	
 1Sa.6:7#24	T-APN	ὁ		0.80	
 1Sa.6:7#25	N-APN	τέκνον		0.80	
@@ -98,7 +98,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.6:14#20	T-APN	ὁ		0.80	
 1Sa.6:14#21	N-APN	ξύλον		0.80	
 1Sa.6:14#25	T-APF	ὁ	unsure	0.50	model: unsure
-1Sa.6:14#26	N-APM	βοῦς	unsure	0.50	model: unsure
+1Sa.6:14#26	N-APF	βοῦς	guess	0.40	guess: the model chose outside the candidates
 1Sa.6:15#10	T-ASN	ὁ		0.80	
 1Sa.6:15#11	N-ASN	θέμα		0.80	
 1Sa.6:15#12	N-ASN	ἐργάβ	unsure	0.50	model: unsure

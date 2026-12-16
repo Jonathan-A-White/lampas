@@ -478,7 +478,7 @@ Gen.10:14#10	N-NSM	Φυλιστιείμ		0.80
 Gen.10:14#13	N-ASM	Χαφθοριείμ		0.80	
 Gen.10:15#1	N-NSF	Χαναάν		0.80	
 Gen.10:15#4	T-ASM	ὁ		0.80	
-Gen.10:15#5	N-ASF	Σιδών		0.80	
+Gen.10:15#5	N-ASM	Σιδών	guess	0.40	guess: the model chose outside the candidates
 Gen.10:15#6	A-ASM	πρωτότοκος		0.80	
 Gen.10:16#9	N-ASM	Γεργεσαῖος		0.80	
 Gen.10:17#3	N-ASM	Εὑαῖος		0.80	

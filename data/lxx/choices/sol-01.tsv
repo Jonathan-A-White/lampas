@@ -43,7 +43,7 @@ Sol.1:7#21	N-GPM	ἑταῖρος		0.80
 Sol.1:8#4	F-2ASF	σεαυτοῦ		0.80	
 Sol.1:8#6	A-NSF	καλός		0.80	
 Sol.1:8#17	T-APF	ὁ		0.80	
-Sol.1:8#18	N-APM	ἔριφος		0.80	
+Sol.1:8#18	N-APF	ἔριφος	guess	0.40	guess: the model chose outside the candidates
 Sol.1:9#1	T-DSF	ὁ		0.80	
 Sol.1:9#2	N-DSF	ἵππος		0.80	
 Sol.1:9#6	N-GSM	Φαραώ		0.80	
@@ -124,7 +124,7 @@ Sol.2:12#2	N-NPN	ἄνθος		0.80
 Sol.2:12#3	V-API-3S	ὁράω		0.80	
 Sol.2:12#9	N-GSF	τομή		0.80	
 Sol.2:12#12	T-GSM	ὁ		0.80	
-Sol.2:12#13	N-GSF	τρυγών		0.80	
+Sol.2:12#13	N-GSM	τρυγών	guess	0.40	guess: the model chose outside the candidates
 Sol.2:13#8	V-PAI-3P	κυπρίζω		0.80	
 Sol.2:13#14	ADV	πλησίον		0.80	
 Sol.2:13#16	A-VSF	καλός		0.80	

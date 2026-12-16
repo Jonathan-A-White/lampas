@@ -444,7 +444,7 @@ Job.21:9#7	ADV	οὐδαμοῦ		0.80
 Job.21:9#8	N-NSF	μάστιξ		0.80	
 Job.21:9#14	P-DPM	αὐτός		0.80	
 Job.21:10#1	T-NSF	ὁ		0.80	
-Job.21:10#2	N-NSM	βοῦς	unsure	0.50	model: unsure
+Job.21:10#2	N-NSF	βοῦς	guess	0.40	guess: the model chose outside the candidates
 Job.21:10#3	P-GPM	αὐτός		0.80	
 Job.21:10#6	V-API-3S	διασῴζω		0.80	
 Job.21:10#8	P-GPM	αὐτός		0.80	

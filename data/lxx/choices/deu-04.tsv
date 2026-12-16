@@ -137,7 +137,7 @@ Deu.14:7#11	T-GPN	ὁ	unsure	0.50	model: unsure
 Deu.14:7#12	V-PAP-GPN	διχηλέω	unsure	0.50	model: unsure
 Deu.14:7#16	V-PAP-GPN	ὀνυχίζω	unsure	0.50	model: unsure
 Deu.14:7#18	T-ASM	ὁ		0.80	
-Deu.14:7#19	N-ASF	κάμηλος	unsure	0.50	model: unsure
+Deu.14:7#19	N-ASM	κάμηλος	guess	0.40	guess: the model chose outside the candidates
 Deu.14:7#21	N-ASM	δασύπους		0.80	
 Deu.14:7#25	V-PAI-3P	ἀνάγω		0.80	
 Deu.14:7#28	N-ASF	ὁπλή		0.80	

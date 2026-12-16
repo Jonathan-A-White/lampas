@@ -26,7 +26,7 @@ Lev.19:9#19	T-APN	ὁ		0.80
 Lev.19:9#20	V-PAP-APN	ἀποπίπτω		0.80	
 Lev.19:9#25	V-FAI-2S	συλλέγω		0.80	
 Lev.19:10#6	V-FAI-2S	ἐπανατρυγάω		0.80	
-Lev.19:10#9	N-APF	ῥώξ		0.80	
+Lev.19:10#9	N-APM	ῥώξ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: the listing has ῥάξ, the grape; ῥώξ is the form's own lemma and is kept
 Lev.19:10#13	V-FAI-2S	συλλέγω		0.80	
 Lev.19:10#19	V-FAI-2S	καταλείπω		0.80	
 Lev.19:10#20	P-APN	αὐτός		0.80	

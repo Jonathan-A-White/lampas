@@ -654,7 +654,7 @@ Jer.38:29#17	V-AAI-3P	αἱμωδιάω		0.80
 Jer.38:30#6	F-3GSM	ἑαυτοῦ		0.80	
 Jer.38:30#10	T-GSM	ὁ		0.80	
 Jer.38:30#11	V-2AAP-GSM	ἐσθίω		0.80	
-Jer.38:30#13	N-ASF	ὄμφαξ		0.80	
+Jer.38:30#13	N-ASM	ὄμφαξ	guess	0.40	guess: the model chose outside the candidates
 Jer.38:30#14	V-FAI-3P	αἱμωδιάω		0.80	
 Jer.38:30#17	P-GSM	αὐτός		0.80	
 Jer.38:31#10	N-GSM	Ἰσραήλ		0.80	
