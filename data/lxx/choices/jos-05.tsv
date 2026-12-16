@@ -71,7 +71,7 @@ Jos.21:10#11	N-GSM	Λευΐ		0.80
 Jos.21:10#13	D-NSN	οὗτος	unsure	0.50	model: unsure
 Jos.21:11#3	P-DPM	αὐτός		0.80	
 Jos.21:11#7	T-GPM	ὁ		0.80	
-Jos.21:11#8	N-GSM	Ἐνάκ	unsure	0.50	model: unsure
+Jos.21:11#8	N-GSM	Ἐνάκ		0.80	
 Jos.21:11#11	N-NSF	Χεβρών		0.80	
 Jos.21:11#15	N-GSM	Ἰούδας		0.80	
 Jos.21:11#16	T-APN	ὁ		0.80	
@@ -531,9 +531,9 @@ Jos.22:33#37	T-GSN	ὁ		0.80
 Jos.22:33#38	A-GSN	ἥμισυς		0.80	
 Jos.22:33#40	N-GSM	Μανασσῆς		0.80	
 Jos.22:34#6	T-GPM	ὁ		0.80	
-Jos.22:34#7	N-GSM	Ῥουβήν	unsure	0.50	model: unsure
+Jos.22:34#7	N-GSM	Ῥουβήν		0.80	
 Jos.22:34#9	T-GPM	ὁ		0.80	
-Jos.22:34#10	N-GSM	Γάδ	unsure	0.50	model: unsure
+Jos.22:34#10	N-GSM	Γάδ		0.80	
 Jos.22:34#12	T-GSN	ὁ		0.80	
 Jos.22:34#13	A-GSN	ἥμισυς		0.80	
 Jos.22:34#15	N-GSM	Μανασσῆς		0.80	

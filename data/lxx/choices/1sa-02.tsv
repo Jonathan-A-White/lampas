@@ -169,7 +169,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.7:3#43	A-GPM	ἀλλόφυλος		0.80	
 1Sa.7:4#2	V-2AAI-3P	περιαιρέω		0.80	
 1Sa.7:4#5	N-GSM	Ἰσραήλ		0.80	
-1Sa.7:4#7	N-ASF	Βααλείμ	unsure	0.50	model: unsure
+1Sa.7:4#7	N-APF	Βααλείμ		0.80	
 1Sa.7:4#9	T-APN	ὁ		0.80	
 1Sa.7:4#10	N-APN	ἄλσος		0.80	
 1Sa.7:4#11	N-GSF	Ἀσταρώθ		0.80	

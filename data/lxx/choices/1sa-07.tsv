@@ -686,7 +686,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:28#2	T-DPM	ὁ		0.80	
 1Sa.30:28#4	N-DSF	Ἀροήρ		0.80	
 1Sa.30:28#6	T-DPM	ὁ		0.80	
-1Sa.30:28#7	N-DSF	Ἀμμαδεί	unsure	0.50	model: unsure
+1Sa.30:28#7	N-DSF	Ἀμμαδεί		0.80	
 1Sa.30:28#9	T-DPM	ὁ		0.80	
 1Sa.30:28#11	N-DSF	Σαφεί		0.80	
 1Sa.30:28#13	T-DPM	ὁ		0.80	
