@@ -147,6 +147,7 @@ function creditFor(path: string): string | null | undefined {
   if (path.startsWith('public/themes/themes-torrey/')) return 'Torrey'; // the same of CrossWire's Torrey module (R. A. Torrey's New Topical Textbook, 1897)
   if (path === 'public/themes/index.json') return 'Thompson'; // the index of the theme sources: each one's licence line and credit (each source has its own rule above)
   if (path === 'public/sermons/index.json') return 'Spurgeon'; // the index of the sources: each one's licence and credit, so it needs the credit of every source it lists (each source has its own rule above; the Spurgeon credit is the one it is checked against)
+  if (path.startsWith('public/xrefs/')) return 'CrossReferences.org'; // the cross-references a book and their index (scripts/xrefs-build.ts, docs/data.md 'Cross-references'): CrossReferences.org's phrases and passages; OpenBible.info's votes, credited in a bullet of their own, only order them
   if (path.startsWith('public/pictures/')) return 'Claude Code'; // the memory pictures: drawn by Claude Code, credited as a tool
   // the app's own: the lamp icon (also Claude Code's drawing), the changelog mw next writes, the letter-sounds listening page (its clips are credited above) and the blog's dark stylesheet (blog-dark.css, ours: it sets the Source theme's own custom properties and borrows none of its code)
   if (/^public\/(icon\.svg|icon-\d+\.png|changelog\.json|sounds-trial\.html|blog-dark\.css)$/.test(path)) return null;

@@ -84,7 +84,7 @@ describe('the cross-references build over rows of the two sources', () => {
   it('gives each passage of a reference of two parts the vote of the whole', () => {
     const singles = Array.from({ length: 12 }, (_, i) => `Gen ${i + 2}:1`);
     const row = `book\tchapter\tverse\tanchor\treferences\nGen\t1\t1\tGod\t${[...singles, 'Rev 12:17; Rev 13:1', 'Ps 33:6,9'].join('|')}\n`;
-    const v = new Map<string, number>(singles.map((s, i) => [`Gen.1.1>Gen.${i + 2}.1`, 10 + i]));
+    const v = new Map<string, number>(singles.map((_, i) => [`Gen.1.1>Gen.${i + 2}.1`, 10 + i]));
     v.set('Gen.1.1>Rev.12.17', 100); // the whole of 'Rev 12:17; Rev 13:1': both stand before the fold
     v.set('Gen.1.1>Ps.33.6', 0); // the whole of 'Ps 33:6,9': both after it
     const made = buildXrefs({ tsv: row, votes: v, chapter }).books.get('gen')![1][1].find((g) => g.p === 'God')!;

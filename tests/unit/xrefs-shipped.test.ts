@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { attribution, plainText } from '../../src/attribution';
 import { CANON } from '../../src/data/canon';
 import { fingerprintOf, readChapterRuns, type XrefBookFile, type XrefIndex } from '../../scripts/xrefs/build';
 import { cut } from '../../scripts/xrefs/place';
@@ -93,5 +94,20 @@ describe('public/xrefs as committed', () => {
     const sizes = readdirSync(DIR).map((name) => ({ name, size: statSync(join(DIR, name)).size }));
     expect(sizes.reduce((n, f) => n + f.size, 0)).toBeLessThan(7_500_000);
     expect(sizes.filter((f) => f.size > 650_000)).toEqual([]);
+  });
+});
+
+describe('the cross-references are credited (ATTRIBUTION.md, shown on About)', () => {
+  const entries = attribution.entries.map(plainText);
+  it('names CrossReferences.org, its licence, the Treasury of Scripture Knowledge as its root and its changes', () => {
+    const entry = entries.find((e) => e.startsWith('CrossReferences.org'));
+    expect(entry).toMatch(/CC BY 4\.0/);
+    expect(entry).toMatch(/Treasury of Scripture Knowledge/);
+    expect(entry).toMatch(/Changes: /);
+  });
+  it('names OpenBible.info’s cross-references, its licence and the votes', () => {
+    const entry = entries.find((e) => e.startsWith('OpenBible.info cross-references'));
+    expect(entry).toMatch(/CC BY/);
+    expect(entry).toMatch(/votes/);
   });
 });
