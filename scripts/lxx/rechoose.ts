@@ -9,7 +9,7 @@
 // `--spellings`: that changes the lemma the word ships. A spelling is the same letters but for ι for ει (the Septuagint's own spelling of Σείν, Ἰσμαηλείτης) and, in a name in -ίτις or -ίτης, a circumflex on the ι for the listing's acute (Μωαβῖτις, Μωαβεῖτις for Μωαβείτις, story mw-u2w5klk.806); another accent, a doubled letter (Σάρρα, Σάρα), a changed ending, another word or a name
 // written in lower case is another lemma, never this rule's.
 // A row that names another lemma than the listing's for its parsing (ἥκατε V-AAI-2P guessed ἥκω while Morpheus offers ἵημι, Gen.42:7#20; story mw-u2w5klk.600) is never rewritten: which of the two is the word is a person's to say
-// (TAGNT's own lemma, the form's spelling, another word). It is counted always, as 'unchecked', until the row's note is `NOTE_GUESS_CHECKED`: the person who looked wrote the note, and the row stays a guess.
+// (TAGNT's own lemma, the form's spelling, another word). It is counted always, as 'unchecked', until the row's note is `NOTE_GUESS_CHECKED`, bare or followed by ': <the listing's lemma and why this one is kept>' (`isCheckedNote`): the person who looked wrote the note, and the row stays a guess.
 // A second reading, of agreement (story mw-u2w5klk.855, a fold of .349.70, .349.71 and .481): a shipped choice that disagrees with the word it stands beside, which nothing after the model reads (the ship accepts any
 // candidate the listing offered). (1) A noun whose gender is not the gender of the article directly before it, the article in the noun's own case and number (Gen 34:13 τῷ Συχέμ N-DSF, Exo 14:7 τὴν ἵππον N-ASM, 'the cavalry'),
 // takes the candidate that has the article's gender and its own case and number, and is listed 'disagrees with its article' where the listing offers none. A noun in another case or number than its article is a phrase
@@ -22,7 +22,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { derivedBook, type RunOptions } from './batches';
-import { applyChoices, candidateOf, CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, isGuess, NOTE_GUESS_CHECKED, NOTE_GUESS_MARKED, NOTE_GUESS_OUTSIDE, readChoiceFiles, sameLemma, type Choice, type ChoiceMark } from './choices';
+import { applyChoices, candidateOf, CONFIDENCE_CHOSEN, CONFIDENCE_GUESS, isCheckedNote, isGuess, NOTE_GUESS_MARKED, NOTE_GUESS_OUTSIDE, readChoiceFiles, sameLemma, type Choice, type ChoiceMark } from './choices';
 import { articleGenders, cngOf, partOf } from './agreement';
 import { OUT_DIR, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { pronounCode, shippedLemma } from './complete';
@@ -163,7 +163,7 @@ export function rechooseText(text: string, pending: ReadonlyMap<string, PendingW
       // one lemma between them: Καρμήλιος reads Καρμηλίος and not Καρμηλίας
       if (new Set(another.map((x) => x.lemma)).size !== 1) {
         const listed = [...new Set(word.candidates.filter(reads).map((x) => x.lemma))];
-        if (listed.length > 0 && c[5] !== NOTE_GUESS_CHECKED) others.push({ ref: c[0], row: line, listed });
+        if (listed.length > 0 && !isCheckedNote(c[5])) others.push({ ref: c[0], row: line, listed });
         return line;
       }
       hit = another[0];

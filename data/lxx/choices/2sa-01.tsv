@@ -91,7 +91,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.1:13#8	P-DSM	αὐτός		0.80	
 2Sa.1:13#9	ADV-I	πόθεν		0.80	
 2Sa.1:13#16	A-GSM	πάροικος		0.80	
-2Sa.1:13#17	N-GSM	Ἀμαληκείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+2Sa.1:13#17	N-GSM	Ἀμαληκείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: the listing's Ἀμαληκείτος is the genitive -ου read as -ος; Ἀμαληκείτης is the lemma of the same man's other rows (1Sa.27:8, 1Sa.30:18, 2Sa.1:8)
 2Sa.1:14#3	P-DSM	αὐτός		0.80	
 2Sa.1:14#4	N-NSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.1:14#7	V-API-2S	φοβέω		0.80	

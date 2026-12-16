@@ -568,7 +568,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:13#14	N-NSN	παιδάριον		0.80	
 1Sa.30:13#15	T-NSN	ὁ		0.80	
 1Sa.30:13#16	A-NSN	Αἰγύπτιος		0.80	
-1Sa.30:13#21	N-GSM	Ἀμαληκίτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Sa.30:13#21	N-GSM	Ἀμαληκείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: the listing's Ἀμαληκείτος is the genitive -ου read as -ος; Ἀμαληκείτης is the lemma of the same man's other rows (1Sa.27:8, 1Sa.30:18, 2Sa.1:8)
 1Sa.30:13#29	V-API-1S	ἐνοχλέω		0.80	
 1Sa.30:13#32	A-NSM	τριταῖος		0.80	
 1Sa.30:14#3	V-2AMI-1P	ἐπιτίθημι		0.80	

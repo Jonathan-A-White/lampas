@@ -567,7 +567,7 @@ Gen.38:20#10	T-GSM	ὁ		0.80
 Gen.38:20#11	N-GSM	ποιμήν		0.80	
 Gen.38:20#12	P-GSM	αὐτός		0.80	
 Gen.38:20#13	T-GSM	ὁ		0.80	
-Gen.38:20#14	N-GSM	Ὀδολλαμίτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Gen.38:20#14	N-GSM	Ὀδολλαμείτης	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: the listing's Ὀδολλαμείτος is the genitive -ου (the text's Ὀδολλαμείτου) read as -ος; Ὀδολλαμείτης is the lemma the listing offers for Gen.38:12#28
 Gen.38:20#15	V-AMN	κομίζω		0.80	
 Gen.38:21#14	V-2ADP-NSF	γίνομαι		0.80	
 Gen.38:21#16	N-DSF	Αἰνάν		0.80	
