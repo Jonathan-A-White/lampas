@@ -61,7 +61,6 @@ async function openEzra3(view: 'english' | 'greek', crossRefs: 'on' | 'off', mor
   await fresh({ crossRefs, ...more });
   window.history.replaceState(null, '', `/#/?b=ezr&c=3&view=${view}&weave=off`);
   render(<App />);
-  await screen.findByRole('heading', { name: 'Ezra 3', level: 1 });
   await waitFor(() => expect(verseEl(11)).not.toBeNull());
   if (crossRefs === 'on') await waitFor(() => expect(lettersOf(verseEl(11)).length).toBeGreaterThan(0));
 }
@@ -77,8 +76,7 @@ const markedIn = (n: number): string =>
     .join(' ');
 
 const sheetOpensOn = async (_: unknown, chunk: string): Promise<void> => {
-  const sheet = await screen.findByRole('dialog', { name: 'Word' });
-  await waitFor(() => expect(squash(within(sheet).getByTestId('sheet-heading').textContent)).toContain(chunk));
+  await waitFor(() => expect(squash(wordSheet()?.querySelector('[data-testid="sheet-heading"]')?.textContent)).toContain(chunk));
 };
 
 /** The part of a chunk of verse `n` drawn with `text` at its start. */
@@ -87,6 +85,11 @@ const partOf = (n: number, text: string): HTMLElement => {
   expect(found, `a part of verse ${n} that starts "${text}"`).toBeDefined();
   return found as HTMLElement;
 };
+
+// The Reader draws hundreds of word buttons: a role query over the whole page takes seconds in jsdom and runs past a step's limit under the gate's load (mw-5r3p30.555), so the sheet, the chip
+// and the Verse view are found by their own attributes
+const wordSheet = (): HTMLElement | null => document.querySelector<HTMLElement>('[role="dialog"][aria-label="Word"]');
+const refsChip = (): HTMLElement => document.querySelector<HTMLElement>('[data-testid="xref-chip"]')!;
 
 const noLetter = () => expect(document.querySelectorAll('[data-xref]').length).toBe(0);
 
@@ -124,8 +127,9 @@ describeFeature(feature, ({ Scenario }) => {
       await openEzra3('english', 'on');
     });
     When('he taps the chip {string}', async (_, name: string) => {
-      await user.click(screen.getByRole('button', { name }));
-      await waitFor(() => expect(screen.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'false'));
+      expect(refsChip()).toHaveAccessibleName(name);
+      await user.click(refsChip());
+      await waitFor(() => expect(refsChip()).toHaveAttribute('aria-pressed', 'false'));
     });
     Then('no letter of cross-references is drawn', async () => {
       await waitFor(noLetter);
@@ -142,7 +146,7 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the word sheet opens on {string}', sheetOpensOn);
     When('he closes the word sheet', async () => {
       await user.keyboard('{Escape}');
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Word' })).toBeNull());
+      await waitFor(() => expect(wordSheet()).toBeNull());
     });
     And('he taps the first part of the cut run of verse 11, before the letter', async () => {
       const el = partOf(11, 'And they');
@@ -164,7 +168,7 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the letter {string} of verse 11 is filled and the phrase marked is {string}', async (_, name: string, phrase: string) => {
       await waitFor(() => expect(letter(name, 11)).toHaveAttribute('aria-pressed', 'true'));
       expect(markedIn(11)).toBe(phrase);
-      expect(screen.queryByRole('dialog', { name: 'Word' })).toBeNull();
+      expect(wordSheet()).toBeNull();
     });
     When('he then taps the letter {string} of verse 11', async (_, name: string) => {
       await user.click(letter(name, 11));
@@ -187,7 +191,11 @@ describeFeature(feature, ({ Scenario }) => {
       await user.click(verseEl(11).querySelector<HTMLElement>('[data-verse-number]')!);
     });
     Then('the Verse view\'s text draws no letter', async () => {
-      const view = await screen.findByRole('region', { name: 'Verse view' });
+      const view = await waitFor(() => {
+        const found = document.querySelector<HTMLElement>('section[aria-label="Verse view"]');
+        expect(found).not.toBeNull();
+        return found as HTMLElement;
+      });
       await waitFor(() => expect(squash(view.textContent)).toContain('sang responsively'));
       expect(lettersOf(view)).toEqual([]);
     });
