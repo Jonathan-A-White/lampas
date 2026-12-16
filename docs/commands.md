@@ -58,5 +58,6 @@ npm run numerals:sweep  # writes docs/numeral-sweep.md: each numeral phrase's su
 npm run split:sweep  # writes docs/split-pairing-sweep.md: Septuagint verses unpaired
 npm run greek-lines:sweep  # lists New Testament poetry verses with a stranded small word in a Greek line (0; docs/data.md)
 npm run offline:sizes  # Keep on this phone: each chip's MB against a real dist/ (after lxx:ship; docs/data.md)
+npm run xrefs:build  # rebuild public/xrefs/ (the cross-references, a file a book) from CrossReferences.org and OpenBible.info, pinned in scripts/data/pins.ts; downloads into data/raw/xrefs/; a second run writes nothing (docs/data.md 'Cross-references')
 npx tsx scripts/data/tvtms-last-verse-audit.ts  # writes docs/lxx-tvtms-last-verse-audit.md: TVTMS sections whose Greek column ends a chapter at another verse than Swete (needs data/raw/lxx; mw-u2w5klk.547)
 ```
