@@ -122,6 +122,23 @@ describe('the accusative of a noun in -σις (mw-u2w5klk.628)', () => {
   });
 });
 
+// Story mw-u2w5klk.847 (from .685): a form accented on the ε of its -έσιν is the dative plural of an adjective in -ής; a noun in -σις is accented before the ε.
+describe('the accusative in -σις is not made up for a form accented on its ε (mw-u2w5klk.847)', () => {
+  it('lists no N-ASF for ἀτελέσιν (Wis.10:7#10) or ἐκπρεπέσιν (3Ma.3:17#22), only the adjective in -ής', () => {
+    for (const [form, lemma] of [['ἀτελέσιν', 'ἀτελής'], ['ἐκπρεπέσιν', 'ἐκπρεπής']]) {
+      const got = listed(form);
+      expect(got.some((x) => x.includes('N-ASF')), form).toBe(false);
+      expect(got, form).toEqual(expect.arrayContaining([nfc(`${lemma} A-DPM`), nfc(`${lemma} A-DPN`), nfc(`${lemma} A-DPF`)]));
+    }
+  });
+
+  it('keeps N-ASF where the accent is before the ε (ἔκθεσιν, ἐπίσχεσιν) and for a noun in -ησιν (ἐπικράτησιν)', () => {
+    expect(listed('ἔκθεσιν')).toContain(nfc('ἔκθεσις N-ASF'));
+    expect(listed('ἐπίσχεσιν')).toContain(nfc('ἐπίσχεσις N-ASF'));
+    expect(listed('ἐπικράτησιν')).toContain(nfc('ἐπικράτησις N-ASF'));
+  });
+});
+
 describe('an indeclinable name the Septuagint writes feminine (mw-u2w5klk.434)', () => {
   it('offers Μαδιάν in each case of the feminine beside the masculine: Jdg.6:16#15 Μαδιὰμ is N-ASF', () => {
     const got = listed('Μαδιὰμ', [cand('Μαδιάν', 'N-ASM'), cand('Μαδιάν', 'N-GSM')]);
