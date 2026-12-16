@@ -23,6 +23,9 @@ import { EnglishText } from './YouMark';
 import { chunkShown, englishOnlyOf, gapText, septuagintChunkLinked, septuagintVerseView, withoutMarks } from './septuagint';
 import { EnglishOnlySheet, type EnglishOnly } from './EnglishOnlySheet';
 import { useShownNumber } from './verseNumbering';
+import { XrefLetter } from './XrefLetter';
+import { cutChunk, lettersOf, type XrefLetterAt } from '../xrefs/letters';
+import type { XrefGroup } from '../xrefs/load';
 /** An English chunk with only the words the translators supplied in italics ('was' of 'was king'): [data-supplied]. */
 function SuppliedText({ chunk, gaps, still }: { chunk: EnglishChunk; gaps?: boolean; still?: boolean }) {
   return (
@@ -102,6 +105,23 @@ export interface VerseProps {
   gaps?: boolean;
   /** given for a verse of the Septuagint only (mw-u2w5klk.278): its being given marks the verse as one: a tap on an English chunk paired to no Greek word (septuagintChunkLinked) opens VerseText's own small sheet (EnglishOnlySheet, mw-u2w5klk.349.67) in place of a word sheet, and the function is not called (it was what the Reader did with the verse until then: open the Verse view) */
   onUnlinked?: () => void;
+  /** the cross-references of this verse while the letters are shown (mw-fnvjof.17.429): a letter before each phrase (src/reader/XrefLetter.tsx, placed by src/xrefs/letters.ts); absent, none. Given by the
+   * Reader's passage alone: the split's dock, a card, the Verse view and Memorize draw no letter */
+  xrefs?: VerseXrefs;
+}
+
+/** What VerseText needs to draw a verse's letters of cross-references. */
+export interface VerseXrefs {
+  /** the verse's groups, in the book file's order (src/xrefs/letters.ts groupsOf, septuagintGroups) */
+  groups: readonly XrefGroup[];
+  /** a verse of the Septuagint: all its groups under the one letter after the number */
+  septuagint?: boolean;
+  /** the group of these that is open, whose letter is filled and whose phrase is washed; null when none of this verse's is */
+  open: number | null;
+  /** a tap on a letter: the first group it opens */
+  onOpen: (group: number) => void;
+  /** the verse's number is a paragraph's raised one, whose box reaches over the verse's first words (-mx-3): a letter that stands first starts past it */
+  pulled?: boolean;
 }
 
 /** How a variant unit's words are drawn (mw-9ji6ek0.5): a dotted line under them in the accent, which reads in the light and the dark themes and leaves the word's own colour.
@@ -124,6 +144,8 @@ interface Drawn {
   run?: 'variant' | 'chosen' | 'rp';
   /** not a thing drawn but where a poetry line starts (PoetryLineSpan): the items after it, up to the next, are that line's */
   line?: PoetryLineSpan;
+  /** a letter of cross-references, drawn once every item is placed (it is told whether it stands first in the verse) */
+  xref?: XrefLetterAt;
 }
 
 /**
@@ -187,6 +209,25 @@ function underRuns(items: readonly Drawn[]): ReactNode[] {
 }
 
 
+/** An English run cut where the phrase of each letter in `here` begins inside it (src/xrefs/letters.ts cutChunk), each part with the letters that stand before it and where it starts in the run; a letter
+ * whose place is not the start of a word of the run stands before the part it falls in. */
+function partsOf(chunk: EnglishChunk, here: readonly XrefLetterAt[]): Array<{ chunk: EnglishChunk; from: number; lead: XrefLetterAt[] }> {
+  const parts = [{ chunk, from: 0, lead: [] as XrefLetterAt[] }];
+  const offsetOf = (l: XrefLetterAt): number => (l.at.kind === 'chunk' ? l.at.offset : 0);
+  for (const letter of [...here].sort((a, b) => offsetOf(a) - offsetOf(b))) {
+    const at = offsetOf(letter);
+    const last = parts[parts.length - 1];
+    const cut = at > last.from ? cutChunk(last.chunk, at - last.from) : null;
+    if (!cut) {
+      last.lead.push(letter);
+      continue;
+    }
+    last.chunk = cut[0];
+    parts.push({ chunk: cut[1], from: at, lead: [letter] });
+  }
+  return parts;
+}
+
 /** How a marked word is drawn: the verse card of a Review question shows the form asked (mw-5r3p30.652). */
 const MARKED = 'font-bold underline decoration-2 underline-offset-4';
 
@@ -196,7 +237,7 @@ const GUESS = 'underline decoration-dotted decoration-1 underline-offset-4';
 /** The words of one verse, every one tappable: the Greek in Greek order, or the English chunks (woven or not) in the order the weave lays them out
  * (the English order, or with the Weave's Order Greek the Greek one, mw-5r3p30.250). `marked` are indices into `verse.g` drawn marked (data-marked; in the English view
  * the chunk that stands for one); `still` draws the words as plain text for a verse shown on a card, where a tap has nothing to open. */
-export function VerseText({ verse, view: chapterView, source = 'grc', woven, onLook, marked, still, variants, onVariant, chosen, onRp, gaps, onUnlinked, poetry, lead, trail }: Pick<VerseProps, 'verse' | 'view' | 'source' | 'woven' | 'onLook' | 'variants' | 'onVariant' | 'chosen' | 'onRp' | 'gaps' | 'onUnlinked'> & {
+export function VerseText({ verse, view: chapterView, source = 'grc', woven, onLook, marked, still, variants, onVariant, chosen, onRp, gaps, onUnlinked, poetry, lead, trail, xrefs }: Pick<VerseProps, 'verse' | 'view' | 'source' | 'woven' | 'onLook' | 'variants' | 'onVariant' | 'chosen' | 'onRp' | 'gaps' | 'onUnlinked' | 'xrefs'> & {
   marked?: ReadonlySet<number>;
   still?: boolean;
   /** draw a verse the table sets as poetry in its lines (`Verse.l`, src/data/poetry.ts) when the English view shows it (a weave in the English order too), and in the Hebrew lines (`Verse.hl`) when the Hebrew view does; absent, as running text. Set by the places that draw a chapter's text (the Reader's two layouts, the passage, the dock), never on a card */
@@ -263,6 +304,16 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
   };
   // the variant units (mw-9ji6ek0.5): their words or chunks marked, a brace after them; a verse on a card (still) has none
   const plan = still ? NO_PLAN : planVariants(verse, view, woven, variants, chosen);
+  // the letters of cross-references (mw-fnvjof.17.429): placed in the English, or the Weave as the English, or before the Greek or Hebrew words, by src/xrefs/letters.ts; a verse on a card has none
+  const letters = xrefs && !still ? lettersOf(verse, xrefs.groups, view === 'greek' ? 'greek' : woven ? 'weave' : 'english', { septuagint: xrefs.septuagint }) : [];
+  const open = xrefs?.open ?? null;
+  const openLetter = open === null ? undefined : letters.find((l) => l.groups.includes(open));
+  const letterItems = (pick: (l: XrefLetterAt) => boolean): Drawn[] => letters.filter(pick).map((xref) => ({ node: null, xref }));
+  const atNumber = letterItems((l) => l.at.kind === 'number');
+  const atWord = (i: number) => letterItems((l) => l.at.kind === 'word' && l.at.word === i);
+  // what the open letter's phrase covers: [data-xref-wash] on the words or the runs (the Reader's highlight paints it), `data-xref-to` where it ends inside a run
+  const washWords = openLetter?.wash && 'words' in openLetter.wash ? new Set(openLetter.wash.words) : null;
+  const washOf = (i: number) => (openLetter?.wash && 'chunks' in openLetter.wash ? openLetter.wash.chunks.find((c) => c.chunk === i) : undefined);
   const bracesAt = (items: readonly { shown: ShownUnit; language: 'greek' | 'english' }[] | undefined): Drawn[] =>
     (items ?? []).map(({ shown, language }) => ({ node: <VariantBrace key={`v${variants?.indexOf(shown) ?? 0}`} shown={shown} language={language} weaveWord={language === 'english' ? woven?.word : undefined} onOpen={onVariant} onWord={(word, reading, _shown, drawnIn) => lookVariant(word, reading, drawnIn)} onSay={say} /> }));
   const plain = (nodes: ReactNode[]): Drawn[] => nodes.map((node) => ({ node }));
@@ -337,16 +388,19 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
     return line ? [{ node: null, line }, ...out] : out;
   };
   const items: Drawn[] = view === 'greek'
-        ? verse.g.flatMap((w, i): Drawn[] => withLineStart(i, () => {
+        ? [...atNumber, ...verse.g.flatMap((w, i): Drawn[] => withLineStart(i, () => {
+            // a letter of cross-references stands before the first word under its phrase, outside a variant's line (mw-fnvjof.17.429)
+            const lead = atWord(i);
             // a reading laid in place stands for the unit's words: the last of them is where it is drawn, the others are not (mw-9ji6ek0.24)
-            if (plan.dropped.has(i)) return bracesAt(plan.after.get(i));
+            if (plan.dropped.has(i)) return [...lead, ...bracesAt(plan.after.get(i))];
             const placed = plan.replace.get(i);
-            if (placed) return [inPlaceOf(placed, `c${i}`), ...bracesAt(plan.after.get(i))];
+            if (placed) return [...lead, inPlaceOf(placed, `c${i}`), ...bracesAt(plan.after.get(i))];
             return [
+              ...lead,
               {
                 run: plan.marked.has(i) ? 'variant' : undefined,
                 node: (bare: boolean) => (
-                  <Tap key={i} bare={bare} still={still} data-word={String(i)} data-marked={marked?.has(i) ? '' : undefined} data-variant={plan.marked.has(i) ? '' : undefined} data-guess={isGuess(w) ? '' : undefined} className={`${TAP_PAD} ${marked?.has(i) ? MARKED : ''} ${isGuess(w) ? GUESS : ''}`} onTap={() => lookGreek(w)} onLongPress={() => sayGreek(w, ownSpeech)}>
+                  <Tap key={i} bare={bare} still={still} data-word={String(i)} data-marked={marked?.has(i) ? '' : undefined} data-variant={plan.marked.has(i) ? '' : undefined} data-guess={isGuess(w) ? '' : undefined} data-xref-wash={washWords?.has(i) ? '' : undefined} className={`${TAP_PAD} ${marked?.has(i) ? MARKED : ''} ${isGuess(w) ? GUESS : ''}`} onTap={() => lookGreek(w)} onLongPress={() => sayGreek(w, ownSpeech)}>
                     {gapText(w, gaps)}
                     {isGuess(w) ? <span role="img" aria-label="a guess" /> : null}
                   </Tap>
@@ -354,18 +408,24 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
               },
               ...bracesAt(plan.after.get(i)),
             ];
-          }))
+          }))]
         : [-2, ...drawnOrder(verse, woven), -1].flatMap((i): Drawn[] => withLineStart(i, () => {
-            if (i === -2) return [...placements(plan.startPut, 'start'), ...bracesAt(plan.start)];
+            // the verse's one letter of cross-references stands first, straight after the number (mw-fnvjof.17.429)
+            if (i === -2) return [...atNumber, ...placements(plan.startPut, 'start'), ...bracesAt(plan.start)];
             if (i < 0) return plain(strays.end.map(strayWord));
             const braces = [...placements(plan.tail.get(i), `t${i}`), ...bracesAt(plan.after.get(i)), ...rpMark(i)];
             const before = plain((strays.before.get(i) ?? []).map(strayWord));
+            // the letters of cross-references whose phrase begins in this run (mw-fnvjof.17.429): before it, or between its two parts where the phrase begins inside an English run (partsOf);
+            // before whatever stands in its place where the run is not drawn as itself
+            const here = letters.filter((l) => l.at.kind === 'chunk' && l.at.chunk === i);
+            const front = [...before, ...here.map((xref): Drawn => ({ node: null, xref }))];
+            const wash = washOf(i);
             // a chunk a reading laid in place replaces is not drawn; the last of them is where the reading stands
-            if (plan.dropped.has(i)) return [...before, ...braces];
+            if (plan.dropped.has(i)) return [...front, ...braces];
             const placed = plan.replace.get(i);
-            if (placed) return [...before, inPlaceOf(placed, `c${i}`), ...braces];
+            if (placed) return [...front, inPlaceOf(placed, `c${i}`), ...braces];
             // an English word added by design ('the' of 'In the beginning' in the Septuagint) falls away once the chunks on both sides of it are in Greek (weave.ts goneVerse, mw-u2w5klk.349.69); a word a variant or a reading marks stays
-            if (goneOf(woven, i) && !plan.marked.has(i) && !plan.inPlace.has(i)) return [...before, ...braces];
+            if (goneOf(woven, i) && !plan.marked.has(i) && !plan.inPlace.has(i)) return [...front, ...braces];
             const run = plan.marked.has(i) ? ('variant' as const) : plan.inPlace.has(i) ? ('chosen' as const) : verse.e[i].rp ? ('rp' as const) : undefined;
             const kept = plan.inPlace.has(i) ? '' : undefined;
             const rp = verse.e[i].rp ? '' : undefined;
@@ -374,7 +434,7 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
             const c = text === verse.e[i].t ? verse.e[i] : { ...verse.e[i], t: text };
             const weft = woven?.[i];
             // a chunk that is only Brenton's bracket ('[' of Psalm 146:8) has nothing left to draw once the brackets are off: no empty button (mw-u2w5klk.331)
-            if (!weft && chunkShown(c.t, gaps).trim() === '') return [...before, ...braces];
+            if (!weft && chunkShown(c.t, gaps).trim() === '') return [...front, ...braces];
             if (weft && weft.words.length > 1) {
               // Two Greek words behind one English chunk ("to you." is ὑμῖν γράφω): the wrapper only holds the chunk's marks, each word is its own target (mw-5r3p30.614).
               const words = (bare: boolean) => weft.words.map((w, k) => (
@@ -382,8 +442,8 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
                   {w.t}
                 </Tap>
               ));
-              return [...before, { run, node: (bare: boolean) => (
-                <span key={i} data-chunk={String(i)} data-woven="" data-marked={isMarked(c) ? '' : undefined} data-variant={plan.marked.has(i) ? '' : undefined} data-chosen={kept} data-rp2026={rp} data-learning={weft.learning ? '' : undefined} {...own} dir={ownDir} className={`${face} text-accent ${isMarked(c) ? MARKED : ''}`}>
+              return [...front, { run, node: (bare: boolean) => (
+                <span key={i} data-chunk={String(i)} data-woven="" data-xref-wash={wash ? '' : undefined} data-marked={isMarked(c) ? '' : undefined} data-variant={plan.marked.has(i) ? '' : undefined} data-chosen={kept} data-rp2026={rp} data-learning={weft.learning ? '' : undefined} {...own} dir={ownDir} className={`${face} text-accent ${isMarked(c) ? MARKED : ''}`}>
                   {weft.learning ? (
                     <>
                       <span className="inline-flex flex-col items-center align-top leading-tight">
@@ -409,13 +469,14 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
                   {w.t}
                 </Tap>
               ));
-            return [...before, { run, node: (bare: boolean) => weft ? (
+            if (weft) return [...front, { run, node: (bare: boolean) => (
               <Tap
                 key={i}
                 bare={bare}
                 still={still}
                 data-chunk={String(i)}
                 data-woven=""
+                data-xref-wash={wash ? '' : undefined}
                 data-marked={isMarked(c) ? '' : undefined}
                 data-variant={plan.marked.has(i) ? '' : undefined}
                 data-chosen={kept}
@@ -438,16 +499,33 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
                   weft.words.map((w) => w.t).join(' ')
                 )}
               </Tap>
-            ) : (
-              <Fragment key={i}>
-                {known()}
-                <Tap bare={bare} still={still} dir={chunkDir} data-chunk={String(i)} data-marked={isMarked(c) ? '' : undefined} data-variant={plan.marked.has(i) ? '' : undefined} data-chosen={kept} data-rp2026={rp} className={`${TAP_PAD} ${isMarked(c) ? `${MARKED} text-accent` : ''}`} onTap={(e) => lookEnglish(c, i, e)} onLongPress={() => say(c.t, 'english')}>
-                  {c.s ? <SuppliedText chunk={c} gaps={gaps} still={still} /> : <EnglishText text={c.t} gaps={gaps} still={still} />}
-                </Tap>
-              </Fragment>
             ) }, ...braces];
+            // an English run a letter's phrase begins inside is drawn in two parts with the letter between them, each part the run's own Tap: either opens the run's sheet (mw-fnvjof.17.429)
+            return [...before, ...partsOf(c, here).flatMap((part, k): Drawn[] => {
+              const end = part.from + part.chunk.t.length;
+              const from = wash ? Math.max(part.from, wash.from) : 0;
+              const to = wash ? Math.min(end, wash.to) : 0;
+              const washed = to > from;
+              return [...part.lead.map((xref): Drawn => ({ node: null, xref })), { run, node: (bare: boolean) => (
+                <Fragment key={k === 0 ? i : `${i}.${k}`}>
+                  {k === 0 ? known() : null}
+                  <Tap bare={bare} still={still} dir={chunkDir} data-chunk={String(i)} data-marked={isMarked(c) ? '' : undefined} data-variant={plan.marked.has(i) ? '' : undefined} data-chosen={kept} data-rp2026={rp} data-xref-wash={washed ? '' : undefined} data-xref-to={washed && to < end ? String(to - part.from) : undefined} className={`${TAP_PAD} ${isMarked(c) ? `${MARKED} text-accent` : ''}`} onTap={(e) => lookEnglish(c, i, e)} onLongPress={() => say(c.t, 'english')}>
+                    {part.chunk.s ? <SuppliedText chunk={part.chunk} gaps={gaps} still={still} /> : <EnglishText text={part.chunk.t} gaps={gaps} still={still} />}
+                  </Tap>
+                </Fragment>
+              ) }];
+            }), ...braces];
           }));
-  const drawn = lines ? <PoetryLines lines={lines} items={items} lead={lead} trail={trail} /> : <span data-text>{underRuns(items)}</span>;
+  // each letter is drawn now that its place among the items is known: the one that stands first in the verse starts past the verse number's box (XrefLetter `first`)
+  const firstShown = items.findIndex((item) => !item.line && (item.node !== null || item.xref !== undefined));
+  const laid = xrefs && letters.length
+    ? items.map((item, k): Drawn => {
+        const xref = item.xref;
+        if (!xref) return item;
+        return { node: <XrefLetter key={`x${xref.letter}`} letter={xref.letter} label={xref.label} open={xref === openLetter} onOpen={() => xrefs.onOpen(xref.groups[0])} first={k === firstShown ? (xrefs.pulled ? 'pulled' : 'plain') : undefined} /> };
+      })
+    : items;
+  const drawn = lines ? <PoetryLines lines={lines} items={laid} lead={lead} trail={trail} /> : <span data-text>{underRuns(laid)}</span>;
   return englishOnlySheet ? (
     <>
       {drawn}

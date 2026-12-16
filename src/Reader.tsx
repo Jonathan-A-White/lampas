@@ -99,6 +99,9 @@ import { GREEK_VIEW_FROM } from './settings/definitions/greekInterest';
 import { ReaderHeader } from './reader/ReaderHeader';
 import { useReaderSettings, useSettingsLate, type ReaderSettings } from './reader/useReaderSettings';
 import { useCrossRefs } from './reader/crossRefs';
+import type { VerseXrefs } from './reader/VerseText';
+import { answeredVerses, groupsOf, septuagintGroups } from './xrefs/letters';
+import { useXrefs, useXrefWash } from './xrefs/useXrefs';
 import { useReaderVariants, variantsLayoutKey, type ShownUnit } from './reader/variants';
 import { VariantSheet } from './reader/VariantSheet';
 import { VariantKeyBar, VariantKeySheet } from './reader/VariantKey';
@@ -380,15 +383,31 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const woven = useWoven(chapter, wovenSettings);
   // the variant units Settings > Variants shows (mw-9ji6ek0.5): marked in the text with a brace after them, counted by the chip in the row under the header; the Immersive reader has the marks and braces too (mw-9ji6ek0.12), not the chip
   const variants = useReaderVariants(chapter);
-  // whether the letters of cross-references are on the page (the Refs chip, src/reader/XrefChip.tsx): passed down for the letters, which the next story draws
+  // whether the letters of cross-references are on the page (the Refs chip, src/reader/XrefChip.tsx)
   const crossRefs = useCrossRefs();
+  // the letters (mw-fnvjof.17.429): the book's file is fetched once, by its fingerprint, only while the setting is On (src/xrefs/load.ts); a Septuagint chapter's are those of the Lampas verses it answers
+  const xrefBooks = useMemo(() => (!chapter ? [] : septuagint ? [...new Set(chapter.verses.flatMap((v) => answeredVerses(v).map((r) => r.book)))] : [BOOK]), [chapter, septuagint, BOOK]);
+  const xrefFiles = useXrefs(xrefBooks, crossRefs.on);
+  const xrefsShown = crossRefs.shown && xrefFiles !== null;
+  // the letter he tapped: filled, its phrase washed (useXrefWash); the list's sheet it opens is the next story's
+  const [xrefOpen, setXrefOpen] = useState<{ verse: number; group: number } | null>(null);
+  const xrefsOf = useCallback(
+    (verse: Verse): VerseXrefs | undefined => {
+      if (!xrefsShown || !xrefFiles) return undefined;
+      const groups = septuagint ? septuagintGroups(verse, (book) => xrefFiles.get(book)) : groupsOf(xrefFiles.get(BOOK), CHAPTER, verse.n);
+      if (!groups.length) return undefined;
+      return { groups, septuagint: septuagint || undefined, open: xrefOpen?.verse === verse.n ? xrefOpen.group : null, onOpen: (group) => setXrefOpen({ verse: verse.n, group }) };
+    },
+    [xrefsShown, xrefFiles, septuagint, BOOK, CHAPTER, xrefOpen],
+  );
+  useXrefWash(mainEl);
   const variantsOf = useCallback((n: number) => variants.byVerse?.get(n), [variants]);
   // the same for the layout and the section headings (the tutor changes them under an open Reader) and for Variants turned on or off, the filter, the reading set: the braces come into the text and leave it and every line reflows (mw-9ji6ek0.45); Turn pages keeps its own anchor
   // and for the Text size and the Font, which the tutor changes at the root under an open Reader and which the Reader does not read, the weave's grammar dial and the Immersive reader (mw-9ji6ek0.46)
   const appearance = useAppearanceKey();
   // and for his solid and learning words, which the tutor or Words changes under an open Reader: a word goes into the Greek or out of it and a learning word gains or loses its hint line (mw-5r3p30.994)
   const wordsKey = useMemo(() => (weaveShown ? weavedWordsKey(solid, learning, weave === 'solid+learning') : ''), [weaveShown, weave, solid, learning]);
-  useKeepTopVerse(main, inner, view ? `${view}|${weave}|${weaveShown}|${weaveOrder}|${layout}|${headings}|${variantsLayoutKey(variants)}|${appearance}|${weaveGrammar}|${immersive}|${wordsKey}` : null, paging, `${BOOK}/${CHAPTER}`);
+  useKeepTopVerse(main, inner, view ? `${view}|${weave}|${weaveShown}|${weaveOrder}|${layout}|${headings}|${variantsLayoutKey(variants)}|${appearance}|${weaveGrammar}|${immersive}|${wordsKey}|${xrefsShown ? 'refs' : ''}` : null, paging, `${BOOK}/${CHAPTER}`);
   // the reading set in force lays its readings into the text in place, with Variants Off too (src/reader/chosenReading.ts, mw-9ji6ek0.24)
   const chosenOf = useCallback((n: number) => variants.chosenByVerse.get(n), [variants]);
   // the unit whose brace he tapped: its sheet (src/reader/VariantSheet.tsx, mw-9ji6ek0.6)
@@ -875,6 +894,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
                       chosenOf={chosenOf}
                       onVariant={setVariantShown}
                       onRp={setRpShown}
+                      xrefsOf={xrefsOf}
                     />
                   ) : (
                     <VerseLine
@@ -893,6 +913,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
                       chosen={chosenOf(first.n)}
                       onVariant={setVariantShown}
                       onRp={setRpShown}
+                      xrefs={xrefsOf(first)}
                     />
                   )}
                 </Fragment>

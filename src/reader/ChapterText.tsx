@@ -9,7 +9,7 @@ import { blocksOf, type ReadingLayout } from '../layout/layouts';
 import { VersePlay } from '../speech/ReadControls';
 import type { Lookup } from '../WordSheet';
 import { READING_CLASS, textClass } from './textClass';
-import { VerseNumber, VerseText, type VerseProps } from './VerseText';
+import { VerseNumber, VerseText, type VerseProps, type VerseXrefs } from './VerseText';
 import { isOrdered, rowAttrs } from './sourceText';
 import { isPoetryShown } from './poetryText';
 import { septuagintNumber } from './septuagint';
@@ -77,7 +77,7 @@ export function VerseLine(props: VerseProps) {
 /** Paragraph: the verses of one MSB paragraph run on, each number a small superscript. The button is still 44 px square
  * (its side margins pull the neighbours back in), and a verse is still selected by its number. The play button of a
  * verse shows only while it is selected, so a paragraph reads as running text. */
-export function ParagraphView({ verses, view, source = 'grc', septuagint, gaps, woven, selected, reading, onSelect, onCopy, onPlay, onLook, variantsOf, chosenOf, onVariant, onRp }: {
+export function ParagraphView({ verses, view, source = 'grc', septuagint, gaps, woven, selected, reading, onSelect, onCopy, onPlay, onLook, variantsOf, chosenOf, onVariant, onRp, xrefsOf }: {
   verses: Verse[];
   /** the chapter is Swete's Septuagint: this is the Greek chapter's number (VerseProps.septuagint) */
   septuagint?: number;
@@ -100,6 +100,8 @@ export function ParagraphView({ verses, view, source = 'grc', septuagint, gaps, 
   onVariant?: (shown: ShownUnit) => void;
   /** a tap on the 'RP 2026' mark (src/reader/Rp2026Mark.tsx) */
   onRp?: (key: string) => void;
+  /** the letters of cross-references of a verse (VerseProps.xrefs, mw-fnvjof.17.429); absent, none */
+  xrefsOf?: (verse: Verse) => VerseXrefs | undefined;
 }) {
   return (
     <p data-paragraph {...rowAttrs(view, source, isOrdered(woven))} className={`mb-2 break-words px-2 leading-(--lp-leading) ${textClass(view, source)}`}>
@@ -125,12 +127,14 @@ export function ParagraphView({ verses, view, source = 'grc', septuagint, gaps, 
           {wide ? '\u2060' : null}
           </span>
         );
+        // a letter that stands first in the verse starts past the number's box, which a bare number's -mx-3 lays over the first words (XrefLetter `first`)
+        const xrefs = xrefsOf?.(verse);
         const play = selected === verse.n || reading === verse.n ? <VersePlay playing={reading === verse.n} onPlay={() => onPlay(verse.n)} className="align-baseline font-sans" /> : null;
         return (
         <span key={verse.n} data-verse={verse.n} data-selected={selected === verse.n} data-reading={reading === verse.n || undefined} className={`rounded-xl ${poetic ? 'block' : ''} ${reading === verse.n ? READING_CLASS : selected === verse.n ? 'bg-accent/15' : ''}`}>
           {/* a label with the Greek number beside it ('1 (22:1)') or a range ('15-16', a row englishRows folded: mw-u2w5klk.329) is wider than the 44 px box the -mx-3 pull-in is made for (a bare number leaves slack on each side): pulled in, the verse's words would start under it (mw-u2w5klk.279) */}
           {poetic ? null : number}
-          <VerseText verse={verse} view={view} source={source} gaps={gaps} woven={woven[i]} onLook={onLook} variants={variantsOf?.(verse.n)} chosen={chosenOf?.(verse.n)} onVariant={onVariant} onRp={onRp} onUnlinked={septuagint !== undefined ? () => onSelect(verse.n) : undefined} poetry lead={poetic ? number : undefined} trail={poetic ? play : undefined} />
+          <VerseText verse={verse} view={view} source={source} gaps={gaps} woven={woven[i]} onLook={onLook} variants={variantsOf?.(verse.n)} chosen={chosenOf?.(verse.n)} onVariant={onVariant} onRp={onRp} onUnlinked={septuagint !== undefined ? () => onSelect(verse.n) : undefined} poetry lead={poetic ? number : undefined} trail={poetic ? play : undefined} xrefs={xrefs ? { ...xrefs, pulled: !wide } : undefined} />
           {poetic ? null : play}
         </span>
         );
