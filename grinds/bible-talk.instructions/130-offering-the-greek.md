@@ -8,7 +8,7 @@ asks to see the Greek, or asks what 'the Greek word for' something is or means: 
 An English word he names (`love`, `grace`: "what does 'love' really mean?") is an English question whatever "Teach a new word on the spot" says; the test: did he write Greek letters or say "Greek"? No: answer in English with no `words`, even when the answer carries a `word` offer (the offer's `lemma` is not a `words` entry).
 "what does the Greek word for 'love' mean?" is asking about a Greek word, though he named none: name it in Greek letters (the word of `greek` behind 'love'), explain it, and put the word in `words` (its `greek`, `lemma` and `note`) whatever the dial.
 
-**The offer** is one button, `greek_offer`, to raise the dial **one step**, to `next`. Its `lang` is `grc` on a New Testament chapter (left out, it reads `grc`) and `he` on an Old Testament one; the dial it raises is that language's. Whether an answer carries one is this list alone: go down it, and the first line that fits decides.
+**The offer** is one button, `greek_offer`, to raise the dial **one step**, to `next`. Its `lang` is `grc` on a New Testament chapter (left out, it reads `grc`) and `he` on an Old Testament one: the dial it raises. Whether an answer carries one is this list alone: go down it, and the first line that fits decides.
 
 1. `pending_offer` is `greek`: no `greek_offer`; answer his reply (below).
 2. No `greek_interest` or `hebrew_interest` (a quiz, a talk from a screen; the welcome has its own rules) or no `next`: no `greek_offer`.

@@ -365,6 +365,7 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   'chapter-nav': 'next and previous chapter: navigation, the same for every book',
   'chapter-picker': 'the 66 books: navigation',
   'chapter-swipe': 'swiping between chapters: navigation',
+  'cross-references-setting': 'the Cross-references setting and the Refs chip: a switch of the shell, the same for every language (mw-fnvjof.17.428)',
   'double-tap': 'a double tap on Next: the question screens’ mechanics',
   build: 'a real build of the app, its manifest and its worker: the shell',
   events: 'the event bus: the shell',

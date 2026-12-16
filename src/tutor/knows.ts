@@ -43,6 +43,7 @@ export const BEARS_ON: Readonly<Record<string, Bearing>> = {
   variants: 'screen',
   variantWitnesses: 'screen',
   variantLessonsOffer: 'screen',
+  crossRefs: 'screen',
   rp2026English: 'screen',
   septuagint: 'screen',
   septuagintGaps: 'screen',

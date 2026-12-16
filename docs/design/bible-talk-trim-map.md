@@ -45,6 +45,7 @@ label is the value itself (`"on" (On)`) is written once. The answer schema still
 - [A third trim: the settings list (mw-gdcyf98.28)](#a-third-trim-the-settings-list-mw-gdcyf9828)
 - [A fourth trim: room for the next sentence (mw-qtu3zvz.147)](#a-fourth-trim-room-for-the-next-sentence-mw-qtu3zvz147)
 - [A fifth trim: the headroom back to 10,000 (mw-5r3p30.1254)](#a-fifth-trim-the-headroom-back-to-10000-mw-5r3p301254)
+- [A sixth trim: room for Cross-references (mw-fnvjof.17.428)](#a-sixth-trim-room-for-cross-references-mw-fnvjof17428)
 
 <!-- /toc -->
 
@@ -358,3 +359,7 @@ The tests that pinned these words (`tests/unit/bible-talk-grind.test.ts` Sound i
 ## A fifth trim: the headroom back to 10,000 (mw-5r3p30.1254)
 
 The instructions had 30 bytes of room under the 100,000 line after a 500-byte line and one more setting (batch 736 was held on two small fixes that together went over). This trim said once what the input schema's field descriptions (`grinds/bible-talk.input.schema.json`, sent with every ask) already say: part 010's field list is now the rules the schema lacks (the `verses` first sentence, `solid_words` absence, the pronunciation guides, `settings.englishAccent`) in place of each field's shape (its `learner_grammar` bullet and most `{ ... }` shapes went); parts 015, 050 (About, Today, drill results), 090, 110, 120, 130, 150, 160, 165, 170, 190, 200, 260, 270, 290 and 340 lost words the schema or another section says; one example of 130 (Reading in Greek at 4) and one of 015 (the summary without `fold`; `answers-from-summary` is its example) went. No rule was dropped; the sentences other tests pin (`tests/unit/*grind*.test.ts`, `greek-offer*.test.ts`, `form-helper-grind.test.ts`, `quiz-grind.test.ts`, `tutor-links.test.ts`) were kept word for word. A second pass cut repeated words from parts 010 (`settings`, `pictures`, the `reader_view` to `missing_foundations` run), 050, 100 (the dial bullet, said in 130), 140, 150, 190, 220, 240, 250, 270, 280, 015 and 330. `tests/unit/bible-talk-grind.test.ts` holds 10,000 bytes of room (`BIBLE_TALK_HEADROOM`) after a 500-byte line and one more setting: it stands at exactly 10,000, so a longer rule pays for itself.
+
+## A sixth trim: room for Cross-references (mw-fnvjof.17.428)
+
+The setting `crossRefs` added its line to the settings list (88 bytes) and the room under the ceiling fell to 9,918, below the 10,000 kept. Three parts said a thing in more words than it needed, and no sentence a test pins was touched: part 340's 'Teach a new word' bullet (the easy example is 'in words he knows'; '`new today` count as new'), part 270's closing line of its first bullet ('Every other ask here gets the offer', which its third bullet already says by putting `feedback_offer` in the answer), and the line breaks and a clause of parts 270 and 130.

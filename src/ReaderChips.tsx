@@ -4,11 +4,13 @@
 // the reading plan's chapter now are. It is drawn while any Daily piece is On (all are to start), so the row is there then; with every piece Off it has no chip, and a reader with no Greek activity
 // has no Goal or Tip chip beside it (the 'New' words chip is the chapter's own and was always drawn).
 // The variants chip of a chapter that has variants ('⁑ 3', src/reader/VariantChip.tsx, mw-9ji6ek0.5) follows the chips, so it stays in view where the row scrolls.
+// The cross-references chip ('ᵃ Refs', src/reader/XrefChip.tsx, mw-fnvjof.17.428) follows the variants chip while Settings > Cross-references is On; it hides and shows the letters.
 // The count of words woven into Greek ('<n> words in Greek', a status, not a control) sits at the row's right end. A chapter being read aloud
-// hides the chips (the variants chip too), as it hid the strips; the count stays.
+// hides the chips (the variants and Refs chips too), as it hid the strips; the count stays.
 import type { SourceLanguage } from './data/chapter';
 import { GoalChip } from './GoalStrip';
 import { VariantChip } from './reader/VariantChip';
+import { XrefChip } from './reader/XrefChip';
 import { VariantLessonsOffer } from './reader/VariantLessonsOffer';
 import { NewWordsChip } from './NewWordsStrip';
 import { TipChip } from './tips/TipCard';
@@ -27,6 +29,7 @@ export function ReaderChips({
   wovenCount,
   source = 'grc',
   variants = null,
+  crossRefs = null,
 }: {
   hidden: boolean;
   newWords: number;
@@ -39,6 +42,8 @@ export function ReaderChips({
   source?: SourceLanguage;
   /** the variants chip (src/reader/VariantChip.tsx): how many units the filter shows and whether Variants is on; null on a chapter with no variants (the Immersive reader has it too: it slides away with the row, src/Away.tsx) */
   variants?: { count: number; on: boolean } | null;
+  /** the Refs chip (src/reader/XrefChip.tsx): whether the letters are shown; null while Settings > Cross-references is Off, when there is no chip */
+  crossRefs?: { shown: boolean } | null;
 }) {
   const [attachMore, more] = useScrollMore<HTMLDivElement>();
   const goal = useGoalProgress();
@@ -63,6 +68,7 @@ export function ReaderChips({
         </>
       )}
       {variants && !hidden ? <VariantChip count={variants.count} on={variants.on} /> : null}
+      {crossRefs && !hidden ? <XrefChip shown={crossRefs.shown} /> : null}
       {wovenCount === null ? null : (
         <p data-testid="weave-count" className="ml-auto flex shrink-0 items-center whitespace-nowrap pl-2 text-sm text-muted">
           {wovenCount} {wovenCount === 1 ? 'word' : 'words'} in {source === 'hbo' ? 'Hebrew' : 'Greek'}
