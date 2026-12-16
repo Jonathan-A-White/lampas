@@ -1003,6 +1003,15 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: '1sa 4:16', head: 'And Heli said to them that stood round about him, What is the voice of this sound?', greek: '1sa 4:15' },
   { usfm: '1sa 5:12', head: 'For there was a very great confusion in all the city, when the ark of the God of Israel entered there;', greek: '1sa 5:11' },
   { usfm: '1sa 6:5', head: 'According to the number of the lords of the Philistines, five golden tumors, for the plague was on you, and on your rulers, and on the people;', greek: '1sa 6:4' },
+  // mw-u2w5klk.877 (the verse edges of the 2 Samuel and Ecclesiastes sidecars, each read against Swete's verses): Brenton's 2 Samuel 2:30 ends 'and Asael.' (the start of Swete's 2:31, καὶ Ἀσαήλ), his 3:35 begins 'And all the people assembled to weep for him.'
+  // (the end of Swete's 3:34, καὶ συνήχθη πᾶς ὁ λαὸς τοῦ κλαῦσαι αὐτόν) and his 6:3 ends 'with the ark.' (the start of Swete's 6:4, σὺν τῇ κιβωτῷ); Ecclesiastes 1:6 begins 'arising there' (the end of Swete's 1:5, αὐτὸς ἀνατέλλων ἐκεῖ),
+  // 1:16 ends 'also I applied my heart to know wisdom and knowledge.' (Swete's 1:17, καὶ ἔδωκα καρδίαν μου τοῦ γνῶναι σοφίαν καὶ γνῶσιν) and 8:1 begins 'Who knows the wise? and who knows the interpretation of a saying?' (the end of Swete's 7:30, Τίς οἶδεν σοφούς; καὶ τίς οἶδεν λύσιν ῥήματος;).
+  { usfm: '2sa 2:30', tail: 'and Asael.', greek: '2sa 2:31' },
+  { usfm: '2sa 3:35', head: 'And all the people assembled to weep for him.', greek: '2sa 3:34' },
+  { usfm: '2sa 6:3', tail: 'with the ark.', greek: '2sa 6:4' },
+  { usfm: 'ecc 1:6', head: 'arising there', greek: 'ecc 1:5' },
+  { usfm: 'ecc 1:16', tail: 'also I applied my heart to know wisdom and knowledge.', greek: 'ecc 1:17' },
+  { usfm: 'ecc 8:1', head: 'Who knows the wise? and who knows the interpretation of a saying?', greek: 'ecc 7:30' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

@@ -1,23 +1,15 @@
 {
   "reasons": {
     "supplied-word": "A word Brenton supplies (or spreads over several words of his English, as 'man', 'things', 'case', 'kind'); the Greek of this verse has no word for it.",
-    "greek-in-the-next-verse": "The Greek this English renders stands in the next verse of Swete, so no word of this verse fits it.",
-    "greek-in-the-verse-before": "The Greek this English renders stands in the verse before in Swete, so no word of this verse fits it.",
     "no-greek-word-left": "Read against the Greek of this verse: every Greek word that could say it is already paired to English that renders it better (Brenton's wording is freer than the Greek here), so the pass left it with no Greek rather than put a word on it that it does not render."
   },
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 8,
+      "model": 2,
       "leftovers": [
-        ["1:6:arising", "greek-in-the-verse-before"],
         ["1:11:things", "supplied-word"],
-        ["1:11:time", "no-greek-word-left"],
-        ["1:16:applied", "greek-in-the-next-verse"],
-        ["1:16:heart", "greek-in-the-next-verse"],
-        ["1:16:know", "greek-in-the-next-verse"],
-        ["1:16:knowledge", "greek-in-the-next-verse"],
-        ["1:16:wisdom", "greek-in-the-next-verse"]
+        ["1:11:time", "no-greek-word-left"]
       ]
     },
     "2": {
@@ -134,13 +126,8 @@
     },
     "8": {
       "gaps": 0,
-      "model": 15,
+      "model": 10,
       "leftovers": [
-        ["8:1:interpretation", "greek-in-the-verse-before"],
-        ["8:1:knows", "greek-in-the-verse-before"],
-        ["8:1:knows", "greek-in-the-verse-before"],
-        ["8:1:saying", "greek-in-the-verse-before"],
-        ["8:1:wise", "greek-in-the-verse-before"],
         ["8:3:hasty", "no-greek-word-left"],
         ["8:4:power", "no-greek-word-left"],
         ["8:7:one", "supplied-word"],

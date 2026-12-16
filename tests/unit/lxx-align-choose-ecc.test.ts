@@ -140,4 +140,24 @@ describe.skipIf(!real.run)('Eccs with the model pass', () => {
     expect(greek(5, 15, /vainly/)).toContain('ἄνεμον.');
     expect(greek(7, 18, /very wicked/)).toEqual(['ἀσεβήσῃς', 'πολὺ']);
   });
+
+  // mw-u2w5klk.877: Brenton's 1:6 head 'arising there', his 1:16 tail 'also I applied my heart to know wisdom and knowledge.' and his 8:1 head 'Who knows the wise? and who knows the interpretation of a saying?' stand at the Swete verse they render
+  // (LXX2012_SPLITS: the Greek 1:5, 1:17 and 7:30), so the sidecar's eleven leftovers under 'greek-in-the-verse-before' and 'greek-in-the-next-verse' have their Greek and the two reasons are gone.
+  it('names no reason that says the English renders the Greek of the neighbouring verse', () => {
+    const expectEcc = readExpect('ecc')!;
+    expect(Object.keys(expectEcc.reasons).filter((k) => /other-verse|previous-verse|next-verse|verse-before|verse-after/.test(k))).toEqual([]);
+    const edge = Object.entries(expectEcc.chapters).flatMap(([n, c]) => (c.leftovers ?? []).filter(([, why]) => /other-verse|previous-verse|next-verse|verse-before|verse-after/.test(why)).map(([key]) => `${n}/${key}`));
+    expect(edge).toEqual([]);
+  });
+
+  it('gives the verse-edge English the Greek of the verse it renders: 1:6 \'arising there\' at 1:5, 1:16 \'applied my heart\' at 1:17, 8:1 \'Who knows the wise\' at 7:30', () => {
+    expect(greek(1, 5, /^arising/)).toEqual(['ἀνατέλλων']);
+    expect(greek(1, 5, /^there/)).toEqual(['ἐκεῖ']);
+    expect(greek(1, 17, /^also I applied my heart/)).toEqual(['καὶ', 'ἔδωκα', 'καρδίαν', 'μου']);
+    expect(greek(1, 17, /^knew/)).toEqual(['εἶδεν']);
+    expect(greek(1, 17, /^understanding/)).toEqual(['ἐπιστήμην']);
+    expect(greek(7, 30, /^Who/)).toEqual(['Τίς']);
+    expect(greek(7, 30, /^interpretation/)).toEqual(['λύσιν']);
+    expect(greek(8, 1, /^A man's wisdom/)).toEqual(["σοφία", 'ἀνθρώπου']);
+  });
 });

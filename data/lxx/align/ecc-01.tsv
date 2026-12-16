@@ -17,14 +17,13 @@ Ecc.1:4	3	but	5		0.80
 Ecc.1:4	4	ever.	9,10		0.80
 Ecc.1:5	1	arises,	1		0.80
 Ecc.1:5	2	goes down	5		0.80
-Ecc.1:6	1	arising there	-		0.80
-Ecc.1:6	1	it proceeds	0		0.80
+Ecc.1:6	1	it	-		0.80
 Ecc.1:6	2	goes round	4		0.80
 Ecc.1:6	3	north.	-		0.80
 Ecc.1:6	4	wind	11		0.80
 Ecc.1:6	4	goes round	7		0.80
-Ecc.1:6	5	round,	8,9		0.80
-Ecc.1:6	5	and the wind	17,18		0.80
+Ecc.1:6	4	and round,	8,9		0.80
+Ecc.1:6	5	the wind	17,18		0.80
 Ecc.1:6	5	returns	16		0.80
 Ecc.1:6	6	circuits.	14		0.80
 Ecc.1:7	1	yet	-		0.80
@@ -86,16 +85,15 @@ Ecc.1:14	4	of	-		0.80
 Ecc.1:15	1	That which is crooked	0		0.80
 Ecc.1:15	1	can’t be made straight:	1,2,3		0.80
 Ecc.1:15	2	be	-		0.80
-Ecc.1:16	1	my	-		0.80
-Ecc.1:16	2	am	-		0.80
-Ecc.1:16	3	have	-		0.80
-Ecc.1:16	4	beyond	-		0.80
-Ecc.1:16	5	also	-		0.80
-Ecc.1:16	6	applied my heart	-		0.80
-Ecc.1:16	7	know wisdom and knowledge.	-		0.80
-Ecc.1:17	1	perceived	20		0.80
-Ecc.1:17	2	also	23,24		0.80
-Ecc.1:17	3	of	-		0.80
+Ecc.1:16	1	am	-		0.80
+Ecc.1:16	2	have	-		0.80
+Ecc.1:16	3	beyond	-		0.80
+Ecc.1:17	1	also	-		0.80
+Ecc.1:17	2	applied my	-		0.80
+Ecc.1:17	3	to	-		0.80
+Ecc.1:17	4	perceived	-		0.80
+Ecc.1:17	5	also	23,24		0.80
+Ecc.1:17	6	of	-		0.80
 Ecc.1:18	1	the	-		0.80
 Ecc.1:18	2	of	-		0.80
 Ecc.1:18	3	is	-		0.80
@@ -131,6 +129,7 @@ Ecc.1:18	ok	abundance	4		0.80
 Ecc.1:18	ok	increases	8		0.80
 Ecc.1:18	ok	increase	10		0.80
 Ecc.1:18	ok	sorrow.	11		0.80
+Ecc.1:5	ok	arising	15		0.80
 Ecc.1:6	fix	the north.	6		0.80
 Ecc.1:7	fix	again.	21,22		0.80
 Ecc.1:8	fix	neither shall the eye be satisfied with	9,10,11,12		0.80
@@ -144,6 +143,12 @@ Ecc.1:11	fix	at the last	17,18,19		0.80
 Ecc.1:13	fix	my heart	3,4		0.80
 Ecc.1:13	fix	I	-		0.80
 Ecc.1:16	fix	beyond	14		0.80
-Ecc.1:16	fix	to know wisdom and knowledge.	-		0.80
 Ecc.1:16	fix	in my heart,	2,3,4,5		0.80
-Ecc.1:16	fix	also I	-		0.80
+Ecc.1:17	fix	also I applied my heart	8,9,10,11		0.80
+Ecc.1:17	fix	to know wisdom and knowledge.	12,13,14,15,16		0.80
+Ecc.1:17	fix	And my heart	0,1,2		0.80
+Ecc.1:17	fix	knew	3		0.80
+Ecc.1:17	fix	much—wisdom,	4,5		0.80
+Ecc.1:17	fix	and knowledge,	6,7		0.80
+Ecc.1:17	fix	understanding:	19		0.80
+Ecc.1:17	fix	I perceived	20,21		0.80
