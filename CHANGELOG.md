@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.648
+_2026-12-16_
+- New: Tap a small cross-reference letter to see the other passages that bear on that phrase, and tap a passage to read it without leaving the page.
+
 ## 0.7.646
 _2026-12-16_
 - New: Keep on this phone now keeps the cross-references too, so their letters work with no signal.
