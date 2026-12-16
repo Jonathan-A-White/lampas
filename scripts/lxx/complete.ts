@@ -138,7 +138,7 @@ export const OTHER_CASE_LEMMAS: ReadonlyMap<string, string> = new Map([
  * beside σφυρόν (the ankle): the rules read it from the whole form, and Morpheus gives it as its own lemma, N-NSF (1Ki.6:12#13, Jer.27:23#6). A lemma Morpheus agrees to in the very parsing was swept over the 39 books first
  * and unhid 210 words (χίλιος, κάλος, ἄκρος, νομός: the other ending of one stem), so each is one row here. NFC.
  */
-export const OWN_LEMMAS: ReadonlySet<string> = new Set(['σφῦρα'].map((l) => l.normalize('NFC')));
+export const OWN_LEMMAS: ReadonlySet<string> = new Set(['σφῦρα', 'ἥμερος', 'πάρινος'].map((l) => l.normalize('NFC')));
 export const VIA_NAME = 'a name written with a capital mid-clause: its own lemma, with the capital';
 export const VIA_RESPELLED = 'the Septuagint spelling for the New Testament one: the form read as respelled';
 export const VIA_UPSILON_ADJECTIVE = 'an adjective in -ύς: the case of one of its three endings (-ύς, -εῖα, -ύ)';
@@ -1408,7 +1408,7 @@ export function completeReadings(
     for (const n of numeralReadings(form)) if (!candidates.some((c) => c.lemma === n.lemma && c.morph === n.morph)) candidates.push(beside(n.lemma, n.morph, VIA_NUMERAL));
     for (const c of [...candidates]) {
       const cng = cngOf(c.morph);
-      if (!cng || cng[0] !== 'N' || !(cng[1] === 'P' || cng[2] === 'N')) continue;
+      if (!cng || c.hidden || cng[0] !== 'N' || !(cng[1] === 'P' || cng[2] === 'N')) continue;
       const vocative = withCng(c.morph, `V${cng.slice(1)}`);
       if (!has(vocative) && !candidates.some((x) => x.morph === vocative)) candidates.push(beside(c.lemma, vocative, VIA_VOCATIVE));
     }
@@ -2289,6 +2289,78 @@ function commonNounSlots(out: readonly WordCandidate[], form: string): WordCandi
   return added;
 }
 
+export const VIA_PRONOUN_GENDER = 'the interrogative or indefinite pronoun: the same form in each gender and case its ending has (TAGNT tags only the ones it shows: τίνος as the masculine and the neuter)';
+export const VIA_COMPARATIVE_POSITIVE = 'a comparative in form that the Septuagint parses as the positive (πρεσβυτέρα, the elder sister): the adjective with no degree, in each gender and case its ending has';
+export const VIA_LACKED_ADJECTIVE = 'an adjective TBESG lacks: the adjective in each case, number and gender its ending has (ἥμερος, of two endings; πάρινος)';
+
+/** The cases, numbers and genders of each form of τίς and τις, by its bare letters (final sigma σ). */
+const TIS_FORMS: ReadonlyMap<string, readonly string[]> = new Map([
+  ['τισ', ['NSM', 'NSF']], ['τι', ['NSN', 'ASN']], ['τινοσ', ['GSM', 'GSF', 'GSN']], ['τινι', ['DSM', 'DSF', 'DSN']], ['τινα', ['ASM', 'ASF', 'NPN', 'APN']],
+  ['τινεσ', ['NPM', 'NPF']], ['τινων', ['GPM', 'GPF', 'GPN']], ['τισι', ['DPM', 'DPF', 'DPN']], ['τισιν', ['DPM', 'DPF', 'DPN']], ['τινασ', ['APM', 'APF']],
+]);
+/**
+ * The adjectives no lexicon has that a choice needs (Morpheus has ἥμερος in the neuter alone): the lemma, whether its feminine is the masculine's form ('two') or its own ('three'), and the forms of its letters that are another
+ * word's (ἡμέρα, the day, has ἥμερος's stem). A row each: a rule for any form in -ος would read every noun in -ος as an adjective. NFC.
+ */
+const LACKED_ADJECTIVES: ReadonlyArray<readonly [lemma: string, kind: 'two' | 'three', not: readonly string[]]> = ([
+  ['ἥμερος', 'two', ['ἡμέρα', 'ἡμέρᾳ', 'ἡμέραν', 'ἡμέρας', 'ἡμέραι', 'ἡμέραις', 'ἡμερῶν']],
+  ['πάρινος', 'three', []],
+] as const).map(([lemma, kind, not]) => [lemma.normalize('NFC'), kind, not.map((f) => f.normalize('NFC'))] as const);
+
+/**
+ * THE function for the slots of an adjective, a pronoun or a participle the listing left out (story mw-u2w5klk.846, a fold of .486, .771, .822 and .834: a Builder had no right candidate and guessed). The readings a form has, with
+ * those it is owed beside them, for a form in lower case:
+ *   - τίς and τις in every gender the form's ending has (Job.38:29#4 τίνος I-GSF, which TAGNT tags only masculine and neuter; `TIS_FORMS`);
+ *   - a comparative TAGNT heads as a noun (COMPARATIVE_NOUNS) as the positive too, with no -C (Eze.16:46#5 πρεσβυτέρα A-NSF);
+ *   - an adjective TBESG lacks, a row of `LACKED_ADJECTIVES` (Est.3:13#86 ἥμερον A-ASF, of two endings; Est.1:6#18 παρίνοις A-DPM), and the rules' lemma that is the form itself hidden beside it (Παρίνοις);
+ *   - the adverb in -ως of an adjective the candidates read and TBESG heads with no part of speech (Est.3:13#119 ἀπαραλλάκτως, which the rules read as ἀπαράλλακτος A-APN alone); not a participle's -ώς;
+ *   - the nominative singular of a participle read only as an address: the vocative has the nominative's form, but for one in -ε (Jer.22:13#2 οἰκοδομῶν, a nominative absolute). completeReadings does the plural and the neuter.
+ */
+function foldedReadings(candidates: readonly WordCandidate[], form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'> | undefined): WordCandidate[] {
+  let out = [...candidates];
+  if (isCapital(form)) return out;
+  const owned = (lemma: string, morph: string): boolean => out.some((c) => c.morph === morph && c.lemma === lemma);
+  const letters = bareOf(form);
+  const add = (lemma: string, morph: string, via: string): void => {
+    if (!owned(lemma, morph)) out.push(beside(lemma, morph, via));
+  };
+  for (const c of [...out]) {
+    const kind = /^([IX])-[NGDAV][SP][MFN]$/.exec(c.morph)?.[1];
+    if (!kind || c.hidden || bareOf(c.lemma) !== 'τισ') continue;
+    for (const cng of TIS_FORMS.get(letters) ?? []) add(c.lemma, `${kind}-${cng}`, VIA_PRONOUN_GENDER);
+  }
+  if (parser) {
+    for (const lemma of new Set(out.filter((c) => !c.hidden && /^[NA]-/.test(c.morph) && COMPARATIVE_NOUNS.has(c.lemma.normalize('NFC'))).map((c) => c.lemma))) {
+      for (const reading of adjectiveReadings(beside(lemma, 'A-ASN-C', VIA_COMPARATIVE_POSITIVE), form)) add(lemma, reading.replace(/-C$/, ''), VIA_COMPARATIVE_POSITIVE);
+    }
+    const written = form.normalize('NFD').replaceAll('̀', '́').normalize('NFC');
+    for (const [lemma, kind, not] of LACKED_ADJECTIVES) {
+      if (not.includes(written) || (parser.lexicon.get(bareOf(lemma)) ?? []).some((e) => e.lemma === lemma && e.pos)) continue;
+      let readings = adjectiveReadings(beside(lemma, 'A-NSM', VIA_LACKED_ADJECTIVE), form);
+      if (kind === 'two') {
+        // no feminine ending of its own (-αι, -αις): the masculine's and the neuter's, and the masculine's again as the feminine
+        const own = readings.filter((r) => !/^A-..F$/.test(r));
+        readings = [...own, ...own.filter((r) => /^A-..M$/.test(r)).map((r) => withCng(r, `${r.slice(2, 4)}F`))];
+      }
+      for (const reading of readings) add(lemma, reading, VIA_LACKED_ADJECTIVE);
+      if (readings.length === 0) continue;
+      const made = (c: WordCandidate): boolean => !c.hidden && !c.source && isCapital(c.lemma) && bareOf(c.lemma) === letters;
+      out = out.map((c) => (made(c) ? { ...c, hidden: true } : c));
+    }
+    if (/ωσ$/.test(letters) && letters.length >= 5 && !/εωσ$/.test(letters) && !/ω[̓̔]*[̀́]ς$/u.test(form.normalize('NFD')) && !out.some((c) => bareOf(c.lemma) === letters && c.morph === 'ADV') && (parser.lexicon.get(letters) ?? []).every((e) => !e.pos)) {
+      const stem = letters.slice(0, -2);
+      if (out.some((c) => !c.hidden && /^A-/.test(c.morph) && [`${stem}οσ`, `${stem}ησ`].includes(bareOf(c.lemma)))) out.push(beside(plain(form), 'ADV', VIA_ADVERB_OF_ADJECTIVE));
+    }
+  }
+  for (const c of [...out]) {
+    if (c.hidden || !/^V-\d?[A-Z]{2}P-VS[MF]$/.test(c.morph) || /ε$/.test(letters)) continue;
+    const nominative = withCng(c.morph, `N${cngOf(c.morph)?.slice(1)}`);
+    // as completeReadings' nominative beside an address: a parsing another lemma's candidate already has is not offered again
+    if (!out.some((x) => x.morph === nominative)) out.push(beside(c.lemma, nominative, VIA_NOMINATIVE));
+  }
+  return out;
+}
+
 /**
  * The readings a form's shape gives beside the candidates it has (story mw-u2w5klk.380; the cases are in the header, 7): the neuter plural nominative beside the accusative (ἰσχυρά, κατακεκαλυμμένα, ἔργα), the cases of
  * an indeclinable noun (μάννα is N-ASN and N-GSN in the New Testament: also the nominative, dative and vocative), the neuter in -ον TBESG heads with -ος (κεφάλαιον, ἱλαστήριον), the feminine of a two-ending
@@ -2436,6 +2508,8 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
   }
   // the slots a common noun was owed: the masculine and feminine nominative of a noun in -υς the rules read as a neuter, the accusative plural of a masculine in -ας (`commonNounSlots`)
   for (const slot of commonNounSlots(out, form)) out.push(slot);
+  // the slots an adjective, a pronoun or a participle was owed (`foldedReadings`)
+  out = foldedReadings(out, form, parser);
   // the adverb in -ως of an adjective TBESG has (story mw-u2w5klk.716: 1Ki.5:6#36 ἰδίως, TBESG has ἴδιος and no adverb of it): the form is its own lemma, an adverb, where the lexicon has neither a row of those letters nor any ADV reading of them is listed
   if (parser && !isCapital(form) && /ωσ$/.test(letters) && letters.length >= 5 && !/εωσ$/.test(letters) && !out.some((c) => bareOf(c.lemma) === letters && c.morph === 'ADV') && (parser.lexicon.get(letters) ?? []).every((e) => !e.pos)) {
     const stem = letters.slice(0, -2);
