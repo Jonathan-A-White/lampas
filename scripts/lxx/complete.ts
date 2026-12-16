@@ -86,6 +86,8 @@
 //      all (Νάγαι, Ἁσουβέ, Σάμαν, Ῥεμέλε, Βαναία at Ezr.10:35#1) is the form as its lemma in every case of both genders (not a verb's ending: `ZERO_VERBAL_ENDING`, and at a clause's start only an ending no verb has: a Hebrew name's, -αα, -αε, -αν, -ία, -η).
 //  28. the slots a common noun was owed (story mw-u2w5klk.845, a fold of .741, .811, .821, .837 and .841; `commonNounSlots`): the accusative plural of a masculine in -ας whose lemma is its form (μανδραγόρας), the nominative of a breathed noun in -υς (ὀφρύς),
 //      λιμός in the masculine and παῖς in the feminine (`SEPTUAGINT_MASCULINE`, `SEPTUAGINT_FEMININE`), and the dative of a form with an iota subscript (μαλακίᾳ), whose other cases `junkReadings` no longer lets crowd it out of the six readings kept.
+//  29. the readings nothing gives their lemma (story mw-u2w5klk.847, a fold of .639, .642 and .685; `unfoundedReadings`): a noun's or an adjective's guess of a lemma TBESG heads as something else (χοῦς A-NSM), a masculine or feminine nominative of a form that is
+//      its own stem in -ον (ἡγητέον A-NSM), and the noun in -σις read off a form accented on the ε of its -έσιν (ἀτελέσις for ἀτελέσιν) are hidden.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1500,7 +1502,7 @@ export function completeReadings(
     candidates.splice(0, candidates.length, ...accentedAdjectiveFirst(candidates, form));
     if (!parser) return junkReadings(withNominalTwins(changed(word, personal(candidates)), form), form);
     // the headword of a lemma TBESG says is a variant (γένημα for γέννημα), of the readings the junk judge left (story mw-u2w5klk.631)
-    const judged = junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon);
+    const judged = withoutUnfounded(junkReadings(madeUp(withNominalTwins(withParadigm(word, personal(candidates), formOf(word.ref), parser), form), form, parser, context.capital?.(word.ref) === true), form, parser.lexicon), form, parser);
     const variants = variantReadings(judged.candidates, parser);
     const done = variants.length ? changed(judged, [...judged.candidates, ...variants]) : judged;
     // the readings the paradigm and the rest added to a name the rules guessed at (ᾄδω V-AMM-2S beside Ἀδαί) are as much a guess: only the name's own are listed
@@ -2051,6 +2053,39 @@ function nounAsAdjective(cands: readonly WordCandidate[], hide: ReadonlySet<Word
 }
 
 /**
+ * THE judge of a reading nothing gives its lemma (story mw-u2w5klk.847, a fold of .642, .685 and the gerundive of .639). It has two places in the listing, one each side of the cap `junkReadings` puts on the rules' guesses (MAX_NO_ENDING):
+ *   - `before-cap` (called by `madeUp`, so a better reading takes the place of one hidden): of a form that is its own stem and ends in -ον, the masculine's or the feminine's nominative or vocative singular, neither of which ends so, and of one
+ *     in -τέον, the adverb, a verbal adjective being none (ἡγητέον A-NSM, A-NSF, A-VSM, ADV, Pro.26:23#7: its A-NSN and A-ASN are listed instead); and the accusative of a noun in -σις read off a form accented on the ε of its -έσιν, of a
+ *     lemma neither TBESG nor the New Testament has (ἀτελέσις for ἀτελέσιν, Wis.10:7#10): that form is the dative plural of an adjective in -ής, and a noun in -σις is accented before the ε (ἔκθεσιν);
+ *   - `after-cap` (`withoutUnfounded`, so nothing is promoted in place of one hidden): a noun's or an adjective's reading the rules make of a form that is its own stem, of a lemma TBESG heads with other parts of speech only (χοῦς is a noun:
+ *     no A-NSM, Ecc.12:7#4). Not where the New Testament has the lemma in that part of speech, not a name, not a lemma in -ων, whose N- heading is no proof (νοήμων: see `nounAsAdjective`), and never an adverb, which TBESG heads in other ways (ἐνταῦθα).
+ * Returns the readings to hide; a choice an earlier session wrote may still name one.
+ */
+export function unfoundedReadings(cands: readonly WordCandidate[], form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, stage: 'before-cap' | 'after-cap'): WordCandidate[] {
+  const bare = bareOf(form);
+  const accentedEsin = /ε\u0301σιν$/u.test(form.normalize('NFD'));
+  return cands.filter((c) => {
+    if (c.hidden || isCapital(c.lemma)) return false;
+    if (stage === 'before-cap' && accentedEsin && c.morph === 'N-ASF' && c.beside === true && !c.source && /σισ$/.test(bareOf(c.lemma))) return !knownLemma(c.lemma, parser);
+    if (c.source || c.beside || NO_ENDING_RULE.exec(c.via?.[0] ?? '')?.[1] !== bare) return false;
+    if (stage === 'before-cap') return /ον$/.test(bare) && (/^[NA]-[NV]S[MF]/.test(c.morph) || (c.morph === 'ADV' && /τεον$/.test(bare)));
+    const pos = posOf(c.morph);
+    if (!['N', 'A'].includes(pos) || /ων$/.test(bareOf(c.lemma)) || parser.ntPos.get(c.lemma)?.has(pos)) return false;
+    // TBESG's G:N-M, G:A, 'G:A / G:ADV'; a row of another kind (a name's N:N) or with no part of speech says nothing
+    const heads = (parser.lexicon.get(bareOf(c.lemma)) ?? []).filter((e) => e.lemma === c.lemma && e.pos).flatMap((e) => e.pos.split('/').map((p) => /^\s*G:([A-Z]+)/.exec(p)?.[1]));
+    return heads.length > 0 && heads.every((h) => h !== undefined && ['N', 'A', 'V', 'ADV'].includes(h)) && !heads.includes(pos);
+  });
+}
+
+/** `unfoundedReadings`' second place, on the word as `junkReadings` left it. A word it would leave with nothing to read keeps what it had. */
+function withoutUnfounded(word: PendingWord, form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>): PendingWord {
+  const hide = new Set(unfoundedReadings(word.candidates, form, parser, 'after-cap'));
+  if (hide.size === 0 || word.candidates.every((c) => c.hidden || hide.has(c))) return word;
+  const notes = word.notes.includes(NOTE_COMPLETED) ? word.notes : [...word.notes, NOTE_COMPLETED];
+  return { ...word, candidates: word.candidates.map((c) => (hide.has(c) ? { ...c, hidden: true as const } : c)), notes };
+}
+
+/**
  * THE judge of a reading's lemma (story mw-u2w5klk.449, a fold of .395, .411, .446, .453, .456, .464, .443): a lemma that is no lemma, or the wrong one, is `hidden`: still a candidate (a choice an earlier session wrote that
  * names it still settles its word, applyChoices), not printed in the listing (pending.ts). Which: a prefixed compound Morpheus writes with a hyphen (ἀνά-ὀχλέω, ἐκ-κεντέω: the compound TBESG has, joined, is offered in its place); a verb
  * Morpheus gives under a finite form of its own (ἐπώχατο), or under another verb's lemma where the paradigm gives the form its own (ἐπίσχω for ἐπίσχωμεν, which is ἐπέχω's aorist subjunctive); TAGNT's φαγεῖν for the verb ἐσθίω; a noun or
@@ -2113,6 +2148,8 @@ export function madeUp(word: PendingWord, form: string, parser: Pick<Parser, 'le
   }
   // THE judge of an A- reading of a noun (story mw-u2w5klk.699, a fold of .695, .696 and .697): see `nounAsAdjective`
   for (const c of nounAsAdjective(cands, hide, parser)) hide.add(c);
+  // THE judge of a reading nothing gives its lemma (story mw-u2w5klk.847): see `unfoundedReadings`
+  for (const c of unfoundedReadings(cands, form, parser, 'before-cap')) hide.add(c);
   // the readings an adjective's widening made of a reading hidden go with it (story mw-u2w5klk.631: ἔνεδρος A-NSF, made of the A-APN hidden beside ἔνεδρον)
   const widened = (c: WordCandidate): boolean => c.beside === true && (c.via?.[0] === VIA_ADJECTIVE_ENDING || c.via?.[0] === VIA_POSSESSIVE);
   for (const c of cands) {

@@ -348,3 +348,44 @@ describe('the genders, the positive, the adverb and the nominative a form was ow
     lacks(owed('οἰκοδομούμενε', [cand('οἰκοδομέω', 'V-PPP-VSM', 2, 'TAGNT')]), 'οἰκοδομέω V-PPP-NSM');
   });
 });
+
+// Story mw-u2w5klk.847, a fold of .639, .642 and .685 (scripts/lxx/complete.ts `unfoundedReadings`): readings nothing gives the lemma.
+describe('a reading the lemma has no ground for is not listed (mw-u2w5klk.847)', () => {
+  const groundParser = {
+    lexicon: readTbesg([row(1, 'χοῦς', 'N-M'), row(2, 'ἡγητέον', 'A'), row(3, 'τυραννέω', 'V'), row(4, 'τυραννίς', 'N-F'), row(5, 'ἄνω', 'ADV'), row(6, 'στρέμμα', '')].join('\n')),
+    ntPos: new Map<string, Set<string>>(),
+  };
+  const got = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: [NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), undefined, groundParser)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const own = (lemma: string, stem: string, morph: string, support: number): WordCandidate => cand(lemma, morph, support, `rule: ${stem}- as ${stem}- (${support} lemmas)`);
+
+  it('lists only the noun readings of χοῦς (Ecc.12:7#4), which TBESG heads as a noun alone', () => {
+    const rules = [own('χοῦς', 'χουσ', 'N-NSM', 429), own('χοῦς', 'χουσ', 'N-NSF', 389), own('χοῦς', 'χουσ', 'A-NSM', 239), own('χοῦς', 'χουσ', 'ADV', 190), own('χοῦς', 'χουσ', 'A-NSF', 40)];
+    const listedNow = got('χοῦς', [...rules, cand('χοῦς', 'N-APM', 0, 'morpheus', { source: 'morpheus', beside: true })]);
+    has(listedNow, 'χοῦς N-NSM', 'χοῦς N-APM');
+    expect(listedNow.filter((r) => !r.startsWith(nfc('χοῦς N-')))).toEqual([]);
+  });
+
+  it('lists no masculine or feminine nominative, no vocative of either and no adverb for ἡγητέον (Pro.26:23#7), an adjective TBESG heads by its neuter', () => {
+    const rules = [own('ἡγητέον', 'ηγητεον', 'A-NSM', 239), own('ἡγητέον', 'ηγητεον', 'ADV', 190), own('ἡγητέον', 'ηγητεον', 'A-NSF', 40), own('ἡγητέον', 'ηγητεον', 'A-VSM', 6), own('ἡγητέον', 'ηγητεον', 'N-NSN', 5), own('ἡγητέον', 'ηγητεον', 'A-NSN', 4), own('ἡγητέον', 'ηγητεον', 'A-ASN', 3)];
+    const listedNow = got('ἡγητέον', rules);
+    has(listedNow, 'ἡγητέον A-NSN', 'ἡγητέον A-ASN');
+    for (const junk of ['A-NSM', 'ADV', 'A-NSF', 'A-VSM', 'A-VSF', 'N-NSN']) expect(listedNow, junk).not.toContain(nfc(`ἡγητέον ${junk}`));
+  });
+
+  it('keeps the adverb of a lemma TBESG heads as one, and every part of speech of a lemma it gives none', () => {
+    has(got('ἄνω', [own('ἄνω', 'ανω', 'ADV', 190)]), 'ἄνω ADV');
+    has(got('στρέμμα', [own('στρέμμα', 'στρεμμα', 'N-NSN', 9), own('στρέμμα', 'στρεμμα', 'A-NSF', 4)]), 'στρέμμα N-NSN', 'στρέμμα A-NSF');
+  });
+
+  it('keeps the readings of a word that would have none left', () => {
+    has(got('χοῦς', [own('χοῦς', 'χουσ', 'A-NSM', 239)]), 'χοῦς A-NSM');
+  });
+
+  it('lists only lemmas TBESG or Morpheus has for τυραννεῖ (Pro.28:15#7; passed before this story: TBESG has τυραννέω)', () => {
+    const listedNow = got('τυραννεῖ', [cand('τυραννέω', 'V-PAI-3S', 76, 'rule: τυραννε-ι as τυραννε-ω (76 lemmas)'), cand('τυραννίς', 'N-DSF', 61, 'rule: τυρανν-ει as τυρανν-ισ (61 lemmas)'), cand('τυραννεύω', 'V-PAI-3S', 0, 'morpheus', { source: 'morpheus', beside: true })]);
+    expect([...new Set(listedNow.map((r) => r.split(' ')[0]))].sort()).toEqual(['τυραννέω', 'τυραννίς', 'τυραννεύω'].map(nfc).sort());
+  });
+});
