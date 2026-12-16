@@ -9,6 +9,7 @@ import { buildXrefs, readChapterRuns, xrefFiles, type XrefGroup } from '../../sc
 import { cut } from '../../scripts/xrefs/place';
 import { parseVotes } from '../../scripts/xrefs/refs';
 import { runXrefsBuild } from '../../scripts/xrefs-build';
+import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const tsv = readFileSync('tests/fixtures/xrefs/crossreferences_bsb.tsv', 'utf8');
 const votesText = readFileSync('tests/fixtures/xrefs/cross_references.txt', 'utf8');
@@ -142,7 +143,7 @@ describe('the cross-references build over rows of the two sources', () => {
 
 describe('npm run xrefs:build', () => {
   const dir = mkdtempSync(join(tmpdir(), 'xrefs-'));
-  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  afterAll(() => rmSync(dir, { recursive: true, force: true }), HOOK_TIMEOUT_MS);
 
   it('stops on a download whose bytes are not the pinned ones, naming both hashes', async () => {
     const download = (_url: string, dest: string): Promise<void> => {
