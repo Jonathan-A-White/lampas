@@ -2349,7 +2349,8 @@ function foldedReadings(candidates: readonly WordCandidate[], form: string, pars
     }
     if (/ωσ$/.test(letters) && letters.length >= 5 && !/εωσ$/.test(letters) && !/ω[̓̔]*[̀́]ς$/u.test(form.normalize('NFD')) && !out.some((c) => bareOf(c.lemma) === letters && c.morph === 'ADV') && (parser.lexicon.get(letters) ?? []).every((e) => !e.pos)) {
       const stem = letters.slice(0, -2);
-      if (out.some((c) => !c.hidden && /^A-/.test(c.morph) && [`${stem}οσ`, `${stem}ησ`].includes(bareOf(c.lemma)))) out.push(beside(plain(form), 'ADV', VIA_ADVERB_OF_ADJECTIVE));
+      const headed = (c: WordCandidate): boolean => (parser.lexicon.get(bareOf(c.lemma)) ?? []).some((e) => e.lemma === c.lemma && !e.pos);
+      if (out.some((c) => !c.hidden && /^A-/.test(c.morph) && [`${stem}οσ`, `${stem}ησ`].includes(bareOf(c.lemma)) && headed(c))) out.push(beside(plain(form), 'ADV', VIA_ADVERB_OF_ADJECTIVE));
     }
   }
   for (const c of [...out]) {
