@@ -367,6 +367,7 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   'chapter-swipe': 'swiping between chapters: navigation',
   'cross-references-setting': 'the Cross-references setting and the Refs chip: a switch of the shell, the same for every language (mw-fnvjof.17.428)',
   'cross-references-letters': 'the letters of cross-references: the file fetched, a tap on a letter and on a word, and the places that draw none, the same for every language; where a letter stands in the Greek and the Hebrew is tests/unit/xrefs-letters.test.ts and tests/e2e/cross-references-letters.spec.ts (mw-fnvjof.17.429)',
+  'cross-references-list': 'the list of cross-references a letter opens: its groups, its chips, the reference card over it, Back and the Verse view door, the same for every language (mw-fnvjof.17.430)',
   'double-tap': 'a double tap on Next: the question screens’ mechanics',
   build: 'a real build of the app, its manifest and its worker: the shell',
   events: 'the event bus: the shell',
