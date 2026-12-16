@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.645",
+    "date": "2026-12-16",
+    "story": "mw-u2w5klk.349.249",
+    "kind": "fixed",
+    "text": "Tapping the names Adah, Bilhah, Leah and a few others in the Greek Genesis now opens the name instead of an unrelated word."
+  },
+  {
     "version": "0.7.643",
     "date": "2026-12-16",
     "story": "mw-u2w5klk.846",

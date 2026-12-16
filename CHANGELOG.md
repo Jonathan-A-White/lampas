@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.645
+_2026-12-16_
+- Fixed: Tapping the names Adah, Bilhah, Leah and a few others in the Greek Genesis now opens the name instead of an unrelated word.
+
 ## 0.7.643
 _2026-12-16_
 - Fixed: a few more words of the Septuagint, such as the elder sister in Ezekiel 16:46, now have a settled parsing and are no longer marked as guesses.
