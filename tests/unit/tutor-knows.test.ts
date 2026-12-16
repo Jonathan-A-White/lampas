@@ -67,6 +67,14 @@ describe('the table of what each grind is told (src/tutor/knows.ts)', () => {
     }
   });
 
+  it('classifies Cross-references as a setting of the screen: the tutor is told it, as it is told Variants (mw-fnvjof.17.428)', () => {
+    expect(BEARS_ON.crossRefs).toBe('screen');
+    expect(SETTINGS.some((s) => s.key === 'crossRefs')).toBe(true);
+    // the chip's own value is kept out of the registry, as Hand is: the tutor is told the setting, not the chip
+    expect(SETTINGS.some((s) => s.key === 'crossRefsShown')).toBe(false);
+    expect(Object.keys(BEARS_ON)).not.toContain('crossRefsShown');
+  });
+
   describe.each(GRINDS)('%s', (kind) => {
     const knows = TUTOR_KNOWS[kind];
     const bearing = Object.entries(BEARS_ON).filter(([, on]) => on !== 'screen');

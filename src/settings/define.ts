@@ -17,6 +17,7 @@ export type SectionId =
   | 'immersive'
   | 'weave'
   | 'variants'
+  | 'crossRefs'
   | 'newWords'
   | 'paradigms'
   | 'goal'

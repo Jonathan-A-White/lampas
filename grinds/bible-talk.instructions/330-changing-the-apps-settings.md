@@ -45,6 +45,7 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `variants` — Variants. Where manuscripts differ: Those that change the English keeps readings that change it; All, every one. Value: "off", "english", "all".
 - `variantWitnesses` — Witnesses. Whose readings count. Value: "byz" (Byzantine splits only), "na" (also Nestle-Aland), "ecm" (also ECM).
 - `rp2026English` — English from the 2026 Greek. Show Lampas’s English where the 2026 Greek changes it.
+- `crossRefs` — Cross-references. Small letters where other passages bear on a phrase.
 - `variantLessonsOffer` — Offer the lessons. A card that offers the lessons on variant readings the first time Variants is On.
 - `newWordsADay` — New words a day. How many new words are offered a day. Value: "0" (Off), "3", "5", "10".
 - `pickerGrammar` — New words at. Offer new words by the grammar of their form. Value: "solid" (Solid grammar), "frontier" (Frontier grammar).

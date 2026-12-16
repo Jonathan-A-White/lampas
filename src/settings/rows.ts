@@ -54,6 +54,7 @@ const LISTED_SECTIONS: readonly SettingsSection[] = [
   { id: 'immersive', title: 'Immersive reader' },
   { id: 'weave', title: 'Weave' },
   { id: 'variants', title: 'Variants' },
+  { id: 'crossRefs', title: 'Cross-references' },
   { id: 'newWords', title: 'New words' },
   { id: 'paradigms', title: 'Paradigms' },
   { id: 'goal', title: 'Goal' },
@@ -97,7 +98,7 @@ const LISTED_GROUPS: readonly SettingsGroup[] = [
     id: 'reading',
     title: 'Reading',
     hint: 'Theme, text size, layout, headings and the Immersive reader.',
-    sections: ['appearance', 'layout', 'reading', 'headings', 'immersive', 'weave', 'variants'],
+    sections: ['appearance', 'layout', 'reading', 'headings', 'immersive', 'weave', 'variants', 'crossRefs'],
   },
   {
     id: 'greek',
