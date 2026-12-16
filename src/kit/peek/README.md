@@ -30,7 +30,34 @@ const { shown, folded } = foldByRank(rows, (row) => row.sales, 3);
 
 The list is not changed. Tests: `tests/unit/kit-peek-fold.test.ts`.
 
+## PeekList
+
+```tsx
+import { PeekList, type PeekGroup } from './PeekList';
+
+const trees: PeekGroup<Row>[] = [
+  { key: 'big', label: 'Big sellers', items: shown, folded },        // foldByRank's two halves
+  { key: 'rest', label: 'The rest', items: others },
+];
+
+const [open, setOpen] = useState<string | null>('big');
+<PeekList
+  groups={trees}
+  open={open}
+  onOpen={setOpen}
+  keyOf={(row) => row.name}
+  renderItem={(row) => <button type="button">{row.name}</button>}
+  moreLabel={(n) => `+ ${n} more`}
+/>;
+```
+
+- **One group is open at a time**, the one `open` names; a tap on the header of another calls `onOpen` with its key and the app moves `open`. The headers say it (`aria-expanded`); a tap on the open one changes nothing.
+- **The open group** is its items in a wrap (`renderItem` draws each). A group with `folded` items ends with a button reading `moreLabel(n)`; a tap shows the rest in place, after the items, or in the order `whole` gives.
+- **A header** is the group's `label`, or what `renderHeader(group, open)` draws (its count, a shortened phrase when closed and the whole of it when open).
+- **The arrow keys** (Up, Down, Home, End) move between the headers, wrapping round.
+
+Tests: `tests/unit/kit-peek-list.test.tsx`.
+
 ## Still to come
 
-`PeekList` (groups, one open at a time, each a wrap of items with a fold), `createTrail` and `TrailChip` (the places left behind, and the chip that goes
-back to the nearest), as the design's table names them.
+`createTrail` and `TrailChip` (the places left behind, and the chip that goes back to the nearest), as the design's table names them.

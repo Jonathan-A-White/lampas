@@ -126,3 +126,10 @@ export function lettersOf(verse: Verse, groups: readonly XrefGroup[], view: Xref
   }
   return out;
 }
+
+/** The letter each of a verse's `count` groups stands under: names[i] is group i's (the groups of the verse's one letter share it); the list's sheet heads each group with it. */
+export function letterNames(letters: readonly XrefLetterAt[], count: number): string[] {
+  const names = Array.from({ length: count }, () => '');
+  for (const l of letters) for (const g of l.groups) names[g] = l.letter;
+  return names;
+}
