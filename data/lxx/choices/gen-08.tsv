@@ -613,7 +613,7 @@ Gen.35:20#13	N-GSF	Ῥαχήλ		0.80
 Gen.35:20#17	N-GSF	ἡμέρα		0.80	
 Gen.35:21#5	N-NSM	Ἰσραήλ		0.80	
 Gen.35:21#11	N-NSM	Ῥουβήν		0.80	
-Gen.35:21#15	N-GSF	Βάλλα	guess	0.40	guess: the model chose outside the candidates
+Gen.35:21#15	N-GSF	Βάλλα		0.80	
 Gen.35:21#20	P-GSM	αὐτός		0.80	
 Gen.35:21#23	N-NSM	Ἰσραήλ		0.80	
 Gen.35:21#25	A-NSN	πονηρός		0.80	
