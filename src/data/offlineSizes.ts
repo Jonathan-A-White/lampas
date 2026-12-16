@@ -5,10 +5,10 @@
 import type { LxxShipped } from './lxxChapter';
 import type { OfflineScope } from './offlineCopy';
 
-/** The New Testament scope: 260 chapters and the sermon index's New Testament files (measured 2026-11-09: 35,721,074 bytes). */
-export const NT_BYTES = 35_721_074;
-/** The Old Testament in Hebrew scope: 929 chapters, the two Hebrew word lists and the sermon index's Old Testament files (measured 2026-11-09: 76,894,630 bytes). */
-export const HBO_BYTES = 76_894_630;
+/** The New Testament scope: 260 chapters, the sermon index's New Testament files and the 27 books' cross-reference files (measured 2026-12-16: 38,489,096 bytes). */
+export const NT_BYTES = 38_489_096;
+/** The Old Testament in Hebrew scope: 929 chapters, the two Hebrew word lists, the sermon index's Old Testament files and the 39 books' cross-reference files (measured 2026-12-16: 82,076,096 bytes). */
+export const HBO_BYTES = 82_076_096;
 
 /**
  * The Septuagint's bytes per verse, measured over `npm run lxx:ship` of 2026-11-09 (198 chapters of Genesis, Exodus, Leviticus, Numbers, Psalms and Isaiah, 9,707,375 bytes for 3,643 verses): the prose books

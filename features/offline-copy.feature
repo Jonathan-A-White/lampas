@@ -6,26 +6,26 @@ Feature: Keep on this phone (mw-lcv9z3g.2)
 
   Scenario: Settings offers five choices with their sizes, Nothing extra to start
     Given Settings is open at Reading with nothing chosen
-    Then Keep on this phone offers "Nothing extra", "Old Testament: Hebrew (77 MB)", "Old Testament: Septuagint (0.9 MB)", "New Testament (36 MB)" and "All (114 MB)" with "Nothing extra" chosen
+    Then Keep on this phone offers "Nothing extra", "Old Testament: Hebrew (82 MB)", "Old Testament: Septuagint (0.9 MB)", "New Testament (38 MB)" and "All (122 MB)" with "Nothing extra" chosen
     And the row says nothing about progress
 
   Scenario: Choosing New Testament starts the run and the row shows progress
     Given Settings is open at Reading with nothing chosen
-    When he chooses "New Testament (36 MB)" in the group "Keep on this phone"
+    When he chooses "New Testament (38 MB)" in the group "Keep on this phone"
     Then the row reads "5 of 260 chapters · 1 MB"
     And the row says "Keep the app open"
     And the setting "offlineCopy" is kept as "nt"
 
   Scenario: The row says Up to date with the time of the check when every chapter is kept
     Given Settings is open at Reading with nothing chosen
-    When he chooses "New Testament (36 MB)" in the group "Keep on this phone"
+    When he chooses "New Testament (38 MB)" in the group "Keep on this phone"
     And the rest of the chapters arrive
     Then the row reads "Up to date · checked" and a time
     And the row no longer says "Keep the app open"
 
   Scenario: The row says Paused: offline while the phone is offline and goes on when it is back
     Given Settings is open at Reading with nothing chosen
-    When he chooses "New Testament (36 MB)" in the group "Keep on this phone"
+    When he chooses "New Testament (38 MB)" in the group "Keep on this phone"
     And the phone goes offline
     Then the row says "Paused: offline"
     When the phone is back online
@@ -34,7 +34,7 @@ Feature: Keep on this phone (mw-lcv9z3g.2)
 
   Scenario: Choosing Nothing extra stops the run and deletes nothing
     Given Settings is open at Reading with a chapter already kept
-    When he chooses "New Testament (36 MB)" in the group "Keep on this phone"
+    When he chooses "New Testament (38 MB)" in the group "Keep on this phone"
     And he chooses "Nothing extra" in the group "Keep on this phone"
     Then no more chapters are fetched
     And the chapter already kept is still kept and nothing was deleted
@@ -50,10 +50,10 @@ Feature: Keep on this phone (mw-lcv9z3g.2)
 
     Examples:
       | choice                 | kept |
-      | New Testament (36 MB)               | nt   |
-      | Old Testament: Hebrew (77 MB)       | hbo  |
+      | New Testament (38 MB)               | nt   |
+      | Old Testament: Hebrew (82 MB)       | hbo  |
       | Old Testament: Septuagint (0.9 MB)  | lxx  |
-      | All (114 MB)                        | all  |
+      | All (122 MB)                        | all  |
       | Nothing extra                       | none |
 
   Scenario: A phone that kept the New Testament checks it again when Settings opens
@@ -63,7 +63,7 @@ Feature: Keep on this phone (mw-lcv9z3g.2)
 
   Scenario: A phone that saved the whole Bible before still has All chosen, and gains the Septuagint without fetching what it keeps
     Given Settings is open at Reading with All saved and the Hebrew and the New Testament chapters kept
-    Then Keep on this phone has "All (114 MB)" chosen
+    Then Keep on this phone has "All (122 MB)" chosen
     And the row reads "Up to date · checked" and a time
     And no chapter of the Old Testament or the New Testament is fetched again
     And the Septuagint's chapter and lexicon are fetched

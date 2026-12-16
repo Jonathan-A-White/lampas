@@ -22,7 +22,7 @@ async function routeStandInChapters(page: Page): Promise<void> {
 }
 
 /** All five chips are there, in this order, and none is clipped at the phone's width (they wrap inside the row). */
-async function expectFiveChips(row: Locator, labels: (string | RegExp)[] = ['Nothing extra', 'Old Testament: Hebrew (77 MB)', /^Old Testament: Septuagint/, 'New Testament (36 MB)', /^All/]): Promise<void> {
+async function expectFiveChips(row: Locator, labels: (string | RegExp)[] = ['Nothing extra', 'Old Testament: Hebrew (82 MB)', /^Old Testament: Septuagint/, 'New Testament (38 MB)', /^All/]): Promise<void> {
   const chips = row.getByRole('button');
   await expect(chips).toHaveCount(5);
   for (const [i, label] of labels.entries()) {
@@ -45,8 +45,8 @@ test('Keep on this phone offers five choices with their sizes, counts the New Te
 
   await routeStandInChapters(page);
   const status = page.locator('[data-setting="offlineCopy"] [data-offline-status]');
-  await row.getByRole('button', { name: 'New Testament (36 MB)', exact: true }).click();
-  await expect(row.getByRole('button', { name: 'New Testament (36 MB)', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await row.getByRole('button', { name: 'New Testament (38 MB)', exact: true }).click();
+  await expect(row.getByRole('button', { name: 'New Testament (38 MB)', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(status).toContainText(/\d+ of 260 chapters/);
   await expect(status).toContainText('Keep the app open');
   await shot(page, 'offline-copy-running');
@@ -57,7 +57,7 @@ test('Keep on this phone offers five choices with their sizes, counts the New Te
 
   await page.reload();
   const again = page.getByRole('group', { name: 'Keep on this phone', exact: true });
-  await expect(again.getByRole('button', { name: 'New Testament (36 MB)', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(again.getByRole('button', { name: 'New Testament (38 MB)', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 // mw-lcv9z3g.12: the stand-in route is set after the Copy preview has its chapter. Here the page holds the preview's own fetch of Colossians 3 until told, so the preview asks AFTER the route is set if
@@ -86,7 +86,7 @@ test('the stand-in chapters wait for a Copy preview whose chapter is slow, and t
   await page.evaluate(() => (window as unknown as { __releaseCol: () => void }).__releaseCol());
   await routed;
   await expect(page.locator('[data-copy-preview]')).toBeVisible();
-  await row.getByRole('button', { name: 'New Testament (36 MB)', exact: true }).click();
+  await row.getByRole('button', { name: 'New Testament (38 MB)', exact: true }).click();
   await expect(page.locator('[data-setting="offlineCopy"] [data-offline-status]')).toContainText(/Up to date · checked \S/, { timeout: 30_000 });
   await expect(page.getByText('Something went wrong')).toHaveCount(0);
 });
@@ -153,7 +153,7 @@ test.describe('Old Testament: Septuagint', () => {
     const row = page.getByRole('group', { name: 'Keep on this phone', exact: true });
     // the Septuagint's index is read, so its chip and All's carry their megabytes
     await expect(row.getByRole('button', { name: /^Old Testament: Septuagint \(\d/ })).toBeVisible();
-    await expectFiveChips(row, ['Nothing extra', 'Old Testament: Hebrew (77 MB)', /^Old Testament: Septuagint \(\d+(\.\d)? MB\)$/, 'New Testament (36 MB)', /^All \(\d+ MB\)$/]);
+    await expectFiveChips(row, ['Nothing extra', 'Old Testament: Hebrew (82 MB)', /^Old Testament: Septuagint \(\d+(\.\d)? MB\)$/, 'New Testament (38 MB)', /^All \(\d+ MB\)$/]);
     const status = page.locator('[data-setting="offlineCopy"] [data-offline-status]');
     await row.getByRole('button', { name: /^Old Testament: Septuagint/ }).click();
     await expect(row.getByRole('button', { name: /^Old Testament: Septuagint/ })).toHaveAttribute('aria-pressed', 'true');
