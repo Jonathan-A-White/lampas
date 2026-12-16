@@ -98,6 +98,7 @@ import { chosenHebrewPronunciation, pronunciationOf } from './speech/pronunciati
 import { GREEK_VIEW_FROM } from './settings/definitions/greekInterest';
 import { ReaderHeader } from './reader/ReaderHeader';
 import { useReaderSettings, useSettingsLate, type ReaderSettings } from './reader/useReaderSettings';
+import { useCrossRefs } from './reader/crossRefs';
 import { useReaderVariants, variantsLayoutKey, type ShownUnit } from './reader/variants';
 import { VariantSheet } from './reader/VariantSheet';
 import { VariantKeyBar, VariantKeySheet } from './reader/VariantKey';
@@ -379,6 +380,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const woven = useWoven(chapter, wovenSettings);
   // the variant units Settings > Variants shows (mw-9ji6ek0.5): marked in the text with a brace after them, counted by the chip in the row under the header; the Immersive reader has the marks and braces too (mw-9ji6ek0.12), not the chip
   const variants = useReaderVariants(chapter);
+  // whether the letters of cross-references are on the page (the Refs chip, src/reader/XrefChip.tsx): passed down for the letters, which the next story draws
+  const crossRefs = useCrossRefs();
   const variantsOf = useCallback((n: number) => variants.byVerse?.get(n), [variants]);
   // the same for the layout and the section headings (the tutor changes them under an open Reader) and for Variants turned on or off, the filter, the reading set: the braces come into the text and leave it and every line reflows (mw-9ji6ek0.45); Turn pages keeps its own anchor
   // and for the Text size and the Font, which the tutor changes at the root under an open Reader and which the Reader does not read, the weave's grammar dial and the Immersive reader (mw-9ji6ek0.46)
@@ -810,6 +813,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         wovenCount={woven ? wovenCount : null}
         source={source}
         variants={variants.any ? { count: variants.count, on: variants.on } : null}
+        crossRefs={crossRefs.on ? { shown: crossRefs.shown } : null}
       />
       {chapterReading || !tipOpen ? null : <TipCard onClose={() => setTipOpen(false)} />}
       <VariantKeyBar braces={!chapterReading && variants.byVerse !== null && variants.count > 0} onMore={openKey} />
