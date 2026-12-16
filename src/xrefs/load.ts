@@ -1,8 +1,10 @@
 // src/xrefs/load.ts — the cross-references a book (mw-fnvjof.17.429; docs/design/cross-references.md 'Offline and data size'). public/xrefs/index.json is held in the bundle, as the sermon index
-// is (src/data/sermonIndex.ts): the source, its tag and a fingerprint a book. A book's file, public/xrefs/<book>.json (written by `npm run xrefs:build`, scripts/xrefs/build.ts), is not in the bundle or
+// is (src/data/xrefIndex.ts): the source, its tag and a fingerprint a book. A book's file, public/xrefs/<book>.json (written by `npm run xrefs:build`, scripts/xrefs/build.ts), is not in the bundle or
 // the precache: the Reader fetches it as /xrefs/<book>.json?v=<fingerprint> once a book, only while Settings > Reading > Cross-references is On (src/xrefs/useXrefs.ts), and the worker keeps it in the
 // data cache beside the chapters (src/dataCache.ts isVersionedXrefs, serveChapter).
-import index from '../../public/xrefs/index.json' with { type: 'json' };
+import { xrefBookUrl } from '../data/xrefIndex';
+
+export { XREF_INDEX, xrefBookUrl, type XrefIndex } from '../data/xrefIndex';
 
 /** Where a phrase stands: the run of the verse's English (`e[]`) it starts in, where in that run it starts, and its length in the runs joined by a space (it may run on over later runs). */
 export type XrefAt = [run: number, offset: number, length: number];
@@ -24,22 +26,6 @@ export interface XrefGroup {
 
 /** public/xrefs/<book>.json: chapter, then verse, then the verse's groups in the order their phrases stand (the groups with no place first). */
 export type XrefBookFile = Record<string, Record<string, XrefGroup[]>>;
-
-export interface XrefIndex {
-  source: string;
-  tag: string;
-  licence: string;
-  /** each book's file by Lampas's book code: the first 12 hex of the SHA-256 of its bytes */
-  books: Record<string, string>;
-}
-
-export const XREF_INDEX: XrefIndex = index as XrefIndex;
-
-/** The address of a book's file, by its fingerprint: /xrefs/ezr.json?v=b5438ecba59c; null for a book with no file. */
-export function xrefBookUrl(book: string, from: XrefIndex = XREF_INDEX): string | null {
-  const fingerprint = from.books[book];
-  return fingerprint ? `/xrefs/${book}.json?v=${fingerprint}` : null;
-}
 
 /** The files asked for, a book once: a refusal or a failed fetch is forgotten, so a later open asks again. */
 const asked = new Map<string, Promise<XrefBookFile | null>>();
