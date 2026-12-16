@@ -5,6 +5,7 @@ import { LXX_INDEX_URL, LXX_LEXICON_URL, lxxChapterUrl, type LxxIndex } from '..
 import { SERMON_INDEX, sermonBookUrl, type SermonIndex } from '../../src/data/sermonIndex';
 import { db } from '../../src/data/db';
 import { DATA_CACHE } from '../../src/dataCache';
+import type { XrefIndex } from '../../src/data/xrefIndex';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 import { afterTurns, oneTurn } from '../support/turns';
 import {
@@ -64,7 +65,9 @@ function setup(behave: (url: string, call: number) => Promise<void> | void = () 
 
 /** The sermon files are tried on their own below; the tests about chapters give no sermons, so their counts stay the chapters'. */
 const NO_SERMONS: SermonIndex = { sources: [] };
-const chaptersOnly = (scope: OfflineScope, index = CANON_INDEX) => offlineUrls(scope, index, NO_SERMONS);
+/** Likewise no cross-reference files: they are tried in tests/unit/xrefs-offline.test.ts. */
+const NO_XREFS: XrefIndex = { source: '', tag: '', licence: '', books: {} };
+const chaptersOnly = (scope: OfflineScope, index = CANON_INDEX) => offlineUrls(scope, index, NO_SERMONS, null, NO_XREFS);
 /** A Septuagint index of two books: Genesis 1 and 3 shipped (2 is a gap), Psalms 2 shipped (Greek chapters; the others are not shipped). */
 const LXX: LxxIndex = {
   sources: {},
@@ -74,7 +77,7 @@ const LXX: LxxIndex = {
   ],
 };
 const LXX_CHAPTERS = ['/data-lxx/gen/1.json?v=aaaaaaaaaaaa', '/data-lxx/gen/3.json?v=bbbbbbbbbbbb', '/data-lxx/psa/3.json?v=cccccccccccc'];
-const deps = (s: Setup) => ({ caches: s.caches, fetcher: s.fetcher, events: s.events, isOnline: () => true, sermons: NO_SERMONS, lxx: LXX });
+const deps = (s: Setup) => ({ caches: s.caches, fetcher: s.fetcher, events: s.events, isOnline: () => true, sermons: NO_SERMONS, xrefs: NO_XREFS, lxx: LXX });
 
 const timeout = ASYNC_WAIT_MS;
 // what is queued has run: turns of the task queue, not time (tests/support/turns.ts)
@@ -117,7 +120,7 @@ describe('the five scopes (mw-lcv9z3g.6)', () => {
   const hebrewCodes = new Set(CANON_INDEX.books.filter((b) => b.lang === 'hbo').map((b) => b.code));
 
   it('Old Testament: Hebrew is the Hebrew books\' chapters, the two Hebrew lists and those books\' sermon files', () => {
-    const urls = offlineUrls('hbo', CANON_INDEX, SERMONS, LXX);
+    const urls = offlineUrls('hbo', CANON_INDEX, SERMONS, LXX, NO_XREFS);
     const chapters = CANON_INDEX.books.filter((b) => b.lang === 'hbo').flatMap((b) => Array.from({ length: b.chapters }, (_, i) => chapterUrl(b.code, i + 1)));
     expect(chapters).toHaveLength(929);
     expect(urls).toEqual([
@@ -132,20 +135,20 @@ describe('the five scopes (mw-lcv9z3g.6)', () => {
   });
 
   it('Old Testament: Septuagint is every chapter of the Septuagint index, the index and the Greek lexicon, and nothing else', () => {
-    const urls = offlineUrls('lxx', CANON_INDEX, SERMONS, LXX);
+    const urls = offlineUrls('lxx', CANON_INDEX, SERMONS, LXX, NO_XREFS);
     expect(urls).toEqual([...LXX_CHAPTERS, LXX_INDEX_URL, LXX_LEXICON_URL]);
     expect(LXX_CHAPTERS[0]).toBe(lxxChapterUrl({ code: 'gen', chapter: 1, fingerprint: 'aaaaaaaaaaaa' }));
     expect(offlineUrls('lxx', CANON_INDEX, SERMONS, null)).toEqual([LXX_INDEX_URL, LXX_LEXICON_URL]);
   });
 
   it('New Testament is unchanged: its chapters and its sermon files, nothing of the Septuagint', () => {
-    expect(offlineUrls('nt', CANON_INDEX, SERMONS, LXX)).toEqual(offlineUrls('nt', CANON_INDEX, SERMONS));
-    expect(offlineUrls('nt', CANON_INDEX, SERMONS, LXX)).toHaveLength(260 + 3);
+    expect(offlineUrls('nt', CANON_INDEX, SERMONS, LXX, NO_XREFS)).toEqual(offlineUrls('nt', CANON_INDEX, SERMONS, null, NO_XREFS));
+    expect(offlineUrls('nt', CANON_INDEX, SERMONS, LXX, NO_XREFS)).toHaveLength(260 + 3);
   });
 
   it('All is the union of the other three, no address twice', () => {
-    const all = offlineUrls('all', CANON_INDEX, SERMONS, LXX);
-    const parts = (['hbo', 'lxx', 'nt'] as const).flatMap((scope) => offlineUrls(scope, CANON_INDEX, SERMONS, LXX));
+    const all = offlineUrls('all', CANON_INDEX, SERMONS, LXX, NO_XREFS);
+    const parts = (['hbo', 'lxx', 'nt'] as const).flatMap((scope) => offlineUrls(scope, CANON_INDEX, SERMONS, LXX, NO_XREFS));
     expect(new Set(all).size).toBe(all.length);
     expect(new Set(parts).size).toBe(parts.length);
     expect([...all].sort()).toEqual([...parts].sort());
@@ -155,7 +158,7 @@ describe('the five scopes (mw-lcv9z3g.6)', () => {
   });
 
   it('the Septuagint of All is as the index lists it: an index that ships nothing adds only the index and the lexicon', () => {
-    const all = offlineUrls('all', CANON_INDEX, SERMONS, { books: [] });
+    const all = offlineUrls('all', CANON_INDEX, SERMONS, { books: [] }, NO_XREFS);
     expect(all.filter((url) => url.includes('/data-lxx/'))).toEqual([LXX_INDEX_URL, LXX_LEXICON_URL]);
   });
 });
@@ -170,11 +173,11 @@ describe('the sermon files in the offline copy (mw-qtu3zvz.1)', () => {
   });
 
   it('adds the books of the New Testament to nt and every book to all, after the chapters and the Hebrew lists, in source order', () => {
-    expect(offlineUrls('none', CANON_INDEX, SERMONS)).toEqual([]);
-    const nt = offlineUrls('nt', CANON_INDEX, SERMONS);
+    expect(offlineUrls('none', CANON_INDEX, SERMONS, null, NO_XREFS)).toEqual([]);
+    const nt = offlineUrls('nt', CANON_INDEX, SERMONS, null, NO_XREFS);
     expect(nt.slice(0, 260)).toEqual(chaptersOnly('nt'));
     expect(nt.slice(260)).toEqual(['/sermons/spurgeon-ccel/mat.json?v=0123456789ab', '/sermons/spurgeon-ccel/rom.json?v=0123456789ab', '/sermons/other/jhn.json?v=ba9876543210']);
-    const all = offlineUrls('all', CANON_INDEX, SERMONS).slice(0, -2);
+    const all = offlineUrls('all', CANON_INDEX, SERMONS, null, NO_XREFS).slice(0, -2);
     const chapters = chaptersOnly('all').slice(0, -2);
     expect(all.slice(0, chapters.length)).toEqual(chapters);
     expect(all.slice(chapters.length)).toEqual([
@@ -196,7 +199,7 @@ describe('the sermon files in the offline copy (mw-qtu3zvz.1)', () => {
   it('fetches a changed fingerprint\'s files and no others: the fingerprint is the address\'s check', async () => {
     const s = setup();
     await runOfflineCopy('nt', { ...deps(s), index: { books: [] }, sermons: SERMONS });
-    expect(s.calls).toEqual(offlineUrls('nt', { books: [] }, SERMONS));
+    expect(s.calls).toEqual(offlineUrls('nt', { books: [] }, SERMONS, null, NO_XREFS));
     expect(s.calls).toHaveLength(3);
     s.calls.length = 0;
     expect(await runOfflineCopy('nt', { ...deps(s), index: { books: [] }, sermons: SERMONS })).toMatchObject({ done: 3, total: 3 });
@@ -414,7 +417,7 @@ describe('the Septuagint in a run (mw-lcv9z3g.6)', () => {
       s.cache.entries.set(url, `body of ${url}`);
       return new Response(`body of ${url}`);
     }) as typeof fetch;
-  const runWith = (s: Setup, fetcher: typeof fetch, scope: OfflineScope = 'lxx') => runOfflineCopy(scope, { caches: s.caches, fetcher, events: s.events, isOnline: () => true, sermons: NO_SERMONS });
+  const runWith = (s: Setup, fetcher: typeof fetch, scope: OfflineScope = 'lxx') => runOfflineCopy(scope, { caches: s.caches, fetcher, events: s.events, isOnline: () => true, sermons: NO_SERMONS, xrefs: NO_XREFS });
 
   it('reads the index afresh at the start of a run (no HTTP cache) and keeps the chapters it names, then the lexicon', async () => {
     const s = setup();

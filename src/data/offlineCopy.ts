@@ -1,7 +1,7 @@
 // src/data/offlineCopy.ts — keeps every chapter of a scope on the phone (mw-lcv9z3g.1; docs/data.md 'Offline'). The scope is 'nt' (the 27 books read in Greek), 'hbo' (the 39 Old Testament books and the Hebrew word lists, which the worker
 // does not precache), 'lxx' (every chapter of the Septuagint's index, its index and its Greek lexicon, mw-lcv9z3g.6), 'all' (the three together) or 'none'. Each file is asked for by the address the Reader asks for it
 // (chapterUrl, ?v=<fingerprint> from index.json), so the worker's serveChapter keeps it in the data cache (src/dataCache.ts) and drops an older copy of the chapter;
-// nothing here writes the cache. The free sermon index's book files (public/sermons, mw-qtu3zvz.1) go with the chapters, by their source's fingerprint, through the worker's sermon route. What the cache already holds under the very address is not fetched again: the check is `caches.match` from the page, no HEAD.
+// nothing here writes the cache. The free sermon index's book files (public/sermons, mw-qtu3zvz.1) go with the chapters, by their source's fingerprint, through the worker's sermon route, and so do the books' cross-reference files (public/xrefs, mw-fnvjof.17.432), by their own fingerprints, whatever the Cross-references setting is. What the cache already holds under the very address is not fetched again: the check is `caches.match` from the page, no HEAD.
 // A run has at most OFFLINE_CONCURRENCY fetches in flight, pauses on the window's 'offline' event (no new fetch starts) and goes on at 'online'. No screen yet.
 // The copy stays current (mw-lcv9z3g.3): refreshOfflineCopy runs at app start (src/main.tsx, after the first render) and after each update check (updateChecked), and keeps the time of the check.
 import type { UpdateRegistration } from 'pwa-kit/app-update';
@@ -13,6 +13,7 @@ import { CANON } from './canon';
 import { db } from './db';
 import { DATA_CACHE } from '../dataCache';
 import { SERMON_INDEX, sermonBookUrl, type SermonIndex } from './sermonIndex';
+import { XREF_INDEX, xrefBookUrl, type XrefIndex } from './xrefIndex';
 import { within } from './within';
 
 export type OfflineScope = 'none' | 'nt' | 'hbo' | 'lxx' | 'all';
@@ -26,7 +27,7 @@ export const OFFLINE_CONCURRENCY = 6;
 export interface OfflineProgress {
   /** the scope this run keeps, so the row can tell a report of another scope's run (one just replaced) from its own */
   scope: OfflineScope;
-  /** how many of the files are chapters (they come first); the rest are the word lists, the sermon files and the Septuagint's index and lexicon */
+  /** how many of the files are chapters (they come first); the rest are the word lists, the sermon and cross-reference files and the Septuagint's index and lexicon */
   chapters: number;
   /** files kept or given up on, so a run that ends has done === total; `failed` says which were given up on. A report always has a total above 0: a run stopped before its files were listed reports nothing. */
   done: number;
@@ -54,21 +55,27 @@ function sermonsOf(scope: 'nt' | 'hbo' | 'all', sermons: SermonIndex): string[] 
   return sermons.sources.flatMap((s) => s.books.filter((book) => read.has(book)).map((book) => sermonBookUrl(s.id, book, sermons)));
 }
 
+/** The cross-reference files of a scope (public/xrefs, a file a book): the New Testament's books, the Old Testament's, or every book, each by its fingerprint; a book the index has no file for gives none. */
+function xrefsOf(scope: 'nt' | 'hbo' | 'all', xrefs: XrefIndex): string[] {
+  const lang = scope === 'nt' ? 'grc' : 'hbo';
+  return CANON.filter((b) => scope === 'all' || b.lang === lang).flatMap((b) => xrefBookUrl(b.code, xrefs) ?? []);
+}
+
 /** The Septuagint's own index and Greek lexicon: asked for plain, the worker answers them network first (src/sw.ts). */
 const LXX_FILES = [LXX_INDEX_URL, LXX_LEXICON_URL];
 
 /**
  * The addresses a scope keeps, in reading order: the chapters (the New Testament's, the Old Testament's Hebrew, the Septuagint's, or every book's and the Septuagint's), then the Hebrew lists, then the sermon index's book files of the same
- * books, then the Septuagint's index and lexicon. `index` and `sermons` are the ones in the bundle unless a test gives one; `lxx` is the Septuagint's index (/data-lxx/index.json, written at deploy, so a run
+ * books and their cross-reference files, then the Septuagint's index and lexicon. `index`, `sermons` and `xrefs` are the ones in the bundle unless a test gives one; `lxx` is the Septuagint's index (/data-lxx/index.json, written at deploy, so a run
  * fetches it): without it the Septuagint has no chapters to list.
  */
-export function offlineUrls(scope: OfflineScope, index: BookIndex = CANON_INDEX, sermons: SermonIndex = SERMON_INDEX, lxx: LxxShipped | null = null): string[] {
+export function offlineUrls(scope: OfflineScope, index: BookIndex = CANON_INDEX, sermons: SermonIndex = SERMON_INDEX, lxx: LxxShipped | null = null, xrefs: XrefIndex = XREF_INDEX): string[] {
   const septuagint = lxx ? lxxChapterUrls(lxx) : [];
   if (scope === 'none') return [];
-  if (scope === 'nt') return [...chaptersOf(greekBooks(index)), ...sermonsOf('nt', sermons)];
-  if (scope === 'hbo') return [...chaptersOf(hebrewBooks(index)), ...hebrewLists(index), ...sermonsOf('hbo', sermons)];
+  if (scope === 'nt') return [...chaptersOf(greekBooks(index)), ...sermonsOf('nt', sermons), ...xrefsOf('nt', xrefs)];
+  if (scope === 'hbo') return [...chaptersOf(hebrewBooks(index)), ...hebrewLists(index), ...sermonsOf('hbo', sermons), ...xrefsOf('hbo', xrefs)];
   if (scope === 'lxx') return [...septuagint, ...LXX_FILES];
-  return [...chaptersOf(index), ...septuagint, ...hebrewLists(index), ...sermonsOf('all', sermons), ...LXX_FILES];
+  return [...chaptersOf(index), ...septuagint, ...hebrewLists(index), ...sermonsOf('all', sermons), ...xrefsOf('all', xrefs), ...LXX_FILES];
 }
 
 /** Whether a scope keeps the Septuagint, whose index is fetched at the start of a run. */
@@ -110,6 +117,8 @@ export interface OfflineDeps {
   index?: BookIndex;
   /** the sermon index the book files and their fingerprints come from (the bundle's copy of public/sermons/index.json) */
   sermons?: SermonIndex;
+  /** the index the cross-reference files and their fingerprints come from (the bundle's copy of public/xrefs/index.json) */
+  xrefs?: XrefIndex;
   /** the Septuagint's index (/data-lxx/index.json): a run of a scope that keeps the Septuagint fetches it unless a test gives it */
   lxx?: LxxShipped;
   caches?: Pick<CacheStorage, 'open'>;
@@ -127,7 +136,7 @@ export interface OfflineDeps {
  * Progress goes to onOfflineProgress listeners: first with what was already kept, then after each file.
  */
 export async function runOfflineCopy(scope: OfflineScope, deps: OfflineDeps = {}): Promise<OfflineProgress> {
-  const { index = CANON_INDEX, sermons = SERMON_INDEX, signal } = deps;
+  const { index = CANON_INDEX, sermons = SERMON_INDEX, xrefs = XREF_INDEX, signal } = deps;
   const caches = deps.caches ?? globalThis.caches;
   const fetcher = deps.fetcher ?? ((input, init) => fetch(input, init));
   const events = deps.events ?? globalThis;
@@ -191,7 +200,7 @@ export async function runOfflineCopy(scope: OfflineScope, deps: OfflineDeps = {}
     }
     // Stopped before the index was read: the total is not known, so there is nothing to report (a total of 0 with 0 done would read as a copy that finished, and a late report would overwrite the run that replaced this one).
     if (signal?.aborted) return { ...state, failed: [...state.failed] };
-    const urls = offlineUrls(scope, index, sermons, lxx ?? null);
+    const urls = offlineUrls(scope, index, sermons, lxx ?? null, xrefs);
     state.total = urls.length;
     state.chapters = urls.filter((url) => CHAPTER_ADDRESS.test(url)).length;
     const cache = urls.length && caches ? await caches.open(DATA_CACHE) : undefined;

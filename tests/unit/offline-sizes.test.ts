@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { measure, TOLERANCE } from '../../scripts/offline-sizes';
-import { lxxBytes, scopeBytes } from '../../src/data/offlineSizes';
+import { offlineUrls } from '../../src/data/offlineCopy';
+import { HBO_BYTES, NT_BYTES, lxxBytes, scopeBytes } from '../../src/data/offlineSizes';
 import { offlineChoices, megabytes } from '../../src/settings/offlineCopyState';
 
 // The megabytes on the Keep on this phone chips (mw-lcv9z3g.6) must stay true. The New Testament's and the Hebrew Old Testament's are measured here over the committed files (public/ is what
@@ -14,6 +15,16 @@ describe('the megabytes on the Keep on this phone chips', () => {
     for (const row of rows) {
       expect(row.missing, `${row.scope} has files missing`).toEqual([]);
       expect(Math.abs(row.shown - row.real) / row.real, `${row.scope}: chip ${row.shown}, real ${row.real}`).toBeLessThanOrEqual(TOLERANCE);
+    }
+  });
+
+  it('NT_BYTES and HBO_BYTES count the cross-reference files of their books', () => {
+    // those files are about 6% of each scope, inside the chips' 10%, so the constants are held closer than the chips are
+    const rows = measure('public');
+    for (const [scope, held] of [['nt', NT_BYTES], ['hbo', HBO_BYTES]] as const) {
+      expect(offlineUrls(scope).filter((url) => url.startsWith('/xrefs/')).length).toBeGreaterThan(0);
+      const real = rows.find((r) => r.scope === scope)!.real;
+      expect(Math.abs(held - real) / real, `${scope}: held ${held}, real ${real}`).toBeLessThanOrEqual(0.02);
     }
   });
 
@@ -33,8 +44,8 @@ describe('the megabytes on the Keep on this phone chips', () => {
   });
 
   it('a Septuagint that is not known yet shows no megabytes on its chip or All\'s, and never a wrong one', () => {
-    expect(offlineChoices(null).map(([, label]) => label)).toEqual(['Nothing extra', 'Old Testament: Hebrew (77 MB)', 'Old Testament: Septuagint', 'New Testament (36 MB)', 'All']);
+    expect(offlineChoices(null).map(([, label]) => label)).toEqual(['Nothing extra', 'Old Testament: Hebrew (82 MB)', 'Old Testament: Septuagint', 'New Testament (38 MB)', 'All']);
     const index = { books: [{ code: 'gen', name: 'Genesis', chapters: 1, verses: [31], fingerprints: ['0123456789ab'] }] };
-    expect(offlineChoices(index).map(([, label]) => label)).toEqual(['Nothing extra', 'Old Testament: Hebrew (77 MB)', 'Old Testament: Septuagint (0.9 MB)', 'New Testament (36 MB)', 'All (114 MB)']);
+    expect(offlineChoices(index).map(([, label]) => label)).toEqual(['Nothing extra', 'Old Testament: Hebrew (82 MB)', 'Old Testament: Septuagint (0.9 MB)', 'New Testament (38 MB)', 'All (121 MB)']);
   });
 });
