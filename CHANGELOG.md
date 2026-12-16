@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.646
+_2026-12-16_
+- New: Keep on this phone now keeps the cross-references too, so their letters work with no signal.
+
 ## 0.7.645
 _2026-12-16_
 - Fixed: Tapping the names Adah, Bilhah, Leah and a few others in the Greek Genesis now opens the name instead of an unrelated word.
