@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.641
+_2026-12-16_
+- Fixed: In the Septuagint, fifteen nouns such as the cows in Genesis 18:7 now show the gender the Greek text gives them, marked as guesses.
+
 ## 0.7.640
 _2026-12-16_
 - Fixed: In Genesis 18:27, the English word "my" in "to my Lord" no longer points at a Greek article that has no such meaning, and that article now goes with "Lord".
