@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.643
+_2026-12-16_
+- Fixed: a few more words of the Septuagint, such as the elder sister in Ezekiel 16:46, now have a settled parsing and are no longer marked as guesses.
+- New: with Cross-references on, a small raised letter stands before each phrase that other passages bear on, in English, the Weave, Greek and Hebrew; a tap marks the phrase.
+
 ## 0.7.642
 _2026-12-16_
 - Fixed: A few verses of Jeremiah in the Septuagint now show their English beside the right Greek verse.
