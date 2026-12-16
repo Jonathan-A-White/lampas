@@ -84,6 +84,35 @@ const SCREENS: readonly Screen[] = [
     },
   },
   {
+    name: 'Cross-references list',
+    open: async (page) => {
+      await openUnlocked(page);
+      await page.goto('/#/?b=ezr&c=3&view=english&weave=off');
+      await expect(page.locator('[data-reader] [data-verse="11"]')).toBeVisible();
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve, reject) => {
+            const open = indexedDB.open('lampas');
+            open.onerror = () => reject(open.error);
+            open.onsuccess = () => {
+              const db = open.result;
+              const tx = db.transaction('settings', 'readwrite');
+              tx.objectStore('settings').put({ key: 'crossRefs', value: 'on' });
+              tx.oncomplete = () => {
+                db.close();
+                resolve();
+              };
+              tx.onerror = () => reject(tx.error);
+            };
+          }),
+      );
+      await page.reload();
+      await page.locator('[data-reader] [data-verse="11"] [data-xref="b"]').click();
+      const list = page.getByRole('dialog', { name: 'Cross-references for Ezra 3:11', exact: true });
+      await expect(list.locator('[data-xref-ref]')).toHaveCount(11);
+    },
+  },
+  {
     name: 'Immersive reader',
     open: async (page) => {
       await openUnlocked(page);
@@ -218,6 +247,7 @@ async function violationsOn(page: Page): Promise<string[]> {
 test('the check names the main screens it covers', () => {
   expect(SCREENS.map((s) => s.name)).toEqual([
     'Reader',
+    'Cross-references list',
     'Immersive reader',
     'Quick test',
     'Read it aloud',

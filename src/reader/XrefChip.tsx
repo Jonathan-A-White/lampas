@@ -13,12 +13,13 @@ export function XrefChip({ shown }: { shown: boolean }) {
     <button
       type="button"
       aria-pressed={shown}
-      aria-label="Cross-references"
+      aria-label="Refs, cross-references"
       {...press}
       data-testid="xref-chip"
       className={`${CHIP} ${NO_SELECT} min-w-11 justify-center ${shown ? CHIP_ACCENT : `${CHIP_PLAIN} font-medium text-muted`}`}
     >
-      <span aria-hidden="true" className="relative -top-[0.35em] mr-0.5 text-[0.75em]">a</span>
+      {/* the raised a is a picture of a letter, drawn by the stylesheet: the chip's visible word is Refs, which its name starts with (WCAG 2.5.3, tests/e2e/accessibility.spec.ts) */}
+      <span aria-hidden="true" className="relative -top-[0.35em] mr-0.5 text-[0.75em] before:content-['a']" />
       <span aria-hidden="true">Refs</span>
     </button>
   );

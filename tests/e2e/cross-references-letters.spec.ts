@@ -46,7 +46,7 @@ async function open(page: Page, hash: string, settings: Record<string, string>, 
   await expect(page.locator(`[data-reader] [data-verse="${verse}"] [data-xref]`)).toHaveCount(letters);
 }
 
-const refs = (page: Page) => page.getByRole('button', { name: 'Cross-references', exact: true });
+const refs = (page: Page) => page.getByRole('button', { name: 'Refs, cross-references', exact: true });
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
 
 /** Each letter of verse `n`: its glyph's box and the first word of the text that follows it, with that word's box. */

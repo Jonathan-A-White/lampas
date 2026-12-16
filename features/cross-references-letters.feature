@@ -18,7 +18,7 @@ Feature: The letters of cross-references in the Reader's text (mw-fnvjof.17.429)
 
   Scenario: With the chip unpressed there is no letter
     Given Lampas is opened on Ezra 3 in English with Cross-references On
-    When he taps the chip "Cross-references"
+    When he taps the chip "Refs, cross-references"
     Then no letter of cross-references is drawn
 
   Scenario: A word keeps its tap, and both parts of a cut run open the same sheet

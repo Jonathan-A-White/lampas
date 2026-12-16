@@ -28,7 +28,7 @@ afterAll(async () => {
 });
 
 const user = userEvent.setup();
-const NAME = 'Cross-references';
+const NAME = 'Refs, cross-references';
 
 async function fresh(saved: Record<string, string> = {}): Promise<void> {
   cleanup();
