@@ -20,6 +20,11 @@ export const MSB_EDITS: readonly PinEdit[] = [{ line: 14420, from: '’', to: "'
 /** TBESG's bytes at the commit of TBESG_URL (STEPBible-Data 805360e, 2025-04-16); master has since changed only the licence header. */
 export const TBESG_SHA256 = '312f723d7b8ef263bbdfb0451c9b8057125804dfff390b6f8544cff2a84b57f4';
 
+/** CrossReferences.org's bible-cross-references at tag v2.3 (GitHub's zip of the tag, 15,770,209 bytes; docs/data.md 'Cross-references'). A tag's zip is fixed. */
+export const XREFS_TAG_SHA256 = 'dcde7625a62618aed3f0f068beabeb884b624ba2588eaba5c9076079a70f4f9c';
+/** OpenBible.info's cross-references.zip (1,983,954 bytes; its file's first line is dated 2026-12-14). Its address is not versioned: other bytes stop the build until a Builder moves this pin (docs/data.md 'Cross-references'). */
+export const OPENBIBLE_XREFS_SHA256 = 'ab02b3c0e5d53cdeafcf7328026dddfd75ca3be661f6e61d8e3bb26f940decd8';
+
 const sha256Of = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
 
 export interface PinnedFile {
@@ -30,6 +35,18 @@ export interface PinnedFile {
   edits?: readonly PinEdit[];
   download: (url: string, dest: string) => Promise<void>;
   log: (line: string) => void;
+}
+
+/** The bytes of a pinned file (a zip): fetched first unless it is there; any bytes but the pinned ones stop the build, naming both hashes. */
+export async function loadPinnedBytes({ path, url, sha256, download, log }: Omit<PinnedFile, 'edits'>): Promise<Buffer> {
+  if (!existsSync(path)) {
+    log(`downloading ${url}`);
+    await download(url, path);
+  }
+  const bytes = readFileSync(path);
+  const got = sha256Of(bytes);
+  if (got !== sha256) throw new Error(`${path}: the file's sha256 is ${got}, not the pinned ${sha256}; delete ${path} to fetch it again, or move the pin (docs/data.md 'Pinned sources')`);
+  return bytes;
 }
 
 /**
