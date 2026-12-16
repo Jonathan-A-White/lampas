@@ -620,9 +620,9 @@ Only the ideas that say which form a word is (a case, a gender, a number, a pers
 | case-genitive | 84,800 | 153 | 9 | no | yes |
 | case-accusative | 83,085 | 169 | 8 | no | yes |
 | case-nominative | 73,979 | 183 | 9 | no | yes |
-| gender-feminine | 72,408 | 193 | 9 | no | yes |
+| gender-feminine | 72,409 | 193 | 9 | no | yes |
 | voice-active | 53,591 | 219 | 11 | no | yes |
-| gender-neuter | 51,540 | 188 | 9 | no | yes |
+| gender-neuter | 51,539 | 188 | 9 | no | yes |
 | mood-indicative | 50,890 | 197 | 9 | no | yes |
 | person-3rd | 42,298 | 168 | 12 | no | yes |
 | case-dative | 39,329 | 132 | 8 | no | yes |

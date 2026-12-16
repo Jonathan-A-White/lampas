@@ -242,7 +242,7 @@ Psa.43:19#5	T-APN	ὁ		0.80
 Psa.43:19#6	ADV	ὀπίσω		0.80	
 Psa.43:19#11	V-AAI-2S	ἐκκλίνω		0.80	
 Psa.43:19#12	T-APM	ὁ		0.80	
-Psa.43:19#13	N-APF	τρίβος		0.80	
+Psa.43:19#13	N-APM	τρίβος	guess	0.40	guess: the model chose outside the candidates
 Psa.43:20#2	V-AAI-2S	ταπεινόω		0.80	
 Psa.43:21#2	V-2ADI-1P	ἐπιλανθάνομαι		0.80	
 Psa.43:21#10	V-AAI-1P	διά-πετάννυμι	unsure	0.50	model: unsure

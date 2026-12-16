@@ -329,7 +329,7 @@ Neh.13:8#12	N-GSM	Τωβιά		0.80
 Neh.13:9#5	T-APN	ὁ		0.80	
 Neh.13:9#6	N-APN	γαζοφυλάκιον		0.80	
 Neh.13:9#10	N-APN	σκεῦος		0.80	
-Neh.13:9#15	N-ASN	μάννα	unsure	0.50	model: unsure
+Neh.13:9#15	N-ASF	μάννα	guess	0.40	guess: the model chose outside the candidates
 Neh.13:10#4	N-NPF	μερίς		0.80	
 Neh.13:10#5	T-GPM	ὁ		0.80	
 Neh.13:10#6	N-GPM	Λευΐτης		0.80	

@@ -331,7 +331,7 @@ Isa.58:12#10	N-NPN	θεμέλιος		0.80
 Isa.58:12#12	A-NPN	αἰώνιος		0.80	
 Isa.58:12#17	N-NSM	οἰκοδόμος		0.80	
 Isa.58:12#20	T-APM	ὁ		0.80	
-Isa.58:12#21	N-APF	τρίβος	unsure	0.50	model: unsure
+Isa.58:12#21	N-APM	τρίβος	guess	0.40	guess: the model chose outside the candidates
 Isa.58:12#24	A-ASN	μέσος		0.80	
 Isa.58:12#25	V-FAI-2S	παύω		0.80	
 Isa.58:13#2	V-AAS-2S	ἀποστρέφω		0.80	
