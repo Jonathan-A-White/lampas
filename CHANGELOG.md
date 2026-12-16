@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.640
+_2026-12-16_
+- Fixed: In Genesis 18:27, the English word "my" in "to my Lord" no longer points at a Greek article that has no such meaning, and that article now goes with "Lord".
+
 ## 0.7.639
 _2026-12-16_
 - New: Settings now has a Cross-references switch, and the Reader gets a small "Refs" chip that will hide and show the cross-reference letters once they arrive.
