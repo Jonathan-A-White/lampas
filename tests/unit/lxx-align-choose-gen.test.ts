@@ -220,6 +220,21 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     for (const [n, chapter] of withModel) expect(paired(chapter), `Gen ${n}`).toBeGreaterThan(paired(base.get(n)!));
   });
 
+  // mw-u2w5klk.349.255: the English 'my' of "to my Lord" (Genesis 18:27) sat on the article τὸν (c 0.5, by place) and 'Lord,' took κύριον alone: Swete's Greek has no first-person word there, so 'my' renders none and
+  // the article goes with the noun it belongs to. Over all 36 shipped books the sweep (a chunk 'my' under c 0.6 on no ἐγώ/ἐμός word) found this and Job 7:21.
+  it("gives Genesis 18:27's article τὸν to 'Lord,' and leaves 'my' no Greek word: no chunk 'my' of the verse sits on an article, or on a word that is not ἐγώ or ἐμός", () => {
+    const verse = withModel.get(18)!.verses.find((x) => x.n === 27)!;
+    const lord = verse.e.find((c) => c.t === 'Lord,')!;
+    expect(lord, "18:27 'Lord,'").toBeDefined();
+    expect(lord.g.map((i) => verse.g[i].t)).toEqual(['τὸν', 'κύριον,']);
+    const mine = verse.e.filter((c) => c.t === 'my');
+    expect(mine, "18:27 'my'").toHaveLength(1);
+    for (const c of mine) {
+      for (const i of c.g) expect(['ἐγώ', 'ἐμός'], `18:27 'my' on ${verse.g[i].t} (${verse.g[i].l})`).toContain(verse.g[i].l);
+      expect(c.g.length === 0 || c.c! >= 0.6, "18:27 'my' by place").toBe(true);
+    }
+  });
+
   it("pairs Genesis 20:1's 'removed' to ἐκίνησεν, which Swete has there, as a model chunk the Reader links (his report: the tap opened the Verse view)", () => {
     const verse = withModel.get(20)!.verses[0];
     const chunk = verse.e.find((c) => c.t === 'removed')!;
