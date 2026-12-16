@@ -36,6 +36,9 @@ import { closeVerse } from './nav/route';
 import { afterSheetEntryGone } from './ui/sheetBack';
 import { sermonPlaceOf } from './sermons/place';
 import { SermonsDoor } from './sermons/SermonsDoor';
+import { useVerseXrefs } from './xrefs/useVerseXrefs';
+import { XrefDoor } from './xrefs/XrefDoor';
+import { XrefSheet } from './xrefs/XrefSheet';
 import { ReadCheckPanel, type ReadHold } from './ReadCheck';
 import { sourceLanguage, type Chapter, type Verse } from './data/chapter';
 import { DiagramPane } from './diagram/DiagramPane';
@@ -177,6 +180,10 @@ export function VerseView(props: VerseViewProps) {
   const [checking, setChecking] = useState<string | null>(null);
   // Split: the sheet of the texts the chapter can be read beside (src/reader/split/SplitChooser.tsx, mw-5r3p30.1130); it is drawn outside the Tools line, whose one-tap guard would otherwise see its rows
   const [splitting, setSplitting] = useState(false);
+  // References · N: the list of the verse's cross-references (src/xrefs/XrefDoor.tsx), open on the group named, for the verse it was opened on; its sheet too is drawn outside the Tools line
+  const xrefs = useVerseXrefs(chapterText, verse, book, chapter);
+  const [references, setReferences] = useState<{ verse: number; group: number } | null>(null);
+  const closeReferences = useCallback(() => setReferences(null), []);
   // The foot of the view, where the chosen action draws its bar.
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   // A diagram is of one verse: a passage or a range has no Diagram, and a phone left on it by a verse opens the passage on Listen (the kept action is not changed)
@@ -296,6 +303,7 @@ export function VerseView(props: VerseViewProps) {
         <button type="button" aria-haspopup="dialog" data-split-door onClick={() => setSplitting(true)} className="inline-flex min-h-11 items-center justify-center rounded-lg px-2.5 text-sm font-medium text-accent active:bg-line">
           Split
         </button>
+        <XrefDoor groups={xrefs.groups} onOpen={() => setReferences({ verse: verse.n, group: 0 })} />
         <MemorizeControl canonical={memorizeRef} quiet />
         <InLogosDoors place={{ book, chapter, verse: lampas.n }} name={`${title}:${verse.n}`} quiet />
         <EnduringWordDoor place={{ book, chapter, verse: lampas.n }} />
@@ -451,6 +459,9 @@ export function VerseView(props: VerseViewProps) {
               : undefined
           }
         />
+      ) : null}
+      {references && references.verse === verse.n && xrefs.groups.length ? (
+        <XrefSheet book={book} chapter={chapter} verse={verse} groups={xrefs.groups} septuagint={xrefs.septuagint} open={references.group} onOpen={(group) => setReferences({ verse: verse.n, group })} onClose={closeReferences} />
       ) : null}
       {splitting ? (
         <SplitChooser

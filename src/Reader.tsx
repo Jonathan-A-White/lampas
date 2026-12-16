@@ -102,6 +102,8 @@ import { useCrossRefs } from './reader/crossRefs';
 import type { VerseXrefs } from './reader/VerseText';
 import { answeredVerses, groupsOf, septuagintGroups } from './xrefs/letters';
 import { useXrefs, useXrefWash } from './xrefs/useXrefs';
+import { useKeepPhraseInSight } from './xrefs/useKeepPhraseInSight';
+import { XrefSheet } from './xrefs/XrefSheet';
 import { useReaderVariants, variantsLayoutKey, type ShownUnit } from './reader/variants';
 import { VariantSheet } from './reader/VariantSheet';
 import { VariantKeyBar, VariantKeySheet } from './reader/VariantKey';
@@ -389,8 +391,12 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const xrefBooks = useMemo(() => (!chapter ? [] : septuagint ? [...new Set(chapter.verses.flatMap((v) => answeredVerses(v).map((r) => r.book)))] : [BOOK]), [chapter, septuagint, BOOK]);
   const xrefFiles = useXrefs(xrefBooks, crossRefs.on);
   const xrefsShown = crossRefs.shown && xrefFiles !== null;
-  // the letter he tapped: filled, its phrase washed (useXrefWash); the list's sheet it opens is the next story's
+  // the letter he tapped: filled, its phrase washed (useXrefWash), and the verse's list open on its group (src/xrefs/XrefSheet.tsx); another group opened in the list moves both
   const [xrefOpen, setXrefOpen] = useState<{ verse: number; group: number } | null>(null);
+  const closeXrefs = useCallback(() => setXrefOpen(null), []);
+  const xrefVerse = xrefOpen ? chapter?.verses.find((v) => v.n === xrefOpen.verse) : undefined;
+  const xrefGroups = useMemo(() => (!xrefVerse || !xrefFiles ? null : septuagint ? septuagintGroups(xrefVerse, (book) => xrefFiles.get(book)) : groupsOf(xrefFiles.get(BOOK), CHAPTER, xrefVerse.n)), [xrefVerse, xrefFiles, septuagint, BOOK, CHAPTER]);
+  useKeepPhraseInSight(xrefOpen, paging);
   const xrefsOf = useCallback(
     (verse: Verse): VerseXrefs | undefined => {
       if (!xrefsShown || !xrefFiles) return undefined;
@@ -1084,6 +1090,9 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         />
       ) : null}
       {keyOpen ? <VariantKeySheet onClose={() => setKeyOpen(false)} /> : null}
+      {xrefOpen && xrefVerse && xrefGroups?.length ? (
+        <XrefSheet book={BOOK} chapter={CHAPTER} verse={xrefVerse} groups={xrefGroups} septuagint={septuagint} greek={view === 'greek'} open={xrefOpen.group} onOpen={(group) => setXrefOpen({ verse: xrefVerse.n, group })} onClose={closeXrefs} />
+      ) : null}
       {picking ? <ChapterPicker current={open} onClose={closePicker} /> : null}
       {choosing ? (
         <SplitChooser
