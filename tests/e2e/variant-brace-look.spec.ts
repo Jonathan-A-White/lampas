@@ -78,6 +78,19 @@ async function looks(page: Page): Promise<Look[]> {
   });
 }
 
+/** The opening mark of every brace (the button that opens the key to the marks): its letter lies inside the button's own box. */
+async function keyLooks(page: Page): Promise<{ verse: number; letter: Box; box: Box }[]> {
+  return page.evaluate(() =>
+    [...document.querySelectorAll('[data-brace-key]')].map((key) => {
+      const range = document.createRange();
+      range.selectNodeContents(key);
+      const r = range.getBoundingClientRect();
+      const b = key.getBoundingClientRect();
+      return { verse: Number(key.closest('[data-verse]')?.getAttribute('data-verse') ?? 0), letter: { x: r.x, y: r.y, w: r.width, h: r.height }, box: { x: b.x, y: b.y, w: b.width, h: b.height } };
+    }),
+  );
+}
+
 const overlaps = (a: Box, b: Box): boolean => a.x < b.x + b.w - 0.5 && b.x < a.x + a.w - 0.5 && a.y < b.y + b.h - 0.5 && b.y < a.y + a.h - 0.5;
 
 /** Holds the claims of every chip: it has letters, they lie inside its border, and nothing else of the brace is drawn over it. */
@@ -147,6 +160,13 @@ for (const [name, address] of [['Matthew 1', '/#/?b=mat&c=1&weave=solid'], ['Rom
       const all = await looks(page);
       expect(all.length, `${name} in ${view} has braces`).toBeGreaterThan(0);
       expectSound(all, `${name} in ${view}`);
+      const keys = await keyLooks(page);
+      expect(keys.length, `${name} in ${view} has opening marks to measure`).toBeGreaterThan(0);
+      for (const k of keys) {
+        const at = `${name} in ${view}, verse ${k.verse}, the brace's opening mark`;
+        expect(k.letter.x, `${at}: the mark starts left of its button`).toBeGreaterThanOrEqual(k.box.x - 0.5);
+        expect(k.letter.x + k.letter.w, `${at}: the mark ends right of its button`).toBeLessThanOrEqual(k.box.x + k.box.w + 0.5);
+      }
     }
   });
 }
