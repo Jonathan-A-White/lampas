@@ -48,6 +48,10 @@ The reader, the word sheet, the voices and the drills read the chapter's `lang` 
   - [The timing maker (`scripts/audio-timings/`)](#the-timing-maker-scriptsaudio-timings)
 - [The places of each book (not in `public/data`)](#the-places-of-each-book-not-in-publicdata)
 - [The sermon index (`public/sermons`, not in `public/data`)](#the-sermon-index-publicsermons-not-in-publicdata)
+- [Cross-references](#cross-references)
+  - [A book's file](#a-books-file)
+  - [The build](#the-build-1)
+  - [What the build printed](#what-the-build-printed)
 
 <!-- /toc -->
 
@@ -71,6 +75,8 @@ ends `260 chapters, 0 files written`, and `git status` stays clean (the drill re
 | Robinson-Pierpont 2018 apparatus, https://github.com/byztxt/byzantine-majority-text tag `v3.3.2`, `csv-unicode/ccat/with-variants` | public domain | the variant readings of each chapter's `variants` ('Variants' below) |
 | STEPBible TBESG (Translators Brief lexicon of Extended Strongs for Greek), https://github.com/STEPBible/STEPBible-Data | CC BY 4.0, credit STEPBible / Tyndale House, Cambridge | lemma, gloss and definition per Strong's number |
 | STEPBible TAGNT (Translators Amalgamated Greek New Testament), the same repository, `Translators Amalgamated OT+NT/` | CC BY 4.0, credit STEPBible / Tyndale House, Cambridge | the Strong's number and parsing of the words of the variant readings that the text does not have ('Tagged words' below, `docs/sources/tagnt.md`) |
+| CrossReferences.org cross-references, Berean Standard Bible edition, https://github.com/CrossReferences-org/bible-cross-references tag `v2.3`, `tsv/crossreferences_bsb.tsv` | CC BY 4.0, credit CrossReferences.org; derived from the Treasury of Scripture Knowledge (public domain). What allows the download: the repository's README, "The cross-reference data in this repository is licensed under CC BY 4.0.", its data page, "The cross-reference data is released under CC BY 4.0 — use it freely, just credit the project." (https://crossreferences.org/project/data/), and CC BY 4.0 Section 2(a)(1), the right to "reproduce and Share the Licensed Material, in whole or in part; and produce, reproduce, and Share Adapted Material" | every file of `public/xrefs/`: the phrases and their references ('Cross-references' below) |
+| OpenBible.info cross-references, https://a.openbible.info/data/cross-references.zip (the file dated 2026-12-14) | CC BY 4.0, credit OpenBible.info. What allows the download: the page offers it, "Download all the cross-reference data (2 MB .zip)" (https://www.openbible.info/labs/cross-references/), under its foot's "Unless otherwise indicated, all content is licensed under a Creative Commons Attribution License.", and the file's first line ends `#www.openbible.info CC-BY 2026-12-14` | the votes that say which references of a group over 12 stand before the fold (`more` in `public/xrefs/<book>.json`); no vote is shipped |
 
 The table's Greek is the Robinson-Pierpont 2005 edition, not 2018: `docs/greek-edition.md` (`npm run greek:edition`) has the word-by-word comparison.
 
@@ -87,6 +93,8 @@ The committed data is built from these bytes, and the build stops, naming the fi
 | MSB NT table | majoritybible.com, which has no versioned URL | `MSB_SHA256` after `MSB_EDITS` | `data/pins.ts` |
 | Apparatus (byztxt) | the repository at tag `v3.3.2` | `VARIANTS_SHA256` | `data/variants.ts` |
 | RP 2026 | the zip at `RP2026_URL` | `RP2026_SHA256` | `data/rp2026.ts` |
+| CrossReferences.org's cross-references | GitHub's zip of the repository at tag `v2.3`: a tag's zip is the same bytes | `XREFS_TAG_SHA256` | `xrefs-build.ts`, `data/pins.ts` |
+| OpenBible.info's cross-references | `cross-references.zip`, which has no versioned URL | `OPENBIBLE_XREFS_SHA256` | `xrefs-build.ts`, `data/pins.ts` |
 
 STEPBible changed only the licence header of TAGNT and TBESG on 2026-11-02 (after the pin); the data rows are the same, so the commits are the last before it.
 The MSB table has changed one thing since the pin: Matthew 15:30's "Jesus'" now has a typographic apostrophe. `MSB_EDITS` names the line and puts it back, and the file in
@@ -843,3 +851,71 @@ It reads the committed chapter files (`public/data`) only to note where in a ver
 ## The sermon index (`public/sermons`, not in `public/data`)
 
 `public/sermons/index.json` and `public/sermons/<source>/<book>.json` (65 book files for Spurgeon, about 1 MB in all, committed) are the free sermon index: each sermon's title, the passage it was preached on and the address where it is read, by book, built by `npm run sermons:build` (`scripts/sermons-build.ts`) from the sermon-index repository at a pinned commit (`data/sermons/sources.json`). It is not Bible text and not under `public/data`. It is **not precached** (fetched on first use), and the offline copy keeps it: `'nt'` the files of the 27 New Testament books, `'hbo'` the 39 Old Testament books, `'all'` every file, each asked for as `/sermons/<source>/<book>.json?v=<fingerprint>` and kept by the worker's own route (`isVersionedSermons`). Its shape, the build and the sources are in `docs/sermons.md`; `ATTRIBUTION.md` credits each source.
+
+## Cross-references
+
+`public/xrefs/index.json` and `public/xrefs/<book>.json`, one for each of the 66 books (6,864,756 bytes in all, 2,053,895 gzipped; the largest Psalms, 592,541 bytes), committed, are the
+cross-references: CrossReferences.org's Berean Standard Bible edition of the Treasury of Scripture Knowledge (tag `v2.3`, `tsv/crossreferences_bsb.tsv`), each phrase placed in
+the English Lampas shows, and OpenBible.info's votes to say which references of a long group show first (mw-fnvjof.17.427; the design: `docs/design/cross-references.md`).
+They are built by hand with `npm run xrefs:build` (`scripts/xrefs-build.ts`, `scripts/xrefs/`), not in the gate. Nothing in the app reads them yet: the Reader's letters, the
+worker's route and the offline copy are later stories of the design. `tests/unit/xrefs-shipped.test.ts` holds the committed files; `tests/unit/xrefs-build.test.ts` holds the build over
+rows cut from the two sources (`tests/fixtures/xrefs/`).
+
+### A book's file
+
+```text
+{"3":{"11":[{"p":"sang responsively","at":[0,9,17],"r":[[1,15,21],[15,12,24],[15,12,40],[18,24,7,10],[22,6,3]]}, ...],
+      "12":[...]}, ...}
+```
+
+- The keys are the chapter, then the verse, in Lampas's numbering; only a verse with references is there.
+- A verse holds its **groups**, one a phrase of the source. The groups with no place come first, in the source's order (they are the verse's one letter); then the placed ones in the
+  order their phrases stand in the verse (the source lists them in the King James Version's order: Ezra 3:12).
+- `p` is the phrase: where it has a place, the verse's own words there (so a straight mark of the source reads as the verse's curly one); where it has none, the source's words. It is absent
+  when the source gives none (an empty phrase).
+- `at` is the place: `[run, offset, length]`, the run of the verse's `e[]` the phrase starts in, where in that run's `t` it starts, and its length in the runs joined by a space (it may
+  run on over later runs). Joining the runs with a space and cutting `length` characters from the start gives `p`. Absent when the phrase has no place.
+- `r` is the passages in the source's order: `[book, chapter, verse]` or `[book, chapter, from, to]`, `book` the book's place in CANON (0 Genesis, 65 Revelation).
+- `more` is there only on a group of more than 12 passages: the places in `r` that stand after the fold, in order. The 12 before it are those with the most votes at OpenBible.info, a
+  tie going to the one the source lists first (`foldByRank`, `src/kit/peek/fold.ts`); a passage OpenBible has no row for ranks below every voted one.
+
+`index.json` names the source, its repository, the tag, the file and the licence, the votes' source, address, licence and the date on the file's first line, and `books`: each book's code, in
+CANON's order, with the first 12 hex of the SHA-256 of its file's bytes (the address a later story asks for the file by).
+
+### The build
+
+1. Fetches GitHub's zip of the tag (https://github.com/CrossReferences-org/bible-cross-references/archive/refs/tags/v2.3.zip) and https://a.openbible.info/data/cross-references.zip into
+   `data/raw/xrefs/` unless they are there, and checks each against its sha256 in `scripts/data/pins.ts` ('Pinned sources'): other bytes stop it, naming both hashes.
+2. Reads `tsv/crossreferences_bsb.tsv` (book, chapter, verse, anchor, references separated by `|`) and `cross_references.txt` (from, to, votes).
+3. Moves Romans 16:25-27, the doxology, to 14:24-26, where the Byzantine text has it, both as a verse with phrases and as a passage referred to.
+4. Drops a row on a verse the texts Lampas reads do not have (Nehemiah 7:68, Acts 8:37, 15:34, 24:7), and a reference none of whose verses Lampas has (Acts 8:37, 24:7; Luke 17:36,
+   Acts 15:34 and Nehemiah 7:68 are only inside ranges, and this edition never names Revelation 12:18); a range that ends on such a verse is kept to the verses Lampas has. Each is counted.
+5. Finds each phrase in its verse's English as `public/data` holds it: the runs `e[].t` joined by a space, curly and straight marks the same, the spaces beside a dash left out (a run
+   ends at a dash, so the joined English reads `morning — the` where the source has `morning—the`), whole words only. A phrase that stands twice is placed at its first place, and the
+   second of two like phrases in a verse at the next.
+6. Joins OpenBible's votes by the verse and the first verse of each reference, and makes each run of a reference of two parts (`Ps 33:6,9`, `Rev 12:17; Rev 13:1`) a passage of its own
+   with the vote of the whole.
+7. Puts the groups in the order above, marks the fold of each group over 12, and writes the 67 files, rewriting only a file whose bytes differ and removing any other file in
+   `public/xrefs/`; then prints its counts. A second run ends `0 files written`.
+
+**OpenBible's pin.** Its zip has no versioned address and its file is redated as it is refreshed. The design measured the file dated 2026-12-07 (sha256 `ec8144fd...781d85f`); on 2026-12-15 the
+address served the one dated 2026-12-14 (1,983,954 bytes, sha256 `ab02b3c0...40decd8`), and the pin was moved to it by mw-fnvjof.17.427. To move it again, as a Builder's act: fetch the new
+zip into an empty directory, put its sha256 in `OPENBIBLE_XREFS_SHA256`, delete `data/raw/xrefs/openbible-cross-references.zip`, run `npm run xrefs:build`, read what changed in
+`public/xrefs/` (only `more` and the index's date can), and add a line here.
+
+### What the build printed
+
+On 2026-12-15, fetched fresh:
+
+```text
+Old Testament: 45219 phrases, 44931 placed (99.36%), 288 not placed (5 not found word for word, 283 empty in the source)
+New Testament: 18441 phrases, 17816 placed (96.61%), 625 not placed (510 not found word for word, 115 empty in the source)
+63667 rows read; 305879 references kept, making 336837 passages; 300743 references with a vote at OpenBible.info; 3156 groups over the fold
+116 rows and references moved from Romans 16:25-27 to 14:24-26; 3 passages kept to the verses Lampas has
+references dropped, by verse: Acts 8:37 26, Acts 24:7 3
+rows dropped (a verse Lampas's texts do not have): Neh 7:68 1, Acts 8:37 3, Acts 15:34 1, Acts 24:7 2
+67 files, 6864756 bytes (the largest psa.json, 592541); 67 files written
+```
+
+The New Testament's 510 phrases not found are mostly where the Byzantine text, which the Majority Standard Bible translates, reads otherwise (Matthew 6:12 'as we also have forgiven'
+against Lampas's 'as we also forgive'); with the 7 rows dropped, the 63,667 rows are 63,660 phrases.
