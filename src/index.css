@@ -482,6 +482,17 @@ html {
   }
 }
 
+/* The phrase of the cross-references letter he tapped (src/reader/XrefLetter.tsx, src/xrefs/useXrefs.ts useXrefWash, mw-fnvjof.17.429): a soft wash in the accent behind its words while its group is
+ * open, a highlight as the copy mark is, so nothing moves. [data-xref-wash] marks the words for a test and for a browser with no highlights. */
+::highlight(xref-phrase) {
+  background-color: color-mix(in srgb, var(--lp-accent) 20%, transparent);
+}
+@supports not selector(::highlight(xref-phrase)) {
+  [data-reader] [data-xref-wash] {
+    background-color: color-mix(in srgb, var(--lp-accent) 20%, transparent);
+  }
+}
+
 .screen {
   overflow-y: auto;
   overscroll-behavior: contain;
