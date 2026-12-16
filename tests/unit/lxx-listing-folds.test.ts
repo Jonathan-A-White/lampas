@@ -280,3 +280,71 @@ describe('the slots a common noun was owed (mw-u2w5klk.845)', () => {
     has(owned('μαλακία', guess('μαλακία', 'μαλακια')), 'μαλακία N-NSF', 'μαλακία N-ASN');
   });
 });
+
+// Story mw-u2w5klk.846, a fold of .486, .771, .822 and .834 (scripts/lxx/complete.ts `foldedReadings`): a gender, a degree, an adverb or a nominative the listing left out, so the right reading could not be chosen.
+describe('the genders, the positive, the adverb and the nominative a form was owed (mw-u2w5klk.846)', () => {
+  const owedParser = { lexicon: readTbesg([row(1, 'τίς', 'I'), row(2, 'τις', 'X'), row(3, 'πρεσβύτερος', 'A'), row(4, 'ἡμέρα', 'N-F'), row(5, 'ἀπαράλλακτος', ''), row(6, 'οἰκοδομέω', 'V'), row(7, 'θεῖος', 'A'), row(8, 'ἀδύνατος', 'A'), row(9, 'ἀσεβής', 'A')].join('\n')), ntPos: new Map<string, Set<string>>() };
+  const owed = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: [NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), undefined, owedParser)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const lacks = (got: string[], ...unwanted: string[]): void => {
+    for (const u of unwanted) expect(got).not.toContain(nfc(u));
+  };
+
+  it('lists θεῖος A-NSN, ἀδύνατος A-ASM and ἀσεβής A-APM with no Morpheus (Job.33:4#2, 36:15#6, 36:18#4; fixed before this story)', () => {
+    has(owed('θεῖον', [cand('θεῖος', 'A-ASN', 1, 'TAGNT')]), 'θεῖος A-NSN');
+    has(owed('ἀδύνατον', [cand('ἀδύνατος', 'A-NSN', 6, 'TAGNT'), cand('ἀδύνατος', 'A-ASN', 1, 'TAGNT')]), 'ἀδύνατος A-ASM');
+    has(owed('ἀσεβεῖς', [cand('ἀσεβής', 'A-NPM', 2, 'TAGNT')]), 'ἀσεβής A-APM');
+  });
+
+  it('lists the feminine of τίς and τις in each case whose form is the masculine\'s (Job.38:29#4 τίνος is I-GSF)', () => {
+    has(owed('τίνος', [cand('τίς', 'I-GSM', 11, 'TAGNT'), cand('τίς', 'I-GSN', 2, 'TAGNT')]), 'τίς I-GSM', 'τίς I-GSF', 'τίς I-GSN');
+    has(owed('τίνι', [cand('τίς', 'I-DSN', 3, 'TAGNT')]), 'τίς I-DSM', 'τίς I-DSF');
+    has(owed('τινῶν', [cand('τις', 'X-GPM', 3, 'TAGNT')]), 'τις X-GPF', 'τις X-GPN');
+    has(owed('τινάς', [cand('τις', 'X-APM', 3, 'TAGNT')]), 'τις X-APF');
+    has(owed('τινές', [cand('τις', 'X-NPM', 3, 'TAGNT')]), 'τις X-NPF');
+    lacks(owed('τινές', [cand('τις', 'X-NPM', 3, 'TAGNT')]), 'τις X-NPN');
+  });
+
+  it('lists πρεσβύτερος A-NSF, the positive, beside A-NSF-C (Eze.16:46#5 πρεσβυτέρα)', () => {
+    const noun = [cand('πρεσβύτερος', 'N-APN', 16, 'rule: x'), cand('πρεσβύτερος', 'N-NPN', 4, 'rule: x'), cand('πρεσβύτερος', 'N-DSF', 2, 'rule: x')];
+    has(owed('πρεσβυτέρα', noun), 'πρεσβύτερος A-NSF-C', 'πρεσβύτερος A-NSF');
+    has(owed('πρεσβυτέρα', [cand('πρεσβύτερος', 'A-NSF-C', 1, 'TAGNT')]), 'πρεσβύτερος A-NSF');
+    lacks(owed('πρεσβυτέρα', noun), 'πρεσβύτερος A-NSM');
+  });
+
+  it('lists ἥμερος A-ASF, an adjective of two endings TBESG lacks, beside ἡμέρα (Est.3:13#86 ἥμερον)', () => {
+    const morpheus = ['A-ASM', 'A-ASN', 'A-NSN', 'A-VSN'].map((m) => cand('ἥμερος', m, 0, 'morpheus', { source: 'morpheus', beside: true }));
+    const day = [cand('ἡμέρα', 'N-ASF', 2, 'analogy: x', { analogy: true }), cand('ἡμέρα', 'A-ASM', 1, 'analogy: x', { analogy: true })];
+    has(owed('ἥμερον', [...morpheus, ...day]), 'ἥμερος A-ASM', 'ἥμερος A-ASF', 'ἥμερος A-ASN', 'ἡμέρα N-ASF');
+    // and with no cache
+    has(owed('ἥμερον', day), 'ἥμερος A-ASM', 'ἥμερος A-ASF', 'ἥμερος A-NSN');
+    has(owed('ἡμέροις', []), 'ἥμερος A-DPM', 'ἥμερος A-DPF', 'ἥμερος A-DPN');
+  });
+
+  it('does not read the day as ἥμερος', () => {
+    for (const form of ['ἡμέρα', 'ἡμέρᾳ', 'ἡμέραν', 'ἡμέρας', 'ἡμέραι', 'ἡμέραις', 'ἡμερῶν']) expect(owed(form, [cand('ἡμέρα', 'N-NSF', 9, 'TAGNT')]).some((r) => r.startsWith(nfc('ἥμερος')))).toBe(false);
+  });
+
+  it('lists πάρινος A-DPM, which no lexicon has, and not the name the rules made of the form (Est.1:6#18 παρίνοις)', () => {
+    const rules = ['N-ASN', 'N-NSN', 'N-APN'].map((m) => cand('Παρίνοις', m, 9, 'rule: παρινοισ- as παρινοισ- (9 lemmas)'));
+    const got = owed('παρίνοις', rules);
+    has(got, 'πάρινος A-DPM', 'πάρινος A-DPN');
+    expect(got.some((r) => r.startsWith(nfc('Παρίνοις')))).toBe(false);
+  });
+
+  it('lists the adverb in -ως of an adjective only the candidates know, TBESG\'s row having no part of speech (Est.3:13#119 ἀπαραλλάκτως)', () => {
+    has(owed('ἀπαραλλάκτως', [cand('ἀπαράλλακτος', 'A-APN', 1, 'rule: απαραλλακτ-ωσ as απαραλλακτ-οσ (1 lemma)')]), 'ἀπαραλλάκτως ADV');
+    // none where no adjective is read, and none for a participle's -ώς
+    lacks(owed('ἀπαραλλάκτως', [cand('ἀπαραλλάκτης', 'N-GSM', 1, 'rule: x')]), 'ἀπαραλλάκτως ADV');
+    lacks(owed('ἀπαραλλακτώς', [cand('ἀπαράλλακτος', 'A-APN', 1, 'rule: x')]), 'ἀπαραλλακτώς ADV');
+  });
+
+  it('lists the nominative of a participle TAGNT shows only as an address (Jer.22:13#2 οἰκοδομῶν, a nominative absolute)', () => {
+    has(owed('οἰκοδομῶν', [cand('οἰκοδομέω', 'V-PAP-VSM', 2, 'TAGNT')]), 'οἰκοδομέω V-PAP-VSM', 'οἰκοδομέω V-PAP-NSM');
+    has(owed('οἰκοδομοῦσα', [cand('οἰκοδομέω', 'V-PAP-VSF', 2, 'TAGNT')]), 'οἰκοδομέω V-PAP-NSF');
+    // a vocative in -ε is not the nominative's form, and a finite verb has no nominative
+    lacks(owed('οἰκοδομούμενε', [cand('οἰκοδομέω', 'V-PPP-VSM', 2, 'TAGNT')]), 'οἰκοδομέω V-PPP-NSM');
+  });
+});

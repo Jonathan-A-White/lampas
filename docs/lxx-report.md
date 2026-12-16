@@ -41,8 +41,8 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | 2 Chronicles (2Ch) | 21,059 | 65.3% | 3.8% | 6.6% | 24.2% | 0 | 0.3% | 0.5 | 3.1% of 255 | 3 / 5 / 61 | all | SHIPPABLE |
 | Ezra (Ezr) | 5,332 | 61.3% | 3.2% | 6.9% | 28.6% | 0 | 0.5% | 0.0 | 3.9% of 76 | 0 / 1 / 23 | all | SHIPPABLE |
 | Nehemiah (Neh) | 7,336 | 64.3% | 4.2% | 5.7% | 25.8% | 1 | 0.5% | 0.0 | 4.2% of 95 | 5 / 5 / 25 | 1-4, 6-7, 9-11, 13 of 13 | NOT: pending: 1 |
-| Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 26.0% | 0 | 0.3% | 0.2 | 3.9% of 76 | 1 / 1 / 15 | all | SHIPPABLE |
-| Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | 2.6% of 193 | 8 / 7 / 52 | all | SHIPPABLE |
+| Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 26.0% | 0 | 0.2% | 0.2 | 3.9% of 76 | 1 / 0 / 12 | all | SHIPPABLE |
+| Job (Job) | 13,509 | 63.7% | 5.5% | 2.2% | 28.6% | 0 | 0.5% | 0.4 | 2.6% of 193 | 8 / 7 / 51 | all | SHIPPABLE |
 | Psalms (Psa) | 34,615 | 65.2% | 4.8% | 5.4% | 24.6% | 1 | 0.8% | 0.4 | 3.5% of 426 | 101 / 38 / 133 | 1-104, 106-151 of 151 | NOT: pending: 1 |
 | Proverbs (Pro) | 11,091 | 61.1% | 6.9% | 2.5% | 29.5% | 0 | 0.2% | 0.3 | 1.2% of 163 | 3 / 1 / 15 | all | SHIPPABLE |
 | Ecclesiastes (Ecc) | 4,518 | 64.9% | 3.7% | 4.6% | 26.8% | 0 | 0.1% | 0.0 | 4.9% of 61 | 0 / 0 / 5 | all | SHIPPABLE |
@@ -50,7 +50,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.6% | 0.6 | 7.5% of 333 | 83 / 13 / 65 | all | SHIPPABLE |
 | Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 22.6% | 0 | 0.2% | 0.3 | 1.8% of 325 | 0 / 4 / 62 | all | SHIPPABLE |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 28.4% | 0 | 0.2% | 0.0 | 2.9% of 35 | 0 / 0 / 4 | all | SHIPPABLE |
-| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 24.8% | 0 | 0.2% | 0.0 | 4.4% of 365 | 0 / 1 / 57 | all | SHIPPABLE |
+| Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 24.8% | 0 | 0.2% | 0.0 | 4.4% of 365 | 0 / 1 / 56 | all | SHIPPABLE |
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.3% | 0.0 | 3.1% of 130 | 10 / 2 / 24 | all | SHIPPABLE |
 | Hosea (Hos) | 3,915 | 64.3% | 5.3% | 3.9% | 26.5% | 0 | 0.2% | 0.0 | 3.8% of 52 | 1 / 0 / 7 | all | SHIPPABLE |
 | Joel (Joe) | 1,573 | 64.4% | 4.8% | 5.7% | 25.1% | 0 | 1.5% | 0.0 | 10.0% of 20 | 19 / 2 / 3 | all | SHIPPABLE |
