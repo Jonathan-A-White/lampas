@@ -1371,6 +1371,22 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
 
 const beside = (lemma: string, morph: string, via: string, source?: 'morpheus'): WordCandidate => ({ lemma, morph, support: 0, share: 0, via: [via], beside: true, ...(source ? { source } : {}) });
 
+/**
+ * THE order of a listing's readings against Morpheus's (story mw-u2w5klk.848, a fold of .827, .777 and .836): the ending rules rank a reading by the number of lemmas behind its rule, which says how common the rule is and
+ * nothing of the form (ῥινός read as TBESG's stem ῥίν, 3 lemmas, ahead of the dictionary ῥίς; κέδρους as the masculine, 102, ahead of the feminine, 5; λάβῃς as the noun λαβή, 309, ahead of λαμβάνω, which no rule counts). Morpheus's
+ * analyses are a lexicon's of the form itself: for a form the New Testament lacks (the caller's say), when the first reading is none of them and one of the others is (the same lemma by its letters, a name and a common word of the same letters
+ * not the same, and the same parsing), the readings Morpheus gives lead, each side in its own order. Nothing is added or dropped, so a choice that names a reading the rules ranked first still finds it.
+ */
+export function morpheusFirst(candidates: readonly WordCandidate[], analyses: ReadonlyArray<{ lemma: string; code: string }>): WordCandidate[] {
+  const backed = (c: WordCandidate): boolean => analyses.some((m) => m.code === c.morph && bareOf(m.lemma) === bareOf(c.lemma) && (isCapital(m.lemma) === isCapital(c.lemma) || isCapital(m.lemma)));
+  // a hidden reading (a made-up or wrong lemma, not printed) keeps its place: only the ones the listing prints are put in order
+  const shown = candidates.filter((c) => !c.hidden);
+  if (shown.length < 2 || backed(shown[0]) || !shown.some(backed)) return [...candidates];
+  const ordered = [...shown.filter(backed), ...shown.filter((c) => !backed(c))];
+  let next = 0;
+  return candidates.map((c) => (c.hidden ? c : ordered[next++]));
+}
+
 /** The words after the pending ones have been offered what a rule can add (`formOf` is the Greek form of a word's reference; `morpheus` the book's cache, when there is one). */
 export function completeReadings(
   outs: readonly Out[],
@@ -1509,7 +1525,9 @@ export function completeReadings(
     const marked = guessedName ? { ...done, candidates: done.candidates.map((c) => (c.source === 'form' || c.hidden ? c : { ...c, hidden: true as const })) } : done;
     // a name and the common word its letters spell, and a name's cases (story mw-u2w5klk.774): last, on the readings as they stand
     const settled = nameVersusCommon(marked.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true);
-    return settled.added ? { ...marked, candidates: settled.candidates, notes: marked.notes.includes(NOTE_COMPLETED) ? marked.notes : [...marked.notes, NOTE_COMPLETED] } : { ...marked, candidates: settled.candidates };
+    // the order, last, so that no reading is added or dropped by it: a form the New Testament lacks has the readings a lexicon's analysis of the form itself gives lead the rules' that it does not (story mw-u2w5klk.848)
+    const ordered = known && !isCapital(form) && word.notes.includes(NOTE_NOT_IN_NT) ? morpheusFirst(settled.candidates, known.analyses) : settled.candidates;
+    return settled.added ? { ...marked, candidates: ordered, notes: marked.notes.includes(NOTE_COMPLETED) ? marked.notes : [...marked.notes, NOTE_COMPLETED] } : { ...marked, candidates: ordered };
   });
 }
 

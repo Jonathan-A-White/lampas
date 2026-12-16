@@ -101,7 +101,7 @@ one-word lemmas. The run prints these counts. Letters are compared without accen
 - **The 90% rule** (`settleParsed`): layer 2 takes the first candidate when it is the only one or has at least 90% of the support. Confidence 0.75 x its
   share. Otherwise the word is pending with every candidate (`several candidates: for the model`), or with none (`no candidate: for the model to guess`).
   An ending rule's only candidate is taken only on enough **stem support** (the next section); with less it is pending with that one candidate.
-- **The order**: most support first, then by lemma and parsing (analogy: by parsing, then lemma), never by the order of the files.
+- **The order**: most support first, then by lemma and parsing (analogy: by parsing, then lemma), never by the order of the files. The listing of a pending word the New Testament lacks (complete.ts `morpheusFirst`, story mw-u2w5klk.848) puts the readings Morpheus also gives first when the rules' first reading is none of his: the count says how common a rule is, not what the form is (ῥινός: ῥίς before TBESG's stem ῥίν; κέδρους: N-APF before N-APM; λάβῃς: λαμβάνω before the noun λαβή). Nothing is added or dropped.
 
 - **Names that do not decline** (`indeclinableNames`, `nameCandidates` in `parser.ts`; `readTbesgNames` in `tbesg.ts`; story mw-u2w5klk.13). A name like Ἀδάμ has one form for every
   case, and the New Testament prints it in the cases it happened to need (Ἀδάμ: nominative, genitive, dative; never the accusative Genesis needs), so layer 1's

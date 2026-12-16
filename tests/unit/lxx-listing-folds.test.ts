@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { completeReadings, type CompleteContext } from '../../scripts/lxx/complete';
 import { readTbesg } from '../../scripts/lxx/tbesg';
+import { morpheusKey, type MorpheusCache } from '../../scripts/lxx/morpheus';
 
 const nfc = (s: string): string => s.normalize('NFC');
 const cand = (lemma: string, morph: string, support: number, via: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support, share: 1, via: [via], ...extra });
@@ -387,5 +388,46 @@ describe('a reading the lemma has no ground for is not listed (mw-u2w5klk.847)',
   it('lists only lemmas TBESG or Morpheus has for τυραννεῖ (Pro.28:15#7; passed before this story: TBESG has τυραννέω)', () => {
     const listedNow = got('τυραννεῖ', [cand('τυραννέω', 'V-PAI-3S', 76, 'rule: τυραννε-ι as τυραννε-ω (76 lemmas)'), cand('τυραννίς', 'N-DSF', 61, 'rule: τυρανν-ει as τυρανν-ισ (61 lemmas)'), cand('τυραννεύω', 'V-PAI-3S', 0, 'morpheus', { source: 'morpheus', beside: true })]);
     expect([...new Set(listedNow.map((r) => r.split(' ')[0]))].sort()).toEqual(['τυραννέω', 'τυραννίς', 'τυραννεύω'].map(nfc).sort());
+  });
+});
+
+// mw-u2w5klk.848, a fold of .827, .777 and .836: the count of the lemmas behind a rule's reading ranked a wrong lemma or gender above the right one, the reading Morpheus (a lexicon's analysis of the form itself) gives
+describe('a reading Morpheus gives leads the rules\' that it does not, for a form the New Testament lacks (mw-u2w5klk.848)', () => {
+  const tbesg = readTbesg(
+    [['ῥίν', 'N-F'], ['λαβή', 'N-F'], ['λαμβάνω', 'V'], ['κέδρος', 'N:N--L'], ['πόλις', 'N-F']].map(([l, p], i) => row(i + 50, l, p.startsWith('N:') ? p : p)).join('\n').replace('G:N:N--L', 'N:N--L'),
+  );
+  const own = (lemma: string, stem: string, morph: string, support: number): WordCandidate => cand(lemma, morph, support, `rule: ${stem}- as ${stem}- (${support} lemmas)`);
+  const beside = (lemma: string, morph: string): WordCandidate => cand(lemma, morph, 0, 'Morpheus: the second method, a build tool', { source: 'morpheus', beside: true });
+  const known = (form: string, ...analyses: Array<[string, string]>): MorpheusCache => new Map([[morpheusKey(nfc(form)), { analyses: analyses.map(([lemma, code]) => ({ lemma: nfc(lemma), code })), unmapped: 0 }]]) as MorpheusCache;
+  const order = (form: string, candidates: WordCandidate[], cache: MorpheusCache, notes: string[] = [NOTE_NOT_IN_NT]): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes };
+    return completeReadings([word], () => nfc(form), cache, { lexicon: tbesg, ntPos: new Map() })[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('lists the dictionary ῥίς N-GSF before TBESG\'s stem ῥίν for ῥινός (Sol.7:8#21)', () => {
+    const got = order('ῥινός', [own('ῥίν', 'ριν', 'N-GSF', 3), beside('ῥίς', 'N-GSF'), beside('ῥινός', 'N-NSF')], known('ῥινός', ['ῥίς', 'N-GSF'], ['ῥινός', 'N-NSF']));
+    expect(got[0]).toBe(nfc('ῥίς N-GSF'));
+    has(got, 'ῥίν N-GSF');
+  });
+
+  it('lists the feminine κέδρος N-APF, the one Morpheus has, before the masculine and the neuter the counts rank first (2Ch.2:3#19)', () => {
+    const rules = [own('κέδρος', 'κεδρ', 'N-APM', 102), own('κέδρος', 'κεδρ', 'N-GSN', 25), own('κέδρος', 'κεδρ', 'N-APF', 5)];
+    const got = order('κέδρους', rules, known('κέδρους', ['κέδρος', 'N-APF']), ['several candidates: for the model', NOTE_NOT_IN_NT]);
+    expect(got[0]).toBe(nfc('κέδρος N-APF'));
+    has(got, 'κέδρος N-APM', 'κέδρος N-GSN');
+  });
+
+  it('lists the verb λαμβάνω V-2AAS-2S before the noun λαβή for λάβῃς (Jer.16:1#4)', () => {
+    const rules = [own('λαβή', 'λαβ', 'N-GSF', 309), own('λαβή', 'λαβ', 'N-APF', 61), own('λαβή', 'λαβ', 'N-DPF', 2)];
+    const got = order('λάβῃς', [...rules, beside('λαμβάνω', 'V-2AAS-2S')], known('λάβῃς', ['λαμβάνω', 'V-2AAS-2S']));
+    expect(got[0]).toBe(nfc('λαμβάνω V-2AAS-2S'));
+    has(got, 'λαβή N-GSF');
+  });
+
+  it('keeps the order of the rules\' when Morpheus agrees with the first, does not know the form, or the New Testament shows it', () => {
+    const rules = (): WordCandidate[] => [own('πόλις', 'πολ', 'N-NSF', 9), own('πόλις', 'πολ', 'N-ASF', 4)];
+    expect(order('πόλις', rules(), known('πόλις', ['πόλις', 'N-NSF'], ['πόλις', 'N-ASF']))).toEqual([nfc('πόλις N-NSF'), nfc('πόλις N-ASF')]);
+    expect(order('πόλις', rules(), new Map())[0]).toBe(nfc('πόλις N-NSF'));
+    expect(order('πόλις', rules(), known('πόλις', ['πόλις', 'N-ASF']), ['several candidates: for the model'])[0]).toBe(nfc('πόλις N-NSF'));
   });
 });
