@@ -6,7 +6,8 @@ Jer.4:1	4	and	-		0.80
 Jer.4:1	5	will	-		0.80
 Jer.4:1	6	his	-		0.80
 Jer.4:1	7	his	-		0.80
-Jer.4:1	8	before me, and	-		0.80
+Jer.4:1	8	fear	20		0.80
+Jer.4:1	8	before me,	18,19		0.80
 Jer.4:2	1	The	-		0.80
 Jer.4:2	2	then shall nations	11,15		0.80
 Jer.4:2	3	him	-		0.80
@@ -141,10 +142,12 @@ Jer.4:19	7	has	-		0.80
 Jer.4:19	8	the	-		0.80
 Jer.4:19	9	of a	-		0.80
 Jer.4:19	10	of	-		0.80
-Jer.4:19	11	and of distress: it calls on destruction;	-		0.80
-Jer.4:20	1	land is distressed:	5,8		0.80
-Jer.4:20	2	my tabernacle is distressed,	10,11,12		0.80
-Jer.4:20	3	curtains have been torn asunder.	13,14,15		0.80
+Jer.4:20	1	of distress:	1		0.80
+Jer.4:20	1	it	-		0.80
+Jer.4:20	2	on destruction;	2		0.80
+Jer.4:20	3	land is distressed:	5,8		0.80
+Jer.4:20	4	my tabernacle is distressed,	10,11,12		0.80
+Jer.4:20	5	curtains have been torn asunder.	13,14,15		0.80
 Jer.4:21	1	How long shall I	0,1		0.80
 Jer.4:21	2	and	-		0.80
 Jer.4:21	3	the	-		0.80
@@ -272,9 +275,6 @@ Jer.4:31	ok	lose	15		0.80
 Jer.4:31	ok	hands,	17		0.80
 Jer.4:31	ok	for	21		0.80
 Jer.4:31	ok	slain.	28		0.80
-Jer.4:1	fix	fear	20		0.80
-Jer.4:1	fix	swear,	-		0.80
-Jer.4:1	fix	before me, and	18,19		0.80
 Jer.4:3	fix	among	17		0.80
 Jer.4:3	fix	to the inhabitants	8,9		0.80
 Jer.4:4	fix	your hardness of heart,	6,7		0.80

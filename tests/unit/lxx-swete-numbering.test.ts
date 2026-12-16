@@ -1696,3 +1696,41 @@ describe("Brenton's 1 Esdras 1 stands at the Swete verses its words are (mw-u2w5
     expect(text('1es 1:52')).toMatch(/^As for the house of the Lord, they burnt it/);
   });
 });
+
+// mw-u2w5klk.349.253 (found by .183): six Brenton verses of Jeremiah carry the English of a neighbouring Swete verse (the fixture is the real chapters 2, 4, 5, 6, 7 and the first verses of 17 of the USFM, tests/fixtures/lxx/lxx2012-jer-2-4-7-17.usfm).
+// Brenton's 2:1 ('And he said, Thus says the Lord,') and 7:27 ('Therefore you shall speak this word to them;') are the first Greek words of Swete's 2:2 (Καὶ εἶπεν Τάδε λέγει Κύριος) and 7:28 (Καὶ ἐρεῖς αὐτοῖς τὸν λόγον τοῦτον), and Swete's 2:1 and 7:27 have no word;
+// his 4:1 ends 'and swear,' (Swete's 4:2 begins καὶ ὀμόσῃ), his 4:19 ends 'and of distress: it calls on destruction;' (Swete's 4:20 begins καὶ ταλαιπωρίαν συντριμμὸν ἐπικαλεῖται), his 5:17 begins 'and they shall devour your harvest,' (the end of Swete's 5:16, καὶ κατέδονται τὸν θερισμὸν ὑμῶν)
+// and his 6:8 holds 'with pain and the scourge,' (the end of Swete's 6:7, πόνῳ καὶ μάστιγι).
+describe("Brenton's Jeremiah 2:1, 4:1, 4:19, 5:17, 6:8 and 7:27 stand at the Swete verses their words are (mw-u2w5klk.349.253)", () => {
+  const book = parseUsfm(readFileSync('tests/fixtures/lxx/lxx2012-jer-2-4-7-17.usfm', 'utf8'));
+  const brenton = buildMaps([]);
+  const { byGreek } = englishByGreekVerse(book, brenton);
+  const text = (ref: string): string => (byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+
+  it("stands Brenton's 2:1 and 7:27 at the start of Swete's 2:2 and 7:28, and leaves Swete's 2:1 and 7:27 with no English", () => {
+    expect(text('jer 2:2')).toMatch(/^And he said, Thus says the Lord, I remember the kindness of your youth/);
+    expect(text('jer 7:28')).toMatch(/^Therefore you shall speak this word to them; /);
+    expect(text('jer 2:1')).toBe('');
+    expect(text('jer 7:27')).toBe('');
+  });
+
+  it("stands Brenton's 17:1 ('Cursed is the man who trusts in man') at Swete's 17:5 (the sweep of Jeremiah 11 to 52), his 17:6 at 17:6", () => {
+    expect(text('jer 17:5')).toMatch(/^Cursed is the man who trusts in man, and will lean his arm of flesh upon him/);
+    expect(text('jer 17:1')).toBe('');
+    expect(text('jer 17:6')).toMatch(/^And he shall be as the wild tamarisk/);
+  });
+
+  it("stands 'and swear,' of Brenton's 4:1 and 'and of distress: it calls on destruction;' of his 4:19 at the start of Swete's 4:2 and 4:20", () => {
+    expect(text('jer 4:1')).toBe('If Israel will return to me, says the Lord, he shall return: and if he will remove his abominations out of his mouth, and fear before me,');
+    expect(text('jer 4:2')).toMatch(/^and swear, /);
+    expect(text('jer 4:19')).toMatch(/the cry of war,$/);
+    expect(text('jer 4:20')).toMatch(/^and of distress: it calls on destruction; /);
+  });
+
+  it("stands the first words of Brenton's 5:17 at the end of Swete's 5:16 and 'with pain and the scourge,' of his 6:8 at the end of Swete's 6:7", () => {
+    expect(text('jer 5:16')).toBe('They are all mighty men: and they shall devour your harvest,');
+    expect(text('jer 5:17')).toMatch(/^and your bread; /);
+    expect(text('jer 6:7')).toMatch(/continually before her\. with pain and the scourge,$/);
+    expect(text('jer 6:8')).toBe('You shall be chastened, O Jerusalem, lest my soul depart from you; lest I make you a desert land, which shall not be inhabited.');
+  });
+});

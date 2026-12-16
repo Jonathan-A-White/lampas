@@ -591,6 +591,11 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   // mw-u2w5klk.349.248: Brenton's Genesis 8:4 ('And the water continued to decrease until the tenth month.') is the first clause of Swete's 8:5 and his 8:3 holds Swete's 8:3 and, as its tail, 8:4 (the ark resting on Ararat: LXX2012_SPLITS)
   ['Gen.8:3', 'Gen.8:3-4'],
   ['Gen.8:4', 'Gen.8:5'],
+  // mw-u2w5klk.349.253: Brenton's Jeremiah 2:1 ('And he said, Thus says the Lord,') and 7:27 ('Therefore you shall speak this word to them;') are the first Greek words of Swete's 2:2 (Καὶ εἶπεν Τάδε λέγει Κύριος) and 7:28 (Καὶ ἐρεῖς αὐτοῖς τὸν λόγον τοῦτον), whose 2:1 and 7:27 have no word
+  ['Jer.2:1', 'Jer.2:2'],
+  ['Jer.7:27', 'Jer.7:28'],
+  // Brenton's Jeremiah 17:1 ('Cursed is the man who trusts in man') is Swete's 17:5 (Ἐπικατάρατος ὁ ἄνθρωπος ὃς τὴν ἐλπίδα ἔχει ἐπ᾽ ἄνθρωπον), whose 17:1-4 have no word; his next verse is numbered 17:6
+  ['Jer.17:1', 'Jer.17:5'],
   ['Gen.22:15', 'Gen.22:15-16'],
   ['Gen.22:16-23', 'Gen.22:17-24'],
   ['Gen.37:32', 'Gen.37:32-33'],
@@ -851,6 +856,12 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   // 'Assemble yourselves, that I may tell you ... in the last days.' (the end of the Greek 49:1, Συνάχθητε ... ἐπ᾽ ἐσχάτων τῶν ἡμέρων). Genesis 31:50's 'God is witness between me and you.' and all of 31:51 have no Greek in Swete: not edges.
   // mw-u2w5klk.349.248: Genesis 8:3 ends 'and the ark rested in the seventh month, on the twenty-seventh day of the month, on the mountains of Ararat.' (Swete's 8:4, καὶ ἐκάθισεν ἡ κιβωτὸς ἐν τῷ μηνὶ τῷ ἑβδόμῳ ... ἐπὶ τὰ ὄρη τὰ Ἀραράτ), and his 8:4 is the Greek 8:5's first clause (LXX2012_ROWS)
   { usfm: 'gen 8:3', tail: 'and the ark rested in the seventh month, on the twenty-seventh day of the month, on the mountains of Ararat.', greek: 'gen 8:4' },
+  // mw-u2w5klk.349.253 (Jeremiah, read against Swete's verses): 4:1 ends 'and swear,' (the Greek 4:2's καὶ ὀμόσῃ) and 4:19 ends 'and of distress: it calls on destruction;' (the Greek 4:20's καὶ ταλαιπωρίαν συντριμμὸν ἐπικαλεῖται); 5:17 begins
+  // 'and they shall devour your harvest,' (the end of the Greek 5:16, καὶ κατέδονται τὸν θερισμὸν ὑμῶν) and 6:8 holds 'with pain and the scourge,' (the end of the Greek 6:7, πόνῳ καὶ μάστιγι).
+  { usfm: 'jer 4:1', tail: 'and swear,', greek: 'jer 4:2' },
+  { usfm: 'jer 4:19', tail: 'and of distress: it calls on destruction;', greek: 'jer 4:20' },
+  { usfm: 'jer 5:17', head: 'and they shall devour your harvest,', greek: 'jer 5:16' },
+  { usfm: 'jer 6:8', mid: 'with pain and the scourge,', at: 'end', greek: 'jer 6:7' },
   { usfm: 'gen 13:11', tail: 'And Abram lived in the land of Chanaan.', greek: 'gen 13:12' },
   { usfm: 'gen 22:15', tail: 'saying, I have sworn by myself, says the Lord, because you have done this thing, and on my account have not spared your beloved son,', greek: 'gen 22:16' },
   { usfm: 'gen 23:5', tail: 'Not so, Sir,', greek: 'gen 23:6' },

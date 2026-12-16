@@ -36,19 +36,18 @@ Jer.6:6	3	Hew down	4		0.80
 Jer.6:6	4	trees, array a numerous force	-		0.80
 Jer.6:6	5	there is	-		0.80
 Jer.6:7	1	a	-		0.80
-Jer.6:7	2	wickedness cools her,	5,6		0.80
+Jer.6:7	2	her	-		0.80
 Jer.6:7	3	shall be	-		0.80
 Jer.6:7	4	as	-		0.80
 Jer.6:7	5	before	-		0.80
+Jer.6:7	6	with pain	19		0.80
+Jer.6:7	7	the	-		0.80
 Jer.6:8	1	You shall be chastened, O	0		0.80
-Jer.6:8	2	with	-		0.80
-Jer.6:8	3	and	-		0.80
-Jer.6:8	4	scourge,	-		0.80
-Jer.6:8	5	my	-		0.80
-Jer.6:8	6	depart	-		0.80
-Jer.6:8	7	a	-		0.80
-Jer.6:8	8	shall	-		0.80
-Jer.6:8	9	be	-		0.80
+Jer.6:8	2	my	-		0.80
+Jer.6:8	3	depart	3		0.80
+Jer.6:8	4	a	-		0.80
+Jer.6:8	5	shall	-		0.80
+Jer.6:8	6	be	-		0.80
 Jer.6:9	1	thus	1		0.80
 Jer.6:9	2	the	-		0.80
 Jer.6:9	3	thoroughly	-		0.80
@@ -255,8 +254,8 @@ Jer.6:6	fix	O	12		0.80
 Jer.6:7	fix	a cistern cools water,	1,2,3		0.80
 Jer.6:7	fix	as continually	17,18		0.80
 Jer.6:7	fix	before her.	14,15,16		0.80
-Jer.6:8	fix	pain	-		0.80
-Jer.6:8	fix	depart	3		0.80
+Jer.6:7	fix	her wickedness	6,7		0.80
+Jer.6:7	fix	cools her,	5		0.80
 Jer.6:9	fix	glean thoroughly	5		0.80
 Jer.6:9	fix	turn back your hands	12		0.80
 Jer.6:10	fix	is become to	20		0.80

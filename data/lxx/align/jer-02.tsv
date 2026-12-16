@@ -1,11 +1,11 @@
 ref	run	text	g	mark	confidence
-Jer.2:1	1	And he said, Thus says the Lord,	-		0.80
-Jer.2:2	1	I	-		0.80
+Jer.2:2	1	Thus	2		0.80
 Jer.2:2	2	the	-		0.80
-Jer.2:2	3	of	-		0.80
-Jer.2:2	4	the	-		0.80
-Jer.2:2	5	of	-		0.80
-Jer.2:2	6	espousals,	11		0.80
+Jer.2:2	3	I	-		0.80
+Jer.2:2	4	of your	-		0.80
+Jer.2:2	5	the	-		0.80
+Jer.2:2	6	of	-		0.80
+Jer.2:2	7	espousals,	11		0.80
 Jer.2:3	1	in following the	-		0.80
 Jer.2:3	2	One of	-		0.80
 Jer.2:3	3	says	-		0.80
@@ -291,6 +291,8 @@ Jer.2:27	ok	afflictions	28		0.80
 Jer.2:30	ok	you⌃	12		0.80
 Jer.2:35	ok	plead	13		0.80
 Jer.2:35	ok	sinned.	21		0.80
+Jer.2:2	fix	the kindness	6		0.80
+Jer.2:2	fix	of your youth,	7,8		0.80
 Jer.2:6	fix	who brought us up out of	6,7,8,9		0.80
 Jer.2:6	fix	the land	10		0.80
 Jer.2:6	fix	of Egypt,	11		0.80
