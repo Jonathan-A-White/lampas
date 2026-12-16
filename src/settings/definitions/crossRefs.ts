@@ -1,7 +1,7 @@
 // Cross-references (Settings > Reading > Cross-references, mw-fnvjof.17.428; docs/design/cross-references.md 'The setting, and the quick switch'): whether Lampas has small letters
 // where other passages bear on a phrase at all. While it is On the Reader's chips row has the 'Refs' chip (src/reader/XrefChip.tsx), which hides and shows the letters: that second value,
 // `crossRefsShown`, is kept out of the registry as Hand is (it is flipped in place, and the tutor is told the setting, not the chip). Turning the setting On always shows the letters
-// (src/settings/crossRefs.ts setCrossRefs), whatever the chip was left at. PROVISIONAL: the Governor confirms where it sits.
+// (src/settings/crossRefs.ts setCrossRefs), whatever the chip was left at.
 import { defineSetting } from '../define';
 
 export type CrossRefs = 'off' | 'on';

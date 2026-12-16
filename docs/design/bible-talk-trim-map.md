@@ -45,6 +45,7 @@ label is the value itself (`"on" (On)`) is written once. The answer schema still
 - [A third trim: the settings list (mw-gdcyf98.28)](#a-third-trim-the-settings-list-mw-gdcyf9828)
 - [A fourth trim: room for the next sentence (mw-qtu3zvz.147)](#a-fourth-trim-room-for-the-next-sentence-mw-qtu3zvz147)
 - [A fifth trim: the headroom back to 10,000 (mw-5r3p30.1254)](#a-fifth-trim-the-headroom-back-to-10000-mw-5r3p301254)
+- [A sixth trim: room for Cross-references (mw-fnvjof.17.428)](#a-sixth-trim-room-for-cross-references-mw-fnvjof17428)
 
 <!-- /toc -->
 
