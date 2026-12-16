@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { applyChoices, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
 import { deriveBook, loadInput, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
-import { parsingsOf, REFLEXIVE_PERSON, rechooseText, spellingOf } from '../../scripts/lxx/rechoose';
+import { parsingsOf, READ_KEPT, REFLEXIVE_PERSON, rechooseText, spellingOf } from '../../scripts/lxx/rechoose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -357,6 +357,56 @@ describe('lxx:rechoose reads a choice against its article (story mw-u2w5klk.855,
   });
 });
 
+describe('lxx:rechoose does not list a noun its article was never the noun\'s (story mw-u2w5klk.898, the 21 rows .855 left)', () => {
+  const parsings = (...pairs: Array<[string, string]>): Map<string, string> => new Map(pairs);
+  const sinai = [cand('Σινᾶ', 'N-DSN'), cand('Σινᾶ', 'N-GSN')];
+
+  it('leaves a noun after an article repeated from an adjective used as a noun (Num.1:1 ἐν τῇ ἐρήμῳ τῇ Σεινά: the second τῇ is the wilderness\'s)', () => {
+    const pending = pendingOf(word('Num.1:1#10', sinai));
+    const text = file('Num.1:1#10\tN-DSN\tΣινᾶ\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: parsings(['Num.1:1#9', 'T-DSF'], ['Num.1:1#8', 'A-DSF']) });
+    expect(got.text).toBe(text);
+    expect(got.disagrees).toEqual([]);
+  });
+
+  it('leaves a genitive between an article and the noun the article is of (Exo.38:22 τῆς Κόρε συναγωγῆς: the congregation is feminine, Korah is not)', () => {
+    const pending = pendingOf(word('Exo.38:22#20', [cand('Κορέ', 'N-GSM')]));
+    const text = file('Exo.38:22#20\tN-GSM\tΚορέ\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: parsings(['Exo.38:22#19', 'T-GSF'], ['Exo.38:22#21', 'N-GSF']) });
+    expect(got.text).toBe(text);
+    expect(got.disagrees).toEqual([]);
+  });
+
+  it('still lists a noun that is not in the genitive before a noun of its article\'s gender, or whose next word is another gender', () => {
+    const pending = pendingOf(word('1Ki.16:9#11', [cand('ἵππος', 'N-ASM')]), word('1Ki.16:9#21', [cand('ἵππος', 'N-GSM')]));
+    const text = file('1Ki.16:9#11\tN-ASM\tἵππος\t\t0.80\t', '1Ki.16:9#21\tN-GSM\tἵππος\t\t0.80\t');
+    const got = rechooseText(text, pending, { parsings: parsings(['1Ki.16:9#10', 'T-ASF'], ['1Ki.16:9#12', 'N-ASF'], ['1Ki.16:9#20', 'T-GSF'], ['1Ki.16:9#22', 'N-GSM']) });
+    expect(got.disagrees.map((d) => d.ref)).toEqual(['1Ki.16:9#11', '1Ki.16:9#21']);
+  });
+
+  it('keeps apart a row a person read and kept (READ_KEPT, with its reason): counted as read, not listed, and listed again when the person\'s list is empty', () => {
+    const [ref] = [...READ_KEPT.keys()];
+    expect(ref).toBeDefined();
+    const at = ref.indexOf('#');
+    const before = `${ref.slice(0, at)}#${Number(ref.slice(at + 1)) - 1}`;
+    const pending = pendingOf(word(ref, [cand('ἵππος', 'N-GSM')]));
+    const text = file(`${ref}\tN-GSM\tἵππος\t\t0.80\t`);
+    const opts = { parsings: parsings([before, 'T-GSF']) };
+    const kept = rechooseText(text, pending, opts);
+    expect(kept.text).toBe(text);
+    expect(kept.disagrees).toEqual([]);
+    expect(kept.read.map((d) => [d.ref, d.text.startsWith('N-GSM ἵππος')])).toEqual([[ref, true]]);
+    const listed = rechooseText(text, pending, { ...opts, read: new Map() });
+    expect(listed.disagrees.map((d) => d.ref)).toEqual([ref]);
+    expect(listed.read).toEqual([]);
+  });
+
+  it('gives each row it keeps a reason of its own', () => {
+    expect(READ_KEPT.size).toBeGreaterThan(0);
+    for (const [ref, why] of READ_KEPT) expect(why.length, ref).toBeGreaterThan(20);
+  });
+});
+
 describe('lxx:rechoose reads a reflexive pronoun\'s person against its lemma (story mw-u2w5klk.855, fold of .481)', () => {
   // σεαυτοῦ is of the second person, ἐμαυτοῦ of the first: Num.5:19#24 gave σεαυτοῦ the third person (F-3GSF), the listing offers F-2GSF beside it
   const pending = pendingOf(
@@ -410,9 +460,12 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
     input = await loadInput(real.rawDir);
   }, 20 * HOOK_TIMEOUT_MS);
 
-  /** per book: the rows rewritten, the rows naming another spelling, the rows naming the listing's parsing under another lemma that no person has checked, and (for data/lxx/choices) the rows a candidate that agrees with their article or person would rewrite; `dir` is data/lxx/choices (files <book>-N.tsv) or data/lxx/recheck (<book>.tsv) */
-  const countsOf = (books: readonly string[], dir: string = join('data', 'lxx', 'choices')): Record<string, [number, number, number, number]> => {
-    const counts: Record<string, [number, number, number, number]> = {};
+  /** the rows a person read and kept (READ_KEPT) that the books held */
+  const readRefs = new Set<string>();
+
+  /** per book: the rows rewritten, the rows naming another spelling, the rows naming the listing's parsing under another lemma that no person has checked, and (for data/lxx/choices) the rows a candidate that agrees with their article or person would rewrite, and the rows that disagree with their article or person where none does (story mw-u2w5klk.898: none); `dir` is data/lxx/choices (files <book>-N.tsv) or data/lxx/recheck (<book>.tsv) */
+  const countsOf = (books: readonly string[], dir: string = join('data', 'lxx', 'choices')): Record<string, [number, number, number, number, number]> => {
+    const counts: Record<string, [number, number, number, number, number]> = {};
     for (const book of books) {
       const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
       const pending = new Map(result.pending.map((w) => [w.ref, w]));
@@ -421,6 +474,7 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
       let spellings = 0;
       let others = 0;
       let agreed = 0;
+      let listed = 0;
       // the choices of the book are read against the article before them; the second pass's rows (data/lxx/recheck) are not shipped and are not
       const parsings = dir === join('data', 'lxx', 'choices') ? parsingsOf(result.derived, readChoiceDir(dir, `${book}-`).choices.values()) : undefined;
       for (const f of files) {
@@ -430,14 +484,16 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
         spellings += got.spellings.length;
         others += got.others.length;
         agreed += got.agreed.length;
+        listed += got.disagrees.length;
+        for (const r of got.read) readRefs.add(r.ref);
       }
-      counts[book] = [plain, spellings, others, agreed];
+      counts[book] = [plain, spellings, others, agreed, listed];
     }
     return counts;
   };
 
   it('counts none, under the lemma written or under another spelling of it, once the model\'s own guesses are set aside, and no row a candidate that agrees with its article or person would rewrite (mw-u2w5klk.855)', () => {
-    const none: [number, number, number, number] = [0, 0, 0, 0];
+    const none: [number, number, number, number, number] = [0, 0, 0, 0, 0];
     expect(countsOf(BOOKS)).toEqual(Object.fromEntries(BOOKS.map((b) => [b, none])));
   }, 20 * HOOK_TIMEOUT_MS);
 
@@ -448,6 +504,10 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
     const counts = countsOf(books);
     expect(Object.entries(counts).filter(([, [, , others]]) => others > 0)).toEqual([]);
     expect(Object.entries(counts).filter(([, [, , , agreed]]) => agreed > 0)).toEqual([]);
+    // every row of every book agrees with its article or person, or a person read it and kept it (mw-u2w5klk.898, the 21 rows .855 listed)
+    expect(Object.entries(counts).filter(([, [, , , , listed]]) => listed > 0)).toEqual([]);
+    // and each row a person read is still one the check would list: a list that outlives its row is named
+    expect([...readRefs].sort()).toEqual([...READ_KEPT.keys()].sort());
   }, 60 * HOOK_TIMEOUT_MS);
 
   // mw-u2w5klk.626: the second pass's rows (data/lxx/recheck/<book>.tsv) are guess rows by the same rule and were left out of the sweeps over data/lxx/choices
@@ -455,7 +515,7 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
     const dir = join('data', 'lxx', 'recheck');
     const books = [...new Set(readdirSync(dir).filter((f) => f.endsWith('.tsv')).map((f) => f.replace(/\.tsv$/, '').split('-')[0]))].sort();
     expect(books.length).toBeGreaterThan(0);
-    const none: [number, number, number, number] = [0, 0, 0, 0];
+    const none: [number, number, number, number, number] = [0, 0, 0, 0, 0];
     expect(countsOf(books, dir)).toEqual(Object.fromEntries(books.map((b) => [b, none])));
   }, 60 * HOOK_TIMEOUT_MS);
 });
