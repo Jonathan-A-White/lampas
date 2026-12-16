@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { TBESG_URL } from '../../scripts/data-build';
 import { TAGNT_FILES, tagntUrl } from '../../scripts/data/tagnt';
-import { MSB_EDITS, MSB_SHA256, TBESG_SHA256, loadPinned } from '../../scripts/data/pins';
+import { MSB_EDITS, MSB_SHA256, OPENBIBLE_XREFS_SHA256, TBESG_SHA256, loadPinned } from '../../scripts/data/pins';
 
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
 
@@ -88,5 +88,13 @@ describe('the MSB edits', () => {
       expect(e.line).toBeGreaterThan(0);
       expect(e.from).not.toBe(e.to);
     }
+  });
+});
+
+// mw-fnvjof.17.449: the design measured OpenBible's zip when it was dated 2026-12-07; the address is redated, so the design must say the pin moved and name the current one.
+describe("the cross-references design names OpenBible's current pin", () => {
+  const design = readFileSync(join(__dirname, '../../docs/design/cross-references.md'), 'utf8');
+  it('names the first 8 hex of OPENBIBLE_XREFS_SHA256', () => {
+    expect(design).toContain(OPENBIBLE_XREFS_SHA256.slice(0, 8));
   });
 });
