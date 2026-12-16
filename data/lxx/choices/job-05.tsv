@@ -595,7 +595,7 @@ Job.38:27#10	N-GSF	Χλόη	unsure	0.50	model: unsure
 Job.38:28#1	I-NSM	τίς		0.80	
 Job.38:28#5	I-NSM	τίς		0.80	
 Job.38:29#2	N-GSF	γαστήρ		0.80	
-Job.38:29#4	I-GSF	τίς	guess	0.40	guess: the model chose outside the candidates
+Job.38:29#4	I-GSF	τίς		0.80	
 Job.38:29#12	I-NSM	τίς		0.80	
 Job.38:29#13	V-RAI-3S	τίκτω		0.80	
 Job.38:30#1	R-NSF	ὅς, ἥ		0.80	

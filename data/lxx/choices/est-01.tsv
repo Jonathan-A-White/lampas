@@ -102,13 +102,13 @@ Est.1:6#2	A-DPN	βύσσινος	unsure	0.50	model: unsure
 Est.1:6#5	V-RPP-DPN	τείνω	unsure	0.50	model: unsure
 Est.1:6#10	A-DPN	πορφύρεος	unsure	0.50	model: unsure
 Est.1:6#13	A-DPM	χρύσεος		0.80	
-Est.1:6#18	A-DPM	πάρινος	guess	0.40	guess: the model chose outside the candidates
+Est.1:6#18	A-DPM	πάρινος		0.80	
 Est.1:6#20	A-DPM	λίθινος		0.80	
 Est.1:6#21	N-NPF	κλίνη		0.80	
 Est.1:6#22	A-NPF	χρύσεος		0.80	
 Est.1:6#26	A-GSN	λιθόστρωτος	unsure	0.50	model: unsure
 Est.1:6#30	A-GSM	πίννινος	guess	0.40	guess: the model answered with no candidates
-Est.1:6#32	A-GSM	πάρινος	guess	0.40	guess: the model answered with no candidates
+Est.1:6#32	A-GSM	πάρινος		0.80	
 Est.1:6#38	V-RPP-NPF	διανθίζω	unsure	0.50	model: unsure
 Est.1:6#40	N-NPN	ῥόδον	unsure	0.50	model: unsure
 Est.1:6#41	V-RPP-NPN	πάσσω	unsure	0.50	model: unsure
@@ -447,7 +447,7 @@ Est.3:13#76	T-GPM	ὁ		0.80
 Est.3:13#77	V-RPP-GPM	ὑποτάσσω		0.80	
 Est.3:13#78	A-APM	ἀκύματος		0.80	
 Est.3:13#80	A-GSN	πᾶς	unsure	0.50	model: unsure
-Est.3:13#86	A-ASF	ἥμερος	guess	0.40	guess: the model chose outside the candidates
+Est.3:13#86	A-ASF	ἥμερος		0.80	
 Est.3:13#88	A-ASF	πορευτός		0.80	
 Est.3:13#91	V-FMP-NSM	παρέχω		0.80	
 Est.3:13#92	V-ADN	ἀνανεόομαι	unsure	0.50	model: unsure
@@ -458,7 +458,7 @@ Est.3:13#108	D-NSN	οὗτος		0.80
 Est.3:13#110	N-ASN	πέρας		0.80	
 Est.3:13#111	N-DSF	σωφροσύνη		0.80	
 Est.3:13#114	V-2AAP-NSM	διαφέρω		0.80	
-Est.3:13#119	ADV	ἀπαραλλάκτως	guess	0.40	guess: the model chose outside the candidates
+Est.3:13#119	ADV	ἀπαραλλάκτως		0.80	
 Est.3:13#121	A-DSF	βέβαιος		0.80	
 Est.3:13#123	V-RPP-NSM	ἀποδείκνυμι	guess	0.40	guess: the model answered with no candidates
 Est.3:13#125	A-ASN	δεύτερος		0.80	

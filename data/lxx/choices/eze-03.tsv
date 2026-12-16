@@ -493,7 +493,7 @@ Eze.16:45#31	N-APN	τέκνον		0.80
 Eze.16:45#32	P-GPF	αὐτός		0.80	
 Eze.16:45#36	A-NSF	Χετταῖος		0.80	
 Eze.16:45#41	N-NSM	Ἀμορραῖος	unsure	0.50	model: unsure
-Eze.16:46#5	A-NSF	πρεσβύτερος	guess	0.40	guess: the model chose outside the candidates
+Eze.16:46#5	A-NSF	πρεσβύτερος		0.80	
 Eze.16:46#15	A-GPN	εὐώνυμος		0.80	
 Eze.16:46#27	A-GPN	δεξιός		0.80	
 Eze.16:46#29	N-NSF	Σόδομα	unsure	0.50	model: unsure
