@@ -433,7 +433,7 @@ Zec.14:9#19	N-NSN	ὄνομα		0.80
 Zec.14:9#20	P-GSM	αὐτός		0.80	
 Zec.14:9#21	A-NSN	εἷς		0.80	
 Zec.14:10#1	V-PAP-NSM	κυκλόω		0.80	
-Zec.14:10#9	N-GSF	Γάβε	guess	0.40	guess: the model answered with no candidates
+Zec.14:10#9	N-GSF	Γάβε		0.80	
 Zec.14:10#11	N-GSM	Ῥεμμών	unsure	0.50	model: unsure
 Zec.14:10#14	N-GSF	Ἱερουσαλήμ		0.80	
 Zec.14:10#15	N-NSF	Ῥαμᾶ		0.80	

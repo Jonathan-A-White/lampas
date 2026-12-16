@@ -31,7 +31,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.10:3#43	P-GSM	αὐτός		0.80	
 2Sa.10:4#6	N-GSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Sa.10:4#11	P-GPM	αὐτός		0.80	
-2Sa.10:4#15	N-APM	μανδύας	guess	0.40	guess: the model chose outside the candidates
+2Sa.10:4#15	N-APM	μανδύας		0.80	
 2Sa.10:4#16	P-GPM	αὐτός		0.80	
 2Sa.10:4#18	T-DSN	ὁ		0.80	
 2Sa.10:4#19	A-DSN	ἥμισυς		0.80	

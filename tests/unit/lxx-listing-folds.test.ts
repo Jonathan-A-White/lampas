@@ -220,3 +220,63 @@ describe('Δαρίου, Haggai\'s spelling of the king, is offered as the lemma 
     expect(listed('Δαρίῳ', built()).some((r) => r.startsWith(nfc('Δαρεῖος')))).toBe(false);
   });
 });
+
+// Story mw-u2w5klk.845 (a fold of .741, .811, .821, .837 and .841): the shared listing left a slot out for several common nouns. Each candidate list below is the real one of the listing before the fix
+// (npm run lxx:pending, on the Laptop, 2026-12-15); a TBESG slice of the lemmas' own rows.
+describe('the slots a common noun was owed (mw-u2w5klk.845)', () => {
+  const rows = [['μανδραγόρας', 'N-M'], ['μανδύας', 'N-M'], ['λαμπάς', 'N-F'], ['λιμός', 'N-F'], ['μαλακία', 'N-F'], ['ὀφρύς', 'N-F'], ['πρᾶξις', 'N-F']];
+  const slice = readTbesg(rows.map(([l, p], i) => row(i + 40, l, p)).join('\n'));
+  const own = { lexicon: slice, ntPos: new Map<string, Set<string>>() };
+  const owned = (form: string, candidates: WordCandidate[], context: CompleteContext = {}): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: [NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), undefined, own, context)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  // .741 Gen.30:15#15 μανδραγόρας (N-APM), 2Sa.10:4#15 μανδύας (N-APM): the rules read the lemma in the singular alone
+  const singular = (lemma: string, stem: string): WordCandidate[] => [
+    cand(lemma, 'N-NSM', 429, `rule: ${stem}- as ${stem}- (429 lemmas)`),
+    cand(lemma, 'N-GSM', 79, `rule: ${stem}- as ${stem}- (79 lemmas)`),
+    cand(lemma, 'N-VSM', 20, `rule: ${stem}- as ${stem}- (20 lemmas)`),
+  ];
+  it('lists μανδραγόρας N-APM and μανδύας N-APM, the accusative plural of a masculine whose lemma is its form (Gen.30:15#15, 2Sa.10:4#15)', () => {
+    has(owned('μανδραγόρας', singular('μανδραγόρας', 'μανδραγορασ')), 'μανδραγόρας N-APM', 'μανδραγόρας N-NSM');
+    has(owned('μανδύας', singular('μανδύας', 'μανδυασ')), 'μανδύας N-APM');
+  });
+
+  it('adds no accusative plural to a name, to a lemma of another ending than the form (λαμπάδας), or to a noun that has one already', () => {
+    expect(owned('Ἀχειμάας', [cand('Ἀχειμάας', 'N-NSM', 1, 'rule: x')], { capital: () => true }).some((r) => r.endsWith('N-APM'))).toBe(false);
+    expect(owned('λαμπάδας', [cand('λαμπάς', 'N-APF', 4, 'rule: x')])).toEqual([nfc('λαμπάς N-APF')]);
+    expect(owned('μανδύας', [...singular('μανδύας', 'μανδυασ'), cand('μανδύας', 'N-APM', 3, 'rule: x')]).filter((r) => r.endsWith('N-APM'))).toHaveLength(1);
+  });
+
+  // .811 a breathed form in -υς: the rules' lemma has no breathing (ὀφρύς is οφρύς), so the comparison with the form had to leave the breathing out
+  it('lists N-NSM and N-NSF beside the rules\' N-NSN for a form in -υς with a breathing', () => {
+    const axe = [cand('οφρύς', 'N-ASN', 233, 'rule: οφρυσ- as οφρυσ- (233 lemmas)'), cand('οφρύς', 'N-NSN', 165, 'rule: οφρυσ- as οφρυσ- (165 lemmas)')];
+    has(owned('ὀφρύς', axe), 'οφρύς N-NSM', 'οφρύς N-NSF');
+  });
+
+  // .821 Est.2:7#4 παῖς beside θρεπτή (the maiden: Morpheus has the feminine there, the listing of a form it does not read has none), Deu.22:23#4 N-NSF, 22:25#8 N-ASF, Gen.24:28#4, Rut.2:6#13
+  it('lists παῖς N-NSF and N-ASF beside the masculine, the girl (Est.2:7#4, Deu.22:25#8)', () => {
+    has(owned('παῖς', [cand('παῖς', 'N-NSM', 8, 'rule: x')]), 'παῖς N-NSM', 'παῖς N-NSF');
+    has(owned('παῖδα', [cand('παῖς', 'N-ASM', 8, 'rule: x')]), 'παῖς N-ASF');
+  });
+
+  // .837 Jer.24:10#6 λιμὸν: the rules read the feminine alone, the article τὸν before it is masculine, and the other books' λιμός rows are N-xSM
+  it('lists λιμός N-ASM beside N-ASF for λιμόν (Jer.24:10#6)', () => {
+    has(owned('λιμόν', [cand('λιμός', 'N-ASF', 1, 'rule: λιμ-ον as λιμ-ος (1 lemmas)')]), 'λιμός N-ASF', 'λιμός N-ASM');
+  });
+
+  // .841 2Ch.21:15#4, 21:19#25 μαλακίᾳ, Neh.3:15#8 κουρᾷ: a form with an iota subscript is a dative; the rules' guess of a form that is its own stem was cut to six readings and the dative left out
+  const guess = (lemma: string, stem: string): WordCandidate[] =>
+    [['N-NSM', 429], ['N-NSF', 389], ['A-NSM', 239], ['N-ASN', 233], ['N-DSF', 219], ['ADV', 190], ['N-NSN', 165], ['N-GSM', 79], ['N-ASM', 43], ['A-NSF', 40], ['N-VSF', 17], ['N-ASF', 15], ['N-GSF', 13], ['N-DSM', 11], ['N-VSN', 5]]
+      .map(([morph, support]) => cand(lemma, String(morph), Number(support), `rule: ${stem}- as ${stem}- (${support} lemmas)`));
+  it('lists μαλακία N-DSF for μαλακίᾳ (2Ch.21:15#4, 21:19#25), beside the Morpheus plural it had', () => {
+    const morpheus = [cand('μαλακία', 'N-NPF', 0, 'morpheus', { source: 'morpheus', beside: true }), cand('μαλακία', 'N-VPF', 0, 'morpheus', { source: 'morpheus', beside: true })];
+    has(owned('μαλακίᾳ', [...guess('μαλακία', 'μαλακια'), ...morpheus]), 'μαλακία N-DSF');
+    has(owned('μαλακίᾳ', guess('μαλακία', 'μαλακια')), 'μαλακία N-DSF');
+  });
+
+  it('keeps the nominative for the same letters without the subscript (μαλακία)', () => {
+    has(owned('μαλακία', guess('μαλακία', 'μαλακια')), 'μαλακία N-NSF', 'μαλακία N-ASN');
+  });
+});

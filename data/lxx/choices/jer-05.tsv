@@ -269,7 +269,7 @@ Jer.24:9#5	N-ASM	διασκορπισμός		0.80
 Jer.24:9#20	N-ASN	μῖσος		0.80	
 Jer.24:9#27	ADV	οὗ		0.80	
 Jer.24:10#5	T-ASM	ὁ		0.80	
-Jer.24:10#6	N-ASM	λιμός	guess	0.40	guess: the model chose outside the candidates
+Jer.24:10#6	N-ASM	λιμός		0.80	
 Jer.24:10#21	P-DPM	αὐτός		0.80	
 Jer.25:1#8	A-ASM	πᾶς		0.80	
 Jer.25:1#11	N-GSM	Ἰούδας		0.80	

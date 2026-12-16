@@ -25,7 +25,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 
 | Book | Words | Layer 1 | Layer 2 | Layer 2a | Layer 3 | Pending | Guesses | Breaks per 1,000 | Second pass differs | Morpheus agreed / differed / unknown | Shipped chapters | Bar |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.4% | 0.5 | 2.2% of 415 | 6 / 35 / 86 | all | SHIPPABLE |
+| Genesis (Gen) | 32,635 | 66.3% | 3.1% | 5.1% | 25.5% | 0 | 0.4% | 0.5 | 2.2% of 415 | 6 / 34 / 86 | all | SHIPPABLE |
 | Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 0.6% | 0.6 | 3.0% of 329 | 65 / 21 / 71 | all | SHIPPABLE |
 | Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.5% | 0 | 0.4% | 0.3 | 0.8% of 253 | 37 / 7 / 33 | all | SHIPPABLE |
 | Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.4% | 26.9% | 0 | 0.3% | 0.2 | 3.9% of 337 | 22 / 9 / 38 | all | SHIPPABLE |
@@ -34,7 +34,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Judges (Jdg) | 15,570 | 67.8% | 3.7% | 4.5% | 24.0% | 0 | 0.4% | 0.1 | 8.6% of 187 | 7 / 2 / 48 | all | SHIPPABLE |
 | Ruth (Rut) | 2,066 | 67.4% | 4.2% | 4.1% | 24.3% | 0 | 0.4% | 1.0 | 0.0% of 25 | 2 / 2 / 5 | all | SHIPPABLE |
 | 1 Samuel (1Sa) | 20,044 | 66.6% | 3.5% | 4.7% | 25.2% | 0 | 0.3% | 0.4 | 7.9% of 253 | 1 / 4 / 51 | all | SHIPPABLE |
-| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.2% | 0.2 | 4.1% of 219 | 1 / 4 / 24 | all | SHIPPABLE |
+| 2 Samuel (2Sa) | 17,906 | 66.9% | 3.4% | 5.2% | 24.5% | 0 | 0.2% | 0.2 | 4.1% of 219 | 1 / 4 / 23 | all | SHIPPABLE |
 | 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 25.3% | 0 | 0.3% | 0.3 | 3.5% of 259 | 3 / 2 / 47 | all | SHIPPABLE |
 | 2 Kings (2Ki) | 18,618 | 65.7% | 3.6% | 5.9% | 24.8% | 0 | 0.3% | 0.1 | 6.5% of 231 | 0 / 3 / 60 | 1, 3-25 of 25 | SHIPPABLE |
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 32.8% | 0 | 0.3% | 0.2 | 2.3% of 262 | 0 / 10 / 45 | 1-15, 17-29 of 29 | SHIPPABLE |
@@ -48,7 +48,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Ecclesiastes (Ecc) | 4,518 | 64.9% | 3.7% | 4.6% | 26.8% | 0 | 0.1% | 0.0 | 4.9% of 61 | 0 / 0 / 5 | all | SHIPPABLE |
 | Song of Solomon (Sol) | 1,994 | 60.5% | 8.9% | 4.0% | 26.6% | 0 | 0.4% | 1.0 | 3.7% of 27 | 0 / 0 / 7 | all | SHIPPABLE |
 | Isaiah (Isa) | 26,953 | 66.8% | 4.4% | 4.1% | 24.7% | 0 | 0.6% | 0.6 | 7.5% of 333 | 83 / 13 / 64 | all | SHIPPABLE |
-| Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 22.6% | 0 | 0.2% | 0.3 | 1.8% of 325 | 0 / 3 / 64 | all | SHIPPABLE |
+| Jeremiah (Jer) | 28,775 | 68.7% | 4.2% | 4.5% | 22.6% | 0 | 0.2% | 0.3 | 1.8% of 325 | 0 / 3 / 62 | all | SHIPPABLE |
 | Lamentations (Lam) | 2,463 | 62.7% | 6.5% | 2.4% | 28.4% | 0 | 0.2% | 0.0 | 2.9% of 35 | 0 / 0 / 4 | all | SHIPPABLE |
 | Ezekiel (Eze) | 29,364 | 65.2% | 4.8% | 5.2% | 24.8% | 0 | 0.2% | 0.0 | 4.4% of 365 | 0 / 1 / 57 | all | SHIPPABLE |
 | Daniel (Dan) | 10,952 | 65.3% | 4.0% | 6.9% | 23.7% | 0 | 0.3% | 0.0 | 3.1% of 130 | 10 / 2 / 24 | all | SHIPPABLE |
@@ -62,7 +62,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Habakkuk (Hab) | 1,090 | 59.9% | 6.6% | 3.7% | 29.8% | 0 | 0.4% | 1.8 | 0.0% of 16 | 0 / 1 / 3 | all | SHIPPABLE |
 | Zephaniah (Zep) | 1,223 | 66.6% | 5.0% | 5.6% | 22.8% | 0 | 0.2% | 0.0 | 0.0% of 14 | 0 / 1 / 2 | all | SHIPPABLE |
 | Haggai (Hag) | 948 | 65.7% | 3.7% | 7.5% | 23.1% | 0 | 0.1% | 0.0 | 0.0% of 11 | 0 / 0 / 1 | all | SHIPPABLE |
-| Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 24.3% | 0 | 0.2% | 0.0 | 1.7% of 60 | 0 / 0 / 8 | all | SHIPPABLE |
+| Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 24.3% | 0 | 0.1% | 0.0 | 1.7% of 60 | 0 / 0 / 7 | all | SHIPPABLE |
 | Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 24.1% | 0 | 0.4% | 0.0 | 5.9% of 17 | 0 / 0 / 6 | all | SHIPPABLE |
 
 476,129 words in 39 books; 37 SHIPPABLE, 39 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
