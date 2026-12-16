@@ -342,6 +342,19 @@ function withFormNames(words: readonly SweteWord[], outs: ReadonlyArray<DerivedW
   });
 }
 
+/**
+ * Names that a stem rule or the New Testament's own word settles on a common word or on another name, in a form no capital rule reaches (story mw-u2w5klk.349.249, a finding of .349.245): Ἀδά read as ᾍδης ('αδ-α as αδ-ησ'),
+ * Βάλλας and Βάλλαν as βάλλω, Λείας as λεῖος, Ἀγχείς as ἄγχω and Ἀνά as the preposition ἀνά; the form, with its grave an acute, and the lemma it is a name's under (Βάλλα, Λεία). A form here, written with a capital that
+ * opens no clause, which the layers settled, is offered as that name in every case of every gender beside what they settled, and left pending: the choices name it, as they do for the same names where the layers left them
+ * pending (Gen.35:21#15, Gen.29:16#10). A form is listed only when Swete writes it with a capital where it is a name, in every place it stands in Swete's text with no mark before it (the sweep of that story).
+ */
+export const MISREAD_NAMES: ReadonlyMap<string, string> = new Map(
+  [['Ἀδά', 'Ἀδά'], ['Βάλλας', 'Βάλλα'], ['Βάλλαν', 'Βάλλα'], ['Λείας', 'Λεία'], ['Ἀγχείς', 'Ἀγχείς'], ['Ἀνά', 'Ἀνά']].map(([form, lemma]) => [form.normalize('NFC'), lemma.normalize('NFC')]),
+);
+const VIA_MISREAD_NAME = 'a name Swete writes with a capital mid-clause that the layers read as another word: its own lemma, beside theirs';
+/** A form in NFC with its grave an acute, as a name's lemma is written (Ἀδὰ is Ἀδά). */
+const acuteForm = (form: string): string => form.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
+
 const VIA_CAPITAL_LEXICON = 'a capital mid-clause: a lexicon has a name spelled so, the parser reading the form in it';
 const VIA_CAPITAL_FORM = 'a capital mid-clause: the form itself as the lemma (Swete never writes it in lower case; an ending a Hebrew name has)';
 
@@ -373,6 +386,15 @@ function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<Deriv
       return { ref: out.ref, candidates: [...out.candidates, ...owedName.map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const, beside: true as const }))], notes: [...out.notes, NOTE_CAPITAL_NAME] };
     }
     if (opens) return out;
+    // a Hebrew name the layers settled on another word (story mw-u2w5klk.349.249): the name is added beside what they settled, and the word is pending for the model
+    const misread = MISREAD_NAMES.get(acuteForm(word.form));
+    if (misread && isDerived(out)) {
+      const owned = new Set(out.candidates.map((c) => `${c.lemma}|${c.morph}`));
+      const more = formNameCandidates(misread)
+        .filter((c) => !owned.has(`${c.lemma}|${c.morph}`))
+        .map((c) => ({ ...c, support: 0, share: 0, via: [VIA_MISREAD_NAME], source: 'form' as const }));
+      return { ref: out.ref, candidates: [...out.candidates, ...more], notes: [...out.notes, NOTE_CAPITAL_NAME] };
+    }
     if (isDerived(out) ? isCapital(out.lemma) : out.candidates.some((c) => isCapital(c.lemma))) return out;
     if (!out.candidates.some((c) => !c.source)) return out;
     const owned = new Set(out.candidates.map((c) => `${c.lemma}|${c.morph}`));

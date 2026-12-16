@@ -155,6 +155,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.15:10#8	N-DSF	Ἱερουσαλήμ		0.80	
 1Ki.15:10#10	N-NSN	ὄνομα		0.80	
 1Ki.15:10#13	P-GSM	αὐτός		0.80	
+1Ki.15:10#14	N-NSF	Ἀνά		0.80	
 1Ki.15:10#15	N-NSF	θυγάτηρ		0.80	
 1Ki.15:10#16	N-GSM	Ἀβεσσαλώμ		0.80	
 1Ki.15:11#3	N-NSM	Ἀσά		0.80	
@@ -167,6 +168,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.15:12#12	N-APN	ἐπιτήδευμα		0.80	
 1Ki.15:12#13	R-APN	ὅς, ἥ		0.80	
 1Ki.15:12#17	P-GSM	αὐτός		0.80	
+1Ki.15:13#3	N-ASF	Ἀνά		0.80	
 1Ki.15:13#6	P-GSM	αὐτός		0.80	
 1Ki.15:13#8	T-GSN	ὁ		0.80	
 1Ki.15:13#21	N-NSM	Ἀσά		0.80	

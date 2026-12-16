@@ -87,6 +87,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:15#6	N-NSM	Ἤρ		0.80	
 1Ch.4:15#7	N-NSM	Ἀδαί		0.80	
 1Ch.4:15#9	N-NSM	Νόομ		0.80	
+1Ch.4:15#12	N-GSM	Ἀδά		0.80	
 1Ch.4:15#13	N-NSM	Κενέζ		0.80	
 1Ch.4:16#3	P-GSM	αὐτός		0.80	
 1Ch.4:16#4	N-NSM	Γεσεήλ		0.80	
@@ -121,6 +122,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.4:19#22	N-NSM	Ἐσθαιμωνή		0.80	
 1Ch.4:19#23	N-NSM	Νωχαθεί		0.80	
 1Ch.4:20#3	N-GSM	Σεμιών		0.80	
+1Ch.4:20#6	N-NSM	Ἀνά		0.80	
 1Ch.4:20#8	N-GSM	Φανά		0.80	
 1Ch.4:20#10	N-NSM	Ἰνών		0.80	
 1Ch.4:20#13	N-GSM	Σεεί		0.80	
