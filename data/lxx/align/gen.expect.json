@@ -102,8 +102,8 @@
       ]
     },
     "4": {
-      "gaps": 1,
-      "model": 11,
+      "gaps": 0,
+      "model": 12,
       "placePairs": [
         ["4:1 I have gained @15", "read"],
         ["4:2 she again @1", "read"],
@@ -855,7 +855,7 @@
       ]
     },
     "29": {
-      "gaps": 1,
+      "gaps": 0,
       "model": 11,
       "leftovers": [
         ["29:3:again", "paired-or-added-24-29"],
@@ -866,7 +866,6 @@
         ["29:20:loving", "no-greek-24-29"],
         ["29:20:reason", "no-greek-24-29"],
         ["29:27:return", "paired-or-added-24-29"],
-        ["29:29:handmaid", ""],
         ["29:32:given", "paired-or-added-24-29"],
         ["29:32:son", "paired-or-added-24-29"],
         ["29:35:time", "paired-or-added-24-29"]
@@ -889,7 +888,6 @@
         ["29:26 younger @12", "read"],
         ["29:27 labor, @12", "read"],
         ["29:27 you labor @14", "read"],
-        ["29:29 handmaid @9", ""],
         ["29:30 Lea; @9", "read"],
         ["29:35 ceased @20", "read"]
       ]
@@ -1230,14 +1228,14 @@
         ["36:24 Jamin @14", "read"],
         ["36:24 he tended @19", "read"],
         ["36:24 wilderness, @17", "read"],
-        ["36:25 Deson—and @4", ""],
+        ["36:25 Deson—and @4", "read"],
         ["36:26 Amada, @4", "read"],
         ["36:28 Aran. @6", "read"],
         ["36:28 Hos, @4", "read"],
         ["36:29 chief @3", "read"],
         ["36:29 chief @5", "read"],
         ["36:29 chief @7", "read"],
-        ["36:29 chief @9", ""],
+        ["36:29 chief @9", "read"],
         ["36:29 chiefs @1", "read"],
         ["36:30 chief @0", "read"],
         ["36:30 chief @2", "read"],
