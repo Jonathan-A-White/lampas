@@ -20,17 +20,17 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-/** Puts the Immersive reader setting in the app's store through raw IndexedDB, as the app wrote it. */
-async function keepImmersive(page: Page, value: 'on' | 'off') {
+/** Puts a setting in the app's store through raw IndexedDB, as the app wrote it. */
+async function keepSetting(page: Page, key: string, value: string) {
   await page.evaluate(
-    (v) =>
+    ([k, v]) =>
       new Promise<void>((resolve, reject) => {
         const open = indexedDB.open('lampas');
         open.onerror = () => reject(open.error);
         open.onsuccess = () => {
           const db = open.result;
           const tx = db.transaction('settings', 'readwrite');
-          tx.objectStore('settings').put({ key: 'immersiveReader', value: v });
+          tx.objectStore('settings').put({ key: k, value: v });
           tx.oncomplete = () => {
             db.close();
             resolve();
@@ -38,7 +38,7 @@ async function keepImmersive(page: Page, value: 'on' | 'off') {
           tx.onerror = () => reject(tx.error);
         };
       }),
-    value,
+    [key, value] as const,
   );
 }
 
@@ -84,12 +84,26 @@ const SCREENS: readonly Screen[] = [
     },
   },
   {
+    name: 'Reader with the cross-references list',
+    open: async (page) => {
+      await openUnlocked(page);
+      await page.goto('/#/?b=ezr&c=3&view=english&weave=off');
+      await expect(page.locator('[data-verse="11"]')).toBeVisible();
+      await keepSetting(page, 'crossRefs', 'on');
+      await page.reload();
+      await page.locator('[data-verse="11"] [data-xref]').nth(1).click();
+      const list = page.getByRole('dialog', { name: 'Cross-references for Ezra 3:11', exact: true });
+      await expect(list.getByRole('heading', { name: 'Ezra 3:11' })).toBeVisible();
+      await expect(list.getByRole('link', { name: 'Ps 106:1' })).toBeVisible();
+    },
+  },
+  {
     name: 'Immersive reader',
     open: async (page) => {
       await openUnlocked(page);
       await page.goto('/');
       await expect(page.getByRole('heading', { name: 'Romans 8', level: 1 })).toBeVisible();
-      await keepImmersive(page, 'on');
+      await keepSetting(page, 'immersiveReader', 'on');
       await page.reload();
       await expect(page.locator('[data-reader]')).toHaveAttribute('data-immersive', 'on');
       await expect(page.locator('[data-verse="1"]')).toBeVisible();
@@ -218,6 +232,7 @@ async function violationsOn(page: Page): Promise<string[]> {
 test('the check names the main screens it covers', () => {
   expect(SCREENS.map((s) => s.name)).toEqual([
     'Reader',
+    'Reader with the cross-references list',
     'Immersive reader',
     'Quick test',
     'Read it aloud',

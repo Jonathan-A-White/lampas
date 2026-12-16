@@ -394,7 +394,11 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const xrefsShown = crossRefs.shown && xrefFiles !== null;
   // the letter he tapped, or the group the Verse view's door opens: the list's sheet is open on it (src/xrefs/XrefSheet.tsx, mw-fnvjof.17.430); the letter is filled and its phrase washed while it is (useXrefWash).
   // `names` is each group's letter as the text draws them; `fromLetter` is whether a letter was tapped (then the text is kept in sight above the sheet)
-  const [xrefOpen, setXrefOpen] = useState<{ verse: number; group: number; names: readonly string[]; fromLetter: boolean } | null>(null);
+  // (kept with the chapter and the setting it was opened under, so a chapter swipe or turning the setting Off leaves it behind)
+  const xrefPlace = `${BOOK}.${CHAPTER}.${crossRefs.on}`;
+  const [xrefKept, setXrefKept] = useState<{ place: string; verse: number; group: number; names: readonly string[]; fromLetter: boolean } | null>(null);
+  const xrefOpen = xrefKept?.place === xrefPlace ? xrefKept : null;
+  const setXrefOpen = useCallback((next: { verse: number; group: number; names: readonly string[]; fromLetter: boolean } | null) => setXrefKept(next && { ...next, place: xrefPlace }), [xrefPlace]);
   const groupsOfVerse = useCallback(
     (verse: Verse): readonly XrefGroup[] => (!xrefFiles ? [] : septuagint ? septuagintGroups(verse, (book) => xrefFiles.get(book)) : groupsOf(xrefFiles.get(BOOK), CHAPTER, verse.n)),
     [xrefFiles, septuagint, BOOK, CHAPTER],
@@ -411,10 +415,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         onOpen: (group, letters) => setXrefOpen({ verse: verse.n, group, names: letterNames(letters, groups.length), fromLetter: true }),
       };
     },
-    [xrefsShown, xrefFiles, groupsOfVerse, septuagint, xrefOpen],
+    [xrefsShown, xrefFiles, groupsOfVerse, septuagint, xrefOpen, setXrefOpen],
   );
-  // the sheet leaves with the chapter, and with the setting
-  useEffect(() => setXrefOpen(null), [BOOK, CHAPTER, crossRefs.on]);
   const numbering = useSetting(verseNumbersSetting);
   const xrefVerse = xrefOpen && chapter ? chapter.verses.find((v) => v.n === xrefOpen.verse) : undefined;
   const xrefGroups = useMemo(() => (xrefVerse ? groupsOfVerse(xrefVerse) : []), [xrefVerse, groupsOfVerse]);
@@ -426,7 +428,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     const parts = [verse?.querySelector<HTMLElement>('[data-xref][aria-pressed="true"]'), verse?.querySelector<HTMLElement>('[data-xref-wash]')];
     const floor = (window.visualViewport?.height ?? window.innerHeight) - xrefSheetHeight - 8;
     const bottom = Math.max(...parts.map((el) => (el ? (el.getClientRects()[0] ?? el.getBoundingClientRect()).bottom : -Infinity)));
-    if (Number.isFinite(bottom) && bottom > floor) mainEl.scrollTop += bottom - floor;
+    if (Number.isFinite(bottom) && bottom > floor) mainEl.scrollBy({ top: bottom - floor });
   }, [xrefOpen?.fromLetter, xrefOpen?.verse, xrefOpen?.group, xrefSheetHeight, mainEl, paging]);
   useXrefWash(mainEl);
   const variantsOf = useCallback((n: number) => variants.byVerse?.get(n), [variants]);
@@ -494,7 +496,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     const count = groups.reduce((sum, g) => sum + g.r.length, 0);
     if (count === 0) return undefined;
     return { count, onOpen: () => setXrefOpen({ verse: viewVerse.n, group: 0, names: letterNames(lettersOf(viewVerse, groups, 'english', { septuagint: septuagint || undefined }), groups.length), fromLetter: false }) };
-  }, [viewVerse, crossRefs.on, groupsOfVerse, septuagint]);
+  }, [viewVerse, crossRefs.on, groupsOfVerse, septuagint, setXrefOpen]);
   // whichever hold is going on is dropped as one: the sheet closed, or another screen asked
   // The Parsing drill's Ask the tutor opens the Talk sheet on its verse (useReaderTutor) with the question in the box, ready to send: he sends it himself; words he had typed there stay
   useState(() => {

@@ -5,7 +5,7 @@
 // passages ends with '+ <n> more', which shows the rest in place (the build's `more` says which stand behind it, public/xrefs). The sheet is at most six tenths of the screen's height and its list scrolls inside
 // it; its foot gives the credit. Close, Back, Escape, a drag down on its handle and a tap outside close it (src/ui/sheetBack.ts, src/ui/sheetDrag.ts). The Reader moves its text to keep the tapped phrase in sight
 // above the sheet, from the height the sheet reports (`onHeight`). The sheet's backdrop is clear, not dimmed, so the washed phrase stays as it reads.
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { PeekList, type PeekGroup } from '../kit/peek/PeekList';
 import { ReferenceLink } from '../markdown/ReferenceCard';
@@ -76,7 +76,9 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
   const peeks = useMemo(() => groups.map(peekOf), [groups]);
   const box = useRef<HTMLDivElement>(null);
   const tell = useRef(onHeight);
-  tell.current = onHeight;
+  useEffect(() => {
+    tell.current = onHeight;
+  });
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -100,7 +102,7 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
         aria-label={`Cross-references for ${heading}`}
         data-xref-sheet=""
         style={{ transform: drag ? `translateY(${drag}px)` : undefined }}
-        className="lp-sheet-in relative flex max-h-[60dvh] flex-col rounded-t-2xl border-t border-line bg-surface px-4 pb-[calc(0.5rem+var(--lp-bar-inset))] shadow-lg"
+        className="lp-sheet-in relative flex [--lp-panel-max:60dvh] flex-col rounded-t-2xl border-t border-line bg-surface px-4 pb-[calc(0.5rem+var(--lp-bar-inset))] shadow-lg"
       >
         <div data-testid="sheet-handle" {...handle} className="flex touch-none flex-col items-center pt-2">
           <span aria-hidden="true" className="h-1.5 w-10 rounded-full bg-line" />

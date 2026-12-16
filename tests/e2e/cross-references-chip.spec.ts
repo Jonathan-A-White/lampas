@@ -41,7 +41,7 @@ test('Revelation 3 with Variants and Cross-references On: the Refs chip stands a
 
   const row = page.getByTestId('reader-chips');
   const variants = page.getByRole('button', { name: /^Variants,/ });
-  const refs = page.getByRole('button', { name: 'Cross-references' });
+  const refs = page.getByRole('button', { name: 'Cross-references', exact: true });
   await expect(variants).toBeVisible();
   await expect(refs).toHaveAttribute('aria-pressed', 'true');
 
