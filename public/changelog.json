@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.639",
+    "date": "2026-12-16",
+    "story": "mw-fnvjof.17.428",
+    "kind": "new",
+    "text": "Settings now has a Cross-references switch, and the Reader gets a small \"Refs\" chip that will hide and show the cross-reference letters once they arrive."
+  },
+  {
+    "version": "0.7.639",
+    "date": "2026-12-16",
+    "story": "mw-fnvjof.17.427",
+    "kind": "new",
+    "text": "About and the Preface now credit the cross-references Lampas carries (CrossReferences.org's edition of the Treasury of Scripture Knowledge, ordered by OpenBible.info's votes); the letters in the text come in a later update."
+  },
+  {
     "version": "0.7.638",
     "date": "2026-12-16",
     "story": "mw-u2w5klk.878",

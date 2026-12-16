@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.639
+_2026-12-16_
+- New: Settings now has a Cross-references switch, and the Reader gets a small "Refs" chip that will hide and show the cross-reference letters once they arrive.
+- New: About and the Preface now credit the cross-references Lampas carries (CrossReferences.org's edition of the Treasury of Scripture Knowledge, ordered by OpenBible.info's votes); the letters in the text come in a later update.
+
 ## 0.7.638
 _2026-12-16_
 - Fixed: the Amalekite, Odollamite and Elamite names in the Septuagint now count as one word each instead of two spellings.
