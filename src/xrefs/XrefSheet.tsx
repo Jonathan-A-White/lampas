@@ -2,8 +2,10 @@
 // PeekList (src/kit/peek/), one open at a time, its passages as chips. A chip is a ReferenceLink, so a tap opens the reference card over the list; Back closes the card first, then the list. It is drawn by
 // the Reader for a letter that was tapped (which group is open is the Reader's state, so the filled letter and the wash follow) and by the Verse view for its door (src/xrefs/XrefDoor.tsx).
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { DialogAskTutor } from '../AskTutor';
 import { useAiAllowed } from '../gate/licenceContext';
 import { useDoorRoom } from '../tutor/doorRoom';
+import { useSheetTalk } from '../tutor/sheetTalk';
 import { createPortal } from 'react-dom';
 import type { Verse } from '../data/chapter';
 import { PeekList, type PeekGroup } from '../kit/peek/PeekList';
@@ -64,6 +66,13 @@ function Sheet({ book, chapter, verse, groups, septuagint, greek, open, onOpen, 
   // a Septuagint verse is named by the first Lampas verse it answers
   const place = (septuagint ? answeredVerses(verse)[0] : undefined) ?? { book, chapter, verse: verse.n };
   const reference = verseReference(place.book, place.chapter, place.verse, septuagint ? 'christian' : numbering);
+  // the floating ? asks about the list, in a Talk drawn inside this layer so it stands in front of it (src/tutor/door.ts)
+  const phrase = groups[open]?.p;
+  const ask = useSheetTalk({
+    name: 'Cross-references',
+    facts: [{ label: 'Verse', value: reference }, phrase ? { label: 'Phrase', value: phrase } : null],
+    suggestions: [`How do these passages bear on ${reference}?`],
+  });
   const peek = useMemo<PeekGroup<Item>[]>(() => {
     const letters = lettersOf(verse, groups, greek ? 'greek' : 'english', { septuagint });
     return groups.map((group, i) => {
@@ -130,6 +139,7 @@ function Sheet({ book, chapter, verse, groups, septuagint, greek, open, onOpen, 
           {XREF_CREDIT}
         </p>
       </div>
+      <DialogAskTutor {...ask} />
     </div>
   );
 }
