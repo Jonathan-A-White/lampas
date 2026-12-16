@@ -4,6 +4,7 @@ import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { HelpScreen } from '../../src/HelpScreen';
+import { crossRefsSetting } from '../../src/settings/definitions/crossRefs';
 import { HELP_MAX_PAGES, HELP_MAX_WORDS, HELP_PAGES, helpPageById, wordsOf } from '../../src/help';
 import { routeOf } from '../support/routes';
 import { ESSAY_ORIGINAL_NOTE, ESSAY_RELEASE, PREFACE_LINKS, PREFACE_PARAGRAPHS } from '../../src/preface';
@@ -131,6 +132,21 @@ describe('the Help screen', () => {
     window.location.hash = '#/help?page=nonsense';
     render(<HelpScreen />);
     expect(screen.getByRole('button', { name: /^The licence/ })).toBeVisible();
+  });
+});
+
+describe('Cross-references are in Help (mw-fnvjof.17.428)', () => {
+  it('the Reader page says in one sentence what the small letters are and that Settings turns them on, within its words', () => {
+    const page = helpPageById('reader');
+    const sentence = page?.body.find((text) => text.includes('Cross-references'));
+    expect(sentence).toBe('Settings, Cross-references adds small letters where other passages bear on a phrase.');
+    expect(sentence?.match(/\./g)).toHaveLength(1);
+    expect(wordsOf(page!)).toBeLessThan(HELP_MAX_WORDS);
+  });
+
+  it('the setting\'s own help says what a tap on a letter does and that the chip hides them', () => {
+    expect(crossRefsSetting.help).toContain('A tap on a letter opens its passages');
+    expect(crossRefsSetting.help).toContain('the chip hides the letters');
   });
 });
 
