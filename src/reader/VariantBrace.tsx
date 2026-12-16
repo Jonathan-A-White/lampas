@@ -2,6 +2,7 @@
 // of every witness that reads it (src/reader/variants.ts braceReadings; with another reading laid in place in the text, mw-9ji6ek0.24, the brace holds the others and the text's own under RP), in the Greek of the reading or its English as VerseText says. The brace is a label, not a button
 // (mw-9ji6ek0.15): each word of a reading is a Tap like a word of the text and opens the word popup (VerseText's onWord), and the siglum (the chip, B or NA) is the target of
 // the unit's sheet (mw-9ji6ek0.6), a 44 px square of its own that takes its own room in the line, so a finger a few pixels off still lands on it and never on a word beside it.
+// The chip has indent-0: a poetry line hangs its first row 1.5em out (text-indent, src/index.css [data-line]) and an inline-flex box inherits it, which pushed the letters out of their border (mw-9ji6ek0.47).
 import { Fragment, type KeyboardEvent } from 'react';
 import { KEY_OPEN } from './VariantKey';
 import { useOpenVariantKey } from './variantKeyContext';
@@ -94,7 +95,7 @@ export function VariantBrace({ shown, language, weaveWord, onOpen, onWord, onSay
                           open();
                         }
                       }}
-                      className={`inline-flex min-h-(--lp-tap) min-w-(--lp-tap) cursor-pointer items-center justify-center rounded align-middle ${NO_SELECT} active:bg-line`}
+                      className={`inline-flex min-h-(--lp-tap) min-w-(--lp-tap) cursor-pointer items-center justify-center rounded indent-0 align-middle ${NO_SELECT} active:bg-line`}
                     >
                       <span aria-hidden="true" className="rounded border border-accent/60 px-1 text-[0.75em] font-semibold leading-tight text-accent">
                         {c}
