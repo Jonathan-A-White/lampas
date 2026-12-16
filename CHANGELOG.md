@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.642
+_2026-12-16_
+- Fixed: A few verses of Jeremiah in the Septuagint now show their English beside the right Greek verse.
+
 ## 0.7.641
 _2026-12-16_
 - Fixed: In the Septuagint, fifteen nouns such as the cows in Genesis 18:7 now show the gender the Greek text gives them, marked as guesses.
