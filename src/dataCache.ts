@@ -40,6 +40,13 @@ export const isVersionedSermons = (url: URL): boolean =>
   /^\/(sermons|themes)\/[0-9a-z-]+\/[0-9a-z]+\.json$/.test(url.pathname) && /^[0-9a-f]{12}$/.test(url.searchParams.get('v') ?? '');
 
 /**
+ * A book's cross-references asked for by its fingerprint: /xrefs/ezr.json?v=0123456789ab (src/xrefs/load.ts xrefBookUrl, the fingerprint in public/xrefs/index.json, which is in the bundle); kept and
+ * replaced as a chapter is, so the letters work offline once the book was read with Cross-references On (mw-fnvjof.17.429). The index and a plain address are not matched.
+ */
+export const isVersionedXrefs = (url: URL): boolean =>
+  /^\/xrefs\/[0-9a-z]+\.json$/.test(url.pathname) && url.pathname !== '/xrefs/index.json' && /^[0-9a-f]{12}$/.test(url.searchParams.get('v') ?? '');
+
+/**
  * A Septuagint chapter asked for by its fingerprint: /data-lxx/gen/1.json?v=0123456789ab (src/data/lxxChapter.ts lxxChapterUrl, the fingerprint in /data-lxx/index.json); kept and replaced as a chapter is, so the
  * Reader reads it offline and a changed chapter replaces its old copy (mw-lcv9z3g.6). A plain address is not matched.
  */
@@ -53,7 +60,7 @@ export const isLxxPlainFile = (url: URL): boolean => url.pathname === '/data-lxx
 export const isAudioTimingsFile = (url: URL): boolean => url.pathname.startsWith('/data/audio/');
 
 /**
- * Answers a versioned chapter request (or a versioned ladder list, Hebrew word list or sermon book file: the same rule). A copy kept under the very address is served with no fetch. Otherwise the chapter is fetched once, kept,
+ * Answers a versioned chapter request (or a versioned ladder list, Hebrew word list, sermon book file or a book's cross-references: the same rule). A copy kept under the very address is served with no fetch. Otherwise the chapter is fetched once, kept,
  * and every other copy of the same chapter (an older fingerprint) is removed. A refusal is passed on and nothing is kept or removed; with no
  * network the older copy of the chapter is read in the new one's place, rather than nothing.
  */

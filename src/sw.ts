@@ -6,7 +6,7 @@
 import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst } from 'workbox-strategies';
-import { DATA_CACHE, dropOldDataCaches, isAudioTimingsFile, isLxxPlainFile, isVersionedChapter, isVersionedLadder, isVersionedLxxChapter, isVersionedList, isVersionedSermons, serveChapter } from './dataCache';
+import { DATA_CACHE, dropOldDataCaches, isAudioTimingsFile, isLxxPlainFile, isVersionedChapter, isVersionedLadder, isVersionedLxxChapter, isVersionedList, isVersionedSermons, isVersionedXrefs, serveChapter } from './dataCache';
 import { healPrecache, isGuardedAsset, serveAsset } from './precacheGuard';
 import { isShareRequest, receiveShare } from './share/target';
 
@@ -59,6 +59,12 @@ registerRoute(
 // A sermon index book file (/sermons/<source>/<book>.json?v=<fingerprint>, the fingerprint in public/sermons/index.json) and a theme index's (/themes/..., public/themes/index.json) are kept the same way. It is not in the precache: it is fetched on first use or by the offline copy.
 registerRoute(
   ({ url, request }) => request.method === 'GET' && isVersionedSermons(url),
+  ({ request }) => serveChapter(request, self.caches),
+);
+// A book's cross-references (/xrefs/<book>.json?v=<fingerprint>, the fingerprint in public/xrefs/index.json) are kept the same way (mw-fnvjof.17.429). Not in the precache: the Reader fetches a book's
+// file only while Settings > Reading > Cross-references is On, so a reader with it Off never pays a byte.
+registerRoute(
+  ({ url, request }) => request.method === 'GET' && isVersionedXrefs(url),
   ({ request }) => serveChapter(request, self.caches),
 );
 // A Septuagint chapter (/data-lxx/<code>/<n>.json?v=<fingerprint>) is kept the same way, so it is read offline and a changed chapter replaces its old copy (mw-lcv9z3g.6). Its index and Greek lexicon have no

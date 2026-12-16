@@ -88,3 +88,39 @@ describe('the precache', () => {
     for (const pattern of injectManifestOptions.globPatterns) expect(pattern).not.toContain('themes');
   });
 });
+
+describe('the cross-references route (mw-fnvjof.17.429)', () => {
+  const xrefsRoute = () => registered.find((r) => typeof r.match === 'function' && !(r.handler instanceof CacheFirst) && r.match(ctx('/xrefs/ezr.json?v=b5438ecba59c')));
+
+  it('takes a book’s file asked for by its fingerprint, and not an unversioned address, the index or another method', () => {
+    const route = xrefsRoute();
+    expect(route).toBeDefined();
+    expect(route?.match(ctx('/xrefs/1co.json?v=0123456789ab'))).toBe(true);
+    expect(route?.match(ctx('/xrefs/ezr.json'))).toBe(false);
+    expect(route?.match(ctx('/xrefs/index.json?v=0123456789ab'))).toBe(false);
+    expect(route?.match(ctx('/xrefs/ezr.json?v=0123456789ab', 'POST'))).toBe(false);
+  });
+
+  it('is answered by serveChapter from the data cache: a kept copy is served with no fetch', async () => {
+    const { DATA_CACHE } = await import('../../src/dataCache');
+    const kept = new Response('{"3":{}}');
+    const opened: string[] = [];
+    const cache = { match: vi.fn(async () => kept), keys: vi.fn(async () => []), put: vi.fn(), delete: vi.fn() };
+    const open = vi.fn(async (name: string) => {
+      opened.push(name);
+      return cache;
+    });
+    Object.defineProperty(window, 'caches', { configurable: true, value: { keys: async () => [], open } });
+    const fetcher = vi.spyOn(globalThis, 'fetch');
+    const handler = xrefsRoute()?.handler as (ctx: { request: Request }) => Promise<Response>;
+    const answer = await handler({ request: ctx('/xrefs/ezr.json?v=b5438ecba59c').request });
+    expect(answer).toBe(kept);
+    expect(opened).toEqual([DATA_CACHE]);
+    expect(fetcher).not.toHaveBeenCalled();
+    fetcher.mockRestore();
+  });
+
+  it('no precache pattern names xrefs: a book’s file is fetched only while Cross-references is On', () => {
+    for (const pattern of injectManifestOptions.globPatterns) expect(pattern).not.toContain('xrefs');
+  });
+});
