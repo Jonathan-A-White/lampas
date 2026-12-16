@@ -121,7 +121,7 @@ Jdg.1:19#19	N-NSM	Ῥηχάβ		0.80
 Jdg.1:19#21	P-DPM	αὐτός		0.80	
 Jdg.1:20#3	T-DSM	ὁ		0.80	
 Jdg.1:20#4	N-DSM	Χαλέβ		0.80	
-Jdg.1:20#6	N-NSM	Χεβρών	unsure	0.50	model: unsure
+Jdg.1:20#6	N-ASF	Χεβρών		0.80	
 Jdg.1:20#9	N-NSM	Μωϋσῆς, Μωσῆς		0.80	
 Jdg.1:20#15	N-APF	πόλις		0.80	
 Jdg.1:20#18	N-GSM	Ἐνάκ		0.80	
