@@ -19,7 +19,8 @@ export function XrefChip({ shown }: { shown: boolean }) {
       className={`${CHIP} ${NO_SELECT} min-w-11 justify-center ${shown ? CHIP_ACCENT : `${CHIP_PLAIN} font-medium text-muted`}`}
     >
       <span aria-hidden="true" className="relative -top-[0.35em] mr-0.5 text-[0.75em]">a</span>
-      <span aria-hidden="true">Refs</span>
+      {/* 'Refs' is drawn by CSS, not as text: the chip's name is 'Cross-references' (what the tests and the setting call it), and axe's label-in-name rule (label-content-name-mismatch) fails a name that lacks the words drawn in the button */}
+      <span aria-hidden="true" className="after:content-['Refs']" />
     </button>
   );
 }

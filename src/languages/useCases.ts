@@ -368,6 +368,7 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   'cross-references-setting': 'the Cross-references setting and the Refs chip: a switch of the shell, the same for every language (mw-fnvjof.17.428)',
   'cross-references-letters': 'the letters of cross-references: the file fetched, a tap on a letter and on a word, and the places that draw none, the same for every language; where a letter stands in the Greek and the Hebrew is tests/unit/xrefs-letters.test.ts and tests/e2e/cross-references-letters.spec.ts (mw-fnvjof.17.429)',
   'cross-references-offline': 'cross-references with no network: a book’s file kept by Keep on this phone or absent, the shell’s offline copy, the same for every language (mw-fnvjof.17.432)',
+  'cross-references-list': 'the list a tap on a letter opens: the verse’s groups, the chips that open the reference card and the Verse view’s References door, the same for every language; the numbering of a chip is tests/unit/xrefs-print.test.ts (mw-fnvjof.17.430)',
   'double-tap': 'a double tap on Next: the question screens’ mechanics',
   build: 'a real build of the app, its manifest and its worker: the shell',
   events: 'the event bus: the shell',

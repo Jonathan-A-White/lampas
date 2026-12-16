@@ -118,8 +118,8 @@ export interface VerseXrefs {
   septuagint?: boolean;
   /** the group of these that is open, whose letter is filled and whose phrase is washed; null when none of this verse's is */
   open: number | null;
-  /** a tap on a letter: the first group it opens */
-  onOpen: (group: number) => void;
+  /** a tap on a letter: the first group it opens, and the verse's letters as drawn (the list's sheet names each group by its letter, src/xrefs/letters.ts letterNames) */
+  onOpen: (group: number, letters: readonly XrefLetterAt[]) => void;
   /** the verse's number is a paragraph's raised one, whose box reaches over the verse's first words (-mx-3): a letter that stands first starts past it */
   pulled?: boolean;
 }
@@ -522,7 +522,7 @@ export function VerseText({ verse, view: chapterView, source = 'grc', woven, onL
     ? items.map((item, k): Drawn => {
         const xref = item.xref;
         if (!xref) return item;
-        return { node: <XrefLetter key={`x${xref.letter}`} letter={xref.letter} label={xref.label} open={xref === openLetter} onOpen={() => xrefs.onOpen(xref.groups[0])} first={k === firstShown ? (xrefs.pulled ? 'pulled' : 'plain') : undefined} /> };
+        return { node: <XrefLetter key={`x${xref.letter}`} letter={xref.letter} label={xref.label} open={xref === openLetter} onOpen={() => xrefs.onOpen(xref.groups[0], letters)} first={k === firstShown ? (xrefs.pulled ? 'pulled' : 'plain') : undefined} /> };
       })
     : items;
   const drawn = lines ? <PoetryLines lines={lines} items={laid} lead={lead} trail={trail} /> : <span data-text>{underRuns(laid)}</span>;

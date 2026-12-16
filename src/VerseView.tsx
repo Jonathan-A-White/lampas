@@ -36,6 +36,7 @@ import { closeVerse } from './nav/route';
 import { afterSheetEntryGone } from './ui/sheetBack';
 import { sermonPlaceOf } from './sermons/place';
 import { SermonsDoor } from './sermons/SermonsDoor';
+import { XrefDoor } from './xrefs/XrefDoor';
 import { ReadCheckPanel, type ReadHold } from './ReadCheck';
 import { sourceLanguage, type Chapter, type Verse } from './data/chapter';
 import { DiagramPane } from './diagram/DiagramPane';
@@ -119,6 +120,8 @@ export interface VerseViewProps {
   quiz: { started: boolean; onOpen: () => void };
   /** the view shows a passage lesson's range (src/approaches): the Lesson strip draws under the heading and its Check passes the lesson by reading it (src/CheckSheet.tsx) */
   lesson?: CheckLesson & { title: string };
+  /** the door 'References · N' of the Tools line (src/xrefs/XrefDoor.tsx): the verse's cross-references while Settings > Reading > Cross-references is On; absent, no door */
+  references?: { count: number; onOpen: () => void };
 }
 
 const ARROW = 'flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-2xl text-accent active:bg-line disabled:opacity-30';
@@ -163,7 +166,7 @@ const oneToolTap = (event: SyntheticEvent): void => {
 const OPENING_MOMENTS = 600 / SETTLE_MS;
 
 export function VerseView(props: VerseViewProps) {
-  const { title, book, chapter, chapterText, onLook, verse, view, immersive, text, previous, next, onClose, action: chosen, onAction, listen, checks, read, weave, wovenChapter, onRetryRead, quiz, lesson } = props;
+  const { title, book, chapter, chapterText, onLook, verse, view, immersive, text, previous, next, onClose, action: chosen, onAction, listen, checks, read, weave, wovenChapter, onRetryRead, quiz, lesson, references } = props;
   const backButton = useRef<HTMLButtonElement | null>(null);
   const [attachTools, toolsMore] = useScrollMore<HTMLDivElement>({ keep: TOOLS_WHOLE });
   // ‹ Reader is no door of the screen: leaving it is what a tap right after opening may mean, and a tap on it closes the view at once (tests/e2e/double-tap-guard.spec.ts, mw-5r3p30.446)
@@ -300,6 +303,7 @@ export function VerseView(props: VerseViewProps) {
         <InLogosDoors place={{ book, chapter, verse: lampas.n }} name={`${title}:${verse.n}`} quiet />
         <EnduringWordDoor place={{ book, chapter, verse: lampas.n }} />
         <SermonsDoor place={sermonPlace} quiet />
+        {references ? <XrefDoor count={references.count} onOpen={references.onOpen} /> : null}
         </div>
         {/* the sign that the line scrolls: the next door peeks past the edge and a fade sits on the side with more (src/ScrollMore.tsx) */}
         <ScrollFades start={toolsMore.start} end={toolsMore.end} />

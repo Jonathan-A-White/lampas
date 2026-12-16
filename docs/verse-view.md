@@ -18,7 +18,7 @@ Top to bottom, the rows of the sketch (a phone shows a code box 30 characters wi
 
 1. the header: close, the reference, the verse before and after;
 2. the verse (cut short in the sketch), big, woven as the Reader weaves it (words tappable), in a box that takes what the controls leave and scrolls;
-3. the TOOLS: quiet accent words that act on the text (`Copy`, `Share`, `Maps · 3`, `Timeline`, `Split`, then `Memorize`, `Rehearse` once memorized, `In Logos ↗`, `In another book…`, `Sermons · 22`), which wrap as a line of words does;
+3. the TOOLS: quiet accent words that act on the text (`Copy`, `Share`, `Maps · 3`, `Timeline`, `Split`, then `Memorize`, `Rehearse` once memorized, `In Logos ↗`, `In another book…`, `Sermons · 22`, and `References · 26` while Settings > Reading > Cross-references is On), which wrap as a line of words does;
 4. the ACTIONS (two rows of the sketch): three to a row (`Listen`, `Read it aloud`, `Practise`, and `Diagram` too, for one verse); the chosen one has the accent's border and a tint, never a fill;
 5. what the chosen action shows: Listen: a line; Read it aloud: the reading check; Practise: its door; Diagram: the picture;
 6. ONE control at the foot, the one thing filled in the accent: Listen's Play button, or the hold bar (Postern's) of Read it aloud.
@@ -127,6 +127,8 @@ The whole view takes no tap on a button, a link or a word for 600 ms (`OPENING_M
 ## Sermons (mw-qtu3zvz.2)
 
 After the Maps door the tools line has a quiet **Sermons · N** (`src/sermons/SermonsDoor.tsx`, 44 px): N is the number of sermons listed for the verse's chapter by the free index (`sermonsFor`, docs/sermons.md), and the button is not drawn at 0. A verse, a passage opened from a heading and the whole chapter the place line opens each carry their own place. It opens the Sermons sheet
+
+At the end of the tools line, after Sermons, a quiet **References · N** (`src/xrefs/XrefDoor.tsx`, 44 px, mw-fnvjof.17.430): N is the passages of all the verse's cross-reference groups, and the door is drawn for a single verse with some while Settings > Reading > Cross-references is On, whether the Reader's `ᵃ Refs` chip shows the letters or not (a keyboard and TalkBack have no letter to tap). It opens the list's sheet over the Verse view (`Cross-references for Ezra 3:11`, src/xrefs/XrefSheet.tsx, docs/layout/reader.md) with the first group open. With the setting Off there is no such door.
 ('Sermons for Romans 5:8', grouped On this verse and In this chapter; each row a link to the sermon where it lives). docs/sermons.md 'The door' and 'The sheet' are the detail, with the table of what the door does in each Verse view state. For a verse or a passage the sheet also has a **Themes** line under its title and, after In this chapter, **On the same theme** (mw-qtu3zvz.4, docs/sermons.md 'The themes').
 
 ## In Logos and In another book… (mw-rfjjzd.9)
