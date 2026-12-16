@@ -1,0 +1,61 @@
+ref	parsing	lemma	mark	confidence	note
+Zec.1:6#22	V-2AAI-3P	καταλαμβάνω		0.80	
+Zec.1:15#8	N-APN	ἔθνος		0.80	
+Zec.1:16#8	N-ASF	Ἱερουσαλήμ		0.80	
+Zec.1:19#10	I-NSN	τίς	unsure	0.50	model: unsure
+Zec.1:21#3	I-ASN	τίς	unsure	0.50	model: unsure
+Zec.1:21#9	D-NPN	οὗτος		0.80	
+Zec.2:1#17	A-NSN	γεωμετρικός	unsure	0.50	model: unsure
+Zec.2:2#24	T-NSN	ὁ		0.80	
+Zec.2:11#2	V-FDI-3P	καταφεύγω	unsure	0.50	model: unsure
+Zec.3:8#11	ADV	πλησίον		0.80	
+Zec.3:8#20	V-PAI-3P	εἰμί		0.80	
+Zec.3:9#23	N-NSM	παντοκράτωρ		0.80	
+Zec.4:2#5	I-ASN	τίς		0.80	
+Zec.4:12#27	V-PAP-GPM	ἐπανάγω		0.80	
+Zec.5:2#5	I-ASN	τίς		0.80	
+Zec.5:6#7	D-NSN	οὗτος	unsure	0.50	model: unsure
+Zec.5:7#3	N-NSN	τάλαντον	unsure	0.50	model: unsure
+Zec.5:9#11	N-NPF	γυνή		0.80	
+Zec.5:9#21	V-IAI-3P	ἔχω		0.80	
+Zec.5:9#23	N-GSM	ἔποψ		0.80	
+Zec.6:10#17	V-RAP-GPM	ἐπιγινώσκω		0.80	
+Zec.7:2#4	N-ASF	Βαιθήλ	unsure	0.50	model: unsure
+Zec.7:3#16	V-2RAI-3S	εἰσέρχομαι		0.80	
+Zec.8:3#25	A-NSN	ἅγιος		0.80	
+Zec.8:5#3	N-NPF	πλατεῖα		0.80	
+Zec.8:9#10	V-PAP-GPM	ἀκούω		0.80	
+Zec.8:10#41	ADV	πλησίον		0.80	
+Zec.8:12#16	N-APN	γένημα		0.80	
+Zec.8:13#14	N-NSM	οἶκος	unsure	0.50	model: unsure
+Zec.8:14#5	N-NSM	παντοκράτωρ		0.80	
+Zec.8:19#10	A-NSF	πέμπτος		0.80	
+Zec.8:20#4	N-NSM	παντοκράτωρ		0.80	
+Zec.9:1#18	T-GSM	ὁ		0.80	
+Zec.9:4#8	V-FAI-3S	πατάσσω		0.80	
+Zec.9:5#27	V-APS-3S	κατοικέω		0.80	
+Zec.9:9#4	N-GSF	Σειών		0.80	
+Zec.9:9#18	A-NSM	πραΰς		0.80	
+Zec.10:1#9	A-ASM	ὄψιμος		0.80	
+Zec.10:2#3	V-PNP-NPM	ἀποφθέγγομαι		0.80	
+Zec.10:2#16	A-APN	μάταιος	unsure	0.50	model: unsure
+Zec.10:2#28	N-NSF	ἴασις		0.80	
+Zec.11:6#29	P-GSM	αὐτός		0.80	
+Zec.11:13#20	P-GPM	αὐτός		0.80	
+Zec.11:16#21	V-RPP-ASN	συντρίβω		0.80	
+Zec.11:16#34	T-GPM	ὁ	unsure	0.50	model: unsure
+Zec.12:4#24	V-FAI-1S	διανοίγω		0.80	
+Zec.12:5#9	P-GPM	αὐτός		0.80	
+Zec.12:7#4	T-APN	ὁ		0.80	
+Zec.12:12#8	N-NSF	φυλή		0.80	
+Zec.12:13#11	F-3APF	ἑαυτοῦ		0.80	
+Zec.12:13#14	N-GSM	Συμεών		0.80	
+Zec.13:3#24	N-APN	ψεῦδος	unsure	0.50	model: unsure
+Zec.13:9#15	V-FAI-1S	δοκιμάζω		0.80	
+Zec.14:1#9	N-NPN	σκῦλον		0.80	
+Zec.14:2#3	A-APN	πᾶς		0.80	
+Zec.14:7#21	N-NSN	φῶς		0.80	
+Zec.14:8#21	A-NSN	ἥμισυς	unsure	0.50	model: unsure
+Zec.14:9#21	A-NSN	εἷς		0.80	
+Zec.14:11#5	N-NSN	ἀνάθεμα		0.80	
+Zec.14:12#42	P-GPM	αὐτός		0.80	
