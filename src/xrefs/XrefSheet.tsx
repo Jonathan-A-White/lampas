@@ -11,6 +11,7 @@ import { PeekList, type PeekGroup } from '../kit/peek/PeekList';
 import { ReferenceLink } from '../markdown/ReferenceCard';
 import { referenceUrl } from '../nav/links';
 import type { VerseNumbers } from '../settings/definitions/verseNumbers';
+import { useNoDoor } from '../tutor/door';
 import { useSheetBack } from '../ui/sheetBack';
 import { useEscapeToClose, useSheetDrag } from '../ui/sheetDrag';
 import type { XrefGroup, XrefPassage } from './load';
@@ -73,6 +74,8 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
   const { drag, handle } = useSheetDrag(onClose);
   useEscapeToClose(onClose);
   useSheetBack(onClose);
+  // the floating ? is put away while the list is up: it asks about the screen under a sheet it cannot reach, and it would stand over the chips (src/tutor/door.ts, tests/unit/door-guard.test.ts); a chip's card has its own
+  useNoDoor();
   const peeks = useMemo(() => groups.map(peekOf), [groups]);
   const box = useRef<HTMLDivElement>(null);
   const tell = useRef(onHeight);
