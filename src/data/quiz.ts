@@ -10,6 +10,7 @@ import { cardForm } from '../reader/septuagint';
 import type { LemmaLexicon } from './lexicon';
 import { meaningsOf, shareMeaning } from './meanings';
 import { shuffle, type Random } from './random';
+import { referenceName } from './books';
 
 export { mulberry32, shuffle, type Random } from './random';
 
@@ -228,7 +229,7 @@ function placesWithPreference(chapter: Chapter, word: Word, others: ReadonlySet<
         ? [{
             shown: showsOwn(word, g),
             form: v.g.slice(at - (phrase ? phrase.length - 1 : 0), at + 1).map((w) => cardForm(chapter, w)).join(' '),
-            reference: `${chapter.book} ${chapter.chapter}:${v.n}`,
+            reference: `${referenceName(chapter.book)} ${chapter.chapter}:${v.n}`,
             book: chapter.code,
             chapter: chapter.chapter,
             verse: v.n,

@@ -22,6 +22,7 @@ import { buildEnding, buildMeaning, buildParse, buildRoles, buildTapForm, needs,
 import type { Random } from '../quiz';
 import { bare, cellOptions, tableHas, teachOf, type TeachTable } from './teach';
 import { usesOf } from './uses';
+import { referenceName } from '../books';
 
 /** A book goal looks in its first chapters only: every chapter would be a request each. */
 export const MAX_CHAPTERS = 5;
@@ -128,7 +129,7 @@ function sentenceExamples(id: string, chapters: Chapter[], verse: number | undef
             word: v.g[exampleIndexOf(use)],
             chapter,
             verse: v.n,
-            reference: `${chapter.book} ${chapter.chapter}:${v.n}`,
+            reference: `${referenceName(chapter.book)} ${chapter.chapter}:${v.n}`,
             parts: verseParts(chapter, v, use.words),
             english: englishOfUse(v, use.words),
           },
@@ -338,7 +339,7 @@ export function ideaExamples(id: string, chapters: Chapter[], verse?: number, ma
       parts = ending ? endingParts(form, ending) : [{ text: form, marked: false }];
     }
     seen.add(key);
-    chosen.push({ word, chapter, verse: n, reference: `${chapter.book} ${chapter.chapter}:${n}`, parts });
+    chosen.push({ word, chapter, verse: n, reference: `${referenceName(chapter.book)} ${chapter.chapter}:${n}`, parts });
   }
   return chosen;
 }
@@ -433,7 +434,7 @@ export function pairCaseOf(id: string, chapters: Chapter[], verse?: number, sche
       const idea = LADDER.find((i) => i.pair === pair && i.parent !== 'breathings');
       if (!idea) continue;
       const score = scoreWords([form]).score;
-      if (!best || score < best.score) best = { score, found: { word, chapter, verse: n, reference: `${chapter.book} ${chapter.chapter}:${n}`, pair, sound: unit.sound, idea } };
+      if (!best || score < best.score) best = { score, found: { word, chapter, verse: n, reference: `${referenceName(chapter.book)} ${chapter.chapter}:${n}`, pair, sound: unit.sound, idea } };
     }
   }
   return best?.found;
@@ -482,7 +483,7 @@ export async function* placesOf(passage: IdeaPassage, load: ChapterLoader): Asyn
   const first = passage.chapters[0];
   if (!first) return;
   if (passage.verse !== undefined && passage.chapters.length === 1) {
-    const name = `${first.book} ${first.chapter}`;
+    const name = `${referenceName(first.book)} ${first.chapter}`;
     // its pericope runs from its heading to the verse before the next heading in the book, across chapter ends (src/data/passage.ts pericopeAt, mw-fnvjof.17.383)
     const found = await loadPericope((c) => (c === first.chapter ? Promise.resolve(first) : load(first.code, c)), first.chapter, passage.verse);
     if (found && found.pericope.parts.length > 1) {
@@ -492,7 +493,7 @@ export async function* placesOf(passage: IdeaPassage, load: ChapterLoader): Asyn
         const [lo, hi] = [part.verses[0].n, part.verses[part.verses.length - 1].n];
         return { cut: { ...whole, verses: whole.verses.filter((v) => v.n >= lo && v.n <= hi) }, whole };
       });
-      yield { title: `${first.book} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`, chapters: cuts.map((c) => c.cut), whole: cuts.map((c) => c.whole) };
+      yield { title: `${referenceName(first.book)} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`, chapters: cuts.map((c) => c.cut), whole: cuts.map((c) => c.whole) };
     } else {
       // verses before the chapter's first heading in the book's first chapter belong to no pericope: they run from verse 1 to the verse before it
       const [from, to] = found ? [found.pericope.from.verse, found.pericope.to.verse] : [1, (first.verses.find((v) => v.h)?.n ?? first.verses.length + 1) - 1];
@@ -657,5 +658,5 @@ export function tryItOn(idea: GrammarIdea, chapters: readonly Chapter[], graded:
   // each slot in turn, then what is left of the kinds for any slot that gave none
   for (const slot of slots) slot.some(ask);
   for (const kind of Object.keys(kinds)) if (questions.length < TRY_IT_QUESTIONS) ask(kind);
-  return questions.length ? { verse: found, ref: `${chapter.book} ${chapter.chapter}:${found.verse}`, questions } : null;
+  return questions.length ? { verse: found, ref: `${referenceName(chapter.book)} ${chapter.chapter}:${found.verse}`, questions } : null;
 }

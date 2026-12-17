@@ -10,6 +10,7 @@ import { formPasses, formTier } from './grammar/formLevel';
 import { hebrewSteps, termsOf } from './hebrewDrill';
 import { PARTS_OF_SPEECH, splitParse, type ParseFeature, type ParseFeatureId } from './parseCode';
 import { isPlaceOf, lemmasOf, shuffle, type Random } from './quiz';
+import { referenceName } from './books';
 
 export const DRILL_SIZE = 10;
 /** A round asks about this many learning words first, or all it has when it has fewer. */
@@ -268,7 +269,7 @@ function questionOf(chapter: Chapter, c: Candidate, random: Random): DrillQuesti
     lemma: c.word.lemma,
     ...(hebrew ? { lang: 'hbo' as const } : {}),
     form: g.t,
-    reference: `${chapter.book} ${chapter.chapter}:${verse.n}`,
+    reference: `${referenceName(chapter.book)} ${chapter.chapter}:${verse.n}`,
     book: chapter.code,
     chapter: chapter.chapter,
     verse: verse.n,

@@ -3,7 +3,7 @@
 // (the chapters of the goal, or the chapter he has open) and a random source, so a seed gives the same question twice; the placement
 // uses the same builders. Nothing here touches the store or the screen. docs/grammar.md. Every wrong choice comes from ../choices.ts, a near miss of the point
 // the question tests first (mw-i7xe0n.7): a look-alike letter, the same word's other ending, the twin with the other mark, the preposition's other case.
-import { bookOf } from '../books';
+import { bookOf, referenceName } from '../books';
 import { OPTION_COUNT, choicesOf, lookAlikesOf, pairMates } from '../choices';
 import { isGuess, wordLemma, type Chapter, type EnglishChunk, type GreekWord, type Verse } from '../chapter';
 import { buildSteps, type ParseStep } from '../drill';
@@ -93,7 +93,7 @@ interface Place {
  */
 function placesOf(passage: readonly Chapter[]): Place[] {
   return passage.flatMap((c) =>
-    c.verses.flatMap((verse) => verse.g.filter((word) => !isGuess(word)).map((word) => ({ word, verse, ref: `${c.book} ${c.chapter}:${verse.n}`, key: `${c.code}.${c.chapter}.${verse.n}` }))),
+    c.verses.flatMap((verse) => verse.g.filter((word) => !isGuess(word)).map((word) => ({ word, verse, ref: `${referenceName(c.book)} ${c.chapter}:${verse.n}`, key: `${c.code}.${c.chapter}.${verse.n}` }))),
   );
 }
 
@@ -341,7 +341,7 @@ function meaningFrom(idea: GrammarIdea, passage: readonly Chapter[], chapter: Ch
     options,
     near,
     right,
-    ref: `${chapter.book} ${chapter.chapter}:${verse.n}`,
+    ref: `${referenceName(chapter.book)} ${chapter.chapter}:${verse.n}`,
     form: marked.join(' '),
     marked,
     say: marked.join(' '),
@@ -834,7 +834,7 @@ export function buildSoundAlike(idea: GrammarIdea, random: Random, scheme: Pronu
 
 // ---- Prepositions and compound verbs (mw-86e9r1.5) ----
 
-const refText = (r: VerseRef): string => `${bookOf(r.book)?.name ?? r.book} ${r.chapter}:${r.verse}`;
+const refText = (r: VerseRef): string => `${referenceName(bookOf(r.book)?.name ?? r.book)} ${r.chapter}:${r.verse}`;
 /** The words of a meaning that carry it ('out of' has none, 'because of' has 'because'), for telling two meanings apart. */
 const meaningWords = (meaning: string): string[] => meaning.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3);
 const alike = (a: string, b: string): boolean => meaningWords(a).some((w) => meaningWords(b).includes(w));
@@ -1107,7 +1107,7 @@ function spotsOfUse(idea: GrammarIdea, passage: readonly Chapter[]): UseSpot[] {
     c.verses.flatMap((verse) =>
       usesOf(verse)
         .filter((use) => use.id === idea.id && !use.words.some((i) => isGuess(verse.g[i])))
-        .map((use): UseSpot => ({ place: { word: verse.g[use.words[0]], verse, ref: `${c.book} ${c.chapter}:${verse.n}`, key: `${c.code}.${c.chapter}.${verse.n}` }, use })),
+        .map((use): UseSpot => ({ place: { word: verse.g[use.words[0]], verse, ref: `${referenceName(c.book)} ${c.chapter}:${verse.n}`, key: `${c.code}.${c.chapter}.${verse.n}` }, use })),
     ),
   );
 }
