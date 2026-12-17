@@ -24,7 +24,7 @@ Sol.1:4#17	P-GSM	αὐτός		0.80
 Sol.1:4#18	V-AMS-1P	ἀγαλλιάω		0.80	
 Sol.1:4#23	V-FAI-1P	ἀγαπάω		0.80	
 Sol.1:4#28	N-NSF	εὐθύτης		0.80	
-Sol.1:5#1	N-NSF	μέλας		0.80	
+Sol.1:5#1	A-NSF	μέλας		0.80	
 Sol.1:5#4	A-NSF	καλός		0.80	
 Sol.1:5#5	N-VPF	θυγάτηρ		0.80	
 Sol.1:5#6	N-GSM	Ἰσραήλ		0.80	
@@ -326,7 +326,7 @@ Sol.5:11#3	N-NSN	χρυσίον		0.80
 Sol.5:11#5	N-NSN	φάζ	guess	0.40	guess: the model answered with no candidates
 Sol.5:11#6	N-NPM	βόστρυχος		0.80	
 Sol.5:11#7	P-GSM	αὐτός		0.80	
-Sol.5:11#9	N-NPM	μέλας		0.80	
+Sol.5:11#9	A-NPM	μέλας		0.80	
 Sol.5:11#11	N-NSM	κόραξ		0.80	
 Sol.5:12#2	P-GSM	αὐτός		0.80	
 Sol.5:12#6	N-APN	πλήρωμα		0.80	
