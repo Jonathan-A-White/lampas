@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.650
+_2026-12-17_
+- New: The speed sliders now go up to 2x, and David's recorded Bible plays at the English speed you set.
+
 ## 0.7.649
 _2026-12-17_
 - Fixed: a variant's small witness tag (NA) now sits inside its own box beside the other reading, instead of running into the word and leaving an empty box.
