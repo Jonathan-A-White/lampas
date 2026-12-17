@@ -24,7 +24,9 @@
 // closes, back to what was focused when it opened (what he tapped), unless he has moved on and focus is somewhere else.
 //
 // A sheet the tutor takes him away from (the Talk sheet's go to a place, mw-t3xu9a.4) leaves its entry beneath the place's and marks it (leaveSheetForTutor): the Back that comes to
-// that entry opens the sheet again, which takes the entry back, where any other stale entry is stepped over.
+// that entry opens the sheet again, which takes the entry back, where any other stale entry is stepped over. The list of cross-references does the same from a card over it (its Open,
+// mw-fnvjof.17.431, leaveSheetToReturn): the mark is on the card's entry, above the list's, so the Back that comes to it steps down to the list's entry first and opens the list there. Each
+// sheet left so is remembered until Back reaches it, so a chain of them (a list, a passage, its list, another passage) unwinds one at a time.
 //
 // A sheet that opens or closes swallows taps for the settle moment (mw-i7xe0n.26): the app-wide guard sees it come and go (src/ui/tapGuard.ts), not this.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -81,8 +83,14 @@ function settle(): void {
   }
 }
 
-/** A sheet the tutor took him away from (mw-t3xu9a.4): the depth of its entry, a mark left on that entry, and how to open the sheet again. */
-let comingBack: { token: string; depth: number; reopen: () => void } | null = null;
+/** A sheet left to be opened again (mw-t3xu9a.4, mw-fnvjof.17.431): the depth of the entry marked, the level of the sheet (its entry's depth: the marked one, or one beneath it), how to open
+ * the sheet again, and how long the sheet may take to come before the entry it was kept for is let go. */
+type Return = { depth: number; level: number; reopen: () => void; patience: number };
+/** The sheets left to be opened again, by the mark on their entries. */
+const comingBack = new Map<string, Return>();
+/** A sheet whose marked entry Back has reached, on its way down to the sheet's own entry (the entries of what was over it are stepped over first). */
+let descending: Return | null = null;
+let marks = 0;
 
 /**
  * Call it in the move that closes a sheet to take him to a place the tutor named (the Talk sheet's go), just before the address changes: the sheet's entry stays beneath the
@@ -90,25 +98,56 @@ let comingBack: { token: string; depth: number; reopen: () => void } | null = nu
  * any other stale entry, and a sheet that was not remembered, are stepped over as ever.
  */
 export function leaveSheetForTutor(reopen: () => void): void {
+  leaveSheetToReturn(reopen, depthOf());
+}
+
+/**
+ * leaveSheetForTutor for a sheet at `level` (what useSheetBack gave it) that may have sheets over it (the list of cross-references under a reference card, whose Open leaves): the entry he
+ * is on is marked, and the Back that comes to it steps down over the entries above `level` and opens the sheet again there with `reopen`, which takes its entry. `patience` is how long the
+ * sheet may take to come (a Reader that loads its chapter again before it draws the list); past it the entry is let go and the next Back steps over it.
+ */
+export function leaveSheetToReturn(reopen: () => void, level: number, patience = 500): void {
   const depth = depthOf();
-  if (depth <= 0) return;
-  const token = `${Date.now()}.${depth}`;
+  if (depth <= 0 || level <= 0) return;
+  marks += 1;
+  const token = `${Date.now()}.${depth}.${marks}`;
   window.history.replaceState({ ...(window.history.state as object | null), returnTo: token }, '', window.location.href);
-  comingBack = { token, depth, reopen };
+  comingBack.set(token, { depth, level: Math.min(level, depth), reopen, patience });
+}
+
+/** Opens the sheet left at `back.level` again: it takes the entry it had. */
+function bringBack(back: Return): void {
+  const { reopen, level } = back;
+  adopt = [level];
+  reopen();
+  // a screen that went away cannot open its sheet: the entry it was kept for is let go, and the next Back steps over it
+  setTimeout(() => {
+    if (open === 0) adopt = adopt.filter((at) => at !== level);
+  }, back.patience);
 }
 
 /** An entry of a sheet that is no longer open (Back from a page opened over it, or Forward to it): step over it. */
 function skipStale(): void {
   const depth = depthOf();
-  if (comingBack && depth === comingBack.depth && depth > open && (window.history.state as { returnTo?: string } | null)?.returnTo === comingBack.token) {
-    const { reopen } = comingBack;
-    comingBack = null;
-    adopt = [depth];
-    reopen();
-    // a screen that went away cannot open its sheet: the entry it was kept for is let go, and the next Back steps over it
-    setTimeout(() => {
-      if (open === 0) adopt = adopt.filter((level) => level !== depth);
-    }, 500);
+  if (descending) {
+    const back = descending;
+    descending = null;
+    if (depth === back.level && depth > open) {
+      bringBack(back);
+      return;
+    }
+  }
+  const token = (window.history.state as { returnTo?: string } | null)?.returnTo;
+  const back = token === undefined ? undefined : comingBack.get(token);
+  if (back && depth === back.depth && depth > open) {
+    comingBack.delete(token as string);
+    if (back.level < depth) {
+      // the entries of what was over the sheet (the card he opened from) are stepped over to the sheet's own
+      descending = back;
+      window.history.go(back.level - depth);
+      return;
+    }
+    bringBack(back);
     return;
   }
   if (depth > open && !steps.has(depth) && !steps.has(depth + 1)) window.history.back();

@@ -5,7 +5,7 @@
 // guard (src/ui/tapGuard.ts) drops the second quick tap on any other control. They are out of sight (one
 // pixel, clipped: `.reveal-on-focus` in src/index.css) until the keyboard or a screen reader's focus reaches one, and then the row shows at the top of the
 // screen: a sighted reader on a touch screen sees nothing new, and TalkBack finds them as buttons. A button that changes what it is (Leave / Start immersive
-// reading) stays the same element, so focus stays on it.
+// reading) stays the same element, so focus stays on it. While a verse left for a cross-reference is behind him, 'Back to Ezra 3:11' is the row's first: the chip '‹ Ezra 3:11' (mw-fnvjof.17.431).
 import { setImmersive } from './data/repositories';
 import { announce } from './ui/live';
 
@@ -34,7 +34,7 @@ export interface TimelineControls {
   later(): void;
 }
 
-export function ReaderControls({ immersive, away, onBars, pages, inert, split, timeline }: {
+export function ReaderControls({ immersive, away, onBars, pages, inert, split, timeline, back }: {
   immersive: boolean;
   /** the Immersive reader's bars are out of view */
   away: boolean;
@@ -48,6 +48,8 @@ export function ReaderControls({ immersive, away, onBars, pages, inert, split, t
   split?: SplitControls | null;
   /** with the timeline in the dock: the move through time */
   timeline?: TimelineControls | null;
+  /** with a verse left for a cross-reference behind him: its name ('Ezra 3:11') and the step back to it (the chip's) */
+  back?: { label: string; go(): void } | null;
 }) {
   const bars = () => {
     announce(away ? 'The bars are back' : 'The bars are away');
@@ -62,6 +64,11 @@ export function ReaderControls({ immersive, away, onBars, pages, inert, split, t
   };
   return (
     <div role="group" aria-label="Reading controls" inert={inert} data-reader-controls className="reveal-on-focus">
+      {back ? (
+        <button type="button" onClick={back.go} className={BUTTON}>
+          {`Back to ${back.label}`}
+        </button>
+      ) : null}
       {pages ? (
         <>
           <button type="button" aria-disabled={pages.page <= 1 && !pages.chapterBefore ? true : undefined} onClick={() => turn(-1)} data-repeat className={BUTTON}>

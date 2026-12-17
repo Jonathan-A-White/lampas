@@ -230,3 +230,33 @@ test('with no gesture the timeline moves through time and zooms: Earlier and Lat
   await expect.poll(stands).toBe(home);
   await shot(page, 'no-gesture-timeline');
 });
+
+test('with no gesture the way back to a verse left for a cross-reference: Back to Ezra 3:11 among the Reading controls (mw-fnvjof.17.431)', async ({ page }) => {
+  await openUnlocked(page);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Romans 8', level: 1 })).toBeVisible();
+  await keep(page, { crossRefs: 'on' });
+  await page.goto('/#/?b=ezr&c=3&view=english&weave=off');
+  await page.reload();
+  const letter = page.locator('[data-reader] [data-verse="11"] [data-xref]').filter({ hasText: /^b$/ });
+  await letter.focus();
+  await page.keyboard.press('Enter');
+  const sheet = page.getByRole('dialog', { name: 'Cross-references for Ezra 3:11' });
+  await expect(sheet).toBeVisible();
+  await sheet.locator('a[data-xref-chip="Ps 106:1"]').focus();
+  await page.keyboard.press('Enter');
+  const open = page.locator('[data-reference-card]').getByRole('button', { name: 'Open', exact: true });
+  await open.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/b=psa&c=106/);
+
+  const back = page.getByRole('group', { name: 'Reading controls' }).getByRole('button', { name: 'Back to Ezra 3:11', exact: true });
+  await back.focus();
+  // it shows while focused, as the row's other controls do
+  await expect(back).toBeInViewport();
+  const length = await page.evaluate(() => window.history.length);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/b=ezr&c=3/);
+  await expect(sheet).toBeVisible();
+  expect(await page.evaluate(() => window.history.length)).toBe(length);
+});
