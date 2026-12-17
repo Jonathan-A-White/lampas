@@ -41,6 +41,8 @@ function resetRate(el: HTMLMediaElement): void {
   el.dispatchEvent(new Event('ratechange'));
 }
 
+const ORIGINAL_SRC_SET = typeof HTMLMediaElement === 'undefined' ? undefined : Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src')?.set;
+
 export function stubAudio(): FakeAudio {
   let now: HTMLMediaElement | null = null;
   let lastPlayed: HTMLMediaElement | null = null;
@@ -99,10 +101,10 @@ export function stubAudio(): FakeAudio {
     resetRate(this);
   });
   // a new src runs the same load algorithm (load() does not run in jsdom, so the setter calls it)
-  const srcSet = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src')?.set;
-  if (srcSet) {
+  // (the original, taken once: a second stubAudio before restoreAllMocks would otherwise wrap its own mock)
+  if (ORIGINAL_SRC_SET) {
     vi.spyOn(HTMLMediaElement.prototype, 'src', 'set').mockImplementation(function (this: HTMLMediaElement, value: string) {
-      srcSet.call(this, value);
+      ORIGINAL_SRC_SET.call(this, value);
       resetRate(this);
     });
   }
