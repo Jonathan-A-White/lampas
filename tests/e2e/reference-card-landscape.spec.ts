@@ -5,7 +5,8 @@ import { openReviewFromToday, waitForDue } from './today-chip';
 
 // mw-indx1x6.73: in landscape (844x390) a drill's Example reference opened the verse card as a box about 160 px tall, so its verse was a cut half line behind the Close and
 // Play/Open rows. The card's verse text now stands at least three lines tall with the marked word wholly inside, from every drill that draws a reference (DrillReference):
-// Review's word question, Drill it, the Parsing drill and the Quick test.
+// Review's word question, Drill it, the Parsing drill and the Quick test. A verse shorter than three lines is given all its height instead (ReferenceCard's `body`), and the
+// drills draw their question at random: the check is three lines or the whole verse, whichever is less (mw-fnvjof.17.455: the Parsing drill drew Romans 8:8, two lines, and failed).
 const LANDSCAPE = { width: 844, height: 390 };
 test.use({ viewport: LANDSCAPE });
 
@@ -31,7 +32,7 @@ async function put(page: Page, store: 'settings' | 'grammarLevels', rows: object
   );
 }
 
-/** Taps the reference link `link`, then checks the card: its verse box is three lines tall at least and the marked word is wholly inside the dialog and its scroll box. Closes the card. */
+/** Taps the reference link `link`, then checks the card: its verse box is three lines tall at least (or all of a shorter verse) and the marked word is wholly inside the dialog and its scroll box. Closes the card. */
 async function expectReadableCard(page: Page, link: Locator, name: string): Promise<void> {
   const reference = (await link.innerText()).trim();
   await link.click();
@@ -43,10 +44,11 @@ async function expectReadableCard(page: Page, link: Locator, name: string): Prom
   await expect(marked).toHaveCount(1);
   const sizes = await text.evaluate((el) => {
     const scroller = el.parentElement as HTMLElement;
-    return { box: scroller.clientHeight, line: Number.parseFloat(getComputedStyle(el).lineHeight) };
+    return { whole: (el as HTMLElement).offsetHeight, box: scroller.clientHeight, line: Number.parseFloat(getComputedStyle(el).lineHeight) };
   });
   expect(sizes.line).toBeGreaterThan(0);
-  expect(sizes.box, `${name}: the verse box is ${sizes.box} px, a line is ${sizes.line} px`).toBeGreaterThanOrEqual(3 * sizes.line);
+  const least = Math.min(3 * sizes.line, sizes.whole);
+  expect(sizes.box, `${name}: the verse box is ${sizes.box} px, a line is ${sizes.line} px, the verse is ${sizes.whole} px`).toBeGreaterThanOrEqual(least);
   // the marked word lies wholly inside the dialog and inside the box that scrolls the verse
   const word = await marked.boundingBox();
   const dialog = await card.boundingBox();
@@ -124,6 +126,19 @@ test('the Parsing drill: the reference opens a verse card with its verse readabl
   const word = page.getByTestId('drill-word');
   await expect(word).toBeVisible();
   await expectReadableCard(page, page.getByTestId('drill-step').locator('xpath=preceding-sibling::p[1]').getByRole('link'), 'parsing-drill');
+});
+
+// The drill draws its question with Math.random: pinned at 0.07 the first question is Romans 8:8, a verse two lines tall, whose card is its two lines and no more.
+test('the Parsing drill: a verse shorter than three lines is shown whole, not cut', async ({ page }) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.07;
+  });
+  await inGreek(page);
+  await page.goto('/#/drill');
+  await expect(page.getByTestId('drill-word')).toBeVisible();
+  const link = page.getByTestId('drill-step').locator('xpath=preceding-sibling::p[1]').getByRole('link');
+  await expect(link).toHaveText('Romans 8:8');
+  await expectReadableCard(page, link, 'parsing-drill-short');
 });
 
 test('Drill it: the reference opens a verse card with its verse readable', async ({ page }) => {
