@@ -24,10 +24,12 @@ describe('src/kit/peek imports nothing from outside the folder', () => {
   const files = filesOf(DIR);
 
   it('has files, and a README that starts with an example over rows of a table', () => {
-    expect(files.map((f) => f.slice(DIR.length + 1))).toEqual(expect.arrayContaining(['fold.ts', 'PeekList.tsx']));
+    expect(files.map((f) => f.slice(DIR.length + 1))).toEqual(expect.arrayContaining(['fold.ts', 'PeekList.tsx', 'trail.ts', 'react.tsx']));
     const readme = readFileSync(join(DIR, 'README.md'), 'utf8');
     expect(readme).toMatch(/foldByRank/);
     expect(readme).toMatch(/PeekList/);
+    expect(readme).toMatch(/createTrail/);
+    expect(readme).toMatch(/TrailChip/);
     expect(readme).toMatch(/row/i);
   });
 
