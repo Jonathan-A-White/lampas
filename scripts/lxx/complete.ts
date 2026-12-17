@@ -88,6 +88,7 @@
 //      λιμός in the masculine and παῖς in the feminine (`SEPTUAGINT_MASCULINE`, `SEPTUAGINT_FEMININE`), and the dative of a form with an iota subscript (μαλακίᾳ), whose other cases `junkReadings` no longer lets crowd it out of the six readings kept.
 //  29. the readings nothing gives their lemma (story mw-u2w5klk.847, a fold of .639, .642 and .685; `unfoundedReadings`): a noun's or an adjective's guess of a lemma TBESG heads as something else (χοῦς A-NSM), a masculine or feminine nominative of a form that is
 //      its own stem in -ον (ἡγητέον A-NSM), and the noun in -σις read off a form accented on the ε of its -έσιν (ἀτελέσις for ἀτελέσιν) are hidden.
+//  30. an adjective Morpheus reads as a noun (story mw-u2w5klk.900; `MORPHEUS_ADJECTIVES`, in `shapeReadings`): μέλας (Zec.6:2#15 μέλανες) and τάλας are `N-` for Morpheus, which declines them in a table that holds nouns too; the A- reading is offered and the N- hidden.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -2497,6 +2498,13 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
         else if (!owned(lemma, reading)) out.push(beside(lemma, reading, VIA_NOUN_ADJECTIVE));
       }
     }
+    // an adjective Morpheus declines in a table that holds nouns too (μέλας, τάλας: story mw-u2w5klk.900, Zec.6:2#15 μέλανες N-NPM): its N- reading is the adjective's, offered as the A- reading and the noun's hidden (still a candidate for a choice that names it)
+    for (const c of [...out]) {
+      if (c.source !== 'morpheus' || c.hidden || !/^N-[NGDAV][SP][MFN]$/.test(c.morph) || !MORPHEUS_ADJECTIVES.has(c.lemma.normalize('NFC'))) continue;
+      const reading = `A-${c.morph.slice(2)}`;
+      if (!owned(c.lemma, reading)) out.push(beside(c.lemma, reading, VIA_MORPHEUS_ADJECTIVE, 'morpheus'));
+      out[out.indexOf(c)] = { ...c, hidden: true };
+    }
     // a masculine in -ίας TBESG heads as a neuter (ἐγκρυφίας, Eze.4:12#2 ἐνκρυφίαν): the masculine's readings of the form, beside the neuter's the lexicon gave (a neuter in -ας, κέρας, has a stem in -ατ- and is no -ίας)
     for (const lemma of new Set(out.filter((c) => /^N-[NGDAV]SN$/.test(c.morph) && /ιασ$/.test(bareOf(c.lemma)) && !isCapital(c.lemma)).map((c) => c.lemma))) {
       if (out.some((c) => c.lemma === lemma && /^N-..[SP]M$/.test(c.morph)) || !entriesOf(lemma).some((e) => /N-N/.test(e.pos))) continue;
@@ -2874,6 +2882,9 @@ const NOUN_ADJECTIVES: ReadonlyMap<string, 'two' | 'three'> = new Map([
   ['λοιμός', 'three'],
   ['λεπτός', 'three'],
 ].map(([lemma, kind]) => [lemma.normalize('NFC'), kind as 'two' | 'three']));
+/** The adjectives in -ας that Morpheus declines in a table of nouns (μέλας is `N-NPM` for μέλανες), TBESG heading them G:A (story mw-u2w5klk.900). By NFC lemma. */
+const MORPHEUS_ADJECTIVES: ReadonlySet<string> = new Set(['μέλας', 'τάλας'].map((l) => l.normalize('NFC')));
+export const VIA_MORPHEUS_ADJECTIVE = 'an adjective Morpheus declines in a noun\'s table: the noun\'s reading is the adjective\'s';
 /** The lemmas in -ων that are a comparative (μείζων, βελτίων, κρείσσων, ἥσσων, χείρων, ἀμείνων, ῥᾴων, πλείων), bare: the others (σώφρων, κακόφρων, ἐλεήμων) are positives. */
 const COMPARATIVE_ON = /(ιων|σσων|ττων|ζων|χειρων|αμεινων|ραων|πλεων)$/;
 /** The endings that follow a degree's mark (-τερ- of the comparative, -τατ- and -ιστ- of the superlative: σοφώτερα, ἐλάχιστα): an adjective in -ος; the comparative's feminine is in -α (σοφωτέρα), the superlative's in -η. */
