@@ -44,7 +44,7 @@ async function expectReadableCard(page: Page, link: Locator, name: string): Prom
   await expect(marked).toHaveCount(1);
   const sizes = await text.evaluate((el) => {
     const scroller = el.parentElement as HTMLElement;
-    return { whole: el.offsetHeight, box: scroller.clientHeight, line: Number.parseFloat(getComputedStyle(el).lineHeight) };
+    return { whole: (el as HTMLElement).offsetHeight, box: scroller.clientHeight, line: Number.parseFloat(getComputedStyle(el).lineHeight) };
   });
   expect(sizes.line).toBeGreaterThan(0);
   const least = Math.min(3 * sizes.line, sizes.whole);
