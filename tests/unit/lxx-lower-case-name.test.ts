@@ -1,0 +1,31 @@
+// A lower-case word Swete prints for a name (story mw-u2w5klk.932, a finding of .890): 2Ch.34:20#6 χελκείᾳ is the dative of the name Χελκείας, which Swete writes with a capital in
+// every other place (2Ki.22:12#6 Χελκείᾳ), but this once in lower case, so no rule read it: it had no candidate and its choices row stayed a guess. scripts/lxx/complete.ts
+// `fromTheForm` reads such a word as the name its capital spelling is in the book, when Swete writes that spelling with a capital somewhere (context.capitalForm), by the shape of a name in -ίας.
+import { describe, expect, it } from 'vitest';
+import { completeReadings } from '../../scripts/lxx/complete';
+import { type PendingWord } from '../../scripts/lxx/derive';
+import { readTbesg } from '../../scripts/lxx/tbesg';
+
+const nfc = (s: string): string => s.normalize('NFC');
+const parser = { lexicon: readTbesg(''), ntPos: new Map<string, Set<string>>() };
+const listed = (form: string, capitalForm: (f: string) => boolean): string[] => {
+  const word: PendingWord = { ref: '2Ch.34:20#6', candidates: [], notes: [] };
+  const got = completeReadings([word], () => nfc(form), undefined, parser, { capital: () => false, opening: () => false, lowerCase: () => true, capitalForm })[0].candidates;
+  return got.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+};
+
+describe('a lower-case word Swete prints for a name (mw-u2w5klk.932)', () => {
+  it('reads χελκείᾳ as the dative of Χελκείας when Swete writes Χελκείᾳ with a capital elsewhere', () => {
+    const got = listed('χελκείᾳ', (f) => nfc(f) === nfc('Χελκείᾳ'));
+    expect(got).toEqual(expect.arrayContaining([nfc('Χελκείας N-DSM')]));
+    expect(got.every((r) => r.startsWith('Χ'))).toBe(true);
+  });
+
+  it('offers nothing for a lower-case word whose capital Swete never writes (αἰγίας, goatskins)', () => {
+    expect(listed('αἰγίας', () => false)).toEqual([]);
+  });
+
+  it('offers nothing for a lower-case word that is not in the shape of a name in -ίας (ἔλαιον)', () => {
+    expect(listed('ἔλαιον', () => true)).toEqual([]);
+  });
+});
