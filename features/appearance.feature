@@ -2,7 +2,7 @@ Feature: Appearance and speech speed in Settings
   Settings has Theme (Phone | Light | Dark | Sepia | High contrast, default Phone: the phone's own colour scheme, followed live; Sepia is warm
   paper and dark brown text for long reading, High contrast is pure white on black with thick outlines, whatever the phone says), Text size
   (Small | Normal | Large | Largest, default Normal: the phone's own text size, 85% to 160%) and, beside the reading
-  voices, a speed for English and a speed for Greek, each from 0.5 to 1.5, each set on its own and each starting at
+  voices, a speed for English and a speed for Greek, each from 0.5 to 2, each set on its own and each starting at
   normal (1.0). The speed of a language is given to every utterance in that language. Every choice is kept in the
   settings store, told to the bus and survives a close.
 
@@ -74,6 +74,12 @@ Feature: Appearance and speech speed in Settings
     When he sets the English speed to 0.8 in Settings
     Then English is spoken at 0.8
     And a Greek speaker button still speaks at 0.6
+
+  Scenario: the English speed slider reaches 2.0× and a speed past it is held at 2 (mw-fnvjof.21)
+    Given Lampas is opened on a phone whose colour scheme is dark, with nothing saved
+    When he sets the English speed to 2 in Settings
+    Then the English speed slider's top is 2 and it shows 2.0×
+    And the English speed in Settings is 2 and the Greek speed is 1
 
   Scenario: a touch that turns into a scroll leaves a speed where it was, and a touch that lifts sets it
     Given Lampas is opened on a phone whose colour scheme is dark, with nothing saved

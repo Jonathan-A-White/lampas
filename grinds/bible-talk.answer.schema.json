@@ -2058,19 +2058,19 @@
             "type": "object",
             "additionalProperties": false,
             "required": ["key", "value"],
-            "properties": { "key": { "const": "englishRate" }, "value": { "type": "number", "minimum": 0.5, "maximum": 1.5 } }
+            "properties": { "key": { "const": "englishRate" }, "value": { "type": "number", "minimum": 0.5, "maximum": 2 } }
           },
           {
             "type": "object",
             "additionalProperties": false,
             "required": ["key", "value"],
-            "properties": { "key": { "const": "greekRate" }, "value": { "type": "number", "minimum": 0.5, "maximum": 1.5 } }
+            "properties": { "key": { "const": "greekRate" }, "value": { "type": "number", "minimum": 0.5, "maximum": 2 } }
           },
           {
             "type": "object",
             "additionalProperties": false,
             "required": ["key", "value"],
-            "properties": { "key": { "const": "hebrewRate" }, "value": { "type": "number", "minimum": 0.5, "maximum": 1.5 } }
+            "properties": { "key": { "const": "hebrewRate" }, "value": { "type": "number", "minimum": 0.5, "maximum": 2 } }
           },
           {
             "type": "object",

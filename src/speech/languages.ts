@@ -29,7 +29,7 @@ export const LANGUAGES: readonly SpeechLanguageInfo[] = [
 export type SpeechRates = Record<SettableLanguage, number>;
 
 export const RATE_MIN = 0.5;
-export const RATE_MAX = 1.5;
+export const RATE_MAX = 2;
 export const RATE_STEP = 0.1;
 export const DEFAULT_RATE = 1;
 

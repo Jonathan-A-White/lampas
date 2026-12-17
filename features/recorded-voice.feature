@@ -81,6 +81,19 @@ Feature: The recorded voice reads a chapter that has timings
     When his English speed changes to 0.8 while it plays
     Then the audio element's playback rate is 0.8
 
+  Scenario: His English speed of 1.8 is David's from the first recording on, and after the phone's voice and back (mw-fnvjof.21)
+    Given John 3 is open in English with the recorded voice chosen and his English speed is 1.8
+    When he taps "Read from the top"
+    Then the audio element's playback rate is 1.8 and it keeps its pitch
+    When he taps "Stop" on the speaking bar
+    And the Bible voice is Phone voice
+    And he reads the chapter from the top again
+    Then the phone's voice is handed verse 1
+    When he stops the phone's voice
+    And the Bible voice is Recording (David)
+    And he reads the chapter from the top once more
+    Then David plays at 1.8 again
+
   Scenario: The speaking bar holds a recorded reading: Pause, Resume from the same second, and Stop
     Given John 3 is open in English with the recorded voice chosen
     When he taps "Read from the top"

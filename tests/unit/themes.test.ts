@@ -161,14 +161,17 @@ describe('the text sizes', () => {
 });
 
 describe('the speech rates', () => {
-  it('belong to each language of the registry, 0.5 to 1.5, normal 1', () => {
+  it('belong to each language of the registry, 0.5 to 2, normal 1', () => {
     expect(LANGUAGES.map((l) => l.id)).toEqual(['english', 'greek', 'hebrew']);
-    expect([RATE_MIN, RATE_MAX, DEFAULT_RATE]).toEqual([0.5, 1.5, 1]);
+    expect([RATE_MIN, RATE_MAX, DEFAULT_RATE]).toEqual([0.5, 2, 1]);
   });
 
   it('keep a saved rate in range and 1 for nonsense', () => {
     expect(normaliseRate(0.1)).toBe(0.5);
-    expect(normaliseRate(9)).toBe(1.5);
+    expect(normaliseRate(9)).toBe(2);
+    expect(normaliseRate(2)).toBe(2);
+    expect(normaliseRate(2.5)).toBe(2);
+    expect(normaliseRate(1.8)).toBe(1.8);
     expect(normaliseRate(0.7)).toBe(0.7);
     expect(normaliseRate('0.7')).toBe(0.7);
     expect(normaliseRate('')).toBe(1);

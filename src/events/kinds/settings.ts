@@ -36,7 +36,7 @@ export type SettingsEvent =
   | { kind: 'theme-changed'; theme: Theme }
   /** the Text size he chose, as a percent of the phone's own (85 to 160) */
   | { kind: 'text-size-changed'; percent: number }
-  /** how fast each language is spoken, 0.5 to 1.5, 1 normal */
+  /** how fast each language is spoken, 0.5 to 2, 1 normal */
   | { kind: 'rates-changed'; rates: SpeechRates }
   /** the reading goal he set in Settings or asked the tutor for; `goal` is null when he cleared it */
   | { kind: 'goal-changed'; goal: Goal | null }

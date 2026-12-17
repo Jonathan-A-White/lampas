@@ -352,14 +352,39 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
+  const playsAt = async (_: unknown, rate: number) => {
+    await waitFor(() => expect(audio.playing()).toBe(recordingElement()));
+    expect(element().playbackRate).toBe(rate);
+    expect((element() as HTMLMediaElement & { preservesPitch?: boolean }).preservesPitch).toBe(true);
+  };
+
+  Scenario("His English speed of 1.8 is David's from the first recording on, and after the phone's voice and back (mw-fnvjof.21)", ({ Given, When, Then, And }) => {
+    Given('John 3 is open in English with the recorded voice chosen and his English speed is 1.8', () => open({ english: 1.8 }));
+    When('he taps {string}', tapHeader);
+    Then("the audio element's playback rate is {number} and it keeps its pitch", playsAt);
+    When('he taps "Stop" on the speaking bar', () => onBar(null, 'Stop'));
+    And('the Bible voice is Phone voice', async () => {
+      await setSetting(bibleVoiceSetting, 'phone');
+      await waitFor(() => expect(wantsRecording()).toBeNull());
+    });
+    And('he reads the chapter from the top again', () => tapHeader(null, 'Read from the top'));
+    Then("the phone's voice is handed verse 1", async () => {
+      await waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0));
+      expect(getReading()).toMatchObject({ status: 'reading', verse: 1 });
+    });
+    When("he stops the phone's voice", () => onBar(null, 'Stop'));
+    And('the Bible voice is Recording (David)', async () => {
+      await setSetting(bibleVoiceSetting, 'msb-david');
+      await waitFor(() => expect(wantsRecording()).not.toBeNull());
+    });
+    And('he reads the chapter from the top once more', () => tapHeader(null, 'Read from the top'));
+    Then('David plays at 1.8 again', () => playsAt(null, 1.8));
+  });
+
   Scenario('The recording plays at his English speed and follows a change of it', ({ Given, When, Then }) => {
     Given('John 3 is open in English with the recorded voice chosen and his English speed is 1.5', () => open({ english: 1.5 }));
     When('he taps {string}', tapHeader);
-    Then("the audio element's playback rate is 1.5 and it keeps its pitch", async () => {
-      await waitFor(() => expect(audio.playing()).toBe(recordingElement()));
-      expect(element().playbackRate).toBe(1.5);
-      expect((element() as HTMLMediaElement & { preservesPitch?: boolean }).preservesPitch).toBe(true);
-    });
+    Then("the audio element's playback rate is {number} and it keeps its pitch", playsAt);
     When('his English speed changes to 0.8 while it plays', () => {
       const rates = latest('rates-changed')?.rates;
       if (!rates) throw new Error('no rates were published');
