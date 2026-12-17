@@ -152,7 +152,8 @@ describe('settings_changes in the answer', () => {
     expect(validate(change('theme', 'dark'), schema as Schema)).toEqual([]);
     expect(validate(change('textSize', 'largest'), schema as Schema)).toEqual([]);
     expect(validate(change('greekRate', 1.5), schema as Schema)).toEqual([]);
-    for (const [key, value] of [['fontColour', 'red'], ['theme', 'purple'], ['greekRate', 2], ['greekRate', 0.1], ['greekRate', 'slow'], ['greekVoice', 'Some Voice']]) {
+    expect(validate(change('greekRate', 2), schema as Schema)).toEqual([]);
+    for (const [key, value] of [['fontColour', 'red'], ['theme', 'purple'], ['greekRate', 2.5], ['greekRate', 0.1], ['greekRate', 'slow'], ['greekVoice', 'Some Voice']]) {
       expect(validate(change(key as string, value), schema as Schema), `${key} ${String(value)}`).not.toEqual([]);
     }
     expect(validate({ ...answer, settings_changes: [{ key: 'theme', value: 'dark', extra: 1 }] }, schema as Schema)).not.toEqual([]);

@@ -304,7 +304,7 @@ export async function setTextSize(percent: number): Promise<void> {
   await db.settings.put({ key: TEXT_SIZE_KEY, value: String(normaliseTextPercent(percent)) });
 }
 
-/** How fast each language is spoken (1 is normal, 0.5 to 1.5), each saved on its own (as text, like every setting); 1 where he has not chosen. */
+/** How fast each language is spoken (1 is normal, 0.5 to 2), each saved on its own (as text, like every setting); 1 where he has not chosen. */
 export async function getSpeechRate(language: VoiceLanguage): Promise<number> {
   const row = await settingRow(RATE_KEYS[language]);
   return normaliseRate(row?.value);

@@ -2,7 +2,7 @@
 // aimed when it plays and aimed again after a pause, a seek and a change of speed; it never cuts the recording off before the end. The element is tests/support/fake-audio.ts.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ChapterTimings } from '../../src/data/audioTimings';
-import { endTimerMs, endWaitMs, fadeVolume, pauseRecording, playRecording, recordingElement, resetRecordedVoice, resumeRecording, seekToVerse, setRecordedRate, SILENT_VOLUME, stopRecording, type RecordingListener } from '../../src/speech/recordedVoice';
+import { endTimerMs, endWaitMs, fadeVolume, pauseRecording, playRecording, recordingElement, releaseRecording, resetRecordedVoice, resumeRecording, seekToVerse, setRecordedRate, SILENT_VOLUME, stopRecording, type RecordingListener } from '../../src/speech/recordedVoice';
 import { stubAudio, type FakeAudio } from '../support/fake-audio';
 
 const TIMINGS: ChapterTimings = {
@@ -68,6 +68,50 @@ describe('the wait for a span’s end', () => {
     playRecording(TIMINGS, 1, 10, listener);
     expect(element().currentTime).toBe(0);
     expect(endTimerMs()).toBeCloseTo(9_960);
+  });
+});
+
+// mw-fnvjof.21: David plays at his English speed, up to 2x, on every path: before the first recording, after a change, after the element is loaded afresh.
+describe('David plays at his English speed (mw-fnvjof.21)', () => {
+  it('1.8 told before the first recording is the element’s rate when it plays', () => {
+    setRecordedRate(1.8);
+    expect(recordingElement()).toBeNull();
+    playRecording(TIMINGS, 2, 30, listener);
+    expect(element().playbackRate).toBe(1.8);
+    expect(element().defaultPlaybackRate).toBe(1.8);
+  });
+
+  it('a change to 1.3 while it plays takes effect at once, and the stop is aimed at it', () => {
+    setRecordedRate(1.8);
+    playRecording(TIMINGS, 2, 20, listener);
+    setRecordedRate(1.3);
+    expect(element().playbackRate).toBe(1.3);
+    expect(endTimerMs()).toBeCloseTo(((10 - 0.04) / 1.3) * 1000);
+  });
+
+  it('after the element is let go of for the phone’s voice and David is chosen again it is still his speed', () => {
+    setRecordedRate(1.8);
+    playRecording(TIMINGS, 2, 30, listener);
+    releaseRecording();
+    expect(element().playbackRate).toBe(1.8); // the load that let go did not set it back to 1
+    playRecording(TIMINGS, 3, 30, listener);
+    expect(element().playbackRate).toBe(1.8);
+  });
+
+  it('a browser that sets the rate back to 1 when it loads a recording is put right at once', () => {
+    setRecordedRate(1.8);
+    playRecording(TIMINGS, 2, 30, listener);
+    element().defaultPlaybackRate = 1;
+    element().playbackRate = 1; // another load, as a browser does it
+    element().dispatchEvent(new Event('ratechange'));
+    expect(element().playbackRate).toBe(1.8);
+  });
+
+  it('2x: a verse span stops at its end (endWaitMs and aimEnd)', () => {
+    expect(endWaitMs(20, 10, 2)).toBe(5_000);
+    setRecordedRate(2);
+    playRecording(TIMINGS, 2, 20, listener);
+    expect(endTimerMs()).toBeCloseTo(4_980);
   });
 });
 
@@ -168,7 +212,7 @@ describe('a single verse stops at its end on a phone’s 250 ms timeupdate caden
     expect(audio.playing()).toBeNull();
   });
 
-  it.each([0.75, 1.5])('at his speed %s too', async (rate) => {
+  it.each([0.75, 1.5, 2])('at his speed %s too', async (rate) => {
     const at = await stopOf(3, 110, rate);
     expect(at).toBeGreaterThanOrEqual(30 - 0.05);
     expect(at).toBeLessThanOrEqual(30 + 0.05);

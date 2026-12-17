@@ -322,6 +322,8 @@ function make(): HTMLAudioElement {
   const audio = new Audio();
   audio.preload = 'auto';
   audio.preservesPitch = true;
+  audio.defaultPlaybackRate = rate; // a load sets playbackRate back to this: his speed, not 1 (mw-fnvjof.21)
+  audio.playbackRate = rate;
   audio.addEventListener('timeupdate', () => {
     if (wantPlaying) tell();
   });
@@ -343,6 +345,8 @@ function make(): HTMLAudioElement {
     aimEnd();
   });
   audio.addEventListener('ratechange', () => {
+    // A load (a new src, load()) sets the element's rate back to its default; his speed is kept in the default too, and a rate that is not his is put back
+    if (audio.playbackRate !== rate) audio.playbackRate = rate;
     readings = []; // made at the speed before
     aimEnd();
   });
@@ -377,6 +381,7 @@ function play(): void {
   unpark(el);
   wantPlaying = true;
   const mine = ++playToken;
+  el.defaultPlaybackRate = rate;
   el.playbackRate = rate;
   if (el.volume !== 1) el.volume = 1; // a stop at a span's end left it faded to silence
   // an element with no metadata yet (or not at the start asked for) sounds from second 0 until its seek lands: it is silent until the second is there
@@ -527,6 +532,7 @@ export function setRecordedRate(next: number): void {
   rate = next;
   readings = []; // made at the speed before
   if (element) {
+    element.defaultPlaybackRate = rate;
     element.playbackRate = rate;
     aimEnd();
   }

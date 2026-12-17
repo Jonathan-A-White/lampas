@@ -2,7 +2,7 @@
 // src it was asked to play and resolves, as the sound starts, and 'playing' follows it; the sound ends when the test says (end(), which fires 'ended' as a phone does) and
 // pause() stops it. Used where the app plays a bundled clip (a one-letter Greek word's sound, mw-5r3p30.347) and the recorded voice (mw-82lb97i.3): the element's
 // time moves only when the test moves it (advanceTo, which fires 'timeupdate' every quarter second of the recording as a phone does), and fail() fires 'error'. load() is
-// recorded with the src it loaded ('' when the src was taken off: the element let go of its player, mw-fnvjof.17.437).
+// recorded with the src it loaded ('' when the src was taken off: the element let go of its player, mw-fnvjof.17.437). A new src and load() set playbackRate back to defaultPlaybackRate, as a browser's load algorithm does (mw-fnvjof.21).
 // Undo with vi.restoreAllMocks().
 import { vi } from 'vitest';
 
@@ -33,6 +33,15 @@ const pathOf = (src: string): string => (src.startsWith('blob:') ? src : decodeU
 
 /** A browser fires 'timeupdate' about four times a second. */
 const TICK = 0.25;
+
+/** The load algorithm of the HTML spec sets playbackRate back to defaultPlaybackRate, and fires 'ratechange' when that changes it: a browser does it for every new src and every load(). */
+function resetRate(el: HTMLMediaElement): void {
+  if (el.playbackRate === el.defaultPlaybackRate) return;
+  el.playbackRate = el.defaultPlaybackRate;
+  el.dispatchEvent(new Event('ratechange'));
+}
+
+const ORIGINAL_SRC_SET = typeof HTMLMediaElement === 'undefined' ? undefined : Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src')?.set;
 
 export function stubAudio(): FakeAudio {
   let now: HTMLMediaElement | null = null;
@@ -89,6 +98,15 @@ export function stubAudio(): FakeAudio {
   vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(function (this: HTMLMediaElement) {
     if (now === this) now = null;
     fake.loads.push(this.getAttribute('src') ?? '');
+    resetRate(this);
   });
+  // a new src runs the same load algorithm (load() does not run in jsdom, so the setter calls it)
+  // (the original, taken once: a second stubAudio before restoreAllMocks would otherwise wrap its own mock)
+  if (ORIGINAL_SRC_SET) {
+    vi.spyOn(HTMLMediaElement.prototype, 'src', 'set').mockImplementation(function (this: HTMLMediaElement, value: string) {
+      ORIGINAL_SRC_SET.call(this, value);
+      resetRate(this);
+    });
+  }
   return fake;
 }
