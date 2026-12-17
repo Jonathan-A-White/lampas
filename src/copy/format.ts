@@ -143,11 +143,13 @@ function placeOf(unit: CopyUnit, n: number, numbering?: VerseNumbers): VersePlac
 export function copyReference(unit: CopyUnit, numbering?: VerseNumbers): string {
   const first = unit.verses[0]?.n;
   const last = lastOf(unit);
-  if (unit.kind === 'chapter' || first === undefined || last === undefined) return `${unit.book} ${unit.chapter}`;
+  // one psalm is 'Psalm 106:1', as the reference card heads it (src/xrefs/print.ts passageCard), though the book is 'Psalms' (mw-fnvjof.17.461)
+  const book = unit.book.replace(/^Psalms$/, 'Psalm');
+  if (unit.kind === 'chapter' || first === undefined || last === undefined) return `${book} ${unit.chapter}`;
   const from = placeOf(unit, first, numbering);
   const to = placeOf(unit, last, numbering);
-  if (from.chapter !== to.chapter) return `${unit.book} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`;
-  return `${unit.book} ${from.chapter}:${from.verse === to.verse ? from.verse : `${from.verse}-${to.verse}`}`;
+  if (from.chapter !== to.chapter) return `${book} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`;
+  return `${book} ${from.chapter}:${from.verse === to.verse ? from.verse : `${from.verse}-${to.verse}`}`;
 }
 
 /** The https link of the unit, as Copy link gave it before this setting. */
@@ -172,7 +174,7 @@ function paragraph(unit: CopyUnit, numbers: OnOffChoice, numbering?: VerseNumber
     .trim();
 }
 
-/** The reference as Copy writes it: 'Colossians 3:1 (MSB)'; of the Septuagint 'Psalms 23:1 (Septuagint: Swete's Greek, Brenton's English; Greek 22:1)'. */
+/** The reference as Copy writes it: 'Colossians 3:1 (MSB)'; of the Septuagint 'Psalm 23:1 (Septuagint: Swete's Greek, Brenton's English; Greek 22:1)'. */
 export const copyReferenceLine = (unit: CopyUnit, numbering?: VerseNumbers): string =>
   `${copyReference(unit, numbering)} (${unit.septuagint ? `${SEPTUAGINT_EDITION}${unit.septuagint.greek ? `; ${unit.septuagint.greek}` : ''}` : TRANSLATION})`;
 

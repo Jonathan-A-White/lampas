@@ -255,7 +255,7 @@ Feature: The Reader reads an Old Testament book in the Septuagint
     When he opens the Verse view of verse 1
     Then the Verse view is headed "Psalms 23:1 (22:1)"
     And the Verse view shows the Greek "Ψαλμὸς"
-    And Copy puts "Psalms 23:1 (Septuagint: Swete's Greek, Brenton's English; Greek 22:1)" after the verse
+    And Copy puts "Psalm 23:1 (Septuagint: Swete's Greek, Brenton's English; Greek 22:1)" after the verse
 
   @uc-septuagint @greek
   Scenario: The Verse view of Psalms 10 names the verse as Lampas does, though Greek 9 numbers it 22

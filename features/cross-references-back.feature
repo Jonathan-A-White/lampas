@@ -43,9 +43,9 @@ Feature: Open from the list goes to the passage, and Back comes home to the list
     And he opens "Ps 106:1" from its card
     And he taps the letter "a" of verse 1
     And he opens the first passage of group "a" from its card
-    Then the first chip of the row reads "‹ Psalms 106:1", named "Back to Psalms 106:1"
-    When he taps the chip "Back to Psalms 106:1"
-    Then the Reader shows "Psalms 106" with the dialog "Cross-references for Psalms 106:1" open on group "a"
+    Then the first chip of the row reads "‹ Psalm 106:1", named "Back to Psalm 106:1"
+    When he taps the chip "Back to Psalm 106:1"
+    Then the Reader shows "Psalms 106" with the dialog "Cross-references for Psalm 106:1" open on group "a"
     When he taps the next chip "Back to Ezra 3:11"
     Then he is home on "Ezra 3" with the dialog "Cross-references for Ezra 3:11" open on group "b"
     And there is no chip "Back to Ezra 3:11"
