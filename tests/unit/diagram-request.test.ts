@@ -125,17 +125,17 @@ describe('the reference of a Septuagint chapter (mw-u2w5klk.309)', () => {
   const greek22: Chapter = { ...col3, code: 'psa', book: 'Psalms', chapter: 22, edition: 'swete', verses: [{ n: 1, ref: ref(23, 1), g: [word], e: [{ t: 'The Lord', g: [0] }] }, { n: 2, ref: ref(23, 2), g: [word], e: [{ t: 'The Lord', g: [0] }] }] };
   const greek9: Chapter = { ...greek22, chapter: 9, verses: [{ n: 22, ref: ref(10, 1), g: [word], e: [{ t: 'The Lord', g: [0] }] }, { n: 23, ref: ref(10, 2), g: [word], e: [{ t: 'The Lord', g: [0] }] }] };
 
-  it('names a verse of Greek Psalm 22 by Lampas\'s chapter: Psalms 23:1', () => {
-    expect(diagramReference(greek22, [greek22.verses[0]])).toBe('Psalms 23:1');
-    expect(buildDiagramRequest(greek22, [greek22.verses[0]], 'greek').request.ref).toBe('Psalms 23:1');
+  it('names a verse of Greek Psalm 22 by Lampas\'s chapter: Psalm 23:1', () => {
+    expect(diagramReference(greek22, [greek22.verses[0]])).toBe('Psalm 23:1');
+    expect(buildDiagramRequest(greek22, [greek22.verses[0]], 'greek').request.ref).toBe('Psalm 23:1');
   });
 
-  it('names a passage by Lampas\'s verses too: Psalms 23:1-2', () => {
-    expect(diagramReference(greek22, [{ ...greek22.verses[0], to: 2 }])).toBe('Psalms 23:1-2');
+  it('names a passage by Lampas\'s verses too: Psalm 23:1-2', () => {
+    expect(diagramReference(greek22, [{ ...greek22.verses[0], to: 2 }])).toBe('Psalm 23:1-2');
   });
 
-  it('names Greek 9:22 as Psalms 10:1', () => {
-    expect(diagramReference(greek9, [greek9.verses[0]])).toBe('Psalms 10:1');
+  it('names Greek 9:22 as Psalm 10:1', () => {
+    expect(diagramReference(greek9, [greek9.verses[0]])).toBe('Psalm 10:1');
   });
 
   it('keeps a New Testament chapter\'s reference as it was', () => {

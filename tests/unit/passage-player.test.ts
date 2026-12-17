@@ -394,10 +394,10 @@ describe('a reference to a Septuagint chapter (the Septuagint On, Psalms 10, whi
     await db.settings.put({ key: 'septuagint', value: 'on' });
     await db.settings.put({ key: 'hebrewInterest', value: '5' });
     await setReaderView('greek');
-    playPassages([{ heading: 'Psalms 10:1-2', held: { book: 'psa', chapter: 10, first: 1, last: 2 } }]);
+    playPassages([{ heading: 'Psalm 10:1-2', held: { book: 'psa', chapter: 10, first: 1, last: 2 } }]);
     await listenToTheEnd();
     const said = synth.spoken.map((s) => flat(s.text));
-    expect(said[0]).toBe(say('Psalms 10:1-2'));
+    expect(said[0]).toBe(say('Psalm 10:1-2'));
     const verses = synth.spoken.slice(1);
     expect(verses.length).toBeGreaterThan(0);
     expect(verses.every((s) => s.lang === 'el-GR')).toBe(true);
@@ -412,26 +412,26 @@ describe('a reference to a Septuagint chapter (the Septuagint On, Psalms 10, whi
     await db.settings.put({ key: 'septuagint', value: 'on' });
     await db.settings.put({ key: 'hebrewInterest', value: '5' });
     await setReaderView('greek');
-    const ref: PassageRef = { heading: 'Psalms 10:1-2', held: { book: 'psa', chapter: 10, first: 1, last: 2 } };
+    const ref: PassageRef = { heading: 'Psalm 10:1-2', held: { book: 'psa', chapter: 10, first: 1, last: 2 } };
     const key = refKey(ref.heading);
     playPassages([ref], { place: key });
     // the heading is read first (verse 0), then the verses: each is a line or two, finished one utterance at a time
     await vi.waitFor(() => expect(synth.speaking).toBe(true), { timeout });
     synth.finish();
     await vi.waitFor(() => expect(getPlace(key)?.verse).toBe(22), { timeout });
-    expect(getPlace(key)?.label).toBe('Psalms 10:1');
+    expect(getPlace(key)?.label).toBe('Psalm 10:1');
     while (getPlace(key)?.verse === 22) {
       synth.finish();
       await afterTurns();
     }
     await vi.waitFor(() => expect(getPlace(key)?.verse).toBe(23), { timeout });
-    expect(getPlace(key)?.label).toBe('Psalms 10:2');
+    expect(getPlace(key)?.label).toBe('Psalm 10:2');
     stopPassage();
     stopReading();
     synth.spoken.length = 0;
     playPassages([ref], { place: key, verse: getPlace(key)?.verse });
     await vi.waitFor(() => expect(getPlace(key)?.verse).toBe(23), { timeout });
-    expect(getPlace(key)?.label).toBe('Psalms 10:2');
+    expect(getPlace(key)?.label).toBe('Psalm 10:2');
     await vi.waitFor(() => expect(synth.spoken.length).toBeGreaterThan(0), { timeout });
     expect(synth.spoken.map((s) => flat(s.text)).join(' ')).not.toContain('Ἵνα');
   });
