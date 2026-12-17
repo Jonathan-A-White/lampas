@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.655",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.461",
+    "kind": "fixed",
+    "text": "A single psalm is now named \"Psalm 106:1\", not \"Psalms 106:1\", in the cross-references list heading, the Back chip, and what Copy and Share give."
+  },
+  {
     "version": "0.7.653",
     "date": "2026-12-17",
     "story": "mw-fnvjof.17.459",

@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.655
+_2026-12-17_
+- Fixed: A single psalm is now named "Psalm 106:1", not "Psalms 106:1", in the cross-references list heading, the Back chip, and what Copy and Share give.
+
 ## 0.7.653
 _2026-12-17_
 - New: In the cross-reference list, the credit "CrossReferences.org" is now a link to that site.
