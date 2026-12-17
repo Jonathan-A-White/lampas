@@ -4,7 +4,7 @@
 import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { afterAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
@@ -43,12 +43,12 @@ const PHONE_KEY = '00'.repeat(31) + '02';
 const FLOATING = 'Ask the tutor about what is on screen';
 let fake: FakePostern;
 
-/** A phone with or without a licence, as LicenceProvider tells the app (and the mill client). */
-function Phone({ licensed, children }: { licensed: boolean; children: ReactNode }) {
+/** `children` on a phone with or without a licence, as LicenceProvider tells the app (and the mill client). */
+const onPhone = (licensed: boolean, children: ReactNode): ReactElement => {
   setCurrentLicence(licensed ? 'licensed' : 'not-licensed');
   const value: LicenceDetail = { licence: licensed ? 'licensed' : 'not-licensed', locked: null, publicKeyHex: '', checkAgain: () => undefined, siteIssued: false, removed: () => undefined };
   return <LicenceContext.Provider value={value}>{children}</LicenceContext.Provider>;
-}
+};
 
 async function fresh(saved: Record<string, string> = {}): Promise<void> {
   cleanup();
@@ -85,11 +85,7 @@ const letter = (name: string, n: number): HTMLElement => {
 async function openEzra(licensed: boolean): Promise<void> {
   await fresh({ crossRefs: 'on' });
   window.history.replaceState(null, '', '/#/?b=ezr&c=3&view=english&weave=off');
-  render(
-    <Phone licensed={licensed}>
-      <App />
-    </Phone>,
-  );
+  render(onPhone(licensed, <App />));
   await waitFor(() => expect(verseEl(11)).not.toBeNull());
   await waitFor(() => expect(lettersOf(verseEl(11)).length).toBeGreaterThan(0));
 }
@@ -162,12 +158,15 @@ describeFeature(feature, ({ Scenario }) => {
       await fresh();
       window.history.replaceState(null, '', '/#/');
       render(
-        <Phone licensed>
-          <FloatingTutor />
-          <p>
-            See <ReferenceLink written={written}>{written}</ReferenceLink>.
-          </p>
-        </Phone>,
+        onPhone(
+          true,
+          <>
+            <FloatingTutor />
+            <p>
+              See <ReferenceLink written={written}>{written}</ReferenceLink>.
+            </p>
+          </>,
+        ),
       );
     });
     When('he taps the reference {string}', async (_, name: string) => {
