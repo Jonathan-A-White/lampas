@@ -88,9 +88,9 @@ describe('Copy and Share on a Septuagint chapter (Psalm 23:1 is Greek 22:1)', ()
     const chapter = await loadChapter('psa', 23);
     const unit = copyUnitOf(chapter, { n: 1 });
     expect(unit.chapter).toBe(23);
-    expect(copyReference(unit)).toBe('Psalms 23:1');
+    expect(copyReference(unit)).toBe('Psalm 23:1');
     const line = copyReferenceLine(unit);
-    expect(line).toContain('Psalms 23:1');
+    expect(line).toContain('Psalm 23:1');
     expect(line).toMatch(/Septuagint/);
     expect(line).toMatch(/Swete/);
     expect(line).toMatch(/Brenton/);
@@ -109,17 +109,17 @@ describe('Copy and Share on a Septuagint chapter (Psalm 23:1 is Greek 22:1)', ()
     const ten = await loadChapter('psa', 10);
     const unit = copyUnitOf(ten, { n: 22, to: 23 });
     expect(unit.chapter).toBe(10);
-    expect(copyReference(unit)).toBe('Psalms 10');
+    expect(copyReference(unit)).toBe('Psalm 10');
     expect(unit.kind).toBe('chapter');
     expect(copyReferenceLine(unit)).toContain('Greek 9');
     const passage = copyUnitOf(await loadChapter('psa', 23), { n: 2, to: 3 });
-    expect(copyReference(passage)).toBe('Psalms 23:2-3');
-    expect(copyText(passage, { ...COPY_DEFAULTS, link: 'off' })).toMatch(/^2 .+ 3 .+\n— Psalms 23:2-3 \(Septuagint/);
+    expect(copyReference(passage)).toBe('Psalm 23:2-3');
+    expect(copyText(passage, { ...COPY_DEFAULTS, link: 'off' })).toMatch(/^2 .+ 3 .+\n— Psalm 23:2-3 \(Septuagint/);
   });
 
   it('give the Hebrew and the New Testament the lines they always had', async () => {
     const hebrew = await loadChapter('psa', 23);
-    expect(copyReferenceLine(copyUnitOf(hebrew, { n: 1 }))).toBe('Psalms 23:1 (MSB)');
+    expect(copyReferenceLine(copyUnitOf(hebrew, { n: 1 }))).toBe('Psalm 23:1 (MSB)');
     const john = await loadChapter('jhn', 1);
     expect(copyReferenceLine(copyUnitOf(john, { n: 1 }))).toBe('John 1:1 (MSB)');
     expect(sharePieces(copyUnitOf(john, { n: 1 }), COPY_DEFAULTS)[0].data.title).toBe('John 1:1');

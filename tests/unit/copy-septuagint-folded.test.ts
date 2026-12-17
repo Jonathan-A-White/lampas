@@ -1,5 +1,5 @@
 // tests/unit/copy-septuagint-folded.test.ts — mw-u2w5klk.328: Copy of a row the English view folds (englishRows: Brenton holds Psalm 149:9 inside 149:8) names the WHOLE range:
-// 'Psalms 149:8-9', its link Ps.149.8-9, not the first verse alone. The Greek is the real LXX2012 fixtures walked through TVTMS, one stand-in Greek word a verse.
+// 'Psalm 149:8-9', its link Ps.149.8-9, not the first verse alone. The Greek is the real LXX2012 fixtures walked through TVTMS, one stand-in Greek word a verse.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
@@ -39,7 +39,7 @@ const psa149 = folded({ ...chapterOf(psalm149, psalmMaps, 'psa', 149, 9), book: 
 
 describe('Copy of a folded Septuagint row names the whole range', () => {
   it.each([
-    ['Psalms 149:8-9', psa149, 8, 9, 'Ps.149.8-9'],
+    ['Psalm 149:8-9', psa149, 8, 9, 'Ps.149.8-9'],
   ] as const)('%s', (name, chapter, first, second, ref) => {
     const row = chapter.verses.find((v) => v.n === first)!;
     expect(row.to).toBe(second);
@@ -64,14 +64,14 @@ describe('Copy of a folded Septuagint row names the whole range', () => {
 
   it('a passage that runs through a folded row ends at the row\'s last verse', () => {
     const unit = copyUnitOf(psa149, { n: 6, to: 8 });
-    expect(copyReference(unit)).toBe('Psalms 149:6-9');
+    expect(copyReference(unit)).toBe('Psalm 149:6-9');
     expect(copyLink(unit)).toContain('ref=Ps.149.6-9');
   });
 
   it('leaves a row nothing folded into as the verse it was', () => {
     const unit = copyUnitOf(psa149, { n: 7 });
     expect(unit.kind).toBe('verse');
-    expect(copyReference(unit)).toBe('Psalms 149:7');
+    expect(copyReference(unit)).toBe('Psalm 149:7');
   });
 });
 
@@ -88,7 +88,7 @@ describe('sweep: every folded row copies a reference naming its whole range', ()
     return { book: 'Isaiah', code: 'isa', chapter: 38, lang: 'grc', translation: 'lxx2012', edition: 'swete', lex: {}, parse: {}, verses: folded({ verses } as Chapter).verses } as Chapter;
   };
   const chapters: Array<[string, Chapter]> = [
-    ['Psalms 149', psa149],
+    ['Psalm 149', psa149],
     ['Genesis 37 (no row folds)', gen37],
     ['Genesis 22 (no row folds)', gen22],
     ['a pair, a run of three and a lone verse', run([2, 3, 1, 2])],
