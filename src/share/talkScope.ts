@@ -3,15 +3,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadChapter, NO_CHAPTER, type Chapter, type Verse } from '../data/chapter';
 import { titleOf } from '../data/books';
-import { loadPericope, passageAt, passageVerse, unitId, withOnward, type Pericope } from '../data/passage';
+import { loadPericope, passageAt, passageVerse, titleOfOne, unitId, withOnward, type Pericope } from '../data/passage';
 import type { TalkScope } from '../services/talk';
 import { fitScreen } from '../tutor/screen';
 import { placeOf, type TalkPlace } from './talkPlace';
 
 /** The scope of a chapter's, verse's or passage's talk (or the quiz on one); null when the chapter has no such verse or passage. */
-function bibleScope(place: Extract<TalkPlace, { kind: 'bible' }>, chapter: Chapter, onward: Pericope['parts']): TalkScope | null {
-  const title = titleOf(place.book, place.chapter);
-  if (place.unit === null) return { title, chapter, verse: null, ...(place.quiz ? { quiz: true } : {}) };
+export function bibleScope(place: Extract<TalkPlace, { kind: 'bible' }>, chapter: Chapter, onward: Pericope['parts']): TalkScope | null {
+  const chapterTitle = titleOf(place.book, place.chapter);
+  if (place.unit === null) return { title: chapterTitle, chapter, verse: null, ...(place.quiz ? { quiz: true } : {}) };
+  // one psalm's verse or passage is named 'Psalm 23:1', not 'Psalms 23:1' (mw-fnvjof.17.471)
+  const title = titleOfOne(chapterTitle);
   const [first, last] = place.unit.split('-').map(Number);
   let verse: Verse | null | undefined;
   if (last === undefined) verse = chapter.verses.find((v) => v.n === first);
