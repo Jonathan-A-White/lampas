@@ -410,7 +410,7 @@ Sol.6:10#3	N-GSF	καρύα		0.80
 Sol.6:10#7	N-DPN	γένημα		0.80	
 Sol.6:11#8	N-APN	ἅρμα		0.80	
 Sol.6:11#9	N-GSM	Ἀμιναδάβ		0.80	
-Sol.6:12#4	N-NSF	Σουμανεῖτις	unsure	0.50	model: unsure
+Sol.6:12#4	N-NSF	Σουμανείτις	unsure	0.50	model: unsure
 Sol.6:12#8	V-FDI-1P	ὁράω	guess	0.40	guess: the model answered with no candidates
 Sol.7:1#1	I-ASN	τίς		0.80	
 Sol.7:1#5	N-DSF	Σουμανείτις		0.80	

@@ -203,7 +203,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.27:3#17	N-NSM	Δαυείδ		0.80	
 1Sa.27:3#22	P-GSM	αὐτός		0.80	
 1Sa.27:3#23	N-NSF	Ἀχεινάαμ		0.80	
-1Sa.27:3#25	N-NSF	Ἰσραηλεῖτις		0.80	
+1Sa.27:3#25	N-NSF	Ἰσραηλείτις		0.80	
 1Sa.27:3#27	N-NSF	Ἀβειγαία		0.80	
 1Sa.27:3#30	N-GSM	Ναβάλ		0.80	
 1Sa.27:3#31	T-GSM	ὁ		0.80	
@@ -506,7 +506,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.30:4#18	P-DPM	αὐτός		0.80	
 1Sa.30:5#5	N-GSM	Δαυείδ		0.80	
 1Sa.30:5#7	N-NSF	Ἀχεινόομ		0.80	
-1Sa.30:5#9	N-NSF	Ἰσραηλεῖτις		0.80	
+1Sa.30:5#9	N-NSF	Ἰσραηλείτις		0.80	
 1Sa.30:5#11	N-NSF	Ἀβειγαία		0.80	
 1Sa.30:5#14	N-GSM	Ναβάλ		0.80	
 1Sa.30:5#15	T-GSM	ὁ		0.80	

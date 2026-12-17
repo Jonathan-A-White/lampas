@@ -572,6 +572,21 @@ function undeclinedSReadings(form: string): Array<{ lemma: string; morph: string
  * an unaccented -ια or -ιᾳ is a case of a masculine in -ίας (Μειχαία, Μειχαίᾳ: the genitive or vocative, the dative of Μειχαίας), beside the feminine in -α it may be. One lemma a reading, the nominative's.
  */
 export function declinedNameReadings(form: string): Array<{ lemma: string; morph: string }> {
+  return declinedNameReadingsOf(form).map((c) => ({ ...c, lemma: itisLemma(c.lemma) }));
+}
+
+/**
+ * The lemma of a feminine gentilic in -τις, one spelling for every case (story mw-u2w5klk.890: Μωαβεῖτις, the nominative as Swete writes it, and Μωαβείτις of its genitive and accusative were two lemmas, Ἀμμανίτις, Ἀμμανείτις
+ * and Ἀμμανεῖτις three): -είτις, the ι with the acute, after a consonant, the spelling most of the choices rows name (PROVISIONAL, the Governor to confirm). A name with a vowel other than ε before the ι (Ἐβραῖτις) and any
+ * other word is as it was.
+ */
+export function itisLemma(lemma: string): string {
+  const d = lemma.normalize('NFD');
+  const m = /^(.*ε|.*[^αεηιουω\u0300-\u036f])ι[\u0301\u0342]τις$/u.exec(d);
+  return m && isCapital(lemma) ? `${m[1].endsWith('ε') ? m[1] : `${m[1]}ε`}ι\u0301τις`.normalize('NFC') : lemma.normalize('NFC');
+}
+
+function declinedNameReadingsOf(form: string): Array<{ lemma: string; morph: string }> {
   const f = acuteOf(form.normalize('NFC'));
   // a plural name (Γαλγάλοις, Φερεζαίων) is a case of its lemma's plural, never a nominative singular (story mw-u2w5klk.438)
   const plural = pluralNameReadings(f);
@@ -678,9 +693,16 @@ export function formNameReadings(form: string): Array<{ lemma: string; morph: st
 export function hebrewNameReadings(form: string): Array<{ lemma: string; morph: string }> {
   const f = form.normalize('NFC');
   const hebrew = formNameLemma(f);
-  if (hebrew) return formNameCandidates(hebrew);
+  if (hebrew) {
+    // a name in -ιαί is also the nominative of the masculine in -ίας, written with a Hebrew ending's accent (Βαραχιαί, 1Ch.3:20#6; Ζαχαριαί, 1Es.8:37#4; story mw-u2w5klk.890)
+    const ias = /^(.+)ια[ίὶ]$/u.exec(f);
+    return [...formNameCandidates(hebrew), ...(ias ? ['N-NSM', 'N-VSM'].map((morph) => ({ lemma: `${ias[1]}ίας`, morph })) : [])];
+  }
   return /[εὲέ][ιὶί]ν$/u.test(f) && isCapital(f) ? formNameCandidates(acuteOf(f)) : [];
 }
+
+/** Whether a capitalised form is a case of a masculine name in -ίας or -είας that Swete writes with Greek endings (Σαμαίας, Σαμαίᾳ, Ἀμασίαν, Ἀμασία): story mw-u2w5klk.890. A form in lower case is none. */
+export const iasNameForm = (form: string): boolean => isCapital(form.normalize('NFC')) && /ι(ασ|αν|α)$/.test(bareOf(form));
 
 /**
  * What a capitalised word that only Morpheus reads is also owed as a name (story mw-u2w5klk.418: Χεβρών read as a Greek noun in the nominative and vocative, Γάλγαλα in the
@@ -695,7 +717,8 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
   const owned = new Set(have.map(ownedKey));
   // (a capital adjective in -ος does not stand for the masculine name of a form in -ας: Morpheus's Ἀδώνειος A-GSF is no reading of Ἀδωνείας, Adonijah; story mw-u2w5klk.698;
   // nor for the accusative of a name in -ίας: Σαμαῖος A-ASF is no reading of Σαμαίαν, Shemaiah; story mw-u2w5klk.708)
-  const capitals = have.filter((c) => isCapital(c.lemma) && !(c.morph.startsWith('A-') && /(ασ|ιαν)$/.test(bareOf(form))));
+  // (nor for the dative of a name in -ίᾳ: Σαμαῖος A-DSF is no reading of Σαμαίᾳ, 1Ch.26:6#3, nor Ἰσαῖος of Ἰσαίᾳ, 2Ch.34:20#24; story mw-u2w5klk.890)
+  const capitals = have.filter((c) => isCapital(c.lemma) && !(c.morph.startsWith('A-') && (/(ασ|ιαν)$/.test(bareOf(form)) || (/ια$/.test(bareOf(form)) && form.normalize('NFD').endsWith('\u0345')))));
   // a lemma with a capital that is not the form (Λυδός for Λυδοί, a Greek name Morpheus declines) or that is the form of no noun (Συριστί, an adverb) is a name Morpheus has right: it keeps what it gives
   // (not Εἴρα N-GSF for Εἴρας, 2Sa.20:26#3: a feminine's genitive is also the masculine in -ας, the name's nominative; story mw-u2w5klk.698)
   const genitiveOfFeminine = capitals.some((c) => c.morph === 'N-GSF' && `${bareOf(c.lemma)}σ` === bareOf(form));
@@ -775,6 +798,13 @@ export function widerNameReadings(form: string, have: ReadonlyArray<{ lemma: str
  */
 export function nameOtherCase(form: string, have: ReadonlyArray<{ lemma: string; morph: string }>): Array<{ lemma: string; morph: string }> {
   const d = form.normalize('NFD');
+  // a name in -ιαί (Βαραχιαί, 1Ch.3:20#6) is the nominative and vocative of the lexicon's name in -ίας, the form's ending a Hebrew one's (story mw-u2w5klk.890)
+  if (isCapital(form) && /ια[ίὶ]$/u.test(form.normalize('NFC'))) {
+    const owned = new Set(have.map((c) => `${c.lemma}|${c.morph}`));
+    const stem = bareOf(form).slice(0, -1);
+    const lemmas = [...new Set(have.filter((c) => c.morph.startsWith('N-') && isCapital(c.lemma) && bareOf(c.lemma) === `${stem}σ`).map((c) => c.lemma))];
+    return lemmas.flatMap((lemma) => ['N-NSM', 'N-VSM'].filter((morph) => !owned.has(`${lemma}|${morph}`)).map((morph) => ({ lemma, morph })));
+  }
   if (!/η\u0342$/u.test(d)) return [];
   const owned = new Set(have.map((c) => `${c.lemma}|${c.morph}`));
   return have
@@ -818,6 +848,9 @@ export function nameOtherGender(form: string, have: ReadonlyArray<{ lemma: strin
       other = { lemma: lemma.slice(0, -1), morph: c.morph.replace('SM', 'SF') };
     } else if (bare.endsWith('α') && ((c.morph === 'N-ASF' && accusative && f === `${bare}ν`) || (c.morph === 'N-DSF' && dative && f === bare))) {
       other = { lemma: `${lemma}ς`, morph: c.morph.replace('SF', 'SM') };
+    } else if (bare.endsWith('ια') && ((c.morph === 'N-ASF' && accusative && f.replace(/ει/g, 'ι') === `${bare.replace(/ει/g, 'ι')}ν`) || (c.morph === 'N-DSF' && dative && f.replace(/ει/g, 'ι') === bare.replace(/ει/g, 'ι')))) {
+      // the town Σάμαρεια and the man Σαμαρίας (2Ch.11:19#9, Σαμαρίαν; story mw-u2w5klk.890): a name the lexicon spells with its ει, the form with ι: the masculine is the form's own spelling and accent
+      other = { lemma: accusative ? `${form.normalize('NFC').slice(0, -1)}ς` : form.normalize('NFC').replace(/ᾳ$/u, 'ας'), morph: c.morph.replace('SF', 'SM') };
     }
     if (other && !owned.has(`${bareOf(other.lemma)}|${other.morph}`) && !out.some((o) => o.lemma === other.lemma && o.morph === other.morph)) out.push(other);
   }

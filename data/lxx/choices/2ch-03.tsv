@@ -206,7 +206,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.11:18#15	T-GSM	ὁ		0.80	
 2Ch.11:18#16	N-GSM	Ἰεσσαί		0.80	
 2Ch.11:19#3	P-DSM	αὐτός		0.80	
-2Ch.11:19#9	N-ASM	Σαμαρίας	guess	0.40	guess: the model chose outside the candidates
+2Ch.11:19#9	N-ASM	Σαμαρίας		0.80	
 2Ch.11:20#3	D-APN	οὗτος		0.80	
 2Ch.11:20#5	F-3DSM	ἑαυτοῦ		0.80	
 2Ch.11:20#9	N-GSM	Ἀβεσσαλώμ		0.80	
@@ -292,7 +292,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.12:13#43	N-NSN	ὄνομα		0.80	
 2Ch.12:13#46	P-GSM	αὐτός		0.80	
 2Ch.12:13#47	N-NSF	Νοομμά		0.80	
-2Ch.12:13#49	N-NSF	Ἀμμανεῖτις		0.80	
+2Ch.12:13#49	N-NSF	Ἀμμανείτις		0.80	
 2Ch.12:14#3	T-ASN	ὁ		0.80	
 2Ch.12:14#4	A-ASN	πονηρός		0.80	
 2Ch.12:14#7	V-IAI-3S	κατευθύνω	unsure	0.50	model: unsure

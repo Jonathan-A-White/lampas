@@ -17,7 +17,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.14:3#12	N-ASN	ῥῆμα		0.80	
 2Sa.14:3#13	D-ASN	οὗτος		0.80	
 2Sa.14:3#16	N-NSM	Ἰωάβ		0.80	
-2Sa.14:4#6	N-NSF	Θεκωεῖτις		0.80	
+2Sa.14:4#6	N-NSF	Θεκωείτις		0.80	
 2Sa.14:4#13	N-ASN	πρόσωπον		0.80	
 2Sa.14:4#20	P-DSM	αὐτός		0.80	
 2Sa.14:5#7	I-NSN	τίς		0.80	
@@ -37,7 +37,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.14:7#52	N-ASN	ὄνομα		0.80	
 2Sa.14:8#5	V-PAP-NSF	ὑγιαίνω		0.80	
 2Sa.14:8#12	V-FMI-1S	ἐντέλλω		0.80	
-2Sa.14:9#6	N-NSF	Θεκωεῖτις		0.80	
+2Sa.14:9#6	N-NSF	Θεκωείτις		0.80	
 2Sa.14:9#30	P-GSM	αὐτός		0.80	
 2Sa.14:10#5	I-NSM	τίς		0.80	
 2Sa.14:10#11	V-FAI-2S	ἄγω		0.80	

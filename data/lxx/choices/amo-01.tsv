@@ -254,7 +254,7 @@ Amo.3:15#15	N-NPM	οἶκος		0.80
 Amo.3:15#16	A-NPM	ἐλεφάντινος		0.80	
 Amo.3:15#20	N-NPM	οἶκος		0.80	
 Amo.4:1#5	N-VPF	δάμαλις		0.80	
-Amo.4:1#7	N-GSF	Βασανίτις	guess	0.40	guess: the model answered with no candidates
+Amo.4:1#7	N-GSF	Βασανείτις	guess	0.40	guess: the model answered with no candidates
 Amo.4:1#19	N-APM	πένης	guess	0.40	guess: the model answered with no candidates
 Amo.4:1#24	P-GPF	αὐτός		0.80	
 Amo.4:1#25	V-2AAM-2P	ἐπιδίδωμι		0.80	
@@ -569,7 +569,7 @@ Amo.7:9#10	N-GSM	Ἰσραήλ		0.80
 Amo.7:9#11	V-FPI-3P	ἐρημόω		0.80	
 Amo.7:9#13	V-FMI-1S	ἀνίστημι		0.80	
 Amo.7:9#17	N-GSM	Ἰεροβοάμ		0.80	
-Amo.7:10#3	N-NSM	Ἀμασίας	guess	0.40	guess: the model answered with no candidates
+Amo.7:10#3	N-NSM	Ἀμασίας		0.80	
 Amo.7:10#6	N-GSF	Βαιθήλ		0.80	
 Amo.7:10#8	N-ASM	Ἰεροβοάμ		0.80	
 Amo.7:10#10	N-GSM	Ἰσραήλ		0.80	
@@ -583,7 +583,7 @@ Amo.7:11#8	N-NSM	Ἰεροβοάμ		0.80
 Amo.7:11#12	N-NSM	αἰχμάλωτος		0.80	
 Amo.7:11#13	V-FPI-3S	ἄγω		0.80	
 Amo.7:11#17	P-GSM	αὐτός		0.80	
-Amo.7:12#3	N-NSM	Ἀμασίας	guess	0.40	guess: the model answered with no candidates
+Amo.7:12#3	N-NSM	Ἀμασίας		0.80	
 Amo.7:12#5	N-ASM	Ἀμώς		0.80	
 Amo.7:12#13	N-GSM	Ἰουδά	unsure	0.50	model: unsure
 Amo.7:12#16	V-PAM-2S	καταβιόω		0.80	
@@ -593,7 +593,7 @@ Amo.7:13#9	N-NSN	ἁγίασμα		0.80
 Amo.7:13#13	N-NSM	οἶκος		0.80	
 Amo.7:13#14	N-GSF	βασιλεία		0.80	
 Amo.7:14#3	N-NSM	Ἀμώς		0.80	
-Amo.7:14#7	N-ASM	Ἀμασίας	guess	0.40	guess: the model answered with no candidates
+Amo.7:14#7	N-ASM	Ἀμασίας		0.80	
 Amo.7:14#17	N-NSM	αἰπόλος		0.80	
 Amo.7:14#21	N-APN	συκάμινον		0.80	
 Amo.7:15#19	N-ASM	Ἰσραήλ		0.80	

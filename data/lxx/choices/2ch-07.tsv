@@ -544,7 +544,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.34:20#18	T-DSM	ὁ		0.80	
 2Ch.34:20#19	N-DSM	Σαφάν		0.80	
 2Ch.34:20#23	T-DSM	ὁ		0.80	
-2Ch.34:20#24	N-DSM	Ἰσαίας	guess	0.40	guess: the model chose outside the candidates
+2Ch.34:20#24	N-DSM	Ἰσαίας		0.80	
 2Ch.34:21#1	V-AOM-2P	πορεύομαι	unsure	0.50	model: unsure
 2Ch.34:21#5	P-1GS	ἐγώ		0.80	
 2Ch.34:21#8	A-GSM	πᾶς		0.80	

@@ -591,7 +591,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.3:19#11	P-GPM	αὐτός		0.80	
 1Ch.3:20#2	N-NSM	Ἁσουβέ		0.80	
 1Ch.3:20#4	N-NSM	Ὀσά		0.80	
-1Ch.3:20#6	N-NSM	Βαραχίας	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Ch.3:20#6	N-NSM	Βαραχίας		0.80	
 1Ch.3:20#8	N-NSM	Ἁσαδιά		0.80	
 1Ch.3:20#10	N-NSM	Ἀροβάσοκ		0.80	
 1Ch.3:21#3	N-GSM	Ἀνανίας		0.80	
