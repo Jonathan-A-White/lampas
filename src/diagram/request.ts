@@ -87,9 +87,10 @@ const greekText = (word: GreekWord): string => word.t.replace(GREEK_EDGE, '');
 export function diagramReference(chapter: Chapter, verses: readonly Verse[]): string {
   const first = verses[0];
   const last = verses[verses.length - 1];
-  // a Septuagint chapter is named by Lampas's chapter and verses, not the Greek file's (Greek Psalm 22:1 is Psalms 23:1)
+  // a Septuagint chapter is named by Lampas's chapter and verses, not the Greek file's (Greek Psalm 22:1 is Psalm 23:1)
   const unit = lampasUnit(chapter, { n: first.n, to: last.to ?? last.n });
-  return unitReference(titleOf(chapter.code, lampasChapterOf(chapter)), unit);
+  // one psalm is 'Psalm 23:1', as Copy names it (src/copy/format.ts copyReference), though the book is 'Psalms' (mw-fnvjof.17.464)
+  return unitReference(titleOf(chapter.code, lampasChapterOf(chapter)).replace(/^Psalms /, 'Psalm '), unit);
 }
 
 /** The line that names a sentence on the pane: its verses and that it is one sentence, and, in a verse of several, which it is ('John 2:4, one sentence (1 of 2 in verse 4)'); nothing for a sentence that is one whole verse. */
