@@ -165,12 +165,13 @@ export interface HandsFreeLogRequest {
   app_version: string;
 }
 
-/** The request for the wake log `lines`: the browser's own name first, then the lines, the oldest left out while it is too long for the schema. */
-export function buildHandsFreeLogRequest(lines: readonly string[], summary: string, browser: string): HandsFreeLogRequest {
+/** The request for the wake log `lines`: the browser's own name first, then the lines, the oldest left out while it is too long for the schema. The first `pinned` lines (the wake's
+ * state now, mw-rl10piw.79) are never left out. */
+export function buildHandsFreeLogRequest(lines: readonly string[], summary: string, browser: string, pinned = 0): HandsFreeLogRequest {
   const head = `Browser: ${browser}`.slice(0, 300);
   const kept = [...lines];
   const join = (): string => [head, ...(kept.length > 0 ? kept : ['Nothing was logged in the last two minutes: Hands-free did not listen.'])].join('\n');
-  while (kept.length > 1 && join().length > MAX_LOG_CHARS) kept.shift();
+  while (kept.length > Math.max(1, pinned) && join().length > MAX_LOG_CHARS) kept.splice(pinned, 1);
   return { kind: 'hands-free-log', text: join().slice(0, MAX_LOG_CHARS), summary: summary.slice(0, MAX_SUMMARY), app_version: __APP_VERSION__ };
 }
 

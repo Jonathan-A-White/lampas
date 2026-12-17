@@ -5,7 +5,7 @@
 import { buildHandsFreeLogRequest, sendHandsFreeLog } from '../services/feedback';
 import { speakText } from '../speech/greek';
 import { SAID_KEY } from './playback';
-import { holdMs, listeningNow, wakeLogLines } from './wakeLog';
+import { holdMs, listeningNow, wakeLogLines, wakeStateText } from './wakeLog';
 
 /** The button's words. */
 export const SEND_LOG_LABEL = 'Send what Hands-free heard';
@@ -19,9 +19,10 @@ export const NOT_SENT_ALOUD = 'Not sent.';
 /** Sends the wake log as it is now. Throws a TutorError when it could not be sent. */
 export async function sendWhatHandsFreeHeard(): Promise<void> {
   const where = listeningNow();
-  const summary = where ? `Hands-free: ${where.split(';')[0]}` : 'Hands-free: the wake listens on no input now';
+  // the wake's state is in the summary too (mw-rl10piw.79): "listens on no input" alone did not say whether the wake was stopped, held shut or refused
+  const summary = `${where ? `Hands-free: ${where.split(';')[0]}` : 'Hands-free: the wake listens on no input now'} (${wakeStateText()})`;
   const browser = typeof navigator === 'undefined' ? 'unknown' : navigator.userAgent;
-  await sendHandsFreeLog(buildHandsFreeLogRequest(wakeLogLines(), summary, browser));
+  await sendHandsFreeLog(buildHandsFreeLogRequest(wakeLogLines(), summary, browser, 1));
 }
 
 /** Sends it and says aloud whether it went: the long press's way, for a phone he does not look at. */

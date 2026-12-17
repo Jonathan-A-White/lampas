@@ -20,7 +20,7 @@
 import { chooseInput, type InputDevice } from 'voice-kit/composer';
 import { openMicInput } from '../audio/recorder';
 import { startWake as kitStartWake, type RunningWake, type StartWakeResult, type WakeFailure, type WakeOptions } from 'voice-kit/wake';
-import { levelsText, logInputs, logSettled, logUnsettled, logWake, Meter, named, reportMs, scoreText, shortHash, startScorer, timeNow, type WakeScorer } from './wakeLog';
+import { levelsText, logInputs, logSettled, logUnsettled, logWake, logWakeState, Meter, named, reportMs, scoreText, shortHash, startScorer, timeNow, type WakeScorer } from './wakeLog';
 
 /** How long an input may give no sound before it is left for the next. */
 export const QUIET_MS = 3000;
@@ -245,7 +245,10 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
       logWake(`${named(name)} would not open: ${errorText(err)}`);
       // a refusal is the page's, not one input's: no other input is tried, and startWake's own open of the default says it (permission-denied), or, where the
       // kit's fake stands in for the wake (the e2e specs' honestWake), opens nothing and listens
-      if (refusedByThePhone(err)) refused = true;
+      if (refusedByThePhone(err)) {
+        refused = true;
+        logWakeState('mic refused', `${named(name)}: ${errorText(err)}`);
+      }
       return null;
     }
     if (stopped) {
@@ -276,6 +279,7 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
       currentName = label;
       markLive();
       logSettled(`listening for 'Hey Lampas' on ${named(label)} since ${timeNow()}; ${trackText(running.track, running.inputRate)}`);
+      logWakeState('running', `the wake hears ${named(label)}`);
     };
     /** The input gave no sound: it is marked and left for the next (once it is the one listened on). */
     const leave = (): void => {
@@ -283,6 +287,7 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
       silentInputs.add(id);
       const seconds = ((Date.now() - openedAt) / 1000).toFixed(1);
       logWake(`${named(label)} gave only silence in ${seconds} s: ${levelsText(trial.take())}; trying the next input`);
+      logWakeState('restarting', `${named(label)} gave only silence; trying the next input`);
       void moveOn(running);
     };
     /** The input was heard and has stopped (a route torn down, or a call muting it): it is marked and the inputs are looked at afresh (mw-5r3p30.1242). */
@@ -291,6 +296,7 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
       silentInputs.add(id);
       lastHeard = { id, name };
       logWake(`${named(label)} went silent: no sound for ${(quietMs / 1000).toFixed(1)} s after it was heard; trying the other inputs`);
+      logWakeState('restarting', `${named(label)} went silent after it was heard; trying the other inputs`);
       void moveOn(running, true);
     };
     const judged = (next: Verdict): void => {
@@ -407,7 +413,10 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
       logWake('no input heard anything; listening on the default microphone');
       opened = await listenOn(DEFAULT_ID, 'the default microphone', 'off');
     }
-    if (!stopped && !(opened && opened.ok)) logWake('the wake word is not listened for: no input would open');
+    if (!stopped && !(opened && opened.ok)) {
+      logWake('the wake word is not listened for: no input would open');
+      logWakeState('stopped', 'no input would open');
+    }
   };
 
   const first = await next();

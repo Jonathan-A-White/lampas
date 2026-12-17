@@ -6,7 +6,9 @@
 //  - the input it settled on, since when, and the track's settings (its rate, echo cancellation, noise suppression);
 //  - every REPORT_MS (10 s), on the input it listens on: the peak and mean of what it heard and the wake model's highest score (WakeScorer);
 //  - each wake heard, and the session's states (a failure, a page that needs a touch).
-// The list of inputs and where it listens now are kept past the two minutes: the rest means nothing without them. Times are UTC. Each line also goes to the console
+//  - the wake's state (mw-rl10piw.79): running, stopped, mic refused, held shut (the tutor speaks, the phone voice reads, a word beside David) or restarting, each with its reason
+//    and its time (logWakeState). His log of 2026-12-17 said only "Nothing was logged in the last two minutes" and could not tell a wake that was not running from one that heard nothing.
+// The list of inputs, where it listens now and the wake's state and last three changes are kept past the two minutes: the rest means nothing without them. Times are UTC. Each line also goes to the console
 // as 'Hands-free: <line>'. Settings, Hands-free 'Send what Hands-free heard' and a three-finger long press send it (sendLog.ts); nothing else reads it.
 import { createDetector, loadModel, type WakeModel } from 'voice-kit/wake';
 
@@ -37,11 +39,31 @@ let inputsNow: Entry[] = [];
 /** Where the wake listens now, or null when it listens nowhere. */
 let settledNow: Entry | null = null;
 
+/** What the wake is doing (mw-rl10piw.79). */
+export type WakeState = 'running' | 'stopped' | 'mic refused' | 'held shut' | 'restarting';
+
+/** The wake's state now, since when and why. */
+export interface WakeStateNow {
+  state: WakeState;
+  why: string;
+  at: number;
+}
+
+/** The wake's state now; null before it has been started. */
+let stateNow: WakeStateNow | null = null;
+/** The lines of the last WAKE_CHANGES changes of state. */
+let stateChanges: Entry[] = [];
+
+/** How many changes of state are kept past the two minutes. */
+export const WAKE_CHANGES = 3;
+
 /** Forgets every line (tests; a reload does the same). */
 export function forgetWakeLog(): void {
   entries = [];
   inputsNow = [];
   settledNow = null;
+  stateNow = null;
+  stateChanges = [];
 }
 
 function prune(): void {
@@ -68,12 +90,42 @@ export const clockOf = (at: number): string => new Date(at).toISOString().slice(
 /** The time of day now, on the log's clock. */
 export const timeNow = (): string => clockOf(now());
 
-/** The lines kept, oldest first, each with its time: the latest list of inputs and where it listens now come first when they are older than the rest. */
+/** Says the wake's state: a new state is a change (kept, with its reason and time, the last WAKE_CHANGES of them, past the two minutes); the same state with another reason only
+ * says the new reason. Always logged, whatever else is or is not heard. */
+export function logWakeState(state: WakeState, why: string): void {
+  if (stateNow && stateNow.state === state) {
+    if (stateNow.why === why) return;
+    stateNow = { ...stateNow, why };
+    add(`wake is ${state}: ${why}`);
+    return;
+  }
+  const entry = add(`wake state change: ${state}: ${why}`);
+  stateNow = { state, why, at: entry.at };
+  stateChanges = [...stateChanges, entry].slice(-WAKE_CHANGES);
+}
+
+/** The wake's state now; null when it has not been started since the page loaded. */
+export function wakeStateNow(): WakeStateNow | null {
+  return stateNow;
+}
+
+/** The state as one phrase, for the summary of a send. */
+export const wakeStateText = (): string => (stateNow ? `${stateNow.state}: ${stateNow.why}` : 'not started');
+
+/** The wake's state at this moment, as the log's first line says it. */
+function stateLine(): string {
+  if (!stateNow) return `${timeNow()} wake state now: not started (no wake has been opened since this page was loaded)`;
+  return `${timeNow()} wake state now: ${stateNow.state} since ${clockOf(stateNow.at)}: ${stateNow.why}`;
+}
+
+/** The lines kept, oldest first, each with its time. The first is the wake's state now; the latest list of inputs, where it listens now and the last changes of state come
+ * before the rest when they are older than it. */
 export function wakeLogLines(): string[] {
   prune();
   const kept = new Set(entries);
-  const earlier = [...inputsNow, ...(settledNow ? [settledNow] : [])].filter((entry) => !kept.has(entry));
-  return [...earlier, ...entries].map((entry) => `${clockOf(entry.at)} ${entry.text}`);
+  const earlier = [...inputsNow, ...(settledNow ? [settledNow] : []), ...stateChanges].filter((entry, i, all) => !kept.has(entry) && all.indexOf(entry) === i);
+  earlier.sort((a, b) => a.at - b.at);
+  return [stateLine(), ...[...earlier, ...entries].map((entry) => `${clockOf(entry.at)} ${entry.text}`)];
 }
 
 /** Where it listens now, for the summary of a send; null when nowhere. */

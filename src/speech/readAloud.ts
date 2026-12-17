@@ -234,7 +234,8 @@ function syncWithEngine(): void {
   if (state.status === 'idle') return;
   if (recording) recordedWordSync(speech);
   if (ours) {
-    if (speech.status === 'paused' && state.status === 'reading') {
+    // (a paused voice resumed at the gate, resumeGate, waits with the status 'reading' until the microphone has closed: that is not a pause)
+    if (speech.status === 'paused' && state.status === 'reading' && gatedEpoch !== epoch) {
       letSleep();
       set({ ...state, status: 'paused', onBar: true });
     } else if (speech.status === 'playing' && state.status === 'paused') {
@@ -594,6 +595,16 @@ let answerGate: ((go: () => void) => void) | null = null;
 /** The reading of this epoch waits at the gate: the engine is silent meanwhile, and the reading is not over. */
 let gatedEpoch = -1;
 
+/** Waits, before a paused voice of the reading goes on, for the microphone to be let go where it must be (src/handsFree/session.ts sets it, mw-rl10piw.79): a reading he paused leaves the wake
+ * listening (a paused voice sounds nothing, so the microphone may be open), and his Resume, or the wake's 'play', must shut it again before the voice sounds. It returns true when it took
+ * `go` (to call once the microphone has closed), false when no microphone need close and the voice goes on at once. */
+let resumeGate: ((go: () => void) => boolean) | null = null;
+
+/** Sets the wait a resumed voice takes (Hands-free: the wake's microphone shut and settled), or none. */
+export function setResumeGate(gate: ((go: () => void) => boolean) | null): void {
+  resumeGate = gate;
+}
+
 /** Sets the wait an answer's voice takes before it starts (Hands-free: the wake's microphone shut and settled, mw-rl10piw.74), or none. */
 export function setAnswerGate(gate: ((go: () => void) => void) | null): void {
   answerGate = gate;
@@ -635,6 +646,13 @@ export function continueReading(options: { book: string; chapter: number; plan: 
 /** Pauses the speech where it is: the package keeps the sentence reached, and its bar offers Resume. */
 export function pauseReading(): void {
   if (state.status !== 'reading') return;
+  // a paused voice resumed and waiting at the gate for the microphone to close is paused again: it does not go on
+  if (gatedEpoch === epoch && getSpeech().key === READ_KEY && getSpeech().status === 'paused') {
+    gatedEpoch = -1;
+    letSleep();
+    set({ ...state, status: 'paused' });
+    return;
+  }
   // the recording is held at its second; the header's Play goes on from it
   if (recording) pauseRecording();
   else if (isSpeaking(READ_KEY)) return enginePause();
@@ -653,7 +671,20 @@ export function resumeReading(): void {
     return resumeRecording();
   }
   const speech = getSpeech();
-  if (speech.key === READ_KEY && speech.status === 'paused') return engineResume();
+  if (speech.key === READ_KEY && speech.status === 'paused') {
+    // the status is 'reading' from here, so Hands-free sees the voice about to sound and shuts the wake's microphone first (resumeGate)
+    const my = epoch;
+    set({ ...state, status: 'reading' });
+    keepAwake();
+    gatedEpoch = my;
+    const go = (): void => {
+      if (gatedEpoch === my) gatedEpoch = -1;
+      if (my !== epoch || state.status !== 'reading') return;
+      engineResume();
+    };
+    if (!resumeGate || !resumeGate(go)) go();
+    return;
+  }
   epoch++;
   set({ ...state, status: 'reading', onBar: false });
   keepAwake();
