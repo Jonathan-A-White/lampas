@@ -582,8 +582,10 @@ export function declinedNameReadings(form: string): Array<{ lemma: string; morph
  */
 export function itisLemma(lemma: string): string {
   const d = lemma.normalize('NFD');
-  const m = /^(.*ε|.*[^αεηιουω\u0300-\u036f])ι[\u0301\u0342]τις$/u.exec(d);
-  return m && isCapital(lemma) ? `${m[1].endsWith('ε') ? m[1] : `${m[1]}ε`}ι\u0301τις`.normalize('NFC') : lemma.normalize('NFC');
+  const m = /^(.*?)(ε?)ι[\u0301\u0342]τις$/u.exec(d);
+  // (an ι straight after a vowel other than ε is a diphthong's, Ἐβραῖτις)
+  const vowelBefore = m && !m[2] && /[αηιουω][\u0300-\u036f]*$/u.test(m[1]);
+  return m && !vowelBefore && m[1] !== '' && isCapital(lemma) ? `${m[1]}ει\u0301τις`.normalize('NFC') : lemma.normalize('NFC');
 }
 
 function declinedNameReadingsOf(form: string): Array<{ lemma: string; morph: string }> {
