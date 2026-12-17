@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.656",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.433",
+    "kind": "new",
+    "text": "A reference card opened from a verse's cross-references now offers to ask how that passage bears on the verse it came from, and the tutor is told which verse and phrase it came from."
+  },
+  {
     "version": "0.7.655",
     "date": "2026-12-17",
     "story": "mw-fnvjof.17.461",

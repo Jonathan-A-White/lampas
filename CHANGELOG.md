@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.656
+_2026-12-17_
+- New: A reference card opened from a verse's cross-references now offers to ask how that passage bears on the verse it came from, and the tutor is told which verse and phrase it came from.
+
 ## 0.7.655
 _2026-12-17_
 - Fixed: A single psalm is now named "Psalm 106:1", not "Psalms 106:1", in the cross-references list heading, the Back chip, and what Copy and Share give.
