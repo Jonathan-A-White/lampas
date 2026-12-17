@@ -9,7 +9,7 @@
 // as a reading of its own (WOVEN_LANG) with the text it was scored against.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { sourceLanguage, type Chapter, type SourceLanguage, type Verse } from './data/chapter';
-import { unitId, unitReference } from './data/passage';
+import { titleOfOne, unitId, unitReference } from './data/passage';
 import { getGreekPronunciation, keepVerseReading, reachOf, verseRef } from './data/repositories';
 import { isHebrewBook } from './data/books';
 import { clipOf } from './audio/clip';
@@ -137,8 +137,10 @@ export function useReadChecks(book: string, chapter: number, title: string, read
       void (async () => {
         try {
           // the profile, the words and the grammar are the tutor's context: a failure to read one sends the reading without it
-          const [profile, learner, grammar, chosen, memory] = await Promise.all([learnerProfile().catch(() => undefined), learnerSummary().catch(() => undefined), learnerGrammar().catch(() => undefined), getGreekPronunciation(), learnerMemory(unitReference(title, verse)).catch(() => undefined)]);
-          const request = buildReadingRequest(unitReference(title, verse), verse, readView, language, profile, learner, grammar, chosen, memory, chapterData.current ?? undefined, weave);
+          // one psalm is named in the singular ('Psalm 23:1', mw-fnvjof.17.467); the memory's notes are found by the book the reference parses to, so those kept before are found as ever
+          const reference = unitReference(titleOfOne(title), verse);
+          const [profile, learner, grammar, chosen, memory] = await Promise.all([learnerProfile().catch(() => undefined), learnerSummary().catch(() => undefined), learnerGrammar().catch(() => undefined), getGreekPronunciation(), learnerMemory(reference).catch(() => undefined)]);
+          const request = buildReadingRequest(reference, verse, readView, language, profile, learner, grammar, chosen, memory, chapterData.current ?? undefined, weave);
           let sentAs: string | undefined;
           const heard = await askVerseRead(request, recording, {
             key: getDeviceKeyBytes(),
