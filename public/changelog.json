@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.659",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.467",
+    "kind": "fixed",
+    "text": "the reading check now names a single psalm in the singular, 'Psalm 23:1', when it asks the tutor to listen to a reading."
+  },
+  {
     "version": "0.7.658",
     "date": "2026-12-17",
     "story": "mw-fnvjof.17.464",

@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.659
+_2026-12-17_
+- Fixed: the reading check now names a single psalm in the singular, 'Psalm 23:1', when it asks the tutor to listen to a reading.
+
 ## 0.7.658
 _2026-12-17_
 - Fixed: a sentence diagram of a single psalm verse now names it 'Psalm 23:1' instead of 'Psalms 23:1'.
