@@ -28,6 +28,9 @@ export const otBookOf = (code: string): Book | undefined => OT_BOOKS.find((b) =>
 /** Whether a book is read in Hebrew: a code of the Old Testament. */
 export const isHebrewBook = (code: string): boolean => otBookOf(code) !== undefined;
 
+/** The name of the book as a reference to one place in it is written: 'Psalm 23:1', though the book is 'Psalms' (as copyReference and diagramReference name it); any other book keeps its name. */
+export const referenceName = (name: string): string => (name === 'Psalms' ? 'Psalm' : name);
+
 /** 'Romans 8', '1 John 1'. */
 export const titleOf = (code: string, chapter: number): string => `${bookOf(code)?.name ?? code} ${chapter}`;
 

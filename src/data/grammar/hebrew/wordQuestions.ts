@@ -12,6 +12,7 @@ import { HEBREW_LADDER, isHebrewIdeaId } from './ladder';
 import { buildHebrewLetter, buildHebrewName, buildHebrewSound } from './letterQuestions';
 import { HEBREW_FINALS, HEBREW_LETTERS, hebrewLetterOf } from './letters';
 import { HEBREW_TERM_IDEA } from './terms';
+import { referenceName } from '../../books';
 
 /** A Hebrew word as the Reader and the tutor show it: pointed, no cantillation, in NFC. */
 export const hebrewFormOf = (word: GreekWord): string => hebrewPointedForm(word.t).normalize('NFC');
@@ -78,7 +79,7 @@ export function buildHebrewTapForm(idea: GrammarIdea, passage: readonly Chapter[
       prompt: hebrewTapPrompt(idea),
       options: shuffle([right, ...chosen], random),
       right,
-      ref: `${chapter.book} ${chapter.chapter}:${verse.n}`,
+      ref: `${referenceName(chapter.book)} ${chapter.chapter}:${verse.n}`,
       code: word.p,
       facet: SPOT,
       lang: 'hbo',

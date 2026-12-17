@@ -13,6 +13,7 @@ import type { GradedVerse } from './gradedVerses';
 import { hebrewWordsOf, type HebrewWordEntry } from '../../services/hebrewWords';
 import { MAX_REQUEST_BYTES } from '../../services/requestBudget';
 import { SAYS, SPOT, type GrammarQuestion } from './questions';
+import { referenceName } from '../books';
 
 /** The kind the mill runs the grind under (grinds/drill-items.json). */
 export const DRILL_ITEMS_KIND = 'drill-items';
@@ -116,7 +117,7 @@ function ideasOfForm(word: GreekWord): string[] {
 
 const greekOf = (verse: Verse): string => verse.g.map((w) => w.t).join(' ');
 const englishOf = (verse: Verse): string => verse.e.map((c) => c.t.trim()).join(' ').replace(/\s+/g, ' ').trim();
-const refOf = (chapter: Chapter, verse: Verse): string => `${chapter.book} ${chapter.chapter}:${verse.n}`;
+const refOf = (chapter: Chapter, verse: Verse): string => `${referenceName(chapter.book)} ${chapter.chapter}:${verse.n}`;
 const keyOf = (chapter: Chapter, verse: Verse): string => `${chapter.code}.${chapter.chapter}.${verse.n}`;
 
 interface Candidate {
@@ -143,8 +144,8 @@ function candidatesFor(ids: ReadonlySet<string>, passage: readonly Chapter[]): C
 const nfc = (s: string): string => s.normalize('NFC');
 const lower = (s: string): string => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
-/** What makes two questions the same one: the prompt and the verse, case and spacing aside. */
-export const seenKey = (q: { prompt: string; ref: string }): string => `${lower(nfc(q.prompt))}|${lower(nfc(q.ref))}`;
+/** What makes two questions the same one: the prompt and the verse, case and spacing aside, and one psalm named 'Psalm 23:1' or, as it was kept before mw-fnvjof.17.468, 'Psalms 23:1'. */
+export const seenKey = (q: { prompt: string; ref: string }): string => `${lower(nfc(q.prompt))}|${lower(nfc(q.ref.replace(/^Psalms /, 'Psalm ')))}`;
 
 /** Whether a value read back from the store is a seen question. */
 export function isSeenQuestion(value: unknown): value is SeenQuestion {

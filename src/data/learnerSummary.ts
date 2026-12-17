@@ -3,7 +3,7 @@
 // gets it as the request's `learner` field, so a question about a new word is answered in his terms.
 // It is told per language (mw-gdcyf98.22): a Greek-only reader's line is the Greek one, in the shape it always had; a reader who chose Hebrew is told his Hebrew words,
 // his place on the Hebrew grammar ladder, his place on the Hebrew reading ladder and how long since he last met a Hebrew word or idea; one who chose both, each under its language's name.
-import { bookOf } from './books';
+import { bookOf, referenceName } from './books';
 import { languageOfWord } from './studyLanguage';
 import { levelOf, ideaState, levelsOf } from './grammar/goalProgress';
 import { ladderFor } from './grammar/ladders';
@@ -71,7 +71,7 @@ async function hebrewReadingPart(): Promise<string | undefined> {
   if (place === undefined) return undefined;
   const read = `${well.size} ${well.size === 1 ? 'verse' : 'verses'} read well`;
   const at = place === null ? undefined : refParts(place);
-  return at ? `reading ladder: next ${bookOf(at.book)?.name ?? at.book} ${at.chapter}:${at.verse} (${read})` : `reading ladder: every verse read well`;
+  return at ? `reading ladder: next ${referenceName(bookOf(at.book)?.name ?? at.book)} ${at.chapter}:${at.verse} (${read})` : `reading ladder: every verse read well`;
 }
 
 /** 'last seen 12 days ago': how long since he met a Hebrew word or idea. */

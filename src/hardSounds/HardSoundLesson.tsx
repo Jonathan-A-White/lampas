@@ -5,7 +5,7 @@
 // address, so Back from the verse comes back to it; Done at the end keeps the lesson Done and goes back. The sound's IPA shows only when his accent is
 // IPA (the standard). Any lesson that passes src/data/hardSounds/schema.ts is drawn here; nothing in this file names one.
 import { useEffect, useState } from 'react';
-import { bookOf } from '../data/books';
+import { bookOf, referenceName } from '../data/books';
 import { loadChapter } from '../data/chapter';
 import type { HardSoundLesson as Lesson, HardSoundStep, StepKind } from '../data/hardSounds/schema';
 import { refParts } from '../data/readingLadder';
@@ -91,7 +91,7 @@ function VerseStep({ reference, letters, at }: { reference: string; letters: rea
   };
   return (
     <div className="mt-3 space-y-3">
-      <p className="text-base font-medium">{`${bookOf(place.book)?.name ?? place.book} ${place.chapter}:${place.verse}`}</p>
+      <p className="text-base font-medium">{`${referenceName(bookOf(place.book)?.name ?? place.book)} ${place.chapter}:${place.verse}`}</p>
       {loaded.status === 'loading' ? (
         <p role="status" className="text-base text-muted">
           Loading the verse…
