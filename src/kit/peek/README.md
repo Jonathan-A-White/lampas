@@ -3,6 +3,15 @@
 A list of groups to glance through: which items of a long group show first, the list itself, and the way back from a place it opened. Nothing here knows what a verse is: Lampas's cross-references use it (docs/design/cross-references.md 'Lego pieces'), and so could any app with a
 long list. No file here imports from outside this folder, React apart (tests/unit/kit-peek-self-contained.test.ts); a later story lifts it to pwa-kit.
 
+<!-- toc -->
+
+- [foldByRank](#foldbyrank)
+- [PeekList](#peeklist)
+- [createTrail](#createtrail)
+- [TrailChip](#trailchip)
+
+<!-- /toc -->
+
 ## foldByRank
 
 ```ts
