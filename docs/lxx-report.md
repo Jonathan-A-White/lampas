@@ -38,7 +38,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | 1 Kings (1Ki) | 20,436 | 65.3% | 3.3% | 6.0% | 25.3% | 0 | 0.3% | 0.3 | 3.5% of 259 | 3 / 2 / 48 | all | SHIPPABLE |
 | 2 Kings (2Ki) | 18,618 | 65.7% | 3.6% | 5.9% | 24.8% | 0 | 0.3% | 0.1 | 6.5% of 231 | 0 / 3 / 60 | 1, 3-25 of 25 | SHIPPABLE |
 | 1 Chronicles (1Ch) | 15,967 | 57.7% | 3.2% | 6.2% | 32.9% | 0 | 0.3% | 0.2 | 2.3% of 262 | 0 / 8 / 44 | 1-15, 17-29 of 29 | SHIPPABLE |
-| 2 Chronicles (2Ch) | 21,059 | 65.3% | 3.8% | 6.6% | 24.2% | 0 | 0.3% | 0.5 | 3.1% of 255 | 3 / 4 / 60 | all | SHIPPABLE |
+| 2 Chronicles (2Ch) | 21,059 | 65.3% | 3.8% | 6.6% | 24.2% | 0 | 0.3% | 0.5 | 3.1% of 255 | 3 / 4 / 59 | all | SHIPPABLE |
 | Ezra (Ezr) | 5,332 | 61.3% | 3.1% | 6.9% | 28.7% | 0 | 0.5% | 0.0 | 3.9% of 76 | 0 / 1 / 23 | all | SHIPPABLE |
 | Nehemiah (Neh) | 7,336 | 64.3% | 4.2% | 5.7% | 25.8% | 1 | 0.5% | 0.0 | 4.2% of 95 | 5 / 5 / 25 | 1-4, 6-7, 9-11, 13 of 13 | NOT: pending: 1 |
 | Esther (Est) | 5,830 | 62.7% | 4.9% | 6.4% | 26.0% | 0 | 0.2% | 0.2 | 3.9% of 76 | 1 / 0 / 12 | all | SHIPPABLE |
