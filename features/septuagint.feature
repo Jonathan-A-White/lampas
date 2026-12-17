@@ -253,7 +253,7 @@ Feature: The Reader reads an Old Testament book in the Septuagint
   Scenario: The Verse view of Psalms 23:1 is headed with Lampas's reference and the Greek address beside it, and copies with the edition named
     Given Lampas is opened on Psalms 23 with the Septuagint on and the saved view "greek"
     When he opens the Verse view of verse 1
-    Then the Verse view is headed "Psalms 23:1 (22:1)"
+    Then the Verse view is headed "Psalm 23:1 (22:1)"
     And the Verse view shows the Greek "Ψαλμὸς"
     And Copy puts "Psalm 23:1 (Septuagint: Swete's Greek, Brenton's English; Greek 22:1)" after the verse
 
@@ -261,7 +261,7 @@ Feature: The Reader reads an Old Testament book in the Septuagint
   Scenario: The Verse view of Psalms 10 names the verse as Lampas does, though Greek 9 numbers it 22
     Given Lampas is opened on Psalms 10 with the Septuagint on and the saved view "greek"
     When he opens the Verse view of verse 22
-    Then the Verse view is headed "Psalms 10:1 (9:22)"
+    Then the Verse view is headed "Psalm 10:1 (9:22)"
 
   @uc-septuagint @greek
   Scenario: With the network off the Reader says the phone is offline and shows the Hebrew

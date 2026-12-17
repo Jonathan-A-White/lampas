@@ -229,9 +229,9 @@ test('Settings > Your Logos library has a Hebrew texts row under Greek texts; a 
   await page.goto('/#/?b=psa&c=23&v=1');
   const view = page.getByRole('region', { name: 'Verse view' });
   await expect(view).toBeVisible();
-  const another = view.getByRole('group', { name: 'Psalms 23:1 in Logos' }).getByRole('button', { name: 'In another book…', exact: true });
+  const another = view.getByRole('group', { name: 'Psalm 23:1 in Logos' }).getByRole('button', { name: 'In another book…', exact: true });
   await another.click();
-  const sheet = page.getByRole('dialog', { name: 'Psalms 23:1 in Logos' });
+  const sheet = page.getByRole('dialog', { name: 'Psalm 23:1 in Logos' });
   await expect(sheet).toBeVisible();
   const first = sheet.getByRole('group').first();
   await expect(first).toHaveAccessibleName('Pinned');
@@ -307,8 +307,8 @@ test('with the language dial at English only the Hebrew texts page says its book
   await page.goto('/#/?b=psa&c=23&v=1');
   const view = page.getByRole('region', { name: 'Verse view' });
   await expect(view).toBeVisible();
-  await view.getByRole('group', { name: 'Psalms 23:1 in Logos' }).getByRole('button', { name: 'In another book…', exact: true }).click();
-  const sheet = page.getByRole('dialog', { name: 'Psalms 23:1 in Logos' });
+  await view.getByRole('group', { name: 'Psalm 23:1 in Logos' }).getByRole('button', { name: 'In another book…', exact: true }).click();
+  const sheet = page.getByRole('dialog', { name: 'Psalm 23:1 in Logos' });
   await expect(sheet.getByRole('group').first()).toHaveAccessibleName('Pinned');
   await expect(sheet.getByRole('group').first().getByRole('link').first()).toHaveAttribute('href', 'logosres:LLS:LHB;ref=Bible.Ps23.1');
 });
