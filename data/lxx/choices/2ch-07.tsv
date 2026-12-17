@@ -534,7 +534,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.34:19#12	N-APN	ἱμάτιον		0.80	
 2Ch.34:19#13	P-GSM	αὐτός		0.80	
 2Ch.34:20#5	T-DSM	ὁ		0.80	
-2Ch.34:20#6	N-DSM	Χελκείας	guess	0.40	guess: the model answered with no candidates
+2Ch.34:20#6	N-DSM	Χελκείας		0.80	
 2Ch.34:20#8	T-DSM	ὁ		0.80	
 2Ch.34:20#9	N-DSM	Ἀχεικάμ		0.80	
 2Ch.34:20#11	N-GSM	Σαφάν		0.80	

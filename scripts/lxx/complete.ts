@@ -92,7 +92,7 @@
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { caseOf, formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
+import { caseOf, formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, iasNameForm, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -2194,6 +2194,8 @@ export interface CompleteContext {
   opening?: (ref: string) => boolean;
   /** whether Swete writes a form in lower case somewhere in the file: a capital on it then is a clause's first word, not a name (the capital rule's own test, trained.lowerCase) */
   lowerCase?: (form: string) => boolean;
+  /** whether Swete writes a form with a capital that opens no clause somewhere in the file (trained.capital): a lower-case word of that spelling in the shape of a name in -ίας is that name printed in lower case this once (story mw-u2w5klk.932) */
+  capitalForm?: (form: string) => boolean;
   /** the ending rules' candidates for a form, for the spelling the Septuagint prefers */
   parsed?: (form: string) => ReadonlyArray<Candidate>;
   /** the analyses the New Testament's own words give a form (layer 1, the form index): a respelling that is a New Testament form is read by them before the ending rules' (story mw-u2w5klk.515) */
@@ -2278,7 +2280,7 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
   // a capital that opens a clause says nothing of a name (Swete writes Ἰδού, Μή so), so it is read lower-cased first (story mw-u2w5klk.484): Morpheus's reading of the lower-case form (ᾌσατε as ᾄσατε), then the readings
   // of a name its ending gives: a Hebrew name's (Ἰωναθάν after a high point, Ἰωὰβ at a verse's start: story mw-u2w5klk.448) or a Greek one's that is no verb's (Ἐλιοῦς, Μωσῆς, Ἁγγαίου, Μειχαίας)
   if (!context.capital?.(ref)) {
-    if (!context.opening?.(ref)) return [];
+    if (!context.opening?.(ref)) return lowerCaseName(form, context).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
     const lowered = lowerFirst(form);
     const known = lowered === form.normalize('NFC') ? undefined : morpheus?.get(morpheusKey(lowered));
     if (known?.analyses.length) return known.analyses.map((m) => ({ lemma: m.lemma, morph: m.code, support: 0, share: 0, via: [VIA_MORPHEUS_LOWER], source: 'morpheus' as const }));
@@ -2290,6 +2292,16 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
   // a name in -ς is a Greek nominative (masculine or feminine), a name in -είν a Hebrew one; the rest formNameLemma gave: every case of every gender (formNameReadings, the one rule of the three places)
   return formNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
 }
+/**
+ * The readings of a word Swete prints in lower case for a name (story mw-u2w5klk.932: 2Ch.34:20#6 χελκείᾳ, the name Χελκείας everywhere else): its letters with a capital are a case of a name in -ίας or -είας
+ * (iasNameForm) that Swete writes with a capital elsewhere in the file (context.capitalForm, a capital that opens no clause), so the name's readings of that shape. A common word of such an ending (αἰγίας,
+ * καταξίαν) has no capital spelling in the file and is offered none.
+ */
+const lowerCaseName = (form: string, context: CompleteContext): Array<{ lemma: string; morph: string }> => {
+  const [first, ...rest] = [...form.normalize('NFC')];
+  const capital = (first.toUpperCase() + rest.join('')).normalize('NFC');
+  return isCapital(capital) && !isCapital(form) && iasNameForm(capital) && context.capitalForm?.(capital) ? formNameReadings(capital) : [];
+};
 /** A word's first letter in lower case, in NFC (ᾌ is ᾄ): the form a capital that only opens a clause is written in elsewhere. */
 const lowerFirst = (form: string): string => {
   const [first, ...rest] = [...form.normalize('NFC')];

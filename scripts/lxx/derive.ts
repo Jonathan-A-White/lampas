@@ -279,17 +279,29 @@ export interface Trained {
   parser: Parser;
   /** every form the whole file writes in lower case somewhere, as keyOf writes it (lowerCaseForms): a capital on any other form is a name's, not a sentence's */
   lowerCase: ReadonlySet<string>;
+  /** every form the whole file writes with a capital that opens no clause somewhere, as keyOf writes it (capitalForms): a lower-case word of such a spelling is a name Swete printed so this once (story mw-u2w5klk.932) */
+  capital: ReadonlySet<string>;
 }
 
 export function train(input: DeriveInput, hide?: string): Trained {
   const rows = dictionaryRows(readTagnt(input.tagnt, hide));
-  return { index: formIndex(rows), parser: trainParser(rows, readTbesg(input.tbesg), indeclinableNames(rows, readTbesgNames(input.tbesg))), lowerCase: lowerCaseForms(input) };
+  return { index: formIndex(rows), parser: trainParser(rows, readTbesg(input.tbesg), indeclinableNames(rows, readTbesgNames(input.tbesg))), lowerCase: lowerCaseForms(input), capital: capitalForms(input) };
 }
 
 /** The forms Swete writes in lower case anywhere in the file (all 60 books), as keyOf writes them, for the capital rule (withCapitalNames). */
 export function lowerCaseForms(input: Pick<DeriveInput, 'versification' | 'words'>): Set<string> {
   const out = new Set<string>();
   for (const w of sweteTokens(input.versification, input.words).words) if (!isCapital(w.form)) out.add(keyOf(w.form));
+  return out;
+}
+
+/** The forms Swete writes with a capital that does not open a clause anywhere in the file (all 60 books), as keyOf writes them: a name's capital, for the lower-case word that spells one (story mw-u2w5klk.932). */
+export function capitalForms(input: Pick<DeriveInput, 'versification' | 'words'>): Set<string> {
+  const out = new Set<string>();
+  const { words } = sweteTokens(input.versification, input.words);
+  words.forEach((w, i) => {
+    if (isCapital(w.form) && !opensClause(words, i)) out.add(keyOf(w.form));
+  });
   return out;
 }
 
@@ -453,7 +465,7 @@ export function deriveBook(
   // and the capitals that do open one: a word with no candidate there is still a name when its ending is only a Hebrew name's (Ἰωναθάν after a high point, story mw-u2w5klk.448)
   // a word that is all of its clause is a letter name or a name set apart (isWholeClause), not the opening of one: the listing reads no Greek name in it (story mw-u2w5klk.484)
   const openingRefs = new Set(words.filter((w, i) => isCapital(w.form) && opensClause(words, i) && !isWholeClause(words, i)).map((w) => w.ref));
-  const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), opening: (ref) => openingRefs.has(ref), lowerCase: (form) => trained.lowerCase.has(keyOf(form)), parsed, known: (form) => { const counts = index.byKey.get(keyOf(form)); return counts ? analysesOf(counts) : []; } });
+  const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), opening: (ref) => openingRefs.has(ref), lowerCase: (form) => trained.lowerCase.has(keyOf(form)), capitalForm: (form) => trained.capital.has(keyOf(form)), parsed, known: (form) => { const counts = index.byKey.get(keyOf(form)); return counts ? analysesOf(counts) : []; } });
   return { book: book.toLowerCase(), words, signs, ...split(completed), beforeCheck: split(layers), agreement: checked.stats, parser, ...(morpheus ? { morpheusWords: layers.filter((w) => w.notes.some((n) => n === NOTE_MORPHEUS || n === NOTE_MORPHEUS_OVER || n === NOTE_MORPHEUS_BESIDE)).length } : {}) };
 }
 
