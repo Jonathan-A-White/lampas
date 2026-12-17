@@ -47,6 +47,9 @@ const letterOf = (page: Page, verse: number, name: string) => page.locator(`[dat
 const sheetOf = (page: Page) => page.getByRole('dialog', { name: /^Cross-references for / });
 const washed = (page: Page) => page.evaluate(() => (CSS.highlights.get('xref-phrase')?.size ?? 0) > 0);
 
+/** Waits for the sheet's slide-in (and its backdrop's fade) to end: a box measured while it slides stands up to 24 px low. */
+const sheetIsIn = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
+
 /** The reader's box scrolled so that the top of `target` stands `at` px from the top of the window. */
 const placeAt = (page: Page, target: string, at: number) =>
   page.evaluate(
@@ -64,10 +67,13 @@ test('Ezra 3:11: the sheet is at most six tenths of the screen, keeps the letter
   // the letter stands low in the window, where the sheet would cover it
   await placeAt(page, '[data-reader] [data-verse="11"] [data-xref="b"]', 700);
   await expect(b).toBeInViewport();
+  // the sheet slides in over 240 ms (src/index.css lp-sheet-in): slowed to 3 s, a measure taken the moment it is visible always lands on its way (mw-fnvjof.17.460)
+  await page.addStyleTag({ content: '.lp-sheet-in{animation-duration:3s !important}' });
   await b.click();
 
   const sheet = sheetOf(page);
   await expect(sheet).toBeVisible();
+  await sheetIsIn(page);
   await expect(sheet.getByRole('heading', { name: 'Ezra 3:11' })).toBeVisible();
   await expect(page.locator('[data-xref-group="b"]').locator('xpath=ancestor::button')).toHaveAttribute('aria-expanded', 'true');
   const box = (await sheet.boundingBox())!;
@@ -121,6 +127,7 @@ test('Genesis 1:1: a group of 56 ends with + 44 more, and the list scrolls insid
   await letterOf(page, 1, 'b').click();
   const sheet = sheetOf(page);
   await expect(sheet).toBeVisible();
+  await sheetIsIn(page);
   const chips = page.locator('[data-xref-sheet] a[data-xref-chip]');
   await expect(chips).toHaveCount(12);
   await page.getByRole('button', { name: '+ 44 more' }).click();
