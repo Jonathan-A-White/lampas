@@ -1,6 +1,7 @@
 // Listing gaps from Habakkuk and Zephaniah batch 1 (story mw-u2w5klk.893, from the closing comments of mw-u2w5klk.254 and .256): a masculine name in -ου that Morpheus reads only as a neuter name's genitive
 // (Zep.1:1#13 Ἀμορίου, Ἀμόριον N-GSN) has the masculine name's readings beside it; a compound Morpheus writes with a hyphen and the listing joins as the lexicon has it (Zep.3:19#17 ἐκπεπιεσμένην, ἐκ-πιέζω)
 // is listed with Morpheus's label in the support column, not a count of 0 the New Testament never gave. Never the network: the fakes of tests/unit/lxx-listing-gaps.test.ts.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NOTE_NOT_IN_NT, capitalNamesBesideMorpheus, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { completeReadings } from '../../scripts/lxx/complete';
@@ -61,5 +62,15 @@ describe('an Attic future in -ῶνται of a verb in -άζω is no present (mw
     const [done] = completeReadings([word], () => form, undefined, parser, {});
     const got = names(done.candidates.filter((c) => !c.hidden));
     expect(got).toEqual([nfc('διαρπάζω V-FMI-3P')]);
+  });
+});
+
+describe('Zep.1:1#13 Ἀμορίου is a chosen row under the lemma the listing offers (mw-u2w5klk.933)', () => {
+  const rows = readFileSync('data/lxx/choices/zep-01.tsv', 'utf8').split('\n').filter((l) => l.startsWith('Zep.1:1#13\t'));
+
+  it('holds one row, N-GSM Ἀμορίας, unmarked at 0.80 with no note: the listing offers Ἀμορίας N-GSM (the first test above), not Ἀμαρίας', () => {
+    expect(rows).toHaveLength(1);
+    const [, parsing, lemma, mark, confidence, note] = rows[0].split('\t');
+    expect([parsing, nfc(lemma), mark, confidence, note]).toEqual(['N-GSM', nfc('Ἀμορίας'), '', '0.80', '']);
   });
 });
