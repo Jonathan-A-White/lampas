@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.660
+_2026-12-17_
+- Fixed: a psalm's verse is now written 'Psalm 23:1' in the quiz, the drills and the example sheets, not 'Psalms 23:1'.
+- Fixed: A sentence diagram you had kept for a psalm verse shows again instead of being drawn anew.
+
 ## 0.7.659
 _2026-12-17_
 - Fixed: the reading check now names a single psalm in the singular, 'Psalm 23:1', when it asks the tutor to listen to a reading.

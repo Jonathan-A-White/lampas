@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.660",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.468",
+    "kind": "fixed",
+    "text": "a psalm's verse is now written 'Psalm 23:1' in the quiz, the drills and the example sheets, not 'Psalms 23:1'."
+  },
+  {
+    "version": "0.7.660",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.469",
+    "kind": "fixed",
+    "text": "A sentence diagram you had kept for a psalm verse shows again instead of being drawn anew."
+  },
+  {
     "version": "0.7.659",
     "date": "2026-12-17",
     "story": "mw-fnvjof.17.467",
