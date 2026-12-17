@@ -179,10 +179,9 @@ function phoneVoiceReads(): void {
 
 /** The phone voice finishes each utterance until the reading is over. */
 async function phoneVoiceReadsToTheEnd(): Promise<void> {
-  const end = Date.now() + 60_000;
-  while (getReading().status !== 'idle' && Date.now() < end) {
+  for (let i = 0; i < 400 && getReading().status !== 'idle'; i++) {
+    await vi.waitFor(() => expect(synth.speaking || getReading().status === 'idle').toBe(true), { timeout });
     if (synth.speaking) synth.finish();
-    else await new Promise((resolve) => setTimeout(resolve, 20));
   }
   expect(getReading().status).toBe('idle');
 }
