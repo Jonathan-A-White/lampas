@@ -22,8 +22,8 @@ export interface XrefPlace {
 /** The verses left, at the numbers of the entries they were left from. */
 export const xrefTrail = createTrail<XrefPlace>();
 
-/** How long a Reader that has come back may take to draw the list again (it loads its chapter and the book's references afresh) before the list's entry is let go. */
-export const XREF_RETURN_MS = 3000;
+/** How long a Reader that has come back may take to draw the list again (it loads its chapter and the book's references afresh, slowly on a loaded phone) before the list's entry is let go: the entry is only taken while he is still on it, so a long wait does no harm. */
+export const XREF_RETURN_MS = 10_000;
 
 let returning: { place: XrefPlace; at: number } | null = null;
 const returnWatchers = new Set<(place: XrefPlace) => void>();
