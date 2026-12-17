@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.649
+_2026-12-17_
+- Fixed: a variant's small witness tag (NA) now sits inside its own box beside the other reading, instead of running into the word and leaving an empty box.
+
 ## 0.7.648
 _2026-12-16_
 - New: Tap a small cross-reference letter to see the other passages that bear on that phrase, and tap a passage to read it without leaving the page.

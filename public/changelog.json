@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.649",
+    "date": "2026-12-17",
+    "story": "mw-9ji6ek0.47",
+    "kind": "fixed",
+    "text": "a variant's small witness tag (NA) now sits inside its own box beside the other reading, instead of running into the word and leaving an empty box."
+  },
+  {
     "version": "0.7.648",
     "date": "2026-12-16",
     "story": "mw-fnvjof.17.430",
