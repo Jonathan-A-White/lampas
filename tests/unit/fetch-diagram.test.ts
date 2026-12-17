@@ -186,4 +186,36 @@ describe('fetchDiagram', () => {
     };
     await expect(fetchDiagram(col3, verses, 'english', { ask, key })).rejects.toThrow('No licence');
   });
+
+  describe('a diagram kept for a psalm verse before mw-fnvjof.17.464 (kept under \'Psalms 23:1\', now named \'Psalm 23:1\', mw-fnvjof.17.469)', () => {
+    // Colossians 3:1's words, filed as Psalm 23:1 of Lampas
+    const psalm: Chapter = { ...col3, code: 'psa', book: 'Psalms', chapter: 23, verses: col3.verses.map((v) => ({ ...v, ref: { book: 'psa', chapter: 23, verse: v.n } })) };
+    const psalmVerses = [psalm.verses.find((v) => v.n === 1)!];
+
+    it('is shown with no ask', async () => {
+      await keepDiagram('Psalms 23:1', 'english', good, 5);
+      const { ask, asked } = fakeAsk();
+      const got = await fetchDiagram(psalm, psalmVerses, 'english', { ask, key });
+      expect(got).toMatchObject({ ok: true, diagram: good, kept: true });
+      expect(asked).toHaveLength(0);
+    });
+
+    it('is read for one sentence of the verse and for a passage too', async () => {
+      await keepDiagram('Psalms 23:1, one sentence (1 of 2 in verse 1)', 'english', good, 5);
+      await keepDiagram('Psalms 23:1-2', 'greek', good, 5);
+      expect(await getDiagram('Psalm 23:1, one sentence (1 of 2 in verse 1)', 'english')).toEqual(good);
+      expect(await getDiagram('Psalm 23:1-2', 'greek')).toEqual(good);
+      expect(await getDiagram('Psalm 23:2', 'greek')).toBeUndefined();
+    });
+
+    it('is not used by a redraw, and the redraw is kept under the new name, which is read first from then on', async () => {
+      await keepDiagram('Psalms 23:1', 'english', bad, 5);
+      const { ask, asked } = fakeAsk(good);
+      await fetchDiagram(psalm, psalmVerses, 'english', { ask, key, redraw: true });
+      expect(asked).toHaveLength(1);
+      expect(await getDiagram('Psalm 23:1', 'english')).toEqual(good);
+      const again = await fetchDiagram(psalm, psalmVerses, 'english', { ask: fakeAsk().ask, key });
+      expect(again).toMatchObject({ ok: true, diagram: good, kept: true });
+    });
+  });
 });
