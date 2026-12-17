@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.653
+_2026-12-17_
+- New: In the cross-reference list, the credit "CrossReferences.org" is now a link to that site.
+
 ## 0.7.652
 _2026-12-17_
 - New: Opening a passage from a verse's cross-references now leaves a chip back to that verse, and Back or the chip brings you home to the list as you left it.
