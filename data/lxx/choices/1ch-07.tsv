@@ -189,7 +189,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.26:3#3	N-NSM	Ἐλιωναίς		0.80	
 1Ch.26:4#2	T-DSM	ὁ		0.80	
 1Ch.26:4#3	N-DSM	Ἀβδοδόμ		0.80	
-1Ch.26:4#5	N-NSM	Σαμαίας	guess	0.40	guess: the model chose outside the candidates
+1Ch.26:4#5	N-NSM	Σαμαίας		0.80	
 1Ch.26:4#8	N-NSM	Ἰωζαβάθ		0.80	
 1Ch.26:4#9	N-NSM	Ἰωάθ		0.80	
 1Ch.26:4#10	N-NSM	Σωχάρ		0.80	
@@ -198,7 +198,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.26:5#1	N-NSM	Ἀμειήλ		0.80	
 1Ch.26:5#2	N-NSM	Ἰσαχάρ		0.80	
 1Ch.26:5#3	N-NSM	Ἰαφθοσλααθί		0.80	
-1Ch.26:6#3	N-DSM	Σαμαίας	guess	0.40	guess: the model chose outside the candidates
+1Ch.26:6#3	N-DSM	Σαμαίας		0.80	
 1Ch.26:6#5	P-GSM	αὐτός		0.80	
 1Ch.26:6#8	T-GSM	ὁ		0.80	
 1Ch.26:6#9	A-GSM	πρωτότοκος		0.80	

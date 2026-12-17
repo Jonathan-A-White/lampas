@@ -23,7 +23,7 @@ import { RAW_DIR, STEP, SWETE, SWETE_VERSIFICATION, SWETE_WORDS, TAGNT_FILES, fe
 import { AGREEMENT_LAYER, checkAgreement, type AgreementStats } from './agreement';
 import { bareOf, bookOf, hasAccent, hasLower, hasTwoAccents, keyOf, spellings, sweteTokens, type EditorSign, type SweteWord } from './swete';
 import { analysesOf, formIndex, readTagnt, settle, type Analysis, type FormIndex } from './tagnt';
-import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, indeclinableNames, isCapital, isThinLone, letterNameLemma, misprintedNameForm, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type NameIndex, type Parser } from './parser';
+import { byAnalogy, dictionaryRows, formNameCandidates, formNameLemma, iasNameForm, indeclinableNames, isCapital, isThinLone, letterNameLemma, misprintedNameForm, nameBesideMorpheus, nameCandidates, parse, settleParsed, trainParser, type Candidate, type NameIndex, type Parser } from './parser';
 import { TBESG_FILE, lemmaCount, readTbesg, readTbesgNames } from './tbesg';
 
 export const OUT_DIR = join('data', 'lxx');
@@ -359,6 +359,27 @@ const VIA_CAPITAL_LEXICON = 'a capital mid-clause: a lexicon has a name spelled 
 const VIA_CAPITAL_FORM = 'a capital mid-clause: the form itself as the lemma (Swete never writes it in lower case; an ending a Hebrew name has)';
 
 /**
+ * A word only Morpheus reads, given the name its capital and its shape owe it (parser.ts nameBesideMorpheus; the part of withCapitalNames that reads such a word, apart so a test can give it one). `opens`: the word opens a
+ * clause, whose capital says nothing of a name in -ς (a participle or an adjective as often: Προκαθίσας, 4Ma.5:1), but a name in -ίας whose every Morpheus reading is an adjective of a lemma with a capital (Σαμαῖος, Morpheus's gentilic
+ * for Σαμαίας, 1Ch.26:4#5 υἱοί Σαμαίας) is no participle's. `lowerCase`: Swete writes the form in lower case elsewhere. A reading of a name in -ίας or -ίαν that Morpheus also gives is the rules' own (a word the rules read at all
+ * has Morpheus's readings left out, weighMorpheus, when it shares one): it is given the source 'form' in Morpheus's place, so it is no reading only the cache offers and a chosen row may name it (story mw-u2w5klk.890:
+ * Ἀμασίας N-NSM, Amo.7:10#3). The word as it was when no name is owed it.
+ */
+export function capitalNamesBesideMorpheus(out: PendingWord, form: string, opens: boolean, lowerCase: boolean): PendingWord {
+  const ias = iasNameForm(form) && out.candidates.every((c) => isCapital(c.lemma) && c.morph.startsWith('A-'));
+  if (opens && /[ςσ]$/u.test(bareOf(form)) && !ias) return out;
+  if (lowerCase) return out;
+  const owedName = nameBesideMorpheus(form, out.candidates);
+  // the rules' readings of the form, whatever Morpheus's own nouns are: the ones among them Morpheus also gives are the rules'
+  const shape = iasNameForm(form) && /ι(ασ|αν)$/.test(bareOf(form)) ? new Set(nameBesideMorpheus(form, out.candidates.filter((c) => !c.morph.startsWith('N-'))).map((c) => `${bareOf(c.lemma)}|${isCapital(c.lemma)}|${c.morph}`)) : new Set<string>();
+  const agrees = (c: WordCandidate): boolean => shape.has(`${bareOf(c.lemma)}|${isCapital(c.lemma)}|${c.morph}`);
+  if (owedName.length === 0 && !out.candidates.some(agrees)) return out;
+  const via = [VIA_CAPITAL_FORM];
+  const own = out.candidates.map((c) => (agrees(c) ? { ...c, via, source: 'form' as const } : c));
+  return { ref: out.ref, candidates: [...own, ...owedName.map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const, beside: true as const }))], notes: [...out.notes, NOTE_CAPITAL_NAME] };
+}
+
+/**
  * The capital rule (story mw-u2w5klk.25). Layers 1 and 2 read a form's letters with its capital lowered, so a name spelled as a common word settles as that word: Σηών
  * as σής, Ἀμμών as ἄμμος, Γάζης as the treasury of Acts 8:27. A word written with a capital that does not open a verse or a clause (opensClause, or all of its clause:
  * isWholeClause), which the layers settled on a lemma in lower case or left pending with only such candidates of their own, is not left so when either of two things
@@ -378,13 +399,7 @@ function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<Deriv
     // a word only Morpheus reads (Χεβρών as a Greek noun in two cases, Γάλγαλα in the feminine nominative and vocative, Ἰαβείς as the aorist of ἰάπτω) is also owed the name its shape gives (parser.ts nameBesideMorpheus), beside;
     // one that opens a verse or a clause too (story mw-u2w5klk.616: Σάρα, Gen.16:1#1, read as σάρον alone), when Swete never writes the form in lower case: a capital there says nothing, the print does;
     // but not in -ς, where a verse's first word is a participle or an adjective as often as a name (Προκαθίσας, 4Ma.5:1; Εὔνους, 4Ma.4:3)
-    if (!isDerived(out) && out.candidates.length > 0 && out.candidates.every((c) => c.source === 'morpheus') && !(opens && /[ςσ]$/u.test(bareOf(word.form)))) {
-      if (trained.lowerCase.has(keyOf(word.form))) return out;
-      const owedName = nameBesideMorpheus(word.form, out.candidates);
-      if (owedName.length === 0) return out;
-      const via = [VIA_CAPITAL_FORM];
-      return { ref: out.ref, candidates: [...out.candidates, ...owedName.map((c) => ({ ...c, support: 0, share: 0, via, source: 'form' as const, beside: true as const }))], notes: [...out.notes, NOTE_CAPITAL_NAME] };
-    }
+    if (!isDerived(out) && out.candidates.length > 0 && out.candidates.every((c) => c.source === 'morpheus')) return capitalNamesBesideMorpheus(out, word.form, opens, trained.lowerCase.has(keyOf(word.form)));
     if (opens) return out;
     // a Hebrew name the layers settled on another word (story mw-u2w5klk.349.249): the name is added beside what they settled, and the word is pending for the model
     const misread = MISREAD_NAMES.get(acuteForm(word.form));

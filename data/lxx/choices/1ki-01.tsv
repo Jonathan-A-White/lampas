@@ -78,7 +78,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.1:15#8	T-ASN	ὁ		0.80	
 1Ki.1:15#9	N-ASN	ταμεῖον		0.80	
 1Ki.1:15#16	N-NSF	Ἀβεισά		0.80	
-1Ki.1:15#18	N-NSF	Σωμανεῖτις		0.80	
+1Ki.1:15#18	N-NSF	Σωμανείτις		0.80	
 1Ki.1:16#2	V-AAI-3S	κύπτω		0.80	
 1Ki.1:16#3	N-NSF	Βηρσάβεε		0.80	
 1Ki.1:16#12	I-NSN	τίς		0.80	
@@ -353,7 +353,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.2:20#14	N-ASN	πρόσωπον		0.80	
 1Ki.2:20#26	V-FAI-1S	ἀποστρέφω		0.80	
 1Ki.2:21#5	N-NSF	Ἀβεισά		0.80	
-1Ki.2:21#7	N-NSF	Σωμανεῖτις		0.80	
+1Ki.2:21#7	N-NSF	Σωμανείτις		0.80	
 1Ki.2:21#8	T-DSM	ὁ		0.80	
 1Ki.2:21#9	N-DSM	Ἀδωνειά		0.80	
 1Ki.2:22#3	N-NSM	Σαλωμών		0.80	

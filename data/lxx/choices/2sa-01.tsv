@@ -186,7 +186,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.2:2#6	N-ASM	Χεβρών		0.80	
 2Sa.2:2#11	P-GSM	αὐτός		0.80	
 2Sa.2:2#12	N-NSF	Ἀχινόομ		0.80	
-2Sa.2:2#14	N-NSF	Ἰσραηλεῖτις		0.80	
+2Sa.2:2#14	N-NSF	Ἰσραηλείτις		0.80	
 2Sa.2:2#16	N-NSF	Ἀβειγαία		0.80	
 2Sa.2:2#19	N-GSM	Ναβάλ		0.80	
 2Sa.2:2#20	T-GSM	ὁ		0.80	
@@ -420,7 +420,7 @@ ref	parsing	lemma	mark	confidence	note
 2Sa.3:2#7	N-DSM	Χεβρών		0.80	
 2Sa.3:2#12	P-GSM	αὐτός		0.80	
 2Sa.3:2#13	N-NSM	Ἀμνών		0.80	
-2Sa.3:2#17	N-GSF	Ἰσραηλίτις		0.80	
+2Sa.3:2#17	N-GSF	Ἰσραηλείτις		0.80	
 2Sa.3:3#4	P-GSM	αὐτός		0.80	
 2Sa.3:3#5	N-NSM	Δαλουιά		0.80	
 2Sa.3:3#7	N-GSF	Ἀβειγαία		0.80	

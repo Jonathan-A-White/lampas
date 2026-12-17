@@ -1509,15 +1509,16 @@ describe('the cases a name, an adjective and a letter numeral have that the list
   });
 
   it('offers a name in -ις/-ιδος its genitive under the nominative: Ἰσραηλίτιδος (2Sa.3:2#17), Γαλααδείτιδος (2Sa.2:4#27)', () => {
-    expect(listed('Ἰσραηλίτιδος', [], named)).toEqual(expect.arrayContaining([nfc('Ἰσραηλίτις N-GSF'), nfc('Ἰσραηλίτις N-GSM')]));
+    expect(listed('Ἰσραηλίτιδος', [], named)).toEqual(expect.arrayContaining([nfc('Ἰσραηλείτις N-GSF'), nfc('Ἰσραηλείτις N-GSM')]));
     expect(listed('Γαλααδείτιδος', [], named)).toContain(nfc('Γαλααδείτις N-GSF'));
   });
 
   it('offers the accusative plural of a name in -ις its case under the nominative: Μωαβείτιδας, Ἀμμανίτιδας (1Ki.11:1#23-24; story mw-u2w5klk.713)', () => {
     expect(listed('Μωαβείτιδας', [], named)).toContain(nfc('Μωαβείτις N-APF'));
-    expect(listed('Ἀμμανίτιδας', [], named)).toContain(nfc('Ἀμμανίτις N-APF'));
+    // (a name in -ίτις is the lemma in -είτις: story mw-u2w5klk.890)
+    expect(listed('Ἀμμανίτιδας', [], named)).toContain(nfc('Ἀμμανείτις N-APF'));
     // the genitive of a name in -ις is still read (Ἰσραηλίτιδος), and a word in lower case is not a name
-    expect(listed('Ἰσραηλίτιδος', [], named)).toContain(nfc('Ἰσραηλίτις N-GSF'));
+    expect(listed('Ἰσραηλίτιδος', [], named)).toContain(nfc('Ἰσραηλείτις N-GSF'));
     expect(listed('μωαβείτιδας', [], named)).toEqual([]);
   });
 
