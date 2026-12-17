@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.658
+_2026-12-17_
+- Fixed: a sentence diagram of a single psalm verse now names it 'Psalm 23:1' instead of 'Psalms 23:1'.
+
 ## 0.7.657
 _2026-12-17_
 - Fixed: The Verse view and its Logos sheet now say "Psalm 23:1" for one psalm instead of "Psalms 23:1".

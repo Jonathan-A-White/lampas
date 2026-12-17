@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.658",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.464",
+    "kind": "fixed",
+    "text": "a sentence diagram of a single psalm verse now names it 'Psalm 23:1' instead of 'Psalms 23:1'."
+  },
+  {
     "version": "0.7.657",
     "date": "2026-12-17",
     "story": "mw-fnvjof.17.463",
