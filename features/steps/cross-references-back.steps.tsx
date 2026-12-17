@@ -119,11 +119,15 @@ const BOOKS: Record<string, string> = { Ezra: 'ezr', Psalms: 'psa' };
 
 const homeWithSheet = async (_: unknown, place: string, name: string, group: string): Promise<void> => {
   const [book, chapter] = place.split(' ');
-  await waitFor(() => readerShows(BOOKS[book], Number(chapter)));
-  await waitFor(() => expect(sheet()).toHaveAttribute('aria-label', name));
-  await waitFor(() => expect(openGroup()).toBe(group));
-  // the entry beneath the place he came from is the list's own: no card's entry is left above it
-  expect((window.history.state as { sheet?: number } | null)?.sheet).toBe(1);
+  // one wait over all of it, so every look is of the same moment: Back steps down over the card's entry to the list's, the Reader draws its chapter again and opens the list on its group,
+  // and the entry's depth settles after; separate waits looked at the later ones with one look once the earlier had passed (mw-fnvjof.17.466)
+  await waitFor(() => {
+    readerShows(BOOKS[book], Number(chapter));
+    expect(sheet()).toHaveAttribute('aria-label', name);
+    expect(openGroup()).toBe(group);
+    // the entry beneath the place he came from is the list's own: no card's entry is left above it
+    expect((window.history.state as { sheet?: number } | null)?.sheet).toBe(1);
+  });
 };
 
 const firstChipReads = async (_: unknown, text: string, name: string): Promise<void> => {
