@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.652
+_2026-12-17_
+- New: Opening a passage from a verse's cross-references now leaves a chip back to that verse, and Back or the chip brings you home to the list as you left it.
+
 ## 0.7.651
 _2026-12-17_
 - Fixed: Hands-free no longer goes deaf when a reading is paused or the microphone was busy for a moment, and what you send about it now says why.

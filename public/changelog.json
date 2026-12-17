@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.652",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.431",
+    "kind": "new",
+    "text": "Opening a passage from a verse's cross-references now leaves a chip back to that verse, and Back or the chip brings you home to the list as you left it."
+  },
+  {
     "version": "0.7.651",
     "date": "2026-12-17",
     "story": "mw-rl10piw.79",
