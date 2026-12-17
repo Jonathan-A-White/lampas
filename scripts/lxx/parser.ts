@@ -724,9 +724,12 @@ export function nameBesideMorpheus(form: string, have: ReadonlyArray<{ lemma: st
   // a lemma with a capital that is not the form (Λυδός for Λυδοί, a Greek name Morpheus declines) or that is the form of no noun (Συριστί, an adverb) is a name Morpheus has right: it keeps what it gives
   // (not Εἴρα N-GSF for Εἴρας, 2Sa.20:26#3: a feminine's genitive is also the masculine in -ας, the name's nominative; story mw-u2w5klk.698)
   const genitiveOfFeminine = capitals.some((c) => c.morph === 'N-GSF' && `${bareOf(c.lemma)}σ` === bareOf(form));
-  if (capitals.length > 0 && !genitiveOfFeminine && !capitals.some((c) => c.morph.startsWith('N-') && bareOf(c.lemma) === bareOf(form))) return [];
+  // (nor Ἀμόριον N-GSN for Ἀμορίου, Zep.1:1#13: the genitive of a neuter place's name in -ιον is the genitive of a man's name in -ίας or -ος as well, and a form in -ου that Morpheus reads as a neuter's alone is owed the masculine; story mw-u2w5klk.893)
+  const genitiveOfNeuter = capitals.length > 0 && /(ου|ῳ)$/.test(bareOf(form)) && capitals.every((c) => /^N-[GD]SN$/.test(c.morph) && bareOf(c.lemma) !== bareOf(form));
+  const owedMasculine = genitiveOfFeminine || genitiveOfNeuter;
+  if (capitals.length > 0 && !owedMasculine && !capitals.some((c) => c.morph.startsWith('N-') && bareOf(c.lemma) === bareOf(form))) return [];
   // a name Morpheus has with a capital lemma of the form's own gets the cases a name Greek does not decline has (Καδής: Morpheus's N-NSM alone, a feminine genitive Deu.9:23#7), not the Greek name's readings, which it reads right
-  const out = capitals.length > 0 && !genitiveOfFeminine ? [...hebrewNameReadings(form), ...indeclinableSReadings(form)] : formNameReadings(form);
+  const out = capitals.length > 0 && !owedMasculine ? [...hebrewNameReadings(form), ...indeclinableSReadings(form)] : formNameReadings(form);
   const f = form.normalize('NFC');
   const d = f.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '');
   if (/[^αεηιουω]α$/.test(d)) {

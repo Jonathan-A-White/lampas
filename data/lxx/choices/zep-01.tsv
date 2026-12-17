@@ -4,7 +4,7 @@ Zep.1:1#8	T-GSM	ὁ		0.80
 Zep.1:1#9	N-GSM	Χουσεί		0.80	
 Zep.1:1#11	N-GSM	Γοδολίας		0.80	
 Zep.1:1#12	T-GSM	ὁ		0.80	
-Zep.1:1#13	N-GSM	Ἀμαρίας	guess	0.40	guess: the model chose outside the candidates
+Zep.1:1#13	N-GSM	Ἀμαρίας	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept: the listing's Ἀμορίας is the text's -ου read as -ίας; Ἀμαρίας is the lemma of the name's other rows (1Ch.7:8#4, 2Ch.19:11#3)
 Zep.1:1#20	N-GSM	Ἀμών		0.80	
 Zep.1:1#22	N-GSM	Ἰούδας		0.80	
 Zep.1:3#4	N-NPN	κτῆνος		0.80	
