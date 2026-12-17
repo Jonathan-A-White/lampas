@@ -220,12 +220,53 @@ export function ipaLanguageOf(hash: string): CourseLanguage {
 
 const urlFor = (hash: string) => `${window.location.pathname}${window.location.search}${hash}`;
 
+/**
+ * The running number of the history entries (mw-fnvjof.17.431): while a Reader is on screen (startEntryNumbers), each entry the app pushes carries in history.state.entryNo one more than
+ * the entry it was pushed from, and a sheet's entry, which copies the state beneath it (src/ui/sheetBack.ts), counts its depth on top. So the difference of two numbers is how many steps
+ * of Back lie between their entries, which the way back to a verse left for a cross-reference counts on (src/xrefs/trail.ts). An entry with no number (a typed address, a cold open, one
+ * pushed while no Reader was mounted) is given 0 when a Reader sees it, the start of a new count: nothing behind it is counted from there. With no Reader mounted (a test of one screen)
+ * nothing is numbered and every entry's state is what its opener gives.
+ */
+type Numbered = { entryNo?: number; sheet?: number } | null;
+let numbering = 0;
+
+/** The number of the entry he is on, or null for one with none. */
+export function entryNumber(): number | null {
+  const state = window.history.state as Numbered;
+  return typeof state?.entryNo === 'number' ? state.entryNo + (state.sheet ?? 0) : null;
+}
+
+/** Gives the entry he is on the number 0 when it has none (see entryNumber); true when it did. */
+function numberHere(): boolean {
+  if (numbering === 0 || entryNumber() !== null) return false;
+  const state = window.history.state as Numbered;
+  window.history.replaceState({ ...(state ?? {}), entryNo: -(state?.sheet ?? 0) }, '', window.location.href);
+  return true;
+}
+
+/** Pushes an entry, numbered one more than the entry he is on while numbering is on. */
+function pushEntry(state: object | null, title: string, url: string): void {
+  const from = entryNumber();
+  window.history.pushState(numbering > 0 ? { ...(state ?? {}), entryNo: (from ?? -1) + 1 } : state, title, url);
+}
+
+/** Numbers the entries from now on (a Reader calls it as it mounts); the function returned stops it. The entry he is on, and each one Back or Forward reaches, is numbered if it was not. */
+export function startEntryNumbers(): () => void {
+  numbering += 1;
+  const stop = watchAddress(numberHere);
+  if (numberHere()) notify();
+  return () => {
+    numbering -= 1;
+    stop();
+  };
+}
+
 /** Opens a screen; `replace` swaps the current history entry instead of adding one. Opening the screen he is already on adds nothing (a double tap). */
 export function navigate(route: Route, options: { replace?: boolean; tutor?: boolean } = {}): void {
   if (options.replace) replaceHash(hashFor(route));
   else {
     if (window.location.hash === hashFor(route)) return;
-    window.history.pushState(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(hashFor(route)));
+    pushEntry(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(hashFor(route)));
     notify();
   }
 }
@@ -234,7 +275,7 @@ export function navigate(route: Route, options: { replace?: boolean; tutor?: boo
 export function openIpaCourse(language: CourseLanguage = 'grc'): void {
   const hash = ipaHash(language);
   if (window.location.hash === hash) return;
-  window.history.pushState(null, '', urlFor(hash));
+  pushEntry(null, '', urlFor(hash));
   notify();
 }
 
@@ -261,7 +302,7 @@ export function helpPageOf(hash: string): string | undefined {
 export function openHelpPage(id: string): void {
   const hash = `#/help?page=${encodeURIComponent(id)}`;
   if (window.location.hash === hash) return;
-  window.history.pushState(null, '', urlFor(hash));
+  pushEntry(null, '', urlFor(hash));
   notify();
 }
 
@@ -312,7 +353,7 @@ export function libraryHash({ kind, book, import: importing, share, search }: Li
 export function openLibrary(address: LibraryAddress = {}): void {
   const hash = libraryHash(address);
   if (window.location.hash === hash) return;
-  window.history.pushState(null, '', urlFor(hash));
+  pushEntry(null, '', urlFor(hash));
   notify();
 }
 
@@ -337,7 +378,7 @@ export const variantLessonHash = (n?: number): string => (n === undefined ? LESS
 export function openVariantLesson(n?: number): void {
   const hash = variantLessonHash(n);
   if (window.location.hash === hash) return;
-  window.history.pushState(null, '', urlFor(hash));
+  pushEntry(null, '', urlFor(hash));
   notify();
 }
 
@@ -375,7 +416,7 @@ export function openMemorizeSession(ref: string, lang: MemorizeLang, options: { 
   const hash = memorizeSessionHash(ref, lang);
   if (options.replace) return replaceHash(hash);
   if (window.location.hash === hash) return;
-  window.history.pushState(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(hash));
+  pushEntry(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(hash));
   notify();
 }
 
@@ -389,7 +430,7 @@ export function closeMemorize(): void {
 export function openVerseList(id: number, options: { tutor?: boolean } = {}): void {
   const hash = verseListHash(id);
   if (window.location.hash === hash) return;
-  window.history.pushState(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(hash));
+  pushEntry(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(hash));
   notify();
 }
 
@@ -405,7 +446,7 @@ export function requestsOf(hash: string): RequestsOrigin {
 export function openRequests(from: RequestsOrigin): void {
   const hash = from === 'about' ? '#/requests?from=about' : '#/requests';
   if (window.location.hash === hash) return;
-  window.history.pushState(null, '', urlFor(hash));
+  pushEntry(null, '', urlFor(hash));
   notify();
 }
 
@@ -425,7 +466,7 @@ type LicenceEntry = { licencePage?: boolean } | null;
 export function openLicence(from: LicenceOrigin): void {
   const hash = from === 'reader' ? '#/unlock?from=reader' : '#/unlock';
   if (window.location.hash === hash) return;
-  window.history.pushState({ licencePage: true } satisfies LicenceEntry, '', urlFor(hash));
+  pushEntry({ licencePage: true } satisfies LicenceEntry, '', urlFor(hash));
   notify();
 }
 
@@ -440,7 +481,7 @@ export function closeLicence(origin: LicenceOrigin): void {
 
 /** Opens the reader at a chapter and verse, as a new Back step; `tutor` marks the entry as one the tutor took him to. */
 export function openReader(address: Pick<ReaderAddress, 'book' | 'chapter' | 'verse'>, options: { tutor?: boolean } = {}): void {
-  window.history.pushState(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(readerHash(address)));
+  pushEntry(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null, '', urlFor(readerHash(address)));
   notify();
 }
 
@@ -449,6 +490,9 @@ export function openReader(address: Pick<ReaderAddress, 'book' | 'chapter' | 've
  * would otherwise step over the sheet's entry at the moment the screen mounts a new one). */
 export function replaceReader(address: Pick<ReaderAddress, 'book' | 'chapter'>): void {
   const kept = { ...(window.history.state as Record<string, unknown> | null) };
+  // the entry keeps its place in the count of entries (entryNumber), which counted the sheet's depth
+  const at = entryNumber();
+  if (at !== null) kept.entryNo = at;
   delete kept.sheet;
   window.history.replaceState(kept, '', urlFor(readerHash(address)));
   notify();
@@ -457,7 +501,7 @@ export function replaceReader(address: Pick<ReaderAddress, 'book' | 'chapter'>):
 /** Opens an address of the app that is not a screen's own (a link, '#/?ref=Rom.8.28', src/nav/links.ts), as a new Back step. A change of `location.hash` would fire a
  * popstate, which an open sheet takes for Back. */
 export function openHash(hash: string): void {
-  window.history.pushState(null, '', urlFor(hash));
+  pushEntry(null, '', urlFor(hash));
   notify();
 }
 
@@ -470,14 +514,14 @@ export function openVerse(verse: number): void {
   const here = readerOf(window.location.hash);
   delete here.passage;
   delete here.passageTo;
-  window.history.pushState({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash({ ...here, verse })));
+  pushEntry({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash({ ...here, verse })));
   notify();
 }
 
 /** Opens the Verse view on a verse of any New Testament chapter (a verse the tutor named, mw-5r3p30.123), as a new Back step: the Reader opens that chapter at the verse and
  * Back returns to where he was. */
 export function openVerseAt(place: Pick<ReaderAddress, 'book' | 'chapter' | 'verse' | 'view' | 'weave'>): void {
-  window.history.pushState({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash(place)));
+  pushEntry({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash(place)));
   notify();
 }
 
@@ -486,13 +530,13 @@ export function openPassage(first: number): void {
   const here = readerOf(window.location.hash);
   delete here.verse;
   delete here.passageTo;
-  window.history.pushState({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash({ ...here, passage: first })));
+  pushEntry({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash({ ...here, passage: first })));
   notify();
 }
 
 /** Opens the same view on any run of verses of a chapter (a passage lesson's range, '1jn.1.1-4'), as a new Back step: the Reader opens that chapter and Back returns to where he was. */
 export function openVerseRange(range: { book: string; chapter: number; from: number; to: number } & Pick<ReaderAddress, 'view' | 'weave'>): void {
-  window.history.pushState({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash({ view: range.view, weave: range.weave, book: range.book, chapter: range.chapter, passage: range.from, passageTo: range.to })));
+  pushEntry({ verseView: true } satisfies VerseEntry, '', urlFor(readerHash({ view: range.view, weave: range.weave, book: range.book, chapter: range.chapter, passage: range.from, passageTo: range.to })));
   notify();
 }
 
@@ -556,7 +600,7 @@ export function showPlacementCard(card: string): void {
 
 /** Opens the placement as a new Back step, remembering where it was started from so its way out returns there. */
 export function openPlacement(from: PlacementOrigin): void {
-  window.history.pushState(null, '', urlFor(from === 'goal' ? '#/placement?from=goal' : '#/placement'));
+  pushEntry(null, '', urlFor(from === 'goal' ? '#/placement?from=goal' : '#/placement'));
   notify();
 }
 
@@ -577,7 +621,7 @@ const soundLessonHash = ({ lesson, step }: SoundLessonAddress): string => `#/sou
 
 /** Opens a Hard sounds lesson at its first step, as a new Back step. */
 export function openSoundLesson(lesson: string): void {
-  window.history.pushState(null, '', urlFor(soundLessonHash({ lesson, step: 0 })));
+  pushEntry(null, '', urlFor(soundLessonHash({ lesson, step: 0 })));
   notify();
 }
 
@@ -589,7 +633,7 @@ export function showSoundStep(step: number): void {
 
 /** Opens a Paradigms table (or the list, with none) as a new Back step. */
 export function openParadigm(address: ParadigmAddress): void {
-  window.history.pushState(null, '', urlFor(paradigmHash(address)));
+  pushEntry(null, '', urlFor(paradigmHash(address)));
   notify();
 }
 
