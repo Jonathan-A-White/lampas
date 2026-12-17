@@ -4,7 +4,7 @@
 // with it. A chip is a ReferenceLink (src/markdown/ReferenceCard.tsx): a tap opens the card every reference in Lampas opens, over the sheet, and Back or Close closes the card and leaves the sheet. A group over 12
 // passages ends with '+ <n> more', which shows the rest in place (the build's `more` says which stand behind it, public/xrefs). The sheet is at most six tenths of the screen's height and its list scrolls inside
 // it; its foot gives the credit. Close, Back, Escape, a drag down on its handle and a tap outside close it (src/ui/sheetBack.ts, src/ui/sheetDrag.ts). The Reader moves its text to keep the tapped phrase in sight
-// above the sheet, from the height the sheet reports (`onHeight`). The sheet's backdrop is clear, not dimmed, so the washed phrase stays as it reads.
+// above the sheet, from the height the sheet reports (`onHeight`). A chip's card is told the verse and the open group's phrase (`from`), so its ? offers 'How does Psalm 106:1 bear on Ezra 3:11?' (mw-fnvjof.17.433). The sheet's backdrop is clear, not dimmed, so the washed phrase stays as it reads.
 // 'Open ›' on a chip's card closes the card and the sheet and opens the Reader on the passage (mw-fnvjof.17.431): the sheet's entry is left beneath, marked, and the Back that comes to it opens the
 // sheet again (src/ui/sheetBack.ts leaveSheetToReturn) with what `onLeave` gives, the Reader's way to draw it again on the same group at the list's scroll (`listTop`; src/xrefs/trail.ts).
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
@@ -151,7 +151,7 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
               const name = passageName(passage, numbering);
               if (!card) return <span className={CHIP}>{name}</span>;
               return (
-                <ReferenceLink written={card.heading} found={card} onLeave={leave} href={card.held ? referenceUrl(card.held.book, card.held.chapter, card.held.first) : undefined} className={CHIP} data={{ 'data-xref-chip': name }}>
+                <ReferenceLink written={card.heading} found={card} from={{ verse: heading, phrase: groups[open]?.p }} onLeave={leave} href={card.held ? referenceUrl(card.held.book, card.held.chapter, card.held.first) : undefined} className={CHIP} data={{ 'data-xref-chip': name }}>
                   {name}
                 </ReferenceLink>
               );

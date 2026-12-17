@@ -220,7 +220,7 @@ function PlayControls({ card, listed }: { card: Card; listed: boolean }) {
   );
 }
 
-function ReferenceCardView({ card, listed, place, mark, anchor, onClose, onOpen, onSettings }: { card: Card; listed: boolean; place: ElsewherePlace | null; mark?: string; anchor: RefObject<HTMLElement | null>; onClose: () => void; onOpen?: () => void; onSettings?: () => void }) {
+function ReferenceCardView({ card, listed, place, mark, from, anchor, onClose, onOpen, onSettings }: { card: Card; listed: boolean; place: ElsewherePlace | null; mark?: string; from?: ReferenceFrom; anchor: RefObject<HTMLElement | null>; onClose: () => void; onOpen?: () => void; onSettings?: () => void }) {
   useSheetBack(onClose);
   const { held } = card;
   const online = useOnline();
@@ -241,8 +241,10 @@ function ReferenceCardView({ card, listed, place, mark, anchor, onClose, onOpen,
       { label: 'Reference', value: card.heading },
       held ? { label: 'Shown in', value: view === 'greek' ? (passage !== null && passage !== 'failed' && sourceLanguage(passage) === 'hbo' ? HEBREW_TEXT : GREEK_TEXT) : TRANSLATION_NAME[otBookOf(held.book) ? 'bsb' : 'msb'] } : { label: 'In Lampas', value: 'Not in Lampas yet' },
       mark ? { label: 'Marked word', value: mark } : null,
+      from ? { label: 'Cross-reference from', value: from.verse } : null,
+      from?.phrase ? { label: 'Phrase', value: from.phrase } : null,
     ],
-    suggestions: [`What is ${card.heading} about?`, `How does ${card.heading} fit the verses around it?`],
+    suggestions: [...(from ? [`How does ${card.heading} bear on ${from.verse}?`] : []), `What is ${card.heading} about?`, `How does ${card.heading} fit the verses around it?`],
   });
 
   const stillPassage = useStillLoading(!!held && passage === null);
@@ -391,12 +393,19 @@ function ReferenceCardView({ card, listed, place, mark, anchor, onClose, onOpen,
   );
 }
 
+/** Where a card was opened from, when it is a chip of a verse's list of cross-references (src/xrefs/XrefSheet.tsx): the verse as the Reader names it ('Ezra 3:11') and the phrase of it the open group is about (none for the verse as a whole).
+ *  The card tells the tutor both with its ? and offers 'How does Psalm 106:1 bear on Ezra 3:11?' first (mw-fnvjof.17.433). */
+export interface ReferenceFrom {
+  verse: string;
+  phrase?: string;
+}
+
 /** A reference link in an answer: the words stay where they are; a tap opens the card. With `mark` (a Greek form, as a Review question gives it) the card shows
  *  the passage as the Reader draws it, in his view and Weave, with that word marked, instead of the plain English (mw-5r3p30.652). `onLeave` is called before Open opens the reader (the Talk sheet closes there). `replacing`: Open puts the Reader in the place of the screen's own entry rather than after it (the Share to Lampas list, whose
  *  entries Back must find again: src/nav/route.ts replaceReader).
  *  A reference found by name rather than written for the tutor's `cardOf` (Share to Lampas lists 'Song of Solomon 2:1', 'Gen. 1:28' with their book known) gives
  *  its `old` Testament place and `heading`, or, for the New Testament, its `found` card (what `referencesIn` gives), and a `className`, `href` (what a long press has) and `data` of its own. */
-export function ReferenceLink({ written, onLeave, replacing, listed, old, found, mark, className, href, data, children }: { written: string; onLeave?: () => void; replacing?: boolean; listed?: boolean; mark?: string; old?: { heading: string; place: ElsewherePlace }; found?: Card; className?: string; href?: string; data?: Record<string, string>; children: ReactNode }) {
+export function ReferenceLink({ written, onLeave, replacing, listed, old, found, mark, from, className, href, data, children }: { written: string; onLeave?: () => void; replacing?: boolean; listed?: boolean; mark?: string; from?: ReferenceFrom; old?: { heading: string; place: ElsewherePlace }; found?: Card; className?: string; href?: string; data?: Record<string, string>; children: ReactNode }) {
   const card = useMemo(() => (old ? { heading: old.heading, held: null } : found ?? cardOf(written, mark !== undefined)), [written, old, found, mark]);
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLAnchorElement>(null);
@@ -425,6 +434,7 @@ export function ReferenceLink({ written, onLeave, replacing, listed, old, found,
           listed={listed === true}
           place={old ? old.place : found ? null : elsewhereOf(written)}
           mark={mark}
+          from={from}
           anchor={anchor}
           onClose={() => setOpen(false)}
           onOpen={offRun(() => {
