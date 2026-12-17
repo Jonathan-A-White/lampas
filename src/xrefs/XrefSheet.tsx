@@ -5,6 +5,8 @@
 // passages ends with '+ <n> more', which shows the rest in place (the build's `more` says which stand behind it, public/xrefs). The sheet is at most six tenths of the screen's height and its list scrolls inside
 // it; its foot gives the credit. Close, Back, Escape, a drag down on its handle and a tap outside close it (src/ui/sheetBack.ts, src/ui/sheetDrag.ts). The Reader moves its text to keep the tapped phrase in sight
 // above the sheet, from the height the sheet reports (`onHeight`). The sheet's backdrop is clear, not dimmed, so the washed phrase stays as it reads.
+// 'Open ›' on a chip's card closes the card and the sheet and opens the Reader on the passage (mw-fnvjof.17.431): the sheet's entry is left beneath, marked, and the Back that comes to it opens the
+// sheet again (src/ui/sheetBack.ts leaveSheetToReturn) with what `onLeave` gives, the Reader's way to draw it again on the same group at the list's scroll (`listTop`; src/xrefs/trail.ts).
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { PeekList, type PeekGroup } from '../kit/peek/PeekList';
@@ -12,10 +14,11 @@ import { ReferenceLink } from '../markdown/ReferenceCard';
 import { referenceUrl } from '../nav/links';
 import type { VerseNumbers } from '../settings/definitions/verseNumbers';
 import { useNoDoor } from '../tutor/door';
-import { useSheetBack } from '../ui/sheetBack';
+import { leaveSheetToReturn, useSheetBack } from '../ui/sheetBack';
 import { useEscapeToClose, useSheetDrag } from '../ui/sheetDrag';
 import type { XrefGroup, XrefPassage } from './load';
 import { passageCard, passageKey, passageName } from './print';
+import { XREF_RETURN_MS } from './trail';
 
 /** The credit of the data, at the sheet's foot (ATTRIBUTION.md names its licence). */
 export const XREF_CREDIT = 'Treasury of Scripture Knowledge · CrossReferences.org';
@@ -55,7 +58,7 @@ function Header({ letter, phrase, count, open }: { letter: string; phrase: strin
   );
 }
 
-export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, numbering, onHeight }: {
+export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, numbering, onHeight, onLeave, listTop }: {
   /** the verse as the Reader names it: 'Ezra 3:11' */
   heading: string;
   /** the verse's groups, in the book file's order */
@@ -70,10 +73,24 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
   numbering?: VerseNumbers;
   /** the sheet's height now, in px, and 0 when it goes: the Reader keeps the tapped phrase above it */
   onHeight?: (height: number) => void;
+  /** 'Open ›' on a chip's card is leaving for the passage, the list scrolled to `top`: what opens the sheet again when Back comes to its entry, or nothing to let it go */
+  onLeave?: (top: number) => (() => void) | undefined;
+  /** where the list was scrolled when it was left, for the list opened again by Back */
+  listTop?: number;
 }) {
   const { drag, handle } = useSheetDrag(onClose);
   useEscapeToClose(onClose);
-  useSheetBack(onClose);
+  const level = useSheetBack(onClose);
+  const list = useRef<HTMLDivElement>(null);
+  const leave = (): void => {
+    const reopen = onLeave?.(list.current?.scrollTop ?? 0);
+    if (reopen) leaveSheetToReturn(reopen, level(), XREF_RETURN_MS);
+    onClose();
+  };
+  const firstTop = useRef(listTop);
+  useLayoutEffect(() => {
+    if (list.current && firstTop.current) list.current.scrollTop = firstTop.current;
+  }, []);
   // the floating ? is put away while the list is up: it asks about the screen under a sheet it cannot reach, and it would stand over the chips (src/tutor/door.ts, tests/unit/door-guard.test.ts); a chip's card has its own
   useNoDoor();
   const peeks = useMemo(() => groups.map(peekOf), [groups]);
@@ -116,7 +133,7 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
             </button>
           </div>
         </div>
-        <div data-xref-list="" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div ref={list} data-xref-list="" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <PeekList
             groups={peeks}
             open={String(open)}
@@ -131,7 +148,7 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
               const name = passageName(passage, numbering);
               if (!card) return <span className={CHIP}>{name}</span>;
               return (
-                <ReferenceLink written={card.heading} found={card} onLeave={onClose} href={card.held ? referenceUrl(card.held.book, card.held.chapter, card.held.first) : undefined} className={CHIP} data={{ 'data-xref-chip': name }}>
+                <ReferenceLink written={card.heading} found={card} onLeave={leave} href={card.held ? referenceUrl(card.held.book, card.held.chapter, card.held.first) : undefined} className={CHIP} data={{ 'data-xref-chip': name }}>
                   {name}
                 </ReferenceLink>
               );

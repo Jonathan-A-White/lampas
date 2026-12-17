@@ -63,7 +63,7 @@ import { LinkOpener } from './nav/LinkOpener';
 import { pendingLink, takeLink } from './nav/linkRequest';
 import { lemmaSheet, linkOf } from './nav/links';
 import { answerReadHere, bringVerse, openAtVerse, pendingRead, pendingRequest, reopenTalk, takeRead, takeRequest } from './nav/readerRequest';
-import { closeVerse, openPassage, openVerse, openVerseRange, readerOf, routeOf, useAddress } from './nav/route';
+import { closeVerse, entryNumber, openPassage, openVerse, openVerseRange, readerOf, routeOf, useAddress } from './nav/route';
 import { hasKeptScroll, useScrollMemory } from './nav/scrollMemory';
 import { useReadChecks } from './useReadChecks';
 import { stepOf, stepOfVerse } from './reader/steps';
@@ -84,7 +84,10 @@ import { readingModeSetting } from './settings/definitions/readingMode';
 import { rp2026EnglishSetting } from './settings/definitions/rp2026English';
 import { septuagintGapsSetting } from './settings/definitions/septuagintGaps';
 import { septuagintSetting } from './settings/definitions/septuagint';
-import { useSheetOpen } from './ui/sheetBack';
+import { leaveSheetsThen, useSheetOpen } from './ui/sheetBack';
+import { TrailChip } from './kit/peek/react';
+import { leaveXrefPlace, pendingXrefReturn, reopenXrefs, takeXrefReturn, useTrailNow, watchXrefReturn, xrefTrail, type XrefPlace } from './xrefs/trail';
+import { CHIP, CHIP_PLAIN } from './chipStyle';
 import { BOOKS, bookOf, isHebrewBook } from './data/books';
 import { ChapterFailed } from './reader/ChapterFailed';
 import { ChapterStill } from './reader/ChapterStill';
@@ -99,6 +102,7 @@ import { chosenHebrewPronunciation, pronunciationOf } from './speech/pronunciati
 import { GREEK_VIEW_FROM } from './settings/definitions/greekInterest';
 import { ReaderHeader } from './reader/ReaderHeader';
 import { useReaderSettings, useSettingsLate, type ReaderSettings } from './reader/useReaderSettings';
+import { crossRefsSetting } from './settings/definitions/crossRefs';
 import { useCrossRefs } from './reader/crossRefs';
 import type { VerseXrefs } from './reader/VerseText';
 import { answeredVerses, groupsOf, letterNames, lettersOf, septuagintGroups } from './xrefs/letters';
@@ -185,6 +189,9 @@ function ReaderAt({ address }: { address: string }) {
     </ErrorBoundary>
   );
 }
+
+/** The list of cross-references kept open, from a place Back has come home to (src/xrefs/trail.ts): it was left with Settings > Cross-references On. */
+const xrefKeptFrom = (back: XrefPlace) => ({ place: `${back.book}.${back.chapter}.true`, verse: back.verse, group: back.group, names: back.names, fromLetter: false, listTop: back.listTop });
 
 /** Whether an address is of this chapter: it says so, or says nothing of the chapter (a bare open). */
 const isHere = (a: { book?: string; chapter?: number }, book: string, chapter: number): boolean =>
@@ -388,6 +395,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const variants = useReaderVariants(chapter);
   // whether the letters of cross-references are on the page (the Refs chip, src/reader/XrefChip.tsx)
   const crossRefs = useCrossRefs();
+  const savedCrossRefs = useSetting(crossRefsSetting);
   // the letters (mw-fnvjof.17.429): the book's file is fetched once, by its fingerprint, only while the setting is On (src/xrefs/load.ts); a Septuagint chapter's are those of the Lampas verses it answers
   const xrefBooks = useMemo(() => (!chapter ? [] : septuagint ? [...new Set(chapter.verses.flatMap((v) => answeredVerses(v).map((r) => r.book)))] : [BOOK]), [chapter, septuagint, BOOK]);
   const xrefFiles = useXrefs(xrefBooks, crossRefs.on);
@@ -396,9 +404,33 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   // `names` is each group's letter as the text draws them; `fromLetter` is whether a letter was tapped (then the text is kept in sight above the sheet)
   // (kept with the chapter and the setting it was opened under, so a chapter swipe or turning the setting Off leaves it behind)
   const xrefPlace = `${BOOK}.${CHAPTER}.${crossRefs.on}`;
-  const [xrefKept, setXrefKept] = useState<{ place: string; verse: number; group: number; names: readonly string[]; fromLetter: boolean } | null>(null);
+  // Back to the entry of a list left for a passage (its card's 'Open ›', mw-fnvjof.17.431) opens it again on the same group, the list at the scroll he left; the text is where he left it (src/nav/scrollMemory.ts), so it is not moved
+  // (fromLetter false). The Reader is made afresh for each chapter: one that opens finds the list waiting (src/xrefs/trail.ts), one already open is told. It was left with the setting On.
+  const [xrefKept, setXrefKept] = useState<{ place: string; verse: number; group: number; names: readonly string[]; fromLetter: boolean; listTop?: number } | null>(() => {
+    const back = pendingXrefReturn(BOOK, CHAPTER);
+    return back ? xrefKeptFrom(back) : null;
+  });
+  useEffect(() => {
+    const back = pendingXrefReturn(BOOK, CHAPTER);
+    if (back) takeXrefReturn(back);
+    return watchXrefReturn((asked) => {
+      if (asked.book !== BOOK || asked.chapter !== CHAPTER) return;
+      takeXrefReturn(asked);
+      setXrefKept(xrefKeptFrom(asked));
+    });
+  }, [BOOK, CHAPTER]);
   const xrefOpen = xrefKept?.place === xrefPlace ? xrefKept : null;
   const setXrefOpen = useCallback((next: { verse: number; group: number; names: readonly string[]; fromLetter: boolean } | null) => setXrefKept(next && { ...next, place: xrefPlace }), [xrefPlace]);
+  // The verses left for a passage, and the chip '‹ Ezra 3:11' back to the nearest (src/kit/peek/react.tsx): a tap is the step Back would take to it (the sheets open over the Reader are closed first, as Back would close them)
+  const trailNow = useTrailNow();
+  const trailBehind = trailNow === null ? null : xrefTrail.nearest(trailNow);
+  const goBackOnTrail = useCallback(() => {
+    leaveSheetsThen(() => {
+      const now = entryNumber();
+      const behind = now === null ? null : xrefTrail.nearest(now);
+      if (behind) window.history.go(-behind.steps);
+    });
+  }, []);
   const groupsOfVerse = useCallback(
     (verse: Verse): readonly XrefGroup[] => (!xrefFiles ? [] : septuagint ? septuagintGroups(verse, (book) => xrefFiles.get(book)) : groupsOf(xrefFiles.get(BOOK), CHAPTER, verse.n)),
     [xrefFiles, septuagint, BOOK, CHAPTER],
@@ -437,7 +469,10 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const appearance = useAppearanceKey();
   // and for his solid and learning words, which the tutor or Words changes under an open Reader: a word goes into the Greek or out of it and a learning word gains or loses its hint line (mw-5r3p30.994)
   const wordsKey = useMemo(() => (weaveShown ? weavedWordsKey(solid, learning, weave === 'solid+learning') : ''), [weaveShown, weave, solid, learning]);
-  useKeepTopVerse(main, inner, view ? `${view}|${weave}|${weaveShown}|${weaveOrder}|${layout}|${headings}|${variantsLayoutKey(variants)}|${appearance}|${weaveGrammar}|${immersive}|${wordsKey}|${xrefsShown ? 'refs' : ''}` : null, paging, `${BOOK}/${CHAPTER}`);
+  // the letters come with their book's file, read after the chapter is drawn: until the setting and the file are read the key waits (null), so their first coming, while the scroll memory puts back
+  // the place he left (Back to this chapter, mw-fnvjof.17.431), is not taken for a change of mode that brings a verse to the top; the Refs chip hiding and showing them is one
+  const xrefsSettled = (savedCrossRefs !== undefined || settingsLate) && (!crossRefs.shown || xrefFiles !== null);
+  useKeepTopVerse(main, inner, view && xrefsSettled ? `${view}|${weave}|${weaveShown}|${weaveOrder}|${layout}|${headings}|${variantsLayoutKey(variants)}|${appearance}|${weaveGrammar}|${immersive}|${wordsKey}|${xrefsShown ? 'refs' : ''}` : null, paging, `${BOOK}/${CHAPTER}`);
   // the reading set in force lays its readings into the text in place, with Variants Off too (src/reader/chosenReading.ts, mw-9ji6ek0.24)
   const chosenOf = useCallback((n: number) => variants.chosenByVerse.get(n), [variants]);
   // the unit whose brace he tapped: its sheet (src/reader/VariantSheet.tsx, mw-9ji6ek0.6)
@@ -871,6 +906,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         source={source}
         variants={variants.any ? { count: variants.count, on: variants.on } : null}
         crossRefs={crossRefs.on ? { shown: crossRefs.shown } : null}
+        back={trailNow === null ? null : <TrailChip trail={xrefTrail} now={trailNow} label={(place) => place.label} onGo={goBackOnTrail} className={`${CHIP} ${CHIP_PLAIN} font-medium text-accent`} data={{ 'data-trail-chip': '' }} />}
       />
       {chapterReading || !tipOpen ? null : <TipCard onClose={() => setTipOpen(false)} />}
       <VariantKeyBar braces={!chapterReading && variants.byVerse !== null && variants.count > 0} onMore={openKey} />
@@ -886,6 +922,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           inert={sheetOpen || viewUnit !== undefined}
           split={split.open ? { larger: split.larger, smaller: split.smaller, close: split.close } : null}
           timeline={split.open && dockTimeline ? timeline.controls : null}
+          back={trailBehind ? { label: trailBehind.place.label, go: goBackOnTrail } : null}
         />
       ) : null}
       {copyHold.said ? (
@@ -1133,6 +1170,12 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           onClose={() => setXrefOpen(null)}
           numbering={numbering}
           onHeight={setXrefSheetHeight}
+          listTop={xrefOpen.listTop}
+          onLeave={(listTop) => {
+            const place: XrefPlace = { book: BOOK, chapter: CHAPTER, verse: xrefVerse.n, group: xrefOpen.group, names: xrefOpen.names, listTop, label: copyReference(copyUnitOf(chapter, { n: xrefVerse.n }), numbering) };
+            if (!leaveXrefPlace(place)) return undefined;
+            return () => reopenXrefs(place);
+          }}
         />
       ) : null}
       {picking ? <ChapterPicker current={open} onClose={closePicker} /> : null}

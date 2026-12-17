@@ -5,8 +5,10 @@
 // has no Goal or Tip chip beside it (the 'New' words chip is the chapter's own and was always drawn).
 // The variants chip of a chapter that has variants ('⁑ 3', src/reader/VariantChip.tsx, mw-9ji6ek0.5) follows the chips, so it stays in view where the row scrolls.
 // The cross-references chip ('ᵃ Refs', src/reader/XrefChip.tsx, mw-fnvjof.17.428) follows the variants chip while Settings > Cross-references is On; it hides and shows the letters.
+// The chip back to a verse left for a cross-reference ('‹ Ezra 3:11', src/kit/peek/react.tsx TrailChip, mw-fnvjof.17.431) is the row's first while such a verse is behind him; it is the Reader's to draw (`back`).
 // The count of words woven into Greek ('<n> words in Greek', a status, not a control) sits at the row's right end. A chapter being read aloud
 // hides the chips (the variants and Refs chips too), as it hid the strips; the count stays.
+import type { ReactNode } from 'react';
 import type { SourceLanguage } from './data/chapter';
 import { GoalChip } from './GoalStrip';
 import { VariantChip } from './reader/VariantChip';
@@ -30,6 +32,7 @@ export function ReaderChips({
   source = 'grc',
   variants = null,
   crossRefs = null,
+  back = null,
 }: {
   hidden: boolean;
   newWords: number;
@@ -44,6 +47,8 @@ export function ReaderChips({
   variants?: { count: number; on: boolean } | null;
   /** the Refs chip (src/reader/XrefChip.tsx): whether the letters are shown; null while Settings > Cross-references is Off, when there is no chip */
   crossRefs?: { shown: boolean } | null;
+  /** the chip back to a verse left for a cross-reference, drawn first (null when none is behind him) */
+  back?: ReactNode;
 }) {
   const [attachMore, more] = useScrollMore<HTMLDivElement>();
   const goal = useGoalProgress();
@@ -61,6 +66,7 @@ export function ReaderChips({
     >
       {hidden ? null : (
         <>
+          {back}
           <TodayChip />
           <GoalChip progress={goal} />
           <TipChip tip={tip} open={tipOpen} onToggle={onTip} />
