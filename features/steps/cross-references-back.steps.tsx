@@ -8,7 +8,7 @@ import { afterAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
 import { db } from '../../src/data/db';
-import { clearBus, latest } from '../../src/events/bus';
+import { clearBus } from '../../src/events/bus';
 import { forgetTrail } from '../../src/nav/lastRoute';
 import { readerOf } from '../../src/nav/route';
 import { forgetSplitChapters } from '../../src/reader/split/useDockedText';
@@ -16,6 +16,7 @@ import { stopReading } from '../../src/speech/readAloud';
 import { forgetXrefTrail } from '../../src/xrefs/trail';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech } from '../../tests/support/fake-speech';
+import { expectLatest } from '../../tests/support/published';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { closeDatabase } from './close-database';
 
@@ -171,7 +172,7 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the Reader shows Psalm 106 with verse 1 at the top and no sheet', async () => {
       readerShows('psa', 106);
       expect(readerOf(window.location.hash).verse).toBeUndefined();
-      expect(latest('reader-requested')).toMatchObject({ action: 'verse', book: 'psa', chapter: 106, verse: 1 });
+      await expectLatest('reader-requested', (event) => expect(event).toMatchObject({ action: 'verse', book: 'psa', chapter: 106, verse: 1 }));
       await waitFor(() => expect(verseEl(1)).not.toBeNull());
       expect(sheet()).toBeNull();
       expect(card()).toBeNull();
