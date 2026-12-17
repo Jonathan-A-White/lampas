@@ -41,7 +41,7 @@ import { ReadCheckPanel, type ReadHold } from './ReadCheck';
 import { sourceLanguage, type Chapter, type Verse } from './data/chapter';
 import { DiagramPane } from './diagram/DiagramPane';
 import type { Lookup } from './WordSheet';
-import { isOneVerse, unitId, unitName, unitReference } from './data/passage';
+import { isOneVerse, titleOfOne, unitId, unitName, unitReference } from './data/passage';
 import { MemorizeControl } from './memorize/MemorizeControl';
 import { ProgressMarks } from './memorize/ProgressMark';
 import { osisOf } from './nav/links';
@@ -197,7 +197,7 @@ export function VerseView(props: VerseViewProps) {
   const hebrewOn = useHebrewOn();
   // a Septuagint verse is named and numbered as Lampas's (Greek Ps 22:1 is Psalm 23:1), the Greek address beside it as the Reader's number has it (mw-u2w5klk.18)
   const lampas = useMemo(() => lampasUnit(chapterText, verse), [chapterText, verse]);
-  const reference = unitReference(title, lampas);
+  const reference = unitReference(titleOfOne(title), lampas);
   // The Practise door that is open (src/practise/PractisePane.tsx): kept for the verse or passage it was opened on, so the next one opens at the door.
   const unitKey = `${book}.${chapter}.${unitId(verse)}`;
   const [kept, setPractice] = useState<PracticeState>(() => freshPractice(unitKey));
@@ -300,7 +300,7 @@ export function VerseView(props: VerseViewProps) {
           Split
         </button>
         <MemorizeControl canonical={memorizeRef} quiet />
-        <InLogosDoors place={{ book, chapter, verse: lampas.n }} name={`${title}:${verse.n}`} quiet />
+        <InLogosDoors place={{ book, chapter, verse: lampas.n }} name={`${titleOfOne(title)}:${verse.n}`} quiet />
         <EnduringWordDoor place={{ book, chapter, verse: lampas.n }} />
         <SermonsDoor place={sermonPlace} quiet />
         {references ? <XrefDoor count={references.count} onOpen={references.onOpen} /> : null}

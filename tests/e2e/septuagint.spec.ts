@@ -310,7 +310,7 @@ test('Listen on Psalm 10:1, which Greek 9 numbers 22, speaks the Greek and the v
   await expect(page.locator('[data-verse="1"]')).toHaveCount(0);
   await page.getByRole('group', { name: 'Language', exact: true }).getByRole('button', { name: 'Greek', exact: true }).click();
   const view = await chooseAction(page, 22, 'Listen');
-  await expect(view.getByRole('heading', { level: 2 })).toHaveText('Psalms 10:1 (9:22)');
+  await expect(view.getByRole('heading', { level: 2 })).toHaveText('Psalm 10:1 (9:22)');
   await view.getByRole('button', { name: 'Play verse 1', exact: true }).click();
   await expect.poll(async () => (await spoken(page)).filter((s) => s.lang === 'el-GR').length).toBeGreaterThan(0);
   const said = await spoken(page);

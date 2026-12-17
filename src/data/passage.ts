@@ -169,5 +169,8 @@ export const isOneVerse = (unit: Pick<Verse, 'n' | 'to' | 'across'>): boolean =>
 /** 'verse 11' or 'verses 1-11': how the view's words name what it shows. */
 export const unitName = (unit: Pick<Verse, 'n' | 'to' | 'across'>): string => (unit.across || (unit.to !== undefined && unit.to !== unit.n) ? `verses ${unitId(unit)}` : `verse ${unit.n}`);
 
+/** A chapter's title as it names one verse or passage of it: 'Psalms 23' is 'Psalm 23' there (one psalm is not the book), any other title is as it was (mw-fnvjof.17.463). */
+export const titleOfOne = (title: string): string => title.replace(/^Psalms(?= \d)/, 'Psalm');
+
 /** 'Romans 8:11' or 'Romans 8:1-11'. */
 export const unitReference = (title: string, unit: Pick<Verse, 'n' | 'to' | 'across'>): string => `${title}:${unitId(unit)}`;
