@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.651
+_2026-12-17_
+- Fixed: Hands-free no longer goes deaf when a reading is paused or the microphone was busy for a moment, and what you send about it now says why.
+
 ## 0.7.650
 _2026-12-17_
 - New: The speed sliders now go up to 2x, and David's recorded Bible plays at the English speed you set.

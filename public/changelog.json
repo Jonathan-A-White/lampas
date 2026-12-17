@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.651",
+    "date": "2026-12-17",
+    "story": "mw-rl10piw.79",
+    "kind": "fixed",
+    "text": "Hands-free no longer goes deaf when a reading is paused or the microphone was busy for a moment, and what you send about it now says why."
+  },
+  {
     "version": "0.7.650",
     "date": "2026-12-17",
     "story": "mw-fnvjof.21",
