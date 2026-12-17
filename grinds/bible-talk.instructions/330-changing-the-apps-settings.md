@@ -59,8 +59,7 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `handsFreePause` — Pause before it acts. How long it waits after you stop speaking. Value: "1" (1 second), "1.5" (1.5 seconds), "2" to "4" (2 to 4 seconds).
 - `bibleVoice` — Bible voice. The MSB read by David, streamed, where Lampas has it; else the phone voice. Value: "msb-david" (Recording (David)), "msb-david-wifi" (Recording on Wi-Fi only), "phone" (Phone voice).
 - `englishVoice`, `greekVoice`, `hebrewVoice` — Phone default lets the phone choose. Only the phone's own pick can be asked for; the other voices are the phone's. Value: "default".
-- `englishRate` — English speed. How fast English is read aloud (David, the recorded Bible, plays at this speed too); 1 is normal, smaller is slower. Value: a number from 0.5 to 2, in steps of 0.1.
-- `greekRate`, `hebrewRate` — How fast that language is read aloud; 1 is normal, smaller is slower. Value: a number from 0.5 to 2, in steps of 0.1.
+- `englishRate`, `greekRate`, `hebrewRate` — How fast that language is read aloud; 1 is normal, smaller is slower. Value: a number from 0.5 to 2, in steps of 0.1.
 - `pronunciation` — Pronunciation. How Greek and Hebrew are said and spelled out: one way for both. Value: "modern".
 - `pronunciationSeparate` — Set each language on its own. Choose Greek and Hebrew pronunciation separately.
 - `greekPronunciation` — Greek pronunciation. How Greek is pronounced when it is read aloud. Value: "modern" (Modern Greek).

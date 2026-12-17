@@ -78,7 +78,7 @@ Feature: Appearance and speech speed in Settings
   Scenario: the English speed slider reaches 2.0× and a speed past it is held at 2 (mw-fnvjof.21)
     Given Lampas is opened on a phone whose colour scheme is dark, with nothing saved
     When he sets the English speed to 2 in Settings
-    Then the English speed slider's top is 2 and it shows 2.0×
+    Then the English speed slider's top is 2 and it shows 2.0×, and says David plays at it too
     And the English speed in Settings is 2 and the Greek speed is 1
 
   Scenario: a touch that turns into a scroll leaves a speed where it was, and a touch that lifts sets it

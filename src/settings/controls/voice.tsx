@@ -231,7 +231,12 @@ export const VoiceControl: Control = ({ row }) => {
 export const SpeedControl: Control = ({ row }) => {
   const language = languageOfRow(row.key);
   const rates = useLiveQuery(getSpeechRates, []);
-  return <SettingRow row={row}>{rates ? <SpeedSlider language={language} label={row.label} saved={rates[language]} /> : null}</SettingRow>;
+  return (
+    <SettingRow row={row}>
+      {rates ? <SpeedSlider language={language} label={row.label} saved={rates[language]} /> : null}
+      {language === 'english' ? <p className="mt-1 text-sm text-muted">David, the recorded Bible, plays at this speed too.</p> : null}
+    </SettingRow>
+  );
 };
 
 /** The Greek and the Hebrew pronunciation rows: a list of the schemes of the row's language. */

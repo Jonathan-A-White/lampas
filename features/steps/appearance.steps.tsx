@@ -286,9 +286,10 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('the English speed slider reaches 2.0× and a speed past it is held at 2 (mw-fnvjof.21)', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on a phone whose colour scheme is dark, with nothing saved', () => openOnPhone(true));
     When('he sets the English speed to {number} in Settings', (_, value: number) => setSpeed('English speed', String(value)));
-    Then("the English speed slider's top is {number} and it shows 2.0×", async (_, top: number) => {
+    Then("the English speed slider's top is {number} and it shows 2.0×, and says David plays at it too", async (_, top: number) => {
       expect(Number((slider('English speed') as HTMLInputElement).max)).toBe(top);
       expect(slider('English speed').closest('label')).toHaveTextContent('2.0×');
+      expect(screen.getByText('David, the recorded Bible, plays at this speed too.')).toBeInTheDocument();
     });
     And('the English speed in Settings is {number} and the Greek speed is {number}', (_, english: number, greek: number) => speedsAre(english, greek));
   });

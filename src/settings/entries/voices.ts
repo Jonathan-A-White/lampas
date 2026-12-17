@@ -47,7 +47,7 @@ export const ratesSlot = slotted(
       dependsOn: languageFrom(l.id),
       key: `${l.id}Rate`,
       label: `${l.label} speed`,
-      hint: `How fast ${l.label} is read aloud${l.id === 'english' ? ' (David, the recorded Bible, plays at this speed too)' : ''}; ${DEFAULT_RATE} is normal, smaller is slower.`,
+      hint: `How fast ${l.label} is read aloud; ${DEFAULT_RATE} is normal, smaller is slower.`,
       allowed: { kind: 'number', min: RATE_MIN, max: RATE_MAX, step: RATE_STEP },
       read: () => getSpeechRate(l.id),
       write: async (value) => {
