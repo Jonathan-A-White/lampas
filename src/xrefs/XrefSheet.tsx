@@ -22,6 +22,9 @@ import { XREF_RETURN_MS } from './trail';
 
 /** The credit of the data, at the sheet's foot (ATTRIBUTION.md names its licence). */
 export const XREF_CREDIT = 'Treasury of Scripture Knowledge · CrossReferences.org';
+/** The site the credit names, and where its name links (mw-fnvjof.17.459). */
+const XREF_CREDIT_SITE = 'CrossReferences.org';
+const XREF_CREDIT_HOME = 'https://crossreferences.org';
 /** What a group with no phrase of the verse's is called. */
 const WHOLE_VERSE = 'The verse as a whole';
 
@@ -157,7 +160,10 @@ export function XrefSheet({ heading, groups, letters, open, onOpen, onClose, num
           />
         </div>
         <p data-xref-credit="" className="pt-2 text-sm text-muted">
-          {XREF_CREDIT}
+          {XREF_CREDIT.slice(0, XREF_CREDIT.lastIndexOf(XREF_CREDIT_SITE))}
+          <a href={XREF_CREDIT_HOME} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">
+            {XREF_CREDIT_SITE}
+          </a>
         </p>
       </div>
     </div>,
