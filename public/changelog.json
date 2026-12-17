@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.657",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.463",
+    "kind": "fixed",
+    "text": "The Verse view and its Logos sheet now say \"Psalm 23:1\" for one psalm instead of \"Psalms 23:1\"."
+  },
+  {
     "version": "0.7.656",
     "date": "2026-12-17",
     "story": "mw-fnvjof.17.433",

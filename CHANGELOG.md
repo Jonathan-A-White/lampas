@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.657
+_2026-12-17_
+- Fixed: The Verse view and its Logos sheet now say "Psalm 23:1" for one psalm instead of "Psalms 23:1".
+
 ## 0.7.656
 _2026-12-17_
 - New: A reference card opened from a verse's cross-references now offers to ask how that passage bears on the verse it came from, and the tutor is told which verse and phrase it came from.
