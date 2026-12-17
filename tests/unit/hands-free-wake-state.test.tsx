@@ -351,3 +351,21 @@ describe("a reading he paused (the page's going to the background does it, and s
     await runningWithin3s('Default');
   });
 });
+
+describe('no input would open for a while (another app holds the microphone)', () => {
+  it('the wake tries the inputs again by itself and is running within 3 s of the microphone being free', async () => {
+    handsFreeSeam.retryMs = 500;
+    // the car's microphone carries sound for a moment, then goes quiet: the wake leaves it and looks for another input
+    await handsFreeOn([{ deviceId: 'car-hf', label: 'Car kit (hands-free)', groupId: 'car', soundMs: 400 }, { deviceId: 'default', label: 'Default', groupId: 'phone', silent: true }], 'Car kit (hands-free)');
+    const devices = navigator.mediaDevices;
+    const real = devices.getUserMedia.bind(devices);
+    let busy = true;
+    devices.getUserMedia = (constraints) => (busy ? Promise.reject(Object.assign(new Error('Could not start audio source'), { name: 'NotReadableError' })) : real(constraints));
+    await waitFor(() => expect(wakeStateNow()?.state).toBe('stopped'), { timeout });
+    expect(wakeStateNow()?.why).toMatch(/no input would open/);
+    busy = false;
+    await waitFor(() => expect(wake.listening).toBe(true), { timeout: WITHIN_MS });
+    await waitFor(() => expect(wakeStateNow()?.state).toBe('running'), { timeout: WITHIN_MS });
+    delete handsFreeSeam.retryMs;
+  });
+});

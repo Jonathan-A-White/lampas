@@ -25,6 +25,10 @@ import { levelsText, logInputs, logSettled, logUnsettled, logWake, logWakeState,
 /** How long an input may give no sound before it is left for the next. */
 export const QUIET_MS = 3000;
 
+/** How long after no input would open (another app holds the microphone, a call, a route that is down) the inputs are tried again, and again until one opens (mw-rl10piw.79: the wake was
+ * left shut for good, 'the wake word is not listened for', with the session believing it waited). */
+export const RETRY_MS = 5000;
+
 /** The least span (lowest sample to highest) of a batch that carries sound: four steps of 16-bit sound, about -78 dBFS. A live microphone's own noise spans more;
  * a route that carries nothing spans less, whether it gives exact zeros, a constant offset or the least wobble of dither. */
 const LEAST_SPAN = 4 / 32768;
@@ -212,6 +216,8 @@ const errorText = (err: unknown): string => {
 export interface LiveInputOptions {
   /** The silence that leaves an input, in ms (QUIET_MS; a test's shorter one). */
   quietMs?: number;
+  /** How long after no input would open they are tried again (RETRY_MS; a test's shorter one). */
+  retryMs?: number;
   /** The startWake to call (voice-kit/wake's). */
   startWake?: (options: WakeOptions) => Promise<StartWakeResult>;
 }
@@ -224,6 +230,8 @@ export interface LiveInputOptions {
 export async function startOnLiveInput(options: WakeOptions, live: LiveInputOptions = {}): Promise<StartWakeResult> {
   const start = live.startWake ?? kitStartWake;
   const quietMs = live.quietMs ?? QUIET_MS;
+  const retryMs = live.retryMs ?? RETRY_MS;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
   const media = navigator.mediaDevices;
   const tried = new Set<string>();
   let stopped = false;
@@ -401,8 +409,8 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
 
   /** The silent `from` is ended and the next input taken (every input not marked silent, when `afresh`: `from` fell silent after it was heard); when none
    * is left, the input that was heard last until it hears again, or, when none was, the default without the check, as before. */
-  const moveOn = async (from: RunningWake, afresh = false): Promise<void> => {
-    from.stop();
+  const moveOn = async (from: RunningWake | null, afresh = false): Promise<void> => {
+    from?.stop();
     if (afresh) tried.clear();
     let opened = await next();
     if (!stopped && !(opened && opened.ok) && lastHeard) {
@@ -414,8 +422,14 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
       opened = await listenOn(DEFAULT_ID, 'the default microphone', 'off');
     }
     if (!stopped && !(opened && opened.ok)) {
-      logWake('the wake word is not listened for: no input would open');
-      logWakeState('stopped', 'no input would open');
+      logWake(`the wake word is not listened for: no input would open; trying the inputs again in ${(retryMs / 1000).toFixed(1)} s`);
+      logWakeState('stopped', `no input would open; trying again in ${(retryMs / 1000).toFixed(1)} s`);
+      retryTimer = setTimeout(() => {
+        retryTimer = null;
+        if (stopped) return;
+        logWakeState('restarting', 'trying the inputs again');
+        void moveOn(null, true);
+      }, retryMs);
     }
   };
 
@@ -429,6 +443,7 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
     ...first,
     stop: () => {
       if (stopped) return;
+      if (retryTimer !== null) clearTimeout(retryTimer);
       current?.stop();
       stopped = true;
     },

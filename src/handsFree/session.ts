@@ -90,7 +90,7 @@ const SAY_WAIT_MS = 8000;
 
 /** For tests: the clock the session's own waits run on (the pause, the 6 s with no words), read when the session is made; `quietMs`, the silence that leaves
  * a wake's input (wakeInput.ts QUIET_MS), read at each start. */
-export const handsFreeSeam: { clock?: HandsFreeClock; chime?: ChimePort; quietMs?: number } = {};
+export const handsFreeSeam: { clock?: HandsFreeClock; chime?: ChimePort; quietMs?: number; retryMs?: number } = {};
 
 const realClock: HandsFreeClock = {
   setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
@@ -427,6 +427,7 @@ const chimePort: ChimePort = {
 /** Opens the wake on the microphone, `loaded` the model: counted open (whenMicClosed) until its stop. */
 async function openWake(loaded: WakeModel, onWake: Parameters<WakePort['start']>[0]): ReturnType<WakePort['start']> {
   const quietMs = handsFreeSeam.quietMs;
+  const retryMs = handsFreeSeam.retryMs;
   const choosing = canChooseInput();
   if (!choosing) logWake('this browser cannot list its inputs: the wake opens the default microphone');
   wakesOpen++;
@@ -435,7 +436,7 @@ async function openWake(loaded: WakeModel, onWake: Parameters<WakePort['start']>
     result = await browserWake({
       model: loaded,
       ready: () => chimes.ready(),
-      ...(choosing ? { startWake: (options) => startOnLiveInput(options, quietMs === undefined ? {} : { quietMs }) } : {}),
+      ...(choosing ? { startWake: (options) => startOnLiveInput(options, { ...(quietMs === undefined ? {} : { quietMs }), ...(retryMs === undefined ? {} : { retryMs }) }) } : {}),
     }).start(onWake);
   } catch (err) {
     wakeClosed();
