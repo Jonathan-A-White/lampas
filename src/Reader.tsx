@@ -88,7 +88,7 @@ import { leaveSheetsThen, useSheetOpen } from './ui/sheetBack';
 import { TrailChip } from './kit/peek/react';
 import { leaveXrefPlace, pendingXrefReturn, reopenXrefs, takeXrefReturn, useTrailNow, watchXrefReturn, xrefTrail, type XrefPlace } from './xrefs/trail';
 import { CHIP, CHIP_PLAIN } from './chipStyle';
-import { BOOKS, bookOf, isHebrewBook } from './data/books';
+import { BOOKS, bookOf, isHebrewBook, referenceName } from './data/books';
 import { ChapterFailed } from './reader/ChapterFailed';
 import { ChapterStill } from './reader/ChapterStill';
 import { useStillLoading } from './reader/useStillLoading';
@@ -1141,7 +1141,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
       {variantShown ? (
         <VariantSheet
           shown={variantShown}
-          reference={`${bookOf(BOOK)?.name ?? BOOK} ${CHAPTER}:${variantShown.unit.v}`}
+          reference={`${referenceName(bookOf(BOOK)?.name ?? BOOK)} ${CHAPTER}:${variantShown.unit.v}`}
           place={{ book: BOOK, chapter: CHAPTER, verse: variantShown.unit.v }}
           verse={chapter?.verses.find((v) => v.n === variantShown.unit.v)}
           lang={source}

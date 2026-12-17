@@ -3,7 +3,7 @@
 // teach the same thing. A preposition that 1 John 1:1 or John 1:1 has is worked on that verse's phrase first. The preposition draws Ἐν ἀρχῇ as a
 // sentence diagram (mw-5r3p30.792).
 import { greek, hang, prep, slot } from '../../../diagram/handwritten';
-import { bookOf } from '../../books';
+import { bookOf, referenceName } from '../../books';
 import { PREPOSITIONS, type Preposition, type PrepUse } from '../prepositions';
 import type { Teach, WorkedExample } from './types';
 
@@ -15,7 +15,7 @@ const firstSense = (meaning: string): string => meaning.split(/,| \(/)[0].trim()
 /** Every way the preposition is spelt: 'διά or δι᾿'. */
 const spellings = (p: Preposition): string => [p.greek, ...p.before].join(' or ');
 
-const placeOf = (u: PrepUse): string => `${bookOf(u.ref.book)?.name} ${u.ref.chapter}:${u.ref.verse}`;
+const placeOf = (u: PrepUse): string => `${referenceName(bookOf(u.ref.book)?.name ?? u.ref.book)} ${u.ref.chapter}:${u.ref.verse}`;
 
 /** The phrase's first word worked: what it is, the case after it, what the whole means. */
 function workedOn(p: Preposition, u: PrepUse): WorkedExample {

@@ -145,7 +145,7 @@ const nfc = (s: string): string => s.normalize('NFC');
 const lower = (s: string): string => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
 /** What makes two questions the same one: the prompt and the verse, case and spacing aside, and one psalm named 'Psalm 23:1' or, as it was kept before mw-fnvjof.17.468, 'Psalms 23:1'. */
-export const seenKey = (q: { prompt: string; ref: string }): string => `${lower(nfc(q.prompt))}|${lower(nfc(q.ref.replace(/^Psalms /, 'Psalm ')))}`;
+export const seenKey = (q: { prompt: string; ref: string }): string => `${lower(nfc(q.prompt))}|${lower(nfc(referenceName(q.ref)))}`;
 
 /** Whether a value read back from the store is a seen question. */
 export function isSeenQuestion(value: unknown): value is SeenQuestion {

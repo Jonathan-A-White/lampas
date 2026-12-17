@@ -1,6 +1,7 @@
 // src/copy/format.ts — what Copy gives for a verse, a passage or a whole chapter (mw-9txn0x1.1, Settings > Reading > When you copy). Pure: copyText(unit, format)
 // is the text the Verse view's Copy puts on the clipboard and Share hands the share sheet. The format is the three rows of the setting
 // (src/settings/definitions/copyFormat.ts): Reference (after | before | off), Verse numbers (on | off), Link (on | off).
+import { referenceName } from '../data/books';
 import type { Chapter, SourceLanguage, Verse } from '../data/chapter';
 import type { ReaderView } from '../data/repositories';
 import { hebrewVerse, type VersePlace } from '../data/hebrewVerse';
@@ -144,7 +145,7 @@ export function copyReference(unit: CopyUnit, numbering?: VerseNumbers): string 
   const first = unit.verses[0]?.n;
   const last = lastOf(unit);
   // one psalm is 'Psalm 106:1', as the reference card heads it (src/xrefs/print.ts passageCard), though the book is 'Psalms' (mw-fnvjof.17.461)
-  const book = unit.book.replace(/^Psalms$/, 'Psalm');
+  const book = referenceName(unit.book);
   if (unit.kind === 'chapter' || first === undefined || last === undefined) return `${book} ${unit.chapter}`;
   const from = placeOf(unit, first, numbering);
   const to = placeOf(unit, last, numbering);
@@ -264,7 +265,7 @@ export function copyRange(units: readonly CopyUnit[], format: CopyFormat): Range
   const whole = first.kind === 'chapter' && last.kind === 'chapter';
   const from = placeOf(first, firstVerse, format.numbering);
   const to = placeOf(last, lastVerse, format.numbering);
-  const name = whole ? `${first.book} ${first.chapter}-${last.chapter}` : `${first.book} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`;
+  const name = whole ? `${first.book} ${first.chapter}-${last.chapter}` : `${referenceName(first.book)} ${from.chapter}:${from.verse}-${to.chapter}:${to.verse}`;
   const reference = `${name} (${units.some((u) => u.septuagint) ? SEPTUAGINT_EDITION : TRANSLATION})`;
   const numbered = format.numbers === 'on';
   // a verse is led by its chapter where the chapter changes (in the Hebrew numbers the chapter changes where the Hebrew Bible's does)

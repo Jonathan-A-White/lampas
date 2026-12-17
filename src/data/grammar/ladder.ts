@@ -4,7 +4,7 @@
 // back-off that drills words can drill an idea. The tiers and rungs are PROVISIONAL (docs/grammar.md); other stories key on the
 // ids, so an id, once shipped, is not renamed. The 'sentences' tier (mw-br588b.2) is the one tier that is not about a word: its ideas are the uses of uses.ts.
 import { GRAMMAR_CONCEPTS } from '../grammar-concepts';
-import { bookOf } from '../books';
+import { bookOf, referenceName } from '../books';
 import { lemmaKeyOf } from '../lemma';
 import { GRAMMAR_TERMS, decodeParse, parseSegments, splitParse } from '../parseCode';
 import { patternsOf } from './patterns';
@@ -144,7 +144,7 @@ function prepositionText(p: Preposition): string {
   const forms = p.before.length > 0 ? ` (${p.before.join(' or ')} before a vowel)` : '';
   const cases = p.uses.length === 1 ? `the ${p.uses[0].case}` : `${p.uses.length === 2 ? 'two cases' : 'three cases'}, and the case decides what it means`;
   const intro = `${p.greek}${forms} is followed by ${cases}.`;
-  const uses = p.uses.map((u) => `With the ${u.case} it means “${u.meaning}”: ${u.phrase}, “${u.gloss}” (${bookOf(u.ref.book)?.name} ${u.ref.chapter}:${u.ref.verse}).`);
+  const uses = p.uses.map((u) => `With the ${u.case} it means “${u.meaning}”: ${u.phrase}, “${u.gloss}” (${referenceName(bookOf(u.ref.book)?.name ?? u.ref.book)} ${u.ref.chapter}:${u.ref.verse}).`);
   return [intro, ...uses].join(' ');
 }
 

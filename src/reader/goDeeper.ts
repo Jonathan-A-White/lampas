@@ -1,6 +1,6 @@
 // src/reader/goDeeper.ts — what the variant sheet's 'Go deeper' holds (mw-9ji6ek0.20, src/reader/VariantSheet.tsx): the lessons, the apparatus file of the unit's book, the 2005 edition's scan
 // and the place its Logos door opens at. Pure: the sheet draws them. The apparatus is the one the data was built from (scripts/data/variants.ts: tag and directory); a test holds the two together.
-import { bookOf } from '../data/books';
+import { bookOf, referenceName } from '../data/books';
 import { offeredEntries, type Owned } from '../data/owned';
 import { entriesOf, type CatalogueEntry } from '../resources/catalogue';
 import type { StudyPlace } from '../resources/types';
@@ -39,5 +39,5 @@ export const goDeeperEntries = (owned: Owned): CatalogueEntry[] => offeredEntrie
 
 /** The unit's place, and how it is written: 'Revelation 3:2'. */
 export function goDeeperPlace(book: string, chapter: number, verse: number): { place: StudyPlace; name: string } {
-  return { place: { book, chapter, verse }, name: `${bookOf(book)?.name ?? book} ${chapter}:${verse}` };
+  return { place: { book, chapter, verse }, name: `${referenceName(bookOf(book)?.name ?? book)} ${chapter}:${verse}` };
 }

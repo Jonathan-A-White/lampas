@@ -1,7 +1,7 @@
 // src/diagram/request.ts — what the sentence-diagram grind (grinds/sentence-diagram.json, mw-souyao.2) is sent for a verse or a passage, and the words the renderer indexes. The grind answers with a
 // tree (types.ts) whose {i} point into `words`; the same list is built here for the request and for the picture, so an index means the same word on both sides. Pure: no store, no network.
 import { bareEnglish, wordGloss, type Chapter, type GreekWord, type Verse } from '../data/chapter';
-import { titleOf } from '../data/books';
+import { referenceName, titleOf } from '../data/books';
 import { lampasChapterOf } from '../data/lxxChapter';
 import { unitReference } from '../data/passage';
 import { lampasUnit } from '../reader/septuagint';
@@ -90,7 +90,7 @@ export function diagramReference(chapter: Chapter, verses: readonly Verse[]): st
   // a Septuagint chapter is named by Lampas's chapter and verses, not the Greek file's (Greek Psalm 22:1 is Psalm 23:1)
   const unit = lampasUnit(chapter, { n: first.n, to: last.to ?? last.n });
   // one psalm is 'Psalm 23:1', as Copy names it (src/copy/format.ts copyReference), though the book is 'Psalms' (mw-fnvjof.17.464)
-  return unitReference(titleOf(chapter.code, lampasChapterOf(chapter)).replace(/^Psalms /, 'Psalm '), unit);
+  return unitReference(referenceName(titleOf(chapter.code, lampasChapterOf(chapter))), unit);
 }
 
 /** The line that names a sentence on the pane: its verses and that it is one sentence, and, in a verse of several, which it is ('John 2:4, one sentence (1 of 2 in verse 4)'); nothing for a sentence that is one whole verse. */

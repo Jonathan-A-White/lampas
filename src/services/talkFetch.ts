@@ -1,7 +1,7 @@
 // src/services/talkFetch.ts — the text the tutor asks for without stopping the talk (mw-5r3p30.734). An answer may name passages in `fetch` ('Revelation 2:8-11'): the app reads
 // them from its own chapter data after the answer is shown (the Greek, and the English the Reader shows), keeps them on the turn (TalkTurn.fetched), and every later request of
 // the talk carries them as `held_passages`, newest first, as many as HELD_PASSAGES_BYTES holds. Under the answer one quiet line says what was read: 'Tutor fetched Rev 2:8-11'.
-import { bookOf } from '../data/books';
+import { bookOf, referenceName } from '../data/books';
 import { loadChapter, markSupplied, sourceLanguage, type Chapter, type SourceLanguage, type Verse } from '../data/chapter';
 import type { HeldPassage } from '../data/db';
 import { osisOf, parseCanonReference } from '../nav/links';
@@ -52,11 +52,14 @@ export function wantedOf(refs: readonly string[]): Wanted[] {
   return wanted;
 }
 
-/** 'Revelation 2:8-11', 'Romans 8:28'. */
+/** A book as a passage of it is written: 'Revelation', and 'Psalm' for the one psalm (the held passage and the check that it was read both name it through here). */
+const nameOf = (book: string): string => referenceName(bookOf(book)?.name ?? book);
+
+/** 'Revelation 2:8-11', 'Romans 8:28', 'Psalm 23:1'. */
 const referenceOf = (book: string, chapter: number, verses: readonly Verse[]): string => {
   const first = verses[0].n;
   const last = verses[verses.length - 1].to ?? verses[verses.length - 1].n;
-  return `${bookOf(book)?.name ?? book} ${chapter}:${first}${last > first ? `-${last}` : ''}`;
+  return `${nameOf(book)} ${chapter}:${first}${last > first ? `-${last}` : ''}`;
 };
 
 /** The passage of `verses` (of a chapter in `lang`), cut to its first verses that fit HELD_PASSAGES_BYTES (always one at least). An Old Testament passage carries its Hebrew only while `hebrewOn`
@@ -100,7 +103,7 @@ export async function fetchOutcome(refs: readonly string[], load: (book: string,
   const unread: string[] = [];
   for (const ref of refs.slice(0, MAX_FETCH)) {
     const want = wantedOf([ref])[0];
-    const start = want ? startOf(`${bookOf(want.book)?.name ?? want.book} ${want.chapter}:${want.from}`) : null;
+    const start = want ? startOf(`${nameOf(want.book)} ${want.chapter}:${want.from}`) : null;
     const name = ref.trim();
     if (!(start && got.has(start)) && !unread.includes(name)) unread.push(name);
   }
