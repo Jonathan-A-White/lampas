@@ -153,9 +153,12 @@ async function handsFreeOn(inputs: PhoneInput[], label: string): Promise<void> {
 
 /** The wake is running (listening, its microphone open on `label`) within WITHIN_MS, and the log's state says so. */
 async function runningWithin3s(label: string): Promise<void> {
-  await waitFor(() => expect(wake.listening).toBe(true), { timeout: WITHIN_MS });
-  await waitFor(() => expect(phone?.openLabels()).toEqual([label]), { timeout: WITHIN_MS });
-  await waitFor(() => expect(wakeStateNow()?.state).toBe('running'), { timeout: WITHIN_MS });
+  const from = Date.now();
+  await waitFor(() => expect(wake.listening).toBe(true));
+  await waitFor(() => expect(phone?.openLabels()).toEqual([label]));
+  await waitFor(() => expect(wakeStateNow()?.state).toBe('running'));
+  // the wait is the suite's own (a slow host needs it); the claim is the time it took
+  expect(Date.now() - from).toBeLessThan(WITHIN_MS);
 }
 
 /** David reads Nehemiah 7 from its first verse; the chapter is all of it. */
@@ -364,8 +367,10 @@ describe('no input would open for a while (another app holds the microphone)', (
     await waitFor(() => expect(wakeStateNow()?.state).toBe('stopped'), { timeout });
     expect(wakeStateNow()?.why).toMatch(/no input would open/);
     busy = false;
-    await waitFor(() => expect(wake.listening).toBe(true), { timeout: WITHIN_MS });
-    await waitFor(() => expect(wakeStateNow()?.state).toBe('running'), { timeout: WITHIN_MS });
+    const from = Date.now();
+    await waitFor(() => expect(wake.listening).toBe(true));
+    await waitFor(() => expect(wakeStateNow()?.state).toBe('running'));
+    expect(Date.now() - from).toBeLessThan(WITHIN_MS);
     delete handsFreeSeam.retryMs;
   });
 });
