@@ -9,6 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { batchName, batchesOf, derivedBook, parseBookArgs, requireMorpheusCache, type RunOptions } from './batches';
 import { applyChoices, readChoiceDir } from './choices';
+import { VIA_JOINED } from './complete';
 import { OUT_DIR, supportOf, type BookResult, type PendingWord } from './derive';
 import type { SweteWord } from './swete';
 import { requireSources } from './sources';
@@ -23,7 +24,9 @@ export const MARK_CLOSE = '⟧';
 /** The candidates the listing prints: a made-up or wrong lemma (`hidden`, complete.ts madeUp) is not one; a word with only such readings reads 'no candidate'. */
 const candidatesText = (word: PendingWord): string => {
   const shown = word.candidates.filter((c) => !c.hidden);
-  return shown.length === 0 ? 'no candidate' : shown.map((c) => `${c.lemma} ${c.morph} (${supportOf(c)})`).join(' | ');
+  // a compound Morpheus writes with a hyphen, joined as the lexicon has it (ἐκ-πιέζω is ἐκπιέζω), is still Morpheus's reading: its column says so, not a count of 0 the New Testament never gave (story mw-u2w5klk.893)
+  const support = (c: PendingWord['candidates'][number]): string => (c.via?.[0] === VIA_JOINED ? 'morpheus' : supportOf(c));
+  return shown.length === 0 ? 'no candidate' : shown.map((c) => `${c.lemma} ${c.morph} (${support(c)})`).join(' | ');
 };
 
 /** The words under their verses: a line for the verse with the pending words marked, then a line for each pending word. */
