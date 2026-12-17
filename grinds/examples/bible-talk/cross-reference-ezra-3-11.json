@@ -1,0 +1,34 @@
+{
+  "description": "A reference card opened from group b of Ezra 3:11's list of cross-references: the screen is 'Reference card' with the facts Reference Psalm 106:1, Cross-reference from Ezra 3:11 and the phrase of the group; asked the card's first suggestion, 'How does Psalm 106:1 bear on Ezra 3:11?', the answer ties Psalm 106:1's thanks for the LORD's goodness and enduring loving devotion to the singing of the builders in Ezra 3:11.",
+  "schemaVersion": "1",
+  "request": {
+    "reference": "Reference card",
+    "question": "How does Psalm 106:1 bear on Ezra 3:11?",
+    "history": [],
+    "solid_words": [],
+    "settings": {
+      "theme": "phone",
+      "textSize": "normal"
+    },
+    "screen": {
+      "name": "Reference card",
+      "facts": [
+        { "label": "Reference", "value": "Psalm 106:1" },
+        { "label": "Shown in", "value": "Berean Standard Bible" },
+        { "label": "Cross-reference from", "value": "Ezra 3:11" },
+        { "label": "Phrase", "value": "He is good; for His loving devotion to Israel endures forever" }
+      ]
+    }
+  },
+  "expect": {
+    "answer": {
+      "matches": "[Gg]ood|endures|devotion|[Ll]ovingkindness|steadfast"
+    },
+    "settings_changes": {
+      "present": false
+    },
+    "setting_offer": {
+      "present": false
+    }
+  }
+}

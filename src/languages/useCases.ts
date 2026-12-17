@@ -370,6 +370,7 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   'cross-references-offline': 'cross-references with no network: a book’s file kept by Keep on this phone or absent, the shell’s offline copy, the same for every language (mw-fnvjof.17.432)',
   'cross-references-list': 'the list a tap on a letter opens: the verse’s groups, the chips that open the reference card and the Verse view’s References door, the same for every language; the numbering of a chip is tests/unit/xrefs-print.test.ts (mw-fnvjof.17.430)',
   'cross-references-back': 'Open from the list and the way back: Back and the chip ‹ Ezra 3:11 come home to the verse with its list open, history the same for every language (mw-fnvjof.17.431)',
+  'cross-references-tutor': 'what a chip’s reference card tells the tutor and offers (the verse and phrase it came from): the tutor’s facts, the same for every language (mw-fnvjof.17.433)',
   'double-tap': 'a double tap on Next: the question screens’ mechanics',
   build: 'a real build of the app, its manifest and its worker: the shell',
   events: 'the event bus: the shell',
