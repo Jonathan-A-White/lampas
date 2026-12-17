@@ -2,6 +2,7 @@
 // Lampas, '**Q:**' and his question as the screen shows it (cleaned when the tutor cleaned it), then the answer as the tutor wrote it.
 import { LINK_ORIGIN } from '../config';
 import { titleOf } from '../data/books';
+import { titleOfOne } from '../data/passage';
 import { OSIS, passageUrl, referenceUrl } from '../nav/links';
 
 /** What the exchange is about, in words, and where a link to it goes. */
@@ -21,8 +22,8 @@ export function exchangeReference(ref: string): ExchangeReference {
   const chapter = Number(chapterText);
   if (firstText === undefined) return { label: titleOf(book, chapter), url: referenceUrl(book, chapter) };
   const first = Number(firstText);
-  if (lastText === undefined) return { label: `${titleOf(book, chapter)}:${first}`, url: referenceUrl(book, chapter, first) };
-  return { label: `${titleOf(book, chapter)}:${first}-${lastText}`, url: passageUrl(book, chapter, first, Number(lastText)) };
+  if (lastText === undefined) return { label: `${titleOfOne(titleOf(book, chapter))}:${first}`, url: referenceUrl(book, chapter, first) };
+  return { label: `${titleOfOne(titleOf(book, chapter))}:${first}-${lastText}`, url: passageUrl(book, chapter, first, Number(lastText)) };
 }
 
 /** The exchange as Markdown: `[Romans 8:28](link)`, then `**Q:** question`, then the answer. A question is one paragraph, so its line breaks become spaces. */

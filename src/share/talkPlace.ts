@@ -2,6 +2,7 @@
 // ('Romans 8:28', 'Quiz on Romans 8:1-11', 'Ask the tutor: Goal') and open it. Pure: no store, no fetch.
 import { bookOf, titleOf } from '../data/books';
 import { ideaOfAny } from '../data/grammar/ladders';
+import { titleOfOne } from '../data/passage';
 import { LESSON_SCREEN } from '../tutor/lessonTalk';
 import { DRILL_SCREEN, SCREEN_NAMES, slugOf } from '../tutor/screen';
 
@@ -58,7 +59,7 @@ export function talkLabel(ref: string): string {
   if (!place) return ref;
   if (place.kind === 'free') return `Talk of ${dateText(place.at)}`;
   if (place.kind === 'screen') return `Ask the tutor: ${place.name}${place.lesson ? `: ${place.lesson.title}` : ''}`;
-  const where = place.unit ? `${titleOf(place.book, place.chapter)}:${place.unit}` : titleOf(place.book, place.chapter);
+  const where = place.unit ? `${titleOfOne(titleOf(place.book, place.chapter))}:${place.unit}` : titleOf(place.book, place.chapter);
   return place.quiz ? `Quiz on ${where}` : where;
 }
 
