@@ -76,9 +76,17 @@ export function keptVersion(ref: string, lang: DiagramMode, vocative = false, co
   return [DIAGRAM_VERSION, ...marks, ...(vocative && lang !== 'hebrew' ? [VOCATIVE_MARK] : []), ...(contrast && lang !== 'hebrew' ? [CONTRAST_MARK] : [])].join('+');
 }
 
-/** The diagram kept for this place in this mode, or undefined when none is. */
+/**
+ * The key a psalm's diagram was kept under before 0.7.658 (mw-fnvjof.17.464 named one psalm in the singular): 'Psalms 23:1' for 'Psalm 23:1', and the same for a passage or a sentence of the verse
+ * ('Psalm 23:1, one sentence (1 of 2 in verse 1)'). undefined for any other reference. The marks of REDRAWN name no psalm, so the version is the same under either name (mw-fnvjof.17.469).
+ */
+const keptBeforePsalm = (ref: string): string | undefined => (/^Psalm \d/.test(ref) ? ref.replace(/^Psalm /, 'Psalms ') : undefined);
+
+/** The diagram kept for this place in this mode, or undefined when none is. A psalm's, kept before it was named in the singular, is read too. */
 export async function getDiagram(ref: string, lang: DiagramMode, version: string = keptVersion(ref, lang)): Promise<Diagram | undefined> {
-  return (await db.diagrams.get([ref, lang, version]))?.diagram;
+  const kept = (await db.diagrams.get([ref, lang, version]))?.diagram;
+  const before = keptBeforePsalm(ref);
+  return kept ?? (before === undefined ? undefined : (await db.diagrams.get([before, lang, version]))?.diagram);
 }
 
 /** Keeps the diagram for this place in this mode, in place of any kept before. */
