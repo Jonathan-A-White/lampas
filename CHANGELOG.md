@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.661
+_2026-12-17_
+- Fixed: A conversation about one verse of a psalm is now called "Psalm 23:1" in Share, not "Psalms 23:1".
+
 ## 0.7.660
 _2026-12-17_
 - Fixed: a psalm's verse is now written 'Psalm 23:1' in the quiz, the drills and the example sheets, not 'Psalms 23:1'.

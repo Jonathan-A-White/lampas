@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.661",
+    "date": "2026-12-17",
+    "story": "mw-fnvjof.17.471",
+    "kind": "fixed",
+    "text": "A conversation about one verse of a psalm is now called \"Psalm 23:1\" in Share, not \"Psalms 23:1\"."
+  },
+  {
     "version": "0.7.660",
     "date": "2026-12-17",
     "story": "mw-fnvjof.17.468",
