@@ -53,6 +53,7 @@ context going in. And his view could vary depending on context." PROVISIONAL: th
 - [How the phone hears an answer (mw-46z0my.6)](#how-the-phone-hears-an-answer-mw-46z0my6)
 - [A question is never lost (mw-5r3p30.602)](#a-question-is-never-lost-mw-5r3p30602)
 - [Variants (mw-9ji6ek0.7)](#variants-mw-9ji6ek07)
+- [A card opened from the list of cross-references (mw-fnvjof.17.433)](#a-card-opened-from-the-list-of-cross-references-mw-fnvjof17433)
 - [Tests](#tests)
 - [The tutor knows his Hebrew (mw-gdcyf98.22)](#the-tutor-knows-his-hebrew-mw-gdcyf9822)
 
