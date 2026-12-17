@@ -82,7 +82,7 @@ describe('copy in the chosen numbering', () => {
   });
 
   it('a Psalm\'s first verse is 3, a passage across a Hebrew chapter says both chapters', () => {
-    expect(copyReference(unit({ book: 'Psalms', code: 'psa', chapter: 51 }, 1), 'jewish')).toBe('Psalms 51:3');
+    expect(copyReference(unit({ book: 'Psalms', code: 'psa', chapter: 51 }, 1), 'jewish')).toBe('Psalm 51:3');
     expect(copyReference(unit({ book: 'Joel', code: 'jol', chapter: 2, kind: 'passage' }, 27, 28), 'jewish')).toBe('Joel 2:27-3:1');
   });
 
