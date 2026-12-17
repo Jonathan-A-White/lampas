@@ -26,6 +26,9 @@
 //    the route and cuts it ('Hands-free on' heard as 'Hands-free'; an answer's last words). The session's start after a sentence of the setting (sync), the wake's opening again after the tutor spoke (followReading) and the
 //    kit's next microphone after a command (commandDone: the follow-up's recogniser, the wake) wait SPEECH_TAIL_MS after the voice's last end (speech/greek.ts whenVoiceSettled). A voice that starts
 //    over a wake still opening waits for it, up to MIC_WAIT_MS (8 s: a slow input), not 2 s.
+//  - The wake's state is always in the log (wakeLog.ts logWakeState, mw-rl10piw.79): running, stopped, mic refused, held shut or restarting, with its reason and time, and the last three
+//    changes, so a log with no speech in it still says whether the wake was running. Every place that lets the wake go says why (followReading, the wake's stop, onState); every one that
+//    opens it again says restarting, then running.
 //  - Any other failed wake (the model cannot be fetched, no microphone, a browser with no wake) is told on screen and aloud (COULD_NOT_START); the mic-less and fetch-less kinds
 //    start again by themselves when the network is back ('online') or on the next touch anywhere, and the setting stays On; a browser that cannot do it at all turns it Off.
 import modelUrl from 'voice-kit/wake/models/hey-lampas.json?url';
@@ -39,13 +42,13 @@ import { getSetting, onSetting, setSetting } from '../settings/store';
 import { openMicInput } from '../audio/recorder';
 import { getSpeech, subscribe as subscribeSpeech } from 'voice-kit/speech';
 import { besideNow, isWordSpeech, SETTING_SAID_KEY, setWordGate, subscribeBeside, speakText, whenSaid, whenVoiceSettled } from '../speech/greek';
-import { getReading, phoneVoiceReads, recordedReads, setAnswerGate, subscribeReading } from '../speech/readAloud';
+import { getReading, phoneVoiceReads, recordedReads, setAnswerGate, setResumeGate, subscribeReading } from '../speech/readAloud';
 import { forgetAsk, interruptAsk } from './ask';
 import { runCommand } from './commands';
 import { isMicBusy, onMicBusy } from './micBusy';
 import { forgetPlayback, goOnAtClose, SAID_KEY, silenceAtWake, takeSound } from './playback';
 import { forgetWakeInputs, startOnLiveInput, wakeFoundSilent, wakeLiveInput, wakeOnCarInput } from './wakeInput';
-import { logWake } from './wakeLog';
+import { logWake, logWakeState, wakeStateNow } from './wakeLog';
 
 /** Where the build serves the wake model (a hashed asset, fetched only when Hands-free is first turned On). */
 export const WAKE_MODEL_URL: string = modelUrl;
@@ -87,7 +90,7 @@ const SAY_WAIT_MS = 8000;
 
 /** For tests: the clock the session's own waits run on (the pause, the 6 s with no words), read when the session is made; `quietMs`, the silence that leaves
  * a wake's input (wakeInput.ts QUIET_MS), read at each start. */
-export const handsFreeSeam: { clock?: HandsFreeClock; chime?: ChimePort; quietMs?: number } = {};
+export const handsFreeSeam: { clock?: HandsFreeClock; chime?: ChimePort; quietMs?: number; retryMs?: number } = {};
 
 const realClock: HandsFreeClock = {
   setTimeout: (fn, ms) => globalThis.setTimeout(fn, ms),
@@ -161,14 +164,15 @@ function micLetGo(): void {
  * A Listen (the passage player, the Verse view's Listen: the Bible's text, as a chapter read is) is not: the wake is heard over it, to pause or stop it. */
 const tutorSpeaks = (): boolean => {
   const reading = getReading();
-  return reading.status !== 'idle' && reading.answer !== null && reading.listen === null;
+  // 'reading', not 'paused': a paused voice sounds nothing, and the wake is the only way he has to say 'play' (mw-rl10piw.79); his Resume shuts the microphone first (resumeGate)
+  return reading.status === 'reading' && reading.answer !== null && reading.listen === null;
 };
 
 /** Whether the phone's voice reads a chapter (or a Listen) while the wake's input is the car's Bluetooth or hands-free microphone (wakeInput.ts wakeOnCarInput): the microphone is shut meanwhile
  * too (mw-fnvjof.17.437). His car carried David (the browser's own sound goes on the call route the open microphone makes) but not the phone voice after him, which Android's TTS engine
  * speaks as another app: it "read a little bit ... and then it was silent". So on the car's microphone the wake is not heard while the phone voice reads (the screen's Pause and Stop are), and
  * listens again when David takes the reading back or it ends. On the phone's own microphone the wake is heard over the phone voice, as before, to pause it. */
-const phoneVoiceOnCar = (): boolean => getReading().answer === null && phoneVoiceReads() && wakeOnCarInput();
+const phoneVoiceOnCar = (): boolean => getReading().answer === null && getReading().status === 'reading' && phoneVoiceReads() && wakeOnCarInput();
 
 /** Words (src/speech/greek.ts speakText: a tapped word, a sentence of Hands-free's) waiting at the word gate for the microphone to shut. */
 let wordsHeld = 0;
@@ -211,6 +215,14 @@ function untilMicMayOpen(): Promise<void> {
  * open-and-close of the wake between. */
 const FOLLOW_UP_FIRST_MS = 50;
 
+/** Why the microphone is shut now, as the log says it. */
+const shutReason = (): string =>
+  tutorSpeaks()
+    ? 'the tutor speaks: no microphone until it has done'
+    : phoneVoiceOnCar()
+      ? "the phone voice reads on the car's microphone: no microphone until David or the end takes it back"
+      : "a word is said beside David on the car's microphone: no microphone until it has been said";
+
 /** The reading changed: when the tutor's voice takes the speech the microphone is shut at once (the wake lets go, a recogniser listening for a command is put down);
  * when it ends the wake opens again once the voice's last sound has left the phone (SPEECH_TAIL_MS, mw-rl10piw.76: a microphone opening at the end event cuts the answer's last words),
  * a moment after a follow-up that opens then. */
@@ -219,16 +231,12 @@ function followReading(): void {
   if (shut === micShut) return;
   micShut = shut;
   if (shut) {
-    logWake(
-      tutorSpeaks()
-        ? 'the tutor speaks: no microphone until it has done'
-        : phoneVoiceOnCar()
-          ? "the phone voice reads on the car's microphone: no microphone until David or the end takes it back"
-          : "a word is said beside David on the car's microphone: no microphone until it has been said",
-    );
+    logWake(shutReason());
+    if (wanted) logWakeState('held shut', shutReason());
     putDownRecogniser();
     shutListeners.forEach((listener) => listener());
   } else {
+    if (wanted && wakeStateNow()?.state === 'held shut') logWakeState('restarting', 'what held the microphone shut has ended: the wake opens again once the voice has settled');
     whenVoiceSettled(() => {
       globalThis.setTimeout(() => {
         if (!micShut) shutListeners.forEach((listener) => listener());
@@ -254,6 +262,14 @@ setWordGate((go) => {
     go();
     followReading();
   });
+  return true;
+});
+
+// a paused voice goes on (his Resume, or the wake's 'play') once the wake has let go of the microphone, where the voice needs it shut: the status is 'reading' by then (mw-rl10piw.79)
+setResumeGate((go) => {
+  followReading();
+  if (!micShut) return false;
+  whenMicClosed(go);
   return true;
 });
 
@@ -411,6 +427,7 @@ const chimePort: ChimePort = {
 /** Opens the wake on the microphone, `loaded` the model: counted open (whenMicClosed) until its stop. */
 async function openWake(loaded: WakeModel, onWake: Parameters<WakePort['start']>[0]): ReturnType<WakePort['start']> {
   const quietMs = handsFreeSeam.quietMs;
+  const retryMs = handsFreeSeam.retryMs;
   const choosing = canChooseInput();
   if (!choosing) logWake('this browser cannot list its inputs: the wake opens the default microphone');
   wakesOpen++;
@@ -419,7 +436,7 @@ async function openWake(loaded: WakeModel, onWake: Parameters<WakePort['start']>
     result = await browserWake({
       model: loaded,
       ready: () => chimes.ready(),
-      ...(choosing ? { startWake: (options) => startOnLiveInput(options, quietMs === undefined ? {} : { quietMs }) } : {}),
+      ...(choosing ? { startWake: (options) => startOnLiveInput(options, { ...(quietMs === undefined ? {} : { quietMs }), ...(retryMs === undefined ? {} : { retryMs }) }) } : {}),
     }).start(onWake);
   } catch (err) {
     wakeClosed();
@@ -464,7 +481,8 @@ const wake: WakePort = {
       const opened = await openWake(loaded, onWake);
       if (!opened.ok) return opened;
       first = opened;
-    }
+      if (!micShut) logWakeState('running', 'the wake is open');
+    } else logWakeState('held shut', "a sentence of the command is being said: the wake opens when it has ended");
     let inner: typeof first = first;
     let stopped = false;
     let opening = false;
@@ -479,6 +497,7 @@ const wake: WakePort = {
       }
       if (inner) return;
       if (sayHeld) return;
+      logWakeState('restarting', 'opening the wake again');
       opening = true;
       let again: Awaited<ReturnType<WakePort['start']>>;
       try {
@@ -490,6 +509,7 @@ const wake: WakePort = {
       if (!again.ok) {
         // the session starts afresh, so its failure is told as any failed start is
         logWake(`the wake would not open again after the tutor spoke: ${again.kind}, ${again.message}`);
+        logWakeState('stopped', `the wake would not open again: ${again.kind}, ${again.message}`);
         if (!stopped && session) {
           stopped = true;
           unfollow();
@@ -499,6 +519,7 @@ const wake: WakePort = {
         return;
       }
       inner = again;
+      if (!micShut && !stopped && wakeStateNow()?.state === 'restarting') logWakeState('running', 'the wake is open again');
       void settle();
     };
     const unfollow = onMicShut(() => void settle());
@@ -511,11 +532,21 @@ const wake: WakePort = {
         if (stopped) return;
         stopped = true;
         unfollow();
+        if (wakeStateNow()?.state !== 'stopped') logWakeState('stopped', whyTheSessionLetGo());
         void settle();
       },
     };
   },
 };
+
+/** Why the session lets the wake go, from the state the kit is in as it does: the page in the background, Hands-free off or another feature holding the microphone, or a command. */
+function whyTheSessionLetGo(): string {
+  if (state.name === 'off' && 'hidden' in state) return 'the page went to the background';
+  if (!wanted) return 'Hands-free was turned off';
+  if (isMicBusy()) return 'another feature has the microphone (a hold-to-talk or a recording)';
+  if (state.name === 'failed' || state.name === 'needs-touch') return `the session is ${stateText(state)}`;
+  return `the session lets it go (state ${stateText(state)}): the microphone goes to the command`;
+}
 
 /** The wake did not start: the next touch anywhere starts the session again; so does the network coming back when `online` (a failure that may be the network's). */
 function startOnTouch(online: boolean): void {
@@ -584,8 +615,21 @@ async function openWakeLiveInput(): ReturnType<typeof openBluetoothInput> {
   }
 }
 
+/** The wake's state as the session's new state says it (wakeLog.ts logWakeState). */
+function noteWakeState(next: HandsFreeState): void {
+  const now = wakeStateNow()?.state;
+  if (next.name === 'failed') {
+    if (next.kind === 'permission-denied') logWakeState('mic refused', `${stateText(next)}`);
+    else logWakeState('stopped', `the wake could not start: ${stateText(next)}`);
+  } else if (next.name === 'needs-touch') logWakeState('stopped', 'the audio needs a touch on the page before it starts');
+  else if (next.name === 'off') logWakeState('stopped', 'hidden' in next ? 'the page went to the background' : wanted ? (isMicBusy() ? 'another feature has the microphone (a hold-to-talk or a recording)' : 'the session ended') : 'Hands-free was turned off');
+  else if (next.name === 'starting') logWakeState('restarting', 'the session is opening the wake');
+  else if (next.name === 'waiting' && now !== 'running' && now !== 'held shut') logWakeState('running', 'the session is waiting for the wake word');
+}
+
 function onState(next: HandsFreeState): void {
   if (next.name !== state.name) logWake(`state: ${stateText(next)}`);
+  noteWakeState(next);
   setState(next);
   untouch?.();
   if (next.name === 'needs-touch') startOnTouch(false);
