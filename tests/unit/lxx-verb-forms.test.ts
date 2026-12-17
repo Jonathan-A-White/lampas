@@ -96,6 +96,10 @@ describe('the verb forms the rules read from their verb (mw-u2w5klk.594, .681, .
     expect(lacks(listed(form), [wanted])).toEqual([]);
   });
 
+  it('ἐκφάνωσιν (Sir.38:33#18) is the liquid aorist subjunctive of ἐκφαίνω, a verb TBESG lacks (mw-u2w5klk.895)', () => {
+    expect(lacks(listed('ἐκφάνωσιν'), ['ἐκφαίνω V-AAS-3P'])).toEqual([]);
+  });
+
   it('ἐμπεσοῦμαι (2Sa.24:14#11) is ἐμπίπτω in the middle and, as TAGNT has the verb\'s future, the deponent', () => {
     expect(lacks(listed('ἐμπεσοῦμαι', [cand('ἐμπίπτω', 'V-FMI-1S', { source: 'morpheus' })]), ['ἐμπίπτω V-FMI-1S', 'ἐμπίπτω V-FDI-1S'])).toEqual([]);
   });

@@ -841,9 +841,9 @@ const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.g
 /**
  * Verbs the Septuagint has that TBESG lacks and Morpheus knows (story mw-u2w5klk.775: the forms are in the books Morpheus's cache does not cover, or Morpheus's reading of them is not a code the mapping makes): each is a dictionary
  * lemma the paradigm rules (not the ending rules) may read a form as, as a row with no part of speech, as TBESG's own added rows are. ὀλοφυρομένων (3Ma.4:2#18), καταψευδόμενον (Wis.1:11#18), κοινολογησόμενον (1Ma.15:28#10),
- * ἀντικαταλλασσόμενον (Sir.46:12#13), ἐπανελόμενον (2Ma.14:2#4), ἀναμίσγω (ἀναμίξαι, Eze.46:14#17: Morpheus's lemma for it).
+ * ἀντικαταλλασσόμενον (Sir.46:12#13), ἐπανελόμενον (2Ma.14:2#4), ἀναμίσγω (ἀναμίξαι, Eze.46:14#17: Morpheus's lemma for it), ἐκφαίνω (ἐκφάνωσιν, Sir.38:33#18: the liquid aorist subjunctive, rule 19; story mw-u2w5klk.895).
  */
-const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω'].map((l) => l.normalize('NFC'));
+const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω', 'ἐκφαίνω'].map((l) => l.normalize('NFC'));
 const WITH_LACKS = new WeakMap<Lexicon, Lexicon>();
 /** The lexicon with `LEXICON_LACKS` in it, where TBESG has none of that spelling (once for a lexicon). */
 function withLexiconLacks(lexicon: Lexicon): Lexicon {
