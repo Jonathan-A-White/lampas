@@ -10,6 +10,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { forgetTimings, loadBookTimings } from '../../src/data/audioTimings';
 import { forgetChapters, loadChapter, type Chapter } from '../../src/data/chapter';
 import { db } from '../../src/data/db';
+import { setSetting } from '../../src/settings/store';
+import { handsFreeMicSetting } from '../../src/settings/definitions/handsFreeMic';
 import { clearBus } from '../../src/events/bus';
 import { HandsFreeGate } from '../../src/handsFree/HandsFreeGate';
 import { handsFreeSeam, resetHandsFree } from '../../src/handsFree/session';
@@ -111,6 +113,8 @@ beforeEach(async () => {
   };
   await db.open();
   await db.settings.clear();
+  // these tests are of the car's way: Microphone is Car (the phone's, the default, is tests/unit/wakeInput.test.ts and the last tests of hands-free-car-mic.test.tsx)
+  await setSetting(handsFreeMicSetting, 'car');
 });
 
 afterEach(() => {

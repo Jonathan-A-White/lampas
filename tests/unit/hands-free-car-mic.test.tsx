@@ -8,7 +8,10 @@
 import 'fake-indexeddb/auto';
 import { act, cleanup, render, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { forgetSilentInputs } from 'voice-kit/composer';
 import { db } from '../../src/data/db';
+import { setSetting } from '../../src/settings/store';
+import { handsFreeMicSetting } from '../../src/settings/definitions/handsFreeMic';
 import { HandsFreeGate } from '../../src/handsFree/HandsFreeGate';
 import { handsFreeSeam, resetHandsFree } from '../../src/handsFree/session';
 import { setHandsFree } from '../../src/handsFree/switch';
@@ -46,6 +49,8 @@ beforeEach(async () => {
   info = vi.spyOn(console, 'info').mockImplementation(() => undefined);
   await db.open();
   await db.settings.clear();
+  // these tests are of the car's way: Microphone is Car (the phone's, the default, is tests/unit/wakeInput.test.ts and the last tests of hands-free-car-mic.test.tsx)
+  await setSetting(handsFreeMicSetting, 'car');
 });
 
 afterEach(() => {
@@ -289,3 +294,49 @@ describe("'Hey Lampas' over the car's Bluetooth", () => {
     expect(FakeRecognizer.last().startFn.mock.calls[0]?.[0]).toBeUndefined();
   });
 });
+
+// mw-fnvjof.17.479: Settings > Hands-free > Microphone is Phone to start: the wake and the command listen on the phone's own microphone with the car connected and live
+describe("Hands-free's Microphone: Phone, the default", () => {
+  // the shared chooser keeps the inputs a command found silent for the life of the page: the tests above marked 'car-bt'
+  beforeEach(() => forgetSilentInputs());
+
+  const CAR_LIVE: PhoneInput[] = [
+    { deviceId: 'default', label: 'Default', groupId: 'car' },
+    { deviceId: 'car-bt', label: 'Bluetooth headset', groupId: 'car' },
+    { deviceId: 'phone-mic', label: 'Phone microphone', groupId: 'phone' },
+  ];
+
+  it("listens for the wake and hears the command on the phone's microphone, though the car's Bluetooth input is live; a log line names the phone's", async () => {
+    await setSetting(handsFreeMicSetting, 'phone');
+    await turnOnWith(CAR_LIVE);
+    await waitFor(() => expect(heard.heardOn.at(-1)).toBe('Phone microphone'));
+    expect(phone?.openLabels()).toEqual(['Phone microphone']);
+    expect(heard.heardOn).not.toContain('Bluetooth headset');
+    const before = FakeRecognizer.instances.length;
+    await act(async () => {
+      expect(wake.say()).toBe(true);
+    });
+    await waitFor(() => expect(FakeRecognizer.instances.length).toBeGreaterThan(before));
+    await waitFor(() => expect(FakeRecognizer.last().startFn).toHaveBeenCalled());
+    const track = FakeRecognizer.last().startFn.mock.calls[0]?.[0] as MediaStreamTrack | undefined;
+    expect(track?.label).toBe('Phone microphone');
+    expect(logged().some((line) => line.includes('the command listens on "Phone microphone", the phone\'s microphone'))).toBe(true);
+  });
+
+  it("listens on the car's Bluetooth input when Microphone is Car", async () => {
+    await setSetting(handsFreeMicSetting, 'car');
+    await turnOnWith(CAR_LIVE);
+    await waitFor(() => expect(heard.heardOn.at(-1)).toBe('Bluetooth headset'));
+  });
+
+  it("falls to the car's Bluetooth input when the phone's own microphone gives only silence", async () => {
+    await setSetting(handsFreeMicSetting, 'phone');
+    await turnOnWith([
+      { deviceId: 'default', label: 'Default', groupId: 'car', silent: true },
+      { deviceId: 'car-bt', label: 'Bluetooth headset', groupId: 'car' },
+      { deviceId: 'phone-mic', label: 'Phone microphone', groupId: 'phone', silent: true },
+    ]);
+    await waitFor(() => expect(heard.heardOn.at(-1)).toBe('Bluetooth headset'));
+  });
+});
+

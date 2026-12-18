@@ -1728,7 +1728,8 @@
                   "slot.evening.choice",
                   "todaysDevotional",
                   "dailyTicks",
-                  "quizGoal"
+                  "quizGoal",
+                  "handsFreeMic"
                 ]
               }
             }
@@ -2830,6 +2831,12 @@
             "additionalProperties": false,
             "required": ["key", "value"],
             "properties": { "key": { "const": "quizGoal" }, "value": { "type": "string", "maxLength": 80 } }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "value"],
+            "properties": { "key": { "const": "handsFreeMic" }, "value": { "type": "string", "enum": ["phone", "car"] } }
           }
         ]
       }

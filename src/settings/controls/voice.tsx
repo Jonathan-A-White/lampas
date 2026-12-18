@@ -11,6 +11,7 @@ import { pronunciationOf, pronunciationsOf, type GreekPronunciation, type Pronun
 import { PLAY_TOS } from '../../speech/readSpan';
 import { bibleVoiceSetting } from '../definitions/bibleVoice';
 import { englishAccentSetting } from '../definitions/englishAccent';
+import { handsFreeMicSetting } from '../definitions/handsFreeMic';
 import { handsFreePauseSetting } from '../definitions/handsFreePause';
 import { handsFreeSetting } from '../definitions/handsFree';
 import { hebrewPronunciationSetting, pronunciationSeparateSetting, pronunciationSetting } from '../definitions/pronunciation';
@@ -389,10 +390,23 @@ export const HandsFreePauseControl: Control = ({ row }) => {
   );
 };
 
+/** Microphone (mw-fnvjof.17.479): Phone | Car, whose microphone Hands-free listens on. Always drawn: he sets it with Hands-free Off. */
+export const HandsFreeMicControl: Control = ({ row }) => {
+  const mic = useSetting(handsFreeMicSetting);
+  const choices = handsFreeMicSetting.allowed.kind === 'choice' ? handsFreeMicSetting.allowed.values : [];
+  return (
+    <SettingRow row={row}>
+      <RowName row={row} />
+      {mic ? <ChipRow name={row.label} current={mic} options={choices.map((c) => [c.value, c.label] as const)} settingKey="handsFreeMic" /> : null}
+    </SettingRow>
+  );
+};
+
 /** The rows each control above draws (src/settings/controls/index.ts gathers them by glob): a new control names its rows here and no list is edited. */
 export const readSpanControlDraws = draws(ReadSpanControl, 'readSpan');
 export const handsFreeControlDraws = draws(HandsFreeControl, 'handsFree');
 export const handsFreePauseControlDraws = draws(HandsFreePauseControl, 'handsFreePause');
+export const handsFreeMicControlDraws = draws(HandsFreeMicControl, 'handsFreeMic');
 export const bibleVoiceControlDraws = draws(BibleVoiceControl, 'bibleVoice');
 export const voiceControlDraws = draws(VoiceControl, 'englishVoice', 'greekVoice', 'hebrewVoice');
 export const speedControlDraws = draws(SpeedControl, 'englishRate', 'greekRate', 'hebrewRate');

@@ -31,6 +31,7 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
         <div className="px-4 pb-[calc(1rem+var(--lp-end-inset))] pt-1">
           <h2 className="text-2xl font-bold">{HELP_TITLE}</h2>
           <p className="text-base text-muted">Say &lsquo;Hey Lampas&rsquo;, then one of these.</p>
+          <p className="text-base text-muted">It listens on the phone&rsquo;s own microphone, even with the car connected; Settings has a Microphone choice for the car&rsquo;s.</p>
           <ul aria-label="Commands" className="mt-2 flex max-h-[60dvh] flex-col overflow-y-auto">
             {HELP_LINES.map((line) => (
               <li key={line.name} data-help-line={line.name} className="flex flex-col border-t border-line py-2">

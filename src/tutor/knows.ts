@@ -91,6 +91,8 @@ export const BEARS_ON: Readonly<Record<string, Bearing>> = {
   handsFree: 'screen',
   // how long a silence ends a spoken command: the answer is the same whatever it is (mw-rl10piw.9)
   handsFreePause: 'screen',
+  // whose microphone Hands-free listens on: the answer is the same either way (mw-fnvjof.17.479)
+  handsFreeMic: 'screen',
   talk: 'screen',
   send: 'screen',
   bibleVoice: 'speech',

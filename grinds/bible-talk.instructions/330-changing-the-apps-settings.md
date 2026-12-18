@@ -91,4 +91,5 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `todaysDevotional` — Today's devotional. Today only. Value: "another", or any value of `devotional` but "random".
 - `dailyTicks` — Tick boxes. Each piece has a tick box.
 - `quizGoal` — Quiz goal. Why you want Quiz me; the tutor quizzes to match. Empty: it asks. Value: text, for example "understanding the passage" (a short phrase in his words, at most 80 characters; "" for none).
+- `handsFreeMic` — Microphone. Whose microphone Hands-free listens on. Value: "phone", "car".
 <!-- settings:end -->
