@@ -1,6 +1,8 @@
 // src/speech/passagePlace.ts — where a passage reading was left (mw-5r3p30.1236): the passage player (passagePlayer.ts) keeps, as the voice reads, the reference and the verse it is at,
 // under a key: one per verse list (Play all) and one per reference (a card's Play). It is on the device (localStorage), so it stays across leaving the screen and closing the app; the end
 // of the list or reference clears it, and 'From the start' does. Leaving the screen or a Stop keeps it.
+import { referenceName } from '../data/books';
+
 export interface Place {
   /** the reference being read, as the player heads it ('1 Samuel 12-17'): how the list finds it again */
   heading: string;
@@ -79,7 +81,7 @@ export function subscribePlace(listener: () => void): () => void {
  * `lampasChapter` is the Lampas chapter the verse is in when that is known (a Septuagint verse of one Greek chapter can be the next Lampas chapter's: Greek 9:22 is Psalm 10:1); it is used in place of counting chapters from `chapter`. */
 export function labelOf(heading: string, chapter: number, through: boolean, verse: number, lampasChapter?: number): string {
   if (verse <= 0) return heading;
-  const book = heading.replace(/\s+\d[\d:–-]*$/, '');
+  const book = referenceName(heading.replace(/\s+\d[\d:–-]*$/, ''));
   const step = through ? Math.floor(verse / CHAPTER_STEP) : 0;
   return `${book} ${lampasChapter ?? chapter + step}:${verse - step * CHAPTER_STEP}`;
 }

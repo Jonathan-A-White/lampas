@@ -1,6 +1,6 @@
 // tests/unit/passage-place.test.ts — the place a passage reading was left at (src/speech/passagePlace.ts, mw-5r3p30.1236): one per list and one per reference, kept on the device.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearPlace, getPlace, listKey, refKey, savePlace, subscribePlace, labelOf } from '../../src/speech/passagePlace';
+import { clearPlace, getPlace, listKey, refKey, resumeIndex, savePlace, subscribePlace, labelOf } from '../../src/speech/passagePlace';
 
 beforeEach(() => localStorage.clear());
 afterEach(() => localStorage.clear());
@@ -41,6 +41,12 @@ describe('the place store', () => {
     expect(heard).toHaveBeenCalledTimes(2);
   });
 
+  it('resumes a place kept with the old plural label: the heading and the verse say where, not the label (mw-fnvjof.17.483)', () => {
+    localStorage.setItem('lampas.passagePlaces', JSON.stringify({ [listKey(1)]: { heading: 'Psalms 9-10', verse: 1, label: 'Psalms 10:1' } }));
+    expect(resumeIndex(getPlace(listKey(1)), ['Psalms 9-10', 'John 3:16'])).toBe(0);
+    expect(resumeIndex(getPlace(listKey(1)), ['John 3:16', 'Psalms 9-10'])).toBe(1);
+  });
+
   it('ignores damaged storage', () => {
     localStorage.setItem('lampas.passagePlaces', '{nope');
     expect(getPlace(listKey(1))).toBeNull();
@@ -55,13 +61,18 @@ describe('labelOf', () => {
     expect(labelOf('Psalm 23', 23, true, 0)).toBe('Psalm 23');
   });
 
+  it('names one psalm\'s verse in the singular though the heading is a range of Psalms (mw-fnvjof.17.483)', () => {
+    expect(labelOf('Psalms 9-10', 9, true, 0)).toBe('Psalms 9-10');
+    expect(labelOf('Psalms 9-10', 9, true, 3)).toBe('Psalm 9:3');
+  });
+
   it('names the Lampas chapter of a Septuagint verse when it is not the held chapter counted on (mw-fnvjof.17.293)', () => {
     // Greek Psalm 9:22 is Psalm 10:1: read through Psalms 9-10, the label says Psalm 10, not 9
-    expect(labelOf('Psalms 9-10', 9, true, 1, 10)).toBe('Psalms 10:1');
+    expect(labelOf('Psalms 9-10', 9, true, 1, 10)).toBe('Psalm 10:1');
     // a later Greek chapter's verse (plan 1005, Greek 10:5 is Psalm 10:4) keeps its Lampas chapter
-    expect(labelOf('Psalms 9-11', 9, true, 1004, 10)).toBe('Psalms 10:4');
+    expect(labelOf('Psalms 9-11', 9, true, 1004, 10)).toBe('Psalm 10:4');
     // a verse in the held chapter, and one with no Lampas chapter given, are named as before
-    expect(labelOf('Psalms 9-10', 9, true, 5, 9)).toBe('Psalms 9:5');
-    expect(labelOf('Psalms 9-10', 9, true, 1005)).toBe('Psalms 10:5');
+    expect(labelOf('Psalms 9-10', 9, true, 5, 9)).toBe('Psalm 9:5');
+    expect(labelOf('Psalms 9-10', 9, true, 1005)).toBe('Psalm 10:5');
   });
 });
