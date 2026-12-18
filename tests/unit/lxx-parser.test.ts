@@ -512,12 +512,17 @@ describe('a capitalised no-candidate form is its own lemma where its ending look
   });
 
   it('holds out a word in lower case, and a name that opens a clause or a verse', () => {
-    expect(outOf(got, at('γαιδὰδ')).candidates).toEqual([]);
     // Θόβελ after the high point of 'Θόβελ·', and Θόβελ first in Gen 4:19
     expect(at('Θόβελ', 1)).toBe('Gen.4:18#7');
     expect(at('Θόβελ', 2)).toBe('Gen.4:19#1');
     // the layers hold it out; the listing (complete.ts, mw-u2w5klk.448) reads a clause's first word with an ending only a Hebrew name has as a name, beside, so no word is settled by it
     const layers = (ref: string): DerivedWord | PendingWord => [...got.beforeCheck.derived, ...got.beforeCheck.pending].find((w) => w.ref === ref)!;
+    // and a word in lower case: the layers hold it out; the listing reads γαιδὰδ from Γαιδάδ, which the text writes with a capital (mw-u2w5klk.938), beside
+    expect(layers(at('γαιδὰδ')).candidates).toEqual([]);
+    expect(layers(at('γαιδὰδ')).notes).toContain(NOTE_NO_CANDIDATE);
+    const lower = outOf(got, at('γαιδὰδ'));
+    expect(lemmaCases(lower)).toEqual([nfc('Γαιδάδ')]);
+    expect(lower.candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
     for (const nth of [1, 2]) {
       expect(layers(at('Θόβελ', nth)).candidates).toEqual([]);
       expect(layers(at('Θόβελ', nth)).notes).toContain(NOTE_NO_CANDIDATE);
@@ -664,10 +669,12 @@ describe("the editor's verse numbers are not words, and a letter name that is a 
       expect(out(ref).candidates.every((c) => supportOf(c) === 'form'), ref).toBe(true);
       expect(out(ref).notes, ref).toContain(NOTE_FORM_NAME);
     }
-    for (const ref of ['Lam.1:9#2']) {
-      expect(out(ref).candidates, ref).toEqual([]);
-      expect(out(ref).notes, ref).toContain(NOTE_NO_CANDIDATE);
-    }
+    // the layers hold 'βήθ.' out; the listing reads it from Βήθ, which the text writes with a capital mid-clause (mw-u2w5klk.938), beside
+    const layers = [...lam.beforeCheck.derived, ...lam.beforeCheck.pending].find((w) => w.ref === 'Lam.1:9#2')!;
+    expect(layers.candidates).toEqual([]);
+    expect(layers.notes).toContain(NOTE_NO_CANDIDATE);
+    expect(new Set(out('Lam.1:9#2').candidates.map((c) => c.lemma))).toEqual(new Set([nfc('Βήθ')]));
+    expect(out('Lam.1:9#2').candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
     // Σελλά opens its verse and has no full stop of its own (B8 leaves it); 'Ὁ Γίμελ' is a name inside a clause (B8 takes it); Ἡ ends the verse with no mark and is too short
     expect(out('Lam.1:7#1').candidates.every((c) => c.beside === true && c.source === 'form')).toBe(true);
     expect(out('Lam.1:8#2').candidates).not.toEqual([]);
