@@ -136,7 +136,7 @@ Feature: Sermons online (mw-qtu3zvz.5, docs/sermons.md 'When online')
     When he taps verse 8
     And he taps "Sermons · 6"
     Then under "On the same theme" the topic "On Atonement" comes first and holds "The Peculiar Sleep of the Beloved" then "Running from God"
-    And the row "The Peculiar Sleep of the Beloved" reads "From the sermon notes · preached on Psalms 127:2"
+    And the row "The Peculiar Sleep of the Beloved" reads "From the sermon notes · preached on Psalm 127:2"
     And the row "Running from God" has no such line
     And the sheet credits "C. H. Spurgeon's sermons (twenty, a fixture)" for it, as its only row there is on the same theme
     And the service was asked for the theme tier of "rom.5.8" in the sources "testsermons" and "spurgeon-20"
