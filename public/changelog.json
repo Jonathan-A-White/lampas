@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.670",
+    "date": "2026-12-18",
+    "story": "mw-fnvjof.17.483",
+    "kind": "fixed",
+    "text": "When you stop a passage reading in the Psalms, the Resume button now names the verse 'Psalm', not 'Psalms'."
+  },
+  {
     "version": "0.7.668",
     "date": "2026-12-18",
     "story": "mw-fnvjof.17.477",

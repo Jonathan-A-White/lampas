@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.670
+_2026-12-18_
+- Fixed: When you stop a passage reading in the Psalms, the Resume button now names the verse 'Psalm', not 'Psalms'.
+
 ## 0.7.668
 _2026-12-18_
 - Fixed: Reading out one psalm's verse in hands-free, and the "not in Lampas" notice, now say "Psalm 23", not "Psalms 23".
