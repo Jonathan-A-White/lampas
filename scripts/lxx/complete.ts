@@ -38,7 +38,7 @@
 //      λανθάνω's λήσεται and the future perfect κεκλήσεται (13b); the perfect second person of a lengthened stem (ᾔτησαι, 25b) and of a dental (κεκόμισαι); and the aorist passive participle, feminine (ἀφορισθεῖσαι, 25c).
 //      Story mw-u2w5klk.539: the third plural in -οσαν of a verb whose stem is no New Testament form (παρενεβάλοσαν, ἐχέδοσαν, ἐπεδράμοσαν, κατέσθοσαν, ὑπερίπτοσαν) is paradigm reading 11c, one table (`OSAN_VERBS`) and one function (`osanReadings`).
 //      Story mw-u2w5klk.775: the verbs IV of `paradigmReadings`: the middle and passive participle of the present, first aorist, future and second aorist (ὀλοφυρομένων, ῥυσάμενον, κοινολογησόμενον, μεταθέμενον: 10b, `middleParticipleLemmas`), a third plural in -ουσι as the dative plural participle (7b),
-//      the future of ἐμπίπτω as a deponent's too (9b), a verb spelled without its ν before a dental (συνατήσεται: 27), the perfect participle with the nasal unassimilated or ι for ει (ἐνκαταλελιμμένον), a noun in -ιεύς spelled -εεύς (ἁλεεῖς, `gapReadings`), and the verbs TBESG lacks (`LEXICON_LACKS`).
+//      the future of ἐμπίπτω as a deponent's too (9b), a verb spelled without its ν before a dental (συνατήσεται: 27), the perfect participle with the nasal unassimilated or ι for ει (ἐνκαταλελιμμένον), a noun in -ιεύς spelled -εεύς (ἁλεεῖς, `gapReadings`), and the verbs TBESG lacks (`LEXICON_LACKS`); story mw-u2w5klk.937: the second aorist passive subjunctive of a liquid verb in the plural (ἀπομανῶσιν, ἐπιχαρῶσίν: 19b).
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`); it leads the listing, and the lemma the rules made of the form itself (μοῦ) and Morpheus's other lemma (μής) are hidden (story mw-u2w5klk.865: Hos.13:14#24).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; now `adjectiveReadings`, rule 16; in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
@@ -841,9 +841,9 @@ const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.g
 /**
  * Verbs the Septuagint has that TBESG lacks and Morpheus knows (story mw-u2w5klk.775: the forms are in the books Morpheus's cache does not cover, or Morpheus's reading of them is not a code the mapping makes): each is a dictionary
  * lemma the paradigm rules (not the ending rules) may read a form as, as a row with no part of speech, as TBESG's own added rows are. ὀλοφυρομένων (3Ma.4:2#18), καταψευδόμενον (Wis.1:11#18), κοινολογησόμενον (1Ma.15:28#10),
- * ἀντικαταλλασσόμενον (Sir.46:12#13), ἐπανελόμενον (2Ma.14:2#4), ἀναμίσγω (ἀναμίξαι, Eze.46:14#17: Morpheus's lemma for it), ἐκφαίνω (ἐκφάνωσιν, Sir.38:33#18: the liquid aorist subjunctive, rule 19; story mw-u2w5klk.895).
+ * ἀντικαταλλασσόμενον (Sir.46:12#13), ἐπανελόμενον (2Ma.14:2#4), ἀναμίσγω (ἀναμίξαι, Eze.46:14#17: Morpheus's lemma for it), ἐκφαίνω (ἐκφάνωσιν, Sir.38:33#18: the liquid aorist subjunctive, rule 19; story mw-u2w5klk.895), ἀπομαίνομαι (ἀπομανῶσιν, Dan.12:4#16: the second aorist passive subjunctive, rule 19b; story mw-u2w5klk.937).
  */
-const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω', 'ἐκφαίνω'].map((l) => l.normalize('NFC'));
+const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω', 'ἐκφαίνω', 'ἀπομαίνομαι'].map((l) => l.normalize('NFC'));
 const WITH_LACKS = new WeakMap<Lexicon, Lexicon>();
 /** The lexicon with `LEXICON_LACKS` in it, where TBESG has none of that spelling (once for a lexicon). */
 function withLexiconLacks(lexicon: Lexicon): Lexicon {
@@ -1267,6 +1267,17 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     if (!bare.endsWith(ending)) continue;
     const stem = bare.slice(0, -ending.length);
     if (stem.length > 2 && stem.endsWith('αν')) offer(verbOf(lexicon, `${stem.slice(0, -2)}αινω`), `V-AAS-${person}`);
+  }
+  // 19b. the second aorist passive subjunctive of a liquid verb in -αίνω, -αίρω (or -αίνομαι, -αίρομαι), whose stem has no iota and whose circumflex stands on the plural ending (ἀπομανῶσιν of ἀπομαίνομαι, ἐπιχαρῶσίν of
+  // ἐπιχαίρω; story mw-u2w5klk.937): the active's accent stands on the stem (ἐκφάνωσιν, rule 19), so a form with no circumflex on its ending is not read
+  const circumflexOnly = form.normalize('NFD').replace(/[\u0300\u0301\u0308\u0313\u0314\u0345]/gu, '');
+  // only the plural endings: a circumflexed -ῶ or -ῇ is as often a future (ἐξαρῶ), a dative (καθαρῷ) or an adjective (Ἐπιφανῆ)
+  for (const [ending, person] of LIQUID_SUBJUNCTIVE) {
+    if (!['ωσιν', 'ωσι', 'ωμεν'].includes(ending) || !bare.endsWith(ending) || !circumflexOnly.endsWith(`${ending[0]}\u0342${ending.slice(1)}`)) continue;
+    const stem = bare.slice(0, -ending.length);
+    if (stem.length <= 2 || !/α[νρ]$/u.test(stem)) continue;
+    const iota = `${stem.slice(0, -1)}ι${stem.slice(-1)}`;
+    for (const verb of [`${iota}ω`, `${iota}ομαι`]) offer(verbOf(lexicon, verb), `V-2APS-${person}`);
   }
   // 20. ὅδε, which the rules read as another word (ἥδε as ᾄδω): the demonstrative's own forms
   if (HODE_FORMS[bare] && lexicon.get('οδε')?.some((e) => e.lemma === 'ὅδε')) for (const cng of HODE_FORMS[bare]) offer('ὅδε', `D-${cng}`);

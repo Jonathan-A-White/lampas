@@ -16,7 +16,7 @@ const nfc = (s: string): string => s.normalize('NFC');
 
 const lexicon = readTbesg(
   [
-    ['συναντάω', 'G:V'], ['ἐγγίζω', 'G:V'], ['καλύπτω', 'G:V'], ['ἀλέω', 'G:V'], ['ἁλιεύς', 'G:N-M'], ['ἵν', 'N:N'], ['ἐπανίστημι', 'G:V'], ['καταρρίπτω', 'G:V'], ['ἀφικνέομαι', 'G:V'], ['ἐμπίπτω', 'G:V'],
+    ['συναντάω', 'G:V'], ['ἐγγίζω', 'G:V'], ['καλύπτω', 'G:V'], ['ἀλέω', 'G:V'], ['ἁλιεύς', 'G:N-M'], ['ἵν', 'N:N'], ['ἐπανίστημι', 'G:V'], ['καταρρίπτω', 'G:V'], ['ἀφικνέομαι', 'G:V'], ['ἐμπίπτω', 'G:V'], ['ἐπιχαίρω', 'G:V'],
     ['ῥύομαι', 'G:V'], ['κτάομαι', 'G:V'], ['ἐγκαταλείπω', 'G:V'], ['μετατίθημι', 'G:V'], ['ἐπιδείκνυμι', 'G:V'], ['δειλόομαι', ''], ['συμβαίνω', 'G:V'], ['καταδουλόω', 'G:V'],
   ]
     .map(([l, p], i) => `G${9600 + i}\tG${9600 + i} =\tG${9600 + i}\t${l}\tx\t${p}\tgloss\t`)
@@ -98,6 +98,16 @@ describe('the verb forms the rules read from their verb (mw-u2w5klk.594, .681, .
 
   it('ἐκφάνωσιν (Sir.38:33#18) is the liquid aorist subjunctive of ἐκφαίνω, a verb TBESG lacks (mw-u2w5klk.895)', () => {
     expect(lacks(listed('ἐκφάνωσιν'), ['ἐκφαίνω V-AAS-3P'])).toEqual([]);
+  });
+
+  it('ἀπομανῶσιν (Dan.12:4#16) and ἐπιχαρῶσίν (Psa.37:17#5) are the second aorist passive subjunctive of a liquid verb (mw-u2w5klk.937)', () => {
+    expect(lacks(listed('ἀπομανῶσιν'), ['ἀπομαίνομαι V-2APS-3P'])).toEqual([]);
+    expect(lacks(listed('ἐπιχαρῶσίν'), ['ἐπιχαίρω V-2APS-3P'])).toEqual([]);
+  });
+
+  it('the liquid aorist subjunctive with its accent before the ending is the active (ἐκφάνωσιν), not the passive', () => {
+    expect(keys(listed('ἐκφάνωσιν')).filter((k) => k.includes('V-2APS'))).toEqual([]);
+    expect(keys(listed('ἐπιχάρωσιν')).filter((k) => k.includes('V-2APS'))).toEqual([]);
   });
 
   it('ἐμπεσοῦμαι (2Sa.24:14#11) is ἐμπίπτω in the middle and, as TAGNT has the verb\'s future, the deponent', () => {
