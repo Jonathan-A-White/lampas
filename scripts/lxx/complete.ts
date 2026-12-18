@@ -38,7 +38,7 @@
 //      λανθάνω's λήσεται and the future perfect κεκλήσεται (13b); the perfect second person of a lengthened stem (ᾔτησαι, 25b) and of a dental (κεκόμισαι); and the aorist passive participle, feminine (ἀφορισθεῖσαι, 25c).
 //      Story mw-u2w5klk.539: the third plural in -οσαν of a verb whose stem is no New Testament form (παρενεβάλοσαν, ἐχέδοσαν, ἐπεδράμοσαν, κατέσθοσαν, ὑπερίπτοσαν) is paradigm reading 11c, one table (`OSAN_VERBS`) and one function (`osanReadings`).
 //      Story mw-u2w5klk.775: the verbs IV of `paradigmReadings`: the middle and passive participle of the present, first aorist, future and second aorist (ὀλοφυρομένων, ῥυσάμενον, κοινολογησόμενον, μεταθέμενον: 10b, `middleParticipleLemmas`), a third plural in -ουσι as the dative plural participle (7b),
-//      the future of ἐμπίπτω as a deponent's too (9b), a verb spelled without its ν before a dental (συνατήσεται: 27), the perfect participle with the nasal unassimilated or ι for ει (ἐνκαταλελιμμένον), a noun in -ιεύς spelled -εεύς (ἁλεεῖς, `gapReadings`), and the verbs TBESG lacks (`LEXICON_LACKS`); story mw-u2w5klk.937: the second aorist passive subjunctive of a liquid verb in the plural (ἀπομανῶσιν, ἐπιχαρῶσίν: 19b).
+//      the future of ἐμπίπτω as a deponent's too (9b), a verb spelled without its ν before a dental (συνατήσεται: 27), the perfect participle with the nasal unassimilated or ι for ει (ἐνκαταλελιμμένον), a noun in -ιεύς spelled -εεύς (ἁλεεῖς, `gapReadings`), and the verbs TBESG lacks (`LEXICON_LACKS`); story mw-u2w5klk.937: the second aorist passive subjunctive of a liquid verb in the plural (ἀπομανῶσιν, ἐπιχαρῶσίν: 19b); story mw-u2w5klk.902: the contracted future of χαίρω as the second future passive (χαροῦνται: 13a).
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`); it leads the listing, and the lemma the rules made of the form itself (μοῦ) and Morpheus's other lemma (μής) are hidden (story mw-u2w5klk.865: Hos.13:14#24).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; now `adjectiveReadings`, rule 16; in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
@@ -286,6 +286,8 @@ function variantReadings(candidates: readonly WordCandidate[], parser: Pick<Pars
 const PERFECT_ENDINGS: ReadonlyArray<readonly [string, string]> = [['μαι', '1S'], ['σαι', '2S'], ['ται', '3S'], ['μεθα', '1P'], ['νται', '3P']];
 /** The endings of the aorist active indicative that follow -υσ- (ἔκλαυσα, ἔκλαυσας, ἔκλαυσεν, ἐκλαύσαμεν, ἐκλαύσατε, ἔκλαυσαν), bare. */
 const AORIST_ENDINGS: ReadonlyArray<readonly [string, string]> = [['α', '1S'], ['ασ', '2S'], ['ε', '3S'], ['εν', '3S'], ['αμεν', '1P'], ['ατε', '2P'], ['αν', '3P']];
+/** The endings of the contracted (liquid) future middle, in bare letters, with the person: -οῦμαι, -εῖται, -οῦνται (the second person singular -ῇ and -εῖ are left out: another verb's as often). */
+const CONTRACTED_FUTURE_ENDINGS: ReadonlyArray<readonly [string, string]> = [['ουμαι', '1S'], ['ειται', '3S'], ['ουμεθα', '1P'], ['εισθε', '2P'], ['ουνται', '3P']];
 /** The endings of the future middle indicative, bare (the second person singular ῃ or ει). */
 const FUTURE_ENDINGS: ReadonlyArray<readonly [string, string]> = [['ομαι', '1S'], ['η', '2S'], ['ει', '2S'], ['εται', '3S'], ['ομεθα', '1P'], ['εσθε', '2P'], ['ονται', '3P']];
 
@@ -1181,6 +1183,13 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
         }
       }
     }
+  }
+  // 13a. the contracted future of χαίρω and its compounds (χαροῦνται, ἐπιχαροῦνται; story mw-u2w5klk.902): Morpheus gives only the middle (V-FMI), TAGNT codes it the second future passive (V-2FPI),
+  // as it does χαρήσεται (rule 13); the stem is the second aorist passive's χαρ-, so a verb in -αίρω of another stem (ἐξαρῶ, ἀρεῖται) is not read
+  for (const [ending, person] of CONTRACTED_FUTURE_ENDINGS) {
+    if (!bare.endsWith(`χαρ${ending}`)) continue;
+    const lemma = verbOf(lexicon, `${bare.slice(0, -(2 + ending.length))}αιρω`);
+    if (lemma) for (const voice of voicesOf('pass', 'F', lemma)) offer(lemma, `V-2F${voice}I-${person}`);
   }
   // 13b. the middle future of a vowel verb (συναριθμήσεται, ποιήσομαι), of a contract deponent (κτήσονται, ἐξηγήσονται) and of a verb in -ημι or -βαίνω (προήσεται, ἀφήσονται, ἀναστήσεται, ἐκστήσονται,
   // ὑποστήσεται, προσθήσεσθε, ἐπιβήσονται) from the stem before -ησ- (stories mw-u2w5klk.470, .498); the compound's prefix gives up its vowel or aspirates its consonant (ὑφίστημι)
