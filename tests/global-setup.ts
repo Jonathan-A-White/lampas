@@ -1,5 +1,6 @@
 import { writeIndex } from '../scripts/audio-index.mjs';
 import { decideLxxRealData, realProbe, snapshotMorpheus } from './support/lxx-real-data';
+import { makeSharedRoot, SHARED_SHIP_ENV } from './support/lxx-shared-ship';
 
 // Pin the zone for the whole run, before any worker starts, so clock-format tests pass on a host in any zone.
 export default function setup(): () => void {
@@ -11,5 +12,12 @@ export default function setup(): () => void {
   const snapshot = snapshotMorpheus(decideLxxRealData(realProbe()));
   process.env.LAMPAS_LXX_REAL_DATA = JSON.stringify(snapshot.real);
   process.stdout.write(`${snapshot.real.line}\n`);
-  return snapshot.cleanup;
+  // The BASE and the MODEL build of the whole Old Testament that the real-data tests share live in a directory made here, only when those tests run; the first test file to ask makes each, and this teardown removes them
+  // (tests/support/lxx-shared-ship.ts, mw-fnvjof.17.487).
+  const shared = snapshot.real.run ? makeSharedRoot() : undefined;
+  if (shared) process.env[SHARED_SHIP_ENV] = shared.root;
+  return () => {
+    shared?.cleanup();
+    snapshot.cleanup();
+  };
 }
