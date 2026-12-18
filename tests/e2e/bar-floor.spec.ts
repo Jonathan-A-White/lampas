@@ -118,4 +118,26 @@ test.describe('the installed app (display mode standalone, inset 0, the window i
     await expect(page.locator('html')).not.toHaveAttribute('data-bar-overlap', /.*/);
     expect(await floorOf(page, '--lp-bar-inset')).toBe(0);
   });
+
+  // mw-j7l3ock (Postern's mw-6ww.191): the phone's three-button bar sits BELOW the window, not over it, so the bottom bar's foot is the window's foot
+  test('a window that ends above the phone\'s bar: the Talk sheet\'s composer stands within 2 px of the window\'s foot', async ({ page }) => {
+    await asInstalledApp(page);
+    // the screen is 844 px tall and the window 796 (a 48 px bar outside it) from the first read: nothing covers the foot
+    await page.addInitScript(() => {
+      Object.defineProperty(window.screen, 'height', { configurable: true, value: 844 });
+    });
+    await page.setViewportSize({ width: 390, height: 796 });
+    await openUnlocked(page);
+    await page.goto('/#/?c=8');
+    await expect(page.locator('html')).not.toHaveAttribute('data-bar-overlap', /.*/);
+    expect(await floorOf(page, '--lp-bar-inset')).toBe(0);
+    const door = page.locator('[data-floating-tutor]');
+    await expect(door).toBeVisible();
+    await door.click();
+    const composer = page.locator('[data-composer]').first();
+    await expect(composer).toBeVisible();
+    // the composer is the bottom bar: its foot, not its button (which stands in the bar's own 0.75rem padding)
+    expect(await gapUnder(page, '[data-composer]')).toBeLessThanOrEqual(2);
+    await shot(page, 'bar-floor-no-cover');
+  });
 });
