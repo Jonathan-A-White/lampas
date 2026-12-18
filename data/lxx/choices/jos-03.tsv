@@ -120,7 +120,7 @@ Jos.13:3#19	N-DPF	σατραπεία		0.80
 Jos.13:3#20	T-GPM	ὁ		0.80	
 Jos.13:3#21	N-GSM	Φυλιστιέμ		0.80	
 Jos.13:3#22	T-DSM	ὁ		0.80	
-Jos.13:3#23	N-DSM	Γαζαῖος	guess	0.40	guess: the model answered with no candidates
+Jos.13:3#23	N-DSM	Γαζαῖος		0.80	
 Jos.13:3#25	T-DSM	ὁ		0.80	
 Jos.13:3#26	N-DSM	Ἀζώτειος	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Jos.13:3#28	T-DSM	ὁ		0.80	

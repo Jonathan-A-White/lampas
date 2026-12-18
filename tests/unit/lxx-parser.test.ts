@@ -1426,9 +1426,11 @@ describe('the name rule offers a name every case of its gender, under the one le
     const cache = new Map([[nfc('Χεβρών'), { analyses: [{ lemma: nfc('Χεβρών'), code: 'N-NSM' }, { lemma: nfc('Χεβρών'), code: 'N-VSM' }], unmapped: 0 }]]);
     const got = deriveBook(input, '1sa', undefined, trained, undefined, cache);
     const word = got.pending.find((w) => w.ref === '1Sa.30:31#2')!;
-    expect(word.candidates.slice(0, 2).map((c) => supportOf(c))).toEqual(['morpheus', 'morpheus']);
+    // Morpheus's two readings of Χεβρών are the rules' own too (a host with no cache offers them, mw-u2w5klk.934): the source form, not beside; the others are beside
+    expect(word.candidates.slice(0, 2).map((c) => supportOf(c))).toEqual(['form', 'form']);
+    expect(word.candidates.slice(0, 2).map((c) => c.morph)).toEqual(['N-NSM', 'N-VSM']);
     expect(word.candidates.map((c) => c.morph)).toContain('N-DSM');
-    expect(word.candidates.filter((c) => c.source === 'form').every((c) => c.beside)).toBe(true);
+    expect(word.candidates.slice(2).filter((c) => c.source === 'form').every((c) => c.beside)).toBe(true);
     expect(word.notes).toContain(NOTE_CAPITAL_NAME);
     const old = applyChoices(got.pending, readChoices('1Sa.30:31#2\tN-NSM\t\t\t0.80\t', 'test'));
     expect(old.refused).toEqual([]);

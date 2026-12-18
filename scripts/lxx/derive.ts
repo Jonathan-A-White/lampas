@@ -442,6 +442,23 @@ function withCapitalNames(words: readonly SweteWord[], outs: ReadonlyArray<Deriv
   });
 }
 
+/**
+ * A capital word's reading that Morpheus gives and a host with no cache offers too is the rules' own, and carries the source and the reasons the rules give it (story mw-u2w5klk.934; as
+ * capitalNamesBesideMorpheus does for a name in -ίας): lxx:rechoose counts a guess row naming a reading only Morpheus's cache offers as cache-only and leaves it, though a host with no cache offers
+ * it as well (Γάλγαλα N-NSF, Amo.5:5#19). `without` is the book's pending words as that host derives them. It is done once the readings are complete, not where Morpheus's readings are given: the
+ * rules that widen a word's readings (complete.ts) read a Morpheus reading by its source. A reading that host does not offer, a common word's, a word that opens a clause, stays Morpheus's.
+ */
+export function rulesOwnReadings(pending: readonly PendingWord[], formOf: (ref: string) => string, without: readonly PendingWord[]): PendingWord[] {
+  const bare = new Map(without.map((w) => [w.ref, w]));
+  const key = (c: { lemma: string; morph: string }): string => `${c.lemma.normalize('NFC')}|${c.morph}`;
+  return pending.map((w) => {
+    if (!isCapital(formOf(w.ref)) || !w.candidates.some((c) => c.source === 'morpheus')) return w;
+    const offered = new Map((bare.get(w.ref)?.candidates ?? []).filter((c) => c.source !== 'morpheus').map((c) => [key(c), c]));
+    if (!w.candidates.some((c) => c.source === 'morpheus' && offered.has(key(c)))) return w;
+    return { ...w, candidates: w.candidates.map((c) => { const own = c.source === 'morpheus' ? offered.get(key(c)) : undefined; if (!own) return c; const rest: WordCandidate = { ...c, via: own.via }; delete rest.source; return own.source ? { ...rest, source: own.source } : rest; }) };
+  });
+}
+
 /** One book's words through layers 1 and 2, then the agreement check. `tokens` are the book's, when the caller has read them already. */
 export function deriveBook(
   input: DeriveInput,
@@ -466,7 +483,11 @@ export function deriveBook(
   // a word that is all of its clause is a letter name or a name set apart (isWholeClause), not the opening of one: the listing reads no Greek name in it (story mw-u2w5klk.484)
   const openingRefs = new Set(words.filter((w, i) => isCapital(w.form) && opensClause(words, i) && !isWholeClause(words, i)).map((w) => w.ref));
   const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), opening: (ref) => openingRefs.has(ref), lowerCase: (form) => trained.lowerCase.has(keyOf(form)), capitalForm: (form) => trained.capital.has(keyOf(form)), parsed, known: (form) => { const counts = index.byKey.get(keyOf(form)); return counts ? analysesOf(counts) : []; } });
-  return { book: book.toLowerCase(), words, signs, ...split(completed), beforeCheck: split(layers), agreement: checked.stats, parser, ...(morpheus ? { morpheusWords: layers.filter((w) => w.notes.some((n) => n === NOTE_MORPHEUS || n === NOTE_MORPHEUS_OVER || n === NOTE_MORPHEUS_BESIDE)).length } : {}) };
+  const settled = split(completed);
+  // a capital word's reading that Morpheus gives and a host with no cache offers too is the rules' own (story mw-u2w5klk.934); the word as such a host derives it tells which
+  const capitalWithCache = morpheus && settled.pending.some((w) => isCapital(formOfRef.get(w.ref) ?? '') && w.candidates.some((c) => c.source === 'morpheus'));
+  const pending = capitalWithCache ? rulesOwnReadings(settled.pending, (ref) => formOfRef.get(ref) ?? '', deriveBook(input, book, hide, trained, { words, signs }, undefined).pending) : settled.pending;
+  return { book: book.toLowerCase(), words, signs, ...settled, pending, beforeCheck: split(layers), agreement: checked.stats, parser, ...(morpheus ? { morpheusWords: layers.filter((w) => w.notes.some((n) => n === NOTE_MORPHEUS || n === NOTE_MORPHEUS_OVER || n === NOTE_MORPHEUS_BESIDE)).length } : {}) };
 }
 
 /** 'ἀρχή/N-NSF/8 | ἀρχή/N-DSF/5': a lemma may hold spaces and commas ('ὅς, ἥ') but never '/' or '|'. */
