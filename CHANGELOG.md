@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.668
+_2026-12-18_
+- Fixed: Reading out one psalm's verse in hands-free, and the "not in Lampas" notice, now say "Psalm 23", not "Psalms 23".
+
 ## 0.7.667
 _2026-12-18_
 - Fixed: Some names in the Greek Old Testament printed without a capital, such as the Hittites in Genesis 15, are no longer marked as guesses.
