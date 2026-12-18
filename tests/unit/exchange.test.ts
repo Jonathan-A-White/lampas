@@ -10,6 +10,14 @@ describe('exchangeReference', () => {
     expect(exchangeReference('1jn.1.9')).toEqual({ label: '1 John 1:9', url: `${LINK_ORIGIN}/#/?ref=1John.1.9` });
   });
 
+  it('names a verse, a passage and a chapter of an Old Testament book, a psalm in the singular', () => {
+    expect(exchangeReference('psa.23.1')).toEqual({ label: 'Psalm 23:1', url: `${LINK_ORIGIN}/#/?ref=Ps.23.1` });
+    expect(exchangeReference('psa.23.1-3')).toEqual({ label: 'Psalm 23:1-3', url: `${LINK_ORIGIN}/#/?ref=Ps.23.1-3` });
+    expect(exchangeReference('psa.23')).toEqual({ label: 'Psalms 23', url: `${LINK_ORIGIN}/#/?ref=Ps.23` });
+    expect(exchangeReference('tob.2.1')).toEqual({ label: 'Tobit 2:1', url: `${LINK_ORIGIN}/#/?ref=Tob.2.1` });
+    expect(exchangeReference('gen.1.28')).toEqual({ label: 'Genesis 1:28', url: `${LINK_ORIGIN}/#/?ref=Gen.1.28` });
+  });
+
   it('takes a quiz talk for the passage it quizzes on', () => {
     expect(exchangeReference('rom.8.1-11:quiz')).toEqual({ label: 'Romans 8:1-11', url: `${LINK_ORIGIN}/#/?ref=Rom.8.1-11` });
   });
