@@ -4,20 +4,18 @@
 // are in tests/unit/lxx-align-choose-gen.test.ts and tests/unit/lxx-align-choose.test.ts; here what the pass promised for Jeremiah:
 // it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word; and no English content word of those chapters sits where a tap opens the Verse view but those the sidecar names.
 // Jeremiah 11 to 52 are not in the pass yet: their remainders are still the aligner's (the first chapter left is 11). When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter } from '../../src/data/chapter';
 import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
-import { runShip } from '../../scripts/lxx/ship';
 import { fixRowHeld, joined } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
+import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
-const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
 const MODELLED = alignFileChapters('jer');
 
 describe('the model pass files of Jeremiah', () => {
@@ -49,7 +47,6 @@ describe('the model pass files of Jeremiah', () => {
 });
 
 describe.skipIf(!real.run)('Jeremiah with the model pass', () => {
-  const dirs: string[] = [];
   let withModel: Map<number, Chapter>;
   let base: Map<number, Chapter>;
   let stale: string[] = [];
@@ -59,17 +56,13 @@ describe.skipIf(!real.run)('Jeremiah with the model pass', () => {
     return out;
   };
   beforeAll(async () => {
-    const a = mkdtempSync(join(tmpdir(), 'lampas-lxx-jer-a-'));
-    const b = mkdtempSync(join(tmpdir(), 'lampas-lxx-jer-b-'));
-    dirs.push(a, b);
-    const log: string[] = [];
-    await runShip(['--out', a], { ...sources, alignDir: '', log: () => undefined });
-    await runShip(['--out', b], { ...sources, log: (l) => log.push(l) });
-    base = read(a);
-    withModel = read(b);
-    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Jer\./.test(l));
+    // the whole Old Testament shipped without and with the model pass, once for the run, whichever file asks first (tests/support/lxx-shared-ship.ts)
+    const plain = await sharedShip('base');
+    const model = await sharedShip('model');
+    base = read(plain.dir);
+    withModel = read(model.dir);
+    stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Jer\./.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
-  afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
   it('had remainders to re-choose in each of its chapters, and has none after the pass, no run stale', () => {
     for (const [n, chapter] of base) {
