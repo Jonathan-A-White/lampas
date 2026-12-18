@@ -55,7 +55,7 @@ describe('the model pass files of Joshua', () => {
 });
 
 describe.skipIf(!real.run)('Joshua with the model pass', () => {
-  const dirs: string[] = [];
+  let modelDir = '';
   let withModel: Map<number, Chapter>;
   let base: Map<number, Chapter>;
   let stale: string[] = [];
@@ -68,11 +68,11 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     // the whole Old Testament shipped without and with the model pass, once for the run, whichever file asks first (tests/support/lxx-shared-ship.ts)
     const plain = await sharedShip('base');
     const model = await sharedShip('model');
+    modelDir = model.dir;
     base = read(plain.dir);
     withModel = read(model.dir);
     stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Jos\./.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
-  afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
   it('had remainders to re-choose in each of its chapters, and has none after the pass, no run stale', () => {
     for (const [n, chapter] of base) {
@@ -242,8 +242,8 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
   // mw-u2w5klk.349.198: subject pronouns paired to genitive pronouns in Joshua (22:7, 24:33, 6:26 and others), every shipped chapter of the book, not only those of the pass
   it("leaves no aligner chunk of 'he', 'she', 'they' or 'it' paired only with a genitive pronoun (P-G*) in any shipped chapter of Joshua", () => {
     const wrong: string[] = [];
-    for (const file of readdirSync(join(dirs[1], 'jos')).filter((f) => f.endsWith('.json'))) {
-      const chapter = JSON.parse(readFileSync(join(dirs[1], 'jos', file), 'utf8')) as Chapter;
+    for (const file of readdirSync(join(modelDir, 'jos')).filter((f) => f.endsWith('.json'))) {
+      const chapter = JSON.parse(readFileSync(join(modelDir, 'jos', file), 'utf8')) as Chapter;
       for (const verse of chapter.verses) {
         for (const chunk of verse.e) {
           const key = chunk.t.toLowerCase().replace(/[^a-z]/g, '');
