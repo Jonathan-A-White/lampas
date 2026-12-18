@@ -3,7 +3,7 @@
 // same ref. This file is the pure part: reading the text of a link, finding the place or the word it names (against the book index and the
 // lexicon, handed in), and writing the https form of a link. docs/links.md lists every form it accepts.
 import { APOCRYPHA, apocryphaBookOf } from '../data/apocrypha';
-import { NT_BOOKS, OT_BOOKS, bookOf, titleOf } from '../data/books';
+import { NT_BOOKS, OT_BOOKS, bookOf, referenceName, titleOf } from '../data/books';
 import type { BookIndex, Chapter } from '../data/chapter';
 import type { Lookup } from '../WordSheet';
 import type { LemmaEntry, LemmaLexicon } from '../data/lexicon';
@@ -170,7 +170,8 @@ export function inWords(asked: string): string {
   if (!parsed) return asked;
   const name = (parsed.testament === 'ap' ? apocryphaBookOf(parsed.book)?.name : bookOf(parsed.book)?.name) ?? parsed.book;
   if (parsed.chapter === undefined) return name;
-  return `${name} ${parsed.chapter}${parsed.verse === undefined ? '' : `:${parsed.verse}`}`;
+  // one psalm's verse is 'Psalm 23:1' (referenceName, mw-fnvjof.17.477); a chapter alone keeps the book's name until mw-fnvjof.17.474
+  return parsed.verse === undefined ? `${name} ${parsed.chapter}` : `${referenceName(`${name} ${parsed.chapter}`)}:${parsed.verse}`;
 }
 
 /** What a notice calls a reference: the words the sheet printed it in ('Gen. 1:28') when the link carries them, else in words (`inWords`). */
@@ -196,7 +197,7 @@ export function resolveReference(text: string, index: BookIndex | null, fallback
   const count = info.verses[chapter - 1];
   const last = count === undefined ? undefined : lastVerseFrom(book, chapter, count);
   const verse = last === undefined ? Math.max(parsed.verse, 1) : Math.min(Math.max(parsed.verse, 1), last);
-  if (verse !== parsed.verse) return { book, chapter, verse, notice: notHeld(asked, `${titleOf(book, chapter)}:${verse}`, printed) };
+  if (verse !== parsed.verse) return { book, chapter, verse, notice: notHeld(asked, `${referenceName(titleOf(book, chapter))}:${verse}`, printed) };
   const to = parsed.to === undefined ? undefined : Math.min(parsed.to, last ?? parsed.to);
   return { book, chapter, verse, ...(to !== undefined && to > verse ? { to } : {}), notice: null };
 }

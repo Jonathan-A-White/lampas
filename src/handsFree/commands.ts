@@ -27,7 +27,7 @@
 // Any other words: it says 'Sorry, I did not get that, I heard "<his words>"' so he can tell what the phone made of them, and what was playing goes on when the exchange closes (src/handsFree/playback.ts).
 import { defineSpoken, normaliseSpoken, route, type CommandDone, type SpokenRule } from 'voice-kit/handsfree';
 import { apocryphaBookOf } from '../data/apocrypha';
-import { bookOf, titleOf } from '../data/books';
+import { bookOf, referenceName, titleOf } from '../data/books';
 import { neighbours } from '../data/neighbours';
 import { crossChapter } from '../reader/crossChapter';
 import { readerOnScreen, readHere, readPassage } from '../nav/readerRequest';
@@ -170,8 +170,9 @@ export const HELP_SPOKEN = `You can say: ${HELP_LINES.slice(0, -1)
   .map((line) => line.example)
   .join(', ')}, or ${HELP_LINES[HELP_LINES.length - 1].example}.`;
 
-/** The words said of a place: 'John 3', 'John 3, verse 16'. */
-const nameOfPlace = (book: string, chapter: number, verse: number | undefined): string => `${titleOf(book, chapter)}${verse === undefined ? '' : `, verse ${verse}`}`;
+/** The words said of a place: 'John 3', 'John 3, verse 16', 'Psalm 23, verse 1' (one psalm's verse is 'Psalm', mw-fnvjof.17.477; a chapter alone waits on mw-fnvjof.17.474). */
+export const nameOfPlace = (book: string, chapter: number, verse: number | undefined): string =>
+  verse === undefined ? titleOf(book, chapter) : `${referenceName(titleOf(book, chapter))}, verse ${verse}`;
 
 /** 'read John 3': says the place's name, then the Reader opens there and reads from its verse (the sound that was there is ended first, so nothing goes on at the close). */
 async function readPlaceOf(words: string, say: (text: string) => Promise<void>): Promise<void> {
