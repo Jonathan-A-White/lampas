@@ -10,6 +10,8 @@ import 'fake-indexeddb/auto';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../../src/data/db';
+import { setSetting } from '../../src/settings/store';
+import { handsFreeMicSetting } from '../../src/settings/definitions/handsFreeMic';
 import { HandsFreeGate } from '../../src/handsFree/HandsFreeGate';
 import { handsFreeSeam, resetHandsFree } from '../../src/handsFree/session';
 import { SEND_LOG_LABEL, SENT_ALOUD } from '../../src/handsFree/sendLog';
@@ -71,6 +73,8 @@ beforeEach(async () => {
   info = vi.spyOn(console, 'info').mockImplementation(() => undefined);
   await db.open();
   await db.settings.clear();
+  // these tests are of the car's way: Microphone is Car (the phone's, the default, is tests/unit/wakeInput.test.ts and the last tests of hands-free-car-mic.test.tsx)
+  await setSetting(handsFreeMicSetting, 'car');
 });
 
 afterEach(() => {

@@ -1,6 +1,10 @@
 // src/handsFree/wakeInput.ts — which microphone 'Hey Lampas' is listened for on (mw-5r3p30.1213). voice-kit/wake's startWake opens the phone's default input
 // (audio: true), and with the phone on his car's Bluetooth the default is the car's route, which carries no sound: the wake never heard him.
-// Here the wake is given a stream of a LIVE input instead, chosen as Postern's hold chooses (voice-kit/composer chooseInput, the shared chooser):
+// Here the wake is given a stream of a LIVE input instead. Settings > Hands-free 'Microphone' says whose (mw-fnvjof.17.479; his words: "can we just use the phone microphone
+// I think the issue is it's trying to use the car microphone and it's not hearing anything"):
+//  - Phone, the default: the phone's own microphone (an input that is not Bluetooth) first, the default next unless its route is the car's, and the car's Bluetooth last, only
+//    when nothing else hears; the sound still plays to the car;
+//  - Car: the order below, which is also the order for a hold (voice-kit/composer chooseInput, the shared chooser):
 //  1. the Bluetooth or hands-free input the shared chooser picks (the car's hands-free microphone; never Android's 'Headset earpiece' or 'Speakerphone');
 //  2. the default (audio: true, as before), unless its route is known silent or is Android's 'Headset earpiece' or 'Speakerphone' (by its name, or a listed
 //     input of the same group or name);
@@ -44,6 +48,12 @@ const PSEUDO_IDS = new Set([DEFAULT_ID, 'communications']);
 
 /** Android's own routes, the phone's microphone with the earpiece or the loudspeaker (composer's micInput BUILT_IN_LABEL): never chosen over another input. */
 const BUILT_IN_LABEL = /earpiece|speaker/i;
+
+/** Whose microphone Hands-free listens on (Settings > Hands-free 'Microphone', src/settings/definitions/handsFreeMic.ts): the phone's own, or the car's Bluetooth input. */
+export type WakeMic = 'phone' | 'car';
+
+/** Whether an input is a Bluetooth or hands-free one, as the shared chooser names it (the car's, or a headset's). */
+const isCarInput = (device: InputDevice): boolean => chooseInput([{ ...device, kind: 'audioinput' }]) !== undefined;
 
 /** The inputs that gave only silence, by deviceId ('default' for the default), and the list of inputs they were found among. */
 const silentInputs = new Set<string>();
@@ -107,9 +117,9 @@ function routeOfDefault(entry: Input, real: readonly Input[]): Input[] {
 }
 
 /** Whether the default's route is known silent, and whether it is Android's own. */
-function defaultRoute(inputs: readonly Input[]): { silent: boolean; builtIn: boolean } {
+function defaultRoute(inputs: readonly Input[]): { silent: boolean; builtIn: boolean; car: boolean } {
   const entry = inputs.find((device) => device.deviceId === DEFAULT_ID);
-  if (!entry) return { silent: silentInputs.has(DEFAULT_ID), builtIn: false };
+  if (!entry) return { silent: silentInputs.has(DEFAULT_ID), builtIn: false, car: false };
   const route = routeOfDefault(
     entry,
     inputs.filter((device) => !PSEUDO_IDS.has(device.deviceId)),
@@ -117,11 +127,13 @@ function defaultRoute(inputs: readonly Input[]): { silent: boolean; builtIn: boo
   return {
     silent: silentInputs.has(DEFAULT_ID) || route.some((device) => silentInputs.has(device.deviceId)),
     builtIn: builtIn(entry) || route.some(builtIn),
+    car: isCarInput(entry) || route.some(isCarInput),
   };
 }
 
-/** The inputs to try for the wake, best first, by deviceId ('default' is the default, audio: true); silent ones are left out. */
-export function wakeInputs(devices: readonly Input[]): string[] {
+/** The inputs to try for the wake, best first, by deviceId ('default' is the default, audio: true); silent ones are left out. `mic` says whose microphone comes first
+ * (the phone's, unless he chose the car's). */
+export function wakeInputs(devices: readonly Input[], mic: WakeMic = 'phone'): string[] {
   const inputs = devices.filter((device) => device.kind === 'audioinput');
   keepMarksFor(inputs);
   const real = inputs.filter((device) => !PSEUDO_IDS.has(device.deviceId) && !silentInputs.has(device.deviceId));
@@ -129,9 +141,17 @@ export function wakeInputs(devices: readonly Input[]): string[] {
   const add = (id: string): void => {
     if (!order.includes(id)) order.push(id);
   };
+  const route = defaultRoute(inputs);
+  if (mic === 'phone' && chooseInput(real)) {
+    // the car's input is listed, so the default may be the car's route: the phone's own microphone is an input that is not the car's, then the default unless its route is the car's,
+    // and only then the car's input (with no car input listed the order is the old one: the default first)
+    real.filter((device) => !builtIn(device) && !isCarInput(device)).forEach((device) => add(device.deviceId));
+    if (!route.silent && !route.builtIn && !route.car) add(DEFAULT_ID);
+    real.filter((device) => builtIn(device) && !isCarInput(device)).forEach((device) => add(device.deviceId));
+    if (!route.silent) add(DEFAULT_ID);
+  }
   const bluetooth = chooseInput(real);
   if (bluetooth) add(bluetooth.deviceId);
-  const route = defaultRoute(inputs);
   if (!route.silent && !route.builtIn) add(DEFAULT_ID);
   real.filter((device) => !builtIn(device)).forEach((device) => add(device.deviceId));
   if (!route.silent && route.builtIn) add(DEFAULT_ID);
@@ -214,6 +234,8 @@ const errorText = (err: unknown): string => {
 };
 
 export interface LiveInputOptions {
+  /** Whose microphone comes first, read each time the inputs are listed (the Settings row, src/handsFree/session.ts): the phone's, as before it is set. */
+  mic?: () => WakeMic;
   /** The silence that leaves an input, in ms (QUIET_MS; a test's shorter one). */
   quietMs?: number;
   /** How long after no input would open they are tried again (RETRY_MS; a test's shorter one). */
@@ -398,7 +420,7 @@ export async function startOnLiveInput(options: WakeOptions, live: LiveInputOpti
       if (stopped || refused) return null;
       const devices = await listInputs(media);
       logInputs(devices);
-      const id = wakeInputs(devices).find((each) => !tried.has(each));
+      const id = wakeInputs(devices, live.mic?.() ?? 'phone').find((each) => !tried.has(each));
       if (id === undefined) return null;
       tried.add(id);
       const name = devices.find((device) => device.deviceId === id)?.label || (id === DEFAULT_ID ? 'the default microphone' : id);

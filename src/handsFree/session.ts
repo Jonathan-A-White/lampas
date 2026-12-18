@@ -38,6 +38,7 @@ import type { WakeModel } from 'voice-kit/wake';
 import { handsFreePauseSetting } from '../settings/definitions/handsFreePause';
 import { handsFreeSetting } from '../settings/definitions/handsFree';
 import { handsFreePauseMs, type HandsFreePauseValue } from '../settings/definitions/handsFreePause';
+import { handsFreeMicSetting, type HandsFreeMicValue } from '../settings/definitions/handsFreeMic';
 import { getSetting, onSetting, setSetting } from '../settings/store';
 import { openMicInput } from '../audio/recorder';
 import { getSpeech, subscribe as subscribeSpeech } from 'voice-kit/speech';
@@ -70,6 +71,15 @@ function followPause(): void {
     if (!changed) pauseValue = saved;
   });
 }
+/** The microphone he chose (mw-fnvjof.17.479), read afresh each time the wake opens and each command (a read of the store is quick), so a change is the next opening's. */
+async function micChoice(): Promise<HandsFreeMicValue> {
+  try {
+    return await getSetting(handsFreeMicSetting);
+  } catch {
+    return handsFreeMicSetting.default;
+  }
+}
+
 /** The silence that ends the next command, in milliseconds. */
 const pauseNow = (): number => handsFreePauseMs(pauseValue);
 
@@ -429,6 +439,7 @@ async function openWake(loaded: WakeModel, onWake: Parameters<WakePort['start']>
   const quietMs = handsFreeSeam.quietMs;
   const retryMs = handsFreeSeam.retryMs;
   const choosing = canChooseInput();
+  const mic = await micChoice();
   if (!choosing) logWake('this browser cannot list its inputs: the wake opens the default microphone');
   wakesOpen++;
   let result: Awaited<ReturnType<WakePort['start']>>;
@@ -436,7 +447,7 @@ async function openWake(loaded: WakeModel, onWake: Parameters<WakePort['start']>
     result = await browserWake({
       model: loaded,
       ready: () => chimes.ready(),
-      ...(choosing ? { startWake: (options) => startOnLiveInput(options, { ...(quietMs === undefined ? {} : { quietMs }), ...(retryMs === undefined ? {} : { retryMs }) }) } : {}),
+      ...(choosing ? { startWake: (options) => startOnLiveInput(options, { mic: () => mic, ...(quietMs === undefined ? {} : { quietMs }), ...(retryMs === undefined ? {} : { retryMs }) }) } : {}),
     }).start(onWake);
   } catch (err) {
     wakeClosed();
@@ -582,19 +593,29 @@ const stateText = (next: HandsFreeState): string => ('kind' in next ? `${next.na
 /** The command's recogniser listens on the input a hold chooses, less any input the wake found silent (mw-5r3p30.1235: the wake left the car's route for the phone's
  * microphone, and the command is heard there, not on the route again); the log says which (the car's hands-free microphone, the one the wake found live, or the default). */
 async function commandInput(): ReturnType<typeof openBluetoothInput> {
-  let input = await openBluetoothInput();
-  // a chosen input the wake found silent is marked for the shared chooser too and let go; the chooser then picks another, or none
-  for (let tries = 0; input && wakeFoundSilent(input.deviceId) && tries < 4; tries++) {
-    input.silent?.();
-    input.close();
+  const phone = (await micChoice()) === 'phone';
+  let input: Awaited<ReturnType<typeof openBluetoothInput>>;
+  if (phone) {
+    // Microphone: Phone (mw-fnvjof.17.479): the command is heard where the wake is heard, which wakeInputs chose as the phone's own, with the car's Bluetooth the last resort; never the
+    // shared chooser's pick of the car's input. No input the wake settled on by id: the default microphone, which the wake found to hear.
+    const live = wakeLiveInput();
+    if (live && !wakeFoundSilent(live.id)) input = await openWakeLiveInput();
+  } else {
     input = await openBluetoothInput();
+    // a chosen input the wake found silent is marked for the shared chooser too and let go; the chooser then picks another, or none
+    for (let tries = 0; input && wakeFoundSilent(input.deviceId) && tries < 4; tries++) {
+      input.silent?.();
+      input.close();
+      input = await openBluetoothInput();
+    }
+    if (input && wakeFoundSilent(input.deviceId)) {
+      input.close();
+      input = undefined;
+    }
+    if (!input) input = await openWakeLiveInput();
   }
-  if (input && wakeFoundSilent(input.deviceId)) {
-    input.close();
-    input = undefined;
-  }
-  if (!input) input = await openWakeLiveInput();
-  logWake(input ? `the command listens on "${input.label}"` : 'the command listens on the default microphone');
+  const whose = phone && !wakeOnCarInput() ? ", the phone's microphone" : '';
+  logWake(input ? `the command listens on "${input.label}"${whose}` : `the command listens on the default microphone${whose}`);
   return input;
 }
 
