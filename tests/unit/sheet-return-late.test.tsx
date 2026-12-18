@@ -5,7 +5,7 @@
 import '@testing-library/react/dont-cleanup-after-each';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { createElement, useEffect, useState } from 'react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { leaveSheetsThen, leaveSheetToReturn, useSheetBack } from '../../src/ui/sheetBack';
 import { sheetDepth, sheetEntriesGone } from '../support/sheet-history';
 
@@ -21,7 +21,12 @@ const patience = new Map<string, number>();
 /** Where each screen's card opens: Ezra 3:11's card opens Psalm 106, Psalm 106:1's another passage. */
 const NEXT: Record<string, string> = { ezra: 'psalm', psalm: 'next' };
 
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+/** The patience of a return whose time this test runs out by hand: a delay no other timer here uses. Its timers are kept, not started, and `timeRunsOut` fires them: so the order is forced
+ *  (the patience passes while the screen still holds its list), on any host, with no real-time wait. */
+const PATIENCE = 4321;
+let kept: (() => void)[] = [];
+const timeRunsOut = (): void => kept.splice(0).forEach((fire) => fire());
+const realSetTimeout = globalThis.setTimeout;
 const hashNow = (): string => window.location.hash.replace('#/', '');
 
 function Router() {
@@ -106,19 +111,28 @@ async function leavesFrom(name: string): Promise<void> {
 
 describe('a list left for a passage, coming back late', () => {
   beforeEach(() => {
+    kept = [];
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((handler: TimerHandler, ms?: number, ...args: unknown[]) => {
+      if (ms === PATIENCE && typeof handler === 'function') {
+        kept.push(() => handler(...args));
+        return 0;
+      }
+      return realSetTimeout(handler, ms, ...args);
+    }) as unknown as typeof setTimeout);
     asked.clear();
     held.clear();
     patience.clear();
     window.history.replaceState(null, '', '#/ezra');
   });
   afterEach(async () => {
+    vi.restoreAllMocks();
     cleanup();
     await sheetEntriesGone();
   });
 
   it('in a chain, takes its own entry back after the first return has had its time: no entry pushed over it', async () => {
     // the first return (Psalm 106's list) has a short time; the second (Ezra's) the list's ten seconds
-    patience.set('psalm', 300);
+    patience.set('psalm', PATIENCE);
     patience.set('ezra', 10_000);
     render(createElement(Router));
     await leavesFrom('ezra');
@@ -139,8 +153,8 @@ describe('a list left for a passage, coming back late', () => {
       expect(asked.has('ezra')).toBe(true);
     });
     expect(sheetDepth()).toBe(1);
-    // past the first return's time (its timer, armed before this sleep's, fires first), well inside Ezra's own
-    await act(async () => sleep(400));
+    // the first return's time runs out now, well inside Ezra's own (ten seconds)
+    await act(async () => timeRunsOut());
     held.delete('ezra');
     await act(async () => tell());
     await waitFor(() => expect(screen.getByRole('dialog', { name: 'List of ezra' })).toBeInTheDocument());
@@ -149,7 +163,7 @@ describe('a list left for a passage, coming back late', () => {
   });
 
   it('a list that comes after its own time, while he is still on its entry, takes that entry and pushes none', async () => {
-    patience.set('ezra', 300);
+    patience.set('ezra', PATIENCE);
     render(createElement(Router));
     await leavesFrom('ezra');
     expect(hashNow()).toBe('psalm');
@@ -160,7 +174,8 @@ describe('a list left for a passage, coming back late', () => {
       expect(asked.has('ezra')).toBe(true);
     });
     expect(sheetDepth()).toBe(1);
-    await act(async () => sleep(400));
+    // its own time runs out while he is still on its entry
+    await act(async () => timeRunsOut());
     held.delete('ezra');
     await act(async () => tell());
     await waitFor(() => expect(screen.getByRole('dialog', { name: 'List of ezra' })).toBeInTheDocument());
