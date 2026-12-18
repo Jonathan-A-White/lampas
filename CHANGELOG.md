@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.663
+_2026-12-18_
+- Fixed: after going back through several cross-references in a row on a slow phone, the list he comes home to closes with one Back, not two.
+
 ## 0.7.661
 _2026-12-17_
 - Fixed: A conversation about one verse of a psalm is now called "Psalm 23:1" in Share, not "Psalms 23:1".
