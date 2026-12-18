@@ -319,6 +319,13 @@ function aoristPassiveImperative(raw: RawAnalysis, form?: string, lemma?: string
  * no verb of the form (ἐπί-οἰάω for ἀπεποιήσω), whose right lemma is '' and which is left out, an `unmapped` reading. A hyphenated lemma TBESG has when joined (ἐν-ἰσχύω, κατά-σκέπτομαι) is not here:
  * complete.ts joins it for the listing, and the rows of the choices files name it. A choices row never names a lemma written here as wrong (tests/unit/lxx-morpheus.test.ts).
  */
+/**
+ * Nouns Morpheus lists under their plural, by the NFC lemma it prints and the dictionary lemma (story mw-u2w5klk.901): μυξωτῆρες is printed for μυξωτήρων (Zec.4:12#21), the "snuffers"
+ * of the lampstand, whose lemma is μυξωτήρ. Part of MORPHEUS_LEMMAS for a fresh mapping; `parseCache` applies it too, because the cache holds the mapped lemma and a host with no Docker
+ * cannot rebuild it (so no MAPPING_VERSION bump).
+ */
+export const MORPHEUS_PLURAL_LEMMAS: ReadonlyMap<string, string> = new Map([['μυξωτῆρες', 'μυξωτήρ']].map(([wrong, right]) => [wrong.normalize('NFC'), right.normalize('NFC')] as const));
+
 export const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
   [
     ['ἐπώχατο', 'ἐπέχω'],
@@ -419,7 +426,9 @@ export const MORPHEUS_LEMMAS: ReadonlyMap<string, string> = new Map(
     ['Βορέασ-πλ', 'Βορέας'],
     ['Ἀστάρτη-πλ', 'Ἀστάρτη'],
     ['Κιτιήσ-πλ', 'Κιτιεύς'],
-  ].map(([wrong, right]) => [wrong.normalize('NFC'), right.normalize('NFC')] as const),
+  ]
+    .map(([wrong, right]) => [wrong.normalize('NFC'), right.normalize('NFC')] as const)
+    .concat([...MORPHEUS_PLURAL_LEMMAS]),
 );
 
 /**
@@ -593,7 +602,8 @@ export function parseCache(text: string): MorpheusCache {
       if (r === 'unmapped') unmapped++;
       else {
         const at = r.lastIndexOf('/');
-        analyses.push({ lemma: dictionaryLemma(r.slice(0, at).normalize('NFC')), code: r.slice(at + 1) });
+        const printed = r.slice(0, at).normalize('NFC');
+        analyses.push({ lemma: dictionaryLemma(MORPHEUS_PLURAL_LEMMAS.get(printed) ?? printed), code: r.slice(at + 1) });
       }
     }
     cache.set(form.normalize('NFC'), { analyses, unmapped });

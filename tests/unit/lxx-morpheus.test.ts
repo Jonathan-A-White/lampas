@@ -266,6 +266,13 @@ describe('the mapping to TAGNT’s codes: one reading to one code, or unmapped',
       expect(mapped('N *)asta/rth-pl  fem dat pl⇥⇥⇥h_hs', 'Ἀστάρταις')).toEqual([nfc('Ἀστάρτη/N-DPF')]);
     });
 
+    it('a noun Morpheus lists by its plural is the singular: μυξωτήρ, not μυξωτῆρες (Zec.4:12#21 μυξωτήρων, mw-u2w5klk.901)', () => {
+      expect(mapped('N mucwth=res  masc gen pl⇥⇥⇥hr_hros', 'μυξωτήρων')).toEqual([nfc('μυξωτήρ/N-GPM')]);
+      // a cache made before the repair still holds the plural as the lemma: reading it gives the singular
+      const cache = parseCache(['form\tanalyses', `${nfc('μυξωτήρων')}\t${nfc('μυξωτῆρες')}/N-GPM`].join('\n') + '\n');
+      expect(cache.get(nfc('μυξωτήρων'))?.analyses).toEqual([{ lemma: nfc('μυξωτήρ'), code: 'N-GPM' }]);
+    });
+
     it('a hyphenated compound TBESG has when joined stays as Morpheus prints it', () => {
       expect(mapped('V e)n-i)sxu/w  aor ind act 3rd pl⇥⇥⇥aor1,reg_conj', 'ἐνίσχυσαν')).toEqual([nfc('ἐν-ἰσχύω/V-AAI-3P')]);
     });
