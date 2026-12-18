@@ -1,5 +1,11 @@
 # What's new
 
+## 0.7.664
+_2026-12-18_
+- Fixed: in Choose a book, a book scrolled up no longer shows through the search box's glowing outline.
+- Fixed: a copied talk about a psalm or any Old Testament book now names the verse and links to it, with 'Psalm' in the singular.
+- Fixed: Hands-free now listens on the phone's own microphone even with the car connected, and Settings has a Microphone choice (Phone or Car) if you want the car's.
+
 ## 0.7.663
 _2026-12-18_
 - Fixed: after going back through several cross-references in a row on a slow phone, the list he comes home to closes with one Back, not two.

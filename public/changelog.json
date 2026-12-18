@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.7.664",
+    "date": "2026-12-18",
+    "story": "mw-fnvjof.17.478",
+    "kind": "fixed",
+    "text": "in Choose a book, a book scrolled up no longer shows through the search box's glowing outline."
+  },
+  {
+    "version": "0.7.664",
+    "date": "2026-12-18",
+    "story": "mw-fnvjof.17.476",
+    "kind": "fixed",
+    "text": "a copied talk about a psalm or any Old Testament book now names the verse and links to it, with 'Psalm' in the singular."
+  },
+  {
+    "version": "0.7.664",
+    "date": "2026-12-18",
+    "story": "mw-fnvjof.17.479",
+    "kind": "fixed",
+    "text": "Hands-free now listens on the phone's own microphone even with the car connected, and Settings has a Microphone choice (Phone or Car) if you want the car's."
+  },
+  {
     "version": "0.7.663",
     "date": "2026-12-18",
     "story": "mw-fnvjof.17.481",
