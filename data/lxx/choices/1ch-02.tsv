@@ -337,7 +337,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.5:12#1	N-NSM	Ἰωήλ		0.80	
 1Ch.5:12#4	N-NSM	Σαβάτ		0.80	
 1Ch.5:12#8	N-NSM	Ἰανείν		0.80	
-1Ch.5:12#12	N-DSF	Βασάν	guess	0.40	guess: the model answered with no candidates
+1Ch.5:12#12	N-DSF	Βασάν		0.80	
 1Ch.5:13#4	P-GPM	αὐτός		0.80	
 1Ch.5:13#7	N-GPF	πατριά		0.80	
 1Ch.5:13#8	P-GPM	αὐτός		0.80	

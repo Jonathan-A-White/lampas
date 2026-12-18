@@ -259,7 +259,7 @@ Exo.32:20#7	V-AAI-3S	κατακαίω		0.80
 Exo.32:22#11	V-RAI-2S	εἴδω		0.80	
 Exo.32:24#3	P-DPM	αὐτός		0.80	
 Exo.32:25#15	P-GPM	αὐτός		0.80	
-Exo.33:2#14	A-ASM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
+Exo.33:2#14	A-ASM	Χετταῖος		0.80	
 Exo.33:2#22	A-ASM	Ἰεβουσαῖος		0.80	
 Exo.33:3#2	V-FAI-1S	εἰσάγω		0.80	
 Exo.33:3#17	T-ASN	ὁ		0.80	

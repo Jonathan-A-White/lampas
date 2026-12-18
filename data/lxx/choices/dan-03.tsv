@@ -1,6 +1,6 @@
 ref	parsing	lemma	mark	confidence	note
 Dan.7:1#3	V-PAP-GSM	βασιλεύω		0.80	
-Dan.7:1#4	N-GSM	Βαλτασάρ	guess	0.40	guess: the model answered with no candidates
+Dan.7:1#4	N-GSM	Βαλτασάρ		0.80	
 Dan.7:1#5	N-GSF	χώρα		0.80	
 Dan.7:1#6	A-GSF	Βαβυλώνιος		0.80	
 Dan.7:1#7	N-NSM	Δανιήλ		0.80	
