@@ -283,7 +283,8 @@ export function ChapterPicker({
         </div>
         {book ? null : (
           <form
-            className="shrink-0 border-t border-line px-4 pt-2"
+            // pb-2: the field's focus ring stands 4 px off its border, and the list under it begins at the form's foot, so a row scrolled up was drawn over the ring (mw-fnvjof.17.478)
+            className="shrink-0 border-t border-line px-4 pb-2 pt-2"
             onSubmit={(e) => {
               e.preventDefault();
               if (typed.kind === 'place') goTo(typed);
