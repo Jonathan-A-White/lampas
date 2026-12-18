@@ -504,7 +504,7 @@ Exo.33:1#27	N-DSM	Ἰσαάκ		0.80
 Exo.33:1#29	N-DSM	Ἰακώβ		0.80	
 Exo.33:2#2	V-FAI-1S	συναποστέλλω		0.80	
 Exo.33:2#10	V-FAI-2S	ἐκβάλλω	guess	0.40	guess: the model chose outside the candidates
-Exo.33:2#14	N-ASM	Χετταῖος	guess	0.40	guess: the model answered with no candidates
+Exo.33:2#14	N-ASM	Χετταῖος		0.80	
 Exo.33:2#16	N-ASM	Φερεζαῖος		0.80	
 Exo.33:2#18	N-ASM	Γεργεσαῖος		0.80	
 Exo.33:2#20	N-ASM	Εὑαῖος		0.80	

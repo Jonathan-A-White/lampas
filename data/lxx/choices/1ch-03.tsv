@@ -201,7 +201,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.7:30#3	N-NSM	Ἰνινά		0.80	
 1Ch.7:30#5	N-NSM	Ἰσουά		0.80	
 1Ch.7:30#7	N-NSM	Ἰσουί		0.80	
-1Ch.7:30#9	N-NSM	Βεριγά	guess	0.40	guess: the model answered with no candidates
+1Ch.7:30#9	N-NSM	Βεριγά		0.80	
 1Ch.7:30#11	N-NSM	Σορέ	unsure	0.50	model: unsure
 1Ch.7:30#14	P-GPM	αὐτός		0.80	
 1Ch.7:31#2	N-GSM	Βεριχά		0.80	

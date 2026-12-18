@@ -408,7 +408,7 @@ Eze.20:28#37	V-AAI-3P	σπένδω		0.80
 Eze.20:28#40	P-GPM	αὐτός		0.80	
 Eze.20:29#2	V-2AAI-1S	ἔπω, ἐρῶ, εἶπον		0.80	
 Eze.20:29#5	I-NSF	τίς	unsure	0.50	model: unsure
-Eze.20:29#7	N-NSF	Ἁβανά	guess	0.40	guess: the model answered with no candidates
+Eze.20:29#7	N-NSF	Ἁβανά		0.80	
 Eze.20:29#10	V-PNI-2P	εἰσπορεύομαι		0.80	
 Eze.20:29#14	T-ASN	ὁ		0.80	
 Eze.20:29#15	N-ASN	ὄνομα		0.80	

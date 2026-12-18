@@ -220,8 +220,8 @@ Jer.39:44#8	N-ASN	βιβλίον		0.80
 Jer.39:44#12	V-FDI-2S	διαμαρτύρομαι	unsure	0.50	model: unsure
 Jer.39:44#16	N-GSM	Βενιαμίν		0.80	
 Jer.39:44#24	N-GSM	Ἰούδας		0.80	
-Jer.39:44#31	N-GSF	Σεφηλά	guess	0.40	guess: the model answered with no candidates
-Jer.39:44#36	N-GSF	Νάγεβ	guess	0.40	guess: the model answered with no candidates
+Jer.39:44#31	N-GSF	Σεφηλά		0.80	
+Jer.39:44#36	N-GSF	Νάγεβ		0.80	
 Jer.39:44#38	V-FAI-1S	ἀποστρέφω		0.80	
 Jer.39:44#41	P-GPM	αὐτός		0.80	
 Jer.40:1#7	A-ASN	δεύτερος		0.80	
@@ -300,8 +300,8 @@ Jer.40:12#20	N-ASN	κτῆνος		0.80
 Jer.40:12#25	P-GSM	αὐτός		0.80	
 Jer.40:12#26	N-NPN	κατάλυμα		0.80	
 Jer.40:12#29	N-APN	πρόβατον		0.80	
-Jer.40:13#9	N-GSF	Σεφηλά	guess	0.40	guess: the model answered with no candidates
-Jer.40:13#14	N-GSF	Νάγεβ	guess	0.40	guess: the model answered with no candidates
+Jer.40:13#9	N-GSF	Σεφηλά		0.80	
+Jer.40:13#14	N-GSF	Νάγεβ		0.80	
 Jer.40:13#18	N-GSM	Βενιαμίν		0.80	
 Jer.40:13#23	N-GSF	Ἱερουσαλήμ		0.80	
 Jer.40:13#27	N-GSM	Ἰούδας		0.80	
@@ -569,7 +569,7 @@ Jer.43:9#23	N-DSF	Ἱερουσαλήμ		0.80
 Jer.43:9#25	N-NSM	οἶκος		0.80	
 Jer.43:9#26	N-GSM	Ἰούδας		0.80	
 Jer.43:10#2	V-IAI-3S	ἀναγινώσκω		0.80	
-Jer.43:10#3	N-NSM	Βαρούχ	guess	0.40	guess: the model answered with no candidates
+Jer.43:10#3	N-NSM	Βαρούχ		0.80	
 Jer.43:10#15	N-GSM	Γαμαρείας		0.80	
 Jer.43:10#17	N-GSM	Σαφάν		0.80	
 Jer.43:10#36	A-GSM	πᾶς		0.80	
