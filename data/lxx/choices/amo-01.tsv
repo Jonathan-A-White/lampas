@@ -344,7 +344,7 @@ Amo.5:5#9	V-PNM-2P	εἰσπορεύομαι	unsure	0.50	model: unsure
 Amo.5:5#12	T-ASN	ὁ		0.80	
 Amo.5:5#13	N-ASN	φρέαρ		0.80	
 Amo.5:5#17	V-PAM-2P	διαβαίνω		0.80	
-Amo.5:5#19	N-NSF	Γάλγαλα	guess	0.40	guess: the model answered with no candidates
+Amo.5:5#19	N-NSF	Γάλγαλα		0.80	
 Amo.5:5#20	V-PPP-NSF	αἰχμαλωτεύω		0.80	
 Amo.5:5#23	N-NSF	Βαιθήλ		0.80	
 Amo.5:5#27	V-PAP-NSF	ὑπάρχω		0.80	

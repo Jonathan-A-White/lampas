@@ -325,7 +325,7 @@ Isa.38:1#7	V-AOI-3S	μαλακίζομαι	unsure	0.50	model: unsure
 Isa.38:1#15	N-NSM	Ἡσαΐας		0.80	
 Isa.38:1#17	N-GSM	Ἀμώς		0.80	
 Isa.38:1#24	D-APN	ὅδε, ἥδε		0.80	
-Isa.38:1#27	V-AMM-2S	τάσσω	guess	0.40	guess: the model chose outside the candidates
+Isa.38:1#27	V-AMM-2S	τάσσω		0.80	
 Isa.38:1#37	V-FDI-2S	ζάω		0.80	
 Isa.38:2#2	V-AAI-3S	ἀποστρέφω		0.80	
 Isa.38:2#4	T-ASN	ὁ		0.80	

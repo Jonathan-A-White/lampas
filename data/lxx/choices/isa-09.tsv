@@ -665,7 +665,7 @@ Isa.62:2#23	P-ASN	αὐτός		0.80
 Isa.62:3#3	N-NSM	στέφανος		0.80	
 Isa.62:3#9	N-NSN	διάδημα		0.80	
 Isa.62:3#10	N-GSF	βασιλεία		0.80	
-Isa.62:4#4	V-RPP-NSF	καταλείπω	guess	0.40	guess: the model chose outside the candidates
+Isa.62:4#4	V-RPP-NSF	καταλείπω		0.80	
 Isa.62:4#12	A-NSF	ἔρημος		0.80	
 Isa.62:4#16	N-NSN	θέλημα		0.80	
 Isa.62:4#17	S-1SNSN	ἐμός		0.80	

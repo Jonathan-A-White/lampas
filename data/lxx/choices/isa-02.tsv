@@ -18,7 +18,7 @@ Isa.7:2#31	V-APS-3S	σαλεύω		0.80
 Isa.7:3#9	N-GSM	Ἀχάζ		0.80	
 Isa.7:3#14	N-NSM	Ἰασούβ		0.80	
 Isa.7:4#3	P-DSM	αὐτός		0.80	
-Isa.7:4#4	V-AMM-2S	φυλάσσω	guess	0.40	guess: the model chose outside the candidates
+Isa.7:4#4	V-AMM-2S	φυλάσσω		0.80	
 Isa.7:4#10	CONJ-N	μηδέ		0.80	
 Isa.7:4#16	T-GPN	ὁ		0.80	
 Isa.7:4#22	V-PPP-GPN	καπνίζω		0.80	

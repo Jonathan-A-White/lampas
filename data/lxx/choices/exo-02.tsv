@@ -348,7 +348,7 @@ Exo.8:8#19	P-1GS	ἐγώ		0.80
 Exo.8:8#22	T-GSM	ὁ		0.80	
 Exo.8:8#23	S-1SGSM	ἐμός		0.80	
 Exo.8:9#5	N-ASM	Φαραώ		0.80	
-Exo.8:9#6	V-AMM-2S	τάσσω	guess	0.40	guess: the model chose outside the candidates
+Exo.8:9#6	V-AMM-2S	τάσσω		0.80	
 Exo.8:9#10	V-ADS-1S	εὔχομαι		0.80	
 Exo.8:9#15	T-GPM	ὁ		0.80	
 Exo.8:9#16	N-GPM	θεράπων		0.80	
