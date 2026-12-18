@@ -1,7 +1,7 @@
 // src/nav/refsInText.ts — every Bible reference in free text (mw-s1dc0n.1, Share to Lampas): 'Gen. 1:28 ESV', 'Rom 8:28-30', '1 John 1:1', 'Ps 23', 'Rom 8:28, 31'.
 // Pure. The book names are links.ts's (parseCanonReference, never a second table); a translation tag after a reference (ESV, NIV, KJV) is not part of it. Each
 // reference keeps the words as printed and its OSIS ref; the list can be kept in the order of the page or in Bible order.
-import { BOOKS, bookOf, ntBookOf, otBookOf } from '../data/books';
+import { BOOKS, bookOf, ntBookOf, otBookOf, referenceName } from '../data/books';
 import { inWords, osisOf, parseHeldReference } from './links';
 
 /** One reference found in the text. A list ('Rom 8:28, 31') is one reference for each verse; a range keeps its first verse and `lastVerse`. */
@@ -216,7 +216,7 @@ export function listReferences(found: readonly FoundReference[], order: RefsOrde
 
 /** What a reference is called on its card: in words ('Genesis 1:28', 'Psalm 23', a range 'Genesis 1:28-30'), as the tutor's cards head it. */
 export function headingOf(r: Pick<FoundReference, 'ref' | 'lastVerse' | 'lastChapter'>): string {
-  const words = inWords(r.ref).replace(/^Psalms /, 'Psalm ');
+  const words = referenceName(inWords(r.ref));
   const last = r.lastVerse ?? r.lastChapter;
   return last === undefined ? words : `${words}-${last}`;
 }

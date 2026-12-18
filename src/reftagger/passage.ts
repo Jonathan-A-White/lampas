@@ -2,7 +2,7 @@
 // that holds the chapter's English (a small file of its own, not the chapter file), the translation it is from, and the verses read out of it. Pure: no page and no network. The link is read back, never the text beside it, so the
 // popup and the link agree by construction (tagger.ts addressOf wrote `ref=John.5.24-29`).
 import { LINK_ORIGIN } from '../config';
-import { BOOKS } from '../data/books';
+import { BOOKS, referenceName } from '../data/books';
 import { OSIS, OT_OSIS } from '../nav/links';
 import { spaced, type ShownVerse } from './verses';
 
@@ -65,7 +65,7 @@ export const isOnlyTheStart = (p: TaggedPassage): boolean => p.first === undefin
 
 /** The heading: 'John 5:25', 'John 5:24-29', 'Psalm 23:1', a chapter alone is 'John 11' and a chapter range 'Matthew 5-7'. */
 export function headingOf(p: TaggedPassage): string {
-  const name = (BOOKS.find((b) => b.code === p.code)?.name ?? p.code).replace(/^Psalms$/, 'Psalm');
+  const name = referenceName(BOOKS.find((b) => b.code === p.code)?.name ?? p.code);
   if (p.first === undefined) return `${name} ${p.chapter}${p.lastChapter === undefined ? '' : `-${p.lastChapter}`}`;
   return `${name} ${p.chapter}:${p.first}${p.last !== undefined && p.last > p.first ? `-${p.last}` : ''}`;
 }

@@ -2,6 +2,7 @@
 // A chip says the passage in the source's short book names ('1 Chr 16:34', 'Ps 136:1-26', 'Matt 5:3': the same list as scripts/xrefs/refs.ts XREF_BOOKS, held equal by tests/unit/xrefs-print.test.ts),
 // numbered as the Reader numbers (Settings > Reading > Verse numbers: Jewish prints an Old Testament verse by its Hebrew place, as copyReference does). The card the chip opens reads Lampas's own verses,
 // so its heading and its place are Lampas's numbers whatever the chip says.
+import { referenceName } from '../data/books';
 import { CANON } from '../data/canon';
 import { hebrewVerse, type VersePlace } from '../data/hebrewVerse';
 import { lastVerseOf } from '../data/lastVerse';
@@ -41,6 +42,6 @@ export function passageCard(p: XrefPassage): ReferenceCard | null {
   const canon = CANON[book];
   if (!canon) return null;
   const last = Math.max(from, Math.min(to, lastVerseOf(canon.code, chapter) || to));
-  const name = canon.name.replace(/^Psalms$/, 'Psalm');
+  const name = referenceName(canon.name);
   return { heading: `${name} ${chapter}:${from}${last > from ? `-${last}` : ''}`, held: { book: canon.code, chapter, first: from, last } };
 }

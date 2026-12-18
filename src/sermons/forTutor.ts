@@ -2,7 +2,7 @@
 // answer them for the verse (or the chapter), each {id, source, title, preacher, ref, theme?, plays?}, at most MAX_TUTOR_SERMONS (the passage's own rows first, then the rows on the same theme, which name the topic they came in by), and the verse's
 // themes {topic, label}, at most MAX_TUTOR_THEMES. The tutor may link a row (`sermon`: '<source>:<id>') or narrow ('only Spurgeon', 'on grace') by answering with the rows that fit. The rows the chip opens are these same
 // rows (tutorSermonRows), so a link names only what the request listed.
-import { BOOKS, bookOf, titleOf } from '../data/books';
+import { BOOKS, bookOf, referenceName, titleOf } from '../data/books';
 import { addressOffered } from '../data/owned';
 import { ownedResources } from '../data/repositories';
 import { search, sermonsServiceKnown } from '../services/sermons';
@@ -49,7 +49,7 @@ export type ListedSermon = SermonRow & { theme?: string };
 
 /** The preaching text as it is written: 'Romans 5:8', 'Romans 5:6-11', 'Romans 5:12-6:4'. */
 export function refText(ref: SermonRef): string {
-  const name = `${bookOf(ref.book)?.name ?? ref.book} ${ref.chapter}`;
+  const name = `${referenceName(bookOf(ref.book)?.name ?? ref.book)} ${ref.chapter}`;
   if (ref.toChapter !== undefined && ref.toChapter !== ref.chapter) return `${name}:${ref.from}-${ref.toChapter}:${ref.to}`;
   return ref.to === ref.from ? `${name}:${ref.from}` : `${name}:${ref.from}-${ref.to}`;
 }

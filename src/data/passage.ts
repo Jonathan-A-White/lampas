@@ -4,6 +4,7 @@
 // reading check and the reading aloud work on it as they do on one verse. Listen on a passage reads this span only
 // (src/reader/useReadFrom.ts listenTo). Pure: no store, no fetch.
 // `passagesOf` is one chapter's cut; `pericopeAt` is the book's: a pericope runs from its heading to the verse before the next heading in the book, across chapter ends (mw-fnvjof.17.383).
+import { referenceName } from './books';
 import type { Verse } from './chapter';
 
 export interface Passage {
@@ -170,7 +171,7 @@ export const isOneVerse = (unit: Pick<Verse, 'n' | 'to' | 'across'>): boolean =>
 export const unitName = (unit: Pick<Verse, 'n' | 'to' | 'across'>): string => (unit.across || (unit.to !== undefined && unit.to !== unit.n) ? `verses ${unitId(unit)}` : `verse ${unit.n}`);
 
 /** A chapter's title as it names one verse or passage of it: 'Psalms 23' is 'Psalm 23' there (one psalm is not the book), any other title is as it was (mw-fnvjof.17.463). */
-export const titleOfOne = (title: string): string => title.replace(/^Psalms(?= \d)/, 'Psalm');
+export const titleOfOne = referenceName;
 
 /** 'Romans 8:11' or 'Romans 8:1-11'. */
 export const unitReference = (title: string, unit: Pick<Verse, 'n' | 'to' | 'across'>): string => `${title}:${unitId(unit)}`;

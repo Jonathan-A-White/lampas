@@ -28,8 +28,9 @@ export const otBookOf = (code: string): Book | undefined => OT_BOOKS.find((b) =>
 /** Whether a book is read in Hebrew: a code of the Old Testament. */
 export const isHebrewBook = (code: string): boolean => otBookOf(code) !== undefined;
 
-/** The name of the book as a reference to one place in it is written: 'Psalm 23:1', though the book is 'Psalms' (as copyReference and diagramReference name it); any other book keeps its name. */
-export const referenceName = (name: string): string => (name === 'Psalms' ? 'Psalm' : name);
+/** The one helper that names one psalm 'Psalm' wherever a verse or a passage is named, though the book is 'Psalms' (mw-fnvjof.17.472). It takes a bare book name ('Psalms' is 'Psalm') or a chapter title
+ * ('Psalms 23' is 'Psalm 23'); any other book keeps its name. A title with no verse after it ('Psalms 23' as the Reader's title) is not run through it: that waits on mw-fnvjof.17.474. */
+export const referenceName = (name: string): string => name.replace(/^Psalms(?= \d|$)/, 'Psalm');
 
 /** 'Romans 8', '1 John 1'. */
 export const titleOf = (code: string, chapter: number): string => `${bookOf(code)?.name ?? code} ${chapter}`;
