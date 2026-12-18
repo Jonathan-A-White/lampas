@@ -46,6 +46,7 @@ label is the value itself (`"on" (On)`) is written once. The answer schema still
 - [A fourth trim: room for the next sentence (mw-qtu3zvz.147)](#a-fourth-trim-room-for-the-next-sentence-mw-qtu3zvz147)
 - [A fifth trim: the headroom back to 10,000 (mw-5r3p30.1254)](#a-fifth-trim-the-headroom-back-to-10000-mw-5r3p301254)
 - [A sixth trim: room for Cross-references (mw-fnvjof.17.428)](#a-sixth-trim-room-for-cross-references-mw-fnvjof17428)
+- [A seventh trim: room for Microphone (mw-fnvjof.17.479)](#a-seventh-trim-room-for-microphone-mw-fnvjof17479)
 
 <!-- /toc -->
 
@@ -363,3 +364,7 @@ The instructions had 30 bytes of room under the 100,000 line after a 500-byte li
 ## A sixth trim: room for Cross-references (mw-fnvjof.17.428)
 
 The setting `crossRefs` added its line to the settings list (88 bytes) and the room under the ceiling fell to 9,918, below the 10,000 kept. Three parts said a thing in more words than it needed, and no sentence a test pins was touched: part 340's 'Teach a new word' bullet (the easy example is 'in words he knows'; '`new today` count as new'), part 270's closing line of its first bullet ('Every other ask here gets the offer', which its third bullet already says by putting `feedback_offer` in the answer), and the line breaks and a clause of parts 270 and 130.
+
+## A seventh trim: room for Microphone (mw-fnvjof.17.479)
+
+The setting `handsFreeMic` added its line to the settings list and the room fell to 9,906, below the 10,000 kept. Its hint is now 'Phone or car.' (the label says the rest), and three parts said a thing in more words than it needed, no sentence a test pins touched: part 170's first Quizzing bullet lost its parenthesis 'ask about the passage in order, then map it together' (the bullets below say it), part 170's map bullet lost its Genesis 1 example, and part 290's `landed` bullet lost '(About: Check for updates)'.

@@ -19,6 +19,6 @@ export const handsFreeMicSetting = defineSetting<HandsFreeMicValue>({
   },
   section: 'voices',
   label: 'Microphone',
-  hint: "Whose microphone Hands-free listens on.",
+  hint: "Phone or car.",
   help: "Hands-free listens for 'Hey Lampas' and for your command on one microphone:\n\n- **Phone**: the phone's own microphone, even with the car connected. The sound still plays to the car.\n- **Car**: the car's Bluetooth or hands-free microphone, when the phone lists one, as it did before. Choose it if the phone's microphone does not hear you.\n\nA change takes effect when Hands-free next opens its microphone: turn Hands-free off and on.",
 });

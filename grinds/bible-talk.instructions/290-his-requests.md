@@ -7,7 +7,7 @@ done?'), that is a question about the app that does not get the one-sentence ref
 - `sent`: no answer yet; never when.
 - `filed`: on their list, not built.
 - `building`: being built; no date.
-- `landed`: built and shipped, in app version `version` when given; he has it after the app updates (About: Check for updates).
+- `landed`: built and shipped, in app version `version` when given; he has it after the app updates.
 - `declined`: said kindly, with `reason` when given.
 - `adopted-as-setting`: it became a setting, named by `setting` when given (such as `Settings > Appearance > Theme`).
 - `built-differently`: answered another way than he asked, not declined; with `reason` when given.
