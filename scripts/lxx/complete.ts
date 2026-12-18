@@ -2205,7 +2205,7 @@ export interface CompleteContext {
   opening?: (ref: string) => boolean;
   /** whether Swete writes a form in lower case somewhere in the file: a capital on it then is a clause's first word, not a name (the capital rule's own test, trained.lowerCase) */
   lowerCase?: (form: string) => boolean;
-  /** whether Swete writes a form with a capital that opens no clause somewhere in the file (trained.capital): a lower-case word of that spelling in the shape of a name in -ίας is that name printed in lower case this once (story mw-u2w5klk.932) */
+  /** whether Swete writes a form with a capital that opens no clause somewhere in the file (trained.capital): a lower-case word of that spelling in a name's shape (lowerCaseName) is that name printed in lower case this once (stories mw-u2w5klk.932, .938) */
   capitalForm?: (form: string) => boolean;
   /** the ending rules' candidates for a form, for the spelling the Septuagint prefers */
   parsed?: (form: string) => ReadonlyArray<Candidate>;
@@ -2304,14 +2304,29 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
   return formNameReadings(form).map((c) => ({ ...c, support: 0, share: 0, via, beside: true, source: 'form' as const }));
 }
 /**
- * The readings of a word Swete prints in lower case for a name (story mw-u2w5klk.932: 2Ch.34:20#6 χελκείᾳ, the name Χελκείας everywhere else): its letters with a capital are a case of a name in -ίας or -είας
- * (iasNameForm) that Swete writes with a capital elsewhere in the file (context.capitalForm, a capital that opens no clause), so the name's readings of that shape. A common word of such an ending (αἰγίας,
- * καταξίαν) has no capital spelling in the file and is offered none.
+ * The readings of a word Swete prints in lower case for a name (story mw-u2w5klk.932: 2Ch.34:20#6 χελκείᾳ, the name Χελκείας everywhere else): its letters with a capital are a spelling Swete writes with a capital
+ * elsewhere in the file (context.capitalForm, a capital that opens no clause), so the name's readings of one of three shapes: a case of a name in -ίας or -είας (iasNameForm); a case of a gentilic in -αῖος
+ * (`gentilicReadings`, story mw-u2w5klk.938: χετταίους, the Hittites); or a Hebrew name's (hebrewNameReadings) that is stressed or ends as no Greek word does (NOT_GREEK_ENDING: βασάν, νάγεβ). A common
+ * word of such an ending (αἰγίας, καταξίαν) has no capital spelling in the file and is offered none; one that has, because a quotation opens with it (ἀντιλήμπτωρ, ἀναστήτωσαν), is none of the three.
  */
 const lowerCaseName = (form: string, context: CompleteContext): Array<{ lemma: string; morph: string }> => {
   const [first, ...rest] = [...form.normalize('NFC')];
   const capital = (first.toUpperCase() + rest.join('')).normalize('NFC');
-  return isCapital(capital) && !isCapital(form) && iasNameForm(capital) && context.capitalForm?.(capital) ? formNameReadings(capital) : [];
+  if (!isCapital(capital) || isCapital(form) || !context.capitalForm?.(capital)) return [];
+  if (iasNameForm(capital)) return formNameReadings(capital);
+  const gentilic = gentilicReadings(capital);
+  if (gentilic.length > 0) return gentilic;
+  return LAST_SYLLABLE_ACCENTED.test(capital.normalize('NFD')) || NOT_GREEK_ENDING.test(bareOf(capital)) ? hebrewNameReadings(capital) : [];
+};
+/** A consonant no Greek word ends in (Greek ends in a vowel, ν, ρ, ς, ξ or ψ; κ only in οὐκ and ἐκ): a name's ending that is not Greek's (Νάγεβ). Bare letters. */
+const NOT_GREEK_ENDING = /[βγδζθλμπτφχ]$/u;
+/** The case and number of a gentilic in -αῖος by its ending's bare letters. */
+const GENTILIC_ENDINGS: ReadonlyMap<string, string> = new Map([['οσ', 'NSM'], ['ου', 'GSM'], ['ω', 'DSM'], ['ον', 'ASM'], ['οι', 'NPM'], ['ων', 'GPM'], ['οισ', 'DPM'], ['ουσ', 'APM']]);
+/** A case of a gentilic in -αῖος (Χετταίους, Χετταῖον) under its lemma, as the man's noun and the adjective (as Morpheus reads the capital spelling); none for another form. `capital` is in NFC. */
+const gentilicReadings = (capital: string): Array<{ lemma: string; morph: string }> => {
+  const ending = [...GENTILIC_ENDINGS.keys()].find((e) => bareOf(capital).endsWith(`αι${e}`));
+  const stem = ending ? /^(.+α)[ίῖ]$/u.exec(capital.slice(0, -ending.length)) : null;
+  return ending && stem ? ['N', 'A'].map((pos) => ({ lemma: `${stem[1]}ῖος`, morph: `${pos}-${GENTILIC_ENDINGS.get(ending) as string}` })) : [];
 };
 /** A word's first letter in lower case, in NFC (ᾌ is ᾄ): the form a capital that only opens a clause is written in elsewhere. */
 const lowerFirst = (form: string): string => {

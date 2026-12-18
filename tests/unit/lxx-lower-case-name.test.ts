@@ -25,7 +25,38 @@ describe('a lower-case word Swete prints for a name (mw-u2w5klk.932)', () => {
     expect(listed('αἰγίας', () => false)).toEqual([]);
   });
 
-  it('offers nothing for a lower-case word that is not in the shape of a name in -ίας (ἔλαιον)', () => {
+  it('offers nothing for a lower-case word that is not in the shape of a name (ἔλαιον)', () => {
     expect(listed('ἔλαιον', () => true)).toEqual([]);
+  });
+});
+
+// Other shapes than -ίας (story mw-u2w5klk.938): Gen.15:20#3 χετταίους is the Hittites, Χετταίους with a capital in Exodus and Joshua; a Hebrew name printed so (1Ch.5:12#12 βασάν).
+describe('a lower-case word Swete prints for a name in another shape than -ίας (mw-u2w5klk.938)', () => {
+  const capitalOf = (form: string) => (f: string) => nfc(f) === nfc([...form][0].toUpperCase() + [...form].slice(1).join(''));
+  const read = (form: string): string[] => listed(form, capitalOf(nfc(form)));
+
+  it('reads χετταίους as the accusative plural of the gentilic Χετταῖος, noun and adjective', () => {
+    expect(read('χετταίους').sort()).toEqual([nfc('Χετταῖος A-APM'), nfc('Χετταῖος N-APM')]);
+  });
+
+  it('reads χετταῖον as the accusative singular of the gentilic Χετταῖος', () => {
+    expect(read('χετταῖον')).toEqual(expect.arrayContaining([nfc('Χετταῖος A-ASM'), nfc('Χετταῖος N-ASM')]));
+  });
+
+  it.each(['βασάν', 'βεριγὰ', 'ἐφρὰθ', 'νάγεβ', 'ἀδωναὶ', 'χεττιεὶν', 'μαχεὶρ'])('reads the Hebrew name %s from its capital spelling', (form) => {
+    const got = read(form);
+    expect(got.length).toBeGreaterThan(0);
+    expect(got.every((r) => r.startsWith(nfc([...form.normalize('NFC')][0].toUpperCase())))).toBe(true);
+  });
+
+  it('offers nothing for a Greek word Swete capitalises in a quotation: a noun in -ωρ, a verb, an interjection', () => {
+    expect(read('ἀντιλήμπτωρ')).toEqual([]);
+    expect(read('ἀναστήτωσαν')).toEqual([]);
+    expect(read('κεκράξατε')).toEqual([]);
+    expect(read('ὢ')).toEqual([]);
+  });
+
+  it('offers nothing for a name Swete never writes with a capital (φαλδὰς, Gen.22:22#9)', () => {
+    expect(listed('φαλδὰς', () => false)).toEqual([]);
   });
 });
