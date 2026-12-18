@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.666",
+    "date": "2026-12-18",
+    "story": "mw-fnvjof.17.472",
+    "kind": "fixed",
+    "text": "One psalm verse is now called Psalm, not Psalms, on a map's place line and in the sermon list."
+  },
+  {
     "version": "0.7.664",
     "date": "2026-12-18",
     "story": "mw-fnvjof.17.478",

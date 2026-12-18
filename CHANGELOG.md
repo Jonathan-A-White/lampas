@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.666
+_2026-12-18_
+- Fixed: One psalm verse is now called Psalm, not Psalms, on a map's place line and in the sermon list.
+
 ## 0.7.664
 _2026-12-18_
 - Fixed: in Choose a book, a book scrolled up no longer shows through the search box's glowing outline.
