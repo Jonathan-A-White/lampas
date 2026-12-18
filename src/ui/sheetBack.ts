@@ -118,12 +118,22 @@ export function leaveSheetToReturn(reopen: () => void, level: number, patience =
 /** Opens the sheet left at `back.level` again: it takes the entry it had. */
 function bringBack(back: Return): void {
   const { reopen, level } = back;
-  adopt = [level];
+  const mine = [level];
+  adopt = mine;
+  const here = window.location.href;
   reopen();
-  // a screen that went away cannot open its sheet: the entry it was kept for is let go, and the next Back steps over it
-  setTimeout(() => {
-    if (open === 0) adopt = adopt.filter((at) => at !== level);
-  }, back.patience);
+  // A screen that went away cannot open its sheet: once `patience` has passed and he is no longer on the entry it was kept for, the entry is let go, and the next Back steps over it.
+  // While he is still on it with no sheet open, the sheet may yet come (a Reader that loads its chapter slowly) and must take it, not push one more (mw-fnvjof.17.481).
+  // Only this return's own adoption is let go: in a chain, the timer of the return before fired during the next one, before its list had drawn, and took that list's entry from it.
+  const letGo = (): void => {
+    if (adopt !== mine || !mine.includes(level)) return; // the sheet came, or a later return or move has set what is adopted
+    if (open === 0 && depthOf() === level && window.location.href === here) {
+      setTimeout(letGo, back.patience);
+      return;
+    }
+    adopt = [];
+  };
+  setTimeout(letGo, back.patience);
 }
 
 /** An entry of a sheet that is no longer open (Back from a page opened over it, or Forward to it): step over it. */
