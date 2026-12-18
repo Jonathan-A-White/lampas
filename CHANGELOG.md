@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.667
+_2026-12-18_
+- Fixed: Some names in the Greek Old Testament printed without a capital, such as the Hittites in Genesis 15, are no longer marked as guesses.
+
 ## 0.7.666
 _2026-12-18_
 - Fixed: One psalm verse is now called Psalm, not Psalms, on a map's place line and in the sermon list.
