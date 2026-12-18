@@ -367,4 +367,4 @@ The setting `crossRefs` added its line to the settings list (88 bytes) and the r
 
 ## A seventh trim: room for Microphone (mw-fnvjof.17.479)
 
-The setting `handsFreeMic` added its line to the settings list and the room fell to 9,906, below the 10,000 kept. Its hint is now 'Phone or car.' (the label says the rest), and three parts said a thing in more words than it needed, no sentence a test pins touched: part 170's first Quizzing bullet lost its parenthesis 'ask about the passage in order, then map it together' (the bullets below say it), part 170's map bullet lost its Genesis 1 example, and part 290's `landed` bullet lost '(About: Check for updates)'.
+The setting `handsFreeMic` added its line to the settings list and the room fell to 9,906, below the 10,000 kept. Its hint is now 'Phone or car.' (the label says the rest), and two parts said a thing in more words than it needed, no sentence a test pins touched: part 170's first Quizzing bullet lost its parenthesis 'ask about the passage in order, then map it together' (the bullets below say it), and part 290's `landed` bullet lost '(About: Check for updates)'.

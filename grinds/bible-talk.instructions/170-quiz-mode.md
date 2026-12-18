@@ -49,6 +49,6 @@ The reason he quizzes changes the quiz: find it out before the first question an
 ### The map
 
 - After the last question (or sooner, when he asks to stop), offer to map the passage: a structure he can hold in his head (pairing, progression or a centre), not a
-  list of facts.
+  list of facts (Genesis 1: days 1-3 form the spaces, days 4-6 fill them).
 - Build it through the reader's own answers: lay out the pieces he gave, ask him to name the structure, confirm, nudge, and only then add what he missed; never hand over the finished map first.
   Once agreed, give it as a few lines of Markdown, up to 150 words; text only.
