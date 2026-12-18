@@ -97,7 +97,10 @@ describe('Your verses', () => {
       'English · Step 1 of 7 · due today',
     ]);
     const peace = within(verses).getByRole('region', { name: 'Peace' });
-    expect(within(peace).getByRole('img').getAttribute('aria-label')).toMatch(/^English · Step 4 of 7 · due [A-Z][a-z]{2} \d+$/);
+    // 14 days on is a month and a day, and the year too when that day falls in another year (src/memorize/progress.ts dueDay): worked out from the same two dates, so it holds on any day of the year
+    const dueYear = new Date(NOW + 14 * DAY).getFullYear();
+    const yearPart = dueYear === new Date(NOW).getFullYear() ? '' : `, ${dueYear}`;
+    expect(within(peace).getByRole('img').getAttribute('aria-label')).toMatch(new RegExp(`^English · Step 4 of 7 · due [A-Z][a-z]{2} \\d+${yearPart}$`));
     const alone = within(verses).getByRole('region', { name: 'Picked alone' });
     expect(within(alone).getByText('John 3:16')).toBeInTheDocument();
     expect(within(alone).getByRole('img').getAttribute('aria-label')).toMatch(/^English · Step 2 of 7 · due /);
