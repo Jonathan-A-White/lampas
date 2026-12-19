@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyChoices, CONFIDENCE_CHOSEN, isGuess, NOTE_GUESS_CHECKED, readChoiceDir, readChoices } from '../../scripts/lxx/choices';
-import { deriveBook, loadInput, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
+import { deriveBook, loadInput, train, type DeriveInput, type PendingWord, type Trained, type WordCandidate } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
 import { parsingsOf, READ_KEPT, REFLEXIVE_PERSON, rechooseText, spellingOf } from '../../scripts/lxx/rechoose';
 import { lxxRealData } from '../support/lxx-real-data';
@@ -456,9 +456,26 @@ const BOOKS = ['gen', '1sa', 'jos', 'psa', 'exo', 'isa', 'num', 'deu', 'jdg', 'l
 
 describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row the listing now offers', () => {
   let input: DeriveInput;
+  // the parser is trained once for the file, and each book derived once (story mw-fnvjof.17.491): deriveBook trains again at each call unless handed the trained parser, and the three tests read most books alike
+  let trained: Trained;
   beforeAll(async () => {
     input = await loadInput(real.rawDir);
+    trained = train(input);
   }, 20 * HOOK_TIMEOUT_MS);
+
+  /** what countsOf needs of a book's derivation: its pending words and, where the book has choices files, the parsing of each word (parsingsOf); the derived words themselves are let go */
+  const derivations = new Map<string, { pending: Map<string, PendingWord>; parsings: Map<string, string> | undefined }>();
+  const derivationOf = (book: string): { pending: Map<string, PendingWord>; parsings: Map<string, string> | undefined } => {
+    let got = derivations.get(book);
+    if (!got) {
+      const result = deriveBook(input, book, undefined, trained, undefined, readMorpheusCache(real.morpheusDir, book));
+      // the choices of the book are read against the article before them; the second pass's rows (data/lxx/recheck) are not shipped and are not
+      const { files, choices } = readChoiceDir(join('data', 'lxx', 'choices'), `${book}-`);
+      got = { pending: new Map(result.pending.map((w) => [w.ref, w])), parsings: files.length > 0 ? parsingsOf(result.derived, choices.values()) : undefined };
+      derivations.set(book, got);
+    }
+    return got;
+  };
 
   /** the rows a person read and kept (READ_KEPT) that the books held */
   const readRefs = new Set<string>();
@@ -467,16 +484,14 @@ describe.skipIf(!real.run)('the 22 books of data/lxx/choices hold no guess row t
   const countsOf = (books: readonly string[], dir: string = join('data', 'lxx', 'choices')): Record<string, [number, number, number, number, number]> => {
     const counts: Record<string, [number, number, number, number, number]> = {};
     for (const book of books) {
-      const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
-      const pending = new Map(result.pending.map((w) => [w.ref, w]));
+      const { pending, parsings: choicesParsings } = derivationOf(book);
       const files = readdirSync(dir).filter((f) => f.endsWith('.tsv') && (f === `${book}.tsv` || f.startsWith(`${book}-`))).sort();
       let plain = 0;
       let spellings = 0;
       let others = 0;
       let agreed = 0;
       let listed = 0;
-      // the choices of the book are read against the article before them; the second pass's rows (data/lxx/recheck) are not shipped and are not
-      const parsings = dir === join('data', 'lxx', 'choices') ? parsingsOf(result.derived, readChoiceDir(dir, `${book}-`).choices.values()) : undefined;
+      const parsings = dir === join('data', 'lxx', 'choices') ? choicesParsings : undefined;
       for (const f of files) {
         const text = readFileSync(join(dir, f), 'utf8');
         const got = rechooseText(text, pending, { parsings });

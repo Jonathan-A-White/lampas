@@ -5,7 +5,7 @@
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyChoices, CONFIDENCE_CHOSEN, isGuess, readChoiceDir } from '../../scripts/lxx/choices';
-import { deriveBook, loadInput, type DeriveInput } from '../../scripts/lxx/derive';
+import { deriveBook, loadInput, train, type DeriveInput, type Trained } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
@@ -18,8 +18,10 @@ const NAMES = new Set(['Σίν', 'Σείν', 'Μεμφιβόσθε'].map((n) => 
 
 describe.skipIf(!real.run)('the rows of Σίν and Μεμφιβόσθε are plain choices', () => {
   let input: DeriveInput;
+  let trained: Trained;
   beforeAll(async () => {
     input = await loadInput(real.rawDir);
+    trained = train(input);
   }, 20 * HOOK_TIMEOUT_MS);
 
   it('marks no row of either name a guess, and ships each at the chosen confidence with the parser\'s lemma', () => {
@@ -27,7 +29,7 @@ describe.skipIf(!real.run)('the rows of Σίν and Μεμφιβόσθε are plai
     const shipped: string[] = [];
     const problems: string[] = [];
     for (const book of BOOKS) {
-      const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
+      const result = deriveBook(input, book, undefined, trained, undefined, readMorpheusCache(real.morpheusDir, book));
       const { choices } = readChoiceDir(join('data', 'lxx', 'choices'), `${book}-`);
       const named = new Map([...choices].filter(([, c]) => NAMES.has(c.lemma.normalize('NFC'))));
       rows.push(...named.keys());

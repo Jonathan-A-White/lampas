@@ -4,7 +4,7 @@
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyChoices, readChoiceDir, readRecheckDir } from '../../scripts/lxx/choices';
-import { deriveBook, loadInput, type DeriveInput } from '../../scripts/lxx/derive';
+import { deriveBook, loadInput, train, type DeriveInput, type Trained } from '../../scripts/lxx/derive';
 import { readMorpheusCache } from '../../scripts/lxx/morpheus';
 import { lxxRealData } from '../support/lxx-real-data';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
@@ -15,14 +15,16 @@ const BOOKS = ['jdg', 'num', 'deu', 'exo'];
 
 describe.skipIf(!real.run)('the choices and recheck rows of the books that held a deponent perfect are accepted', () => {
   let input: DeriveInput;
+  let trained: Trained;
   beforeAll(async () => {
     input = await loadInput(real.rawDir);
+    trained = train(input);
   }, 20 * HOOK_TIMEOUT_MS);
 
   it('refuses no row of Judges, Numbers, Deuteronomy or Exodus', () => {
     const refused: string[] = [];
     for (const book of BOOKS) {
-      const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
+      const result = deriveBook(input, book, undefined, trained, undefined, readMorpheusCache(real.morpheusDir, book));
       const choices = applyChoices(result.pending, readChoiceDir(join('data', 'lxx', 'choices'), `${book}-`).choices);
       const recheck = applyChoices(result.pending, readRecheckDir(join('data', 'lxx', 'recheck'), book).choices);
       refused.push(...choices.refused.map((r) => `${book} choices ${r.ref}: ${r.why}`), ...recheck.refused.map((r) => `${book} recheck ${r.ref}: ${r.why}`));
