@@ -61,6 +61,8 @@ const LIVE_PROJECT = {
 
 export default defineConfig({
   testDir: './tests/e2e',
+  // One folder of the run's own for every temporary folder a spec or a browser makes, removed when the run ends (tests/support/run-tmp.ts, mw-fnvjof.17.494).
+  globalSetup: './tests/playwright-global-setup.ts',
   // The preset's budgets (tests/support/timeouts.ts re-exports them): timeout 60 s and expect.timeout 20 s, because the 5 s Playwright gives expect() was outrun on a loaded host.
   ...playwrightTimeouts,
   fullyParallel: false,

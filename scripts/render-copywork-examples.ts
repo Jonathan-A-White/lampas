@@ -8,7 +8,7 @@
 // on the long edge) with type big enough that a vowel point is a blob of 8 px or more, as it is when a page is photographed to fill the
 // frame. A page that holds a mistake says which in PAGES below (the words are replaced or left out); the example's `expect` holds the rest.
 // Running it twice gives the same bytes.
-import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { TALK_MAX_EDGE } from '../src/talk/pictures';
@@ -135,6 +135,8 @@ async function main(): Promise<void> {
     console.error(`pages that differ from a fresh render (${out}): ${differ.join(', ')}`);
     process.exit(1);
   }
+  // The fresh render is kept only when it differs (the message above names it, to be looked at); a match leaves nothing in the temp directory (mw-fnvjof.17.494).
+  rmSync(out, { recursive: true, force: true });
   console.log(`all ${names.length} pages match a fresh render`);
 }
 
