@@ -125,7 +125,8 @@ export async function shareBuild<T>(root: string, name: string, make: (dir: stri
     // another asker builds: wait for its result, unless its process is gone with none
     const pidText = existsSync(join(lock, 'pid')) ? readFileSync(join(lock, 'pid'), 'utf8') : '';
     if (pidText && !existsSync(done) && !existsSync(failed) && !alive(Number(pidText))) throw new Error(`the build '${name}' was started by process ${pidText}, which ended without finishing it`);
-    await new Promise((resolve) => setTimeout(resolve, pollMs)); // a real-time wait: another worker process's build, which no fake clock moves
+    // a real-time wait: another worker process's build, which no fake clock moves
+    await new Promise((resolve) => setTimeout(resolve, pollMs)); // clock: the look-again interval of a wait on another process's build; no event reaches this process, and a process that died sends none
   }
 }
 
