@@ -88,7 +88,7 @@
 //      λιμός in the masculine and παῖς in the feminine (`SEPTUAGINT_MASCULINE`, `SEPTUAGINT_FEMININE`), and the dative of a form with an iota subscript (μαλακίᾳ), whose other cases `junkReadings` no longer lets crowd it out of the six readings kept.
 //  29. the readings nothing gives their lemma (story mw-u2w5klk.847, a fold of .639, .642 and .685; `unfoundedReadings`): a noun's or an adjective's guess of a lemma TBESG heads as something else (χοῦς A-NSM), a masculine or feminine nominative of a form that is
 //      its own stem in -ον (ἡγητέον A-NSM), and the noun in -σις read off a form accented on the ε of its -έσιν (ἀτελέσις for ἀτελέσιν) are hidden.
-//  30. an adjective Morpheus reads as a noun (story mw-u2w5klk.900; `MORPHEUS_ADJECTIVES`, in `shapeReadings`): μέλας (Zec.6:2#15 μέλανες) and τάλας are `N-` for Morpheus, which declines them in a table that holds nouns too; the A- reading is offered and the N- hidden.
+//  30. an adjective Morpheus reads as a noun (story mw-u2w5klk.900; `MORPHEUS_ADJECTIVES`, in `shapeReadings`): μέλας (Zec.6:2#15 μέλανες), τάλας, νῆστις, τετράπους, ὕπαιθρος and τέσσαρες (story mw-u2w5klk.936) are `N-` for Morpheus, which declines them in a table that holds nouns too; the A- reading is offered and the N- hidden.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -2929,8 +2929,12 @@ const NOUN_ADJECTIVES: ReadonlyMap<string, 'two' | 'three'> = new Map([
   ['λοιμός', 'three'],
   ['λεπτός', 'three'],
 ].map(([lemma, kind]) => [lemma.normalize('NFC'), kind as 'two' | 'three']));
-/** The adjectives in -ας that Morpheus declines in a table of nouns (μέλας is `N-NPM` for μέλανες), TBESG heading them G:A (story mw-u2w5klk.900). By NFC lemma. */
-const MORPHEUS_ADJECTIVES: ReadonlySet<string> = new Set(['μέλας', 'τάλας'].map((l) => l.normalize('NFC')));
+/**
+ * The adjectives that Morpheus declines in a table of nouns (μέλας is `N-NPM` for μέλανες), TBESG heading them G:A (story mw-u2w5klk.900); story mw-u2w5klk.936 added the others a sweep of data/lxx/morpheus/m12
+ * against TBESG's G:A-only headings showed to be adjectives in the Septuagint's verses: νῆστις (Dan. "fasting"), τετράπους, ὕπαιθρος (Pro. "γωνίας ὑπαίθρου") and the number τέσσαρες. The sweep's real nouns are left out (δεκάτη,
+ * ὤχρα, οἰνοχόη, θράσος, περίβλημα, ἐρεθιστής, ῥαφιδευτής, σιτοποιός, μοιχαλίς, and ὀπισθότονος, the disease, in Deu.), as are the substantives πορνοκόπος and ἀνδρόγυνος (Pro.), a noun as much as an adjective. By NFC lemma.
+ */
+const MORPHEUS_ADJECTIVES: ReadonlySet<string> = new Set(['μέλας', 'τάλας', 'νῆστις', 'τετράπους', 'ὕπαιθρος', 'τέσσαρες'].map((l) => l.normalize('NFC')));
 export const VIA_MORPHEUS_ADJECTIVE = 'an adjective Morpheus declines in a noun\'s table: the noun\'s reading is the adjective\'s';
 /** The lemmas in -ων that are a comparative (μείζων, βελτίων, κρείσσων, ἥσσων, χείρων, ἀμείνων, ῥᾴων, πλείων), bare: the others (σώφρων, κακόφρων, ἐλεήμων) are positives. */
 const COMPARATIVE_ON = /(ιων|σσων|ττων|ζων|χειρων|αμεινων|ραων|πλεων)$/;
