@@ -3,8 +3,7 @@
 // English word added by design (src/data/weave.ts goneVerse, mw-u2w5klk.349.69) once τὸ and ἡ on either side of it were in Greek.
 import '@testing-library/react/dont-cleanup-after-each';
 import { render, cleanup } from '@testing-library/react';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { afterAll, afterEach, describe, expect, it } from 'vitest';
@@ -21,8 +20,8 @@ import { VerseText } from '../../src/reader/VerseText';
 import { wovenOf } from '../../src/reader/useWoven';
 import { alignChapter } from '../../scripts/lxx/align';
 import { readModelDir } from '../../scripts/lxx/align-choose';
-import { runShip } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
+import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 afterAll(async () => {
@@ -227,44 +226,40 @@ describe.skipIf(!real.run)('every shipped Septuagint verse in the Weave', () => 
   it(
     'loses no Greek word, to a dropped English chunk or to having none, in either order',
     async () => {
-      const out = mkdtempSync(join(tmpdir(), 'lampas-weave-sweep-'));
-      try {
-        await runShip(['--out', out], { rawDir: real.rawDir, morpheusDir: real.morpheusDir, log: () => undefined });
-        let verses = 0;
-        const losing: string[] = [];
-        // a Greek word no chunk holds: every one he knows is drawn all the same (mw-u2w5klk.349.124)
-        let unplaced = 0;
-        const undrawn: string[] = [];
-        for (const book of readdirSync(out, { withFileTypes: true }).filter((d) => d.isDirectory())) {
-          for (const file of readdirSync(join(out, book.name)).filter((f) => /^\d+\.json$/.test(f))) {
-            const chapter = read<Chapter>(join(out, book.name, file));
-            const lemmas = (unheldOnly: boolean): Set<string> =>
-              new Set(chapter.verses.flatMap((verse) => verse.g.filter((_, k) => !unheldOnly || !verse.e.some((c) => c.g.includes(k))).map((w) => wordLemma(w).normalize('NFC'))));
-            // every word known, and the words no chunk holds alone known (every chunk beside them stays English)
-            for (const solidWords of [lemmas(false), lemmas(true)]) {
-              for (const order of ORDERS) undrawn.push(...undrawnUnheld(chapter, solidWords, order).map((at) => `${book.name} ${chapter.chapter}:${at} (${order})`));
-            }
-            for (const verse of chapter.verses) {
-              verses++;
-              const held = new Set(verse.e.flatMap((c) => c.g));
-              if (verse.g.some((_, k) => !held.has(k))) unplaced++;
-              const solid = new Set(verse.g.map((w) => wordLemma(w).normalize('NFC')));
-              // every word known, none known, and every word known but one chunk's (what drops the most: that chunk stays English between neighbours in Greek)
-              const mixes: WeaveLemmas[] = [{ solid }, { solid: new Set<string>() }, ...verse.e.filter((c) => c.g.length > 0).map((c): WeaveLemmas => ({ solid, formPasses: (w) => !c.g.some((k) => verse.g[k] === w) }))];
-              const bad = ORDERS.some((order) =>
-                mixes.some((lemmas) => lost(verse, withGone(withBeside(wovenInOrder(verse, weaveVerse(verse, lemmas), order), verse, lemmas), verse)).length > 0),
-              );
-              if (bad) losing.push(`${book.name} ${chapter.chapter}:${verse.n}`);
-            }
+      // the shared MODEL build of this run, read only (tests/support/lxx-shared-ship.ts)
+      const out = (await sharedShip('model')).dir;
+      let verses = 0;
+      const losing: string[] = [];
+      // a Greek word no chunk holds: every one he knows is drawn all the same (mw-u2w5klk.349.124)
+      let unplaced = 0;
+      const undrawn: string[] = [];
+      for (const book of readdirSync(out, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+        for (const file of readdirSync(join(out, book.name)).filter((f) => /^\d+\.json$/.test(f))) {
+          const chapter = read<Chapter>(join(out, book.name, file));
+          const lemmas = (unheldOnly: boolean): Set<string> =>
+            new Set(chapter.verses.flatMap((verse) => verse.g.filter((_, k) => !unheldOnly || !verse.e.some((c) => c.g.includes(k))).map((w) => wordLemma(w).normalize('NFC'))));
+          // every word known, and the words no chunk holds alone known (every chunk beside them stays English)
+          for (const solidWords of [lemmas(false), lemmas(true)]) {
+            for (const order of ORDERS) undrawn.push(...undrawnUnheld(chapter, solidWords, order).map((at) => `${book.name} ${chapter.chapter}:${at} (${order})`));
+          }
+          for (const verse of chapter.verses) {
+            verses++;
+            const held = new Set(verse.e.flatMap((c) => c.g));
+            if (verse.g.some((_, k) => !held.has(k))) unplaced++;
+            const solid = new Set(verse.g.map((w) => wordLemma(w).normalize('NFC')));
+            // every word known, none known, and every word known but one chunk's (what drops the most: that chunk stays English between neighbours in Greek)
+            const mixes: WeaveLemmas[] = [{ solid }, { solid: new Set<string>() }, ...verse.e.filter((c) => c.g.length > 0).map((c): WeaveLemmas => ({ solid, formPasses: (w) => !c.g.some((k) => verse.g[k] === w) }))];
+            const bad = ORDERS.some((order) =>
+              mixes.some((lemmas) => lost(verse, withGone(withBeside(wovenInOrder(verse, weaveVerse(verse, lemmas), order), verse, lemmas), verse)).length > 0),
+            );
+            if (bad) losing.push(`${book.name} ${chapter.chapter}:${verse.n}`);
           }
         }
-        console.log(`weave sweep: ${verses} shipped verses; ${losing.length} lose a Greek word to a dropped chunk; ${unplaced} have a Greek word that no chunk holds; ${undrawn.length} times a known such word is drawn nowhere`);
-        expect(verses).toBeGreaterThan(10000);
-        expect({ count: losing.length, first: losing.slice(0, 10) }).toEqual({ count: 0, first: [] });
-        expect({ count: undrawn.length, first: undrawn.slice(0, 10) }).toEqual({ count: 0, first: [] });
-      } finally {
-        rmSync(out, { recursive: true, force: true });
       }
+      console.log(`weave sweep: ${verses} shipped verses; ${losing.length} lose a Greek word to a dropped chunk; ${unplaced} have a Greek word that no chunk holds; ${undrawn.length} times a known such word is drawn nowhere`);
+      expect(verses).toBeGreaterThan(10000);
+      expect({ count: losing.length, first: losing.slice(0, 10) }).toEqual({ count: 0, first: [] });
+      expect({ count: undrawn.length, first: undrawn.slice(0, 10) }).toEqual({ count: 0, first: [] });
     },
     HOOK_TIMEOUT_MS * 6,
   );

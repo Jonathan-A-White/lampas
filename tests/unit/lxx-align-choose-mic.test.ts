@@ -67,7 +67,7 @@ describe.skipIf(!real.run)('Micah with the model pass', () => {
     const model = await sharedShip('model');
     base = read(plain.dir);
     withModel = read(model.dir);
-    stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Jon\./.test(l));
+    stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Mic\./.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
 
   it('had remainders to re-choose in each chapter, and has none after the pass, no run stale', () => {
