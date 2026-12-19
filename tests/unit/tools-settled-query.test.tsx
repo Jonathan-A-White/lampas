@@ -47,6 +47,9 @@ describe('Tools', () => {
     // a dial move: a dozen writes, one after the other
     for (let n = 1; n <= 12; n += 1) await db.settings.put({ key: 'tools-test-dial', value: String(n) });
     expect(counter.reads).toBeLessThanOrEqual(2);
+    // Dexie tells a live query of the last write a little after the write resolves, and on a loaded host that can be later than the clock moves below: the runs of the writes before it would read, and then its own run would read again (3 reads, seen once at the end of a 16-minute suite). So the runs the burst started are all waiting before the burst ends.
+    await new Promise((resolve) => setTimeout(resolve, 300)); // a real-time wait: nothing must read while the held clock keeps every run waiting, and Dexie's notices of the writes need this long to reach the hook
+    expect(counter.reads).toBeLessThanOrEqual(2);
     // the burst ends: the quiet window (100 ms) goes by, and the longest wait (2 s) does not need to
     clock.at += 500;
     await waitFor(() => expect(counter.reads).toBe(2));
