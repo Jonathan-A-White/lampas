@@ -2,22 +2,20 @@
 // Greek words, one file a chapter in data/lxx/align/exo-<nn>.tsv (the Governor's report of 2026-11-10: he tapped 'removed' and got the Verse view). The files are held here as data (they exist, are well formed,
 // name no Greek word twice in a verse) and, when the pinned sources are on the disk (tests/support/lxx-real-data.ts), as what the ship makes of them: no remainder left, no word or English dropped, every fix applied,
 // no English content word without a Greek word but those the sidecar data/lxx/align/exo.expect.json names with why, and the taps that opened the Verse view now open a Greek word.
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
 import { septuagintChunkLinked } from '../../src/reader/septuagint';
 import { alignFileChapters, checkFiles, checkLeftovers, measureShipped, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows, type ModelRow } from '../../scripts/lxx/align-choose';
-import { runShip } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
+import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 /** The chapters of this pass, in order: the first chapter left is Exodus 20 (the story's closing comment). */
 const PASS = [1, 6, 8, 11, 14, 15, 17, 18, 19];
 const real = lxxRealData();
-const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
 const rowsOf = (n: number): ModelRow[] => readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('exo', n)), 'utf8'));
 const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 
@@ -57,7 +55,6 @@ describe('the model pass files of Exodus', () => {
 });
 
 describe.skipIf(!real.run)('Exodus with the model pass', () => {
-  const dirs: string[] = [];
   let withModel: Map<number, Chapter>;
   let base: Map<number, Chapter>;
   let stale: string[] = [];
@@ -68,18 +65,14 @@ describe.skipIf(!real.run)('Exodus with the model pass', () => {
     return out;
   };
   beforeAll(async () => {
-    const a = mkdtempSync(join(tmpdir(), 'lampas-lxx-exo-a-'));
-    const b = mkdtempSync(join(tmpdir(), 'lampas-lxx-exo-b-'));
-    dirs.push(a, b);
-    const log: string[] = [];
-    await runShip(['--out', a], { ...sources, alignDir: '', log: () => undefined });
-    await runShip(['--out', b], { ...sources, log: (l) => log.push(l) });
-    shippedDir = b;
-    base = read(a);
-    withModel = read(b);
-    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
+    // the whole Old Testament shipped without and with the model pass, once for the run, whichever file asks first (tests/support/lxx-shared-ship.ts)
+    const plain = await sharedShip('base');
+    const model = await sharedShip('model');
+    shippedDir = model.dir;
+    base = read(plain.dir);
+    withModel = read(model.dir);
+    stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
-  afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
   it('has no stale run and no stale fix: the aligner is what the session read', () => {
     expect(stale).toEqual([]);

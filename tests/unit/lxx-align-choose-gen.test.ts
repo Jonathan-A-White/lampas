@@ -12,16 +12,16 @@ import { FUNCTION_WORDS } from '../../scripts/lxx/unpaired';
 import { mappingWord, morpheusCacheFile, recordedMapping, recordedWithout, withoutList } from '../../scripts/lxx/morpheus';
 import { alignFileChapters, checkFiles, checkLeftovers, expectBooks, expectCommand, measureShipped, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, applyFixes, FIX_RUN, readModelRows } from '../../scripts/lxx/align-choose';
-import { runShip, type Shipped } from '../../scripts/lxx/ship';
+import { type Shipped } from '../../scripts/lxx/ship';
 import { OLD_TESTAMENT, REPORT_DOC, REPORT_END, runReport } from '../../scripts/lxx/report';
 import { GAPS_DOC, runGrammarGaps, SHIPPED_DIRS } from '../../scripts/lxx/grammar-gaps';
 import { alignedDiffs, fixChunkText, joined, pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
+import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const haveSources = real.run;
-const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
 
 // the real Genesis with the model pass (the chapters that have a file in data/lxx/align): when the pinned sources and the Morpheus cache are on the disk, here or in the Laptop's checkout, and the work touches what they check (tests/support/lxx-real-data.ts);
 // the gate's log says in one line when it is skipped and why. Sources found elsewhere than the cwd are given to runShip, so no symlink is needed.
@@ -56,18 +56,15 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
       });
     });
   beforeAll(async () => {
-    const a = mkdtempSync(join(tmpdir(), 'lampas-lxx-model-a-'));
-    const b = mkdtempSync(join(tmpdir(), 'lampas-lxx-model-b-'));
-    dirs.push(a, b);
-    const log: string[] = [];
-    const plainLog: string[] = [];
-    const plain = await runShip(['--out', a], { ...sources, alignDir: '', log: (l) => plainLog.push(l) });
-    shipped = await runShip(['--out', b], { ...sources, log: (l) => log.push(l) });
-    shippedDir = b;
-    notShipped = [...leftOut('plain', plain, plainLog), ...leftOut('model-pass', shipped, log)];
-    base = read(a);
-    withModel = read(b);
-    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
+    // the whole Old Testament shipped without and with the model pass, once for the run, whichever file asks first (tests/support/lxx-shared-ship.ts); the ship's result and lines come back as it saved them
+    const plain = await sharedShip('base');
+    const model = await sharedShip('model');
+    shipped = model.shipped;
+    shippedDir = model.dir;
+    notShipped = [...leftOut('plain', plain.shipped, plain.log), ...leftOut('model-pass', model.shipped, model.log)];
+    base = read(plain.dir);
+    withModel = read(model.dir);
+    stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 

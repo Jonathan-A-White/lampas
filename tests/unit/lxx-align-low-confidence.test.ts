@@ -14,6 +14,7 @@ import { OLD_TESTAMENT } from '../../scripts/lxx/report';
 import { FIX_RUN, listRemainders, previewFixes, runAlignChoose, type ModelRow } from '../../scripts/lxx/align-choose';
 import { runShip } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
+import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
@@ -260,14 +261,13 @@ describe.skipIf(!real.run)('the real chapters with the model pass and the fix ro
   let shippedDir = '';
   let stale: string[] = [];
   beforeAll(async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'lampas-lxx-lowconf-'));
-    dirs.push(dir);
-    const log: string[] = [];
-    await runShip(['--out', dir], { ...sources, log: (l) => log.push(l) });
+    // the whole Old Testament shipped with the model pass, once for the run, whichever file asks first (tests/support/lxx-shared-ship.ts)
+    const model = await sharedShip('model');
+    const dir = model.dir;
     shippedDir = dir;
     // the chapters of the Tester's four taps (mw-u2w5klk.349.4)
     for (const n of new Set(TAPS.map((t) => t[0]))) chapters.set(n, JSON.parse(readFileSync(join(dir, 'gen', `${n}.json`), 'utf8')) as Chapter);
-    stale = log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
+    stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
   }, 10 * HOOK_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
