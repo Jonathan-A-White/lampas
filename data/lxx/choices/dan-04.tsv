@@ -250,7 +250,7 @@ Dan.12:5#4	N-NSM	Δανιήλ		0.80
 Dan.12:6#3	T-DSM	ὁ		0.80	
 Dan.12:6#4	A-DSM	εἷς		0.80	
 Dan.12:6#5	T-DSM	ὁ		0.80	
-Dan.12:6#6	V-RPP-DSM	περιβάλλω	guess	0.40	guess: the model answered with no candidates
+Dan.12:6#6	V-RPP-DSM	περιβάλλω		0.80	
 Dan.12:6#7	T-APN	ὁ		0.80	
 Dan.12:6#8	A-APN	βύσσινος		0.80	
 Dan.12:6#9	T-DSM	ὁ		0.80	
@@ -259,7 +259,7 @@ Dan.12:6#17	T-GPN	ὁ	unsure	0.50	model: unsure
 Dan.12:6#18	A-GPN	θαυμαστός	unsure	0.50	model: unsure
 Dan.12:6#22	D-GPN	οὗτος		0.80	
 Dan.12:7#3	T-GSM	ὁ		0.80	
-Dan.12:7#4	V-RPP-GSM	περιβάλλω	guess	0.40	guess: the model answered with no candidates
+Dan.12:7#4	V-RPP-GSM	περιβάλλω		0.80	
 Dan.12:7#5	T-APN	ὁ		0.80	
 Dan.12:7#6	A-APN	βύσσινος		0.80	
 Dan.12:7#23	A-ASF	ἀριστερός		0.80	

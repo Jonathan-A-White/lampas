@@ -127,7 +127,7 @@ Exo.18:22#11	A-ASN	ὑπέρογκος		0.80
 Exo.18:22#12	V-FAI-3P	ἀναφέρω		0.80	
 Exo.18:22#15	T-APN	ὁ		0.80	
 Exo.18:22#17	A-APN	βραχύς		0.80	
-Exo.18:22#27	V-FDI-3P	συναντιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Exo.18:22#27	V-FDI-3P	συναντιλαμβάνομαι		0.80	
 Exo.18:23#2	T-ASN	ὁ		0.80	
 Exo.18:23#3	N-ASN	ῥῆμα		0.80	
 Exo.18:23#4	D-ASN	οὗτος		0.80	

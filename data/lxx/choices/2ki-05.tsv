@@ -542,7 +542,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.18:20#2	CONJ	πλήν		0.80	
 2Ki.18:20#12	I-DSM	τίς	unsure	0.50	model: unsure
 2Ki.18:21#4	F-2DSM	σεαυτοῦ	guess	0.40	guess: the model answered with no candidates
-2Ki.18:21#11	V-RPP-ASF	θλάω	guess	0.40	guess: the model answered with no candidates
+2Ki.18:21#11	V-RPP-ASF	θλάω		0.80	
 2Ki.18:21#26	P-GSM	αὐτός		0.80	
 2Ki.18:21#28	V-FAI-3S	τετραίνω		0.80	
 2Ki.18:21#31	N-NSM	Φαραώ		0.80	

@@ -529,7 +529,7 @@ Jer.38:3#4	P-DSM	αὐτός		0.80
 Jer.38:3#10	D-ASN	οὗτος		0.80	
 Jer.38:3#14	N-ASN	οἰκτείρημα		0.80	
 Jer.38:4#7	N-GSM	Ἰσραήλ		0.80	
-Jer.38:4#8	V-FDI-2S	ἐπιλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Jer.38:4#8	V-FDI-2S	ἐπιλαμβάνω		0.80	
 Jer.38:4#9	N-ASN	τύμπανον		0.80	
 Jer.38:4#12	V-FDI-2S	ἐξέρχομαι		0.80	
 Jer.38:4#15	V-PAP-GPM	παίζω		0.80	

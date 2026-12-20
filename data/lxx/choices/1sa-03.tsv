@@ -191,7 +191,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.12:20#15	CONJ	πλήν		0.80	
 1Sa.12:20#17	V-AAS-2P	ἐκκλίνω	unsure	0.50	model: unsure
 1Sa.12:20#22	V-AAM-2P	δουλεύω		0.80	
-1Sa.12:21#3	V-2AAS-2P	παραβαίνω	guess	0.40	guess: the model chose outside the candidates
+1Sa.12:21#3	V-2AAS-2P	παραβαίνω		0.80	
 1Sa.12:21#4	PREP	ὀπίσω		0.80	
 1Sa.12:21#5	T-GPM	ὁ		0.80	
 1Sa.12:21#6	A-ASN-N	μηδείς		0.80	

@@ -512,7 +512,7 @@ Exo.33:2#22	A-ASM	Ἰεβουσαῖος		0.80
 Exo.33:3#2	V-FAI-1S	εἰσάγω		0.80	
 Exo.33:3#7	N-ASN	γάλα		0.80	
 Exo.33:3#9	N-ASN	μέλι		0.80	
-Exo.33:3#13	V-2AAS-1S	συναναβαίνω	guess	0.40	guess: the model answered with no candidates
+Exo.33:3#13	V-2AAS-1S	συναναβαίνω		0.80	
 Exo.33:3#17	T-ASN	ὁ		0.80	
 Exo.33:3#19	A-ASM	σκληροτράχηλος		0.80	
 Exo.33:3#24	V-AAS-1S	ἐξαναλίσκω		0.80	

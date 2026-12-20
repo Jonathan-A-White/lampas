@@ -214,7 +214,7 @@ Exo.28:12#1	T-GPM	ὁ		0.80
 Exo.28:12#2	N-GPM	ὦμος		0.80	
 Exo.28:12#6	N-GSN	μνημόσυνον		0.80	
 Exo.28:12#10	N-GSM	Ἰσραήλ		0.80	
-Exo.28:12#12	V-FDI-3S	ἀναλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Exo.28:12#12	V-FDI-3S	ἀναλαμβάνω		0.80	
 Exo.28:12#13	N-NSM	Ἀαρών		0.80	
 Exo.28:12#14	T-APN	ὁ		0.80	
 Exo.28:12#15	N-APN	ὄνομα		0.80	

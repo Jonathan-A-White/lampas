@@ -118,7 +118,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.28:23#1	V-FAI-1S	ἐκζητέω		0.80	
 2Ch.28:23#16	P-DPM	αὐτός		0.80	
 2Ch.28:23#18	V-FAI-1S	θύω		0.80	
-2Ch.28:23#20	V-FDI-3P	ἀντιλαμβάνω	guess	0.40	guess: the model answered with no candidates
+2Ch.28:23#20	V-FDI-3P	ἀντιλαμβάνω		0.80	
 2Ch.28:23#25	P-DSM	αὐτός		0.80	
 2Ch.28:23#27	N-ASN	σκῶλον		0.80	
 2Ch.28:23#29	A-DSM	πᾶς		0.80	

@@ -226,7 +226,7 @@ Num.11:17#4	V-FAI-1S	λαλέω		0.80
 Num.11:17#9	V-2FAI-1S	ἀφαιρέω		0.80	
 Num.11:17#13	T-GSN	ὁ		0.80	
 Num.11:17#17	V-FAI-1S	ἐπιτίθημι		0.80	
-Num.11:17#21	V-FDI-3P	συναντιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Num.11:17#21	V-FDI-3P	συναντιλαμβάνομαι		0.80	
 Num.11:17#30	V-FAI-2S	φέρω		0.80	
 Num.11:18#5	V-ADM-2P	ἁγνίζω	unsure	0.50	model: unsure
 Num.11:18#9	V-FDI-2P	φαγεῖν		0.80	
@@ -267,7 +267,7 @@ Num.11:22#19	V-FAI-3S	ἀρκέω		0.80
 Num.11:22#20	P-DPM	αὐτός		0.80	
 Num.11:23#5	N-ASM	Μωϋσῆς, Μωσῆς		0.80	
 Num.11:23#10	V-FAI-3S	ἐξαρκέω		0.80	
-Num.11:23#14	V-FDI-3S	ἐπικαταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Num.11:23#14	V-FDI-3S	ἐπικαταλαμβάνω		0.80	
 Num.11:24#9	T-APN	ὁ		0.80	
 Num.11:24#10	N-APN	ῥῆμα		0.80	
 Num.11:25#11	V-2AMI-3S	παραιρέω		0.80	

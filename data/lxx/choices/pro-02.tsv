@@ -407,7 +407,7 @@ Pro.11:27#3	V-PAI-3S	ζητέω		0.80
 Pro.11:27#4	N-ASF	χάρις		0.80	
 Pro.11:27#6	V-PAP-ASM	ἐκζητέω		0.80	
 Pro.11:27#8	A-APN	κακός		0.80	
-Pro.11:27#9	V-FDI-3S	καταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Pro.11:27#9	V-FDI-3S	καταλαμβάνω		0.80	
 Pro.11:28#4	N-DSM	πλοῦτος		0.80	
 Pro.11:28#9	V-PNP-NSM	ἀντιλαμβάνω		0.80	
 Pro.11:28#10	A-GPM	δίκαιος		0.80	
@@ -609,7 +609,7 @@ Pro.13:19#8	ADV	μακρός		0.80
 Pro.13:20#2	A-DPM	σοφός		0.80	
 Pro.13:21#2	V-FMI-3S	καταδιώκω		0.80	
 Pro.13:21#3	A-NPN	κακός		0.80	
-Pro.13:21#7	V-FDI-3S	καταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Pro.13:21#7	V-FDI-3S	καταλαμβάνω		0.80	
 Pro.13:21#8	A-NPN	ἀγαθός		0.80	
 Pro.13:22#6	V-PPI-3S	θησαυρίζω		0.80	
 Pro.13:22#8	A-DPM	δίκαιος		0.80	

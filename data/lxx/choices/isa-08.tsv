@@ -364,7 +364,7 @@ Isa.51:11#10	N-ASF	Σειών		0.80
 Isa.51:11#19	P-GPM	αὐτός		0.80	
 Isa.51:11#20	N-NSF	αἴνεσις		0.80	
 Isa.51:11#22	N-NSF	εὐφροσύνη		0.80	
-Isa.51:11#23	V-FDI-3S	καταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Isa.51:11#23	V-FDI-3S	καταλαμβάνω		0.80	
 Isa.51:11#25	V-2AAI-3S	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
 Isa.51:11#30	N-NSM	στεναγμός		0.80	
 Isa.51:12#9	I-NSF	τίς		0.80	

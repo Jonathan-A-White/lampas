@@ -521,7 +521,7 @@ Eze.5:2#44	PREP	ὀπίσω		0.80
 Eze.5:2#45	P-GPM	αὐτός		0.80	
 Eze.5:3#2	V-FDI-2S	λαμβάνω		0.80	
 Eze.5:3#4	A-APM	ὀλίγος		0.80	
-Eze.5:3#8	V-FDI-2S	συμπεριλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Eze.5:3#8	V-FDI-2S	συμπεριλαμβάνω		0.80	
 Eze.5:4#3	D-GPM	οὗτος	unsure	0.50	model: unsure
 Eze.5:4#4	V-FDI-2S	λαμβάνω		0.80	
 Eze.5:4#7	V-FAI-2S	ῥίπτω		0.80	

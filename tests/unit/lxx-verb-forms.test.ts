@@ -18,6 +18,10 @@ const lexicon = readTbesg(
   [
     ['συναντάω', 'G:V'], ['ἐγγίζω', 'G:V'], ['καλύπτω', 'G:V'], ['ἀλέω', 'G:V'], ['ἁλιεύς', 'G:N-M'], ['ἵν', 'N:N'], ['ἐπανίστημι', 'G:V'], ['καταρρίπτω', 'G:V'], ['ἀφικνέομαι', 'G:V'], ['ἐμπίπτω', 'G:V'], ['ἐπιχαίρω', 'G:V'], ['χαίρω', 'G:V'],
     ['ῥύομαι', 'G:V'], ['κτάομαι', 'G:V'], ['ἐγκαταλείπω', 'G:V'], ['μετατίθημι', 'G:V'], ['ἐπιδείκνυμι', 'G:V'], ['δειλόομαι', ''], ['συμβαίνω', 'G:V'], ['καταδουλόω', 'G:V'],
+    ['παραλλάσσω', 'G:V'], ['διαγινώσκω', 'G:V'], ['καθαρίζω', 'G:V'], ['εὐλογέω', 'G:V'], ['καταράομαι', 'G:V'], ['ἐπιλαμβάνω', 'G:V'], ['καταλείπω', 'G:V'], ['καταλιμπάνω', 'G:V'], ['κατασφάζω', 'G:V'],
+    ['θάπτω', 'G:V'], ['κατακρύπτω', 'G:V'], ['ῥήγνυμι', 'G:V'], ['κατορύσσω', 'G:V'], ['σήπω', 'G:V'], ['τίθημι', 'G:V'], ['ὑφίστημι', 'G:V'], ['καταγινώσκω', 'G:V'], ['φαίνω', 'G:V'], ['ἐπιφαίνω', 'G:V'],
+    ['ἀναφαίνω', 'G:V'], ['ἐξαποστέλλω', 'G:V'], ['φέρω', 'G:V'], ['ἀποδίδωμι', 'G:V'], ['ἐπαποστέλλω', 'G:V'], ['ἐξαίρω', 'G:V'], ['ἕψω', 'G:V'], ['κυκλόω', 'G:V'], ['λαμβάνω', 'G:V'],
+    ['συντελέω', 'G:V'], ['περιβάλλω', 'G:V'], ['στίλβω', 'G:V'], ['λογίζομαι', 'G:V'], ['ἀφηγέομαι', 'G:V'], ['ἄνω', 'G:V'], ['συμψάω', 'G:V'],
   ]
     .map(([l, p], i) => `G${9600 + i}\tG${9600 + i} =\tG${9600 + i}\t${l}\tx\t${p}\tgloss\t`)
     .join('\n'),
@@ -124,5 +128,115 @@ describe('the verb forms the rules read from their verb (mw-u2w5klk.594, .681, .
   it('a form of a different verb is not read as a participle of the verbs above (διοικῶν is not διϊκνέομαι; a noun in -μενος is none)', () => {
     expect(keys(listed('διοικῶν'))).not.toContain(nfc('διϊκνέομαι V-2AAP-NSM'));
     expect(paradigmReadings('ἀνθρώπων', [], lexicon).add.filter((a) => a.morph.startsWith('V-P'))).toEqual([]);
+  });
+});
+
+// Story mw-u2w5klk.946, a fold of .823, .909, .910, .939, .944, .850 and .812: the verb forms whose paradigm rule was missing or too narrow.
+describe('the perfect participle with an augment inside its prefix or a reduplication of its own (mw-u2w5klk.823)', () => {
+  it.each([
+    ['παρηλλαγμένον', '2Ma.3:16#18', 'παραλλάσσω'],
+    ['διεγνωσμένον', '2Ma.3:23#5', 'διαγινώσκω'],
+    ['κεκαθερισμένον', '2Ma.14:36#14', 'καθαρίζω'],
+    ['τεθωρακισμένον', '1Ma.6:43#9', 'θωρακίζω'],
+    ['ηὐλογημένον', '1En.26:1#12', 'εὐλογέω'],
+    ['ἐπαπεσταλμένων', 'Wis.16:3#10', 'ἐπαποστέλλω'],
+  ])('%s (%s) is a perfect participle of %s', (form, _ref, lemma) => {
+    expect(keys(listed(form)).filter((k) => k.startsWith(nfc(`${lemma} V-R`)) && k.includes('P-'))).not.toEqual([]);
+  });
+
+  it('κατηραμένον (Wis.12:11#4), the perfect of the deponent καταράομαι, has the deponent\'s N and P', () => {
+    expect(lacks(listed('κατηραμένον'), ['καταράομαι V-RNP-ASM', 'καταράομαι V-RPP-NSN'])).toEqual([]);
+  });
+
+  it('a form that is no such participle still lists nothing (a noun in -μένος, an unknown stem)', () => {
+    expect(listed('ὑγιαζόμενον')).toEqual([]);
+  });
+});
+
+describe('the future of a verb the New Testament has, in the Septuagint\'s spelling (mw-u2w5klk.909, .944)', () => {
+  it('ἐπιλήμψονται (Zec.14:13#13) is the future of ἐπιλαμβάνω, middle and deponent, in the spelling with μ', () => {
+    expect(lacks(listed('ἐπιλήμψονται'), ['ἐπιλαμβάνω V-FMI-3P', 'ἐπιλαμβάνω V-FDI-3P'])).toEqual([]);
+  });
+
+  it('the future participle in -λημψόμενος is the verb\'s too (ἀντιλημψόμενος, λημψόμενος)', () => {
+    expect(lacks(listed('λημψόμενος'), ['λαμβάνω V-FMP-NSM', 'λαμβάνω V-FDP-NSM'])).toEqual([]);
+  });
+
+  it('φανοῦνται (Pro.24:40#5) is φαίνω\'s contracted future, V-FDI as TAGNT codes φανεῖται (1Pe.4:18), beside the middle, and not the second future passive', () => {
+    expect(lacks(listed('φανοῦνται'), ['φαίνω V-FMI-3P', 'φαίνω V-FDI-3P'])).toEqual([]);
+    expect(lacks(listed('ἐπιφανοῦμαι'), ['ἐπιφαίνω V-FMI-1S', 'ἐπιφαίνω V-FDI-1S'])).toEqual([]);
+    expect(lacks(listed('ἀναφανεῖται'), ['ἀναφαίνω V-FDI-3S'])).toEqual([]);
+    expect(keys(listed('φανοῦνται')).filter((k) => k.includes('V-2FPI'))).toEqual([]);
+    // the second future passive is the form in -ήσεται, which TAGNT codes V-2FPI (Mat.24:30)
+    expect(lacks(listed('φανήσεται'), ['φαίνω V-2FPI-3S'])).toEqual([]);
+  });
+});
+
+describe("Morpheus's variant headword is offered with the dictionary's (mw-u2w5klk.910)", () => {
+  it('καταλελοιπότες (Zec.11:17#7) lists καταλείπω beside the καταλιμπάνω Morpheus gives', () => {
+    const morpheus = ['V-2RAP-NPM', 'V-RAP-NPM'].map((m) => cand('καταλιμπάνω', m, { source: 'morpheus' }));
+    expect(lacks(listed('καταλελοιπότες', morpheus), ['καταλιμπάνω V-2RAP-NPM', 'καταλείπω V-2RAP-NPM', 'καταλείπω V-RAP-NPM'])).toEqual([]);
+  });
+
+  it('the other variants of Morpheus (ἑψάω, ἐξαείρω, κυκλάζω) are offered under the headword TBESG has', () => {
+    expect(lacks(listed('ἑψήσεις', [cand('ἑψάω', 'V-FAI-2S', { source: 'morpheus' })]), ['ἕψω V-FAI-2S'])).toEqual([]);
+    expect(lacks(listed('ἐξαρεῖ', [cand('ἐξαείρω', 'V-FAI-3S', { source: 'morpheus' })]), ['ἐξαίρω V-FAI-3S'])).toEqual([]);
+    expect(lacks(listed('κυκλάσεις', [cand('κυκλάζω', 'V-FAI-2S', { source: 'morpheus' })]), ['κυκλόω V-FAI-2S'])).toEqual([]);
+  });
+});
+
+describe('the second aorist subjunctive in -ῶσιν of a stem the rules cannot guess, without Morpheus (mw-u2w5klk.939)', () => {
+  it.each([
+    ['κατασφαγῶσιν', '1En.10:12#3', 'κατασφάζω V-2APS-3P'],
+    ['ταφῶσιν', '1En.22:10#9', 'θάπτω V-2APS-3P'],
+    ['κατακρυβῶσιν', 'Amo.9:2#2', 'κατακρύπτω V-2APS-3P'],
+    ['ῥαγῶσιν', 'Isa.5:27#20', 'ῥήγνυμι V-2APS-3P'],
+    ['κατορυγῶσιν', 'Jer.32:19#21', 'κατορύσσω V-2APS-3P'],
+    ['σαπῶσιν', 'Job.33:21#3', 'σήπω V-2APS-3P'],
+    ['θῶσιν', 'Isa.27:9#18', 'τίθημι V-2AAS-3P'],
+    ['ὑποστῶσιν', 'Psa.139:11#16', 'ὑφίστημι V-2AAS-3P'],
+    ['καταγνῶσιν', 'Deu.25:1#17', 'καταγινώσκω V-2AAS-3P'],
+  ])('%s (%s) is %s', (form, _ref, wanted) => {
+    expect(lacks(listed(form), [wanted])).toEqual([]);
+  });
+});
+
+describe("a compound's aorist without its augment, and the aorists the listing lacked (mw-u2w5klk.850, .812)", () => {
+  it('ἐξαποστείλατε (Jer.41:16#20) is the aorist indicative second plural beside the imperative', () => {
+    expect(lacks(listed('ἐξαποστείλατε', [cand('ἐξαποστέλλω', 'V-AAM-2P')]), ['ἐξαποστέλλω V-AAM-2P', 'ἐξαποστέλλω V-AAI-2P'])).toEqual([]);
+  });
+
+  it('a compound\'s aorist imperative has the augmentless indicative beside it, a simple verb\'s has none (λύσατε is only the imperative)', () => {
+    expect(keys(listed('ἀποστείλατε', [cand('ἀποστέλλω', 'V-AAM-2P')]))).toContain(nfc('ἀποστέλλω V-AAI-2P'));
+    expect(keys(listed('δήσατε', [cand('δέω', 'V-AAM-2P')]))).not.toContain(nfc('δέω V-AAI-2P'));
+  });
+
+  it('ἐνέγκετε (Neh.8:15#21) is the second aorist imperative of φέρω, ἀποδόσθαι (Neh.10:31#16) the second aorist middle infinitive of ἀποδίδωμι', () => {
+    expect(lacks(listed('ἐνέγκετε'), ['φέρω V-2AAM-2P'])).toEqual([]);
+    expect(lacks(listed('ἀποδόσθαι'), ['ἀποδίδωμι V-2AMN'])).toEqual([]);
+  });
+});
+
+describe('the rest of the fold\'s sweep: verb forms of the same shapes (mw-u2w5klk.946)', () => {
+  it.each([
+    ['συντετελεσμένων', 'Jdt.15:4#19', 'συντελέω V-RPP-GPM'],
+    ['περιβεβλημένων', 'Epj.1:11#9', 'περιβάλλω V-RPP-GPF'],
+    ['στίλψωσιν', 'Epj.1:23#16', 'στίλβω V-AAS-3P'],
+    ['λογιεῖται', 'Sir.29:6#8', 'λογίζομαι V-FMI-3S'],
+    ['λογιοῦνται', 'Dat.11:25#34', 'λογίζομαι V-FDI-3P'],
+    ['ἀφηγεῖται', '2Ma.14:6#7', 'ἀφηγέομαι V-PNI-3S'],
+  ])('%s (%s) is read from its verb: %s', (form, _ref, wanted) => {
+    expect(lacks(listed(form), [wanted])).toEqual([]);
+  });
+
+  it('a second aorist stem of two letters is no verb\'s (ἀνῶμεν, Jer.27:7#12, is no ἄνω), and a parsing Morpheus gives is left to Morpheus (συνψηθῶσιν, Jer.29:21#22)', () => {
+    expect(keys(listed('ἀνῶμεν')).filter((k) => k.includes('ἄνω'))).toEqual([]);
+    const morpheus = cand('συνέψω', 'V-APS-3P', { source: 'morpheus' });
+    expect(keys(listed('συνψηθῶσιν', [morpheus])).filter((k) => k.includes('συμψάω'))).toEqual([]);
+  });
+
+  it('the readings the fold adds leave a form with its own reading alone (κατηραμένον is no καθαρίζω; a present form in -εῖται keeps its readings)', () => {
+    expect(keys(listed('κατηραμένον')).filter((k) => k.includes('καθαρίζω'))).toEqual([]);
+    expect(keys(listed('ἀφηγεῖται', [cand('ἀφηγέομαι', 'V-PNI-3S')]))).toEqual([nfc('ἀφηγέομαι V-PNI-3S')]);
   });
 });

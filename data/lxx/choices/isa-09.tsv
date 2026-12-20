@@ -436,7 +436,7 @@ Isa.59:14#16	P-GPM	αὐτός		0.80
 Isa.59:15#4	V-RPI-3S	αἴρω		0.80	
 Isa.59:15#6	V-AAI-3P	μεθίστημι		0.80	
 Isa.59:15#17	P-DSM	αὐτός		0.80	
-Isa.59:16#13	V-FDP-NSM	ἀντιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Isa.59:16#13	V-FDP-NSM	ἀντιλαμβάνω		0.80	
 Isa.59:16#19	P-GSM	αὐτός		0.80	
 Isa.59:16#23	V-AMI-3S	στηρίζω		0.80	
 Isa.59:17#7	V-2AMI-3S	περιτίθημι		0.80	

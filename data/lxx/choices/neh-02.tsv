@@ -323,7 +323,7 @@ Neh.8:15#12	N-DSF	Ἱερουσαλήμ		0.80
 Neh.8:15#15	N-NSM	Ἔσρας		0.80	
 Neh.8:15#18	T-ASN	ὁ		0.80	
 Neh.8:15#19	N-ASN	ὄρος		0.80	
-Neh.8:15#21	V-2AAM-2P	φέρω	guess	0.40	guess: the model chose outside the candidates
+Neh.8:15#21	V-2AAM-2P	φέρω		0.80	
 Neh.8:15#22	N-APN	φύλλον		0.80	
 Neh.8:15#23	N-GSF	ἐλαία		0.80	
 Neh.8:15#25	N-APN	φύλλον		0.80	
@@ -683,7 +683,7 @@ Neh.10:29#38	N-APN	κρίμα		0.80
 Neh.10:29#39	P-GSM	αὐτός		0.80	
 Neh.10:30#2	T-GSN	ὁ		0.80	
 Neh.10:30#14	P-GPM	αὐτός		0.80	
-Neh.10:31#16	V-2AMN	ἀποδίδωμι	guess	0.40	guess: the model answered with no candidates
+Neh.10:31#16	V-2AMN	ἀποδίδωμι		0.80	
 Neh.10:31#18	V-FAI-1P	ἀγοράζω		0.80	
 Neh.10:31#20	P-GPM	αὐτός		0.80	
 Neh.10:31#28	V-FAI-1P	ἀνίημι		0.80	

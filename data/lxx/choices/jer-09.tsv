@@ -467,7 +467,7 @@ Jer.49:15#13	N-ASN	πρόσωπον		0.80
 Jer.49:16#19	R-GSM	ὅς, ἥ		0.80	
 Jer.49:16#22	V-PAI-2P	ἔχω		0.80	
 Jer.49:16#25	P-GSM	αὐτός		0.80	
-Jer.49:16#26	V-FDI-3S	καταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Jer.49:16#26	V-FDI-3S	καταλαμβάνω		0.80	
 Jer.49:16#28	PREP	ὀπίσω		0.80	
 Jer.49:17#12	T-ASN	ὁ		0.80	
 Jer.49:17#13	N-ASN	πρόσωπον		0.80	

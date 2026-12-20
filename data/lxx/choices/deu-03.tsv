@@ -441,7 +441,7 @@ Deu.11:15#3	N-APN	χόρτασμα		0.80
 Deu.11:16#4	V-APP-NSM	ἐμπίμπλημι		0.80	
 Deu.11:16#6	F-2DSM	σεαυτοῦ		0.80	
 Deu.11:16#8	V-APS-3S	πλατύνω		0.80	
-Deu.11:16#13	V-2AAS-2P	παραβαίνω	guess	0.40	guess: the model chose outside the candidates
+Deu.11:16#13	V-2AAS-2P	παραβαίνω		0.80	
 Deu.11:16#20	P-DPM	αὐτός		0.80	
 Deu.11:17#2	V-APP-NSM	θυμόω		0.80	
 Deu.11:17#8	V-2AAS-3S	συνέχω		0.80	
