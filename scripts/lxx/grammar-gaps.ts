@@ -18,7 +18,10 @@ import { ideasOf, ideasOfWord } from '../../src/data/grammar/ladder';
 import { splitParse } from '../../src/data/parseCode';
 import { PARADIGMS, cellsOf, languageOf, tableFor, type Paradigm } from '../../src/data/paradigms';
 import { MORPHEUS_DIR, morpheusLine, readMorpheusCache, refuseOtherCaches } from './morpheus';
+import { booksOfFile } from './morpheus-check';
 import { OLD_TESTAMENT } from './report';
+import { RAW_DIR, SWETE, SWETE_VERSIFICATION, SWETE_WORDS, pinnedPath, readPinned } from './sources';
+import type { DeriveInput } from './derive';
 
 export const GAPS_DOC = join('docs', 'lxx-grammar-gaps.md');
 /** Where the shipped chapters are looked for, in order (the first whose index names a shipped chapter). */
@@ -364,9 +367,17 @@ export interface GapsOptions {
   log?: (line: string) => void;
   /** where the Morpheus caches are; default data/lxx/morpheus */
   morpheusDir?: string;
+  /** Swete's file, whose books (every one with words, the 60) are asked for a Morpheus cache; default the pinned file under data/raw, or the Old Testament's 39 on a host that has not fetched it */
+  input?: Pick<DeriveInput, 'versification' | 'words'>;
 }
 
-export function runGrammarGaps(argv: readonly string[], { log = () => {}, morpheusDir = MORPHEUS_DIR }: GapsOptions = {}): { dir: string; out: string; changed: boolean } {
+/** The books to ask a Morpheus cache of, as lower-case codes: every book of Swete's file that has words (story mw-u2w5klk.961); the 39 when no file is given and none is fetched. */
+function booksWithoutCache(input: GapsOptions['input']): string[] {
+  const file = input ?? (existsSync(pinnedPath(RAW_DIR, SWETE, SWETE_WORDS)) ? { versification: readPinned(RAW_DIR, SWETE, SWETE_VERSIFICATION), words: readPinned(RAW_DIR, SWETE, SWETE_WORDS) } : undefined);
+  return file ? booksOfFile(file) : OLD_TESTAMENT.map(([code]) => code.toLowerCase());
+}
+
+export function runGrammarGaps(argv: readonly string[], { log = () => {}, morpheusDir = MORPHEUS_DIR, input }: GapsOptions = {}): { dir: string; out: string; changed: boolean } {
   const flag = (name: string): string | undefined => argv[argv.indexOf(name) + 1];
   const force = argv.includes('--force');
   const dirs = argv.includes('--dir') ? [flag('--dir') as string] : SHIPPED_DIRS;
@@ -376,7 +387,7 @@ export function runGrammarGaps(argv: readonly string[], { log = () => {}, morphe
   const lexiconFile = join(found.dir, 'lexicon-grc-lxx.json');
   const lexicon = existsSync(lexiconFile) ? (JSON.parse(readFileSync(lexiconFile, 'utf8')) as Record<string, LexiconEntry>) : {};
   const figures = collectCodes(found.chapters);
-  const without = OLD_TESTAMENT.map(([code]) => code.toLowerCase()).filter((code) => !readMorpheusCache(morpheusDir, code));
+  const without = booksWithoutCache(input).filter((code) => !readMorpheusCache(morpheusDir, code));
   const newTestament = newTestamentCodes();
   const text = gapsMarkdown({ figures, codes: codeGaps(figures, newTestament), lexicon: lexiconGaps(figures, lexicon), ideas: ideaNeeds(figures, newTestament), source: found.dir.split('\\').join('/'), without });
   const before = existsSync(out) ? readFileSync(out, 'utf8') : undefined;
