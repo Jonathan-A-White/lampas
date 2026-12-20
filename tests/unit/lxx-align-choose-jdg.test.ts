@@ -48,9 +48,12 @@ describe('the model pass files of Judges', () => {
   it("keys 2:21 'the Lord' as English Brenton adds, and the notes file states the sidecar's counts of each reason", () => {
     const expectJdg = readExpect('jdg')!;
     const all = Object.values(expectJdg.chapters).flatMap((chapter) => chapter.leftovers ?? []);
-    expect(all.find(([key]) => key === '2:21:lord')?.[1]).toBe('added-jdg');
+    // since mw-u2w5klk.349.265 its reason is its own sentence, read against the verse: still English Brenton adds
+    const why221 = all.find(([key]) => key === '2:21:lord')?.[1];
+    expect(why221 && !(why221 in expectJdg.reasons)).toBe(true);
+    expect(why221).toMatch(/Brenton/);
     const beside = all.filter(([, why]) => why === 'other-verse-jdg' || why === 'neighbour-jdg').length;
-    const added = all.filter(([, why]) => why === 'added-jdg').length;
+    const added = all.filter(([, why]) => why === 'added-jdg' || !(why in expectJdg.reasons)).length;
     expect(beside + added, 'every leftover has one of the two kinds of reason').toBe(all.length);
     const notes = readFileSync(join('docs', 'lxx-align', 'jdg-notes.txt'), 'utf8');
     expect(notes).toContain(`${beside} are Brenton's English of the Greek verse beside it`);

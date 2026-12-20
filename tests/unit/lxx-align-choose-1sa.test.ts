@@ -53,8 +53,10 @@ describe('the model pass files of 1 Samuel', () => {
   });
 
   it("keeps the notes file's counts of the two kinds of reason in step with the sidecar", () => {
-    const all = Object.values(readExpect('1sa')!.chapters).flatMap((chapter) => chapter.leftovers ?? []);
-    const kind = (why: string): number => all.filter(([, w]) => w === why).length;
+    const sidecar = readExpect('1sa')!;
+    const all = Object.values(sidecar.chapters).flatMap((chapter) => chapter.leftovers ?? []);
+    // a 'Lord' Brenton adds has a reason of its own sentence, read against its verse (mw-u2w5klk.349.265): it is one of the English Brenton adds
+    const kind = (why: string): number => all.filter(([, w]) => w === why || (why === 'added-1sa' && !(w in sidecar.reasons))).length;
     expect(kind('added-1sa') + kind('second-word-1sa'), 'every leftover has one of the two reasons').toBe(all.length);
     const notes = readFileSync(join('docs', 'lxx-align', '1sa-notes.txt'), 'utf8');
     expect(notes).toContain(`The ${all.length} English content words settled as rendering no Greek word`);

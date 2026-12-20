@@ -46,8 +46,8 @@
         ["8:20:away", "particle-exo"],
         ["8:20:forth", "particle-exo"],
         ["8:23:land", "pair-exo"],
-        ["8:25:lord", "added-exo"],
-        ["8:27:lord", "added-exo"],
+        ["8:25:lord", "Brenton's 8:25 reads 'the Lord your God' for Swete's τῷ θεῷ ὑμῶν: the Greek has θεῷ alone and no κύριος word, so 'Lord' is Brenton's (the Hebrew's two names)."],
+        ["8:27:lord", "Brenton's 8:27 reads 'to the Lord our God' for Swete's τῷ θεῷ ἡμῶν: the Greek has θεῷ alone, and the verse's one Κύριος is held by the 'Lord' of 'as the Lord said'."],
         ["8:29:away", "particle-exo"],
         ["8:29:forth", "particle-exo"],
         ["8:32:away", "particle-exo"]
