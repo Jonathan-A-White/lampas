@@ -42,7 +42,7 @@ const STUBBISH: Pronunciation = {
 
 const verse = { n: 31, g: [{ t: 'ταῦτα', l: 'οὗτος', p: 'D-APN', s: 'G3778' }], e: [{ t: 'these things' }] } as unknown as Chapter['verses'][number];
 const chapter = { book: 'rom', chapter: 8, title: 'Romans 8', verses: [verse] } as unknown as Chapter;
-const scope = { book: 'rom', chapter, verse } as unknown as TalkScope;
+const scope = { book: 'rom', chapter, title: 'Romans 8', verse } as unknown as TalkScope;
 const soundFocus = { form: 'ταῦτα', lemma: 'οὗτος', parse: 'demonstrative pronoun', kind: 'sound' as const };
 
 let synth: FakeSynth;
