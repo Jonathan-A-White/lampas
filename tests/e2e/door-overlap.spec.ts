@@ -3,11 +3,14 @@
 // the screen at 390x844 on a licensed phone, once for each hand, scrolls the screen's box so the foot passes the ?'s height (the worst place), and compares boxes. A tap at the right (left) end of
 // the button nearest the ? must reach the button, not the ?. The sibling of tutor-door.spec.ts, which mw-5r3p30.956 owns.
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expectApartFromDoor } from './door-clear';
+import { asInstalledApp } from './installed';
 import { openCheck, openDrillIt, openShortDrill, openTryIt } from './large-text-titles';
 import { FLOATING } from './open-tutor';
 import { shot } from './shot';
 import { keepHand } from './tutor-door';
 import { openUnlocked } from './unlocked';
+import { openVerseView } from './verse-view';
 
 const VIEWPORT = { width: 390, height: 844 };
 test.use({ viewport: VIEWPORT, hasTouch: true });
@@ -179,5 +182,114 @@ for (const { name: card, open } of CARDS) {
         await shot(page, `door-overlap-${card.replaceAll(' ', '-')}-${where.replaceAll(/[ ,]/g, '-')}-${hand}`);
       });
     }
+  }
+}
+
+// ---- a sheet's or a dock's handle row (mw-fnvjof.17.497): the ? stands over Close, Done, Split, Zoom in and Zoom out at some heights and widths, so one rule keeps it clear of them ----
+// Each case opens the sheet or the dock at 390x844 and 844x390, once for each hand, in the installed app's layout, and compares the box of every button of its handle row (and the strip's Zoom
+// buttons) with the box of the ?, then taps the one nearest the ?.
+
+const SIZES = [
+  { name: '390x844', size: { width: 390, height: 844 } },
+  { name: '844x390', size: { width: 844, height: 390 } },
+];
+
+/** Opens the app as the installed one, in the hand, at the size, with `settings` kept; the page then stands at '/'. */
+async function openApp(page: Page, size: { width: number; height: number }, hand: 'right' | 'left', settings: Record<string, string> = {}): Promise<void> {
+  await asInstalledApp(page);
+  await page.setViewportSize(size);
+  await openUnlocked(page);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Romans 8', level: 1 })).toBeVisible();
+  await keepSettings(page, { hand, ...settings });
+  await keepHand(page, hand);
+}
+
+for (const { name: where, size } of SIZES) {
+  for (const hand of HANDS) {
+    test.describe(`${where}, ${hand}-handed`, () => {
+      for (const fraction of ['0.35', '0.41', '0.5']) {
+        test(`the Reader's dock at ${fraction} of the box: Close is clear of the ? and a tap on it closes the dock`, async ({ page }) => {
+          await openApp(page, size, hand, { readerSplit: 'on', splitSize: fraction });
+          await page.goto('/#/?b=mrk&c=12');
+          await page.reload();
+          await expect(page.getByRole('heading', { name: 'Mark 12', level: 1 })).toBeVisible();
+          const dock = page.locator('[data-dock]');
+          await expect(dock).toBeVisible();
+          const close = page.locator('[data-dock-handle]').getByRole('button', { name: 'Close', exact: true });
+          await expectApartFromDoor(page, close, 'Close of the dock', hand);
+          await shot(page, `door-overlap-dock-${where}-${hand}-${fraction}`);
+          const at = (await close.boundingBox())!;
+          await page.touchscreen.tap(hand === 'right' ? at.x + at.width - 3 : at.x + 3, at.y + at.height / 2);
+          await expect(dock).toHaveCount(0);
+        });
+      }
+
+      for (const fraction of ['default', '0.37', '0.5', '0.8']) {
+        test(`the Timeline dock at ${fraction === 'default' ? 'the size it opens at' : `${fraction} of the box`}: Whole Bible, Close, Zoom out and Zoom in are clear of the ?`, async ({ page }) => {
+          await openApp(page, size, hand, { readerSplit: 'on', splitTimeline: 'on', ...(fraction === 'default' ? {} : { splitSize: fraction }) });
+          await page.goto('/#/?b=isa&c=1');
+          await page.reload();
+          const strip = page.locator('[data-timeline-strip]');
+          await expect(strip).toHaveAttribute('data-timeline-loaded', '');
+          await expect(strip.getByRole('button', { name: 'Zoom in', exact: true })).toBeVisible();
+          const handle = page.locator('[data-dock-handle]');
+          for (const [row, name] of [[handle, 'Whole Bible'], [handle, 'Close'], [strip, 'Zoom out'], [strip, 'Zoom in']] as const) {
+            await expectApartFromDoor(page, row.getByRole('button', { name, exact: true }), `${name} of the Timeline dock`, hand);
+          }
+          await shot(page, `door-overlap-timeline-${where}-${hand}-${fraction}`);
+        });
+      }
+
+      test('the map in the dock: Close is clear of the ?', async ({ page }) => {
+        await page.route(/^https:\/\/biblemapper\.com\//, (route) => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#e8dcc0"/></svg>' }));
+        await openApp(page, size, hand, { readerSplit: 'on', splitMap: 'gen|14|biblemapper|BattleAtValleyOfSiddim', splitSize: '0.41' });
+        await page.goto('/#/?b=gen&c=14');
+        await page.reload();
+        await expect(page.locator('[data-dock]')).toBeVisible();
+        const close = page.locator('[data-dock-handle]').getByRole('button', { name: 'Close', exact: true });
+        await expectApartFromDoor(page, close, 'Close of the map dock', hand);
+        await shot(page, `door-overlap-map-dock-${where}-${hand}`);
+      });
+
+      test("the map's own sheet: Split and Close are clear of the ?", async ({ page }) => {
+        await page.route(/^https:\/\/biblemapper\.com\//, (route) => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="#e8dcc0"/></svg>' }));
+        await openApp(page, size, hand);
+        await page.goto('/#/?b=gen&c=14');
+        await expect(page.locator('[data-verse="15"]')).toBeAttached();
+        const view = await openVerseView(page, 15);
+        await view.getByRole('button', { name: /^Maps · \d+$/ }).click();
+        await page.getByRole('dialog', { name: 'Maps for Genesis 14:15' }).getByRole('button', { name: /The Battle at the Valley of Siddim/ }).click();
+        const map = page.getByRole('dialog', { name: 'The Battle at the Valley of Siddim' });
+        await expect(map).toBeVisible();
+        for (const name of ['Split', 'Close']) await expectApartFromDoor(page, map.getByTestId('maps-handle').getByRole('button', { name, exact: true }), `${name} of the map's sheet`, hand);
+        await shot(page, `door-overlap-map-sheet-${where}-${hand}`);
+      });
+
+      test("the Verse view's Split sheet 'Beside Isaiah 8': Done is clear of the ?", async ({ page }) => {
+        await openApp(page, size, hand);
+        await page.goto('/#/?b=isa&c=8');
+        await expect(page.locator('[data-verse="8"]')).toBeAttached();
+        const view = await openVerseView(page, 8);
+        await view.getByRole('group', { name: 'Tools' }).getByRole('button', { name: 'Split', exact: true }).click();
+        const sheet = page.getByRole('dialog', { name: 'Beside Isaiah 8' });
+        await expect(sheet).toBeVisible();
+        await expectApartFromDoor(page, sheet.getByRole('button', { name: 'Done', exact: true }), 'Done of Beside Isaiah 8', hand);
+        await shot(page, `door-overlap-beside-isaiah-${where}-${hand}`);
+        const at = (await sheet.getByRole('button', { name: 'Done', exact: true }).boundingBox())!;
+        await page.touchscreen.tap(hand === 'right' ? at.x + at.width - 3 : at.x + 3, at.y + at.height / 2);
+        await expect(sheet).toBeHidden();
+      });
+
+      test('Choose a book: Done is clear of the ?', async ({ page }) => {
+        await openApp(page, size, hand);
+        await page.goto('/#/?b=psa&c=23');
+        await page.getByRole('heading', { name: 'Psalms 23', level: 1 }).getByRole('button').click();
+        const picker = page.getByRole('dialog', { name: 'Choose a chapter' });
+        await expect(picker).toBeVisible();
+        await expectApartFromDoor(page, picker.getByRole('button', { name: 'Done', exact: true }), 'Done of Choose a book', hand);
+        await shot(page, `door-overlap-choose-a-book-${where}-${hand}`);
+      });
+    });
   }
 }

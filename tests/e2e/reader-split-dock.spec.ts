@@ -3,6 +3,7 @@ import { drag } from '../support/gesture';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { asInstalledApp } from './installed';
+import { expectApartFromDoor } from './door-clear';
 
 // Laid out as the installed app is (src/layout/barFloor.ts, mw-njqj1b0): a browser tab keeps no 48 px floor, which moves the lowest row and the floating ? down.
 test.beforeEach(async ({ page }) => asInstalledApp(page));
@@ -191,6 +192,20 @@ test('Close closes the dock; a reload keeps it open at the size he left it, as a
   await page.reload();
   await expect(dock(page)).toBeVisible();
   await expect.poll(async () => Math.abs((await dockBox(page)).height - height)).toBeLessThanOrEqual(2);
+});
+
+test('dragged to 0.41 of the box the dock keeps Close clear of the floating ?, Hand right, and a tap on Close closes it (mw-fnvjof.17.320: at 0.35 to 0.5 the handle row stood where the ? does)', async ({ page }) => {
+  await openSplit(page);
+  const reader = await box(page);
+  const height = reader.height * 0.41;
+  await dragTo(page, height);
+  await expect.poll(async () => Math.abs((await dockBox(page)).height - height)).toBeLessThanOrEqual(2);
+  const close = handle(page).getByRole('button', { name: 'Close', exact: true });
+  await expectApartFromDoor(page, close, 'Close of the dock');
+  const at = (await close.boundingBox())!;
+  await page.touchscreen.tap(at.x + at.width - 3, at.y + at.height / 2);
+  await expect(dock(page)).toHaveCount(0);
+  await expect.poll(() => kept(page, 'readerSplit')).toBe('off');
 });
 
 test('turning the phone keeps the fraction: sideways the dock stands at the right and has the same share of the width', async ({ page }) => {
