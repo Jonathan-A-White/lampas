@@ -206,7 +206,7 @@ How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the 
 | V-RPP-VSF | 3 | participle | case-vocative, tense-perfect | yes | διεστραμμένη. (διαστρέφω) Deu 32:5 |
 | V-2RPP-ASN | 2 | participle | tense-perfect | no | διεφθαρμένον (διαφθείρω) Mal 1:14 |
 | V-2RPP-NSM | 2 | participle | tense-perfect | yes | ἀνεῳγμένος (ἀνοίγω) Psa 5:10 |
-| V-FDP-NSM | 2 | eimi | tense-future | yes | ἀντιλημψόμενος, (ἀντιλαμβάνομαι) Isa 59:16 |
+| V-FDP-NSM | 2 | eimi | tense-future | yes | ἀντιλημψόμενος, (ἀντιλαμβάνω) Isa 59:16 |
 | V-FPP-APF | 2 | participle | tense-future | yes | κατοικηθησομένας· (κατοικέω) Jer 22:6 |
 | V-PMP-APF | 2 | participle | voice-middle | yes | παρακυπτομένας (παρακύπτω) 1ki 6:9 |
 | V-PMP-NSN | 2 | eimi | voice-middle | no | ἐχόμενον (ἔχω) 1ki 7:22 |
