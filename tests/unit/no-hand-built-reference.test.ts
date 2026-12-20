@@ -16,7 +16,6 @@ const ALLOWED: readonly { file: string; snippet: string; why: string }[] = [
   { file: 'src/markdown/verseLinks.ts', snippet: 'leaning(text, ev.start, end', why: 'text handed to the reference reader to be parsed, as the tutor wrote it; nothing is shown' },
   { file: 'src/reader/useNotReadyName.ts', snippet: '`${book}:${chapter}:${name}:${online}`', why: 'a cache key, never shown' },
   { file: 'src/xrefs/print.ts', snippet: '`${name} ${first.chapter}:', why: "the chip's name is the short book name ('Ps 136:1-26', shortBooks), which has no plural to fix; the card it opens is headed through referenceName (passageCard)" },
-  { file: 'src/services/talk.ts', snippet: '`${scope.title}:${unitId(scope.verse)}`', why: "scope.title heads the tutor's question and the memory keys of kept notes; naming it 'Psalm' there needs the migration of notes kept under 'Psalms 23:1' (tests/unit/read-check-psalm-name.test.ts); reported, not fixed in mw-fnvjof.17.496" },
 ];
 
 const HIT = /\$\{[^}]*(name|title|book)[^}]*\}[ :]\$\{/;
