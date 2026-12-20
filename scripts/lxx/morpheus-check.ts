@@ -4,7 +4,7 @@
 //                         among the readings the mapping covers (lemmas compared by their letters without accents, as 'The mapping' says: γίγνομαι and γίνομαι differ).
 //                         How often a candidate Morpheus offers is the right one, and what the misses are.
 //   --coverage            over the forms the sweep asked (the cache's, data/lxx/morpheus): forms asked, known, readings, mapped, and the readings left out by reason;
-//                         then the words that still have no candidate, by the reason their form's readings are left out.
+//                         then the words that still have no candidate over every book of the file that has words (the 60, as the cache holds), by the reason their form's readings are left out.
 //   --prune               removes the cache directories (m<N>) no checkout of the host names by its MAPPING_VERSION (git worktree list);
 //   --all [book...]       (story mw-u2w5klk.381) builds the Morpheus cache of every book that has none, or whose '# mapping N' line is not MAPPING_VERSION (data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv; every book of Swete's file that has words, the 60: the 39 of the Old Testament and the 21 beside them, Wisdom, Sirach, the Maccabees, Tobit, Judith, 1 Enoch and the rest, story mw-u2w5klk.950;
 //                         `--all wis sir` builds only the books named, by Swete's codes in either case, and a code the file lacks is an error naming it with nothing built; a plain --all may also grow a cache of the 39, so name the books when the others must stay as they are;
@@ -36,7 +36,6 @@ import {
   type CrunchEntry,
   type MorpheusEngine,
 } from './morpheus';
-import { OLD_TESTAMENT } from './report';
 import { bareOf } from './swete';
 import type { TagntRow } from './tagnt';
 
@@ -153,6 +152,36 @@ export function coverageOf(entries: Iterable<CrunchEntry>): Coverage {
     }
   }
   return c;
+}
+
+/** The words with no candidate left once the cache is read, over `books` (Swete's codes; default every book of the file that has words), by the reasons of their form's readings (`entries`: what Morpheus answers for the cache's forms). */
+export function noCandidateTally(
+  input: DeriveInput,
+  dir: string,
+  entries: ReadonlyMap<string, CrunchEntry>,
+  books: readonly string[] = booksOfFile(input),
+): { left: number; words: Map<string, number>; only: Map<string, number> } {
+  const trained = train(input);
+  const split = new Map([...splitBooks(input)].map(([code, tokens]) => [code.toLowerCase(), tokens] as const));
+  const words = new Map<string, number>();
+  const only = new Map<string, number>();
+  let left = 0;
+  for (const code of books) {
+    const tokens = split.get(code.toLowerCase());
+    if (!tokens) continue;
+    const cache = readMorpheusCache(dir, code);
+    const result = deriveBook(input, code, undefined, trained, tokens, cache);
+    const formOfRef = new Map(result.words.map((w) => [w.ref, morpheusKey(w.form).normalize('NFC')]));
+    // a name read from its own form (support `form`) has no lexicon's candidate: still counted here, as before the form was read as a lemma
+    for (const w of result.pending.filter((p) => p.candidates.every((c) => c.source === 'form'))) {
+      left++;
+      const entry = entries.get(formOfRef.get(w.ref) ?? '');
+      const reasons = new Set((entry?.raws ?? []).filter((r) => r.pos !== 'E').map((r) => unmappedWhy(r) ?? 'unknown'));
+      for (const r of reasons.size ? reasons : ['Morpheus does not know the form']) words.set(r, (words.get(r) ?? 0) + 1);
+      if (reasons.size === 1) only.set([...reasons][0], (only.get([...reasons][0]) ?? 0) + 1);
+    }
+  }
+  return { left, words, only };
 }
 
 const table = (m: ReadonlyMap<string, number>): string[] => [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, v]) => `  ${String(v).padStart(6)}  ${k}`);
@@ -296,28 +325,8 @@ async function main(argv: readonly string[]): Promise<void> {
     for (const line of table(c.unmapped)) console.log(line);
     console.log(`known forms with no mapped reading ${c.formsLost}; reasons found among their readings (a form may have several):`);
     for (const line of table(c.lost)) console.log(line);
-    // the words that still have no candidate, by the reasons of their form's readings
-    const trained = train(input);
-    const books = splitBooks(input);
-    const words = new Map<string, number>();
-    const only = new Map<string, number>();
-    let left = 0;
-    for (const [code] of OLD_TESTAMENT) {
-      const tokens = books.get(code);
-      if (!tokens) continue;
-      const cache = readMorpheusCache(dir, code);
-      const result = deriveBook(input, code, undefined, trained, tokens, cache);
-      const formOfRef = new Map(result.words.map((w) => [w.ref, morpheusKey(w.form).normalize('NFC')]));
-      // a name read from its own form (support `form`) has no lexicon's candidate: still counted here, as before the form was read as a lemma
-      for (const w of result.pending.filter((p) => p.candidates.every((c) => c.source === 'form'))) {
-        left++;
-        const entry = entries.get(formOfRef.get(w.ref) ?? '');
-        const reasons = new Set((entry?.raws ?? []).filter((r) => r.pos !== 'E').map((r) => unmappedWhy(r) ?? 'unknown'));
-        for (const r of reasons.size ? reasons : ['Morpheus does not know the form']) words.set(r, (words.get(r) ?? 0) + 1);
-        if (reasons.size === 1) only.set([...reasons][0], (only.get([...reasons][0]) ?? 0) + 1);
-      }
-    }
-    console.log(`words of the 39 books that still have no candidate: ${left}; by the reasons among their form's readings (a word may have several):`);
+    const { left, words, only } = noCandidateTally(input, dir, entries);
+    console.log(`words of the ${booksOfFile(input).length} books of the file that still have no candidate: ${left}; by the reasons among their form's readings (a word may have several):`);
     for (const line of table(words)) console.log(line);
     console.log('and the words whose form has only readings left out for one reason (mapping that reason would give exactly these words candidates):');
     for (const line of table(only)) console.log(line);
