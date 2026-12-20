@@ -200,7 +200,7 @@ Zec.11:16#41	V-FAI-3S	ἐκστρέφω		0.80
 Zec.11:17#1	INJ	ὦ	guess	0.40	guess: the model answered with no candidates
 Zec.11:17#4	T-APN	ὁ		0.80	
 Zec.11:17#5	A-APN	μάταιος		0.80	
-Zec.11:17#7	V-2RAP-NPM	καταλιμπάνω		0.80	
+Zec.11:17#7	V-2RAP-NPM	καταλείπω		0.80	
 Zec.11:17#8	T-APN	ὁ		0.80	
 Zec.11:17#9	N-APN	πρόβατον		0.80	
 Zec.11:17#14	P-GSM	αὐτός		0.80	

@@ -41,6 +41,11 @@ describe('the lemma a row names (mw-u2w5klk.808)', () => {
     expect(circumflex).toEqual([]);
   });
 
+  // mw-u2w5klk.955: the listing offers the dictionary's headword beside Morpheus's variant one (scripts/lxx/complete.ts MORPHEUS_VARIANT_VERBS), so the row names the headword
+  it('reads Zec.11:17#7 as καταλείπω V-2RAP-NPM, the headword, not the variant καταλιμπάνω', () => {
+    expect(rows('choices').find((r) => r.ref === 'Zec.11:17#7')).toMatchObject({ parsing: 'V-2RAP-NPM', lemma: 'καταλείπω', mark: '', confidence: '0.80' });
+  });
+
   it('reads 1Ki.2:35#231 Βαλλάθ and Num.33:47#12 Ἀβαρείμ after the plural article τά as N-APN, chosen rows', () => {
     const row = (ref: string): Row | undefined => rows('choices').find((r) => r.ref === ref);
     expect(row('1Ki.2:35#231')).toMatchObject({ parsing: 'N-APN', lemma: 'Βαλλάθ', mark: '', confidence: '0.80' });
