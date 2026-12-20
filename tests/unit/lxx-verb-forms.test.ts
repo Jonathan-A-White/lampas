@@ -21,6 +21,7 @@ const lexicon = readTbesg(
     ['παραλλάσσω', 'G:V'], ['διαγινώσκω', 'G:V'], ['καθαρίζω', 'G:V'], ['εὐλογέω', 'G:V'], ['καταράομαι', 'G:V'], ['ἐπιλαμβάνω', 'G:V'], ['καταλείπω', 'G:V'], ['καταλιμπάνω', 'G:V'], ['κατασφάζω', 'G:V'],
     ['θάπτω', 'G:V'], ['κατακρύπτω', 'G:V'], ['ῥήγνυμι', 'G:V'], ['κατορύσσω', 'G:V'], ['σήπω', 'G:V'], ['τίθημι', 'G:V'], ['ὑφίστημι', 'G:V'], ['καταγινώσκω', 'G:V'], ['φαίνω', 'G:V'], ['ἐπιφαίνω', 'G:V'],
     ['ἀναφαίνω', 'G:V'], ['ἐξαποστέλλω', 'G:V'], ['φέρω', 'G:V'], ['ἀποδίδωμι', 'G:V'], ['ἐπαποστέλλω', 'G:V'], ['ἐξαίρω', 'G:V'], ['ἕψω', 'G:V'], ['κυκλόω', 'G:V'], ['λαμβάνω', 'G:V'],
+    ['συντελέω', 'G:V'], ['περιβάλλω', 'G:V'], ['στίλβω', 'G:V'], ['λογίζομαι', 'G:V'], ['ἀφηγέομαι', 'G:V'], ['ἄνω', 'G:V'], ['συμψάω', 'G:V'],
   ]
     .map(([l, p], i) => `G${9600 + i}\tG${9600 + i} =\tG${9600 + i}\t${l}\tx\t${p}\tgloss\t`)
     .join('\n'),
@@ -213,5 +214,29 @@ describe("a compound's aorist without its augment, and the aorists the listing l
   it('ἐνέγκετε (Neh.8:15#21) is the second aorist imperative of φέρω, ἀποδόσθαι (Neh.10:31#16) the second aorist middle infinitive of ἀποδίδωμι', () => {
     expect(lacks(listed('ἐνέγκετε'), ['φέρω V-2AAM-2P'])).toEqual([]);
     expect(lacks(listed('ἀποδόσθαι'), ['ἀποδίδωμι V-2AMN'])).toEqual([]);
+  });
+});
+
+describe('the rest of the fold\'s sweep: verb forms of the same shapes (mw-u2w5klk.946)', () => {
+  it.each([
+    ['συντετελεσμένων', 'Jdt.15:4#19', 'συντελέω V-RPP-GPM'],
+    ['περιβεβλημένων', 'Epj.1:11#9', 'περιβάλλω V-RPP-GPF'],
+    ['στίλψωσιν', 'Epj.1:23#16', 'στίλβω V-AAS-3P'],
+    ['λογιεῖται', 'Sir.29:6#8', 'λογίζομαι V-FMI-3S'],
+    ['λογιοῦνται', 'Dat.11:25#34', 'λογίζομαι V-FDI-3P'],
+    ['ἀφηγεῖται', '2Ma.14:6#7', 'ἀφηγέομαι V-PNI-3S'],
+  ])('%s (%s) is read from its verb: %s', (form, _ref, wanted) => {
+    expect(lacks(listed(form), [wanted])).toEqual([]);
+  });
+
+  it('a second aorist stem of two letters is no verb\'s (ἀνῶμεν, Jer.27:7#12, is no ἄνω), and a parsing Morpheus gives is left to Morpheus (συνψηθῶσιν, Jer.29:21#22)', () => {
+    expect(keys(listed('ἀνῶμεν')).filter((k) => k.includes('ἄνω'))).toEqual([]);
+    const morpheus = cand('συνέψω', 'V-APS-3P', { source: 'morpheus' });
+    expect(keys(listed('συνψηθῶσιν', [morpheus])).filter((k) => k.includes('συμψάω'))).toEqual([]);
+  });
+
+  it('the readings the fold adds leave a form with its own reading alone (κατηραμένον is no καθαρίζω; a present form in -εῖται keeps its readings)', () => {
+    expect(keys(listed('κατηραμένον')).filter((k) => k.includes('καθαρίζω'))).toEqual([]);
+    expect(keys(listed('ἀφηγεῖται', [cand('ἀφηγέομαι', 'V-PNI-3S')]))).toEqual([nfc('ἀφηγέομαι V-PNI-3S')]);
   });
 });
