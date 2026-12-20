@@ -7,7 +7,7 @@ import { passageVerse, unitId, type Passage } from '../data/passage';
 import type { Verse } from '../data/chapter';
 import { getReading, isReadingOf, listenKeyOf, pauseReading, planOf, readingEndedWhole, startReading, subscribeReading, useListenCompleted, type PlanVerse, type StartOptions } from '../speech/readAloud';
 import { chapterKey, clearPlace, getPlace, savePlace, subscribePlace } from '../speech/passagePlace';
-import { titleOf } from '../data/books';
+import { referenceName, titleOf } from '../data/books';
 import { bibleVoiceChosen, setBibleVoice } from '../speech/recordedVoice';
 import { askAboutData } from '../speech/dataQuestion';
 import { markDataQuestionAnswered, decideVoice, TAP_TIMINGS_WAIT_MS, timingsOnTheWay, timingsReady } from '../speech/voiceDecision';
@@ -146,7 +146,7 @@ export function useReadFrom(book: string, chapterN: number, chapter: Chapter | n
       if (now.verse === null || !isReadingOf(book, chapterN)) return;
       keeping = key;
       const title = titleOf(book, chapterN);
-      savePlace(key, { heading: title, verse: now.verse, label: `${title}:${now.verse}` });
+      savePlace(key, { heading: title, verse: now.verse, label: `${referenceName(title)}:${now.verse}` });
     };
     follow();
     return subscribeReading(follow);

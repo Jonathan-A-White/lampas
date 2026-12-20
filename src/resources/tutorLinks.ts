@@ -6,7 +6,7 @@
 // his Bible are looked up by the caller. Links only, no text of any lexicon (docs/resources.md).
 import { apocryphaBookOf } from '../data/apocrypha';
 import { BOOK_INDEX } from '../data/bookIndex';
-import { titleOf, otBookOf, isHeld } from '../data/books';
+import { referenceName, titleOf, otBookOf, isHeld } from '../data/books';
 import type { StudyResources } from '../data/repositories';
 import { hasVerseFrom } from '../data/lastVerse';
 import { isHebrewText } from '../data/lemma';
@@ -59,7 +59,7 @@ export function placeOf(reference: string): TutorPlace | null {
     if (!info || chapter > info.chapters) return null;
     title = `${info.name} ${chapter}`;
   }
-  return { book, chapter, ...(verse === undefined ? {} : { verse }), name: verse === undefined ? title : `${title}:${verse}`, reader: isHeld(book) };
+  return { book, chapter, ...(verse === undefined ? {} : { verse }), name: verse === undefined ? title : `${referenceName(title)}:${verse}`, reader: isHeld(book) };
 }
 
 /** The chip of a copy or share link (mw-5r3p30.1075): 'Copy Hebrews 9:11-10:4' or 'Share Hebrews 9:11-10:4', with the range it puts on the clipboard or hands the share sheet; the reference is read as the tutor wrote it

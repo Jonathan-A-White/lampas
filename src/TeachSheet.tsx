@@ -5,6 +5,7 @@
 // I know this, Not now (skipped for today only). The sheet's own Ask the tutor is gone (mw-5r3p30.882): the floating ? is the one door, and the sheet registers its word as the door's target (mw-5r3p30.949). Each answer moves on to the next new word; the sheet closes when none is left.
 import { useEffect, useMemo, useState } from 'react';
 import { type Chapter, sourceLanguage, wordParse } from './data/chapter';
+import { referenceName } from './data/books';
 import { type Candidate, easiestVerse } from './data/frontier';
 import { teachWord, type WordOutcome } from './data/repositories';
 import { lemmaKeyOf } from './data/lemma';
@@ -89,7 +90,7 @@ export function TeachSheet({ chapter, title, candidates, solid, onClose, onShowV
 
   if (!current || !place) return null;
   const { verse, woven, forms, first } = place;
-  const reference = `${title}:${verse.n}`;
+  const reference = `${referenceName(title)}:${verse.n}`;
   const parse = first ? wordParse(chapter, first) : '';
   const marked = woven.some((w) => w?.learning);
   const busy = pending === current.lemma;

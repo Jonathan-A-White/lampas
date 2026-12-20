@@ -2,7 +2,7 @@
 // file here plus one line below (docs/grammar.md, 'Approaches'). Settings, the placement, 'Learn next' and the Goal screen read this list and
 // nothing else.
 import type { GrammarLevelName } from '../data/db';
-import { bookOf } from '../data/books';
+import { bookOf, referenceName } from '../data/books';
 import { LADDER } from '../data/grammar/ladder';
 import { HEBREW_LADDER, HEBREW_PASSAGE_LESSONS } from '../data/grammar/hebrew/ladder';
 import type { GrammarIdea } from '../data/grammar/ladder';
@@ -74,7 +74,7 @@ export function parsePassageKey(key: string): Passage | undefined {
 
 /** A passage as he reads it: '1 John 1:1-4', or 'Romans 12:2' for one verse. */
 export function passageLabel(p: Passage): string {
-  const name = bookOf(p.book)?.name ?? p.book;
+  const name = referenceName(bookOf(p.book)?.name ?? p.book);
   return p.from === p.to ? `${name} ${p.chapter}:${p.from}` : `${name} ${p.chapter}:${p.from}-${p.to}`;
 }
 

@@ -3,6 +3,7 @@
 // ever one the text has, never one made up, so a cell the text does not use is marked absent ('not in the NT') and keeps no form. Pure, but for the one fetch.
 // Read from a Septuagint word (mw-u2w5klk.289) the file's Septuagint forms are laid too, with the New Testament's, each cell saying which text it was found in.
 import { BOOK_INDEX, CANON_INDEX } from '../bookIndex';
+import { referenceName } from '../books';
 import { headwordOf } from '../lemma';
 import { loadLxxIndex } from '../lxxChapter';
 import { bestHit, cellName, cellsLanding, cellsOf, formFit, tableFor, type Hit } from './index';
@@ -99,7 +100,7 @@ export async function accentedFormsOf(word: { l: string; p: string }): Promise<s
 /** 'John 14:31', 'Genesis 1:2': the canon's names, the Old Testament's too, since a Septuagint use is in it. */
 export function referenceText(form: Pick<OwnForm, 'book' | 'chapter' | 'verse'>): string {
   const name = CANON_INDEX.books.find((b) => b.code === form.book)?.name ?? form.book;
-  return `${name} ${form.chapter}:${form.verse}`;
+  return `${referenceName(name)} ${form.chapter}:${form.verse}`;
 }
 
 /**

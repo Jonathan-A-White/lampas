@@ -5,7 +5,7 @@
 // grammar tiers (mw-gdcyf98.12): nouns, pronouns, prepositions, verbs, joiners and sentences, 26 ideas, each with the parsing terms it covers (terms.ts). Every id starts 'he-' so a grammar
 // level, a review row and a drill plan of a Hebrew idea never collide with a Greek one, and an id, once shipped, is not renamed. Pure: no store and no screen.
 import type { ApproachLesson, Passage } from '../../../approaches/types';
-import { bookOf } from '../../books';
+import { bookOf, referenceName } from '../../books';
 import type { GrammarIdea, Tier } from '../ladder';
 import { makePath } from '../pathGraph';
 import { HEBREW_LETTERS, POINT, on } from './letters';
@@ -339,7 +339,7 @@ export const isHebrewSoundIdea = (id: string): boolean => HEBREW_SOUND_IDEAS.has
 
 const readHebrew = (book: string, chapter: number, from: number, to: number, ...ideas: string[]): ApproachLesson => {
   const passage: Passage = { book, chapter, from, to };
-  const name = bookOf(book)?.name ?? book;
+  const name = referenceName(bookOf(book)?.name ?? book);
   return { title: from === to ? `${name} ${chapter}:${from}` : `${name} ${chapter}:${from}-${to}`, ideas, passage };
 };
 

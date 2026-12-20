@@ -1,11 +1,11 @@
 // src/approaches/john-lessons.ts — the twelve lessons that read the letters of John, one passage each, shared by the Lampas ladder (its last stage) and the record of
 // the other path's order. Each lesson's ideas are the ones its passage uses again, taught earlier in the sequence; the range is the lesson's title (mw-z370x5.1).
-import { bookOf } from '../data/books';
+import { bookOf, referenceName } from '../data/books';
 import type { ApproachLesson, Passage } from './types';
 
 const read = (book: string, chapter: number, from: number, to: number, ...ideas: string[]): ApproachLesson => {
   const passage: Passage = { book, chapter, from, to };
-  const name = bookOf(book)?.name ?? book;
+  const name = referenceName(bookOf(book)?.name ?? book);
   return { title: from === to ? `${name} ${chapter}:${from}` : `${name} ${chapter}:${from}-${to}`, ideas, passage };
 };
 

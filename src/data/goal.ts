@@ -1,7 +1,7 @@
 // src/data/goal.ts — a reading goal (mw-hqd5bz.2): 'Read 1 John', 'Read 1 John 1' or 'Read 1 John 1:1'. A goal names a book and, when it
 // is smaller than the book, a chapter and then a verse. parseGoal reads what he typed against the index (so a chapter or a verse
 // the text lacks is refused); the book list is src/data/books.ts, not a second one.
-import { bookOf, BOOKS } from './books';
+import { bookOf, BOOKS, referenceName } from './books';
 import { hasVerseFrom } from './lastVerse';
 import type { BookIndex } from './chapter';
 
@@ -38,7 +38,7 @@ export function parseGoal(text: string, index: BookIndex): Goal | undefined {
 
 const place = (goal: Goal, name: string): string => {
   if (goal.chapter === undefined) return name;
-  return goal.verse === undefined ? `${name} ${goal.chapter}` : `${name} ${goal.chapter}:${goal.verse}`;
+  return goal.verse === undefined ? `${name} ${goal.chapter}` : `${referenceName(name)} ${goal.chapter}:${goal.verse}`;
 };
 
 /** The canonical text of a goal, '1 John 1:1': what is saved, and what parseGoal reads back to the same goal. */

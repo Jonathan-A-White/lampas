@@ -2,6 +2,7 @@
 // the strip's marks: an event's title, date and length, its verses as chips and its people; a life's years and the events the person takes part in; a busy place on the ruler as a list.
 // EventCard.tsx draws it; the strip (strip.ts) hands it the marks. 'about' wherever the data gives a year and no day (words.ts whenOf); a single day has no length.
 import { tOf } from './axis';
+import { referenceName } from '../data/books';
 import type { EventMark, Mark, PersonMark } from './marks';
 import type { VerseRange } from './types';
 import { lifeWords, whenOf } from './words';
@@ -33,7 +34,7 @@ export function refsOf(name: string, ranges: readonly VerseRange[]): VerseRef[] 
     while (j + 1 < ranges.length && ranges[j][1] === 1 && ranges[j + 1][1] === 1 && ranges[j + 1][0] === ranges[j][0] + 1) j++;
     const [chapter, from, to] = ranges[i];
     if (j > i) refs.push({ label: `${name} ${chapter}–${ranges[j][0]}`, chapter, verse: 1, last: ranges[j][0] });
-    else refs.push({ label: `${name} ${chapter}:${from}${to > from ? `–${to}` : ''}`, chapter, verse: from, last: chapter });
+    else refs.push({ label: `${referenceName(name)} ${chapter}:${from}${to > from ? `–${to}` : ''}`, chapter, verse: from, last: chapter });
     i = j;
   }
   return refs;

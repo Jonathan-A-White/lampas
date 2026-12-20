@@ -11,7 +11,7 @@
 // The search takes a reference as well as a name (mw-5r3p30.622, src/nav/parseReference.ts readPlace, the one reader of a typed place): 'John 18:36' (Enter, or the Go to row)
 // opens John 18 in the Reader with verse 36 brought to the top of the reading area (mw-5r3p30.678, not its Verse view), 'Ps 23' opens Psalms 23, 'John 99' says 'John has 21 chapters'; a book's name alone still filters the list.
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { bookOf, isHebrewBook } from './data/books';
+import { bookOf, isHebrewBook, referenceName } from './data/books';
 import { booksInOrder, seamLabel, seamsOfBook, tanakhPartOf, type OtOrder, type Seam } from './data/canonOrder';
 import type { PlanChapter } from './data/plans';
 import { type BookIndex, forgetCanonIndex, loadIndex } from './data/chapter';
@@ -254,7 +254,7 @@ export function ChapterPicker({
     const named = bookOf(place.book)?.name ?? place.book;
     // the place as he typed it: in the Hebrew numbers the Go to row says them, though it opens Lampas's verse
     const as = place.hebrew ?? place;
-    return `${named} ${as.chapter}${as.verse === undefined ? '' : `:${as.verse}`}`;
+    return as.verse === undefined ? `${named} ${as.chapter}` : `${referenceName(named)} ${as.chapter}:${as.verse}`;
   };
 
   return (

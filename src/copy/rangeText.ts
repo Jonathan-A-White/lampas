@@ -3,7 +3,7 @@
 // format When you copy gives (src/copy/format.ts copyRange). Nothing here draws; src/TutorLinks.tsx holds the chip.
 import { loadChapter, type Chapter } from '../data/chapter';
 import { BOOK_INDEX } from '../data/bookIndex';
-import { bookOf, otBookOf } from '../data/books';
+import { bookOf, otBookOf, referenceName } from '../data/books';
 import { getActiveSet, getVariantsLastOn } from '../data/repositories';
 import { parseCanonReference } from '../nav/links';
 import { readerVariants } from '../reader/variants';
@@ -69,7 +69,7 @@ export function parseCopyRange(reference: string): CopyRange | null {
   if (chapters === undefined || chapter < 1 || toChapter > chapters) return null;
   const bookName = bookOf(book)?.name ?? book;
   const label = verse === undefined ? (toChapter === chapter ? `${chapter}` : `${chapter}-${toChapter}`) : toChapter !== chapter ? `${chapter}:${verse}-${toChapter}:${to}` : to === verse ? `${chapter}:${verse}` : `${chapter}:${verse}-${to}`;
-  return { book, chapter, ...(verse === undefined ? {} : { verse }), toChapter, ...(to === undefined ? {} : { to }), name: `${bookName} ${label}` };
+  return { book, chapter, ...(verse === undefined ? {} : { verse }), toChapter, ...(to === undefined ? {} : { to }), name: `${verse === undefined ? bookName : referenceName(bookName)} ${label}` };
 }
 
 /** How the chapters are loaded and which view a chapter is read in; both are the Reader's by default (`loadChapter`, `readOf` reading the saved settings once). */
