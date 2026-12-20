@@ -124,13 +124,33 @@ const pagesOf = async (page: Page) => {
   return { at: Number(match[1]), of: Number(match[2]) };
 };
 
-/** Scrolls the dock as a user's scroll does (the scroll event follows): verse `n` to its top. */
-const scrollDock = (page: Page, n: number) =>
-  page.evaluate((verse) => {
-    const el = document.querySelector('[data-dock-body]')!;
-    const row = el.querySelector(`[data-dock-verse="${verse}"]`)!;
-    el.scrollTop += row.getBoundingClientRect().top - el.getBoundingClientRect().top;
-  }, n);
+/**
+ * Scrolls the dock as a user's scroll does (the scroll event follows): verse `n` to its top. One scroll is not a place on a loaded host: the fonts and the text arrive late and the rows above
+ * `n` change height, so the verse is put on top again at every look until two looks in a row find it there with nothing left to move (mw-fnvjof.17.344). A dock that cannot take the verse
+ * higher (its end) counts as there once the verse is in view.
+ */
+async function scrollDock(page: Page, n: number): Promise<void> {
+  const putOnTop = () =>
+    page.evaluate((verse) => {
+      const el = document.querySelector('[data-dock-body]')!;
+      const row = el.querySelector(`[data-dock-verse="${verse}"]`)!;
+      const gap = row.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+      if (Math.abs(gap) > 1) el.scrollTop += gap;
+      return { gap: Math.round(gap), held: Math.abs(gap) <= 1 || (atEnd && row.getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom + 1) };
+    }, n);
+  let steady = 0;
+  await expect
+    .poll(
+      async () => {
+        const { gap, held } = await putOnTop();
+        steady = held ? steady + 1 : 0;
+        return steady >= 2 ? 'on top and still' : `looked ${steady} times, the gap was ${gap}`;
+      },
+      { message: `dock verse ${n} is on top and the dock has stopped moving` },
+    )
+    .toBe('on top and still');
+}
 
 /** A tap with one finger at a share of the passage box's width, on text and not on a button (the right third turns forward, the left third back). */
 async function tapAt(page: Page, share: number) {
