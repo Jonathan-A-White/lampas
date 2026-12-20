@@ -3,11 +3,12 @@
 // ψηλαφήσῃ). They are pairs the aligner made by place (c 0.3 to 0.5, y 'align'), which the model pass does not re-choose; a `fix` row of the chapter's file under data/lxx/align (applyFixes) moves the Greek word to the
 // English that renders it. Here: the fixtures (what the oracle below flags, what the listing shows of a fix), and, when the pinned sources are on the disk (tests/support/lxx-real-data.ts), the real chapters: the pairs by place
 // a chapter's sidecar (data/lxx/align/<book>.expect.json, `placePairs`, npm run lxx:align-expect; mw-u2w5klk.349.73) says were read by hand are the ones the ship gives.
-import { readFileSync, rmSync, mkdtempSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, mkdtempSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, EnglishChunk, GreekWord, Verse } from '../../src/data/chapter';
+import { alignVerse, FUNCTION_ENGLISH, lettersOf, settleLords } from '../../scripts/lxx/align';
 import { checkPlacePairs, expectBooks, measureShipped, placePairs, readExpect } from '../../scripts/lxx/align-expect';
 import { FUNCTION_REACH, GLOSS_REACH, placeKeys, suspectCountLine, suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
 import { OLD_TESTAMENT } from '../../scripts/lxx/report';
@@ -204,6 +205,79 @@ const TAPS: Array<[number, number, string, string, string[]]> = [
   [27, 12, 'Peradventure', 'Peradventure', ['μή', 'ποτε']],
 ];
 
+// The fold mw-u2w5klk.349.263 (of .94, .95 and .206; .113 is not in it, see the story's closing comment): the aligner gave 'God' a κύριος word while a θεός word of the verse had no English, left a 'Lord' with no Greek though its verse had a κύριος word,
+// and the `gloss` reach flagged a run of correct pairs after a long supplied lead. Fixtures here; the real chapters are read in the describe further down.
+describe("'God' belongs to θεός before κύριος, a 'Lord' may share a κύριος word with a 'God', and the reach is measured by the pair's neighbours (mw-u2w5klk.349.94, .95, .206)", () => {
+  const GLOSS: Readonly<Record<string, string>> = { κύριος: 'lord, God', θεός: 'God', φυτεύω: 'to plant', παράδεισος: 'garden', λέγω: 'to say', θύω: 'to sacrifice' };
+  const gloss = (lemma: string): string => GLOSS[lemma] ?? '';
+  const verseOf = (text: string, g: GreekWord[]): Verse => ({ n: 1, g, e: [{ t: text, g: [] }] });
+  const heldBy = (verse: Verse, english: string): number[] => verse.e.find((c) => c.t === english)?.g ?? [];
+
+  it("Genesis 2:8: 'God' takes θεός, not the nearer Κύριος whose gloss also says God ('And the Lord God planted' is 'And God planted' in Brenton)", () => {
+    const g = [greek('Καὶ', 'καί', 'CONJ'), greek('ἐφύτευσεν', 'φυτεύω', 'V-AAI-3S'), greek('Κύριος', 'κύριος', 'N-NSM'), greek('ὁ', 'ὁ', 'T-NSM'), greek('θεὸς', 'θεός', 'N-NSM'), greek('παράδεισον', 'παράδεισος', 'N-ASM')];
+    const out = alignVerse(verseOf('And God planted a garden', g), gloss).verse;
+    expect(heldBy(out, 'God').map((k) => g[k].t)).toEqual(['θεὸς']);
+  });
+
+  it("Exodus 8:26: 'Lord' takes Κυρίῳ and 'God' takes θεῷ, however the words stand", () => {
+    const g = [greek('θύσομεν', 'θύω', 'V-FAI-1P'), greek('Κυρίῳ', 'κύριος', 'N-DSM'), greek('τῷ', 'ὁ', 'T-DSM'), greek('θεῷ', 'θεός', 'N-DSM')];
+    const out = alignVerse(verseOf('we shall sacrifice to the Lord our God', g), gloss).verse;
+    expect(heldBy(out, 'Lord').map((k) => g[k].t)).toEqual(['Κυρίῳ']);
+    expect(heldBy(out, 'God').map((k) => g[k].t)).toEqual(['θεῷ']);
+  });
+
+  it("keeps 'God' on a κύριος word when the verse has no θεός word at all (Genesis 4:13 'the Lord God' for τὸν κύριον)", () => {
+    const g = [greek('εἶπεν', 'λέγω', 'V-AAI-3S'), greek('κύριον', 'κύριος', 'N-ASM')];
+    const out = alignVerse(verseOf('said the Lord God', g), gloss).verse;
+    expect(heldBy(out, 'God').map((k) => g[k].t)).toEqual(['κύριον']);
+  });
+
+  it("keeps 'God' on a κύριος word when the English has more 'God' than the verse has θεός words", () => {
+    const g = [greek('Κύριος', 'κύριος', 'N-NSM'), greek('ὁ', 'ὁ', 'T-NSM'), greek('θεὸς', 'θεός', 'N-NSM')];
+    const out = alignVerse(verseOf('God, the God', g), gloss).verse;
+    expect(out.e.filter((c) => c.t.startsWith('God')).map((c) => c.g.length)).toEqual([1, 1]);
+  });
+
+  // Genesis 4:13 and 30:30: the Greek has one κύριος word and Brenton two English words for it ('the Lord God'); the aligner gave it to 'God' and the model left 'Lord' with no Greek word. settleLords lets the 'Lord' hold it too.
+  const lordGod = (): Verse => ({
+    n: 13,
+    g: [greek('εἶπεν', 'λέγω', 'V-AAI-3S'), greek('κύριον', 'κύριος', 'N-ASM')].map((w, i) => ({ ...w, e: i === 0 ? 0 : 2 })),
+    e: [{ t: 'said', g: [0], c: 0.85, y: 'align' }, { t: 'the Lord', g: [], c: 0.8, y: 'model' }, { t: 'God,', g: [1], c: 0.85, y: 'align' }],
+  });
+
+  it("settleLords gives a 'Lord' with no Greek the κύριος word a neighbouring 'God' holds, when the verse has no free κύριος word, and the 'God' keeps it", () => {
+    const out = settleLords(lordGod());
+    expect(out.e.map((c) => c.g)).toEqual([[0], [1], [1]]);
+    expect(out.g[1].e).toBe(2);
+    expect(out.g[0].e).toBe(0);
+  });
+
+  it("settleLords leaves the verse alone where the Lord already has its Greek, and where a κύριος word is free it is that word that is given", () => {
+    const held = lordGod();
+    held.e[1] = { ...held.e[1], g: [1] };
+    expect(settleLords(held)).toBe(held);
+    const free = lordGod();
+    free.g.push({ ...greek('Κύριε', 'κύριος', 'N-VSM') });
+    expect(settleLords(free).e.map((c) => c.g)).toEqual([[0], [2], [1]]);
+  });
+
+  // The reach (mw-u2w5klk.349.206): 'and' of Genesis 37:32 stands 11 words from the place the Greek's words spread evenly over the English would give it, because a long supplied lead pushes the English on; it is where its neighbours put it.
+  const filler = (n: number): EnglishChunk => ({ t: Array.from({ length: n }, (_, i) => `w${i}`).join(' '), g: [], y: 'align?' });
+  const LEX: Lexicon = { καί: { g: 'and', d: '' }, λέγω: { g: 'to say', d: '' }, οὐ: { g: 'not', d: '' } };
+  const reachChapter = (e: EnglishChunk[]): Chapter =>
+    ({ book: 'Genesis', code: 'gen', chapter: 37, lang: 'grc', translation: 'LXX2012', edition: 'swete', lex: {}, parse: {}, verses: [{ n: 32, g: [greek('καὶ', 'καί', 'CONJ'), greek('εἶπεν', 'λέγω', 'V-AAI-3S'), greek('οὔ', 'οὐ', 'PRT')], e }] }) as unknown as Chapter;
+
+  it("a run of correct pairs after a long supplied lead is not flagged: the reach is measured from the place the neighbours' Greek words put it", () => {
+    const e: EnglishChunk[] = [filler(12), { t: 'and', g: [0], c: 0.7, y: 'align' }, { t: 'said', g: [1], c: 0.85, y: 'align' }, { t: 'no.', g: [2], c: 0.7, y: 'align' }];
+    expect(suspectPairs(reachChapter(e), LEX).map((x) => `${x.kind}:${x.text}`)).toEqual([]);
+  });
+
+  it("still flags a pair far from where its neighbours put it ('and', the first Greek word, twenty words after the verb that follows it)", () => {
+    const e: EnglishChunk[] = [{ t: 'said', g: [1], c: 0.85, y: 'align' }, filler(20), { t: 'and', g: [0], c: 0.7, y: 'align' }, { t: 'no.', g: [2], c: 0.7, y: 'align' }];
+    expect(suspectPairs(reachChapter(e), LEX).map((x) => `${x.kind}:${x.text}`)).toContain('gloss:and');
+  });
+});
+
 // The sidecar names the pairs by place of every chapter of Genesis, 1 to 50 (stories mw-u2w5klk.349.91 for 12 to 23, .349.245 for 1 to 11 and 37 to 50): a chapter with no `placePairs` is one the real-data test below does not hold.
 // This one needs no sources, so a chapter that loses its list fails in every gate; each pair is marked 'read'.
 describe('the sidecar of Genesis names the pairs by place of chapters 1 to 50 as read', () => {
@@ -217,11 +291,12 @@ describe('the sidecar of Genesis names the pairs by place of chapters 1 to 50 as
 
 // The examples of the six members of mw-u2w5klk.854 (.54, .101, .102, .112, .113, .136), each `[book, chapter, verse, English, Greek position, the kind it is marked as]`, as the aligner leaves the real chapter (no model pass, no fix row).
 // Which cause marked each is in the closing comment of the story: all but four were marked by the three kinds of mw-u2w5klk.349.74 once it landed; the four (Exodus 14:9 'horsemen,' and 'host', Joshua 4:5 'from' for 'thence', 6:10 'out,' for 'Cry') are the owner and the phrase kinds.
+// Exodus 8:26 'Lord' on ῥῆμα (by place, c 0.4) is not in the aligner's chapter any more either: 'God' no longer takes Κυρίῳ (mw-u2w5klk.349.94), so 'Lord' does, and the fixture above holds its shape.
 // Joshua 8:18 'hands' on χεῖρα of the next clause is not in the aligner's chapter any more (its 'hand' and 'hands;' sit on their own χείρ): the fixture above holds its shape.
 const MEMBERS: Array<[string, number, number, string, number, string]> = [
   ['gen', 29, 6, 'he', 16, 'function'], ['gen', 29, 6, 'them,', 31, 'function'], ['gen', 29, 6, 'they', 23, 'function'],
   ['gen', 24, 14, 'she', 36, 'function'], ['gen', 24, 14, 'you', 22, 'function'],
-  ['exo', 8, 22, 'I', 13, 'function'], ['exo', 14, 9, 'horsemen,', 16, 'owner'], ['exo', 14, 9, 'host', 32, 'owner'], ['exo', 8, 26, 'Lord', 8, 'place'],
+  ['exo', 8, 22, 'I', 13, 'function'], ['exo', 14, 9, 'horsemen,', 16, 'owner'], ['exo', 14, 9, 'host', 32, 'owner'],
   ['jos', 3, 16, 'heap', 11, 'place'], ['jos', 4, 5, 'from', 14, 'phrase'], ['jos', 6, 10, 'out,', 7, 'phrase'],
   ['num', 1, 51, 'Levites', 5, 'place'], ['num', 2, 9, 'forces.', 18, 'place'], ['num', 3, 15, 'upwards.', 17, 'place'],
   ['isa', 8, 8, 'camp', 20, 'place'], ['isa', 6, 11, 'deserted', 26, 'gloss'],
@@ -275,6 +350,39 @@ describe.skipIf(!real.run)('the real chapters with the model pass and the fix ro
     const verse = chapters.get(n)!.verses.find((x) => x.n === v)!;
     return { chunk: verse.e.find((c) => c.t.split(/\s+/).includes(w))!, verse };
   };
+
+  // mw-u2w5klk.349.94: no chunk of 'God' alone sits on a κύριος word while a θεός word of its verse has no English, in any book the ship ships (the model pass's own rows included)
+  it("gives no 'God' chunk a κύριος word while a θεός word of its verse has no English, in any shipped chapter of the Old Testament", async () => {
+    const dir = (await sharedShip('model')).dir;
+    const found: string[] = [];
+    for (const book of readdirSync(dir)) {
+      if (!/^[0-9a-z]+$/.test(book) || !statSync(join(dir, book)).isDirectory()) continue;
+      for (const file of readdirSync(join(dir, book)).filter((f) => /^\d+\.json$/.test(f))) {
+        const chapter = JSON.parse(readFileSync(join(dir, book, file), 'utf8')) as Chapter;
+        for (const verse of chapter.verses) {
+          const held = new Set(verse.e.flatMap((c) => c.g));
+          const freeTheos = verse.g.some((w, k) => w.l.normalize('NFC') === 'θεός' && !held.has(k));
+          if (!freeTheos) continue;
+          for (const c of verse.e) {
+            const words = c.t.split(/\s+/).map(lettersOf).filter(Boolean);
+            if (c.g.length === 1 && verse.g[c.g[0]].l.normalize('NFC') === 'κύριος' && words.includes('god') && words.every((w) => w === 'god' || FUNCTION_ENGLISH.has(w))) found.push(`${book} ${chapter.chapter}:${verse.n} '${c.t}'`);
+          }
+        }
+      }
+    }
+    expect(found).toEqual([]);
+  }, 10 * HOOK_TIMEOUT_MS);
+
+  // mw-u2w5klk.349.206: Genesis 37:32 listed ten correct pairs as `gloss` pairs (`and` to `no.`, 11 to 24 words from their place); it lists at most 3 now
+  it('lists at most 3 gloss pairs for Genesis 37:32, as lxx:align-choose --list --book gen --chapter 37 reads the aligner', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lampas-lxx-reach-'));
+    dirs.push(dir);
+    await runShip(['--out', dir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => code === 'Gen'), log: () => undefined });
+    const lexicon = JSON.parse(readFileSync(join(dir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
+    const chapter = JSON.parse(readFileSync(join(dir, 'gen', '37.json'), 'utf8')) as Chapter;
+    const glossPairs = suspectPairs(chapter, lexicon).filter((x) => x.verse === 32 && x.kind === 'gloss');
+    expect(glossPairs.length, glossPairs.map((x) => x.key).join('; ')).toBeLessThanOrEqual(3);
+  }, 10 * HOOK_TIMEOUT_MS);
 
   // The aligner's chunks with c below 0.6 whose Greek word the English does not render, of each chapter whose sidecar names its pairs by place (`placePairs`): the pairs a Builder read against the verse and the lexicon, the rest
   // fixed with a `fix` row. A pair nobody has read fails, and so does a name no chunk has any more, in one line that names the command (scripts/lxx/align-expect.ts checkPlacePairs).

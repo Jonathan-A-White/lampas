@@ -322,7 +322,15 @@ export function alignVerse(verse: Verse, gloss: (lemma: string) => string): { ve
   const n = verse.g.length;
   const m = tokens.length;
   const kinds = verse.g.map(kindOf);
-  const stems = verse.g.map((w, i) => (kinds[i] === 'article' || kinds[i] === 'name' ? [] : glossStems(gloss(w.l))));
+  // the lexicon's gloss of κύριος is 'lord, God', so 'God' paired to a κύριος word as readily as to θεός, and the place bonus took the nearer (mw-u2w5klk.349.94): 'God' is θεός's own word first, so a κύριος word
+  // does not say it where the verse has a θεός word for each 'God' of its English
+  const theos = verse.g.filter((w) => normal(w) === 'θεός').length;
+  const gods = tokens.filter((t) => t.letters === 'god').length;
+  const stems = verse.g.map((w, i) => {
+    if (kinds[i] === 'article' || kinds[i] === 'name') return [];
+    const own = glossStems(gloss(w.l));
+    return normal(w) === 'κύριος' && theos >= gods ? own.filter((stem) => stem !== 'god') : own;
+  });
   const place = (i: number, j: number): number => Math.abs((n > 1 ? i / (n - 1) : 0) - (m > 1 ? j / (m - 1) : 0));
   // a pair near the same place in both verses is a little heavier: of two 'and's the one in the same part of the verse is the one
   const weight = (i: number, j: number): number => {
@@ -576,6 +584,7 @@ const godChunk = (chunk: EnglishChunk): boolean => {
  *   - a chunk of 'God' that holds a κύριος word moves to a θεός word that has no English, when the verse has more English for κύριος than κύριος words free;
  *   - then each chunk of 'Lord', 'lord' or 'master' (alone, or with little words) that has no Greek word or holds one κύριος word takes a κύριος word: a lower-case English word the lower-case Greek one (κύριον, κυρίου),
  *     a capital the capital one (Κύριος, Κύριε), each in the order of the verse; what is left takes what is left, in order. The verse that has more English than Greek for it is left as it was.
+ *   - a verse with no κύριος word free for an English 'Lord' (Genesis 4:13 and 30:30, 'the Lord God' for one κύριος word) lets it take the word a neighbouring 'God' holds, and the 'God' keeps it (mw-u2w5klk.349.95).
  * A chunk keeps its `c` and `y`; a Greek word with no English any more has no `e`.
  */
 export function settleLords(verse: Verse): Verse {
@@ -606,18 +615,22 @@ export function settleLords(verse: Verse): Verse {
     moves.set(god, freeTheos.shift()!);
     slots = [...slots, k].sort((a, b) => a - b);
   }
-  if (items.length > slots.length) return verse;
+  // a verse with no κύριος word free for each English 'Lord' (Genesis 4:13 and 30:30, 'the Lord God' for τὸν κύριον: one Greek word, two English words, mw-u2w5klk.349.95): the 'Lord' shares the word a 'God' chunk holds, and the 'God' keeps it
+  const borrow = items.length > slots.length ? gods.filter((god) => !moves.has(god)).map((god) => verse.e[god].g[0]).sort((a, b) => a - b) : [];
+  if (items.length > slots.length + borrow.length) return verse;
 
   const given = new Map<number, number>(); // an item's chunk -> its κύριος word
   const left = [...slots];
-  const take = (item: Item, same: (k: number) => boolean): void => {
-    const at = left.findIndex(same);
+  const take = (item: Item, same: (k: number) => boolean, from: number[] = left): void => {
+    const at = from.findIndex(same);
     if (at < 0) return;
-    given.set(item.chunk, left[at]);
-    left.splice(at, 1);
+    given.set(item.chunk, from[at]);
+    from.splice(at, 1);
   };
   for (const item of items) take(item, (k) => capitalGreek(verse.g[k]) === item.capital);
   for (const item of items) if (!given.has(item.chunk)) take(item, () => true);
+  for (const item of items) if (!given.has(item.chunk)) take(item, (k) => capitalGreek(verse.g[k]) === item.capital, borrow);
+  for (const item of items) if (!given.has(item.chunk)) take(item, () => true, borrow);
 
   const e = verse.e.map((chunk, i): EnglishChunk => {
     if (given.has(i)) return { ...chunk, g: [given.get(i)!] };

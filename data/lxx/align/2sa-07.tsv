@@ -208,12 +208,11 @@ ref	run	text	g	mark	confidence
 2sa.7:24	5	become	-		0.80
 2sa.7:25	1	O	-		0.80
 2sa.7:25	2	the	-		0.80
-2sa.7:25	3	Lord	-		0.80
-2sa.7:25	4	of	22		0.80
-2sa.7:25	5	confirm the word for ever	4,15,16,17,18		0.80
-2sa.7:25	6	you have	-		0.80
-2sa.7:25	7	servant	8,9		0.80
-2sa.7:25	8	you have	-		0.80
+2sa.7:25	3	of	22		0.80
+2sa.7:25	4	confirm the word for ever	4,15,16,17,18		0.80
+2sa.7:25	5	you have	-		0.80
+2sa.7:25	6	servant	8,9		0.80
+2sa.7:25	7	you have	-		0.80
 2sa.7:26	1	Let	-		0.80
 2sa.7:26	2	be	-		0.80
 2sa.7:26	3	for	4		0.80

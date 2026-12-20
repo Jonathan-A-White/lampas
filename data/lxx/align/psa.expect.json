@@ -50,12 +50,11 @@
     },
     "7": {
       "gaps": 0,
-      "model": 11,
+      "model": 10,
       "leftovers": [
         ["7:3:enemy", "added-2-36"],
         ["7:5:good", "added-2-36"],
         ["7:5:means", "added-2-36"],
-        ["7:7:lord", "added-2-36"],
         ["7:8:cause", "added-2-36"],
         ["7:11:coming", "added-2-36"],
         ["7:13:furbish", "added-2-36"],

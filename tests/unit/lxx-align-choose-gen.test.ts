@@ -586,9 +586,9 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
   });
 
   // The oracle that found them: an English content word of a chunk with no Greek word that the lexicon's entry of a Greek word on the chunk next to it says, and that chunk's own English does not. After the fix rows the
-  // five that are left were read against their verses and are English Brenton adds: the 'same' of 24:15, the 'continually' of 28:15, the 'God' of 30:30's 'the Lord God', the 'thing, to' of 34:14 and the 'name' of 35:10's
-  // 'and he called his name Israel.' (the Hebrew's; Swete's Greek has only 'your name').
-  it('leaves no English word of Genesis 24 to 36 without Greek beside the chunk of the Greek word whose entry says it, but the five named', () => {
+  // four that are left were read against their verses and are English Brenton adds: the 'same' of 24:15, the 'continually' of 28:15, the 'thing, to' of 34:14 and the 'name' of 35:10's
+  // 'and he called his name Israel.' (the Hebrew's; Swete's Greek has only 'your name'). The 'God' of 30:30's 'the Lord God' was one too until the aligner let a 'Lord' share its κύριος word with its 'God'.
+  it('leaves no English word of Genesis 24 to 36 without Greek beside the chunk of the Greek word whose entry says it, but the four named', () => {
     const lexicon = JSON.parse(readFileSync(join(shippedDir, 'lexicon-grc-lxx.json'), 'utf8')) as Record<string, { g?: string; d?: string }>;
     const stems = (text: string): Set<string> => new Set(text.split(/[^\p{L}]+/u).map(lettersOf).filter((x) => x.length > 1).map(stemOf));
     const found: string[] = [];
@@ -618,7 +618,6 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(found).toEqual([
       '24:15 the same the brother',
       '28:15 you continually',
-      '30:30 the Lord God',
       '34:14 thing, to give',
       '35:10 your name; and he called his name Israel.',
     ]);
