@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.677
+_2026-12-20_
+- Fixed: one psalm's verse is now named "Psalm 23:5", not "Psalms 23:5", in the place the reader keeps, the tutor's verse links and the new-words sheet.
+
 ## 0.7.670
 _2026-12-18_
 - Fixed: When you stop a passage reading in the Psalms, the Resume button now names the verse 'Psalm', not 'Psalms'.

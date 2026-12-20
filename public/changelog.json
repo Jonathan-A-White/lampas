@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.677",
+    "date": "2026-12-20",
+    "story": "mw-fnvjof.17.496",
+    "kind": "fixed",
+    "text": "one psalm's verse is now named \"Psalm 23:5\", not \"Psalms 23:5\", in the place the reader keeps, the tutor's verse links and the new-words sheet."
+  },
+  {
     "version": "0.7.670",
     "date": "2026-12-18",
     "story": "mw-fnvjof.17.483",
