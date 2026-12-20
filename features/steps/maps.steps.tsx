@@ -202,10 +202,14 @@ describeFeature(feature, ({ Scenario }) => {
   };
   /** The sheet's h3 headings: the parts of a verse's sheet ('For this verse', 'In this chapter'), or the groups of a chapter's. */
   const sheetParts = async () => [...(await sheetEl()).querySelectorAll('h3')].map((h) => squash(h.textContent));
+  // The parts and groups are drawn when the maps of the place have answered, which can be late: a step that reads them waits for what it expects, never looks once (mw-fnvjof.17.508).
   const partHolds = async (title: string) => {
-    const part = (await sheetEl()).querySelector<HTMLElement>('[data-maps-part="verse"]');
-    expect(squash(part?.querySelector('h3')?.textContent)).toBe(title);
-    return [...(part as HTMLElement).querySelectorAll<HTMLElement>('[data-map-row]')].map((r) =>
+    const part = await waitFor(async () => {
+      const found = (await sheetEl()).querySelector<HTMLElement>('[data-maps-part="verse"]');
+      expect(squash(found?.querySelector('h3')?.textContent)).toBe(title);
+      return found as HTMLElement;
+    });
+    return [...part.querySelectorAll<HTMLElement>('[data-map-row]')].map((r) =>
       squash([r.querySelector('[data-map-title]')?.textContent, [r.querySelector('[data-map-period]')?.textContent, r.querySelector('[data-map-matched]')?.textContent].filter(Boolean).join(' · ')].filter(Boolean).join(', ')),
     );
   };
@@ -217,9 +221,9 @@ describeFeature(feature, ({ Scenario }) => {
   const holdsOne = (_: unknown, name: string, a: string) => holds(name, [a]);
   const holdsTwo = (_: unknown, name: string, a: string, b: string) => holds(name, [a, b]);
   const noPart = async () => {
-    const box = await sheetEl();
-    expect(box.querySelector('[data-maps-part]')).toBeNull();
-    expect([...box.querySelectorAll('h3')].map((h) => squash(h.textContent))).toEqual(['Events', 'Regions', 'Videos']);
+    // the groups' headings are the sign that the maps are drawn: only after them is 'no part' a finding and not an empty sheet
+    await waitFor(async () => expect(await sheetParts()).toEqual(['Events', 'Regions', 'Videos']));
+    expect((await sheetEl()).querySelector('[data-maps-part]')).toBeNull();
   };
   const groupsRead = async (_: unknown, names: string) => {
     // the sheet's groups come when the maps are read: wait for them, as a loaded host answers late
@@ -308,10 +312,7 @@ describeFeature(feature, ({ Scenario }) => {
     When('he taps verse {int}', tapVerse);
     And('he taps {string}', tapDoor);
     Then('the sheet is headed {string}', headed);
-    And('the groups read {string}', async (_, names: string) => {
-      const groups = within(await sheetEl()).getAllByRole('group');
-      expect(groups.map((g) => g.getAttribute('aria-label'))).toEqual(names.split(', '));
-    });
+    And('the groups read {string}', groupsRead);
     And('{string} holds {string} and {string}', async (_, group: string, a: string, b: string) => {
       expect(rowsOf(await groupEl(group))).toEqual([a, b]);
     });
@@ -332,7 +333,7 @@ describeFeature(feature, ({ Scenario }) => {
     When('he taps {string}', tapDoor);
     Then('the sheet is headed {string}', headed);
     And('the sheet opens with {string} and then {string}', async (_, first: string, then: string) => {
-      expect(await sheetParts()).toEqual([first, then]);
+      await waitFor(async () => expect(await sheetParts()).toEqual([first, then]));
     });
     And('the part {string} holds {string} and {string}', holdsTwo);
     And('the groups read {string}', groupsRead);
@@ -346,7 +347,7 @@ describeFeature(feature, ({ Scenario }) => {
     And('he taps {string}', tapDoor);
     Then('the sheet is headed {string}', headed);
     And('the sheet opens with {string} and then nothing', async (_, first: string) => {
-      expect(await sheetParts()).toEqual([first]);
+      await waitFor(async () => expect(await sheetParts()).toEqual([first]));
     });
     And('the part {string} holds {string}', holdsOne);
   });
