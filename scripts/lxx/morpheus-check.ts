@@ -1,4 +1,4 @@
-// scripts/lxx/morpheus-check.ts — npm run lxx:morpheus-check -- --known Jhn.1 Rom.8 | --coverage | --all | --prune
+// scripts/lxx/morpheus-check.ts — npm run lxx:morpheus-check -- --known Jhn.1 Rom.8 | --coverage | --all [book...] | --prune
 // What Morpheus's mapping does on real output (docs/lxx-derivation.md, 'Morpheus, the second method'; story mw-u2w5klk.14), measured with the image:
 //   --known <chapter>...  the known-answer check: each word of a New Testament chapter's NA28 text is asked of Morpheus, and TAGNT's lemma and parsing are looked for
 //                         among the readings the mapping covers (lemmas compared by their letters without accents, as 'The mapping' says: γίγνομαι and γίνομαι differ).
@@ -6,7 +6,9 @@
 //   --coverage            over the forms the sweep asked (the cache's, data/lxx/morpheus): forms asked, known, readings, mapped, and the readings left out by reason;
 //                         then the words that still have no candidate, by the reason their form's readings are left out.
 //   --prune               removes the cache directories (m<N>) no checkout of the host names by its MAPPING_VERSION (git worktree list);
-//   --all                 (story mw-u2w5klk.381) builds the Morpheus cache of every book that has none, or whose '# mapping N' line is not MAPPING_VERSION (data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv, the 39 books, story mw-u2w5klk.495: a cache is kept per mapping, so a build at another mapping rewrites no file the host's other checkouts read; a flat <book>.tsv of the old layout is moved into the directory of its own mapping first;
+//   --all [book...]       (story mw-u2w5klk.381) builds the Morpheus cache of every book that has none, or whose '# mapping N' line is not MAPPING_VERSION (data/lxx/morpheus/m<MAPPING_VERSION>/<book>.tsv; every book of Swete's file that has words, the 60: the 39 of the Old Testament and the 21 beside them, Wisdom, Sirach, the Maccabees, Tobit, Judith, 1 Enoch and the rest, story mw-u2w5klk.950;
+//                         `--all wis sir` builds only the books named, by Swete's codes in either case, and a code the file lacks is an error naming it with nothing built; a plain --all may also grow a cache of the 39, so name the books when the others must stay as they are;
+//                         story mw-u2w5klk.495: a cache is kept per mapping, so a build at another mapping rewrites no file the host's other checkouts read; a flat <book>.tsv of the old layout is moved into the directory of its own mapping first;
 //                         such a cache is asked again whole, status 'rebuilt', story mw-u2w5klk.437), resumably (a book's file is written as its forms are answered, and a book whose cache is current asks Morpheus nothing), and prints a line a book with the wall time, then how many books have a cache.
 //                         It writes only the caches. On the Laptop: sg docker -c 'npm run lxx:morpheus-check -- --all'; then `npm run lxx:pack -- --out <archive>` carries them to the other hosts.
 // Needs Docker and the image (morpheus.ts's dockerEngine); --coverage and --known write nothing. The pure parts are tested on a captured sample (tests/unit/lxx-morpheus.test.ts).
@@ -178,8 +180,16 @@ export interface BuiltBook {
   ms: number;
 }
 
+/** The codes of `codes` that Swete's file holds with words, in lower case; a code it does not hold is an error naming it (every such code, with the file's own), and nothing is built (story mw-u2w5klk.950). */
+export function namedBooks(input: DeriveInput, codes: readonly string[]): string[] {
+  const have = new Set([...splitBooks(input)].filter(([, tokens]) => tokens.words.length > 0).map(([code]) => code.toLowerCase()));
+  const lacking = [...new Set(codes.map((c) => c.toLowerCase()))].filter((c) => !have.has(c));
+  if (lacking.length > 0) throw new Error(`not a book of Swete's file: ${lacking.join(', ')} (its books: ${[...have].join(' ')}); nothing was built`);
+  return codes.map((c) => c.toLowerCase());
+}
+
 /**
- * The cache of each of `books` (Swete's codes in lower case; default the 39 of the Old Testament) made or completed under `outDir`/morpheus, in the order of Swete's file: the book is derived as
+ * The cache of each of `books` (Swete's codes in lower case; default every book of the file that has words, the 60 and not only the 39 of the Old Testament; a code the file lacks is an error) made or completed under `outDir`/morpheus, in the order of Swete's file: the book is derived as
  * `lxx:derive` does (the forms with no candidate, thin lone candidates, guesses and unattested words are asked), and only a form the cache lacks goes to Morpheus, so a second run asks nothing.
  * Nothing but the cache files is written.
  */
@@ -188,15 +198,15 @@ export function buildAll(
   outDir: string,
   engine: MorpheusEngine,
   log: (line: string) => void,
-  books: readonly string[] = OLD_TESTAMENT.map(([code]) => code.toLowerCase()),
+  books?: readonly string[],
   now: () => number = Date.now,
 ): BuiltBook[] {
-  const wanted = new Set(books.map((b) => b.toLowerCase()));
+  const wanted = books === undefined ? undefined : new Set(namedBooks(input, books));
   const trained = train(input);
   const rows: BuiltBook[] = [];
   const step = { engine, choicesDir: join(outDir, 'choices'), said: false };
   for (const [code, tokens] of splitBooks(input)) {
-    if (tokens.words.length === 0 || !wanted.has(code.toLowerCase())) continue;
+    if (tokens.words.length === 0 || (wanted && !wanted.has(code.toLowerCase()))) continue;
     const book = code.toLowerCase();
     const file = morpheusCacheFile(join(outDir, 'morpheus'), book);
     const text = existsSync(file) ? readFileSync(file, 'utf8') : undefined;
@@ -235,7 +245,7 @@ async function main(argv: readonly string[]): Promise<void> {
     // a flat file of the layout before the cache was kept by mapping goes into the directory of its own mapping (mw-u2w5klk.495)
     for (const line of migrateFlatCaches(join(OUT_DIR, 'morpheus'))) console.log(`moved ${line}`);
     console.log(`Morpheus cache of mapping ${MAPPING_VERSION}: ${join(OUT_DIR, 'morpheus', `m${MAPPING_VERSION}`)}`);
-    const rows = buildAll(input, OUT_DIR, engine, console.log);
+    const rows = buildAll(input, OUT_DIR, engine, console.log, argv.length > 1 ? namedBooks(input, argv.slice(1)) : undefined);
     for (const line of allLines(rows)) console.log(line);
     if (rows.some((r) => r.status === 'no cache')) process.exitCode = 1;
     return;
