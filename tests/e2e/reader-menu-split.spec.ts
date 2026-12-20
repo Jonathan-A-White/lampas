@@ -19,13 +19,19 @@ const menu = (page: Page) => page.getByRole('menu', { name: 'Menu' });
 const ticked = (page: Page) => page.locator('[data-split-text][aria-current="true"]');
 
 /** Opens a chapter with `settings` kept and the hand set (the hand also in the page's memory, as the floating ? reads it first). */
-async function openAt(page: Page, address: string, settings: Record<string, string> = {}, hand: 'left' | 'right' = 'right') {
+async function openAt(page: Page, address: string, settings: Record<string, string> = {}, hand: 'left' | 'right' = 'right', coldReload = false) {
   await openUnlocked(page);
   await page.goto('/');
   await expect(page.locator('[data-reader]')).toBeVisible();
   await page.evaluate((h) => window.localStorage.setItem('lampas.hand', h), hand);
   await keepSettings(page, { immersiveHint: 'off', hand, ...settings });
   await page.goto(`/#/?${address}`);
+  // coldReload: the reload finds the entry without its place in the trail (history.state.i), as a host does when the reload comes before the state the page just wrote has reached the browser:
+  // the app then opens cold on the address he typed, with the kept trail ending in the same chapter's own address (mw-fnvjof.17.499).
+  if (coldReload) {
+    await expect(page).toHaveURL(/view=english/); // the Reader has written its own view and weave, and kept that address in the trail
+    await page.evaluate((typed) => window.history.replaceState(null, '', typed), `/#/?${address}`);
+  }
   await page.reload();
   await expect(page.locator('[data-verse]').first()).toBeAttached();
   await untilStill(page, ['[data-reader]', '.place-box']);
@@ -84,6 +90,31 @@ test('Split closes the menu and opens Beside Isaiah 8; Back shows the Reader wit
   await page.goBack();
   await expect(page).not.toHaveURL(before);
 });
+
+// mw-fnvjof.17.499: failed whole runs and passed alone. The reload in openAt came before the page's state reached the browser, so the app opened cold on '#/?b=isa&c=8' with a kept trail ending in
+// '#/?b=isa&c=8&view=english&weave=off' and rebuilt its history with both: two entries of the same chapter, and the last Back below changed nothing he could see. coldReload makes that open every time.
+for (const lateTraversal of [false, true]) {
+  test(`one more Back after the menu, Split and a Back leaves the Reader when it was opened cold on its own address${lateTraversal ? ', and the page lands its history moves 500 ms late' : ''}`, async ({ page }) => {
+    if (lateTraversal) {
+      await page.addInitScript(() => {
+        const go = window.history.go.bind(window.history);
+        window.history.go = (delta?: number) => void window.setTimeout(() => go(delta), 500); // clock: the page's own, a slow traversal
+      });
+    }
+    await openAt(page, 'b=isa&c=8', {}, 'right', true);
+    const before = page.url();
+    await openMenu(page);
+    await menuRow(page, 'Split').click();
+    await expect(sheet(page, 'Isaiah 8')).toBeVisible();
+    await page.goBack();
+    await expect(sheet(page, 'Isaiah 8')).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await untilStill(page, ['[data-reader]']);
+    expect(page.url()).toBe(before);
+    await page.goBack();
+    await expect(page).not.toHaveURL(before);
+  });
+}
 
 test('with the timeline docked, Split shows the Timeline row ticked, and choosing it keeps the dock', async ({ page }) => {
   await openAt(page, 'b=isa&c=8', { readerSplit: 'on', splitTimeline: 'on' });

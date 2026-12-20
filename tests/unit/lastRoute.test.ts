@@ -3,6 +3,7 @@ import {
   KEPT_ADDRESSES,
   forgetTrail,
   isKeptHash,
+  previousAddress,
   readLastRoute,
   readScrolls,
   restoreLastRoute,
@@ -129,6 +130,41 @@ describe('opening the app', () => {
     window.history.replaceState(null, '', '/#/about');
     restoreLastRoute();
     expect(window.location.hash).toBe('#/about');
+  });
+
+  // mw-fnvjof.17.499: the reader writes view and weave into its own address, so the trail kept '#/?b=isa&c=8&view=english&weave=off' and a link or a reload before that write
+  // names '#/?b=isa&c=8': the same screen. It is not a second place to come back to: Back from it must leave the chapter, not land on the same one.
+  const back = () =>
+    new Promise<string>((resolve) => {
+      window.addEventListener('popstate', () => resolve(window.location.hash), { once: true });
+      window.history.back();
+    });
+  // leave the history where it was, as a later test counts its entries
+  const forward = () =>
+    new Promise<void>((resolve) => {
+      window.addEventListener('popstate', () => resolve(), { once: true });
+      window.history.forward();
+    });
+  const KEPT_ROM = '#/?b=rom&c=8&view=english&weave=off';
+  const KEPT_ISA = '#/?b=isa&c=8&view=english&weave=off';
+
+  it('an address naming the chapter the trail ended in, but not its view and weave, makes no second entry: Back leaves the chapter', async () => {
+    localStorage.setItem('lampas.trail', JSON.stringify([KEPT_ROM, KEPT_ISA]));
+    window.history.replaceState(null, '', '/#/?b=isa&c=8');
+    restoreLastRoute();
+    expect(window.location.hash).toBe('#/?b=isa&c=8');
+    expect(await back()).toBe(KEPT_ROM);
+    await forward();
+  });
+
+  it('a reload on that address, whose entry has its place in the trail, keeps the trail as long as the history', async () => {
+    localStorage.setItem('lampas.trail', JSON.stringify([KEPT_ROM, KEPT_ISA]));
+    window.history.replaceState({ i: 0 }, '', `/${KEPT_ROM}`);
+    window.history.pushState({ i: 1 }, '', '/#/?b=isa&c=8');
+    restoreLastRoute();
+    expect(previousAddress()).toBe(KEPT_ROM);
+    expect(await back()).toBe(KEPT_ROM);
+    await forward();
   });
 
   it('with nothing saved a bare open stays bare', () => {

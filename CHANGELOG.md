@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.678
+_2026-12-20_
+- Fixed: Opening a link to the chapter he was just reading no longer adds a second copy of that chapter to the Back trail, so Back leaves it at once.
+
 ## 0.7.677
 _2026-12-20_
 - Fixed: one psalm's verse is now named "Psalm 23:5", not "Psalms 23:5", in the place the reader keeps, the tutor's verse links and the new-words sheet.
