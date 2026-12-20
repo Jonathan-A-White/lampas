@@ -1,5 +1,5 @@
 // src/tutor/doorClear.ts — the one rule for where the floating ? stands while a sheet or a dock is open (mw-fnvjof.17.497, docs/tutor-doors.md). The ? is fixed at the Hand side's edge, 17 rem above the
-// phone's bar (src/index.css [data-floating-tutor]), and a sheet's or a dock's handle row (Close, Done, Split, Whole Bible, Link) or the timeline strip's Zoom buttons are drawn wherever the sheet or the dock
+// phone's bar (src/index.css), and a sheet's or a dock's handle row (Close, Done, Split, Whole Bible, Link) or the timeline strip's Zoom buttons are drawn wherever the sheet or the dock
 // is tall enough to put them: at some heights the ? stood over one and a tap on the button opened the tutor. Rather than every sheet and dock leaving the ? room by hand, the ? keeps clear of the buttons of
 // every row that matches KEEP_CLEAR: where its place meets one it stands just above that row, or just below it where there is no room above. A new sheet or dock needs nothing, as long as its handle row is a
 // `[data-testid$="-handle"]` or a `[data-dock-handle]`; a row of other buttons that stays put while the screen scrolls (the Zoom buttons) carries `data-door-clear`.
@@ -62,22 +62,21 @@ export function keepDoorClear(door: HTMLElement): void {
   door.style.bottom = `${window.innerHeight - top - height}px`;
 }
 
-/** While `shown`, keeps the floating ? clear of the handle rows and the marked buttons, as they open, move, slide in and close. */
-export function useDoorClear(shown: boolean): void {
+/** While `door` is drawn (null when the ? is not), keeps it clear of the handle rows and the marked buttons, as they open, move, slide in and close. */
+export function useDoorClear(door: HTMLElement | null): void {
   useEffect(() => {
-    if (!shown) return;
+    if (!door) return;
     let frame = 0;
     const settle = () => {
       frame = 0;
-      const door = document.querySelector<HTMLElement>('[data-floating-tutor]');
-      if (door) keepDoorClear(door);
+      keepDoorClear(door);
     };
     const soon = () => {
       if (frame === 0) frame = requestAnimationFrame(settle);
     };
     const watch = new MutationObserver((records) => {
       // the ? moving itself is no news
-      if (records.some((r) => !(r.target instanceof Element && r.target.hasAttribute('data-floating-tutor')))) soon();
+      if (records.some((r) => r.target !== door)) soon();
     });
     watch.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden', 'inert', 'aria-hidden', 'data-axis', 'data-dragging'] });
     window.addEventListener('resize', soon);
@@ -92,5 +91,5 @@ export function useDoorClear(shown: boolean): void {
       document.removeEventListener('transitionend', soon, true);
       if (frame !== 0) cancelAnimationFrame(frame);
     };
-  }, [shown]);
+  }, [door]);
 }

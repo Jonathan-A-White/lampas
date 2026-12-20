@@ -268,7 +268,12 @@ export function FloatingTutor() {
   const shown = licensed && anything && !talking;
   useDoorTwoFingerTap(shown);
   // the one rule for a sheet's or a dock's buttons: the ? stands clear of them (src/tutor/doorClear.ts)
-  useDoorClear(shown && !away);
+  const [door, setDoor] = useState<HTMLButtonElement | null>(null);
+  const mount = useCallback((button: HTMLButtonElement | null) => {
+    takeFocusBack(button);
+    setDoor(button);
+  }, []);
+  useDoorClear(door);
   if (!shown) return null;
   if (away) {
     return (
@@ -290,7 +295,7 @@ export function FloatingTutor() {
   return (
     <button
       type="button"
-      ref={takeFocusBack}
+      ref={mount}
       data-floating-tutor
       data-hand={hand}
       aria-label={FLOATING_TUTOR_LABEL}
