@@ -8,7 +8,7 @@
 // them, so Back walks them as if he never closed the app (and, past the oldest, lands on Home). Every history
 // entry carries its place in the trail (history.state.i); the trail is kept up to the entry he is on. Each address
 // also keeps its own scroll offsets (src/nav/scrollMemory.ts).
-import { pathOf, readerOf, routeOf, variantLessonOf, verseListOf } from './route';
+import { pathOf, readerOf, routeOf, sameScreenAddress, variantLessonOf, verseListOf } from './route';
 
 const ROUTE_KEY = 'lampas.lastRoute';
 const TRAIL_KEY = 'lampas.trail';
@@ -135,6 +135,17 @@ export function forgetTrail(): void {
   cursor = -1;
 }
 
+/**
+ * The trail with the address he opened at (`here`) as its newest place. The reader writes its own view, weave and verse into the address of the entry it is on (src/nav/readerAddress.ts), so
+ * the trail's last address and a link or a reload's can be one screen, the same chapter, differing in those alone: that is no second place to come back to, and a second entry for it would
+ * make the Back from it change nothing he can see (mw-fnvjof.17.499). The last address is then given up for the one he opened at.
+ */
+function endingAt(entries: string[], here: string): string[] {
+  const last = entries[entries.length - 1];
+  if (last === here) return entries;
+  return last !== undefined && sameScreenAddress(last, here) ? [...entries.slice(0, -1), here] : [...entries, here];
+}
+
 /** Home: the reader with nothing selected. What Back lands on past the oldest kept screen. */
 const HOME_HASH = '#/';
 
@@ -157,7 +168,7 @@ export function restoreLastRoute(): void {
   const state = entryState();
   if (named && typeof state?.i === 'number') {
     // A reload: the browser still has its entries around this one.
-    const kept = entries[entries.length - 1] === here ? entries : [...entries, here];
+    const kept = endingAt(entries, here);
     trail = kept;
     cursor = state.i;
     base = cursor - (kept.length - 1);
@@ -167,7 +178,7 @@ export function restoreLastRoute(): void {
   if (!named && entries.length === 0) return;
   if (named) {
     if (entries.length === 0) return;
-    if (entries[entries.length - 1] !== here) entries = [...entries, here];
+    entries = endingAt(entries, here);
   }
   // Past the oldest kept screen Back lands on Home.
   if (!isHome(entries[0])) entries = [HOME_HASH, ...entries];
