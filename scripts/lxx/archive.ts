@@ -171,8 +171,9 @@ async function main(argv: readonly string[]): Promise<number> {
     console.log('usage: npm run lxx:pack -- --out <archive.tar.gz>');
     return 1;
   }
-  const { OLD_TESTAMENT } = await import('./report');
-  return packSources(process.cwd(), out, console.log, OLD_TESTAMENT.map(([code]) => code.toLowerCase()));
+  // the books the warning asks about are every book of Swete's file that has words (the 60), the list `lxx:morpheus-check --all` builds from, not the Old Testament's 39
+  const [{ loadInput }, { booksOfFile }] = await Promise.all([import('./derive'), import('./morpheus-check')]);
+  return packSources(process.cwd(), out, console.log, booksOfFile(await loadInput()));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

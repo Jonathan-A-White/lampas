@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { MANIFEST, packSources } from '../../scripts/lxx/archive';
 import { LINKS, SOURCE_CHECKOUT, runLink } from '../../scripts/lxx/link';
+import { morpheusCacheFile } from '../../scripts/lxx/morpheus';
 import { sourcesGuard } from '../../scripts/lxx/sources';
 
 let root: string;
@@ -261,4 +262,36 @@ describe('a host without the sources (story mw-u2w5klk.381)', () => {
       expect(out, script).toContain('npm run lxx:link');
     }
   }, 60_000);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------- the pack's missing-cache warning (story mw-u2w5klk.951)
+
+describe('lxx:pack warns of a book with no Morpheus cache', () => {
+  it('names a book outside the 39 (wis) when Swete\'s file holds it and the cache lacks it, by the book list the command itself uses', async () => {
+    const fixtures = 'tests/fixtures/lxx';
+    const [gv, gw] = readFileSync(join(fixtures, 'swete-gen-1.csv'), 'utf8').split('\n\n');
+    const [pv, pw] = readFileSync(join(fixtures, 'swete-psa-22.csv'), 'utf8').split('\n\n');
+    // Genesis, and the Psalm 22 fixture under Wisdom's name: a book of Swete's file that is not one of the Old Testament's 39
+    const input = {
+      versification: [gv, ...pv.split('\n').slice(1).map((l) => l.replace('Psa.', 'Wis.'))].join('\n'),
+      words: [gw, ...pw.split('\n').slice(1)].join('\n'),
+      tagnt: [],
+      tbesg: '',
+    };
+    const { booksOfFile } = await import('../../scripts/lxx/morpheus-check');
+    const books = booksOfFile(input);
+    expect(books).toContain('wis');
+
+    const laptop = join(root, 'laptop');
+    for (const f of ['data/raw/lxx/words.csv', morpheusCacheFile('data/lxx/morpheus', 'gen')]) {
+      mkdirSync(join(laptop, f, '..'), { recursive: true });
+      writeFileSync(join(laptop, f), `contents of ${f}\n`);
+    }
+    const lines: string[] = [];
+    expect(packSources(laptop, join(root, 'out.tar.gz'), (l) => lines.push(l), books)).toBe(0);
+    const warning = lines.find((l) => l.startsWith('warning: no Morpheus cache'));
+    expect(warning).toBeDefined();
+    expect(warning).toContain('wis');
+    expect(warning).toContain('1 books (wis)');
+  });
 });
