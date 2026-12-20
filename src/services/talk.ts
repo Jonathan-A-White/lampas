@@ -2,6 +2,7 @@
 // the mill's bible-talk grind (grinds/bible-talk.json). The wire work is the tutor's (src/services/tutor.ts askGrind); this
 // file is the kind's own: the request with the last turns of the conversation, the answer's shape, and the fit to a grist.
 import { sourceLanguage, type Chapter, type SourceLanguage, type Verse } from '../data/chapter';
+import { referenceName } from '../data/books';
 import { unitId } from '../data/passage';
 import { wordHeart } from '../data/wordHeart';
 import { answerAsShown } from '../data/linkPromise';
@@ -584,7 +585,7 @@ export const quizMeQuestion = (reference: string): string => `Quiz me on ${refer
 const englishOf = verseEnglish;
 
 /** The title of the sheet and the reference in the request: 'Romans 8', 'Romans 8:28' or, for a passage, 'Romans 8:1-11'. */
-export const scopeTitle = (scope: Pick<TalkScope, 'title' | 'verse'>): string => (scope.verse ? `${scope.title}:${unitId(scope.verse)}` : scope.title);
+export const scopeTitle = (scope: Pick<TalkScope, 'title' | 'verse'>): string => (scope.verse ? `${referenceName(scope.title)}:${unitId(scope.verse)}` : scope.title);
 
 /** The key the conversation `scope` names is kept under (src/data/repositories/talks.ts talkRef). */
 export const scopeRef = (book: string, chapter: number, scope: Pick<TalkScope, 'verse' | 'quiz' | 'screen' | 'free' | 'kept'>): string =>
