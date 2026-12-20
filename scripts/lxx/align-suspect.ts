@@ -79,7 +79,7 @@ const placeOf = (verse: Pick<Verse, 'e'>, chunkIndex: number): number => verse.e
 /**
  * How many English words the chunk's middle is from where its neighbours put its Greek word (mw-u2w5klk.349.206). The Greek words either side of its own that some other chunk holds stand at places of the English:
  * the pair is where they say when it lies between them (in whichever order Brenton has them), else its reach is the words to the nearer; with a neighbour on one side only, the words it lies before or after it
- * wrongly; with none, the Greek words spread evenly over the English. The even spread alone flagged a run of correct pairs after a long supplied lead (Genesis 37:32: `and` to `no.`, 11 to 24 words from their place).
+ * wrongly, or on its right side the nearer of the neighbour and the even spread (Genesis 29:6's `they`, eleven words after its one neighbour, is still out of place); with none, the Greek words spread evenly over the English. The even spread alone flagged a run of correct pairs after a long supplied lead (Genesis 37:32: `and` to `no.`, 11 to 24 words from their place).
  */
 export function reachOf(verse: Pick<Verse, 'g' | 'e'>, chunkIndex: number): number {
   const chunk = verse.e[chunkIndex];
@@ -95,16 +95,13 @@ export function reachOf(verse: Pick<Verse, 'g' | 'e'>, chunkIndex: number): numb
   };
   const before = standing(-1);
   const after = standing(1);
-  if (before === undefined && after === undefined) {
-    const place = ((own + 0.5) / Math.max(verse.g.length, 1)) * totalOf(verse);
-    return Math.abs(at - place);
-  }
-  const low = Math.min(before ?? Infinity, after ?? Infinity);
-  const high = Math.max(before ?? -Infinity, after ?? -Infinity);
-  if (before !== undefined && after !== undefined) return at < low ? low - at : at > high ? at - high : 0;
-  // one neighbour only: the pair stands after a word before it in the Greek, or before a word after it
-  if (before !== undefined) return Math.max(0, before - at);
-  return Math.max(0, at - after!);
+  if (before !== undefined && after !== undefined) return Math.max(0, Math.min(before, after) - at, at - Math.max(before, after));
+  const spread = Math.abs(at - ((own + 0.5) / Math.max(verse.g.length, 1)) * totalOf(verse));
+  const only = before ?? after;
+  if (only === undefined) return spread;
+  // one neighbour only: a pair on the wrong side of it is out by that much; on the right side it is where the neighbour or the even spread puts it, whichever is nearer
+  const wrong = before !== undefined ? only - at : at - only;
+  return wrong > 0 ? wrong : Math.min(spread, Math.abs(at - only));
 }
 
 /** The English particles that end a phrase of a Greek word: 'cry out', 'from thence', 'went up', 'came to pass'. */
