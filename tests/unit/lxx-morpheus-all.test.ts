@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { DeriveInput } from '../../scripts/lxx/derive';
 import { MAPPING_VERSION, morpheusCacheFile, toBeta, type MorpheusEngine } from '../../scripts/lxx/morpheus';
-import { allLines, buildAll } from '../../scripts/lxx/morpheus-check';
+import { allLines, buildAll, namedBooks } from '../../scripts/lxx/morpheus-check';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const FIXTURES = 'tests/fixtures/lxx';
@@ -19,6 +19,17 @@ const input = (() => {
   const [vHead, ...vRows] = gv.split('\n');
   const [wHead, ...wRows] = gw.split('\n');
   return { versification: [vHead, ...vRows, ...pv.split('\n').slice(1)].join('\n'), words: [wHead, ...wRows, ...pw.split('\n').slice(1)].join('\n'), tagnt, tbesg } satisfies DeriveInput;
+})();
+
+// Genesis and a book outside the Old Testament's 39 (Wisdom: the Psalm 22 fixture under another book's name), as Swete's file holds the Apocrypha beside the 39
+const withWisdom = ((): DeriveInput => {
+  const [gv, gw] = readFileSync(join(FIXTURES, 'swete-gen-1.csv'), 'utf8').split('\n\n');
+  const [pv, pw] = readFileSync(join(FIXTURES, 'swete-psa-22.csv'), 'utf8').split('\n\n');
+  return {
+    ...input,
+    versification: [gv, ...pv.split('\n').slice(1).map((l) => l.replace('Psa.', 'Wis.'))].join('\n'),
+    words: [gw, ...pw.split('\n').slice(1)].join('\n'),
+  };
 })();
 
 const SAMPLE = new Map(
@@ -47,6 +58,26 @@ const tmp = (): string => {
 afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
 describe('lxx:morpheus-check --all', () => {
+  it('with no books named, builds the cache of every book of the file that has words, one outside the 39 too (mw-u2w5klk.824)', () => {
+    const out = tmp();
+    const rows = buildAll(withWisdom, out, engine(), () => {});
+    expect(rows.map((r) => r.book)).toEqual(['gen', 'wis']);
+    expect(existsSync(morpheusCacheFile(join(out, 'morpheus'), 'wis'))).toBe(true);
+  });
+
+  it('with books named after --all, builds only those; a code the file lacks is an error naming it and nothing is built', () => {
+    const out = tmp();
+    const rows = buildAll(withWisdom, out, engine(), () => {}, namedBooks(withWisdom, ['wis']));
+    expect(rows.map((r) => r.book)).toEqual(['wis']);
+    expect(existsSync(morpheusCacheFile(join(out, 'morpheus'), 'gen'))).toBe(false);
+    const second = tmp();
+    expect(() => namedBooks(withWisdom, ['wis', 'sir'])).toThrow(/sir/);
+    expect(() => buildAll(withWisdom, second, engine(), () => {}, namedBooks(withWisdom, ['gen', 'zzz']))).toThrow(/zzz/);
+    expect(existsSync(morpheusCacheFile(join(second, 'morpheus'), 'gen'))).toBe(false);
+    expect(() => buildAll(withWisdom, second, engine(), () => {}, ['gen', 'zzz'])).toThrow(/zzz/);
+    expect(existsSync(morpheusCacheFile(join(second, 'morpheus'), 'gen'))).toBe(false);
+  });
+
   it('builds the cache of every book that has none, with the wall time of each, and says so', () => {
     const out = tmp();
     let t = 0;
