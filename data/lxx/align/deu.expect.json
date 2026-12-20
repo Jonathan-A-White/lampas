@@ -61,7 +61,7 @@
     },
     "4": {
       "gaps": 0,
-      "model": 16,
+      "model": 17,
       "leftovers": [
         ["4:3:case", "added-deu-1-5"],
         ["4:10:happened", "added-deu-1-5"],
@@ -73,6 +73,7 @@
         ["4:23:things", "added-deu-1-5"],
         ["4:23:transgress", "added-deu-1-5"],
         ["4:26:witness", "added-deu-1-5"],
+        ["4:31:lord", "added-deu-1-5"],
         ["4:32:one", "added-deu-1-5"],
         ["4:32:other", "added-deu-1-5"],
         ["4:32:thing", "added-deu-1-5"],
