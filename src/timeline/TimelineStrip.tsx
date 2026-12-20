@@ -157,6 +157,7 @@ export function TimelineStrip({ book, chapter, chapterName, height, onStrip, onR
         role="group"
         aria-label="Zoom"
         data-nopan
+        data-door-clear
         style={{ top: rest?.spine ?? 0 }}
         className={`${rest ? 'flex' : 'hidden'} absolute right-0 bg-[linear-gradient(to_right,transparent,var(--lp-surface)_16px)] pl-4 transition-[top] duration-200 motion-reduce:transition-none`}
       >

@@ -45,7 +45,7 @@ export function AllLexiconsSheet({ word, hebrew = false, entries, onClose, onMis
     <div className="fixed inset-0 z-30 flex flex-col justify-end">
       <div data-testid="all-lexicons-backdrop" aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-black/60" />
       <div role="dialog" aria-modal="true" aria-label="All lexicons" className="relative flex max-h-[85dvh] flex-col rounded-t-2xl border-t border-line bg-surface">
-        <div className="flex min-h-12 shrink-0 items-center justify-between gap-2 px-4 pt-2">
+        <div data-door-clear className="flex min-h-12 shrink-0 items-center justify-between gap-2 px-4 pt-2">
           <h2 className="min-w-0 text-xl font-bold">{`All ${entries.length} lexicons`}</h2>
           <button type="button" ref={focusOnMount} onClick={onClose} className="min-h-11 min-w-11 shrink-0 rounded-lg px-3 text-base font-medium text-accent">
             Done

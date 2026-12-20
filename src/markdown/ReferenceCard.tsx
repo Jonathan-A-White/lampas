@@ -343,7 +343,7 @@ function ReferenceCardView({ card, listed, place, mark, from, anchor, onClose, o
         style={spot ? { top: spot.top, bottom: spot.bottom, left: spot.left, width: spot.width, maxHeight: spot.maxHeight } : { top: 0, left: MARGIN, width: Math.min(WIDTH, window.innerWidth - 2 * MARGIN), visibility: 'hidden' }}
         className="absolute flex flex-col overflow-hidden rounded-xl border border-line bg-surface text-fg shadow-lg"
       >
-        <div ref={head} className="flex items-center justify-between gap-2 px-4 pt-2">
+        <div data-door-clear ref={head} className="flex items-center justify-between gap-2 px-4 pt-2">
           <h2 className="text-lg font-semibold">{card.heading}</h2>
           <button type="button" onClick={onClose} className="-mr-2 min-h-11 min-w-11 rounded-lg px-2 text-base text-muted">
             Close

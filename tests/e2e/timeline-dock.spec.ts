@@ -5,6 +5,7 @@ import { drag, pageTime, swipe, type Point } from '../support/gesture';
 import { pauseNow } from '../support/hold';
 import { TWO_FINGERS } from '../support/two-finger';
 import { asInstalledApp } from './installed';
+import { expectApartFromDoor } from './door-clear';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { openVerseView } from './verse-view';
@@ -423,6 +424,8 @@ test('sideways at 844x390 the dock stands at the right and the strip is the same
   await expect(strip(page).getByRole('button', { name: /^Prophecies of Isaiah, about 759 to 697 BC$/ })).toBeVisible();
   await expect(strip(page).getByRole('button', { name: 'Zoom in', exact: true })).toBeVisible();
   await expect(wholeBible(page)).toBeVisible();
+  // the floating ? is not over the strip's buttons (mw-fnvjof.17.317.11: it stood over Zoom out and Zoom in at the ruler's end): a touch at the middle of Zoom in reaches it
+  for (const name of ['Zoom in', 'Zoom out']) await expectApartFromDoor(page, strip(page).getByRole('button', { name, exact: true }), name);
   await shot(page, 'timeline-dock-sideways');
 });
 
