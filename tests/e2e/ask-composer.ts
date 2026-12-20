@@ -10,7 +10,10 @@ export const askBar = (page: Page): Locator => composerOf(page).getByRole('butto
 /** The text box, brought out by Type a question when the bar is showing. */
 export async function questionField(page: Page): Promise<Locator> {
   const field = composerOf(page).getByRole('textbox', { name: 'Your question' });
-  if (!(await field.isVisible())) await composerOf(page).getByRole('button', { name: 'Type a question', exact: true }).click();
+  const bar = composerOf(page).getByRole('button', { name: 'Type a question', exact: true });
+  // isVisible() answers at once: a composer still opening has neither yet, and a draft's box is drawn after the bar, so wait for whichever it shows first (mw-fnvjof.17.321)
+  await field.or(bar).first().waitFor();
+  if (!(await field.isVisible())) await bar.click();
   await expect(field).toBeVisible();
   return field;
 }

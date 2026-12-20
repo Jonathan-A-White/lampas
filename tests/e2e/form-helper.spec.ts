@@ -12,7 +12,10 @@ const PHONE = { width: 412, height: 915 };
 /** He types his answer: the Composer shows the hold-to-talk bar first, and Type an answer brings the box out (it stays out after a Reply, or comes back with the bar: either way, ask for it only if it is not there). */
 async function typeAnswer(helper: Locator, text: string): Promise<void> {
   const box = helper.getByRole('textbox', { name: 'Your answer' });
-  if (!(await box.isVisible())) await helper.getByRole('button', { name: 'Type an answer' }).click();
+  const bar = helper.getByRole('button', { name: 'Type an answer' });
+  // isVisible() answers at once: a helper still opening has neither yet, so wait for whichever it shows first (mw-fnvjof.17.321)
+  await box.or(bar).first().waitFor();
+  if (!(await box.isVisible())) await bar.click();
   await box.fill(text);
 }
 
