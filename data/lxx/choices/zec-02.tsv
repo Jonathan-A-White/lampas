@@ -457,7 +457,7 @@ Zec.14:12#37	P-GPM	αὐτός		0.80
 Zec.14:12#38	V-2FPI-3S	τήκω		0.80	
 Zec.14:12#42	P-GPM	αὐτός		0.80	
 Zec.14:13#9	A-NSF	μέγας		0.80	
-Zec.14:13#13	V-FDI-3P	ἐπιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Zec.14:13#13	V-FDI-3P	ἐπιλαμβάνω		0.80	
 Zec.14:13#17	T-GSM	ὁ		0.80	
 Zec.14:13#18	ADV	πλησίον		0.80	
 Zec.14:13#19	P-GSM	αὐτός		0.80	

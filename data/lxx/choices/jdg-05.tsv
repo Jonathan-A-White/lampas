@@ -608,7 +608,7 @@ Jdg.19:22#8	N-NPM	ἀνήρ		0.80
 Jdg.19:22#12	A-GPM	παράνομος		0.80	
 Jdg.19:22#21	V-2AAI-3P	ἔπω, ἐρῶ, εἶπον		0.80	
 Jdg.19:22#32	V-2AAM-2S	ἐκφέρω		0.80	
-Jdg.19:22#42	V-2AAS-1P	γινώσκω	guess	0.40	guess: the model answered with no candidates
+Jdg.19:22#42	V-2AAS-1P	γινώσκω		0.80	
 Jdg.19:23#14	N-VPM	ἀδελφός		0.80	
 Jdg.19:23#16	V-AAS-2P	κακοποιέω		0.80	
 Jdg.19:23#19	T-ASN	ὁ		0.80	

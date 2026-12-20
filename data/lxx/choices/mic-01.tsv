@@ -342,7 +342,7 @@ Mic.4:10#20	V-FAI-2S	ἥκω		0.80
 Mic.4:11#3	V-API-3S	ἐπισυνάγω		0.80	
 Mic.4:11#6	N-NPN	ἔθνος		0.80	
 Mic.4:11#7	A-NPN	πολύς		0.80	
-Mic.4:11#9	V-FMI-1P	ἐπιχαίρω	guess	0.40	guess: the model answered with no candidates
+Mic.4:11#9	V-FMI-1P	ἐπιχαίρω		0.80	
 Mic.4:11#11	V-FDI-3P	ἐφοράω	guess	0.40	guess: the model answered with no candidates
 Mic.4:11#13	N-ASF	Σειών		0.80	
 Mic.4:12#13	P-GSM	αὐτός		0.80	

@@ -99,7 +99,7 @@ Sol.2:5#10	V-RPP-NSF	τιτρώσκω	unsure	0.50	model: unsure
 Sol.2:6#1	A-NSF	εὐώνυμος		0.80	
 Sol.2:6#2	P-GSM	αὐτός		0.80	
 Sol.2:6#10	P-GSM	αὐτός		0.80	
-Sol.2:6#11	V-FDI-3S	περιλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Sol.2:6#11	V-FDI-3S	περιλαμβάνω		0.80	
 Sol.2:7#3	N-VPF	θυγάτηρ		0.80	
 Sol.2:7#4	N-GSF	Ἱερουσαλήμ		0.80	
 Sol.2:7#13	V-AAS-2P	ἐγείρω	unsure	0.50	model: unsure
@@ -476,7 +476,7 @@ Sol.8:2#23	N-GPF	ῥόα		0.80
 Sol.8:3#1	A-NSF	εὐώνυμος		0.80	
 Sol.8:3#2	P-GSM	αὐτός		0.80	
 Sol.8:3#10	P-GSM	αὐτός		0.80	
-Sol.8:3#11	V-FDI-3S	περιλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Sol.8:3#11	V-FDI-3S	περιλαμβάνω		0.80	
 Sol.8:4#3	N-VPF	θυγάτηρ		0.80	
 Sol.8:4#4	N-GSF	Ἱερουσαλήμ		0.80	
 Sol.8:4#15	V-AAS-2P	ἐγείρω	unsure	0.50	model: unsure

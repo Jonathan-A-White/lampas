@@ -42,7 +42,7 @@ Isa.35:10#18	P-GPM	αὐτός		0.80
 Isa.35:10#19	N-NSF	αἴνεσις		0.80	
 Isa.35:10#21	N-NSN	ἀγαλλίαμα	unsure	0.50	model: unsure
 Isa.35:10#23	N-NSF	εὐφροσύνη		0.80	
-Isa.35:10#24	V-FDI-3S	καταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Isa.35:10#24	V-FDI-3S	καταλαμβάνω		0.80	
 Isa.35:10#26	V-2AAI-3S	ἀποδιδράσκω	guess	0.40	guess: the model answered with no candidates
 Isa.35:10#31	N-NSM	στεναγμός		0.80	
 Isa.36:1#6	V-PAP-GSM	βασιλεύω		0.80	
@@ -69,7 +69,7 @@ Isa.36:4#15	I-ASN	τίς	unsure	0.50	model: unsure
 Isa.36:5#7	N-NSF	παράταξις		0.80	
 Isa.36:5#12	I-ASM	τίς		0.80	
 Isa.36:5#15	V-PAI-2S	ἀπειθέω	guess	0.40	guess: the model chose outside the candidates
-Isa.36:6#10	V-RPP-ASF	θλάω	guess	0.40	guess: the model answered with no candidates
+Isa.36:6#10	V-RPP-ASF	θλάω		0.80	
 Isa.36:6#23	P-GSM	αὐτός		0.80	
 Isa.36:6#26	N-NSM	Φαραώ		0.80	
 Isa.36:6#34	P-DSM	αὐτός		0.80	
@@ -709,7 +709,7 @@ Isa.41:25#20	N-NSM	πηλός		0.80
 Isa.41:25#29	V-FPI-2P	καταπατέω		0.80	
 Isa.41:26#1	I-NSM	τίς		0.80	
 Isa.41:26#4	T-APN	ὁ		0.80	
-Isa.41:26#8	V-2AAS-1P	γινώσκω	guess	0.40	guess: the model answered with no candidates
+Isa.41:26#8	V-2AAS-1P	γινώσκω		0.80	
 Isa.41:26#10	T-APN	ὁ		0.80	
 Isa.41:26#15	A-NPN	ἀληθής		0.80	
 Isa.41:27#2	N-DSF	Σειών	unsure	0.50	model: unsure

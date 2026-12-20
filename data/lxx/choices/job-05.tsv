@@ -117,7 +117,7 @@ Job.34:3#2	N-NSN	οὖς		0.80
 Job.34:3#7	V-PNI-3S	γεύω	unsure	0.50	model: unsure
 Job.34:4#2	V-2AMS-1P	αἱρέω		0.80	
 Job.34:4#3	F-1DPM	ἑαυτοῦ		0.80	
-Job.34:4#4	V-2AAS-1P	γινώσκω	guess	0.40	guess: the model answered with no candidates
+Job.34:4#4	V-2AAS-1P	γινώσκω		0.80	
 Job.34:4#6	A-ASN	μέσος		0.80	
 Job.34:4#7	F-1GPM	ἑαυτοῦ		0.80	
 Job.34:4#8	R-NSN	ὅς, ἥ	unsure	0.50	model: unsure

@@ -241,7 +241,7 @@ Job.27:20#4	N-NSN	ὕδωρ, ὕδατος	unsure	0.50	model: unsure
 Job.27:20#6	N-NPF	ὀδύνη		0.80	
 Job.27:20#9	V-2AMI-3S	ὑφαιρέω		0.80	
 Job.27:20#11	N-NSM	γνόφος		0.80	
-Job.27:21#1	V-FDI-3S	ἀναλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Job.27:21#1	V-FDI-3S	ἀναλαμβάνω		0.80	
 Job.27:21#6	V-FDI-3S	ἀπέρχομαι		0.80	
 Job.27:21#13	P-GSM	αὐτός		0.80	
 Job.27:22#2	V-FAI-3S	ἐπιρρίπτω		0.80	

@@ -269,7 +269,7 @@ Isa.3:5#13	P-GSM	αὐτός		0.80
 Isa.3:5#14	V-FAI-3S	προσκόπτω		0.80	
 Isa.3:5#15	T-NSN	ὁ		0.80	
 Isa.3:5#16	N-NSN	παιδίον		0.80	
-Isa.3:6#2	V-FDI-3S	ἐπιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Isa.3:6#2	V-FDI-3S	ἐπιλαμβάνω		0.80	
 Isa.3:6#6	P-GSM	αὐτός		0.80	
 Isa.3:6#8	T-GSM	ὁ		0.80	
 Isa.3:6#9	A-GSM	οἰκεῖος		0.80	
@@ -380,7 +380,7 @@ Isa.3:25#15	N-DSF	μάχαιρα		0.80
 Isa.3:25#18	V-FPI-3P	ταπεινόω		0.80	
 Isa.3:26#10	A-NSF	μόνος		0.80	
 Isa.3:26#15	V-FPI-2S	ἐδαφίζω		0.80	
-Isa.4:1#2	V-FDI-3P	ἐπιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Isa.4:1#2	V-FDI-3P	ἐπιλαμβάνω		0.80	
 Isa.4:1#4	N-NPF	γυνή		0.80	
 Isa.4:1#11	V-FMI-1P	ἐσθίω		0.80	
 Isa.4:1#13	T-APN	ὁ		0.80	
@@ -527,7 +527,7 @@ Isa.5:19#6	R-APN	ὅς, ἥ		0.80
 Isa.5:19#14	T-GSM	ὁ		0.80	
 Isa.5:19#15	A-GSM	ἅγιος		0.80	
 Isa.5:19#16	N-GSM	Ἰσραήλ		0.80	
-Isa.5:19#18	V-2AAS-1P	γινώσκω	guess	0.40	guess: the model answered with no candidates
+Isa.5:19#18	V-2AAS-1P	γινώσκω		0.80	
 Isa.5:20#4	T-ASN	ὁ		0.80	
 Isa.5:20#5	A-ASN	πονηρός		0.80	
 Isa.5:20#6	A-ASN	καλός		0.80	
@@ -614,7 +614,7 @@ Isa.5:28#26	N-NSF	καταιγίς		0.80
 Isa.5:29#1	V-PAI-3P	ὀργιάω		0.80	
 Isa.5:29#3	N-NPM	λέων		0.80	
 Isa.5:29#6	N-NPM	σκύμνος		0.80	
-Isa.5:29#9	V-FDI-3S	ἐπιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Isa.5:29#9	V-FDI-3S	ἐπιλαμβάνω		0.80	
 Isa.5:29#11	V-FAI-3S	βοάω		0.80	
 Isa.5:29#13	N-NSN	θηρίον		0.80	
 Isa.5:30#2	V-FAI-3S	βοάω		0.80	

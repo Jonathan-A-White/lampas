@@ -493,7 +493,7 @@ Num.3:3#1	D-NPN	οὗτος		0.80
 Num.3:3#2	T-NPN	ὁ		0.80	
 Num.3:3#3	N-NPN	ὄνομα		0.80	
 Num.3:3#6	N-GSM	Ἀαρών		0.80	
-Num.3:3#10	V-RPP-NPM	ἀλείφω	guess	0.40	guess: the model answered with no candidates
+Num.3:3#10	V-RPP-NPM	ἀλείφω		0.80	
 Num.3:3#12	V-AAI-3P	τελειόω		0.80	
 Num.3:3#15	P-GPM	αὐτός		0.80	
 Num.3:4#3	N-NSM	Ναδάβ		0.80	

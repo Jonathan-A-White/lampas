@@ -4,7 +4,7 @@ Deu.25:1#6	A-ASN	μέσος		0.80
 Deu.25:1#13	V-AAS-3P	δικαιόω		0.80	
 Deu.25:1#14	T-ASN	ὁ		0.80	
 Deu.25:1#15	A-ASN	δίκαιος		0.80	
-Deu.25:1#17	V-2AAS-3P	καταγινώσκω	guess	0.40	guess: the model answered with no candidates
+Deu.25:1#17	V-2AAS-3P	καταγινώσκω		0.80	
 Deu.25:1#18	T-GSM	ὁ		0.80	
 Deu.25:1#19	A-GSM	ἀσεβής		0.80	
 Deu.25:2#8	V-PAP-NSM	ἀσεβέω	guess	0.40	guess: the model chose outside the candidates
@@ -318,7 +318,7 @@ Deu.28:14#18	A-GPM	ἕτερος		0.80
 Deu.28:14#20	P-DPM	αὐτός		0.80	
 Deu.28:15#16	P-GSM	αὐτός		0.80	
 Deu.28:15#17	K-APF	ὅσος	guess	0.40	guess: the model answered with no candidates
-Deu.28:15#31	V-FDI-3P	καταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Deu.28:15#31	V-FDI-3P	καταλαμβάνω		0.80	
 Deu.28:17#1	A-NPF	ἐπικατάρατος		0.80	
 Deu.28:17#6	T-NPN	ὁ		0.80	
 Deu.28:17#7	N-NPN	ἐγκατάλειμμα		0.80	
@@ -436,7 +436,7 @@ Deu.28:44#2	V-FAI-3S	δανίζω		0.80
 Deu.28:44#6	D-DSM	οὗτος		0.80	
 Deu.28:44#8	V-FAI-2S	δανίζω		0.80	
 Deu.28:45#10	V-FMI-3P	καταδιώκω		0.80	
-Deu.28:45#13	V-FDI-3P	καταλαμβάνω	guess	0.40	guess: the model answered with no candidates
+Deu.28:45#13	V-FDI-3P	καταλαμβάνω		0.80	
 Deu.28:45#17	V-AAS-3S	ἐξολεθρεύω		0.80	
 Deu.28:45#36	P-GSM	αὐτός		0.80	
 Deu.28:45#38	T-APN	ὁ		0.80	

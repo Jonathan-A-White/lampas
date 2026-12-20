@@ -68,7 +68,7 @@ Neh.10:25#1	N-NSM	Ῥαούμ		0.80
 Neh.10:25#2	N-NSM	Ἑσαβανά		0.80	
 Neh.10:28#28	N-NPF	γυνή		0.80	
 Neh.10:30#2	T-GSN	ὁ		0.80	
-Neh.10:31#16	V-2AMN	ἀποδίδωμι	guess	0.40	guess: the model answered with no candidates
+Neh.10:31#16	V-2AMN	ἀποδίδωμι		0.80	
 Neh.10:32#9	A-ASN	τρίτος		0.80	
 Neh.10:34#30	V-AAN	ἐκκαίω		0.80	
 Neh.11:5#4	N-GSM	Βαρούχ		0.80	

@@ -123,7 +123,6 @@ Num.11:4#18	I-NSM	τίς		0.80
 Num.11:10#5	P-GPM	αὐτός		0.80	
 Num.11:10#23	A-NSN	πονηρός		0.80	
 Num.11:17#13	T-GSN	ὁ		0.80	
-Num.11:17#21	V-FNI-3P	συναντιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
 Num.11:21#21	P-DPM	αὐτός		0.80	
 Num.11:26#11	N-NSM	Ἐλδάδ		0.80	
 Num.11:26#25	T-GPM	ὁ		0.80	

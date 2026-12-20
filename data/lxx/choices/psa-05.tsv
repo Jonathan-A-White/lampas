@@ -405,7 +405,7 @@ Psa.61:2#12	N-NSN	σωτήριον		0.80
 Psa.61:3#10	N-NSM	ἀντιλήμπτωρ	guess	0.40	guess: the model answered with no candidates
 Psa.61:3#16	A-ASN-C	πλείων, πλεῖον		0.80	
 Psa.61:4#3	V-PMI-2P	ἐπιτίθημι	unsure	0.50	model: unsure
-Psa.61:4#13	V-RPP-DSM	ὠθέω	guess	0.40	guess: the model answered with no candidates
+Psa.61:4#13	V-RPP-DSM	ὠθέω		0.80	
 Psa.61:5#1	CONJ	πλήν		0.80	
 Psa.61:5#7	V-2AAI-3P	τρέχω		0.80	
 Psa.61:5#12	P-GPM	αὐτός		0.80	

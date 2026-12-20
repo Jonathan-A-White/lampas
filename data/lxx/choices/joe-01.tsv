@@ -143,7 +143,7 @@ Joe.2:8#8	V-FMI-3S	ἀπέχω	guess	0.40	guess: the model answered with no cand
 Joe.2:8#13	P-GPM	αὐτός		0.80	
 Joe.2:8#19	P-GPM	αὐτός		0.80	
 Joe.2:8#24	V-APS-3P	συντελέω		0.80	
-Joe.2:9#3	V-FDI-3P	ἐπιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Joe.2:9#3	V-FDI-3P	ἐπιλαμβάνω		0.80	
 Joe.2:9#6	T-GPN	ὁ		0.80	
 Joe.2:9#7	N-GPN	τεῖχος		0.80	
 Joe.2:9#8	V-FNI-3P	τρέχω		0.80	

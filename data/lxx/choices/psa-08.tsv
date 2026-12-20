@@ -236,7 +236,7 @@ Psa.88:20#15	A-ASM	ἐκλεκτός		0.80
 Psa.88:21#1	V-2AAI-1S	εὑρίσκω		0.80	
 Psa.88:21#2	N-ASM	Δαυείδ		0.80	
 Psa.88:21#9	V-AAI-1S	χρίω		0.80	
-Psa.88:22#5	V-FDI-3S	συναντιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Psa.88:22#5	V-FDI-3S	συναντιλαμβάνομαι		0.80	
 Psa.88:22#6	P-DSM	αὐτός		0.80	
 Psa.88:23#5	P-DSM	αὐτός		0.80	
 Psa.88:23#10	V-FAI-3S	προστίθημι		0.80	

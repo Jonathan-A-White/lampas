@@ -149,7 +149,7 @@ Deu.4:27#18	V-FAI-3S	εἰσάγω		0.80
 Deu.4:28#2	V-FAI-2P	λατρεύω		0.80	
 Deu.4:28#9	N-DPN	ξύλον		0.80	
 Deu.4:28#12	R-NPM	ὅς, ἥ		0.80	
-Deu.4:28#23	V-AOS-3P	ὀσφραίνομαι	guess	0.40	guess: the model answered with no candidates
+Deu.4:28#23	V-AOS-3P	ὀσφραίνομαι		0.80	
 Deu.4:29#10	CONJ	ὅταν		0.80	
 Deu.4:30#9	A-DSM	ἔσχατος		0.80	
 Deu.4:30#13	V-FPI-2S	ἐπιστρέφω		0.80	

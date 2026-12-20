@@ -83,7 +83,7 @@ Psa.3:5#12	P-GSM	αὐτός		0.80
 Psa.3:5#13	N-NSN	διάψαλμα	unsure	0.50	model: unsure
 Psa.3:6#4	V-AAI-1S	ὑπνόω		0.80	
 Psa.3:6#5	V-API-1S	ἐξεγείρω		0.80	
-Psa.3:6#8	V-FDI-3S	ἀντιλαμβάνομαι	guess	0.40	guess: the model answered with no candidates
+Psa.3:6#8	V-FDI-3S	ἀντιλαμβάνω		0.80	
 Psa.3:7#6	T-GPM	ὁ		0.80	
 Psa.3:7#8	V-PMP-GPM	ἐπιτίθημι		0.80	
 Psa.3:8#10	V-AAI-2S	πατάσσω		0.80	

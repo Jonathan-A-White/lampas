@@ -545,7 +545,7 @@ Isa.28:9#3	A-APN	κακός		0.80
 Isa.28:9#5	I-DSM	τίς	unsure	0.50	model: unsure
 Isa.28:9#6	V-AAI-1P	ἀναγγέλλω		0.80	
 Isa.28:9#9	V-RPP-NPM	ἀπογαλακτίζω		0.80	
-Isa.28:9#13	V-RPP-NPM	ἀποσπάω	guess	0.40	guess: the model answered with no candidates
+Isa.28:9#13	V-RPP-NPM	ἀποσπάω		0.80	
 Isa.28:10#9	A-ASN	μικρός		0.80	
 Isa.28:10#11	A-ASN	μικρός		0.80	
 Isa.28:11#11	D-DSM	οὗτος		0.80	

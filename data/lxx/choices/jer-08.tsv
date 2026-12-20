@@ -386,7 +386,7 @@ Jer.41:16#10	A-ASM	ἕκαστος		0.80
 Jer.41:16#13	P-GSM	αὐτός		0.80	
 Jer.41:16#15	A-ASM	ἕκαστος		0.80	
 Jer.41:16#18	P-GSM	αὐτός		0.80	
-Jer.41:16#20	V-AAI-2P	ἐξαποστέλλω	guess	0.40	guess: the model chose outside the candidates
+Jer.41:16#20	V-AAI-2P	ἐξαποστέλλω		0.80	
 Jer.41:16#24	P-GPM	αὐτός		0.80	
 Jer.41:17#2	D-ASN	οὗτος		0.80	
 Jer.41:17#16	ADV	πλησίον		0.80	
