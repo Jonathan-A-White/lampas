@@ -180,9 +180,14 @@ export interface BuiltBook {
   ms: number;
 }
 
+/** Every book of Swete's file that has words (the 60, not only the Old Testament's 39), as lower-case codes in the file's order: the one list `--all` builds and `lxx:pack` asks the cache of (story mw-u2w5klk.951). */
+export function booksOfFile(input: Pick<DeriveInput, 'versification' | 'words'>): string[] {
+  return [...splitBooks(input)].filter(([, tokens]) => tokens.words.length > 0).map(([code]) => code.toLowerCase());
+}
+
 /** The codes of `codes` that Swete's file holds with words, in lower case; a code it does not hold is an error naming it (every such code, with the file's own), and nothing is built (story mw-u2w5klk.950). */
 export function namedBooks(input: DeriveInput, codes: readonly string[]): string[] {
-  const have = new Set([...splitBooks(input)].filter(([, tokens]) => tokens.words.length > 0).map(([code]) => code.toLowerCase()));
+  const have = new Set(booksOfFile(input));
   const lacking = [...new Set(codes.map((c) => c.toLowerCase()))].filter((c) => !have.has(c));
   if (lacking.length > 0) throw new Error(`not a book of Swete's file: ${lacking.join(', ')} (its books: ${[...have].join(' ')}); nothing was built`);
   return codes.map((c) => c.toLowerCase());
