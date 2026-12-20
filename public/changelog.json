@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.678",
+    "date": "2026-12-20",
+    "story": "mw-fnvjof.17.499",
+    "kind": "fixed",
+    "text": "Opening a link to the chapter he was just reading no longer adds a second copy of that chapter to the Back trail, so Back leaves it at once."
+  },
+  {
     "version": "0.7.677",
     "date": "2026-12-20",
     "story": "mw-fnvjof.17.496",
