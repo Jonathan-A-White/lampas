@@ -4,7 +4,7 @@ import { shot } from './shot';
 import { openUnlicensed, openUnlocked } from './unlocked';
 import { openSettings, settingsHeading } from './openSettings';
 import { asInstalledApp } from './installed';
-import { afterFrames, afterRestore, afterTwoFingerTap, untilPlaceKept, untilStill } from '../support/settled';
+import { afterFrames, afterRestore, afterTwoFingerTap, scrollReaderBy, untilPlaceKept, untilStill } from '../support/settled';
 
 // With Immersive reader On and the bars away, one quiet line at the foot says where he is: the book and chapter and how far through the chapter's
 // text he has scrolled, like a Kindle's "Page 9 of 187 · 12%" (mw-5r3p30.298). With the setting Off it is there all the time (mw-5r3p30.1028); with it On it is there with the bars brought
@@ -49,10 +49,8 @@ async function openMark12(page: Page, immersive: 'on' | 'off') {
 }
 
 const place = (page: Page) => page.locator('[data-place-line]');
-const scrollText = (page: Page, by: number) =>
-  page.evaluate((px) => {
-    (document.querySelector('[data-reader]') as HTMLElement).scrollTop += px;
-  }, by);
+// each scroll waits for the bars to stop sliding, the saved place to be put back and the box to have room (scrollReaderBy, mw-fnvjof.17.274): one scroll taken earlier is clamped or undone on a loaded host
+const scrollText = scrollReaderBy;
 const percentOf = async (page: Page) => {
   const text = (await place(page).textContent()) ?? '';
   const match = text.match(/^Mark 12 · (\d+)%$/);
@@ -151,7 +149,8 @@ test('with the last verse of Mark 12 scrolled to the foot the line reads 100%, t
   expect(left).toBeGreaterThan(20);
   await expect.poll(() => percentOf(page)).toBe(100);
 
-  // a verse earlier is not the end
+  // a verse earlier is not the end (the page has stopped moving first: the foot's row and the bars may still be sliding)
+  await untilStill(page);
   await page.evaluate(() => {
     const box = document.querySelector('[data-reader]') as HTMLElement;
     const verses = box.querySelectorAll('[data-verse]');

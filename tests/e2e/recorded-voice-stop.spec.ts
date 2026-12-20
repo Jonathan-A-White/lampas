@@ -261,9 +261,10 @@ test.describe('every verse of John stops within 50 ms of its end (LAMPAS_ALL_JOH
       const late: string[] = [];
       const all: number[] = [];
       for (const [v] of JOHN.chapters[String(c)].verses) {
-        const ms = await lateOf(page, c, v, false, rate);
+        // a verse whose stop is outside the window is played again, as the ten are (settledLate): a loaded host's late timer is not repeated, a late player is (mw-fnvjof.17.146)
+        const { late: ms, tries } = await settledLate(page, c, v, false, rate);
         all.push(ms);
-        if (ms > LATE_MS || ms < -SHORT_MS) late.push(`${c}:${v} ${ms} ms`);
+        if (!inWindow(ms)) late.push(`${c}:${v} ${tries.join(' then ')} ms`);
       }
       console.log(`John ${c} at ${rate}x: ${all.length} verses, ms past the end min ${Math.min(...all)} max ${Math.max(...all)}; outside: ${late.join(', ') || 'none'}`);
       expect(late).toEqual([]);

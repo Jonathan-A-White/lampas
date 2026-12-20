@@ -63,16 +63,36 @@ const topOf = (page: Page, box: string, item: string, attr: string) =>
 const passageTop = (page: Page) => topOf(page, '[data-reader]', '[data-verse]', 'data-verse');
 const dockTop = (page: Page) => topOf(page, '[data-dock-body]', '[data-dock-verse]', 'data-dock-verse');
 
-/** Scrolls a box as a user's scroll does (the scroll event follows): `item` number `n` to the box's top. */
-const scrollTo = (page: Page, box: string, item: string, n: number) =>
-  page.evaluate(
-    ([b, sel, verse]) => {
-      const el = document.querySelector(b)!;
-      const row = el.querySelector(sel.replace('{n}', String(verse)))!;
-      el.scrollTop += row.getBoundingClientRect().top - el.getBoundingClientRect().top;
-    },
-    [box, item, n] as const,
-  );
+/**
+ * Scrolls a box as a user's scroll does (the scroll event follows): `item` number `n` to the box's top. One scroll is not a place on a loaded host: the fonts and the text arrive late and the rows
+ * above `n` change height, so the row is put on the top again at every look until two looks in a row find it there with nothing left to move (mw-fnvjof.17.345). A box that cannot take the row
+ * higher (its end) counts as there once the row is in view.
+ */
+async function scrollTo(page: Page, box: string, item: string, n: number): Promise<void> {
+  const putOnTop = () =>
+    page.evaluate(
+      ([b, sel, verse]) => {
+        const el = document.querySelector(b)!;
+        const row = el.querySelector(sel.replace('{n}', String(verse)))!;
+        const gap = row.getBoundingClientRect().top - el.getBoundingClientRect().top;
+        const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+        if (Math.abs(gap) > 1) el.scrollTop += gap;
+        return { gap: Math.round(gap), held: Math.abs(gap) <= 1 || (atEnd && row.getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom + 1) };
+      },
+      [box, item, n] as const,
+    );
+  let steady = 0;
+  await expect
+    .poll(
+      async () => {
+        const { gap, held } = await putOnTop();
+        steady = held ? steady + 1 : 0;
+        return steady >= 2 ? 'on top and still' : `looked ${steady} times, the gap was ${gap}`;
+      },
+      { message: `${item.replace('{n}', String(n))} is on top of ${box} and the page has stopped moving` },
+    )
+    .toBe('on top and still');
+}
 const scrollPassage = (page: Page, n: number) => scrollTo(page, '[data-reader]', '[data-verse="{n}"]', n);
 const scrollDock = (page: Page, n: number) => scrollTo(page, '[data-dock-body]', '[data-dock-verse="{n}"]', n);
 

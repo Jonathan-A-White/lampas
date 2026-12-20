@@ -85,8 +85,9 @@ test(`the bar sits clear of the answer, a tapped Hebrew word pauses the answer a
   const mark = log.length;
   await bar(page).getByRole('button', { name: 'Resume', exact: true }).click();
   await expect(bar(page).getByRole('button')).toHaveText(['Pause', 'Restart', 'Stop']);
+  // the bar shows Pause the moment Resume is pressed, but the speech log gets the run it goes on from a little after (and a loaded host's a little more): look again until the first run after the mark is there
+  await expect.poll(async () => (await spoken(page)).slice(mark)[0]?.text, { message: 'Resume goes on from the run the tap cut off', timeout: 15_000 }).toBe(interrupted);
   const resumed = (await spoken(page)).slice(mark).map((e) => e.text);
-  expect(resumed[0]).toBe(interrupted);
   expect(resumed.join(' ')).not.toContain('Paul is describing');
   // the rest of the answer is English and is said in the English voice: the Hebrew word said beside it does not leave its language on what Resume goes on with (mw-fnvjof.17.180)
   await expect.poll(async () => (await spoken(page)).slice(mark).some((e) => e.text.startsWith('That is why the next verses')), { timeout: 20_000 }).toBe(true);

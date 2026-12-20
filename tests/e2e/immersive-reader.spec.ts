@@ -8,7 +8,7 @@ import { leaveSettings, openGroup } from './settings-group';
 import { openSettings, menuButton, settingsHeading } from './openSettings';
 import { asInstalledApp } from './installed';
 import { handleClicksLate } from './late-clicks';
-import { afterFrames, afterRestore, afterTwoFingerTap, untilPlaceKept, untilStill } from '../support/settled';
+import { afterFrames, afterRestore, afterTwoFingerTap, scrollReaderBy, untilPlaceKept, untilStill } from '../support/settled';
 
 // The Immersive reader (mw-5r3p30.120) at 390x844: scrolling the text down slides the header and the chips away;
 // scrolling up, the chapter's end and scrolling past it leave them away; only a two-finger tap shows them and a second one puts them away
@@ -57,11 +57,8 @@ const chips = (page: Page) => page.getByTestId('reader-chips');
 // the bars are the header and the chips row; the floating ? stays where it is (mw-5r3p30.882)
 const all = (page: Page) => [header(page), chips(page)];
 
-const scrollText = (page: Page, by: number) =>
-  page.evaluate((px) => {
-    const box = document.querySelector('[data-reader]') as HTMLElement;
-    box.scrollTop += px;
-  }, by);
+// each scroll waits for the bars to stop sliding, the saved place to be put back and the box to have room (scrollReaderBy, mw-fnvjof.17.274): one scroll taken earlier is clamped or undone on a loaded host
+const scrollText = scrollReaderBy;
 const scrollTop = (page: Page) => page.evaluate(() => (document.querySelector('[data-reader]') as HTMLElement).scrollTop);
 const textHeight = (page: Page) => page.evaluate(() => (document.querySelector('[data-reader]') as HTMLElement).getBoundingClientRect().height);
 
@@ -190,8 +187,11 @@ test('scrolling to the chapter\'s end and past the bottom leaves the bars away',
   await afterFrames(page);
   expect(await scrollTop(page)).toBeGreaterThan(300);
   await expectAll(page, 'hidden');
-  // further down, past the bottom: it cannot go, and nothing changes
-  await scrollText(page, 500);
+  // further down, past the bottom: it cannot go, and nothing changes (no room is the point here, so no wait for room: the box is at its end and the bars were looked at twice above)
+  await untilStill(page);
+  await page.evaluate(() => {
+    (document.querySelector('[data-reader]') as HTMLElement).scrollTop += 500;
+  });
   await page.mouse.wheel(0, 500);
   await afterFrames(page);
   await expectAll(page, 'hidden');

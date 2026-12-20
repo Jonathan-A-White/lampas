@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { shot } from './shot';
-import { afterFrames, untilStill } from '../support/settled';
+import { afterFrames, scrollReaderBy, untilStill } from '../support/settled';
 import { openUnlocked } from './unlocked';
 
 // The Immersive reader's hint card (src/ImmersiveHint.tsx) at 390x844: with Immersive reader On the Reader opens with a card above the text that
@@ -128,10 +128,8 @@ for (const name of ['Got it', "Don't show this again"]) {
 
 // With the bars away the card is out of the way (mw-5r3p30.331): it slides away with them, so it does not sit over a quarter of the screen (nearly half sideways)
 // while he reads. It comes back with the bars, and 'Got it' still closes it for good.
-const scrollText = (page: Page, by: number) =>
-  page.evaluate((px) => {
-    (document.querySelector('[data-reader]') as HTMLElement).scrollTop += px;
-  }, by);
+// each scroll waits for the bars to stop sliding, the saved place to be put back and the box to have room (scrollReaderBy, mw-fnvjof.17.274)
+const scrollText = scrollReaderBy;
 
 /** The height of the card as it is on screen: its box cut by every ancestor that clips it. */
 const coveredHeight = (page: Page) =>
