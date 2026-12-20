@@ -38,6 +38,9 @@ test('Revelation 3:2: Read this on NA’s “I was about to die” lays it in pl
   await openUnlocked(page);
   await page.goto('/#/?b=rev&c=3&weave=solid');
   await expect(page.locator('[data-verse="2"] [data-text]')).toBeVisible();
+  // The address's weave=solid is written into the settings after the Reader opens, and until it lands the switch has no Weave choice and a tap on English is made with the Weave Off:
+  // the write that follows then turns the Weave on over it and English is not pressed (mw-fnvjof.17.343, as weave-switch.spec.ts, mw-fnvjof.17.342). The Weave choice is the sign it has landed.
+  await expect(choice(page, 'Weave')).toBeVisible();
   await chip(page).click();
   await expect(chip(page)).toHaveAttribute('aria-pressed', 'true');
   await choice(page, 'English').click();
