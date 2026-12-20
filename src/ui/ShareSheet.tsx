@@ -37,7 +37,7 @@ export function ShareSheet({ title, pieces, onPick, onClose }: { title: string; 
         style={{ transform: drag ? `translateY(${drag}px)` : undefined }}
         className="relative flex [--lp-panel-max:92dvh] flex-col rounded-t-2xl border-t border-line bg-surface"
       >
-        <div {...handle} className="flex min-h-12 shrink-0 touch-none items-center justify-between gap-3 px-4 pt-2 short:min-h-11 short:pt-0">
+        <div data-door-clear {...handle} className="flex min-h-12 shrink-0 touch-none items-center justify-between gap-3 px-4 pt-2 short:min-h-11 short:pt-0">
           <span aria-hidden="true" className="mx-auto h-1.5 w-10 rounded-full bg-line" />
           <button type="button" onClick={onClose} className="absolute right-2 top-1 min-h-11 min-w-11 rounded-lg px-3 text-base font-medium text-accent">
             Close
