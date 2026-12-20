@@ -584,6 +584,7 @@ const godChunk = (chunk: EnglishChunk): boolean => {
  *   - a chunk of 'God' that holds a κύριος word moves to a θεός word that has no English, when the verse has more English for κύριος than κύριος words free;
  *   - then each chunk of 'Lord', 'lord' or 'master' (alone, or with little words) that has no Greek word or holds one κύριος word takes a κύριος word: a lower-case English word the lower-case Greek one (κύριον, κυρίου),
  *     a capital the capital one (Κύριος, Κύριε), each in the order of the verse; what is left takes what is left, in order. The verse that has more English than Greek for it is left as it was.
+ *   - a verse with no κύριος word free for an English 'Lord' (Genesis 4:13 and 30:30, 'the Lord God' for one κύριος word) lets it take the word a neighbouring 'God' holds, and the 'God' keeps it (mw-u2w5klk.349.95).
  * A chunk keeps its `c` and `y`; a Greek word with no English any more has no `e`.
  */
 export function settleLords(verse: Verse): Verse {
