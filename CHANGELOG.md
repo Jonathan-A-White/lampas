@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.681
+_2026-12-20_
+- Fixed: the tutor now calls a single psalm verse 'Psalm 23:1' instead of 'Psalms 23:1'.
+
 ## 0.7.678
 _2026-12-20_
 - Fixed: Opening a link to the chapter he was just reading no longer adds a second copy of that chapter to the Back trail, so Back leaves it at once.

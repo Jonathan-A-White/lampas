@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.681",
+    "date": "2026-12-20",
+    "story": "mw-fnvjof.17.501",
+    "kind": "fixed",
+    "text": "the tutor now calls a single psalm verse 'Psalm 23:1' instead of 'Psalms 23:1'."
+  },
+  {
     "version": "0.7.678",
     "date": "2026-12-20",
     "story": "mw-fnvjof.17.499",
