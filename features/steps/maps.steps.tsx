@@ -442,8 +442,11 @@ describeFeature(feature, ({ Scenario }) => {
     });
     Then('the sheet {string} marks {string} as the present one', async (_, sheet: string, row: string) => {
       const box = await screen.findByRole('dialog', { name: sheet });
-      const rows = [...box.querySelectorAll<HTMLElement>('[data-split-text][aria-current="true"]')];
-      expect(rows.map((r) => squash(r.querySelector('span > span')?.textContent))).toEqual([row]);
+      // the 'A map' row is drawn only once the maps of the place have answered, so the ticked rows are waited for, never looked at once; a wrong or a second tick still fails, with the rows found
+      await waitFor(() => {
+        const rows = [...box.querySelectorAll<HTMLElement>('[data-split-text][aria-current="true"]')];
+        expect(rows.map((r) => squash(r.querySelector('span > span')?.textContent))).toEqual([row]);
+      });
     });
   });
 
