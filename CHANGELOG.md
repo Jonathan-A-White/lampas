@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.682
+_2026-12-20_
+- Fixed: In the Old Testament, 'God' now goes with the Greek word for God and not the word for Lord, and a 'Lord' that had no Greek word (Genesis 4:13, 30:30) now has one.
+
 ## 0.7.681
 _2026-12-20_
 - Fixed: the tutor now calls a single psalm verse 'Psalm 23:1' instead of 'Psalms 23:1'.
