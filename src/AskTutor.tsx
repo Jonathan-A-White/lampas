@@ -21,6 +21,7 @@ import { isHolding } from './talk/holding';
 import { openDoorTarget, useDoorTarget, useHasDoorTarget, useTalkOpen } from './tutor/door';
 import { DOOR_BACK_LINE, bringDoorBack, useDoorAwayByHand, useDoorAwayNote } from './tutor/doorHidden';
 import { useDoorTwoFingerTap } from './tutor/doorTap';
+import { useDoorClear } from './tutor/doorClear';
 import { useHandAtOnce } from './settings/hand';
 import { focusQuietly } from './ui/focus';
 
@@ -266,6 +267,8 @@ export function FloatingTutor() {
   // a two-finger tap anywhere it has no use of its own takes the ? away and brings it back (mw-5r3p30.1006): only while the ? is the screen's to show
   const shown = licensed && anything && !talking;
   useDoorTwoFingerTap(shown);
+  // the one rule for a sheet's or a dock's buttons: the ? stands clear of them (src/tutor/doorClear.ts)
+  useDoorClear(shown && !away);
   if (!shown) return null;
   if (away) {
     return (
