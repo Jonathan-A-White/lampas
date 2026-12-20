@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { honestMic } from '../support/honest-fakes';
 import { openUnlocked } from './unlocked';
 import { openSettings, settingsHeading } from './openSettings';
-import { afterFrames } from '../support/settled';
+import { afterFrames, scrollReaderBy } from '../support/settled';
 
 // The Immersive reader asks the browser for full screen (mw-5r3p30.296): on his first tap or scroll in the text, so the phone's status and
 // navigation bars go away, and keeps it (mw-5r3p30.316: Chrome shows "To exit full screen" at every entry, so a two-finger tap that only brings
@@ -109,11 +109,8 @@ async function openReader(page: Page, immersive: 'on' | 'off', mode: Mode = 'wor
 
 const counts = (page: Page) => page.evaluate(() => ({ requests: window.__fs.requests, exits: window.__fs.exits }));
 const fullScreen = (page: Page) => page.evaluate(() => document.fullscreenElement !== null);
-const scrollText = (page: Page, by: number) =>
-  page.evaluate((px) => {
-    const box = document.querySelector('[data-reader]') as HTMLElement;
-    box.scrollTop += px;
-  }, by);
+// each scroll waits for the bars to stop sliding, the saved place to be put back and the box to have room (scrollReaderBy, mw-fnvjof.17.274)
+const scrollText = scrollReaderBy;
 
 /** A finger that touches the text and lifts again: a tap on the strip of the reading box left of the words, which opens nothing. */
 async function tapText(page: Page) {

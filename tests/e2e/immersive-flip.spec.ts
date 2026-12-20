@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { swipe } from '../support/gesture';
 import { honestMic } from '../support/honest-fakes';
-import { afterFrames, untilStill } from '../support/settled';
+import { afterFrames, scrollReaderBy, untilStill } from '../support/settled';
 import { openUnlocked } from './unlocked';
 
 // Flipping to the next or previous chapter with the Immersive reader On keeps the bars as he had them (mw-5r3p30.318): away stays away on the new
@@ -54,10 +54,8 @@ const chips = (page: Page) => page.getByTestId('reader-chips');
 // the bars are the header and the chips row; the floating ? stays (mw-5r3p30.882)
 const all = (page: Page) => [header(page), chips(page)];
 
-const scrollText = (page: Page, by: number) =>
-  page.evaluate((px) => {
-    (document.querySelector('[data-reader]') as HTMLElement).scrollTop += px;
-  }, by);
+// each scroll waits for the bars to stop sliding, the saved place to be put back and the box to have room (scrollReaderBy, mw-fnvjof.17.274)
+const scrollText = scrollReaderBy;
 const scrollToEnd = (page: Page) =>
   page.evaluate(() => {
     const box = document.querySelector('[data-reader]') as HTMLElement;

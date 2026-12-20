@@ -129,6 +129,30 @@ export async function afterRestore(page: Page): Promise<void> {
   await afterFrames(page);
 }
 
+/**
+ * Scrolls the Reader's text box by `by` px (a += on its scrollTop, as a finger's scroll moves it, the scroll event following) once the page is ready to take it: the bars have finished sliding
+ * and every box is still (untilStill), a saved place is not being put back (data-restoring, which would move the box under the scroll), and the box has room to go that way (at least 200 px, or
+ * `by`, if that is less: a row or a chapter's text that arrives late is what gives it). A scroll taken while the page is on its way is clamped or undone, and the check after it reads the bars
+ * as they were (mw-fnvjof.17.274). A `by` of 100000 means "to the end": it needs the 200 px of room too.
+ */
+export async function scrollReaderBy(page: Page, by: number): Promise<void> {
+  await untilStill(page, '[data-reader]');
+  await expect(page.locator('[data-reader]'), 'the Reader has put the saved place back').not.toHaveAttribute('data-restoring', /.*/);
+  const need = Math.min(Math.abs(by), 200);
+  await untilSettled(
+    () =>
+      page.evaluate(() => {
+        const box = document.querySelector('[data-reader]') as HTMLElement | null;
+        return box ? { room: box.scrollHeight - box.clientHeight - box.scrollTop, top: box.scrollTop } : null;
+      }),
+    (seen) => (seen === null ? 'no Reader box' : (by > 0 ? seen.room : seen.top) < need ? `the box has ${by > 0 ? seen.room : seen.top} px to scroll ${by > 0 ? 'down' : 'up'}, ${need} wanted` : null),
+    { message: 'the Reader has room to scroll' },
+  );
+  await page.evaluate((px) => {
+    (document.querySelector('[data-reader]') as HTMLElement).scrollTop += px;
+  }, by);
+}
+
 /** How long after a two-finger tap on the Reader's text the app drops a click (CLICK_GUARD_MS in src/immersive.ts: the click a phone may send after the tap). */
 const TWO_FINGER_CLICK_GUARD_MS = 600;
 
