@@ -295,16 +295,16 @@ Gen.19:30#24	V-AAI-3S	οἰκέω		0.80
 Gen.19:30#32	N-NPF	θυγάτηρ		0.80	
 Gen.19:30#33	P-GSM	αὐτός		0.80	
 Gen.19:30#35	P-GSM	αὐτός		0.80	
-Gen.19:31#4	N-NSF	πρεσβύτερος	guess	0.40	guess: the model chose outside the candidates
+Gen.19:31#4	N-NSF	πρεσβύτερος		0.80	
 Gen.19:32#9	V-APS-1P	κοιμάω		0.80	
 Gen.19:32#11	P-GSM	αὐτός		0.80	
 Gen.19:32#13	V-AAS-1P	ἐξανίστημι		0.80	
 Gen.19:32#18	N-ASN	σπέρμα		0.80	
 Gen.19:33#5	P-GPF	αὐτός		0.80	
-Gen.19:33#14	N-NSF	πρεσβύτερος	guess	0.40	guess: the model chose outside the candidates
+Gen.19:33#14	N-NSF	πρεσβύτερος		0.80	
 Gen.19:33#27	T-DSN	ὁ		0.80	
 Gen.19:33#28	V-APN	κοιμάω		0.80	
-Gen.19:34#8	N-NSF	πρεσβύτερος	guess	0.40	guess: the model chose outside the candidates
+Gen.19:34#8	N-NSF	πρεσβύτερος		0.80	
 Gen.19:34#14	ADV	ἐχθές		0.80	
 Gen.19:34#28	V-APM-2S	κοιμάω		0.80	
 Gen.19:34#30	P-GSM	αὐτός		0.80	
@@ -316,7 +316,7 @@ Gen.19:35#26	V-APN	κοιμάω		0.80
 Gen.19:36#5	N-NPF	θυγάτηρ		0.80	
 Gen.19:36#6	N-GSM	Λώτ		0.80	
 Gen.19:36#10	P-GPF	αὐτός		0.80	
-Gen.19:37#4	N-NSF	πρεσβύτερος	guess	0.40	guess: the model chose outside the candidates
+Gen.19:37#4	N-NSF	πρεσβύτερος		0.80	
 Gen.19:37#8	T-ASN	ὁ		0.80	
 Gen.19:37#9	N-ASN	ὄνομα		0.80	
 Gen.19:37#10	P-GSM	αὐτός		0.80	
