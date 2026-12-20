@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.683
+_2026-12-20_
+- Fixed: The round tutor button no longer covers the Close, Done or zoom buttons of a panel or sheet.
+
 ## 0.7.682
 _2026-12-20_
 - Fixed: In the Old Testament, 'God' now goes with the Greek word for God and not the word for Lord, and a 'Lord' that had no Greek word (Genesis 4:13, 30:30) now has one.

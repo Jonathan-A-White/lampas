@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.683",
+    "date": "2026-12-20",
+    "story": "mw-fnvjof.17.497",
+    "kind": "fixed",
+    "text": "The round tutor button no longer covers the Close, Done or zoom buttons of a panel or sheet."
+  },
+  {
     "version": "0.7.682",
     "date": "2026-12-20",
     "story": "mw-u2w5klk.349.263",
