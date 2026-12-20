@@ -226,10 +226,9 @@ describeFeature(feature, ({ Scenario }) => {
     await waitFor(() => expect(groupButtons().filter((t) => t.startsWith(title))).toEqual([]));
   };
   /** Opens the page `title` from the Settings home. The home lists its groups from values it reads after the dials move, later than Which languages? shows the choice (a loaded host
-   * holds that read): the list may still be the one of the choice before, so the step waits for the group to be listed, not asks for its button the moment the list is drawn (mw-ar5k42b.36). */
+   * holds that read): the list may still be the one of the choice before: openSettingsGroup waits for the group's button itself (mw-ar5k42b.36, mw-ar5k42b.62), so this step does not. */
   const openPage = async (title: string): Promise<void> => {
     await toHome();
-    await waitFor(() => expect(groupButtons().filter((t) => t.startsWith(title)), `the Settings home lists ${title}: ${groupButtons().join(' | ')}`).not.toEqual([]));
     await openSettingsGroup(user, title === 'Learning' ? 'greek' : 'listening');
   };
   const pageHas = async (_: unknown, title: string, name: string): Promise<void> => {
