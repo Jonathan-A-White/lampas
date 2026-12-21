@@ -45,7 +45,7 @@ export interface StripRest {
   canZoomOut: boolean;
   /** what a screen reader hears of it: '778 to 678 BC, Isaiah 1' */
   stands: string;
-  /** the year in the middle, as the data counts it (negative BC): what Bible Mapper's timeline opens at */
+  /** the year in the middle, as the data counts it (negative BC): the year the strip's middle stands on */
   year: number;
   /** the open book has a dated event (one with none opens on the whole Bible, with no column) */
   dated: boolean;

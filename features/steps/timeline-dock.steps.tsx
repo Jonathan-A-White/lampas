@@ -171,17 +171,14 @@ describeFeature(feature, ({ Scenario }) => {
     });
   });
 
-  Scenario("The credit line shows and the Bible Mapper link opens at the strip's year", ({ Given, Then, And }) => {
+  Scenario("The credit line shows and there is no link to Bible Mapper's timeline", ({ Given, Then, And }) => {
     Given('the Timeline is docked beside {string}', docked);
     Then('the dock shows the credit {string}', (_, credit: string) => {
       expect(squash(dockEl()!.querySelector('[data-timeline-credit]')?.textContent)).toBe(credit);
     });
-    And('the link {string} opens {string}', async (_, name: string, href: string) => {
+    And('the dock has no link {string}', async (_, name: string) => {
       await stripReady();
-      const link = within(dockEl()!).getByRole('link', { name });
-      await waitFor(() => expect(link).toHaveAttribute('href', href));
-      expect(link).toHaveAttribute('target', '_blank');
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(within(dockEl()!).queryByRole('link', { name })).toBeNull();
     });
   });
 

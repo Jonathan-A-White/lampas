@@ -57,11 +57,13 @@ test('Genesis 10:19 has Maps · 6; the sheet groups the maps; a map opens with i
   await expect.poll(async () => picture.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(asked.length).toBe(1);
   await expect(map.locator('[data-map-credit]')).toHaveText('Map by David P. Barrett, biblemapper.com');
-  // the map's own credit line; the Timeline door's credit (data-map-timeline-credit) is a second biblemapper.com link beside it
+  // the map's own credit line; there is no Timeline door (Lampas has its own timeline), so no second credit
   await expect(map.locator('[data-map-credit]').getByRole('link', { name: 'biblemapper.com' })).toHaveAttribute('href', 'https://biblemapper.com');
   await expect(map.getByRole('link', { name: 'About this map' })).toHaveAttribute('href', /^https:\/\/biblemapper\.com\/blog\//);
   await expect(map.getByRole('link', { name: 'Full size' })).toHaveAttribute('href', /^https:\/\/biblemapper\.com\/blog\//);
   await expect(map.getByRole('link', { name: 'All maps for Genesis 10 at Bible Mapper' })).toHaveAttribute('href', 'https://biblemapper.com/blog/mapfinder/?ref=Genesis%2010');
+  await expect(map.getByRole('link', { name: /^Timeline at/ })).toHaveCount(0);
+  await expect(map.locator('[data-map-timeline-credit]')).toHaveCount(0);
   await shot(page, 'maps-map');
 
   // a tap toggles the picture between the width of its box and twice it, panned by scrolling the box

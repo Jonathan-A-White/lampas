@@ -1,7 +1,7 @@
 Feature: The timeline in the Reader's split
   The Verse view's Split sheet offers Timeline beside the texts and the map (mw-fnvjof.17.317.2, docs/timeline-design.md). Chosen, it docks under the passage: a strip of
   Theographic's dated events and lives that opens at the chapter's time, with Whole Bible on the dock's row, Zoom out and Zoom in at the ruler's end, the data's credit line
-  under the strip and the link to Bible Mapper's own timeline. That the dock holds the timeline is kept, so a reload brings it back. jsdom has no layout: the steps give the
+  under the strip. That the dock holds the timeline is kept, so a reload brings it back. jsdom has no layout: the steps give the
   strip a box of 390 by 282 px, and the layout itself is proven by tests/e2e/timeline-dock.spec.ts.
 
   Scenario: The Split sheet offers Timeline beside the texts and the map
@@ -21,10 +21,10 @@ Feature: The timeline in the Reader's split
     And the strip has a button "Prophecies of Isaiah, about 759 to 697 BC"
     And the strip has a button for the life of "Uzziah", "Jotham", "Ahaz" and "Hezekiah"
 
-  Scenario: The credit line shows and the Bible Mapper link opens at the strip's year
+  Scenario: The credit line shows and there is no link to Bible Mapper's timeline
     Given the Timeline is docked beside "Isaiah 1"
     Then the dock shows the credit "Theographic Bible Metadata, Robert Rouse, CC BY-SA 4.0; traditional dating (Floyd Nolen Jones, after Ussher)"
-    And the link "Timeline at Bible Mapper" opens "https://biblemapper.com/timeline/?date=-728"
+    And the dock has no link "Timeline at Bible Mapper"
 
   Scenario: Whole Bible zooms out to the whole Bible and back
     Given the Timeline is docked beside "Isaiah 1"
