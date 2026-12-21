@@ -44,6 +44,8 @@ export function TimelineDock({ book, chapter, chapterName, box, onStrip, onRest,
       <p ref={setCredit} data-timeline-credit className="px-3 py-1 text-sm text-muted">
         {TIMELINE_CREDIT}
       </p>
+      {/* a little room under the credit, the last thing in the body: scrolled to the end its last line is whole, not touching the box's edge (a half pixel of rounding cut it, with nothing under it) */}
+      <div className="h-2" aria-hidden="true" />
     </div>
   );
 }
