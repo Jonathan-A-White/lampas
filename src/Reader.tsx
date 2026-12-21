@@ -1195,7 +1195,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           }}
           onMap={() => {
             setChoosing(false);
-            openMaps({ book: dockBook, chapter: dockChapter });
+            openMaps({ book: dockBook, chapter: dockChapter }, undefined, () => setChoosing(true));
           }}
         />
       ) : null}
