@@ -6,9 +6,8 @@
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 7,
+      "model": 6,
       "leftovers": [
-        ["1:4:coasts", "added-jos"],
         ["1:7:hand", "added-jos"],
         ["1:8:how", "added-jos"],
         ["1:8:make", "added-jos"],
