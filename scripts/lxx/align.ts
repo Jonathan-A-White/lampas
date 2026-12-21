@@ -292,6 +292,9 @@ const BEFORE_NOUN = new Set([
   'of', 'in', 'on', 'upon', 'from', 'with', 'by', 'for', 'at', 'into', 'unto', 'over', 'under', 'among', 'between', 'through', 'against',
 ]);
 
+/** Nouns that end -ing and are no verb's form: 'the evening' (Zephaniah 2:7) is no English of καταλύσουσιν. */
+const NOUNS_IN_ING = new Set(['morning', 'evening', 'thing', 'nothing', 'something', 'anything', 'everything', 'offspring', 'spring', 'string', 'sling', 'ceiling']);
+
 /** An adverb of direction, never a verb: 'upwards.', 'afterward', 'toward', 'onward,' (not 'reward' nor 'steward'). */
 const DIRECTION = /^(?:up|down|back|for|on|after|to|in|out|home|heaven|east|west|north|south|sea|hither|thither|side)wards?$/;
 
@@ -300,14 +303,14 @@ const verbWord = (parse: string): boolean => /^V-[0-9A-Z]*[IMSON](?:-[123][SP])?
 
 /**
  * Whether the English word at `j` may be the English of the Greek word with this parse, as far as the parts of speech go (mw-u2w5klk.349.264; the pass by place gave the one English word of a gap to the one Greek word
- * of it, so 'tabernacle,' held ἐξαίρειν, 'forces.' ἐξαροῦσιν and 'upwards.' ἐπισκέψασθε): a Greek word that is no finite verb nor infinitive fits any word. One that is fits a word that ends -ed or -ing, and any other
+ * of it, so 'tabernacle,' held ἐξαίρειν, 'forces.' ἐξαροῦσιν and 'upwards.' ἐπισκέψασθε): a Greek word that is no finite verb nor infinitive fits any word. One that is fits a word that ends -ed or -ing (not 'evening' nor another of NOUNS_IN_ING), and any other
  * word unless it cannot be a verb: it comes right after a word that begins a noun phrase and does not end a clause (the 'tabernacle,' of 'the tabernacle,', the 'forces.' of 'their forces.'; not the 'Give' of
  * 'to her, Give') or it is an adverb of direction ('upwards.', 'downward'; not 'reward').
  */
 function verbFits(parse: string, tokens: readonly Token[], j: number): boolean {
   if (!verbWord(parse)) return true;
   const { letters } = tokens[j];
-  if (letters.length > 4 && /(ed|ing)$/.test(letters)) return true;
+  if (letters.length > 4 && /(ed|ing)$/.test(letters) && !NOUNS_IN_ING.has(letters)) return true;
   if (DIRECTION.test(letters)) return false;
   if (j === 0) return true;
   // a word that ends a clause opens no noun phrase after it: the object 'her' of 'said to her, Give me to drink' (Gen 24:45) is followed by a verb

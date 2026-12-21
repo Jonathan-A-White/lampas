@@ -177,6 +177,8 @@ describe('how a word is paired', () => {
         const out = alignVerse(around(text, imperative), gloss).verse;
         expect(chunkOf(out, english)?.g, text).toEqual([1]);
       }
+      // a noun that ends -ing is no verb's English: 'the evening' (Zep 2:7, Est 2:14) and 'the morning' (Jdg 9:33) held a verb by place
+      for (const text of ['And the evening God', 'And the morning God', 'And the thing God']) expect(alignVerse(around(text, imperative), gloss).verse.e.some((c) => c.g.includes(1)), text).toBe(false);
       // a 'her' that does not end a clause still opens a noun phrase: 'her travail' (Gen 35:16) is no verb's English
       const out = alignVerse(around('And her travail God', imperative), gloss).verse;
       expect(out.e.some((c) => c.g.includes(1))).toBe(false);
