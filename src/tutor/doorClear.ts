@@ -34,7 +34,8 @@ function obstacles(door: HTMLElement): Span[] {
       const r = control.getBoundingClientRect();
       if (r.width === 0 || r.height === 0 || r.right <= 0 || r.bottom <= 0 || r.left >= window.innerWidth || r.top >= window.innerHeight) continue;
       const on = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      if (on !== door && !(on && control.contains(on)) && !(on && row.contains(on))) continue;
+      // the ? is a button holding an svg: a point at the middle of a button under it answers the svg, so the ? is `door` or anything in it
+      if (!(on && door.contains(on)) && !(on && control.contains(on)) && !(on && row.contains(on))) continue;
       found.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
     }
   }

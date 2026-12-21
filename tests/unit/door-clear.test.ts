@@ -49,6 +49,16 @@ describe('keepDoorClear', () => {
     expect(door.style.bottom).toBe('362px');
   });
 
+  it('lifts the ? off a button it stands dead-centre over, where the point asked is the ?’s own round icon (mw-fnvjof.17.510)', () => {
+    // the ? is a button holding an svg: at the middle of a Done under it, elementFromPoint answers the svg, not the button
+    const door = stage(rect(310, 490, 66, 44));
+    door.innerHTML = '<svg aria-hidden="true"></svg>';
+    const icon = door.querySelector('svg')!;
+    document.elementFromPoint = () => icon;
+    keepDoorClear(door);
+    expect(door.style.bottom).toBe('362px');
+  });
+
   it('puts it just below the row where the room above is short of the shell’s bars', () => {
     const door = stage(rect(310, 90, 66, 44));
     door.getBoundingClientRect = () => {
