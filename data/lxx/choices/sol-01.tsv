@@ -43,7 +43,7 @@ Sol.1:7#21	N-GPM	ἑταῖρος		0.80
 Sol.1:8#4	F-2ASF	σεαυτοῦ		0.80	
 Sol.1:8#6	A-NSF	καλός		0.80	
 Sol.1:8#17	T-APF	ὁ		0.80	
-Sol.1:8#18	N-APF	ἔριφος	guess	0.40	guess: the model chose outside the candidates
+Sol.1:8#18	N-APF	ἔριφος		0.80	
 Sol.1:9#1	T-DSF	ὁ		0.80	
 Sol.1:9#2	N-DSF	ἵππος		0.80	
 Sol.1:9#6	N-GSM	Φαραώ		0.80	

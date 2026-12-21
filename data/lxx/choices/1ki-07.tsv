@@ -402,7 +402,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.19:19#31	P-GSM	αὐτός		0.80	
 1Ki.19:20#3	N-NSM	Ἐλεισαῖε		0.80	
 1Ki.19:20#4	T-APF	ὁ		0.80	
-1Ki.19:20#5	N-APF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+1Ki.19:20#5	N-APF	βοῦς		0.80	
 1Ki.19:20#8	PREP	ὀπίσω		0.80	
 1Ki.19:20#9	N-GSM	Ἡλίας		0.80	
 1Ki.19:20#12	V-FAI-1S	καταφιλέω		0.80	
