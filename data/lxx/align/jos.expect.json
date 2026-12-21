@@ -60,14 +60,12 @@
     },
     "4": {
       "gaps": 0,
-      "model": 7,
+      "model": 5,
       "leftovers": [
         ["4:3:across", "added-jos"],
         ["4:3:yourselves", "added-jos"],
-        ["4:5:carry", "added-jos"],
-        ["4:5:thence", "added-jos"],
         ["4:13:thousand", "added-jos"],
-        ["4:19:month", "added-jos"],
+        ["4:19:day", "added-jos"],
         ["4:22:land", "added-jos"]
       ]
     },
