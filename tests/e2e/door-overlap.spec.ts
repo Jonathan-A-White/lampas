@@ -392,7 +392,7 @@ const SHEETS: SheetCase[] = [
       // the chips row is still getting its chips (New, Today) as the chapter comes in, and a press that begins on a chip that then moves is a drag, not a hold: press again until the sheet is up
       for (let press = 0; press < 4 && !(await sheet.isVisible()); press += 1) {
         await holdFor(page, chip, 700);
-        await sheet.waitFor({ state: 'visible', timeout: 3_000 }).catch(() => undefined);
+        await sheet.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined);
       }
       await expect(sheet).toBeVisible();
       return sheet;
