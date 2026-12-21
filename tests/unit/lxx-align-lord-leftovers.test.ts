@@ -27,3 +27,18 @@ describe("the 'Lord' leftovers of the sidecars", () => {
     expect(lords().filter((l) => l.book === '2sa').map((l) => l.key)).not.toContain('2:5:lord');
   });
 });
+
+// Story mw-u2w5klk.349.271, a finding of .265: the same slip hides behind 'God', 'Lord', 'master' and 'Christ' (English of θεός, κύριος, Χριστός), so a leftover of those words
+// that is keyed with its book's shared 'added-<book>' reason has not been read against its own verse.
+describe("the 'God', 'master' and 'Christ' leftovers of the sidecars", () => {
+  it("none is keyed with a shared 'added-' reason", () => {
+    const shared = expectBooks().flatMap((book) => {
+      const sidecar = readExpect(book)!;
+      return Object.values(sidecar.chapters)
+        .flatMap((c) => c.leftovers ?? [])
+        .filter(([key, why]) => /:(god|lord|master|christ)$/.test(key) && why.startsWith('added-') && why in sidecar.reasons)
+        .map(([key, why]) => `${book} ${key}: ${why}`);
+    });
+    expect(shared).toEqual([]);
+  });
+});
