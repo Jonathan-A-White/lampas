@@ -19,7 +19,7 @@
     },
     "2": {
       "gaps": 0,
-      "model": 22,
+      "model": 19,
       "leftovers": [
         ["2:1:land", "added-jos"],
         ["2:1:men", "added-jos"],
@@ -32,12 +32,9 @@
         ["2:8:forth", "added-jos"],
         ["2:8:lain", "added-jos"],
         ["2:8:men", "added-jos"],
-        ["2:8:top", "added-jos"],
         ["2:11:god", "added-jos"],
         ["2:13:save", "added-jos"],
-        ["2:18:family", "added-jos"],
         ["2:19:found", "added-jos"],
-        ["2:19:guilt", "added-jos"],
         ["2:19:responsible", "added-jos"],
         ["2:21:departed", "added-jos"],
         ["2:21:sent", "added-jos"],
