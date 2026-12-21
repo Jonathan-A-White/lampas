@@ -4,7 +4,7 @@ import { shot } from './shot';
 import { openUnlicensed, openUnlocked } from './unlocked';
 import { openSettings, settingsHeading } from './openSettings';
 import { asInstalledApp } from './installed';
-import { afterFrames, afterRestore, afterTwoFingerTap, scrollReaderBy, untilPlaceKept, untilStill } from '../support/settled';
+import { afterFrames, afterRestore, holdPlace, afterTwoFingerTap, scrollReaderBy, untilPlaceKept, untilStill } from '../support/settled';
 
 // With Immersive reader On and the bars away, one quiet line at the foot says where he is: the book and chapter and how far through the chapter's
 // text he has scrolled, like a Kindle's "Page 9 of 187 · 12%" (mw-5r3p30.298). With the setting Off it is there all the time (mw-5r3p30.1028); with it On it is there with the bars brought
@@ -129,6 +129,19 @@ test('it reads the book and chapter and a percent that rises as the text is scro
   expect(second).toBeLessThan(100);
 });
 
+/** One look that scrolls the Reader's box so the bottom of the verse `fromEnd` from its end (1 is the last) is at the box's bottom: how far it was (`gap`), whether it is there now (`held`), and the room left under the box (`left`). */
+async function putVerseBottomAtFoot(page: Page, fromEnd: number): Promise<{ gap: number; held: boolean; left: number }> {
+  return page.evaluate((n) => {
+    const box = document.querySelector('[data-reader]') as HTMLElement;
+    const verses = box.querySelectorAll('[data-verse]');
+    const verse = verses[verses.length - n] as HTMLElement;
+    const gap = verse.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+    if (Math.abs(gap) > 1) box.scrollTop += gap;
+    const after = verse.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+    return { gap, held: Math.abs(after) <= 1, left: box.scrollHeight - box.clientHeight - box.scrollTop };
+  }, fromEnd);
+}
+
 // 100% means the last verse is read (mw-5r3p30.479): with the last verse's bottom at the foot of the box the line reads 100%, though the chapter's
 // links sit under it and the box could scroll further; it was 93% there, and 100% came only at the page's end.
 test('with the last verse of Mark 12 scrolled to the foot the line reads 100%, though the box scrolls further', async ({ page }) => {
@@ -137,26 +150,15 @@ test('with the last verse of Mark 12 scrolled to the foot the line reads 100%, t
   await expect(place(page)).toBeVisible();
   // the bars have finished sliding away before the last verse is measured
   await untilStill(page);
-  // the last verse's bottom to the box's bottom
-  const left = await page.evaluate(() => {
-    const box = document.querySelector('[data-reader]') as HTMLElement;
-    const verses = box.querySelectorAll('[data-verse]');
-    const last = verses[verses.length - 1] as HTMLElement;
-    box.scrollTop += last.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
-    return box.scrollHeight - box.clientHeight - box.scrollTop;
-  });
+  // the last verse's bottom to the box's bottom, put there again at every look until two looks in a row find it there (one scroll is not a place while fonts and lines arrive late)
+  const last = await holdPlace(() => putVerseBottomAtFoot(page, 1), "the last verse's bottom is at the box's bottom and the page has stopped moving");
   // text is still to come under the last verse
-  expect(left).toBeGreaterThan(20);
+  expect(last.left).toBeGreaterThan(20);
   await expect.poll(() => percentOf(page)).toBe(100);
 
   // a verse earlier is not the end (the page has stopped moving first: the foot's row and the bars may still be sliding)
   await untilStill(page);
-  await page.evaluate(() => {
-    const box = document.querySelector('[data-reader]') as HTMLElement;
-    const verses = box.querySelectorAll('[data-verse]');
-    const before = verses[verses.length - 2] as HTMLElement;
-    box.scrollTop += before.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
-  });
+  await holdPlace(() => putVerseBottomAtFoot(page, 2), "the verse before the last has its bottom at the box's bottom and the page has stopped moving");
   await expect.poll(() => percentOf(page)).toBeLessThan(100);
 });
 
