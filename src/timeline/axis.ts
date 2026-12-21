@@ -30,7 +30,7 @@ export function dayLabel(t: number): string {
   return `${day - DAYS[month] + 1} ${MONTH_NAMES[month]}`;
 }
 
-/** The year at a place on the axis, as the data counts it: negative for BC, never 0. It is what Bible Mapper's own timeline takes (`?date=`). */
+/** The year at a place on the axis, as the data counts it: negative for BC, never 0. It is the year the strip's middle stands on. */
 export function yearOf(t: number): number {
   const year = Math.floor(t + 1e-9);
   return year <= 0 ? year - 1 : year;

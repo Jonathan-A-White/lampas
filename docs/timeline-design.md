@@ -88,7 +88,7 @@ is 731 px in a tab and 683 px in the installed app, and Half leaves 321 px and 2
 
 1. the strip: one picture, `STRIP_FULL` tall while the body has that much, growing with a taller body, never under `STRIP_MIN` (the dock's smallest body for a timeline: T2 passes it to `boundsOf` as a map passes its credit row);
 2. the credit line the data asks for (`TIMELINE_CREDIT`, three lines of 14 px at 390 px), the first thing under the strip. Its height is the strip's to give: `strip = max(STRIP_MIN, min(body, max(STRIP_FULL, body - credit)))`, so on the installed phone at Half the strip has all five lanes and the credit is one small scroll down, and from a 350 px body up the credit is in view whole (decision D2);
-3. `Timeline at Bible Mapper`, the link the maps already have, here opening Bible Mapper's own timeline at the year in the middle of the strip (`?date=<signed year>`).
+3. (Dropped, mw-fnvjof.17.518: the link `Timeline at Bible Mapper` is gone from the dock and the maps.)
 
 **The strip**, top to bottom, sketched no wider than the 30 characters a phone's code box shows whole (so not to scale: the pictures above are):
 
@@ -381,7 +381,7 @@ be carried into `src/timeline/` as TypeScript nearly as it stands, its numbers a
 2. At 390x844 with the timeline docked at Half, Isaiah 1: the handle row reads `Timeline`, `Whole Bible` (not pressed) and `Close`; the strip is 282 px tall with the credit line under it; the chapter's column takes 62% of the width within 2 px, in the middle; `Prophecies of Isaiah` and the four kings each have a button over the picture (e2e, tests/e2e/timeline-dock.spec.ts).
 3. A drag of 80 px moves the strip 72 px and stays; a slow drag of 20 px settles back on the chapter; a fling goes on after the finger lifts and comes to rest; with the chapter out of view `‹ Isaiah 1` or `Isaiah 1 ›` stands at its side and flies back (e2e; the prototype's `--check` is the pattern).
 4. A pinch of two fingers (CDP touch) zooms about the place between them; `Zoom in` and `Zoom out` double and halve and carry `data-repeat`; `Whole Bible` flies out, is pressed, and pressed again flies back to where he was (e2e, `hasTouch`).
-5. A drag up the strip scrolls the dock's body to the credit and `Timeline at Bible Mapper`, whose address carries the year in the middle of the strip; a drag in the dock never turns the chapter (e2e).
+5. A drag up the strip scrolls the dock's body to the credit; a drag in the dock never turns the chapter (e2e).
 6. `Earlier`, `Later`, `Zoom in`, `Zoom out` are reachable with no gesture, the arrows, + and -, and Home work on the focused strip, and docs/accessibility.md's table has the rows (unit test, tests/unit/gesture-only-doc.test.ts; e2e, tests/e2e/no-gesture-only.spec.ts extended).
 7. Under reduced motion a let-go does not glide and `Whole Bible` arrives at once (e2e, `reducedMotion: 'reduce'`).
 8. The strip draws from the theme's tokens: Light, Dark, Sepia and High contrast each pass the axe check of docs/accessibility.md with the dock open (e2e).

@@ -41,7 +41,7 @@ describe('time on the strip (src/timeline/axis.ts)', () => {
     expect(yearLabel(0)).toBe('1 BC');
   });
 
-  it("gives the year at a place as the data counts it (negative BC, no year 0): what Bible Mapper's timeline takes", () => {
+  it("gives the year at a place as the data counts it (negative BC, no year 0)", () => {
     expect(yearOf(tOf(-759))).toBe(-759);
     expect(yearOf(tOf(-759) + 0.6)).toBe(-759);
     expect(yearOf(0.5)).toBe(-1);

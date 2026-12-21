@@ -12,7 +12,7 @@ import { openVerseView } from './verse-view';
 
 // The timeline in the Reader's split (mw-fnvjof.17.317.2, docs/timeline-design.md 'For the build stories'): the Verse view's Split sheet offers Timeline beside the texts and the map; chosen, it
 // docks a strip under the passage that opens at the chapter's time with the chapter's events and people marked; a drag left and right moves through time and lets go into a glide, a pinch
-// or the buttons zoom, Whole Bible flies out and back; the credit line shows and 'Timeline at Bible Mapper' is reached by scrolling the dock; the setting splitTimeline brings it back on
+// or the buttons zoom, Whole Bible flies out and back; the credit line shows (and there is no link to Bible Mapper's timeline) and is reached by scrolling the dock; the setting splitTimeline brings it back on
 // a reload. A phone-width layout claim: 390x844, with touch. The strip times the finger and its own motion by the page's clock (performance.now), so the clock is installed, a drag is
 // tests/support/gesture.ts's (which runs the clock while the finger is down) and what a let-go starts is run with pageTime, never waited for on the host's clock.
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
@@ -309,14 +309,12 @@ test('a pinch of two fingers zooms about the place between them; Zoom in and Zoo
   await expect(wholeBible(page)).toHaveAttribute('aria-pressed', 'false');
 });
 
-test("a drag up the strip scrolls the dock's body to the credit and 'Timeline at Bible Mapper', whose address carries the year in the middle of the strip; a drag on the strip never turns the chapter", async ({ page }) => {
+test("a drag up the strip scrolls the dock's body to the credit, with no link to Bible Mapper's timeline under it; a drag on the strip never turns the chapter", async ({ page }) => {
   await openDocked(page);
   const box = (await strip(page).boundingBox())!;
   const home = await stands(page);
   const body = page.locator('[data-dock-body]');
-  const link = dock(page).getByRole('link', { name: 'Timeline at Bible Mapper', exact: true });
-  await expect(link).toHaveAttribute('href', 'https://biblemapper.com/timeline/?date=-728');
-  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(dock(page).getByRole('link', { name: 'Timeline at Bible Mapper', exact: true })).toHaveCount(0);
 
   // a long drag left on the strip moves time; the chapter above stays Isaiah 1 (the chapter swipe is the passage's)
   // (from 290 px: the tutor's floating ? stands over the strip's top right corner, and a drag that began on it would be the button's own)
@@ -325,18 +323,12 @@ test("a drag up the strip scrolls the dock's body to the credit and 'Timeline at
   const moved = await stands(page);
   expect(px(moved, home)).toBeGreaterThan(250);
   await expect(page.getByRole('heading', { name: 'Isaiah 1', level: 1 })).toBeVisible();
-  // the link follows the strip: the year now in its middle
-  const year = Number(new URL((await link.getAttribute('href'))!).searchParams.get('date'));
-  expect(year).toBeGreaterThan(-728);
-  expect(year).toBeLessThan(-400);
 
   // up and down are the page's: the body scrolls (the browser takes the finger for its own scroll), and no time moves
   await swipe(page, [195, box.y + 200], [195, box.y + 60], { with: 'touch', restMs: 80 });
   await expect.poll(() => body.evaluate((el) => el.scrollTop)).toBeGreaterThan(20);
   expect(Math.abs(px(await stands(page), moved))).toBeLessThan(0.5);
   await expect(page.locator('[data-timeline-credit]')).toBeInViewport({ ratio: 1 });
-  await expect(link).toBeInViewport({ ratio: 1 });
-  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await shot(page, 'timeline-dock-credit');
 });
 
@@ -378,7 +370,7 @@ test('the dock pulled to its smallest keeps the least strip: the name, one lane 
   await shot(page, 'timeline-dock-small');
 });
 
-test("in the installed app at Half the phone's bar is kept clear once, under the place line: the dock keeps no foot of its own, the strip has its five lanes, and the credit and the link are one scroll down", async ({ page }) => {
+test("in the installed app at Half the phone's bar is kept clear once, under the place line: the dock keeps no foot of its own, the strip has its five lanes, and the credit is one scroll down", async ({ page }) => {
   // the installed app keeps 48 px clear at the foot of the screen for the phone's bar (src/layout/barFloor.ts). The place line under the Reader's box stands on that floor (its row is 70 px at
   // 390x844), so the dock above it keeps none of its own (mw-fnvjof.17.317.18: it kept 48 px too, the bar cleared twice, and the room under the handle row at Half was 250 px, four lanes):
   // all of Half under the row is the body's, the 282 of docs/timeline-design.md 'Layout' and more
@@ -401,7 +393,7 @@ test("in the installed app at Half the phone's bar is kept clear once, under the
   await expect(strip(page).getByRole('button', { name: /^Prophecies of Isaiah, about 759 to 697 BC$/ })).toBeVisible();
   await body.evaluate((el) => el.scrollTo(0, el.scrollHeight));
   await expect(page.locator('[data-timeline-credit]')).toBeInViewport({ ratio: 1 });
-  await expect(dock(page).getByRole('link', { name: 'Timeline at Bible Mapper', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(dock(page).getByRole('link', { name: 'Timeline at Bible Mapper', exact: true })).toHaveCount(0);
   await shot(page, 'timeline-dock-installed');
 });
 
