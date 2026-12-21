@@ -15,6 +15,8 @@ import { ALIGN_CHOICES_DIR, alignChoicesName, applyFixes, FIX_RUN, readModelRows
 import { type Shipped } from '../../scripts/lxx/ship';
 import { OLD_TESTAMENT, REPORT_DOC, REPORT_END, runReport } from '../../scripts/lxx/report';
 import { GAPS_DOC, runGrammarGaps, SHIPPED_DIRS } from '../../scripts/lxx/grammar-gaps';
+import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, readPinned } from '../../scripts/lxx/sources';
+import { booksOfFile } from '../../scripts/lxx/morpheus-check';
 import { alignedDiffs, fixChunkText, joined, pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
@@ -142,9 +144,14 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
   // a doc that records a book this host has a cache for is itself the problem, since a host that has it never judges the doc. The fix is `npm run lxx:report -- --force` and `npm run lxx:grammar-gaps -- --force`.
   it("has a report and a grammar-gaps doc that name no book this host has a cache for, and are what a fresh run writes", async () => {
     const problems: string[] = [];
-    const here = withoutList(OLD_TESTAMENT.map(([c]) => c.toLowerCase()).filter((c) => !existsSync(morpheusCacheFile(real.morpheusDir, c))));
+    const lacking = (codes: readonly string[]): string => withoutList(codes.filter((c) => !existsSync(morpheusCacheFile(real.morpheusDir, c))));
     const out = mkdtempSync(join(tmpdir(), 'lampas-lxx-docs-'));
     dirs.push(out);
+    // Swete's file from the sources this run was given, not the cwd's data/raw (a worktree has none, and grammar-gaps then asks the 39 only)
+    const swete = { versification: readPinned(real.rawDir, SWETE, SWETE_VERSIFICATION), words: readPinned(real.rawDir, SWETE, SWETE_WORDS) };
+    // the two docs ask different books (mw-u2w5klk.968): the report the Old Testament's 39 (runReport's books), the grammar-gaps doc every book of Swete's file, the 60 (mw-u2w5klk.961)
+    const hereReport = lacking(OLD_TESTAMENT.map(([c]) => c.toLowerCase()));
+    const hereGaps = lacking(booksOfFile(swete));
     for (const [file, command] of [
       [REPORT_DOC, 'npm run lxx:report -- --force'],
       [GAPS_DOC, 'npm run lxx:grammar-gaps -- --force'],
@@ -153,13 +160,13 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
       const named = (recorded === undefined || recorded === 'none' ? [] : recorded.split(', ')).filter((c) => existsSync(morpheusCacheFile(real.morpheusDir, c)));
       if (named.length > 0) problems.push(`${file} says it was derived without the Morpheus cache of ${named.join(', ')}, which is in ${real.morpheusDir}: run \`${command}\``);
     }
-    if (recordedWithout(readFileSync(GAPS_DOC, 'utf8')) === here) {
+    if (recordedWithout(readFileSync(GAPS_DOC, 'utf8')) === hereGaps) {
       const fresh = join(out, 'gaps.md');
-      runGrammarGaps(['--dir', shippedDir, '--out', fresh, '--force'], { morpheusDir: real.morpheusDir });
+      runGrammarGaps(['--dir', shippedDir, '--out', fresh, '--force'], { morpheusDir: real.morpheusDir, input: swete });
       // the doc names the folder it read (the one the deploy ships to, dist/data-lxx); this test read a temporary one
       if (readFileSync(fresh, 'utf8').split(shippedDir).join(SHIPPED_DIRS[0]) !== readFileSync(GAPS_DOC, 'utf8')) problems.push(`${GAPS_DOC} is stale: run \`npm run lxx:ship -- --out dist/data-lxx\` and \`npm run lxx:grammar-gaps -- --force\``);
     }
-    if (recordedWithout(readFileSync(REPORT_DOC, 'utf8')) === here) {
+    if (recordedWithout(readFileSync(REPORT_DOC, 'utf8')) === hereReport) {
       const doc = join(out, 'report.md');
       const { text } = await runReport(['--force'], { doc, rawDir: real.rawDir, morpheusDir: real.morpheusDir });
       const books = (t: string): string => t.slice(t.indexOf('### The books'), t.indexOf(REPORT_END));
