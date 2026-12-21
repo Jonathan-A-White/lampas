@@ -496,3 +496,27 @@ describe('the genders and slots a noun was owed (mw-u2w5klk.947)', () => {
     has(listedBy('χοῦς', [own('χοῦς', 'χουσ', 'N-NSF', 389)]), 'χοῦς N-NSF');
   });
 });
+
+// Story mw-u2w5klk.954, slice 3 of the fold: the shapes of the fold's closing sweep over the guess rows of gen, 2ch, jer, mal and ecc (and the books beside them) whose article is feminine and whose noun the lexicon gives masculine only: τὰς βόας
+// (Gen.18:7#4, 1Ki.19:20#5, 1Sa.6:7#18, 1Sa.6:14#26: the listing had βοῦς N-APM alone), τὰς ἐρίφους (Sol.1:8#18) and αἱ γείτονες (Rut.4:17#5). Each candidate list is the real one of the listing before the fix (2026-12-21).
+// .930 (Ecc.12:7#4 χοῦς) already passed on main (slice 1); the case above keeps it.
+describe('the feminine of βοῦς, ἔριφος and γείτων is offered beside the masculine (mw-u2w5klk.954)', () => {
+  const slice = { lexicon: readTbesg([['βοῦς', 'N-M'], ['ἔριφος', 'N-M'], ['γείτων', 'N-M'], ['λέων', 'N-M']].map(([l, p], i) => row(i + 80, l, p)).join('\n')), ntPos: new Map<string, Set<string>>() };
+  const listedBy = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: [NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), undefined, slice)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('lists βοῦς N-APF beside N-APM for βόας (Gen.18:7#4, after τὰς)', () => {
+    has(listedBy('βόας', [cand('βοῦς', 'N-APM', 12, 'TAGNT')]), 'βοῦς N-APM', 'βοῦς N-APF');
+  });
+
+  it('lists ἔριφος N-APF beside N-APM for ἐρίφους (Sol.1:8#18) and γείτων N-NPF beside N-NPM for γείτονες (Rut.4:17#5)', () => {
+    has(listedBy('ἐρίφους', [cand('ἔριφος', 'N-APM', 3, 'rule: x')]), 'ἔριφος N-APM', 'ἔριφος N-APF');
+    has(listedBy('γείτονες', [cand('γείτων', 'N-NPM', 3, 'rule: x')]), 'γείτων N-NPM', 'γείτων N-NPF');
+  });
+
+  it('adds no feminine to a masculine noun that is not in SEPTUAGINT_FEMININE', () => {
+    expect(listedBy('λέοντας', [cand('λέων', 'N-APM', 3, 'rule: x')])).not.toContain(nfc('λέων N-APF'));
+  });
+});

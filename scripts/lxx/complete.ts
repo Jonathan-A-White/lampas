@@ -168,8 +168,8 @@ export const VIA_DICTIONARY = 'the dictionary lemma of the verb: TAGNT writes th
 export const VIA_JOINED = 'a compound Morpheus writes with a hyphen, joined as the lexicon has it';
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
 
-/** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: φάρμακος is τὰς φαρμακούς, the sorceresses (Mal.3:5#13, story mw-u2w5klk.947), σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3), and the name Μαδιάν the land, ἡ Μαδιάν (Jdg 6:16, 7:2). By bare letters. */
-export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν', 'παῖς', 'φάρμακος'].map(bareOf));
+/** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: φάρμακος is τὰς φαρμακούς, the sorceresses (Mal.3:5#13, story mw-u2w5klk.947), σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3), and the name Μαδιάν the land, ἡ Μαδιάν (Jdg 6:16, 7:2); βοῦς the cow, τὰς βόας (Gen.18:7#4), ἔριφος the she-goat, τὰς ἐρίφους (Sol.1:8#18) and γείτων the neighbour, αἱ γείτονες (Rut.4:17#5; story mw-u2w5klk.954). By bare letters. */
+export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν', 'παῖς', 'φάρμακος', 'βοῦς', 'ἔριφος', 'γείτων'].map(bareOf));
 /** Nouns the lexicon gives feminine that the Septuagint writes masculine too: ἅλων, the threshing-floor, TBESG's ἡ ἅλων, is τὸν ἅλωνα (2Sa.24:21#23, 24:24#30; Rut.3:3#17), and πάροδος, TBESG's feminine, the traveller of 2Sa.12:4#3. By bare letters (story mw-u2w5klk.699, .947). */
 export const SEPTUAGINT_MASCULINE: ReadonlySet<string> = new Set(['ἅλων', 'λιμός', 'πάροδος'].map(bareOf));
 export const VIA_MASCULINE = 'the masculine beside the feminine: the Septuagint writes this noun masculine too';
