@@ -211,11 +211,14 @@ describeFeature(feature, ({ Scenario }) => {
         expect(head.indexOf(copy)).toBe(0);
       });
     });
-    And('{string} comes after {string}', (_, later: string, earlier: string) => {
-      const names = within(within(viewEl()).getByRole('group', { name: 'Tools' }))
-        .getAllByRole('button')
-        .map((button) => squash(button.textContent));
-      expect(names.indexOf(later)).toBeGreaterThan(names.indexOf(earlier));
+    And('{string} comes after {string}', async (_, later: string, earlier: string) => {
+      // the tools line fills in as the verse's data arrives, so wait for it as the step before does
+      await waitFor(() => {
+        const names = within(within(viewEl()).getByRole('group', { name: 'Tools' }))
+          .getAllByRole('button')
+          .map((button) => squash(button.textContent));
+        expect(names.indexOf(later)).toBeGreaterThan(names.indexOf(earlier));
+      });
     });
     When('he taps {string} in the tools', async (_, name: string) => {
       await user.click(within(within(viewEl()).getByRole('group', { name: 'Tools' })).getByRole('button', { name, exact: true }));
