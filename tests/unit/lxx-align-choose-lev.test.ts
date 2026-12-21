@@ -3,12 +3,16 @@
 // (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under docs/lxx-align) are in tests/unit/lxx-align-choose.test.ts; here what the pass promised for Leviticus:
 // it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word; and no English content word sits where a tap opens the Verse view but those the sidecar names.
 // When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
 import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
-import { ALIGN_CHOICES_DIR, alignChoicesName, readModelRows } from '../../scripts/lxx/align-choose';
+import { ALIGN_CHOICES_DIR, alignChoicesName, answerOf, readModelRows } from '../../scripts/lxx/align-choose';
+import { suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
+import { OLD_TESTAMENT } from '../../scripts/lxx/report';
+import { runShip } from '../../scripts/lxx/ship';
 import { pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
@@ -308,5 +312,30 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
     const chunk = verse.e.find((c) => c.t === english);
     expect(chunk, `"${english}" in Lev 8:${n}`).toBeDefined();
     expect(chunk!.g.map((g) => plain(verse.g[g].t))).toEqual(greek.map(plain));
+  });
+});
+
+// Story mw-u2w5klk.349.277: Lev 8:21 'for' on εἰς (a burnt offering 'for' a sweet savour) was a suspect pair with no row, so the chapter's listing said 64 of 65 answered.
+describe.skipIf(!real.run)('the suspect pairs of the aligner in Leviticus 1 to 8', () => {
+  const suspects = new Map<number, ReturnType<typeof suspectPairs>>();
+  let runsDir = '';
+  beforeAll(async () => {
+    runsDir = mkdtempSync(join(tmpdir(), 'lampas-lxx-lev-runs-'));
+    await runShip(['--out', runsDir], { rawDir: real.rawDir, morpheusDir: real.morpheusDir, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => code === 'Lev'), log: () => undefined });
+    const lexicon = JSON.parse(readFileSync(join(runsDir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
+    for (const n of MODELLED) suspects.set(n, suspectPairs(JSON.parse(readFileSync(join(runsDir, 'lev', `${n}.json`), 'utf8')) as Chapter, lexicon));
+  }, 10 * HOOK_TIMEOUT_MS);
+  afterAll(() => rmSync(runsDir, { recursive: true, force: true }), HOOK_TIMEOUT_MS);
+
+  it("has an `ok` row or a `fix` row in the chapter's file for every one, Lev 8:21 'for' on εἰς included", () => {
+    for (const n of MODELLED) {
+      const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('lev', n)), 'utf8'));
+      const open = suspects.get(n)!.filter((x) => answerOf(x, rows) === undefined).map((x) => `${x.ref} @${x.g} ${x.text}`);
+      expect(open, `Lev ${n} unanswered`).toEqual([]);
+    }
+    const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('lev', 8)), 'utf8'));
+    const forPair = suspects.get(8)!.find((x) => x.ref.endsWith(':21') && x.text === 'for');
+    expect(forPair, "'for' of 8:21 is a suspect pair of the aligner").toBeDefined();
+    expect(answerOf(forPair!, rows)).toBe('ok');
   });
 });
