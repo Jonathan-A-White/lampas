@@ -73,6 +73,8 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
   };
 
   AfterEachScenario(() => {
+    // what goes quiet as the scenario is taken down is stamped with the scenario's own start time, whatever the step moved the clock to (the touch's +10 s): the next scenario reads it
+    now?.mockReturnValue(OPENED_AT);
     cleanup();
     stopReading();
     resetHandsFree();
@@ -108,6 +110,11 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
     place = at;
     const [name, chapter] = [at.slice(0, at.lastIndexOf(' ')), at.slice(at.lastIndexOf(' ') + 1)];
     const code = BOOKS.find((b) => b.name === name)?.code;
+    // The clock is the scenario's from its first line, not from its last: the app's own waits (src/speech/greek.ts whenVoiceSettled) take their `left` from Date.now() against the time the
+    // voice last went quiet, which a scenario before this one stamped with the mocked time (a year-2027 OPENED_AT). A wake that starts while Date.now is still the real time waits the whole
+    // gap (about 24 days a month before OPENED_AT; a longer gap Node cuts to 1 ms, so it never showed), and no wake listens: mw-fnvjof.17.520.
+    now?.mockRestore();
+    now = vi.spyOn(Date, 'now').mockReturnValue(OPENED_AT);
     cleanup();
     stopReading();
     clearBus();
@@ -143,7 +150,6 @@ describeFeature(feature, ({ Scenario, AfterEachScenario }) => {
     render(<App />);
     await screen.findByRole('heading', { name: at, level: 1 });
     await waitFor(() => expect(document.querySelectorAll('[data-reader] [data-verse]').length).toBeGreaterThan(0));
-    now = vi.spyOn(Date, 'now').mockReturnValue(OPENED_AT);
   }
 
   const waiting = async (): Promise<void> => {
