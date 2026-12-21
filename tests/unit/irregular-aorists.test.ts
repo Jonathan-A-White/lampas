@@ -13,7 +13,15 @@ const DATA = 'public/data';
 const nfc = (s: string) => s.normalize('NFC');
 const lexicon = JSON.parse(readFileSync(`${DATA}/lexicon.json`, 'utf8')) as LemmaLexicon;
 
+let chapterReads = 0;
+let loaded: Chapter[] | undefined;
+/** every chapter of public/data, read from disk once per file: a read per case outran the test timeout under load (mw-fnvjof.17.514) */
 function chapters(): Chapter[] {
+  loaded ??= readChapters();
+  return loaded;
+}
+function readChapters(): Chapter[] {
+  chapterReads++;
   const found: Chapter[] = [];
   for (const book of dataBooks(DATA)) {
     for (const file of readdirSync(`${DATA}/${book}`)) {
@@ -85,8 +93,13 @@ describe('the verbs that carry their aorist', () => {
 });
 
 describe('each aorist is confirmed by the app\'s own New Testament morphology', () => {
+  let scanned: Map<string, Set<string>> | undefined;
   /** every aorist indicative form (RP codes V-AAI, V-2AAI, V-2ADI, V-AMI ...) of each lemma, as the text spells it */
   function aoristForms(): Map<string, Set<string>> {
+    scanned ??= scanAoristForms();
+    return scanned;
+  }
+  function scanAoristForms(): Map<string, Set<string>> {
     const forms = new Map<string, Set<string>>();
     for (const chapter of chapters()) {
       for (const verse of chapter.verses) {
@@ -107,5 +120,10 @@ describe('each aorist is confirmed by the app\'s own New Testament morphology', 
     const seen = forms.get(nfc(verb.formsLemma ?? verb.lemma));
     expect(seen, `${verb.formsLemma ?? verb.lemma} has aorist forms in the text`).toBeDefined();
     expect(seen!.has(nfc(verb.evidence ?? verb.aorist).toLowerCase()), `${verb.evidence ?? verb.aorist}`).toBe(true);
+  });
+
+  // mw-fnvjof.17.514: a scan of every chapter per verb outran the test timeout under load; the cases above share one scan (it runs after them, in file order).
+  it('reads the chapters once for all its cases, not once per verb', () => {
+    expect(chapterReads).toBe(1);
   });
 });
