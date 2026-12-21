@@ -106,7 +106,12 @@ describe('the Morpheus caches the grammar-gaps doc was written from', () => {
     for (const code of books) putCache(dir, code);
     return dir;
   };
-  const run = (dir: string, out: string, morpheusDir: string, extra: string[] = []) => runGrammarGaps(['--dir', dir, '--out', out, ...extra], { morpheusDir });
+  /** a Swete file holding one word in the first verse of each of these books (code: 'Gen'), the books the doc is asked of */
+  const swete = (codes: readonly string[]): { versification: string; words: string } => ({
+    versification: codes.map((c, i) => `${i + 1}\t${c[0].toUpperCase()}${c.slice(1)}.1:1`).join('\n'),
+    words: codes.map((_, i) => `${i + 1}\tΛΟΓΟΣ`).join('\n'),
+  });
+  const run = (dir: string, out: string, morpheusDir: string, extra: string[] = [], books: readonly string[] = ALL) => runGrammarGaps(['--dir', dir, '--out', out, ...extra], { morpheusDir, input: swete(books) });
   const without = (books: readonly string[]): string => `Derived without a Morpheus cache: ${[...books].sort().join(', ') || 'none'}.`;
 
   it('records the books it had no cache for, or none', () => {
@@ -138,6 +143,17 @@ describe('the Morpheus caches the grammar-gaps doc was written from', () => {
     expect(written).toContain('Derived without a Morpheus cache: none.');
     expect(run(dir, out, caches(ALL)).changed).toBe(false);
     expect(readFileSync(out, 'utf8')).toBe(written);
+  });
+
+  // mw-u2w5klk.961: the list is every book of Swete's file that has words (the 60), not the Old Testament's 39 only
+  it('names a book of the other 21 (wis) that Swete\'s file holds and the Morpheus folder has no cache for', () => {
+    const dir = shipped();
+    const out = join(tmp(), 'gaps.md');
+    run(dir, out, caches(ALL), [], [...ALL, 'wis']);
+    expect(readFileSync(out, 'utf8')).toContain(without(['wis']));
+    const all = join(tmp(), 'gaps.md');
+    run(dir, all, caches([...ALL, 'wis']), [], [...ALL, 'wis']);
+    expect(readFileSync(all, 'utf8')).toContain('Derived without a Morpheus cache: none.');
   });
 
   it('--force writes a host with fewer caches anyway and records its list', () => {
