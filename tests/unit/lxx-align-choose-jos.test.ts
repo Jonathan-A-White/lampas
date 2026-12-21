@@ -191,7 +191,7 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
       runsDir = mkdtempSync(join(tmpdir(), 'lampas-lxx-jos-runs-'));
       await runShip(['--out', runsDir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => code === 'Jos'), log: () => undefined });
       lexicon = JSON.parse(readFileSync(join(runsDir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
-      for (const n of READ) suspects.set(n, suspectPairs(JSON.parse(readFileSync(join(runsDir, 'jos', `${n}.json`), 'utf8')) as Chapter, lexicon));
+      for (const n of [2, ...READ]) suspects.set(n, suspectPairs(JSON.parse(readFileSync(join(runsDir, 'jos', `${n}.json`), 'utf8')) as Chapter, lexicon));
     }, 10 * HOOK_TIMEOUT_MS);
     afterAll(() => rmSync(runsDir, { recursive: true, force: true }), HOOK_TIMEOUT_MS);
 
@@ -209,6 +209,14 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
       expect(spear, "'spear' is a suspect pair of the aligner").toBeDefined();
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jos', 8)), 'utf8'));
       expect(answerOf(spear!, rows)).toBe('ok');
+    });
+
+    // Story mw-u2w5klk.349.266: the aligner's second 'them' of 2:8 (αὐτοὺς after πρὸς, 'came up to them') and its first ('pursued after them' on αὐτῶν) were suspect pairs with no row.
+    it("2:8: both 'them' pairs (αὐτῶν after ὀπίσω, αὐτοὺς after πρὸς) are read as right, an `ok` row each", () => {
+      const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jos', 2)), 'utf8'));
+      const them = suspects.get(2)!.filter((x) => x.ref.endsWith(':8') && x.text === 'them');
+      expect(them.map((x) => x.g)).toEqual([7, 22]);
+      expect(them.map((x) => answerOf(x, rows))).toEqual(['ok', 'ok']);
     });
 
     it("7:24: the 'his' of 'his sheep' renders the αὐτοῦ after πρόβατα, the 'his' of 'his tent' the αὐτοῦ after σκηνήν (the aligner had them the other way round)", () => {
