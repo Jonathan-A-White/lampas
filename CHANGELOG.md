@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.689
+_2026-12-21_
+- Fixed: the round ? button no longer covers the Done button on the small English word sheet when the phone is on its side.
+- Fixed: In the Septuagint's Deuteronomy 2 and Leviticus 8, a few English words that sat on the wrong Greek word (for example "to" in "swore to them", and "tabernacle" in Leviticus 8:31) now sit on the right one.
+
 ## 0.7.687
 _2026-12-21_
 - Fixed: In Joshua 2, several English words (for example 'it' in 'it came to pass', the 'you' of verse 18, 'my' in verse 13) now open the Greek word they translate.

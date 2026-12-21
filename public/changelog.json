@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.689",
+    "date": "2026-12-21",
+    "story": "mw-fnvjof.17.510",
+    "kind": "fixed",
+    "text": "the round ? button no longer covers the Done button on the small English word sheet when the phone is on its side."
+  },
+  {
+    "version": "0.7.689",
+    "date": "2026-12-21",
+    "story": "mw-u2w5klk.349.270",
+    "kind": "fixed",
+    "text": "In the Septuagint's Deuteronomy 2 and Leviticus 8, a few English words that sat on the wrong Greek word (for example \"to\" in \"swore to them\", and \"tabernacle\" in Leviticus 8:31) now sit on the right one."
+  },
+  {
     "version": "0.7.687",
     "date": "2026-12-21",
     "story": "mw-u2w5klk.349.269",
