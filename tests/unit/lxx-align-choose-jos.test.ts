@@ -158,9 +158,10 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     expect(greekOf(drew)).not.toContain('ἐσπασμένη');
     expect(greekOf(drew)).toContain('προσελθὼν');
     expect(greekOf(verse.e.find((c) => /\bdrawn\b/.test(c.t))!)).toContain('ἐσπασμένη');
-    const he = verse.e.find((c) => c.t === 'he')!;
+    // 'he' renders no Greek word; it stands in the chunk of its verb ('he looked up' on ἀναβλέψας, story mw-u2w5klk.349.275, which gave 'looked up' its Greek), never with the αὐτοῦ of 'in his hand'
+    const he = verse.e.find((c) => /^he\b/.test(c.t))!;
     expect(he).toBeDefined();
-    expect(he.g).toEqual([]);
+    expect(greekOf(he)).toEqual(['ἀναβλέψας']);
     const his = verse.e.find((c) => c.t === 'his')!;
     expect(greekOf(his)).toContain('αὐτοῦ');
   });
