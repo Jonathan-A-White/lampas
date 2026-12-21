@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.687
+_2026-12-21_
+- Fixed: In Joshua 2, several English words (for example 'it' in 'it came to pass', the 'you' of verse 18, 'my' in verse 13) now open the Greek word they translate.
+
 ## 0.7.683
 _2026-12-20_
 - Fixed: The round tutor button no longer covers the Close, Done or zoom buttons of a panel or sheet.
