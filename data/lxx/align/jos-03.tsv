@@ -143,8 +143,39 @@ Jos.3:17	8	on	-		0.80
 Jos.3:17	9	land,	-		0.80
 Jos.3:17	10	had	-		0.80
 Jos.3:17	11	over	-		0.80
+Jos.3:1	ok	departed	6		0.80
+Jos.3:3	ok	charged	1		0.80
+Jos.3:3	ok	depart	24		0.80
+Jos.3:7	ok	children	14		0.80
+Jos.3:8	ok	charge	2		0.80
+Jos.3:8	ok	part	16		0.80
+Jos.3:9	ok	children	4		0.80
+Jos.3:9	ok	Come	6		0.80
+Jos.3:10	ok	utterly	9		0.80
+Jos.3:10	ok	destroy	10		0.80
+Jos.3:10	ok	Chananite,	15		0.80
+Jos.3:10	ok	Chettite	18		0.80
+Jos.3:10	ok	Evite,	24		0.80
+Jos.3:10	ok	Amorite,	27		0.80
+Jos.3:10	ok	Jebusite.	33		0.80
+Jos.3:11	ok	passes	8		0.80
+Jos.3:15	ok	dipped	26		0.80
+Jos.3:15	ok	overflowed	36		0.80
+Jos.3:15	ok	time	43		0.80
+Jos.3:17	ok	stood	1		0.80
+Jos.3:17	ok	children	20		0.80
+Jos.3:17	ok	went	22		0.80
+Jos.3:17	ok	gone	30		0.80
 Jos.3:2	fix	it came to pass	1		0.80
 Jos.3:2	fix	went through	5,8		0.80
+Jos.3:4	fix	from it.	-		0.80
+Jos.3:4	fix	go;	20,21		0.80
+Jos.3:4	fix	before.	27,28,29,30,31		0.80
+Jos.3:6	fix	Take up	5		0.80
 Jos.3:13	fix	it shall come to pass,	1		0.80
 Jos.3:13	fix	rest	4		0.80
 Jos.3:13	fix	from above shall stop.	34		0.80
+Jos.3:13	fix	coming down	32,33		0.80
+Jos.3:16	fix	that came down	4,5		0.80
+Jos.3:16	fix	solid heap	8		0.80
+Jos.3:16	fix	far off,	10,11,13		0.80
