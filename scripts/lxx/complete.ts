@@ -92,6 +92,9 @@
 //  29. the readings nothing gives their lemma (story mw-u2w5klk.847, a fold of .639, .642 and .685; `unfoundedReadings`): a noun's or an adjective's guess of a lemma TBESG heads as something else (χοῦς A-NSM), a masculine or feminine nominative of a form that is
 //      its own stem in -ον (ἡγητέον A-NSM), and the noun in -σις read off a form accented on the ε of its -έσιν (ἀτελέσις for ἀτελέσιν) are hidden.
 //  30. an adjective Morpheus reads as a noun (story mw-u2w5klk.900; `MORPHEUS_ADJECTIVES`, in `shapeReadings`): μέλας (Zec.6:2#15 μέλανες), τάλας, νῆστις, τετράπους, ὕπαιθρος and τέσσαρες (story mw-u2w5klk.936) are `N-` for Morpheus, which declines them in a table that holds nouns too; the A- reading is offered and the N- hidden.
+//  31. a gender and a slot of a noun (story mw-u2w5klk.947, slice 1 of a fold of .780, .849, .911, .923 and .930): φάρμακος in the feminine (`SEPTUAGINT_FEMININE`, Mal.3:5#13 τὰς φαρμακούς) and πάροδος in the masculine (`SEPTUAGINT_MASCULINE`);
+//      the noun πρεσβύτερος beside its positive adjective (πρεσβυτέρα N-NSF, Gen.19:31#4: `foldedReadings`); and a gender TBESG's rows of a lemma do not give hidden from the rules' guess of a form that is its own stem (χοῦς N-NSF: `wrongGender` in `unfoundedReadings`).
+//      .780 (πράξεις N-NPF, the rule of .783) and .849 (λιμόν N-ASM, the table of .845) already passed on main.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -165,10 +168,10 @@ export const VIA_DICTIONARY = 'the dictionary lemma of the verb: TAGNT writes th
 export const VIA_JOINED = 'a compound Morpheus writes with a hyphen, joined as the lexicon has it';
 export const VIA_PARADIGM = 'the paradigm of the verb: the same form, or the form of a stem the ending rules do not offer';
 
-/** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3), and the name Μαδιάν the land, ἡ Μαδιάν (Jdg 6:16, 7:2). By bare letters. */
-export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν', 'παῖς'].map(bareOf));
-/** Nouns the lexicon gives feminine that the Septuagint writes masculine too: ἅλων, the threshing-floor, TBESG's ἡ ἅλων, is τὸν ἅλωνα (2Sa.24:21#23, 24:24#30; Rut.3:3#17). By bare letters (story mw-u2w5klk.699). */
-export const SEPTUAGINT_MASCULINE: ReadonlySet<string> = new Set(['ἅλων', 'λιμός'].map(bareOf));
+/** Nouns the lexicon (TBESG, the New Testament) gives masculine that the Septuagint writes feminine: φάρμακος is τὰς φαρμακούς, the sorceresses (Mal.3:5#13, story mw-u2w5klk.947), σχοῖνος is ἡ σχοῖνος, a line (Ps 138:3), and the name Μαδιάν the land, ἡ Μαδιάν (Jdg 6:16, 7:2). By bare letters. */
+export const SEPTUAGINT_FEMININE: ReadonlySet<string> = new Set(['σχοῖνος', 'Μαδιάν', 'παῖς', 'φάρμακος'].map(bareOf));
+/** Nouns the lexicon gives feminine that the Septuagint writes masculine too: ἅλων, the threshing-floor, TBESG's ἡ ἅλων, is τὸν ἅλωνα (2Sa.24:21#23, 24:24#30; Rut.3:3#17), and πάροδος, TBESG's feminine, the traveller of 2Sa.12:4#3. By bare letters (story mw-u2w5klk.699, .947). */
+export const SEPTUAGINT_MASCULINE: ReadonlySet<string> = new Set(['ἅλων', 'λιμός', 'πάροδος'].map(bareOf));
 export const VIA_MASCULINE = 'the masculine beside the feminine: the Septuagint writes this noun masculine too';
 
 /** The lemmas whose possessive TAGNT code (S-1SGSN) stands for the personal pronoun too (P-1GS): ἐγώ and σύ. By NFC lemma. */
@@ -2291,12 +2294,24 @@ function nounAsAdjective(cands: readonly WordCandidate[], hide: ReadonlySet<Word
 }
 
 /**
+ * A noun reading whose gender TBESG's rows of the lemma never give (`G:N-M` is the masculine alone): a lemma TBESG heads with no gender (`G:N`, a name's `N:N`), the gender the Septuagint adds (`SEPTUAGINT_FEMININE`,
+ * `SEPTUAGINT_MASCULINE`: σχοῖνος feminine, λιμός and πάροδος masculine) and a reading whose gender TBESG gives are none (story mw-u2w5klk.947).
+ */
+function wrongGender(c: WordCandidate, parser: Pick<Parser, 'lexicon'>): boolean {
+  const gender = cngOf(c.morph)?.[2];
+  const bare = bareOf(c.lemma);
+  if (!gender || (gender === 'F' && SEPTUAGINT_FEMININE.has(bare)) || (gender === 'M' && SEPTUAGINT_MASCULINE.has(bare))) return false;
+  const given = (parser.lexicon.get(bareOf(c.lemma)) ?? []).filter((e) => e.lemma === c.lemma && e.pos).flatMap((e) => e.pos.split('/').map((p) => /^\s*G:N-([MFN])\b/.exec(p)?.[1]));
+  return given.length > 0 && given.every((g) => g !== undefined) && !given.includes(gender);
+}
+
+/**
  * THE judge of a reading nothing gives its lemma (story mw-u2w5klk.847, a fold of .642, .685 and the gerundive of .639). It has two places in the listing, one each side of the cap `junkReadings` puts on the rules' guesses (MAX_NO_ENDING):
  *   - `before-cap` (called by `madeUp`, so a better reading takes the place of one hidden): of a form that is its own stem and ends in -ον, the masculine's or the feminine's nominative or vocative singular, neither of which ends so, and of one
  *     in -τέον, the adverb, a verbal adjective being none (ἡγητέον A-NSM, A-NSF, A-VSM, ADV, Pro.26:23#7: its A-NSN and A-ASN are listed instead); and the accusative of a noun in -σις read off a form accented on the ε of its -έσιν, of a
  *     lemma neither TBESG nor the New Testament has (ἀτελέσις for ἀτελέσιν, Wis.10:7#10): that form is the dative plural of an adjective in -ής, and a noun in -σις is accented before the ε (ἔκθεσιν);
  *   - `after-cap` (`withoutUnfounded`, so nothing is promoted in place of one hidden): a noun's or an adjective's reading the rules make of a form that is its own stem, of a lemma TBESG heads with other parts of speech only (χοῦς is a noun:
- *     no A-NSM, Ecc.12:7#4). Not where the New Testament has the lemma in that part of speech, not a name, not a lemma in -ων, whose N- heading is no proof (νοήμων: see `nounAsAdjective`), and never an adverb, which TBESG heads in other ways (ἐνταῦθα).
+ *     no A-NSM, Ecc.12:7#4), and a noun's reading of a gender TBESG's rows of the lemma do not give (χοῦς is N-M: no N-NSF, no neuter; `wrongGender`, story mw-u2w5klk.947). Not where the New Testament has the lemma in that part of speech, not a name, not a lemma in -ων, whose N- heading is no proof (νοήμων: see `nounAsAdjective`), and never an adverb, which TBESG heads in other ways (ἐνταῦθα).
  * Returns the readings to hide; a choice an earlier session wrote may still name one.
  */
 export function unfoundedReadings(cands: readonly WordCandidate[], form: string, parser: Pick<Parser, 'lexicon' | 'ntPos'>, stage: 'before-cap' | 'after-cap'): WordCandidate[] {
@@ -2308,9 +2323,12 @@ export function unfoundedReadings(cands: readonly WordCandidate[], form: string,
     if (c.source || c.beside || NO_ENDING_RULE.exec(c.via?.[0] ?? '')?.[1] !== bare) return false;
     if (stage === 'before-cap') return /ον$/.test(bare) && (/^[NA]-[NV]S[MF]/.test(c.morph) || (c.morph === 'ADV' && /τεον$/.test(bare)));
     const pos = posOf(c.morph);
-    if (!['N', 'A'].includes(pos) || /ων$/.test(bareOf(c.lemma)) || parser.ntPos.get(c.lemma)?.has(pos)) return false;
+    if (!['N', 'A'].includes(pos) || /ων$/.test(bareOf(c.lemma))) return false;
     // TBESG's G:N-M, G:A, 'G:A / G:ADV'; a row of another kind (a name's N:N) or with no part of speech says nothing
     const heads = (parser.lexicon.get(bareOf(c.lemma)) ?? []).filter((e) => e.lemma === c.lemma && e.pos).flatMap((e) => e.pos.split('/').map((p) => /^\s*G:([A-Z]+)/.exec(p)?.[1]));
+    // a noun's gender TBESG does not give (χοῦς is N-M: no feminine, no neuter, Ecc.12:7#4; story mw-u2w5klk.947), whether or not the New Testament has the lemma
+    if (pos === 'N' && wrongGender(c, parser)) return true;
+    if (parser.ntPos.get(c.lemma)?.has(pos)) return false;
     return heads.length > 0 && heads.every((h) => h !== undefined && ['N', 'A', 'V', 'ADV'].includes(h)) && !heads.includes(pos);
   });
 }
@@ -2633,7 +2651,11 @@ function foldedReadings(candidates: readonly WordCandidate[], form: string, pars
   }
   if (parser) {
     for (const lemma of new Set(out.filter((c) => !c.hidden && /^[NA]-/.test(c.morph) && COMPARATIVE_NOUNS.has(c.lemma.normalize('NFC'))).map((c) => c.lemma))) {
-      for (const reading of adjectiveReadings(beside(lemma, 'A-ASN-C', VIA_COMPARATIVE_POSITIVE), form)) add(lemma, reading.replace(/-C$/, ''), VIA_COMPARATIVE_POSITIVE);
+      for (const reading of adjectiveReadings(beside(lemma, 'A-ASN-C', VIA_COMPARATIVE_POSITIVE), form)) {
+        add(lemma, reading.replace(/-C$/, ''), VIA_COMPARATIVE_POSITIVE);
+        // and the noun after an article (Gen.19:31#4 ἡ πρεσβυτέρα, the elder [daughter]; story mw-u2w5klk.947): the rules read the noun in the cases they know (N-DSF) and the adjective's feminine nominative had no noun beside it
+        add(lemma, reading.replace(/-C$/, '').replace(/^A-/, 'N-'), VIA_COMPARATIVE_POSITIVE);
+      }
     }
     const written = form.normalize('NFD').replaceAll('̀', '́').normalize('NFC');
     for (const [lemma, kind, not] of LACKED_ADJECTIVES) {

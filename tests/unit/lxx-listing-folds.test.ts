@@ -278,7 +278,10 @@ describe('the slots a common noun was owed (mw-u2w5klk.845)', () => {
   });
 
   it('keeps the nominative for the same letters without the subscript (μαλακία)', () => {
-    has(owned('μαλακία', guess('μαλακία', 'μαλακια')), 'μαλακία N-NSF', 'μαλακία N-ASN');
+    // N-ASN, which the rules also gave it, is gone since mw-u2w5klk.947: TBESG heads μαλακία N-F alone
+    const got = owned('μαλακία', guess('μαλακία', 'μαλακια'));
+    has(got, 'μαλακία N-NSF');
+    expect(got).not.toContain(nfc('μαλακία N-ASN'));
   });
 });
 
@@ -429,5 +432,67 @@ describe('a reading Morpheus gives leads the rules\' that it does not, for a for
     expect(order('πόλις', rules(), known('πόλις', ['πόλις', 'N-NSF'], ['πόλις', 'N-ASF']))).toEqual([nfc('πόλις N-NSF'), nfc('πόλις N-ASF')]);
     expect(order('πόλις', rules(), new Map())[0]).toBe(nfc('πόλις N-NSF'));
     expect(order('πόλις', rules(), known('πόλις', ['πόλις', 'N-ASF']), ['several candidates: for the model'])[0]).toBe(nfc('πόλις N-NSF'));
+  });
+});
+
+// Story mw-u2w5klk.947, slice 1 of the fold of .780, .849, .911, .923 and .930 (scripts/lxx/complete.ts): a gender, a slot or a junk reading the listing of a common noun or an adjective had. Each candidate list is the real one of the listing
+// before the fix (npm run lxx:pending, on the Laptop, 2026-12-20). .780 (2Ch.13:22#8 πράξεις N-NPF) and .849 (Jer.41:17#32 λιμόν N-ASM) already passed on main: the cases below keep them so.
+describe('the genders and slots a noun was owed (mw-u2w5klk.947)', () => {
+  const rows = [['λιμός', 'N-F'], ['πρᾶξις', 'N-F'], ['φάρμακος', 'N-M'], ['πρεσβύτερος', 'A'], ['χοῦς', 'N-M'], ['σχοῖνος', 'N-M'], ['ἐσθής', 'N-F'], ['πάροδος', 'N-F']];
+  const slice = { lexicon: readTbesg(rows.map(([l, p], i) => row(i + 60, l, p)).join('\n')), ntPos: new Map<string, Set<string>>() };
+  const listedBy = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: [NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), undefined, slice)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const own = (lemma: string, stem: string, morph: string, support: number): WordCandidate => cand(lemma, morph, support, `rule: ${stem}- as ${stem}- (${support} lemmas)`);
+
+  // .780 and .849 passed on main when this story began (the rule of .783 and the table of .845): the lists below are the real ones
+  it('still lists πρᾶξις N-NPF for πράξεις (2Ch.13:22#8) and λιμός N-ASM for λιμόν (Jer.41:17#32)', () => {
+    has(listedBy('πράξεις', [cand('πρᾶξις', 'N-APF', 2, 'rule: x')]), 'πρᾶξις N-APF', 'πρᾶξις N-NPF', 'πρᾶξις N-VPF');
+    has(listedBy('λιμόν', [cand('λιμός', 'N-ASF', 1, 'rule: λιμ-ον as λιμ-ος (1 lemmas)')]), 'λιμός N-ASF', 'λιμός N-ASM');
+  });
+
+  // .911 Mal.3:5#13 τὰς φαρμακοὺς: the article is feminine, the rules read the masculine and a neuter genitive, Morpheus the feminine under φαρμακός
+  it('lists φάρμακος N-APF beside the masculine for φαρμακούς (Mal.3:5#13)', () => {
+    const rules = [own('φάρμακος', 'φαρμακ', 'N-APM', 102), own('φάρμακος', 'φαρμακ', 'N-GSN', 25), cand('φαρμακός', 'N-APF', 0, 'morpheus', { source: 'morpheus', beside: true })];
+    has(listedBy('φαρμακοὺς', rules), 'φάρμακος N-APM', 'φάρμακος N-APF');
+  });
+
+  it('lists the feminine of φάρμακος in each case a masculine reading has (the sorceress)', () => {
+    has(listedBy('φάρμακον', [own('φάρμακος', 'φαρμακ', 'N-ASM', 4)]), 'φάρμακος N-ASF');
+    has(listedBy('φαρμάκῳ', [own('φάρμακος', 'φαρμακ', 'N-DSM', 4)]), 'φάρμακος N-DSF');
+  });
+
+  // .923 Gen.19:31#4, 19:33#14, 19:34#8, 19:37#4 ἡ πρεσβυτέρα: the elder daughter, a noun after the article; the listing had N-DSF and the adjective's A-NSF
+  it('lists πρεσβύτερος N-NSF beside A-NSF for πρεσβυτέρα (Gen.19:31#4)', () => {
+    const noun = [cand('πρεσβύτερος', 'N-APN', 16, 'rule: x'), cand('πρεσβύτερος', 'N-NPN', 4, 'rule: x'), cand('πρεσβύτερος', 'N-DSF', 2, 'rule: x')];
+    has(listedBy('πρεσβυτέρα', noun), 'πρεσβύτερος N-NSF', 'πρεσβύτερος A-NSF', 'πρεσβύτερος N-DSF');
+    has(listedBy('πρεσβυτέρα', [cand('πρεσβύτερος', 'A-NSF-C', 1, 'TAGNT')]), 'πρεσβύτερος N-NSF');
+  });
+
+  it('adds no noun reading to a comparative that is not in COMPARATIVE_NOUNS, nor a masculine to πρεσβυτέρα', () => {
+    expect(listedBy('κρείσσονα', [cand('κρείσσων', 'A-ASM-C', 1, 'TAGNT')]).some((r) => r.startsWith(nfc('κρείσσων N-')))).toBe(false);
+    expect(listedBy('πρεσβυτέρα', [cand('πρεσβύτερος', 'N-DSF', 2, 'rule: x')])).not.toContain(nfc('πρεσβύτερος N-NSM'));
+  });
+
+  // .930 Ecc.12:7#4 χοῦς: TBESG heads it N-M; the rules gave the form that is its own stem N-NSF (389) and the neuters too
+  it('lists no feminine and no neuter of χοῦς, which TBESG heads N-M (Ecc.12:7#4)', () => {
+    const rules = [own('χοῦς', 'χουσ', 'N-NSM', 429), own('χοῦς', 'χουσ', 'N-NSF', 389), own('χοῦς', 'χουσ', 'A-NSM', 239), own('χοῦς', 'χουσ', 'N-ASN', 233), own('χοῦς', 'χουσ', 'N-NSN', 165)];
+    const got = listedBy('χοῦς', [...rules, cand('χοῦς', 'N-APM', 0, 'morpheus', { source: 'morpheus', beside: true })]);
+    has(got, 'χοῦς N-NSM', 'χοῦς N-APM');
+    expect(got.filter((r) => /^χοῦς N-..[FN]$/.test(r.normalize('NFC')))).toEqual([]);
+  });
+
+  it('keeps the masculine of πάροδος, TBESG\'s feminine, the traveller (2Sa.12:4#3), and hides its neuters', () => {
+    const rules = [own('πάροδος', 'παροδοσ', 'N-NSF', 389), own('πάροδος', 'παροδοσ', 'N-ASN', 233), own('πάροδος', 'παροδοσ', 'N-NSN', 165)];
+    const got = listedBy('πάροδος', rules);
+    has(got, 'πάροδος N-NSF', 'πάροδος N-NSM');
+    expect(got.filter((r) => /N-[NA]SN$/.test(r))).toEqual([]);
+  });
+
+  it('keeps the gender the Septuagint gives beside TBESG\'s (σχοῖνος is feminine too), a lemma TBESG gives no gender, and the readings of a word that would have none left', () => {
+    has(listedBy('σχοῖνος', [own('σχοῖνος', 'σχοινοσ', 'N-NSM', 9), own('σχοῖνος', 'σχοινοσ', 'N-NSF', 4)]), 'σχοῖνος N-NSM', 'σχοῖνος N-NSF');
+    has(listedBy('ἐσθής', [own('ἐσθής', 'εσθησ', 'N-NSF', 9), own('ἐσθής', 'εσθησ', 'N-NSM', 4)]), 'ἐσθής N-NSF');
+    has(listedBy('χοῦς', [own('χοῦς', 'χουσ', 'N-NSF', 389)]), 'χοῦς N-NSF');
   });
 });

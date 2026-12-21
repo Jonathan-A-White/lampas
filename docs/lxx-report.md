@@ -25,7 +25,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 
 | Book | Words | Layer 1 | Layer 2 | Layer 2a | Layer 3 | Pending | Guesses | Breaks per 1,000 | Second pass differs | Morpheus agreed / differed / unknown | Shipped chapters | Bar |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Genesis (Gen) | 32,635 | 66.2% | 3.1% | 5.1% | 25.6% | 0 | 0.4% | 0.5 | 2.2% of 415 | 6 / 34 / 86 | all | SHIPPABLE |
+| Genesis (Gen) | 32,635 | 66.2% | 3.1% | 5.1% | 25.6% | 0 | 0.4% | 0.5 | 2.2% of 415 | 6 / 34 / 82 | all | SHIPPABLE |
 | Exodus (Exo) | 24,647 | 62.7% | 5.5% | 5.1% | 26.7% | 0 | 0.6% | 0.6 | 3.0% of 329 | 64 / 21 / 67 | all | SHIPPABLE |
 | Leviticus (Lev) | 19,042 | 62.2% | 4.6% | 6.7% | 26.5% | 0 | 0.4% | 0.3 | 0.8% of 253 | 37 / 8 / 31 | all | SHIPPABLE |
 | Numbers (Num) | 24,973 | 62.5% | 5.3% | 5.4% | 26.9% | 0 | 0.3% | 0.2 | 3.6% of 336 | 22 / 9 / 35 | all | SHIPPABLE |
@@ -63,7 +63,7 @@ second chapter Luk.15: no choices file; Rom.8 used (the known-answer lines are h
 | Zephaniah (Zep) | 1,223 | 66.6% | 5.0% | 5.6% | 22.8% | 0 | 0.2% | 0.0 | 0.0% of 14 | 0 / 0 / 2 | all | SHIPPABLE |
 | Haggai (Hag) | 948 | 65.7% | 3.7% | 7.5% | 23.1% | 0 | 0.1% | 0.0 | 0.0% of 11 | 0 / 0 / 1 | all | SHIPPABLE |
 | Zechariah (Zec) | 4,952 | 67.0% | 3.9% | 4.9% | 24.3% | 0 | 0.1% | 0.0 | 1.7% of 60 | 0 / 0 / 6 | all | SHIPPABLE |
-| Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 24.1% | 0 | 0.5% | 0.0 | 5.9% of 17 | 1 / 0 / 6 | all | SHIPPABLE |
+| Malachi (Mal) | 1,408 | 68.0% | 4.1% | 3.7% | 24.1% | 0 | 0.4% | 0.0 | 5.9% of 17 | 0 / 0 / 6 | all | SHIPPABLE |
 
 476,129 words in 39 books; 37 SHIPPABLE, 39 with at least one chapter that ships. A book is SHIPPABLE when it fails none of the bar's lines, as a whole; `npm run lxx:release -- --book <code>` writes the rows of its shippable chapters.
 
