@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { DeriveInput } from '../../scripts/lxx/derive';
 import { MAPPING_VERSION, morpheusCacheFile, toBeta, type MorpheusEngine } from '../../scripts/lxx/morpheus';
-import { allLines, buildAll, namedBooks } from '../../scripts/lxx/morpheus-check';
+import { allLines, buildAll, namedBooks, noCandidateTally } from '../../scripts/lxx/morpheus-check';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const FIXTURES = 'tests/fixtures/lxx';
@@ -141,5 +141,16 @@ describe('lxx:morpheus-check --all', () => {
     const rows = buildAll(input, out, engine([], 'docker is not in PATH'), () => {}, ['gen', 'psa']);
     expect(rows.map((r) => r.status)).toEqual(['no cache', 'no cache']);
     expect(allLines(rows).join('\n')).toMatch(/0 of 2 books have a Morpheus cache; without: gen, psa/);
+  });
+
+  it('--coverage tallies the words with no candidate over every book of the cache, a wis row too, not only the 39 (mw-u2w5klk.962)', () => {
+    const out = tmp();
+    buildAll(withWisdom, out, engine(), () => {});
+    const dir = join(out, 'morpheus');
+    const wis = noCandidateTally(withWisdom, dir, new Map(), ['wis']);
+    expect(wis.left).toBeGreaterThan(0);
+    const all = noCandidateTally(withWisdom, dir, new Map());
+    const gen = noCandidateTally(withWisdom, dir, new Map(), ['Gen']);
+    expect(all.left).toBe(gen.left + wis.left);
   });
 });
