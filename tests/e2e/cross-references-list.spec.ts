@@ -3,6 +3,7 @@
 // moving its text just enough when the sheet would have covered them; the phrase is washed and the letter filled while its group is open, and neither after Close; every chip is at least 44 px tall; the card
 // of Psalm 136:1-26 lies wholly inside the screen and its text scrolls inside it. Shot: shots/cross-references-list.png.
 import { expect, test, type Page } from '@playwright/test';
+import { holdPlace } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 
@@ -50,15 +51,24 @@ const washed = (page: Page) => page.evaluate(() => (CSS.highlights.get('xref-phr
 /** Waits for the sheet's slide-in (and its backdrop's fade) to end: a box measured while it slides stands up to 24 px low. */
 const sheetIsIn = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
 
-/** The reader's box scrolled so that the top of `target` stands `at` px from the top of the window. */
+/**
+ * The reader's box scrolled so that the top of `target` stands `at` px from the top of the window, and held there: one scroll is not a place while the fonts and the text arrive late and the
+ * lines above change height, so it is put there again at every look until two looks in a row find it there (holdPlace, mw-fnvjof.17.505).
+ */
 const placeAt = (page: Page, target: string, at: number) =>
-  page.evaluate(
-    ([selector, y]) => {
-      const box = document.querySelector<HTMLElement>('[data-reader]')!;
-      const el = document.querySelector<HTMLElement>(selector as string)!;
-      box.scrollTop += el.getBoundingClientRect().top - (y as number);
-    },
-    [target, at] as const,
+  holdPlace(
+    () =>
+      page.evaluate(
+        ([selector, y]) => {
+          const box = document.querySelector<HTMLElement>('[data-reader]')!;
+          const el = document.querySelector<HTMLElement>(selector as string)!;
+          const gap = el.getBoundingClientRect().top - (y as number);
+          if (Math.abs(gap) > 1) box.scrollTop += gap;
+          return { gap, held: Math.abs(gap) <= 1 };
+        },
+        [target, at] as const,
+      ),
+    `${target} is ${at} px from the top of the window and the page has stopped moving`,
   );
 
 test('Ezra 3:11: the sheet is at most six tenths of the screen, keeps the letter and its phrase in view above it, washes and fills while b is open, and lets go on Close', async ({ page }) => {

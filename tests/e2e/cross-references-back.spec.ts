@@ -2,6 +2,7 @@
 // of Ps 106:1 opens Psalm 106 with the chip '‹ Ezra 3:11' first in the row; Back comes home to Ezra 3 with the text's box scrolled where he left it and the list open on group b; a tap on the chip is
 // the same step and leaves history.length as it was; a reload on Psalm 106 forgets the chip and Back still shows Ezra 3. Shot: shots/cross-references-back.png.
 import { expect, test, type Page } from '@playwright/test';
+import { holdPlace } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 
@@ -50,11 +51,18 @@ const historyLength = (page: Page) => page.evaluate(() => window.history.length)
 /** The letter b of Ezra 3:11 tapped with the verse low in the window, then Ps 106:1's card and its 'Open ›': gives the text's scrollTop as he left it. */
 async function openPsalm106(page: Page): Promise<number> {
   if (!(await sheetOf(page).isVisible())) {
-    await page.evaluate(() => {
-      const box = document.querySelector<HTMLElement>('[data-reader]')!;
-      const el = document.querySelector<HTMLElement>('[data-reader] [data-verse="11"] [data-xref="b"]')!;
-      box.scrollTop += el.getBoundingClientRect().top - 600;
-    });
+    // one scroll is not a place while the fonts and the text arrive late: the letter is put at 600 again at every look until two looks in a row find it there
+    await holdPlace(
+      () =>
+        page.evaluate(() => {
+          const box = document.querySelector<HTMLElement>('[data-reader]')!;
+          const el = document.querySelector<HTMLElement>('[data-reader] [data-verse="11"] [data-xref="b"]')!;
+          const gap = el.getBoundingClientRect().top - 600;
+          if (Math.abs(gap) > 1) box.scrollTop += gap;
+          return { gap, held: Math.abs(gap) <= 1 };
+        }),
+      'the letter b of Ezra 3:11 is 600 px from the top of the window and the page has stopped moving',
+    );
     await page.locator('[data-reader] [data-verse="11"] [data-xref]').filter({ hasText: /^b$/ }).click();
     await expect(sheetOf(page)).toBeVisible();
   }
