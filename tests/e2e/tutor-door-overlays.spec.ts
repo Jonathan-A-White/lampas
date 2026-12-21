@@ -19,6 +19,7 @@ import {
   openMapsFrame,
   openPlacePicker,
   openReadingDrill,
+  openReferenceCard,
   openRemoveDevice,
   openReturnSheet,
   openScreenshotRead,
@@ -34,7 +35,6 @@ import { afterPageClock } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { openVerseView } from './verse-view';
-import { openReviewFromToday, waitForDue } from './today-chip';
 
 const VIEWPORT = { width: 390, height: 844 };
 test.use({ viewport: VIEWPORT, hasTouch: true });
@@ -53,32 +53,6 @@ interface Overlay {
 
 const stop = async (_page: Page, sheet: Locator) => void (await sheet.getByRole('button', { name: 'Stop', exact: true }).click());
 const done = async (_page: Page, sheet: Locator) => void (await sheet.getByRole('button', { name: 'Done', exact: true }).click());
-
-/** Review, answered until a card has the reference line, and that line tapped: the card of the verse stands over Review (the Review route has the screen's own door target). */
-async function openReferenceCard(page: Page): Promise<Locator> {
-  await openUnlocked(page);
-  await page.goto('/#/?c=8&view=greek&weave=solid');
-  await expect(page.locator('[data-verse="1"]')).toBeVisible();
-  await waitForDue(page);
-  await openReviewFromToday(page);
-  await page.getByRole('button', { name: 'Start', exact: true }).click();
-  await expect(page.getByTestId('prompt')).toBeVisible();
-  for (let i = 0; i < 10; i += 1) {
-    const show = page.getByRole('button', { name: 'Show', exact: true });
-    if (await show.isVisible()) {
-      await show.click();
-      await page.getByRole('button', { name: /^(I knew it|Kind of)$/ }).click();
-    } else {
-      await page.locator('[data-option]').first().click();
-      if (await page.getByTestId('chapter-form').isVisible()) break;
-    }
-    await page.getByTestId('next').click();
-  }
-  await page.getByTestId('chapter-form').getByRole('link').click();
-  const card = page.locator('[data-reference-card]');
-  await expect(card).toBeVisible();
-  return card;
-}
 
 const OVERLAYS: Overlay[] = [
   { name: 'the letter drill', door: 'talk', open: openLetterDrill, close: stop },

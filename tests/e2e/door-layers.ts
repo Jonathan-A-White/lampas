@@ -10,7 +10,7 @@ import { honestMic } from '../support/honest-fakes';
 import { holdFor } from '../support/hold';
 import { SITE_ISSUER, openLicencePage, stubBackend } from './devices-page';
 import { openLongLibrary } from './long-library';
-import { openToday } from './today-chip';
+import { openReviewFromToday, openToday, waitForDue } from './today-chip';
 import { openUnlocked } from './unlocked';
 import { openVerseView } from './verse-view';
 
@@ -392,4 +392,30 @@ export async function openVariantKey(page: Page): Promise<Locator> {
   const sheet = dialog(page, 'What the marks in a brace mean');
   await expect(sheet).toBeVisible();
   return sheet;
+}
+
+/** Review, answered until a card has the reference line, and that line tapped: the card of the verse stands over Review (the Review route has the screen's own door target). */
+export async function openReferenceCard(page: Page): Promise<Locator> {
+  await openUnlocked(page);
+  await page.goto('/#/?c=8&view=greek&weave=solid');
+  await expect(page.locator('[data-verse="1"]')).toBeVisible();
+  await waitForDue(page);
+  await openReviewFromToday(page);
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(page.getByTestId('prompt')).toBeVisible();
+  for (let i = 0; i < 10; i += 1) {
+    const show = page.getByRole('button', { name: 'Show', exact: true });
+    if (await show.isVisible()) {
+      await show.click();
+      await page.getByRole('button', { name: /^(I knew it|Kind of)$/ }).click();
+    } else {
+      await page.locator('[data-option]').first().click();
+      if (await page.getByTestId('chapter-form').isVisible()) break;
+    }
+    await page.getByTestId('next').click();
+  }
+  await page.getByTestId('chapter-form').getByRole('link').click();
+  const card = page.locator('[data-reference-card]');
+  await expect(card).toBeVisible();
+  return card;
 }
