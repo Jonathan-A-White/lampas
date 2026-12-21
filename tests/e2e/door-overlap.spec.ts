@@ -3,13 +3,29 @@
 // the screen at 390x844 on a licensed phone, once for each hand, scrolls the screen's box so the foot passes the ?'s height (the worst place), and compares boxes. A tap at the right (left) end of
 // the button nearest the ? must reach the button, not the ?. The sibling of tutor-door.spec.ts, which mw-5r3p30.956 owns.
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { expectApartFromDoor } from './door-clear';
+import {
+  openAllLexicons,
+  openAskForBook,
+  openInLogosChooser,
+  openPlacePicker,
+  openReferenceCard,
+  openReturnSheet,
+  openSermonsSheet,
+  openStartPlan,
+  openEnglishWord,
+  openVariantKey,
+} from './door-layers';
 import { asInstalledApp } from './installed';
-import { openCheck, openDrillIt, openShortDrill, openTryIt } from './large-text-titles';
+import { openCheck, openDrillIt, openHebrewGuide, openLetterDrill, openShortDrill, openTryIt, openWriteIt } from './large-text-titles';
 import { FLOATING } from './open-tutor';
+import { holdFor } from '../support/hold';
 import { holdMiddleAt } from '../support/settled';
 import { shot } from './shot';
 import { keepHand } from './tutor-door';
+import { rowsAtLevels } from './greek-start';
 import { openUnlocked } from './unlocked';
 import { openVerseView } from './verse-view';
 
@@ -298,6 +314,189 @@ for (const { name: where, size } of SIZES) {
         await expectApartFromDoor(page, picker.getByRole('button', { name: 'Done', exact: true }), 'Done of Choose a book', hand);
         await shot(page, `door-overlap-choose-a-book-${where}-${hand}`);
       });
+    });
+  }
+}
+
+// ---- every other sheet that draws a DialogAskTutor (mw-fnvjof.17.510): the same check on the button of its header row ----
+// mw-fnvjof.17.497 marked the header rows of All lexicons, Ask for a book, Share and the reference card by hand and no case opened them. Each row below opens one sheet or full-screen layer at both sizes
+// and both hands and asks the ? to stand clear of the button of its header row (Done, Close, and Stop or Not now where the header has those), then a tap at the button's end nearest the ? takes it.
+// SHEETS names, for each source file that draws a DialogAskTutor, the sheet it draws; EXEMPT names, with the reason, each file that has no header button to keep clear of.
+
+interface SheetCase {
+  /** The sheet, as the test names it. */
+  name: string;
+  /** The source file that draws its DialogAskTutor. */
+  file: string;
+  /** The label of the button of its header row. */
+  button: string;
+  /** Settings kept before the sheet is opened (the phone's hand is always kept). */
+  settings?: Record<string, string>;
+  /** The page's clock is installed before it opens (a spec that holds a press). */
+  clock?: boolean;
+  open: (page: Page) => Promise<Locator>;
+  /** The sheet puts the ? away while it is open (it stands over a Talk, where the ? is already put away): the ? is not drawn, and the button still closes it. */
+  noDoor?: boolean;
+}
+
+const LXX_FIXTURES = async (page: Page): Promise<void> => {
+  await page.route('**/data-lxx/**', (route) => {
+    const path = new URL(route.request().url()).pathname.replace(/^\/data-lxx\//, '');
+    return route.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(`tests/fixtures/data-lxx/${path}`, 'utf8') });
+  });
+};
+
+const SHEETS: SheetCase[] = [
+  { name: 'All lexicons', file: 'src/library/AllLexiconsSheet.tsx', button: 'Done', open: openAllLexicons },
+  { name: 'Ask for a book', file: 'src/library/AskForBook.tsx', button: 'Done', open: openAskForBook },
+  {
+    name: 'the Share sheet of the Verse view',
+    file: 'src/ui/ShareSheet.tsx',
+    button: 'Close',
+    open: async (page) => {
+      // a phone that can share: the Verse view's Share opens the sheet of pieces
+      await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: () => Promise.resolve(), configurable: true }));
+      await page.reload();
+      await page.goto('/#/?c=8&view=english&weave=solid');
+      await page.locator('[data-heading]', { hasText: 'Walking by the Spirit' }).getByRole('button').click();
+      const view = page.getByRole('region', { name: 'Verse view' });
+      await expect(view).toBeVisible();
+      await view.getByRole('group', { name: 'Tools', exact: true }).getByRole('button', { name: 'Share', exact: true }).click();
+      const sheet = page.getByRole('dialog', { name: /^Share / });
+      await expect(sheet).toBeVisible();
+      return sheet;
+    },
+  },
+  { name: 'the card of a verse reference', file: 'src/markdown/ReferenceCard.tsx', button: 'Close', open: openReferenceCard },
+  { name: 'the Logos chooser (In another book…)', file: 'src/library/InLogosChooser.tsx', button: 'Close', open: openInLogosChooser },
+  { name: 'the Sermons sheet', file: 'src/sermons/SermonsSheet.tsx', button: 'Close', open: openSermonsSheet },
+  {
+    name: 'the English word sheet',
+    file: 'src/reader/EnglishOnlySheet.tsx',
+    button: 'Done',
+    // a phone placed at the dial's 0 (Just English), where a tapped English word opens this small sheet; the app has placed this one already, so the dial is kept, not left to the start seam
+    settings: Object.fromEntries(rowsAtLevels({ greek: 0 }).map(({ key, value }) => [key, value])),
+    open: openEnglishWord,
+  },
+  { name: 'the key to the marks of a variant brace', file: 'src/reader/VariantKey.tsx', button: 'Done', open: openVariantKey },
+  {
+    name: 'the Variants filter sheet',
+    file: 'src/reader/VariantFilterSheet.tsx',
+    button: 'Done',
+    clock: true,
+    open: async (page) => {
+      await page.goto('/#/?b=rev&c=10&weave=solid');
+      const chip = page.getByRole('button', { name: /^Variants,/ });
+      await expect(chip).toBeVisible();
+      const sheet = page.getByRole('dialog', { name: 'Variants', exact: true });
+      // the chips row is still getting its chips (New, Today) as the chapter comes in, and a press that begins on a chip that then moves is a drag, not a hold: press again until the sheet is up
+      for (let press = 0; press < 4 && !(await sheet.isVisible()); press += 1) {
+        await holdFor(page, chip, 700);
+        await sheet.waitFor({ state: 'visible', timeout: 3_000 }).catch(() => undefined);
+      }
+      await expect(sheet).toBeVisible();
+      return sheet;
+    },
+  },
+  {
+    name: "the RP 2026 sheet",
+    file: 'src/reader/Rp2026Sheet.tsx',
+    button: 'Done',
+    settings: { rp2026English: 'on' },
+    open: async (page) => {
+      await page.goto('/#/?b=phm&c=1');
+      await page.locator('[data-verse="1"] [data-text]').locator('[data-rp2026-mark]').click();
+      const sheet = page.getByRole('dialog', { name: 'RP 2026: English from the 2026 Greek' });
+      await expect(sheet).toBeVisible();
+      return sheet;
+    },
+  },
+  {
+    name: 'Whose texts these are (the Septuagint)',
+    file: 'src/reader/SeptuagintSources.tsx',
+    button: 'Done',
+    settings: { septuagint: 'on' },
+    open: async (page) => {
+      await LXX_FIXTURES(page);
+      await page.goto('/#/?b=gen&c=1');
+      await expect(page.locator('[data-verse="1"]')).toBeVisible();
+      await page.locator('[data-reader-subtitle]').click();
+      const sheet = page.getByRole('dialog', { name: 'Whose texts these are' });
+      await expect(sheet).toBeVisible();
+      return sheet;
+    },
+  },
+  { name: 'Write it', file: 'src/handwriting/WriteItScreen.tsx', button: 'Done', open: openWriteIt },
+  { name: 'the Hebrew guide', file: 'src/script/HebrewGuide.tsx', button: 'Done', noDoor: true, open: openHebrewGuide },
+  { name: 'Start a listening plan', file: 'src/plan/StartPlan.tsx', button: 'Not now', open: openStartPlan },
+  { name: 'Where did you get to?', file: 'src/plan/WhereDidYouGetTo.tsx', button: 'Not now', open: openReturnSheet },
+  { name: 'Where are you in the plan?', file: 'src/plan/PlacePicker.tsx', button: 'Not now', open: (page) => openPlacePicker(page, 'where') },
+  { name: 'the letter drill', file: 'src/LetterDrillScreen.tsx', button: 'Stop', open: openLetterDrill },
+  { name: 'Drill it', file: 'src/DrillItScreen.tsx', button: 'Stop', open: (page) => openDrillIt(page, 'The noun') },
+  { name: 'the short drill', file: 'src/PlanDrillScreen.tsx', button: 'Stop', open: openShortDrill },
+  { name: 'Check', file: 'src/CheckSheet.tsx', button: 'Stop', open: openCheck },
+  { name: 'Try it', file: 'src/TryItSheet.tsx', button: 'Stop', open: openTryIt },
+];
+
+/** The files the cases above and the rows of the sheet tests (the dock, the map, Beside Isaiah 8, Choose a book) already stand for, or that have no header button, each with the reason. */
+const EXEMPT: Record<string, string> = {
+  'src/AskTutor.tsx': 'defines DialogAskTutor',
+  'src/tutor/sheetTalk.ts': 'a comment names it; the sheet that draws it is a case',
+  'src/tutor/workTalk.ts': 'a comment names it; the screen that draws it is a case',
+  'src/review/StudyThis.tsx': 'a comment names it; the Layer of src/review/StudyLayer.tsx draws it',
+  'src/review/StudyLayer.tsx': 'its header button is the Back of the screen it was opened from, named by that screen (Back to Review, Back to the table): no Done or Close',
+  'src/memorize/MemorizeControl.tsx': 'no header button: the sheet is a title, a list and a Done at its foot, over a backdrop',
+  'src/plan/SendOff.tsx': 'no header button: the handle row holds only the grip; Go is in the body',
+  'src/plan/ScreenshotRead.tsx': 'no header button: the handle row holds the title; Back to the choices is in the body',
+  'src/ChapterPicker.tsx': 'the case "Choose a book: Done is clear of the ?" above',
+  'src/reader/split/SplitChooser.tsx': "the case \"the Verse view's Split sheet 'Beside Isaiah 8'\" above",
+  'src/maps/MapsFrame.tsx': "the case \"the map's own sheet\" above",
+};
+
+/** Every file under src/ that names DialogAskTutor, as grep -rl would list it. */
+function filesNamingDoor(dir = 'src'): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return filesNamingDoor(path);
+    return /\.tsx?$/.test(entry.name) && readFileSync(path, 'utf8').includes('DialogAskTutor') ? [path] : [];
+  });
+}
+
+test('each file that draws a DialogAskTutor has a case above or a reason it needs none', () => {
+  const stood = new Set([...SHEETS.map((c) => c.file), ...Object.keys(EXEMPT)]);
+  expect(filesNamingDoor().filter((f) => !stood.has(f)), 'a file draws a DialogAskTutor and has no case in SHEETS or reason in EXEMPT').toEqual([]);
+  const present = new Set(filesNamingDoor());
+  expect([...stood].filter((f) => !present.has(f)), 'a case or an exemption names a file that no longer draws a DialogAskTutor').toEqual([]);
+});
+
+for (const { name: where, size } of SIZES) {
+  for (const hand of HANDS) {
+    test.describe(`${where}, ${hand}-handed: the header button of`, () => {
+      for (const sheetCase of SHEETS) {
+        test(`${sheetCase.name} (${sheetCase.file.replace(/^src\//, '')}): ${sheetCase.button} is clear of the ? and a tap on its end nearest the ? takes it`, async ({ page }) => {
+          test.setTimeout(120_000);
+          if (sheetCase.clock) await page.clock.install();
+          await openApp(page, size, hand, sheetCase.settings);
+          const sheet = await sheetCase.open(page);
+          // the sheet slides in: the boxes are read once its animation ends (the Reading dot of a screenshot pulses for ever)
+          await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished)));
+          const door = page.locator(FLOATING);
+          const button = sheet.getByRole('button', { name: sheetCase.button, exact: true }).first();
+          if (sheetCase.noDoor) {
+            await expect(button).toBeVisible();
+            await expect(page.locator('[data-floating-tutor]'), `the ? is put away while ${sheetCase.name} is open`).toHaveCount(0);
+          } else {
+            await expect(door).toBeVisible();
+            const centre = (await door.boundingBox())!;
+            expect(hand === 'right' ? centre.x + centre.width / 2 > size.width / 2 : centre.x + centre.width / 2 < size.width / 2, `the ? is on the ${hand} side`).toBe(true);
+            await expectApartFromDoor(page, button, `${sheetCase.button} of ${sheetCase.name}`, hand);
+          }
+          await shot(page, `door-overlap-sheet-${sheetCase.name.replace(/\W+/g, '-').toLowerCase()}-${where}-${hand}`);
+          const at = (await button.boundingBox())!;
+          await page.touchscreen.tap(hand === 'right' ? at.x + at.width - 3 : at.x + 3, at.y + at.height / 2);
+          await expect(button).toBeHidden();
+        });
+      }
     });
   }
 }
