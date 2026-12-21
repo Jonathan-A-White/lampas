@@ -175,4 +175,35 @@ describe.skipIf(!real.run)('Deuteronomy with the model pass', () => {
     const words = chunk!.g.map((g) => verse.g[g].t.replace(/[.,;·:]+$/, ''));
     for (const w of greek) expect(words, `Deu ${n}:${v} '${chunk!.t}'`).toContain(w);
   });
+
+  // Story mw-u2w5klk.349.270: in 2:14 'swore to them' the aligner put 'to' on ἕως (verse word 8, the 'till' of 'till we crossed'); the Greek has αὐτοῖς alone for 'them.'.
+  it("gives the 'to' of Deuteronomy 2:14's 'swore to them' no Greek word, and leaves ἕως to 'till'", () => {
+    const verse = withModel.get(2)!.verses.find((x) => x.n === 14)!;
+    const words = (c: { g: number[] }): string[] => c.g.map((g) => verse.g[g].t);
+    const to = verse.e.find((c) => c.t === 'to');
+    expect(to, 'the chunk "to"').toBeDefined();
+    expect(to!.g).toEqual([]);
+    const them = verse.e.find((c) => c.t === 'them.');
+    expect(words(them!)).toEqual(['αὐτοῖς']);
+    const till = verse.e.find((c) => /^till\b/.test(c.t));
+    expect(words(till!)).toContain('ἕως');
+  });
+
+  // The same story's sweep of the aligner's pairs in Deuteronomy 2: a Greek word the aligner gave the wrong English word of its phrase, as the chunk reads after the fix rows, and the Greek it renders (exactly).
+  const PAIRED: [number, string, string[]][] = [
+    [5, 'in', []],
+    [5, 'against', ['πρὸς']],
+    [5, 'as an inheritance.', ['ἐν', 'κλήρῳ']],
+    [8, 'by our', ['ὑμῶν']],
+    [8, 'and passed by the', ['παρήλθομεν']],
+    [24, 'your', ['σου']],
+    [24, 'Seon the', ['τὸν', 'Σηὼν']],
+    [24, 'pass over', ['παρέλθατε', 'ὑμεῖς']],
+  ];
+  it.each(PAIRED)('Deuteronomy 2:%i: the chunk "%s" renders exactly %j', (v, english, greek) => {
+    const verse = withModel.get(2)!.verses.find((x) => x.n === v)!;
+    const chunk = verse.e.find((c) => c.t === english);
+    expect(chunk, `Deu 2:${v} "${english}"`).toBeDefined();
+    expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(greek);
+  });
 });

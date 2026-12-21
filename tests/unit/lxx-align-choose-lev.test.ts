@@ -272,4 +272,41 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
     expect(chunk!.y).toBe('model');
     expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(['ἀφελεῖ']);
   });
+
+  // Story mw-u2w5klk.349.270: the aligner's pairs after 'Boil the flesh' of 8:31 ran crossed ('tabernacle' on αὐλῇ, 'of' and 'the' on τῆς and τοῦ, the 'the' of 'the Lord saying' on τῆς).
+  it.each([
+    ['tent', ['αὐλῇ']],
+    ['tabernacle', ['σκηνῆς']],
+    ['of witness', ['τοῦ', 'μαρτυρίου']],
+    ['of consecration,', ['τῆς', 'τελειώσεως']],
+  ] as const)('pairs Leviticus 8:31 "%s" with %j', (english, greek) => {
+    const verse = withModel.get(8)!.verses.find((v) => v.n === 31)!;
+    const chunk = verse.e.find((c) => c.t === english);
+    expect(chunk, `"${english}" in Lev 8:31`).toBeDefined();
+    expect(chunk!.g.map((g) => plain(verse.g[g].t))).toEqual(greek.map(plain));
+  });
+
+  it("gives the 'the' of Leviticus 8:31's 'the Lord saying' no Greek word, and τῆς (word 32) only to 'of consecration,'", () => {
+    const verse = withModel.get(8)!.verses.find((v) => v.n === 31)!;
+    const lord = verse.e.find((c) => /\bLord\b/.test(c.t));
+    expect(lord).toBeDefined();
+    expect(lord!.g).toEqual([]);
+    expect(verse.e.filter((c) => c.g.includes(32)).map((c) => c.t)).toEqual(['of consecration,']);
+    expect(verse.e.filter((c) => c.g.includes(15)).map((c) => c.t)).toEqual(['of the']);
+  });
+
+  // The same story's sweep of the aligner's pairs in Leviticus 8: 'him' of 'girded him' stood on the αὐτὸν of 'put on him' and the reverse; 'put it' of 8:15 took the αὐτοῦ of 'upon it.'; 'the' of 8:33 stood on τοῦ.
+  it.each([
+    [7, 'girded him', ['ἔζωσεν', 'αὐτοὺς']],
+    [7, 'put on him the ephod;', ['ἐπέθηκεν', 'ἐπ᾽', 'αὐτὸν', 'τὴν', 'ἐπωμίδα,', 'αὐτὸν', 'τῆς']],
+    [15, 'put it', ['ἐπέθηκεν']],
+    [15, 'it.', ['αὐτοῦ']],
+    [33, 'of the', ['τῆς']],
+    [33, 'of witness', ['τοῦ', 'μαρτυρίου']],
+  ] as const)('pairs Leviticus 8:%i "%s" with exactly %j', (n, english, greek) => {
+    const verse = withModel.get(8)!.verses.find((v) => v.n === n)!;
+    const chunk = verse.e.find((c) => c.t === english);
+    expect(chunk, `"${english}" in Lev 8:${n}`).toBeDefined();
+    expect(chunk!.g.map((g) => plain(verse.g[g].t))).toEqual(greek.map(plain));
+  });
 });
