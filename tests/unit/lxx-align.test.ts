@@ -140,6 +140,56 @@ describe('how a word is paired', () => {
     expect(honoured.c).toBeLessThan(0.5);
   });
 
+  // mw-u2w5klk.349.264: the pass by place gave the one English word of a gap to the one Greek word of it whatever the two were, so 'tabernacle,' held ἐξαίρειν (Num 1:51), 'forces.' ἐξαροῦσιν (2:9) and 'upwards.'
+  // ἐπισκέψασθε (3:15): a finite verb or an infinitive takes by place no English word that cannot be a verb (one right after 'the', 'their', 'of' ..., or an adverb of direction like 'upwards.')
+  describe('the pass by place gives a finite verb or an infinitive no English word that cannot be a verb (mw-u2w5klk.349.264)', () => {
+    const gloss = (l: string): string => ({ καί: 'and', θεός: 'God' })[l] ?? '';
+    const around = (text: string, middle: GreekWord): Verse => verseOf(text, [word('Καὶ', 'Kai', 'καί', 'CONJ'), middle, word('θεός', 'theos', 'θεός', 'N-NSM')]);
+    const chunkOf = (out: Verse, t: string) => out.e.find((c) => c.t === t)!;
+
+    it("leaves 'tabernacle,' (a noun, after 'the') off an infinitive, as in Num 1:51, and 'forces.' off a future verb, as in 2:9", () => {
+      const infinitive = alignVerse(around('And the tabernacle, God', word('ἐξαίρειν', 'exairein', 'ἐξαίρω', 'V-PAN')), gloss).verse;
+      expect(infinitive.e.some((c) => c.g.includes(1))).toBe(false);
+      const future = alignVerse(around('And their forces. God', word('ἐξαροῦσιν', 'exarousin', 'ἐξαίρω', 'V-FAI-3P')), gloss).verse;
+      expect(future.e.some((c) => c.g.includes(1))).toBe(false);
+      expect(chunkOf(future, 'God').g).toEqual([2]);
+    });
+
+    it("leaves 'upwards.' (an adverb, after 'and') off a verb, as in Num 3:15, and keeps the verse whole", () => {
+      const verse = around('And upwards. God', word('ἐπισκέψασθε', 'episkepsasthe', 'ἐπισκέπτομαι', 'V-ADM-2P'));
+      const out = alignVerse(verse, gloss).verse;
+      expect(out.e.some((c) => c.g.includes(1))).toBe(false);
+      expect(joined(out)).toBe('And upwards. God');
+    });
+
+    it("still pairs a verb with the one English word of its gap when that word may be a verb: 'removing', 'removed', 'shall remove', 'to remove', 'they remove', and an imperative after 'and' (Gen 1:22 'fill')", () => {
+      const infinitive = word('ἐξαίρειν', 'exairein', 'ἐξαίρω', 'V-PAN');
+      for (const [text, english] of [['And removing God', 'removing'], ['And removed God', 'removed'], ['And shall remove God', 'remove'], ['And to remove God', 'remove'], ['And they remove God', 'remove'], ['And took God', 'took'], ['And fill God', 'fill']]) {
+        const out = alignVerse(around(text, infinitive), gloss).verse;
+        expect(chunkOf(out, english).g, text).toEqual([1]);
+        expect(chunkOf(out, english).c, text).toBeLessThan(0.5);
+      }
+    });
+
+    it('does not touch a noun, an adjective or a participle: a Greek word that is no finite verb nor infinitive still takes the one English word of its gap', () => {
+      for (const [parse, text, english] of [['N-NSF', 'And tabernacle God', 'tabernacle'], ['A-NSM', 'And upwards. God', 'upwards.'], ['V-RPP-NPM', 'And the tabernacle, God', 'tabernacle,']]) {
+        const out = alignVerse(around(text, word('σκηνή', 'skēnē', 'σκηνή', parse)), gloss).verse;
+        expect(chunkOf(out, english).g, text).toEqual([1]);
+      }
+    });
+
+    it('refuses the whole gap when one of its pairs fails: two Greek words and two English words are in step only if both are', () => {
+      const verse = verseOf('And the tabernacle removing God', [
+        word('Καὶ', 'Kai', 'καί', 'CONJ'),
+        word('ἐξαίρειν', 'exairein', 'ἐξαίρω', 'V-PAN'),
+        word('σκηνή', 'skēnē', 'σκηνή', 'N-NSF'),
+        word('θεός', 'theos', 'θεός', 'N-NSM'),
+      ]);
+      const out = alignVerse(verse, gloss).verse;
+      expect(out.e.some((c) => c.g.includes(1) || c.g.includes(2))).toBe(false);
+    });
+  });
+
   it('carries the supplied words of Brenton\'s brackets to the chunk they fall in', () => {
     const verse = verseOf('God was good', [word('θεὸς', 'theos', 'θεός', 'N-NSM')], [1]);
     const out = alignVerse(verse, () => 'God').verse;
