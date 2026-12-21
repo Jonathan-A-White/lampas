@@ -261,6 +261,8 @@ describeFeature(feature, ({ Scenario }) => {
     Given('Lampas is opened on {string} with the Maps door', (_, title: string) => openOn(title, { maps: true }));
     When('he taps verse {int}', tapVerse);
     Then('the tools line reads {string} and, further along, {string}', async (_, first: string, then: string) => {
+      // both doors wait: the Maps door's count comes from mapsFor's answer, which may be late (mw-fnvjof.17.511)
+      await findButton(first);
       await findButton(then);
       const tools = within(screen.getByRole('group', { name: 'Tools' })).getAllByRole('button');
       const names = tools.map((b) => squash(b.textContent));
