@@ -278,8 +278,10 @@ export const VIA_VARIANT = 'the headword TBESG says this lemma is a variant for 
 function variantReadings(candidates: readonly WordCandidate[], parser: Pick<Parser, 'lexicon'>): WordCandidate[] {
   const out: WordCandidate[] = [];
   // a verb Morpheus names by a variant headword (καταλιμπάνω for καταλείπω, Zec.11:17#7; κυκλάζω, ἑψάω, ἐξαείρω) is offered under the dictionary's headword too, in the same parsing (story mw-u2w5klk.910)
+  // whatever the candidate's source: where a rule's candidate is the very reading Morpheus gives, weighMorpheus adds none of its own and the candidate has no source (2Sa.5:21#2), and a rule reads ἐνκαταλιμπανόντων
+  // (Psa.118:53#7, nu before a velar) as the variant verb when Morpheus has no entry for the form; the headword is offered beside all of them (story mw-u2w5klk.965)
   for (const c of candidates) {
-    if (c.hidden || c.source !== 'morpheus' || !c.morph.startsWith('V-')) continue;
+    if (c.hidden || !c.morph.startsWith('V-')) continue;
     const bare = bareOf(c.lemma);
     const headword = MORPHEUS_VARIANT_VERBS.get(bare) ?? (bare.endsWith('λιμπανω') ? `${bare.slice(0, -7)}λειπω` : undefined);
     const entry = headword ? (parser.lexicon.get(bareOf(headword)) ?? []).find(isVerbEntry) : undefined;

@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { completeReadings, paradigmReadings } from '../../scripts/lxx/complete';
 import type { PendingWord, WordCandidate } from '../../scripts/lxx/derive';
-import { mapAnalysis, parseAnalysis } from '../../scripts/lxx/morpheus';
+import { mapAnalysis, morpheusKey, parseAnalysis, type MorpheusCache } from '../../scripts/lxx/morpheus';
 import { missingReadings, type Reading } from '../../scripts/lxx/twins';
 import { readTbesg } from '../../scripts/lxx/tbesg';
 
@@ -182,6 +182,24 @@ describe("Morpheus's variant headword is offered with the dictionary's (mw-u2w5k
     expect(lacks(listed('ἑψήσεις', [cand('ἑψάω', 'V-FAI-2S', { source: 'morpheus' })]), ['ἕψω V-FAI-2S'])).toEqual([]);
     expect(lacks(listed('ἐξαρεῖ', [cand('ἐξαείρω', 'V-FAI-3S', { source: 'morpheus' })]), ['ἐξαίρω V-FAI-3S'])).toEqual([]);
     expect(lacks(listed('κυκλάσεις', [cand('κυκλάζω', 'V-FAI-2S', { source: 'morpheus' })]), ['κυκλόω V-FAI-2S'])).toEqual([]);
+  });
+});
+
+describe("a variant headword a rule reads is offered with the dictionary's too (mw-u2w5klk.965)", () => {
+  // Morpheus's analysis of the form is the same lemma and parsing as the ending rules' candidate (weighMorpheus adds nothing then), so the candidate has no `source` (2Sa.5:21#2)
+  const withCache = (form: string, candidates: WordCandidate[], ...analyses: Array<[string, string]>): Reading[] => {
+    const morpheus: MorpheusCache = new Map([[morpheusKey(nfc(form)), { analyses: analyses.map(([lemma, code]) => ({ lemma: nfc(lemma), code })), unmapped: 0 }]]);
+    const word: PendingWord = { ref: 'x', candidates, notes: ['not in the New Testament: for the parser'] };
+    return completeReadings([word], () => nfc(form), morpheus, parser, {})[0].candidates.filter((c) => !c.hidden);
+  };
+
+  it('καταλιμπάνουσιν (2Sa.5:21#2), read by a rule as καταλιμπάνω V-PAI-3P and by Morpheus alike, lists καταλείπω V-PAI-3P', () => {
+    const readings = withCache('καταλιμπάνουσιν', [cand('καταλιμπάνω', 'V-PAI-3P'), cand('καταλιμπάνω', 'V-PAP-DPM')], ['καταλιμπάνω', 'V-PAI-3P']);
+    expect(lacks(readings, ['καταλιμπάνω V-PAI-3P', 'καταλείπω V-PAI-3P'])).toEqual([]);
+  });
+
+  it('ἐνκαταλιμπανόντων (Psa.118:53#7), which Morpheus has no entry for, lists ἐγκαταλείπω V-PAP-GPM beside the rule\'s ἐγκαταλιμπάνω', () => {
+    expect(lacks(listed('ἐνκαταλιμπανόντων', [cand('ἐγκαταλιμπάνω', 'V-PAP-GPM')]), ['ἐγκαταλιμπάνω V-PAP-GPM', 'ἐγκαταλείπω V-PAP-GPM'])).toEqual([]);
   });
 });
 

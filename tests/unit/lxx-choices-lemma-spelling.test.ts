@@ -46,6 +46,12 @@ describe('the lemma a row names (mw-u2w5klk.808)', () => {
     expect(rows('choices').find((r) => r.ref === 'Zec.11:17#7')).toMatchObject({ parsing: 'V-2RAP-NPM', lemma: 'καταλείπω', mark: '', confidence: '0.80' });
   });
 
+  // mw-u2w5klk.965: the sweep of .955: no row names a variant headword of Morpheus's (καταλιμπάνω and its compounds, κυκλάζω, ἑψάω, ἐξαείρω) where the listing offers the dictionary's
+  it('names no verb by Morpheus\'s variant headword (-λιμπάνω, κυκλάζω, ἑψάω, ἐξαείρω): the dictionary\'s headword is offered beside it', () => {
+    const variant = all.filter((r) => /(λιμπάνω|κυκλάζω|ἑψάω|ἐξαείρω)$/.test(r.lemma)).map((r) => `${r.file} ${r.ref} ${r.lemma}`);
+    expect(variant).toEqual([]);
+  });
+
   it('reads 1Ki.2:35#231 Βαλλάθ and Num.33:47#12 Ἀβαρείμ after the plural article τά as N-APN, chosen rows', () => {
     const row = (ref: string): Row | undefined => rows('choices').find((r) => r.ref === ref);
     expect(row('1Ki.2:35#231')).toMatchObject({ parsing: 'N-APN', lemma: 'Βαλλάθ', mark: '', confidence: '0.80' });
