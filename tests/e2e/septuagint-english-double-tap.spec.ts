@@ -10,6 +10,7 @@ import { routePostern } from '../support/playwright-postern';
 import { pageTime, tapTwice } from '../support/gesture';
 import { pauseNow } from '../support/hold';
 import { SETTLE_MS } from '../../src/ui/settle';
+import { holdPlace } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 
@@ -52,9 +53,18 @@ async function openGenesis(page: Page): Promise<FakePostern> {
   return fake;
 }
 
-/** Scrolls the reading area so the middle of the word `Night` sits `y` px down the window; gives the point of it. */
+/**
+ * Scrolls the reading area so the middle of the word `Night` sits `y` px down the window, and holds it there; gives the point of it. One scroll is not a place while the fonts and the text
+ * arrive late and the verses above change height: it is put there again at every look until two looks in a row find it there, and the tap that follows is made on the point of the last look
+ * (holdPlace, mw-fnvjof.17.505).
+ */
 async function placeNight(page: Page, y: number): Promise<{ x: number; y: number; width: number; height: number }> {
-  const box = await page.evaluate((target) => {
+  const seen = await holdPlace(() => putNight(page, y), `the word Night is ${y} px down the window and the page has stopped moving`);
+  return seen.box;
+}
+
+async function putNight(page: Page, y: number): Promise<{ gap: number; held: boolean; box: { x: number; y: number; width: number; height: number } }> {
+  return page.evaluate((target) => {
     const verse = document.querySelector('[data-verse="5"]')!;
     const walker = document.createTreeWalker(verse, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -65,13 +75,13 @@ async function placeNight(page: Page, y: number): Promise<{ x: number; y: number
       range.setEnd(node, at + 5);
       const box = document.querySelector('main[data-reader]') as HTMLElement;
       const rect = range.getBoundingClientRect();
-      box.scrollTop += rect.top + rect.height / 2 - target;
+      const gap = rect.top + rect.height / 2 - target;
+      if (Math.abs(gap) > 1) box.scrollTop += gap;
       const after = range.getBoundingClientRect();
-      return { x: after.x, y: after.y, width: after.width, height: after.height };
+      return { gap, held: Math.abs(gap) <= 1, box: { x: after.x, y: after.y, width: after.width, height: after.height } };
     }
     throw new Error('no Night in verse 5');
   }, y);
-  return box;
 }
 
 const isDiagram = (fake: FakePostern) => fake.received.filter((r) => r.grist.kind === 'sentence-diagram');

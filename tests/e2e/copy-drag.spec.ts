@@ -3,6 +3,7 @@
 // row is up; letting go copies it in the When you copy format and the row says so. A scroll that begins with no hold scrolls and copies nothing. Ezra 7 at a phone's size: 390x844.
 import { expect, test, type CDPSession, type Locator, type Page } from '@playwright/test';
 import { holdAndDrag, holdFor, pauseNow } from '../support/hold';
+import { holdPlace } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 
@@ -56,10 +57,17 @@ async function openEzra(page: Page, layout: 'paragraph' | 'verse', top: number, 
   await page.reload();
   await expect(reader(page)).toHaveAttribute('data-layout', layout);
   await expect(number(page, 28)).toBeAttached();
-  await number(page, top).evaluate((el, by) => {
-    const box = el.closest<HTMLElement>('[data-reader]')!;
-    box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - by;
-  }, down);
+  // one scroll is not a place while the fonts and the text arrive late (the verses above change height): the number is put there again at every look until two looks in a row find it there
+  await holdPlace(
+    () =>
+      number(page, top).evaluate((el, by) => {
+        const box = el.closest<HTMLElement>('[data-reader]')!;
+        const gap = el.getBoundingClientRect().top - box.getBoundingClientRect().top - by;
+        if (Math.abs(gap) > 1) box.scrollTop += gap;
+        return { gap, held: Math.abs(gap) <= 1 };
+      }, down),
+    `the number of verse ${top} is ${down} px under the top of the text and the page has stopped moving`,
+  );
 }
 
 /** Where the middle of `target` is against the text's box: 'in' when a finger can be put on it clear of the edges (where the page would scroll under it), else the edge it lies beyond. */

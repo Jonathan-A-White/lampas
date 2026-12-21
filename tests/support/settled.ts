@@ -2,7 +2,7 @@
 // A spec that takes one look at a thing the moment a nearby element shows (the Study this row once Next is there, the lit verse once its mark is on, scrolled to the box's top) reads it
 // on its way: on a calm host the page has finished by then, and on a host at two to five times its cores it has not, and the spec fails whole runs while passing alone. This waits on the
 // thing itself: it looks again, with expect.poll (so the host's load only lengthens it, and a fixed sleep never decides), until the look shows nothing wrong, and gives that look back.
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** How long a thing may take to settle: the test's own timeout still ends a wait that is longer. */
 export const SETTLE_MS = 30_000;
@@ -172,4 +172,51 @@ export async function afterTwoFingerTap(page: Page): Promise<void> {
 export async function afterPageClock(page: Page, ms: number): Promise<void> {
   const from = await page.evaluate(() => performance.now());
   await expect.poll(() => page.evaluate(() => performance.now()), { message: `the page's clock goes on ${ms} ms` }).toBeGreaterThanOrEqual(from + ms);
+}
+
+/**
+ * Puts a thing at a place by scrolling and holds it there: `put` is one look that scrolls (a += on a box's scrollTop, as a finger's scroll moves it, the scroll event following) and says how far
+ * the thing was from its place before that scroll (`gap`, in px) and whether it is now where it is to be (`held`). One scroll is not a place on a loaded host: a font or a line that arrives late
+ * changes the height of what is above the thing and moves it. So `put` is run again and again until two looks in a row find it held, with nothing left to move, and the last look is given back.
+ * It looks with expect.poll, so it works on a page whose clock is faked (page.clock fakes requestAnimationFrame, not the poll) and a loaded host only lengthens it (mw-fnvjof.17.505, after
+ * holdOnTop in weave-switch.spec.ts and scrollTo in reader-split-text.spec.ts). A place the box cannot reach (its end) is for `put` to count as held, saying so in `held`.
+ */
+export async function holdPlace<T extends { gap: number; held: boolean }>(put: () => Promise<T>, message: string): Promise<T> {
+  let steady = 0;
+  let last: T | undefined;
+  await expect
+    .poll(
+      async () => {
+        last = await put();
+        steady = last.held ? steady + 1 : 0;
+        return steady >= 2 ? 'held' : `looked ${steady} times, the gap was ${Math.round(last.gap)}`;
+      },
+      { message },
+    )
+    .toBe('held');
+  return last as T;
+}
+
+/**
+ * Scrolls the box `button` stands in (`box`, else its nearest ancestor that scrolls in y) until the middle of `button` is at `middle` (a y in the window, read again at every look: `middle` is
+ * a function), and holds it there (holdPlace). A box that can go no further toward it (the end of its text) counts as there once a look has moved it by under a pixel.
+ */
+export async function holdMiddleAt(button: Locator, middle: () => Promise<number>, box?: Locator): Promise<void> {
+  await holdPlace(async () => {
+    const at = await middle();
+    const handle = box ? await box.elementHandle() : null;
+    return button.evaluate(
+      (el, { at, handle }) => {
+        let scroller: HTMLElement | null = (handle as HTMLElement | null) ?? el.parentElement;
+        while (scroller && !handle && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+        const rect = el.getBoundingClientRect();
+        const gap = rect.top + rect.height / 2 - at;
+        if (!scroller) return { gap, held: true };
+        const before = scroller.scrollTop;
+        if (Math.abs(gap) > 1) scroller.scrollTop += gap;
+        return { gap, held: Math.abs(gap) <= 1 || Math.abs(scroller.scrollTop - before) < 1 };
+      },
+      { at, handle },
+    );
+  }, 'the button is at the height wanted and the page has stopped moving');
 }

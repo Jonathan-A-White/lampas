@@ -5,6 +5,7 @@
 // by verse layout draw letters too. Shot: shots/cross-references-letters.png.
 import { expect, test, type Page } from '@playwright/test';
 import { holdFor } from '../support/hold';
+import { holdPlace } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 
@@ -145,12 +146,19 @@ test('Ezra 3 in the Paragraph layout: the letters stand before their phrases, ar
   await expect(page.locator('[data-reader] [data-verse="11"] [data-xref]')).toHaveCount(4);
 
   // (d) the chip pressed and unpressed keeps the verse on top where it was: verse 8 put where the Reader brings a verse (8 px under the box's top, useBringVerse GAP), and noted as he scrolls
-  await page.evaluate(() => {
-    const box = document.querySelector<HTMLElement>('[data-reader]')!;
-    const verse = document.querySelector('[data-reader] [data-verse="8"]')!;
-    box.scrollTop += verse.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
-    box.dispatchEvent(new Event('scroll'));
-  });
+  // (one scroll is not a place while the fonts and the text arrive late: verse 8 is put there again at every look until two looks in a row find it there)
+  await holdPlace(
+    () =>
+      page.evaluate(() => {
+        const box = document.querySelector<HTMLElement>('[data-reader]')!;
+        const verse = document.querySelector('[data-reader] [data-verse="8"]')!;
+        const gap = verse.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+        if (Math.abs(gap) > 1) box.scrollTop += gap;
+        box.dispatchEvent(new Event('scroll'));
+        return { gap, held: Math.abs(gap) <= 1 };
+      }),
+    'verse 8 is 8 px under the top of the Reader and the page has stopped moving',
+  );
   await page.clock.runFor(200);
   const before = await offsetFromTop(page, 8);
   expect(Math.abs(before - 8)).toBeLessThanOrEqual(1);
