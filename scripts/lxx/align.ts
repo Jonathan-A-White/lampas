@@ -292,20 +292,27 @@ const BEFORE_NOUN = new Set([
   'of', 'in', 'on', 'upon', 'from', 'with', 'by', 'for', 'at', 'into', 'unto', 'over', 'under', 'among', 'between', 'through', 'against',
 ]);
 
+/** An adverb of direction, never a verb: 'upwards.', 'afterward', 'toward', 'onward,' (not 'reward' nor 'steward'). */
+const DIRECTION = /^(?:up|down|back|for|on|after|to|in|out|home|heaven|east|west|north|south|sea|hither|thither|side)wards?$/;
+
 /** Whether a Greek parse is a finite verb or an infinitive, a verb word whose English must be a verb: 'V-PAN', 'V-FAI-3P', 'V-2AAM-3S'. A participle (V-RPP-NPM) is often a noun or an adjective in English ('the stranger', 'numbered') and is none of them. */
 const verbWord = (parse: string): boolean => /^V-[0-9A-Z]*[IMSON](?:-[123][SP])?$/.test(parse);
 
 /**
  * Whether the English word at `j` may be the English of the Greek word with this parse, as far as the parts of speech go (mw-u2w5klk.349.264; the pass by place gave the one English word of a gap to the one Greek word
  * of it, so 'tabernacle,' held ἐξαίρειν, 'forces.' ἐξαροῦσιν and 'upwards.' ἐπισκέψασθε): a Greek word that is no finite verb nor infinitive fits any word. One that is fits a word that ends -ed or -ing, and any other
- * word unless it cannot be a verb: it comes right after a word that begins a noun phrase (the 'tabernacle,' of 'the tabernacle,', the 'forces.' of 'their forces.') or it is an adverb of direction ('upwards.', 'downward').
+ * word unless it cannot be a verb: it comes right after a word that begins a noun phrase and does not end a clause (the 'tabernacle,' of 'the tabernacle,', the 'forces.' of 'their forces.'; not the 'Give' of
+ * 'to her, Give') or it is an adverb of direction ('upwards.', 'downward'; not 'reward').
  */
 function verbFits(parse: string, tokens: readonly Token[], j: number): boolean {
   if (!verbWord(parse)) return true;
   const { letters } = tokens[j];
   if (letters.length > 4 && /(ed|ing)$/.test(letters)) return true;
-  if (/wards?$/.test(letters)) return false;
-  return j === 0 || !BEFORE_NOUN.has(tokens[j - 1].letters);
+  if (DIRECTION.test(letters)) return false;
+  if (j === 0) return true;
+  // a word that ends a clause opens no noun phrase after it: the object 'her' of 'said to her, Give me to drink' (Gen 24:45) is followed by a verb
+  const before = tokens[j - 1];
+  return !BEFORE_NOUN.has(before.letters) || /[,;:.?!][’”'")\]]*$/.test(before.text);
 }
 
 /** The confidence of a word the gloss did not pair but whose place did: the one Greek content word and the one English content word between the same two pairs. */

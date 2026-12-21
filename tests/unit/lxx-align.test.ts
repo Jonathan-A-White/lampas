@@ -171,6 +171,17 @@ describe('how a word is paired', () => {
       }
     });
 
+    it("still pairs a verb after an object 'her' that ends a clause ('to her, Give', Gen 24:45; 'her; rise', Jer 6:4) and 'reward', which is no adverb of direction (Pro 25:22 'shall reward')", () => {
+      const imperative = word('Πότισόν', 'Potison', 'ποτίζω', 'V-AAM-2S');
+      for (const [text, english] of [['And her, Give God', 'Give'], ['And her; rise God', 'rise'], ['And her? Go God', 'Go'], ['And shall reward God', 'reward']]) {
+        const out = alignVerse(around(text, imperative), gloss).verse;
+        expect(chunkOf(out, english)?.g, text).toEqual([1]);
+      }
+      // a 'her' that does not end a clause still opens a noun phrase: 'her travail' (Gen 35:16) is no verb's English
+      const out = alignVerse(around('And her travail God', imperative), gloss).verse;
+      expect(out.e.some((c) => c.g.includes(1))).toBe(false);
+    });
+
     it('does not touch a noun, an adjective or a participle: a Greek word that is no finite verb nor infinitive still takes the one English word of its gap', () => {
       for (const [parse, text, english] of [['N-NSF', 'And tabernacle God', 'tabernacle'], ['A-NSM', 'And upwards. God', 'upwards.'], ['V-RPP-NPM', 'And the tabernacle, God', 'tabernacle,']]) {
         const out = alignVerse(around(text, word('σκηνή', 'skēnē', 'σκηνή', parse)), gloss).verse;
