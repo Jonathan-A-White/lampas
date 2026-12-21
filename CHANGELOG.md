@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.693
+_2026-12-21_
+- Fixed: The maps and the Timeline no longer have a link to Bible Mapper's timeline, since Lampas has its own timeline.
+
 ## 0.7.692
 _2026-12-21_
 - Fixed: A map in the split screen now switches to another split option by tapping its name, as the text and the timeline do.

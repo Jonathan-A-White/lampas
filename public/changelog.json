@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.693",
+    "date": "2026-12-21",
+    "story": "mw-fnvjof.17.518",
+    "kind": "fixed",
+    "text": "The maps and the Timeline no longer have a link to Bible Mapper's timeline, since Lampas has its own timeline."
+  },
+  {
     "version": "0.7.692",
     "date": "2026-12-21",
     "story": "mw-fnvjof.17.519",
