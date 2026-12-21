@@ -158,9 +158,10 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     expect(greekOf(drew)).not.toContain('ἐσπασμένη');
     expect(greekOf(drew)).toContain('προσελθὼν');
     expect(greekOf(verse.e.find((c) => /\bdrawn\b/.test(c.t))!)).toContain('ἐσπασμένη');
-    const he = verse.e.find((c) => c.t === 'he')!;
+    // 'he' renders no Greek word; it stands in the chunk of its verb ('he looked up' on ἀναβλέψας, story mw-u2w5klk.349.275, which gave 'looked up' its Greek), never with the αὐτοῦ of 'in his hand'
+    const he = verse.e.find((c) => /^he\b/.test(c.t))!;
     expect(he).toBeDefined();
-    expect(he.g).toEqual([]);
+    expect(greekOf(he)).toEqual(['ἀναβλέψας']);
     const his = verse.e.find((c) => c.t === 'his')!;
     expect(greekOf(his)).toContain('αὐτοῦ');
   });
@@ -185,9 +186,10 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
   // Story mw-u2w5klk.349.276: chapter 16 stood with its 18 suspect pairs unanswered (its file was written with the model pass and never read for them), so it is read here too.
   // Story mw-u2w5klk.349.273: chapter 3 stood with 30 of its 32 suspect pairs unanswered (3:2 'to' and 3:13 'from' were the two), so it is read here too.
   // Story mw-u2w5klk.349.272: chapter 1 stood with 28 suspect pairs and 2 answers, so it is read here too.
-  // Chapters 1, 2, 3, 6, 7, 8, 13 and 16 are answered here, each pair `ok` or a `fix` row; 9 to 12 have no model file yet (their pass is the story that writes it), so 10:33 is not answered by this one.
-  describe('the suspect pairs of the aligner in Joshua 1, 2, 3, 6, 7, 8, 13 and 16', () => {
-    const READ = [1, 2, 3, 6, 7, 8, 13, 16];
+  // Story mw-u2w5klk.349.275: chapter 5 stood with 36 suspect pairs and 7 answers (its fix rows of mw-u2w5klk.349.146 and .155), so it is read here too.
+  // Chapters 1, 2, 3, 5, 6, 7, 8, 13 and 16 are answered here, each pair `ok` or a `fix` row; 9 to 12 have no model file yet (their pass is the story that writes it), so 10:33 is not answered by this one.
+  describe('the suspect pairs of the aligner in Joshua 1, 2, 3, 5, 6, 7, 8, 13 and 16', () => {
+    const READ = [1, 2, 3, 5, 6, 7, 8, 13, 16];
     const suspects = new Map<number, ReturnType<typeof suspectPairs>>();
     let lexicon: Lexicon;
     let runsDir = '';

@@ -71,7 +71,7 @@
     },
     "5": {
       "gaps": 0,
-      "model": 10,
+      "model": 9,
       "leftovers": [
         ["5:2:second", "added-jos"],
         ["5:2:time", "added-jos"],
@@ -80,7 +80,6 @@
         ["5:10:opposite", "added-jos"],
         ["5:11:corn", "added-jos"],
         ["5:12:took", "added-jos"],
-        ["5:13:looked", "added-jos"],
         ["5:13:side", "added-jos"],
         ["5:15:host", "added-jos"]
       ]
