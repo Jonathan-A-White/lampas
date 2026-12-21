@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { drag } from '../support/gesture';
+import { scrollReaderBy } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { openVerseView } from './verse-view';
@@ -95,7 +96,7 @@ test('the passage scrolls apart from the picture; a tap on the picture zooms it 
   const fit = (await picture.boundingBox())!;
 
   const before = await passageTop(page);
-  await page.evaluate(() => ((document.querySelector('[data-reader]') as HTMLElement).scrollTop += 300));
+  await scrollReaderBy(page, 300);
   expect(Math.abs((await passageTop(page)) - before)).toBeGreaterThan(100);
   expect(await dock(page).boundingBox()).toEqual(at);
   expect(await picture.boundingBox()).toEqual(fit);

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { drag } from '../support/gesture';
+import { scrollReaderBy } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { asInstalledApp } from './installed';
@@ -122,7 +123,7 @@ test('the dock stands below the passage at Half, its handle row 44 px with a tit
   const passage = (await page.locator('[data-reader]').boundingBox())!;
   expect(Math.abs(passage.height - reader.height / 2)).toBeLessThanOrEqual(10);
   expect(passage.y + passage.height).toBeLessThanOrEqual(at.y + 1);
-  await page.evaluate(() => ((document.querySelector('[data-reader]') as HTMLElement).scrollTop += 300));
+  await scrollReaderBy(page, 300);
   expect(await passageTop(page)).toBeGreaterThan(250);
   expect(await dockBox(page)).toEqual(at);
   await shot(page, 'reader-split-dock');
@@ -152,7 +153,7 @@ test('the divider drags to any height and rests there, clamps to its smallest an
 
   // pulled down past the smallest size by 80 px the row says what letting go does, and letting go closes with the passage where it was
   await dragTo(page, 0.5 * reader.height);
-  await page.evaluate(() => ((document.querySelector('[data-reader]') as HTMLElement).scrollTop += 300));
+  await scrollReaderBy(page, 300);
   const scrolled = await passageTop(page);
   await dragTo(page, min - 90, {
     whileDown: async () => {

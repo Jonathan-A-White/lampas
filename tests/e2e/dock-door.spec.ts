@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { EXCLUDED_RULES } from '../support/axe-excluded';
-import { untilStill } from '../support/settled';
+import { scrollReaderBy, untilStill } from '../support/settled';
 import { keepSettings } from './keep-settings';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
@@ -192,7 +192,7 @@ test('Turn pages: the button is there and opens and closes the dock', async ({ p
 
 test('the Immersive reader with the bars away: the button opens the dock and the bars stay away', async ({ page }) => {
   await openAt(page, 'b=isa&c=8', { immersiveReader: 'on', splitTimeline: 'on' });
-  await page.locator('[data-reader]').evaluate((el) => void (el.scrollTop += 600));
+  await scrollReaderBy(page, 600);
   await expect(page.locator('[data-reader-chips]')).toBeHidden();
   await untilStill(page, ['[data-reader]', '.place-box']);
   const away = await page.locator('[data-reader]').boundingBox();

@@ -4,7 +4,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { makeFakePostern, QUIZ_ANSWER } from '../support/fake-postern';
 import { routePostern } from '../support/playwright-postern';
-import { untilStill } from '../support/settled';
+import { scrollReaderBy, untilStill } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { asInstalledApp } from './installed';
@@ -141,9 +141,7 @@ async function openFromLine(page: Page) {
 
 test('Immersive reader: a tap on the place line opens the whole chapter, Back returns where he was, and Quiz me asks about all of it', async ({ page }) => {
   const fake = await start(page, { immersiveReader: 'on' });
-  await page.evaluate(() => {
-    (document.querySelector('[data-reader]') as HTMLElement).scrollTop += 300;
-  });
+  await scrollReaderBy(page, 300);
   await expect(place(page)).toBeVisible();
   await expect(place(page)).toHaveText(/^Mark 12 · \d+%$/);
   // the row slides in with the bars (200 ms): measure it once it has stopped
@@ -222,9 +220,7 @@ for (const { code, title, verses } of [
 ]) {
   test(`${title}: the place line opens the chapter named ${title}, ${title}:1-${verses}, and nothing on it names another book`, async ({ page }) => {
     const fake = await start(page, { immersiveReader: 'on' }, { code, chapter: 1, title });
-    await page.evaluate(() => {
-      (document.querySelector('[data-reader]') as HTMLElement).scrollTop += 100;
-    });
+    await scrollReaderBy(page, 100);
     await expect(place(page)).toHaveText(new RegExp(`^${title} · \\d+%$`));
     await untilStill(page, ['[data-reader]', '[data-place-line]']);
     await place(page).click();

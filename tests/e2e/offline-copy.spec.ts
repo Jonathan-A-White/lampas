@@ -175,6 +175,9 @@ test.describe('Old Testament: Septuagint', () => {
     await expect(verse).toBeVisible();
     // English and Greek both draw: Brenton's English, then Swete's Greek
     await expect(verse).toContainText('In the beginning God made');
+    // The address's weave=solid is written into the settings after the Reader opens, and until it has settled a tap is made over a setting still on its way (mw-fnvjof.17.342). Here the switch is English | Greek, with
+    // no Weave choice to wait for (the Septuagint's chapter is drawn without the Weave, and the Reader puts weave=off in the address); the Reader writing its own view and weave into the address is the sign it has settled.
+    await expect(page).toHaveURL(/[?&]view=english&weave=/);
     await page.getByRole('group', { name: 'Language', exact: true }).getByRole('button', { name: 'Greek', exact: true }).click();
     await expect(verse.locator('[data-word="0"]')).toHaveText('ΕΝ');
     await verse.getByRole('button', { name: /^ἐποίησεν/ }).click();
