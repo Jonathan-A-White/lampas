@@ -125,6 +125,24 @@ Jos.5:15	3	off	-		0.80
 Jos.5:15	3	your	-		0.80
 Jos.5:15	4	the	14		0.80
 Jos.5:15	5	whereon	17,18		0.80
+Jos.5:1	ok	Amorites	7		0.80
+Jos.5:1	ok	heard,	3		0.80
+Jos.5:1	ok	children	34		0.80
+Jos.5:1	ok	children	57		0.80
+Jos.5:2	ok	children	20		0.80
+Jos.5:3	ok	children	9		0.80
+Jos.5:4	ok	which	0		0.80
+Jos.5:4	ok	children	6		0.80
+Jos.5:5	ok	wilderness	13		0.80
+Jos.5:5	ok	Mabdaris—	15		0.80
+Jos.5:7	ok	raised	3		0.80
+Jos.5:8	ok	continuing	5		0.80
+Jos.5:10	ok	children	3		0.80
+Jos.5:10	ok	month	11		0.80
+Jos.5:12	ok	children	20		0.80
+Jos.5:12	ok	land	26		0.80
+Jos.5:13	ok	him,	15		0.80
+Jos.5:15	ok	captain	3		0.80
 Jos.5:1	fix	it came to pass	1		0.80
 Jos.5:1	fix	when they passed over,	36,37,38,39		0.80
 Jos.5:1	fix	hearts failed,	41,43,44		0.80
@@ -140,3 +158,17 @@ Jos.5:15	fix	of	-		0.80
 Jos.5:15	fix	off	10		0.80
 Jos.5:15	fix	your	13		0.80
 Jos.5:15	fix	you	-		0.80
+Jos.5:2	fix	stone	12		0.80
+Jos.5:2	fix	knives	11		0.80
+Jos.5:4	fix	Joshua	4		0.80
+Jos.5:4	fix	purified	3		0.80
+Jos.5:6	fix	he	-		0.80
+Jos.5:6	fix	they	25		0.80
+Jos.5:6	fix	most of	5,6		0.80
+Jos.5:8	fix	when	-		0.80
+Jos.5:8	fix	been	-		0.80
+Jos.5:8	fix	rested	2,3		0.80
+Jos.5:8	fix	there	4		0.80
+Jos.5:13	fix	looked up	8		0.80
+Jos.5:13	fix	Are you for us	29,30		0.80
+Jos.5:13	fix	our	-		0.80
