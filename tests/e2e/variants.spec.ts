@@ -39,6 +39,9 @@ test('Revelation 3:1-3 with Variants Off and On, in English, Weave and Greek, an
   await openUnlocked(page);
   await page.goto('/#/?b=rev&c=3&weave=solid');
   await expect(page.locator('[data-verse="3"] [data-text]')).toBeVisible();
+  // The address's weave=solid is written into the settings after the Reader opens, and until it lands the switch has no Weave choice and a tap on a choice is undone by the write that follows
+  // (mw-fnvjof.17.342, as variants-read-this.spec.ts): the Weave choice is the sign it has landed.
+  await expect(choice(page, 'Weave')).toBeVisible();
 
   // Off: the chip is there, dim, and the text has no mark and no brace
   await expect(chip(page)).toHaveAttribute('aria-pressed', 'false');
@@ -377,6 +380,9 @@ test.describe('the dotted line under a variant unit is one even run of dots', ()
         await openUnlocked(page);
         await page.goto('/#/?b=rev&c=3&weave=solid');
         await expect(page.locator('[data-verse="1"] [data-text]')).toBeVisible();
+        // The address's weave=solid is written into the settings after the Reader opens, and until it lands the switch has no Weave choice and a tap on a choice is undone by the write that follows
+        // (mw-fnvjof.17.342, as variants-read-this.spec.ts): the Weave choice is the sign it has landed.
+        await expect(choice(page, 'Weave')).toBeVisible();
         await chip(page).click();
         await expect(chip(page)).toHaveAttribute('aria-pressed', 'true');
         await choice(page, view).click();

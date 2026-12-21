@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { pageTime, swipe, touchHoldFor } from '../support/gesture';
-import { untilStill } from '../support/settled';
+import { scrollReaderBy, untilStill } from '../support/settled';
 import { keepSettings } from './keep-settings';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
@@ -99,7 +99,7 @@ test.describe('a swipe up from the foot row opens nothing, however it is made', 
 
   test('the Immersive reader with the bars away: the same', async ({ page }) => {
     await openAt(page, 'b=isa&c=8', { immersiveReader: 'on', splitTimeline: 'on' });
-    await page.locator('[data-reader]').evaluate((el) => void (el.scrollTop += 600));
+    await scrollReaderBy(page, 600);
     await expect(page.locator('[data-reader-chips]')).toBeHidden();
     await untilStill(page, ['[data-reader]', '.place-box']);
     await swipeUp(page);

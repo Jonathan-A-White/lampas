@@ -5,7 +5,7 @@
 // Each case opens Luke 20 or John 5 at 390x844 on a licensed phone.
 import { expect, test, type Page } from '@playwright/test';
 import { FLOATING, twoFingers } from './open-tutor';
-import { untilStill } from '../support/settled';
+import { scrollReaderBy, untilStill } from '../support/settled';
 import { shot } from './shot';
 import { keepHand } from './tutor-door';
 import { keepSettings } from './keep-settings';
@@ -208,7 +208,7 @@ async function openJohnFoot(page: Page, settings: Record<string, string>) {
   const box = page.locator('[data-reader]');
   // scrolling down well short of the end puts the bars away in the immersive reader (nearer the end it does not); the place line then stands under the text, and he scrolls on to the foot
   if (settings.immersiveReader === 'on') {
-    await box.evaluate((el) => void (el.scrollTop += 600));
+    await scrollReaderBy(page, 600);
     await expect(page.locator('[data-place-line]')).toBeVisible();
   }
   await box.evaluate((el) => void (el.scrollTop = el.scrollHeight));
