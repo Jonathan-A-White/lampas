@@ -2,7 +2,7 @@
 // 44 px, the sheets' own: the dock's name at the left (it takes the room the pill and Close leave, so "No map for Genesis 15" reads whole), the pill (the divider, a separator he can focus and move with the arrow keys, Home and End), Close at the right. The whole
 // row is the drag surface, so a finger or a mouse drags the dock to any height and it rests where he lets go (useSplit.ts); pulled down past the smallest size by 80 px the name says
 // 'Let go to close' and the body fades. The body is a slot: a map (mw-5r3p30.1129.2) or a second text (mw-5r3p30.1130) goes in it, and scrolls in its own box, so a scroll in it never moves the divider.
-// A text's name is a button that opens the chooser (`onTitle`, with a small arrow after it) and its row has the Link (`link`) before Close; a map has neither. A drag may start on the name: the name only answers a tap.
+// The name of every kind the dock holds (a text, the timeline, a map, and the muted 'No map for…' row) is a button that opens the chooser (`onTitle`, with a small arrow after it; mw-fnvjof.17.415, .519); a text's row has the Link (`link`) before Close, a map's has none. A drag may start on the name: the name only answers a tap.
 // The timeline (mw-fnvjof.17.317.2) has the name as a text has, and Whole Bible where a text has Link: the same pressed button with its own words (`link.label`).
 import type { ReactNode } from 'react';
 import { HANDLE_ROW } from './splitSize';
