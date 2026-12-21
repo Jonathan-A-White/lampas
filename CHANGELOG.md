@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.692
+_2026-12-21_
+- Fixed: A map in the split screen now switches to another split option by tapping its name, as the text and the timeline do.
+
 ## 0.7.691
 _2026-12-21_
 - Fixed: In Joshua 1, a few English words (Joshua and commanded in verse 10, we and us in verses 16 and 17, the setting of the sun in verse 4) now open the Greek word they translate.

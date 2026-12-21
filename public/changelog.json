@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.692",
+    "date": "2026-12-21",
+    "story": "mw-fnvjof.17.519",
+    "kind": "fixed",
+    "text": "A map in the split screen now switches to another split option by tapping its name, as the text and the timeline do."
+  },
+  {
     "version": "0.7.691",
     "date": "2026-12-21",
     "story": "mw-u2w5klk.349.272",
