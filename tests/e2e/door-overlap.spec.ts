@@ -7,6 +7,7 @@ import { expectApartFromDoor } from './door-clear';
 import { asInstalledApp } from './installed';
 import { openCheck, openDrillIt, openShortDrill, openTryIt } from './large-text-titles';
 import { FLOATING } from './open-tutor';
+import { holdMiddleAt } from '../support/settled';
 import { shot } from './shot';
 import { keepHand } from './tutor-door';
 import { openUnlocked } from './unlocked';
@@ -18,12 +19,19 @@ test.use({ viewport: VIEWPORT, hasTouch: true });
 type Box = { x: number; y: number; width: number; height: number };
 const overlaps = (a: Box, b: Box): boolean => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
-/** Scrolls `box` as far as it will go toward putting `button`'s middle at the ?'s middle, the place a foot button is most likely to be under it. */
+/**
+ * Scrolls `box` as far as it will go toward putting `button`'s middle at the ?'s middle, the place a foot button is most likely to be under it, and holds it there until two looks in a row
+ * agree (holdMiddleAt): one scroll is not a place while a font or a line arrives late, and a check made after it would read a button that is no longer at the ?'s height (mw-fnvjof.17.505).
+ */
 async function scrollToTheDoor(page: Page, box: Locator, button: Locator): Promise<void> {
-  const door = (await page.locator(FLOATING).boundingBox())!;
-  const at = (await button.boundingBox())!;
-  const delta = at.y + at.height / 2 - (door.y + door.height / 2);
-  await box.evaluate((el, by) => void (el.scrollTop += by), delta);
+  await holdMiddleAt(
+    button,
+    async () => {
+      const door = (await page.locator(FLOATING).boundingBox())!;
+      return door.y + door.height / 2;
+    },
+    box,
+  );
 }
 
 /** Asserts no foot button's box meets the ?'s, with the foot at the ?'s height. */

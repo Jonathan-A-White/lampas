@@ -6,7 +6,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { honestMic } from '../support/honest-fakes';
 import { GREEK_READING_ANSWER, makeFakePostern, PARTIAL_ANSWER, QUIZ_ANSWER, WELL_READ_ANSWER } from '../support/fake-postern';
 import { holdFor } from '../support/hold';
-import { afterFrames, untilSettled } from '../support/settled';
+import { afterFrames, holdMiddleAt, untilSettled } from '../support/settled';
 import { routePostern } from '../support/playwright-postern';
 import { FLOATING } from './open-tutor';
 import { openLetterDrill } from './large-text-titles';
@@ -28,15 +28,15 @@ const buttonsOf = (page: Page): Locator =>
     .locator('[data-option]:not(:disabled), [data-testid="next"], [data-testid$="-next"]')
     .or(page.getByRole('button', { name: GRADES }));
 
-/** Scrolls the scroll box `button` stands in as far as it will go toward putting the button's middle at the ?'s middle. */
+/**
+ * Scrolls the scroll box `button` stands in as far as it will go toward putting the button's middle at the ?'s middle, and holds it there until two looks in a row agree (holdMiddleAt): one
+ * scroll is not a place while a font or a line arrives late, and the check after it would read a button that is no longer at the ?'s height (mw-fnvjof.17.505).
+ */
 async function toTheDoor(page: Page, button: Locator): Promise<void> {
-  const door = (await page.locator(FLOATING).boundingBox())!;
-  await button.evaluate((el, middle) => {
-    let box: HTMLElement | null = el.parentElement;
-    while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
-    const at = el.getBoundingClientRect();
-    if (box) box.scrollTop += at.top + at.height / 2 - middle;
-  }, door.y + door.height / 2);
+  await holdMiddleAt(button, async () => {
+    const door = (await page.locator(FLOATING).boundingBox())!;
+    return door.y + door.height / 2;
+  });
 }
 
 /** Every button now on screen is clear of the ? with the box scrolled to the ?'s height. */
