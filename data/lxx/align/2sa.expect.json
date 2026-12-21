@@ -16,11 +16,10 @@
     },
     "2": {
       "gaps": 0,
-      "model": 8,
+      "model": 7,
       "leftovers": [
         ["2:5:david", "added-2sa"],
         ["2:5:jonathan", "added-2sa"],
-        ["2:5:lord", "added-2sa"],
         ["2:5:son", "added-2sa"],
         ["2:16:thrust", "added-2sa"],
         ["2:23:end", "second-word-2sa"],
@@ -76,7 +75,7 @@
       "model": 3,
       "leftovers": [
         ["7:1:free", "added-2sa"],
-        ["7:19:lord", "added-2sa"],
+        ["7:19:lord", "Brenton's 'O Lord, my Lord' at the head of 7:19 renders Swete's one κύριέ μου, held by the first 'Lord'; the second 'Lord' is Brenton's (the Hebrew's two names), and the verse's end, κύριέ μου Κύριε, holds the other two."],
         ["7:21:wrought", "added-2sa"]
       ]
     }

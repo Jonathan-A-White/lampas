@@ -53,8 +53,10 @@ describe('the model pass files of 2 Samuel', () => {
   });
 
   it("keeps the notes file's counts of the two kinds of reason in step with the sidecar", () => {
-    const all = Object.values(readExpect('2sa')!.chapters).flatMap((chapter) => chapter.leftovers ?? []);
-    const kind = (why: string): number => all.filter(([, w]) => w === why).length;
+    const sidecar = readExpect('2sa')!;
+    const all = Object.values(sidecar.chapters).flatMap((chapter) => chapter.leftovers ?? []);
+    // a 'Lord' Brenton adds has a reason of its own sentence, read against its verse (mw-u2w5klk.349.265): it is one of the English Brenton adds
+    const kind = (why: string): number => all.filter(([, w]) => w === why || (why === 'added-2sa' && !(w in sidecar.reasons))).length;
     expect(kind('added-2sa') + kind('second-word-2sa'), 'every leftover has one of the two reasons').toBe(all.length);
     const notes = readFileSync(join('docs', 'lxx-align', '2sa-notes.txt'), 'utf8');
     expect(notes).toContain(`The ${all.length} English content words settled as rendering no Greek word`);
@@ -149,5 +151,11 @@ describe.skipIf(!real.run)('2 Samuel with the model pass', () => {
   it('gives "right hand" of 2:19 its δεξιὰ, and "David enquired" of 2:1 its two words in the order Brenton has them', () => {
     expect(greek(2, 19, /^right hand/)).toEqual(['δεξιὰ']);
     expect(greek(2, 1, /^David enquired/)).toEqual(['ἐπηρώτησεν', 'Δαυεὶδ']);
+  });
+
+  // mw-u2w5klk.349.265: the model pass had given κύριον to 'the anointed of the Lord', so 'your lord' of ἐπὶ τὸν κύριον ὑμῶν had no Greek and the sidecar read its 'lord' as English Brenton adds
+  it("gives 'your lord, even toward' of 2:5 its τὸν κύριον and 'the anointed of the Lord,' τοῦ θεοῦ", () => {
+    expect(greek(2, 5, /^your lord, even toward/)).toEqual(['τὸν', 'κύριον']);
+    expect(greek(2, 5, /^the anointed of the Lord,/)).toEqual(['τοῦ', 'θεοῦ']);
   });
 });
