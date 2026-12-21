@@ -29,14 +29,16 @@ describe("the 'Lord' leftovers of the sidecars", () => {
 });
 
 // Story mw-u2w5klk.349.271, a finding of .265: the same slip hides behind 'God', 'Lord', 'master' and 'Christ' (English of θεός, κύριος, Χριστός), so a leftover of those words
-// that is keyed with its book's shared 'added-<book>' reason has not been read against its own verse.
-describe("the 'God', 'master' and 'Christ' leftovers of the sidecars", () => {
-  it("none is keyed with a shared 'added-' reason", () => {
+// that is keyed with a reason its book shares has not been read against its own verse. Story mw-u2w5klk.349.304: the first test looked only at a shared 'added-<book>' reason, and
+// Genesis 16:13, 17:7, 17:19, 24:3, 31:13, 31:50, 35:14 and Ecclesiastes 2:26 hid behind 'paired-or-added-...' and 'no-greek-...' (the first of them names 'God' in 17:19 as a pair
+// the aligner made, which would be a wrong pair), so the test now refuses any reason the book shares (a reason named for the one verse, Proverbs 6:18's '6:18 hateful to God', is that verse's own), and the plural and 'saviour' forms.
+describe("the 'God', 'master', 'Christ' and 'saviour' leftovers of the sidecars", () => {
+  it("none is keyed with a reason its book shares", () => {
     const shared = expectBooks().flatMap((book) => {
       const sidecar = readExpect(book)!;
       return Object.values(sidecar.chapters)
         .flatMap((c) => c.leftovers ?? [])
-        .filter(([key, why]) => /:(god|lord|master|christ)$/.test(key) && why.startsWith('added-') && why in sidecar.reasons)
+        .filter(([key, why]) => /:(god|gods|lord|lords|master|masters|christ|saviour|saviours)$/.test(key) && why in sidecar.reasons && !why.startsWith(key.split(':').slice(0, 2).join(':') + ' '))
         .map(([key, why]) => `${book} ${key}: ${why}`);
     });
     expect(shared).toEqual([]);

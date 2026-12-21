@@ -1,7 +1,7 @@
 {
   "reasons": {
     "added-15-23": "Brenton's English adds it to make a Greek phrase English, and the Greek verse has no word for it ('is my heir' and 'am grieved' of 15:2 and 15:3, 'to the porch' of 19:6, 'a small one' of 19:20, 'to go' of 19:27, 'saying' of 19:38, 'the land is worth' and 'nay, do' of 23:15); each was read against its verse and no Greek word of a neighbouring chunk renders it (mw-u2w5klk.349.83).",
-    "paired-or-added-12-23": "Either the Greek word that renders it is a pair the aligner made to another English word that no fix row has yet moved ('God' for αἰώνιον in 17:19, paired to the word before it: the Greek has no 'God' there), or Brenton's English adds it to turn a Greek phrase into English ('forth', 'aside', 'early', 'fine', 'aloud', 'only', 'still', 'drink', 'journey') (mw-u2w5klk.349.3).",
+    "paired-or-added-12-23": "Either the Greek word that renders it is a pair the aligner made to another English word that no fix row has yet moved (the aligner's 'God' for αἰώνιον in 17:19 is given to 'an everlasting' by a fix row, and 17:19's 'God' has its own reason), or Brenton's English adds it to turn a Greek phrase into English ('forth', 'aside', 'early', 'fine', 'aloud', 'only', 'still', 'drink', 'journey') (mw-u2w5klk.349.3).",
     "added-14": "Brenton adds 'Lord' of 14:22 to make English of a Greek phrase (τὸν θεὸν τὸν ὕψιστον has no κύριον) (mw-u2w5klk.349.23).",
     "no-greek-24-29": "Brenton's English of these verses has words the Greek verse does not have (Genesis 27:38 'being troubled, Esau cried aloud and wept', 29:20 'and they were before him as a few days, by reason of his loving her'); each was read against Swete's verse and none renders a word of the verse before or after it (mw-u2w5klk.349.4, .209).",
     "paired-or-added-24-29": "The Greek word that renders it is a pair the aligner made to another English word ('draw' for ὑδρεύσατο) or English Brenton adds to make a Greek phrase English ('instead', 'just', 'hither', 'forth', 'away') (mw-u2w5klk.349.4).",
@@ -367,7 +367,7 @@
       "leftovers": [
         ["16:1:children", "paired-or-added-12-23"],
         ["16:13:appeared", "paired-or-added-12-23"],
-        ["16:13:god", "paired-or-added-12-23"]
+        ["16:13:god", "'the name of the Lord God who spoke': Swete's τὸ ὄνομα Κυρίου τοῦ λαλοῦντος has no θεός word, so that 'God' is Brenton's (the θεός of the verse is the 'You are God' after it, which holds it)."]
       ],
       "placePairs": [
         ["16:1 Agar. @15", "read"],
@@ -385,12 +385,12 @@
       "gaps": 0,
       "model": 6,
       "leftovers": [
-        ["17:7:god", "paired-or-added-12-23"],
+        ["17:7:god", "'and the God of your seed': Swete's εἶναί σου θεὸς καὶ τοῦ σπέρματός σου has one θεός word, held by 'your God', so the second 'God' is Brenton's."],
         ["17:12:born", "paired-or-added-12-23"],
         ["17:12:old", "paired-or-added-12-23"],
         ["17:17:bear", "paired-or-added-12-23"],
         ["17:17:old", "paired-or-added-12-23"],
-        ["17:19:god", "paired-or-added-12-23"]
+        ["17:19:god", "'to be a God to him': Swete's εἰς διαθήκην αἰώνιον καὶ τῷ σπέρματι αὐτοῦ has no θεός word there (the θεός of the verse is the first, 'And God said'), so 'God' is Brenton's; the aligner's pair of it with αἰώνιον is given to 'an everlasting' by a fix row."]
       ],
       "placePairs": [
         ["17:2 will establish @1", "read"],
@@ -586,7 +586,7 @@
       "model": 36,
       "leftovers": [
         ["24:1:things", "paired-or-added-24-29"],
-        ["24:3:god", "paired-or-added-24-29"],
+        ["24:3:god", "'the God of heaven, and the God of the earth': Swete's Κύριον τὸν θεὸν τοῦ οὐρανοῦ καὶ τῆς γῆς has one θεός word, held by the first 'God', so the second 'God of the earth' is Brenton's."],
         ["24:6:back", "paired-or-added-24-29"],
         ["24:7:sprang", "paired-or-added-24-29"],
         ["24:8:again", "paired-or-added-24-29"],
@@ -952,7 +952,7 @@
         ["31:7:power", "paired-or-added-30-36"],
         ["31:10:young", "paired-or-added-30-36"],
         ["31:12:leaping", "paired-or-added-30-36"],
-        ["31:13:god", "paired-or-added-30-36"],
+        ["31:13:god", "'in the place of God where you anointed': Swete's ἐν τῷ τόπῳ ᾧ ἤλειψάς μοι has no θεός word, so that 'God' is Brenton's (the θεός of the verse is 'I am God', which holds it)."],
         ["31:18:took", "paired-or-added-30-36"],
         ["31:20:matter", "paired-or-added-30-36"],
         ["31:26:taken", "paired-or-added-30-36"],
@@ -969,7 +969,7 @@
         ["31:43:property", "paired-or-added-30-36"],
         ["31:47:testimony", "paired-or-added-30-36"],
         ["31:50:addition", "paired-or-added-30-36"],
-        ["31:50:god", "no-greek-30-36"],
+        ["31:50:god", "'God is witness between me and you': Swete's 31:50 ends ὅρα, οὐθεὶς μεθ᾽ ἡμῶν ἐστίν and has no θεός word, so the clause is Brenton's."],
         ["31:50:looking", "no-greek-30-36"],
         ["31:50:witness", "no-greek-30-36"],
         ["31:51:heap", "no-greek-30-36"],
@@ -1142,7 +1142,7 @@
         ["35:10:name", "paired-or-added-30-36"],
         ["35:12:come", "Brenton adds 'it shall come to pass that' to make English of Genesis 35:12's Greek (καὶ τὴν γῆν ἣν δέδωκα Ἀβραὰμ ... δώσω), which has no ἐγένετο or ἔσται here (mw-u2w5klk.349.92)."],
         ["35:12:pass", "Brenton adds 'it shall come to pass that' to make English of Genesis 35:12's Greek (καὶ τὴν γῆν ἣν δέδωκα Ἀβραὰμ ... δώσω), which has no ἐγένετο or ἔσται here (mw-u2w5klk.349.92)."],
-        ["35:14:god", "paired-or-added-30-36"],
+        ["35:14:god", "'the place where God spoke with him': Swete's ἐν τῷ τόπῳ ᾧ ἐλάλησεν μετ᾽ αὐτοῦ has no θεός word, so 'God' is Brenton's."],
         ["35:16:drew", "paired-or-added-30-36"],
         ["35:18:name", "paired-or-added-30-36"],
         ["35:19:way", "paired-or-added-30-36"],
