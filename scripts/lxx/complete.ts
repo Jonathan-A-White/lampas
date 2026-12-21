@@ -95,6 +95,7 @@
 //  31. a gender and a slot of a noun (story mw-u2w5klk.947, slice 1 of a fold of .780, .849, .911, .923 and .930): φάρμακος in the feminine (`SEPTUAGINT_FEMININE`, Mal.3:5#13 τὰς φαρμακούς) and πάροδος in the masculine (`SEPTUAGINT_MASCULINE`);
 //      the noun πρεσβύτερος beside its positive adjective (πρεσβυτέρα N-NSF, Gen.19:31#4: `foldedReadings`); and a gender TBESG's rows of a lemma do not give hidden from the rules' guess of a form that is its own stem (χοῦς N-NSF: `wrongGender` in `unfoundedReadings`).
 //      .780 (πράξεις N-NPF, the rule of .783) and .849 (λιμόν N-ASM, the table of .845) already passed on main.
+//  32. slice 3 of that fold (story mw-u2w5klk.954): βοῦς, ἔριφος and γείτων in the feminine beside the masculine (`SEPTUAGINT_FEMININE`: τὰς βόας, Gen.18:7#4; τὰς ἐρίφους, Sol.1:8#18); .930 (χοῦς, Ecc.12:7#4) already passed on main.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';

@@ -33,7 +33,7 @@ Gen.18:6#15	A-APN	τρεῖς, τρία		0.80
 Gen.18:6#16	N-APN	μέτρον		0.80	
 Gen.18:6#20	N-APN	ἐγκρυφίας	unsure	0.50	model: unsure
 Gen.18:7#3	T-APF	ὁ		0.80	
-Gen.18:7#4	N-APF	βοῦς	guess	0.40	guess: the model chose outside the candidates
+Gen.18:7#4	N-APF	βοῦς		0.80	
 Gen.18:7#6	N-NSM	Ἀβραάμ		0.80	
 Gen.18:7#8	V-2AAI-3P	λαμβάνω		0.80	
 Gen.18:7#9	N-ASN	μοσχάριον		0.80	
