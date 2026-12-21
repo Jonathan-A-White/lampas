@@ -182,9 +182,10 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
 
   // Story mw-u2w5klk.349.214 (folds .215, .216): Joshua 1 to 8, 13 and 16 were passed before suspect pairs were read (mw-u2w5klk.349.74), so 8:18 'spear' on γαίσῳ, 7:24 'his' on αὐτοῦ @37 and 10:33 'his' on αὐτοῦ @18 stood in the listing with no answer.
   // Story mw-u2w5klk.349.269: chapter 2 stood with 44 of its 50 suspect pairs unanswered (its file was written with the model pass and read only for 2:8 'them'), so it is read here too.
-  // Chapters 2, 6, 7, 8 and 13 are answered here, each pair `ok` or a `fix` row; 9 to 12 have no model file yet (their pass is the story that writes it), so 10:33 is not answered by this one.
-  describe('the suspect pairs of the aligner in Joshua 2, 6, 7, 8 and 13', () => {
-    const READ = [2, 6, 7, 8, 13];
+  // Story mw-u2w5klk.349.276: chapter 16 stood with its 18 suspect pairs unanswered (its file was written with the model pass and never read for them), so it is read here too.
+  // Chapters 2, 6, 7, 8, 13 and 16 are answered here, each pair `ok` or a `fix` row; 9 to 12 have no model file yet (their pass is the story that writes it), so 10:33 is not answered by this one.
+  describe('the suspect pairs of the aligner in Joshua 2, 6, 7, 8, 13 and 16', () => {
+    const READ = [2, 6, 7, 8, 13, 16];
     const suspects = new Map<number, ReturnType<typeof suspectPairs>>();
     let lexicon: Lexicon;
     let runsDir = '';
