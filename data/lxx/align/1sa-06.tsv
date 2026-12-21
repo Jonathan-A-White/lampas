@@ -96,6 +96,7 @@ ref	run	text	g	mark	confidence
 1sa.6:10	3	cows that had calved for the	8		0.80
 1sa.6:10	4	time,	-		0.80
 1sa.6:10	5	up	-		0.80
+1sa.6:10	6	calves	-		0.80
 1sa.6:10	6	at	-		0.80
 1sa.6:11	1	they	-		0.80
 1sa.6:11	2	of	-		0.80

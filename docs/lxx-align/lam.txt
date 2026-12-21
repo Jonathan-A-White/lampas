@@ -8,11 +8,11 @@ Morpheus mapping: 12.
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | Lamentations 1 | 22 | 649 | 465 | 71.6% | 44.4% | — |
-| Lamentations 2 | 22 | 598 | 471 | 78.8% | 59.0% | — |
+| Lamentations 2 | 22 | 598 | 470 | 78.6% | 59.0% | — |
 | Lamentations 3 | 66 | 583 | 432 | 74.1% | 45.8% | — |
-| Lamentations 4 | 22 | 411 | 272 | 66.2% | 40.9% | — |
-| Lamentations 5 | 22 | 222 | 136 | 61.3% | 41.0% | — |
+| Lamentations 4 | 22 | 411 | 269 | 65.5% | 40.9% | — |
+| Lamentations 5 | 22 | 222 | 134 | 60.4% | 41.0% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Lamentations | 154 | 2,463 | 1,776 | 72.1% | 47.4% | — |
+| Lamentations | 154 | 2,463 | 1,770 | 71.9% | 47.4% | — |

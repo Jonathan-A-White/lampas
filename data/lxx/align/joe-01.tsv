@@ -81,8 +81,10 @@ Joe.1:11	1	your property	3		0.80
 Joe.1:11	1	on account of	4		0.80
 Joe.1:11	1	the	-		0.80
 Joe.1:11	2	the	-		0.80
-Joe.1:11	3	has	-		0.80
-Joe.1:11	4	off the	-		0.80
+Joe.1:11	2	harvest	-		0.80
+Joe.1:11	2	has	-		0.80
+Joe.1:11	2	perished	-		0.80
+Joe.1:11	3	off the	-		0.80
 Joe.1:12	1	is	-		0.80
 Joe.1:12	2	up,	-		0.80
 Joe.1:12	3	fig-trees	-		0.80
@@ -139,7 +141,9 @@ Joe.1:17	4	are abolished,	6		0.80
 Joe.1:17	4	the wine presses	9		0.80
 Joe.1:17	4	are broken down;	8		0.80
 Joe.1:17	5	the	-		0.80
-Joe.1:17	6	is	-		0.80
+Joe.1:17	5	corn	-		0.80
+Joe.1:17	5	is	-		0.80
+Joe.1:17	5	withered.	-		0.80
 Joe.1:18	1	What	0		0.80
 Joe.1:18	1	shall we store up	1		0.80
 Joe.1:18	1	for ourselves?	2		0.80

@@ -293,13 +293,20 @@ describe('the sidecar of Genesis names the pairs by place of chapters 1 to 50 as
 // Which cause marked each is in the closing comment of the story: all but four were marked by the three kinds of mw-u2w5klk.349.74 once it landed; the four (Exodus 14:9 'horsemen,' and 'host', Joshua 4:5 'from' for 'thence', 6:10 'out,' for 'Cry') are the owner and the phrase kinds.
 // Exodus 8:26 'Lord' on ῥῆμα (by place, c 0.4) is not in the aligner's chapter any more either: 'God' no longer takes Κυρίῳ (mw-u2w5klk.349.94), so 'Lord' does, and the fixture above holds its shape.
 // Joshua 8:18 'hands' on χεῖρα of the next clause is not in the aligner's chapter any more (its 'hand' and 'hands;' sit on their own χείρ): the fixture above holds its shape.
+// Numbers 2:9 'forces.' on ἐξαροῦσιν, 3:15 'upwards.' on ἐπισκέψασθε and Isaiah 8:8 'camp' on πληρῶσαι (by place) are not in the aligner's chapter any more: the pass by place gives a finite verb or an infinitive no
+// English word that cannot be a verb (mw-u2w5klk.349.264, verbFits), and NO_LONGER below holds that each of those Greek words is left with no English by the aligner.
 const MEMBERS: Array<[string, number, number, string, number, string]> = [
   ['gen', 29, 6, 'he', 16, 'function'], ['gen', 29, 6, 'them,', 31, 'function'], ['gen', 29, 6, 'they', 23, 'function'],
   ['gen', 24, 14, 'she', 36, 'function'], ['gen', 24, 14, 'you', 22, 'function'],
   ['exo', 8, 22, 'I', 13, 'function'], ['exo', 14, 9, 'horsemen,', 16, 'owner'], ['exo', 14, 9, 'host', 32, 'owner'],
   ['jos', 3, 16, 'heap', 11, 'place'], ['jos', 4, 5, 'from', 14, 'phrase'], ['jos', 6, 10, 'out,', 7, 'phrase'],
-  ['num', 1, 51, 'Levites', 5, 'place'], ['num', 2, 9, 'forces.', 18, 'place'], ['num', 3, 15, 'upwards.', 17, 'place'],
-  ['isa', 8, 8, 'camp', 20, 'place'], ['isa', 6, 11, 'deserted', 26, 'gloss'],
+  ['num', 1, 51, 'Levites', 5, 'place'],
+  ['isa', 6, 11, 'deserted', 26, 'gloss'],
+];
+
+/** The members' examples the aligner no longer makes (mw-u2w5klk.349.264): `[book, chapter, verse, the English it held, the Greek position]`; in the aligner's chapter the Greek word has no English and the English is in a remainder. */
+const NO_LONGER: Array<[string, number, number, string, number]> = [
+  ['num', 2, 9, 'forces.', 18], ['num', 3, 15, 'upwards.', 17], ['isa', 8, 8, 'camp', 20],
 ];
 
 describe.skipIf(!real.run)("the members' examples of the aligner's pairs on a neighbour's Greek word, as the aligner leaves the real chapters", () => {
@@ -310,7 +317,7 @@ describe.skipIf(!real.run)("the members' examples of the aligner's pairs on a ne
     runsDir = mkdtempSync(join(tmpdir(), 'lampas-lxx-members-'));
     await runShip(['--out', runsDir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => ['Gen', 'Exo', 'Jos', 'Num', 'Isa'].includes(code)), log: () => undefined });
     lexicon = JSON.parse(readFileSync(join(runsDir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
-    for (const key of new Set(MEMBERS.map(([b, c]) => `${b} ${c}`))) {
+    for (const key of new Set([...MEMBERS, ...NO_LONGER].map(([b, c]) => `${b} ${c}`))) {
       const [book, n] = key.split(' ');
       chapters.set(key, JSON.parse(readFileSync(join(runsDir, book, `${n}.json`), 'utf8')) as Chapter);
     }
@@ -320,6 +327,14 @@ describe.skipIf(!real.run)("the members' examples of the aligner's pairs on a ne
   it.each(MEMBERS)("%s %i:%i: '%s' on Greek word %i is a suspect pair (%s)", (book, n, v, english, at, kind) => {
     const found = suspectPairs(chapters.get(`${book} ${n}`)!, lexicon).filter((x) => x.verse === v && x.g === at);
     expect(found.map((x) => [x.text, x.kind]), `${book} ${n}:${v} @${at} is not a suspect pair`).toEqual([[english, kind]]);
+  });
+
+  it.each(NO_LONGER)("%s %i:%i: '%s' is no longer on Greek word %i, which the aligner leaves with no English (mw-u2w5klk.349.264)", (book, n, v, english, at) => {
+    const verse = chapters.get(`${book} ${n}`)!.verses.find((x) => x.n === v)!;
+    expect(verse.g[at].e, `${book} ${n}:${v} @${at}`).toBeUndefined();
+    expect(verse.e.some((c) => c.g.includes(at)), `${book} ${n}:${v} @${at}`).toBe(false);
+    expect(verse.e.find((c) => c.t.split(' ').includes(english))?.y, `${book} ${n}:${v} '${english}'`).toBe('align?');
+    expect(suspectPairs(chapters.get(`${book} ${n}`)!, lexicon).filter((x) => x.verse === v && x.g === at)).toEqual([]);
   });
 
   it('lists a chapter of each of exo, jos, num and isa with suspect pairs, the count line saying how many, as --list prints it', () => {

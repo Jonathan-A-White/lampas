@@ -340,13 +340,14 @@ Num.1:50	4	things that	19		0.80
 Num.1:50	5	shall do	-		0.80
 Num.1:50	6	shall	-		0.80
 Num.1:50	7	round about the tabernacle.	38,39,40		0.80
-Num.1:51	1	removing	-		0.80
-Num.1:51	2	shall	-		0.80
-Num.1:51	3	down,	-		0.80
-Num.1:51	4	pitching	13		0.80
-Num.1:51	5	tabernacle they shall set it up:	14,15,16		0.80
-Num.1:51	6	let	-		0.80
-Num.1:51	7	stranger that advances to touch it	19,20,21		0.80
+Num.1:51	1	removing	3		0.80
+Num.1:51	2	tabernacle,	-		0.80
+Num.1:51	3	shall	-		0.80
+Num.1:51	4	down,	-		0.80
+Num.1:51	5	pitching	13		0.80
+Num.1:51	6	tabernacle they shall set it up:	14,15,16		0.80
+Num.1:51	7	let	-		0.80
+Num.1:51	8	stranger that advances to touch it	19,20,21		0.80
 Num.1:52	1	of	-		0.80
 Num.1:52	2	shall	-		0.80
 Num.1:52	3	every	-		0.80
@@ -398,3 +399,6 @@ Num.1:42	fix	twenty years old	23		0.80
 Num.1:45	fix	twenty years old	11		0.80
 Num.1:4	fix	each one of the	4		0.80
 Num.1:52	fix	his own	8		0.80
+Num.1:51	fix	in removing	1,2,3		0.80
+Num.1:51	fix	the tabernacle,	4,5		0.80
+Num.1:51	fix	the Levites	8,9		0.80

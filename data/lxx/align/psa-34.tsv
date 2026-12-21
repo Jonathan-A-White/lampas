@@ -112,8 +112,9 @@ Psa.34:19	6	with their	-		0.80
 Psa.34:20	1	they	-		0.80
 Psa.34:20	2	peaceably,	2,3		0.80
 Psa.34:20	2	but	5		0.80
-Psa.34:20	2	imagined	-		0.80
-Psa.34:20	3	in their	7	unsure	0.50
+Psa.34:20	2	imagined	9		0.80
+Psa.34:20	3	in their	-		0.80
+Psa.34:20	3	anger.	7		0.80
 Psa.34:21	1	they opened wide	1		0.80
 Psa.34:21	1	their	4		0.80
 Psa.34:21	2	Aha, aha,	8,9		0.80
