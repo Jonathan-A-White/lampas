@@ -107,34 +107,39 @@ describe('the arguments', () => {
 // here. A stale sidecar fails in one line that names the command.
 describe.skipIf(!real.run)('the real chapters, against the counts of their sidecars', () => {
   const dirs: string[] = [];
-  const rows = new Map<string, UnpairedRow[]>();
-  beforeAll(async () => {
-    const scratch = mkdtempSync(join(tmpdir(), 'lampas-lxx-unpaired-'));
+  // One scratch folder for the whole describe; each book has its own describe and its own hook budget, so the time a hook may take does not grow with the number of books (mw-u2w5klk.969).
+  let scratch = '';
+  beforeAll(() => {
+    scratch = mkdtempSync(join(tmpdir(), 'lampas-lxx-unpaired-'));
     dirs.push(scratch);
-    for (const code of expectBooks()) rows.set(code, await runUnpaired(['--book', code], { rawDir: real.rawDir, morpheusDir: real.morpheusDir, scratch, log: () => undefined }));
-  }, 10 * HOOK_TIMEOUT_MS);
+  });
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
-  const measuredOf = (code: string): Map<number, UnpairedCount> => new Map((rows.get(code) ?? []).map((r) => [r.chapter, r]));
-
-  it('has a sidecar for a book at least, and reads each chapter it names as it says: the gaps (0 in a chapter the model pass has been through) and the English settled as rendering no Greek', () => {
+  it('has a sidecar for a book at least', () => {
     expect(expectBooks().length).toBeGreaterThan(0);
-    const problems = expectBooks().flatMap((code) => checkCounts(code, readExpect(code)!, measuredOf(code)));
-    expect(problems).toEqual([]);
   });
 
-  it('counts English content words in each chapter its sidecar names', () => {
-    for (const code of expectBooks()) {
-      for (const n of Object.keys(readExpect(code)!.chapters)) expect(measuredOf(code).get(Number(n))?.content, `${code} ${n}`).toBeGreaterThan(0);
-    }
-  });
+  describe.each(expectBooks())('book %s', (code) => {
+    let measured = new Map<number, UnpairedCount>();
+    let unpaired: UnpairedRow[] = [];
+    beforeAll(async () => {
+      unpaired = await runUnpaired(['--book', code], { rawDir: real.rawDir, morpheusDir: real.morpheusDir, scratch, log: () => undefined });
+      measured = new Map(unpaired.map((r) => [r.chapter, r]));
+    }, 10 * HOOK_TIMEOUT_MS);
 
-  it('reports the gaps of the chapters no model session has reached without failing, and settles none of them as rendering no Greek', () => {
-    for (const code of expectBooks()) {
+    it('reads each chapter its sidecar names as it says: the gaps (0 in a chapter the model pass has been through) and the English settled as rendering no Greek', () => {
+      expect(checkCounts(code, readExpect(code)!, measured)).toEqual([]);
+    });
+
+    it('counts English content words in each chapter its sidecar names', () => {
+      for (const n of Object.keys(readExpect(code)!.chapters)) expect(measured.get(Number(n))?.content, `${code} ${n}`).toBeGreaterThan(0);
+    });
+
+    it('reports the gaps of the chapters no model session has reached without failing, and settles none of them as rendering no Greek', () => {
       const reached = Object.keys(readExpect(code)!.chapters).map(Number);
-      const unreached = (rows.get(code) ?? []).filter((r) => !reached.includes(r.chapter));
+      const unreached = unpaired.filter((r) => !reached.includes(r.chapter));
       for (const r of unreached) expect(r.model, `${code} ${r.chapter}: no model file, so nothing is settled by the model`).toBe(0);
       if (unreached.length > 0) expect(unreached.reduce((a, r) => a + r.gaps, 0), `${code}: the chapters not yet reached have gaps`).toBeGreaterThan(0);
-    }
+    });
   });
 });
