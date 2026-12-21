@@ -326,7 +326,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.10:10#29	N-GSM	Ἡλίας		0.80	
 2Ki.10:11#3	N-NSM	Εἰού		0.80	
 2Ki.10:11#9	N-GSM	Ἀχαάβ		0.80	
-2Ki.10:11#10	V-APP-APM	καταλιμπάνω		0.80	
+2Ki.10:11#10	V-APP-APM	καταλείπω		0.80	
 2Ki.10:11#12	N-DSM	Ἰσραήλ		0.80	
 2Ki.10:11#17	P-GSM	αὐτός		0.80	
 2Ki.10:11#21	P-GSM	αὐτός		0.80	
@@ -391,7 +391,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.10:21#18	P-GSM	αὐτός		0.80	
 2Ki.10:21#23	P-GSM	αὐτός		0.80	
 2Ki.10:21#25	V-PPM-3S	ἀπολείπω	unsure	0.50	model: unsure
-2Ki.10:21#32	V-APS-3S	ἀπολιμπάνω		0.80	
+2Ki.10:21#32	V-APS-3S	ἀπολείπω		0.80	
 2Ki.10:21#36	V-2AAI-3P	ἔρχομαι		0.80	
 2Ki.10:21#40	T-GSM	ὁ		0.80	
 2Ki.10:21#41	N-GSM	Βάαλ		0.80	

@@ -291,11 +291,11 @@ Exo.12:8#14	V-FMI-3P	ἐσθίω		0.80
 Exo.12:9#2	V-FMI-2P	ἐσθίω		0.80	
 Exo.12:9#4	P-GPN	αὐτός	unsure	0.50	model: unsure
 Exo.12:9#5	N-ASN	ὠμός	unsure	0.50	model: unsure
-Exo.12:9#7	V-RPP-ASN	ἑψάω	unsure	0.50	model: unsure
+Exo.12:9#7	V-RPP-ASN	ἕψω	unsure	0.50	model: unsure
 Exo.12:9#12	A-APN	ὀπτός		0.80	
 Exo.12:9#19	T-DPN	ὁ		0.80	
 Exo.12:9#20	N-DPN	ἐνδόσθια		0.80	
-Exo.12:10#2	V-FMI-3S	ἀπολιμπάνω		0.80	
+Exo.12:10#2	V-FMI-3S	ἀπολείπω		0.80	
 Exo.12:10#4	P-GSN	αὐτός		0.80	
 Exo.12:10#8	N-NSN	ὀστέον		0.80	
 Exo.12:10#10	V-FMI-3S	συντρίβω		0.80	

@@ -215,7 +215,7 @@ Exo.2:19#17	N-APN	πρόβατον		0.80
 Exo.2:20#6	P-GSM	αὐτός		0.80	
 Exo.2:20#9	V-PAI-3S	εἰμί	guess	0.40	guess: the model chose outside the candidates
 Exo.2:20#12	I-ASN	τίς		0.80	
-Exo.2:20#13	V-2RAI-2P	καταλιμπάνω		0.80	
+Exo.2:20#13	V-2RAI-2P	καταλείπω		0.80	
 Exo.2:21#8	V-2AMI-3S	ἐκδίδωμι	guess	0.40	guess: the model answered with no candidates
 Exo.2:21#9	N-ASF	Σεπφώρα		0.80	
 Exo.2:21#12	P-GSM	αὐτός		0.80	

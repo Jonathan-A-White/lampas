@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 472,659 words of the shipped chapters, 1082 distinct parsing codes (130 of the gaps below are in no chapter of the New Testament).
 * **283 codes have a table but no cell for the form** (4,745 words), 95 have a cell in another table than the one the word sheet shows (12,777 words), **0 have no table** though they are declined or conjugated (0 words), 16 are indeclinable and need none (120,973 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 4668 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 4666 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -144,7 +144,7 @@ How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the 
 | V-RPP-NSN | 61 | participle | tense-perfect | no | κεκλεμμένον (κλέπτω) Gen 30:33 |
 | V-RPP-GSF | 57 | participle | tense-perfect | no | κεκλωσμένης (κλώθω) Exo 26:1 |
 | V-PPP-NSF | 55 | eimi | voice-passive | no | κινουμένη (κινέω) Gen 7:21 |
-| V-RPP-ASN | 49 | participle | tense-perfect | no | ἡψημένον (ἑψάω) Exo 12:9 |
+| V-RPP-ASN | 49 | participle | tense-perfect | no | ἡψημένον (ἕψω) Exo 12:9 |
 | V-RPP-NPF | 49 | participle | tense-perfect | no | περιεζωσμέναι, (περιζώννυμι) Exo 12:11 |
 | V-PPP-NPM | 46 | participle | voice-passive | no | ἐξισούμενοι (ἐξισόω) Exo 38:15 |
 | V-PMP-NPM | 45 | participle | voice-middle | no | ἐχόμενοι (ἔχω) Gen 41:23 |
@@ -606,7 +606,7 @@ None.
 | Ἁγγαῖος | 15 | Ἁγγαῖος (Ἁγγαῖος) Ezr 5:1 |
 | Ἀδάρ | 15 | Ἀδάρ, (Ἀδάρ) Est 2:16 |
 
-…and 4518 more.
+…and 4516 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
