@@ -255,6 +255,35 @@ describe('how a word is paired', () => {
     });
   });
 
+  // mw-u2w5klk.349.414: the same for the nominative and accusative article of an infinitive (μετὰ τὸ ἀποθανεῖν, 2Ki 1:1 'after the death of Achaab'; μετὰ τὸ κοιμηθῆναι τὸν βασιλέα, 2Ch 26:2 'after the king slept'):
+  // the chain gave τὸ the 'the' of the word after it
+  describe("the nominative or accusative article of an articular infinitive takes no 'the' of the noun after it (mw-u2w5klk.349.414)", () => {
+    const chunkOf = (out: Verse, i: number) => out.e.find((c) => c.g.includes(i));
+    const gl = (table: Record<string, string>) => (l: string): string => table[l] ?? '';
+
+    it("gives τὸ of 2Ki 1:1 (μετὰ τὸ ἀποθανεῖν Ἀχαάβ, 'after the death of Achaab') no 'the' that is the noun's", () => {
+      const verse = verseOf('after the death of Achaab', [word('μετὰ', 'meta', 'μετά', 'PREP'), word('τὸ', 'to', 'ὁ', 'T-ASN'), word('ἀποθανεῖν', 'apothanein', 'ἀποθνήσκω', 'V-2AAN'), word('Ἀχαάβ', 'achaab', 'Ἀχαάβ', 'N-PRI')]);
+      const out = alignVerse(verse, gl({ μετά: 'after', ἀποθνήσκω: 'to die (aorist ἀπέθανον)' })).verse;
+      expect(chunkOf(out, 1)).toBeUndefined();
+      expect(joined(out)).toBe(joined(verse));
+    });
+
+    it("gives that 'the' to the article of the noun, τὸν, in 2Ch 26:2 (μετὰ τὸ κοιμηθῆναι τὸν βασιλέα, 'after the king slept')", () => {
+      const verse = verseOf('after the king slept', [word('μετὰ', 'meta', 'μετά', 'PREP'), word('τὸ', 'to', 'ὁ', 'T-ASN'), word('κοιμηθῆναι', 'koimēthēnai', 'κοιμάω', 'V-APN'), word('τὸν', 'ton', 'ὁ', 'T-ASM'), word('βασιλέα', 'basilea', 'βασιλεύς', 'N-ASM')]);
+      const out = alignVerse(verse, gl({ μετά: 'after', βασιλεύς: 'king' })).verse;
+      expect(chunkOf(out, 1)).toBeUndefined();
+      expect(chunkOf(out, 3)?.t).toBe('the');
+      expect(chunkOf(out, 4)?.t).toBe('king');
+    });
+
+    it("keeps the 'the' right before the infinitive's own English in the accusative: 'at the keeping'", () => {
+      const verse = verseOf('after the keeping of them', [word('μετὰ', 'meta', 'μετά', 'PREP'), word('τὸ', 'to', 'ὁ', 'T-ASN'), word('φυλάσσειν', 'phylassein', 'φυλάσσω', 'V-PAN')]);
+      const out = alignVerse(verse, gl({ μετά: 'after', φυλάσσω: 'keeping' })).verse;
+      expect(chunkOf(out, 1)?.t).toBe('the');
+      expect(chunkOf(out, 2)?.t).toBe('keeping');
+    });
+  });
+
   it('carries the supplied words of Brenton\'s brackets to the chunk they fall in', () => {
     const verse = verseOf('God was good', [word('θεὸς', 'theos', 'θεός', 'N-NSM')], [1]);
     const out = alignVerse(verse, () => 'God').verse;
