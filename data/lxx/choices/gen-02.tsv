@@ -434,7 +434,7 @@ Gen.10:6#4	N-NSM	Χούς	guess	0.40	guess: checked, the listing offers this par
 Gen.10:6#6	N-NSM	Μεσράιμ	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
 Gen.10:6#7	N-NSM	Φούδ		0.80	
 Gen.10:6#9	N-NSF	Χαναάν		0.80	
-Gen.10:7#3	N-GSM	Χούς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Gen.10:7#3	N-GSM	Χούς		0.80	
 Gen.10:7#4	N-NSM	Σαβά		0.80	
 Gen.10:7#6	N-NSM	Εὑιλά		0.80	
 Gen.10:7#8	N-NSM	Σαβαθά		0.80	

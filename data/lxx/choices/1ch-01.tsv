@@ -34,7 +34,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.1:8#6	N-NSM	Μεστράιμ		0.80	
 1Ch.1:8#7	N-NSM	Φούδ		0.80	
 1Ch.1:8#9	N-NSM	Χαναάν		0.80	
-1Ch.1:9#3	N-GSM	Χούς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Ch.1:9#3	N-GSM	Χούς		0.80	
 1Ch.1:9#4	N-NSM	Σαβάτ		0.80	
 1Ch.1:9#6	N-NSM	Εὑειλάτ		0.80	
 1Ch.1:9#8	N-NSM	Σαβατά		0.80	
@@ -43,7 +43,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.1:9#15	N-GSM	Ῥεγμά		0.80	
 1Ch.1:9#16	N-NSM	Σαβάν		0.80	
 1Ch.1:9#18	N-NSM	Ἰουδαδάν		0.80	
-1Ch.1:10#2	N-NSM	Χούς	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+1Ch.1:10#2	N-NSM	Χούς		0.80	
 1Ch.1:10#9	N-NSM	γίγας		0.80	
 1Ch.1:10#10	N-NSM	κυνηγός		0.80	
 1Ch.1:17#2	N-GSM	Σήμ		0.80	
