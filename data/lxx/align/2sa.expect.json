@@ -20,7 +20,7 @@
       "leftovers": [
         ["2:5:david", "added-2sa"],
         ["2:5:jonathan", "added-2sa"],
-        ["2:5:son", "added-2sa"],
+        ["2:5:son", "'and Jonathan his son': Swete's 2:5 ends καὶ ἐθάψατε αὐτόν (the 'him' of 'buried him') and has no Greek for 'and Jonathan his son', so that whole clause, 'son' with it, is Brenton's."],
         ["2:16:thrust", "added-2sa"],
         ["2:23:end", "second-word-2sa"],
         ["2:23:hinder", "second-word-2sa"],
@@ -31,11 +31,11 @@
       "gaps": 0,
       "model": 8,
       "leftovers": [
-        ["3:2:son", "added-2sa"],
-        ["3:3:son", "added-2sa"],
-        ["3:3:son", "added-2sa"],
-        ["3:4:son", "added-2sa"],
-        ["3:5:son", "added-2sa"],
+        ["3:2:son", "'Ammon the son of Achinoom': Swete's Ἀμνὼν τῆς Ἀχεινόομ has no υἱός word (τῆς Ἀχεινόομ is a bare genitive; the υἱοί of the verse are the 'sons' of 'sons were born'), so this 'son' is Brenton's."],
+        ["3:3:son", "'And his second son was Daluia': Swete's καὶ ὁ δεύτερος αὐτοῦ Δαλουιὰ has no υἱός word (ὁ δεύτερος is 'the second'), so this 'son' is Brenton's; the one υἱός of the verse is υἱὸς Μααχά, after Abessalom."],
+        ["3:3:son", "'the son of Abigaia': Swete's Δαλουιὰ τῆς Ἀβειγαίας has no υἱός word (τῆς Ἀβειγαίας is a bare genitive); the verse's one υἱός is υἱὸς Μααχά, held by the 'son' after Abessalom, so this 'son' is Brenton's."],
+        ["3:4:son", "'the son of Abital': Swete's Σαβατειὰ τῆς Ἀβειτάλ has no υἱός word (τῆς Ἀβειτάλ is a bare genitive); the verse's υἱός is υἱὸς Φεγγείθ, held by the first 'son', so this 'son' is Brenton's."],
+        ["3:5:son", "'Jetheraam, the son of Aegal': Swete's Ἰεθεραὰμ τῆς Αἰγὰλ γυναικὸς Δαυείδ has no υἱός word (τῆς Αἰγάλ is a bare genitive), so 'son' is Brenton's."],
         ["3:31:yourselves", "added-2sa"],
         ["3:34:put", "second-word-2sa"],
         ["3:39:too", "second-word-2sa"]
@@ -46,7 +46,7 @@
       "model": 4,
       "leftovers": [
         ["4:1:ner", "added-2sa"],
-        ["4:1:son", "added-2sa"],
+        ["4:1:son", "'Abenner the son of Ner had died': Swete's τέθνηκεν Ἀβεννήρ has no 'son of Ner' (the verse's υἱός is υἱὸς Σαούλ, held by 'the son of Saul'), so this 'son' is Brenton's."],
         ["4:4:way", "added-2sa"],
         ["4:6:house", "added-2sa"]
       ]
