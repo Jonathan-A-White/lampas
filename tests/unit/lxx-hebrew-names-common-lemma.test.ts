@@ -19,6 +19,13 @@ const isCapital = (s: string): boolean => /^\p{Lu}/u.test(nfc(s));
 type Want = [ref: string, form: string, lemma: string, morph: string];
 const BOOKS: Array<{ book: string; words: Want[] }> = [
   {
+    book: 'Job',
+    words: [
+      ['Job.38:32#3', 'Μαζουρὼθ', 'Μαζουρώθ', 'N-ASF'], // the stars, a transliterated name; a choices row
+      ['Job.42:14#10', 'Κασίαν', 'Κασία', 'N-ASF'], // Job's daughter, a choices row
+    ],
+  },
+  {
     book: 'Jos',
     words: [
       ['Jos.11:17#20', 'Λιβάνου', 'Λίβανος', 'N-GSM'], // Lebanon, settled by the layers as the incense
@@ -73,7 +80,7 @@ const BOOKS: Array<{ book: string; words: Want[] }> = [
 describe('the rule\'s table', () => {
   it('gives every common lemma a name that is the same letters with a capital', () => {
     const bare = (s: string): string => nfc(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    expect(COMMON_LEMMA_NAMES.size).toBe(14);
+    expect(COMMON_LEMMA_NAMES.size).toBe(15);
     for (const [common, name] of COMMON_LEMMA_NAMES) {
       expect(common).toBe(common.toLowerCase());
       expect(isCapital(name)).toBe(true);

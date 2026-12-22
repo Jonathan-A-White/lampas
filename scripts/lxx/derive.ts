@@ -390,6 +390,7 @@ export const COMMON_LEMMA_NAMES: ReadonlyMap<string, string> = new Map(
     ['μαελέθ', 'Μαελέθ'], // Mahalath, Gen.28:9
     ['βαΐον', 'Βαΐον'], // Bohan, Jos.15:6
     ['κασία', 'Κασία'], // Keziah, Job's daughter
+    ['μαζουρώθ', 'Μαζουρώθ'], // Mazuroth, the stars of Job 38:32 (the one lower-case μαζουρὼθ, 2Ki.23:5, stays: 'the twelve signs')
   ].map(([common, name]) => [common.normalize('NFC'), name.normalize('NFC')]),
 );
 

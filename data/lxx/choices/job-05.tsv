@@ -608,7 +608,7 @@ Job.38:31#4	N-GSF	Πλειάς		0.80
 Job.38:31#7	N-GSM	Ὠρίων		0.80	
 Job.38:31#8	V-2AAI-2S	ἀνοίγω		0.80	
 Job.38:32#2	V-FAI-2S	διανοίγω		0.80	
-Job.38:32#3	N-ASF	μαζουρώθ	unsure	0.50	model: unsure
+Job.38:32#3	N-ASF	Μαζουρώθ	unsure	0.50	model: unsure
 Job.38:32#6	P-GSN	αὐτός	unsure	0.50	model: unsure
 Job.38:32#8	N-ASM	Ἕσπερος		0.80	
 Job.38:32#10	N-GSF	κόμη		0.80	
