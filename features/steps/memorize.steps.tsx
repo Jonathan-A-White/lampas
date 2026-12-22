@@ -113,8 +113,8 @@ describeFeature(feature, ({ Scenario }) => {
       const clock = vi.spyOn(performance, 'now').mockImplementation(() => now);
       try {
         await user.click(listSwitch());
-        // the first tap's three writes have reached the phone and wait there
-        await waitFor(() => expect(slow.waiting()).toBe(3));
+        // the first tap's one write (the whole list in one transaction, mw-qtu3zvz.231) has reached the phone and waits there
+        await waitFor(() => expect(slow.waiting()).toBe(1));
         await act(async () => {});
         now += ms;
         // nothing is written yet, so the switch is still drawn Off when he taps it again
