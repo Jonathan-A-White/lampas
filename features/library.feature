@@ -134,6 +134,15 @@ Feature: Your Logos library, a screen of its own
     And "LES" is marked "Set for OT"
     And "LSB" has no mark
 
+  Scenario: The question marks the part the Bible is already set for
+    Given his shelf holds nothing
+    And Settings sets the New Testament to "LSB", the Old Testament to "NKJV" and the Apocrypha to "NRSV"
+    When he opens the Library at the kind "bible"
+    And he taps Set for on "LSB"
+    Then the button "New Testament" of the group "Set LSB for" is pressed
+    And the button "Old Testament" of the group "Set LSB for" is not pressed
+    And the button "Both" of the group "Set LSB for" is not pressed either
+
   Scenario: A Bible with one part offers no button for all of it
     Given his shelf holds nothing
     When he opens the Library at the kind "bible"

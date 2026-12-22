@@ -4,9 +4,11 @@
 import { useState } from 'react';
 import { DEFAULT_LOGOS_BIBLE, isResourceId } from '../resources/logosBible';
 import { PartChoice } from './PartChoice';
+import { useBibles } from './useShelf';
 
 export function TypedBible() {
   const [typed, setTyped] = useState('');
+  const bibles = useBibles();
   const bad = typed.trim() !== '' && !isResourceId(typed);
   return (
     <div className="mt-3">
@@ -32,7 +34,7 @@ export function TypedBible() {
       {isResourceId(typed) ? (
         <div className="pt-2">
           <p className="pb-1 text-base font-medium">Set it for</p>
-          <PartChoice name={typed.trim()} resourceId={typed.trim()} onChosen={() => setTyped('')} />
+          <PartChoice name={typed.trim()} resourceId={typed.trim()} bibles={bibles} onChosen={() => setTyped('')} />
         </div>
       ) : null}
     </div>

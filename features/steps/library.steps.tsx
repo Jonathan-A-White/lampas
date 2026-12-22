@@ -396,6 +396,25 @@ describeFeature(feature, ({ Scenario }) => {
     And('{string} has no mark', hasNoMark);
   });
 
+  Scenario('The question marks the part the Bible is already set for', ({ Given, When, Then, And }) => {
+    Given('his shelf holds nothing', async () => {
+      await shelfHolds([]);
+    });
+    And('Settings sets the New Testament to {string}, the Old Testament to {string} and the Apocrypha to {string}', sets);
+    When('he opens the Library at the kind {string}', opensKind);
+    And('he taps Set for on {string}', asks);
+    Then('the button {string} of the group {string} is pressed', async (_, label: string, name: string) => {
+      const group = await screen.findByRole('group', { name });
+      expect(within(group).getByRole('button', { name: label })).toHaveAttribute('aria-pressed', 'true');
+    });
+    const notPressed = async (_: unknown, label: string, name: string) => {
+      const group = await screen.findByRole('group', { name });
+      expect(within(group).getByRole('button', { name: label })).toHaveAttribute('aria-pressed', 'false');
+    };
+    And('the button {string} of the group {string} is not pressed', notPressed);
+    And('the button {string} of the group {string} is not pressed either', notPressed);
+  });
+
   Scenario('A Bible with one part offers no button for all of it', ({ Given, When, Then, And }) => {
     Given('his shelf holds nothing', async () => {
       await shelfHolds([]);
