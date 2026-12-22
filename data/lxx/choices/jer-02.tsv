@@ -568,7 +568,7 @@ Jer.9:12#25	A-NSF	ἔρημος		0.80
 Jer.9:12#27	T-ASN	ὁ		0.80	
 Jer.9:12#29	V-PPN	διοδεύω		0.80	
 Jer.9:13#7	T-ASN	ὁ		0.80	
-Jer.9:13#8	V-2AAN	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jer.9:13#8	V-2AAN	ἐγκαταλείπω		0.80	
 Jer.9:13#17	P-GPM	αὐτός		0.80	
 Jer.9:14#3	PREP	ὀπίσω		0.80	
 Jer.9:14#4	T-GPN	ὁ		0.80	
@@ -600,7 +600,7 @@ Jer.9:18#17	N-ASN	ὕδωρ, ὕδατος		0.80
 Jer.9:19#3	A-GSM	οἰκτρός	unsure	0.50	model: unsure
 Jer.9:19#6	N-DSF	Σειών		0.80	
 Jer.9:19#9	V-API-1P	καταισχύνω		0.80	
-Jer.9:19#12	V-2AAI-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jer.9:19#12	V-2AAI-1P	ἐγκαταλείπω		0.80	
 Jer.9:19#16	V-AAI-1P	ἀπορρίπτω		0.80	
 Jer.9:19#17	T-APN	ὁ		0.80	
 Jer.9:19#18	N-APN	σκήνωμα		0.80	

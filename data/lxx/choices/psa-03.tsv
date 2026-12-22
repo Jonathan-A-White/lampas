@@ -465,7 +465,7 @@ Psa.36:7#11	V-PPP-DSM	κατευοδόω	unsure	0.50	model: unsure
 Psa.36:7#15	P-GSM	αὐτός		0.80	
 Psa.36:7#18	V-PAP-DSM	ποιέω		0.80	
 Psa.36:8#1	V-AMM-2S	παύω		0.80	
-Psa.36:8#5	V-2AAM-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Psa.36:8#5	V-2AAM-2S	ἐγκαταλείπω		0.80	
 Psa.36:8#8	V-PAM-2S	παραζηλόω		0.80	
 Psa.36:8#10	V-PNN	πονηρεύομαι		0.80	
 Psa.36:9#3	V-PNP-NPM	πονηρεύομαι		0.80	

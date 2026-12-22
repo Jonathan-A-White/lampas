@@ -144,7 +144,7 @@ Mal.2:9#12	R-GPN	ὅς, ἥ		0.80
 Mal.2:9#21	N-APN	πρόσωπον		0.80	
 Mal.2:10#9	A-GPM	πᾶς		0.80	
 Mal.2:10#11	I-ASN	τίς		0.80	
-Mal.2:10#13	V-2AAI-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.2:10#13	V-2AAI-2P	ἐγκαταλείπω		0.80	
 Mal.2:10#17	P-GSM	αὐτός		0.80	
 Mal.2:11#1	V-API-3S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
 Mal.2:11#4	N-NSN	βδέλυγμα		0.80	
@@ -178,7 +178,7 @@ Mal.2:15#12	A-ASN	ἄλλος		0.80
 Mal.2:15#14	N-ASN	σπέρμα		0.80	
 Mal.2:15#15	V-PAI-3S	ζητέω		0.80	
 Mal.2:15#19	V-AMM-2P	φυλάσσω		0.80	
-Mal.2:15#29	V-2AAS-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.2:15#29	V-2AAS-2S	ἐγκαταλείπω		0.80	
 Mal.2:16#4	V-AAS-2S	ἐξαποστέλλω		0.80	
 Mal.2:16#9	T-GSM	ὁ		0.80	
 Mal.2:16#10	N-GSM	Ἰσραήλ		0.80	
@@ -187,7 +187,7 @@ Mal.2:16#15	T-APN	ὁ		0.80
 Mal.2:16#16	N-APN	ἐνθύμημα		0.80	
 Mal.2:16#20	N-NSM	παντοκράτωρ		0.80	
 Mal.2:16#22	V-AMM-2P	φυλάσσω		0.80	
-Mal.2:16#30	V-2AAS-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Mal.2:16#30	V-2AAS-2P	ἐγκαταλείπω		0.80	
 Mal.2:17#10	V-2AAI-2P	ἔπω, ἐρῶ, εἶπον	unsure	0.50	model: unsure
 Mal.2:17#12	I-DSN	τίς		0.80	
 Mal.2:17#13	V-AAI-1P	παροξύνω		0.80	

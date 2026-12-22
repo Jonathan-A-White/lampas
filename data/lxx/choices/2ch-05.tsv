@@ -318,7 +318,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.24:20#22	I-ASN	τίς		0.80	
 2Ch.24:20#23	V-PNI-2P	παραπορεύομαι		0.80	
 2Ch.24:20#29	V-FPI-2P	εὐοδόω		0.80	
-2Ch.24:20#31	V-2AAI-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+2Ch.24:20#31	V-2AAI-2P	ἐγκαταλείπω		0.80	
 2Ch.24:20#35	V-FAI-3S	ἐγκαταλείπω		0.80	
 2Ch.24:21#3	P-DSM	αὐτός		0.80	
 2Ch.24:21#9	N-GSM	Ἰωάς		0.80	
@@ -345,7 +345,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.24:25#3	T-ASN	ὁ		0.80	
 2Ch.24:25#7	P-GSM	αὐτός		0.80	
 2Ch.24:25#9	T-DSN	ὁ		0.80	
-2Ch.24:25#10	V-2AAN	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+2Ch.24:25#10	V-2AAN	ἐγκαταλείπω		0.80	
 2Ch.24:25#17	P-DSM	αὐτός		0.80	
 2Ch.24:25#19	N-NPM	παῖς		0.80	
 2Ch.24:25#20	P-GSM	αὐτός		0.80	

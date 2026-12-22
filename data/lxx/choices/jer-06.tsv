@@ -38,7 +38,7 @@ Jer.28:7#18	D-ASN	οὗτος		0.80
 Jer.28:8#4	N-NSF	Βαβυλών		0.80	
 Jer.28:8#7	V-PAM-2P	θρηνέω		0.80	
 Jer.28:9#1	V-AAI-1P	ἰατρεύω		0.80	
-Jer.28:9#7	V-2AAS-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jer.28:9#7	V-2AAS-1P	ἐγκαταλείπω		0.80	
 Jer.28:9#10	V-2AAS-1P	ἀπέρχομαι		0.80	
 Jer.28:9#15	P-GSM	αὐτός		0.80	
 Jer.28:9#20	T-NSN	ὁ		0.80	
