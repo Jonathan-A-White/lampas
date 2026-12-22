@@ -248,6 +248,23 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     });
   });
 
+  // Story mw-u2w5klk.349.285: in Joshua 3:16 the shipped 'came' held καταβαῖνον and 'down' held κατέβη ('the lower part came down'), the two swapped; the finite verb κατέβη goes with 'came', the participle καταβαῖνον with 'down'.
+  it("Joshua 3:16: 'came' of 'came down' holds κατέβη and 'down' holds καταβαῖνον, or the two are one chunk, never the two swapped", () => {
+    const verse = withModel.get(3)!.verses.find((v) => v.n === 16)!;
+    const greekOf = (c: { g: number[] }): string[] => c.g.map((g) => verse.g[g].t.replace(/[.,;·:]+$/, ''));
+    const at = (word: string): number => verse.g.findIndex((w) => w.t.replace(/[.,;·:]+$/, '') === word);
+    expect(at('κατέβη')).toBeGreaterThan(-1);
+    expect(at('καταβαῖνον')).toBeGreaterThan(-1);
+    const ofFinite = verse.e.findIndex((c) => c.g.includes(at('κατέβη')));
+    const ofParticiple = verse.e.findIndex((c) => c.g.includes(at('καταβαῖνον')));
+    expect(ofFinite, 'a chunk holds κατέβη').toBeGreaterThan(-1);
+    expect(ofParticiple, 'a chunk holds καταβαῖνον').toBeGreaterThan(-1);
+    if (ofFinite !== ofParticiple) {
+      expect(verse.e[ofFinite].t, `the chunk of κατέβη reads ${verse.e.map((c) => `${c.t}@${greekOf(c)}`).join(' / ')}`).toMatch(/\bcame\b/);
+      expect(verse.e[ofParticiple].t, 'the chunk of καταβαῖνον').toMatch(/\bdown\b/);
+    }
+  });
+
   it('pairs the English of Joshua 3:14 "removed" with ἀπῆρεν, where a tap on "removed" opened the Verse view', () => {
     const verse = withModel.get(3)!.verses.find((v) => v.n === 14)!;
     const chunk = verse.e.find((c) => /removed/.test(c.t));
