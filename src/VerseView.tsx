@@ -464,7 +464,7 @@ export function VerseView(props: VerseViewProps) {
           onClose={() => setSplitting(false)}
           onMap={() => {
             setSplitting(false);
-            openMaps({ book, chapter, from: lampas.n, ...(lampas.to === undefined ? {} : { to: lampas.to }) });
+            openMaps({ book, chapter, from: lampas.n, ...(lampas.to === undefined ? {} : { to: lampas.to }) }, undefined, () => setSplitting(true));
           }}
           onChoose={(key) => {
             // the text goes to the dock beside the passage at this verse; the sheet and then the Verse view close (both are Back steps: the sheet takes its own off, the Verse view's is popped once it has gone)

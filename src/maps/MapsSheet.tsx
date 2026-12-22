@@ -9,7 +9,7 @@ import { armFallback } from '../resources/openApp';
 import { sourceOf } from './index';
 import { MapsFrame } from './MapsFrame';
 import { MapView } from './MapView';
-import { closeMaps, useOpenMapCard, useOpenMaps } from './openMaps';
+import { closeMaps, useOpenMapCard, useOpenMaps, useOpenMapsToChooser } from './openMaps';
 import { placeName } from './placeName';
 import { SHEET_KINDS } from './splitMap';
 import type { MapCard, MapKind, MapRef } from './types';
@@ -121,7 +121,7 @@ function MapBlock({ cards, mapRef, onOpen }: { cards: MapCard[]; mapRef: MapRef;
 }
 
 /** `openCard` is the id of a card to open over the sheet at once (the tutor's map link): found among the place's maps, opened once, and Back returns to the sheet. */
-export function MapsSheet({ mapRef, onClose, openCard }: { mapRef: MapRef; onClose: () => void; openCard?: string | null }) {
+export function MapsSheet({ mapRef, onClose, openCard, onTitle }: { mapRef: MapRef; onClose: () => void; openCard?: string | null; /** opened from the split chooser's 'A map' row: the title is a button that leads back to the chooser (it is called after the sheet has closed) */ onTitle?: () => void }) {
   const cards = useMaps(mapRef);
   const [picked, setPicked] = useState<MapCard | null>(null);
   // the card asked for stays open until Back, once
@@ -143,7 +143,28 @@ export function MapsSheet({ mapRef, onClose, openCard }: { mapRef: MapRef; onClo
           facts: [{ label: 'Passage', value: placeName(mapRef) }, listFact('Maps listed', (cards ?? []).map((c) => c.title))],
           suggestions: ['Which of these maps shows what this passage is about?', 'Where do the places of this passage lie?'],
         }}
-        heading={<h2 className="text-xl font-semibold">{title}</h2>}>
+        heading={
+          <h2 className="text-xl font-semibold">
+            {onTitle ? (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  onClose();
+                  onTitle();
+                }}
+                className="-mx-2 flex min-h-11 items-center gap-1 rounded-xl px-2 text-start font-semibold active:bg-line"
+              >
+                {title}
+                <span aria-hidden="true" className="shrink-0 text-muted">
+                  ▾
+                </span>
+              </button>
+            ) : (
+              title
+            )}
+          </h2>
+        }>
         {cards && cards.length === 0 ? <p role="status" className="py-2 text-base text-muted">No maps here.</p> : null}
         {blocks.map(({ source, cards: own }) => {
           const links = own.filter(isLink);
@@ -173,5 +194,6 @@ export function MapsSheet({ mapRef, onClose, openCard }: { mapRef: MapRef; onClo
 export function MapsHost() {
   const ref = useOpenMaps();
   const card = useOpenMapCard();
-  return ref ? <MapsSheet key={`${placeName(ref)}:${card ?? ''}`} mapRef={ref} onClose={closeMaps} openCard={card} /> : null;
+  const toChooser = useOpenMapsToChooser();
+  return ref ? <MapsSheet key={`${placeName(ref)}:${card ?? ''}`} mapRef={ref} onClose={closeMaps} openCard={card} onTitle={toChooser ?? undefined} /> : null;
 }
