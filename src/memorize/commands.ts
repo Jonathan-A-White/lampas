@@ -50,7 +50,7 @@ export async function memorizeVerse({ ref, langs = ['en'] }: { ref: string; lang
   const wanted = await allowed(ref, langs);
   const added = await memorize(ref, wanted);
   if (added.length === 0) return { said: `Already memorizing ${nameOf(ref)} in ${inWords(wanted)}` };
-  return { said: `Memorizing ${nameOf(ref)} in ${inWords(added)}`, undo: async () => void (await Promise.all(added.map((lang) => unmemorize(ref, lang)))) };
+  return { said: `Memorizing ${nameOf(ref)} in ${inWords(added)}`, undo: () => unmemorizeMany([ref], added) };
 }
 
 /** Takes a verse off the schedule: one language, or every language. What he recalled stays; the undo puts the schedule rows back as they were. */

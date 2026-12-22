@@ -84,9 +84,9 @@ export async function memorize(ref: string, langs: readonly MemorizeLang[], now 
   return (await memorizeMany([ref], langs, now)).get(ref) ?? [];
 }
 
-/** Takes these verses off the schedule: one language's rows, or every language's, in one delete and with one count of the verses due. The recalls stay. */
-export async function unmemorizeMany(refs: readonly string[], lang?: MemorizeLang, now = Date.now()): Promise<void> {
-  const langs = lang === undefined ? MEMORIZE_LANGS : [lang];
+/** Takes these verses off the schedule: one language's rows, the rows of a list of languages, or every language's, in one delete and with one count of the verses due. The recalls stay. */
+export async function unmemorizeMany(refs: readonly string[], lang?: MemorizeLang | readonly MemorizeLang[], now = Date.now()): Promise<void> {
+  const langs: readonly MemorizeLang[] = lang === undefined ? MEMORIZE_LANGS : typeof lang === 'string' ? [lang] : lang;
   const keys = [...new Set(refs)].flatMap((ref) => langs.map((l) => [VERSE_KIND, verseId(ref, l)]));
   await db.reviews.where('[kind+id]').anyOf(keys).delete();
   await announceDueVerses(now);

@@ -244,6 +244,37 @@ describe('the commands', () => {
     expect(await memorized()).toEqual(['en:2Thess.3.3', 'en:Ps.62.1-2', 'en:Rom.8.28']);
   });
 
+  // mw-qtu3zvz.331: the undo takes off every language it added in one delete and one count
+  it('the undo of memorizeVerse for three languages publishes memorize-due-changed once', async () => {
+    await setGreekInterest(3);
+    const done = await commands.memorizeVerse({ ref: 'Rom.8.28', langs: ['en', 'el', 'weave'] });
+    expect(await memorized()).toEqual(['el:Rom.8.28', 'en:Rom.8.28', 'weave:Rom.8.28']);
+    const heard: number[] = [];
+    const stop = subscribe('memorize-due-changed', (event) => heard.push(event.due));
+    try {
+      await done.undo?.();
+    } finally {
+      stop();
+    }
+    expect(heard).toEqual([0]);
+    expect(await memorized()).toEqual([]);
+  });
+
+  it('the undo of memorizeVerse leaves a language he already had', async () => {
+    await setGreekInterest(3);
+    await commands.memorizeVerse({ ref: 'Rom.8.28', langs: ['en'] });
+    const done = await commands.memorizeVerse({ ref: 'Rom.8.28', langs: ['en', 'el', 'weave'] });
+    const heard: number[] = [];
+    const stop = subscribe('memorize-due-changed', (event) => heard.push(event.due));
+    try {
+      await done.undo?.();
+    } finally {
+      stop();
+    }
+    expect(heard).toEqual([1]);
+    expect(await memorized()).toEqual(['en:Rom.8.28']);
+  });
+
   it('unmemorizeList on a list of three publishes memorize-due-changed once, with none due', async () => {
     await setGreekInterest(3);
     const row = await createVerseList('Refuge', REFUGE, 1);
