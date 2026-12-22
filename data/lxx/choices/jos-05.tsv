@@ -334,7 +334,7 @@ Jos.22:2#6	A-APN	πᾶς		0.80
 Jos.22:2#7	K-APN	ὅσος		0.80	
 Jos.22:2#20	A-APN	πᾶς		0.80	
 Jos.22:2#21	K-APN	ὅσος		0.80	
-Jos.22:3#2	V-2RAI-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jos.22:3#2	V-2RAI-2P	ἐγκαταλείπω		0.80	
 Jos.22:3#13	N-GSF	ἡμέρα		0.80	
 Jos.22:3#14	V-AMI-2P	φυλάσσω		0.80	
 Jos.22:4#14	P-DPM	αὐτός		0.80	

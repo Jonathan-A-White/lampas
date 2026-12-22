@@ -44,6 +44,8 @@
 //      infinitive of δίδωμι (ἐνέγκετε, ἀποδόσθαι: 16c, 16d), a compound's augmentless aorist (ἐξαποστείλατε: 6c) and Morpheus's variant verbs (καταλιμπάνω for καταλείπω: `variantReadings`).
 //      Story mw-u2w5klk.963: the perfect passive participle of the verbs the New Testament lacks or spells otherwise (rules 10 and 10c, `perfectParticipleLemmas`): the stem of a verb in -αίνω, -είνω and -ύνω (καθυφασμένων, ἀπεκταμμένων, προσεσημαμμένων, μεμακρυμμένου), ῥώννυμι (ἐρρωμένων), a verb in -κνυμι with ι
 //      for ει (ἀποδεδιγμένων), φέρω's ἐνηνεγ- (διενηνεγμένων), βδ- without a reduplication (ἐβδελυγμένων) and seven more verbs in `LEXICON_LACKS`.
+//      Story mw-u2w5klk.957: the second aorist indicative and infinitive and the second perfect of a compound of λείπω, λαμβάνω and the other `SECOND_AORIST_STEMS` verbs (ἐγκατέλιπον, ἐγκαταλιπεῖν, ἐγκαταλέλοιπα: rule 30, `secondStemReadings`), and the
+//      verb readings of a form with the nasal not assimilated (ἐνκατελίπομεν, ἐνκαταλίπωμεν for ἐγκ-: rule 31), each only for a word no other rule read.
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`); it leads the listing, and the lemma the rules made of the form itself (μοῦ) and Morpheus's other lemma (μής) are hidden (story mw-u2w5klk.865: Hos.13:14#24).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; now `adjectiveReadings`, rule 16; in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
@@ -1630,7 +1632,69 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
   if (!respelled && candidates.length === 0 && add.length === 0 && bare.startsWith('ξω') && bare.length >= 6) {
     for (const r of paradigmReadings(`ζ${bare.slice(1)}`, [], tbesg, true).add) if (r.morph.startsWith('V-')) offer(r.lemma, r.morph);
   }
+  // 30. the second aorist indicative and infinitive and the second perfect of a compound of a verb whose stem the rules cannot guess (ἐγκατέλιπον, ἐγκαταλιπεῖν, ἐγκαταλέλοιπα), for a form no rule above and no layer read:
+  // the New Testament has few of them and the ending rules cannot tell the stem (story mw-u2w5klk.957)
+  if (candidates.length === 0 && add.length === 0) {
+    for (const r of secondStemReadings(form, lexicon)) offer(r.lemma, r.morph);
+  }
+  // 31. a word Swete spells with the nasal not assimilated (ἐνκατελίπομεν, ἐνκαταλίπωμεν, ἐνκαταλείψομεν for ἐγκ-), the last rule, for a form no rule above read: the verb readings of its New Testament spelling are the form's (story mw-u2w5klk.957)
+  if (!respelled && candidates.length === 0 && add.length === 0) {
+    for (const r of respellings(form)) {
+      if (r.third) continue;
+      for (const reading of paradigmReadings(r.form, [], tbesg, true).add) if (reading.morph.startsWith('V-')) offer(reading.lemma, reading.morph);
+    }
+  }
   return { add, drop };
+}
+
+/** The second aorist indicative active's endings after the aorist stem, bare, with the persons each is (the third person's movable ν too). */
+const SECOND_AORIST_INDICATIVE: ReadonlyArray<readonly [string, readonly string[]]> = [['ον', ['1S', '3P']], ['εσ', ['2S']], ['ε', ['3S']], ['εν', ['3S']], ['ομεν', ['1P']], ['ετε', ['2P']]];
+/** The perfect active's endings after a second perfect's stem (λελοιπ-), bare, with the person each is. */
+const PERFECT_ACTIVE_ENDINGS: ReadonlyArray<readonly [string, string]> = [['α', '1S'], ['ασ', '2S'], ['ε', '3S'], ['εν', '3S'], ['αμεν', '1P'], ['ατε', '2P'], ['ασιν', '3P'], ['ασι', '3P']];
+/** The verbs whose second perfect has a stem the rules cannot guess (bare present, bare perfect stem with its reduplication): λείπω's λέλοιπα. */
+const SECOND_PERFECT_STEMS: ReadonlyArray<readonly [string, string]> = [['λειπω', 'λελοιπ']];
+
+/**
+ * The readings of a compound of one of SECOND_AORIST_STEMS' verbs (story mw-u2w5klk.957): the second aorist indicative active after its augment (ἐγκατέλιπον, ἐγκατελίπομεν), the second aorist infinitive
+ * (ἐγκαταλιπεῖν, with its circumflex) and the second perfect active of SECOND_PERFECT_STEMS (ἐγκαταλέλοιπα, V-RAI and V-2RAI, as the parser lists a second perfect beside the first). A simple verb is not read
+ * (the New Testament has its forms), a stem that begins with a vowel has no augment ε- to find, and the compound must be a verb TBESG has (compoundOf).
+ */
+function secondStemReadings(form: string, lexicon: Lexicon): Array<{ lemma: string; morph: string }> {
+  const bare = bareOf(form);
+  const out: Array<{ lemma: string; morph: string }> = [];
+  const nfd = form.normalize('NFD');
+  const compound = (prefix: string, lemmaBare: string, augmented: boolean): string | undefined => {
+    if (prefix.length < 2) return undefined;
+    // the prefix gave up its vowel before the augment (ἐγκατ-έ-λιπον for ἐγκαταλείπω)
+    for (const v of augmented ? ['', 'α', 'ο', 'ι', 'ε'] : ['']) {
+      const lemma = compoundOf(lexicon, `${prefix}${v}`, lemmaBare);
+      if (lemma) return lemma;
+    }
+    return undefined;
+  };
+  for (const [lemmaBare, stem] of SECOND_AORIST_STEMS) {
+    if (lemmaBare === 'γινομαι' || VOWEL_LETTERS.includes(stem[0])) continue;
+    for (const [ending, persons] of SECOND_AORIST_INDICATIVE) {
+      if (!bare.endsWith(`${stem}${ending}`)) continue;
+      const augmented = bare.slice(0, -(stem.length + ending.length));
+      if (!augmented.endsWith('ε')) continue;
+      const lemma = compound(augmented.slice(0, -1), lemmaBare, true);
+      if (lemma) for (const person of persons) out.push({ lemma, morph: `V-2AAI-${person}` });
+    }
+    if (bare.endsWith(`${stem}ειν`) && nfd.endsWith('ει\u0342ν')) {
+      const prefix = bare.slice(0, -(stem.length + 3));
+      const lemma = prefix.endsWith('ε') ? undefined : compound(prefix, lemmaBare, false);
+      if (lemma) out.push({ lemma, morph: 'V-2AAN' });
+    }
+  }
+  for (const [lemmaBare, stem] of SECOND_PERFECT_STEMS) {
+    for (const [ending, person] of PERFECT_ACTIVE_ENDINGS) {
+      if (!bare.endsWith(`${stem}${ending}`)) continue;
+      const lemma = compound(bare.slice(0, -(stem.length + ending.length)), lemmaBare, false);
+      if (lemma) for (const kind of ['R', '2R']) out.push({ lemma, morph: `V-${kind}AI-${person}` });
+    }
+  }
+  return out;
 }
 
 const beside = (lemma: string, morph: string, via: string, source?: 'morpheus'): WordCandidate => ({ lemma, morph, support: 0, share: 0, via: [via], beside: true, ...(source ? { source } : {}) });

@@ -729,4 +729,4 @@ Neh.10:39#8	N-GSM	Ἰσραήλ		0.80
 Neh.10:39#23	N-NPN	σκεῦος		0.80	
 Neh.10:39#24	T-NPN	ὁ		0.80	
 Neh.10:39#25	A-NPN	ἅγιος		0.80	
-Neh.10:39#40	V-FAI-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Neh.10:39#40	V-FAI-1P	ἐγκαταλείπω		0.80	

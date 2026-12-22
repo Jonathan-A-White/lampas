@@ -109,7 +109,7 @@ Jos.24:19#22	T-APN	ὁ		0.80
 Jos.24:19#23	N-APN	ἁμάρτημα		0.80	
 Jos.24:19#25	T-APN	ὁ		0.80	
 Jos.24:19#26	N-APN	ἀνόμημα		0.80	
-Jos.24:20#3	V-2AAS-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jos.24:20#3	V-2AAS-2P	ἐγκαταλείπω		0.80	
 Jos.24:20#11	V-FAI-3S	κακόω		0.80	
 Jos.24:20#14	V-FAI-3S	ἐξαναλίσκω		0.80	
 Jos.24:20#17	R-GPN	ὅς, ἥ		0.80	

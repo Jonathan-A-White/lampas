@@ -250,7 +250,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.12:5#16	N-ASF	Ἱερουσαλήμ		0.80	
 2Ch.12:5#19	N-GSM	Σουσακείμ		0.80	
 2Ch.12:5#22	P-DPM	αὐτός		0.80	
-2Ch.12:5#27	V-2AAI-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+2Ch.12:5#27	V-2AAI-2P	ἐγκαταλείπω		0.80	
 2Ch.12:5#30	V-FAI-1S	ἐγκαταλείπω		0.80	
 2Ch.12:5#34	N-GSM	Σουσακείμ		0.80	
 2Ch.12:6#2	V-API-3P	αἰσχύνω		0.80	
@@ -373,7 +373,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.13:9#15	F-2DPM	ἑαυτοῦ		0.80	
 2Ch.13:9#16	N-APM	ἱερεύς		0.80	
 2Ch.13:9#39	T-DSM	ὁ		0.80	
-2Ch.13:10#8	V-2AAI-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+2Ch.13:10#8	V-2AAI-1P	ἐγκαταλείπω		0.80	
 2Ch.13:10#12	P-GSM	αὐτός		0.80	
 2Ch.13:10#13	V-PAI-3P	λειτουργέω		0.80	
 2Ch.13:10#18	N-GSM	Ἀαρών		0.80	
@@ -385,7 +385,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.13:11#12	N-APF	πρόθεσις		0.80	
 2Ch.13:11#29	V-AAN	ἀνάπτω		0.80	
 2Ch.13:11#30	N-GSF	δείλη		0.80	
-2Ch.13:11#44	V-2AAI-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+2Ch.13:11#44	V-2AAI-2P	ἐγκαταλείπω		0.80	
 2Ch.13:12#11	P-GSM	αὐτός		0.80	
 2Ch.13:12#23	T-GSM	ὁ		0.80	
 2Ch.13:12#24	N-GSM	Ἰσραήλ		0.80	

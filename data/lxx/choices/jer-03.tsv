@@ -148,7 +148,7 @@ Jer.12:6#21	PREP	ὀπίσω		0.80
 Jer.12:6#23	V-API-3P	ἐπισυνάγω		0.80	
 Jer.12:6#27	P-DPM	αὐτός		0.80	
 Jer.12:6#32	A-APN	καλός		0.80	
-Jer.12:7#1	V-RAI-1S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jer.12:7#1	V-RAI-1S	ἐγκαταλείπω		0.80	
 Jer.12:8#17	D-ASN	οὗτος		0.80	
 Jer.12:9#2	N-NSN	σπήλαιον		0.80	
 Jer.12:9#3	N-GSF	ὕαινα		0.80	

@@ -591,7 +591,7 @@ Jdg.10:9#15	N-ASM	Ἐφραίμ		0.80
 Jdg.10:9#18	N-NSM	Ἰσραήλ		0.80	
 Jdg.10:10#2	V-AAI-3P	βοάω		0.80	
 Jdg.10:10#5	N-GSM	Ἰσραήλ		0.80	
-Jdg.10:10#12	V-2AAI-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jdg.10:10#12	V-2AAI-1P	ἐγκαταλείπω		0.80	
 Jdg.10:10#16	V-AAI-1P	δουλεύω		0.80	
 Jdg.10:10#17	T-DSM	ὁ		0.80	
 Jdg.10:10#18	N-DSM	Βααλείμ	unsure	0.50	model: unsure

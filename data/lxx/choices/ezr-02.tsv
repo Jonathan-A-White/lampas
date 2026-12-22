@@ -591,7 +591,7 @@ Ezr.9:9#38	A-APN	ἔρημος		0.80
 Ezr.9:9#49	N-DSF	Ἱερουσαλήμ		0.80	
 Ezr.9:10#1	I-ASN	τίς		0.80	
 Ezr.9:10#7	D-ASN	οὗτος		0.80	
-Ezr.9:10#9	V-2AAI-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Ezr.9:10#9	V-2AAI-1P	ἐγκαταλείπω		0.80	
 Ezr.9:11#14	V-PNI-2P	εἰσπορεύομαι		0.80	
 Ezr.9:11#18	V-PPP-NSF	μετακινέω	unsure	0.50	model: unsure
 Ezr.9:11#21	N-DSF	μετακίνησις		0.80	

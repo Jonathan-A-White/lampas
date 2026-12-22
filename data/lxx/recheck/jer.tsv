@@ -178,7 +178,7 @@ Jer.28:3#4	T-ASN	ὁ		0.80
 Jer.28:5#9	P-GPM	αὐτός		0.80	
 Jer.28:5#16	P-GPM	αὐτός		0.80	
 Jer.28:7#7	V-PAP-NSN	μεθύσκω		0.80	
-Jer.28:9#7	V-2AAS-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Jer.28:9#7	V-2AAS-1P	ἐγκαταλείπω		0.80	
 Jer.28:9#10	V-2AAS-1P	ἀπέρχομαι		0.80	
 Jer.28:11#20	V-AAN	ἐξολεθρεύω		0.80	
 Jer.28:12#5	N-ASN	σημεῖον		0.80	

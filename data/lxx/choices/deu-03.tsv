@@ -629,7 +629,7 @@ Deu.12:18#53	A-APN	πᾶς		0.80
 Deu.12:18#54	ADV	οὗ	unsure	0.50	model: unsure
 Deu.12:18#56	V-2AAS-2S	ἐπιβάλλω		0.80	
 Deu.12:19#2	F-2DSM	σεαυτοῦ		0.80	
-Deu.12:19#4	V-2AAS-2S	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Deu.12:19#4	V-2AAS-2S	ἐγκαταλείπω		0.80	
 Deu.12:19#10	K-ASM	ὅσος		0.80	
 Deu.12:20#3	V-PAS-3S	ἐμπλατύνω		0.80	
 Deu.12:20#8	T-APN	ὁ		0.80	

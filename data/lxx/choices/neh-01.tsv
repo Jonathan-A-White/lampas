@@ -537,7 +537,7 @@ Neh.5:8#20	V-PAI-2P	πωλέω		0.80
 Neh.5:9#8	V-PAI-2P	ποιέω		0.80	
 Neh.5:10#12	P-DPM	αὐτός		0.80	
 Neh.5:10#13	N-ASN	ἀργύριον		0.80	
-Neh.5:10#16	V-2AAI-1P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+Neh.5:10#16	V-2AAI-1P	ἐγκαταλείπω		0.80	
 Neh.5:11#7	P-GPM	αὐτός		0.80	
 Neh.5:11#9	P-GPM	αὐτός		0.80	
 Neh.5:11#10	N-APF	ἐλαία		0.80	

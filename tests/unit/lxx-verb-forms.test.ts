@@ -6,6 +6,7 @@
 //   .684 a middle or passive participle in -μενων from its verb (rule 10b): the five words and the sweep's -μενον words
 //   .956 nine subjunctives in -ῶσιν/-σωσιν of verbs the New Testament lacks (ξωογονήσωσιν, συνποιῶσιν, ὑπαγορεύσωσιν, διεραυνῶσιν, ἐπευθυμήσωσιν, ἐπιπροσθῶσιν, ἐπεκχυθῶσιν, περιστήσωσιν, μετεγερθῶσιν)
 //   .963 thirteen perfect passive participles in -μένον/-μένων of verbs the New Testament lacks or spells otherwise (πεφιλοπονημένων, ἐσκευασμένον, καθυφασμένων, ἀπεκταμμένων, διενηνεγμένων, ὑπογεγραμμένον, ἐρρωμένων, προαποδεδιγμένων, μεμηχανημένων, ἀποδεδιγμένων, προσεσημαμμένων, ἐβδελυγμένων, ἀπηγορευμένων)
+//   .957 six forms of ἐγκαταλείπω written with the nasal unassimilated or in a second aorist or perfect the rules had no row for (Jer.9:13#8 ἐνκαταλιπεῖν, Jer.9:19#12 and Neh.5:10#16 ἐνκατελίπομεν, Jer.12:7#1 Ἐνκαταλέλοιπα, Jer.28:9#7 ἐνκαταλίπωμεν, Neh.10:39#40 ἐνκαταλείψομεν)
 //   .694 ἐμπεσοῦμαι (2Sa.24:14#11): Morpheus's ἐμπίτνω is ἐμπίπτω, and its future is the deponent's too
 import { describe, expect, it } from 'vitest';
 import { completeReadings, paradigmReadings } from '../../scripts/lxx/complete';
@@ -314,5 +315,37 @@ describe('thirteen perfect passive participles in -μένον and -μένων, w
     expect(lacks(listed('μεμακρυμμένου'), ['μακρύνω V-RPP-GSM'])).toEqual([]);
     expect(keys(listed('πεπεμμένην')).filter((k) => k.includes('πένομαι'))).toEqual([]);
     expect(keys(listed('ἐκτεταμένον')).filter((k) => k.includes('κτάομαι'))).toEqual([]);
+  });
+});
+
+describe('the six guess rows of ἐγκαταλείπω in Jeremiah and Nehemiah have a reading in the listing (mw-u2w5klk.957)', () => {
+  it.each([
+    ['ἐνκαταλιπεῖν', 'Jer.9:13#8', ['ἐγκαταλείπω V-2AAN']],
+    ['ἐνκατελίπομεν', 'Jer.9:19#12 and Neh.5:10#16', ['ἐγκαταλείπω V-2AAI-1P']],
+    ['Ἐνκαταλέλοιπα', 'Jer.12:7#1', ['ἐγκαταλείπω V-RAI-1S', 'ἐγκαταλείπω V-2RAI-1S']],
+    ['ἐνκαταλίπωμεν', 'Jer.28:9#7', ['ἐγκαταλείπω V-2AAS-1P']],
+    ['ἐνκαταλείψομεν', 'Neh.10:39#40', ['ἐγκαταλείπω V-FAI-1P']],
+  ])('%s (%s) lists %j', (form, _ref, wanted) => {
+    expect(lacks(listed(form), wanted)).toEqual([]);
+  });
+
+  it('the same words with the nasal assimilated (the New Testament\'s spelling) are read the same', () => {
+    expect(lacks(listed('ἐγκαταλιπεῖν'), ['ἐγκαταλείπω V-2AAN'])).toEqual([]);
+    expect(lacks(listed('ἐγκατελίπομεν'), ['ἐγκαταλείπω V-2AAI-1P'])).toEqual([]);
+    expect(lacks(listed('ἐγκαταλέλοιπα'), ['ἐγκαταλείπω V-RAI-1S'])).toEqual([]);
+  });
+
+  it('every person of the second aorist indicative and of the perfect is read, and the third plural of the one is the first singular\'s form', () => {
+    expect(lacks(listed('ἐγκατέλιπον'), ['ἐγκαταλείπω V-2AAI-1S', 'ἐγκαταλείπω V-2AAI-3P'])).toEqual([]);
+    expect(lacks(listed('ἐνκατέλιπες'), ['ἐγκαταλείπω V-2AAI-2S'])).toEqual([]);
+    expect(lacks(listed('ἐνκατέλιπε'), ['ἐγκαταλείπω V-2AAI-3S'])).toEqual([]);
+    expect(lacks(listed('ἐνκατελίπετε'), ['ἐγκαταλείπω V-2AAI-2P'])).toEqual([]);
+    expect(lacks(listed('ἐνκαταλελοίπασιν'), ['ἐγκαταλείπω V-RAI-3P'])).toEqual([]);
+  });
+
+  it('a form of no such verb lists no verb: the present infinitive in -ειν, a word with no compound in the lexicon, a lone augment', () => {
+    expect(keys(listed('ἐνκαταλείπειν')).filter((k) => k.includes('V-2AAN'))).toEqual([]);
+    expect(keys(listed('ἐνλιπεῖν')).filter((k) => k.includes('V-'))).toEqual([]);
+    expect(keys(listed('ἔλιπον')).filter((k) => k.includes('V-'))).toEqual([]);
   });
 });

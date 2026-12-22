@@ -359,7 +359,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ch.7:18#10	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 2Ch.7:18#16	V-FPI-3S	ἐξαίρω		0.80	
 2Ch.7:18#21	N-DSM	Ἰσραήλ		0.80	
-2Ch.7:19#6	V-2AAS-2P	ἐγκαταλείπω	guess	0.40	guess: the model answered with no candidates
+2Ch.7:19#6	V-2AAS-2P	ἐγκαταλείπω		0.80	
 2Ch.7:19#7	T-APN	ὁ		0.80	
 2Ch.7:19#8	N-APN	πρόσταγμα		0.80	
 2Ch.7:19#16	PREP	ἐναντίον		0.80	
