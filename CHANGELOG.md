@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.696
+_2026-12-22_
+- Fixed: In the Septuagint weave, three phrases in Deuteronomy 2 and Leviticus 8 now show the right Greek word over their English words.
+
 ## 0.7.695
 _2026-12-22_
 - Fixed: in the Septuagint a tap on a noun such as 'tabernacle' in Numbers 1:51 opens its own Greek word, not the verb beside it.
