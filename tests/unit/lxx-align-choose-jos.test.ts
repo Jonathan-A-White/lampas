@@ -248,6 +248,28 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     });
   });
 
+  // Story mw-u2w5klk.349.279 (the Governor on Postern, 2026-12-21: tapping 'the spies' in 2:8 opened αὐτούς one time and αὐτοί another): a phrase pairs with one Greek word, never two that stand apart.
+  it("2:8: 'the spies' renders αὐτούς (14) alone; αὐτοὶ (9), the resumed 'and they' Brenton does not render, has no English", () => {
+    const verse = withModel.get(2)!.verses.find((v) => v.n === 8)!;
+    const spies = verse.e.filter((c) => /\bthe spies\b/.test(c.t));
+    expect(spies).toHaveLength(1);
+    expect(spies[0].g.map((g) => verse.g[g].t)).toEqual(['αὐτούς,']);
+    expect(verse.g[9].t).toBe('αὐτοὶ');
+    expect(verse.g[9].e).toBeUndefined();
+    expect(verse.e.filter((c) => c.g.includes(9))).toEqual([]);
+  });
+
+  it("2:24: 'they said' renders εἶπαν (1) alone; ὅτι (4) is held by 'because' (the aligner's own pair, read as right), no more by 'they said'", () => {
+    const verse = withModel.get(2)!.verses.find((v) => v.n === 24)!;
+    const said = verse.e.filter((c) => /\bthey said\b/.test(c.t));
+    expect(said).toHaveLength(1);
+    expect(said[0].g.map((g) => verse.g[g].t)).toEqual(['εἶπαν']);
+    expect(verse.g[4].t).toBe('ὅτι');
+    const holder = verse.e[verse.g[4].e!];
+    expect(holder.t).toBe('because');
+    expect(holder.g).toEqual([4]);
+  });
+
   it('pairs the English of Joshua 3:14 "removed" with ἀπῆρεν, where a tap on "removed" opened the Verse view', () => {
     const verse = withModel.get(3)!.verses.find((v) => v.n === 14)!;
     const chunk = verse.e.find((c) => /removed/.test(c.t));

@@ -179,9 +179,10 @@ Jos.2:5	ok	out;	11		0.80
 Jos.2:6	ok	spread	14		0.80
 Jos.2:8	ok	them	7		0.80
 Jos.2:8	ok	up	17		0.80
+Jos.2:8	ok	it	9		0.80
 Jos.2:8	ok	them	22		0.80
-Jos.2:8	fix	it came to pass	1		0.80
-Jos.2:8	fix	the spies	9,14		0.80
+Jos.2:8	fix	came to pass	1		0.80
+Jos.2:8	fix	the spies	14		0.80
 Jos.2:8	fix	to sleep,	13		0.80
 Jos.2:8	fix	to them	21,22		0.80
 Jos.2:8	fix	on the top of the house;	18,19,20		0.80
@@ -235,6 +236,7 @@ Jos.2:21	ok	out,	9		0.80
 Jos.2:23	ok	down	6		0.80
 Jos.2:23	ok	went	11		0.80
 Jos.2:23	ok	told	17		0.80
+Jos.2:24	ok	because	4		0.80
 Jos.2:24	ok	power,	11		0.80
-Jos.2:24	fix	because of us.	21,22		0.80
-Jos.2:24	fix	they said	1,4		0.80
+Jos.2:24	fix	of us.	21,22		0.80
+Jos.2:24	fix	they said	1		0.80
