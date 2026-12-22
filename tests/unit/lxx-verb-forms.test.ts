@@ -5,6 +5,7 @@
 //   .681 ἐγγίζουσι (7b), ἀναμίξαι (the future stem in -ξ- of a verb in -σγω), εἵν (on main already: pinned), ἁλεεῖς (ἁλιεύς, spelled -εεύς)
 //   .684 a middle or passive participle in -μενων from its verb (rule 10b): the five words and the sweep's -μενον words
 //   .956 nine subjunctives in -ῶσιν/-σωσιν of verbs the New Testament lacks (ξωογονήσωσιν, συνποιῶσιν, ὑπαγορεύσωσιν, διεραυνῶσιν, ἐπευθυμήσωσιν, ἐπιπροσθῶσιν, ἐπεκχυθῶσιν, περιστήσωσιν, μετεγερθῶσιν)
+//   .963 thirteen perfect passive participles in -μένον/-μένων of verbs the New Testament lacks or spells otherwise (πεφιλοπονημένων, ἐσκευασμένον, καθυφασμένων, ἀπεκταμμένων, διενηνεγμένων, ὑπογεγραμμένον, ἐρρωμένων, προαποδεδιγμένων, μεμηχανημένων, ἀποδεδιγμένων, προσεσημαμμένων, ἐβδελυγμένων, ἀπηγορευμένων)
 //   .694 ἐμπεσοῦμαι (2Sa.24:14#11): Morpheus's ἐμπίτνω is ἐμπίπτω, and its future is the deponent's too
 import { describe, expect, it } from 'vitest';
 import { completeReadings, paradigmReadings } from '../../scripts/lxx/complete';
@@ -23,6 +24,7 @@ const lexicon = readTbesg(
     ['θάπτω', 'G:V'], ['κατακρύπτω', 'G:V'], ['ῥήγνυμι', 'G:V'], ['κατορύσσω', 'G:V'], ['σήπω', 'G:V'], ['τίθημι', 'G:V'], ['ὑφίστημι', 'G:V'], ['καταγινώσκω', 'G:V'], ['φαίνω', 'G:V'], ['ἐπιφαίνω', 'G:V'],
     ['ἀναφαίνω', 'G:V'], ['ἐξαποστέλλω', 'G:V'], ['φέρω', 'G:V'], ['ἀποδίδωμι', 'G:V'], ['ἐπαποστέλλω', 'G:V'], ['ἐξαίρω', 'G:V'], ['ἕψω', 'G:V'], ['κυκλόω', 'G:V'], ['λαμβάνω', 'G:V'],
     ['συντελέω', 'G:V'], ['περιβάλλω', 'G:V'], ['στίλβω', 'G:V'], ['λογίζομαι', 'G:V'], ['ἀφηγέομαι', 'G:V'], ['ἄνω', 'G:V'], ['συμψάω', 'G:V'], ['ζωογονέω', 'G:V'], ['περιΐστημι', 'G:V'], ['ποιέω', 'G:V'],
+    ['καθυφαίνω', 'G:V'], ['ἀποκτείνω', 'G:V'], ['ἀποκτέννω', 'G:V'], ['διαφέρω', 'G:V'], ['ῥώννυμι', 'G:V'], ['ἀποδείκνυμι', 'G:V'], ['βδελύσσομαι', 'G:V'],
   ]
     .map(([l, p], i) => `G${9600 + i}\tG${9600 + i} =\tG${9600 + i}\t${l}\tx\t${p}\tgloss\t`)
     .join('\n'),
@@ -280,5 +282,31 @@ describe('nine subjunctives in -ῶσιν and -σωσιν of verbs the New Testa
     expect(keys(listed('ξωογονήσωσιν', [cand('ἄλλο', 'V-AAS-3P')])).filter((k) => k.includes('ζωογονέω'))).toEqual([]);
     expect(keys(listed('ποιῶσιν')).filter((k) => k.includes('ποιέω'))).toEqual([nfc('ποιέω V-PAS-3P')]);
     expect(keys(listed('βλαβῶσιν')).filter((k) => k.includes('V-PAS'))).toEqual([]);
+  });
+});
+
+describe('thirteen perfect passive participles in -μένον and -μένων, without Morpheus (mw-u2w5klk.963)', () => {
+  it.each([
+    ['πεφιλοπονημένων', 'Sip.1:12#7', 'φιλοπονέω V-RPP-GPM'],
+    ['ἐσκευασμένον', 'Sir.49:1#6', 'σκευάζω V-RPP-ASM'],
+    ['καθυφασμένων', 'Jdt.10:21#23', 'καθυφαίνω V-RPP-GPF'],
+    ['ἀπεκταμμένων', '1Ma.5:51#24', 'ἀποκτείνω V-RPP-GPM'],
+    ['διενηνεγμένων', '2Ma.4:39#30', 'διαφέρω V-RPP-GPM'],
+    ['ὑπογεγραμμένον', '2Ma.11:17#10', 'ὑπογράφω V-RPP-ASM'],
+    ['ἐρρωμένων', '3Ma.1:4#9', 'ῥώννυμι V-RPP-GPM'],
+    ['προαποδεδιγμένων', '3Ma.2:25#14', 'προαποδείκνυμι V-RPP-GPM'],
+    ['μεμηχανημένων', '3Ma.5:28#12', 'μηχανάομαι V-RNP-GPM'],
+    ['ἀποδεδιγμένων', '3Ma.5:31#20', 'ἀποδείκνυμι V-RPP-GPM'],
+    ['προσεσημαμμένων', '3Ma.5:47#27', 'προσημαίνω V-RPP-GPM'],
+    ['ἐβδελυγμένων', '3Ma.6:9#15', 'βδελύσσομαι V-RNP-GPM'],
+    ['ἀπηγορευμένων', '4Ma.1:34#11', 'ἀπαγορεύω V-RPP-GPM'],
+  ])('%s (%s) is %s', (form, _ref, wanted) => {
+    expect(lacks(listed(form), [wanted])).toEqual([]);
+  });
+
+  it('a perfect stem in -ασ- or -αμ- is a verb in -αίνω only for a verb the lexicon has, and a perfect in -γμ- is a verb in -κνυμι the same way', () => {
+    expect(keys(listed('καθυφασμένων')).filter((k) => k.includes('καθυφαίνω'))).not.toEqual([]);
+    expect(keys(listed('ἐσημαμμένων')).filter((k) => k.includes('αίνω'))).toEqual([]);
+    expect(keys(listed('ἐδεδιγμένων')).filter((k) => k.includes('δείκνυμι'))).toEqual([]);
   });
 });
