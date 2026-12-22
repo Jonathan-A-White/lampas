@@ -27,9 +27,10 @@ const MODELLED = alignFileChapters('jos');
 const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 
 describe('the model pass files of Joshua', () => {
-  it('has one file a chapter, the chapters of the pass (1 to 8, 13 and 16), each with a row for a run and every row a model chunk', () => {
+  // The chapters of the first pass (1 to 8, 13 and 16) must keep their files; a later chapter story adds its tsv and its sidecar and edits no list here (mw-u2w5klk.349.284).
+  it('has one file a chapter, at least the chapters of the pass (1 to 8, 13 and 16), each with a row for a run and every row a model chunk', () => {
     expect(MODELLED.length).toBeGreaterThan(0);
-    expect(MODELLED).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 13, 16]);
+    expect(MODELLED).toEqual(expect.arrayContaining([1, 2, 3, 4, 5, 6, 7, 8, 13, 16]));
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jos', n)), 'utf8'));
       expect(rows.length, `Jos ${n}`).toBeGreaterThan(0);
@@ -187,26 +188,35 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
   // Story mw-u2w5klk.349.273: chapter 3 stood with 30 of its 32 suspect pairs unanswered (3:2 'to' and 3:13 'from' were the two), so it is read here too.
   // Story mw-u2w5klk.349.272: chapter 1 stood with 28 suspect pairs and 2 answers, so it is read here too.
   // Story mw-u2w5klk.349.275: chapter 5 stood with 36 suspect pairs and 7 answers (its fix rows of mw-u2w5klk.349.146 and .155), so it is read here too.
-  // Chapters 1, 2, 3, 5, 6, 7, 8, 13 and 16 are answered here, each pair `ok` or a `fix` row; 9 to 12 have no model file yet (their pass is the story that writes it), so 10:33 is not answered by this one.
-  describe('the suspect pairs of the aligner in Joshua 1, 2, 3, 5, 6, 7, 8, 13 and 16', () => {
-    const READ = [1, 2, 3, 5, 6, 7, 8, 13, 16];
+  // Which chapters have been read is derived, not listed (story mw-u2w5klk.349.284; before it a hand list `READ` was edited by every chapter story and they conflicted on that line): a chapter is read once its own
+  // file answers every one of its suspect pairs, so a chapter story adds its tsv and touches no test file. A chapter whose file stands with pairs unanswered (jos-04 today, jos-09 to 12 when they come) is not read yet and
+  // fails nothing. READ_ONCE is the floor against a regression, the chapters read when the rule was written (stories .214, .269, .272, .273, .275, .276): a chapter on it that loses an answer fails, where under
+  // the derived rule alone it would just drop out of the read chapters. A chapter story never adds to it.
+  describe('the suspect pairs of the aligner in the chapters of Joshua whose file answers them', () => {
+    const READ_ONCE = [1, 2, 3, 5, 6, 7, 8, 13, 16];
     const suspects = new Map<number, ReturnType<typeof suspectPairs>>();
+    const open = new Map<number, string[]>();
     let lexicon: Lexicon;
     let runsDir = '';
+    let READ: number[] = [];
     beforeAll(async () => {
       runsDir = mkdtempSync(join(tmpdir(), 'lampas-lxx-jos-runs-'));
       await runShip(['--out', runsDir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => code === 'Jos'), log: () => undefined });
       lexicon = JSON.parse(readFileSync(join(runsDir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
-      for (const n of READ) suspects.set(n, suspectPairs(JSON.parse(readFileSync(join(runsDir, 'jos', `${n}.json`), 'utf8')) as Chapter, lexicon));
+      for (const n of MODELLED) {
+        suspects.set(n, suspectPairs(JSON.parse(readFileSync(join(runsDir, 'jos', `${n}.json`), 'utf8')) as Chapter, lexicon));
+        const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jos', n)), 'utf8'));
+        open.set(n, suspects.get(n)!.filter((x) => answerOf(x, rows) === undefined).map((x) => `${x.ref} @${x.g} ${x.text}`));
+      }
+      READ = MODELLED.filter((n) => suspects.get(n)!.length > 0 && open.get(n)!.length === 0);
     }, 10 * HOOK_TIMEOUT_MS);
     afterAll(() => rmSync(runsDir, { recursive: true, force: true }), HOOK_TIMEOUT_MS);
 
-    it('has an `ok` row or a `fix` row in the chapter\'s file for every one', () => {
-      for (const n of READ) {
-        const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jos', n)), 'utf8'));
-        const open = suspects.get(n)!.filter((x) => answerOf(x, rows) === undefined).map((x) => `${x.ref} @${x.g} ${x.text}`);
+    it('has an `ok` row or a `fix` row in the chapter\'s file for every suspect pair of each chapter read before, and reads each of them', () => {
+      for (const n of READ_ONCE) {
         expect(suspects.get(n)!.length, `Jos ${n} has suspect pairs`).toBeGreaterThan(0);
-        expect(open, `Jos ${n} unanswered`).toEqual([]);
+        expect(open.get(n), `Jos ${n} unanswered`).toEqual([]);
+        expect(READ, `Jos ${n} read`).toContain(n);
       }
     });
 
