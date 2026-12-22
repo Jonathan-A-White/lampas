@@ -44,3 +44,19 @@ describe("the 'God', 'master', 'Christ' and 'saviour' leftovers of the sidecars"
     expect(shared).toEqual([]);
   });
 });
+
+// Story mw-u2w5klk.349.312, a finding of .304: the same slip hides behind 'son', 'father', 'king' and 'angel' (English of υἱός, πατήρ, βασιλεύς, ἄγγελος), so a leftover of those
+// words keyed with a reason its book shares ('added-2sa', 'paired-or-added-...') has not been read against its own verse. Each is paired by a fix row, or has a why of its own that
+// names the Greek of its verse (a 'son' Brenton supplies for a bare genitive).
+describe("the 'son', 'father', 'king' and 'angel' leftovers of the sidecars", () => {
+  it("none is keyed with a reason its book shares", () => {
+    const shared = expectBooks().flatMap((book) => {
+      const sidecar = readExpect(book)!;
+      return Object.values(sidecar.chapters)
+        .flatMap((c) => c.leftovers ?? [])
+        .filter(([key, why]) => /:(son|sons|father|fathers|king|kings|angel|angels)$/.test(key) && why in sidecar.reasons)
+        .map(([key, why]) => `${book} ${key}: ${why}`);
+    });
+    expect(shared).toEqual([]);
+  });
+});

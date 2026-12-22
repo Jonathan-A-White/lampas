@@ -5,9 +5,8 @@
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 3,
+      "model": 2,
       "leftovers": [
-        ["1:2:fathers", "paired-or-added-num"],
         ["1:44:conducted", "paired-or-added-num"],
         ["1:45:came", "paired-or-added-num"]
       ]

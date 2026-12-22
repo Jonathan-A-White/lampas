@@ -600,7 +600,7 @@
         ["24:20:again", "paired-or-added-24-29"],
         ["24:22:pieces", "paired-or-added-24-29"],
         ["24:22:put", "paired-or-added-24-29"],
-        ["24:24:son", "paired-or-added-24-29"],
+        ["24:24:son", "'the daughter of Bathuel the son of Melcha': Swete's Θυγάτηρ Βαθουήλ εἰμι ἐγὼ τοῦ Μέλχας has no υἱός word (τοῦ Μέλχας is a bare genitive), so 'son' is Brenton's."],
         ["24:27:brought", "paired-or-added-24-29"],
         ["24:27:fail", "paired-or-added-24-29"],
         ["24:29:meet", "paired-or-added-24-29"],
@@ -684,7 +684,7 @@
       "gaps": 0,
       "model": 10,
       "leftovers": [
-        ["25:9:son", "paired-or-added-24-29"],
+        ["25:9:son", "'Ephron the son of Saar': Swete's Ἐφρὼν τοῦ Σάαρ has no υἱός word (τοῦ Σάαρ is a bare genitive; the υἱοί of the verse are Isaac's and Ishmael's, held by 'sons'), so 'son' is Brenton's."],
         ["25:17:one", "paired-or-added-24-29"],
         ["25:18:one", "paired-or-added-24-29"],
         ["25:20:old", "paired-or-added-24-29"],
@@ -868,7 +868,7 @@
         ["29:20:reason", "no-greek-24-29"],
         ["29:27:return", "paired-or-added-24-29"],
         ["29:32:given", "paired-or-added-24-29"],
-        ["29:32:son", "paired-or-added-24-29"],
+        ["29:32:son", "'and has given me a son': Swete's Διότι εἶδέν μου Κύριος τὴν ταπείνωσιν has no υἱός word after ταπείνωσιν (the verse's υἱόν is ἔτεκεν υἱόν, 'bore a son', which holds the first 'son'), so this second 'son' is Brenton's."],
         ["29:35:time", "paired-or-added-24-29"]
       ],
       "placePairs": [
@@ -1029,7 +1029,7 @@
         ["32:26:go", "paired-or-added-30-36"],
         ["32:30:hei", "paired-or-added-30-36"],
         ["32:30:said", "paired-or-added-30-36"],
-        ["32:32:angel", "paired-or-added-30-36"]
+        ["32:32:angel", "'because the angel touched': Swete's ὅτι ἥψατο τοῦ πλάτους τοῦ μηροῦ Ἰακὼβ has no ἄγγελος word (ἥψατο leaves its subject understood), so 'the angel' is Brenton's."]
       ],
       "placePairs": [
         ["32:1 host @12", "read"],
@@ -1265,7 +1265,7 @@
       "gaps": 0,
       "model": 4,
       "leftovers": [
-        ["37:2:father", "added-37-39"],
+        ["37:2:father", "'the sheep of his father': Swete's ποιμαίνων μετὰ τῶν ἀδελφῶν αὐτοῦ τὰ πρόβατα has no πατήρ word there (the verse's πατρός is τοῦ πατρὸς αὐτοῦ after the wives, held by the second 'his father'), so this first 'father' is Brenton's."],
         ["37:8:indeed", "added-37-39"],
         ["37:8:more", "added-37-39"],
         ["37:24:empty", "added-37-39"]
@@ -1526,7 +1526,7 @@
       "leftovers": [
         ["46:6:land", "added-46-48"],
         ["46:7:daughters", "added-46-48"],
-        ["46:8:father", "added-46-48"],
+        ["46:8:father", "'with their father Jacob—Jacob and his sons': Swete's Ἰακὼβ καὶ οἱ υἱοὶ αὐτοῦ has no πατήρ word (its Ἰακώβ is held by 'Jacob—Jacob'), so 'their father' is Brenton's."],
         ["46:27:joseph", "added-46-48"]
       ],
       "placePairs": [
