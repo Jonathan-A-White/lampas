@@ -339,7 +339,7 @@ const PERFECT_PARTICIPLE_ENDINGS: ReadonlyArray<readonly [string, readonly strin
 
 /** The present stems a perfect stem's last letter can come from, as the endings of the verb (καλυμμ- is καλυπτ-/καλυβ-, πεισμ- is πειθ-, πλεγμ- is πλεκ-). */
 const PERFECT_STEM_ENDINGS: Readonly<Record<string, readonly string[]>> = {
-  μ: ['πτω', 'πω', 'βω', 'φω', 'νω'],
+  μ: ['πτω', 'πω', 'βω', 'φω'],
   σ: ['θω', 'τω', 'δω', 'ζω', 'σω'],
   γ: ['γω', 'κω', 'χω', 'ττω', 'σσω', 'ζω', 'σγω', 'κνυμι'],
   κ: ['κω', 'χω', 'γω'],
@@ -361,6 +361,8 @@ function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
   // the stem's ablaut is put back, as `presentVowels` does for the deaugmented stems of rule 10c); story mw-u2w5klk.963
   if ((last === 'σ' || last === 'μ') && stem.slice(-2, -1) === 'α') bases.push(`${stem.slice(0, -2)}αινω`, ...(last === 'μ' ? [`${stem.slice(0, -2)}εινω`, `${stem.slice(0, -2)}εννω`] : []));
   // ῥώννυμι (ἔρρωμαι: ἐρρωμένων), the ρ doubled by the augment, off an augment ε that a prefix may have before it
+  // a verb in -ύνω or -ίνω has -υμ- or -ιμ- before the participle's own μ (μεμακρυμμένου, πεπληθυμμένη)
+  if (last === 'μ' && 'υι'.includes(stem.slice(-2, -1))) bases.push(`${stem.slice(0, -1)}νω`);
   if (stem.endsWith('ρρω')) bases.push(`${stem.slice(0, -3).replace(/ε$/u, '')}ρωννυμι`);
   if (vowels.includes(last)) {
     bases.push(`${stem}ω`);
@@ -378,7 +380,7 @@ function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
       const diphthong = w.replace(/(?<![αεο])ι(?=[^αειουηω]+(ω|υμι)$)/u, 'ει');
       if (diphthong !== w) written.add(diphthong);
       if (/^ερ[^αειουηω]*[αειουηω]/u.test(w)) written.add(w.slice(1));
-      if (/^ε(σκ|στ|σπ|ζ|ψ|ξ|βδ|κτ|πτ|γν|σβ|σφ|σχ)/u.test(w)) written.add(w.slice(1));
+      if (/^ε(σκ|στ|σπ|ζ|ψ|ξ|βδ)/u.test(w)) written.add(w.slice(1));
       // καθερ- for καθαρ- (κεκαθερισμένον, 2Ma.14:36#14; story mw-u2w5klk.946)
       if (/καθερ/u.test(w)) written.add(w.replace('καθερ', 'καθαρ'));
     }
