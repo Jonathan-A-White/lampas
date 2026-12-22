@@ -8,18 +8,18 @@ Morpheus mapping: 12.
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | Daniel 1 | 21 | 526 | 331 | 62.9% | 36.9% | — |
-| Daniel 2 | 49 | 1,267 | 837 | 66.1% | 40.3% | — |
+| Daniel 2 | 49 | 1,267 | 835 | 65.9% | 40.3% | — |
 | Daniel 3 | 100 | 2,140 | 604 | 28.2% | 18.1% | — |
 | Daniel 4 | 34 | 1,380 | 399 | 28.9% | 15.6% | — |
 | Daniel 5 | 31 | 600 | 259 | 43.2% | 25.8% | — |
 | Daniel 6 | 28 | 831 | 375 | 45.1% | 25.6% | — |
 | Daniel 7 | 28 | 735 | 486 | 66.1% | 41.6% | — |
 | Daniel 8 | 27 | 677 | 463 | 68.4% | 44.3% | — |
-| Daniel 9 | 27 | 829 | 514 | 62.0% | 37.9% | — |
+| Daniel 9 | 27 | 829 | 513 | 61.9% | 37.9% | — |
 | Daniel 10 | 21 | 551 | 383 | 69.5% | 45.9% | — |
 | Daniel 11 | 45 | 1,094 | 697 | 63.7% | 37.0% | — |
 | Daniel 12 | 13 | 322 | 200 | 62.1% | 36.0% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Daniel | 424 | 10,952 | 5,548 | 50.7% | 30.8% | — |
+| Daniel | 424 | 10,952 | 5,545 | 50.6% | 30.8% | — |
