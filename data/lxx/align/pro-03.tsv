@@ -1,6 +1,7 @@
 ref	run	text	g	mark	confidence
 Pro.3:1	1	My	-		0.80
 Pro.3:1	2	my	-		0.80
+Pro.3:1	2	laws;	-		0.80
 Pro.3:1	3	let	-		0.80
 Pro.3:1	4	words:	5,7		0.80
 Pro.3:2	1	of	-		0.80
@@ -151,10 +152,12 @@ Pro.3:30	4	without a cause,	4		0.80
 Pro.3:30	5	he do	-		0.80
 Pro.3:31	1	Procure	-		0.80
 Pro.3:31	2	the	-		0.80
-Pro.3:31	3	of	-		0.80
-Pro.3:31	4	neither	5		0.80
-Pro.3:31	4	do you covet	6		0.80
-Pro.3:31	5	ways.	7,8		0.80
+Pro.3:31	2	reproaches	-		0.80
+Pro.3:31	2	of	-		0.80
+Pro.3:31	2	bad	2		0.80
+Pro.3:31	3	neither	5		0.80
+Pro.3:31	3	do you covet	6		0.80
+Pro.3:31	4	ways.	7,8		0.80
 Pro.3:32	1	every	4		0.80
 Pro.3:32	1	transgressor	5		0.80
 Pro.3:32	1	is	-		0.80

@@ -8,9 +8,9 @@ Morpheus mapping: 12.
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | Zephaniah 1 | 18 | 419 | 321 | 76.6% | 51.1% | — |
-| Zephaniah 2 | 14 | 299 | 238 | 79.6% | 52.8% | — |
+| Zephaniah 2 | 14 | 299 | 235 | 78.6% | 52.8% | — |
 | Zephaniah 3 | 20 | 505 | 354 | 70.1% | 45.5% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Zephaniah | 52 | 1,223 | 913 | 74.7% | 49.2% | — |
+| Zephaniah | 52 | 1,223 | 910 | 74.4% | 49.2% | — |

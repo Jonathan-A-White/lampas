@@ -3,10 +3,11 @@ Psa.6:1	1	End, a	2		0.80
 Psa.6:1	2	of David	9,10		0.80
 Psa.6:1	3	the	-		0.80
 Psa.6:2	1	O	-		0.80
-Psa.6:2	2	in	2,3	unsure	0.50
+Psa.6:2	2	in	2		0.80
 Psa.6:2	3	neither	7		0.80
-Psa.6:2	3	chasten	-		0.80
+Psa.6:2	3	chasten	11		0.80
 Psa.6:2	4	in	8		0.80
+Psa.6:2	5	anger.	-		0.80
 Psa.6:3	1	O	-		0.80
 Psa.6:3	2	am	-		0.80
 Psa.6:3	3	O Lord;	-		0.80
@@ -55,3 +56,5 @@ Psa.6:11	5	back	-		0.80
 Psa.6:11	6	grievously	11		0.80
 Psa.6:11	6	put to shame	10		0.80
 Psa.6:11	6	speedily.	12,13		0.80
+Psa.6:2	fix	wrath,	3		0.80
+Psa.6:2	fix	anger.	9		0.80

@@ -39,9 +39,8 @@
     },
     "6": {
       "gaps": 0,
-      "model": 5,
+      "model": 4,
       "leftovers": [
-        ["6:2:chasten", "added-2-36"],
         ["6:3:lord", "The second 'O Lord;' of 'heal me, O Lord': Swete's ἴασαί με has no Κύριε; the verse's one Κύριε is held by the first 'Lord' (Brenton repeats the vocative the Hebrew has)."],
         ["6:6:give", "added-2-36"],
         ["6:8:because", "added-2-36"],
@@ -235,13 +234,11 @@
     },
     "31": {
       "gaps": 0,
-      "model": 6,
+      "model": 4,
       "leftovers": [
         ["31:3:waxed", "added-2-36"],
         ["31:6:come", "added-2-36"],
         ["31:6:fit", "added-2-36"],
-        ["31:8:fix", "added-2-36"],
-        ["31:8:go", "added-2-36"],
         ["31:9:come", "added-2-36"]
       ]
     },
@@ -271,14 +268,13 @@
     },
     "34": {
       "gaps": 0,
-      "model": 11,
+      "model": 10,
       "leftovers": [
         ["34:2:buckler", "added-2-36"],
         ["34:4:confounded", "added-2-36"],
         ["34:13:own", "added-2-36"],
         ["34:14:one", "added-2-36"],
         ["34:19:enemies", "added-2-36"],
-        ["34:20:imagined", "added-2-36"],
         ["34:22:keep", "added-2-36"],
         ["34:22:withdraw", "added-2-36"],
         ["34:26:swelling", "added-2-36"],
@@ -288,7 +284,7 @@
     },
     "36": {
       "gaps": 0,
-      "model": 13,
+      "model": 12,
       "leftovers": [
         ["36:1:fret", "added-2-36"],
         ["36:2:away", "added-2-36"],
@@ -296,7 +292,6 @@
         ["36:6:forth", "added-2-36"],
         ["36:8:fret", "added-2-36"],
         ["36:15:own", "added-2-36"],
-        ["36:20:honored", "added-2-36"],
         ["36:21:compassion", "added-2-36"],
         ["36:23:pleasure", "added-2-36"],
         ["36:23:take", "added-2-36"],

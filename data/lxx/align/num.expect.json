@@ -5,19 +5,17 @@
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 4,
+      "model": 3,
       "leftovers": [
         ["1:2:fathers", "paired-or-added-num"],
         ["1:44:conducted", "paired-or-added-num"],
-        ["1:45:came", "paired-or-added-num"],
-        ["1:51:removing", "paired-or-added-num"]
+        ["1:45:came", "paired-or-added-num"]
       ]
     },
     "2": {
       "gaps": 0,
-      "model": 6,
+      "model": 5,
       "leftovers": [
-        ["2:9:move", "paired-or-added-num"],
         ["2:17:fellow", "paired-or-added-num"],
         ["2:17:next", "paired-or-added-num"],
         ["2:17:one", "paired-or-added-num"],
@@ -27,9 +25,8 @@
     },
     "3": {
       "gaps": 0,
-      "model": 7,
+      "model": 6,
       "leftovers": [
-        ["3:15:number", "paired-or-added-num"],
         ["3:15:number", "paired-or-added-num"],
         ["3:21:family", "paired-or-added-num"],
         ["3:26:veil", "paired-or-added-num"],

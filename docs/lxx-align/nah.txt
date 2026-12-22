@@ -7,10 +7,10 @@ Morpheus mapping: 12.
 
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nahum 1 | 15 | 272 | 199 | 73.2% | 44.5% | — |
-| Nahum 2 | 14 | 277 | 199 | 71.8% | 45.8% | — |
-| Nahum 3 | 19 | 382 | 276 | 72.3% | 45.0% | — |
+| Nahum 1 | 15 | 272 | 196 | 72.1% | 44.5% | — |
+| Nahum 2 | 14 | 277 | 198 | 71.5% | 45.8% | — |
+| Nahum 3 | 19 | 382 | 274 | 71.7% | 45.0% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nahum | 48 | 931 | 674 | 72.4% | 45.1% | — |
+| Nahum | 48 | 931 | 668 | 71.8% | 45.1% | — |

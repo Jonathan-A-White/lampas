@@ -114,9 +114,14 @@ Pro.1:24	3	I	-		0.80
 Pro.1:24	4	at	-		0.80
 Pro.1:24	5	you⌃ gave	-		0.80
 Pro.1:25	1	you⌃	-		0.80
-Pro.1:25	2	at	-		0.80
-Pro.1:25	3	my	3		0.80
-Pro.1:25	4	my	-		0.80
+Pro.1:25	1	set	-		0.80
+Pro.1:25	1	at	-		0.80
+Pro.1:25	1	nothing	-		0.80
+Pro.1:25	1	my	3		0.80
+Pro.1:25	1	counsels,	4		0.80
+Pro.1:25	2	disregarded	-		0.80
+Pro.1:25	2	my	-		0.80
+Pro.1:25	2	reproofs;	-		0.80
 Pro.1:26	1	also will laugh	-		0.80
 Pro.1:26	2	I will	-		0.80
 Pro.1:26	3	against you	-		0.80

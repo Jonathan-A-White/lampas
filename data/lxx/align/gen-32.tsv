@@ -44,6 +44,7 @@ Gen.32:8	3	the	13		0.80
 Gen.32:8	3	other	15,16		0.80
 Gen.32:8	3	camp	14		0.80
 Gen.32:8	3	shall	-		0.80
+Gen.32:8	4	safety.	18,19		0.80
 Gen.32:9	1	of	5		0.80
 Gen.32:9	1	my	-		0.80
 Gen.32:9	2	of	12		0.80
@@ -103,7 +104,9 @@ Gen.32:16	3	apart;	8,9		0.80
 Gen.32:16	4	to	-		0.80
 Gen.32:16	5	servants,	12,13		0.80
 Gen.32:16	5	Go on	15		0.80
+Gen.32:16	6	put	-		0.80
 Gen.32:16	6	a	-		0.80
+Gen.32:16	6	space	-		0.80
 Gen.32:17	1	he	-		0.80
 Gen.32:17	2	he	-		0.80
 Gen.32:17	3	Whose	16		0.80

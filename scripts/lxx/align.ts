@@ -286,6 +286,38 @@ function heaviestChain(n: number, m: number, weight: (i: number, j: number) => n
   return chain.reverse();
 }
 
+/** The English words that begin a noun phrase or a prepositional phrase, never a verb ('the tabernacle', 'their forces', 'of Levi'): the word right after one of them is no verb of Brenton's. */
+const BEFORE_NOUN = new Set([
+  'the', 'a', 'an', 'this', 'these', 'those', 'their', 'his', 'her', 'its', 'my', 'thy', 'our', 'your', 'every', 'each', 'any', 'some',
+  'of', 'in', 'on', 'upon', 'from', 'with', 'by', 'for', 'at', 'into', 'unto', 'over', 'under', 'among', 'between', 'through', 'against',
+]);
+
+/** Nouns that end -ing and are no verb's form: 'the evening' (Zephaniah 2:7) is no English of καταλύσουσιν. */
+const NOUNS_IN_ING = new Set(['morning', 'evening', 'thing', 'nothing', 'something', 'anything', 'everything', 'offspring', 'spring', 'string', 'sling', 'ceiling']);
+
+/** An adverb of direction, never a verb: 'upwards.', 'afterward', 'toward', 'onward,' (not 'reward' nor 'steward'). */
+const DIRECTION = /^(?:up|down|back|for|on|after|to|in|out|home|heaven|east|west|north|south|sea|hither|thither|side)wards?$/;
+
+/** Whether a Greek parse is a finite verb or an infinitive, a verb word whose English must be a verb: 'V-PAN', 'V-FAI-3P', 'V-2AAM-3S'. A participle (V-RPP-NPM) is often a noun or an adjective in English ('the stranger', 'numbered') and is none of them. */
+const verbWord = (parse: string): boolean => /^V-[0-9A-Z]*[IMSON](?:-[123][SP])?$/.test(parse);
+
+/**
+ * Whether the English word at `j` may be the English of the Greek word with this parse, as far as the parts of speech go (mw-u2w5klk.349.264; the pass by place gave the one English word of a gap to the one Greek word
+ * of it, so 'tabernacle,' held ἐξαίρειν, 'forces.' ἐξαροῦσιν and 'upwards.' ἐπισκέψασθε): a Greek word that is no finite verb nor infinitive fits any word. One that is fits a word that ends -ed or -ing (not 'evening' nor another of NOUNS_IN_ING), and any other
+ * word unless it cannot be a verb: it comes right after a word that begins a noun phrase and does not end a clause (the 'tabernacle,' of 'the tabernacle,', the 'forces.' of 'their forces.'; not the 'Give' of
+ * 'to her, Give') or it is an adverb of direction ('upwards.', 'downward'; not 'reward').
+ */
+function verbFits(parse: string, tokens: readonly Token[], j: number): boolean {
+  if (!verbWord(parse)) return true;
+  const { letters } = tokens[j];
+  if (letters.length > 4 && /(ed|ing)$/.test(letters) && !NOUNS_IN_ING.has(letters)) return true;
+  if (DIRECTION.test(letters)) return false;
+  if (j === 0) return true;
+  // a word that ends a clause opens no noun phrase after it: the object 'her' of 'said to her, Give me to drink' (Gen 24:45) is followed by a verb
+  const before = tokens[j - 1];
+  return !BEFORE_NOUN.has(before.letters) || /[,;:.?!][’”'")\]]*$/.test(before.text);
+}
+
 /** The confidence of a word the gloss did not pair but whose place did: the one Greek content word and the one English content word between the same two pairs. */
 const BY_PLACE = [0, 0.4, 0.35, 0.3];
 
@@ -382,7 +414,8 @@ export function alignVerse(verse: Verse, gloss: (lemma: string) => string): { ve
     for (let i = bounds[k][0] + 1; i < bounds[k + 1][0]; i++) if (!usedG.has(i) && (kinds[i] === 'content' || kinds[i] === 'name')) greek.push(i);
     const english: number[] = [];
     for (let j = bounds[k][1] + 1; j < bounds[k + 1][1]; j++) if (!usedT.has(j) && tokens[j].letters !== '' && !FUNCTION_ENGLISH.has(tokens[j].letters)) english.push(j);
-    if (greek.length > 0 && greek.length === english.length && greek.length < BY_PLACE.length) {
+    // the words are in step only if each Greek word may be the English word's: a finite verb or an infinitive takes only an English word that may be a verb (mw-u2w5klk.349.264), or the whole gap is left
+    if (greek.length > 0 && greek.length === english.length && greek.length < BY_PLACE.length && greek.every((g, x) => verbFits(verse.g[g].p, tokens, english[x]))) {
       greek.forEach((g, x) => {
         usedG.add(g);
         usedT.add(english[x]);

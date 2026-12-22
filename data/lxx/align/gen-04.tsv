@@ -14,6 +14,7 @@ Gen.4:2	4	a	-		0.80
 Gen.4:2	5	of	-		0.80
 Gen.4:3	1	it	-		0.80
 Gen.4:3	2	so	-		0.80
+Gen.4:3	3	some time	-		0.80
 Gen.4:3	3	that	-		0.80
 Gen.4:3	4	brought	-		0.80
 Gen.4:3	5	of	-		0.80
@@ -28,6 +29,7 @@ Gen.4:5	1	his	-		0.80
 Gen.4:5	2	regarded	9		0.80
 Gen.4:5	3	was exceedingly sorrowful	11,14		0.80
 Gen.4:5	4	his	-		0.80
+Gen.4:5	4	countenance fell.	-		0.80
 Gen.4:6	1	the	3	unsure	0.50
 Gen.4:6	2	Why	8		0.80
 Gen.4:6	2	are you become very	-		0.80

@@ -55,10 +55,11 @@ Gen.7:11	4	month,	11		0.80
 Gen.7:11	4	on	-		0.80
 Gen.7:11	5	of the	15		0.80
 Gen.7:11	5	month, on	-		0.80
-Gen.7:11	6	of	-		0.80
-Gen.7:11	7	were broken up,	-		0.80
-Gen.7:11	8	of	29	unsure	0.50
-Gen.7:11	9	were	-		0.80
+Gen.7:11	6	day	-		0.80
+Gen.7:11	7	of	-		0.80
+Gen.7:11	8	were broken up,	-		0.80
+Gen.7:11	9	of	29	unsure	0.50
+Gen.7:11	10	were	-		0.80
 Gen.7:13	1	that very	3	unsure	0.50
 Gen.7:13	2	the	-		0.80
 Gen.7:13	3	of	-		0.80
@@ -89,6 +90,7 @@ Gen.7:17	5	off	-		0.80
 Gen.7:18	1	was borne	11		0.80
 Gen.7:19	1	exceedingly	4,5		0.80
 Gen.7:20	1	Fifteen	0,1		0.80
+Gen.7:20	2	upwards	-		0.80
 Gen.7:20	2	was	-		0.80
 Gen.7:20	3	raised,	-		0.80
 Gen.7:20	4	it	-		0.80
