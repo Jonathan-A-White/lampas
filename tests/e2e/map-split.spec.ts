@@ -426,10 +426,12 @@ test.describe('the name of a docked map opens the chooser', () => {
     await sheet.locator('[data-split-text="map"]').click();
     const maps = page.getByRole('dialog', { name: 'Maps for Genesis 14' });
     await expect(maps).toBeVisible();
-    const another = maps.getByRole('button', { name: /^(?!Done|Close|Ask)/ }).filter({ hasNotText: new RegExp(TITLE) }).first();
+    // a map card of the sheet (button[data-map-row]), never its title button 'Maps for Genesis 14 ▾' (mw-fnvjof.17.521)
+    const another = maps.locator('button[data-map-row]').filter({ hasNotText: new RegExp(TITLE) }).first();
+    await expect(another).toBeVisible();
     await another.click();
     const map = page.getByRole('dialog').last();
-    await map.getByRole('button', { name: 'Split', exact: true }).click();
+    await map.getByTestId('maps-handle').getByRole('button', { name: 'Split', exact: true }).click();
     await expect(dock(page)).toBeVisible();
     await expect(title(page)).not.toHaveText(TITLE);
     await expect(title(page)).not.toHaveText(/^No map/);
