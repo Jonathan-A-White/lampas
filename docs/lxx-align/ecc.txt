@@ -12,7 +12,7 @@ Morpheus mapping: 12.
 | Ecclesiastes 3 | 22 | 435 | 413 | 94.9% | 77.5% | 117 (26.9%) |
 | Ecclesiastes 4 | 17 | 354 | 326 | 92.1% | 71.5% | 101 (28.5%) |
 | Ecclesiastes 5 | 19 | 402 | 386 | 96.0% | 76.9% | 138 (34.3%) |
-| Ecclesiastes 6 | 11 | 201 | 191 | 95.0% | 75.6% | 76 (37.8%) |
+| Ecclesiastes 6 | 11 | 201 | 191 | 95.0% | 75.6% | 77 (38.3%) |
 | Ecclesiastes 7 | 30 | 515 | 490 | 95.1% | 74.0% | 147 (28.5%) |
 | Ecclesiastes 8 | 17 | 408 | 387 | 94.9% | 74.8% | 131 (32.1%) |
 | Ecclesiastes 9 | 18 | 471 | 425 | 90.2% | 70.5% | 121 (25.7%) |
@@ -22,4 +22,4 @@ Morpheus mapping: 12.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ecclesiastes | 222 | 4,518 | 4,212 | 93.2% | 72.4% | 1,269 (28.1%) |
+| Ecclesiastes | 222 | 4,518 | 4,212 | 93.2% | 72.4% | 1,270 (28.1%) |

@@ -303,11 +303,11 @@ ref	run	text	g	mark	confidence
 2sa.7:11	fix	your enemies,	16,17,18		0.80
 2sa.7:12	fix	it shall come to pass when your	1,2,6		0.80
 2sa.7:12	fix	you shall sleep	8		0.80
-2sa.7:12	fix	days shall have been fulfilled,	3,4,5,21		0.80
+2sa.7:12	fix	days shall have been fulfilled,	3,4,5		0.80
 2sa.7:12	fix	your fathers,	10,11,12		0.80
 2sa.7:12	fix	I will raise up your seed	14,15,16,17		0.80
 2sa.7:12	fix	that	-		0.80
-2sa.7:12	fix	even your own issue,	20,22,23,24,25		0.80
+2sa.7:12	fix	even your own issue,	20,21,22,23,24,25		0.80
 2sa.7:12	fix	his kingdom.	28,29,30		0.80
 2sa.7:13	fix	even for ever.	12,13,14,15		0.80
 2sa.7:13	fix	I will set up	8		0.80
@@ -339,6 +339,6 @@ ref	run	text	g	mark	confidence
 2sa.7:28	fix	good things concerning	17,21,22		0.80
 2sa.7:29	fix	you,	18,19		0.80
 2sa.7:29	fix	shall be blessed	28		0.80
-2sa.7:29	fix	the house of your servant	26,29,30,31,32		0.80
-2sa.7:29	fix	with your blessing so as	25,27,33		0.80
+2sa.7:29	fix	the house of your servant	29,30,31,32,33		0.80
+2sa.7:29	fix	with your blessing so as	25,26,27		0.80
 2sa.7:29	fix	to continue for ever.	34,35,36		0.80

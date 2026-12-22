@@ -302,7 +302,7 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
   // The same story's sweep of the aligner's pairs in Leviticus 8: 'him' of 'girded him' stood on the αὐτὸν of 'put on him' and the reverse; 'put it' of 8:15 took the αὐτοῦ of 'upon it.'; 'the' of 8:33 stood on τοῦ.
   it.each([
     [7, 'girded him', ['ἔζωσεν', 'αὐτοὺς']],
-    [7, 'put on him the ephod;', ['ἐπέθηκεν', 'ἐπ᾽', 'αὐτὸν', 'τὴν', 'ἐπωμίδα,', 'αὐτὸν', 'τῆς']],
+    [7, 'put on him the ephod;', ['ἐπέθηκεν', 'ἐπ᾽', 'αὐτὸν', 'τὴν', 'ἐπωμίδα,', 'αὐτὸν', 'τῆς', 'αὐτὸν', 'ἐν']],
     [15, 'put it', ['ἐπέθηκεν']],
     [15, 'it.', ['αὐτοῦ']],
     [33, 'of the', ['τῆς']],

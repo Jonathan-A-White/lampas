@@ -209,4 +209,5 @@ Psa.30:17	fix	servant:	6		0.80
 Psa.30:17	fix	Make	-		0.80
 Psa.30:21	fix	secret	3		0.80
 Psa.30:21	fix	presence	5		0.80
-Psa.30:23	fix	therefore	8,14,15		0.80
+Psa.30:23	fix	cast	7,8		0.80
+Psa.30:23	fix	therefore	14,15		0.80

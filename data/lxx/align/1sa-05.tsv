@@ -174,9 +174,9 @@ ref	run	text	g	mark	confidence
 1sa.5:9	fix	it came to pass	1		0.80
 1sa.5:9	fix	after it went about	2,3,4,5		0.80
 1sa.5:9	fix	to Geth,	-		0.80
-1sa.5:9	fix	comes upon	7		0.80
+1sa.5:9	fix	comes upon	6,7		0.80
 1sa.5:9	fix	the Gittites	35,36		0.80
-1sa.5:9	fix	small and great,	6,22,23,24		0.80
+1sa.5:9	fix	small and great,	22,23,24		0.80
 1sa.5:9	fix	to themselves	34		0.80
 1sa.5:10	fix	send away	1		0.80
 1sa.5:10	fix	Why have you⌃ brought back	21,22		0.80

@@ -237,7 +237,8 @@ Pro.6:21	fix	continually,	6,7		0.80
 Pro.6:22	fix	you walk,	2		0.80
 Pro.6:22	fix	with you;	6,7,14		0.80
 Pro.6:22	fix	talk with you	17,18		0.80
-Pro.6:22	fix	when you wake.	9,16		0.80
+Pro.6:22	fix	when	9		0.80
+Pro.6:22	fix	you wake.	16		0.80
 Pro.6:24	fix	to keep you continually	0,1,2		0.80
 Pro.6:25	fix	of beauty	3		0.80
 Pro.6:25	fix	be captivated with	10,11		0.80

@@ -148,7 +148,8 @@ Job.5:15	ok	mighty.	9		0.80
 Job.5:21	ok	afraid	8		0.80
 Job.5:24	ok	fail.	15		0.80
 Job.5:27	ok	reflect	10		0.80
-Job.5:2	fix	and	0,6		0.80
+Job.5:2	fix	For	0,1		0.80
+Job.5:2	fix	and	6		0.80
 Job.5:5	fix	be delivered out of calamities:	8,9,11		0.80
 Job.5:5	fix	utterly exhausted.	13		0.80
 Job.5:7	fix	seek the high places.	7,8,9		0.80

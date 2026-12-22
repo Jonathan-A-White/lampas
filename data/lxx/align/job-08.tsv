@@ -138,7 +138,8 @@ Job.8:11	fix	shall the flag grow	7		0.80
 Job.8:12	fix	When it is yet	0,1		0.80
 Job.8:16	fix	For it is moist	0,1,2		0.80
 Job.8:16	fix	his branch	8,9,10,11		0.80
-Job.8:16	fix	shall come forth out of	6,12		0.80
+Job.8:16	fix	shall come forth out of	12		0.80
+Job.8:16	fix	his dung-heap.	6,7		0.80
 Job.8:20	fix	the harmless man;	6,7		0.80
 Job.8:20	fix	any gift	8,10		0.80
 Job.8:20	fix	he will not receive	12,13		0.80
