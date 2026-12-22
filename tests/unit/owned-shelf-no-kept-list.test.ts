@@ -2,7 +2,7 @@
 // kept the owned-check narrows to it again. The Library kind page asks offeredEntries and Settings > Daily > Which devotional asks pickableDevotionals, both with ownedResources().
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/data/db';
-import { DEFAULT_DEVOTIONAL, DEVOTIONALS, MORNING_REPHIL_ID, pickableDevotionals } from '../../src/data/daily/devotionals';
+import { DEFAULT_DEVOTIONAL, DEVOTIONALS, pickableDevotionals } from '../../src/data/daily/devotionals';
 import { offeredEntries } from '../../src/data/owned';
 import { ownedResources, setState } from '../../src/data/repositories';
 import { entriesOf } from '../../src/resources/catalogue';
@@ -24,8 +24,8 @@ describe('no kept list, a shelf holding a devotional On', () => {
     await setState(first.id, 'on');
     const owned = await ownedResources();
     expect(offeredEntries(entriesOf('devotional'), owned).map((e) => e.resource)).toEqual([first.id]);
-    // the chosen one (DEFAULT_DEVOTIONAL) is always listed; the shelf's devotional beside it, Morning RePhil last
-    expect(pickableDevotionals(ticked, DEFAULT_DEVOTIONAL, owned).map((d) => d.id)).toEqual([...ticked.filter((id) => id === DEFAULT_DEVOTIONAL || id === first.id), MORNING_REPHIL_ID]);
+    // the chosen one (DEFAULT_DEVOTIONAL) is always listed; the shelf's devotional beside it
+    expect(pickableDevotionals(ticked, DEFAULT_DEVOTIONAL, owned).map((d) => d.id)).toEqual(ticked.filter((id) => id === DEFAULT_DEVOTIONAL || id === first.id));
   });
 
   it('a book not on the shelf is not offered', async () => {

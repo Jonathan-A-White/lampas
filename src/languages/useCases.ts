@@ -409,7 +409,6 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   reopen: 'reopening where he left it: the shell',
   'send-to-makers': 'a wish for the makers: the request flow',
   'devotionals-page': 'Devotional sources in Settings > Daily: each source On or Off, the one draw, the shell',
-  'rephil-youtube-history': 'Morning RePhil: marking watched episodes Seen from a YouTube history file in Settings > Daily, the shell',
   'sermons-settings': 'Sermons in Settings: the one list of sermon sources, each Off or On, the shell',
   settings: 'the Settings screen: the shell',
   'settings-details': 'a setting’s details show while it is on: the shell',

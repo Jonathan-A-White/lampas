@@ -208,7 +208,7 @@ describe('a derived value in a file of a directory', () => {
     const rows = readFileSync('src/settings/rows.ts', 'utf8');
     expect(rows).toContain('derivedOf(');
     expect(rows).not.toMatch(/no setting of its own/);
-    for (const name of ['DEPTH_KEY', 'LOGOS_RANDOM_KEY', 'LOGOS_REPHIL_KEY', 'OWNS_PREFIX']) expect(rows, name).not.toMatch(new RegExp(`if \\(key.*${name}`));
+    for (const name of ['DEPTH_KEY', 'LOGOS_RANDOM_KEY', 'OWNS_PREFIX']) expect(rows, name).not.toMatch(new RegExp(`if \\(key.*${name}`));
   });
 
   it('gives the real derived values from the real files: the higher dial, the pair of settings, Developer mode', async () => {

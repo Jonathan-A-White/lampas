@@ -47,10 +47,10 @@ describe('Study resources with Logos On', () => {
 
 describe('the Daily rows that exist only to open Logos', () => {
   const DAILY = ['dailyDevotional', 'devotional', 'devotionalDraw', 'todaysDevotional', 'request.devotional'];
-  // Morning RePhil is a web page, so the devotional switch and the picker stay while Logos is Off (mw-r9xo1pj.2); only the ask for another Logos devotional goes
+  // the devotional switch and the picker stay while Logos is Off (mw-r9xo1pj.2); only the ask for another Logos devotional goes
   const ONLY_LOGOS = ['request.devotional'];
 
-  it('are hidden while Logos is Off, the rest of Daily is not, and the devotional switch and picker stay for Morning RePhil', () => {
+  it('are hidden while Logos is Off, the rest of Daily is not, and the devotional switch and picker stay', () => {
     const off = keysOf({ 'resource.logos': 'off', devotional: 'random' });
     for (const key of ONLY_LOGOS) expect(off).not.toContain(key);
     expect(off).toEqual(expect.arrayContaining(['dailyReview', 'dailyMemorize', 'dailyPlan', 'dailyPsalms', 'dailyTicks', 'dailyDevotional', 'devotional']));
@@ -71,24 +71,9 @@ describe('the Daily rows that exist only to open Logos', () => {
     const on = await read('on', 'random');
     expect(drawn(on)).toEqual(expect.arrayContaining(['devotionalDraw', 'todaysDevotional']));
     // a picked devotional hides them with Logos On
-    const picked = await read('on', 'rephil:morning');
+    const picked = await read('on', 'LLS:20.10.1');
     expect(drawn(picked)).not.toContain('devotionalDraw');
     expect(drawn(picked)).not.toContain('todaysDevotional');
-  });
-
-  it('hides When all Morning RePhil are seen with Logos Off, whichever devotional is chosen: Today shows no backup then (mw-r9xo1pj.11)', async () => {
-    const read = async (logos: 'on' | 'off', devotional: string): Promise<Record<string, string>> => {
-      await db.settings.bulkPut([{ key: 'resource.logos', value: logos }, { key: 'devotional', value: devotional }]);
-      return { ...(await readValues()), languages: 'both', greekInterest: '5', hebrewInterest: '5', depth: '5' };
-    };
-    const drawn = (values: Record<string, string>) => visibleRows(values, '').map((r) => r.key);
-    expect(drawn(await read('off', 'rephil:morning'))).not.toContain('morningRephilBackup');
-    expect(drawn(await read('off', 'random'))).not.toContain('morningRephilBackup');
-    // Logos On: drawn while Random or Morning RePhil is chosen, as before
-    expect(drawn(await read('on', 'rephil:morning'))).toContain('morningRephilBackup');
-    expect(drawn(await read('on', 'random'))).toContain('morningRephilBackup');
-    // the order row is a Morning RePhil row with no Logos in it: it stays
-    expect(drawn(await read('off', 'rephil:morning'))).toContain('morningRephilOrder');
   });
 
   it('are drawn while Logos is On', () => {

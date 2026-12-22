@@ -78,7 +78,7 @@ export function RowName({ row }: { row: SettingsRow }) {
 
 /** The chips of a weave or New words row (src/ui/Chips.tsx), on one line while they fit (at the phone's largest text they wrap to the next), each tap written to the
  * setting; `name` is the setting's label in the registry. `size` 'header' is the smaller chip of a screen's header (the paradigm table's How much of a table). */
-export function ChipRow({ name, current, options, settingKey, size }: { name: string; current: string; options: readonly (readonly [string, string])[]; settingKey: 'weave' | 'weaveGrammar' | 'weaveOrder' | 'pickerGrammar' | 'paradigmExtent' | 'grammarMove' | 'newWordsADay' | 'talk' | 'send' | 'handwritingDrills' | 'readingMode' | 'chapterButtons' | 'verseNumbers' | 'bookOrder' | 'variants' | 'variantWitnesses' | 'rp2026English' | 'copyReference' | 'copyNumbers' | 'copyLink' | 'handsFreePause' | 'handsFreeMic' | 'morningRephilOrder'; size?: 'row' | 'header' }) {
+export function ChipRow({ name, current, options, settingKey, size }: { name: string; current: string; options: readonly (readonly [string, string])[]; settingKey: 'weave' | 'weaveGrammar' | 'weaveOrder' | 'pickerGrammar' | 'paradigmExtent' | 'grammarMove' | 'newWordsADay' | 'talk' | 'send' | 'handwritingDrills' | 'readingMode' | 'chapterButtons' | 'verseNumbers' | 'bookOrder' | 'variants' | 'variantWitnesses' | 'rp2026English' | 'copyReference' | 'copyNumbers' | 'copyLink' | 'handsFreePause' | 'handsFreeMic'; size?: 'row' | 'header' }) {
   return <Chips name={name} current={current} options={options} onChoose={(value) => void writeSetting(settingKey, value)} size={size} />;
 }
 
@@ -87,7 +87,7 @@ export const PICKER = 'mt-1 min-h-12 w-full rounded-lg border border-line bg-sur
 export const ON_COLOUR = 'bg-accent text-accent-fg';
 
 /** An On | Off choice of a talkable setting. `onChoose` takes the choice in place of the plain write, for a setting that says its change aloud (Hands-free, src/handsFree/switch.ts). */
-export function OnOff({ name, current, settingKey, onChoose }: { name: string; current: 'on' | 'off'; onChoose?: (value: 'on' | 'off') => void; settingKey: `slot.${string}.on` | 'handsFree' | 'sectionHeadings' | 'tips' | 'readTutor' | 'immersiveReader' | 'immersiveHint' | 'readLessons' | 'readingPlan' | 'dailyReview' | 'dailyMemorize' | 'dailyPlan' | 'dailyPsalms' | 'dailyDevotional' | 'devotionalLogos' | 'devotionalRephil' | 'dailyTicks' | 'greekKeyboard' | 'hebrewKeyboard' | 'pronunciationSeparate' | 'ipaLesson' | 'variantLessonsOffer' | 'septuagint' | 'septuagintGaps' | `maps.${string}` | `themes.${string}` | `sermons.${string}` }) {
+export function OnOff({ name, current, settingKey, onChoose }: { name: string; current: 'on' | 'off'; onChoose?: (value: 'on' | 'off') => void; settingKey: `slot.${string}.on` | 'handsFree' | 'sectionHeadings' | 'tips' | 'readTutor' | 'immersiveReader' | 'immersiveHint' | 'readLessons' | 'readingPlan' | 'dailyReview' | 'dailyMemorize' | 'dailyPlan' | 'dailyPsalms' | 'dailyDevotional' | 'devotionalLogos' | 'dailyTicks' | 'greekKeyboard' | 'hebrewKeyboard' | 'pronunciationSeparate' | 'ipaLesson' | 'variantLessonsOffer' | 'septuagint' | 'septuagintGaps' | `maps.${string}` | `themes.${string}` | `sermons.${string}` }) {
   return (
     <div role="group" aria-label={name} className="inline-flex rounded-xl border border-line p-0.5">
       {(['on', 'off'] as const).map((value) => (

@@ -3,8 +3,7 @@
 // is a later story (mw-1fwagb.5); these are the settings it reads.
 import { readKeptSlots } from '../../data/daily/dailyStore';
 import type { DevotionalSlots, SlotSettings } from '../../data/daily/devotionals';
-import { ALL_TICKED, DEFAULT_BACKUP, DEFAULT_DEVOTIONAL, DEVOTIONALS, MORNING_REPHIL, MORNING_REPHIL_ID, NONE_TICKED, RANDOM, tickedDevotionals, tickedText } from '../../data/daily/devotionals';
-import { DEFAULT_ORDER, type EpisodeOrder } from '../../data/daily/morningRephil';
+import { ALL_TICKED, DEFAULT_DEVOTIONAL, DEVOTIONALS, NONE_TICKED, RANDOM, tickedDevotionals, tickedText } from '../../data/daily/devotionals';
 import { devotionalDraw, setDevotionalDraw } from '../../data/repositories/library';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { defineSetting, type Allowed, type Dependency, type SectionId } from '../define';
@@ -61,7 +60,7 @@ export const dailyDevotionalSetting = piece(
   'dailyDevotional',
   'Morning devotional',
   'Today holds one.',
-  'Whether Today holds a devotional: a Logos book, or Morning RePhil.',
+  'Whether Today holds a devotional, a book of your Logos library.',
 );
 
 export const devotionalSetting = defineSetting<string>({
@@ -71,13 +70,13 @@ export const devotionalSetting = defineSetting<string>({
   default: DEFAULT_DEVOTIONAL,
   allowed: {
     kind: 'choice',
-    values: [{ value: RANDOM, label: 'Random' }, ...DEVOTIONALS.map((d) => ({ value: d.id, label: d.title })), { value: MORNING_REPHIL_ID, label: MORNING_REPHIL.title }],
+    values: [{ value: RANDOM, label: 'Random' }, ...DEVOTIONALS.map((d) => ({ value: d.id, label: d.title }))],
   },
   section: 'daily',
   label: 'Which devotional',
   hint: 'The one Today shows, or Random.',
   dependsOn: { key: 'dailyDevotional', shown: (value) => value === 'on' },
-  help: `The devotional Today shows, one of the ${DEVOTIONALS.length} in your Logos library or Morning RePhil; Morning and Evening (${DEFAULT_DEVOTIONAL}) to start.`,
+  help: `The devotional Today shows, one of the ${DEVOTIONALS.length} in your Logos library; Morning and Evening (${DEFAULT_DEVOTIONAL}) to start.`,
 });
 
 /** The key of the dependency the Logos draw hangs from (its value is derived below, row.ts derivedValue): 'on' while Which devotional is Random and the Logos switch is On, since a Logos draw does nothing with Logos Off. */
@@ -87,23 +86,6 @@ export const logosRandom: Dependency = { key: LOGOS_RANDOM_KEY, shown: (value) =
 export const logosRandomValue = derivedValue(LOGOS_RANDOM_KEY, async (_key, setting) => {
   const [morning, which, logos, source] = await Promise.all([setting('dailyDevotional'), setting('devotional'), setting('resource.logos'), setting('devotionalLogos')]);
   return morning !== 'off' && which === RANDOM && logos === 'on' && source !== 'off' ? 'on' : 'off';
-});
-
-/** The key of the dependency the Morning RePhil backup hangs from (its value is derived below, row.ts derivedValue): 'on' while Which devotional is Random or Morning RePhil and the Logos switch is On, since with Logos Off Today shows no backup (mw-r9xo1pj.11). */
-export const LOGOS_REPHIL_KEY = 'devotional.logosRephil';
-export const logosRephil: Dependency = { key: LOGOS_REPHIL_KEY, shown: (value) => value === 'on' };
-/** Its value: On while Morning is On, Which devotional is Random or Morning RePhil and the Logos switch is On. */
-export const logosRephilValue = derivedValue(LOGOS_REPHIL_KEY, async (_key, setting) => {
-  const [morning, which, logos] = await Promise.all([setting('dailyDevotional'), setting('devotional'), setting('resource.logos')]);
-  return morning !== 'off' && (which === RANDOM || which === MORNING_REPHIL_ID) && logos === 'on' ? 'on' : 'off';
-});
-
-/** The key of the dependency Morning RePhil order hangs from (derived below): 'on' while Morning is On and Which devotional is Random or Morning RePhil. */
-export const MORNING_ORDER_KEY = 'devotional.order';
-export const morningOrder: Dependency = { key: MORNING_ORDER_KEY, shown: (value) => value === 'on' };
-export const morningOrderValue = derivedValue(MORNING_ORDER_KEY, async (_key, setting) => {
-  const [morning, which] = await Promise.all([setting('dailyDevotional'), setting('devotional')]);
-  return morning !== 'off' && (which === RANDOM || which === MORNING_REPHIL_ID) ? 'on' : 'off';
 });
 
 export const devotionalDrawSetting = defineSetting<string>({
@@ -138,55 +120,8 @@ export const devotionalLogosSetting = defineSetting<DailySwitch>({
   section: 'devotionalSources',
   label: 'Logos devotionals',
   hint: 'Those in Logos.',
-  help: 'Whether Which devotional lists, and Random and Another draw, the devotionals that are On in Your Logos library. Off: none of them is listed or drawn, and Morning RePhil still is. It shows only while Logos is On; with Logos Off none is drawn.',
+  help: 'Whether Which devotional lists, and Random and Another draw, the devotionals that are On in Your Logos library. Off: none of them is listed or drawn. It shows only while Logos is On; with Logos Off none is drawn.',
   dependsOn: { key: 'resource.logos', shown: (value) => value === 'on' },
-});
-
-export const devotionalRephilSetting = defineSetting<DailySwitch>({
-  order: 370,
-  slot: 670,
-  key: 'devotionalRephil',
-  default: 'on',
-  allowed: ON_OFF,
-  section: 'devotionalSources',
-  label: 'Brookfield First',
-  hint: 'Morning RePhil.',
-  help: "Whether Which devotional lists, and Random and Another draw, Morning RePhil, the Brookfield First church's devotional (an episode he has not heard, from its web page). Off: it is not listed or drawn.",
-});
-
-export const morningRephilOrderSetting = defineSetting<EpisodeOrder>({
-  order: 330,
-  slot: 680,
-  key: 'morningRephilOrder',
-  default: DEFAULT_ORDER,
-  allowed: {
-    kind: 'choice',
-    values: [
-      { value: 'oldest', label: 'Oldest first' },
-      { value: 'newest', label: 'Newest first' },
-    ],
-  },
-  section: 'daily',
-  label: 'Morning RePhil order',
-  hint: 'Oldest or newest episode first.',
-  help: 'Next Morning RePhil episode: the oldest not yet played, or the newest.',
-  dependsOn: morningOrder,
-});
-
-export const morningRephilBackupSetting = defineSetting<string>({
-  order: 340,
-  slot: 690,
-  key: 'morningRephilBackup',
-  default: DEFAULT_BACKUP,
-  allowed: {
-    kind: 'choice',
-    values: DEVOTIONALS.map((d) => ({ value: d.id, label: d.title })),
-  },
-  section: 'daily',
-  label: 'When all Morning RePhil are seen',
-  hint: 'Today shows it instead.',
-  help: `The Logos devotional Today shows once you have seen every Morning RePhil episode, until a new one is posted; Morning and Evening (${DEFAULT_BACKUP}) to start. It shows only while Logos is On: with Logos Off Today says you have heard every episode and none is shown instead.`,
-  dependsOn: logosRephil,
 });
 
 export const dailyTicksSetting = piece(
@@ -219,20 +154,14 @@ export const todaysDevotionalSetting: {
   label: "Today's devotional",
   hint: "Today only.",
   help: `The devotional Today shows for the rest of today, while Which devotional is Random: "${ANOTHER}" draws a different one for today (the Another button on Today does the same), and a devotional's Logos resource id shows that one today. It shows only while Which devotional is Random and Logos is On.`,
-  allowed: { kind: 'choice', values: [{ value: ANOTHER, label: 'Another' }, ...DEVOTIONALS.map((d) => ({ value: d.id, label: d.title })), { value: MORNING_REPHIL_ID, label: MORNING_REPHIL.title }] },
+  allowed: { kind: 'choice', values: [{ value: ANOTHER, label: 'Another' }, ...DEVOTIONALS.map((d) => ({ value: d.id, label: d.title }))] },
   dependsOn: logosRandom,
 };
 
 /** THE reader of the Morning slot: today's single devotional as a slot. */
 export async function getMorningSlot(): Promise<SlotSettings> {
-  const [on, choice, draw, order, backup] = await Promise.all([
-    getSetting(dailyDevotionalSetting),
-    getSetting(devotionalSetting),
-    getSetting(devotionalDrawSetting),
-    getSetting(morningRephilOrderSetting),
-    getSetting(morningRephilBackupSetting),
-  ]);
-  return { on: on === 'on', choice, draw, order, backup };
+  const [on, choice, draw] = await Promise.all([getSetting(dailyDevotionalSetting), getSetting(devotionalSetting), getSetting(devotionalDrawSetting)]);
+  return { on: on === 'on', choice, draw };
 }
 
 /** The Morning slot, live; undefined until it has been read. */

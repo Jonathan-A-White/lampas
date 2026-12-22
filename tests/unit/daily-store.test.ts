@@ -7,11 +7,8 @@ import {
   KEPT_DAYS,
   getDay,
   getExplained,
-  getHeard,
   localDate,
-  markManySeen,
   markOpened,
-  pinEpisode,
   noteExplained,
   noteDailyChange,
   pickAnotherDevotional,
@@ -115,8 +112,8 @@ describe('the explanation of what Today could hold', () => {
     expect(await getExplained()).toBe('done');
   });
 
-  it('names the thirteen Daily rows', () => {
-    expect([...DAILY_KEYS].sort()).toEqual(['dailyDevotional', 'dailyMemorize', 'dailyPlan', 'dailyPsalms', 'dailyReview', 'dailyTicks', 'devotional', 'devotionalDraw', 'devotionalLogos', 'devotionalRephil', 'morningRephilBackup', 'morningRephilOrder', 'todaysDevotional']);
+  it('names the ten Daily rows', () => {
+    expect([...DAILY_KEYS].sort()).toEqual(['dailyDevotional', 'dailyMemorize', 'dailyPlan', 'dailyPsalms', 'dailyReview', 'dailyTicks', 'devotional', 'devotionalDraw', 'devotionalLogos', 'todaysDevotional']);
   });
 });
 
@@ -140,18 +137,10 @@ describe('the devotional drawn again for a day', () => {
   });
 });
 
-describe('markManySeen (the YouTube history import, mw-r9xo1pj.3)', () => {
-  it('keeps each id once, returns only the ones that were not seen, and lets go a day episode it marks', async () => {
-    await pinEpisode('2026-11-18', 'b');
-    expect(await markManySeen('2026-11-18', ['a', 'b', 'a'])).toEqual(['a', 'b']);
-    expect(await markManySeen('2026-11-18', ['b', 'c'])).toEqual(['c']);
-    expect([...(await getHeard())].sort()).toEqual(['a', 'b', 'c']);
-    expect((await getDay('2026-11-18')).rephil).toBeUndefined();
-  });
-
-  it('leaves the day alone when nothing is new', async () => {
-    await pinEpisode('2026-11-18', 'z');
-    expect(await markManySeen('2026-11-18', [])).toEqual([]);
-    expect((await getDay('2026-11-18')).rephil).toBe('z');
+describe('a day kept before this version (mw-qtu3zvz.317)', () => {
+  it('reads without the episode an older version kept for Morning, Midday and Evening, and keeps the devotional and the ticks', async () => {
+    const old = { ticked: ['devotional'], opened: [], devotional: 'LLS:20.10.2', ['re' + 'phil']: 'abc', slots: { midday: { devotional: 'LLS:20.10.1', ['re' + 'phil']: 'def' }, evening: { ['re' + 'phil']: 'ghi' } } };
+    await db.settings.put({ key: 'dailyDone', value: JSON.stringify({ '2026-11-18': old }) });
+    expect(await getDay('2026-11-18')).toEqual({ ticked: ['devotional'], opened: [], devotional: 'LLS:20.10.2', slots: { midday: { devotional: 'LLS:20.10.1' } } });
   });
 });
