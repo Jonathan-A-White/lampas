@@ -406,8 +406,8 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     [15, 12, 'a trance', ['ἔκστασις']],
     [15, 12, 'fell upon', ['ἐπέπεσεν']],
     [17, 7, 'I will establish', ['στήσω']],
-    [17, 7, 'my covenant', ['διαθήκην', 'μου', 'ἐμοῦ']],
-    [17, 7, 'between', ['ἀνὰ', 'μέσον', 'ἀνὰ', 'μέσον']],
+    [17, 7, 'my covenant', ['διαθήκην', 'μου']],
+    [17, 7, 'between', ['ἀνὰ', 'μέσον', 'ἐμοῦ', 'ἀνὰ', 'μέσον']],
     [18, 28, 'the whole', ['πᾶσαν', 'τὴν']],
     [18, 28, 'because of the five lacking?', ['ἕνεκεν', 'τῶν', 'πέντε']],
     [20, 3, 'has lived with', ['ἐστιν', 'συνῳκηκυῖα']],
@@ -836,7 +836,8 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     };
     expect(greek(40, 1, 'it came to pass')).toEqual(['Ἐγένετο']);
     expect(greek(40, 1, 'these things,')).toEqual(['τὰ', 'ῥήματα', 'ταῦτα']);
-    expect(greek(40, 1, 'trespassed against their')).toEqual(['ἥμαρτεν', 'αὐτῶν']);
+    expect(greek(40, 1, 'trespassed against')).toEqual(['ἥμαρτεν']);
+    expect(greek(40, 1, 'their lord')).toEqual(['κυρίῳ', 'αὐτῶν']);
     expect(greek(40, 1, 'chief cupbearer')).toEqual(['ἀρχιοινοχόος']);
     expect(greek(40, 8, 'it.')).toEqual(['αὐτὸ']);
     expect(greek(40, 8, 'them,')).toEqual(['αὐτοῖς']);
@@ -1114,7 +1115,8 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     expect(greek(49, 22, 'my youngest son,')).toEqual(['υἱός', 'μου', 'νεώτατος·']);
     expect(greek(49, 23, 'men taking evil counsel')).toEqual(['διαβουλευόμενοι']);
     expect(greek(49, 23, 'pressed hard upon him.')).toEqual(['ἐνεῖχον', 'αὐτῷ']);
-    expect(greek(49, 24, 'But their bow and arrows')).toEqual(['καὶ', 'τὰ', 'τόξα', 'αὐτῶν,']);
+    expect(greek(49, 24, 'But')).toEqual(['καὶ']);
+    expect(greek(49, 24, 'their bow and arrows')).toEqual(['τὰ', 'τόξα', 'αὐτῶν,']);
     expect(greek(49, 24, 'the sinews of their arms')).toEqual(['τὰ', 'νεῦρα', 'βραχιόνων', 'χειρὸς', 'αὐτῶν,']);
     expect(greek(49, 24, 'were slackened')).toEqual(['ἐξελύθη']);
     expect(greek(49, 24, 'is he that strengthened')).toEqual(['ὁ', 'κατισχύσας']);
