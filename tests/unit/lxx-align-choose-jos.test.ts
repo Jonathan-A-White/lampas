@@ -182,6 +182,34 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     expect(verse.e[spear].g).toEqual([]);
   });
 
+  // Story mw-u2w5klk.349.319: in Joshua 4:7 'when it passed it' the aligner put the first 'it' on οὗτοι (@27), the 'these' of 'these stones'; διέβαινεν has no subject word, and οὗτοι belongs to 'these'.
+  it("Joshua 4:7: the first 'it' of 'when it passed it' renders no Greek word; οὗτοι (27) goes with 'these' of 'these stones'", () => {
+    const verse = withModel.get(4)!.verses.find((v) => v.n === 7)!;
+    const greekOf = (c: { g: number[] }): string[] => c.g.map((g) => verse.g[g].t.replace(/[.,;·:]+$/, ''));
+    const when = verse.e.findIndex((c) => c.t === 'when');
+    // the ship joins the Greekless 'it' to the verb after it ('it passed', as 'he looked up' of 5:13): the chunk holds διέβαινεν (21) and no οὗτοι
+    const it = verse.e[when + 1];
+    expect(it.t).toMatch(/^it\b/);
+    expect(greekOf(it)).toEqual(['διέβαινεν']);
+    const these = verse.e.find((c) => c.t === 'these')!;
+    expect(these).toBeDefined();
+    expect(greekOf(these)).toContain('οὗτοι');
+    expect(verse.g[27].t).toBe('οὗτοι');
+    expect(verse.e[verse.g[27].e!]).toBe(these);
+  });
+
+  // The sweep of mw-u2w5klk.349.319: the same fault, a subject pronoun on the demonstrative of the noun phrase after it, in 4:20 ('these stones which he took' on τούτους) and 5:7 ('in their place he raised' on τούτων).
+  it("Joshua 4:20 and 5:7: the 'he' of 'which he took' and 'he raised' renders no demonstrative; τούτους goes with 'these', τούτων with 'in their place'", () => {
+    const v4 = withModel.get(4)!.verses.find((v) => v.n === 20)!;
+    const these = v4.e.find((c) => c.t === 'these')!;
+    expect(these.g.map((g) => v4.g[g].t)).toContain('τούτους');
+    expect(v4.e.filter((c) => /^he\b/.test(c.t)).flatMap((c) => c.g.map((g) => v4.g[g].t))).toEqual(['ἔλαβεν']); // 'he took', joined to its verb
+    const v5 = withModel.get(5)!.verses.find((v) => v.n === 7)!;
+    const place = v5.e.find((c) => c.t === 'in their place')!;
+    expect(place.g.map((g) => v5.g[g].t)).toContain('τούτων');
+    expect(v5.e.filter((c) => /^he\b/.test(c.t)).flatMap((c) => c.g.map((g) => v5.g[g].t))).not.toContain('τούτων');
+  });
+
   // Story mw-u2w5klk.349.214 (folds .215, .216): Joshua 1 to 8, 13 and 16 were passed before suspect pairs were read (mw-u2w5klk.349.74), so 8:18 'spear' on γαίσῳ, 7:24 'his' on αὐτοῦ @37 and 10:33 'his' on αὐτοῦ @18 stood in the listing with no answer.
   // Story mw-u2w5klk.349.269: chapter 2 stood with 44 of its 50 suspect pairs unanswered (its file was written with the model pass and read only for 2:8 'them'), so it is read here too.
   // Story mw-u2w5klk.349.276: chapter 16 stood with its 18 suspect pairs unanswered (its file was written with the model pass and never read for them), so it is read here too.
