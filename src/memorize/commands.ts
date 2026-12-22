@@ -3,7 +3,7 @@
 // his verse lists; each answers {said} in the words the screen shows and the tutor reads back, {skipped} for the references it could not memorize, and {undo} when it changed something the
 // tutor's talk can put back. A command that cannot do what it was asked throws, and the registry says why. An Old Testament verse is memorized like a New Testament one, in the languages its own dial allows: English, Hebrew, the Weave (mw-gdcyf98.15, docs/layout/memorize.md).
 import { getInterestLevels } from '../data/repositories/greekInterest';
-import { memorize, memorizedRowOf, restoreVerseRows, unmemorize, verseRowsOf } from '../data/repositories/memorize';
+import { memorize, memorizeMany, memorizedRowOf, restoreVerseRows, unmemorize, unmemorizeMany, verseRowsOf } from '../data/repositories/memorize';
 import { getVerseList, sendVerseListRef, setVerseListRefs } from '../data/repositories/verseLists';
 import { listedOf } from '../lists/canonical';
 import { openMemorizeSession } from '../nav/route';
@@ -93,7 +93,7 @@ export async function memorizeList({ listId }: { listId: number }): Promise<Comm
   const list = await getVerseList(listId);
   if (!list) return { said: 'This list is not here any more' };
   const refs = memorizable(list.refs);
-  await Promise.all(refs.map((ref) => memorize(ref, ['en'])));
+  await memorizeMany(refs, ['en']);
   return { said: refs.length === 0 ? 'Nothing here to memorize' : `Memorizing ${refs.length} ${refs.length === 1 ? 'reference' : 'references'} in English` };
 }
 
@@ -102,6 +102,6 @@ export async function unmemorizeList({ listId }: { listId: number }): Promise<Co
   const list = await getVerseList(listId);
   if (!list) return { said: 'This list is not here any more' };
   const refs = memorizable(list.refs);
-  await Promise.all(refs.map((ref) => unmemorize(ref)));
+  await unmemorizeMany(refs);
   return { said: refs.length === 0 ? 'Nothing here was memorized' : `Stopped memorizing ${refs.length} ${refs.length === 1 ? 'reference' : 'references'}` };
 }
