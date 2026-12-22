@@ -54,8 +54,8 @@ Morpheus mapping: 12.
 | Ezekiel 45 | 25 | 644 | 514 | 79.8% | 51.7% | — |
 | Ezekiel 46 | 24 | 659 | 479 | 72.7% | 42.9% | — |
 | Ezekiel 47 | 23 | 599 | 437 | 73.0% | 46.2% | — |
-| Ezekiel 48 | 35 | 825 | 667 | 80.8% | 53.0% | — |
+| Ezekiel 48 | 35 | 825 | 668 | 81.0% | 53.1% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ezekiel | 1,273 | 29,364 | 22,988 | 78.3% | 53.2% | 915 (3.1%) |
+| Ezekiel | 1,273 | 29,364 | 22,989 | 78.3% | 53.2% | 915 (3.1%) |
