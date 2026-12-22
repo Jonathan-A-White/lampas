@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.700
+_2026-12-22_
+- Fixed: on a slow phone the Greek Old Testament chapter could turn back into the Hebrew a moment after he opened it.
+
 ## 0.7.699
 _2026-12-22_
 - Fixed: Tapping 'the spies' in Joshua 2:8 and 'they said' in Joshua 2:24 now opens the one Greek word you tapped, not two.
