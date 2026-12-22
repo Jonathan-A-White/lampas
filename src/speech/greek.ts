@@ -307,7 +307,8 @@ export function whenVoiceSettled(then: () => void): () => void {
     if (over || beside !== null) return;
     offs.forEach((off) => off());
     offs.length = 0;
-    const left = SPEECH_TAIL_MS - (Date.now() - quietAt);
+    // never longer than the tail itself: a clock set back since the voice went quiet (auto time, a time zone) must not hold the microphone until it catches up
+    const left = Math.min(SPEECH_TAIL_MS, SPEECH_TAIL_MS - (Date.now() - quietAt));
     if (left <= 0) {
       over = true;
       then();
