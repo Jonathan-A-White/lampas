@@ -124,8 +124,8 @@ describe('the microphone opens only after the voice has had time to leave the ph
 });
 
 describe('a clock set back after a voice or a microphone went quiet does not hold the next microphone for as long as the step', () => {
-  /** Sets Date.now a minute back (auto time corrected, a time zone changed) and returns how long, in real time, `wait` takes to call its callback; null if it has not within `within` ms. */
-  const settledAfterClockBack = async (wait: (then: () => void) => () => void, within: number): Promise<number | null> => {
+  /** Sets Date.now a minute back (auto time corrected, a time zone changed) and returns how long, in real time, `wait` takes to call its callback (the test fails when it never does). */
+  const settledAfterClockBack = async (wait: (then: () => void) => () => void): Promise<number> => {
     const back = vi.spyOn(Date, 'now');
     back.mockReturnValue(Date.now() - 60_000);
     try {
@@ -134,9 +134,12 @@ describe('a clock set back after a voice or a microphone went quiet does not hol
       const give = wait(() => {
         calledAt = performance.now();
       });
-      await waitFor(() => expect(calledAt).not.toBeNull(), { timeout: within }).catch(() => undefined); // not called within the window: reported as null
-      give();
-      return calledAt === null ? null : calledAt - startedAt;
+      try {
+        await waitFor(() => expect(calledAt).not.toBeNull(), { timeout }); // the whole wait: how long it took is what is read, below
+      } finally {
+        give();
+      }
+      return (calledAt ?? Number.POSITIVE_INFINITY) - startedAt;
     } finally {
       back.mockRestore();
     }
@@ -146,8 +149,7 @@ describe('a clock set back after a voice or a microphone went quiet does not hol
     expect(speakText('He speaks.', 'clock-back')).toBe(true);
     await waitFor(() => expect(synth.speaking).toBe(true), { timeout });
     act(() => synth.finishAll());
-    const took = await settledAfterClockBack(whenVoiceSettled, SPEECH_TAIL_MS + 200);
-    expect(took).not.toBeNull();
+    const took = await settledAfterClockBack(whenVoiceSettled);
     expect(took).toBeLessThan(SPEECH_TAIL_MS + 200);
   });
 
@@ -157,8 +159,7 @@ describe('a clock set back after a voice or a microphone went quiet does not hol
     await waitFor(() => expect(wakeFake.listening).toBe(true), { timeout });
     await setSetting(handsFreeSetting, 'off');
     await waitFor(() => expect(wakeFake.listening).toBe(false), { timeout });
-    const took = await settledAfterClockBack(whenMicClosed, MIC_SETTLE_MS + 200);
-    expect(took).not.toBeNull();
+    const took = await settledAfterClockBack(whenMicClosed);
     expect(took).toBeLessThan(MIC_SETTLE_MS + 200);
   });
 });
