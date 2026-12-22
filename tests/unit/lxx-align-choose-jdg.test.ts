@@ -3,17 +3,22 @@
 // (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under docs/lxx-align) are in tests/unit/lxx-align-choose.test.ts; here what the pass promised for Judges (the Governor's report of 2026-11-20: tapping a word in Judges 1 sometimes opened the Verse view):
 // it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word; and no English content word sits where a tap opens the Verse view but those the sidecar names.
 // When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
 import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
-import { ALIGN_CHOICES_DIR, alignChoicesName, readModelRows } from '../../scripts/lxx/align-choose';
+import { ALIGN_CHOICES_DIR, alignChoicesName, answerOf, readModelRows } from '../../scripts/lxx/align-choose';
+import { suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
+import { OLD_TESTAMENT } from '../../scripts/lxx/report';
+import { runShip } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
+const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
 const MODELLED = alignFileChapters('jdg');
 const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 
@@ -131,5 +136,32 @@ describe.skipIf(!real.run)('Judges with the model pass', () => {
     const chunk = verse.e.find((c) => /it came to pass/.test(c.t));
     expect(chunk).toBeDefined();
     expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(['ἐγένετο']);
+  });
+
+  // Story mw-u2w5klk.349.296: Judges 1 to 4 were passed before suspect pairs were read (mw-u2w5klk.349.74), so 158 of them (51, 24, 53 and 30 a chapter) stood in the listing with no answer.
+  // Every suspect pair of the aligner in a chapter of the pass has an `ok` row (the pair is right) or a `fix` row (it was wrong, and the row gives the right Greek) in the chapter's file.
+  describe('the suspect pairs of the aligner in Judges 1 to 4', () => {
+    const open = new Map<number, string[]>();
+    const count = new Map<number, number>();
+    let runsDir = '';
+    beforeAll(async () => {
+      runsDir = mkdtempSync(join(tmpdir(), 'lampas-lxx-jdg-runs-'));
+      await runShip(['--out', runsDir], { ...sources, alignDir: '', runsOnly: true, books: OLD_TESTAMENT.filter(([code]) => code === 'Jdg'), log: () => undefined });
+      const lexicon = JSON.parse(readFileSync(join(runsDir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
+      for (const n of MODELLED) {
+        const suspects = suspectPairs(JSON.parse(readFileSync(join(runsDir, 'jdg', `${n}.json`), 'utf8')) as Chapter, lexicon);
+        const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('jdg', n)), 'utf8'));
+        count.set(n, suspects.length);
+        open.set(n, suspects.filter((x) => answerOf(x, rows) === undefined).map((x) => `${x.ref} @${x.g} ${x.text}`));
+      }
+    }, 10 * HOOK_TIMEOUT_MS);
+    afterAll(() => rmSync(runsDir, { recursive: true, force: true }), HOOK_TIMEOUT_MS);
+
+    it('has an `ok` row or a `fix` row in the chapter\'s file for every suspect pair of Judges 1 to 4', () => {
+      for (const n of MODELLED) {
+        expect(count.get(n), `Jdg ${n} has suspect pairs`).toBeGreaterThan(0);
+        expect(open.get(n), `Jdg ${n} unanswered`).toEqual([]);
+      }
+    });
   });
 });
