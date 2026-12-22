@@ -8,7 +8,7 @@ Morpheus mapping: 12.
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 Chronicles 1 | 54 | 408 | 344 | 84.3% | 70.3% | — |
-| 1 Chronicles 2 | 55 | 717 | 616 | 85.9% | 69.9% | — |
+| 1 Chronicles 2 | 55 | 717 | 615 | 85.8% | 69.9% | — |
 | 1 Chronicles 3 | 24 | 281 | 271 | 96.4% | 71.5% | — |
 | 1 Chronicles 4 | 43 | 678 | 557 | 82.2% | 62.7% | — |
 | 1 Chronicles 5 | 26 | 494 | 416 | 84.2% | 59.1% | — |
@@ -38,4 +38,4 @@ Morpheus mapping: 12.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 Chronicles | 899 | 15,313 | 12,269 | 80.1% | 55.4% | — |
+| 1 Chronicles | 899 | 15,313 | 12,268 | 80.1% | 55.4% | — |

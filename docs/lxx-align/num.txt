@@ -41,9 +41,9 @@ Morpheus mapping: 12.
 | Numbers 32 | 42 | 855 | 668 | 78.1% | 54.4% | — |
 | Numbers 33 | 56 | 784 | 701 | 89.4% | 60.8% | — |
 | Numbers 34 | 29 | 432 | 344 | 79.6% | 53.5% | — |
-| Numbers 35 | 34 | 730 | 534 | 73.2% | 45.9% | — |
+| Numbers 35 | 34 | 730 | 533 | 73.0% | 45.9% | — |
 | Numbers 36 | 13 | 318 | 246 | 77.4% | 52.5% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Numbers | 1,288 | 24,973 | 20,353 | 81.5% | 54.3% | 664 (2.7%) |
+| Numbers | 1,288 | 24,973 | 20,352 | 81.5% | 54.3% | 664 (2.7%) |
