@@ -218,10 +218,12 @@ describe.skipIf(!real.run)('Deuteronomy with the model pass', () => {
     [25, 'in anguish', ['ὠδῖνες']],
     [25, 'before', ['ἀπὸ', 'προσώπου']],
   ];
+  // the chunk whose English reads so and that holds the first of the Greek words ('children' stands twice in 2:19); the Greek compared without its punctuation
   it.each(READ_278)('Deuteronomy 2:%i: the chunk "%s" renders exactly %j', (v, english, greek) => {
     const verse = withModel.get(2)!.verses.find((x) => x.n === v)!;
-    const chunk = verse.e.find((c) => c.t === english);
+    const bare = (t: string): string => t.replace(/[.,;·:]+$/, '');
+    const chunk = verse.e.find((c) => c.t === english && (greek.length === 0 || c.g.some((g) => bare(verse.g[g].t) === greek[0])));
     expect(chunk, `Deu 2:${v} "${english}"`).toBeDefined();
-    expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(greek);
+    expect(chunk!.g.map((g) => bare(verse.g[g].t))).toEqual(greek);
   });
 });
