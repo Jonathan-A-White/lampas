@@ -13,15 +13,17 @@ import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
-/** The chapters of this pass, in order: the first chapter left is Exodus 20 (the story's closing comment). */
-const PASS = [1, 6, 8, 11, 14, 15, 17, 18, 19];
+/** The chapters of this pass: the ones with a file, derived so a later chapter story adds its tsv and its sidecar and edits no list here (mw-u2w5klk.349.318). */
+const PASS = alignFileChapters('exo');
+/** The floor against a regression: the chapters of the first pass must keep their files. A chapter story never adds to it. */
+const FIRST_PASS = [1, 6, 8, 11, 14, 15, 17, 18, 19];
 const real = lxxRealData();
 const rowsOf = (n: number): ModelRow[] => readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('exo', n)), 'utf8'));
 const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 
 describe('the model pass files of Exodus', () => {
   it('are one file a chapter for the chapters of the pass, and the sidecar names the same chapters', () => {
-    expect(alignFileChapters('exo')).toEqual(PASS);
+    expect(PASS).toEqual(expect.arrayContaining(FIRST_PASS));
     expect(readdirSync(ALIGN_CHOICES_DIR).filter((f) => f.startsWith('exo-') && f.endsWith('.tsv'))).toEqual(PASS.map((n) => alignChoicesName('exo', n)));
     expect(checkFiles('exo', readExpect('exo')!, PASS)).toEqual([]);
   });
@@ -47,7 +49,7 @@ describe('the model pass files of Exodus', () => {
     }
   });
 
-  it('give every run of the chapters a row, 1,342 runs in all (the model pass is whole for them)', () => {
+  it('give every run of the chapters a row, at least the 1,342 runs of the first pass (the model pass is whole for them)', () => {
     let chunks = 0;
     for (const n of PASS) chunks += rowsOf(n).filter((r) => r.run !== FIX_RUN).length;
     expect(chunks).toBeGreaterThanOrEqual(1342);
