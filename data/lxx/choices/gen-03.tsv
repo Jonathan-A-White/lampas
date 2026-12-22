@@ -206,7 +206,7 @@ Gen.13:18#18	N-ASN	θυσιαστήριον		0.80
 Gen.14:1#9	N-GSF	Σενναάρ	unsure	0.50	model: unsure
 Gen.14:1#10	N-NSM	Ἀριώχ		0.80	
 Gen.14:1#12	N-GSF	Ἐλλασάρ	unsure	0.50	model: unsure
-Gen.14:1#17	N-GSF	αιλάμ	unsure	0.50	model: unsure
+Gen.14:1#17	N-GSF	Αἰλάμ	unsure	0.50	model: unsure
 Gen.14:1#19	N-NSM	Θαλγά		0.80	
 Gen.14:2#4	N-GSM	Βάλλα	guess	0.40	guess: the model chose outside the candidates
 Gen.14:2#9	N-GSM	Βαρσά		0.80	
@@ -247,7 +247,7 @@ Gen.14:8#19	N-NSF	Σήγωρ		0.80
 Gen.14:8#21	V-AMI-3P	παρατάσσω		0.80	
 Gen.14:8#22	P-DPM	αὐτός		0.80	
 Gen.14:9#2	N-ASM	Χοδολλογόμορ		0.80	
-Gen.14:9#4	N-GSF	αιλάμ	unsure	0.50	model: unsure
+Gen.14:9#4	N-GSF	Αἰλάμ	unsure	0.50	model: unsure
 Gen.14:9#6	N-ASM	Θαλγάλ		0.80	
 Gen.14:9#10	N-ASM	Ἀμαρφάλ		0.80	
 Gen.14:9#12	N-GSF	Σενναάρ	unsure	0.50	model: unsure
