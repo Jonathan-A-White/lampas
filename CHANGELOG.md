@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.697
+_2026-12-22_
+- Fixed: Choosing which part a Bible is for now shows the part it is already set for.
+- Fixed: Brookfield First's Morning RePhil and its sermons are gone from Lampas, and a devotional you had set to Morning RePhil now opens Morning and Evening.
+
 ## 0.7.696
 _2026-12-22_
 - Fixed: In Joshua 4, tapping an English word now opens the right Greek word in the places where it opened a neighbour's (for example "when", "until", "for ever").

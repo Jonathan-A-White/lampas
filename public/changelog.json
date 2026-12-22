@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.697",
+    "date": "2026-12-22",
+    "story": "mw-qtu3zvz.221",
+    "kind": "fixed",
+    "text": "Choosing which part a Bible is for now shows the part it is already set for."
+  },
+  {
+    "version": "0.7.697",
+    "date": "2026-12-22",
+    "story": "mw-qtu3zvz.317",
+    "kind": "fixed",
+    "text": "Brookfield First's Morning RePhil and its sermons are gone from Lampas, and a devotional you had set to Morning RePhil now opens Morning and Evening."
+  },
+  {
     "version": "0.7.696",
     "date": "2026-12-22",
     "story": "mw-u2w5klk.349.274",
