@@ -100,6 +100,8 @@
 //      the noun πρεσβύτερος beside its positive adjective (πρεσβυτέρα N-NSF, Gen.19:31#4: `foldedReadings`); and a gender TBESG's rows of a lemma do not give hidden from the rules' guess of a form that is its own stem (χοῦς N-NSF: `wrongGender` in `unfoundedReadings`).
 //      .780 (πράξεις N-NPF, the rule of .783) and .849 (λιμόν N-ASM, the table of .845) already passed on main.
 //  32. slice 3 of that fold (story mw-u2w5klk.954): βοῦς, ἔριφος and γείτων in the feminine beside the masculine (`SEPTUAGINT_FEMININE`: τὰς βόας, Gen.18:7#4; τὰς ἐρίφους, Sol.1:8#18); .930 (χοῦς, Ecc.12:7#4) already passed on main.
+//  33. a capital the rules guessed a common noun for, and the feminine of a nation (story mw-u2w5klk.958, slice 2 of a fold of .797 and .756; `nameAmongGuesses`, after the judge): a capital mid-clause that Swete writes in lower case nowhere and whose shown readings are all a rule's noun or adjective
+//      (Χούς beside χοῦς, Gen.10:7#3) is also the name, the form as its lemma in each case of both genders; Αἰθιόπισσαν and Ἀράβισσαν, which no rule read, are the nouns in -ισσα. Ἅδα (1Ch.8:9#5), Ὠραί (1Ch.11:28#1) and Ἁνές (2Ki.19:13#13) already had their name readings on main.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1851,12 +1853,48 @@ export function completeReadings(
     const done = variants.length ? changed(judged, [...judged.candidates, ...variants]) : judged;
     // the readings the paradigm and the rest added to a name the rules guessed at (ᾄδω V-AMM-2S beside Ἀδαί) are as much a guess: only the name's own are listed
     const marked = guessedName ? { ...done, candidates: done.candidates.map((c) => (c.source === 'form' || c.hidden ? c : { ...c, hidden: true as const })) } : done;
+    // a capital mid-clause that only the rules' guesses read as a common noun, and the feminine of a nation in -ισσα (story mw-u2w5klk.958): after the judge, which hides the junk of a stem that is the whole lemma
+    const guessedNames = nameAmongGuesses(marked.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true, word.notes);
+    const named = guessedNames.length ? { ...marked, candidates: [...marked.candidates, ...guessedNames] } : marked;
     // a name and the common word its letters spell, and a name's cases (story mw-u2w5klk.774): last, on the readings as they stand
-    const settled = nameVersusCommon(marked.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true);
+    const settled = nameVersusCommon(named.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true);
     // the order, last, so that no reading is added or dropped by it: a form the New Testament lacks has the readings a lexicon's analysis of the form itself gives lead the rules' that it does not (story mw-u2w5klk.848)
     const ordered = known && !isCapital(form) && word.notes.includes(NOTE_NOT_IN_NT) ? morpheusFirst(settled.candidates, known.analyses) : settled.candidates;
-    return settled.added ? { ...marked, candidates: ordered, notes: marked.notes.includes(NOTE_COMPLETED) ? marked.notes : [...marked.notes, NOTE_COMPLETED] } : { ...marked, candidates: ordered };
+    return settled.added ? { ...named, candidates: ordered, notes: named.notes.includes(NOTE_COMPLETED) ? named.notes : [...named.notes, NOTE_COMPLETED] } : { ...named, candidates: ordered };
   });
+}
+
+export const VIA_NAME_AMONG_GUESSES = 'a capital mid-clause that Swete writes in lower case nowhere and that only the rules\' guesses at a common noun read (Χούς beside χοῦς, Gen.10:7#3): the form as the name\'s lemma, in every case of both genders';
+export const VIA_NATION_IN_ISSA = 'the feminine of a nation in -ισσα that no lexicon has (Αἰθιόπισσαν, Num.12:1#18; Ἀράβισσαν, Job.42:17#45): the noun in -ισσα, in the case its ending has';
+/** The endings of a feminine in -ισσα (bare letters, after the -ισσ-) and the cases each has: -α the nominative and the vocative, -αν the accusative, -αι the plural's nominative and vocative, -ας its accusative. */
+const ISSA_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [['α', ['NSF', 'VSF']], ['αν', ['ASF']], ['αι', ['NPF', 'VPF']], ['ασ', ['APF']]];
+
+/**
+ * THE rule for the readings of a capital the judge left a common noun's guess alone (story mw-u2w5klk.958, a fold of .797 and .756, and the sweep of the 60 books), run on the readings as the judge leaves them; only what the word lacks:
+ *   - a capital mid-clause (`mid`) that Swete writes in lower case nowhere, the New Testament does not show, and whose shown readings are all nouns or adjectives the rules guessed at (Χούς beside χοῦς N-NSM, the common noun of the very letters: Gen.10:7#3, 1Ch.1:9#3; the verbs a word like
+ *     Θαρσίς has beside, and the readings of Morpheus and TBESG, are left to the rules before): the form as the name's lemma in each case of both genders;
+ *   - the feminine of a nation in -ισσα (Αἰθιόπισσαν, Ἀράβισσαν) with no shown reading at all: the noun in -ισσα, as Swete's forms of it show it, in each case its ending has (-α, -αν, -αι, -ας; the accent as the form has it, off the ι before the σσ).
+ */
+export function nameAmongGuesses(candidates: readonly WordCandidate[], form: string, mid: boolean, lowerCase: boolean, notes: readonly string[]): WordCandidate[] {
+  const nfc = form.normalize('NFC');
+  if (!mid || lowerCase || !isCapital(nfc) || !/^[\p{Script=Greek}]+$/u.test(nfc) || [...nfc].length < 3 || !notes.includes(NOTE_NOT_IN_NT)) return [];
+  const live = candidates.filter((c) => !c.hidden);
+  if (live.some((c) => isCapital(c.lemma))) return [];
+  const own = (lemma: string, morph: string): boolean => candidates.some((c) => c.lemma === lemma && c.morph === morph);
+  if (live.length === 0) {
+    const issa = /^(.+ισσ)(α|αν|αι|ας)$/u.exec(nfc.normalize('NFD').replace(/[\u0300\u0301]/g, (m) => m).normalize('NFC'));
+    // (the accent of -ισσα is on the syllable before the ι: Αἰθιόπισσα; a form accented on the ι, as the genitive's Αἰθιοπίσσης is, is not one of these endings)
+    if (!issa || /ί[^ὐ]*σσ(α|αν|αι|ας)$/u.test(nfc) || bareOf(nfc).slice(0, -3) === '') return [];
+    const ending = bareOf(issa[2]);
+    const lemma = `${issa[1]}α`;
+    const row = ISSA_ENDINGS.find(([e]) => e === (ending === 'ας' ? 'ασ' : ending));
+    return row ? row[1].filter((code) => !own(lemma, `N-${code}`)).map((code) => beside(lemma, `N-${code}`, VIA_NATION_IN_ISSA)).map((c) => ({ ...c, source: 'form' as const })) : [];
+  }
+  // (a word whose shown readings are the rules' guess at a common noun or adjective alone: no verb, no particle, nothing Morpheus or the lexicon or the New Testament gives)
+  // (and one of them is the very word, the common noun whose letters the name spells: χοῦς for Χούς; not πανβασιλεύς for Πανβασιλεῖ, the Almighty King of Sir.50:15#18)
+  if (!live.every((c) => /^[NA]-/.test(c.morph) && !c.source && c.via?.[0]?.startsWith('rule:') === true) || !live.some((c) => bareOf(c.lemma) === bareOf(nfc))) return [];
+  const lemma = nfc.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
+  return formNameCandidates(lemma).filter((n) => !own(n.lemma, n.morph)).map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_AMONG_GUESSES), source: 'form' as const }));
 }
 
 export const VIA_EUS_PLURAL = 'a noun in -εύς: the plural in -εῖς is the nominative, the vocative and the accusative alike (TAGNT shows the one case a form has: ἱππεῖς)';
