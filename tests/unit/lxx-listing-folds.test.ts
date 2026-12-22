@@ -520,3 +520,24 @@ describe('the feminine of βοῦς, ἔριφος and γείτων is offered b
     expect(listedBy('λέοντας', [cand('λέων', 'N-APM', 3, 'rule: x')])).not.toContain(nfc('λέων N-APF'));
   });
 });
+
+// Story mw-u2w5klk.948, slice 1 of the fold of .762 and .796: the two rows that stood without a name candidate, each held as the listing now gives it (the landings of 2026-12-17 and 12-18, lower-case names read from their capital
+// spelling, and the rules .727 and .759 settled both before this story ran: `lxx:pending -- --recheck --book 2ki` lists Ἡλίας N-NSM for 2Ki.1:12#3, and `-- --book 1ch --batch 2` lists Ἰωκάβα N-NSM for 1Ch.4:36#4).
+describe('Ἠλειοὺ N-NSM (2Ki.1:12#3) and Ἰωκάβα N-NSM (1Ch.4:36#4) are listed (mw-u2w5klk.948)', () => {
+  const midClause: CompleteContext = { capital: () => true };
+
+  it('lists Ἡλίας N-NSM for ἀπεκρίθη Ἠλειοὺ, where the rules read only the genitive and the sun', () => {
+    const got = listed('Ἠλειοὺ', [cand('Ἡλίας', 'N-GSM', 2, 'spelling: i written ei'), cand('ἥλιος', 'N-GSM', 12, 'spelling: i written ei')], midClause);
+    has(got, 'Ἡλίας N-NSM', 'Ἡλίας N-GSM');
+  });
+
+  it('lists Ἰωκάβα N-NSM beside the feminine, where no rule, lexicon or Morpheus reads the word', () => {
+    const got = listed('Ἰωκάβα', [], midClause);
+    has(got, 'Ἰωκάβα N-NSM', 'Ἰωκάβα N-NSF');
+  });
+
+  it('gives a name the listing already reads in the masculine no second reading of it', () => {
+    const got = listed('Ἰωκάβα', [], midClause);
+    expect(got.filter((r) => r === nfc('Ἰωκάβα N-NSM'))).toHaveLength(1);
+  });
+});
