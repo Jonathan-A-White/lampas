@@ -116,30 +116,19 @@ describe('the Sermons sheet', () => {
     }
   });
 
-  it('opens a row’s Subsplash alt address (subsplash.com or subspla.sh) and no YouTube link; any other row opens its url as before (mw-qtu3zvz.49.2)', async () => {
+  it('opens a row’s own url whatever its alt address, one link a row (a Subsplash address is no longer preferred, mw-qtu3zvz.317)', async () => {
     const yt = 'https://www.youtube.com/watch?v=abc';
     const withAlt = (id: string, title: string, alt?: string) => ({ ...row('altsrc', id, title, ['rom', 5, 8, 8]), open: { url: yt }, ...(alt === undefined ? {} : { alt }) });
     setSermonSources([
       sourceOf('altsrc', 'Alt Sermons', {
-        rom: [
-          withAlt('one', 'On subsplash.com', 'https://subsplash.com/u/-abc/media/d/xyz'),
-          withAlt('two', 'On subspla.sh', 'https://brookfieldfirst.subspla.sh/q59d572'),
-          withAlt('three', 'A PDF', 'https://www.spurgeongems.org/sermon/chs1.pdf'),
-          withAlt('four', 'No alt'),
-        ],
+        rom: [withAlt('one', 'On a media page', 'https://example.org/u/-abc/media/d/xyz'), withAlt('three', 'A PDF', 'https://www.spurgeongems.org/sermon/chs1.pdf'), withAlt('four', 'No alt')],
       }),
     ]);
     const sheet = await openFor({ book: 'rom', chapter: 5, from: 8, to: 8 });
     const rows = [...sheet.querySelectorAll<HTMLAnchorElement>('a[data-sermon-row]')];
-    expect(rows).toHaveLength(4);
-    const hrefOf = (title: string) => rows.find((r) => r.querySelector('[data-sermon-title]')?.textContent === title)?.getAttribute('href');
-    expect(hrefOf('On subsplash.com')).toBe('https://subsplash.com/u/-abc/media/d/xyz');
-    expect(hrefOf('On subspla.sh')).toBe('https://brookfieldfirst.subspla.sh/q59d572');
-    expect(hrefOf('A PDF')).toBe(yt);
-    expect(hrefOf('No alt')).toBe(yt);
-    // one link a row, and no YouTube link beside a Subsplash one
-    expect(sheet.querySelectorAll('a[data-sermon-row]')).toHaveLength(4);
-    expect([...sheet.querySelectorAll('a')].filter((a) => a.getAttribute('href')?.includes('youtube')).map((a) => a.closest('[data-sermon-row]')?.querySelector('[data-sermon-title]')?.textContent)).toEqual(['A PDF', 'No alt']);
+    expect(rows).toHaveLength(3);
+    for (const r of rows) expect(r.getAttribute('href')).toBe(yt);
+    expect(sheet.querySelectorAll('a[data-sermon-row]')).toHaveLength(3);
   });
 
   it('shows a sermon once when two sources list the same source and id (mw-qtu3zvz.252), with no duplicate-key warning', async () => {

@@ -17,7 +17,7 @@
 //  - Filler words around a command are dropped before it is routed (mw-rl10piw.44, withoutFiller): 'please', 'could you', 'can you' before it, 'me' right after 'read', and 'to me', 'for me' and 'please'
 //    after it, so 'please read Proverbs 2 to me' is 'read Proverbs 2'. A question put to the tutor is not trimmed: 'for me' there is part of what he asks.
 //  - 'pause', 'play' (and 'resume', 'continue', 'go on'), 'back', 'forward', 'restart' and 'stop' act on the sermon sheet that is open, on top of any Bible reading (mw-ecpivg5.3, src/sermons/voiceControls.ts, playback.ts
-//    driveSermon): the reader reads a paragraph back or forward, the player moves 30 s (PROVISIONAL, the Governor to confirm); 'restart' starts over from the top; a Subsplash video cannot be driven and it says so.
+//    driveSermon): the reader reads a paragraph back or forward, the player moves 30 s (PROVISIONAL, the Governor to confirm); 'restart' starts over from the top; a video whose player has not loaded cannot be driven and it says so.
 //    'next chapter', 'previous chapter' and 'read <place>' with a sermon open are not done (they would change the Bible behind the sheet): it says 'Close the sermon first' (mw-ecpivg5.6).
 //    With no sermon open 'pause', 'play' and 'stop' are the Bible reading's as above, and 'back', 'forward' and 'restart' say 'No sermon is open'.
 //  - 'Enduring Word', 'commentary' and 'what does Guzik say' open David Guzik's commentary on the chapter on screen in Lampas's reader, at the section of the verse he has selected, and read it aloud, saying its credit
@@ -95,7 +95,7 @@ export const NOTHING_READ = 'Nothing is being read';
 /** What it says to 'back', 'forward' or 'restart' when no sermon is open (they are the sermon sheets' words; a Bible reading has 'back a verse' and the chapter commands). */
 export const NO_SERMON_OPEN = 'No sermon is open';
 
-/** What it says when the sermon sheet that is open cannot do what he said by voice (a Subsplash video has no player to call). */
+/** What it says when the sermon sheet that is open cannot do what he said by voice (a video whose player has not loaded has nothing to call). */
 export const NO_SERMON_CONTROL = 'Use the video’s own buttons for that';
 
 /** What it says to 'next chapter', 'previous chapter' and 'read <place>' while a sermon sheet is open: they would change the Bible behind the sheet, so none is done (mw-ecpivg5.6). */

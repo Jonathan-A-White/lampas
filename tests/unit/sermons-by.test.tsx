@@ -1,4 +1,4 @@
-// A sermon with no preacher shows its source's `by` where the preacher would be (mw-qtu3zvz.89, docs/sermons.md 'When online'): a church's sermons, 'Brookfield First Assembly of God'. A known preacher always
+// A sermon with no preacher shows its source's `by` where the preacher would be (mw-qtu3zvz.89, docs/sermons.md 'When online'): a church's sermons, 'Test Church Assembly'. A known preacher always
 // wins; a source with no `by` is drawn as before; the kept list takes an old shape (no `by`) and drops a `by` that is no string; the tutor's list never puts the `by` in a preacher field.
 import '@testing-library/jest-dom/vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
@@ -15,10 +15,10 @@ import { setSermonsUrl } from '../../src/services/sermons';
 import { row, sourceOf } from '../support/sermon-sources';
 import { forgetTestSermons } from '../support/test-sermons';
 
-const BY = 'Brookfield First Assembly of God';
+const BY = 'Test Church Assembly';
 const BASE = 'https://sermons.test';
 
-const KNOWN: KnownSermonSource = { id: 'brookfield', name: 'Brookfield First’s sermons', credit: 'Brookfield First Assembly of God', homepage: 'https://brookfieldfirst.example', onByDefault: true, by: BY };
+const KNOWN: KnownSermonSource = { id: 'testchurch', name: 'Test Church’s sermons', credit: 'Test Church Assembly', homepage: 'https://testchurch.example', onByDefault: true, by: BY };
 
 /** The service answers the sources list with `sources` and no sermons. */
 function serve(sources: unknown[]) {
@@ -47,7 +47,7 @@ afterEach(() => {
 describe('the Sermons sheet', () => {
   const sheetWith = (by: string | undefined) => {
     setSermonSources([
-      { ...sourceOf('brookfield', 'Brookfield First’s sermons', { rom: [row('brookfield', 'nopreacher', 'Love Shown', ['rom', 5, 8, 8], undefined, '2024-07-21'), row('brookfield', 'named', 'Peace Found', ['rom', 5, 1, 11], 'Pastor Named', '2024-07-14')] }), ...(by === undefined ? {} : { by }) },
+      { ...sourceOf('testchurch', 'Test Church’s sermons', { rom: [row('testchurch', 'nopreacher', 'Love Shown', ['rom', 5, 8, 8], undefined, '2024-07-21'), row('testchurch', 'named', 'Peace Found', ['rom', 5, 1, 11], 'Pastor Named', '2024-07-14')] }), ...(by === undefined ? {} : { by }) },
     ]);
     render(<SermonsSheet place={{ book: 'rom', chapter: 5 }} onClose={() => undefined} />);
   };
@@ -97,7 +97,7 @@ describe('the kept list of the service’s sources', () => {
     const other: KnownSermonSource = { ...KNOWN, id: 'other' };
     await db.meta.put({ key: 'sermonSources', value: JSON.stringify([{ ...KNOWN, by: 42 }, { ...other, by: '' }, other]) });
     const list = await getKnownSermonSources();
-    expect(list.map((k) => k.id)).toEqual(['brookfield', 'other', 'other']);
+    expect(list.map((k) => k.id)).toEqual(['testchurch', 'other', 'other']);
     expect(list[0]).not.toHaveProperty('by');
     expect(list[1]).not.toHaveProperty('by');
     expect(list[2].by).toBe(BY);
@@ -105,7 +105,7 @@ describe('the kept list of the service’s sources', () => {
 
   it('is told the by by the service’s list of sources', async () => {
     setSermonsUrl(BASE);
-    serve([{ id: 'brookfield', name: 'Brookfield', kind: 'sermons', licence: 'x', credit: 'c', homepage: 'https://b.example', on_by_default: true, rows: 3, by: BY }]);
+    serve([{ id: 'testchurch', name: 'Test Church', kind: 'sermons', licence: 'x', credit: 'c', homepage: 'https://b.example', on_by_default: true, rows: 3, by: BY }]);
     const { latestFor } = await import('../../src/sermons');
     await latestFor({ book: 'rom', chapter: 5 }, { here: [], chapter: [] }).catch(() => undefined);
     expect((await getKnownSermonSources())[0]?.by).toBe(BY);
@@ -115,7 +115,7 @@ describe('the kept list of the service’s sources', () => {
 describe('the tutor’s sermon list', () => {
   it('does not put the by in the preacher field', async () => {
     setSermonSources([
-      { ...sourceOf('brookfield', 'Brookfield First’s sermons', { rom: [row('brookfield', 'nopreacher', 'Love Shown', ['rom', 5, 8, 8], undefined, '2024-07-21')] }), by: BY },
+      { ...sourceOf('testchurch', 'Test Church’s sermons', { rom: [row('testchurch', 'nopreacher', 'Love Shown', ['rom', 5, 8, 8], undefined, '2024-07-21')] }), by: BY },
     ]);
     const told = await talkSermonsFor({ book: 'rom', chapter: 5 });
     // the one sermon and the MLJ Trust row (mw-qtu3zvz.280.17)

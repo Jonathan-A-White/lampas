@@ -3,6 +3,7 @@
 // Postern CORS note in docs/commands.md is not about it; the service allows https://lampas.allmymind.org itself. Each call waits 2 seconds at most (the sheet shows the bundled index at once and says 'Offline' when this fails).
 import { SERMONS_URL } from '../config';
 import { within } from '../data/within';
+import { isDroppedSource } from '../data/droppedSermonSources';
 
 /** How long a call waits before it gives up. */
 export const SERVICE_WAIT_MS = 2000;
@@ -121,7 +122,8 @@ async function get<T>(path: string, query: Record<string, string | undefined>, w
  * `limit` is the page (1 to 200, the service's own default 50). Throws when the service is unknown, answers badly or does not answer in 2 seconds.
  */
 export async function fetchSermons(ref: string, sources?: readonly string[], limit?: number): Promise<{ ref: string; total: number; rows: ServiceSermon[] }> {
-  return get('/v1/sermons', { ref, source: sources === undefined ? undefined : sources.join(','), limit: limit === undefined ? undefined : String(limit) });
+  const answer = await get<{ ref: string; total: number; rows: ServiceSermon[] }>('/v1/sermons', { ref, source: sources === undefined ? undefined : sources.join(','), limit: limit === undefined ? undefined : String(limit) });
+  return { ...answer, rows: answer.rows.filter((row) => !isDroppedSource(row.source)) };
 }
 
 /**
@@ -136,7 +138,7 @@ export async function fetchThemeSermons(source: string, topic: string, limit = 5
     ...(sources === undefined ? {} : { source: sources.join(',') }),
     limit: String(limit),
   });
-  return answer.theme;
+  return { ...answer.theme, rows: answer.theme.rows.filter((row) => !isDroppedSource(row.source)) };
 }
 
 /**
@@ -145,27 +147,22 @@ export async function fetchThemeSermons(source: string, topic: string, limit = 5
  */
 export async function fetchDirectThemeSermons(ref: string, sources: readonly string[]): Promise<ServiceThemeSermon[]> {
   const answer = await get<{ theme: { rows: ServiceThemeSermon[] } }>('/v1/sermons', { ref, tier: 'theme-only', source: sources.join(','), direct: 'only', limit: '200' });
-  return answer.theme.rows;
+  return answer.theme.rows.filter((row) => !isDroppedSource(row.source));
 }
 
 /** Every source the service has, sermon sources first (`GET /v1/sources`). */
 export async function fetchSources(): Promise<ServiceSource[]> {
-  return (await get<{ rows: ServiceSource[] }>('/v1/sources', {})).rows;
+  return (await get<{ rows: ServiceSource[] }>('/v1/sources', {})).rows.filter((source) => !isDroppedSource(source.id));
 }
 
 /** The topics linked to a passage overlapping `ref` (`GET /v1/themes`). */
 export async function fetchThemes(ref: string): Promise<ServiceTheme[]> {
-  return (await get<{ rows: ServiceTheme[] }>('/v1/themes', { ref })).rows;
-}
-
-/** The Morning RePhil episodes the service lists (`GET /v1/rephil`, oldest first, mw-r9xo1pj.1): the raw rows, read by src/data/daily/morningRephil.ts serviceEpisodes. Throws as the other calls do. */
-export async function fetchRephil(): Promise<unknown> {
-  return get('/v1/rephil', {});
+  return (await get<{ rows: ServiceTheme[] }>('/v1/themes', { ref })).rows.filter((theme) => !isDroppedSource(theme.source));
 }
 
 /** The best 50 sermons and themes for the words `q` (`GET /v1/search`); an empty query, or one over SEARCH_MAX characters, is no request. */
 export async function search(q: string): Promise<ServiceHit[]> {
   const words = q.trim();
   if (words === '' || words.length > SEARCH_MAX) return [];
-  return (await get<{ rows: ServiceHit[] }>('/v1/search', { q: words })).rows;
+  return (await get<{ rows: ServiceHit[] }>('/v1/search', { q: words })).rows.filter((hit) => !isDroppedSource(hit.source));
 }

@@ -21,7 +21,7 @@ import { useAiAllowed } from '../gate/licenceContext';
 import { AskForPreacher } from './AskForPreacher';
 import { sourceOf } from './index';
 import { refText } from './forTutor';
-import { openedRow, type LinkRow } from './merge';
+import type { LinkRow } from './merge';
 import type { ArchiveRow } from './sources/logos';
 import { plainDate } from './plainDate';
 import { closeSermons, useOpenSermons } from './openSermons';
@@ -60,9 +60,7 @@ function MetaLine({ row, online, by, reads }: { row: LinkRow; online: boolean; b
 /** The line under a row that came in by the sermon notes (mw-qtu3zvz.59.2): where the sermon was preached, where the service gave a preaching text. */
 const whyOf = (row: Pick<ThemeRow, 'ref'>): string => (row.ref ? `From the sermon notes · preached on ${refText(row.ref)}` : 'From the sermon notes');
 
-function Row({ row: given, online, why }: { row: LinkRow; online: boolean; why?: string }) {
-  // one link a row: the Subsplash address where the row has one, else its url (mw-qtu3zvz.49.2)
-  const row = openedRow(given);
+function Row({ row, online, why }: { row: LinkRow; online: boolean; why?: string }) {
   const { fallback } = row.open;
   // the Firefox intent when he chose Firefox on Android (openWeb.ts); a Logos row's link is never turned
   const href = useRowHref()(row);

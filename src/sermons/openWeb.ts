@@ -4,7 +4,6 @@
 // reads a text sermon of a source the sermon index serves the words of in Lampas's own sheet (SermonReader.tsx); every other address is opened as This browser does.
 import { createContext, useContext } from 'react';
 import { onAndroid } from '../openInApp';
-import { isSubsplashHost } from './merge';
 import type { LinkRow } from './merge';
 import { readsHere } from './sermonText';
 import { openWebSetting } from '../settings/definitions/sermons';
@@ -17,7 +16,7 @@ const FIREFOX = 'org.mozilla.firefox';
 /** The Logos app's Android package: the Play listing 'Logos Bible' is https://play.google.com/store/apps/details?id=com.logos.androidlogos (Faithlife's community post of its Android apps links the same id). */
 const LOGOS_APP = 'com.logos.androidlogos';
 
-/** Whether an address is a video: its host is youtube.com, youtu.be or a subdomain of either (m.youtube.com), or a Subsplash host (merge.ts isSubsplashHost; Subsplash pages are the service's video). A look-alike (youtube.com.evil.example, notyoutube.com) is text. PROVISIONAL, the Governor to confirm (mw-qtu3zvz.62). */
+/** Whether an address is a video: its host is youtube.com, youtu.be or a subdomain of either (m.youtube.com). A look-alike (youtube.com.evil.example, notyoutube.com) is text. PROVISIONAL, the Governor to confirm (mw-qtu3zvz.62). */
 export function isVideoAddress(url: string): boolean {
   let parsed: URL;
   try {
@@ -26,8 +25,7 @@ export function isVideoAddress(url: string): boolean {
     return false;
   }
   const host = parsed.hostname.toLowerCase();
-  const youtube = ['youtube.com', 'youtu.be'].some((domain) => host === domain || host.endsWith(`.${domain}`));
-  return youtube || isSubsplashHost(host);
+  return ['youtube.com', 'youtu.be'].some((domain) => host === domain || host.endsWith(`.${domain}`));
 }
 
 /** Whether an https address is a link into Logos: its host is ref.ly (Faithlife's short links, `https://ref.ly/logosres/LLS:<id>?...`). A look-alike (ref.ly.evil.example) is text. */

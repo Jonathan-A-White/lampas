@@ -1,4 +1,4 @@
-// The Sermons door counts the service's rows too (mw-qtu3zvz.63): 2 Peter 3 has two Brookfield First rows in the online index that the bundle predates, and the door must be drawn for them.
+// The Sermons door counts the service's rows too (mw-qtu3zvz.63): 2 Peter 3 has two Test Church rows in the online index that the bundle predates, and the door must be drawn for them.
 // The service is a fake fetch; the bundled sources have nothing for the chapter.
 import '@testing-library/jest-dom/vitest';
 import { act, cleanup, render, screen, within } from '@testing-library/react';
@@ -18,11 +18,11 @@ import { forgetTestSermons } from '../support/test-sermons';
 const BASE = 'https://sermons.test';
 let asked: string[];
 
-const brookfield = (id: string, title: string, date: string, url: string) => ({
-  source: 'brookfield',
+const testchurch = (id: string, title: string, date: string, url: string) => ({
+  source: 'testchurch',
   id,
   title,
-  preacher: 'Brookfield First',
+  preacher: 'Test Church',
   date,
   url,
   alt_url: null,
@@ -32,8 +32,8 @@ const brookfield = (id: string, title: string, date: string, url: string) => ({
   width: 18,
 });
 const ROWS = [
-  brookfield('day', 'The Day of the Lord', '2026-11-01', 'https://www.youtube.com/watch?v=day'),
-  brookfield('mocking', 'God’s Word in a Mocking World', '2026-10-25', 'https://www.youtube.com/watch?v=mocking'),
+  testchurch('day', 'The Day of the Lord', '2026-11-01', 'https://www.youtube.com/watch?v=day'),
+  testchurch('mocking', 'God’s Word in a Mocking World', '2026-10-25', 'https://www.youtube.com/watch?v=mocking'),
 ];
 
 /** The fake service: answers the two rows for 2Pet.3, nothing for the sources list. */
@@ -59,8 +59,8 @@ beforeEach(async () => {
   setSermonsUrl(BASE);
   forgetServiceSources();
   setKnownSermonSources([]);
-  // the bundle has a Brookfield source whose file predates the rows: nothing for 2 Peter
-  setSermonSources([sourceOf('brookfield', 'Brookfield First’s sermons', { jud: [row('brookfield', 'old', 'An old one', ['jud', 1, 1, 3])] })]);
+  // the bundle has a Test Church source whose file predates the rows: nothing for 2 Peter
+  setSermonSources([sourceOf('testchurch', 'Test Church’s sermons', { jud: [row('testchurch', 'old', 'An old one', ['jud', 1, 1, 3])] })]);
 });
 afterEach(() => {
   cleanup();
@@ -109,7 +109,7 @@ describe('the Sermons door where only the online index has the sermons', () => {
   });
 
   it('counts a row in both the bundle and the service once', async () => {
-    setSermonSources([sourceOf('brookfield', 'Brookfield First’s sermons', { '2pe': [row('brookfield', 'day', 'The Day of the Lord', ['2pe', 3, 1, 18])] })]);
+    setSermonSources([sourceOf('testchurch', 'Test Church’s sermons', { '2pe': [row('testchurch', 'day', 'The Day of the Lord', ['2pe', 3, 1, 18])] })]);
     serve();
     render(<SermonsDoor place={{ book: '2pe', chapter: 3, from: 1, to: 1 }} quiet />);
     expect(await screen.findByRole('button', { name: 'Sermons · 2' })).toBeInTheDocument();

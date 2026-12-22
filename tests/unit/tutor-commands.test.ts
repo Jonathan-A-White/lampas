@@ -242,24 +242,24 @@ describe('open-work', () => {
 });
 
 describe('play-sermon (mw-qtu3zvz.84)', () => {
-  const video = { ...row('brookfield', 'clay', 'Lightning in Clay Pots', ['2co', 4, 7, 7], 'Phil Morgan'), open: { url: 'https://www.youtube.com/watch?v=clay_pots_1' } };
+  const video = { ...row('testchurch', 'clay', 'Lightning in Clay Pots', ['2co', 4, 7, 7], 'Phil Morgan'), open: { url: 'https://www.youtube.com/watch?v=clay_pots_1' } };
   const text = row('spurgeon-ccel', '1', 'A text sermon', ['2co', 4, 7, 7]);
   afterEach(() => dropQueuedSermon());
 
   it('is a free command that holds a listed video row to play once the answer is said', async () => {
     expect(registry.command('play-sermon')?.kind).toBe('free');
-    const ran = await withTalkSermons([video, text], () => registry.run('play-sermon', { sermon: 'brookfield:clay' }));
+    const ran = await withTalkSermons([video, text], () => registry.run('play-sermon', { sermon: 'testchurch:clay' }));
     expect(ran).toMatchObject({ ok: true, said: 'Playing Lightning in Clay Pots' });
     expect(hasQueuedSermon()).toBe(true);
   });
 
   it('refuses a sermon the request did not list, a text sermon, and bad args, and holds nothing', async () => {
-    for (const sermon of ['brookfield:nope', 'spurgeon-ccel:1']) {
+    for (const sermon of ['testchurch:nope', 'spurgeon-ccel:1']) {
       const ran = await withTalkSermons([video, text], () => registry.run('play-sermon', { sermon }));
       expect(ran.ok, sermon).toBe(false);
     }
     expect((await registry.run('play-sermon', {})).ok).toBe(false);
-    expect((await registry.run('play-sermon', { sermon: 'brookfield:clay' })).ok).toBe(false);
+    expect((await registry.run('play-sermon', { sermon: 'testchurch:clay' })).ok).toBe(false);
     expect(hasQueuedSermon()).toBe(false);
   });
 });
