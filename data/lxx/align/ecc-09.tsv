@@ -168,7 +168,8 @@ Ecc.9:12	ok	taken	15		0.80
 Ecc.9:12	ok	it	27		0.80
 Ecc.9:17	ok	folly.	9		0.80
 Ecc.9:1	fix	I saw that	-		0.80
-Ecc.9:1	fix	that knows either love	15,21		0.80
+Ecc.9:1	fix	that knows	21		0.80
+Ecc.9:1	fix	either love	15		0.80
 Ecc.9:2	fix	pure,	14		0.80
 Ecc.9:2	fix	impure; both to him that	15,17		0.80
 Ecc.9:6	fix	their envy,	10,11		0.80
@@ -179,7 +180,8 @@ Ecc.9:8	fix	garments be always	0,1,2,3,4		0.80
 Ecc.9:10	fix	with all your	9,12		0.80
 Ecc.9:10	fix	Whatsoever	0,1,2		0.80
 Ecc.9:10	fix	wither	26,29		0.80
-Ecc.9:10	fix	for there is	14,16		0.80
+Ecc.9:10	fix	for	14		0.80
+Ecc.9:10	fix	there is	16		0.80
 Ecc.9:13	fix	before me:	11,12		0.80
 Ecc.9:13	fix	to be	-		0.80
 Ecc.9:18	fix	is better than weapons of	0,2,3		0.80

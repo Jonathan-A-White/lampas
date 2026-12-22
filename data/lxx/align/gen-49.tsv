@@ -259,7 +259,8 @@ Gen.49:22	fix	my dearly loved son is increased;	3,4,5,6		0.80
 Gen.49:22	fix	my youngest son,	7,8,9		0.80
 Gen.49:23	fix	men taking evil counsel	2		0.80
 Gen.49:23	fix	pressed hard upon him.	5,6		0.80
-Gen.49:24	fix	But their bow and arrows	0,4,5,6		0.80
+Gen.49:24	fix	But	0		0.80
+Gen.49:24	fix	their bow and arrows	4,5,6		0.80
 Gen.49:24	fix	the sinews of their arms	9,10,11,12,13		0.80
 Gen.49:24	fix	were slackened	8		0.80
 Gen.49:24	fix	is he that strengthened	19,20		0.80

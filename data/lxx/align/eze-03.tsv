@@ -282,9 +282,9 @@ Eze.3:26	ok	dumb,	6		0.80
 Eze.3:27	ok	and	11		0.80
 Eze.3:2	fix	caused me to eat	4,6		0.80
 Eze.3:2	fix	said	-		0.80
-Eze.3:3	fix	shall be filled with	2,14	guess	0.40
+Eze.3:3	fix	shall be filled with	2,3,14	guess	0.40
 Eze.3:3	fix	I	-		0.80
-Eze.3:3	fix	my	3,30	guess	0.40
+Eze.3:3	fix	my	30		0.80
 Eze.3:6	fix	of other speech	4		0.80
 Eze.3:6	fix	of harsh language,	8,9,10,11		0.80
 Eze.3:6	fix	and other tongues,	5,6		0.80

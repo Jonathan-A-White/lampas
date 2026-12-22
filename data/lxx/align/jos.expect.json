@@ -84,7 +84,7 @@
     },
     "6": {
       "gaps": 0,
-      "model": 21,
+      "model": 20,
       "leftovers": [
         ["6:5:one", "added-jos"],
         ["6:6:saying", "added-jos"],
@@ -105,8 +105,7 @@
         ["6:16:pass", "added-jos"],
         ["6:23:brought", "added-jos"],
         ["6:23:young", "added-jos"],
-        ["6:25:caused", "added-jos"],
-        ["6:26:foundation", "added-jos"]
+        ["6:25:caused", "added-jos"]
       ]
     },
     "7": {

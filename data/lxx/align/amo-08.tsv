@@ -138,5 +138,6 @@ Amo.8:12	fix	run hither and there,	10		0.80
 Amo.8:13	fix	young men	11		0.80
 Amo.8:14	fix	say, Your	8,12		0.80
 Amo.8:14	fix	O Dan, lives;	9,13		0.80
-Amo.8:14	fix	and, Your	14,18		0.80
+Amo.8:14	fix	and,	14		0.80
+Amo.8:14	fix	Your	18		0.80
 Amo.8:14	fix	O Bersabee, lives;	15,19		0.80

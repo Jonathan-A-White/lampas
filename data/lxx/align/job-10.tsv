@@ -137,7 +137,8 @@ Job.10:8	fix	you	-		0.80
 Job.10:8	fix	Your hands	0,1,2		0.80
 Job.10:11	fix	you did clothe me with skin and flesh,	0,2,3,4,5		0.80
 Job.10:11	fix	frame me with bones and sinews.	6,8,9,10,11		0.80
-Job.10:12	fix	And you did bestow upon me	1,4,5,6		0.80
+Job.10:12	fix	And	1		0.80
+Job.10:12	fix	you did bestow upon me	4,5,6		0.80
 Job.10:12	fix	and your oversight has preserved	7,8,9,10,11		0.80
 Job.10:14	fix	you have not cleared me from iniquity.	6,8,9,10,11,12		0.80
 Job.10:15	fix	Or if I should be ungodly,	0,1,2,3		0.80

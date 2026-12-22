@@ -157,7 +157,8 @@ Gen.40:23	1	did	-		0.80
 Gen.40:23	2	cupbearer	-		0.80
 Gen.40:1	fix	it came to pass	0		0.80
 Gen.40:1	fix	these things,	3,4,5		0.80
-Gen.40:1	fix	trespassed against their	6,17		0.80
+Gen.40:1	fix	trespassed against	6		0.80
+Gen.40:1	fix	their lord	16,17		0.80
 Gen.40:1	fix	chief cupbearer	8		0.80
 Gen.40:1	fix	chief baker	14		0.80
 Gen.40:2	fix	chief cupbearer,	10		0.80

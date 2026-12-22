@@ -272,7 +272,8 @@ Ecc.7:15	fix	of adversity:	10		0.80
 Ecc.7:15	fix	reason,	21,22		0.80
 Ecc.7:15	fix	with the other	14,15,16		0.80
 Ecc.7:18	fix	very wicked;	1,2		0.80
-Ecc.7:22	fix	Also take no heed	0,1,8,9,10		0.80
+Ecc.7:22	fix	Also	0,1		0.80
+Ecc.7:22	fix	take no heed	8,9,10		0.80
 Ecc.7:22	fix	lest	12,13		0.80
 Ecc.7:28	fix	at a time	7,8		0.80
 Ecc.7:30	fix	many devices.	15,16		0.80
