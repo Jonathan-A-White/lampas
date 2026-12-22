@@ -345,7 +345,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.7:4#14	V-FMI-1P	ἀποθνήσκω		0.80	
 2Ki.7:4#21	V-FMI-1P	ἀποθνήσκω		0.80	
 2Ki.7:4#26	V-2AAS-1P	ἐμπίπτω		0.80	
-2Ki.7:4#32	V-AAS-3P	ζωογονέω	guess	0.40	guess: the model answered with no candidates
+2Ki.7:4#32	V-AAS-3P	ζωογονέω		0.80	
 2Ki.7:4#35	V-FDI-1P	ζάω	unsure	0.50	model: unsure
 2Ki.7:4#41	V-FMI-1P	ἀποθνήσκω		0.80	
 2Ki.7:5#12	V-2AAI-3P	ἔρχομαι		0.80	
