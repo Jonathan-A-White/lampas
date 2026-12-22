@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.698
+_2026-12-22_
+- Fixed: the name Elam in the Septuagint now shows under its own name and no longer under the word for the temple's porch.
+
 ## 0.7.697
 _2026-12-22_
 - Fixed: Choosing which part a Bible is for now shows the part it is already set for.
