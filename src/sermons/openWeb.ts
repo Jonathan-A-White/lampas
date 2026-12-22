@@ -16,7 +16,7 @@ const FIREFOX = 'org.mozilla.firefox';
 /** The Logos app's Android package: the Play listing 'Logos Bible' is https://play.google.com/store/apps/details?id=com.logos.androidlogos (Faithlife's community post of its Android apps links the same id). */
 const LOGOS_APP = 'com.logos.androidlogos';
 
-/** Whether an address is a video: its host is youtube.com, youtu.be or a subdomain of either (m.youtube.com). A look-alike (youtube.com.evil.example, notyoutube.com) is text. PROVISIONAL, the Governor to confirm (mw-qtu3zvz.62). */
+/** Whether an address is a video: its host is youtube.com, youtu.be or a subdomain of either (m.youtube.com). A look-alike (youtube.com.evil.example, notyoutube.com) is text (mw-qtu3zvz.62). */
 export function isVideoAddress(url: string): boolean {
   let parsed: URL;
   try {
