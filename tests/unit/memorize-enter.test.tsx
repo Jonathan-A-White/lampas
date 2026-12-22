@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../../src/data/db';
 import { createVerseList, setGreekInterest } from '../../src/data/repositories';
 import { listMemorized } from '../../src/data/repositories/memorize';
-import { clearBus } from '../../src/events/bus';
+import { clearBus, subscribe } from '../../src/events/bus';
 import { VerseListsScreen } from '../../src/lists/VerseListsScreen';
 import * as commands from '../../src/memorize/commands';
 import { stubChapterFetch } from '../support/chapter-fetch';
@@ -227,6 +227,36 @@ describe('the commands', () => {
     expect(done).toEqual({ said: 'Memorizing 3 references in English' });
     await db.verseLists.update(row.id, { refs: [...REFUGE, 'John.14.27'] });
     expect(await memorized()).toEqual(['en:2Thess.3.3', 'en:Ps.62.1-2', 'en:Rom.8.28']);
+  });
+
+  // mw-qtu3zvz.231: one write and one count for the whole list, not one of each per reference
+  it('memorizeList on a list of three publishes memorize-due-changed once, with all three due', async () => {
+    await setGreekInterest(3);
+    const row = await createVerseList('Refuge', REFUGE, 1);
+    const heard: number[] = [];
+    const stop = subscribe('memorize-due-changed', (event) => heard.push(event.due));
+    try {
+      await commands.memorizeList({ listId: row.id });
+    } finally {
+      stop();
+    }
+    expect(heard).toEqual([3]);
+    expect(await memorized()).toEqual(['en:2Thess.3.3', 'en:Ps.62.1-2', 'en:Rom.8.28']);
+  });
+
+  it('unmemorizeList on a list of three publishes memorize-due-changed once, with none due', async () => {
+    await setGreekInterest(3);
+    const row = await createVerseList('Refuge', REFUGE, 1);
+    await commands.memorizeList({ listId: row.id });
+    const heard: number[] = [];
+    const stop = subscribe('memorize-due-changed', (event) => heard.push(event.due));
+    try {
+      await commands.unmemorizeList({ listId: row.id });
+    } finally {
+      stop();
+    }
+    expect(heard).toEqual([0]);
+    expect(await memorized()).toEqual([]);
   });
 });
 

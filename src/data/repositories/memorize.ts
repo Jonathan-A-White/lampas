@@ -49,28 +49,51 @@ async function announceDueVerses(now: number): Promise<void> {
   }
 }
 
+/** What `memorizeMany` added: the languages each reference was put on the schedule in (a reference with none added is left out). */
+export type MemorizedAdded = Map<string, MemorizeLang[]>;
+
+/**
+ * Puts these verses on the schedule in these languages in ONE transaction, then counts the verses due once (mw-qtu3zvz.231): a row each, at step 0 and due now (so the first session
+ * is at once), for the ones that are not there; a row that is there is left as it is. Returns, for each reference, the languages it added.
+ */
+export async function memorizeMany(refs: readonly string[], langs: readonly MemorizeLang[], now = Date.now()): Promise<MemorizedAdded> {
+  const wanted = [...new Set(langs)];
+  const unique = [...new Set(refs)];
+  const added = await db.transaction('rw', db.reviews, async () => {
+    const found = new Map<string, MemorizeLang[]>();
+    const rows: Review[] = [];
+    const there = await Promise.all(unique.flatMap((ref) => wanted.map((lang) => db.reviews.get([VERSE_KIND, verseId(ref, lang)]))));
+    unique.forEach((ref, r) => {
+      const missing = wanted.filter((_, l) => there[r * wanted.length + l] === undefined);
+      if (missing.length === 0) return;
+      found.set(ref, missing);
+      rows.push(...missing.map((lang): Review => ({ kind: VERSE_KIND, id: verseId(ref, lang), ...startSchedule(now), due: now, lastWhen: now, lapses: 0, rights: 0 })));
+    });
+    await db.reviews.bulkAdd(rows);
+    return found;
+  });
+  if (added.size > 0) await announceDueVerses(now);
+  return added;
+}
+
 /**
  * Puts a verse on the schedule in these languages: a row each, at step 0 and due now (so the first session is at once), for the ones that are not there; a row that is
  * there is left as it is. Returns the languages it added.
  */
 export async function memorize(ref: string, langs: readonly MemorizeLang[], now = Date.now()): Promise<MemorizeLang[]> {
-  const added = await db.transaction('rw', db.reviews, async () => {
-    const wanted = [...new Set(langs)];
-    const there = await Promise.all(wanted.map((lang) => db.reviews.get([VERSE_KIND, verseId(ref, lang)])));
-    const missing = wanted.filter((_, i) => there[i] === undefined);
-    await db.reviews.bulkAdd(missing.map((lang): Review => ({ kind: VERSE_KIND, id: verseId(ref, lang), ...startSchedule(now), due: now, lastWhen: now, lapses: 0, rights: 0 })));
-    return missing;
-  });
-  if (added.length > 0) await announceDueVerses(now);
-  return added;
+  return (await memorizeMany([ref], langs, now)).get(ref) ?? [];
+}
+
+/** Takes these verses off the schedule: one language's rows, or every language's, in one delete and with one count of the verses due. The recalls stay. */
+export async function unmemorizeMany(refs: readonly string[], lang?: MemorizeLang, now = Date.now()): Promise<void> {
+  const langs = lang === undefined ? MEMORIZE_LANGS : [lang];
+  const keys = [...new Set(refs)].flatMap((ref) => langs.map((l) => [VERSE_KIND, verseId(ref, l)]));
+  await db.reviews.where('[kind+id]').anyOf(keys).delete();
+  await announceDueVerses(now);
 }
 
 /** Takes a verse off the schedule: one language's row, or every language's. The recalls stay. */
-export async function unmemorize(ref: string, lang?: MemorizeLang, now = Date.now()): Promise<void> {
-  const langs = lang === undefined ? MEMORIZE_LANGS : [lang];
-  await db.reviews.where('[kind+id]').anyOf(langs.map((l) => [VERSE_KIND, verseId(ref, l)])).delete();
-  await announceDueVerses(now);
-}
+export const unmemorize = (ref: string, lang?: MemorizeLang, now = Date.now()): Promise<void> => unmemorizeMany([ref], lang, now);
 
 /** The schedule rows of a verse as they are now (one language's, or every language's), to put back when the tutor's unmemorize is undone. */
 export async function verseRowsOf(ref: string, lang?: MemorizeLang): Promise<Review[]> {
