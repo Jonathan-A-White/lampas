@@ -364,7 +364,7 @@ Isa.3:23#3	A-APN	βύσσινος		0.80
 Isa.3:23#5	T-APN	ὁ		0.80	
 Isa.3:23#6	A-APN	ὑακίνθινος		0.80	
 Isa.3:23#8	A-APN	κόκκινος		0.80	
-Isa.3:23#16	V-RPP-APN	συγκαθυφαίνω	guess	0.40	guess: the model answered with no candidates
+Isa.3:23#16	V-RPP-APN	συγκαθυφαίνω		0.80	
 Isa.3:23#18	N-APN	θέριστρον		0.80	
 Isa.3:23#19	A-APN	κατάκλιτος		0.80	
 Isa.3:24#6	N-NSM	κονιορτός		0.80	
