@@ -54,8 +54,9 @@ Gen.2:9	7	of	-		0.80
 Gen.2:9	8	tree	28		0.80
 Gen.2:9	8	of	-		0.80
 Gen.2:9	8	learning	30		0.80
-Gen.2:9	9	knowledge	31		0.80
-Gen.2:9	9	of	-		0.80
+Gen.2:9	8	the	-		0.80
+Gen.2:9	8	knowledge	31		0.80
+Gen.2:9	8	of	-		0.80
 Gen.2:10	1	a	-		0.80
 Gen.2:10	2	of	-		0.80
 Gen.2:10	3	to	-		0.80

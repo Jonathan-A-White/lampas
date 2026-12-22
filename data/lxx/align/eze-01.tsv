@@ -57,7 +57,7 @@ Eze.1:8	3	was	-		0.80
 Eze.1:8	3	under	3		0.80
 Eze.1:8	4	sides.	10		0.80
 Eze.1:9	1	And	-		0.80
-Eze.1:9	2	of	8		0.80
+Eze.1:9	2	of	-		0.80
 Eze.1:9	2	them	-		0.80
 Eze.1:9	2	four	-		0.80
 Eze.1:9	3	when	2		0.80
@@ -154,16 +154,17 @@ Eze.1:20	10	was	-		0.80
 Eze.1:21	1	When	-		0.80
 Eze.1:21	1	those	3		0.80
 Eze.1:21	1	went,	-		0.80
-Eze.1:21	2	wheels	-		0.80
-Eze.1:21	2	went;	4		0.80
-Eze.1:21	3	when those	-		0.80
-Eze.1:21	4	the wheels	-		0.80
-Eze.1:21	5	when	12,13		0.80
-Eze.1:21	5	those	-		0.80
-Eze.1:21	5	lifted	14		0.80
-Eze.1:21	6	off	-		0.80
-Eze.1:21	7	were lifted off	19		0.80
-Eze.1:21	8	the	-		0.80
+Eze.1:21	1	the	-		0.80
+Eze.1:21	1	wheels	-		0.80
+Eze.1:21	1	went;	4		0.80
+Eze.1:21	2	when those	-		0.80
+Eze.1:21	3	the wheels	-		0.80
+Eze.1:21	4	when	12,13		0.80
+Eze.1:21	4	those	-		0.80
+Eze.1:21	4	lifted	14		0.80
+Eze.1:21	5	off	-		0.80
+Eze.1:21	6	were lifted off	19		0.80
+Eze.1:21	7	the	-		0.80
 Eze.1:22	1	the	-		0.80
 Eze.1:22	2	the	-		0.80
 Eze.1:22	3	of	-		0.80

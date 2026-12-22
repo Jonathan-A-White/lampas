@@ -32,9 +32,9 @@ Morpheus mapping: 12.
 | Leviticus 23 | 44 | 864 | 693 | 80.2% | 55.2% | — |
 | Leviticus 24 | 23 | 400 | 315 | 78.8% | 55.0% | — |
 | Leviticus 25 | 55 | 1,185 | 878 | 74.1% | 44.1% | — |
-| Leviticus 26 | 46 | 1,002 | 723 | 72.2% | 47.1% | — |
+| Leviticus 26 | 46 | 1,002 | 722 | 72.1% | 47.1% | — |
 | Leviticus 27 | 34 | 684 | 508 | 74.3% | 43.7% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Leviticus | 859 | 19,042 | 15,349 | 80.6% | 52.6% | 1,134 (6.0%) |
+| Leviticus | 859 | 19,042 | 15,348 | 80.6% | 52.6% | 1,134 (6.0%) |
