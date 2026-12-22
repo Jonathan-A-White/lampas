@@ -2,6 +2,7 @@
 
 ## 0.7.696
 _2026-12-22_
+- Fixed: In Joshua 4, tapping an English word now opens the right Greek word in the places where it opened a neighbour's (for example "when", "until", "for ever").
 - Fixed: In the Septuagint weave, three phrases in Deuteronomy 2 and Leviticus 8 now show the right Greek word over their English words.
 
 ## 0.7.695

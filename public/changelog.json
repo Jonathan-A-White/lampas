@@ -2,6 +2,13 @@
   {
     "version": "0.7.696",
     "date": "2026-12-22",
+    "story": "mw-u2w5klk.349.274",
+    "kind": "fixed",
+    "text": "In Joshua 4, tapping an English word now opens the right Greek word in the places where it opened a neighbour's (for example \"when\", \"until\", \"for ever\")."
+  },
+  {
+    "version": "0.7.696",
+    "date": "2026-12-22",
     "story": "mw-u2w5klk.349.278",
     "kind": "fixed",
     "text": "In the Septuagint weave, three phrases in Deuteronomy 2 and Leviticus 8 now show the right Greek word over their English words."
