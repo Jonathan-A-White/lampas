@@ -206,4 +206,22 @@ describe.skipIf(!real.run)('Deuteronomy with the model pass', () => {
     expect(chunk, `Deu 2:${v} "${english}"`).toBeDefined();
     expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(greek);
   });
+
+  // Story mw-u2w5klk.349.278 (the finding of mw-u2w5klk.349.270, read against Swete's Greek): 2:19 'of' stood on Λὼτ while 'Lot' stood on κλήρῳ (33) and 'with' on the second ἐν; 2:25 'in' stood on ὠδῖνες, 'anguish' on προσώπου and 'of' on ἀπὸ.
+  const READ_278: [number, string, string[]][] = [
+    [19, 'to the', ['τοῖς']],
+    [19, 'children', ['υἱοῖς']],
+    [19, 'of Lot', ['Λὼτ']],
+    [19, 'for an inheritance.', ['ἐν', 'κλήρῳ']],
+    [19, 'quarrel with them,', ['συνάψητε', 'αὐτοῖς']],
+    [25, 'of', []],
+    [25, 'in anguish', ['ὠδῖνες']],
+    [25, 'before', ['ἀπὸ', 'προσώπου']],
+  ];
+  it.each(READ_278)('Deuteronomy 2:%i: the chunk "%s" renders exactly %j', (v, english, greek) => {
+    const verse = withModel.get(2)!.verses.find((x) => x.n === v)!;
+    const chunk = verse.e.find((c) => c.t === english);
+    expect(chunk, `Deu 2:${v} "${english}"`).toBeDefined();
+    expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(greek);
+  });
 });

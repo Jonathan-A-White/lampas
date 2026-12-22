@@ -313,6 +313,17 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
     expect(chunk, `"${english}" in Lev 8:${n}`).toBeDefined();
     expect(chunk!.g.map((g) => plain(verse.g[g].t))).toEqual(greek.map(plain));
   });
+
+  // Story mw-u2w5klk.349.278 (the finding of mw-u2w5klk.349.270): in 8:11 'all things on it' renders πάντα τὰ σκεύη αὐτοῦ and 'all its furniture' πάντα τὰ ἐν αὐτῇ; the aligner had put 'its' on αὐτοῦ (19) and 'furniture' on τὰ (36).
+  it.each([
+    ['on it,', ['αὐτοῦ']],
+    ['all its furniture,', ['πάντα', 'τὰ', 'ἐν', 'αὐτῇ']],
+  ] as const)('pairs Leviticus 8:11 "%s" with exactly %j', (english, greek) => {
+    const verse = withModel.get(8)!.verses.find((v) => v.n === 11)!;
+    const chunk = verse.e.find((c) => c.t === english);
+    expect(chunk, `"${english}" in Lev 8:11`).toBeDefined();
+    expect(chunk!.g.map((g) => plain(verse.g[g].t))).toEqual(greek.map(plain));
+  });
 });
 
 // Story mw-u2w5klk.349.277: Lev 8:21 'for' on εἰς (a burnt offering 'for' a sweet savour) was a suspect pair with no row, so the chapter's listing said 64 of 65 answered.

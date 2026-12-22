@@ -138,7 +138,7 @@ Deu.2:19	9	for an	-		0.80
 Deu.2:19	10	I have	-		0.80
 Deu.2:19	11	to the	27		0.80
 Deu.2:19	11	children	28		0.80
-Deu.2:19	11	of	29		0.80
+Deu.2:19	11	of	-		0.80
 Deu.2:19	12	for an inheritance.	-		0.80
 Deu.2:20	1	shall be accounted	2		0.80
 Deu.2:20	1	a land of	0		0.80
@@ -184,7 +184,7 @@ Deu.2:25	3	your	-		0.80
 Deu.2:25	4	shall be	-		0.80
 Deu.2:25	5	when they have	-		0.80
 Deu.2:25	6	shall	-		0.80
-Deu.2:25	7	in	29	unsure	0.50
+Deu.2:25	7	in	-		0.80
 Deu.2:25	8	before	-		0.80
 Deu.2:26	1	I	-		0.80
 Deu.2:26	2	of	-		0.80
@@ -297,3 +297,11 @@ Deu.2:30	fix	made his heart stubborn,	20,22		0.80
 Deu.2:34	fix	we took possession	1		0.80
 Deu.2:34	fix	living prey.	25		0.80
 Deu.2:35	fix	we took the cattle captive,	1,2,3		0.80
+Deu.2:19	fix	quarrel with them,	10,11		0.80
+Deu.2:19	fix	with them;	7		0.80
+Deu.2:19	fix	of Lot	29		0.80
+Deu.2:19	fix	for an inheritance,	24,25		0.80
+Deu.2:19	fix	for an inheritance.	32,33		0.80
+Deu.2:25	fix	of	-		0.80
+Deu.2:25	fix	in anguish	29		0.80
+Deu.2:25	fix	before	31,32		0.80
