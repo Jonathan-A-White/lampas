@@ -164,7 +164,7 @@ export function KindPage({ kind, book }: { kind: Kind; book?: string }) {
                       </div>
                       {info.steps === 'parts' && asking === entry.resource ? (
                         <div className="px-3 pb-2">
-                          <PartChoice name={entry.short} resourceId={entry.resource} onChosen={() => setAsking(null)} />
+                          <PartChoice name={entry.short} resourceId={entry.resource} bibles={bibles} onChosen={() => setAsking(null)} />
                         </div>
                       ) : null}
                       {refused === entry.resource ? (
