@@ -278,6 +278,21 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     expect(chunk!.g.map((g) => verse.g[g].t)).toEqual(['ἀπῆρεν']);
   });
 
+  // Story mw-u2w5klk.349.285: in 3:16 'the lower part came down' the aligner put 'came' on the participle καταβαῖνον and 'down' on the finite κατέβη, the two swapped; the pair is one chunk 'came down' on both.
+  it("Joshua 3:16: 'came' and 'down' of 'the lower part came down' are not swapped between καταβαῖνον and κατέβη (one chunk on both, or 'came' on κατέβη)", () => {
+    const verse = withModel.get(3)!.verses.find((v) => v.n === 16)!;
+    const greekOf = (c: { g: number[] }): string[] => c.g.map((g) => verse.g[g].t.replace(/[.,;·:]+$/, ''));
+    const came = verse.e.find((c) => /\bcame\b/.test(c.t) && !/that came/.test(c.t))!;
+    const down = verse.e.find((c) => /\bdown\b/.test(c.t) && !/that came/.test(c.t))!;
+    expect(came).toBeDefined();
+    expect(down).toBeDefined();
+    if (came === down) expect(greekOf(came).sort()).toEqual(['καταβαῖνον', 'κατέβη'].sort());
+    else {
+      expect(greekOf(came)).toContain('κατέβη');
+      expect(greekOf(down)).toContain('καταβαῖνον');
+    }
+  });
+
   it('gives "it came to pass" of Joshua 1:1 to ἐγένετο, as one chunk', () => {
     const verse = withModel.get(1)!.verses.find((v) => v.n === 1)!;
     const chunk = verse.e.find((c) => /it came to pass/.test(c.t));
