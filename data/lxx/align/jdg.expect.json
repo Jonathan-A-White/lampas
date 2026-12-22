@@ -17,22 +17,20 @@
     },
     "2": {
       "gaps": 0,
-      "model": 5,
+      "model": 4,
       "leftovers": [
         ["2:1:made", "added-jdg"],
         ["2:2:things", "added-jdg"],
         ["2:8:one", "added-jdg"],
-        ["2:21:lord", "'And the Lord left them': Swete's καὶ ἀφῆκεν has no subject (the Greek leaves it understood) and the verse has no κύριος word; 'the Lord' is Brenton's."],
-        ["2:23:joshua", "neighbour-jdg"]
+        ["2:21:lord", "'And the Lord left them': Swete's καὶ ἀφῆκεν has no subject (the Greek leaves it understood) and the verse has no κύριος word; 'the Lord' is Brenton's."]
       ]
     },
     "3": {
       "gaps": 0,
-      "model": 6,
+      "model": 5,
       "leftovers": [
         ["3:19:away", "added-jdg"],
         ["3:20:own", "added-jdg"],
-        ["3:21:forth", "added-jdg"],
         ["3:24:chamber", "added-jdg"],
         ["3:25:chamber", "added-jdg"],
         ["3:31:number", "added-jdg"]
