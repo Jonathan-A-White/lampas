@@ -18,7 +18,8 @@ Ecc.11:3	3	fall	11		0.80
 Ecc.11:3	4	or	16		0.80
 Ecc.11:3	5	it fall northward,	-		0.80
 Ecc.11:3	6	where	22		0.80
-Ecc.11:3	7	tree shall fall,	-		0.80
+Ecc.11:3	7	tree	25		0.80
+Ecc.11:3	7	shall fall,	23		0.80
 Ecc.11:3	8	it shall	-		0.80
 Ecc.11:4	1	He that	-		0.80
 Ecc.11:4	2	the	-		0.80
@@ -87,8 +88,6 @@ Ecc.11:10	2	put away	7		0.80
 Ecc.11:10	3	are	-		0.80
 Ecc.11:1	ok	you	3		0.80
 Ecc.11:3	ok	with	13		0.80
-Ecc.11:3	ok	tree	11		0.80
-Ecc.11:3	ok	fall	12		0.80
 Ecc.11:6	ok	that,	15		0.80
 Ecc.11:6	ok	or	20		0.80
 Ecc.11:8	ok	should	4		0.80

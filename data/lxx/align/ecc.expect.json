@@ -184,13 +184,11 @@
     },
     "11": {
       "gaps": 0,
-      "model": 13,
+      "model": 11,
       "leftovers": [
         ["11:1:forth", "supplied-word"],
         ["11:3:fall", "no-greek-word-left"],
-        ["11:3:fall", "no-greek-word-left"],
         ["11:3:northward", "no-greek-word-left"],
-        ["11:3:tree", "no-greek-word-left"],
         ["11:5:hid", "no-greek-word-left"],
         ["11:6:alike", "no-greek-word-left"],
         ["11:6:sort", "supplied-word"],

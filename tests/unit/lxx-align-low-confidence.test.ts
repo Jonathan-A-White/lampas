@@ -457,3 +457,55 @@ describe.skipIf(!real.run)('the real chapters with the model pass and the fix ro
     expect(lines[3]).not.toContain('Peradventure⟨2⟩');
   }, 10 * HOOK_TIMEOUT_MS);
 });
+
+// mw-u2w5klk.349.314: the verbFits rule of mw-u2w5klk.349.264 freed a Greek word in 113 verses whose old model rows put its English in a chunk that renders no Greek ('tree shall fall,' @- in Ecc 11:3 left πεσεῖται and ξύλον bare).
+// The verses are those the rule changed (the stale ones plus the 'has no choice' ones); a finite verb of them with no English is a freed word nobody re-chose.
+const FREED_BY_THE_VERB_RULE =
+  '1Sa 6:10; 2Sa 1:9 1:19 1:25 1:27 6:22; Amo 2:7 4:8 7:9 7:16; Deu 5:11; Ecc 8:3 11:3 12:3; Exo 15:4 18:23; Eze 1:21 3:8 5:7 8:11 10:17 10:22; Gen 4:3 4:5 6:9 7:11 7:20 9:2 12:13 14:10 14:16 23:6 24:45 25:18 25:23 26:18 31:30 32:8 32:16 34:19 34:22 35:16 40:1 41:32 42:28 47:4 47:15 47:21; Hos 5:13; Isa 4:5 5:10 5:15 7:22 8:1 8:8 13:16; Jer 2:7 2:14 2:24 4:13 7:12 7:23 7:32 9:4 9:21; Job 2:4 2:6 5:5 7:6 9:19 9:24 9:31 10:14; Joe 1:11 1:17 2:7; Jos 2:16 6:13 7:12 13:7; Jdg 1:25; Lev 7:8 8:35; Mic 2:4 4:10 6:16 7:2 7:3 7:5 7:8; Num 1:51 2:9 3:15; Oba 1:1; Pro 1:25 3:1 3:31 4:11 4:17 4:20 5:21 7:23; Psa 6:2 7:17 30:14 31:8 34:20 36:20; Rut 2:7 2:21 3:9 3:18 4:17';
+
+const freedVerses = (): Array<[string, number, number]> => {
+  const out: Array<[string, number, number]> = [];
+  let book = '';
+  for (const part of FREED_BY_THE_VERB_RULE.split(/[;\s]+/)) {
+    const ref = /^(\d+):(\d+)$/.exec(part);
+    if (!ref) book = part.toLowerCase();
+    else out.push([book, Number(ref[1]), Number(ref[2])]);
+  }
+  return out;
+};
+
+/** A finite verb (indicative, subjunctive, optative or imperative) by its parsing: V-FDI-3S, V-2AAS-3S; not V-PAP-GSF (a participle) or V-PAN (an infinitive). */
+const isFiniteVerb = (p: string): boolean => /^V-[0-9A-Z]*[ISOM]-/.test(p);
+
+describe.skipIf(!real.run)('the verses the verb rule of the pass by place changed keep their Greek verbs paired (mw-u2w5klk.349.314)', () => {
+  const verses = new Map<string, Verse>();
+  beforeAll(async () => {
+    const dir = (await sharedShip('model')).dir;
+    for (const [book, n, v] of freedVerses()) {
+      const chapter = JSON.parse(readFileSync(join(dir, book, `${n}.json`), 'utf8')) as Chapter;
+      verses.set(`${book} ${n}:${v}`, chapter.verses.find((x) => x.n === v)!);
+    }
+  }, 10 * HOOK_TIMEOUT_MS);
+
+  it('names the 113 verses', () => {
+    expect(freedVerses().length).toBe(113);
+  });
+
+  it('leaves no finite verb of those verses with no English', () => {
+    const bare: string[] = [];
+    for (const [ref, verse] of verses) verse.g.forEach((w, i) => { if (isFiniteVerb(w.p) && !verse.e.some((c) => c.g.includes(i))) bare.push(`${ref} @${i} ${w.t} ${w.p}`); });
+    expect(bare).toEqual([]);
+  });
+
+  it("Ecclesiastes 11:3: the first 'tree' and 'fall' sit on ξύλον and πέσῃ, the second 'tree' on ξύλον (25) and 'shall fall,' on πεσεῖται (23)", () => {
+    const verse = verses.get('ecc 11:3')!;
+    const chunkOf = (text: string, at: number) => verse.e.filter((c) => c.t === text)[at];
+    expect(verse.e.filter((c) => c.t === 'tree').map((c) => c.g.map((i) => verse.g[i].t))).toEqual([['ξύλον'], ['ξύλον']]);
+    expect(chunkOf('tree', 0).g).toEqual([12]);
+    expect(chunkOf('fall', 0).g).toEqual([11]);
+    expect(chunkOf('tree', 1).g).toEqual([25]);
+    expect(verse.e.find((c) => c.t === 'shall fall,')?.g).toEqual([23]);
+    expect(verse.g[23].e).toBeDefined();
+    expect(verse.g[25].e).toBeDefined();
+  });
+});
