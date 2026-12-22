@@ -527,7 +527,7 @@ Jos.10:37#16	V-RPP-NSM	διασῴζω	guess	0.40	guess: the model answered with
 Jos.10:37#25	K-NPN	ὅσος		0.80	
 Jos.10:38#2	V-AAI-3S	ἀποστρέφω		0.80	
 Jos.10:38#6	N-NSM	Ἰσραήλ		0.80	
-Jos.10:38#8	N-ASF	δαβείρ	unsure	0.50	model: unsure
+Jos.10:38#8	N-ASF	Δαβείρ	unsure	0.50	model: unsure
 Jos.10:39#1	V-2AAI-3P	λαμβάνω		0.80	
 Jos.10:39#21	A-ASN	πᾶς		0.80	
 Jos.10:39#22	V-PAP-ASN	ἐμπνέω	guess	0.40	guess: the model answered with no candidates
@@ -676,7 +676,7 @@ Jos.11:20#29	N-ASM	Μωϋσῆς, Μωσῆς		0.80
 Jos.11:21#7	D-DSM	ἐκεῖνος		0.80	
 Jos.11:21#11	N-APM	Ἐνακείμ		0.80	
 Jos.11:21#16	N-GSF	Χεβρών		0.80	
-Jos.11:21#19	N-GSF	δαβείρ	unsure	0.50	model: unsure
+Jos.11:21#19	N-GSF	Δαβείρ	unsure	0.50	model: unsure
 Jos.11:21#22	N-GSF	Ἀναβώθ	unsure	0.50	model: unsure
 Jos.11:21#27	N-GSM	Ἰσραήλ		0.80	
 Jos.11:21#32	N-GSM	Ἰούδας		0.80	

@@ -1,7 +1,7 @@
 ref	parsing	lemma	mark	confidence	note
 1Ki.12:1#4	N-NSM	Ῥοβοάμ		0.80	
-1Ki.12:1#6	N-APN	σίκιμα		0.80	
-1Ki.12:1#9	N-APN	σίκιμα		0.80	
+1Ki.12:1#6	N-APN	Σίκιμα		0.80	
+1Ki.12:1#9	N-APN	Σίκιμα		0.80	
 1Ki.12:1#12	N-NSM	Ἰσραήλ		0.80	
 1Ki.12:3#8	N-ASM	Ῥοβοάμ		0.80	
 1Ki.12:4#4	V-AAI-3S	βαρύνω		0.80	
@@ -288,7 +288,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.12:24#572	T-NSN	ὁ		0.80	
 1Ki.12:24#573	N-NSN	παιδάριον		0.80	
 1Ki.12:24#583	N-NSM	Ἰεροβοάμ		0.80	
-1Ki.12:24#585	N-ASF	σίκιμα		0.80	
+1Ki.12:24#585	N-ASF	Σίκιμα		0.80	
 1Ki.12:24#589	N-GSM	Ἐφραίμ		0.80	
 1Ki.12:24#595	T-GSM	ὁ		0.80	
 1Ki.12:24#596	N-GSM	Ἰσραήλ		0.80	
@@ -371,7 +371,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.12:24#862	N-VSM	Ἰσραήλ		0.80	
 1Ki.12:24#872	V-PNP-ASM	ἡγέομαι		0.80	
 1Ki.12:24#874	V-2API-3S	διασπείρω		0.80	
-1Ki.12:24#879	N-GPN	σίκιμα		0.80	
+1Ki.12:24#879	N-GPN	Σίκιμα		0.80	
 1Ki.12:24#884	T-ASN	ὁ		0.80	
 1Ki.12:24#885	N-ASN	σκήνωμα		0.80	
 1Ki.12:24#886	P-GSM	αὐτός		0.80	
@@ -393,7 +393,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.12:24#923	N-GSM	Ἰούδας		0.80	
 1Ki.12:24#925	N-GSM	Βενιαμίν		0.80	
 1Ki.12:24#931	N-ASM	Ἰεροβοάμ		0.80	
-1Ki.12:24#933	N-APN	σίκιμα		0.80	
+1Ki.12:24#933	N-APN	Σίκιμα		0.80	
 1Ki.12:24#936	N-NSN	ῥῆμα		0.80	
 1Ki.12:24#939	N-ASM	Σαμαίας		0.80	
 1Ki.12:24#944	T-DSM	ὁ		0.80	
