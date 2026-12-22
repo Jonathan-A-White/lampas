@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.695
+_2026-12-22_
+- Fixed: in the Septuagint a tap on a noun such as 'tabernacle' in Numbers 1:51 opens its own Greek word, not the verb beside it.
+
 ## 0.7.694
 _2026-12-22_
 - New: The Maps sheet you open from the split's "A map" row has a title you can tap to go back and pick another split option.
