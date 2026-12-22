@@ -342,6 +342,9 @@ export interface VerseShare {
   sure: number;
 }
 
+/** Whether the Greek word at `g` is an article right before an infinitive in the dative or genitive: the article of an articular infinitive ('in the pitching', ἐν τῷ παρεμβάλλειν; 'of the going', τοῦ πορεύεσθαι). */
+const articularInfinitive = (words: readonly GreekWord[], g: number): boolean => /^T-[DG]S[MFN]$/.test(words[g].p) && /^V-[0-9A-Z]*N$/.test(words[g + 1]?.p ?? '');
+
 /**
  * Aligns one verse: the English of its one chunk is cut into chunks, one for each English word paired to a Greek word, and one for each run of the English left over. A verse that has no
  * English, or that is already cut, is given back as it is.
@@ -395,6 +398,8 @@ export function alignVerse(verse: Verse, gloss: (lemma: string) => string): { ve
   const paired = new Map([...pairs, ...loose].map((p) => [p.g, p]));
   for (let g = 0; g < n; g++) {
     if (usedG.has(g) || kinds[g] !== 'article') continue;
+    // the article of an infinitive that has no English (yet) has no 'the' of the noun after it: that one is the noun's article's (mw-u2w5klk.349.315)
+    if (articularInfinitive(verse.g, g) && !paired.has(g + 1)) continue;
     for (let k = g + 1; k < Math.min(n, g + 4); k++) {
       const noun = paired.get(k);
       if (!noun) continue;
@@ -423,7 +428,31 @@ export function alignVerse(verse: Verse, gloss: (lemma: string) => string): { ve
       });
     }
   }
-  const all = [...pairs, ...loose].sort((a, b) => a.t - b.t);
+  // an article the chain or a pass gave a 'the' goes with the noun after the infinitive, not with the infinitive, unless the English of the infinitive itself comes right after that 'the' ('in the keeping', Psa 18:12):
+  // the 'the' is let go, and the article of the noun takes it if the English noun is the word right after it (Num 1:51: τῷ παρεμβάλλειν τὴν σκηνὴν, 'in pitching the tabernacle', mw-u2w5klk.349.315)
+  const byG = new Map([...pairs, ...loose].map((p) => [p.g, p]));
+  const dropped = new Set<Pair>();
+  for (const p of [...pairs, ...loose]) {
+    if (kinds[p.g] !== 'article' || !articularInfinitive(verse.g, p.g)) continue;
+    if (byG.get(p.g + 1)?.t === p.t + 1) continue;
+    dropped.add(p);
+    usedG.delete(p.g);
+    usedT.delete(p.t);
+  }
+  const kept = [...pairs, ...loose].filter((p) => !dropped.has(p));
+  const regiven: Pair[] = [];
+  for (const p of dropped) {
+    for (let g = p.g + 1; g < n; g++) {
+      if (usedG.has(g) || kinds[g] !== 'article') continue;
+      const noun = kept.filter((q) => q.g > g && q.g < Math.min(n, g + 4)).sort((a, b) => a.g - b.g)[0];
+      if (!noun || noun.t - 1 !== p.t) continue;
+      usedG.add(g);
+      usedT.add(p.t);
+      regiven.push({ g, t: p.t, c: 0.5 });
+      break;
+    }
+  }
+  const all = [...kept, ...regiven].sort((a, b) => a.t - b.t);
 
   // chunks in English order: a chunk for each paired word, a remainder for each run of the others
   const chunks: EnglishChunk[] = [];

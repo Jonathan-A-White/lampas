@@ -203,6 +203,58 @@ describe('how a word is paired', () => {
     });
   });
 
+  // mw-u2w5klk.349.315: an article right before an infinitive that holds no English was given the 'the' of the noun after it, so τῷ (ἐν τῷ παρεμβάλλειν τὴν σκηνὴν, Num 1:51's second half 'in pitching the
+  // tabernacle') held the 'the' of 'the tabernacle' and τὴν, the article of the noun, had none: the 'the' of such an article is the noun's, and the infinitive's own, if it has one, is the one right before it
+  describe("the article of an articular infinitive takes no 'the' of the noun after it (mw-u2w5klk.349.315)", () => {
+    const glosses: Record<string, string> = {
+      καί: 'and', ἐν: 'in/on/among', ὁ: 'the/this/who', ἐξαίρω: 'to expel', σκηνή: 'tent', καθαιρέω: 'to take down', αὐτός: 'it/s/he', Λευΐτης: 'Levite', παρεμβάλλω: 'to encamp',
+      ἀνίστημι: 'to arise (aorist ἀνέστην)', ἀλλογενής: 'foreign', προσπορεύομαι: 'to approach', ἀποθνήσκω: 'to die (aorist ἀπέθανον)',
+    };
+    const lexicon = (l: string): string => glosses[l] ?? '';
+    const chunkOf = (out: Verse, i: number) => out.e.find((c) => c.g.includes(i));
+    // Num 1:51 as the aligner reads it: the lexicon says σκηνή is 'tent' and ἐξαίρω 'to expel', so neither 'tabernacle' nor 'removing' pairs by its gloss
+    const num151 = (): Verse => {
+      const g = ([
+        ['καὶ', 'kai', 'καί', 'CONJ'], ['ἐν', 'en', 'ἐν', 'PREP'], ['τῷ', 'tō', 'ὁ', 'T-DSN'], ['ἐξαίρειν', 'exairein', 'ἐξαίρω', 'V-PAN'], ['τὴν', 'tēn', 'ὁ', 'T-ASF'], ['σκηνὴν', 'skēnēn', 'σκηνή', 'N-ASF'],
+        ['καθελοῦσιν', 'kathelousin', 'καθαιρέω', 'V-FAI-3P'], ['αὐτὴν', 'autēn', 'αὐτός', 'P-ASF'], ['οἱ', 'hoi', 'ὁ', 'T-NPM'], ['Λευεῖται,', 'leueitai', 'Λευΐτης', 'N-NPM'], ['καὶ', 'kai', 'καί', 'CONJ'],
+        ['ἐν', 'en', 'ἐν', 'PREP'], ['τῷ', 'tō', 'ὁ', 'T-DSN'], ['παρεμβάλλειν', 'paremballein', 'παρεμβάλλω', 'V-PAN'], ['τὴν', 'tēn', 'ὁ', 'T-ASF'], ['σκηνὴν', 'skēnēn', 'σκηνή', 'N-ASF'],
+        ['ἀναστήσουσιν·', 'anastēsousin', 'ἀνίστημι', 'V-FAI-3P'], ['καὶ', 'kai', 'καί', 'CONJ'], ['ὁ', 'ho', 'ὁ', 'T-NSM'], ['ἀλλογενὴς', 'allogenēs', 'ἀλλογενής', 'A-NSM'], ['ὁ', 'ho', 'ὁ', 'T-NSM'],
+        ['προσπορευόμενος', 'prosporeuomenos', 'προσπορεύομαι', 'V-PNP-NSM'], ['ἀποθανέτω.', 'apothanetō', 'ἀποθνήσκω', 'V-2AAM-3S'],
+      ] as const).map(([t, tr, l, p]) => word(t, tr, l, p));
+      return verseOf('And in removing the tabernacle, the Levites shall take it down, and in pitching the tabernacle they shall set it up: and let the stranger that advances to touch it die.', g);
+    };
+
+    it("gives neither τῷ of Num 1:51 (before ἐξαίρειν, before παρεμβάλλειν) the 'the' of 'the tabernacle'", () => {
+      const out = alignVerse(num151(), lexicon).verse;
+      expect(chunkOf(out, 2)).toBeUndefined();
+      expect(chunkOf(out, 12)).toBeUndefined();
+      expect(joined(out)).toBe(joined(num151()));
+    });
+
+    it("gives that 'the' to the article of the noun, τὴν, when the noun's own English is paired (the article pass)", () => {
+      const out = alignVerse(num151(), (l) => (l === 'σκηνή' ? 'tabernacle' : lexicon(l))).verse;
+      expect(chunkOf(out, 2)).toBeUndefined();
+      expect(chunkOf(out, 12)).toBeUndefined();
+      expect(chunkOf(out, 4)?.t).toBe('the');
+      expect(chunkOf(out, 14)?.t).toBe('the');
+      expect(chunkOf(out, 5)?.t).toBe('tabernacle,');
+      expect(chunkOf(out, 15)?.t).toBe('tabernacle');
+    });
+
+    it("keeps the 'the' right before the infinitive's own English: 'in the keeping' (Psa 18:12), 'in the construction' (1Ki 6:12)", () => {
+      const verse = verseOf('in the keeping of them', [word('ἐν', 'en', 'ἐν', 'PREP'), word('τῷ', 'tō', 'ὁ', 'T-DSN'), word('φυλάσσειν', 'phylassein', 'φυλάσσω', 'V-PAN')]);
+      const out = alignVerse(verse, (l) => ({ ἐν: 'in', φυλάσσω: 'keeping' })[l] ?? '').verse;
+      expect(chunkOf(out, 1)?.t).toBe('the');
+      expect(chunkOf(out, 2)?.t).toBe('keeping');
+    });
+
+    it("still gives an article its 'the' when the word after it is no infinitive", () => {
+      const verse = verseOf('in the tabernacle,', [word('ἐν', 'en', 'ἐν', 'PREP'), word('τῇ', 'tē', 'ὁ', 'T-DSF'), word('σκηνῇ', 'skēnē', 'σκηνή', 'N-DSF')]);
+      const out = alignVerse(verse, (l) => ({ ἐν: 'in', σκηνή: 'tabernacle' })[l] ?? '').verse;
+      expect(chunkOf(out, 1)?.t).toBe('the');
+    });
+  });
+
   it('carries the supplied words of Brenton\'s brackets to the chunk they fall in', () => {
     const verse = verseOf('God was good', [word('θεὸς', 'theos', 'θεός', 'N-NSM')], [1]);
     const out = alignVerse(verse, () => 'God').verse;
