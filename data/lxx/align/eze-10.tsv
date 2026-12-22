@@ -109,11 +109,12 @@ Eze.10:17	1	When	-		0.80
 Eze.10:17	2	the wheels	-		0.80
 Eze.10:17	3	when	-		0.80
 Eze.10:17	4	mounted up,	-		0.80
-Eze.10:17	5	wheels	-		0.80
-Eze.10:17	5	mounted	10		0.80
-Eze.10:17	5	up	-		0.80
-Eze.10:17	6	the	-		0.80
-Eze.10:17	7	of	-		0.80
+Eze.10:17	4	the	-		0.80
+Eze.10:17	4	wheels	-		0.80
+Eze.10:17	4	mounted	10		0.80
+Eze.10:17	4	up	-		0.80
+Eze.10:17	5	the	-		0.80
+Eze.10:17	6	of	-		0.80
 Eze.10:18	1	Then the	0		0.80
 Eze.10:18	2	of the	-		0.80
 Eze.10:18	3	departed	-		0.80
@@ -184,7 +185,7 @@ Eze.10:10	fix	as if there should	8,9,10		0.80
 Eze.10:11	fix	When they went, they went on their	0,1,2,3,4,5,9		0.80
 Eze.10:11	fix	when they went,	12,13,14,15		0.80
 Eze.10:15	fix	living creature	6		0.80
-Eze.10:16	fix	cherubs went,	3,4,5		0.80
+Eze.10:16	fix	the cherubs went,	3,4,5		0.80
 Eze.10:16	fix	went,	6		0.80
 Eze.10:16	fix	and when	13,14,15		0.80
 Eze.10:16	fix	lifted up	16		0.80

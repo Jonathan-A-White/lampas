@@ -1,6 +1,7 @@
 ref	run	text	g	mark	confidence
 Mic.7:1	1	me! for I am	-		0.80
 Mic.7:1	2	one	-		0.80
+Mic.7:1	3	the	-		0.80
 Mic.7:1	3	vintage,	-		0.80
 Mic.7:1	3	when there is	14		0.80
 Mic.7:1	4	cluster	-		0.80
