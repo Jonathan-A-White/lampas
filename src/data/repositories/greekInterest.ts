@@ -118,6 +118,17 @@ export async function holdsAReader(): Promise<boolean> {
   return settings > 0 || talks > 0;
 }
 
+// A move reads both dials at its start and writes the settings both dials share, so two moves that overlap (the Hebrew raise of setLanguages and a tap on the Greek dial) would each
+// work from a level the other was about to change and could write the shared settings in the wrong order (mw-qtu3zvz.180). Every move that reads the dials and then writes waits its
+// turn behind the one before it; a move that fails does not stop the ones after it. The private functions (moveDial, chooseLanguages) never take a turn themselves, so one that runs
+// inside a turn cannot wait on its own.
+let turns: Promise<unknown> = Promise.resolve();
+function inTurn<T>(run: () => Promise<T>): Promise<T> {
+  const result = turns.then(run);
+  turns = result.catch(() => undefined);
+  return result;
+}
+
 /** What the managed settings stand for after a dial of `lang` moves from `from` to `to` while the other dial stands at `other`: the higher of the two dials, before and after. */
 async function moveDial(lang: InterestLang, to: InterestLevel): Promise<void> {
   const [greek, hebrew] = await Promise.all([getGreekInterest(), getHebrewInterest()]);
@@ -149,10 +160,10 @@ async function moveDial(lang: InterestLang, to: InterestLevel): Promise<void> {
 }
 
 /** Moves the Greek dial to `to`: what the steps it passes bring in, what the lower steps hide turned off (his values kept), then the level itself. */
-export const setGreekInterest = (to: GreekLevel): Promise<void> => moveDial('grc', to);
+export const setGreekInterest = (to: GreekLevel): Promise<void> => inTurn(() => moveDial('grc', to));
 
 /** Moves the Hebrew dial to `to`, the same way. */
-export const setHebrewInterest = (to: HebrewLevel): Promise<void> => moveDial('hbo', to);
+export const setHebrewInterest = (to: HebrewLevel): Promise<void> => inTurn(() => moveDial('hbo', to));
 
 /** Which languages he reads, as the two dials stand. */
 export async function getLanguages(): Promise<Languages> {
@@ -171,22 +182,23 @@ const interestOrOne = (n: number): InterestLevel => (Number.isInteger(n) && n >=
 /** Chooses the languages he reads by moving the dials: a language chosen has its dial raised from 0 to the level it was left at (else 1), a language dropped has its dial
  * put at 0 (its level kept for the way back). The dials that go up move first, the higher first (so what the lower one passes is already there, and his kept values win over the
  * starting values of the steps), and the ones that go down after, so a setting the other dial still shows is never turned off on the way. */
-export async function setLanguages(to: Languages): Promise<void> {
+export const setLanguages = (to: Languages): Promise<void> => inTurn(() => chooseLanguages(to));
+async function chooseLanguages(to: Languages): Promise<void> {
   const [greek, hebrew] = await Promise.all([getGreekInterest(), getHebrewInterest()]);
   const wantGreek = to === 'greek' || to === 'both';
   const wantHebrew = to === 'hebrew' || to === 'both';
   const raises: { level: InterestLevel; move(): Promise<void> }[] = [];
   if (wantGreek && greek === 0) {
     const level = await levelToRestore('grc');
-    raises.push({ level, move: () => setGreekInterest(level) });
+    raises.push({ level, move: () => moveDial('grc', level) });
   }
   if (wantHebrew && hebrew === 0) {
     const level = await levelToRestore('hbo');
-    raises.push({ level, move: () => setHebrewInterest(level) });
+    raises.push({ level, move: () => moveDial('hbo', level) });
   }
   for (const raise of raises.sort((a, b) => b.level - a.level)) await raise.move();
-  if (!wantGreek && greek > 0) await setGreekInterest(0);
-  if (!wantHebrew && hebrew > 0) await setHebrewInterest(0);
+  if (!wantGreek && greek > 0) await moveDial('grc', 0);
+  if (!wantHebrew && hebrew > 0) await moveDial('hbo', 0);
 }
 
 /** Places the phone on the dial, once: the saved level if there is one, else the start level a test left in localStorage, else 0 for a phone with nothing of a reader
@@ -207,14 +219,16 @@ export async function placeGreekInterest(): Promise<GreekLevel> {
 }
 
 /** Raises the dial to `to` when it stands lower (a tap on an offer of the Greek is his yes to it); never lowers it. */
-export async function raiseGreekInterest(to: GreekLevel): Promise<void> {
-  if ((await getGreekInterest()) < to) await setGreekInterest(to);
-}
+export const raiseGreekInterest = (to: GreekLevel): Promise<void> =>
+  inTurn(async () => {
+    if ((await getGreekInterest()) < to) await moveDial('grc', to);
+  });
 
 /** Raises the Hebrew dial to `to` when it stands lower; never lowers it. */
-export async function raiseHebrewInterest(to: HebrewLevel): Promise<void> {
-  if ((await getHebrewInterest()) < to) await setHebrewInterest(to);
-}
+export const raiseHebrewInterest = (to: HebrewLevel): Promise<void> =>
+  inTurn(async () => {
+    if ((await getHebrewInterest()) < to) await moveDial('hbo', to);
+  });
 
 /** Places the phone on both dials, once, at the app's start (src/main.tsx): the Greek dial as placeGreekInterest has it, then the Hebrew dial where it was saved, else where its
  * test seam (HEBREW_START_KEY) says, else equal to the Greek one: everything Hebrew hung off the Greek step before, so nothing he could see vanishes (PROVISIONAL). A phone with
