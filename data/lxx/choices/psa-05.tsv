@@ -127,7 +127,7 @@ Psa.55:1#3	N-ASN	τέλος		0.80
 Psa.55:1#7	T-GSM	ὁ		0.80	
 Psa.55:1#9	T-GPN	ὁ	unsure	0.50	model: unsure
 Psa.55:1#10	A-GPN	ἅγιος	unsure	0.50	model: unsure
-Psa.55:1#11	V-RPP-GSM	μακρύνω	guess	0.40	guess: the model answered with no candidates
+Psa.55:1#11	V-RPP-GSM	μακρύνω		0.80	
 Psa.55:1#12	T-DSM	ὁ		0.80	
 Psa.55:1#13	N-DSM	Δαυείδ, Δαυίδ, Δαβίδ		0.80	
 Psa.55:1#22	N-DSF	Γέθ	unsure	0.50	model: unsure

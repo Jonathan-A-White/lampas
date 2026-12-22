@@ -42,6 +42,8 @@
 //      Story mw-u2w5klk.946: the verbs V of `paradigmReadings`: the perfect participle whose augment stands inside its prefix (παρηλλαγμένον, διεγνωσμένον, ηὐλογημένον, κατηραμένον: 10c, `deaugmentedStems`), the second aorist subjunctive of τίθημι, ἵστημι, γινώσκω and the aorist
 //      passive subjunctive in -ῶσιν of a stem the rules cannot guess (θῶσιν, ὑποστῶσιν, καταγνῶσιν, κατασφαγῶσιν: 11d, 19c), the contracted future of a liquid verb and of φαίνω (φανοῦνται V-FDI: 13c), the λημψ- future (ἐπιλήμψονται: 24b), the second aorist imperative of φέρω and the middle
 //      infinitive of δίδωμι (ἐνέγκετε, ἀποδόσθαι: 16c, 16d), a compound's augmentless aorist (ἐξαποστείλατε: 6c) and Morpheus's variant verbs (καταλιμπάνω for καταλείπω: `variantReadings`).
+//      Story mw-u2w5klk.963: the perfect passive participle of the verbs the New Testament lacks or spells otherwise (rules 10 and 10c, `perfectParticipleLemmas`): the stem of a verb in -αίνω, -είνω and -ύνω (καθυφασμένων, ἀπεκταμμένων, προσεσημαμμένων, μεμακρυμμένου), ῥώννυμι (ἐρρωμένων), a verb in -κνυμι with ι
+//      for ει (ἀποδεδιγμένων), φέρω's ἐνηνεγ- (διενηνεγμένων), βδ- without a reduplication (ἐβδελυγμένων) and seven more verbs in `LEXICON_LACKS`.
 //  10. the short forms of ἐγώ and σύ in an accent TAGNT has no row for (story mw-u2w5klk.430: 1Sa.22:23#12 μοῦ was P-1NS, P-2NS, P-NSM and μής): the pronoun's own reading beside them (`SHORT_PRONOUNS`, in `shapeReadings`); it leads the listing, and the lemma the rules made of the form itself (μοῦ) and Morpheus's other lemma (μής) are hidden (story mw-u2w5klk.865: Hos.13:14#24).
 //  11. a possessive adjective (σός, ἐμός, ἡμέτερος, ὑμέτερος) in each gender and number its ending has (story mw-u2w5klk.462; now `adjectiveReadings`, rule 16; in `shapeReadings`): TAGNT tags only the ones it shows (σόν S-2SASN), so σὸν masculine (Pro.1:14#3) and σοῖς neuter (Pro.3:22#21) were guesses; beside the candidates, in the person the lemma has.
 //  12. the masculine of an adjective's form (story mw-u2w5klk.485; `adjectiveReadings`, in `shapeReadings`): καθαρόν is TAGNT's A-ASN and A-NSN and also the masculine accusative (Job.22:25#9), so an adjective in -ος is offered the masculine
@@ -341,7 +343,7 @@ const PERFECT_PARTICIPLE_ENDINGS: ReadonlyArray<readonly [string, readonly strin
 const PERFECT_STEM_ENDINGS: Readonly<Record<string, readonly string[]>> = {
   μ: ['πτω', 'πω', 'βω', 'φω'],
   σ: ['θω', 'τω', 'δω', 'ζω', 'σω'],
-  γ: ['γω', 'κω', 'χω', 'ττω', 'σσω', 'ζω', 'σγω'],
+  γ: ['γω', 'κω', 'χω', 'ττω', 'σσω', 'ζω', 'σγω', 'κνυμι'],
   κ: ['κω', 'χω', 'γω'],
   χ: ['χω', 'κω', 'γω'],
   ρ: ['ρω'],
@@ -357,6 +359,13 @@ function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
   if (PERFECT_STEM_ENDINGS[last]) for (const e of PERFECT_STEM_ENDINGS[last]) bases.push(`${stem.slice(0, -1)}${e}`);
   // a vowel verb's perfect passive stem takes a -σ- (τετέλεσμαι: συντετελεσμένων is συντελέω; story mw-u2w5klk.946)
   if (last === 'σ' && 'αεο'.includes(stem.slice(-2, -1))) bases.push(`${stem.slice(0, -1)}ω`);
+  // a verb in -αίνω has -ασ- (ὕφασμαι: καθυφασμένων is καθυφαίνω) and -αμ- before the participle's own μ (σεσήμαμμαι: προσεσημαμμένων); a verb in -είνω or -έννω that loses its ν takes -αμ- (ἔκταμμαι: ἀπεκταμμένων is ἀποκτείνω, ἀποκτέννω;
+  // the stem's ablaut is put back, as `presentVowels` does for the deaugmented stems of rule 10c); story mw-u2w5klk.963
+  if ((last === 'σ' || last === 'μ') && stem.slice(-2, -1) === 'α') bases.push(`${stem.slice(0, -2)}αινω`, ...(last === 'μ' ? [`${stem.slice(0, -2)}εινω`, `${stem.slice(0, -2)}εννω`] : []));
+  // ῥώννυμι (ἔρρωμαι: ἐρρωμένων), the ρ doubled by the augment, off an augment ε that a prefix may have before it
+  // a verb in -ύνω or -ίνω has -υμ- or -ιμ- before the participle's own μ (μεμακρυμμένου, πεπληθυμμένη)
+  if (last === 'μ' && 'υι'.includes(stem.slice(-2, -1))) bases.push(`${stem.slice(0, -1)}νω`);
+  if (stem.endsWith('ρρω')) bases.push(`${stem.slice(0, -3).replace(/ε$/u, '')}ρωννυμι`);
   if (vowels.includes(last)) {
     bases.push(`${stem}ω`);
     if (last === 'η') bases.push(`${stem.slice(0, -1)}εω`, `${stem.slice(0, -1)}αω`, `${stem.slice(0, -1)}ω`);
@@ -370,10 +379,10 @@ function perfectParticipleLemmas(stem: string, lexicon: Lexicon): string[] {
     // and no ε before a consonant cluster the reduplication is (ἐσκευασμένον, σκευάζω); story mw-u2w5klk.775
     const written = new Set([base, assimilatedStart(base) ?? base]);
     for (const w of [...written]) {
-      const diphthong = w.replace(/(?<![αεο])ι(?=[^αειουηω]+ω$)/u, 'ει');
+      const diphthong = w.replace(/(?<![αεο])ι(?=[^αειουηω]+(ω|υμι)$)/u, 'ει');
       if (diphthong !== w) written.add(diphthong);
       if (/^ερ[^αειουηω]*[αειουηω]/u.test(w)) written.add(w.slice(1));
-      if (/^ε(σκ|στ|σπ|ζ|ψ|ξ)/u.test(w)) written.add(w.slice(1));
+      if (/^ε(σκ|στ|σπ|ζ|ψ|ξ|βδ)/u.test(w)) written.add(w.slice(1));
       // καθερ- for καθαρ- (κεκαθερισμένον, 2Ma.14:36#14; story mw-u2w5klk.946)
       if (/καθερ/u.test(w)) written.add(w.replace('καθερ', 'καθαρ'));
     }
@@ -583,7 +592,7 @@ function assimilatedStart(stem: string): string | undefined {
  */
 const IRREGULAR_STEMS: ReadonlyArray<readonly [string, string]> = [
   ['γνωσ', 'γινωσκω'], ['γνωσ', 'γιγνωσκω'], ['βρω', 'εσθιω'], ['οφ', 'οραω'], ['ληφ', 'λαμβανω'], ['τε', 'τιθημι'], ['χυ', 'χεω'], ['βλη', 'βαλλω'], ['σβεσ', 'σβεννυμι'], ['πλησ', 'πιμπλημι'],
-  ['ενεχ', 'φερω'], ['ριφ', 'ριπτω'], ['ριφ', 'ρριπτω'], ['ραγ', 'ρηγνυμι'], ['ταφ', 'θαπτω'], ['ωσ', 'ωθεω'], ['ολεσ', 'ολλυμι'], ['στα', 'ιστημι'], ['στησ', 'ιστημι'], ['μνησ', 'μιμνησκω'], ['διδαχ', 'διδασκω'],
+  ['ενεχ', 'φερω'], ['ριφ', 'ριπτω'], ['ριφ', 'ρριπτω'], ['ραγ', 'ρηγνυμι'], ['ταφ', 'θαπτω'], ['ωσ', 'ωθεω'], ['ολεσ', 'ολλυμι'], ['στα', 'ιστημι'], ['στησ', 'ιστημι'], ['ενηνεγ', 'φερω'], ['μνησ', 'μιμνησκω'], ['διδαχ', 'διδασκω'],
   ['ιλασ', 'ιλασκομαι'], ['πλασ', 'πλασσω'], ['πασ', 'πασσω'], ['τρωσ', 'τιτρωσκω'], ['πρησ', 'πιμπρημι'], ['τα', 'τεινω'], ['τρω', 'τιτρωσκω'], ['βοσκη', 'βοσκω'], ['σω', 'σωζω'], ['τακ', 'τηκω'], ['σαπ', 'σηπω'], ['κλαυσ', 'κλαιω'], ['καυ', 'καιω'], ['σχε', 'εχω'], ['αλω', 'αλισκω'], ['ρυ', 'ρεω'], ['αισθη', 'αισθανομαι'], ['πετασ', 'πεταννυμι'], ['βη', 'βαινω'],
 ];
 
@@ -920,8 +929,10 @@ const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.g
  * ἀντικαταλλασσόμενον (Sir.46:12#13), ἐπανελόμενον (2Ma.14:2#4), ἀναμίσγω (ἀναμίξαι, Eze.46:14#17: Morpheus's lemma for it), ἐκφαίνω (ἐκφάνωσιν, Sir.38:33#18: the liquid aorist subjunctive, rule 19; story mw-u2w5klk.895), ἀπομαίνομαι (ἀπομανῶσιν, Dan.12:4#16: the second aorist passive subjunctive, rule 19b; story mw-u2w5klk.937).
  * Story mw-u2w5klk.956: the verbs of nine subjunctives the Septuagint has and the New Testament lacks (Morpheus's lemmas, for a book or a host with no cache): συμποιέω (συνποιῶσιν, 1Es.6:27#9), ὑπαγορεύω (1Es.6:29#21),
  * διεραυνάω (Wis.13:7#7), ἐπευθυμέω (Wis.18:6#13), ἐπιπροσθέω (Sip.1:10#2), ἐπεκχέω (Jdt.15:4#23) and μετεγείρω (1En.22:13#40).
+ * Story mw-u2w5klk.963: the verbs of seven perfect passive participles (rules 10 and 10c): φιλοπονέω (πεφιλοπονημένων, Sip.1:12#7), σκευάζω (ἐσκευασμένον, Sir.49:1#6), ὑπογράφω (ὑπογεγραμμένον, 2Ma.11:17#10),
+ * προαποδείκνυμι (προαποδεδιγμένων, 3Ma.2:25#14), μηχανάομαι (μεμηχανημένων, 3Ma.5:28#12), προσημαίνω (προσεσημαμμένων, 3Ma.5:47#27) and ἀπαγορεύω (ἀπηγορευμένων, 4Ma.1:34#11).
  */
-const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω', 'ἐκφαίνω', 'ἀπομαίνομαι', 'θωρακίζω', 'συμποιέω', 'ὑπαγορεύω', 'διεραυνάω', 'ἐπευθυμέω', 'ἐπιπροσθέω', 'ἐπεκχέω', 'μετεγείρω'].map((l) => l.normalize('NFC'));
+const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω', 'ἐκφαίνω', 'ἀπομαίνομαι', 'θωρακίζω', 'συμποιέω', 'ὑπαγορεύω', 'διεραυνάω', 'ἐπευθυμέω', 'ἐπιπροσθέω', 'ἐπεκχέω', 'μετεγείρω', 'φιλοπονέω', 'σκευάζω', 'ὑπογράφω', 'προαποδείκνυμι', 'μηχανάομαι', 'προσημαίνω', 'ἀπαγορεύω'].map((l) => l.normalize('NFC'));
 const WITH_LACKS = new WeakMap<Lexicon, Lexicon>();
 /** The lexicon with `LEXICON_LACKS` in it, where TBESG has none of that spelling (once for a lexicon). */
 function withLexiconLacks(lexicon: Lexicon): Lexicon {
