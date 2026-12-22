@@ -17,5 +17,5 @@ describe('Playwright loading the specs', () => {
     expect(output).not.toMatch(/Error/);
     expect(status).toBe(0);
     expect(output).toMatch(/Total: [1-9]\d* tests? in/);
-  }, 60_000);
+  }, 180_000); // each case starts `npx playwright test --list`: 39 s for both alone at load 25 (mw-fnvjof.17.525), so a host at twice its cores gets room
 });

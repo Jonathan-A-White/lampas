@@ -15,7 +15,7 @@ export function useChapter(book: string, chapterN: number) {
   const lxx = isHebrewBook(book) ? septuagint : undefined;
   useEffect(() => {
     let current = true;
-    loadChapter(book, chapterN).then(
+    loadChapter(book, chapterN, lxx === undefined ? undefined : lxx === 'on').then(
       (c) => current && (setFailed(false), setChapter(c)),
       () => current && setFailed(true),
     );

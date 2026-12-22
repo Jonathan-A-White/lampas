@@ -405,9 +405,11 @@ export function loadOwnChapter(book: string, n: number): Promise<Chapter> {
 /**
  * Fetches /data/<book>/<n>.json once; later and concurrent callers share the one request. An Old Testament book while Settings > Old Testament in Greek (Septuagint) is On is the Septuagint's chapter
  * of public/data-lxx that holds Lampas's chapter `n` (src/data/lxxChapter.ts; its `chapter` is the Greek number, `lang` 'grc'), when the book is shipped there, else the Hebrew as ever.
+ * `septuagintKnown` is the setting as the caller already has it (true is On); absent, the settings database is asked (and taken as Off past chapterWait.settingMs).
  */
-export async function loadChapter(book: string, n: number): Promise<Chapter> {
-  const septuagint = isHebrewBook(book) && (await septuagintIsOn());
+export async function loadChapter(book: string, n: number, septuagintKnown?: boolean): Promise<Chapter> {
+  // A caller that already holds the setting (useChapter reads it live) passes it: the database is not asked again, so a late answer is not taken as Off and the chapter on screen turned to the Hebrew (mw-fnvjof.17.525)
+  const septuagint = isHebrewBook(book) && (septuagintKnown ?? (await septuagintIsOn()));
   const key = keyOf(book, n, septuagint);
   const known = chapters.get(key);
   if (known) return known;
