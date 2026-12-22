@@ -149,7 +149,8 @@ export function whenMicClosed(then: () => void): () => void {
     timer = setTimeout(go, MIC_SETTLE_MS);
   }
   if (wakesOpen === 0) {
-    const left = MIC_SETTLE_MS - (Date.now() - closedAt);
+    // never longer than the settle itself: a clock set back since the microphone closed must not hold the sentence until it catches up
+    const left = Math.min(MIC_SETTLE_MS, MIC_SETTLE_MS - (Date.now() - closedAt));
     if (left <= 0) {
       then();
       return () => undefined;
