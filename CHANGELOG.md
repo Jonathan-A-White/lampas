@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.699
+_2026-12-22_
+- Fixed: Tapping 'the spies' in Joshua 2:8 and 'they said' in Joshua 2:24 now opens the one Greek word you tapped, not two.
+
 ## 0.7.698
 _2026-12-22_
 - Fixed: the name Elam in the Septuagint now shows under its own name and no longer under the word for the temple's porch.
