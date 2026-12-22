@@ -134,7 +134,7 @@ describe('a clock set back after a voice or a microphone went quiet does not hol
       const give = wait(() => {
         calledAt = performance.now();
       });
-      await new Promise((resolve) => setTimeout(resolve, within));
+      await waitFor(() => expect(calledAt).not.toBeNull(), { timeout: within }).catch(() => undefined); // not called within the window: reported as null
       give();
       return calledAt === null ? null : calledAt - startedAt;
     } finally {
