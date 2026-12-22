@@ -4,6 +4,7 @@
 //   .594 συνατήσεται (Ecc.9:11#38): συναντάω's future with its ν dropped (paradigm rule 27)
 //   .681 ἐγγίζουσι (7b), ἀναμίξαι (the future stem in -ξ- of a verb in -σγω), εἵν (on main already: pinned), ἁλεεῖς (ἁλιεύς, spelled -εεύς)
 //   .684 a middle or passive participle in -μενων from its verb (rule 10b): the five words and the sweep's -μενον words
+//   .956 nine subjunctives in -ῶσιν/-σωσιν of verbs the New Testament lacks (ξωογονήσωσιν, συνποιῶσιν, ὑπαγορεύσωσιν, διεραυνῶσιν, ἐπευθυμήσωσιν, ἐπιπροσθῶσιν, ἐπεκχυθῶσιν, περιστήσωσιν, μετεγερθῶσιν)
 //   .694 ἐμπεσοῦμαι (2Sa.24:14#11): Morpheus's ἐμπίτνω is ἐμπίπτω, and its future is the deponent's too
 import { describe, expect, it } from 'vitest';
 import { completeReadings, paradigmReadings } from '../../scripts/lxx/complete';
@@ -21,7 +22,7 @@ const lexicon = readTbesg(
     ['παραλλάσσω', 'G:V'], ['διαγινώσκω', 'G:V'], ['καθαρίζω', 'G:V'], ['εὐλογέω', 'G:V'], ['καταράομαι', 'G:V'], ['ἐπιλαμβάνω', 'G:V'], ['καταλείπω', 'G:V'], ['καταλιμπάνω', 'G:V'], ['κατασφάζω', 'G:V'],
     ['θάπτω', 'G:V'], ['κατακρύπτω', 'G:V'], ['ῥήγνυμι', 'G:V'], ['κατορύσσω', 'G:V'], ['σήπω', 'G:V'], ['τίθημι', 'G:V'], ['ὑφίστημι', 'G:V'], ['καταγινώσκω', 'G:V'], ['φαίνω', 'G:V'], ['ἐπιφαίνω', 'G:V'],
     ['ἀναφαίνω', 'G:V'], ['ἐξαποστέλλω', 'G:V'], ['φέρω', 'G:V'], ['ἀποδίδωμι', 'G:V'], ['ἐπαποστέλλω', 'G:V'], ['ἐξαίρω', 'G:V'], ['ἕψω', 'G:V'], ['κυκλόω', 'G:V'], ['λαμβάνω', 'G:V'],
-    ['συντελέω', 'G:V'], ['περιβάλλω', 'G:V'], ['στίλβω', 'G:V'], ['λογίζομαι', 'G:V'], ['ἀφηγέομαι', 'G:V'], ['ἄνω', 'G:V'], ['συμψάω', 'G:V'],
+    ['συντελέω', 'G:V'], ['περιβάλλω', 'G:V'], ['στίλβω', 'G:V'], ['λογίζομαι', 'G:V'], ['ἀφηγέομαι', 'G:V'], ['ἄνω', 'G:V'], ['συμψάω', 'G:V'], ['ζωογονέω', 'G:V'], ['περιΐστημι', 'G:V'], ['ποιέω', 'G:V'],
   ]
     .map(([l, p], i) => `G${9600 + i}\tG${9600 + i} =\tG${9600 + i}\t${l}\tx\t${p}\tgloss\t`)
     .join('\n'),
@@ -256,5 +257,28 @@ describe('the rest of the fold\'s sweep: verb forms of the same shapes (mw-u2w5k
   it('the readings the fold adds leave a form with its own reading alone (κατηραμένον is no καθαρίζω; a present form in -εῖται keeps its readings)', () => {
     expect(keys(listed('κατηραμένον')).filter((k) => k.includes('καθαρίζω'))).toEqual([]);
     expect(keys(listed('ἀφηγεῖται', [cand('ἀφηγέομαι', 'V-PNI-3S')]))).toEqual([nfc('ἀφηγέομαι V-PNI-3S')]);
+  });
+});
+
+describe('nine subjunctives in -ῶσιν and -σωσιν of verbs the New Testament lacks, without Morpheus (mw-u2w5klk.956)', () => {
+  it.each([
+    ['ξωογονήσωσιν', '2Ki.7:4#32', 'ζωογονέω V-AAS-3P'],
+    ['συνποιῶσιν', '1Es.6:27#9', 'συμποιέω V-PAS-3P'],
+    ['ὑπαγορεύσωσιν', '1Es.6:29#21', 'ὑπαγορεύω V-AAS-3P'],
+    ['διεραυνῶσιν', 'Wis.13:7#7', 'διεραυνάω V-PAI-3P'],
+    ['διεραυνῶσιν', 'Wis.13:7#7', 'διεραυνάω V-PAS-3P'],
+    ['ἐπευθυμήσωσιν', 'Wis.18:6#13', 'ἐπευθυμέω V-AAS-3P'],
+    ['ἐπιπροσθῶσιν', 'Sip.1:10#2', 'ἐπιπροσθέω V-PAS-3P'],
+    ['ἐπεκχυθῶσιν', 'Jdt.15:4#23', 'ἐπεκχέω V-APS-3P'],
+    ['περιστήσωσιν', 'Epj.1:36#7', 'περιΐστημι V-AAS-3P'],
+    ['μετεγερθῶσιν', '1En.22:13#40', 'μετεγείρω V-APS-3P'],
+  ])('%s (%s) is %s', (form, _ref, wanted) => {
+    expect(lacks(listed(form), [wanted])).toEqual([]);
+  });
+
+  it('a Greek ξω- is Swete\'s misprint of ζω- only for a form with no reading, and a contracted -ῶσιν is a present subjunctive only of a verb the lexicon has', () => {
+    expect(keys(listed('ξωογονήσωσιν', [cand('ἄλλο', 'V-AAS-3P')])).filter((k) => k.includes('ζωογονέω'))).toEqual([]);
+    expect(keys(listed('ποιῶσιν')).filter((k) => k.includes('ποιέω'))).toEqual([nfc('ποιέω V-PAS-3P')]);
+    expect(keys(listed('βλαβῶσιν')).filter((k) => k.includes('V-PAS'))).toEqual([]);
   });
 });

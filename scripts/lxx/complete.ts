@@ -579,11 +579,11 @@ function assimilatedStart(stem: string): string | undefined {
 /**
  * The tense stems (bare, the -θ- of the passive or the -σ-'s ending off) of verbs whose present does not look like them, with the present's bare letters (story mw-u2w5klk.470, .498): ἐγνώσθην of γινώσκω,
  * ἐβρώθην of ἐσθίω, ὤφθην of ὁράω, ἐλήφθην of λαμβάνω, ἐτέθην of τίθημι, ἐχύθην of χέω, ἐβλήθην of βάλλω, ἐσβέσθην of σβέννυμι, ἐπλήσθην of πίμπλημι, ἠνέχθην of φέρω, ἐρρίφην of ῥίπτω, ἐρράγην
- * of ῥήγνυμι, ἐτάφην of θάπτω, ἐτάκην of τήκω, ἐσάπην of σήπω, ἐτάθην of τείνω, ἐτρώθην of τιτρώσκω, ἐσώθην of σῴζω, ὠσ- of ὠθέω, ὀλεσ- of ὄλλυμι. A tail is the end of the stem the form has; what stands before it is the prefix (compoundBares joins it to the present).
+ * of ῥήγνυμι, ἐτάφην of θάπτω, ἐτάκην of τήκω, ἐσάπην of σήπω, ἐτάθην of τείνω, ἐτρώθην of τιτρώσκω, ἐσώθην of σῴζω, ὠσ- of ὠθέω, ὀλεσ- of ὄλλυμι, στησ- (the first aorist and the future) of ἵστημι (story mw-u2w5klk.956: περιστήσωσιν). A tail is the end of the stem the form has; what stands before it is the prefix (compoundBares joins it to the present).
  */
 const IRREGULAR_STEMS: ReadonlyArray<readonly [string, string]> = [
   ['γνωσ', 'γινωσκω'], ['γνωσ', 'γιγνωσκω'], ['βρω', 'εσθιω'], ['οφ', 'οραω'], ['ληφ', 'λαμβανω'], ['τε', 'τιθημι'], ['χυ', 'χεω'], ['βλη', 'βαλλω'], ['σβεσ', 'σβεννυμι'], ['πλησ', 'πιμπλημι'],
-  ['ενεχ', 'φερω'], ['ριφ', 'ριπτω'], ['ριφ', 'ρριπτω'], ['ραγ', 'ρηγνυμι'], ['ταφ', 'θαπτω'], ['ωσ', 'ωθεω'], ['ολεσ', 'ολλυμι'], ['στα', 'ιστημι'], ['μνησ', 'μιμνησκω'], ['διδαχ', 'διδασκω'],
+  ['ενεχ', 'φερω'], ['ριφ', 'ριπτω'], ['ριφ', 'ρριπτω'], ['ραγ', 'ρηγνυμι'], ['ταφ', 'θαπτω'], ['ωσ', 'ωθεω'], ['ολεσ', 'ολλυμι'], ['στα', 'ιστημι'], ['στησ', 'ιστημι'], ['μνησ', 'μιμνησκω'], ['διδαχ', 'διδασκω'],
   ['ιλασ', 'ιλασκομαι'], ['πλασ', 'πλασσω'], ['πασ', 'πασσω'], ['τρωσ', 'τιτρωσκω'], ['πρησ', 'πιμπρημι'], ['τα', 'τεινω'], ['τρω', 'τιτρωσκω'], ['βοσκη', 'βοσκω'], ['σω', 'σωζω'], ['τακ', 'τηκω'], ['σαπ', 'σηπω'], ['κλαυσ', 'κλαιω'], ['καυ', 'καιω'], ['σχε', 'εχω'], ['αλω', 'αλισκω'], ['ρυ', 'ρεω'], ['αισθη', 'αισθανομαι'], ['πετασ', 'πεταννυμι'], ['βη', 'βαινω'],
 ];
 
@@ -918,8 +918,10 @@ const verbOf = (lexicon: Lexicon, bare: string): string | undefined => lexicon.g
  * Verbs the Septuagint has that TBESG lacks and Morpheus knows (story mw-u2w5klk.775: the forms are in the books Morpheus's cache does not cover, or Morpheus's reading of them is not a code the mapping makes): each is a dictionary
  * lemma the paradigm rules (not the ending rules) may read a form as, as a row with no part of speech, as TBESG's own added rows are. ὀλοφυρομένων (3Ma.4:2#18), καταψευδόμενον (Wis.1:11#18), κοινολογησόμενον (1Ma.15:28#10),
  * ἀντικαταλλασσόμενον (Sir.46:12#13), ἐπανελόμενον (2Ma.14:2#4), ἀναμίσγω (ἀναμίξαι, Eze.46:14#17: Morpheus's lemma for it), ἐκφαίνω (ἐκφάνωσιν, Sir.38:33#18: the liquid aorist subjunctive, rule 19; story mw-u2w5klk.895), ἀπομαίνομαι (ἀπομανῶσιν, Dan.12:4#16: the second aorist passive subjunctive, rule 19b; story mw-u2w5klk.937).
+ * Story mw-u2w5klk.956: the verbs of nine subjunctives the Septuagint has and the New Testament lacks (Morpheus's lemmas, for a book or a host with no cache): συμποιέω (συνποιῶσιν, 1Es.6:27#9), ὑπαγορεύω (1Es.6:29#21),
+ * διεραυνάω (Wis.13:7#7), ἐπευθυμέω (Wis.18:6#13), ἐπιπροσθέω (Sip.1:10#2), ἐπεκχέω (Jdt.15:4#23) and μετεγείρω (1En.22:13#40).
  */
-const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω', 'ἐκφαίνω', 'ἀπομαίνομαι', 'θωρακίζω'].map((l) => l.normalize('NFC'));
+const LEXICON_LACKS: ReadonlyArray<string> = ['ὀλοφύρομαι', 'καταψεύδομαι', 'κοινολογέω', 'ἀντικαταλλάσσω', 'ἐπαναιρέω', 'ἀναμίσγω', 'ἐκφαίνω', 'ἀπομαίνομαι', 'θωρακίζω', 'συμποιέω', 'ὑπαγορεύω', 'διεραυνάω', 'ἐπευθυμέω', 'ἐπιπροσθέω', 'ἐπεκχέω', 'μετεγείρω'].map((l) => l.normalize('NFC'));
 const WITH_LACKS = new WeakMap<Lexicon, Lexicon>();
 /** The lexicon with `LEXICON_LACKS` in it, where TBESG has none of that spelling (once for a lexicon). */
 function withLexiconLacks(lexicon: Lexicon): Lexicon {
@@ -1465,6 +1467,27 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
       for (const lemma of aoristActiveLemmas(bare.slice(0, -ending.length), lexicon)) offer(lemma, `V-AAS-${person}`);
     }
   }
+  // 19e. the present subjunctive in -ῶσιν, -ῶσι and -ῶμεν of a contracted verb (συνποιῶσιν of συμποιέω, ἐπιπροσθῶσιν of ἐπιπροσθέω; story mw-u2w5klk.956), for a form no rule above read and the layers gave no candidate: the circumflex on the ending
+  // is the contraction (a first aorist's -σωσιν and a liquid's -νωσιν stand on the stem), the verb is the stem with -έω, -άω or -όω in the lexicon (a stem in -ν- before π, β, φ, ψ, μ, κ, γ, χ, ξ, λ, ρ is read assimilated, as rule 24 does), and a verb in -άω has
+  // the present indicative and its dative plural participle in the same letters (διεραυνῶσιν)
+  if (add.length === 0 && candidates.length === 0) {
+    for (const [ending, person] of LIQUID_SUBJUNCTIVE) {
+      if (!['ωσιν', 'ωσι', 'ωμεν'].includes(ending) || !bare.endsWith(ending) || !circumflexOnly.endsWith(`${ending[0]}\u0342${ending.slice(1)}`)) continue;
+      const stem = bare.slice(0, -ending.length);
+      if (stem.length < 3) continue;
+      for (const spelling of new Set([stem, assimilatedStart(stem) ?? stem])) {
+        for (const contract of ['ε', 'α', 'ο']) {
+          const lemma = verbOf(lexicon, `${spelling}${contract}ω`);
+          if (!lemma) continue;
+          offer(lemma, `V-PAS-${person}`);
+          if (contract === 'α' && person === '3P') {
+            offer(lemma, 'V-PAI-3P');
+            for (const gender of 'MN') offer(lemma, `V-PAP-DP${gender}`);
+          }
+        }
+      }
+    }
+  }
   // 20. ὅδε, which the rules read as another word (ἥδε as ᾄδω): the demonstrative's own forms
   if (HODE_FORMS[bare] && lexicon.get('οδε')?.some((e) => e.lemma === 'ὅδε')) for (const cng of HODE_FORMS[bare]) offer('ὅδε', `D-${cng}`);
   // 21. the first aorist infinitive of a verb in -αύσκω (διαφῶσαι is διαφαύσκω; the aorist middle imperative has the same form), where Morpheus reads a compound of ἁφάω
@@ -1591,6 +1614,10 @@ export function paradigmReadings(form: string, candidates: readonly WordCandidat
     if (!/ω[\u0300\u0301\u0342]/u.test(nfd) && !/[σξψ]ωσιν$/.test(bare) && !/[αη]νωσιν$/.test(bare) && !lexicon.has(`${bare.slice(0, -1)}σ`) && !verbs.some((e) => /(^|[ /])G:V\b/.test(e.pos))) {
       offer(`${withoutEncliticAccent(form.normalize('NFC').slice(0, -1))}ς`, 'N-ASF');
     }
+  }
+  // 29. a verb Swete prints with ξ for its ζ (ξωογονήσωσιν, 2Ki.7:4#32: ζωογονέω): a form that starts ξω- and has no reading is read with ζω-, the verb readings of that spelling are the form's; no Greek word starts ξω- but this misprint (story mw-u2w5klk.956)
+  if (!respelled && candidates.length === 0 && add.length === 0 && bare.startsWith('ξω') && bare.length >= 6) {
+    for (const r of paradigmReadings(`ζ${bare.slice(1)}`, [], tbesg, true).add) if (r.morph.startsWith('V-')) offer(r.lemma, r.morph);
   }
   return { add, drop };
 }
