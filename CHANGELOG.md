@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.702
+_2026-12-22_
+- Fixed: Tapping an English phrase in the Septuagint now opens only the Greek word it renders in 43 verses, instead of two unrelated entries.
+
 ## 0.7.700
 _2026-12-22_
 - Fixed: on a slow phone the Greek Old Testament chapter could turn back into the Hebrew a moment after he opened it.

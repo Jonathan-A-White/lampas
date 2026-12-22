@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.702",
+    "date": "2026-12-22",
+    "story": "mw-u2w5klk.349.320",
+    "kind": "fixed",
+    "text": "Tapping an English phrase in the Septuagint now opens only the Greek word it renders in 43 verses, instead of two unrelated entries."
+  },
+  {
     "version": "0.7.700",
     "date": "2026-12-22",
     "story": "mw-fnvjof.17.525",
