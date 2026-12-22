@@ -39,7 +39,7 @@ const SPURGEON = source('spurgeon-ccel', "Spurgeon's sermons (CCEL)");
 const HENRY = source('henry-sermons', "Matthew Henry's sermons (Internet Archive scans)");
 const LAURIE = source('greg-laurie-logos', "Greg Laurie's sermons (Logos archive)", { default: 'off', resources: [GREG] });
 const WESLEY = source('wesley-logos', "John Wesley's sermons (Logos library)", { default: 'off', resources: LOGOS_RESOURCES['wesley-logos'] });
-const SERVICE = source('brookfield', 'Brookfield First', { default: 'off', describe: 'Listed by the sermon index online.' });
+const SERVICE = source('testchurch', 'Test Church', { default: 'off', describe: 'Listed by the sermon index online.' });
 
 const SERMONS = entriesOf('sermons');
 const UNDER = new Set(Object.values(LOGOS_RESOURCES).flat());
@@ -64,7 +64,7 @@ const input = (more: Partial<SourceInput> = {}): SourceInput => ({
 describe('the one list of sermon sources', () => {
   it('holds only the web lists for a reader with no Logos: no book, no Logos list, nothing hidden', () => {
     const list = sourceList(input({ logosOn: false }));
-    expect(list.items.map((i) => i.name)).toEqual(["Spurgeon's sermons", "Matthew Henry's sermons", 'Brookfield First']);
+    expect(list.items.map((i) => i.name)).toEqual(["Spurgeon's sermons", "Matthew Henry's sermons", 'Test Church']);
     expect(list.items.every((i) => i.group === 'listed' && i.sort === 'list')).toBe(true);
     expect(list.hidden).toBe(0);
   });
@@ -87,7 +87,7 @@ describe('the one list of sermon sources', () => {
     expect(byId.get('sermons.spurgeon-ccel')).toMatchObject({ name: "Spurgeon's sermons", detail: '3,467 sermons · on the web', on: true });
     expect(byId.get('sermons.greg-laurie-logos')).toMatchObject({ name: "Greg Laurie's sermons", detail: '1,091 sermons · in Logos', on: false, group: 'listed' });
     // a source that does not say how many has no number
-    expect(byId.get('sermons.brookfield')).toMatchObject({ detail: 'on the web', on: false });
+    expect(byId.get('sermons.testchurch')).toMatchObject({ detail: 'on the web', on: false });
   });
 
   it('lists a Logos list only when his import holds one of its books, and the list stands for those books: they have no row', () => {
@@ -134,14 +134,14 @@ describe('the one list of sermon sources', () => {
   it('lists no Logos source while Logos is off, and counts the ones his import holds that are hidden', () => {
     const owned = new Set([GREG, LOOSE[0].resource, LOOSE[1].resource]);
     const list = sourceList(input({ owned, logosOn: false, read: (key) => (key === 'sermons.greg-laurie-logos' ? 'on' : undefined), shelf: new Map<string, ShelfState>([[LOOSE[0].resource, 'on']]) }));
-    expect(list.items.map((i) => i.id)).toEqual(['sermons.spurgeon-ccel', 'sermons.henry-sermons', 'sermons.brookfield']);
+    expect(list.items.map((i) => i.id)).toEqual(['sermons.spurgeon-ccel', 'sermons.henry-sermons', 'sermons.testchurch']);
     expect(list.hidden).toBe(3);
     expect(list.hiddenOn).toBe(2);
   });
 
   it('reads a list’s switch as saved, else its default', () => {
-    const list = sourceList(input({ read: (key) => (key === 'sermons.spurgeon-ccel' ? 'off' : key === 'sermons.brookfield' ? 'on' : undefined) }));
-    expect(Object.fromEntries(list.items.map((i) => [i.id, i.on]))).toEqual({ 'sermons.spurgeon-ccel': false, 'sermons.henry-sermons': true, 'sermons.brookfield': true });
+    const list = sourceList(input({ read: (key) => (key === 'sermons.spurgeon-ccel' ? 'off' : key === 'sermons.testchurch' ? 'on' : undefined) }));
+    expect(Object.fromEntries(list.items.map((i) => [i.id, i.on]))).toEqual({ 'sermons.spurgeon-ccel': false, 'sermons.henry-sermons': true, 'sermons.testchurch': true });
   });
 
   it('files a group with what is on first and then by name, passing over a leading The and reading a number as a number', () => {
@@ -276,7 +276,7 @@ describe('the Library after the change', () => {
     expect(sourcesMatching(list.items, '')).toHaveLength(list.items.length);
     expect(sourcesMatching(list.items, 'zzzzqqq')).toEqual([]);
     // the description of a source is searched too, as the Settings search read it before it counted
-    expect(sourcesMatching(list.items, 'listed by the sermon index').map((i) => i.id)).toContain('sermons.brookfield');
+    expect(sourcesMatching(list.items, 'listed by the sermon index').map((i) => i.id)).toContain('sermons.testchurch');
   });
 
   it('"In another book…" holds no sermon book: no Sermon archives group at a verse, in either Testament', () => {

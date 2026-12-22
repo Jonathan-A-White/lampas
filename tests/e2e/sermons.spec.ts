@@ -739,8 +739,8 @@ window.onYouTubeIframeAPIReady && window.onYouTubeIframeAPIReady();
 `;
 
 const VIDEO_ROWS = [
-  { source: 'spurgeon-ccel', id: '9101', title: 'The Day of the Lord', preacher: 'Brookfield First', date: '2026-11-01', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', alt_url: null, kind: 'video', ref: 'Rom.5.8', role: 'text', width: 1 },
-  { source: 'spurgeon-ccel', id: '9102', title: 'Like Precious Faith', preacher: 'Phil Morgan', date: '2026-10-25', url: 'https://www.youtube.com/watch?v=aaaaaaaaaaa', alt_url: 'https://brookfieldfirst.subspla.sh/q59d572', kind: 'video', ref: 'Rom.5.8', role: 'text', width: 1 },
+  { source: 'spurgeon-ccel', id: '9101', title: 'The Day of the Lord', preacher: 'Test Church', date: '2026-11-01', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', alt_url: null, kind: 'video', ref: 'Rom.5.8', role: 'text', width: 1 },
+  { source: 'spurgeon-ccel', id: '9102', title: 'Like Precious Faith', preacher: 'Phil Morgan', date: '2026-10-25', url: 'https://www.youtube.com/watch?v=aaaaaaaaaaa', alt_url: null, kind: 'video', ref: 'Rom.5.8', role: 'text', width: 1 },
 ];
 
 test('a video sermon plays in the app: a YouTube row opens the player sheet over the sermons with Close, not the web (mw-qtu3zvz.83)', async ({ page }) => {
@@ -786,31 +786,6 @@ test('a video sermon plays in the app: a YouTube row opens the player sheet over
   await page.goBack();
   await expect(player).toBeHidden();
   await expect(sheet).toBeVisible();
-});
-
-test('a Subsplash row plays in Subsplash\'s own embed player in the same sheet (mw-qtu3zvz.83)', async ({ page }) => {
-  await openUnlocked(page);
-  await serveService(page, { extra: VIDEO_ROWS });
-  const embedded: string[] = [];
-  await page.route('https://subsplash.com/**', (route) => {
-    embedded.push(route.request().url());
-    return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>embed</title><body style="background:#222">embed</body>' });
-  });
-  await page.goto('/#/?b=rom&c=5');
-  await expect(page.locator('[data-verse="8"]')).toBeVisible();
-  const view = await openVerseView(page, 8);
-  await view.getByRole('button', { name: /^Sermons · \d+$/ }).click();
-  const sheet = page.getByRole('dialog', { name: 'Sermons for Romans 5:8' });
-  const row = sheet.locator('a[data-sermon-row]').filter({ hasText: 'Like Precious Faith' });
-  await expect(row.locator('[data-sermon-meta]')).toContainText('Plays here');
-  await row.click();
-  const player = page.getByRole('dialog', { name: 'Like Precious Faith' });
-  await expect(player).toBeVisible();
-  await expect(player.locator('iframe')).toHaveAttribute('src', 'https://subsplash.com/u/brookfieldfirst/media/embed/d/q59d572');
-  await expect.poll(() => embedded).toEqual(['https://subsplash.com/u/brookfieldfirst/media/embed/d/q59d572']);
-  await shot(page, 'sermon-player-subsplash');
-  await player.getByRole('button', { name: 'Close' }).click();
-  await expect(player).toBeHidden();
 });
 
 test('1 Thessalonians 4 with Allen Nolan On: his Olivet Discourse video is on the sheet and plays here (mw-qtu3zvz.280.24)', async ({ page }) => {

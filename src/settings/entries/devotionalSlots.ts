@@ -1,9 +1,9 @@
 // src/settings/entries/devotionalSlots.ts — the registry entries of the Midday and Evening devotional slots' On | Off and Which devotional (mw-r9xo1pj.36, after slice 2 of mw-r9xo1pj.12): `slot.<midday|evening>.on` and
 // `slot.<midday|evening>.choice`, so the tutor is told them and can change them as it changes Morning's (dailyDevotional, devotional). They are made by hand because the slots are one JSON record, not settings of
-// their own (src/data/daily/dailyStore.ts readKeptSlots); a write goes through setSlot, as the Settings screen's own controls do (controls/dailySlots.tsx). The slots' draw, order and backup rows stay rows that are not
+// their own (src/data/daily/dailyStore.ts readKeptSlots); a write goes through setSlot, as the Settings screen's own controls do (controls/dailySlots.tsx). The slots' draw row stays a row that are not
 // settings (extraRows/devotionalSlots.ts): the tutor sets which devotional a slot shows, not what Random draws from.
 import { readKeptSlots, type KeptSlotId } from '../../data/daily/dailyStore';
-import { DEVOTIONALS, MORNING_REPHIL, MORNING_REPHIL_ID, RANDOM } from '../../data/daily/devotionals';
+import { DEVOTIONALS, RANDOM } from '../../data/daily/devotionals';
 import { publish } from '../../events/bus';
 import { setSlot } from '../devotionalSlots';
 import { slotKey, slotOnDependency } from '../extraRows/devotionalSlots';
@@ -13,7 +13,7 @@ const NAMES: Record<KeptSlotId, string> = { midday: 'Midday', evening: 'Evening'
 const WHEN: Record<KeptSlotId, string> = { midday: 'at midday', evening: 'in the evening' };
 
 /** Which devotional's values, as Morning's setting lists them. */
-const CHOICES = [{ value: RANDOM, label: 'Random' }, ...DEVOTIONALS.map((d) => ({ value: d.id, label: d.title })), { value: MORNING_REPHIL_ID, label: MORNING_REPHIL.title }];
+const CHOICES = [{ value: RANDOM, label: 'Random' }, ...DEVOTIONALS.map((d) => ({ value: d.id, label: d.title }))];
 
 const ON_OFF = [
   { value: 'on', label: 'On' },
@@ -48,7 +48,7 @@ function choiceEntry(id: KeptSlotId): SettingEntry {
     key,
     label,
     hint: 'The one Today shows, or Random.',
-    help: `The devotional for ${NAMES[id].toLowerCase()}: Random, Morning RePhil, or one of the devotionals in your Logos library. It is not tied to Morning's choice.`,
+    help: `The devotional for ${NAMES[id].toLowerCase()}: Random, or one of the devotionals in your Logos library. It is not tied to Morning's choice.`,
     section: 'daily',
     dependsOn: slotOnDependency(id),
     allowed: { kind: 'choice', values: CHOICES },

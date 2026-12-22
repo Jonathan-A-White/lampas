@@ -1,5 +1,6 @@
 // src/data/repositories/sermonSources.ts — the sermon sources the index service has told of that the bundle lacks (docs/sermons.md 'When online'): kept as one list so that each has its On | Off row in Settings
 // from the first time it is seen, and its credit on the sheet, whether or not the phone is online later. A repository owns its transactions; the list is one row of `meta`.
+import { isDroppedSource } from '../droppedSermonSources';
 import { db } from '../db';
 
 /** A sermon source of the service that the bundled index lacks, as `GET /v1/sources` described it when first seen. */
@@ -33,7 +34,7 @@ export async function getKnownSermonSources(): Promise<KnownSermonSource[]> {
   if (raw === undefined) return [];
   try {
     const list: unknown = JSON.parse(raw);
-    return Array.isArray(list) ? list.filter(isKnown).map(withoutBadBy) : [];
+    return Array.isArray(list) ? list.filter(isKnown).filter((k) => !isDroppedSource(k.id)).map(withoutBadBy) : [];
   } catch {
     return [];
   }
@@ -48,7 +49,7 @@ export async function rememberSermonSources(listed: readonly KnownSermonSource[]
   return db.transaction('rw', db.meta, async () => {
     const kept = await getKnownSermonSources();
     const ids = new Set(kept.map((k) => k.id));
-    const fresh = listed.filter((source, i) => !own.has(source.id) && !ids.has(source.id) && listed.findIndex((s) => s.id === source.id) === i);
+    const fresh = listed.filter((source, i) => !isDroppedSource(source.id) && !own.has(source.id) && !ids.has(source.id) && listed.findIndex((s) => s.id === source.id) === i);
     const next = [...kept.filter((k) => !own.has(k.id)).map((k) => listed.find((s) => s.id === k.id) ?? k), ...fresh];
     if (JSON.stringify(next) !== JSON.stringify(kept)) await db.meta.put({ key: KEY, value: JSON.stringify(next) });
     return fresh;

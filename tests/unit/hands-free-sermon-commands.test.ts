@@ -7,7 +7,7 @@ import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { route } from 'voice-kit/handsfree';
 import { clearBus } from '../../src/events/bus';
-import { CLOSE_THE_SERMON, HELP_LINES, NOT_UNDERSTOOD, NO_SERMON_CONTROL, NO_SERMON_OPEN, OPEN_A_CHAPTER, runCommand, SPOKEN_COMMANDS } from '../../src/handsFree/commands';
+import { CLOSE_THE_SERMON, HELP_LINES, NOT_UNDERSTOOD, NO_SERMON_OPEN, OPEN_A_CHAPTER, runCommand, SPOKEN_COMMANDS } from '../../src/handsFree/commands';
 import { forgetPlayback, goOnAtClose, silenceAtWake } from '../../src/handsFree/playback';
 import type { LinkRow } from '../../src/sermons/merge';
 import { closeSermon, openSermon } from '../../src/sermons/player';
@@ -24,7 +24,7 @@ const WEB = 'https://ccel.org/ccel/spurgeon/sermons06.xxiv.html';
 const textRow: LinkRow = { id: '311', source: 'spurgeon-ccel', title: 'The Beginning, Increase, and End of the Divine Life', open: { url: WEB }, opensIn: 'web' };
 const PARAGRAPHS = ['Dear friends, we begin.', 'Then the work increases.', 'And at last it ends.'];
 const TEXT = { id: '311', title: 'The Beginning, Increase, and End', source: 'spurgeon-ccel', url: WEB, paragraphs: PARAGRAPHS };
-const videoRow = (url: string): LinkRow => ({ id: 'a', source: 'brookfield', title: 'The Day of the Lord', open: { url }, opensIn: 'web' });
+const videoRow = (url: string): LinkRow => ({ id: 'a', source: 'testchurch', title: 'The Day of the Lord', open: { url }, opensIn: 'web' });
 
 let spoken: string[];
 const say = (text: string): Promise<void> => {
@@ -302,15 +302,6 @@ describe('the sermon player is open', () => {
     expect(video.calls).toEqual(['seek 0', 'play']);
     await act(() => hear('stop'));
     expect(video.calls.at(-1)).toBe('stop');
-  });
-
-  it('a Subsplash video has no controls to call: it says so', async () => {
-    render(createElement(SermonPlayerHost));
-    act(() => {
-      openSermon(videoRow('https://subsplash.com/u/brookfieldfirst/media/d/q59d572-the-day-of-the-lord'));
-    });
-    await act(() => hear('pause'));
-    expect(spoken).toEqual([NO_SERMON_CONTROL]);
   });
 
   it('with the reader over the player, the reader is the one driven', async () => {

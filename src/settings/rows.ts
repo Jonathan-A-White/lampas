@@ -73,7 +73,7 @@ const LISTED_SECTIONS: readonly SettingsSection[] = [
   { id: 'themes', title: 'Themes', hint: 'Which topic lists name the themes of a verse and find the sermons on the same theme.' },
   { id: 'sermons', title: 'Sermons', hint: 'Which sermon sources the Sermons door draws on.' },
   { id: 'daily', title: 'Daily', hint: 'What Today holds, and which devotional.' },
-  { id: 'devotionalSources', title: 'Devotional sources', hint: 'Which sources a devotional comes from: your Logos library, and Brookfield First.' },
+  { id: 'devotionalSources', title: 'Devotional sources', hint: 'Which sources a devotional comes from: your Logos library.' },
   { id: 'tips', title: 'Tips' },
   { id: 'developer', title: 'Developer' },
   { id: 'aboutYou', title: 'About you' },

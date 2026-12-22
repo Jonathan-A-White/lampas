@@ -6,7 +6,7 @@ import { openUnlocked } from './unlocked';
 // Settings > Daily's three devotional slots (mw-r9xo1pj.21, slice 2 of 3 of mw-r9xo1pj.12): Morning, Midday and Evening, each On | Off and, while On, its own Which devotional and settings.
 test.use({ viewport: { width: 390, height: 844 } });
 
-test('Settings > Daily: Midday On as Random and Evening On as Morning RePhil, Newest first; Morning is unchanged and each slot keeps its own after a reload', async ({ page }) => {
+test('Settings > Daily: Midday On as Random and Evening On as a named devotional; Morning is unchanged and each slot keeps its own after a reload', async ({ page }) => {
   await openUnlocked(page);
   await turnLogosOn(page);
   await page.goto('/#/settings?group=daily');
@@ -30,21 +30,16 @@ test('Settings > Daily: Midday On as Random and Evening On as Morning RePhil, Ne
   await midday.getByRole('radio', { name: 'Random', exact: true }).click();
   await expect(midday.getByRole('radio', { name: 'Random', exact: true })).toHaveAttribute('aria-checked', 'true');
   await expect(group('Midday: In the draw')).toBeVisible();
-  await expect(group('Midday: Morning RePhil order')).toBeVisible();
 
-  // Evening On as Morning RePhil, Newest first
+  // Evening On as a named devotional
   await pressed('Evening devotional', 'On').click();
   const evening = group('Evening: Which devotional');
-  await evening.getByRole('radio', { name: 'Morning RePhil (Brookfield First)', exact: true }).click();
-  await expect(evening.getByRole('radio', { name: 'Morning RePhil (Brookfield First)', exact: true })).toHaveAttribute('aria-checked', 'true');
-  await group('Evening: Morning RePhil order').getByRole('button', { name: 'Newest first', exact: true }).click();
+  await evening.getByRole('radio', { name: 'Morning and Evening', exact: true }).click();
+  await expect(evening.getByRole('radio', { name: 'Morning and Evening', exact: true })).toHaveAttribute('aria-checked', 'true');
   await expect(group('Evening: In the draw')).toHaveCount(0);
-  // Midday's order is its own: still Oldest first
-  await expect(group('Midday: Morning RePhil order').getByRole('button', { name: 'Oldest first', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
   // Morning's choice is unchanged
   await expect(morning.getByRole('radio', { name: 'Morning and Evening', exact: true })).toHaveAttribute('aria-checked', 'true');
-  await expect(group('Morning RePhil order')).toHaveCount(0);
   await daily.scrollIntoViewIfNeeded();
   await shot(page, 'settings-daily-slots');
 
@@ -54,9 +49,7 @@ test('Settings > Daily: Midday On as Random and Evening On as Morning RePhil, Ne
   await expect(pressed('Midday devotional', 'On')).toHaveAttribute('aria-pressed', 'true');
   await expect(pressed('Evening devotional', 'On')).toHaveAttribute('aria-pressed', 'true');
   await expect(group('Midday: Which devotional').getByRole('radio', { name: 'Random', exact: true })).toHaveAttribute('aria-checked', 'true');
-  await expect(group('Evening: Which devotional').getByRole('radio', { name: 'Morning RePhil (Brookfield First)', exact: true })).toHaveAttribute('aria-checked', 'true');
-  await expect(group('Evening: Morning RePhil order').getByRole('button', { name: 'Newest first', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(group('Midday: Morning RePhil order').getByRole('button', { name: 'Oldest first', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(group('Evening: Which devotional').getByRole('radio', { name: 'Morning and Evening', exact: true })).toHaveAttribute('aria-checked', 'true');
   await expect(group('Which devotional').getByRole('radio', { name: 'Morning and Evening', exact: true })).toHaveAttribute('aria-checked', 'true');
 
   // the Midday devotional's own tick list: unticking one leaves Evening's and Morning's alone

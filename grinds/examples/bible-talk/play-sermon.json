@@ -1,5 +1,5 @@
 {
-  "description": "2 Corinthians 13 is held and the request lists two video sermons and a text one, Lightning in Clay Pots first; asked 'play a sermon on this chapter', the answer names Lightning in Clay Pots and who preached it in one short line and does the command play-sermon, naming brookfield:clay, with no sermon link.",
+  "description": "2 Corinthians 13 is held and the request lists two video sermons and a text one, Lightning in Clay Pots first; asked 'play a sermon on this chapter', the answer names Lightning in Clay Pots and who preached it in one short line and does the command play-sermon, naming example-church:clay, with no sermon link.",
   "schemaVersion": "1",
   "request": {
     "reference": "2 Corinthians 13:1-10",
@@ -21,7 +21,7 @@
       "rows": [
         {
           "id": "clay",
-          "source": "brookfield",
+          "source": "example-church",
           "title": "Lightning in Clay Pots",
           "preacher": "Phil Morgan",
           "ref": "2 Corinthians 13:1-10",
@@ -29,7 +29,7 @@
         },
         {
           "id": "strength",
-          "source": "brookfield",
+          "source": "example-church",
           "title": "Strong in Weakness",
           "preacher": "Phil Morgan",
           "ref": "2 Corinthians 13:1-4",

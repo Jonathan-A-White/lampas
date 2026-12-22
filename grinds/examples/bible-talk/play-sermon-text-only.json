@@ -21,7 +21,7 @@
       "rows": [
         {
           "id": "clay",
-          "source": "brookfield",
+          "source": "example-church",
           "title": "Lightning in Clay Pots",
           "preacher": "Phil Morgan",
           "ref": "2 Corinthians 13:1-10",
@@ -29,7 +29,7 @@
         },
         {
           "id": "strength",
-          "source": "brookfield",
+          "source": "example-church",
           "title": "Strong in Weakness",
           "preacher": "Phil Morgan",
           "ref": "2 Corinthians 13:1-4",

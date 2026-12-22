@@ -5,136 +5,134 @@ import {
   DEFAULT_DEVOTIONAL,
   DEVOTIONALS,
   DEVOTIONAL_SOURCES,
-  MORNING_REPHIL_ID,
   RANDOM,
   anotherDevotional,
   devotionalForDay,
   drawPool,
   drawSourcesOf,
   pickableDevotionals,
+  slotFrom,
+  tickedDevotionals,
 } from '../../src/data/daily/devotionals';
-import { devotionalToday, type Episode } from '../../src/data/daily/morningRephil';
+import { devotionalToday } from '../../src/data/daily/devotionalsToday';
 
 const ticked = DEVOTIONALS.map((d) => d.id);
 const everyOwned = new Set(ticked);
 const year = Array.from({ length: 400 }, (_, i) => new Date(2026, 0, 1 + i));
-const NO_LOGOS = { logos: false, rephil: true };
-const NO_REPHIL = { logos: true, rephil: false };
-const NOTHING = { logos: false, rephil: false };
+const NO_LOGOS = { logos: false };
 const idsOf = (pool: readonly { id: string }[]) => pool.map((d) => d.id);
+
+// what a device saved while Morning RePhil was a devotional: the id Which devotional kept for it, which no catalog lists now
+const OLD_CHOICE = ['rephil', 'morning'].join(':');
 
 describe('the sources', () => {
   it('names each source once, with who gives it', () => {
-    expect(DEVOTIONAL_SOURCES.map((s) => [s.id, s.provider, s.kind])).toEqual([
-      ['logos', 'Logos', 'logos'],
-      ['rephil', 'Brookfield First', 'episodes'],
-    ]);
+    expect(DEVOTIONAL_SOURCES.map((s) => [s.id, s.provider])).toEqual([['logos', 'Logos']]);
   });
 
-  it('is on from Logos itself and each switch: absent reads as On', () => {
+  it('is on from Logos itself and its switch: absent reads as On', () => {
     expect(drawSourcesOf(true)).toEqual(ALL_SOURCES);
-    expect(drawSourcesOf(true, 'off', 'on')).toEqual(NO_LOGOS);
-    expect(drawSourcesOf(true, 'on', 'off')).toEqual(NO_REPHIL);
-    expect(drawSourcesOf(false, 'on', 'on')).toEqual(NO_LOGOS);
-    expect(drawSourcesOf(false, 'off', 'off')).toEqual(NOTHING);
+    expect(drawSourcesOf(true, 'off')).toEqual(NO_LOGOS);
+    expect(drawSourcesOf(false, 'on')).toEqual(NO_LOGOS);
+    expect(drawSourcesOf(false, 'off')).toEqual(NO_LOGOS);
   });
 });
 
 describe('drawPool', () => {
-  it('holds the ticked Logos devotionals and Morning RePhil while an episode is unheard', () => {
-    expect(idsOf(drawPool(ticked, true))).toEqual([...ticked, MORNING_REPHIL_ID]);
-    expect(idsOf(drawPool(ticked, false))).toEqual(ticked);
-  });
-
-  it('with Logos devotionals off holds only Morning RePhil, and only while an episode is unheard', () => {
-    expect(idsOf(drawPool(ticked, true, NO_LOGOS))).toEqual([MORNING_REPHIL_ID]);
-    expect(drawPool(ticked, false, NO_LOGOS)).toEqual([]);
-  });
-
-  it('with Brookfield First off never holds Morning RePhil', () => {
-    expect(idsOf(drawPool(ticked, true, NO_REPHIL))).toEqual(ticked);
-    expect(drawPool(ticked, true, NOTHING)).toEqual([]);
+  it('holds the ticked Logos devotionals while the source is on', () => {
+    expect(idsOf(drawPool(ticked))).toEqual(ticked);
+    expect(drawPool(ticked, NO_LOGOS)).toEqual([]);
   });
 
   it('holds only the ticked ones', () => {
-    expect(idsOf(drawPool([DEFAULT_DEVOTIONAL], false))).toEqual([DEFAULT_DEVOTIONAL]);
-    expect(drawPool([], false)).toEqual([]);
+    expect(idsOf(drawPool([DEFAULT_DEVOTIONAL]))).toEqual([DEFAULT_DEVOTIONAL]);
+    expect(drawPool([])).toEqual([]);
+  });
+
+  it('a ticked set that held the removed devotional draws from the rest, or gives the default when none is left (mw-qtu3zvz.317)', () => {
+    expect(tickedDevotionals(`${OLD_CHOICE},${DEFAULT_DEVOTIONAL}`)).toEqual([DEFAULT_DEVOTIONAL]);
+    expect(idsOf(drawPool(tickedDevotionals(`${OLD_CHOICE},${DEFAULT_DEVOTIONAL}`)))).toEqual([DEFAULT_DEVOTIONAL]);
+    expect(tickedDevotionals(OLD_CHOICE)).toEqual([]);
+    expect(year.map((d) => devotionalForDay(RANDOM, tickedDevotionals(OLD_CHOICE), d).id)).toEqual(year.map(() => DEFAULT_DEVOTIONAL));
   });
 });
 
 describe('Random, drawn from the sources that are on', () => {
-  it('never draws Morning RePhil with Brookfield First off, though an episode is unheard', () => {
-    const drawn = year.map((d) => devotionalForDay(RANDOM, ticked, d, undefined, true, NO_REPHIL).id);
-    expect(drawn).not.toContain(MORNING_REPHIL_ID);
-    expect(new Set(drawn).size).toBeGreaterThan(5);
-  });
-
-  it('never draws a Logos devotional with Logos devotionals off, and does draw Morning RePhil', () => {
-    const drawn = year.map((d) => devotionalForDay(RANDOM, ticked, d, undefined, true, NO_LOGOS).id);
-    expect(new Set(drawn)).toEqual(new Set([MORNING_REPHIL_ID]));
+  it('draws from the whole ticked list', () => {
+    expect(new Set(year.map((d) => devotionalForDay(RANDOM, ticked, d).id)).size).toBeGreaterThan(5);
   });
 
   it("ignores the day's pick when its source is off, and keeps it while it is on", () => {
     const day = new Date(2026, 10, 19);
     const other = DEVOTIONALS[3].id;
-    expect(devotionalForDay(RANDOM, ticked, day, other, true).id).toBe(other);
-    expect(devotionalForDay(RANDOM, ticked, day, other, true, NO_LOGOS).id).toBe(MORNING_REPHIL_ID);
-    expect(devotionalForDay(RANDOM, ticked, day, MORNING_REPHIL_ID, true).id).toBe(MORNING_REPHIL_ID);
-    expect(devotionalForDay(RANDOM, ticked, day, MORNING_REPHIL_ID, true, NO_REPHIL).id).not.toBe(MORNING_REPHIL_ID);
+    expect(devotionalForDay(RANDOM, ticked, day, other).id).toBe(other);
+    expect(devotionalForDay(RANDOM, ticked, day, other, NO_LOGOS).id).toBe(DEFAULT_DEVOTIONAL);
   });
 
-  it('gives Morning and Evening when every source is off', () => {
-    expect(devotionalForDay(RANDOM, ticked, new Date(2026, 10, 19), undefined, true, NOTHING).id).toBe(DEFAULT_DEVOTIONAL);
+  it("ignores a day's pick the catalog does not hold (one kept while Morning RePhil was a devotional)", () => {
+    const day = new Date(2026, 10, 19);
+    expect(devotionalForDay(RANDOM, [DEFAULT_DEVOTIONAL], day, OLD_CHOICE).id).toBe(DEFAULT_DEVOTIONAL);
   });
 
-  it('draws the same as before with every source on', () => {
-    for (const d of year.slice(0, 50)) expect(devotionalForDay(RANDOM, ticked, d, undefined, true, ALL_SOURCES).id).toBe(devotionalForDay(RANDOM, ticked, d, undefined, true).id);
+  it('gives Morning and Evening when the source is off', () => {
+    expect(devotionalForDay(RANDOM, ticked, new Date(2026, 10, 19), undefined, NO_LOGOS).id).toBe(DEFAULT_DEVOTIONAL);
   });
 
   it('keeps a devotional he chose by name, whatever is on', () => {
-    expect(devotionalForDay(DEFAULT_DEVOTIONAL, ticked, new Date(2026, 10, 19), undefined, true, NOTHING).id).toBe(DEFAULT_DEVOTIONAL);
+    expect(devotionalForDay(DEFAULT_DEVOTIONAL, ticked, new Date(2026, 10, 19), undefined, NO_LOGOS).id).toBe(DEFAULT_DEVOTIONAL);
+  });
+
+  it('a saved choice the catalog lacks opens on the default devotional', () => {
+    expect(devotionalForDay(OLD_CHOICE, ticked, new Date(2026, 10, 19)).id).toBe(DEFAULT_DEVOTIONAL);
+  });
+
+  it('draws round the devotionals another slot shows, or from the whole draw when nothing is left', () => {
+    const day = new Date(2026, 10, 19);
+    const first = devotionalForDay(RANDOM, ticked, day).id;
+    expect(devotionalForDay(RANDOM, ticked, day, undefined, ALL_SOURCES, new Set([first])).id).not.toBe(first);
+    expect(devotionalForDay(RANDOM, [first], day, undefined, ALL_SOURCES, new Set([first])).id).toBe(first);
   });
 });
 
-describe('Another, drawn from the same sources', () => {
-  const some = (sources: typeof ALL_SOURCES, current: string) => new Set(Array.from({ length: 80 }, (_, i) => anotherDevotional(current, ticked, () => i / 80, true, sources)));
-
-  it('never offers Morning RePhil with Brookfield First off', () => {
-    expect(some(NO_REPHIL, DEFAULT_DEVOTIONAL)).not.toContain(MORNING_REPHIL_ID);
-  });
-
+describe('Another, drawn from the same source', () => {
   it('never offers a Logos devotional with Logos devotionals off', () => {
-    expect(some(NO_LOGOS, DEFAULT_DEVOTIONAL)).toEqual(new Set([MORNING_REPHIL_ID]));
+    expect(anotherDevotional(DEFAULT_DEVOTIONAL, ticked, () => 0, NO_LOGOS)).toBe(DEFAULT_DEVOTIONAL);
   });
 
-  it('stays on the one shown when no source has another', () => {
-    expect(anotherDevotional(MORNING_REPHIL_ID, ticked, () => 0, true, NO_LOGOS)).toBe(MORNING_REPHIL_ID);
-    expect(anotherDevotional(DEFAULT_DEVOTIONAL, ticked, () => 0, true, NOTHING)).toBe(DEFAULT_DEVOTIONAL);
+  it('draws one other than the one shown', () => {
+    for (let i = 0; i < 40; i++) expect(anotherDevotional(DEFAULT_DEVOTIONAL, ticked, () => i / 40)).not.toBe(DEFAULT_DEVOTIONAL);
   });
 });
 
-describe('the picker, over the same sources', () => {
-  it('lists Morning RePhil only while Brookfield First is on, or when it is the one chosen', () => {
-    expect(idsOf(pickableDevotionals(ticked, DEFAULT_DEVOTIONAL, everyOwned, NO_REPHIL))).not.toContain(MORNING_REPHIL_ID);
-    expect(idsOf(pickableDevotionals(ticked, MORNING_REPHIL_ID, everyOwned, NO_REPHIL))).toContain(MORNING_REPHIL_ID);
-    expect(idsOf(pickableDevotionals(ticked, DEFAULT_DEVOTIONAL, everyOwned))).toContain(MORNING_REPHIL_ID);
-  });
-
+describe('the picker, over the same source', () => {
   it('lists no Logos devotional but the chosen one with Logos devotionals off', () => {
-    expect(idsOf(pickableDevotionals(ticked, DEFAULT_DEVOTIONAL, everyOwned, NO_LOGOS))).toEqual([DEFAULT_DEVOTIONAL, MORNING_REPHIL_ID]);
+    expect(idsOf(pickableDevotionals(ticked, DEFAULT_DEVOTIONAL, everyOwned, NO_LOGOS))).toEqual([DEFAULT_DEVOTIONAL]);
+  });
+
+  it('lists the ticked devotionals while it is on', () => {
+    expect(idsOf(pickableDevotionals(ticked, DEFAULT_DEVOTIONAL, everyOwned))).toEqual(ticked);
   });
 });
 
-describe("Today's devotional, over the same sources", () => {
-  const list: Episode[] = [{ id: 'a', number: 1, title: 'one', date: '2026-01-01', share: 'https://example.org/a' }];
-  const base = { choice: RANDOM, ticked, date: new Date(2026, 10, 19), heard: new Set<string>(), order: 'oldest' as const, backup: DEFAULT_DEVOTIONAL, logosOn: true, list };
+describe("Today's devotional, over the same source", () => {
+  const base = { choice: RANDOM, ticked, date: new Date(2026, 10, 19), logosOn: true };
 
-  it('with Brookfield First off never draws Morning RePhil', () => {
-    for (const date of year) expect(devotionalToday({ ...base, date, rephilOn: false })?.devotional.id).not.toBe(MORNING_REPHIL_ID);
+  it('draws a Logos devotional while the source is on', () => {
+    for (const date of year.slice(0, 40)) expect(ticked).toContain(devotionalToday({ ...base, date })?.devotional.id);
   });
 
-  it('with the Logos source off draws Morning RePhil, and with nothing else on shows nothing for a Logos choice', () => {
-    for (const date of year.slice(0, 40)) expect(devotionalToday({ ...base, date, logosOn: false })?.devotional.id).toBe(MORNING_REPHIL_ID);
+  it('shows nothing with the Logos source off', () => {
+    expect(devotionalToday({ ...base, logosOn: false })).toBeUndefined();
     expect(devotionalToday({ ...base, choice: DEFAULT_DEVOTIONAL, logosOn: false })).toBeUndefined();
+  });
+
+  it('a saved choice the catalog lacks shows the default devotional', () => {
+    expect(devotionalToday({ ...base, choice: OLD_CHOICE })?.devotional.id).toBe(DEFAULT_DEVOTIONAL);
+  });
+});
+
+describe('a slot kept before this version', () => {
+  it('reads an old choice as the default, an old draw without it, and ignores the order and backup it also kept', () => {
+    expect(slotFrom({ on: true, choice: OLD_CHOICE, draw: `${OLD_CHOICE},${DEFAULT_DEVOTIONAL}`, order: 'newest', backup: DEFAULT_DEVOTIONAL })).toEqual({ on: true, choice: DEFAULT_DEVOTIONAL, draw: DEFAULT_DEVOTIONAL });
   });
 });

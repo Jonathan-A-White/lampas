@@ -1,12 +1,11 @@
 // src/sermons/SermonPlayer.tsx — the sheet a video sermon plays in (mw-qtu3zvz.83, docs/sermons.md 'The player'): over the reader (and the Sermons sheet it was opened from), the video in 16:9 under its title, and Close.
-// YouTube plays in the IFrame player drawn from youtube-nocookie.com; Subsplash in its own embed page, or, when Lampas starts it itself, its media page with ?autoplay. When Lampas opened it itself (openSermon(row, { auto: true })) the video is started with no tap; where the browser refuses
+// YouTube plays in the IFrame player drawn from youtube-nocookie.com. When Lampas opened it itself (openSermon(row, { auto: true })) the video is started with no tap; where the browser refuses
 // (autoplay blocked, or a play that never starts in 3 seconds), the video stands on one big Play button and nothing is lost. <SermonPlayerHost /> is mounted once, in App.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNoDoor } from '../tutor/door';
 import { useEscapeToClose, useSheetDrag } from '../ui/sheetDrag';
 import { useSheetBack } from '../ui/sheetBack';
-import { useOnline } from '../ui/online';
 import { closeSermon, useOpenedSermon } from './player';
 import { PlayerPageLink } from './PlayerPageLink';
 import { registerSermonControls, SKIP_SECONDS } from './voiceControls';
@@ -27,7 +26,7 @@ function BigPlay({ onPlay }: { onPlay: () => void }) {
   );
 }
 
-/** What a stage says where its video cannot be had: the same words for YouTube's failed load and Subsplash's offline frame. */
+/** What the stage says where its video cannot be had: YouTube's API did not load. */
 function NeedsInternet() {
   return (
     <p role="status" className="absolute inset-0 flex items-center justify-center p-4 text-center text-base text-white">
@@ -150,24 +149,6 @@ function YouTubeStage({ id, auto }: { id: string; auto: boolean }) {
   );
 }
 
-/** The media page's own layout (its header, then the player at the width of the sheet, ending near 6/5 of the width) is what the frame shows, so it is taller than the embed's 16:9. */
-function SubsplashStage({ video, auto, title }: { video: { embed: string; page: string }; auto: boolean; title: string }) {
-  // Subsplash's pages have no player API to call: Hands-free is told so
-  useEffect(() => {
-    const no = (): boolean => false;
-    return registerSermonControls({ kind: 'player', playing: no, play: no, pause: no, back: no, forward: no, restart: no, stop: no });
-  }, []);
-  // started by Lampas itself: the media page with ?autoplay plays at once (checked 2026-11-23, mw-qtu3zvz.282); its own Play button is the one tap where the browser refuses. Opened by a tap: the embed, as ever.
-  const src = auto ? `${video.page}?autoplay` : video.embed;
-  // offline (the browser's word, as the Sermons sheet takes it): no frame, which would show the browser's own error page; it is drawn when the phone is back
-  const online = useOnline();
-  return (
-    <div className={`relative w-full overflow-hidden rounded-xl bg-black ${auto ? 'aspect-[6/5]' : 'aspect-video'}`}>
-      {online ? <iframe data-sermon-video src={src} title={title} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full border-0" /> : <NeedsInternet />}
-    </div>
-  );
-}
-
 function PlayerSheet({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
   const { drag, handle } = useSheetDrag(onClose);
   useEscapeToClose(onClose, true);
@@ -200,7 +181,7 @@ export function SermonPlayerHost() {
   const { video, title, auto, page } = opened;
   return (
     <PlayerSheet title={title} onClose={closeSermon}>
-      {video.kind === 'youtube' ? <YouTubeStage key={video.id} id={video.id} auto={auto} /> : <SubsplashStage key={video.page} video={video} auto={auto} title={title} />}
+      <YouTubeStage key={video.id} id={video.id} auto={auto} />
       {page === undefined ? null : <PlayerPageLink page={page} />}
     </PlayerSheet>
   );

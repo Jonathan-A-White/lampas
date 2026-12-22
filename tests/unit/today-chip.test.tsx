@@ -1,10 +1,10 @@
 // tests/unit/today-chip.test.tsx — the Reader's Today chip and the tutor's Today list count the Devotional piece only when Today draws one (mw-r9xo1pj.6): with Logos Off and a Logos book
-// chosen, Today draws no devotional (src/data/daily/morningRephil.ts devotionalToday), so the chip's 'of n' and the list leave it out. Morning RePhil is drawn with Logos Off, so it counts.
+// chosen, Today draws no devotional (src/data/daily/devotionalsToday.ts devotionalToday), so the chip's 'of n' and the list leave it out.
 import 'fake-indexeddb/auto';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/data/db';
-import { MORNING_REPHIL_ID, RANDOM } from '../../src/data/daily/devotionals';
+import { RANDOM } from '../../src/data/daily/devotionals';
 import { localDate } from '../../src/data/daily/dailyStore';
 import { setSlot } from '../../src/settings/devotionalSlots';
 import { todayEntries } from '../../src/data/learnerToday';
@@ -63,8 +63,8 @@ describe('the Today chip with the devotional switch On', () => {
     expect((await screen.findByTestId('today-chip')).textContent).toBe(`Today · 0 of ${holds(true)}`);
   });
 
-  it('with Logos Off and Morning RePhil chosen, counts it: Today draws it', async () => {
-    await setup('off', MORNING_REPHIL_ID);
+  it('with Logos On and the removed devotional saved as the choice, counts the default devotional (mw-qtu3zvz.317)', async () => {
+    await setup('on', ['rephil', 'morning'].join(':'));
     render(<TodayChip />);
     await waitFor(() => expect(screen.getByTestId('today-chip').textContent).toBe(`Today · 0 of ${holds(true)}`));
   });
@@ -83,7 +83,7 @@ describe('the Today chip and the tutor list with more than one devotional slot O
   it('counts each On slot once', async () => {
     await logosOn();
     await setSlot('midday', { on: true, choice: RANDOM });
-    await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID });
+    await setSlot('evening', { on: true, choice: 'LLS:20.10.2' });
     render(<TodayChip />);
     await waitFor(() => expect(screen.getByTestId('today-chip').textContent).toBe(`Today · 0 of ${holds(true) + 2}`));
   });
@@ -91,7 +91,7 @@ describe('the Today chip and the tutor list with more than one devotional slot O
   it('counts a slot that is Off no more, and one that draws nothing (Logos Off, a Logos book chosen) not at all', async () => {
     await logosOn();
     await setSlot('midday', { on: true, choice: LOGOS_BOOK });
-    await setSlot('evening', { on: false, choice: MORNING_REPHIL_ID });
+    await setSlot('evening', { on: false, choice: 'LLS:20.10.2' });
     render(<TodayChip />);
     await waitFor(() => expect(screen.getByTestId('today-chip').textContent).toBe(`Today · 0 of ${holds(true) + 1}`));
     cleanup();
@@ -103,22 +103,22 @@ describe('the Today chip and the tutor list with more than one devotional slot O
   it("the tutor's Today list names each On slot, and ticking one is by its id", async () => {
     await logosOn();
     await setSlot('midday', { on: true, choice: LOGOS_BOOK });
-    await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID });
+    await setSlot('evening', { on: true, choice: 'LLS:20.10.2' });
     const entries = (await todayEntries(day)) ?? [];
     expect(entries.filter((e) => e.item.kind === 'devotional').map((e) => e.id)).toEqual(['devotional', 'devotional.midday', 'devotional.evening']);
     const titles = entries.filter((e) => e.item.kind === 'devotional').map((e) => e.item.title);
     expect(titles[0]).toMatch(/^Morning: /);
     expect(titles[1]).toMatch(/^Midday: /);
-    expect(titles[2]).toMatch(/^Evening: Morning RePhil/);
+    expect(titles[2]).toMatch(/^Evening: /);
     expect(entries).toHaveLength(holds(true) + 2);
   });
 
-  it('two slots on Morning RePhil are two different items in the list', async () => {
-    await db.settings.bulkPut([{ key: 'resource.logos', value: 'off' }, { key: 'dailyDevotional', value: 'on' }, { key: 'devotional', value: MORNING_REPHIL_ID }]);
-    await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID });
+  it('two Random slots on the same draw are two different items in the list', async () => {
+    await db.settings.bulkPut([{ key: 'resource.logos', value: 'on' }, { key: 'dailyDevotional', value: 'on' }, { key: 'devotional', value: RANDOM }, { key: 'devotionalDraw', value: 'LLS:20.10.1,LLS:20.10.2' }]);
+    await setSlot('evening', { on: true, choice: RANDOM, draw: 'LLS:20.10.1,LLS:20.10.2' });
     const titles = ((await todayEntries(day)) ?? []).filter((e) => e.item.kind === 'devotional').map((e) => e.item.title);
     expect(titles).toHaveLength(2);
-    expect(titles[0]).not.toBe(titles[1]);
+    expect(titles[0].replace(/^\w+: /, '')).not.toBe(titles[1].replace(/^\w+: /, ''));
     expect(localDate(day)).toBeTruthy();
   });
 });

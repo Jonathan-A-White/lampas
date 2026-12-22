@@ -1,8 +1,9 @@
 // The rows of the devotional slots (mw-r9xo1pj.21, slice 2 of 3 of mw-r9xo1pj.12): Settings > Daily holds Morning, Midday and Evening; each has On | Off and, only while it is On, the same controls
-// today's single devotional has (Which devotional, In the draw, Morning RePhil order, When all Morning RePhil are seen). The slots are independent: the same choice in two of them holds two sets of settings.
+// today's single devotional has (Which devotional and In the draw). The slots are independent: the same choice in two of them holds two sets of settings.
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../../src/data/db';
-import { MORNING_REPHIL_ID, RANDOM, SLOT_IDS } from '../../src/data/daily/devotionals';
+import { DEVOTIONALS } from '../../src/data/daily/devotionals';
+import { RANDOM, SLOT_IDS } from '../../src/data/daily/devotionals';
 import { setSlot, getSlots } from '../../src/settings/devotionalSlots';
 import { readValues, rowOf, visibleRows, groupOf, ROWS } from '../support/settings';
 import { isTalkable } from '../../src/settings/rows';
@@ -21,11 +22,11 @@ beforeEach(async () => {
 afterAll(() => db.close());
 
 const OTHERS = ['midday', 'evening'] as const;
-const PARTS = ['choice', 'draw', 'order', 'backup'] as const;
+const PARTS = ['choice', 'draw'] as const;
 const drawn = async (query = ''): Promise<string[]> => visibleRows(await readValues(), query).map((r) => r.key);
 
 describe('the slot rows', () => {
-  it('give Midday and Evening an On | Off row and a row each for the choice, the draw, the order and the backup, all in Daily', () => {
+  it('give Midday and Evening an On | Off row and a row each for the choice and the draw, all in Daily', () => {
     for (const id of OTHERS) {
       for (const part of ['on', ...PARTS]) {
         const row = rowOf(`slot.${id}.${part}`);
@@ -33,7 +34,7 @@ describe('the slot rows', () => {
         expect(row?.section).toBe('daily');
         expect(groupOf('daily').id).toBe('daily');
         expect(row?.hint.length).toBeLessThanOrEqual(90);
-        // the tutor reads and changes a slot's On and Which devotional (mw-r9xo1pj.36); its draw, order and backup stay rows of Settings only (its request is full)
+        // the tutor reads and changes a slot's On and Which devotional (mw-r9xo1pj.36); its draw stays a row of Settings only (its request is full)
         expect(isTalkable(`slot.${id}.${part}`), `slot.${id}.${part}`).toBe(part === 'on' || part === 'choice');
       }
     }
@@ -60,17 +61,10 @@ describe('the slot rows', () => {
     for (const part of PARTS) expect(keys, `slot.midday.${part}`).toContain(`slot.midday.${part}`);
     for (const part of PARTS) expect(keys, `slot.evening.${part}`).not.toContain(`slot.evening.${part}`);
 
-    // a slot on a named devotional has no draw and no order
+    // a slot on a named devotional has no draw
     await setSlot('midday', { choice: 'LLS:20.10.1' });
     keys = await drawn();
     expect(keys).toContain('slot.midday.choice');
-    for (const part of ['draw', 'order', 'backup']) expect(keys, part).not.toContain(`slot.midday.${part}`);
-
-    // Morning RePhil has its order and its backup, and no draw
-    await setSlot('midday', { choice: MORNING_REPHIL_ID });
-    keys = await drawn();
-    expect(keys).toContain('slot.midday.order');
-    expect(keys).toContain('slot.midday.backup');
     expect(keys).not.toContain('slot.midday.draw');
 
     await setSlot('midday', { on: false });
@@ -81,19 +75,24 @@ describe('the slot rows', () => {
     await db.settings.put({ key: 'dailyDevotional', value: 'off' });
     keys = await drawn();
     expect(keys).toContain('dailyDevotional');
-    for (const key of ['devotional', 'devotionalDraw', 'morningRephilOrder', 'morningRephilBackup']) expect(keys, key).not.toContain(key);
+    for (const key of ['devotional', 'devotionalDraw']) expect(keys, key).not.toContain(key);
   });
 
   it('keep the same choice in two slots with two sets of settings', async () => {
-    await setSlot('midday', { on: true, choice: MORNING_REPHIL_ID, order: 'newest' });
-    await setSlot('evening', { on: true, choice: MORNING_REPHIL_ID, order: 'oldest' });
+    await setSlot('midday', { on: true, choice: RANDOM, draw: DEVOTIONALS[1].id });
+    await setSlot('evening', { on: true, choice: RANDOM, draw: DEVOTIONALS[2].id });
     const slots = await getSlots();
     expect(slots.midday.choice).toBe(slots.evening.choice);
-    expect(slots.midday.order).toBe('newest');
-    expect(slots.evening.order).toBe('oldest');
-    expect(slots.morning.order).toBe('oldest');
+    expect(slots.midday.draw).toBe(DEVOTIONALS[1].id);
+    expect(slots.evening.draw).toBe(DEVOTIONALS[2].id);
     const keys = await drawn();
-    for (const id of OTHERS) for (const part of ['on', 'choice', 'order', 'backup']) expect(keys).toContain(`slot.${id}.${part}`);
+    for (const id of OTHERS) for (const part of ['on', 'choice', 'draw']) expect(keys).toContain(`slot.${id}.${part}`);
+  });
+
+  it('has no row for the removed devotional: a search for rephil or brookfield finds nothing in Settings (mw-qtu3zvz.317)', async () => {
+    const values = await readValues();
+    for (const word of ['rephil', 'brookfield', 'morning rephil']) expect(visibleRows(values, word).map((r) => r.key), word).toEqual([]);
+    for (const row of ROWS) expect(`${row.key} ${row.label} ${row.hint} ${row.help}`, row.key).not.toMatch(/rephil|brookfield/i);
   });
 
   it('are found by a search for devotional: the three slots, in Daily', async () => {

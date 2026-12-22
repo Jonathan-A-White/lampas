@@ -16,7 +16,7 @@ import { openWebSetting } from '../../src/settings/definitions/sermons';
 import { setSetting } from '../../src/settings/store';
 import type { LinkRow } from '../../src/sermons/merge';
 
-const yt = (url: string, alt?: string): LinkRow => ({ id: 'a', source: 'brookfield', title: 'The Day of the Lord', open: { url }, opensIn: 'web', ...(alt ? { alt } : {}) });
+const yt = (url: string, alt?: string): LinkRow => ({ id: 'a', source: 'testchurch', title: 'The Day of the Lord', open: { url }, opensIn: 'web', ...(alt ? { alt } : {}) });
 
 /** openSermon, inside act: it draws the sheet. */
 const openSermon = (...args: Parameters<typeof openSermonNow>): boolean => {
@@ -69,20 +69,11 @@ describe('videoOf: the address a video row plays from', () => {
       expect(videoOf(url), url).toEqual({ kind: 'youtube', id: 'abc_DEF-123' });
     }
   });
-  it('makes the Subsplash embed address of a media page and of a church short link', () => {
-    expect(videoOf('https://subsplash.com/u/brookfieldfirst/media/d/q59d572-the-day-of-the-lord')).toEqual({
-      kind: 'subsplash',
-      embed: 'https://subsplash.com/u/brookfieldfirst/media/embed/d/q59d572-the-day-of-the-lord',
-      page: 'https://subsplash.com/u/brookfieldfirst/media/d/q59d572-the-day-of-the-lord',
-    });
-    expect(videoOf('https://brookfieldfirst.subspla.sh/q59d572')).toEqual({
-      kind: 'subsplash',
-      embed: 'https://subsplash.com/u/brookfieldfirst/media/embed/d/q59d572',
-      page: 'https://subsplash.com/u/brookfieldfirst/media/d/q59d572',
-    });
+  it('leaves a church app address (Subsplash) to the web: Lampas plays no video but YouTube’s (mw-qtu3zvz.317)', () => {
+    for (const url of ['https://subsplash.com/u/example/media/d/q59d572-the-day-of-the-lord', 'https://example.subspla.sh/q59d572']) expect(videoOf(url), url).toBeUndefined();
   });
-  it('leaves a Subsplash page that is not one media item, a look-alike and a text page to the web', () => {
-    for (const url of ['https://subsplash.com/u/brookfieldfirst/media', 'https://subsplash.com.evil.example/u/x/media/d/y', 'https://youtube.com.evil.example/watch?v=abc', 'https://www.youtube.com/@channel', 'https://www.youtube.com/watch?v=', 'https://ccel.org/ccel/spurgeon/sermons1.i.html', 'not a url']) {
+  it('leaves a look-alike, a channel page and a text page to the web', () => {
+    for (const url of ['https://youtube.com.evil.example/watch?v=abc', 'https://www.youtube.com/@channel', 'https://www.youtube.com/watch?v=', 'https://ccel.org/ccel/spurgeon/sermons1.i.html', 'not a url']) {
       expect(videoOf(url), url).toBeUndefined();
     }
   });
@@ -134,59 +125,6 @@ describe('openSermon', () => {
     expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
     await act(() => vi.advanceTimersByTimeAsync(3000));
     expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
-  });
-
-  it('opens a Subsplash row a tap chose in Subsplash\'s embed player, whose own Play button is the one tap', async () => {
-    render(<SermonPlayerHost />);
-    openSermon(yt('https://www.youtube.com/watch?v=vid1_abcdEF', 'https://brookfieldfirst.subspla.sh/q59d572'));
-    const sheet = await screen.findByRole('dialog', { name: 'The Day of the Lord' });
-    const frame = sheet.querySelector('iframe');
-    expect(frame?.getAttribute('src')).toBe('https://subsplash.com/u/brookfieldfirst/media/embed/d/q59d572');
-    expect(frame?.getAttribute('allow')).toContain('autoplay');
-    expect(made).toHaveLength(0);
-  });
-
-  it('opens a Subsplash row Lampas starts itself (auto) on Subsplash\'s media page with ?autoplay, which plays with no tap (mw-qtu3zvz.282)', async () => {
-    render(<SermonPlayerHost />);
-    openSermon(yt('https://www.youtube.com/watch?v=vid1_abcdEF', 'https://brookfieldfirst.subspla.sh/q59d572'), { auto: true });
-    const sheet = await screen.findByRole('dialog', { name: 'The Day of the Lord' });
-    const frame = sheet.querySelector('iframe');
-    expect(frame?.getAttribute('src')).toBe('https://subsplash.com/u/brookfieldfirst/media/d/q59d572?autoplay');
-    expect(frame?.getAttribute('allow')).toContain('autoplay');
-    expect(made).toHaveLength(0);
-  });
-
-  describe.each([
-    ['a tap (the embed)', false],
-    ['Lampas itself (auto, the media page)', true],
-  ])('a Subsplash row opened by %s with the phone offline (mw-r9xo1pj.30)', (_how, auto) => {
-    const setOnLine = (value: boolean): void => {
-      vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(value);
-    };
-    afterEach(() => vi.restoreAllMocks());
-
-    it('says "Needs the internet to play." as the YouTube player does, and draws no frame that would show a browser error', async () => {
-      setOnLine(false);
-      render(<SermonPlayerHost />);
-      openSermon(yt('https://www.youtube.com/watch?v=vid1_abcdEF', 'https://brookfieldfirst.subspla.sh/q59d572'), { auto });
-      const sheet = await screen.findByRole('dialog', { name: 'The Day of the Lord' });
-      expect(within(sheet).getByRole('status')).toHaveTextContent('Needs the internet to play.');
-      expect(sheet.querySelector('iframe')).toBeNull();
-    });
-
-    it('draws the frame when the phone comes back online, and takes the message away', async () => {
-      setOnLine(false);
-      render(<SermonPlayerHost />);
-      openSermon(yt('https://www.youtube.com/watch?v=vid1_abcdEF', 'https://brookfieldfirst.subspla.sh/q59d572'), { auto });
-      const sheet = await screen.findByRole('dialog', { name: 'The Day of the Lord' });
-      expect(within(sheet).getByRole('status')).toBeInTheDocument();
-      setOnLine(true);
-      act(() => {
-        window.dispatchEvent(new Event('online'));
-      });
-      expect(within(sheet).queryByRole('status')).toBeNull();
-      expect(sheet.querySelector('iframe')).not.toBeNull();
-    });
   });
 
   it('does nothing, and says so, for a row that is no video; the sheet is not drawn', () => {
@@ -268,46 +206,6 @@ describe('the link back to the row\'s own page (mw-qtu3zvz.280.6)', () => {
     expect(within(sheet).queryByRole('link')).toBeNull();
     expect(sheet.textContent).not.toContain('Open on');
   });
-
-  it('links a row that plays on Subsplash by its alt to the Subsplash media page, not to the row\'s own url (mw-qtu3zvz.280.7)', async () => {
-    render(<SermonPlayerHost />);
-    openSermon(yt('https://brookfield.example.org/sermons/1', 'https://brookfieldfirst.subspla.sh/q59d572'));
-    const sheet = await screen.findByRole('dialog', { name: 'The Day of the Lord' });
-    const link = within(sheet).getByRole('link', { name: 'Open on subsplash.com ›' });
-    expect(link).toHaveAttribute('href', 'https://subsplash.com/u/brookfieldfirst/media/d/q59d572');
-    expect(within(sheet).getAllByRole('link')).toHaveLength(1);
-  });
-});
-
-describe('Brookfield First: the player links its Subsplash media page (mw-qtu3zvz.280.7)', () => {
-  const MEDIA = 'https://subsplash.com/u/brookfieldfirst/media/d/q59d572';
-  const brookfield = (url: string, alt?: string): LinkRow => ({ id: 'q59d572', source: 'brookfield', title: 'Morning RePhil 1', open: { url }, opensIn: 'web', ...(alt ? { alt } : {}) });
-
-  it.each([
-    ['its media page as the url', brookfield(MEDIA)],
-    ['its church short link as the url', brookfield('https://brookfieldfirst.subspla.sh/q59d572')],
-    ['a church page with the short link as alt', brookfield('https://brookfield.example.org/sermons/1', 'https://brookfieldfirst.subspla.sh/q59d572')],
-  ])('shows \'Open on subsplash.com ›\' to the media page, never the embed, for %s, and opens it in a new tab even with Firefox chosen', async (_how, row) => {
-    const ANDROID = 'Mozilla/5.0 (Linux; Android 16; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36';
-    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ANDROID);
-    await setSetting(openWebSetting, 'firefox');
-    render(<SermonPlayerHost />);
-    openSermon(row);
-    const link = await screen.findByRole('link', { name: 'Open on subsplash.com ›' });
-    await waitFor(() => expect(link).toHaveAttribute('href', MEDIA), { timeout });
-    expect(link.getAttribute('href')).not.toContain('/embed/');
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-    await db.settings.clear();
-    vi.restoreAllMocks();
-  });
-
-  it('shows the same link where Lampas starts the video itself (auto: the media page with ?autoplay is the frame)', async () => {
-    render(<SermonPlayerHost />);
-    openSermon(brookfield(MEDIA), { auto: true });
-    const link = await screen.findByRole('link', { name: 'Open on subsplash.com ›' });
-    expect(link).toHaveAttribute('href', MEDIA);
-  });
 });
 
 describe('the sweep: every bundled row the player plays (mw-qtu3zvz.280.6)', () => {
@@ -334,7 +232,7 @@ describe('the sweep: every bundled row the player plays (mw-qtu3zvz.280.6)', () 
           const own = videoOf(r.url);
           const same = own !== undefined && JSON.stringify(own) === JSON.stringify(video);
           const page = pageOfRow(row, video);
-          expect(page, `${entry.id}/${r.id}`).toBe(video.kind === 'subsplash' ? video.page : same ? undefined : r.url);
+          expect(page, `${entry.id}/${r.id}`).toBe(same ? undefined : r.url);
           if (page !== undefined) tally.linked++;
           covered.set(entry.id, tally);
         }
@@ -348,14 +246,10 @@ describe('the sweep: every bundled row the player plays (mw-qtu3zvz.280.6)', () 
 });
 
 describe('the sweep: every kind the player plays (mw-qtu3zvz.280.7)', () => {
-  const MEDIA = 'https://subsplash.com/u/brookfieldfirst/media/d/q59d572';
   const row = (url: string, alt?: string, extra: Partial<LinkRow> = {}): LinkRow => ({ id: 'k', source: 'k', title: 'K', open: { url }, opensIn: 'web', ...(alt ? { alt } : {}), ...extra });
   const kinds: Array<[string, LinkRow, string | undefined]> = [
     ['a sermon row with a YouTube alt (Life Bible Ministry)', row('https://www.lifebibleministry.com/through-the-bible/isaiah/1', 'https://www.youtube.com/watch?v=ynUYAm1-W6k'), 'https://www.lifebibleministry.com/through-the-bible/isaiah/1'],
-    ['a sermon row that is a Subsplash media page', row(MEDIA), MEDIA],
-    ['a sermon row that is a Subsplash short link', row('https://brookfieldfirst.subspla.sh/q59d572'), MEDIA],
-    ['a sermon row with a Subsplash alt (Brookfield First)', row('https://brookfield.example.org/sermons/1', 'https://brookfieldfirst.subspla.sh/q59d572'), MEDIA],
-    ['a Morning RePhil episode as a sermon row (Subsplash share link)', row('https://brookfieldfirst.subspla.sh/q59d572', undefined, { id: 'q59d572', source: 'rephil' }), MEDIA],
+    ['a sermon row that is a Subsplash media page plays nothing, so has no link', row('https://subsplash.com/u/example/media/d/q59d572'), undefined],
     // its url is the video itself and that video's only page: the sheet already shows it, so no second line (mw-qtu3zvz.280.6)
     ['a sermon row whose url is the YouTube video', row('https://www.youtube.com/watch?v=vid1_abcdEF'), undefined],
   ];

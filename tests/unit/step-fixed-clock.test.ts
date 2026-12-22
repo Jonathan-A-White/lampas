@@ -36,7 +36,6 @@ const FIXED_LATER: Record<string, number> = {
   // session 3
   'features/steps/reading-plan-sendoff.steps.tsx': 2,
   'features/steps/recorded-voice.steps.tsx': 1,
-  'features/steps/rephil-youtube-history.steps.ts': 1,
   'features/steps/septuagint.steps.tsx': 1,
   'features/steps/sermons-settings.steps.tsx': 1,
   'features/steps/sermons.steps.tsx': 1,

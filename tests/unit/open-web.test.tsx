@@ -87,15 +87,13 @@ describe('webHref', () => {
   });
 });
 
-describe('a video address (mw-qtu3zvz.62): YouTube and Subsplash open as they are, Firefox is for text', () => {
+describe('a video address (mw-qtu3zvz.62): YouTube opens as it is, Firefox is for text', () => {
   const VIDEOS = [
     'https://m.youtube.com/watch?v=x',
     'https://www.youtube.com/watch?v=x',
     'https://youtu.be/x',
-    'https://brookfieldfirst.subspla.sh/abc',
-    'https://subsplash.com/u/x/media/mi/y',
   ];
-  const TEXTS = ['https://www.ccel.org/ccel/spurgeon/sermons1.i.html', 'https://youtube.com.evil.example/watch?v=x', 'https://notyoutube.com/watch?v=x', 'https://subsplash.com.evil.example/a', 'https://notsubsplash.com/a'];
+  const TEXTS = ['https://www.ccel.org/ccel/spurgeon/sermons1.i.html', 'https://youtube.com.evil.example/watch?v=x', 'https://notyoutube.com/watch?v=x', 'https://example.subspla.sh/abc', 'https://subsplash.com/u/x/media/mi/y'];
 
   it.each(VIDEOS)('leaves %s as it is with Firefox chosen on Android', (url) => {
     expect(isVideoAddress(url)).toBe(true);
@@ -124,10 +122,10 @@ describe('a video address (mw-qtu3zvz.62): YouTube and Subsplash open as they ar
     expect(opensNewTab(href)).toBe(true);
   });
 
-  it('a video Tutor chip (a Subsplash row) opens as a plain https link in a new tab under Firefox on Android', () => {
-    const row = { opensIn: 'web' as const, open: { url: 'https://brookfieldfirst.subspla.sh/abc' } };
+  it('a video Tutor chip (a YouTube row) opens as a plain https link in a new tab under Firefox on Android', () => {
+    const row = { opensIn: 'web' as const, open: { url: 'https://youtu.be/abc' } };
     const href = rowHref(row, 'firefox', true);
-    expect(href).toBe('https://brookfieldfirst.subspla.sh/abc');
+    expect(href).toBe('https://youtu.be/abc');
     expect(opensNewTab(href)).toBe(true);
   });
 });

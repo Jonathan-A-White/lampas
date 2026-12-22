@@ -8,7 +8,7 @@ import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
 import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { db } from '../../src/data/db';
-import { MORNING_REPHIL_ID, RANDOM, devotionalForDay, tickedDevotionals } from '../../src/data/daily/devotionals';
+import { DEFAULT_DEVOTIONAL, RANDOM, devotionalForDay, tickedDevotionals } from '../../src/data/daily/devotionals';
 import { devotionalDraw, setState, shelfOf } from '../../src/data/repositories';
 import { clearBus } from '../../src/events/bus';
 import { forgetTrail } from '../../src/nav/lastRoute';
@@ -76,12 +76,15 @@ describeFeature(feature, ({ Scenario }) => {
     await shelfHolds(list(shelf), { devotional: RANDOM, 'resource.logos': logos });
     await openAt('#/settings?group=daily');
     await screen.findByRole('group', { name: 'Which devotional' });
-    await screen.findByRole('group', { name: 'Brookfield First' });
   };
   const section = () => screen.findByRole('region', { name: 'Devotional sources' });
   const sourceNames = async () => within(await section()).getAllByRole('group').map((g) => g.getAttribute('aria-label') ?? '');
   const hasSources = async (_: unknown, names: string) => {
     await waitFor(async () => expect(await sourceNames()).toEqual(list(names)));
+  };
+  const notShown = async () => {
+    await screen.findByRole('group', { name: 'Which devotional' });
+    expect(screen.queryByRole('region', { name: 'Devotional sources' })).toBeNull();
   };
   const picker = () => screen.findByRole('group', { name: 'Which devotional' });
   const offered = async () => (await within(await picker()).findAllByRole('radio')).map((r) => r.textContent?.replace('✓', '').trim() ?? '').sort();
@@ -101,44 +104,29 @@ describeFeature(feature, ({ Scenario }) => {
   const yearOfDraws = async (): Promise<string[]> => {
     const [sources, draw] = await Promise.all([readDrawSources(), devotionalDraw()]);
     const ticked = tickedDevotionals(draw);
-    return Array.from({ length: 400 }, (_, i) => devotionalForDay(RANDOM, ticked, new Date(2026, 0, 1 + i), undefined, true, sources).id);
+    return Array.from({ length: 400 }, (_, i) => devotionalForDay(RANDOM, ticked, new Date(2026, 0, 1 + i), undefined, sources).id);
   };
 
-  Scenario('The section lists both sources', ({ Given, Then, And }) => {
+  Scenario('The section lists the one source', ({ Given, Then, And }) => {
     Given('the shelf holds the devotionals {string} and Settings > Daily is open with Logos On', dailyWith('on'));
     Then('the "Devotional sources" section has the sources {string}', hasSources);
     And('{string} is On and says {string}', isOn);
-    And('the source {string} is On and says {string}', isOn);
   });
 
-  Scenario('Turning Morning RePhil Off takes it out of the picker and the draw', ({ Given, When, Then, And }) => {
+  Scenario('Turning Logos devotionals Off draws only the default devotional', ({ Given, When, Then, And }) => {
     Given('the shelf holds the devotionals {string} and Settings > Daily is open with Logos On', dailyWith('on'));
     When('he turns {string} Off', turns('Off'));
     Then('the Which devotional picker offers {string}', picks);
-    And('Random never draws Morning RePhil in a year of days', async () => {
-      const drawn = await yearOfDraws();
-      expect(drawn).not.toContain(MORNING_REPHIL_ID);
-      expect(drawn.length).toBe(400);
-    });
-  });
-
-  Scenario('Turning Logos devotionals Off leaves only Morning RePhil', ({ Given, When, Then, And }) => {
-    Given('the shelf holds the devotionals {string} and Settings > Daily is open with Logos On', dailyWith('on'));
-    When('he turns {string} Off', turns('Off'));
-    Then('the Which devotional picker offers {string}', picks);
-    And('Random never draws a Logos devotional in a year of days', async () => {
-      expect(new Set(await yearOfDraws())).toEqual(new Set([MORNING_REPHIL_ID]));
-    });
-    And('Random draws Morning RePhil on some day of a year', async () => {
-      expect(await yearOfDraws()).toContain(MORNING_REPHIL_ID);
+    And('Random draws only the default devotional in a year of days', async () => {
+      expect(new Set(await yearOfDraws())).toEqual(new Set([DEFAULT_DEVOTIONAL]));
     });
   });
 
   Scenario('With Logos Off the Logos devotionals row is not shown and none is drawn', ({ Given, Then, And }) => {
     Given('the shelf holds the devotionals {string} and Settings > Daily is open with Logos Off', dailyWith('off'));
-    Then('the "Devotional sources" section has the sources {string}', hasSources);
-    And('Random never draws a Logos devotional in a year of days', async () => {
-      expect(new Set(await yearOfDraws())).toEqual(new Set([MORNING_REPHIL_ID]));
+    Then('the "Devotional sources" section is not shown', notShown);
+    And('Random draws only the default devotional in a year of days', async () => {
+      expect(new Set(await yearOfDraws())).toEqual(new Set([DEFAULT_DEVOTIONAL]));
     });
   });
 

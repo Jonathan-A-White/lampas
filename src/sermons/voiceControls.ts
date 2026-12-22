@@ -1,5 +1,5 @@
 // src/sermons/voiceControls.ts — what Hands-free may do to the sermon sheet that is open (mw-ecpivg5.3): the sermon reader (SermonReader.tsx) and the sermon player (SermonPlayer.tsx) each register the controls
-// they have while open; src/handsFree/commands.ts drives the one on top. Each control returns false when this sheet cannot do it (a Subsplash video has no API to call), and the command says so.
+// they have while open; src/handsFree/commands.ts drives the one on top. Each control returns false when this sheet cannot do it (a video whose player has not loaded yet), and the command says so.
 export interface SermonControls {
   /** 'reader' reads a text sermon in the phone's voice; 'player' plays a video. */
   kind: 'reader' | 'player';

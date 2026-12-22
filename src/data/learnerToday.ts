@@ -2,12 +2,12 @@
 // ticked it, in the order Today draws them. At most TODAY_MAX (Today holds ten at most). Missing when Today holds nothing (every Daily piece Off). The Bible talk's input schema
 // holds it; its instructions say how to use it. `done` is missing from every item while Tick boxes is Off: nothing is ticked then, and 'not done' would be a guess.
 import { SLOT_IDS, SLOT_NAMES, drawSourcesOf, slotOfPiece, slotsLabelled } from './daily/devotionals';
-import { getDay, getHeard, keptOfDay, localDate } from './daily/dailyStore';
-import { devotionalsToday } from './daily/morningRephil';
+import { getDay, keptOfDay, localDate } from './daily/dailyStore';
+import { devotionalsToday } from './daily/devotionalsToday';
 import { dayProgress, getStudyResources } from './repositories';
 import { chapterName } from '../plan/chapterName';
 import { readPlan } from '../plan/usePlan';
-import { dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, devotionalLogosSetting, devotionalRephilSetting, getSlots } from '../settings/definitions/daily';
+import { dailyMemorizeSetting, dailyPlanSetting, dailyPsalmsSetting, dailyReviewSetting, dailyTicksSetting, devotionalLogosSetting, getSlots } from '../settings/definitions/daily';
 import { getSetting } from '../settings/store';
 import { memorizeLine, memorizeToday } from '../today/memorizeLine';
 import { todayPieces } from '../today/pieces';
@@ -49,10 +49,10 @@ export async function todayEntries(now: Date = new Date()): Promise<TodayEntry[]
     getSetting(dailyTicksSetting),
   ]);
   const day = await getDay(localDate(now));
-  const [study, heard, logosSource, rephilSource] = await Promise.all([getStudyResources(), getHeard(), getSetting(devotionalLogosSetting), getSetting(devotionalRephilSetting)]);
-  const sources = drawSourcesOf(study.on.includes('logos'), logosSource, rephilSource);
-  // the devotional each On slot draws: none with Logos Off and a Logos book chosen, and then it has no piece (mw-r9xo1pj.6); two slots on Morning RePhil show different episodes (mw-r9xo1pj.22)
-  const shown = devotionalsToday({ slots, kept: keptOfDay(day), date: now, heard, sources });
+  const [study, logosSource] = await Promise.all([getStudyResources(), getSetting(devotionalLogosSetting)]);
+  const sources = drawSourcesOf(study.on.includes('logos'), logosSource);
+  // the devotional each On slot draws: none with Logos Off, and then it has no piece (mw-r9xo1pj.6)
+  const shown = devotionalsToday({ slots, kept: keptOfDay(day), date: now, sources });
   const pieces = todayPieces({ review, plan, psalms, devotional: slots.morning.on ? 'on' : 'off', memorize }, now, shown.morning !== undefined, SLOT_IDS.filter((id) => id !== 'morning' && shown[id] !== undefined));
   const labelled = slotsLabelled(SLOT_IDS.filter((id) => shown[id] !== undefined));
   if (pieces.length === 0) return undefined;
@@ -80,7 +80,7 @@ export async function todayEntries(now: Date = new Date()): Promise<TodayEntry[]
     } else if (slotOfPiece(id) !== undefined) {
       const slot = slotOfPiece(id)!;
       kind = 'devotional';
-      // the title Today shows: Morning RePhil's, or its backup devotional's once every episode is seen (mw-r9xo1pj.2); with more than one slot On, named by its slot as Today names it ('Midday: Morning RePhil #258')
+      // the title Today shows; with more than one slot On, named by its slot as Today names it ('Midday: Morning and Evening')
       const name = shown[slot]?.devotional.title ?? 'Devotional';
       title = labelled ? `${SLOT_NAMES[slot]}: ${name}` : name;
     } else if (passage) {

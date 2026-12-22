@@ -135,7 +135,7 @@ export function backOneVerse(): boolean {
 export type SermonAction = 'play' | 'pause' | 'back' | 'forward' | 'restart' | 'stop';
 
 /** 'pause', 'play', 'back', 'forward', 'restart' and 'stop' on the sermon reader or player that is open (mw-ecpivg5.3): its own control is called, and the sound is the command's, so the close does not go on with what
- * the wake paused. False, and the close left to go on, when that sheet cannot do it (a Subsplash video). The reader's reading is the one engine's, so the wake paused it already; one the tutor's answer set aside
+ * the wake paused. False, and the close left to go on, when that sheet cannot do it (a video whose player has not loaded). The reader's reading is the one engine's, so the wake paused it already; one the tutor's answer set aside
  * is started again where it was first, as 'play' and 'pause' do for a chapter. */
 export function driveSermon(sermon: SermonControls, action: SermonAction): boolean {
   const aside = parked;

@@ -1,4 +1,4 @@
-// The Logos switch governs Today (mw-rfjjzd.23): a Logos devotional exists to open Logos, so Today draws it only while Logos is On (what he set for it is kept); Morning RePhil is a web page, so it is drawn with Logos Off too (mw-qtu3zvz.213), and with Logos Off the
+// The Logos switch governs Today (mw-rfjjzd.23): a Logos devotional exists to open Logos, so Today draws it only while Logos is On (what he set for it is kept); with Logos Off the
 // tutor is not told of it. The day's Psalms and Proverbs open in Lampas (mw-5r3p30.1007), which holds every chapter of both books, so they are drawn with Logos Off too.
 import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
@@ -8,8 +8,6 @@ import { db } from '../../src/data/db';
 import { startPlan } from '../../src/data/repositories';
 import { DEFAULT_LOGOS_BIBLE } from '../../src/resources/logosBible';
 import { getDay, localDate } from '../../src/data/daily/dailyStore';
-import { EPISODES } from '../../src/data/daily/morningRephil';
-import { MORNING_REPHIL_ID } from '../../src/data/daily/devotionals';
 import { Today } from '../../src/today/Today';
 
 afterAll(() => {
@@ -47,14 +45,18 @@ describe('Today with Logos Off', () => {
     expect((await db.settings.get('dailyDevotional'))?.value).toBe('on');
   });
 
-  it('with Which devotional on Morning RePhil still draws the Devotional, a link to its share address, since it is a web page that needs no Logos (mw-qtu3zvz.213)', async () => {
+  it('with Which devotional saved as the removed devotional and Logos Off draws no Devotional, and with Logos On the default one, a link into Logos (mw-qtu3zvz.317)', async () => {
     await settings('off');
-    await db.settings.put({ key: 'devotional', value: MORNING_REPHIL_ID });
+    await db.settings.put({ key: 'devotional', value: ['rephil', 'morning'].join(':') });
+    const { unmount } = render(<Today />);
+    await screen.findByRole('region', { name: 'Psalms and Proverbs' });
+    expect(screen.queryByRole('region', { name: 'Devotional' })).toBeNull();
+    unmount();
+    await settings('on');
+    await db.settings.put({ key: 'devotional', value: ['rephil', 'morning'].join(':') });
     render(<Today />);
     const devotional = await screen.findByRole('region', { name: 'Devotional' });
-    const link = await within(devotional).findByRole('link', { name: new RegExp(EPISODES[0].title) });
-    expect(link).toHaveAttribute('href', EPISODES[0].share);
-    expect(within(devotional).queryByText(/Open in Logos/)).toBeNull();
+    expect(await within(devotional).findByText(/Open in Logos/)).toBeInTheDocument();
   });
 
   it('with only the Psalms and Proverbs On draws them, not the explanation', async () => {
@@ -81,16 +83,7 @@ describe('Today with Logos Off', () => {
     expect(explained).toHaveTextContent('Review');
   });
 
-  it('with nothing switched on and Which devotional on Morning RePhil, a web page that needs no Logos, still names the Devotional among what Today could hold', async () => {
-    await db.settings.bulkPut(['dailyReview', 'dailyMemorize', 'dailyPlan', 'dailyPsalms', 'dailyDevotional'].map((key) => ({ key, value: 'off' })).concat([{ key: 'resource.logos', value: 'off' }]));
-    await db.settings.put({ key: 'devotional', value: MORNING_REPHIL_ID });
-    render(<Today />);
-    const explained = await screen.findByTestId('today-explained');
-    expect(explained).toHaveTextContent('Devotional');
-    expect(within(explained).getByRole('button', { name: 'Turn on Devotional in Settings' })).toBeInTheDocument();
-  });
-
-  it('explains the Devotional as one devotional for the day, not as one opened in Logos, since it can be Morning RePhil (mw-r9xo1pj.31)', async () => {
+  it('explains the Devotional as one devotional for the day, not as one opened in Logos (mw-r9xo1pj.31)', async () => {
     await db.settings.bulkPut(['dailyReview', 'dailyMemorize', 'dailyPlan', 'dailyPsalms', 'dailyDevotional'].map((key) => ({ key, value: 'off' })).concat([{ key: 'resource.logos', value: 'on' }]));
     render(<Today />);
     const explained = await screen.findByTestId('today-explained');

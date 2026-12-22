@@ -31,7 +31,7 @@ export interface SermonRow {
   open: { url: string; fallback?: string };
   /** where it opens, for the row's second line: 'web' in the browser, 'logos' in his Logos library */
   opensIn: 'web' | 'logos';
-  /** a second address of the sermon (the index's alt_url: a Spurgeon PDF, a church's Subsplash link); the sheet opens it in place of `open` only where it is on Subsplash (subsplashAlt, merge.ts) */
+  /** a second address of the sermon (the index's alt_url: a Spurgeon PDF, a YouTube video of a page); the sheet never opens it in place of `open`, the player reads it for a video (player.ts videoOfRow) */
   alt?: string;
 }
 
@@ -67,7 +67,7 @@ export interface ThemeTopic {
 
 /**
  * A row on 'On the same theme'. A sermon reached through its preaching text is a SermonRow. One the sermon index service says its source linked to the topic directly (`notes`: from the sermon notes, mw-qtu3zvz.59.2)
- * may have no preaching text (`ref` absent: most of Brookfield First's), and then no role either.
+ * may have no preaching text (`ref` absent for many), and then no role either.
  */
 export type ThemeRow = Omit<SermonRow, 'ref' | 'role'> & { ref?: SermonRef; role?: SermonRole; notes?: true };
 

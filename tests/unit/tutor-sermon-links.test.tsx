@@ -70,12 +70,12 @@ describe('the sermon chip', () => {
     expect(onLeave).not.toHaveBeenCalled();
   });
 
-  it('opens the row’s Subsplash address, not its YouTube url, as the Sermons sheet does; any other alt leaves the url', async () => {
-    const subsplash = { ...row('altsource', 'love', 'Love Commended', ['rom', 5, 8, 8], 'Test Preacher'), open: { url: 'https://www.youtube.com/watch?v=abc' }, alt: 'https://brookfieldfirst.subspla.sh/x' };
+  it('opens the row’s own url whatever its alt address, as the Sermons sheet does', async () => {
+    const subsplash = { ...row('altsource', 'love', 'Love Commended', ['rom', 5, 8, 8], 'Test Preacher'), open: { url: 'https://www.youtube.com/watch?v=abc' }, alt: 'https://example.org/x' };
     const gems = { ...row('altsource', 'peace', 'Peace with God', ['rom', 5, 1, 11], 'Test Preacher'), open: { url: 'https://www.youtube.com/watch?v=def' }, alt: 'https://www.spurgeongems.org/sermon/chs1.pdf' };
     setSermonSources([sourceOf('altsource', 'Alt Sermons', { rom: [subsplash, gems] })]);
     render(<TutorLinks links={[{ kind: 'sermon', sermon: 'altsource:love' }, { kind: 'sermon', sermon: 'altsource:peace' }]} place={place} verse={8} onLeave={() => undefined} />);
-    expect(await screen.findByRole('link', { name: 'Sermon: Love Commended ↗' })).toHaveAttribute('href', 'https://brookfieldfirst.subspla.sh/x');
+    expect(await screen.findByRole('link', { name: 'Sermon: Love Commended ↗' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abc');
     expect(await screen.findByRole('link', { name: 'Sermon: Peace with God ↗' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=def');
   });
 
@@ -85,7 +85,7 @@ describe('the sermon chip', () => {
       const u = new URL(address);
       return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=org.mozilla.firefox;S.browser_fallback_url=${encodeURIComponent(u.href)};end`;
     };
-    const subsplash = { ...row('altsource', 'love', 'Love Commended', ['rom', 5, 8, 8], 'Test Preacher'), open: { url: 'https://www.youtube.com/watch?v=abc' }, alt: 'https://brookfieldfirst.subspla.sh/x104' };
+    const subsplash = { ...row('altsource', 'love', 'Love Commended', ['rom', 5, 8, 8], 'Test Preacher'), open: { url: 'https://www.youtube.com/watch?v=abc' }, alt: 'https://example.org/x104' };
 
     it('with Firefox chosen on Android is the Firefox intent, the https address its fallback, and not a new tab', async () => {
       vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ANDROID);
@@ -97,13 +97,13 @@ describe('the sermon chip', () => {
       expect(chip).not.toHaveAttribute('target');
     });
 
-    it('with Firefox chosen on Android leaves the row’s Subsplash address, which is the fallback, as a plain https link: it is a video (mw-qtu3zvz.62)', async () => {
+    it('with Firefox chosen on Android leaves the row’s YouTube address as a plain https link: it is a video (mw-qtu3zvz.62)', async () => {
       vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ANDROID);
       await setSetting(openWebSetting, 'firefox');
       setSermonSources([sourceOf('altsource', 'Alt Sermons', { rom: [subsplash] })]);
       render(<TutorLinks links={[{ kind: 'sermon', sermon: 'altsource:love' }]} place={place} verse={8} onLeave={() => undefined} />);
       const chip = await screen.findByRole('link', { name: 'Sermon: Love Commended ↗' });
-      await waitFor(() => expect(chip).toHaveAttribute('href', 'https://brookfieldfirst.subspla.sh/x104'));
+      await waitFor(() => expect(chip).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abc'));
       expect(chip).toHaveAttribute('target', '_blank');
     });
 

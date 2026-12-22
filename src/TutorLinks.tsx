@@ -18,7 +18,7 @@ import { rowOf } from './settings/rows';
 import { openSetting, settingLink } from './settings/link';
 import { MAX_LINKS, type TalkScope } from './services/talk';
 import { armFallback } from './resources/openApp';
-import { openedRow, type LinkRow } from './sermons/merge';
+import type { LinkRow } from './sermons/merge';
 import { opensNewTab, readsAloud, rowHref, useOpenWebIn } from './sermons/openWeb';
 import { openSermon, videoOfRow } from './sermons/player';
 import { openSermonText } from './sermons/sermonText';
@@ -241,10 +241,10 @@ export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDraw
       if (found && (found.card.open || offRun(true))) groups.push({ key: `${i}`, name: found.card.title, greek: false, map: { id: found.card.id, label: found.label, open: found.card.open }, chips: [] });
     } else if (link.kind === 'sermon') {
       const found = place && sermonRows ? sermonChip(link.sermon, sermonRows) : null;
-      if (found) groups.push({ key: `${i}`, name: found.row.title, greek: false, sermon: { label: found.label, opensIn: openedRow(found.row).opensIn, open: openedRow(found.row).open, row: openedRow(found.row) }, chips: [] });
+      if (found) groups.push({ key: `${i}`, name: found.row.title, greek: false, sermon: { label: found.label, opensIn: found.row.opensIn, open: found.row.open, row: found.row }, chips: [] });
     } else if (link.kind === 'find-sermon') {
       const row = named.get(i);
-      if (row) groups.push({ key: `${i}`, name: row.title, greek: false, sermon: { label: `Sermon: ${row.title} ↗`, opensIn: openedRow(row).opensIn, open: openedRow(row).open, row: openedRow(row) }, chips: [] });
+      if (row) groups.push({ key: `${i}`, name: row.title, greek: false, sermon: { label: `Sermon: ${row.title} ↗`, opensIn: row.opensIn, open: row.open, row: row }, chips: [] });
       else missed.push(askedOf(link.find));
     } else if (link.kind === 'copy' || link.kind === 'share') {
       // a reference Lampas has no text for (the Apocrypha, a chapter the book lacks) draws nothing

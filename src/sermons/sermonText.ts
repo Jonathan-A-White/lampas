@@ -2,7 +2,6 @@
 // device per sermon, the time left, and the shape of what the sermon index's GET /v1/text answers. The sheet is src/sermons/SermonReader.tsx.
 import { useSyncExternalStore } from 'react';
 import type { LinkRow } from './merge';
-import { openedRow } from './merge';
 import { videoOf } from './video';
 
 /**
@@ -26,7 +25,7 @@ export const textServed = (source: string): boolean => TEXT_SOURCES.includes(sou
 /** Whether Lampas can read a row aloud: a web row (not Logos) of a source the index serves text for, that is not a video (a video has its own player, src/sermons/player.ts). */
 export function readsHere(row: LinkRow): boolean {
   if (row.opensIn !== 'web' || !TEXT_SOURCES.includes(row.source)) return false;
-  return videoOf(openedRow(row).open.url) === undefined;
+  return videoOf(row.open.url) === undefined;
 }
 
 /** The sermon open in the reader: the row's own title until the text's has come, and its web address, where it opens if the text cannot be had. */
