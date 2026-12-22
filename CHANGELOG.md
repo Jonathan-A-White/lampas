@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.694
+_2026-12-22_
+- New: The Maps sheet you open from the split's "A map" row has a title you can tap to go back and pick another split option.
+
 ## 0.7.693
 _2026-12-21_
 - Fixed: The maps and the Timeline no longer have a link to Bible Mapper's timeline, since Lampas has its own timeline.
