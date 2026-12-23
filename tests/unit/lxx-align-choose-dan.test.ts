@@ -103,7 +103,7 @@ describe.skipIf(!real.run)('Daniel with the model pass', () => {
 
   it('applies every fix row it has: none is stale, and each is a model chunk of its text with its Greek words', () => {
     for (const n of MODELLED) {
-      const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('dan', n)), 'utf8')).filter((r) => r.run === FIX_RUN);
+      const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('dan', n)), 'utf8')).filter((r) => r.run === FIX_RUN && r.g.length > 0); // a row '@-' only lets a Greek word go; its English joins the verb after it ('it beat to pieces', 2:45), so no chunk reads as the row's text
       for (const r of rows) {
         const verse = withModel.get(n)!.verses.find((x) => `Dan.${n}:${x.n}` === r.ref)!;
         expect(verse.e.some((c) => fixRowHeld(c, r)), `${r.ref} ${r.text}`).toBe(true);
