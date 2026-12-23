@@ -22,7 +22,8 @@ ref	run	text	g	mark	confidence
 1ch.1:18	1	and Arphaxad, Sala,	-		0.80
 1ch.1:28	1	the	-		0.80
 1ch.1:28	2	of	-		0.80
-1ch.1:29	1	are their generations:	-		0.80
+1ch.1:29	1	are their	-		0.80
+1ch.1:29	1	generations:	3		0.80
 1ch.1:29	2	of	-		0.80
 1ch.1:31	1	are the	-		0.80
 1ch.1:31	2	of	-		0.80

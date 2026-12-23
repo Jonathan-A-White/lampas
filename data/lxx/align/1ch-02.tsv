@@ -62,7 +62,7 @@ ref	run	text	g	mark	confidence
 1ch.2:21	6	when	15		0.80
 1ch.2:21	7	old;	-		0.80
 1ch.2:21	8	she	-		0.80
-1ch.2:22	1	had	6		0.80
+1ch.2:22	1	had	-		0.80
 1ch.2:23	1	he	-		0.80
 1ch.2:23	2	of	-		0.80
 1ch.2:23	3	with	-		0.80
@@ -263,3 +263,5 @@ ref	run	text	g	mark	confidence
 1ch.2:46	fix	Gezue.	12,17		0.80
 1ch.2:53	fix	went forth	12		0.80
 1ch.2:42	fix	his	8		0.80
+1ch.2:22	fix	he had	6,7		0.80
+1ch.2:34	fix	his	16		0.80
