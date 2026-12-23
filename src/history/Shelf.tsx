@@ -76,10 +76,10 @@ const LIGHT = '--shelf-1:#efe4cb;--shelf-2:#f3d391;--shelf-3:#f2b544;--shelf-4:#
 const CONTRAST = '--shelf-1:#2b2300;--shelf-2:#5a4a00;--shelf-3:#b89a00;--shelf-4:#ffd60a;--shelf-5:#fff3b0;--shelf-ink-1:#ffffff;--shelf-ink-2:#ffffff;--shelf-ink-3:#000000;--shelf-ink-4:#000000;--shelf-ink-5:#000000';
 
 const STYLE = `
-.lp-shelf{${DARK}}
+.lp-shelf{--shelf-thin:1.2em;${DARK}}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]):not([data-theme="contrast"]) .lp-shelf{${LIGHT}}}
 :root[data-theme="light"] .lp-shelf,:root[data-theme="sepia"] .lp-shelf{${LIGHT}}
-:root[data-theme="contrast"] .lp-shelf{${CONTRAST}}
+:root[data-theme="contrast"] .lp-shelf{--shelf-thin:1.5em;${CONTRAST}}
 .lp-shelf{overscroll-behavior:contain;touch-action:pan-y;padding:16px 10px 8px;box-sizing:border-box}
 .lp-shelf-run{display:flex;flex-wrap:wrap;row-gap:14px;margin-bottom:14px}
 .lp-shelf-place{display:flex;align-items:flex-end;padding-right:1px;border-bottom:4px solid var(--lp-line)}
@@ -186,8 +186,8 @@ export function Shelf({ books, sections = [], height, open, onPick }: ShelfProps
           aria-current={book.code === open ? 'true' : undefined}
           aria-label={`${book.name}, ${spoken(book.time)}`}
           tabIndex={book.code === stop ? 0 : -1}
-          // a spine is never thinner than its own name, nor shorter than the longest book name, at any Text size
-          style={{ width: `${width.toFixed(1)}px`, minWidth: across ? 'max-content' : '1.2em', minHeight: `${8.5 + (book.name.length % 3) * 0.25}em` }}
+          // a spine is never thinner than its own name (and high contrast's ring round it), nor shorter than the longest book name, at any Text size
+          style={{ width: `${width.toFixed(1)}px`, minWidth: across ? 'max-content' : 'var(--shelf-thin)', minHeight: `${8.5 + (book.name.length % 3) * 0.25}em` }}
           onClick={(e) => click(e, book)}
           onFocus={() => setWalked(book.code)}
         >
