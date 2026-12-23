@@ -2706,8 +2706,8 @@ const neverCapitalisedName = (capital: string): Array<{ lemma: string; morph: st
   // (one accent, on the last syllable: a word with two has an enclitic's accent behind it, ἀντιλήμψονταί, ἀπέκτανκά, a verb's; a circumflex is a Greek name's)
   if (!LAST_SYLLABLE_ACCENTED.test(d) || (d.match(/[\u0300\u0301\u0342]/g) ?? []).length !== 1 || /\u0342/.test(d)) return [];
   const letters = bareOf(capital);
-  // a Hebrew name's ending: a consonant no Greek word ends in (ἁβάκ, ἀλαιμώθ), -είν or -είμ (ἐσεφείν, καρασείμ), -θα, -βα, -φα or -χα (χαβραθά, δεβραθά); or a nominative in -ας but -ιας (φαλδάς, θελερσάς; a noun in -ιάς is a common one: θιμωνιάς)
-  const shaped = NOT_GREEK_ENDING.test(letters) || /(ειν|ειμ|[θβφχ]α)$/.test(letters) || (/ασ$/.test(letters) && !/ιασ$/.test(letters));
+  // a Hebrew name's ending: a consonant no Greek word ends in (ἁβάκ, ἀλαιμώθ), -είν or -είμ (ἐσεφείν, καρασείμ), -θα, -βα, -φα or -χα (χαβραθά, δεβραθά); or a nominative in -ας but -ιας and the aorist participles -στας, -δρας (φαλδάς, θελερσάς; a noun in -ιάς is a common one: θιμωνιάς; συνστάς, διαδράς are participles)
+  const shaped = NOT_GREEK_ENDING.test(letters) || /(ειν|ειμ|[θβφχ]α)$/.test(letters) || (/ασ$/.test(letters) && !/ιασ$/.test(letters) && !/(στ|δρ)ασ$/.test(letters));
   return shaped ? formNameReadings(capital) : [];
 };
 /** A consonant no Greek word ends in (Greek ends in a vowel, ν, ρ, ς, ξ or ψ; κ only in οὐκ and ἐκ): a name's ending that is not Greek's (Νάγεβ). Bare letters. */

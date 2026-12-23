@@ -85,6 +85,8 @@ describe('a lower-case name Swete never capitalises (mw-u2w5klk.959)', () => {
     ['ἐμαί', 'a possessive'],
     ['θιμωνιὰς', 'a common noun in -ιάς'],
     ['ἐκκολαπτὰ', 'a participle in -τά'],
+    ['συνστὰς', 'an aorist participle in -στάς'],
+    ['διαδράς', 'an aorist participle in -δράς'],
     ['νηί', 'the Ionic dative of ναῦς'],
   ])('offers no name for %s (%s)', (form) => {
     expect(listed(form, none).filter((r) => r.startsWith(nfc([...form][0].toUpperCase())))).toEqual([]);
