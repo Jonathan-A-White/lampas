@@ -1,0 +1,202 @@
+// src/history/journey.ts — the rules of a journey (mw-fi2wq9i.1, the vault's plans/lampas-history-2026-12-23/design.md): stops joined into a tree, 'here' pointing at one of them, Back and
+// Forward, page turns, taps, sittings and a window of time. Pure: every function returns a new journey and leaves the one it was given. It is generic in its place type and imports nothing
+// (tests/unit/history-journey.test.ts holds that). It makes no id and reads no clock: the caller gives `id` and `at` (ms since the epoch).
+
+/** A sitting ends after this long away (the design's choice, cheap to change). */
+export const AWAY_MS = 30 * 60_000;
+
+export type Means = 'reference' | 'search' | 'picker' | 'plan' | 'talk' | 'go-to' | 'back' | 'other';
+
+/** One time he was on a stop: where, when it began, how long he stayed (ms) and whether it was listened to. */
+export interface Visit<P> {
+  chapter: P;
+  start: number;
+  length: number;
+  listened: boolean;
+}
+
+/** A place he jumped to. Coming back to it, and pages turned from it, are visits of it, not new stops. */
+export interface Stop<P> {
+  id: string;
+  place: P;
+  heading?: string;
+  /** the stop he came from; absent for the first of a sitting */
+  parent?: string;
+  /** the child Forward goes to: the one he left last */
+  ahead?: string;
+  means: Means;
+  /** in the order made, never empty */
+  visits: Visit<P>[];
+}
+
+/** The stops, and what belongs to the tab: 'here', the sitting's first stop and when he was last there. */
+export interface Journey<P> {
+  stops: ReadonlyMap<string, Stop<P>>;
+  here?: string;
+  first?: string;
+  seen?: number;
+}
+
+/** A jump as it happened. `chapter` is what the visit records when `place` is finer than that (a verse). */
+export interface Arrival<P> {
+  id: string;
+  place: P;
+  chapter?: P;
+  heading?: string;
+  means: Means;
+  at: number;
+  listened?: boolean;
+}
+
+const mapOf = <P>(stops: Iterable<Stop<P>>): Map<string, Stop<P>> => new Map([...stops].map((s) => [s.id, s]));
+
+export const emptyJourney = <P>(stops: Iterable<Stop<P>> = []): Journey<P> => ({ stops: mapOf(stops) });
+
+const stopAt = <P>(j: Journey<P>, id: string | undefined): Stop<P> | undefined => (id === undefined ? undefined : j.stops.get(id));
+
+const endOf = <P>(v: Visit<P>): number => v.start + v.length;
+
+/** The journey as it is at `at`: after AWAY_MS away, the sitting is over and 'here' is nowhere. */
+function awake<P>(j: Journey<P>, at: number): Journey<P> {
+  if (j.seen === undefined || at - j.seen < AWAY_MS) return j;
+  return { stops: j.stops, seen: j.seen };
+}
+
+/** True when `upper` is `lower` or one of the stops it came from. */
+function isOnWayTo<P>(stops: ReadonlyMap<string, Stop<P>>, upper: string, lower: string): boolean {
+  for (let id: string | undefined = lower; id !== undefined; id = stops.get(id)?.parent) if (id === upper) return true;
+  return false;
+}
+
+/** Points Forward down the way from `upper` to `lower`; changes nothing when `upper` is not above `lower`. */
+function pointDown<P>(stops: Map<string, Stop<P>>, upper: string, lower: string): void {
+  if (!isOnWayTo(stops, upper, lower)) return;
+  let child = lower;
+  while (child !== upper) {
+    const parent = stops.get(stops.get(child)!.parent!)!;
+    if (parent.ahead !== child) stops.set(parent.id, { ...parent, ahead: child });
+    child = parent.id;
+  }
+}
+
+/** A jump: a new stop whose parent is 'here', which moves to it. After a Back that grows a branch, and the old one stays. */
+export function jump<P>(j: Journey<P>, arrival: Arrival<P>): Journey<P> {
+  const now = awake(j, arrival.at);
+  const { id, place, chapter = place, heading, means, at, listened = false } = arrival;
+  const parent = stopAt(now, now.here);
+  const stops = new Map(now.stops);
+  stops.set(id, { id, place, ...(heading !== undefined && { heading }), ...(parent && { parent: parent.id }), means, visits: [{ chapter, start: at, length: 0, listened }] });
+  if (parent) stops.set(parent.id, { ...parent, ahead: id });
+  return { stops, here: id, first: now.first ?? id, seen: at };
+}
+
+/** A page turned, or the voice running on: not a jump, another visit of the stop he is on. With no 'here' (a new sitting) the chapter is a stop of its own, `id`. */
+export function turn<P>(j: Journey<P>, move: { id: string; chapter: P; at: number; listened?: boolean }): Journey<P> {
+  const now = awake(j, move.at);
+  const { id, chapter, at, listened = false } = move;
+  const here = stopAt(now, now.here);
+  if (!here) return jump(now, { id, place: chapter, means: 'other', at, listened });
+  const stops = new Map(now.stops).set(here.id, { ...here, visits: [...here.visits, { chapter, start: at, length: 0, listened }] });
+  return { ...now, stops, seen: at };
+}
+
+/** `ms` more on the visit he is on, counted up to `at`. When that stretch began AWAY_MS after he was last there, it is a new stop, `id`, of the same chapter. */
+export function stay<P>(j: Journey<P>, time: { id: string; ms: number; at: number; listened?: boolean }): Journey<P> {
+  const { id, ms, at, listened = false } = time;
+  const last = stopAt(j, j.here)?.visits.at(-1);
+  if (!last) return j;
+  const now = awake(j, at - ms).here === undefined ? turn(j, { id, chapter: last.chapter, at: at - ms }) : j;
+  const here = stopAt(now, now.here)!;
+  const visit = here.visits[here.visits.length - 1];
+  const visits = [...here.visits.slice(0, -1), { ...visit, length: visit.length + ms, listened: visit.listened || listened }];
+  return { ...now, stops: new Map(now.stops).set(here.id, { ...here, visits }), seen: at };
+}
+
+/** The heading of a stop, once its chapter has loaded. */
+export function headed<P>(j: Journey<P>, id: string, heading: string): Journey<P> {
+  const stop = stopAt(j, id);
+  return stop ? { ...j, stops: new Map(j.stops).set(id, { ...stop, heading }) } : j;
+}
+
+/** 'Here' moves to a stop he already has, which gains a visit of the chapter he left it in (the phone's own Back lands so, by the id its entry carries). No stop is added. */
+export function land<P>(j: Journey<P>, id: string, at: number): Journey<P> {
+  const now = awake(j, at);
+  const target = stopAt(now, id);
+  if (!target || id === now.here) return now;
+  const stops = new Map(now.stops);
+  if (now.here !== undefined) {
+    pointDown(stops, id, now.here);
+    pointDown(stops, now.here, id);
+  }
+  const moved = stops.get(id)!;
+  const chapter = moved.visits[moved.visits.length - 1].chapter;
+  stops.set(id, { ...moved, visits: [...moved.visits, { chapter, start: at, length: 0, listened: false }] });
+  return { stops, here: id, first: now.first ?? id, seen: at };
+}
+
+/** Where Back would go: the stop he came to this one from. */
+export const behind = <P>(j: Journey<P>): Stop<P> | undefined => stopAt(j, stopAt(j, j.here)?.parent);
+
+/** Where Forward would go: the child he left last. */
+export const onward = <P>(j: Journey<P>): Stop<P> | undefined => stopAt(j, stopAt(j, j.here)?.ahead);
+
+export function back<P>(j: Journey<P>, at: number): Journey<P> {
+  const now = awake(j, at);
+  const to = behind(now);
+  return to ? land(now, to.id, at) : now;
+}
+
+export function forward<P>(j: Journey<P>, at: number): Journey<P> {
+  const now = awake(j, at);
+  const to = onward(now);
+  return to ? land(now, to.id, at) : now;
+}
+
+/** A tap on a stop. On the line he is on (the stops above 'here' and below it) 'here' moves there; any other stop is jumped to as a new stop, `id`, so a tap never moves him across branches unseen (the design's choice, cheap to change). */
+export function tap<P>(j: Journey<P>, target: string, move: { id: string; means: Means; at: number }): Journey<P> {
+  const now = awake(j, move.at);
+  const stop = stopAt(now, target);
+  if (!stop || target === now.here) return now;
+  if (now.here !== undefined && (isOnWayTo(now.stops, target, now.here) || isOnWayTo(now.stops, now.here, target))) return land(now, target, move.at);
+  return jump(now, { ...move, place: stop.place, chapter: stop.visits[0].chapter, heading: stop.heading });
+}
+
+/** The sitting's first stop: where holding Back goes. */
+export const firstOfSitting = <P>(j: Journey<P>): Stop<P> | undefined => stopAt(j, j.first);
+
+/** The end of the branch 'here' is on, as Forward would walk it: where holding Forward goes. */
+export function endOfBranch<P>(j: Journey<P>): Stop<P> | undefined {
+  let end = stopAt(j, j.here);
+  while (end && stopAt(j, end.ahead)) end = stopAt(j, end.ahead);
+  return end;
+}
+
+/** The journey of a tab opened at `at` on the stops kept: 'here' is the stop visited last when that is under AWAY_MS old, with the sitting it ends. */
+export function resume<P>(stops: Iterable<Stop<P>>, at: number): Journey<P> {
+  const j = emptyJourney(stops);
+  const visits = [...j.stops.values()].flatMap((s) => s.visits.map((v) => ({ id: s.id, start: v.start, end: endOf(v) }))).sort((a, b) => b.start - a.start);
+  if (visits.length === 0) return j;
+  const seen = visits.reduce((latest, v) => Math.max(latest, v.end), 0);
+  if (at - seen >= AWAY_MS) return { ...j, seen };
+  let began = visits[0];
+  for (const v of visits.slice(1)) {
+    if (began.start - v.end >= AWAY_MS) break;
+    began = v;
+  }
+  return { ...j, here: visits[0].id, first: began.id, seen };
+}
+
+/** Every stop with a visit inside [from, to), in the order of the first such visit. A visit that began before `from` and was still going counts. */
+export function within<P>(stops: Iterable<Stop<P>>, from: number, to: number): Stop<P>[] {
+  const found: Array<{ stop: Stop<P>; start: number }> = [];
+  for (const stop of stops) {
+    const inside = stop.visits.filter((v) => v.start < to && (v.start >= from || endOf(v) > from));
+    if (inside.length > 0) found.push({ stop, start: Math.min(...inside.map((v) => v.start)) });
+  }
+  return found.sort((a, b) => a.start - b.start).map((f) => f.stop);
+}
+
+/** The stops of `after` that are new or changed since `before`: what a store has to write. */
+export function changedStops<P>(before: Journey<P>, after: Journey<P>): Stop<P>[] {
+  return [...after.stops.values()].filter((stop) => before.stops.get(stop.id) !== stop);
+}
