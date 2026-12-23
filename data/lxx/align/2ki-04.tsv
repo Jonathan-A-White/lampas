@@ -1,0 +1,498 @@
+ref	run	text	g	mark	confidence
+2ki.4:1	1	wives	1		0.80
+2ki.4:1	1	of the	-		0.80
+2ki.4:1	2	of	-		0.80
+2ki.4:1	3	husband is dead;	-		0.80
+2ki.4:1	4	your	-		0.80
+2ki.4:1	5	to	-		0.80
+2ki.4:1	6	be	-		0.80
+2ki.4:2	1	What	3		0.80
+2ki.4:2	1	shall I	-		0.80
+2ki.4:2	2	tell me	-		0.80
+2ki.4:2	2	what	6		0.80
+2ki.4:2	3	have	7		0.80
+2ki.4:2	4	she	-		0.80
+2ki.4:2	5	servant	18		0.80
+2ki.4:2	5	has	15,16		0.80
+2ki.4:2	5	nothing in	-		0.80
+2ki.4:2	6	house,	-		0.80
+2ki.4:2	6	except	22,23		0.80
+2ki.4:2	7	wherewith	24		0.80
+2ki.4:2	7	I	-		0.80
+2ki.4:2	8	myself.	-		0.80
+2ki.4:3	1	he	-		0.80
+2ki.4:3	2	Go,	4		0.80
+2ki.4:3	2	borrow	5		0.80
+2ki.4:3	2	for	-		0.80
+2ki.4:3	3	without	8		0.80
+2ki.4:3	3	of	9		0.80
+2ki.4:3	4	your	-		0.80
+2ki.4:3	5	even	-		0.80
+2ki.4:3	6	borrow	-		0.80
+2ki.4:3	7	a few.	-		0.80
+2ki.4:4	1	you shall	-		0.80
+2ki.4:4	2	in	-		0.80
+2ki.4:4	3	your	-		0.80
+2ki.4:4	4	shall	-		0.80
+2ki.4:4	5	forth	-		0.80
+2ki.4:4	6	that which is	-		0.80
+2ki.4:5	1	herself	-		0.80
+2ki.4:5	2	brought the vessels near	16		0.80
+2ki.4:5	3	in	-		0.80
+2ki.4:5	4	were filled.	23		0.80
+2ki.4:6	1	she	-		0.80
+2ki.4:6	2	Bring	-		0.80
+2ki.4:6	3	yet	7		0.80
+2ki.4:6	3	a	-		0.80
+2ki.4:6	4	they	-		0.80
+2ki.4:6	5	There	-		0.80
+2ki.4:6	6	a	-		0.80
+2ki.4:6	7	more.	17		0.80
+2ki.4:6	8	stayed.	20		0.80
+2ki.4:7	1	she	-		0.80
+2ki.4:7	2	of	6		0.80
+2ki.4:7	3	Go,	11		0.80
+2ki.4:7	4	sell	-		0.80
+2ki.4:7	5	shall	-		0.80
+2ki.4:7	6	your debts,	18,19		0.80
+2ki.4:7	7	shall	-		0.80
+2ki.4:7	8	of	28		0.80
+2ki.4:8	1	a	-		0.80
+2ki.4:8	2	came,	-		0.80
+2ki.4:8	2	when	3		0.80
+2ki.4:8	3	passed over	4		0.80
+2ki.4:8	4	a	-		0.80
+2ki.4:8	5	lady	10		0.80
+2ki.4:8	5	there,	-		0.80
+2ki.4:8	6	she	-		0.80
+2ki.4:8	7	to	-		0.80
+2ki.4:8	8	it came	-		0.80
+2ki.4:8	9	pass	-		0.80
+2ki.4:8	9	as often as	19,20,21		0.80
+2ki.4:8	9	he	-		0.80
+2ki.4:8	9	went into the city,	22		0.80
+2ki.4:8	9	that	-		0.80
+2ki.4:8	10	aside to	-		0.80
+2ki.4:9	1	husband,	5,6		0.80
+2ki.4:9	1	See	8		0.80
+2ki.4:9	1	now,	9		0.80
+2ki.4:9	2	is a	-		0.80
+2ki.4:9	3	of	13		0.80
+2ki.4:9	4	who	-		0.80
+2ki.4:9	4	comes over	17		0.80
+2ki.4:9	4	continually	20,21		0.80
+2ki.4:9	5	us.	-		0.80
+2ki.4:10	1	Let us	-		0.80
+2ki.4:10	1	now	1		0.80
+2ki.4:10	2	for	-		0.80
+2ki.4:10	3	an	-		0.80
+2ki.4:10	4	chamber,	-		0.80
+2ki.4:10	4	a	-		0.80
+2ki.4:10	5	let us	-		0.80
+2ki.4:10	6	for him a	-		0.80
+2ki.4:10	7	a	-		0.80
+2ki.4:10	8	a	-		0.80
+2ki.4:10	9	a	-		0.80
+2ki.4:10	10	shall come	-		0.80
+2ki.4:10	11	pass	-		0.80
+2ki.4:10	11	that when	20		0.80
+2ki.4:10	11	he	-		0.80
+2ki.4:10	11	comes	21		0.80
+2ki.4:10	12	us,	23		0.80
+2ki.4:10	12	he shall	24		0.80
+2ki.4:10	13	in	-		0.80
+2ki.4:11	1	a	-		0.80
+2ki.4:11	2	he	-		0.80
+2ki.4:11	3	in	-		0.80
+2ki.4:11	4	aside	-		0.80
+2ki.4:11	5	chamber,	-		0.80
+2ki.4:12	1	he	-		0.80
+2ki.4:12	2	servant,	4,5		0.80
+2ki.4:12	3	this	9		0.80
+2ki.4:12	4	she	-		0.80
+2ki.4:13	1	he	-		0.80
+2ki.4:13	2	now	4		0.80
+2ki.4:13	3	you have	-		0.80
+2ki.4:13	4	this	10		0.80
+2ki.4:13	4	trouble	12		0.80
+2ki.4:13	4	for	-		0.80
+2ki.4:13	4	us;	-		0.80
+2ki.4:13	4	what	13		0.80
+2ki.4:13	4	should	14		0.80
+2ki.4:13	5	for	-		0.80
+2ki.4:13	6	Have	17		0.80
+2ki.4:13	7	any request	-		0.80
+2ki.4:13	8	of	-		0.80
+2ki.4:13	9	host?	-		0.80
+2ki.4:13	10	she	-		0.80
+2ki.4:13	11	the	-		0.80
+2ki.4:13	12	of my	35		0.80
+2ki.4:14	1	to Giezi,	-		0.80
+2ki.4:14	1	What	2		0.80
+2ki.4:14	1	must	3		0.80
+2ki.4:14	1	we	-		0.80
+2ki.4:14	2	for	-		0.80
+2ki.4:14	3	servant	9,10		0.80
+2ki.4:14	4	Indeed	12,13		0.80
+2ki.4:14	4	she has	-		0.80
+2ki.4:14	5	husband	19,20		0.80
+2ki.4:15	1	he	-		0.80
+2ki.4:15	2	she	-		0.80
+2ki.4:16	1	At	6		0.80
+2ki.4:16	2	next year,	-		0.80
+2ki.4:16	3	season	11		0.80
+2ki.4:16	3	is,	-		0.80
+2ki.4:16	4	shall be alive,	12		0.80
+2ki.4:16	4	and	-		0.80
+2ki.4:16	5	a	-		0.80
+2ki.4:16	6	she	-		0.80
+2ki.4:16	7	Nay,	19		0.80
+2ki.4:16	8	do	-		0.80
+2ki.4:16	9	lie	-		0.80
+2ki.4:16	10	servant.	24,25		0.80
+2ki.4:17	1	conceived,	1,2,3		0.80
+2ki.4:17	2	a	-		0.80
+2ki.4:17	3	at	9		0.80
+2ki.4:17	4	very	12		0.80
+2ki.4:17	5	season	15		0.80
+2ki.4:17	5	was,	-		0.80
+2ki.4:17	5	being alive,	16		0.80
+2ki.4:18	1	child	3		0.80
+2ki.4:18	1	grew:	1		0.80
+2ki.4:18	2	it came	-		0.80
+2ki.4:18	3	pass	-		0.80
+2ki.4:18	4	out	-		0.80
+2ki.4:18	5	his	-		0.80
+2ki.4:19	1	that	0		0.80
+2ki.4:19	2	his	-		0.80
+2ki.4:19	3	his father	-		0.80
+2ki.4:19	4	to a	14		0.80
+2ki.4:20	1	he	-		0.80
+2ki.4:20	2	him	-		0.80
+2ki.4:20	3	his mother, and	-		0.80
+2ki.4:20	4	lay upon her	-		0.80
+2ki.4:20	5	till	6		0.80
+2ki.4:21	1	she	-		0.80
+2ki.4:21	2	up	-		0.80
+2ki.4:21	3	of	-		0.80
+2ki.4:21	4	of	11		0.80
+2ki.4:21	5	she	-		0.80
+2ki.4:21	6	the door	-		0.80
+2ki.4:21	7	went	-		0.80
+2ki.4:22	1	she	-		0.80
+2ki.4:22	2	husband,	-		0.80
+2ki.4:22	3	now	8		0.80
+2ki.4:22	3	for	-		0.80
+2ki.4:22	4	of	-		0.80
+2ki.4:22	5	of	-		0.80
+2ki.4:22	6	I will ride quickly	18		0.80
+2ki.4:22	7	of	22		0.80
+2ki.4:23	1	he	-		0.80
+2ki.4:23	2	Why	2,3		0.80
+2ki.4:23	2	are	-		0.80
+2ki.4:23	3	It is	-		0.80
+2ki.4:23	3	neither	9		0.80
+2ki.4:23	3	new moon,	10		0.80
+2ki.4:23	4	the	-		0.80
+2ki.4:23	5	she	-		0.80
+2ki.4:23	6	It is	-		0.80
+2ki.4:24	1	she	-		0.80
+2ki.4:24	2	servant,	7,8		0.80
+2ki.4:24	2	Be quick,	10		0.80
+2ki.4:24	2	proceed:	11		0.80
+2ki.4:24	2	spare	13		0.80
+2ki.4:24	3	on my account	-		0.80
+2ki.4:24	3	to ride,	15		0.80
+2ki.4:24	3	unless	17,18		0.80
+2ki.4:24	4	shall tell you.	-		0.80
+2ki.4:24	4	Go, and	-		0.80
+2ki.4:24	5	shall proceed, and come to the man of God to	-		0.80
+2ki.4:25	1	she	-		0.80
+2ki.4:25	2	of	8		0.80
+2ki.4:25	3	it	-		0.80
+2ki.4:25	4	pass	-		0.80
+2ki.4:25	5	her	-		0.80
+2ki.4:25	6	that	22		0.80
+2ki.4:25	7	servant,	26,27		0.80
+2ki.4:25	7	See	29		0.80
+2ki.4:25	7	now,	30		0.80
+2ki.4:25	8	comes.	-		0.80
+2ki.4:26	1	you shall	-		0.80
+2ki.4:26	2	Is it	7		0.80
+2ki.4:26	3	with	-		0.80
+2ki.4:26	4	is it	10		0.80
+2ki.4:26	4	well	11		0.80
+2ki.4:26	4	with	12		0.80
+2ki.4:26	5	husband?	13		0.80
+2ki.4:26	5	is it	15		0.80
+2ki.4:26	5	well	16		0.80
+2ki.4:26	5	with	-		0.80
+2ki.4:26	6	she	-		0.80
+2ki.4:26	7	It is	19		0.80
+2ki.4:27	1	she	-		0.80
+2ki.4:27	2	laid hold of	8		0.80
+2ki.4:27	2	his	-		0.80
+2ki.4:27	3	drew	-		0.80
+2ki.4:27	4	to thrust	-		0.80
+2ki.4:27	5	away.	-		0.80
+2ki.4:27	6	Let	20		0.80
+2ki.4:27	7	alone,	-		0.80
+2ki.4:27	8	her	-		0.80
+2ki.4:27	9	is much grieved in	-		0.80
+2ki.4:27	10	has	-		0.80
+2ki.4:27	11	has	-		0.80
+2ki.4:28	1	she	-		0.80
+2ki.4:28	2	Did	3		0.80
+2ki.4:28	2	I	-		0.80
+2ki.4:28	3	a	-		0.80
+2ki.4:28	4	of	6,7		0.80
+2ki.4:28	4	my	-		0.80
+2ki.4:28	5	did	-		0.80
+2ki.4:28	6	Do	-		0.80
+2ki.4:28	7	deal deceitfully	14		0.80
+2ki.4:29	1	to	3		0.80
+2ki.4:29	2	up your	-		0.80
+2ki.4:29	3	your	-		0.80
+2ki.4:29	4	go:	19		0.80
+2ki.4:29	5	any	-		0.80
+2ki.4:29	6	shall	-		0.80
+2ki.4:29	7	a	-		0.80
+2ki.4:29	8	salute	29		0.80
+2ki.4:29	9	you shall	-		0.80
+2ki.4:29	10	you shall	-		0.80
+2ki.4:29	11	the	42		0.80
+2ki.4:29	11	child's	43		0.80
+2ki.4:30	1	of	-		0.80
+2ki.4:30	2	As the	-		0.80
+2ki.4:30	3	as	-		0.80
+2ki.4:30	4	I will not	13		0.80
+2ki.4:30	5	arose,	17		0.80
+2ki.4:31	1	on	-		0.80
+2ki.4:31	2	his	-		0.80
+2ki.4:31	3	the	11		0.80
+2ki.4:31	3	child's	12		0.80
+2ki.4:31	4	but	13		0.80
+2ki.4:31	4	there	-		0.80
+2ki.4:31	5	neither	14		0.80
+2ki.4:31	6	nor	17,18		0.80
+2ki.4:31	6	any	-		0.80
+2ki.4:31	7	So	21		0.80
+2ki.4:31	7	he	-		0.80
+2ki.4:31	8	child	-		0.80
+2ki.4:31	9	awaked.	-		0.80
+2ki.4:32	1	child	9		0.80
+2ki.4:32	1	was laid	11		0.80
+2ki.4:33	1	the	-		0.80
+2ki.4:34	1	up,	-		0.80
+2ki.4:34	2	his	-		0.80
+2ki.4:34	3	bowed himself	33		0.80
+2ki.4:34	4	of	-		0.80
+2ki.4:34	5	child	41		0.80
+2ki.4:34	5	grew	-		0.80
+2ki.4:35	1	he	-		0.80
+2ki.4:35	2	up	7		0.80
+2ki.4:35	3	down	9		0.80
+2ki.4:35	4	house:	6		0.80
+2ki.4:35	5	up,	-		0.80
+2ki.4:35	6	bowed himself	13		0.80
+2ki.4:35	7	times;	17		0.80
+2ki.4:35	8	the	21		0.80
+2ki.4:35	8	child	22		0.80
+2ki.4:35	9	his	-		0.80
+2ki.4:36	1	cried out	1		0.80
+2ki.4:36	2	this	-		0.80
+2ki.4:36	3	So	-		0.80
+2ki.4:36	4	her,	-		0.80
+2ki.4:36	5	she	-		0.80
+2ki.4:36	6	in	-		0.80
+2ki.4:37	1	in,	-		0.80
+2ki.4:37	2	at	6		0.80
+2ki.4:37	3	did obeisance bowing	11		0.80
+2ki.4:37	4	she	-		0.80
+2ki.4:37	5	went	-		0.80
+2ki.4:38	1	a	-		0.80
+2ki.4:38	2	was	-		0.80
+2ki.4:38	3	of	-		0.80
+2ki.4:38	4	to	22		0.80
+2ki.4:38	5	servant,	23		0.80
+2ki.4:38	5	Set on	25		0.80
+2ki.4:38	6	great pot,	27		0.80
+2ki.4:38	7	for	-		0.80
+2ki.4:38	8	of	-		0.80
+2ki.4:39	1	he	-		0.80
+2ki.4:39	2	out	-		0.80
+2ki.4:39	3	to	-		0.80
+2ki.4:39	4	a	-		0.80
+2ki.4:39	5	gourds,	-		0.80
+2ki.4:39	5	his	-		0.80
+2ki.4:39	5	garment	20,21		0.80
+2ki.4:39	6	it	-		0.80
+2ki.4:39	7	of	28		0.80
+2ki.4:39	8	they	-		0.80
+2ki.4:39	9	them	-		0.80
+2ki.4:40	1	he	-		0.80
+2ki.4:40	2	it out for	-		0.80
+2ki.4:40	3	to	-		0.80
+2ki.4:40	4	came	-		0.80
+2ki.4:40	5	pass,	-		0.80
+2ki.4:40	5	when	7,8		0.80
+2ki.4:40	5	they were	-		0.80
+2ki.4:40	6	that	14		0.80
+2ki.4:40	7	they	-		0.80
+2ki.4:40	8	out,	-		0.80
+2ki.4:40	9	There is	-		0.80
+2ki.4:40	10	pot,	22		0.80
+2ki.4:40	10	O	-		0.80
+2ki.4:40	11	of	24		0.80
+2ki.4:40	12	they could	28		0.80
+2ki.4:41	1	he	-		0.80
+2ki.4:41	2	it	-		0.80
+2ki.4:41	3	his servant	14,15		0.80
+2ki.4:41	4	out for	-		0.80
+2ki.4:41	5	let them	-		0.80
+2ki.4:41	6	there	-		0.80
+2ki.4:41	7	any	-		0.80
+2ki.4:41	7	hurtful thing	26,27		0.80
+2ki.4:42	1	there	-		0.80
+2ki.4:42	1	came	2		0.80
+2ki.4:42	1	a	-		0.80
+2ki.4:42	2	over	-		0.80
+2ki.4:42	3	of	10		0.80
+2ki.4:42	4	loaves	14		0.80
+2ki.4:42	5	cakes of figs,	17		0.80
+2ki.4:42	5	of the first fruits.	12		0.80
+2ki.4:42	6	he	-		0.80
+2ki.4:42	7	to	-		0.80
+2ki.4:42	8	let them	-		0.80
+2ki.4:43	1	his	-		0.80
+2ki.4:43	1	servant	2,3		0.80
+2ki.4:43	2	Why	5		0.80
+2ki.4:43	2	should I	-		0.80
+2ki.4:43	2	set	6		0.80
+2ki.4:43	3	one	-		0.80
+2ki.4:43	4	to	-		0.80
+2ki.4:43	5	let them	-		0.80
+2ki.4:43	6	thus	19		0.80
+2ki.4:43	7	the	-		0.80
+2ki.4:43	8	They shall	-		0.80
+2ki.4:44	1	they	-		0.80
+2ki.4:44	2	to	-		0.80
+2ki.4:44	3	of the	-		0.80
+2ki.4:1	ok	servant	23		0.80
+2ki.4:1	ok	creditor	30		0.80
+2ki.4:1	ok	servants.	39		0.80
+2ki.4:5	ok	she	15		0.80
+2ki.4:5	ok	him,	3		0.80
+2ki.4:5	ok	her	9		0.80
+2ki.4:5	ok	they	14		0.80
+2ki.4:7	ok	told	3		0.80
+2ki.4:8	ok	constrained	13		0.80
+2ki.4:9	ok	I	19		0.80
+2ki.4:9	ok	to	18		0.80
+2ki.4:10	ok	candlestick:	16		0.80
+2ki.4:11	ok	lay	12		0.80
+2ki.4:13	ok	taken	8		0.80
+2ki.4:13	ok	I	9		0.80
+2ki.4:14	ok	he	17		0.80
+2ki.4:14	ok	her?	5		0.80
+2ki.4:14	ok	his	11		0.80
+2ki.4:19	ok	servant,	15		0.80
+2ki.4:21	ok	laid	4		0.80
+2ki.4:23	ok	going	5		0.80
+2ki.4:23	ok	well.	16		0.80
+2ki.4:26	ok	well	8		0.80
+2ki.4:26	ok	child?	18		0.80
+2ki.4:26	ok	well.	22		0.80
+2ki.4:27	ok	it	25		0.80
+2ki.4:27	ok	told	37		0.80
+2ki.4:27	ok	it	11		0.80
+2ki.4:30	ok	child	5		0.80
+2ki.4:31	ok	laid	6		0.80
+2ki.4:31	ok	told	27		0.80
+2ki.4:34	ok	he	11		0.80
+2ki.4:34	ok	lay	3		0.80
+2ki.4:34	ok	child,	6		0.80
+2ki.4:35	ok	walked	3		0.80
+2ki.4:35	ok	he	25		0.80
+2ki.4:35	ok	child	16		0.80
+2ki.4:38	ok	pottage	30		0.80
+2ki.4:39	ok	pottage,	29		0.80
+2ki.4:40	ok	it	10		0.80
+2ki.4:40	ok	pottage,	13		0.80
+2ki.4:41	ok	meal,	3		0.80
+2ki.4:41	ok	pot.	8		0.80
+2ki.4:41	ok	longer	24		0.80
+2ki.4:41	ok	pot.	30		0.80
+2ki.4:43	ok	he	4		0.80
+2ki.4:1	fix	Your servant	13,14		0.80
+2ki.4:1	fix	my husband is dead;	15,16,17,18		0.80
+2ki.4:2	fix	for	-		0.80
+2ki.4:2	fix	nothing in	20,21		0.80
+2ki.4:3	fix	borrow not a few.	15,16		0.80
+2ki.4:4	fix	remove	22		0.80
+2ki.4:4	fix	that which is filled.	20,21		0.80
+2ki.4:6	fix	Bring me	6,8,9		0.80
+2ki.4:6	fix	to her,	14		0.80
+2ki.4:7	fix	pay	17		0.80
+2ki.4:7	fix	sell	13		0.80
+2ki.4:8	fix	a day came,	1,2		0.80
+2ki.4:8	fix	there was	9		0.80
+2ki.4:8	fix	it came to pass	18		0.80
+2ki.4:8	fix	turned aside to	24,25		0.80
+2ki.4:10	fix	upper chamber,	3		0.80
+2ki.4:10	fix	it	-		0.80
+2ki.4:10	fix	for him a bed,	8,10		0.80
+2ki.4:10	fix	shall come to pass	18		0.80
+2ki.4:11	fix	turned aside	7		0.80
+2ki.4:11	fix	upper chamber,	10		0.80
+2ki.4:11	fix	went in there,	4,5		0.80
+2ki.4:13	fix	to him,	2		0.80
+2ki.4:13	fix	I dwell	37,38,39		0.80
+2ki.4:13	fix	any request to make	18,19		0.80
+2ki.4:13	fix	the captain of the host?	26,27,28,29,30		0.80
+2ki.4:16	fix	At	5,6		0.80
+2ki.4:16	fix	lie to	23		0.80
+2ki.4:18	fix	it came to pass	5		0.80
+2ki.4:19	fix	My head,	6,7,8		0.80
+2ki.4:19	fix	my head.	9,10,11		0.80
+2ki.4:20	fix	carried	-		0.80
+2ki.4:20	fix	him to	-		0.80
+2ki.4:20	fix	lay upon her knees	1,2,3,4		0.80
+2ki.4:21	fix	carried him up	1,2		0.80
+2ki.4:21	fix	shut the door	14		0.80
+2ki.4:21	fix	went out.	18		0.80
+2ki.4:22	fix	young men,	12		0.80
+2ki.4:22	fix	her husband,	2,3,4		0.80
+2ki.4:24	fix	mount Carmel.	-		0.80
+2ki.4:24	fix	to ride,	15,16		0.80
+2ki.4:24	fix	shall tell you.	19,20		0.80
+2ki.4:24	fix	Go, and you	-		0.80
+2ki.4:25	fix	she rode	0,2		0.80
+2ki.4:25	fix	it came to pass	16		0.80
+2ki.4:25	fix	Somanite comes.	31,32		0.80
+2ki.4:27	fix	drew near	13		0.80
+2ki.4:27	fix	to thrust her away.	15,16		0.80
+2ki.4:27	fix	Let her alone,	20,21		0.80
+2ki.4:27	fix	is much grieved in her,	26,27		0.80
+2ki.4:27	fix	and the	28,34		0.80
+2ki.4:29	fix	up your loins,	6,7,8		0.80
+2ki.4:29	fix	in your hand,	14,15,16,17		0.80
+2ki.4:29	fix	you meet any man,	22,23		0.80
+2ki.4:29	fix	you shall not salute him,	24,25,26		0.80
+2ki.4:31	fix	nor any hearing.	17,18,19,20		0.80
+2ki.4:31	fix	The child is not awaked.	30,31,32,33		0.80
+2ki.4:34	fix	went up,	1		0.80
+2ki.4:34	fix	and his eyes	16,18,19		0.80
+2ki.4:34	fix	upon his eyes,	20,22,23		0.80
+2ki.4:34	fix	and his hands	24,26,27		0.80
+2ki.4:34	fix	upon his hands;	28,30,31		0.80
+2ki.4:34	fix	grew warm.	37		0.80
+2ki.4:35	fix	went up,	11		0.80
+2ki.4:36	fix	this Somanite.	8,9,10		0.80
+2ki.4:36	fix	So he	11		0.80
+2ki.4:37	fix	went out.	21		0.80
+2ki.4:39	fix	went out	1		0.80
+2ki.4:39	fix	wild gourds,	17,18		0.80
+2ki.4:40	fix	came to pass,	6		0.80
+2ki.4:40	fix	cried out,	16		0.80
+2ki.4:41	fix	Pour out for	16		0.80

@@ -1,0 +1,246 @@
+ref	run	text	g	mark	confidence
+2ki.1:1	1	rebelled	1		0.80
+2ki.1:1	1	against	3		0.80
+2ki.1:1	2	the	6		0.80
+2ki.1:1	2	death of	7		0.80
+2ki.1:2	1	fell	1		0.80
+2ki.1:2	2	that was	6		0.80
+2ki.1:2	3	his	-		0.80
+2ki.1:2	4	chamber	-		0.80
+2ki.1:2	5	was	-		0.80
+2ki.1:2	6	Go	23		0.80
+2ki.1:2	7	of	26,27		0.80
+2ki.1:2	8	the	-		0.80
+2ki.1:2	9	of	-		0.80
+2ki.1:2	10	whether	32		0.80
+2ki.1:2	11	shall recover	33		0.80
+2ki.1:2	12	my	-		0.80
+2ki.1:2	12	sickness.	35,36		0.80
+2ki.1:2	13	they	-		0.80
+2ki.1:2	14	to	-		0.80
+2ki.1:2	15	of	42		0.80
+2ki.1:3	1	an	-		0.80
+2ki.1:3	2	of the	-		0.80
+2ki.1:3	3	go	-		0.80
+2ki.1:3	4	of	-		0.80
+2ki.1:3	5	of	-		0.80
+2ki.1:3	6	you shall	-		0.80
+2ki.1:3	7	them,	-		0.80
+2ki.1:3	7	Is	21		0.80
+2ki.1:3	8	because	22,23		0.80
+2ki.1:3	8	there	-		0.80
+2ki.1:3	9	that	-		0.80
+2ki.1:3	10	to	-		0.80
+2ki.1:3	11	of	32,33		0.80
+2ki.1:3	12	the	-		0.80
+2ki.1:3	13	of	-		0.80
+2ki.1:3	14	but it shall	-		0.80
+2ki.1:3	15	be	-		0.80
+2ki.1:4	1	thus	1		0.80
+2ki.1:4	2	the	-		0.80
+2ki.1:4	3	you are	-		0.80
+2ki.1:4	4	up,	9		0.80
+2ki.1:4	4	you shall	-		0.80
+2ki.1:4	5	down	-		0.80
+2ki.1:4	6	you shall	-		0.80
+2ki.1:4	7	went,	18		0.80
+2ki.1:4	8	so	-		0.80
+2ki.1:5	1	messengers	3		0.80
+2ki.1:5	1	returned	1		0.80
+2ki.1:5	2	he	-		0.80
+2ki.1:5	3	Why	10,11		0.80
+2ki.1:5	3	have you⌃	-		0.80
+2ki.1:5	3	returned?	12		0.80
+2ki.1:6	1	they	-		0.80
+2ki.1:6	2	A	-		0.80
+2ki.1:6	3	us,	8		0.80
+2ki.1:6	4	us,	12		0.80
+2ki.1:6	4	Go,	-		0.80
+2ki.1:6	4	return	14		0.80
+2ki.1:6	5	that	18		0.80
+2ki.1:6	6	Thus	25		0.80
+2ki.1:6	7	the	-		0.80
+2ki.1:6	8	Is it	28		0.80
+2ki.1:6	8	because	29,30		0.80
+2ki.1:6	8	there	-		0.80
+2ki.1:6	9	to	-		0.80
+2ki.1:6	10	of	39,40		0.80
+2ki.1:6	11	the	-		0.80
+2ki.1:6	12	of	-		0.80
+2ki.1:6	13	it shall	-		0.80
+2ki.1:6	14	be	-		0.80
+2ki.1:6	15	you are gone	-		0.80
+2ki.1:6	16	you shall	-		0.80
+2ki.1:6	17	come	-		0.80
+2ki.1:6	18	you shall	-		0.80
+2ki.1:7	1	So they returned	-		0.80
+2ki.1:7	2	the king as Eliu said: and	-		0.80
+2ki.1:7	3	said to	-		0.80
+2ki.1:7	3	them,	-		0.80
+2ki.1:7	3	What	4		0.80
+2ki.1:7	3	was	-		0.80
+2ki.1:7	4	of	-		0.80
+2ki.1:7	5	who	9		0.80
+2ki.1:7	6	up	-		0.80
+2ki.1:8	1	they	-		0.80
+2ki.1:8	2	him,	-		0.80
+2ki.1:8	3	was a	-		0.80
+2ki.1:8	3	hairy	5		0.80
+2ki.1:8	4	with a	-		0.80
+2ki.1:8	5	girdle	-		0.80
+2ki.1:8	5	about	10		0.80
+2ki.1:8	5	his	-		0.80
+2ki.1:9	1	he	-		0.80
+2ki.1:9	2	a captain of	-		0.80
+2ki.1:9	3	his	-		0.80
+2ki.1:9	4	up	-		0.80
+2ki.1:9	5	of a	20		0.80
+2ki.1:9	6	captain of	-		0.80
+2ki.1:9	7	O	-		0.80
+2ki.1:9	8	of	31		0.80
+2ki.1:9	9	has	-		0.80
+2ki.1:9	10	come	-		0.80
+2ki.1:10	1	captain of	-		0.80
+2ki.1:10	2	am a	-		0.80
+2ki.1:10	3	of	-		0.80
+2ki.1:10	4	shall	-		0.80
+2ki.1:10	5	down	-		0.80
+2ki.1:10	6	of	16		0.80
+2ki.1:10	7	down	-		0.80
+2ki.1:10	8	of	29		0.80
+2ki.1:11	1	a second time	1		0.80
+2ki.1:11	2	captain of	-		0.80
+2ki.1:11	3	captain of	-		0.80
+2ki.1:11	4	O	-		0.80
+2ki.1:11	5	of	23		0.80
+2ki.1:11	6	thus	25		0.80
+2ki.1:11	7	quickly.	-		0.80
+2ki.1:12	1	am a	-		0.80
+2ki.1:12	2	of	-		0.80
+2ki.1:12	3	shall	-		0.80
+2ki.1:12	4	down	-		0.80
+2ki.1:12	5	of	16		0.80
+2ki.1:12	6	down	-		0.80
+2ki.1:12	7	of	29		0.80
+2ki.1:13	1	yet again	1,4		0.80
+2ki.1:13	1	a captain	6		0.80
+2ki.1:13	2	captain of	-		0.80
+2ki.1:13	3	O	-		0.80
+2ki.1:13	4	of	35		0.80
+2ki.1:13	5	let	-		0.80
+2ki.1:13	6	life,	38,39		0.80
+2ki.1:13	7	of	44		0.80
+2ki.1:13	8	servants,	-		0.80
+2ki.1:13	8	be precious	37		0.80
+2ki.1:14	1	down	-		0.80
+2ki.1:14	2	captains of	-		0.80
+2ki.1:14	3	pray,	16		0.80
+2ki.1:14	3	let	-		0.80
+2ki.1:14	3	my	-		0.80
+2ki.1:14	3	life	17,18		0.80
+2ki.1:14	3	be precious	15		0.80
+2ki.1:15	1	the	-		0.80
+2ki.1:15	2	of the	-		0.80
+2ki.1:15	3	down	-		0.80
+2ki.1:15	4	be	-		0.80
+2ki.1:15	5	rose up,	17		0.80
+2ki.1:15	6	down	-		0.80
+2ki.1:16	1	Thus	7		0.80
+2ki.1:16	2	the	-		0.80
+2ki.1:16	3	Why	10,11		0.80
+2ki.1:16	3	have you	-		0.80
+2ki.1:16	4	messengers	-		0.80
+2ki.1:16	4	to enquire	13		0.80
+2ki.1:16	4	of	14,15		0.80
+2ki.1:16	5	the	-		0.80
+2ki.1:16	6	of	-		0.80
+2ki.1:16	7	it shall	-		0.80
+2ki.1:16	8	be	-		0.80
+2ki.1:16	9	you are gone	-		0.80
+2ki.1:16	10	you shall	-		0.80
+2ki.1:16	11	come	-		0.80
+2ki.1:16	12	you shall	-		0.80
+2ki.1:17	1	So	0		0.80
+2ki.1:17	1	he	-		0.80
+2ki.1:17	2	to	-		0.80
+2ki.1:17	3	of the	-		0.80
+2ki.1:17	4	has	-		0.80
+2ki.1:18	1	of	-		0.80
+2ki.1:18	2	of	-		0.80
+2ki.1:18	3	are they	-		0.80
+2ki.1:18	4	in the book of	13		0.80
+2ki.1:18	5	of	-		0.80
+2ki.1:18	6	of	-		0.80
+2ki.1:18	7	of	-		0.80
+2ki.1:18	8	twelve	30,31		0.80
+2ki.1:18	9	beginning	-		0.80
+2ki.1:18	10	the	-		0.80
+2ki.1:18	11	of	-		0.80
+2ki.1:18	12	of	-		0.80
+2ki.1:18	13	he	-		0.80
+2ki.1:18	14	that which was	40		0.80
+2ki.1:18	15	in the sight of	42		0.80
+2ki.1:18	15	the	-		0.80
+2ki.1:18	16	only	44		0.80
+2ki.1:18	17	brethren,	47,48		0.80
+2ki.1:18	18	his	-		0.80
+2ki.1:18	19	of	59		0.80
+2ki.1:18	20	his	-		0.80
+2ki.1:18	21	pieces:	-		0.80
+2ki.1:18	21	only	69		0.80
+2ki.1:18	22	was	-		0.80
+2ki.1:18	23	of the	-		0.80
+2ki.1:18	24	of	-		0.80
+2ki.1:18	25	sin;	-		0.80
+2ki.1:18	25	he	-		0.80
+2ki.1:18	25	departed	81		0.80
+2ki.1:18	26	the	-		0.80
+2ki.1:18	27	was very angry with	85,86		0.80
+2ki.1:18	28	of	-		0.80
+2ki.1:2	ok	he	10		0.80
+2ki.1:2	ok	enquire	25		0.80
+2ki.1:2	ok	enquire	41		0.80
+2ki.1:3	ok	enquire	31		0.80
+2ki.1:4	ok	surely	15		0.80
+2ki.1:6	ok	enquire	38		0.80
+2ki.1:6	ok	surely	58		0.80
+2ki.1:7	ok	reported	1		0.80
+2ki.1:7	ok	manner	6		0.80
+2ki.1:13	ok	knelt	18		0.80
+2ki.1:13	ok	entreated	26		0.80
+2ki.1:15	ok	afraid	12		0.80
+2ki.1:16	ok	surely	33		0.80
+2ki.1:18	ok	acts	4		0.80
+2ki.1:18	ok	over	25		0.80
+2ki.1:18	ok	removed	56		0.80
+2ki.1:18	ok	pillars	58		0.80
+2ki.1:18	ok	he	65		0.80
+2ki.1:2	fix	upper chamber	9		0.80
+2ki.1:3	fix	and go	9		0.80
+2ki.1:3	fix	but it shall	38		0.80
+2ki.1:6	fix	came up	5		0.80
+2ki.1:6	fix	Go,	13		0.80
+2ki.1:6	fix	gone up,	51		0.80
+2ki.1:6	fix	come down	54		0.80
+2ki.1:6	fix	Israel, that	35		0.80
+2ki.1:6	fix	you shall not	52,53		0.80
+2ki.1:8	fix	girded with a leather girdle	7,8,9		0.80
+2ki.1:9	fix	a captain of fifty	4		0.80
+2ki.1:9	fix	the captain of fifty	24,25		0.80
+2ki.1:9	fix	come down.	37		0.80
+2ki.1:10	fix	the captain of fifty,	6,7		0.80
+2ki.1:11	fix	another captain of fifty,	8,9		0.80
+2ki.1:11	fix	the captain of fifty	16,17		0.80
+2ki.1:11	fix	Come down quickly.	29,30		0.80
+2ki.1:13	fix	the third captain of fifty	13,14,16		0.80
+2ki.1:13	fix	fifty your servants,	45,46		0.80
+2ki.1:14	fix	captains of fifty:	10		0.80
+2ki.1:16	fix	sent messengers	12		0.80
+2ki.1:16	fix	gone up,	26,27		0.80
+2ki.1:16	fix	come down	29		0.80
+2ki.1:18	fix	in the book of	12,13		0.80
+2ki.1:18	fix	chronicles	14,16		0.80
+2ki.1:18	fix	broke them in pieces:	67,68		0.80
+2ki.1:18	fix	joined to the sins	70,71,72,79		0.80
+2ki.1:18	fix	led Israel to sin;	76,78		0.80
+2ki.1:18	fix	was very angry with	85,86,88		0.80
