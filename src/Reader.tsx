@@ -42,6 +42,9 @@ import { useTimelineDock } from './timeline/useTimelineDock';
 import { dockedTitle, MAP_CREDIT_ROW, useDockedMap } from './maps/useDockedMap';
 import { useAiAllowed } from './gate/licenceContext';
 import { LicenceTip } from './gate/LicenceTip';
+import { FootNav } from './history/FootNav';
+import { useReportSpot } from './history/spot';
+import { useJourney } from './history/useJourney';
 import { TalkSheet } from './Talk';
 import { ErrorBoundary } from './ErrorBoundary';
 import { sourceLanguage, type SourceLanguage, type Verse } from './data/chapter';
@@ -88,7 +91,7 @@ import { leaveSheetsThen, useSheetOpen } from './ui/sheetBack';
 import { TrailChip } from './kit/peek/react';
 import { leaveXrefPlace, pendingXrefReturn, reopenXrefs, takeXrefReturn, useTrailNow, watchXrefReturn, xrefTrail, type XrefPlace } from './xrefs/trail';
 import { CHIP, CHIP_PLAIN } from './chipStyle';
-import { BOOKS, bookOf, isHebrewBook, referenceName } from './data/books';
+import { BOOKS, bookOf, isHebrewBook, referenceName, shortTitleOf } from './data/books';
 import { ChapterFailed } from './reader/ChapterFailed';
 import { ChapterStill } from './reader/ChapterStill';
 import { useStillLoading } from './reader/useStillLoading';
@@ -350,7 +353,9 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const pages = usePages(paging && chapter !== null && !failed, main, inner, sheetOpen, `${BOOK}/${CHAPTER}`, onTurned, cross, crossable);
   const showPage = pages.show;
   // Choose a book's Go to John 18:2: the chapter, with that verse brought to the top of the reading area (no Verse view)
-  useBringVerse(main, inner, BOOK, CHAPTER, chapter, readingMode === undefined ? null : paging, showPage);
+  useBringVerse(main, inner, BOOK, CHAPTER, chapter, readingMode === undefined ? null : paging, showPage, pages.showKept);
+  // where he is in the text, for the arrows at the foot to bring him back to (mw-fi2wq9i.4)
+  useReportSpot(main, BOOK, CHAPTER, readingMode === undefined ? null : paging);
   // A chapter he has read before opens at the verse he was last on in it (mw-5r3p30.1148), unless the open names a place (a verse asked for, a link, a verse in the address) or a scroll offset is kept for it
   const [placed] = useState(() => request !== undefined || link !== undefined || opened.verse !== undefined || opened.passage !== undefined || hasKeptScroll(window.location.hash, 'reader'));
   useNoteLastVerse(main, BOOK, CHAPTER, readingMode === undefined ? null : paging);
@@ -423,7 +428,11 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const setXrefOpen = useCallback((next: { verse: number; group: number; names: readonly string[]; fromLetter: boolean } | null) => setXrefKept(next && { ...next, place: xrefPlace }), [xrefPlace]);
   // The verses left for a passage, and the chip '‹ Ezra 3:11' back to the nearest (src/kit/peek/react.tsx): a tap is the step Back would take to it (the sheets open over the Reader are closed first, as Back would close them)
   const trailNow = useTrailNow();
-  const trailBehind = trailNow === null ? null : xrefTrail.nearest(trailNow);
+  const nearestLeft = trailNow === null ? null : xrefTrail.nearest(trailNow);
+  // The Back arrow at the foot takes that same step (it lands on the same entry, so the list opens again). The chip is there while the two agree, or while the arrow has nowhere to go: never two ways back to two places (mw-fi2wq9i.4)
+  const numbering = useSetting(verseNumbersSetting);
+  const journey = useJourney(numbering);
+  const trailBehind = nearestLeft && trailNow !== null && (!journey.back || journey.backEntry === trailNow - nearestLeft.steps) ? nearestLeft : null;
   const goBackOnTrail = useCallback(() => {
     leaveSheetsThen(() => {
       const now = entryNumber();
@@ -449,7 +458,6 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     },
     [xrefsShown, xrefFiles, groupsOfVerse, septuagint, xrefOpen, setXrefOpen],
   );
-  const numbering = useSetting(verseNumbersSetting);
   const xrefVerse = xrefOpen && chapter ? chapter.verses.find((v) => v.n === xrefOpen.verse) : undefined;
   const xrefGroups = useMemo(() => (xrefVerse ? groupsOfVerse(xrefVerse) : []), [xrefVerse, groupsOfVerse]);
   // the text moves just enough to keep the phrase he tapped in sight above the sheet (not in Turn pages, which cuts the text into pages)
@@ -835,7 +843,12 @@ function ReaderBody({ open }: { open: OpenChapter }) {
     else if (doorOpens.opens === 'map') void openSplitWithMap(doorOpens.map);
     else setChoosing(true);
   };
-  const dockDoor = <DockDoor open={splitOn} hand={hand} covered={sheetOpen} onPress={pressDoor} />;
+  const foot = {
+    hand,
+    door: <DockDoor open={splitOn} hand={hand} covered={sheetOpen} onPress={pressDoor} />,
+    nav: <FootNav back={journey.back} forward={journey.forward} hand={hand} covered={sheetOpen} />,
+    short: shortTitleOf(BOOK, placeTitle),
+  };
   // The first time he closes the dock a Tip names the Split button that brings it back: drawn from the close until the dock is open again (adjusting state while rendering), once (HintCard `once`)
   const [dockWasOpen, setDockWasOpen] = useState(splitOn);
   const [dockClosed, setDockClosed] = useState(false);
@@ -906,7 +919,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         source={source}
         variants={variants.any ? { count: variants.count, on: variants.on } : null}
         crossRefs={crossRefs.on ? { shown: crossRefs.shown } : null}
-        back={trailNow === null ? null : <TrailChip trail={xrefTrail} now={trailNow} label={(place) => place.label} onGo={goBackOnTrail} className={`${CHIP} ${CHIP_PLAIN} font-medium text-accent`} data={{ 'data-trail-chip': '' }} />}
+        back={trailNow === null || !trailBehind ? null : <TrailChip trail={xrefTrail} now={trailNow} label={(place) => place.label} onGo={goBackOnTrail} className={`${CHIP} ${CHIP_PLAIN} font-medium text-accent`} data={{ 'data-trail-chip': '' }} />}
       />
       {chapterReading || !tipOpen ? null : <TipCard onClose={() => setTipOpen(false)} />}
       <VariantKeyBar braces={!chapterReading && variants.byVerse !== null && variants.count > 0} onMore={openKey} />
@@ -1056,11 +1069,11 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         </Dock>
       ) : null}
       </div>
-      {placeDrawn && paging ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} /> : null}
+      {placeDrawn && paging ? <PlaceLine title={placeTitle} at={`Page ${pages.page} of ${pages.count}`} widest={`Page ${pages.count} of ${pages.count}`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} {...foot} /> : null}
       {/* Scroll: the one line is at the foot in every mode (mw-5r3p30.1247, his words: "I should see the chapter at the bottom regardless of whether it's immersive or not"): the Immersive reader
           Off or On, the bars up or away, the split open or not (mw-5r3p30.1028 had it Off always, and On only with the bars away). It is one row that stays where it is as the bars come and go,
           so the text's box is never a row taller or shorter for a moment (mw-5r3p30.472), and a spec finds one line, not two sliding past each other. */}
-      {placeDrawn && !paging ? <PlaceLine title={placeTitle} at={`${percent}%`} onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} door={dockDoor} /> : null}
+      {placeDrawn && !paging ? <PlaceLine title={placeTitle} at={`${percent}%`} widest="100%" onOpen={openChapter} onCopy={copyHold.chapter} floor={!barUp} {...foot} /> : null}
       <BarSlot level={1} inset />
       {chapter && !failed && !viewUnit ? <LicenceTip /> : null}
       {ai && talkScope && talkAbout !== undefined ? (

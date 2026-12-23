@@ -1,4 +1,4 @@
-// features/steps/history.steps.tsx — runs features/history.feature (mw-fi2wq9i.2, mw-fi2wq9i.3): the real App, its picker, chapter buttons, cross-reference list, Verse view and Settings, read aloud over the
+// features/steps/history.steps.tsx — runs features/history.feature (mw-fi2wq9i.2, mw-fi2wq9i.3, mw-fi2wq9i.4): the real App, its picker, chapter buttons, cross-reference list, the arrows at the foot, Verse view and Settings, read aloud over the
 // fake phone voice, and the stops the recorder writes.
 import '@testing-library/react/dont-cleanup-after-each';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
@@ -154,6 +154,15 @@ async function readsOn(): Promise<void> {
   act(() => stopReading());
 }
 
+const arrow = (name: string) => waitFor(() => {
+  const found = Array.from(document.querySelectorAll<HTMLElement>('[data-foot-nav] button')).find((b) => b.getAttribute('aria-label') === name);
+  expect(found, `the arrow ${name}`).toBeDefined();
+  return found!;
+});
+const tapsArrow = async (_: unknown, name: string): Promise<void> => user.click(await arrow(name));
+/** The verse that glows as he lands on it. */
+const glows = (verse: number) => waitFor(() => expect(document.querySelector('[data-reader] [data-landed]')).toHaveAttribute('data-verse', String(verse)));
+
 const holds = (count: number) => waitFor(async () => expect(await stops()).toHaveLength(count));
 const nameOf = (stop: HistoryStop) => `${stop.place.book} ${stop.place.chapter}`;
 
@@ -279,6 +288,64 @@ describeFeature(feature, ({ Scenario }) => {
       await historyWritesSettled();
       const [jhn] = await stops();
       expect(jhn.visits.map((v) => `${v.chapter.book} ${v.chapter.chapter} ${v.listened}`)).toEqual(['jhn 1 true', 'jhn 2 true']);
+    });
+  });
+
+  Scenario('The arrows at the foot go back to the verse he left and forward again, and add no stop', ({ Given, When, Then, And }) => {
+    const list = () => document.querySelector('[data-xref-sheet]');
+    Given('Lampas is opened on John 1 with cross-references on', () => open('/#/?b=jhn&c=1&view=english&weave=off', 'John 1', true));
+    And('he has read there for 11 seconds', () => {
+      skew += 11_000;
+    });
+    When('he opens Hebrews 11:3 from the cross-references of verse 10', openCrossReference);
+    And('he taps the arrow {string}', tapsArrow);
+    Then('the Reader shows John 1 with verse 10 glowing and its list of cross-references open again', async () => {
+      await onChapter('John 1');
+      await glows(10);
+      await waitFor(() => expect(list()).not.toBeNull());
+    });
+    When('he closes the list and taps the arrow {string}', async (_, name: string) => {
+      await user.keyboard('{Escape}');
+      await waitFor(() => expect(list()).toBeNull());
+      await sheetEntriesGone();
+      await tapsArrow(_, name);
+    });
+    Then('the Reader shows Hebrews 11 with verse 3 glowing', async () => {
+      await onChapter('Hebrews 11');
+      await glows(3);
+    });
+    And('History holds 2 stops', () => holds(2));
+  });
+
+  Scenario('An arrow with nowhere to go is there, and says so', ({ Given, When, Then }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    Then('the foot has the arrows {string} and {string}, both dim', async (_, back: string, forward: string) => {
+      for (const name of [back, forward]) expect(await arrow(name)).toHaveAttribute('aria-disabled', 'true');
+    });
+    When('he taps the arrow {string}', tapsArrow);
+    Then('the Reader still shows Romans 8', () => onChapter('Romans 8'));
+  });
+
+  Scenario('Forward still works after a sheet has been opened and closed', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    When('he taps the arrow {string}', async (_, name: string) => {
+      await tapsArrow(_, name);
+      await onChapter('Genesis 1');
+    });
+    And('he opens the chapter picker and goes back with the phone', async () => {
+      await openPicker();
+      await back();
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    });
+    And('he taps the arrow {string}', tapsArrow);
+    Then('the Reader shows John 1', () => onChapter('John 1'));
+    And('History holds 2 stops', () => holds(2));
+    And('here is John 1', async () => {
+      await historyWritesSettled();
+      const j = resume(await stops(), Date.now());
+      expect(nameOf(j.stops.get(j.here!)!)).toBe('jhn 1');
     });
   });
 });

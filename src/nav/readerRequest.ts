@@ -48,6 +48,13 @@ export function bringVerse(book: string, chapter: number, verse: number, options
   if (!options.moving) jumpedInPlace({ book, chapter, verse }, { means: options.means });
 }
 
+/** Asks the Reader for the place he left in a chapter (an arrow at the foot, src/history/recorder.ts, mw-fi2wq9i.4): as `bringVerse`, but the text stands as it stood and the verse he left glows. No jump:
+ * the recorder that asks knows where he goes. */
+export function bringBack(book: string, chapter: number, verse: number, back: { offset?: number; page?: number; pages?: number; glow?: number }): void {
+  forgetScroll(readerHash({ book, chapter }), 'reader');
+  publish({ kind: 'reader-requested', id: ++lastId, action: 'verse', book, chapter, verse, back });
+}
+
 /** Opens the Reader on `chapter` of `book` as a new Back step with `verse` brought to the top (see `bringVerse`). With `replacing` the Reader takes the place of the entry he is on
  * instead (see `replaceReader`): the screen he leaves was a sheet that Back should find again, not step over. `said` says how he got there; History keeps the verse unless `said` names none
  * (`verse: undefined`: a whole chapter's card). */

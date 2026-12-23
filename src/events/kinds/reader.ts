@@ -21,8 +21,10 @@ export type ReaderEvent =
   /** the tutor took him to `chapter` of `book` (mw-5r3p30.172, the answer's `go`): the Reader shows the one-line notice 'Opened <title>' as it opens */
   | { kind: 'reader-requested'; id: number; action: 'opened'; book: string; chapter: number }
   /** Choose a book's Go to, or a ref= link to a verse or range (mw-5r3p30.1025), took him to `verse` of `chapter` of `book` (mw-5r3p30.678): the Reader opens on the chapter with that verse brought to the top of
-   * the reading area, no Verse view. `heading`: a section heading directly above the verse is brought to the top with it (a link; Go to brings the verse alone) */
-  | { kind: 'reader-requested'; id: number; action: 'verse'; book: string; chapter: number; verse: number; heading?: true }
+   * the reading area, no Verse view. `heading`: a section heading directly above the verse is brought to the top with it (a link; Go to brings the verse alone). `back`: an arrow at the foot
+   * took him back to where he left (mw-fi2wq9i.4): the verse stands `offset` px below the top of the box as it did, or with Turn pages the page `page` of `pages` is shown, and the verse `glow` glows (none
+   * named: the first that begins in view) */
+  | { kind: 'reader-requested'; id: number; action: 'verse'; book: string; chapter: number; verse: number; heading?: true; back?: { offset?: number; page?: number; pages?: number; glow?: number } }
   /** a link in the address was resolved (src/nav/linkRequest.ts): the reader opens on `chapter` of `book` (`verse` is the verse the link named, null: none; it is brought to the top, not selected), the one-line
    * `notice` that says what was asked for when it is not what is shown, and, for a word link, the `word` whose sheet opens over it; `id` counts up, so the
    * Reader can tell a link it has not met */

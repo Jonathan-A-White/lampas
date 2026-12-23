@@ -2,7 +2,7 @@
 // A chip says the passage in the source's short book names ('1 Chr 16:34', 'Ps 136:1-26', 'Matt 5:3': the same list as scripts/xrefs/refs.ts XREF_BOOKS, held equal by tests/unit/xrefs-print.test.ts),
 // numbered as the Reader numbers (Settings > Reading > Verse numbers: Jewish prints an Old Testament verse by its Hebrew place, as copyReference does). The card the chip opens reads Lampas's own verses,
 // so its heading and its place are Lampas's numbers whatever the chip says.
-import { referenceName } from '../data/books';
+import { referenceName, shortBooks } from '../data/books';
 import { CANON } from '../data/canon';
 import { hebrewVerse, type VersePlace } from '../data/hebrewVerse';
 import { lastVerseOf } from '../data/lastVerse';
@@ -10,13 +10,7 @@ import type { ReferenceCard } from '../markdown/verseLinks';
 import type { VerseNumbers } from '../settings/definitions/verseNumbers';
 import type { XrefPassage } from './load';
 
-/** The source's book abbreviations, in CANON's order (a passage's book is its place in this list). */
-export const shortBooks: readonly string[] = [
-  'Gen', 'Exod', 'Lev', 'Num', 'Deut', 'Josh', 'Judg', 'Ruth', '1 Sam', '2 Sam', '1 Kgs', '2 Kgs', '1 Chr', '2 Chr', 'Ezra', 'Neh', 'Esth', 'Job', 'Ps', 'Prov',
-  'Eccl', 'Song', 'Isa', 'Jer', 'Lam', 'Ezek', 'Dan', 'Hos', 'Joel', 'Amos', 'Obad', 'Jonah', 'Mic', 'Nah', 'Hab', 'Zeph', 'Hag', 'Zech', 'Mal',
-  'Matt', 'Mark', 'Luke', 'John', 'Acts', 'Rom', '1 Cor', '2 Cor', 'Gal', 'Eph', 'Phil', 'Col', '1 Thess', '2 Thess', '1 Tim', '2 Tim', 'Titus', 'Phlm', 'Heb',
-  'Jas', '1 Pet', '2 Pet', '1 John', '2 John', '3 John', 'Jude', 'Rev',
-];
+export { shortBooks };
 
 /** The passage's chapter and its first and last verse (a passage of one verse has the same first and last). */
 const spanOf = (p: XrefPassage): { book: number; chapter: number; from: number; to: number } => ({ book: p[0], chapter: p[1], from: p[2], to: p.length === 4 ? p[3] : p[2] });
