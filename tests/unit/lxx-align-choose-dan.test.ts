@@ -1,8 +1,8 @@
-// tests/unit/lxx-align-choose-dan.test.ts — the model pass over Daniel (story mw-u2w5klk.349.165, a batch of the pairing epic mw-u2w5klk.349; the Governor's report of 2026-11-10: 'I tap removed and get this').
-// A Builder's session cut every remainder of Daniel 1 to 7 (1,431 runs of the 2,459 the ship leaves in its 12 chapters) and paired each piece to the Swete Greek words no chunk had (data/lxx/align/dan-01.tsv to dan-07.tsv).
+// tests/unit/lxx-align-choose-dan.test.ts — the model pass over Daniel (stories mw-u2w5klk.349.165 and .433, batches of the pairing epic mw-u2w5klk.349; the Governor's report of 2026-11-10: 'I tap removed and get this').
+// Builders' sessions cut every remainder of Daniel's 12 chapters (1,431 runs in chapters 1 to 7, 1,028 in 8 to 12) and paired each piece to the Swete Greek words no chunk had (data/lxx/align/dan-01.tsv to dan-12.tsv).
 // The generic checks of every book (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under docs/lxx-align) are in tests/unit/lxx-align-choose.test.ts; here what the pass promised for Daniel:
 // it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word; and no English content word sits where a tap opens the Verse view but those the sidecar names.
-// Daniel 8 to 12 are the next batch. When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
+// When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -16,11 +16,11 @@ import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const MODELLED = alignFileChapters('dan');
-const PASSED = [1, 2, 3, 4, 5, 6, 7];
+const PASSED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 
 describe('the model pass files of Daniel', () => {
-  it('has one file a chapter, Daniel 1 to 7 of the 12 the ship ships, each with a row for a run and every row a model chunk', () => {
+  it('has one file a chapter, all 12 chapters of Daniel the ship ships, each with a row for a run and every row a model chunk', () => {
     expect(MODELLED).toEqual(PASSED);
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('dan', n)), 'utf8'));
