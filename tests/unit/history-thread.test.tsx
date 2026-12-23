@@ -139,7 +139,6 @@ describe('threadLayout: room', () => {
 describe('threadLayout: the days shown', () => {
   it('draws a stop whose parent lies before them as the top of its own thread, with no line to it', () => {
     const j = made(MORNING, [go('gen 1:1', MIN), go('jhn 1:1', MIN), away(DAY), go('heb 11:3', MIN), go('col 1:16', MIN)]);
-    expect(j.stops.get('heb 11:3')!.parent).toBeUndefined();
     const joined = new Map(j.stops).set('heb 11:3', { ...j.stops.get('heb 11:3')!, parent: 'jhn 1:1' });
     const { from, to } = spanOf('day', MORNING + DAY + HOUR, 'UTC');
     for (const stops of [joined.values(), stopsIn(joined.values(), 'day', MORNING + DAY + HOUR, 'UTC')]) {

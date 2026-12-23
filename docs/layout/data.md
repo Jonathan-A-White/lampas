@@ -11,12 +11,6 @@ src/data/repositories/stops.ts # History's stops (mw-fi2wq9i.1), the ONLY file t
 src/history/journey.ts # the rules of History, pure and generic in its place type, imports nothing: jump, turn (page turn or voice running on), stay (time on the visit), headed, land (a stop by id, the phone's Back),
 #   back, forward, behind, onward, tap, firstOfSitting, endOfBranch, resume (a tab opening on the kept stops), within (a window of time), changedStops (what to write); 'here' and the sitting are the tab's
 #   (Journey.here/first/seen), 30 minutes away (AWAY_MS) ends a sitting. The caller gives ids and times. Design: the vault's plans/lampas-history-2026-12-23/design.md
-src/history/Thread.tsx # History's thread as a component (mw-fi2wq9i.15; no screen opens it until mw-fi2wq9i.5): stops, `here`, `from`/`to`, `placeName(place)` (through referenceName) and `onOpen(stop)` are props; one SVG (aria-hidden) with an <ol> of
-#   buttons over it. On mount it scrolls to 'You are here' and draws itself in once (a new `key` opens it again), still under less motion. It imports only journey.ts and threadLayout.ts. Pictures: docs/design/history-thread/
-src/history/threadLayout.ts # where the thread's rows, lanes, lines and closed trips go, pure: layoutThread(stops, {width, em, measure, words, section, here, from, to}); it cuts the words into lines itself, so nothing drawn
-#   can overlap. A row is one time on a stop; a return under ten seconds is no row, a stop under ten seconds (PEEK_MS) is a peek; a chain steps right for 8 lanes, then goes straight down
-src/history/window.ts # the days shown: spanOf / stopsIn ('day', 'week' = 7 days, 'month' = 30, 'all', {on: '2026-12-21'}), midnight to midnight in a zone, the phone's own when none is given
-tests/support/history-samples.ts # sample journeys made with journey.ts's own functions (made(at, [go, back, forward, turned, away]), theWalk, aDay, aFullDay, aMonth), for every History test
 src/data/books.ts    # the 27 books (code, name) in canonical order (the canon's 'grc' books), bookOf, titleOf; tests/unit/books.test.ts holds it equal to public/data/index.json's 27
 src/data/canon.ts    # CANON: the 66 books Genesis to Revelation (code, name, chapters, lang 'grc'|'hbo', Logos abbreviation); tests/unit/books.test.ts holds it equal to public/data/index.json
 src/data/bookIndex.ts # index.json in the bundle: CANON_INDEX (66) and BOOK_INDEX (the 27 read in Greek, what every reader still uses)
@@ -25,6 +19,12 @@ src/data/parseCode.ts # RP parsing code -> plain words (decodeParse, shared by t
 src/data/useLatestLiveQuery.ts # useLiveQuery that drops an older answer delivered after a newer one (Dexie can deliver a query asked before a write after one asked once it landed; mw-5r3p30.492): use it for a value a first-open write changes, as Today's Review count (the Reader's Due chip before mw-1fwagb.6)
 src/timeline/        # the timeline's data (mw-fnvjof.17.317.1, docs/timeline.md): timelineData.ts loads a book's events, people and places (data/<book>.json, written by `npm run timeline:build`,
 #   scripts/timeline-import.ts: Theographic at a pinned commit, data/timeline/corrections.json laid over it; never edited by hand); types.ts holds the shapes and TIMELINE_CREDIT
+src/history/Thread.tsx # History's thread as a component (mw-fi2wq9i.15; no screen opens it until mw-fi2wq9i.5): stops, `here`, `from`/`to`, `placeName(place)` (through referenceName) and `onOpen(stop)` are props; one SVG (aria-hidden) with an <ol> of
+#   buttons over it. On mount it scrolls to 'You are here' and draws itself in once (a new `key` opens it again), still under less motion. It imports only journey.ts and threadLayout.ts. Pictures: docs/design/history-thread/
+src/history/threadLayout.ts # where the thread's rows, lanes, lines and closed trips go, pure: layoutThread(stops, {width, em, measure, words, section, here, from, to}); it cuts the words into lines itself, so nothing drawn
+#   can overlap. A row is one time on a stop; a return under ten seconds is no row, a stop under ten seconds (PEEK_MS) is a peek; a chain steps right for 8 lanes, then goes straight down
+src/history/window.ts # the days shown: spanOf / stopsIn ('day', 'week' = 7 days, 'month' = 30, 'all', {on: '2026-12-21'}), midnight to midnight in a zone, the phone's own when none is given
+tests/support/history-samples.ts # sample journeys made with journey.ts's own functions (made(at, [go, back, forward, turned, away]), theWalk, aDay, aFullDay, aMonth), for every History test
 src/data/osis.ts     # the OSIS code of each book (src/nav/links.ts exports it on); it imports nothing, so a script can read it
 scripts/data-build.ts # the New Testament data build (npx tsx); tests/fixtures/data/ holds small source slices
 scripts/data-build-ot.ts # the Old Testament data build (npm run data:build:ot): streams data/raw/bsb_tables.tsv, writes the 39 books, lexicon-hbo.json and frequency-hbo.json; docs/data.md 'The Old Testament data'
