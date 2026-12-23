@@ -180,31 +180,44 @@ describe('a sitting', () => {
     expect(firstOfSitting(j)?.id).toBe('g');
   });
 
-  it('is new after thirty minutes away: the next jump is joined to nothing and is its first stop', () => {
+  it('ends the sitting, never the trail: a jump after the break is joined to the stop he was on and is the new sitting’s first stop', () => {
     const j = go(walk(), 'p', PSA8, 34);
-    expect(stopOf(j, 'p').parent).toBeUndefined();
-    expect(j.here).toBe('p');
+    expect(stopOf(j, 'p').parent).toBe('c');
+    expect(stopOf(j, 'c').ahead).toBe('p');
     expect(firstOfSitting(j)?.id).toBe('p');
-    expect(behind(j)).toBeUndefined();
+    expect(behind(j)?.id).toBe('c');
   });
 
-  it('has no Back or Forward from the sitting before', () => {
+  it('keeps Back and Forward after the break, and the first stop reached is the new sitting’s first', () => {
     const j = back(walk(), later(4));
-    expect(j.here).toBeUndefined();
-    expect(j.stops.get('j')!.visits).toHaveLength(2);
+    expect(j.here).toBe('j');
+    expect(j.stops.get('j')!.visits).toHaveLength(3);
+    expect(firstOfSitting(j)?.id).toBe('j');
+    expect(forward(j, later(5)).here).toBe('c');
   });
 
-  it('makes a new stop of a page turned, or a page read, after thirty minutes away', () => {
+  it('makes a page turned after thirty minutes away a new visit of the stop he is on', () => {
     const turned = turn(go(empty(), 'j', JHN1, 0), { id: 'n', chapter: { book: 'jhn', chapter: 2 }, at: later(0) });
-    expect(turned.here).toBe('n');
-    expect(stopOf(turned, 'n')).toMatchObject({ means: 'other', place: { book: 'jhn', chapter: 2 } });
-    expect(stopOf(turned, 'n').parent).toBeUndefined();
+    expect(turned.here).toBe('j');
+    expect(turned.stops.size).toBe(1);
+    expect(stopOf(turned, 'j').visits.map((v) => v.chapter.chapter)).toEqual([1, 2]);
+    expect(firstOfSitting(turned)?.id).toBe('j');
+  });
 
+  it('makes a page read after thirty minutes away a new visit, never a longer old one', () => {
     // the minute counted began thirty minutes after he was last there
     const read = stay(go(empty(), 'j', JHN1, 0), { id: 'n', ms: MIN, at: later(1) });
-    expect(read.here).toBe('n');
-    expect(stopOf(read, 'n').visits).toEqual([{ chapter: JHN1, start: later(0), length: MIN, listened: false }]);
-    expect(stopOf(read, 'j').visits[0].length).toBe(0);
+    expect(read.here).toBe('j');
+    expect(read.stops.size).toBe(1);
+    expect(stopOf(read, 'j').visits).toEqual([
+      { chapter: JHN1, start: at(0), length: 0, listened: false },
+      { chapter: JHN1, start: later(0), length: MIN, listened: false },
+    ]);
+  });
+
+  it('lands on a stop with the chapter he is shown, when it is not the one he left it in', () => {
+    const j = land(walk(), 'h', at(5), { book: 'heb', chapter: 12 });
+    expect(stopOf(j, 'h').visits.at(-1)?.chapter).toEqual({ book: 'heb', chapter: 12 });
   });
 
   it('counts one long stay as being there, not as being away', () => {
@@ -236,11 +249,14 @@ describe('reopening', () => {
     expect(stopOf(go(j, 'p', PSA8, 39), 'p').parent).toBe('c');
   });
 
-  it('has no here thirty minutes later', () => {
+  it('keeps here thirty minutes later, with no sitting until he does something there', () => {
     const j = resume(kept(), at(10) + AWAY_MS);
-    expect(j.here).toBeUndefined();
+    expect(j.here).toBe('c');
+    expect(firstOfSitting(j)).toBeUndefined();
     expect(j.stops.size).toBe(4);
-    expect(stopOf(go(j, 'p', PSA8, 41), 'p').parent).toBeUndefined();
+    const jumped = go(j, 'p', PSA8, 41);
+    expect(stopOf(jumped, 'p').parent).toBe('c');
+    expect(firstOfSitting(jumped)?.id).toBe('p');
   });
 
   it('takes the first stop of the last sitting only', () => {
@@ -252,6 +268,43 @@ describe('reopening', () => {
 
   it('is an empty journey with nothing kept', () => {
     expect(resume<Place>([], at(0))).toEqual(empty());
+  });
+});
+
+describe('John 1, Hebrews 11, forty minutes away, then more reading in Hebrews', () => {
+  const read = () => go(go(empty(), 'j', JHN1, 0), 'h', HEB11, 1);
+  const readOn = (j: Journey<Place>, minute: number) => stay(j, { id: 'x', ms: MIN, at: at(minute) });
+
+  const check = (j: Journey<Place>) => {
+    expect(j.stops.size).toBe(2);
+    expect(stopOf(j, 'h').visits).toHaveLength(2);
+    expect(stopOf(j, 'h').visits[0].length).toBe(0);
+    expect(stopOf(j, 'h').visits[1].length).toBe(MIN);
+    expect(firstOfSitting(j)?.id).toBe('h');
+    expect(behind(j)?.id).toBe('j');
+    expect(back(j, j.seen!).here).toBe('j');
+  };
+
+  it('is still two stops, Hebrews visited twice, first of the sitting, and Back goes to John', () => check(readOn(read(), 42)));
+
+  it('is the same after a cold open the next day', () => check(readOn(resume([...read().stops.values()], at(24 * 60)), 24 * 60 + 1)));
+
+  it('has Hebrews as the parent of a jump after the break', () => {
+    const j = go(read(), 'p', PSA8, 41);
+    expect(stopOf(j, 'p').parent).toBe('h');
+    const opened = go(resume([...read().stops.values()], at(24 * 60)), 'p', PSA8, 24 * 60 + 1);
+    expect(stopOf(opened, 'p').parent).toBe('h');
+  });
+
+  it('never has behind() and back(), or onward() and forward(), disagree', () => {
+    const backed = back(walk(), at(5));
+    const journeys = [empty(), read(), walk(), backed, readOn(read(), 42), resume([...walk().stops.values()], at(24 * 60)), resume([...backed.stops.values()], at(24 * 60))];
+    for (const j of journeys) {
+      for (const time of [at(6), at(100), at(48 * 60)]) {
+        expect(back(j, time).here).toBe(behind(j)?.id ?? j.here);
+        expect(forward(j, time).here).toBe(onward(j)?.id ?? j.here);
+      }
+    }
   });
 });
 

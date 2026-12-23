@@ -10,7 +10,10 @@ src/data/repositories/  # the only way UI reaches Dexie (index.ts, the barrel, i
 src/data/repositories/stops.ts # History's stops (mw-fi2wq9i.1), the ONLY file that names db.stops: keepStops (over the id), listStops, stopsSince(from) (by the `last` index); not in the barrel
 src/history/journey.ts # the rules of History, pure and generic in its place type, imports nothing: jump, turn (page turn or voice running on), stay (time on the visit), headed, land (a stop by id, the phone's Back),
 #   back, forward, behind, onward, tap, firstOfSitting, endOfBranch, resume (a tab opening on the kept stops), within (a window of time), changedStops (what to write); 'here' and the sitting are the tab's
-#   (Journey.here/first/seen), 30 minutes away (AWAY_MS) ends a sitting. The caller gives ids and times. Design: the vault's plans/lampas-history-2026-12-23/design.md
+#   (Journey.here/first/seen), 30 minutes away (AWAY_MS) ends a sitting, never the trail ('here' stays). The caller gives ids and times. Design: the vault's plans/lampas-history-2026-12-23/design.md
+src/history/recorder.ts # History's recorder (mw-fi2wq9i.2, started by App): follows the address (watchAddress) and writes stops. By place: the chapter beside the last is a page turned, any other a jump; each
+#   Reader entry carries its stop in history.state.historyStop (the address unchanged), so the phone's Back moves 'here'; the stay counts while the app is visible; a write waits for the chapter's
+#   paint. Not yet: ways in that change no address, read-aloud, a jump's means. tests: history-recorder (unit, e2e), features/history.feature
 src/data/books.ts    # the 27 books (code, name) in canonical order (the canon's 'grc' books), bookOf, titleOf; tests/unit/books.test.ts holds it equal to public/data/index.json's 27
 src/data/canon.ts    # CANON: the 66 books Genesis to Revelation (code, name, chapters, lang 'grc'|'hbo', Logos abbreviation); tests/unit/books.test.ts holds it equal to public/data/index.json
 src/data/bookIndex.ts # index.json in the bundle: CANON_INDEX (66) and BOOK_INDEX (the 27 read in Greek, what every reader still uses)

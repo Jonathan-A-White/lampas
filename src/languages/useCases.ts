@@ -364,6 +364,7 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   'book-order': 'the order the books are listed in, Christian or Jewish: navigation, the same for every book',
   'chapter-nav': 'next and previous chapter: navigation, the same for every book',
   'chapter-picker': 'the 66 books: navigation',
+  history: 'History, a stop for each place he opens: navigation, the same for every book',
   'chapter-swipe': 'swiping between chapters: navigation',
   'cross-references-setting': 'the Cross-references setting and the Refs chip: a switch of the shell, the same for every language (mw-fnvjof.17.428)',
   'cross-references-letters': 'the letters of cross-references: the file fetched, a tap on a letter and on a word, and the places that draw none, the same for every language; where a letter stands in the Greek and the Hebrew is tests/unit/xrefs-letters.test.ts and tests/e2e/cross-references-letters.spec.ts (mw-fnvjof.17.429)',

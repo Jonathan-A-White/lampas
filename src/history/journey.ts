@@ -2,7 +2,7 @@
 // Forward, page turns, taps, sittings and a window of time. Pure: every function returns a new journey and leaves the one it was given. It is generic in its place type and imports nothing
 // (tests/unit/history-journey.test.ts holds that). It makes no id and reads no clock: the caller gives `id` and `at` (ms since the epoch).
 
-/** A sitting ends after this long away (the design's choice, cheap to change). */
+/** A sitting ends after this long away (the design's choice, cheap to change). It ends the sitting, never the trail: 'here' stays on the stop he was on, however long he was away. */
 export const AWAY_MS = 30 * 60_000;
 
 export type Means = 'reference' | 'search' | 'picker' | 'plan' | 'talk' | 'go-to' | 'back' | 'other';
@@ -56,10 +56,12 @@ const stopAt = <P>(j: Journey<P>, id: string | undefined): Stop<P> | undefined =
 
 const endOf = <P>(v: Visit<P>): number => v.start + v.length;
 
-/** The journey as it is at `at`: after AWAY_MS away, the sitting is over and 'here' is nowhere. */
+/** True when `at` is AWAY_MS or more after he was last there. */
+const away = <P>(j: Journey<P>, at: number): boolean => j.seen !== undefined && at - j.seen >= AWAY_MS;
+
+/** The journey as it is at `at`: after AWAY_MS away the sitting is over, so the next one has no first stop until he does something; 'here', and the way Back and Forward, stay. */
 function awake<P>(j: Journey<P>, at: number): Journey<P> {
-  if (j.seen === undefined || at - j.seen < AWAY_MS) return j;
-  return { stops: j.stops, seen: j.seen };
+  return away(j, at) ? { ...j, first: undefined } : j;
 }
 
 /** True when `upper` is `lower` or one of the stops it came from. */
@@ -90,22 +92,22 @@ export function jump<P>(j: Journey<P>, arrival: Arrival<P>): Journey<P> {
   return { stops, here: id, first: now.first ?? id, seen: at };
 }
 
-/** A page turned, or the voice running on: not a jump, another visit of the stop he is on. With no 'here' (a new sitting) the chapter is a stop of its own, `id`. */
+/** A page turned, or the voice running on: not a jump, another visit of the stop he is on. With no 'here' (nothing kept yet) the chapter is a stop of its own, `id`. */
 export function turn<P>(j: Journey<P>, move: { id: string; chapter: P; at: number; listened?: boolean }): Journey<P> {
   const now = awake(j, move.at);
   const { id, chapter, at, listened = false } = move;
   const here = stopAt(now, now.here);
   if (!here) return jump(now, { id, place: chapter, means: 'other', at, listened });
   const stops = new Map(now.stops).set(here.id, { ...here, visits: [...here.visits, { chapter, start: at, length: 0, listened }] });
-  return { ...now, stops, seen: at };
+  return { ...now, stops, first: now.first ?? here.id, seen: at };
 }
 
-/** `ms` more on the visit he is on, counted up to `at`. When that stretch began AWAY_MS after he was last there, it is a new stop, `id`, of the same chapter. */
+/** `ms` more on the visit he is on, counted up to `at`. When that stretch began AWAY_MS after he was last there, it is a new visit of the same stop and chapter, never a longer old one. */
 export function stay<P>(j: Journey<P>, time: { id: string; ms: number; at: number; listened?: boolean }): Journey<P> {
   const { id, ms, at, listened = false } = time;
   const last = stopAt(j, j.here)?.visits.at(-1);
   if (!last) return j;
-  const now = awake(j, at - ms).here === undefined ? turn(j, { id, chapter: last.chapter, at: at - ms }) : j;
+  const now = away(j, at - ms) ? turn(j, { id, chapter: last.chapter, at: at - ms }) : j;
   const here = stopAt(now, now.here)!;
   const visit = here.visits[here.visits.length - 1];
   const visits = [...here.visits.slice(0, -1), { ...visit, length: visit.length + ms, listened: visit.listened || listened }];
@@ -118,8 +120,8 @@ export function headed<P>(j: Journey<P>, id: string, heading: string): Journey<P
   return stop ? { ...j, stops: new Map(j.stops).set(id, { ...stop, heading }) } : j;
 }
 
-/** 'Here' moves to a stop he already has, which gains a visit of the chapter he left it in (the phone's own Back lands so, by the id its entry carries). No stop is added. */
-export function land<P>(j: Journey<P>, id: string, at: number): Journey<P> {
+/** 'Here' moves to a stop he already has, which gains a visit of `chapter`, else of the chapter he left it in (the phone's own Back lands so, by the id its entry carries). No stop is added. */
+export function land<P>(j: Journey<P>, id: string, at: number, chapter?: P): Journey<P> {
   const now = awake(j, at);
   const target = stopAt(now, id);
   if (!target || id === now.here) return now;
@@ -129,8 +131,8 @@ export function land<P>(j: Journey<P>, id: string, at: number): Journey<P> {
     pointDown(stops, now.here, id);
   }
   const moved = stops.get(id)!;
-  const chapter = moved.visits[moved.visits.length - 1].chapter;
-  stops.set(id, { ...moved, visits: [...moved.visits, { chapter, start: at, length: 0, listened: false }] });
+  const shown = chapter ?? moved.visits[moved.visits.length - 1].chapter;
+  stops.set(id, { ...moved, visits: [...moved.visits, { chapter: shown, start: at, length: 0, listened: false }] });
   return { stops, here: id, first: now.first ?? id, seen: at };
 }
 
@@ -171,13 +173,13 @@ export function endOfBranch<P>(j: Journey<P>): Stop<P> | undefined {
   return end;
 }
 
-/** The journey of a tab opened at `at` on the stops kept: 'here' is the stop visited last when that is under AWAY_MS old, with the sitting it ends. */
+/** The journey of a tab opened at `at` on the stops kept: 'here' is the stop visited last, however old; with the sitting it ends when that is under AWAY_MS old. */
 export function resume<P>(stops: Iterable<Stop<P>>, at: number): Journey<P> {
   const j = emptyJourney(stops);
   const visits = [...j.stops.values()].flatMap((s) => s.visits.map((v) => ({ id: s.id, start: v.start, end: endOf(v) }))).sort((a, b) => b.start - a.start);
   if (visits.length === 0) return j;
   const seen = visits.reduce((latest, v) => Math.max(latest, v.end), 0);
-  if (at - seen >= AWAY_MS) return { ...j, seen };
+  if (at - seen >= AWAY_MS) return { ...j, here: visits[0].id, seen };
   let began = visits[0];
   for (const v of visits.slice(1)) {
     if (began.start - v.end >= AWAY_MS) break;
