@@ -64,7 +64,15 @@ describe('decodeParse: Robinson RP codes in plain words', () => {
     expect(decodeParse('HEB')).toBe('Hebrew word');
   });
 
+  // mw-u2w5klk.349.435: TAGNT parses Ἀμήν as INJ-HEB, and 1 Chronicles 16 and Nehemiah 5 and 8 were held back because it could not be put in words.
+  it('puts TAGNT\'s INJ-HEB in words: an interjection, and a Hebrew word', () => {
+    expect(decodeParse('INJ-HEB')).toBe('interjection, Hebrew word');
+    expect(parseSegments(decodeParse('INJ-HEB')).map((s) => s.term).filter(Boolean)).toEqual(['interjection', 'Hebrew word']);
+    expect(splitParse('INJ-HEB')).toEqual({ pos: 'interjection', features: [] });
+  });
+
   it('refuses a code it does not know, rather than guessing', () => {
+    expect(() => decodeParse('INJ-ZZZ')).toThrow(/INJ-ZZZ/);
     expect(() => decodeParse('Z-NSM')).toThrow(/Z-NSM/);
     expect(() => decodeParse('V-XYZ-3S')).toThrow(/V-XYZ-3S/);
     expect(() => decodeParse('')).toThrow();
