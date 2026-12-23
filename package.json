@@ -97,7 +97,7 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "unified": "^11.0.5",
-    "voice-kit": "github:Jonathan-A-White/voice-kit#12a99323291fa669af69db7ef2c2c8fbc8ed85db",
+    "voice-kit": "github:Jonathan-A-White/voice-kit#eb2239cef5d73da0d777de0f39d7195e5deb5b45",
     "workbox-precaching": "7.4.1",
     "workbox-routing": "^7.4.1",
     "workbox-strategies": "7.4.1"
@@ -136,6 +136,6 @@
     "github:Jonathan-A-White/bsv-kit#4dbd874edc1f5d6c151b0980ccaa9fcc60799d6a": true,
     "github:Jonathan-A-White/learn-kit#8cd25773cf12c86be4bd2cc104ccf2e5e341982d": true,
     "github:Jonathan-A-White/pwa-kit#e94e01d9a7de9ca5582779dc9d99ef4c56e0a3d5": true,
-    "github:Jonathan-A-White/voice-kit#12a99323291fa669af69db7ef2c2c8fbc8ed85db": true
+    "github:Jonathan-A-White/voice-kit#eb2239cef5d73da0d777de0f39d7195e5deb5b45": true
   }
 }
