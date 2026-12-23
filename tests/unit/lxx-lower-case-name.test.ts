@@ -56,7 +56,19 @@ describe('a lower-case word Swete prints for a name in another shape than -ία�
     expect(read('ὢ')).toEqual([]);
   });
 
-  it('offers nothing for a name Swete never writes with a capital (φαλδὰς, Gen.22:22#9)', () => {
-    expect(listed('φαλδὰς', () => false)).toEqual([]);
+  it('offers nothing for a Greek word of no name\'s shape that Swete never writes with a capital (αἰγίας, ἔλαιον)', () => {
+    expect(listed('αἰγίας', () => false)).toEqual([]);
+    expect(listed('ἔλαιον', () => false)).toEqual([]);
+  });
+});
+
+// A name Swete never writes with a capital (story mw-u2w5klk.959, a fold of .940): Gen.22:22#9 φαλδὰς has no capital spelling anywhere in the file (capitalForm is false), so no rule read it and its choices row stayed a guess.
+describe('a lower-case name Swete never capitalises (mw-u2w5klk.959)', () => {
+  const none = (): boolean => false;
+
+  it('reads φαλδὰς as the name Φαλδάς when capitalForm is false', () => {
+    const got = listed('φαλδὰς', none);
+    expect(got).toEqual(expect.arrayContaining([nfc('Φαλδάς N-NSM'), nfc('Φαλδάς N-ASM')]));
+    expect(got.every((r) => r.startsWith('Φ'))).toBe(true);
   });
 });

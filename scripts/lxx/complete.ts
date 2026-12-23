@@ -2681,11 +2681,23 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
 const lowerCaseName = (form: string, context: CompleteContext): Array<{ lemma: string; morph: string }> => {
   const [first, ...rest] = [...form.normalize('NFC')];
   const capital = (first.toUpperCase() + rest.join('')).normalize('NFC');
-  if (!isCapital(capital) || isCapital(form) || !context.capitalForm?.(capital)) return [];
+  if (!isCapital(capital) || isCapital(form)) return [];
+  if (!context.capitalForm?.(capital)) return neverCapitalisedName(capital);
   if (iasNameForm(capital)) return formNameReadings(capital);
   const gentilic = gentilicReadings(capital);
   if (gentilic.length > 0) return gentilic;
   return LAST_SYLLABLE_ACCENTED.test(capital.normalize('NFD')) || NOT_GREEK_ENDING.test(bareOf(capital)) ? hebrewNameReadings(capital) : [];
+};
+/**
+ * A name Swete never writes with a capital (story mw-u2w5klk.959, a fold of .940: Gen.22:22#9 φαλδὰς, Gen.22:24 χαβραθὰ): the word has no candidate and no capital spelling in the file to go by, so only the Hebrew stress says a name:
+ * the accent (an acute, or the grave it becomes mid-clause) on the last syllable and an ending the name rules read, a Hebrew name's (`hebrewNameReadings`) or the nominative in -ας (φαλδάς, as a Greek name in -ς is read by
+ * `formNameReadings`). Not a circumflex's -ῆς, -οῦς (a Greek name declines), and not a form of another shape: αἰγίας, ἔλαιον have the accent earlier or no name's ending. `capital` is the form with its first letter a capital, in NFC.
+ */
+const neverCapitalisedName = (capital: string): Array<{ lemma: string; morph: string }> => {
+  const d = capital.normalize('NFD');
+  if (!LAST_SYLLABLE_ACCENTED.test(d) || /\u0342/.test(d.slice(-3))) return [];
+  const hebrew = hebrewNameReadings(capital);
+  return hebrew.length > 0 || bareOf(capital).endsWith('ασ') ? formNameReadings(capital) : [];
 };
 /** A consonant no Greek word ends in (Greek ends in a vowel, ν, ρ, ς, ξ or ψ; κ only in οὐκ and ἐκ): a name's ending that is not Greek's (Νάγεβ). Bare letters. */
 const NOT_GREEK_ENDING = /[βγδζθλμπτφχ]$/u;
