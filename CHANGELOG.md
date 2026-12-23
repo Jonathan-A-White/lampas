@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.711
+_2026-12-23_
+- Fixed: Tapping the English words in 2 Kings chapter 2 of the Septuagint now opens their Greek words.
+
 ## 0.7.709
 _2026-12-23_
 - Fixed: in 2 Chronicles chapters 1 to 11 of the Greek Old Testament, tapping an English word now opens its Greek word wherever the Greek has one.

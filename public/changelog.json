@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.711",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.349.422",
+    "kind": "fixed",
+    "text": "Tapping the English words in 2 Kings chapter 2 of the Septuagint now opens their Greek words."
+  },
+  {
     "version": "0.7.709",
     "date": "2026-12-23",
     "story": "mw-u2w5klk.349.175",
