@@ -9,7 +9,7 @@
       "model": 6,
       "leftovers": [
         ["1:7:eliu", "added-2ki"],
-        ["1:7:king", "added-2ki"],
+        ["1:7:king", "'the king as Eliu said' of 1:7: Swete's καὶ ἐλάλησεν πρὸς αὐτούς has no βασιλεύς, so this 'king' (the one the messengers returned to) is a name Brenton supplies for what the Greek leaves understood."],
         ["1:7:returned", "added-2ki"],
         ["1:7:said", "added-2ki"],
         ["1:7:said", "added-2ki"],
@@ -43,14 +43,14 @@
         ["4:14:giezi", "added-2ki"],
         ["4:16:next", "added-2ki"],
         ["4:16:year", "added-2ki"],
-        ["4:19:father", "added-2ki"],
+        ["4:19:father", "'and his father said' of 4:19: Swete's καὶ εἶπεν τῷ παιδαρίῳ has no πατήρ for its speaker (the πατέρα of 'to his father' is paired), so this second 'father' is a name Brenton supplies for the subject the Greek leaves understood."],
         ["4:20:carried", "added-2ki"],
         ["4:20:mother", "added-2ki"],
         ["4:24:account", "added-2ki"],
         ["4:24:carmel", "added-2ki"],
         ["4:24:come", "added-2ki"],
         ["4:24:go", "added-2ki"],
-        ["4:24:god", "added-2ki"],
+        ["4:24:god", "4:24: Swete's Greek ends at ἐὰν εἴπω σοι; 'and you shall proceed, and come to the man of God to mount Carmel' is Brenton's, and this 'God' has no θεός of this verse's Greek (the θεοῦ of 'the man of God' are in 4:25 and 4:27)."],
         ["4:24:man", "added-2ki"],
         ["4:24:mount", "added-2ki"],
         ["4:24:proceed", "added-2ki"],
@@ -98,7 +98,7 @@
         ["6:28:matter", "second-word-2ki"],
         ["6:28:woman", "second-word-2ki"],
         ["6:30:israel", "added-2ki"],
-        ["6:32:king", "added-2ki"]
+        ["6:32:king", "'the king sent a man' of 6:32: Swete's καὶ ἀπέστειλεν ἄνδρα πρὸ προσώπου αὐτοῦ has no βασιλεύς, so this 'king' is a name Brenton supplies for the subject the Greek leaves understood."]
       ]
     },
     "7": {
