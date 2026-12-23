@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.707",
+    "date": "2026-12-23",
+    "story": "mw-06ggew.30",
+    "kind": "fixed",
+    "text": "The microphone no longer stays open after you let go of the talk bar."
+  },
+  {
+    "version": "0.7.707",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.349.419",
+    "kind": "fixed",
+    "text": "in 2 Kings 5 and 6 of the Septuagint, three pieces of English now sit beside the Greek they translate, so tapping those words opens the right Greek word."
+  },
+  {
     "version": "0.7.704",
     "date": "2026-12-23",
     "story": "mw-u2w5klk.349.173",

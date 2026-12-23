@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.707
+_2026-12-23_
+- Fixed: The microphone no longer stays open after you let go of the talk bar.
+- Fixed: in 2 Kings 5 and 6 of the Septuagint, three pieces of English now sit beside the Greek they translate, so tapping those words opens the right Greek word.
+
 ## 0.7.704
 _2026-12-23_
 - Fixed: Tapping an English word in the Greek Old Testament's 2 Kings (chapters 1 and 3 to 7) now opens the Greek word it translates, in place of a neighbour's word or nothing.
