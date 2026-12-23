@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.709
+_2026-12-23_
+- Fixed: in 2 Chronicles chapters 1 to 11 of the Greek Old Testament, tapping an English word now opens its Greek word wherever the Greek has one.
+- Fixed: 2 Kings chapter 2 can now be read in the Greek Old Testament.
+
 ## 0.7.708
 _2026-12-23_
 - Fixed: Tapping an English word in the Greek Old Testament's 1 Chronicles (chapters 1 to 8) now opens the Greek word it translates, in place of a neighbour's word or nothing.

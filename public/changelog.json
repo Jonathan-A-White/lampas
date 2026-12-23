@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.709",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.349.175",
+    "kind": "fixed",
+    "text": "in 2 Chronicles chapters 1 to 11 of the Greek Old Testament, tapping an English word now opens its Greek word wherever the Greek has one."
+  },
+  {
+    "version": "0.7.709",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.349.420",
+    "kind": "fixed",
+    "text": "2 Kings chapter 2 can now be read in the Greek Old Testament."
+  },
+  {
     "version": "0.7.708",
     "date": "2026-12-23",
     "story": "mw-u2w5klk.349.174",
