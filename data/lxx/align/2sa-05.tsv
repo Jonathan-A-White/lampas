@@ -145,10 +145,8 @@ ref	run	text	g	mark	confidence
 2sa.5:25	3	commanded	4		0.80
 2sa.5:25	4	as far as	13		0.80
 2sa.5:25	5	of	-		0.80
-2sa.5:1	ok	we	19		0.80
 2sa.5:2	ok	feed	23		0.80
 2sa.5:2	ok	leader	32		0.80
-2sa.5:3	ok	them	13		0.80
 2sa.5:5	ok	months	4		0.80
 2sa.5:6	ok	for	23		0.80
 2sa.5:7	ok	hold	4		0.80

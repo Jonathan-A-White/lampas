@@ -200,11 +200,9 @@ ref	run	text	g	mark	confidence
 1sa.6:3	ok	means	17		0.80
 1sa.6:3	ok	plague;	21		0.80
 1sa.6:4	ok	plague	5		0.80
-1sa.6:4	ok	which	2		0.80
 1sa.6:4	ok	lords	13		0.80
 1sa.6:4	ok	Philistines,	15		0.80
 1sa.6:5	ok	mice	5		0.80
-1sa.6:6	ok	you⌃	6		0.80
 1sa.6:6	ok	that	1		0.80
 1sa.6:7	ok	calves;	13		0.80
 1sa.6:7	ok	calves	24		0.80
@@ -215,7 +213,6 @@ ref	run	text	g	mark	confidence
 1sa.6:12	ok	aside	18		0.80
 1sa.6:12	ok	lords	24		0.80
 1sa.6:12	ok	Philistines	26		0.80
-1sa.6:12	ok	went	27		0.80
 1sa.6:14	ok	Osee,	6		0.80
 1sa.6:16	ok	lords	3		0.80
 1sa.6:16	ok	Philistines	5		0.80

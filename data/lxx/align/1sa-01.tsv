@@ -247,7 +247,6 @@ ref	run	text	g	mark	confidence
 1sa.1:3	ok	year	7		0.80
 1sa.1:3	ok	Heli	24		0.80
 1sa.1:3	ok	Ophni	30		0.80
-1sa.1:5	ok	he	9		0.80
 1sa.1:5	ok	closed	21		0.80
 1sa.1:6	ok	of	25		0.80
 1sa.1:6	ok	dispirited	18		0.80
@@ -262,9 +261,7 @@ ref	run	text	g	mark	confidence
 1sa.1:12	ok	Heli	8		0.80
 1sa.1:12	ok	marked	11		0.80
 1sa.1:14	ok	presence	16		0.80
-1sa.1:17	ok	Go	6		0.80
 1sa.1:20	ok	it	15		0.80
-1sa.1:20	ok	him	25		0.80
 1sa.1:21	ok	Helkana	4		0.80
 1sa.1:22	ok	abide	25		0.80
 1sa.1:24	ok	loaves,	10		0.80

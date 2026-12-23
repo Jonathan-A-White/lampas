@@ -130,7 +130,7 @@ export async function shareBuild<T>(root: string, name: string, make: (dir: stri
   }
 }
 
-export type ShipKind = 'base' | 'model';
+export type ShipKind = 'base' | 'model' | 'runs';
 
 export interface SharedShip {
   /** the shipped directory: `<dir>/<book>/<n>.json`; read only */
@@ -155,7 +155,7 @@ const rootOfRun = (): string => {
 };
 
 /**
- * The BASE build (the whole Old Testament shipped with no model pass: `alignDir: ''`) or the MODEL build (the same, with it) of this run, on the run's real sources (lxxRealData). The first file to ask makes it
+ * The BASE build (the whole Old Testament shipped with no model pass: `alignDir: ''`), the MODEL build (the same, with it) or the RUNS build (the books with an `ok` row in data/lxx/align only, no model pass, and the chapters as the aligner leaves them before joinSupplied: `runsOnly`, the stage the suspect pairs are judged at; with `lexicon-grc-lxx.json` beside them) of this run, on the run's real sources (lxxRealData). The first file to ask makes it
  * and prints one line; the others wait for it. Use it only where the options are these two builds; any other keeps its own runShip.
  */
 export async function sharedShip(kind: ShipKind, root: string = rootOfRun()): Promise<SharedShip> {
@@ -166,7 +166,11 @@ export async function sharedShip(kind: ShipKind, root: string = rootOfRun()): Pr
     kind,
     async (dir) => {
       const log: string[] = [];
-      const shipped = await runShip(['--out', dir], { rawDir: real.rawDir, morpheusDir: real.morpheusDir, ...(kind === 'base' ? { alignDir: '' } : {}), log: (l) => log.push(l) });
+      // the RUNS build ships only the books that hold an `ok` row (the others have nothing for a test of those rows to read), which is under half the Old Testament's time
+      const { OLD_TESTAMENT } = await import('../../scripts/lxx/report');
+      const withOk = new Set(readdirSync(join('data', 'lxx', 'align')).filter((f) => /^[0-9a-z]+-\d+\.tsv$/.test(f) && /\tok\t/.test(readFileSync(join('data', 'lxx', 'align', f), 'utf8'))).map((f) => f.split('-')[0]));
+      const books = kind === 'runs' ? { books: OLD_TESTAMENT.filter(([code]) => withOk.has(code.toLowerCase())) } : {};
+      const shipped = await runShip(['--out', dir], { ...books, rawDir: real.rawDir, morpheusDir: real.morpheusDir, ...(kind === 'base' ? { alignDir: '' } : kind === 'runs' ? { alignDir: '', runsOnly: true } : {}), log: (l) => log.push(l) });
       return { shipped, log };
     },
     { made: (seconds) => process.stdout.write(`lxx shared ship: the ${kind.toUpperCase()} build was made once for this run, in ${Math.round(seconds)} s\n`) },

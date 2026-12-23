@@ -1,7 +1,7 @@
 // tests/unit/lxx-align-choose.test.ts — the model pass of `lxx:align` (scripts/lxx/align-choose.ts, story mw-u2w5klk.274.2; docs/lxx-align.md, 'The model pass'): a Builder session cuts the
 // English the aligner left in remainder chunks (y 'align?') into chunks pointing at Greek word positions, each with a confidence and y 'model'. Here: the session's file, the runner's
 // refusals (a pairing outside the verse's word positions above all), the splice into the verse's `e`, and the real Genesis 1 to 11 data (when the pinned sources are on the disk).
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -27,10 +27,12 @@ import {
   ALIGN_CHOOSE_USAGE,
   parseAlignChooseArgs,
   runAlignChoose,
+  staleOkRows,
 } from '../../scripts/lxx/align-choose';
 import { suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
 import { alignedDiffs, joined } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
+import { sharedShip } from '../support/lxx-shared-ship';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 // Whether the real data is used, and where it is, is decided once by the gate's global setup (tests/support/lxx-real-data.ts, mw-cv2w9um): it prints one line, and a skip says why.
@@ -671,5 +673,45 @@ describe('alignVerse without a model is as it was', () => {
   it('leaves y "align?" for the model pass', () => {
     const out = alignVerse(verseOf('Hail, and farewell.', [word('ἀμήν', 'amēn', 'ἀμήν', 'PRT')]), () => '').verse;
     expect(out.e[0].y).toBe('align?');
+  });
+});
+
+describe('an `ok` row answers a suspect pair the aligner makes (mw-u2w5klk.349.313)', () => {
+  const suspect = (g: number, text: string) => ({ ref: 'Ecc.11:3', verse: 3, g, text, kind: 'owner', why: 'w' }) as unknown as Parameters<typeof staleOkRows>[0][number];
+  const ok = (g: number, text: string, ref = 'Ecc.11:3') => ({ ref, run: OK_RUN, text, g: [g], mark: '' as const, confidence: 0.8 });
+
+  it('finds an ok row whose Greek word or English is no suspect pair, and none that is one', () => {
+    const suspects = [suspect(11, 'fall'), suspect(12, 'tree')];
+    expect(staleOkRows(suspects, [ok(11, 'fall'), ok(12, 'tree')])).toEqual([]);
+    expect(staleOkRows(suspects, [ok(11, 'fall'), ok(13, 'tree'), ok(12, 'trees'), ok(11, 'fall', 'Ecc.11:4')]).map((r) => [r.ref, r.g[0], r.text])).toEqual([['Ecc.11:3', 13, 'tree'], ['Ecc.11:3', 12, 'trees'], ['Ecc.11:4', 11, 'fall']]);
+  });
+
+  it('does not take a fix row for an ok row', () => {
+    expect(staleOkRows([], [{ ref: 'Ecc.11:3', run: FIX_RUN, text: 'tree', g: [12], mark: '', confidence: 0.8 }])).toEqual([]);
+  });
+
+  describe.skipIf(!haveSources)('the real files of data/lxx/align', () => {
+    it('hold no ok row whose suspect pair the aligner no longer makes: every ok row of every file names a pair of the aligner as it leaves the chapter (runsOnly)', async () => {
+      const runs = await sharedShip('runs');
+      const lexicon = JSON.parse(readFileSync(join(runs.dir, 'lexicon-grc-lxx.json'), 'utf8')) as Lexicon;
+      const found: string[] = [];
+      let checked = 0;
+      for (const file of readdirSync(join('data', 'lxx', 'align')).filter((f) => /^[0-9a-z]+-\d+\.tsv$/.test(f)).sort()) {
+        const [, book, n] = /^([0-9a-z]+)-(\d+)\.tsv$/.exec(file)!;
+        const path = join('data', 'lxx', 'align', file);
+        const oks = readModelRows(readFileSync(path, 'utf8'), path).filter((r) => r.run === OK_RUN);
+        if (oks.length === 0) continue;
+        const chapterFile = join(runs.dir, book, `${Number(n)}.json`);
+        if (!existsSync(chapterFile)) {
+          found.push(`${file}: the chapter is not shipped, so its ${oks.length} ok rows answer nothing`);
+          continue;
+        }
+        const chapter = JSON.parse(readFileSync(chapterFile, 'utf8')) as Chapter;
+        checked += oks.length;
+        for (const r of staleOkRows(suspectPairs(chapter, lexicon), oks)) found.push(`${file}: ${r.ref} '${r.text}' @${r.g.join(',')}: no suspect pair of the aligner; delete the row (after reading that its word is paired rightly) or mend the pair with a fix row`);
+      }
+      expect(checked, 'the ok rows read').toBeGreaterThan(1000);
+      expect(found).toEqual([]);
+    }, 10 * HOOK_TIMEOUT_MS);
   });
 });

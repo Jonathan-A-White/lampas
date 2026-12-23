@@ -243,8 +243,6 @@ ref	run	text	g	mark	confidence
 2sa.7:29	7	with	-		0.80
 2sa.7:29	8	blessing so as	-		0.80
 2sa.7:29	9	continue for ever.	-		0.80
-2sa.7:3	ok	and	14		0.80
-2sa.7:5	ok	Go,	0		0.80
 2sa.7:6	ok	lived	2		0.80
 2sa.7:6	ok	walking	20		0.80
 2sa.7:7	ok	any	11		0.80
@@ -263,15 +261,6 @@ ref	run	text	g	mark	confidence
 2sa.7:23	ok	make	21		0.80
 2sa.7:23	ok	mightily	26		0.80
 2sa.7:23	ok	and	43		0.80
-2sa.7:25	ok	Almighty	20		0.80
-2sa.7:25	ok	Israel,	23		0.80
-2sa.7:25	ok	which	5		0.80
-2sa.7:25	ok	spoken	6		0.80
-2sa.7:25	ok	concerning	7		0.80
-2sa.7:25	ok	your	10		0.80
-2sa.7:25	ok	and	11		0.80
-2sa.7:25	ok	his	14		0.80
-2sa.7:25	ok	house:	13		0.80
 2sa.7:26	ok	ever.	5		0.80
 2sa.7:29	ok	ever	14		0.80
 2sa.7:1	fix	it came to pass	1		0.80

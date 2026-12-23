@@ -438,6 +438,14 @@ export function answerOf(suspect: Suspect, rows: readonly ModelRow[]): 'ok' | 'f
 }
 
 /**
+ * The `ok` rows of a chapter's file that answer nothing (mw-u2w5klk.349.313): each names a Greek word and an English that are no suspect pair of the aligner now (the aligner moved on, or the pair was mended by a
+ * fix row). checkSuspectAnswers drops such a row when --from writes the file again; one left in a file that was never written again stays, which this finds.
+ */
+export function staleOkRows(suspects: readonly Suspect[], rows: readonly ModelRow[]): ModelRow[] {
+  return rows.filter((r) => r.run === OK_RUN && !suspects.some((x) => sameRef(x.ref, r.ref) && r.g.includes(x.g) && words(r.text) === words(x.text)));
+}
+
+/**
  * A session's `ok` and `fix` lines held against the chapter's suspect pairs (mw-u2w5klk.349.74). The rows to write after the runs are: the `ok` rows,
  * the fix rows the file already holds (kept, but for one a session fix line of the same English replaces), then the session's fix lines; before them an `ok` row for each suspect pair an `ok` line names (and those the file already holds that are still suspect), in the chapter's order. Refused, naming each: an `ok`
  * for a Greek word that has no suspect pair in that verse, a fix that does not apply (applyFixes finds it stale), and every suspect pair of the chapter that no row answers.

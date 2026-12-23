@@ -224,7 +224,6 @@ ref	run	text	g	mark	confidence
 2sa.1:10	ok	bracelet	27		0.80
 2sa.1:12	ok	lamented,	1		0.80
 2sa.1:13	ok	tidings	6		0.80
-2sa.1:13	ok	I	17		0.80
 2sa.1:14	ok	afraid	6		0.80
 2sa.1:14	ok	lift	7		0.80
 2sa.1:15	ok	Go	9		0.80
@@ -232,9 +231,7 @@ ref	run	text	g	mark	confidence
 2sa.1:16	ok	testified	16		0.80
 2sa.1:20	ok	streets	9		0.80
 2sa.1:20	ok	Philistines	15		0.80
-2sa.1:21	ok	no	8		0.80
 2sa.1:22	ok	slain,	2		0.80
-2sa.1:22	ok	not	8		0.80
 2sa.1:23	ok	beloved	4		0.80
 2sa.1:1	fix	it came to pass	1		0.80
 2sa.1:1	fix	David abode	13,14		0.80
