@@ -11,6 +11,8 @@ src/data/repositories/stops.ts # History's stops (mw-fi2wq9i.1), the ONLY file t
 src/history/journey.ts # the rules of History, pure and generic in its place type, imports nothing: jump, turn (page turn or voice running on), stay (time on the visit), headed, land (a stop by id, the phone's Back),
 #   back, forward, behind, onward, tap, firstOfSitting, endOfBranch, resume (a tab opening on the kept stops), within (a window of time), changedStops (what to write); 'here' and the sitting are the tab's
 #   (Journey.here/first/seen), 30 minutes away (AWAY_MS) ends a sitting. The caller gives ids and times. Design: the vault's plans/lampas-history-2026-12-23/design.md
+src/history/Shelf.tsx # the Shelf, a brick that nothing opens yet (mw-fi2wq9i.16; mw-fi2wq9i.7 wires it): given books {code, name, length, time} in order, edge names and a height, it calls back with the book touched
+src/history/shelfTime.ts # pure sums over History's stops: timeByBook, timeByChapter, chapterVisits (newest first), shelfBooks (the books with their times, others at the end)
 src/data/books.ts    # the 27 books (code, name) in canonical order (the canon's 'grc' books), bookOf, titleOf; tests/unit/books.test.ts holds it equal to public/data/index.json's 27
 src/data/canon.ts    # CANON: the 66 books Genesis to Revelation (code, name, chapters, lang 'grc'|'hbo', Logos abbreviation); tests/unit/books.test.ts holds it equal to public/data/index.json
 src/data/bookIndex.ts # index.json in the bundle: CANON_INDEX (66) and BOOK_INDEX (the 27 read in Greek, what every reader still uses)
