@@ -1,6 +1,6 @@
 // tests/unit/lxx-align-choose-2ki.test.ts — the model pass over 2 Kings (story mw-u2w5klk.349.173, a batch of the pairing epic mw-u2w5klk.349; the Governor's report of 2026-11-10: 'I tap removed and get this').
-// A Builder's session cut every remainder of 2 Kings 1 and 3 to 7, the first 1,321 runs of the book's shipped chapters (data/lxx/align/2ki-01.tsv, 2ki-03.tsv to 2ki-07.tsv; chapter 2 was not shipped then: ἀφφώ, 2Ki.2:14#20, had a parsing
-// Lampas could not put in words; it ships since mw-u2w5klk.349.420 and has its own pass to come) and paired each piece to the Swete Greek words no chunk had. The generic checks of every book (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under
+// A Builder's session cut every remainder of 2 Kings 1 and 3 to 7, 1,321 runs of the book's shipped chapters (data/lxx/align/2ki-01.tsv, 2ki-03.tsv to 2ki-07.tsv; chapter 2 was not shipped then: ἀφφώ, 2Ki.2:14#20, had a parsing
+// Lampas could not put in words; it ships since mw-u2w5klk.349.420, and its pass, 186 runs, is data/lxx/align/2ki-02.tsv of story mw-u2w5klk.349.422) and paired each piece to the Swete Greek words no chunk had. The generic checks of every book (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under
 // docs/lxx-align) are in tests/unit/lxx-align-choose.test.ts; here what the pass promised for 2 Kings: it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word;
 // and no English content word of those chapters sits where a tap opens the Verse view but those the sidecar names. 2 Kings 8 to 25 are not in the pass yet: their remainders are still the aligner's.
 // When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
@@ -20,8 +20,8 @@ const MODELLED = alignFileChapters('2ki');
 const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 
 describe('the model pass files of 2 Kings', () => {
-  it('has one file a chapter, the chapters of the pass (1 and 3 to 7), each with a row for a run and every row a model chunk', () => {
-    expect(MODELLED).toEqual([1, 3, 4, 5, 6, 7]);
+  it('has one file a chapter, the chapters of the passes (1 to 7), each with a row for a run and every row a model chunk', () => {
+    expect(MODELLED).toEqual([1, 2, 3, 4, 5, 6, 7]);
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('2ki', n)), 'utf8'));
       expect(rows.length, `2Ki ${n}`).toBeGreaterThan(0);
@@ -184,5 +184,16 @@ describe.skipIf(!real.run)('2 Kings with the model pass', () => {
   it('gives "Come down quickly." of 1:11 its Ταχέως and κατάβηθι, and "chronicles" of 1:18 its λόγων and ἡμερῶν', () => {
     expect(greek(1, 11, /^Come down quickly/)).toEqual(['Ταχέως', 'κατάβηθι.']);
     expect(greek(1, 18, /^chronicles/)).toEqual(['λόγων', 'ἡμερῶν']);
+  });
+
+  it('gives 2:2 "I pray you;" its δὴ, "your" its σου and "so" its καὶ (the aligner had crossed the three, mw-u2w5klk.349.422)', () => {
+    expect(greek(2, 2, /^I pray you/)).toEqual(['δὴ']);
+    expect(greek(2, 2, /^your$/)).toEqual(['σου,']);
+    expect(greek(2, 2, /^so$/)).toEqual(['καὶ']);
+  });
+
+  it('gives "returned thence" of 2:25 its ἐκεῖθεν and ἐπέστρεψεν, and "of them." of 2:24 its ἀπ᾽ αὐτῶν', () => {
+    expect(greek(2, 25, /^returned thence/)).toEqual(['ἐκεῖθεν', 'ἐπέστρεψεν']);
+    expect(greek(2, 24, /^of them\./)).toEqual(['ἀπ᾽', 'αὐτῶν']);
   });
 });
