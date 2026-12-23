@@ -198,7 +198,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.2:14#12	T-ASN	ὁ		0.80	
 2Ki.2:14#13	N-ASN	ὕδωρ, ὕδατος		0.80	
 2Ki.2:14#19	N-GSM	Ἡλίας		0.80	
-2Ki.2:14#20	INJ-HEB	ἀφφώ	unsure	0.50	model: unsure
+2Ki.2:14#20	INJ	ἀφφώ	unsure	0.50	model: unsure
 2Ki.2:14#23	T-APN	ὁ		0.80	
 2Ki.2:14#24	N-APN	ὕδωρ, ὕδατος		0.80	
 2Ki.2:14#26	V-2API-3P	διαρρήγνυμι		0.80	
