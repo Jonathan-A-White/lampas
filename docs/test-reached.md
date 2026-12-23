@@ -9,7 +9,7 @@ Every changed file of a branch: `npm run test:reached -- $(git diff --name-only 
 2. the test files you name, and the reached ones that turned a landing red before (`scripts/tests/failed-before.txt`).
 3. the rest of the reached ones.
 
-A test is reached when it loads a module that imports a changed file (a type-only import does not count), or one that names the file, or a folder it is in, in a string. A path worked out from data is not seen. A changed file no test reaches is printed as `no test reaches: ...`.
+A test is reached when it loads a module that imports a changed file (a type-only import does not count), or one that names the file, or a folder it is in, in a string. A path worked out from data is not seen, and a folder only hashed to name a cache is left out (`notARead`). A changed file no test reaches is printed as `no test reaches: ...`.
 
 **When it runs everything**, and prints why: `vitest.config.ts`, `vite.config.ts`, `tests/setup.ts`, `tests/global-setup.ts`, a `tsconfig*.json`, or a dependency in `package.json` or the lockfile changed (a new version number alone does not count).
 

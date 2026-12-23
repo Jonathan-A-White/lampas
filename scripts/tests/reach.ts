@@ -202,6 +202,8 @@ export interface Ask {
   isScript?: (path: string) => boolean;
   /** the changed files only a module that names the file itself reads, not one that names its folder: a file every landing writes */
   byNameOnly?: (path: string) => boolean;
+  /** a path a module names but whose contents change nothing it does: a folder it only hashes, to name a cache */
+  notARead?: (module: string, named: string) => boolean;
   /** kept from one ask to the next, so a module with the same key is parsed once */
   parsed?: Map<string, Mentions>;
 }
@@ -213,7 +215,7 @@ export interface Reached {
   unreached: string[];
 }
 
-export function reach({ tree, resolve, changed, isTest, isCode = (path) => CODE.test(path), isScript = isCode, byNameOnly = () => false, parsed = new Map() }: Ask): Reached {
+export function reach({ tree, resolve, changed, isTest, isCode = (path) => CODE.test(path), isScript = isCode, byNameOnly = () => false, notARead = () => false, parsed = new Map() }: Ask): Reached {
   const here = new Set(tree.files);
   // a file the change took away is still what its importers ask for
   const known = new Set([...tree.files, ...changed]);
@@ -259,7 +261,7 @@ export function reach({ tree, resolve, changed, isTest, isCode = (path) => CODE.
     }
     const named = (value: string): void => {
       const clean = value.replace(/\/+$/, '');
-      if (!clean || clean === '.' || clean.startsWith('..')) return;
+      if (!clean || clean === '.' || clean.startsWith('..') || notARead(path, clean)) return;
       add(readers, clean, path);
       if (clean.includes('/') && has(clean) && isCode(clean) && isScript(clean)) edge(path, clean);
     };

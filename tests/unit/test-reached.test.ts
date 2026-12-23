@@ -127,6 +127,12 @@ describe('the tests a change can reach', () => {
     expect([...tests.keys()]).toEqual(['tests/unit/log.test.ts']);
   });
 
+  it('a folder a module only names, and is said not to read, reaches nothing through it', () => {
+    const { tests, unreached } = reach({ tree: folderTree(root), resolve: relativeImports(), changed: ['src/alone.ts'], isTest, notARead: (module, named) => module === 'tests/unit/guard.test.ts' && named === 'src' });
+    expect([...tests.keys()]).toEqual([]);
+    expect(unreached).toEqual(['src/alone.ts']);
+  });
+
   it('a changed test always runs, and each test says why', () => {
     const { tests } = reached('tests/unit/names.test.ts', 'src/a.ts', 'data/rows/x/1.tsv');
     expect(tests.get('tests/unit/names.test.ts')).toBe('changed');
@@ -186,6 +192,20 @@ describe('the stages', () => {
       ['tests/unit/typed.test.ts', 'tests/unit/lazy.test.ts'],
       ['tests/unit/guard.test.ts', 'tests/unit/imports.test.ts', 'tests/unit/mocked.test.ts', 'tests/unit/own-folder.test.ts'],
     ]);
+  });
+
+  it("leave out the Septuagint's shared build for a change it only hashes, and keep it for one it reads or imports", () => {
+    const texts: Record<string, string> = {
+      'tests/support/lxx-shared-ship.ts': "import '../../src/used';\nconst INPUTS = ['scripts', 'src', 'data/lxx'];\nreaddirSync(INPUTS[0]);\n",
+      'tests/unit/ship.test.ts': "import '../support/lxx-shared-ship';\n",
+      'src/used.ts': '',
+      'src/unused.ts': '',
+      'scripts/unused.ts': '',
+      'data/lxx/a.tsv': '',
+    };
+    const tree = { files: Object.keys(texts), read: (path: string) => texts[path] };
+    const ship = (file: string): boolean => stageFiles(picked({ tree, changed: [file] })).flat().includes('tests/unit/ship.test.ts');
+    expect(['src/unused.ts', 'scripts/unused.ts', 'src/used.ts', 'data/lxx/a.tsv'].map(ship)).toEqual([false, false, true, true]);
   });
 
   it('a test file given by name runs, whatever it reaches', () => {

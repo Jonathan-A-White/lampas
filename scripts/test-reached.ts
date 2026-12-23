@@ -20,6 +20,8 @@ const isCode = (path: string): boolean => /\.(tsx?|m?js|mts)$/.test(path) && !/^
 const isScript = (path: string): boolean => /^scripts\//.test(path) || !path.includes('/');
 /** What a landing writes with its version (mw), so a reader of all of public/ is not run for it. */
 const byNameOnly = (path: string): boolean => path === 'CHANGELOG.md' || path === 'public/changelog.json';
+/** The Septuagint's shared build hashes all of src/ and scripts/ to name its cache (BUILD_INPUTS); what it uses of them it imports, and that is followed. Without this every app change runs an hour of worker time. */
+const notARead = (module: string, named: string): boolean => module === 'tests/support/lxx-shared-ship.ts' && (named === 'src' || named === 'scripts');
 // vitest.config.ts's own alias
 const imports = relativeImports({ 'virtual:pwa-register': 'tests/support/pwa-register' });
 
@@ -91,7 +93,7 @@ export function pick({ tree, changed, named, smoke, failedBefore, buildFiles, te
   const whole = wholeSuiteReasons(changed, texts);
   // a version-only package.json is no change to any test
   const counted = changed.filter((file) => whole.length > 0 || !/^package(-lock)?\.json$/.test(file) || !versionOnly(file, texts));
-  const { tests, unreached } = reach({ tree, resolve: imports, changed: counted, isTest, isCode, isScript, byNameOnly, parsed });
+  const { tests, unreached } = reach({ tree, resolve: imports, changed: counted, isTest, isCode, isScript, byNameOnly, notARead, parsed });
   const reasons = new Map<string, string>(whole.length > 0 ? all.map((file) => [file, tests.get(file) ?? 'the whole suite'] as const) : tests);
   for (const file of named) if (there.has(file) && !tests.has(file)) reasons.set(file, 'given by name');
   const first = new Set([...named, ...changed].filter((file) => there.has(file)));
