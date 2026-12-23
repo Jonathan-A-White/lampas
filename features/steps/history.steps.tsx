@@ -1,4 +1,5 @@
-// features/steps/history.steps.tsx — runs features/history.feature (mw-fi2wq9i.2): the real App, its picker, chapter buttons, Verse view and Settings, and the stops the recorder writes.
+// features/steps/history.steps.tsx — runs features/history.feature (mw-fi2wq9i.2, mw-fi2wq9i.3): the real App, its picker, chapter buttons, cross-reference list, Verse view and Settings, read aloud over the
+// fake phone voice, and the stops the recorder writes.
 import '@testing-library/react/dont-cleanup-after-each';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -10,8 +11,12 @@ import { db, type HistoryStop } from '../../src/data/db';
 import { listStops } from '../../src/data/repositories/stops';
 import { clearBus } from '../../src/events/bus';
 import { resume } from '../../src/history/journey';
+import { historyWritesSettled } from '../../src/history/recorder';
 import { forgetTrail } from '../../src/nav/lastRoute';
 import { openedByTutor } from '../../src/nav/readerRequest';
+import { getReading, planOf, startReading, stopReading } from '../../src/speech/readAloud';
+import { loadChapter } from '../../src/data/chapter';
+import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
 import { navigate } from '../../tests/support/routes';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { seedHisWords } from '../../tests/support/his-words';
@@ -27,24 +32,36 @@ afterAll(async () => {
 });
 
 const user = userEvent.setup();
+let synth: FakeSynth;
+/** How far a step has moved the recorder's clock on. */
+let skew = 0;
 
 /** What was on screen at each write of a stop of John 1: the heading of the page, and how many verses it drew. */
 const writes: Array<{ title: string; verses: number }> = [];
 
-async function open(): Promise<void> {
+async function open(hash = '/', title = 'Romans 8', crossRefs = false): Promise<void> {
   cleanup();
+  stopReading();
   await sheetEntriesGone();
   clearBus();
   forgetTrail();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  // the chapter the app opens on is a stop after ten seconds: the clock of a scenario runs a hundred times slower, so a loaded host never crosses them
+  const real = Date.now;
+  const began = real();
+  let last = began;
+  skew = 0;
+  vi.spyOn(Date, 'now').mockImplementation(() => (last = Math.max(last + 1, began + skew + Math.floor((real() - began) / 100))));
   window.localStorage.clear();
   window.localStorage.setItem(DEVICE_KEY_STORAGE_KEY, '00'.repeat(31) + '02');
-  window.history.replaceState(null, '', '/');
+  window.history.replaceState(null, '', hash);
   stubChapterFetch();
+  synth = stubSpeech([ENGLISH_VOICE, GREEK_VOICE]);
   await db.open();
   await Promise.all([db.words.clear(), db.meta.clear(), db.settings.clear(), db.talks.clear(), db.grammarKnown.clear(), db.stops.clear()]);
   await seedHisWords();
+  if (crossRefs) await db.settings.put({ key: 'crossRefs', value: 'on' });
   writes.length = 0;
   const bulkPut = db.stops.bulkPut.bind(db.stops);
   vi.spyOn(db.stops, 'bulkPut').mockImplementation(((rows: HistoryStop[]) => {
@@ -52,7 +69,7 @@ async function open(): Promise<void> {
     return bulkPut(rows as Parameters<typeof bulkPut>[0]);
   }) as typeof db.stops.bulkPut);
   render(<App />);
-  await onChapter('Romans 8');
+  await onChapter(title);
 }
 
 async function onChapter(title: string): Promise<void> {
@@ -92,6 +109,51 @@ async function stops(): Promise<HistoryStop[]> {
   return (await listStops()).sort((a, b) => a.visits[0].start - b.visits[0].start);
 }
 
+/** The cross-reference letter of verse 10 that lists Hebrews 11:3 ('made through Him'), its chip, and the card's Open. */
+async function openCrossReference(): Promise<void> {
+  const verse = () => document.querySelector<HTMLElement>('[data-reader] [data-verse="10"]');
+  await waitFor(() => expect(verse()?.querySelector('[data-xref]')).toBeTruthy());
+  const letters = () => Array.from(verse()!.querySelectorAll<HTMLElement>('[data-xref]'));
+  let chip: HTMLElement | undefined;
+  for (const letter of letters()) {
+    await user.click(letter);
+    await waitFor(() => expect(document.querySelector('a[data-xref-chip]')).not.toBeNull());
+    chip = Array.from(document.querySelectorAll<HTMLElement>('a[data-xref-chip]')).find((c) => c.textContent?.replace(/\s+/g, ' ').includes('Heb') && c.textContent.includes('11:3'));
+    if (chip) break;
+  }
+  expect(chip, 'the chip of Hebrews 11:3').toBeDefined();
+  await user.click(chip!);
+  const card = await waitFor(() => {
+    const found = document.querySelector<HTMLElement>('[data-reference-card]');
+    expect(found).not.toBeNull();
+    return found!;
+  });
+  await user.click(Array.from(card.querySelectorAll('button')).find((b) => b.textContent?.replace(/\s+/g, ' ').trim() === 'Open ›')!);
+  await onChapter('Hebrews 11');
+}
+
+async function goToTyped(place: string): Promise<void> {
+  const picker = await openPicker();
+  await user.type(within(picker).getByRole('searchbox', { name: 'Search books' }), place);
+  await user.click(await within(picker).findByRole('button', { name: `Go to ${place}` }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  await sheetEntriesGone();
+}
+
+/** The voice starts at John 1's last verse, to go on to the end of the book, and runs into John 2. */
+async function readsOn(): Promise<void> {
+  const chapter = await loadChapter('jhn', 1);
+  const plan = planOf(chapter.verses, 'english', null);
+  act(() => startReading({ chapter: 1, plan, from: plan[plan.length - 1].n, continuous: true, book: 'jhn', span: 'book' }));
+  // time passes on the verse, then the voice finishes it and the Reader opens John 2
+  skew += 5000;
+  await act(async () => synth.finish());
+  await onChapter('John 2');
+  await waitFor(() => expect(getReading()).toMatchObject({ status: 'reading', crossing: null }));
+  skew += 5000;
+  act(() => stopReading());
+}
+
 const holds = (count: number) => waitFor(async () => expect(await stops()).toHaveLength(count));
 const nameOf = (stop: HistoryStop) => `${stop.place.book} ${stop.place.chapter}`;
 
@@ -99,7 +161,7 @@ const feature = await loadFeature('features/history.feature');
 
 describeFeature(feature, ({ Scenario }) => {
   Scenario("A place picked and one a talk link opens make two stops, and the phone's Back goes back along them", ({ Given, When, Then, And }) => {
-    Given('Lampas is opened on Romans 8', open);
+    Given('Lampas is opened on Romans 8', () => open());
     When('he chooses Genesis 1 in the chapter picker', chooseGenesis);
     And('a talk link takes him to John 1', talkLink);
     And('he goes back with the phone', async () => {
@@ -118,7 +180,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   Scenario("Closing a sheet, the Verse view or Settings with the phone's Back adds no stop", ({ Given, When, Then, And }) => {
-    Given('Lampas is opened on Romans 8', open);
+    Given('Lampas is opened on Romans 8', () => open());
     And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
     And('a talk link takes him to John 1', async () => {
       await talkLink();
@@ -153,7 +215,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   Scenario('Turning through three chapters is one stop with three visits', ({ Given, When, Then, And }) => {
-    Given('Lampas is opened on Romans 8', open);
+    Given('Lampas is opened on Romans 8', () => open());
     And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
     When('he turns to the next chapter twice', async () => {
       for (const next of ['Genesis 2', 'Genesis 3']) {
@@ -168,7 +230,7 @@ describeFeature(feature, ({ Scenario }) => {
   });
 
   Scenario('A stop carries the heading of its chapter, written after the chapter is drawn', ({ Given, When, Then, And }) => {
-    Given('Lampas is opened on Romans 8', open);
+    Given('Lampas is opened on Romans 8', () => open());
     When('a talk link takes him to John 1', talkLink);
     Then('History holds 1 stop', () => holds(1));
     And('its heading is "The Beginning"', async () => {
@@ -178,6 +240,45 @@ describeFeature(feature, ({ Scenario }) => {
       expect(writes.length).toBeGreaterThan(0);
       for (const written of writes) expect(written).toEqual({ title: expect.stringContaining('John 1'), verses: expect.any(Number) });
       for (const written of writes) expect(written.verses).toBeGreaterThan(0);
+    });
+  });
+
+  Scenario('A cross-reference records the verse it goes to and the verse he left from', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on John 1 with cross-references on', () => open('/#/?b=jhn&c=1&view=english&weave=off', 'John 1', true));
+    When('he opens Hebrews 11:3 from the cross-references of verse 10', openCrossReference);
+    Then('History holds 1 stop', () => holds(1));
+    And('it is Hebrews 11:3, reached by a reference from John 1:10', async () => {
+      await waitFor(async () => expect((await stops())[0]).toMatchObject({ place: { book: 'heb', chapter: 11, verse: 3 }, means: 'reference', from: { book: 'jhn', chapter: 1, verse: 10 } }));
+    });
+  });
+
+  Scenario("Go to a verse of the chapter on screen is a stop, and stays 'here' when the picker's sheet has closed", ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    When('he types Genesis 1:14 in the chapter picker and goes to it', () => goToTyped('Genesis 1:14'));
+    Then('History holds 2 stops', () => holds(2));
+    And('here is verse 14 of Genesis 1', async () => {
+      await historyWritesSettled();
+      const j = resume(await stops(), Date.now());
+      expect(j.stops.get(j.here!)!.place).toEqual({ book: 'gen', chapter: 1, verse: 14 });
+      expect(j.stops.get(j.here!)!.means).toBe('go-to');
+      expect((window.history.state as { historyStop?: string }).historyStop).toBe(j.here);
+      expect((await stops()).map((s) => s.visits.length)).toEqual([1, 1]);
+    });
+  });
+
+  Scenario('Read aloud that runs into the next chapter is one stop, marked listened', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('a talk link takes him to John 1', async () => {
+      await talkLink();
+      await holds(1);
+    });
+    When('the voice reads the last verse of John 1 on into John 2', readsOn);
+    Then('History holds 1 stop', () => holds(1));
+    And('its visits are of John 1 and 2, both listened', async () => {
+      await historyWritesSettled();
+      const [jhn] = await stops();
+      expect(jhn.visits.map((v) => `${v.chapter.book} ${v.chapter.chapter} ${v.listened}`)).toEqual(['jhn 1 true', 'jhn 2 true']);
     });
   });
 });

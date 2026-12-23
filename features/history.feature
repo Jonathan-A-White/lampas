@@ -34,3 +34,23 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     Then History holds 1 stop
     And its heading is "The Beginning"
     And nothing was written about John 1 before it was drawn
+
+  Scenario: A cross-reference records the verse it goes to and the verse he left from
+    Given Lampas is opened on John 1 with cross-references on
+    When he opens Hebrews 11:3 from the cross-references of verse 10
+    Then History holds 1 stop
+    And it is Hebrews 11:3, reached by a reference from John 1:10
+
+  Scenario: Go to a verse of the chapter on screen is a stop, and stays 'here' when the picker's sheet has closed
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    When he types Genesis 1:14 in the chapter picker and goes to it
+    Then History holds 2 stops
+    And here is verse 14 of Genesis 1
+
+  Scenario: Read aloud that runs into the next chapter is one stop, marked listened
+    Given Lampas is opened on Romans 8
+    And a talk link takes him to John 1
+    When the voice reads the last verse of John 1 on into John 2
+    Then History holds 1 stop
+    And its visits are of John 1 and 2, both listened

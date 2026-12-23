@@ -187,8 +187,9 @@ function followTo(book: string, chapter: number): boolean {
     return false;
   }
   if (!readerIsAt(book, chapter)) {
-    if (followed) replaceReader({ book, chapter });
-    else openReader({ book, chapter });
+    // the first move is his Play: a jump; the later ones are the voice running on
+    if (followed) replaceReader({ book, chapter }, { running: true });
+    else openReader({ book, chapter }, { means: 'reference' });
   }
   followed = { book, chapter };
   return true;

@@ -25,7 +25,7 @@ function goTo(ref: string, how: 'here' | 'push'): void {
   const at = refParts(ref);
   if (!at) return;
   if (how === 'here') moveVerse(at);
-  else openVerseAt(at);
+  else openVerseAt(at, { means: 'other' });
 }
 
 /**

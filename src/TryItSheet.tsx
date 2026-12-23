@@ -99,7 +99,7 @@ export function TryItSheet({ idea, passage, onClose }: { idea: GrammarIdea; pass
   };
   const readIt = (): void => {
     if (!tried) return;
-    leaveSheetsThen(() => openVerseAt({ book: tried.verse.code, chapter: tried.verse.chapter, verse: tried.verse.verse }));
+    leaveSheetsThen(() => openVerseAt({ book: tried.verse.code, chapter: tried.verse.chapter, verse: tried.verse.verse }, { means: 'other' }));
   };
 
   return (

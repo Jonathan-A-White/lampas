@@ -1,8 +1,9 @@
-// src/history/recorder.ts — History's recorder (mw-fi2wq9i.2): it follows the address and writes the stops of src/history/journey.ts to repositories/stops.ts. It decides by place and means, never by
-// whether the browser pushed or replaced: the chapter beside the one he was on is a page turned (another visit), any other chapter a jump (a new stop). Each Reader entry is given its stop's id
-// (in history.state.historyStop), so the phone's own Back and Forward move 'here' and add nothing; an entry with no id reached so is a new stop of means 'back'. The time he stays is counted while the app
-// is visible. A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
-// The ways in that change no address, read-aloud and the means of a jump are not followed yet.
+// src/history/recorder.ts — History's recorder (mw-fi2wq9i.2, mw-fi2wq9i.3): it follows the address and writes the stops of src/history/journey.ts to repositories/stops.ts. It decides by place and
+// means, never by whether the browser pushed or replaced. A way in that says its means (src/history/means.ts) is a jump, a new stop, unless he is there already; with none, the chapter beside the
+// one he was on is a page turned (another visit) and any other a jump; the voice running on is never a jump. Each Reader entry is given its stop's id (in history.state.historyStop), so the phone's
+// own Back and Forward move 'here' and add nothing; an entry with no id reached so is a new stop of means 'back'. The chapter the app opens on, when 'here' is not on it, is a stop once he has
+// stayed OPENING_MS. The time he stays is counted while the Reader is the screen shown and the app visible, or while read aloud sounds its chapter; a chapter heard while he is elsewhere is kept
+// as listened and 'here' does not move. A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
 import { loadChapter, type Chapter } from '../data/chapter';
 import { isClosedDatabase } from '../data/closedDatabase';
 import type { HistoryPlace, HistoryStop } from '../data/db';
@@ -12,13 +13,17 @@ import { getOpenChapter } from '../data/readerChapter';
 import { keepStops, listStops } from '../data/repositories/stops';
 import { linkOf } from '../nav/links';
 import { readerOf, routeOf, watchAddress } from '../nav/route';
+import { chapterHeard, subscribeReading } from '../speech/readAloud';
 import { setVisibleInterval } from '../ui/visibleInterval';
-import { changedStops, emptyJourney, headed, jump, land, resume, stay, turn, type Journey, type Means } from './journey';
+import { changedStops, current, emptyJourney, headed, heard, jump, land, resume, stay, turn, type Journey, type Means } from './journey';
+import { saidNow, watchJumpsInPlace, type Said } from './means';
 
 /** How often the time on screen is counted and kept, so an app the phone kills loses little of it. */
 const TICK_MS = 30_000;
 /** A shorter stretch than this is not counted: it would make a visit of the chapter he is already leaving, as when a link brings the app back to the front. */
 const LEAST_MS = 1000;
+/** How long he stays on the chapter the app opened on before it is a stop of its own (the Mayor's choice, cheap to change). */
+const OPENING_MS = 10_000;
 
 /** What the recorder reaches the world through; a test gives its own. */
 export interface RecorderSeams {
@@ -29,14 +34,19 @@ export interface RecorderSeams {
   load: (book: string, chapter: number) => Promise<Chapter>;
   /** resolves once what is on screen now has been painted */
   painted: () => Promise<void>;
+  /** the chapter read aloud is sounding now, and the way to hear it change */
+  heard: () => HistoryPlace | null;
+  watchHeard: (listener: () => void) => () => void;
 }
 
 const SEAMS: RecorderSeams = {
-  now: Date.now,
+  now: () => Date.now(),
   list: listStops,
   keep: keepStops,
   load: loadChapter,
   painted: () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0))),
+  heard: chapterHeard,
+  watchHeard: subscribeReading,
 };
 
 /** The address as it was when it changed. */
@@ -47,6 +57,28 @@ interface Move {
   returned: boolean;
   /** the stop that entry carries */
   stop?: string;
+  /** what the way in said about it */
+  said?: Said;
+  /** where a jump that changes no address went */
+  inPlace?: HistoryPlace;
+}
+
+/** The chapter the app opened on, not yet a stop: its id (on its entry from the first), and how long he has stayed. */
+interface Opening {
+  id: string;
+  place: HistoryPlace;
+  ms: number;
+  listened: boolean;
+}
+
+/** What the time since the last count is for. */
+interface Counting {
+  /** the chapter on screen, when his stay on it counts */
+  stay?: HistoryPlace;
+  /** that chapter is being read aloud */
+  listened?: boolean;
+  /** a chapter read aloud that is not the one on screen */
+  heard?: HistoryPlace;
 }
 
 /** The chapter the Reader shows at this address and the verse it names, or undefined for another screen, a link still being resolved and an address the Reader has yet to write its chapter in. */
@@ -60,6 +92,8 @@ function placeOf(hash: string): HistoryPlace | undefined {
 
 const chapterOf = ({ book, chapter }: HistoryPlace): HistoryPlace => ({ book, chapter });
 const same = (a: HistoryPlace | undefined, b: HistoryPlace): boolean => a?.book === b.book && a.chapter === b.chapter;
+const sameCounting = (a: Counting, b: Counting): boolean =>
+  a.listened === b.listened && (a.stay === b.stay || (!!b.stay && same(a.stay, b.stay))) && (a.heard === b.heard || (!!b.heard && same(a.heard, b.heard)));
 
 function isBeside(from: HistoryPlace, to: HistoryPlace): boolean {
   const { previous, next } = neighbours(from.book, from.chapter);
@@ -71,6 +105,9 @@ function entryStop(): string | undefined {
   const stop = (window.history.state as { historyStop?: unknown } | null)?.historyStop;
   return typeof stop === 'string' ? stop : undefined;
 }
+
+/** How many sheets' entries lie over the one he is on (src/ui/sheetBack.ts). */
+const sheetDepth = (): number => (window.history.state as { sheet?: number } | null)?.sheet ?? 0;
 
 /** Gives the entry he is on its stop, keeping the rest of its state and its address: the phone's Back to it then finds which stop it was. */
 function keepEntryStop(stop: string): void {
@@ -103,15 +140,24 @@ export async function historyWritesSettled(): Promise<void> {
 
 /** Starts recording; the returned stop unsubscribes, counts the time up to now and resolves when every stop is written. */
 export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => Promise<void> {
-  const { now, list, keep, load, painted } = { ...SEAMS, ...seams };
+  const { now, list, keep, load, painted, heard: sounding, watchHeard } = { ...SEAMS, ...seams };
+  const started = window.location.hash;
   // the chapter on screen; on opening, the one the address names or the one the Reader had open
-  let showing = chapterOf(placeOf(window.location.hash) ?? getOpenChapter());
+  let showing = chapterOf(placeOf(started) ?? getOpenChapter());
+  // the Reader's last address, for the verse he left from
+  let left = placeOf(started);
+  const openingAt = (place: HistoryPlace): Opening => ({ id: newId(), place, ms: 0, listened: false });
+  // 'link' while the link the app was opened by has yet to be resolved
+  let opening: Opening | 'link' | undefined = linkOf(started) ? 'link' : left && openingAt(left);
   let journey: Journey<HistoryPlace> | undefined;
   // the moves made while the store is being read
   const early: Move[] = [];
-  /** when the time not yet counted began; null while the app is hidden */
-  let mark: number | null = visible() ? now() : null;
+  /** when the time not yet counted began */
+  let mark = now();
+  let counting: Counting = {};
   let stopped = false;
+  /** a jump made under a sheet: the entry beneath still carries the stop he was on before it, and closing the sheet is no Back to it */
+  let beneath: { stop: string; hash: string; depth: number } | undefined;
 
   const dirty = new Set<string>();
   let onScreen: Promise<unknown> = Promise.resolve();
@@ -146,21 +192,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   };
 
   const hereStop = () => (journey?.here === undefined ? undefined : journey.stops.get(journey.here));
-  const hereChapter = () => hereStop()?.visits.at(-1)?.chapter;
-
-  /** Counts the time since the last count on the visit he is on, when the chapter on screen is its own (the one he opened the app on is no stop until he jumps). */
-  const count = (at: number): void => {
-    if (mark === null) return;
-    const ms = at - mark;
-    mark = at;
-    if (journey && ms >= LEAST_MS && same(hereChapter(), showing)) change(stay(journey, { id: newId(), ms, at }));
-  };
-
-  /** Gives the entry he is on the id of the stop it shows. */
-  const stamp = (hash: string): void => {
-    const here = hereStop();
-    if (here && window.location.hash === hash && same(hereChapter(), showing)) keepEntryStop(here.id);
-  };
+  const hereChapter = () => current(hereStop())?.chapter;
 
   /** Waits for the chapter's paint, giving `stop` (one just made) its heading on the way. */
   const paintOf = async (place: HistoryPlace, stop: string | undefined): Promise<void> => {
@@ -175,27 +207,125 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     await painted();
   };
 
-  const follow = ({ hash, at, returned, stop }: Move): void => {
-    const place = placeOf(hash);
-    if (!journey || !place) return;
+  /** Holds the next write back until `place` is drawn. */
+  const paint = (place: HistoryPlace, stop: string | undefined): void => {
+    onScreen = Promise.all([onScreen, paintOf(place, stop).catch(keepFailure)]);
+  };
+
+  /** What counts from this moment. */
+  const taken = (): Counting => {
+    const hash = window.location.hash;
+    const reader = routeOf(hash) === 'home' && !linkOf(hash);
+    const voice = sounding();
+    const listened = reader && voice !== null && same(voice, showing);
+    return {
+      ...(reader && (visible() || listened) && { stay: showing, listened }),
+      ...(voice !== null && !listened && { heard: voice }),
+    };
+  };
+
+  /** Adds `ms` of staying on the chapter on screen: to the visit he is on when it is of that chapter, else to the chapter the app opened on, which may now be a stop. */
+  const stayed = (chapter: HistoryPlace, ms: number, at: number, listened: boolean): void => {
+    if (!journey) return;
+    if (typeof opening === 'object' && same(opening.place, chapter)) {
+      opening.ms += ms;
+      opening.listened ||= listened;
+      if (opening.ms < OPENING_MS) return;
+      const { id, place, ms: total } = opening;
+      listened = opening.listened;
+      opening = undefined;
+      change(jump(journey, { id, place, chapter: chapterOf(place), means: 'other', at: at - total, listened }));
+      change(stay(journey, { id: newId(), ms: total, at, listened }));
+      paint(place, id);
+    } else if (same(hereChapter(), chapter)) change(stay(journey, { id: newId(), ms, at, listened }));
+  };
+
+  /** Counts the time since the last count, for what counted through it. */
+  const count = (at: number): void => {
+    const ms = at - mark;
+    mark = at;
+    if (!journey || ms < LEAST_MS) return;
+    if (counting.stay) stayed(counting.stay, ms, at, counting.listened === true);
+    if (counting.heard) change(heard(journey, { id: newId(), chapter: counting.heard, ms, at, same }));
+  };
+
+  const retake = (): void => {
+    counting = taken();
+  };
+
+  /** Gives the entry he is on the id of the stop it shows. */
+  const stamp = (hash: string): void => {
+    if (window.location.hash !== hash) return;
+    const here = hereStop();
+    if (typeof opening === 'object') {
+      if (same(opening.place, showing)) keepEntryStop(opening.id);
+    } else if (here && same(hereChapter(), showing)) keepEntryStop(here.id);
+  };
+
+  /** The chapter the app opened on is nothing to keep apart when 'here' is on it already (and no other verse of it is named). */
+  const unlessHere = (next: Opening): Opening | undefined => {
+    const named = next.place.verse;
+    return same(hereChapter(), next.place) && (named === undefined || named === hereStop()?.place.verse) ? undefined : next;
+  };
+
+  /** A jump as a way in says it: a new stop, unless he is there already. */
+  const jumpTo = (place: HistoryPlace, means: Means, at: number, from: HistoryPlace | undefined): void => {
+    if (!journey) return;
+    const here = hereStop();
+    if (here && same(hereChapter(), place) && (place.verse === undefined || place.verse === here.place.verse)) return;
+    opening = undefined;
+    change(jump(journey, { id: newId(), place, chapter: chapterOf(place), means, at, ...(from && { from }) }));
+  };
+
+  const follow = ({ hash, at, returned, stop, said, inPlace }: Move): void => {
+    if (!journey) return;
     count(at);
+    const address = inPlace ?? placeOf(hash);
+    if (!address) {
+      // another screen: what was counted up to here is kept
+      retake();
+      return writeLater();
+    }
+    const place = said?.verse !== undefined && address.verse === undefined ? { ...address, verse: said.verse } : address;
+    const before = journey;
     const from = showing;
     showing = chapterOf(place);
-    const before = journey;
     const moved = !same(from, showing);
-    const kept = returned && stop !== undefined && journey.stops.has(stop) ? stop : undefined;
+    const cameFrom = said?.from ?? (left?.verse !== undefined ? left : undefined);
+    left = place;
+    if (opening === 'link') {
+      opening = unlessHere(openingAt(place));
+      stamp(hash);
+      paint(place, undefined);
+      return retake();
+    }
+    // the chapter the app opened on, left before it was a stop, is none
+    if (opening && !same(opening.place, showing)) opening = undefined;
+    const closed = returned && beneath !== undefined && stop === beneath.stop && hash === beneath.hash && sheetDepth() < beneath.depth;
+    if (returned) beneath = undefined;
+    const kept = returned && !closed && stop !== undefined && journey.stops.has(stop) ? stop : undefined;
     if (kept !== undefined) {
+      opening = undefined;
       if (kept !== journey.here) change(land(journey, kept, at, showing));
       else if (!same(hereChapter(), showing)) change(turn(journey, { id: newId(), chapter: showing, at }));
-    } else if (moved && !same(hereChapter(), showing)) {
-      const turned = !returned && same(hereChapter(), from) && isBeside(from, showing);
-      const means: Means = returned ? 'back' : 'other';
-      change(turned ? turn(journey, { id: newId(), chapter: showing, at }) : jump(journey, { id: newId(), place, chapter: showing, means, at }));
+    } else if (said?.means && !returned) {
+      jumpTo(place, said.means, at, cameFrom);
+    } else if (!opening && moved && !same(hereChapter(), showing)) {
+      const turned = !returned && (said?.running === true || (same(hereChapter(), from) && isBeside(from, showing)));
+      if (turned) change(turn(journey, { id: newId(), chapter: showing, at }));
+      else change(jump(journey, { id: newId(), place, chapter: showing, means: returned ? 'back' : 'other', at, ...(cameFrom && { from: cameFrom }) }));
     }
-    stamp(hash);
     const made = journey.here !== undefined && !before.stops.has(journey.here) ? journey.here : undefined;
-    if (moved || made !== undefined) onScreen = paintOf(place, made).catch(keepFailure);
+    if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, hash, depth: sheetDepth() };
+    stamp(hash);
+    if (moved || made !== undefined) paint(place, made);
+    retake();
     writeLater();
+  };
+
+  const take = (move: Move): void => {
+    if (journey) follow(move);
+    else early.push(move);
   };
 
   const moveNow = (event?: Event): void => {
@@ -203,30 +333,48 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     const stop = entryStop();
     // an entry he has been on is numbered (src/nav/lastRoute.ts) or carries its stop; a new one reached by a fragment has neither
     const returned = event?.type === 'popstate' && (typeof state?.i === 'number' || stop !== undefined);
-    const move: Move = { hash: window.location.hash, at: now(), returned, ...(stop !== undefined && { stop }) };
-    if (journey) follow(move);
-    else early.push(move);
+    const said = saidNow();
+    take({ hash: window.location.hash, at: now(), returned, ...(stop !== undefined && { stop }), ...(said && { said }) });
+  };
+  const jumpedHere = (place: HistoryPlace, said: Said): void => take({ hash: window.location.hash, at: now(), returned: false, said, inPlace: place });
+
+  const soundingChanged = (): void => {
+    const at = now();
+    // a verse going by changes nothing: what has been counted is kept now and then all the same, for the app may be hidden, with no tick
+    if (sameCounting(counting, taken()) && at - mark < TICK_MS) return;
+    count(at);
+    retake();
+    writeLater();
   };
 
   const leave = (): void => {
     count(now());
-    mark = null;
+    counting = {};
     // the page may not be seen again: nothing is waited for
     write();
   };
   const arrive = (): void => {
-    if (visible()) mark ??= now();
+    count(now());
+    retake();
   };
-  const onVisibility = (): void => (visible() ? arrive() : leave());
+  const onVisibility = (): void => {
+    arrive();
+    // hidden, nothing is painted and the app may not be seen again
+    if (visible()) writeLater();
+    else write();
+  };
 
   const unwatch = watchAddress(moveNow);
+  const unwatchPlace = watchJumpsInPlace(jumpedHere);
+  const unwatchHeard = watchHeard(soundingChanged);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', leave);
   window.addEventListener('pageshow', arrive);
   const untick = setVisibleInterval(() => {
-    count(now());
+    arrive();
     writeLater();
   }, TICK_MS);
+  retake();
 
   const loaded = list()
     .catch((error: unknown) => {
@@ -237,8 +385,10 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       // a store that cannot be read is left alone: nothing is recorded over it
       if (stops === null) return;
       journey = stops.length > 0 ? resume(stops, now()) : emptyJourney<HistoryPlace>();
+      if (typeof opening === 'object') opening = unlessHere(opening);
       stamp(window.location.hash);
       for (const move of early.splice(0)) follow(move);
+      retake();
     });
 
   const settled = async (): Promise<void> => {
@@ -253,6 +403,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     if (!stopped) {
       stopped = true;
       unwatch();
+      unwatchPlace();
+      unwatchHeard();
       untick();
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', leave);
@@ -260,7 +412,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     }
     return loaded.then(async () => {
       count(at);
-      mark = null;
+      counting = {};
       write();
       await writes;
       recorders.delete(settled);

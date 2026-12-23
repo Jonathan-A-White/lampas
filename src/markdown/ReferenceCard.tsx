@@ -441,8 +441,11 @@ export function ReferenceLink({ written, onLeave, replacing, listed, old, found,
             if (!held) return;
             onLeave?.();
             setOpen(false);
-            if (replacing) afterSheetEntryGone(() => openAtVerse(held.book, held.chapter, held.first, true));
-            else openAtVerse(held.book, held.chapter, held.first);
+            // History: a reference, from the verse whose cross-reference this is; a whole chapter's card names no verse (src/history/means.ts)
+            const left = from ? cardOf(from.verse, true)?.held : undefined;
+            const said = { means: 'reference' as const, ...(left && { from: { book: left.book, chapter: left.chapter, verse: left.first } }), ...(card.through !== undefined && { verse: undefined }) };
+            if (replacing) afterSheetEntryGone(() => openAtVerse(held.book, held.chapter, held.first, true, said));
+            else openAtVerse(held.book, held.chapter, held.first, false, said);
           })}
           onSettings={offRun(() => {
             onLeave?.();

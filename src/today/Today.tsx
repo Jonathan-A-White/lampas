@@ -234,7 +234,7 @@ function PlanPiece({ ticks, date }: { ticks: Ticks; date: string }) {
         </div>
         <div className="flex flex-wrap gap-2 px-2 pb-1 pt-2">
           {inLampas ? (
-            <button type="button" onClick={() => { opened(); openReader({ book: next.code, chapter: next.chapter }); }} className={ACTION}>
+            <button type="button" onClick={() => { opened(); openReader({ book: next.code, chapter: next.chapter }, { means: 'plan' }); }} className={ACTION}>
               Read
             </button>
           ) : null}
@@ -294,7 +294,7 @@ function PsalmsPiece({ ticks, today }: { ticks: Ticks; today: Date }) {
           if (heldInLampas(reading)) {
             return (
               <Piece key={id} id={id} label={name} ticks={ticks}>
-                <button type="button" onClick={() => { void markOpened(ticks.date, id); openReader({ book: reading.code, chapter: reading.chapter }); }} aria-label={`${name}, opens in the Reader`} className={LINK}>
+                <button type="button" onClick={() => { void markOpened(ticks.date, id); openReader({ book: reading.code, chapter: reading.chapter }, { means: 'plan' }); }} aria-label={`${name}, opens in the Reader`} className={LINK}>
                   <span className="text-lg font-medium text-accent">{name}</span>
                 </button>
               </Piece>

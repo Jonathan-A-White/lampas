@@ -87,7 +87,7 @@ function VerseStep({ reference, letters, at }: { reference: string; letters: rea
     // Read it aloud is the reading check, sent to the mill: with a licence only (src/verse/action.ts); without one he hears the verse
     setVerseAction(ai ? 'read' : 'listen');
     await setReaderView('greek');
-    openVerseAt({ book: place.book, chapter: place.chapter, verse: place.verse, view: 'greek' });
+    openVerseAt({ book: place.book, chapter: place.chapter, verse: place.verse, view: 'greek' }, { means: 'other' });
   };
   return (
     <div className="mt-3 space-y-3">

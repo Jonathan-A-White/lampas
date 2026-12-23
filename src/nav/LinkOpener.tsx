@@ -26,8 +26,8 @@ async function open(link: Link, hash: string, current: () => boolean): Promise<v
     // a verse or a range ('Heb 7:1-3') opens the normal Reader on the chapter (mw-5r3p30.1025): not the Verse view, nothing selected, the verse (a range's first) brought to the top with
     // the section heading above it (src/reader/useBringVerse.ts), as far as the text allows: the chapter's last verses stand where the box ends. A chapter alone opens the chapter.
     // The Immersive reader setting is left as it is, On or Off (mw-5r3p30.1028): a link never changes a setting.
-    if (opened.verse !== null) bringVerse(opened.book, opened.chapter, opened.verse, { heading: true });
-    replaceHash(plainAddress(kept, { book: opened.book, chapter: opened.chapter }));
+    if (opened.verse !== null) bringVerse(opened.book, opened.chapter, opened.verse, { heading: true, moving: true });
+    replaceHash(plainAddress(kept, { book: opened.book, chapter: opened.chapter }), { means: 'reference', ...(opened.verse !== null && { verse: opened.verse }) });
     return;
   }
   // the Hebrew lexicon is asked for only when the text names a Hebrew word (an H number or Hebrew letters): a Greek link loads what it always did

@@ -775,8 +775,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   // chapter is brought to the top of the reading box; another chapter or book opens as a new Back step with the verse there, and the strip follows to that chapter's time (src/timeline/follow.ts).
   const timelineVerse = useCallback(
     (book: string, at: number, verse: number) => {
-      if (book === BOOK && at === CHAPTER) bringVerse(book, at, numbers.fromLampas(verse) ?? verse);
-      else openAtVerse(book, at, verse);
+      if (book === BOOK && at === CHAPTER) bringVerse(book, at, numbers.fromLampas(verse) ?? verse, { means: 'reference' });
+      else openAtVerse(book, at, verse, false, { means: 'reference' });
     },
     [BOOK, CHAPTER, numbers],
   );

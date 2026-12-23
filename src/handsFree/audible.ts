@@ -88,7 +88,7 @@ export async function listenInAudible(book: string, chapter: number, say: (text:
   // the sound is his to take: Lampas's own reading stops and nothing is left for the close to go on with
   stopSound();
   forgetRead();
-  openReader({ book, chapter });
+  openReader({ book, chapter }, { means: 'go-to' });
   await say(`${titleOf(book, chapter)}, in Audible`);
   // a chapter with no start known opens the book: the Audible chapter to pick is said before the app takes the screen
   const label = audibleStartOf(book, chapter) === undefined ? audibleChapterLabel(book, chapter) : undefined;

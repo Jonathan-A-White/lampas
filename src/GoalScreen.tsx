@@ -326,7 +326,7 @@ function HebrewGoalBody() {
         </section>
         <section className="mt-5 space-y-2">
           {learning ? <LearningNowButton idea={learning} onOpen={() => setIdeaId(learning.id)} /> : null}
-          {next && (!learning || next.passage) ? <LearnNextButton next={next} onOpen={() => (next.passage ? openVerseRange({ ...next.passage.passage, view: 'greek' }) : setIdeaId(next.idea.id))} /> : null}
+          {next && (!learning || next.passage) ? <LearnNextButton next={next} onOpen={() => (next.passage ? openVerseRange({ ...next.passage.passage, view: 'greek' }, { means: 'plan' }) : setIdeaId(next.idea.id))} /> : null}
           {!next && !learning ? (
             <p data-testid="learn-next-none" className="text-base text-muted">
               Every Hebrew idea is on the frontier or solid.
@@ -493,7 +493,7 @@ function GoalBody({ progress }: { progress: Extract<GoalProgress, { status: 'rea
         <section className="mt-5 space-y-2">
           {learning ? <LearningNowButton idea={learning} onOpen={() => setIdeaId(learning.id)} /> : null}
           {next && (!learning || next.gaps || next.passage) ? (
-            <LearnNextButton next={next} onOpen={() => (next.passage ? openVerseRange(next.passage.passage) : setIdeaId(next.idea.id))} />
+            <LearnNextButton next={next} onOpen={() => (next.passage ? openVerseRange(next.passage.passage, { means: 'plan' }) : setIdeaId(next.idea.id))} />
           ) : !learning ? (
             <p data-testid="learn-next-none" className="text-base text-muted">
               Every idea this goal needs is on the frontier or solid.
@@ -547,7 +547,7 @@ function GoalBody({ progress }: { progress: Extract<GoalProgress, { status: 'rea
         <section className="mt-5 pb-4">
           <button
             type="button"
-            onClick={() => openReader({ book: goal.book, chapter: goal.chapter ?? 1, verse: goal.verse })}
+            onClick={() => openReader({ book: goal.book, chapter: goal.chapter ?? 1, verse: goal.verse }, { means: 'plan' })}
             className={`${BUTTON} w-full bg-accent text-accent-fg`}
           >
             Read it

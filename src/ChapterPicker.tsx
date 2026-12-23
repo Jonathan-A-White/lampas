@@ -234,7 +234,7 @@ export function ChapterPicker({
     if (onChoose) return onChoose({ code, chapter });
     // The open chapter again is only a close; another is a new Back step (the picker's own entry stays beneath it and Back skips it).
     if (code === current.book && chapter === current.chapter) onClose();
-    else openReader({ book: code, chapter });
+    else openReader({ book: code, chapter }, { means: 'picker' });
   };
   // What he typed is a place: a chapter of the New Testament opens in the Reader (a verse, or a range, brought to the top, src/reader/useBringVerse.ts), one of the Old
   // opens its book with the chapter chosen; in choose mode the chapter is handed over.
@@ -242,13 +242,13 @@ export function ChapterPicker({
     if (onChoose) return onChoose({ code: place.book, chapter: place.chapter });
     const { book: code, chapter, verse } = place;
     const here = code === current.book && chapter === current.chapter;
-    if (verse === undefined) return here ? onClose() : openReader({ book: code, chapter });
+    if (verse === undefined) return here ? onClose() : openReader({ book: code, chapter }, { means: 'go-to' });
     // a verse (or a range, which starts at its first verse) is a place in the Bible, not a request for its Verse view (mw-5r3p30.678): the Reader opens on the chapter
     // with the verse brought to the top and the rest above and below it. The chapter he is in is not opened again, so the picker is closed by hand.
     if (here) {
       onClose();
-      bringVerse(code, chapter, verse);
-    } else openAtVerse(code, chapter, verse);
+      bringVerse(code, chapter, verse, { means: 'go-to' });
+    } else openAtVerse(code, chapter, verse, false, { means: 'go-to' });
   };
   const placeName = (place: Extract<PlaceRead, { kind: 'place' }>): string => {
     const named = bookOf(place.book)?.name ?? place.book;
