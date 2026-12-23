@@ -157,7 +157,7 @@ describe('the v35 upgrade of rows the old rule wrote', () => {
     old.close();
     await db.open();
     const due = async (kind: string, id: string) => (await db.reviews.get([kind, id]))?.due;
-    expect(db.verno).toBe(35);
+    expect(db.verno).toBe(36);
     expect(await due('verse', 'en:Jer.17.9')).toBe(D + DAY);
     expect(await due('verse', 'el:Jer.17.9')).toBe(D + DAY);
     expect(await due('verse', 'en:Rom.8.28')).toBe(D + gapOf(4));

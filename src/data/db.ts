@@ -598,6 +598,37 @@ export interface ReadingSetRow {
   from?: 'na' | 'ecm';
 }
 
+/** A place in the Bible as History keeps it (src/history/journey.ts is generic in it). Written out here, not imported: data is below every feature (eslint-rules/layers.js). */
+export interface HistoryPlace {
+  book: string;
+  chapter: number;
+  verse?: number;
+}
+
+/** One time he was on a stop: the chapter, when it began, how long it lasted (ms) and whether it was listened to. */
+export interface HistoryVisit {
+  chapter: HistoryPlace;
+  start: number;
+  length: number;
+  listened: boolean;
+}
+
+/** A stop of History: src/history/journey.ts's Stop<HistoryPlace>, the same shape (tests/unit/history-store.test.ts holds them together). */
+export interface HistoryStop {
+  id: string;
+  place: HistoryPlace;
+  heading?: string;
+  parent?: string;
+  ahead?: string;
+  means: 'reference' | 'search' | 'picker' | 'plan' | 'talk' | 'go-to' | 'back' | 'other';
+  visits: HistoryVisit[];
+}
+
+/** A stop as its row: `last` is when he was last there, indexed to read a window of time (src/data/repositories/stops.ts, the ONLY file that reads or writes the table). */
+export interface StopRow extends HistoryStop {
+  last: number;
+}
+
 // Never edit an old version(): repeat the whole stores map on each bump with a '// vN:' comment
 // (docs/pwa-best-practices.md section 15).
 class LampasDB extends Dexie {
@@ -630,6 +661,7 @@ class LampasDB extends Dexie {
   recalls!: EntityTable<RecallRow, 'id'>;
   diagrams!: EntityTable<DiagramRow, 'ref' | 'lang' | 'version'>;
   readingSets!: EntityTable<ReadingSetRow, 'id'>;
+  stops!: EntityTable<StopRow, 'id'>;
 
   constructor() {
     super('lampas');
@@ -1398,6 +1430,40 @@ class LampasDB extends Dexie {
       .upgrade(async (tx) => {
         await holdFirstSittings(tx);
       });
+
+    // v36: stops `id, last`, History's stops, each with its visits (repositories/stops.ts, mw-fi2wq9i.1); every other table as it was.
+    this.version(36).stores({
+      words: 'lemma, lesson, state, *lemmas',
+      meta: 'key',
+      settings: 'key',
+      results: '++id, [lemma+when]',
+      answers: '++id, [ref+when]',
+      talks: '++id, [ref+when]',
+      drills: '++id, lemma, [lemma+step]',
+      readings: 'ref',
+      grammarKnown: 'term',
+      reviews: '[kind+id], due, kind',
+      grammarLevels: 'id, level',
+      usage: 'key, day, name',
+      tips: 'id, status',
+      talkPictures: '++id, turnId',
+      shares: 'id, createdAt',
+      requests: 'txid, sentAt, status',
+      readingHistory: '++id, ref, [lang+at]',
+      missTally: '[lang+unit], lang',
+      ladder: 'lang',
+      drillRuns: '++id, ideaId, at',
+      passageLessons: 'key, state',
+      pictureRefs: 'hash, at',
+      talkSummaries: 'ref',
+      library: 'id, kind',
+      exportRows: 'resource',
+      verseLists: '++id, created',
+      recalls: '++id, [ref+lang], when',
+      diagrams: '[ref+lang+version]',
+      readingSets: 'id',
+      stops: 'id, last',
+    });
   }
 }
 
