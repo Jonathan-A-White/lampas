@@ -81,6 +81,14 @@ function keepFailure(error: unknown): void {
 
 const visible = (): boolean => document.visibilityState !== 'hidden';
 
+/** Each recorder that has started, as a way to wait for what it has yet to write. */
+const recorders = new Set<() => Promise<void>>();
+
+/** Resolves when every recorder has read the store and written what it had to, paint waits and all: a test waits on this before it reads or clears the table. */
+export async function historyWritesSettled(): Promise<void> {
+  await Promise.all([...recorders].map((settled) => settled()));
+}
+
 /** Starts recording; the returned stop unsubscribes, counts the time up to now and resolves when every stop is written. */
 export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => Promise<void> {
   const { now, list, keep, load, painted } = { ...SEAMS, ...seams };
@@ -221,6 +229,13 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       for (const move of early.splice(0)) follow(move);
     });
 
+  const settled = async (): Promise<void> => {
+    await loaded;
+    while (waiting) await waiting;
+    await writes;
+  };
+  recorders.add(settled);
+
   return () => {
     const at = now();
     if (!stopped) {
@@ -231,11 +246,12 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       window.removeEventListener('pagehide', leave);
       window.removeEventListener('pageshow', arrive);
     }
-    return loaded.then(() => {
+    return loaded.then(async () => {
       count(at);
       mark = null;
       write();
-      return writes;
+      await writes;
+      recorders.delete(settled);
     });
   };
 }

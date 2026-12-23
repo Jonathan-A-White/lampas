@@ -6,9 +6,10 @@ import type { Chapter } from '../../src/data/chapter';
 import { db, type HistoryStop } from '../../src/data/db';
 import { keepStops, listStops } from '../../src/data/repositories/stops';
 import { resume } from '../../src/history/journey';
-import { startHistoryRecorder, type RecorderSeams } from '../../src/history/recorder';
+import { historyWritesSettled, startHistoryRecorder, type RecorderSeams } from '../../src/history/recorder';
 import { forgetTrail, restoreLastRoute, saveLastRoute } from '../../src/nav/lastRoute';
 import { closeVerse, navigate, openHash, openReader, openVerse, replaceHash, watchAddress } from '../support/routes';
+import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 const MIN = 60_000;
 const DAY = 24 * 60 * MIN;
@@ -38,7 +39,15 @@ async function start(seams: Partial<RecorderSeams> = {}): Promise<() => Promise<
 }
 
 /** Lets the recorder read the store and write it. */
-const idle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 20));
+const idle = historyWritesSettled;
+
+/** A move made after a minute, when the test holds back the paint and so cannot wait for the write. */
+function moveOnly(move: () => void): void {
+  clock += MIN;
+  move();
+}
+
+const until = (expectation: () => void | Promise<void>): Promise<void> => vi.waitFor(expectation, { timeout: ASYNC_WAIT_MS });
 
 /** A move made after `minutes`, then the recorder's work. */
 async function after(minutes: number, move: () => void): Promise<void> {
@@ -221,8 +230,8 @@ describe('the heading', () => {
 describe('writing', () => {
   it('starts after the chapter is painted', async () => {
     const order: string[] = [];
-    let arrived: () => void = () => undefined;
-    let drawn: () => void = () => undefined;
+    let arrived: (() => void) | undefined;
+    let drawn: (() => void) | undefined;
     let frames = 0;
     await start({
       load: (book, chapter) => new Promise((resolve) => (arrived = () => (order.push('chapter'), resolve(chapterWith(`${book} ${chapter}`))))),
@@ -232,24 +241,35 @@ describe('writing', () => {
         await keepStops(kept);
       },
     });
-    await after(1, read('jhn', 1));
-    // the Reader has the frame to itself, then the chapter comes, then it is drawn; only then is anything written
-    drawn();
-    await idle();
-    arrived();
-    await idle();
+    moveOnly(read('jhn', 1));
+    // the Reader has a frame to itself, then the chapter comes, then it is drawn; only then is anything written
+    drawn!();
+    await until(() => expect(arrived).toBeDefined());
+    drawn = undefined;
+    arrived!();
+    await until(() => expect(drawn).toBeDefined());
     expect(order).toEqual(['paint 1', 'chapter']);
-    drawn();
-    await idle();
-    expect(order).toEqual(['paint 1', 'chapter', 'paint 2', 'write']);
+    drawn!();
+    await until(() => expect(order).toEqual(['paint 1', 'chapter', 'paint 2', 'write']));
   });
 
   it('does not wait for a paint when the page is being hidden', async () => {
-    await start({ painted: () => new Promise(() => undefined) });
-    await after(1, read('jhn', 1));
-    expect(await stops()).toEqual([]);
-    await visibility('hidden', 1);
-    expect(places(await stops())).toEqual(['jhn 1']);
+    let written = 0;
+    const stop = await start({
+      painted: () => new Promise(() => undefined),
+      keep: async (kept) => {
+        written += 1;
+        await keepStops(kept);
+      },
+    });
+    moveOnly(read('jhn', 1));
+    expect(written).toBe(0);
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+    await until(async () => expect(places(await stops())).toEqual(['jhn 1']));
+    // a recorder whose paint never comes cannot be waited for after the test
+    running.splice(running.indexOf(stop), 1);
+    await stop();
   });
 });
 
