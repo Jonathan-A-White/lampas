@@ -264,4 +264,4 @@ ref	run	text	g	mark	confidence
 1ch.2:53	fix	went forth	12		0.80
 1ch.2:42	fix	his	8		0.80
 1ch.2:22	fix	he had	6,7		0.80
-1ch.2:34	fix	his	16		0.80
+1ch.2:34	fix	his name	15,16		0.80

@@ -1,0 +1,161 @@
+ref	run	text	g	mark	confidence
+1ch.8:1	1	Now	0		0.80
+1ch.8:1	2	his	-		0.80
+1ch.8:1	3	son,	-		0.80
+1ch.8:1	3	Aara	10		0.80
+1ch.8:1	4	Noa the fourth,	-		0.80
+1ch.8:3	1	the	-		0.80
+1ch.8:3	2	of	3		0.80
+1ch.8:3	2	Bale	4		0.80
+1ch.8:3	3	Adir,	5		0.80
+1ch.8:6	1	were the	-		0.80
+1ch.8:6	2	of	-		0.80
+1ch.8:6	3	the	-		0.80
+1ch.8:6	4	of	-		0.80
+1ch.8:6	5	to them that	7		0.80
+1ch.8:6	6	in	-		0.80
+1ch.8:6	7	removed them	-		0.80
+1ch.8:7	1	them, and he	-		0.80
+1ch.8:8	1	children	-		0.80
+1ch.8:8	2	of	-		0.80
+1ch.8:8	3	that	8		0.80
+1ch.8:8	4	had	-		0.80
+1ch.8:8	5	away	-		0.80
+1ch.8:8	5	Osin	11		0.80
+1ch.8:8	6	wives.	15		0.80
+1ch.8:9	1	he	-		0.80
+1ch.8:9	2	wife	5		0.80
+1ch.8:9	2	Ada,	4		0.80
+1ch.8:9	2	Jolab,	8		0.80
+1ch.8:10	1	were	-		0.80
+1ch.8:10	2	of	-		0.80
+1ch.8:11	1	he	-		0.80
+1ch.8:12	1	the	-		0.80
+1ch.8:12	2	of	-		0.80
+1ch.8:12	3	and	-		0.80
+1ch.8:12	4	towns:	-		0.80
+1ch.8:13	1	were	-		0.80
+1ch.8:13	2	of	-		0.80
+1ch.8:13	3	among	-		0.80
+1ch.8:13	4	in	-		0.80
+1ch.8:13	5	they	12		0.80
+1ch.8:13	6	out	-		0.80
+1ch.8:13	7	of	-		0.80
+1ch.8:14	1	brethren	1		0.80
+1ch.8:14	1	were	-		0.80
+1ch.8:14	1	Sosec,	3		0.80
+1ch.8:16	1	the	-		0.80
+1ch.8:16	2	of	-		0.80
+1ch.8:18	1	the	-		0.80
+1ch.8:18	2	of	-		0.80
+1ch.8:21	1	of	-		0.80
+1ch.8:25	1	the	-		0.80
+1ch.8:25	2	of	-		0.80
+1ch.8:27	1	of	-		0.80
+1ch.8:28	1	were	-		0.80
+1ch.8:28	2	of	-		0.80
+1ch.8:28	3	chiefs	-		0.80
+1ch.8:28	4	to	-		0.80
+1ch.8:29	1	the	-		0.80
+1ch.8:29	2	of	-		0.80
+1ch.8:29	3	wife's	8		0.80
+1ch.8:29	4	was	-		0.80
+1ch.8:30	1	was Abdon,	-		0.80
+1ch.8:30	2	and	-		0.80
+1ch.8:32	1	lived	12		0.80
+1ch.8:32	2	in the presence	8		0.80
+1ch.8:32	2	of	-		0.80
+1ch.8:32	3	brethren	9,10		0.80
+1ch.8:32	4	brethren.	16,17		0.80
+1ch.8:34	1	the	-		0.80
+1ch.8:34	2	of	-		0.80
+1ch.8:34	3	was	-		0.80
+1ch.8:35	1	the	-		0.80
+1ch.8:35	2	of	-		0.80
+1ch.8:37	1	was	-		0.80
+1ch.8:37	2	Elasa	8		0.80
+1ch.8:38	1	had	-		0.80
+1ch.8:38	2	were	-		0.80
+1ch.8:38	3	Ezricam	10		0.80
+1ch.8:38	4	and Anan,	-		0.80
+1ch.8:38	5	were the	-		0.80
+1ch.8:38	6	of	-		0.80
+1ch.8:39	1	the	-		0.80
+1ch.8:39	2	of	-		0.80
+1ch.8:39	3	and	-		0.80
+1ch.8:40	1	the	-		0.80
+1ch.8:40	2	of	-		0.80
+1ch.8:40	3	bending	7		0.80
+1ch.8:40	3	the	-		0.80
+1ch.8:40	4	and	-		0.80
+1ch.8:40	5	were	-		0.80
+1ch.8:40	6	the	-		0.80
+1ch.8:40	7	of	-		0.80
+1ch.8:1	ok	Bale	3		0.80
+1ch.8:1	ok	Asbel	7		0.80
+1ch.8:4	ok	Abessue,	1		0.80
+1ch.8:5	ok	Uram.	5		0.80
+1ch.8:6	ok	heads	5		0.80
+1ch.8:6	ok	Gabee,	9		0.80
+1ch.8:7	ok	Aza,	10		0.80
+1ch.8:7	ok	Jachicho.	13		0.80
+1ch.8:9	ok	Sebia,	11		0.80
+1ch.8:10	ok	Jebus,	2		0.80
+1ch.8:10	ok	Zabia,	5		0.80
+1ch.8:10	ok	heads	10		0.80
+1ch.8:11	ok	Osin	3		0.80
+1ch.8:12	ok	Ona,	9		0.80
+1ch.8:13	ok	Beria,	1		0.80
+1ch.8:13	ok	heads	5		0.80
+1ch.8:15	ok	Ored,	3		0.80
+1ch.8:15	ok	Eder,	5		0.80
+1ch.8:16	ok	Jespha,	3		0.80
+1ch.8:16	ok	Joda,	5		0.80
+1ch.8:16	ok	Beria:	7		0.80
+1ch.8:17	ok	Azaki,	5		0.80
+1ch.8:17	ok	Abar,	7		0.80
+1ch.8:18	ok	Jexlias,	3		0.80
+1ch.8:18	ok	Jobab,	5		0.80
+1ch.8:18	ok	Elphaal:	7		0.80
+1ch.8:20	ok	Elionai,	1		0.80
+1ch.8:22	ok	Obed,	3		0.80
+1ch.8:23	ok	Anan,	5		0.80
+1ch.8:25	ok	Jephadias,	3		0.80
+1ch.8:25	ok	Sosec:	7		0.80
+1ch.8:26	ok	Samsari,	1		0.80
+1ch.8:27	ok	Jarasia,	1		0.80
+1ch.8:28	ok	heads	1		0.80
+1ch.8:28	ok	lived	8		0.80
+1ch.8:29	ok	lived	3		0.80
+1ch.8:31	ok	Gedur	1		0.80
+1ch.8:32	ok	their	11		0.80
+1ch.8:35	ok	Melach,	5		0.80
+1ch.8:35	ok	Tharach,	7		0.80
+1ch.8:35	ok	Achaz.	9		0.80
+1ch.8:36	ok	Achaz	1		0.80
+1ch.8:36	ok	Asmoth,	14		0.80
+1ch.8:37	ok	his	10		0.80
+1ch.8:37	ok	his	7		0.80
+1ch.8:38	ok	their	12		0.80
+1ch.8:38	ok	his	9		0.80
+1ch.8:39	ok	Jas	9		0.80
+1ch.8:1	fix	his firstborn,	4,5		0.80
+1ch.8:6	fix	they removed them	11,12		0.80
+1ch.8:7	fix	removed them,	7		0.80
+1ch.8:12	fix	its towns:	12,13		0.80
+1ch.8:13	fix	drove out	13		0.80
+1ch.8:21	fix	Elieli,	-		0.80
+1ch.8:21	fix	Adaia,	1,3		0.80
+1ch.8:27	fix	Eria,	3,5		0.80
+1ch.8:28	fix	chiefs	6		0.80
+1ch.8:28	fix	generations:	4		0.80
+1ch.8:30	fix	Abdon,	5		0.80
+1ch.8:30	fix	Baal,	11		0.80
+1ch.8:30	fix	Nadab,	13		0.80
+1ch.8:38	fix	and Anan,	19,20		0.80
+1ch.8:40	fix	grandsons,	13,14,15		0.80
+1ch.8:40	fix	one hundred	16		0.80
+1ch.8:1	fix	his second	9		0.80
+1ch.8:12	fix	Lod,	-		0.80
+1ch.8:30	fix	Ner,	-		0.80
+1ch.8:38	fix	and Asa:	-		0.80
