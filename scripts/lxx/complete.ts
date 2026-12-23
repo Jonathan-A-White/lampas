@@ -2689,7 +2689,8 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
 const lowerCaseName = (form: string, context: CompleteContext): Array<{ lemma: string; morph: string }> => {
   const [first, ...rest] = [...form.normalize('NFC')];
   const capital = (first.toUpperCase() + rest.join('')).normalize('NFC');
-  if (!isCapital(capital) || isCapital(form)) return [];
+  // (a capital inside a word is two words Swete's file glued, ἐνΣηλώμ: no name's spelling)
+  if (!isCapital(capital) || isCapital(form) || [...form.normalize('NFC')].slice(1).some((ch) => ch !== ch.toLowerCase())) return [];
   if (!context.capitalForm?.(capital)) return neverCapitalisedName(capital);
   if (iasNameForm(capital)) return formNameReadings(capital);
   const gentilic = gentilicReadings(capital);
@@ -2701,11 +2702,14 @@ const lowerCaseName = (form: string, context: CompleteContext): Array<{ lemma: s
  * the accent (an acute, or the grave it becomes mid-clause) alone and on the last syllable, and an ending a Hebrew name has or the nominative in -ας (φαλδάς, as a Greek name in -ς is read by
  * `formNameReadings`). Not a circumflex's -ῆς, -οῦς (a Greek name declines), and not a form of another shape: αἰγίας, ἔλαιον have the accent earlier or no name's ending. `capital` is the form with its first letter a capital, in NFC.
  */
+/** Hebrew common nouns Swete writes in Greek letters with a name's stress and ending (the ephod, ἐφούδ in the choices: ἐφώδ, ἐφώθ; the offering, μαναά: μανάχ), which are no name's: bare letters. */
+const HEBREW_COMMON_NOUNS: ReadonlySet<string> = new Set(['εφωδ', 'εφωθ', 'μαναχ']);
 const neverCapitalisedName = (capital: string): Array<{ lemma: string; morph: string }> => {
   const d = capital.normalize('NFD');
   // (one accent, on the last syllable: a word with two has an enclitic's accent behind it, ἀντιλήμψονταί, ἀπέκτανκά, a verb's; a circumflex is a Greek name's)
   if (!LAST_SYLLABLE_ACCENTED.test(d) || (d.match(/[\u0300\u0301\u0342]/g) ?? []).length !== 1 || /\u0342/.test(d)) return [];
   const letters = bareOf(capital);
+  if (HEBREW_COMMON_NOUNS.has(letters)) return [];
   // a Hebrew name's ending: a consonant no Greek word ends in (ἁβάκ, ἀλαιμώθ), -είν or -είμ (ἐσεφείν, καρασείμ), -θα, -βα, -φα or -χα (χαβραθά, δεβραθά); or a nominative in -ας but -ιας and the aorist participles -στας, -δρας (φαλδάς, θελερσάς; a noun in -ιάς is a common one: θιμωνιάς; συνστάς, διαδράς are participles)
   const shaped = NOT_GREEK_ENDING.test(letters) || /(ειν|ειμ|[θβφχ]α)$/.test(letters) || (/ασ$/.test(letters) && !/ιασ$/.test(letters) && !/(στ|δρ)ασ$/.test(letters));
   return shaped ? formNameReadings(capital) : [];
