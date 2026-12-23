@@ -32,6 +32,7 @@ afterAll(async () => {
   vi.unstubAllGlobals();
   letterDrillSeed.next = realSeed;
   Object.defineProperty(window.navigator, 'permissions', { configurable: true, value: undefined });
+  forgetInputs();
   await closeDatabase();
 });
 
@@ -45,7 +46,36 @@ let synth: FakeSynth;
 let state: LetterDrillState;
 let round: RoundItem[] = [];
 /** what the scenario's phone does about hearing him */
-type Hearing = { kind: 'hears'; words: string } | { kind: 'permission-denied' } | { kind: 'refuses' } | { kind: 'none' };
+type Hearing = { kind: 'hears'; words: string; slowToOpen?: boolean } | { kind: 'permission-denied' } | { kind: 'refuses' } | { kind: 'none' };
+
+/** Longer than the fake recogniser takes to answer a stop (voice-kit testing/mic: 100 ms). */
+const STOP_ANSWER_MS = 500;
+/** How long the slow microphone takes to open its input, on the fake microphone's own clock. */
+const SLOW_OPEN_MS = 200;
+
+/**
+ * A phone whose microphone inputs are listed only after a moment: the hold then opens the input first and starts the recogniser when that is done
+ * (voice-kit composer/listen, the openInput path), so a step that lets time pass in the same breath as the press finds nothing listening yet.
+ */
+function slowToOpen(clock: StubbedMic['clock']): void {
+  const devices = [{ kind: 'audioinput', deviceId: 'default', label: 'Default - Fake microphone', groupId: '' }];
+  Object.defineProperty(window.navigator, 'mediaDevices', {
+    configurable: true,
+    value: {
+      enumerateDevices: () => {
+        let answer: (found: typeof devices) => void = () => {};
+        const listed = new Promise<typeof devices>((resolve) => {
+          answer = resolve;
+        });
+        clock.setTimeout(() => answer(devices), SLOW_OPEN_MS); // clock: the fake microphone's own manual clock, moved only by the steps
+        return listed;
+      },
+      getUserMedia: () => Promise.reject(new Error('the default input needs no stream')),
+    },
+  });
+}
+
+const forgetInputs = (): void => void delete (window.navigator as { mediaDevices?: unknown }).mediaDevices;
 
 /** The first seed whose first round asks `glyph` as its Say it question. */
 function seedAsking(glyph: string): number {
@@ -62,6 +92,7 @@ async function open(goal: string, hearing: Hearing, glyph: string): Promise<void
   stopSpeaking();
   clearBus();
   vi.unstubAllGlobals();
+  forgetInputs();
   window.localStorage.clear();
   window.localStorage.setItem(DEVICE_KEY_STORAGE_KEY, PHONE_KEY);
   window.location.hash = '';
@@ -74,6 +105,7 @@ async function open(goal: string, hearing: Hearing, glyph: string): Promise<void
   synth = stubSpeech([GREEK_VOICE, ENGLISH_VOICE]);
   mic = undefined;
   if (hearing.kind === 'hears') mic = stubMic({ clip: { ...clips.english, transcript: hearing.words } });
+  if (hearing.kind === 'hears' && hearing.slowToOpen) slowToOpen(mic!.clock);
   if (hearing.kind === 'refuses') mic = stubMic({ denied: true });
   if (hearing.kind === 'permission-denied') {
     mic = stubMic();
@@ -133,13 +165,22 @@ const sayItem = (): RoundItem => round[SAY_AT];
 const sayCard = () => within(drillDialog()).getByTestId('say-card');
 const sayBar = () => within(drillDialog()).getByRole('button', { name: 'Hold and say it' });
 
-/** Holds the bar while the phone's microphone takes `ms`, lets go. */
+/** Holds the bar until the phone's microphone is open (or has refused), for `ms` of its time after that, and lets go. */
 async function holdsBar(ms: number): Promise<void> {
   const bar = sayBar();
   await user.pointer({ keys: '[MouseLeft>]', target: bar, coords: AT });
+  // the microphone may open some moments after the press: its clock moves on until the bar says it listens (a refused one takes the bar away),
+  // or the time he speaks in would pass before anything hears it, and no result would ever come (mw-06ggew.55)
+  await waitFor(() => {
+    act(() => mic?.advance(mic.honest.options.openMs));
+    if (bar.isConnected) expect(bar).toHaveTextContent('Let go when you have said it');
+  });
   act(() => mic?.advance(ms));
   // a refused microphone takes the bar away before he lets go
-  if (bar.isConnected) await user.pointer({ keys: '[/MouseLeft]', target: bar, coords: AT });
+  if (!bar.isConnected) return;
+  await user.pointer({ keys: '[/MouseLeft]', target: bar, coords: AT });
+  // the recogniser answers the stop a moment later, on the same clock: unmoved, the words wait for the app's 3 s real give-up on a recogniser that never ends
+  act(() => mic?.advance(STOP_ANSWER_MS));
 }
 
 const feature = await loadFeature('features/say-it.feature');
@@ -206,6 +247,22 @@ describeFeature(feature, ({ Scenario }) => {
       await roundResult('8 of 8 right');
     });
     And('the letter {string} has one more right use', async (_, id: string) => counted(true, id));
+  });
+
+  Scenario('A microphone that is slow to open is waited for', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8 with the goal {string}, a microphone slow to open that hears {string} and a letter drill that asks {string} as its Say it question', (_, goal: string, words: string, glyph: string) =>
+      open(goal, { kind: 'hears', words, slowToOpen: true }, glyph),
+    );
+    When(OPEN, opensAlphabet);
+    And(SLIDE, slides);
+    And('he answers the questions before the Say it question right', before);
+    Then('the Say it question shows {string} and asks him to say it', shows);
+    When('he holds the bar until the phone has heard him and lets go', holdsUntilHeard);
+    Then('Say it says he was right and what it heard was {string}', async (_, heard: string) => {
+      const result = await within(sayCard()).findByTestId('say-result');
+      expect(result).toHaveAttribute('data-result', 'right');
+      expect(within(sayCard()).getByTestId('say-heard')).toHaveTextContent(heard);
+    });
   });
 
   Scenario('Saying another letter is a miss that plays the right sound', ({ Given, When, Then, And }) => {

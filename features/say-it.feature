@@ -16,6 +16,15 @@ Feature: Say it in the letter drill
     And "Β" is counted right in the round
     And the letter "letter-beta" has one more right use
 
+  Scenario: A microphone that is slow to open is waited for
+    Given Lampas is opened on Romans 8 with the goal "1 John 1:1", a microphone slow to open that hears "beta" and a letter drill that asks "Β" as its Say it question
+    When he opens the idea sheet of "alphabet" from the Goal screen
+    And he slides "Your level" to "Learning"
+    And he answers the questions before the Say it question right
+    Then the Say it question shows "Β" and asks him to say it
+    When he holds the bar until the phone has heard him and lets go
+    Then Say it says he was right and what it heard was "beta"
+
   Scenario: Saying another letter is a miss that plays the right sound
     Given Lampas is opened on Romans 8 with the goal "1 John 1:1", a microphone that hears "delta" and a letter drill that asks "Β" as its Say it question
     When he opens the idea sheet of "alphabet" from the Goal screen
