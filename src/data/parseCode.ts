@@ -38,6 +38,8 @@ const SUFFIXES: Record<string, string> = {
   K: 'crasis',
   M: 'middle significance',
   P: 'poetic',
+  // TAGNT's INJ-HEB, its parsing of Ἀμήν (mw-u2w5klk.349.435): the same words the New Testament's bare HEB is shown by.
+  HEB: 'Hebrew word',
 };
 
 const CASES: Record<string, string> = { N: 'nominative', G: 'genitive', D: 'dative', A: 'accusative', V: 'vocative' };
