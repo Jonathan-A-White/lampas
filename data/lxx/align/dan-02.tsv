@@ -1,0 +1,550 @@
+ref	run	text	g	mark	confidence
+Dan.2:1	1	of his	-		0.80
+Dan.2:1	2	a	-		0.80
+Dan.2:1	3	spirit	-		0.80
+Dan.2:1	4	amazed,	18		0.80
+Dan.2:1	5	departed	-		0.80
+Dan.2:2	1	gave orders	1		0.80
+Dan.2:2	1	to call	4		0.80
+Dan.2:2	2	and	-		0.80
+Dan.2:2	3	to	-		0.80
+Dan.2:2	4	to	-		0.80
+Dan.2:2	5	his	-		0.80
+Dan.2:2	6	and	-		0.80
+Dan.2:2	7	before	24		0.80
+Dan.2:3	1	to	-		0.80
+Dan.2:3	2	I have	6		0.80
+Dan.2:3	3	was troubled	8		0.80
+Dan.2:3	3	to	14		0.80
+Dan.2:4	1	the Chaldeans	2,3		0.80
+Dan.2:4	2	in	-		0.80
+Dan.2:4	3	Syrian language,	7		0.80
+Dan.2:4	3	saying,	-		0.80
+Dan.2:4	3	O	8		0.80
+Dan.2:4	4	for ever:	10,11		0.80
+Dan.2:4	4	do	-		0.80
+Dan.2:4	5	tell	13		0.80
+Dan.2:4	6	to	17		0.80
+Dan.2:4	7	servants,	18		0.80
+Dan.2:4	8	will	-		0.80
+Dan.2:5	1	thing	8		0.80
+Dan.2:5	1	has departed	11		0.80
+Dan.2:5	2	you⌃ do	-		0.80
+Dan.2:5	3	you⌃ shall be	-		0.80
+Dan.2:5	4	shall be	-		0.80
+Dan.2:6	1	you⌃	-		0.80
+Dan.2:6	2	known	-		0.80
+Dan.2:6	2	to	-		0.80
+Dan.2:6	3	you⌃ shall	-		0.80
+Dan.2:6	4	of	16		0.80
+Dan.2:6	5	presents and	-		0.80
+Dan.2:6	5	much honor:	13,15		0.80
+Dan.2:6	5	only	-		0.80
+Dan.2:6	5	tell	-		0.80
+Dan.2:6	6	the interpretation thereof.	23	unsure	0.50
+Dan.2:7	1	They	-		0.80
+Dan.2:7	2	the	-		0.80
+Dan.2:7	3	time,	2		0.80
+Dan.2:7	4	Let	-		0.80
+Dan.2:7	5	tell	8		0.80
+Dan.2:7	6	dream	7		0.80
+Dan.2:7	7	his servants,	11		0.80
+Dan.2:7	8	we will declare	13		0.80
+Dan.2:7	9	interpretation.	-		0.80
+Dan.2:8	1	answered and	-		0.80
+Dan.2:8	2	verily	5,6		0.80
+Dan.2:8	2	know	7		0.80
+Dan.2:8	3	you⌃ are trying	11		0.80
+Dan.2:8	4	gain	-		0.80
+Dan.2:8	5	because	12		0.80
+Dan.2:8	6	has gone	15		0.80
+Dan.2:8	7	me.	-		0.80
+Dan.2:9	1	you⌃	-		0.80
+Dan.2:9	2	tell	4		0.80
+Dan.2:9	2	me	-		0.80
+Dan.2:9	3	know	-		0.80
+Dan.2:9	4	you⌃ have concerted	15		0.80
+Dan.2:9	5	utter	-		0.80
+Dan.2:9	5	before	-		0.80
+Dan.2:9	6	a	-		0.80
+Dan.2:9	7	corrupt tale,	17		0.80
+Dan.2:9	8	shall have past:	26		0.80
+Dan.2:9	8	tell	32		0.80
+Dan.2:9	8	me my dream,	-		0.80
+Dan.2:9	9	shall	-		0.80
+Dan.2:9	10	you⌃ will also	-		0.80
+Dan.2:9	11	me	-		0.80
+Dan.2:10	1	Chaldeans	2,3		0.80
+Dan.2:10	2	before	-		0.80
+Dan.2:10	3	There is no	-		0.80
+Dan.2:10	4	shall be	-		0.80
+Dan.2:10	5	make known	-		0.80
+Dan.2:10	6	matter:	29		0.80
+Dan.2:10	6	forasmuch	-		0.80
+Dan.2:10	7	or	25		0.80
+Dan.2:10	8	a	-		0.80
+Dan.2:10	9	of an	32		0.80
+Dan.2:10	9	enchanter,	33		0.80
+Dan.2:10	9	magician,	34,35		0.80
+Dan.2:10	9	or	36		0.80
+Dan.2:11	1	For	-		0.80
+Dan.2:11	2	the	-		0.80
+Dan.2:11	3	there	-		0.80
+Dan.2:11	4	else	-		0.80
+Dan.2:11	5	shall	-		0.80
+Dan.2:11	6	before	-		0.80
+Dan.2:11	7	but the	-		0.80
+Dan.2:12	1	in rage	3		0.80
+Dan.2:12	2	anger	6		0.80
+Dan.2:12	2	commanded	7		0.80
+Dan.2:12	3	destroy	8		0.80
+Dan.2:12	4	men of	12		0.80
+Dan.2:12	4	Babylon.	13		0.80
+Dan.2:13	1	So the	-		0.80
+Dan.2:13	2	went forth,	-		0.80
+Dan.2:13	3	they began to	-		0.80
+Dan.2:13	4	the wise men;	2		0.80
+Dan.2:13	5	they	-		0.80
+Dan.2:13	6	fellows	9,10,11		0.80
+Dan.2:13	6	to kill them.	13,14,15		0.80
+Dan.2:14	1	answered	-		0.80
+Dan.2:14	1	with counsel	3		0.80
+Dan.2:14	2	to	-		0.80
+Dan.2:14	3	the captain of	-		0.80
+Dan.2:14	4	royal	11,12		0.80
+Dan.2:14	5	to kill	-		0.80
+Dan.2:14	6	wise	-		0.80
+Dan.2:14	7	of	-		0.80
+Dan.2:15	1	Chief magistrate	4		0.80
+Dan.2:15	2	therefore has the	8		0.80
+Dan.2:15	2	preemptory	10		0.80
+Dan.2:15	2	command proceeded	9		0.80
+Dan.2:15	3	So	14		0.80
+Dan.2:15	4	made known	17		0.80
+Dan.2:15	5	matter	15,16		0.80
+Dan.2:15	5	to	-		0.80
+Dan.2:16	1	entreated	9		0.80
+Dan.2:16	2	that he	-		0.80
+Dan.2:16	3	thus	-		0.80
+Dan.2:16	4	the interpretation of it.	-		0.80
+Dan.2:17	1	So	0		0.80
+Dan.2:17	2	and	-		0.80
+Dan.2:17	2	made known	15		0.80
+Dan.2:17	3	matter	16		0.80
+Dan.2:17	3	to	-		0.80
+Dan.2:17	4	his friends.	13,14		0.80
+Dan.2:18	1	they	-		0.80
+Dan.2:18	2	mercies	2,4,6		0.80
+Dan.2:18	3	of	11		0.80
+Dan.2:18	4	friends	22		0.80
+Dan.2:18	4	might	-		0.80
+Dan.2:18	5	perish	19,25,26		0.80
+Dan.2:18	6	the rest of	27		0.80
+Dan.2:18	7	wise	-		0.80
+Dan.2:18	8	of	-		0.80
+Dan.2:19	1	was revealed	13		0.80
+Dan.2:19	1	to	-		0.80
+Dan.2:19	2	a	-		0.80
+Dan.2:19	3	of	-		0.80
+Dan.2:19	4	and	15		0.80
+Dan.2:19	5	of	-		0.80
+Dan.2:20	1	May	-		0.80
+Dan.2:20	2	of	-		0.80
+Dan.2:20	3	from everlasting and	-		0.80
+Dan.2:21	1	seasons:	5		0.80
+Dan.2:21	1	he	-		0.80
+Dan.2:21	2	removes them,	6		0.80
+Dan.2:21	3	to the	-		0.80
+Dan.2:21	4	them that have	-		0.80
+Dan.2:22	1	he	-		0.80
+Dan.2:22	2	secret matters;	4		0.80
+Dan.2:22	3	what is	7		0.80
+Dan.2:22	4	is	-		0.80
+Dan.2:23	1	give thanks	5		0.80
+Dan.2:23	1	to	-		0.80
+Dan.2:23	2	you, O	-		0.80
+Dan.2:23	3	of my	-		0.80
+Dan.2:23	4	you have	-		0.80
+Dan.2:23	5	me	-		0.80
+Dan.2:23	6	has	-		0.80
+Dan.2:23	7	to	-		0.80
+Dan.2:23	8	the things which	18		0.80
+Dan.2:23	9	asked	19		0.80
+Dan.2:23	9	of you; and you have	-		0.80
+Dan.2:23	10	known	-		0.80
+Dan.2:23	11	me	-		0.80
+Dan.2:23	12	vision.	-		0.80
+Dan.2:24	1	whom	-		0.80
+Dan.2:24	2	had	8		0.80
+Dan.2:24	3	to destroy	11		0.80
+Dan.2:24	4	wise	-		0.80
+Dan.2:24	5	of	-		0.80
+Dan.2:24	6	and	-		0.80
+Dan.2:24	7	to	-		0.80
+Dan.2:24	8	wise	19		0.80
+Dan.2:24	9	of	22		0.80
+Dan.2:24	10	in before	-		0.80
+Dan.2:24	11	I will declare the interpretation	36		0.80
+Dan.2:25	1	in	2		0.80
+Dan.2:25	2	in	-		0.80
+Dan.2:25	3	before	-		0.80
+Dan.2:25	4	I have	-		0.80
+Dan.2:25	5	a	-		0.80
+Dan.2:25	6	of the	-		0.80
+Dan.2:25	7	of Judea,	-		0.80
+Dan.2:25	8	will declare	27		0.80
+Dan.2:25	9	to	-		0.80
+Dan.2:26	1	to	5		0.80
+Dan.2:26	2	whose	-		0.80
+Dan.2:26	3	was	-		0.80
+Dan.2:26	4	you	-		0.80
+Dan.2:26	5	to	-		0.80
+Dan.2:26	6	I	-		0.80
+Dan.2:26	7	interpretation thereof?	20,21		0.80
+Dan.2:27	1	answered	0		0.80
+Dan.2:27	1	before	-		0.80
+Dan.2:27	2	asks	11		0.80
+Dan.2:27	2	the explanation of	-		0.80
+Dan.2:27	3	in the power of the	-		0.80
+Dan.2:27	4	men,	-		0.80
+Dan.2:27	4	magicians,	18		0.80
+Dan.2:27	5	or	21		0.80
+Dan.2:27	5	soothsayers	22		0.80
+Dan.2:27	6	declare to	-		0.80
+Dan.2:28	1	there	-		0.80
+Dan.2:28	2	a	-		0.80
+Dan.2:28	3	and he has	7		0.80
+Dan.2:28	4	known	-		0.80
+Dan.2:28	4	to	9		0.80
+Dan.2:28	5	what things	12		0.80
+Dan.2:28	5	must	13		0.80
+Dan.2:28	6	pass in the	-		0.80
+Dan.2:28	7	Your dream, and the visions of your head upon your bed, are as follows,	-		0.80
+Dan.2:29	1	O king: your thoughts upon your bed arose as to what must come to pass hereafter:	-		0.80
+Dan.2:29	2	he	-		0.80
+Dan.2:29	3	has	-		0.80
+Dan.2:29	4	known to	-		0.80
+Dan.2:29	5	what	-		0.80
+Dan.2:29	5	must come	-		0.80
+Dan.2:29	6	pass.	-		0.80
+Dan.2:30	1	Moreover,	0,1		0.80
+Dan.2:30	2	has	-		0.80
+Dan.2:30	3	been revealed	-		0.80
+Dan.2:30	3	to	-		0.80
+Dan.2:30	4	reason of	-		0.80
+Dan.2:30	5	which	-		0.80
+Dan.2:30	6	for the sake of	19,20		0.80
+Dan.2:30	7	known	-		0.80
+Dan.2:30	8	interpretation to the	-		0.80
+Dan.2:30	9	thoughts of your	-		0.80
+Dan.2:31	1	O	-		0.80
+Dan.2:31	2	an	7		0.80
+Dan.2:31	3	of	-		0.80
+Dan.2:31	4	before	21		0.80
+Dan.2:31	5	face;	-		0.80
+Dan.2:31	6	form	25		0.80
+Dan.2:31	6	of it was	26,27		0.80
+Dan.2:31	6	terrible.	28		0.80
+Dan.2:32	1	an image,	-		0.80
+Dan.2:32	2	which was of	-		0.80
+Dan.2:32	2	fine	7		0.80
+Dan.2:32	3	its hands	-		0.80
+Dan.2:32	4	breast	8,9		0.80
+Dan.2:32	5	of	-		0.80
+Dan.2:32	6	its	-		0.80
+Dan.2:32	7	of	-		0.80
+Dan.2:33	1	its	-		0.80
+Dan.2:33	2	of	-		0.80
+Dan.2:33	3	its	-		0.80
+Dan.2:33	4	of	-		0.80
+Dan.2:33	5	of	-		0.80
+Dan.2:34	1	You	-		0.80
+Dan.2:34	2	a	-		0.80
+Dan.2:34	3	was cut	3		0.80
+Dan.2:34	4	of a	-		0.80
+Dan.2:34	5	it	-		0.80
+Dan.2:34	6	its	-		0.80
+Dan.2:34	7	of	-		0.80
+Dan.2:34	8	utterly reduced	21		0.80
+Dan.2:34	9	to powder.	-		0.80
+Dan.2:35	1	once for all	3		0.80
+Dan.2:35	2	earthenware,	-		0.80
+Dan.2:35	2	the	-		0.80
+Dan.2:35	3	ground to powder,	1		0.80
+Dan.2:35	4	the summer	23		0.80
+Dan.2:35	5	floor;	-		0.80
+Dan.2:35	6	the violence of	-		0.80
+Dan.2:35	7	carried	26		0.80
+Dan.2:35	8	away,	-		0.80
+Dan.2:35	9	no place	30,31		0.80
+Dan.2:35	9	was found	32		0.80
+Dan.2:35	9	for	-		0.80
+Dan.2:35	10	which had	38		0.80
+Dan.2:35	11	a	-		0.80
+Dan.2:36	1	is	-		0.80
+Dan.2:36	2	we will tell	-		0.80
+Dan.2:36	3	before	8		0.80
+Dan.2:37	1	O	-		0.80
+Dan.2:37	2	are a	-		0.80
+Dan.2:37	3	of	-		0.80
+Dan.2:37	4	to whom	5		0.80
+Dan.2:37	5	of	8		0.80
+Dan.2:37	6	has	-		0.80
+Dan.2:37	7	a	-		0.80
+Dan.2:38	1	every place where	-		0.80
+Dan.2:38	2	dwell:	-		0.80
+Dan.2:38	3	he has	-		0.80
+Dan.2:38	4	into your	18,19		0.80
+Dan.2:38	5	the	-		0.80
+Dan.2:38	6	beasts of the field,	-		0.80
+Dan.2:38	7	the	-		0.80
+Dan.2:38	8	of	-		0.80
+Dan.2:38	9	of	-		0.80
+Dan.2:38	10	and he has	-		0.80
+Dan.2:38	11	of	-		0.80
+Dan.2:39	1	You are the head of gold.	-		0.80
+Dan.2:39	2	shall	-		0.80
+Dan.2:39	3	to	-		0.80
+Dan.2:39	4	an a	-		0.80
+Dan.2:39	5	which is the	-		0.80
+Dan.2:39	6	shall have dominion	-		0.80
+Dan.2:40	1	a	-		0.80
+Dan.2:40	2	which shall be	-		0.80
+Dan.2:40	3	to	-		0.80
+Dan.2:40	4	things, so shall it beat to powder	-		0.80
+Dan.2:40	5	subdue.	-		0.80
+Dan.2:41	1	whereas	1		0.80
+Dan.2:41	1	you	-		0.80
+Dan.2:41	2	of	-		0.80
+Dan.2:41	2	earthenware	12,13		0.80
+Dan.2:41	2	and	-		0.80
+Dan.2:41	3	of	-		0.80
+Dan.2:41	4	shall be divided;	19,20		0.80
+Dan.2:41	5	there shall	-		0.80
+Dan.2:41	6	of the strength of iron,	-		0.80
+Dan.2:41	7	you	-		0.80
+Dan.2:41	8	mixed	28		0.80
+Dan.2:41	8	with	29,30		0.80
+Dan.2:41	8	earthenware.	31,32		0.80
+Dan.2:42	1	whereas	-		0.80
+Dan.2:42	2	of	-		0.80
+Dan.2:42	3	were	-		0.80
+Dan.2:42	4	of	-		0.80
+Dan.2:42	5	of	-		0.80
+Dan.2:42	6	of	-		0.80
+Dan.2:42	7	shall	-		0.80
+Dan.2:42	8	of it shall	-		0.80
+Dan.2:43	1	Whereas	1		0.80
+Dan.2:43	1	you	-		0.80
+Dan.2:43	2	with	7		0.80
+Dan.2:43	2	earthenware,	8,9		0.80
+Dan.2:43	2	they shall	-		0.80
+Dan.2:43	3	mingled with the seed of	13,14		0.80
+Dan.2:43	4	they shall	17		0.80
+Dan.2:43	5	cleave	19,21	unsure	0.50
+Dan.2:43	6	does not	24		0.80
+Dan.2:43	7	with	29		0.80
+Dan.2:44	1	of those	4,6		0.80
+Dan.2:44	2	of	10		0.80
+Dan.2:44	3	shall	-		0.80
+Dan.2:44	4	up a	13		0.80
+Dan.2:44	5	shall never	-		0.80
+Dan.2:44	6	his	-		0.80
+Dan.2:44	7	shall	-		0.80
+Dan.2:44	8	be left	30		0.80
+Dan.2:44	9	people,	27		0.80
+Dan.2:44	10	shall beat to pieces	31		0.80
+Dan.2:44	11	grind to powder	34		0.80
+Dan.2:44	11	all other	37		0.80
+Dan.2:44	12	shall	-		0.80
+Dan.2:45	1	Whereas	0		0.80
+Dan.2:45	1	you	-		0.80
+Dan.2:45	2	that a	-		0.80
+Dan.2:45	3	was cut	4		0.80
+Dan.2:45	4	of a	-		0.80
+Dan.2:45	5	beat to pieces	9		0.80
+Dan.2:45	6	has made known	27		0.80
+Dan.2:45	7	what must happen	30,31		0.80
+Dan.2:45	7	hereafter:	-		0.80
+Dan.2:45	8	dream	39		0.80
+Dan.2:45	8	is true,	37		0.80
+Dan.2:45	9	interpretation	44		0.80
+Dan.2:45	9	thereof	-		0.80
+Dan.2:45	9	sure.	41		0.80
+Dan.2:46	1	his	-		0.80
+Dan.2:46	2	and	-		0.80
+Dan.2:46	3	gave orders	12		0.80
+Dan.2:46	3	to offer	16		0.80
+Dan.2:46	3	to	-		0.80
+Dan.2:46	4	gifts	13		0.80
+Dan.2:46	5	incense.	15		0.80
+Dan.2:47	1	answered	1		0.80
+Dan.2:47	1	and	-		0.80
+Dan.2:47	2	Of a	-		0.80
+Dan.2:47	3	your	-		0.80
+Dan.2:47	4	a	-		0.80
+Dan.2:47	5	of	15		0.80
+Dan.2:47	6	of	19		0.80
+Dan.2:47	7	who	21		0.80
+Dan.2:47	8	have been	-		0.80
+Dan.2:48	1	And	0		0.80
+Dan.2:48	2	him	-		0.80
+Dan.2:48	3	abundant	11		0.80
+Dan.2:48	4	set	12		0.80
+Dan.2:48	4	him	-		0.80
+Dan.2:48	5	whole province of	15,16		0.80
+Dan.2:48	5	Babylon,	17		0.80
+Dan.2:48	6	over	-		0.80
+Dan.2:48	7	wise	-		0.80
+Dan.2:48	8	of	-		0.80
+Dan.2:49	1	of	-		0.80
+Dan.2:49	2	and he	5		0.80
+Dan.2:49	3	the affairs of	8,9		0.80
+Dan.2:49	3	the province of Babylon:	10,11		0.80
+Dan.2:49	3	but	-		0.80
+Dan.2:1	ok	reign	7		0.80
+Dan.2:4	ok	the	22		0.80
+Dan.2:4	ok	you	16		0.80
+Dan.2:4	ok	your	19		0.80
+Dan.2:4	ok	interpretation.	25		0.80
+Dan.2:5	ok	known	15		0.80
+Dan.2:5	ok	interpretation,	24		0.80
+Dan.2:5	ok	destroyed,	27		0.80
+Dan.2:5	ok	houses	32		0.80
+Dan.2:8	ok	I	17		0.80
+Dan.2:9	ok	then	28		0.80
+Dan.2:9	ok	that	34		0.80
+Dan.2:9	ok	me	21		0.80
+Dan.2:9	ok	to	20		0.80
+Dan.2:9	ok	interpretation	43		0.80
+Dan.2:9	ok	thereof.	44		0.80
+Dan.2:10	ok	man	8		0.80
+Dan.2:10	ok	who	17		0.80
+Dan.2:10	ok	as	19		0.80
+Dan.2:10	ok	no	30		0.80
+Dan.2:10	ok	great	23		0.80
+Dan.2:11	ok	question	2		0.80
+Dan.2:11	ok	answer	14		0.80
+Dan.2:11	ok	any	27		0.80
+Dan.2:14	ok	prudence	5		0.80
+Dan.2:14	ok	Babylon;	19		0.80
+Dan.2:19	ok	mystery	10		0.80
+Dan.2:20	ok	everlasting:	10		0.80
+Dan.2:20	ok	understanding	16		0.80
+Dan.2:21	ok	prudence	17		0.80
+Dan.2:22	ok	reveals	0		0.80
+Dan.2:23	ok	power,	11		0.80
+Dan.2:23	ok	made	15		0.80
+Dan.2:23	ok	known	16		0.80
+Dan.2:23	ok	me	17		0.80
+Dan.2:23	ok	we	13		0.80
+Dan.2:24	ok	Babylon,	16		0.80
+Dan.2:24	ok	Babylon,	23		0.80
+Dan.2:26	ok	Canst	11		0.80
+Dan.2:26	ok	dream	15		0.80
+Dan.2:27	ok	and	17		0.80
+Dan.2:28	ok	revealing	5		0.80
+Dan.2:29	ok	that	5		0.80
+Dan.2:29	ok	reveals	1		0.80
+Dan.2:30	ok	me	25		0.80
+Dan.2:30	ok	me	9		0.80
+Dan.2:30	ok	others	13		0.80
+Dan.2:31	ok	excellent,	19		0.80
+Dan.2:32	ok	and	0		0.80
+Dan.2:32	ok	brass,	19		0.80
+Dan.2:35	ok	were	2		0.80
+Dan.2:35	ok	and	15		0.80
+Dan.2:35	ok	filled	46		0.80
+Dan.2:36	ok	dream;	2		0.80
+Dan.2:36	ok	interpretation	5		0.80
+Dan.2:37	ok	powerful	11		0.80
+Dan.2:37	ok	strong	17		0.80
+Dan.2:38	ok	children	3		0.80
+Dan.2:38	ok	hand	20		0.80
+Dan.2:39	ok	inferior	5		0.80
+Dan.2:39	ok	brass,	11		0.80
+Dan.2:41	ok	toes,	8		0.80
+Dan.2:41	ok	yet	15		0.80
+Dan.2:42	ok	toes	2		0.80
+Dan.2:42	ok	broken.	24		0.80
+Dan.2:43	ok	together,	6		0.80
+Dan.2:44	ok	days	3		0.80
+Dan.2:44	ok	it	23		0.80
+Dan.2:44	ok	ever.	43		0.80
+Dan.2:45	ok	brass,	16		0.80
+Dan.2:47	ok	reveals	22		0.80
+Dan.2:47	ok	reveal	28		0.80
+Dan.2:48	ok	and	22		0.80
+Dan.2:48	ok	made	19		0.80
+Dan.2:48	ok	satrap	23		0.80
+Dan.2:48	ok	Babylon.	27		0.80
+Dan.2:49	ok	asked	2		0.80
+Dan.2:5	fix	shall be spoiled.	29,33,34,35		0.80
+Dan.2:6	fix	make known	4		0.80
+Dan.2:6	fix	tell	18		0.80
+Dan.2:6	fix	interpretation thereof,	8,9,10		0.80
+Dan.2:9	fix	do	-		0.80
+Dan.2:9	fix	utter	19		0.80
+Dan.2:9	fix	declare	12		0.80
+Dan.2:10	fix	said,	-		0.80
+Dan.2:10	fix	make known	14		0.80
+Dan.2:10	fix	The	-		0.80
+Dan.2:10	fix	asks	20,21		0.80
+Dan.2:10	fix	before	4		0.80
+Dan.2:10	fix	able to	13		0.80
+Dan.2:11	fix	asks	4		0.80
+Dan.2:11	fix	difficult,	6,9		0.80
+Dan.2:11	fix	no one	11		0.80
+Dan.2:11	fix	is not	23,24,32		0.80
+Dan.2:11	fix	but the gods,	18,19,20,21		0.80
+Dan.2:14	fix	answered	2		0.80
+Dan.2:14	fix	saying,	-		0.80
+Dan.2:14	fix	gone forth	14,15		0.80
+Dan.2:16	fix	might thus declare	18,19		0.80
+Dan.2:21	fix	to them that have	15,16,18		0.80
+Dan.2:21	fix	prudence	14		0.80
+Dan.2:21	fix	understanding:	17		0.80
+Dan.2:24	fix	in before	29		0.80
+Dan.2:24	fix	to the	34		0.80
+Dan.2:25	fix	before	7		0.80
+Dan.2:25	fix	to him,	12		0.80
+Dan.2:25	fix	children	21		0.80
+Dan.2:25	fix	man	15,16		0.80
+Dan.2:25	fix	the interpretation	28		0.80
+Dan.2:25	fix	of Judea,	22,23		0.80
+Dan.2:23	fix	made known to me the king's	21,22,23,24		0.80
+Dan.2:27	fix	the explanation of	24		0.80
+Dan.2:27	fix	king.	-		0.80
+Dan.2:27	fix	to	-		0.80
+Dan.2:27	fix	before	4		0.80
+Dan.2:28	fix	to pass in the	15,17		0.80
+Dan.2:29	fix	must come to pass.	6,7		0.80
+Dan.2:30	fix	living,	-		0.80
+Dan.2:30	fix	been revealed	17		0.80
+Dan.2:30	fix	might	-		0.80
+Dan.2:30	fix	thoughts of your	27		0.80
+Dan.2:35	fix	earthenware,	8		0.80
+Dan.2:35	fix	brass,	11		0.80
+Dan.2:35	fix	from	-		0.80
+Dan.2:35	fix	for	33		0.80
+Dan.2:36	fix	we will tell	7		0.80
+Dan.2:36	fix	thereof	-		0.80
+Dan.2:38	fix	given	17		0.80
+Dan.2:38	fix	beasts of the field,	7		0.80
+Dan.2:38	fix	made you lord	21,22,24		0.80
+Dan.2:38	fix	the sky	11		0.80
+Dan.2:40	fix	beats to powder	11,12		0.80
+Dan.2:40	fix	subdues	16,19		0.80
+Dan.2:43	fix	mix itself	27,28		0.80
+Dan.2:44	fix	to	-		0.80
+Dan.2:44	fix	shall never	16,17,18,19,20		0.80
+Dan.2:45	fix	hereafter:	32,33,34,35		0.80
+Dan.2:45	fix	to	-		0.80
+Dan.2:45	fix	it	-		0.80
+Dan.2:45	fix	thereof	43		0.80
+Dan.2:47	fix	your God	12,13		0.80
+Dan.2:47	fix	you	-		0.80
+Dan.2:47	fix	Of a truth	8,9		0.80
+Dan.2:47	fix	able to	27		0.80
+Dan.2:48	fix	the king promoted	1,2,3,5		0.80
+Dan.2:9	fix	me my dream,	31		0.80
