@@ -1,0 +1,403 @@
+ref	run	text	g	mark	confidence
+1ki.1:1	1	was	-		0.80
+1ki.1:1	2	and	-		0.80
+1ki.1:1	3	in	-		0.80
+1ki.1:1	4	they	-		0.80
+1ki.1:1	5	with	-		0.80
+1ki.1:1	6	he was	-		0.80
+1ki.1:2	1	his	-		0.80
+1ki.1:2	1	servants	2,3		0.80
+1ki.1:2	2	Let	-		0.80
+1ki.1:2	3	a	-		0.80
+1ki.1:2	4	she shall	-		0.80
+1ki.1:2	5	on	-		0.80
+1ki.1:2	6	cherish	-		0.80
+1ki.1:2	7	shall	-		0.80
+1ki.1:3	1	So	0		0.80
+1ki.1:3	1	they	-		0.80
+1ki.1:3	2	for a	-		0.80
+1ki.1:3	3	of	-		0.80
+1ki.1:3	4	the	-		0.80
+1ki.1:3	5	of	-		0.80
+1ki.1:3	6	they	-		0.80
+1ki.1:3	7	brought	15		0.80
+1ki.1:3	7	her	-		0.80
+1ki.1:4	1	damsel	2		0.80
+1ki.1:4	2	extremely beautiful,	-		0.80
+1ki.1:4	3	she	-		0.80
+1ki.1:4	3	cherished	8		0.80
+1ki.1:4	4	but	14		0.80
+1ki.1:5	1	the	-		0.80
+1ki.1:5	2	of	-		0.80
+1ki.1:5	2	Aggith	3		0.80
+1ki.1:5	2	exalted himself,	4		0.80
+1ki.1:5	3	will be	-		0.80
+1ki.1:5	4	he	-		0.80
+1ki.1:5	5	for	-		0.80
+1ki.1:5	6	to	-		0.80
+1ki.1:6	1	at any time	1	unsure	0.50
+1ki.1:6	1	checked	2		0.80
+1ki.1:6	2	Why	9,10		0.80
+1ki.1:6	2	have	-		0.80
+1ki.1:6	3	thus?	-		0.80
+1ki.1:6	4	was	-		0.80
+1ki.1:6	4	also	14		0.80
+1ki.1:6	5	handsome	16		0.80
+1ki.1:6	5	in appearance,	17,18		0.80
+1ki.1:6	6	mother	-		0.80
+1ki.1:6	7	him	-		0.80
+1ki.1:7	1	conferred	1,3		0.80
+1ki.1:7	2	of	-		0.80
+1ki.1:7	3	they	-		0.80
+1ki.1:8	1	But	0		0.80
+1ki.1:8	2	the	-		0.80
+1ki.1:8	3	of	-		0.80
+1ki.1:8	4	mighty men	17,18		0.80
+1ki.1:8	4	of David,	20		0.80
+1ki.1:8	4	did	-		0.80
+1ki.1:9	1	by	8		0.80
+1ki.1:9	2	stone of	9		0.80
+1ki.1:9	3	he	-		0.80
+1ki.1:9	4	all	-		0.80
+1ki.1:9	5	brethren,	19,20		0.80
+1ki.1:9	6	all	-		0.80
+1ki.1:9	7	adult men of	24		0.80
+1ki.1:9	8	of	-		0.80
+1ki.1:10	1	But	0		0.80
+1ki.1:10	2	mighty men,	9		0.80
+1ki.1:10	3	his	-		0.80
+1ki.1:10	4	did	-		0.80
+1ki.1:11	1	the	-		0.80
+1ki.1:11	2	of	-		0.80
+1ki.1:11	3	Have you	-		0.80
+1ki.1:11	4	the	-		0.80
+1ki.1:11	5	of	-		0.80
+1ki.1:11	6	our	18		0.80
+1ki.1:11	7	it	-		0.80
+1ki.1:12	1	let me, I pray, give	3,5		0.80
+1ki.1:12	2	shall	-		0.80
+1ki.1:12	2	rescue	8		0.80
+1ki.1:12	2	your	-		0.80
+1ki.1:12	2	life,	9,10		0.80
+1ki.1:12	3	of	-		0.80
+1ki.1:13	1	Haste,	-		0.80
+1ki.1:13	2	in	-		0.80
+1ki.1:13	3	shall	-		0.80
+1ki.1:13	4	Have	-		0.80
+1ki.1:13	5	O	-		0.80
+1ki.1:13	6	to	-		0.80
+1ki.1:13	7	handmaid,	17,18		0.80
+1ki.1:13	8	Your	-		0.80
+1ki.1:13	9	shall	-		0.80
+1ki.1:13	10	shall	-		0.80
+1ki.1:13	11	why then does	-		0.80
+1ki.1:14	1	while	-		0.80
+1ki.1:14	2	are	-		0.80
+1ki.1:14	3	also	9		0.80
+1ki.1:14	3	will	-		0.80
+1ki.1:14	4	in	-		0.80
+1ki.1:14	5	will	-		0.80
+1ki.1:14	6	your	-		0.80
+1ki.1:15	1	So	-		0.80
+1ki.1:15	2	in	-		0.80
+1ki.1:15	3	was	-		0.80
+1ki.1:15	4	was	-		0.80
+1ki.1:15	5	to	-		0.80
+1ki.1:16	1	bowed,	1		0.80
+1ki.1:16	2	did	-		0.80
+1ki.1:16	3	to	-		0.80
+1ki.1:16	4	What	11		0.80
+1ki.1:16	5	request?	-		0.80
+1ki.1:17	1	she	0		0.80
+1ki.1:17	2	My	-		0.80
+1ki.1:17	3	did	-		0.80
+1ki.1:17	4	Lord	-		0.80
+1ki.1:17	5	to	-		0.80
+1ki.1:17	6	handmaid,	10,11		0.80
+1ki.1:17	7	shall	-		0.80
+1ki.1:17	8	shall	-		0.80
+1ki.1:18	1	O	-		0.80
+1ki.1:18	2	it	-		0.80
+1ki.1:19	1	he has	-		0.80
+1ki.1:19	2	has	-		0.80
+1ki.1:19	3	of	-		0.80
+1ki.1:19	4	but	26		0.80
+1ki.1:19	5	servant	29,30		0.80
+1ki.1:19	5	he has	-		0.80
+1ki.1:20	1	O	-		0.80
+1ki.1:20	2	of	-		0.80
+1ki.1:20	3	are upon	-		0.80
+1ki.1:20	4	who	13		0.80
+1ki.1:20	4	shall	-		0.80
+1ki.1:20	5	of	-		0.80
+1ki.1:21	1	shall come	-		0.80
+1ki.1:21	2	pass,	-		0.80
+1ki.1:21	3	shall	-		0.80
+1ki.1:21	4	his	-		0.80
+1ki.1:21	5	that	14	unsure	0.50
+1ki.1:21	6	shall	-		0.80
+1ki.1:22	1	was	-		0.80
+1ki.1:22	1	yet talking	4		0.80
+1ki.1:22	2	it was reported to the king,	-		0.80
+1ki.1:23	1	is here:	-		0.80
+1ki.1:23	2	in to	-		0.80
+1ki.1:23	3	presence,	10,11		0.80
+1ki.1:23	4	did	-		0.80
+1ki.1:23	5	to	-		0.80
+1ki.1:23	6	with	18		0.80
+1ki.1:23	6	his	-		0.80
+1ki.1:24	1	O	-		0.80
+1ki.1:24	2	did	-		0.80
+1ki.1:24	3	shall	-		0.80
+1ki.1:24	4	shall	-		0.80
+1ki.1:25	1	he has	-		0.80
+1ki.1:25	2	down	-		0.80
+1ki.1:25	3	has	-		0.80
+1ki.1:25	4	has	-		0.80
+1ki.1:25	5	of	-		0.80
+1ki.1:25	6	they	-		0.80
+1ki.1:25	7	they	-		0.80
+1ki.1:25	8	Long	-		0.80
+1ki.1:26	1	But	0		0.80
+1ki.1:26	2	has	-		0.80
+1ki.1:26	3	servant,	-		0.80
+1ki.1:26	4	the	-		0.80
+1ki.1:26	5	of	-		0.80
+1ki.1:26	6	servant.	16,17		0.80
+1ki.1:27	1	Has	0	unsure	0.50
+1ki.1:27	2	matter	8,9		0.80
+1ki.1:27	2	happened	-		0.80
+1ki.1:27	3	authority of	-		0.80
+1ki.1:27	4	have you	-		0.80
+1ki.1:27	5	servant	-		0.80
+1ki.1:27	5	who	17		0.80
+1ki.1:27	5	shall	-		0.80
+1ki.1:27	6	of	-		0.80
+1ki.1:27	7	the	-		0.80
+1ki.1:28	1	king	-		0.80
+1ki.1:28	1	David	2		0.80
+1ki.1:28	2	she	-		0.80
+1ki.1:28	3	in	-		0.80
+1ki.1:29	1	As the	-		0.80
+1ki.1:29	2	of	-		0.80
+1ki.1:30	1	I	-		0.80
+1ki.1:30	2	to	-		0.80
+1ki.1:30	3	the	-		0.80
+1ki.1:30	4	of	-		0.80
+1ki.1:30	5	shall	-		0.80
+1ki.1:30	6	shall	-		0.80
+1ki.1:30	7	my	-		0.80
+1ki.1:30	8	in	-		0.80
+1ki.1:30	9	stead,	25		0.80
+1ki.1:30	10	will	-		0.80
+1ki.1:31	1	bowed	1		0.80
+1ki.1:31	1	with her	-		0.80
+1ki.1:31	2	did	-		0.80
+1ki.1:31	3	Let	-		0.80
+1ki.1:32	1	David	4		0.80
+1ki.1:32	2	the	-		0.80
+1ki.1:32	3	of	-		0.80
+1ki.1:32	4	they	-		0.80
+1ki.1:32	5	in	-		0.80
+1ki.1:33	1	to	-		0.80
+1ki.1:33	2	servants of	6,7		0.80
+1ki.1:33	3	my own	22,23		0.80
+1ki.1:33	4	down	-		0.80
+1ki.1:34	1	let	-		0.80
+1ki.1:34	2	be	-		0.80
+1ki.1:34	3	do you⌃	-		0.80
+1ki.1:34	4	the	-		0.80
+1ki.1:34	5	you⌃ shall	-		0.80
+1ki.1:34	6	Let	-		0.80
+1ki.1:35	1	he shall	-		0.80
+1ki.1:35	2	in	-		0.80
+1ki.1:35	3	stead:	8		0.80
+1ki.1:35	4	have given charge	12		0.80
+1ki.1:35	4	that he should	13	unsure	0.50
+1ki.1:35	5	a	-		0.80
+1ki.1:36	1	the	-		0.80
+1ki.1:36	2	of	-		0.80
+1ki.1:36	3	let it	-		0.80
+1ki.1:36	4	may	-		0.80
+1ki.1:36	5	Lord	-		0.80
+1ki.1:36	6	of	-		0.80
+1ki.1:36	7	confirm	11		0.80
+1ki.1:36	7	it.	-		0.80
+1ki.1:37	1	the	-		0.80
+1ki.1:37	2	let him	-		0.80
+1ki.1:37	3	let him	-		0.80
+1ki.1:37	4	of	-		0.80
+1ki.1:38	1	down,	-		0.80
+1ki.1:38	2	of	-		0.80
+1ki.1:38	3	they	-		0.80
+1ki.1:38	4	of	-		0.80
+1ki.1:38	5	away	-		0.80
+1ki.1:39	1	of	7		0.80
+1ki.1:39	2	of	-		0.80
+1ki.1:39	3	blew the	-		0.80
+1ki.1:39	4	Let	-		0.80
+1ki.1:40	1	up	-		0.80
+1ki.1:40	2	they	-		0.80
+1ki.1:40	3	with	-		0.80
+1ki.1:40	4	quaked	16		0.80
+1ki.1:41	1	guests	5,6		0.80
+1ki.1:41	2	had just left off	10		0.80
+1ki.1:41	3	of	-		0.80
+1ki.1:41	4	What	21		0.80
+1ki.1:41	4	means	-		0.80
+1ki.1:41	5	of	-		0.80
+1ki.1:41	6	in	-		0.80
+1ki.1:42	1	was yet	-		0.80
+1ki.1:42	2	the	-		0.80
+1ki.1:42	3	of	-		0.80
+1ki.1:42	4	in:	-		0.80
+1ki.1:42	5	in,	-		0.80
+1ki.1:42	6	you are a mighty	-		0.80
+1ki.1:42	7	bring glad tidings.	21,22		0.80
+1ki.1:43	1	our	9		0.80
+1ki.1:43	2	has	-		0.80
+1ki.1:43	3	king:	-		0.80
+1ki.1:44	1	has	-		0.80
+1ki.1:44	2	the	-		0.80
+1ki.1:44	3	of	-		0.80
+1ki.1:44	4	they have	-		0.80
+1ki.1:44	5	mule;	-		0.80
+1ki.1:45	1	have	-		0.80
+1ki.1:45	2	have gone	-		0.80
+1ki.1:45	3	is	-		0.80
+1ki.1:45	4	you⌃ have	-		0.80
+1ki.1:46	1	is	-		0.80
+1ki.1:46	2	the	-		0.80
+1ki.1:46	3	of the	-		0.80
+1ki.1:47	1	of	-		0.80
+1ki.1:47	2	have	-		0.80
+1ki.1:47	3	in to	-		0.80
+1ki.1:47	4	our	9		0.80
+1ki.1:47	5	make	-		0.80
+1ki.1:47	6	of	-		0.80
+1ki.1:47	7	than	20,21		0.80
+1ki.1:47	8	greater	-		0.80
+1ki.1:47	8	than	29,30		0.80
+1ki.1:47	9	his	-		0.80
+1ki.1:48	1	Moreover	0,1		0.80
+1ki.1:48	2	be	-		0.80
+1ki.1:48	2	the	8		0.80
+1ki.1:48	3	of	-		0.80
+1ki.1:48	4	has	-		0.80
+1ki.1:48	4	this day	13		0.80
+1ki.1:48	4	appointed	12		0.80
+1ki.1:48	4	one	15		0.80
+1ki.1:48	5	it.	-		0.80
+1ki.1:49	1	of	-		0.80
+1ki.1:49	2	were dismayed,	1		0.80
+1ki.1:49	3	every	-		0.80
+1ki.1:49	4	way.	9,10,11		0.80
+1ki.1:50	1	because	4		0.80
+1ki.1:50	2	laid hold on	11		0.80
+1ki.1:50	3	of	-		0.80
+1ki.1:51	1	it was	-		0.80
+1ki.1:51	2	to	2		0.80
+1ki.1:51	3	of	-		0.80
+1ki.1:51	4	Let	-		0.80
+1ki.1:51	5	to	-		0.80
+1ki.1:51	6	this	-		0.80
+1ki.1:51	7	that	22	unsure	0.50
+1ki.1:51	7	he will	-		0.80
+1ki.1:51	8	servant	25,26		0.80
+1ki.1:51	9	the	-		0.80
+1ki.1:52	1	he should	-		0.80
+1ki.1:52	2	a valiant man,	5,6,7		0.80
+1ki.1:52	2	there shall not	8	unsure	0.50
+1ki.1:52	2	a	-		0.80
+1ki.1:52	3	of	10		0.80
+1ki.1:52	4	fall	9		0.80
+1ki.1:52	5	but	16		0.80
+1ki.1:52	6	be	-		0.80
+1ki.1:52	7	him,	-		0.80
+1ki.1:52	8	shall	-		0.80
+1ki.1:53	1	they	-		0.80
+1ki.1:53	2	away	-		0.80
+1ki.1:53	3	he	-		0.80
+1ki.1:53	4	in	-		0.80
+1ki.1:53	5	did obeisance	14		0.80
+1ki.1:53	5	to	15		0.80
+1ki.1:53	5	king	-		0.80
+1ki.1:53	6	to	-		0.80
+1ki.1:53	7	Go	21		0.80
+1ki.1:1	ok	covered	8		0.80
+1ki.1:2	ok	wait	11		0.80
+1ki.1:2	ok	lie	19		0.80
+1ki.1:2	ok	be	15		0.80
+1ki.1:3	ok	coasts	6		0.80
+1ki.1:3	ok	Abisag	11		0.80
+1ki.1:5	ok	prepared	9		0.80
+1ki.1:7	ok	followed	16		0.80
+1ki.1:9	ok	calves	5		0.80
+1ki.1:9	ok	near	14		0.80
+1ki.1:9	ok	servants	26		0.80
+1ki.1:11	ok	Aggith	14		0.80
+1ki.1:13	ok	you	24		0.80
+1ki.1:13	ok	your	19		0.80
+1ki.1:14	ok	confirm	14		0.80
+1ki.1:15	ok	Abisag	15		0.80
+1ki.1:19	ok	calves	2		0.80
+1ki.1:19	ok	abundance,	8		0.80
+1ki.1:19	ok	commander-in-chief	23		0.80
+1ki.1:19	ok	host;	25		0.80
+1ki.1:20	ok	tell	11		0.80
+1ki.1:21	ok	it	13		0.80
+1ki.1:21	ok	offenders.	22		0.80
+1ki.1:22	ok	while	2		0.80
+1ki.1:23	ok	he	20		0.80
+1ki.1:25	ok	calves	5		0.80
+1ki.1:25	ok	abundance,	11		0.80
+1ki.1:25	ok	army,	23		0.80
+1ki.1:26	ok	not	19		0.80
+1ki.1:27	ok	this	10		0.80
+1ki.1:30	ok	my	26		0.80
+1ki.1:30	ok	I	24		0.80
+1ki.1:31	ok	to	3		0.80
+1ki.1:31	ok	ever.	23		0.80
+1ki.1:34	ok	trumpet,	17		0.80
+1ki.1:35	ok	prince	16		0.80
+1ki.1:37	ok	exalt	14		0.80
+1ki.1:38	ok	mounted	20		0.80
+1ki.1:40	ok	choirs,	10		0.80
+1ki.1:41	ok	trumpet,	18		0.80
+1ki.1:41	ok	tumult?	26		0.80
+1ki.1:42	ok	While	0		0.80
+1ki.1:44	ok	mounted	25		0.80
+1ki.1:47	ok	servants	3		0.80
+1ki.1:48	ok	sitting	18		0.80
+1ki.1:49	ok	guests	4		0.80
+1ki.1:50	ok	arose,	7		0.80
+1ki.1:52	ok	die.	22		0.80
+1ki.1:2	fix	for	-		0.80
+1ki.1:2	fix	cherish	17		0.80
+1ki.1:3	fix	fair damsel	2,3		0.80
+1ki.1:4	fix	to	-		0.80
+1ki.1:4	fix	extremely beautiful,	3,4,5		0.80
+1ki.1:8	fix	follow	22,23		0.80
+1ki.1:13	fix	Haste, and go	0,1		0.80
+1ki.1:13	fix	why then does	36,37,38		0.80
+1ki.1:13	fix	you shall speak	7		0.80
+1ki.1:13	fix	Your	24		0.80
+1ki.1:21	fix	shall come to pass,	1		0.80
+1ki.1:25	fix	gone down	1		0.80
+1ki.1:25	fix	Long live	38		0.80
+1ki.1:26	fix	invited	20		0.80
+1ki.1:26	fix	servant,	3,4		0.80
+1ki.1:27	fix	to	-		0.80
+1ki.1:27	fix	happened	7		0.80
+1ki.1:27	fix	made known	13		0.80
+1ki.1:27	fix	servant	14,15		0.80
+1ki.1:38	fix	went down,	1		0.80
+1ki.1:38	fix	led him away	30,31		0.80
+1ki.1:39	fix	blew the trumpet;	17,18,19		0.80
+1ki.1:40	fix	went up	1		0.80
+1ki.1:42	fix	you are a mighty man, and you come to	16,17,18,19,20		0.80
+1ki.1:43	fix	made Solomon king:	13,14,15		0.80
+1ki.1:43	fix	Verily	5,6		0.80
+1ki.1:44	fix	the king's mule;	28,29,30,31		0.80
+1ki.1:45	fix	have gone up	14		0.80
+1ki.1:53	fix	brought him away	6,7		0.80

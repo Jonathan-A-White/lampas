@@ -1,0 +1,203 @@
+ref	run	text	g	mark	confidence
+1ki.4:2	1	the	-		0.80
+1ki.4:2	1	princes	2		0.80
+1ki.4:2	2	had;	-		0.80
+1ki.4:2	3	of	-		0.80
+1ki.4:3	1	of	-		0.80
+1ki.4:3	2	of	-		0.80
+1ki.4:4	1	Banaeas son of Jodae over the host; and	-		0.80
+1ki.4:4	2	were	-		0.80
+1ki.4:5	1	the	-		0.80
+1ki.4:5	2	of	-		0.80
+1ki.4:5	3	was	-		0.80
+1ki.4:5	4	of	-		0.80
+1ki.4:5	5	was	-		0.80
+1ki.4:6	1	chief	-		0.80
+1ki.4:6	1	steward;	7		0.80
+1ki.4:6	2	the	-		0.80
+1ki.4:6	3	of	-		0.80
+1ki.4:6	4	was	-		0.80
+1ki.4:6	5	the	-		0.80
+1ki.4:6	6	of	-		0.80
+1ki.4:7	1	had	-		0.80
+1ki.4:7	2	for	-		0.80
+1ki.4:7	3	each	-		0.80
+1ki.4:7	4	turn came	-		0.80
+1ki.4:7	5	supply	23		0.80
+1ki.4:7	5	for a month	15		0.80
+1ki.4:8	1	were	-		0.80
+1ki.4:8	2	Been the	-		0.80
+1ki.4:8	3	of Or	-		0.80
+1ki.4:8	4	the	-		0.80
+1ki.4:8	5	of	-		0.80
+1ki.4:9	1	The	-		0.80
+1ki.4:9	2	of	-		0.80
+1ki.4:9	3	in	-		0.80
+1ki.4:9	4	Elon	9		0.80
+1ki.4:9	4	as far as	10		0.80
+1ki.4:10	1	The	-		0.80
+1ki.4:10	2	of	-		0.80
+1ki.4:10	2	Esdi	1		0.80
+1ki.4:10	2	in Araboth; his was Socho,	2	unsure	0.50
+1ki.4:10	3	all the land of Opher.	4	unsure	0.50
+1ki.4:11	1	All Nephthador belonged	0,1,2	unsure	0.50
+1ki.4:11	2	the son of Aminadab, Tephath	3,4,5,6	unsure	0.50
+1ki.4:11	3	of	-		0.80
+1ki.4:12	1	of	-		0.80
+1ki.4:12	2	had	-		0.80
+1ki.4:12	3	his was	-		0.80
+1ki.4:12	4	whole	7		0.80
+1ki.4:12	5	of	-		0.80
+1ki.4:12	6	which was	11		0.80
+1ki.4:12	7	below	14,15		0.80
+1ki.4:12	8	Bethsan as far as	19		0.80
+1ki.4:12	9	as far as	21		0.80
+1ki.4:13	1	The	-		0.80
+1ki.4:13	2	of	-		0.80
+1ki.4:13	3	in	-		0.80
+1ki.4:13	4	to him	4		0.80
+1ki.4:13	4	fell the lot	5		0.80
+1ki.4:13	4	of Ergab	6		0.80
+1ki.4:13	5	with	-		0.80
+1ki.4:13	6	brazen	16		0.80
+1ki.4:14	1	of	-		0.80
+1ki.4:14	2	had	-		0.80
+1ki.4:15	1	was	-		0.80
+1ki.4:15	2	of	-		0.80
+1ki.4:15	3	to wife,	-		0.80
+1ki.4:16	1	of	-		0.80
+1ki.4:16	2	Aser and in Baaloth,	4,5	unsure	0.50
+1ki.4:17	1	Semei	-		0.80
+1ki.4:17	2	of	-		0.80
+1ki.4:18	1	Gaber	-		0.80
+1ki.4:18	2	of	-		0.80
+1ki.4:18	3	of	-		0.80
+1ki.4:18	4	land of	-		0.80
+1ki.4:18	5	of	-		0.80
+1ki.4:18	6	of	-		0.80
+1ki.4:18	7	of	-		0.80
+1ki.4:18	8	officer	17		0.80
+1ki.4:18	9	the	-		0.80
+1ki.4:18	10	of	-		0.80
+1ki.4:19	1	of	-		0.80
+1ki.4:19	2	was	-		0.80
+1ki.4:20	1	officers	2,3		0.80
+1ki.4:20	2	they execute	-		0.80
+1ki.4:20	2	every one	16		0.80
+1ki.4:20	2	in	-		0.80
+1ki.4:20	2	his	-		0.80
+1ki.4:20	2	month	17		0.80
+1ki.4:20	3	orders	10		0.80
+1ki.4:20	3	for the	11		0.80
+1ki.4:20	4	of	-		0.80
+1ki.4:21	1	they	-		0.80
+1ki.4:21	1	carried	11		0.80
+1ki.4:21	2	for	-		0.80
+1ki.4:21	3	might	16		0.80
+1ki.4:21	4	to	-		0.80
+1ki.4:21	5	charge.	22,23		0.80
+1ki.4:22	1	were	-		0.80
+1ki.4:22	2	requisite supplies	3		0.80
+1ki.4:22	2	for	4		0.80
+1ki.4:22	3	measures	10		0.80
+1ki.4:22	3	of fine	-		0.80
+1ki.4:22	4	of	-		0.80
+1ki.4:22	5	meal,	-		0.80
+1ki.4:23	1	one	-		0.80
+1ki.4:23	2	choice	-		0.80
+1ki.4:23	3	does.	-		0.80
+1ki.4:24	1	he	-		0.80
+1ki.4:24	1	had dominion	1,2		0.80
+1ki.4:24	1	on this	-		0.80
+1ki.4:24	2	at	-		0.80
+1ki.4:24	3	on	10		0.80
+1ki.4:24	4	sides round about.	12,13,14		0.80
+1ki.4:25	1	the	-		0.80
+1ki.4:25	2	to	4		0.80
+1ki.4:25	3	of	-		0.80
+1ki.4:25	4	on	16,17		0.80
+1ki.4:26	1	abounded	1		0.80
+1ki.4:26	1	greatly	3		0.80
+1ki.4:26	2	of	-		0.80
+1ki.4:26	3	the	-		0.80
+1ki.4:26	4	the	-		0.80
+1ki.4:26	5	of	-		0.80
+1ki.4:27	1	he	-		0.80
+1ki.4:27	1	was wiser	1		0.80
+1ki.4:27	1	than	2		0.80
+1ki.4:27	2	other	4	unsure	0.50
+1ki.4:27	3	he	-		0.80
+1ki.4:27	3	was wiser	7		0.80
+1ki.4:27	3	than	8		0.80
+1ki.4:27	4	than	-		0.80
+1ki.4:27	4	Aenan,	13,14		0.80
+1ki.4:27	5	than	16	unsure	0.50
+1ki.4:27	6	the	-		0.80
+1ki.4:27	7	of	-		0.80
+1ki.4:28	1	three	-		0.80
+1ki.4:28	2	five	-		0.80
+1ki.4:29	1	he	-		0.80
+1ki.4:29	2	of	2,3		0.80
+1ki.4:29	3	even	12		0.80
+1ki.4:29	4	which	16		0.80
+1ki.4:29	5	out	-		0.80
+1ki.4:29	6	he	-		0.80
+1ki.4:29	7	also	21		0.80
+1ki.4:30	1	to	-		0.80
+1ki.4:30	2	of	-		0.80
+1ki.4:30	3	ambassadors	-		0.80
+1ki.4:30	4	of	-		0.80
+1ki.4:30	5	many as	-		0.80
+1ki.4:30	6	of	-		0.80
+1ki.4:31	1	to	-		0.80
+1ki.4:31	2	of	-		0.80
+1ki.4:31	3	of	-		0.80
+1ki.4:31	4	had finished	17		0.80
+1ki.4:31	5	of the	-		0.80
+1ki.4:31	6	own	-		0.80
+1ki.4:31	7	of	-		0.80
+1ki.4:32	1	Then	0		0.80
+1ki.4:32	2	up	-		0.80
+1ki.4:32	3	the	-		0.80
+1ki.4:32	4	of	-		0.80
+1ki.4:32	5	as a dowry	23		0.80
+1ki.4:32	5	to	-		0.80
+1ki.4:32	6	the	-		0.80
+1ki.4:32	7	of	-		0.80
+1ki.4:3	ok	recorder.	11		0.80
+1ki.4:5	ok	officers;	6		0.80
+1ki.4:6	ok	Achisar	1		0.80
+1ki.4:6	ok	Audon	18		0.80
+1ki.4:7	ok	officers	4		0.80
+1ki.4:9	ok	Dacar,	1		0.80
+1ki.4:9	ok	Salabin,	5		0.80
+1ki.4:11	ok	to	11		0.80
+1ki.4:12	ok	Bana	0		0.80
+1ki.4:12	ok	Achiluth	2		0.80
+1ki.4:12	ok	Ithaanach,	3		0.80
+1ki.4:12	ok	San	10		0.80
+1ki.4:14	ok	Saddo,	2		0.80
+1ki.4:20	ok	omit	20		0.80
+1ki.4:20	ok	nothing.	21		0.80
+1ki.4:21	ok	straw	5		0.80
+1ki.4:25	ok	enlargement	11		0.80
+1ki.4:25	ok	seashore.	19		0.80
+1ki.4:28	ok	proverbs,	4		0.80
+1ki.4:29	ok	trees,	4		0.80
+1ki.4:29	ok	Libanus	11		0.80
+1ki.4:29	ok	comes	17		0.80
+1ki.4:29	ok	cattle,	25		0.80
+1ki.4:30	ok	nations	4		0.80
+1ki.4:32	ok	them	25		0.80
+1ki.4:32	ok	his	21		0.80
+1ki.4:33	ok	rebuilt	2		0.80
+1ki.4:7	fix	to provide	8		0.80
+1ki.4:7	fix	each one's	20,21,22		0.80
+1ki.4:7	fix	turn came to	19		0.80
+1ki.4:8	fix	Been the son of Or	5		0.80
+1ki.4:22	fix	fine pounded meal,	15,16		0.80
+1ki.4:23	fix	choice calves,	2,3		0.80
+1ki.4:23	fix	pastured oxen,	6,7		0.80
+1ki.4:23	fix	besides stags,	11,12		0.80
+1ki.4:23	fix	choice fatted does.	14,16,17,18		0.80
+1ki.4:32	fix	went up	1		0.80
