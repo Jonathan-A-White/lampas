@@ -133,7 +133,7 @@ Jos.17:7#10	N-ASN	πρόσωπον		0.80
 Jos.17:7#12	N-GSM	Ἀνάθ		0.80	
 Jos.17:7#16	T-APN	ὁ		0.80	
 Jos.17:7#17	N-APN	ὅριον		0.80	
-Jos.17:7#19	N-ASM	Ἰαμείν	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Jos.17:7#19	N-ASM	Ἰαμίν		0.80	
 Jos.17:7#21	N-ASM	Ἰασσείβ		0.80	
 Jos.17:7#24	N-GSM	Θαφθώθ		0.80	
 Jos.17:8#1	T-DSM	ὁ		0.80	
