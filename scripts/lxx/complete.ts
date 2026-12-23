@@ -1854,7 +1854,7 @@ export function completeReadings(
     // the readings the paradigm and the rest added to a name the rules guessed at (ᾄδω V-AMM-2S beside Ἀδαί) are as much a guess: only the name's own are listed
     const marked = guessedName ? { ...done, candidates: done.candidates.map((c) => (c.source === 'form' || c.hidden ? c : { ...c, hidden: true as const })) } : done;
     // a capital mid-clause that only the rules' guesses read as a common noun, and the feminine of a nation in -ισσα (story mw-u2w5klk.958): after the judge, which hides the junk of a stem that is the whole lemma
-    const guessedNames = nameAmongGuesses(marked.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true, word.notes);
+    const guessedNames = nameAmongGuesses(marked.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true, word.notes, context.opening?.(word.ref) === true);
     const named = guessedNames.length ? { ...marked, candidates: [...marked.candidates, ...guessedNames] } : marked;
     // a name and the common word its letters spell, and a name's cases (story mw-u2w5klk.774): last, on the readings as they stand
     const settled = nameVersusCommon(named.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true);
@@ -1865,6 +1865,7 @@ export function completeReadings(
 }
 
 export const VIA_NAME_AMONG_GUESSES = 'a capital mid-clause that Swete writes in lower case nowhere and that only the rules\' guesses at a common noun read (Χούς beside χοῦς, Gen.10:7#3): the form as the name\'s lemma, in every case of both genders';
+export const VIA_NAME_BESIDE_PARTICLE = 'a capital in -ς that only a particle of other letters reads (Ὢς beside ὡς, Ἁνάς beside ἀνά): the form as the name\'s lemma, in every case of both genders';
 export const VIA_NATION_IN_ISSA = 'the feminine of a nation in -ισσα that no lexicon has (Αἰθιόπισσαν, Num.12:1#18; Ἀράβισσαν, Job.42:17#45): the noun in -ισσα, in the case its ending has';
 /** The endings of a feminine in -ισσα (bare letters, after the -ισσ-) and the cases each has: -α the nominative and the vocative, -αν the accusative, -αι the plural's nominative and vocative, -ας its accusative. */
 const ISSA_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [['α', ['NSF', 'VSF']], ['αν', ['ASF']], ['αι', ['NPF', 'VPF']], ['ασ', ['APF']]];
@@ -1875,12 +1876,19 @@ const ISSA_ENDINGS: ReadonlyArray<readonly [string, readonly string[]]> = [['α'
  *     Θαρσίς has beside, and the readings of Morpheus and TBESG, are left to the rules before): the form as the name's lemma in each case of both genders;
  *   - the feminine of a nation in -ισσα (Αἰθιόπισσαν, Ἀράβισσαν) with no shown reading at all: the noun in -ισσα, as Swete's forms of it show it, in each case its ending has (-α, -αν, -αι, -ας; the accent as the form has it, off the ι before the σσ).
  */
-export function nameAmongGuesses(candidates: readonly WordCandidate[], form: string, mid: boolean, lowerCase: boolean, notes: readonly string[]): WordCandidate[] {
+export function nameAmongGuesses(candidates: readonly WordCandidate[], form: string, mid: boolean, lowerCase: boolean, notes: readonly string[], opening = false): WordCandidate[] {
   const nfc = form.normalize('NFC');
-  if (!mid || lowerCase || !isCapital(nfc) || !/^[\p{Script=Greek}]+$/u.test(nfc) || [...nfc].length < 3 || !notes.includes(NOTE_NOT_IN_NT)) return [];
+  if (!(mid || opening) || lowerCase || !isCapital(nfc) || !/^[\p{Script=Greek}]+$/u.test(nfc) || [...nfc].length < 2 || !notes.includes(NOTE_NOT_IN_NT)) return [];
   const live = candidates.filter((c) => !c.hidden);
   if (live.some((c) => isCapital(c.lemma))) return [];
   const own = (lemma: string, morph: string): boolean => candidates.some((c) => c.lemma === lemma && c.morph === morph);
+  // a word in -ς (of two letters or more: Ὢς) whose every shown reading is a particle that does not decline, of other letters or another accent and breathing (Ὢς beside ὡς, Gen.10:23#4, 1Ch.1:42#11; Ἁνάς beside ἀνά, 1Ch.19:2#9): a capital that opens a clause says
+  // nothing, so the form is a name's by its ending and by being no particle's; a form Swete writes in lower case somewhere is none (lowerCase, above), nor is one with a noun, an adjective or a verb among its readings
+  if (live.length > 0 && /ς$/.test(nfc) && live.every((c) => /^(PREP|PRT|CONJ|ADV|COND|INJ)/.test(c.morph) && !isCapital(c.lemma) && plain(c.lemma) !== plain(nfc))) {
+    const named = nfc.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
+    return formNameCandidates(named).filter((n) => !own(n.lemma, n.morph)).map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_BESIDE_PARTICLE), source: 'form' as const }));
+  }
+  if (!mid || [...nfc].length < 3) return [];
   if (live.length === 0) {
     const issa = /^(.+ισσ)(α|αν|αι|ας)$/u.exec(nfc.normalize('NFD').replace(/[\u0300\u0301]/g, (m) => m).normalize('NFC'));
     // (the accent of -ισσα is on the syllable before the ι: Αἰθιόπισσα; a form accented on the ι, as the genitive's Αἰθιοπίσσης is, is not one of these endings)
