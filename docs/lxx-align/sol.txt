@@ -9,13 +9,13 @@ Morpheus mapping: 12.
 | --- | --- | --- | --- | --- | --- | --- |
 | Song of Solomon 1 | 17 | 230 | 172 | 74.8% | 45.2% | — |
 | Song of Solomon 2 | 17 | 280 | 220 | 78.6% | 41.1% | — |
-| Song of Solomon 3 | 11 | 221 | 165 | 74.7% | 43.4% | — |
-| Song of Solomon 4 | 16 | 261 | 205 | 78.5% | 52.9% | — |
-| Song of Solomon 5 | 17 | 325 | 254 | 78.2% | 46.2% | — |
+| Song of Solomon 3 | 11 | 221 | 165 | 74.7% | 43.9% | — |
+| Song of Solomon 4 | 16 | 261 | 205 | 78.5% | 54.4% | — |
+| Song of Solomon 5 | 17 | 325 | 254 | 78.2% | 46.5% | — |
 | Song of Solomon 6 | 12 | 200 | 149 | 74.5% | 47.0% | — |
-| Song of Solomon 7 | 13 | 209 | 147 | 70.3% | 45.9% | — |
+| Song of Solomon 7 | 13 | 209 | 147 | 70.3% | 46.4% | — |
 | Song of Solomon 8 | 14 | 268 | 191 | 71.3% | 48.9% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Song of Solomon | 117 | 1,994 | 1,503 | 75.4% | 46.3% | — |
+| Song of Solomon | 117 | 1,994 | 1,503 | 75.4% | 46.7% | — |

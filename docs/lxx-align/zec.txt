@@ -16,12 +16,12 @@ Morpheus mapping: 12.
 | Zechariah 7 | 14 | 291 | 233 | 80.1% | 55.3% | — |
 | Zechariah 8 | 23 | 531 | 405 | 76.3% | 55.9% | — |
 | Zechariah 9 | 17 | 354 | 291 | 82.2% | 58.5% | — |
-| Zechariah 10 | 12 | 286 | 225 | 78.7% | 55.2% | — |
-| Zechariah 11 | 17 | 396 | 280 | 70.7% | 44.9% | — |
+| Zechariah 10 | 12 | 286 | 225 | 78.7% | 55.6% | — |
+| Zechariah 11 | 17 | 396 | 281 | 71.0% | 45.2% | — |
 | Zechariah 12 | 14 | 351 | 281 | 80.1% | 50.4% | — |
 | Zechariah 13 | 9 | 260 | 192 | 73.8% | 48.8% | — |
 | Zechariah 14 | 21 | 598 | 473 | 79.1% | 55.2% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Zechariah | 211 | 4,952 | 3,901 | 78.8% | 54.2% | — |
+| Zechariah | 211 | 4,952 | 3,902 | 78.8% | 54.2% | — |
