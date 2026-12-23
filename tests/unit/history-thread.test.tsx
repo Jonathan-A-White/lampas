@@ -8,11 +8,11 @@ import { Thread } from '../../src/history/Thread';
 import { layoutThread, PULL, type Box, type ThreadLayout, type ThreadOptions } from '../../src/history/threadLayout';
 import { spanOf, stopsIn } from '../../src/history/window';
 import {
-  aDay, aFullDay, aMonth, away, back, bookName, DAY, forward, go, HOUR, made, MIN, MORNING, SEC, theWalk, turned, type SamplePlace,
+  aDay, aFullDay, aMonth, away, back, DAY, forward, go, HOUR, made, MIN, MORNING, placeName, SEC, theWalk, turned, type SamplePlace,
 } from '../support/history-samples';
 
 const words: ThreadOptions<SamplePlace>['words'] = (row) => ({
-  title: `${bookName(row.stop.place.book)} ${row.stop.place.chapter}:${row.stop.place.verse ?? 1}`, heading: row.stop.heading, time: '10:45 AM · 12 min',
+  title: placeName(row.stop.place), heading: row.stop.heading, time: '10:45 AM · 12 min',
 });
 const lay = (j: Journey<SamplePlace>, more: Partial<ThreadOptions<SamplePlace>> = {}) => layoutThread(j.stops.values(), { width: 360, here: j.here, words, ...more });
 const rowOf = (t: ThreadLayout<SamplePlace>, id: string) => t.rows.find((r) => r.stop.id === id)!;
@@ -223,7 +223,7 @@ describe('Thread', () => {
 
   const show = (j: Journey<SamplePlace>, more: Partial<Parameters<typeof Thread<SamplePlace>>[0]> = {}) => {
     const onOpen = vi.fn();
-    const view = render(<Thread stops={[...j.stops.values()]} here={j.here} bookName={bookName} onOpen={onOpen} zone="UTC" {...more} />);
+    const view = render(<Thread stops={[...j.stops.values()]} here={j.here} placeName={placeName} onOpen={onOpen} zone="UTC" {...more} />);
     return { onOpen, ...view };
   };
   const buttons = () => screen.getAllByRole('button');
@@ -278,6 +278,13 @@ describe('Thread', () => {
     expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['Morning', 'Afternoon']);
   });
 
+  it('names pages turned back, pages turned into another book, and a chapter that is not the one he jumped to', () => {
+    show(made(MORNING, [
+      go('jhn 4:1', MIN), turned('jhn 3', MIN), go('mat 28', MIN), turned('mrk 1', MIN), go('rom 8:28', MIN), turned('rom 9', MIN), go('gen 1', MIN), back(MIN),
+    ]));
+    expect(buttons().map((b) => nameOf(b).split(',')[0])).toEqual(['John 3–4', 'Matthew 28 – Mark 1', 'Romans 8–9', 'Genesis 1', 'Romans 9']);
+  });
+
   it('heads each day with its date when more than one is shown', () => {
     show(made(MORNING, [go('gen 1:1', MIN), away(DAY), go('jhn 1:1', MIN)]));
     expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([expect.stringMatching(/Monday.*21/), expect.stringMatching(/Tuesday.*22/)]);
@@ -310,7 +317,7 @@ describe('Thread', () => {
     const { rerender } = show(j);
     const drawn = animate.mock.calls.length;
     expect(drawn).toBeGreaterThan(0);
-    rerender(<Thread stops={[...j.stops.values()]} here={j.here} bookName={bookName} onOpen={vi.fn()} zone="UTC" />);
+    rerender(<Thread stops={[...j.stops.values()]} here={j.here} placeName={placeName} onOpen={vi.fn()} zone="UTC" />);
     expect(animate).toHaveBeenCalledTimes(drawn);
   });
 

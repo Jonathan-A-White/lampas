@@ -1,5 +1,5 @@
 // src/history/Thread.tsx — History's thread (mw-fi2wq9i.15; the design is the vault's plans/lampas-history-2026-12-23/design.md): where he has been, drawn down the page from the stops it is given,
-// with its branches, and 'You are here' on the stop he is on. It reads no database, route or setting: the stops, the days shown, the books' names and what a tap does are props, so the History
+// with its branches, and 'You are here' on the stop he is on. It reads no database, route or setting: the stops, the days shown, what a place is called and what a tap does are props, so the History
 // screen, the clock's small piece and the split can each show it. src/history/threadLayout.ts says where everything goes; this file draws it, as one picture (hidden from a screen reader) with an
 // ordered list of buttons over it, one for each time on a stop.
 //
@@ -22,8 +22,8 @@ export interface ThreadProps<P extends ThreadPlace> {
   /** the time shown, [from, to) (src/history/window.ts spanOf): a stop's visits outside it are not drawn. Absent: all. */
   from?: number;
   to?: number;
-  /** a book's name as it stands before a chapter ('Psalm') */
-  bookName: (book: string) => string;
+  /** a place as the app names it (through src/data/books.ts referenceName): 'Psalm 33:6', or 'John 2' for one with no verse */
+  placeName: (place: ThreadPlace) => string;
   /** a tap on a stop, on its verse or on the link that led to it */
   onOpen: (stop: Stop<P>) => void;
   /** an IANA zone, where it is not the phone's own */
@@ -39,19 +39,13 @@ const QUIET = 'color-mix(in srgb, var(--lp-accent) 45%, var(--lp-canvas))';
 
 const chapterOf = <P extends ThreadPlace>(p: P): string => `${p.book} ${p.chapter}`;
 
-const nameOfPlace = ({ book, chapter, verse }: ThreadPlace, bookName: (book: string) => string): string => `${bookName(book)} ${chapter}${verse === undefined ? '' : `:${verse}`}`;
-
 /** 'John 1:14', or the pages he turned: 'John 1–4', 'Matthew 28 – Mark 1'. */
-function titleOf<P extends ThreadPlace>(place: P, visits: readonly Visit<P>[], bookName: (book: string) => string): string {
-  const read = visits.map((v) => v.chapter);
-  const [first] = read;
+function titleOf<P extends ThreadPlace>(place: P, visits: readonly Visit<P>[], placeName: ThreadProps<P>['placeName']): string {
+  const read = visits.map((v) => ({ book: v.chapter.book, chapter: v.chapter.chapter })).sort((a, b) => (a.book === b.book ? a.chapter - b.chapter : 0));
+  const first = read[0];
   const last = read[read.length - 1];
-  if (read.every((c) => chapterOf(c) === chapterOf(first))) return nameOfPlace(chapterOf(first) === chapterOf(place) ? place : { book: first.book, chapter: first.chapter }, bookName);
-  if (read.every((c) => c.book === first.book)) {
-    const chapters = read.map((c) => c.chapter);
-    return `${bookName(first.book)} ${Math.min(...chapters)}–${Math.max(...chapters)}`;
-  }
-  return `${bookName(first.book)} ${first.chapter} – ${bookName(last.book)} ${last.chapter}`;
+  if (read.every((c) => chapterOf(c) === chapterOf(first))) return placeName(chapterOf(first) === chapterOf(place) ? place : first);
+  return read.every((c) => c.book === first.book) ? `${placeName(first)}–${last.chapter}` : `${placeName(first)} – ${placeName(last)}`;
 }
 
 /** How long he stayed: '4 s', '9 min', '1 h 12 min'; and as it is said. */
@@ -123,7 +117,7 @@ const pathOf = (line: Line): string => `M${line.from.x} ${line.from.y}${curve(li
 
 const rem = (size: number): string => `${size}rem`;
 
-export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, bookName, onOpen, zone }: ThreadProps<P>) {
+export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, zone }: ThreadProps<P>) {
   const box = useRef<HTMLDivElement>(null);
   const picture = useRef<SVGSVGElement>(null);
   const bayFill = useId();
@@ -150,9 +144,9 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   const cal = useMemo(() => calendar(stops, from, to, zone), [stops, from, to, zone]);
   const thread = useMemo(() => {
     if (!frame) return undefined;
-    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOf(stop.place, visits, bookName), heading: stop.heading, time: `${cal.drawn(start)} · ${stayed(length).short}` });
+    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOf(stop.place, visits, placeName), heading: stop.heading, time: `${cal.drawn(start)} · ${stayed(length).short}` });
     return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, section: cal.section });
-  }, [frame, stops, here, from, to, bookName, cal]);
+  }, [frame, stops, here, from, to, placeName, cal]);
 
   const opened = thread !== undefined;
   useEffect(() => {
@@ -177,11 +171,11 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
 
   if (!thread) return <div ref={box} className="relative w-full" />;
 
-  const titles = new Map(thread.rows.map((r) => [r.stop.id, nameOfPlace(r.stop.place, bookName)]));
+  const titles = new Map(thread.rows.map((r) => [r.stop.id, placeName(r.stop.place)]));
   /** What a screen reader hears of a row. */
   const nameOf = (row: Row<P>): string =>
     [
-      titleOf(row.stop.place, row.visits, bookName),
+      titleOf(row.stop.place, row.visits, placeName),
       row.stop.heading,
       cal.said(row.start),
       stayed(row.length).said,

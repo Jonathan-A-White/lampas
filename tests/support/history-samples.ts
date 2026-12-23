@@ -17,10 +17,11 @@ export const DAY = 24 * HOUR;
 export const MORNING = Date.UTC(2026, 11, 21, 7, 10);
 
 const NAMES: Record<string, string> = {
-  gen: 'Genesis', exo: 'Exodus', psa: 'Psalm', isa: 'Isaiah', mat: 'Matthew', jhn: 'John', act: 'Acts', rom: 'Romans', '1co': '1 Corinthians', eph: 'Ephesians', col: 'Colossians',
+  gen: 'Genesis', exo: 'Exodus', psa: 'Psalm', isa: 'Isaiah', mat: 'Matthew', mrk: 'Mark', jhn: 'John', act: 'Acts', rom: 'Romans', '1co': '1 Corinthians', eph: 'Ephesians', col: 'Colossians',
   '1th': '1 Thessalonians', heb: 'Hebrews', '1pe': '1 Peter', rev: 'Revelation',
 };
-export const bookName = (book: string): string => NAMES[book] ?? book;
+/** A place as the app names it. */
+export const placeName = ({ book, chapter, verse }: SamplePlace): string => `${NAMES[book] ?? book} ${chapter}${verse === undefined ? '' : `:${verse}`}`;
 
 /** One thing he does, and how long he then stays (ms). */
 export type Move =
