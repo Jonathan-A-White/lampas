@@ -322,8 +322,6 @@ ref	run	text	g	mark	confidence
 1sa.2:5	ok	forsaken	5		0.80
 1sa.2:5	ok	abounded	13		0.80
 1sa.2:6	ok	grave,	6		0.80
-1sa.2:10	ok	his	32		0.80
-1sa.2:10	ok	boast	39		0.80
 1sa.2:10	ok	execute	46		0.80
 1sa.2:10	ok	justice	49		0.80
 1sa.2:11	ok	presence	16		0.80
@@ -331,7 +329,6 @@ ref	run	text	g	mark	confidence
 1sa.2:12	ok	Heli	2		0.80
 1sa.2:13	ok	servant	3		0.80
 1sa.2:15	ok	servant	7		0.80
-1sa.2:15	ok	come,	5		0.80
 1sa.2:18	ok	child	6		0.80
 1sa.2:19	ok	year	12		0.80
 1sa.2:19	ok	year,	14		0.80
@@ -339,7 +336,6 @@ ref	run	text	g	mark	confidence
 1sa.2:20	ok	lent	22		0.80
 1sa.2:21	ok	child	16		0.80
 1sa.2:22	ok	Heli	1		0.80
-1sa.2:22	ok	he	10		0.80
 1sa.2:22	ok	children	12		0.80
 1sa.2:24	ok	report	6		0.80
 1sa.2:24	ok	reports	17		0.80
@@ -352,9 +348,7 @@ ref	run	text	g	mark	confidence
 1sa.2:28	ok	I	18		0.80
 1sa.2:28	ok	children	36		0.80
 1sa.2:29	ok	you	19		0.80
-1sa.2:29	ok	my	12		0.80
 1sa.2:29	ok	honored	16		0.80
-1sa.2:29	ok	me,	21		0.80
 1sa.2:29	ok	that	1		0.80
 1sa.2:30	ok	but	30		0.80
 1sa.2:30	ok	honor	33		0.80

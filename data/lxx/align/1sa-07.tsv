@@ -118,10 +118,8 @@ ref	run	text	g	mark	confidence
 1sa.7:17	2	his	-		0.80
 1sa.7:17	3	an	-		0.80
 1sa.7:17	4	to	-		0.80
-1sa.7:3	ok	you⌃	12		0.80
 1sa.7:3	ok	Philistines.	42		0.80
 1sa.7:4	ok	children	3		0.80
-1sa.7:6	ok	before	9		0.80
 1sa.7:6	ok	sinned	22		0.80
 1sa.7:6	ok	children	29		0.80
 1sa.7:7	ok	children	8		0.80
@@ -137,7 +135,6 @@ ref	run	text	g	mark	confidence
 1sa.7:14	ok	coast	23		0.80
 1sa.7:14	ok	Philistines;	28		0.80
 1sa.7:14	ok	Amorite.	39		0.80
-1sa.7:16	ok	went	1		0.80
 1sa.7:1	fix	bring up	6		0.80
 1sa.7:2	fix	it came to pass	1		0.80
 1sa.7:3	fix	take away	17		0.80

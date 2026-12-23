@@ -297,26 +297,17 @@ ref	run	text	g	mark	confidence
 2sa.3:12	ok	immediately,	10		0.80
 2sa.3:14	ok	Jebosthe	4		0.80
 2sa.3:14	ok	Philistines.	21		0.80
-2sa.3:16	ok	Go,	17		0.80
 2sa.3:18	ok	perform	2		0.80
 2sa.3:19	ok	in	12		0.80
-2sa.3:21	ok	go,	8		0.80
 2sa.3:21	ok	departed	38		0.80
 2sa.3:22	ok	servants	3		0.80
 2sa.3:25	ok	mischief	4		0.80
 2sa.3:27	ok	loins,	24		0.80
-2sa.3:28	ok	my	13		0.80
 2sa.3:28	ok	ever	18		0.80
 2sa.3:31	ok	lament	21		0.80
 2sa.3:31	ok	followed	28		0.80
 2sa.3:31	ok	bier.	31		0.80
-2sa.3:35	ok	and	12		0.80
-2sa.3:35	ok	swore,	13		0.80
-2sa.3:35	ok	saying,	15		0.80
-2sa.3:35	ok	me,	18		0.80
 2sa.3:35	ok	more	23		0.80
-2sa.3:35	ok	sun	29		0.80
-2sa.3:36	ok	pleasing	6		0.80
 2sa.3:6	fix	it came to pass	1		0.80
 2sa.3:8	fix	was very angry	1,2		0.80
 2sa.3:8	fix	for this saying;	4,5,6		0.80

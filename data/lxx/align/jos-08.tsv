@@ -207,8 +207,6 @@ Jos.8:1	ok	timorous:	8		0.80
 Jos.8:3	ok	up	10		0.80
 Jos.8:6	ok	out	3		0.80
 Jos.8:7	ok	up	2		0.80
-Jos.8:7	ok	go	7		0.80
-Jos.8:9	ok	went	5		0.80
 Jos.8:9	ok	lay	10		0.80
 Jos.8:14	ok	them	11		0.80
 Jos.8:14	ok	him:	24		0.80
@@ -223,7 +221,6 @@ Jos.8:22	ok	forth	2		0.80
 Jos.8:24	ok	children	4		0.80
 Jos.8:24	ok	slaying	6		0.80
 Jos.8:24	ok	fields,	15		0.80
-Jos.8:25	ok	were	1		0.80
 Jos.8:27	ok	children	12		0.80
 Jos.8:27	ok	themselves	10		0.80
 Jos.8:29	ok	remained	10		0.80

@@ -121,7 +121,6 @@ ref	run	text	g	mark	confidence
 2sa.4:3	ok	Gethaim,	5		0.80
 2sa.4:4	ok	lame	6		0.80
 2sa.4:4	ok	news	18		0.80
-2sa.4:4	ok	came	16		0.80
 2sa.4:4	ok	fled;	34		0.80
 2sa.4:5	ok	and	7		0.80
 2sa.4:5	ok	Jebosthe;	18		0.80
@@ -130,7 +129,6 @@ ref	run	text	g	mark	confidence
 2sa.4:8	ok	Jebosthe	4		0.80
 2sa.4:9	ok	Baana	7		0.80
 2sa.4:10	ok	seized	15		0.80
-2sa.4:10	ok	whom	21		0.80
 2sa.4:11	ok	require	17		0.80
 2sa.4:11	ok	destroy	25		0.80
 2sa.4:12	ok	kill	7		0.80

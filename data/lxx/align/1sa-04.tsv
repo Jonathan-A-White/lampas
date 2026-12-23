@@ -196,10 +196,7 @@ ref	run	text	g	mark	confidence
 1sa.4:2	ok	Philistines,	17		0.80
 1sa.4:3	ok	Philistines?	19		0.80
 1sa.4:3	ok	proceed	29		0.80
-1sa.4:6	ok	this	15		0.80
 1sa.4:8	ok	wilderness.	25		0.80
-1sa.4:9	ok	be	2		0.80
-1sa.4:9	ok	men	4		0.80
 1sa.4:11	ok	Heli,	7		0.80
 1sa.4:11	ok	Ophni,	9		0.80
 1sa.4:12	ok	Benjamin	3		0.80
@@ -215,10 +212,7 @@ ref	run	text	g	mark	confidence
 1sa.4:17	ok	Philistines,	11		0.80
 1sa.4:18	ok	mentioned	3		0.80
 1sa.4:19	ok	tidings,	11		0.80
-1sa.4:19	ok	taken,	13		0.80
-1sa.4:19	ok	dead;	20		0.80
 1sa.4:19	ok	delivered,	31		0.80
-1sa.4:20	ok	her,	8		0.80
 1sa.4:21	ok	child	3		0.80
 1sa.4:1	fix	it came to pass	1		0.80
 1sa.4:1	fix	to war;	19,20		0.80
