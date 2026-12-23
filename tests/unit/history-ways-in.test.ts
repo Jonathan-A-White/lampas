@@ -57,9 +57,10 @@ async function move(action: () => unknown): Promise<void> {
   await idle();
 }
 
-const back = async (): Promise<void> => {
+const back = async (steps?: number): Promise<void> => {
   const popped = new Promise<void>((resolve) => window.addEventListener('popstate', () => resolve(), { once: true }));
-  window.history.back();
+  if (steps === undefined) window.history.back();
+  else window.history.go(steps);
   await popped;
 };
 
@@ -100,7 +101,8 @@ const at = (book: string, chapter: number, verse?: number): HistoryPlace => ({ b
 
 const ROWS: Row[] = [
   // ——— The phone and the address
-  { way: 'the phone’s Back (watchAddress: popstate, then hashchange)', before: () => route.openReader({ book: 'gen', chapter: 1 }, { means: 'picker' }), act: back, want: { visit: 'jhn 1', why: '‘here’ moves back to the stop the entry carries' } },
+  { way: 'the phone’s Back (watchAddress: popstate, then hashchange)', before: () => route.openReader({ book: 'gen', chapter: 1 }, { means: 'picker' }), act: () => back(), want: { visit: 'jhn 1', why: '‘here’ moves back to the stop the entry carries' } },
+  { way: 'the back chip (src/Reader.tsx, src/kit/peek/react.tsx: history.go to the entry he left)', before: () => route.openReader({ book: 'gen', chapter: 1 }, { means: 'reference' }), act: () => back(-1), want: { visit: 'jhn 1', why: 'it lands on an entry that carries its stop, as the phone’s Back does' } },
   { way: 'the address rewritten with the view (src/nav/readerAddress.ts)', act: () => route.replaceHash('#/?b=jhn&c=1&view=greek'), want: { none: 'the same chapter' }, opener: 'replaceHash' },
 
   // ——— Page turns and read-aloud running on

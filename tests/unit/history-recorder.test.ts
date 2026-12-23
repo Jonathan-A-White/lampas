@@ -394,6 +394,32 @@ describe('the chapter the app opens on', () => {
     expect(jhn.parent).toBe(rom.id);
   });
 
+  it('is the same when the app opens on an address that names no chapter, as the icon on the home screen does', async () => {
+    window.history.replaceState(null, '', '/');
+    await start();
+    // the Reader writes its chapter into the address once it has it (src/nav/readerAddress.ts)
+    await after(0, () => replaceHash('#/?b=rom&c=8'));
+    await after(5, read('jhn', 1));
+    const [rom, jhn, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(places([rom, jhn])).toEqual(['rom 8', 'jhn 1']);
+    expect(lengths([rom])).toEqual([5 * MIN]);
+    expect(jhn.parent).toBe(rom.id);
+  });
+
+  it('is the chapter he comes to when, with no history yet, the app opened on another screen', async () => {
+    window.history.replaceState(null, '', '/#/settings');
+    await start();
+    await after(1, () => navigate('home'));
+    await after(0, () => replaceHash('#/?b=rom&c=8'));
+    await after(5, read('jhn', 1));
+    const [rom, jhn, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(places([rom, jhn])).toEqual(['rom 8', 'jhn 1']);
+    expect(lengths([rom])).toEqual([5 * MIN]);
+    expect(jhn.parent).toBe(rom.id);
+  });
+
   it('is the same after a cold open by a link to a chapter that is not ‘here’', async () => {
     await keepStops([{ id: 'y', place: { book: 'gen', chapter: 1 }, means: 'other', visits: [{ chapter: { book: 'gen', chapter: 1 }, start: T0 - DAY, length: MIN, listened: false }] }]);
     window.history.replaceState(null, '', '/#/?ref=Heb.11');

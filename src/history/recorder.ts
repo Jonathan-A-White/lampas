@@ -148,8 +148,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   // the Reader's last address, for the verse he left from
   let left = placeOf(started);
   const openingAt = (place: HistoryPlace): Opening => ({ id: newId(), place, ms: 0, listened: false });
-  // 'link' while the link the app was opened by has yet to be resolved
-  let opening: Opening | 'link' | undefined = linkOf(started) ? 'link' : left && openingAt(left);
+  // 'link' while the link the app was opened by has yet to be resolved; an address that names no chapter (the home screen's icon) is the Reader on the chapter it had open
+  let opening: Opening | 'link' | undefined = linkOf(started) ? 'link' : routeOf(started) === 'home' ? openingAt(left ?? showing) : undefined;
   let journey: Journey<HistoryPlace> | undefined;
   // the moves made while the store is being read
   const early: Move[] = [];
@@ -210,7 +210,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
 
   /** Holds the next write back until `place` is drawn. */
   const paint = (place: HistoryPlace, stop: string | undefined): void => {
-    onScreen = Promise.all([onScreen, paintOf(place, stop).catch(keepFailure)]);
+    // nothing is kept of the paints before, or the chain would hold every one of the sitting
+    onScreen = Promise.all([onScreen, paintOf(place, stop).catch(keepFailure)]).then(() => undefined);
   };
 
   /** What counts from this moment. */
@@ -315,6 +316,9 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       const turned = !returned && (said?.running === true || (same(hereChapter(), from) && isBeside(from, showing)));
       if (turned) change(turn(journey, { id: newId(), chapter: showing, at }));
       else change(jump(journey, { id: newId(), place, chapter: showing, means: returned ? 'back' : 'other', at, ...(cameFrom && { from: cameFrom }) }));
+    } else if (!opening && !moved && !hereStop()) {
+      // with no history yet and the app opened on another screen, the chapter he comes to is the one it opened on
+      opening = openingAt(place);
     }
     const made = journey.here !== undefined && !before.stops.has(journey.here) ? journey.here : undefined;
     if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, hash, depth: sheetDepth() };
