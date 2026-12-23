@@ -47,7 +47,8 @@ function moveOnly(move: () => void): void {
   move();
 }
 
-const until = (expectation: () => void | Promise<void>): Promise<void> => vi.waitFor(expectation, { timeout: ASYNC_WAIT_MS });
+const timeout = ASYNC_WAIT_MS;
+const until = (expectation: () => void | Promise<void>): Promise<void> => vi.waitFor(expectation, { timeout });
 
 /** A move made after `minutes`, then the recorder's work. */
 async function after(minutes: number, move: () => void): Promise<void> {

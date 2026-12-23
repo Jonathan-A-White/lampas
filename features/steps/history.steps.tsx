@@ -15,6 +15,7 @@ import { openedByTutor } from '../../src/nav/readerRequest';
 import { navigate } from '../../tests/support/routes';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { seedHisWords } from '../../tests/support/his-words';
+import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { findVerseNumber } from '../../tests/support/verse-number';
 import { closeDatabase } from './close-database';
 
@@ -32,6 +33,7 @@ const writes: Array<{ title: string; verses: number }> = [];
 
 async function open(): Promise<void> {
   cleanup();
+  await sheetEntriesGone();
   clearBus();
   forgetTrail();
   vi.restoreAllMocks();
