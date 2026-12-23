@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.704
+_2026-12-23_
+- Fixed: Tapping an English word in the Greek Old Testament's 2 Kings (chapters 1 and 3 to 7) now opens the Greek word it translates, in place of a neighbour's word or nothing.
+
 ## 0.7.703
 _2026-12-23_
 - Fixed: in the Septuagint a tap on 'tree' and 'shall fall,' in Ecclesiastes 11:3 opens the Greek words that mean them.
