@@ -422,7 +422,7 @@ Job.42:17#37	V-IAI-3S	προϋπάρχω		0.80
 Job.42:17#39	P-DSM	αὐτός		0.80	
 Job.42:17#40	N-NSN	ὄνομα		0.80	
 Job.42:17#41	N-NSM	Ἰωβάβ		0.80	
-Job.42:17#45	N-ASF	Ἀράβισσα	guess	0.40	guess: the model answered with no candidates
+Job.42:17#45	N-ASF	Ἀράβισσα		0.80	
 Job.42:17#46	V-PAI-3S	γεννάω		0.80	
 Job.42:17#48	R-DSM	ὅς, ἥ		0.80	
 Job.42:17#49	N-NSN	ὄνομα		0.80	

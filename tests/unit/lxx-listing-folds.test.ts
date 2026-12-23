@@ -3,7 +3,7 @@
 // (the name, 1Ch.11:22#17; the altar hearth, Eze.43:15#3). Never the network: a fake TBESG slice and completeReadings, as tests/unit/lxx-listing-misses.test.ts. Each candidate list is the real one of the listing before the fix.
 import { describe, expect, it } from 'vitest';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
-import { completeReadings, type CompleteContext } from '../../scripts/lxx/complete';
+import { completeReadings, nameAmongGuesses, type CompleteContext } from '../../scripts/lxx/complete';
 import { readTbesg } from '../../scripts/lxx/tbesg';
 import { morpheusKey, type MorpheusCache } from '../../scripts/lxx/morpheus';
 
@@ -539,5 +539,73 @@ describe('Ἠλειοὺ N-NSM (2Ki.1:12#3) and Ἰωκάβα N-NSM (1Ch.4:36#4)
   it('gives a name the listing already reads in the masculine no second reading of it', () => {
     const got = listed('Ἰωκάβα', [], midClause);
     expect(got.filter((r) => r === nfc('Ἰωκάβα N-NSM'))).toHaveLength(1);
+  });
+});
+
+// Story mw-u2w5klk.958, slice 2 of the fold of .797 and .756: the three words that stood without a name candidate are listed as the landings of 2026-12-17 and 12-18 and the rules .727, .759 and .844 left them (held here
+// as the listing gives them: `lxx:pending -- --recheck --book 1ch` lists Ἅδα and Ὠραί with the name's readings of both genders in every case, `-- --book 2ki --batch 6` Ἁνές); and the capitals the sweep of the 60 books found with only common-word
+// readings: a name beside the common noun of its letters (Χούς beside χοῦς, Gen.10:7#3) and the feminine of a nation in -ισσα (Αἰθιόπισσαν, Num.12:1#18; Ἀράβισσαν, Job.42:17#45).
+describe('Ἅδα, Ὠραί and Ἁνές are listed as names (mw-u2w5klk.958)', () => {
+  const midClause: CompleteContext = { capital: () => true };
+
+  it('lists Ἅδα in every case beside ᾍδης (1Ch.8:9#5), as the form name', () => {
+    const got = listed('Ἅδα', [cand('ᾍδης', 'N-VSM', 4, 'rule: αδ-α as αδ-ησ')], midClause);
+    has(got, 'Ἅδα N-NSM', 'Ἅδα N-GSF', 'Ἅδα N-VSF');
+  });
+
+  it('lists Ὠραί in every case beside ὁράω and ὥρα (1Ch.11:28#1)', () => {
+    const got = listed('Ὠραὶ', [cand('ὁράω', 'V-IAI-3S', 1, 'rule: ορα-ι as ορα-ω'), cand('ὥρα', 'N-NPF', 3, 'rule: ωρα-ι as ωρα-σ')], midClause);
+    has(got, 'Ὠραί N-NSM', 'Ὠραί N-GSM', 'Ὠραί N-NSF');
+  });
+
+  it('lists Ἁνές in every case, where nothing else reads it (2Ki.19:13#13)', () => {
+    const got = listed('Ἁνὲς', [], midClause);
+    has(got, 'Ἁνές N-NSM', 'Ἁνές N-NSF', 'Ἁνές N-ASF');
+  });
+});
+
+describe('a name beside the common noun of its letters, where every reading is a rule\'s guess, is listed (mw-u2w5klk.958)', () => {
+  const midClause: CompleteContext = { capital: () => true, lowerCase: () => false };
+  const bare = (lemma: string): string => lemma.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς$/, 'σ');
+  const guessed = (lemma: string, morph: string): WordCandidate => cand(lemma, morph, 429, `rule: ${bare(lemma)}- as ${bare(lemma)}- (429 lemmas)`);
+
+  // (the real list of the listing before the fix holds the rules' junk of a stem that is the whole lemma, which a later judge hides: the name rule reads what that judge leaves)
+  const junk = (lemma: string): WordCandidate[] => ['PREP', 'CONJ', 'PRT', 'INJ', 'V-PAI-1S', 'V-PNI-1S'].map((m) => guessed(lemma, m));
+
+  it('lists Χούς N-NSM and N-GSM beside the measure χοῦς (Gen.10:7#3, 1Ch.1:9#3)', () => {
+    const got = listed('Χούς', [guessed('χοῦς', 'N-NSM'), ...junk('χοῦς')], midClause);
+    has(got, 'χοῦς N-NSM', 'Χούς N-NSM', 'Χούς N-GSM');
+  });
+
+  it('lists no name for a form Swete writes in lower case too (Φόρος, Neh.7:8#2: the tribute φόρος)', () => {
+    expect(listed('Φόρος', [guessed('φόρος', 'N-NSM')], { capital: () => true, lowerCase: () => true }).some((r) => r.startsWith(nfc('Φόρος')))).toBe(false);
+  });
+
+  it('lists no name where a verb is among the readings (Συναχθήτω), or where a reading is Morpheus\'s', () => {
+    expect(listed('Συναχθήτω', [guessed('συνάγω', 'V-APM-3S'), ...junk('συναχθήτω')], midClause).some((r) => r.startsWith(nfc('Συναχθήτω')))).toBe(false);
+    expect(nameAmongGuesses([cand('χοῦς', 'N-NSM', 0, 'Morpheus: x', { source: 'morpheus' })], 'Χούς', true, false, [NOTE_NOT_IN_NT])).toEqual([]);
+    expect(nameAmongGuesses([guessed('χοῦς', 'N-NSM'), guessed('χοῦς', 'V-PAI-3S')], 'Χούς', true, false, [NOTE_NOT_IN_NT])).toEqual([]);
+  });
+
+  it('lists no name beside the rules\' guess at another noun (Πανβασιλεῖ, Sir.50:15#18: πανβασιλεύς)', () => {
+    expect(nameAmongGuesses([guessed('πανβασιλεύς', 'N-DSM')], 'Πανβασιλεῖ', true, false, [NOTE_NOT_IN_NT])).toEqual([]);
+  });
+
+  it('lists no name for a capital that opens a clause', () => {
+    expect(nameAmongGuesses([guessed('χοῦς', 'N-NSM')], 'Χούς', false, false, [NOTE_NOT_IN_NT])).toEqual([]);
+  });
+});
+
+describe('the feminine of a nation in -ισσα is listed under its lemma (mw-u2w5klk.958)', () => {
+  const midClause: CompleteContext = { capital: () => true, lowerCase: () => false };
+
+  it('lists Αἰθιόπισσα N-ASF for Αἰθιόπισσαν (Num.12:1#18) and Ἀράβισσα N-ASF for Ἀράβισσαν (Job.42:17#45), which had no candidate', () => {
+    has(listed('Αἰθιόπισσαν', [], midClause), 'Αἰθιόπισσα N-ASF');
+    has(listed('Ἀράβισσαν', [], midClause), 'Ἀράβισσα N-ASF');
+  });
+
+  it('lists the nominative and the plural too, and nothing for a verb in -σαν (Ἀνέστησαν)', () => {
+    has(listed('Ἀράβισσα', [], midClause), 'Ἀράβισσα N-NSF');
+    expect(listed('Ἀνέστησαν', [], midClause).some((r) => r.startsWith(nfc('Ἀνέστησα')))).toBe(false);
   });
 });
