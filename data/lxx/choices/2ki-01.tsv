@@ -365,7 +365,7 @@ ref	parsing	lemma	mark	confidence	note
 2Ki.3:17#2	D-APN	ὅδε, ἥδε		0.80	
 2Ki.3:17#7	N-ASN	πνεῦμα		0.80	
 2Ki.3:17#13	T-NSM	ὁ		0.80	
-2Ki.3:17#14	N-NSM	χείμαρρος	guess	0.40	guess: the model chose outside the candidates
+2Ki.3:17#14	N-NSM	χείμαρρος		0.80	
 2Ki.3:17#26	T-NPN	ὁ		0.80	
 2Ki.3:17#27	N-NPN	κτῆνος		0.80	
 2Ki.3:18#2	A-NSF	κοῦφος	unsure	0.50	model: unsure

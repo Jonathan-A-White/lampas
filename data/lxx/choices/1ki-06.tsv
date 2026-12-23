@@ -672,7 +672,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ki.17:6#18	N-ASN	ὕδωρ, ὕδατος		0.80	
 1Ki.17:7#4	N-APF	ἡμέρα		0.80	
 1Ki.17:7#7	T-NSM	ὁ		0.80	
-1Ki.17:7#8	N-NSM	χείμαρρος	guess	0.40	guess: the model chose outside the candidates
+1Ki.17:7#8	N-NSM	χείμαρρος		0.80	
 1Ki.17:8#3	N-NSN	ῥῆμα		0.80	
 1Ki.17:8#6	N-ASM	Ἡλίας		0.80	
 1Ki.17:9#5	N-APN	Σάρεπτα		0.80	
