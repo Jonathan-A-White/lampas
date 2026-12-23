@@ -1,0 +1,203 @@
+{
+  "reasons": {
+    "added-2ch": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English, or a clause the Greek Swete prints does not have ('for David had prepared a place for it' of 1:4, 'measures of oil' of 2:10, the count of the sheep of 7:5, the weight of the bucklers of 9:16), each read against its verse and Swete's Greek (mw-u2w5klk.349.175).",
+    "edge-2ch-10-16": "Brenton's 10:15 ends 'and concerning all Israel;', the English of the first words of Swete's 10:16 (καὶ παντὸς Ἰσραήλ); Swete's 10:15 has no Greek word for it. A LXX2012_SPLITS row would stand it at 10:16 (mw-u2w5klk.349.175).",
+    "second-word-2ch": "It is the second or later word of an English phrase for one Greek word that already stands on a neighbouring word ('that bore burdens', 'together with', 'on the right hand', 'endures for ever', 'made our yoke grievous'), so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.175)."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["1:4:david", "added-2ch"],
+        ["1:4:place", "added-2ch"],
+        ["1:4:prepared", "added-2ch"],
+        ["1:9:pray", "added-2ch"],
+        ["1:16:follows", "added-2ch"],
+        ["1:17:pieces", "added-2ch"],
+        ["1:17:silver", "added-2ch"]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 19,
+      "leftovers": [
+        ["2:2:bore", "second-word-2ch"],
+        ["2:2:burdens", "second-word-2ch"],
+        ["2:4:offer", "added-2ch"],
+        ["2:4:statute", "added-2ch"],
+        ["2:5:lord", "2:5 'for the Lord our God is great' renders Swete's ὅτι μέγας ὁ θεὸς ἡμῶν, whose one word θεὸς is 'God'; 'Lord' is the English Brenton adds before it."],
+        ["2:7:blue", "added-2ch"],
+        ["2:7:materials", "added-2ch"],
+        ["2:7:one", "second-word-2ch"],
+        ["2:7:together", "second-word-2ch"],
+        ["2:8:go", "added-2ch"],
+        ["2:8:wood", "added-2ch"],
+        ["2:10:measures", "added-2ch"],
+        ["2:10:oil", "added-2ch"],
+        ["2:10:thousand", "added-2ch"],
+        ["2:10:twenty", "added-2ch"],
+        ["2:11:saying", "added-2ch"],
+        ["2:12:king", "2:12 'to king David' renders Swete's τῷ Δαυεὶδ, which has no word for 'king'; it is the English Brenton adds before the name."],
+        ["2:13:belonged", "added-2ch"],
+        ["2:18:taskmasters", "added-2ch"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 13,
+      "leftovers": [
+        ["3:3:end", "added-2ch"],
+        ["3:3:end", "added-2ch"],
+        ["3:4:one", "second-word-2ch"],
+        ["3:6:gilded", "added-2ch"],
+        ["3:8:amount", "added-2ch"],
+        ["3:8:house", "added-2ch"],
+        ["3:8:house", "added-2ch"],
+        ["3:8:other", "added-2ch"],
+        ["3:13:length", "second-word-2ch"],
+        ["3:14:linen", "second-word-2ch"],
+        ["3:17:hand", "second-word-2ch"],
+        ["3:17:hand", "second-word-2ch"],
+        ["3:17:one", "added-2ch"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["4:6:hand", "second-word-2ch"],
+        ["4:6:vessels", "added-2ch"],
+        ["4:7:hand", "second-word-2ch"],
+        ["4:8:hand", "second-word-2ch"],
+        ["4:21:made", "added-2ch"],
+        ["4:21:made", "added-2ch"],
+        ["4:22:inner", "added-2ch"],
+        ["4:22:made", "added-2ch"],
+        ["4:22:opening", "added-2ch"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 8,
+      "leftovers": [
+        ["5:1:house", "added-2ch"],
+        ["5:1:other", "added-2ch"],
+        ["5:2:israel", "added-2ch"],
+        ["5:9:place", "second-word-2ch"],
+        ["5:11:place", "second-word-2ch"],
+        ["5:12:assigned", "added-2ch"],
+        ["5:13:endures", "second-word-2ch"],
+        ["5:13:together", "second-word-2ch"]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 21,
+      "leftovers": [
+        ["6:3:stood", "second-word-2ch"],
+        ["6:6:chose", "added-2ch"],
+        ["6:6:jerusalem", "added-2ch"],
+        ["6:6:name", "added-2ch"],
+        ["6:16:father", "6:16 'my father' after 'David' has no Greek: Swete reads τῷ Δαυεὶδ ἃ ἐλάλησας αὐτῷ, with no πατήρ; it is the English Brenton adds after the name."],
+        ["6:19:prays", "added-2ch"],
+        ["6:19:servant", "added-2ch"],
+        ["6:21:make", "second-word-2ch"],
+        ["6:28:pestilent", "second-word-2ch"],
+        ["6:29:forth", "second-word-2ch"],
+        ["6:29:made", "second-word-2ch"],
+        ["6:29:own", "second-word-2ch"],
+        ["6:29:own", "second-word-2ch"],
+        ["6:32:distant", "second-word-2ch"],
+        ["6:34:forth", "second-word-2ch"],
+        ["6:36:away", "second-word-2ch"],
+        ["6:36:carry", "second-word-2ch"],
+        ["6:38:captives", "added-2ch"],
+        ["6:38:carried", "added-2ch"],
+        ["6:38:carried", "added-2ch"],
+        ["6:42:anointed", "added-2ch"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 12,
+      "leftovers": [
+        ["7:3:endures", "second-word-2ch"],
+        ["7:5:hundred", "added-2ch"],
+        ["7:5:one", "added-2ch"],
+        ["7:5:sheep", "added-2ch"],
+        ["7:5:thousand", "added-2ch"],
+        ["7:5:twenty", "added-2ch"],
+        ["7:6:endures", "second-word-2ch"],
+        ["7:10:day", "added-2ch"],
+        ["7:10:deeds", "second-word-2ch"],
+        ["7:11:own", "second-word-2ch"],
+        ["7:19:away", "second-word-2ch"],
+        ["7:22:men", "added-2ch"]
+      ]
+    },
+    "8": {
+      "gaps": 0,
+      "model": 12,
+      "leftovers": [
+        ["8:2:dwell", "second-word-2ch"],
+        ["8:10:overseeing", "second-word-2ch"],
+        ["8:10:two", "second-word-2ch"],
+        ["8:12:lord", "8:12 'which he had built to the Lord' renders Swete's ὃ ᾠκοδόμησεν; the verse's one κυρίῳ is on the first 'Lord', so this 'to the Lord' is English Brenton adds."],
+        ["8:13:sacrifices", "second-word-2ch"],
+        ["8:14:appointed", "added-2ch"],
+        ["8:14:appointed", "added-2ch"],
+        ["8:14:different", "second-word-2ch"],
+        ["8:14:father", "8:14 'the order of his father David' renders Swete's τὴν κρίσιν Δαυεὶδ, which has no word for 'father'; it is the English Brenton adds before the name."],
+        ["8:15:regard", "second-word-2ch"],
+        ["8:15:regard", "second-word-2ch"],
+        ["8:17:near", "second-word-2ch"]
+      ]
+    },
+    "9": {
+      "gaps": 0,
+      "model": 11,
+      "leftovers": [
+        ["9:9:else", "second-word-2ch"],
+        ["9:12:own", "second-word-2ch"],
+        ["9:16:buckler", "added-2ch"],
+        ["9:16:gold", "added-2ch"],
+        ["9:16:hundred", "added-2ch"],
+        ["9:16:one", "added-2ch"],
+        ["9:16:shekels", "added-2ch"],
+        ["9:16:three", "added-2ch"],
+        ["9:16:weight", "added-2ch"],
+        ["9:16:went", "added-2ch"],
+        ["9:28:other", "second-word-2ch"]
+      ]
+    },
+    "10": {
+      "gaps": 0,
+      "model": 12,
+      "leftovers": [
+        ["10:1:king", "10:1 'to make him king' renders Swete's βασιλεῦσαι αὐτόν, whose one verb βασιλεῦσαι is on 'to make'; 'king' is the second word of the phrase."],
+        ["10:2:forasmuch", "second-word-2ch"],
+        ["10:4:grievous", "second-word-2ch"],
+        ["10:10:heavy", "second-word-2ch"],
+        ["10:14:heavy", "second-word-2ch"],
+        ["10:15:concerning", "edge-2ch-10-16"],
+        ["10:15:israel", "edge-2ch-10-16"],
+        ["10:15:minds", "second-word-2ch"],
+        ["10:16:own", "second-word-2ch"],
+        ["10:17:king", "10:17 'made Roboam king over them' renders Swete's ἐβασίλευσεν ἐπ᾽ αὐτῶν, whose one verb is on 'made'; 'king' is the second word of the phrase."],
+        ["10:17:remained", "added-2ch"],
+        ["10:18:king", "10:18 'And king Roboam sent' renders Swete's ἀπέστειλεν ἐπ᾽ αὐτοὺς Ῥοβοάμ, with no βασιλεύς (the verse's one βασιλεὺς is in 'king Roboam hasted'); it is the English Brenton adds before the name."]
+      ]
+    },
+    "11": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["11:15:places", "second-word-2ch"],
+        ["11:17:juda", "added-2ch"],
+        ["11:18:son", "11:18 'the son of Jessae' renders Swete's τοῦ Ἰεσσαί, a bare genitive with no υἱός; 'son' is the English Brenton supplies."],
+        ["11:22:king", "11:22 'to make him king' renders Swete's βασιλεῦσαι αὐτόν, whose one verb βασιλεῦσαι is on 'to make'; 'king' is the second word of the phrase."]
+      ]
+    }
+  }
+}

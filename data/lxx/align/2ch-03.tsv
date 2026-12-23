@@ -1,0 +1,142 @@
+ref	run	text	g	mark	confidence
+2ch.3:1	1	began	1		0.80
+2ch.3:1	1	to	3		0.80
+2ch.3:1	2	of the	-		0.80
+2ch.3:1	3	the	-		0.80
+2ch.3:1	4	of Amoria,	13		0.80
+2ch.3:1	4	where	14		0.80
+2ch.3:1	5	to	17		0.80
+2ch.3:1	6	David,	-		0.80
+2ch.3:1	7	had	-		0.80
+2ch.3:1	8	the threshing floor	28		0.80
+2ch.3:1	8	of	-		0.80
+2ch.3:2	1	he	-		0.80
+2ch.3:2	2	to	-		0.80
+2ch.3:2	3	month,	4,5		0.80
+2ch.3:2	4	of	-		0.80
+2ch.3:2	5	reign.	13,14		0.80
+2ch.3:3	1	thus	1		0.80
+2ch.3:3	2	began	2		0.80
+2ch.3:3	2	to	4		0.80
+2ch.3:3	3	of	8		0.80
+2ch.3:3	4	the	-		0.80
+2ch.3:3	5	in	-		0.80
+2ch.3:3	6	from end to end, was	-		0.80
+2ch.3:3	7	the	-		0.80
+2ch.3:4	1	the	-		0.80
+2ch.3:4	2	in	2		0.80
+2ch.3:4	3	of	-		0.80
+2ch.3:4	4	its	-		0.80
+2ch.3:4	5	in	7		0.80
+2ch.3:4	6	of the	-		0.80
+2ch.3:4	7	of	-		0.80
+2ch.3:4	8	was	-		0.80
+2ch.3:4	9	its	-		0.80
+2ch.3:4	10	one	-		0.80
+2ch.3:4	11	and	-		0.80
+2ch.3:4	12	he	-		0.80
+2ch.3:4	13	within	22		0.80
+2ch.3:4	13	with pure	24		0.80
+2ch.3:5	1	he lined	5		0.80
+2ch.3:5	2	with	-		0.80
+2ch.3:5	3	it	-		0.80
+2ch.3:5	3	with pure	11		0.80
+2ch.3:6	1	he	-		0.80
+2ch.3:6	2	with	-		0.80
+2ch.3:6	3	he gilded it with	-		0.80
+2ch.3:6	4	of the	11		0.80
+2ch.3:7	1	he	-		0.80
+2ch.3:7	2	its inner	5		0.80
+2ch.3:7	3	with	-		0.80
+2ch.3:7	4	he	-		0.80
+2ch.3:8	1	of	6		0.80
+2ch.3:8	2	its	-		0.80
+2ch.3:8	3	was	-		0.80
+2ch.3:8	3	according	-		0.80
+2ch.3:8	4	the front	11		0.80
+2ch.3:8	4	of the other	-		0.80
+2ch.3:8	5	the breadth	12		0.80
+2ch.3:8	5	of the house was	-		0.80
+2ch.3:8	6	he	-		0.80
+2ch.3:8	7	with pure	24		0.80
+2ch.3:8	8	the amount of	-		0.80
+2ch.3:8	8	six	-		0.80
+2ch.3:9	1	the	-		0.80
+2ch.3:9	2	of	-		0.80
+2ch.3:9	3	even	-		0.80
+2ch.3:9	4	weight	4		0.80
+2ch.3:9	4	of each was	6		0.80
+2ch.3:9	5	of	-		0.80
+2ch.3:9	6	he	-		0.80
+2ch.3:9	7	chamber	-		0.80
+2ch.3:9	7	with	-		0.80
+2ch.3:10	1	he	-		0.80
+2ch.3:10	2	most	5,6		0.80
+2ch.3:10	3	he	-		0.80
+2ch.3:10	4	with	-		0.80
+2ch.3:11	1	of	-		0.80
+2ch.3:11	2	were	-		0.80
+2ch.3:11	3	in	-		0.80
+2ch.3:11	4	of	-		0.80
+2ch.3:11	5	of	-		0.80
+2ch.3:11	6	of	-		0.80
+2ch.3:11	7	of	-		0.80
+2ch.3:13	1	of these	3		0.80
+2ch.3:13	2	expanded	5		0.80
+2ch.3:13	2	were of the length of	-		0.80
+2ch.3:13	3	were	-		0.80
+2ch.3:14	1	he	-		0.80
+2ch.3:14	2	of	-		0.80
+2ch.3:14	3	linen,	-		0.80
+2ch.3:15	1	Also	0		0.80
+2ch.3:15	1	he	-		0.80
+2ch.3:15	2	in front of	2		0.80
+2ch.3:15	3	in	-		0.80
+2ch.3:15	4	chapters	13,14		0.80
+2ch.3:15	4	of	-		0.80
+2ch.3:16	1	he	-		0.80
+2ch.3:16	2	as	-		0.80
+2ch.3:16	3	them	-		0.80
+2ch.3:16	4	of	-		0.80
+2ch.3:16	5	he	-		0.80
+2ch.3:16	6	one	-		0.80
+2ch.3:16	7	them	-		0.80
+2ch.3:17	1	he	-		0.80
+2ch.3:17	2	up	-		0.80
+2ch.3:17	3	in	4		0.80
+2ch.3:17	4	on the	-		0.80
+2ch.3:17	5	hand	-		0.80
+2ch.3:17	6	other	-		0.80
+2ch.3:17	6	on the	14		0.80
+2ch.3:17	7	he	-		0.80
+2ch.3:17	8	on the	-		0.80
+2ch.3:17	9	hand	-		0.80
+2ch.3:17	9	'Stability,'	23		0.80
+2ch.3:17	10	one on the	-		0.80
+2ch.3:1	ok	Jebusite.	31		0.80
+2ch.3:2	ok	began	1		0.80
+2ch.3:4	ok	portico	1		0.80
+2ch.3:6	ok	garnished	1		0.80
+2ch.3:6	ok	beauty;	7		0.80
+2ch.3:7	ok	door-posts,	9		0.80
+2ch.3:14	ok	vail	3		0.80
+2ch.3:14	ok	wove	12		0.80
+2ch.3:16	ok	chains,	2		0.80
+2ch.3:16	ok	oracle,	5		0.80
+2ch.3:16	ok	put	7		0.80
+2ch.3:1	fix	appeared	15		0.80
+2ch.3:1	fix	David,	18		0.80
+2ch.3:1	fix	David	26		0.80
+2ch.3:1	fix	prepared	25		0.80
+2ch.3:8	fix	he built	1		0.80
+2ch.3:8	fix	its	9		0.80
+2ch.3:8	fix	according to	10		0.80
+2ch.3:8	fix	holy	3,5		0.80
+2ch.3:8	fix	house,	-		0.80
+2ch.3:8	fix	six hundred	29		0.80
+2ch.3:9	fix	upper chamber	12		0.80
+2ch.3:10	fix	wood-work,	11,12,13		0.80
+2ch.3:15	fix	thirty-five	8,9		0.80
+2ch.3:16	fix	one hundred	16		0.80
+2ch.3:17	fix	the one	20		0.80
+2ch.3:17	fix	other	13		0.80
