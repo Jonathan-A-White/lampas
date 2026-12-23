@@ -146,7 +146,8 @@ ref	run	text	g	mark	confidence
 2ch.11:4	fix	of me.	19,20		0.80
 2ch.11:4	fix	from	32,33		0.80
 2ch.11:10	fix	belong to	10		0.80
-2ch.11:11	fix	provisions,	10,11		0.80
+2ch.11:11	fix	stores	10		0.80
+2ch.11:11	fix	of provisions,	11		0.80
 2ch.11:12	fix	in every several city,	0,1,2,3,4		0.80
 2ch.11:12	fix	fortified	9		0.80
 2ch.11:12	fix	strongly,	11,12		0.80

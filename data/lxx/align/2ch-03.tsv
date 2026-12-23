@@ -138,3 +138,5 @@ ref	run	text	g	mark	confidence
 2ch.3:10	fix	wood-work,	11,12,13		0.80
 2ch.3:15	fix	thirty-five	8,9		0.80
 2ch.3:16	fix	one hundred	16		0.80
+2ch.3:17	fix	the one	20		0.80
+2ch.3:17	fix	other	13		0.80

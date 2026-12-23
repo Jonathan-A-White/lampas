@@ -187,3 +187,5 @@ ref	run	text	g	mark	confidence
 2ch.8:14	fix	and that	-		0.80
 2ch.8:14	fix	gates:	43,44,45		0.80
 2ch.8:18	fix	four hundred	23,24		0.80
+2ch.8:12	fix	offered up	1		0.80
+2ch.8:12	fix	whole burnt offerings	3		0.80
