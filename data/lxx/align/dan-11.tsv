@@ -377,20 +377,16 @@ Dan.11:45	7	portion,	19,20,21		0.80
 Dan.11:45	8	there is none	24		0.80
 Dan.11:1	ok	I	10		0.80
 Dan.11:1	ok	confirm	13		0.80
-Dan.11:2	ok	tell	2		0.80
-Dan.11:2	ok	than	19		0.80
 Dan.11:3	ok	great	6		0.80
 Dan.11:3	ok	empire,	7		0.80
 Dan.11:4	ok	when	3		0.80
 Dan.11:4	ok	ruled	28		0.80
-Dan.11:4	ok	beside	36		0.80
 Dan.11:5	ok	him,	10		0.80
 Dan.11:6	ok	after	36		0.80
 Dan.11:6	ok	years	3		0.80
 Dan.11:6	ok	south	9		0.80
 Dan.11:6	ok	to	10		0.80
 Dan.11:6	ok	to	1		0.80
-Dan.11:6	ok	delivered	30		0.80
 Dan.11:6	ok	and	17		0.80
 Dan.11:6	ok	that	21		0.80
 Dan.11:6	ok	brought	4		0.80
@@ -402,8 +398,6 @@ Dan.11:7	ok	them,	17		0.80
 Dan.11:8	ok	he	3		0.80
 Dan.11:8	ok	with	13		0.80
 Dan.11:8	ok	gods	2		0.80
-Dan.11:10	ok	multitude	8		0.80
-Dan.11:10	ok	among	9		0.80
 Dan.11:10	ok	and	6		0.80
 Dan.11:10	ok	overflow,	15		0.80
 Dan.11:10	ok	and	4		0.80
@@ -428,13 +422,8 @@ Dan.11:16	ok	it	29		0.80
 Dan.11:17	ok	set	1		0.80
 Dan.11:18	ok	turn	12		0.80
 Dan.11:18	ok	islands,	7		0.80
-Dan.11:18	ok	own	17		0.80
 Dan.11:20	ok	pass	9		0.80
-Dan.11:20	ok	place,	10		0.80
-Dan.11:20	ok	earning	11		0.80
 Dan.11:20	ok	he	5		0.80
-Dan.11:20	ok	broken,	17		0.80
-Dan.11:20	ok	yet	18		0.80
 Dan.11:20	ok	openly,	22		0.80
 Dan.11:21	ok	put	9		0.80
 Dan.11:21	ok	he	21		0.80
@@ -452,8 +441,6 @@ Dan.11:25	ok	south	19		0.80
 Dan.11:25	ok	engage	20		0.80
 Dan.11:26	ok	eat	3		0.80
 Dan.11:27	ok	both	1		0.80
-Dan.11:27	ok	hearts	3		0.80
-Dan.11:27	ok	set	4		0.80
 Dan.11:27	ok	it	7		0.80
 Dan.11:30	ok	For	26		0.80
 Dan.11:30	ok	against	24		0.80
@@ -483,8 +470,6 @@ Dan.11:38	ok	with	14		0.80
 Dan.11:40	ok	south:	8		0.80
 Dan.11:40	ok	against	1		0.80
 Dan.11:40	ok	he	11		0.80
-Dan.11:40	ok	pieces,	27		0.80
-Dan.11:40	ok	pass	28		0.80
 Dan.11:41	ok	he	14		0.80
 Dan.11:41	ok	enter	1		0.80
 Dan.11:41	ok	fail:	8		0.80
@@ -494,7 +479,6 @@ Dan.11:41	ok	children	20		0.80
 Dan.11:42	ok	his	14		0.80
 Dan.11:43	ok	mastery	3		0.80
 Dan.11:44	ok	anxieties	1		0.80
-Dan.11:45	ok	palace	5		0.80
 Dan.11:45	ok	beauty:	14		0.80
 Dan.11:45	ok	deliver	26		0.80
 Dan.11:2	fix	he is master of his wealth,	26,27,28,29		0.80
@@ -520,3 +504,25 @@ Dan.11:37	fix	shall not	7,8		0.80
 Dan.11:39	fix	he shall do	0,6		0.80
 Dan.11:40	fix	many ships;	19,22,23		0.80
 Dan.11:42	fix	not	11		0.80
+Dan.11:2	fix	tell	5		0.80
+Dan.11:2	fix	I will	2		0.80
+Dan.11:2	fix	richer	18,19		0.80
+Dan.11:2	fix	than	20		0.80
+Dan.11:4	fix	given to	36		0.80
+Dan.11:4	fix	beside	-		0.80
+Dan.11:6	fix	seed	29,30		0.80
+Dan.11:6	fix	she shall be delivered	-		0.80
+Dan.11:10	fix	multitude among	8,9		0.80
+Dan.11:18	fix	nevertheless	16,17		0.80
+Dan.11:18	fix	own	-		0.80
+Dan.11:20	fix	broken, yet	18		0.80
+Dan.11:20	fix	days	16,17		0.80
+Dan.11:20	fix	place,	-		0.80
+Dan.11:20	fix	earning	10,11		0.80
+Dan.11:27	fix	hearts	-		0.80
+Dan.11:27	fix	set	3,4		0.80
+Dan.11:40	fix	into the land: and	26,27,28		0.80
+Dan.11:40	fix	in pieces,	-		0.80
+Dan.11:40	fix	pass	-		0.80
+Dan.11:45	fix	shall pitch	1,5		0.80
+Dan.11:45	fix	palace	-		0.80

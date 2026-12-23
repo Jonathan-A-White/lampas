@@ -305,7 +305,6 @@ Dan.9:23	ok	word	3		0.80
 Dan.9:23	ok	tell	12		0.80
 Dan.9:23	ok	you	4		0.80
 Dan.9:23	ok	vision.	20		0.80
-Dan.9:24	ok	transgressions,	18		0.80
 Dan.9:24	ok	blot	20		0.80
 Dan.9:24	ok	seal	32		0.80
 Dan.9:25	ok	and	6		0.80
@@ -318,7 +317,8 @@ Dan.9:27	ok	and	56		0.80
 Dan.9:2	fix	the Lord	-		0.80
 Dan.9:2	fix	to the prophet	19,20,21,23,24		0.80
 Dan.9:3	fix	supplications,	12		0.80
-Dan.9:4	fix	the Lord	3,11,12		0.80
+Dan.9:4	fix	the Lord	3		0.80
+Dan.9:4	fix	O	11,12		0.80
 Dan.9:4	fix	and confessed,	6		0.80
 Dan.9:4	fix	and said,	7,8		0.80
 Dan.9:4	fix	great	15,16		0.80
@@ -391,8 +391,11 @@ Dan.9:23	fix	the word	6		0.80
 Dan.9:23	fix	of your supplication	2,3		0.80
 Dan.9:23	fix	came forth,	5,7,8		0.80
 Dan.9:24	fix	holy city,	10,11		0.80
-Dan.9:24	fix	seal up	16,17		0.80
+Dan.9:24	fix	seal up	18		0.80
+Dan.9:24	fix	transgressions,	16,17		0.80
 Dan.9:24	fix	to anoint the Most	38,39		0.80
 Dan.9:26	fix	sixty-two	2,3,4,5,6,7		0.80
 Dan.9:27	fix	with many:	4,5,20,21		0.80
 Dan.9:27	fix	time	24,29		0.80
+Dan.9:12	fix	according to	29		0.80
+Dan.9:12	fix	what has happened	30		0.80

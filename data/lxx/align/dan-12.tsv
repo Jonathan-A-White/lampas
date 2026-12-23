@@ -67,7 +67,7 @@ Dan.12:9	2	the words are closed	6,10		0.80
 Dan.12:9	3	up	-		0.80
 Dan.12:9	4	time of the end.	12,13,14,15,16		0.80
 Dan.12:10	1	Many must be tested,	-		0.80
-Dan.12:10	2	tried with fire, and sanctified; but	2		0.80
+Dan.12:10	2	tried with fire, and sanctified; but	-		0.80
 Dan.12:10	3	transgressors shall transgress:	10		0.80
 Dan.12:10	4	none of the transgressors shall understand; but	5,6,7,8		0.80
 Dan.12:10	5	shall	-		0.80
@@ -100,14 +100,9 @@ Dan.12:3	ok	ever.	23		0.80
 Dan.12:4	ok	close	3		0.80
 Dan.12:4	ok	words,	5		0.80
 Dan.12:4	ok	end;	12		0.80
-Dan.12:4	ok	many	15		0.80
-Dan.12:4	ok	taught,	17		0.80
-Dan.12:6	ok	end	17		0.80
 Dan.12:7	ok	hand	44		0.80
 Dan.12:8	ok	what	15		0.80
 Dan.12:9	ok	Go,	3		0.80
-Dan.12:10	ok	thoroughly	1		0.80
-Dan.12:10	ok	whitened,	3		0.80
 Dan.12:10	ok	wise	13		0.80
 Dan.12:11	ok	And	8		0.80
 Dan.12:12	ok	waits,	2		0.80
@@ -118,3 +113,10 @@ Dan.12:2	fix	and	16,20		0.80
 Dan.12:2	fix	to	17,21,22		0.80
 Dan.12:7	fix	he lifted up	17		0.80
 Dan.12:12	fix	thirty-five	9,10		0.80
+Dan.12:4	fix	many	16,17		0.80
+Dan.12:4	fix	taught,	15		0.80
+Dan.12:6	fix	will be	11		0.80
+Dan.12:6	fix	end	12		0.80
+Dan.12:6	fix	wonders	17,20,21		0.80
+Dan.12:10	fix	thoroughly whitened,	-		0.80
+Dan.12:10	fix	transgressors shall transgress:	1,2,3,10		0.80

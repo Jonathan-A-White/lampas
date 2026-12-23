@@ -177,8 +177,6 @@ Dan.10:10	ok	on	8		0.80
 Dan.10:11	ok	words	9		0.80
 Dan.10:12	ok	the	29		0.80
 Dan.10:12	ok	your	25		0.80
-Dan.10:12	ok	words	26		0.80
-Dan.10:12	ok	heard,	28		0.80
 Dan.10:12	ok	because	34		0.80
 Dan.10:13	ok	prince	2		0.80
 Dan.10:14	ok	befall	7		0.80
@@ -226,3 +224,5 @@ Dan.10:15	fix	when he had spoken	1,2,3,4		0.80
 Dan.10:16	fix	lips;	8,9		0.80
 Dan.10:19	fix	when he had spoken	13,14,15,16		0.80
 Dan.10:19	fix	like a man,	9		0.80
+Dan.10:12	fix	words	28		0.80
+Dan.10:12	fix	heard,	26		0.80
