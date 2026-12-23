@@ -121,7 +121,8 @@ function headingOf(chapter: Chapter, verse: number | undefined): string | undefi
   return (verse === undefined ? passages[0] : passages.filter((p) => p.first <= verse).pop())?.heading;
 }
 
-const newId = (): string => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+/** A stop's id. Not from Math.random: the recorder takes ids as the app opens, and a test that seeds Math.random for a screen's draw would find it moved on. */
+const newId = (): string => `${Date.now().toString(36)}-${crypto.getRandomValues(new Uint32Array(1))[0].toString(36)}`;
 
 /** A write that meets a closed database is dropped quietly (the app is going away); any other failure is logged, and never stops the app. */
 function keepFailure(error: unknown): void {
