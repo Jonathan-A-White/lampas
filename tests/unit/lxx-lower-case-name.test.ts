@@ -71,4 +71,22 @@ describe('a lower-case name Swete never capitalises (mw-u2w5klk.959)', () => {
     expect(got).toEqual(expect.arrayContaining([nfc('Φαλδάς N-NSM'), nfc('Φαλδάς N-ASM')]));
     expect(got.every((r) => r.startsWith('Φ'))).toBe(true);
   });
+
+  it.each(['χαβραθὰ', 'ἀργὰβ', 'ἐσεφεὶν', 'ἐσεφεὶμ', 'θελερσάς'])('reads %s, a Hebrew name\'s ending with its stress, as a name', (form) => {
+    const got = listed(form, none);
+    expect(got.length).toBeGreaterThan(0);
+    expect(got.every((r) => r.startsWith(nfc(form[0].toUpperCase())))).toBe(true);
+  });
+
+  it.each([
+    ['ἀντιλήμψονταί', 'a verb with an enclitic'],
+    ['ἀπέκτανκά', 'a verb with an enclitic'],
+    ['αὐταί', 'a pronoun with no accent but the last'],
+    ['ἐμαί', 'a possessive'],
+    ['θιμωνιὰς', 'a common noun in -ιάς'],
+    ['ἐκκολαπτὰ', 'a participle in -τά'],
+    ['νηί', 'the Ionic dative of ναῦς'],
+  ])('offers no name for %s (%s)', (form) => {
+    expect(listed(form, none).filter((r) => r.startsWith(nfc([...form][0].toUpperCase())))).toEqual([]);
+  });
 });
