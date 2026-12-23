@@ -12,7 +12,7 @@ import { db } from '../../src/data/db';
 import { setGreekInterest, setReaderView, setWeave } from '../../src/data/repositories';
 import { clearBus } from '../../src/events/bus';
 import { FLOATING_TUTOR_LABEL } from '../../src/AskTutor';
-import { ROW_MS } from '../../src/copy/useCopyHold';
+import { COPIED_MS, ROW_MS } from '../../src/copy/useCopyHold';
 import { stopReading } from '../../src/speech/readAloud';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { seedHisWords } from '../../tests/support/his-words';
@@ -49,9 +49,10 @@ const lastCopied = (): string => {
 };
 const row = (): HTMLElement => document.querySelector<HTMLElement>('[data-copy-row]')!;
 
-// The row's ROW_MS timer on a clock the test moves (mw-indx1x6.25): 'after two seconds' and 'two more seconds' slept on the real clock, and a loaded
-// host outran the row's 3 s between the hold and the touch, so the row was gone before it was touched. Only a timer set for ROW_MS is held back
-// here (a clearTimeout of it cancels it, as the app's touch does); every other timer is the real one. advanceRowClock fires what has come due.
+// The row's ROW_MS timer and the heading toast's COPIED_MS timer on a clock the test moves (mw-indx1x6.25, mw-06ggew.55): every scenario starts it
+// in open(), so what was copied is still said however long a loaded host takes between the tap and the step that reads it (on the real clock a
+// row gone after its 3 s read as one that never said it). Only a timer set for one of the two is held back here (a clearTimeout of it cancels it,
+// as the app's touch does); every other timer is the real one. advanceRowClock fires what has come due.
 let rowClock: { now: number; timers: Map<unknown, { fn: () => void; at: number }>; spies: { mockRestore: () => void }[] } | null = null;
 const stopRowClock = () => {
   rowClock?.spies.forEach((spy) => spy.mockRestore());
@@ -60,11 +61,11 @@ const stopRowClock = () => {
 const startRowClock = () => {
   stopRowClock();
   const clock = { now: 0, timers: new Map<unknown, { fn: () => void; at: number }>(), spies: [] as { mockRestore: () => void }[] };
-  const realSet = globalThis.setTimeout; // clock: the row clock keeps the real timer for every delay but ROW_MS
+  const realSet = globalThis.setTimeout; // clock: the row clock keeps the real timer for every delay but ROW_MS and COPIED_MS
   const realClear = globalThis.clearTimeout;
   clock.spies.push(
-    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: TimerHandler, ms?: number, ...args: unknown[]) => { // clock: the row clock's step: only a timer set for ROW_MS is held back
-      if (ms !== ROW_MS || typeof fn !== 'function') return realSet(fn, ms, ...args);
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: TimerHandler, ms?: number, ...args: unknown[]) => { // clock: the row clock's step: only a timer set for ROW_MS or COPIED_MS is held back
+      if ((ms !== ROW_MS && ms !== COPIED_MS) || typeof fn !== 'function') return realSet(fn, ms, ...args);
       const id = {};
       clock.timers.set(id, { fn: () => fn(...args), at: clock.now + ms });
       return id;
@@ -111,6 +112,7 @@ async function open(layout: 'paragraph' | 'verse', options: { refuses?: boolean;
   await setReaderView('english');
   await seedHisWords();
   await setWeave('off');
+  startRowClock();
   render(<App />);
   await waitFor(() => expect(document.querySelectorAll('[data-verse]').length).toBeGreaterThan(0));
 }
@@ -142,6 +144,12 @@ const clipboardHoldsLine = (_: unknown, line: string) => {
 const rowGone = async () => {
   await waitFor(() => expect(document.querySelector('[data-copy-row]')).toBeNull());
 };
+// by its own timer, not by anything he does: the row is there until its time has passed on the test's clock
+const rowGoesByItself = async () => {
+  expect(document.querySelector('[data-copy-row]')).not.toBeNull();
+  await advanceRowClock(ROW_MS);
+  await rowGone();
+};
 const noVerseView = () => {
   expect(screen.queryByRole('region', { name: 'Verse view' })).toBeNull();
 };
@@ -160,7 +168,7 @@ const marks = (_: unknown, name: string) => {
   const pressed = Array.from(row().querySelectorAll('button[aria-pressed="true"]')).map((button) => squash(button.textContent));
   expect(pressed).toEqual([name]);
 };
-// The row stays ROW_MS (3 s) from its last touch, and a loaded host is slow enough in user.click to outrun that, so the tap asks about the chapter instead of the range held: touch the row and click in one tick.
+// A finger on the row and the tap on the question mark in one tick (the row is on the test's clock, so it cannot time out between them).
 const tapQuestionMark = async () => {
   const button = await screen.findByRole('button', { name: FLOATING_TUTOR_LABEL });
   const held = document.querySelector<HTMLElement>('[data-copy-row]');
@@ -267,7 +275,7 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('The row goes by itself', ({ Given, When, Then }) => {
     Given('Lampas is opened on Romans 8 in Paragraph layout', paragraphLayout);
     When('he holds the number of verse {int}', holdNumber);
-    Then('the row goes by itself', rowGone);
+    Then('the row goes by itself', rowGoesByItself);
   });
 
   Scenario('A tap on the row starts its time again', ({ Given, When, And, Then }) => {
