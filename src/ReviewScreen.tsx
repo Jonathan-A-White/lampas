@@ -124,7 +124,7 @@ function DueLessons({ lessons }: { lessons: { key: string; passage: { book: stri
           key={l.key}
           type="button"
           data-lesson={l.key}
-          onClick={() => openVerseRange({ book: l.passage.book, chapter: l.passage.chapter, from: l.passage.from, to: l.passage.to })}
+          onClick={() => openVerseRange({ book: l.passage.book, chapter: l.passage.chapter, from: l.passage.from, to: l.passage.to }, { means: 'other' })}
           className="min-h-12 rounded-xl border border-accent px-3 text-lg font-medium text-accent active:bg-line"
         >
           Read {l.label}, then Check

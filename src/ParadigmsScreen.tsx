@@ -608,7 +608,7 @@ function OwnNote({ cell }: { cell: ParadigmCell }) {
         ) : null}
         .
       </p>
-      <button type="button" data-testid="own-open" onClick={() => openAtVerse(own.book, own.chapter, own.verse)} className="mt-2 min-h-11 rounded-lg border border-line px-3 text-base font-medium text-accent active:bg-line">
+      <button type="button" data-testid="own-open" onClick={() => openAtVerse(own.book, own.chapter, own.verse, false, { means: 'reference' })} className="mt-2 min-h-11 rounded-lg border border-line px-3 text-base font-medium text-accent active:bg-line">
         Open {place}
       </button>
     </div>

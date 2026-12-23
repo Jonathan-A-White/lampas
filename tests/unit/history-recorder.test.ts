@@ -14,6 +14,8 @@ import { ASYNC_WAIT_MS } from '../support/timeouts';
 const MIN = 60_000;
 const DAY = 24 * 60 * MIN;
 const T0 = 1_800_000_000_000;
+/** Five seconds, in minutes: a first move this soon leaves the chapter the app opened on as no stop (mw-fi2wq9i.3). */
+const SOON = 1 / 12;
 
 let clock = T0;
 const running: Array<() => Promise<void>> = [];
@@ -43,7 +45,7 @@ const idle = historyWritesSettled;
 
 /** A move made after a minute, when the test holds back the paint and so cannot wait for the write. */
 function moveOnly(move: () => void): void {
-  clock += MIN;
+  clock += SOON * MIN;
   move();
 }
 
@@ -104,15 +106,15 @@ afterEach(async () => {
 afterAll(() => db.close());
 
 describe('moves that change the address', () => {
-  it('records nothing for the chapter the app opens on', async () => {
+  it('records nothing for the chapter the app opens on when he leaves it within ten seconds', async () => {
     await start();
-    await after(1, () => replaceHash('#/?b=rom&c=8&view=english&weave=off'));
+    await after(SOON, () => replaceHash('#/?b=rom&c=8&view=english&weave=off'));
     expect(await stops()).toEqual([]);
   });
 
   it('makes a stop of a jump, joined to where he was, and the phone’s Back moves here without a new stop', async () => {
     await start();
-    await after(1, read('gen', 1));
+    await after(SOON, read('gen', 1));
     // a talk link: a new entry at the link's address, which the link opener replaces with the chapter
     await after(1, () => openHash('#/?ref=John.1'));
     await after(0, () => replaceHash('#/?b=jhn&c=1'));
@@ -129,7 +131,7 @@ describe('moves that change the address', () => {
 
   it('records the phone’s Back, which fires popstate and hashchange, once', async () => {
     await start();
-    await after(1, read('gen', 1));
+    await after(SOON, read('gen', 1));
     await after(1, read('jhn', 1));
     const events: string[] = [];
     const note = (e: Event) => events.push(e.type);
@@ -145,7 +147,7 @@ describe('moves that change the address', () => {
 
   it('adds no stop and keeps here for the Verse view, Settings and a sheet closed with the phone’s Back', async () => {
     await start();
-    await after(1, read('gen', 1));
+    await after(SOON, read('gen', 1));
     await after(1, read('jhn', 1));
     const before = await stops();
 
@@ -166,7 +168,7 @@ describe('moves that change the address', () => {
 
   it('makes three chapters turned through one stop with three visits', async () => {
     await start();
-    await after(1, read('gen', 1));
+    await after(SOON, read('gen', 1));
     await after(1, read('gen', 2));
     await after(1, read('gen', 3));
     const [gen, ...more] = await stops();
@@ -176,14 +178,14 @@ describe('moves that change the address', () => {
 
   it('turns a page across the end of a book', async () => {
     await start();
-    await after(1, read('mat', 28));
+    await after(SOON, read('mat', 28));
     await after(1, read('mrk', 1));
     expect((await stops()).map(visitsOf)).toEqual([['mat 28', 'mrk 1']]);
   });
 
   it('gives a chapter turned back to by the phone’s Back a visit of the same stop', async () => {
     await start();
-    await after(1, read('gen', 1));
+    await after(SOON, read('gen', 1));
     await after(1, read('gen', 2));
     await phoneBack();
     const [gen, ...more] = await stops();
@@ -204,7 +206,7 @@ describe('moves that change the address', () => {
 
   it('keeps the verse of a jump that names one', async () => {
     await start();
-    await after(1, read('jhn', 1, 14));
+    await after(SOON, read('jhn', 1, 14));
     expect((await stops())[0].place).toEqual({ book: 'jhn', chapter: 1, verse: 14 });
   });
 });
@@ -212,7 +214,7 @@ describe('moves that change the address', () => {
 describe('the heading', () => {
   it('is the chapter’s first, in English, or the one over the verse he jumped to, and none where the chapter has none', async () => {
     await start();
-    await after(1, read('jhn', 1));
+    await after(SOON, read('jhn', 1));
     await after(1, read('gen', 1));
     await after(1, read('jhn', 1, 14));
     await after(1, read('oba', 1));
@@ -221,7 +223,7 @@ describe('the heading', () => {
 
   it('is left out when the chapter cannot be loaded, and the stop is still kept', async () => {
     await start({ load: () => Promise.reject(new Error('offline')) });
-    await after(1, read('jhn', 1));
+    await after(SOON, read('jhn', 1));
     const [jhn] = await stops();
     expect(jhn.heading).toBeUndefined();
     expect(places([jhn])).toEqual(['jhn 1']);
@@ -277,7 +279,7 @@ describe('writing', () => {
 describe('how long he stayed', () => {
   it('counts while the app is visible, and not while it is hidden', async () => {
     await start();
-    await after(1, read('jhn', 1));
+    await after(SOON, read('jhn', 1));
     await visibility('hidden', 2);
     await visibility('visible', 10);
     await visibility('hidden', 3);
@@ -287,7 +289,7 @@ describe('how long he stayed', () => {
 
   it('gives the time before a page turn to the chapter he turned from', async () => {
     await start();
-    await after(1, read('jhn', 1));
+    await after(SOON, read('jhn', 1));
     await after(4, read('jhn', 2));
     await visibility('hidden', 2);
     const [jhn] = await stops();
@@ -296,7 +298,7 @@ describe('how long he stayed', () => {
 
   it('is a new visit after thirty minutes away, first of a new sitting, with the way back kept', async () => {
     await start();
-    await after(1, read('gen', 1));
+    await after(SOON, read('gen', 1));
     await after(1, read('jhn', 1));
     await visibility('hidden', 1);
     await visibility('visible', 40);
@@ -350,5 +352,232 @@ describe('a cold open', () => {
     await visibility('hidden', 3);
     const [, heb] = await stops();
     expect(heb.visits.map((v) => v.length)).toEqual([MIN, 3 * MIN]);
+  });
+});
+
+/** What read aloud is sounding, as the test sets it, and the recorder's ear on it. */
+function voice(): Pick<RecorderSeams, 'heard' | 'watchHeard'> & { hear: (place: { book: string; chapter: number } | null) => Promise<void> } {
+  let now: { book: string; chapter: number } | null = null;
+  const listeners = new Set<() => void>();
+  return {
+    heard: () => now,
+    watchHeard: (listener) => {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+    async hear(place) {
+      now = place;
+      listeners.forEach((l) => l());
+      await idle();
+    },
+  };
+}
+
+/** A minute or more of listening to what is being heard, then what comes next. */
+const listen = (minutes: number) => {
+  clock += minutes * MIN;
+};
+
+describe('the chapter the app opens on', () => {
+  const lengths = (list: HistoryStop[]) => list.map((s) => s.visits.reduce((sum, v) => sum + v.length, 0));
+
+  it('is a stop once he has stayed ten seconds, so its time is kept and the first jump from it has a parent', async () => {
+    await start();
+    await after(5, read('jhn', 1));
+    const [rom, jhn, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(places([rom, jhn])).toEqual(['rom 8', 'jhn 1']);
+    expect(rom.means).toBe('other');
+    expect(rom.heading).toBeUndefined();
+    expect(rom.parent).toBeUndefined();
+    expect(lengths([rom])).toEqual([5 * MIN]);
+    expect(jhn.parent).toBe(rom.id);
+  });
+
+  it('is the same when the app opens on an address that names no chapter, as the icon on the home screen does', async () => {
+    window.history.replaceState(null, '', '/');
+    await start();
+    // the Reader writes its chapter into the address once it has it (src/nav/readerAddress.ts)
+    await after(0, () => replaceHash('#/?b=rom&c=8'));
+    await after(5, read('jhn', 1));
+    const [rom, jhn, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(places([rom, jhn])).toEqual(['rom 8', 'jhn 1']);
+    expect(lengths([rom])).toEqual([5 * MIN]);
+    expect(jhn.parent).toBe(rom.id);
+  });
+
+  it('is the chapter he comes to when, with no history yet, the app opened on another screen', async () => {
+    window.history.replaceState(null, '', '/#/settings');
+    await start();
+    await after(1, () => navigate('home'));
+    await after(0, () => replaceHash('#/?b=rom&c=8'));
+    await after(5, read('jhn', 1));
+    const [rom, jhn, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(places([rom, jhn])).toEqual(['rom 8', 'jhn 1']);
+    expect(lengths([rom])).toEqual([5 * MIN]);
+    expect(jhn.parent).toBe(rom.id);
+  });
+
+  it('is the same after a cold open by a link to a chapter that is not ‘here’', async () => {
+    await keepStops([{ id: 'y', place: { book: 'gen', chapter: 1 }, means: 'other', visits: [{ chapter: { book: 'gen', chapter: 1 }, start: T0 - DAY, length: MIN, listened: false }] }]);
+    window.history.replaceState(null, '', '/#/?ref=Heb.11');
+    await start();
+    await after(0, () => replaceHash('#/?b=heb&c=11', { means: 'reference' }));
+    await after(5, read('col', 1));
+    const [y, heb, col, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(places([y, heb, col])).toEqual(['gen 1', 'heb 11', 'col 1']);
+    expect(heb.parent).toBe('y');
+    expect(heb.means).toBe('other');
+    expect(lengths([heb])).toEqual([5 * MIN]);
+    expect(col.parent).toBe(heb.id);
+  });
+
+  it('keeps a verse a cold open’s link names', async () => {
+    window.history.replaceState(null, '', '/#/?ref=Heb.11.3');
+    await start();
+    await after(0, () => replaceHash('#/?b=heb&c=11', { means: 'reference', verse: 3 }));
+    await visibility('hidden', 1);
+    expect((await stops()).map((s) => s.place)).toEqual([{ book: 'heb', chapter: 11, verse: 3 }]);
+  });
+
+  it('makes no stop when he jumps after five seconds: one stop, the one he jumped to', async () => {
+    await start();
+    await after(SOON, read('jhn', 1));
+    await after(5, () => navigate('settings'));
+    expect(places(await stops())).toEqual(['jhn 1']);
+  });
+
+  it('is stamped on its entry, so the phone’s Back goes back to it', async () => {
+    await start();
+    await after(5, read('jhn', 1));
+    await phoneBack();
+    const all = await stops();
+    expect(places(all)).toEqual(['rom 8', 'jhn 1']);
+    expect(await here()).toBe('rom 8');
+  });
+
+  it('adds up across a trip to Settings, and makes no stop for the time on Settings', async () => {
+    await start();
+    await after(0.1, () => navigate('settings'));
+    await phoneBack(10);
+    await visibility('hidden', 0.1);
+    const [rom, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(lengths([rom])).toEqual([0.2 * MIN]);
+  });
+});
+
+describe('time on another screen', () => {
+  const lengthOf = async () => (await stops()).flatMap((s) => s.visits.map((v) => v.length)).reduce((a, b) => a + b, 0);
+
+  it('adds no time to the stop for ten minutes on Settings', async () => {
+    await start();
+    await after(SOON, read('jhn', 1));
+    await after(2, () => navigate('settings'));
+    await after(10, () => navigate('home'));
+    await visibility('hidden', 1);
+    expect(await lengthOf()).toBe(3 * MIN);
+  });
+
+  it('adds ten minutes with a sheet open over the Reader', async () => {
+    await start();
+    await after(SOON, read('jhn', 1));
+    await after(2, () => window.history.pushState({ ...(window.history.state as object | null), sheet: 1 }, '', window.location.href));
+    await visibility('hidden', 10);
+    expect(await lengthOf()).toBe(12 * MIN);
+  });
+});
+
+describe('read aloud', () => {
+  it('crossing two chapters with the Reader open is one stop, marked listened', async () => {
+    const heard = voice();
+    await start(heard);
+    await after(SOON, read('jhn', 1));
+    await heard.hear({ book: 'jhn', chapter: 1 });
+    listen(3);
+    await heard.hear({ book: 'jhn', chapter: 2 });
+    await after(0, () => openReader({ book: 'jhn', chapter: 2 }, { running: true }));
+    listen(3);
+    await heard.hear({ book: 'jhn', chapter: 3 });
+    await after(0, () => openReader({ book: 'jhn', chapter: 3 }, { running: true }));
+    listen(3);
+    await heard.hear(null);
+    const [jhn, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(visitsOf(jhn)).toEqual(['jhn 1', 'jhn 2', 'jhn 3']);
+    expect(jhn.visits.map((v) => v.listened)).toEqual([true, true, true]);
+    expect(jhn.visits.map((v) => v.length)).toEqual([3 * MIN, 3 * MIN, 3 * MIN]);
+  });
+
+  it('with another screen open is recorded as listened, and ‘here’ does not move', async () => {
+    const heard = voice();
+    await start(heard);
+    await after(SOON, read('jhn', 1));
+    await after(1, () => navigate('words'));
+    await heard.hear({ book: 'gen', chapter: 1 });
+    listen(4);
+    await heard.hear({ book: 'gen', chapter: 2 });
+    listen(4);
+    await heard.hear(null);
+    expect(await here()).toBe('jhn 1');
+    const [jhn, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(jhn.visits.filter((v) => v.listened).map((v) => [`${v.chapter.book} ${v.chapter.chapter}`, v.length, v.away])).toEqual([
+      ['gen 1', 4 * MIN, true],
+      ['gen 2', 4 * MIN, true],
+    ]);
+    // back on the Reader, his own visit goes on, and the next page turn is one of that chapter's
+    await after(1, () => navigate('home'));
+    await visibility('hidden', 2);
+    await visibility('visible', 1);
+    await after(1, () => openReader({ book: 'jhn', chapter: 2 }));
+    const [again] = await stops();
+    expect(again.visits.filter((v) => !v.away).map((v) => [`${v.chapter.book} ${v.chapter.chapter}`, v.length])).toEqual([
+      ['jhn 1', 4 * MIN],
+      ['jhn 2', 0],
+    ]);
+  });
+
+  it('keeps counting while the page is hidden', async () => {
+    const heard = voice();
+    await start(heard);
+    await after(SOON, read('jhn', 1));
+    await heard.hear({ book: 'jhn', chapter: 1 });
+    await visibility('hidden', 1);
+    listen(20);
+    await heard.hear(null);
+    const [jhn] = await stops();
+    expect(jhn.visits.map((v) => [v.length, v.listened])).toEqual([[21 * MIN, true]]);
+  });
+
+  it('paused with the page hidden counts no more', async () => {
+    const heard = voice();
+    await start(heard);
+    await after(SOON, read('jhn', 1));
+    await heard.hear({ book: 'jhn', chapter: 1 });
+    await visibility('hidden', 1);
+    listen(2);
+    await heard.hear(null);
+    listen(20);
+    await visibility('visible', 0);
+    await visibility('hidden', 0);
+    const [jhn] = await stops();
+    expect(jhn.visits.map((v) => v.length)).toEqual([3 * MIN]);
+  });
+
+  it('that runs on hidden is kept as it goes, so an app the phone kills loses little', async () => {
+    const heard = voice();
+    await start(heard);
+    await after(SOON, read('jhn', 1));
+    await heard.hear({ book: 'jhn', chapter: 1 });
+    await visibility('hidden', 0);
+    listen(5);
+    // the next verse: nothing changes in what is heard, and what has been counted is written
+    await heard.hear({ book: 'jhn', chapter: 1 });
+    const [jhn] = await stops();
+    expect(jhn.visits.map((v) => v.length)).toEqual([5 * MIN]);
   });
 });

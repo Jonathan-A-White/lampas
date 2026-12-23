@@ -611,6 +611,8 @@ export interface HistoryVisit {
   start: number;
   length: number;
   listened: boolean;
+  /** heard while he was elsewhere in the app */
+  away?: true;
 }
 
 /** A stop of History: src/history/journey.ts's Stop<HistoryPlace>, the same shape (tests/unit/history-store.test.ts holds them together). */
@@ -620,6 +622,8 @@ export interface HistoryStop {
   heading?: string;
   parent?: string;
   ahead?: string;
+  /** the verse he left from to come here, where the Reader knew it */
+  from?: HistoryPlace;
   means: 'reference' | 'search' | 'picker' | 'plan' | 'talk' | 'go-to' | 'back' | 'other';
   visits: HistoryVisit[];
 }

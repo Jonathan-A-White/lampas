@@ -9,6 +9,7 @@ import { useSyncExternalStore } from 'react';
 import { bookOf } from '../data/books';
 import { paradigmById } from '../data/paradigms';
 import type { ReaderView, Weave } from '../data/repositories';
+import { saying, type Said } from '../history/means';
 import { withoutMarks } from '../reader/septuagint';
 import type { CourseLanguage } from '../ipa/course';
 import type { MemorizeLang } from '../memorize/languages';
@@ -479,23 +480,24 @@ export function closeLicence(origin: LicenceOrigin): void {
   navigate(origin === 'reader' ? 'home' : 'settings');
 }
 
-/** Opens the reader at a chapter and verse, as a new Back step; `tutor` marks the entry as one the tutor took him to. */
-export function openReader(address: Pick<ReaderAddress, 'book' | 'chapter' | 'verse'>, options: { tutor?: boolean } = {}): void {
-  window.history.pushState(numbered(options.tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null), '', urlFor(readerHash(address)));
-  notify();
+/** Opens the reader at a chapter and verse, as a new Back step; `tutor` marks the entry as one the tutor took him to. The rest of `options` says how he got there (src/history/means.ts). */
+export function openReader(address: Pick<ReaderAddress, 'book' | 'chapter' | 'verse'>, options: Said & { tutor?: boolean } = {}): void {
+  const { tutor, ...said } = options;
+  window.history.pushState(numbered(tutor ? ({ tutorGo: true } satisfies TutorGoEntry) : null), '', urlFor(readerHash(address)));
+  saying(said, notify);
 }
 
 /** Opens the reader at a chapter in the place of the entry he is on, which was a screen that a sheet had pushed an entry for (Share to Lampas): the entry keeps its place in the trail
  * but not the sheet's mark, so Back from the Reader returns to the entry beneath, the screen with no sheet, and the screen draws its sheet afresh (src/ui/sheetBack.ts skipStale
  * would otherwise step over the sheet's entry at the moment the screen mounts a new one). */
-export function replaceReader(address: Pick<ReaderAddress, 'book' | 'chapter'>): void {
+export function replaceReader(address: Pick<ReaderAddress, 'book' | 'chapter'>, said?: Said): void {
   const kept = { ...(window.history.state as Record<string, unknown> | null) };
   // the entry keeps its place in the count of entries (entryNumber), which counted the sheet's depth
   const at = entryNumber();
   if (at !== null) kept.entryNo = at;
   delete kept.sheet;
   window.history.replaceState(kept, '', urlFor(readerHash(address)));
-  notify();
+  saying(said, notify);
 }
 
 /** Opens an address of the app that is not a screen's own (a link, '#/?ref=Rom.8.28', src/nav/links.ts), as a new Back step. A change of `location.hash` would fire a
@@ -520,9 +522,9 @@ export function openVerse(verse: number): void {
 
 /** Opens the Verse view on a verse of any New Testament chapter (a verse the tutor named, mw-5r3p30.123), as a new Back step: the Reader opens that chapter at the verse and
  * Back returns to where he was. */
-export function openVerseAt(place: Pick<ReaderAddress, 'book' | 'chapter' | 'verse' | 'view' | 'weave'>): void {
+export function openVerseAt(place: Pick<ReaderAddress, 'book' | 'chapter' | 'verse' | 'view' | 'weave'>, said?: Said): void {
   window.history.pushState(numbered({ verseView: true } satisfies VerseEntry), '', urlFor(readerHash(place)));
-  notify();
+  saying(said, notify);
 }
 
 /** Opens the same view on the passage under a section heading, which starts at verse `first` (mw-5r3p30.73), as a new Back step. */
@@ -535,9 +537,9 @@ export function openPassage(first: number): void {
 }
 
 /** Opens the same view on any run of verses of a chapter (a passage lesson's range, '1jn.1.1-4'), as a new Back step: the Reader opens that chapter and Back returns to where he was. */
-export function openVerseRange(range: { book: string; chapter: number; from: number; to: number } & Pick<ReaderAddress, 'view' | 'weave'>): void {
+export function openVerseRange(range: { book: string; chapter: number; from: number; to: number } & Pick<ReaderAddress, 'view' | 'weave'>, said?: Said): void {
   window.history.pushState(numbered({ verseView: true } satisfies VerseEntry), '', urlFor(readerHash({ view: range.view, weave: range.weave, book: range.book, chapter: range.chapter, passage: range.from, passageTo: range.to })));
-  notify();
+  saying(said, notify);
 }
 
 /** Closes the Verse view: a step Back when it was opened by openVerse, else (a reopen or a link opened it) the address loses its verse. */
@@ -639,10 +641,10 @@ export function openParadigm(address: ParadigmAddress): void {
 
 /** Changes the address of the entry he is on (the reader's verse, view or weave moved): no new Back step, and the
  * entry keeps its place in the trail (history.state). */
-export function replaceHash(hash: string): void {
+export function replaceHash(hash: string, said?: Said): void {
   if (hash === window.location.hash) return;
   window.history.replaceState(window.history.state, '', urlFor(hash));
-  notify();
+  saying(said, notify);
 }
 
 /** The whole address, reactive: the reader's state changes it without changing the screen. */

@@ -302,7 +302,7 @@ export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDraw
                 onClick={() => {
                   const { book, chapter, verse } = group.reader as NonNullable<Group['reader']>;
                   onLeave();
-                  openReader({ book, chapter, verse });
+                  openReader({ book, chapter, verse }, { means: 'talk' });
                 }}
                 className={CHIP}
               >

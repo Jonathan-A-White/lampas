@@ -205,6 +205,14 @@ export function useReading(): ReadingState {
   return useSyncExternalStore(subscribe, getReading, getReading);
 }
 
+/** The chapter of the Bible whose verses are sounding now (History counts it as listened, src/history/recorder.ts): null when nothing plays, it is paused, or what plays is no chapter's text (an answer, a page). */
+export function chapterHeard(): ChapterRef | null {
+  if (state.status !== 'reading') return null;
+  if (state.crossing) return state.crossing;
+  const book = bookCode ?? planBook;
+  return book !== null && chapterNumber > 0 ? { book, chapter: chapterNumber } : null;
+}
+
 /** The reading is over; `natural` when it ran to its end by itself (a Listen then offers Play again). */
 function finish(my: number, natural = false): void {
   if (my !== epoch) return;
@@ -282,7 +290,7 @@ function cross(my: number): void {
       // a Passage goes on only while the next chapter does not open with a section heading
       if (reach === 'passage' && c.verses[0]?.h) return finish(my, true);
       set({ ...state, verse: null, crossing: to, onBar: false });
-      openReader(to);
+      openReader(to, { running: true });
     },
     () => {
       loading = false;
