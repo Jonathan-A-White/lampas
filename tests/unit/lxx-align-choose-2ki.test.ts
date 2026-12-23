@@ -46,11 +46,18 @@ describe('the model pass files of 2 Kings', () => {
     }
   });
 
+  it('leaves no verse-edge English as a leftover at 5:17, 5:26 or 6:3 (bug mw-u2w5klk.349.419: LXX2012_SPLITS moves it to its Greek verse)', () => {
+    const edge = Object.values(readExpect('2ki')!.chapters)
+      .flatMap((chapter) => chapter.leftovers ?? [])
+      .filter(([key, why]) => /^(5:17|5:26|6:3):/.test(key) && /of the Greek 5:(18|25)|Swete's (5:18|5:25|6:2)/.test(why));
+    expect(edge).toEqual([]);
+  });
+
   it("keeps the notes file's counts of the three kinds of reason in step with the sidecar", () => {
     const sidecar = readExpect('2ki')!;
     const all = Object.values(sidecar.chapters).flatMap((chapter) => chapter.leftovers ?? []);
     const kind = (why: string): number => all.filter(([, w]) => w === why).length;
-    // a reason of its own sentence names a verse edge (the English of the Greek of the verse beside it: 2Ki 5:17, 5:26, 6:3) or a 'Lord' the Greek leaves understood (mw-u2w5klk.349.265)
+    // a reason of its own sentence names a word Brenton supplies for what the Greek leaves understood (the 'Lord' of 6:20, the 'king' of 1:7)
     const own = all.filter(([, w]) => !(w in sidecar.reasons)).length;
     expect(kind('added-2ki') + kind('second-word-2ki') + own, 'every leftover has a reason').toBe(all.length);
     const notes = readFileSync(join('docs', 'lxx-align', '2ki-notes.txt'), 'utf8');
@@ -127,6 +134,31 @@ describe.skipIf(!real.run)('2 Kings with the model pass', () => {
       }
     }
     expect(fixes).toBeGreaterThan(100);
+  });
+
+  // bug mw-u2w5klk.349.419: Brenton's verse edge is not Swete's at three places, so English stood a verse from its Greek and 13 words of 5:25 had none (tvtms.ts LXX2012_SPLITS)
+  const english = (chapter: number, n: number): string => joined(withModel.get(chapter)!.verses.find((v) => v.n === n)!);
+
+  it('stands "by reason of this thing." at 5:18, "Whence come you, Giezi? ..." at 5:25 and "And he said, Go." at 6:2', () => {
+    expect(english(5, 17)).toMatch(/only to the Lord$/);
+    expect(english(5, 18)).toMatch(/^by reason of this thing\. And/);
+    expect(english(5, 25)).toMatch(/said to him, Whence come you, Giezi\? and Giezi said, Your servant has not been hither or there\.$/);
+    expect(english(5, 26)).toMatch(/^And Elisaie said to him,/);
+    expect(english(6, 2)).toMatch(/habitation there\. And he said, Go\.$/);
+    expect(english(6, 3)).toMatch(/^And one of them said gently,/);
+  });
+
+  it('gives the Greek words of those three pieces their English (τῷ ῥήματι τούτῳ, Πόθεν Γιεζεί ... ἔνθα καὶ ἔνθα, καὶ εἶπεν Δεῦτε)', () => {
+    const unpaired = (chapter: number, n: number, from: number, to: number): string[] =>
+      withModel
+        .get(chapter)!
+        .verses.find((v) => v.n === n)!
+        .g.slice(from, to + 1)
+        .filter((w) => w.e === undefined)
+        .map((w) => w.t);
+    expect(unpaired(5, 18, 0, 2)).toEqual([]);
+    expect(unpaired(5, 25, 14, 26)).toEqual([]);
+    expect(unpaired(6, 2, 19, 21)).toEqual([]);
   });
 
   const greek = (chapter: number, n: number, re: RegExp): string[] => {

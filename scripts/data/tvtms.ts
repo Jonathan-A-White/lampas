@@ -1023,6 +1023,11 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'ecc 1:6', head: 'arising there', greek: 'ecc 1:5' },
   { usfm: 'ecc 1:16', tail: 'also I applied my heart to know wisdom and knowledge.', greek: 'ecc 1:17' },
   { usfm: 'ecc 8:1', head: 'Who knows the wise? and who knows the interpretation of a saying?', greek: 'ecc 7:30' },
+  // mw-u2w5klk.349.419 (2 Kings, each edge read against Swete's verses): Brenton's 5:17 ends 'by reason of this thing.' (the start of Swete's 5:18, τῷ ῥήματι τούτῳ; his own footnote says it probably belongs to 18), his 5:26
+  // begins with the end of Swete's 5:25 (Πόθεν Γιεζεί; καὶ εἶπεν Γιεζεί Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα) and his 6:3 begins 'And he said, Go.' (the end of Swete's 6:2, καὶ εἶπεν Δεῦτε).
+  { usfm: '2ki 5:17', tail: 'by reason of this thing.', greek: '2ki 5:18' },
+  { usfm: '2ki 5:26', head: 'Whence come you, Giezi? and Giezi said, Your servant has not been hither or there.', greek: '2ki 5:25' },
+  { usfm: '2ki 6:3', head: 'And he said, Go.', greek: '2ki 6:2' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

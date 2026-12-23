@@ -167,37 +167,36 @@ ref	run	text	g	mark	confidence
 2ki.5:17	9	henceforth	17		0.80
 2ki.5:17	10	servant	19		0.80
 2ki.5:17	10	will	-		0.80
-2ki.5:17	11	offer	16		0.80
-2ki.5:17	11	whole	-		0.80
-2ki.5:17	12	offering	-		0.80
-2ki.5:17	13	to	-		0.80
-2ki.5:17	14	only to	-		0.80
-2ki.5:17	15	by reason of this thing.	-		0.80
-2ki.5:18	1	let	-		0.80
-2ki.5:18	2	be propitious to	4		0.80
-2ki.5:18	3	servant	7		0.80
-2ki.5:18	3	when	9,10		0.80
-2ki.5:18	4	master	12		0.80
-2ki.5:18	4	goes	11		0.80
-2ki.5:18	5	the	-		0.80
-2ki.5:18	6	of	-		0.80
-2ki.5:18	7	to	-		0.80
-2ki.5:18	8	shall	-		0.80
-2ki.5:18	9	my	-		0.80
+2ki.5:17	11	whole burnt offering	-		0.80
+2ki.5:17	12	to	-		0.80
+2ki.5:17	13	only to	-		0.80
+2ki.5:18	1	of	-		0.80
+2ki.5:18	2	thing.	-		0.80
+2ki.5:18	3	let	-		0.80
+2ki.5:18	4	be propitious to	4		0.80
+2ki.5:18	5	servant	7		0.80
+2ki.5:18	5	when	10		0.80
+2ki.5:18	6	master	12		0.80
+2ki.5:18	6	goes	11		0.80
+2ki.5:18	7	the	-		0.80
+2ki.5:18	8	of	-		0.80
+2ki.5:18	9	to	-		0.80
 2ki.5:18	10	shall	-		0.80
-2ki.5:18	11	down	-		0.80
-2ki.5:18	12	the	-		0.80
-2ki.5:18	13	of	-		0.80
-2ki.5:18	14	bows down	-		0.80
-2ki.5:18	15	the	-		0.80
-2ki.5:18	16	of	-		0.80
-2ki.5:18	17	even	39		0.80
-2ki.5:18	17	let the	-		0.80
-2ki.5:18	18	I pray,	41		0.80
-2ki.5:18	18	be merciful	40		0.80
-2ki.5:18	18	to	43		0.80
-2ki.5:18	19	servant	44		0.80
-2ki.5:18	20	matter.	47,48		0.80
+2ki.5:18	11	my	-		0.80
+2ki.5:18	12	shall	-		0.80
+2ki.5:18	13	down	-		0.80
+2ki.5:18	14	the	-		0.80
+2ki.5:18	15	of	-		0.80
+2ki.5:18	16	bows down	-		0.80
+2ki.5:18	17	the	-		0.80
+2ki.5:18	18	of	-		0.80
+2ki.5:18	19	even	39		0.80
+2ki.5:18	19	let the	-		0.80
+2ki.5:18	20	I pray,	41		0.80
+2ki.5:18	20	be merciful	40		0.80
+2ki.5:18	20	to	43		0.80
+2ki.5:18	21	servant	44		0.80
+2ki.5:18	22	matter.	47,48		0.80
 2ki.5:19	1	Go	5		0.80
 2ki.5:19	2	he	-		0.80
 2ki.5:19	3	a	-		0.80
@@ -245,16 +244,20 @@ ref	run	text	g	mark	confidence
 2ki.5:25	1	in himself	-		0.80
 2ki.5:25	2	before	5		0.80
 2ki.5:25	3	master;	6,7		0.80
-2ki.5:26	1	Whence come you, Giezi?	-		0.80
-2ki.5:26	2	Giezi	-		0.80
-2ki.5:26	3	Your servant has not been hither or there. And	-		0.80
-2ki.5:26	4	said	-		0.80
-2ki.5:26	5	Went	9		0.80
-2ki.5:26	6	returned	13		0.80
-2ki.5:26	7	his	-		0.80
-2ki.5:26	8	you have	-		0.80
-2ki.5:26	9	you have	-		0.80
-2ki.5:26	10	yards,	-		0.80
+2ki.5:25	4	come	-		0.80
+2ki.5:25	5	Your	-		0.80
+2ki.5:25	5	servant	21,22		0.80
+2ki.5:25	5	has	-		0.80
+2ki.5:25	6	been	20		0.80
+2ki.5:25	6	hither	24		0.80
+2ki.5:25	6	or	25		0.80
+2ki.5:25	6	there.	26		0.80
+2ki.5:26	1	Went	9		0.80
+2ki.5:26	2	returned	13		0.80
+2ki.5:26	3	his	-		0.80
+2ki.5:26	4	you have	-		0.80
+2ki.5:26	5	you have	-		0.80
+2ki.5:26	6	yards,	-		0.80
 2ki.5:27	1	also	0		0.80
 2ki.5:27	1	of	-		0.80
 2ki.5:27	2	shall	-		0.80
@@ -326,9 +329,17 @@ ref	run	text	g	mark	confidence
 2ki.5:17	fix	let there be given	6		0.80
 2ki.5:17	fix	to your servant, I pray you,	7,8,9,10		0.80
 2ki.5:17	fix	whole burnt offering	21		0.80
+2ki.5:17	fix	offer	16		0.80
+2ki.5:17	fix	or	22		0.80
+2ki.5:17	fix	but	26,27		0.80
 2ki.5:18	fix	Remman when	31,32,33		0.80
 2ki.5:18	fix	bows down	34		0.80
+2ki.5:18	fix	by reason of	0		0.80
+2ki.5:18	fix	thing.	1		0.80
+2ki.5:18	fix	when	9,10		0.80
 2ki.5:19	fix	a little way.	12,13,14,15		0.80
 2ki.5:21	fix	turned back	14		0.80
+2ki.5:25	fix	you,	-		0.80
+2ki.5:25	fix	Your	23		0.80
 2ki.5:26	fix	olive yards,	33		0.80
 2ki.5:27	fix	he went out	16		0.80

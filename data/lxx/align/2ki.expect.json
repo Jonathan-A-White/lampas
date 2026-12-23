@@ -59,7 +59,7 @@
     },
     "5": {
       "gaps": 0,
-      "model": 22,
+      "model": 15,
       "leftovers": [
         ["5:7:man", "added-2ki"],
         ["5:7:man", "added-2ki"],
@@ -70,26 +70,18 @@
         ["5:17:earth", "added-2ki"],
         ["5:17:give", "added-2ki"],
         ["5:17:only", "second-word-2ki"],
-        ["5:17:reason", "'by reason of this thing.' ends Brenton's 5:17 but renders the opening of Swete's 5:18, τῷ ῥήματι τούτῳ, a Greek word run that stands in the Greek 5:18 and so outside this verse's word positions; no pairing in 5:17 can reach it (2 Samuel's like cases were moved with LXX2012_SPLITS, 2 Kings 5:17 is not split yet)."],
         ["5:17:red", "added-2ki"],
-        ["5:17:thing", "'by reason of this thing.' ends Brenton's 5:17 but renders the opening of Swete's 5:18, τῷ ῥήματι τούτῳ, a Greek word run that stands in the Greek 5:18 and so outside this verse's word positions; no pairing in 5:17 can reach it (2 Samuel's like cases were moved with LXX2012_SPLITS, 2 Kings 5:17 is not split yet)."],
         ["5:22:giezi", "added-2ki"],
         ["5:23:silver", "added-2ki"],
         ["5:23:talents", "added-2ki"],
         ["5:23:two", "added-2ki"],
-        ["5:26:come", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
-        ["5:26:giezi", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
-        ["5:26:giezi", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
-        ["5:26:hither", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
-        ["5:26:said", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
-        ["5:26:servant", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."]
+        ["5:25:come", "added-2ki"]
       ]
     },
     "6": {
       "gaps": 0,
-      "model": 10,
+      "model": 9,
       "leftovers": [
-        ["6:3:go", "Brenton's 'Go. And' opening 6:3 is the last words of Swete's 6:2, καὶ εἶπεν Δεῦτε, which stand in the Greek 6:2 and so outside this verse's word positions (2 Kings 6:2 is not split with LXX2012_SPLITS yet)."],
         ["6:13:man", "added-2ki"],
         ["6:17:pray", "added-2ki"],
         ["6:20:lord", "Swete's καὶ διήνοιξεν τοὺς ὀφθαλμοὺς αὐτῶν has no Κύριος: the Lord is the unnamed subject of διήνοιξεν, whose own 'opened' is paired, so this 'the Lord' is the name Brenton supplies, read against 6:20 and Swete's Greek."],
