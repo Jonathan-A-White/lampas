@@ -1,0 +1,329 @@
+ref	run	text	g	mark	confidence
+Dan.7:1	1	the	-		0.80
+Dan.7:1	2	of	-		0.80
+Dan.7:1	3	of the	-		0.80
+Dan.7:1	4	had a dream, and	8	unsure	0.50
+Dan.7:1	5	of his	-		0.80
+Dan.7:1	6	his	-		0.80
+Dan.7:1	7	and	-		0.80
+Dan.7:1	8	his dream.	17,18	unsure	0.50
+Dan.7:2	1	Daniel	-		0.80
+Dan.7:2	1	looked,	4		0.80
+Dan.7:2	2	the	-		0.80
+Dan.7:2	3	of	12		0.80
+Dan.7:2	4	blew violently	14	unsure	0.50
+Dan.7:3	1	there came	-		0.80
+Dan.7:3	2	great beasts	2		0.80
+Dan.7:3	3	of	-		0.80
+Dan.7:3	4	differing	7		0.80
+Dan.7:3	5	another.	8	unsure	0.50
+Dan.7:4	1	a	-		0.80
+Dan.7:4	2	and her	-		0.80
+Dan.7:4	3	an	-		0.80
+Dan.7:4	4	I	-		0.80
+Dan.7:4	5	her	-		0.80
+Dan.7:4	5	wings	13		0.80
+Dan.7:4	5	were	-		0.80
+Dan.7:4	6	was lifted off	16		0.80
+Dan.7:4	7	she	-		0.80
+Dan.7:4	8	a	-		0.80
+Dan.7:4	9	was	-		0.80
+Dan.7:4	10	to	-		0.80
+Dan.7:5	1	a second	4		0.80
+Dan.7:5	1	beast	5		0.80
+Dan.7:5	1	like	6,7		0.80
+Dan.7:5	1	a bear,	8		0.80
+Dan.7:5	2	supported itself	14	unsure	0.50
+Dan.7:5	3	there	-		0.80
+Dan.7:5	4	its	-		0.80
+Dan.7:5	5	teeth:	25		0.80
+Dan.7:5	6	they	-		0.80
+Dan.7:5	7	to	-		0.80
+Dan.7:6	1	one I	-		0.80
+Dan.7:6	1	looked,	3		0.80
+Dan.7:6	2	behold	-		0.80
+Dan.7:6	3	beast	-		0.80
+Dan.7:6	4	a	-		0.80
+Dan.7:6	5	it had	-		0.80
+Dan.7:6	6	wings	9		0.80
+Dan.7:6	6	of a bird	-		0.80
+Dan.7:6	7	beast had	-		0.80
+Dan.7:6	8	and power was given to it.	-		0.80
+Dan.7:7	1	one I	-		0.80
+Dan.7:7	1	looked,	3		0.80
+Dan.7:7	2	behold a	-		0.80
+Dan.7:7	3	beast,	8		0.80
+Dan.7:7	3	dreadful and terrible,	10		0.80
+Dan.7:7	3	and	-		0.80
+Dan.7:7	3	exceedingly strong,	15,16		0.80
+Dan.7:7	4	teeth	18		0.80
+Dan.7:7	5	of	-		0.80
+Dan.7:7	6	devouring	21		0.80
+Dan.7:7	6	and	-		0.80
+Dan.7:7	6	crushing to atoms,	23		0.80
+Dan.7:7	7	it	-		0.80
+Dan.7:7	8	remainder	-		0.80
+Dan.7:7	9	its	-		0.80
+Dan.7:7	10	and it was	-		0.80
+Dan.7:7	11	beasts	35		0.80
+Dan.7:7	11	that were	-		0.80
+Dan.7:7	12	it	-		0.80
+Dan.7:7	13	hours.	38		0.80
+Dan.7:8	1	I noticed	-		0.80
+Dan.7:8	2	came	-		0.80
+Dan.7:8	3	of	-		0.80
+Dan.7:8	4	before	28	unsure	0.50
+Dan.7:8	5	of	-		0.80
+Dan.7:8	6	former	26		0.80
+Dan.7:8	7	were rooted out:	27		0.80
+Dan.7:8	8	there were	-		0.80
+Dan.7:8	9	the	-		0.80
+Dan.7:8	10	of a	-		0.80
+Dan.7:8	11	a	-		0.80
+Dan.7:8	12	things.	-		0.80
+Dan.7:9	1	I	-		0.80
+Dan.7:9	2	the	-		0.80
+Dan.7:9	3	were	-		0.80
+Dan.7:9	4	the	-		0.80
+Dan.7:9	5	of	-		0.80
+Dan.7:9	6	and	-		0.80
+Dan.7:9	6	his raiment	10		0.80
+Dan.7:9	7	of	-		0.80
+Dan.7:9	8	pure	22		0.80
+Dan.7:9	9	his	-		0.80
+Dan.7:9	10	was a	-		0.80
+Dan.7:9	11	of	-		0.80
+Dan.7:9	12	and	-		0.80
+Dan.7:10	1	A	-		0.80
+Dan.7:10	2	of	-		0.80
+Dan.7:10	3	rushed forth	4		0.80
+Dan.7:10	3	before	6	unsure	0.50
+Dan.7:10	4	to	-		0.80
+Dan.7:10	5	ten thousands of	-		0.80
+Dan.7:10	6	attended	17		0.80
+Dan.7:10	7	the	-		0.80
+Dan.7:10	8	the	-		0.80
+Dan.7:10	9	were	-		0.80
+Dan.7:11	1	I	-		0.80
+Dan.7:11	2	because of	-		0.80
+Dan.7:11	3	of	4	unsure	0.50
+Dan.7:11	4	that	-		0.80
+Dan.7:11	5	until	-		0.80
+Dan.7:11	6	beast	-		0.80
+Dan.7:11	7	slain	15		0.80
+Dan.7:11	8	be	-		0.80
+Dan.7:11	9	with	-		0.80
+Dan.7:12	1	dominion	6		0.80
+Dan.7:12	1	of the rest of	-		0.80
+Dan.7:12	2	wild beasts	-		0.80
+Dan.7:12	2	was taken away;	4		0.80
+Dan.7:12	2	but a prolonging of	9	unsure	0.50
+Dan.7:12	3	was	-		0.80
+Dan.7:12	4	for	13	unsure	0.50
+Dan.7:13	1	I	-		0.80
+Dan.7:13	2	one coming with	-		0.80
+Dan.7:13	3	of	10		0.80
+Dan.7:13	4	the	-		0.80
+Dan.7:13	5	of	-		0.80
+Dan.7:13	6	he	-		0.80
+Dan.7:13	7	on	-		0.80
+Dan.7:13	8	the	-		0.80
+Dan.7:13	9	of	-		0.80
+Dan.7:13	10	was	-		0.80
+Dan.7:13	11	to	-		0.80
+Dan.7:14	1	to	-		0.80
+Dan.7:14	2	was	-		0.80
+Dan.7:14	3	the	-		0.80
+Dan.7:14	4	the	-		0.80
+Dan.7:14	5	kingdom;	-		0.80
+Dan.7:14	6	languages,	-		0.80
+Dan.7:14	6	shall serve	-		0.80
+Dan.7:14	7	dominion	21,22		0.80
+Dan.7:14	7	is an	-		0.80
+Dan.7:14	7	everlasting	25		0.80
+Dan.7:14	7	dominion,	24		0.80
+Dan.7:14	8	shall	-		0.80
+Dan.7:14	9	pass away,	29		0.80
+Dan.7:14	10	shall	-		0.80
+Dan.7:14	11	be	-		0.80
+Dan.7:15	1	As for	-		0.80
+Dan.7:15	2	my spirit	-		0.80
+Dan.7:15	3	my body trembled,	1	unsure	0.50
+Dan.7:15	4	of	-		0.80
+Dan.7:16	1	And I drew	-		0.80
+Dan.7:16	2	of them that	3	unsure	0.50
+Dan.7:16	3	I	-		0.80
+Dan.7:16	4	to learn of	-		0.80
+Dan.7:16	5	the truth	6,7		0.80
+Dan.7:16	5	of	-		0.80
+Dan.7:16	6	he	-		0.80
+Dan.7:16	7	the truth,	-		0.80
+Dan.7:16	8	known to	-		0.80
+Dan.7:16	9	the interpretation	19,20	unsure	0.50
+Dan.7:16	9	of the things.	21,22		0.80
+Dan.7:17	1	shall	-		0.80
+Dan.7:17	2	up on	-		0.80
+Dan.7:18	1	which shall be taken away;	-		0.80
+Dan.7:18	2	the saints	4		0.80
+Dan.7:18	2	of the Most	-		0.80
+Dan.7:18	3	shall	-		0.80
+Dan.7:18	4	possess	7		0.80
+Dan.7:18	4	it	8,9	unsure	0.50
+Dan.7:18	4	for ever and ever.	10,11,12,13,14		0.80
+Dan.7:19	1	I	-		0.80
+Dan.7:19	2	beast;	5		0.80
+Dan.7:19	2	for	-		0.80
+Dan.7:19	3	differed from every other beast,	9,10	unsure	0.50
+Dan.7:19	3	exceeding dreadful:	12	unsure	0.50
+Dan.7:19	3	its teeth	15,16	unsure	0.50
+Dan.7:19	3	were of	-		0.80
+Dan.7:19	4	its	-		0.80
+Dan.7:19	5	of	-		0.80
+Dan.7:19	6	utterly breaking to pieces,	-		0.80
+Dan.7:19	7	remainder with its	-		0.80
+Dan.7:20	1	that were in	6,7,8		0.80
+Dan.7:20	2	other	14		0.80
+Dan.7:20	3	came up,	16		0.80
+Dan.7:20	4	up	-		0.80
+Dan.7:20	5	of	-		0.80
+Dan.7:20	6	which	-		0.80
+Dan.7:20	7	a	-		0.80
+Dan.7:20	8	things,	-		0.80
+Dan.7:20	9	look	33,34		0.80
+Dan.7:20	9	was bolder than	36		0.80
+Dan.7:21	1	I saw,	1		0.80
+Dan.7:21	2	made	6	unsure	0.50
+Dan.7:21	3	prevailed against	11	unsure	0.50
+Dan.7:22	1	of	-		0.80
+Dan.7:22	2	he	-		0.80
+Dan.7:22	3	to	-		0.80
+Dan.7:22	4	of	-		0.80
+Dan.7:22	5	Most	-		0.80
+Dan.7:22	6	on,	-		0.80
+Dan.7:22	7	saints	22,23		0.80
+Dan.7:22	7	possessed	21		0.80
+Dan.7:22	7	the	-		0.80
+Dan.7:23	1	shall	-		0.80
+Dan.7:23	2	shall	-		0.80
+Dan.7:23	3	other kingdoms,	-		0.80
+Dan.7:23	4	shall	-		0.80
+Dan.7:23	5	whole	23		0.80
+Dan.7:24	1	his	-		0.80
+Dan.7:24	2	are	-		0.80
+Dan.7:24	3	that shall	-		0.80
+Dan.7:24	4	shall	-		0.80
+Dan.7:24	5	who shall	-		0.80
+Dan.7:24	6	all	-		0.80
+Dan.7:24	7	former ones	22		0.80
+Dan.7:24	7	in wickedness	-		0.80
+Dan.7:24	8	shall subdue	26		0.80
+Dan.7:25	1	shall	-		0.80
+Dan.7:25	2	words	1		0.80
+Dan.7:25	2	against	2		0.80
+Dan.7:25	3	Most	-		0.80
+Dan.7:25	4	shall	-		0.80
+Dan.7:25	5	out	-		0.80
+Dan.7:25	6	of	-		0.80
+Dan.7:25	7	Most	-		0.80
+Dan.7:25	8	shall think	-		0.80
+Dan.7:25	9	shall be	-		0.80
+Dan.7:25	10	his	-		0.80
+Dan.7:25	11	a	-		0.80
+Dan.7:25	12	a	-		0.80
+Dan.7:26	1	has	-		0.80
+Dan.7:26	2	they shall remove	7	unsure	0.50
+Dan.7:26	2	his dominion	5,6		0.80
+Dan.7:26	2	to abolish it,	9,10	unsure	0.50
+Dan.7:26	3	it	-		0.80
+Dan.7:27	1	of	-		0.80
+Dan.7:27	2	kings that are	-		0.80
+Dan.7:27	3	whole	13		0.80
+Dan.7:27	4	were	-		0.80
+Dan.7:27	5	the	-		0.80
+Dan.7:27	6	of the	-		0.80
+Dan.7:27	7	is an	-		0.80
+Dan.7:27	8	shall	-		0.80
+Dan.7:28	1	Hitherto is the end of the matter. As for	-		0.80
+Dan.7:28	2	my	-		0.80
+Dan.7:28	3	me,	-		0.80
+Dan.7:28	4	countenance	6,7		0.80
+Dan.7:28	4	was changed:	9		0.80
+Dan.7:28	4	but	-		0.80
+Dan.7:28	5	kept	17	unsure	0.50
+Dan.7:1	ok	In	22		0.80
+Dan.7:1	ok	king	4		0.80
+Dan.7:1	ok	Chaldeans	5		0.80
+Dan.7:2	ok	upon	0		0.80
+Dan.7:5	ok	its	26		0.80
+Dan.7:5	ok	it,	22		0.80
+Dan.7:7	ok	with	4		0.80
+Dan.7:7	ok	altogether	28		0.80
+Dan.7:7	ok	different	29		0.80
+Dan.7:8	ok	them,	20		0.80
+Dan.7:8	ok	it	15		0.80
+Dan.7:9	ok	watched	0		0.80
+Dan.7:9	ok	white	21		0.80
+Dan.7:10	ok	ministered	12		0.80
+Dan.7:10	ok	upon	5		0.80
+Dan.7:11	ok	watched	0		0.80
+Dan.7:12	ok	certain	14		0.80
+Dan.7:13	ok	to	7		0.80
+Dan.7:13	ok	brought	23		0.80
+Dan.7:13	ok	near	24		0.80
+Dan.7:14	ok	dominion,	3		0.80
+Dan.7:15	ok	and	0		0.80
+Dan.7:15	ok	head	10		0.80
+Dan.7:16	ok	things:	14		0.80
+Dan.7:16	ok	told	16		0.80
+Dan.7:17	ok	four	2		0.80
+Dan.7:17	ok	beasts	4		0.80
+Dan.7:17	ok	rise	9		0.80
+Dan.7:19	ok	enquired	1		0.80
+Dan.7:19	ok	carefully	2		0.80
+Dan.7:19	ok	it	17		0.80
+Dan.7:19	ok	brass,	23		0.80
+Dan.7:19	ok	and	13		0.80
+Dan.7:19	ok	it	22		0.80
+Dan.7:19	ok	trampled	28		0.80
+Dan.7:20	ok	it	20		0.80
+Dan.7:20	ok	its	5		0.80
+Dan.7:20	ok	that	25		0.80
+Dan.7:20	ok	rooted	18		0.80
+Dan.7:20	ok	some	21		0.80
+Dan.7:20	ok	former,	24		0.80
+Dan.7:21	ok	saints,	9		0.80
+Dan.7:22	ok	saints	11		0.80
+Dan.7:22	ok	came	17		0.80
+Dan.7:23	ok	he	28		0.80
+Dan.7:23	ok	trample	27		0.80
+Dan.7:23	ok	destroy	30		0.80
+Dan.7:24	ok	arise:	8		0.80
+Dan.7:24	ok	arise	18		0.80
+Dan.7:24	ok	exceed	19		0.80
+Dan.7:24	ok	he	14		0.80
+Dan.7:25	ok	he	24		0.80
+Dan.7:25	ok	saints	8		0.80
+Dan.7:25	ok	power	19		0.80
+Dan.7:25	ok	given	20		0.80
+Dan.7:25	ok	for	13		0.80
+Dan.7:26	ok	utterly.	14		0.80
+Dan.7:27	ok	greatness	8		0.80
+Dan.7:27	ok	to	34		0.80
+Dan.7:27	ok	saints	20		0.80
+Dan.7:27	ok	Most	21		0.80
+Dan.7:27	ok	and	10		0.80
+Dan.7:27	ok	his	29		0.80
+Dan.7:27	ok	everlasting	25		0.80
+Dan.7:27	ok	kingdom,	18		0.80
+Dan.7:27	ok	serve	30		0.80
+Dan.7:28	ok	thoughts	2		0.80
+Dan.7:28	ok	greatly	3		0.80
+Dan.7:28	ok	troubled	4		0.80
+Dan.7:28	ok	matter	13		0.80
+Dan.7:3	fix	there came up	3		0.80
+Dan.7:8	fix	little	16		0.80
+Dan.7:8	fix	another	9,10		0.80
+Dan.7:14	fix	nations,	10		0.80
+Dan.7:14	fix	tribes,	14		0.80
+Dan.7:14	fix	languages,	17		0.80
+Dan.7:14	fix	shall serve	19		0.80
