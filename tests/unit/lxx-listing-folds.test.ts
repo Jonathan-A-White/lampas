@@ -609,3 +609,28 @@ describe('the feminine of a nation in -ισσα is listed under its lemma (mw-u2
     expect(listed('Ἀνέστησαν', [], midClause).some((r) => r.startsWith(nfc('Ἀνέστησα')))).toBe(false);
   });
 });
+
+// Story mw-u2w5klk.959, slice 3 of the fold of .940 (and the closing sweep over 1 Chronicles and 2 Kings): a capital in -ς that only a particle of other letters reads is a name, opening a clause (Ὢς beside ὡς, Gen.10:23#4, 1Ch.1:42#11)
+// or mid-clause (Ἁνάς beside ἀνά, 1Ch.19:2#9); nothing for a word that is a common noun's or adjective's case, which a quotation opens with (Βασιλεῖς, Παῖς), or one Swete writes in lower case too (Ὡς).
+describe('a capital in -ς that only a particle reads is listed as a name (mw-u2w5klk.959)', () => {
+  const opening: CompleteContext = { capital: () => false, opening: () => true, lowerCase: () => false };
+  const midClause: CompleteContext = { capital: () => true, lowerCase: () => false };
+  const particles = (lemma: string, ...morphs: string[]): WordCandidate[] => morphs.map((m) => cand(lemma, m, 5, 'Morpheus: x', { source: 'morpheus' as const }));
+
+  it('lists Ὢς in every case of both genders beside ὡς, where it opens a clause (1Ch.1:42#11)', () => {
+    const got = listed('Ὢς', particles('ὡς', 'PREP', 'PRT', 'PRT-N'), opening);
+    has(got, 'ὡς PREP', 'Ὤς N-NSM', 'Ὤς N-GSM', 'Ὤς N-NSF', 'Ὤς N-VSN');
+  });
+
+  it('lists Ἁνάς mid-clause beside ἀνά (1Ch.19:2#9)', () => {
+    has(listed('Ἁνάς', particles('ἀνά', 'PREP'), midClause), 'ἀνά PREP', 'Ἁνάς N-NSM', 'Ἁνάς N-GSM', 'Ἁνάς N-ASF');
+  });
+
+  it('lists no name for a case of a common noun that opens a clause (Βασιλεῖς), a word Swete writes in lower case, or a particle of the very letters', () => {
+    const noun = [cand('βασιλεύς', 'N-NPM', 3, 'Morpheus: x', { source: 'morpheus' as const })];
+    expect(nameAmongGuesses(noun, 'Βασιλεῖς', false, false, [NOTE_NOT_IN_NT], true)).toEqual([]);
+    expect(nameAmongGuesses(particles('ὡς', 'PREP'), 'Ὢς', false, true, [NOTE_NOT_IN_NT], true)).toEqual([]);
+    expect(nameAmongGuesses(particles('ὡς', 'PREP'), 'Ὡς', false, false, [NOTE_NOT_IN_NT], true)).toEqual([]);
+    expect(nameAmongGuesses(particles('ὡς', 'PREP', 'V-PAI-3S'), 'Ὢς', false, false, [NOTE_NOT_IN_NT], true)).toEqual([]);
+  });
+});

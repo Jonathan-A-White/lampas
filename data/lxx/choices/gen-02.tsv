@@ -513,7 +513,7 @@ Gen.10:22#5	N-NSM	Ἀσσούρ		0.80
 Gen.10:22#9	N-NSM	Λούδ		0.80	
 Gen.10:22#11	N-NSM	Ἀράμ		0.80	
 Gen.10:23#3	N-GSM	Ἀράμ		0.80	
-Gen.10:23#4	N-NSM	Ὤς	guess	0.40	guess: the model chose outside the candidates
+Gen.10:23#4	N-NSM	Ὤς		0.80	
 Gen.10:23#6	N-NSM	Οὕλ		0.80	
 Gen.10:23#8	N-NSM	Γάθερ		0.80	
 Gen.10:23#10	N-NSM	Μόσοχ		0.80	

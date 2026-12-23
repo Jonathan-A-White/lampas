@@ -722,7 +722,7 @@ Jos.15:58#3	N-NSF	Βαιθσούρ		0.80
 Jos.15:58#5	N-NSF	Γεδδών		0.80	
 Jos.15:59#2	N-NSF	Μαγαρώθ		0.80	
 Jos.15:59#4	N-NSF	Βαιθανάμ		0.80	
-Jos.15:59#6	N-NSF	Θεκούμ	guess	0.40	guess: the model answered with no candidates
+Jos.15:59#6	N-NSF	Θεκούμ		0.80	
 Jos.15:59#7	N-NPF	πόλις		0.80	
 Jos.15:59#12	P-GPF	αὐτός		0.80	
 Jos.15:59#13	N-NSF	Θεκώ		0.80	

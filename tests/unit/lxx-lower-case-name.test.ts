@@ -56,7 +56,42 @@ describe('a lower-case word Swete prints for a name in another shape than -ία�
     expect(read('ὢ')).toEqual([]);
   });
 
-  it('offers nothing for a name Swete never writes with a capital (φαλδὰς, Gen.22:22#9)', () => {
-    expect(listed('φαλδὰς', () => false)).toEqual([]);
+  it('offers nothing for a Greek word of no name\'s shape that Swete never writes with a capital (αἰγίας, ἔλαιον)', () => {
+    expect(listed('αἰγίας', () => false)).toEqual([]);
+    expect(listed('ἔλαιον', () => false)).toEqual([]);
+  });
+});
+
+// A name Swete never writes with a capital (story mw-u2w5klk.959, a fold of .940): Gen.22:22#9 φαλδὰς has no capital spelling anywhere in the file (capitalForm is false), so no rule read it and its choices row stayed a guess.
+describe('a lower-case name Swete never capitalises (mw-u2w5klk.959)', () => {
+  const none = (): boolean => false;
+
+  it('reads φαλδὰς as the name Φαλδάς when capitalForm is false', () => {
+    const got = listed('φαλδὰς', none);
+    expect(got).toEqual(expect.arrayContaining([nfc('Φαλδάς N-NSM'), nfc('Φαλδάς N-ASM')]));
+    expect(got.every((r) => r.startsWith('Φ'))).toBe(true);
+  });
+
+  it.each(['χαβραθὰ', 'ἀργὰβ', 'ἐσεφεὶν', 'ἐσεφεὶμ', 'θελερσάς'])('reads %s, a Hebrew name\'s ending with its stress, as a name', (form) => {
+    const got = listed(form, none);
+    expect(got.length).toBeGreaterThan(0);
+    expect(got.every((r) => r.startsWith(nfc(form[0].toUpperCase())))).toBe(true);
+  });
+
+  it.each([
+    ['ἀντιλήμψονταί', 'a verb with an enclitic'],
+    ['ἀπέκτανκά', 'a verb with an enclitic'],
+    ['αὐταί', 'a pronoun with no accent but the last'],
+    ['ἐμαί', 'a possessive'],
+    ['θιμωνιὰς', 'a common noun in -ιάς'],
+    ['ἐκκολαπτὰ', 'a participle in -τά'],
+    ['συνστὰς', 'an aorist participle in -στάς'],
+    ['διαδράς', 'an aorist participle in -δράς'],
+    ['νηί', 'the Ionic dative of ναῦς'],
+    ['ἐφὼδ', 'the ephod'],
+    ['μανάχ', 'the offering'],
+    ['ἐνΣηλὼμ', 'two words the file glued (1Sa.1:21#12)'],
+  ])('offers no name for %s (%s)', (form) => {
+    expect(listed(form, none).filter((r) => r.startsWith(nfc([...form][0].toUpperCase())))).toEqual([]);
   });
 });

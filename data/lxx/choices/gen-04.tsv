@@ -726,7 +726,7 @@ Gen.22:21#3	A-ASM	πρωτότοκος		0.80
 Gen.22:21#8	P-GSM	αὐτός		0.80	
 Gen.22:21#13	N-GPM	Σύρος		0.80	
 Gen.22:22#6	N-ASM	Ἁζαῦ		0.80	
-Gen.22:22#9	N-ASM	Φαλδάς	guess	0.40	guess: the model answered with no candidates
+Gen.22:22#9	N-ASM	Φαλδάς		0.80	
 Gen.22:23#2	N-NSM	Βαθουήλ		0.80	
 Gen.22:23#11	N-NSF	Μελχά		0.80	
 Gen.22:23#12	T-DSM	ὁ		0.80	

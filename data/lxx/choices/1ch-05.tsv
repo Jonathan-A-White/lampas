@@ -576,7 +576,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.19:2#4	V-FAI-1S	ποιέω		0.80	
 1Ch.19:2#5	N-ASN	ἔλεος		0.80	
 1Ch.19:2#7	N-ASM	Ἁνάν		0.80	
-1Ch.19:2#9	N-GSM	Ἁνάς	guess	0.40	guess: the model chose outside the candidates
+1Ch.19:2#9	N-GSM	Ἁνάς		0.80	
 1Ch.19:2#14	P-GSM	αὐτός		0.80	
 1Ch.19:2#16	P-1GS	ἐγώ		0.80	
 1Ch.19:2#17	N-ASN	ἔλεος		0.80	
