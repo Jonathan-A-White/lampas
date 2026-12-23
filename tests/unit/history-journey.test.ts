@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  AWAY_MS, back, behind, changedStops, emptyJourney, endOfBranch, firstOfSitting, forward, headed, jump, land, onward, resume, stay, tap, turn, within,
+  AWAY_MS, back, behind, changedStops, emptyJourney, endOfBranch, firstOfSitting, forward, headed, heard, jump, land, onward, resume, stay, tap, turn, within,
   type Journey, type Stop,
 } from '../../src/history/journey';
 
@@ -54,6 +54,39 @@ describe('the walk of the design', () => {
     go(before, 'j', JHN1, 1);
     stay(before, { id: 'x', ms: MIN, at: at(1) });
     expect(before).toEqual(kept);
+  });
+});
+
+describe('the verse he left from, and what is heard while he is elsewhere', () => {
+  const sameChapter = (a: Place, b: Place) => a.book === b.book && a.chapter === b.chapter;
+  const hear = (j: Journey<Place>, chapter: Place, minute: number, minutes = 1) => heard(j, { id: `h${minute}`, chapter, ms: minutes * MIN, at: at(minute), same: sameChapter });
+
+  it('keeps the verse he left from on the stop he jumped to', () => {
+    const j = jump(go(empty(), 'j', JHN1, 0), { id: 'h', place: { ...HEB11, verse: 3 }, chapter: HEB11, means: 'reference', from: { ...JHN1, verse: 1 }, at: at(1) });
+    expect(stopOf(j, 'h')).toMatchObject({ place: { book: 'heb', chapter: 11, verse: 3 }, from: { book: 'jhn', chapter: 1, verse: 1 } });
+  });
+
+  it('records a chapter heard on the stop he is on, which does not move, and he is not on that visit', () => {
+    let j = go(go(empty(), 'g', GEN1, 0), 'j', JHN1, 1);
+    j = hear(j, PSA8, 3, 2);
+    j = hear(j, PSA8, 4);
+    j = stay(j, { id: 'x', ms: MIN, at: at(5) });
+    expect(j.here).toBe('j');
+    expect(stopOf(j, 'j').visits).toEqual([
+      { chapter: JHN1, start: at(1), length: MIN, listened: false },
+      { chapter: PSA8, start: at(1), length: 3 * MIN, listened: true, away: true },
+    ]);
+    j = turn(j, { id: 'y', chapter: { ...JHN1, chapter: 2 }, at: at(6) });
+    j = back(go(j, 'h', HEB11, 7), at(8));
+    expect(stopOf(j, 'j').visits.at(-1)!.chapter).toEqual({ book: 'jhn', chapter: 2 });
+  });
+
+  it('starts a new stretch of what is heard after thirty minutes away, and with nothing kept yet is a stop of its own', () => {
+    const j = hear(go(empty(), 'j', JHN1, 0), PSA8, 45);
+    expect(stopOf(j, 'j').visits.at(-1)).toEqual({ chapter: PSA8, start: at(44), length: MIN, listened: true, away: true });
+    expect(j.first).toBe('j');
+    const first = hear(empty(), PSA8, 1);
+    expect(stopOf(first, first.here!)).toMatchObject({ place: PSA8, means: 'other', visits: [{ length: MIN, listened: true }] });
   });
 });
 

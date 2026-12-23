@@ -13,6 +13,8 @@ export interface Visit<P> {
   start: number;
   length: number;
   listened: boolean;
+  /** heard while he was elsewhere in the app: it is not the visit he is on */
+  away?: true;
 }
 
 /** A place he jumped to. Coming back to it, and pages turned from it, are visits of it, not new stops. */
@@ -24,6 +26,8 @@ export interface Stop<P> {
   parent?: string;
   /** the child Forward goes to: the one he left last */
   ahead?: string;
+  /** the verse he left from to come here, where the Reader knew it */
+  from?: P;
   means: Means;
   /** in the order made, never empty */
   visits: Visit<P>[];
@@ -46,6 +50,7 @@ export interface Arrival<P> {
   means: Means;
   at: number;
   listened?: boolean;
+  from?: P;
 }
 
 const mapOf = <P>(stops: Iterable<Stop<P>>): Map<string, Stop<P>> => new Map([...stops].map((s) => [s.id, s]));
@@ -55,6 +60,9 @@ export const emptyJourney = <P>(stops: Iterable<Stop<P>> = []): Journey<P> => ({
 const stopAt = <P>(j: Journey<P>, id: string | undefined): Stop<P> | undefined => (id === undefined ? undefined : j.stops.get(id));
 
 const endOf = <P>(v: Visit<P>): number => v.start + v.length;
+
+/** The visit he is on: the last one of the stop that was not heard from elsewhere. */
+export const current = <P>(stop: Stop<P> | undefined): Visit<P> | undefined => stop && ([...stop.visits].reverse().find((v) => !v.away) ?? stop.visits.at(-1));
 
 /** True when `at` is AWAY_MS or more after he was last there. */
 const away = <P>(j: Journey<P>, at: number): boolean => j.seen !== undefined && at - j.seen >= AWAY_MS;
@@ -84,10 +92,10 @@ function pointDown<P>(stops: Map<string, Stop<P>>, upper: string, lower: string)
 /** A jump: a new stop whose parent is 'here', which moves to it. After a Back that grows a branch, and the old one stays. */
 export function jump<P>(j: Journey<P>, arrival: Arrival<P>): Journey<P> {
   const now = awake(j, arrival.at);
-  const { id, place, chapter = place, heading, means, at, listened = false } = arrival;
+  const { id, place, chapter = place, heading, means, at, listened = false, from } = arrival;
   const parent = stopAt(now, now.here);
   const stops = new Map(now.stops);
-  stops.set(id, { id, place, ...(heading !== undefined && { heading }), ...(parent && { parent: parent.id }), means, visits: [{ chapter, start: at, length: 0, listened }] });
+  stops.set(id, { id, place, ...(heading !== undefined && { heading }), ...(parent && { parent: parent.id }), ...(from !== undefined && { from }), means, visits: [{ chapter, start: at, length: 0, listened }] });
   if (parent) stops.set(parent.id, { ...parent, ahead: id });
   return { stops, here: id, first: now.first ?? id, seen: at };
 }
@@ -105,13 +113,27 @@ export function turn<P>(j: Journey<P>, move: { id: string; chapter: P; at: numbe
 /** `ms` more on the visit he is on, counted up to `at`. When that stretch began AWAY_MS after he was last there, it is a new visit of the same stop and chapter, never a longer old one. */
 export function stay<P>(j: Journey<P>, time: { id: string; ms: number; at: number; listened?: boolean }): Journey<P> {
   const { id, ms, at, listened = false } = time;
-  const last = stopAt(j, j.here)?.visits.at(-1);
+  const last = current(stopAt(j, j.here));
   if (!last) return j;
   const now = away(j, at - ms) ? turn(j, { id, chapter: last.chapter, at: at - ms }) : j;
   const here = stopAt(now, now.here)!;
-  const visit = here.visits[here.visits.length - 1];
-  const visits = [...here.visits.slice(0, -1), { ...visit, length: visit.length + ms, listened: visit.listened || listened }];
+  const visit = current(here)!;
+  const visits = here.visits.map((v) => (v === visit ? { ...v, length: v.length + ms, listened: v.listened || listened } : v));
   return { ...now, stops: new Map(now.stops).set(here.id, { ...here, visits }), seen: at };
+}
+
+/** `ms` of `chapter` listened to, up to `at`, while he was elsewhere in the app: a visit of the stop he is on, marked `away`, so 'here' does not move and his own visit of it goes on. `same` says whether
+ * two places are one chapter: a stretch of the chapter last heard lengthens its visit. With no 'here' (nothing kept yet) the chapter is a stop of its own, `id`. */
+export function heard<P>(j: Journey<P>, time: { id: string; chapter: P; ms: number; at: number; same: (a: P, b: P) => boolean }): Journey<P> {
+  const { id, chapter, ms, at, same } = time;
+  const start = at - ms;
+  if (!stopAt(j, j.here)) return stay(jump(j, { id, place: chapter, means: 'other', at: start, listened: true }), { id, ms, at, listened: true });
+  const now = awake(j, start);
+  const here = stopAt(now, now.here)!;
+  const last = here.visits[here.visits.length - 1];
+  const goesOn = last.away === true && same(last.chapter, chapter) && start - endOf(last) < AWAY_MS;
+  const visits = goesOn ? [...here.visits.slice(0, -1), { ...last, length: last.length + ms }] : [...here.visits, { chapter, start, length: ms, listened: true, away: true as const }];
+  return { ...now, stops: new Map(now.stops).set(here.id, { ...here, visits }), first: now.first ?? here.id, seen: at };
 }
 
 /** The heading of a stop, once its chapter has loaded. */
@@ -131,7 +153,7 @@ export function land<P>(j: Journey<P>, id: string, at: number, chapter?: P): Jou
     pointDown(stops, now.here, id);
   }
   const moved = stops.get(id)!;
-  const shown = chapter ?? moved.visits[moved.visits.length - 1].chapter;
+  const shown = chapter ?? current(moved)!.chapter;
   stops.set(id, { ...moved, visits: [...moved.visits, { chapter: shown, start: at, length: 0, listened: false }] });
   return { stops, here: id, first: now.first ?? id, seen: at };
 }
