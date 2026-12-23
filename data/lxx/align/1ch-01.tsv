@@ -1,0 +1,153 @@
+ref	run	text	g	mark	confidence
+1ch.1:2	1	and	-		0.80
+1ch.1:4	1	the	-		0.80
+1ch.1:4	2	of	-		0.80
+1ch.1:5	1	The	-		0.80
+1ch.1:5	2	of	-		0.80
+1ch.1:6	1	the	-		0.80
+1ch.1:6	2	of	-		0.80
+1ch.1:7	1	the	-		0.80
+1ch.1:7	2	of	-		0.80
+1ch.1:7	3	the	-		0.80
+1ch.1:8	1	the	-		0.80
+1ch.1:8	2	of	-		0.80
+1ch.1:9	1	the	-		0.80
+1ch.1:9	2	of	-		0.80
+1ch.1:9	3	the	-		0.80
+1ch.1:9	4	of	-		0.80
+1ch.1:10	1	to	-		0.80
+1ch.1:10	2	a	-		0.80
+1ch.1:17	1	The	-		0.80
+1ch.1:17	2	of	-		0.80
+1ch.1:18	1	and Arphaxad, Sala,	-		0.80
+1ch.1:28	1	the	-		0.80
+1ch.1:28	2	of	-		0.80
+1ch.1:29	1	are their	-		0.80
+1ch.1:29	1	generations:	3		0.80
+1ch.1:29	2	of	-		0.80
+1ch.1:31	1	are the	-		0.80
+1ch.1:31	2	of	-		0.80
+1ch.1:32	1	the	-		0.80
+1ch.1:32	2	of	-		0.80
+1ch.1:32	3	she	-		0.80
+1ch.1:32	4	the	-		0.80
+1ch.1:32	5	of	-		0.80
+1ch.1:33	1	the	-		0.80
+1ch.1:33	2	of	-		0.80
+1ch.1:33	3	were the	-		0.80
+1ch.1:33	4	of	-		0.80
+1ch.1:34	1	the	-		0.80
+1ch.1:34	2	of	-		0.80
+1ch.1:34	3	were	-		0.80
+1ch.1:35	1	The	-		0.80
+1ch.1:35	2	of	-		0.80
+1ch.1:35	3	and	-		0.80
+1ch.1:36	1	The	-		0.80
+1ch.1:36	2	of	-		0.80
+1ch.1:36	3	and	-		0.80
+1ch.1:37	1	the	-		0.80
+1ch.1:37	2	of	-		0.80
+1ch.1:38	1	The	-		0.80
+1ch.1:38	2	of	-		0.80
+1ch.1:38	3	Osar,	-		0.80
+1ch.1:38	3	and Disan.	7	guess	0.40
+1ch.1:39	1	the	-		0.80
+1ch.1:39	2	of	-		0.80
+1ch.1:39	3	the sister of	-		0.80
+1ch.1:39	4	was	-		0.80
+1ch.1:40	1	The	-		0.80
+1ch.1:40	2	of	-		0.80
+1ch.1:40	3	the	-		0.80
+1ch.1:40	4	of	-		0.80
+1ch.1:41	1	The	-		0.80
+1ch.1:41	2	of	-		0.80
+1ch.1:41	3	the	-		0.80
+1ch.1:41	4	of	-		0.80
+1ch.1:42	1	the	-		0.80
+1ch.1:42	2	of	-		0.80
+1ch.1:42	3	the	-		0.80
+1ch.1:42	4	of	-		0.80
+1ch.1:43	1	are	-		0.80
+1ch.1:43	2	the	-		0.80
+1ch.1:43	3	of	-		0.80
+1ch.1:43	4	the	-		0.80
+1ch.1:43	5	of	-		0.80
+1ch.1:43	6	was	-		0.80
+1ch.1:44	1	the	-		0.80
+1ch.1:44	2	of	-		0.80
+1ch.1:44	3	in	-		0.80
+1ch.1:44	4	stead.	-		0.80
+1ch.1:45	1	Asom	7		0.80
+1ch.1:45	1	of the	-		0.80
+1ch.1:45	1	land	10		0.80
+1ch.1:45	2	in	-		0.80
+1ch.1:45	3	stead.	-		0.80
+1ch.1:46	1	Asom	2		0.80
+1ch.1:46	2	the	-		0.80
+1ch.1:46	3	of	-		0.80
+1ch.1:46	4	in	-		0.80
+1ch.1:46	5	stead,	-		0.80
+1ch.1:46	5	who	10		0.80
+1ch.1:46	6	of	-		0.80
+1ch.1:46	7	the	-		0.80
+1ch.1:46	8	of	-		0.80
+1ch.1:46	9	was	-		0.80
+1ch.1:47	1	Adad	2		0.80
+1ch.1:47	2	Sebla of Masecca	-		0.80
+1ch.1:47	3	in	-		0.80
+1ch.1:47	4	stead.	-		0.80
+1ch.1:48	1	And Sebla died, and Saul of Rhoboth by the river reigned in his stead.	-		0.80
+1ch.1:49	1	And Saul died, and	-		0.80
+1ch.1:49	2	of	-		0.80
+1ch.1:49	3	reigned in his stead.	-		0.80
+1ch.1:50	1	of	-		0.80
+1ch.1:50	2	in	-		0.80
+1ch.1:50	3	stead;	-		0.80
+1ch.1:50	4	the	-		0.80
+1ch.1:50	5	of	-		0.80
+1ch.1:50	6	was	-		0.80
+1ch.1:51	1	The	-		0.80
+1ch.1:51	1	princes	28		0.80
+1ch.1:51	2	prince	32		0.80
+1ch.1:51	2	Golada,	33		0.80
+1ch.1:51	2	prince	34		0.80
+1ch.1:51	2	Jether,	35		0.80
+1ch.1:53	1	prince	4		0.80
+1ch.1:53	1	Babsar,	5		0.80
+1ch.1:53	1	prince Magediel,	-		0.80
+1ch.1:54	1	prince	2		0.80
+1ch.1:54	2	are the	-		0.80
+1ch.1:54	3	of	-		0.80
+1ch.1:5	ok	Jovan,	5		0.80
+1ch.1:5	ok	Helisa,	6		0.80
+1ch.1:7	ok	Jovan,	2		0.80
+1ch.1:7	ok	Helisa,	3		0.80
+1ch.1:7	ok	Citians,	6		0.80
+1ch.1:7	ok	Rhodians.	8		0.80
+1ch.1:9	ok	Saba,	3		0.80
+1ch.1:9	ok	Evila,	5		0.80
+1ch.1:10	ok	began	6		0.80
+1ch.1:25	ok	Ragan,	2		0.80
+1ch.1:29	ok	Massam,	10		0.80
+1ch.1:30	ok	Masse,	2		0.80
+1ch.1:39	ok	Aeman;	5		0.80
+1ch.1:40	ok	Alon,	2		0.80
+1ch.1:40	ok	Sophi,	5		0.80
+1ch.1:41	ok	Jethram,	10		0.80
+1ch.1:42	ok	Hosar,	2		0.80
+1ch.1:42	ok	Acan:	7		0.80
+1ch.1:46	ok	Adad	7		0.80
+1ch.1:50	ok	Adad	9		0.80
+1ch.1:51	ok	prince	30		0.80
+1ch.1:52	ok	prince	0		0.80
+1ch.1:52	ok	prince	2		0.80
+1ch.1:52	ok	prince	4		0.80
+1ch.1:53	ok	prince	0		0.80
+1ch.1:53	ok	prince	2		0.80
+1ch.1:54	ok	princes	5		0.80
+1ch.1:44	fix	in his stead.	5,6		0.80
+1ch.1:45	fix	of the land of the	8,9,10		0.80
+1ch.1:45	fix	in his stead.	5,6		0.80
+1ch.1:46	fix	in his stead,	5,6		0.80
+1ch.1:47	fix	in his stead.	5,6		0.80
+1ch.1:50	fix	in his stead;	7,8		0.80

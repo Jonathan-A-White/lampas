@@ -1,0 +1,193 @@
+{
+  "reasons": {
+    "added-1ch": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English (a name or a clause Swete's Greek does not have, as the empty 1:18 and 6:73, or a word such as 'given' or 'belonged' that Swete leaves understood), each read against its verse and Swete's Greek (mw-u2w5klk.349.174).",
+    "second-word-1ch": "It is the second or later word of an English phrase for one Greek word that a neighbouring word already holds ('years old', 'right hand', 'whole burnt offerings', 'sent away', 'beyond'), so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.174)."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 19,
+      "leftovers": [
+        ["1:18:arphaxad", "added-1ch"],
+        ["1:18:sala", "added-1ch"],
+        ["1:38:osar", "added-1ch"],
+        ["1:39:sister", "added-1ch"],
+        ["1:47:masecca", "'Sebla of Masecca' of 1:47: Swete's 1:47 ends at ἀντ᾽ αὐτοῦ; its Σαμαὰ ἐκ Μασέκκας stands under 1:51, past this verse's edge."],
+        ["1:47:sebla", "'Sebla' of 1:47: Swete's 1:47 ends at ἀντ᾽ αὐτοῦ; its Σαμαὰ ἐκ Μασέκκας stands under 1:51, past this verse's edge."],
+        ["1:48:died", "'died' of 1:48: Swete's 1:48 has no Greek word; the Greek of this sentence (Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν) stands under 1:51."],
+        ["1:48:reigned", "'reigned' of 1:48: Swete's 1:48 has no Greek word; the Greek of this sentence (Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν) stands under 1:51."],
+        ["1:48:rhoboth", "'rhoboth' of 1:48: Swete's 1:48 has no Greek word; the Greek of this sentence (Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν) stands under 1:51."],
+        ["1:48:river", "'river' of 1:48: Swete's 1:48 has no Greek word; the Greek of this sentence (Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν) stands under 1:51."],
+        ["1:48:saul", "'saul' of 1:48: Swete's 1:48 has no Greek word; the Greek of this sentence (Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν) stands under 1:51."],
+        ["1:48:sebla", "'sebla' of 1:48: Swete's 1:48 has no Greek word; the Greek of this sentence (Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν) stands under 1:51."],
+        ["1:48:stead", "'stead' of 1:48: Swete's 1:48 has no Greek word; the Greek of this sentence (Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν) stands under 1:51."],
+        ["1:49:died", "'died' of 'Saul died ... reigned in his stead' of 1:49: Swete's 1:49 has only Βαλαεννὼρ υἱὸς Ἀχοβώρ; the Greek of Saul's death stands under 1:51."],
+        ["1:49:reigned", "'reigned' of 'Saul died ... reigned in his stead' of 1:49: Swete's 1:49 has only Βαλαεννὼρ υἱὸς Ἀχοβώρ; the Greek of Saul's death stands under 1:51."],
+        ["1:49:saul", "'saul' of 'Saul died ... reigned in his stead' of 1:49: Swete's 1:49 has only Βαλαεννὼρ υἱὸς Ἀχοβώρ; the Greek of Saul's death stands under 1:51."],
+        ["1:49:stead", "'stead' of 'Saul died ... reigned in his stead' of 1:49: Swete's 1:49 has only Βαλαεννὼρ υἱὸς Ἀχοβώρ; the Greek of Saul's death stands under 1:51."],
+        ["1:53:magediel", "'prince Magediel' of 1:53: Swete's Μεδιήλ stands under 1:54, past this verse's edge."],
+        ["1:53:prince", "'prince Magediel' of 1:53: Swete's ἡγεμὼν Μεδιήλ stands under 1:54, past this verse's edge."]
+      ]
+    },
+    "2": {
+      "gaps": 0,
+      "model": 14,
+      "leftovers": [
+        ["2:2:issachar", "'issachar' of 2:2: Swete's 2:2 opens at Δάν; Ῥουβήν to Ζαβουλών stand under 2:1, past this verse's edge."],
+        ["2:2:juda", "'juda' of 2:2: Swete's 2:2 opens at Δάν; Ῥουβήν to Ζαβουλών stand under 2:1, past this verse's edge."],
+        ["2:2:levi", "'levi' of 2:2: Swete's 2:2 opens at Δάν; Ῥουβήν to Ζαβουλών stand under 2:1, past this verse's edge."],
+        ["2:2:ruben", "'ruben' of 2:2: Swete's 2:2 opens at Δάν; Ῥουβήν to Ζαβουλών stand under 2:1, past this verse's edge."],
+        ["2:2:symeon", "'symeon' of 2:2: Swete's 2:2 opens at Δάν; Ῥουβήν to Ζαβουλών stand under 2:1, past this verse's edge."],
+        ["2:2:zabulon", "'zabulon' of 2:2: Swete's 2:2 opens at Δάν; Ῥουβήν to Ζαβουλών stand under 2:1, past this verse's edge."],
+        ["2:16:abigaia", "added-1ch"],
+        ["2:16:another", "added-1ch"],
+        ["2:21:old", "second-word-1ch"],
+        ["2:23:belonged", "added-1ch"],
+        ["2:41:begot", "added-1ch"],
+        ["2:41:elisama", "added-1ch"],
+        ["2:41:ismael", "added-1ch"],
+        ["2:54:family", "added-1ch"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["3:3:son", "'son of Abital' of 3:3: Swete's τῆς Σαβειτάλ has no υἱός; Brenton supplies 'son of' for the bare genitive."],
+        ["3:4:months", "added-1ch"],
+        ["3:4:reigned", "added-1ch"],
+        ["3:4:seven", "added-1ch"],
+        ["3:4:six", "added-1ch"],
+        ["3:4:years", "added-1ch"],
+        ["3:19:semei", "added-1ch"],
+        ["3:19:sons", "'and the sons of Zorobabel' of 3:19: Swete's υἱοὶ Σαλαθιήλ· Ζοροβάβελ· Μοσολόαμος has no second υἱοί; the clause is Brenton's."],
+        ["3:19:zorobabel", "added-1ch"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 14,
+      "leftovers": [
+        ["4:21:belonging", "added-1ch"],
+        ["4:26:amuel", "added-1ch"],
+        ["4:26:sabud", "added-1ch"],
+        ["4:26:son", "'Amuel his son, Sabud his son, Zacchur his son' of 4:26: Swete's Σεμεεὶ υἱὸς αὐτοῦ is the verse's one υἱός, and it names none of the three."],
+        ["4:26:son", "'Amuel his son, Sabud his son, Zacchur his son' of 4:26: Swete's Σεμεεὶ υἱὸς αὐτοῦ is the verse's one υἱός, and it names none of the three."],
+        ["4:26:son", "'Amuel his son, Sabud his son, Zacchur his son' of 4:26: Swete's Σεμεεὶ υἱὸς αὐτοῦ is the verse's one υἱός, and it names none of the three."],
+        ["4:26:zacchur", "added-1ch"],
+        ["4:31:time", "added-1ch"],
+        ["4:32:en", "added-1ch"],
+        ["4:36:banaias", "added-1ch"],
+        ["4:37:saphai", "'the son of Saphai' of 4:37: Swete's 4:37 opens υἱοῦ Ἀμών (Alon); the Σαφάλ it renders is the last word of Swete's 4:36."],
+        ["4:37:son", "'the son of Saphai' of 4:37: Swete's 4:37 has a υἱοῦ for the son of Alon and of Jedia and none for this one, which renders the υἱοῦ Σαφάλ at the end of Swete's 4:36."],
+        ["4:37:zuza", "added-1ch"],
+        ["4:39:till", "second-word-1ch"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["5:1:going", "second-word-1ch"],
+        ["5:2:one", "added-1ch"],
+        ["5:10:land", "added-1ch"],
+        ["5:11:land", "added-1ch"],
+        ["5:15:brother", "added-1ch"],
+        ["5:17:place", "added-1ch"],
+        ["5:17:took", "added-1ch"]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 38,
+      "leftovers": [
+        ["6:23:son", "'Abisaph his son' of 6:23: Swete's καὶ Ἀβιαθὰρ υἱὸς αὐτοῦ, Ἀσερεὶ υἱὸς αὐτοῦ has one υἱός fewer than Brenton's three sons."],
+        ["6:29:merari", "added-1ch"],
+        ["6:29:mooli", "added-1ch"],
+        ["6:31:men", "added-1ch"],
+        ["6:32:lord", "'the house of the Lord' of 6:32: Swete's τὸν οἶκον ἐν Ἰερουσαλήμ has no Κυρίου."],
+        ["6:32:playing", "added-1ch"],
+        ["6:33:men", "added-1ch"],
+        ["6:39:hand", "second-word-1ch"],
+        ["6:42:adai", "'Adai' of 6:42: Swete's 6:42 has no such name; the nearest, Ἀζειά, is the last word of Swete's 6:41."],
+        ["6:42:son", "'the son of Adai' of 6:42: Swete's 6:42 has a υἱοῦ for the sons of Aetham and of Zammam and none for this one."],
+        ["6:44:hand", "second-word-1ch"],
+        ["6:46:amessias", "'Amessias' of 6:46: Swete's Ἀμεσσειά is the last word of 6:45, past this verse's edge."],
+        ["6:46:son", "'the son of Bani' of 6:46, after 'Amessias': Swete's υἱοῦ Βανεὶ has one υἱοῦ, and the Ἀμεσσειά before it ends Swete's 6:45."],
+        ["6:47:son", "'the son of Musi' of 6:47: Swete's υἱοῦ Μοολεὶ Μοσεὶ υἱοῦ has no υἱοῦ before Μοσεί."],
+        ["6:49:make", "second-word-1ch"],
+        ["6:49:whole", "second-word-1ch"],
+        ["6:55:land", "added-1ch"],
+        ["6:57:round", "added-1ch"],
+        ["6:61:given", "added-1ch"],
+        ["6:61:namely", "added-1ch"],
+        ["6:62:given", "added-1ch"],
+        ["6:63:given", "added-1ch"],
+        ["6:65:benjamin", "added-1ch"],
+        ["6:65:children", "added-1ch"],
+        ["6:65:name", "second-word-1ch"],
+        ["6:65:tribe", "added-1ch"],
+        ["6:66:given", "added-1ch"],
+        ["6:66:members", "added-1ch"],
+        ["6:70:jemblaan", "added-1ch"],
+        ["6:70:several", "added-1ch"],
+        ["6:70:suburbs", "added-1ch"],
+        ["6:71:gave", "added-1ch"],
+        ["6:73:aenan", "added-1ch"],
+        ["6:73:ramoth", "added-1ch"],
+        ["6:73:suburbs", "added-1ch"],
+        ["6:77:gave", "added-1ch"],
+        ["6:78:country", "second-word-1ch"],
+        ["6:78:suburbs", "added-1ch"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 27,
+      "leftovers": [
+        ["7:2:belonging", "added-1ch"],
+        ["7:4:array", "second-word-1ch"],
+        ["7:4:men", "second-word-1ch"],
+        ["7:6:bale", "added-1ch"],
+        ["7:6:sons", "'The sons of Benjamin' of 7:6: Swete's Βενιαμεὶν καὶ Ἀβειρὰ καὶ Ἀδειήλ has no υἱοί."],
+        ["7:13:son", "'Balam his son' of 7:13: Swete's υἱοὶ Βαλάμ names Balam in the plural 'sons' Brenton gives to Sellum, and has no υἱός for Balam."],
+        ["7:15:born", "added-1ch"],
+        ["7:15:daughters", "added-1ch"],
+        ["7:15:sapphaad", "added-1ch"],
+        ["7:15:son", "'the second son was Sapphaad' of 7:15: Swete's ὄνομα τῇ δευτέρᾳ Σαπφαάδ has no υἱός."],
+        ["7:16:brother", "added-1ch"],
+        ["7:16:name", "added-1ch"],
+        ["7:16:phares", "added-1ch"],
+        ["7:16:rocom", "added-1ch"],
+        ["7:17:sons", "'And the sons of Ulam' of 7:17: Swete's 7:17 opens Βαδάμ with no υἱοί and no Οὐλάμ."],
+        ["7:17:ulam", "added-1ch"],
+        ["7:20:barad", "added-1ch"],
+        ["7:20:son", "'his son' of the Barad and Thaath clauses of 7:20: Swete's υἱοὶ Λααδά· υἱὸς αὐτοῦ Νοομέ has fewer sons than Brenton's line of them."],
+        ["7:20:thaath", "added-1ch"],
+        ["7:21:sothele", "added-1ch"],
+        ["7:23:said", "added-1ch"],
+        ["7:24:daughter", "added-1ch"],
+        ["7:24:saraa", "added-1ch"],
+        ["7:26:born", "added-1ch"],
+        ["7:26:son", "'Helisamai, his son' of 7:26: Swete's υἱοὶ Ἐλειμασαί has no second υἱός of its own for him."],
+        ["7:34:jaba", "added-1ch"],
+        ["7:35:sons", "'the sons of Elam' of 7:35: Swete's Βαλαάμ ἀδελφοὶ αὐτοῦ has ἀδελφοί where Brenton has 'sons' and 'brother', and no υἱοί."]
+      ]
+    },
+    "8": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["8:1:fourth", "added-1ch"],
+        ["8:1:noa", "added-1ch"],
+        ["8:1:son", "'his third son, Aara' of 8:1: Swete's τὸν τρίτον has no υἱόν."],
+        ["8:8:away", "second-word-1ch"],
+        ["8:8:children", "added-1ch"],
+        ["8:12:lod", "added-1ch"],
+        ["8:21:elieli", "'Elieli' of 8:21: Swete's Ἐλιηλεί is the last word of 8:20, past this verse's edge."],
+        ["8:30:ner", "added-1ch"],
+        ["8:38:asa", "added-1ch"]
+      ]
+    }
+  }
+}
