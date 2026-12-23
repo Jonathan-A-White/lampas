@@ -2,7 +2,7 @@
 // Forward, page turns, taps, sittings and a window of time. Pure: every function returns a new journey and leaves the one it was given. It is generic in its place type and imports nothing
 // (tests/unit/history-journey.test.ts holds that). It makes no id and reads no clock: the caller gives `id` and `at` (ms since the epoch).
 
-/** A sitting ends after this long away. PROVISIONAL. */
+/** A sitting ends after this long away (the design's choice, cheap to change). */
 export const AWAY_MS = 30 * 60_000;
 
 export type Means = 'reference' | 'search' | 'picker' | 'plan' | 'talk' | 'go-to' | 'back' | 'other';
@@ -152,7 +152,7 @@ export function forward<P>(j: Journey<P>, at: number): Journey<P> {
   return to ? land(now, to.id, at) : now;
 }
 
-/** A tap on a stop. On the line he is on (the stops above 'here' and below it) 'here' moves there; any other stop is jumped to as a new stop, `id`, so a tap never moves him across branches unseen. PROVISIONAL. */
+/** A tap on a stop. On the line he is on (the stops above 'here' and below it) 'here' moves there; any other stop is jumped to as a new stop, `id`, so a tap never moves him across branches unseen (the design's choice, cheap to change). */
 export function tap<P>(j: Journey<P>, target: string, move: { id: string; means: Means; at: number }): Journey<P> {
   const now = awake(j, move.at);
   const stop = stopAt(now, target);
