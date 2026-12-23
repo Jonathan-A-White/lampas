@@ -181,7 +181,7 @@ Gen.36:27#7	N-NSM	Ζουκάμ		0.80
 Gen.36:27#9	N-NSM	Ἰωυκάμ		0.80	
 Gen.36:27#11	N-NSM	Οὐκάν		0.80	
 Gen.36:28#4	N-GSM	Ῥεισών		0.80	
-Gen.36:28#5	N-NSM	Ὤς	guess	0.40	guess: the model chose outside the candidates
+Gen.36:28#5	N-NSM	Ὤς		0.80	
 Gen.36:28#7	N-NSM	Ἀράμ		0.80	
 Gen.36:29#3	N-GSM	Χορρεί		0.80	
 Gen.36:29#5	N-NSM	Λώτ		0.80	

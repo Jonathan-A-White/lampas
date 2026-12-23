@@ -576,7 +576,7 @@ ref	parsing	lemma	mark	confidence	note
 1Sa.4:20#25	V-AAI-3S	νοέω		0.80	
 1Sa.4:21#3	T-ASN	ὁ		0.80	
 1Sa.4:21#4	N-ASN	παιδάριον		0.80	
-1Sa.4:21#6	N-ASN	Βαρχαβώθ	guess	0.40	guess: the model answered with no candidates
+1Sa.4:21#6	N-ASN	Βαρχαβώθ		0.80	
 1Sa.4:22#3	V-RPI-3S	ἀποικίζω		0.80	
 1Sa.4:22#5	N-GSM	Ἰσραήλ		0.80	
 1Sa.4:22#7	T-DSN	ὁ		0.80	
