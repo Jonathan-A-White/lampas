@@ -6,6 +6,7 @@ import { HandsFreeGate } from './handsFree/HandsFreeGate';
 import { AskTutor, FloatingTutor } from './AskTutor';
 import { startAppearanceSync } from './appearance/appearanceSync';
 import type { Random } from './data/quiz';
+import { startHistoryRecorder } from './history/recorder';
 import { saveLastRoute } from './nav/lastRoute';
 import { startReaderAddressSync } from './nav/readerAddress';
 import { routeOf, useAddress } from './nav/route';
@@ -40,6 +41,11 @@ export function App({ newRandom }: { newRandom?: () => Random } = {}) {
   const route = routeOf(address);
   // Every move is kept: the address (screen, and the reader's chapter, view, weave and verse) is what a reopen returns to.
   useEffect(() => saveLastRoute(address), [address]);
+  // History: the places he opens and how long he stays, written after each is painted (src/history/recorder.ts).
+  useEffect(() => {
+    const stop = startHistoryRecorder();
+    return () => void stop();
+  }, []);
   // A layout effect: it listens before the Reader's own effects (children's first) tell the bus the verse, view and weave.
   useLayoutEffect(() => startReaderAddressSync(), []);
   // After any screen change and any sheet that opens or closes, taps are swallowed for a moment: a double tap's second tap does nothing (src/ui/tapGuard.ts).

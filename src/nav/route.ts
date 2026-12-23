@@ -261,6 +261,18 @@ export function startEntryNumbers(): () => void {
   };
 }
 
+/** History's stop the entry he is on shows (src/history/recorder.ts, mw-fi2wq9i.2), in history.state.historyStop; undefined for an entry with none. */
+export function entryStop(): string | undefined {
+  const stop = (window.history.state as { historyStop?: unknown } | null)?.historyStop;
+  return typeof stop === 'string' ? stop : undefined;
+}
+
+/** Gives the entry he is on its stop, keeping the rest of its state: the phone's Back to it then finds which stop it was. */
+export function keepEntryStop(stop: string): void {
+  if (entryStop() === stop) return;
+  window.history.replaceState({ ...(window.history.state as object | null), historyStop: stop }, '', window.location.href);
+}
+
 /** Opens a screen; `replace` swaps the current history entry instead of adding one. Opening the screen he is already on adds nothing (a double tap). */
 export function navigate(route: Route, options: { replace?: boolean; tutor?: boolean } = {}): void {
   if (options.replace) replaceHash(hashFor(route));
