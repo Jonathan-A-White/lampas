@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.703
+_2026-12-23_
+- Fixed: in the Septuagint a tap on 'tree' and 'shall fall,' in Ecclesiastes 11:3 opens the Greek words that mean them.
+
 ## 0.7.702
 _2026-12-22_
 - Fixed: Tapping an English phrase in the Septuagint now opens only the Greek word it renders in 43 verses, instead of two unrelated entries.
