@@ -16,6 +16,23 @@
         ["1:18:beginning", "added-2ki"]
       ]
     },
+    "2": {
+      "gaps": 0,
+      "model": 11,
+      "leftovers": [
+        ["2:3:away", "second-word-2ki"],
+        ["2:3:going", "second-word-2ki"],
+        ["2:5:away", "second-word-2ki"],
+        ["2:7:bank", "added-2ki"],
+        ["2:7:went", "added-2ki"],
+        ["2:9:ask", "added-2ki"],
+        ["2:13:elisaie", "added-2ki"],
+        ["2:13:elisaie", "added-2ki"],
+        ["2:13:returned", "added-2ki"],
+        ["2:14:lord", "'the Lord God of Eliu' of 2:14: Swete's ὁ θεὸς Ἠλειοὺ ἀφφώ has no Κύριος, and Brenton leaves ἀφφώ (the Hebrew words written in Greek letters) without English, so this 'Lord' has no Greek word to point at."],
+        ["2:18:returned", "added-2ki"]
+      ]
+    },
     "3": {
       "gaps": 0,
       "model": 11,

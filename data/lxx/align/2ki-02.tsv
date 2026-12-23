@@ -1,0 +1,314 @@
+ref	run	text	g	mark	confidence
+2ki.2:1	1	it came	-		0.80
+2ki.2:1	2	pass,	-		0.80
+2ki.2:1	2	when	2,3		0.80
+2ki.2:1	2	the	-		0.80
+2ki.2:1	3	was going to take	4		0.80
+2ki.2:1	4	a	-		0.80
+2ki.2:1	5	it were	-		0.80
+2ki.2:1	6	that	14		0.80
+2ki.2:1	7	went	15		0.80
+2ki.2:1	8	of	-		0.80
+2ki.2:2	1	Stay	-		0.80
+2ki.2:2	2	I	-		0.80
+2ki.2:2	3	has	-		0.80
+2ki.2:2	4	As the	-		0.80
+2ki.2:2	5	your	-		0.80
+2ki.2:2	6	I will not	26		0.80
+2ki.2:2	7	they	-		0.80
+2ki.2:3	1	of	-		0.80
+2ki.2:3	2	who were	6		0.80
+2ki.2:3	3	Do	15		0.80
+2ki.2:3	4	the	-		0.80
+2ki.2:3	5	this day	19		0.80
+2ki.2:3	5	is going to	-		0.80
+2ki.2:3	6	your	-		0.80
+2ki.2:3	7	away	-		0.80
+2ki.2:3	8	he	-		0.80
+2ki.2:3	9	Yes,	-		0.80
+2ki.2:3	10	it;	-		0.80
+2ki.2:3	10	be	-		0.80
+2ki.2:4	1	I pray	6		0.80
+2ki.2:4	2	the	-		0.80
+2ki.2:4	3	has	-		0.80
+2ki.2:4	4	he	-		0.80
+2ki.2:4	5	As the	-		0.80
+2ki.2:4	6	your	-		0.80
+2ki.2:4	7	I will not	23		0.80
+2ki.2:4	8	they	-		0.80
+2ki.2:5	1	of	-		0.80
+2ki.2:5	2	who were	6		0.80
+2ki.2:5	3	drew	-		0.80
+2ki.2:5	4	Do	15		0.80
+2ki.2:5	5	is	-		0.80
+2ki.2:5	6	to	-		0.80
+2ki.2:5	7	away	-		0.80
+2ki.2:5	7	your master	-		0.80
+2ki.2:5	8	from	-		0.80
+2ki.2:5	9	he	-		0.80
+2ki.2:5	10	Yes,	30,31		0.80
+2ki.2:5	11	it;	-		0.80
+2ki.2:5	11	hold your peace.	34		0.80
+2ki.2:6	1	I pray	5		0.80
+2ki.2:6	2	the	-		0.80
+2ki.2:6	3	has	-		0.80
+2ki.2:6	4	As the	-		0.80
+2ki.2:6	5	your	-		0.80
+2ki.2:6	6	I will not	25		0.80
+2ki.2:6	7	they	-		0.80
+2ki.2:6	8	went on.	29		0.80
+2ki.2:7	1	of the	-		0.80
+2ki.2:7	2	went also,	-		0.80
+2ki.2:7	3	they	-		0.80
+2ki.2:7	4	off:	-		0.80
+2ki.2:7	5	bank of	-		0.80
+2ki.2:8	1	mantle,	4		0.80
+2ki.2:8	2	it together,	-		0.80
+2ki.2:8	3	was divided	13		0.80
+2ki.2:8	3	on this side	16		0.80
+2ki.2:8	4	on that	-		0.80
+2ki.2:8	5	they	-		0.80
+2ki.2:8	6	went over	20		0.80
+2ki.2:8	7	dry ground.	23		0.80
+2ki.2:9	1	came	-		0.80
+2ki.2:9	2	pass	-		0.80
+2ki.2:9	2	while	2,3		0.80
+2ki.2:9	2	they were	-		0.80
+2ki.2:9	3	over,	-		0.80
+2ki.2:9	3	that	6		0.80
+2ki.2:9	4	Ask	-		0.80
+2ki.2:9	4	what	11		0.80
+2ki.2:9	4	I shall	-		0.80
+2ki.2:9	5	for	-		0.80
+2ki.2:9	6	am	-		0.80
+2ki.2:9	7	up	-		0.80
+2ki.2:9	8	Let there	-		0.80
+2ki.2:9	9	I pray	24		0.80
+2ki.2:9	10	a	-		0.80
+2ki.2:9	11	portion	-		0.80
+2ki.2:9	11	of	26		0.80
+2ki.2:9	11	your	-		0.80
+2ki.2:10	1	You have	-		0.80
+2ki.2:10	2	a	-		0.80
+2ki.2:10	3	thing:	-		0.80
+2ki.2:10	4	you shall	-		0.80
+2ki.2:10	5	me	-		0.80
+2ki.2:10	5	when	-		0.80
+2ki.2:10	6	am	-		0.80
+2ki.2:10	7	up	-		0.80
+2ki.2:10	8	then	12		0.80
+2ki.2:10	8	shall it	-		0.80
+2ki.2:10	9	to you;	-		0.80
+2ki.2:10	10	it	-		0.80
+2ki.2:10	10	shall	-		0.80
+2ki.2:10	11	so.	-		0.80
+2ki.2:11	1	it came	-		0.80
+2ki.2:11	2	pass	-		0.80
+2ki.2:11	2	as	-		0.80
+2ki.2:11	3	were	-		0.80
+2ki.2:11	4	they	-		0.80
+2ki.2:11	5	on	-		0.80
+2ki.2:11	6	a	-		0.80
+2ki.2:11	7	of	-		0.80
+2ki.2:11	8	of	-		0.80
+2ki.2:11	9	it	-		0.80
+2ki.2:11	10	them	-		0.80
+2ki.2:11	11	was	-		0.80
+2ki.2:11	12	up	-		0.80
+2ki.2:11	13	a	-		0.80
+2ki.2:11	14	it were	-		0.80
+2ki.2:12	1	the	-		0.80
+2ki.2:12	2	of	-		0.80
+2ki.2:12	3	the	-		0.80
+2ki.2:12	4	thereof!	-		0.80
+2ki.2:12	5	took hold of	18		0.80
+2ki.2:12	5	his	-		0.80
+2ki.2:12	5	garments,	19,20		0.80
+2ki.2:13	1	Elisaie	-		0.80
+2ki.2:13	1	took	-		0.80
+2ki.2:13	2	of	-		0.80
+2ki.2:13	3	fell	6		0.80
+2ki.2:13	3	from off	7		0.80
+2ki.2:13	3	him upon	-		0.80
+2ki.2:13	4	Elisaie returned, and	-		0.80
+2ki.2:13	5	brink	13		0.80
+2ki.2:13	5	of	-		0.80
+2ki.2:14	1	he	-		0.80
+2ki.2:14	2	of	-		0.80
+2ki.2:14	3	fell	6		0.80
+2ki.2:14	3	from off	7		0.80
+2ki.2:14	4	is	-		0.80
+2ki.2:14	5	Lord	-		0.80
+2ki.2:14	6	of	-		0.80
+2ki.2:14	7	he	-		0.80
+2ki.2:14	8	they were	-		0.80
+2ki.2:14	9	there;	28		0.80
+2ki.2:14	10	went over.	30		0.80
+2ki.2:15	1	of	-		0.80
+2ki.2:15	2	who were	7,8		0.80
+2ki.2:15	3	on the opposite side	12		0.80
+2ki.2:15	4	has rested	15		0.80
+2ki.2:15	5	they	-		0.80
+2ki.2:15	6	did	-		0.80
+2ki.2:15	7	to	-		0.80
+2ki.2:16	1	they	-		0.80
+2ki.2:16	2	now,	5		0.80
+2ki.2:16	2	there are	-		0.80
+2ki.2:16	3	servants	7,8		0.80
+2ki.2:16	4	of strength:	12,13		0.80
+2ki.2:16	4	let them go	14		0.80
+2ki.2:16	4	now,	15		0.80
+2ki.2:16	4	and	-		0.80
+2ki.2:16	5	your	-		0.80
+2ki.2:16	6	perhaps	20,21		0.80
+2ki.2:16	7	of the	-		0.80
+2ki.2:16	8	has taken	22		0.80
+2ki.2:16	9	up,	-		0.80
+2ki.2:16	10	into	29		0.80
+2ki.2:16	11	of	-		0.80
+2ki.2:16	12	of	-		0.80
+2ki.2:16	13	You⌃ shall	-		0.80
+2ki.2:17	1	they	-		0.80
+2ki.2:17	2	he was	-		0.80
+2ki.2:17	3	he	-		0.80
+2ki.2:17	4	they	-		0.80
+2ki.2:18	1	they returned to him,	-		0.80
+2ki.2:18	1	for	-		0.80
+2ki.2:18	2	Did I	-		0.80
+2ki.2:18	3	Go	13		0.80
+2ki.2:19	1	of	-		0.80
+2ki.2:19	2	of	-		0.80
+2ki.2:19	3	is	-		0.80
+2ki.2:19	4	our	-		0.80
+2ki.2:19	5	but	18		0.80
+2ki.2:19	6	are	-		0.80
+2ki.2:20	1	a	-		0.80
+2ki.2:20	2	pitcher,	5		0.80
+2ki.2:20	3	in it.	9		0.80
+2ki.2:20	4	they	-		0.80
+2ki.2:20	5	one, and brought it	-		0.80
+2ki.2:21	1	out	-		0.80
+2ki.2:21	2	of	-		0.80
+2ki.2:21	3	Thus	14		0.80
+2ki.2:21	4	the	-		0.80
+2ki.2:21	5	I have	-		0.80
+2ki.2:21	6	shall	-		0.80
+2ki.2:21	7	any longer	23		0.80
+2ki.2:21	8	thence	-		0.80
+2ki.2:21	8	or	26		0.80
+2ki.2:21	9	land.	-		0.80
+2ki.2:22	1	were	-		0.80
+2ki.2:22	2	to	-		0.80
+2ki.2:22	3	of	-		0.80
+2ki.2:22	4	he	-		0.80
+2ki.2:23	1	he	-		0.80
+2ki.2:23	2	up	-		0.80
+2ki.2:23	2	thence	-		0.80
+2ki.2:23	3	as	-		0.80
+2ki.2:23	4	was going	-		0.80
+2ki.2:23	5	way	10		0.80
+2ki.2:23	6	up	-		0.80
+2ki.2:23	6	also	11		0.80
+2ki.2:23	6	little	13		0.80
+2ki.2:23	6	children	12		0.80
+2ki.2:23	7	to	-		0.80
+2ki.2:23	8	Go	-		0.80
+2ki.2:23	9	go	-		0.80
+2ki.2:24	1	the	-		0.80
+2ki.2:24	2	of the	-		0.80
+2ki.2:24	3	there came	-		0.80
+2ki.2:24	4	they	-		0.80
+2ki.2:24	5	of them.	-		0.80
+2ki.2:25	1	he	-		0.80
+2ki.2:1	ok	whirlwind	9		0.80
+2ki.2:1	ok	Galgala.	20		0.80
+2ki.2:3	ok	came	1		0.80
+2ki.2:4	ok	Stay	5		0.80
+2ki.2:6	ok	Stay	4		0.80
+2ki.2:11	ok	separated	15		0.80
+2ki.2:11	ok	whirlwind	23		0.80
+2ki.2:12	ok	more:	16		0.80
+2ki.2:12	ok	pieces.	27		0.80
+2ki.2:13	ok	mantle	3		0.80
+2ki.2:14	ok	mantle	3		0.80
+2ki.2:14	ok	divided	25		0.80
+2ki.2:14	ok	hither	26		0.80
+2ki.2:16	ok	him	23		0.80
+2ki.2:17	ok	pressed	1		0.80
+2ki.2:18	ok	lived	2		0.80
+2ki.2:19	ok	situation	10		0.80
+2ki.2:20	ok	Bring	3		0.80
+2ki.2:21	ok	spring	5		0.80
+2ki.2:24	ok	turned	1		0.80
+2ki.2:24	ok	them,	3		0.80
+2ki.2:24	ok	them,	6		0.80
+2ki.2:24	ok	them	9		0.80
+2ki.2:24	ok	bears	17		0.80
+2ki.2:25	ok	Carmel,	7		0.80
+2ki.2:1	fix	it came to pass,	1		0.80
+2ki.2:2	fix	Stay	8		0.80
+2ki.2:2	fix	I pray you;	6		0.80
+2ki.2:2	fix	your	25		0.80
+2ki.2:2	fix	so	29		0.80
+2ki.2:3	fix	Do you	15		0.80
+2ki.2:3	fix	your lord	21,22,23		0.80
+2ki.2:3	fix	Yes, I	30		0.80
+2ki.2:3	fix	be silent.	32		0.80
+2ki.2:4	fix	I pray you;	6		0.80
+2ki.2:4	fix	your	22		0.80
+2ki.2:5	fix	drew near	1		0.80
+2ki.2:5	fix	Do you	15		0.80
+2ki.2:5	fix	the Lord	20		0.80
+2ki.2:5	fix	your master	21,22,23		0.80
+2ki.2:5	fix	about	-		0.80
+2ki.2:5	fix	from	24		0.80
+2ki.2:6	fix	to him,	2		0.80
+2ki.2:6	fix	to Jordan.	11,12,14		0.80
+2ki.2:6	fix	I pray you,	5		0.80
+2ki.2:6	fix	your	24		0.80
+2ki.2:7	fix	sons of	3		0.80
+2ki.2:7	fix	opposite	8,9		0.80
+2ki.2:7	fix	afar off:	10		0.80
+2ki.2:8	fix	wrapped it together,	7		0.80
+2ki.2:8	fix	on that side,	18		0.80
+2ki.2:9	fix	it came to pass	1		0.80
+2ki.2:9	fix	they were crossing over,	4,5		0.80
+2ki.2:9	fix	I am taken up	16,17		0.80
+2ki.2:9	fix	Let there be,	23		0.80
+2ki.2:9	fix	I pray you,	24		0.80
+2ki.2:9	fix	double portion	25		0.80
+2ki.2:9	fix	your spirit	27,28		0.80
+2ki.2:10	fix	hard thing:	3		0.80
+2ki.2:10	fix	me	8		0.80
+2ki.2:10	fix	I am taken up	9		0.80
+2ki.2:10	fix	shall it be	13		0.80
+2ki.2:10	fix	shall not be	18,19,20		0.80
+2ki.2:11	fix	it came to pass	1		0.80
+2ki.2:11	fix	they were going,	2,3		0.80
+2ki.2:11	fix	between	16,17		0.80
+2ki.2:11	fix	was taken up	20		0.80
+2ki.2:12	fix	thereof!	11		0.80
+2ki.2:12	fix	And he saw	12,14		0.80
+2ki.2:12	fix	he took hold of	18		0.80
+2ki.2:12	fix	his	21		0.80
+2ki.2:13	fix	took up	1		0.80
+2ki.2:15	fix	on the opposite side	11,12		0.80
+2ki.2:15	fix	spirit of	17		0.80
+2ki.2:16	fix	your lord:	17,18,19		0.80
+2ki.2:16	fix	the Spirit	24		0.80
+2ki.2:17	fix	until	3,4		0.80
+2ki.2:20	fix	took one, and brought it	12		0.80
+2ki.2:21	fix	there	-		0.80
+2ki.2:21	fix	thence	24		0.80
+2ki.2:21	fix	barren land.	27		0.80
+2ki.2:23	fix	went up	1		0.80
+2ki.2:23	fix	thence	2		0.80
+2ki.2:23	fix	there	-		0.80
+2ki.2:23	fix	he was going up	6,7		0.80
+2ki.2:23	fix	Go up,	24		0.80
+2ki.2:23	fix	go up.	26		0.80
+2ki.2:24	fix	And he turned	0,1		0.80
+2ki.2:24	fix	there came out	15		0.80
+2ki.2:24	fix	out of	18		0.80
+2ki.2:24	fix	of them.	23,24		0.80
+2ki.2:25	fix	returned thence	9,10		0.80
