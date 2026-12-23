@@ -102,6 +102,8 @@
 //  32. slice 3 of that fold (story mw-u2w5klk.954): βοῦς, ἔριφος and γείτων in the feminine beside the masculine (`SEPTUAGINT_FEMININE`: τὰς βόας, Gen.18:7#4; τὰς ἐρίφους, Sol.1:8#18); .930 (χοῦς, Ecc.12:7#4) already passed on main.
 //  33. a capital the rules guessed a common noun for, and the feminine of a nation (story mw-u2w5klk.958, slice 2 of a fold of .797 and .756; `nameAmongGuesses`, after the judge): a capital mid-clause that Swete writes in lower case nowhere and whose shown readings are all a rule's noun or adjective
 //      (Χούς beside χοῦς, Gen.10:7#3) is also the name, the form as its lemma in each case of both genders; Αἰθιόπισσαν and Ἀράβισσαν, which no rule read, are the nouns in -ισσα. Ἅδα (1Ch.8:9#5), Ὠραί (1Ch.11:28#1) and Ἁνές (2Ki.19:13#13) already had their name readings on main.
+//  34. slice 3 of that fold (story mw-u2w5klk.959, of .940; `nameAmongGuesses` and `neverCapitalisedName`): a capital in -ς that only a particle of other letters reads (Ὢς beside ὡς, Gen.10:23#4, 1Ch.1:42#11; Ἁνάς beside ἀνά, 1Ch.19:2#9), opening a clause or mid-clause, is also the name; and a lower-case word of
+//      a Hebrew name's ending with the stress alone on its last syllable (φαλδὰς, χαβραθὰ, ἀργὰβ, ἐσεφεὶν) is read as that name where Swete writes its capital spelling nowhere (capitalForm false), none for an enclitic's verb, a common noun in -ιάς, a glued word or the ephod.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -2697,13 +2699,13 @@ const lowerCaseName = (form: string, context: CompleteContext): Array<{ lemma: s
   if (gentilic.length > 0) return gentilic;
   return LAST_SYLLABLE_ACCENTED.test(capital.normalize('NFD')) || NOT_GREEK_ENDING.test(bareOf(capital)) ? hebrewNameReadings(capital) : [];
 };
+/** Hebrew common nouns Swete writes in Greek letters with a name's stress and ending (the ephod, ἐφούδ in the choices: ἐφώδ, ἐφώθ; the offering, μαναά: μανάχ), which are no name's: bare letters. */
+const HEBREW_COMMON_NOUNS: ReadonlySet<string> = new Set(['εφωδ', 'εφωθ', 'μαναχ']);
 /**
  * A name Swete never writes with a capital (story mw-u2w5klk.959, a fold of .940: Gen.22:22#9 φαλδὰς, Gen.22:24 χαβραθὰ): the word has no candidate and no capital spelling in the file to go by, so only the Hebrew stress says a name:
  * the accent (an acute, or the grave it becomes mid-clause) alone and on the last syllable, and an ending a Hebrew name has or the nominative in -ας (φαλδάς, as a Greek name in -ς is read by
  * `formNameReadings`). Not a circumflex's -ῆς, -οῦς (a Greek name declines), and not a form of another shape: αἰγίας, ἔλαιον have the accent earlier or no name's ending. `capital` is the form with its first letter a capital, in NFC.
  */
-/** Hebrew common nouns Swete writes in Greek letters with a name's stress and ending (the ephod, ἐφούδ in the choices: ἐφώδ, ἐφώθ; the offering, μαναά: μανάχ), which are no name's: bare letters. */
-const HEBREW_COMMON_NOUNS: ReadonlySet<string> = new Set(['εφωδ', 'εφωθ', 'μαναχ']);
 const neverCapitalisedName = (capital: string): Array<{ lemma: string; morph: string }> => {
   const d = capital.normalize('NFD');
   // (one accent, on the last syllable: a word with two has an enclitic's accent behind it, ἀντιλήμψονταί, ἀπέκτανκά, a verb's; a circumflex is a Greek name's)
