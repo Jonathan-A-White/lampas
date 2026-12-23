@@ -1,0 +1,311 @@
+ref	run	text	g	mark	confidence
+1ch.4:1	1	the	-		0.80
+1ch.4:1	2	of	-		0.80
+1ch.4:1	3	Or,	8		0.80
+1ch.4:2	1	are	-		0.80
+1ch.4:2	2	of	-		0.80
+1ch.4:3	1	are the	-		0.80
+1ch.4:3	2	of	-		0.80
+1ch.4:3	3	was	-		0.80
+1ch.4:4	1	the	-		0.80
+1ch.4:4	2	of	-		0.80
+1ch.4:4	3	the	-		0.80
+1ch.4:4	4	of	-		0.80
+1ch.4:4	5	are the	-		0.80
+1ch.4:4	6	of	-		0.80
+1ch.4:4	7	of	-		0.80
+1ch.4:4	8	the	-		0.80
+1ch.4:4	9	of	-		0.80
+1ch.4:5	1	the	-		0.80
+1ch.4:5	2	of	-		0.80
+1ch.4:5	3	had	5		0.80
+1ch.4:6	1	Aoda	3		0.80
+1ch.4:6	2	to	-		0.80
+1ch.4:6	3	were the	-		0.80
+1ch.4:6	4	of	-		0.80
+1ch.4:7	1	the	-		0.80
+1ch.4:7	2	of	-		0.80
+1ch.4:8	1	the	-		0.80
+1ch.4:8	2	of the	-		0.80
+1ch.4:8	3	of	-		0.80
+1ch.4:8	4	the	-		0.80
+1ch.4:8	5	of	-		0.80
+1ch.4:9	1	more famous	3		0.80
+1ch.4:9	1	than	4		0.80
+1ch.4:9	2	brethren;	5,6		0.80
+1ch.4:9	3	his	-		0.80
+1ch.4:9	4	I have	-		0.80
+1ch.4:9	5	a sorrowful one.	19		0.80
+1ch.4:10	1	on	-		0.80
+1ch.4:10	2	of	-		0.80
+1ch.4:10	3	O that	7		0.80
+1ch.4:10	3	you would	-		0.80
+1ch.4:10	3	indeed	8		0.80
+1ch.4:10	4	enlarge	12		0.80
+1ch.4:10	5	coasts,	13,14		0.80
+1ch.4:10	6	that your	-		0.80
+1ch.4:10	7	might	-		0.80
+1ch.4:10	8	that	-		0.80
+1ch.4:10	9	would	-		0.80
+1ch.4:10	10	me	-		0.80
+1ch.4:10	11	that you will	-		0.80
+1ch.4:10	12	granted	31		0.80
+1ch.4:10	12	him	-		0.80
+1ch.4:10	13	that	35		0.80
+1ch.4:10	13	he	-		0.80
+1ch.4:11	1	the	-		0.80
+1ch.4:11	2	of	-		0.80
+1ch.4:11	3	was the	-		0.80
+1ch.4:11	4	of	-		0.80
+1ch.4:12	1	He	-		0.80
+1ch.4:12	2	the	-		0.80
+1ch.4:12	3	of the	-		0.80
+1ch.4:12	4	of	-		0.80
+1ch.4:12	5	the	-		0.80
+1ch.4:12	6	of	-		0.80
+1ch.4:12	7	were the	-		0.80
+1ch.4:12	8	of	-		0.80
+1ch.4:13	1	the	-		0.80
+1ch.4:13	2	of	-		0.80
+1ch.4:13	3	the	-		0.80
+1ch.4:13	4	of	-		0.80
+1ch.4:14	1	the	-		0.80
+1ch.4:14	2	of	-		0.80
+1ch.4:14	3	they	-		0.80
+1ch.4:14	4	artificers.	13		0.80
+1ch.4:15	1	the	-		0.80
+1ch.4:15	2	of	-		0.80
+1ch.4:15	3	the	-		0.80
+1ch.4:15	4	of	-		0.80
+1ch.4:15	5	the	-		0.80
+1ch.4:15	6	of	-		0.80
+1ch.4:16	1	the	-		0.80
+1ch.4:16	2	of	-		0.80
+1ch.4:17	1	the	-		0.80
+1ch.4:17	2	of	-		0.80
+1ch.4:17	3	Jesba	-		0.80
+1ch.4:17	4	of	-		0.80
+1ch.4:18	1	wife,	1,2		0.80
+1ch.4:18	1	that is	4		0.80
+1ch.4:18	1	Adia,	5		0.80
+1ch.4:18	2	the	-		0.80
+1ch.4:18	3	of	-		0.80
+1ch.4:18	4	Aber	13		0.80
+1ch.4:18	5	of	-		0.80
+1ch.4:18	6	the	-		0.80
+1ch.4:18	7	of	-		0.80
+1ch.4:18	8	are the	-		0.80
+1ch.4:18	9	of	-		0.80
+1ch.4:18	10	the	-		0.80
+1ch.4:18	11	of	-		0.80
+1ch.4:18	12	Mored	29		0.80
+1ch.4:19	1	the	-		0.80
+1ch.4:19	2	of	-		0.80
+1ch.4:19	3	wife	2		0.80
+1ch.4:19	3	of	-		0.80
+1ch.4:19	3	Iduia	4		0.80
+1ch.4:19	3	the	-		0.80
+1ch.4:19	4	of	-		0.80
+1ch.4:19	5	the	-		0.80
+1ch.4:19	6	of	-		0.80
+1ch.4:19	7	the	-		0.80
+1ch.4:20	1	the	-		0.80
+1ch.4:20	2	of	-		0.80
+1ch.4:20	3	the	-		0.80
+1ch.4:20	4	of	-		0.80
+1ch.4:20	5	the	-		0.80
+1ch.4:20	6	of	-		0.80
+1ch.4:20	7	the	-		0.80
+1ch.4:20	8	of	-		0.80
+1ch.4:21	1	The	-		0.80
+1ch.4:21	2	of	-		0.80
+1ch.4:21	3	the	-		0.80
+1ch.4:21	4	of	-		0.80
+1ch.4:21	5	the	-		0.80
+1ch.4:21	6	of	-		0.80
+1ch.4:21	7	the	-		0.80
+1ch.4:21	8	of	-		0.80
+1ch.4:21	9	the offspring	12		0.80
+1ch.4:21	9	of the	-		0.80
+1ch.4:21	9	family	13		0.80
+1ch.4:21	9	of	-		0.80
+1ch.4:21	9	Ephrathabac	14,15		0.80
+1ch.4:21	9	belonging to	-		0.80
+1ch.4:21	10	of	-		0.80
+1ch.4:22	1	the	-		0.80
+1ch.4:22	2	of	-		0.80
+1ch.4:22	2	Chozeba,	4		0.80
+1ch.4:22	3	and Saraph,	-		0.80
+1ch.4:22	4	changed	13		0.80
+1ch.4:22	4	their names to	-		0.80
+1ch.4:22	4	Abederin	15		0.80
+1ch.4:22	4	and	-		0.80
+1ch.4:22	4	Athukiim.	16		0.80
+1ch.4:23	1	are the	-		0.80
+1ch.4:23	2	who	2		0.80
+1ch.4:23	3	they	-		0.80
+1ch.4:23	3	grew strong	15		0.80
+1ch.4:24	1	The	-		0.80
+1ch.4:24	2	of	-		0.80
+1ch.4:26	1	Amuel his son, Sabud his son, Zacchur his son,	-		0.80
+1ch.4:27	1	had	-		0.80
+1ch.4:27	2	six	6		0.80
+1ch.4:27	3	brethren had	-		0.80
+1ch.4:27	4	did	-		0.80
+1ch.4:27	5	the	-		0.80
+1ch.4:27	6	of	-		0.80
+1ch.4:28	1	they	-		0.80
+1ch.4:28	2	in	-		0.80
+1ch.4:29	1	and in	-		0.80
+1ch.4:29	2	in	-		0.80
+1ch.4:29	3	in	-		0.80
+1ch.4:30	1	in	-		0.80
+1ch.4:30	2	in	-		0.80
+1ch.4:30	3	in	-		0.80
+1ch.4:31	1	in	-		0.80
+1ch.4:31	2	the	-		0.80
+1ch.4:31	3	of	-		0.80
+1ch.4:31	4	were	-		0.80
+1ch.4:31	5	the time of	-		0.80
+1ch.4:32	1	villages	1		0.80
+1ch.4:32	1	were	-		0.80
+1ch.4:32	2	En,	-		0.80
+1ch.4:32	2	Remnon,	5		0.80
+1ch.4:33	1	villages	2		0.80
+1ch.4:33	1	were	-		0.80
+1ch.4:33	1	round about	4		0.80
+1ch.4:33	2	as far as	8		0.80
+1ch.4:33	2	Baal:	9		0.80
+1ch.4:33	3	was	-		0.80
+1ch.4:34	1	the	-		0.80
+1ch.4:34	2	of	-		0.80
+1ch.4:35	1	Jeu	3	unsure	0.50
+1ch.4:35	1	the	-		0.80
+1ch.4:35	2	of	-		0.80
+1ch.4:35	3	the	-		0.80
+1ch.4:35	4	of	-		0.80
+1ch.4:35	5	the	-		0.80
+1ch.4:35	6	of	-		0.80
+1ch.4:36	1	and	-		0.80
+1ch.4:36	2	and	-		0.80
+1ch.4:36	3	and Banaias;	-		0.80
+1ch.4:37	1	and Zuza the	-		0.80
+1ch.4:37	2	of	-		0.80
+1ch.4:37	3	the	-		0.80
+1ch.4:37	4	of Alon, the son of	-		0.80
+1ch.4:37	5	the	-		0.80
+1ch.4:37	6	of	-		0.80
+1ch.4:37	7	the	-		0.80
+1ch.4:37	8	of	-		0.80
+1ch.4:38	1	went	2		0.80
+1ch.4:38	2	of	-		0.80
+1ch.4:38	3	they	-		0.80
+1ch.4:38	3	increased	15		0.80
+1ch.4:38	3	abundantly	16,17		0.80
+1ch.4:38	4	fathers'	-		0.80
+1ch.4:39	1	they went	1		0.80
+1ch.4:39	1	till they	-		0.80
+1ch.4:39	2	of	-		0.80
+1ch.4:39	3	to	-		0.80
+1ch.4:39	4	for	-		0.80
+1ch.4:39	5	cattle.	15		0.80
+1ch.4:40	1	they	-		0.80
+1ch.4:40	2	land	8		0.80
+1ch.4:40	2	before	10		0.80
+1ch.4:40	3	was	-		0.80
+1ch.4:40	3	wide,	9		0.80
+1ch.4:40	4	there was	-		0.80
+1ch.4:40	5	there were some	-		0.80
+1ch.4:40	6	of	-		0.80
+1ch.4:40	7	who	21		0.80
+1ch.4:41	1	who are	-		0.80
+1ch.4:41	2	by	4		0.80
+1ch.4:41	3	the	-		0.80
+1ch.4:41	4	of	-		0.80
+1ch.4:41	5	of	-		0.80
+1ch.4:41	6	people's	-		0.80
+1ch.4:41	7	they	-		0.80
+1ch.4:41	8	utterly destroyed	23		0.80
+1ch.4:41	9	they	-		0.80
+1ch.4:41	10	in	-		0.80
+1ch.4:41	11	place,	-		0.80
+1ch.4:41	12	there was	-		0.80
+1ch.4:41	13	cattle.	36		0.80
+1ch.4:42	1	some	-		0.80
+1ch.4:42	2	even	-		0.80
+1ch.4:42	3	of	-		0.80
+1ch.4:42	4	even five	-		0.80
+1ch.4:42	5	of	-		0.80
+1ch.4:42	6	were	-		0.80
+1ch.4:43	1	they	-		0.80
+1ch.4:43	2	remnant	5		0.80
+1ch.4:43	2	that were	4		0.80
+1ch.4:43	3	of	-		0.80
+1ch.4:1	ok	Esrom,	4		0.80
+1ch.4:2	ok	Laad:	16		0.80
+1ch.4:2	ok	generations	19		0.80
+1ch.4:2	ok	Arathites.	21		0.80
+1ch.4:3	ok	Aetam;	3		0.80
+1ch.4:3	ok	Jesman,	6		0.80
+1ch.4:4	ok	Osan:	7		0.80
+1ch.4:5	ok	wives,	7		0.80
+1ch.4:5	ok	Aoda	8		0.80
+1ch.4:6	ok	Ephal,	8		0.80
+1ch.4:6	ok	Aasther:	14		0.80
+1ch.4:6	ok	Aoda.	18		0.80
+1ch.4:7	ok	Thoada;	2		0.80
+1ch.4:7	ok	Sereth,	3		0.80
+1ch.4:7	ok	Esthanam.	7		0.80
+1ch.4:8	ok	Enob,	4		0.80
+1ch.4:8	ok	progeny	9		0.80
+1ch.4:8	ok	Jarin.	13		0.80
+1ch.4:9	ok	born	17		0.80
+1ch.4:10	ok	grieve	28		0.80
+1ch.4:12	ok	founder	9		0.80
+1ch.4:13	ok	Athath.	9		0.80
+1ch.4:16	ok	Aleel,	3		0.80
+1ch.4:16	ok	Zib,	4		0.80
+1ch.4:16	ok	Thiria,	8		0.80
+1ch.4:18	ok	Betthia	24		0.80
+1ch.4:19	ok	Garmi,	19		0.80
+1ch.4:20	ok	Amnon,	3		0.80
+1ch.4:21	ok	Lechab,	6		0.80
+1ch.4:21	ok	Laada	8		0.80
+1ch.4:21	ok	Marisa,	10		0.80
+1ch.4:22	ok	lived	9		0.80
+1ch.4:23	ok	lived	3		0.80
+1ch.4:23	ok	Ataim	5		0.80
+1ch.4:23	ok	lived	17		0.80
+1ch.4:24	ok	Jamin,	4		0.80
+1ch.4:24	ok	Jarib,	5		0.80
+1ch.4:27	ok	multiply	21		0.80
+1ch.4:28	ok	lived	1		0.80
+1ch.4:28	ok	Esersual,	9		0.80
+1ch.4:29	ok	Aesem,	2		0.80
+1ch.4:30	ok	Sikelag,	5		0.80
+1ch.4:36	ok	Jediel,	8		0.80
+1ch.4:38	ok	princes	5		0.80
+1ch.4:40	ok	abundant	3		0.80
+1ch.4:40	ok	children	19		0.80
+1ch.4:40	ok	lived	22		0.80
+1ch.4:41	ok	Ezekias	8		0.80
+1ch.4:41	ok	Minaeans	18		0.80
+1ch.4:41	ok	lived	30		0.80
+1ch.4:42	ok	Jesi,	22		0.80
+1ch.4:10	fix	that your	20		0.80
+1ch.4:10	fix	you would make	24		0.80
+1ch.4:17	fix	Maron,	13		0.80
+1ch.4:17	fix	Jesba	19		0.80
+1ch.4:22	fix	Joas,	5		0.80
+1ch.4:22	fix	Saraph,	7		0.80
+1ch.4:37	fix	son of Saphai,	-		0.80
+1ch.4:37	fix	son of Alon,	0,1		0.80
+1ch.4:37	fix	the son of Jedia,	2,3		0.80
+1ch.4:38	fix	families,	7,8		0.80
+1ch.4:38	fix	fathers' households.	12,13		0.80
+1ch.4:41	fix	in their place,	31,32		0.80
+1ch.4:41	fix	for their cattle.	35,36,37		0.80
+1ch.4:42	fix	five hundred	12		0.80
+1ch.4:27	fix	many	14		0.80
+1ch.4:27	fix	brethren had	9,12		0.80
+1ch.4:27	fix	neither	-		0.80
