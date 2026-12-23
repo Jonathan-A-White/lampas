@@ -114,7 +114,7 @@ ref	run	text	g	mark	confidence
 2ki.6:17	7	of	-		0.80
 2ki.6:17	8	there were	-		0.80
 2ki.6:17	9	of	-		0.80
-2ki.6:17	10	round about	-		0.80
+2ki.6:17	10	round about	30		0.80
 2ki.6:18	1	they	-		0.80
 2ki.6:18	2	down	-		0.80
 2ki.6:18	3	he	-		0.80

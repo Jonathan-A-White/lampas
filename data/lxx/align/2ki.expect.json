@@ -1,0 +1,121 @@
+{
+  "reasons": {
+    "added-2ki": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English (a clause Swete's shorter Greek does not have: 'So they returned and reported to the king' of 1:7, 'mount Carmel' of 4:24, 'the red earth' of 5:17; a name or subject the Greek leaves understood: 'Giezi', 'the king', 'Elisaie'; 'sold', 'two measures of barley' of 7:1), each read against its verse and Swete's Greek (mw-u2w5klk.349.173).",
+    "second-word-2ki": "It is the second or later word of an English phrase for one Greek word that the aligner already put on a neighbouring word ('began to reign', 'went forth', 'pour forth', 'one hundred', 'this woman', 'what is the matter'), a pair the model pass does not touch, so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.173)."
+  },
+  "chapters": {
+    "1": {
+      "gaps": 0,
+      "model": 6,
+      "leftovers": [
+        ["1:7:eliu", "added-2ki"],
+        ["1:7:king", "added-2ki"],
+        ["1:7:returned", "added-2ki"],
+        ["1:7:said", "added-2ki"],
+        ["1:7:said", "added-2ki"],
+        ["1:18:beginning", "added-2ki"]
+      ]
+    },
+    "3": {
+      "gaps": 0,
+      "model": 11,
+      "leftovers": [
+        ["3:1:began", "second-word-2ki"],
+        ["3:4:one", "second-word-2ki"],
+        ["3:4:one", "second-word-2ki"],
+        ["3:6:forth", "second-word-2ki"],
+        ["3:8:go", "second-word-2ki"],
+        ["3:13:mother", "added-2ki"],
+        ["3:13:prophets", "added-2ki"],
+        ["3:21:side", "added-2ki"],
+        ["3:21:three", "added-2ki"],
+        ["3:25:only", "added-2ki"],
+        ["3:27:designed", "added-2ki"]
+      ]
+    },
+    "4": {
+      "gaps": 0,
+      "model": 18,
+      "leftovers": [
+        ["4:2:house", "added-2ki"],
+        ["4:2:tell", "added-2ki"],
+        ["4:4:forth", "second-word-2ki"],
+        ["4:14:giezi", "added-2ki"],
+        ["4:16:next", "added-2ki"],
+        ["4:16:year", "added-2ki"],
+        ["4:19:father", "added-2ki"],
+        ["4:20:carried", "added-2ki"],
+        ["4:20:mother", "added-2ki"],
+        ["4:24:account", "added-2ki"],
+        ["4:24:carmel", "added-2ki"],
+        ["4:24:come", "added-2ki"],
+        ["4:24:go", "added-2ki"],
+        ["4:24:god", "added-2ki"],
+        ["4:24:man", "added-2ki"],
+        ["4:24:mount", "added-2ki"],
+        ["4:24:proceed", "added-2ki"],
+        ["4:43:one", "second-word-2ki"]
+      ]
+    },
+    "5": {
+      "gaps": 0,
+      "model": 22,
+      "leftovers": [
+        ["5:7:man", "added-2ki"],
+        ["5:7:man", "added-2ki"],
+        ["5:11:stand", "added-2ki"],
+        ["5:13:suppose", "added-2ki"],
+        ["5:16:one", "added-2ki"],
+        ["5:16:one", "added-2ki"],
+        ["5:17:earth", "added-2ki"],
+        ["5:17:give", "added-2ki"],
+        ["5:17:only", "second-word-2ki"],
+        ["5:17:reason", "'by reason of this thing.' ends Brenton's 5:17 but renders the opening of Swete's 5:18, τῷ ῥήματι τούτῳ, a Greek word run that stands in the Greek 5:18 and so outside this verse's word positions; no pairing in 5:17 can reach it (2 Samuel's like cases were moved with LXX2012_SPLITS, 2 Kings 5:17 is not split yet)."],
+        ["5:17:red", "added-2ki"],
+        ["5:17:thing", "'by reason of this thing.' ends Brenton's 5:17 but renders the opening of Swete's 5:18, τῷ ῥήματι τούτῳ, a Greek word run that stands in the Greek 5:18 and so outside this verse's word positions; no pairing in 5:17 can reach it (2 Samuel's like cases were moved with LXX2012_SPLITS, 2 Kings 5:17 is not split yet)."],
+        ["5:22:giezi", "added-2ki"],
+        ["5:23:silver", "added-2ki"],
+        ["5:23:talents", "added-2ki"],
+        ["5:23:two", "added-2ki"],
+        ["5:26:come", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
+        ["5:26:giezi", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
+        ["5:26:giezi", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
+        ["5:26:hither", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
+        ["5:26:said", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."],
+        ["5:26:servant", "Brenton's 5:26 opens with 'Whence come you, Giezi? ... Your servant has not been hither or there. And', the English of the end of Swete's 5:25 (Πόθεν Γιεζεί; ... Οὐ πεπόρευται ὁ δοῦλός σου ἔνθα καὶ ἔνθα), whose Greek words stand in the Greek 5:25 and so outside this verse's word positions (2 Kings 5:25 is not split with LXX2012_SPLITS yet)."]
+      ]
+    },
+    "6": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["6:3:go", "Brenton's 'Go. And' opening 6:3 is the last words of Swete's 6:2, καὶ εἶπεν Δεῦτε, which stand in the Greek 6:2 and so outside this verse's word positions (2 Kings 6:2 is not split with LXX2012_SPLITS yet)."],
+        ["6:13:man", "added-2ki"],
+        ["6:17:pray", "added-2ki"],
+        ["6:20:lord", "Swete's καὶ διήνοιξεν τοὺς ὀφθαλμοὺς αὐτῶν has no Κύριος: the Lord is the unnamed subject of διήνοιξεν, whose own 'opened' is paired, so this 'the Lord' is the name Brenton supplies, read against 6:20 and Swete's Greek."],
+        ["6:21:elisaie", "added-2ki"],
+        ["6:23:departed", "added-2ki"],
+        ["6:28:matter", "second-word-2ki"],
+        ["6:28:woman", "second-word-2ki"],
+        ["6:30:israel", "added-2ki"],
+        ["6:32:king", "added-2ki"]
+      ]
+    },
+    "7": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["7:1:barley", "added-2ki"],
+        ["7:1:measures", "added-2ki"],
+        ["7:1:shekel", "added-2ki"],
+        ["7:1:sold", "added-2ki"],
+        ["7:1:two", "added-2ki"],
+        ["7:4:only", "added-2ki"],
+        ["7:9:city", "added-2ki"],
+        ["7:9:one", "second-word-2ki"],
+        ["7:16:sold", "added-2ki"],
+        ["7:18:sold", "added-2ki"]
+      ]
+    }
+  }
+}

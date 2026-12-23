@@ -210,8 +210,7 @@ ref	run	text	g	mark	confidence
 2ki.5:20	7	what	22		0.80
 2ki.5:20	8	has	-		0.80
 2ki.5:20	9	as the	-		0.80
-2ki.5:20	10	will	26,27,28		0.80
-2ki.5:20	10	surely	-		0.80
+2ki.5:20	10	will surely	26,27,28		0.80
 2ki.5:20	11	somewhat	36		0.80
 2ki.5:20	11	of	34		0.80
 2ki.5:21	1	So	0		0.80
