@@ -74,9 +74,12 @@ async function start(hash: string): Promise<void> {
     return url;
   };
   URL.revokeObjectURL = () => undefined;
+  // The element's sound moves only when a step sets currentTime (mw-fi2wq9i.14): play()'s promise never settles, so the player never
+  // counts a word on with its own clock (src/audio/clipPlayer.ts) and stops it for real time gone by between two steps. coarseClock below
+  // is the element that does play in real time.
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (this: HTMLMediaElement) {
     played.push(this);
-    return Promise.resolve();
+    return new Promise<void>(() => undefined);
   });
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (this: HTMLMediaElement) {
     paused.push(this);
@@ -120,29 +123,37 @@ const panel = () => screen.getByRole('region', { name: 'Reading check' });
 let heardTo = -1;
 let shownAtPause = -1;
 let coarseTimer: ReturnType<typeof setTimeout> | undefined; // clock: the fake audio element's own tick clock (the element's timeupdate), not a wait of a step
-/** A phone's audio element (mw-5r3p30.139): the sound plays in real time, but currentTime moves only when a timeupdate comes, every `step`
+/** A phone's audio element (mw-5r3p30.139): the sound plays on, but currentTime moves only when a timeupdate comes, every `step`
  * seconds, the first `first` seconds in; 'playing' comes as the sound starts, with currentTime right at that moment, as the element has it.
- * pause() keeps where the sound was. */
+ * pause() keeps where the sound was. The phone's time (performance.now(), the player's own clock too) passes only as this element's timer
+ * fires, PACE_MS at a time, so a held-up host holds the sound up with it and cannot make the stop look late (mw-fi2wq9i.14). */
 function coarseClock(step: number, first: number): void {
+  const PACE_MS = 25;
+  let time = performance.now();
+  vi.spyOn(performance, 'now').mockImplementation(() => time);
   let position = () => 0;
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (this: HTMLMediaElement) {
     played.push(this);
     const from = this.currentTime;
-    const playedAt = performance.now();
-    position = () => from + (performance.now() - playedAt) / 1000;
+    const playedAt = time;
+    position = () => from + (time - playedAt) / 1000;
     setTimeout(() => { // clock: the fake element's 'playing' event, one turn after play(), as the real one comes
       this.currentTime = position();
       this.dispatchEvent(new Event('playing'));
     }, 0);
-    // the element shows the last tick of its own grid (first, first + step, ...), however late the timer ran on a loaded host
+    // the element shows the ticks of its own grid (first, first + step, ...) and nothing between them
     let tick = 0;
-    const update = () => {
-      this.currentTime = Math.min(position(), from + first + tick * step);
-      tick += 1;
-      this.dispatchEvent(new Event('timeupdate'));
-      coarseTimer = setTimeout(update, step * 1000); // clock: the fake element's next timeupdate, `step` seconds on
+    const pace = () => {
+      time += PACE_MS;
+      const due = first + tick * step;
+      if (position() >= from + due) {
+        this.currentTime = from + due;
+        tick += 1;
+        this.dispatchEvent(new Event('timeupdate'));
+      }
+      coarseTimer = setTimeout(pace, PACE_MS); // clock: the fake element's own time, PACE_MS on
     };
-    coarseTimer = setTimeout(update, first * 1000); // clock: the fake element's first timeupdate, `first` seconds in
+    coarseTimer = setTimeout(pace, PACE_MS); // clock: the fake element's own time starts as it plays
     return Promise.resolve();
   });
   vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (this: HTMLMediaElement) {
@@ -353,6 +364,11 @@ describeFeature(feature, ({ Scenario }) => {
     await waitFor(() => expect(meButton(word, text), `${text} beside ${word}`).not.toBeNull());
     await user.click(meButton(word, text) as HTMLElement);
   };
+  /** longer than the word: a loaded host takes this long between two steps (load over 300, mw-fi2wq9i.14) */
+  const phoneBusy = async (_: unknown, seconds: number) => {
+    // a real-time wait: nothing must happen in this window (the player must not pause the word while the steps are held up)
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000)); // clock: the held-up phone, the thing the step plays
+  };
   /** the audio element is paused, and the word's button reads Me again */
   const stoppedAgain = async (_: unknown, word: string) => {
     await waitFor(() => expect(meButton(word, 'Me')).not.toBeNull());
@@ -368,6 +384,7 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('Me plays only the clip of that word, from its start to its end', ({ Given, When, Then, And }) => {
     Given(timedGiven, timedStart);
     When('he taps {string} beside {string}', tapBeside);
+    And('the phone is busy for {number} second', phoneBusy);
     Then('the audio element plays the recording from {number} seconds', async (_, from: number) => {
       await waitFor(() => expect(played).toHaveLength(1));
       expect(played[0]).toBe(audio());
@@ -405,6 +422,7 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('Me can be stopped before the word ends', ({ Given, When, Then, And }) => {
     Given(timedGiven, timedStart);
     When('he taps {string} beside {string}', tapBeside);
+    And('the phone is busy for {number} second', phoneBusy);
     And('he taps {string} beside {string}', tapBeside);
     Then('the audio element is paused and the button beside {string} says {string}', (ctx, word: string) => stoppedAgain(ctx, word));
   });

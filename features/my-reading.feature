@@ -53,6 +53,7 @@ Feature: Play my reading back, and Developer mode
   Scenario: Me plays only the clip of that word, from its start to its end
     Given Lampas is opened on Romans 8 with a reading check he has just made, the mill timing "together" from 1.2 to 1.7 seconds and not "purpose"
     When he taps "Me" beside "together"
+    And the phone is busy for 1 second
     Then the audio element plays the recording from 1.2 seconds
     And the button beside "together" now says "Stop"
     When the recording reaches 1.7 seconds
@@ -67,6 +68,7 @@ Feature: Play my reading back, and Developer mode
   Scenario: Me can be stopped before the word ends
     Given Lampas is opened on Romans 8 with a reading check he has just made, the mill timing "together" from 1.2 to 1.7 seconds and not "purpose"
     When he taps "Me" beside "together"
+    And the phone is busy for 1 second
     And he taps "Stop" beside "together"
     Then the audio element is paused and the button beside "together" says "Me"
 
