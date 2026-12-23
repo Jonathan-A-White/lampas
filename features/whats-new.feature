@@ -21,6 +21,18 @@ Feature: Lampas says what's new
     Then there is no update banner
     And the waiting build takes over by itself
 
+  Scenario: A tap the old version would not let go of leaves plain words in the banner
+    Given he tapped the banner and the page opened again with the old version still holding the new one back
+    Then the banner says "Close the app and open it again to finish the update."
+    And the banner holds no button and no summary of what is new
+
+  Scenario: While the old version holds on, About says the same words where Update now stood
+    Given he tapped the banner and the page opened again with the old version still holding the new one back
+    When he opens About
+    And he taps "Check for updates"
+    Then "Close the app and open it again to finish the update." stands beside "Check for updates"
+    And there is no "Update now" button
+
   Scenario: After an update the sheet shows once
     Given the phone last saw an older version and the changelog lists lines since
     When Lampas opens

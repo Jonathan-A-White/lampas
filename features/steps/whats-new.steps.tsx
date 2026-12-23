@@ -33,6 +33,7 @@ describeFeature(feature, ({ Scenario, BeforeEachScenario, AfterEachScenario }) =
   BeforeEachScenario(() => {
     cleanup();
     window.localStorage.clear();
+    window.sessionStorage.clear();
     window.location.hash = '';
   });
   AfterEachScenario(() => {
@@ -54,6 +55,15 @@ describeFeature(feature, ({ Scenario, BeforeEachScenario, AfterEachScenario }) =
       { version: APP_SEMVER, hasNewsSince: hasNewsSince(() => fetchChangelog('/')) },
     ).stop;
     render(<UpdateBanner />);
+  }
+
+  const STUCK = 'Close the app and open it again to finish the update.';
+
+  /** The page that opens after a tap the old version blocked: the earlier page left the tap in the session storage (pwa-kit's key), the same version still runs and the new worker still waits. */
+  function openStuck() {
+    window.sessionStorage.setItem('pwa-kit:app-update:tapped', APP_SEMVER);
+    openWithWaiting();
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: { getRegistration: async () => ({ update: async () => undefined, waiting, installing: null, active: {} }) } });
   }
 
   const sheet = () => screen.queryByRole('dialog', { name: "What's new" });
@@ -103,6 +113,43 @@ describeFeature(feature, ({ Scenario, BeforeEachScenario, AfterEachScenario }) =
     });
     And('the waiting build takes over by itself', () => {
       expect(waiting!.postMessage).toHaveBeenCalledWith({ type: 'SKIP_WAITING' });
+    });
+  });
+
+  Scenario('A tap the old version would not let go of leaves plain words in the banner', ({ Given, Then, And }) => {
+    Given('he tapped the banner and the page opened again with the old version still holding the new one back', openStuck);
+    Then('the banner says "Close the app and open it again to finish the update."', () => {
+      const banner = document.querySelector('[data-update-banner]') as HTMLElement;
+      expect(banner).toHaveTextContent(STUCK);
+    });
+    And('the banner holds no button and no summary of what is new', async () => {
+      // the changelog is read after the banner draws: let it land, then look
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      });
+      const banner = document.querySelector('[data-update-banner]') as HTMLElement;
+      expect(within(banner).queryByRole('button')).toBeNull();
+      expect(banner.textContent).toBe(STUCK);
+    });
+  });
+
+  Scenario('While the old version holds on, About says the same words where Update now stood', ({ Given, When, Then, And }) => {
+    Given('he tapped the banner and the page opened again with the old version still holding the new one back', () => {
+      openStuck();
+      cleanup();
+    });
+    When('he opens About', () => {
+      render(<About />);
+    });
+    And('he taps "Check for updates"', async () => {
+      await user.click(screen.getByRole('button', { name: 'Check for updates' }));
+    });
+    Then('"Close the app and open it again to finish the update." stands beside "Check for updates"', async () => {
+      const words = await screen.findByText(STUCK);
+      expect(words.closest('.bk-whats-new__check')).toContainElement(screen.getByRole('button', { name: 'Check for updates' }));
+    });
+    And('there is no "Update now" button', () => {
+      expect(screen.queryByRole('button', { name: 'Update now' })).toBeNull();
     });
   });
 
