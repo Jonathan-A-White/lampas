@@ -2,7 +2,7 @@
 // noun in -ις (2Ch.28:26#8 πράξεις), the Levites' accusative Λευείας (2Ch.29:25#4), the contracted participle of συνίημι (2Ch.30:22#11 συνιόντων), the psalmist Ἀσάφ (2Ch.29:30#18 Ἀσὰφ) and the two words ἀριήλ
 // (the name, 1Ch.11:22#17; the altar hearth, Eze.43:15#3). Never the network: a fake TBESG slice and completeReadings, as tests/unit/lxx-listing-misses.test.ts. Each candidate list is the real one of the listing before the fix.
 import { describe, expect, it } from 'vitest';
-import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
+import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, deriveBook, train, type DeriveInput, type PendingWord, type WordCandidate } from '../../scripts/lxx/derive';
 import { completeReadings, nameAmongGuesses, type CompleteContext } from '../../scripts/lxx/complete';
 import { readTbesg } from '../../scripts/lxx/tbesg';
 import { morpheusKey, type MorpheusCache } from '../../scripts/lxx/morpheus';
@@ -632,5 +632,86 @@ describe('a capital in -ς that only a particle reads is listed as a name (mw-u2
     expect(nameAmongGuesses(particles('ὡς', 'PREP'), 'Ὢς', false, true, [NOTE_NOT_IN_NT], true)).toEqual([]);
     expect(nameAmongGuesses(particles('ὡς', 'PREP'), 'Ὡς', false, false, [NOTE_NOT_IN_NT], true)).toEqual([]);
     expect(nameAmongGuesses(particles('ὡς', 'PREP', 'V-PAI-3S'), 'Ὢς', false, false, [NOTE_NOT_IN_NT], true)).toEqual([]);
+  });
+});
+
+// Story mw-u2w5klk.949, slice 1 of the fold of .728 and .815. .815: a capitalised form no lexicon has, one letter from the spelling of a name that does not decline, is also offered that name (before, only γ for λ was read).
+// .728: χειμάρρους is also the nominative singular of χείμαρρος (ὁ χειμάρρους οὗτος, 2Ki.3:17#14), which had the accusative plural alone.
+describe('a name one letter from the form is offered beside what the form itself reads (mw-u2w5klk.815)', () => {
+  const names = {
+    spelling: new Map([
+      ['ισραηλ', [{ lemma: nfc('Ἰσραήλ'), genders: ['M'] }]],
+      ['σαλα', [{ lemma: nfc('Σαλά'), genders: ['M'] }]],
+      ['βαλακ', [{ lemma: nfc('Βαλάκ'), genders: ['M'] }]],
+    ]),
+    lemma: new Map(),
+  };
+  const midClause: CompleteContext = { capital: () => true, lowerCase: () => false };
+  const listedNamed = (form: string, candidates: WordCandidate[], context: CompleteContext = midClause): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: candidates.length ? [NOTE_NOT_IN_NT] : [NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), undefined, { ...parser, names }, context)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const own = (lemma: string, morph: string): WordCandidate => cand(lemma, morph, 0, 'a name no lexicon has', { source: 'form' });
+
+  it('lists Ἰσραήλ in every case of its gender after the form\'s own readings for Ἰσραὴδ (its last letter swapped)', () => {
+    const got = listedNamed('Ἰσραὴδ', [own('Ἰσραήδ', 'N-NSM'), own('Ἰσραήδ', 'N-GSM')]);
+    expect(got.slice(0, 2)).toEqual(['Ἰσραήδ N-NSM', 'Ἰσραήδ N-GSM'].map(nfc));
+    has(got, 'Ἰσραήλ N-NSM', 'Ἰσραήλ N-GSM', 'Ἰσραήλ N-DSM', 'Ἰσραήλ N-ASM', 'Ἰσραήλ N-VSM');
+    expect(got.some((r) => r.startsWith(nfc('Σαλά')))).toBe(false);
+  });
+
+  it('reads a letter dropped or added too (Ἰσραὴ, Ἰσραὴλδ), and none two letters from a name', () => {
+    has(listedNamed('Ἰσραὴ', [own('Ἰσραή', 'N-NSM')]), 'Ἰσραήλ N-NSM');
+    has(listedNamed('Ἰσραὴλδ', [own('Ἰσραήλδ', 'N-NSM')]), 'Ἰσραήλ N-NSM');
+    expect(listedNamed('Ἰσρεὴδ', [own('Ἰσρεήδ', 'N-NSM')]).every((r) => r.startsWith(nfc('Ἰσρεήδ')))).toBe(true);
+  });
+
+  it('gives a capital with no candidate the form itself as well as the names near it (Βάλα, Gen.46:21#4: Σαλά, Βαλάκ)', () => {
+    const got = listedNamed('Βάλα', [], { capital: () => false, opening: () => true, lowerCase: () => false });
+    has(got, 'Βάλα N-NSM', 'Βάλα N-GSM', 'Σαλά N-NSM', 'Βαλάκ N-NSM');
+    expect(got[0]).toMatch(new RegExp(`^${nfc('Βάλα')} `));
+  });
+
+  it('lists no name near a word a lexicon reads, a spelling of a name itself, or a word in lower case', () => {
+    // (the New Testament's own reading: no rule behind it)
+    const read = { ...cand('λόγος', 'N-NSM', 9, ''), via: [] };
+    expect(listedNamed('Ἰσραὴδ', [read]).some((r) => r.startsWith(nfc('Ἰσραήλ')))).toBe(false);
+    expect(listedNamed('Σαλά', [own('Σαλά', 'N-NSM')]).some((r) => r.startsWith(nfc('Βαλάκ')) || r.startsWith(nfc('Ἰσραήλ')))).toBe(false);
+    expect(listedNamed('ἰσραὴδ', [], { capital: () => false }).some((r) => r.startsWith(nfc('Ἰσραήλ')))).toBe(false);
+  });
+});
+
+describe('χειμάρρους is also the nominative of χείμαρρος (mw-u2w5klk.728, 2Ki.3:17#14)', () => {
+  const streams = { lexicon: readTbesg([row(0, 'χείμαρρος', 'N-M'), row(1, 'πυρρός', 'A')].join('\n')), ntPos };
+  const listedStream = (form: string, candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'x#1', candidates, notes: [NOTE_NOT_IN_NT] };
+    return completeReadings([word], () => nfc(form), undefined, streams, {})[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+
+  it('lists χείμαρρος N-NSM beside the accusative plural', () => {
+    has(listedStream('χειμάρρους', [cand('χείμαρρος', 'N-APM', 102, 'rule: x')]), 'χείμαρρος N-APM', 'χείμαρρος N-NSM');
+  });
+
+  it('lists no nominative for another form, or for a word the lexicon has no masculine noun in -ρρος for', () => {
+    expect(listedStream('χειμάρρου', [cand('χείμαρρος', 'N-GSM', 5, 'rule: x')])).not.toContain(nfc('χείμαρρος N-NSM'));
+    expect(listedStream('πυρρούς', [cand('πυρρός', 'A-APM', 5, 'rule: x')]).some((r) => / N-NSM$/.test(r))).toBe(false);
+  });
+});
+
+describe('the listing of a derived book offers the near name (mw-u2w5klk.815)', () => {
+  const tagntRow = (ref: string, form: string, morph: string, lemma: string): string => `${ref}=NKO\t${form} (x)\tgloss\tG2474=${morph}\t${lemma}=gloss\tNA28+`;
+  const input: DeriveInput = {
+    versification: '1\tEze.37:19',
+    words: ['καὶ', 'ὁ', 'οἶκος', 'Ἰσραὴδ'].map((w, i) => `${i + 1}\t${w}`).join('\n'),
+    tagnt: [[tagntRow('Mat.2.6#9', 'Ἰσραήλ', 'N-GSM-P', 'Ἰσραήλ'), tagntRow('Mat.2.20#9', 'Ἰσραήλ', 'N-ASM-P', 'Ἰσραήλ'), tagntRow('Luk.1.16#9', 'Ἰσραήλ', 'N-NSM-P', 'Ἰσραήλ')].join('\n')],
+    tbesg: 'G2474\tG2474 =\tG2474\tἸσραήλ\tIsrael\tN:N-M-P\tIsrael\t <b>Ἰσραήλ</b>, ὁ, indecl.',
+  };
+
+  it('lists Ἰσραήλ beside the form\'s own lemma for Ἰσραὴδ', () => {
+    const got = deriveBook(input, 'eze', undefined, train(input));
+    const word = got.pending.find((w) => w.ref === 'Eze.37:19#4')!;
+    const listing = word.candidates.map((c) => `${c.lemma} ${c.morph}`);
+    expect(listing).toContain(nfc('Ἰσραήδ N-NSM'));
+    expect(listing).toContain(nfc('Ἰσραήλ N-NSM'));
   });
 });
