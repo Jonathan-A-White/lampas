@@ -1,6 +1,6 @@
 // src/history/recorder.ts — History's recorder (mw-fi2wq9i.2): it follows the address and writes the stops of src/history/journey.ts to repositories/stops.ts. It decides by place and means, never by
 // whether the browser pushed or replaced: the chapter beside the one he was on is a page turned (another visit), any other chapter a jump (a new stop). Each Reader entry is given its stop's id
-// (route.ts keepEntryStop), so the phone's own Back and Forward move 'here' and add nothing; an entry with no id reached so is a new stop of means 'back'. The time he stays is counted while the app
+// (in history.state.historyStop), so the phone's own Back and Forward move 'here' and add nothing; an entry with no id reached so is a new stop of means 'back'. The time he stays is counted while the app
 // is visible. A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
 // The ways in that change no address, read-aloud and the means of a jump are not followed yet.
 import { loadChapter, type Chapter } from '../data/chapter';
@@ -11,7 +11,7 @@ import { passagesOf } from '../data/passage';
 import { getOpenChapter } from '../data/readerChapter';
 import { keepStops, listStops } from '../data/repositories/stops';
 import { linkOf } from '../nav/links';
-import { entryStop, keepEntryStop, readerOf, routeOf, watchAddress } from '../nav/route';
+import { readerOf, routeOf, watchAddress } from '../nav/route';
 import { setVisibleInterval } from '../ui/visibleInterval';
 import { changedStops, emptyJourney, headed, jump, land, resume, stay, turn, type Journey, type Means } from './journey';
 
@@ -64,6 +64,18 @@ const same = (a: HistoryPlace | undefined, b: HistoryPlace): boolean => a?.book 
 function isBeside(from: HistoryPlace, to: HistoryPlace): boolean {
   const { previous, next } = neighbours(from.book, from.chapter);
   return [previous, next].some((n) => n !== null && same(n, to));
+}
+
+/** The stop the entry he is on carries, or undefined for an entry with none. */
+function entryStop(): string | undefined {
+  const stop = (window.history.state as { historyStop?: unknown } | null)?.historyStop;
+  return typeof stop === 'string' ? stop : undefined;
+}
+
+/** Gives the entry he is on its stop, keeping the rest of its state and its address: the phone's Back to it then finds which stop it was. */
+function keepEntryStop(stop: string): void {
+  if (entryStop() === stop) return;
+  window.history.replaceState({ ...(window.history.state as object | null), historyStop: stop }, '', window.location.href);
 }
 
 /** The pericope heading of a place: the one over its verse, or the chapter's first; undefined where there is none. */

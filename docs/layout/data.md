@@ -12,7 +12,7 @@ src/history/journey.ts # the rules of History, pure and generic in its place typ
 #   back, forward, behind, onward, tap, firstOfSitting, endOfBranch, resume (a tab opening on the kept stops), within (a window of time), changedStops (what to write); 'here' and the sitting are the tab's
 #   (Journey.here/first/seen), 30 minutes away (AWAY_MS) ends a sitting, never the trail ('here' stays). The caller gives ids and times. Design: the vault's plans/lampas-history-2026-12-23/design.md
 src/history/recorder.ts # History's recorder (mw-fi2wq9i.2, started by App): follows the address (watchAddress) and writes stops. By place: the chapter beside the last is a page turned, any other a jump; each
-#   Reader entry carries its stop in history.state.historyStop (route.ts entryStop / keepEntryStop), so the phone's Back moves 'here'; the stay counts while the app is visible; a write waits for the chapter's
+#   Reader entry carries its stop in history.state.historyStop (the address unchanged), so the phone's Back moves 'here'; the stay counts while the app is visible; a write waits for the chapter's
 #   paint. Not yet: ways in that change no address, read-aloud, a jump's means. tests: history-recorder (unit, e2e), features/history.feature
 src/data/books.ts    # the 27 books (code, name) in canonical order (the canon's 'grc' books), bookOf, titleOf; tests/unit/books.test.ts holds it equal to public/data/index.json's 27
 src/data/canon.ts    # CANON: the 66 books Genesis to Revelation (code, name, chapters, lang 'grc'|'hbo', Logos abbreviation); tests/unit/books.test.ts holds it equal to public/data/index.json
