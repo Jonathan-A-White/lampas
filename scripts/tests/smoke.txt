@@ -1,0 +1,12 @@
+# The smoke run (npm run test:reached, docs/test-reached.md): these run first, before every landing, whatever changed. Under 2 minutes in all at 4 workers.
+# A path a line, and after # why it is here. A test a night finds red joins at the end: its path, then # the date and what it caught.
+tests/unit/main-first-paint.test.ts  # the app starts and draws
+features/steps/fresh-install.steps.tsx  # a new install starts empty, a used one keeps its rows
+features/steps/reader.steps.tsx  # a chapter opens in English and in Greek, a word opens its sheet
+features/steps/tutor.steps.tsx  # the tutor is asked about a verse and answers
+features/steps/data.steps.ts  # the data index is whole: every book and chapter it names is there
+tests/unit/books.test.ts  # the 66 books and their chapter counts
+tests/unit/bible-talk-grind.test.ts  # the tutor's instructions fit their size and schema; red in 13 landings
+tests/unit/claude-md.test.ts  # CLAUDE.md is in its size and names every page of docs/
+tests/unit/lesson-doc-links.test.ts  # reads the docs/ pages the lessons link to, by paths the rule cannot see
+tests/unit/test-reached.test.ts  # the rule that picks the rest, and these lists

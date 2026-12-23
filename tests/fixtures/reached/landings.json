@@ -1,0 +1,787 @@
+[
+ {
+  "batch": 562,
+  "base": "2af4728768f20e3405335e1722ae08d478af4bbb",
+  "tip": "532d627b60c5b212c3676feb3c0718dc15b84103",
+  "failed": [
+   "tests/unit/lxx-unpaired.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 567,
+  "base": "e4f8e2470d4940d3838c71cac4f3a1a22f97f4c9",
+  "tip": "4771e278ff111c5f927ea095370eee14c8c47f30",
+  "failed": [
+   "features/steps/sermons.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 571,
+  "base": "c1c2ff6839aa16cda431fb5db2912865f1628a6a",
+  "tip": "66b74eb5843bc976ff13755c51b815d08a0b4c18",
+  "failed": [
+   "features/steps/immersive-reader.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 572,
+  "base": "c1c2ff6839aa16cda431fb5db2912865f1628a6a",
+  "tip": "25f54202657a7b09b6f0c61ca084155c3b7725ef",
+  "failed": [
+   "features/steps/sermons.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 575,
+  "base": "4eee9990717972c55a8eeeaa87e5c52ca225d3c3",
+  "tip": "835f10b8b8b916c872bde7f448e2f78c5ec5644a",
+  "failed": [
+   "features/steps/sermons.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 578,
+  "base": "dafc4a80bd98838eda1b5a05b0a0f3d0710aca22",
+  "tip": "a71d4a882dd5be7980676f215f2fb8c6a2758981",
+  "failed": [
+   "features/steps/themes.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 582,
+  "base": "bdf02a3fd32b99ba99d79f0a9876ca162461da34",
+  "tip": "8ce106f47613d692d32c5a1968074125315af839",
+  "failed": [
+   "tests/unit/lxx-align-low-confidence.test.ts",
+   "tests/unit/lxx-unpaired.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 585,
+  "base": "2166703a445922d3ed509bed57e1632379b43e18",
+  "tip": "5512d4c99ac4ba852cc4cb917b1aa8156cd88a27",
+  "failed": [
+   "tests/unit/lxx-unpaired.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 588,
+  "base": "ae0a2971db009e999a6b16bb6d18a9d5cdf149e7",
+  "tip": "4660eb5b52ba8a4950713c245e782fe795c9b01b",
+  "failed": [
+   "features/steps/study-this.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 597,
+  "base": "fcbc8c3e6c1bd1cc2137dd9ce7597f87ea06864b",
+  "tip": "704d587ffe876cf7789cf5bc05ebd4f66c8d6fc1",
+  "failed": [
+   "tests/unit/bible-talk-grind.test.ts",
+   "tests/unit/lxx-align-choose.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 598,
+  "base": "fcbc8c3e6c1bd1cc2137dd9ce7597f87ea06864b",
+  "tip": "8335a1532a7017bf9a53ef7f113651d579021941",
+  "failed": [
+   "tests/unit/lxx-align-choose.test.ts",
+   "tests/unit/lxx-align-low-confidence.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 604,
+  "base": "e2081f09208d7b33bed02ffbf56e641c1fd30e83",
+  "tip": "a39f98f0426401ca8745b8c599d7fb0c4a3f668c",
+  "failed": [
+   "tests/unit/bible-talk-grind.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 605,
+  "base": "e2081f09208d7b33bed02ffbf56e641c1fd30e83",
+  "tip": "04205ef97d9a28a60439e4dfdf0f581848152300",
+  "failed": [
+   "features/steps/study-this.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 606,
+  "base": "e2081f09208d7b33bed02ffbf56e641c1fd30e83",
+  "tip": "c273b485d12014fcad0da70ad40bfe3d091bf9ad",
+  "failed": [
+   "features/steps/study-this.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 609,
+  "base": "5e4ef796c6ff577d4e4b382681a272e71c16c4a7",
+  "tip": "e1c10633752308d41f1390bfdd6e3f1cacd0bf3c",
+  "failed": [
+   "tests/unit/bible-talk-grind.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 618,
+  "base": "ce273ba1c8e2148aa287b4e499501f9d9e06ea1f",
+  "tip": "aea7a7b9c6305f7f3fe478e88160b8d955e72fa6",
+  "failed": [
+   "tests/unit/lxx-align-low-confidence.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 619,
+  "base": "ce273ba1c8e2148aa287b4e499501f9d9e06ea1f",
+  "tip": "e1c80aaf3ad00a55e83b007f3da4515a47ab328b",
+  "failed": [
+   "tests/unit/lxx-align-low-confidence.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 624,
+  "base": "f0e3849c01c1c14b2f42df9c3e223ecf98c96e1e",
+  "tip": "8e4c8695fe77f24635dbabe8f011d752f69ba5ab",
+  "failed": [
+   "tests/unit/today-morning-rephil.test.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 626,
+  "base": "f612780ba0263f9be9c38d73f1efbd01e63411ef",
+  "tip": "3d37aa7c79cb1a7dbad9aa36666a4ddca5185c8c",
+  "failed": [
+   "tests/unit/today-morning-rephil.test.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 630,
+  "base": "5d7f17fb384a73f9b8a775a7d76d383b77112e83",
+  "tip": "c45ca4ab25c03890460caecbb0a27d0922bd34ca",
+  "failed": [
+   "tests/unit/lxx-align-choose.test.ts",
+   "tests/unit/lxx-unpaired.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 632,
+  "base": "c05e5a7e1051f892d9bb2234061f05446c7b30ac",
+  "tip": "e4a5ca0b9a0e5679604ac2fa0d37d95907271264",
+  "failed": [
+   "tests/unit/lxx-align-choose.test.ts",
+   "tests/unit/lxx-unpaired.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 642,
+  "base": "1de7dd6d084722d349568e44afcc4f5e8d1a26d3",
+  "tip": "1204297594e88fddf7b0c4afb154b133647b9282",
+  "failed": [
+   "features/steps/sermons-online.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 648,
+  "base": "6d2905ef2bf9f86a950f98e53cd2f4a5ef4e0187",
+  "tip": "3993dfde1e00f802a6c160a7d8840c9bad79b2c7",
+  "failed": [
+   "tests/unit/hands-free-switch.test.tsx"
+  ],
+  "out_of_reach": [
+   "tests/unit/hands-free-switch.test.tsx"
+  ]
+ },
+ {
+  "batch": 649,
+  "base": "3344b78883de957155a6573b7bc2f8e72f5326a7",
+  "tip": "07d158fe7911f79ccf309589ea070cdfea8690c6",
+  "failed": [
+   "tests/unit/lxx-align-choose.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 659,
+  "base": "d23091768a81e058517f668e4fe16baba033f1b1",
+  "tip": "98017043068703f084794bd2118f3a97f8a9cea0",
+  "failed": [
+   "features/steps/reading-plan.steps.tsx",
+   "features/steps/sermons-online.steps.tsx"
+  ],
+  "out_of_reach": [
+   "features/steps/reading-plan.steps.tsx",
+   "features/steps/sermons-online.steps.tsx"
+  ]
+ },
+ {
+  "batch": 663,
+  "base": "719043a22391b9c2f44e49030389e97a4b8aa99e",
+  "tip": "891f7499ad81c41ca79eaffb3145d40ba50b5168",
+  "failed": [
+   "features/steps/reading-plan.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 673,
+  "base": "34931758d5c71e7ece06699f5d111bb7a7dddb2a",
+  "tip": "30cf8b18911bcc14607db0d4a5f8326c640c03b7",
+  "failed": [
+   "tests/unit/bible-voice.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 685,
+  "base": "3025a7901fb909af3cc9d53c8562f6f06f7eee13",
+  "tip": "3bb375cce99b2df807e757204972ebc16c331860",
+  "failed": [
+   "tests/unit/hands-free-car-mic.test.tsx"
+  ],
+  "out_of_reach": [
+   "tests/unit/hands-free-car-mic.test.tsx"
+  ]
+ },
+ {
+  "batch": 687,
+  "base": "19238b09f72ca29f9daeb0ed666a3597a3070e79",
+  "tip": "cc4b1d041972a01dfd918349fae3fafb969bdb6d",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 698,
+  "base": "e1ac9405d9296926930572295d6218fb9951b0f4",
+  "tip": "c657f00c63a27de6e2bf31c21d6b1df7980bf39c",
+  "failed": [
+   "features/steps/reading-plan.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 699,
+  "base": "e1ac9405d9296926930572295d6218fb9951b0f4",
+  "tip": "2537d56ee1f700b66c3544c7a683b64e39144321",
+  "failed": [
+   "features/steps/welcome.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 704,
+  "base": "8be2cbc8e5498a7ccd60b41d7c4393071ebf115a",
+  "tip": "84b2ca56b194e415a663d36e54babad41ef28982",
+  "failed": [
+   "tests/unit/lxx-pairing-status.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 709,
+  "base": "02fc82118445247155b155bd0973299956081fe4",
+  "tip": "310c8d965cf95d5068d8a3a489453f1e0fe7dd93",
+  "failed": [
+   "tests/unit/lxx-pairing-status.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 710,
+  "base": "02fc82118445247155b155bd0973299956081fe4",
+  "tip": "cdf97837abdf6ea11f054093306b26e5e5f5c0ad",
+  "failed": [
+   "features/steps/reading-plan.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 715,
+  "base": "f33682438f2390c308f0bb7896148529100b28e7",
+  "tip": "a690b52aed53228b9b8eb10c6c820afedde55eca",
+  "failed": [
+   "tests/unit/lxx-pairing-status.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 724,
+  "base": "82e3200c64a9ba4c63638c9327edc4694422e361",
+  "tip": "9d17a8e2987d020a477df785aa247903c3e3c116",
+  "failed": [
+   "features/steps/study-this.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 727,
+  "base": "8ed13871dce77bc6215ce07ded037ec1992b9821",
+  "tip": "8e0dad2dc892b08c2609990dee052bba47a71b59",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts",
+   "tests/unit/sermon-reader-row.test.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 729,
+  "base": "256f7c60aa832061ac9e8a81572b0eeb5d6e5f1b",
+  "tip": "db310d65b45ccc1386a68dbd159eda0a748da649",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts",
+   "tests/unit/sheet-entries-wait.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 730,
+  "base": "256f7c60aa832061ac9e8a81572b0eeb5d6e5f1b",
+  "tip": "c49df118bd5cc73c109026c541c482126aebf022",
+  "failed": [
+   "tests/unit/sheet-entries-wait.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 733,
+  "base": "73b8d51be2fe3c4ca5435d5cae281c17c1409529",
+  "tip": "bbfd3eb6421a924e073c933912f94bfb5b9cd8d8",
+  "failed": [
+   "features/steps/welcome.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 734,
+  "base": "73b8d51be2fe3c4ca5435d5cae281c17c1409529",
+  "tip": "bdc4ec124158960c47cce168fa9af19d92ccdcae",
+  "failed": [
+   "features/steps/study-this.steps.tsx"
+  ],
+  "out_of_reach": [
+   "features/steps/study-this.steps.tsx"
+  ]
+ },
+ {
+  "batch": 736,
+  "base": "3cbe1bab80a6e6babe12e8a0fe81467d00dd3c47",
+  "tip": "592041eb53863493debf79d7413c5d95494d39b9",
+  "failed": [
+   "tests/unit/bible-talk-grind.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 766,
+  "base": "bd246579738e8a87cd872972fc329111ea186892",
+  "tip": "6f85b04bcd6aed8ebc7351b901a85393449bb7ec",
+  "failed": [
+   "features/steps/variants-reader.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 767,
+  "base": "76ccad7d1f384e24564e140a74577f882033f7e5",
+  "tip": "75fcf61daef735ce3901afafc415030f4aeef981",
+  "failed": [
+   "features/steps/languages.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 768,
+  "base": "76ccad7d1f384e24564e140a74577f882033f7e5",
+  "tip": "95dab168b87a3fce5e2a335c4025e946dd2cb20b",
+  "failed": [
+   "features/steps/weave.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 771,
+  "base": "97a19fdf090dc14f681e56789450f8cc8d892f2b",
+  "tip": "ca335f91d19f1d3bd9d563fc0ed356a7986c73b2",
+  "failed": [
+   "tests/unit/settings-rows.test.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 774,
+  "base": "8c202167c65df8d31ce064dc6035805715526e41",
+  "tip": "7734a879d924b958118399cd8ab4029e327f5d77",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 776,
+  "base": "7a0b073be46e640bd41997f6fa13e7eaa5cd5c34",
+  "tip": "8f504a3ac84feeaa015b54b2fa1001d6a0c834be",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 782,
+  "base": "76310138165fcd3c96fbaf329164c0154f3f8d80",
+  "tip": "6c5cd45d36886bc3ec0fb2f7b4c501199dd396e9",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 783,
+  "base": "bd3427c831ef187ad5a4a3ca81fff6edca19bf7c",
+  "tip": "af150e2b8a69b9c24e7f273c451a4602a716e99e",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 785,
+  "base": "a7a5b34809b9c8fd74fe79e52dcf1b239583fc81",
+  "tip": "c8449e3cd9ec146d97914d7d36f659cfd3e35acc",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 787,
+  "base": "20d12d6fb8a9c7935d0f1f4edbade161d3456613",
+  "tip": "cc7190166737f7d848d0653a26d1a9088899ca95",
+  "failed": [
+   "features/steps/drill.steps.tsx",
+   "tests/unit/turn-pages-kept.test.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 820,
+  "base": "a9d1bf33a37f35b57b3296ada1f84b50272c2383",
+  "tip": "e5457affee35dc8af470196ff3d81b88bcaaeafa",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 822,
+  "base": "070d2738ec84d2b18f811920b87a086d05677d93",
+  "tip": "2d669058188b1b6d3d794eee70a1aa109f8b20bb",
+  "failed": [
+   "tests/unit/bible-talk-grind.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 833,
+  "base": "6091c1773e58f65f8f8c0df7f4f6515b77fe03dd",
+  "tip": "4bee2c83516687a80633824265df660e88f09340",
+  "failed": [
+   "features/steps/weave.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 866,
+  "base": "f7ea716728c348e9e659d87c87b793feddae89da",
+  "tip": "1af6f263bc43af7d2b82d65a0e2676d946bf09da",
+  "failed": [
+   "tests/unit/lxx-tvtms-last-verse-audit.test.ts"
+  ],
+  "out_of_reach": [
+   "tests/unit/lxx-tvtms-last-verse-audit.test.ts"
+  ]
+ },
+ {
+  "batch": 867,
+  "base": "f8ad611a3d84c07c8f1b685f2aed4244ed97fdaf",
+  "tip": "303f617848b1293d451e49a3abf0b0bbd5545110",
+  "failed": [
+   "tests/unit/lxx-recheck-unused.test.ts",
+   "tests/unit/lxx-rechoose.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 876,
+  "base": "8572ef90803ce600455307c7dfe39a1cb4532cec",
+  "tip": "fc1ac9fd65bc04a3e033bc81f82e7f7b4e625c1e",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 890,
+  "base": "b7ed9cd8d4a7fc957e73c63cd99c9bd79c4acdf1",
+  "tip": "19894a6d457e4f1737ee4ec8f29b7c8d97b9605d",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 909,
+  "base": "b4c2cbd74bbe3d656eefeb8952a6996529283956",
+  "tip": "016d2a169509c08a40930c2cc191541ad9a64119",
+  "failed": [
+   "features/steps/study-this.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 912,
+  "base": "be56f0dbcb31bc9b235946fd39ff0b2a1a880d45",
+  "tip": "9fa8ba80e3e793dbcce616caa077e03ecd7dbaac",
+  "failed": [
+   "tests/unit/lxx-tvtms-last-verse-audit.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 930,
+  "base": "27023b2f3111eb74c22874bea48ecbe820cdd856",
+  "tip": "51e902770f32ea43b2f17d9d7f97e96f03746e34",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 933,
+  "base": "6192aaf57044e7d70e9522a3b131b6bd1c6d6d73",
+  "tip": "34422a6a9e0feaee0e5f6a35eded1cf1af410557",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 935,
+  "base": "dd3f4e418975b12aa8bf4cb0df2c3562a32ca3c0",
+  "tip": "eeb2929b755c27f3759869b1e15ac6d08ac7d4b1",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 939,
+  "base": "748525ba4d3b2c566a45508dfe0744053cea1953",
+  "tip": "19942d6484ba9fef7b479b9d177d8b5eefdf7ac2",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 940,
+  "base": "973d529f8b68dd474c36205a2cb9c8d6e2cf19be",
+  "tip": "678288458bb0b6ee18a0c78bf79030f5a419adc1",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 941,
+  "base": "3740b1175ca126202e322cbbab79204568bf2a82",
+  "tip": "1f05ebdb6e8fd868559c4b95c7a6bfa321344b29",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 942,
+  "base": "c1d025203ce3a70b029b101a8269b8bf39e5c4ab",
+  "tip": "1b950d63bdbb8078caa2b071a93b283e5d637c23",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 943,
+  "base": "7f7b0e60d939da832b6570a7f93f394b19ff727a",
+  "tip": "c075538c049458f2fb4b42ba8f78ab75a9599976",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 945,
+  "base": "978ea361ed50be163d71121c211768d655bb4c12",
+  "tip": "b38555e34991348f7332df354e7ae72b1619ec0a",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 951,
+  "base": "125915833a5f970456317025a5032a9fa8e1cff2",
+  "tip": "04c17b8aab279ecd3a97546a36fb50a2130bdb38",
+  "failed": [
+   "tests/unit/lxx-recheck-unused.test.ts",
+   "tests/unit/lxx-rechoose.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 954,
+  "base": "5fc568c7de9374928d81d149e2dd855ff31fcd44",
+  "tip": "1d5bc3107b3021152108eb3a7c4c8be12f880be8",
+  "failed": [
+   "tests/unit/lxx-recheck-unused.test.ts",
+   "tests/unit/lxx-rechoose.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 956,
+  "base": "0819d6359f4c3814c68f3fc33b9cd49015788b80",
+  "tip": "c1e4ff1f195c7acededf2edb98fc45ea84b7c2a9",
+  "failed": [
+   "features/steps/maps.steps.tsx"
+  ],
+  "out_of_reach": [
+   "features/steps/maps.steps.tsx"
+  ]
+ },
+ {
+  "batch": 959,
+  "base": "e74e51a1acada6a8d02665e5d6a50e54121ae738",
+  "tip": "4f7bf07397d7dff44d676e579a18e41de5bf1484",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 984,
+  "base": "61650b0da450aacc3e348d1f18d951454f03ceba",
+  "tip": "752bde632acb7973f581039479a7719c4d31e4d4",
+  "failed": [
+   "tests/unit/lxx-rechoose.test.ts",
+   "tests/unit/tools-settled-query.test.tsx"
+  ],
+  "out_of_reach": [
+   "tests/unit/tools-settled-query.test.tsx"
+  ]
+ },
+ {
+  "batch": 991,
+  "base": "007d09ab53058d0b50df07f302aa3bd77ee7e6e8",
+  "tip": "d4bb0f0b7607f77308d569fe3ff449d052d6e367",
+  "failed": [
+   "tests/unit/lxx-align-choose-gen.test.ts"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 1004,
+  "base": "4d740df00d97b1942a8d497544fee3cda1751460",
+  "tip": "aa7358f1a4c4c17748de20504c4daaa77649104e",
+  "failed": [
+   "features/steps/study-this.steps.tsx"
+  ],
+  "out_of_reach": [
+   "features/steps/study-this.steps.tsx"
+  ]
+ },
+ {
+  "batch": 1007,
+  "base": "26ac2ceb8bc9f6c93accd961ec51c70386844577",
+  "tip": "a852ade1516a906dbe660216c5cde0b1b9f232a5",
+  "failed": [
+   "features/steps/my-reading.steps.tsx"
+  ],
+  "out_of_reach": [
+   "features/steps/my-reading.steps.tsx"
+  ]
+ },
+ {
+  "batch": 1039,
+  "base": "6e508a32d4da42f3150221d6b8a41e650468eacc",
+  "tip": "604bfa122ad22d2de8f000708dac86782c7b609b",
+  "failed": [
+   "features/steps/septuagint.steps.tsx"
+  ],
+  "out_of_reach": []
+ },
+ {
+  "batch": 1041,
+  "base": "7698bff549c014a9ee86f9f58e0cd39004019a85",
+  "tip": "dbff5f642efde3c63bf3935903a5344a72a3c4d9",
+  "failed": [
+   "tests/unit/tools-settled-query.test.tsx"
+  ],
+  "out_of_reach": [
+   "tests/unit/tools-settled-query.test.tsx"
+  ]
+ },
+ {
+  "batch": 1055,
+  "base": "dac27a138a94779a3db9e989a0d8180a80276266",
+  "tip": "d36ef0fc0409eb15940199c587d884ac73acfbe4",
+  "failed": [
+   "features/steps/verse-view.steps.tsx"
+  ],
+  "out_of_reach": [
+   "features/steps/verse-view.steps.tsx"
+  ]
+ },
+ {
+  "batch": 1063,
+  "base": "812a802678a204418bd6e8a9bb12430595bbc9b1",
+  "tip": "972c50c3a3465fec20aa50cd121ddd5a28c78994",
+  "failed": [
+   "features/steps/hands-free-audible.steps.tsx"
+  ],
+  "out_of_reach": [
+   "features/steps/hands-free-audible.steps.tsx"
+  ]
+ },
+ {
+  "batch": 1078,
+  "base": "15d88b2e9cbd54948a683c6f44fd3ceaa9e81b99",
+  "tip": "140f2ffbe4a9fa2fa3d4eeafedbf7a77b2b44b52",
+  "failed": [
+   "tests/unit/lxx-align-choose.test.ts"
+  ],
+  "out_of_reach": []
+ }
+]
