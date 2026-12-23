@@ -126,6 +126,7 @@ docs/grinds.md # grinds' examples and the bible-talk instruction parts: how to c
 docs/pwa-best-practices.md # copied verbatim from the vault; the law for every screen
 docs/example-words.md # the owner's own BMA word list (public, an example); the seed's source
 docs/testing.md # the gate's test seam: where the device key lives, how a test seeds it
+docs/test-reached.md # npm run test:reached: the tests a change reaches, smoke first
 docs/events.md # every event kind on the bus, its payload, who publishes and who listens
 docs/pronunciation.md # the respelling schemes: Modern Greek's rules and how to add Erasmian
 docs/resources.md # the study resources: what ships, each URL form's docs, how to add one
