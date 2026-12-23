@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.708
+_2026-12-23_
+- Fixed: Tapping an English word in the Greek Old Testament's 1 Chronicles (chapters 1 to 8) now opens the Greek word it translates, in place of a neighbour's word or nothing.
+
 ## 0.7.707
 _2026-12-23_
 - Fixed: The microphone no longer stays open after you let go of the talk bar.

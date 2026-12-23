@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.708",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.349.174",
+    "kind": "fixed",
+    "text": "Tapping an English word in the Greek Old Testament's 1 Chronicles (chapters 1 to 8) now opens the Greek word it translates, in place of a neighbour's word or nothing."
+  },
+  {
     "version": "0.7.707",
     "date": "2026-12-23",
     "story": "mw-06ggew.30",
