@@ -11,6 +11,7 @@ import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = false;
 
+const timeout = ASYNC_WAIT_MS;
 let mic: StubbedMic;
 let box: HTMLDivElement;
 let root: Root;
@@ -57,7 +58,7 @@ describe('a press the moment the Talk bar is drawn', () => {
     const button = await bar;
     send(button, 'pointerdown');
     // the hold is on the screen, so every effect of the first draw has run (React runs them before it draws again)
-    await vi.waitFor(() => expect(button.textContent).not.toContain('Hold to talk'), { timeout: ASYNC_WAIT_MS });
+    await vi.waitFor(() => expect(button.textContent).not.toContain('Hold to talk'), { timeout });
     let ended = false;
     mic.honest.recognitions[0].addEventListener('end', () => {
       ended = true;
@@ -67,8 +68,8 @@ describe('a press the moment the Talk bar is drawn', () => {
     send(button, 'pointerup');
     mic.advance(200);
     expect(ended).toBe(true);
-    await vi.waitFor(() => expect(button.dataset.state).toBe('idle'), { timeout: ASYNC_WAIT_MS });
-    await vi.waitFor(() => expect(sent).toHaveLength(1), { timeout: ASYNC_WAIT_MS });
+    await vi.waitFor(() => expect(button.dataset.state).toBe('idle'), { timeout });
+    await vi.waitFor(() => expect(sent).toHaveLength(1), { timeout });
     expect(sent).toEqual([mic.transcript]);
     expect(kept).toEqual([]);
     expect(mic.honest.recognitions).toHaveLength(1);

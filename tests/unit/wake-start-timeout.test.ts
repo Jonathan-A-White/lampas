@@ -8,6 +8,7 @@ import { forgetWakeInputs, startOnLiveInput } from '../../src/handsFree/wakeInpu
 import { stubPhoneInputs, type PhoneInputs } from '../support/fake-mic';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 
+const timeout = ASYNC_WAIT_MS;
 const RATE = 16_000;
 /** 100 ms of sound, and of exact silence. */
 const SOUND = Float32Array.from({ length: RATE / 10 }, (_, i) => (i % 2 === 0 ? 0.1 : -0.1));
@@ -81,11 +82,11 @@ describe('a wake start that times out', () => {
     timesOut = () => true;
     hand(first, SILENCE);
     // the other input, the one last heard and the default without the check have each timed out, and it is tried again after retryMs
-    await vi.waitFor(() => expect(timedOut.length).toBeGreaterThanOrEqual(3), { timeout: ASYNC_WAIT_MS });
+    await vi.waitFor(() => expect(timedOut.length).toBeGreaterThanOrEqual(3), { timeout });
     expect(running).toHaveLength(1);
 
     timesOut = () => false;
-    await vi.waitFor(() => expect(running.length).toBeGreaterThan(1), { timeout: ASYNC_WAIT_MS });
+    await vi.waitFor(() => expect(running.length).toBeGreaterThan(1), { timeout });
     const back = running[running.length - 1];
     hand(back, SOUND);
     back.options.onWake({ score: 0.9 } as never);
