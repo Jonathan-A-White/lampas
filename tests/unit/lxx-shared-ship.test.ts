@@ -9,6 +9,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import ts from 'typescript';
 import { afterEach, describe, expect, it } from 'vitest';
 import { BUILD_INPUTS, inputsKey, keptShips, makeSharedRoot, shareBuild } from '../support/lxx-shared-ship';
+import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const roots: Array<() => void> = [];
 const newRoot = (): string => {
@@ -149,7 +150,7 @@ const scratch = (): string => {
   scratches.push(dir);
   return dir;
 };
-afterEach(() => scratches.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
+afterEach(() => scratches.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
 const put = (root: string, path: string, text: string): void => {
   mkdirSync(dirname(join(root, path)), { recursive: true });
