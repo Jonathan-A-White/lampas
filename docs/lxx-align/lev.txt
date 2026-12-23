@@ -19,8 +19,8 @@ Morpheus mapping: 12.
 | Leviticus 10 | 20 | 529 | 424 | 80.2% | 56.0% | — |
 | Leviticus 11 | 47 | 927 | 734 | 79.2% | 50.4% | — |
 | Leviticus 12 | 8 | 193 | 148 | 76.7% | 52.8% | — |
-| Leviticus 13 | 59 | 1,493 | 1,119 | 74.9% | 43.9% | — |
-| Leviticus 14 | 57 | 1,333 | 1,052 | 78.9% | 48.1% | — |
+| Leviticus 13 | 59 | 1,493 | 1,116 | 74.7% | 43.9% | — |
+| Leviticus 14 | 57 | 1,333 | 1,050 | 78.8% | 48.1% | — |
 | Leviticus 15 | 33 | 794 | 554 | 69.8% | 46.6% | — |
 | Leviticus 16 | 34 | 916 | 701 | 76.5% | 43.3% | — |
 | Leviticus 17 | 16 | 452 | 343 | 75.9% | 45.8% | — |
@@ -37,4 +37,4 @@ Morpheus mapping: 12.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Leviticus | 859 | 19,042 | 15,348 | 80.6% | 52.6% | 1,134 (6.0%) |
+| Leviticus | 859 | 19,042 | 15,343 | 80.6% | 52.6% | 1,134 (6.0%) |

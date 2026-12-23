@@ -342,8 +342,8 @@ export interface VerseShare {
   sure: number;
 }
 
-/** Whether the Greek word at `g` is an article right before an infinitive in the dative or genitive: the article of an articular infinitive ('in the pitching', ἐν τῷ παρεμβάλλειν; 'of the going', τοῦ πορεύεσθαι). */
-const articularInfinitive = (words: readonly GreekWord[], g: number): boolean => /^T-[DG]S[MFN]$/.test(words[g].p) && /^V-[0-9A-Z]*N$/.test(words[g + 1]?.p ?? '');
+/** Whether the Greek word at `g` is an article right before an infinitive, in any case: the article of an articular infinitive ('in the pitching', ἐν τῷ παρεμβάλλειν; 'of the going', τοῦ πορεύεσθαι; 'after the death', μετὰ τὸ ἀποθανεῖν, mw-u2w5klk.349.414). */
+const articularInfinitive = (words: readonly GreekWord[], g: number): boolean => /^T-[NGDA]S[MFN]$/.test(words[g].p) && /^V-[0-9A-Z]*N$/.test(words[g + 1]?.p ?? '');
 
 /**
  * Aligns one verse: the English of its one chunk is cut into chunks, one for each English word paired to a Greek word, and one for each run of the English left over. A verse that has no
