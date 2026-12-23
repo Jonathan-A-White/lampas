@@ -53,13 +53,16 @@ describe('the model pass files of 1 Kings', () => {
   it("keeps the notes file's counts of the three kinds of reason in step with the sidecar", () => {
     const sidecar = readExpect('1ki')!;
     const all = Object.values(sidecar.chapters).flatMap((chapter) => chapter.leftovers ?? []);
-    const kind = (why: string): number => all.filter(([, w]) => w === why).length;
-    const edge = all.filter(([, w]) => w.startsWith('edge-1ki-')).length;
-    expect(kind('added-1ki') + kind('second-word-1ki') + edge, 'every leftover has one of the three reasons').toBe(all.length);
+    // a 'Lord', 'king' or 'son' has a reason of its own sentence, read against its verse (mw-u2w5klk.349.265, .312): one of the English Brenton adds, or, when its sentence opens '<verse> (edge)', English of a neighbouring Greek verse
+    const isEdge = (w: string): boolean => w.startsWith('edge-1ki-') || /^\d+:\d+ \(edge\) /.test(w);
+    const edge = all.filter(([, w]) => isEdge(w)).length;
+    const second = all.filter(([, w]) => w === 'second-word-1ki').length;
+    const added = all.length - edge - second;
+    expect(all.filter(([, w]) => !isEdge(w) && w !== 'second-word-1ki' && w !== 'added-1ki' && sidecar.reasons[w] !== undefined), 'no other shared reason').toEqual([]);
     const notes = readFileSync(join('docs', 'lxx-align', '1ki-notes.txt'), 'utf8');
     expect(notes).toContain(`The ${all.length} English content words settled as rendering no Greek word`);
-    expect(notes).toContain(`${kind('added-1ki')} are English Brenton adds`);
-    expect(notes).toContain(`${kind('second-word-1ki')} are the second word of a phrase`);
+    expect(notes).toContain(`${added} are English Brenton adds`);
+    expect(notes).toContain(`${second} are the second word of a phrase`);
     expect(notes).toContain(`${edge} are English of a neighbouring Greek verse`);
   });
 });
