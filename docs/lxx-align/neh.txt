@@ -18,8 +18,9 @@ Morpheus mapping: 12.
 | Nehemiah 9 | 38 | 1,080 | 860 | 79.6% | 50.6% | — |
 | Nehemiah 10 | 39 | 498 | 395 | 79.3% | 47.2% | — |
 | Nehemiah 11 | 36 | 351 | 307 | 87.5% | 60.4% | — |
+| Nehemiah 12 | 47 | 520 | 438 | 84.2% | 54.6% | — |
 | Nehemiah 13 | 31 | 728 | 574 | 78.8% | 51.6% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nehemiah | 359 | 6,816 | 5,360 | 78.6% | 50.9% | — |
+| Nehemiah | 406 | 7,336 | 5,798 | 79.0% | 51.2% | — |
