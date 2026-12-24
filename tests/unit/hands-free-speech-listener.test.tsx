@@ -225,7 +225,8 @@ describe('Hands-free: while the tutor speaks no microphone is open (mw-rl10piw.7
     await waitFor(() => expect(live.size).toBe(1), { timeout });
     act(() => FakeRecognizer.last().open());
     act(() => void tutorSeat()?.open());
-    const speakers = await screen.findAllByRole('button', { name: 'Read aloud' }, { timeout });
+    // by the label inside the answer, not by role: a role query works out the style of every element of the whole app, and on a loaded host that was most of the test's 40 s (mw-fi2wq9i.17)
+    const speakers = await screen.findAllByLabelText('Read aloud', { selector: '[data-talk-a] button' }, { timeout });
     const speaker = speakers[speakers.length - 1];
     const mark = events.length;
     await user.click(speaker);
