@@ -123,10 +123,9 @@ describeFeature(feature, ({ Scenario, BeforeEachScenario, AfterEachScenario }) =
       expect(banner).toHaveTextContent(STUCK);
     });
     And('the banner holds no button and no summary of what is new', async () => {
-      // the changelog is read after the banner draws: let it land, then look
-      await act(async () => {
-        await new Promise((resolve) => setTimeout(resolve, 50));
-      });
+      // a summary would read the changelog as it draws: it never does, so there is none on its way
+      await act(async () => {});
+      expect(vi.mocked(fetch)).not.toHaveBeenCalled();
       const banner = document.querySelector('[data-update-banner]') as HTMLElement;
       expect(within(banner).queryByRole('button')).toBeNull();
       expect(banner.textContent).toBe(STUCK);
