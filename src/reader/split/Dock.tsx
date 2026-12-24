@@ -3,6 +3,7 @@
 // row is the drag surface, so a finger or a mouse drags the dock to any height and it rests where he lets go (useSplit.ts); pulled down past the smallest size by 80 px the name says
 // 'Let go to close' and the body fades. The body is a slot: a map (mw-5r3p30.1129.2) or a second text (mw-5r3p30.1130) goes in it, and scrolls in its own box, so a scroll in it never moves the divider.
 // The name of every kind the dock holds (a text, the timeline, a map, and the muted 'No map for…' row) is a button that opens the chooser (`onTitle`, with a small arrow after it; mw-fnvjof.17.415, .519); a text's row has the Link (`link`) before Close, a map's has none. A drag may start on the name: the name only answers a tap.
+// History (mw-fi2wq9i.10) has Shelf where a text has Link, pressed while the dock shows the Shelf.
 // The timeline (mw-fnvjof.17.317.2) has the name as a text has, and Whole Bible where a text has Link: the same pressed button with its own words (`link.label`).
 import type { ReactNode } from 'react';
 import { HANDLE_ROW } from './splitSize';
@@ -11,7 +12,7 @@ import type { Split } from './useSplit';
 export interface DockLink {
   on: boolean;
   toggle(): void;
-  /** the button's words: 'Link' for a text, 'Whole Bible' for the timeline */
+  /** the button's words: 'Link' for a text, 'Whole Bible' for the timeline, 'Shelf' for History */
   label?: string;
 }
 
@@ -89,7 +90,7 @@ export function Dock({ split, footRef, floor, bodyRef, title, onTitle, link, qui
             type="button"
             aria-pressed={link.on}
             onClick={link.toggle}
-            className={`${bare ? 'hidden ' : ''}min-h-11 justify-self-end whitespace-nowrap rounded-xl px-2 text-base font-medium active:bg-line ${link.on ? 'bg-accent/15 text-accent' : 'text-muted'}`}
+            className={`${bare ? 'hidden ' : ''}min-h-11 min-w-11 justify-self-end whitespace-nowrap rounded-xl px-2 text-base font-medium active:bg-line ${link.on ? 'bg-accent/15 text-accent' : 'text-muted'}`}
           >
             {link.label ?? 'Link'}
           </button>

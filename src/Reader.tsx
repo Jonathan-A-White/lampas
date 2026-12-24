@@ -24,11 +24,13 @@ import { ImmersiveHint } from './ImmersiveHint';
 import { ReaderControls } from './ReaderControls';
 import { Dock } from './reader/split/Dock';
 import { useSplit } from './reader/split/useSplit';
-import { closeSplit, keepSplitLink, noteDockVerse, openSplitWithMap, openSplitWithText, openSplitWithTimeline, partDock, takeVerseBeside, useDockDoorOpens, useDockHold, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
+import { HISTORY_ROW_MIN } from './reader/split/splitSize';
+import { closeSplit, keepSplitLink, noteDockVerse, keepSplitHistory, openSplitWithHistory, openSplitWithMap, openSplitWithText, openSplitWithTimeline, partDock, takeVerseBeside, useDockDoorOpens, useDockHold, useSplitHistory, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
 import { useHandAtOnce } from './settings/hand';
 import { DockDoor } from './reader/split/DockDoor';
 import { DockBackHint } from './reader/split/DockBackHint';
 import { TextDock } from './reader/split/TextDock';
+import { HistoryDock } from './reader/split/HistoryDock';
 import { SplitChooser } from './reader/split/SplitChooser';
 import { useDockedText } from './reader/split/useDockedText';
 import { OWN_NUMBERS, topVerse, useLinkedScroll, type PassageNumbers } from './reader/split/useLinkedScroll';
@@ -322,22 +324,28 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   // The split (src/reader/split/): a dock below the passage, side by side sideways and wide, whose handle row is the divider. The box is the passage and the dock in one column; shut, it is no box at all.
   // The dock holds the timeline (mw-fnvjof.17.317.2, src/timeline/), else a text beside the passage (mw-5r3p30.1130) or, while it holds none, a map (mw-5r3p30.1129.2).
   const splitOn = useSplitOpen();
-  const dockTimeline = useSplitTimeline();
+  // History (mw-fi2wq9i.10, src/reader/split/HistoryDock.tsx) is over all of these while it is kept
+  const historyFace = useSplitHistory();
+  const historyDocked = splitOn && historyFace !== null;
+  // the clock of the foot row, with History docked, asks it to show where he is
+  const [seekHere, setSeekHere] = useState(0);
+  const timelineKept = useSplitTimeline();
+  const dockTimeline = historyFace === null && timelineKept;
   const keptText = useSplitText();
-  const dockText = dockTimeline ? null : keptText;
+  const dockText = historyFace !== null || dockTimeline ? null : keptText;
   // With the Link off the dock's text stays in the book and chapter it was in while the passage moves on (mw-fnvjof.17.377); the place is held outside the Reader, which is made again with each chapter
   const hold = useDockHold();
   const parted = hold !== null && !hold.map && splitOn && dockText !== null;
   // a map docked from the chapter a parted dock held stays in that chapter (mw-fnvjof.17.378); otherwise a map follows the passage
   const mapAt = hold?.map ? { book: hold.book, chapter: hold.chapter } : { book: BOOK, chapter: CHAPTER };
-  const docked = useDockedMap(splitOn && dockText === null && !dockTimeline, mapAt);
+  const docked = useDockedMap(splitOn && dockText === null && !dockTimeline && historyFace === null, mapAt);
   const dockBook = parted ? hold.book : BOOK;
   const dockChapter = parted ? hold.chapter : CHAPTER;
   // the dock is in another chapter than the passage: it names where it is, its verse numbers bring the passage nowhere, and the passage's verses are not its rows' (the Link went off and the passage moved on)
   const apart = dockBook !== BOOK || dockChapter !== CHAPTER;
   const textDocked = useDockedText(splitOn ? dockText : null, dockBook, dockChapter);
   const timeline = useTimelineDock(`${BOOK}/${CHAPTER}`, bookOf(BOOK)?.name ?? BOOK);
-  const split = useSplit({ body: dockTimeline ? TIMELINE.STRIP_MIN : docked ? MAP_CREDIT_ROW : undefined });
+  const split = useSplit({ body: dockTimeline ? TIMELINE.STRIP_MIN : docked ? MAP_CREDIT_ROW : undefined, across: historyFace !== null ? HISTORY_ROW_MIN : undefined });
   const { setBox: boxRef, setFoot: footRef } = split;
   const [dockBody, setDockBody] = useState<HTMLElement | null>(null);
   const [choosing, setChoosing] = useState(false);
@@ -851,15 +859,21 @@ function ReaderBody({ open }: { open: OpenChapter }) {
       void closeSplit();
       return;
     }
-    if (doorOpens.opens === 'timeline') void openSplitWithTimeline();
+    if (doorOpens.opens === 'history') void openSplitWithHistory();
+    else if (doorOpens.opens === 'timeline') void openSplitWithTimeline();
     else if (doorOpens.opens === 'text') void openSplitWithText(doorOpens.key);
     else if (doorOpens.opens === 'map') void openSplitWithMap(doorOpens.map);
     else setChoosing(true);
   };
+  const clockTap = (top: number) => {
+    if (!historyDocked) return setRecentAt(window.innerHeight - top);
+    if (historyFace === 'shelf') void keepSplitHistory('thread');
+    setSeekHere((n) => n + 1);
+  };
   const foot = {
     hand,
     door: <DockDoor open={splitOn} hand={hand} covered={sheetOpen} onPress={pressDoor} />,
-    nav: <FootNav back={journey.back} forward={journey.forward} press={journey.press} hand={hand} covered={sheetOpen} onClock={(top) => setRecentAt(window.innerHeight - top)} clockOpen={recentAt !== null} />,
+    nav: <FootNav back={journey.back} forward={journey.forward} press={journey.press} hand={hand} covered={sheetOpen} onClock={clockTap} clockOpen={recentAt !== null} docked={historyDocked} />,
     short: shortTitleOf(BOOK, placeTitle),
   };
   // The first time he closes the dock a Tip names the Split button that brings it back: drawn from the close until the dock is open again (adjusting state while rendering), once (HintCard `once`)
@@ -873,7 +887,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   // the dock's name: the text's, or what the chapter lacks of it ('No Septuagint for Romans'), which is also true before the text has been asked for
   const textNamed = dockText === null ? undefined : splitTextNamed(dockBook, dockText);
   const textLacking = dockText !== null && (textNamed === undefined || textDocked?.status === 'none');
-  const dockTitle = dockText === null ? (docked ? dockedTitle(docked) : 'Split') : textLacking ? noTextFor(dockText, dockBookName) : apart ? `${textNamed?.label ?? 'Split'} · ${dockBookName} ${dockChapter}` : (textNamed?.label ?? 'Split');
+  const dockTitle = historyFace !== null ? 'History' : dockText === null ? (docked ? dockedTitle(docked) : 'Split') : textLacking ? noTextFor(dockText, dockBookName) : apart ? `${textNamed?.label ?? 'Split'} · ${dockBookName} ${dockChapter}` : (textNamed?.label ?? 'Split');
 
   return (
     <VariantKeyContext.Provider value={openKey}>
@@ -1043,12 +1057,14 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           bodyRef={setDockBody}
           title={dockTimeline ? timeline.title : dockTitle}
           onTitle={() => setChoosing(true)}
-          link={dockTimeline ? timeline.whole : dockText !== null && textReady ? { on: linkOn, toggle: toggleLink } : undefined}
+          link={historyFace !== null ? { on: historyFace === 'shelf', toggle: () => void keepSplitHistory(historyFace === 'shelf' ? 'thread' : 'shelf'), label: 'Shelf' } : dockTimeline ? timeline.whole : dockText !== null && textReady ? { on: linkOn, toggle: toggleLink } : undefined}
           quiet={dockTimeline ? timeline.quiet : dockText !== null ? textLacking : docked?.card === null}
           faint={dockTimeline ? timeline.quiet : dockText === null && docked?.card === null}
           inert={sheetOpen || viewUnit !== undefined}
         >
-          {dockTimeline ? (
+          {historyFace !== null ? (
+            <HistoryDock face={historyFace} box={dockBody} numbering={numbering} seek={seekHere} />
+          ) : dockTimeline ? (
             // a new chapter is a new strip, which begins where the last chapter's stood and flies to its own chapter's time (src/timeline/follow.ts)
             <TimelineDock key={`${BOOK}/${CHAPTER}`} book={BOOK} chapter={CHAPTER} chapterName={TITLE} box={dockBody} onStrip={timeline.onStrip} onRest={timeline.onRest} onVerse={timelineVerse} />
           ) : dockText !== null ? (
@@ -1213,12 +1229,17 @@ function ReaderBody({ open }: { open: OpenChapter }) {
           title={apart ? `${dockBookName} ${dockChapter}` : TITLE}
           current={splitOn ? dockText : null}
           timeline={splitOn && dockTimeline}
-          map={!dockTimeline && dockText === null && split.open}
+          history={historyDocked}
+          map={historyFace === null && !dockTimeline && dockText === null && split.open}
           onClose={() => setChoosing(false)}
           onChoose={swapText}
           onTimeline={() => {
             setChoosing(false);
             void openSplitWithTimeline();
+          }}
+          onHistory={() => {
+            setChoosing(false);
+            void openSplitWithHistory();
           }}
           onMap={() => {
             setChoosing(false);

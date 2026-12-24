@@ -11,6 +11,11 @@ describe('what the dock door opens', () => {
     expect(dockDoorOpens({ splitTimeline: 'off', splitText: '', splitMap: '' })).toEqual({ opens: 'sheet' });
   });
 
+  it('opens History while splitHistory holds a face, whatever else is kept under it (mw-fi2wq9i.10)', () => {
+    for (const splitHistory of ['thread', 'shelf']) expect(dockDoorOpens({ splitHistory, splitTimeline: 'on', splitText: 'english', splitMap: MAP })).toEqual({ opens: 'history' });
+    expect(dockDoorOpens({ splitHistory: 'off', splitTimeline: 'on', splitText: '', splitMap: '' })).toEqual({ opens: 'timeline' });
+  });
+
   it('opens the timeline while splitTimeline is on, whatever else is kept under it', () => {
     expect(dockDoorOpens({ splitTimeline: 'on', splitText: '', splitMap: '' })).toEqual({ opens: 'timeline' });
     expect(dockDoorOpens({ splitTimeline: 'on', splitText: 'lxx-greek', splitMap: MAP })).toEqual({ opens: 'timeline' });

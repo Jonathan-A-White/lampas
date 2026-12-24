@@ -8,7 +8,7 @@ import { SPLIT_TEXT_KEYS } from '../../reader/split/splitTexts';
 
 export type ReaderSplit = 'on' | 'off';
 
-/** Whether the dock is open. What is in it is the timeline while `splitTimeline` is on, else `splitText` (a text beside the passage) or, while that is empty, `splitMap` (a map). */
+/** Whether the dock is open. What is in it is History while `splitHistory` is not off, else the timeline while `splitTimeline` is on, else `splitText` (a text beside the passage) or, while that is empty, `splitMap` (a map). */
 export const readerSplitSetting = defineSetting<ReaderSplit>({
   outside: 'kept out like Hand (src/settings/hand.ts): the split is chosen, sized and closed in place',
   key: 'readerSplit',
@@ -114,5 +114,25 @@ export const splitTimelineSetting = defineSetting<SplitTimeline>({
   hint: 'The dock holds the timeline.',
 });
 
+export type SplitHistory = 'off' | 'thread' | 'shelf';
+
+/** Whether the dock holds History (mw-fi2wq9i.10), and which of its two faces: the thread of where he has been, or the Shelf of his books. While it is not 'off' the dock shows History, whatever timeline, text or map is kept under it. A reload brings it back. */
+export const splitHistorySetting = defineSetting<SplitHistory>({
+  outside: 'kept out like Hand (src/settings/hand.ts)',
+  key: 'splitHistory',
+  default: 'off',
+  allowed: {
+    kind: 'choice',
+    values: [
+      { value: 'off', label: 'Off' },
+      { value: 'thread', label: 'Thread' },
+      { value: 'shelf', label: 'Shelf' },
+    ],
+  },
+  section: 'tools',
+  label: 'Split history',
+  hint: 'The dock holds History.',
+});
+
 /** The settings of the split, for the tutor's table (src/tutor/knows.ts). */
-export const SPLIT_SETTINGS = [readerSplitSetting, splitSizeSetting, splitMapSetting, splitTextSetting, splitLinkSetting, splitTimelineSetting] as const;
+export const SPLIT_SETTINGS = [readerSplitSetting, splitSizeSetting, splitMapSetting, splitTextSetting, splitLinkSetting, splitTimelineSetting, splitHistorySetting] as const;

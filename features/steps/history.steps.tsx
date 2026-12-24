@@ -246,6 +246,29 @@ const talkIsOpen = async (): Promise<void> => {
 };
 const marks = (): string[] => Array.from(document.querySelectorAll('[data-talk]')).map((b) => b.getAttribute('aria-label')!);
 
+/** History in the split (mw-fi2wq9i.10). */
+const dock = () => document.querySelector<HTMLElement>('[data-dock]');
+const dockStops = (): string[] => Array.from(dock()?.querySelectorAll('[data-stop]') ?? []).map((b) => b.getAttribute('aria-label')!.split(',')[0]);
+const tapsSplit = async (): Promise<void> => user.click(await screen.findByRole('button', { name: 'Split' }));
+const docksHistory = async (): Promise<void> => {
+  await tapsSplit();
+  const sheet = await screen.findByRole('dialog', { name: /^Beside / });
+  await user.click(within(sheet).getByRole('button', { name: /^History/ }));
+  await waitFor(() => expect(screen.queryByRole('dialog', { name: /^Beside / })).toBeNull());
+  await sheetEntriesGone();
+  await waitFor(() => expect(dockStops().length).toBeGreaterThan(0));
+};
+const dockIsHistoryOn = async (_: unknown, place: string): Promise<void> => {
+  await waitFor(() => {
+    expect(dock()?.querySelector('[data-dock-title]')).toHaveTextContent('History');
+    expect(dock()!.querySelector('[data-stop][aria-current="location"]')?.getAttribute('aria-label')).toMatch(new RegExp(`^${place}(?!\\d)`));
+    expect(dock()!.querySelector('[data-stop][aria-current]')).toHaveTextContent('You are here');
+  });
+};
+const tapsShelf = async (): Promise<void> => user.click(within(dock()!).getByRole('button', { name: 'Shelf' }));
+/** What was asked into view, by its accessible name. */
+const broughtIntoView: string[] = [];
+
 const feature = await loadFeature('features/history.feature');
 
 describeFeature(feature, ({ Scenario }) => {
@@ -698,6 +721,92 @@ describeFeature(feature, ({ Scenario }) => {
     When('he taps the back button to Settings', async () => user.click(screen.getByRole('button', { name: '‹ Settings' })));
     Then('Settings is shown again', async () => {
       await waitFor(() => expect(window.location.hash).toBe('#/settings?group=account'));
+    });
+  });
+
+  Scenario('The split offers History, docks the thread, and remembers it', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    When('he taps Split at the foot and chooses History', docksHistory);
+    Then('the dock is History, with John 1 marked {string}', (_) => dockIsHistoryOn(_, 'John 1'));
+    When('he closes the dock and taps Split at the foot', async () => {
+      await user.click(within(dock()!).getByRole('button', { name: 'Close' }));
+      await waitFor(() => expect(dock()).toBeNull());
+      await tapsSplit();
+    });
+    Then('the dock comes back as History, with John 1 marked {string}', (_) => dockIsHistoryOn(_, 'John 1'));
+  });
+
+  Scenario("A tap on a docked stop moves the passage, keeps the dock open and moves 'You are here'", ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    When('he taps Split at the foot and chooses History', docksHistory);
+    And('he taps the docked stop of Genesis 1', async () => {
+      await user.click(within(dock()!).getByRole('button', { name: /^Genesis 1,/ }));
+    });
+    Then('the Reader shows Genesis 1', () => onChapter('Genesis 1'));
+    And('the dock is History, with Genesis 1 marked {string}', (_) => dockIsHistoryOn(_, 'Genesis 1'));
+    And('History holds 2 stops', () => holds(2));
+  });
+
+  Scenario('A cross-reference followed in the passage adds its stop to the docked thread', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8 with cross-references on', () => open('/', 'Romans 8', true));
+    And('a talk link takes him to John 1', talkLink);
+    And('he taps Split at the foot and chooses History', docksHistory);
+    When('he opens the cross-reference of Hebrews 11 from John 1', openCrossReference);
+    Then('the dock is History, with Hebrews 11 marked {string}', (_) => dockIsHistoryOn(_, 'Hebrews 11'));
+    And('the docked thread shows John 1 and Hebrews 11', async () => {
+      await waitFor(() => expect(dockStops().map((n) => n.split(':')[0])).toEqual(['John 1', 'Hebrews 11']));
+    });
+  });
+
+  Scenario('Shelf and Thread switch in one tap, and a book and a chapter on the docked shelf open the chapter', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    And('he taps Split at the foot and chooses History', docksHistory);
+    When('he taps Shelf in the dock', tapsShelf);
+    Then('the dock shows the shelf of 66 books', async () => {
+      await waitFor(() => expect(dock()!.querySelectorAll('button[data-book]')).toHaveLength(66));
+      expect(within(dock()!).getByRole('button', { name: 'Shelf' })).toHaveAttribute('aria-pressed', 'true');
+      expect(dockStops()).toEqual([]);
+    });
+    When('he taps Thread in the dock by the same button', tapsShelf);
+    Then('the dock is History, with John 1 marked {string}', (_) => dockIsHistoryOn(_, 'John 1'));
+    When('he taps Shelf in the dock again', tapsShelf);
+    And('he taps the spine of Genesis and then chapter 1', async () => {
+      await user.click(await waitFor(() => within(dock()!).getByRole('button', { name: /^Genesis, / })));
+      await user.click(await waitFor(() => within(dock()!).getByRole('button', { name: /^Genesis 1,/ })));
+    });
+    Then('the Reader shows Genesis 1', () => onChapter('Genesis 1'));
+    And('the dock is still History', async () => {
+      await waitFor(() => expect(dock()?.querySelector('[data-dock-title]')).toHaveTextContent('History'));
+    });
+  });
+
+  Scenario("With History docked the clock goes to 'You are here' and opens nothing", ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    And('he taps Split at the foot and chooses History', docksHistory);
+    And('he taps Shelf in the dock', async () => {
+      await tapsShelf();
+      await waitFor(() => expect(dock()!.querySelectorAll('button[data-book]')).toHaveLength(66));
+    });
+    When('he taps the clock at the foot', async () => {
+      broughtIntoView.length = 0;
+      Element.prototype.scrollIntoView = function (this: Element) {
+        broughtIntoView.push(this.getAttribute('aria-label') ?? '');
+      };
+      await user.click(screen.getByRole('button', { name: 'Show where you are' }));
+    });
+    Then('the dock is History, with John 1 marked {string}', (_) => dockIsHistoryOn(_, 'John 1'));
+    And("'You are here' is brought into view and no recent places open", async () => {
+      await waitFor(() => expect(broughtIntoView.some((name) => name.startsWith('John 1,'))).toBe(true));
+      expect(screen.queryByRole('dialog', { name: 'Recent places' })).toBeNull();
+      delete (Element.prototype as Partial<Element>).scrollIntoView;
     });
   });
 });
