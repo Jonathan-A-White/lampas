@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.715
+_2026-12-24_
+- Fixed: when an update cannot finish straight away, the app now asks you to close it and open it again, in place of offering the same update over and over.
+
 ## 0.7.714
 _2026-12-24_
 - New: Two arrows at the foot of the Reader take you back to the verse you left and forward again, in Immersive too.

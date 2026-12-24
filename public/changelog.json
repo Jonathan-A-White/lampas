@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.715",
+    "date": "2026-12-24",
+    "story": "mw-mr4xgrw.107",
+    "kind": "fixed",
+    "text": "when an update cannot finish straight away, the app now asks you to close it and open it again, in place of offering the same update over and over."
+  },
+  {
     "version": "0.7.714",
     "date": "2026-12-24",
     "story": "mw-fi2wq9i.4",
