@@ -7,6 +7,8 @@
 // (no leading colon, no raw cross-reference); the shape is the same, so a reader holding a version 3 chapter still reads it, and the old cache is dropped on activate.
 // Version 5 (mw-fnvjof.17.161) is the Old Testament's English-to-Hebrew pairing rebuilt (a '. . .' word joins the chunk before it; 896 chapters' `e` and `g` changed, the shape did not): a reader holding a version 4
 // chapter still reads it, and the old cache is dropped on activate so a phone with yesterday's cache fetches every chapter afresh, not only those it opens after index.json's new fingerprints.
+import { fetchAnswer } from './answerLimit';
+
 export const DATA_CACHE_VERSION = 5;
 export const DATA_CACHE = `lampas-data-v${DATA_CACHE_VERSION}`;
 
@@ -62,7 +64,7 @@ export const isAudioTimingsFile = (url: URL): boolean => url.pathname.startsWith
 /**
  * Answers a versioned chapter request (or a versioned ladder list, Hebrew word list, sermon book file or a book's cross-references: the same rule). A copy kept under the very address is served with no fetch. Otherwise the chapter is fetched once, kept,
  * and every other copy of the same chapter (an older fingerprint) is removed. A refusal is passed on and nothing is kept or removed; with no
- * network the older copy of the chapter is read in the new one's place, rather than nothing.
+ * network (or no answer begun within ANSWER_LIMIT_MS, src/answerLimit.ts) the older copy of the chapter is read in the new one's place, rather than nothing.
  */
 export async function serveChapter(request: Request, caches: Pick<CacheStorage, 'open'>, fetcher: typeof fetch = fetch): Promise<Response> {
   const cache = await caches.open(DATA_CACHE);
@@ -73,7 +75,7 @@ export async function serveChapter(request: Request, caches: Pick<CacheStorage, 
   const others = async () => (await cache.keys(request, { ignoreSearch: true })).filter((key) => new URL(key.url).pathname === path && key.url !== request.url);
   let response: Response;
   try {
-    response = await fetcher(request);
+    response = await fetchAnswer(request, undefined, fetcher);
   } catch (error) {
     const [older] = await others();
     const stale = older ? await cache.match(older) : undefined;
