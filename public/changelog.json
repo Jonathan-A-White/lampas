@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.724",
+    "date": "2026-12-24",
+    "story": "mw-mr4xgrw.129",
+    "kind": "fixed",
+    "text": "on a poor connection, a download that never starts no longer holds back an app update."
+  },
+  {
     "version": "0.7.722",
     "date": "2026-12-24",
     "story": "mw-u2w5klk.974",

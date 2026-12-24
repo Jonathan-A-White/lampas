@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.724
+_2026-12-24_
+- Fixed: on a poor connection, a download that never starts no longer holds back an app update.
+
 ## 0.7.722
 _2026-12-24_
 - Fixed: Lebanon, Shechem, Debir and a dozen other place and personal names in the Greek Old Testament now open as the names they are, not as a common word spelled the same.
