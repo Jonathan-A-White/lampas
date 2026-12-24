@@ -3,6 +3,7 @@
 // text. The words for time are read in his zone. Shots: shots/history-list.png, history-list-search.png, history-list-none.png, history-list-360.png.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { spanOf } from '../../src/history/window';
 import { EXCLUDED_RULES } from '../support/axe-excluded';
 import { DAY, go, HOUR, made, MIN } from '../support/history-samples';
 import { openWith, put } from './history-store';
@@ -11,14 +12,18 @@ import { shot } from './shot';
 const ZONE = 'America/Denver';
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, timezoneId: ZONE, locale: 'en-US' });
 
-/** Thursday 24 December 2026, half past three in the afternoon in Denver. */
-const NOW = Date.parse('2026-12-24T22:30:00Z');
+/** Tomorrow at half past three in the afternoon in Denver: the page's clock is never behind the real one, where the licence is stamped. */
+const afternoon = (): number => spanOf('day', Date.now() + DAY, ZONE).from + 15 * HOUR + 30 * MIN;
 
-const seeded = () => [
-  made(NOW - 12 * DAY, [go('1co 13:1', 4 * MIN, 'The Way of Love', { id: 'love' })]),
-  made(NOW - 2 * DAY, [go('jhn 1:1', 6 * MIN, 'The Beginning', { id: 'john' })]),
-  made(NOW - DAY, [go('gen 1:1', 9 * MIN, 'The Creation', { id: 'gen' }), go('heb 11:3', 3 * MIN, 'Faith and Assurance', { id: 'faith' })]),
-  made(NOW - 2 * HOUR, [go('col 1:16', 2 * MIN, 'The Supremacy of the Son', { id: 'son' })]),
+/** '3:30 PM', 'Tuesday', '12 December', as his zone has them. */
+const inZone = (at: number, options: Intl.DateTimeFormatOptions, locale = 'en-US') => new Intl.DateTimeFormat(locale, { ...options, timeZone: ZONE }).format(at);
+const clockOf = (at: number) => inZone(at, { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '\\s');
+
+const seeded = (now: number) => [
+  made(now - 12 * DAY, [go('1co 13:1', 4 * MIN, 'The Way of Love', { id: 'love' })]),
+  made(now - 2 * DAY, [go('jhn 1:1', 6 * MIN, 'The Beginning', { id: 'john' })]),
+  made(now - DAY, [go('gen 1:1', 9 * MIN, 'The Creation', { id: 'gen' }), go('heb 11:3', 3 * MIN, 'Faith and Assurance', { id: 'faith' })]),
+  made(now - 2 * HOUR, [go('col 1:16', 2 * MIN, 'The Supremacy of the Son', { id: 'son' })]),
 ];
 
 const rows = (page: Page) => page.getByRole('list', { name: 'Places' }).getByRole('button');
@@ -55,19 +60,24 @@ const overlaps = (page: Page) =>
     }),
   );
 
-async function open(page: Page, hash = '#/history?view=list'): Promise<void> {
-  await page.clock.install({ time: NOW });
-  await openWith(page, hash, ...seeded());
+/** Opens History over the sample places; gives the moment the page takes for now. */
+async function open(page: Page, hash = '#/history?view=list'): Promise<number> {
+  const now = afternoon();
+  await page.clock.install({ time: now });
+  await openWith(page, hash, ...seeded(now));
+  return now;
 }
 
 test('the List is newest first, finds by heading, time and book, and one tap goes there', async ({ page }) => {
-  await open(page, '#/history');
+  const now = await open(page, '#/history');
   await views(page).getByRole('button', { name: 'List' }).tap();
   await expect(views(page).getByRole('button', { name: 'List' })).toHaveAttribute('aria-current', 'page');
   // the List is of every day: the Journey's Day, Week and Month are not over it
   await expect(page.getByRole('group', { name: 'Days shown' })).toHaveCount(0);
   await expect.poll(() => titles(page)).toEqual(['Colossians 1:16', 'Hebrews 11:3', 'Genesis 1:1', 'John 1:1', '1 Corinthians 13:1']);
-  await expect(rows(page).nth(1)).toHaveText(/Hebrews 11:3\s+Faith and Assurance\s+Yesterday 3:39\sPM · 3 min/);
+  const yesterday = new RegExp(`Yesterday ${clockOf(now - DAY + 9 * MIN)} · 3 min`);
+  await expect(rows(page).nth(1)).toHaveText(/Hebrews 11:3\s+Faith and Assurance/);
+  await expect(rows(page).nth(1)).toHaveText(yesterday);
   expect(await small(page)).toEqual([]);
   expect(await axe(page)).toEqual([]);
   await shot(page, 'history-list');
@@ -77,8 +87,8 @@ test('the List is newest first, finds by heading, time and book, and one tap goe
   await shot(page, 'history-list-search');
   for (const [query, want] of [
     ['yesterday', ['Hebrews 11:3', 'Genesis 1:1']],
-    ['tuesday', ['John 1:1']],
-    ['12 december', ['1 Corinthians 13:1']],
+    [inZone(now - 2 * DAY, { weekday: 'long' }), ['John 1:1']],
+    [inZone(now - 12 * DAY, { day: 'numeric', month: 'long' }, 'en-GB'), ['1 Corinthians 13:1']],
     ['jn', ['John 1:1']],
     ['1 cor 13', ['1 Corinthians 13:1']],
     ['genesis yesterday', ['Genesis 1:1']],
@@ -95,7 +105,7 @@ test('the List is newest first, finds by heading, time and book, and one tap goe
   // it was on no line he is on, so the tap was a jump: a new place today, with yesterday's still below it
   await expect.poll(() => titles(page)).toEqual(['Hebrews 11:3', 'Hebrews 11:3']);
   await expect(rows(page).first()).toHaveText(/Today 3:30\sPM/);
-  await expect(rows(page).last()).toHaveText(/Yesterday 3:39\sPM/);
+  await expect(rows(page).last()).toHaveText(yesterday);
 });
 
 test('no match says so and offers to clear the search, all by the keyboard', async ({ page }) => {
@@ -122,8 +132,9 @@ test('no match says so and offers to clear the search, all by the keyboard', asy
 });
 
 test('a long history draws a hundred rows and more on asking', async ({ page }) => {
-  await page.clock.install({ time: NOW });
-  const many = Array.from({ length: 130 }, (_, i) => made(NOW - (i + 1) * HOUR, [go('rom 8', MIN, 'Life in the Spirit', { id: `s${i}` })]));
+  const now = afternoon();
+  await page.clock.install({ time: now });
+  const many = Array.from({ length: 130 }, (_, i) => made(now - (i + 1) * HOUR, [go('rom 8', MIN, 'Life in the Spirit', { id: `s${i}` })]));
   await openWith(page, '#/history?view=list', ...many);
   await expect(page.getByText('130 places')).toBeVisible();
   await expect(rows(page)).toHaveCount(100);
