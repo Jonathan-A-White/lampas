@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.718
+_2026-12-24_
+- New: History, in Tools, draws where you have been in the Bible as a thread with its branches, and one tap takes you back to any place on it.
+
 ## 0.7.716
 _2026-12-24_
 - Fixed: Nehemiah 12 and Psalm 106 (Psalm 105 in the Greek numbering) now open in Greek.
