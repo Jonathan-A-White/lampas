@@ -367,6 +367,68 @@ const VIA_MISREAD_NAME = 'a name Swete writes with a capital mid-clause that the
 /** A form in NFC with its grave an acute, as a name's lemma is written (Ἀδὰ is Ἀδά). */
 const acuteForm = (form: string): string => form.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
 
+/**
+ * Hebrew names Swete writes with a capital that the layers (or a listing of every case) settle under the lower-case lemma of a common noun spelled with the same letters (story mw-u2w5klk.974, a fold of .973, .974 and
+ * .764): Λιβάνου as λίβανος (frankincense), Σίκιμα as σίκιμα (a portion), the town Δαβείρ as the temple's inner room, Μαγδώλου as μάγδωλος. The common lemma, and the lemma of the name it is written with a capital as. A word of
+ * one of these lemmas, written with a capital that opens no clause, ships under the name (withCommonNames): the lemma is changed, the parsing kept, and a settled word stays settled. A word in lower case keeps its
+ * lemma (λίβανον the incense, αἰλάμ the porch, the one lower-case σίκιμα the portion), as does one that opens a clause (Swete capitalises it whatever it is: Sol.4:8 is given a choices row) and one in KEPT_COMMON_NOUNS.
+ * The sweep of that story: every capital noun of the 39 books with a lower-case lemma; the names here are the ones it found that the Hebrew has as names, the rest are named in its closing comment.
+ */
+export const COMMON_LEMMA_NAMES: ReadonlyMap<string, string> = new Map(
+  [
+    ['λίβανος', 'Λίβανος'], // Lebanon
+    ['σίκιμα', 'Σίκιμα'], // Shechem
+    ['δαβείρ', 'Δαβείρ'], // the town Debir
+    ['ιαμίν', 'Ἰαμίν'], // Jamin, a man
+    ['αιλάμ', 'Αἰλάμ'], // a place by Ezion-geber (2Ch.8:17)
+    ['αριήλ', 'Ἀριήλ'], // Ariel, a man
+    ['ζέμα', 'Ζέμα'], // Zemah, a man (1Ch.7:35)
+    ['βαίθ', 'Βαίθ'], // Beth (2Sa.21:12)
+    ['φασέκ', 'Φασέκ'], // Pasach / Phaseah, Neh.3:6
+    ['οὐρά', 'Οὐρά'], // Ezr.2:18
+    ['μάγδωλος', 'Μάγδωλος'], // Migdol
+    ['μαελέθ', 'Μαελέθ'], // Mahalath, Gen.28:9
+    ['βαΐον', 'Βαΐον'], // Bohan, Jos.15:6
+    ['κασία', 'Κασία'], // Keziah, Job's daughter
+    ['μαζουρώθ', 'Μαζουρώθ'], // Mazuroth, the stars of Job 38:32 (the one lower-case μαζουρὼθ, 2Ki.23:5, stays: 'the twelve signs')
+  ].map(([common, name]) => [common.normalize('NFC'), name.normalize('NFC')]),
+);
+
+/** A word of the table's lemmas that a capital mid-clause does not make a name, by its ref, with the reason: the Hebrew has the incense there, though Swete prints a capital. */
+export const KEPT_COMMON_NOUNS: ReadonlyMap<string, string> = new Map([
+  ['Sol.4:6#22', 'the hill of frankincense, beside the mountain of myrrh: the incense in the Hebrew'],
+  ['Sol.4:14#11', 'trees of frankincense, among the spices: the incense in the Hebrew'],
+]);
+const VIA_COMMON_NAME = 'a capital mid-clause: the name Swete writes, not the common noun with the same letters (its lemma changed, its parsing kept)';
+
+/**
+ * A word written with a capital that opens no clause (the caller sees to that), settled or pending on the lemma of a common noun of COMMON_LEMMA_NAMES, is given the lemma of the name, the
+ * parsing kept (a settled word stays settled; a pending word's reading of that lemma becomes the name's, and a name of the same letters the word already has with the same parsing, a lexicon's or the form's own spelling, is the reading it becomes: it is not a second one). It runs
+ * once the readings are complete, which adds the name of the form beside the common word (Αἱλάμ, Jos.10:33#3, is that name's, not this table's Αἰλάμ; Μαγδώλος, Exo.14:2#13, the form's). A word in KEPT_COMMON_NOUNS is as it was.
+ */
+function withCommonNames<T extends DerivedWord | PendingWord>(out: T): T {
+  if (KEPT_COMMON_NOUNS.has(out.ref)) return out;
+  const nameOf = (lemma: string): string | undefined => COMMON_LEMMA_NAMES.get(lemma.normalize('NFC'));
+  if (!out.candidates.some((c) => nameOf(c.lemma)) && !(isDerived(out) && nameOf(out.lemma))) return out;
+  const key = (c: { lemma: string; morph: string }): string => `${c.lemma.normalize('NFC')}|${c.morph}`;
+  const letters = (c: { lemma: string; morph: string }): string => `${bareOf(c.lemma)}|${c.morph}`;
+  const renamed = out.candidates.map((c) => {
+    const name = nameOf(c.lemma);
+    return name ? { ...c, lemma: name, via: [VIA_COMMON_NAME, ...(c.via ?? [])] } : c;
+  });
+  // a name of the same letters and parsing that the word already has (a lexicon's, the form's own spelling, a name the listing offered beside) is the reading the common word's becomes: the renamed one is not a second
+  const named = new Set(out.candidates.filter((c) => isCapital(c.lemma)).map(letters));
+  const seen = new Set<string>();
+  const candidates = renamed.filter((c, i) => {
+    if (c !== out.candidates[i] && named.has(letters(c))) return false;
+    if (seen.has(key(c))) return false;
+    seen.add(key(c));
+    return true;
+  });
+  const name = isDerived(out) ? nameOf(out.lemma) : undefined;
+  return { ...out, candidates, ...(name ? { lemma: name } : {}) };
+}
+
 const VIA_CAPITAL_LEXICON = 'a capital mid-clause: a lexicon has a name spelled so, the parser reading the form in it';
 const VIA_CAPITAL_FORM = 'a capital mid-clause: the form itself as the lemma (Swete never writes it in lower case; an ending a Hebrew name has)';
 
@@ -483,7 +545,8 @@ export function deriveBook(
   // a word that is all of its clause is a letter name or a name set apart (isWholeClause), not the opening of one: the listing reads no Greek name in it (story mw-u2w5klk.484)
   const openingRefs = new Set(words.filter((w, i) => isCapital(w.form) && opensClause(words, i) && !isWholeClause(words, i)).map((w) => w.ref));
   const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), opening: (ref) => openingRefs.has(ref), lowerCase: (form) => trained.lowerCase.has(keyOf(form)), capitalForm: (form) => trained.capital.has(keyOf(form)), parsed, known: (form) => { const counts = index.byKey.get(keyOf(form)); return counts ? analysesOf(counts) : []; } });
-  const settled = split(completed);
+  // a Hebrew name Swete writes with a capital that opens no clause, under the lemma of a common noun with the same letters, is given the name's lemma once the readings are complete: complete.ts adds the name of the form beside a word with no capital candidate (story mw-u2w5klk.974)
+  const settled = split(completed.map((w) => (capitalRefs.has(w.ref) ? withCommonNames(w) : w)));
   // a capital word's reading that Morpheus gives and a host with no cache offers too is the rules' own (story mw-u2w5klk.934); the word as such a host derives it tells which
   const capitalWithCache = morpheus && settled.pending.some((w) => isCapital(formOfRef.get(w.ref) ?? '') && w.candidates.some((c) => c.source === 'morpheus'));
   const pending = capitalWithCache ? rulesOwnReadings(settled.pending, (ref) => formOfRef.get(ref) ?? '', deriveBook(input, book, hide, trained, { words, signs }, undefined).pending) : settled.pending;

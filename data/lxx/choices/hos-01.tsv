@@ -423,7 +423,7 @@ Hos.6:8#4	A-APN	μάταιος		0.80
 Hos.6:8#5	V-PAP-NSF	ταράσσω		0.80	
 Hos.6:8#6	N-ASN	ὕδωρ, ὕδατος		0.80	
 Hos.6:9#8	N-NPM	ἱερεύς		0.80	
-Hos.6:9#11	N-ASN	σίκιμα	unsure	0.50	model: unsure
+Hos.6:9#11	N-ASN	Σίκιμα	unsure	0.50	model: unsure
 Hos.6:10#4	T-GSM	ὁ		0.80	
 Hos.6:10#5	N-GSM	Ἰσραήλ		0.80	
 Hos.6:10#6	V-2AAI-1S	εἴδω		0.80	

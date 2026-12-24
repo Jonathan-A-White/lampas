@@ -62,7 +62,7 @@ Hos.6:9	2	is that of a robber:	4,5		0.80
 Hos.6:9	3	have	-		0.80
 Hos.6:9	4	the	-		0.80
 Hos.6:9	5	they have	-		0.80
-Hos.6:9	6	the people of Sicima;	10		0.80
+Hos.6:9	6	the people of	-		0.80
 Hos.6:9	7	they have	-		0.80
 Hos.6:10	1	of	3		0.80
 Hos.6:10	2	I have	-		0.80
@@ -91,3 +91,4 @@ Hos.6:5	fix	have I mown down	2		0.80
 Hos.6:5	fix	I have slain	6		0.80
 Hos.6:9	fix	they have wrought	13		0.80
 Hos.6:9	fix	iniquity	12		0.80
+Hos.6:9	fix	the people of Sicima;	10		0.80
