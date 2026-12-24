@@ -22,6 +22,7 @@ What they import that does **not** bring the whole suite (`ONLY_SOME` in `script
 - `build-version.ts`: the version stamp; `tests/unit/build-version.test.ts`. It also stamps every test's `__APP_VERSION__`, and one that cannot load stops any run.
 - `scripts/audio-index.mjs`: makes the recorded voice's index before the run; `tests/unit/audio-index.test.ts`.
 - `tests/support/lxx-shared-ship.ts`: the Septuagint's shared builds; `tests/unit/lxx-shared-ship.test.ts`, the `lxx-align-choose*.test.ts` files and the rest that load it.
+- `tests/support/lxx-watched.ts`: the list that says which changes run the real-data Septuagint tests; `tests/unit/lxx-real-data.test.ts`, `lxx-real-data-watched.test.ts` and every test that reads the real data.
 
 **How a test joins the smoke list**: add its path at the end of `scripts/tests/smoke.txt` with `# <date> <what it caught>`. One the nightly run finds red goes there; one that turns a landing red goes in `failed-before.txt`.
 
