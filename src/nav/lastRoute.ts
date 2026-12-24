@@ -21,7 +21,7 @@ const TRAIL_IN_MEMORY = 100;
 
 /** The paths that are somewhere to come back to. Anything else (the Unlock screen and the licence screen, if they
  * ever had an address) is not kept. */
-const KEPT_PATHS = ['#/', '#/words', '#/import', '#/test', '#/drill', '#/review', '#/today', '#/paradigms', '#/placement', '#/goal', '#/path', '#/ipa', '#/sounds', '#/studyway', '#/aboutyou', '#/memory', '#/requests', '#/conversations', '#/askmore', '#/help', '#/library', '#/lists', '#/about', '#/preface', '#/preface/robinson', '#/lessons/variants', '#/settings', '#/tools', '#/share'];
+const KEPT_PATHS = ['#/', '#/words', '#/import', '#/test', '#/drill', '#/review', '#/today', '#/paradigms', '#/placement', '#/goal', '#/path', '#/ipa', '#/sounds', '#/studyway', '#/aboutyou', '#/memory', '#/requests', '#/conversations', '#/history', '#/askmore', '#/help', '#/library', '#/lists', '#/about', '#/preface', '#/preface/robinson', '#/lessons/variants', '#/settings', '#/tools', '#/share'];
 
 /** The offsets of each address that has any, least recently written first. */
 type StoredScrolls = Record<string, Record<string, number>>;
@@ -122,9 +122,11 @@ function recordEntry(hash: string): void {
   persistTrail();
 }
 
-/** The address of the entry just behind the one he is on, when the trail has it (the entry he came from by the app's own move), else null. */
+/** The address of the entry just behind the one he is on, when the trail has it (the entry he came from by the app's own move), else null. A screen asks as it first draws, before App has noted the
+ * move that opened it (saveLastRoute is an effect): an entry not numbered yet is the one after the last noted. */
 export function previousAddress(): string | null {
-  const at = cursor - 1 - base;
+  const i = entryState()?.i;
+  const at = (typeof i === 'number' ? i : cursor + 1) - 1 - base;
   return at >= 0 && at < trail.length ? trail[at] : null;
 }
 

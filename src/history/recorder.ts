@@ -21,7 +21,8 @@ import { chapterHeard, subscribeReading } from '../speech/readAloud';
 import { afterSheetEntryGone } from '../ui/sheetBack';
 import { setVisibleInterval } from '../ui/visibleInterval';
 import { clearArrows, setArrows, type ArrowPlace, type Way } from './arrows';
-import { behind, changedStops, current, emptyJourney, headed, heard, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
+import { behind, changedStops, current, emptyJourney, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
+import { tellJourney } from './live';
 import { saidNow, watchJumpsInPlace, type Said } from './means';
 import { spotIn, type Spot } from './spot';
 
@@ -232,6 +233,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     if (!journey) return;
     for (const stop of changedStops(journey, next)) dirty.add(stop.id);
     journey = next;
+    // the time counted as the recorder stops is for the store alone
+    if (!stopped) tellJourney(journey, openOnLine);
   };
 
   const hereStop = () => (journey?.here === undefined ? undefined : journey.stops.get(journey.here));
@@ -305,15 +308,18 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     return way === 'back' ? behind(journey) : onward(journey);
   };
 
-  /** Where in a stop an arrow puts him: where he left it, else the verse he went on from or came to. */
-  const arrowPlace = (way: Way): ArrowPlace | undefined => {
-    const stop = arrowStop(way);
+  /** Where in a stop he is put on coming back to it: where he left it, else the verse he went on `from` or came to. */
+  const placeIn = (stop: HistoryStop | undefined, from?: HistoryPlace): ArrowPlace | undefined => {
     const at = current(stop)?.chapter;
     if (!stop || !at) return undefined;
-    const from = way === 'back' && opening === undefined ? hereStop()?.from : undefined;
     const verse = stop.left && same(stop.left.chapter, at) ? stop.left.named : from && same(from, at) ? from.verse : same(stop.place, at) ? stop.place.verse : undefined;
-    const entry = way === 'back' ? entries.behind(stop.id) : undefined;
-    return { stop: stop.id, place: { ...chapterOf(at), ...(verse !== undefined && { verse }) }, ...(entry !== undefined && { entry }) };
+    return { stop: stop.id, place: { ...chapterOf(at), ...(verse !== undefined && { verse }) } };
+  };
+
+  const arrowPlace = (way: Way): ArrowPlace | undefined => {
+    const to = placeIn(arrowStop(way), way === 'back' && opening === undefined ? hereStop()?.from : undefined);
+    const entry = to && way === 'back' ? entries.behind(to.stop) : undefined;
+    return to && { ...to, ...(entry !== undefined && { entry }) };
   };
 
   /** Tells the foot row where its arrows go. */
@@ -335,17 +341,31 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     }
   };
 
+  /** Asks the Reader for the place as he left it, with the verse he left from glowing. */
+  const bring = ({ stop, place }: ArrowPlace): void => {
+    const left = journey?.stops.get(stop)?.left;
+    const spot = left && same(left.chapter, place) ? left : undefined;
+    const { verse = spot?.verse ?? getLastVerse(place.book, place.chapter) ?? 1 } = place;
+    bringBack(place.book, place.chapter, spot?.verse ?? verse, { ...(spot && { offset: spot.offset }), ...(spot?.page !== undefined && { page: spot.page, pages: spot.pages }), ...(place.verse !== undefined && { glow: place.verse }) });
+  };
+
+  /** He tapped a stop of the thread (src/history/live.ts): one on the line he is on opens as he left it, as a new entry, and 'here' moves to it; any other is not the recorder's to open. */
+  const openOnLine = (id: string): boolean => {
+    const to = journey && isOnLine(journey, id) ? placeIn(journey.stops.get(id)) : undefined;
+    if (!to) return false;
+    bring(to);
+    open('forward', to);
+    return true;
+  };
+
   /** He tapped an arrow. */
   const step = (way: Way): void => {
     // a sheet that has just closed takes its entry off with a step back of its own
     if (sheetDepth() > 0) return afterSheetEntryGone(() => (sheetDepth() > 0 ? undefined : step(way)));
     const to = arrowPlace(way);
     if (!to || stepping) return;
-    const { place, stop } = to;
-    const left = journey?.stops.get(stop)?.left;
-    const spot = left && same(left.chapter, place) ? left : undefined;
-    const { verse = spot?.verse ?? getLastVerse(place.book, place.chapter) ?? 1 } = place;
-    bringBack(place.book, place.chapter, spot?.verse ?? verse, { ...(spot && { offset: spot.offset }), ...(spot?.page !== undefined && { page: spot.page, pages: spot.pages }), ...(place.verse !== undefined && { glow: place.verse }) });
+    const { place } = to;
+    bring(to);
     const at = entryNumber();
     const before = previousAddress();
     const beforeIs = before === null ? undefined : placeOf(before);
@@ -537,6 +557,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       // a store that cannot be read is left alone: nothing is recorded over it
       if (stops === null) return;
       journey = stops.length > 0 ? resume(stops, now()) : emptyJourney<HistoryPlace>();
+      if (!stopped) tellJourney(journey, openOnLine);
       if (typeof opening === 'object') opening = unlessHere(opening);
       stamp(window.location.hash);
       entries.note();
@@ -558,6 +579,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       clearTimeout(stepping?.timer);
       stepping = undefined;
       clearArrows(step);
+      tellJourney(undefined);
       unwatch();
       unwatchPlace();
       unwatchHeard();
