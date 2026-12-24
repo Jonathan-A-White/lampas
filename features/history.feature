@@ -259,3 +259,54 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     Then History shows Talks with the talk on John 1
     When he taps the back button to Settings
     Then Settings is shown again
+
+  Scenario: The split offers History, docks the thread, and remembers it
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    When he taps Split at the foot and chooses History
+    Then the dock is History, with John 1 marked "You are here"
+    When he closes the dock and taps Split at the foot
+    Then the dock comes back as History, with John 1 marked "You are here"
+
+  Scenario: A tap on a docked stop moves the passage, keeps the dock open and moves 'You are here'
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    When he taps Split at the foot and chooses History
+    And he taps the docked stop of Genesis 1
+    Then the Reader shows Genesis 1
+    And the dock is History, with Genesis 1 marked "You are here"
+    And History holds 2 stops
+
+  Scenario: A cross-reference followed in the passage adds its stop to the docked thread
+    Given Lampas is opened on Romans 8 with cross-references on
+    And a talk link takes him to John 1
+    And he taps Split at the foot and chooses History
+    When he opens the cross-reference of Hebrews 11 from John 1
+    Then the dock is History, with Hebrews 11 marked "You are here"
+    And the docked thread shows John 1 and Hebrews 11
+
+  Scenario: Shelf and Thread switch in one tap, and a book and a chapter on the docked shelf open the chapter
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    And he taps Split at the foot and chooses History
+    When he taps Shelf in the dock
+    Then the dock shows the shelf of 66 books
+    When he taps Thread in the dock by the same button
+    Then the dock is History, with John 1 marked "You are here"
+    When he taps Shelf in the dock again
+    And he taps the spine of Genesis and then chapter 1
+    Then the Reader shows Genesis 1
+    And the dock is still History
+
+  Scenario: With History docked the clock goes to 'You are here' and opens nothing
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    And he taps Split at the foot and chooses History
+    And he taps Shelf in the dock
+    When he taps the clock at the foot
+    Then the dock is History, with John 1 marked "You are here"
+    And 'You are here' is brought into view and no recent places open

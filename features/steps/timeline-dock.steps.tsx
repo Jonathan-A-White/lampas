@@ -147,7 +147,9 @@ describeFeature(feature, ({ Scenario }) => {
       const at = rows.indexOf('timeline');
       expect(at).toBeGreaterThan(0);
       expect(rows.slice(0, at)).toEqual(['hebrew', 'english']);
-      expect(rows.slice(at + 1).every((row) => row === 'map')).toBe(true);
+      // History's row follows (mw-fi2wq9i.10), and a map stays last
+      expect(rows.slice(at + 1).filter((row) => row !== 'map')).toEqual(['history']);
+      expect(rows.includes('map') ? rows.at(-1) : 'map').toBe('map');
       expect([label, last]).toEqual(['Timeline', 'A map']);
     });
   });

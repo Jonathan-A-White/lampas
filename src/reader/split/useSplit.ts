@@ -46,8 +46,8 @@ export interface Split {
   close(): void;
 }
 
-/** `body`: the least the dock's body needs, in px (default two text lines; a map passes its credit row's). */
-export function useSplit({ body }: { body?: number } = {}): Split {
+/** `body`: the least the dock's body needs, in px (default two text lines; a map passes its credit row's). `across`: the dock's least width side by side. */
+export function useSplit({ body, across }: { body?: number; across?: number } = {}): Split {
   const open = useSplitOpen();
   const saved = useSplitFraction();
   // the share he left it at, held here from the moment he lets go so the dock does not jump back to the saved one while the save lands
@@ -84,7 +84,7 @@ export function useSplit({ body }: { body?: number } = {}): Split {
   }, [footEl]);
 
   const box = dims ? (axis === 'column' ? dims.height : dims.width) : 0;
-  const bounds = boundsOf({ box, body, foot: axis === 'column' ? foot : 0, axis });
+  const bounds = boundsOf({ box, body, foot: axis === 'column' ? foot : 0, axis, across });
   const resting = box > 0 ? sizeOf(fraction, box, bounds) : null;
   const size = live !== null ? clampSize(live, { min: bounds.min - CLOSE_DISTANCE, max: bounds.max }) : resting;
   const closing = live !== null && bounds.min - live >= CLOSE_DISTANCE;

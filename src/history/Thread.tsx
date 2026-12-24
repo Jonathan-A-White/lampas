@@ -38,6 +38,8 @@ export interface ThreadProps<P extends ThreadPlace> {
   doorLeft?: boolean;
   /** an IANA zone, where it is not the phone's own */
   zone?: string;
+  /** it opens at 'You are here' without drawing itself in: beside the passage, which is made again at every chapter */
+  still?: boolean;
   /** the clock's small piece: the rows it keeps to (src/history/threadLayout.ts), and what stands where the time does */
   small?: NonNullable<ThreadOptions<P>['small']> & { when: (start: number) => string };
 }
@@ -107,7 +109,7 @@ const pathOf = (line: Line): string => `M${line.from.x} ${line.from.y}${curve(li
 
 const rem = (size: number): string => `${size}rem`;
 
-export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, talkOf, onTalk, talkName = String, doorLeft, zone, small }: ThreadProps<P>) {
+export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, talkOf, onTalk, talkName = String, doorLeft, zone, small, still = false }: ThreadProps<P>) {
   const box = useRef<HTMLDivElement>(null);
   const picture = useRef<SVGSVGElement>(null);
   const bayFill = useId();
@@ -143,7 +145,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
     if (!opened) return;
     const el = box.current!;
     el.querySelector('[aria-current]')?.scrollIntoView?.({ block: 'center' });
-    if (reducedMotion() || typeof el.animate !== 'function') return;
+    if (still || reducedMotion() || typeof el.animate !== 'function') return;
     // Only what is on the screen draws itself in: the picture is uncovered from the top of the screen down, and each stop's words come as the line reaches them.
     const { top, height } = el.getBoundingClientRect();
     const first = Math.max(0, -top);
@@ -157,7 +159,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
       drawing.push(words.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: (DRAW_MS * 0.8 * (y - first)) / Math.max(1, last - first), easing: 'ease-out', fill: 'backwards' }));
     }
     return () => drawing.forEach((a) => a.cancel());
-  }, [opened]);
+  }, [opened, still]);
 
   if (!thread) return <div ref={box} className="relative w-full" />;
 

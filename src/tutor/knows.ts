@@ -21,6 +21,7 @@ export const NOT_IN_THE_REGISTRY: Readonly<Record<string, string>> = {
   splitText: 'Which text the dock holds beside the passage (Hebrew, English, the Septuagint\'s Greek or English) is what he chose with Split on the Verse view or the dock\'s name, kept so a reload brings it back; the tutor cannot dock a text for him, and is not yet told which text stands beside the passage (the instructions of bible-talk have no room).',
   splitLink: 'Whether the passage and the dock keep to the same verse as either scrolls is the Link button on the dock\'s row, on until he turns it off; it changes nothing the tutor says, and the tutor cannot press it for him.',
   splitTimeline: 'Whether the dock holds the timeline (the dated events and lives under the passage) is what he chose with Timeline on the Split sheet, kept so a reload brings it back; the tutor cannot dock the timeline for him, and is not yet told that it stands beside the passage (the instructions of bible-talk have no room).',
+  splitHistory: 'Whether the dock holds History (the thread of where he has been, or the Shelf) is what he chose with History on the Split sheet, kept so a reload brings it back; the tutor cannot dock it for him, and what it may be told of where he has been is its own switch (mw-fi2wq9i.11).',
   splitSize: 'How tall he dragged the dock is a layout he sets with his thumb, in place; it changes nothing the tutor says, and the tutor cannot move the divider for him.',
 };
 

@@ -40,7 +40,7 @@ function Arrow({ way, step, press }: { way: keyof typeof ARROWS; step: FootStep 
 }
 
 /** `hand` is the side the Split button stands at: the arrows take the other. `covered`: a sheet is over the row, and no control under it is reached. `onClock` is given the top of the clock's button, on the glass. */
-export function FootNav({ back, forward, hand, covered = false, press, onClock, clockOpen = false }: {
+export function FootNav({ back, forward, hand, covered = false, press, onClock, clockOpen = false, docked = false }: {
   back: FootStep | null;
   forward: FootStep | null;
   hand: 'left' | 'right';
@@ -48,12 +48,14 @@ export function FootNav({ back, forward, hand, covered = false, press, onClock, 
   press?: { back: Press; forward: Press };
   onClock?: (top: number) => void;
   clockOpen?: boolean;
+  /** History is beside the passage: the clock opens nothing, it shows where he is there */
+  docked?: boolean;
 }) {
   return (
     <div data-foot-nav="" data-hand={hand} role="group" aria-label="History" inert={covered} className="foot-nav">
       <Arrow way="back" step={back} press={press?.back} />
       {onClock ? (
-        <button type="button" data-way="clock" aria-label="Recent places" aria-haspopup="dialog" aria-expanded={clockOpen} onClick={(event) => onClock(event.currentTarget.getBoundingClientRect().top)}>
+        <button type="button" data-way="clock" aria-label={docked ? 'Show where you are' : 'Recent places'} aria-haspopup={docked ? undefined : 'dialog'} aria-expanded={docked ? undefined : clockOpen} onClick={(event) => onClock(event.currentTarget.getBoundingClientRect().top)}>
           <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="8" cy="8" r="6.25" />
             <path d="M8 4.5V8l2.5 1.5" />

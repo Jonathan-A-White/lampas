@@ -3,8 +3,8 @@
 // verse. The address keeps the book and the chapter (src/nav/route.ts historyViewOf), so the first book and a chapter are each a step the phone's Back undoes, and Back from the Reader finds them again.
 // Another book takes the open one's entry, however many he tries.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { booksInOrder, TANAKH_PARTS } from '../data/canonOrder';
-import { bookOf, NT_BOOKS } from '../data/books';
+import { booksInOrder } from '../data/canonOrder';
+import { bookOf } from '../data/books';
 import type { HistoryPlace, HistoryStop } from '../data/db';
 import { openAtVerse } from '../nav/readerRequest';
 import { historyHash, historyViewOf, openHash, openReader, showHistory, type HistoryView } from '../nav/route';
@@ -15,16 +15,10 @@ import { useDoorRoom } from '../tutor/doorRoom';
 import { focusQuietly } from '../ui/focus';
 import type { Means } from './journey';
 import { Shelf, type ShelfBook, type ShelfSection } from './Shelf';
-import { arrivalOf, chapterTimes, chapterVisits, shelfBooks, timeByBook, verseOfVisit, visitsInside, type HowReached } from './shelfTime';
+import { arrivalOf, chapterTimes, chapterVisits, JEWISH_SECTIONS, shelfBooks, timeByBook, verseOfVisit, visitsInside, type HowReached } from './shelfTime';
 import { stayed } from './threadLayout';
 import { placeName } from './useJourney';
 import type { Shown } from './window';
-
-/** The names on the shelf's edges in the Jewish order; the Christian order has none, and its shelves break where Shelf.tsx does. */
-const JEWISH_SECTIONS: readonly ShelfSection[] = [
-  ...TANAKH_PARTS.map((part) => ({ name: part.heading, codes: part.codes })),
-  { name: 'New Testament', codes: NT_BOOKS.map((b) => b.code) },
-];
 
 const MEANS_SAID: Record<Means, string> = {
   reference: 'By a reference',

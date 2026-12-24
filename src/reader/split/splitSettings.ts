@@ -1,7 +1,7 @@
 // src/reader/split/splitSettings.ts — the split's two settings read and saved (src/settings/definitions/split.ts): whether the dock is open, and the share of the box it takes.
 import { useSyncExternalStore } from 'react';
 import { getSetting, setSetting, useSetting } from '../../settings/store';
-import { readerSplitSetting, splitLinkSetting, splitMapSetting, splitSizeSetting, splitTextSetting, splitTimelineSetting } from '../../settings/definitions/split';
+import { readerSplitSetting, splitHistorySetting, splitLinkSetting, splitMapSetting, splitSizeSetting, splitTextSetting, splitTimelineSetting } from '../../settings/definitions/split';
 import { decodeSplitMap } from '../../maps/splitMap';
 import { fractionOf } from './splitSize';
 import { splitTextOf, type SplitTextKey } from './splitTexts';
@@ -33,6 +33,7 @@ export const openSplitWithMap = async (map: string): Promise<void> => {
   await setSetting(splitMapSetting, map);
   await setSetting(splitTextSetting, '');
   await letTimelineGo();
+  await letHistoryGo();
   await openSplit();
 };
 
@@ -43,6 +44,7 @@ export const openSplitWithText = async (key: SplitTextKey): Promise<void> => {
   if (held?.map) joinDock();
   await setSetting(splitTextSetting, key);
   await letTimelineGo();
+  await letHistoryGo();
   await openSplit();
 };
 
@@ -52,6 +54,7 @@ export const useSplitTimeline = (): boolean => useSetting(splitTimelineSetting) 
 export const openSplitWithTimeline = async (): Promise<void> => {
   joinDock();
   await setSetting(splitTimelineSetting, 'on');
+  await letHistoryGo();
   await openSplit();
 };
 /** A text or a map takes the timeline's place: written after the new one is kept, so the dock never draws a moment with a third thing; nothing is written while the dock holds no timeline. */
@@ -59,18 +62,38 @@ async function letTimelineGo(): Promise<void> {
   if ((await getSetting(splitTimelineSetting)) === 'on') await setSetting(splitTimelineSetting, 'off');
 }
 
-/** What the dock's door on the chapter line brings back (mw-fnvjof.17.414): the timeline, a text, a map, or the sheet 'Beside <chapter>' when the dock has never held anything. */
-export type DockDoorOpens = { opens: 'timeline' } | { opens: 'text'; key: SplitTextKey } | { opens: 'map'; map: string } | { opens: 'sheet' };
+/** Which face of History the dock holds (mw-fi2wq9i.10), following every change; null while it holds none or the setting has not been read yet. While it holds one, the dock shows it, whatever timeline, text or map is kept under it. */
+export const useSplitHistory = (): 'thread' | 'shelf' | null => {
+  const kept = useSetting(splitHistorySetting);
+  return kept === 'thread' || kept === 'shelf' ? kept : null;
+};
+/** Opens the dock with History in it, at the face it already shows, else the thread. */
+export const openSplitWithHistory = async (): Promise<void> => {
+  joinDock();
+  if ((await getSetting(splitHistorySetting)) === 'off') await setSetting(splitHistorySetting, 'thread');
+  await openSplit();
+};
+/** The thread or the Shelf, in the dock that holds History. */
+export const keepSplitHistory = (face: 'thread' | 'shelf'): Promise<void> => setSetting(splitHistorySetting, face);
+/** A timeline, a text or a map takes History's place, written after the new one is kept, as the timeline's going is. */
+async function letHistoryGo(): Promise<void> {
+  if ((await getSetting(splitHistorySetting)) !== 'off') await setSetting(splitHistorySetting, 'off');
+}
+
+/** What the dock's door on the chapter line brings back (mw-fnvjof.17.414): History, the timeline, a text, a map, or the sheet 'Beside <chapter>' when the dock has never held anything. */
+export type DockDoorOpens = { opens: 'history' } | { opens: 'timeline' } | { opens: 'text'; key: SplitTextKey } | { opens: 'map'; map: string } | { opens: 'sheet' };
 
 /** The split's kept settings as the store gives them: a value not read yet, or never kept, is undefined. */
 export interface DockKept {
+  splitHistory?: string | undefined;
   splitTimeline: string | undefined;
   splitText: string | undefined;
   splitMap: string | undefined;
 }
 
-/** Which of the three the door opens, from what the split keeps: the timeline while `splitTimeline` is on, else the text, else the map, else the sheet. A text or a map it cannot read counts as none. Pure. */
+/** Which of the four the door opens, from what the split keeps: History while `splitHistory` is not off, else the timeline while `splitTimeline` is on, else the text, else the map, else the sheet. A text or a map it cannot read counts as none. Pure. */
 export function dockDoorOpens(kept: DockKept): DockDoorOpens {
+  if (kept.splitHistory === 'thread' || kept.splitHistory === 'shelf') return { opens: 'history' };
   if (kept.splitTimeline === 'on') return { opens: 'timeline' };
   const key = splitTextOf(kept.splitText ?? '');
   if (key !== null) return { opens: 'text', key };
@@ -83,7 +106,8 @@ export function useDockDoorOpens(): DockDoorOpens {
   const splitTimeline = useSetting(splitTimelineSetting);
   const splitText = useSetting(splitTextSetting);
   const splitMap = useSetting(splitMapSetting);
-  return dockDoorOpens({ splitTimeline, splitText, splitMap });
+  const splitHistory = useSetting(splitHistorySetting);
+  return dockDoorOpens({ splitHistory, splitTimeline, splitText, splitMap });
 }
 
 /** Whether the Link is on, following every change; true until the setting has been read (it is on by default). */

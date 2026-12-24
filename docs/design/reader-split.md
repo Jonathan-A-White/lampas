@@ -22,6 +22,7 @@ Old Testament's plain English is the Berean Standard Bible (the Majority Standar
 - [Opening and closing](#opening-and-closing)
 - [The divider](#the-divider)
 - [Portrait, sideways and wide](#portrait-sideways-and-wide)
+- [History beside the passage (mw-fi2wq9i.10)](#history-beside-the-passage-mw-fi2wq9i10)
 - [The map pane and a text pane](#the-map-pane-and-a-text-pane)
 - [The Link](#the-link)
 - [A word tap](#a-word-tap)
@@ -127,6 +128,17 @@ column, Left and Right side by side) move it by a tenth of the box, Home goes to
 - **Turning the phone** keeps the size as a fraction of the box (what was a share of the height is the same share of the width) and the scroll of each pane's top verse.
 - **Turn pages** (Settings > Reading): the passage pane turns pages in its shorter box as it does today, the dock scrolls; the Link follows the page's first verse (built in mw-fnvjof.17.3, tests/e2e/reader-split-turn.spec.ts): the passage's top verse is the first verse with a line on the page shown, turning a page moves the linked dock to it, and the dock moved to another verse turns the passage to the page where that verse begins; the page the passage lands on may begin on an earlier verse, and the dock then stays on the verse it led with. The box re-pages when the divider is dragged and the dock follows the new page's first verse. PROVISIONAL, the Governor to confirm.
 
+## History beside the passage (mw-fi2wq9i.10)
+
+The chooser has a `History` row for every chapter, after `Timeline` and before `A map`. The dock then holds History (`src/reader/split/HistoryDock.tsx`; the vault's plans/lampas-history-2026-12-23, split/split.png), over any timeline, text or map kept under it until one of those is chosen again.
+
+- **The thread** (`Thread.tsx`, still: it does not draw itself in, for the Reader is made again at every chapter) of the last seven days, reaching further back when the stop he is on is older. A tap on a stop moves the passage by History's own rule (`live.ts openStop`); the dock stays and `You are here` moves and is kept in sight.
+- **The Shelf**, pressed where a text has `Link`: `Shelf.tsx` with lower spines, over all he has read, scrolling in the dock. A tapped spine brings out the book's chapters he read, most time first, under `‹ All books`; a tapped chapter opens in the passage and the chapters stay. The visits of a chapter are on History's own screen, not in the dock.
+- **The clock** on the foot row, while History is docked, opens nothing: it shows the thread at `You are here`, and is named `Show where you are`.
+- Side by side the dock keeps at least 312 px (`HISTORY_ROW_MIN`), so the name stays a button beside the pill, `Shelf` and `Close`.
+
+The choices of seven days, all time on the Shelf, a chapter tap opening at once and the 312 px are cheap to change.
+
 ## The map pane and a text pane
 
 **The map pane** holds one map. The handle row's name is the map's title (cut with an ellipsis where long; the whole title is in the Maps sheet it opens); the
@@ -197,6 +209,7 @@ Settings (`src/settings/define.ts`, Dexie, live in the Reader as `useReaderSetti
 | `splitMap` | the map's chapter, source and id | read while `splitText` is empty; a reload shows the same map |
 | `splitSize` | a number between 0 and 1 (the fraction of the box the dock takes; Half until he has dragged it) | the dock's size |
 | `splitLink` | `on` \| `off` | the Link; `on` by default |
+| `splitHistory` | `off` \| `thread` \| `shelf` | whether the dock holds History, and which face; over `splitTimeline`, `splitText` and `splitMap` |
 
 A reload brings the split back as it was (his AC 5 of mw-5r3p30.1129). Not remembered: each pane's scroll (the Reader's scroll memory stays the passage's, per
 address; the dock follows the passage on opening, or starts at its top when unlinked). No Settings row draws these (the split is chosen and closed in place);
