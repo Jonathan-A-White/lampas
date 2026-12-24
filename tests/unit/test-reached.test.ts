@@ -1,11 +1,13 @@
+// @vitest-environment node
 // npm run test:reached (scripts/test-reached.ts, docs/test-reached.md; mw-svhwiaj.1): the tests a change can reach, on a small made-up tree, and the stages with a stand-in runner.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { folderTree, mentionsOf, reach, relativeImports } from '../../scripts/tests/reach';
-import { isTest, listed, pick, readList, replayReport, runStages, wholeSuiteReasons, type Pick } from '../../scripts/test-reached';
+import { ALIAS, isTest, listed, pick, readList, replayReport, runStages, wholeSuiteReasons, type Pick } from '../../scripts/test-reached';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import config from '../../vitest.config';
 
 const FILES: Record<string, string> = {
   'src/a.ts': 'export const a = 1;\nexport interface A { n: number }\n',
@@ -205,6 +207,11 @@ describe('a module every test stands on', () => {
     const imported = SET_UP.flatMap((from) => mentionsOf(from, readFileSync(from, 'utf8')).imports.map((name) => relativeImports()(name, from, existsSync)).filter((to) => to !== null));
     expect(imported.length).toBeGreaterThan(5);
     expect(imported.filter((to) => !UNDER_EVERY_TEST.includes(to) && !PART_ONLY.includes(to))).toEqual([]);
+  });
+
+  it("the short run's ALIAS is vitest.config.ts's resolve.alias, so an alias added there is followed too", () => {
+    const aliases = Object.entries(config.resolve!.alias as Record<string, string>);
+    expect(ALIAS).toEqual(Object.fromEntries(aliases.map(([name, path]) => [name, relative(process.cwd(), path).replaceAll('\\', '/').replace(/\.tsx?$/, '')])));
   });
 
   it('is followed through what it imports, a file the change took away too', () => {

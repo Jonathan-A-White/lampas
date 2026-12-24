@@ -22,8 +22,8 @@ const isScript = (path: string): boolean => /^scripts\//.test(path) || !path.inc
 const byNameOnly = (path: string): boolean => path === 'CHANGELOG.md' || path === 'public/changelog.json';
 /** The Septuagint's shared build hashes all of src/ and scripts/ to name its cache (BUILD_INPUTS); what it uses of them it imports, and that is followed. Without this every app change runs an hour of worker time. */
 const notARead = (module: string, named: string): boolean => module === 'tests/support/lxx-shared-ship.ts' && (named === 'src' || named === 'scripts');
-// vitest.config.ts's own alias
-const ALIAS = { 'virtual:pwa-register': 'tests/support/pwa-register' };
+/** A copy of vitest.config.ts's resolve.alias, a file without its ending; tests/unit/test-reached.test.ts fails when the two differ. */
+export const ALIAS = { 'virtual:pwa-register': 'tests/support/pwa-register' };
 const imports = relativeImports(ALIAS);
 
 /** The files of a checked-in list: a path a line, `#` starts a comment. */
