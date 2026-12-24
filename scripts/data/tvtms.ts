@@ -1028,6 +1028,8 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: '2ki 5:17', tail: 'by reason of this thing.', greek: '2ki 5:18' },
   { usfm: '2ki 5:26', head: 'Whence come you, Giezi? and Giezi said, Your servant has not been hither or there.', greek: '2ki 5:25' },
   { usfm: '2ki 6:3', head: 'And he said, Go.', greek: '2ki 6:2' },
+  // mw-u2w5klk.349.443: Brenton's Daniel 9:4 ends 'we have sinned,', which Swete prints as the first word of 9:5 (ἡμάρτομεν).
+  { usfm: 'dan 9:4', tail: 'we have sinned,', greek: 'dan 9:5' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */
