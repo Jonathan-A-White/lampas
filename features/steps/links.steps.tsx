@@ -14,6 +14,7 @@ import { forgetTrail, restoreLastRoute } from '../../src/nav/lastRoute';
 import { readerOf } from '../../tests/support/routes';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { seedHisWords } from '../../tests/support/his-words';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -54,6 +55,8 @@ async function openLink(hash: string): Promise<void> {
   cleanup();
   clearBus();
   forgetTrail();
+  vi.unstubAllGlobals();
+  holdCopiedTimers();
   window.localStorage.clear();
   stubChapterFetch();
   stubClipboard(false);

@@ -18,6 +18,7 @@ import { placeLineButton } from '../../tests/support/place-line';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { openSettingsGroup } from '../../tests/support/settings-pages';
 import { openSettings } from '../../tests/unit/openSettings';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -38,6 +39,7 @@ async function openFresh(settings: Record<string, string> = {}): Promise<void> {
   forgetTrail();
   forgetScrolls();
   vi.unstubAllGlobals();
+  holdCopiedTimers();
   window.localStorage.clear();
   stubChapterFetch();
   copied = [];

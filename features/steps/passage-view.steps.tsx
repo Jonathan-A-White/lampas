@@ -24,6 +24,7 @@ import { makeFakePostern, POSTERN_ORIGIN, READING_ANSWER, SYNERGEI_ANSWER, type 
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
 import { seedHisWords } from '../../tests/support/his-words';
 import { findButton } from '../../tests/support/find-button';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -63,6 +64,7 @@ async function open({ speaks = false, tutor = false, recorder = false, hash = ''
   stopReading();
   clearBus();
   vi.unstubAllGlobals();
+  holdCopiedTimers();
   window.localStorage.clear();
   window.localStorage.setItem(DEVICE_KEY_STORAGE_KEY, PHONE_KEY);
   window.history.replaceState(null, '', `/${hash}`);

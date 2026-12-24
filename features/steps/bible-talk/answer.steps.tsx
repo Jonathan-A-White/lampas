@@ -8,6 +8,7 @@ import { expect } from 'vitest';
 import { describeFeature, loadFeature } from '@amiceli/vitest-cucumber';
 import { db } from '../../../src/data/db';
 import { exchangeMarkdown } from '../../../tests/support/exchange';
+import { holdCopiedTimers } from '../../../tests/support/hold-timers';
 import { type FakePostern, TALK_ANSWER } from '../../../tests/support/fake-postern';
 import { type FakeSynth } from '../../../tests/support/fake-speech';
 import { answerShowsUnderQuestion, clipboard, endScenario, fake, open, openTalk, selectVerse28, send, sendAndWait, sheet, spokenAt, synth, turns, turnsKept, user } from './support';
@@ -39,6 +40,11 @@ const cleaning = (f: FakePostern): void =>
 const markdownAnswer = (f: FakePostern): void => void (f.autoReply = { status: 'answered', answer: { answer: MARKDOWN_ANSWER, words: [] } });
 const htmlAnswer = (f: FakePostern): void =>
   void (f.autoReply = { status: 'answered', answer: { answer: 'Here it is: <img src=x onerror=alert(1)>', words: [] } });
+/** The Copy scenarios' Given: what a turn says after Copy stays until the next look. After `open`, which drops every stubbed global. */
+const openCopying = async (...args: Parameters<typeof open>): Promise<void> => {
+  await open(...args);
+  holdCopiedTimers();
+};
 const answerBox = (): HTMLElement => {
   const box = sheet().querySelector<HTMLElement>('[data-talk-a]');
   if (!box) throw new Error('no answer yet');
@@ -187,7 +193,7 @@ describeFeature(
     });
 
     Scenario('Copy on a turn puts the exchange on the clipboard as Markdown', ({ Given, And, When, Then }) => {
-      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern whose answers clean up his question', () => open(cleaning));
+      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern whose answers clean up his question', () => openCopying(cleaning));
       And('he selects verse 28', selectVerse28);
       And('he opens Talk', openTalk);
       When('he sends {string}', (_, question: string) => sendAndWait(question));
@@ -201,7 +207,7 @@ describeFeature(
     });
 
     Scenario("A talk about the chapter copies the chapter's link", ({ Given, And, When, Then }) => {
-      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern', () => open());
+      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern', () => openCopying());
       And('he opens Talk', openTalk);
       When('he sends {string}', (_, question: string) => sendAndWait(question));
       And('he taps Copy on the {word} turn', (_, ordinal: string) => user.click(copyButton(ordinal)));
@@ -211,7 +217,7 @@ describeFeature(
     });
 
     Scenario('With several turns in the sheet each Copy copies only its own', ({ Given, And, When, Then }) => {
-      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern', () => open());
+      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern', () => openCopying());
       And('he selects verse 28', selectVerse28);
       And('he opens Talk', openTalk);
       When('he sends {string}', (_, question: string) => sendAndWait(question));
@@ -233,7 +239,7 @@ describeFeature(
     });
 
     Scenario('Under his own turn a Copy puts exactly what he said on the clipboard', ({ Given, And, When, Then }) => {
-      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern whose answers clean up his question', () => open(cleaning));
+      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern whose answers clean up his question', () => openCopying(cleaning));
       And('he opens Talk', openTalk);
       When('he sends {string}', (_, question: string) => sendAndWait(question));
       And('he taps Copy under the {word} question', (_, ordinal: string) => user.click(copyQuestion(turn(ordinal))));
@@ -247,7 +253,7 @@ describeFeature(
 
     Scenario('A question that could not be sent has a Copy beside the failure', ({ Given, And, When, Then }) => {
       Given('Lampas is opened on Romans 8 with a talk behind a fake Postern that cannot be reached', () =>
-        open((f) => {
+        openCopying((f) => {
           f.autoReply = { status: 'answered', answer: TALK_ANSWER };
           f.down = true;
         }),
@@ -268,7 +274,7 @@ describeFeature(
     });
 
     Scenario('A question the tutor has not answered yet can be copied', ({ Given, And, When, Then }) => {
-      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern that holds its answers', () => open((f) => void (f.autoReply = undefined)));
+      Given('Lampas is opened on Romans 8 with a talk behind a fake Postern that holds its answers', () => openCopying((f) => void (f.autoReply = undefined)));
       And('he opens Talk', openTalk);
       When('he sends {string}', (_, question: string) => send(question));
       And('he taps Copy under the unsent question', async () => user.click(copyQuestion(await unsentQuestion())));
