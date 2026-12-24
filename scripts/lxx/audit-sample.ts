@@ -12,7 +12,7 @@
 // check, with no Morpheus cache (data/lxx/morpheus is git-ignored, so a word settled through it would not be the same on every checkout) and no choices file
 // (a choice is layer 3, which this audit does not sample). Nothing is filtered or weighted: a word is in a pool when its layer says so. Writes nothing.
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseUsfm, usfmFileOf, carriedAsGreek, LXX2012_RAW } from '../data/lxx2012';
 import { OT_BOOKS } from '../data/tvtms';
@@ -105,7 +105,7 @@ export async function sample(rawDir: string = RAW_DIR, seed: number = SEED): Pro
 /** Brenton's English (LXX2012) of a book, by the Greek's 'chapter:verse'; a verse bridge answers each verse it spans. */
 function brentonOf(rawDir: string, code: string): Map<string, string> {
   const usfmCode = OT_BOOKS[OLD_TESTAMENT.findIndex(([c]) => c === code)];
-  const file = usfmFileOf(resolve(dirname(rawDir), LXX2012_RAW), usfmCode);
+  const file = usfmFileOf(join(rawDir, LXX2012_RAW), usfmCode);
   const out = new Map<string, string>();
   if (!file) return out;
   for (const chapter of parseUsfm(readFileSync(file, 'utf8')).chapters) {
