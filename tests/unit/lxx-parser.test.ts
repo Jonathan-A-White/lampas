@@ -56,6 +56,7 @@ import {
   formNameLemma,
   formNameReadings,
   indeclinableNames,
+  nearNameSpellings,
   isCapital,
   isThinLone,
   nameBesideMorpheus,
@@ -1995,5 +1996,21 @@ describe('a name read by its ending is offered more than one case (mw-u2w5klk.84
     expect(readings('Ἔλαβον')).not.toContain(nfc('Ἔλαβον N-NSN'));
     expect(readings('Μωσῆς')).not.toContain(nfc('Μωσῆς N-ASF'));
     expect(readings('Μωσῆς')).not.toContain(nfc('Μωσῆς N-DSF'));
+  });
+});
+
+describe('the spellings of names one letter from a form (mw-u2w5klk.815)', () => {
+  const names = { spelling: new Map([['ισραηλ', [{ lemma: nfc('Ἰσραήλ'), genders: ['M'] }]], ['σαλα', [{ lemma: nfc('Σαλά'), genders: ['M'] }]], ['βαλακ', [{ lemma: nfc('Βαλάκ'), genders: ['M'] }]]]), lemma: new Map() };
+
+  it('lists a swap of the last letter first, then another swap, then a letter dropped or added, by the letters without accents', () => {
+    expect(nearNameSpellings(nfc('Ἰσραὴγ'), names)).toEqual(['ισραηλ']);
+    expect(nearNameSpellings(nfc('Βάλα'), names)).toEqual(['σαλα', 'βαλακ']);
+    expect(nearNameSpellings(nfc('Σαλά͂ς'), names)).toEqual(['σαλα']);
+  });
+
+  it('lists none for a form that spells a name, one two letters away, or a word in lower case', () => {
+    expect(nearNameSpellings(nfc('Σαλά'), names)).toEqual([]);
+    expect(nearNameSpellings(nfc('Ἰσρεὴδ'), names)).toEqual([]);
+    expect(nearNameSpellings(nfc('ἰσραὴγ'), names)).toEqual([]);
   });
 });

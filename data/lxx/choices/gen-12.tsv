@@ -145,7 +145,7 @@ Gen.46:20#47	N-NSM	Ταάμ		0.80
 Gen.46:20#50	N-GSM	Σουταλαάμ		0.80	
 Gen.46:20#51	N-NSM	Ἐδέμ		0.80	
 Gen.46:21#3	N-GSM	Βενιαμίν		0.80	
-Gen.46:21#4	N-NSM	Βάλα	guess	0.40	guess: the model answered with no candidates
+Gen.46:21#4	N-NSM	Βάλα		0.80	
 Gen.46:21#6	N-NSM	Χόβωρ		0.80	
 Gen.46:21#8	N-NSM	Ἀσβήλ		0.80	
 Gen.46:21#12	N-GSM	Βαλά		0.80	

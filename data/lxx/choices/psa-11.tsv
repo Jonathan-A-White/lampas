@@ -607,7 +607,7 @@ Psa.125:3#1	V-AAI-3S	μεγαλύνω		0.80
 Psa.125:3#8	V-PPP-NPM	εὐφραίνω		0.80	
 Psa.125:4#1	V-AAM-2S	ἐπιστρέφω		0.80	
 Psa.125:4#7	T-NSM	ὁ		0.80	
-Psa.125:4#8	N-NSM	χείμαρρος	guess	0.40	guess: the model chose outside the candidates
+Psa.125:4#8	N-NSM	χείμαρρος		0.80	
 Psa.125:6#4	V-IAI-3P	κλαίω		0.80	
 Psa.125:6#6	T-APN	ὁ		0.80	
 Psa.125:6#7	N-APN	σπέρμα		0.80	

@@ -557,7 +557,7 @@ Deu.3:16#13	N-GSM	Ἀρνών		0.80
 Deu.3:16#16	T-GSM	ὁ		0.80	
 Deu.3:16#17	N-GSM	Ἰαβόκ		0.80	
 Deu.3:16#18	T-NSM	ὁ		0.80	
-Deu.3:16#19	N-NSM	χείμαρρος	guess	0.40	guess: the model chose outside the candidates
+Deu.3:16#19	N-NSM	χείμαρρος		0.80	
 Deu.3:16#20	N-NSN	ὅριον		0.80	
 Deu.3:16#23	N-GSM	Ἀμμάν		0.80	
 Deu.3:17#3	N-NSF	Ἀραβά		0.80	

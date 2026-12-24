@@ -104,10 +104,13 @@
 //      (Χούς beside χοῦς, Gen.10:7#3) is also the name, the form as its lemma in each case of both genders; Αἰθιόπισσαν and Ἀράβισσαν, which no rule read, are the nouns in -ισσα. Ἅδα (1Ch.8:9#5), Ὠραί (1Ch.11:28#1) and Ἁνές (2Ki.19:13#13) already had their name readings on main.
 //  34. slice 3 of that fold (story mw-u2w5klk.959, of .940; `nameAmongGuesses` and `neverCapitalisedName`): a capital in -ς that only a particle of other letters reads (Ὢς beside ὡς, Gen.10:23#4, 1Ch.1:42#11; Ἁνάς beside ἀνά, 1Ch.19:2#9), opening a clause or mid-clause, is also the name; and a lower-case word of
 //      a Hebrew name's ending with the stress alone on its last syllable (φαλδὰς, χαβραθὰ, ἀργὰβ, ἐσεφεὶν) is read as that name where Swete writes its capital spelling nowhere (capitalForm false), none for an enclitic's verb, a common noun in -ιάς, a glued word or the ephod.
+//  35. a name one letter off, and a contracted nominative (story mw-u2w5klk.949, slice 1 of a fold of .728 and .815): a capital word no lexicon reads is also offered the names that do not decline one letter from it, after
+//      the form's own readings (`nameOneLetterApart`, last of all; Βάλα, Gen.46:21#4, which had none); χειμάρρους is χείμαρρος N-NSM too (`missedReadings`, 2Ki.3:17#14). Ὀχοζείας (2Ki.1:3#15) and Βαιθσαρεῖσα N-GSF
+//      (2Ki.4:42#5) already passed on main.
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { caseOf, formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, iasNameForm, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, widerNameReadings, type Candidate, type Parser } from './parser';
+import { caseOf, formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, iasNameForm, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, nearNameReadings, widerNameReadings, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -1724,7 +1727,7 @@ export function completeReadings(
   outs: readonly Out[],
   formOf: (ref: string) => string,
   morpheus?: MorpheusCache,
-  parser?: Pick<Parser, 'lexicon' | 'ntPos'>,
+  parser?: Pick<Parser, 'lexicon' | 'ntPos'> & Partial<Pick<Parser, 'names'>>,
   context: CompleteContext = {},
 ): Out[] {
   return outs.map((word) => {
@@ -1860,10 +1863,31 @@ export function completeReadings(
     const named = guessedNames.length ? { ...marked, candidates: [...marked.candidates, ...guessedNames] } : marked;
     // a name and the common word its letters spell, and a name's cases (story mw-u2w5klk.774): last, on the readings as they stand
     const settled = nameVersusCommon(named.candidates, form, context.capital?.(word.ref) === true, context.lowerCase?.(form) === true);
+    // a name one letter from a form no lexicon reads (story mw-u2w5klk.949): after every rule, so none reads it as the form's own
+    const near = parser.names ? nameOneLetterApart(settled.candidates, form, parser.names) : [];
+    if (near.length) settled.candidates = [...settled.candidates, ...near];
     // the order, last, so that no reading is added or dropped by it: a form the New Testament lacks has the readings a lexicon's analysis of the form itself gives lead the rules' that it does not (story mw-u2w5klk.848)
     const ordered = known && !isCapital(form) && word.notes.includes(NOTE_NOT_IN_NT) ? morpheusFirst(settled.candidates, known.analyses) : settled.candidates;
-    return settled.added ? { ...named, candidates: ordered, notes: named.notes.includes(NOTE_COMPLETED) ? named.notes : [...named.notes, NOTE_COMPLETED] } : { ...named, candidates: ordered };
+    return settled.added || near.length ? { ...named, candidates: ordered, notes: named.notes.includes(NOTE_COMPLETED) ? named.notes : [...named.notes, NOTE_COMPLETED] } : { ...named, candidates: ordered };
   });
+}
+
+export const VIA_NAME_ONE_LETTER = 'a name that does not decline one letter from this form, which no lexicon reads: the name, if Swete\'s print has a letter wrong';
+
+/**
+ * A capitalised word that no lexicon reads (every shown reading is from the form alone, or there is none) is also offered the names one letter from it (parser.ts nearNameReadings), after the form's own readings: the word
+ * may be a name of its own. A word with no reading at all gets the form itself as a lemma first, so the model is not held to a neighbour (Βάλα, Gen.46:21#4, beside Σαλά and Βαλάκ).
+ */
+function nameOneLetterApart(candidates: readonly WordCandidate[], form: string, names: Parser['names']): WordCandidate[] {
+  const shown = candidates.filter((c) => !c.hidden);
+  // (under the form's own lemma, the indeclinable noun's cases a rule adds, and Morpheus's reading, which rulesOwnReadings labels 'form' afterwards (Ἐσρών, Rut.4:19#1), are from the form too)
+  const own = new Set(shown.filter((c) => c.source === 'form').map((c) => c.lemma));
+  const fromForm = (c: WordCandidate): boolean => c.source === 'form' || (own.has(c.lemma) && (c.source === 'morpheus' || (c.source === undefined && c.beside === true)));
+  if (!isCapital(form) || !shown.every(fromForm)) return [];
+  const near = nearNameReadings(form, candidates, names).map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_ONE_LETTER), source: 'name' as const }));
+  if (near.length === 0 || shown.length > 0) return near;
+  const itself = formNameCandidates(form.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC'));
+  return [...itself.map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_ONE_LETTER), source: 'form' as const })), ...near];
 }
 
 export const VIA_NAME_AMONG_GUESSES = 'a capital mid-clause that Swete writes in lower case nowhere and that only the rules\' guesses at a common noun read (Χούς beside χοῦς, Gen.10:7#3): the form as the name\'s lemma, in every case of both genders';
@@ -3085,6 +3109,7 @@ function shapeReadings(candidates: readonly WordCandidate[], form: string, ref: 
 }
 
 export const VIA_NUMERAL_FEMININE = 'the feminine of the numeral adjective χίλιοι (χιλίαν, χιλίας): a noun in -ιάς (χιλιάς, the thousand) has the same ending and hides it';
+export const VIA_CONTRACTED_NOMINATIVE = 'a masculine in -ρρος: the contracted -ρρους is its nominative singular beside its accusative plural (χειμάρρους)';
 export const VIA_GENITIVE_ACCUSATIVE = 'a first-declension feminine in -α: the -ας of its genitive singular is also its accusative plural (ὑδρείας)';
 export const VIA_PLURAL_IS = 'a noun in -ις: its plural in -εις is the nominative, the vocative and the accusative alike (πράξεις)';
 export const VIA_LOST_LETTER = 'a spelling of Swete\'s that lost a letter of the lemma (Λευείας for Λευείτας, the Levites in the accusative)';
@@ -3145,6 +3170,12 @@ function missedReadings(candidates: readonly WordCandidate[], form: string, pars
     const nouns = /^N-[NVA]P([MF])$/.exec(c.morph);
     if (!nouns || c.hidden || isCapital(c.lemma) || !/ισ$/.test(bareOf(c.lemma)) || letters !== `${bareOf(c.lemma).slice(0, -2)}εισ`) continue;
     for (const k of 'NVA') if (!owned(c.lemma, `N-${k}P${nouns[1]}`)) out.push(beside(c.lemma, `N-${k}P${nouns[1]}`, VIA_PLURAL_IS));
+  }
+  // the nominative singular of a masculine in -ρρος is written contracted, -ρρους, as its accusative plural is (ὁ χειμάρρους οὗτος, 2Ki.3:17#14; story mw-u2w5klk.949)
+  for (const c of [...out]) {
+    const lemma = bareOf(c.lemma);
+    if (c.hidden || !c.morph.startsWith('N-') || !/ρροσ$/.test(lemma) || letters !== `${lemma.slice(0, -2)}ουσ` || owned(c.lemma, 'N-NSM')) continue;
+    if ((parser?.lexicon.get(lemma) ?? []).some((e) => e.lemma === c.lemma && /(^|[^A-Z])N-M($|[^A-Z])/.test(e.pos))) out.push(beside(c.lemma, 'N-NSM', VIA_CONTRACTED_NOMINATIVE));
   }
   // the -ας of a first-declension feminine in -α (ὑδρία, σοφία, ἡμέρα) is its genitive singular and its accusative plural (story mw-u2w5klk.744: Jdg.7:16#16 ὑδρείας, which the rules read as the genitive alone, and
   // Morpheus as another lemma's accusative); the iota is the lemma's whether Swete writes it ι or ει, and a noun in -σσα or -ττα has -ης in the genitive, so its -ας is the plural alone

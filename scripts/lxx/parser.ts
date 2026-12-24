@@ -356,9 +356,14 @@ export function nameCandidates(form: string, have: ReadonlyArray<{ lemma: string
       if (e) found.set(e.lemma, e);
     }
   }
+  return readingsOfNames(found.values(), have);
+}
+
+/** Every case of each name's gender in the name's own lemma, less the readings `have` already holds, in the order of the cases. */
+function readingsOfNames(entries: Iterable<NameEntry>, have: ReadonlyArray<{ lemma: string; morph: string }>): Array<{ lemma: string; morph: string }> {
   const owned = new Set(have.map((c) => `${c.lemma}|${c.morph}`));
   const out: Array<{ lemma: string; morph: string }> = [];
-  for (const e of found.values()) {
+  for (const e of entries) {
     for (const g of e.genders.length ? e.genders : GENDERS) {
       for (const c of NAME_CASES) {
         const morph = `N-${c}S${g}`;
@@ -367,6 +372,54 @@ export function nameCandidates(form: string, have: ReadonlyArray<{ lemma: string
     }
   }
   return out;
+}
+
+// ---------------------------------------------------------------- names one letter from a form (story mw-u2w5klk.949)
+
+/** The letters themselves, and the letters less each one of them: two strings one letter apart (a swap, a drop or an addition) share one of these. */
+const shortened = (letters: string): string[] => [letters, ...[...letters].map((_, i) => `${letters.slice(0, i)}${letters.slice(i + 1)}`)];
+const NEAR_INDEXES = new WeakMap<NameIndex, Map<string, string[]>>();
+
+/** How two spellings differ by one letter: 0 the last letter swapped, 1 another letter swapped, 2 one letter dropped or added; undefined when they are not one letter apart. */
+function oneLetterApart(a: string, b: string): 0 | 1 | 2 | undefined {
+  if (a.length === b.length) {
+    const differ = [...a].flatMap((ch, i) => (ch === b[i] ? [] : [i]));
+    return differ.length !== 1 ? undefined : differ[0] === a.length - 1 ? 0 : 1;
+  }
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  return long.length === short.length + 1 && shortened(long).includes(short) ? 2 : undefined;
+}
+
+/**
+ * The spellings of names that do not decline (names.spelling, bare letters) one letter from a capitalised form that is itself none: what a misprint of Swete's may stand for (.815: any letter, not only the γ for λ of
+ * misprintedNameForm). A swap of the last letter first, then another swap, then a letter dropped or added. It is a resemblance and no proof (Γαί is as near Γάδ): the caller offers the name beside the form's own readings.
+ */
+export function nearNameSpellings(form: string, names: NameIndex): string[] {
+  if (!isCapital(form)) return [];
+  const letters = bareOf(form);
+  if (names.spelling.has(letters)) return [];
+  let index = NEAR_INDEXES.get(names);
+  if (!index) {
+    NEAR_INDEXES.set(names, (index = new Map()));
+    for (const spelling of names.spelling.keys()) {
+      for (const key of new Set(shortened(spelling))) index.set(key, [...(index.get(key) ?? []), spelling]);
+    }
+  }
+  const near = new Map<string, number>();
+  for (const key of shortened(letters)) {
+    for (const spelling of index.get(key) ?? []) {
+      const how = oneLetterApart(letters, spelling);
+      if (how !== undefined) near.set(spelling, how);
+    }
+  }
+  return [...near.keys()].sort((a, b) => near.get(a)! - near.get(b)! || byCode(a, b));
+}
+
+/** Every case of the names one letter from a form (nearNameSpellings), in that order, less the readings `have` already holds. */
+export function nearNameReadings(form: string, have: ReadonlyArray<{ lemma: string; morph: string }>, names: NameIndex): Array<{ lemma: string; morph: string }> {
+  const found = new Map<string, NameEntry>();
+  for (const spelling of nearNameSpellings(form, names)) for (const e of names.spelling.get(spelling) ?? []) found.set(e.lemma, e);
+  return readingsOfNames(found.values(), have);
 }
 
 // ---------------------------------------------------------------- names no lexicon has: the form as its own lemma (story mw-u2w5klk.19)
