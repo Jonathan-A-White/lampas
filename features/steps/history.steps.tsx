@@ -8,7 +8,7 @@ import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
 import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { db, type HistoryStop } from '../../src/data/db';
-import { listStops } from '../../src/data/repositories/stops';
+import { keepStops, listStops } from '../../src/data/repositories/stops';
 import { clearBus } from '../../src/events/bus';
 import { resume } from '../../src/history/journey';
 import { historyWritesSettled } from '../../src/history/recorder';
@@ -39,7 +39,7 @@ let skew = 0;
 /** What was on screen at each write of a stop of John 1: the heading of the page, and how many verses it drew. */
 const writes: Array<{ title: string; verses: number }> = [];
 
-async function open(hash = '/', title = 'Romans 8', crossRefs = false): Promise<void> {
+async function open(hash = '/', title = 'Romans 8', crossRefs = false, before: HistoryStop[] = []): Promise<void> {
   cleanup();
   stopReading();
   await sheetEntriesGone();
@@ -61,6 +61,7 @@ async function open(hash = '/', title = 'Romans 8', crossRefs = false): Promise<
   await db.open();
   await Promise.all([db.words.clear(), db.meta.clear(), db.settings.clear(), db.talks.clear(), db.grammarKnown.clear(), db.stops.clear()]);
   await seedHisWords();
+  await keepStops(before);
   if (crossRefs) await db.settings.put({ key: 'crossRefs', value: 'on' });
   writes.length = 0;
   const bulkPut = db.stops.bulkPut.bind(db.stops);
@@ -162,6 +163,17 @@ const arrow = (name: string) => waitFor(() => {
 const tapsArrow = async (_: unknown, name: string): Promise<void> => user.click(await arrow(name));
 /** The verse that glows as he lands on it. */
 const glows = (verse: number) => waitFor(() => expect(document.querySelector('[data-reader] [data-landed]')).toHaveAttribute('data-verse', String(verse)));
+
+const chip = (): string | null => document.querySelector('[data-trail-chip]')?.getAttribute('aria-label') ?? null;
+const chipAndArrowAre = async (_: unknown, name: string): Promise<void> => {
+  await arrow(name);
+  await waitFor(() => expect(chip()).toBe(name));
+};
+const shownWithItsList = async (): Promise<void> => {
+  await onChapter('John 1');
+  await glows(10);
+  await waitFor(() => expect(document.querySelector('[data-xref-sheet]')).not.toBeNull());
+};
 
 const holds = (count: number) => waitFor(async () => expect(await stops()).toHaveLength(count));
 const nameOf = (stop: HistoryStop) => `${stop.place.book} ${stop.place.chapter}`;
@@ -299,11 +311,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
     When('he opens Hebrews 11:3 from the cross-references of verse 10', openCrossReference);
     And('he taps the arrow {string}', tapsArrow);
-    Then('the Reader shows John 1 with verse 10 glowing and its list of cross-references open again', async () => {
-      await onChapter('John 1');
-      await glows(10);
-      await waitFor(() => expect(list()).not.toBeNull());
-    });
+    Then('the Reader shows John 1 with verse 10 glowing and its list of cross-references open again', shownWithItsList);
     When('he closes the list and taps the arrow {string}', async (_, name: string) => {
       await user.keyboard('{Escape}');
       await waitFor(() => expect(list()).toBeNull());
@@ -347,5 +355,34 @@ describeFeature(feature, ({ Scenario }) => {
       const j = resume(await stops(), Date.now());
       expect(nameOf(j.stops.get(j.here!)!)).toBe('jhn 1');
     });
+  });
+
+  Scenario('The chip back to a cross-reference and the arrow never lead to different places', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on John 1 with cross-references on', () => open('/#/?b=jhn&c=1&view=english&weave=off', 'John 1', true));
+    And('he has read there for 11 seconds', () => {
+      skew += 11_000;
+    });
+    When('he opens Hebrews 11:3 from the cross-references of verse 10', openCrossReference);
+    Then('the chip and the arrow are both {string}', chipAndArrowAre);
+    When('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    Then('the arrow is {string} and there is no chip', async (_, name: string) => {
+      await arrow(name);
+      expect(chip()).toBeNull();
+    });
+    When('he taps the arrow {string}', async (_, name: string) => {
+      await tapsArrow(_, name);
+      await onChapter('Hebrews 11');
+    });
+    Then('both are {string} again', chipAndArrowAre);
+  });
+
+  Scenario('Left before ten seconds by a cross-reference, the chapter the app opened on is still where Back goes', ({ Given, When, Then }) => {
+    Given('Lampas is opened on John 1 with cross-references on, his last stop being Genesis 1', () =>
+      open('/#/?b=jhn&c=1&view=english&weave=off', 'John 1', true, [{ id: 'gen', place: { book: 'gen', chapter: 1 }, means: 'picker', visits: [{ chapter: { book: 'gen', chapter: 1 }, start: Date.now() - 86_400_000, length: 60_000, listened: false }] }]),
+    );
+    When('he opens Hebrews 11:3 from the cross-references of verse 10', openCrossReference);
+    Then('the chip and the arrow are both {string}', chipAndArrowAre);
+    When('he taps the arrow {string}', tapsArrow);
+    Then('the Reader shows John 1 with verse 10 glowing and its list of cross-references open again', shownWithItsList);
   });
 });

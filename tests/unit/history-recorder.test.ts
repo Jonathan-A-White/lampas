@@ -6,7 +6,9 @@ import type { Chapter } from '../../src/data/chapter';
 import { db, type HistoryStop } from '../../src/data/db';
 import { keepStops, listStops } from '../../src/data/repositories/stops';
 import { resume } from '../../src/history/journey';
+import { arrowsNow, stepAlong } from '../../src/history/arrows';
 import { historyWritesSettled, startHistoryRecorder, type RecorderSeams } from '../../src/history/recorder';
+import { jumpedInPlace } from '../../src/history/means';
 import { forgetTrail, restoreLastRoute, saveLastRoute } from '../../src/nav/lastRoute';
 import { closeVerse, navigate, openHash, openReader, openVerse, replaceHash, watchAddress } from '../support/routes';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
@@ -579,5 +581,103 @@ describe('read aloud', () => {
     await heard.hear({ book: 'jhn', chapter: 1 });
     const [jhn] = await stops();
     expect(jhn.visits.map((v) => v.length)).toEqual([5 * MIN]);
+  });
+});
+
+describe('the arrows at the foot', () => {
+  const chapterNow = () => window.location.hash.replace(/^#\/\?/, '').replace(/&view.*/, '');
+  const shown = () => {
+    const { back, forward } = arrowsNow();
+    const name = (to: typeof back) => to && `${to.place.book} ${to.place.chapter}${to.place.verse === undefined ? '' : `:${to.place.verse}`}`;
+    return [name(back), name(forward)];
+  };
+  /** Taps an arrow and waits for it to have landed. */
+  async function tap(way: 'back' | 'forward', want: string): Promise<void> {
+    clock += MIN;
+    stepAlong(way);
+    await until(() => expect(chapterNow()).toBe(want));
+    await idle();
+  }
+
+  it('go back and forward along the stops he has, add none, and have nowhere to go at the ends', async () => {
+    await start();
+    expect(shown()).toEqual([undefined, undefined]);
+    await after(SOON, read('gen', 1));
+    await after(1, read('jhn', 1));
+    await after(1, read('heb', 11));
+    expect(shown()).toEqual(['jhn 1', undefined]);
+    await tap('back', 'b=jhn&c=1');
+    expect(shown()).toEqual(['gen 1', 'heb 11']);
+    await tap('back', 'b=gen&c=1');
+    expect(shown()).toEqual([undefined, 'jhn 1']);
+    await tap('forward', 'b=jhn&c=1');
+    await tap('forward', 'b=heb&c=11');
+    expect(shown()).toEqual(['jhn 1', undefined]);
+    expect(places(await stops())).toEqual(['gen 1', 'jhn 1', 'heb 11']);
+  });
+
+  it('Back over the pages turned in a stop goes to the page he left in the one before, in one step', async () => {
+    await start();
+    await after(SOON, read('gen', 1));
+    await after(1, read('jhn', 1));
+    await after(1, read('jhn', 2));
+    await after(1, read('jhn', 3));
+    await after(1, read('heb', 11));
+    expect(shown()).toEqual(['jhn 3', undefined]);
+    await tap('back', 'b=jhn&c=3');
+    await tap('back', 'b=gen&c=1');
+    expect(shown()).toEqual([undefined, 'jhn 3']);
+    await tap('forward', 'b=jhn&c=3');
+    expect(await stops()).toHaveLength(3);
+  });
+
+  it('Back goes to the place after the app was closed, with nothing of it in the browser’s own history', async () => {
+    const at = (book: string, chapter: number, start: number, more: Partial<HistoryStop>): HistoryStop => ({ id: book, place: { book, chapter }, means: 'picker', visits: [{ chapter: { book, chapter }, start, length: MIN, listened: false }], ...more });
+    await keepStops([at('gen', 1, T0 - DAY - 9 * MIN, { ahead: 'jhn', left: { chapter: { book: 'gen', chapter: 1 }, verse: 14, offset: -20, named: 14 } }), at('jhn', 1, T0 - DAY, { parent: 'gen' })]);
+    window.history.replaceState(null, '', '/#/?b=jhn&c=1');
+    await start();
+    expect(shown()).toEqual(['gen 1:14', undefined]);
+    const length = window.history.length;
+    await tap('back', 'b=gen&c=1');
+    expect(window.history.length).toBe(length);
+    expect(shown()).toEqual([undefined, 'jhn 1']);
+    await tap('forward', 'b=jhn&c=1');
+    expect(await stops()).toHaveLength(2);
+  });
+
+  it('a step that comes down on another place than the arrow showed is put right', async () => {
+    await start();
+    await after(SOON, read('gen', 1));
+    await after(1, read('jhn', 1));
+    // the entry behind is another place than the one it was
+    vi.spyOn(window.history, 'go').mockImplementation(() => {
+      window.history.replaceState({ i: 0 }, '', '/#/?b=rom&c=8');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await tap('back', 'b=gen&c=1');
+    expect(await here()).toBe('gen 1');
+    expect(await stops()).toHaveLength(2);
+  });
+
+  it('go between two verses of one chapter without a new entry', async () => {
+    await start();
+    await after(SOON, read('gen', 1));
+    await after(1, () => jumpedInPlace({ book: 'gen', chapter: 1, verse: 14 }, { means: 'go-to' }));
+    expect(shown()).toEqual(['gen 1', undefined]);
+    const length = window.history.length;
+    await after(1, () => stepAlong('back'));
+    expect(shown()).toEqual([undefined, 'gen 1:14']);
+    await after(1, () => stepAlong('forward'));
+    expect(shown()).toEqual(['gen 1', undefined]);
+    expect(window.history.length).toBe(length);
+    expect(await stops()).toHaveLength(2);
+  });
+
+  it('show nowhere to go once the recorder has stopped', async () => {
+    const stop = await start();
+    await after(SOON, read('gen', 1));
+    await after(1, read('jhn', 1));
+    await stop();
+    expect(shown()).toEqual([undefined, undefined]);
   });
 });

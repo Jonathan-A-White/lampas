@@ -93,7 +93,7 @@ async function pictureClearance(page: Page, hand: 'left' | 'right'): Promise<num
 
 test.describe('at rest, Isaiah 8 in Scroll with nothing docked', () => {
   for (const hand of ['right', 'left'] as const) {
-    test(`the foot row holds the chapter line and one button, Split, at the ${hand} end; the row is 22 px and the line's words stay centred, Hand ${hand}`, async ({ page }) => {
+    test(`the foot row holds the chapter line and one Split button at the ${hand} end; the row is 44 px and the line's words stay centred, Hand ${hand}`, async ({ page }) => {
       await openAt(page, 'b=isa&c=8', {}, hand);
       await expect(page.locator('[data-dock-door]')).toHaveCount(1);
       await expect(page.locator('[data-place-line]')).toHaveCount(1);
@@ -106,10 +106,10 @@ test.describe('at rest, Isaiah 8 in Scroll with nothing docked', () => {
       expect(box.width).toBeGreaterThanOrEqual(48);
       expect(box.y).toBeGreaterThanOrEqual(foot.y - 0.5);
       expect(hand === 'right' ? box.x > 195 : box.x + box.width < 195).toBe(true);
-      // the row is as tall as on main (22 px), and the words are where they were: centred on the glass, 3 px under the row's top
-      expect(foot.height).toBeCloseTo(22, 0);
+      // the row is a thumb tall (44 px, mw-fi2wq9i.4), and the words stand in its middle, centred on the glass though the arrows at the other end are wider than the door
+      expect(foot.height).toBeCloseTo(44, 0);
       expect(Math.abs(words.x + words.width / 2 - 195)).toBeLessThanOrEqual(1);
-      expect(Math.abs(words.y - (foot.y + 3))).toBeLessThanOrEqual(1);
+      expect(Math.abs(words.y + words.height / 2 - (foot.y + 22))).toBeLessThanOrEqual(1);
       await shot(page, `dock-door-rest-${hand}`);
     });
   }

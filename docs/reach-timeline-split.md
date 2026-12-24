@@ -154,7 +154,7 @@ After a tap on `[=]`:
 +----------------------------+
 ```
 
-The foot row itself, 22 px tall and 390 px wide:
+The foot row itself, 22 px tall and 390 px wide (since mw-fi2wq9i.4 it is 44 px, with Back and Forward at its other end):
 
 ```
 +----------------------------+

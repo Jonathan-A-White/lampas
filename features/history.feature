@@ -81,3 +81,20 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     Then the Reader shows John 1
     And History holds 2 stops
     And here is John 1
+
+  Scenario: The chip back to a cross-reference and the arrow never lead to different places
+    Given Lampas is opened on John 1 with cross-references on
+    And he has read there for 11 seconds
+    When he opens Hebrews 11:3 from the cross-references of verse 10
+    Then the chip and the arrow are both "Back to John 1:10"
+    When he chooses Genesis 1 in the chapter picker
+    Then the arrow is "Back to Hebrews 11:3" and there is no chip
+    When he taps the arrow "Back to Hebrews 11:3"
+    Then both are "Back to John 1:10" again
+
+  Scenario: Left before ten seconds by a cross-reference, the chapter the app opened on is still where Back goes
+    Given Lampas is opened on John 1 with cross-references on, his last stop being Genesis 1
+    When he opens Hebrews 11:3 from the cross-references of verse 10
+    Then the chip and the arrow are both "Back to John 1:10"
+    When he taps the arrow "Back to John 1:10"
+    Then the Reader shows John 1 with verse 10 glowing and its list of cross-references open again

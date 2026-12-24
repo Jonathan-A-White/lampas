@@ -165,7 +165,7 @@ for (const width of [390, 360]) {
         expect(row.height).toBeCloseTo(44, 0);
         expect(row.words).toBeLessThanOrEqual(17);
         expect(row.inside).toBe(true);
-        await expect(line(page)).toHaveText(mode === 'pages' ? /^1 Thess(alonians)? 5 · Page \d of \d$/ : /^1 Thess(alonians)? 5 · \d+%$/);
+        await expect(line(page)).toHaveText(mode === 'scroll' ? /^1 Thessalonians 5 · \d+%$/ : width === 360 ? /^1 Thess 5 · Page \d of \d$/ : /^1 Thessalonians 5 · Page \d of \d$/);
         if (width === 360 && mode === 'pages' && !immersive) await shot(page, 'history-foot-360');
       });
     }

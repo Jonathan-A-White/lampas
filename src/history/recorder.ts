@@ -383,8 +383,6 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     if (!journey) return;
     const here = hereStop();
     if (here && same(hereChapter(), place) && (place.verse === undefined || place.verse === here.place.verse)) return;
-    // he left the chapter the app opened on by one of its verses: he was reading it, and Back must find it, not the stop he was on before
-    if (here && typeof opening === 'object' && from && same(from, opening.place) && means === 'reference') change(jump(journey, { id: opening.id, place: opening.place, chapter: chapterOf(opening.place), means: 'other', at: at - opening.ms }));
     opening = undefined;
     change(jump(journey, { id: newId(), place, chapter: chapterOf(place), means, at, ...(from && { from }) }));
   };
@@ -413,7 +411,13 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       paint(place, undefined);
       return retake();
     }
-    // the chapter the app opened on, left before it was a stop, is none
+    // the chapter the app opened on, left by the cross-reference of one of its verses, was being read: Back must find it, and not the stop he was on before
+    if (typeof opening === 'object' && said?.means === 'reference' && cameFrom && same(cameFrom, opening.place) && hereStop()) {
+      const { id, place: opened, ms } = opening;
+      change(jump(journey, { id, place: opened, chapter: chapterOf(opened), means: 'other', at: at - ms }));
+      opening = undefined;
+    }
+    // any other way left before it was a stop, it is none
     if (opening && !same(opening.place, showing)) opening = undefined;
     const closed = returned && beneath !== undefined && stop === beneath.stop && hash === beneath.hash && sheetDepth() < beneath.depth;
     if (returned) beneath = undefined;

@@ -30,13 +30,16 @@ import { NO_SELECT, useLongPress } from './ui/longPress';
 /** How long the row takes to slide: `.place-box` in src/index.css. */
 const SLIDE_MS = 200;
 
-/** True when `text`, on one row, is wider than the line. */
+/** The room the long name leaves clear beside it (px), or the short one is used: words that fill the line to its ends read as part of the arrows. */
+const AIR_PX = 16;
+
+/** True when `text`, on one row, has no room on the line. */
 function useTooWide(text: string): [line: (el: HTMLElement | null) => void, ruler: (el: HTMLElement | null) => void, tooWide: boolean] {
   const line = useRef<HTMLElement | null>(null);
   const ruler = useRef<HTMLElement | null>(null);
   const [tooWide, setTooWide] = useState(false);
   useLayoutEffect(() => {
-    const measure = () => setTooWide(line.current !== null && ruler.current !== null && ruler.current.offsetWidth > line.current.clientWidth);
+    const measure = () => setTooWide(line.current !== null && ruler.current !== null && ruler.current.offsetWidth + AIR_PX > line.current.clientWidth && line.current.clientWidth > 0);
     measure();
     if (typeof ResizeObserver === 'undefined') return undefined;
     // the window turned, the text size, the font arriving
