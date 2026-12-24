@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.722
+_2026-12-24_
+- Fixed: Lebanon, Shechem, Debir and a dozen other place and personal names in the Greek Old Testament now open as the names they are, not as a common word spelled the same.
+
 ## 0.7.721
 _2026-12-24_
 - Fixed: In the Greek Old Testament, Daniel 9 now shows "we have sinned" at the start of verse 5, and tapping it opens its Greek word.
