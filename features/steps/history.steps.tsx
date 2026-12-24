@@ -220,6 +220,13 @@ async function openHistory(): Promise<void> {
 const threadNames = (): string[] => Array.from(document.querySelectorAll('[data-stop]')).map((b) => b.getAttribute('aria-label')!.split(',')[0]);
 const hereOnThread = (): string | undefined => document.querySelector('[data-stop][aria-current]')?.getAttribute('aria-label')?.split(',')[0];
 
+/** The List of places (mw-fi2wq9i.8): its search, and the places it shows, each by its place. */
+const searchBox = () => screen.getByRole('searchbox', { name: 'Search places' });
+const listNames = (): string[] => Array.from(document.querySelectorAll('[data-place] [data-title]')).map((t) => t.textContent!.trim());
+const lists = (...want: string[]) => waitFor(() => expect(listNames()).toEqual(want));
+const choosesList = async (): Promise<void> => user.click(within(screen.getByRole('navigation', { name: 'Places view' })).getByRole('button', { name: 'List' }));
+const typesInList = async (_: unknown, text: string): Promise<void> => user.type(await screen.findByRole('searchbox', { name: 'Search places' }), text);
+
 const feature = await loadFeature('features/history.feature');
 
 describeFeature(feature, ({ Scenario }) => {
@@ -493,6 +500,37 @@ describeFeature(feature, ({ Scenario }) => {
         expect(screen.getByRole('group', { name: 'Shelf' })).toBeVisible();
         expect(screen.queryByRole('region', { name: /chapters read/ })).toBeNull();
       }));
+  });
+
+  Scenario('The List finds a place by its heading with a letter missed, and one tap goes there', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    When('he opens History from Tools', openHistory);
+    And('he chooses the List at the foot', choosesList);
+    Then('the List shows John 1 and then Genesis 1', () => lists('John 1', 'Genesis 1'));
+    When('he types {string} in the search of the List', typesInList);
+    Then('the List shows John 1 alone', () => lists('John 1'));
+    When('he taps John 1 on the List', async () => user.click(document.querySelector<HTMLElement>('[data-place]')!));
+    Then('the Reader shows John 1', () => onChapter('John 1'));
+    When('he goes back with the phone', back);
+    Then('the search of the List still says {string}', async (_, text: string) => {
+      await waitFor(() => expect(searchBox()).toHaveValue(text));
+    });
+  });
+
+  Scenario('A search that finds nothing says so and offers to clear it', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    When('he opens History from Tools', openHistory);
+    And('he chooses the List at the foot', choosesList);
+    And('he types {string} in the search of the List', typesInList);
+    Then('the List says no place matches {string}', async (_, text: string) => {
+      expect(await screen.findByText(`No place matches “${text}”.`)).toBeVisible();
+      expect(listNames()).toEqual([]);
+    });
+    When('he taps "Clear the search"', async () => user.click(screen.getByRole('button', { name: 'Clear the search' })));
+    Then('the List shows Genesis 1 alone', () => lists('Genesis 1'));
   });
 
   Scenario("The clock between the arrows shows the last places around 'You are here', and a tap on one goes there", ({ Given, When, Then, And }) => {

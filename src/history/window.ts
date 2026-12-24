@@ -34,6 +34,11 @@ function opens(date: number, zone?: string): number {
   return Math.min(...tries.filter((t) => wall(t, zone) >= date));
 }
 
+/** The calendar of `zone` as the List's search is handed it (search.ts): today's date as the ms of its midnight in UTC, and the first moment of a date written so. */
+export function calendarOf(now: number, zone?: string): { today: number; opens: (date: number) => number } {
+  return { today: Math.floor(wall(now, zone) / DAY_MS) * DAY_MS, opens: (date) => opens(date, zone) };
+}
+
 /** The span of what is shown, `now` being the moment he looks. */
 export function spanOf(shown: Shown, now: number, zone?: string): Span {
   if (shown === 'all') return { from: -Infinity, to: Infinity };

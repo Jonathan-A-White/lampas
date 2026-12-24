@@ -23,6 +23,17 @@ export function stayed(ms: number): { short: string; said: string } {
   return m === 0 ? { short: `${h} h`, said: say(h, 'hour') } : { short: `${h} h ${m} min`, said: `${say(h, 'hour')} ${say(m, 'minute')}` };
 }
 
+const chapterOf = (p: { book: string; chapter: number }): string => `${p.book} ${p.chapter}`;
+
+/** A stop by what was read of it, as the thread and the List name it: 'John 1:14', or the pages he turned: 'John 1–4', 'Matthew 28 – Mark 1'. */
+export function titleOfVisits<P extends { book: string; chapter: number; verse?: number }>(place: P, visits: readonly { chapter: P }[], placeName: (place: P | { book: string; chapter: number }) => string): string {
+  const read = visits.map((v) => ({ book: v.chapter.book, chapter: v.chapter.chapter })).sort((a, b) => (a.book === b.book ? a.chapter - b.chapter : 0));
+  const first = read[0];
+  const last = read[read.length - 1];
+  if (read.every((c) => chapterOf(c) === chapterOf(first))) return placeName(chapterOf(first) === chapterOf(place) ? place : first);
+  return read.every((c) => c.book === first.book) ? `${placeName(first)}–${last.chapter}` : `${placeName(first)} – ${placeName(last)}`;
+}
+
 export interface Box {
   x: number;
   y: number;

@@ -371,9 +371,10 @@ export function historyOf(hash: string): Shown {
   return Number.isFinite(at) && new Date(at).toISOString().startsWith(day) ? { on: day } : 'day';
 }
 
-/** Which view of Places History shows: the thread, or the Shelf (`view=shelf`), with the book drilled into (`book=jhn`) and its chapter (`chapter=1`), mw-fi2wq9i.7. */
+/** Which view of Places History shows: the thread, or the Shelf (`view=shelf`), with the book drilled into (`book=jhn`) and its chapter (`chapter=1`), mw-fi2wq9i.7; or the List of places (`view=list`, mw-fi2wq9i.8). */
 export interface HistoryView {
   shelf: boolean;
+  list?: true;
   book?: string;
   chapter?: number;
 }
@@ -381,6 +382,7 @@ export interface HistoryView {
 export function historyViewOf(hash: string): HistoryView {
   const q = hash.indexOf('?');
   const params = new URLSearchParams(q < 0 ? '' : hash.slice(q + 1));
+  if (params.get('view') === 'list') return { shelf: false, list: true };
   if (params.get('view') !== 'shelf') return { shelf: false };
   const book = params.get('book') ?? '';
   if (!/^[0-9a-z]{3}$/.test(book)) return { shelf: true };
@@ -388,10 +390,11 @@ export function historyViewOf(hash: string): HistoryView {
   return { shelf: true, book, ...(chapter !== undefined && { chapter }) };
 }
 
-export function historyHash(shown: Shown, { shelf, book, chapter }: HistoryView = { shelf: false }): string {
+export function historyHash(shown: Shown, { shelf, list, book, chapter }: HistoryView = { shelf: false }): string {
   const params = new URLSearchParams();
   if (typeof shown === 'object') params.set('day', shown.on);
   else if (shown !== 'day') params.set('show', shown);
+  if (list) params.set('view', 'list');
   if (shelf) {
     params.set('view', 'shelf');
     if (book !== undefined) params.set('book', book);

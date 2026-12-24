@@ -7,8 +7,8 @@
 //
 // On opening it goes to 'You are here' and draws itself in down to it, once; a new `key` opens it again (another day). With less motion asked for, it is still.
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { Stop, Visit } from './journey';
-import { CHIP_GAP, CHIP_PAD, layoutThread, PULL, stayed, TYPE, type Line, type Measure, type Row, type Stay, type ThreadOptions } from './threadLayout';
+import type { Stop } from './journey';
+import { CHIP_GAP, CHIP_PAD, layoutThread, PULL, stayed, titleOfVisits, TYPE, type Line, type Measure, type Row, type Stay, type ThreadOptions } from './threadLayout';
 
 /** A place as the thread names it. */
 export interface ThreadPlace {
@@ -40,17 +40,6 @@ const DRAW_MS = 900;
 /** The app's gold, made from each theme's own accent: where that is already gold it is the accent itself, and a dark one is lifted to it, a little less red as it goes. */
 const FLAME = 'oklch(from var(--lp-accent) 0.81 0.145 calc(h + (0.81 - l) * 30))';
 const QUIET = 'color-mix(in srgb, var(--lp-accent) 45%, var(--lp-canvas))';
-
-const chapterOf = <P extends ThreadPlace>(p: P): string => `${p.book} ${p.chapter}`;
-
-/** 'John 1:14', or the pages he turned: 'John 1–4', 'Matthew 28 – Mark 1'. */
-function titleOf<P extends ThreadPlace>(place: P, visits: readonly Visit<P>[], placeName: ThreadProps<P>['placeName']): string {
-  const read = visits.map((v) => ({ book: v.chapter.book, chapter: v.chapter.chapter })).sort((a, b) => (a.book === b.book ? a.chapter - b.chapter : 0));
-  const first = read[0];
-  const last = read[read.length - 1];
-  if (read.every((c) => chapterOf(c) === chapterOf(first))) return placeName(chapterOf(first) === chapterOf(place) ? place : first);
-  return read.every((c) => c.book === first.book) ? `${placeName(first)}–${last.chapter}` : `${placeName(first)} – ${placeName(last)}`;
-}
 
 const partOfDay = (hour: number): string => (hour < 5 ? 'Night' : hour < 12 ? 'Morning' : hour < 17 ? 'Afternoon' : 'Evening');
 
@@ -137,7 +126,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   const cal = useMemo(() => calendar(stops, from, to, zone), [stops, from, to, zone]);
   const thread = useMemo(() => {
     if (!frame) return undefined;
-    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOf(stop.place, visits, placeName), heading: stop.heading, time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}` });
+    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOfVisits(stop.place, visits, placeName), heading: stop.heading, time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}` });
     return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, ...(small ? { small } : { section: cal.section }) });
   }, [frame, stops, here, from, to, placeName, cal, small]);
 
@@ -168,7 +157,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   /** What a screen reader hears of a row. */
   const nameOf = (row: Row<P>): string =>
     [
-      titleOf(row.stop.place, row.visits, placeName),
+      titleOfVisits(row.stop.place, row.visits, placeName),
       row.stop.heading,
       row.here && 'you are here',
       cal.said(row.start),
