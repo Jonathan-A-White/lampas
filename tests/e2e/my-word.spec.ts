@@ -5,7 +5,7 @@ import { fakeMedia, type FakeWindow } from './fake-media';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { chooseAction } from './verse-view';
-import { holdFor } from '../support/hold';
+import { holdFor, pauseNow } from '../support/hold';
 import { pageTime } from '../support/gesture';
 
 const VIEWPORT = { width: 390, height: 844 };
@@ -24,7 +24,7 @@ const timedFrom = (start: number, end: number) => ({
   focus_words: [{ ...TIMED_READING_ANSWER.focus_words[0], start, end }, TIMED_READING_ANSWER.focus_words[1]],
 });
 
-/** A word of 1.9 s, so a Stop that a loaded host delivers late still lands while it plays. */
+/** A word of 1.9 s of the 2.2 s clip: Stop is tapped 0.7 s into it. */
 const LONG_WORD_ANSWER = timedFrom(0.2, 2.1);
 
 /** Reads verse `verse` of the chapter at `hash` through the fake mill, which answers with `answer`, and waits for the result with the `marked` words.
@@ -60,7 +60,7 @@ test.beforeEach(async ({ page }) => {
 
 test("'Me' beside a timed word's speaker plays only that word of the clip, and stops at its end", async ({ page }) => {
   await page.setViewportSize(VIEWPORT);
-  // the word is 0.2 s to 1.0 s of the 2.2 s clip: a loaded host that starves the page for most of a second still sees it paused at its end, not run on to the clip's
+  // the word is 0.2 s to 1.0 s of the 2.2 s clip
   const panel = await readVerse28(page, timedFrom(0.2, 1.0));
 
   const speaker = panel.getByRole('button', { name: 'Hear together', exact: true });
@@ -79,7 +79,10 @@ test("'Me' beside a timed word's speaker plays only that word of the clip, and s
   expect(m?.x).toBeGreaterThan((s?.x ?? 0) + (s?.width ?? 0) - 1);
   await shot(page, 'my-word');
 
+  // the page's clock stands while the test looks (the fake sound moves by it, mw-fi2wq9i.17): the word lasts 0.8 s of it, which a loaded host's look outlasts
+  await pauseNow(page);
   await me.click();
+  await page.waitForTimeout(1000); // a real-time hold: a host that looks later than the word lasts
   await expect(panel.getByRole('button', { name: 'Stop hearing me say together', exact: true })).toHaveText('Stop');
   // it starts where the word starts in the recording ...
   const plays = await seen(page);
@@ -87,6 +90,7 @@ test("'Me' beside a timed word's speaker plays only that word of the clip, and s
   expect(plays[0].src).toMatch(/^blob:/);
   expect(plays[0].from).toBeCloseTo(0.2, 2);
   // ... and pauses where the word ends, not at the end of the clip, and the button says Me again
+  await pageTime(page, 900);
   await expect.poll(() => paused(page)).toHaveLength(1);
   const [at] = await paused(page);
   expect(at).toBeGreaterThanOrEqual(1.0);
@@ -122,15 +126,18 @@ test("A flagged word's comma stays with the word, before its speaker and Me, on 
 
 test('Stop ends a word before its end, and Play my reading still plays all of the clip', async ({ page }) => {
   await page.setViewportSize(VIEWPORT);
-  // a long word (1.9 s of the 2.2 s clip): Stop must land while it still plays, though a loaded host takes most of a second to deliver the second tap
-  // (mw-5r3p30.338: with the 0.5 s word of TIMED_READING_ANSWER the word could end first, and the tap on the button that had turned back to Me played it again)
+  // Stop must land while the word still plays: the page's clock stands between the taps, so the word is as far on as the test runs it, however late a loaded
+  // host delivers the second tap (mw-5r3p30.338, mw-fi2wq9i.17: else the word ends first and the button has turned back to Me)
   const panel = await readVerse28(page, LONG_WORD_ANSWER);
+  await pauseNow(page);
   await panel.getByRole('button', { name: 'Hear me say together', exact: true }).click();
   await expect.poll(() => seen(page)).toHaveLength(1);
-  await pageTime(page, 700); // the word is 0.7 s into its 1.9 s on the page's clock, however late the host delivers the tap
+  await pageTime(page, 700); // the word is 0.7 s into its 1.9 s
+  await page.waitForTimeout(1500); // a real-time hold: a host that delivers the Stop later than what is left of the word
   await panel.getByRole('button', { name: 'Stop hearing me say together', exact: true }).click();
   await expect(panel.getByRole('button', { name: 'Hear me say together', exact: true })).toHaveText('Me');
   expect(await paused(page)).toHaveLength(1);
+  await page.clock.resume();
 
   await panel.getByRole('button', { name: 'Play my reading', exact: true }).click();
   const plays = await seen(page);
@@ -150,7 +157,9 @@ test('Play my reading starts near his first word when the clip he recorded begin
   await page.setViewportSize(VIEWPORT);
   // the microphone hears 1.5 s of nothing, then his voice; the scorer timed no first word, so the phone decodes the clip and finds where his voice starts
   const panel = await readVerse(page, READING_ANSWER, { hash: '/', verse: 28, marked: ['together', 'purpose'], holdMs: 3500, silentMs: 1500 });
+  await pauseNow(page); // his voice plays for about 2 s of the page's clock, which a loaded host's look outlasts (mw-fi2wq9i.17)
   await panel.getByRole('button', { name: 'Play my reading', exact: true }).click();
+  await page.waitForTimeout(3000); // a real-time hold: a host that looks later than his voice lasts
   await expect(panel.getByRole('button', { name: 'Stop my reading', exact: true })).toBeVisible();
   const plays = await seen(page);
   expect(plays).toHaveLength(1);
