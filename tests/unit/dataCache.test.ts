@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DATA_CACHE, dropOldDataCaches, isVersionedChapter, isVersionedList, isVersionedSermons, serveChapter } from '../../src/dataCache';
+import { silence, slowBody } from '../support/precache-fakes';
 
 function fakeCaches(names: string[]) {
   const held = new Set(names);
@@ -149,6 +150,52 @@ describe('serveChapter', () => {
     t.cache.entries.set(`http://localhost${A}`, 'v1 text');
     expect((await t.ask(B)).status).toBe(404);
     expect([...t.cache.entries.keys()]).toEqual([`http://localhost${A}`]);
+  });
+});
+
+// A half-dead mobile connection neither answers nor fails; an open request keeps the worker busy and a new version waits for it.
+describe('serveChapter and a network that never answers (mw-mr4xgrw.129)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }); // clock: the answer's time limit
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const silent = ((_: Request, init?: RequestInit) => silence(init)) as typeof fetch;
+  const askSilent = (cache: FakeCache) => {
+    const seen = { outcome: 'waiting', body: '' };
+    void serveChapter(new Request(`http://localhost${B}`), { open: async () => cache as unknown as Cache }, silent).then(
+      async (response) => Object.assign(seen, { body: await response.text(), outcome: 'answered' }),
+      () => (seen.outcome = 'failed'),
+    );
+    return seen;
+  };
+
+  it('gives the request up after 30 s, as with no network', async () => {
+    const seen = askSilent(new FakeCache());
+    await vi.advanceTimersByTimeAsync(29_999);
+    expect(seen.outcome).toBe('waiting');
+    await vi.advanceTimersByTimeAsync(1);
+    expect(seen.outcome).toBe('failed');
+  });
+
+  it('reads the older copy when the new one never begins to arrive', async () => {
+    const cache = new FakeCache();
+    cache.entries.set(`http://localhost${A}`, 'v1 text');
+    const seen = askSilent(cache);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(seen).toEqual({ outcome: 'answered', body: 'v1 text' });
+    expect([...cache.entries.keys()]).toEqual([`http://localhost${A}`]);
+  });
+
+  it('keeps the whole chapter when the headers came in time, however slow the body is', async () => {
+    const cache = new FakeCache();
+    const slow = (async (_: Request, init?: RequestInit) => slowBody('v2 text', 120_000, init)) as typeof fetch;
+    const answer = serveChapter(new Request(`http://localhost${B}`), { open: async () => cache as unknown as Cache }, slow);
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(await (await answer).text()).toBe('v2 text');
+    expect(cache.entries.get(`http://localhost${B}`)).toBe('v2 text');
   });
 });
 

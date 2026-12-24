@@ -3,7 +3,7 @@
 // if it were the worker: `self` is the jsdom window, given the few members the worker touches.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-vi.mock('workbox-precaching', () => ({ precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
+vi.mock('workbox-precaching', () => ({ addPlugins: vi.fn(), precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
 vi.mock('workbox-routing', () => ({ registerRoute: vi.fn(), NavigationRoute: class {} }));
 
 type Listener = (event: unknown) => void;
