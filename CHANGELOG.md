@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.716
+_2026-12-24_
+- Fixed: Nehemiah 12 and Psalm 106 (Psalm 105 in the Greek numbering) now open in Greek.
+
 ## 0.7.715
 _2026-12-24_
 - Fixed: when an update cannot finish straight away, the app now asks you to close it and open it again, in place of offering the same update over and over.
