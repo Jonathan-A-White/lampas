@@ -18,6 +18,7 @@ interface Stop {
   place: { book: string; chapter: number };
   heading?: string;
   parent?: string;
+  means: string;
   visits: Array<{ chapter: { book: string; chapter: number }; start: number }>;
 }
 
@@ -113,6 +114,28 @@ test('a picked place and a talk link make two stops; Back, a sheet, the Verse vi
   await expect(chapterTitle(again, 'Genesis 1')).toBeVisible();
   await expect(again.locator('[data-verse="1"]')).toBeVisible();
   expect((await stops(again)).map(visitsOf)).toEqual(kept.map(visitsOf));
+});
+
+test('after a close and an open, the phone’s Back to a chapter is a new stop of means back', async ({ page, context }) => {
+  await openApp(page);
+  await pick(page, 'Genesis', 1);
+  await pick(page, 'John', 3);
+  await pick(page, 'Exodus', 2);
+  await expect.poll(async () => (await stops(page)).map(nameOf)).toEqual(['gen 1', 'jhn 3', 'exo 2']);
+  await page.close();
+
+  const again = await context.newPage();
+  await again.goto('/');
+  await expect(chapterTitle(again, 'Exodus 2')).toBeVisible();
+  // twice: the first Back draws a new Reader, which hears of the second one's popstate after the recorder was listening
+  for (const name of ['John 3', 'Genesis 1']) {
+    await expect(again.locator('[data-verse="1"]')).toBeVisible();
+    await again.goBack();
+    await expect(chapterTitle(again, name)).toBeVisible();
+  }
+
+  await expect.poll(async () => (await stops(again)).map(nameOf)).toEqual(['gen 1', 'jhn 3', 'exo 2', 'jhn 3', 'gen 1']);
+  expect((await stops(again)).slice(3).map((s) => s.means)).toEqual(['back', 'back']);
 });
 
 test('three chapters swiped through are one stop with three visits', async ({ page }) => {
