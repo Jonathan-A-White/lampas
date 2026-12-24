@@ -209,16 +209,16 @@ test('History in Tools draws the walk with its two branches, and every stop and 
   await expect(page.getByRole('heading', { level: 1, name: 'Tools' })).toBeVisible();
 });
 
-test('an empty History says in one sentence what will be here; Talks opens the conversations and comes back', async ({ page }) => {
+test('an empty History says in one sentence what will be here; Talks shows the conversations and Places comes back', async ({ page }) => {
   await openWith(page, '#/history');
   await expect(page.getByText('As you read, every place you open is drawn here, with the way you went from one to the next.')).toBeVisible();
   expect(await small(page)).toEqual([]);
   expect(await axe(page)).toEqual([]);
   await shot(page, 'history-empty');
   await page.getByRole('button', { name: 'Talks', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Conversations' })).toBeVisible();
-  await page.getByRole('button', { name: '‹ History', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'History' })).toBeVisible();
+  await expect(page.getByRole('searchbox', { name: 'Search conversations' })).toBeVisible();
+  await page.getByRole('button', { name: 'Places', exact: true }).click();
+  await expect(page.getByText('As you read, every place you open is drawn here, with the way you went from one to the next.')).toBeVisible();
 });
 
 for (const { name, scheme, percent } of [

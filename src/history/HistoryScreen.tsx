@@ -12,8 +12,10 @@ import { backTo, historyOf, historyViewOf, navigate, replaceHash, routeOf, showH
 import { previousAddress } from '../nav/lastRoute';
 import { HeaderButton, ScreenHeader } from '../ScreenHeader';
 import { bookOf } from '../data/books';
-import { listTurnTimes } from '../data/repositories';
+import { listTurnTimes } from '../data/repositories/talks';
 import { verseNumbersSetting } from '../settings/definitions/verseNumbers';
+import { useHandAtOnce } from '../settings/hand';
+import { talkLabel } from '../share/talkPlace';
 import { useSetting } from '../settings/store';
 import { ToolBack } from '../ToolBack';
 import { useReportScreen } from '../tutor/screenContext';
@@ -124,9 +126,10 @@ function Places({ shown, midnight, today, onTalk }: { shown: Shown; midnight: nu
   // read before the thread is drawn, so no mark moves it afterwards
   const turns = useLiveQuery(() => listTurnTimes().catch(() => []), []);
   const talkOf = useMemo(() => turns && talkMarks(turns), [turns]);
+  const hand = useHandAtOnce();
   if (!read || !stops || !talkOf) return null;
   if (stops.length === 0) return <Nothing shown={shown} today={today} earlier={read.earlier} never={read.stops.length === 0 && !read.earlier} />;
-  return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} talkOf={talkOf} onTalk={onTalk} />;
+  return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} talkOf={talkOf} onTalk={onTalk} talkName={talkLabel} doorLeft={hand === 'left'} />;
 }
 
 /** Journey | List | Shelf, the three views of Places, at the foot. */

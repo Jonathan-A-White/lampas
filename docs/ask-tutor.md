@@ -674,8 +674,9 @@ The Composer holds the waiting pictures itself (a row 'Pictures to send', each w
 ## Conversations
 
 Every talk with the tutor is kept on the phone per conversation (`repositories/talks.ts`: a verse, chapter or passage `rom.8.28`, a quiz `rom.8.1-11:quiz`, a screen
-`screen.goal`, a talk of its own `talk.<ms>`). The **Conversations** screen (mw-5r3p30.696; `#/conversations`, route `conversations`, in `KEPT_PATHS`, reached by
-**Conversations** under Settings > Account > More and by Talks in History (mw-fi2wq9i.5; its way back is then ‹ History); `src/Conversations.tsx`) is the list of them:
+`screen.goal`, a talk of its own `talk.<ms>`). **Talks**, History's side beside Places (mw-5r3p30.696 as the Conversations screen, in History since mw-fi2wq9i.9; `#/conversations`, route `conversations`, in
+`KEPT_PATHS`, reached by **Talks** in History and by **Conversations** under Settings > Account > More, its way back then ‹ Settings; `src/history/Talks.tsx`) is the
+list of them. On the Journey, a time he talked about the passage he was on carries a mark that opens that talk (`src/history/talkMarks.ts`, the last asked of them):
 
 - **The list** is voice-kit's `TalkList` (`voice-kit/talks/react`, mw-o480n1.9) over `bibleTalks` (src/data/repositories/talkReader.ts, a voice-kit `TalkReader` over the kept rows: no new table, no new database version; the kit's styles.css is not imported, the screen gives the classes): `renderRow` is `TalkRow`, `filter` hides a key the app cannot open, `refreshKey` is a live count of the kept rows (`countTurns`) so a turn sent from the opened sheet shows, and `renderNote` keeps `[data-conversations-empty]` and its words. One row per conversation, the one with the newest last turn first, each drawn by `src/share/TalkRow.tsx` (the row Share to
   Lampas > **Choose a talk** draws too, so the two lists never drift): its place in words (`talkPlace.ts` `talkLabel`: "Romans 8:28", "Quiz on Romans 8:1-11", "Ask
