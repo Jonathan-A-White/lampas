@@ -14,7 +14,7 @@ function networkNeverAnswers(entries: Record<string, Response>): void {
 }
 
 async function after30Seconds(start: () => Promise<unknown>): Promise<void> {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }); // clock: the answer's time limit
   void start().then(
     () => (outcome = 'done'),
     () => (outcome = 'failed'),

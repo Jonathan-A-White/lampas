@@ -26,7 +26,7 @@ export const silence = (init?: RequestInit) =>
 export function slowBody(text: string, ms: number, init?: RequestInit): Response {
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
-      const timer = setTimeout(() => {
+      const timer = setTimeout(() => { // clock: the slow body's arrival
         controller.enqueue(new TextEncoder().encode(text));
         controller.close();
       }, ms);
