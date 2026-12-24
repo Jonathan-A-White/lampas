@@ -36,9 +36,13 @@ export const WATCHED = [
 
 /**
  * What data/raw/lxx must hold, beside Swete and TAGNT, for it to count as the sources: TVTMS (scripts/data/tvtms.ts TVTMS_RAW) and Brenton's English. `npm run lxx:pending -- --no-morpheus` fetches Swete and TAGNT
- * alone, and a directory like that is no sources: the tests that read TVTMS or Brenton failed on it instead of skipping (mw-u2w5klk.816). Paths under the raw directory; not imported, as this file imports nothing of the scripts.
+ * alone, and a directory like that is no sources: the tests that read TVTMS or Brenton failed on it instead of skipping (mw-u2w5klk.816). Paths under the raw directory, where the ship's scripts fetch them
+ * (Brenton by scripts/data/lxx2012.ts ensureLxx2012, whose Genesis file shows the unzip was done); not imported, as this file imports nothing of the scripts.
  */
-export const RAW_MARKERS = ['lxx/tvtms.txt', 'eng-lxx2012'] as const;
+export const RAW_MARKERS = ['lxx/tvtms.txt', 'lxx/eng-lxx2012/02-GENeng-lxx2012.usfm'] as const;
+
+/** A second place a marker counts: `npm run data:build:lxx` (rawDir data/raw) leaves Brenton at data/raw/lxx/eng-lxx2012, and the Laptop's checkout holds that beside the scripts' own (mw-u2w5klk.349.436). */
+const ALSO_AT: Partial<Record<(typeof RAW_MARKERS)[number], string>> = { 'lxx/eng-lxx2012/02-GENeng-lxx2012.usfm': 'eng-lxx2012' };
 
 export interface LxxRealData {
   /** run the real-data tests */
@@ -79,10 +83,10 @@ export const chosenBooks = (root: string): string[] => {
   return [...new Set(readdirSync(dir).filter((f) => f.endsWith('.tsv') && f.includes('-')).map((f) => f.slice(0, f.indexOf('-'))))].sort();
 };
 
-/** Whether `<root>/data/raw/lxx` holds the sources: the directory and each of RAW_MARKERS (a directory fetched by `lxx:pending --no-morpheus` alone has Swete and TAGNT only). */
+/** Whether `<root>/data/raw/lxx` holds the sources: the directory and each of RAW_MARKERS, or its ALSO_AT place (a directory fetched by `lxx:pending --no-morpheus` alone has Swete and TAGNT only). */
 const rawWhole = (probe: LxxProbe, root: string): boolean => {
   const raw = join(root, 'data/raw/lxx');
-  return probe.exists(raw) && RAW_MARKERS.every((m) => probe.exists(join(raw, m)));
+  return probe.exists(raw) && RAW_MARKERS.every((m) => probe.exists(join(raw, m)) || (ALSO_AT[m] !== undefined && probe.exists(join(raw, ALSO_AT[m]))));
 };
 
 /** The books with a choices file whose cache file is not under `<root>/data/lxx/morpheus/m<MAPPING_VERSION>`; every book when the raw sources are not there, or the cache's gen.tsv is not. */
