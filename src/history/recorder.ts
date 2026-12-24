@@ -5,7 +5,7 @@
 // stayed OPENING_MS. The time he stays is counted while the Reader is the screen shown and the app visible, or while read aloud sounds its chapter; a chapter heard while he is elsewhere is kept
 // as listened and 'here' does not move. It keeps where in the text he left each stop (src/history/spot.ts) and answers the two arrows at the foot (src/history/arrows.ts, mw-fi2wq9i.4): Back is the
 // browser's own step while the stop's entry is still behind him, so a list he left open there opens again, and is otherwise put in the place of the entry he is on; Forward is always a new entry, for
-// opening any sheet drops what the browser had ahead. A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
+// opening any sheet drops what the browser had ahead. An arrow held goes all the way, to the sitting's first stop or the end of the branch (mw-fi2wq9i.6). A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
 import { loadChapter, type Chapter } from '../data/chapter';
 import { isClosedDatabase } from '../data/closedDatabase';
 import type { HistoryPlace, HistoryStop } from '../data/db';
@@ -21,7 +21,7 @@ import { chapterHeard, subscribeReading } from '../speech/readAloud';
 import { afterSheetEntryGone } from '../ui/sheetBack';
 import { setVisibleInterval } from '../ui/visibleInterval';
 import { clearArrows, setArrows, type ArrowPlace, type Way } from './arrows';
-import { behind, changedStops, current, emptyJourney, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
+import { behind, changedStops, current, emptyJourney, endOfBranch, firstOfSitting, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
 import { tellJourney } from './live';
 import { saidNow, watchJumpsInPlace, type Said } from './means';
 import { spotIn, type Spot } from './spot';
@@ -326,7 +326,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   const tell = (): void => {
     if (stopped) return;
     const [back, forward] = [arrowPlace('back'), arrowPlace('forward')];
-    setArrows({ ...(back && { back }), ...(forward && { forward }) }, step);
+    setArrows({ ...(back && { back }), ...(forward && { forward }) }, step, allTheWay);
   };
 
   /** Opens the place an arrow goes to without the browser's step: Forward as a new entry, Back in the place of the one he is on; the chapter on screen needs neither. */
@@ -353,16 +353,15 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   const openOnLine = (id: string): boolean => {
     const to = journey && isOnLine(journey, id) ? placeIn(journey.stops.get(id)) : undefined;
     if (!to) return false;
+    // the stop he is on, its chapter on screen: he is there, and is not moved back to where he last left it
+    if (id === journey!.here && typeof opening !== 'object' && placeOf(window.location.hash) && same(showing, to.place)) return true;
     bring(to);
     open('forward', to);
     return true;
   };
 
-  /** He tapped an arrow. */
-  const step = (way: Way): void => {
-    // a sheet that has just closed takes its entry off with a step back of its own
-    if (sheetDepth() > 0) return afterSheetEntryGone(() => (sheetDepth() > 0 ? undefined : step(way)));
-    const to = arrowPlace(way);
+  /** Goes to a place an arrow leads to: by the browser's own step while that is behind him, else by opening it. */
+  const go = (way: Way, to: ArrowPlace | undefined): void => {
     if (!to || stepping) return;
     const { place } = to;
     bring(to);
@@ -381,6 +380,34 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       }, LANDING_MS),
     };
     window.history.go(-steps);
+  };
+
+  /** True when a sheet's entry is still on top: one that has just closed takes it off with a step back of its own, and `then` runs when it has gone. */
+  const underSheet = (then: () => void): boolean => {
+    if (sheetDepth() === 0) return false;
+    afterSheetEntryGone(() => (sheetDepth() > 0 ? undefined : then()));
+    return true;
+  };
+
+  /** He tapped an arrow. */
+  const step = (way: Way): void => {
+    if (!underSheet(() => step(way))) go(way, arrowPlace(way));
+  };
+
+  /** Where a held arrow goes: back to the sitting's first stop, forward to the end of the branch; undefined when he is there, or there is none. */
+  const farPlace = (way: Way): ArrowPlace | undefined => {
+    if (!journey) return undefined;
+    // the chapter the app opened on is no stop yet: it has no branch ahead, and 'here' is not the one he is on
+    const onStop = typeof opening !== 'object';
+    const end = way === 'back' ? firstOfSitting(journey, now()) : onStop ? endOfBranch(journey) : undefined;
+    const to = end && !(onStop && end.id === journey.here) ? placeIn(end) : undefined;
+    const entry = to && way === 'back' ? entries.behind(to.stop) : undefined;
+    return to && { ...to, ...(entry !== undefined && { entry }) };
+  };
+
+  /** He held an arrow: all the way, adding no stop. */
+  const allTheWay = (way: Way): void => {
+    if (!underSheet(() => allTheWay(way))) go(way, farPlace(way));
   };
 
   /** Gives the entry he is on the id of the stop it shows. */

@@ -165,6 +165,39 @@ const tapsArrow = async (_: unknown, name: string): Promise<void> => user.click(
 /** The verse that glows as he lands on it. */
 const glows = (verse: number) => waitFor(() => expect(document.querySelector('[data-reader] [data-landed]')).toHaveAttribute('data-verse', String(verse)));
 
+const recent = () => screen.queryByRole('dialog', { name: 'Recent places' });
+const tapsClock = async (): Promise<void> => {
+  await user.click(screen.getByRole('button', { name: 'Recent places' }));
+  await waitFor(() => expect(recent()?.querySelector('[data-stop]')).toBeTruthy());
+};
+const recentNames = (): string[] => Array.from(recent()?.querySelectorAll('[data-stop]') ?? []).map((b) => b.getAttribute('aria-label')!.split(',')[0]);
+const recentClosed = async (): Promise<void> => {
+  await waitFor(() => expect(recent()).toBeNull());
+  await sheetEntriesGone();
+};
+/** A finger kept on the arrow until the hold has taken him somewhere, then lifted. */
+const holdsArrow = async (_: unknown, name: string): Promise<void> => {
+  const target = await arrow(name);
+  const was = window.history.state?.historyStop;
+  await user.pointer({ keys: '[TouchA>]', target });
+  await waitFor(() => expect(window.history.state?.historyStop).not.toBe(was));
+  await user.pointer({ keys: '[/TouchA]' });
+};
+const pressesShiftEnter = async (_: unknown, name: string): Promise<void> => {
+  (await arrow(name)).focus();
+  await user.keyboard('{Shift>}{Enter}{/Shift}');
+};
+const hereIs = async (place: HistoryStop['place']): Promise<void> => {
+  await waitFor(async () => {
+    await historyWritesSettled();
+    const j = resume(await stops(), Date.now());
+    expect(j.stops.get(j.here!)!.place).toMatchObject(place);
+    expect((window.history.state as { historyStop?: string }).historyStop).toBe(j.here);
+  });
+};
+const firstIsGenesis = () => hereIs({ book: 'gen', chapter: 1 });
+const endIsVerse14 = () => hereIs({ book: 'gen', chapter: 1, verse: 14 });
+
 const chip = (): string | null => document.querySelector('[data-trail-chip]')?.getAttribute('aria-label') ?? null;
 const chipAndArrowAre = async (_: unknown, name: string): Promise<void> => {
   await arrow(name);
@@ -460,5 +493,78 @@ describeFeature(feature, ({ Scenario }) => {
         expect(screen.getByRole('group', { name: 'Shelf' })).toBeVisible();
         expect(screen.queryByRole('region', { name: /chapters read/ })).toBeNull();
       }));
+  });
+
+  Scenario("The clock between the arrows shows the last places around 'You are here', and a tap on one goes there", ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    When('he taps the clock', tapsClock);
+    Then('the recent places are Genesis 1 and then John 1, where he is', async () => {
+      await waitFor(() => expect(recentNames()).toEqual(['Genesis 1', 'John 1']));
+      expect(recent()!.querySelector('[data-stop][aria-current]')?.getAttribute('aria-label')).toContain('John 1');
+    });
+    When('he taps Genesis 1 among them', async () => user.click(recent()!.querySelector<HTMLElement>('[data-stop]')!));
+    Then('the Reader shows Genesis 1', () => onChapter('Genesis 1'));
+    And('the recent places are closed', recentClosed);
+    And('History holds 2 stops', () => holds(2));
+    And('here is Genesis 1', () => hereIs({ book: 'gen', chapter: 1 }));
+  });
+
+  Scenario("History › under the recent places opens History, and the phone's Back returns to the Reader", ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('a talk link takes him to John 1', talkLink);
+    When('he taps the clock', tapsClock);
+    And('he taps "History ›"', async () => user.click(within(recent()!).getByRole('button', { name: 'History' })));
+    Then('History is shown', async () => {
+      expect(await screen.findByRole('heading', { level: 1, name: 'History' })).toBeVisible();
+    });
+    When('he goes back with the phone', back);
+    Then('the Reader shows John 1', () => onChapter('John 1'));
+    And('the recent places are closed', recentClosed);
+  });
+
+  Scenario("Escape, the phone's Back and a tap outside each close the recent places", ({ Given, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('a talk link takes him to John 1', talkLink);
+    Then("each of Escape, the phone's Back and a tap outside closes the recent places, leaving him on John 1", async () => {
+      for (const close of [() => user.keyboard('{Escape}'), back, () => user.click(document.querySelector<HTMLElement>('[data-recent-backdrop]')!)]) {
+        await tapsClock();
+        await close();
+        await recentClosed();
+        await onChapter('John 1');
+      }
+    });
+    And('History holds 1 stop', () => holds(1));
+  });
+
+  Scenario('Holding Back goes to where the sitting started, holding Forward to the end of the branch, and neither adds a stop', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    And('he types Genesis 1:14 in the chapter picker and goes to it', () => goToTyped('Genesis 1:14'));
+    When('he holds the arrow "Back to John 1"', (ctx) => holdsArrow(ctx, 'Back to John 1'));
+    Then('the Reader shows Genesis 1', () => onChapter('Genesis 1'));
+    And('History holds 3 stops', () => holds(3));
+    And('here is the first stop, Genesis 1', async () => {
+      await firstIsGenesis();
+      const j = resume(await stops(), Date.now());
+      expect(j.stops.get(j.here!)!.parent).toBeUndefined();
+    });
+    When('he holds the arrow "Forward to John 1"', (ctx) => holdsArrow(ctx, 'Forward to John 1'));
+    Then('here is verse 14 of Genesis 1, the end of the branch', endIsVerse14);
+    And('History still holds 3 stops', () => holds(3));
+  });
+
+  Scenario('Shift and Enter on an arrow does what holding it does', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    And('he types Genesis 1:14 in the chapter picker and goes to it', () => goToTyped('Genesis 1:14'));
+    When('he presses Shift and Enter on the arrow "Back to John 1"', (ctx) => pressesShiftEnter(ctx, 'Back to John 1'));
+    Then('here is the first stop, Genesis 1', firstIsGenesis);
+    When('he presses Shift and Enter on the arrow "Forward to John 1"', (ctx) => pressesShiftEnter(ctx, 'Forward to John 1'));
+    Then('here is verse 14 of Genesis 1, the end of the branch', endIsVerse14);
+    And('History holds 3 stops', () => holds(3));
   });
 });

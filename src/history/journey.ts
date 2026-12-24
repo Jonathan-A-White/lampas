@@ -206,8 +206,8 @@ export function tap<P>(j: Journey<P>, target: string, move: { id: string; means:
   return jump(now, { ...move, place: stop.place, chapter: stop.visits[0].chapter, heading: stop.heading });
 }
 
-/** The sitting's first stop: where holding Back goes. */
-export const firstOfSitting = <P>(j: Journey<P>): Stop<P> | undefined => stopAt(j, j.first);
+/** The sitting's first stop: where holding Back goes. With `at`, as it is then: after AWAY_MS away there is none yet. */
+export const firstOfSitting = <P>(j: Journey<P>, at?: number): Stop<P> | undefined => stopAt(j, at === undefined ? j.first : awake(j, at).first);
 
 /** The end of the branch 'here' is on, as Forward would walk it: where holding Forward goes. */
 export function endOfBranch<P>(j: Journey<P>): Stop<P> | undefined {

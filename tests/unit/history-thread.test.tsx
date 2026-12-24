@@ -343,3 +343,49 @@ describe('Thread', () => {
     }
   });
 });
+
+describe('threadLayout: the small piece the clock opens (mw-fi2wq9i.6)', () => {
+  const small = (j: Journey<SamplePlace>, more: Partial<NonNullable<ThreadOptions<SamplePlace>['small']>> = {}) => lay(j, { small: { rows: 4, ...more } });
+  const chain = (n: number) => made(MORNING, Array.from({ length: n }, (_, i) => go('1th 5:16', MIN, 'Christian Living', { id: `c${i}` })));
+
+  it('draws the walk of the design as rows of 56 px with no headings, nothing touching', () => {
+    const t = small(theWalk());
+    expect(t.rows.map((r) => r.stop.id)).toEqual(['gen 1:1', 'jhn 1:1', 'heb 11:3', 'col 1:16']);
+    expect(t.rows.map((r) => r.box.h)).toEqual([56, 56, 56, 56]);
+    expect(t.headings).toEqual([]);
+    expectClear(t, 360);
+  });
+
+  it('keeps to the last rows, and to the rows about where he is when he went back far', () => {
+    expect(small(chain(9)).rows.map((r) => r.stop.id)).toEqual(['c5', 'c6', 'c7', 'c8']);
+    const behindJ = made(MORNING, [...Array.from({ length: 9 }, (_, i) => go('1th 5:16', MIN, 'Christian Living', { id: `c${i}` })), ...Array.from({ length: 6 }, () => back(1 * SEC))]);
+    const t = small(behindJ);
+    expect(t.rows.map((r) => r.stop.id)).toContain(behindJ.here);
+    expect(t.rows.filter((r) => r.here)).toHaveLength(1);
+    expect(t.rows).toHaveLength(4);
+  });
+
+  it('adds the stops it is told to keep, the first of the sitting and the end of the branch', () => {
+    const t = small(chain(9), { keep: ['c0'] });
+    expect(t.rows.map((r) => r.stop.id)).toEqual(['c0', 'c5', 'c6', 'c7', 'c8']);
+    expectClear(t, 360);
+  });
+
+  it('cuts a long heading to one line, whatever the width', () => {
+    const t = small(made(MORNING, [go('jhn 1:1', MIN, 'A heading so long that it could never stand on one line of a phone beside the pill of its stop')]), {});
+    expect(t.rows[0].heading).toHaveLength(1);
+    expect(t.rows[0].heading[0]).toMatch(/…$/);
+    expectClear(t, 360);
+  });
+
+  it('never cuts a place: where the title has no room beside "You are here" the chip goes down a line, and only a phone narrower than 360 px grows the row', () => {
+    const j = made(MORNING, [go('gen 1:1', MIN, 'The Creation'), go('jhn 1:1', MIN, 'The Beginning'), go('1th 5:16', MIN, 'Christian Living')]);
+    // the panel's width on phones of 390, 360 and 320 px
+    for (const width of [364, 334, 294]) {
+      const t = lay(j, { width, small: { rows: 4 } });
+      for (const row of t.rows) expect(row.title.join(' ')).toBe(placeName(row.stop.place));
+      if (width >= 334) expect(t.rows.map((r) => r.box.h)).toEqual([56, 56, 56]);
+      expectClear(t, width);
+    }
+  });
+});

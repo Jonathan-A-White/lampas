@@ -43,6 +43,7 @@ import { dockedTitle, MAP_CREDIT_ROW, useDockedMap } from './maps/useDockedMap';
 import { useAiAllowed } from './gate/licenceContext';
 import { LicenceTip } from './gate/LicenceTip';
 import { FootNav } from './history/FootNav';
+import { SmallThread } from './history/SmallThread';
 import { useReportSpot } from './history/spot';
 import { useJourney } from './history/useJourney';
 import { TalkSheet } from './Talk';
@@ -442,6 +443,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   // The Back arrow at the foot takes that same step (it lands on the same entry, so the list opens again). The chip is there while the two agree, or while the arrow has nowhere to go: never two ways back to two places (mw-fi2wq9i.4)
   const numbering = useSetting(verseNumbersSetting);
   const journey = useJourney(numbering);
+  // the last few places, opened by the clock of the foot row: how far up from the foot of the glass they stand
+  const [recentAt, setRecentAt] = useState<number | null>(null);
   const trailBehind = nearestLeft && trailNow !== null && (!journey.back || journey.backEntry === trailNow - nearestLeft.steps) ? nearestLeft : null;
   const goBackOnTrail = useCallback(() => {
     leaveSheetsThen(() => {
@@ -856,7 +859,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const foot = {
     hand,
     door: <DockDoor open={splitOn} hand={hand} covered={sheetOpen} onPress={pressDoor} />,
-    nav: <FootNav back={journey.back} forward={journey.forward} hand={hand} covered={sheetOpen} />,
+    nav: <FootNav back={journey.back} forward={journey.forward} press={journey.press} hand={hand} covered={sheetOpen} onClock={(top) => setRecentAt(window.innerHeight - top)} clockOpen={recentAt !== null} />,
     short: shortTitleOf(BOOK, placeTitle),
   };
   // The first time he closes the dock a Tip names the Split button that brings it back: drawn from the close until the dock is open again (adjusting state while rendering), once (HintCard `once`)
@@ -1202,6 +1205,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         />
       ) : null}
       {picking ? <ChapterPicker current={open} onClose={closePicker} /> : null}
+      {recentAt !== null ? <SmallThread bottom={recentAt} numbering={numbering} onClose={() => setRecentAt(null)} /> : null}
       {choosing ? (
         <SplitChooser
           book={dockBook}

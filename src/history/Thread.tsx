@@ -3,10 +3,12 @@
 // screen, the clock's small piece and the split can each show it. src/history/threadLayout.ts says where everything goes; this file draws it, as one picture (hidden from a screen reader) with an
 // ordered list of buttons over it, one for each time on a stop.
 //
+// With `small` it is the few rows the clock of the Reader's foot opens (src/history/SmallThread.tsx, mw-fi2wq9i.6).
+//
 // On opening it goes to 'You are here' and draws itself in down to it, once; a new `key` opens it again (another day). With less motion asked for, it is still.
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Stop, Visit } from './journey';
-import { CHIP_GAP, layoutThread, PULL, stayed, TYPE, type Line, type Measure, type Row, type Stay } from './threadLayout';
+import { CHIP_GAP, CHIP_PAD, layoutThread, PULL, stayed, TYPE, type Line, type Measure, type Row, type Stay, type ThreadOptions } from './threadLayout';
 
 /** A place as the thread names it. */
 export interface ThreadPlace {
@@ -28,6 +30,8 @@ export interface ThreadProps<P extends ThreadPlace> {
   onOpen: (stop: Stop<P>) => void;
   /** an IANA zone, where it is not the phone's own */
   zone?: string;
+  /** the clock's small piece: the rows it keeps to (src/history/threadLayout.ts), and what stands where the time does */
+  small?: NonNullable<ThreadOptions<P>['small']> & { when: (start: number) => string };
 }
 
 /** The width it is drawn at until its own is known. */
@@ -106,7 +110,7 @@ const pathOf = (line: Line): string => `M${line.from.x} ${line.from.y}${curve(li
 
 const rem = (size: number): string => `${size}rem`;
 
-export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, zone }: ThreadProps<P>) {
+export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, zone, small }: ThreadProps<P>) {
   const box = useRef<HTMLDivElement>(null);
   const picture = useRef<SVGSVGElement>(null);
   const bayFill = useId();
@@ -133,9 +137,9 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   const cal = useMemo(() => calendar(stops, from, to, zone), [stops, from, to, zone]);
   const thread = useMemo(() => {
     if (!frame) return undefined;
-    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOf(stop.place, visits, placeName), heading: stop.heading, time: `${cal.drawn(start)} · ${stayed(length).short}` });
-    return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, section: cal.section });
-  }, [frame, stops, here, from, to, placeName, cal]);
+    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOf(stop.place, visits, placeName), heading: stop.heading, time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}` });
+    return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, ...(small ? { small } : { section: cal.section }) });
+  }, [frame, stops, here, from, to, placeName, cal, small]);
 
   const opened = thread !== undefined;
   useEffect(() => {
@@ -168,6 +172,8 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
       row.stop.heading,
       row.here && 'you are here',
       cal.said(row.start),
+      // what the small piece draws in the time's place is in the name too, when the clock's words do not already hold it
+      small && !cal.said(row.start).includes(row.time) && row.time,
       stayed(row.length).said,
       row.back ? 'back again' : row.from !== undefined && `${row.branch ? `branch ${row.branch.n} of ${row.branch.of} ` : ''}from ${titles.get(row.from)}`,
     ].filter(Boolean).join(', ');
@@ -206,6 +212,8 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
           </g>
         )}
       </svg>
+      {/* the small piece has no headings: one list of its rows */}
+      {small ? <ol>{thread.rows.map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} />)}</ol> : null}
       {thread.headings.map((heading, n) => (
         <div key={heading.row}>
           <h2 className="absolute whitespace-nowrap text-muted" style={{ left: heading.box.x, top: heading.box.y, fontSize: rem(TYPE.time), lineHeight: rem(TYPE.line) }}>
@@ -224,7 +232,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
  *  stop itself, and rings would box the thread into a table. The clock is drawn over the button and is no part of it, for the button's name says the time in full, and what a button shows has to be
  *  in its name as it stands, for a voice that calls it by what it shows (the space that ends each line, which draws nothing, keeps two lines' words apart there). */
 function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (stop: Stop<P>) => void }) {
-  const { stop, box, text, title, heading, time, timeBeside, peek, here, tone } = row;
+  const { stop, box, text, title, heading, time, timeBeside, chipAbove, peek, here, tone } = row;
   const strong = tone === 'on' && !peek;
   const line = peek ? TYPE.peekLine : TYPE.line;
   const lineHeight = rem(line);
@@ -239,18 +247,18 @@ function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (s
           {title.map((part, i) => <span key={i} className={`block ${strong ? 'font-bold text-fg' : 'text-muted'}`} style={words}>{part} </span>)}
           {heading.map((part, i) => <span key={i} className="block text-muted" style={words}>{part} </span>)}
           {here && (
-            <span className="block" style={{ marginTop: timeBeside ? CHIP_GAP : `calc(${lineHeight} + ${CHIP_GAP}px)` }}>
-              <span className="inline-block rounded-full bg-accent px-3 align-top font-bold text-accent-fg" style={{ fontSize: rem(TYPE.chip), lineHeight: rem(TYPE.chipLine) }}>You are here</span>
+            <span className={chipAbove === undefined ? 'block' : 'absolute right-0 block'} style={chipAbove !== undefined ? { top: `calc(${chipAbove} * ${lineHeight})` } : { marginTop: timeBeside ? CHIP_GAP : `calc(${lineHeight} + ${CHIP_GAP}px)` }}>
+              <span className="inline-block rounded-full bg-accent align-top font-bold text-accent-fg" style={{ paddingInline: CHIP_PAD, fontSize: rem(TYPE.chip), lineHeight: rem(TYPE.chipLine) }}>You are here</span>
             </span>
           )}
         </span>
       </button>
-      <span
+      {chipAbove !== undefined ? null : <span
         aria-hidden="true" data-words={text.y} className={`pointer-events-none absolute whitespace-nowrap tabular-nums text-muted ${timeBeside ? 'text-right' : ''}`}
         style={{ left: text.x, top: timeBeside ? text.y : `calc(${text.y}px + ${rem((title.length + heading.length) * line)})`, width: text.w, fontSize: rem(peek ? TYPE.peek : TYPE.time), lineHeight }}
       >
         {time}
-      </span>
+      </span>}
     </li>
   );
 }

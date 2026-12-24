@@ -134,3 +134,55 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     Then the chapters read of "John" are shown
     When he goes back with the phone once more
     Then the Shelf is shown with no book open
+
+  Scenario: The clock between the arrows shows the last places around 'You are here', and a tap on one goes there
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    When he taps the clock
+    Then the recent places are Genesis 1 and then John 1, where he is
+    When he taps Genesis 1 among them
+    Then the Reader shows Genesis 1
+    And the recent places are closed
+    And History holds 2 stops
+    And here is Genesis 1
+
+  Scenario: History › under the recent places opens History, and the phone's Back returns to the Reader
+    Given Lampas is opened on Romans 8
+    And a talk link takes him to John 1
+    When he taps the clock
+    And he taps "History ›"
+    Then History is shown
+    When he goes back with the phone
+    Then the Reader shows John 1
+    And the recent places are closed
+
+  Scenario: Escape, the phone's Back and a tap outside each close the recent places
+    Given Lampas is opened on Romans 8
+    And a talk link takes him to John 1
+    Then each of Escape, the phone's Back and a tap outside closes the recent places, leaving him on John 1
+    And History holds 1 stop
+
+  Scenario: Holding Back goes to where the sitting started, holding Forward to the end of the branch, and neither adds a stop
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    And he types Genesis 1:14 in the chapter picker and goes to it
+    When he holds the arrow "Back to John 1"
+    Then the Reader shows Genesis 1
+    And History holds 3 stops
+    And here is the first stop, Genesis 1
+    When he holds the arrow "Forward to John 1"
+    Then here is verse 14 of Genesis 1, the end of the branch
+    And History still holds 3 stops
+
+  Scenario: Shift and Enter on an arrow does what holding it does
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    And he types Genesis 1:14 in the chapter picker and goes to it
+    When he presses Shift and Enter on the arrow "Back to John 1"
+    Then here is the first stop, Genesis 1
+    When he presses Shift and Enter on the arrow "Forward to John 1"
+    Then here is verse 14 of Genesis 1, the end of the branch
+    And History holds 3 stops
