@@ -107,10 +107,12 @@
 //  35. a name one letter off, and a contracted nominative (story mw-u2w5klk.949, slice 1 of a fold of .728 and .815): a capital word no lexicon reads is also offered the names that do not decline one letter from it, after
 //      the form's own readings (`nameOneLetterApart`, last of all; Βάλα, Gen.46:21#4, which had none); χειμάρρους is χείμαρρος N-NSM too (`missedReadings`, 2Ki.3:17#14). Ὀχοζείας (2Ki.1:3#15) and Βαιθσαρεῖσα N-GSF
 //      (2Ki.4:42#5) already passed on main.
+//  36. the capital spelling of a lower-case word, and the king beside the singer (story mw-u2w5klk.960, slice 2 of that fold, of .817 and .818): a word in lower case whose capital spelling Swete writes mid-clause is also
+//      offered that spelling's names, after its own readings, when it reads as no noun or adjective (κύρου, Ezr.5:17#21: Κῦρος; `lowerCaseSpelledName`); Ἀσάφ leads the king Ἀσά, whom TAGNT writes with its letters (`ownSpellingFirst`).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
-import { caseOf, formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, iasNameForm, isCapital, listedLemma, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, nearNameReadings, widerNameReadings, type Candidate, type Parser } from './parser';
+import { NO_NAMES, caseOf, formNameCandidates, formNameLemma, formNameReadings, hebrewNameReadings, iasNameForm, isCapital, listedLemma, lowerCaseNameReadings, nameBesideMorpheus, nameFromAdjective, nameOtherCase, nameOtherGender, nearNameReadings, widerNameReadings, type Candidate, type Parser } from './parser';
 import { bareOf } from './swete';
 import { type Analysis } from './tagnt';
 import { posOf, type LexEntry, type Lexicon } from './tbesg';
@@ -1866,10 +1868,49 @@ export function completeReadings(
     // a name one letter from a form no lexicon reads (story mw-u2w5klk.949): after every rule, so none reads it as the form's own
     const near = parser.names ? nameOneLetterApart(settled.candidates, form, parser.names) : [];
     if (near.length) settled.candidates = [...settled.candidates, ...near];
+    // the name of a word in lower case (story mw-u2w5klk.960): after nameVersusCommon, so the word's own readings lead and no common word is added under the name
+    const spelled = lowerCaseSpelledName(settled.candidates, form, word.notes, context, morpheus, parser.names ?? NO_NAMES);
+    if (spelled.length) settled.candidates = [...settled.candidates, ...spelled];
     // the order, last, so that no reading is added or dropped by it: a form the New Testament lacks has the readings a lexicon's analysis of the form itself gives lead the rules' that it does not (story mw-u2w5klk.848)
-    const ordered = known && !isCapital(form) && word.notes.includes(NOTE_NOT_IN_NT) ? morpheusFirst(settled.candidates, known.analyses) : settled.candidates;
-    return settled.added || near.length ? { ...named, candidates: ordered, notes: named.notes.includes(NOTE_COMPLETED) ? named.notes : [...named.notes, NOTE_COMPLETED] } : { ...named, candidates: ordered };
+    const ordered = ownSpellingFirst(known && !isCapital(form) && word.notes.includes(NOTE_NOT_IN_NT) ? morpheusFirst(settled.candidates, known.analyses) : settled.candidates);
+    return settled.added || near.length || spelled.length ? { ...named, candidates: ordered, notes: named.notes.includes(NOTE_COMPLETED) ? named.notes : [...named.notes, NOTE_COMPLETED] } : { ...named, candidates: ordered };
   });
+}
+
+export const VIA_NAME_SPELLED_WITH_CAPITAL = 'a word in lower case that Swete writes with a capital elsewhere: the name of that spelling (κύρου, the king Κῦρος), after the word\'s own readings';
+
+/**
+ * A word Swete prints in lower case and the New Testament does not show, whose capital spelling he writes in mid-clause, is also offered the names of that spelling (parser.ts lowerCaseNameReadings). Not a word
+ * that already reads as a noun or an adjective: its capital is a quotation's first word, and Morpheus's capital lemma of it (Καλή for καλή, Sol.1:5#4; Ὕψιστος for ὕψιστον) is no name the word lacks.
+ */
+function lowerCaseSpelledName(candidates: readonly WordCandidate[], form: string, notes: readonly string[], context: CompleteContext, morpheus: MorpheusCache | undefined, names: Parser['names']): WordCandidate[] {
+  const capital = capitalSpelling(form);
+  if (!capital || !notes.includes(NOTE_NOT_IN_NT) || !context.capitalForm?.(capital) || candidates.some((c) => !c.hidden && /^[NA]-/.test(c.morph))) return [];
+  const read = morpheus?.get(morpheusKey(capital))?.analyses ?? [];
+  const analyses = read.some((a) => isCapital(a.lemma)) ? read : genitiveOfNameInBook(capital, morpheus);
+  return lowerCaseNameReadings(form, candidates, names, analyses).map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_SPELLED_WITH_CAPITAL), source: n.from }));
+}
+
+/**
+ * A book that prints a word's capital spelling nowhere has no reading of it in its cache (2 Chronicles writes κύρου in lower case alone, and Κύρου is Ezra's): the genitive in -ου of a name in -ος that Morpheus reads
+ * anywhere in the book (Κῦρος, 2Ch.36:23#3).
+ */
+function genitiveOfNameInBook(capital: string, morpheus: MorpheusCache | undefined): Array<{ lemma: string; code: string }> {
+  const letters = bareOf(capital);
+  if (!morpheus || !letters.endsWith('ου')) return [];
+  const nominative = `${letters.slice(0, -2)}οσ`;
+  for (const { analyses } of morpheus.values()) {
+    const named = analyses.find((a) => isCapital(a.lemma) && /^N-[NGDAV]SM$/.test(a.code) && bareOf(a.lemma) === nominative);
+    if (named) return [{ lemma: named.lemma, code: 'N-GSM' }];
+  }
+  return [];
+}
+
+/** The form's first letter a capital, in NFC: undefined for a form that has one, or has one inside it (two words Swete's file glued, ἐνΣηλώμ, are no name's spelling). */
+function capitalSpelling(form: string): string | undefined {
+  const [first, ...rest] = [...form.normalize('NFC')];
+  const capital = (first.toUpperCase() + rest.join('')).normalize('NFC');
+  return !isCapital(capital) || isCapital(form) || rest.some((ch) => ch !== ch.toLowerCase()) ? undefined : capital;
 }
 
 export const VIA_NAME_ONE_LETTER = 'a name that does not decline one letter from this form, which no lexicon reads: the name, if Swete\'s print has a letter wrong';
@@ -2713,10 +2754,8 @@ function fromTheForm(ref: string, form: string, context: CompleteContext, morphe
  * word of such an ending (αἰγίας, καταξίαν) has no capital spelling in the file and is offered none; one that has, because a quotation opens with it (ἀντιλήμπτωρ, ἀναστήτωσαν), is none of the three.
  */
 const lowerCaseName = (form: string, context: CompleteContext): Array<{ lemma: string; morph: string }> => {
-  const [first, ...rest] = [...form.normalize('NFC')];
-  const capital = (first.toUpperCase() + rest.join('')).normalize('NFC');
-  // (a capital inside a word is two words Swete's file glued, ἐνΣηλώμ: no name's spelling)
-  if (!isCapital(capital) || isCapital(form) || [...form.normalize('NFC')].slice(1).some((ch) => ch !== ch.toLowerCase())) return [];
+  const capital = capitalSpelling(form);
+  if (!capital) return [];
   if (!context.capitalForm?.(capital)) return neverCapitalisedName(capital);
   if (iasNameForm(capital)) return formNameReadings(capital);
   const gentilic = gentilicReadings(capital);
@@ -3130,7 +3169,15 @@ const IEMI_PARTICIPLE_ENDINGS: Endings = [
   ['οντοσ', ['GSM', 'GSN']], ['οντι', ['DSM', 'DSN']], ['οντα', ['ASM', 'NPN', 'APN', 'VPN']], ['οντεσ', ['NPM', 'VPM']], ['οντων', ['GPM', 'GPN']], ['οντασ', ['APM']],
   ['ουσα', ['NSF', 'VSF']], ['ουσησ', ['GSF']], ['ουση', ['DSF']], ['ουσαν', ['ASF']], ['ουσαι', ['NPF', 'VPF']], ['ουσων', ['GPF']], ['ουσαισ', ['DPF']], ['ουσασ', ['APF']],
 ];
-/** The readings no rule offers for a form, by its letters (bare, final sigma σ): the lemma, and the parsings (or 'name': the masculine in each case, indeclinable). */
+/**
+ * Where TAGNT writes one name with another's letters (Ἀσάφ for the king Ἀσά, Mat.1:7), the name the form itself spells leads the listing (story mw-u2w5klk.960, .817: Ezr.2:4#3's singers are Ἀσάφ's sons, and the king's
+ * count is Matthew's). The order only: no reading is added or dropped.
+ */
+function ownSpellingFirst(candidates: WordCandidate[]): WordCandidate[] {
+  const spelled = new Set(candidates.filter((c) => c.via?.includes(VIA_NAME_WITH_PHI)).map((c) => c.lemma));
+  return spelled.size === 0 ? candidates : [...candidates.filter((c) => spelled.has(c.lemma)), ...candidates.filter((c) => !spelled.has(c.lemma))];
+}
+
 interface FormReading {
   lemma: string;
   morphs: readonly string[] | 'name';
@@ -3138,6 +3185,7 @@ interface FormReading {
   /** the lemma is in no lexicon (TBESG and TAGNT lack the king Δαρεῖος: the New Testament never names him), so the lexicon is not asked for it; the form must be a capital */
   unlisted?: boolean;
 }
+/** The readings no rule offers for a form, by its letters (bare, final sigma σ): the lemma, and the parsings (or 'name': the masculine in each case, indeclinable). */
 const FORM_READINGS: ReadonlyMap<string, FormReading> = new Map<string, FormReading>([
   ['λευειασ', { lemma: 'Λευΐτης'.normalize('NFC'), morphs: ['N-APM'], via: VIA_LOST_LETTER }],
   ['ασαφ', { lemma: 'Ἀσάφ'.normalize('NFC'), morphs: 'name', via: VIA_NAME_WITH_PHI }],
