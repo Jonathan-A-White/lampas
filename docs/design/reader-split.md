@@ -22,6 +22,7 @@ Old Testament's plain English is the Berean Standard Bible (the Majority Standar
 - [Opening and closing](#opening-and-closing)
 - [The divider](#the-divider)
 - [Portrait, sideways and wide](#portrait-sideways-and-wide)
+- [History beside the passage (mw-fi2wq9i.10)](#history-beside-the-passage-mw-fi2wq9i10)
 - [The map pane and a text pane](#the-map-pane-and-a-text-pane)
 - [The Link](#the-link)
 - [A word tap](#a-word-tap)
