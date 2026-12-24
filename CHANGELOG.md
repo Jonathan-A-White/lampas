@@ -1,5 +1,11 @@
 # What's new
 
+## 0.7.713
+_2026-12-23_
+- Fixed: Five words in the Greek Old Testament are no longer marked as guesses.
+- Fixed: English words in Daniel 8 to 12 of the Septuagint now open their Greek word, except where Brenton followed a different Greek text.
+- Fixed: 1 Chronicles 16 and Nehemiah 5 and 8 now open in the Greek Old Testament.
+
 ## 0.7.711
 _2026-12-23_
 - Fixed: Tapping the English words in 2 Kings chapter 2 of the Septuagint now opens their Greek words.

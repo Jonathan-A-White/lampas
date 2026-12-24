@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.7.713",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.949",
+    "kind": "fixed",
+    "text": "Five words in the Greek Old Testament are no longer marked as guesses."
+  },
+  {
+    "version": "0.7.713",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.349.433",
+    "kind": "fixed",
+    "text": "English words in Daniel 8 to 12 of the Septuagint now open their Greek word, except where Brenton followed a different Greek text."
+  },
+  {
+    "version": "0.7.713",
+    "date": "2026-12-23",
+    "story": "mw-u2w5klk.349.435",
+    "kind": "fixed",
+    "text": "1 Chronicles 16 and Nehemiah 5 and 8 now open in the Greek Old Testament."
+  },
+  {
     "version": "0.7.711",
     "date": "2026-12-23",
     "story": "mw-u2w5klk.349.422",
