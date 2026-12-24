@@ -7,6 +7,8 @@ import { useEffect, type RefObject } from 'react';
 import type { Chapter } from '../data/chapter';
 import { useLatest } from '../events/bus';
 import { moveBox } from '../immersive';
+import { glowVerse } from './landingGlow';
+import type { KeptPage } from '../nav/scrollMemory';
 import { pendingRequest, takeRequest } from '../nav/readerRequest';
 
 /** How long after the first scroll the verse is put back at the top when the text above it changes size. */
@@ -27,11 +29,11 @@ export function topOf(box: HTMLElement, verse: number, heading: boolean): HTMLEl
 }
 
 /** Puts `verse` at the top of `box` and keeps it there while the text above it settles (a font arriving, a late row), until his own hand is on the box or SETTLE_MS is up.
- * With `heading` the section heading directly above the verse is what stands at the top. Returns the function that ends it. */
-export function settleAtTop(box: HTMLElement, inner: HTMLElement | null, verse: number, heading = false): () => void {
+ * With `heading` the section heading directly above the verse is what stands at the top. `gap` is how far below the top of the box it stands. Returns the function that ends it. */
+export function settleAtTop(box: HTMLElement, inner: HTMLElement | null, verse: number, heading = false, gap = GAP): () => void {
   const bring = () => {
     const target = topOf(box, verse, heading);
-    if (target) moveBox(box, box.scrollTop + target.getBoundingClientRect().top - box.getBoundingClientRect().top - GAP);
+    if (target) moveBox(box, box.scrollTop + target.getBoundingClientRect().top - box.getBoundingClientRect().top - gap);
   };
   bring();
   const touches = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
@@ -68,7 +70,8 @@ export function settleAtTop(box: HTMLElement, inner: HTMLElement | null, verse: 
 
 /** Brings the verse a request names to the top of `main` and says which on the box (data-brought-verse, for a test: the box has no other sign of a scroll, and the
  * attribute is set here, not by React, so it is not an effect's state). `show` turns the page in Turn pages mode. `paging` is null until the Reading mode setting has been read from the store: the
- * request waits for it, or a Turn pages reader would be taken for a scrolling one, the verse scrolled to in a box that does not scroll and the request spent (mw-fnvjof.17.118). */
+ * request waits for it, or a Turn pages reader would be taken for a scrolling one, the verse scrolled to in a box that does not scroll and the request spent (mw-fnvjof.17.118).
+ * A request to go back to where he was (`back`, an arrow at the foot) puts the text as it stood, with `showKept` for its page, and makes the verse he left glow. */
 export function useBringVerse(
   main: RefObject<HTMLElement | null>,
   inner: RefObject<HTMLElement | null>,
@@ -77,6 +80,7 @@ export function useBringVerse(
   chapter: Chapter | null,
   paging: boolean | null,
   show: (el: Element) => void,
+  showKept?: (kept: KeptPage) => void,
 ): void {
   const requested = useLatest('reader-requested');
   // another chapter has no verse brought to its top yet
@@ -101,8 +105,11 @@ export function useBringVerse(
       takeRequest(request);
       box.setAttribute('data-brought-verse', String(request.verse));
       // Turn pages shows the page the verse is on (its heading, a line above it, may be at the foot of the page before)
-      if (paging) show(el);
-      else stop = settleAtTop(box, inner.current, request.verse, request.heading === true);
+      const { back } = request;
+      if (paging && showKept && back?.page !== undefined) showKept({ page: back.page, count: back.pages ?? 0, verse: String(request.verse) });
+      else if (paging) show(el);
+      else stop = settleAtTop(box, inner.current, request.verse, request.heading === true, back?.offset);
+      if (back) glowVerse(box, back.glow);
       return true;
     };
     if (!start()) {
@@ -113,5 +120,5 @@ export function useBringVerse(
       watcher?.disconnect();
       stop?.();
     };
-  }, [requested, book, chapterN, chapter, paging, show, main, inner]);
+  }, [requested, book, chapterN, chapter, paging, show, showKept, main, inner]);
 }

@@ -75,18 +75,21 @@ async function settled(page: Page) {
 }
 
 /**
- * The line is a quiet row: 12 px type on a 16 px line with the padding of `.place-line`, so tapping it does not make it taller. With the dock's door in the row
- * (`.place-line[data-door]`, src/index.css) the line's own box stands 4 rem clear of each side, so the door's box and the line's never meet: 390 - 128 wide.
+ * The line is a quiet row: 12 px type on a 16 px line in the row's 44 px (mw-fi2wq9i.4), so tapping it does not make it taller. With the dock's door at one end and History's arrows at the other
+ * (`.place-line[data-door][data-nav]`, src/index.css) the line's own box stands clear of both, so no two boxes meet: 390 - 64 - 108 wide.
  */
 async function expectQuiet(page: Page) {
   const size = await place(page).evaluate((el) => {
     const s = getComputedStyle(el);
     const box = el.getBoundingClientRect();
-    return { font: s.fontSize, line: parseFloat(s.lineHeight), pad: parseFloat(s.paddingTop) + parseFloat(s.paddingBottom), height: box.height, width: box.width, door: el.hasAttribute('data-door') };
+    return { font: s.fontSize, line: parseFloat(s.lineHeight), floor: parseFloat(s.paddingBottom) - parseFloat(s.paddingTop), height: box.height, width: box.width, words: el.querySelector('span')!.getBoundingClientRect().height };
   });
   expect(size.font).toBe('12px');
-  expect(size.height).toBeCloseTo(size.line + size.pad, 0);
-  expect(size.width).toBeCloseTo(size.door ? 390 - 128 : 390, 0);
+  expect(size.line).toBe(16);
+  expect(size.words).toBeCloseTo(size.line, 0);
+  // the lowest row also stands on the phone's bar floor (--lp-bar-inset)
+  expect(size.height - size.floor).toBeCloseTo(44, 0);
+  expect(size.width).toBeCloseTo(390 - 64 - 108, 0);
 }
 
 /**

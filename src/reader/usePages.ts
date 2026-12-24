@@ -24,7 +24,7 @@
 // The page he lands on is shown under the turn the moment it is decided; `onTurned` hears of it when the turn has been drawn. Each page's picture is drawn
 // from the layout (src/reader/pageSnapshot.ts) and kept, the pages either side of the one shown drawn ahead when the phone is idle.
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
-import { keepPage, keptPage } from '../nav/scrollMemory';
+import { keepPage, keptPage, type KeptPage } from '../nav/scrollMemory';
 import { type Snapshot, blankPage, paperOf, scaleOf, snapshotPage, whenIconsLoad } from './pageSnapshot';
 import { TAP_TURN_MS, type Turn, endTurn, prepareTurns, reducedMotion, releaseMs, startTurn, turning } from './pageTurn';
 import { EDGE_PX } from './useChapterSwipe';
@@ -53,6 +53,8 @@ export interface Pages {
   turn(by: 1 | -1): void;
   /** turns to the page an element (a verse) begins on: for the verse read aloud, or the teach sheet's verse number */
   show(el: Element): void;
+  /** shows the page he was on when he left (an arrow at the foot, mw-fi2wq9i.4), as coming back to the chapter does: by its number, or by its verse when the pages are cut otherwise */
+  showKept(kept: KeptPage): void;
 }
 
 /** True when the press began somewhere a swipe or a page tap is not wanted. */
@@ -72,6 +74,7 @@ interface Turner {
    * mw-5r3p30.706). True when a page turned or another chapter opened. */
   turn(by: 1 | -1, quiet?: boolean, swipe?: boolean): boolean;
   show(el: Element): void;
+  showKept(kept: KeptPage): void;
   /** the page shown, from 0, and how many */
   where(): { page: number; count: number };
   /** the picture of a page, kept until the layout changes */
@@ -391,6 +394,12 @@ export function usePages(
         endTurn();
         move(pageAt(first.left));
       },
+      showKept: (back) => {
+        endTurn();
+        kept = back;
+        keepPage(chapter, back);
+        putBack(back);
+      },
       where: () => ({ page, count }),
       picture,
     };
@@ -598,7 +607,8 @@ export function usePages(
   }, [enabled, blocked, box, turnDrawn]);
 
   const show = useCallback((el: Element) => turner.current?.show(el), []);
+  const showKept = useCallback((kept: KeptPage) => turner.current?.showKept(kept), []);
   const turn = useCallback((by: 1 | -1) => turnDrawn(by), [turnDrawn]);
 
-  return { page: place.page + 1, count: place.count, show, turn };
+  return { page: place.page + 1, count: place.count, show, showKept, turn };
 }

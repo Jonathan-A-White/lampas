@@ -17,6 +17,16 @@ export interface Visit<P> {
   away?: true;
 }
 
+/** Where he was in a stop when he left it: the chapter, the verse at the top of the text and how far below the top it began (px), with Turn pages the page, and the verse he left from when it was in view. */
+export interface Left<P> {
+  chapter: P;
+  verse: number;
+  offset: number;
+  page?: number;
+  pages?: number;
+  named?: number;
+}
+
 /** A place he jumped to. Coming back to it, and pages turned from it, are visits of it, not new stops. */
 export interface Stop<P> {
   id: string;
@@ -28,6 +38,8 @@ export interface Stop<P> {
   ahead?: string;
   /** the verse he left from to come here, where the Reader knew it */
   from?: P;
+  /** where he was in it when he last left it: where Back and Forward put him */
+  left?: Left<P>;
   means: Means;
   /** in the order made, never empty */
   visits: Visit<P>[];
@@ -140,6 +152,12 @@ export function heard<P>(j: Journey<P>, time: { id: string; chapter: P; ms: numb
 export function headed<P>(j: Journey<P>, id: string, heading: string): Journey<P> {
   const stop = stopAt(j, id);
   return stop ? { ...j, stops: new Map(j.stops).set(id, { ...stop, heading }) } : j;
+}
+
+/** He left the stop `id` from this place in it. */
+export function leftAt<P>(j: Journey<P>, id: string, left: Left<P>): Journey<P> {
+  const stop = stopAt(j, id);
+  return stop ? { ...j, stops: new Map(j.stops).set(id, { ...stop, left }) } : j;
 }
 
 /** 'Here' moves to a stop he already has, which gains a visit of `chapter`, else of the chapter he left it in (the phone's own Back lands so, by the id its entry carries). No stop is added. */

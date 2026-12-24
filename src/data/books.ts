@@ -35,5 +35,19 @@ export const referenceName = (name: string): string => name.replace(/^Psalms(?= 
 /** 'Romans 8', '1 John 1'. */
 export const titleOf = (code: string, chapter: number): string => `${bookOf(code)?.name ?? code} ${chapter}`;
 
+/** The short names of the books, in CANON's order: the source's own of the cross-references (scripts/xrefs/refs.ts XREF_BOOKS; tests/unit/xrefs-print.test.ts holds them equal). */
+export const shortBooks: readonly string[] = [
+  'Gen', 'Exod', 'Lev', 'Num', 'Deut', 'Josh', 'Judg', 'Ruth', '1 Sam', '2 Sam', '1 Kgs', '2 Kgs', '1 Chr', '2 Chr', 'Ezra', 'Neh', 'Esth', 'Job', 'Ps', 'Prov',
+  'Eccl', 'Song', 'Isa', 'Jer', 'Lam', 'Ezek', 'Dan', 'Hos', 'Joel', 'Amos', 'Obad', 'Jonah', 'Mic', 'Nah', 'Hab', 'Zeph', 'Hag', 'Zech', 'Mal',
+  'Matt', 'Mark', 'Luke', 'John', 'Acts', 'Rom', '1 Cor', '2 Cor', 'Gal', 'Eph', 'Phil', 'Col', '1 Thess', '2 Thess', '1 Tim', '2 Tim', 'Titus', 'Phlm', 'Heb',
+  'Jas', '1 Pet', '2 Pet', '1 John', '2 John', '3 John', 'Jude', 'Rev',
+];
+
+/** A chapter's title with the book's short name, for a line that has no room for the long one: '1 Thess 5' of '1 Thessalonians 5'; what follows the name is kept. */
+export function shortTitleOf(code: string, title: string): string {
+  const at = BOOKS.findIndex((b) => b.code === code);
+  return at >= 0 && title.startsWith(BOOKS[at].name) ? `${shortBooks[at]}${title.slice(BOOKS[at].name.length)}` : title;
+}
+
 /** Whether Lampas holds the book's text: its chapters are in the data index (public/data/index.json), whatever the testament. The one check behind a reference that opens in the Reader. */
 export const isHeld = (code: string): boolean => CANON_INDEX.books.some((b) => b.code === code);

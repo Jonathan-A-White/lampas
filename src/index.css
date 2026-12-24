@@ -632,16 +632,22 @@ textarea,
   min-height: 0;
   overflow: hidden;
 }
-/* Once the row has slid in, nothing clips it: the tap area of the line (`.place-line[data-tap]::before`) reaches above the row (mw-5r3p30.703). */
+/* Once the row has slid in, nothing clips it: the name of an arrow's place stands above the row while the arrow is pressed (`.foot-nav`). */
 .place-box:not([data-slides]):not([data-closed]) .place-inner {
   overflow: visible;
 }
-/* The Immersive reader's place line (src/PlaceLine.tsx): a quiet row under the text's box, smaller and dimmer than the text. */
+/* The place line (src/PlaceLine.tsx): a quiet row under the text's box, smaller and dimmer than the text. The row is 44 px tall (--lp-tap, mw-fi2wq9i.4: 22 px before, a tap area grown past the row into the
+ * text's middle third): 14 px, a 16 px line and 14 px, so every control in it is a thumb's own size and nothing reaches up into the text, whose outer thirds turn the page with Turn pages down to its last pixel. */
 .place-line {
-  flex-shrink: 0;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--lp-tap);
+  align-items: center;
   margin: 0;
-  padding: 0.125rem 1rem 0.25rem;
+  padding: 0.25rem 1rem;
   text-align: center;
+  text-wrap: balance;
   font-size: 0.75rem;
   line-height: 1rem;
   font-variant-numeric: tabular-nums;
@@ -650,36 +656,136 @@ textarea,
   opacity: 0.9;
   user-select: none;
 }
-/* The line opens the chapter (src/PlaceLine.tsx `onOpen`, mw-5r3p30.699): its box is 22 px, so its tap area is grown to the app's 44 px (--lp-tap) with two hit boxes that
- * paint nothing: ::before 16 px below the row, and ::after 8 px above it in the middle third only (15 px above the middle of the text is inside it). Above the row
- * is the foot of the page, whose outer thirds turn it down to its last pixel with Turn pages (tests/e2e/turn-pages.spec.ts), so only the middle third is
- * taken, where a tap opens a word. The line's look and place are unchanged. */
-.place-line[data-tap] {
-  position: relative;
-}
-.place-line[data-tap]::before,
-.place-line[data-tap]::after {
+/* The words are centred on the glass, though the arrows at one end (108 px) are wider than the door at the other (64 px): the empty 44 px stand at the door's end, and give way first when the words need them. */
+.place-line::before,
+.place-line::after {
   content: '';
-  position: absolute;
+  flex: 1 1000 0;
 }
-.place-line[data-tap]::before {
-  inset: 100% 0 -16px;
+.place-line > span {
+  flex: 0 0 auto;
+  max-width: 100%;
 }
-.place-line[data-tap]::after {
-  inset: -8px 33.4% 100%;
-}
-/* With the dock's door in the row (src/reader/split/DockDoor.tsx: 3 rem wide, 1 rem from the side) the line's box stands clear of it at both sides, so the words stay centred and the two controls' boxes never meet
- * (tests/e2e/split-screen-walk.spec.ts); the margin takes the place of the 1 rem of padding the line has without a door. */
+/* The line's box stands clear of the arrows' (src/history/FootNav.tsx: 12 px from the side, two of 48 px) and of the dock's door's (src/reader/split/DockDoor.tsx: 48 px wide, 16 px from the side), so no two
+ * controls' boxes meet (tests/e2e/split-screen-walk.spec.ts, tests/e2e/history-foot.spec.ts). */
 .place-line[data-door] {
-  width: calc(100% - 8rem);
-  margin-inline: 4rem;
+  width: calc(100% - 128px);
+  margin-inline: 64px;
   padding-inline: 0;
+}
+.place-line[data-door][data-nav] {
+  width: calc(100% - 172px);
+}
+.place-line[data-nav][data-door='right'] {
+  margin-inline: 108px 64px;
+}
+.place-line[data-nav][data-door='left'] {
+  margin-inline: 64px 108px;
+}
+.place-line[data-nav][data-door='right']::after,
+.place-line[data-nav][data-door='left']::before {
+  flex-basis: 44px;
+}
+/* The line's longest words on one row, to measure and not to see. */
+.place-ruler {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 0.75rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.place-ruler::before {
+  content: attr(data-text);
 }
 /* The lowest row on the screen keeps the floor of a three-button navigation bar under it (mw-5r3p30.473, --lp-bar-inset). */
 .place-line[data-floor] {
+  min-height: calc(var(--lp-tap) + var(--lp-bar-inset));
   padding-bottom: calc(0.25rem + var(--lp-bar-inset));
 }
-/* The dock's door at the Hand's end of the place line (src/reader/split/DockDoor.tsx, mw-fnvjof.17.414): the row's own height (22 px; 70 px where the installed app keeps its floor under it) and 48 px wide, never reaching
+/* Back and Forward at the end of the row away from the dock's door (src/history/FootNav.tsx, mw-fi2wq9i.4): two of 48 px, the row's own height, their 16 px pictures in the middle of its first 44 px. They
+ * have the line's colour and weight; one with nowhere to go is dim. Pressed, or focused by the keyboard, a live one shows its place above the row. */
+.foot-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  color: var(--lp-muted, currentColor);
+}
+.foot-nav[data-hand='right'] {
+  left: 12px;
+}
+.foot-nav[data-hand='left'] {
+  right: 12px;
+}
+.foot-nav button {
+  position: relative;
+  display: flex;
+  width: 48px;
+  min-height: var(--lp-tap);
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.9;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.foot-nav button[aria-disabled] {
+  opacity: 0.32;
+  cursor: default;
+}
+.foot-nav button[data-where]:active {
+  color: var(--lp-accent, currentColor);
+  opacity: 1;
+}
+.foot-nav button[data-where]:active::after,
+.foot-nav button[data-where]:focus-visible::after {
+  content: attr(data-where);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  z-index: 20;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--lp-line);
+  border-radius: 0.75rem;
+  background: var(--lp-surface);
+  color: var(--lp-fg);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.foot-nav[data-hand='right'] button::after {
+  left: 0;
+}
+.foot-nav[data-hand='left'] button::after {
+  right: 0;
+}
+/* The verse an arrow has brought him back to (src/reader/landingGlow.ts, mw-fi2wq9i.4): a wash that comes at once and fades. With less motion asked for it stands still, and goes when the mark does. */
+[data-reader] [data-landed] {
+  border-radius: 0.375rem;
+  animation: landed 1800ms ease-out both;
+}
+@keyframes landed {
+  0%,
+  35% {
+    background-color: color-mix(in srgb, var(--lp-accent) 28%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reader] [data-landed] {
+    animation: none;
+    background-color: color-mix(in srgb, var(--lp-accent) 28%, transparent);
+  }
+}
+/* The dock's door at the Hand's end of the place line (src/reader/split/DockDoor.tsx, mw-fnvjof.17.414): the row's own height (44 px; 92 px where the installed app keeps its floor under it) and 48 px wide, never reaching
  * above the row, because with Turn pages every point of the text's outer thirds turns the page. Its 16 px picture stands 32 px from the glass's side (24 or more: clear of the round corner and Android's back swipe), at
  * the line's own colour and weight so the foot stays one quiet line; pressed it takes the accent (3:1 or more against every theme's page, tests/unit/place-line-contrast.test.ts). */
 .dock-door {
@@ -687,10 +793,10 @@ textarea,
   top: 0;
   bottom: 0;
   display: flex;
-  width: 3rem;
+  width: 48px;
   align-items: flex-start;
   justify-content: center;
-  padding: 0.1875rem 0 0;
+  padding: 14px 0 0;
   border: 0;
   background: none;
   color: var(--lp-muted, currentColor);
@@ -699,10 +805,10 @@ textarea,
   user-select: none;
 }
 .dock-door[data-hand='right'] {
-  right: 1rem;
+  right: 16px;
 }
 .dock-door[data-hand='left'] {
-  left: 1rem;
+  left: 16px;
 }
 .dock-door[aria-pressed='true'] {
   color: var(--lp-accent, currentColor);

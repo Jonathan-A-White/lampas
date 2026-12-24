@@ -54,3 +54,47 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     When the voice reads the last verse of John 1 on into John 2
     Then History holds 1 stop
     And its visits are of John 1 and 2, both listened
+
+  Scenario: The arrows at the foot go back to the verse he left and forward again, and add no stop
+    Given Lampas is opened on John 1 with cross-references on
+    And he has read there for 11 seconds
+    When he opens Hebrews 11:3 from the cross-references of verse 10
+    And he taps the arrow "Back to John 1:10"
+    Then the Reader shows John 1 with verse 10 glowing and its list of cross-references open again
+    When he closes the list and taps the arrow "Forward to Hebrews 11:3"
+    Then the Reader shows Hebrews 11 with verse 3 glowing
+    And History holds 2 stops
+
+  Scenario: An arrow with nowhere to go is there, and says so
+    Given Lampas is opened on Romans 8
+    Then the foot has the arrows "Back, nowhere to go" and "Forward, nowhere to go", both dim
+    When he taps the arrow "Back, nowhere to go"
+    Then the Reader still shows Romans 8
+
+  Scenario: Forward still works after a sheet has been opened and closed
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    When he taps the arrow "Back to Genesis 1"
+    And he opens the chapter picker and goes back with the phone
+    And he taps the arrow "Forward to John 1"
+    Then the Reader shows John 1
+    And History holds 2 stops
+    And here is John 1
+
+  Scenario: The chip back to a cross-reference and the arrow never lead to different places
+    Given Lampas is opened on John 1 with cross-references on
+    And he has read there for 11 seconds
+    When he opens Hebrews 11:3 from the cross-references of verse 10
+    Then the chip and the arrow are both "Back to John 1:10"
+    When he chooses Genesis 1 in the chapter picker
+    Then the arrow is "Back to Hebrews 11:3" and there is no chip
+    When he taps the arrow "Back to Hebrews 11:3"
+    Then both are "Back to John 1:10" again
+
+  Scenario: Left before ten seconds by a cross-reference, the chapter the app opened on is still where Back goes
+    Given Lampas is opened on John 1 with cross-references on, his last stop being Genesis 1
+    When he opens Hebrews 11:3 from the cross-references of verse 10
+    Then the chip and the arrow are both "Back to John 1:10"
+    When he taps the arrow "Back to John 1:10"
+    Then the Reader shows John 1 with verse 10 glowing and its list of cross-references open again

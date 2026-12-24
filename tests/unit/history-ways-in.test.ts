@@ -245,6 +245,8 @@ describe('the table', () => {
     'src/reader/useChapterSwipe.ts: openReader({ book: to.book, chapter: to.chapter })': 'a page turned',
     'src/reader/steps.ts: openReader({ book, chapter })': 'a page turned: the Verse view’s arrow into another chapter',
     'src/copy/useCopyHold.ts: openVerseRange({ book: chapter.code, chapter: chapter.chapter, from: first, to, view: here.view, weave: here.weave })': 'the Verse view of the chapter on screen',
+    'src/history/recorder.ts: openReader({ book: place.book, chapter: place.chapter })': 'the Forward arrow: the recorder that asks knows the stop',
+    'src/history/recorder.ts: replaceReader({ book: place.book, chapter: place.chapter })': 'the Back arrow, where the browser has no step back to it: the same',
   };
 
   /** The whole call that begins at `from` in `source`: up to the parenthesis that closes it. */

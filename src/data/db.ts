@@ -624,6 +624,8 @@ export interface HistoryStop {
   ahead?: string;
   /** the verse he left from to come here, where the Reader knew it */
   from?: HistoryPlace;
+  /** where in its chapter he was when he last left it: the verse at the top and how far below the top it began (px), with Turn pages the page, and the verse he left from when it was in view (not indexed) */
+  left?: { chapter: HistoryPlace; verse: number; offset: number; page?: number; pages?: number; named?: number };
   means: 'reference' | 'search' | 'picker' | 'plan' | 'talk' | 'go-to' | 'back' | 'other';
   visits: HistoryVisit[];
 }
