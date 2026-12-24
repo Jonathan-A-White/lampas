@@ -8,6 +8,7 @@
 // and their close control tappable, with Welcome back, with Update ready, and with both.
 import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Locator, type Page, type Request } from '@playwright/test';
+import { documentLoads } from './document-loads';
 import { makeFakePostern, SYNERGEI_ANSWER, TALK_ANSWER, type FakePostern } from '../support/fake-postern';
 import { honestMic, honestSpeech } from '../support/honest-fakes';
 import { routePostern } from '../support/playwright-postern';
@@ -36,7 +37,7 @@ parts[parts.length - 1] = String(Number(parts[parts.length - 1]) + 1);
 const entry = (version: string) => ({ version, date: '2026-10-12', story: 'fx-1', kind: 'new', text: 'Something to see.' });
 const withLine = [entry(parts.join('.')), entry(running)];
 
-/** Serves the waiting build (see above) once `raise` is called, and gives the page's navigations and a wait for the gate's lookups to end. */
+/** Serves the waiting build (see above) once `raise` is called, and gives the documents it loads and a wait for the gate's lookups to end. */
 async function routeUpdate(page: Page, context: BrowserContext) {
   let build = 1;
   await page.route('**/changelog.json', (route) => route.fulfill({ json: withLine, headers: { 'cache-control': 'no-store' } }));
@@ -48,8 +49,7 @@ async function routeUpdate(page: Page, context: BrowserContext) {
   const chainAsked = (request: Request) => /whatsonchain\.com/.test(request.url()) && (lastChainAsk = performance.now());
   page.on('request', chainAsked);
   page.on('requestfailed', chainAsked);
-  const navigations: string[] = [];
-  page.on('framenavigated', (frame) => frame.parentFrame() === null && navigations.push(frame.url()));
+  const loads = documentLoads(page);
   const banner = page.getByRole('button', { name: UPDATE });
   // a tap while the gate's lookups are still going can hang the worker's take-over (update-banner.spec.ts)
   const quiet = () => expect.poll(() => performance.now() - lastChainAsk, { timeout: 20_000 }).toBeGreaterThan(1500);
@@ -67,16 +67,16 @@ async function routeUpdate(page: Page, context: BrowserContext) {
     await expect(banner).toBeVisible({ timeout: 20_000 });
     return banner;
   };
-  return { banner, navigations, quiet, control, raise };
+  return { banner, loads, quiet, control, raise };
 }
 
 interface Update {
   banner: Locator;
-  navigations: string[];
+  loads: string[];
   quiet: () => Promise<void>;
 }
 
-/** Opens the Reader with a newer build waiting behind the one in control; gives the banner, the page's navigations and a wait for the gate's lookups to end. */
+/** Opens the Reader with a newer build waiting behind the one in control; gives the banner, the documents it loads and a wait for the gate's lookups to end. */
 async function openWithUpdateWaiting(page: Page, context: BrowserContext): Promise<Update> {
   const update = await routeUpdate(page, context);
   await openUnlocked(page);
@@ -174,14 +174,14 @@ for (const size of SIZES) {
   for (const how of COVERS) {
     test(`'${UPDATE}' is above ${how} and a tap on it reloads, at ${size.width}x${size.height}`, async ({ page, context }) => {
       await page.setViewportSize(size);
-      const { banner, navigations, quiet } = await openWithUpdateWaiting(page, context);
+      const { banner, loads, quiet } = await openWithUpdateWaiting(page, context);
       await cover(page, how);
       await expectOnTop(banner);
       await shot(page, `shell-update-${how === 'a sheet' ? 'sheet' : 'view'}-${size.width}`);
       await quiet();
-      const before = navigations.length;
+      const before = loads.length;
       await banner.click();
-      await expect.poll(() => navigations.length, { timeout: 20_000 }).toBeGreaterThan(before);
+      await expect.poll(() => loads.length, { timeout: 20_000 }).toBeGreaterThan(before);
     });
 
     test(`'Welcome back' is above ${how} and a tap on it works, at ${size.width}x${size.height}`, async ({ page }) => {
