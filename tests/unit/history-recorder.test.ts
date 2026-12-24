@@ -169,6 +169,25 @@ describe('moves that change the address', () => {
     expect(await here()).toBe('jhn 1');
   });
 
+  it('stays on a Go to made in a sheet when the Reader wrote its view into the sheet’s address first (mw-fi2wq9i.32)', async () => {
+    await start();
+    // a cross-reference's Open: the Reader has yet to write its view and weave into the new entry
+    await after(SOON, read('heb', 11, 3));
+    // the chapter picker's sheet takes an entry over it, and only then are the view and weave written, into the sheet's entry alone
+    await after(1, () => window.history.pushState({ ...(window.history.state as object | null), sheet: 1 }, '', window.location.href));
+    await after(0, () => replaceHash('#/?b=heb&c=11&v=3&view=english&weave=off'));
+    // Go to Hebrews 11:20 changes no address, and the sheet then steps back to the entry beneath, whose address is the older one
+    await after(0, () => jumpedInPlace({ book: 'heb', chapter: 11, verse: 20 }, { means: 'go-to' }));
+    await phoneBack(0);
+
+    const [first, go, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect([first.place.verse, go.place.verse]).toEqual([3, 20]);
+    expect(first.visits).toHaveLength(1);
+    expect(journeyNow()?.here).toBe(go.id);
+    expect((window.history.state as { historyStop?: string }).historyStop).toBe(go.id);
+  });
+
   it('makes three chapters turned through one stop with three visits', async () => {
     await start();
     await after(SOON, read('gen', 1));

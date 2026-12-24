@@ -195,8 +195,9 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   let mark = now();
   let counting: Counting = {};
   let stopped = false;
-  /** a jump made under a sheet: the entry beneath still carries the stop he was on before it, and closing the sheet is no Back to it */
-  let beneath: { stop: string; hash: string; depth: number } | undefined;
+  /** a jump made under a sheet: the entry beneath still carries the stop he was on before it, and closing the sheet is no Back to it. That entry is known by its place in the trail, which the
+   * sheet's copies, and not by its address: the Reader may have written its view and weave into the sheet's alone (mw-fi2wq9i.32) */
+  let beneath: { stop: string; entry: number | undefined; depth: number } | undefined;
   const entries = new Entries();
   /** the step an arrow has asked for and that has yet to land */
   let stepping: { to: ArrowPlace; from: number | undefined; timer: ReturnType<typeof setTimeout> } | undefined;
@@ -466,7 +467,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     }
     // any other way left before it was a stop, it is none
     if (opening && !same(opening.place, showing)) opening = undefined;
-    const closed = returned && beneath !== undefined && stop === beneath.stop && hash === beneath.hash && sheetDepth() < beneath.depth;
+    const closed = returned && beneath !== undefined && stop === beneath.stop && entryPlace() === beneath.entry && sheetDepth() < beneath.depth;
     if (returned) beneath = undefined;
     const kept = returned && !closed && stop !== undefined && journey.stops.has(stop) ? stop : undefined;
     if (kept !== undefined) {
@@ -494,7 +495,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       const { verse, offset, page, pages } = spot;
       change(leftAt(journey, stopLeft, { chapter: from, verse, offset, ...(page !== undefined && { page, pages }), ...(named !== undefined && { named }) }));
     }
-    if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, hash, depth: sheetDepth() };
+    if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, entry: entryPlace(), depth: sheetDepth() };
     stamp(hash);
     entries.note();
     if (moved || made !== undefined) paint(place, made);
