@@ -116,3 +116,21 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     Given Lampas is opened on Romans 8
     When he opens History from Tools
     Then it says that every place he opens will be drawn here
+
+  Scenario: The Shelf drills from a book to a chapter's visits, opens one in the Reader, and the phone's Back goes back up
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    When he opens History from Tools
+    And he chooses the Shelf at the foot
+    And he taps the book "John" on the Shelf
+    And he taps its chapter 1
+    Then History lists 1 visit to John 1, reached from a talk
+    When he opens that visit
+    Then the Reader shows John 1
+    When he goes back with the phone
+    Then History lists that visit again
+    When he goes back with the phone again
+    Then the chapters read of "John" are shown
+    When he goes back with the phone once more
+    Then the Shelf is shown with no book open
