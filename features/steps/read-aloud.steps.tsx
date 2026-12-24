@@ -29,6 +29,7 @@ const verseData = (n: number) => {
   return v;
 };
 const englishOf = (n: number) => squash(verseData(n).e.map((c) => c.t).join(' '));
+const firstOfRomans9 = squash((JSON.parse(readFileSync('public/data/rom/9.json', 'utf8')) as Chapter).verses[0].e.map((c) => c.t).join(' '));
 const greekOf = (n: number) => squash(verseData(n).g.map((w) => w.t).join(' '));
 
 let synth: FakeSynth;
@@ -259,6 +260,31 @@ describeFeature(feature, ({ Scenario }) => {
       const count = synth.spoken.length;
       expect(() => synth.finish()).toThrow();
       expect(synth.spoken).toHaveLength(count);
+    });
+  });
+
+  Scenario('A reading resumed on Settings goes on into the next chapter and leaves him there', ({ Given, And, When, Then }) => {
+    Given(phoneBoth, bothVoices);
+    And('he taps Read from the top', () => user.click(screen.getByRole('button', { name: 'Read from the top' })));
+    And('he opens Settings', () => openSettings(user));
+    When('he taps Resume', () => user.click(screen.getByRole('button', { name: 'Resume' })));
+    And('the phone finishes the chapter', () => {
+      synth.finishAll();
+    });
+    Then('the voice reads the first verse of Romans 9', async () => {
+      await waitFor(() => expect(lastSpoken().text).toBe(firstOfRomans9));
+      expect(read[read.length - 1]).toBe(1);
+    });
+    And('the address is still {string}', (_, hash: string) => expect(window.location.hash).toBe(hash));
+    When('he goes back to the reader', () => leaveSettings(user));
+    Then('the Reader shows Romans 9', async () => {
+      await screen.findByRole('heading', { name: 'Romans 9', level: 1 });
+      await waitFor(() => expect(reading(1)).toBe(true));
+    });
+    And('the reading goes on', () => {
+      expect(getReading()).toMatchObject({ status: 'reading', crossing: null, verse: 1 });
+      synth.finish();
+      expect(getReading()).toMatchObject({ status: 'reading', verse: 2 });
     });
   });
 

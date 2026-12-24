@@ -46,11 +46,15 @@ The section heading is read from the data whether or not Settings > Section head
 Either Play to goes on into the next chapter of the same book, and End of the Bible goes on from a book's last chapter into the first chapter of the next book (Romans 16 into 1 Corinthians 1). The reading (`src/speech/readAloud.ts`):
 
 1. starts loading the next chapter while the last verse is spoken;
-2. when the last verse ends, asks the Reader to turn to the next chapter (`openReader`, a new Back step) and waits as
+2. when the last verse ends, asks the Reader, while it is the screen shown, to turn to the next chapter (`openReader`, a new Back step) and waits as
    `crossing` (the reading bar says *Reading*, with no verse; Pause and Stop work);
 3. the Reader that opens that chapter builds its plan (its own view and weave) and calls `continueReading`: the voice starts
    verse 1 at once, the highlight and following on screen work as in any chapter, and the open chapter
    (`src/data/readerChapter.ts`) becomes it.
+
+On another screen (Settings, Words, Tools, History) he is left where he is (mw-fi2wq9i.19): `src/speech/crossing.ts` fetches the next chapter, lays it out as the
+Reader would and calls `continueReading` itself. When he comes back to the plain Reader on the chapter he left, it turns to the chapter being read (`readOnFrom`); a way
+in that names a place, and a Verse view, show what they name.
 
 `ReaderBody` (keyed by chapter) does not touch a reading that is crossing when it unmounts; leaving the Reader for another screen
 pauses it (the speaking bar below offers Resume there and on coming back), and opening another chapter ends it. A chapter that cannot be fetched ends the reading before the Reader turns. Stop ends a
@@ -99,7 +103,7 @@ Wi-Fi only is not offered.'); a `msb-david-wifi` that reaches such a browser rea
 `downlink` and `saveData` are never a stand-in for Wi-Fi.
 
 **The voice explains itself (mw-zbgo4ep.30).** Every place a Bible reading starts (the header's Play, a verse's play button, Play to, a Listen on a passage, and the crossing into the next chapter) asks `decideVoice()` in
-`src/speech/voiceDecision.ts` once, with no wait; `src/reader/useReadFrom.ts` `begin` and `src/Reader.tsx` (the crossing, `mayAsk` false) are its only callers, so no start goes round it. It returns the recording to play, the line to
+`src/speech/voiceDecision.ts` once, with no wait; `src/reader/useReadFrom.ts` `begin` and `src/speech/crossing.ts` (the crossing, `mayAsk` false) are its only callers, so no start goes round it. It returns the recording to play, the line to
 show (`StartOptions.notice`, drawn in the Reading bar's status line), or `ask`. PROVISIONAL wording, the Governor's to confirm: on Wi-Fi (or Recording (David)) in a chapter the index (`chapterListedNow`) does not list, the line
 'David hasn't recorded <Book> here yet: the phone voice reads it.' once a book a session (an index not loaded yet says nothing); on mobile data with Recording on Wi-Fi only, in a chapter David has, the FIRST time a question
 card (`src/speech/DataVoiceQuestion.tsx`, `role=alertdialog`) 'Play David over mobile data? It uses about 1.4 MB a minute (about 86 MB an hour).' with **Play David on data** (sets Bible voice to Recording (David) and plays David)
