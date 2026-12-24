@@ -12,6 +12,7 @@ import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { db } from '../../src/data/db';
 import { setGreekInterest, setReaderView, setWeave, type ReaderView, type Weave } from '../../src/data/repositories';
 import { clearBus } from '../../src/events/bus';
+import { COPIED_MS, ROW_MS } from '../../src/copy/useCopyHold';
 import { passageUrl, referenceUrl } from '../../src/nav/links';
 import { holdOn as holdOnTarget } from '../../tests/support/long-press';
 import { stopReading } from '../../src/speech/readAloud';
@@ -61,6 +62,15 @@ const clip = (): string => {
   return copied[0];
 };
 
+// What a copy says ("Copied ..." on the Reader and the Verse view) goes by itself after COPIED_MS, or ROW_MS for a verse number's row, on the real clock, and a
+// loaded host takes longer than that between two steps (mw-06ggew.70). No scenario here waits for it to go, so a timer of either delay is never started; every
+// other delay keeps the real timer. A plain stub, not a spy: the hold helper (tests/support/long-press.ts) spies on setTimeout and restores to this.
+const holdCopiedTimers = () => {
+  const realSet = globalThis.setTimeout; // clock: only a timer set for COPIED_MS or ROW_MS is held back
+  vi.stubGlobal('setTimeout', ((fn: TimerHandler, ms?: number, ...args: unknown[]) => // clock: the held copy timers' step
+    ms === COPIED_MS || ms === ROW_MS ? 0 : realSet(fn, ms, ...args)) as unknown as typeof setTimeout); // clock: the type of the stub
+};
+
 async function open(
   settings: Record<string, string>,
   hash = '',
@@ -71,6 +81,7 @@ async function open(
   stopReading();
   clearBus();
   vi.unstubAllGlobals();
+  holdCopiedTimers();
   window.localStorage.clear();
   window.localStorage.setItem(DEVICE_KEY_STORAGE_KEY, PHONE_KEY);
   window.history.replaceState(null, '', `/${hash}`);
