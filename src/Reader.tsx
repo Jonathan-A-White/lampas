@@ -66,7 +66,7 @@ import { LinkOpener } from './nav/LinkOpener';
 import { pendingLink, takeLink } from './nav/linkRequest';
 import { lemmaSheet, linkOf } from './nav/links';
 import { answerReadHere, bringVerse, openAtVerse, pendingRead, pendingRequest, reopenTalk, takeRead, takeRequest } from './nav/readerRequest';
-import { closeVerse, entryNumber, openPassage, openVerse, openVerseRange, readerOf, routeOf, useAddress } from './nav/route';
+import { closeVerse, entryNumber, openPassage, openVerse, openVerseRange, readerOf, replaceReader, routeOf, useAddress } from './nav/route';
 import { hasKeptScroll, useScrollMemory } from './nav/scrollMemory';
 import { useReadChecks } from './useReadChecks';
 import { stepOf, stepOfVerse } from './reader/steps';
@@ -127,8 +127,8 @@ import { useTalk } from './useTalk';
 import { voiceTurnWaits } from './handsFree/voiceTurn';
 import { useVoiceTutor } from './reader/useVoiceTutor';
 import { speakTutor, startAnswerWhenSeen } from './speech/tutorVoice';
-import { getReading, isReadingOf, pauseReading, PASSAGE_LISTEN, stopReading, updatePlan, useReading } from './speech/readAloud';
-import { continueInto } from './speech/crossing';
+import { getReading, isReadingOf, pauseReading, PASSAGE_LISTEN, stopReading, updatePlan, useReading, type ChapterRef } from './speech/readAloud';
+import { continueInto, readerDrawn, readOnFrom } from './speech/crossing';
 import { DataVoiceQuestion } from './speech/DataVoiceQuestion';
 import { answerRuns, syllableRuns } from './speech/answerRuns';
 import { spokenAnswer } from './talk/drawnLinks';
@@ -177,7 +177,16 @@ export function Reader() {
   // A link in the address (#/?ref=… or #/?word=…) is resolved first and replaced by the plain reader address (src/nav/LinkOpener.tsx).
   const link = linkOf(address);
   if (link) return <LinkOpener link={link} />;
+  // back from another screen, on the chapter he left, while the voice has gone on (src/speech/crossing.ts, mw-fi2wq9i.19): the chapter being read is shown
+  const readOn = readOnFrom(openFrom(address), address);
+  if (readOn) return <ReadOn book={readOn.book} chapter={readOn.chapter} />;
   return <ReaderAt address={address} />;
+}
+
+/** Turns the Reader to the chapter being read, in place of the entry he is on: the voice running on, no step of his. */
+function ReadOn({ book, chapter }: ChapterRef) {
+  useEffect(() => replaceReader({ book, chapter }, { running: true }), [book, chapter]);
+  return null;
 }
 
 function ReaderAt({ address }: { address: string }) {
@@ -185,6 +194,7 @@ function ReaderAt({ address }: { address: string }) {
   // What he has open is kept, so Quick test, the Parsing drill and Review (which draw from it) and the next open follow it.
   const { book, chapter } = open;
   useEffect(() => setOpenChapter(book, chapter), [book, chapter]);
+  useEffect(() => readerDrawn(), [book, chapter]);
   // A throw while the chapter draws shows the error screen with Reload, not a black page (src/ErrorBoundary.tsx); another chapter starts afresh.
   return (
     <ErrorBoundary key={`${book}/${chapter}`} where="reader">

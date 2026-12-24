@@ -8,9 +8,9 @@
 // way (a long press, a speaker) PAUSES it (greek.ts speakBeside says the word beside it), so Resume goes on from the sentence it was in.
 // How far a reading goes is its span (src/speech/readSpan.ts, docs/read-aloud.md): the verse a tap started (a verse's play or Listen), a section or a
 // chapter (a Listen on a heading's view or the place line's chapter view), or, for the header's Play, Play to: on through the book or through the Bible.
-// Where it goes into another chapter (Play to either) it asks the Reader to turn to it (openReader), into the next book too for the Bible, and waits as
-// `crossing`; the Reader that opens that chapter hands over its plan (continueReading) and the voice starts verse 1 at once, so the chapter turns just
-// as the voice reaches it.
+// Where it goes into another chapter (Play to either) it waits as `crossing`, into the next book too for the Bible, and, while the Reader is the screen shown, asks it to turn
+// there (openReader); the Reader that opens that chapter hands over its plan (continueReading) and the voice starts verse 1 at once, so the chapter turns just as the voice
+// reaches it. On another screen he is left where he is and src/speech/crossing.ts hands the plan over (mw-fi2wq9i.19).
 import { useSyncExternalStore } from 'react';
 import { getSpeech, isSpeaking, pause as enginePause, resume as engineResume, stop as engineStop, subscribe as subscribeEngine } from 'voice-kit/speech';
 import { spanOf, type ChapterTimings } from '../data/audioTimings';
@@ -19,7 +19,7 @@ import { neighbours } from '../data/neighbours';
 import type { ReaderView } from '../data/repositories';
 import { chunkText, drawnPieces, type WovenVerse } from '../data/weave';
 import { publish } from '../events/bus';
-import { openReader } from '../nav/route';
+import { openReader, routeOf } from '../nav/route';
 import { septuagintVerseView } from '../reader/septuagint';
 import { besideNow, greekVoiceForm, hasGreekVoice, hasVoice, isWordSpeech, loneLetterCuts, playInTurn, playLetterClip, READ_KEY, speakText, stopLetterClip, subscribeBeside, type Piece } from './greek';
 import type { SpeechLanguage } from './languages';
@@ -207,7 +207,12 @@ export function useReading(): ReadingState {
 
 /** The chapter of the Bible whose verses are sounding now (History counts it as listened, src/history/recorder.ts): null when nothing plays, it is paused, or what plays is no chapter's text (an answer, a page). */
 export function chapterHeard(): ChapterRef | null {
-  if (state.status !== 'reading') return null;
+  return state.status === 'reading' ? readingChapter() : null;
+}
+
+/** The chapter of the Bible the reading is in, sounding or paused, or going on into: null when nothing is read, or what is read is no chapter's text. */
+export function readingChapter(): ChapterRef | null {
+  if (state.status === 'idle') return null;
   if (state.crossing) return state.crossing;
   const book = bookCode ?? planBook;
   return book !== null && chapterNumber > 0 ? { book, chapter: chapterNumber } : null;
@@ -290,7 +295,8 @@ function cross(my: number): void {
       // a Passage goes on only while the next chapter does not open with a section heading
       if (reach === 'passage' && c.verses[0]?.h) return finish(my, true);
       set({ ...state, verse: null, crossing: to, onBar: false });
-      openReader(to, { running: true });
+      // on another screen he stays there (src/speech/crossing.ts carries the reading on)
+      if (routeOf(window.location.hash) === 'home') openReader(to, { running: true });
     },
     () => {
       loading = false;

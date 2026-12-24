@@ -89,6 +89,18 @@ Feature: Lampas reads aloud what is shown
     Then the phone is told to stop
     And nothing more is spoken
 
+  Scenario: A reading resumed on Settings goes on into the next chapter and leaves him there
+    Given Lampas is opened on a phone with an English and a Greek voice
+    And he taps Read from the top
+    And he opens Settings
+    When he taps Resume
+    And the phone finishes the chapter
+    Then the voice reads the first verse of Romans 9
+    And the address is still "#/settings"
+    When he goes back to the reader
+    Then the Reader shows Romans 9
+    And the reading goes on
+
   Scenario: The screen is kept awake while reading and let go when it stops
     Given Lampas is opened on a phone with an English and a Greek voice
     When he taps Read from the top

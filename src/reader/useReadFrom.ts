@@ -20,6 +20,14 @@ let keeping: string | null = null;
 /** Whether the next reading started here is one the header's Play started. */
 let continuousStart = false;
 
+// The chapter read to its end forgets its place as the voice goes on, with a Reader on screen or none (mw-fi2wq9i.19).
+subscribeReading(() => {
+  const now = getReading();
+  if (keeping === null || !now.crossing || now.answer !== null || now.listen !== null || !continuousStart) return;
+  clearPlace(keeping);
+  keeping = null;
+});
+
 /** `sheet` is what the Verse view shows when it is not what the Reader shows (an Old Testament chapter's view stays English for now, mw-5vvlay.1): its Listen reads that. */
 export function useReadFrom(book: string, chapterN: number, chapter: Chapter | null, view: ReaderView | undefined, woven: (WovenVerse | null)[] | null, readSpan: PlayTo | undefined, viewUnit?: Verse, sheet?: { view: ReaderView; woven: (WovenVerse | null)[] | null }) {
   const source = chapter ? sourceLanguage(chapter) : 'grc';
@@ -137,12 +145,8 @@ export function useReadFrom(book: string, chapterN: number, chapter: Chapter | n
         return;
       }
       if (now.answer !== null || now.listen !== null || !continuousStart) return;
-      if (now.crossing) {
-        // going on into the next chapter: this one was read to its end
-        if (keeping !== null) clearPlace(keeping);
-        keeping = null;
-        return;
-      }
+      // going on into the next chapter: this one was read to its end (forgotten above)
+      if (now.crossing) return;
       if (now.verse === null || !isReadingOf(book, chapterN)) return;
       keeping = key;
       const title = titleOf(book, chapterN);
