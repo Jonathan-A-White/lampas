@@ -7,6 +7,7 @@ import { db, type HistoryStop } from '../../src/data/db';
 import { keepStops, listStops } from '../../src/data/repositories/stops';
 import { resume } from '../../src/history/journey';
 import { arrowsNow, stepAlong } from '../../src/history/arrows';
+import { journeyNow, openStop, watchJourney } from '../../src/history/live';
 import { historyWritesSettled, startHistoryRecorder, type RecorderSeams } from '../../src/history/recorder';
 import { jumpedInPlace } from '../../src/history/means';
 import { forgetTrail, restoreLastRoute, saveLastRoute } from '../../src/nav/lastRoute';
@@ -581,6 +582,74 @@ describe('read aloud', () => {
     await heard.hear({ book: 'jhn', chapter: 1 });
     const [jhn] = await stops();
     expect(jhn.visits.map((v) => v.length)).toEqual([5 * MIN]);
+  });
+});
+
+describe('a tap on a stop of the thread', () => {
+  const chapterNow = () => window.location.hash.replace(/^#\/\?/, '').replace(/&view.*/, '');
+  const tap = async (place: string) => {
+    const stop = (await stops()).find((s) => `${s.place.book} ${s.place.chapter}` === place)!;
+    await after(1, () => openStop(stop));
+  };
+
+  it('on the line he is on moves here and adds no stop, as a new Back step', async () => {
+    await start();
+    await after(SOON, read('gen', 1));
+    await after(1, read('jhn', 1));
+    await after(1, read('jhn', 2));
+    await after(1, read('heb', 11));
+    await after(1, () => navigate('history'));
+    const length = window.history.length;
+    await tap('jhn 1');
+    // the page he left it on, as the arrows do
+    expect(chapterNow()).toBe('b=jhn&c=2');
+    expect(window.history.length).toBe(length + 1);
+    expect(await here()).toBe('jhn 1');
+    expect(await stops()).toHaveLength(3);
+    await after(1, () => navigate('history'));
+    await tap('heb 11');
+    expect(chapterNow()).toBe('b=heb&c=11');
+    expect(await stops()).toHaveLength(3);
+    expect(places([journeyNow()!.stops.get(journeyNow()!.here!)!])).toEqual(['heb 11']);
+  });
+
+  it('on the stop he is on opens it again, and it is no new visit', async () => {
+    await start();
+    await after(SOON, read('gen', 1));
+    await after(1, () => navigate('history'));
+    await tap('gen 1');
+    expect(chapterNow()).toBe('b=gen&c=1');
+    const kept = await stops();
+    expect(kept).toHaveLength(1);
+    expect(kept[0].visits).toHaveLength(1);
+  });
+
+  it('of another branch is a new stop, joined to where he was', async () => {
+    await start();
+    await after(SOON, read('gen', 1));
+    await after(1, read('jhn', 1));
+    await after(1, read('heb', 11));
+    await after(1, () => stepAlong('back'));
+    await until(() => expect(chapterNow()).toBe('b=jhn&c=1'));
+    await after(1, read('col', 1));
+    await after(1, () => navigate('history'));
+    await tap('heb 11');
+    expect(chapterNow()).toBe('b=heb&c=11');
+    const kept = await stops();
+    expect(places(kept)).toEqual(['gen 1', 'jhn 1', 'heb 11', 'col 1', 'heb 11']);
+    expect(kept[4].parent).toBe(kept[3].id);
+  });
+
+  it('is heard by the screens as it moves, and by nobody once the recorder has stopped', async () => {
+    const stop = await start();
+    const heard = vi.fn();
+    const off = watchJourney(heard);
+    await after(SOON, read('gen', 1));
+    expect(heard).toHaveBeenCalled();
+    expect(journeyNow()!.stops.size).toBe(1);
+    await stop();
+    off();
+    expect(journeyNow()).toBeUndefined();
   });
 });
 

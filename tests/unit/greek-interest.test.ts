@@ -137,7 +137,7 @@ describe('the table', () => {
     }
   });
 
-  const STANDS_ALONE: ReadonlySet<string> = new Set(['link.studyway', 'link.lists', 'link.memorize', 'link.paradigms', 'link.words', 'link.review']);
+  const STANDS_ALONE: ReadonlySet<string> = new Set(['link.studyway', 'link.history', 'link.lists', 'link.memorize', 'link.paradigms', 'link.words', 'link.review']);
 
   it('a link row that is drawn at a level leads to a section that has a row of its own drawn at that level (no link goes round in a circle, mw-indx1x6.97)', () => {
     const links = EVERY_ROW.filter((r) => r.key.startsWith('link.'));

@@ -10,6 +10,7 @@ import { bookOf } from '../data/books';
 import { paradigmById } from '../data/paradigms';
 import type { ReaderView, Weave } from '../data/repositories';
 import { saying, type Said } from '../history/means';
+import type { Shown } from '../history/window';
 import { withoutMarks } from '../reader/septuagint';
 import type { CourseLanguage } from '../ipa/course';
 import type { MemorizeLang } from '../memorize/languages';
@@ -356,6 +357,25 @@ export function openLibrary(address: LibraryAddress = {}): void {
   if (window.location.hash === hash) return;
   window.history.pushState(numbered(null), '', urlFor(hash));
   notify();
+}
+
+/** The days History shows (src/history/HistoryScreen.tsx) at an address: `#/history` is today, `?show=week` (or month, or all) more, `?day=2026-12-21` that day. One that says nothing clear is today. */
+export function historyOf(hash: string): Shown {
+  const q = hash.indexOf('?');
+  const params = new URLSearchParams(q < 0 ? '' : hash.slice(q + 1));
+  const show = params.get('show');
+  if (show === 'week' || show === 'month' || show === 'all') return show;
+  const day = params.get('day') ?? '';
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(day) ? Date.parse(`${day}T00:00:00Z`) : NaN;
+  // a day the month does not have is no day, however the browser reads it
+  return Number.isFinite(at) && new Date(at).toISOString().startsWith(day) ? { on: day } : 'day';
+}
+
+export const historyHash = (shown: Shown): string => (shown === 'day' ? '#/history' : typeof shown === 'object' ? `#/history?day=${shown.on}` : `#/history?show=${shown}`);
+
+/** History shows other days, on the entry he is on: one Back leaves it, and Back from a place he opened finds the same days. */
+export function showHistory(shown: Shown): void {
+  replaceHash(historyHash(shown));
 }
 
 /** The id of the verse list an address opens (`#/lists/7`), or undefined for the lists screen and any address that is no list's. */

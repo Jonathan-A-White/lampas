@@ -98,3 +98,21 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     Then the chip and the arrow are both "Back to John 1:10"
     When he taps the arrow "Back to John 1:10"
     Then the Reader shows John 1 with verse 10 glowing and its list of cross-references open again
+
+  Scenario: History in Tools draws where he has been and ends at 'You are here', and one tap opens a place
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    When he opens History from Tools
+    Then the thread shows Genesis 1 and then John 1, where he is
+    When he taps Genesis 1 on the thread
+    Then the Reader shows Genesis 1
+    And History holds 2 stops
+    And here is Genesis 1
+    When he goes back with the phone
+    Then the thread shows 'You are here' on Genesis 1
+
+  Scenario: With nothing kept, History says in one sentence what will be here
+    Given Lampas is opened on Romans 8
+    When he opens History from Tools
+    Then it says that every place he opens will be drawn here

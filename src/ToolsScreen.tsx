@@ -1,4 +1,4 @@
-// src/ToolsScreen.tsx — Tools (#/tools, mw-5r3p30.754): the things that work on the Bible without being the Bible (his words of 2026-10-24): his Logos library, Verse lists, Memorize, Paradigms, Words and
+// src/ToolsScreen.tsx — Tools (#/tools, mw-5r3p30.754): the things that work on the Bible without being the Bible (his words of 2026-10-24): his Logos library, History, Verse lists, Memorize, Paradigms, Words and
 // Review. They were rows of Settings; they are a place of their own now, one tap from the Reader's Menu. Each is a door to the screen it always opened (src/tools.ts), and Back from that screen returns here.
 // The doors are the rows TOOL_ROWS of src/settings/rows.ts: the same dials and the Logos switch hide them as they did in Settings. docs/layout/settings.md 'Tools'.
 import { useLiveQuery } from 'dexie-react-hooks';

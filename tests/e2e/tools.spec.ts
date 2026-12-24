@@ -1,5 +1,5 @@
 // The Reader's Menu and the Tools screen (mw-5r3p30.754, mw-5r3p30.768): a three-line Menu stands where the gear was, 48 px, labelled Menu; it opens a small menu of Tools and Settings, each an icon
-// beside its word and the same size; a tap outside or the phone's Back closes it. Tools lists the library, Verse lists, Memorize, Paradigms, Words and Review; each opens its screen and Back returns to Tools.
+// beside its word and the same size; a tap outside or the phone's Back closes it. Tools lists the library, History, Verse lists, Memorize, Paradigms, Words and Review; each opens its screen and Back returns to Tools.
 import { expect, test, type Page } from '@playwright/test';
 import { menuButton, menuRow, openMenu, openSettings, openTools, settingsHeading, toolsHeading } from './openSettings';
 import { shot } from './shot';
@@ -85,7 +85,7 @@ for (const size of WIDTHS) {
       await expect(menu).toHaveCount(0);
     });
 
-    test('Tools lists its six doors; each opens its screen and Back returns to Tools', async ({ page }) => {
+    test('Tools lists its seven doors; each opens its screen and Back returns to Tools', async ({ page }) => {
       await openReader(page);
       await turnLogosOn(page);
       await page.goto('/#/');
@@ -94,8 +94,8 @@ for (const size of WIDTHS) {
       expect(new URL(page.url()).hash).toBe('#/tools');
       const list = page.getByRole('list', { name: 'Tools' });
       const doors = list.getByRole('button');
-      await expect(doors).toHaveCount(6);
-      expect(await list.locator('[data-tool]').evaluateAll((els) => els.map((el) => el.querySelector('[data-tool-name]')?.textContent))).toEqual(['Your Logos library', 'Verse lists', 'Memorize', 'Paradigms', 'Words', 'Review']);
+      await expect(doors).toHaveCount(7);
+      expect(await list.locator('[data-tool]').evaluateAll((els) => els.map((el) => el.querySelector('[data-tool-name]')?.textContent))).toEqual(['Your Logos library', 'History', 'Verse lists', 'Memorize', 'Paradigms', 'Words', 'Review']);
       for (const door of await doors.all()) {
         const box = (await door.boundingBox())!;
         expect(box.height).toBeGreaterThanOrEqual(44);
@@ -105,6 +105,7 @@ for (const size of WIDTHS) {
 
       const screens: [string, string, string][] = [
         ['Your Logos library', 'Your Logos library', '‹ Tools'],
+        ['History', 'History', '‹ Tools'],
         ['Verse lists', 'Verse lists', '‹ Tools'],
         ['Memorize', 'Memorize', '‹ Tools'],
         ['Paradigms', 'Paradigms', '‹ Tools'],

@@ -14,12 +14,18 @@ const LIBRARY_ROW: SettingsRow = {
   dependsOn: { key: "resource.logos", shown: (value) => value === "on" },
 };
 
-/** The Tools screen's doors (mw-5r3p30.754, his words of 2026-10-24: "things that interact with the Bible but are not the Bible themselves", not settings): the Library, his Verse lists, Memorize, Paradigms, Words and Review, in the order
+/** The Tools screen's doors (mw-5r3p30.754, his words of 2026-10-24: "things that interact with the Bible but are not the Bible themselves", not settings): the Library, History (mw-fi2wq9i.5), his Verse lists, Memorize, Paradigms, Words and Review, in the order
  *  the screen draws them. They are rows of the section 'tools', which no Settings group holds, so no Settings page draws them and the tutor neither reads nor changes them (isTalkable); they stay rows so that the same
  *  `dependsOn` hides them (Words and Review below the Curious step, Paradigms below All in, the library while Logos is Off) and the Settings search finds them (visibleToolRows), `ToolsScreen.tsx` draws them
  *  and src/tools.ts says where each opens. */
 const TOOL_ROWS: readonly SettingsRow[] = [
   LIBRARY_ROW,
+  {
+    key: "link.history",
+    label: "History",
+    hint: "Where you have been in the Bible, and the way back.",
+    section: "tools",
+  },
   {
     key: "link.lists",
     label: "Verse lists",

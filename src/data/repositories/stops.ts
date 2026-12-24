@@ -22,3 +22,9 @@ export const listStops = async (): Promise<HistoryStop[]> => (await db.stops.toA
 
 /** The stops he was on at `from` or later: all a window that opens at `from` can hold (journey.ts `within` picks the window's own). */
 export const stopsSince = async (from: number): Promise<HistoryStop[]> => (await db.stops.where('last').aboveOrEqual(from).toArray()).map(stopOf);
+
+/** The last stop he was on that he had left before `at`, or undefined for none. */
+export const lastStopBefore = async (at: number): Promise<HistoryStop | undefined> => {
+  const row = await db.stops.where('last').below(at).last();
+  return row && stopOf(row);
+};

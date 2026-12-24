@@ -113,14 +113,14 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
-  Scenario('Tools lists the library, the verse lists, Memorize, Paradigms, Words and Review', ({ Given, When, Then, And }) => {
+  Scenario('Tools lists the library, History, the verse lists, Memorize, Paradigms, Words and Review', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on Romans 8 with Logos on', () => openReader(true));
     When("he opens Tools from the reader's Menu", async () => {
       await openTools(user);
     });
-    Then('the Tools screen lists "Your Logos library", "Verse lists", "Memorize", "Paradigms", "Words" and "Review" in that order', async () => {
+    Then('the Tools screen lists "Your Logos library", "History", "Verse lists", "Memorize", "Paradigms", "Words" and "Review" in that order', async () => {
       const list = await toolsList();
-      await waitFor(() => expect(namesIn(list)).toEqual(['Your Logos library', 'Verse lists', 'Memorize', 'Paradigms', 'Words', 'Review']));
+      await waitFor(() => expect(namesIn(list)).toEqual(['Your Logos library', 'History', 'Verse lists', 'Memorize', 'Paradigms', 'Words', 'Review']));
     });
     And('the address is {string}', (_, hash: string) => expect(window.location.hash).toBe(hash));
   });

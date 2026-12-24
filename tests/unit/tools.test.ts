@@ -1,4 +1,4 @@
-// The Tools screen's doors (mw-5r3p30.754): the six rows that left Settings, what hides each, what opens each, the Settings search that still finds them, the old Settings address, the tutor's places for them.
+// The Tools screen's doors (mw-5r3p30.754): the six rows that left Settings and History, what hides each, what opens each, the Settings search that still finds them, the old Settings address, the tutor's places for them.
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createElement } from 'react';
@@ -28,9 +28,9 @@ const keys = (rows: readonly { key: string }[]): string[] => rows.map((r) => r.k
 const FIVE = { 'resource.logos': 'on', depth: '5', greekInterest: '5', hebrewInterest: '5', languages: 'both' };
 
 describe('the Tools rows', () => {
-  it('are the library, Verse lists, Memorize, Paradigms, Words and Review, in that order, as Tools draws them', () => {
-    expect(TOOL_ROWS.map((r) => r.label)).toEqual(['Your Logos library', 'Verse lists', 'Memorize', 'Paradigms', 'Words', 'Review']);
-    expect(keys(visibleToolRows(FIVE, ''))).toEqual(['library', 'link.lists', 'link.memorize', 'link.paradigms', 'link.words', 'link.review']);
+  it('are the library, History, Verse lists, Memorize, Paradigms, Words and Review, in that order, as Tools draws them', () => {
+    expect(TOOL_ROWS.map((r) => r.label)).toEqual(['Your Logos library', 'History', 'Verse lists', 'Memorize', 'Paradigms', 'Words', 'Review']);
+    expect(keys(visibleToolRows(FIVE, ''))).toEqual(['library', 'link.history', 'link.lists', 'link.memorize', 'link.paradigms', 'link.words', 'link.review']);
   });
 
   it('are in no group of Settings and no row of its list, and the tutor neither reads nor changes them', () => {
@@ -44,15 +44,15 @@ describe('the Tools rows', () => {
   });
 
   it('open the screen they opened as rows of Settings', () => {
-    expect(TOOL_SCREENS).toEqual({ library: 'library', 'link.lists': 'lists', 'link.memorize': 'memorize', 'link.paradigms': 'paradigms', 'link.words': 'words', 'link.review': 'review' });
+    expect(TOOL_SCREENS).toEqual({ library: 'library', 'link.history': 'history', 'link.lists': 'lists', 'link.memorize': 'memorize', 'link.paradigms': 'paradigms', 'link.words': 'words', 'link.review': 'review' });
     expect(Object.keys(TOOL_SCREENS).sort()).toEqual(keys(TOOL_ROWS).sort());
   });
 
   it('are hidden by what hid them: the library while Logos is Off, Words and Review below Curious, Paradigms below All in', () => {
     expect(keys(visibleToolRows({ ...FIVE, 'resource.logos': 'off' }, ''))).not.toContain('library');
     const at = (depth: string) => keys(visibleToolRows({ ...FIVE, depth }, ''));
-    expect(at('0')).toEqual(['library', 'link.lists', 'link.memorize']);
-    expect(at('1')).toEqual(['library', 'link.lists', 'link.memorize', 'link.words', 'link.review']);
+    expect(at('0')).toEqual(['library', 'link.history', 'link.lists', 'link.memorize']);
+    expect(at('1')).toEqual(['library', 'link.history', 'link.lists', 'link.memorize', 'link.words', 'link.review']);
     expect(at('4')).not.toContain('link.paradigms');
     expect(at('5')).toContain('link.paradigms');
   });

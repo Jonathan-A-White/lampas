@@ -194,12 +194,15 @@ export function forward<P>(j: Journey<P>, at: number): Journey<P> {
   return to ? land(now, to.id, at) : now;
 }
 
+/** True for a stop on the line he is on: 'here', the stops above it and those below it. */
+export const isOnLine = <P>({ stops, here }: Journey<P>, target: string): boolean => here !== undefined && stops.has(target) && (isOnWayTo(stops, target, here) || isOnWayTo(stops, here, target));
+
 /** A tap on a stop. On the line he is on (the stops above 'here' and below it) 'here' moves there; any other stop is jumped to as a new stop, `id`, so a tap never moves him across branches unseen (the design's choice, cheap to change). */
 export function tap<P>(j: Journey<P>, target: string, move: { id: string; means: Means; at: number }): Journey<P> {
   const now = awake(j, move.at);
   const stop = stopAt(now, target);
   if (!stop || target === now.here) return now;
-  if (now.here !== undefined && (isOnWayTo(now.stops, target, now.here) || isOnWayTo(now.stops, now.here, target))) return land(now, target, move.at);
+  if (isOnLine(now, target)) return land(now, target, move.at);
   return jump(now, { ...move, place: stop.place, chapter: stop.visits[0].chapter, heading: stop.heading });
 }
 

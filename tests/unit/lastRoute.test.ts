@@ -63,6 +63,7 @@ describe('the trail of places he visited', () => {
     expect(isKeptHash('#/help?page=licence')).toBe(true);
     expect(isKeptHash('#/library?kind=lexicon')).toBe(true);
     expect(isKeptHash('#/conversations')).toBe(true);
+    expect(isKeptHash('#/history?day=2026-12-21')).toBe(true);
     expect(isKeptHash('#/lists')).toBe(true);
     expect(isKeptHash('#/lists/7')).toBe(true);
     expect(isKeptHash('#/lists/')).toBe(false);

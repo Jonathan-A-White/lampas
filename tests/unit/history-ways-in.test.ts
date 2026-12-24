@@ -172,13 +172,14 @@ const ROWS: Row[] = [
   { way: 'the placement’s end card', before: () => route.openPlacement('goal'), act: () => route.showPlacementCard('k'), want: { none: 'another screen' }, opener: 'showPlacementCard' },
   { way: 'a Hard sounds lesson', act: () => route.openSoundLesson('theta'), want: { none: 'another screen' }, opener: 'openSoundLesson' },
   { way: 'a step of a Hard sounds lesson', before: () => route.openSoundLesson('theta'), act: () => route.showSoundStep(2), want: { none: 'another screen' }, opener: 'showSoundStep' },
+  { way: 'other days of History', before: () => route.navigate('history'), act: () => route.showHistory('week'), want: { none: 'another screen' }, opener: 'showHistory' },
   { way: 'a Paradigms table', act: () => route.openParadigm({ table: 'article' }), want: { none: 'another screen' }, opener: 'openParadigm' },
   { way: 'a sheet opened over the Reader (src/ui/sheetBack.ts)', act: () => window.history.pushState({ ...(window.history.state as object | null), sheet: 1 }, '', window.location.href), want: { none: 'a sheet is no move' } },
 ];
 
 /** route.ts's other exports: they read an address or make one, and move nothing. */
 const READERS = [
-  'entryNumber', 'hashFor', 'helpPageOf', 'ipaHash', 'ipaLanguageOf', 'isTutorGo', 'libraryHash', 'libraryOf', 'licenceOriginOf', 'memorizeSessionHash', 'memorizeSessionOf', 'openedOnReader',
+  'entryNumber', 'hashFor', 'helpPageOf', 'historyHash', 'historyOf', 'ipaHash', 'ipaLanguageOf', 'isTutorGo', 'libraryHash', 'libraryOf', 'licenceOriginOf', 'memorizeSessionHash', 'memorizeSessionOf', 'openedOnReader',
   'paradigmHash', 'paradigmOf', 'pathOf', 'placementCardHash', 'placementCardOf', 'placementOriginOf', 'readerHash', 'readerOf', 'requestsOf', 'routeOf', 'sameScreenAddress', 'soundLessonOf',
   'startEntryNumbers', 'useAddress', 'useRoute', 'variantLessonHash', 'variantLessonOf', 'verseListHash', 'verseListOf', 'watchAddress',
 ];
