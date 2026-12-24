@@ -24,6 +24,8 @@ export interface ShelfProps {
   sections?: readonly ShelfSection[];
   /** the box's height in px; taller shelves scroll in it */
   height: number;
+  /** lower spines and closer shelves, for a short box (the Reader's dock) */
+  short?: boolean;
   /** the code of the book pulled out */
   open?: string;
   onPick: (book: ShelfBook) => void;
@@ -82,6 +84,8 @@ const STYLE = `
 :root[data-theme="contrast"] .lp-shelf{--shelf-thin:1.5em;${CONTRAST}}
 .lp-shelf{overscroll-behavior:contain;touch-action:pan-y;padding:16px 10px 8px;box-sizing:border-box}
 .lp-shelf-run{display:flex;flex-wrap:wrap;row-gap:14px;margin-bottom:14px}
+.lp-shelf[data-short]{padding-top:10px}
+.lp-shelf[data-short] .lp-shelf-run{row-gap:10px;margin-bottom:10px}
 .lp-shelf-place{display:flex;align-items:flex-end;padding-right:1px;border-bottom:4px solid var(--lp-line)}
 .lp-shelf-place:first-child{padding-left:4px}
 .lp-shelf button{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:.6em 0;border:1px solid var(--lp-line);border-radius:3px 3px 1px 1px;background:var(--lp-surface);color:var(--lp-muted);font-family:inherit;font-size:.75rem;line-height:1;cursor:pointer}
@@ -99,10 +103,11 @@ const STYLE = `
 .lp-shelf button[aria-current] .lp-shelf-ribbon{position:absolute;right:2px;top:100%;width:9px;height:19px;background:var(--lp-fg);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);z-index:3}
 .lp-shelf button:focus-visible{outline:2px solid var(--lp-fg);outline-offset:2px;z-index:4}
 .lp-shelf-edge{margin:-14px 0 14px;border:1px solid var(--lp-line);border-radius:3px;background:var(--lp-surface);color:var(--lp-fg);font-size:.8125rem;line-height:1.3;text-align:center}
+.lp-shelf[data-short] .lp-shelf-edge{margin:-10px 0 10px}
 .lp-shelf-key{margin:0 6px;color:var(--lp-muted);font-size:.875rem;line-height:1.5;text-align:right}
 `;
 
-export function Shelf({ books, sections = [], height, open, onPick }: ShelfProps) {
+export function Shelf({ books, sections = [], height, short = false, open, onPick }: ShelfProps) {
   const box = useRef<HTMLDivElement>(null);
   /** the finger that is down: where it landed, whether it has slid, and the book it last took */
   const finger = useRef<{ x: number; slid: boolean; took?: string } | undefined>(undefined);
@@ -187,7 +192,7 @@ export function Shelf({ books, sections = [], height, open, onPick }: ShelfProps
           aria-label={`${book.name}, ${spoken(book.time)}`}
           tabIndex={book.code === stop ? 0 : -1}
           // a spine is never thinner than its own name (and high contrast's ring round it), nor shorter than the longest book name, at any Text size
-          style={{ width: `${width.toFixed(1)}px`, minWidth: across ? 'max-content' : 'var(--shelf-thin)', minHeight: `${8.5 + (book.name.length % 3) * 0.25}em` }}
+          style={{ width: `${width.toFixed(1)}px`, minWidth: across ? 'max-content' : 'var(--shelf-thin)', minHeight: `${(short ? 6.5 : 8.5) + (book.name.length % 3) * 0.25}em` }}
           onClick={(e) => click(e, book)}
           onFocus={() => setWalked(book.code)}
         >
@@ -204,6 +209,7 @@ export function Shelf({ books, sections = [], height, open, onPick }: ShelfProps
       role="group"
       aria-label="Shelf"
       className="lp-shelf"
+      data-short={short || undefined}
       style={{ height, overflowY: 'auto' }}
       onPointerDown={down}
       onPointerMove={move}

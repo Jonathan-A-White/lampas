@@ -1,8 +1,16 @@
 // src/history/shelfTime.ts — the Shelf's sums over History's stops (mw-fi2wq9i.16, the vault's plans/lampas-history-2026-12-23/design.md): the time of each book and of each chapter, a chapter's visits,
 // newest first, and the books with their times in the order to stand them. Pure: it reads no database, clock or setting. A visit is counted to the chapter it records, whatever its stop's place.
 
+import { TANAKH_PARTS } from '../data/canonOrder';
+import { NT_BOOKS } from '../data/books';
 import type { Means, Stop, Visit } from './journey';
-import type { ShelfBook } from './Shelf';
+import type { ShelfBook, ShelfSection } from './Shelf';
+
+/** The names on the shelf's edges in the Jewish order; the Christian order has none, and its shelves break where Shelf.tsx does. */
+export const JEWISH_SECTIONS: readonly ShelfSection[] = [
+  ...TANAKH_PARTS.map((part) => ({ name: part.heading, codes: part.codes })),
+  { name: 'New Testament', codes: NT_BOOKS.map((b) => b.code) },
+];
 
 /** What a visit's chapter has to say: its book's code and its number, and the verse where a stop's place names one. */
 export interface ChapterPlace {
