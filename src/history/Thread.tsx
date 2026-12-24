@@ -6,7 +6,7 @@
 // On opening it goes to 'You are here' and draws itself in down to it, once; a new `key` opens it again (another day). With less motion asked for, it is still.
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Stop, Visit } from './journey';
-import { CHIP_GAP, layoutThread, PULL, TYPE, type Line, type Measure, type Row, type Stay } from './threadLayout';
+import { CHIP_GAP, layoutThread, PULL, stayed, TYPE, type Line, type Measure, type Row, type Stay } from './threadLayout';
 
 /** A place as the thread names it. */
 export interface ThreadPlace {
@@ -46,17 +46,6 @@ function titleOf<P extends ThreadPlace>(place: P, visits: readonly Visit<P>[], p
   const last = read[read.length - 1];
   if (read.every((c) => chapterOf(c) === chapterOf(first))) return placeName(chapterOf(first) === chapterOf(place) ? place : first);
   return read.every((c) => c.book === first.book) ? `${placeName(first)}–${last.chapter}` : `${placeName(first)} – ${placeName(last)}`;
-}
-
-/** How long he stayed: '4 s', '9 min', '1 h 12 min'; and as it is said. */
-function stayed(ms: number): { short: string; said: string } {
-  const say = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
-  const seconds = Math.floor(ms / 1000);
-  if (seconds < 60) return { short: `${seconds} s`, said: say(seconds, 'second') };
-  const minutes = Math.round(ms / 60_000);
-  if (minutes < 60) return { short: `${minutes} min`, said: say(minutes, 'minute') };
-  const [h, m] = [Math.floor(minutes / 60), minutes % 60];
-  return m === 0 ? { short: `${h} h`, said: say(h, 'hour') } : { short: `${h} h ${m} min`, said: `${say(h, 'hour')} ${say(m, 'minute')}` };
 }
 
 const partOfDay = (hour: number): string => (hour < 5 ? 'Night' : hour < 12 ? 'Morning' : hour < 17 ? 'Afternoon' : 'Evening');
