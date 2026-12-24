@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { Chapter, GreekWord, Verse } from '../../src/data/chapter';
-import type { AlignShare } from '../../scripts/lxx/align';
+import { writeBookReports, type AlignShare } from '../../scripts/lxx/align';
 import {
   alignFileChapters,
   checkCounts,
@@ -254,6 +254,71 @@ describe('two books share nothing', () => {
     expect(existsSync(join(docs, 'gen.txt'))).toBe(true);
     const again = await runExpect(['--book', 'gen'], options);
     expect(again.files).toEqual([]);
+  });
+
+  // mw-u2w5klk.349.437: a chapter that shipped before and is held on this host lost its row, and the book's total shrank, with no word of it
+  describe('a chapter that has a committed row and is held on this host', () => {
+    /** A ship of Genesis that ships `chapters` and, as lxx:ship does, logs a line for each it holds back. */
+    const shipping = (chapters: readonly number[], held: readonly number[] = []) => async (argv: readonly string[], options: { log?: (line: string) => void }): Promise<Shipped> => {
+      const out = argv[argv.indexOf('--out') + 1];
+      writeFileSync(join(out, 'lexicon-grc-lxx.json'), '{}');
+      mkdirSync(join(out, 'gen'), { recursive: true });
+      for (const n of chapters) writeFileSync(join(out, 'gen', `${n}.json`), JSON.stringify(chapter(n)));
+      for (const n of held) options.log?.(`gen: chapter ${n} is not shipped: pending: 2 words: Gen.${n}:1#1 θεός`);
+      return { books: [{ code: 'gen', shipped: [...chapters], chapters: 3 }], written: {} as Shipped['written'], withoutMorpheus: [], mappings: {}, aligned: chapters.map((n) => ({ ...share('gen', 'Genesis'), chapter: n })) };
+    };
+    const books = [['Gen', 'Genesis']] as const;
+    /** A book with a model file for chapter 1 alone, its sidecar and report written from chapters 1, 2 and 3; the files' text. */
+    const committed = async () => {
+      const align = tmp();
+      const docs = tmp();
+      writeFileSync(join(align, 'gen-01.tsv'), '');
+      const options = { expectDir: align, reportDir: docs, books };
+      await runExpect([], { ...options, shipper: shipping([1, 2, 3]) });
+      // the sidecar is stale, so a run that writes anything is seen
+      writeFileSync(join(align, 'gen.expect.json'), renderExpect({ reasons: {}, chapters: { '1': { gaps: 7, model: 7 } } }));
+      const read = () => [readFileSync(join(align, 'gen.expect.json'), 'utf8'), readFileSync(join(docs, 'gen.txt'), 'utf8')];
+      return { options, read, before: read() };
+    };
+
+    it('is refused, naming the chapter and what holds it on this host, and nothing is written', async () => {
+      const { options, read, before } = await committed();
+      const run = runExpect(['--book', 'gen'], { ...options, shipper: shipping([1, 3], [2]) });
+      await expect(run).rejects.toThrow(/gen\.txt has a row for chapter 2.*gen: chapter 2 is not shipped: pending.*--force/s);
+      expect(read()).toEqual(before);
+    });
+
+    it('is refused when no chapter of the book ships at all', async () => {
+      const { options, read, before } = await committed();
+      rmSync(join(options.expectDir, 'gen-01.tsv'));
+      await expect(runExpect(['--book', 'gen'], { ...options, shipper: shipping([], [1, 2, 3]) })).rejects.toThrow(/a row for chapters 1, 2, 3/);
+      expect(read()).toEqual(before);
+    });
+
+    it('is written all the same with --force', async () => {
+      const { options } = await committed();
+      const done = await runExpect(['--book', 'gen', '--force'], { ...options, shipper: shipping([1, 3], [2]) });
+      expect(done.files).toContain(join(options.reportDir, 'gen.txt'));
+      expect(readFileSync(join(options.reportDir, 'gen.txt'), 'utf8')).not.toContain('| Genesis 2 |');
+    });
+
+    it('leaves the sidecar as it was with --force when the held chapter has a model file, and writes the report', async () => {
+      const { options, read, before } = await committed();
+      const done = await runExpect(['--book', 'gen', '--force'], { ...options, shipper: shipping([2, 3], [1]) });
+      expect(done.files).toEqual([join(options.reportDir, 'gen.txt')]);
+      expect(read()[0]).toBe(before[0]);
+    });
+
+    it('is refused by the writer lxx:align uses too, which writes no book', () => {
+      const docs = tmp();
+      const shares = (code: string, book: string, ...chapters: number[]): AlignShare[] => chapters.map((n) => ({ ...share(code, book), chapter: n }));
+      writeBookReports(docs, [...shares('exo', 'Exodus', 1), ...shares('gen', 'Genesis', 1, 2)], []);
+      const before = [readFileSync(join(docs, 'exo.txt'), 'utf8'), readFileSync(join(docs, 'gen.txt'), 'utf8')];
+      const fewer = [...shares('exo', 'Exodus', 1, 2), ...shares('gen', 'Genesis', 1)];
+      expect(() => writeBookReports(docs, fewer, [])).toThrow(/gen\.txt has a row for chapter 2/);
+      expect([readFileSync(join(docs, 'exo.txt'), 'utf8'), readFileSync(join(docs, 'gen.txt'), 'utf8')]).toEqual(before);
+      expect(writeBookReports(docs, fewer, [], true)).toEqual(['exo', 'gen']);
+    });
   });
 
   it('writes a book with no model file its file under docs only, and refuses a book it does not know', async () => {

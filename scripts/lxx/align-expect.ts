@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 import type { Chapter } from '../../src/data/chapter';
 import { septuagintChunkLinked } from '../../src/reader/septuagint';
 import { LEXICON_FILE } from '../data-build-lxx';
-import { ALIGN_REPORT_DIR, lettersOf, writeBookReport } from './align';
+import { ALIGN_REPORT_DIR, lettersOf, refuseDroppedChapters, writeBookReport } from './align';
 import { placeKeys, type Lexicon } from './align-suspect';
 import { ALIGN_CHOICES_DIR } from './align-choose';
 import { OLD_TESTAMENT } from './report';
@@ -282,7 +282,18 @@ export interface Written {
   books: string[];
 }
 
-/** Ships into a temporary directory, then writes for each book asked (all that ship by default) its sidecar, where it has model files, and its file under docs/lxx-align. */
+/** The ship's lines that say why `chapters` of the book are held on this host: each chapter's own, a line held for the whole book, and a Morpheus cache it has none of. */
+const heldHere = (said: readonly string[], code: string, chapters: readonly number[]): string[] =>
+  said.filter(
+    (line) =>
+      chapters.some((n) => line.startsWith(`${code}: chapter ${n} is not shipped`)) || (line.startsWith(`${code}: shipped `) && line.includes('(held: ')) || line.startsWith(`warning: no Morpheus cache for ${code} `),
+  );
+
+/**
+ * Ships into a temporary directory, then writes for each book asked (all that ship by default) its sidecar, where it has model files, and its file under docs/lxx-align. A book whose file has a row for
+ * a chapter held on this host is refused before anything is written (align.ts refuseDroppedChapters); with `--force` its file is written without the row, and its sidecar is left as it was where the
+ * held chapter has a model file.
+ */
 export async function runExpect(argv: readonly string[], options: ExpectOptions = {}): Promise<Written> {
   const { log = () => undefined, scratch = tmpdir(), shipper, expectDir = options.alignDir ?? EXPECT_DIR, reportDir = ALIGN_REPORT_DIR, ...ship } = options;
   let book: string | undefined;
@@ -303,20 +314,31 @@ export async function runExpect(argv: readonly string[], options: ExpectOptions 
   const written: Written = { files: [], books: [] };
   try {
     const runShip = shipper ?? (await import('./ship')).runShip;
-    const shipped = await runShip(['--out', dir, ...(morpheus ? [] : ['--no-morpheus'])], { ...ship, alignDir: ship.alignDir ?? expectDir, books, scratch, log });
+    const said: string[] = [];
+    const hear = (line: string): void => {
+      said.push(line);
+      log(line);
+    };
+    const shipped = await runShip(['--out', dir, ...(morpheus ? [] : ['--no-morpheus'])], { ...ship, alignDir: ship.alignDir ?? expectDir, books, scratch, log: hear });
     if (shipped.books.length === 0) throw new Error(`no book '${book ?? ''}' has a choices file here, so nothing is shipped; ${USAGE}`);
+    // every book is asked before any file is written (mw-u2w5klk.349.437)
+    for (const { code } of shipped.books) refuseDroppedChapters(join(reportDir, `${code}.txt`), shipped.aligned.filter((s) => s.code === code), force, (dropped) => heldHere(said, code, dropped));
     for (const { code } of shipped.books) {
       written.books.push(code);
       const files = alignFileChapters(code, expectDir);
       if (files.length > 0) {
         const previous = readExpect(code, expectDir);
         const measured = measureShipped(dir, code, files, (n) => previous?.chapters[String(n)]?.also ?? []);
-        const next = renderExpect(updateExpect(previous, files, measured));
         const file = expectFile(code, expectDir);
-        if (!existsSync(file) || readFileSync(file, 'utf8') !== next) {
-          mkdirSync(expectDir, { recursive: true });
-          writeFileSync(file, next);
-          written.files.push(file);
+        const held = files.filter((n) => !measured.has(n));
+        if (force && held.length > 0) log(`lxx:align-expect: ${file} is left as it was: chapter ${held.join(', ')} has a model file but was not shipped on this host`);
+        else {
+          const next = renderExpect(updateExpect(previous, files, measured));
+          if (!existsSync(file) || readFileSync(file, 'utf8') !== next) {
+            mkdirSync(expectDir, { recursive: true });
+            writeFileSync(file, next);
+            written.files.push(file);
+          }
         }
       }
       const shares = shipped.aligned.filter((s) => s.code === code);

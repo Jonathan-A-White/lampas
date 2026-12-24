@@ -931,9 +931,30 @@ export function renderBookReport(shares: readonly AlignShare[], without: boolean
   ].join('\n');
 }
 
+/** The chapters a book's file has a row for: the rows whose first cell ends in a number (the book's own row ends in its name). */
+const reportedChapters = (text: string): number[] => [...text.matchAll(/^\| [^|\n]* (\d+) \|/gm)].map((m) => Number(m[1]));
+
+/**
+ * Throws, naming the chapters and `--force`, when the book's file has a row for a chapter that is not among `shares`: it shipped when the file was written and does not on this host, so a new file would
+ * lose its row and give a smaller total with no word of it (mw-u2w5klk.349.437). Does nothing with `force` or with no file. `why` are the ship's lines that say what holds them here.
+ */
+export function refuseDroppedChapters(file: string, shares: readonly AlignShare[], force: boolean, why: (chapters: readonly number[]) => readonly string[] = () => []): void {
+  if (force || !existsSync(file)) return;
+  const shipped = new Set(shares.map((s) => s.chapter));
+  const dropped = reportedChapters(readFileSync(file, 'utf8')).filter((n) => !shipped.has(n));
+  if (dropped.length === 0) return;
+  throw new Error(
+    [
+      `${file} has a row for chapter${dropped.length === 1 ? '' : 's'} ${dropped.join(', ')}, which did not ship on this host, so it is left as it was.`,
+      ...why(dropped),
+      'Give this host what the chapter is missing (the Laptop\'s Morpheus caches: `npm run lxx:link`) and run again; `--force` writes the file without the row.',
+    ].join('\n'),
+  );
+}
+
 /**
  * Writes the book's file (docs/lxx-align/<code>.txt), where `shares` are its chapters; false where the file already says it. A file written on a host whose Morpheus cache for the book was another is
- * left as it was and the run fails, naming both (mw-u2w5klk.349.24); `force` writes it anyway. As lxx:report does (mw-u2w5klk.401), a host with MORE caches than the file records writes over it
+ * left as it was and the run fails, naming both (mw-u2w5klk.349.24), as it is where a chapter it has a row for is not among `shares` (refuseDroppedChapters); `force` writes it anyway. As lxx:report does (mw-u2w5klk.401), a host with MORE caches than the file records writes over it
  * (mw-u2w5klk.403): only a run without a cache the file records having would drop Morpheus-derived lines, and that one is refused.
  */
 export function writeBookReport(file: string, shares: readonly AlignShare[], without: boolean, force = false, mapping: number | undefined = without ? undefined : MAPPING_VERSION): boolean {
@@ -942,6 +963,7 @@ export function writeBookReport(file: string, shares: readonly AlignShare[], wit
   if (now !== undefined) {
     refuseOtherCaches(file, now, without ? [shares[0].code] : [], force, true);
     refuseOlderMapping(file, now, without ? undefined : mapping, force);
+    refuseDroppedChapters(file, shares, force);
   }
   const next = renderBookReport(shares, without, mapping);
   if (next === now) return false;
@@ -954,6 +976,8 @@ export function writeBookReport(file: string, shares: readonly AlignShare[], wit
 export function writeBookReports(dir: string, shares: readonly AlignShare[], withoutMorpheus: readonly string[], force = false, mappings: Readonly<Record<string, number>> = {}): string[] {
   const books = new Map<string, AlignShare[]>();
   for (const s of shares) books.set(s.code, [...(books.get(s.code) ?? []), s]);
+  // every book is asked before any is written, so a refusal writes nothing
+  for (const [code, list] of books) refuseDroppedChapters(alignReportFile(code, dir), list, force);
   const changed: string[] = [];
   for (const [code, list] of books) if (writeBookReport(alignReportFile(code, dir), list, withoutMorpheus.includes(code), force, mappings[code])) changed.push(code);
   return changed;
