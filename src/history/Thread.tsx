@@ -177,10 +177,10 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
     [
       titleOf(row.stop.place, row.visits, placeName),
       row.stop.heading,
+      row.here && 'you are here',
       cal.said(row.start),
       stayed(row.length).said,
       row.back ? 'back again' : row.from !== undefined && `${row.branch ? `branch ${row.branch.n} of ${row.branch.of} ` : ''}from ${titles.get(row.from)}`,
-      row.here && 'you are here',
     ].filter(Boolean).join(', ');
 
   const at = thread.rows.find((r) => r.here);
@@ -232,13 +232,14 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
 }
 
 /** One time on a stop: its button, from the curve that leads to it down to the next one's, and its words. `data-mark` keeps High contrast's ring off it (src/index.css): the picture draws each
- *  stop itself, and rings would box the thread into a table. */
+ *  stop itself, and rings would box the thread into a table. The clock is drawn over the button and is no part of it, for the button's name says the time in full, and what a button shows has to be
+ *  in its name as it stands, for a voice that calls it by what it shows (the space that ends each line, which draws nothing, keeps two lines' words apart there). */
 function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (stop: Stop<P>) => void }) {
   const { stop, box, text, title, heading, time, timeBeside, peek, here, tone } = row;
   const strong = tone === 'on' && !peek;
-  const lineHeight = rem(peek ? TYPE.peekLine : TYPE.line);
+  const line = peek ? TYPE.peekLine : TYPE.line;
+  const lineHeight = rem(line);
   const words = { fontSize: rem(peek ? TYPE.peek : TYPE.title), lineHeight };
-  const clock = <span className="block tabular-nums text-muted" style={{ fontSize: rem(peek ? TYPE.peek : TYPE.time), lineHeight }}>{time}</span>;
   return (
     <li>
       <button
@@ -246,21 +247,21 @@ function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (s
         className="absolute left-0 rounded-xl text-left active:bg-accent/10" style={{ top: box.y, width: box.w, height: box.h }}
       >
         <span data-words={text.y} className="absolute block whitespace-nowrap" style={{ left: text.x, top: text.y - box.y, width: text.w }}>
-          <span className="flex justify-between">
-            <span className="block">
-              {title.map((line, i) => <span key={i} className={`block ${strong ? 'font-bold text-fg' : 'text-muted'}`} style={words}>{line}</span>)}
-            </span>
-            {timeBeside && clock}
-          </span>
-          {heading.map((line, i) => <span key={i} className="block text-muted" style={words}>{line}</span>)}
-          {!timeBeside && clock}
+          {title.map((part, i) => <span key={i} className={`block ${strong ? 'font-bold text-fg' : 'text-muted'}`} style={words}>{part} </span>)}
+          {heading.map((part, i) => <span key={i} className="block text-muted" style={words}>{part} </span>)}
           {here && (
-            <span className="block" style={{ marginTop: CHIP_GAP }}>
+            <span className="block" style={{ marginTop: timeBeside ? CHIP_GAP : `calc(${lineHeight} + ${CHIP_GAP}px)` }}>
               <span className="inline-block rounded-full bg-accent px-3 align-top font-bold text-accent-fg" style={{ fontSize: rem(TYPE.chip), lineHeight: rem(TYPE.chipLine) }}>You are here</span>
             </span>
           )}
         </span>
       </button>
+      <span
+        aria-hidden="true" data-words={text.y} className={`pointer-events-none absolute whitespace-nowrap tabular-nums text-muted ${timeBeside ? 'text-right' : ''}`}
+        style={{ left: text.x, top: timeBeside ? text.y : `calc(${text.y}px + ${rem((title.length + heading.length) * line)})`, width: text.w, fontSize: rem(peek ? TYPE.peek : TYPE.time), lineHeight }}
+      >
+        {time}
+      </span>
     </li>
   );
 }

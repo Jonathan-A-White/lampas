@@ -299,8 +299,17 @@ describe('Thread', () => {
     expect(names[1]).toMatch(/^John 1:1, The Beginning, 7:19.*, 6 minutes, from Genesis 1:1$/);
     expect(names[2]).toMatch(/^Hebrews 11:3, .*, 3 minutes, branch 1 of 2 from John 1:1$/);
     expect(names[3]).toMatch(/^John 1:1, .*, 1 minute, back again$/);
-    expect(names[4]).toMatch(/^Colossians 1:16, .*, 4 minutes, branch 2 of 2 from John 1:1, you are here$/);
+    expect(names[4]).toMatch(/^Colossians 1:16, The Supremacy of the Son, you are here, 7:29.*, 4 minutes, branch 2 of 2 from John 1:1$/);
     expect(document.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('shows on each button only words its name has as they stand, the clock being drawn beside it', () => {
+    show(aFullDay());
+    for (const button of buttons()) {
+      const plain = (text: string) => text.replace(/,/g, '').replace(/\s+/g, ' ').trim();
+      expect(plain(nameOf(button)).toLowerCase()).toContain(plain(button.textContent!).toLowerCase());
+      expect(button.parentElement!.lastElementChild!.textContent).toMatch(/^\d+:\d\d · \d+ (s|min)$/);
+    }
   });
 
   const motion = (reduced: boolean) => {
