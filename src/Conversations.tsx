@@ -1,4 +1,4 @@
-// src/Conversations.tsx — Conversations (mw-5r3p30.696, #/conversations, reached from Settings > More): every tutor conversation kept on the phone, the one with the newest
+// src/Conversations.tsx — Conversations (mw-5r3p30.696, #/conversations, reached from Settings > More, and from History's Talks): every tutor conversation kept on the phone, the one with the newest
 // last turn first, each as Share to Lampas > Choose a talk draws it (src/share/TalkRow.tsx) with the first line of its last question. The list and its one search field are
 // voice-kit's TalkList over the kept talks (bibleTalks, mw-o480n1.9): the field filters them by any words of their questions and answers, on the phone (conversationSearch),
 // and the row then shows the line of the newest pair that matched. A tap opens the conversation in the Talk sheet over a scope made from its key (src/share/talkScope.ts,
@@ -7,7 +7,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { TalkList, type TalkListRow } from 'voice-kit/talks/react';
 import { bibleTalks, conversationSearch, countTurns, type BibleTurnFields, type ConversationFields } from './data/repositories';
-import { backTo } from './nav/route';
+import { previousAddress } from './nav/lastRoute';
+import { backTo, routeOf } from './nav/route';
 import { HeaderButton, ScreenHeader } from './ScreenHeader';
 import { TalkHost } from './share/ShareTalk';
 import { firstLine, placeOf } from './share/talkPlace';
@@ -62,9 +63,12 @@ export function Conversations() {
   const [open, setOpen] = useState<string | null>(null);
   // a turn sent from the opened sheet adds a row to the kept talks, which reads the list again as it always did
   const kept = useLiveQuery(countTurns, []);
+  // Talks, beside History's Places, is this screen (mw-fi2wq9i.5): opened there, its way back says so
+  const behind = previousAddress();
+  const fromHistory = behind !== null && routeOf(behind) === 'history';
   return (
     <>
-      <ScreenHeader title="Conversations" back={<HeaderButton onClick={() => backTo('settings')}>‹ Settings</HeaderButton>} />
+      <ScreenHeader title="Conversations" back={<HeaderButton onClick={() => backTo(fromHistory ? 'history' : 'settings')}>{fromHistory ? '‹ History' : '‹ Settings'}</HeaderButton>} />
       <main className="screen min-h-0 flex-1 px-4">
         <TalkList
           store={bibleTalks}

@@ -6,6 +6,7 @@ import { previousAddress } from './nav/lastRoute';
 /** The screen each Tools row opens. */
 export const TOOL_SCREENS: Readonly<Record<string, Route>> = {
   library: 'library',
+  'link.history': 'history',
   'link.lists': 'lists',
   'link.memorize': 'memorize',
   'link.paradigms': 'paradigms',

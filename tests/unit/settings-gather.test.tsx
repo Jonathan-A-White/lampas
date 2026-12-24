@@ -167,7 +167,7 @@ describe('the real rows and pages', () => {
       if (firstOther >= 0) for (const r of inSection.slice(firstOther)) expect(isSetting.has(r.key), `${r.key} in ${sec.id}`).toBe(false);
     }
     expect(keys.slice(keys.indexOf('logosBible'), keys.indexOf('logosBible') + 4)).toEqual(['logosBible', 'logosBibleOt', 'logosBibleApocrypha', 'logosBibleSeptuagint']);
-    expect(TOOL_ROWS.map((r) => r.key)).toEqual(['library', 'link.lists', 'link.memorize', 'link.paradigms', 'link.words', 'link.review']);
+    expect(TOOL_ROWS.map((r) => r.key)).toEqual(['library', 'link.history', 'link.lists', 'link.memorize', 'link.paradigms', 'link.words', 'link.review']);
     expect(DOORS.map((d) => d.id)).toEqual(['counted']);
   });
 

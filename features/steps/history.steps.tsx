@@ -22,6 +22,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { seedHisWords } from '../../tests/support/his-words';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { findVerseNumber } from '../../tests/support/verse-number';
+import { openTool } from '../../tests/unit/openSettings';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -177,6 +178,14 @@ const shownWithItsList = async (): Promise<void> => {
 
 const holds = (count: number) => waitFor(async () => expect(await stops()).toHaveLength(count));
 const nameOf = (stop: HistoryStop) => `${stop.place.book} ${stop.place.chapter}`;
+
+async function openHistory(): Promise<void> {
+  await openTool(user, 'History');
+  await screen.findByRole('heading', { level: 1, name: 'History' });
+}
+/** The stops on the thread, each by its place. */
+const threadNames = (): string[] => Array.from(document.querySelectorAll('[data-stop]')).map((b) => b.getAttribute('aria-label')!.split(',')[0]);
+const hereOnThread = (): string | undefined => document.querySelector('[data-stop][aria-current]')?.getAttribute('aria-label')?.split(',')[0];
 
 const feature = await loadFeature('features/history.feature');
 
@@ -384,5 +393,35 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the chip and the arrow are both {string}', chipAndArrowAre);
     When('he taps the arrow {string}', tapsArrow);
     Then('the Reader shows John 1 with verse 10 glowing and its list of cross-references open again', shownWithItsList);
+  });
+
+  Scenario("History in Tools draws where he has been and ends at 'You are here', and one tap opens a place", ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    When('he opens History from Tools', openHistory);
+    Then('the thread shows Genesis 1 and then John 1, where he is', async () => {
+      await waitFor(() => expect(threadNames()).toEqual(['Genesis 1', 'John 1']));
+      expect(hereOnThread()).toBe('John 1');
+    });
+    When('he taps Genesis 1 on the thread', async () => user.click(document.querySelectorAll('[data-stop]')[0]));
+    Then('the Reader shows Genesis 1', () => onChapter('Genesis 1'));
+    And('History holds 2 stops', () => holds(2));
+    And('here is Genesis 1', () =>
+      waitFor(async () => {
+        const j = resume(await stops(), Date.now());
+        expect(nameOf(j.stops.get(j.here!)!)).toBe('gen 1');
+      }));
+    When('he goes back with the phone', back);
+    Then("the thread shows 'You are here' on Genesis 1", () => waitFor(() => expect(hereOnThread()).toBe('Genesis 1')));
+  });
+
+  Scenario('With nothing kept, History says in one sentence what will be here', ({ Given, When, Then }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    When('he opens History from Tools', openHistory);
+    Then('it says that every place he opens will be drawn here', async () => {
+      expect(await screen.findByText(/^As you read, every place you open is drawn here/)).toBeVisible();
+      expect(threadNames()).toEqual([]);
+    });
   });
 });

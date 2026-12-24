@@ -1,0 +1,147 @@
+// src/history/HistoryScreen.tsx — History (#/history, mw-fi2wq9i.5, a row of Tools; the design is the vault's plans/lampas-history-2026-12-23/design.md): Places and Talks at the top, and Places opens on
+// the journey, the thread of where he has been (src/history/Thread.tsx), at 'You are here'. He looks at a day, a week, a month, all of it, or any day; the address keeps which (src/nav/route.ts historyOf),
+// so Back from a place he opened finds the same days. The stops are those kept and this tab's own (useStops.ts); a tap opens one (live.ts openStop). Talks is the Conversations screen.
+import { useCallback, useMemo, useRef } from 'react';
+import type { HistoryStop } from '../data/db';
+import { historyOf, navigate, showHistory, useAddress } from '../nav/route';
+import { ScreenHeader } from '../ScreenHeader';
+import { verseNumbersSetting } from '../settings/definitions/verseNumbers';
+import { useSetting } from '../settings/store';
+import { ToolBack } from '../ToolBack';
+import { useReportScreen } from '../tutor/screenContext';
+import { openStop } from './live';
+import { Thread, type ThreadPlace } from './Thread';
+import { placeName } from './useJourney';
+import { useStops, useToday } from './useStops';
+import { spanOf, stopsIn, type Shown } from './window';
+
+const RANGES = [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['all', 'All']] as const;
+
+/** A moment's date as a date input writes it, '2026-12-21', in his zone. */
+function dateOf(at: number): string {
+  const d = new Date(at);
+  const two = (n: number): string => String(n).padStart(2, '0');
+  return `${String(d.getFullYear()).padStart(4, '0')}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
+/** 'Monday, December 21', as his phone writes it, with the year when it is not this one. */
+function dayName(date: string, today: string, length: 'long' | 'short'): string {
+  const year = date.slice(0, 4) === today.slice(0, 4) ? undefined : 'numeric';
+  return new Intl.DateTimeFormat(undefined, { ...(length === 'long' && { weekday: 'long' }), day: 'numeric', month: length, year, timeZone: 'UTC' }).format(Date.parse(`${date}T00:00:00Z`));
+}
+
+/** What is said of days with no place in them. */
+function nothingIn(shown: Shown, today: string): string {
+  if (typeof shown === 'object') return `You opened no place on ${dayName(shown.on, today, 'long')}.`;
+  return shown === 'day' ? 'You have opened no place today yet.' : `You opened no place in the last ${shown === 'week' ? 'seven' : 'thirty'} days.`;
+}
+
+const tab = (on: boolean): string => `min-h-12 min-w-12 border-b-2 px-2 text-base ${on ? 'border-accent font-bold text-fg' : 'border-transparent text-muted active:bg-line'}`;
+
+/** Places | Talks. */
+function Views() {
+  const view = 'min-h-12 min-w-12 flex-1 px-2 text-lg font-medium';
+  return (
+    <nav aria-label="History" className="mx-4 mt-3 flex shrink-0 overflow-hidden rounded-xl border border-line">
+      <button type="button" aria-current="page" className={`${view} bg-accent text-accent-fg`}>
+        Places
+      </button>
+      <button type="button" onClick={() => navigate('conversations')} className={`${view} text-fg active:bg-line`}>
+        Talks
+      </button>
+    </nav>
+  );
+}
+
+/** Any day: the phone's own calendar, opened by a tap anywhere on the button that is drawn under it. */
+function DayPicker({ day, today }: { day?: string; today: string }) {
+  // by the finger, the day once chosen has done with the box; the ring of the keyboard's place would stay round it
+  const tapped = useRef(false);
+  return (
+    <span className={`relative ml-auto inline-flex items-center justify-center gap-1.5 rounded-t-md has-focus-visible:outline-2 has-focus-visible:outline-accent ${tab(day !== undefined)}`}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+        <rect x={3.5} y={5} width={17} height={15.5} rx={2.5} />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+      </svg>
+      {day === undefined ? null : <span aria-hidden="true">{dayName(day, today, 'short')}</span>}
+      <input
+        type="date" aria-label={day === undefined ? 'Choose a day' : `Choose a day, now ${dayName(day, today, 'long')}`} value={day ?? ''} max={today}
+        onChange={(event) => {
+          if (tapped.current) event.target.blur();
+          showHistory(event.target.value === '' || event.target.value >= today ? 'day' : { on: event.target.value });
+        }}
+        onKeyDown={() => (tapped.current = false)}
+        onClick={(event) => {
+          tapped.current = true;
+          // a desktop browser opens its calendar only from the little mark at the end; where one is refused or is open already, the box is typed in
+          try {
+            event.currentTarget.showPicker();
+          } catch {
+            /* as above */
+          }
+        }}
+        className="absolute inset-0 h-full w-full cursor-pointer text-base opacity-0"
+      />
+    </span>
+  );
+}
+
+/** The days with no place in them: the last day before them that has one, one tap away; with nothing kept at all, what will be here. */
+function Nothing({ shown, today, earlier, never }: { shown: Shown; today: string; earlier?: HistoryStop; never: boolean }) {
+  if (never) return <p className="px-8 pt-10 text-center text-lg text-balance text-muted">As you read, every place you open is drawn here, with the way you went from one to the next.</p>;
+  const visit = earlier?.visits.at(-1);
+  const last = visit && dateOf(visit.start);
+  return (
+    <div className="px-8 pt-10 text-center text-lg">
+      <p className="text-balance text-muted">{nothingIn(shown, today)}</p>
+      {last === undefined ? null : (
+        <button type="button" onClick={() => showHistory({ on: last })} className="mt-4 min-h-12 rounded-xl border border-line bg-surface px-4 font-medium text-accent active:bg-line">
+          See {dayName(last, today, 'long')}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Places({ shown, midnight, today }: { shown: Shown; midnight: number; today: string }) {
+  const { from, to } = useMemo(() => spanOf(shown, midnight), [shown, midnight]);
+  const read = useStops(from);
+  const stops = useMemo(() => read && stopsIn(read.stops, shown, midnight), [read, shown, midnight]);
+  const numbering = useSetting(verseNumbersSetting);
+  const nameOf = useCallback((place: ThreadPlace) => placeName(place, numbering), [numbering]);
+  if (!read || !stops) return null;
+  if (stops.length === 0) return <Nothing shown={shown} today={today} earlier={read.earlier} never={read.stops.length === 0 && !read.earlier} />;
+  return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} />;
+}
+
+export function HistoryScreen() {
+  const address = useAddress();
+  const midnight = useToday();
+  const today = dateOf(midnight);
+  const key = JSON.stringify(historyOf(address));
+  const shown = useMemo(() => JSON.parse(key) as Shown, [key]);
+  const day = typeof shown === 'object' ? shown.on : undefined;
+  // what he looks at, and nothing of where he has been: the tutor may see that only by its own switch (mw-fi2wq9i.11)
+  useReportScreen({ name: 'History', facts: [{ label: 'Days shown', value: day === undefined ? RANGES.find(([value]) => value === shown)![1] : dayName(day, today, 'long') }] });
+  return (
+    <>
+      <ScreenHeader title="History" back={<ToolBack fallback="home" label="‹ Reader" />} />
+      <Views />
+      <div role="group" aria-label="Days shown" className="flex shrink-0 flex-wrap gap-x-1 border-b border-line px-3 pt-1">
+        {RANGES.map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={shown === value} onClick={() => showHistory(value)} className={tab(shown === value)}>
+            {label}
+          </button>
+        ))}
+        <DayPicker day={day} today={today} />
+      </div>
+      {/* a box of its own for each choice of days: it opens at 'You are here', or at the top where that is not among them, and draws itself in */}
+      <main key={key} className="screen min-h-0 flex-1">
+        <div className="pt-3">
+          <Places shown={shown} midnight={midnight} today={today} />
+        </div>
+        <div className="h-[var(--lp-end-inset)]" aria-hidden="true" />
+      </main>
+    </>
+  );
+}

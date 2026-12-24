@@ -1,4 +1,4 @@
-// src/ToolBack.tsx — the back button of a tool's screen (Words, Review, Paradigms, Verse lists, Your Logos library, Memorize; mw-5r3p30.754): from Tools it says ‹ Tools and steps Back to it, from anywhere
+// src/ToolBack.tsx — the back button of a tool's screen (History, Words, Review, Paradigms, Verse lists, Your Logos library, Memorize; mw-5r3p30.754): from Tools it says ‹ Tools and steps Back to it, from anywhere
 // else (the Reader, Today, a link) it is the button the screen always had.
 import { backTo, type Route } from './nav/route';
 import { HeaderButton } from './ScreenHeader';

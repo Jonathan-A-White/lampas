@@ -37,6 +37,7 @@ const AWAY: Record<Exclude<Route, 'home'>, string> = {
   conversations: '#/conversations',
   askmore: '#/askmore',
   help: '#/help',
+  history: '#/history',
   library: '#/library',
   lists: '#/lists',
   memorize: '#/memorize',

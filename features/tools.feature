@@ -1,6 +1,6 @@
 Feature: Tools
   The Reader's header has a Menu (three lines) where the gear was. It opens a small menu of three rows, Split, Tools and Settings, each an icon beside its word. Split (mw-fnvjof.17.416) opens the sheet 'Beside <chapter>' over the Reader.
-  Tools (mw-5r3p30.754) holds what works on the Bible without being the Bible: Your Logos library, Verse lists, Memorize, Paradigms, Words and Review.
+  Tools (mw-5r3p30.754) holds what works on the Bible without being the Bible: Your Logos library, History, Verse lists, Memorize, Paradigms, Words and Review.
   They left Settings; each opens the screen it always opened and Back returns to Tools. The Settings search still finds them, 'in Tools'.
 
   Scenario: The Menu holds Split, Tools and Settings, each with an icon, and Back closes it
@@ -28,10 +28,10 @@ Feature: Tools
     And the address is "#/settings"
     And the Settings groups do not list Tools
 
-  Scenario: Tools lists the library, the verse lists, Memorize, Paradigms, Words and Review
+  Scenario: Tools lists the library, History, the verse lists, Memorize, Paradigms, Words and Review
     Given Lampas is opened on Romans 8 with Logos on
     When he opens Tools from the reader's Menu
-    Then the Tools screen lists "Your Logos library", "Verse lists", "Memorize", "Paradigms", "Words" and "Review" in that order
+    Then the Tools screen lists "Your Logos library", "History", "Verse lists", "Memorize", "Paradigms", "Words" and "Review" in that order
     And the address is "#/tools"
 
   Scenario Outline: Each tool opens its screen and Back returns to Tools
@@ -45,6 +45,7 @@ Feature: Tools
     Examples:
       | tool               | screen             | back    |
       | Your Logos library | Your Logos library | ‹ Tools |
+      | History            | History            | ‹ Tools |
       | Verse lists        | Verse lists        | ‹ Tools |
       | Memorize           | Memorize           | ‹ Tools |
       | Paradigms          | Paradigms          | ‹ Tools |

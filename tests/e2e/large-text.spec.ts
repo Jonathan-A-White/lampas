@@ -33,6 +33,8 @@ import { openLongLibrary } from './long-library';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 import { openIpaDrill, openMemorizeKeyboardOff, openMemorizeTyping, openParadigmDrill, openReadingCheck, openReviewAnswered, openReviewCard, openReviewShown, openReviewSoundWord, openSoundLessonFoot } from './large-text-answers';
+import { aDay } from '../support/history-samples';
+import { openWith } from './history-store';
 import { talkField } from './talk-field';
 import { settingsHeading } from './openSettings';
 
@@ -303,6 +305,16 @@ const MORE_SCREENS: readonly Screen[] = [
       }
     },
   },
+  {
+    // the thread is drawn to the width by its own measure of the words (src/history/threadLayout.ts, mw-fi2wq9i.5), a branch and a peek on it
+    name: 'History',
+    shot: 'large-text-history',
+    open: async (page) => {
+      await openWith(page, '#/history?show=all', aDay());
+      await expect(page.locator('button[data-stop][aria-current]')).toBeInViewport();
+      await page.evaluate(() => Promise.all(document.querySelector('main')!.getAnimations({ subtree: true }).map((a) => a.finished)));
+    },
+  },
 ];
 
 /** Every control, heading and label on the open screen whose text is cut off, squeezed out or which sticks out of the window, one line each. A row that scrolls sideways
@@ -476,6 +488,7 @@ test('the screens are the ones the stories name', () => {
     'Reading check, Read these again',
     'Hard sounds lesson foot',
     'Share sheet of the Verse view',
+    'History',
   ]);
 });
 

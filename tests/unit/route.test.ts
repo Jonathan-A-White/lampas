@@ -41,6 +41,8 @@ describe('the address', () => {
     expect(routeOf('#/library')).toBe('library');
     expect(routeOf('#/library?kind=lexicon&book=LLS%3A46.30.18')).toBe('library');
     expect(routeOf('#/conversations')).toBe('conversations');
+    expect(routeOf('#/history')).toBe('history');
+    expect(routeOf('#/history?show=week')).toBe('history');
     expect(routeOf('#/lists')).toBe('lists');
     expect(routeOf('#/lists/7')).toBe('lists');
     expect(routeOf('#/listsx')).toBe('home');
