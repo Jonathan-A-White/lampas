@@ -320,3 +320,5 @@ ref	run	text	g	mark	confidence
 1ch.9:34	fix	chiefs	7		0.80
 1ch.9:44	fix	and Asa:	-		0.80
 1ch.9:44	fix	and Anan,	18,19		0.80
+1ch.9:4	fix	son of the	-		0.80
+1ch.9:4	fix	sons	8		0.80

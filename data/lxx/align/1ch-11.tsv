@@ -286,6 +286,8 @@ ref	run	text	g	mark	confidence
 1ch.11:10	fix	are	-		0.80
 1ch.11:10	fix	David had,	7,9		0.80
 1ch.11:10	fix	to make him king,	21,22,23		0.80
+1ch.11:10	fix	according to	24		0.80
+1ch.11:10	fix	concerning	28		0.80
 1ch.11:11	fix	he killed	22		0.80
 1ch.11:11	fix	his	18		0.80
 1ch.11:11	fix	three hundred	21		0.80

@@ -188,6 +188,207 @@
         ["8:30:ner", "added-1ch"],
         ["8:38:asa", "added-1ch"]
       ]
+    },
+    "9": {
+      "gaps": 0,
+      "model": 22,
+      "leftovers": [
+        ["9:1:names", "added-1ch"],
+        ["9:4:ambraim", "added-1ch"],
+        ["9:4:buni", "added-1ch"],
+        ["9:4:son", "added-1ch"],
+        ["9:4:son", "added-1ch"],
+        ["9:5:sons", "added-1ch"],
+        ["9:8:elo", "added-1ch"],
+        ["9:19:belonging", "added-1ch"],
+        ["9:19:lord", "added-1ch"],
+        ["9:20:lord", "added-1ch"],
+        ["9:28:appointed", "added-1ch"],
+        ["9:28:carry", "added-1ch"],
+        ["9:28:number", "added-1ch"],
+        ["9:30:appointed", "added-1ch"],
+        ["9:30:prepare", "added-1ch"],
+        ["9:31:belonging", "added-1ch"],
+        ["9:31:set", "second-word-1ch"],
+        ["9:32:set", "added-1ch"],
+        ["9:34:levites", "added-1ch"],
+        ["9:43:elasa", "added-1ch"],
+        ["9:43:son", "added-1ch"],
+        ["9:44:asa", "added-1ch"]
+      ]
+    },
+    "10": {
+      "gaps": 0,
+      "model": 0,
+      "leftovers": []
+    },
+    "11": {
+      "gaps": 0,
+      "model": 13,
+      "leftovers": [
+        ["11:4:david", "'said to David' of 11:4: Swete's εἶπαν τῷ Δαυείδ stands in 11:5."],
+        ["11:4:said", "'said to David' of 11:4: Swete's εἶπαν τῷ Δαυείδ stands in 11:5."],
+        ["11:17:drink", "second-word-1ch"],
+        ["11:18:came", "added-1ch"],
+        ["11:18:said", "'and said,' of 11:18: Swete's καὶ εἶπεν opens 11:19."],
+        ["11:19:peril", "second-word-1ch"],
+        ["11:20:second", "added-1ch"],
+        ["11:21:first", "added-1ch"],
+        ["11:21:others", "added-1ch"],
+        ["11:23:high", "second-word-1ch"],
+        ["11:23:own", "second-word-1ch"],
+        ["11:25:first", "added-1ch"],
+        ["11:39:son", "added-1ch"]
+      ]
+    },
+    "12": {
+      "gaps": 0,
+      "model": 17,
+      "leftovers": [
+        ["12:2:hand", "second-word-1ch"],
+        ["12:2:shooters", "added-1ch"],
+        ["12:2:using", "added-1ch"],
+        ["12:14:commander", "added-1ch"],
+        ["12:15:men", "added-1ch"],
+        ["12:17:come", "added-1ch"],
+        ["12:21:side", "added-1ch"],
+        ["12:22:amounted", "added-1ch"],
+        ["12:22:men", "added-1ch"],
+        ["12:22:till", "added-1ch"],
+        ["12:27:family", "added-1ch"],
+        ["12:32:regard", "second-word-1ch"],
+        ["12:34:men", "added-1ch"],
+        ["12:35:men", "added-1ch"],
+        ["12:37:country", "second-word-1ch"],
+        ["12:38:array", "second-word-1ch"],
+        ["12:38:king", "second-word-1ch"]
+      ]
+    },
+    "13": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["13:2:come", "added-1ch"],
+        ["13:2:seem", "added-1ch"],
+        ["13:3:men", "added-1ch"],
+        ["13:7:brought", "added-1ch"],
+        ["13:8:together", "added-1ch"],
+        ["13:9:floor", "second-word-1ch"],
+        ["13:9:place", "added-1ch"],
+        ["13:13:aside", "second-word-1ch"],
+        ["13:13:home", "added-1ch"]
+      ]
+    },
+    "14": {
+      "gaps": 0,
+      "model": 7,
+      "leftovers": [
+        ["14:2:king", "added-1ch"],
+        ["14:4:born", "added-1ch"],
+        ["14:10:go", "second-word-1ch"],
+        ["14:11:god", "added-1ch"],
+        ["14:12:philistines", "added-1ch"],
+        ["14:15:trees", "second-word-1ch"],
+        ["14:17:famous", "added-1ch"]
+      ]
+    },
+    "15": {
+      "gaps": 0,
+      "model": 11,
+      "leftovers": [
+        ["15:1:david", "added-1ch"],
+        ["15:2:ark", "added-1ch"],
+        ["15:2:bear", "added-1ch"],
+        ["15:4:together", "second-word-1ch"],
+        ["15:13:because", "second-word-1ch"],
+        ["15:13:ready", "added-1ch"],
+        ["15:16:musical", "second-word-1ch"],
+        ["15:18:rank", "second-word-1ch"],
+        ["15:19:sound", "second-word-1ch"],
+        ["15:27:fine", "second-word-1ch"],
+        ["15:27:fine", "second-word-1ch"]
+      ]
+    },
+    "16": {
+      "gaps": 0,
+      "model": 29,
+      "leftovers": [
+        ["16:6:day", "'in that day' of 16:6: Swete's ἐν τῇ ἡμέρᾳ ἐκείνῃ opens 16:7."],
+        ["16:6:sounding", "added-1ch"],
+        ["16:8:known", "second-word-1ch"],
+        ["16:8:lord", "added-1ch"],
+        ["16:8:song", "'Song.' of 16:8: Swete's ᾨδή is the last word of 16:7."],
+        ["16:11:lord", "added-1ch"],
+        ["16:19:lived", "second-word-1ch"],
+        ["16:20:one", "added-1ch"],
+        ["16:22:deal", "second-word-1ch"],
+        ["16:22:saying", "added-1ch"],
+        ["16:24:declare", "16:24 is in Brenton only: Swete's text has no Greek under the verse number."],
+        ["16:24:deeds", "16:24 is in Brenton only: Swete's text has no Greek under the verse number."],
+        ["16:24:glory", "16:24 is in Brenton only: Swete's text has no Greek under the verse number."],
+        ["16:24:nations", "16:24 is in Brenton only: Swete's text has no Greek under the verse number."],
+        ["16:24:peoples", "16:24 is in Brenton only: Swete's text has no Greek under the verse number."],
+        ["16:24:wondrous", "16:24 is in Brenton only: Swete's text has no Greek under the verse number."],
+        ["16:29:belonging", "'Give to the Lord the glory belonging to his name' of 16:29: Swete's verse opens at λάβετε δῶρα and has no Greek for it."],
+        ["16:29:give", "'Give to the Lord the glory belonging to his name' of 16:29: Swete's verse opens at λάβετε δῶρα and has no Greek for it."],
+        ["16:29:glory", "'Give to the Lord the glory belonging to his name' of 16:29: Swete's verse opens at λάβετε δῶρα and has no Greek for it."],
+        ["16:29:lord", "'Give to the Lord the glory belonging to his name' of 16:29: Swete's verse opens at λάβετε δῶρα and has no Greek for it."],
+        ["16:29:name", "'Give to the Lord the glory belonging to his name' of 16:29: Swete's verse opens at λάβετε δῶρα and has no Greek for it."],
+        ["16:35:gather", "added-1ch"],
+        ["16:36:everlasting", "second-word-1ch"],
+        ["16:37:according", "added-1ch"],
+        ["16:37:day", "added-1ch"],
+        ["16:37:service", "added-1ch"],
+        ["16:39:appointed", "added-1ch"],
+        ["16:41:endures", "added-1ch"],
+        ["16:42:musical", "second-word-1ch"]
+      ]
+    },
+    "17": {
+      "gaps": 0,
+      "model": 24,
+      "leftovers": [
+        ["17:3:saying", "added-1ch"],
+        ["17:6:commanded", "added-1ch"],
+        ["17:6:places", "added-1ch"],
+        ["17:8:ones", "second-word-1ch"],
+        ["17:9:son", "added-1ch"],
+        ["17:10:house", "added-1ch"],
+        ["17:17:come", "second-word-1ch"],
+        ["17:17:fellow", "added-1ch"],
+        ["17:17:sight", "second-word-1ch"],
+        ["17:17:things", "second-word-1ch"],
+        ["17:17:time", "second-word-1ch"],
+        ["17:20:god", "added-1ch"],
+        ["17:21:way", "second-word-1ch"],
+        ["17:22:become", "added-1ch"],
+        ["17:23:spoken", "added-1ch"],
+        ["17:24:established", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
+        ["17:24:ever", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
+        ["17:24:magnified", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
+        ["17:24:men", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
+        ["17:24:name", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
+        ["17:25:god", "added-1ch"],
+        ["17:25:lord", "added-1ch"],
+        ["17:25:willingness", "added-1ch"],
+        ["17:27:lord", "added-1ch"]
+      ]
+    },
+    "18": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["18:4:horses", "added-1ch"],
+        ["18:4:one", "second-word-1ch"],
+        ["18:5:army", "added-1ch"],
+        ["18:5:david", "added-1ch"],
+        ["18:11:brazen", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
+        ["18:11:golden", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
+        ["18:11:king", "added-1ch"],
+        ["18:11:silver", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
+        ["18:11:vessels", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
+        ["18:13:david", "added-1ch"]
+      ]
     }
   }
 }

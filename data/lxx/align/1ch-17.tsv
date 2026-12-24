@@ -317,3 +317,5 @@ ref	run	text	g	mark	confidence
 1ch.17:25	fix	servant has	16		0.80
 1ch.17:26	fix	and you have	7		0.80
 1ch.17:26	fix	your	12		0.80
+1ch.17:6	fix	through which I have gone	2,3		0.80
+1ch.17:6	fix	Why is it that	21		0.80

@@ -188,10 +188,7 @@ ref	run	text	g	mark	confidence
 1ch.15:11	ok	Eliel,	17		0.80
 1ch.15:12	ok	heads	4		0.80
 1ch.15:16	ok	brethren	9		0.80
-1ch.15:17	ok	his	21		0.80
-1ch.15:17	ok	their	11		0.80
 1ch.15:19	ok	Aeman,	3		0.80
-1ch.15:19	ok	sound	9		0.80
 1ch.15:20	ok	Jeiel,	4		0.80
 1ch.15:20	ok	lutes,	10		0.80
 1ch.15:20	ok	alaemoth.	12		0.80
@@ -207,8 +204,6 @@ ref	run	text	g	mark	confidence
 1ch.15:27	ok	band	22		0.80
 1ch.15:28	ok	shouting,	9		0.80
 1ch.15:28	ok	horn,	13		0.80
-1ch.15:28	ok	playing	20		0.80
-1ch.15:28	ok	loudly	21		0.80
 1ch.15:1	fix	he	-		0.80
 1ch.15:1	fix	for himself houses	2,3		0.80
 1ch.15:3	fix	bring up	9		0.80
@@ -229,7 +224,6 @@ ref	run	text	g	mark	confidence
 1ch.15:13	fix	him	12		0.80
 1ch.15:13	fix	ready	-		0.80
 1ch.15:14	fix	to bring up	7,8		0.80
-1ch.15:15	fix	their	22		0.80
 1ch.15:16	fix	to	19,21		0.80
 1ch.15:16	fix	sound aloud	20,22		0.80
 1ch.15:25	fix	went to	1,10		0.80
@@ -237,3 +231,25 @@ ref	run	text	g	mark	confidence
 1ch.15:26	fix	it came to pass	1		0.80
 1ch.15:26	fix	when	2,3		0.80
 1ch.15:29	fix	heart.	30,31		0.80
+1ch.15:2	fix	for any to	-		0.80
+1ch.15:2	fix	lawful	4		0.80
+1ch.15:3	fix	David	2		0.80
+1ch.15:9	fix	his	9		0.80
+1ch.15:15	fix	their shoulders	22		0.80
+1ch.15:16	fix	your	10		0.80
+1ch.15:17	fix	So	0		0.80
+1ch.15:17	fix	Levites	3		0.80
+1ch.15:17	fix	appointed	1		0.80
+1ch.15:17	fix	Aeman	5		0.80
+1ch.15:17	fix	of Barachias	14		0.80
+1ch.15:17	fix	was one of	8		0.80
+1ch.15:17	fix	his brethren;	10,11		0.80
+1ch.15:17	fix	was of	16		0.80
+1ch.15:17	fix	of Merari	19		0.80
+1ch.15:17	fix	their brethren;	20,21		0.80
+1ch.15:18	fix	brethren	3		0.80
+1ch.15:19	fix	sound	-		0.80
+1ch.15:19	fix	brazen cymbals	8,9		0.80
+1ch.15:28	fix	playing loudly	20		0.80
+1ch.15:28	fix	lutes	21		0.80
+1ch.15:28	fix	harps.	24		0.80
