@@ -1,7 +1,7 @@
 // src/history/HistoryScreen.tsx — History (#/history, mw-fi2wq9i.5, a row of Tools; the design is the vault's plans/lampas-history-2026-12-23/design.md): Places and Talks at the top, and Places opens on
 // the journey, the thread of where he has been (src/history/Thread.tsx), at 'You are here'. He looks at a day, a week, a month, all of it, or any day; the address keeps which (src/nav/route.ts historyOf),
 // so Back from a place he opened finds the same days. The stops are those kept and this tab's own (useStops.ts); a tap opens one (live.ts openStop). Talks is the Conversations screen.
-// Places has two views, chosen at the foot: the Journey (the thread) and the Shelf (ShelfView.tsx, mw-fi2wq9i.7), which the address keeps too.
+// Places has three views, chosen at the foot: the Journey (the thread), the List with its search (PlacesList.tsx, mw-fi2wq9i.8) and the Shelf (ShelfView.tsx, mw-fi2wq9i.7), which the address keeps too.
 import { useCallback, useMemo, useRef } from 'react';
 import type { HistoryStop } from '../data/db';
 import { historyOf, historyViewOf, navigate, routeOf, showHistory, useAddress, type HistoryView } from '../nav/route';
@@ -13,6 +13,7 @@ import { useSetting } from '../settings/store';
 import { ToolBack } from '../ToolBack';
 import { useReportScreen } from '../tutor/screenContext';
 import { openStop } from './live';
+import { PlacesList } from './PlacesList';
 import { ShelfView } from './ShelfView';
 import { Thread, type ThreadPlace } from './Thread';
 import { placeName } from './useJourney';
@@ -118,17 +119,21 @@ function Places({ shown, midnight, today }: { shown: Shown; midnight: number; to
   return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} />;
 }
 
-/** Journey | Shelf, the two views of Places, at the foot. */
-function PlaceViews({ shelf, shown }: { shelf: boolean; shown: Shown }) {
-  const view = (on: boolean): string => `min-h-12 min-w-12 flex-1 rounded-xl px-2 text-base ${on ? 'bg-surface font-bold text-accent' : 'text-muted active:bg-line'}`;
+/** Journey | List | Shelf, the three views of Places, at the foot. */
+function PlaceViews({ open, shown }: { open: HistoryView; shown: Shown }) {
+  const views = [
+    ['Journey', !open.shelf && !open.list, { shelf: false }],
+    ['List', open.list === true, { shelf: false, list: true }],
+    ['Shelf', open.shelf, { shelf: true }],
+  ] as const;
   return (
     <nav aria-label="Places view" className="flex shrink-0 gap-2 border-t border-line px-3 pt-2 pb-[calc(0.5rem+var(--lp-bar-inset))]">
-      <button type="button" aria-current={shelf ? undefined : 'page'} onClick={() => showHistory(shown, { shelf: false })} className={view(!shelf)}>
-        Journey
-      </button>
-      <button type="button" aria-current={shelf ? 'page' : undefined} onClick={() => shelf || showHistory(shown, { shelf: true })} className={view(shelf)}>
-        Shelf
-      </button>
+      {views.map(([label, on, view]) => (
+        // the view he is on is not asked for again: in the Shelf that would shut the book he has open
+        <button key={label} type="button" aria-current={on ? 'page' : undefined} onClick={() => on || showHistory(shown, view)} className={`min-h-12 min-w-12 flex-1 rounded-xl px-2 text-base ${on ? 'bg-surface font-bold text-accent' : 'text-muted active:bg-line'}`}>
+          {label}
+        </button>
+      ))}
     </nav>
   );
 }
@@ -166,22 +171,27 @@ export function HistoryScreen() {
   const day = typeof shown === 'object' ? shown.on : undefined;
   // what he looks at, and nothing of where he has been: the tutor may see that only by its own switch (mw-fi2wq9i.11)
   useReportScreen({ name: 'History', facts: [
-    { label: 'Days shown', value: day === undefined ? RANGES.find(([value]) => value === shown)![1] : dayName(day, today, 'long') },
-    { label: 'View', value: view.shelf ? 'Shelf' : 'Journey' },
+    // the List is of every day: its search takes the time
+    { label: 'Days shown', value: view.list ? 'All' : day === undefined ? RANGES.find(([value]) => value === shown)![1] : dayName(day, today, 'long') },
+    { label: 'View', value: view.shelf ? 'Shelf' : view.list ? 'List' : 'Journey' },
   ] });
   return (
     <>
       <ScreenHeader title="History" back={<Up view={view} shown={shown} />} />
       <Views />
-      <div role="group" aria-label="Days shown" className="flex shrink-0 flex-wrap gap-x-1 border-b border-line px-3 pt-1">
-        {RANGES.map(([value, label]) => (
-          <button key={value} type="button" aria-pressed={shown === value} onClick={() => showHistory(value)} className={tab(shown === value)}>
-            {label}
-          </button>
-        ))}
-        <DayPicker day={day} today={today} />
-      </div>
-      {view.shelf ? (
+      {view.list ? null : (
+        <div role="group" aria-label="Days shown" className="flex shrink-0 flex-wrap gap-x-1 border-b border-line px-3 pt-1">
+          {RANGES.map(([value, label]) => (
+            <button key={value} type="button" aria-pressed={shown === value} onClick={() => showHistory(value)} className={tab(shown === value)}>
+              {label}
+            </button>
+          ))}
+          <DayPicker day={day} today={today} />
+        </div>
+      )}
+      {view.list ? (
+        <PlacesList midnight={midnight} />
+      ) : view.shelf ? (
         <ShelfPlaces shown={shown} view={view} midnight={midnight} />
       ) : (
         // a box of its own for each choice of days: it opens at 'You are here', or at the top where that is not among them, and draws itself in
@@ -191,7 +201,7 @@ export function HistoryScreen() {
           </div>
         </main>
       )}
-      <PlaceViews shelf={view.shelf} shown={shown} />
+      <PlaceViews open={view} shown={shown} />
     </>
   );
 }

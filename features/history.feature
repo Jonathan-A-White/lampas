@@ -135,6 +135,30 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     When he goes back with the phone once more
     Then the Shelf is shown with no book open
 
+  Scenario: The List finds a place by its heading with a letter missed, and one tap goes there
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    When he opens History from Tools
+    And he chooses the List at the foot
+    Then the List shows John 1 and then Genesis 1
+    When he types "begining" in the search of the List
+    Then the List shows John 1 alone
+    When he taps John 1 on the List
+    Then the Reader shows John 1
+    When he goes back with the phone
+    Then the search of the List still says "begining"
+
+  Scenario: A search that finds nothing says so and offers to clear it
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    When he opens History from Tools
+    And he chooses the List at the foot
+    And he types "zzzz" in the search of the List
+    Then the List says no place matches "zzzz"
+    When he taps "Clear the search"
+    Then the List shows Genesis 1 alone
+
   Scenario: The clock between the arrows shows the last places around 'You are here', and a tap on one goes there
     Given Lampas is opened on Romans 8
     And he chooses Genesis 1 in the chapter picker
