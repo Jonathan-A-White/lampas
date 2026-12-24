@@ -9,6 +9,17 @@ import { AWAY_MS, type Stop, type Visit } from './journey';
 /** A stop he stayed on for less than this is a peek: drawn small and faint. */
 export const PEEK_MS = 10_000;
 
+/** How long he stayed, short: '4 s', '9 min', '1 h 12 min'; and as it is said. */
+export function stayed(ms: number): { short: string; said: string } {
+  const say = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+  const seconds = Math.floor(ms / 1000);
+  if (seconds < 60) return { short: `${seconds} s`, said: say(seconds, 'second') };
+  const minutes = Math.round(ms / 60_000);
+  if (minutes < 60) return { short: `${minutes} min`, said: say(minutes, 'minute') };
+  const [h, m] = [Math.floor(minutes / 60), minutes % 60];
+  return m === 0 ? { short: `${h} h`, said: say(h, 'hour') } : { short: `${h} h ${m} min`, said: `${say(h, 'hour')} ${say(m, 'minute')}` };
+}
+
 export interface Box {
   x: number;
   y: number;

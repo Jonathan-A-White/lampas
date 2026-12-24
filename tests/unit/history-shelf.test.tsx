@@ -1,11 +1,22 @@
 // tests/unit/history-shelf.test.tsx — Lampas History's Shelf (mw-fi2wq9i.16, the vault's plans/lampas-history-2026-12-23/design.md): the spines, their order, how bright they are, touch and keys, what a
-// screen reader hears, and shelfTime's sums. jsdom has no layout, so a touch is given boxes by hand; that the names read at 360 px is checked in a browser and said in the story's closing comment.
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+// screen reader hears, and shelfTime's sums; and the Shelf on History's screen (mw-fi2wq9i.7): the Book order, the drill into chapters and visits. jsdom has no layout, so a touch is given boxes by
+// hand; that the names read at 360 px is tests/e2e/history-shelf.spec.ts's.
+import 'fake-indexeddb/auto';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TANAKH_PARTS, booksInOrder, type OtOrder } from '../../src/data/canonOrder';
+import { db, type HistoryStop } from '../../src/data/db';
+import { keepStops } from '../../src/data/repositories/stops';
+import { HistoryScreen } from '../../src/history/HistoryScreen';
 import { Shelf, type ShelfBook, type ShelfSection } from '../../src/history/Shelf';
-import { chapterVisits, shelfBooks, timeByBook, timeByChapter } from '../../src/history/shelfTime';
+import { arrivalOf, chapterTimes, chapterVisits, shelfBooks, timeByBook, timeByChapter, verseOfVisit, visitsInside } from '../../src/history/shelfTime';
 import type { Stop, Visit } from '../../src/history/journey';
+import { stayed } from '../../src/history/threadLayout';
+import { forgetTrail, saveLastRoute } from '../../src/nav/lastRoute';
+import { bookOrderSetting } from '../../src/settings/definitions/bookOrder';
+import { setSetting } from '../../src/settings/store';
+import { historyHash, historyViewOf, watchAddress } from '../support/routes';
+import { go, made, turned } from '../support/history-samples';
 
 afterEach(cleanup);
 
@@ -343,5 +354,184 @@ describe('shelfTime', () => {
   it('names a book outside the 66 as it is told to', () => {
     const shown = shelfBooks(STOPS, names, (code) => (code === 'tob' ? { code, name: 'Tobit', length: 14 } : undefined));
     expect(shown.at(-1)).toEqual({ code: 'tob', name: 'Tobit', length: 14, time: 7 * MIN });
+  });
+});
+
+describe("the shelfTime sums the screen draws with", () => {
+  interface Place {
+    book: string;
+    chapter: number;
+    verse?: number;
+  }
+  const visit = (chapter: number, start: number, length: number, extra: Partial<Visit<Place>> = {}): Visit<Place> => ({ chapter: { book: 'jhn', chapter }, start, length, listened: false, ...extra });
+  const stop: Stop<Place> = {
+    id: 's',
+    place: { book: 'jhn', chapter: 1, verse: 14 },
+    means: 'reference',
+    from: { book: 'gen', chapter: 1, verse: 1 },
+    left: { chapter: { book: 'jhn', chapter: 2 }, verse: 9, offset: 0 },
+    visits: [visit(1, 0, MIN), visit(2, MIN, 2 * MIN), visit(2, 10 * HOUR, MIN), visit(3, 11 * HOUR, MIN, { listened: true, away: true })],
+  };
+
+  it('keeps of each stop the visits inside the days, a stay that ran over the edge among them', () => {
+    const inside = visitsInside([stop], 90_000, HOUR);
+    expect(inside).toHaveLength(1);
+    expect(inside[0].visits.map((v) => v.start)).toEqual([MIN]);
+    expect(visitsInside([stop], 100 * HOUR, 200 * HOUR)).toEqual([]);
+  });
+
+  it('gives the chapters read of a book, most time first', () => {
+    expect(chapterTimes([stop], 'jhn')).toEqual([{ chapter: 2, time: 3 * MIN }, { chapter: 1, time: MIN }, { chapter: 3, time: MIN }]);
+    expect(chapterTimes([stop], 'gen')).toEqual([]);
+  });
+
+  it('names the verse of a visit where the stop knows it: the verse jumped to, or where he left that chapter', () => {
+    expect(verseOfVisit(stop, stop.visits[0])).toBe(14);
+    expect(verseOfVisit(stop, stop.visits[1])).toBeUndefined();
+    expect(verseOfVisit(stop, stop.visits[2])).toBe(9);
+    expect(verseOfVisit(stop, stop.visits[3])).toBeUndefined();
+  });
+
+  it('says how he got to each visit', () => {
+    expect(stop.visits.map((v) => arrivalOf(stop, v))).toEqual([
+      { by: 'means', means: 'reference', from: stop.from },
+      { by: 'turn', from: { book: 'jhn', chapter: 1 } },
+      { by: 'again' },
+      { by: 'away' },
+    ]);
+  });
+
+  it('writes a stay short', () => {
+    expect([4000, 9 * MIN, HOUR, HOUR + 12 * MIN].map((ms) => stayed(ms).short)).toEqual(['4 s', '9 min', '1 h', '1 h 12 min']);
+  });
+});
+
+describe("the shelf on History's screen", () => {
+  /** Wednesday 23 December 2026, half past nine in the morning (the zone here is UTC). */
+  const NOW = Date.UTC(2026, 11, 23, 9, 30);
+  const at = (hour: number, minute = 0) => Date.UTC(2026, 11, 23, hour, minute);
+
+  const keep = (...journeys: ReturnType<typeof made>[]) => keepStops(journeys.flatMap((j) => [...j.stops.values()]) as HistoryStop[]);
+  const open = async (hash = '#/history?view=shelf') => {
+    window.history.replaceState(null, '', `/${hash}`);
+    saveLastRoute(hash);
+    render(<HistoryScreen />);
+    await screen.findByRole('group', { name: 'Shelf' });
+  };
+  const drawnSpine = (code: string) => waitFor(() => expect(spine(code)).toBeTruthy());
+  /** The trail of addresses, as App keeps it: a header step back reads it. */
+  let unkeep: () => void = () => undefined;
+
+  beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: NOW });
+    forgetTrail();
+    window.localStorage.clear();
+    await db.open();
+    await db.stops.clear();
+    unkeep = watchAddress(() => saveLastRoute(window.location.hash));
+  });
+  afterEach(() => {
+    cleanup();
+    unkeep();
+    vi.useRealTimers();
+  });
+  afterAll(() => db.close());
+
+  /** John 1 three times (jumped to verse 14, and twice more), Genesis 1, and Tobit, a book outside the 66. */
+  const seed = () =>
+    keep(
+      made(at(6), [go('jhn 1:14', 9 * MIN, 'The Beginning', { id: 'a', means: 'reference' })]),
+      made(at(7), [go('gen 1', 3 * MIN, 'The Creation', { id: 'b', means: 'picker' }), go('jhn 1', 2 * MIN, 'The Beginning', { id: 'c', means: 'search' })]),
+      made(at(8), [go('jhn 1:1', MIN, 'The Beginning', { id: 'd', means: 'talk' }), turned('jhn 2', 4 * MIN)]),
+      made(at(9), [go('tob 2', 6 * MIN, undefined, { id: 'e' })]),
+    );
+
+  it('is one of the views of Places, chosen at the foot, and the thread is the other', async () => {
+    window.history.replaceState(null, '', '/#/history');
+    render(<HistoryScreen />);
+    const views = screen.getByRole('navigation', { name: 'Places view' });
+    expect(within(views).getByRole('button', { name: 'Journey' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.queryByRole('group', { name: 'Shelf' })).toBeNull();
+    fireEvent.click(within(views).getByRole('button', { name: 'Shelf' }));
+    expect(await screen.findByRole('group', { name: 'Shelf' })).toBeTruthy();
+    expect(historyViewOf(window.location.hash)).toEqual({ shelf: true });
+    fireEvent.click(within(views).getByRole('button', { name: 'Journey' }));
+    expect(screen.queryByRole('group', { name: 'Shelf' })).toBeNull();
+  });
+
+  it('keeps the days shown when the view changes, and the view when the days change', async () => {
+    await open('#/history?show=week&view=shelf');
+    fireEvent.click(within(screen.getByRole('group', { name: 'Days shown' })).getByRole('button', { name: 'Month' }));
+    expect(historyViewOf(window.location.hash)).toEqual({ shelf: true });
+    expect(window.location.hash).toBe(historyHash('month', { shelf: true }));
+  });
+
+  it('follows the Book order, Christian then Jewish, and redraws while it is open, each of the 66 once', async () => {
+    await seed();
+    await open();
+    await drawnSpine('tob');
+    expect(codes()).toEqual([...booksInOrder('christian').map((b) => b.code), 'tob']);
+    await act(() => setSetting(bookOrderSetting, 'jewish'));
+    await waitFor(() => expect(codes()).toEqual([...booksInOrder('jewish').map((b) => b.code), 'tob']));
+    for (const name of ['Torah (Law)', "Nevi'im (Prophets)", 'Ketuvim (Writings)', 'New Testament']) expect(screen.getByRole('group', { name })).toBeTruthy();
+    expect(new Set(codes()).size).toBe(67);
+  });
+
+  it("is heard book by book with its time in the days shown, in the shelf's order", async () => {
+    await seed();
+    await open();
+    await drawnSpine('tob');
+    await waitFor(() => expect(spine('jhn').getAttribute('aria-label')).toBe('John, 16 minutes'));
+    expect(spine('gen').getAttribute('aria-label')).toBe('Genesis, 3 minutes');
+    expect(spine('exo').getAttribute('aria-label')).toBe('Exodus, not read');
+    expect(spine('tob').getAttribute('aria-label')).toBe('tob, 6 minutes');
+  });
+
+  it('brings out the chapters read of a tapped book, most time first, and then a chapter\'s visits newest first', async () => {
+    await seed();
+    await open();
+    await waitFor(() => expect(spine('jhn').getAttribute('aria-label')).toBe('John, 16 minutes'));
+    fireEvent.click(spine('jhn'));
+    const drawer = await screen.findByRole('region', { name: 'John, chapters read' });
+    expect(within(drawer).getByText('16 min')).toBeTruthy();
+    expect(within(drawer).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['John 1, 12 min', 'John 2, 4 min']);
+    fireEvent.click(within(drawer).getByRole('button', { name: /^John 1,/ }));
+    const list = await screen.findByRole('list', { name: 'Visits to John 1' });
+    const rows = within(list).getAllByRole('listitem').map((li) => li.textContent!);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toContain('1 min');
+    expect(rows[0]).toContain('John 1:1');
+    expect(rows[0]).toContain('From a talk');
+    expect(rows[1]).toContain('2 min');
+    expect(rows[1]).toContain('By a search');
+    expect(rows[2]).toContain('9 min');
+    expect(rows[2]).toContain('John 1:14');
+    expect(rows[2]).toContain('By a reference');
+    for (const row of rows) expect(row).toMatch(/December 23.*Read/);
+    expect(within(list).getAllByRole('button', { name: /^Open John 1/ })).toHaveLength(3);
+    expect(screen.queryByRole('group', { name: 'Shelf' })).toBeNull();
+  });
+
+  it('steps back up with the header, a level at a time', async () => {
+    await seed();
+    await open();
+    await drawnSpine('tob');
+    fireEvent.click(spine('jhn'));
+    fireEvent.click(await screen.findByRole('button', { name: /^John 1,/ }));
+    fireEvent.click(await screen.findByRole('button', { name: '‹ John' }));
+    await screen.findByRole('region', { name: 'John, chapters read' });
+    fireEvent.click(screen.getByRole('button', { name: '‹ Shelf' }));
+    await waitFor(() => expect(screen.queryByRole('region', { name: /chapters read/ })).toBeNull());
+    expect(screen.getByRole('button', { name: '‹ Reader' })).toBeTruthy();
+  });
+
+  it('says so of a book he has not read', async () => {
+    await seed();
+    await open();
+    await drawnSpine('tob');
+    fireEvent.click(spine('oba'));
+    const drawer = await screen.findByRole('region', { name: 'Obadiah, chapters read' });
+    expect(within(drawer).getByText(/You read nothing of Obadiah/)).toBeTruthy();
+    expect(within(drawer).queryAllByRole('button')).toEqual([]);
   });
 });

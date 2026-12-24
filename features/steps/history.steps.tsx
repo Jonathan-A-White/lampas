@@ -424,4 +424,41 @@ describeFeature(feature, ({ Scenario }) => {
       expect(threadNames()).toEqual([]);
     });
   });
+
+  Scenario("The Shelf drills from a book to a chapter's visits, opens one in the Reader, and the phone's Back goes back up", ({ Given, When, Then, And }) => {
+    const listed = async (): Promise<void> => {
+      const list = await screen.findByRole('list', { name: 'Visits to John 1' });
+      expect(within(list).getAllByRole('listitem')).toHaveLength(1);
+      expect(list.textContent).toContain('From a talk');
+    };
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    When('he opens History from Tools', async () => {
+      // the stay on John 1: a minute of the recorder's clock
+      skew += 60_000;
+      await openHistory();
+    });
+    And('he chooses the Shelf at the foot', async () => user.click(within(screen.getByRole('navigation', { name: 'Places view' })).getByRole('button', { name: 'Shelf' })));
+    And('he taps the book "John" on the Shelf', async () => {
+      await waitFor(() => expect(document.querySelector('button[data-book="jhn"]')?.getAttribute('aria-label')).not.toContain('not read'));
+      await user.click(document.querySelector<HTMLElement>('button[data-book="jhn"]')!);
+    });
+    And('he taps its chapter 1', async () => user.click(await screen.findByRole('button', { name: /^John 1,/ })));
+    Then('History lists 1 visit to John 1, reached from a talk', listed);
+    When('he opens that visit', async () => user.click(screen.getByRole('button', { name: /^Open John 1/ })));
+    Then('the Reader shows John 1', () => onChapter('John 1'));
+    When('he goes back with the phone', back);
+    Then('History lists that visit again', listed);
+    When('he goes back with the phone again', back);
+    Then('the chapters read of "John" are shown', async () => {
+      expect(await screen.findByRole('region', { name: 'John, chapters read' })).toBeVisible();
+    });
+    When('he goes back with the phone once more', back);
+    Then('the Shelf is shown with no book open', () =>
+      waitFor(() => {
+        expect(screen.getByRole('group', { name: 'Shelf' })).toBeVisible();
+        expect(screen.queryByRole('region', { name: /chapters read/ })).toBeNull();
+      }));
+  });
 });

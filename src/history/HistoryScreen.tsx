@@ -1,15 +1,19 @@
 // src/history/HistoryScreen.tsx — History (#/history, mw-fi2wq9i.5, a row of Tools; the design is the vault's plans/lampas-history-2026-12-23/design.md): Places and Talks at the top, and Places opens on
 // the journey, the thread of where he has been (src/history/Thread.tsx), at 'You are here'. He looks at a day, a week, a month, all of it, or any day; the address keeps which (src/nav/route.ts historyOf),
 // so Back from a place he opened finds the same days. The stops are those kept and this tab's own (useStops.ts); a tap opens one (live.ts openStop). Talks is the Conversations screen.
+// Places has two views, chosen at the foot: the Journey (the thread) and the Shelf (ShelfView.tsx, mw-fi2wq9i.7), which the address keeps too.
 import { useCallback, useMemo, useRef } from 'react';
 import type { HistoryStop } from '../data/db';
-import { historyOf, navigate, showHistory, useAddress } from '../nav/route';
-import { ScreenHeader } from '../ScreenHeader';
+import { historyOf, historyViewOf, navigate, routeOf, showHistory, useAddress, type HistoryView } from '../nav/route';
+import { previousAddress } from '../nav/lastRoute';
+import { HeaderButton, ScreenHeader } from '../ScreenHeader';
+import { bookOf } from '../data/books';
 import { verseNumbersSetting } from '../settings/definitions/verseNumbers';
 import { useSetting } from '../settings/store';
 import { ToolBack } from '../ToolBack';
 import { useReportScreen } from '../tutor/screenContext';
 import { openStop } from './live';
+import { ShelfView } from './ShelfView';
 import { Thread, type ThreadPlace } from './Thread';
 import { placeName } from './useJourney';
 import { useStops, useToday } from './useStops';
@@ -114,18 +118,60 @@ function Places({ shown, midnight, today }: { shown: Shown; midnight: number; to
   return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} />;
 }
 
+/** Journey | Shelf, the two views of Places, at the foot. */
+function PlaceViews({ shelf, shown }: { shelf: boolean; shown: Shown }) {
+  const view = (on: boolean): string => `min-h-12 min-w-12 flex-1 rounded-xl px-2 text-base ${on ? 'bg-surface font-bold text-accent' : 'text-muted active:bg-line'}`;
+  return (
+    <nav aria-label="Places view" className="flex shrink-0 gap-2 border-t border-line px-3 pt-2 pb-[calc(0.5rem+var(--lp-bar-inset))]">
+      <button type="button" aria-current={shelf ? undefined : 'page'} onClick={() => showHistory(shown, { shelf: false })} className={view(!shelf)}>
+        Journey
+      </button>
+      <button type="button" aria-current={shelf ? 'page' : undefined} onClick={() => shelf || showHistory(shown, { shelf: true })} className={view(shelf)}>
+        Shelf
+      </button>
+    </nav>
+  );
+}
+
+/** Back up one level of the Shelf: a step Back when the entry behind is that level, else (a reload left nothing behind) the level in this entry's place. */
+function stepUp(shown: Shown, to: HistoryView): void {
+  const behind = previousAddress();
+  const there = behind !== null && routeOf(behind) === 'history' ? historyViewOf(behind) : undefined;
+  if (there && there.shelf === to.shelf && there.book === to.book && there.chapter === to.chapter) window.history.back();
+  else showHistory(shown, to);
+}
+
+/** The header's back button: in a book or a chapter of the Shelf, the step up; else back to where History was opened from. */
+function Up({ view, shown }: { view: HistoryView; shown: Shown }) {
+  if (view.book === undefined) return <ToolBack fallback="home" label="‹ Reader" />;
+  const to = view.chapter === undefined ? { shelf: true } : { shelf: true, book: view.book };
+  return <HeaderButton onClick={() => stepUp(shown, to)}>‹ {view.chapter === undefined ? 'Shelf' : (bookOf(view.book)?.name ?? view.book)}</HeaderButton>;
+}
+
+/** The Shelf over the days shown. */
+function ShelfPlaces({ shown, view, midnight }: { shown: Shown; view: HistoryView; midnight: number }) {
+  const { from, to } = useMemo(() => spanOf(shown, midnight), [shown, midnight]);
+  const read = useStops(from);
+  if (!read) return <main className="min-h-0 flex-1" />;
+  return <ShelfView shown={shown} view={view} from={from} to={to} stops={read.stops} />;
+}
+
 export function HistoryScreen() {
   const address = useAddress();
   const midnight = useToday();
   const today = dateOf(midnight);
   const key = JSON.stringify(historyOf(address));
   const shown = useMemo(() => JSON.parse(key) as Shown, [key]);
+  const view = historyViewOf(address);
   const day = typeof shown === 'object' ? shown.on : undefined;
   // what he looks at, and nothing of where he has been: the tutor may see that only by its own switch (mw-fi2wq9i.11)
-  useReportScreen({ name: 'History', facts: [{ label: 'Days shown', value: day === undefined ? RANGES.find(([value]) => value === shown)![1] : dayName(day, today, 'long') }] });
+  useReportScreen({ name: 'History', facts: [
+    { label: 'Days shown', value: day === undefined ? RANGES.find(([value]) => value === shown)![1] : dayName(day, today, 'long') },
+    { label: 'View', value: view.shelf ? 'Shelf' : 'Journey' },
+  ] });
   return (
     <>
-      <ScreenHeader title="History" back={<ToolBack fallback="home" label="‹ Reader" />} />
+      <ScreenHeader title="History" back={<Up view={view} shown={shown} />} />
       <Views />
       <div role="group" aria-label="Days shown" className="flex shrink-0 flex-wrap gap-x-1 border-b border-line px-3 pt-1">
         {RANGES.map(([value, label]) => (
@@ -135,13 +181,17 @@ export function HistoryScreen() {
         ))}
         <DayPicker day={day} today={today} />
       </div>
-      {/* a box of its own for each choice of days: it opens at 'You are here', or at the top where that is not among them, and draws itself in */}
-      <main key={key} className="screen min-h-0 flex-1">
-        <div className="pt-3">
-          <Places shown={shown} midnight={midnight} today={today} />
-        </div>
-        <div className="h-[var(--lp-end-inset)]" aria-hidden="true" />
-      </main>
+      {view.shelf ? (
+        <ShelfPlaces shown={shown} view={view} midnight={midnight} />
+      ) : (
+        // a box of its own for each choice of days: it opens at 'You are here', or at the top where that is not among them, and draws itself in
+        <main key={key} className="screen min-h-0 flex-1">
+          <div className="pt-3">
+            <Places shown={shown} midnight={midnight} today={today} />
+          </div>
+        </main>
+      )}
+      <PlaceViews shelf={view.shelf} shown={shown} />
     </>
   );
 }

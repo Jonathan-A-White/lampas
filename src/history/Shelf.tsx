@@ -95,7 +95,7 @@ const STYLE = `
 .lp-shelf button[data-level="3"]{background:var(--shelf-3);border-color:var(--shelf-3);color:var(--shelf-ink-3);box-shadow:0 0 8px rgb(242 181 68/.3);z-index:1}
 .lp-shelf button[data-level="4"]{background:var(--shelf-4);border-color:var(--shelf-4);color:var(--shelf-ink-4);box-shadow:0 0 14px rgb(242 181 68/.45);z-index:1}
 .lp-shelf button[data-level="5"]{background:var(--shelf-5);border-color:var(--shelf-4);color:var(--shelf-ink-5);box-shadow:0 0 22px rgb(242 181 68/.55);z-index:1}
-.lp-shelf button[aria-current]{transform:translateY(-7px);z-index:2}
+.lp-shelf button[aria-current]{transform:translateY(-7px);z-index:2;scroll-margin-block:24px}
 .lp-shelf button[aria-current] .lp-shelf-ribbon{position:absolute;right:2px;top:100%;width:9px;height:19px;background:var(--lp-fg);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);z-index:3}
 .lp-shelf button:focus-visible{outline:2px solid var(--lp-fg);outline-offset:2px;z-index:4}
 .lp-shelf-edge{margin:-14px 0 14px;border:1px solid var(--lp-line);border-radius:3px;background:var(--lp-surface);color:var(--lp-fg);font-size:.8125rem;line-height:1.3;text-align:center}

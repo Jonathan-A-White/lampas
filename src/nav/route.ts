@@ -371,11 +371,39 @@ export function historyOf(hash: string): Shown {
   return Number.isFinite(at) && new Date(at).toISOString().startsWith(day) ? { on: day } : 'day';
 }
 
-export const historyHash = (shown: Shown): string => (shown === 'day' ? '#/history' : typeof shown === 'object' ? `#/history?day=${shown.on}` : `#/history?show=${shown}`);
+/** Which view of Places History shows: the thread, or the Shelf (`view=shelf`), with the book drilled into (`book=jhn`) and its chapter (`chapter=1`), mw-fi2wq9i.7. */
+export interface HistoryView {
+  shelf: boolean;
+  book?: string;
+  chapter?: number;
+}
 
-/** History shows other days, on the entry he is on: one Back leaves it, and Back from a place he opened finds the same days. */
-export function showHistory(shown: Shown): void {
-  replaceHash(historyHash(shown));
+export function historyViewOf(hash: string): HistoryView {
+  const q = hash.indexOf('?');
+  const params = new URLSearchParams(q < 0 ? '' : hash.slice(q + 1));
+  if (params.get('view') !== 'shelf') return { shelf: false };
+  const book = params.get('book') ?? '';
+  if (!/^[0-9a-z]{3}$/.test(book)) return { shelf: true };
+  const chapter = wholeNumber(params.get('chapter'));
+  return { shelf: true, book, ...(chapter !== undefined && { chapter }) };
+}
+
+export function historyHash(shown: Shown, { shelf, book, chapter }: HistoryView = { shelf: false }): string {
+  const params = new URLSearchParams();
+  if (typeof shown === 'object') params.set('day', shown.on);
+  else if (shown !== 'day') params.set('show', shown);
+  if (shelf) {
+    params.set('view', 'shelf');
+    if (book !== undefined) params.set('book', book);
+    if (book !== undefined && chapter !== undefined) params.set('chapter', String(chapter));
+  }
+  const query = params.toString();
+  return query ? `#/history?${query}` : '#/history';
+}
+
+/** History shows other days, or another view, on the entry he is on: one Back leaves it, and Back from a place he opened finds the same. */
+export function showHistory(shown: Shown, view: HistoryView = historyViewOf(window.location.hash)): void {
+  replaceHash(historyHash(shown, view));
 }
 
 /** The id of the verse list an address opens (`#/lists/7`), or undefined for the lists screen and any address that is no list's. */
