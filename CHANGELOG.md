@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.714
+_2026-12-24_
+- New: Two arrows at the foot of the Reader take you back to the verse you left and forward again, in Immersive too.
+
 ## 0.7.713
 _2026-12-23_
 - Fixed: Five words in the Greek Old Testament are no longer marked as guesses.
