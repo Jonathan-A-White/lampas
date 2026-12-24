@@ -11,6 +11,7 @@ import { journeyNow, openStop, watchJourney } from '../../src/history/live';
 import { historyWritesSettled, startHistoryRecorder, type RecorderSeams } from '../../src/history/recorder';
 import { jumpedInPlace } from '../../src/history/means';
 import { forgetTrail, restoreLastRoute, saveLastRoute } from '../../src/nav/lastRoute';
+import { startEntryNumbers } from '../../src/nav/route';
 import { closeVerse, navigate, openHash, openReader, openVerse, replaceHash, watchAddress } from '../support/routes';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 
@@ -348,6 +349,21 @@ describe('a cold open', () => {
     const all = await stops();
     expect(places(all)).toEqual(['jhn 1', 'heb 11', 'jhn 1']);
     expect(all[2]).toMatchObject({ means: 'back', parent: 'h' });
+  });
+
+  it('is still of means back when the Reader tells of the address before the recorder hears the popstate', async () => {
+    // as a Reader drawn by the Back does: its listener was there before the recorder's, and it numbers the entry and tells of it at once
+    let stopNumbering = (): void => undefined;
+    const drawReader = () => void (stopNumbering = startEntryNumbers());
+    window.addEventListener('popstate', drawReader, { once: true });
+    try {
+      await coldOpen();
+      await phoneBack(0);
+      expect((await stops()).at(-1)).toMatchObject({ means: 'back', parent: 'h' });
+    } finally {
+      window.removeEventListener('popstate', drawReader);
+      stopNumbering();
+    }
   });
 
   it('begins a new sitting with a new visit of the stop he reads on in', async () => {
