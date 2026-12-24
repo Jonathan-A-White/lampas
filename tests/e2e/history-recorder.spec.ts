@@ -21,7 +21,7 @@ interface Stop {
   visits: Array<{ chapter: { book: string; chapter: number }; start: number }>;
 }
 
-/** The stops kept, in the order he first reached them. */
+/** The stops kept, in no order to lean on: the times on them are the host's clock, which WSL2 steps back a second and a half every half minute (mw-fi2wq9i.32). */
 const stops = (page: Page): Promise<Stop[]> =>
   page.evaluate(
     () =>
@@ -33,7 +33,7 @@ const stops = (page: Page): Promise<Stop[]> =>
           const all = db.transaction(['stops']).objectStore('stops').getAll();
           all.onsuccess = () => {
             db.close();
-            resolve((all.result as Stop[]).sort((a, b) => a.visits[0].start - b.visits[0].start));
+            resolve(all.result as Stop[]);
           };
           all.onerror = () => reject(all.error);
         };
@@ -42,8 +42,22 @@ const stops = (page: Page): Promise<Stop[]> =>
 
 const nameOf = (s: Stop) => `${s.place.book} ${s.place.chapter}`;
 const visitsOf = (s: Stop) => s.visits.map((v) => `${v.chapter.book} ${v.chapter.chapter}`);
-/** 'Here': the stop visited last. */
-const here = (all: Stop[]) => nameOf([...all].sort((a, b) => b.visits.at(-1)!.start - a.visits.at(-1)!.start)[0]);
+const namesOf = (all: Stop[]) => all.map(nameOf).sort();
+/** The stop of that chapter: see `stops`. */
+const stopOf = (all: Stop[], name: string) => all.find((s) => nameOf(s) === name)!;
+/** 'Here': the stop the entry he is on carries, with the visits it has: coming back to it is one more. */
+async function here(page: Page): Promise<{ name: string; visits: number } | undefined> {
+  const id = await page.evaluate(() => (window.history.state as { historyStop?: string } | null)?.historyStop);
+  const stop = (await stops(page)).find((s) => s.id === id);
+  return stop && { name: nameOf(stop), visits: stop.visits.length };
+}
+
+/** The page's clock steps back, as the desktop's does (mw-fi2wq9i.32), by far more than any step it takes: the times on the stops are then no order to lean on. */
+const clockStepsBack = (page: Page) =>
+  page.evaluate(() => {
+    const now = Date.now.bind(Date);
+    Date.now = () => now() - 60_000;
+  });
 
 const chapterTitle = (page: Page, name: string) => page.getByRole('heading', { name, level: 1 });
 
@@ -54,6 +68,12 @@ async function pick(page: Page, book: string, chapter: number): Promise<void> {
   await picker.getByRole('button', { name: `Chapter ${chapter}`, exact: true }).click();
   await expect(chapterTitle(page, `${book} ${chapter}`)).toBeVisible();
   await expect(picker).toHaveCount(0);
+}
+
+/** His first pick, from the chapter `openApp` leaves him on; the page's time runs from here. */
+async function pickFirst(page: Page, book: string, chapter: number): Promise<void> {
+  await pick(page, book, chapter);
+  await page.clock.setSystemTime(await page.evaluate(() => Date.now()));
 }
 
 /** Asks the tutor to take him to a chapter; the answer's go opens it. */
@@ -70,6 +90,8 @@ async function openApp(page: Page): Promise<void> {
   fake.autoReply = { status: 'answered', answer: { ...TALK_ANSWER, answer: 'Taking you to John 1.', go: { book: 'John', chapter: 1 } } };
   await routePostern(page, fake);
   await openUnlocked(page);
+  // the page's Date stands still until the first pick: a loaded host can be longer on the way there than the ten seconds that make the chapter the app opened on a stop (OPENING_MS, src/history/recorder.ts)
+  await page.clock.setFixedTime(Date.now());
   await page.goto('/');
   await expect(chapterTitle(page, 'Romans 8')).toBeVisible();
   await expect(page.locator('[data-verse="1"]')).toBeVisible();
@@ -77,13 +99,15 @@ async function openApp(page: Page): Promise<void> {
 
 test('a picked place and a talk link make two stops; Back, a sheet, the Verse view, Settings and a cold open add none', async ({ page, context }) => {
   await openApp(page);
-  await pick(page, 'Genesis', 1);
+  await pickFirst(page, 'Genesis', 1);
+  await clockStepsBack(page);
   await talkLinkTo(page, 'John', 1);
-  await expect.poll(async () => (await stops(page)).map(nameOf)).toEqual(['gen 1', 'jhn 1']);
+  await expect.poll(async () => namesOf(await stops(page))).toEqual(['gen 1', 'jhn 1']);
 
+  await clockStepsBack(page);
   await page.goBack();
   await expect(chapterTitle(page, 'Genesis 1')).toBeVisible();
-  await expect.poll(async () => here(await stops(page))).toBe('gen 1');
+  await expect.poll(() => here(page)).toEqual({ name: 'gen 1', visits: 2 });
 
   // the Talk sheet comes back with that Back (the tutor took him from it): the phone's Back closes it
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -99,11 +123,12 @@ test('a picked place and a talk link make two stops; Back, a sheet, the Verse vi
   await expect(chapterTitle(page, 'Genesis 1')).toBeVisible();
 
   const kept = await stops(page);
-  expect(kept.map(nameOf)).toEqual(['gen 1', 'jhn 1']);
-  expect(kept.map((s) => s.heading)).toEqual(['The Creation', 'The Beginning']);
-  expect(kept[1].parent).toBe(kept[0].id);
-  expect(kept.map((s) => s.visits.length)).toEqual([2, 1]);
-  expect(here(kept)).toBe('gen 1');
+  expect(namesOf(kept)).toEqual(['gen 1', 'jhn 1']);
+  const [genesis, john] = [stopOf(kept, 'gen 1'), stopOf(kept, 'jhn 1')];
+  expect([genesis.heading, john.heading]).toEqual(['The Creation', 'The Beginning']);
+  expect([genesis.parent, john.parent]).toEqual([undefined, genesis.id]);
+  expect([genesis.visits.length, john.visits.length]).toEqual([2, 1]);
+  expect(await here(page)).toEqual({ name: 'gen 1', visits: 2 });
   await shot(page, 'history-recorder');
 
   // the app closed and opened again: the trail is rebuilt and nothing of it is a visit
@@ -118,7 +143,7 @@ test('a picked place and a talk link make two stops; Back, a sheet, the Verse vi
 test('three chapters swiped through are one stop with three visits', async ({ page }) => {
   await page.clock.install();
   await openApp(page);
-  await pick(page, 'Genesis', 1);
+  await pickFirst(page, 'Genesis', 1);
   for (const chapter of [2, 3]) {
     await expect(page.locator('[data-verse="1"]')).toBeVisible();
     await swipe(page, [330, 500], [90, 510]);
@@ -142,7 +167,7 @@ test('the chapter is on screen before the recorder writes about it', async ({ pa
     };
   });
   await openApp(page);
-  await pick(page, 'Genesis', 1);
+  await pickFirst(page, 'Genesis', 1);
   await expect.poll(async () => (await stops(page)).map((s) => s.heading)).toEqual(['The Creation']);
   const writes = await page.evaluate(() => (window as unknown as { __writes: Array<{ title: string; verses: number }> }).__writes);
   expect(writes.length).toBeGreaterThan(0);
