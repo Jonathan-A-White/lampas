@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.719
+_2026-12-24_
+- Fixed: reading aloud that runs on into the next chapter no longer pulls you off Settings or another screen.
+
 ## 0.7.718
 _2026-12-24_
 - New: History, in Tools, draws where you have been in the Bible as a thread with its branches, and one tap takes you back to any place on it.

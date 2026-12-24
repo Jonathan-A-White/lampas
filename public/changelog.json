@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.719",
+    "date": "2026-12-24",
+    "story": "mw-fi2wq9i.19",
+    "kind": "fixed",
+    "text": "reading aloud that runs on into the next chapter no longer pulls you off Settings or another screen."
+  },
+  {
     "version": "0.7.718",
     "date": "2026-12-24",
     "story": "mw-fi2wq9i.5",
