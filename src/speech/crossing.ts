@@ -80,7 +80,8 @@ if (typeof window !== 'undefined') {
 export function readOnFrom(open: ChapterRef, address: string): ChapterRef | null {
   if (!leftOn || leftOn.book !== open.book || leftOn.chapter !== open.chapter) return null;
   const { verse, passage } = readerOf(address);
-  if (verse !== undefined || passage !== undefined) return null;
+  // a list or an answer read since is not the chapter reading he left
+  if (verse !== undefined || passage !== undefined || getReading().answer !== null) return null;
   const at = readingChapter();
   return at && (at.book !== open.book || at.chapter !== open.chapter) ? at : null;
 }
