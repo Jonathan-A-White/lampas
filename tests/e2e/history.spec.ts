@@ -20,10 +20,9 @@ interface Kept {
   place: { book: string; chapter: number; verse?: number };
   from?: { book: string; chapter: number; verse?: number };
   means: string;
-  visits: Array<{ start: number }>;
 }
 
-/** The stops kept, the one visited last at the end. */
+/** The stops kept, in no order to lean on: the times on them are the host's clock, which WSL2 steps back a second and a half every half minute (mw-fi2wq9i.32). */
 const stops = (page: Page): Promise<Kept[]> =>
   page.evaluate(
     () =>
@@ -35,14 +34,15 @@ const stops = (page: Page): Promise<Kept[]> =>
           const all = db.transaction('stops').objectStore('stops').getAll();
           all.onsuccess = () => {
             db.close();
-            resolve((all.result as Kept[]).sort((a, b) => a.visits[a.visits.length - 1].start - b.visits[b.visits.length - 1].start));
+            resolve(all.result as Kept[]);
           };
           all.onerror = () => reject(all.error);
         };
       }),
   );
 
-const newest = async (page: Page) => (await stops(page)).at(-1);
+/** The stop of that way in, not the one visited last: see `stops`. */
+const stopBy = async (page: Page, means: string) => (await stops(page)).find((s) => s.means === means);
 const entry = (page: Page) => page.evaluate(() => window.history.state as { historyStop?: string; sheet?: number } | null);
 
 test('a cross-reference and a Go to a verse of the chapter on screen are kept as stops', async ({ page }) => {
@@ -77,8 +77,8 @@ test('a cross-reference and a Go to a verse of the chapter on screen are kept as
   await chip.click();
   await page.locator('[data-reference-card]').getByRole('button', { name: 'Open', exact: true }).click();
   await expect(page).toHaveURL(/b=heb&c=11/);
-  await expect.poll(async () => (await newest(page))?.place).toEqual({ book: 'heb', chapter: 11, verse: 3 });
-  expect(await newest(page)).toMatchObject({ means: 'reference', from: { book: 'jhn', chapter: 1, verse: 10 } });
+  await expect.poll(async () => (await stopBy(page, 'reference'))?.place).toEqual({ book: 'heb', chapter: 11, verse: 3 });
+  expect(await stopBy(page, 'reference')).toMatchObject({ from: { book: 'jhn', chapter: 1, verse: 10 } });
 
   // Go to a verse of the chapter on screen: no address changes, and the picker's sheet steps back afterwards
   await page.getByRole('heading', { level: 1 }).getByRole('button').click();
@@ -87,9 +87,8 @@ test('a cross-reference and a Go to a verse of the chapter on screen are kept as
   await picker.getByRole('button', { name: 'Go to Hebrews 11:20' }).click();
   await expect(picker).toHaveCount(0);
   await expect.poll(async () => (await entry(page))?.sheet ?? 0).toBe(0);
-  await expect.poll(async () => (await newest(page))?.place).toEqual({ book: 'heb', chapter: 11, verse: 20 });
-  const go = (await newest(page))!;
-  expect(go.means).toBe('go-to');
+  await expect.poll(async () => (await stopBy(page, 'go-to'))?.place).toEqual({ book: 'heb', chapter: 11, verse: 20 });
+  const go = (await stopBy(page, 'go-to'))!;
   // 'here' stays on it once the sheet has gone: its entry carries it
   await expect.poll(async () => (await entry(page))?.historyStop).toBe(go.id);
   await shot(page, 'history');
