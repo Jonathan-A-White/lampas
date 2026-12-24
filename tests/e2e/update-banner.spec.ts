@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { test, expect, type Request } from '@playwright/test';
 import { afterFrames } from '../support/settled';
+import { documentLoads } from './document-loads';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
 
@@ -36,8 +37,7 @@ test('a newer build waits, the banner shows, one tap loads it and the page reloa
   const chainAsked = (request: Request) => /whatsonchain\.com/.test(request.url()) && (lastChainAsk = performance.now());
   page.on('request', chainAsked);
   page.on('requestfailed', chainAsked);
-  const navigations: string[] = [];
-  page.on('framenavigated', (frame) => frame.parentFrame() === null && navigations.push(frame.url()));
+  const loads = documentLoads(page);
 
   await openUnlocked(page);
   await page.goto('/');
@@ -61,15 +61,17 @@ test('a newer build waits, the banner shows, one tap loads it and the page reloa
   // A tap while the gate's lookups are still going can hang the worker's take-over, so wait for them to end
   // (their retries come about 0.7 s apart at most).
   await expect.poll(() => performance.now() - lastChainAsk, { timeout: 20_000 }).toBeGreaterThan(1500);
-  const before = navigations.length;
+  const before = loads.length;
   await banner.click();
-  await expect.poll(() => navigations.length, { timeout: 20_000 }).toBeGreaterThan(before);
+  await expect.poll(() => loads.length, { timeout: 20_000 }).toBeGreaterThan(before);
   await expect(page.getByRole('button', { name: 'Update ready, tap to reload' })).toHaveCount(0);
   // The page reloaded once, and the worker in control now is the new one: wait for the reloaded page to be up and under its worker, then look at the count.
   await expect(page.locator('[data-verse="1"]')).toBeVisible();
   await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
+  // History writes the stop's id into the address's entry after a reload, when it is good and ready (src/history/recorder.ts): a change of no page. Made here too, so it is always one the count must not see.
+  await page.evaluate(() => window.history.replaceState(window.history.state, '', window.location.href));
   await afterFrames(page);
-  expect(navigations.length).toBe(before + 1);
+  expect(loads.length).toBe(before + 1);
   const scripts = await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.scriptURL);
   expect(scripts).toContain('/sw.js');
 });
@@ -86,8 +88,7 @@ test('a newer build with nothing to show gets no banner, and takes over by itsel
   const chainAsked = (request: Request) => /whatsonchain\.com/.test(request.url()) && (lastChainAsk = performance.now());
   page.on('request', chainAsked);
   page.on('requestfailed', chainAsked);
-  const navigations: string[] = [];
-  page.on('framenavigated', (frame) => frame.parentFrame() === null && navigations.push(frame.url()));
+  const loads = documentLoads(page);
   // The app judges a waiting build by reading the changelog fresh (pwa-kit's hasNewsSince): the read after the newer build is up is the judging.
   let changelogReads = 0;
   page.on('response', (response) => response.url().endsWith('/changelog.json') && (changelogReads += 1));
@@ -111,7 +112,7 @@ test('a newer build with nothing to show gets no banner, and takes over by itsel
   await afterFrames(page); // the judge's answer is drawn by the frames after the read
   await expect(page.getByRole('button', { name: 'Update ready, tap to reload' })).toHaveCount(0);
   await expect.poll(() => performance.now() - lastChainAsk, { timeout: 20_000 }).toBeGreaterThan(1500);
-  const before = navigations.length;
+  const before = loads.length;
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.waiting !== null)).toBe(true);
 
   // The app goes to the background: the build takes over and the page reloads, out of his sight.
@@ -119,6 +120,6 @@ test('a newer build with nothing to show gets no banner, and takes over by itsel
     Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
     document.dispatchEvent(new Event('visibilitychange'));
   });
-  await expect.poll(() => navigations.length, { timeout: 20_000 }).toBeGreaterThan(before);
+  await expect.poll(() => loads.length, { timeout: 20_000 }).toBeGreaterThan(before);
   await expect(page.getByRole('button', { name: 'Update ready, tap to reload' })).toHaveCount(0);
 });
