@@ -86,24 +86,28 @@ export interface TapTwiceOptions {
    * on screen, or look at what stands under the second tap. When it gives a point, the second tap goes there instead of the same spot (what the first
    * tap brought up drew the control a thumb's second tap hit somewhere else at this size). */
   between?: () => Promise<void | Point>;
+  /** Leaves the page's clock paused after the second tap, so the spec can look at what lasts only so long on it (a word playing) however late it looks. */
+  keepPaused?: boolean;
 }
 
 /** Taps the middle of `target` twice, `gapMs` apart on the page's clock (not the host's), as a thumb's double tap. */
-export async function tapTwice(page: Page, target: Locator | PressAt, gapMs: number, { touch = false, lagMs = 0, between }: TapTwiceOptions = {}): Promise<void> {
+export async function tapTwice(page: Page, target: Locator | PressAt, gapMs: number, { touch = false, lagMs = 0, between, keepPaused = false }: TapTwiceOptions = {}): Promise<void> {
   const box = 'boundingBox' in target ? await target.boundingBox() : target;
   if (!box) throw new Error('the tap target is not on the page');
   const x = box.x + (box.width ?? 0) / 2;
   const y = box.y + (box.height ?? 0) / 2;
   const tap = ([at, to]: Point) => (touch ? page.touchscreen.tap(at, to) : page.mouse.click(at, to));
   await pauseNow(page);
+  let tapped = false;
   try {
     await tap([x, y]);
     await page.clock.runFor(gapMs);
     const second = (between && (await between())) || ([x, y] as const);
     if (lagMs) await page.waitForTimeout(lagMs); // a real-time hold: the host's lateness, not the page's
     await tap(second);
+    tapped = true;
   } finally {
-    await page.clock.resume();
+    if (!tapped || !keepPaused) await page.clock.resume();
   }
 }
 
