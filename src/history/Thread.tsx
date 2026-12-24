@@ -7,7 +7,7 @@
 //
 // On opening it goes to 'You are here' and draws itself in down to it, once; a new `key` opens it again (another day). With less motion asked for, it is still.
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { Stop } from './journey';
+import type { Stop, Visit } from './journey';
 import { CHIP_GAP, CHIP_PAD, layoutThread, PULL, stayed, titleOfVisits, TYPE, type Line, type Measure, type Row, type Stay, type ThreadOptions } from './threadLayout';
 
 /** A place as the thread names it. */
@@ -28,6 +28,14 @@ export interface ThreadProps<P extends ThreadPlace> {
   placeName: (place: ThreadPlace) => string;
   /** a tap on a stop, on its verse or on the link that led to it */
   onOpen: (stop: Stop<P>) => void;
+  /** the talk he had on these visits' passage, if any: its row then carries a mark (src/history/talkMarks.ts) */
+  talkOf?: (visits: readonly Visit<P>[]) => string | undefined;
+  /** a tap on that mark */
+  onTalk?: (ref: string) => void;
+  /** what the mark calls a talk */
+  talkName?: (ref: string) => string;
+  /** the floating ? stands on the left: the mark keeps out from under it */
+  doorLeft?: boolean;
   /** an IANA zone, where it is not the phone's own */
   zone?: string;
   /** the clock's small piece: the rows it keeps to (src/history/threadLayout.ts), and what stands where the time does */
@@ -99,7 +107,7 @@ const pathOf = (line: Line): string => `M${line.from.x} ${line.from.y}${curve(li
 
 const rem = (size: number): string => `${size}rem`;
 
-export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, zone, small }: ThreadProps<P>) {
+export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, talkOf, onTalk, talkName = String, doorLeft, zone, small }: ThreadProps<P>) {
   const box = useRef<HTMLDivElement>(null);
   const picture = useRef<SVGSVGElement>(null);
   const bayFill = useId();
@@ -126,9 +134,9 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   const cal = useMemo(() => calendar(stops, from, to, zone), [stops, from, to, zone]);
   const thread = useMemo(() => {
     if (!frame) return undefined;
-    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOfVisits(stop.place, visits, placeName), heading: stop.heading, time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}` });
-    return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, ...(small ? { small } : { section: cal.section }) });
-  }, [frame, stops, here, from, to, placeName, cal, small]);
+    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOfVisits(stop.place, visits, placeName), heading: stop.heading, time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}`, talk: talkOf?.(visits) });
+    return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, doorLeft, ...(small ? { small } : { section: cal.section }) });
+  }, [frame, stops, here, from, to, placeName, cal, small, talkOf, doorLeft]);
 
   const opened = thread !== undefined;
   useEffect(() => {
@@ -202,14 +210,14 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
         )}
       </svg>
       {/* the small piece has no headings: one list of its rows */}
-      {small ? <ol>{thread.rows.map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} />)}</ol> : null}
+      {small ? <ol>{thread.rows.map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} talkName={talkName} />)}</ol> : null}
       {thread.headings.map((heading, n) => (
         <div key={heading.row}>
           <h2 className="absolute whitespace-nowrap text-muted" style={{ left: heading.box.x, top: heading.box.y, fontSize: rem(TYPE.time), lineHeight: rem(TYPE.line) }}>
             {heading.lines.map((line, i) => <span key={i} className="block">{line}</span>)}
           </h2>
           <ol>
-            {thread.rows.slice(heading.row, thread.headings[n + 1]?.row).map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} />)}
+            {thread.rows.slice(heading.row, thread.headings[n + 1]?.row).map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} onTalk={onTalk} talkName={talkName} />)}
           </ol>
         </div>
       ))}
@@ -220,8 +228,8 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
 /** One time on a stop: its button, from the curve that leads to it down to the next one's, and its words. `data-mark` keeps High contrast's ring off it (src/index.css): the picture draws each
  *  stop itself, and rings would box the thread into a table. The clock is drawn over the button and is no part of it, for the button's name says the time in full, and what a button shows has to be
  *  in its name as it stands, for a voice that calls it by what it shows (the space that ends each line, which draws nothing, keeps two lines' words apart there). */
-function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (stop: Stop<P>) => void }) {
-  const { stop, box, text, title, heading, time, timeBeside, chipAbove, peek, here, tone } = row;
+function Place<P>({ row, name, onOpen, onTalk, talkName }: { row: Row<P>; name: string; onOpen: (stop: Stop<P>) => void; onTalk?: (ref: string) => void; talkName: (ref: string) => string }) {
+  const { stop, box, text, title, heading, time, timeBeside, chipAbove, peek, here, tone, talk, mark } = row;
   const strong = tone === 'on' && !peek;
   const line = peek ? TYPE.peekLine : TYPE.line;
   const lineHeight = rem(line);
@@ -248,6 +256,18 @@ function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (s
       >
         {time}
       </span>}
+      {/* over the stop's button, in room under its words */}
+      {talk === undefined || !mark ? null : (
+        <button
+          type="button" data-talk={talk} data-words={text.y} aria-label={`Open your talk: ${talkName(talk)}`} onClick={() => onTalk?.(talk)}
+          className="absolute flex items-center justify-center rounded-full text-accent active:bg-accent/10" style={{ left: mark.x, top: mark.y, width: mark.w, height: mark.h }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 4.5h16v12h-9.5L5.5 20.5v-4H4z" />
+            <path d="M8 9h8M8 12.5h5" />
+          </svg>
+        </button>
+      )}
     </li>
   );
 }

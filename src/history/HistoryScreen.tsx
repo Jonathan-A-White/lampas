@@ -1,13 +1,18 @@
 // src/history/HistoryScreen.tsx — History (#/history, mw-fi2wq9i.5, a row of Tools; the design is the vault's plans/lampas-history-2026-12-23/design.md): Places and Talks at the top, and Places opens on
 // the journey, the thread of where he has been (src/history/Thread.tsx), at 'You are here'. He looks at a day, a week, a month, all of it, or any day; the address keeps which (src/nav/route.ts historyOf),
-// so Back from a place he opened finds the same days. The stops are those kept and this tab's own (useStops.ts); a tap opens one (live.ts openStop). Talks is the Conversations screen.
+// so Back from a place he opened finds the same days. The stops are those kept and this tab's own (useStops.ts); a tap opens one (live.ts openStop). A time he talked with the tutor about its passage
+// carries a mark that opens that talk (talkMarks.ts).
+// Talks (mw-fi2wq9i.9, Talks.tsx) is every conversation kept, at the address #/conversations. The two share one history entry, as the views do, and a side once shown stays drawn, unseen, while the other
+// is up: each keeps its search and its scroll.
 // Places has three views, chosen at the foot: the Journey (the thread), the List with its search (PlacesList.tsx, mw-fi2wq9i.8) and the Shelf (ShelfView.tsx, mw-fi2wq9i.7), which the address keeps too.
-import { useCallback, useMemo, useRef } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { HistoryStop } from '../data/db';
-import { historyOf, historyViewOf, navigate, routeOf, showHistory, useAddress, type HistoryView } from '../nav/route';
+import { backTo, historyOf, historyViewOf, navigate, replaceHash, routeOf, showHistory, useAddress, type HistoryView } from '../nav/route';
 import { previousAddress } from '../nav/lastRoute';
 import { HeaderButton, ScreenHeader } from '../ScreenHeader';
 import { bookOf } from '../data/books';
+import { listTurnTimes } from '../data/repositories';
 import { verseNumbersSetting } from '../settings/definitions/verseNumbers';
 import { useSetting } from '../settings/store';
 import { ToolBack } from '../ToolBack';
@@ -15,6 +20,8 @@ import { useReportScreen } from '../tutor/screenContext';
 import { openStop } from './live';
 import { PlacesList } from './PlacesList';
 import { ShelfView } from './ShelfView';
+import { talkMarks } from './talkMarks';
+import { OpenConversation, Talks } from './Talks';
 import { Thread, type ThreadPlace } from './Thread';
 import { placeName } from './useJourney';
 import { useStops, useToday } from './useStops';
@@ -43,15 +50,15 @@ function nothingIn(shown: Shown, today: string): string {
 
 const tab = (on: boolean): string => `min-h-12 min-w-12 border-b-2 px-2 text-base ${on ? 'border-accent font-bold text-fg' : 'border-transparent text-muted active:bg-line'}`;
 
-/** Places | Talks. */
-function Views() {
-  const view = 'min-h-12 min-w-12 flex-1 px-2 text-lg font-medium';
+/** Places | Talks. Choosing one changes the entry he is on, so one Back leaves History from either. */
+function Views({ talks, places }: { talks: boolean; places: string }) {
+  const view = (on: boolean): string => `min-h-12 min-w-12 flex-1 px-2 text-lg font-medium ${on ? 'bg-accent text-accent-fg' : 'text-fg active:bg-line'}`;
   return (
     <nav aria-label="History" className="mx-4 mt-3 flex shrink-0 overflow-hidden rounded-xl border border-line">
-      <button type="button" aria-current="page" className={`${view} bg-accent text-accent-fg`}>
+      <button type="button" aria-current={talks ? undefined : 'page'} onClick={() => talks && replaceHash(places)} className={view(!talks)}>
         Places
       </button>
-      <button type="button" onClick={() => navigate('conversations')} className={`${view} text-fg active:bg-line`}>
+      <button type="button" aria-current={talks ? 'page' : undefined} onClick={() => talks || navigate('conversations', { replace: true })} className={view(talks)}>
         Talks
       </button>
     </nav>
@@ -108,15 +115,18 @@ function Nothing({ shown, today, earlier, never }: { shown: Shown; today: string
   );
 }
 
-function Places({ shown, midnight, today }: { shown: Shown; midnight: number; today: string }) {
+function Places({ shown, midnight, today, onTalk }: { shown: Shown; midnight: number; today: string; onTalk: (ref: string) => void }) {
   const { from, to } = useMemo(() => spanOf(shown, midnight), [shown, midnight]);
   const read = useStops(from);
   const stops = useMemo(() => read && stopsIn(read.stops, shown, midnight), [read, shown, midnight]);
   const numbering = useSetting(verseNumbersSetting);
   const nameOf = useCallback((place: ThreadPlace) => placeName(place, numbering), [numbering]);
-  if (!read || !stops) return null;
+  // read before the thread is drawn, so no mark moves it afterwards
+  const turns = useLiveQuery(() => listTurnTimes().catch(() => []), []);
+  const talkOf = useMemo(() => turns && talkMarks(turns), [turns]);
+  if (!read || !stops || !talkOf) return null;
   if (stops.length === 0) return <Nothing shown={shown} today={today} earlier={read.earlier} never={read.stops.length === 0 && !read.earlier} />;
-  return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} />;
+  return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} talkOf={talkOf} onTalk={onTalk} />;
 }
 
 /** Journey | List | Shelf, the three views of Places, at the foot. */
@@ -146,9 +156,16 @@ function stepUp(shown: Shown, to: HistoryView): void {
   else showHistory(shown, to);
 }
 
+/** Back to where History was opened from: Settings (its Conversations row), Tools, else the Reader. */
+function Leave() {
+  const behind = previousAddress();
+  if (behind !== null && routeOf(behind) === 'settings') return <HeaderButton onClick={() => backTo('settings')}>‹ Settings</HeaderButton>;
+  return <ToolBack fallback="home" label="‹ Reader" />;
+}
+
 /** The header's back button: in a book or a chapter of the Shelf, the step up; else back to where History was opened from. */
 function Up({ view, shown }: { view: HistoryView; shown: Shown }) {
-  if (view.book === undefined) return <ToolBack fallback="home" label="‹ Reader" />;
+  if (view.book === undefined) return <Leave />;
   const to = view.chapter === undefined ? { shelf: true } : { shelf: true, book: view.book };
   return <HeaderButton onClick={() => stepUp(shown, to)}>‹ {view.chapter === undefined ? 'Shelf' : (bookOf(view.book)?.name ?? view.book)}</HeaderButton>;
 }
@@ -161,47 +178,80 @@ function ShelfPlaces({ shown, view, midnight }: { shown: Shown; view: HistoryVie
   return <ShelfView shown={shown} view={view} from={from} to={to} stops={read.stops} />;
 }
 
-export function HistoryScreen() {
-  const address = useAddress();
-  const midnight = useToday();
-  const today = dateOf(midnight);
-  const key = JSON.stringify(historyOf(address));
-  const shown = useMemo(() => JSON.parse(key) as Shown, [key]);
-  const view = historyViewOf(address);
-  const day = typeof shown === 'object' ? shown.on : undefined;
-  // what he looks at, and nothing of where he has been: the tutor may see that only by its own switch (mw-fi2wq9i.11)
+/** What the tutor is told of Places: what he looks at, and nothing of where he has been, which it may see only by its own switch (mw-fi2wq9i.11). On Talks the screen is Conversations, as it was. */
+function PlacesReport({ shown, view, today }: { shown: Shown; view: HistoryView; today: string }) {
   useReportScreen({ name: 'History', facts: [
     // the List is of every day: its search takes the time
-    { label: 'Days shown', value: view.list ? 'All' : day === undefined ? RANGES.find(([value]) => value === shown)![1] : dayName(day, today, 'long') },
+    { label: 'Days shown', value: view.list ? 'All' : typeof shown === 'object' ? dayName(shown.on, today, 'long') : RANGES.find(([value]) => value === shown)![1] },
     { label: 'View', value: view.shelf ? 'Shelf' : view.list ? 'List' : 'Journey' },
   ] });
+  return null;
+}
+
+/** One side of History, the whole of the room under Places | Talks; unseen, it keeps its size, so its scroll. */
+function Side({ on, children }: { on: boolean; children: ReactNode }) {
+  return (
+    <div className="absolute inset-0 flex flex-col" style={on ? undefined : { visibility: 'hidden' }}>
+      {children}
+    </div>
+  );
+}
+
+export function HistoryScreen() {
+  const address = useAddress();
+  const talks = routeOf(address) === 'conversations';
+  // the address Places last had: the days and the view it goes on showing while Talks is up
+  const [places, setPlaces] = useState(talks ? '#/history' : address);
+  if (!talks && places !== address) setPlaces(address);
+  const [seen, setSeen] = useState({ places: !talks, talks });
+  if (talks ? !seen.talks : !seen.places) setSeen({ places: true, talks: true });
+  const [talk, setTalk] = useState<string | null>(null);
+  const midnight = useToday();
+  const today = dateOf(midnight);
+  const key = JSON.stringify(historyOf(places));
+  const shown = useMemo(() => JSON.parse(key) as Shown, [key]);
+  const view = historyViewOf(places);
+  const day = typeof shown === 'object' ? shown.on : undefined;
   return (
     <>
-      <ScreenHeader title="History" back={<Up view={view} shown={shown} />} />
-      <Views />
-      {view.list ? null : (
-        <div role="group" aria-label="Days shown" className="flex shrink-0 flex-wrap gap-x-1 border-b border-line px-3 pt-1">
-          {RANGES.map(([value, label]) => (
-            <button key={value} type="button" aria-pressed={shown === value} onClick={() => showHistory(value)} className={tab(shown === value)}>
-              {label}
-            </button>
-          ))}
-          <DayPicker day={day} today={today} />
-        </div>
-      )}
-      {view.list ? (
-        <PlacesList midnight={midnight} />
-      ) : view.shelf ? (
-        <ShelfPlaces shown={shown} view={view} midnight={midnight} />
-      ) : (
-        // a box of its own for each choice of days: it opens at 'You are here', or at the top where that is not among them, and draws itself in
-        <main key={key} className="screen min-h-0 flex-1">
-          <div className="pt-3">
-            <Places shown={shown} midnight={midnight} today={today} />
-          </div>
-        </main>
-      )}
-      <PlaceViews open={view} shown={shown} />
+      {talks ? null : <PlacesReport shown={shown} view={view} today={today} />}
+      <ScreenHeader title="History" back={talks ? <Leave /> : <Up view={view} shown={shown} />} />
+      <Views talks={talks} places={places} />
+      <div className="relative min-h-0 flex-1">
+        {seen.places ? (
+          <Side on={!talks}>
+            {view.list ? null : (
+              <div role="group" aria-label="Days shown" className="flex shrink-0 flex-wrap gap-x-1 border-b border-line px-3 pt-1">
+                {RANGES.map(([value, label]) => (
+                  <button key={value} type="button" aria-pressed={shown === value} onClick={() => showHistory(value)} className={tab(shown === value)}>
+                    {label}
+                  </button>
+                ))}
+                <DayPicker day={day} today={today} />
+              </div>
+            )}
+            {view.list ? (
+              <PlacesList midnight={midnight} />
+            ) : view.shelf ? (
+              <ShelfPlaces shown={shown} view={view} midnight={midnight} />
+            ) : (
+              // a box of its own for each choice of days: it opens at 'You are here', or at the top where that is not among them, and draws itself in
+              <main key={key} className="screen min-h-0 flex-1">
+                <div className="pt-3">
+                  <Places shown={shown} midnight={midnight} today={today} onTalk={setTalk} />
+                </div>
+              </main>
+            )}
+            <PlaceViews open={view} shown={shown} />
+          </Side>
+        ) : null}
+        {seen.talks ? (
+          <Side on={talks}>
+            <Talks />
+          </Side>
+        ) : null}
+      </div>
+      {talk ? <OpenConversation open={talk} onClose={() => setTalk(null)} /> : null}
     </>
   );
 }

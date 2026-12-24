@@ -210,3 +210,52 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     When he presses Shift and Enter on the arrow "Forward to John 1"
     Then here is verse 14 of Genesis 1, the end of the branch
     And History holds 3 stops
+
+  Scenario: Talks beside Places lists his past talks, and a tap opens one
+    Given Lampas is opened on Romans 8
+    And he asked the tutor about John 1 last week
+    When he opens History from Tools
+    And he chooses Talks at the top of History
+    Then Talks lists the talk on John 1
+    When he taps that talk in Talks
+    Then the talk on John 1 is open with what he asked
+
+  Scenario: A stop where he talked carries a mark that opens the talk, and a stop where he did not carries none
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    And he asks the tutor about John 1 while he is there
+    When he opens History from Tools
+    Then the thread marks John 1 as talked about, and Genesis 1 not
+    When he taps the mark on the thread
+    Then the talk on John 1 is open with what he asked
+
+  Scenario: Places and Talks each keep their search when he switches between them
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And a talk link takes him to John 1
+    And he asked the tutor about John 1 last week
+    When he opens History from Tools
+    And he chooses the List at the foot
+    And he types "genesis" in the search of the List
+    And he chooses Talks at the top of History
+    And he types "beginning" in the search of Talks
+    And he chooses Places at the top of History
+    Then the search of the List still says "genesis"
+    And the List shows Genesis 1 alone
+    When he chooses Talks at the top of History
+    Then the search of Talks still says "beginning"
+
+  Scenario: The address of Conversations opens History on Talks
+    Given Lampas is opened on Romans 8
+    And he asked the tutor about John 1 last week
+    When he follows the address of Conversations
+    Then History shows Talks with the talk on John 1
+
+  Scenario: The Conversations row in Settings opens History on Talks, and its back button returns to Settings
+    Given Lampas is opened on Romans 8
+    And he asked the tutor about John 1 last week
+    When he taps Conversations in Settings
+    Then History shows Talks with the talk on John 1
+    When he taps the back button to Settings
+    Then Settings is shown again

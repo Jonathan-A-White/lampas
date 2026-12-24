@@ -8,6 +8,7 @@ import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
 import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { db, type HistoryStop } from '../../src/data/db';
+import { addTurn } from '../../src/data/repositories';
 import { keepStops, listStops } from '../../src/data/repositories/stops';
 import { clearBus } from '../../src/events/bus';
 import { resume } from '../../src/history/journey';
@@ -226,6 +227,24 @@ const listNames = (): string[] => Array.from(document.querySelectorAll('[data-pl
 const lists = (...want: string[]) => waitFor(() => expect(listNames()).toEqual(want));
 const choosesList = async (): Promise<void> => user.click(within(screen.getByRole('navigation', { name: 'Places view' })).getByRole('button', { name: 'List' }));
 const typesInList = async (_: unknown, text: string): Promise<void> => user.type(await screen.findByRole('searchbox', { name: 'Search places' }), text);
+
+/** Talks beside Places (mw-fi2wq9i.9). */
+const askedOn = (when: number) => addTurn('jhn.1', 'What was in the beginning?', 'The Word was there already.', [], when);
+const choosesView = (name: 'Places' | 'Talks') => async (): Promise<void> => user.click(within(await screen.findByRole('navigation', { name: 'History' })).getByRole('button', { name }));
+const talksSearch = () => screen.findByRole('searchbox', { name: 'Search conversations' });
+const talkRows = (): string[] => Array.from(document.querySelectorAll('[data-recent-talk]')).map((row) => row.getAttribute('data-recent-talk')!);
+const listsTheTalk = () => waitFor(() => expect(talkRows()).toEqual(['jhn.1']));
+const showsTalks = async (): Promise<void> => {
+  await screen.findByRole('heading', { level: 1, name: 'History' });
+  const views = within(screen.getByRole('navigation', { name: 'History' }));
+  expect(views.getByRole('button', { name: 'Talks' })).toHaveAttribute('aria-current', 'page');
+  await listsTheTalk();
+};
+const talkIsOpen = async (): Promise<void> => {
+  const sheet = await screen.findByRole('dialog', { name: 'Talk about John 1' });
+  expect(await within(sheet).findByText('What was in the beginning?')).toBeVisible();
+};
+const marks = (): string[] => Array.from(document.querySelectorAll('[data-talk]')).map((b) => b.getAttribute('aria-label')!);
 
 const feature = await loadFeature('features/history.feature');
 
@@ -604,5 +623,81 @@ describeFeature(feature, ({ Scenario }) => {
     When('he presses Shift and Enter on the arrow "Forward to John 1"', (ctx) => pressesShiftEnter(ctx, 'Forward to John 1'));
     Then('here is verse 14 of Genesis 1, the end of the branch', endIsVerse14);
     And('History holds 3 stops', () => holds(3));
+  });
+
+  Scenario('Talks beside Places lists his past talks, and a tap opens one', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he asked the tutor about John 1 last week', () => askedOn(Date.now() - 7 * 86_400_000));
+    When('he opens History from Tools', openHistory);
+    And('he chooses Talks at the top of History', choosesView('Talks'));
+    Then('Talks lists the talk on John 1', listsTheTalk);
+    When('he taps that talk in Talks', async () => user.click(document.querySelector<HTMLElement>('[data-recent-talk="jhn.1"]')!));
+    Then('the talk on John 1 is open with what he asked', talkIsOpen);
+  });
+
+  Scenario('A stop where he talked carries a mark that opens the talk, and a stop where he did not carries none', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    And('he asks the tutor about John 1 while he is there', async () => {
+      await holds(2);
+      skew += 5000;
+      await askedOn(Date.now());
+    });
+    When('he opens History from Tools', openHistory);
+    Then('the thread marks John 1 as talked about, and Genesis 1 not', async () => {
+      await waitFor(() => expect(threadNames()).toEqual(['Genesis 1', 'John 1']));
+      await waitFor(() => expect(marks()).toEqual(['Open your talk: John 1']));
+    });
+    When('he taps the mark on the thread', async () => user.click(screen.getByRole('button', { name: 'Open your talk: John 1' })));
+    Then('the talk on John 1 is open with what he asked', talkIsOpen);
+  });
+
+  Scenario('Places and Talks each keep their search when he switches between them', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', talkLink);
+    And('he asked the tutor about John 1 last week', () => askedOn(Date.now() - 7 * 86_400_000));
+    When('he opens History from Tools', openHistory);
+    And('he chooses the List at the foot', choosesList);
+    And('he types {string} in the search of the List', typesInList);
+    And('he chooses Talks at the top of History', choosesView('Talks'));
+    And('he types {string} in the search of Talks', async (_, text: string) => user.type(await talksSearch(), text));
+    And('he chooses Places at the top of History', choosesView('Places'));
+    Then('the search of the List still says {string}', async (_, text: string) => {
+      await waitFor(() => expect(searchBox()).toHaveValue(text));
+    });
+    And('the List shows Genesis 1 alone', () => lists('Genesis 1'));
+    When('he chooses Talks at the top of History', choosesView('Talks'));
+    Then('the search of Talks still says {string}', async (_, text: string) => {
+      expect(await talksSearch()).toHaveValue(text);
+      await listsTheTalk();
+    });
+  });
+
+  Scenario('The address of Conversations opens History on Talks', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he asked the tutor about John 1 last week', () => askedOn(Date.now() - 7 * 86_400_000));
+    When('he follows the address of Conversations', () => {
+      act(() => navigate('conversations'));
+    });
+    Then('History shows Talks with the talk on John 1', showsTalks);
+  });
+
+  Scenario('The Conversations row in Settings opens History on Talks, and its back button returns to Settings', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he asked the tutor about John 1 last week', () => askedOn(Date.now() - 7 * 86_400_000));
+    When('he taps Conversations in Settings', async () => {
+      act(() => {
+        window.history.pushState(null, '', '/#/settings?group=account');
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      });
+      await user.click(await screen.findByRole('button', { name: /^Conversations/ }));
+    });
+    Then('History shows Talks with the talk on John 1', showsTalks);
+    When('he taps the back button to Settings', async () => user.click(screen.getByRole('button', { name: '‹ Settings' })));
+    Then('Settings is shown again', async () => {
+      await waitFor(() => expect(window.location.hash).toBe('#/settings?group=account'));
+    });
   });
 });

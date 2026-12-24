@@ -250,6 +250,9 @@ const conversationsOf = (summaries: TalkSummary<BibleTurnFields>[]): Conversatio
 /** How many question-and-answer rows are kept in all: a screen that lists the conversations reads its list again when this changes. */
 export const countTurns = (): Promise<number> => db.talks.count();
 
+/** Every kept turn as its conversation's key and when it came, read from the index alone (History's marks, src/history/talkMarks.ts). */
+export const listTurnTimes = async (): Promise<[string, number][]> => (await db.talks.orderBy('[ref+when]').keys()) as unknown as [string, number][];
+
 /** A conversation the search found, with the line of its newest matching turn that holds the first word searched for. */
 export interface ConversationHit extends Conversation {
   line: string;

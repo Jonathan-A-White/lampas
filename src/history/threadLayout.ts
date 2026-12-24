@@ -74,6 +74,9 @@ export interface Row<P> extends Stay<P> {
   title: string[];
   heading: string[];
   time: string;
+  /** the talk he had on this time's passage (src/history/talkMarks.ts), and where its mark is: 44 px under the words, clear of the floating ? */
+  talk?: string;
+  mark?: Box;
   /** the time stands at the right of the title's line, else on a line of its own under the heading */
   timeBeside: boolean;
   /** the small piece's row he is on: 'You are here' stands at the right, where another row has its time, and no time is drawn. `chipAbove` lines of the words stand above it: none when it shares the title's line, more where the title leaves it no room there. */
@@ -129,7 +132,9 @@ export interface ThreadOptions<P> {
   /** the size of the type, px (the page's root size); what is not type keeps its size */
   em?: number;
   measure?: Measure;
-  words: (stay: Stay<P>) => { title: string; heading?: string; time: string };
+  /** the floating ? stands on the left (Settings > Hand), else on the right: a talk's mark keeps out from under it */
+  doorLeft?: boolean;
+  words: (stay: Stay<P>) => { title: string; heading?: string; time: string; talk?: string };
   /** the heading a moment falls under ('Morning', a date): a new one is drawn where it changes */
   section?: (at: number) => string;
   /** the small piece: at most `rows` rows about 'You are here', and the last row of each stop of `keep` wherever it is */
@@ -156,6 +161,9 @@ const PILL = 15;
 const CURVE = 40;
 const STRAIGHT = 28;
 const TOUCH = 44;
+/** What the floating ? takes of its side, in ems (src/tutor/doorRoom.ts), and how far into its button the talk's icon stands. */
+const DOOR = 4.5;
+const ICON_IN = 10;
 /** The least height of the pill he is on, which the mark of 'You are here' stands on. */
 const HERE_HIGH = 42;
 /** Under a row's words, before the next row's button. */
@@ -390,7 +398,7 @@ export function layoutThread<P>(stops: Iterable<Stop<P>>, options: ThreadOptions
     const bends = joint.turned || (joint.link !== undefined && laneOf.get(stays[joint.link].stop.id) !== lane);
     const gap = bends ? CURVE : joined !== undefined || (i > 0 && !headed) ? STRAIGHT : 12;
 
-    const { title, heading, time } = words(stay);
+    const { title, heading, time, talk } = words(stay);
     const x = Math.max(xOf(lane) + (isHere ? 26 : 20), xOf(past[i]) + 14);
     const room = width - RIGHT - x;
     const titleWide = sized(peek ? TYPE.peek : TYPE.title, !peek && tone === 'on');
@@ -423,9 +431,13 @@ export function layoutThread<P>(stops: Iterable<Stop<P>>, options: ThreadOptions
     const high = small ? Math.max(SMALL_ROW, textHigh + 2 * UNDER) : 0;
     const top = small ? y + (high - textHigh) / 2 : y + gap;
     const pillTop = small ? y + SMALL_PILL_TOP : top + (peek ? (lineHigh - w) / 2 : 0.22 * em);
-    const full = small ? high : Math.max(TOUCH, gap + textHigh + UNDER, pillTop + h + 2 - y);
+    const full = small ? high : Math.max(TOUCH, gap + textHigh + UNDER + (talk === undefined ? 0 : TOUCH), pillTop + h + 2 - y);
     const siblings = parentOf.has(stop.id) ? children.get(parentOf.get(stop.id)!)! : [];
+    // the mark stands under the words, its icon at their left edge, moved aside where the floating ? would stand over it
+    const door = DOOR * em;
+    const mark = talk === undefined ? undefined : { x: Math.min(Math.max(x - ICON_IN, options.doorLeft ? door : 0), width - TOUCH - (options.doorLeft ? 0 : door)), y: top + textHigh, w: TOUCH, h: TOUCH };
     rows.push({
+      ...(mark && { talk, mark }),
       ...stay, key: `${stop.id}@${start}`, here: isHere, back: joint.again !== undefined, tone, lane, from: parentOf.get(stop.id),
       ...(siblings.length > 1 && { branch: { n: siblings.indexOf(stop.id) + 1, of: siblings.length } }),
       box: { x: 0, y, w: width, h: full }, pill: { x: xOf(lane) - w / 2, y: pillTop, w, h }, text: { x, y: top, w: room, h: textHigh },

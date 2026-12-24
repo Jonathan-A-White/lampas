@@ -95,6 +95,34 @@ describe('threadLayout: the walk of the design', () => {
   });
 });
 
+describe('threadLayout: the mark of a talk (mw-fi2wq9i.9)', () => {
+  const day = aFullDay();
+  const talked: ThreadOptions<SamplePlace>['words'] = (row) => ({ ...words(row), talk: `${row.stop.place.book}.${row.stop.place.chapter}` });
+
+  it.each([
+    [360, 16, false], [360, 16, true], [320, 16, false], [320, 16, true], [360, 32, false], [412, 16, true],
+  ])('at %i px, %f px type, the ? on the left %s: 44 px, under the words, in its own row and never where the floating ? stands', (width, em, doorLeft) => {
+    const t = lay(day, { width, em, doorLeft, words: talked });
+    const door = 4.5 * em;
+    expectClear(t, width);
+    for (const { talk, mark, text, box } of t.rows) {
+      expect(talk).toBeDefined();
+      expect([mark!.w, mark!.h]).toEqual([44, 44]);
+      expect(mark!.y).toBeGreaterThanOrEqual(text.y + text.h - 0.01);
+      expect(mark!.y + mark!.h).toBeLessThanOrEqual(box.y + box.h);
+      expect(mark!.x).toBeGreaterThanOrEqual(doorLeft ? door : 0);
+      expect(mark!.x + mark!.w).toBeLessThanOrEqual(doorLeft ? width : width - door);
+      expect(t.lines.filter((line) => hit({ x: line.from.x - 1, y: line.from.y, w: 2, h: line.bend - line.from.y }, mark!))).toEqual([]);
+    }
+  });
+
+  it('draws none, and takes no room, where there was no talk', () => {
+    const t = lay(theWalk(), { words: (row) => ({ ...words(row), talk: row.stop.id === 'jhn 1:1' ? 'jhn.1' : undefined }) });
+    expect(t.rows.filter((r) => r.mark).map((r) => r.stop.id)).toEqual(['jhn 1:1']);
+    expect(rowOf(t, 'gen 1:1').box.h).toBe(rowOf(lay(theWalk()), 'gen 1:1').box.h);
+  });
+});
+
 describe('threadLayout: room', () => {
   const day = aFullDay();
   const depth = (id: string): number => (day.stops.get(id)?.parent === undefined ? 1 : 1 + depth(day.stops.get(id)!.parent!));
