@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BUILD_PART_ENV, BUILD_PART_FILES } from '../tests/support/build-part';
-import { reach, relativeImports, type Ask, type Tree } from './tests/reach';
+import { importedBy, reach, relativeImports, type Ask, type Tree } from './tests/reach';
 
 export const SMOKE = 'scripts/tests/smoke.txt';
 export const FAILED_BEFORE = 'scripts/tests/failed-before.txt';
@@ -23,7 +23,8 @@ const byNameOnly = (path: string): boolean => path === 'CHANGELOG.md' || path ==
 /** The Septuagint's shared build hashes all of src/ and scripts/ to name its cache (BUILD_INPUTS); what it uses of them it imports, and that is followed. Without this every app change runs an hour of worker time. */
 const notARead = (module: string, named: string): boolean => module === 'tests/support/lxx-shared-ship.ts' && (named === 'src' || named === 'scripts');
 // vitest.config.ts's own alias
-const imports = relativeImports({ 'virtual:pwa-register': 'tests/support/pwa-register' });
+const ALIAS = { 'virtual:pwa-register': 'tests/support/pwa-register' };
+const imports = relativeImports(ALIAS);
 
 /** The files of a checked-in list: a path a line, `#` starts a comment. */
 export const readList = (text: string): string[] => text.split('\n').map((line) => line.replace(/#.*$/, '').trim()).filter(Boolean);
@@ -31,6 +32,17 @@ export const readList = (text: string): string[] => text.split('\n').map((line) 
 // ---- what every test stands on
 
 const STOOD_ON = [/^vitest\.config\.ts$/, /^vite\.config\.ts$/, /^tests\/setup\.ts$/, /^tests\/global-setup\.ts$/, /^tsconfig[^/]*\.json$/];
+
+/** What the set-up files import and does not bring the whole suite: only the app's build reads it, or a few tests stand on it (docs/test-reached.md says which). Anything else they import does. */
+const ONLY_SOME = new Set(['pwa-manifest.ts', 'pwa-precache.ts', 'build-version.ts', 'scripts/audio-index.mjs', 'tests/support/lxx-shared-ship.ts']);
+
+/** The set-up files and what runs inside every test or sets up every run: what they import, and the files the alias stands for. */
+function stoodOn(tree: Tree, changed: readonly string[], parsed: Ask['parsed']): Set<string> {
+  const known = new Set([...tree.files, ...changed]);
+  const aliased = Object.keys(ALIAS).map((name) => imports(name, 'vitest.config.ts', (path) => known.has(path))).filter((path) => path !== null);
+  const roots = [...[...known].filter((file) => STOOD_ON.some((s) => s.test(file))), ...aliased];
+  return importedBy({ tree, resolve: imports, roots, changed, stop: ONLY_SOME, parsed });
+}
 
 /** A file's text before the change and now; null where it is not there. */
 export interface Texts {
@@ -48,9 +60,9 @@ function dependenciesOf(text: string): Record<string, unknown> {
 }
 
 /** Why the whole suite must run, a line for each changed file every test stands on; none when the tests a change reaches are enough. */
-export function wholeSuiteReasons(changed: readonly string[], { before, after }: Texts): string[] {
+export function wholeSuiteReasons(changed: readonly string[], { before, after }: Texts, loaded: ReadonlySet<string> = new Set()): string[] {
   return changed.flatMap((file) => {
-    if (STOOD_ON.some((s) => s.test(file))) return [`${file}: every test stands on it`];
+    if (loaded.has(file) || STOOD_ON.some((s) => s.test(file))) return [`${file}: every test stands on it`];
     if (file !== 'package.json' && file !== 'package-lock.json') return [];
     const [was, now] = [before(file), after(file)];
     if (was === null || now === null) return [`${file}: no ${was === null ? `earlier ${file}` : `${file} now`} to compare with`];
@@ -90,7 +102,7 @@ export interface PickAsk {
 export function pick({ tree, changed, named, smoke, failedBefore, buildFiles, texts, parsed }: PickAsk): Pick {
   const all = tree.files.filter(isTest);
   const there = new Set(all);
-  const whole = wholeSuiteReasons(changed, texts);
+  const whole = wholeSuiteReasons(changed, texts, stoodOn(tree, changed, parsed));
   // a version-only package.json is no change to any test
   const counted = changed.filter((file) => whole.length > 0 || !/^package(-lock)?\.json$/.test(file) || !versionOnly(file, texts));
   const { tests, unreached } = reach({ tree, resolve: imports, changed: counted, isTest, isCode, isScript, byNameOnly, notARead, parsed });

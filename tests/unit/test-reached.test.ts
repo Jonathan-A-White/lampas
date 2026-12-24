@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { folderTree, reach, relativeImports } from '../../scripts/tests/reach';
+import { folderTree, mentionsOf, reach, relativeImports } from '../../scripts/tests/reach';
 import { isTest, listed, pick, readList, replayReport, runStages, wholeSuiteReasons, type Pick } from '../../scripts/test-reached';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
@@ -177,6 +177,46 @@ describe('when the whole suite runs', () => {
   it('a package.json that cannot be compared does, and says so', () => {
     expect(wholeSuiteReasons(['package.json'], texts({}, { 'package.json': PACKAGE }))[0]).toContain('no earlier package.json to compare with');
     expect(wholeSuiteReasons(['package.json'], texts({ 'package.json': PACKAGE }, { 'package.json': PACKAGE }))[0]).toContain('the same as the earlier one');
+  });
+});
+
+// The set-up files themselves and what they import, read from this checkout (mw-svhwiaj.22): a change to a module every test stands on brings the whole suite.
+const SET_UP = ['tests/setup.ts', 'tests/global-setup.ts', 'vite.config.ts', 'vitest.config.ts'];
+/** what runs inside every test, or sets up every run */
+const UNDER_EVERY_TEST = ['src/ui/settle.ts', 'tests/support/timeouts.ts', 'tests/support/run-tmp.ts', 'tests/support/lxx-real-data.ts', 'tests/support/build-part.ts', 'tests/support/pwa-register.ts'];
+/** what only the app's build reads, or a few tests stand on: docs/test-reached.md says which */
+const PART_ONLY = ['pwa-manifest.ts', 'pwa-precache.ts', 'build-version.ts', 'scripts/audio-index.mjs', 'tests/support/lxx-shared-ship.ts'];
+const SCREEN = 'src/ui/ShareSheet.tsx';
+
+describe('a module every test stands on', () => {
+  const files = [...SET_UP, ...UNDER_EVERY_TEST, ...PART_ONLY, SCREEN, 'tests/unit/screen.test.ts'];
+  const tree = { files, read: (path: string) => (path === 'tests/unit/screen.test.ts' ? "import '../../src/ui/ShareSheet';\n" : readFileSync(path, 'utf8')) };
+  const of = (...changed: string[]): Pick => picked({ tree, changed, smoke: [] });
+
+  it.each(UNDER_EVERY_TEST)('a change to %s brings the whole suite', (file) => {
+    expect(listed(of(file)).join('\n')).toContain(`the WHOLE suite: ${file}`);
+  });
+
+  it.each([...PART_ONLY, SCREEN])('a change to %s does not', (file) => {
+    expect(of(file).whole).toEqual([]);
+  });
+
+  it('every relative import of the four set-up files is said to be one or the other', () => {
+    const imported = SET_UP.flatMap((from) => mentionsOf(from, readFileSync(from, 'utf8')).imports.map((name) => relativeImports()(name, from, existsSync)).filter((to) => to !== null));
+    expect(imported.length).toBeGreaterThan(5);
+    expect(imported.filter((to) => !UNDER_EVERY_TEST.includes(to) && !PART_ONLY.includes(to))).toEqual([]);
+  });
+
+  it('is followed through what it imports, a file the change took away too', () => {
+    const made: Record<string, string> = {
+      'tests/setup.ts': "import '../src/first';\nimport type { T } from '../src/typed';\n",
+      'src/first.ts': "import './second';\nimport './gone';\n",
+      'src/second.ts': '',
+      'src/typed.ts': 'export type T = 1;\n',
+      'tests/unit/a.test.ts': '',
+    };
+    const whole = (file: string): boolean => picked({ tree: { files: Object.keys(made), read: (path) => made[path] }, changed: [file], smoke: [] }).whole.length > 0;
+    expect(['src/first.ts', 'src/second.ts', 'src/gone.ts', 'src/typed.ts'].map(whole)).toEqual([true, true, true, false]);
   });
 });
 

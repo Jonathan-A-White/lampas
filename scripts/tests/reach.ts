@@ -191,6 +191,37 @@ function globPattern(glob: string, from: string): RegExp {
 
 const CODE = /\.(tsx?|m?jsx?|mts)$/;
 
+/** A module's mentions, from `parsed` when the same content was read before (a commit's tree may then give no text for it). */
+function mentionsIn(tree: Tree, path: string, parsed: Map<string, Mentions>): Mentions {
+  const key = tree.key?.(path);
+  const mentions = (key !== undefined ? parsed.get(`${path}:${key}`) : undefined) ?? mentionsOf(path, tree.read(path));
+  if (key !== undefined) parsed.set(`${path}:${key}`, mentions);
+  return mentions;
+}
+
+/**
+ * The files `roots` run by importing them, through other modules too, the roots among them. A file of `stop` is left out and not followed; a file of `changed`
+ * that the tree no longer holds is still what its importers ask for. Only imports count, not a path a module names.
+ */
+export function importedBy({ tree, resolve, roots, changed = [], stop = new Set(), parsed = new Map() }: Pick<Ask, 'tree' | 'resolve' | 'parsed'> & { roots: readonly string[]; changed?: readonly string[]; stop?: ReadonlySet<string> }): Set<string> {
+  const here = new Set(tree.files);
+  const known = new Set([...tree.files, ...changed]);
+  const has = (path: string): boolean => known.has(path);
+  const found = new Set<string>();
+  const queue = [...roots];
+  while (queue.length > 0) {
+    const path = queue.pop()!;
+    if (found.has(path) || stop.has(path)) continue;
+    found.add(path);
+    if (!here.has(path) || !CODE.test(path)) continue;
+    for (const specifier of mentionsIn(tree, path, parsed).imports) {
+      const to = resolve(specifier, path, has);
+      if (to !== null) queue.push(to);
+    }
+  }
+  return found;
+}
+
 export interface Ask {
   tree: Tree;
   resolve: Resolve;
@@ -247,9 +278,7 @@ export function reach({ tree, resolve, changed, isTest, isCode = (path) => CODE.
   };
 
   for (const path of code) {
-    const key = tree.key?.(path);
-    const mentions = (key !== undefined ? parsed.get(`${path}:${key}`) : undefined) ?? mentionsOf(path, tree.read(path));
-    if (key !== undefined) parsed.set(`${path}:${key}`, mentions);
+    const mentions = mentionsIn(tree, path, parsed);
     for (const specifier of mentions.imports) {
       const to = resolve(specifier, path, has);
       if (to !== null) edge(path, to);
