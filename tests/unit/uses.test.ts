@@ -147,22 +147,24 @@ describe('a verse with no such use finds none', () => {
 describe('every verse of the New Testament', () => {
   it('is walked without a throw, each use naming real words in text order', () => {
     let verses = 0;
+    const faults: string[] = [];
     for (const book of dataBooks('public/data')) {
       for (const file of readdirSync(`public/data/${book}`)) {
         const chapter = JSON.parse(readFileSync(`public/data/${book}/${file}`, 'utf8')) as Chapter;
         for (const verse of chapter.verses) {
           verses++;
+          const inVerse = (w: number) => Number.isInteger(w) && w >= 0 && w < verse.g.length;
           for (const use of usesOf(verse)) {
-            const where = `${book} ${file} ${verse.n} ${use.id}`;
-            expect(USE_IDS, where).toContain(use.id);
-            expect(use.words.length, where).toBeGreaterThan(0);
-            expect(use.words, where).toEqual([...new Set(use.words)].sort((a, b) => a - b));
-            for (const w of use.words) expect(Number.isInteger(w) && w >= 0 && w < verse.g.length, where).toBe(true);
-            if (use.head !== undefined) expect(Number.isInteger(use.head) && use.head >= 0 && use.head < verse.g.length, where).toBe(true);
+            // one expect() for each use outran its time on a loaded host (mw-fi2wq9i.49), so the faults are collected
+            const known = USE_IDS.includes(use.id);
+            const inOrder = use.words.join() === [...new Set(use.words)].sort((a, b) => a - b).join();
+            const named = use.words.length > 0 && use.words.every(inVerse) && (use.head === undefined || inVerse(use.head));
+            if (!known || !inOrder || !named) faults.push(`${book} ${file} ${verse.n} ${use.id}: words ${use.words.join()}, head ${use.head}`);
           }
         }
       }
     }
+    expect(faults).toEqual([]);
     expect(verses).toBeGreaterThan(7000);
   });
 });

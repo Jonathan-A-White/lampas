@@ -56,8 +56,10 @@ describe('the index from a lemma to its forms', () => {
   });
 
   it('the app’s ownFormOf is the build’s for every word of the text', () => {
+    const differ: string[] = [];
     for (const chapter of greekChapters())
-      for (const verse of chapter.verses) for (const w of verse.g) expect(appOwnFormOf(w.t, w.l)).toBe(ownFormOf(w.t, w.l));
+      for (const verse of chapter.verses) for (const w of verse.g) if (appOwnFormOf(w.t, w.l) !== ownFormOf(w.t, w.l)) differ.push(`${chapter.code} ${chapter.chapter}:${verse.n} ${w.t}`);
+    expect(differ).toEqual([]);
   });
 
   it('every form is a word of the text and every lemma’s file is under 20 KB', () => {
