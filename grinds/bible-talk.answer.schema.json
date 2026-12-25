@@ -1726,7 +1726,8 @@
                   "todaysDevotional",
                   "dailyTicks",
                   "quizGoal",
-                  "handsFreeMic"
+                  "handsFreeMic",
+                  "historyTutor"
                 ]
               }
             }
@@ -2768,6 +2769,12 @@
             "additionalProperties": false,
             "required": ["key", "value"],
             "properties": { "key": { "const": "handsFreeMic" }, "value": { "type": "string", "enum": ["phone", "car"] } }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "value"],
+            "properties": { "key": { "const": "historyTutor" }, "value": { "type": "string", "enum": ["on", "off"] } }
           }
         ]
       }

@@ -42,6 +42,7 @@ export type SectionId =
   | 'aboutYou'
   | 'memory'
   | 'studyWay'
+  | 'tutorHistory'
   | 'more'
   | 'tools';
 

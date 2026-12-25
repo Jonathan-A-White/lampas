@@ -12,6 +12,7 @@ import { forwardMisses, MAX_MISSES, type MissWorthAStory } from '../services/fee
 import { currentLicence } from '../services/licenceNow';
 import { clipText } from '../services/requestBudget';
 import { askGrind } from '../services/tutor';
+import { visitedQuery, VISITED } from '../history/tutorFact';
 import { bibleTalkRegistry, NIGHTLY_SCREEN, nightlyClient } from './registry';
 
 /** The hour of the local day after which the night's run may go: the first launch at or after 03:00. */
@@ -140,6 +141,11 @@ function fitReport(report: WeightsReport, fits: (report: WeightsReport) => boole
 async function readAsked(registry: Registry, names: readonly string[]): Promise<Record<string, unknown>> {
   const asked: Record<string, unknown> = {};
   for (const name of [...new Set(names)]) {
+    // History is for a talk that asks what he asks about (mw-fi2wq9i.11): the night's run is told none of it
+    if (visitedQuery(name) !== undefined) {
+      asked[name] = { unavailable: 'read only in a talk' };
+      continue;
+    }
     const read = await registry.read(name).catch((error: unknown) => ({ ok: false as const, why: error instanceof Error ? error.message : 'the read failed' }));
     asked[name] = read.ok ? read.value : { unavailable: read.why };
   }
@@ -220,7 +226,7 @@ export async function tuneTheWeights(deps: NightDeps = {}): Promise<Night> {
     const lists: Record<string, string[]> = {};
     for (const [screen, wanted] of Object.entries(answer.lists)) {
       if (screen === NIGHTLY_SCREEN || !Object.prototype.hasOwnProperty.call(report.screens, screen)) continue;
-      const names = [...new Set(wanted)].filter((name) => registry.fact(name) !== undefined && !core.has(name));
+      const names = [...new Set(wanted)].filter((name) => registry.fact(name) !== undefined && name !== VISITED && !core.has(name));
       const current = (await client.upFront(screen)).filter((name) => !core.has(name));
       if (!sameNames(names, current)) lists[screen] = wanted;
     }

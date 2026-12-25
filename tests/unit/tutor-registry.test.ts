@@ -23,8 +23,8 @@ afterEach(() => {
 const registry = lampasRegistry();
 
 describe('the facts', () => {
-  it('defines the eleven facts (the three of memorizing are in tests/unit/tutor-memorize.test.ts, verse-lists in tests/unit/tutor-verse-lists.test.ts), three of them core', () => {
-    expect(registry.facts.map((f) => f.name).sort()).toEqual(['memorizeEvidence', 'memorizing', 'progress', 'rusty-words', 'settings', 'today-drill', 'variants', 'verse-lists', 'verseText', 'where-he-is', 'works']);
+  it('defines the twelve facts (the three of memorizing are in tests/unit/tutor-memorize.test.ts, verse-lists in tests/unit/tutor-verse-lists.test.ts, visited in tests/unit/history-tutor.test.ts), three of them core', () => {
+    expect(registry.facts.map((f) => f.name).sort()).toEqual(['memorizeEvidence', 'memorizing', 'progress', 'rusty-words', 'settings', 'today-drill', 'variants', 'verse-lists', 'verseText', 'visited', 'where-he-is', 'works']);
     expect(registry.facts.filter((f) => f.core).map((f) => f.name).sort()).toEqual(['settings', 'today-drill', 'where-he-is']);
     for (const fact of registry.facts) expect(fact.tell.length).toBeGreaterThan(10);
   });

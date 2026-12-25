@@ -24,6 +24,11 @@ import { seedHisWords } from '../../tests/support/his-words';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { findVerseNumber } from '../../tests/support/verse-number';
 import { openTool } from '../../tests/unit/openSettings';
+import { startOfDay } from '../../src/data/startOfDay';
+import { tutorTimings } from '../../src/services/tutor';
+import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
+import { showSettingsGroup } from '../../tests/support/settings-pages';
+import { openTutor, queryTalkSheet } from './open-tutor';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -41,7 +46,7 @@ let skew = 0;
 /** What was on screen at each write of a stop of John 1: the heading of the page, and how many verses it drew. */
 const writes: Array<{ title: string; verses: number }> = [];
 
-async function open(hash = '/', title = 'Romans 8', crossRefs = false, before: HistoryStop[] = []): Promise<void> {
+async function open(hash = '/', title = 'Romans 8', crossRefs = false, before: HistoryStop[] = [], mill?: FakePostern): Promise<void> {
   cleanup();
   stopReading();
   await sheetEntriesGone();
@@ -59,6 +64,10 @@ async function open(hash = '/', title = 'Romans 8', crossRefs = false, before: H
   window.localStorage.setItem(DEVICE_KEY_STORAGE_KEY, '00'.repeat(31) + '02');
   window.history.replaceState(null, '', hash);
   stubChapterFetch();
+  if (mill) {
+    const chapterFetch = globalThis.fetch;
+    vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => (String(input).startsWith(POSTERN_ORIGIN) ? mill.fetch(input, init) : chapterFetch(input, init)));
+  }
   synth = stubSpeech([ENGLISH_VOICE, GREEK_VOICE]);
   await db.open();
   await Promise.all([db.words.clear(), db.meta.clear(), db.settings.clear(), db.talks.clear(), db.grammarKnown.clear(), db.stops.clear()]);
@@ -268,6 +277,46 @@ const dockIsHistoryOn = async (_: unknown, place: string): Promise<void> => {
 const tapsShelf = async (): Promise<void> => user.click(within(dock()!).getByRole('button', { name: 'Shelf' }));
 /** What was asked into view, by its accessible name. */
 const broughtIntoView: string[] = [];
+
+/** The tutor and History (mw-fi2wq9i.11): the fake mill keeps every request it is sent, so a step reads what went out. */
+let mill: FakePostern;
+/** Yesterday noon (the tests run in UTC) and the words the fact writes it in. */
+let faithAt = 0;
+const written = (at: number): string => `${new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(at)} ${new Date(at).toISOString().slice(0, 16).replace('T', ' ')}`;
+const tutorSheet = () => queryTalkSheet()!;
+
+async function openWithFaith(): Promise<void> {
+  tutorTimings.pollMs = 20;
+  mill = makeFakePostern();
+  mill.autoReply = undefined;
+  faithAt = startOfDay(Date.now()) - 12 * 3_600_000;
+  const stop: HistoryStop = { id: 'faith', place: { book: 'heb', chapter: 11 }, heading: 'By Faith', means: 'other', visits: [{ chapter: { book: 'heb', chapter: 11 }, start: faithAt, length: 9 * 60_000, listened: false }] };
+  await open('/', 'Romans 8', false, [stop], mill);
+}
+
+/** Asks on the floating ?; the mill answers the first request with `asks: [fact]` and the follow-up with its words. */
+async function asksTheTutor(_: unknown, question: string, fact: string): Promise<void> {
+  mill.replyFor = (input) => ({ status: 'answered', answer: { answer: 'asked' in input ? 'Here it is.' : 'One moment.', words: [], ...('asked' in input ? {} : { asks: [fact] }) } });
+  await openTutor();
+  await user.type(within(tutorSheet()).getByRole('textbox', { name: 'Your message' }), question);
+  await user.click(within(tutorSheet()).getByRole('button', { name: 'Send' }));
+  await waitFor(() => expect(tutorSheet()).toHaveTextContent('Here it is.'));
+}
+
+const requests = () => mill.received.map((grist) => grist.input as Record<string, unknown>);
+
+async function turnsTheSwitchOff(_: unknown, name: string): Promise<void> {
+  await showSettingsGroupFromReader('tutor');
+  await user.click(await within(await screen.findByRole('group', { name })).findByRole('button', { name: 'Off' }));
+  await waitFor(async () => expect((await db.settings.get('historyTutor'))?.value).toBe('off'));
+  await act(async () => void (window.location.hash = '#/?b=rom&c=8'));
+  await onChapter('Romans 8');
+}
+
+async function showSettingsGroupFromReader(id: 'tutor'): Promise<void> {
+  act(() => navigate('settings'));
+  await showSettingsGroup(id);
+}
 
 const feature = await loadFeature('features/history.feature');
 
@@ -807,6 +856,33 @@ describeFeature(feature, ({ Scenario }) => {
       await waitFor(() => expect(broughtIntoView.some((name) => name.startsWith('John 1,'))).toBe(true));
       expect(screen.queryByRole('dialog', { name: 'Recent places' })).toBeNull();
       delete (Element.prototype as Partial<Element>).scrollIntoView;
+    });
+  });
+
+  Scenario('Asked where he read about faith, the tutor reads History only when it asks, and finds it', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8 with a stop on Hebrews 11 "By Faith" yesterday', openWithFaith);
+    When('he asks the tutor {string} and it asks for {string}', asksTheTutor as never);
+    Then('the question goes without any of History', () => {
+      const first = JSON.stringify(requests()[0]);
+      expect(requests()).toHaveLength(2);
+      for (const kept of ['By Faith', 'Hebrews 11', written(faithAt)]) expect(first).not.toContain(kept);
+    });
+    And('the follow-up tells it Hebrews 11 "By Faith" and when he was there', () => {
+      const asked = requests()[1].asked as Record<string, { places: unknown[]; more: number }>;
+      expect(asked['visited: faith yesterday']).toMatchObject({ places: [{ place: 'Hebrews 11', heading: 'By Faith', when: written(faithAt), stayed: '9 min' }], more: 0 });
+    });
+  });
+
+  Scenario('With the switch off the tutor is told only that his history is off', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8 with a stop on Hebrews 11 "By Faith" yesterday', openWithFaith);
+    And('the switch {string} is turned Off in Settings', turnsTheSwitchOff as never);
+    When('he asks the tutor {string} and it asks for {string}', asksTheTutor as never);
+    Then('nothing of History is in any request', () => {
+      expect(requests()).toHaveLength(2);
+      for (const request of requests()) for (const kept of ['By Faith', 'Hebrews 11', written(faithAt)]) expect(JSON.stringify(request)).not.toContain(kept);
+    });
+    And('the follow-up tells it only that his history is off', () => {
+      expect(requests()[1].asked).toEqual({ visited: { history: 'off' } });
     });
   });
 });

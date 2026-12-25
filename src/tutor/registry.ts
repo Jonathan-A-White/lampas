@@ -50,9 +50,10 @@ import { openSheetTitles } from '../ui/sheetBack';
 import { SCREEN_NAMES } from './screen';
 import { screenContextNow } from './screenContext';
 import { variantFactsOf } from './variantFacts';
+import { VISITED, visitedNow, visitedQuery } from '../history/tutorFact';
 
 /** The facts' names: a name is the one way the tutor has to call a fact or a place, so no screen goes by one of them. */
-const FACT_NAMES: readonly string[] = ['where-he-is', 'today-drill', 'settings', 'progress', 'rusty-words', 'works', 'memorizing', 'verseText', 'memorizeEvidence', 'verse-lists', 'variants'];
+const FACT_NAMES: readonly string[] = ['where-he-is', 'today-drill', 'settings', 'progress', 'rusty-words', 'works', 'memorizing', 'verseText', 'memorizeEvidence', 'verse-lists', 'variants', VISITED];
 
 /** The commands' names, kept from the screens' the same way: the command memorize is the tutor's to call, so the screen Memorize is the place 'memorize-screen'. */
 const COMMAND_NAMES: readonly string[] = ['set-setting', 'tick-today', 'start-review', 'add-word', 'save-answer-references', 'memorize', 'unmemorize', 'moveVerse', 'startSession'];
@@ -150,13 +151,13 @@ const FACTS: readonly Fact[] = [
   settingsFact,
   {
     name: 'progress',
-    tell: 'where he stands: the learner line (solid words, learning, due) and his grammar (goal, counts, suggested move)',
+    tell: 'where he stands: solid words, learning, due; grammar goal, counts, move',
     read: async () => ({ learner: await learnerSummary(), grammar: await learnerGrammar().catch(() => undefined) }),
   },
-  { name: 'rusty-words', tell: 'the solid words and ideas he now slips on or has been away from, worst first', read: async () => (await rustyNow().catch(() => undefined)) ?? [] },
+  { name: 'rusty-words', tell: 'solid words and ideas he now slips on or left, worst first', read: async () => (await rustyNow().catch(() => undefined)) ?? [] },
   {
     name: 'works',
-    tell: 'the digest of his Logos shelf: pinned books, commentaries, grammars',
+    tell: 'his Logos shelf: pinned books, commentaries, grammars',
     read: async () => worksForTutor(await offeredShelfOf().catch(() => []), undefined, '', higherInterest(await currentSettings())),
   },
   {
@@ -166,7 +167,7 @@ const FACTS: readonly Fact[] = [
   },
   {
     name: 'verseText',
-    tell: 'the words of each verse he memorizes, per language (en, el, weave)',
+    tell: "each memorized verse's words, per language (en, el, weave)",
     read: verseTextNow,
   },
   {
@@ -184,6 +185,11 @@ const FACTS: readonly Fact[] = [
     tell: 'where manuscripts differ in the verse he reads: each reading, who reads it; only while Variants is on',
     read: variantsNow,
   },
+  {
+    name: VISITED,
+    tell: 'places he read, when, how long; or visited: faith yesterday',
+    read: () => visitedNow(),
+  },
 ];
 
 const LANG = { enum: ['en', 'el', 'he', 'weave'] } as const;
@@ -193,7 +199,7 @@ const REF = { type: 'string' } as const;
 const memorizeCommands: readonly Command[] = [
   {
     name: 'memorize',
-    tell: 'Memorizes a verse (ref Rom.8.28; langs en, el, he, weave, en by default); undoable',
+    tell: 'Memorizes a verse (ref Rom.8.28; en by default); undoable',
     args: { type: 'object', required: ['ref'], additionalProperties: false, properties: { ref: REF, langs: { type: 'array', items: LANG } } },
     kind: 'undoable',
     run: memorizeVerse,
@@ -500,7 +506,7 @@ const openParadigmCommand: Command = {
   },
 };
 
-/** The Bible talk's registry: eleven facts (three core), the eleven commands, a place for every screen, for a chapter and for a book of his shelf. */
+/** The Bible talk's registry: twelve facts (three core), the eleven commands, a place for every screen, for a chapter and for a book of his shelf. */
 export const lampasRegistry = (): Registry =>
   defineRegistry({ facts: FACTS, commands: [setSettingCommand, tickTodayCommand, startReviewCommand, addWordCommand, saveAnswerReferencesCommand, playSermonCommand, openParadigmCommand, ...memorizeCommands], places: [...ROUTES.map((route) => (route === 'memorize' ? memorizePlace : route === 'lists' ? listsPlace : placeForRoute(route))), chapterPlace, workPlace] });
 
@@ -541,6 +547,8 @@ export const nightlyClient = (): TutorClient<never> => (nightClient ??= clientOf
 /** The request for turn `turn` of a talk: `request` (the app's own fields, passed through untouched) with the facts read up front and the catalogue. */
 export async function withTutorFacts(request: TalkRequest, turn: number): Promise<TalkRequest> {
   const built = await bibleTalkClient().buildRequest(turn, request);
+  // History is read only when an answer asks for it (askBack): the client's up-front list may name it, so it is taken out of what goes with a question (mw-fi2wq9i.11)
+  delete built.facts?.[VISITED];
   // the client returns a new object: the verses the request was built from go with it, or the fit would clip the passage by characters instead of dropping whole verses (mw-5r3p30.757)
   const hold = heldText(request);
   return hold ? holdText(built, hold) : built;
@@ -559,11 +567,15 @@ const LOOKING_AT: Readonly<Record<string, string>> = {
   memorizeEvidence: 'memorizing record',
   'verse-lists': 'verse lists',
   variants: 'variant readings',
+  [VISITED]: 'history',
 };
+
+/** A name an answer asked for as the fact it is of: 'visited: faith' is the fact `visited` with words, and its words go into no record. */
+const factOf = (name: string): string => (visitedQuery(name) === undefined ? name : VISITED);
 
 /** The line the sheet shows (and says) while the tutor looks at `names`: 'Looking at your Logos books', 'Looking at your progress and settings'. */
 export function lookingLine(names: readonly string[]): string {
-  const parts = [...new Set(names)].map((name) => LOOKING_AT[name] ?? name.replace(/-/g, ' '));
+  const parts = [...new Set(names.map(factOf))].map((name) => LOOKING_AT[name] ?? name.replace(/-/g, ' '));
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
   return `Looking at your ${list}`;
 }
@@ -581,11 +593,13 @@ export async function askBack(names: readonly string[], turn: number): Promise<R
   const records: TutorRecord[] = [];
   const asked: Record<string, unknown> = {};
   for (const name of names) {
-    const read = await registry.read(name);
+    // the one fact that takes words is read here with them; the record names the fact alone
+    const query = visitedQuery(name);
+    const read = query === undefined ? await registry.read(name) : await visitedNow(query).then((value) => ({ ok: true as const, value }), (error: unknown) => ({ ok: false as const, why: error instanceof Error ? error.message : 'the read failed' }));
     if (read.ok) {
       asked[name] = read.value;
-      records.push({ at: Date.now(), screen, kind: 'ask', name, turn });
-    } else records.push({ at: Date.now(), screen, kind: 'miss', name, turn, why: read.why });
+      records.push({ at: Date.now(), screen, kind: 'ask', name: factOf(name), turn });
+    } else records.push({ at: Date.now(), screen, kind: 'miss', name: factOf(name), turn, why: read.why });
   }
   await store.note(records).catch(() => undefined);
   return asked;
@@ -594,5 +608,5 @@ export async function askBack(names: readonly string[], turn: number): Promise<R
 /** A turn has two rounds: what the follow-up's answer asks for again is not read, and is recorded as a miss, as the client's own `ask` does. */
 export async function noteLateAsks(names: readonly string[], turn: number): Promise<void> {
   const screen = screenKey();
-  await store.note(names.map((name) => ({ at: Date.now(), screen, kind: 'miss' as const, name, turn, why: 'asked for after the follow-up: a turn has 2 rounds' }))).catch(() => undefined);
+  await store.note(names.map((name) => ({ at: Date.now(), screen, kind: 'miss' as const, name: factOf(name), turn, why: 'asked for after the follow-up: a turn has 2 rounds' }))).catch(() => undefined);
 }

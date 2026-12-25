@@ -13,6 +13,7 @@ import { previousAddress } from '../nav/lastRoute';
 import { HeaderButton, ScreenHeader } from '../ScreenHeader';
 import { bookOf } from '../data/books';
 import { listTurnTimes } from '../data/repositories/talks';
+import { historyTutorSetting } from '../settings/definitions/historyTutor';
 import { verseNumbersSetting } from '../settings/definitions/verseNumbers';
 import { useHandAtOnce } from '../settings/hand';
 import { talkLabel } from '../share/talkPlace';
@@ -181,13 +182,13 @@ function ShelfPlaces({ shown, view, midnight }: { shown: Shown; view: HistoryVie
   return <ShelfView shown={shown} view={view} from={from} to={to} stops={read.stops} />;
 }
 
-/** What the tutor is told of Places: what he looks at, and nothing of where he has been, which it may see only by its own switch (mw-fi2wq9i.11). On Talks the screen is Conversations, as it was. */
+/** What the tutor is told of Places: what he looks at, and nothing of where he has been, which it reads only when it asks (the fact `visited`) and while Settings > Tutor may see History is On. Off, the days
+ * he picked are left out too, being a time of his (mw-fi2wq9i.11). On Talks the screen is Conversations, as it was. */
 function PlacesReport({ shown, view, today }: { shown: Shown; view: HistoryView; today: string }) {
-  useReportScreen({ name: 'History', facts: [
-    // the List is of every day: its search takes the time
-    { label: 'Days shown', value: view.list ? 'All' : typeof shown === 'object' ? dayName(shown.on, today, 'long') : RANGES.find(([value]) => value === shown)![1] },
-    { label: 'View', value: view.shelf ? 'Shelf' : view.list ? 'List' : 'Journey' },
-  ] });
+  const seen = useSetting(historyTutorSetting);
+  // the List is of every day: its search takes the time
+  const days = { label: 'Days shown', value: view.list ? 'All' : typeof shown === 'object' ? dayName(shown.on, today, 'long') : RANGES.find(([value]) => value === shown)![1] };
+  useReportScreen({ name: 'History', facts: [...(seen === 'on' ? [days] : []), { label: 'View', value: view.shelf ? 'Shelf' : view.list ? 'List' : 'Journey' }] });
   return null;
 }
 
