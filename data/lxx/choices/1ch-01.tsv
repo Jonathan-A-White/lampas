@@ -406,7 +406,7 @@ ref	parsing	lemma	mark	confidence	note
 1Ch.2:39#5	N-ASM	Χέλλης		0.80	
 1Ch.2:39#7	N-NSM	Χέλλης		0.80	
 1Ch.2:39#9	T-ASM	ὁ		0.80	
-1Ch.2:39#10	N-ASM	Ἐμάς	guess	0.40	guess: the model chose outside the candidates
+1Ch.2:39#10	N-ASM	Ἐμάς		0.80	
 1Ch.2:40#7	N-NSM	Σοσομαί		0.80	
 1Ch.2:41#2	N-NSM	Σαλούμ		0.80	
 1Ch.2:41#5	N-ASM	Ἰεχεμείας		0.80	
