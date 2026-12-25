@@ -17,6 +17,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { seedHisWords } from '../../tests/support/his-words';
 import { answeredTurn, askAboutVerse, verseTalk } from './ask-verse';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { closeDatabase } from './close-database';
 
 // The App writes on its own after a tap (the usage count): db.close() with one in flight is a DatabaseClosedError.
@@ -41,6 +42,7 @@ async function open(_: unknown, kind: string, reference: string): Promise<void> 
   stopReading();
   clearBus();
   vi.unstubAllGlobals();
+  holdCopiedTimers();
   window.localStorage.clear();
   window.localStorage.setItem(DEVICE_KEY_STORAGE_KEY, PHONE_KEY);
   window.history.replaceState(null, '', '/');
