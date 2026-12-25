@@ -1,7 +1,8 @@
 // src/data/repositories/memory.ts — Memory (mw-yrmkdf.1): the notes Lampas keeps about the reader, on the phone: one capped index and named notes
 // ('book:Romans', 'word:λόγος', 'topic:aorist'), each with when it was last changed and by whom ('me' or 'tutor'). Beside the profile (profile.ts), in the
 // settings store as two JSON values ('memoryIndex', 'memoryNotes'): no table, no Dexie version, and outside the settings registry, which the tutor may
-// change by itself. A third value ('memoryFromHistory') lists the lines answers made from History wrote, held back from the tutor while Tutor may see History is Off (mw-fi2wq9i.51). The tutor's only write is an append (appendToNote, appendToIndex); a replace or a remove from a talk goes through src/talk/memoryUpdate.ts,
+// change by itself. A third value ('memoryFromHistory') lists the lines answers made from History wrote, held back from the tutor while Tutor may see History is Off (mw-fi2wq9i.51): the
+// memory's, which the export file carries, and what else such an answer wrote to be sent later (linesHeldFromTutor, mw-fi2wq9i.53). The tutor's only write is an append (appendToNote, appendToIndex); a replace or a remove from a talk goes through src/talk/memoryUpdate.ts,
 // which allows it only when the reader asked. selectNotes is what every tutor request carries (src/data/learnerMemory.ts); Settings > Memory
 // (src/MemoryScreen.tsx) reads, edits, deletes, exports and imports. The notes the tutor wished it had are only counted here (keepWishedNotes).
 import { db } from '../db';
@@ -130,6 +131,11 @@ const writeHistoryLines = (lines: readonly string[]) => db.settings.put({ key: H
 
 /** Whether Tutor may see History is Off. */
 export const historyKeptFromTutor = async (): Promise<boolean> => (await db.settings.get(HISTORY_TUTOR_KEY))?.value === 'off';
+
+/** While Tutor may see History is Off, every line listed as from History, for a sender of something other than the memory to leave out (mw-fi2wq9i.53); none while it is On. */
+export async function linesHeldFromTutor(): Promise<ReadonlySet<string>> {
+  return new Set((await historyKeptFromTutor()) ? await readHistoryLines() : []);
+}
 
 /** Keeps the lines noted on earlier turns, so that New talk (which deletes the turns) does not lose them. Writes nothing when there are none. */
 export function keepNotedHistoryLines(): Promise<void> {
@@ -351,18 +357,21 @@ const VERSION = 1;
 export interface MemoryFile {
   index: StoredIndex | null;
   notes: MemoryNote[];
+  /** the lines of this memory that came from History (mw-fi2wq9i.53); left out when none */
+  fromHistory?: string[];
 }
 
 const fileText = (file: MemoryFile): string =>
-  JSON.stringify({ format: FORMAT, version: VERSION, index: file.index ? { body: file.index.body, when: file.index.when, by: file.index.by } : null, notes: file.notes.map(noteOf) }, null, 2) + '\n';
+  JSON.stringify({ format: FORMAT, version: VERSION, index: file.index ? { body: file.index.body, when: file.index.when, by: file.index.by } : null, notes: file.notes.map(noteOf), ...(file.fromHistory?.length ? { fromHistory: file.fromHistory } : {}) }, null, 2) + '\n';
 
 /** The whole memory as one file's text. */
 export async function exportMemory(): Promise<string> {
-  const [index, notes] = await db.transaction('r', db.settings, async () => [await readStoredIndex(), await readNotes()] as const);
-  return fileText({ index: index ?? null, notes });
+  const [index, notes, marked] = await db.transaction('r', db.settings, db.talks, async () => [await readStoredIndex(), await readNotes(), await readHistoryLines()] as const);
+  const held = new Set([index?.body ?? '', ...notes.map((n) => n.text)].flatMap(linesOf));
+  return fileText({ index: index ?? null, notes, fromHistory: marked.filter((line) => held.has(line)) });
 }
 
-/** Reads a memory file's text for what it holds, or null when it is not a Lampas memory (the wrong format or version, or any index or note not as kept). */
+/** Reads a memory file's text for what it holds, or null when it is not a Lampas memory (the wrong format or version, or any index, note or `fromHistory` not as kept). */
 export function readMemoryFile(text: string): MemoryFile | null {
   const value = json(text);
   if (!isObject(value) || value.format !== FORMAT || value.version !== VERSION || !Array.isArray(value.notes)) return null;
@@ -370,12 +379,15 @@ export function readMemoryFile(text: string): MemoryFile | null {
   if (value.notes.length > MEMORY_NOTES_MAX || !value.notes.every(isNote)) return null;
   const names = value.notes.map((n) => n.name);
   if (new Set(names).size !== names.length) return null;
-  return { index: value.index === null ? null : { body: value.index.body, when: value.index.when, by: value.index.by }, notes: value.notes.map(noteOf).sort(byName) };
+  const marked: unknown = value.fromHistory;
+  if (marked !== undefined && !(Array.isArray(marked) && marked.every((line): line is string => typeof line === 'string'))) return null;
+  return { index: value.index === null ? null : { body: value.index.body, when: value.index.when, by: value.index.by }, notes: value.notes.map(noteOf).sort(byName), ...(marked?.length ? { fromHistory: marked } : {}) };
 }
 
-/** Puts a memory file in place of what is kept: the index and every note. */
+/** Puts a memory file in place of what is kept: the index and every note. Its marks of History are added to those kept, and none is removed. */
 export async function replaceMemory(file: MemoryFile): Promise<void> {
-  await db.transaction('rw', db.settings, async () => {
+  await db.transaction('rw', db.settings, db.talks, async () => {
+    if (file.fromHistory) await writeHistoryLines([...new Set([...(await readHistoryLines()), ...file.fromHistory])]);
     if (file.index) await writeStoredIndex(file.index);
     else await db.settings.delete(INDEX_KEY);
     if (file.notes.length > 0) await writeNotes(file.notes);

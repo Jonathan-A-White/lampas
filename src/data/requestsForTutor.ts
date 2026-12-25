@@ -3,6 +3,7 @@
 // bible-talk request carries them as `requests` (its input schema), so the tutor can say what became of his idea and, for
 // one that became a setting, offer to switch it on. Names the tutor needs and nothing else: no txid, no bead, no link.
 import type { RequestRow } from './db';
+import { linesHeldFromTutor } from './repositories/memory';
 import { listRequests } from './repositories/requests';
 
 /** How many lines the tutor is told of, newest first. */
@@ -58,7 +59,8 @@ export function requestsOf(rows: readonly RequestRow[]): TutorRequest[] {
   return lines;
 }
 
-/** What the tutor is told of his requests now; an empty list when he has sent none. */
+/** What the tutor is told of his requests now; an empty list when he has sent none. While Tutor may see History is Off, one whose summary an answer from History wrote is not listed (mw-fi2wq9i.53). */
 export async function requestsForTutor(): Promise<TutorRequest[]> {
-  return requestsOf(await listRequests());
+  const [rows, held] = await Promise.all([listRequests(), linesHeldFromTutor()]);
+  return requestsOf(rows.filter((row) => row.summary === undefined || !held.has(row.summary.trim())));
 }

@@ -9,6 +9,7 @@
 // the Settings screen has no entry.
 import { createRegistry, MAX_CHANGES, type ChangeResult } from 'pwa-kit/settings';
 import type { AppliedChange } from './applied';
+import { linesHeldFromTutor } from '../data/repositories/memory';
 import type { KnownSermonSource } from '../data/repositories/sermonSources';
 import { serviceSource } from '../sermons/sources/service';
 import type { Allowed, Dependency, SectionId, SettingValue } from './define';
@@ -81,5 +82,9 @@ export const offeredChange = registry.offeredChange;
 /** Puts back what `change` replaced, the same way it was written. */
 export const undoChange = registry.undoChange;
 
-/** What each setting holds now, as the grind may name it (a voice he chose is 'other'): sent with every talk, so 'slower' is from where it stands. */
-export const currentSettings = registry.currentSettings;
+/** What each setting holds now, as the grind may name it (a voice he chose is 'other'): sent with every talk, so 'slower' is from where it stands. While Tutor may see History is Off, a quiz goal
+ * an answer from History wrote is sent as none (mw-fi2wq9i.53). */
+export async function currentSettings(): ReturnType<typeof registry.currentSettings> {
+  const [now, held] = await Promise.all([registry.currentSettings(), linesHeldFromTutor()]);
+  return typeof now.quizGoal === 'string' && held.has(now.quizGoal) ? { ...now, quizGoal: '' } : now;
+}

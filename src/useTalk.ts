@@ -50,8 +50,8 @@ import { pendingOfferOf, settleOffer } from './talk/offers';
 import { filesOf, type OutgoingPicture } from './talk/pictures';
 import { answerDrawn } from './services/clientTiming';
 import { fetchOutcome, type FetchOutcome } from './services/talkFetch';
-import { notedLines, sessionTurns, toldSummary, toldTurns } from './data/toldTurns';
-import { markHistoryLines } from './data/repositories/memory';
+import { answerFromHistory, linesSentLater, notedLines, sessionTurns, toldSummary, toldTurns } from './data/toldTurns';
+import { linesHeldFromTutor, markHistoryLines } from './data/repositories/memory';
 import { readHistory } from './history/tutorFact';
 import { askTalk, buildTalkRequest, fitHistory, MAX_HISTORY_TURNS, MAX_LINKS, scopeRef, scopeTitle, summaryOfKeyPoints, talkNameOf, type TalkAnswer, type TalkFocus, type TalkScope } from './services/talk';
 import type { HebrewSounds } from './data/db';
@@ -168,7 +168,7 @@ export function useTalk(
       set(resume ? { phase: 'waiting', question: text, startedAt, sent: resume, ...withFocus } : { phase: 'sending', question: text, startedAt, ...withFocus });
       void (async () => {
         try {
-          const [turns, solid, settings, learner, grammar, way, chosen, goal, requests, profile, pronunciation, memory, levels, readerView, rusty, works, kept, today, chapterMaps, readingSet, chapterSermons] = await Promise.all([
+          const [turns, solid, settings, learner, grammar, keptWay, chosen, keptGoal, requests, profile, pronunciation, memory, levels, readerView, rusty, works, kept, today, chapterMaps, readingSet, chapterSermons, held] = await Promise.all([
             listTurns(ref),
             listSolidHeadwords(),
             currentSettings(),
@@ -197,7 +197,11 @@ export function useTalk(
             getActiveSet().catch(() => undefined),
             // the sermons of the verse (else the chapter) the talk holds and its themes, for the tutor to link or narrow (src/sermons/forTutor.ts); a talk from a screen holds none
             scope.screen ? Promise.resolve(undefined) : talkSermonsFor({ book, chapter, ...(scope.verse ? { from: scope.verse.n } : {}) }),
+            linesHeldFromTutor(),
           ]);
+          // a study way line or a quiz goal that a History answer wrote and he kept stays home too (mw-fi2wq9i.53); the settings' own copy of the goal is left out by currentSettings
+          const way = keptWay.filter((line) => !held.has(line));
+          const goal = held.has(keptGoal) ? '' : keptGoal;
           // What he lacks under the topic his words name, worked out here so the tutor picks from it and never guesses (mw-1vuvq6.5); a quiz is not a place to bridge
           const missing = levels && !scope.quiz && !scope.screen?.credits ? missingFoundations(text, levelsOf(levels), focus && 'term' in focus ? focus.term : undefined) : undefined;
           // with Tutor may see History Off, what earlier answers took from History is not told again (mw-fi2wq9i.50, src/data/toldTurns.ts)
@@ -244,14 +248,14 @@ export function useTalk(
           // The answer asks for facts of the app first (`asks`): the sheet says what the tutor is looking at, the registry reads those facts (recording each ask-back) and the request goes again, in the same talk, with
           // them as `asked`. The second answer stands: what it asks for again is not read (a turn has two rounds). An answer that asks for nothing shows no such line (mw-t3xu9a.7).
           const asks = askedNames(answer.asks);
-          let fromHistory = false;
+          let readIt = false;
           if (asks.length > 0) {
             const looking = lookingLine(asks);
             void answerDrawn(sentAs);
             const followedAt = Date.now();
             set({ phase: 'waiting', question: text, startedAt, ...(sentRef ? { sent: sentRef } : {}), looking, ...withFocus });
             const asked = await askBack(asks, turns.length);
-            fromHistory = readHistory(asked);
+            readIt = readHistory(asked);
             answer = await askTalk({ ...request, asked }, {
               ...options,
               tapAt: followedAt,
@@ -264,6 +268,8 @@ export function useTalk(
             const again = askedNames(answer.asks);
             if (again.length > 0) await noteLateAsks(again, turns.length);
           }
+          // an answer that repeats one from History is from History too (mw-fi2wq9i.53)
+          const fromHistory = answerFromHistory(readIt, turns, historyOff);
           // Words that point him at a link the answer does not carry ('Tap the link below', and nothing below) are taken out of what is kept, shown and spoken (mw-5r3p30.1248)
           answer = { ...answer, answer: withoutUnkeptLinkPromise(answer.answer, answer.links) };
           // The settings he asked for are applied at once (the registry checks each), then kept with the turn for its Undo.
@@ -273,10 +279,13 @@ export function useTalk(
           applied.push(...settled.applied);
           refused.push(...settled.refused);
           // What the tutor learned of him as a student is kept beside his profile (checked and never over what he set); it never fails the talk.
-          if (answer.profile_update || answer.profile_question) await learnFromTalk(ref, answer.profile_update ?? [], answer.profile_question).catch(() => undefined);
+          if (answer.profile_update || answer.profile_question) await learnFromTalk(ref, answer.profile_update ?? [], answer.profile_question, Date.now(), fromHistory).catch(() => undefined);
           // What the tutor wants to keep of him: appends at once, a replace or remove only when he asked (src/talk/memoryUpdate.ts); it never fails the talk.
-          // What an answer made from History writes there is marked first, so it stays home with Tutor may see History Off (mw-fi2wq9i.51); what cannot be marked is not written.
-          const marked = fromHistory ? markHistoryLines(notedLines(answer.memory_update?.filter((u) => u.append !== undefined || u.directed))) : Promise.resolve();
+          // What an answer made from History writes there, and what else of it is sent later, is marked first, so it stays home with Tutor may see History Off (mw-fi2wq9i.51, .53); what cannot be marked
+          // is not written to the memory. A line he keeps already, in his study way or as his quiz goal, is his.
+          const marked = fromHistory
+            ? markHistoryLines([...notedLines(answer.memory_update?.filter((u) => u.append !== undefined || u.directed)), ...linesSentLater(answer).filter((line) => line !== keptGoal && !keptWay.includes(line))])
+            : Promise.resolve();
           await marked.then(() => applyMemoryFromAnswer(answer, Date.now(), chapterOfferLang(scope))).catch(() => undefined);
           // The welcome interview is over once the tutor says so with its line of thanks; the sheet stays open to be read (src/Welcome.tsx)
           if (scope.welcome && answer.welcome_done) await finishWelcome().catch(() => undefined);
@@ -320,10 +329,10 @@ export function useTalk(
             refused.push(target ? 'Could not open the table: the answer opened another place' : 'Could not open the table: the talk was closed');
           }
           // The tutor folded the turns this request carried in `fold` into the summary: keep it, and how many of the oldest turns it holds now; it never fails the talk.
-          if (answer.summary && request.fold?.length) await keepTalkSummary(ref, answer.summary, (running?.covered ?? 0) + request.fold.length, Date.now(), historyOff).catch(() => undefined);
+          if (answer.summary && request.fold?.length) await keepTalkSummary(ref, answer.summary, (running?.covered ?? 0) + request.fold.length, Date.now(), historyOff, fromHistory).catch(() => undefined);
           // The mill ended the talk's session at its cap and began a fresh one from its key points: they are the talk's summary now (they hold every turn so far), and the turn says so (mw-pxji7y.3); it never fails the talk.
           const keyPoints = said.session?.session === 'refreshed' ? said.session.key_points : undefined;
-          if (keyPoints) await keepTalkSummary(ref, summaryOfKeyPoints(keyPoints), turns.length, Date.now(), historyOff).catch(() => undefined);
+          if (keyPoints) await keepTalkSummary(ref, summaryOfKeyPoints(keyPoints), turns.length, Date.now(), historyOff, fromHistory).catch(() => undefined);
           const id = await addTurn(ref, text, answer.answer, answer.words, session.length === 0 ? firstWhen : Date.now(), { fromHistory: fromHistory ? { noted: notedLines(answer.memory_update) } : undefined, keyPoints, opened: target?.title, stayed, unopened, done: ranDo?.lines, changes: applied, refused, added, already, unknown, links: answer.links?.slice(0, MAX_LINKS), studyWayLine: scope.quiz ? answer.study_way_line : undefined, quizGoalOffer: scope.quiz ? quizGoalOfferOf(answer.quiz_goal_offer, { kept: goal, once }, answer.quiz_goal_state) : undefined, guide: hebrewGuideOf(focus, answer), feedbackOffer: answer.feedback_offer?.summary, settingOffer: settingOfferOf(answer), bridge: answer.bridge ? resolveBridge(answer.bridge, missing) : undefined, greekOffer, rustyOffer, todayOffer, cleanQ: answer.question, spoken, pictures });
           pictured.current[ref] = undefined;
           ranDo?.undos.forEach((undo, i) => (undo ? holdUndo(id, i, undo) : undefined));

@@ -118,6 +118,8 @@ export interface TalkSummaryRow {
   when: number;
   /** written while Tutor may see History was Off, from turns that held nothing of History (mw-fi2wq9i.50): it is carried however the turns it covers were answered */
   historyFree?: true;
+  /** written by an answer from History, so it is not sent while Tutor may see History is Off, whatever turns it covers (mw-fi2wq9i.53) */
+  fromHistory?: true;
 }
 
 /** The Bible references found in a shared picture (src/data/repositories/pictureRefs.ts, mw-5r3p30.695), kept by the picture's fingerprint so it is never read twice. */

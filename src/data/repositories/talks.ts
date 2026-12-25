@@ -216,9 +216,10 @@ export function getTalkSummary(ref: string): Promise<TalkSummaryRow | undefined>
   return db.talkSummaries.get(ref);
 }
 
-/** Keeps the running summary of a conversation, replacing the one before: `covered` is how many of its oldest turns the summary holds, `historyFree` that it was written with History off. */
-export async function keepTalkSummary(ref: string, summary: string, covered: number, when = Date.now(), historyFree = false): Promise<void> {
-  await db.talkSummaries.put({ ref, summary, covered, when, ...(historyFree ? { historyFree: true as const } : {}) });
+/** Keeps the running summary of a conversation, replacing the one before: `covered` is how many of its oldest turns the summary holds, `historyFree` that it was written with History off, `fromHistory`
+ * that an answer from History wrote it. */
+export async function keepTalkSummary(ref: string, summary: string, covered: number, when = Date.now(), historyFree = false, fromHistory = false): Promise<void> {
+  await db.talkSummaries.put({ ref, summary, covered, when, ...(historyFree ? { historyFree: true as const } : {}), ...(fromHistory ? { fromHistory: true as const } : {}) });
 }
 
 /** Forgets one conversation (New talk): its turns, the pictures kept with them and its summary. */

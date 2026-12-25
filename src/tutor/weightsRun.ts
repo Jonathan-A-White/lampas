@@ -6,6 +6,7 @@
 import type { Registry, TutorClient, TutorRequest, WeightsReport } from 'voice-kit/talks';
 import { DEVICE_KEY_STORAGE_KEY } from '../config';
 import { localDate } from '../data/daily/dailyStore';
+import { linesHeldFromTutor } from '../data/repositories/memory';
 import { getTuned, keepTuned, type Tuned } from '../data/repositories/tuned';
 import { getDeviceKeyBytes } from '../services/deviceKey';
 import { forwardMisses, MAX_MISSES, type MissWorthAStory } from '../services/feedback';
@@ -116,11 +117,11 @@ const askTheGrind = (request: WeightsRequest): Promise<WeightsAnswer> => {
 
 const jsonBytes = (value: unknown): number => new TextEncoder().encode(JSON.stringify(value)).length;
 
-/** The report as plain data (a rate with nothing to rate has no `before`, not an undefined one), within the schema's limits, and without the screen 'nightly': building this very request notes a turn there, and it is no screen of his. */
-function plainReport(report: WeightsReport): WeightsReport {
+/** The report as plain data (a rate with nothing to rate has no `before`, not an undefined one), within the schema's limits, and without the screen 'nightly': building this very request notes a turn there, and it is no screen of his. While Tutor may see History is Off, a miss an answer from History recorded is not in it (`held`, mw-fi2wq9i.53). */
+function plainReport(report: WeightsReport, held: ReadonlySet<string>): WeightsReport {
   const plain = JSON.parse(JSON.stringify(report)) as WeightsReport;
   delete plain.screens[NIGHTLY_SCREEN];
-  plain.misses = plain.misses.slice(0, MAX_REPORT_MISSES);
+  plain.misses = plain.misses.filter((m) => !held.has(m.name) && !held.has(m.why)).slice(0, MAX_REPORT_MISSES);
   return plain;
 }
 
@@ -204,7 +205,7 @@ export async function tuneTheWeights(deps: NightDeps = {}): Promise<Night> {
     const forward = deps.forward ?? ((misses: MissWorthAStory[]) => forwardMisses(misses));
     const make = (shown: WeightsReport): Promise<WeightsRequest> => client.buildRequest(0, { report: shown, app_version: __APP_VERSION__ });
     // the report gives up its quietest screens while the request, with the facts and the catalogue the client adds, is over the cap
-    const plain = plainReport(report);
+    const plain = plainReport(report, await linesHeldFromTutor());
     let request = await make(plain);
     if (jsonBytes(request) > WEIGHTS_MAX_BYTES || Object.keys(plain.screens).length > MAX_SCREENS) {
       const base = request;
