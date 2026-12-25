@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.728
+_2026-12-25_
+- Fixed: Four names in the Greek Old Testament are no longer marked as guesses.
+
 ## 0.7.727
 _2026-12-25_
 - Fixed: In 1 Chronicles chapters 9 to 18, tapping an English word of the Old Testament now opens the Greek word behind it.
