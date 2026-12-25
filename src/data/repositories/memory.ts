@@ -114,7 +114,7 @@ const readStoredIndex = async (): Promise<StoredIndex | undefined> => {
 const writeStoredIndex = (index: StoredIndex) => db.settings.put({ key: INDEX_KEY, value: JSON.stringify(index) });
 
 /** The first line of a note, cut to a summary. */
-function summaryOf(text: string): string {
+export function summaryOf(text: string): string {
   const line = text.split('\n')[0].trim();
   return line.length <= MEMORY_SUMMARY_MAX ? line : line.slice(0, MEMORY_SUMMARY_MAX - 1).trimEnd() + '…';
 }

@@ -73,6 +73,10 @@ export function placesOf(stops: Iterable<HistoryStop>, query: string, now: numbe
   };
 }
 
+/** Whether the facts read for an answer (`asked`) gave it places from History: a read with the switch Off says only that it is off (mw-fi2wq9i.50). */
+export const readHistory = (asked: Record<string, unknown>): boolean =>
+  Object.entries(asked).some(([name, value]) => visitedQuery(name) !== undefined && typeof value === 'object' && value !== null && 'places' in value);
+
 /** What the fact holds now: `{history: 'off'}` and nothing more while the switch is Off; else the places, with this tab's own stops as they are now laid over those kept. */
 export async function visitedNow(query = ''): Promise<Read | { history: 'off' }> {
   if ((await getSetting(historyTutorSetting)) === 'off') return { history: 'off' };

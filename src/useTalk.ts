@@ -50,6 +50,8 @@ import { pendingOfferOf, settleOffer } from './talk/offers';
 import { filesOf, type OutgoingPicture } from './talk/pictures';
 import { answerDrawn } from './services/clientTiming';
 import { fetchOutcome, type FetchOutcome } from './services/talkFetch';
+import { notedLines, sessionTurns, toldSummary, toldTurns } from './data/toldTurns';
+import { readHistory } from './history/tutorFact';
 import { askTalk, buildTalkRequest, fitHistory, MAX_HISTORY_TURNS, MAX_LINKS, scopeRef, scopeTitle, summaryOfKeyPoints, talkNameOf, type TalkAnswer, type TalkFocus, type TalkScope } from './services/talk';
 import type { HebrewSounds } from './data/db';
 import { isOrphan, pendingOf, setPending, startRunning, talkKey, usePendingAsks, type AskState, type SentRef } from './pending/pendingAsks';
@@ -197,14 +199,19 @@ export function useTalk(
           ]);
           // What he lacks under the topic his words name, worked out here so the tutor picks from it and never guesses (mw-1vuvq6.5); a quiz is not a place to bridge
           const missing = levels && !scope.quiz && !scope.screen?.credits ? missingFoundations(text, levelsOf(levels), focus && 'term' in focus ? focus.term : undefined) : undefined;
+          // with Tutor may see History Off, what earlier answers took from History is not told again (mw-fi2wq9i.50, src/data/toldTurns.ts)
+          const historyOff = settings.historyTutor === 'off';
+          const told = toldTurns(turns, historyOff);
+          const running = toldSummary(kept, turns, historyOff);
+          const session = sessionTurns(turns, historyOff);
           // an offer still waiting for his tap rides with this message: the grind decides from his words whether it is a yes, a no or a request to hear it
-          const waiting = pendingOfferOf(turns, levels && levelsOf(levels));
+          const waiting = pendingOfferOf(told, levels && levelsOf(levels));
           // a goal he chose Just this time for earlier in this quiz is sent for this quiz alone
-          const once = turns.findLast((t) => t.quizGoalChoice === 'once')?.quizGoalOffer;
+          const once = told.findLast((t) => t.quizGoalChoice === 'once')?.quizGoalOffer;
           let sentAs: string | undefined;
           let sentRef: SentRef | undefined = resume;
           // the talk goes by its ref and the time of its first turn (the mill keeps one session for it); a first turn is kept with that very time, so the name is the same on every turn after it
-          const { talk, when: firstWhen } = talkNameOf(ref, turns, startedAt);
+          const { talk, when: firstWhen } = talkNameOf(ref, session, startedAt);
           const said: { session?: TalkSession } = {};
           // the Greek dial's step: the resources and works the tutor is told of follow it (resourcesForLevel)
           // the tutor's resources and works follow the higher of the two dials (mw-gdcyf98.3); the Greek offer, below, the Greek one
@@ -213,7 +220,7 @@ export function useTalk(
           // a screen that lists its settings (Settings) reported the list it had read when the sheet opened, an empty one while its read was out (mw-ar5k42b.34): the list is read again
           // here, so a request made before that read answered still names every setting
           const asking = scope.screen?.settings ? { ...scope, screen: fitScreen({ ...scope.screen, settings: await settingsForTutor() }) } : scope;
-          const request = fitHistory(await withTutorFacts(buildTalkRequest(asking, text, turns, solid, settings, focus, learner, grammar, way, resourcesForTutor(chosen, greekLevel), pictures.length, { kept: goal, once }, waiting?.offer, requests, profile, pronunciation, spoken, memory, missing, readerView, rusty, chosen.on.includes('logos') ? worksForTutor(works, scope.screen ? undefined : { book, chapter, ...(scope.verse ? { verse: scope.verse.n } : {}) }, text, greekLevel) : [], kept && { text: kept.summary, covered: kept.covered }, today, chapterMaps, readingSet, chapterSermons?.told), turns.length), Math.max(0, (kept?.covered ?? 0) - Math.max(0, turns.length - MAX_HISTORY_TURNS)), talk);
+          const request = fitHistory(await withTutorFacts(buildTalkRequest(asking, text, turns, solid, settings, focus, learner, grammar, way, resourcesForTutor(chosen, greekLevel), pictures.length, { kept: goal, once }, waiting?.offer, requests, profile, pronunciation, spoken, memory, missing, readerView, rusty, chosen.on.includes('logos') ? worksForTutor(works, scope.screen ? undefined : { book, chapter, ...(scope.verse ? { verse: scope.verse.n } : {}) }, text, greekLevel) : [], running && { text: running.summary, covered: running.covered }, today, chapterMaps, readingSet, chapterSermons?.told), turns.length), Math.max(0, (running?.covered ?? 0) - Math.max(0, turns.length - MAX_HISTORY_TURNS)), talk);
           const options = {
             key: getDeviceKeyBytes(),
             files: pictures.length ? filesOf(pictures) : undefined,
@@ -236,12 +243,14 @@ export function useTalk(
           // The answer asks for facts of the app first (`asks`): the sheet says what the tutor is looking at, the registry reads those facts (recording each ask-back) and the request goes again, in the same talk, with
           // them as `asked`. The second answer stands: what it asks for again is not read (a turn has two rounds). An answer that asks for nothing shows no such line (mw-t3xu9a.7).
           const asks = askedNames(answer.asks);
+          let fromHistory = false;
           if (asks.length > 0) {
             const looking = lookingLine(asks);
             void answerDrawn(sentAs);
             const followedAt = Date.now();
             set({ phase: 'waiting', question: text, startedAt, ...(sentRef ? { sent: sentRef } : {}), looking, ...withFocus });
             const asked = await askBack(asks, turns.length);
+            fromHistory = readHistory(asked);
             answer = await askTalk({ ...request, asked }, {
               ...options,
               tapAt: followedAt,
@@ -308,11 +317,11 @@ export function useTalk(
             refused.push(target ? 'Could not open the table: the answer opened another place' : 'Could not open the table: the talk was closed');
           }
           // The tutor folded the turns this request carried in `fold` into the summary: keep it, and how many of the oldest turns it holds now; it never fails the talk.
-          if (answer.summary && request.fold?.length) await keepTalkSummary(ref, answer.summary, (kept?.covered ?? 0) + request.fold.length).catch(() => undefined);
+          if (answer.summary && request.fold?.length) await keepTalkSummary(ref, answer.summary, (running?.covered ?? 0) + request.fold.length, Date.now(), historyOff).catch(() => undefined);
           // The mill ended the talk's session at its cap and began a fresh one from its key points: they are the talk's summary now (they hold every turn so far), and the turn says so (mw-pxji7y.3); it never fails the talk.
           const keyPoints = said.session?.session === 'refreshed' ? said.session.key_points : undefined;
-          if (keyPoints) await keepTalkSummary(ref, summaryOfKeyPoints(keyPoints), turns.length).catch(() => undefined);
-          const id = await addTurn(ref, text, answer.answer, answer.words, turns.length === 0 ? firstWhen : Date.now(), { keyPoints, opened: target?.title, stayed, unopened, done: ranDo?.lines, changes: applied, refused, added, already, unknown, links: answer.links?.slice(0, MAX_LINKS), studyWayLine: scope.quiz ? answer.study_way_line : undefined, quizGoalOffer: scope.quiz ? quizGoalOfferOf(answer.quiz_goal_offer, { kept: goal, once }, answer.quiz_goal_state) : undefined, guide: hebrewGuideOf(focus, answer), feedbackOffer: answer.feedback_offer?.summary, settingOffer: settingOfferOf(answer), bridge: answer.bridge ? resolveBridge(answer.bridge, missing) : undefined, greekOffer, rustyOffer, todayOffer, cleanQ: answer.question, spoken, pictures });
+          if (keyPoints) await keepTalkSummary(ref, summaryOfKeyPoints(keyPoints), turns.length, Date.now(), historyOff).catch(() => undefined);
+          const id = await addTurn(ref, text, answer.answer, answer.words, session.length === 0 ? firstWhen : Date.now(), { fromHistory: fromHistory ? { noted: notedLines(answer.memory_update) } : undefined, keyPoints, opened: target?.title, stayed, unopened, done: ranDo?.lines, changes: applied, refused, added, already, unknown, links: answer.links?.slice(0, MAX_LINKS), studyWayLine: scope.quiz ? answer.study_way_line : undefined, quizGoalOffer: scope.quiz ? quizGoalOfferOf(answer.quiz_goal_offer, { kept: goal, once }, answer.quiz_goal_state) : undefined, guide: hebrewGuideOf(focus, answer), feedbackOffer: answer.feedback_offer?.summary, settingOffer: settingOfferOf(answer), bridge: answer.bridge ? resolveBridge(answer.bridge, missing) : undefined, greekOffer, rustyOffer, todayOffer, cleanQ: answer.question, spoken, pictures });
           pictured.current[ref] = undefined;
           ranDo?.undos.forEach((undo, i) => (undo ? holdUndo(id, i, undo) : undefined));
           // The passages the tutor asked for are read from the app's own text in the background, after the answer is kept: he waits for nothing, the turn then says what was read,
