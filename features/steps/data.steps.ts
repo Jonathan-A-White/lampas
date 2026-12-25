@@ -38,6 +38,56 @@ let first: string;
 let second: string;
 let outDir: string;
 
+/** What one walk of every chapter file found, for the two whole-Bible scans: each fault names its book, chapter and verse. */
+type Walk = { files: number; shape: string[]; words: number; noStrongs: number; hebrew: string[] };
+let walked: Walk | undefined;
+
+/**
+ * Both scans' checks in one walk, made by whichever asks first, so 73 MB of JSON is read and parsed once. The faults are collected and each scan expects
+ * its list to be empty once: an expect() for every word outran the 40 s of a test on a loaded host (mw-fi2wq9i.49).
+ */
+function walkBible(index: BookIndex): Walk {
+  if (walked) return walked;
+  const shape: string[] = [];
+  const hebrew: string[] = [];
+  let files = 0;
+  let words = 0;
+  let noStrongs = 0;
+  for (const b of index.books) {
+    for (let n = 1; n <= b.chapters; n++) {
+      const c = readJson<Chapter>(chapterPath(b.code, n));
+      const at = `${b.code} ${n}`;
+      // a chapter read in Hebrew says so (the New Testament's files leave `lang` out and mean Greek)
+      if (b.lang === 'hbo' && c.lang !== 'hbo') shape.push(`${at} says lang ${c.lang}, not hbo`);
+      if (sourceLanguage(c) !== b.lang) shape.push(`${at} is read in ${sourceLanguage(c)}, not ${b.lang}`);
+      if (c.code !== b.code) shape.push(`${at} says code ${c.code}`);
+      if (c.book !== b.name) shape.push(`${at} says book ${c.book}, not ${b.name}`);
+      if (c.chapter !== n) shape.push(`${at} says chapter ${c.chapter}`);
+      if (c.verses.length !== b.verses[n - 1]) shape.push(`${at} has ${c.verses.length} verses, not ${b.verses[n - 1]}`);
+      for (const v of c.verses) {
+        if (!(v.g.length > 0)) shape.push(`${at}:${v.n} has no words`);
+        v.g.forEach((w, i) => {
+          if (w.e !== undefined && !(v.e[w.e]?.g ?? []).includes(i)) shape.push(`${at}:${v.n} ${w.t} points at English chunk ${w.e}, which does not name word ${i}`);
+        });
+      }
+      files++;
+      if (b.lang !== 'hbo') continue;
+      if (c.lang !== 'hbo' || c.translation !== 'msb') hebrew.push(`${at} says ${c.lang}/${c.translation}`);
+      for (const v of c.verses) {
+        for (const w of v.g) {
+          words++;
+          if (!w.t) hebrew.push(`${at}:${v.n} a word with no text`);
+          if (w.s === '') noStrongs++;
+          else if (!w.l || !c.lex[w.s]?.g) hebrew.push(`${at}:${v.n} ${w.t} ${w.s}`);
+          if (w.p && !c.parse[w.p]) hebrew.push(`${at}:${v.n} ${w.p}`);
+        }
+      }
+    }
+  }
+  walked = { files, shape, words, noStrongs, hebrew };
+  return walked;
+}
+
 const feature = await loadFeature('features/data.feature');
 
 describeFeature(feature, ({ Scenario }) => {
@@ -80,26 +130,8 @@ describeFeature(feature, ({ Scenario }) => {
       index = readJson<BookIndex>('public/data/index.json');
     });
     Then('each of its chapters has a file that parses with the shape the app reads', () => {
-      let files = 0;
-      for (const b of index.books) {
-        for (let n = 1; n <= b.chapters; n++) {
-          const c = readJson<Chapter>(chapterPath(b.code, n));
-          // a chapter read in Hebrew says so (the New Testament's files leave `lang` out and mean Greek)
-          if (b.lang === 'hbo') expect(c.lang).toBe('hbo');
-          expect(sourceLanguage(c)).toBe(b.lang);
-          expect(c.code).toBe(b.code);
-          expect(c.book).toBe(b.name);
-          expect(c.chapter).toBe(n);
-          expect(c.verses).toHaveLength(b.verses[n - 1]);
-          for (const v of c.verses) {
-            expect(v.g.length).toBeGreaterThan(0);
-            for (const w of v.g) {
-              expect(w.e === undefined || (v.e[w.e]?.g ?? []).includes(v.g.indexOf(w))).toBe(true);
-            }
-          }
-          files++;
-        }
-      }
+      const { files, shape } = walkBible(index);
+      expect(shape).toEqual([]);
       expect(files).toBe(1189);
       // data:build's and data:build:ot's output; ladder/el.json is scripts/ladder-el.ts's, audio/ is the recorded voice's timings (docs/data.md), and verses-<book>-<n>.json (the blog popup's small file of English) is scripts/verses-build.ts's
       const books = dataBooks('public/data');
@@ -235,28 +267,11 @@ describeFeature(feature, ({ Scenario }) => {
       index = readJson<BookIndex>('public/data/index.json');
     });
     Then('every chapter read in Hebrew says "hbo", and each of its words with a Strong\'s number has a headword and a gloss, and each with a parsing code has a decoding', () => {
-      const misses: string[] = [];
-      let words = 0;
-      let noStrongs = 0;
-      for (const b of index.books.filter((x) => x.lang === 'hbo')) {
-        for (let n = 1; n <= b.chapters; n++) {
-          const c = readJson<Chapter>(chapterPath(b.code, n));
-          if (c.lang !== 'hbo' || c.translation !== 'msb') misses.push(`${b.code} ${n} says ${c.lang}/${c.translation}`);
-          for (const v of c.verses) {
-            for (const w of v.g) {
-              words++;
-              if (!w.t) misses.push(`${b.code} ${n}:${v.n} a word with no text`);
-              if (w.s === '') noStrongs++;
-              else if (!w.l || !c.lex[w.s]?.g) misses.push(`${b.code} ${n}:${v.n} ${w.t} ${w.s}`);
-              if (w.p && !c.parse[w.p]) misses.push(`${b.code} ${n}:${v.n} ${w.p}`);
-            }
-          }
-        }
-      }
+      const { words, noStrongs, hebrew } = walkBible(index);
       expect(words).toBeGreaterThan(300_000);
       // the table gives a preposition with a pronoun suffix no Strong number (docs/data.md 'The Old Testament data')
       expect(noStrongs).toBeLessThan(7000);
-      expect(misses).toEqual([]);
+      expect(hebrew).toEqual([]);
     });
   });
 
