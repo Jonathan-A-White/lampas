@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.730
+_2026-12-25_
+- Fixed: in the Septuagint's Daniel, three sentences that sat one verse away from their Greek now open their words when tapped (Daniel 2:38, 3:9 and 7:27).
+
 ## 0.7.729
 _2026-12-25_
 - Fixed: In Psalms 38 to 60 (Greek 37 to 59) read from the Greek Old Testament, tapping an English word now opens the Greek word it translates, where there is one.
