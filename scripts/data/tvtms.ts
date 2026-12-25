@@ -1030,6 +1030,11 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: '2ki 6:3', head: 'And he said, Go.', greek: '2ki 6:2' },
   // mw-u2w5klk.349.443: Brenton's Daniel 9:4 ends 'we have sinned,', which Swete prints as the first word of 9:5 (ἡμάρτομεν).
   { usfm: 'dan 9:4', tail: 'we have sinned,', greek: 'dan 9:5' },
+  // mw-u2w5klk.349.450: Brenton's Daniel 2:39 begins with the last clause of Swete's 2:38 (σὺ εἶ ἡ κεφαλὴ ἡ χρυσῆ), his 3:8 ends with words whose Greek opens 3:9 (εἶπον ... τῷ βασιλεῖ)
+  // and his 7:28 begins with the last clause of Swete's 7:27 (ἕως καταστροφῆς τοῦ λόγου).
+  { usfm: 'dan 2:39', head: 'You are the head of gold.', greek: 'dan 2:38' },
+  { usfm: 'dan 3:8', tail: 'to the king, saying,', greek: 'dan 3:9' },
+  { usfm: 'dan 7:28', head: 'Hitherto is the end of the matter.', greek: 'dan 7:27' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

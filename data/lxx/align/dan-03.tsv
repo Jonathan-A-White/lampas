@@ -70,10 +70,7 @@ Dan.3:7	8	had	-		0.80
 Dan.3:7	9	up.	-		0.80
 Dan.3:8	1	Then	-		0.80
 Dan.3:8	2	and	-		0.80
-Dan.3:8	3	the Jews	9		0.80
-Dan.3:8	3	to	-		0.80
-Dan.3:8	4	king, saying,	-		0.80
-Dan.3:9	1	O	6		0.80
+Dan.3:9	1	to	-		0.80
 Dan.3:9	2	ever.	9,10		0.80
 Dan.3:10	1	O	-		0.80
 Dan.3:10	2	have made a decree	2,3,4		0.80
@@ -288,6 +285,7 @@ Dan.3:7	ok	it	44		0.80
 Dan.3:7	ok	lute,	21		0.80
 Dan.3:7	ok	kinds	24		0.80
 Dan.3:8	ok	certain	5		0.80
+Dan.3:9	ok	O	6		0.80
 Dan.3:10	ok	lute,	21		0.80
 Dan.3:10	ok	kinds	24		0.80
 Dan.3:11	ok	into	7		0.80
