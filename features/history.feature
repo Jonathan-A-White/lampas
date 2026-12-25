@@ -310,3 +310,16 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     When he taps the clock at the foot
     Then the dock is History, with John 1 marked "You are here"
     And 'You are here' is brought into view and no recent places open
+
+  Scenario: Asked where he read about faith, the tutor reads History only when it asks, and finds it
+    Given Lampas is opened on Romans 8 with a stop on Hebrews 11 "By Faith" yesterday
+    When he asks the tutor "where was I when I read about faith yesterday?" and it asks for "visited: faith yesterday"
+    Then the question goes without any of History
+    And the follow-up tells it Hebrews 11 "By Faith" and when he was there
+
+  Scenario: With the switch off the tutor is told only that his history is off
+    Given Lampas is opened on Romans 8 with a stop on Hebrews 11 "By Faith" yesterday
+    And the switch "Tutor may see History" is turned Off in Settings
+    When he asks the tutor "where was I when I read about faith yesterday?" and it asks for "visited"
+    Then nothing of History is in any request
+    And the follow-up tells it only that his history is off

@@ -65,7 +65,7 @@ describe('the rows', () => {
   });
 
   it('marks the settings that only matter to the tutor as AI, and no other row', () => {
-    expect(keys(ROWS.filter((r) => r.ai))).toEqual(['readTutor', 'hebrewDepth', 'tips', 'quizGoal']);
+    expect(keys(ROWS.filter((r) => r.ai))).toEqual(['readTutor', 'hebrewDepth', 'tips', 'quizGoal', 'historyTutor']);
   });
 
   it('marks Hand as drawn only with a licence, not greyed (mw-5r3p30.880); the Tutor door row is gone with its choice, the floating ? being the one door (mw-5r3p30.882)', () => {

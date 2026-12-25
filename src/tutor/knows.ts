@@ -45,6 +45,8 @@ export const BEARS_ON: Readonly<Record<string, Bearing>> = {
   variantWitnesses: 'screen',
   variantLessonsOffer: 'screen',
   crossRefs: 'screen',
+  // whether the tutor may read History when it asks (the fact `visited`, mw-fi2wq9i.11): what it may look up, not what he knows. Bible-talk is told it with every setting.
+  historyTutor: 'screen',
   rp2026English: 'screen',
   septuagint: 'screen',
   septuagintGaps: 'screen',
@@ -145,6 +147,7 @@ export const PROGRESS: Readonly<Record<string, string>> = {
   sermons: 'the sermons of the passage the talk holds, as the tutor may link or narrow them: the sheet\'s own rows for the verse (else the chapter) and those on the same theme, at most 12, with the verse\'s themes, at most 6 (src/sermons/forTutor.ts, the free index through src/sermons)',
   variants: "the variant units set in the verses the talk holds, while Settings > Variants is on: each reading in Greek and English with its witness spelled out, the chapter's count, and which reading he is reading under the reading set in force (src/tutor/variantFacts.ts)",
   today: "the items behind the Reader's chip 'Today · N of M', each with its title and whether he ticked it (src/data/learnerToday.ts)",
+  history: 'where he has been in his Bible, with when and how long (the fact `visited`, src/history/tutorFact.ts): read only when an answer asks for it, and told as off while Settings > Tutor may see History is Off',
 };
 
 export interface GrindKnows {
@@ -177,7 +180,7 @@ export const TUTOR_KNOWS: Readonly<Record<GrindKind, GrindKnows>> = {
     // which (mw-3ased2.3, mw-gdcyf98.3). The languages he reads is sent in `settings` (everySetting). The text of an Old Testament chapter goes under `hebrew` with `hebrew_words` (mw-gdcyf98.18),
     // from the Hebrew dial's Curious up; at Just English the request holds the English alone, and `hebrew_interest` tells the tutor why. `settings.hebrewDepth` is how it writes a Hebrew word.
     settings: { ...everySetting, greekPronunciation: 'pronunciation', greekInterest: 'greek_interest', hebrewInterest: 'hebrew_interest' },
-    progress: { words: 'solid_words', hebrewWords: 'learner', hebrewLadder: 'learner', hebrewReading: 'learner', hebrewRust: 'learner', grammar: 'learner_grammar', profile: 'learner_profile', memory: 'memory', requests: 'requests', studyWay: 'study_way', rusty: 'rusty', today: 'today', works: 'works', maps: 'maps', sermons: 'sermons', variants: 'variants' },
+    progress: { words: 'solid_words', hebrewWords: 'learner', hebrewLadder: 'learner', hebrewReading: 'learner', hebrewRust: 'learner', grammar: 'learner_grammar', profile: 'learner_profile', memory: 'memory', requests: 'requests', studyWay: 'study_way', rusty: 'rusty', today: 'today', works: 'works', maps: 'maps', sermons: 'sermons', variants: 'variants', history: 'asked' },
     notSent: {},
   },
   'verse-read': {
@@ -219,6 +222,7 @@ export const TUTOR_KNOWS: Readonly<Record<GrindKind, GrindKnows>> = {
       maps: 'A verdict on one reading is about that reading as he said it; the maps of its chapter have no part in it, and the verdict links nothing.',
       sermons: 'A verdict on one reading is about that reading as he said it; the sermons preached on its chapter have no part in it, and the verdict links nothing.',
       variants: 'A verdict on one reading is about that reading as he said it; the variant readings of the manuscripts have no part in it.',
+      history: 'A verdict on one reading is about that reading as he said it; where he has been in his Bible has no part in it.',
     },
   },
   tips: {
@@ -234,6 +238,7 @@ export const TUTOR_KNOWS: Readonly<Record<GrindKind, GrindKnows>> = {
       maps: 'A tip is about a feature he has not tried; which maps a chapter has is for the Bible talk to name and to link.',
       sermons: 'A tip is about a feature he has not tried; which sermons a passage has is for the Bible talk to name and to link.',
       variants: 'A tip is about a feature he has not tried; which variants a verse has is for the Bible talk to explain.',
+      history: 'A tip is about a feature he has not tried; where he has been is for the Bible talk to look up when he asks.',
     },
   },
 };
