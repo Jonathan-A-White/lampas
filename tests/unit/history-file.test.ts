@@ -16,6 +16,7 @@ import { arrowsNow, stepAlong } from '../../src/history/arrows';
 afterAll(() => db.close());
 
 const MIN = 60_000;
+const timeout = ASYNC_WAIT_MS;
 const AT = Date.UTC(2026, 11, 21, 7, 10);
 const place = (book: string, chapter: number, verse?: number): HistoryPlace => ({ book, chapter, ...(verse !== undefined && { verse }) });
 
@@ -193,7 +194,7 @@ describe('the recorder', () => {
     // the arrows still go back through what he did while paused
     expect(arrowsNow().back?.place.book).toBe('heb');
     stepAlong('back');
-    await vi.waitFor(() => expect(window.location.hash).toContain('b=heb'), { timeout: ASYNC_WAIT_MS });
+    await vi.waitFor(() => expect(window.location.hash).toContain('b=heb'), { timeout });
     setHistoryPaused(false);
     // the chapter on screen as he goes on is a stop once he has stayed on it, as when the app opens; what else he opened while paused is gone
     await goTo('psa', 8);
