@@ -298,7 +298,9 @@ async function openWithFaith(): Promise<void> {
 async function asksTheTutor(_: unknown, question: string, fact: string): Promise<void> {
   mill.replyFor = (input) => ({ status: 'answered', answer: { answer: 'asked' in input ? 'Here it is.' : 'One moment.', words: [], ...('asked' in input ? {} : { asks: [fact] }) } });
   await openTutor();
-  await user.type(within(tutorSheet()).getByRole('textbox', { name: 'Your message' }), question);
+  // pasted, not typed: a key at a time redraws the sheet fifty times, which a loaded host is slow at
+  await user.click(within(tutorSheet()).getByRole('textbox', { name: 'Your message' }));
+  await user.paste(question);
   await user.click(within(tutorSheet()).getByRole('button', { name: 'Send' }));
   await waitFor(() => expect(tutorSheet()).toHaveTextContent('Here it is.'));
 }
