@@ -6,6 +6,8 @@
 //   - they are the cwd's own real directories (the Laptop's main checkout): the tests run, whatever the diff;
 //   - they are borrowed (a symlink a Builder left with `npm run lxx:link`, or the Laptop's checkout): the tests run only when the work touches what they check (WATCHED, tests/support/lxx-watched.ts: the scripts the ship runs, the
 //     files it reads, the tests), so a leftover link cannot fail a gate on data the story did not change;
+//   - borrowed, and nothing at all differs from main (HEAD is main or an ancestor of it, nothing staged, unstaged or untracked): a run of main itself, not of a story's work, so the tests run: this is the daily whole pass
+//     of main in its scratch checkout, which would otherwise say 'all pass' over every one of them (mw-fnvjof.17.529);
 //   - the raw directory must be whole (RAW_MARKERS: TVTMS and Brenton's English, not Swete and TAGNT alone, which `lxx:pending --no-morpheus` fetches; mw-u2w5klk.816);
 //   - no sources anywhere: skipped, with one line saying so; never a failure.
 //   - the Morpheus cache must be whole: a cache file for every book that has a choices file (a ship derives a book with no cache without Morpheus and leaves its chapters pending, which a test reads as 'ENOENT .../gen/24.json'),
@@ -107,6 +109,8 @@ export function decideLxxRealData(probe: LxxProbe): LxxRealData {
   if (!borrowed) return { run: true, ...dirs, line: `lxx real-data tests (lxx-align-choose.test.ts, Genesis 1 to 11 with the model pass): RUN on the sources of ${where}` };
   const files = probe.changed();
   if (files === null) return { run: true, ...dirs, line: `lxx real-data tests (lxx-align-choose.test.ts, Genesis 1 to 11 with the model pass): RUN on the sources of ${where} (git could not say what changed)` };
+  // the daily whole pass of main: a scratch checkout, its sources borrowed and nothing differing (mw-fnvjof.17.529)
+  if (files.length === 0) return { run: true, ...dirs, line: `lxx real-data tests (lxx-align-choose.test.ts, Genesis 1 to 11 with the model pass): RUN on the sources of ${where}: nothing differs from main, so this is a run of main itself` };
   const hit = touches(files);
   if (hit.length > 0) return { run: true, ...dirs, line: `lxx real-data tests (lxx-align-choose.test.ts, Genesis 1 to 11 with the model pass): RUN on the sources of ${where}, the work touches ${hit[0]}${hit.length > 1 ? ` and ${hit.length - 1} more` : ''}` };
   return { run: false, ...dirs, line: `lxx real-data tests (lxx-align-choose.test.ts, Genesis 1 to 11 with the model pass): SKIPPED, the sources are borrowed from ${where} and the work touches none of ${WATCHED.slice(0, 4).join(', ')} or the rest of WATCHED` };
