@@ -1,0 +1,62 @@
+ref	run	text	g	mark	confidence
+Psa.42:1	1	O	-		0.80
+Psa.42:1	2	plead	-		0.80
+Psa.42:1	3	cause,	-		0.80
+Psa.42:1	3	against	12		0.80
+Psa.42:1	3	an	-		0.80
+Psa.42:1	3	ungodly	14,15		0.80
+Psa.42:1	3	nation:	13		0.80
+Psa.42:1	3	deliver	21		0.80
+Psa.42:1	4	the	-		0.80
+Psa.42:1	5	crafty	20		0.80
+Psa.42:2	1	O	-		0.80
+Psa.42:2	2	strength:	5		0.80
+Psa.42:2	2	therefore	7,8		0.80
+Psa.42:2	2	have you	-		0.80
+Psa.42:2	2	cast	9		0.80
+Psa.42:2	3	off?	-		0.80
+Psa.42:2	4	why	12,13		0.80
+Psa.42:2	4	do I	-		0.80
+Psa.42:2	4	go	15		0.80
+Psa.42:2	4	sad of countenance,	14		0.80
+Psa.42:2	4	while	16,17		0.80
+Psa.42:2	5	oppresses	18		0.80
+Psa.42:3	1	forth	-		0.80
+Psa.42:3	2	have led	10		0.80
+Psa.42:3	3	tabernacles.	20,21		0.80
+Psa.42:4	1	I will	-		0.80
+Psa.42:4	2	in	-		0.80
+Psa.42:4	3	of	5		0.80
+Psa.42:4	4	who	10		0.80
+Psa.42:4	5	my	-		0.80
+Psa.42:4	6	will give thanks to	-		0.80
+Psa.42:4	7	O	-		0.80
+Psa.42:5	1	you	-		0.80
+Psa.42:5	1	very sad,	-		0.80
+Psa.42:5	1	O my	-		0.80
+Psa.42:5	2	therefore	6,7		0.80
+Psa.42:5	2	do you	-		0.80
+Psa.42:5	2	trouble	8		0.80
+Psa.42:5	3	in	-		0.80
+Psa.42:5	4	will give thanks	-		0.80
+Psa.42:5	5	who is	-		0.80
+Psa.42:5	6	of	-		0.80
+Psa.42:5	7	countenance,	-		0.80
+Psa.42:5	7	and	-		0.80
+Psa.42:5	7	my	-		0.80
+Psa.42:1	fix	Judge	3		0.80
+Psa.42:1	fix	plead	8		0.80
+Psa.42:1	fix	deliver me	21,22		0.80
+Psa.42:1	fix	my cause,	9,10,11		0.80
+Psa.42:2	fix	cast me off?	9,10		0.80
+Psa.42:3	fix	Send forth	0		0.80
+Psa.42:4	fix	I will give thanks to	15		0.80
+Psa.42:4	fix	my youth:	12,13,14		0.80
+Psa.42:5	fix	countenance,	19		0.80
+Psa.42:5	fix	Therefore	0,1		0.80
+Psa.42:5	fix	very sad,	2		0.80
+Psa.42:5	fix	in	11		0.80
+Psa.42:5	fix	to him,	16		0.80
+Psa.42:5	fix	health	17		0.80
+Psa.42:5	fix	I will give thanks	15		0.80
+Psa.42:5	fix	my God.	21,22,23		0.80

@@ -1,0 +1,108 @@
+ref	run	text	g	mark	confidence
+Psa.40:1	1	a	-		0.80
+Psa.40:1	2	of	4		0.80
+Psa.40:2	1	is	-		0.80
+Psa.40:2	2	man who thinks,	2		0.80
+Psa.40:2	3	the	-		0.80
+Psa.40:2	4	needy:	6		0.80
+Psa.40:2	5	shall deliver	10		0.80
+Psa.40:2	6	an	-		0.80
+Psa.40:3	1	May the	-		0.80
+Psa.40:3	2	preserve him and	-		0.80
+Psa.40:3	3	alive,	-		0.80
+Psa.40:3	4	the	-		0.80
+Psa.40:3	5	of	-		0.80
+Psa.40:4	1	May the	-		0.80
+Psa.40:4	2	the	-		0.80
+Psa.40:4	3	of	-		0.80
+Psa.40:4	4	pain;	5		0.80
+Psa.40:4	4	you have made	11		0.80
+Psa.40:4	5	sickness.	13,14		0.80
+Psa.40:5	1	O	-		0.80
+Psa.40:5	2	mercy upon	-		0.80
+Psa.40:5	3	my	-		0.80
+Psa.40:5	4	have sinned against	10		0.80
+Psa.40:6	1	Mine	2		0.80
+Psa.40:6	2	have	-		0.80
+Psa.40:6	3	against	-		0.80
+Psa.40:6	4	saying,	-		0.80
+Psa.40:6	5	shall	-		0.80
+Psa.40:6	6	his	-		0.80
+Psa.40:6	7	perish?	9		0.80
+Psa.40:7	1	he	-		0.80
+Psa.40:7	2	to	3		0.80
+Psa.40:7	3	me,	-		0.80
+Psa.40:7	3	his	-		0.80
+Psa.40:7	4	to	-		0.80
+Psa.40:7	5	he	-		0.80
+Psa.40:7	5	went forth	13,14		0.80
+Psa.40:7	6	in like manner.	-		0.80
+Psa.40:8	1	devised	-		0.80
+Psa.40:8	2	hurt.	-		0.80
+Psa.40:9	1	They	-		0.80
+Psa.40:9	1	denounced	2		0.80
+Psa.40:9	1	a	-		0.80
+Psa.40:9	1	wicked	1		0.80
+Psa.40:9	2	saying,	-		0.80
+Psa.40:9	2	Now	5		0.80
+Psa.40:9	2	that he	6		0.80
+Psa.40:9	2	lies,	7		0.80
+Psa.40:9	2	shall he	-		0.80
+Psa.40:9	3	up	-		0.80
+Psa.40:10	1	even	-		0.80
+Psa.40:10	2	of	4		0.80
+Psa.40:10	2	my	-		0.80
+Psa.40:10	3	in	7		0.80
+Psa.40:10	3	whom	-		0.80
+Psa.40:10	4	trusted,	9		0.80
+Psa.40:10	5	lifted up	14		0.80
+Psa.40:10	5	his	-		0.80
+Psa.40:10	5	heel	17		0.80
+Psa.40:11	1	O	-		0.80
+Psa.40:11	2	compassion upon	-		0.80
+Psa.40:11	3	up,	-		0.80
+Psa.40:11	4	I shall	-		0.80
+Psa.40:12	1	you have	-		0.80
+Psa.40:12	2	in	-		0.80
+Psa.40:12	3	my	-		0.80
+Psa.40:12	4	shall	-		0.80
+Psa.40:13	1	you did	-		0.80
+Psa.40:13	2	of	3		0.80
+Psa.40:13	2	my	-		0.80
+Psa.40:13	3	have	-		0.80
+Psa.40:14	1	be the	-		0.80
+Psa.40:14	2	of	-		0.80
+Psa.40:14	3	So	-		0.80
+Psa.40:14	4	it, so	-		0.80
+Psa.40:14	5	it.	-		0.80
+Psa.40:1	ok	David.	5		0.80
+Psa.40:7	ok	came	2		0.80
+Psa.40:12	ok	delighted	4		0.80
+Psa.40:12	ok	me,	5		0.80
+Psa.40:13	ok	ever.	12		0.80
+Psa.40:14	ok	everlasting,	7		0.80
+Psa.40:14	ok	everlasting.	11		0.80
+Psa.40:3	fix	preserve him and keep him alive,	1,2		0.80
+Psa.40:5	fix	have mercy upon	3		0.80
+Psa.40:5	fix	I have sinned against	10		0.80
+Psa.40:5	fix	my soul;	6,7,8		0.80
+Psa.40:6	fix	shall he die,	7		0.80
+Psa.40:6	fix	his name	10,11,12		0.80
+Psa.40:7	fix	he gathered	10		0.80
+Psa.40:7	fix	his heart	7,8,9		0.80
+Psa.40:8	fix	my enemies	7,8,9		0.80
+Psa.40:8	fix	whispered	0,1,2,5		0.80
+Psa.40:8	fix	against me;	3,4		0.80
+Psa.40:8	fix	they devised	12		0.80
+Psa.40:8	fix	my hurt.	13,14		0.80
+Psa.40:9	fix	rise up	10,11		0.80
+Psa.40:9	fix	again?	9		0.80
+Psa.40:10	fix	I trusted,	9		0.80
+Psa.40:10	fix	my peace,	5,6		0.80
+Psa.40:10	fix	in whom	7,8		0.80
+Psa.40:10	fix	who	10		0.80
+Psa.40:11	fix	have compassion upon	3		0.80
+Psa.40:12	fix	I know	2		0.80
+Psa.40:12	fix	my enemy	10,11,12		0.80
+Psa.40:14	fix	So be it,	12		0.80
+Psa.40:14	fix	so be it.	13		0.80

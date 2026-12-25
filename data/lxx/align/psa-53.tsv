@@ -1,0 +1,42 @@
+ref	run	text	g	mark	confidence
+Psa.53:1	1	of instruction	5		0.80
+Psa.53:1	1	by David,	7		0.80
+Psa.53:1	1	when	-		0.80
+Psa.53:1	2	Ziphites came and said to Saul, Behold, is not David hid with us?	-		0.80
+Psa.53:3	1	O	-		0.80
+Psa.53:3	2	might.	11		0.80
+Psa.53:4	1	O	-		0.80
+Psa.53:4	2	to	-		0.80
+Psa.53:4	3	of	-		0.80
+Psa.53:5	1	strangers	1		0.80
+Psa.53:5	1	have risen up	-		0.80
+Psa.53:5	2	men have	-		0.80
+Psa.53:5	3	life:	9		0.80
+Psa.53:5	3	they have	-		0.80
+Psa.53:6	1	assists	-		0.80
+Psa.53:6	2	is	-		0.80
+Psa.53:6	3	of	-		0.80
+Psa.53:7	1	shall	-		0.80
+Psa.53:7	2	to	3		0.80
+Psa.53:7	3	utterly destroy	10		0.80
+Psa.53:7	3	them	-		0.80
+Psa.53:8	1	I will	-		0.80
+Psa.53:8	2	to	-		0.80
+Psa.53:8	3	I will give thanks to	3		0.80
+Psa.53:8	4	O Lord;	-		0.80
+Psa.53:8	5	it is	-		0.80
+Psa.53:9	1	you have delivered	4		0.80
+Psa.53:9	2	of	-		0.80
+Psa.53:9	3	affliction,	3		0.80
+Psa.53:9	4	my	-		0.80
+Psa.53:9	5	has seen	-		0.80
+Psa.53:9	6	desire	-		0.80
+Psa.53:5	fix	against	3		0.80
+Psa.53:5	fix	have risen up	2		0.80
+Psa.53:6	fix	assists	4		0.80
+Psa.53:6	fix	helper	9		0.80
+Psa.53:7	fix	He shall return	0		0.80
+Psa.53:7	fix	them	11		0.80
+Psa.53:9	fix	my eye	12,13,14		0.80
+Psa.53:9	fix	has seen my desire upon	7,11		0.80
+Psa.53:9	fix	my enemies.	8,9,10		0.80
