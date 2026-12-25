@@ -13,6 +13,7 @@ import { putAtLevels } from './levels';
 import { forgetTrail } from '../../src/nav/lastRoute';
 import { forgetScrolls } from '../../src/nav/scrollMemory';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { stayDownPastLongPress } from '../../tests/support/finger-down';
 import { seedHisWords } from '../../tests/support/his-words';
 import { openSettingsGroup, leaveSettings } from '../../tests/support/settings-pages';
@@ -38,6 +39,8 @@ async function waitForReader(): Promise<void> {
 
 async function openFresh(): Promise<void> {
   cleanup();
+  vi.unstubAllGlobals();
+  holdCopiedTimers(); // the word-order toast would go by itself after 2.5 s on the host's clock
   stubChapterFetch();
   await db.open();
   await Promise.all([db.words.clear(), db.meta.clear(), db.settings.clear(), db.grammarLevels.clear()]);

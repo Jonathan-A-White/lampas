@@ -15,6 +15,7 @@ import { forgetTrail } from '../../src/nav/lastRoute';
 import { stayDownPastLongPress } from '../../tests/support/finger-down';
 import { afterTurns } from '../../tests/support/turns';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { closeDatabase } from './close-database';
 
 // jsdom has no scrollIntoView: a row a link opens Settings at scrolls to itself
@@ -42,6 +43,7 @@ async function open(place: keyof typeof PLACES, saved: Record<string, string> = 
   clearBus();
   forgetTrail();
   vi.unstubAllGlobals();
+  holdCopiedTimers(); // the word-order toast would go by itself after 2.5 s on the host's clock
   window.localStorage.clear();
   await db.open();
   await Promise.all([db.meta.clear(), db.settings.clear(), db.words.clear()]);
