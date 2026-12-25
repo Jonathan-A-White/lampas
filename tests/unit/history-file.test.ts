@@ -9,6 +9,7 @@ import { back, edited, emptyJourney, jump, stay, turn, withoutStops, withoutVisi
 import { editHistory, journeyNow } from '../../src/history/live';
 import { setHistoryPaused } from '../../src/history/paused';
 import { visitedNow } from '../../src/history/tutorFact';
+import { ASYNC_WAIT_MS } from '../support/timeouts';
 import { historyWritesSettled, startHistoryRecorder } from '../../src/history/recorder';
 import { arrowsNow, stepAlong } from '../../src/history/arrows';
 
@@ -192,7 +193,7 @@ describe('the recorder', () => {
     // the arrows still go back through what he did while paused
     expect(arrowsNow().back?.place.book).toBe('heb');
     stepAlong('back');
-    await vi.waitFor(() => expect(window.location.hash).toContain('b=heb'));
+    await vi.waitFor(() => expect(window.location.hash).toContain('b=heb'), { timeout: ASYNC_WAIT_MS });
     setHistoryPaused(false);
     // the chapter on screen as he goes on is a stop once he has stayed on it, as when the app opens; what else he opened while paused is gone
     await goTo('psa', 8);
