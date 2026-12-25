@@ -71,6 +71,8 @@ const scrollTop = (page: Page) => box(page).evaluate((el) => el.scrollTop);
 async function openAt(page: Page, address: string, name: string, settings: Record<string, string> = {}): Promise<void> {
   await page.clock.install();
   await openUnlocked(page);
+  // the page's Date stands still while the app is on Romans 8: a loaded host can be there longer than the ten seconds that make it a stop nobody asked for (OPENING_MS, src/history/recorder.ts)
+  await page.clock.setFixedTime(Date.now());
   await page.goto('/');
   await expect(box(page)).toBeVisible();
   await keepSettings(page, { immersiveHint: 'off', ...settings });
@@ -78,6 +80,8 @@ async function openAt(page: Page, address: string, name: string, settings: Recor
   await page.reload();
   await expect(title(page, name)).toBeVisible();
   await expect(page.locator('[data-verse="1"]').first()).toBeAttached();
+  // it runs again from here, so the chapter asked for is read and made a stop
+  await page.clock.setSystemTime(await page.evaluate(() => Date.now()));
   await page.clock.runFor(45_000);
   await expect.poll(async () => (await stops(page)).length).toBeGreaterThan(0);
   await untilStill(page, ['[data-reader]', '.place-box']);
