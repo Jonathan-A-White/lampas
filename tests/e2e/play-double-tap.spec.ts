@@ -3,12 +3,15 @@
 // its place and the chapter's name grows; in a sheet the bar pushes the text up. The second tap of a thumb's double tap, at the same point, then landed on what the first one put
 // there: it stopped the reading (nothing heard), turned the Reader to Greek, or opened 'Choose a book' over the reading.
 // At 390x844 with a touch screen and the settle moment as on his phone (lampas.settleMs is put back from openUnlocked's 0), John 2 in English is read by the recording (a stub: a WAV
-// of silence and timings of 4 s a verse) and by the phone voice (the package's honest speech fake), and each Play is tapped twice (tapTwice, tests/support/gesture.ts, on the page's
+// of silence and timings of 4 s a verse, 30 s for the verses a test starts) and by the phone voice (the package's honest speech fake), and each Play is tapped twice (tapTwice, tests/support/gesture.ts, on the page's
 // clock). Right: the reading goes on, the speaking bar is up, the recording's element is playing a second later, and nothing else on the page acted.
 // The sweep (the story's second criterion): every Play that swaps the page into the speaking bar: the Verse view's 'Play verse 5' and 'Play again' (BarSlot level 2), the Reader
 // header's 'Read from the top' and a verse's own 'Hear the verse' (level 1), a screen's 'Read aloud' at the shell's foot (level 0) and the Talk sheet's 'Read aloud' (level 3), by
 // the recording's bar (RecordedBar) and by voice-kit's SpeakingBar alike. (The header's button is named 'Read from here' only while a verse is selected, which is while its Verse
 // view covers the header: it is the same button and cannot be tapped then.)
+// A look at what plays must not be outrun by the reading's own end, however late a loaded host gets to it (mw-fi2wq9i.37). The phone voice moves by the page's clock, so its
+// taps leave that clock paused (keepPaused) and only the spec runs it on. The recording's element moves in real time whatever the page's clock does, and its 'timeupdate' ends
+// the verse: so the verses a test starts (1, 3 and 5) are long ones in the stub.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { honestSpeech, isSpeaking, spoken } from '../support/honest-fakes';
 import { makeFakePostern } from '../support/fake-postern';
@@ -29,11 +32,14 @@ test.beforeEach(async ({ page }) => {
 
 const VERSES = 25;
 const EACH = 4;
+/** The verses a test starts, each LONG seconds of the recording: a look that comes that late after the taps still finds it playing. */
+const STARTED = new Set([1, 3, 5]);
+const LONG = 30;
 const TITLE = 0.5;
 const AUDIO = 'https://openbible.com/audio/test/jhn-2.wav';
-const DURATION = TITLE + VERSES * EACH + 0.5;
 /** The second of the recording verse `n` starts at. */
-const startOf = (n: number): number => TITLE + (n - 1) * EACH;
+const startOf = (n: number): number => Array.from({ length: n - 1 }, (_, i) => (STARTED.has(i + 1) ? LONG : EACH)).reduce((at, long) => at + long, TITLE);
+const DURATION = startOf(VERSES + 1) + 0.5;
 
 /** A mono 8-bit WAV of `seconds` of silence at 8000 Hz. */
 function silence(seconds: number): Buffer {
@@ -189,6 +195,7 @@ for (const gap of [150, 60, 300]) {
     await openJohn2(page, 'recording');
     const view = await listenAtVerse5(page);
     await tapTwice(page, view.getByRole('button', { name: 'Play verse 5', exact: true }), gap, { touch: true });
+    if (gap === 150) await page.waitForTimeout(5000); // a real-time hold: a host that looks that much later than the taps (in one test only: it costs the gate 5 s)
     await playsOn(page, 'recording', 2, startOf(5));
     // the foot never went back to Play: the second tap did not stop it
     await expect(view.locator('[data-listen-stop]')).toBeVisible();
@@ -201,7 +208,7 @@ for (const gap of [150, 60, 300]) {
 test("the Verse view, John 2:5 read by the phone voice: 'Play verse 5' tapped twice 150 ms apart plays on", async ({ page }) => {
   await openJohn2(page, 'phone');
   const view = await listenAtVerse5(page);
-  await tapTwice(page, view.getByRole('button', { name: 'Play verse 5', exact: true }), 150, { touch: true });
+  await tapTwice(page, view.getByRole('button', { name: 'Play verse 5', exact: true }), 150, { touch: true, keepPaused: true });
   await playsOn(page, 'phone', 2, 0);
   await expect(view.locator('[data-listen-stop]')).toBeVisible();
   await expect(view.getByRole('button', { name: 'Play verse 5', exact: true })).toHaveCount(0);
@@ -212,7 +219,11 @@ test("the Verse view, John 2:5 heard to its end by the recording: 'Play again' t
   const view = await listenAtVerse5(page);
   await view.getByRole('button', { name: 'Play verse 5', exact: true }).click();
   await expect(barIn(page, 2)).toHaveCount(1);
-  // the verse is 4 s of the recording: it ends by itself and the foot offers it again
+  // once it sounds, the element is moved to the verse's last second (the verse is long, above): it then ends by itself and the foot offers it again
+  await expect.poll(async () => ((await audioNow(page))?.at ?? 0) > startOf(5), 'the verse is sounding').toBe(true);
+  await page.evaluate((at) => {
+    (window as unknown as { lampasAudio: HTMLMediaElement }).lampasAudio.currentTime = at;
+  }, startOf(6) - 1);
   const again = view.getByRole('button', { name: 'Play again', exact: true });
   await expect(again).toBeVisible();
   await pageTime(page, 1000);
@@ -235,7 +246,7 @@ for (const [name, voice] of VOICES) {
     test(`the Reader, John 2 read by ${name}: 'Read from the top' tapped twice ${gap} ms apart reads on in English and opens nothing`, async ({ page }) => {
       await openJohn2(page, voice);
       const before = await hashOf(page);
-      await tapTwice(page, page.getByRole('button', { name: 'Read from the top', exact: true }), gap, { touch: true });
+      await tapTwice(page, page.getByRole('button', { name: 'Read from the top', exact: true }), gap, { touch: true, keepPaused: voice === 'phone' });
       await playsOn(page, voice, 1, 0);
       await expect(page.locator('[data-reading-bar]')).toContainText('Reading verse 1');
       await readerOnlyReads(page, before);
@@ -249,7 +260,7 @@ for (const [name, voice] of VOICES) {
     // English | Weave | Greek is wider: the header is laid out another way, and what slides under the thumb is another control
     await openJohn2(page, voice, 'view=english');
     const before = await hashOf(page);
-    await tapTwice(page, page.getByRole('button', { name: 'Read from the top', exact: true }), 150, { touch: true });
+    await tapTwice(page, page.getByRole('button', { name: 'Read from the top', exact: true }), 150, { touch: true, keepPaused: voice === 'phone' });
     await expect(bar(page)).toHaveCount(1);
     await pageTime(page, 1000);
     await expect(bar(page)).toHaveAttribute('data-state', 'playing');
@@ -263,7 +274,7 @@ for (const [name, voice] of VOICES) {
   test(`the Reader, John 2:3 read by ${name}: the verse's own 'Hear the verse' tapped twice 150 ms apart reads the verse on and opens nothing`, async ({ page }) => {
     await openJohn2(page, voice);
     const before = await hashOf(page);
-    await tapTwice(page, page.locator('[data-verse="3"]').getByRole('button', { name: 'Hear the verse', exact: true }), 150, { touch: true });
+    await tapTwice(page, page.locator('[data-verse="3"]').getByRole('button', { name: 'Hear the verse', exact: true }), 150, { touch: true, keepPaused: voice === 'phone' });
     await playsOn(page, voice, 1, startOf(3));
     await expect(page.locator('[data-reading-bar]')).toContainText('Reading verse 3');
     await readerOnlyReads(page, before);
@@ -279,7 +290,7 @@ test("a screen's 'Read aloud' (the shell's foot, level 0) tapped twice 150 ms ap
   await expect(read).toBeVisible();
   await pageTime(page, 2000);
   const before = await hashOf(page);
-  await tapTwice(page, read, 150, { touch: true });
+  await tapTwice(page, read, 150, { touch: true, keepPaused: true });
   await playsOn(page, 'phone', 0, 0);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await hashOf(page), 'the address').toBe(before);
@@ -307,7 +318,7 @@ test("the Talk sheet's 'Read aloud' (level 3) tapped twice 150 ms apart by the p
   const read = sheet.getByRole('button', { name: 'Read aloud', exact: true });
   await expect(read).toBeVisible();
   const before = await hashOf(page);
-  await tapTwice(page, read, 150, { touch: true });
+  await tapTwice(page, read, 150, { touch: true, keepPaused: true });
   await playsOn(page, 'phone', 3, 0);
   // the sheet is still the one sheet, on the same address
   await expect(page.getByRole('dialog')).toHaveCount(1);
