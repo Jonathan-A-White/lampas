@@ -1,0 +1,85 @@
+{
+  "description": "He asks from Help, whose thirteen pages are all sent as screen facts, how to get back to the chapter he was reading: the answer comes from the History page and changes nothing.",
+  "schemaVersion": "1",
+  "request": {
+    "reference": "Help",
+    "question": "How do I get back to the chapter I was reading before?",
+    "history": [],
+    "solid_words": [],
+    "settings": {},
+    "screen": {
+      "name": "Help",
+      "facts": [
+        {
+          "label": "The Reader",
+          "value": "Chapters, words and verses. The title opens the chapter picker. A verse number opens the Verse view (Listen, Read it aloud, Practise, Share, Memorize); hold it to copy, drag for a range. A word opens its sheet. An Old Testament chapter reads in Hebrew, or with Old Testament in Greek (Septuagint) on, in Swete’s Greek with Brenton’s English. Its title gives both numberings: Psalms 23 (Greek 22); a…"
+        },
+        {
+          "label": "History",
+          "value": "Where you have been, and the way back. At the foot of the Reader, Back returns to the place you came from. Forward goes again to where you went back from. Hold Back for where this sitting began, or Forward for as far as you had gone. The clock between them opens your last few places; with History beside the passage, it shows where you are there. History, in Tools, has Places (Journey, a List you…"
+        },
+        {
+          "label": "Greek and Hebrew",
+          "value": "How much you see. Lampas opens in English; Settings, Which languages? chooses English only, Greek, Hebrew or both. Dials: How much Greek? and How much Hebrew? Below the dials, Old Testament in Greek (Septuagint) is Off to start, from Curious up; hold Hebrew or Greek in the header to flip it. The switch: English | Greek; from Dipping a toe, English | Weave | Greek; Weave aligns Swete’s Greek and B…"
+        },
+        {
+          "label": "Goal",
+          "value": "Where you are and what to learn next. Goal shows where you are on the grammar of the language you are learning. Choose a goal, and Learn next opens the lesson that brings you nearer to it. Optional on the Goal screen: a course in the standard symbols for the sounds of Greek (the IPA), and short lessons on the Hard sounds an English ear finds hard. Nothing else in Lampas needs them. A Try it step…"
+        },
+        {
+          "label": "The ladders",
+          "value": "Lessons and Drill it. Grammar is a ladder of ideas, each with a lesson card. Drill it proves an idea only on questions you have not been asked before; when too few are left it says More questions are on their way, and proves nothing meanwhile. An idea you missed and then answer right is marked to confirm, and counts as known only when a new question on it is right; a miss returns it to missed. A…"
+        },
+        {
+          "label": "Words",
+          "value": "New words, Quick test, Parsing drill. In Tools, Words lists the words you are learning. New words each day (from Learning on the dial) offers the commonest words of the chapter you do not have; Got it adds one. Where both languages are chosen, Words and Review show a Greek | Hebrew switch; the Quick test asks both, the Parsing drill the language you are in. A Septuagint word’s card says how Lampa…"
+        },
+        {
+          "label": "Review",
+          "value": "What is due, and Today. In Tools, Review asks the words and ideas that are due; with both languages chosen it asks the side the switch is on. A word you pick right asks how well you knew it: Know it well moves it up a step at once, Kind of counts as a right, Don’t know brings it back tomorrow. Going on without a tap counts as Kind of. After a wrong answer, Study this links to what teaches it: the…"
+        },
+        {
+          "label": "Paradigms",
+          "value": "Tables of endings. In Tools, Paradigms are tables of endings, opened as you learn the grammar. A table opened from a word’s sheet, or a Review ending card, can show that word’s own forms: This word | The pattern. Every form the New Testament uses is laid in its cells; a cell the text never uses says not in the NT, and a tap on a form opens the Reader there. From a Septuagint word, This word also…"
+        },
+        {
+          "label": "Memorize",
+          "value": "Learn a verse by heart. A Memorize button on a verse, a passage or a row of a verse list puts it on the schedule, in English or in the language of the verse your dials allow. Memorize, in Tools, shows Due today with Start, and Your verses with the step each is on. With the Septuagint on (see Greek and Hebrew), an Old Testament verse is learned in Swete’s Greek. In a session, hold the bar to say t…"
+        },
+        {
+          "label": "The tutor",
+          "value": "Ask about a verse, a word or a screen. The floating ? on your hand’s side (Settings > Hand) asks the tutor about what is in front of you: hold to talk, type, or send a picture. Its changes have an Undo. Two fingers tapped on a screen put the ? away. Tap the screen with two fingers to bring the ? back. In the Reader they start immersive reading. Three fingers turn Hands-free on or off (Settings >…"
+        },
+        {
+          "label": "Your Logos library, maps and sermons",
+          "value": "Books you own, maps and sermons. If you own Logos, Your Logos library (in Tools) lists the books Lampas opens, each Off, On or Pinned; Import reads your list. On a verse, In Logos opens it in your Bible. Maps · N opens a verse’s maps. Timeline and Split dock; the name changes it; the Menu’s Split, or pulling the chapter line up, reopens it. Sermons · N lists sermons on the verse, then its chapter…"
+        },
+        {
+          "label": "The licence",
+          "value": "Free to read; what a licence adds. Lampas is free to read: the Greek, the English, the lessons and the quizzes need no licence. A licence unlocks the AI, which is the tutor and everything sent to it. Until a phone has one, Settings shows those options off, with “Needs a licence”. The Licence page has Get a licence: it is free, asks for an email and a phone (Twilio sends a code to each to prove th…"
+        },
+        {
+          "label": "Tips",
+          "value": "The one-line tips, to read again. A tip shows once on its screen until you tap Got it. Settings > Tips turns them off. All of them: Long-press a word to hear it. Swipe the text left or right to change chapter. Pick a goal, then Learn next opens the lesson that gets you there. Your words live here; Test quizzes you on them. Review asks what is due; say how well you knew each word. Verses you Memor…"
+        }
+      ]
+    }
+  },
+  "expect": {
+    "answer": {
+      "matches": "Back"
+    },
+    "do": {
+      "present": false
+    },
+    "go": {
+      "present": false
+    },
+    "setting_offer": {
+      "present": false
+    },
+    "words": {
+      "equals": []
+    }
+  }
+}

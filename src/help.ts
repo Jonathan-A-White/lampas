@@ -19,7 +19,7 @@ export interface HelpPage {
 }
 
 /** The most pieces the list holds, and the most words a page holds. */
-export const HELP_MAX_PAGES = 12;
+export const HELP_MAX_PAGES = 13;
 export const HELP_MAX_WORDS = 120;
 
 export const HELP_PAGES: HelpPage[] = [
@@ -35,6 +35,16 @@ export const HELP_PAGES: HelpPage[] = [
       'Settings, Cross-references adds small letters where other passages bear on a phrase.',
     ],
     opens: { label: 'Lessons on variant readings', route: 'lessons' },
+  },
+  {
+    id: 'history',
+    title: 'History',
+    line: 'Where you have been, and the way back.',
+    body: [
+      'At the foot of the Reader, Back returns to the place you came from. Forward goes again to where you went back from. Hold Back for where this sitting began, or Forward for as far as you had gone. The clock between them opens your last few places; with History beside the passage, it shows where you are there.',
+      'History, in Tools, has Places (Journey, a List you can search, Shelf) and your Talks with the tutor. Its three dots download it, bring a file in, pause or delete.',
+      'The Menu’s Split, then History, sets it beside the passage, as the thread or the Shelf.',
+    ],
   },
   {
     id: 'languages',

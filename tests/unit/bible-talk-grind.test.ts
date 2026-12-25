@@ -11,6 +11,7 @@ import { SETTINGS } from '../support/settings';
 import { lampasRegistry } from '../../src/tutor/registry';
 import { TALK_PICTURE_MAX_BYTES } from '../../src/talk/pictures';
 import { validate, type Schema } from '../support/schema-validate';
+import { MAX_FACTS } from '../../src/tutor/screen';
 import { answerFragment, instructionsPart } from 'voice-kit/talks/grind';
 import { BIBLE_TALK_CEILING, KIT_END, instructionParts, instructionsOf, withKitFragment, withKitPart } from '../../scripts/grind-parts';
 
@@ -464,7 +465,9 @@ describe('the screen field (mw-5r3p30.91)', () => {
   });
 
   it('the request schema refuses a screen that is incomplete, has another key or is too big', () => {
-    const many = Array.from({ length: 13 }, (_, i) => ({ label: `L${i}`, value: 'v' }));
+    const many = Array.from({ length: MAX_FACTS + 1 }, (_, i) => ({ label: `L${i}`, value: 'v' }));
+    // the schema takes exactly what the app sends at most: 13, one fact for each Help page (mw-fi2wq9i.26)
+    expect(validate({ ...base, screen: { name: 'Help', facts: many.slice(1) } }, input)).toEqual([]);
     for (const bad of [
       { name: 'Goal' },
       { facts: [] },

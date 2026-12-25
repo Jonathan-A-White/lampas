@@ -102,7 +102,7 @@
         "facts": {
           "description": "What the screen showed him, as the tutor was told it. Left out when the talk was about the text.",
           "type": "array",
-          "maxItems": 12,
+          "maxItems": 13,
           "items": {
             "type": "object",
             "additionalProperties": false,
