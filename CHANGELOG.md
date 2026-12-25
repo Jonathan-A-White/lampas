@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.727
+_2026-12-25_
+- Fixed: In 1 Chronicles chapters 9 to 18, tapping an English word of the Old Testament now opens the Greek word behind it.
+
 ## 0.7.724
 _2026-12-24_
 - Fixed: on a poor connection, a download that never starts no longer holds back an app update.
