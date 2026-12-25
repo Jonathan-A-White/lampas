@@ -422,6 +422,28 @@ export function nearNameReadings(form: string, have: ReadonlyArray<{ lemma: stri
   return readingsOfNames(found.values(), have);
 }
 
+/**
+ * The names of a word Swete prints in lower case that he writes with a capital elsewhere (story mw-u2w5klk.960, .818: κύρου, Ezr.5:17#21, the king's Κύρου): every case of the indeclinable names spelled so
+ * (indeclinableNames), and the readings of the capital spelling that have a capital lemma (`analyses`: Morpheus's of it, since no lexicon here has Κῦρος), less the readings `have` already holds. The caller has seen
+ * that the capital spelling is Swete's: a common word's own readings stay, ahead of these.
+ */
+export function lowerCaseNameReadings(
+  form: string,
+  have: ReadonlyArray<{ lemma: string; morph: string }>,
+  names: NameIndex,
+  analyses: ReadonlyArray<{ lemma: string; code: string }> = [],
+): Array<{ lemma: string; morph: string; from: 'name' | 'morpheus' }> {
+  if (isCapital(form)) return [];
+  const out: Array<{ lemma: string; morph: string; from: 'name' | 'morpheus' }> = readingsOfNames(names.spelling.get(bareOf(form)) ?? [], have).map((n) => ({ ...n, from: 'name' }));
+  const owned = new Set([...have, ...out].map((c) => `${c.lemma}|${c.morph}`));
+  for (const a of analyses) {
+    if (!isCapital(a.lemma) || !a.code.startsWith('N-') || owned.has(`${a.lemma}|${a.code}`)) continue;
+    owned.add(`${a.lemma}|${a.code}`);
+    out.push({ lemma: a.lemma, morph: a.code, from: 'morpheus' });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- names no lexicon has: the form as its own lemma (story mw-u2w5klk.19)
 
 /** The case, number and gender of the readings a form name is offered in: every case of every gender, singular (nothing says which gender; the article may, in the agreement check). */

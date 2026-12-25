@@ -1,11 +1,13 @@
+// @vitest-environment node
 // npm run test:reached (scripts/test-reached.ts, docs/test-reached.md; mw-svhwiaj.1): the tests a change can reach, on a small made-up tree, and the stages with a stand-in runner.
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { folderTree, mentionsOf, reach, relativeImports } from '../../scripts/tests/reach';
-import { isTest, listed, pick, readList, replayReport, runStages, wholeSuiteReasons, type Pick } from '../../scripts/test-reached';
+import { ALIAS, isTest, listed, pick, readList, replayReport, runStages, wholeSuiteReasons, type Pick } from '../../scripts/test-reached';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import config from '../../vitest.config';
 
 const FILES: Record<string, string> = {
   'src/a.ts': 'export const a = 1;\nexport interface A { n: number }\n',
@@ -185,7 +187,7 @@ const SET_UP = ['tests/setup.ts', 'tests/global-setup.ts', 'vite.config.ts', 'vi
 /** what runs inside every test, or sets up every run */
 const UNDER_EVERY_TEST = ['src/ui/settle.ts', 'tests/support/timeouts.ts', 'tests/support/run-tmp.ts', 'tests/support/lxx-real-data.ts', 'tests/support/build-part.ts', 'tests/support/pwa-register.ts'];
 /** what only the app's build reads, or a few tests stand on: docs/test-reached.md says which */
-const PART_ONLY = ['pwa-manifest.ts', 'pwa-precache.ts', 'build-version.ts', 'scripts/audio-index.mjs', 'tests/support/lxx-shared-ship.ts'];
+const PART_ONLY = ['pwa-manifest.ts', 'pwa-precache.ts', 'build-version.ts', 'scripts/audio-index.mjs', 'tests/support/lxx-shared-ship.ts', 'tests/support/lxx-watched.ts'];
 const SCREEN = 'src/ui/ShareSheet.tsx';
 
 describe('a module every test stands on', () => {
@@ -207,6 +209,11 @@ describe('a module every test stands on', () => {
     expect(imported.filter((to) => !UNDER_EVERY_TEST.includes(to) && !PART_ONLY.includes(to))).toEqual([]);
   });
 
+  it("the short run's ALIAS is vitest.config.ts's resolve.alias, so an alias added there is followed too", () => {
+    const aliases = Object.entries(config.resolve!.alias as Record<string, string>);
+    expect(ALIAS).toEqual(Object.fromEntries(aliases.map(([name, path]) => [name, relative(process.cwd(), path).replaceAll('\\', '/').replace(/\.tsx?$/, '')])));
+  });
+
   it('is followed through what it imports, a file the change took away too', () => {
     const made: Record<string, string> = {
       'tests/setup.ts': "import '../src/first';\nimport type { T } from '../src/typed';\n",
@@ -218,6 +225,28 @@ describe('a module every test stands on', () => {
     const whole = (file: string): boolean => picked({ tree: { files: Object.keys(made), read: (path) => made[path] }, changed: [file], smoke: [] }).whole.length > 0;
     expect(['src/first.ts', 'src/second.ts', 'src/gone.ts', 'src/typed.ts'].map(whole)).toEqual([true, true, true, false]);
   });
+});
+
+// A story that adds a real-data test adds its line to the watched list, and that line alone must not bring the whole suite (mw-svhwiaj.33): read from this checkout's own tests.
+describe('a line added to the list of watched files', () => {
+  /** the file that holds the list, wherever it is: what such a story edits */
+  const list = ['tests/support/lxx-watched.ts', 'tests/support/lxx-real-data.ts'].find((f) => existsSync(f) && /^export const WATCHED = \[/m.test(readFileSync(f, 'utf8')))!;
+  const under = (dir: string): string[] => readdirSync(dir, { recursive: true, encoding: 'utf8' }).map((name) => `${dir}/${name}`).filter((path) => statSync(path).isFile());
+  const files = [...new Set([...SET_UP, ...UNDER_EVERY_TEST, ...PART_ONLY.filter((f) => existsSync(f)), ...under('tests/unit'), ...under('tests/support')])];
+  const change = (): Pick => picked({ tree: { files, read: (path) => readFileSync(path, 'utf8') }, changed: [list], smoke: [] });
+  const readers = files.filter((f) => isTest(f) && /^import \{[^}]*\b(?:lxxRealData|lxxRawData)\b[^}]*\} from '\.\.\/support\/lxx-real-data';/m.test(readFileSync(f, 'utf8')));
+
+  it('does not bring the whole suite', () => {
+    expect(change().whole).toEqual([]);
+    expect(list).toBe('tests/support/lxx-watched.ts');
+  });
+
+  it('reaches every test that reads the real data, and the two tests of the decision', () => {
+    const picks = new Set(stageFiles(change()).flat());
+    expect(readers.length).toBeGreaterThan(40);
+    expect([...readers, 'tests/unit/lxx-real-data.test.ts', 'tests/unit/lxx-real-data-watched.test.ts'].filter((f) => !picks.has(f))).toEqual([]);
+    expect(picks.size).toBeLessThan(files.filter(isTest).length / 2);
+  }, HOOK_TIMEOUT_MS);
 });
 
 const picked = (over: Partial<Parameters<typeof pick>[0]> = {}): Pick =>

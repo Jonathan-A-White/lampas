@@ -1,5 +1,7 @@
 // tests/support/lxx-real-data.ts: when the gate runs the Septuagint tests that read the real, git-ignored sources, and the one line it prints (story mw-cv2w9um).
 import { describe, expect, it } from 'vitest';
+import { LXX2012_RAW } from '../../scripts/data/lxx2012';
+import { TVTMS_RAW } from '../../scripts/data/tvtms';
 import { chosenBooks, decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, RAW_MARKERS, snapshotMorpheus, WATCHED } from '../support/lxx-real-data';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -117,6 +119,28 @@ describe('a data/raw/lxx that holds only some of the sources (mw-u2w5klk.816)', 
 
   it('is whole once TVTMS and Brenton are there', () => {
     expect(asked({ have: rawIn(CWD) })).toEqual({ run: true, rawDir: `${CWD}/data/raw/lxx` });
+  });
+});
+
+// Story mw-u2w5klk.349.436: on a fresh host the scripts fetch Brenton's English to <raw>/lxx/eng-lxx2012 (ensureLxx2012), and the decision wanted it at <raw>/eng-lxx2012, so the tests stayed skipped
+describe('a data/raw/lxx fetched by the scripts alone (mw-u2w5klk.349.436)', () => {
+  const raw = (root: string): string => join(root, 'data/raw/lxx');
+  // the directory, and what ensureTvtms and ensureLxx2012 leave under it
+  const fetched = (root: string): string[] => [raw(root), join(raw(root), TVTMS_RAW), join(raw(root), LXX2012_RAW), join(raw(root), LXX2012_RAW, '02-GENeng-lxx2012.usfm')];
+  const asked = (over: Parameters<typeof probe>[0]): { run: boolean; rawDir: string } => lxxRawData(decideLxxRealData(probe(over)), probe(over));
+
+  it('is the sources for the decision, with its Morpheus cache', () => {
+    const r = decideLxxRealData(probe({ cwd: SRC, have: [...fetched(SRC), `${SRC}/data/lxx/morpheus/${mappingDir()}/gen.tsv`] }));
+    expect(r.line).toMatch(/RUN/);
+    expect(r.rawDir).toBe(raw(SRC));
+  });
+
+  it('is the sources for the raw-only tests, without a Morpheus cache', () => {
+    expect(asked({ have: fetched(CWD) })).toEqual({ run: true, rawDir: raw(CWD) });
+  });
+
+  it('still counts Brenton at <raw>/eng-lxx2012, where the Laptop checkout also has it', () => {
+    expect(asked({ have: [raw(CWD), join(raw(CWD), TVTMS_RAW), join(raw(CWD), 'eng-lxx2012')] }).run).toBe(true);
   });
 });
 

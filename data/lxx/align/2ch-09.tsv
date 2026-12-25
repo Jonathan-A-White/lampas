@@ -134,7 +134,7 @@ ref	run	text	g	mark	confidence
 2ch.9:16	5	the	-		0.80
 2ch.9:16	6	of	-		0.80
 2ch.9:16	7	forest	12		0.80
-2ch.9:16	7	of Lebanon.	14		0.80
+2ch.9:16	7	of	-		0.80
 2ch.9:17	1	a	-		0.80
 2ch.9:17	2	of	-		0.80
 2ch.9:17	3	he	-		0.80
@@ -154,12 +154,12 @@ ref	run	text	g	mark	confidence
 2ch.9:20	2	of the	-		0.80
 2ch.9:20	3	of	-		0.80
 2ch.9:20	4	forest	13		0.80
-2ch.9:20	4	of Lebanon	15		0.80
-2ch.9:20	4	were covered	-		0.80
-2ch.9:20	4	with	-		0.80
-2ch.9:20	5	of	-		0.80
-2ch.9:20	6	the	-		0.80
-2ch.9:20	7	of	-		0.80
+2ch.9:20	4	of	-		0.80
+2ch.9:20	5	were covered	-		0.80
+2ch.9:20	5	with	-		0.80
+2ch.9:20	6	of	-		0.80
+2ch.9:20	7	the	-		0.80
+2ch.9:20	8	of	-		0.80
 2ch.9:21	1	a	-		0.80
 2ch.9:21	2	went	4		0.80
 2ch.9:21	3	of	-		0.80

@@ -1,5 +1,5 @@
 // @vitest-environment node
-// tests/unit/lxx-real-data-watched.test.ts: every input of the Septuagint ship and of its model-pass staleness check is in WATCHED (tests/support/lxx-real-data.ts), or is named here with why not
+// tests/unit/lxx-real-data-watched.test.ts: every input of the Septuagint ship and of its model-pass staleness check is in WATCHED (tests/support/lxx-watched.ts), or is named here with why not
 // (story mw-u2w5klk.349.139). mw-u2w5klk.349.130 changed only the verse map, scripts/data/tvtms.ts: the gate read that as nothing to run the real data for, and main went red on the stale rows.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -112,6 +112,12 @@ describe('what makes the gate run the real-data Septuagint tests', () => {
   it('reads a diff of the app\'s Weave alone as a change to run them for (mw-u2w5klk.349.145)', () => {
     const r = decideLxxRealData(borrowed(['src/data/weave.ts']));
     expect(r.line).toContain('the work touches src/data/weave.ts');
+    expect(r.run).toBe(true);
+  });
+
+  it('reads a diff of the list alone as a change to run them for, as when the list was in lxx-real-data.ts (mw-svhwiaj.33)', () => {
+    const r = decideLxxRealData(borrowed(['tests/support/lxx-watched.ts']));
+    expect(r.line).toContain('the work touches tests/support/lxx-watched.ts');
     expect(r.run).toBe(true);
   });
 

@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 476,129 words of the shipped chapters, 1084 distinct parsing codes (131 of the gaps below are in no chapter of the New Testament).
 * **283 codes have a table but no cell for the form** (4,775 words), 95 have a cell in another table than the one the word sheet shows (12,847 words), **0 have no table** though they are declined or conjugated (0 words), 17 are indeclinable and need none (121,915 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 4686 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 4696 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -473,6 +473,7 @@ None.
 | Ἐλεισαῖε | 91 | Ἐλεισαῖε. (Ἐλεισαῖε) 1ki 19:17 |
 | Δάν | 78 | Δάν. (Δάν) 1ki 12:29 |
 | Χεβρών | 75 | Χεβρών· (Χεβρών) Gen 13:18 |
+| Λίβανος | 69 | Λίβανος, (Λίβανος) Sol 5:15 |
 | πλήθω | 68 | ἐπλήσθη (πλήθω) Gen 6:11 |
 | Ἀβράμ | 66 | Ἀβρὰμ (Ἀβράμ) Gen 11:29 |
 | Ἰωάς | 64 | Ἰωὰς (Ἰωάς) 2ki 11:21 |
@@ -532,6 +533,7 @@ None.
 | Γεδσών | 28 | Γεδσὼν (Γεδσών) Exo 6:16 |
 | Ζαμβρεί | 28 | Ζαμβρεί, (Ζαμβρεί) Num 25:14 |
 | ἀείδω | 27 | ᾖσεν (ἀείδω) Num 21:17 |
+| Σίκιμα | 27 | Σίκιμα (Σίκιμα) 1ki 12:24 |
 | Ἀβιμέλεχ | 26 | Ἀβιμέλεχ (Ἀβιμέλεχ) Gen 20:2 |
 | ἀπόλλυμι | 26 | ἀπόλησθε (ἀπόλλυμι) Jos 23:13 |
 | Ἀρνών | 26 | Ἀρνὼν (Ἀρνών) Num 21:13 |
@@ -550,13 +552,13 @@ None.
 | Κῦρος | 23 | Κῦρος (Κῦρος) 2ch 36:23 |
 | Ναβάτ | 23 | Ναβάτ, (Ναβάτ) 1ki 11:43 |
 | Ἀβεισά | 22 | Ἀβεισά (Ἀβεισά) 1sa 26:6 |
+| Αἰλάμ | 22 | Αἰλὰμ (Αἰλάμ) Gen 10:22 |
 | Ἰαβείς | 22 | Ἰαβείς· (Ἰαβείς) 1ch 10:12 |
 | Κάρμηλος | 22 | Κάρμηλος, (Κάρμηλος) Sol 7:5 |
 | Νωεμείν | 22 | Νωεμεὶν (Νωεμείν) Rut 2:1 |
 | Ὀρνά | 22 | Ὀρνά, (Ὀρνά) 2sa 24:20 |
 | Ἀγχούς | 21 | Ἀγχοὺς (Ἀγχούς) 1sa 21:14 |
 | Ἁζαήλ | 21 | Ἁζαὴλ (Ἁζαήλ) 2ki 8:9 |
-| Αἰλάμ | 21 | Αἰλὰμ (Αἰλάμ) Gen 10:22 |
 | Ἰθαμάρ | 21 | Ἰθαμάρ· (Ἰθαμάρ) Num 3:2 |
 | Ναβάλ | 21 | Ναβάλ, (Ναβάλ) 1sa 25:3 |
 | Σεισαρά | 21 | Σεισαρά, (Σεισαρά) Jdg 4:2 |
@@ -603,10 +605,8 @@ None.
 | Ναδάβ | 16 | Ναδὰβ (Ναδάβ) Exo 24:1 |
 | Νήρ | 16 | Νὴρ (Νήρ) 1sa 14:51 |
 | Ῥαγουήλ | 16 | Ῥαγουὴλ (Ῥαγουήλ) Gen 25:3 |
-| Σειβά | 16 | Σειβά, (Σειβά) 2sa 9:2 |
-| Σοκχώθ | 16 | Σοκχὼθ (Σοκχώθ) 1ki 21:16 |
 
-…and 4536 more.
+…and 4546 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 

@@ -290,7 +290,7 @@ Gen.33:17#21	N-ASN	ὄνομα		0.80
 Gen.33:17#24	D-GSM	ἐκεῖνος		0.80	
 Gen.33:18#3	N-NSM	Ἰακώβ		0.80	
 Gen.33:18#5	N-ASF	Σαλήμ		0.80	
-Gen.33:18#7	N-GPN	σίκιμα	unsure	0.50	model: unsure
+Gen.33:18#7	N-GPN	Σίκιμα	unsure	0.50	model: unsure
 Gen.33:18#8	R-NSF	ὅς, ἥ		0.80	
 Gen.33:18#12	N-GSF	Χαναάν		0.80	
 Gen.33:18#13	CONJ	ὅτε		0.80	
@@ -527,7 +527,7 @@ Gen.35:4#35	P-APN	αὐτός		0.80
 Gen.35:4#39	N-GSF	ἡμέρα		0.80	
 Gen.35:5#2	V-AAI-3S	ἐξαίρω		0.80	
 Gen.35:5#3	N-NSM	Ἰσραήλ		0.80	
-Gen.35:5#5	N-GPN	σίκιμα	unsure	0.50	model: unsure
+Gen.35:5#5	N-GPN	Σίκιμα	unsure	0.50	model: unsure
 Gen.35:5#15	P-GPM	αὐτός		0.80	
 Gen.35:5#18	V-AAI-3P	καταδιώκω		0.80	
 Gen.35:5#19	PREP	ὀπίσω		0.80	

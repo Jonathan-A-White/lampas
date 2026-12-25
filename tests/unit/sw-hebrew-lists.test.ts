@@ -51,7 +51,7 @@ class CacheFirst {
   }
 }
 
-vi.mock('workbox-precaching', () => ({ precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
+vi.mock('workbox-precaching', () => ({ addPlugins: vi.fn(), precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
 vi.mock('workbox-routing', () => ({
   NavigationRoute: class {},
   registerRoute: (match: Route['match'], handler: unknown) => registered.push({ match, handler }),

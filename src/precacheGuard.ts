@@ -3,7 +3,9 @@
 // app page (200 text/html); the worker precached that, a hashed URL is never fetched again, and
 // X-Content-Type-Options: nosniff made the browser refuse it as CSS for good. So an asset is kept
 // and served only if its Content-Type fits its extension; one that does not is deleted and fetched
-// again from the network.
+// again from the network. Each of those trips to the network has the worker's time limit (src/answerLimit.ts).
+
+import { fetchAnswer } from './answerLimit';
 
 /** What a response must say it is for a URL path, or undefined when the path is not a script or stylesheet. */
 function expectedType(pathname: string): RegExp | undefined {
@@ -30,7 +32,7 @@ async function precacheCaches(storage: CacheStorage): Promise<Cache[]> {
 
 /** Fetches `url` again and keeps the answer only when it fits. */
 async function refetch(cache: Cache, url: string): Promise<Response | undefined> {
-  const fresh = await fetch(url, { cache: 'reload' });
+  const fresh = await fetchAnswer(url, { cache: 'reload' });
   if (!fresh.ok || !typeFits(url, fresh)) return undefined;
   await cache.put(url, fresh.clone());
   return fresh;
@@ -47,7 +49,7 @@ export async function healPrecache(storage: CacheStorage): Promise<void> {
       try {
         await refetch(cache, key.url);
       } catch {
-        // offline: the next activate, or the network answer on the next request, puts it right
+        // offline, or no answer in time: the next activate, or the network answer on the next request, puts it right
       }
     }
   }
@@ -61,5 +63,5 @@ export async function serveAsset(request: Request, storage: CacheStorage): Promi
     if (typeFits(request.url, stored)) return stored;
     await cache.delete(request, { ignoreSearch: true });
   }
-  return fetch(request);
+  return fetchAnswer(request);
 }

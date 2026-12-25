@@ -8,7 +8,7 @@ Morpheus mapping: 12.
 | Chapter | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
 | Habakkuk 1 | 17 | 334 | 224 | 67.1% | 44.0% | — |
-| Habakkuk 2 | 20 | 395 | 288 | 72.9% | 47.6% | — |
+| Habakkuk 2 | 20 | 395 | 288 | 72.9% | 47.8% | — |
 | Habakkuk 3 | 19 | 361 | 248 | 68.7% | 46.3% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |

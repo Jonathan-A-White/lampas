@@ -1,5 +1,17 @@
 # What's new
 
+## 0.7.724
+_2026-12-24_
+- Fixed: on a poor connection, a download that never starts no longer holds back an app update.
+
+## 0.7.722
+_2026-12-24_
+- Fixed: Lebanon, Shechem, Debir and a dozen other place and personal names in the Greek Old Testament now open as the names they are, not as a common word spelled the same.
+
+## 0.7.721
+_2026-12-24_
+- Fixed: In the Greek Old Testament, Daniel 9 now shows "we have sinned" at the start of verse 5, and tapping it opens its Greek word.
+
 ## 0.7.719
 _2026-12-24_
 - Fixed: reading aloud that runs on into the next chapter no longer pulls you off Settings or another screen.

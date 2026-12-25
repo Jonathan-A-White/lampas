@@ -865,11 +865,10 @@
     },
     "9": {
       "gaps": 0,
-      "model": 29,
+      "model": 28,
       "leftovers": [
         ["9:1:assuerus", "supplied-word"],
         ["9:2:lord", "Swete has πρόσταγμα τῇ γῇ ('a command to the land') where Brenton reads 'the word of the Lord'; no κύριος word stands in the verse."],
-        ["9:4:sinned", "Swete puts ἡμάρτομεν at the head of Daniel 9:5, so this verse has no Greek word for 'we have sinned'."],
         ["9:7:belongs", "supplied-word"],
         ["9:8:righteousness", "supplied-word"],
         ["9:9:forgivenesses", "supplied-word"],

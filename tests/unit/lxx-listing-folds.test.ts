@@ -6,6 +6,7 @@ import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, deriveBook, train, type DeriveInput,
 import { completeReadings, nameAmongGuesses, type CompleteContext } from '../../scripts/lxx/complete';
 import { readTbesg } from '../../scripts/lxx/tbesg';
 import { morpheusKey, type MorpheusCache } from '../../scripts/lxx/morpheus';
+import { type NameIndex } from '../../scripts/lxx/parser';
 
 const nfc = (s: string): string => s.normalize('NFC');
 const cand = (lemma: string, morph: string, support: number, via: string, extra: Partial<WordCandidate> = {}): WordCandidate => ({ lemma: nfc(lemma), morph, support, share: 1, via: [via], ...extra });
@@ -713,5 +714,65 @@ describe('the listing of a derived book offers the near name (mw-u2w5klk.815)', 
     const listing = word.candidates.map((c) => `${c.lemma} ${c.morph}`);
     expect(listing).toContain(nfc('Ἰσραήδ N-NSM'));
     expect(listing).toContain(nfc('Ἰσραήλ N-NSM'));
+  });
+});
+
+// Story mw-u2w5klk.960, slice 2 of the fold of .817 and .818. .817: the singers' Ἀσάφ (Ezr.2:4#3) listed the king Ἀσά's readings ahead of Ἀσάφ's own, though TAGNT only writes the king so in Matthew. .818: κύρου
+// (Ezr.5:17#21), which Swete prints in lower case for the king he writes Κύρου elsewhere, listed the verb κυρόω alone.
+describe('the name a form spells leads the king TAGNT writes with its letters (mw-u2w5klk.817, Ezr.2:4#3)', () => {
+  const king = (): WordCandidate[] => [{ ...cand('Ἀσά', 'N-ASM', 1, ''), via: [] }, { ...cand('Ἀσά', 'N-NSM', 1, ''), via: [] }];
+  it('lists every Ἀσάφ reading, the genitive among them, before the first Ἀσά reading', () => {
+    for (const form of ['Ἀσάφ', 'Ἀσὰφ']) {
+      const got = listed(form, king());
+      expect(got.indexOf(nfc('Ἀσάφ N-GSM'))).toBeGreaterThanOrEqual(0);
+      expect(got.indexOf(nfc('Ἀσάφ N-GSM'))).toBeLessThan(got.indexOf(nfc('Ἀσά N-ASM')));
+      has(got, 'Ἀσά N-ASM', 'Ἀσά N-NSM');
+    }
+  });
+
+  it('leaves the king first for his own spelling, Ἀσάν', () => {
+    expect(listed('Ἀσάν', king())[0]).toBe(nfc('Ἀσά N-ASM'));
+  });
+});
+
+describe('a word in lower case whose capital spelling is a name is offered that name (mw-u2w5klk.818, κύρου, Ezr.5:17#21)', () => {
+  const verbs = (): WordCandidate[] => [cand('κυρόω', 'V-PAM-2S', 2, 'rule: x')];
+  const cache: MorpheusCache = new Map([[morpheusKey(nfc('Κύρου')), { unmapped: 0, analyses: [{ lemma: nfc('Κῦρος'), code: 'N-GSM' }, { lemma: nfc('κῦρος'), code: 'N-GSN' }] }]]);
+  const lowerNamed = (form: string, context: CompleteContext, names?: NameIndex, notes: string[] = [NOTE_NOT_IN_NT]): string[] => {
+    const word: PendingWord = { ref: 'Ezr.5:17#21', candidates: verbs(), notes };
+    return completeReadings([word], () => nfc(form), cache, names ? { ...parser, names } : parser, context)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const written: CompleteContext = { capitalForm: (form) => form === nfc('Κύρου') };
+
+  it('lists Κῦρος N-GSM after the verb, from Morpheus\'s reading of the capital spelling, and no lower-case noun of it', () => {
+    const got = lowerNamed('κύρου', written);
+    expect(got[0]).toBe(nfc('κυρόω V-PAM-2S'));
+    has(got, 'Κῦρος N-GSM');
+    expect(got).not.toContain(nfc('κῦρος N-GSN'));
+  });
+
+  it('takes the genitive from the name in -ος Morpheus reads in the book, where the book\'s cache has no capital spelling (2Ch.36:22#17: Κῦρος)', () => {
+    const word: PendingWord = { ref: '2Ch.36:22#17', candidates: verbs(), notes: [NOTE_NOT_IN_NT] };
+    const book: MorpheusCache = new Map([[morpheusKey(nfc('Κῦρος')), { unmapped: 0, analyses: [{ lemma: nfc('Κῦρος'), code: 'N-NSM' }] }]]);
+    const got = completeReadings([word], () => nfc('κύρου'), book, parser, written)[0].candidates.map((c) => `${c.lemma} ${c.morph}`);
+    expect(got).toContain(nfc('Κῦρος N-GSM'));
+    expect(got).not.toContain(nfc('Κῦρος N-NSM'));
+  });
+
+  it('lists no name where Swete writes the capital spelling nowhere, or the word is the New Testament\'s', () => {
+    expect(lowerNamed('κύρου', { capitalForm: () => false })).not.toContain(nfc('Κῦρος N-GSM'));
+    expect(lowerNamed('κύρου', written, undefined, [])).not.toContain(nfc('Κῦρος N-GSM'));
+  });
+
+  it('lists no name for a word that already reads as a noun or an adjective (καλή, Sol.1:5#4: the capital is a speech\'s first word)', () => {
+    const word: PendingWord = { ref: 'Sol.1:5#4', candidates: [cand('καλός', 'A-NSF', 9, 'rule: x')], notes: [NOTE_NOT_IN_NT] };
+    const names: MorpheusCache = new Map([[morpheusKey(nfc('Καλή')), { unmapped: 0, analyses: [{ lemma: nfc('Καλή'), code: 'N-NSF' }] }]]);
+    const got = completeReadings([word], () => nfc('καλή'), names, parser, { capitalForm: () => true })[0].candidates;
+    expect(got.some((c) => c.lemma === nfc('Καλή'))).toBe(false);
+  });
+
+  it('lists an indeclinable name spelled so, in every case of its gender', () => {
+    const names = { spelling: new Map([['σαλα', [{ lemma: nfc('Σαλά'), genders: ['M' as const] }]]]), lemma: new Map() };
+    has(lowerNamed('σαλά', { capitalForm: (form) => form === nfc('Σαλά') }, names), 'Σαλά N-NSM', 'Σαλά N-GSM', 'Σαλά N-DSM');
   });
 });

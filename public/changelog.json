@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.7.724",
+    "date": "2026-12-24",
+    "story": "mw-mr4xgrw.129",
+    "kind": "fixed",
+    "text": "on a poor connection, a download that never starts no longer holds back an app update."
+  },
+  {
+    "version": "0.7.722",
+    "date": "2026-12-24",
+    "story": "mw-u2w5klk.974",
+    "kind": "fixed",
+    "text": "Lebanon, Shechem, Debir and a dozen other place and personal names in the Greek Old Testament now open as the names they are, not as a common word spelled the same."
+  },
+  {
+    "version": "0.7.721",
+    "date": "2026-12-24",
+    "story": "mw-u2w5klk.349.443",
+    "kind": "fixed",
+    "text": "In the Greek Old Testament, Daniel 9 now shows \"we have sinned\" at the start of verse 5, and tapping it opens its Greek word."
+  },
+  {
     "version": "0.7.719",
     "date": "2026-12-24",
     "story": "mw-fi2wq9i.19",

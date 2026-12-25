@@ -35,6 +35,11 @@ const OPENING_MS = 10_000;
 /** How long a step back in the browser may take to land before the place is opened without it (as src/ui/sheetBack.ts waits). */
 const LANDING_MS = 3000;
 
+/** How many popstates have been fired. Counted by a listener added as this file loads, so it is heard before any the app adds (Chromium calls window's listeners in the order added, capture ones
+ * too): a Reader drawn by a later one numbers its entry and tells of the address with no event (src/nav/route.ts startEntryNumbers), ahead of the recorder's own popstate. */
+let pops = 0;
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => (pops += 1));
+
 /** What the recorder reaches the world through; a test gives its own. */
 export interface RecorderSeams {
   now: () => number;
@@ -118,9 +123,6 @@ function entryStop(): string | undefined {
   return typeof stop === 'string' ? stop : undefined;
 }
 
-/** The place in the trail of the entry he is on (src/nav/lastRoute.ts numbers them). */
-const entryPlace = (): number | undefined => (window.history.state as { i?: number } | null)?.i;
-
 /** How many sheets' entries lie over the one he is on (src/ui/sheetBack.ts). */
 const sheetDepth = (): number => (window.history.state as { sheet?: number } | null)?.sheet ?? 0;
 
@@ -203,7 +205,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   let beneath: { stop: string; entry: number | undefined; depth: number } | undefined;
   const entries = new Entries();
   /** the step an arrow has asked for and that has yet to land */
-  let stepping: { to: ArrowPlace; from: number | undefined; timer: ReturnType<typeof setTimeout> } | undefined;
+  let stepping: { to: ArrowPlace; timer: ReturnType<typeof setTimeout> } | undefined;
   /** the stop an arrow is opening now, by the move being made */
   let landing: string | undefined;
 
@@ -377,7 +379,6 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     if (steps <= 0) return open(way, to);
     stepping = {
       to,
-      from: entryPlace(),
       timer: setTimeout(() => {
         stepping = undefined;
         open(way, to);
@@ -511,10 +512,14 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     else early.push(move);
   };
 
+  /** the popstates there had been at the last move */
+  let popsSeen = pops;
+
   const moveNow = (event?: Event): void => {
+    const popped = pops !== popsSeen || event?.type === 'popstate';
+    popsSeen = pops;
     const here = placeOf(window.location.hash);
-    // the Reader of the place he lands on can tell of the address before this hears the popstate, so the landing is known by the entry too
-    if (stepping && (event?.type === 'popstate' || entryPlace() !== stepping.from)) {
+    if (stepping && popped) {
       const { to, timer } = stepping;
       clearTimeout(timer);
       stepping = undefined;
@@ -531,7 +536,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     const state = window.history.state as { i?: unknown } | null;
     const stop = landing ?? entryStop();
     // an entry he has been on is numbered (src/nav/lastRoute.ts) or carries its stop; a new one reached by a fragment has neither
-    const returned = landing !== undefined || (event?.type === 'popstate' && (typeof state?.i === 'number' || stop !== undefined));
+    const returned = landing !== undefined || (popped && (typeof state?.i === 'number' || stop !== undefined));
     const said = saidNow();
     const spot = spotIn(showing.book, showing.chapter);
     take({ hash: window.location.hash, at: now(), returned, ...(stop !== undefined && { stop }), ...(said && { said }), ...(spot && { spot }) });

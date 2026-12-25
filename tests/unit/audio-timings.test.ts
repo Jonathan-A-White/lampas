@@ -294,7 +294,7 @@ describe('the worker\'s rule for /data/audio/', () => {
 
   beforeAll(async () => {
     vi.resetModules();
-    vi.doMock('workbox-precaching', () => ({ precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
+    vi.doMock('workbox-precaching', () => ({ addPlugins: vi.fn(), precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
     vi.doMock('workbox-routing', () => ({
       NavigationRoute: class {},
       registerRoute: (match: Route['match'], handler: unknown) => registered.push({ match, handler }),

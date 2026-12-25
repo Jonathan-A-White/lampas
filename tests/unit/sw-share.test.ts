@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { db } from '../../src/data/db';
 import { SHARE_TARGET_PATH } from '../../src/share/target';
 
-vi.mock('workbox-precaching', () => ({ precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
+vi.mock('workbox-precaching', () => ({ addPlugins: vi.fn(), precacheAndRoute: vi.fn(), createHandlerBoundToURL: vi.fn() }));
 vi.mock('workbox-routing', () => ({ registerRoute: vi.fn(), NavigationRoute: class {} }));
 
 type FetchListener = (event: { request: Request; respondWith: (p: Promise<Response> | Response) => void }) => void;

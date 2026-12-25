@@ -22,8 +22,8 @@ const isScript = (path: string): boolean => /^scripts\//.test(path) || !path.inc
 const byNameOnly = (path: string): boolean => path === 'CHANGELOG.md' || path === 'public/changelog.json';
 /** The Septuagint's shared build hashes all of src/ and scripts/ to name its cache (BUILD_INPUTS); what it uses of them it imports, and that is followed. Without this every app change runs an hour of worker time. */
 const notARead = (module: string, named: string): boolean => module === 'tests/support/lxx-shared-ship.ts' && (named === 'src' || named === 'scripts');
-// vitest.config.ts's own alias
-const ALIAS = { 'virtual:pwa-register': 'tests/support/pwa-register' };
+/** A copy of vitest.config.ts's resolve.alias, a file without its ending; tests/unit/test-reached.test.ts fails when the two differ. */
+export const ALIAS = { 'virtual:pwa-register': 'tests/support/pwa-register' };
 const imports = relativeImports(ALIAS);
 
 /** The files of a checked-in list: a path a line, `#` starts a comment. */
@@ -34,7 +34,7 @@ export const readList = (text: string): string[] => text.split('\n').map((line) 
 const STOOD_ON = [/^vitest\.config\.ts$/, /^vite\.config\.ts$/, /^tests\/setup\.ts$/, /^tests\/global-setup\.ts$/, /^tsconfig[^/]*\.json$/];
 
 /** What the set-up files import and does not bring the whole suite: only the app's build reads it, or a few tests stand on it (docs/test-reached.md says which). Anything else they import does. */
-const ONLY_SOME = new Set(['pwa-manifest.ts', 'pwa-precache.ts', 'build-version.ts', 'scripts/audio-index.mjs', 'tests/support/lxx-shared-ship.ts']);
+const ONLY_SOME = new Set(['pwa-manifest.ts', 'pwa-precache.ts', 'build-version.ts', 'scripts/audio-index.mjs', 'tests/support/lxx-shared-ship.ts', 'tests/support/lxx-watched.ts']);
 
 /** The set-up files and what runs inside every test or sets up every run: what they import, and the files the alias stands for. */
 function stoodOn(tree: Tree, changed: readonly string[], parsed: Ask['parsed']): Set<string> {

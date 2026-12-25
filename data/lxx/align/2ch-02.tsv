@@ -77,17 +77,15 @@ ref	run	text	g	mark	confidence
 2ch.2:7	8	materials	-		0.80
 2ch.2:7	9	David	49		0.80
 2ch.2:7	9	prepared.	48		0.80
-2ch.2:8	1	Libanus	10,11		0.80
-2ch.2:8	2	know	14		0.80
-2ch.2:8	2	that	15		0.80
-2ch.2:8	3	servants	16,17		0.80
-2ch.2:8	3	are skilled in	19		0.80
-2ch.2:8	3	cutting	20		0.80
-2ch.2:8	3	timber in	-		0.80
-2ch.2:8	3	Libanus:	23,24		0.80
-2ch.2:8	4	servants	27,28		0.80
-2ch.2:8	4	shall go	-		0.80
-2ch.2:8	5	servants,	31,32		0.80
+2ch.2:8	1	know	14		0.80
+2ch.2:8	1	that	15		0.80
+2ch.2:8	2	servants	16,17		0.80
+2ch.2:8	2	are skilled in	19		0.80
+2ch.2:8	2	cutting	20		0.80
+2ch.2:8	2	timber in	-		0.80
+2ch.2:8	3	servants	27,28		0.80
+2ch.2:8	3	shall go	-		0.80
+2ch.2:8	4	servants,	31,32		0.80
 2ch.2:9	1	to	-		0.80
 2ch.2:9	2	for	-		0.80
 2ch.2:9	3	am	-		0.80
@@ -178,7 +176,6 @@ ref	run	text	g	mark	confidence
 2ch.2:7	ok	skilled	7		0.80
 2ch.2:7	ok	brass,	19		0.80
 2ch.2:7	ok	craftsmen	38		0.80
-2ch.2:8	ok	from	9		0.80
 2ch.2:9	ok	abundance:	5		0.80
 2ch.2:10	ok	for	7		0.80
 2ch.2:11	ok	made	18		0.80
@@ -186,7 +183,6 @@ ref	run	text	g	mark	confidence
 2ch.2:14	ok	with	31		0.80
 2ch.2:14	ok	your	60		0.80
 2ch.2:16	ok	timber	3		0.80
-2ch.2:16	ok	Libanus	6		0.80
 2ch.2:18	ok	burden-bearers,	6		0.80
 2ch.2:1	fix	he	-		0.80
 2ch.2:1	fix	his	13		0.80
@@ -209,6 +205,8 @@ ref	run	text	g	mark	confidence
 2ch.2:8	fix	wood	-		0.80
 2ch.2:8	fix	of	-		0.80
 2ch.2:8	fix	timber in	21,22		0.80
+2ch.2:8	fix	Libanus	10,11		0.80
+2ch.2:8	fix	Libanus:	23,24		0.80
 2ch.2:9	fix	to	0		0.80
 2ch.2:9	fix	prepare	1		0.80
 2ch.2:9	fix	timber	3		0.80

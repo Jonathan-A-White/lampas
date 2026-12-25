@@ -84,7 +84,9 @@ test.describe('a double tap on a play or open toggle', () => {
     const panel = await readVerse28(page);
     const me = panel.getByRole('button', { name: 'Hear me say together', exact: true });
     await clearOfTheStack(me);
-    await tapTwice(page, me, GAP_MS, { touch: true });
+    // the page's clock stands after the taps (the fake sound moves by it, mw-fi2wq9i.22): the word lasts 1.9 s of it, which a loaded host's look outlasts
+    await tapTwice(page, me, GAP_MS, { touch: true, keepPaused: true });
+    await page.waitForTimeout(2500); // a real-time hold: a host that looks later than the word lasts
     await expect(panel.getByRole('button', { name: 'Stop hearing me say together', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(panel.getByRole('button', { name: 'Stop hearing me say together', exact: true })).toHaveText('Stop');
   });

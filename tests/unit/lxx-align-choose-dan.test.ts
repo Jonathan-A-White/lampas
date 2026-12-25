@@ -101,6 +101,15 @@ describe.skipIf(!real.run)('Daniel with the model pass', () => {
     }
   });
 
+  it("stands Brenton's 'we have sinned,' on the ἡμάρτομεν that opens Swete's 9:5, not at the end of 9:4 (mw-u2w5klk.349.443)", () => {
+    const at = (n: number): Verse => withModel.get(9)!.verses.find((v) => v.n === n)!;
+    const holding = at(5).e.find((c) => c.t.includes('we have sinned,'));
+    expect(holding, 'Dan 9:5 English').toBeDefined();
+    expect(holding!.g.map((g) => at(5).g[g].t)).toContain(at(5).g[0].t);
+    expect(at(5).g[0].t).toMatch(/^ἡμάρτομεν/);
+    expect(joined(at(4))).not.toContain('we have sinned');
+  });
+
   it('applies every fix row it has: none is stale, and each is a model chunk of its text with its Greek words', () => {
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('dan', n)), 'utf8')).filter((r) => r.run === FIX_RUN && r.g.length > 0); // a row '@-' only lets a Greek word go; its English joins the verb after it ('it beat to pieces', 2:45), so no chunk reads as the row's text

@@ -3,9 +3,10 @@
 // It precaches the build, answers navigations with the cached app page, guards the precache against a
 // wrong-typed script or stylesheet (docs/pwa-best-practices.md section 9), and takes over only when a
 // window posts {type:'SKIP_WAITING'} after his tap on the Update banner (section 10).
-import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
+import { addPlugins, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst } from 'workbox-strategies';
+import { answerLimit } from './answerLimit';
 import { DATA_CACHE, dropOldDataCaches, isAudioTimingsFile, isLxxPlainFile, isVersionedChapter, isVersionedLadder, isVersionedLxxChapter, isVersionedList, isVersionedSermons, isVersionedXrefs, serveChapter } from './dataCache';
 import { healPrecache, isGuardedAsset, serveAsset } from './precacheGuard';
 import { isShareRequest, receiveShare } from './share/target';
@@ -32,6 +33,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (isShareRequest(event.request, self.location.origin)) event.respondWith(receiveShare(event.request));
 });
+
+// Every request the worker sends to the network is given up when no answer begins within 30 s (src/answerLimit.ts), so none holds a new
+// worker back: serveChapter and the precache guard set the limit themselves, and each workbox strategy, the precache's too, takes answerLimit.
+addPlugins([answerLimit]);
 
 // The precached data/rom/8.json answers for /data/rom/8.json?v=<fingerprint> too: the precache and the index in the bundle come from the same build.
 precacheAndRoute(self.__WB_MANIFEST, { ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/] });
@@ -75,24 +80,24 @@ registerRoute(
 );
 registerRoute(
   ({ url, request }) => request.method === 'GET' && isLxxPlainFile(url),
-  new NetworkFirst({ cacheName: DATA_CACHE, networkTimeoutSeconds: 5 }),
+  new NetworkFirst({ cacheName: DATA_CACHE, networkTimeoutSeconds: 5, plugins: [answerLimit] }),
 );
 // The recorded voice's timing files (/data/audio/<edition>/index.json and <book>.json) carry no fingerprint and a book is added to them, so the network is asked first (a short wait, then the copy kept), as for the Septuagint's plain files.
 // This comes BEFORE the cache-first rule below, which would keep the first index for ever (mw-82lb97i.1). /data/audio/ is not in the precache (pwa-precache.ts); the publisher's MP3 is never fetched by the worker or kept.
 registerRoute(
   ({ url, request }) => request.method === 'GET' && isAudioTimingsFile(url),
-  new NetworkFirst({ cacheName: DATA_CACHE, networkTimeoutSeconds: 5 }),
+  new NetworkFirst({ cacheName: DATA_CACHE, networkTimeoutSeconds: 5, plugins: [answerLimit] }),
 );
 // Everything else under /data/ (index.json and the Greek lists, which the precache answers first, and a plain request for anything else) is kept as it first came.
 registerRoute(
   ({ url, request }) => request.method === 'GET' && url.pathname.startsWith('/data/'),
-  new CacheFirst({ cacheName: DATA_CACHE }),
+  new CacheFirst({ cacheName: DATA_CACHE, plugins: [answerLimit] }),
 );
 
 // A lemma's own forms (/lemma-forms/<lemma>.json?v=<version>, a word's own paradigm, mw-irpgqi.4) are kept as they first came: the version in the address changes with the chapters.
 registerRoute(
   ({ url, request }) => request.method === 'GET' && url.pathname.startsWith('/lemma-forms/'),
-  new CacheFirst({ cacheName: DATA_CACHE }),
+  new CacheFirst({ cacheName: DATA_CACHE, plugins: [answerLimit] }),
 );
 
 // The wake word's model (/assets/hey-lampas-<hash>.json, about 470 KB; src/handsFree/session.ts, mw-rl10piw.6) is not in the precache, so the app's first download is
@@ -105,6 +110,7 @@ registerRoute(
   new CacheFirst({
     cacheName: WAKE_CACHE,
     plugins: [
+      answerLimit,
       {
         cacheDidUpdate: async ({ request }) => {
           const cache = await self.caches.open(WAKE_CACHE);
