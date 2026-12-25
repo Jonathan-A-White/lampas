@@ -1,20 +1,23 @@
 // features/steps/history.steps.tsx — runs features/history.feature (mw-fi2wq9i.2, mw-fi2wq9i.3, mw-fi2wq9i.4): the real App, its picker, chapter buttons, cross-reference list, the arrows at the foot, Verse view and Settings, read aloud over the
-// fake phone voice, and the stops the recorder writes.
+// fake phone voice, and the stops the recorder writes; and the menu that downloads, brings in, pauses and deletes them (mw-fi2wq9i.12).
 import '@testing-library/react/dont-cleanup-after-each';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
+import { downloadSeam } from '../../src/audio/clip';
 import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { db, type HistoryStop } from '../../src/data/db';
 import { addTurn } from '../../src/data/repositories';
 import { keepStops, listStops } from '../../src/data/repositories/stops';
 import { clearBus } from '../../src/events/bus';
 import { resume } from '../../src/history/journey';
+import { setHistoryPaused } from '../../src/history/paused';
 import { historyWritesSettled } from '../../src/history/recorder';
 import { forgetTrail } from '../../src/nav/lastRoute';
 import { openedByTutor } from '../../src/nav/readerRequest';
+import { readText } from '../../src/ui/readText';
 import { getReading, planOf, startReading, stopReading } from '../../src/speech/readAloud';
 import { loadChapter } from '../../src/data/chapter';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
@@ -318,6 +321,82 @@ async function turnsTheSwitchOff(_: unknown, name: string): Promise<void> {
 async function showSettingsGroupFromReader(id: 'tutor'): Promise<void> {
   act(() => navigate('settings'));
   await showSettingsGroup(id);
+}
+
+/** His history is his (mw-fi2wq9i.12): the menu at the top of History, its sheets, and what the store holds after. */
+const sheetNamed = (name: string) => document.querySelector<HTMLElement>(`[role="dialog"][aria-label="${name}"]`);
+const press = async (where: HTMLElement, name: RegExp | string): Promise<void> => user.click(within(where).getByRole('button', { name }));
+const menu = async (): Promise<HTMLElement> => {
+  if (!sheetNamed('Your history')) await user.click(document.querySelector<HTMLElement>('button[aria-label="Your history"]')!);
+  return sheetNamed('Your history')!;
+};
+const closeSheet = async (): Promise<void> => {
+  await press(await menu(), 'Close');
+  await waitFor(() => expect(sheetNamed('Your history')).toBeNull());
+  await sheetEntriesGone();
+};
+
+/** The file he downloaded: its name and what is in it. */
+let saved: { name: string; text: string };
+let kept: unknown;
+const keptNow = async () => {
+  await historyWritesSettled();
+  return (await db.stops.toArray()).sort((a, b) => a.id.localeCompare(b.id));
+};
+
+async function downloads(): Promise<void> {
+  const save = vi.spyOn(downloadSeam, 'save').mockImplementation(() => {});
+  await press(await menu(), /^Download/);
+  await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+  const [name, blob] = save.mock.calls[0];
+  saved = { name, text: await readText(blob as File) };
+  save.mockRestore();
+}
+const bringsIn = async (content: string, says: string): Promise<void> => {
+  const sheet = await menu();
+  await user.upload(within(sheet).getByLabelText('History file'), new File([content], 'history.json', { type: 'application/json' }));
+  await waitFor(() => expect(sheet).toHaveTextContent(says));
+};
+const holdsTheFile = async (): Promise<void> => {
+  const stops = (JSON.parse(saved.text) as { stops: HistoryStop[] }).stops.sort((a, b) => a.id.localeCompare(b.id));
+  expect((await keptNow()).map((row) => ({ ...row, last: undefined }))).toEqual(stops.map((stop) => ({ ...stop, last: undefined })));
+};
+async function deletesEverything(): Promise<void> {
+  await press(await menu(), /^Delete everything/);
+  await waitFor(async () => expect((await menu()).textContent).toContain('This deletes'));
+  await press(await menu(), 'Delete everything');
+  await waitFor(async () => expect((await menu()).textContent).toContain('Your history is deleted.'));
+}
+async function refuses(content: string, says: string): Promise<void> {
+  const before = await keptNow();
+  await bringsIn(content, says);
+  expect(within(await menu()).getByRole('alert')).toHaveTextContent(says);
+  expect(await keptNow()).toEqual(before);
+  await closeSheet();
+}
+
+async function choosesToDelete(): Promise<void> {
+  await press(await menu(), /^Delete a stop or a day/);
+  await waitFor(() => expect(sheetNamed('Your history')).toBeNull());
+  await sheetEntriesGone();
+  expect(document.body).toHaveTextContent('Tap a place to delete it, or its day.');
+}
+const stopOnThread = (place: string) => Array.from(document.querySelectorAll<HTMLElement>('[data-stop]')).find((b) => b.getAttribute('aria-label')!.split(',')[0] === place)!;
+async function deletes(place: string, what: 'stop' | 'day'): Promise<void> {
+  await waitFor(() => expect(stopOnThread(place)).toBeDefined());
+  await user.click(stopOnThread(place));
+  await waitFor(() => expect(sheetNamed(place)).not.toBeNull());
+  await press(sheetNamed(place)!, new RegExp(`^Delete this ${what}`));
+  await waitFor(() => expect(sheetNamed(place)).toBeNull());
+  await sheetEntriesGone();
+  await historyWritesSettled();
+}
+
+async function backToReader(title: string): Promise<void> {
+  // History came from Tools, and Tools from the Reader
+  await back();
+  await back();
+  await onChapter(title);
 }
 
 const feature = await loadFeature('features/history.feature');
@@ -873,6 +952,131 @@ describeFeature(feature, ({ Scenario }) => {
       const asked = requests()[1].asked as Record<string, { places: unknown[]; more: number }>;
       expect(asked['visited: faith yesterday']).toMatchObject({ places: [{ place: 'Hebrews 11', heading: 'By Faith', when: written(faithAt), stayed: '9 min' }], more: 0 });
     });
+  });
+
+  const opensWith = ({ Given, And }: { Given: (text: string, fn: () => Promise<void>) => void; And: (text: string, fn: () => Promise<void>) => void }) => {
+    Given('Lampas is opened on Romans 8', async () => {
+      setHistoryPaused(false);
+      await open();
+    });
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', async () => {
+      await talkLink();
+      await holds(2);
+    });
+  };
+
+  Scenario('Downloaded and brought in on an empty phone it is the same history, and bringing it in twice adds nothing', ({ Given, When, Then, And }) => {
+    opensWith({ Given, And });
+    When('he opens History from Tools', openHistory);
+    And('he downloads his history from the menu', downloads);
+    Then("the file is named by today's date and carries format version 1", () => {
+      expect(saved.name).toMatch(/^lampas-history-\d{4}-\d{2}-\d{2}\.json$/);
+      expect(saved.name).toContain(new Date(Date.now()).toISOString().slice(0, 10));
+      expect(JSON.parse(saved.text)).toMatchObject({ app: 'lampas', kind: 'history', version: 1 });
+    });
+    When('the phone is left with no history and he brings that file in', async () => {
+      await deletesEverything();
+      expect(await db.stops.count()).toBe(0);
+      await bringsIn(saved.text, 'Brought in');
+    });
+    Then('History says {string} and holds the stops of the file', async (_, says: string) => {
+      expect(await menu()).toHaveTextContent(says);
+      await holdsTheFile();
+    });
+    When('he brings the same file in again', () => bringsIn(saved.text, 'Nothing new'));
+    Then('it says {string} and still holds the stops of the file', async (_, says: string) => {
+      expect(await menu()).toHaveTextContent(says);
+      await holdsTheFile();
+      await closeSheet();
+    });
+  });
+
+  Scenario('A newer file, a broken one and one of something else are each refused in a sentence, and nothing changes', ({ Given, When, Then, And }) => {
+    opensWith({ Given, And });
+    When('he opens History from Tools', openHistory);
+    Then('bringing in a file of a newer Lampas says {string} and changes nothing', (_, says: string) => refuses(JSON.stringify({ app: 'lampas', kind: 'history', version: 2, stops: [] }), says));
+    And('bringing in a broken file says {string} and changes nothing', (_, says: string) => refuses('{"app":"lampas","kind":"history","version":1,"stops":[{"id":', says));
+    And('bringing in a file of something else says {string} and changes nothing', (_, says: string) => refuses(JSON.stringify({ app: 'lampas', version: 3, notes: [] }), says));
+  });
+
+  Scenario("Deleting a stop in the middle joins the thread, and deleting 'here' moves it to the stop before", ({ Given, When, Then, And }) => {
+    opensWith({ Given, And });
+    And('he types Genesis 1:14 in the chapter picker and goes to it', async () => {
+      await goToTyped('Genesis 1:14');
+      await holds(3);
+    });
+    When('he opens History from Tools', openHistory);
+    And('he chooses to delete a stop or a day from the menu', choosesToDelete);
+    And('he taps John 1 on the thread and deletes that stop', () => deletes('John 1', 'stop'));
+    Then('the thread shows Genesis 1 and then Genesis 1:14, where he is, one come from the other', async () => {
+      await waitFor(() => expect(threadNames()).toEqual(['Genesis 1', 'Genesis 1:14']));
+      expect(hereOnThread()).toBe('Genesis 1:14');
+      const [first, second] = await stops();
+      expect(second.parent).toBe(first.id);
+    });
+    When('he taps Genesis 1:14 on the thread and deletes that stop', () => deletes('Genesis 1:14', 'stop'));
+    Then("the thread shows 'You are here' on Genesis 1", async () => {
+      await waitFor(() => expect(threadNames()).toEqual(['Genesis 1']));
+      expect(hereOnThread()).toBe('Genesis 1');
+    });
+    And('History holds 1 stop', () => holds(1));
+  });
+
+  Scenario('Deleting a day takes every place of that day and leaves the others', ({ Given, When, Then, And }) => {
+    Given('Lampas is opened on Romans 8 with a stop on Hebrews 11 "By Faith" yesterday', async () => {
+      setHistoryPaused(false);
+      await openWithFaith();
+    });
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('a talk link takes him to John 1', async () => {
+      await talkLink();
+      await holds(3);
+    });
+    When('he opens History from Tools', openHistory);
+    And('he chooses to delete a stop or a day from the menu', choosesToDelete);
+    And('he taps John 1 on the thread and deletes that day', () => deletes('John 1', 'day'));
+    Then('History holds 1 stop', () => holds(1));
+    And('the one left is Hebrews 11', async () => expect((await stops())[0].id).toBe('faith'));
+  });
+
+  Scenario('Delete everything asks once, says what goes, and leaves no row', ({ Given, When, Then, And }) => {
+    opensWith({ Given, And });
+    When('he opens History from Tools', openHistory);
+    And('he chooses Delete everything from the menu', async () => press(await menu(), /^Delete everything/));
+    Then('he is asked, and told that all 2 places go and his talks, words and settings stay', async () => {
+      await waitFor(async () => expect((await menu()).textContent).toContain('This deletes all 2 places'));
+      expect(await menu()).toHaveTextContent('Your talks, words and settings stay.');
+    });
+    And('History holds 2 stops', () => holds(2));
+    When('he confirms Delete everything', async () => press(await menu(), 'Delete everything'));
+    Then('History says it is deleted and keeps no row', async () => {
+      await waitFor(async () => expect((await menu()).textContent).toContain('Your history is deleted.'));
+      await historyWritesSettled();
+      expect(await db.stops.count()).toBe(0);
+      expect(threadNames()).toEqual([]);
+      await closeSheet();
+    });
+  });
+
+  Scenario('Paused, no place is written, the arrows still work, and History says so with a way to go on', ({ Given, When, Then, And }) => {
+    opensWith({ Given, And });
+    When('he opens History from Tools', openHistory);
+    And('he pauses History from the menu', async () => {
+      kept = await keptNow();
+      await press(await menu(), /^Pause/);
+      await closeSheet();
+    });
+    Then('History says it is paused', () => expect(document.body).toHaveTextContent('History is paused: no place is being kept.'));
+    When('he goes back to the Reader', () => backToReader('John 1'));
+    And('he types Genesis 1:14 in the chapter picker and goes to it', () => goToTyped('Genesis 1:14'));
+    Then('what is kept has not changed', async () => expect(await keptNow()).toEqual(kept));
+    When('he taps the arrow {string}', tapsArrow);
+    Then('the Reader shows John 1', () => onChapter('John 1'));
+    And('nothing more is kept either', async () => expect(await keptNow()).toEqual(kept));
+    When('he opens History a second time', openHistory);
+    And('he taps Go on', () => user.click(screen.getByRole('button', { name: 'Go on' })));
+    Then('History is no longer paused', () => expect(document.body).not.toHaveTextContent('History is paused'));
   });
 
   Scenario('With the switch off the tutor is told only that his history is off', ({ Given, When, Then, And }) => {
