@@ -15,7 +15,7 @@ import { resetHandsFree, whenMicClosed } from '../../src/handsFree/session';
 import { handsFreeSetting } from '../../src/settings/definitions/handsFree';
 import { setSetting } from '../../src/settings/store';
 import { answerRuns } from '../../src/speech/answerRuns';
-import { SPEECH_TAIL_MS, speakText, whenVoiceSettled } from '../../src/speech/greek';
+import { speakText, whenVoiceSettled } from '../../src/speech/greek';
 import { startAnswer, stopReading } from '../../src/speech/readAloud';
 import { ENGLISH_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { serveWakeModel, stubWake, type WakeFake } from '../support/fake-wake';
@@ -26,8 +26,14 @@ const timeout = ASYNC_WAIT_MS;
 /** The least a microphone may wait after a voice's end event (a little under SPEECH_TAIL_MS, for the clock's rounding). */
 const TAIL_AT_LEAST_MS = 140;
 
-/** session.ts MIC_SETTLE_MS (not exported): how long a sentence waits after the microphone closes. */
-const MIC_SETTLE_MS = 150;
+/** How far the clock is set back under a wait: a wait that goes by the set-back clock lasts this long. */
+const CLOCK_SET_BACK_MS = 60_000;
+
+/**
+ * The most such a wait may take: far under the minute it takes when it goes by the set-back clock, and far over the settle (150 ms) it should take. It was the settle plus
+ * 200 ms of real time, which a loaded host's late timer outran (539 ms where under 350 was asked, mw-fi2wq9i.41).
+ */
+const FAR_UNDER_THE_STEP_MS = CLOCK_SET_BACK_MS / 6;
 
 let synth: FakeSynth;
 let wakeFake: WakeFake;
@@ -127,7 +133,7 @@ describe('a clock set back after a voice or a microphone went quiet does not hol
   /** Sets Date.now a minute back (auto time corrected, a time zone changed) and returns how long, in real time, `wait` takes to call its callback (the test fails when it never does). */
   const settledAfterClockBack = async (wait: (then: () => void) => () => void): Promise<number> => {
     const back = vi.spyOn(Date, 'now');
-    back.mockReturnValue(Date.now() - 60_000);
+    back.mockReturnValue(Date.now() - CLOCK_SET_BACK_MS);
     try {
       const startedAt = performance.now();
       let calledAt: number | null = null;
@@ -145,21 +151,21 @@ describe('a clock set back after a voice or a microphone went quiet does not hol
     }
   };
 
-  it('whenVoiceSettled calls back within a settle of the clock being set back, not when the clock catches up', async () => {
+  it('whenVoiceSettled calls back far sooner than the clock catches up', async () => {
     expect(speakText('He speaks.', 'clock-back')).toBe(true);
     await waitFor(() => expect(synth.speaking).toBe(true), { timeout });
     act(() => synth.finishAll());
     const took = await settledAfterClockBack(whenVoiceSettled);
-    expect(took).toBeLessThan(SPEECH_TAIL_MS + 200);
+    expect(took).toBeLessThan(FAR_UNDER_THE_STEP_MS);
   });
 
-  it("whenMicClosed calls back within MIC_SETTLE_MS plus 200 ms of the clock being set back after the wake's microphone closed", async () => {
+  it("whenMicClosed calls back far sooner than the clock catches up, set back after the wake's microphone closed", async () => {
     await setSetting(handsFreeSetting, 'on');
     render(<HandsFreeGate />);
     await waitFor(() => expect(wakeFake.listening).toBe(true), { timeout });
     await setSetting(handsFreeSetting, 'off');
     await waitFor(() => expect(wakeFake.listening).toBe(false), { timeout });
     const took = await settledAfterClockBack(whenMicClosed);
-    expect(took).toBeLessThan(MIC_SETTLE_MS + 200);
+    expect(took).toBeLessThan(FAR_UNDER_THE_STEP_MS);
   });
 });
