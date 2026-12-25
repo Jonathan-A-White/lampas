@@ -1,0 +1,122 @@
+ref	run	text	g	mark	confidence
+1ch.10:1	1	Now	0		0.80
+1ch.10:1	1	the Philistines	1		0.80
+1ch.10:1	1	warred against	2,3		0.80
+1ch.10:1	2	they	-		0.80
+1ch.10:1	3	before	8		0.80
+1ch.10:1	3	the Philistines,	9		0.80
+1ch.10:1	4	down	-		0.80
+1ch.10:2	1	the Philistines	2		0.80
+1ch.10:2	1	pursued	1		0.80
+1ch.10:2	2	the Philistines	11		0.80
+1ch.10:2	3	of	-		0.80
+1ch.10:3	1	battle	3		0.80
+1ch.10:3	1	prevailed	1		0.80
+1ch.10:3	2	archers	10		0.80
+1ch.10:3	2	hit	7		0.80
+1ch.10:3	3	they were	-		0.80
+1ch.10:4	1	to	3		0.80
+1ch.10:4	2	armor-bearer,	4,5,6		0.80
+1ch.10:4	3	through	-		0.80
+1ch.10:4	4	But	25		0.80
+1ch.10:4	4	his armor-bearer	28,29,30,31		0.80
+1ch.10:4	4	would	27		0.80
+1ch.10:4	5	was	-		0.80
+1ch.10:4	6	so	36		0.80
+1ch.10:4	7	a	-		0.80
+1ch.10:5	1	armor-bearer	2,3,4,5		0.80
+1ch.10:5	2	was dead,	8		0.80
+1ch.10:5	3	also	12		0.80
+1ch.10:5	3	fell	11		0.80
+1ch.10:6	1	So	0		0.80
+1ch.10:6	2	family	13,14		0.80
+1ch.10:6	3	at the same time.	16,17,18		0.80
+1ch.10:7	1	the	-		0.80
+1ch.10:7	2	of	-		0.80
+1ch.10:7	3	that were	5		0.80
+1ch.10:7	4	fled,	10		0.80
+1ch.10:7	5	were dead,	14		0.80
+1ch.10:7	6	they	-		0.80
+1ch.10:7	7	the Philistines	29		0.80
+1ch.10:8	1	came	-		0.80
+1ch.10:8	2	pass	-		0.80
+1ch.10:8	2	on	-		0.80
+1ch.10:8	3	next day	3		0.80
+1ch.10:8	3	that	4		0.80
+1ch.10:8	3	the Philistines	6		0.80
+1ch.10:8	4	to strip	7,8		0.80
+1ch.10:8	5	they	-		0.80
+1ch.10:8	6	his	-		0.80
+1ch.10:9	1	they	-		0.80
+1ch.10:9	2	armor,	9,10		0.80
+1ch.10:9	3	them	-		0.80
+1ch.10:9	4	the land	15		0.80
+1ch.10:9	4	of the Philistines	16		0.80
+1ch.10:9	4	round about,	17		0.80
+1ch.10:9	4	to proclaim	18,19		0.80
+1ch.10:9	5	glad tidings to	-		0.80
+1ch.10:9	6	to	-		0.80
+1ch.10:10	1	they	-		0.80
+1ch.10:10	2	armor	2,3		0.80
+1ch.10:10	3	the	-		0.80
+1ch.10:10	4	of	-		0.80
+1ch.10:10	5	his	-		0.80
+1ch.10:10	6	the	-		0.80
+1ch.10:10	7	of	-		0.80
+1ch.10:11	1	in	-		0.80
+1ch.10:11	2	of	-		0.80
+1ch.10:11	3	the Philistines	9		0.80
+1ch.10:11	3	had	-		0.80
+1ch.10:11	4	to	10		0.80
+1ch.10:11	5	to	13		0.80
+1ch.10:12	1	the mighty	-		0.80
+1ch.10:12	2	up	-		0.80
+1ch.10:12	3	they	-		0.80
+1ch.10:12	4	of	-		0.80
+1ch.10:12	5	of	-		0.80
+1ch.10:13	1	So	0		0.80
+1ch.10:13	2	for	3,4		0.80
+1ch.10:13	2	his	-		0.80
+1ch.10:13	2	transgressions,	5		0.80
+1ch.10:13	2	wherein	7		0.80
+1ch.10:13	3	transgressed against	8,9		0.80
+1ch.10:13	4	of the	-		0.80
+1ch.10:13	5	forasmuch as	15		0.80
+1ch.10:13	5	he	-		0.80
+1ch.10:13	6	enquired	19		0.80
+1ch.10:13	6	of	21		0.80
+1ch.10:13	6	a wizard	22,23		0.80
+1ch.10:13	6	to	24		0.80
+1ch.10:13	7	counsel,	-		0.80
+1ch.10:13	8	him:	-		0.80
+1ch.10:14	1	he	-		0.80
+1ch.10:14	2	the	-		0.80
+1ch.10:14	3	so	4		0.80
+1ch.10:14	3	he	-		0.80
+1ch.10:14	4	to	-		0.80
+1ch.10:14	4	David	12		0.80
+1ch.10:14	5	of	-		0.80
+1ch.10:1	ok	fled	6		0.80
+1ch.10:3	ok	arrows,	14		0.80
+1ch.10:3	ok	wounded	16		0.80
+1ch.10:7	ok	valley	8		0.80
+1ch.10:7	ok	saw	1		0.80
+1ch.10:7	ok	fled:	26		0.80
+1ch.10:7	ok	lived	31		0.80
+1ch.10:4	fix	greatly	35		0.80
+1ch.10:4	fix	afraid:	34		0.80
+1ch.10:8	fix	it came to pass	1		0.80
+1ch.10:8	fix	his	18		0.80
+1ch.10:9	fix	to proclaim the glad tidings to	18,19,20		0.80
+1ch.10:10	fix	they put	13		0.80
+1ch.10:10	fix	his	12		0.80
+1ch.10:12	fix	the mighty	6		0.80
+1ch.10:12	fix	rose up	1		0.80
+1ch.10:13	fix	he transgressed against	8,9		0.80
+1ch.10:13	fix	his	6		0.80
+1ch.10:13	fix	kept it	17		0.80
+1ch.10:13	fix	him:	28		0.80
+1ch.10:13	fix	seek counsel,	25		0.80
+1ch.10:3	fix	hit him	7,8		0.80
+1ch.10:4	fix	his armor-bearer	28,29,30,31,32		0.80
+1ch.10:4	fix	for he	33		0.80
