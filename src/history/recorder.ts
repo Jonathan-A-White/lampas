@@ -124,6 +124,9 @@ const entryPlace = (): number | undefined => (window.history.state as { i?: numb
 /** How many sheets' entries lie over the one he is on (src/ui/sheetBack.ts). */
 const sheetDepth = (): number => (window.history.state as { sheet?: number } | null)?.sheet ?? 0;
 
+/** The place in the trail of the entry he is on: a sheet's entry has the place of the one beneath it. */
+const trailPlace = (): number | undefined => (window.history.state as { i?: number } | null)?.i;
+
 /** The stop each history entry of the Reader's belongs to, by the entry's number (src/nav/route.ts entryNumber), so the way back to a stop is a number of steps. It is this page's memory, like the numbers. */
 class Entries {
   private readonly stops = new Map<number, string>();
@@ -467,7 +470,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     }
     // any other way left before it was a stop, it is none
     if (opening && !same(opening.place, showing)) opening = undefined;
-    const closed = returned && beneath !== undefined && stop === beneath.stop && entryPlace() === beneath.entry && sheetDepth() < beneath.depth;
+    const closed = returned && beneath !== undefined && stop === beneath.stop && trailPlace() === beneath.entry && sheetDepth() < beneath.depth;
     if (returned) beneath = undefined;
     const kept = returned && !closed && stop !== undefined && journey.stops.has(stop) ? stop : undefined;
     if (kept !== undefined) {
@@ -495,7 +498,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       const { verse, offset, page, pages } = spot;
       change(leftAt(journey, stopLeft, { chapter: from, verse, offset, ...(page !== undefined && { page, pages }), ...(named !== undefined && { named }) }));
     }
-    if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, entry: entryPlace(), depth: sheetDepth() };
+    if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, entry: trailPlace(), depth: sheetDepth() };
     stamp(hash);
     entries.note();
     if (moved || made !== undefined) paint(place, made);
