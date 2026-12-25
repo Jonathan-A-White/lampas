@@ -38,7 +38,8 @@ function when(at: number, today: number): string {
   return `${new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', year }).format(at)}, ${clock}`;
 }
 
-export function PlacesList({ midnight }: { midnight: number }) {
+/** `onPick`: given, a tap on a row picks its place, with when he was last there, and opens nothing (History's delete, mw-fi2wq9i.12). */
+export function PlacesList({ midnight, onPick }: { midnight: number; onPick?: (stop: HistoryStop, at: number) => void }) {
   const read = useStops(-Infinity);
   const numbering = useSetting(verseNumbersSetting);
   const room = useDoorRoom();
@@ -106,7 +107,7 @@ export function PlacesList({ midnight }: { midnight: number }) {
         ) : (
           <ul aria-label="Places">
             {found.slice(0, count).map((place) => (
-              <Row key={place.stop.id} place={place} today={calendar.today} nameOf={nameOf} room={room} />
+              <Row key={place.stop.id} place={place} today={calendar.today} nameOf={nameOf} room={room} onPick={onPick} />
             ))}
           </ul>
         )}
@@ -123,10 +124,10 @@ export function PlacesList({ midnight }: { midnight: number }) {
 }
 
 /** The button's name is what it shows, in the order it shows it. One column: with large text on a narrow phone a time beside the place would stand over it. */
-function Row({ place: { stop, visits, last, length }, today, nameOf, room }: { place: Found<HistoryStop>; today: number; nameOf: (place: HistoryPlace) => string; room: string }) {
+function Row({ place: { stop, visits, last, length }, today, nameOf, room, onPick }: { place: Found<HistoryStop>; today: number; nameOf: (place: HistoryPlace) => string; room: string; onPick?: (stop: HistoryStop, at: number) => void }) {
   return (
     <li className="border-b border-line">
-      <button type="button" data-place={stop.id} onClick={() => openStop(stop)} className={`block min-h-14 w-full py-2 pl-4 text-left wrap-break-word active:bg-line ${room}`}>
+      <button type="button" data-place={stop.id} onClick={() => (onPick ? onPick(stop, last) : openStop(stop))} className={`block min-h-14 w-full py-2 pl-4 text-left wrap-break-word active:bg-line ${room}`}>
         <span data-title className="block font-bold">
           {titleOfVisits(stop.place, visits, nameOf)}{' '}
         </span>

@@ -6,13 +6,15 @@
 // as listened and 'here' does not move. It keeps where in the text he left each stop (src/history/spot.ts) and answers the two arrows at the foot (src/history/arrows.ts, mw-fi2wq9i.4): Back is the
 // browser's own step while the stop's entry is still behind him, so a list he left open there opens again, and is otherwise put in the place of the entry he is on; Forward is always a new entry, for
 // opening any sheet drops what the browser had ahead. An arrow held goes all the way, to the sitting's first stop or the end of the branch (mw-fi2wq9i.6). A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
+// While History is paused (mw-fi2wq9i.12, src/history/paused.ts) it writes nothing and tells the screens only what is kept (`frozen`): the arrows still go back and forward through what he does
+// meanwhile, which going on drops. A delete or a file brought in comes through live.ts editHistory and is made to the store, to what it holds and to what it shows.
 import { loadChapter, type Chapter } from '../data/chapter';
 import { isClosedDatabase } from '../data/closedDatabase';
 import type { HistoryPlace, HistoryStop } from '../data/db';
 import { neighbours } from '../data/neighbours';
 import { passagesOf } from '../data/passage';
 import { getLastVerse, getOpenChapter } from '../data/readerChapter';
-import { keepStops, listStops } from '../data/repositories/stops';
+import { keepStops, listStops, rewriteStops } from '../data/repositories/stops';
 import { linkOf } from '../nav/links';
 import { previousAddress } from '../nav/lastRoute';
 import { bringBack } from '../nav/readerRequest';
@@ -21,9 +23,10 @@ import { chapterHeard, subscribeReading } from '../speech/readAloud';
 import { afterSheetEntryGone } from '../ui/sheetBack';
 import { setVisibleInterval } from '../ui/visibleInterval';
 import { clearArrows, setArrows, type ArrowPlace, type Way } from './arrows';
-import { behind, changedStops, current, emptyJourney, endOfBranch, firstOfSitting, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
-import { tellJourney } from './live';
+import { behind, changedStops, current, edited, emptyJourney, endOfBranch, firstOfSitting, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
+import { tellEditor, tellJourney, type Edit } from './live';
 import { saidNow, watchJumpsInPlace, type Said } from './means';
+import { historyPaused, watchPaused } from './paused';
 import { spotIn, type Spot } from './spot';
 
 /** How often the time on screen is counted and kept, so an app the phone kills loses little of it. */
@@ -194,6 +197,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   // 'link' while the link the app was opened by has yet to be resolved; an address that names no chapter (the home screen's icon) is the Reader on the chapter it had open
   let opening: Opening | 'link' | undefined = linkOf(started) ? 'link' : routeOf(started) === 'home' ? openingAt(left ?? showing) : undefined;
   let journey: Journey<HistoryPlace> | undefined;
+  /** while History is paused, the journey as it is kept, which is what the screens are told */
+  let frozen: Journey<HistoryPlace> | undefined;
   // the moves made while the store is being read
   const early: Move[] = [];
   /** when the time not yet counted began */
@@ -235,12 +240,17 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     })();
   };
 
+  /** Tells the screens the journey: while paused, only what is kept. */
+  const show = (): void => {
+    if (journey && !stopped) tellJourney(frozen ?? journey, openOnLine);
+  };
+
   const change = (next: Journey<HistoryPlace>): void => {
     if (!journey) return;
-    for (const stop of changedStops(journey, next)) dirty.add(stop.id);
+    if (!frozen) for (const stop of changedStops(journey, next)) dirty.add(stop.id);
     journey = next;
     // the time counted as the recorder stops is for the store alone
-    if (!stopped) tellJourney(journey, openOnLine);
+    show();
   };
 
   const hereStop = () => (journey?.here === undefined ? undefined : journey.stops.get(journey.here));
@@ -546,6 +556,41 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     take({ hash: window.location.hash, at: now(), returned: false, said, inPlace: place, ...(spot && { spot }) });
   };
 
+  /** History was paused, or he goes on. Paused, what is counted so far is written and nothing more is; going on, the journey is the one kept, and the chapter on screen is a stop once he stays on it,
+   * as when the app opens. */
+  const pauseChanged = (): void => {
+    if (!journey || historyPaused() === (frozen !== undefined)) return;
+    count(now());
+    if (!frozen) {
+      write();
+      frozen = journey;
+    } else {
+      journey = frozen;
+      frozen = undefined;
+      opening = unlessHere(openingAt(showing));
+      if (placeOf(window.location.hash)) stamp(window.location.hash);
+      beneath = undefined;
+    }
+    retake();
+    show();
+  };
+
+  /** A delete or a file brought in: the store is changed after what is waiting to be written, and so is what the tab holds. */
+  const edit = async (changeStops: Edit): Promise<void> => {
+    await loaded;
+    if (!journey) return rewriteStops(changeStops);
+    count(now());
+    write();
+    const done = writes.then(() => rewriteStops(changeStops));
+    writes = done.catch(keepFailure);
+    journey = edited(journey, changeStops([...journey.stops.values()]));
+    if (frozen) frozen = edited(frozen, changeStops([...frozen.stops.values()]));
+    beneath = undefined;
+    retake();
+    show();
+    await done;
+  };
+
   const soundingChanged = (): void => {
     const at = now();
     // a verse going by changes nothing: what has been counted is kept now and then all the same, for the app may be hidden, with no tick
@@ -575,6 +620,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   const unwatch = watchAddress(moveNow);
   const unwatchPlace = watchJumpsInPlace(jumpedHere);
   const unwatchHeard = watchHeard(soundingChanged);
+  const unwatchPaused = watchPaused(pauseChanged);
+  tellEditor(edit);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', leave);
   window.addEventListener('pageshow', arrive);
@@ -593,7 +640,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       // a store that cannot be read is left alone: nothing is recorded over it
       if (stops === null) return;
       journey = stops.length > 0 ? resume(stops, now()) : emptyJourney<HistoryPlace>();
-      if (!stopped) tellJourney(journey, openOnLine);
+      if (historyPaused()) frozen = journey;
+      show();
       if (typeof opening === 'object') opening = unlessHere(opening);
       stamp(window.location.hash);
       entries.note();
@@ -616,9 +664,11 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       stepping = undefined;
       clearArrows(step);
       tellJourney(undefined);
+      tellEditor(undefined);
       unwatch();
       unwatchPlace();
       unwatchHeard();
+      unwatchPaused();
       untick();
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', leave);

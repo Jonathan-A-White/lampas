@@ -241,6 +241,70 @@ export function within<P>(stops: Iterable<Stop<P>>, from: number, to: number): S
   return found.sort((a, b) => a.start - b.start).map((f) => f.stop);
 }
 
+/** The stops without those in `gone` (mw-fi2wq9i.12): the children of each join the nearest stop above it that stays (none: they top a thread of their own), and Forward, when it led to one that goes,
+ * goes on down what it led to. The verse a child was left from goes with the stop it was in. A stop nothing touched is the same object. */
+export function withoutStops<P>(stops: readonly Stop<P>[], gone: ReadonlySet<string>): Stop<P>[] {
+  const all = mapOf(stops);
+  /** the nearest of `id` and the stops `step` leads to from it that stays */
+  const staying = (id: string | undefined, step: (stop: Stop<P>) => string | undefined): string | undefined => {
+    const passed = new Set<string>();
+    while (id !== undefined && gone.has(id) && !passed.has(id)) {
+      passed.add(id);
+      const stop = all.get(id);
+      id = stop && step(stop);
+    }
+    return id === undefined || gone.has(id) ? undefined : id;
+  };
+  return stops.flatMap((stop) => {
+    if (gone.has(stop.id)) return [];
+    const parentGone = stop.parent !== undefined && gone.has(stop.parent);
+    const aheadGone = stop.ahead !== undefined && gone.has(stop.ahead);
+    if (!parentGone && !aheadGone) return [stop];
+    const next: Stop<P> = { ...stop };
+    if (parentGone) {
+      const parent = staying(stop.parent, (s) => s.parent);
+      delete next.from;
+      if (parent === undefined) delete next.parent;
+      else next.parent = parent;
+    }
+    if (aheadGone) {
+      const ahead = staying(stop.ahead, (s) => s.ahead);
+      if (ahead === undefined) delete next.ahead;
+      else next.ahead = ahead;
+    }
+    return [next];
+  });
+}
+
+/** The stops without the visits `gone` picks (a day of them), and without the stops that has left with none. */
+export function withoutVisits<P>(stops: readonly Stop<P>[], gone: (visit: Visit<P>) => boolean): Stop<P>[] {
+  const emptied = new Set<string>();
+  const thinned = stops.map((stop) => {
+    const visits = stop.visits.filter((v) => !gone(v));
+    if (visits.length === stop.visits.length) return stop;
+    if (visits.length === 0) emptied.add(stop.id);
+    return { ...stop, visits };
+  });
+  return withoutStops(thinned, emptied);
+}
+
+/** The journey on the stops as an edit left them (a delete, a file brought in): 'here' stays, or moves up to the nearest stop above it that is still there; the sitting's first stop stays if it is. */
+export function edited<P>(j: Journey<P>, stops: readonly Stop<P>[]): Journey<P> {
+  const next = mapOf(stops);
+  let here = j.here;
+  const passed = new Set<string>();
+  while (here !== undefined && !next.has(here) && !passed.has(here)) {
+    passed.add(here);
+    here = j.stops.get(here)?.parent;
+  }
+  return {
+    stops: next,
+    ...(here !== undefined && next.has(here) && { here }),
+    ...(j.first !== undefined && next.has(j.first) && { first: j.first }),
+    ...(j.seen !== undefined && { seen: j.seen }),
+  };
+}
+
 /** The stops of `after` that are new or changed since `before`: what a store has to write. */
 export function changedStops<P>(before: Journey<P>, after: Journey<P>): Stop<P>[] {
   return [...after.stops.values()].filter((stop) => before.stops.get(stop.id) !== stop);

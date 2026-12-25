@@ -3,7 +3,7 @@
 // so Back from a place he opened finds the same days. The stops are those kept and this tab's own (useStops.ts); a tap opens one (live.ts openStop). A time he talked with the tutor about its passage
 // carries a mark that opens that talk (talkMarks.ts).
 // Talks (mw-fi2wq9i.9, Talks.tsx) is every conversation kept, at the address #/conversations. The two share one history entry, as the views do, and a side once shown stays drawn, unseen, while the other
-// is up: each keeps its search and its scroll.
+// is up: each keeps its search and its scroll. The menu at the top of Places (YourHistory.tsx, mw-fi2wq9i.12) downloads, brings in, pauses and deletes.
 // Places has three views, chosen at the foot: the Journey (the thread), the List with its search (PlacesList.tsx, mw-fi2wq9i.8) and the Shelf (ShelfView.tsx, mw-fi2wq9i.7), which the address keeps too.
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -20,7 +20,9 @@ import { talkLabel } from '../share/talkPlace';
 import { useSetting } from '../settings/store';
 import { ToolBack } from '../ToolBack';
 import { useReportScreen } from '../tutor/screenContext';
+import { leaveSheetsThen } from '../ui/sheetBack';
 import { openStop } from './live';
+import { useHistoryPaused } from './paused';
 import { PlacesList } from './PlacesList';
 import { ShelfView } from './ShelfView';
 import { talkMarks } from './talkMarks';
@@ -29,6 +31,7 @@ import { Thread, type ThreadPlace } from './Thread';
 import { placeName } from './useJourney';
 import { useStops, useToday } from './useStops';
 import { spanOf, stopsIn, type Shown } from './window';
+import { ChoosingNote, PausedNote, PickedSheet, YourHistory, type Picked } from './YourHistory';
 
 const RANGES = [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['all', 'All']] as const;
 
@@ -118,7 +121,7 @@ function Nothing({ shown, today, earlier, never }: { shown: Shown; today: string
   );
 }
 
-function Places({ shown, midnight, today, onTalk }: { shown: Shown; midnight: number; today: string; onTalk: (ref: string) => void }) {
+function Places({ shown, midnight, today, onTalk, onPick }: { shown: Shown; midnight: number; today: string; onTalk: (ref: string) => void; onPick?: (stop: HistoryStop, at: number) => void }) {
   const { from, to } = useMemo(() => spanOf(shown, midnight), [shown, midnight]);
   const read = useStops(from);
   const stops = useMemo(() => read && stopsIn(read.stops, shown, midnight), [read, shown, midnight]);
@@ -130,7 +133,7 @@ function Places({ shown, midnight, today, onTalk }: { shown: Shown; midnight: nu
   const hand = useHandAtOnce();
   if (!read || !stops || !talkOf) return null;
   if (stops.length === 0) return <Nothing shown={shown} today={today} earlier={read.earlier} never={read.stops.length === 0 && !read.earlier} />;
-  return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} talkOf={talkOf} onTalk={onTalk} talkName={talkLabel} doorLeft={hand === 'left'} />;
+  return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} onPick={onPick} talkOf={talkOf} onTalk={onTalk} talkName={talkLabel} doorLeft={hand === 'left'} />;
 }
 
 /** Journey | List | Shelf, the three views of Places, at the foot. */
@@ -216,14 +219,26 @@ export function HistoryScreen() {
   const shown = useMemo(() => JSON.parse(key) as Shown, [key]);
   const view = historyViewOf(places);
   const day = typeof shown === 'object' ? shown.on : undefined;
+  const paused = useHistoryPaused();
+  const numbering = useSetting(verseNumbersSetting);
+  const [choosing, setChoosing] = useState(false);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const onPick = choosing ? (stop: HistoryStop, at: number) => setPicked({ stop, at }) : undefined;
+  // a place is picked on the Journey or the List: from the Shelf he is taken to the Journey, once the menu's own entry has gone
+  const choose = (): void => {
+    setChoosing(true);
+    if (view.shelf) leaveSheetsThen(() => showHistory(shown, { shelf: false }));
+  };
   return (
     <>
       {talks ? null : <PlacesReport shown={shown} view={view} today={today} />}
-      <ScreenHeader title="History" back={talks ? <Leave /> : <Up view={view} shown={shown} />} />
+      <ScreenHeader title="History" back={talks ? <Leave /> : <Up view={view} shown={shown} />} action={talks ? undefined : <YourHistory onChoose={choose} />} />
       <Views talks={talks} places={places} />
       <div className="relative min-h-0 flex-1">
         {seen.places ? (
           <Side on={!talks}>
+            {paused ? <PausedNote /> : null}
+            {choosing && !view.shelf ? <ChoosingNote onDone={() => setChoosing(false)} /> : null}
             {view.list ? null : (
               <div role="group" aria-label="Days shown" className="flex shrink-0 flex-wrap gap-x-1 border-b border-line px-3 pt-1">
                 {RANGES.map(([value, label]) => (
@@ -235,14 +250,14 @@ export function HistoryScreen() {
               </div>
             )}
             {view.list ? (
-              <PlacesList midnight={midnight} />
+              <PlacesList midnight={midnight} onPick={onPick} />
             ) : view.shelf ? (
               <ShelfPlaces shown={shown} view={view} midnight={midnight} />
             ) : (
               // a box of its own for each choice of days: it opens at 'You are here', or at the top where that is not among them, and draws itself in
               <main key={key} className="screen min-h-0 flex-1">
                 <div className="pt-3">
-                  <Places shown={shown} midnight={midnight} today={today} onTalk={setTalk} />
+                  <Places shown={shown} midnight={midnight} today={today} onTalk={setTalk} onPick={onPick} />
                 </div>
               </main>
             )}
@@ -256,6 +271,7 @@ export function HistoryScreen() {
         ) : null}
       </div>
       {talk ? <OpenConversation open={talk} onClose={() => setTalk(null)} /> : null}
+      {picked ? <PickedSheet picked={picked} numbering={numbering} onClose={() => setPicked(null)} /> : null}
     </>
   );
 }

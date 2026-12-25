@@ -9,6 +9,7 @@ import { historyTutorSetting } from '../settings/definitions/historyTutor';
 import { verseNumbersSetting, type VerseNumbers } from '../settings/definitions/verseNumbers';
 import { getSetting } from '../settings/store';
 import { journeyNow } from './live';
+import { historyPaused } from './paused';
 import { indexStops, searchStops } from './search';
 import { stayed, titleOfVisits } from './threadLayout';
 import { placeName } from './useJourney';
@@ -41,6 +42,8 @@ export interface Read {
   now: string;
   places: ReadPlace[];
   more: number;
+  /** he has paused History (mw-fi2wq9i.12): what he opens now is not in it */
+  paused?: true;
 }
 
 const two = (n: number): string => String(n).padStart(2, '0');
@@ -79,5 +82,5 @@ export async function visitedNow(query = ''): Promise<Read | { history: 'off' }>
   if ((await getSetting(historyTutorSetting)) === 'off') return { history: 'off' };
   const stops = new Map((await listStops()).map((stop) => [stop.id, stop]));
   for (const stop of journeyNow()?.stops.values() ?? []) stops.set(stop.id, stop);
-  return placesOf(stops.values(), query, Date.now(), await getSetting(verseNumbersSetting));
+  return { ...placesOf(stops.values(), query, Date.now(), await getSetting(verseNumbersSetting)), ...(historyPaused() && { paused: true as const }) };
 }

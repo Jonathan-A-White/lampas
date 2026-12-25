@@ -28,6 +28,8 @@ export interface ThreadProps<P extends ThreadPlace> {
   placeName: (place: ThreadPlace) => string;
   /** a tap on a stop, on its verse or on the link that led to it */
   onOpen: (stop: Stop<P>) => void;
+  /** given, a tap on a stop picks it, with when the time on it that he tapped began, and opens nothing (History's delete, mw-fi2wq9i.12) */
+  onPick?: (stop: Stop<P>, at: number) => void;
   /** the talk he had on these visits' passage, if any: its row then carries a mark (src/history/talkMarks.ts) */
   talkOf?: (visits: readonly Visit<P>[]) => string | undefined;
   /** a tap on that mark */
@@ -109,7 +111,7 @@ const pathOf = (line: Line): string => `M${line.from.x} ${line.from.y}${curve(li
 
 const rem = (size: number): string => `${size}rem`;
 
-export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, talkOf, onTalk, talkName = String, doorLeft, zone, small, still = false }: ThreadProps<P>) {
+export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, onPick, talkOf, onTalk, talkName = String, doorLeft, zone, small, still = false }: ThreadProps<P>) {
   const box = useRef<HTMLDivElement>(null);
   const picture = useRef<SVGSVGElement>(null);
   const bayFill = useId();
@@ -219,7 +221,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
             {heading.lines.map((line, i) => <span key={i} className="block">{line}</span>)}
           </h2>
           <ol>
-            {thread.rows.slice(heading.row, thread.headings[n + 1]?.row).map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} onTalk={onTalk} talkName={talkName} />)}
+            {thread.rows.slice(heading.row, thread.headings[n + 1]?.row).map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onPick ? (stop) => onPick(stop, row.start) : onOpen} onTalk={onTalk} talkName={talkName} />)}
           </ol>
         </div>
       ))}
