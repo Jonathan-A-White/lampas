@@ -1,12 +1,13 @@
 // Tutor may see History (Settings > The tutor > History, mw-fi2wq9i.11; the vault's plans/lampas-history-2026-12-23/design.md 'The tutor may see it, with a switch'): whether the tutor may read History
 // when a question needs it (the fact `visited`, src/history/tutorFact.ts). Off, it is told only that his history is off. It is the Governor's choice that it starts On ('A: Yes, with a switch').
+import { HISTORY_TUTOR_KEY } from '../../data/toldTurns';
 import { defineSetting } from '../define';
 
 export type HistoryTutor = 'on' | 'off';
 
 export const historyTutorSetting = defineSetting<HistoryTutor>({
   ai: true,
-  key: 'historyTutor',
+  key: HISTORY_TUTOR_KEY,
   default: 'on',
   allowed: {
     kind: 'choice',

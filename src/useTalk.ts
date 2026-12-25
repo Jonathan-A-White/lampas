@@ -51,6 +51,7 @@ import { filesOf, type OutgoingPicture } from './talk/pictures';
 import { answerDrawn } from './services/clientTiming';
 import { fetchOutcome, type FetchOutcome } from './services/talkFetch';
 import { notedLines, sessionTurns, toldSummary, toldTurns } from './data/toldTurns';
+import { markHistoryLines } from './data/repositories/memory';
 import { readHistory } from './history/tutorFact';
 import { askTalk, buildTalkRequest, fitHistory, MAX_HISTORY_TURNS, MAX_LINKS, scopeRef, scopeTitle, summaryOfKeyPoints, talkNameOf, type TalkAnswer, type TalkFocus, type TalkScope } from './services/talk';
 import type { HebrewSounds } from './data/db';
@@ -274,7 +275,9 @@ export function useTalk(
           // What the tutor learned of him as a student is kept beside his profile (checked and never over what he set); it never fails the talk.
           if (answer.profile_update || answer.profile_question) await learnFromTalk(ref, answer.profile_update ?? [], answer.profile_question).catch(() => undefined);
           // What the tutor wants to keep of him: appends at once, a replace or remove only when he asked (src/talk/memoryUpdate.ts); it never fails the talk.
-          await applyMemoryFromAnswer(answer, Date.now(), chapterOfferLang(scope)).catch(() => undefined);
+          // What an answer made from History writes there is marked first, so it stays home with Tutor may see History Off (mw-fi2wq9i.51); what cannot be marked is not written.
+          const marked = fromHistory ? markHistoryLines(notedLines(answer.memory_update?.filter((u) => u.append !== undefined || u.directed))) : Promise.resolve();
+          await marked.then(() => applyMemoryFromAnswer(answer, Date.now(), chapterOfferLang(scope))).catch(() => undefined);
           // The welcome interview is over once the tutor says so with its line of thanks; the sheet stays open to be read (src/Welcome.tsx)
           if (scope.welcome && answer.welcome_done) await finishWelcome().catch(() => undefined);
           // The one offer of the original, kept only while this talk has made none and his no (of its language) is not in the index the request carried or in this very answer; it raises the dial of the chapter's language (src/talk/greekOffer.ts)

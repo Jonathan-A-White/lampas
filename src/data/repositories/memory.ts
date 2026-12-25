@@ -1,10 +1,11 @@
 // src/data/repositories/memory.ts — Memory (mw-yrmkdf.1): the notes Lampas keeps about the reader, on the phone: one capped index and named notes
 // ('book:Romans', 'word:λόγος', 'topic:aorist'), each with when it was last changed and by whom ('me' or 'tutor'). Beside the profile (profile.ts), in the
 // settings store as two JSON values ('memoryIndex', 'memoryNotes'): no table, no Dexie version, and outside the settings registry, which the tutor may
-// change by itself. The tutor's only write is an append (appendToNote, appendToIndex); a replace or a remove from a talk goes through src/talk/memoryUpdate.ts,
+// change by itself. A third value ('memoryFromHistory') lists the lines answers made from History wrote, held back from the tutor while Tutor may see History is Off (mw-fi2wq9i.51). The tutor's only write is an append (appendToNote, appendToIndex); a replace or a remove from a talk goes through src/talk/memoryUpdate.ts,
 // which allows it only when the reader asked. selectNotes is what every tutor request carries (src/data/learnerMemory.ts); Settings > Memory
 // (src/MemoryScreen.tsx) reads, edits, deletes, exports and imports. The notes the tutor wished it had are only counted here (keepWishedNotes).
 import { db } from '../db';
+import { HISTORY_TUTOR_KEY } from '../toldTurns';
 import { BOOKS } from '../books';
 import { parseCanonReference } from '../../nav/links';
 import { dayOf } from './usage';
@@ -12,6 +13,9 @@ import { dayOf } from './usage';
 const INDEX_KEY = 'memoryIndex';
 const NOTES_KEY = 'memoryNotes';
 const WISHED_KEY = 'memoryWished';
+const HISTORY_KEY = 'memoryFromHistory';
+/** The most lines from History that are remembered as such: the latest. */
+const HISTORY_LINES_MAX = 500;
 
 /** The most the index is, as the tutor reads it: what he writes and the notes section the app keeps. */
 export const MEMORY_INDEX_MAX = 1500;
@@ -113,6 +117,49 @@ const readStoredIndex = async (): Promise<StoredIndex | undefined> => {
 };
 const writeStoredIndex = (index: StoredIndex) => db.settings.put({ key: INDEX_KEY, value: JSON.stringify(index) });
 
+const linesOf = (text: string): string[] => text.split('\n').map((line) => line.trim()).filter((line) => line !== '');
+
+/** The lines of the memory that came from History. Until any is kept, those noted on the turns answered before the memory was marked (mw-fi2wq9i.50). */
+const readHistoryLines = async (): Promise<string[]> => {
+  const value = json((await db.settings.get(HISTORY_KEY))?.value);
+  if (Array.isArray(value)) return value.filter((line): line is string => typeof line === 'string');
+  const turns = await db.talks.filter((turn) => turn.fromHistory !== undefined).toArray();
+  return [...new Set(turns.flatMap((turn) => turn.fromHistory?.noted ?? []))];
+};
+const writeHistoryLines = (lines: readonly string[]) => db.settings.put({ key: HISTORY_KEY, value: JSON.stringify(lines.slice(-HISTORY_LINES_MAX)) });
+
+/** Whether Tutor may see History is Off. */
+export const historyKeptFromTutor = async (): Promise<boolean> => (await db.settings.get(HISTORY_TUTOR_KEY))?.value === 'off';
+
+/** Keeps the lines noted on earlier turns, so that New talk (which deletes the turns) does not lose them. Writes nothing when there are none. */
+export function keepNotedHistoryLines(): Promise<void> {
+  return db.transaction('rw', db.settings, db.talks, async () => {
+    if (await db.settings.get(HISTORY_KEY)) return;
+    const lines = await readHistoryLines();
+    if (lines.length > 0) await writeHistoryLines(lines);
+  });
+}
+
+/** Marks the `lines` an answer made from History is about to write in the memory (mw-fi2wq9i.51). One the memory holds already is not History's: he, or a plain answer, wrote it. */
+export function markHistoryLines(lines: readonly string[]): Promise<void> {
+  return db.transaction('rw', db.settings, db.talks, async () => {
+    if (lines.length === 0) return;
+    const there = new Set([(await readStoredIndex())?.body ?? '', ...(await readNotes()).map((n) => n.text)].flatMap(linesOf));
+    const added = lines.map((line) => line.trim()).filter((line) => line !== '' && !there.has(line));
+    await writeHistoryLines([...new Set([...(await readHistoryLines()), ...added])]);
+  });
+}
+
+/** A line he wrote or changed himself (in `text`, not in `before`) is his, whatever it says: it is History's no longer. */
+async function releaseHistoryLines(before: string, text: string): Promise<void> {
+  const had = new Set(linesOf(before));
+  const written = new Set(linesOf(text).filter((line) => !had.has(line)));
+  if (written.size === 0) return;
+  const kept = await readHistoryLines();
+  const left = kept.filter((line) => !written.has(line));
+  if (left.length < kept.length) await writeHistoryLines(left);
+}
+
 /** The first line of a note, cut to a summary. */
 export function summaryOf(text: string): string {
   const line = text.split('\n')[0].trim();
@@ -159,7 +206,8 @@ const bodyOf = (text: string): string => {
 export function setIndex(text: string, by: MemoryBy = 'me', when: number = Date.now()): Promise<IndexResult> {
   const body = bodyOf(text);
   if (body.length > MEMORY_INDEX_BODY_MAX) return Promise.resolve('too-long');
-  return db.transaction('rw', db.settings, async (): Promise<IndexResult> => {
+  return db.transaction('rw', db.settings, db.talks, async (): Promise<IndexResult> => {
+    if (by === 'me') await releaseHistoryLines((await readStoredIndex())?.body ?? '', body);
     await writeStoredIndex({ body, when, by });
     return 'saved';
   });
@@ -226,13 +274,14 @@ export async function getNote(name: string): Promise<MemoryNote | undefined> {
 export function putNote(name: string, text: string, by: MemoryBy = 'me', when: number = Date.now()): Promise<PutResult> {
   const kept = memoryName(name);
   const body = text.trim();
-  return db.transaction('rw', db.settings, async (): Promise<PutResult> => {
+  return db.transaction('rw', db.settings, db.talks, async (): Promise<PutResult> => {
     if (kept === null) return 'bad-name';
     if (body === '') return 'empty';
     if (body.length > MEMORY_NOTE_MAX) return 'too-long';
     const notes = await readNotes();
     const others = notes.filter((n) => n.name !== kept);
     if (others.length === notes.length && notes.length >= MEMORY_NOTES_MAX) return 'full';
+    if (by === 'me') await releaseHistoryLines(notes.find((n) => n.name === kept)?.text ?? '', body);
     await writeNotes([...others, { name: kept, text: body, when, by }]);
     return 'saved';
   });
@@ -272,8 +321,9 @@ export interface MemorySelection {
 }
 
 /** The index and the notes that match by name: the book of `reference` ('Romans 8:28' -> book:Romans), the word `focusLemma` (word:<NFC lemma>) and the
- *  screen (its topic: 'Goal' -> topic:goal). A note that matches nothing asked for is left out. */
-export async function selectNotes(reference: string | undefined, focusLemma: string | undefined, screen: string | undefined): Promise<MemorySelection> {
+ *  screen (its topic: 'Goal' -> topic:goal). A note that matches nothing asked for is left out. With `withoutHistory`, no line that came from History is in the
+ *  index, its summaries of the notes or the notes (what is kept is not changed). */
+export async function selectNotes(reference: string | undefined, focusLemma: string | undefined, screen: string | undefined, withoutHistory = false): Promise<MemorySelection> {
   const wanted = new Set<string>();
   const place = reference ? parseCanonReference(reference) : null;
   const book = place && BOOKS.find((b) => b.code === place.book);
@@ -281,8 +331,14 @@ export async function selectNotes(reference: string | undefined, focusLemma: str
   if (focusLemma && focusLemma.trim() !== '') wanted.add(`word:${focusLemma.normalize('NFC').trim()}`);
   const topic = screen?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   if (topic) wanted.add(`topic:${topic}`);
-  return db.transaction('r', db.settings, async () => {
-    const [stored, notes] = [await readStoredIndex(), await readNotes()];
+  return db.transaction('r', db.settings, db.talks, async () => {
+    let [stored, notes] = [await readStoredIndex(), await readNotes()];
+    if (withoutHistory) {
+      const held = new Set(await readHistoryLines());
+      const told = (text: string): string => text.split('\n').filter((line) => !held.has(line.trim())).join('\n').trim();
+      if (stored) stored = { ...stored, body: told(stored.body) };
+      notes = notes.map((n) => ({ ...n, text: told(n.text) })).filter((n) => n.text !== '');
+    }
     return { index: indexOf(stored, notes).text, notes: notes.filter((n) => wanted.has(n.name)) };
   });
 }

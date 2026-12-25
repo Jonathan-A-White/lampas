@@ -7,7 +7,9 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Chapter } from '../../src/data/chapter';
 import { db, type HistoryStop } from '../../src/data/db';
 import { keepStops } from '../../src/data/repositories/stops';
-import { addTurn, keepFetched, keepTalkSummary, listTurns } from '../../src/data/repositories/talks';
+import { addTurn, deleteTurns, keepFetched, keepTalkSummary, listTurns } from '../../src/data/repositories/talks';
+import { learnerMemory } from '../../src/data/learnerMemory';
+import { getIndex, listNotes, putNote, setIndex } from '../../src/data/repositories/memory';
 import { placesOf, PLACES_MAX, visitedNow, visitedQuery } from '../../src/history/tutorFact';
 import { historyTutorSetting } from '../../src/settings/definitions/historyTutor';
 import { setSetting } from '../../src/settings/store';
@@ -232,5 +234,145 @@ describe('with the switch turned Off, what earlier answers of the talk took from
     const second = await plain(result, 'And after?');
     expect(first.name).not.toBe(old.name);
     expect(second.name).toBe(first.name);
+  });
+});
+
+describe('with the switch turned Off, a memory line written from a History answer is sent from no talk (mw-fi2wq9i.51)', () => {
+  const chapterOf = (book: string, n: number) => JSON.parse(readFileSync(`public/data/${book}/${n}.json`, 'utf8')) as Chapter;
+  const ROMANS = { book: 'rom', n: 8, scope: { title: 'Romans 8', chapter: chapterOf('rom', 8), verse: null } };
+  const JOHN = { book: 'jhn', n: 1, scope: { title: 'John 1', chapter: chapterOf('jhn', 1), verse: null } };
+  type Where = typeof ROMANS;
+  const PLACE = 'Hebrews 11';
+  const HEADING = 'The Cloud of Witnesses';
+  const INDEX_LINE = `Reading ${HEADING}, ${PLACE}.`;
+  const NOTE_LINE = `Was at ${PLACE} yesterday.`;
+  const PLAIN_LINE = 'He likes short answers.';
+  const PLAIN_NOTE_LINE = 'Asks about the Word.';
+  const FROM_HISTORY: TalkAnswer = {
+    answer: `You read ${HEADING} in ${PLACE} yesterday.`,
+    words: [],
+    // the note of John is new, so its first line is also its one-line summary in the index
+    memory_update: [
+      { name: 'index', append: INDEX_LINE },
+      { name: 'book:John', append: NOTE_LINE },
+    ],
+  };
+
+  beforeEach(async () => {
+    asked.mockReset();
+    localStorage.clear();
+    await Promise.all([db.talks.clear(), db.talkSummaries.clear(), db.talkPictures.clear()]);
+    await keepStops([stop('f', 'heb', 11, Date.now() - HOUR, { heading: HEADING })]);
+  });
+
+  const talk = (where: Where) => renderHook(() => useTalk(where.book, where.n, () => undefined)).result;
+  async function says(result: ReturnType<typeof talk>, where: Where, question: string, ...answers: TalkAnswer[]): Promise<TalkRequest> {
+    const ref = `${where.book}.${where.n}`;
+    const before = (await listTurns(ref)).length;
+    const from = asked.mock.calls.length;
+    for (const answer of answers) asked.mockImplementationOnce(async () => answer);
+    act(() => result.current.say(where.scope, question));
+    await waitFor(async () => expect(await listTurns(ref)).toHaveLength(before + 1));
+    return asked.mock.calls[from][0] as TalkRequest;
+  }
+  const fromHistory = (result: ReturnType<typeof talk>, answer = FROM_HISTORY) => says(result, ROMANS, 'What did I read lately?', { answer: 'One moment.', words: [], asks: ['visited'] }, answer);
+  const plain = (result: ReturnType<typeof talk>, where: Where, memory_update?: TalkAnswer['memory_update']) =>
+    says(result, where, 'What is hope?', { answer: 'A sure expectation.', words: [], ...(memory_update ? { memory_update } : {}) });
+  /** The plain answer's lines, then the History answer's, both in Romans 8 with the switch On. */
+  async function remembers() {
+    const romans = talk(ROMANS);
+    await plain(romans, ROMANS, [
+      { name: 'index', append: PLAIN_LINE },
+      { name: 'word:λόγος', append: PLAIN_NOTE_LINE },
+    ]);
+    await fromHistory(romans);
+    expect((await getIndex()).body).toContain(INDEX_LINE);
+    return romans;
+  }
+  const switchTo = (value: 'on' | 'off') => setSetting(historyTutorSetting, value);
+  const holdsNothingOfHistory = (request: unknown) => {
+    const sent = JSON.stringify(request);
+    expect(sent).not.toContain(INDEX_LINE);
+    expect(sent).not.toContain(NOTE_LINE);
+    expect(sent).not.toContain(HEADING);
+  };
+  const memoryKept = async () => ({ index: await getIndex(), notes: await listNotes() });
+
+  it('a request made in another talk holds that line nowhere, and still holds the plain answer’s', async () => {
+    await remembers();
+    await switchTo('off');
+    const request = await plain(talk(JOHN), JOHN);
+    holdsNothingOfHistory(request);
+    expect(request.memory?.index).toContain(PLAIN_LINE);
+  });
+
+  it('the same talk after New talk sends the line in no request', async () => {
+    const romans = await remembers();
+    await deleteTurns('rom.8');
+    await switchTo('off');
+    const request = await plain(romans, ROMANS);
+    holdsNothingOfHistory(request);
+    expect(request.memory?.index).toContain(PLAIN_LINE);
+  });
+
+  it('On again, the line is sent again, and Settings > Memory kept it all the while', async () => {
+    await remembers();
+    const before = await memoryKept();
+    await switchTo('off');
+    await plain(talk(JOHN), JOHN);
+    expect(await memoryKept()).toEqual(before);
+    await switchTo('on');
+    const sent = JSON.stringify(await plain(talk(JOHN), JOHN));
+    expect(sent).toContain(INDEX_LINE);
+    expect(sent).toContain(NOTE_LINE);
+    expect(await memoryKept()).toEqual(before);
+  });
+
+  it('learnerMemory, which every other sender of memory reads through, holds no such line with the switch Off', async () => {
+    await remembers();
+    await switchTo('off');
+    const memory = await learnerMemory('John 1:1', 'λόγος');
+    holdsNothingOfHistory(memory);
+    expect(memory?.index).toContain(PLAIN_LINE);
+    expect(memory?.notes).toEqual([{ name: 'word:λόγος', text: PLAIN_NOTE_LINE }]);
+    // the emptied note is not listed in the index either
+    expect(memory?.index).not.toContain('book:John');
+  });
+
+  it('a line he writes or edits himself in Settings > Memory is his, and is sent with the switch Off', async () => {
+    await remembers();
+    const index = (await getIndex()).body;
+    const edited = `Was at ${PLACE} on Thursday.`;
+    // he edits the note's line, and leaves the index's as the tutor wrote it
+    await putNote('book:John', edited, 'me');
+    await setIndex(`${index}\nI am learning slowly.`, 'me');
+    await switchTo('off');
+    let memory = await learnerMemory('John 1:1');
+    expect(memory?.index).not.toContain(INDEX_LINE);
+    expect(memory?.index).toContain('I am learning slowly.');
+    expect(memory?.notes).toEqual([{ name: 'book:John', text: edited }]);
+    // he takes the index line out and types the very same words himself
+    await setIndex(index.replace(INDEX_LINE, ''), 'me');
+    await setIndex(index, 'me');
+    memory = await learnerMemory('John 1:1');
+    expect(memory?.index).toContain(INDEX_LINE);
+  });
+
+  it('a History answer that rewrites a note does not take the line he had written there', async () => {
+    await putNote('book:John', PLAIN_LINE, 'me');
+    const romans = talk(ROMANS);
+    await fromHistory(romans, { ...FROM_HISTORY, memory_update: [{ name: 'book:John', replace: `${PLAIN_LINE}\n${NOTE_LINE}`, directed: true }] });
+    expect((await listNotes())[0].text).toContain(NOTE_LINE);
+    await switchTo('off');
+    expect((await learnerMemory('John 1:1'))?.notes).toEqual([{ name: 'book:John', text: PLAIN_LINE }]);
+  });
+
+  it('a line noted on a turn kept before the app marked the memory is held back too, also after New talk', async () => {
+    await setIndex(INDEX_LINE, 'tutor');
+    await addTurn('rom.8', 'What did I read?', 'That one.', [], Date.now(), { changes: [], refused: [], fromHistory: { noted: [INDEX_LINE] } });
+    await switchTo('off');
+    expect(await learnerMemory()).toBeUndefined();
+    await deleteTurns('rom.8');
+    expect(await learnerMemory()).toBeUndefined();
   });
 });

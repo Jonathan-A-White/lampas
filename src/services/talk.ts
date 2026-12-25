@@ -6,7 +6,7 @@ import { referenceName } from '../data/books';
 import { unitId } from '../data/passage';
 import { wordHeart } from '../data/wordHeart';
 import { answerAsShown } from '../data/linkPromise';
-import { toldMemory, toldTurns } from '../data/toldTurns';
+import { toldTurns } from '../data/toldTurns';
 import { QUIZ_GOAL_MAX, type ReaderView } from '../data/repositories/settings';
 import { STUDY_WAY_LINE_MAX } from '../data/repositories/studyWay';
 import { MEMORY_NAME_MAX, MEMORY_NOTE_MAX } from '../data/repositories/memory';
@@ -680,7 +680,6 @@ export function buildTalkRequest(
   // with Tutor may see History Off, an answer that was made from History goes back to the tutor as one fixed sentence, and nothing that came with it does (mw-fi2wq9i.50)
   const historyOff = settings.historyTutor === 'off';
   const turns = toldTurns(kept, historyOff);
-  const told = historyOff ? toldMemory(memory, kept) : memory;
   // the turns older than the window that the summary does not hold yet: the next few, oldest first, for the tutor to fold in (mw-5r3p30.700)
   const past = Math.max(0, turns.length - MAX_HISTORY_TURNS);
   const from = Math.min(summary?.covered ?? 0, past);
@@ -722,7 +721,7 @@ export function buildTalkRequest(
     ...(learner ? { learner } : {}),
     ...(learnerGrammar && !aboutCredits ? { learner_grammar: learnerGrammar } : {}),
     ...(learnerProfile && !aboutCredits ? { learner_profile: learnerProfile } : {}),
-    ...(told && !aboutCredits ? { memory: told } : {}),
+    ...(memory && !aboutCredits ? { memory } : {}),
     ...(scope.quiz ? { mode: 'quiz' as const } : scope.welcome ? { mode: 'welcome' as const } : {}),
     ...(scope.quiz && studyWay.length > 0 ? { study_way: studyWay } : {}),
     ...(scope.quiz ? { quiz_goal: quizGoal.kept === '' ? null : quizGoal.kept } : {}),
