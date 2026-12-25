@@ -110,6 +110,36 @@ describe.skipIf(!real.run)('Daniel with the model pass', () => {
     expect(joined(at(4))).not.toContain('we have sinned');
   });
 
+  // mw-u2w5klk.349.450: the word of Brenton's that the chunk stands on, as the Greek words it is paired to
+  const greekOf = (verse: Verse, word: string): string[] => verse.e.find((c) => c.t.split(/\s+/).includes(word))?.g.map((g) => verse.g[g].t) ?? [];
+  const verseOf = (chapter: number, n: number): Verse => withModel.get(chapter)!.verses.find((v) => v.n === n)!;
+
+  it("stands Brenton's 'You are the head of gold.' on Swete's 2:38, not at the head of 2:39 (mw-u2w5klk.349.450)", () => {
+    const before = verseOf(2, 38);
+    expect(joined(before).endsWith('You are the head of gold.'), joined(before)).toBe(true);
+    expect(greekOf(before, 'You')).toContain('σὺ');
+    expect(greekOf(before, 'head')).toContain('κεφαλὴ');
+    expect(greekOf(before, 'gold.')).toContain('χρυσῆ.');
+    expect(joined(verseOf(2, 39)).startsWith('And after you'), joined(verseOf(2, 39))).toBe(true);
+  });
+
+  it("stands Brenton's 'to the king, saying,' on Swete's 3:9, not at the end of 3:8 (mw-u2w5klk.349.450)", () => {
+    const at = verseOf(3, 9);
+    expect(joined(at).startsWith('to the king, saying,'), joined(at)).toBe(true);
+    expect(greekOf(at, 'saying,')).toContain('εἶπον');
+    expect(greekOf(at, 'king,')).toContain('βασιλεῖ');
+    expect(joined(verseOf(3, 8)).endsWith('the Jews'), joined(verseOf(3, 8))).toBe(true);
+  });
+
+  it("stands Brenton's 'Hitherto is the end of the matter.' on Swete's 7:27, not at the head of 7:28 (mw-u2w5klk.349.450)", () => {
+    const before = verseOf(7, 27);
+    expect(joined(before).endsWith('Hitherto is the end of the matter.'), joined(before)).toBe(true);
+    expect(greekOf(before, 'Hitherto')).toContain('ἕως');
+    expect(greekOf(before, 'end')).toContain('καταστροφῆς');
+    expect(greekOf(before, 'matter.')).toContain('λόγου.');
+    expect(joined(verseOf(7, 28)).startsWith('As for me Daniel,'), joined(verseOf(7, 28))).toBe(true);
+  });
+
   it('applies every fix row it has: none is stale, and each is a model chunk of its text with its Greek words', () => {
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('dan', n)), 'utf8')).filter((r) => r.run === FIX_RUN && r.g.length > 0); // a row '@-' only lets a Greek word go; its English joins the verb after it ('it beat to pieces', 2:45), so no chunk reads as the row's text
