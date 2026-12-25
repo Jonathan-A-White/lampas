@@ -58,6 +58,8 @@ export interface TurnChanges {
   keyPoints?: string;
   /** what the commands of the answer's `do` did (mw-t3xu9a.7) */
   done?: TurnDone[];
+  /** the answer was made from History (mw-fi2wq9i.50) */
+  fromHistory?: TalkTurn['fromHistory'];
 }
 
 /** A picture to keep with a turn: the bytes that were sent. */
@@ -92,6 +94,7 @@ export async function addTurn(ref: string, q: string, a: string, words: AnswerWo
   if (done?.spoken) turn.spoken = true;
   if (done?.keyPoints) turn.keyPoints = done.keyPoints;
   if (done?.done?.length) turn.done = done.done;
+  if (done?.fromHistory) turn.fromHistory = done.fromHistory;
   return db.transaction('rw', db.talks, db.talkPictures, async () => {
     const id = (await db.talks.add(turn)) as number;
     if (done?.pictures?.length) {
@@ -213,9 +216,9 @@ export function getTalkSummary(ref: string): Promise<TalkSummaryRow | undefined>
   return db.talkSummaries.get(ref);
 }
 
-/** Keeps the running summary of a conversation, replacing the one before: `covered` is how many of its oldest turns the summary holds. */
-export async function keepTalkSummary(ref: string, summary: string, covered: number, when = Date.now()): Promise<void> {
-  await db.talkSummaries.put({ ref, summary, covered, when });
+/** Keeps the running summary of a conversation, replacing the one before: `covered` is how many of its oldest turns the summary holds, `historyFree` that it was written with History off. */
+export async function keepTalkSummary(ref: string, summary: string, covered: number, when = Date.now(), historyFree = false): Promise<void> {
+  await db.talkSummaries.put({ ref, summary, covered, when, ...(historyFree ? { historyFree: true as const } : {}) });
 }
 
 /** Forgets one conversation (New talk): its turns, the pictures kept with them and its summary. */

@@ -1,14 +1,23 @@
 // tests/unit/history-tutor.test.ts — the tutor reads History only when it asks, and only while its switch is on (mw-fi2wq9i.11, src/history/tutorFact.ts): the fact `visited` finds stops by heading
 // and by plain words for time, newest first, at most 30 with how many more there are; with the switch off it says only that his history is off; and it rides in no request that did not ask for it.
 import 'fake-indexeddb/auto';
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Chapter } from '../../src/data/chapter';
 import { db, type HistoryStop } from '../../src/data/db';
 import { keepStops } from '../../src/data/repositories/stops';
+import { addTurn, keepFetched, keepTalkSummary, listTurns } from '../../src/data/repositories/talks';
 import { placesOf, PLACES_MAX, visitedNow, visitedQuery } from '../../src/history/tutorFact';
 import { historyTutorSetting } from '../../src/settings/definitions/historyTutor';
 import { setSetting } from '../../src/settings/store';
 import { askBack, askedNames, bibleTalkClient, lampasRegistry, lookingLine, withTutorFacts } from '../../src/tutor/registry';
-import type { TalkRequest } from '../../src/services/talk';
+import type { TalkAnswer, TalkRequest } from '../../src/services/talk';
+import type { AskOptions } from '../../src/services/tutor';
+import { useTalk } from '../../src/useTalk';
+
+const asked = vi.hoisted(() => vi.fn());
+vi.mock('../../src/services/talk', async (original) => ({ ...(await original<typeof import('../../src/services/talk')>()), askTalk: asked }));
 
 afterAll(() => db.close());
 beforeEach(async () => {
@@ -130,5 +139,98 @@ describe('the fact visited', () => {
     expect(request.facts).not.toHaveProperty('visited');
     expect(JSON.stringify(request)).not.toContain('By Faith');
     await bibleTalkClient().applyWeights({ Reader: [] }, 'grist', Date.now());
+  });
+});
+
+describe('with the switch turned Off, what earlier answers of the talk took from History stays home (mw-fi2wq9i.50)', () => {
+  const chapter = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
+  const scope = { title: 'Romans 8', chapter, verse: null };
+  const REF = 'rom.8';
+  const PLACE = 'Hebrews 11';
+  const HEADING = 'The Cloud of Witnesses';
+  const FIRST = 'What did I read lately?';
+  const SECOND = 'What is hope?';
+  const PLAIN = 'Hope is a sure expectation.';
+  const FROM_HISTORY: TalkAnswer = { answer: `You read ${HEADING} in ${PLACE} yesterday.`, words: [], memory_update: [{ name: 'index', append: `Reading ${HEADING}, ${PLACE}.` }] };
+
+  beforeEach(async () => {
+    asked.mockReset();
+    localStorage.clear();
+    await Promise.all([db.talks.clear(), db.talkSummaries.clear(), db.talkPictures.clear()]);
+    await keepStops([stop('f', 'heb', 11, Date.now() - HOUR, { heading: HEADING })]);
+  });
+
+  const talk = () => renderHook(() => useTalk('rom', 8, () => undefined)).result;
+  /** He says `question`; the mill answers with each of `answers` in turn (the first asks, when there are two); resolves once the turn is kept. */
+  async function says(result: ReturnType<typeof talk>, question: string, ...answers: TalkAnswer[]): Promise<{ request: TalkRequest; name: string }> {
+    const before = (await listTurns(REF)).length;
+    const from = asked.mock.calls.length;
+    for (const answer of answers) asked.mockImplementationOnce(async () => answer);
+    act(() => result.current.say(scope, question));
+    await waitFor(async () => expect(await listTurns(REF)).toHaveLength(before + 1));
+    const [request, options] = asked.mock.calls[from] as [TalkRequest, AskOptions];
+    return { request, name: options.talk as string };
+  }
+  const fromHistory = (result: ReturnType<typeof talk>) => says(result, FIRST, { answer: 'One moment.', words: [], asks: ['visited'] }, FROM_HISTORY);
+  const plain = (result: ReturnType<typeof talk>, question = SECOND, answer = PLAIN) => says(result, question, { answer, words: [] });
+  const switchOff = () => setSetting(historyTutorSetting, 'off');
+
+  it('the next request holds that place and that heading nowhere, and still holds what he said and the plain answer', async () => {
+    const result = talk();
+    await fromHistory(result);
+    expect(asked.mock.calls[1][0].asked.visited.places[0]).toMatchObject({ place: PLACE, heading: HEADING });
+    // the passage that answer asked for, as the app keeps it once read (keepFetched)
+    await keepFetched((await listTurns(REF))[0].id!, [{ reference: `${PLACE}:1`, english: 'Now faith is the substance.' }]);
+    const on = await plain(result);
+    expect(JSON.stringify(on.request)).toContain(PLACE);
+    await switchOff();
+    const { request } = await plain(result, 'And then?');
+    const sent = JSON.stringify(request);
+    expect(sent).not.toContain(PLACE);
+    expect(sent).not.toContain(HEADING);
+    expect(sent).toContain(FIRST);
+    expect(sent).toContain(SECOND);
+    expect(sent).toContain(PLAIN);
+    // on his own screen nothing is hidden
+    expect((await listTurns(REF))[0].a).toContain(PLACE);
+  });
+
+  it('a running summary that covers such a turn is left out and made again from the turns', async () => {
+    const result = talk();
+    await fromHistory(result);
+    for (let i = 1; i < 13; i += 1) await addTurn(REF, `Question ${i}?`, `Answer ${i}.`, [], Date.now() + i);
+    await keepTalkSummary(REF, `He asked about ${PLACE}, ${HEADING}.`, 3);
+    await switchOff();
+    const later = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 1000); // clock: after the seeded turns
+    const first = await says(result, 'And then?', { answer: 'Then this.', words: [], summary: 'He asked three things.' });
+    expect(first.request.summary).toBeUndefined();
+    expect(first.request.fold?.map((t) => t.q)).toEqual([FIRST, 'Question 1?', 'Question 2?']);
+    expect(first.request.fold?.[1].a).toBe('Answer 1.');
+    expect(JSON.stringify(first.request)).not.toContain(PLACE);
+    expect(JSON.stringify(first.request)).not.toContain(HEADING);
+    // the summary made with the switch Off is carried the next time, and the fold goes on from it
+    const next = await says(result, 'And after?', { answer: 'After that.', words: [] });
+    later.mockRestore();
+    expect(next.request.summary).toBe('He asked three things.');
+    expect(next.request.fold?.map((t) => t.q)).toEqual(['Question 3?']);
+  });
+
+  it('the talk goes by a new name, the same on every turn after; a talk with no such turn keeps its name', async () => {
+    const result = talk();
+    const before = await fromHistory(result);
+    expect((await plain(result)).name).toBe(before.name);
+    await db.talks.clear();
+    const clean = await plain(result);
+    await switchOff();
+    expect((await plain(result, 'And then?')).name).toBe(clean.name);
+
+    await db.talks.clear();
+    await setSetting(historyTutorSetting, 'on');
+    const old = await fromHistory(result);
+    await switchOff();
+    const first = await plain(result, 'And then?');
+    const second = await plain(result, 'And after?');
+    expect(first.name).not.toBe(old.name);
+    expect(second.name).toBe(first.name);
   });
 });

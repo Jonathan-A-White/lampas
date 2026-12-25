@@ -116,6 +116,8 @@ export interface TalkSummaryRow {
   /** how many of the talk's oldest turns the summary holds */
   covered: number;
   when: number;
+  /** written while Tutor may see History was Off, from turns that held nothing of History (mw-fi2wq9i.50): it is carried however the turns it covers were answered */
+  historyFree?: true;
 }
 
 /** The Bible references found in a shared picture (src/data/repositories/pictureRefs.ts, mw-5r3p30.695), kept by the picture's fingerprint so it is never read twice. */
@@ -243,6 +245,8 @@ export interface TalkTurn {
   links?: AnswerLink[];
   /** the links drew no chip the last time the turn was shown (a setting over a run, a work with Logos Off): the sentences of `a` that promise one are left out of what is shown, copied and sent as history (src/data/linkPromise.ts answerAsShown, mw-fnvjof.17.318); `a` itself stays as the tutor wrote it */
   linksUndrawn?: boolean;
+  /** the answer was made from History (the fact `visited`, mw-fi2wq9i.50), with the lines its memory_update wrote: while Settings > Tutor may see History is Off the tutor is told neither (src/data/toldTurns.ts); on his own screen the turn stays whole */
+  fromHistory?: { noted: string[] };
   /** the study way line the answer proposed (mw-5r3p30.76); the reader keeps it with Keep this, or not */
   studyWayLine?: string;
   /** the goal the answer offered to keep as his quiz goal (mw-5r3p30.185); `quizGoalChoice` says what he did with the offer, absent while he has not answered it */
