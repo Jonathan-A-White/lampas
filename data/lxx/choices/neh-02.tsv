@@ -54,7 +54,7 @@ Neh.7:7#16	N-NSM	Βαανά	unsure	0.50	model: unsure
 Neh.7:7#17	N-NSM	Μασφάρ	unsure	0.50	model: unsure
 Neh.7:7#18	N-NPM	ἀνήρ		0.80	
 Neh.7:7#20	N-GSM	Ἰσραήλ		0.80	
-Neh.7:8#2	N-GSM	Φορός	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Neh.7:8#2	N-GSM	Φορός		0.80	
 Neh.7:9#2	N-GSM	Σαφατιά		0.80	
 Neh.7:9#3	A-NPM	τριακόσιοι		0.80	
 Neh.7:10#2	N-GSM	Ἠρά		0.80	
@@ -626,7 +626,7 @@ Neh.10:12#3	N-NSM	Σεβανιά		0.80
 Neh.10:13#1	N-NSM	Ὡδούμ		0.80	
 Neh.10:13#3	N-GSM	Βενιαμίν		0.80	
 Neh.10:14#1	N-NPM	ἄρχων		0.80	
-Neh.10:14#4	N-NSM	Φορός	guess	0.40	guess: checked, the listing offers this parsing under another lemma and this one is kept
+Neh.10:14#4	N-NSM	Φορός		0.80	
 Neh.10:14#5	N-NSM	Φααδμωάβ		0.80	
 Neh.10:14#6	N-NSM	Ἠλάμ		0.80	
 Neh.10:14#7	N-NSM	Ζαθουιά		0.80	

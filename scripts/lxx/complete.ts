@@ -1896,6 +1896,7 @@ const INTRODUCES_A_NAME: ReadonlySet<string> = new Set(
  * A capital mid-clause on a word Swete also writes in lower case is a speech's first word far more often than a name (Τί, Τάδε, Ἀνάβηθι), so the name rules above leave it alone (`lowerCase`). Here it is a name too
  * only where the words round it say so: the word before it introduces a name (`INTRODUCES_A_NAME`), or the two after it are capitals Swete writes in no lower case and Greek does not decline (a list: Φόρος, Φααδμωάβ,
  * Ἠλάμ, Neh.10:14#4). Not where the listing has a name already, where a reading is a verb's or a particle's, for πᾶς, or for a form that is only a genitive or a dative of the common word (Σιαγόνος, Ὑψίστου).
+ * Where Swete also writes the name with a capital and the stress on its last vowel (Φορός, Ezr.10:25#6, for Φόρος), that spelling is offered too, after the form's: one man's house has one lemma (story mw-u2w5klk.987).
  */
 function nameAlsoInLowerCase(candidates: readonly WordCandidate[], form: string, ref: string, formOf: (ref: string) => string, context: CompleteContext): WordCandidate[] {
   const nfc = form.normalize('NFC');
@@ -1908,7 +1909,20 @@ function nameAlsoInLowerCase(candidates: readonly WordCandidate[], form: string,
   const indeclinable = (f: string): boolean => isCapital(f) && !context.lowerCase?.(f) && formNameLemma(f) !== undefined;
   if (!(Number(at[2]) > 1 && INTRODUCES_A_NAME.has(bareOf(nearby(-1)))) && !(indeclinable(nearby(1)) && indeclinable(nearby(2)))) return [];
   const lemma = nfc.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
-  return formNameCandidates(lemma).map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_ALSO_LOWER), source: 'form' as const }));
+  const oxytone = stressedLast(lemma);
+  const lemmas = oxytone !== lemma && context.capitalForm?.(oxytone) ? [lemma, oxytone] : [lemma];
+  return lemmas.flatMap((l) => formNameCandidates(l).map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_ALSO_LOWER), source: 'form' as const })));
+}
+
+/** A word in NFC with its one acute moved to its last vowel (Φόρος: Φορός); the word as it was when it has no single acute, or a circumflex. */
+function stressedLast(word: string): string {
+  const d = word.normalize('NFD');
+  if (d.split('\u0301').length !== 2 || d.includes('\u0342')) return word;
+  const bare = d.replace('\u0301', '');
+  const last = [...bare.matchAll(/[αεηιουω][\u0308\u0313\u0314]*/giu)].at(-1);
+  if (!last) return word;
+  const at = last.index + last[0].length;
+  return `${bare.slice(0, at)}\u0301${bare.slice(at)}`.normalize('NFC');
 }
 
 export const VIA_NAME_SPELLED_WITH_CAPITAL = 'a word in lower case that Swete writes with a capital elsewhere: the name of that spelling (κύρου, the king Κῦρος), after the word\'s own readings';
@@ -3205,10 +3219,10 @@ const IEMI_PARTICIPLE_ENDINGS: Endings = [
 ];
 /**
  * Where TAGNT writes one name with another's letters (Ἀσάφ for the king Ἀσά, Mat.1:7), the name the form itself spells leads the listing (story mw-u2w5klk.960, .817: Ezr.2:4#3's singers are Ἀσάφ's sons, and the king's
- * count is Matthew's). The order only: no reading is added or dropped.
+ * count is Matthew's). And the king the rules' own table knows by Haggai's spelling (Δαρίου, Δαρεῖος) leads the names the form makes up (Δαρίας, Δαρίος; story mw-u2w5klk.987). The order only: no reading is added or dropped.
  */
 function ownSpellingFirst(candidates: WordCandidate[]): WordCandidate[] {
-  const spelled = new Set(candidates.filter((c) => c.via?.includes(VIA_NAME_WITH_PHI)).map((c) => c.lemma));
+  const spelled = new Set(candidates.filter((c) => c.via?.includes(VIA_NAME_WITH_PHI) || c.via?.includes(VIA_NAME_WRITTEN_I)).map((c) => c.lemma));
   return spelled.size === 0 ? candidates : [...candidates.filter((c) => spelled.has(c.lemma)), ...candidates.filter((c) => !spelled.has(c.lemma))];
 }
 

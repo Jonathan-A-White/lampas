@@ -97,7 +97,7 @@ Neh.2:6#21	V-FAI-2S	ἐπιστρέφω		0.80
 Neh.2:6#32	P-DSM	αὐτός		0.80	
 Neh.2:6#33	N-ASM	ὅρος		0.80	
 Neh.2:7#25	N-ASF	Ἰουδά		0.80	
-Neh.2:8#4	N-ASM	Ἀσά	unsure	0.50	model: unsure
+Neh.2:8#4	N-ASM	Ἀσάφ		0.80	
 Neh.2:8#5	N-ASM	φύλαξ		0.80	
 Neh.2:8#15	N-APN	ξύλον		0.80	
 Neh.2:8#21	T-ASN	ὁ		0.80	
