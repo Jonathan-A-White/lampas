@@ -1,0 +1,125 @@
+ref	run	text	g	mark	confidence
+Psa.55:1	1	end,	2		0.80
+Psa.55:1	1	concerning	3		0.80
+Psa.55:1	2	that	6		0.80
+Psa.55:1	2	were	-		0.80
+Psa.55:1	2	removed	10		0.80
+Psa.55:1	3	sanctuary,	9		0.80
+Psa.55:1	3	by	11		0.80
+Psa.55:1	3	David	12		0.80
+Psa.55:1	4	a	-		0.80
+Psa.55:1	5	Philistines	19		0.80
+Psa.55:1	5	caught	16		0.80
+Psa.55:2	1	mercy upon	-		0.80
+Psa.55:2	2	O	-		0.80
+Psa.55:2	3	has trodden	4		0.80
+Psa.55:2	4	down;	-		0.80
+Psa.55:2	5	long he	-		0.80
+Psa.55:2	5	warring	10		0.80
+Psa.55:2	5	has	-		0.80
+Psa.55:2	5	afflicted	11		0.80
+Psa.55:3	1	have trodden	-		0.80
+Psa.55:3	2	down	-		0.80
+Psa.55:3	3	the	-		0.80
+Psa.55:3	4	of the	-		0.80
+Psa.55:3	5	there are	-		0.80
+Psa.55:3	5	many	12		0.80
+Psa.55:3	5	warring against	13,14		0.80
+Psa.55:4	1	They shall be	-		0.80
+Psa.55:4	2	will	-		0.80
+Psa.55:4	2	trust	5		0.80
+Psa.55:4	2	in	3		0.80
+Psa.55:5	1	I will	-		0.80
+Psa.55:5	2	my	-		0.80
+Psa.55:5	3	have	-		0.80
+Psa.55:5	4	I will	-		0.80
+Psa.55:5	5	what	16		0.80
+Psa.55:5	6	shall	-		0.80
+Psa.55:5	7	to	-		0.80
+Psa.55:6	1	long they have	-		0.80
+Psa.55:6	1	abominated	6		0.80
+Psa.55:6	2	devices	11		0.80
+Psa.55:6	2	are	-		0.80
+Psa.55:7	1	They will dwell near	0		0.80
+Psa.55:7	2	they will	-		0.80
+Psa.55:7	3	steps, accordingly	-		0.80
+Psa.55:7	4	have waited patiently in my	-		0.80
+Psa.55:8	1	You will	-		0.80
+Psa.55:8	1	on	0		0.80
+Psa.55:8	1	no	1		0.80
+Psa.55:8	2	you will bring	-		0.80
+Psa.55:8	3	the	-		0.80
+Psa.55:9	1	O God,	-		0.80
+Psa.55:9	2	have declared	3		0.80
+Psa.55:9	2	my	-		0.80
+Psa.55:9	3	to	-		0.80
+Psa.55:9	4	have	-		0.80
+Psa.55:9	5	even	12		0.80
+Psa.55:9	5	according to	11		0.80
+Psa.55:9	5	your	-		0.80
+Psa.55:10	1	Mine	-		0.80
+Psa.55:10	2	shall be	-		0.80
+Psa.55:10	3	back,	6		0.80
+Psa.55:10	4	wherein	7,8		0.80
+Psa.55:10	5	shall	-		0.80
+Psa.55:10	6	upon	-		0.80
+Psa.55:10	7	my	-		0.80
+Psa.55:11	1	In	0		0.80
+Psa.55:11	2	will I	-		0.80
+Psa.55:11	3	his	-		0.80
+Psa.55:11	4	in	5		0.80
+Psa.55:11	5	will I	-		0.80
+Psa.55:11	6	his saying.	-		0.80
+Psa.55:12	1	I have	-		0.80
+Psa.55:12	2	in	-		0.80
+Psa.55:12	3	I will	-		0.80
+Psa.55:12	4	be afraid	5		0.80
+Psa.55:12	4	of	-		0.80
+Psa.55:12	4	what	6		0.80
+Psa.55:12	5	shall	-		0.80
+Psa.55:13	1	of your	-		0.80
+Psa.55:13	2	O	-		0.80
+Psa.55:13	3	will	-		0.80
+Psa.55:13	4	are	-		0.80
+Psa.55:13	4	upon	0		0.80
+Psa.55:13	4	me.	-		0.80
+Psa.55:14	1	you have	-		0.80
+Psa.55:14	2	my	-		0.80
+Psa.55:14	3	sliding,	-		0.80
+Psa.55:14	3	that	13		0.80
+Psa.55:14	4	be	-		0.80
+Psa.55:14	5	the	-		0.80
+Psa.55:14	6	of the	-		0.80
+Psa.55:1	ok	memorial,	14		0.80
+Psa.55:3	ok	dawning	9		0.80
+Psa.55:4	ok	afraid,	0		0.80
+Psa.55:8	ok	account	2		0.80
+Psa.55:11	ok	Lord	7		0.80
+Psa.55:14	ok	land	19		0.80
+Psa.55:2	fix	Have mercy upon	0		0.80
+Psa.55:3	fix	Mine	4		0.80
+Psa.55:3	fix	have trodden me	0,1		0.80
+Psa.55:5	fix	have I hoped	13		0.80
+Psa.55:5	fix	my words;	4,5,6		0.80
+Psa.55:7	fix	watch	7		0.80
+Psa.55:7	fix	steps,	4,5		0.80
+Psa.55:7	fix	I have waited patiently	9		0.80
+Psa.55:7	fix	my soul.	10,11,12		0.80
+Psa.55:8	fix	you will bring down	8		0.80
+Psa.55:9	fix	I have declared	3		0.80
+Psa.55:9	fix	my life	0,1,2		0.80
+Psa.55:9	fix	you have set	5		0.80
+Psa.55:9	fix	your promise.	13,14,15,16		0.80
+Psa.55:10	fix	I shall call	9,11		0.80
+Psa.55:10	fix	I know	14		0.80
+Psa.55:10	fix	Mine enemies	1,2,3		0.80
+Psa.55:10	fix	my God.	16,17		0.80
+Psa.55:11	fix	word;	4		0.80
+Psa.55:11	fix	his saying.	9		0.80
+Psa.55:12	fix	in	0		0.80
+Psa.55:12	fix	to me.	8		0.80
+Psa.55:13	fix	I will pay,	7		0.80
+Psa.55:13	fix	me.	1		0.80
+Psa.55:14	fix	sliding,	12		0.80
+Psa.55:14	fix	I should be well-pleasing	14		0.80
+Psa.55:14	fix	my feet	8,9,10		0.80

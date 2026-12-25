@@ -1,0 +1,65 @@
+ref	run	text	g	mark	confidence
+Psa.52:1	1	end,	2		0.80
+Psa.52:1	1	a Psalm	-		0.80
+Psa.52:1	1	of David	7		0.80
+Psa.52:1	1	upon Maeleth,	4		0.80
+Psa.52:1	1	of instruction.	5		0.80
+Psa.52:2	1	The	-		0.80
+Psa.52:2	2	has	-		0.80
+Psa.52:2	3	There	-		0.80
+Psa.52:2	4	They have corrupted themselves,	8		0.80
+Psa.52:2	5	become abominable	10		0.80
+Psa.52:2	6	there	-		0.80
+Psa.52:2	7	that does	-		0.80
+Psa.52:3	1	down	-		0.80
+Psa.52:3	2	of	9		0.80
+Psa.52:3	3	to	11		0.80
+Psa.52:3	4	there	-		0.80
+Psa.52:3	5	any that	-		0.80
+Psa.52:3	6	after	18		0.80
+Psa.52:4	1	They have	-		0.80
+Psa.52:4	2	gone out of the way,	1		0.80
+Psa.52:4	2	they are	-		0.80
+Psa.52:4	3	become unprofitable;	3		0.80
+Psa.52:4	3	there	-		0.80
+Psa.52:4	4	that does	-		0.80
+Psa.52:4	5	there	-		0.80
+Psa.52:4	6	even	10		0.80
+Psa.52:5	1	Will	-		0.80
+Psa.52:5	2	of	-		0.80
+Psa.52:5	3	of	-		0.80
+Psa.52:5	4	who	-		0.80
+Psa.52:5	5	as they would	-		0.80
+Psa.52:5	6	they have	-		0.80
+Psa.52:5	7	upon	-		0.80
+Psa.52:5	8	There were they greatly afraid, where there was	-		0.80
+Psa.52:5	9	fear:	-		0.80
+Psa.52:6	1	or	7		0.80
+Psa.52:6	2	has	-		0.80
+Psa.52:6	3	the	-		0.80
+Psa.52:6	4	of	-		0.80
+Psa.52:6	5	men-pleasers;	12		0.80
+Psa.52:6	5	they	-		0.80
+Psa.52:6	6	ashamed,	13		0.80
+Psa.52:7	1	Who	0		0.80
+Psa.52:7	1	will	-		0.80
+Psa.52:7	1	bring	1		0.80
+Psa.52:7	1	the	4		0.80
+Psa.52:7	1	salvation	-		0.80
+Psa.52:7	1	of	6		0.80
+Psa.52:7	2	of	-		0.80
+Psa.52:7	3	the	-		0.80
+Psa.52:7	4	of	-		0.80
+Psa.52:7	5	shall exult,	17		0.80
+Psa.52:7	6	shall be glad.	20		0.80
+Psa.52:5	ok	devour	8		0.80
+Psa.52:6	ok	were	5		0.80
+Psa.52:2	fix	none	13		0.80
+Psa.52:2	fix	that does	15,16		0.80
+Psa.52:4	fix	none	4		0.80
+Psa.52:4	fix	that does	6		0.80
+Psa.52:5	fix	Will none	0,2		0.80
+Psa.52:5	fix	not called	16,17		0.80
+Psa.52:5	fix	no	-		0.80
+Psa.52:7	fix	salvation	5		0.80
+Psa.52:7	fix	When	8,9		0.80
