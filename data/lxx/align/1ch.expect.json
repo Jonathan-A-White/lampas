@@ -196,13 +196,13 @@
         ["9:1:names", "added-1ch"],
         ["9:4:ambraim", "added-1ch"],
         ["9:4:buni", "added-1ch"],
-        ["9:4:son", "added-1ch"],
-        ["9:4:son", "added-1ch"],
-        ["9:5:sons", "added-1ch"],
+        ["9:4:son", "'the son of Ambraim, the son of Buni' of 9:4: Swete's υἱοὶ υἱῶν Φάρες names neither, so this 'son' has no Greek."],
+        ["9:4:son", "'the son of Ambraim, the son of Buni' of 9:4: Swete's υἱοὶ υἱῶν Φάρες names neither, so this 'son' has no Greek."],
+        ["9:5:sons", "'and his sons' of 9:5: Swete's verse ends at πρωτότοκος αὐτοῦ and has no υἱοί."],
         ["9:8:elo", "added-1ch"],
         ["9:19:belonging", "added-1ch"],
-        ["9:19:lord", "added-1ch"],
-        ["9:20:lord", "added-1ch"],
+        ["9:19:lord", "'the camp of the Lord' of 9:19: Swete's ἐπὶ τῆς παρεμβολῆς has no Κυρίου."],
+        ["9:20:lord", "'before the Lord' of 9:20: Swete has ἔμπροσθεν alone, with no Κυρίου."],
         ["9:28:appointed", "added-1ch"],
         ["9:28:carry", "added-1ch"],
         ["9:28:number", "added-1ch"],
@@ -213,7 +213,7 @@
         ["9:32:set", "added-1ch"],
         ["9:34:levites", "added-1ch"],
         ["9:43:elasa", "added-1ch"],
-        ["9:43:son", "added-1ch"],
+        ["9:43:son", "'Elasa his son' of 9:43: Swete goes from Ῥαφαιὰ υἱὸς αὐτοῦ to Ἐσαὴλ υἱὸς αὐτοῦ and has no Elasa."],
         ["9:44:asa", "added-1ch"]
       ]
     },
@@ -238,7 +238,7 @@
         ["11:23:high", "second-word-1ch"],
         ["11:23:own", "second-word-1ch"],
         ["11:25:first", "added-1ch"],
-        ["11:39:son", "added-1ch"]
+        ["11:39:son", "'the son of Ammoni' of 11:39: Swete's ὁ Ἀμμωνεί is a gentilic with no υἱός."]
       ]
     },
     "12": {
@@ -261,7 +261,7 @@
         ["12:35:men", "added-1ch"],
         ["12:37:country", "second-word-1ch"],
         ["12:38:array", "second-word-1ch"],
-        ["12:38:king", "second-word-1ch"]
+        ["12:38:king", "The last 'king' of 12:38, 'to make David king': Swete's βασιλεῦσαι is held by 'to make', so it has no Greek of its own."]
       ]
     },
     "13": {
@@ -283,10 +283,10 @@
       "gaps": 0,
       "model": 7,
       "leftovers": [
-        ["14:2:king", "added-1ch"],
+        ["14:2:king", "'be king over Israel' of 14:2: Swete's ἡτοίμασεν αὐτὸν Κύριος ἐπὶ Ἰσραήλ has no βασιλεύς."],
         ["14:4:born", "added-1ch"],
         ["14:10:go", "second-word-1ch"],
-        ["14:11:god", "added-1ch"],
+        ["14:11:god", "'God has broken through' of 14:11: Swete's εἶπεν Δαυείδ Διέκοψεν has no θεός."],
         ["14:12:philistines", "added-1ch"],
         ["14:15:trees", "second-word-1ch"],
         ["14:17:famous", "added-1ch"]
@@ -316,9 +316,9 @@
         ["16:6:day", "'in that day' of 16:6: Swete's ἐν τῇ ἡμέρᾳ ἐκείνῃ opens 16:7."],
         ["16:6:sounding", "added-1ch"],
         ["16:8:known", "second-word-1ch"],
-        ["16:8:lord", "added-1ch"],
+        ["16:8:lord", "'Give thanks to the Lord' of 16:8: Swete's Ἐξομολογεῖσθε stands alone, with no κυρίῳ."],
         ["16:8:song", "'Song.' of 16:8: Swete's ᾨδή is the last word of 16:7."],
-        ["16:11:lord", "added-1ch"],
+        ["16:11:lord", "'Seek the Lord' of 16:11: Swete's ζητήσατε καὶ ἰσχύσατε has no κύριον."],
         ["16:19:lived", "second-word-1ch"],
         ["16:20:one", "added-1ch"],
         ["16:22:deal", "second-word-1ch"],
@@ -352,14 +352,14 @@
         ["17:6:commanded", "added-1ch"],
         ["17:6:places", "added-1ch"],
         ["17:8:ones", "second-word-1ch"],
-        ["17:9:son", "added-1ch"],
+        ["17:9:son", "'the son of iniquity' of 17:9: Swete's ἀδικία stands alone, with no υἱός."],
         ["17:10:house", "added-1ch"],
         ["17:17:come", "second-word-1ch"],
         ["17:17:fellow", "added-1ch"],
         ["17:17:sight", "second-word-1ch"],
         ["17:17:things", "second-word-1ch"],
         ["17:17:time", "second-word-1ch"],
-        ["17:20:god", "added-1ch"],
+        ["17:20:god", "'no God beside you' of 17:20: Swete's οὐκ ἔστιν πλὴν σοῦ has no θεός."],
         ["17:21:way", "second-word-1ch"],
         ["17:22:become", "added-1ch"],
         ["17:23:spoken", "added-1ch"],
@@ -368,10 +368,10 @@
         ["17:24:magnified", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
         ["17:24:men", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
         ["17:24:name", "'And let your name be established and magnified for ever, men' of 17:24: Swete's verse opens at λεγόντων and has no Greek for it."],
-        ["17:25:god", "added-1ch"],
-        ["17:25:lord", "added-1ch"],
+        ["17:25:god", "'O Lord my God' of 17:25: Swete's ὅτι σὺ ἤνοιξας has no Κύριε ὁ θεός."],
+        ["17:25:lord", "'O Lord my God' of 17:25: Swete's ὅτι σὺ ἤνοιξας has no Κύριε ὁ θεός."],
         ["17:25:willingness", "added-1ch"],
-        ["17:27:lord", "added-1ch"]
+        ["17:27:lord", "'for you, Lord, have blessed it' of 17:27: Swete's σὺ εὐλόγησας has no Κύριε."]
       ]
     },
     "18": {
@@ -384,7 +384,7 @@
         ["18:5:david", "added-1ch"],
         ["18:11:brazen", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
         ["18:11:golden", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
-        ["18:11:king", "added-1ch"],
+        ["18:11:king", "'king David' of 18:11: Swete has Δαυείδ alone, with no βασιλεύς."],
         ["18:11:silver", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
         ["18:11:vessels", "'all the golden and silver and brazen vessels' of 18:11: Swete's πάντα σκεύη ἀργυρᾶ καὶ χρυσᾶ ends 18:10."],
         ["18:13:david", "added-1ch"]
