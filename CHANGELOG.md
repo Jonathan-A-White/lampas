@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.729
+_2026-12-25_
+- Fixed: In Psalms 38 to 60 (Greek 37 to 59) read from the Greek Old Testament, tapping an English word now opens the Greek word it translates, where there is one.
+
 ## 0.7.728
 _2026-12-25_
 - Fixed: Four names in the Greek Old Testament are no longer marked as guesses.
