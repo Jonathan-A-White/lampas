@@ -12,7 +12,7 @@ import { importedBy, reach, relativeImports, type Ask, type Tree } from './tests
 export const SMOKE = 'scripts/tests/smoke.txt';
 export const FAILED_BEFORE = 'scripts/tests/failed-before.txt';
 
-/** A file vitest.config.ts takes as a test. */
+/** A file vitest.config.ts takes as a test: a copy of its test.include; tests/unit/test-reached.test.ts fails when the two differ. */
 export const isTest = (path: string): boolean => /^(tests\/unit\/.*\.test|features\/steps\/.*\.steps)\.tsx?$/.test(path);
 /** The files read as modules: not the scripts among the app's data. */
 const isCode = (path: string): boolean => /\.(tsx?|m?js|mts)$/.test(path) && !/^(public|data|dist)\//.test(path);
@@ -31,6 +31,7 @@ export const readList = (text: string): string[] => text.split('\n').map((line) 
 
 // ---- what every test stands on
 
+/** The configs and the set-up files; tests/unit/test-reached.test.ts fails when a setupFiles or globalSetup entry of vitest.config.ts matches none. */
 const STOOD_ON = [/^vitest\.config\.ts$/, /^vite\.config\.ts$/, /^tests\/setup\.ts$/, /^tests\/global-setup\.ts$/, /^tsconfig[^/]*\.json$/];
 
 /** What the set-up files import and does not bring the whole suite: only the app's build reads it, or a few tests stand on it (docs/test-reached.md says which). Anything else they import does. */
