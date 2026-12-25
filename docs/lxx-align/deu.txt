@@ -12,7 +12,7 @@ Morpheus mapping: 12.
 | Deuteronomy 3 | 29 | 703 | 658 | 93.6% | 70.0% | 132 (18.8%) |
 | Deuteronomy 4 | 49 | 1,245 | 1,178 | 94.6% | 70.8% | 215 (17.3%) |
 | Deuteronomy 5 | 33 | 769 | 708 | 92.1% | 68.7% | 133 (17.3%) |
-| Deuteronomy 6 | 25 | 538 | 398 | 74.0% | 53.5% | — |
+| Deuteronomy 6 | 25 | 538 | 412 | 76.6% | 55.0% | — |
 | Deuteronomy 7 | 26 | 699 | 515 | 73.7% | 49.1% | — |
 | Deuteronomy 8 | 20 | 480 | 362 | 75.4% | 51.9% | — |
 | Deuteronomy 9 | 29 | 788 | 643 | 81.6% | 56.2% | — |
@@ -44,4 +44,4 @@ Morpheus mapping: 12.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Deuteronomy | 958 | 22,501 | 18,074 | 80.3% | 54.4% | 836 (3.7%) |
+| Deuteronomy | 958 | 22,501 | 18,088 | 80.4% | 54.5% | 836 (3.7%) |
