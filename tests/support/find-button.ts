@@ -15,6 +15,16 @@ export function queryButton(name: string | RegExp, root: ParentNode = document):
   return found[0] ?? null;
 }
 
+/** What getByRole passes over as hidden, read from the markup and not from computed style: hidden, aria-hidden, or an inline style that hides. */
+export const isHidden = (element: Element): boolean => element.closest('[hidden], [aria-hidden="true"], [style*="display: none"], [style*="visibility: hidden"]') !== null;
+
+/** queryButton that fails when there is none, or when it is hidden (mw-fi2wq9i.43). */
+export function getButton(name: string | RegExp, root: ParentNode = document): HTMLElement {
+  const found = queryButton(name, root);
+  if (!found || isHidden(found)) throw new Error(`no button named ${String(name)}`);
+  return found;
+}
+
 /** `root` narrows the search to one box (the Verse view): it is read each time, so a box that is redrawn is looked in again. Pass a function for a box that may not be there yet. */
 export async function findButton(name: string | RegExp, root?: ParentNode | (() => ParentNode)): Promise<HTMLElement> {
   return waitFor(() => {
