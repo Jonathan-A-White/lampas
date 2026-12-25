@@ -118,7 +118,7 @@ Neh.11:30#6	N-NPM	ἀγρός		0.80
 Neh.11:30#9	V-2AAI-3P	παρεμβάλλω		0.80	
 Neh.11:30#11	N-DSF	Βεηρσάβεε	unsure	0.50	model: unsure
 Neh.11:31#4	N-GSM	Βενιαμίν		0.80	
-Neh.11:31#6	N-GSF	Γάλα	guess	0.40	guess: the model chose outside the candidates
+Neh.11:31#6	N-GSF	Γάλα		0.80	
 Neh.11:31#7	N-GSF	Μαχαμάς	unsure	0.50	model: unsure
 Neh.11:36#3	T-GPM	ὁ		0.80	
 Neh.11:36#4	N-GPM	Λευΐτης		0.80	

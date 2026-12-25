@@ -5,7 +5,7 @@ Deu.1:1#17	ADV	πλησίον		0.80
 Deu.1:1#21	A-ASN	μέσος		0.80	
 Deu.1:1#22	N-GSF	Φαράν	unsure	0.50	model: unsure
 Deu.1:1#23	N-GSF	Τόφολ	unsure	0.50	model: unsure
-Deu.1:1#25	N-GSF	Λοβόν	guess	0.40	guess: the model chose outside the candidates
+Deu.1:1#25	N-GSF	Λοβόν		0.80	
 Deu.1:1#27	N-GSM	αὐλών	unsure	0.50	model: unsure
 Deu.1:1#29	N-APN	καταχρύσεος	unsure	0.50	model: unsure
 Deu.1:2#4	N-DSN	Χωρήβ		0.80	
