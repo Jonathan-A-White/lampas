@@ -15,7 +15,7 @@ import { getMissTally, getVerseReading, setReaderView, setWeave } from '../../sr
 import { clearBus } from '../../src/events/bus';
 import { tutorTimings } from '../../src/services/tutor';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
-import { findButton } from '../../tests/support/find-button';
+import { findButton, queryButton } from '../../tests/support/find-button';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
 import { FakeRecorder, stubRecorder } from '../../tests/support/fake-recorder';
 import { GREEK_READING_ANSWER, INCOMPLETE_ANSWER, makeFakePostern, PARTIAL_ANSWER, PARTIAL_FURTHER_ANSWER, POSTERN_ORIGIN, READING_ANSWER, WELL_READ_ANSWER, type FakePostern } from '../../tests/support/fake-postern';
@@ -187,8 +187,15 @@ const panel = () => screen.getByRole('region', { name: 'Reading check' });
 /** A marked word of the result or the walk: the verse above them (the sheet's own text) has tappable words of the same names. */
 const markedWord = async (name: string) =>
   (await within(panel()).findAllByRole('button', { name, exact: true })).filter((b) => !b.closest('[data-sheet-verse]'))[0];
-/** The Verse view's one hold bar, while it is the Read it aloud one. */
-const readButton = () => screen.getByRole('button', { name: 'Hold to read verse 28', exact: true });
+/**
+ * The Verse view's one hold bar, while it is the Read it aloud one. Found by its label: a role query on `screen` names every word button of the Reader behind
+ * (~900 style reads a look), and on a loaded host the step that holds the bar outran 40 s (mw-fi2wq9i.41; tests/unit/step-reading-check-queries.test.ts).
+ */
+const readButton = (): HTMLElement => {
+  const bar = queryButton('Hold to read verse 28');
+  if (!bar) throw new Error('no button named Hold to read verse 28');
+  return bar;
+};
 
 /** Presses a button and lets go; the clip says it lasted `ms` (the app's 500 ms rule reads that). */
 async function holdAndLetGo(el: HTMLElement, ms: number): Promise<void> {
@@ -417,11 +424,11 @@ describeFeature(feature, ({ Scenario }) => {
     });
     Then('the walk shows the whole verse with the bar {string}', async (_, name: string) => {
       await waitFor(() => expect(walk()).toHaveTextContent(ENGLISH_28));
-      expect(screen.getByRole('button', { name, exact: true })).toBeInTheDocument();
+      expect(await findButton(name)).toBeInTheDocument();
       expect(document.querySelectorAll('.lp-bar')).toHaveLength(1);
     });
     When('he holds the bar {string} for 2 seconds and lets go', async (_, name: string) => {
-      await holdAndLetGo(screen.getByRole('button', { name, exact: true }), 2000);
+      await holdAndLetGo(await findButton(name), 2000);
     });
     Then('the mill received {int} grists for the lampas app, kind verse-read', async (_, count: number) => {
       await waitFor(() => expect(fake.received).toHaveLength(count));
@@ -782,10 +789,10 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the walk shows the whole Greek verse with the bar {string}', async (_, name: string) => {
       await waitFor(() => expect(walk()).toHaveTextContent(GREEK_28));
       expect(walk().querySelector('[data-walk-verse]')).toHaveAttribute('lang', 'el');
-      expect(screen.getByRole('button', { name, exact: true })).toBeInTheDocument();
+      expect(await findButton(name)).toBeInTheDocument();
     });
     When('he holds the bar {string} for 2 seconds and lets go', async (_, name: string) => {
-      await holdAndLetGo(screen.getByRole('button', { name, exact: true }), 2000);
+      await holdAndLetGo(await findButton(name), 2000);
     });
     Then('the mill received {int} grists for the lampas app, kind verse-read', async (_, count: number) => {
       await waitFor(() => expect(fake.received).toHaveLength(count));
