@@ -54,10 +54,14 @@ const small = (page: Page, selector: string) =>
 const axe = async (page: Page) =>
   (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).disableRules([...EXCLUDED_RULES]).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].target.join(' ')} ${v.nodes[0].failureSummary}`);
 
+/** The thread has drawn itself in: a half-faded 'You are here' fails axe's contrast. */
+const settled = (page: Page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
+
 /** The design's walk, on every day, so the hour the spec runs at does not matter. */
 async function openWalk(page: Page): Promise<void> {
   await openWith(page, '#/history?show=all', theWalk(15_000));
   await expect(stop(page, 'Colossians 1:16')).toBeVisible();
+  await settled(page);
 }
 
 test('it downloads to a file that brings the same history back, and a wrong file is refused', async ({ page }) => {
