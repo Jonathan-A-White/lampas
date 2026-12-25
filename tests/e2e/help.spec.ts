@@ -23,11 +23,20 @@ test('Settings > More > Help: a list, a page and Back, and the floating ? is the
   const rows = page.locator('main li button');
   const count = await rows.count();
   expect(count).toBeGreaterThanOrEqual(9);
-  expect(count).toBeLessThanOrEqual(12);
+  expect(count).toBeLessThanOrEqual(13);
   for (let i = 0; i < count; i++) expect((await rows.nth(i).boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(47.5);
   const sideways = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(sideways).toBe(false);
   await shot(page, 'help');
+
+  // the History page (mw-fi2wq9i.26) fits the phone screen too
+  await page.goto('/#/help?page=history');
+  await expect(page.getByRole('heading', { name: 'History', level: 2 })).toBeVisible();
+  const history = await page.locator('main.screen').evaluate((el) => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+  expect(history.scrollHeight, 'the History page fits the phone screen').toBeLessThanOrEqual(history.clientHeight + 1);
+  await shot(page, 'help-history');
+  await page.getByRole('button', { name: '‹ Help' }).click();
+  await expect(page).toHaveURL(/#\/help$/);
 
   // a piece opens its page; the page is shorter than the phone screen; Back returns to the list
   await page.getByRole('button', { name: /^The licence/ }).scrollIntoViewIfNeeded();
