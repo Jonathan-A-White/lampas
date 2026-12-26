@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.734
+_2026-12-26_
+- Fixed: A screen whose data stops arriving no longer waits for ever; it gives up after 30 seconds and asks again the next time.
+- Fixed: A few names in the Greek Old Testament, such as Amnon and Arai, no longer show as ordinary words like "lamb" or "curse".
+
 ## 0.7.732
 _2026-12-26_
 - New: History, in Tools, draws your path through the Bible, with a clock and arrows at the foot of the page, a shelf that glows where you read, a search that forgives a slip, your talks, and a place beside the passage.

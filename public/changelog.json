@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.734",
+    "date": "2026-12-26",
+    "story": "mw-mr4xgrw.145",
+    "kind": "fixed",
+    "text": "A screen whose data stops arriving no longer waits for ever; it gives up after 30 seconds and asks again the next time."
+  },
+  {
+    "version": "0.7.734",
+    "date": "2026-12-26",
+    "story": "mw-u2w5klk.987",
+    "kind": "fixed",
+    "text": "A few names in the Greek Old Testament, such as Amnon and Arai, no longer show as ordinary words like \"lamb\" or \"curse\"."
+  },
+  {
     "version": "0.7.732",
     "date": "2026-12-26",
     "story": "mw-fi2wq9i.23",
