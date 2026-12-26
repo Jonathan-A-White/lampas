@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.738
+_2026-12-26_
+- Fixed: Check for updates, the licence check and questions to the tutor no longer wait for ever when the other end goes silent.
+
 ## 0.7.737
 _2026-12-26_
 - Fixed: Help now says where your verse lists are and what you can do with them.

@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.738",
+    "date": "2026-12-26",
+    "story": "mw-f55d4hx",
+    "kind": "fixed",
+    "text": "Check for updates, the licence check and questions to the tutor no longer wait for ever when the other end goes silent."
+  },
+  {
     "version": "0.7.737",
     "date": "2026-12-26",
     "story": "mw-fi2wq9i.58",
