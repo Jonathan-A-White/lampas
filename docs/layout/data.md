@@ -51,6 +51,7 @@ src/history/threadLayout.ts # where the thread's rows, lanes, lines and closed t
 #   can overlap. A row is one time on a stop; a return under ten seconds is no row, a stop under ten seconds (PEEK_MS) is a peek; a chain steps right for 8 lanes, then goes straight down
 src/history/window.ts # the days shown: spanOf / stopsIn ('day', 'week' = 7 days, 'month' = 30, 'all', {on: '2026-12-21'}), midnight to midnight in a zone, the phone's own when none is given
 tests/support/history-samples.ts # sample journeys made with journey.ts's own functions (made(at, [go, back, forward, turned, away]), theWalk, aDay, aFullDay, aMonth), for every History test
+tests/e2e/history-demo.spec.ts # the whole of History walked as one thing (mw-fi2wq9i.23), the epic's Demo steps 1 to 6 on the built app, in light, dark and large text; each part's own measures are in its own spec
 src/data/osis.ts     # the OSIS code of each book (src/nav/links.ts exports it on); it imports nothing, so a script can read it
 scripts/data-build.ts # the New Testament data build (npx tsx); tests/fixtures/data/ holds small source slices
 scripts/data-build-ot.ts # the Old Testament data build (npm run data:build:ot): streams data/raw/bsb_tables.tsv, writes the 39 books, lexicon-hbo.json and frequency-hbo.json; docs/data.md 'The Old Testament data'
