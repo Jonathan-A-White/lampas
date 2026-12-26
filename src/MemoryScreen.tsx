@@ -6,6 +6,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useAlive } from 'pwa-kit/alive';
 import { useRef, useState } from 'react';
 import { downloadSeam } from './audio/clip';
+import { forgetKeptAnswers } from './data/repositories/talks';
 import {
   MEMORY_INDEX_BODY_MAX,
   MEMORY_NOTE_MAX,
@@ -49,6 +50,11 @@ function Note({ note }: { note: MemoryNote }) {
   const [text, setText] = useState(note.text);
   const [problem, setProblem] = useState<string | null>(null);
   const alive = useAlive();
+  // the talks stop repeating earlier answers first, so that no delete is left with them still told (mw-fi2wq9i.52)
+  const remove = async (): Promise<void> => {
+    await forgetKeptAnswers();
+    await removeNote(note.name);
+  };
   const save = async (): Promise<void> => {
     const result = await putNote(note.name, text, 'me');
     if (!alive()) return;
@@ -98,7 +104,7 @@ function Note({ note }: { note: MemoryNote }) {
             <button type="button" onClick={() => setMode('view')} className={BUTTON}>
               Keep it
             </button>
-            <button type="button" aria-label={`Yes, delete: ${note.name}`} onClick={() => void removeNote(note.name)} className={`${OUTLINE} text-bad`}>
+            <button type="button" aria-label={`Yes, delete: ${note.name}`} onClick={() => void remove()} className={`${OUTLINE} text-bad`}>
               Yes, delete
             </button>
           </div>
@@ -190,7 +196,7 @@ function Transfer({ onReplaced }: { onReplaced: () => void }) {
     if (alive()) setPicked(read ? { kind: 'file', file: read } : { kind: 'bad' });
   };
   const replace = async (file: MemoryFile): Promise<void> => {
-    await replaceMemory(file);
+    if (await replaceMemory(file)) await forgetKeptAnswers();
     if (!alive()) return;
     onReplaced();
     setPicked({ kind: 'done', what: describeFile(file) });

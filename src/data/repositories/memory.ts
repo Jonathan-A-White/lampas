@@ -384,14 +384,18 @@ export function readMemoryFile(text: string): MemoryFile | null {
   return { index: value.index === null ? null : { body: value.index.body, when: value.index.when, by: value.index.by }, notes: value.notes.map(noteOf).sort(byName), ...(marked?.length ? { fromHistory: marked } : {}) };
 }
 
-/** Puts a memory file in place of what is kept: the index and every note. Its marks of History are added to those kept, and none is removed. */
-export async function replaceMemory(file: MemoryFile): Promise<void> {
-  await db.transaction('rw', db.settings, db.talks, async () => {
+/** Puts a memory file in place of what is kept: the index and every note. Its marks of History are added to those kept, and none is removed.
+ * Answers whether a line that was kept is in the file no more (mw-fi2wq9i.52). */
+export async function replaceMemory(file: MemoryFile): Promise<boolean> {
+  return db.transaction('rw', db.settings, db.talks, async () => {
+    const coming = new Set([file.index?.body ?? '', ...file.notes.map((n) => n.text)].flatMap(linesOf));
+    const dropped = [(await readStoredIndex())?.body ?? '', ...(await readNotes()).map((n) => n.text)].flatMap(linesOf).some((line) => !coming.has(line));
     if (file.fromHistory) await writeHistoryLines([...new Set([...(await readHistoryLines()), ...file.fromHistory])]);
     if (file.index) await writeStoredIndex(file.index);
     else await db.settings.delete(INDEX_KEY);
     if (file.notes.length > 0) await writeNotes(file.notes);
     else await db.settings.delete(NOTES_KEY);
+    return dropped;
   });
 }
 

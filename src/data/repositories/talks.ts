@@ -17,6 +17,8 @@ export const screenRef = (slug: string): string => `screen.${slug}`;
 /** What an answer did to the app: the settings changed and a sentence for each one ignored, and the words it put on his list
  * (`added`), found there already (`already`) or could not find in the lexicon (`unknown`). */
 export interface TurnChanges {
+  /** when he asked: an answer he has deleted something since is kept as forgotten (mw-fi2wq9i.52) */
+  askedAt?: number;
   changes: AppliedChange[];
   refused: string[];
   added?: string[];
@@ -95,7 +97,8 @@ export async function addTurn(ref: string, q: string, a: string, words: AnswerWo
   if (done?.keyPoints) turn.keyPoints = done.keyPoints;
   if (done?.done?.length) turn.done = done.done;
   if (done?.fromHistory) turn.fromHistory = done.fromHistory;
-  return db.transaction('rw', db.talks, db.talkPictures, async () => {
+  return db.transaction('rw', db.talks, db.talkPictures, db.settings, async () => {
+    if (await forgottenSince(done?.askedAt)) turn.forgotten = true;
     const id = (await db.talks.add(turn)) as number;
     if (done?.pictures?.length) {
       await db.talkPictures.bulkAdd(done.pictures.map((p, place) => ({ turnId: id, place, bytes: bufferOf(p.bytes), mime: p.mime, name: p.name })));
@@ -217,9 +220,12 @@ export function getTalkSummary(ref: string): Promise<TalkSummaryRow | undefined>
 }
 
 /** Keeps the running summary of a conversation, replacing the one before: `covered` is how many of its oldest turns the summary holds, `historyFree` that it was written with History off, `fromHistory`
- * that an answer from History wrote it. */
-export async function keepTalkSummary(ref: string, summary: string, covered: number, when = Date.now(), historyFree = false, fromHistory = false): Promise<void> {
-  await db.talkSummaries.put({ ref, summary, covered, when, ...(historyFree ? { historyFree: true as const } : {}), ...(fromHistory ? { fromHistory: true as const } : {}) });
+ * that an answer from History wrote it. One asked for (`askedAt`) before he deleted something is not kept (mw-fi2wq9i.52). */
+export async function keepTalkSummary(ref: string, summary: string, covered: number, when = Date.now(), historyFree = false, fromHistory = false, askedAt?: number): Promise<void> {
+  await db.transaction('rw', db.talkSummaries, db.settings, async () => {
+    if (await forgottenSince(askedAt)) return;
+    await db.talkSummaries.put({ ref, summary, covered, when, ...(historyFree ? { historyFree: true as const } : {}), ...(fromHistory ? { fromHistory: true as const } : {}) });
+  });
 }
 
 /** Forgets one conversation (New talk): its turns, the pictures kept with them and its summary. */
@@ -231,6 +237,22 @@ export async function deleteTurns(ref: string): Promise<void> {
     await db.talks.bulkDelete(ids);
   });
 }
+
+/** The store key of when he last deleted something in Settings > Memory or About you. */
+const FORGOTTEN_AT_KEY = 'answersForgottenAt';
+
+/** He deleted something Lampas kept of him (mw-fi2wq9i.52): any answer kept until now, or any running summary, may repeat it. Every turn is marked, so the tutor is not told it again and its talk goes
+ * by a new name (src/data/toldTurns.ts), and every summary is dropped. The turns stay on his screen. */
+export async function forgetKeptAnswers(when = Date.now()): Promise<void> {
+  await db.transaction('rw', db.talks, db.talkSummaries, db.settings, async () => {
+    await db.talks.toCollection().modify({ forgotten: true });
+    await db.talkSummaries.clear();
+    await db.settings.put({ key: FORGOTTEN_AT_KEY, value: String(when) });
+  });
+}
+
+/** Whether he has deleted something since `askedAt`, so an answer asked for then may repeat it. */
+const forgottenSince = async (askedAt: number | undefined): Promise<boolean> => askedAt !== undefined && Number((await db.settings.get(FORGOTTEN_AT_KEY))?.value ?? 0) > askedAt;
 
 /** A conversation as the lists show it (Share to Lampas > Choose a talk, and Conversations): its key, the first and the last thing he said in it and when the last turn came. */
 export interface Conversation {

@@ -31,9 +31,16 @@ import {
   type ProfileNote,
   type Way,
 } from './data/repositories/profile';
+import { forgetKeptAnswers } from './data/repositories/talks';
 import { backTo } from './nav/route';
 import { HeaderButton, ScreenHeader } from './ScreenHeader';
 import { LimitedInput, LimitedTextarea } from './ui/LimitedField';
+
+/** Removes something of him, after the talks have stopped repeating earlier answers, which may hold it (mw-fi2wq9i.52). */
+async function forgetting(remove: () => Promise<void>): Promise<void> {
+  await forgetKeptAnswers();
+  await remove();
+}
 
 const BUTTON = 'min-h-12 min-w-12 rounded-lg px-3 text-base font-medium text-accent active:bg-line';
 const FIELD = 'block min-h-12 w-full rounded-lg border border-line bg-canvas px-3 py-2 text-lg';
@@ -93,7 +100,7 @@ function Note({ note }: { note: ProfileNote }) {
         <button type="button" aria-label={`Edit: ${note.text}`} onClick={() => setEditing(true)} className={BUTTON}>
           Edit
         </button>
-        <button type="button" aria-label={`Remove: ${note.text}`} onClick={() => void deleteProfileNote(note.text)} className={BUTTON}>
+        <button type="button" aria-label={`Remove: ${note.text}`} onClick={() => void forgetting(() => deleteProfileNote(note.text))} className={BUTTON}>
           Remove
         </button>
       </div>
@@ -159,7 +166,7 @@ function LearnedRow({ item, suggestion }: { item: Learned; suggestion: boolean }
         <button type="button" aria-label={`Change ${label}: ${item.value}`} onClick={() => setEditing(true)} className={BUTTON}>
           Change
         </button>
-        <button type="button" aria-label={`Remove ${label}: ${item.value}`} onClick={() => void removeLearned(item.field)} className={BUTTON}>
+        <button type="button" aria-label={`Remove ${label}: ${item.value}`} onClick={() => void forgetting(() => removeLearned(item.field))} className={BUTTON}>
           Remove
         </button>
       </div>
@@ -193,7 +200,7 @@ function Form({ profile }: { profile: Profile }) {
   const learned = profile.learned ?? [];
   const filled = learned.length > 0 || (profile.asked?.length ?? 0) > 0 || (profile.removed?.length ?? 0) > 0 || age.trim() !== '' || background.trim() !== '' || why.trim() !== '' || profile.pace !== undefined || profile.ways.length > 0 || profile.notes.length > 0;
   const clear = async (): Promise<void> => {
-    await clearProfile();
+    await forgetting(clearProfile);
     setAge('');
     setBackground('');
     setWhy('');
