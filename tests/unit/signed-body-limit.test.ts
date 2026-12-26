@@ -10,6 +10,7 @@ import { meOf, sendTimedGrist, timedDoor } from '../../src/services/mill';
 import { pullStatuses } from '../../src/services/requestStatus';
 import { makeFakePostern, MILL_KEY_HEX, type FakePostern } from '../support/fake-postern';
 import { stalledFetch, watch } from '../support/stalled-fetch';
+import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 const key = Uint8Array.from(Utils.toArray('00'.repeat(31) + '0d', 'hex'));
 const mill = PrivateKey.fromHex(MILL_KEY_HEX).toPublicKey().toString();
@@ -39,7 +40,7 @@ afterAll(() => db.close());
 
 /** Waits (real time) until the stalled call has been made and its body is being read, then lets the door's limit pass. */
 async function pastTheLimit(): Promise<void> {
-  await vi.waitFor(() => expect(stall.made).toBeGreaterThan(0));
+  await vi.waitFor(() => expect(stall.made).toBeGreaterThan(0), { timeout: ASYNC_WAIT_MS });
   await new Promise((r) => setImmediate(r));
   await vi.advanceTimersByTimeAsync(door.API_TIMEOUT_MS);
   await new Promise((r) => setImmediate(r));
