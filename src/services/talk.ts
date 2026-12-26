@@ -6,6 +6,7 @@ import { referenceName } from '../data/books';
 import { unitId } from '../data/passage';
 import { wordHeart } from '../data/wordHeart';
 import { answerAsShown } from '../data/linkPromise';
+import { toldTurns } from '../data/toldTurns';
 import { QUIZ_GOAL_MAX, type ReaderView } from '../data/repositories/settings';
 import { STUDY_WAY_LINE_MAX } from '../data/repositories/studyWay';
 import { MEMORY_NAME_MAX, MEMORY_NOTE_MAX } from '../data/repositories/memory';
@@ -650,7 +651,7 @@ function withoutSourceSwitches(settings: Record<string, SettingValue>): Record<s
 export function buildTalkRequest(
   scope: TalkScope,
   question: string,
-  turns: { q: string; a: string; links?: AnswerLink[]; linksUndrawn?: boolean; fetched?: HeldPassage[] }[],
+  kept: { q: string; a: string; links?: AnswerLink[]; linksUndrawn?: boolean; fetched?: HeldPassage[]; fromHistory?: { noted: string[] } }[],
   solidWords: string[],
   settings: Record<string, SettingValue> = {},
   focus?: TalkFocus,
@@ -676,6 +677,9 @@ export function buildTalkRequest(
   readingSet?: ReadingSet,
   sermons?: TutorSermons,
 ): TalkRequest {
+  // with Tutor may see History Off, an answer that was made from History goes back to the tutor as one fixed sentence, and nothing that came with it does (mw-fi2wq9i.50)
+  const historyOff = settings.historyTutor === 'off';
+  const turns = toldTurns(kept, historyOff);
   // the turns older than the window that the summary does not hold yet: the next few, oldest first, for the tutor to fold in (mw-5r3p30.700)
   const past = Math.max(0, turns.length - MAX_HISTORY_TURNS);
   const from = Math.min(summary?.covered ?? 0, past);

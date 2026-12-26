@@ -3,10 +3,12 @@
 // screen, the clock's small piece and the split can each show it. src/history/threadLayout.ts says where everything goes; this file draws it, as one picture (hidden from a screen reader) with an
 // ordered list of buttons over it, one for each time on a stop.
 //
+// With `small` it is the few rows the clock of the Reader's foot opens (src/history/SmallThread.tsx, mw-fi2wq9i.6).
+//
 // On opening it goes to 'You are here' and draws itself in down to it, once; a new `key` opens it again (another day). With less motion asked for, it is still.
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Stop, Visit } from './journey';
-import { CHIP_GAP, layoutThread, PULL, TYPE, type Line, type Measure, type Row, type Stay } from './threadLayout';
+import { CHIP_GAP, CHIP_PAD, layoutThread, PULL, stayed, titleOfVisits, TYPE, type Line, type Measure, type Row, type Stay, type ThreadOptions } from './threadLayout';
 
 /** A place as the thread names it. */
 export interface ThreadPlace {
@@ -26,8 +28,22 @@ export interface ThreadProps<P extends ThreadPlace> {
   placeName: (place: ThreadPlace) => string;
   /** a tap on a stop, on its verse or on the link that led to it */
   onOpen: (stop: Stop<P>) => void;
+  /** given, a tap on a stop picks it, with when the time on it that he tapped began, and opens nothing (History's delete, mw-fi2wq9i.12) */
+  onPick?: (stop: Stop<P>, at: number) => void;
+  /** the talk he had on these visits' passage, if any: its row then carries a mark (src/history/talkMarks.ts) */
+  talkOf?: (visits: readonly Visit<P>[]) => string | undefined;
+  /** a tap on that mark */
+  onTalk?: (ref: string) => void;
+  /** what the mark calls a talk */
+  talkName?: (ref: string) => string;
+  /** the floating ? stands on the left: the mark keeps out from under it */
+  doorLeft?: boolean;
   /** an IANA zone, where it is not the phone's own */
   zone?: string;
+  /** it opens at 'You are here' without drawing itself in: beside the passage, which is made again at every chapter */
+  still?: boolean;
+  /** the clock's small piece: the rows it keeps to (src/history/threadLayout.ts), and what stands where the time does */
+  small?: NonNullable<ThreadOptions<P>['small']> & { when: (start: number) => string };
 }
 
 /** The width it is drawn at until its own is known. */
@@ -36,28 +52,6 @@ const DRAW_MS = 900;
 /** The app's gold, made from each theme's own accent: where that is already gold it is the accent itself, and a dark one is lifted to it, a little less red as it goes. */
 const FLAME = 'oklch(from var(--lp-accent) 0.81 0.145 calc(h + (0.81 - l) * 30))';
 const QUIET = 'color-mix(in srgb, var(--lp-accent) 45%, var(--lp-canvas))';
-
-const chapterOf = <P extends ThreadPlace>(p: P): string => `${p.book} ${p.chapter}`;
-
-/** 'John 1:14', or the pages he turned: 'John 1–4', 'Matthew 28 – Mark 1'. */
-function titleOf<P extends ThreadPlace>(place: P, visits: readonly Visit<P>[], placeName: ThreadProps<P>['placeName']): string {
-  const read = visits.map((v) => ({ book: v.chapter.book, chapter: v.chapter.chapter })).sort((a, b) => (a.book === b.book ? a.chapter - b.chapter : 0));
-  const first = read[0];
-  const last = read[read.length - 1];
-  if (read.every((c) => chapterOf(c) === chapterOf(first))) return placeName(chapterOf(first) === chapterOf(place) ? place : first);
-  return read.every((c) => c.book === first.book) ? `${placeName(first)}–${last.chapter}` : `${placeName(first)} – ${placeName(last)}`;
-}
-
-/** How long he stayed: '4 s', '9 min', '1 h 12 min'; and as it is said. */
-function stayed(ms: number): { short: string; said: string } {
-  const say = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
-  const seconds = Math.floor(ms / 1000);
-  if (seconds < 60) return { short: `${seconds} s`, said: say(seconds, 'second') };
-  const minutes = Math.round(ms / 60_000);
-  if (minutes < 60) return { short: `${minutes} min`, said: say(minutes, 'minute') };
-  const [h, m] = [Math.floor(minutes / 60), minutes % 60];
-  return m === 0 ? { short: `${h} h`, said: say(h, 'hour') } : { short: `${h} h ${m} min`, said: `${say(h, 'hour')} ${say(m, 'minute')}` };
-}
 
 const partOfDay = (hour: number): string => (hour < 5 ? 'Night' : hour < 12 ? 'Morning' : hour < 17 ? 'Afternoon' : 'Evening');
 
@@ -117,7 +111,7 @@ const pathOf = (line: Line): string => `M${line.from.x} ${line.from.y}${curve(li
 
 const rem = (size: number): string => `${size}rem`;
 
-export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, zone }: ThreadProps<P>) {
+export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, to = Infinity, placeName, onOpen, onPick, talkOf, onTalk, talkName = String, doorLeft, zone, small, still = false }: ThreadProps<P>) {
   const box = useRef<HTMLDivElement>(null);
   const picture = useRef<SVGSVGElement>(null);
   const bayFill = useId();
@@ -144,16 +138,16 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   const cal = useMemo(() => calendar(stops, from, to, zone), [stops, from, to, zone]);
   const thread = useMemo(() => {
     if (!frame) return undefined;
-    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOf(stop.place, visits, placeName), heading: stop.heading, time: `${cal.drawn(start)} · ${stayed(length).short}` });
-    return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, section: cal.section });
-  }, [frame, stops, here, from, to, placeName, cal]);
+    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOfVisits(stop.place, visits, placeName), heading: stop.heading, time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}`, talk: talkOf?.(visits) });
+    return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, doorLeft, ...(small ? { small } : { section: cal.section }) });
+  }, [frame, stops, here, from, to, placeName, cal, small, talkOf, doorLeft]);
 
   const opened = thread !== undefined;
   useEffect(() => {
     if (!opened) return;
     const el = box.current!;
     el.querySelector('[aria-current]')?.scrollIntoView?.({ block: 'center' });
-    if (reducedMotion() || typeof el.animate !== 'function') return;
+    if (still || reducedMotion() || typeof el.animate !== 'function') return;
     // Only what is on the screen draws itself in: the picture is uncovered from the top of the screen down, and each stop's words come as the line reaches them.
     const { top, height } = el.getBoundingClientRect();
     const first = Math.max(0, -top);
@@ -167,7 +161,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
       drawing.push(words.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: (DRAW_MS * 0.8 * (y - first)) / Math.max(1, last - first), easing: 'ease-out', fill: 'backwards' }));
     }
     return () => drawing.forEach((a) => a.cancel());
-  }, [opened]);
+  }, [opened, still]);
 
   if (!thread) return <div ref={box} className="relative w-full" />;
 
@@ -175,10 +169,12 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   /** What a screen reader hears of a row. */
   const nameOf = (row: Row<P>): string =>
     [
-      titleOf(row.stop.place, row.visits, placeName),
+      titleOfVisits(row.stop.place, row.visits, placeName),
       row.stop.heading,
       row.here && 'you are here',
       cal.said(row.start),
+      // what the small piece draws in the time's place is in the name too, when the clock's words do not already hold it
+      small && !cal.said(row.start).includes(row.time) && row.time,
       stayed(row.length).said,
       row.back ? 'back again' : row.from !== undefined && `${row.branch ? `branch ${row.branch.n} of ${row.branch.of} ` : ''}from ${titles.get(row.from)}`,
     ].filter(Boolean).join(', ');
@@ -217,13 +213,15 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
           </g>
         )}
       </svg>
+      {/* the small piece has no headings: one list of its rows */}
+      {small ? <ol>{thread.rows.map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} talkName={talkName} />)}</ol> : null}
       {thread.headings.map((heading, n) => (
         <div key={heading.row}>
           <h2 className="absolute whitespace-nowrap text-muted" style={{ left: heading.box.x, top: heading.box.y, fontSize: rem(TYPE.time), lineHeight: rem(TYPE.line) }}>
             {heading.lines.map((line, i) => <span key={i} className="block">{line}</span>)}
           </h2>
           <ol>
-            {thread.rows.slice(heading.row, thread.headings[n + 1]?.row).map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onOpen} />)}
+            {thread.rows.slice(heading.row, thread.headings[n + 1]?.row).map((row) => <Place key={row.key} row={row} name={nameOf(row)} onOpen={onPick ? (stop) => onPick(stop, row.start) : onOpen} onTalk={onTalk} talkName={talkName} />)}
           </ol>
         </div>
       ))}
@@ -234,8 +232,8 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
 /** One time on a stop: its button, from the curve that leads to it down to the next one's, and its words. `data-mark` keeps High contrast's ring off it (src/index.css): the picture draws each
  *  stop itself, and rings would box the thread into a table. The clock is drawn over the button and is no part of it, for the button's name says the time in full, and what a button shows has to be
  *  in its name as it stands, for a voice that calls it by what it shows (the space that ends each line, which draws nothing, keeps two lines' words apart there). */
-function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (stop: Stop<P>) => void }) {
-  const { stop, box, text, title, heading, time, timeBeside, peek, here, tone } = row;
+function Place<P>({ row, name, onOpen, onTalk, talkName }: { row: Row<P>; name: string; onOpen: (stop: Stop<P>) => void; onTalk?: (ref: string) => void; talkName: (ref: string) => string }) {
+  const { stop, box, text, title, heading, time, timeBeside, chipAbove, peek, here, tone, talk, mark } = row;
   const strong = tone === 'on' && !peek;
   const line = peek ? TYPE.peekLine : TYPE.line;
   const lineHeight = rem(line);
@@ -250,18 +248,30 @@ function Place<P>({ row, name, onOpen }: { row: Row<P>; name: string; onOpen: (s
           {title.map((part, i) => <span key={i} className={`block ${strong ? 'font-bold text-fg' : 'text-muted'}`} style={words}>{part} </span>)}
           {heading.map((part, i) => <span key={i} className="block text-muted" style={words}>{part} </span>)}
           {here && (
-            <span className="block" style={{ marginTop: timeBeside ? CHIP_GAP : `calc(${lineHeight} + ${CHIP_GAP}px)` }}>
-              <span className="inline-block rounded-full bg-accent px-3 align-top font-bold text-accent-fg" style={{ fontSize: rem(TYPE.chip), lineHeight: rem(TYPE.chipLine) }}>You are here</span>
+            <span className={chipAbove === undefined ? 'block' : 'absolute right-0 block'} style={chipAbove !== undefined ? { top: `calc(${chipAbove} * ${lineHeight})` } : { marginTop: timeBeside ? CHIP_GAP : `calc(${lineHeight} + ${CHIP_GAP}px)` }}>
+              <span className="inline-block rounded-full bg-accent align-top font-bold text-accent-fg" style={{ paddingInline: CHIP_PAD, fontSize: rem(TYPE.chip), lineHeight: rem(TYPE.chipLine) }}>You are here</span>
             </span>
           )}
         </span>
       </button>
-      <span
+      {chipAbove !== undefined ? null : <span
         aria-hidden="true" data-words={text.y} className={`pointer-events-none absolute whitespace-nowrap tabular-nums text-muted ${timeBeside ? 'text-right' : ''}`}
         style={{ left: text.x, top: timeBeside ? text.y : `calc(${text.y}px + ${rem((title.length + heading.length) * line)})`, width: text.w, fontSize: rem(peek ? TYPE.peek : TYPE.time), lineHeight }}
       >
         {time}
-      </span>
+      </span>}
+      {/* over the stop's button, in room under its words */}
+      {talk === undefined || !mark ? null : (
+        <button
+          type="button" data-talk={talk} data-words={text.y} aria-label={`Open your talk: ${talkName(talk)}`} onClick={() => onTalk?.(talk)}
+          className="absolute flex items-center justify-center rounded-full text-accent active:bg-accent/10" style={{ left: mark.x, top: mark.y, width: mark.w, height: mark.h }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 4.5h16v12h-9.5L5.5 20.5v-4H4z" />
+            <path d="M8 9h8M8 12.5h5" />
+          </svg>
+        </button>
+      )}
     </li>
   );
 }

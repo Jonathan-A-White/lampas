@@ -656,7 +656,7 @@ textarea,
   opacity: 0.9;
   user-select: none;
 }
-/* The words are centred on the glass, though the arrows at one end (108 px) are wider than the door at the other (64 px): the empty 44 px stand at the door's end, and give way first when the words need them. */
+/* The words are centred on the glass, though the arrows and the clock at one end (152 px) are wider than the door at the other (64 px): the empty 88 px stand at the door's end, and give way first when the words need them. */
 .place-line::before,
 .place-line::after {
   content: '';
@@ -666,7 +666,7 @@ textarea,
   flex: 0 0 auto;
   max-width: 100%;
 }
-/* The line's box stands clear of the arrows' (src/history/FootNav.tsx: 12 px from the side, two of 48 px) and of the dock's door's (src/reader/split/DockDoor.tsx: 48 px wide, 16 px from the side), so no two
+/* The line's box stands clear of the arrows' (src/history/FootNav.tsx: 12 px from the side, two of 48 px and the clock's 44 px) and of the dock's door's (src/reader/split/DockDoor.tsx: 48 px wide, 16 px from the side), so no two
  * controls' boxes meet (tests/e2e/split-screen-walk.spec.ts, tests/e2e/history-foot.spec.ts). */
 .place-line[data-door] {
   width: calc(100% - 128px);
@@ -674,17 +674,17 @@ textarea,
   padding-inline: 0;
 }
 .place-line[data-door][data-nav] {
-  width: calc(100% - 172px);
+  width: calc(100% - 216px);
 }
 .place-line[data-nav][data-door='right'] {
-  margin-inline: 108px 64px;
+  margin-inline: 152px 64px;
 }
 .place-line[data-nav][data-door='left'] {
-  margin-inline: 64px 108px;
+  margin-inline: 64px 152px;
 }
 .place-line[data-nav][data-door='right']::after,
 .place-line[data-nav][data-door='left']::before {
-  flex-basis: 44px;
+  flex-basis: 88px;
 }
 /* The line's longest words on one row, to measure and not to see. */
 .place-ruler {
@@ -704,7 +704,8 @@ textarea,
   min-height: calc(var(--lp-tap) + var(--lp-bar-inset));
   padding-bottom: calc(0.25rem + var(--lp-bar-inset));
 }
-/* Back and Forward at the end of the row away from the dock's door (src/history/FootNav.tsx, mw-fi2wq9i.4): two of 48 px, the row's own height, their 16 px pictures in the middle of its first 44 px. They
+/* Back and Forward at the end of the row away from the dock's door (src/history/FootNav.tsx, mw-fi2wq9i.4): two of 48 px, the row's own height, their 16 px pictures in the middle of its first 44 px. The clock
+ * between them (mw-fi2wq9i.6) is 44 px wide and has the accent. The arrows
  * have the line's colour and weight; one with nowhere to go is dim. Pressed, or focused by the keyboard, a live one shows its place above the row. */
 .foot-nav {
   position: absolute;
@@ -735,6 +736,11 @@ textarea,
   user-select: none;
   -webkit-touch-callout: none;
 }
+.foot-nav button[data-way='clock'] {
+  width: 44px;
+  color: var(--lp-accent, currentColor);
+  opacity: 1;
+}
 .foot-nav button[aria-disabled] {
   opacity: 0.32;
   cursor: default;
@@ -764,6 +770,21 @@ textarea,
 }
 .foot-nav[data-hand='left'] button::after {
   right: 0;
+}
+/* The last few places the clock opens (src/history/SmallThread.tsx, mw-fi2wq9i.6) rise from the foot; still where less motion is asked for. */
+.recent-places {
+  animation: recent-rise 200ms ease-out;
+}
+@keyframes recent-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recent-places {
+    animation: none;
+  }
 }
 /* The verse an arrow has brought him back to (src/reader/landingGlow.ts, mw-fi2wq9i.4): a wash that comes at once and fades. With less motion asked for it stands still, and goes when the mark does. */
 [data-reader] [data-landed] {

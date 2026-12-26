@@ -95,6 +95,34 @@ describe('threadLayout: the walk of the design', () => {
   });
 });
 
+describe('threadLayout: the mark of a talk (mw-fi2wq9i.9)', () => {
+  const day = aFullDay();
+  const talked: ThreadOptions<SamplePlace>['words'] = (row) => ({ ...words(row), talk: `${row.stop.place.book}.${row.stop.place.chapter}` });
+
+  it.each([
+    [360, 16, false], [360, 16, true], [320, 16, false], [320, 16, true], [360, 32, false], [412, 16, true],
+  ])('at %i px, %f px type, the ? on the left %s: 44 px, under the words, in its own row and never where the floating ? stands', (width, em, doorLeft) => {
+    const t = lay(day, { width, em, doorLeft, words: talked });
+    const door = 4.5 * em;
+    expectClear(t, width);
+    for (const { talk, mark, text, box } of t.rows) {
+      expect(talk).toBeDefined();
+      expect([mark!.w, mark!.h]).toEqual([44, 44]);
+      expect(mark!.y).toBeGreaterThanOrEqual(text.y + text.h - 0.01);
+      expect(mark!.y + mark!.h).toBeLessThanOrEqual(box.y + box.h);
+      expect(mark!.x).toBeGreaterThanOrEqual(doorLeft ? door : 0);
+      expect(mark!.x + mark!.w).toBeLessThanOrEqual(doorLeft ? width : width - door);
+      expect(t.lines.filter((line) => hit({ x: line.from.x - 1, y: line.from.y, w: 2, h: line.bend - line.from.y }, mark!))).toEqual([]);
+    }
+  });
+
+  it('draws none, and takes no room, where there was no talk', () => {
+    const t = lay(theWalk(), { words: (row) => ({ ...words(row), talk: row.stop.id === 'jhn 1:1' ? 'jhn.1' : undefined }) });
+    expect(t.rows.filter((r) => r.mark).map((r) => r.stop.id)).toEqual(['jhn 1:1']);
+    expect(rowOf(t, 'gen 1:1').box.h).toBe(rowOf(lay(theWalk()), 'gen 1:1').box.h);
+  });
+});
+
 describe('threadLayout: room', () => {
   const day = aFullDay();
   const depth = (id: string): number => (day.stops.get(id)?.parent === undefined ? 1 : 1 + depth(day.stops.get(id)!.parent!));
@@ -340,6 +368,52 @@ describe('Thread', () => {
     for (const file of ['Thread.tsx', 'threadLayout.ts', 'window.ts']) {
       const from = [...readFileSync(`src/history/${file}`, 'utf8').matchAll(/from '([^']+)'/g)].map((m) => m[1]);
       expect(from.filter((f) => !['react', './journey', './threadLayout'].includes(f)), file).toEqual([]);
+    }
+  });
+});
+
+describe('threadLayout: the small piece the clock opens (mw-fi2wq9i.6)', () => {
+  const small = (j: Journey<SamplePlace>, more: Partial<NonNullable<ThreadOptions<SamplePlace>['small']>> = {}) => lay(j, { small: { rows: 4, ...more } });
+  const chain = (n: number) => made(MORNING, Array.from({ length: n }, (_, i) => go('1th 5:16', MIN, 'Christian Living', { id: `c${i}` })));
+
+  it('draws the walk of the design as rows of 56 px with no headings, nothing touching', () => {
+    const t = small(theWalk());
+    expect(t.rows.map((r) => r.stop.id)).toEqual(['gen 1:1', 'jhn 1:1', 'heb 11:3', 'col 1:16']);
+    expect(t.rows.map((r) => r.box.h)).toEqual([56, 56, 56, 56]);
+    expect(t.headings).toEqual([]);
+    expectClear(t, 360);
+  });
+
+  it('keeps to the last rows, and to the rows about where he is when he went back far', () => {
+    expect(small(chain(9)).rows.map((r) => r.stop.id)).toEqual(['c5', 'c6', 'c7', 'c8']);
+    const behindJ = made(MORNING, [...Array.from({ length: 9 }, (_, i) => go('1th 5:16', MIN, 'Christian Living', { id: `c${i}` })), ...Array.from({ length: 6 }, () => back(1 * SEC))]);
+    const t = small(behindJ);
+    expect(t.rows.map((r) => r.stop.id)).toContain(behindJ.here);
+    expect(t.rows.filter((r) => r.here)).toHaveLength(1);
+    expect(t.rows).toHaveLength(4);
+  });
+
+  it('adds the stops it is told to keep, the first of the sitting and the end of the branch', () => {
+    const t = small(chain(9), { keep: ['c0'] });
+    expect(t.rows.map((r) => r.stop.id)).toEqual(['c0', 'c5', 'c6', 'c7', 'c8']);
+    expectClear(t, 360);
+  });
+
+  it('cuts a long heading to one line, whatever the width', () => {
+    const t = small(made(MORNING, [go('jhn 1:1', MIN, 'A heading so long that it could never stand on one line of a phone beside the pill of its stop')]), {});
+    expect(t.rows[0].heading).toHaveLength(1);
+    expect(t.rows[0].heading[0]).toMatch(/…$/);
+    expectClear(t, 360);
+  });
+
+  it('never cuts a place: where the title has no room beside "You are here" the chip goes down a line, and only a phone narrower than 360 px grows the row', () => {
+    const j = made(MORNING, [go('gen 1:1', MIN, 'The Creation'), go('jhn 1:1', MIN, 'The Beginning'), go('1th 5:16', MIN, 'Christian Living')]);
+    // the panel's width on phones of 390, 360 and 320 px
+    for (const width of [364, 334, 294]) {
+      const t = lay(j, { width, small: { rows: 4 } });
+      for (const row of t.rows) expect(row.title.join(' ')).toBe(placeName(row.stop.place));
+      if (width >= 334) expect(t.rows.map((r) => r.box.h)).toEqual([56, 56, 56]);
+      expectClear(t, width);
     }
   });
 });

@@ -89,4 +89,5 @@ Never claim a change the list does not have. For a setting the app lacks, put th
 - `dailyTicks` — Tick boxes. Each piece has a tick box.
 - `quizGoal` — Quiz goal. Why you want Quiz me; the tutor quizzes to match. Empty: it asks. Value: text, for example "understanding the passage" (a short phrase in his words, at most 80 characters; "" for none).
 - `handsFreeMic` — Microphone. Phone or car. Value: "phone", "car".
+- `historyTutor` — Tutor may see History. On: when you ask, the tutor can look up places in History: each place, its heading, when you were there and how long. Off: it is told only that your history is off.
 <!-- settings:end -->

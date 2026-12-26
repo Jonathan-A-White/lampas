@@ -17,6 +17,19 @@ export async function keepStops(stops: readonly HistoryStop[]): Promise<void> {
   await db.stops.bulkPut(stops.map(rowOf));
 }
 
+/** Changes what is kept, in one transaction (mw-fi2wq9i.12: a delete, a file brought in): `change` is given every stop and gives back those to keep. A stop it leaves as the same object is not written
+ * again, and one it leaves out is deleted. `change` must be synchronous. */
+export async function rewriteStops(change: (stops: HistoryStop[]) => HistoryStop[]): Promise<void> {
+  await db.transaction('rw', db.stops, async () => {
+    const before = (await db.stops.toArray()).map(stopOf);
+    const after = change(before);
+    const stays = new Set(after.map((s) => s.id));
+    const same = new Set(before);
+    await db.stops.bulkDelete(before.flatMap((s) => (stays.has(s.id) ? [] : [s.id])));
+    await db.stops.bulkPut(after.filter((s) => !same.has(s)).map(rowOf));
+  });
+}
+
 /** Every stop kept. */
 export const listStops = async (): Promise<HistoryStop[]> => (await db.stops.toArray()).map(stopOf);
 

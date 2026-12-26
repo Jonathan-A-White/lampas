@@ -3,6 +3,7 @@
 // included (a row's details are drawn only while it is on, mw-5r3p30.106, but the tutor still knows them). Links to other screens are not settings.
 // The longer help of a registry setting is already in the grind's instructions (src/settings/grindText.ts); only what is shown rides here.
 import { getStudyResources } from '../data/repositories';
+import { linesHeldFromTutor } from '../data/repositories/memory';
 import type { ScreenSetting } from '../tutor/screen';
 import { settingOf } from './registry';
 import { readTogether } from './store';
@@ -28,14 +29,17 @@ async function sermonSourcesLine(): Promise<ScreenSetting> {
 export const settingsForTutor = (): Promise<ScreenSetting[]> => readTogether(settingsNow);
 
 async function settingsNow(): Promise<ScreenSetting[]> {
-  const resources = await getStudyResources();
+  const [resources, held] = await Promise.all([getStudyResources(), linesHeldFromTutor()]);
   const rows = ROWS.filter((r) => isTalkable(r.key) || (isSermonSourceRow(r) && r === ROWS.find(isSermonSourceRow)));
   return Promise.all(
     rows.map(async (row): Promise<ScreenSetting> => {
       if (isSermonSourceRow(row)) return sermonSourcesLine();
       const entry = settingOf(row.key);
+      // a quiz goal an answer from History wrote is told as none while Tutor may see History is Off (mw-fi2wq9i.53)
+      const now = await entry?.read();
+      const told = row.key === 'quizGoal' && held.has(String(now)) ? '' : now;
       const value = entry
-        ? shown(row.label, entry.show(await entry.read()))
+        ? shown(row.label, entry.show(told!))
         : resources.on.includes(row.key.slice('resource.'.length))
           ? 'On'
           : 'Off';

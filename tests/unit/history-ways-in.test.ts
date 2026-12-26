@@ -179,7 +179,7 @@ const ROWS: Row[] = [
 
 /** route.ts's other exports: they read an address or make one, and move nothing. */
 const READERS = [
-  'entryNumber', 'hashFor', 'helpPageOf', 'historyHash', 'historyOf', 'ipaHash', 'ipaLanguageOf', 'isTutorGo', 'libraryHash', 'libraryOf', 'licenceOriginOf', 'memorizeSessionHash', 'memorizeSessionOf', 'openedOnReader',
+  'entryNumber', 'hashFor', 'helpPageOf', 'historyHash', 'historyOf', 'historyViewOf', 'ipaHash', 'ipaLanguageOf', 'isTutorGo', 'libraryHash', 'libraryOf', 'licenceOriginOf', 'memorizeSessionHash', 'memorizeSessionOf', 'openedOnReader',
   'paradigmHash', 'paradigmOf', 'pathOf', 'placementCardHash', 'placementCardOf', 'placementOriginOf', 'readerHash', 'readerOf', 'requestsOf', 'routeOf', 'sameScreenAddress', 'soundLessonOf',
   'startEntryNumbers', 'useAddress', 'useRoute', 'variantLessonHash', 'variantLessonOf', 'verseListHash', 'verseListOf', 'watchAddress',
 ];

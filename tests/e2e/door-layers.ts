@@ -296,7 +296,7 @@ export async function openAskApproachFromSettings(page: Page): Promise<Locator> 
 export async function openConversationAlert(page: Page): Promise<Locator> {
   await openUnlocked(page);
   await page.goto('/#/conversations');
-  await expect(page.getByRole('heading', { name: 'Conversations', level: 1 })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'History' }).getByRole('button', { name: 'Talks' })).toHaveAttribute('aria-current', 'page');
   await keepTalks(page, [{ ref: 'rom.8.999', q: 'What is this verse?', a: 'There is no such verse.' }]);
   await page.reload();
   await page.getByRole('button', { name: /What is this verse\?/ }).click();

@@ -12,7 +12,7 @@ import { inspect, layersIn } from '../support/door-guard';
 const ALLOWED: Record<string, string> = {
   'ReadingDrill.tsx': 'drawn inside the Verse view (ReadCheck), a z-5 stacking context, so the Talk (z-10) is in front of it and the ? asks about the verse; a row of tutor-door-overlays.spec.ts',
   'AskApproachSheet.tsx': "z-10 in Settings, drawn before the route's Talk (App.tsx AskTutor, z-10), so the Talk is in front of it; a row of tutor-door-overlays.spec.ts",
-  'Conversations.tsx': "the z-10 alert of a conversation that cannot be opened, drawn before the route's Talk, so the Talk is in front of it; a row of tutor-door-overlays.spec.ts",
+  'history/Talks.tsx': "the z-10 alert of a conversation that cannot be opened, drawn before the route's Talk, so the Talk is in front of it; a row of tutor-door-overlays.spec.ts",
   'WordsScreen.tsx': "the z-10 Drop this word? confirm, drawn before the route's Talk, so the Talk is in front of it; a row of tutor-door-overlays.spec.ts",
   'gate/MyDevices.tsx': 'the remove-a-device confirm on the Licence page, which draws no Talk and registers no target, so no ? is drawn there at all; a row of tutor-door-overlays.spec.ts',
   'share/ShareScreen.tsx': 'the Share to Lampas route draws no Talk and registers no target, so no ? is drawn over it (closed, it goes back to the Reader and its ?); a row of tutor-door-overlays.spec.ts',

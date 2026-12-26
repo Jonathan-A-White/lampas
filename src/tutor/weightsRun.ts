@@ -6,12 +6,14 @@
 import type { Registry, TutorClient, TutorRequest, WeightsReport } from 'voice-kit/talks';
 import { DEVICE_KEY_STORAGE_KEY } from '../config';
 import { localDate } from '../data/daily/dailyStore';
+import { linesHeldFromTutor } from '../data/repositories/memory';
 import { getTuned, keepTuned, type Tuned } from '../data/repositories/tuned';
 import { getDeviceKeyBytes } from '../services/deviceKey';
 import { forwardMisses, MAX_MISSES, type MissWorthAStory } from '../services/feedback';
 import { currentLicence } from '../services/licenceNow';
 import { clipText } from '../services/requestBudget';
 import { askGrind } from '../services/tutor';
+import { visitedQuery, VISITED } from '../history/tutorFact';
 import { bibleTalkRegistry, NIGHTLY_SCREEN, nightlyClient } from './registry';
 
 /** The hour of the local day after which the night's run may go: the first launch at or after 03:00. */
@@ -115,11 +117,11 @@ const askTheGrind = (request: WeightsRequest): Promise<WeightsAnswer> => {
 
 const jsonBytes = (value: unknown): number => new TextEncoder().encode(JSON.stringify(value)).length;
 
-/** The report as plain data (a rate with nothing to rate has no `before`, not an undefined one), within the schema's limits, and without the screen 'nightly': building this very request notes a turn there, and it is no screen of his. */
-function plainReport(report: WeightsReport): WeightsReport {
+/** The report as plain data (a rate with nothing to rate has no `before`, not an undefined one), within the schema's limits, and without the screen 'nightly': building this very request notes a turn there, and it is no screen of his. While Tutor may see History is Off, a miss an answer from History recorded is not in it (`held`, mw-fi2wq9i.53). */
+function plainReport(report: WeightsReport, held: ReadonlySet<string>): WeightsReport {
   const plain = JSON.parse(JSON.stringify(report)) as WeightsReport;
   delete plain.screens[NIGHTLY_SCREEN];
-  plain.misses = plain.misses.slice(0, MAX_REPORT_MISSES);
+  plain.misses = plain.misses.filter((m) => !held.has(m.name) && !held.has(m.why)).slice(0, MAX_REPORT_MISSES);
   return plain;
 }
 
@@ -140,6 +142,11 @@ function fitReport(report: WeightsReport, fits: (report: WeightsReport) => boole
 async function readAsked(registry: Registry, names: readonly string[]): Promise<Record<string, unknown>> {
   const asked: Record<string, unknown> = {};
   for (const name of [...new Set(names)]) {
+    // History is for a talk that asks what he asks about (mw-fi2wq9i.11): the night's run is told none of it
+    if (visitedQuery(name) !== undefined) {
+      asked[name] = { unavailable: 'read only in a talk' };
+      continue;
+    }
     const read = await registry.read(name).catch((error: unknown) => ({ ok: false as const, why: error instanceof Error ? error.message : 'the read failed' }));
     asked[name] = read.ok ? read.value : { unavailable: read.why };
   }
@@ -198,7 +205,7 @@ export async function tuneTheWeights(deps: NightDeps = {}): Promise<Night> {
     const forward = deps.forward ?? ((misses: MissWorthAStory[]) => forwardMisses(misses));
     const make = (shown: WeightsReport): Promise<WeightsRequest> => client.buildRequest(0, { report: shown, app_version: __APP_VERSION__ });
     // the report gives up its quietest screens while the request, with the facts and the catalogue the client adds, is over the cap
-    const plain = plainReport(report);
+    const plain = plainReport(report, await linesHeldFromTutor());
     let request = await make(plain);
     if (jsonBytes(request) > WEIGHTS_MAX_BYTES || Object.keys(plain.screens).length > MAX_SCREENS) {
       const base = request;
@@ -220,7 +227,7 @@ export async function tuneTheWeights(deps: NightDeps = {}): Promise<Night> {
     const lists: Record<string, string[]> = {};
     for (const [screen, wanted] of Object.entries(answer.lists)) {
       if (screen === NIGHTLY_SCREEN || !Object.prototype.hasOwnProperty.call(report.screens, screen)) continue;
-      const names = [...new Set(wanted)].filter((name) => registry.fact(name) !== undefined && !core.has(name));
+      const names = [...new Set(wanted)].filter((name) => registry.fact(name) !== undefined && name !== VISITED && !core.has(name));
       const current = (await client.upFront(screen)).filter((name) => !core.has(name));
       if (!sameNames(names, current)) lists[screen] = wanted;
     }

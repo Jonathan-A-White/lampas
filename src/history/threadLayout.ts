@@ -4,10 +4,35 @@
 //
 // A row is one time on a stop: pages turned from it are the same row, and coming back to it is another, with its own time. A return of under ten seconds (Back, and at once somewhere else) is no
 // row, only the line going on from the stop. Every row owns the page's whole width from the curve that leads to it down to the next row's, so a tap on a link opens the stop it leads to.
+//
+// The small piece the clock opens (`small`, mw-fi2wq9i.6) is the same drawing of the few rows about 'You are here': each 56 px (more only where the type is large or the phone very narrow), no headings over
+// them, the place whole and its heading cut to one line, and at the right the time, or 'You are here'.
 import { AWAY_MS, type Stop, type Visit } from './journey';
 
 /** A stop he stayed on for less than this is a peek: drawn small and faint. */
 export const PEEK_MS = 10_000;
+
+/** How long he stayed, short: '4 s', '9 min', '1 h 12 min'; and as it is said. */
+export function stayed(ms: number): { short: string; said: string } {
+  const say = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+  const seconds = Math.floor(ms / 1000);
+  if (seconds < 60) return { short: `${seconds} s`, said: say(seconds, 'second') };
+  const minutes = Math.round(ms / 60_000);
+  if (minutes < 60) return { short: `${minutes} min`, said: say(minutes, 'minute') };
+  const [h, m] = [Math.floor(minutes / 60), minutes % 60];
+  return m === 0 ? { short: `${h} h`, said: say(h, 'hour') } : { short: `${h} h ${m} min`, said: `${say(h, 'hour')} ${say(m, 'minute')}` };
+}
+
+const chapterOf = (p: { book: string; chapter: number }): string => `${p.book} ${p.chapter}`;
+
+/** A stop by what was read of it, as the thread and the List name it: 'John 1:14', or the pages he turned: 'John 1–4', 'Matthew 28 – Mark 1'. */
+export function titleOfVisits<P extends { book: string; chapter: number; verse?: number }>(place: P, visits: readonly { chapter: P }[], placeName: (place: P | { book: string; chapter: number }) => string): string {
+  const read = visits.map((v) => ({ book: v.chapter.book, chapter: v.chapter.chapter })).sort((a, b) => (a.book === b.book ? a.chapter - b.chapter : 0));
+  const first = read[0];
+  const last = read[read.length - 1];
+  if (read.every((c) => chapterOf(c) === chapterOf(first))) return placeName(chapterOf(first) === chapterOf(place) ? place : first);
+  return read.every((c) => c.book === first.book) ? `${placeName(first)}–${last.chapter}` : `${placeName(first)} – ${placeName(last)}`;
+}
 
 export interface Box {
   x: number;
@@ -49,8 +74,13 @@ export interface Row<P> extends Stay<P> {
   title: string[];
   heading: string[];
   time: string;
+  /** the talk he had on this time's passage (src/history/talkMarks.ts), and where its mark is: 44 px under the words, clear of the floating ? */
+  talk?: string;
+  mark?: Box;
   /** the time stands at the right of the title's line, else on a line of its own under the heading */
   timeBeside: boolean;
+  /** the small piece's row he is on: 'You are here' stands at the right, where another row has its time, and no time is drawn. `chipAbove` lines of the words stand above it: none when it shares the title's line, more where the title leaves it no room there. */
+  chipAbove?: number;
 }
 
 /** Down from `from` to `bend`, then a curve to `to`. */
@@ -102,9 +132,13 @@ export interface ThreadOptions<P> {
   /** the size of the type, px (the page's root size); what is not type keeps its size */
   em?: number;
   measure?: Measure;
-  words: (stay: Stay<P>) => { title: string; heading?: string; time: string };
+  /** the floating ? stands on the left (Settings > Hand), else on the right: a talk's mark keeps out from under it */
+  doorLeft?: boolean;
+  words: (stay: Stay<P>) => { title: string; heading?: string; time: string; talk?: string };
   /** the heading a moment falls under ('Morning', a date): a new one is drawn where it changes */
   section?: (at: number) => string;
+  /** the small piece: at most `rows` rows about 'You are here', and the last row of each stop of `keep` wherever it is */
+  small?: { rows: number; keep?: readonly string[] };
 }
 
 /** The type, in ems of the root size: Thread.tsx sets these same sizes. */
@@ -127,10 +161,21 @@ const PILL = 15;
 const CURVE = 40;
 const STRAIGHT = 28;
 const TOUCH = 44;
+/** What the floating ? takes of its side, in ems (src/tutor/doorRoom.ts), and how far into its button the talk's icon stands. */
+const DOOR = 4.5;
+const ICON_IN = 10;
 /** The least height of the pill he is on, which the mark of 'You are here' stands on. */
 const HERE_HIGH = 42;
 /** Under a row's words, before the next row's button. */
 const UNDER = 4;
+/** The small piece's row, its pill and how far below the row's top the pill begins, the most a curve takes of the height, and the chip's padding at its two sides. */
+const SMALL_ROW = 56;
+const SMALL_PILL = 32;
+const SMALL_PILL_TOP = 12;
+const SMALL_BEND = 24;
+/** Its lanes step less, to leave the words their room. */
+const SMALL_STEP = 30;
+export const CHIP_PAD = 12;
 const MIN_MS = 60_000;
 
 /** A guess on the wide side, for where nothing can measure. */
@@ -169,6 +214,23 @@ function staysOf<P>(stops: Iterable<Stop<P>>, from: number, to: number, here?: s
   return kept.map(({ stop, visits: own, start, length }, i) => ({ stop, visits: own, start, length, peek: length < PEEK_MS && i !== nowHere }));
 }
 
+/** The small piece's rows: the last `rows`, or the ones from just above where he is when that is further back, with the last row of each stop of `keep`. */
+function pick<P>(stays: Stay<P>[], here: string | undefined, { rows, keep = [] }: NonNullable<ThreadOptions<P>['small']>): Stay<P>[] {
+  const lastOf = (id: string | undefined): number => stays.findLastIndex((s) => s.stop.id === id);
+  const at = lastOf(here);
+  const start = Math.max(0, Math.min(stays.length - rows, at < 0 ? Infinity : Math.max(0, at - 1)));
+  const kept = new Set(keep.map(lastOf));
+  return stays.filter((_, i) => (i >= start && i < start + rows) || kept.has(i));
+}
+
+/** `text` on one line of at most `room`, ended with … where it is cut. */
+function cut(text: string, room: number, widthOf: (s: string) => number): string {
+  if (widthOf(text) <= room) return text;
+  let n = text.length - 1;
+  while (n > 1 && widthOf(`${text.slice(0, n).trimEnd()}…`) > room) n -= 1;
+  return `${text.slice(0, n).trimEnd()}…`;
+}
+
 /** `text` cut into lines of at most `room`; a word wider than that is cut itself, as the last resort. */
 function wrap(text: string, room: number, widthOf: (s: string) => number): string[] {
   const lines: string[] = [];
@@ -202,8 +264,9 @@ interface Joint {
 }
 
 export function layoutThread<P>(stops: Iterable<Stop<P>>, options: ThreadOptions<P>): ThreadLayout<P> {
-  const { width, here, from = -Infinity, to = Infinity, em = 16, measure = guess, words, section } = options;
-  const stays = staysOf(stops, from, to, here);
+  const { width, here, from = -Infinity, to = Infinity, em = 16, measure = guess, words, section, small } = options;
+  const all = staysOf(stops, from, to, here);
+  const stays = small ? pick(all, here, small) : all;
 
   // The tree of what is shown: who joins whom, and which row is the last that needs a stop's line.
   const latest = new Map<string, number>();
@@ -296,7 +359,7 @@ export function layoutThread<P>(stops: Iterable<Stop<P>>, options: ThreadOptions
   const gaps = Math.max(1, count - 1);
   const spare = width - LEFT - 20 - RIGHT - WORDS_EM * em;
   const least = gaps * Math.max(8, Math.min(14, 56 / gaps));
-  const step = Math.min(STEP, Math.min(LANES_WIDE, Math.max(spare, least)) / gaps);
+  const step = Math.min(small ? SMALL_STEP : STEP, Math.min(LANES_WIDE, Math.max(spare, least)) / gaps);
   const xOf = (lane: number): number => LEFT + lane * step;
   const pillWide = Math.min(PILL, Math.max(6, step * 0.72));
 
@@ -335,36 +398,60 @@ export function layoutThread<P>(stops: Iterable<Stop<P>>, options: ThreadOptions
     const bends = joint.turned || (joint.link !== undefined && laneOf.get(stays[joint.link].stop.id) !== lane);
     const gap = bends ? CURVE : joined !== undefined || (i > 0 && !headed) ? STRAIGHT : 12;
 
-    const { title, heading, time } = words(stay);
+    const { title, heading, time, talk } = words(stay);
     const x = Math.max(xOf(lane) + (isHere ? 26 : 20), xOf(past[i]) + 14);
     const room = width - RIGHT - x;
     const titleWide = sized(peek ? TYPE.peek : TYPE.title, !peek && tone === 'on');
     const timeWide = sized(peek ? TYPE.peek : TYPE.time, false)(time);
-    const timeBeside = titleWide(title) + 10 + timeWide <= room;
     const lineHigh = (peek ? TYPE.peekLine : TYPE.line) * em;
-    const titleLines = timeBeside ? [title] : wrap(title, room, titleWide);
-    const headingLines = heading && !peek ? wrap(heading, room, sized(TYPE.title, false)) : [];
-    const textHigh = (titleLines.length + headingLines.length + (timeBeside ? 0 : 1)) * lineHigh + (isHere ? CHIP_GAP + TYPE.chipLine * em : 0);
+    let timeBeside = titleWide(title) + 10 + timeWide <= room;
+    let titleLines = timeBeside ? [title] : wrap(title, room, titleWide);
+    let headingLines = heading && !peek ? wrap(heading, room, sized(TYPE.title, false)) : [];
+    let textHigh = (titleLines.length + headingLines.length + (timeBeside ? 0 : 1)) * lineHigh + (isHere ? CHIP_GAP + TYPE.chipLine * em : 0);
+    let chipAbove: number | undefined;
+    if (small) {
+      // the time or the chip keeps the right of a line; the place is never cut, and takes the heading's line when it needs two
+      const chipWide = sized(TYPE.chip, true)('You are here') + 2 * CHIP_PAD;
+      const beside = room - 10 - (isHere ? chipWide : timeWide);
+      const low = isHere && titleWide(title) > beside;
+      timeBeside = true;
+      titleLines = wrap(title, low ? room : beside, titleWide);
+      // a chip with no room beside the title goes on the title's last line where that is short enough, else under it
+      if (isHere) chipAbove = !low ? 0 : titleLines.length - (titleLines.length > 1 && titleWide(titleLines.at(-1)!) <= beside ? 1 : 0);
+      const headingRoom = low ? beside : room;
+      // beside a chip there is room for a few letters and no more: better none than those
+      headingLines = heading && !peek && titleLines.length === 1 && headingRoom >= 5 * em ? [cut(heading, headingRoom, sized(TYPE.title, false))] : [];
+      textHigh = (titleLines.length + headingLines.length - (low ? headingLines.length : 0)) * lineHigh;
+      if (chipAbove !== undefined) textHigh = Math.max(textHigh, chipAbove * lineHigh + TYPE.chipLine * em);
+    }
 
     const w = peek ? pillWide * 0.6 : pillWide;
-    const h = Math.max(isHere ? HERE_HIGH : 0, w + (peek ? 0 : grown(length)));
-    const top = y + gap;
-    const pillTop = top + (peek ? (lineHigh - w) / 2 : 0.22 * em);
-    const high = Math.max(TOUCH, gap + textHigh + UNDER, pillTop + h + 2 - y);
+    const long = w + (peek ? 0 : grown(length));
+    const h = small ? (isHere ? SMALL_PILL : Math.min(SMALL_PILL, long)) : Math.max(isHere ? HERE_HIGH : 0, long);
+    const high = small ? Math.max(SMALL_ROW, textHigh + 2 * UNDER) : 0;
+    const top = small ? y + (high - textHigh) / 2 : y + gap;
+    const pillTop = small ? y + SMALL_PILL_TOP : top + (peek ? (lineHigh - w) / 2 : 0.22 * em);
+    const full = small ? high : Math.max(TOUCH, gap + textHigh + UNDER + (talk === undefined ? 0 : TOUCH), pillTop + h + 2 - y);
     const siblings = parentOf.has(stop.id) ? children.get(parentOf.get(stop.id)!)! : [];
+    // the mark stands under the words, its icon at their left edge, moved aside where the floating ? would stand over it
+    const door = DOOR * em;
+    const mark = talk === undefined ? undefined : { x: Math.min(Math.max(x - ICON_IN, options.doorLeft ? door : 0), width - TOUCH - (options.doorLeft ? 0 : door)), y: top + textHigh, w: TOUCH, h: TOUCH };
     rows.push({
+      ...(mark && { talk, mark }),
       ...stay, key: `${stop.id}@${start}`, here: isHere, back: joint.again !== undefined, tone, lane, from: parentOf.get(stop.id),
       ...(siblings.length > 1 && { branch: { n: siblings.indexOf(stop.id) + 1, of: siblings.length } }),
-      box: { x: 0, y, w: width, h: high }, pill: { x: xOf(lane) - w / 2, y: pillTop, w, h }, text: { x, y: top, w: room, h: textHigh },
-      title: titleLines, heading: headingLines, time, timeBeside,
+      box: { x: 0, y, w: width, h: full }, pill: { x: xOf(lane) - w / 2, y: pillTop, w, h }, text: { x, y: top, w: room, h: textHigh },
+      title: titleLines, heading: headingLines, time, timeBeside, ...(chipAbove !== undefined && { chipAbove }),
     });
-    y += high;
+    y += full;
   });
 
   // Lines: each leaves the foot of one pill and lands on the head of another, and bends only in the empty gap above the row it lands on.
   const lineTo = (a: number, b: number, more: { tone: Tone; dotted?: boolean; parent?: string; child?: string }): Line => ({
     dotted: false, ...more,
-    from: { x: xOf(rows[a].lane), y: rows[a].pill.y + rows[a].pill.h }, bend: rows[b].box.y, to: { x: xOf(rows[b].lane), y: rows[b].pill.y },
+    from: { x: xOf(rows[a].lane), y: rows[a].pill.y + rows[a].pill.h },
+    // the small piece's rows leave little above a row: its curve takes the gap between the two pills
+    bend: small ? Math.max(rows[a].pill.y + rows[a].pill.h + 2, rows[b].pill.y - SMALL_BEND) : rows[b].box.y, to: { x: xOf(rows[b].lane), y: rows[b].pill.y },
   });
   const lines: Line[] = [];
   /** the line each row was reached by */
@@ -379,5 +466,5 @@ export function layoutThread<P>(stops: Iterable<Stop<P>>, options: ThreadOptions
   lines.sort((a, b) => rank(a) - rank(b));
   const bays = trips.map(({ home, rows: out }) => ({ x: xOf(rows[home].lane), tone: tones[home], lines: [...out, home].map((i) => reached[i]!) }));
 
-  return { width, height: rows.length === 0 ? 0 : y + 16, rows, headings, lines, bays };
+  return { width, height: rows.length === 0 ? 0 : y + (small ? UNDER : 16), rows, headings, lines, bays };
 }

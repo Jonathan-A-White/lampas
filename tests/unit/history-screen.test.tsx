@@ -149,12 +149,34 @@ describe('the journey of this tab', () => {
 });
 
 describe('Talks', () => {
-  it('beside Places, opens the conversations', async () => {
+  const views = () => within(screen.getByRole('navigation', { name: 'History' }));
+  const current = () => views().getAllByRole('button').filter((b) => b.getAttribute('aria-current') === 'page').map((b) => b.textContent);
+
+  it('beside Places, shows the conversations on the same entry, and Places again as it was', async () => {
     saveLastRoute('#/history');
+    window.history.replaceState(null, '', historyHash('week'));
     render(<HistoryScreen />);
-    const views = within(screen.getByRole('navigation', { name: 'History' }));
-    expect(views.getByRole('button', { name: 'Places' }).getAttribute('aria-current')).toBe('page');
-    fireEvent.click(views.getByRole('button', { name: 'Talks' }));
+    expect(current()).toEqual(['Places']);
+    const length = window.history.length;
+    fireEvent.click(views().getByRole('button', { name: 'Talks' }));
     expect(window.location.hash).toBe('#/conversations');
+    expect(current()).toEqual(['Talks']);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('History');
+    expect(await screen.findByRole('searchbox', { name: 'Search conversations' })).toBeVisible();
+    fireEvent.click(views().getByRole('button', { name: 'Places' }));
+    expect(historyOf(window.location.hash)).toBe('week');
+    expect(range('Week').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('searchbox', { name: 'Search conversations' })).toBeNull();
+    expect(window.history.length).toBe(length);
+  });
+
+  it('opened at its own address, goes to Places of today', async () => {
+    window.history.replaceState(null, '', '/#/conversations');
+    render(<HistoryScreen />);
+    expect(current()).toEqual(['Talks']);
+    expect(screen.queryByRole('group', { name: 'Days shown' })).toBeNull();
+    fireEvent.click(views().getByRole('button', { name: 'Places' }));
+    expect(window.location.hash).toBe('#/history');
+    expect(range('Day').getAttribute('aria-pressed')).toBe('true');
   });
 });

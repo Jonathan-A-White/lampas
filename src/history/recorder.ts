@@ -5,14 +5,16 @@
 // stayed OPENING_MS. The time he stays is counted while the Reader is the screen shown and the app visible, or while read aloud sounds its chapter; a chapter heard while he is elsewhere is kept
 // as listened and 'here' does not move. It keeps where in the text he left each stop (src/history/spot.ts) and answers the two arrows at the foot (src/history/arrows.ts, mw-fi2wq9i.4): Back is the
 // browser's own step while the stop's entry is still behind him, so a list he left open there opens again, and is otherwise put in the place of the entry he is on; Forward is always a new entry, for
-// opening any sheet drops what the browser had ahead. A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
+// opening any sheet drops what the browser had ahead. An arrow held goes all the way, to the sitting's first stop or the end of the branch (mw-fi2wq9i.6). A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
+// While History is paused (mw-fi2wq9i.12, src/history/paused.ts) it writes nothing and tells the screens only what is kept (`frozen`): the arrows still go back and forward through what he does
+// meanwhile, which going on drops. A delete or a file brought in comes through live.ts editHistory and is made to the store, to what it holds and to what it shows.
 import { loadChapter, type Chapter } from '../data/chapter';
 import { isClosedDatabase } from '../data/closedDatabase';
 import type { HistoryPlace, HistoryStop } from '../data/db';
 import { neighbours } from '../data/neighbours';
 import { passagesOf } from '../data/passage';
 import { getLastVerse, getOpenChapter } from '../data/readerChapter';
-import { keepStops, listStops } from '../data/repositories/stops';
+import { keepStops, listStops, rewriteStops } from '../data/repositories/stops';
 import { linkOf } from '../nav/links';
 import { previousAddress } from '../nav/lastRoute';
 import { bringBack } from '../nav/readerRequest';
@@ -21,9 +23,10 @@ import { chapterHeard, subscribeReading } from '../speech/readAloud';
 import { afterSheetEntryGone } from '../ui/sheetBack';
 import { setVisibleInterval } from '../ui/visibleInterval';
 import { clearArrows, setArrows, type ArrowPlace, type Way } from './arrows';
-import { behind, changedStops, current, emptyJourney, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
-import { tellJourney } from './live';
+import { behind, changedStops, current, edited, emptyJourney, endOfBranch, firstOfSitting, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
+import { tellEditor, tellJourney, type Edit } from './live';
 import { saidNow, watchJumpsInPlace, type Said } from './means';
+import { historyPaused, watchPaused } from './paused';
 import { spotIn, type Spot } from './spot';
 
 /** How often the time on screen is counted and kept, so an app the phone kills loses little of it. */
@@ -126,6 +129,9 @@ function entryStop(): string | undefined {
 /** How many sheets' entries lie over the one he is on (src/ui/sheetBack.ts). */
 const sheetDepth = (): number => (window.history.state as { sheet?: number } | null)?.sheet ?? 0;
 
+/** The place in the trail of the entry he is on: a sheet's entry has the place of the one beneath it. */
+const trailPlace = (): number | undefined => (window.history.state as { i?: number } | null)?.i;
+
 /** The stop each history entry of the Reader's belongs to, by the entry's number (src/nav/route.ts entryNumber), so the way back to a stop is a number of steps. It is this page's memory, like the numbers. */
 class Entries {
   private readonly stops = new Map<number, string>();
@@ -191,14 +197,17 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   // 'link' while the link the app was opened by has yet to be resolved; an address that names no chapter (the home screen's icon) is the Reader on the chapter it had open
   let opening: Opening | 'link' | undefined = linkOf(started) ? 'link' : routeOf(started) === 'home' ? openingAt(left ?? showing) : undefined;
   let journey: Journey<HistoryPlace> | undefined;
+  /** while History is paused, the journey as it is kept, which is what the screens are told */
+  let frozen: Journey<HistoryPlace> | undefined;
   // the moves made while the store is being read
   const early: Move[] = [];
   /** when the time not yet counted began */
   let mark = now();
   let counting: Counting = {};
   let stopped = false;
-  /** a jump made under a sheet: the entry beneath still carries the stop he was on before it, and closing the sheet is no Back to it */
-  let beneath: { stop: string; hash: string; depth: number } | undefined;
+  /** a jump made under a sheet: the entry beneath still carries the stop he was on before it, and closing the sheet is no Back to it. That entry is known by its place in the trail, which the
+   * sheet's copies, and not by its address: the Reader may have written its view and weave into the sheet's alone (mw-fi2wq9i.32) */
+  let beneath: { stop: string; entry: number | undefined; depth: number } | undefined;
   const entries = new Entries();
   /** the step an arrow has asked for and that has yet to land */
   let stepping: { to: ArrowPlace; timer: ReturnType<typeof setTimeout> } | undefined;
@@ -231,12 +240,17 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     })();
   };
 
+  /** Tells the screens the journey: while paused, only what is kept. */
+  const show = (): void => {
+    if (journey && !stopped) tellJourney(frozen ?? journey, openOnLine);
+  };
+
   const change = (next: Journey<HistoryPlace>): void => {
     if (!journey) return;
-    for (const stop of changedStops(journey, next)) dirty.add(stop.id);
+    if (!frozen) for (const stop of changedStops(journey, next)) dirty.add(stop.id);
     journey = next;
     // the time counted as the recorder stops is for the store alone
-    if (!stopped) tellJourney(journey, openOnLine);
+    show();
   };
 
   const hereStop = () => (journey?.here === undefined ? undefined : journey.stops.get(journey.here));
@@ -328,7 +342,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   const tell = (): void => {
     if (stopped) return;
     const [back, forward] = [arrowPlace('back'), arrowPlace('forward')];
-    setArrows({ ...(back && { back }), ...(forward && { forward }) }, step);
+    setArrows({ ...(back && { back }), ...(forward && { forward }) }, step, allTheWay);
   };
 
   /** Opens the place an arrow goes to without the browser's step: Forward as a new entry, Back in the place of the one he is on; the chapter on screen needs neither. */
@@ -355,16 +369,15 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   const openOnLine = (id: string): boolean => {
     const to = journey && isOnLine(journey, id) ? placeIn(journey.stops.get(id)) : undefined;
     if (!to) return false;
+    // the stop he is on, its chapter on screen: he is there, and is not moved back to where he last left it
+    if (id === journey!.here && typeof opening !== 'object' && placeOf(window.location.hash) && same(showing, to.place)) return true;
     bring(to);
     open('forward', to);
     return true;
   };
 
-  /** He tapped an arrow. */
-  const step = (way: Way): void => {
-    // a sheet that has just closed takes its entry off with a step back of its own
-    if (sheetDepth() > 0) return afterSheetEntryGone(() => (sheetDepth() > 0 ? undefined : step(way)));
-    const to = arrowPlace(way);
+  /** Goes to a place an arrow leads to: by the browser's own step while that is behind him, else by opening it. */
+  const go = (way: Way, to: ArrowPlace | undefined): void => {
     if (!to || stepping) return;
     const { place } = to;
     bring(to);
@@ -382,6 +395,34 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       }, LANDING_MS),
     };
     window.history.go(-steps);
+  };
+
+  /** True when a sheet's entry is still on top: one that has just closed takes it off with a step back of its own, and `then` runs when it has gone. */
+  const underSheet = (then: () => void): boolean => {
+    if (sheetDepth() === 0) return false;
+    afterSheetEntryGone(() => (sheetDepth() > 0 ? undefined : then()));
+    return true;
+  };
+
+  /** He tapped an arrow. */
+  const step = (way: Way): void => {
+    if (!underSheet(() => step(way))) go(way, arrowPlace(way));
+  };
+
+  /** Where a held arrow goes: back to the sitting's first stop, forward to the end of the branch; undefined when he is there, or there is none. */
+  const farPlace = (way: Way): ArrowPlace | undefined => {
+    if (!journey) return undefined;
+    // the chapter the app opened on is no stop yet: it has no branch ahead, and 'here' is not the one he is on
+    const onStop = typeof opening !== 'object';
+    const end = way === 'back' ? firstOfSitting(journey, now()) : onStop ? endOfBranch(journey) : undefined;
+    const to = end && !(onStop && end.id === journey.here) ? placeIn(end) : undefined;
+    const entry = to && way === 'back' ? entries.behind(to.stop) : undefined;
+    return to && { ...to, ...(entry !== undefined && { entry }) };
+  };
+
+  /** He held an arrow: all the way, adding no stop. */
+  const allTheWay = (way: Way): void => {
+    if (!underSheet(() => allTheWay(way))) go(way, farPlace(way));
   };
 
   /** Gives the entry he is on the id of the stop it shows. */
@@ -440,7 +481,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     }
     // any other way left before it was a stop, it is none
     if (opening && !same(opening.place, showing)) opening = undefined;
-    const closed = returned && beneath !== undefined && stop === beneath.stop && hash === beneath.hash && sheetDepth() < beneath.depth;
+    const closed = returned && beneath !== undefined && stop === beneath.stop && trailPlace() === beneath.entry && sheetDepth() < beneath.depth;
     if (returned) beneath = undefined;
     const kept = returned && !closed && stop !== undefined && journey.stops.has(stop) ? stop : undefined;
     if (kept !== undefined) {
@@ -468,7 +509,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       const { verse, offset, page, pages } = spot;
       change(leftAt(journey, stopLeft, { chapter: from, verse, offset, ...(page !== undefined && { page, pages }), ...(named !== undefined && { named }) }));
     }
-    if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, hash, depth: sheetDepth() };
+    if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, entry: trailPlace(), depth: sheetDepth() };
     stamp(hash);
     entries.note();
     if (moved || made !== undefined) paint(place, made);
@@ -515,6 +556,41 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     take({ hash: window.location.hash, at: now(), returned: false, said, inPlace: place, ...(spot && { spot }) });
   };
 
+  /** History was paused, or he goes on. Paused, what is counted so far is written and nothing more is; going on, the journey is the one kept, and the chapter on screen is a stop once he stays on it,
+   * as when the app opens. */
+  const pauseChanged = (): void => {
+    if (!journey || historyPaused() === (frozen !== undefined)) return;
+    count(now());
+    if (!frozen) {
+      write();
+      frozen = journey;
+    } else {
+      journey = frozen;
+      frozen = undefined;
+      opening = unlessHere(openingAt(showing));
+      if (placeOf(window.location.hash)) stamp(window.location.hash);
+      beneath = undefined;
+    }
+    retake();
+    show();
+  };
+
+  /** A delete or a file brought in: the store is changed after what is waiting to be written, and so is what the tab holds. */
+  const edit = async (changeStops: Edit): Promise<void> => {
+    await loaded;
+    if (!journey) return rewriteStops(changeStops);
+    count(now());
+    write();
+    const done = writes.then(() => rewriteStops(changeStops));
+    writes = done.catch(keepFailure);
+    journey = edited(journey, changeStops([...journey.stops.values()]));
+    if (frozen) frozen = edited(frozen, changeStops([...frozen.stops.values()]));
+    beneath = undefined;
+    retake();
+    show();
+    await done;
+  };
+
   const soundingChanged = (): void => {
     const at = now();
     // a verse going by changes nothing: what has been counted is kept now and then all the same, for the app may be hidden, with no tick
@@ -544,6 +620,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   const unwatch = watchAddress(moveNow);
   const unwatchPlace = watchJumpsInPlace(jumpedHere);
   const unwatchHeard = watchHeard(soundingChanged);
+  const unwatchPaused = watchPaused(pauseChanged);
+  tellEditor(edit);
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', leave);
   window.addEventListener('pageshow', arrive);
@@ -562,7 +640,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       // a store that cannot be read is left alone: nothing is recorded over it
       if (stops === null) return;
       journey = stops.length > 0 ? resume(stops, now()) : emptyJourney<HistoryPlace>();
-      if (!stopped) tellJourney(journey, openOnLine);
+      if (historyPaused()) frozen = journey;
+      show();
       if (typeof opening === 'object') opening = unlessHere(opening);
       stamp(window.location.hash);
       entries.note();
@@ -585,9 +664,11 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       stepping = undefined;
       clearArrows(step);
       tellJourney(undefined);
+      tellEditor(undefined);
       unwatch();
       unwatchPlace();
       unwatchHeard();
+      unwatchPaused();
       untick();
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', leave);

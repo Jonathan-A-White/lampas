@@ -20,7 +20,7 @@ beforeEach(() => {
 const factsText = () => (screenContextNow()?.facts ?? []).map((f) => `${f.label}: ${f.value}`).join('\n');
 
 describe('Help is a short list of pages', () => {
-  it('has at most twelve pieces, each a title and one line, and a page of under 120 words', () => {
+  it('has at most thirteen pieces, each a title and one line, and a page of under 120 words', () => {
     expect(HELP_PAGES.length).toBeGreaterThanOrEqual(9);
     expect(HELP_PAGES.length).toBeLessThanOrEqual(HELP_MAX_PAGES);
     expect(new Set(HELP_PAGES.map((p) => p.id)).size).toBe(HELP_PAGES.length);
@@ -243,5 +243,34 @@ describe('the Preface keeps only what we chose', () => {
     expect(document.body.textContent).not.toMatch(NOT_HERE);
     expect(screen.queryByRole('heading', { name: 'Free to read' })).toBeNull();
     expect(screen.getByRole('heading', { name: 'Read more' })).toBeVisible();
+  });
+});
+
+describe('History is in Help (mw-fi2wq9i.26)', () => {
+  const sentences = () => (helpPageById('history')?.body.join(' ') ?? '').split(/(?<=\.)\s+/);
+  const saying = (start: RegExp) => sentences().filter((s) => start.test(s));
+
+  it('a page names History and says it is in Tools', () => {
+    expect(helpPageById('history')?.title).toBe('History');
+    expect(saying(/^History, in Tools,/)).toHaveLength(1);
+  });
+
+  it('says in one sentence each what the two arrows and the clock at the foot of the Reader do', () => {
+    expect(saying(/^At the foot of the Reader, Back /)).toHaveLength(1);
+    expect(saying(/^Forward /)).toHaveLength(1);
+    expect(saying(/^The clock between them /)).toHaveLength(1);
+  });
+
+  it('says in one sentence that History stands beside the passage as the thread or the Shelf', () => {
+    const beside = saying(/beside the passage, as the thread or the Shelf/);
+    expect(beside).toHaveLength(1);
+    expect(beside[0]).toMatch(/Split, then History/);
+  });
+
+  it('draws the page and tells the tutor of it', () => {
+    window.location.hash = '#/help?page=history';
+    render(<HelpScreen />);
+    expect(screen.getByRole('heading', { name: 'History', level: 2 })).toBeVisible();
+    expect(factsText()).toContain('Page: History');
   });
 });

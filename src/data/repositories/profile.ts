@@ -7,7 +7,8 @@
 // What the tutor learns in a talk (mw-1vuvq6.3, 'detect first, ask last') is kept beside his own fields, never over them: `learned` holds one item
 // per field (a value, when, from which talk, whether it is only a guess, whether he has changed it), `removed` what he took away (the same talk does
 // not bring it back) and `asked` the fields the tutor asked about or he declined (so it does not ask again at once, or ever after a no). A learned
-// item for a field he filled in himself is a suggestion: shown, never sent, never written over his.
+// item for a field he filled in himself is a suggestion: shown, never sent, never written over his. A note or a value an answer from History taught is marked `fromHistory`, and is not sent while
+// Settings > Tutor may see History is Off; his own edit of it takes the mark off (mw-fi2wq9i.53).
 import { db } from '../db';
 
 const KEY = 'learnerProfile';
@@ -33,6 +34,8 @@ export interface ProfileNote {
   when: number;
   /** the talk it came from (missing in a note kept before mw-1vuvq6.3) */
   talk?: string;
+  /** an answer from History taught it (mw-fi2wq9i.53) */
+  fromHistory?: true;
 }
 
 /** The fields the tutor may learn, and the ones it may only guess (a guess is of how he writes and talks: his age band and his background). */
@@ -55,6 +58,8 @@ export interface Learned {
   /** he changed it on the page: it is his words now */
   mine?: true;
   talk: string;
+  /** an answer from History taught it (mw-fi2wq9i.53) */
+  fromHistory?: true;
 }
 /** Something he took away, so the same talk does not bring it back (a note is told by its text too). */
 export interface Removed {
@@ -101,6 +106,8 @@ const text = (value: unknown, max: number): string | undefined => (typeof value 
 const isNote = (value: unknown): value is ProfileNote =>
   isObject(value) && text(value.text, PROFILE_NOTE_MAX) !== undefined && typeof value.when === 'number' && Number.isFinite(value.when);
 
+const markOf = (fromHistory: unknown): { fromHistory?: true } => (fromHistory === true ? { fromHistory: true } : {});
+
 const isField = (value: unknown): value is Learnable => LEARNABLE.some((f) => f === value);
 const isLearned = (value: unknown): value is Learned =>
   isObject(value) && isField(value.field) && text(value.value, LEARNED_VALUE_MAX) !== undefined && typeof value.when === 'number' && Number.isFinite(value.when) && typeof value.guessed === 'boolean' && typeof value.talk === 'string';
@@ -119,10 +126,10 @@ function parse(raw: unknown): Profile {
   const o = isObject(value) ? value : {};
   const profile: Profile = {
     ways: WAYS.filter((w) => Array.isArray(o.ways) && o.ways.includes(w)),
-    notes: (Array.isArray(o.notes) ? o.notes.filter(isNote) : []).slice(0, PROFILE_NOTES_MAX).map((n) => ({ text: n.text.trim(), when: n.when, ...(typeof n.talk === 'string' && n.talk ? { talk: n.talk } : {}) })),
+    notes: (Array.isArray(o.notes) ? o.notes.filter(isNote) : []).slice(0, PROFILE_NOTES_MAX).map((n) => ({ text: n.text.trim(), when: n.when, ...(typeof n.talk === 'string' && n.talk ? { talk: n.talk } : {}), ...markOf(n.fromHistory) })),
   };
   const learned = (Array.isArray(o.learned) ? o.learned : []).filter(isLearned).filter((l, i, all) => all.findIndex((m) => m.field === l.field) === i);
-  if (learned.length > 0) profile.learned = learned.map((l) => ({ field: l.field, value: l.value.trim(), when: l.when, guessed: l.guessed, ...(l.mine === true ? { mine: true as const } : {}), talk: l.talk }));
+  if (learned.length > 0) profile.learned = learned.map((l) => ({ field: l.field, value: l.value.trim(), when: l.when, guessed: l.guessed, ...(l.mine === true ? { mine: true as const } : {}), talk: l.talk, ...markOf(l.fromHistory) }));
   const removed = (Array.isArray(o.removed) ? o.removed : []).filter(isRemoved).slice(-REMOVED_MAX);
   if (removed.length > 0) profile.removed = removed.map((r) => ({ field: r.field, talk: r.talk, ...(r.value !== undefined ? { value: r.value } : {}) }));
   const asked = (Array.isArray(o.asked) ? o.asked : []).filter(isAsked).filter((a, i, all) => all.findIndex((b) => b.field === a.field) === i);
@@ -203,7 +210,8 @@ export function editProfileNote(from: string, to: string): Promise<NoteEditResul
     if (!kept.notes.some((n) => n.text === from)) return 'missing';
     if (line === from) return 'saved';
     if (kept.notes.some((n) => n.text === line)) return 'already';
-    await write({ ...kept, notes: kept.notes.map((n) => (n.text === from ? { ...n, text: line } : n)) });
+    // the words are his now, so History's mark goes
+    await write({ ...kept, notes: kept.notes.map((n) => (n.text === from ? { ...n, text: line, fromHistory: undefined } : n)) });
     return 'saved';
   });
 }
@@ -247,7 +255,7 @@ const withAsked = (asked: readonly Asked[] | undefined, field: Learnable, when: 
   { field, when, declined: declined || (asked ?? []).some((a) => a.field === field && a.declined) },
 ];
 
-function applyUpdate(profile: Profile, talk: string, update: ProfileUpdate, now: number): { profile: Profile; result: UpdateResult } {
+function applyUpdate(profile: Profile, talk: string, update: ProfileUpdate, now: number, fromHistory: boolean): { profile: Profile; result: UpdateResult } {
   const ignored = { profile, result: 'ignored' as const };
   const value = update.value?.trim();
   if (update.declined) {
@@ -258,7 +266,7 @@ function applyUpdate(profile: Profile, talk: string, update: ProfileUpdate, now:
     if (update.guessed || !value || !text(value, PROFILE_NOTE_MAX)) return ignored;
     if ((profile.removed ?? []).some((r) => r.field === 'note' && r.talk === talk && r.value === value)) return ignored;
     if (profile.notes.some((n) => n.text === value) || profile.notes.length >= PROFILE_NOTES_MAX) return ignored;
-    return { profile: { ...profile, notes: [...profile.notes, { text: value, when: now, talk }] }, result: 'noted' };
+    return { profile: { ...profile, notes: [...profile.notes, { text: value, when: now, talk, ...markOf(fromHistory) }] }, result: 'noted' };
   }
   if (!value || !text(value, LEARNED_VALUE_MAX)) return ignored;
   if (update.field === 'pace' && !PACES.some((p) => p === value)) return ignored;
@@ -267,18 +275,19 @@ function applyUpdate(profile: Profile, talk: string, update: ProfileUpdate, now:
   const before = (profile.learned ?? []).find((l) => l.field === update.field);
   // he changed it himself, or the tutor was told it: a guess never replaces either, and nothing replaces his own words
   if (before?.mine || (before && !before.guessed && update.guessed)) return ignored;
-  const item: Learned = { field: update.field, value, when: now, guessed: update.guessed === true, talk };
+  // the same value again keeps the mark it has or has not: what he told the tutor is not History's, and History's may be repeated from the profile itself
+  const item: Learned = { field: update.field, value, when: now, guessed: update.guessed === true, talk, ...markOf(before?.value === value ? before.fromHistory : fromHistory) };
   const learned = before ? (profile.learned ?? []).map((l) => (l.field === update.field ? item : l)) : [...(profile.learned ?? []), item];
   return { profile: { ...profile, learned }, result: ownSet(profile, update.field) ? 'suggested' : 'applied' };
 }
 
-/** Keeps what the tutor learned in the talk `talk` (an answer's `profile_update`), and the field it asked about (`question`), in one transaction. */
-export function learnFromTalk(talk: string, updates: readonly ProfileUpdate[], question?: Learnable, now: number = Date.now()): Promise<UpdateResult[]> {
+/** Keeps what the tutor learned in the talk `talk` (an answer's `profile_update`), and the field it asked about (`question`), in one transaction. `fromHistory` marks what an answer from History taught. */
+export function learnFromTalk(talk: string, updates: readonly ProfileUpdate[], question?: Learnable, now: number = Date.now(), fromHistory = false): Promise<UpdateResult[]> {
   return db.transaction('rw', db.settings, async (): Promise<UpdateResult[]> => {
     let profile = await read();
     const results: UpdateResult[] = [];
     for (const update of updates) {
-      const done = applyUpdate(profile, talk, update, now);
+      const done = applyUpdate(profile, talk, update, now, fromHistory);
       profile = done.profile;
       results.push(done.result);
     }
@@ -307,7 +316,7 @@ export function changeLearned(field: Learnable, value: string): Promise<ChangeLe
     const kept = await read();
     if (!(kept.learned ?? []).some((l) => l.field === field)) return 'missing';
     if (!text(line, LEARNED_VALUE_MAX) || (field === 'pace' && !PACES.some((p) => p === line))) return 'invalid';
-    await write(parse(JSON.stringify({ ...kept, learned: kept.learned?.map((l) => (l.field === field ? { ...l, value: line, guessed: false, mine: true } : l)) })));
+    await write(parse(JSON.stringify({ ...kept, learned: kept.learned?.map((l) => (l.field === field ? { ...l, value: line, guessed: false, mine: true, fromHistory: undefined } : l)) })));
     return 'saved';
   });
 }

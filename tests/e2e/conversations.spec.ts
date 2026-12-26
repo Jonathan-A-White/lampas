@@ -1,5 +1,5 @@
 // tests/e2e/conversations.spec.ts — Conversations (mw-5r3p30.696) at phone width, 390x844: two kept talks, seeded as the Talk sheet leaves them. Settings > Account >
-// Conversations lists both, the newest last turn first, each with its place in words, its date and the first line of its last question; the search narrows to the one
+// Conversations (History's Talks, mw-fi2wq9i.9) lists both, the newest last turn first, each with its place in words, its date and the first line of its last question; the search narrows to the one
 // whose answer holds the word and shows the matching line; a tap opens that talk in the Talk sheet with its earlier turns, and a new question can be sent (the grind
 // is the fake Postern's). jsdom has no layout, so every size and place is proven here.
 import { expect, test, type Page } from '@playwright/test';
@@ -52,7 +52,9 @@ test('Conversations lists the kept talks newest first, searches them, and opens 
   await menu.scrollIntoViewIfNeeded();
   expect((await menu.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(43.5);
   await menu.click();
-  await expect(page.getByRole('heading', { name: 'Conversations', level: 1 })).toBeVisible();
+  // it is History, on its Talks side (mw-fi2wq9i.9)
+  await expect(page.getByRole('heading', { name: 'History', level: 1 })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'History' }).getByRole('button', { name: 'Talks', exact: true })).toHaveAttribute('aria-current', 'page');
 
   // both, the Goal screen's (an hour old) before the verse's (three days)
   const rows = page.locator('[data-recent-talk]');
@@ -102,4 +104,8 @@ test('Conversations lists the kept talks newest first, searches them, and opens 
   await expect(sheet).toHaveCount(0);
   await expect(search).toHaveValue('steadfast');
   await expect(rows).toHaveCount(1);
+
+  // and the way back is to Settings, where he came from
+  await page.getByRole('button', { name: '‹ Settings', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Account', exact: true, level: 1 })).toBeVisible();
 });

@@ -19,7 +19,7 @@ export interface HelpPage {
 }
 
 /** The most pieces the list holds, and the most words a page holds. */
-export const HELP_MAX_PAGES = 12;
+export const HELP_MAX_PAGES = 13;
 export const HELP_MAX_WORDS = 120;
 
 export const HELP_PAGES: HelpPage[] = [
@@ -35,6 +35,16 @@ export const HELP_PAGES: HelpPage[] = [
       'Settings, Cross-references adds small letters where other passages bear on a phrase.',
     ],
     opens: { label: 'Lessons on variant readings', route: 'lessons' },
+  },
+  {
+    id: 'history',
+    title: 'History',
+    line: 'Where you have been, and the way back.',
+    body: [
+      'At the foot of the Reader, Back returns to the place you came from. Forward goes again to where you went back from. Hold Back for where this sitting began, or Forward for as far as you had gone. The clock between them opens your last few places; with History beside the passage, it shows where you are there.',
+      'History, in Tools, has Places (Journey, a List you can search, Shelf) and your Talks with the tutor. Its three dots download it, bring a file in, pause or delete.',
+      'The Menu’s Split, then History, sets it beside the passage, as the thread or the Shelf.',
+    ],
   },
   {
     id: 'languages',
@@ -110,9 +120,9 @@ export const HELP_PAGES: HelpPage[] = [
     title: 'The tutor',
     line: 'Ask about a verse, a word or a screen.',
     body: [
-      'The floating ? on your hand’s side (Settings > Hand) is the one way to the tutor. It opens a talk about what is in front of you: hold to talk, type, or send a picture. A change the tutor makes has an Undo.',
-      `Two fingers tapped on a screen put the ? away. ${DOOR_BACK_LINE} In the Reader's text it enters immersive reading. Three fingers tapped turn Hands-free on or off (Settings > Listening).`,
-      'Settings > Conversations lists every talk, kept on the phone, with a search; Settings > Talk chooses whether the bars are held or tapped.',
+      'The floating ? on your hand’s side (Settings > Hand) asks the tutor about what is in front of you: hold to talk, type, or send a picture. Its changes have an Undo.',
+      `Two fingers tapped on a screen put the ? away. ${DOOR_BACK_LINE} In the Reader they start immersive reading. Three fingers turn Hands-free on or off (Settings > Listening).`,
+      'Settings > Conversations lists and searches your talks. The tutor reads History when asked, unless Tutor may see History is Off.',
     ],
   },
   {

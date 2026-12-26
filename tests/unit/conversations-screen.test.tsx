@@ -1,13 +1,13 @@
-// The Conversations screen draws voice-kit's TalkList over the kept talks (mw-o480n1.9): rows are TalkRow buttons, a key the app does not make is not drawn, the search
+// Talks, History's side that was the Conversations screen (mw-fi2wq9i.9, src/history/Talks.tsx), draws voice-kit's TalkList over the kept talks (mw-o480n1.9): rows are TalkRow buttons, a key the app does not make is not drawn, the search
 // field sticks, a search shows the newest matching pair's line, and the two notes keep their words and [data-conversations-empty]. The layout itself is proven by
 // tests/e2e/conversations.spec.ts.
 import '@testing-library/react/dont-cleanup-after-each';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Conversations } from '../../src/Conversations';
 import { db } from '../../src/data/db';
 import { addTurn } from '../../src/data/repositories';
+import { Talks } from '../../src/history/Talks';
 import { stubChapterFetch } from '../support/chapter-fetch';
 
 beforeEach(async () => {
@@ -26,10 +26,10 @@ async function seed(): Promise<void> {
 
 const rowsOf = () => Array.from(document.querySelectorAll('[data-recent-talk]')).map((row) => row.getAttribute('data-recent-talk'));
 
-describe('the Conversations screen', () => {
+describe('Talks, the conversations kept', () => {
   it('draws one TalkRow button per conversation, the newest last turn first, and leaves out a key the app does not make', async () => {
     await seed();
-    render(<Conversations />);
+    render(<Talks />);
     await waitFor(() => expect(rowsOf()).toEqual(['rom.8.28', 'rom.5.1']));
     const list = screen.getByRole('list', { name: 'Conversations' });
     const buttons = within(list).getAllByRole('button');
@@ -45,7 +45,7 @@ describe('the Conversations screen', () => {
     try {
       await addTurn('rom.8.28', 'A New Testament question?', 'a', [], 1000);
       await addTurn('1sa.14', 'What did Jonathan do at Michmash?', 'He climbed the cliff.', [], 2000);
-      render(<Conversations />);
+      render(<Talks />);
       await waitFor(() => expect(rowsOf()).toEqual(['1sa.14', 'rom.8.28']));
       const row = document.querySelector('[data-recent-talk="1sa.14"]');
       expect(row?.textContent).toContain('1 Samuel 14');
@@ -60,7 +60,7 @@ describe('the Conversations screen', () => {
 
   it('keeps the search field in a sticky wrapper', async () => {
     await seed();
-    render(<Conversations />);
+    render(<Talks />);
     const field = await screen.findByRole('searchbox', { name: 'Search conversations' });
     expect(field.getAttribute('placeholder')).toBe('Search your conversations');
     expect(field.closest('.sticky')).not.toBeNull();
@@ -68,7 +68,7 @@ describe('the Conversations screen', () => {
 
   it('narrows the rows to the talks with the words, each with the line of its newest matching pair', async () => {
     await seed();
-    render(<Conversations />);
+    render(<Talks />);
     await waitFor(() => expect(rowsOf()).toHaveLength(2));
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search conversations' }), { target: { value: 'GRACE' } });
     await waitFor(() => expect(rowsOf()).toEqual(['rom.8.28']));
@@ -82,7 +82,7 @@ describe('the Conversations screen', () => {
 
   it('says so, in the words it always has, when no conversation has the words typed', async () => {
     await seed();
-    render(<Conversations />);
+    render(<Talks />);
     await waitFor(() => expect(rowsOf()).toHaveLength(2));
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search conversations' }), { target: { value: 'qqqzzz' } });
     const note = await waitFor(() => {
@@ -95,7 +95,7 @@ describe('the Conversations screen', () => {
   });
 
   it('says so when no talk has been had', async () => {
-    render(<Conversations />);
+    render(<Talks />);
     const note = await waitFor(() => {
       const found = document.querySelector('[data-conversations-empty]');
       expect(found).not.toBeNull();
@@ -105,7 +105,7 @@ describe('the Conversations screen', () => {
   });
 
   it('is the kit\'s TalkList and not a hand copy of its field and list', () => {
-    const source = readFileSync('src/Conversations.tsx', 'utf8');
+    const source = readFileSync('src/history/Talks.tsx', 'utf8');
     expect(source).toMatch(/import \{[^}]*\bTalkList\b[^}]*\} from 'voice-kit\/talks\/react'/);
     expect(source).not.toMatch(/<input|<ul|searchConversations|listConversations/);
     expect(source).not.toMatch(/useLiveQuery\(\s*async/);

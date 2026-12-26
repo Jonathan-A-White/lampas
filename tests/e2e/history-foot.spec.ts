@@ -1,7 +1,7 @@
 // Back and Forward on the Reader's foot row (mw-fi2wq9i.4, src/history/FootNav.tsx) in a real browser: at 390 and 360 px, in Scroll and Turn pages, the bars shown and Immersive, two arrows of 48 x 44
-// that overlap nothing; Back puts him on the verse and at the scroll he left, which glows, and Forward returns, with no stop added; a sheet, an hour away and the next day change none of that.
-// Shots: shots/history-foot.png, history-foot-immersive.png, history-foot-pressed.png, history-foot-360.png.
-import { expect, test, type Page } from '@playwright/test';
+// that overlap nothing, with the clock of 44 x 44 between them (mw-fi2wq9i.6), which opens the last few places in rows of 56 px; an arrow held goes all the way; Back puts him on the verse and at the scroll he left, which glows, and Forward returns, with no stop added; a sheet, an hour away and the next day change none of that.
+// Shots: shots/history-foot.png, history-foot-immersive.png, history-foot-pressed.png, history-foot-360.png, history-recent.png, history-recent-360.png.
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { untilStill } from '../support/settled';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
@@ -61,6 +61,8 @@ const on = async (page: Page, book: string, chapter: number): Promise<void> => {
   await expect(page).toHaveURL(new RegExp(`b=${book}&c=${chapter}(&|$)`));
   await expect(page.locator('[data-reader] [data-verse="1"]').first()).toBeAttached();
 };
+const clock = (page: Page) => page.locator('[data-foot-nav] [data-way="clock"]');
+const recent = (page: Page) => page.getByRole('dialog', { name: 'Recent places' });
 const landed = (page: Page) => page.locator('[data-reader] [data-landed]');
 const box = (page: Page) => page.locator('[data-reader]');
 const scrollTop = (page: Page) => box(page).evaluate((el) => el.scrollTop);
@@ -69,6 +71,8 @@ const scrollTop = (page: Page) => box(page).evaluate((el) => el.scrollTop);
 async function openAt(page: Page, address: string, name: string, settings: Record<string, string> = {}): Promise<void> {
   await page.clock.install();
   await openUnlocked(page);
+  // the page's Date stands still while the app is on Romans 8: a loaded host can be there longer than the ten seconds that make it a stop nobody asked for (OPENING_MS, src/history/recorder.ts)
+  await page.clock.setFixedTime(Date.now());
   await page.goto('/');
   await expect(box(page)).toBeVisible();
   await keepSettings(page, { immersiveHint: 'off', ...settings });
@@ -76,6 +80,8 @@ async function openAt(page: Page, address: string, name: string, settings: Recor
   await page.reload();
   await expect(title(page, name)).toBeVisible();
   await expect(page.locator('[data-verse="1"]').first()).toBeAttached();
+  // it runs again from here, so the chapter asked for is read and made a stop
+  await page.clock.setSystemTime(await page.evaluate(() => Date.now()));
   await page.clock.runFor(45_000);
   await expect.poll(async () => (await stops(page)).length).toBeGreaterThan(0);
   await untilStill(page, ['[data-reader]', '.place-box']);
@@ -155,6 +161,9 @@ for (const width of [390, 360]) {
           expect(b.height).toBeGreaterThanOrEqual(44);
           expect(b.y + b.height).toBeLessThanOrEqual(844);
         }
+        const face = (await clock(page).boundingBox())!;
+        expect(face.width).toBeGreaterThanOrEqual(44);
+        expect(face.height).toBeGreaterThanOrEqual(44);
         expect(await meetings(page)).toEqual([]);
         // the row is 44 px, and its line is one row that is all inside its own box, the book by a short name where the long one has no room
         const row = await line(page).evaluate((el) => {
@@ -165,7 +174,8 @@ for (const width of [390, 360]) {
         expect(row.height).toBeCloseTo(44, 0);
         expect(row.words).toBeLessThanOrEqual(17);
         expect(row.inside).toBe(true);
-        await expect(line(page)).toHaveText(mode === 'scroll' ? /^1 Thessalonians 5 · \d+%$/ : width === 360 ? /^1 Thess 5 · Page \d of \d$/ : /^1 Thessalonians 5 · Page \d of \d$/);
+        // with the clock in the row, the long name has room at 390 px in Scroll alone
+        await expect(line(page)).toHaveText(mode === 'pages' ? /^1 Thess 5 · Page \d of \d$/ : width === 360 ? /^1 Thess 5 · \d+%$/ : /^1 Thessalonians 5 · \d+%$/);
         if (width === 360 && mode === 'pages' && !immersive) await shot(page, 'history-foot-360');
       });
     }
@@ -353,4 +363,126 @@ test('an arrow that shows a place goes to it after an hour away, and after the a
   expect(await topVerse(next)).toBe(was);
   expect(Math.abs((await scrollTop(next)) - left)).toBeLessThanOrEqual(2);
   expect(await stops(next)).toHaveLength(3);
+});
+
+/** Genesis 1 read for a while (to `down` px, where he leaves it), then John 1 and Romans 5 from the picker, each long enough to be more than a peek. */
+async function threePlaces(page: Page, settings: Record<string, string> = {}, down = 900): Promise<number> {
+  await openAt(page, 'b=gen&c=1', 'Genesis 1', settings);
+  const left = down > 0 ? await scrollTo(page, down) : 0;
+  await pick(page, 'John', 1);
+  await page.clock.runFor(15_000);
+  await pick(page, 'Romans', 5);
+  await page.clock.runFor(31_000);
+  await expect.poll(async () => (await stops(page)).length).toBe(3);
+  return left;
+}
+
+/** A finger kept on a button past the long press, then lifted. */
+async function hold(page: Page, button: Locator): Promise<void> {
+  const b = (await button.boundingBox())!;
+  const touch = await page.context().newCDPSession(page);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }] });
+  await page.clock.runFor(700);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await touch.detach();
+}
+
+for (const width of [390, 360]) {
+  test(`the clock opens the last places in rows of 56 px, in Immersive too, and one tap goes there: ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    // no scroll on the way: scrolling down puts the header's picker away
+    await threePlaces(page, { immersiveReader: 'on' }, 0);
+    await scrollTo(page, 400);
+    await expect(page.locator('header').first()).toBeHidden();
+
+    await clock(page).tap();
+    await expect(recent(page)).toBeVisible();
+    const rows = recent(page).locator('[data-stop]');
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(2)).toHaveAttribute('aria-current', 'location');
+    await expect(rows.nth(2)).toContainText('You are here');
+    await untilStill(page, ['.recent-places']);
+    for (const row of await rows.all()) expect((await row.boundingBox())!.height).toBeCloseTo(56, 0);
+    // the whole of it is on the glass, above the foot row
+    const panel = (await recent(page).boundingBox())!;
+    expect(panel.y).toBeGreaterThanOrEqual(0);
+    expect(panel.x).toBeGreaterThanOrEqual(0);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(width);
+    expect(panel.y + panel.height).toBeLessThanOrEqual((await clock(page).boundingBox())!.y);
+    const history = (await recent(page).getByRole('button', { name: 'History' }).boundingBox())!;
+    expect(history.height).toBeGreaterThanOrEqual(44);
+    await shot(page, width === 390 ? 'history-recent' : 'history-recent-360');
+
+    await rows.nth(0).tap();
+    await expect(recent(page)).toHaveCount(0);
+    await on(page, 'gen', 1);
+    await page.clock.runFor(1000);
+    await expect(forward(page)).toHaveAttribute('aria-label', 'Forward to John 1');
+    expect(await stops(page)).toHaveLength(3);
+  });
+}
+
+test('History › opens History and Back returns where he was; Escape, Back and a tap outside close the places', async ({ page }) => {
+  await threePlaces(page);
+  const left = await scrollTo(page, 600);
+  await clock(page).tap();
+  await recent(page).getByRole('button', { name: 'History' }).tap();
+  await expect(page.getByRole('heading', { level: 1, name: 'History' })).toBeVisible();
+  await page.clock.runFor(1000);
+  await page.goBack();
+  await expect(title(page, 'Romans 5')).toBeVisible();
+  await expect(recent(page)).toHaveCount(0);
+  await expect.poll(async () => Math.abs((await scrollTop(page)) - left)).toBeLessThanOrEqual(2);
+  await page.clock.runFor(1000);
+
+  // by the keyboard: open, Escape, and the clock has the focus again
+  await clock(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(recent(page)).toBeVisible();
+  await page.clock.runFor(1000);
+  await page.keyboard.press('Escape');
+  await expect(recent(page)).toHaveCount(0);
+  await page.clock.runFor(1000);
+  await expect(clock(page)).toBeFocused();
+
+  for (const close of [() => page.goBack(), () => page.touchscreen.tap(20, 100)]) {
+    await clock(page).tap();
+    await expect(recent(page)).toBeVisible();
+    await page.clock.runFor(1000);
+    await close();
+    await expect(recent(page)).toHaveCount(0);
+    await page.clock.runFor(1000);
+    await on(page, 'rom', 5);
+  }
+  expect(await scrollTop(page)).toBe(left);
+  expect(await stops(page)).toHaveLength(3);
+});
+
+test('holding Back goes to where the sitting started and holding Forward to the end of the branch; the hold is no tap and adds no stop', async ({ page }) => {
+  const left = await threePlaces(page);
+  await hold(page, back(page));
+  await on(page, 'gen', 1);
+  await expect.poll(async () => Math.abs((await scrollTop(page)) - left)).toBeLessThanOrEqual(2);
+  await page.clock.runFor(3000);
+  // no tap came after it: he is on Genesis, not a step further or back
+  await on(page, 'gen', 1);
+  await expect(back(page)).toHaveAttribute('aria-label', 'Back, nowhere to go');
+  await expect(forward(page)).toHaveAttribute('aria-label', 'Forward to John 1');
+
+  await hold(page, forward(page));
+  await on(page, 'rom', 5);
+  await page.clock.runFor(3000);
+  await on(page, 'rom', 5);
+  await expect(back(page)).toHaveAttribute('aria-label', 'Back to John 1');
+  expect(await stops(page)).toHaveLength(3);
+
+  // the same by the keyboard
+  await back(page).focus();
+  await page.keyboard.press('Shift+Enter');
+  await on(page, 'gen', 1);
+  await page.clock.runFor(2500);
+  await forward(page).focus();
+  await page.keyboard.press('Shift+Enter');
+  await on(page, 'rom', 5);
+  expect(await stops(page)).toHaveLength(3);
 });

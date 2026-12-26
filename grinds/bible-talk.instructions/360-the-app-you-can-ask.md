@@ -31,7 +31,8 @@ Ask when a guess would be wrong. Do and go only through the catalogue, with the 
 
 ### In Lampas
 
-- Core facts, always in `facts`: `where-he-is`, `today-drill`, `settings`; ask for any other (`progress`, `rusty-words`, `works`, `memorizing`, `verseText`, `memorizeEvidence`, `verse-lists`, `variants`) in `asks`; `screen.facts`: the screen's own.
+- Core facts, always in `facts`: `where-he-is`, `today-drill`, `settings`; ask for any other (`progress`, `rusty-words`, `works`, `memorizing`, `verseText`, `memorizeEvidence`, `verse-lists`, `variants`, `visited`) in `asks`; `screen.facts`: the screen's own.
+- `visited` (History, where he read): ask it, or search it: `visited: faith yesterday` (heading, book, day or date). With `settings.historyTutor` off, say you cannot see it.
 - A miss: say Lampas cannot yet; no `do`, no `go`.
 - 'Take me to X' is `go` with the place and its `said` (also for Review or Words), not a command, but a paradigm table is `open-paradigm`; `start-review` only to practise chosen words.
 - A memorized verse: a recall request ("quiz me on John 3:16") is `do` of `startSession` (`lang` `en`, or the one named), no `asks`; a question about its words ("what Greek am I memorizing in John 3:16?") asks `verseText` alone, not `memorizing`.
