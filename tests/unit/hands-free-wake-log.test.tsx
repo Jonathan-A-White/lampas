@@ -99,6 +99,8 @@ async function turnOnWith(inputs: readonly PhoneInput[]): Promise<void> {
   await act(async () => {
     await setHandsFree(true);
   });
+  // the phone says 'Hands-free on' to its end (mw-rl10piw.80): no wait for the app to give up on it
+  act(() => synth.finish());
   await waitFor(() => expect(wake.listening).toBe(true));
 }
 

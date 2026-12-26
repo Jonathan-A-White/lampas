@@ -14,13 +14,13 @@ import { setSetting } from '../../src/settings/store';
 import { handsFreeMicSetting } from '../../src/settings/definitions/handsFreeMic';
 import { HandsFreeGate } from '../../src/handsFree/HandsFreeGate';
 import { handsFreeSeam, resetHandsFree } from '../../src/handsFree/session';
-import { setHandsFree } from '../../src/handsFree/switch';
+import { HANDS_FREE_ON, setHandsFree } from '../../src/handsFree/switch';
 import { wakeFoundSilent } from '../../src/handsFree/wakeInput';
 import { wakeLogSeam } from '../../src/handsFree/wakeLog';
 import { stopReading } from '../../src/speech/readAloud';
 import { stubPhoneInputs, type PhoneInput, type PhoneInputs } from '../support/fake-mic';
 import { FakeRecognizer, stubRecognizer } from '../support/fake-recognizer';
-import { ENGLISH_VOICE, stubSpeech } from '../support/fake-speech';
+import { ENGLISH_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { hearStreams, serveWakeModel, stubWake, type HeardStreams, type WakeFake } from '../support/fake-wake';
 
 /** The rate the honest microphone's clip is recorded at. */
@@ -28,6 +28,7 @@ const CLIP_RATE = 16_000;
 
 let wake: WakeFake;
 let heard: HeardStreams;
+let voice: FakeSynth;
 let phone: PhoneInputs | null = null;
 let info: ReturnType<typeof vi.spyOn>;
 
@@ -36,10 +37,11 @@ beforeEach(async () => {
   // the wake's own microphone (when it is handed no stream) is the phone's default input
   wake = stubWake({ label: 'Default' });
   heard = hearStreams(wake, CLIP_RATE);
-  // a silent input is known in 300 ms of samples here, not the phone's 3 s
+  // a silent input is known in 300 ms of samples here, not the phone's 3 s; inputs that would not open are tried again as soon, not after the phone's 5 s
   handsFreeSeam.quietMs = 300;
+  handsFreeSeam.retryMs = 300;
   stubRecognizer();
-  stubSpeech([ENGLISH_VOICE]);
+  voice = stubSpeech([ENGLISH_VOICE]);
   vi.stubGlobal('fetch', () => Promise.resolve(new Response('not found', { status: 404 })));
   serveWakeModel();
   Object.defineProperty(navigator, 'wakeLock', {
@@ -58,6 +60,7 @@ afterEach(() => {
   stopReading();
   resetHandsFree();
   delete handsFreeSeam.quietMs;
+  delete handsFreeSeam.retryMs;
   delete wakeLogSeam.reportMs;
   wake.uninstall();
   phone?.uninstall();
@@ -73,7 +76,11 @@ async function turnOnWith(inputs: readonly PhoneInput[]): Promise<void> {
   await act(async () => {
     await setHandsFree(true);
   });
+  // the phone says 'Hands-free on' to its end; the microphone opens after it
+  act(() => voice.finish());
   await waitFor(() => expect(wake.listening).toBe(true));
+  // the wake opened because the sentence was over, not because the app gave up waiting for its end (speech/greek.ts SAID_WAIT_MS, 5 s: mw-rl10piw.80)
+  expect(voice.honest.log.map(({ text, outcome }) => ({ text, outcome }))).toContainEqual({ text: HANDS_FREE_ON, outcome: 'ended' });
 }
 
 /** The lines the app logged. */
