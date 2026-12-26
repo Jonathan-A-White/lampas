@@ -29,6 +29,14 @@ export const LONG_STEP_TEST_MS = 300_000;
  */
 export { HOOK_TIMEOUT_MS };
 
+/**
+ * How long a hook or test that waits for the shared Septuagint builds may take (bug mw-u2w5klk.349.475): sharedShip('base') then sharedShip('model') (tests/support/lxx-shared-ship.ts),
+ * making or waiting for BOTH, one after the other. On the desktop under load each build took 11 to 18 minutes (batch 1104, 2026-12-25), so 10 * HOOK_TIMEOUT_MS (20 minutes) cut off a hook
+ * with nothing wrong; 60 minutes is two builds at 18 minutes each with room over. It is only a last stop: a build that fails still throws at once to every asker (its .failed file) and a
+ * builder that died is still noticed by its pid. Every hook and test that asks sharedShip names it (tests/unit/hook-timeouts.test.ts).
+ */
+export const SHARED_SHIPS_TIMEOUT_MS = 60 * 60_000;
+
 /** What a Playwright expect() waits (playwright.config.ts expect.timeout; its own is 5 s, which a loaded host outruns: mw-5r3p30.713). A spec never passes a shorter `timeout:`. */
 export const PLAYWRIGHT_EXPECT_MS = playwrightTimeouts.expect.timeout;
 /** How long a Playwright test may run (playwright.config.ts timeout). */

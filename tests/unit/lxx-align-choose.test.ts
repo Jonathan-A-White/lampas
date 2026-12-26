@@ -33,7 +33,7 @@ import { suspectPairs, type Lexicon } from '../../scripts/lxx/align-suspect';
 import { alignedDiffs, joined } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { HOOK_TIMEOUT_MS, SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 // Whether the real data is used, and where it is, is decided once by the gate's global setup (tests/support/lxx-real-data.ts, mw-cv2w9um): it prints one line, and a skip says why.
 const real = lxxRealData();
@@ -712,6 +712,6 @@ describe('an `ok` row answers a suspect pair the aligner makes (mw-u2w5klk.349.3
       }
       expect(checked, 'the ok rows read').toBeGreaterThan(1000);
       expect(found).toEqual([]);
-    }, 10 * HOOK_TIMEOUT_MS);
+    }, SHARED_SHIPS_TIMEOUT_MS);
   });
 });

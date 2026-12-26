@@ -11,7 +11,7 @@ import { alignFileChapters, readExpect } from '../../scripts/lxx/align-expect';
 import { ALIGN_CHOICES_DIR, alignChoicesName, readModelRows } from '../../scripts/lxx/align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const MODELLED = alignFileChapters('deu');
@@ -61,7 +61,7 @@ describe.skipIf(!real.run)('Deuteronomy with the model pass', () => {
     base = read(plain.dir);
     withModel = read(model.dir);
     stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Deu\./.test(l));
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   it('had remainders to re-choose in each of its chapters, and has none after the pass, no run stale', () => {
     for (const [n, chapter] of base) {

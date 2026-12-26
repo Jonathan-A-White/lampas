@@ -10,7 +10,7 @@ import { englishByGreekVerse, usfmCodeOf } from '../../scripts/data/lxxChapter';
 import { TVTMS_RAW, buildMaps, parseTvtms, refOf } from '../../scripts/data/tvtms';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 
@@ -63,7 +63,7 @@ describe.skipIf(!real.run)("the next pairing pass's verse edges (mw-u2w5klk.349.
       shipped.set(key, JSON.parse(readFileSync(join(ship.dir, book, `${n}.json`), 'utf8')) as Chapter);
     }
     for (const book of BOOKS) brenton.set(book, parseUsfm(readFileSync(usfmFileOf(`${real.rawDir}/lxx/eng-lxx2012`, usfmCodeOf(book))!, 'utf8')));
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   for (const [book, from, to, words, at] of EDGES) {
     it(`${book} ${from}: "${words}" stands at the ${at} of ${to} and no longer at ${from}`, () => {

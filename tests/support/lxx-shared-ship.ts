@@ -12,6 +12,7 @@
 // The gate's six shards are six vitest runs, so a finished build is also KEPT for the next run (mw-fnvjof.17.526), in this checkout's node_modules/.cache/lampas-lxx-ships/<hash of every input>/<name>/
 // (npm ci, the gate's first step, clears it). A run that finds it there links the files into its own root, which is as read-only to its tests as a build of its own, and builds nothing. The kept folders
 // stay writable (npm ci cannot remove a read-only one), a run removes the folders of other inputs when it starts, and a build that failed, or whose inputs changed while it ran, is not kept.
+// A hook or test that asks here may wait for two builds one after the other, so it takes SHARED_SHIPS_TIMEOUT_MS (tests/support/timeouts.ts).
 // A file that wants other options (books, runsOnly, --no-morpheus, its own choices) keeps its own runShip call: docs/testing.md 'The real Septuagint sources'.
 import { createHash } from 'node:crypto';
 import { chmodSync, copyFileSync, existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
