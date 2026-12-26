@@ -4,7 +4,7 @@
 import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { announce } from '../../ui/live';
 import { closeSplit, keepSplitSize, useSplitFraction, useSplitOpen } from './splitSettings';
-import { boundsOf, CLOSE_DISTANCE, clampSize, dragTo, FIRST_FRACTION, fractionOf, keyedSize, sizeOf, stepSize, type Axis, type Bounds } from './splitSize';
+import { boundsOf, CLOSE_DISTANCE, clampSize, dragTo, FIRST_FRACTION, fractionOf, HANDLE_ROW, keyedSize, sizeOf, stepSize, type Axis, type Bounds } from './splitSize';
 
 /** Side by side when the window is short (a phone on its side) or wide (a tablet, a desktop window): the same two queries as the short: variant and the 768 px breakpoint of src/index.css. */
 const SIDE_BY_SIDE = '(max-height: 500px), (min-width: 768px)';
@@ -33,6 +33,8 @@ export interface Split {
   setBox(el: HTMLElement | null): void;
   /** the dock's foot, whose height is the room the phone's bar keeps clear (--lp-bar-inset; 0 while a row under the box keeps it, Dock's `floor`) */
   setFoot(el: HTMLElement | null): void;
+  /** the handle row, whose height is part of the dock's smallest size upright */
+  setHandle(el: HTMLElement | null): void;
   /** the dock's length along the box's axis in px, as it is drawn now (null until the box has been measured) */
   size: number | null;
   bounds: Bounds;
@@ -56,12 +58,14 @@ export function useSplit({ body, across }: { body?: number; across?: number } = 
   const axis: Axis = useSideBySide() ? 'row' : 'column';
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
   const [foot, setFootPx] = useState(0);
-  // the drag: where the finger came down (its place along the axis and the size then), and the size it asks for now
-  const [grip, setGrip] = useState<{ at: number; size: number } | null>(null);
+  const [row, setRowPx] = useState(HANDLE_ROW);
+  // the drag: where the finger came down (its place along the axis, the size then and the handle row's height), and the size it asks for now
+  const [grip, setGrip] = useState<{ at: number; size: number; row: number } | null>(null);
   const [live, setLive] = useState<number | null>(null);
   // the box and the foot are elements held in state, so the effects below watch whichever the Reader has drawn now
   const [boxEl, setBox] = useState<HTMLElement | null>(null);
   const [footEl, setFoot] = useState<HTMLElement | null>(null);
+  const [handleEl, setHandle] = useState<HTMLElement | null>(null);
 
   // the box is read when it is drawn (it was not a box while the dock was shut), when it changes size and when the window turns
   useLayoutEffect(() => {
@@ -82,9 +86,20 @@ export function useSplit({ body, across }: { body?: number; across?: number } = 
     watch.observe(footEl);
     return () => watch.disconnect();
   }, [footEl]);
+  useLayoutEffect(() => {
+    if (!handleEl) return;
+    // a box with no layout measures 0: the row is never less than its 44 px
+    const measure = () => setRowPx(Math.max(HANDLE_ROW, handleEl.offsetHeight));
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const watch = new ResizeObserver(measure);
+    watch.observe(handleEl);
+    return () => watch.disconnect();
+  }, [handleEl]);
 
   const box = dims ? (axis === 'column' ? dims.height : dims.width) : 0;
-  const bounds = boundsOf({ box, body, foot: axis === 'column' ? foot : 0, axis, across });
+  const bounds = boundsOf({ box, body, foot: axis === 'column' ? foot : 0, row: grip?.row ?? row, axis, across });
+  // (the row is held for a drag: 'Let go to close' may be drawn lower than the name, and the smallest size would move under the finger)
   const resting = box > 0 ? sizeOf(fraction, box, bounds) : null;
   const size = live !== null ? clampSize(live, { min: bounds.min - CLOSE_DISTANCE, max: bounds.max }) : resting;
   const closing = live !== null && bounds.min - live >= CLOSE_DISTANCE;
@@ -114,7 +129,7 @@ export function useSplit({ body, across }: { body?: number; across?: number } = 
     onPointerDown: (e) => {
       // a button of the row answers a tap; the name of a text (data-drag-through) is also a place to start a drag
       if (resting === null || (e.target as HTMLElement).closest('button:not([data-drag-through])') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      setGrip({ at: along(e), size: resting });
+      setGrip({ at: along(e), size: resting, row });
     },
     onPointerMove: (e) => {
       if (!grip) return;
@@ -138,6 +153,7 @@ export function useSplit({ body, across }: { body?: number; across?: number } = 
     axis,
     setBox,
     setFoot,
+    setHandle,
     size,
     bounds,
     closing,

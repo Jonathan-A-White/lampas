@@ -2,6 +2,7 @@
 // 44 px, the sheets' own: the dock's name at the left (it takes the room the pill and Close leave, so "No map for Genesis 15" reads whole), the pill (the divider, a separator he can focus and move with the arrow keys, Home and End), Close at the right. The whole
 // row is the drag surface, so a finger or a mouse drags the dock to any height and it rests where he lets go (useSplit.ts); pulled down past the smallest size by 80 px the name says
 // 'Let go to close' and the body fades. The body is a slot: a map (mw-5r3p30.1129.2) or a second text (mw-5r3p30.1130) goes in it, and scrolls in its own box, so a scroll in it never moves the divider.
+// Upright the name is never cut: it wraps, and the buttons go to a line below it when they would leave it under 5rem (mw-fi2wq9i.40); side by side it is cut short and the dock's least width keeps it 44 px.
 // The name of every kind the dock holds (a text, the timeline, a map, and the muted 'No map for…' row) is a button that opens the chooser (`onTitle`, with a small arrow after it; mw-fnvjof.17.415, .519); a text's row has the Link (`link`) before Close, a map's has none. A drag may start on the name: the name only answers a tap.
 // History (mw-fi2wq9i.10) has Shelf where a text has Link, pressed while the dock shows the Shelf.
 // The timeline (mw-fnvjof.17.317.2) has the name as a text has, and Whole Bible where a text has Link: the same pressed button with its own words (`link.label`).
@@ -16,9 +17,11 @@ export interface DockLink {
   label?: string;
 }
 
-export function Dock({ split, footRef, floor, bodyRef, title, onTitle, link, quiet = false, faint = false, inert, children }: {
+export function Dock({ split, footRef, handleRef, floor, bodyRef, title, onTitle, link, quiet = false, faint = false, inert, children }: {
   split: Split;
   footRef: (el: HTMLElement | null) => void;
+  /** the handle row, measured for the dock's smallest size */
+  handleRef: (el: HTMLElement | null) => void;
   /** the dock is the lowest thing on the screen, so its foot keeps the room the phone's bar covers; false while a row under the Reader's box stands on that floor (the place line, the speaking bar) */
   floor: boolean;
   /** the dock's scroll box (the body), for the Link */
@@ -39,6 +42,8 @@ export function Dock({ split, footRef, floor, bodyRef, title, onTitle, link, qui
   const column = axis === 'column';
   // pulled to a width too narrow for the pill and Close beside the words, the row gives them up and says only what letting go does
   const bare = closing && !column;
+  const nameRoom = column ? `grow ${link ? 'basis-[5rem]' : 'basis-[11rem]'}` : 'flex-1';
+  const nameWords = column ? 'min-w-0 break-words leading-tight' : 'min-w-0 truncate';
   return (
     <aside
       data-dock
@@ -49,18 +54,21 @@ export function Dock({ split, footRef, floor, bodyRef, title, onTitle, link, qui
       style={size === null ? { flex: '0 0 50%' } : { flex: `0 0 ${size}px` }}
       className={`flex min-h-0 min-w-0 flex-col overflow-hidden border-line bg-surface ${column ? 'border-t' : 'border-l'}`}
     >
+      {/* side by side the name is cut short and the dock has a least width that keeps it a button (splitSize.ts). Upright it is never cut: it wraps in its place, and when the buttons would
+          leave it less than 5rem (text at 160%, spacing being px and the 5rem not) they stand on a line below it, the row growing to hold both (mw-fi2wq9i.40) */}
       <div
+        ref={handleRef}
         data-dock-handle
-        style={{ height: HANDLE_ROW }}
+        style={{ minHeight: HANDLE_ROW }}
         onPointerDown={split.handle.onPointerDown}
         onPointerMove={split.handle.onPointerMove}
         onPointerUp={split.handle.onPointerUp}
         onPointerCancel={split.handle.onPointerCancel}
-        className={`grid shrink-0 touch-none select-none ${link ? 'grid-cols-[minmax(0,1fr)_auto_auto_auto]' : 'grid-cols-[minmax(0,1fr)_auto_auto]'} items-center gap-2 px-3 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+        className={`flex shrink-0 touch-none select-none ${column ? 'flex-wrap' : ''} items-center gap-x-2 px-3 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
         {onTitle && !closing ? (
-          <button type="button" data-drag-through onClick={onTitle} aria-haspopup="dialog" className={`col-start-1 flex min-h-11 min-w-0 items-center gap-1 rounded-xl text-start text-base font-medium ${faint ? 'text-muted' : 'text-fg'} active:bg-line`}>
-            <span data-dock-title className="truncate">
+          <button type="button" data-drag-through onClick={onTitle} aria-haspopup="dialog" className={`flex min-h-11 min-w-0 items-center gap-1 rounded-xl text-start text-base font-medium ${nameRoom} ${faint ? 'text-muted' : 'text-fg'} active:bg-line`}>
+            <span data-dock-title className={nameWords}>
               {title}
             </span>
             <span aria-hidden="true" className="shrink-0 text-muted">
@@ -68,36 +76,38 @@ export function Dock({ split, footRef, floor, bodyRef, title, onTitle, link, qui
             </span>
           </button>
         ) : (
-          <span data-dock-title className={`truncate text-base font-medium ${bare ? 'col-span-3 ' : ''}${closing ? 'text-accent' : quiet ? 'text-muted' : 'text-fg'}`}>
+          <span data-dock-title className={`${nameRoom} ${nameWords} text-base font-medium ${closing ? 'text-accent' : quiet ? 'text-muted' : 'text-fg'}`}>
             {closing ? 'Let go to close' : title}
           </span>
         )}
-        <div
-          role="separator"
-          tabIndex={0}
-          aria-label="Split size"
-          aria-orientation={column ? 'horizontal' : 'vertical'}
-          aria-valuemin={Math.round(bounds.min)}
-          aria-valuemax={Math.round(bounds.max)}
-          aria-valuenow={size === null ? undefined : Math.round(size)}
-          onKeyDown={split.onKeyDown}
-          className={`${bare ? 'hidden' : 'flex'} h-11 w-16 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`}
-        >
-          <span className="h-1.5 w-10 rounded-full bg-line" />
-        </div>
-        {link ? (
-          <button
-            type="button"
-            aria-pressed={link.on}
-            onClick={link.toggle}
-            className={`${bare ? 'hidden ' : ''}min-h-11 min-w-11 justify-self-end whitespace-nowrap rounded-xl px-2 text-base font-medium active:bg-line ${link.on ? 'bg-accent/15 text-accent' : 'text-muted'}`}
+        <div className={`${bare ? 'hidden' : 'flex'} ms-auto shrink-0 items-center gap-2`}>
+          <div
+            role="separator"
+            tabIndex={0}
+            aria-label="Split size"
+            aria-orientation={column ? 'horizontal' : 'vertical'}
+            aria-valuemin={Math.round(bounds.min)}
+            aria-valuemax={Math.round(bounds.max)}
+            aria-valuenow={size === null ? undefined : Math.round(size)}
+            onKeyDown={split.onKeyDown}
+            className="flex h-11 w-16 items-center justify-center rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
-            {link.label ?? 'Link'}
+            <span className="h-1.5 w-10 rounded-full bg-line" />
+          </div>
+          {link ? (
+            <button
+              type="button"
+              aria-pressed={link.on}
+              onClick={link.toggle}
+              className={`min-h-11 min-w-11 whitespace-nowrap rounded-xl px-2 text-base font-medium active:bg-line ${link.on ? 'bg-accent/15 text-accent' : 'text-muted'}`}
+            >
+              {link.label ?? 'Link'}
+            </button>
+          ) : null}
+          <button type="button" onClick={split.close} className="min-h-11 rounded-xl px-2 text-base font-medium text-accent active:bg-line">
+            Close
           </button>
-        ) : null}
-        <button type="button" onClick={split.close} className={`${bare ? 'hidden ' : ''}min-h-11 justify-self-end rounded-xl px-2 text-base font-medium text-accent active:bg-line`}>
-          Close
-        </button>
+        </div>
       </div>
       <div ref={bodyRef} data-dock-body style={{ opacity: closing ? 0.35 : 1 }} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         {children}

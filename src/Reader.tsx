@@ -24,7 +24,7 @@ import { ImmersiveHint } from './ImmersiveHint';
 import { ReaderControls } from './ReaderControls';
 import { Dock } from './reader/split/Dock';
 import { useSplit } from './reader/split/useSplit';
-import { HISTORY_ROW_MIN } from './reader/split/splitSize';
+import { HISTORY_ROW_MIN, TEXT_ROW_MIN, TIMELINE_ROW_MIN } from './reader/split/splitSize';
 import { closeSplit, keepSplitLink, noteDockVerse, keepSplitHistory, openSplitWithHistory, openSplitWithMap, openSplitWithText, openSplitWithTimeline, partDock, takeVerseBeside, useDockDoorOpens, useDockHold, useSplitHistory, useSplitLink, useSplitOpen, useSplitText, useSplitTimeline } from './reader/split/splitSettings';
 import { useHandAtOnce } from './settings/hand';
 import { DockDoor } from './reader/split/DockDoor';
@@ -345,8 +345,8 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const apart = dockBook !== BOOK || dockChapter !== CHAPTER;
   const textDocked = useDockedText(splitOn ? dockText : null, dockBook, dockChapter);
   const timeline = useTimelineDock(`${BOOK}/${CHAPTER}`, bookOf(BOOK)?.name ?? BOOK);
-  const split = useSplit({ body: dockTimeline ? TIMELINE.STRIP_MIN : docked ? MAP_CREDIT_ROW : undefined, across: historyFace !== null ? HISTORY_ROW_MIN : undefined });
-  const { setBox: boxRef, setFoot: footRef } = split;
+  const split = useSplit({ body: dockTimeline ? TIMELINE.STRIP_MIN : docked ? MAP_CREDIT_ROW : undefined, across: historyFace !== null ? HISTORY_ROW_MIN : dockTimeline ? TIMELINE_ROW_MIN : dockText !== null ? TEXT_ROW_MIN : undefined });
+  const { setBox: boxRef, setFoot: footRef, setHandle: handleRef } = split;
   const [dockBody, setDockBody] = useState<HTMLElement | null>(null);
   const [choosing, setChoosing] = useState(false);
   const linkOn = useSplitLink();
@@ -1053,6 +1053,7 @@ function ReaderBody({ open }: { open: OpenChapter }) {
         <Dock
           split={split}
           footRef={footRef}
+          handleRef={handleRef}
           floor={dockFloor}
           bodyRef={setDockBody}
           title={dockTimeline ? timeline.title : dockTitle}

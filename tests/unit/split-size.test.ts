@@ -32,6 +32,12 @@ describe('the bounds', () => {
     expect(boundsOf({ box: BOX, foot: 48 }).min).toBe(HANDLE_ROW + 2 * TEXT_LINE + 48);
   });
 
+  it('keep the body its least under a handle row that has grown to two lines (mw-fi2wq9i.40)', () => {
+    expect(boundsOf({ box: BOX, row: 88 }).min).toBe(88 + 2 * TEXT_LINE);
+    expect(boundsOf({ box: BOX, row: 88, body: 200, foot: 48 }).min).toBe(88 + 200 + 48);
+    expect(boundsOf({ box: 844, axis: 'row', row: 88 })).toEqual(boundsOf({ box: 844, axis: 'row' }));
+  });
+
   it('never put the largest below the smallest, in a box too small for both', () => {
     const bounds = boundsOf({ box: 150 });
     expect(bounds.max).toBeGreaterThanOrEqual(bounds.min);
