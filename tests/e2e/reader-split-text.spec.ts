@@ -1,7 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { ROW_PASSAGE_MIN, TEXT_LINE } from '../../src/reader/split/splitSize';
 import { drag } from '../support/gesture';
 import { shot } from './shot';
+import { handleRow } from './dock-row';
+import { keepSettings } from './keep-settings';
 import { afterRealFrames, keepRealFrames } from '../support/settled';
 import { openUnlocked } from './unlocked';
 import { openVerseView } from './verse-view';
@@ -527,3 +530,50 @@ test('Isaiah 7 in paragraphs with the English docked: the dock has the passage\'
   // the heading is still above verse 17
   await expect(body.locator('[data-dock-heading]', { hasText: 'Judgment to Come' })).toHaveCount(1);
 });
+
+// The handle row of every kind the dock holds (mw-fi2wq9i.40): its name keeps a fingertip's button at the narrowest width side by side, and reads whole upright at the largest text.
+const KINDS: { kind: string; settings: Record<string, string>; title: string; button?: string }[] = [
+  { kind: 'a text', settings: { splitText: 'lxx-english' }, title: 'Septuagint · English', button: 'Link' },
+  { kind: 'the timeline', settings: { splitTimeline: 'on' }, title: 'Timeline', button: 'Whole Bible' },
+  { kind: 'a map', settings: { splitMap: 'gen|14|biblemapper|BattleAtValleyOfSiddim' }, title: 'The Battle at the Valley of Siddim' },
+];
+
+async function dockKind(page: Page, { settings, title, button }: (typeof KINDS)[number], more: Record<string, string> = {}): Promise<void> {
+  await page.route(/^https:\/\/biblemapper\.com\//, (route) => route.fulfill({ contentType: 'image/svg+xml', body: PICTURE }));
+  await openUnlocked(page);
+  await page.goto('/#/?b=gen&c=14');
+  await expect(page.locator('[data-verse="15"]')).toBeAttached();
+  await keepSettings(page, { readerSplit: 'on', ...settings, ...more });
+  await expect(page.locator('[data-dock-handle] [data-dock-title]')).toHaveText(title);
+  if (button) await expect(page.locator('[data-dock-handle]').getByRole('button', { name: button, exact: true })).toBeVisible();
+}
+
+for (const kind of KINDS) {
+  test(`sideways at the narrowest the name of ${kind.kind} is a fingertip's button and no control of the row is over another`, async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await dockKind(page, kind);
+    await expect(dock(page)).toHaveAttribute('data-axis', 'row');
+    const pill = page.getByRole('separator', { name: 'Split size' });
+    await pill.press('Home');
+    const least = Number(await pill.getAttribute('aria-valuemin'));
+    await expect.poll(async () => Math.round((await dock(page).boundingBox())!.width)).toBe(least);
+    const row = await handleRow(page);
+    expect(row.faults, JSON.stringify(row)).toEqual([]);
+    expect(row.name.width, JSON.stringify(row)).toBeGreaterThanOrEqual(44);
+    expect(row.name.height).toBeGreaterThanOrEqual(44);
+    expect((await page.locator('[data-reader]').boundingBox())!.width).toBeGreaterThanOrEqual(ROW_PASSAGE_MIN - 0.5);
+  });
+
+  test(`upright at 160% text on a 360 px phone the name of ${kind.kind} reads whole and no control of the row is over another`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 });
+    await dockKind(page, kind, { textSize: '160' });
+    await expect(dock(page)).toHaveAttribute('data-axis', 'column');
+    const row = await handleRow(page);
+    expect(row.faults, JSON.stringify(row)).toEqual([]);
+    expect(row.cut, JSON.stringify(row)).toBe(false);
+    // at its smallest the dock still keeps the body its two lines (less the dock's 1 px border) under a row that has grown
+    await page.getByRole('separator', { name: 'Split size' }).press('Home');
+    await expect.poll(async () => (await page.locator('[data-dock-body]').boundingBox())!.height).toBeGreaterThanOrEqual(2 * TEXT_LINE - 1.5);
+    await shot(page, `reader-split-row-${kind.kind.split(' ')[1]}-160`);
+  });
+}

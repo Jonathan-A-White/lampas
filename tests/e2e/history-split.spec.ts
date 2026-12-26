@@ -6,6 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { EXCLUDED_RULES } from '../support/axe-excluded';
 import { DAY, go, made, MIN } from '../support/history-samples';
 import { expectApartFromDoor } from './door-clear';
+import { handleRow } from './dock-row';
 import { openWith, put } from './history-store';
 import { asInstalledApp } from './installed';
 import { shot } from './shot';
@@ -30,9 +31,9 @@ const title = (page: Page, name: string) => page.getByRole('heading', { level: 1
 const axe = async (page: Page) => (await new AxeBuilder({ page }).include('[data-dock]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).disableRules([...EXCLUDED_RULES]).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].target.join(' ')} ${v.nodes[0].failureSummary}`);
 
 /** Opens John 1 over a history, and docks History by the Split button at the foot. */
-async function dockHistory(page: Page): Promise<void> {
+async function dockHistory(page: Page, more: object[] = []): Promise<void> {
   await openWith(page, '#/history', ...seeded(Date.now()));
-  await put(page, 'settings', [{ key: 'immersiveHint', value: 'off' }]);
+  await put(page, 'settings', [{ key: 'immersiveHint', value: 'off' }, ...more]);
   await page.goto('/#/?b=jhn&c=1');
   await page.reload();
   await expect(title(page, 'John 1')).toBeVisible();
@@ -174,3 +175,13 @@ for (const [name, viewport] of [['sideways', { width: 844, height: 390 }], ['wid
     expect(await faults(page)).toEqual([]);
   });
 }
+
+test('upright at 160% text on a 360 px phone the name History reads whole and no control of the row is over another', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await dockHistory(page, [{ key: 'textSize', value: '160' }]);
+  await expect(shelfButton(page)).toBeVisible();
+  const row = await handleRow(page);
+  expect(row.faults, JSON.stringify(row)).toEqual([]);
+  expect(row.cut, JSON.stringify(row)).toBe(false);
+  await shot(page, 'history-split-row-160');
+});

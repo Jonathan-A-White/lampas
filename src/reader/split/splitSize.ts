@@ -19,6 +19,9 @@ export const ROW_DOCK_MIN = 240;
 export const ROW_PASSAGE_MIN = 280;
 /** History's dock is wider at its least (mw-fi2wq9i.10): its handle row holds the name, the pill, Shelf and Close, and the name stays a fingertip's button. */
 export const HISTORY_ROW_MIN = 312;
+/** The same for a text's dock (the name, the pill, Link and Close) and for the timeline's (Whole Bible for Link), mw-fi2wq9i.40. A map's row has no third button, so ROW_DOCK_MIN is enough for it. */
+export const TEXT_ROW_MIN = 272;
+export const TIMELINE_ROW_MIN = 332;
 /** The fraction of the box the dock opens at the first time: Half. */
 export const FIRST_FRACTION = 0.5;
 /** An arrow key or the Larger split / Smaller split button moves the divider by this much of the box. */
@@ -34,12 +37,12 @@ export type Axis = 'column' | 'row';
 
 /**
  * The smallest and largest size, in px along the box's axis. `box` is the box's length, `body` the least the dock's body needs (default two text lines; a map passes its credit row's),
- * `foot` the room the phone's bar keeps clear at the dock's foot. Side by side (`axis` 'row') the box is a width: the dock keeps ROW_DOCK_MIN and the passage ROW_PASSAGE_MIN. In a box too small
+ * `foot` the room the phone's bar keeps clear at the dock's foot, `row` the handle row's height as it is drawn (44, more when its buttons stand on a line of their own). Side by side (`axis` 'row') the box is a width: the dock keeps ROW_DOCK_MIN and the passage ROW_PASSAGE_MIN. In a box too small
  * for both ends the largest gives way to the smallest. `across` is the dock's least width side by side.
  */
-export function boundsOf({ box, body = 0, foot = 0, axis = 'column', across = ROW_DOCK_MIN }: { box: number; body?: number; foot?: number; axis?: Axis; across?: number }): Bounds {
+export function boundsOf({ box, body = 0, foot = 0, row = HANDLE_ROW, axis = 'column', across = ROW_DOCK_MIN }: { box: number; body?: number; foot?: number; row?: number; axis?: Axis; across?: number }): Bounds {
   if (axis === 'row') return { min: across, max: Math.max(across, box - ROW_PASSAGE_MIN) };
-  const min = HANDLE_ROW + Math.max(DOCK_LINES * TEXT_LINE, body) + foot;
+  const min = row + Math.max(DOCK_LINES * TEXT_LINE, body) + foot;
   return { min, max: Math.max(min, box - PASSAGE_LINES * TEXT_LINE) };
 }
 
