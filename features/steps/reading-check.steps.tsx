@@ -91,7 +91,7 @@ interface Options {
   denied?: boolean;
   down?: boolean;
   weave?: 'off' | 'solid';
-  /** the grist's POST: taken only after the door gave up on it ('late'), or taken while no reply reaches the phone until `dead` is cleared ('dead') */
+  /** the grist's POST: the first one is held until the scenario lets it go, after the door gave up on it ('late'), or taken while no reply reaches the phone until `dead` is cleared ('dead') */
   send?: 'late' | 'dead';
 }
 
@@ -100,7 +100,10 @@ const TIMINGS = { ...tutorTimings };
 /** a 'dead' link: the backend takes every send, and its reply never comes back while this is true */
 let dead = false;
 const DOOR_MS = 2000;
-const LATE_MS = 3000;
+/** the 'late' scenario's door: its sign-in calls run under it too, and one given up on fails the whole send, so a slow host is given more room than the 'dead' one */
+const LATE_DOOR_MS = 5000;
+/** a 'late' link: the first send is held (the door's abort of it is how it is seen to give up) until the scenario lets it land */
+let late: { gaveUp: Promise<void>; land: () => void } | undefined;
 /** Every send the fake Postern took, so a step can wait for the late one to land instead of for a time. */
 const sendsMade = new Set<Promise<unknown>>();
 const trackSend = (send: Promise<Response>): Promise<Response> => {
@@ -127,13 +130,24 @@ async function open({ reply = 'reading', view = 'english', denied = false, down 
   dead = send === 'dead';
   watching?.disconnect();
   alerts = [];
-  if (send) {
-    // the door gives up on a call after DOOR_MS here (30 s on the phone; room for a loaded host's sign-in), and the wait after CONTACT_MS with no call succeeding (90 s)
+  late = undefined;
+  // the door gives up on a call after DOOR_MS here (30 s on the phone; room for a loaded host's sign-in), and the wait after CONTACT_MS with no call succeeding (90 s)
+  if (send === 'dead') {
     tutorTimings.doorTimeoutMs = DOOR_MS;
     tutorTimings.contactLostMs = CONTACT_MS;
   }
-  // the send is taken a second after the door gave up on it, as the Tester's stalled link did 35 s after a 30 s door
-  if (send === 'late') fake.slowSendMs = LATE_MS;
+  // 'late' keeps the phone's own 90 s before contact counts as lost: that scenario is not about losing it, and a slow host outruns a short window
+  if (send === 'late') tutorTimings.doorTimeoutMs = LATE_DOOR_MS;
+  // the first send is taken only after the door gave up on it, as the Tester's stalled link did 35 s after a 30 s door: the scenario lets it land, not a clock
+  let holdNext = send === 'late';
+  const heldSend = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    holdNext = false;
+    let land = (): void => undefined;
+    const landed = new Promise<void>((resolve) => (land = resolve));
+    const gaveUp = new Promise<void>((resolve) => init?.signal?.addEventListener('abort', () => resolve(), { once: true }));
+    late = { gaveUp, land };
+    return landed.then(() => fake.fetch(input, init));
+  };
   if (reply !== 'held') fake.autoReply = { status: 'answered', answer: reply === 'reading' ? READING_ANSWER : reply === 'second-who' ? SECOND_WHO_ANSWER : reply === 'escaped' ? ESCAPED_ANSWER : reply === 'tip-respelling' ? LEVITES_ANSWER : reply === 'tip-not-first' ? NOT_FIRST_ANSWER : reply === 'incomplete' ? INCOMPLETE_ANSWER : reply === 'partial' ? PARTIAL_ANSWER : reply === 'partial-together' ? PARTIAL_TOGETHER_ANSWER : WELL_READ_ANSWER };
   fake.greekReply = { status: 'answered', answer: GREEK_READING_ANSWER };
   fake.down = down;
@@ -147,7 +161,7 @@ async function open({ reply = 'reading', view = 'english', denied = false, down 
       : dead && sending(input, init)
         ? fake.fetch(input, init).then(() => new Promise<Response>(() => undefined))
         : sending(input, init)
-          ? trackSend(fake.fetch(input, init))
+          ? trackSend(holdNext ? heldSend(input, init) : fake.fetch(input, init))
           : fake.fetch(input, init),
   );
   await db.open();
@@ -166,7 +180,7 @@ async function selectVerse28(): Promise<void> {
   if (number.getAttribute('aria-pressed') !== 'true') await user.click(number);
   const view = await screen.findByRole('region', { name: 'Verse view' });
   await user.click(await findButton('Read it aloud', view));
-  await screen.findByRole('region', { name: 'Reading check' });
+  await waitFor(() => panel());
 }
 
 /**
@@ -183,7 +197,15 @@ async function backToReaderAndSwitchTo(name: 'Greek' | 'English'): Promise<void>
   await waitFor(() => expect(choice()).toHaveAttribute('aria-pressed', 'true'));
 }
 
-const panel = () => screen.getByRole('region', { name: 'Reading check' });
+/**
+ * The reading check's box, found by its label: nearly every wait here looks inside it, and a role query on `screen` computes the style of the page behind it
+ * on each look (~1 s a look with style reads at 50 ms), so the wait was what starved the app's own timers and the answer (mw-fi2wq9i.44).
+ */
+const panel = (): HTMLElement => {
+  const found = document.querySelector<HTMLElement>('section[aria-label="Reading check"]');
+  if (!found) throw new Error('no region named Reading check');
+  return found;
+};
 /** A marked word of the result or the walk: the verse above them (the sheet's own text) has tappable words of the same names. */
 const markedWord = async (name: string) =>
   (await within(panel()).findAllByRole('button', { name, exact: true })).filter((b) => !b.closest('[data-sheet-verse]'))[0];
@@ -649,11 +671,19 @@ describeFeature(feature, ({ Scenario }) => {
       watchAlerts();
       await holdAndLetGo(readButton(), 2000);
     });
-    Then(verseMarked, verseMarkedSteps);
+    Then(verseMarked, async () => {
+      // the door's own time is waited out before the answer's wait begins, so it is not taken out of it
+      await waitFor(() => expect(late).toBeDefined());
+      await late?.gaveUp;
+      await verseMarkedSteps();
+    });
     And('the late send has landed and the mill received the reading once', async () => {
       // the phone sent the same bytes again after the door gave up; the first send, landing late, is the same record
-      await waitFor(() => expect(fake.calls.filter((c) => c === 'POST /api/messages').length).toBeGreaterThanOrEqual(2));
+      // the held send has not reached the fake yet, so this one is the phone's second
+      await waitFor(() => expect(fake.calls).toContain('POST /api/messages'));
+      late?.land();
       await Promise.allSettled([...sendsMade]);
+      expect(fake.calls.filter((c) => c === 'POST /api/messages').length).toBeGreaterThanOrEqual(2);
       await millOnce();
     });
     And('the reading check never said {string}', (_, text: string) => {

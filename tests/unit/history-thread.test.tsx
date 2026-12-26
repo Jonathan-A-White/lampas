@@ -152,15 +152,19 @@ describe('threadLayout: room', () => {
     expectClear(t, 360);
   });
 
-  it('lays out 1,000 stops in under 200 ms', () => {
-    const month = aMonth(1000);
-    expect(month.stops.size).toBe(1000);
-    lay(month);
-    const began = performance.now();
-    const t = lay(month, { section: (at) => new Date(at).toDateString() });
-    const took = performance.now() - began;
-    expect(t.rows.length).toBeGreaterThanOrEqual(1000);
-    expect(took).toBeLessThan(200);
+  it('lays out 1,000 stops with work that grows with the stops and not with their square: counted reads of what it was given, no time', () => {
+    const readsToLay = (count: number): number => {
+      let reads = 0;
+      const watched = <T extends object>(o: T): T => new Proxy(o, { get: (target, key) => ((reads += 1), Reflect.get(target, key) as unknown) });
+      const month = aMonth(count);
+      const stops = [...month.stops.values()].map((stop) => watched({ ...stop, visits: stop.visits.map((visit) => watched(visit)) }));
+      expect(stops).toHaveLength(count);
+      const t = layoutThread(stops, { width: 360, here: month.here, words, section: (at) => new Date(at).toDateString() });
+      expect(t.rows.length).toBeGreaterThanOrEqual(count);
+      return reads;
+    };
+    // four times the stops: a layout that goes once over them reads about four times as much, one that scans the others for each about sixteen
+    expect(readsToLay(1000) / readsToLay(250)).toBeLessThan(6);
   });
 });
 

@@ -246,6 +246,14 @@ describeFeature(feature, ({ Scenario }) => {
   const OPENS = 'he opens the idea sheet of {string} from the Goal screen';
   const SLIDES = 'he slides to {string}';
   const slides = async (_: unknown, label: string) => slideTo(label);
+  /**
+   * A slide up over a foundation that is not solid. The sheet knows the foundation only once its read of the levels has landed, which is after the slider is
+   * already enabled: a slide before that sets the level and asks nothing, so wait for the line the sheet draws from that read (mw-fi2wq9i.44).
+   */
+  const slidesOverAFoundation = async (_: unknown, label: string) => {
+    await within(ideaSheet()).findByTestId('idea-builds-on');
+    slideTo(label);
+  };
   const restsOn = async (_: unknown, label: string) => {
     await waitFor(() => expect(slider()).toHaveAttribute('aria-valuetext', label));
   };
@@ -553,7 +561,7 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('Sliding up with a foundation that is not solid asks whether to go there first, and Stay here goes on', ({ Given, And, When, Then }) => {
     Given(...givens.frontierNone);
     And(OPENS, opensIdea);
-    When(SLIDES, slides);
+    When(SLIDES, slidesOverAFoundation);
     Then('he is asked {string}', async (_, question: string) => {
       expect(await screen.findByText(question)).toBeInTheDocument();
     });
@@ -568,7 +576,7 @@ describeFeature(feature, ({ Scenario }) => {
   Scenario('Go there opens the foundation and leaves the level as it was', ({ Given, And, When, Then }) => {
     Given(...givens.frontierNone);
     And(OPENS, opensIdea);
-    When(SLIDES, slides);
+    When(SLIDES, slidesOverAFoundation);
     And(TAPS, taps);
     Then(SECOND, second);
     And(GONE, gone);
