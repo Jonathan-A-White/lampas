@@ -47,3 +47,25 @@ describe('the empty-`resources` rule leads the links section (mw-5r3p30.770)', (
     expect(lead).toMatch(/a verse you name in `answer` is not a reason for a `verse` link/);
   });
 });
+
+// mw-fi2wq9i.61: works-commentary-at-the-passage missed 1 of 3 with no link at all: its `resources` is empty, and the rule above excepted every link that needs none but `work`.
+describe('the empty-`resources` rule excepts every link kind that needs no resource (mw-fi2wq9i.61)', () => {
+  const lead = section('## Links to his study resources').split('- `kind` `word`')[0];
+  const excepted = /With `resources` empty or missing, leave `links` out, except ([^:]*):/.exec(lead)?.[1] ?? '';
+
+  it.each(['setting', 'map', 'sermon', 'find-sermon', 'work', 'paradigm', 'copy', 'share'])('excepts a %s link', (kind) => {
+    expect(excepted).toMatch(new RegExp(`(^|[ ,])${kind}([ ,]|$)`));
+  });
+
+  it('names no exception for a word or a verse link, which only a resource can open', () => {
+    expect(excepted).not.toMatch(/\b(word|verse)\b/);
+  });
+});
+
+// mw-fi2wq9i.61: hebrew-learner-level missed 2 of 3: asked about the article he is learning, the tutor said what it means and never named it.
+describe('an idea he is learning is named (mw-fi2wq9i.61)', () => {
+  it('says to name it, for the Greek ladder and the Hebrew one', () => {
+    const level = section('## Teaching at his level');
+    expect(level).toMatch(/Asked about an idea he is learning \(`frontier`, or `learning:` after `ladder:` in `learner`\), name it/);
+  });
+});
