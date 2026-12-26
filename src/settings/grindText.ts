@@ -128,6 +128,9 @@ const bytesOf = (text: string): number => new TextEncoder().encode(text).length;
 /** A sentence that says only when a row is drawn ('It shows only while the Weave is not Off.'): the tutor can set a row whether or not it is drawn, and the Settings screen's own `settings` say what is there, so the instructions leave it out (mw-qtu3zvz.3, to keep their room). */
 const WHEN_SHOWN = /\s*(?:It shows|Shown)(?: only)? while [^.]*\./g;
 
+/** A sentence of a help that is for the reader alone, about what is on his screen (mw-fi2wq9i.56): the instructions leave it out, so the help is measured, and said, without it. */
+const READER_ONLY = /\s*What it has already said in your talks stays in them\./;
+
 const LANGUAGES = /\b(?:English|Greek|Hebrew)\b/g;
 
 /** A key of a Midday or Evening devotional slot (`slot.midday.on`): the instructions say the two slots' keys in one line, each key still in the answer schema's key lists. */
@@ -145,7 +148,7 @@ const sameFamily = (a: string, b: string): boolean => a.includes('.') && a.split
 export function settingsBlock(): string {
   const lines: { keys: string[]; labels: string[]; body: string; same: string; byLanguage?: true }[] = [];
   for (const s of SETTINGS) {
-    const plain = s.help ? helpPlain(s.help) : s.hint;
+    const plain = s.help ? helpPlain(s.help).replace(READER_ONLY, '') : s.hint;
     const help = (s.hint && (HINT_ONLY.includes(s.key) || (!HELP_KEPT.includes(s.key) && bytesOf(plain) > HELP_MAX_BYTES)) ? s.hint : plain).replace(WHEN_SHOWN, '').replace(PHONE_STEPS, '');
     // a hint, unlike a help, has no closing full stop: the line ends its sentence before its Value (mw-82lb97i.21)
     const body = `${help.replace(/([^.?!])$/, '$1.')}${isOnOff(s) ? '' : ` Value: ${valueText(s, help)}.`}`;

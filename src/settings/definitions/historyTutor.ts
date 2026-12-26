@@ -21,5 +21,5 @@ export const historyTutorSetting = defineSetting<HistoryTutor>({
   sectionTitle: 'History',
   label: 'Tutor may see History',
   hint: 'When you ask, it can look up where you read, when and how long.',
-  help: 'On: when you ask, the tutor can look up places in History: each place, its heading, when you were there and how long. Off: it is told only that your history is off.',
+  help: 'On: when you ask, the tutor can look up places in History: each place, its heading, when you were there and how long. Off: it is told only that your history is off. What it has already said in your talks stays in them.',
 });
