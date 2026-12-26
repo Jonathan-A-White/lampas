@@ -36,6 +36,8 @@ import '../../tests/support/grinds-in-graph';
 import { openTutor } from './open-tutor';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { closeDatabase } from './close-database';
+import { getButton, queryButton } from '../../tests/support/find-button';
+import { allDialogs, findDialog, getDialog, queryDialog } from '../../tests/support/find-dialog';
 
 let unregisterTestish: (() => void) | undefined;
 
@@ -119,38 +121,44 @@ const verseEl = (n: number): HTMLElement => {
   if (!el) throw new Error(`no verse ${n} on screen`);
   return el;
 };
-const wordSheet = () => screen.getByRole('dialog', { name: 'Word' });
-const grammarSheet = () => screen.getByRole('dialog', { name: 'Grammar' });
-const ideaSheet = () => screen.getByRole('dialog', { name: 'Idea' });
+const wordSheet = () => getDialog('Word');
+const grammarSheet = () => getDialog('Grammar');
+const ideaSheet = () => getDialog('Idea');
 const exampleOf = (form: string): HTMLElement => {
   const found = within(ideaSheet()).getAllByTestId('idea-example').find((e) => e.getAttribute('data-form') === form);
   if (!found) throw new Error(`no example ${form} on the idea sheet`);
   return found;
 };
-const talkSheet = () => screen.getByRole('dialog', { name: /^Talk about / });
+const talkSheet = () => getDialog(/^Talk about /);
 const examples = () => within(ideaSheet()).getAllByTestId('idea-example');
 
 async function openLetterSheet(_: unknown, name: string): Promise<void> {
   await opensIdeaFromGoal('alphabet');
   const tile = within(ideaSheet()).getAllByTestId('teach-tile').find((t) => t.getAttribute('data-name') === name);
   if (!tile) throw new Error(`no tile ${name} on the alphabet sheet`);
-  await user.click(within(tile).getByRole('button', { name: `About ${name}` }));
-  await waitFor(() => expect(screen.getAllByRole('dialog', { name: 'Idea' })).toHaveLength(2));
+  await user.click(getButton(`About ${name}`, tile));
+  await waitFor(() => expect(allDialogs('Idea')).toHaveLength(2));
 }
-const letterSheet = (): HTMLElement => screen.getAllByRole('dialog', { name: 'Idea' })[1];
+const letterSheet = (): HTMLElement => {
+  const [, second] = allDialogs('Idea');
+  if (!second) throw new Error('no letter sheet is open');
+  return second;
+};
 
 async function tapsWordAndTerm(text: string, verse: number, term: string): Promise<void> {
-  await user.click(within(verseEl(verse)).getByRole('button', { name: text }));
-  await screen.findByRole('dialog', { name: 'Word' });
-  await user.click(within(wordSheet()).getByRole('button', { name: term, exact: true }));
-  await screen.findByRole('dialog', { name: 'Grammar' });
+  await user.click(getButton(text, verseEl(verse)));
+  await findDialog('Word');
+  await user.click(getButton(term, wordSheet()));
+  await findDialog('Grammar');
 }
 async function opensIdeaSheet(text: string, verse: number, term: string): Promise<void> {
   await tapsWordAndTerm(text, verse, term);
-  await user.click(within(grammarSheet()).getByRole('button', { name: 'Learn this idea' }));
-  await screen.findByRole('dialog', { name: 'Idea' });
+  await user.click(getButton('Learn this idea', grammarSheet()));
+  await findDialog('Idea');
   await waitFor(() => expect(within(ideaSheet()).queryByTestId('idea-loading')).toBeNull());
 }
+/** Every button of one box, read from its markup: a role query works out each name and reads the styles under it. */
+const buttonsIn = (box: Element): HTMLElement[] => [...box.querySelectorAll<HTMLElement>('button, [role="button"]')];
 /** The filled cells of the card's table, in reading order. */
 const cells = (): string[] =>
   Array.from(within(ideaSheet()).getByTestId('idea-table').querySelectorAll<HTMLElement>('[data-cell]'))
@@ -166,8 +174,8 @@ const review = async (id: string) => {
 async function opensIdeaFromGoal(id: string): Promise<void> {
   window.location.hash = '#/goal';
   await user.click(await screen.findByTestId('ideas-bar'));
-  await user.click(within(await screen.findByTestId('ideas-list')).getByRole('button', { name: ideaOf(id).title }));
-  await screen.findByRole('dialog', { name: 'Idea' });
+  await user.click(getButton(ideaOf(id).title, await screen.findByTestId('ideas-list')));
+  await findDialog('Idea');
   await waitFor(() => expect(within(ideaSheet()).queryByTestId('idea-loading')).toBeNull());
 }
 
@@ -197,7 +205,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       for (const example of examples()) {
         const form = example.getAttribute('data-form');
         const row = example.closest('li') as HTMLElement;
-        expect(within(row).getByRole('button', { name: `Hear ${form}` })).toBeInTheDocument();
+        expect(getButton(`Hear ${form}`, row)).toBeInTheDocument();
       }
     });
     And('the table of the genitive has the endings {string} and {string} in its cells', (_, a: string, b: string) => {
@@ -242,8 +250,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       await user.click(examples().find((e) => e.getAttribute('data-form') === form) as HTMLElement);
     });
     Then('the word sheet is of {string} and its Parsing names a genitive', async (_, form: string) => {
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Idea' })).toBeNull());
-      expect(screen.queryByRole('dialog', { name: 'Grammar' })).toBeNull();
+      await waitFor(() => expect(queryDialog('Idea')).toBeNull());
+      expect(queryDialog('Grammar')).toBeNull();
       expect(within(wordSheet()).getByTestId('sheet-word')).toHaveTextContent(form);
       expect(within(wordSheet()).getByTestId('sheet-parse')).toHaveTextContent('genitive');
     });
@@ -279,7 +287,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given(GIVEN_GOAL, opensWithGoal);
     And(GIVEN_OPEN, opensTheIdea);
     When('he taps Mark known without a drill on the idea sheet', async () => {
-      await user.click(within(ideaSheet()).getByRole('button', { name: 'Mark known without a drill' }));
+      await user.click(getButton('Mark known without a drill', ideaSheet()));
     });
     Then('the idea {string} is solid, set by the sheet, and its review is due in 30 days at the 30-day step', async (_, id: string) => {
       await waitFor(async () => expect(await db.grammarLevels.get(id)).toBeDefined());
@@ -301,13 +309,13 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given(GIVEN_GOAL, opensWithGoal);
     And('he taps {string} in verse {int} and the term {string} on the word sheet', (_, text: string, verse: number, term: string) => tapsWordAndTerm(text, verse, term));
     Then('the Grammar sheet has a button Learn this idea', () => {
-      expect(within(grammarSheet()).getByRole('button', { name: 'Learn this idea' })).toBeInTheDocument();
+      expect(getButton('Learn this idea', grammarSheet())).toBeInTheDocument();
     });
     When('he taps Learn this idea', async () => {
-      await user.click(within(grammarSheet()).getByRole('button', { name: 'Learn this idea' }));
+      await user.click(getButton('Learn this idea', grammarSheet()));
     });
     Then('the idea sheet opens over the Grammar sheet and the word sheet', async () => {
-      await screen.findByRole('dialog', { name: 'Idea' });
+      await findDialog('Idea');
       expect(within(ideaSheet()).getByRole('heading', { name: 'The genitive case' })).toBeInTheDocument();
       expect(grammarSheet()).toBeInTheDocument();
       expect(wordSheet()).toBeInTheDocument();
@@ -317,14 +325,14 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   Scenario("Learn this idea on the Grammar sheet of preposition opens the tapped preposition's own idea", ({ Given, And, When, Then }) => {
     Given('Lampas is opened on 1 John 1 in Greek with no goal, no idea level and a fake Postern', async () => {
       await open(undefined, undefined, false, undefined, '#/?b=1jn&c=1&view=greek&v=1');
-      await waitFor(() => expect(within(verseEl(1)).getByRole('button', { name: 'περὶ' })).toBeInTheDocument());
+      await waitFor(() => expect(getButton('περὶ', verseEl(1))).toBeInTheDocument());
     });
     And('he taps {string} in verse {int} and the term {string} on the word sheet', (_, text: string, verse: number, term: string) => tapsWordAndTerm(text, verse, term));
     When('he taps Learn this idea', async () => {
-      await user.click(within(grammarSheet()).getByRole('button', { name: 'Learn this idea' }));
+      await user.click(getButton('Learn this idea', grammarSheet()));
     });
     Then('the idea sheet is headed {string}', async (_, title: string) => {
-      await screen.findByRole('dialog', { name: 'Idea' });
+      await findDialog('Idea');
       expect(await within(ideaSheet()).findByRole('heading', { name: title })).toBeInTheDocument();
     });
     And('the idea sheet says {string}', (_, text: string) => {
@@ -339,9 +347,9 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       await openTutor();
     });
     Then('the idea, Grammar and word sheets are gone and the sheet is titled {string}', async (_, title: string) => {
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Word' })).toBeNull());
-      expect(screen.queryByRole('dialog', { name: 'Grammar' })).toBeNull();
-      expect(screen.queryByRole('dialog', { name: 'Idea' })).toBeNull();
+      await waitFor(() => expect(queryDialog('Word')).toBeNull());
+      expect(queryDialog('Grammar')).toBeNull();
+      expect(queryDialog('Idea')).toBeNull();
       expect(talkSheet()).toHaveAccessibleName(title);
     });
     And('the grist carries the focus term {string} and kind grammar-term', async (_, term: string) => {
@@ -351,7 +359,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   });
 
   Scenario('Ask the tutor on a lesson opened from the Goal screen talks about that lesson', ({ Given, When, Then, And }) => {
-    const lessonSheet = () => screen.getByRole('dialog', { name: 'Ask the tutor: Lesson' });
+    const lessonSheet = () => getDialog('Ask the tutor: Lesson');
     const screenOf = () => fake.received[0].input.screen as { name: string; facts: { label: string; value: string }[] };
     const factOf = (label: string): string => {
       const fact = screenOf().facts.find((f) => f.label === label);
@@ -364,12 +372,12 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       await openTutor();
     });
     Then('the Talk sheet is titled {string} and the idea sheet is still under it', async (_, title: string) => {
-      expect(await screen.findByRole('dialog', { name: title })).toBeInTheDocument();
+      expect(await findDialog(title)).toBeInTheDocument();
       expect(ideaSheet()).toBeInTheDocument();
     });
     When('he sends {string} in the Talk sheet', async (_, question: string) => {
       await user.type(await within(lessonSheet()).findByRole('textbox', { name: 'Your message' }), question);
-      await user.click(within(lessonSheet()).getByRole('button', { name: 'Send' }));
+      await user.click(getButton('Send', lessonSheet()));
       await waitFor(() => expect(fake.received).toHaveLength(1));
     });
     Then('the grist is for the screen {string} and has no verse text', (_, name: string) => {
@@ -393,8 +401,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       expect(validate(JSON.parse(JSON.stringify(fake.received[0].input)), schema)).toEqual([]);
     });
     When('he closes the Talk sheet', async () => {
-      await user.click(within(lessonSheet()).getByRole('button', { name: 'Done' }));
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Ask the tutor: Lesson' })).toBeNull());
+      await user.click(getButton('Done', lessonSheet()));
+      await waitFor(() => expect(queryDialog('Ask the tutor: Lesson')).toBeNull());
     });
     Then('the idea sheet {string} is open again', (_, title: string) => {
       expect(within(ideaSheet()).getByRole('heading', { name: title })).toBeInTheDocument();
@@ -406,7 +414,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     When('he opens the Goal screen and taps Learn next', async () => {
       window.location.hash = '#/goal';
       await user.click(await screen.findByTestId('learn-next'));
-      await screen.findByRole('dialog', { name: 'Idea' });
+      await findDialog('Idea');
       await waitFor(() => expect(within(ideaSheet()).queryByTestId('idea-loading')).toBeNull());
     });
     Then('the idea sheet is titled {string} and says what that idea is', (_, title: string) => {
@@ -429,8 +437,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     When('he opens the idea sheet of {string} from the Goal screen', async (_, id: string) => {
       window.location.hash = '#/goal';
       await user.click(await screen.findByTestId('ideas-bar'));
-      await user.click(within(await screen.findByTestId('ideas-list')).getByRole('button', { name: ideaOf(id).title }));
-      await screen.findByRole('dialog', { name: 'Idea' });
+      await user.click(getButton(ideaOf(id).title, await screen.findByTestId('ideas-list')));
+      await findDialog('Idea');
       await waitFor(() => expect(within(ideaSheet()).queryByTestId('idea-loading')).toBeNull());
     });
     Then('the idea sheet shows the example {string} with {string} marked', (_, form: string, pair: string) => {
@@ -451,8 +459,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     When('he opens the idea sheet of {string} from the Goal screen', async (_, id: string) => {
       window.location.hash = '#/goal';
       await user.click(await screen.findByTestId('ideas-bar'));
-      await user.click(within(await screen.findByTestId('ideas-list')).getByRole('button', { name: ideaOf(id).title }));
-      await screen.findByRole('dialog', { name: 'Idea' });
+      await user.click(getButton(ideaOf(id).title, await screen.findByTestId('ideas-list')));
+      await findDialog('Idea');
       await waitFor(() => expect(within(ideaSheet()).queryByTestId('idea-loading')).toBeNull());
     });
     Then('the idea sheet shows the example {string} with {string} marked', (_, form: string, mark: string) => {
@@ -473,8 +481,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     When('he opens the idea sheet of {string} from the Goal screen', async (_, id: string) => {
       window.location.hash = '#/goal';
       await user.click(await screen.findByTestId('ideas-bar'));
-      await user.click(within(await screen.findByTestId('ideas-list')).getByRole('button', { name: ideaOf(id).title }));
-      await screen.findByRole('dialog', { name: 'Idea' });
+      await user.click(getButton(ideaOf(id).title, await screen.findByTestId('ideas-list')));
+      await findDialog('Idea');
       await waitFor(() => expect(within(ideaSheet()).queryByTestId('idea-loading')).toBeNull());
     });
     Then('the idea sheet text says {string}, {string} and {string}', (_, a: string, b: string, c: string) => {
@@ -518,7 +526,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given('Lampas is opened on Romans 8 with the goal "1 John 1:1", no idea level, a fake Postern and the pronunciation "testish" chosen', () => open('1 John 1:1', TESTISH.id));
     When('the idea sheet of "<idea>" is opened', async () => {
       render(<IdeaSheet idea={ideaOf(String(row.idea))} onClose={() => undefined} onWord={() => undefined} />);
-      await screen.findByRole('dialog', { name: 'Idea' });
+      await findDialog('Idea');
       await waitFor(() => expect(within(ideaSheet()).queryByTestId('idea-loading')).toBeNull());
     });
     Then('the idea sheet text says "<lesson>"', async () => {
@@ -561,7 +569,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       expect(grid.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
     When('he taps the tile {string}', async (_, name: string) => {
-      await user.click(within(tileOf(name)).getByRole('button', { name: `Hear ${name}` }));
+      await user.click(getButton(`Hear ${name}`, tileOf(name)));
     });
     Then('the Greek voice is asked to say {string}', async (_, text: string) => {
       // a letter tile names its letter; a word goes as a word said alone, in monotonic marks with '!' (mw-5r3p30.357)
@@ -586,11 +594,11 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       const found = tiles();
       for (const [tile, word] of [[found[0], first], [found[1], second]] as const) {
         expect(tile).toHaveTextContent(word);
-        expect(within(tile).getByRole('button', { name: `Hear ${word}` })).toBeInTheDocument();
+        expect(getButton(`Hear ${word}`, tile)).toBeInTheDocument();
       }
     });
     When('he taps the play button of {string}', async (_, word: string) => {
-      await user.click(within(ideaSheet()).getByRole('button', { name: `Hear ${word}` }));
+      await user.click(getButton(`Hear ${word}`, ideaSheet()));
     });
     Then('the Greek voice is asked to say {string}', async (_, text: string) => {
       // a letter tile names its letter; a word goes as a word said alone, in monotonic marks with '!' (mw-5r3p30.357)
@@ -602,16 +610,16 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given(GREEK_VOICE_OPEN, async (_, goal: string) => open(goal, undefined, true));
     And('he opens the idea sheet of {string} from the Goal screen', opensIdeaOfGoal);
     When('he taps the name of the tile {string}', async (_, name: string) => {
-      await user.click(within(tileOf(name)).getByRole('button', { name: `About ${name}` }));
+      await user.click(getButton(`About ${name}`, tileOf(name)));
     });
     Then('a second idea sheet titled {string} opens over the first and shows one tile, {string}', async (_, title: string, form: string) => {
-      await waitFor(() => expect(screen.getAllByRole('dialog', { name: 'Idea' })).toHaveLength(2));
-      const [, second] = screen.getAllByRole('dialog', { name: 'Idea' });
+      await waitFor(() => expect(allDialogs('Idea')).toHaveLength(2));
+      const [, second] = allDialogs('Idea');
       expect(within(second).getByRole('heading', { name: title })).toBeInTheDocument();
       const own = within(second).getAllByTestId('teach-tile');
       expect(own).toHaveLength(1);
       expect(own[0]).toHaveTextContent(form);
-      expect(within(own[0]).queryByRole('button', { name: /^About / })).toBeNull();
+      expect(queryButton(/^About /, own[0])).toBeNull();
     });
   });
 
@@ -652,7 +660,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       expect(worked).toHaveTextContent(reference);
       expect(within(worked).getAllByRole('listitem').length).toBeGreaterThanOrEqual(2);
       expect(within(worked).getByTestId('worked-respelling')).toHaveTextContent(pronunciationOf('modern').respell(word));
-      expect(within(worked).getByRole('button', { name: `Hear ${word}` })).toBeInTheDocument();
+      expect(getButton(`Hear ${word}`, worked)).toBeInTheDocument();
     });
   });
 
@@ -711,11 +719,11 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       expect(within(letterSheet()).getByTestId('pair-line').textContent?.replace(/\s+/g, ' ').trim()).toBe(line);
     });
     When('he taps the word {string} of that line', async (_, word: string) => {
-      await user.click(within(within(letterSheet()).getByTestId('pair-line')).getByRole('button', { name: word }));
+      await user.click(getButton(word, within(letterSheet()).getByTestId('pair-line')));
     });
     Then('a third idea sheet titled {string} opens over the letter sheet', async (_, title: string) => {
-      await waitFor(() => expect(screen.getAllByRole('dialog', { name: 'Idea' })).toHaveLength(3));
-      expect(within(screen.getAllByRole('dialog', { name: 'Idea' })[2]).getByRole('heading', { name: title })).toBeInTheDocument();
+      await waitFor(() => expect(allDialogs('Idea')).toHaveLength(3));
+      expect(within(allDialogs('Idea')[2]).getByRole('heading', { name: title })).toBeInTheDocument();
     });
   });
 
@@ -769,8 +777,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   const chooseInSettings = async (_: unknown, choice: string, group: string): Promise<void> => {
     window.location.hash = '#/settings?group=listening';
     const box = await screen.findByRole('group', { name: group });
-    await user.click(within(box).getByRole('button', { name: choice, exact: true }));
-    await waitFor(() => expect(within(box).getByRole('button', { name: choice, exact: true })).toHaveAttribute('aria-pressed', 'true'));
+    await user.click(getButton(choice, box));
+    await waitFor(() => expect(getButton(choice, box)).toHaveAttribute('aria-pressed', 'true'));
   };
   const savedAccent = async (_: unknown, id: string): Promise<void> => {
     await waitFor(async () => expect((await db.settings.get('englishAccent'))?.value).toBe(id));
@@ -796,7 +804,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Then('the group {string} in Settings has {string} chosen', async (_, group: string, choice: string) => {
       window.location.hash = '#/settings?group=listening';
       const box = await screen.findByRole('group', { name: group });
-      await waitFor(() => expect(within(box).getByRole('button', { name: choice, exact: true })).toHaveAttribute('aria-pressed', 'true'));
+      await waitFor(() => expect(getButton(choice, box)).toHaveAttribute('aria-pressed', 'true'));
     });
     When('he chooses {string} in the group {string} in Settings', chooseInSettings);
     And('he opens the letter sheet of {string} from the alphabet sheet', openLetterSheet);
@@ -824,25 +832,25 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given(GIVEN_GOAL, opensWithGoal);
     When('he opens the idea sheet of {string} from the Goal screen', opensIdeaOfGoal);
     Then('the idea sheet shows the button {string}', (_, name: string) => {
-      expect(within(ideaSheet()).getByRole('button', { name })).toBeInTheDocument();
+      expect(getButton(name, ideaSheet())).toBeInTheDocument();
     });
-    When('he taps {string} on the idea sheet', async (_, name: string) => user.click(within(ideaSheet()).getByRole('button', { name })));
+    When('he taps {string} on the idea sheet', async (_, name: string) => user.click(getButton(name, ideaSheet())));
     Then('the address is {string} and the table {string} is open to Drill', async (_, hash: string, name: string) => {
       expect(window.location.hash).toBe(hash);
       expect(await screen.findByRole('heading', { name, level: 1 })).toBeInTheDocument();
       // the Learn | Drill switch has Drill pressed (mw-irpgqi.2); the line under the title may say the cells are locked (mw-svw421.23)
-      expect(within(screen.getByRole('group', { name: 'Mode' })).getByRole('button', { name: 'Drill' })).toHaveAttribute('aria-pressed', 'true');
+      expect(getButton('Drill', screen.getByRole('group', { name: 'Mode' }))).toHaveAttribute('aria-pressed', 'true');
     });
     When('he goes Back', async () => {
       window.history.back();
     });
     Then('the idea sheet {string} is on screen over the Goal screen', async (_, title: string) => {
-      const sheet = await screen.findByRole('dialog', { name: 'Idea' });
+      const sheet = await findDialog('Idea');
       expect(within(sheet).getByRole('heading', { name: title })).toBeInTheDocument();
       expect(window.location.hash).toBe('#/goal');
       // Back closes it as it closes any sheet, and leaves him on the Goal screen
       window.history.back();
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Idea' })).toBeNull());
+      await waitFor(() => expect(queryDialog('Idea')).toBeNull());
       expect(window.location.hash).toBe('#/goal');
     });
   });
@@ -850,19 +858,19 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   Scenario('The idea sheet that came back leaves no sheet over the table the second time', ({ Given, When, And, Then }) => {
     Given(GIVEN_GOAL, opensWithGoal);
     When('he opens the idea sheet of {string} from the Goal screen', opensIdeaOfGoal);
-    And('he follows {string} from the idea sheet', async (_, name: string) => user.click(within(ideaSheet()).getByRole('button', { name })));
+    And('he follows {string} from the idea sheet', async (_, name: string) => user.click(getButton(name, ideaSheet())));
     And('he goes Back', async () => {
       window.history.back();
     });
     And('the idea sheet is back over the Goal screen', async () => {
-      expect(await screen.findByRole('dialog', { name: 'Idea' })).toBeInTheDocument();
+      expect(await findDialog('Idea')).toBeInTheDocument();
       expect(window.location.hash).toBe('#/goal');
     });
-    And('the table {string} is tapped again on the sheet', async (_, name: string) => user.click(within(ideaSheet()).getByRole('button', { name })));
+    And('the table {string} is tapped again on the sheet', async (_, name: string) => user.click(getButton(name, ideaSheet())));
     Then('the table {string} is open with no idea sheet over it', async (_, name: string) => {
       expect(await screen.findByRole('heading', { name, level: 1 })).toBeInTheDocument();
       expect(window.location.hash).toBe('#/paradigms?t=future-and-aorist');
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Idea' })).toBeNull());
+      await waitFor(() => expect(queryDialog('Idea')).toBeNull());
     });
   });
 
@@ -870,7 +878,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     // a folded row stays in the page, hidden, so every example is still one tap away
     const drawn = (): HTMLElement[] => shownRows().filter((row) => !row.closest('li')?.hidden);
     const shownRows = (): HTMLElement[] => within(letterSheet()).getAllByTestId('idea-example');
-    const showRest = (): HTMLElement | null => within(letterSheet()).queryByRole('button', { name: /^Show \d+ more$/ });
+    const showRest = (): HTMLElement | null => queryButton(/^Show \d+ more$/, letterSheet());
     Given(GIVEN_GOAL, opensWithGoal);
     When('he opens the letter sheet of {string} from the alphabet sheet', openLetterSheet);
     Then('the letter sheet draws its first {int} examples and a button that shows the rest', async (_, shown: number) => {
@@ -891,12 +899,12 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given(GIVEN_GOAL, opensWithGoal);
     When('he opens the idea sheet of {string} from the Goal screen', opensIdeaOfGoal);
     Then('the idea sheet shows no button that starts {string}', (_, start: string) => {
-      expect(within(ideaSheet()).queryAllByRole('button').filter((b) => b.textContent?.startsWith(start))).toEqual([]);
+      expect(buttonsIn(ideaSheet()).filter((b) => b.textContent?.startsWith(start))).toEqual([]);
     });
   });
 
   // ---- Try it on a verse (mw-emk3xt.4) ----
-  const tryDialog = () => screen.getByRole('dialog', { name: 'Try it' });
+  const tryDialog = () => getDialog('Try it');
   /** The verse and questions the sheet will ask, worked out as it works them out: before the first answer moves a level. */
   let expectedTry: TryIt | null = null;
   let tryIndex = 0;
@@ -930,17 +938,17 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
     And(GIVEN_OPEN, opensTheIdea);
     Then('the idea sheet shows the button {string}', async (_, name: string) => {
-      expect(await within(ideaSheet()).findByRole('button', { name })).toBeInTheDocument();
+      expect(await waitFor(() => getButton(name, ideaSheet()))).toBeInTheDocument();
     });
     When('he taps {string} on the idea sheet', async (_, name: string) => {
       const chapters = [await loadChapter('1jn', 1)];
       const { graded, passes } = await gradingOf(chapters);
       expectedTry = tryItOn(ideaOf('case-genitive'), chapters, graded, passes, new Set(await listOpenedParadigms()), mulberry32(TRY_SEED));
       tryIndex = 0;
-      await user.click(within(ideaSheet()).getByRole('button', { name }));
+      await user.click(getButton(name, ideaSheet()));
     });
     Then('the sheet {string} opens with a meaning question first', async (_, title: string) => {
-      const dialog = await screen.findByRole('dialog', { name: 'Try it' });
+      const dialog = await findDialog('Try it');
       expect(await within(dialog).findByTestId('try-it-title')).toHaveTextContent(title);
       expect(expectedTry?.ref).toBe(title.replace('Try it: ', ''));
       expect(expectedTry?.questions).toHaveLength(3);
@@ -956,8 +964,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Then('the sheet says {string} and offers {string} and {string}', async (_, text: string, read: string, done: string) => {
       const dialog = tryDialog();
       expect(await within(dialog).findByTestId('try-it-result')).toHaveTextContent(text);
-      expect(within(dialog).getByRole('button', { name: read })).toBeInTheDocument();
-      expect(within(dialog).getByRole('button', { name: done })).toBeInTheDocument();
+      expect(getButton(read, dialog)).toBeInTheDocument();
+      expect(getButton(done, dialog)).toBeInTheDocument();
     });
     And('an idea-tried event for {string} with 2 right of 3 was published', async (_, id: string) => {
       await expectLatest('idea-tried', (event) => expect(event).toEqual({ kind: 'idea-tried', id, right: 2, total: 3 }));
@@ -967,13 +975,13 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       expect(await review(id)).toMatchObject({ lapses: 1 });
     });
     When('he taps {string} on the Try it sheet', async (_, name: string) => {
-      await user.click(within(tryDialog()).getByRole('button', { name }));
+      await user.click(getButton(name, tryDialog()));
     });
     Then('the Reader is open on 1 John 1:4 with no sheet open', async () => {
       const view = await screen.findByRole('region', { name: 'Verse view' });
       expect(view).toHaveAttribute('data-verse-view', '4');
       expect(within(view).getByRole('heading', { level: 2 })).toHaveTextContent('1 John 1:4');
-      await waitFor(() => expect(screen.queryAllByRole('dialog')).toEqual([]));
+      await waitFor(() => expect(allDialogs()).toEqual([]));
     });
   });
 
@@ -981,8 +989,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given(GIVEN_GOAL, opensWithGoal);
     When('he opens the idea sheet of {string} from the Goal screen', opensIdeaOfGoal);
     Then('the idea sheet shows the button {string} and no button {string}', (_, has: string, lacks: string) => {
-      expect(within(ideaSheet()).getByRole('button', { name: has })).toBeInTheDocument();
-      expect(within(ideaSheet()).queryByRole('button', { name: lacks })).toBeNull();
+      expect(getButton(has, ideaSheet())).toBeInTheDocument();
+      expect(queryButton(lacks, ideaSheet())).toBeNull();
     });
   });
   Scenario('The genitive sheet draws a verse as a sentence diagram with the genitive lit, and a tap opens the word', ({ Given, When, Then, And }) => {
@@ -999,17 +1007,17 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       const drawn = within(ideaSheet()).getByTestId('idea-diagram');
       expect(within(drawn).getByRole('img', { name: `Sentence diagram of ${reference}, Greek` })).toBeInTheDocument();
       const card = teachOf('case-genitive').diagram!;
-      const buttons = within(drawn).getAllByRole('button');
+      const buttons = buttonsIn(drawn);
       expect(buttons.map((b) => b.textContent)).toEqual(expect.arrayContaining(card.words.map((w) => w.text)));
       expect(buttons.filter((b) => b.hasAttribute('data-lit')).map((b) => b.textContent)).toEqual([word]);
       expect(drawn).toHaveTextContent(reference);
     });
     When('he taps {string} in the diagram', async (_, word: string) => {
-      await user.click(within(within(ideaSheet()).getByTestId('idea-diagram')).getByRole('button', { name: word }));
+      await user.click(getButton(word, within(ideaSheet()).getByTestId('idea-diagram')));
     });
     Then('the word sheet is of {string} and its Parsing names a genitive', async (_, form: string) => {
       // on the Goal screen the word sheet opens over the idea sheet, which stays (mw-5r3p30.378)
-      const sheet = await screen.findByRole('dialog', { name: 'Word' });
+      const sheet = await findDialog('Word');
       expect(within(sheet).getByTestId('sheet-word')).toHaveTextContent(form);
       expect(within(sheet).getByTestId('sheet-parse')).toHaveTextContent('genitive');
     });
