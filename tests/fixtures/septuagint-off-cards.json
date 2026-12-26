@@ -69,8 +69,8 @@
  "help memorize": [
   "Memorize",
   "Learn a verse by heart.",
-  "A Memorize button on a verse, a passage or a row of a verse list puts it on the schedule, in English or in the language of the verse your dials allow. Memorize, in Tools, shows Due today with Start, and Your verses with the step each is on. With the Septuagint on (see Greek and Hebrew), an Old Testament verse is learned in Swete’s Greek.",
-  "In a session, hold the bar to say the verse, or Type it. Tick Follow along by a list’s Play all and the Reader goes to each passage as it is read, and on to the next book; Pause, Resume and Stop stay on screen."
+  "A Memorize button on a verse, passage or verse-list row puts it on the schedule, in English or the verse’s language your dials allow. Memorize, in Tools, shows Due today with Start, and Your verses with the step each is on. With the Septuagint on (see Greek and Hebrew), an Old Testament verse is learned in Swete’s Greek.",
+  "In a session, hold the bar to say the verse, or Type it. Verse lists, in Tools, holds your saved verses, with Memorize this list and Play all. Tick Follow along there and the Reader goes to each passage as it is read, on to the next book; Pause, Resume and Stop stay on screen."
  ],
  "help tutor": [
   "The tutor",
