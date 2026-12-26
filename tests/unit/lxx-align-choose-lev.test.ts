@@ -16,7 +16,7 @@ import { runShip } from '../../scripts/lxx/ship';
 import { pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { HOOK_TIMEOUT_MS, SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const MODELLED = alignFileChapters('lev');
@@ -80,7 +80,7 @@ describe.skipIf(!real.run)('Leviticus with the model pass', () => {
     withModel = read(model.dir);
     notes = model.log.filter((l) => /model pass/.test(l) && /Lev\./.test(l));
     stale = notes.filter((l) => /stale|kept|is no run of this chapter/.test(l));
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   it('had remainders to re-choose in each of its chapters, and has none after the pass, no run stale', () => {
     for (const [n, chapter] of base) {

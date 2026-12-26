@@ -13,7 +13,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { Chapter, EnglishChunk, Verse } from '../../src/data/chapter';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 
@@ -114,7 +114,7 @@ describe.skipIf(!real.run).each(Object.entries(PINS))('%s: the phrases of the ve
       const chapter = JSON.parse(readFileSync(join(model.dir, code.toLowerCase(), `${pin.n}.json`), 'utf8')) as Chapter;
       verses.set(`${pin.n}:${pin.v}`, chapter.verses.find((v) => v.n === pin.v)!);
     }
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   it(`${code}: no pinned verse is stale in the model pass, so its rows were applied`, () => {
     const named = pins.map((pin) => `${code}.${pin.n}:${pin.v}`);

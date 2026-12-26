@@ -16,7 +16,7 @@ import { FIX_RUN, listRemainders, previewFixes, runAlignChoose, type ModelRow } 
 import { runShip } from '../../scripts/lxx/ship';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { HOOK_TIMEOUT_MS, SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
@@ -358,7 +358,7 @@ describe.skipIf(!real.run)('the real chapters with the model pass and the fix ro
     // the chapters of the Tester's four taps (mw-u2w5klk.349.4)
     for (const n of new Set(TAPS.map((t) => t[0]))) chapters.set(n, JSON.parse(readFileSync(join(dir, 'gen', `${n}.json`), 'utf8')) as Chapter);
     stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
   const chunkWith = (n: number, v: number, w: string): { chunk: EnglishChunk; verse: Verse } => {
@@ -386,7 +386,7 @@ describe.skipIf(!real.run)('the real chapters with the model pass and the fix ro
       }
     }
     expect(found).toEqual([]);
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   // mw-u2w5klk.349.206: Genesis 37:32 listed ten correct pairs as `gloss` pairs (`and` to `no.`, 11 to 24 words from their place); it lists at most 3 now
   it('lists at most 3 gloss pairs for Genesis 37:32, as lxx:align-choose --list --book gen --chapter 37 reads the aligner', async () => {
@@ -485,7 +485,7 @@ describe.skipIf(!real.run)('the verses the verb rule of the pass by place change
       const chapter = JSON.parse(readFileSync(join(dir, book, `${n}.json`), 'utf8')) as Chapter;
       verses.set(`${book} ${n}:${v}`, chapter.verses.find((x) => x.n === v)!);
     }
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   it('names the 113 verses', () => {
     expect(freedVerses().length).toBe(113);

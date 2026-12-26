@@ -20,7 +20,7 @@ import { booksOfFile } from '../../scripts/lxx/morpheus-check';
 import { alignedDiffs, fixChunkText, joined, pronounMisfits } from '../support/lxx-align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { HOOK_TIMEOUT_MS, SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const haveSources = real.run;
@@ -67,7 +67,7 @@ describe.skipIf(!haveSources)('Genesis with the model pass', () => {
     base = read(plain.dir);
     withModel = read(model.dir);
     stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
   afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })), HOOK_TIMEOUT_MS);
 
   // every chapter that has a model file ships, with and without the model pass (mw-u2w5klk.725: a mapping bump left Genesis 24's rows naming readings the new cache did not offer, the chapter was pending, and main went red

@@ -11,7 +11,7 @@ import { alignFileChapters, checkFiles, checkLeftovers, measureShipped, readExpe
 import { ALIGN_CHOICES_DIR, alignChoicesName, FIX_RUN, readModelRows, type ModelRow } from '../../scripts/lxx/align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 /** The chapters of this pass: the ones with a file, derived so a later chapter story adds its tsv and its sidecar and edits no list here (mw-u2w5klk.349.318). */
 const PASS = alignFileChapters('exo');
@@ -74,7 +74,7 @@ describe.skipIf(!real.run)('Exodus with the model pass', () => {
     base = read(plain.dir);
     withModel = read(model.dir);
     stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l));
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   it('has no stale run and no stale fix: the aligner is what the session read', () => {
     expect(stale).toEqual([]);

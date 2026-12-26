@@ -22,7 +22,7 @@ import { alignChapter } from '../../scripts/lxx/align';
 import { readModelDir } from '../../scripts/lxx/align-choose';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 afterAll(async () => {
   cleanup();
@@ -261,6 +261,6 @@ describe.skipIf(!real.run)('every shipped Septuagint verse in the Weave', () => 
       expect({ count: losing.length, first: losing.slice(0, 10) }).toEqual({ count: 0, first: [] });
       expect({ count: undrawn.length, first: undrawn.slice(0, 10) }).toEqual({ count: 0, first: [] });
     },
-    HOOK_TIMEOUT_MS * 6,
+    SHARED_SHIPS_TIMEOUT_MS,
   );
 });

@@ -19,7 +19,7 @@ import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, pinnedPath } from '../../scrip
 import { sweteVerses, verseSetGaps } from '../../scripts/lxx/versesets';
 import { lxxRealData } from '../support/lxx-real-data';
 import { sharedShip } from '../support/lxx-shared-ship';
-import { HOOK_TIMEOUT_MS } from '../support/timeouts';
+import { HOOK_TIMEOUT_MS, SHARED_SHIPS_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const sources = { rawDir: real.rawDir, morpheusDir: real.morpheusDir };
@@ -73,7 +73,7 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     base = read(plain.dir);
     withModel = read(model.dir);
     stale = model.log.filter((l) => /model pass/.test(l) && /stale|kept|is no run of this chapter/.test(l) && /Jos\./.test(l));
-  }, 10 * HOOK_TIMEOUT_MS);
+  }, SHARED_SHIPS_TIMEOUT_MS);
 
   it('had remainders to re-choose in each of its chapters, and has none after the pass, no run stale', () => {
     for (const [n, chapter] of base) {
