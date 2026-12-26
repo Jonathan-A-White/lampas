@@ -17,6 +17,7 @@ import { ISSUER_PUB } from '../../tests/support/licence-chain';
 import { ASYNC_WAIT_MS } from '../../tests/support/timeouts';
 
 const feature = await loadFeature('features/silent-server.feature');
+const timeout = ASYNC_WAIT_MS;
 
 /** A fetch that never answers: like a real one, it only rejects when its signal is aborted. */
 const silent = (_input: RequestInfo | URL, init?: RequestInit) =>
@@ -26,7 +27,7 @@ const silent = (_input: RequestInfo | URL, init?: RequestInit) =>
 
 const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 const asked = (fetchFn: ReturnType<typeof vi.fn>, part: string) =>
-  vi.waitFor(() => expect(fetchFn.mock.calls.some(([url]) => String(url).includes(part))).toBe(true), { timeout: ASYNC_WAIT_MS });
+  vi.waitFor(() => expect(fetchFn.mock.calls.some(([url]) => String(url).includes(part))).toBe(true), { timeout });
 
 describeFeature(feature, ({ Scenario, BeforeEachScenario, AfterEachScenario }) => {
   let stop: (() => void) | undefined;
