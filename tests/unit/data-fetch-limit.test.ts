@@ -16,7 +16,7 @@ import { bundledSources as themeSources, forgetThemeFiles } from '../../src/them
 import { forgetXrefs, loadXrefBook } from '../../src/xrefs/load';
 import { WAKE_MODEL_FILE } from '../support/fake-wake';
 import { STALLS, stalledFetch, watch } from '../support/stalled-fetch';
-import { ASYNC_WAIT_MS } from '../support/timeouts';
+import { ASYNC_WAIT_MS as timeout } from '../support/timeouts';
 
 const json = (body: string): Response => new Response(body, { status: 200, headers: { 'Content-Type': 'application/json' } });
 
@@ -86,7 +86,7 @@ describe.each(loaders)('$name', ({ load, file, gives, givenUp }) => {
     const asked = fetchMock.mock.calls.length;
     const second = watch(load());
     await vi.advanceTimersByTimeAsync(0);
-    await vi.waitFor(() => expect(second.state).toBe('resolved'), { timeout: ASYNC_WAIT_MS });
+    await vi.waitFor(() => expect(second.state).toBe('resolved'), { timeout });
     expect(fetchMock.mock.calls.length).toBe(asked + 1);
     expect(second.value).toEqual(gives);
   });
