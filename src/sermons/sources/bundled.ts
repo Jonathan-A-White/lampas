@@ -3,6 +3,7 @@
 // Nothing of a sermon but its facts is held; the page where it is read is only linked.
 import { SERMON_INDEX, sermonBookUrl, type SermonBookFile, type SermonRow as FileRow, type SermonSource as IndexSource } from '../../data/sermonIndex';
 import { LOGOS_RESOURCES } from '../../data/logosSermonResources';
+import { within } from '../../data/within';
 import { touches } from '../sermonsFor';
 import type { SermonPlace, SermonRow, SermonSource } from '../types';
 
@@ -29,11 +30,13 @@ const rowOf = (source: string, row: FileRow): SermonRow => ({
   ...(row.alt === undefined || row.alt === '' ? {} : { alt: row.alt }),
 });
 
-async function readBook(source: string, book: string): Promise<SermonRow[]> {
-  const response = await fetch(sermonBookUrl(source, book));
-  if (!response.ok) throw new Error(`could not read the sermons of ${source} in ${book}: ${response.status}`);
-  const file = (await response.json()) as SermonBookFile;
-  return file.rows.map((row) => rowOf(source, row));
+function readBook(source: string, book: string): Promise<SermonRow[]> {
+  return within(async (signal) => {
+    const response = await fetch(sermonBookUrl(source, book), { signal });
+    if (!response.ok) throw new Error(`could not read the sermons of ${source} in ${book}: ${response.status}`);
+    const file = (await response.json()) as SermonBookFile;
+    return file.rows.map((row) => rowOf(source, row));
+  });
 }
 
 /** A book's rows, read once; a file that failed is asked for again next time. */

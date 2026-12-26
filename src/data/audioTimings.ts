@@ -4,6 +4,7 @@
 //   index.json  {"v":1,"edition":"msb-david","voice":"David","books":{"jhn":[1,2,...,21]}}  the chapters of each book that have timings
 //   <book>.json {"v":1,"edition":"msb-david","book":"jhn","chapters":{"3":{"audio":"https://...mp3","duration":312.45,"verses":[[1,4.2,12.86],[2,12.86,27.31]]}}}
 // The loader never throws: a missing file, a server's index.html answering for one, a file that fails its guard and a failed fetch all give null, and the player then reads in the phone's voice.
+import { within } from './within';
 
 /** The voice this edition of the recordings is keyed by: the folder under /data/audio/ and the `edition` of both files. Another voice would be another folder. */
 export const TIMINGS_EDITION = 'msb-david';
@@ -92,23 +93,25 @@ export function isTimingsIndex(value: unknown): value is TimingsIndex {
 export const timingsIndexUrl = (): string => `/data/audio/${TIMINGS_EDITION}/index.json`;
 export const bookTimingsUrl = (book: string): string => `/data/audio/${TIMINGS_EDITION}/${book}.json`;
 
-/** What a file is, or null: asked for once and read as JSON; a refusal, a body that is not JSON (an index.html answering for a missing file) and a thrown fetch all give null. `retry` is true only for a thrown fetch. */
+/** What a file is, or null: asked for once and read as JSON; a refusal, a body that is not JSON (an index.html answering for a missing file), a thrown fetch and one given up on (within.ts) all give null. `retry` is true only for a thrown fetch and a give-up. */
 async function readJson(url: string): Promise<{ value: unknown; retry: boolean }> {
-  let response: Response;
   try {
-    response = await fetch(url);
+    return await within(async (signal) => {
+      const response = await fetch(url, { signal });
+      if (!response.ok) return { value: null, retry: false };
+      try {
+        return { value: (await response.json()) as unknown, retry: false };
+      } catch {
+        // a body cut off by the give-up is not a file that is not JSON
+        return { value: null, retry: signal.aborted };
+      }
+    });
   } catch {
     return { value: null, retry: true };
   }
-  if (!response.ok) return { value: null, retry: false };
-  try {
-    return { value: (await response.json()) as unknown, retry: false };
-  } catch {
-    return { value: null, retry: false };
-  }
 }
 
-// Each file is fetched once a session and remembered. The one answer not remembered is a fetch that threw (the phone had no network just then): the next call asks again.
+// Each file is fetched once a session and remembered. The one answer not remembered is a fetch that threw or was given up on (the phone had no network just then): the next call asks again.
 let indexRequest: Promise<TimingsIndex | null> | undefined;
 const bookRequests = new Map<string, Promise<BookTimings | null>>();
 const loaded = new Map<string, BookTimings>();

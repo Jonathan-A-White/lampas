@@ -2,6 +2,7 @@
 // the frontier picks the commonest words he does not know yet, and a name is not one to learn from a list. The Old Testament's Hebrew
 // words are counted in /data/frequency-hbo.json, loaded beside it by language (mw-5vvlay.2).
 import { listUrl, type SourceLanguage } from './chapter';
+import { within } from './within';
 
 export interface FrequencyEntry {
   /** Strong's number, no padding: 'G2532', 'H853' */
@@ -34,7 +35,8 @@ export function loadFrequency(language: SourceLanguage = 'grc'): Promise<Frequen
 function load(language: SourceLanguage): Promise<Table> {
   const held = tables[language];
   if (held) return held;
-  const request = fetch(file(language)).then(async (response) => {
+  const request = within(async (signal) => {
+    const response = await fetch(file(language), { signal });
     if (!response.ok) throw new Error(`Could not load the word frequencies: ${response.status}`);
     const entries = (await response.json()) as FrequencyEntry[];
     return { entries, rank: new Map(entries.map((e, i) => [e.strongs, i])) };

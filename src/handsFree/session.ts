@@ -41,6 +41,7 @@ import { handsFreePauseMs, type HandsFreePauseValue } from '../settings/definiti
 import { handsFreeMicSetting, type HandsFreeMicValue } from '../settings/definitions/handsFreeMic';
 import { getSetting, onSetting, setSetting } from '../settings/store';
 import { openMicInput } from '../audio/recorder';
+import { within } from '../data/within';
 import { getSpeech, subscribe as subscribeSpeech } from 'voice-kit/speech';
 import { besideNow, isWordSpeech, SETTING_SAID_KEY, setWordGate, subscribeBeside, speakText, whenSaid, whenVoiceSettled } from '../speech/greek';
 import { getReading, phoneVoiceReads, recordedReads, setAnswerGate, setResumeGate, subscribeReading } from '../speech/readAloud';
@@ -306,16 +307,16 @@ function putDownRecogniser(): void {
 
 let model: Promise<WakeModel> | null = null;
 
-function loadModel(): Promise<WakeModel> {
-  model ??= fetch(WAKE_MODEL_URL)
-    .then((response) => {
-      if (!response.ok) throw new Error(`The wake word could not be loaded (${response.status}).`);
-      return response.json() as Promise<WakeModel>;
-    })
-    .catch((err: unknown) => {
-      model = null;
-      throw err;
-    });
+/** Exported for its test alone (tests/unit/data-fetch-limit.test.ts). */
+export function loadModel(): Promise<WakeModel> {
+  model ??= within(async (signal) => {
+    const response = await fetch(WAKE_MODEL_URL, { signal });
+    if (!response.ok) throw new Error(`The wake word could not be loaded (${response.status}).`);
+    return (await response.json()) as WakeModel;
+  }).catch((err: unknown) => {
+    model = null;
+    throw err;
+  });
   return model;
 }
 

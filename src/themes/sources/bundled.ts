@@ -2,6 +2,7 @@
 // file (public/themes/<source>/<book>.json) the first time that book is asked, once, by the fingerprinted address the worker keeps (themeBookUrl, src/dataCache.ts). Nothing of a book but the topics' names, their
 // part labels and the passages is held.
 import { parseLinkRef, THEME_INDEX, themeBookUrl, type ThemeBookFile, type ThemeSourceEntry } from '../../data/themeIndex';
+import { within } from '../../data/within';
 import type { Link, ThemeBook, ThemeSource } from '../types';
 
 const files = new Map<string, Promise<ThemeBook>>();
@@ -19,10 +20,12 @@ export function bookOf(book: string, file: ThemeBookFile): ThemeBook {
   return { topics: file.topics, links };
 }
 
-async function readBook(source: string, book: string): Promise<ThemeBook> {
-  const response = await fetch(themeBookUrl(source, book));
-  if (!response.ok) throw new Error(`could not read the themes of ${source} in ${book}: ${response.status}`);
-  return bookOf(book, (await response.json()) as ThemeBookFile);
+function readBook(source: string, book: string): Promise<ThemeBook> {
+  return within(async (signal) => {
+    const response = await fetch(themeBookUrl(source, book), { signal });
+    if (!response.ok) throw new Error(`could not read the themes of ${source} in ${book}: ${response.status}`);
+    return bookOf(book, (await response.json()) as ThemeBookFile);
+  });
 }
 
 /** A book's topics and links, read once; a file that failed is asked for again next time. */

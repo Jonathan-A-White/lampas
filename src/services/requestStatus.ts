@@ -66,7 +66,7 @@ export interface PullOptions {
 async function millOf(d: InstanceType<typeof door.Door>): Promise<string> {
   const response = await d.fetch('/me');
   if (!response.ok) throw new Error(`The backend answered ${response.status} to /api/me.`);
-  const body = (await response.json()) as { mill?: unknown };
+  const body = (await door.withTimeout(response.json(), false)) as { mill?: unknown };
   const mill = typeof body.mill === 'string' ? body.mill.trim() : '';
   if (!mill) throw new Error('The backend names no mill key.');
   return mill;
@@ -84,7 +84,7 @@ export async function pullStatuses(options: PullOptions): Promise<{ mill: string
     const since = await getRequestsCursor();
     const response = await d.fetch(`/messages?since=${since}`, { signal });
     if (!response.ok) throw new Error(`The backend answered ${response.status} to /api/messages.`);
-    const body = (await response.json()) as { records?: Row[]; next?: number };
+    const body = (await door.withTimeout(response.json(), false)) as { records?: Row[]; next?: number };
     // The screen went while the page was on its way: it writes nothing (a later visit pulls it again from the kept cursor).
     if (signal?.aborted) break;
     const rows = body.records ?? [];
