@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.735",
+    "date": "2026-12-26",
+    "story": "mw-fi2wq9i.61",
+    "kind": "fixed",
+    "text": "the tutor gives the link to a book you own when you ask to read it, and names the grammar idea you are learning when you ask about it."
+  },
+  {
+    "version": "0.7.735",
+    "date": "2026-12-26",
+    "story": "mw-u2w5klk.349.465",
+    "kind": "fixed",
+    "text": "in the Septuagint, many phrases that sat one verse away from their Greek now stand with it, so tapping them opens the word."
+  },
+  {
     "version": "0.7.734",
     "date": "2026-12-26",
     "story": "mw-mr4xgrw.145",

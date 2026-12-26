@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.735
+_2026-12-26_
+- Fixed: the tutor gives the link to a book you own when you ask to read it, and names the grammar idea you are learning when you ask about it.
+- Fixed: in the Septuagint, many phrases that sat one verse away from their Greek now stand with it, so tapping them opens the word.
+
 ## 0.7.734
 _2026-12-26_
 - Fixed: A screen whose data stops arriving no longer waits for ever; it gives up after 30 seconds and asks again the next time.
