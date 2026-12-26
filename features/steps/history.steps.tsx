@@ -23,6 +23,8 @@ import { loadChapter } from '../../src/data/chapter';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
 import { navigate } from '../../tests/support/routes';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
+import { getButton } from '../../tests/support/find-button';
+import { allDialogs, findDialog, queryDialog } from '../../tests/support/find-dialog';
 import { seedHisWords } from '../../tests/support/his-words';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { findVerseNumber } from '../../tests/support/verse-number';
@@ -92,16 +94,16 @@ async function onChapter(title: string): Promise<void> {
   await waitFor(() => expect(document.querySelectorAll('[data-verse]').length).toBeGreaterThan(0));
 }
 
-const dialog = () => screen.findByRole('dialog', { name: 'Choose a chapter' });
+const dialog = () => findDialog('Choose a chapter');
 const openPicker = async (): Promise<HTMLElement> => {
-  await user.click(within(screen.getByRole('heading', { level: 1 })).getByRole('button'));
+  await user.click(getButton(/./, screen.getByRole('heading', { level: 1 })));
   return dialog();
 };
 
 async function chooseGenesis(): Promise<void> {
   const picker = await openPicker();
-  await user.click(within(picker).getByRole('button', { name: 'Genesis' }));
-  await user.click(within(picker).getByRole('button', { name: 'Chapter 1' }));
+  await user.click(getButton('Genesis', picker));
+  await user.click(getButton('Chapter 1', picker));
   await onChapter('Genesis 1');
 }
 
@@ -150,8 +152,8 @@ async function openCrossReference(): Promise<void> {
 async function goToTyped(place: string): Promise<void> {
   const picker = await openPicker();
   await user.type(within(picker).getByRole('searchbox', { name: 'Search books' }), place);
-  await user.click(await within(picker).findByRole('button', { name: `Go to ${place}` }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  await user.click(await waitFor(() => getButton(`Go to ${place}`, picker)));
+  await waitFor(() => expect(allDialogs()).toHaveLength(0));
   await sheetEntriesGone();
 }
 
@@ -178,9 +180,10 @@ const tapsArrow = async (_: unknown, name: string): Promise<void> => user.click(
 /** The verse that glows as he lands on it. */
 const glows = (verse: number) => waitFor(() => expect(document.querySelector('[data-reader] [data-landed]')).toHaveAttribute('data-verse', String(verse)));
 
-const recent = () => screen.queryByRole('dialog', { name: 'Recent places' });
+const recent = () => queryDialog('Recent places');
 const tapsClock = async (): Promise<void> => {
-  await user.click(screen.getByRole('button', { name: 'Recent places' }));
+  // the foot is drawn after the chapter, once the reading mode is read (src/Reader.tsx placeDrawn): wait for it
+  await user.click(await waitFor(() => getButton('Recent places')));
   await waitFor(() => expect(recent()?.querySelector('[data-stop]')).toBeTruthy());
 };
 const recentNames = (): string[] => Array.from(recent()?.querySelectorAll('[data-stop]') ?? []).map((b) => b.getAttribute('aria-label')!.split(',')[0]);
@@ -237,23 +240,22 @@ const hereOnThread = (): string | undefined => document.querySelector('[data-sto
 const searchBox = () => screen.getByRole('searchbox', { name: 'Search places' });
 const listNames = (): string[] => Array.from(document.querySelectorAll('[data-place] [data-title]')).map((t) => t.textContent!.trim());
 const lists = (...want: string[]) => waitFor(() => expect(listNames()).toEqual(want));
-const choosesList = async (): Promise<void> => user.click(within(screen.getByRole('navigation', { name: 'Places view' })).getByRole('button', { name: 'List' }));
+const choosesList = async (): Promise<void> => user.click(getButton('List', screen.getByRole('navigation', { name: 'Places view' })));
 const typesInList = async (_: unknown, text: string): Promise<void> => user.type(await screen.findByRole('searchbox', { name: 'Search places' }), text);
 
 /** Talks beside Places (mw-fi2wq9i.9). */
 const askedOn = (when: number) => addTurn('jhn.1', 'What was in the beginning?', 'The Word was there already.', [], when);
-const choosesView = (name: 'Places' | 'Talks') => async (): Promise<void> => user.click(within(await screen.findByRole('navigation', { name: 'History' })).getByRole('button', { name }));
+const choosesView = (name: 'Places' | 'Talks') => async (): Promise<void> => user.click(getButton(name, await screen.findByRole('navigation', { name: 'History' })));
 const talksSearch = () => screen.findByRole('searchbox', { name: 'Search conversations' });
 const talkRows = (): string[] => Array.from(document.querySelectorAll('[data-recent-talk]')).map((row) => row.getAttribute('data-recent-talk')!);
 const listsTheTalk = () => waitFor(() => expect(talkRows()).toEqual(['jhn.1']));
 const showsTalks = async (): Promise<void> => {
   await screen.findByRole('heading', { level: 1, name: 'History' });
-  const views = within(screen.getByRole('navigation', { name: 'History' }));
-  expect(views.getByRole('button', { name: 'Talks' })).toHaveAttribute('aria-current', 'page');
+  expect(getButton('Talks', screen.getByRole('navigation', { name: 'History' }))).toHaveAttribute('aria-current', 'page');
   await listsTheTalk();
 };
 const talkIsOpen = async (): Promise<void> => {
-  const sheet = await screen.findByRole('dialog', { name: 'Talk about John 1' });
+  const sheet = await findDialog('Talk about John 1');
   expect(await within(sheet).findByText('What was in the beginning?')).toBeVisible();
 };
 const marks = (): string[] => Array.from(document.querySelectorAll('[data-talk]')).map((b) => b.getAttribute('aria-label')!);
@@ -261,12 +263,12 @@ const marks = (): string[] => Array.from(document.querySelectorAll('[data-talk]'
 /** History in the split (mw-fi2wq9i.10). */
 const dock = () => document.querySelector<HTMLElement>('[data-dock]');
 const dockStops = (): string[] => Array.from(dock()?.querySelectorAll('[data-stop]') ?? []).map((b) => b.getAttribute('aria-label')!.split(',')[0]);
-const tapsSplit = async (): Promise<void> => user.click(await screen.findByRole('button', { name: 'Split' }));
+const tapsSplit = async (): Promise<void> => user.click(await waitFor(() => getButton('Split')));
 const docksHistory = async (): Promise<void> => {
   await tapsSplit();
-  const sheet = await screen.findByRole('dialog', { name: /^Beside / });
-  await user.click(within(sheet).getByRole('button', { name: /^History/ }));
-  await waitFor(() => expect(screen.queryByRole('dialog', { name: /^Beside / })).toBeNull());
+  const sheet = await findDialog(/^Beside /);
+  await user.click(getButton(/^History/, sheet));
+  await waitFor(() => expect(queryDialog(/^Beside /)).toBeNull());
   await sheetEntriesGone();
   await waitFor(() => expect(dockStops().length).toBeGreaterThan(0));
 };
@@ -277,7 +279,7 @@ const dockIsHistoryOn = async (_: unknown, place: string): Promise<void> => {
     expect(dock()!.querySelector('[data-stop][aria-current]')).toHaveTextContent('You are here');
   });
 };
-const tapsShelf = async (): Promise<void> => user.click(within(dock()!).getByRole('button', { name: 'Shelf' }));
+const tapsShelf = async (): Promise<void> => user.click(getButton('Shelf', dock()!));
 /** What was asked into view, by its accessible name. */
 const broughtIntoView: string[] = [];
 
@@ -304,7 +306,7 @@ async function asksTheTutor(_: unknown, question: string, fact: string): Promise
   // pasted, not typed: a key at a time redraws the sheet fifty times, which a loaded host is slow at
   await user.click(within(tutorSheet()).getByRole('textbox', { name: 'Your message' }));
   await user.paste(question);
-  await user.click(within(tutorSheet()).getByRole('button', { name: 'Send' }));
+  await user.click(getButton('Send', tutorSheet()));
   await waitFor(() => expect(tutorSheet()).toHaveTextContent('Here it is.'));
 }
 
@@ -312,7 +314,8 @@ const requests = () => mill.received.map((grist) => grist.input as Record<string
 
 async function turnsTheSwitchOff(_: unknown, name: string): Promise<void> {
   await showSettingsGroupFromReader('tutor');
-  await user.click(await within(await screen.findByRole('group', { name })).findByRole('button', { name: 'Off' }));
+  const group = await screen.findByRole('group', { name });
+  await user.click(await waitFor(() => getButton('Off', group)));
   await waitFor(async () => expect((await db.settings.get('historyTutor'))?.value).toBe('off'));
   await act(async () => void (window.location.hash = '#/?b=rom&c=8'));
   await onChapter('Romans 8');
@@ -325,7 +328,7 @@ async function showSettingsGroupFromReader(id: 'tutor'): Promise<void> {
 
 /** His history is his (mw-fi2wq9i.12): the menu at the top of History, its sheets, and what the store holds after. */
 const sheetNamed = (name: string) => document.querySelector<HTMLElement>(`[role="dialog"][aria-label="${name}"]`);
-const press = async (where: HTMLElement, name: RegExp | string): Promise<void> => user.click(within(where).getByRole('button', { name }));
+const press = async (where: HTMLElement, name: RegExp | string): Promise<void> => user.click(getButton(name, where));
 const menu = async (): Promise<HTMLElement> => {
   if (!sheetNamed('Your history')) await user.click(document.querySelector<HTMLElement>('button[aria-label="Your history"]')!);
   return sheetNamed('Your history')!;
@@ -431,7 +434,7 @@ describeFeature(feature, ({ Scenario }) => {
     When('he opens the chapter picker and goes back with the phone', async () => {
       await openPicker();
       await back();
-      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      await waitFor(() => expect(allDialogs()).toHaveLength(0));
     });
     And('he opens the Verse view of verse 2 and goes back with the phone', async () => {
       await user.click(await findVerseNumber(2));
@@ -461,7 +464,7 @@ describeFeature(feature, ({ Scenario }) => {
     And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
     When('he turns to the next chapter twice', async () => {
       for (const next of ['Genesis 2', 'Genesis 3']) {
-        await user.click(await screen.findByRole('button', { name: `${next} ›` }));
+        await user.click(await waitFor(() => getButton(`${next} ›`)));
         await onChapter(next);
       }
     });
@@ -566,7 +569,7 @@ describeFeature(feature, ({ Scenario }) => {
     And('he opens the chapter picker and goes back with the phone', async () => {
       await openPicker();
       await back();
-      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      await waitFor(() => expect(allDialogs()).toHaveLength(0));
     });
     And('he taps the arrow {string}', tapsArrow);
     Then('the Reader shows John 1', () => onChapter('John 1'));
@@ -651,14 +654,14 @@ describeFeature(feature, ({ Scenario }) => {
       skew += 60_000;
       await openHistory();
     });
-    And('he chooses the Shelf at the foot', async () => user.click(within(screen.getByRole('navigation', { name: 'Places view' })).getByRole('button', { name: 'Shelf' })));
+    And('he chooses the Shelf at the foot', async () => user.click(getButton('Shelf', screen.getByRole('navigation', { name: 'Places view' }))));
     And('he taps the book "John" on the Shelf', async () => {
       await waitFor(() => expect(document.querySelector('button[data-book="jhn"]')?.getAttribute('aria-label')).not.toContain('not read'));
       await user.click(document.querySelector<HTMLElement>('button[data-book="jhn"]')!);
     });
-    And('he taps its chapter 1', async () => user.click(await screen.findByRole('button', { name: /^John 1,/ })));
+    And('he taps its chapter 1', async () => user.click(await waitFor(() => getButton(/^John 1,/))));
     Then('History lists 1 visit to John 1, reached from a talk', listed);
-    When('he opens that visit', async () => user.click(screen.getByRole('button', { name: /^Open John 1/ })));
+    When('he opens that visit', async () => user.click(getButton(/^Open John 1/)));
     Then('the Reader shows John 1', () => onChapter('John 1'));
     When('he goes back with the phone', back);
     Then('History lists that visit again', listed);
@@ -701,7 +704,7 @@ describeFeature(feature, ({ Scenario }) => {
       expect(await screen.findByText(`No place matches “${text}”.`)).toBeVisible();
       expect(listNames()).toEqual([]);
     });
-    When('he taps "Clear the search"', async () => user.click(screen.getByRole('button', { name: 'Clear the search' })));
+    When('he taps "Clear the search"', async () => user.click(getButton('Clear the search')));
     Then('the List shows Genesis 1 alone', () => lists('Genesis 1'));
   });
 
@@ -725,7 +728,7 @@ describeFeature(feature, ({ Scenario }) => {
     Given('Lampas is opened on Romans 8', () => open());
     And('a talk link takes him to John 1', talkLink);
     When('he taps the clock', tapsClock);
-    And('he taps "History ›"', async () => user.click(within(recent()!).getByRole('button', { name: 'History' })));
+    And('he taps "History ›"', async () => user.click(getButton(/^History›$/, recent()!)));
     Then('History is shown', async () => {
       expect(await screen.findByRole('heading', { level: 1, name: 'History' })).toBeVisible();
     });
@@ -802,7 +805,7 @@ describeFeature(feature, ({ Scenario }) => {
       await waitFor(() => expect(threadNames()).toEqual(['Genesis 1', 'John 1']));
       await waitFor(() => expect(marks()).toEqual(['Open your talk: John 1']));
     });
-    When('he taps the mark on the thread', async () => user.click(screen.getByRole('button', { name: 'Open your talk: John 1' })));
+    When('he taps the mark on the thread', async () => user.click(getButton('Open your talk: John 1')));
     Then('the talk on John 1 is open with what he asked', talkIsOpen);
   });
 
@@ -845,10 +848,10 @@ describeFeature(feature, ({ Scenario }) => {
         window.history.pushState(null, '', '/#/settings?group=account');
         window.dispatchEvent(new HashChangeEvent('hashchange'));
       });
-      await user.click(await screen.findByRole('button', { name: /^Conversations/ }));
+      await user.click(await waitFor(() => getButton(/^Conversations/)));
     });
     Then('History shows Talks with the talk on John 1', showsTalks);
-    When('he taps the back button to Settings', async () => user.click(screen.getByRole('button', { name: '‹ Settings' })));
+    When('he taps the back button to Settings', async () => user.click(getButton('‹ Settings')));
     Then('Settings is shown again', async () => {
       await waitFor(() => expect(window.location.hash).toBe('#/settings?group=account'));
     });
@@ -861,7 +864,7 @@ describeFeature(feature, ({ Scenario }) => {
     When('he taps Split at the foot and chooses History', docksHistory);
     Then('the dock is History, with John 1 marked {string}', (_) => dockIsHistoryOn(_, 'John 1'));
     When('he closes the dock and taps Split at the foot', async () => {
-      await user.click(within(dock()!).getByRole('button', { name: 'Close' }));
+      await user.click(getButton('Close', dock()!));
       await waitFor(() => expect(dock()).toBeNull());
       await tapsSplit();
     });
@@ -874,7 +877,7 @@ describeFeature(feature, ({ Scenario }) => {
     And('a talk link takes him to John 1', talkLink);
     When('he taps Split at the foot and chooses History', docksHistory);
     And('he taps the docked stop of Genesis 1', async () => {
-      await user.click(within(dock()!).getByRole('button', { name: /^Genesis 1,/ }));
+      await user.click(getButton(/^Genesis 1,/, dock()!));
     });
     Then('the Reader shows Genesis 1', () => onChapter('Genesis 1'));
     And('the dock is History, with Genesis 1 marked {string}', (_) => dockIsHistoryOn(_, 'Genesis 1'));
@@ -900,15 +903,15 @@ describeFeature(feature, ({ Scenario }) => {
     When('he taps Shelf in the dock', tapsShelf);
     Then('the dock shows the shelf of 66 books', async () => {
       await waitFor(() => expect(dock()!.querySelectorAll('button[data-book]')).toHaveLength(66));
-      expect(within(dock()!).getByRole('button', { name: 'Shelf' })).toHaveAttribute('aria-pressed', 'true');
+      expect(getButton('Shelf', dock()!)).toHaveAttribute('aria-pressed', 'true');
       expect(dockStops()).toEqual([]);
     });
     When('he taps Thread in the dock by the same button', tapsShelf);
     Then('the dock is History, with John 1 marked {string}', (_) => dockIsHistoryOn(_, 'John 1'));
     When('he taps Shelf in the dock again', tapsShelf);
     And('he taps the spine of Genesis and then chapter 1', async () => {
-      await user.click(await waitFor(() => within(dock()!).getByRole('button', { name: /^Genesis, / })));
-      await user.click(await waitFor(() => within(dock()!).getByRole('button', { name: /^Genesis 1,/ })));
+      await user.click(await waitFor(() => getButton(/^Genesis, /, dock()!)));
+      await user.click(await waitFor(() => getButton(/^Genesis 1,/, dock()!)));
     });
     Then('the Reader shows Genesis 1', () => onChapter('Genesis 1'));
     And('the dock is still History', async () => {
@@ -930,12 +933,12 @@ describeFeature(feature, ({ Scenario }) => {
       Element.prototype.scrollIntoView = function (this: Element) {
         broughtIntoView.push(this.getAttribute('aria-label') ?? '');
       };
-      await user.click(screen.getByRole('button', { name: 'Show where you are' }));
+      await user.click(getButton('Show where you are'));
     });
     Then('the dock is History, with John 1 marked {string}', (_) => dockIsHistoryOn(_, 'John 1'));
     And("'You are here' is brought into view and no recent places open", async () => {
       await waitFor(() => expect(broughtIntoView.some((name) => name.startsWith('John 1,'))).toBe(true));
-      expect(screen.queryByRole('dialog', { name: 'Recent places' })).toBeNull();
+      expect(recent()).toBeNull();
       delete (Element.prototype as Partial<Element>).scrollIntoView;
     });
   });
@@ -1075,7 +1078,7 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the Reader shows John 1', () => onChapter('John 1'));
     And('nothing more is kept either', async () => expect(await keptNow()).toEqual(kept));
     When('he opens History a second time', openHistory);
-    And('he taps Go on', () => user.click(screen.getByRole('button', { name: 'Go on' })));
+    And('he taps Go on', () => user.click(getButton('Go on')));
     Then('History is no longer paused', () => expect(document.body).not.toHaveTextContent('History is paused'));
   });
 
