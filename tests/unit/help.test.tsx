@@ -274,3 +274,14 @@ describe('History is in Help (mw-fi2wq9i.26)', () => {
     expect(factsText()).toContain('Page: History');
   });
 });
+
+describe('Verse lists is in Help (mw-fi2wq9i.58)', () => {
+  const saying = () => HELP_PAGES.filter((p) => p.body.some((text) => /Verse lists, in Tools,/.test(text)));
+
+  it('one page names Verse lists, says it is in Tools, and names its controls', () => {
+    expect(saying().map((p) => p.id)).toEqual(['memorize']);
+    const body = saying()[0]?.body.join(' ') ?? '';
+    for (const control of ['Memorize this list', 'Play all', 'Follow along']) expect(body, control).toContain(control);
+    expect(wordsOf(saying()[0]!)).toBeLessThan(HELP_MAX_WORDS);
+  });
+});
