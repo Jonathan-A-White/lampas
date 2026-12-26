@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.736",
+    "date": "2026-12-26",
+    "story": "mw-fi2wq9i.40",
+    "kind": "fixed",
+    "text": "The name at the top of the split is no longer squeezed away or cut off, sideways or with large text."
+  },
+  {
+    "version": "0.7.736",
+    "date": "2026-12-26",
+    "story": "mw-fi2wq9i.52",
+    "kind": "fixed",
+    "text": "after you delete something in Memory or About you, the tutor is no longer sent your earlier answers, so it should not repeat what you deleted."
+  },
+  {
     "version": "0.7.735",
     "date": "2026-12-26",
     "story": "mw-fi2wq9i.61",

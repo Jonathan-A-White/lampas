@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.736
+_2026-12-26_
+- Fixed: The name at the top of the split is no longer squeezed away or cut off, sideways or with large text.
+- Fixed: after you delete something in Memory or About you, the tutor is no longer sent your earlier answers, so it should not repeat what you deleted.
+
 ## 0.7.735
 _2026-12-26_
 - Fixed: the tutor gives the link to a book you own when you ask to read it, and names the grammar idea you are learning when you ask about it.
