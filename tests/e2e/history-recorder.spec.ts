@@ -143,10 +143,15 @@ test('a picked place and a talk link make two stops; Back, a sheet, the Verse vi
 
 test('after a close and an open, the phone’s Back to a chapter is a new stop of means back', async ({ page, context }) => {
   await openApp(page);
-  await pick(page, 'Genesis', 1);
-  await pick(page, 'John', 3);
-  await pick(page, 'Exodus', 2);
-  await expect.poll(async () => (await stops(page)).map(nameOf)).toEqual(['gen 1', 'jhn 3', 'exo 2']);
+  // each pick at a time of the test's own, a second on: a tab opened takes 'here' from the visit that began last (resume, src/history/journey.ts), which neither a Date held still nor the host's clock, stepping back, can say
+  const opened = await page.evaluate(() => Date.now());
+  for (const [i, [book, chapter]] of ([['Genesis', 1], ['John', 3], ['Exodus', 2]] as const).entries()) {
+    await page.clock.setFixedTime(opened + (i + 1) * 1000);
+    await pick(page, book, chapter);
+  }
+  await expect.poll(async () => namesOf(await stops(page))).toEqual(['exo 2', 'gen 1', 'jhn 3']);
+  // the table gives the stops back by id, which is no order to lean on (newId): the new ones are told by not being among these
+  const before = await stops(page);
   await page.close();
 
   const again = await context.newPage();
@@ -159,8 +164,13 @@ test('after a close and an open, the phone’s Back to a chapter is a new stop o
     await expect(chapterTitle(again, name)).toBeVisible();
   }
 
-  await expect.poll(async () => (await stops(again)).map(nameOf)).toEqual(['gen 1', 'jhn 3', 'exo 2', 'jhn 3', 'gen 1']);
-  expect((await stops(again)).slice(3).map((s) => s.means)).toEqual(['back', 'back']);
+  await expect.poll(async () => namesOf(await stops(again))).toEqual(['exo 2', 'gen 1', 'gen 1', 'jhn 3', 'jhn 3']);
+  const fresh = (await stops(again)).filter((s) => !before.some((b) => b.id === s.id));
+  expect(namesOf(fresh)).toEqual(['gen 1', 'jhn 3']);
+  const [genesis, john] = [stopOf(fresh, 'gen 1'), stopOf(fresh, 'jhn 3')];
+  expect([john.means, genesis.means]).toEqual(['back', 'back']);
+  // Exodus 2, then John 3, then Genesis 1: each new stop hangs from the one he stepped back from
+  expect([john.parent, genesis.parent]).toEqual([stopOf(before, 'exo 2').id, john.id]);
 });
 
 test('three chapters swiped through are one stop with three visits', async ({ page }) => {
