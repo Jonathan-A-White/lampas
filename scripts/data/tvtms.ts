@@ -1035,6 +1035,40 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'dan 2:39', head: 'You are the head of gold.', greek: 'dan 2:38' },
   { usfm: 'dan 3:8', tail: 'to the king, saying,', greek: 'dan 3:9' },
   { usfm: 'dan 7:28', head: 'Hitherto is the end of the matter.', greek: 'dan 7:27' },
+  // mw-u2w5klk.349.465, the verse edges of the chapters the pairing passes take next, each read against Swete's verses.
+  // 2 Kings 11:6 opens with the end of Swete's 11:5 (τὸ τρίτον ἐξ ὑμῶν εἰσελθέτω τὸ σάββατον καὶ φυλάξετε φυλακὴν οἴκου τοῦ βασιλέως ἐν τῷ πυλῶνι); 16:13 ends with the start of 16:14 (τὸ χαλκοῦν τὸ ἀπέναντι Κυρίου).
+  { usfm: '2ki 11:6', head: "Let a third part of you go in on the sabbath-day, and keep you⌃ the watch of the king's house in the porch;", greek: '2ki 11:5' },
+  { usfm: '2ki 16:13', tail: 'that was before the Lord.', greek: '2ki 16:14' },
+  // Deuteronomy 6:3 ends with the start of Swete's 6:4 (Καὶ ταῦτα τὰ δικαιώματα καὶ τὰ κρίματα ... ἐκ γῆς Αἰγύπτου).
+  { usfm: 'deu 6:3', tail: 'and these are the ordinances, and the judgments, which the Lord commanded the children of Israel in the wilderness, when they had gone forth from the land of Egypt.', greek: 'deu 6:4' },
+  // Ezekiel 13:6 opens with the end of Swete's 13:5 (οὐκ ἀνέστησαν οἱ λέγοντες Ἐν ἡμέρᾳ Κυρίου).
+  { usfm: 'ezk 13:6', head: 'In the day of the Lord, have not stood,', greek: 'ezk 13:5' },
+  // Isaiah: 1:14 opens with 1:13's νηστείαν καὶ ἀργίαν; 9:15 with 9:14's πρεσβύτην ... αὕτη ἡ ἀρχή; 10:23 with 10:22's λόγον συντελῶν καὶ συντέμνων ἐν δικαιοσύνῃ; 17:3 ends with 17:4's Τάδε λέγει Κύριος σαβαώθ;
+  // 21:8 opens with 21:7's ἀκρόασαι ἀκρόασιν πολλήν; 21:10 ends with 21:11's heading Τὸ ὅραμα τῆς Ἰδουμαίας; 22:24 ends with 22:25's τῇ ἡμέρᾳ ἐκείνῃ.
+  { usfm: 'isa 1:14', head: 'your fasting, and rest from work,', greek: 'isa 1:13' },
+  { usfm: 'isa 9:15', head: 'the old man, and them that respect persons, this is the head;', greek: 'isa 9:14' },
+  { usfm: 'isa 10:23', head: 'He will finish the work, and cut it short in righteousness:', greek: 'isa 10:22' },
+  { usfm: 'isa 17:3', tail: 'thus says the Lord of hosts.', greek: 'isa 17:4' },
+  { usfm: 'isa 21:8', head: 'Listen with great attention,', greek: 'isa 21:7' },
+  { usfm: 'isa 21:10', tail: 'THE VISION OF IDUMEA.', greek: 'isa 21:11' },
+  { usfm: 'isa 22:24', tail: 'in that day.', greek: 'isa 22:25' },
+  // Jeremiah: 15:15 ends with 15:16's ὑπὸ τῶν ἀθετούντων τοὺς λόγους σου; 17:23 opens with the end of 17:22 (καὶ οὐκ ἤκουσαν καὶ οὐκ ἔκλιναν τὸ οὖς αὐτῶν); 18:2 with the end of 18:1 (Ἰερεμίαν λέγων).
+  { usfm: 'jer 15:15', tail: 'from those who set at nothing your words;', greek: 'jer 15:16' },
+  { usfm: 'jer 17:23', head: 'But they listened not, and inclined not their ear,', greek: 'jer 17:22' },
+  { usfm: 'jer 18:2', head: 'Jeremias, saying,', greek: 'jer 18:1' },
+  // Job: 17:2 ends with 17:3's ἔκλεψαν δέ μου τὰ ὑπάρχοντα ἀλλότριοι; 18:12 opens with 18:11's ἐν λιμῷ στενῷ and 18:20 with 18:19's ἀλλ᾽ ἐν τοῖς αὐτοῦ ζήσονται ἕτεροι; 21:11 ends with 21:12's ἀναλαβόντες ψαλτήριον καὶ κιθάραν.
+  { usfm: 'job 17:2', tail: 'and strangers have stolen my goods.', greek: 'job 17:3' },
+  { usfm: 'job 18:12', head: 'vex him with distressing hunger:', greek: 'job 18:11' },
+  { usfm: 'job 18:20', head: 'But strangers shall dwell in his possessions:', greek: 'job 18:19' },
+  { usfm: 'job 21:11', tail: 'taking up the lute and harp;', greek: 'job 21:12' },
+  // Numbers 9:18 holds Swete's 9:18 and 9:19 (LXX2012_ROWS), and from 'And whenever the cloud shall be drawn' it is the Greek 9:19 (καὶ ὅταν ἐφέλκηται ἡ νεφέλη).
+  { usfm: 'num 9:18', tail: 'And whenever the cloud shall be drawn over the tabernacle for many days, then the children of Israel shall keep the charge of God, and they shall not remove.', greek: 'num 9:19' },
+  // Proverbs: 11:10 ends with 11:11's στόμασιν δὲ ἀσεβῶν κατεσκάφη; 16:27 opens with the end of 16:26 (ὁ μέντοι σκολιὸς ἐπὶ τῷ ἑαυτοῦ στόματι φορεῖ τὴν ἀπώλειαν).
+  { usfm: 'pro 11:10', tail: 'but by the mouth of ungodly men it is overthrown.', greek: 'pro 11:11' },
+  { usfm: 'pro 16:27', head: 'But the perverse bears destruction upon his own mouth:', greek: 'pro 16:26' },
+  // Psalm 73:6 opens with the end of Swete's 73:5 ('they cut down', ἐξέκοψαν) and holds its ὡς ἐν δρυμῷ ξύλων ἀξίναις ('with axes as in a wood of trees;').
+  { usfm: 'psa 73:6', head: 'they cut down', greek: 'psa 73:5' },
+  { usfm: 'psa 73:6', mid: 'with axes as in a wood of trees;', at: 'end', greek: 'psa 73:5' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */
