@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.732
+_2026-12-26_
+- New: History, in Tools, draws your path through the Bible, with a clock and arrows at the foot of the page, a shelf that glows where you read, a search that forgives a slip, your talks, and a place beside the passage.
+
 ## 0.7.730
 _2026-12-25_
 - Fixed: in the Septuagint's Daniel, three sentences that sat one verse away from their Greek now open their words when tapped (Daniel 2:38, 3:9 and 7:27).
