@@ -356,6 +356,7 @@ export const NEUTRAL_FEATURES: Readonly<Record<string, string>> = {
   'app-missing': 'a study app not on the phone: the shell',
   'app-on-phone': 'turning a study app On: the shell',
   'app-update': 'the update flow: the shell',
+  'silent-server': 'waits on a server that stays silent: the kits\' time limits, the same for every language',
   'sw-asset-guard': 'the service worker’s wait for the network: the shell and the chapter cache, the same for every language (mw-mr4xgrw.121, mw-mr4xgrw.129)',
   appearance: 'theme and text size: the shell (a language’s speed row is uc-voice-settings)',
   'ask-approach': 'Ask for another approach: the tutor’s mechanics',
