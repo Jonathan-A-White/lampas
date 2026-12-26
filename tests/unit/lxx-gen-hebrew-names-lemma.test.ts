@@ -57,3 +57,40 @@ describe.skipIf(!real.run)('the Hebrew names of Genesis ship under their own lem
     expect(at('Gen.46:25#3')).toBe('Βάλλα');
   });
 });
+
+// Story mw-u2w5klk.987 (a fold of .983 and .984): a name whose letters differ from the common noun's by an ending shipped under that noun: Ἀμνὼν (1Ch.3:14#1, 4:20#4) as ἀμνός, a lamb, and Ἀραὶ (2Sa.23:33#6)
+// as ἀρά, a curse; and Tobit's Ἔδναν (the same letters as ἔδνα, a bride's gifts). Every capital noun of these books' words is read, and the lower-case common words keep their lemma.
+describe.skipIf(!real.run)('a name is not shipped under the common noun its form looks like (mw-u2w5klk.983, .984)', () => {
+  let rows: Map<string, { form: string; lemma: string; morph: string }>;
+  beforeAll(async () => {
+    const input: DeriveInput = await loadInput(real.rawDir);
+    rows = new Map();
+    for (const book of ['1ch', '2sa', 'deu', 'tob']) {
+      const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
+      const joined = joinChoices(result, readChoiceDir(join('data', 'lxx', 'choices'), `${book}-`).choices);
+      const form = new Map(result.words.map((w) => [w.ref, w.form]));
+      for (const w of joined.rows) rows.set(w.ref, { form: form.get(w.ref) ?? '', lemma: nfc(w.lemma), morph: w.morph });
+    }
+  }, 40 * HOOK_TIMEOUT_MS);
+  const at = (ref: string): string => `${rows.get(ref)?.lemma} ${rows.get(ref)?.morph}`;
+
+  it('ships Ἀμνὼν as the man Ἀμνών, in the nominative (1Ch.3:14#1, 4:20#4)', () => {
+    expect(at('1Ch.3:14#1')).toBe(nfc('Ἀμνών N-NSM'));
+    expect(at('1Ch.4:20#4')).toBe(nfc('Ἀμνών N-NSM'));
+  });
+
+  it('ships Ἀραὶ as the name Ἀραί, Ammon\'s father (2Sa.23:33#6)', () => {
+    expect(at('2Sa.23:33#6')).toBe(nfc('Ἀραί N-GSM'));
+  });
+
+  it('ships Ἔδναν as Raguel\'s wife Ἔδνα, parsing kept (Tob.7:13#3, 11:1#18)', () => {
+    expect(at('Tob.7:13#3')).toBe(nfc('Ἔδνα N-ASF'));
+    expect(at('Tob.11:1#18')).toBe(nfc('Ἔδνα N-ASF'));
+  });
+
+  it('ships no capital noun under ἀμνός, ἀρά or ἔδνα, and leaves the curses of Deu.29:20 their lemma', () => {
+    const wrong = [...rows].filter(([, r]) => /^\p{Lu}/u.test(nfc(r.form)) && r.morph.startsWith('N-') && ['ἀμνός', 'ἀρά', 'ἔδνα'].map(nfc).includes(r.lemma)).map(([ref]) => ref);
+    expect(wrong).toEqual([]);
+    expect(at('Deu.29:20#28')).toBe(nfc('ἀρά N-NPF'));
+  });
+});

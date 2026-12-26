@@ -831,3 +831,32 @@ describe('a word with names near it says no longer that it has no candidate (mw-
     expect(completeReadings([word], () => nfc('βάλα'), undefined, parser, {})[0].notes).toContain(NOTE_NO_CANDIDATE);
   });
 });
+
+// Story mw-u2w5klk.987, a fold of .985 and .986. .985: Ezr.10:25#6 prints the man Φορός and ships him so; the same man's house is Φόρος at Neh.7:8#2 and 10:14#4, whose rows name Φορός and stayed guesses. .986:
+// Haggai's Δαρίου listed the two names the form makes up (Δαρίας, Δαρίος) ahead of the king Δαρεῖος.
+describe('one man\'s house has one lemma where Swete prints his name with two accents (mw-u2w5klk.985)', () => {
+  const tribute = (): WordCandidate[] => ['N-NSM', 'N-GSM', 'N-VSM'].map((m) => cand('φόρος', m, 429, 'rule: φοροσ as φοροσ (429 lemmas)'));
+  const verse = (forms: string[], at: number, capitalForm: (form: string) => boolean): string[] => {
+    const word: PendingWord = { ref: `x#${at}`, candidates: tribute(), notes: [NOTE_NOT_IN_NT] };
+    const context: CompleteContext = { capital: () => true, lowerCase: (form) => form === nfc('Φόρος'), capitalForm };
+    return completeReadings([word], (ref) => nfc(forms[Number(ref.split('#')[1]) - 1] ?? ''), undefined, parser, context)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const printed = (form: string): boolean => form === nfc('Φορός') || form === nfc('Φόρος');
+
+  it('lists Φορός beside Φόρος after υἱοὶ (Neh.7:8#2) and in the list of names (Neh.10:14#4)', () => {
+    has(verse(['υἱοὶ', 'Φόρος'], 2, printed), 'Φόρος N-GSM', 'Φορός N-GSM', 'Φορός N-NSM');
+    has(verse(['τοῦ', 'λαοῦ', 'Φόρος', 'Φααδμωάβ', 'Ἠλάμ'], 3, printed), 'Φορός N-NSM', 'Φορός N-GSM');
+  });
+
+  it('lists no second spelling where Swete writes it with a capital nowhere', () => {
+    expect(verse(['υἱοὶ', 'Φόρος'], 2, (form) => form === nfc('Φόρος')).some((r) => r.startsWith(nfc('Φορός')))).toBe(false);
+  });
+});
+
+describe('the king Δαρεῖος leads the names Haggai\'s Δαρίου makes up (mw-u2w5klk.986)', () => {
+  it('lists Δαρεῖος N-GSM first (Hag.1:1#6), and drops neither of the others', () => {
+    const got = listed('Δαρίου', [cand('Δαρίας', 'N-GSM', 1, 'form name'), cand('Δαρίος', 'N-GSM', 1, 'form name')]);
+    expect(got[0]).toBe(nfc('Δαρεῖος N-GSM'));
+    has(got, 'Δαρίας N-GSM', 'Δαρίος N-GSM');
+  });
+});

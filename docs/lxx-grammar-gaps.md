@@ -10,7 +10,7 @@ Derived without a Morpheus cache: none.
 
 * 476,129 words of the shipped chapters, 1084 distinct parsing codes (131 of the gaps below are in no chapter of the New Testament).
 * **283 codes have a table but no cell for the form** (4,775 words), 95 have a cell in another table than the one the word sheet shows (12,847 words), **0 have no table** though they are declined or conjugated (0 words), 17 are indeclinable and need none (121,915 words), 0 the ladder cannot read.
-* 0 lemmas have no lexicon entry and 4696 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
+* 0 lemmas have no lexicon entry and 4697 a blank one; 4 form ideas the text needs are in no table (voice-middle-deponent, voice-middle-or-passive-deponent, voice-passive-deponent, mood-optative), 21 of the 33 form ideas it needs are practised by no Reading lesson.
 
 How a gap is found: `tableFor(code, word)` (src/data/paradigms/index.ts) is the table the app shows the word. A code **has no cell** when no cell of that table (with the ideas the table itself teaches) carries every case, gender, number, person, tense, voice and mood the code names (a deponent voice is read as its voice); the ideas of the best cell that are missing are named.
 
@@ -500,7 +500,7 @@ None.
 | Ἀσσούρ | 40 | Ἀσσούρ· (Ἀσσούρ) Gen 10:11 |
 | Γαβαών | 40 | Γαβαών· (Γαβαών) Jos 10:10 |
 | γίγνομαι | 40 | Γενηθήτωσαν (γίγνομαι) Gen 1:14 |
-| Ἀσάφ | 38 | Ἀσὰφ (Ἀσάφ) 1ch 6:39 |
+| Ἀσάφ | 39 | Ἀσὰφ (Ἀσάφ) 1ch 6:39 |
 | Γαί | 38 | Γαί, (Γαί) Num 33:44 |
 | διασκεδάζω | 38 | διεσκέδασεν. (διασκεδάζω) Gen 17:14 |
 | ἐμπίπλημι | 38 | ἐμπλησθήτω (ἐμπίπλημι) Deu 33:23 |
@@ -518,12 +518,12 @@ None.
 | Βηρσάβεε | 33 | Βηρσάβεε. (Βηρσάβεε) 1sa 8:2 |
 | Γέθ | 33 | Γὲθ (Γέθ) 1sa 30:29 |
 | ἀνά-ποιέω | 32 | ἀναπεποιημένη (ἀνά-ποιέω) Lev 6:40 |
+| Ἀμνών | 31 | Ἀμνὼν (Ἀμνών) 2sa 3:2 |
 | Δαρεῖος | 30 | Δαρεῖος (Δαρεῖος) Ezr 6:1 |
 | ἔσθω | 30 | ἔσθων (ἔσθω) Lev 7:15 |
 | Καδής | 30 | Καδὴς (Καδής) Jos 14:6 |
 | Μεραρεί | 30 | Μεραρεί. (Μεραρεί) Gen 46:11 |
 | Ὀχοζείας | 30 | Ὀχοζείας (Ὀχοζείας) 1ki 22:40 |
-| Ἀμνών | 29 | Ἀμνὼν (Ἀμνών) 2sa 3:2 |
 | Γαβαά | 29 | Γαβαὰ (Γαβαά) Jdg 19:13 |
 | Γάλγαλα | 29 | Γάλγαλα (Γάλγαλα) Jos 22:10 |
 | Γοδολίας | 29 | Γοδολίας (Γοδολίας) 2ki 25:24 |
@@ -606,7 +606,7 @@ None.
 | Νήρ | 16 | Νὴρ (Νήρ) 1sa 14:51 |
 | Ῥαγουήλ | 16 | Ῥαγουὴλ (Ῥαγουήλ) Gen 25:3 |
 
-…and 4546 more.
+…and 4547 more.
 
 ## Ideas the Septuagint needs that no table teaches or no Reading lesson practises
 
@@ -614,13 +614,13 @@ Only the ideas that say which form a word is (a case, a gender, a number, a pers
 
 | Idea | Words | Codes | Tables | In a Reading lesson | In the New Testament |
 | --- | ---: | ---: | ---: | --- | --- |
-| number-singular | 251,757 | 568 | 19 | no | yes |
-| gender-masculine | 138,394 | 272 | 9 | no | yes |
-| number-plural | 94,776 | 494 | 19 | no | yes |
-| case-genitive | 85,477 | 153 | 9 | no | yes |
+| number-singular | 251,760 | 568 | 19 | no | yes |
+| gender-masculine | 138,395 | 272 | 9 | no | yes |
+| number-plural | 94,773 | 494 | 19 | no | yes |
+| case-genitive | 85,476 | 153 | 9 | no | yes |
 | case-accusative | 83,598 | 169 | 8 | no | yes |
-| case-nominative | 74,506 | 183 | 9 | no | yes |
-| gender-feminine | 72,880 | 193 | 9 | no | yes |
+| case-nominative | 74,507 | 183 | 9 | no | yes |
+| gender-feminine | 72,879 | 193 | 9 | no | yes |
 | voice-active | 53,975 | 219 | 11 | no | yes |
 | gender-neuter | 51,887 | 188 | 9 | no | yes |
 | mood-indicative | 51,243 | 198 | 9 | no | yes |
