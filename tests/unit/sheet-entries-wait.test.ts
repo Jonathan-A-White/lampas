@@ -1,7 +1,7 @@
 // tests/unit/sheet-entries-wait.test.ts — a step file that opens the app again after cleanup() waits for the closed sheets' history traversals first (mw-fnvjof.17.336, from mw-fnvjof.17.326's finding).
 // Unmounting an open sheet steps history back (src/ui/sheetBack.ts) and jsdom lands that popstate a task later, on a loaded host later still. A scenario that ends with a sheet open and a next one
 // that sets its address before the traversal lands opens on the screen beneath (Today), as reading-plan did before mw-5r3p30.629. tests/support/sheet-history.ts sheetEntriesGone() is the wait: no sheet depth is left.
-// A step file that queries role 'dialog' (it opens a sheet) and, in one function, calls cleanup() and then render(<App ... must call `await sheetEntriesGone()` between them, or be on NOT_YET below.
+// A step file that queries role 'dialog' or uses tests/support/find-dialog.ts (it opens a sheet) and, in one function, calls cleanup() and then render(<App ... must call `await sheetEntriesGone()` between them, or be on NOT_YET below.
 // NOT_YET is the files not yet swept (the sweep is mechanical: import sheetEntriesGone from tests/support/sheet-history and await it right after cleanup()): a story takes a file off the list when it adds the wait,
 // so the list only shrinks. A file that is not an offender, or is an offender with its wait added, fails its own entry here until it is removed.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -117,8 +117,8 @@ function unwaitedCleanups(text: string): number[] {
   return found;
 }
 
-/** Whether the file opens a sheet in a step: it asks for a role 'dialog'. */
-const opensSheets = (text: string): boolean => /ByRole\(\s*['"]dialog['"]/.test(text);
+/** Whether the file opens a sheet in a step: it asks for a role 'dialog', or reads one through tests/support/find-dialog.ts (mw-fi2wq9i.48). */
+const opensSheets = (text: string): boolean => /ByRole\(\s*['"]dialog['"]|support\/find-dialog['"]/.test(text);
 
 const stepFiles = readdirSync(DIR)
   .filter((name) => /\.steps\.tsx?$/.test(name))
