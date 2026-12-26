@@ -438,6 +438,62 @@ describe('with the switch turned Off, what an answer from History passed on is s
     holdsNothingOfHistory(await plain(talk(), {}, { ...scope, verse: chapter.verses[0] }));
   });
 
+  /** A request's text with letter case and spacing taken out of the comparison. */
+  const loose = (sent: unknown) => JSON.stringify(sent).toLowerCase().replace(/\s+/g, ' ');
+  const ELSEWHERE: TalkScope = { ...scope, verse: chapter.verses[0] };
+  const COPIED_LINE = `Note: READING the  cloud of witnesses,  HEBREWS 11. Often.`;
+  const COPIED_NOTE = `reading THE CLOUD of Witnesses,   hebrews 11.`;
+  const COPIED_GOAL = `Quiz me: reading the cloud of witnesses, hebrews  11.`;
+
+  it('a line, a note, a learned value and a study way line that copy a marked line in another talk, or after New talk, are held back too (mw-fi2wq9i.56)', async () => {
+    await fromHistory(talk(), { memory_update: [{ name: 'index', append: INDEX_LINE }] });
+    await db.talks.clear();
+    await plain(talk(), {
+      memory_update: [{ name: 'index', append: COPIED_LINE }],
+      profile_update: [{ field: 'note', value: COPIED_NOTE }, { field: 'background', value: COPIED_NOTE }],
+    });
+    await plain(talk(), { study_way_line: COPIED_GOAL }, quiz);
+    await keepStudyWayLine(COPIED_GOAL);
+    await db.talks.clear();
+    const on = await plain(talk(), {}, quiz);
+    expect(loose(on.memory)).toContain('note: reading the cloud of witnesses, hebrews 11. often.');
+    expect(on.learner_profile?.notes).toEqual([COPIED_NOTE]);
+    expect(on.study_way).toEqual([COPIED_GOAL]);
+    await db.talks.clear();
+    await switchTo('off');
+    for (const where of [scope, ELSEWHERE, quiz]) {
+      const sent = loose(await plain(talk(), {}, where));
+      expect(sent).not.toContain('cloud of witnesses');
+      expect(sent).not.toContain('hebrews 11');
+    }
+    // the words of that answer are not marked (ruling 2): it is kept as said
+    expect((await getIndex()).body).toContain(COPIED_LINE);
+  });
+
+  it('a note a History answer taught, copied into a memory line by another talk, is held back too (mw-fi2wq9i.56)', async () => {
+    await fromHistory(talk(), { profile_update: [{ field: 'note', value: NOTE }] });
+    await db.talks.clear();
+    await plain(talk(), { memory_update: [{ name: 'index', append: NOTE.toUpperCase() }] }, ELSEWHERE);
+    await db.talks.clear();
+    await switchTo('off');
+    expect(loose(await plain(talk()))).not.toContain('hebrews 11');
+  });
+
+  it('a plain answer in another talk that writes what holds no marked line is not marked, and is sent with the switch Off (mw-fi2wq9i.56)', async () => {
+    const line = 'He likes short answers.';
+    const note = 'Asks about the Word.';
+    // near the marked line, but not the whole of it
+    const near = 'Reading The Cloud of Witnesses again.';
+    await fromHistory(talk(), { memory_update: [{ name: 'index', append: INDEX_LINE }] });
+    await db.talks.clear();
+    await plain(talk(), { memory_update: [{ name: 'index', append: `${line}\n${near}` }], profile_update: [{ field: 'note', value: note }] }, ELSEWHERE);
+    await switchTo('off');
+    const request = await plain(talk());
+    expect(request.memory?.index).toContain(line);
+    expect(request.memory?.index).toContain(near);
+    expect(request.learner_profile?.notes).toEqual([note]);
+  });
+
   it('a note and a learned value a History answer taught are sent with the switch On and in no request with it Off', async () => {
     await fromHistory(talk(), { profile_update: [{ field: 'note', value: NOTE }, { field: 'background', value: BACKGROUND }] });
     await db.talks.clear();

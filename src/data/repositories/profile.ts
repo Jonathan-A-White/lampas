@@ -281,13 +281,13 @@ function applyUpdate(profile: Profile, talk: string, update: ProfileUpdate, now:
   return { profile: { ...profile, learned }, result: ownSet(profile, update.field) ? 'suggested' : 'applied' };
 }
 
-/** Keeps what the tutor learned in the talk `talk` (an answer's `profile_update`), and the field it asked about (`question`), in one transaction. `fromHistory` marks what an answer from History taught. */
-export function learnFromTalk(talk: string, updates: readonly ProfileUpdate[], question?: Learnable, now: number = Date.now(), fromHistory = false): Promise<UpdateResult[]> {
+/** Keeps what the tutor learned in the talk `talk` (an answer's `profile_update`), and the field it asked about (`question`), in one transaction. `fromHistory` marks what an answer from History taught, or says it of each value. */
+export function learnFromTalk(talk: string, updates: readonly ProfileUpdate[], question?: Learnable, now: number = Date.now(), fromHistory: boolean | ((value: string) => boolean) = false): Promise<UpdateResult[]> {
   return db.transaction('rw', db.settings, async (): Promise<UpdateResult[]> => {
     let profile = await read();
     const results: UpdateResult[] = [];
     for (const update of updates) {
-      const done = applyUpdate(profile, talk, update, now, fromHistory);
+      const done = applyUpdate(profile, talk, update, now, typeof fromHistory === 'function' ? fromHistory(update.value ?? '') : fromHistory);
       profile = done.profile;
       results.push(done.result);
     }

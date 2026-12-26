@@ -46,6 +46,18 @@ export function linesSentLater(answer: KeptOutside): string[] {
   return said.flatMap((line) => (typeof line === 'string' && line.trim() !== '' ? [line.trim()] : []));
 }
 
+const loosely = (text: string): string => text.normalize('NFC').toLowerCase().replace(/\s+/gu, ' ').trim();
+const WORD = '[\\p{L}\\p{M}\\p{N}]';
+
+/**
+ * Whether what an answer writes to be kept, letter case and spacing apart, holds the whole of a line or value already marked as from History (mw-fi2wq9i.56): it was sent to another talk, or
+ * to this one after New talk, and copied. Whole words only, so a marked '40' is not found in '1400'. A paraphrase is not looked for.
+ */
+export function copiesHistory(written: string, marked: readonly string[]): boolean {
+  const text = loosely(written);
+  return marked.map(loosely).some((line) => line !== '' && new RegExp(`(?<!${WORD})${line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!${WORD})`, 'u').test(text));
+}
+
 /** The lines an answer's memory_update writes, to be left out of the memory the tutor is told. */
 export const notedLines = (updates: readonly { append?: string; replace?: string }[] | undefined): string[] =>
   (updates ?? []).flatMap((u) => (u.append ?? u.replace ?? '').split('\n')).map((line) => line.trim()).filter((line) => line !== '');

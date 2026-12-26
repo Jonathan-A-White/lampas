@@ -9,6 +9,7 @@ import { db } from '../db';
 import { HISTORY_TUTOR_KEY } from '../toldTurns';
 import { BOOKS } from '../books';
 import { parseCanonReference } from '../../nav/links';
+import { getProfile } from './profile';
 import { dayOf } from './usage';
 
 const INDEX_KEY = 'memoryIndex';
@@ -137,6 +138,12 @@ export async function linesHeldFromTutor(): Promise<ReadonlySet<string>> {
   return new Set((await historyKeptFromTutor()) ? await readHistoryLines() : []);
 }
 
+/** Every line and value marked as from History, whatever the switch says: the lines listed here and the notes and learned values of the profile (mw-fi2wq9i.56). */
+export async function markedFromHistory(): Promise<string[]> {
+  const { notes, learned = [] } = await getProfile();
+  return [...(await readHistoryLines()), ...notes.filter((n) => n.fromHistory).map((n) => n.text), ...learned.filter((l) => l.fromHistory).map((l) => l.value)];
+}
+
 /** Keeps the lines noted on earlier turns, so that New talk (which deletes the turns) does not lose them. Writes nothing when there are none. */
 export function keepNotedHistoryLines(): Promise<void> {
   return db.transaction('rw', db.settings, db.talks, async () => {
@@ -148,8 +155,8 @@ export function keepNotedHistoryLines(): Promise<void> {
 
 /** Marks the `lines` an answer made from History is about to write in the memory (mw-fi2wq9i.51). One the memory holds already is not History's: he, or a plain answer, wrote it. */
 export function markHistoryLines(lines: readonly string[]): Promise<void> {
+  if (lines.length === 0) return Promise.resolve();
   return db.transaction('rw', db.settings, db.talks, async () => {
-    if (lines.length === 0) return;
     const there = new Set([(await readStoredIndex())?.body ?? '', ...(await readNotes()).map((n) => n.text)].flatMap(linesOf));
     const added = lines.map((line) => line.trim()).filter((line) => line !== '' && !there.has(line));
     await writeHistoryLines([...new Set([...(await readHistoryLines()), ...added])]);
