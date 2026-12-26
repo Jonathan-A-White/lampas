@@ -90,7 +90,7 @@ export async function meOf(d: TimedDoor, signal: AbortSignal): Promise<{ mill: s
   requireLicence();
   const response = await d.fetch('/me', { signal });
   if (!response.ok) throw new BackendStatusError(response.status, '/api/me');
-  const body = (await response.json()) as { mill?: unknown; features?: unknown };
+  const body = (await door.withTimeout(response.json(), false)) as { mill?: unknown; features?: unknown };
   const mill = typeof body.mill === 'string' ? body.mill.trim() : '';
   if (!mill) throw new Error('The backend names no mill key, so there is nowhere to send a grist.');
   return { mill, events: Array.isArray(body.features) && body.features.includes('events') };
@@ -100,10 +100,10 @@ const baseMime = (mime: string): string => mime.split(';')[0].trim().toLowerCase
 
 async function refusal(response: Response, fallback: string): Promise<string> {
   try {
-    const body = (await response.clone().json()) as { error?: unknown };
+    const body = (await door.withTimeout(response.clone().json(), false)) as { error?: unknown };
     if (typeof body.error === 'string' && body.error) return body.error;
   } catch {
-    // not JSON: the fallback says it
+    // not JSON, or a body that never ended: the fallback says it
   }
   return fallback;
 }

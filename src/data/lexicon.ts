@@ -4,6 +4,7 @@
 import { listUrl, type SourceLanguage } from './chapter';
 import { lemmaKeyOf } from './lemma';
 import { loadLxxLemmas } from './lxxChapter';
+import { within } from './within';
 import { getSetting } from '../settings/store';
 import { septuagintSetting } from '../settings/definitions/septuagint';
 
@@ -30,7 +31,8 @@ const lexicons: Partial<Record<SourceLanguage, Promise<LemmaLexicon>>> = {};
 export function loadLexicon(language: SourceLanguage = 'grc'): Promise<LemmaLexicon> {
   const held = lexicons[language];
   if (held) return held;
-  const request = fetch(file(language)).then(async (response) => {
+  const request = within(async (signal) => {
+    const response = await fetch(file(language), { signal });
     if (!response.ok) throw new Error(`Could not load the lexicon: ${response.status}`);
     return (await response.json()) as LemmaLexicon;
   });

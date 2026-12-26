@@ -6,6 +6,7 @@ import { BOOK_INDEX, CANON_INDEX } from '../bookIndex';
 import { referenceName } from '../books';
 import { headwordOf } from '../lemma';
 import { loadLxxIndex } from '../lxxChapter';
+import { within } from '../within';
 import { bestHit, cellName, cellsLanding, cellsOf, formFit, tableFor, type Hit } from './index';
 import type { OwnText, OwnUse, Paradigm, ParadigmCell, ParadigmRow } from './types';
 
@@ -144,13 +145,17 @@ export async function loadLemmaForms(lemma: string, reading: OwnText = 'nt'): Pr
   let request = loaded.get(key);
   if (!request) {
     const fetched: Promise<LemmaFile> = (reading === 'septuagint' ? septuagintVersion() : Promise.resolve('')).then(async (version) => {
-      const fetchFile = async (name: string): Promise<LemmaFile | undefined> => {
-        const response = await fetch(lemmaFormsUrl(name, version));
-        if (response.status === 404) return undefined;
-        if (!response.ok) throw new Error(`Could not load the forms of ${name}: ${response.status}`);
-        // a server that answers a missing file with its index page (a 200 of HTML) has no file either
-        return (await response.json().catch(() => undefined)) as LemmaFile | undefined;
-      };
+      const fetchFile = (name: string): Promise<LemmaFile | undefined> =>
+        within(async (signal) => {
+          const response = await fetch(lemmaFormsUrl(name, version), { signal });
+          if (response.status === 404) return undefined;
+          if (!response.ok) throw new Error(`Could not load the forms of ${name}: ${response.status}`);
+          // a server that answers a missing file with its index page (a 200 of HTML) has no file either; a body cut off by the give-up is a failure, not kept
+          return (await response.json().catch((err: unknown) => {
+            if (signal.aborted) throw err;
+            return undefined;
+          })) as LemmaFile | undefined;
+        });
       const own = await fetchFile(lemma);
       if (own) return own;
       // a Septuagint lemma written as a list ('ὕδωρ, ὕδατος') has its forms in the file of its headword when the build folded it there (scripts/build-lemma-forms.mjs foldSeptuagint)

@@ -146,7 +146,8 @@ CLAUDE.md's Tests keeps one short line for this; the bullet was moved here word 
 
 - Unit tests live in `tests/unit/`; shared fakes in `tests/support/` (`fake-registration.ts` fakes a
   service worker registration; `fake-postern.ts` is a Postern backend with a mill that opens the grist and answers it,
-  used by features/tutor.feature and, through `playwright-postern.ts`, by tests/e2e/tutor.spec.ts). Tests run in jsdom, `fake-indexeddb`, `TZ=UTC`.
+  used by features/tutor.feature and, through `playwright-postern.ts`, by tests/e2e/tutor.spec.ts; `stalled-fetch.ts` is a fetch that
+  never answers, or whose body never ends, and that rejects as a real one does when its signal is aborted). Tests run in jsdom, `fake-indexeddb`, `TZ=UTC`.
 
 What `fake-postern.ts` answers is in 'The tutor's tests' above; the speech, microphone and wake-word fakes are in the next section.
 

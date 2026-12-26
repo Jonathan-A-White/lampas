@@ -2,6 +2,7 @@
 // is (src/data/xrefIndex.ts): the source, its tag and a fingerprint a book. A book's file, public/xrefs/<book>.json (written by `npm run xrefs:build`, scripts/xrefs/build.ts), is not in the bundle or
 // the precache: the Reader fetches it as /xrefs/<book>.json?v=<fingerprint> once a book, only while Settings > Reading > Cross-references is On (src/xrefs/useXrefs.ts), and the worker keeps it in the
 // data cache beside the chapters (src/dataCache.ts isVersionedXrefs, serveChapter).
+import { within } from '../data/within';
 import { xrefBookUrl } from '../data/xrefIndex';
 
 export { XREF_INDEX, xrefBookUrl, type XrefIndex } from '../data/xrefIndex';
@@ -36,15 +37,14 @@ export function loadXrefBook(book: string): Promise<XrefBookFile | null> {
   if (kept) return kept;
   const url = xrefBookUrl(book);
   if (!url) return Promise.resolve(null);
-  const loading = fetch(url)
-    .then(async (response) => {
-      if (!response.ok) throw new Error(`${url}: ${response.status}`);
-      return (await response.json()) as XrefBookFile;
-    })
-    .catch(() => {
-      asked.delete(book);
-      return null;
-    });
+  const loading = within(async (signal) => {
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error(`${url}: ${response.status}`);
+    return (await response.json()) as XrefBookFile;
+  }).catch(() => {
+    asked.delete(book);
+    return null;
+  });
   asked.set(book, loading);
   return loading;
 }
