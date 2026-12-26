@@ -3,12 +3,24 @@
 // the vocative of the article T-VSM, which the New Testament has hardly any of and the tables hold no cell for.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { join, sep } from 'node:path';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { codeGaps, collectCodes, gapsMarkdown, ideaNeeds, lexiconGaps, runGrammarGaps, type ShippedChapter } from '../../scripts/lxx/grammar-gaps';
 import { OLD_TESTAMENT } from '../../scripts/lxx/report';
 import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 import { putCache } from '../support/morpheus-cache';
+
+/** How often each file of the New Testament's data (public/data) was read by this file's process, the scripts it imports included (mw-u2w5klk.349.476). */
+const testamentReads = vi.hoisted(() => new Map<string, number>());
+vi.mock('node:fs', async (importOriginal) => {
+  const real = await importOriginal<typeof import('node:fs')>();
+  const readFileSync = ((...args: Parameters<typeof real.readFileSync>) => {
+    const path = String(args[0]);
+    if (path.startsWith(['public', 'data', ''].join(sep))) testamentReads.set(path, (testamentReads.get(path) ?? 0) + 1);
+    return real.readFileSync(...args);
+  }) as typeof real.readFileSync;
+  return { ...real, default: { ...real, readFileSync }, readFileSync };
+});
 
 const word = (t: string, l: string, p: string) => ({ t, l, p });
 
@@ -122,6 +134,15 @@ describe('the Morpheus caches the grammar-gaps doc was written from', () => {
     const all = join(tmp(), 'gaps.md');
     run(dir, all, tmp());
     expect(readFileSync(all, 'utf8')).toContain(without(ALL));
+  });
+
+  // mw-u2w5klk.349.476: read anew on each run, public/data's 120 MB made this file outrun its 40 s on a loaded host
+  it('reads each chapter of the New Testament once, however many runs a process makes', () => {
+    const dir = shipped();
+    run(dir, join(tmp(), 'gaps.md'), tmp());
+    run(dir, join(tmp(), 'gaps.md'), tmp());
+    expect(testamentReads.size).toBeGreaterThan(0);
+    expect(Math.max(...testamentReads.values())).toBe(1);
   });
 
   it('leaves the doc as it is, naming both lists and --force, on a host with fewer caches than it was written with', () => {
