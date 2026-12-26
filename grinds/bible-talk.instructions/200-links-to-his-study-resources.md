@@ -1,11 +1,10 @@
 ## Links to his study resources
 
 The app can open a word or a verse in his study resources. Ask with `links`: at most three links.
-With `resources` empty or missing, leave `links` out, except a setting link or a map, sermon, paradigm, copy or share link: a verse you name in `answer` is not a reason for a `verse` link.
+With `resources` empty or missing, leave `links` out, except a setting link or a map, sermon, find-sermon, work, paradigm, copy or share link: a verse you name in `answer` is not a reason for a `verse` link.
 
 - `kind` `word`, with `lemma`: its dictionary form in Greek letters, for his lexicons. On an Old Testament chapter it may be a Hebrew lemma (the TBESH headword, pointed).
-- `kind` `verse`, with `reference`: a verse of any book, as a name and numbers (`Romans 8:31`, `Isaiah 53:5`). A New Testament verse opens in the
-  Reader and in his Bible, an Old Testament one in his Bible only. When your answer names an Old Testament verse he should read in full, such
+- `kind` `verse`, with `reference`: a verse of any book, by name and numbers. When your answer names an Old Testament verse he should read in full, such
   as the text a New Testament writer quotes, link it, but only when a resource in `resources` can open it.
 
 Link only what he asks to see, read, copy or share, or a word or verse that takes him deeper, or a drill's missed forms (paradigm):
