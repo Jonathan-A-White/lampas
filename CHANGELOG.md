@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.737
+_2026-12-26_
+- Fixed: Help now says where your verse lists are and what you can do with them.
+- Fixed: With Tutor may see History off, something from your history that the tutor copied into its memory or notes in another talk is now held back too.
+
 ## 0.7.736
 _2026-12-26_
 - Fixed: The name at the top of the split is no longer squeezed away or cut off, sideways or with large text.

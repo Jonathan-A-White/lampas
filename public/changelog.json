@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.737",
+    "date": "2026-12-26",
+    "story": "mw-fi2wq9i.58",
+    "kind": "fixed",
+    "text": "Help now says where your verse lists are and what you can do with them."
+  },
+  {
+    "version": "0.7.737",
+    "date": "2026-12-26",
+    "story": "mw-fi2wq9i.56",
+    "kind": "fixed",
+    "text": "With Tutor may see History off, something from your history that the tutor copied into its memory or notes in another talk is now held back too."
+  },
+  {
     "version": "0.7.736",
     "date": "2026-12-26",
     "story": "mw-fi2wq9i.40",
