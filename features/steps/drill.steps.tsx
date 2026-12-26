@@ -22,6 +22,8 @@ import { listDrillResults } from '../../src/data/repositories';
 import { clearBus } from '../../src/events/bus';
 import { stopReading } from '../../src/speech/readAloud';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
+import { getButton, queryButton } from '../../tests/support/find-button';
+import { findDialog, getDialog, queryDialog } from '../../tests/support/find-dialog';
 import { seedHisWords } from '../../tests/support/his-words';
 import { findMenuButton, openTool } from '../../tests/unit/openSettings';
 import { closeDatabase } from './close-database';
@@ -66,11 +68,11 @@ async function openLampasFresh(): Promise<void> {
 
 async function openDrill(): Promise<void> {
   // The Test button is in the Words header, which the Reader's Settings opens.
-  if (!screen.queryByRole('button', { name: 'Test' })) {
+  if (!queryButton('Test')) {
     await openTool(user, 'Words');
   }
-  await user.click(await screen.findByRole('button', { name: 'Test' }));
-  await user.click(await screen.findByRole('button', { name: 'Parsing drill: Romans 8' }));
+  await user.click(await waitFor(() => getButton('Test')));
+  await user.click(await waitFor(() => getButton('Parsing drill: Romans 8')));
   await screen.findByRole('heading', { name: 'Parsing drill' });
   await screen.findByTestId('drill-word');
 }
@@ -195,8 +197,8 @@ describeFeature(feature, ({ Scenario }) => {
       expect(wordOnScreen()).toHaveTextContent(verse?.g[Number(wordOnScreen().dataset.at)].t ?? '');
       expectStep('pos');
       expect(options()).toHaveLength(4);
-      expect(screen.getByRole('button', { name: 'Ask the tutor' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Talk about it' })).toBeInTheDocument();
+      expect(getButton('Ask the tutor')).toBeInTheDocument();
+      expect(getButton('Talk about it')).toBeInTheDocument();
     });
     When('he answers every step of every question rightly', () => playRound(() => true));
     Then('ten different words he knows were asked, each beginning with its part of speech', async () => {
@@ -251,10 +253,10 @@ describeFeature(feature, ({ Scenario }) => {
     When('he opens the Parsing drill from the Test screen', openDrill);
     And('he taps Talk about it', async () => {
       verse = Number(wordOnScreen().dataset.verse);
-      await user.click(screen.getByRole('button', { name: 'Talk about it' }));
+      await user.click(getButton('Talk about it'));
     });
     Then('the Talk sheet opens on the verse of that word', async () => {
-      const sheet = await screen.findByRole('dialog', { name: `Talk about Romans 8:${verse}` });
+      const sheet = await findDialog(`Talk about Romans 8:${verse}`);
       expect(sheet).toBeInTheDocument();
     });
   });
@@ -272,21 +274,21 @@ describeFeature(feature, ({ Scenario }) => {
       expect(screen.getByRole('group', { name })).toBeInTheDocument();
     });
     And('the row has the lesson of the idea of the mood', () => {
-      expect(within(studyRow()).getByRole('button', { name: moodLesson() })).toBeInTheDocument();
+      expect(getButton(moodLesson(), studyRow())).toBeInTheDocument();
     });
     And('the row has a table of the word with its cell lit', () => {
       expect(studyRow().querySelector('[data-study="paradigm"]')).not.toBeNull();
     });
     When('he taps the lesson of the idea of the mood', async () => {
-      await user.click(within(studyRow()).getByRole('button', { name: moodLesson() }));
+      await user.click(getButton(moodLesson(), studyRow()));
     });
     Then('the lesson of the idea of the mood is open over the drill', async () => {
-      const sheet = await screen.findByRole('dialog', { name: 'Idea' });
+      const sheet = await findDialog('Idea');
       expect(within(sheet).getByRole('heading', { name: moodLesson().replace('Lesson: ', '') })).toBeInTheDocument();
     });
     When('he closes the lesson', async () => {
-      await user.click(within(screen.getByRole('dialog', { name: 'Idea' })).getByRole('button', { name: 'Done' }));
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Idea' })).toBeNull());
+      await user.click(getButton('Done', getDialog('Idea')));
+      await waitFor(() => expect(queryDialog('Idea')).toBeNull());
     });
     Then('the drill is on the same step with its {string} row', (_, name: string) => {
       expectStep('mood');
@@ -312,7 +314,7 @@ describeFeature(feature, ({ Scenario }) => {
     });
     And('the {string} has the lesson of the idea of the part of speech missed', (_, name: string) => {
       const list = screen.getByRole('group', { name });
-      expect(within(list).getByRole('button', { name: posLesson(firstCode) })).toBeInTheDocument();
+      expect(getButton(posLesson(firstCode), list)).toBeInTheDocument();
     });
   });
 
@@ -355,21 +357,21 @@ describeFeature(feature, ({ Scenario }) => {
     When('he opens the Parsing drill from the Test screen', openDrill);
     Then('the drill\'s Grammar row has Any chosen', async () => {
       const row = await within(screen.getByTestId('drill-settings')).findByRole('group', { name: 'Grammar' });
-      expect(within(row).getByRole('button', { name: 'Any' })).toHaveAttribute('aria-pressed', 'true');
+      expect(getButton('Any', row)).toHaveAttribute('aria-pressed', 'true');
     });
     When('he taps Solid on the drill\'s Grammar row', async () => {
       const row = await within(screen.getByTestId('drill-settings')).findByRole('group', { name: 'Grammar' });
-      await user.click(within(row).getByRole('button', { name: 'Solid' }));
+      await user.click(getButton('Solid', row));
     });
     Then('the Weave\'s Grammar setting is solid', async () => {
       await waitFor(async () => expect(await getWeaveGrammar()).toBe('solid'));
     });
     And('the drill says no form fits his settings and offers Use Any grammar', async () => {
       expect(await screen.findByTestId('drill-none')).toHaveTextContent('No form of Romans 8 fits your settings.');
-      expect(screen.getByRole('button', { name: 'Use Any grammar' })).toBeInTheDocument();
+      expect(getButton('Use Any grammar')).toBeInTheDocument();
     });
     When('he taps Use Any grammar', async () => {
-      await user.click(screen.getByRole('button', { name: 'Use Any grammar' }));
+      await user.click(getButton('Use Any grammar'));
     });
     Then('the Weave\'s Grammar setting is any', async () => {
       await waitFor(async () => expect(await getWeaveGrammar()).toBe('any'));
@@ -387,13 +389,13 @@ describeFeature(feature, ({ Scenario }) => {
     Given('Lampas is opened for the first time', openLampasFresh);
     When('he opens the Parsing drill from the Test screen', openDrill);
     Then('the drill\'s Words row has Off chosen', async () => {
-      expect(within(await wordsRow()).getByRole('button', { name: 'Off' })).toHaveAttribute('aria-pressed', 'true');
+      expect(getButton('Off', await wordsRow())).toHaveAttribute('aria-pressed', 'true');
     });
     And('the drill says Off and + Learning ask the same words here', () => {
       expect(screen.getByTestId('drill-settings')).toHaveTextContent(SAME);
     });
     When('he taps + Learning on the drill\'s Words row', async () => {
-      await user.click(within(await wordsRow()).getByRole('button', { name: '+ Learning' }));
+      await user.click(getButton('+ Learning', await wordsRow()));
       await screen.findByTestId('drill-word');
     });
     Then('the drill says Off and + Learning ask the same words here', async () => {
@@ -401,7 +403,7 @@ describeFeature(feature, ({ Scenario }) => {
       await waitFor(() => expect(screen.getByTestId('drill-settings')).toHaveTextContent(SAME));
     });
     When('he taps Solid on the drill\'s Words row', async () => {
-      await user.click(within(await wordsRow()).getByRole('button', { name: 'Solid' }));
+      await user.click(getButton('Solid', await wordsRow()));
     });
     Then('the drill does not say Off and + Learning ask the same words here', async () => {
       await waitFor(() => expect(screen.getByTestId('drill-settings')).not.toHaveTextContent(SAME));
@@ -442,24 +444,24 @@ describeFeature(feature, ({ Scenario }) => {
     When('he opens the Parsing drill from the Test screen', openDrill);
     And('he answers one step and goes back to Test', async () => {
       await answer(true);
-      await user.click(await screen.findByRole('button', { name: '‹ Test' }));
+      await user.click(await waitFor(() => getButton('‹ Test')));
     });
     And('he opens the Parsing drill from the Test screen again', async () => {
-      await user.click(await screen.findByRole('button', { name: 'Parsing drill: Romans 8' }));
+      await user.click(await waitFor(() => getButton('Parsing drill: Romans 8')));
       await screen.findByRole('heading', { name: 'Parsing drill' });
     });
     Then('the drill offers Resume and New round', async () => {
       expect(await screen.findByText('Round left unfinished')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Resume' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'New round' })).toBeInTheDocument();
+      expect(getButton('Resume')).toBeInTheDocument();
+      expect(getButton('New round')).toBeInTheDocument();
     });
     When('he taps Solid on the drill\'s Grammar row', async () => {
       const row = await within(screen.getByTestId('drill-settings')).findByRole('group', { name: 'Grammar' });
-      await user.click(within(row).getByRole('button', { name: 'Solid' }));
+      await user.click(getButton('Solid', row));
     });
     Then('the drill no longer offers Resume', async () => {
       await screen.findByTestId('drill-word');
-      expect(screen.queryByRole('button', { name: 'Resume' })).toBeNull();
+      expect(queryButton('Resume')).toBeNull();
       expect(screen.queryByText('Round left unfinished')).toBeNull();
     });
     And('no form asked in the whole round needs the participle', async () => {

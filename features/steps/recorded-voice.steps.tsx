@@ -23,6 +23,7 @@ import { resetMediaSession } from '../../src/speech/mediaSession';
 import { speakWord } from '../../src/speech/greek';
 import { askTranscriber } from '../../src/speech/askTranscriber';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
+import { getButton, isHidden } from '../../tests/support/find-button';
 import { FakeRecognizer, stubRecognizer } from '../../tests/support/fake-recognizer';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
 import { seedHisWords } from '../../tests/support/his-words';
@@ -144,8 +145,10 @@ const footEl = () => viewEl().querySelector<HTMLElement>('[data-verse-bar]') as 
 
 const speakingBars = () => Array.from(document.querySelectorAll<HTMLElement>("[data-testid='speaking-bar']"));
 const speakingBar = () => screen.getByRole('region', { name: 'Speaking' });
-const barLabels = () => within(speakingBar()).getAllByRole('button').map((b) => b.textContent);
-const onSpeakingBar = (name: string) => user.click(within(speakingBar()).getByRole('button', { name, exact: true }));
+/** The buttons under `root` that are not hidden, read from the markup: a role query reads styles to do it. */
+const shownButtons = (root: HTMLElement): HTMLElement[] => Array.from(root.querySelectorAll<HTMLElement>('button, [role="button"]')).filter((b) => !isHidden(b));
+const barLabels = () => shownButtons(speakingBar()).map((b) => b.textContent);
+const onSpeakingBar = (name: string) => user.click(getButton(name, speakingBar()));
 const passageVerse = (n: number): HTMLElement => {
   const el = viewEl().querySelector<HTMLElement>(`[data-passage-verse="${n}"]`);
   if (!el) throw new Error(`no passage verse ${n}`);
@@ -182,7 +185,7 @@ const feature = await loadFeature('features/recorded-voice.feature');
 describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   const opened = 'John 3 is open in English with the recorded voice chosen';
   const tapHeader = async (_: unknown, name: string) => {
-    await user.click(screen.getByRole('button', { name, exact: true }));
+    await user.click(getButton(name));
   };
   const passes = (_: unknown, n: number) => {
     act(() => audio.advanceTo(endOf(n) + 0.01));
@@ -200,8 +203,8 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     expect(bar()).toBeNull();
   };
   const selectAndReadFromHere = async (_: unknown, n: number) => {
-    await user.click(within(verseEl(n)).getByRole('button', { name: `Verse ${n}` }));
-    await user.click(screen.getByRole('button', { name: 'Read from here' }));
+    await user.click(getButton(`Verse ${n}`, verseEl(n)));
+    await user.click(getButton('Read from here'));
   };
 
   Scenario('Play reads John 3 from the recording and the verse being read follows its timings', ({ Given, When, Then, And }) => {
@@ -231,7 +234,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   Scenario("A verse's play button reads that verse of the recording and stops at its end", ({ Given, When, Then, And }) => {
     Given(opened, () => open());
     When('he taps the play button of verse {int}', async (_, n: number) => {
-      await user.click(within(verseEl(n)).getByRole('button', { name: 'Hear the verse' }));
+      await user.click(getButton('Hear the verse', verseEl(n)));
     });
     Then('the audio element plays the recording from the start of verse {int}', async (_, n: number) => {
       await waitFor(() => expect(audio.playing()).toBe(recordingElement()));
@@ -250,11 +253,11 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   Scenario('A Listen on a section reads the section from the recording and offers Play again', ({ Given, When, Then, And }) => {
     Given(opened, () => open());
     When('he taps the heading {string}', async (_, text: string) => {
-      await user.click(within(headingEl(text)).getByRole('button'));
+      await user.click(getButton(/./, headingEl(text)));
       await screen.findByRole('region', { name: 'Verse view' });
     });
     And('he taps {string}', async (_, name: string) => {
-      await user.click(within(footEl()).getByRole('button', { name, exact: true }));
+      await user.click(getButton(name, footEl()));
     });
     Then('the audio element plays the section from its own first verse, with no announcement', async () => {
       await waitFor(() => expect(audio.playing()).toBe(recordingElement()));
@@ -272,7 +275,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
       expect(read).toEqual(Array.from({ length: 21 }, (_, i) => i + 1));
     });
     And('the Listen foot offers {string}', async (_, label: string) => {
-      await waitFor(() => expect(within(footEl()).getByRole('button', { name: label, exact: true })).toBeInTheDocument());
+      await waitFor(() => expect(getButton(label, footEl())).toBeInTheDocument());
     });
   });
 
@@ -403,7 +406,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
   };
   const firstIsResume = async () => {
     await waitFor(() => expect(barLabels()).toEqual(['Previous verse', 'Resume', 'Restart', 'Next verse', 'Stop']));
-    const first = within(speakingBar()).getByRole('button', { name: 'Resume', exact: true });
+    const first = getButton('Resume', speakingBar());
     expect(first).toHaveAttribute('data-primary', 'true');
     expect(first).toHaveAttribute('data-action', 'resume');
     expect(speakingBar()).toHaveAttribute('data-state', 'paused');
@@ -430,10 +433,10 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     expect(element().currentTime).toBe(startOf(1));
   };
   const tapListen = async (_: unknown, name: string) => {
-    await user.click(within(footEl()).getByRole('button', { name, exact: true }));
+    await user.click(getButton(name, footEl()));
   };
   const tapSectionHeading = async (_: unknown, text: string) => {
-    await user.click(within(headingEl(text)).getByRole('button'));
+    await user.click(getButton(/./, headingEl(text)));
     await screen.findByRole('region', { name: 'Verse view' });
   };
   const noBar = () => expect(speakingBars()).toHaveLength(0);
@@ -444,8 +447,9 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     And('the recording passes the end of verse {int}', passes);
     Then('the speaking bar is playing and shows Previous verse, Pause, Restart, Next verse and Stop', () => barPlaying());
     And('the header shows no Pause or Stop', () => {
-      expect(screen.getAllByRole('button', { name: 'Pause' })).toEqual([within(speakingBar()).getByRole('button', { name: 'Pause' })]);
-      expect(screen.getAllByRole('button', { name: 'Stop' })).toEqual([within(speakingBar()).getByRole('button', { name: 'Stop' })]);
+      // getButton fails on two: the one Pause and the one Stop on the screen are the speaking bar's
+      expect(getButton('Pause')).toBe(getButton('Pause', speakingBar()));
+      expect(getButton('Stop')).toBe(getButton('Stop', speakingBar()));
       expect(getReading().onBar).toBe(true);
     });
     When('he taps "Pause" on the speaking bar', async () => {
@@ -521,7 +525,7 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     And('he taps {string} in the Verse view', tapListen);
     And('the recording passes the end of verse {int}', passes);
     And('he long presses the first word of verse {int} in the passage', async (_, n: number) => {
-      await holdWord(within(passageVerse(n)).getAllByRole('button')[0]);
+      await holdWord(shownButtons(passageVerse(n))[0]);
     });
     Then('the audio element was paused before the word was spoken', async () => {
       await waitFor(() => expect(playingWhenSpoken.length).toBeGreaterThan(0));
