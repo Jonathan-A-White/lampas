@@ -492,7 +492,7 @@ Isa.10:29#21	N-ASF	Ῥαμᾶ		0.80
 Isa.10:29#23	N-GSM	Σαούλ		0.80	
 Isa.10:30#3	N-GSM	Γαλείμ	unsure	0.50	model: unsure
 Isa.10:30#4	V-FDI-3S	ἐπακούω		0.80	
-Isa.10:30#6	N-DSF	Σά	guess	0.40	guess: the model chose outside the candidates
+Isa.10:30#6	N-DSF	Σά		0.80	
 Isa.10:30#7	V-FDI-3S	ἐπακούω		0.80	
 Isa.10:30#9	N-DSF	Ἀναθώθ		0.80	
 Isa.10:31#3	N-NSF	Μαδεβηνά		0.80	

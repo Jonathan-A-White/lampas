@@ -13,7 +13,7 @@ import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 // Psalms with the model pass (story mw-u2w5klk.349.13; the Governor's 2026-11-10 'I tap removed and get this', Genesis 20:1, for every book). Psalms has a Morpheus cache on the Laptop (docs/lxx-align/psa.txt records 'Morpheus mapping: 12.'), but this block
 // ships with --no-morpheus on Psalms alone, so it needs only the pinned raw sources (data/raw/lxx, this checkout's or the Laptop's lent ones: tests/support/lxx-real-data.ts lxxRawData) and judges the same chapters on every host.
-// The chapters of the pass are the files of data/lxx/align (psa-<nn>.tsv), done in the order the ship ships them: the first chapter left (Psalms 37 at this story) is the next batch's. Each file's reasons for a content word left with no Greek
+// The chapters of the pass are the files of data/lxx/align (psa-<nn>.tsv), done in the order the ship ships them: the first chapter left (Psalms 60 after mw-u2w5klk.349.445) is the next batch's. Each file's reasons for a content word left with no Greek
 // are in data/lxx/align/psa.expect.json (the generic checks of the Genesis block read it too, on a host with the Genesis cache).
 const real = lxxRawData();
 describe.skipIf(!real.run)('Psalms with the model pass', () => {
@@ -47,6 +47,14 @@ describe.skipIf(!real.run)('Psalms with the model pass', () => {
     expect(MODELLED_PSA.length).toBeGreaterThan(0);
     expect(MODELLED_PSA).toEqual(psa.shipped.slice(0, MODELLED_PSA.length));
     expect(stale).toEqual([]);
+  });
+
+  // mw-u2w5klk.349.445: the second slice of the book, Psalms 37 to 59 as the ship ships them (41, 44 and 49 are not shipped)
+  it('has a model file for every shipped psalm from 37 to 59', () => {
+    const psa = shipped.books.find((b) => b.code === 'psa')!;
+    const slice = psa.shipped.filter((n) => n >= 37 && n <= 59);
+    expect(slice).toEqual([37, 38, 39, 40, 42, 43, 45, 46, 47, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]);
+    expect(MODELLED_PSA).toEqual(expect.arrayContaining(slice));
   });
 
   it('leaves no remainder chunk in a chapter of the pass: every English chunk is aligned, the model\'s or one of the function words the aligner left', () => {

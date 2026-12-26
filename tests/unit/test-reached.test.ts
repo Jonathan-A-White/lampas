@@ -2,7 +2,7 @@
 // npm run test:reached (scripts/test-reached.ts, docs/test-reached.md; mw-svhwiaj.1): the tests a change can reach, on a small made-up tree, and the stages with a stand-in runner.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, matchesGlob, relative, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { folderTree, mentionsOf, reach, relativeImports } from '../../scripts/tests/reach';
 import { ALIAS, isTest, listed, pick, readList, replayReport, runStages, wholeSuiteReasons, type Pick } from '../../scripts/test-reached';
@@ -182,8 +182,37 @@ describe('when the whole suite runs', () => {
   });
 });
 
+const fromRoot = (path: string): string => relative(process.cwd(), resolve(path)).replaceAll('\\', '/');
+
+// isTest and STOOD_ON are kept by hand beside vitest.config.ts, and are held to it here (mw-svhwiaj.44). The config is read as this run has it:
+// MW_TIMING=skip leaves its include as written; the runs that change the include (MW_TIMING=only, the build part) do not take this file.
+describe('the config and the short run', () => {
+  const include = config.test!.include!;
+  const taken = (path: string): boolean => include.some((glob) => matchesGlob(path, glob));
+  const braces = (glob: string): string[] => {
+    const choice = /\{([^{}]*)\}/.exec(glob);
+    return choice ? choice[1].split(',').flatMap((one) => braces(glob.replace(choice[0], one))) : [glob];
+  };
+
+  it('isTest takes what test.include takes, and nothing else', () => {
+    // made-up paths: each glob filled in, then names and endings in folders a test could be put in (written from '/', so the reach rule does not take them for folders this test reads)
+    const filled = include.flatMap(braces).flatMap((glob) => ['', 'deep/er/'].map((deep) => glob.replaceAll('**/', deep).replaceAll('*', 'x')));
+    const folders = ['/', '/src/', '/scripts/', '/tests/', '/tests/unit/', '/tests/unit/deep/er/', '/tests/support/', '/tests/e2e/', '/features/', '/features/steps/', '/features/steps/deep/er/'];
+    const others = folders.flatMap((folder) => ['x', 'x.test', 'x.spec', 'x.steps'].flatMap((name) => ['ts', 'tsx', 'mts', 'js', 'jsx', 'mjs'].map((ending) => `${folder.slice(1)}${name}.${ending}`)));
+    expect(filled.length).toBeGreaterThan(0);
+    expect(filled.filter((path) => !taken(path))).toEqual([]);
+    expect([...filled, ...others].filter((path) => isTest(path) !== taken(path))).toEqual([]);
+  });
+
+  it('every setupFiles and globalSetup entry matches a STOOD_ON pattern, so a change to it brings the whole suite', () => {
+    expect(CONFIG_SET_UP.length).toBeGreaterThan(1);
+    expect(CONFIG_SET_UP.filter((file) => wholeSuiteReasons([file], texts({}, {})).length === 0)).toEqual([]);
+  });
+});
+
 // The set-up files themselves and what they import, read from this checkout (mw-svhwiaj.22): a change to a module every test stands on brings the whole suite.
-const SET_UP = ['tests/setup.ts', 'tests/global-setup.ts', 'vite.config.ts', 'vitest.config.ts'];
+const CONFIG_SET_UP = [config.test!.setupFiles, config.test!.globalSetup].flat().map((path) => fromRoot(path!));
+const SET_UP = [...CONFIG_SET_UP, 'vite.config.ts', 'vitest.config.ts'];
 /** what runs inside every test, or sets up every run */
 const UNDER_EVERY_TEST = ['src/ui/settle.ts', 'tests/support/timeouts.ts', 'tests/support/run-tmp.ts', 'tests/support/lxx-real-data.ts', 'tests/support/build-part.ts', 'tests/support/pwa-register.ts'];
 /** what only the app's build reads, or a few tests stand on: docs/test-reached.md says which */
@@ -203,7 +232,7 @@ describe('a module every test stands on', () => {
     expect(of(file).whole).toEqual([]);
   });
 
-  it('every relative import of the four set-up files is said to be one or the other', () => {
+  it('every relative import of the set-up files is said to be one or the other', () => {
     const imported = SET_UP.flatMap((from) => mentionsOf(from, readFileSync(from, 'utf8')).imports.map((name) => relativeImports()(name, from, existsSync)).filter((to) => to !== null));
     expect(imported.length).toBeGreaterThan(5);
     expect(imported.filter((to) => !UNDER_EVERY_TEST.includes(to) && !PART_ONLY.includes(to))).toEqual([]);
@@ -211,7 +240,7 @@ describe('a module every test stands on', () => {
 
   it("the short run's ALIAS is vitest.config.ts's resolve.alias, so an alias added there is followed too", () => {
     const aliases = Object.entries(config.resolve!.alias as Record<string, string>);
-    expect(ALIAS).toEqual(Object.fromEntries(aliases.map(([name, path]) => [name, relative(process.cwd(), path).replaceAll('\\', '/').replace(/\.tsx?$/, '')])));
+    expect(ALIAS).toEqual(Object.fromEntries(aliases.map(([name, path]) => [name, fromRoot(path).replace(/\.tsx?$/, '')])));
   });
 
   it('is followed through what it imports, a file the change took away too', () => {

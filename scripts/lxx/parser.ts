@@ -718,10 +718,12 @@ function declinedNameReadingsOf(form: string): Array<{ lemma: string; morph: str
     // the genitive in -ου and the dative in -ῳ of a masculine in -ος (Ἁγγαίου, Ἁγγαίῳ), and of one in -ας after a consonant and an iota (Ἀζαρίου of Ἀζαρίας, Ἰωσίου, Σεδεκίου); the long ending's acute on a diphthong is the circumflex of the nominative
     const stem = f.endsWith('ου') ? f.slice(0, -2) : f.slice(0, -1);
     const gender = f.endsWith('ου') ? 'GSM' : 'DSM';
-    add(`${stem.normalize('NFD').replace(/([αεο]ι)\u0301$/u, '$1\u0342').normalize('NFC')}ος`, `N-${gender}`);
+    const inOs = `${stem.normalize('NFD').replace(/([αεο]ι)\u0301$/u, '$1\u0342').normalize('NFC')}ος`;
     const before = /(\p{L})ι\u0301$/u.exec(stem.normalize('NFD').toLowerCase())?.[1];
     // (after an ε too, a name in -είας: Ἀμεσσείου, Ὀχοζείου, which TBESG's -εῖος does not name; story mw-u2w5klk.802)
     if (before && (!'αεηιουω'.includes(before) || before === 'ε')) add(`${stem}ας`, `N-${gender}`);
+    // the -ίας and -είας lemma first (story mw-u2w5klk.981): the -ιος or -εῖος beside it is mostly a name no one has (Ὀχοζεῖος for Ὀχοζείας, Ναθανίος)
+    add(inOs, `N-${gender}`);
   } else if (f.endsWith('ῃ')) {
     // the dative of a masculine in -ης with the accent earlier (Παθούρῃ, Κορείτῃ, Μαδιανείτῃ: story mw-u2w5klk.510)
     add(`${f.slice(0, -1)}ης`, 'N-DSM');

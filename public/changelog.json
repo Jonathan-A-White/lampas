@@ -1,5 +1,33 @@
 [
   {
+    "version": "0.7.730",
+    "date": "2026-12-25",
+    "story": "mw-u2w5klk.349.450",
+    "kind": "fixed",
+    "text": "in the Septuagint's Daniel, three sentences that sat one verse away from their Greek now open their words when tapped (Daniel 2:38, 3:9 and 7:27)."
+  },
+  {
+    "version": "0.7.729",
+    "date": "2026-12-25",
+    "story": "mw-u2w5klk.349.445",
+    "kind": "fixed",
+    "text": "In Psalms 38 to 60 (Greek 37 to 59) read from the Greek Old Testament, tapping an English word now opens the Greek word it translates, where there is one."
+  },
+  {
+    "version": "0.7.728",
+    "date": "2026-12-25",
+    "story": "mw-u2w5klk.981",
+    "kind": "fixed",
+    "text": "Four names in the Greek Old Testament are no longer marked as guesses."
+  },
+  {
+    "version": "0.7.727",
+    "date": "2026-12-25",
+    "story": "mw-u2w5klk.349.434",
+    "kind": "fixed",
+    "text": "In 1 Chronicles chapters 9 to 18, tapping an English word of the Old Testament now opens the Greek word behind it."
+  },
+  {
     "version": "0.7.724",
     "date": "2026-12-24",
     "story": "mw-mr4xgrw.129",

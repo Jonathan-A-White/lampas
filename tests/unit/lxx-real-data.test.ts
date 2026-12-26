@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { LXX2012_RAW } from '../../scripts/data/lxx2012';
 import { TVTMS_RAW } from '../../scripts/data/tvtms';
-import { chosenBooks, decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, RAW_MARKERS, snapshotMorpheus, WATCHED } from '../support/lxx-real-data';
+import { changedAgainstMain, chosenBooks, decideLxxRealData, type LxxProbe, lxxRawData, mappingDir, RAW_MARKERS, snapshotMorpheus, WATCHED } from '../support/lxx-real-data';
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -215,6 +216,67 @@ describe('the Morpheus cache the real-data tests read (mw-u2w5klk.501)', () => {
       expect(readdirSync(scratch)).toEqual([]);
     } finally {
       rmSync(scratch, { recursive: true, force: true });
+    }
+  });
+});
+
+// Story mw-fnvjof.17.529: the daily whole pass runs in a scratch checkout of main, so the sources are borrowed and nothing differs from main; that read as 'the work touches none of WATCHED', and the pass said
+// 'all pass' over every skipped real-data test
+describe('a run of main itself on borrowed sources (mw-fnvjof.17.529)', () => {
+  const lent = { have: sourcesIn(SRC) };
+  const linked = { have: sourcesIn(CWD), links: [`${CWD}/data/raw`, `${CWD}/data/lxx/morpheus`] };
+
+  it('runs, lent or through links, when nothing differs from main, and says so', () => {
+    for (const [name, sources] of Object.entries({ lent, linked })) {
+      const r = decideLxxRealData(probe({ ...sources, changed: [] }));
+      expect(r.run, name).toBe(true);
+      expect(r.line, name).toContain('nothing differs from main, so this is a run of main itself');
+      expect(r.line, name).not.toContain('\n');
+    }
+  });
+
+  it('still skips, with the line it had, when the work differs from main in nothing watched', () => {
+    for (const [name, sources] of Object.entries({ lent, linked })) {
+      const r = decideLxxRealData(probe({ ...sources, changed: ['src/App.tsx'] }));
+      expect(r.run, name).toBe(false);
+      expect(r.line, name).toContain(`SKIPPED, the sources are borrowed from ${name === 'lent' ? SRC : 'this checkout'} and the work touches none of`);
+    }
+  });
+
+  it('still skips a run of main with no sources anywhere, or with LAMPAS_LXX_REAL=skip', () => {
+    const nowhere = decideLxxRealData(probe({ changed: [] }));
+    expect(nowhere.run).toBe(false);
+    expect(nowhere.line).toMatch(/SKIPPED/);
+    const told = decideLxxRealData(probe({ ...lent, changed: [], env: { LAMPAS_LXX_REAL: 'skip' } }));
+    expect(told.run).toBe(false);
+    expect(told.line).toContain('LAMPAS_LXX_REAL=skip');
+  });
+
+  it('is told by changedAgainstMain: nothing at main or an older commit of it, something once a file is untracked or committed on a branch', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lampas-real-data-main-'));
+    const git = (...args: string[]): string => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd: dir, encoding: 'utf8' }).trim();
+    const commit = (file: string): void => {
+      writeFileSync(join(dir, file), file);
+      git('add', file);
+      git('commit', '-q', '-m', file);
+    };
+    try {
+      git('init', '-q', '-b', 'main');
+      commit('one');
+      const older = git('rev-parse', 'HEAD');
+      commit('two');
+      expect(changedAgainstMain(dir), 'at main').toEqual([]);
+      git('checkout', '-q', '--detach', older);
+      expect(changedAgainstMain(dir), 'at an older commit of main').toEqual([]);
+      git('checkout', '-q', 'main');
+      writeFileSync(join(dir, 'loose'), '');
+      expect(changedAgainstMain(dir), 'an untracked file').toEqual(['loose']);
+      rmSync(join(dir, 'loose'));
+      git('checkout', '-q', '-b', 'work');
+      commit('three');
+      expect(changedAgainstMain(dir), 'a commit on a branch').toEqual(['three']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 });

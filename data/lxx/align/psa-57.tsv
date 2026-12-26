@@ -1,0 +1,97 @@
+ref	run	text	g	mark	confidence
+Psa.57:1	1	by	-		0.80
+Psa.57:1	2	a	-		0.80
+Psa.57:2	1	you⌃ do	-		0.80
+Psa.57:2	2	then	2		0.80
+Psa.57:2	2	do you⌃	-		0.80
+Psa.57:2	3	rightly,	5		0.80
+Psa.57:2	3	you⌃	-		0.80
+Psa.57:2	4	of	-		0.80
+Psa.57:3	1	iniquities	4		0.80
+Psa.57:3	2	your	-		0.80
+Psa.57:3	3	your	-		0.80
+Psa.57:4	1	Sinners	2		0.80
+Psa.57:4	1	have	-		0.80
+Psa.57:4	1	gone astray	0		0.80
+Psa.57:4	2	the	-		0.80
+Psa.57:4	3	they go	-		0.80
+Psa.57:4	4	the	-		0.80
+Psa.57:4	5	they	-		0.80
+Psa.57:5	1	venom	0		0.80
+Psa.57:5	1	is	-		0.80
+Psa.57:5	1	like	2,3,4		0.80
+Psa.57:5	1	that of a	-		0.80
+Psa.57:5	1	serpent;	5,6		0.80
+Psa.57:5	2	that of a	-		0.80
+Psa.57:5	3	that	-		0.80
+Psa.57:6	1	will	-		0.80
+Psa.57:6	2	the	-		0.80
+Psa.57:6	3	of charmers,	-		0.80
+Psa.57:6	3	nor	6		0.80
+Psa.57:6	3	heed the	-		0.80
+Psa.57:6	4	the	-		0.80
+Psa.57:7	1	has	-		0.80
+Psa.57:7	1	crushed	2		0.80
+Psa.57:7	2	teeth	3,4		0.80
+Psa.57:7	3	has	-		0.80
+Psa.57:7	3	broken	14		0.80
+Psa.57:7	4	of	-		0.80
+Psa.57:8	1	They	-		0.80
+Psa.57:8	1	shall utterly pass away	0		0.80
+Psa.57:8	1	like	1		0.80
+Psa.57:8	2	running through:	3		0.80
+Psa.57:8	2	he shall bend	4		0.80
+Psa.57:8	2	his	-		0.80
+Psa.57:8	3	till	8,9		0.80
+Psa.57:8	4	shall	-		0.80
+Psa.57:9	1	They shall be destroyed	-		0.80
+Psa.57:9	2	the	-		0.80
+Psa.57:9	3	has	-		0.80
+Psa.57:9	4	they have	-		0.80
+Psa.57:10	1	thorns	-		0.80
+Psa.57:10	1	feel	2		0.80
+Psa.57:10	2	he shall	-		0.80
+Psa.57:10	3	up	-		0.80
+Psa.57:10	4	his	-		0.80
+Psa.57:11	1	The	-		0.80
+Psa.57:11	1	righteous	1		0.80
+Psa.57:11	1	shall	-		0.80
+Psa.57:11	1	rejoice	0		0.80
+Psa.57:11	2	he	-		0.80
+Psa.57:11	3	the	-		0.80
+Psa.57:11	4	of the	-		0.80
+Psa.57:11	5	shall	-		0.80
+Psa.57:11	6	his	-		0.80
+Psa.57:11	7	of	-		0.80
+Psa.57:12	1	a	-		0.80
+Psa.57:12	2	shall	-		0.80
+Psa.57:12	3	Verily	3		0.80
+Psa.57:12	3	then	4		0.80
+Psa.57:12	3	there	-		0.80
+Psa.57:12	4	a	-		0.80
+Psa.57:12	5	for	-		0.80
+Psa.57:12	6	righteous:	8		0.80
+Psa.57:12	6	verily	9		0.80
+Psa.57:12	6	there	-		0.80
+Psa.57:12	7	a	-		0.80
+Psa.57:12	8	that	-		0.80
+Psa.57:1	ok	memorial.	8		0.80
+Psa.57:2	ok	indeed	1		0.80
+Psa.57:3	ok	plot	13		0.80
+Psa.57:7	ok	cheek-teeth	11		0.80
+Psa.57:12	ok	reward	6		0.80
+Psa.57:3	fix	you⌃ work	5		0.80
+Psa.57:3	fix	your hands	10,11,12		0.80
+Psa.57:5	fix	Their venom	0,1		0.80
+Psa.57:6	fix	charm	5		0.80
+Psa.57:6	fix	charmers,	4		0.80
+Psa.57:6	fix	prepared skillfully	7		0.80
+Psa.57:8	fix	his bow	5,6,7		0.80
+Psa.57:8	fix	they shall fail.	10		0.80
+Psa.57:9	fix	wax:	1		0.80
+Psa.57:9	fix	They shall be destroyed	4		0.80
+Psa.57:10	fix	your thorns	4,5		0.80
+Psa.57:10	fix	white thorn,	6,7		0.80
+Psa.57:10	fix	you	14		0.80
+Psa.57:11	fix	he shall wash	9		0.80
+Psa.57:11	fix	his hands	6,7,8		0.80

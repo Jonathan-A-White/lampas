@@ -1,0 +1,66 @@
+ref	run	text	g	mark	confidence
+Psa.46:1	1	a	-		0.80
+Psa.46:1	2	of	-		0.80
+Psa.46:2	1	your	-		0.80
+Psa.46:2	2	you⌃	-		0.80
+Psa.46:2	2	nations;	2		0.80
+Psa.46:2	2	shout	5		0.80
+Psa.46:2	2	to	6		0.80
+Psa.46:2	3	a	-		0.80
+Psa.46:2	4	of	-		0.80
+Psa.46:3	1	the	-		0.80
+Psa.46:3	2	most	-		0.80
+Psa.46:3	3	is	-		0.80
+Psa.46:3	4	he is a	-		0.80
+Psa.46:4	1	He has	-		0.80
+Psa.46:4	2	the	-		0.80
+Psa.46:4	3	under	-		0.80
+Psa.46:4	3	us,	2		0.80
+Psa.46:4	4	the	-		0.80
+Psa.46:4	5	our	8		0.80
+Psa.46:5	1	has	-		0.80
+Psa.46:5	2	out his	-		0.80
+Psa.46:5	3	for us,	1		0.80
+Psa.46:5	4	of	-		0.80
+Psa.46:5	5	he	-		0.80
+Psa.46:6	1	is	-		0.80
+Psa.46:6	2	up	-		0.80
+Psa.46:6	3	a	-		0.80
+Psa.46:6	4	the	-		0.80
+Psa.46:6	5	a	-		0.80
+Psa.46:6	6	of a	-		0.80
+Psa.46:7	1	praises	-		0.80
+Psa.46:7	1	to	1		0.80
+Psa.46:7	1	our	3		0.80
+Psa.46:7	2	sing	-		0.80
+Psa.46:7	3	praises	-		0.80
+Psa.46:7	3	to	6		0.80
+Psa.46:7	3	our	8		0.80
+Psa.46:7	4	sing	-		0.80
+Psa.46:8	1	is	-		0.80
+Psa.46:8	2	of	-		0.80
+Psa.46:8	3	sing	-		0.80
+Psa.46:8	4	with	-		0.80
+Psa.46:9	1	the	-		0.80
+Psa.46:9	2	of	-		0.80
+Psa.46:9	3	holiness.	11		0.80
+Psa.46:10	1	The	-		0.80
+Psa.46:10	2	of the	-		0.80
+Psa.46:10	3	are	-		0.80
+Psa.46:10	4	of	-		0.80
+Psa.46:10	5	ones of	-		0.80
+Psa.46:10	6	have been	-		0.80
+Psa.46:4	ok	subdued	0		0.80
+Psa.46:8	ok	understanding.	8		0.80
+Psa.46:10	ok	greatly	14		0.80
+Psa.46:10	ok	exalted.	15		0.80
+Psa.46:3	fix	most high	2		0.80
+Psa.46:5	fix	He has chosen	0		0.80
+Psa.46:5	fix	his inheritance	3,4		0.80
+Psa.46:6	fix	is gone up	0		0.80
+Psa.46:7	fix	Sing praises	0		0.80
+Psa.46:7	fix	sing praises:	4		0.80
+Psa.46:7	fix	sing praises	5		0.80
+Psa.46:7	fix	sing praises.	9		0.80
+Psa.46:8	fix	sing praises	7		0.80
+Psa.46:10	fix	mighty ones	10,11		0.80

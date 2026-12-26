@@ -1,0 +1,131 @@
+ref	run	text	g	mark	confidence
+Psa.38:1	1	end,	2		0.80
+Psa.38:1	1	a	-		0.80
+Psa.38:1	2	of David,	6,7		0.80
+Psa.38:1	2	to	3		0.80
+Psa.38:2	1	I	-		0.80
+Psa.38:2	2	will take heed	-		0.80
+Psa.38:2	2	to	-		0.80
+Psa.38:2	2	my ways,	2,3		0.80
+Psa.38:2	2	that	5		0.80
+Psa.38:2	3	my	-		0.80
+Psa.38:2	4	a	-		0.80
+Psa.38:2	5	on	-		0.80
+Psa.38:2	5	my	-		0.80
+Psa.38:2	6	while	-		0.80
+Psa.38:2	6	the	19		0.80
+Psa.38:2	6	sinner	20		0.80
+Psa.38:2	6	stood	18		0.80
+Psa.38:2	7	presence.	-		0.80
+Psa.38:3	1	I was	-		0.80
+Psa.38:3	2	myself,	-		0.80
+Psa.38:3	3	kept silence	4		0.80
+Psa.38:3	4	words;	-		0.80
+Psa.38:3	5	grief	9		0.80
+Psa.38:3	5	was renewed.	11		0.80
+Psa.38:4	1	grew hot	0		0.80
+Psa.38:4	1	within	4		0.80
+Psa.38:4	2	a	-		0.80
+Psa.38:4	3	would kindle	11		0.80
+Psa.38:4	4	my	-		0.80
+Psa.38:5	1	O	-		0.80
+Psa.38:5	2	to know	-		0.80
+Psa.38:5	3	of	9		0.80
+Psa.38:5	3	my	-		0.80
+Psa.38:5	4	what	12		0.80
+Psa.38:5	4	it	-		0.80
+Psa.38:5	5	may	-		0.80
+Psa.38:5	6	what	16		0.80
+Psa.38:6	1	you have	-		0.80
+Psa.38:6	2	existence	8		0.80
+Psa.38:6	2	is	-		0.80
+Psa.38:6	3	nay,	14		0.80
+Psa.38:6	3	every	18		0.80
+Psa.38:6	4	is	-		0.80
+Psa.38:6	4	altogether	16		0.80
+Psa.38:6	4	vanity.	17		0.80
+Psa.38:7	1	Surely	0,1		0.80
+Psa.38:7	2	walks	4		0.80
+Psa.38:7	3	a shadow;	3		0.80
+Psa.38:7	3	nay,	6		0.80
+Psa.38:7	3	he is disquieted in	-		0.80
+Psa.38:7	4	he	-		0.80
+Psa.38:7	5	treasures,	-		0.80
+Psa.38:7	6	for whom	13		0.80
+Psa.38:7	6	he shall	-		0.80
+Psa.38:8	1	is	-		0.80
+Psa.38:8	2	expectation?	-		0.80
+Psa.38:8	2	is it	-		0.80
+Psa.38:8	3	ground of hope	10,11		0.80
+Psa.38:8	4	Pause.	-		0.80
+Psa.38:9	1	Deliver	-		0.80
+Psa.38:9	2	transgressions:	2,3		0.80
+Psa.38:9	2	you have made	-		0.80
+Psa.38:9	3	a	-		0.80
+Psa.38:9	4	to the	-		0.80
+Psa.38:10	1	was	-		0.80
+Psa.38:10	2	my	-		0.80
+Psa.38:10	3	he that	10		0.80
+Psa.38:11	1	Remove	0		0.80
+Psa.38:11	2	scourges	3,4		0.80
+Psa.38:11	3	have fainted by reason	13		0.80
+Psa.38:11	4	of	9		0.80
+Psa.38:12	1	You chasten	4		0.80
+Psa.38:12	2	iniquity,	3		0.80
+Psa.38:12	3	you make	-		0.80
+Psa.38:12	4	life	10,11		0.80
+Psa.38:12	4	to consume	-		0.80
+Psa.38:12	5	like	8		0.80
+Psa.38:12	5	a	-		0.80
+Psa.38:12	6	web;	-		0.80
+Psa.38:12	6	nay,	13		0.80
+Psa.38:12	6	every	16		0.80
+Psa.38:12	7	is disquieted	15		0.80
+Psa.38:12	7	in	-		0.80
+Psa.38:13	1	O Lord,	-		0.80
+Psa.38:13	2	to	1		0.80
+Psa.38:13	3	supplication:	5,6		0.80
+Psa.38:13	3	attend to	8		0.80
+Psa.38:13	4	am	-		0.80
+Psa.38:13	4	a sojourner	15		0.80
+Psa.38:13	5	a	-		0.80
+Psa.38:13	6	were.	-		0.80
+Psa.38:14	1	I may be	-		0.80
+Psa.38:14	2	be	-		0.80
+Psa.38:6	ok	made	2		0.80
+Psa.38:6	ok	nothing	11		0.80
+Psa.38:12	ok	his	12		0.80
+Psa.38:14	ok	Spare	0		0.80
+Psa.38:2	fix	I will take heed	1		0.80
+Psa.38:2	fix	my ways,	2,3,4		0.80
+Psa.38:2	fix	guard	15		0.80
+Psa.38:2	fix	I sin	7		0.80
+Psa.38:2	fix	my tongue:	9,10		0.80
+Psa.38:2	fix	I set	11		0.80
+Psa.38:2	fix	my mouth,	12,13,14		0.80
+Psa.38:2	fix	while	16,17		0.80
+Psa.38:2	fix	in my presence.	21,22		0.80
+Psa.38:3	fix	I was dumb,	0		0.80
+Psa.38:3	fix	humbled myself,	2		0.80
+Psa.38:3	fix	good words;	6		0.80
+Psa.38:4	fix	I spoke	13		0.80
+Psa.38:4	fix	my meditation:	8,9,10		0.80
+Psa.38:5	fix	make me to know	0,1		0.80
+Psa.38:5	fix	I may know	15		0.80
+Psa.38:5	fix	my days,	10,11		0.80
+Psa.38:7	fix	he is disquieted	8		0.80
+Psa.38:7	fix	lays up treasures,	9		0.80
+Psa.38:8	fix	what	2		0.80
+Psa.38:8	fix	expectation?	3,4		0.80
+Psa.38:9	fix	Deliver me	5,6		0.80
+Psa.38:9	fix	my transgressions:	2,3,4		0.80
+Psa.38:9	fix	you have made me	9,10		0.80
+Psa.38:10	fix	I was dumb,	0		0.80
+Psa.38:10	fix	my mouth;	4,5,6		0.80
+Psa.38:11	fix	me:	2		0.80
+Psa.38:11	fix	I	12		0.80
+Psa.38:12	fix	to consume away	7		0.80
+Psa.38:12	fix	spider's web;	9		0.80
+Psa.38:13	fix	I am	16,17		0.80
+Psa.38:13	fix	be not silent,	12,13		0.80
+Psa.38:14	fix	be no more.	9,10,11		0.80

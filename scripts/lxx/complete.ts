@@ -109,6 +109,8 @@
 //      (2Ki.4:42#5) already passed on main.
 //  36. the capital spelling of a lower-case word, and the king beside the singer (story mw-u2w5klk.960, slice 2 of that fold, of .817 and .818): a word in lower case whose capital spelling Swete writes mid-clause is also
 //      offered that spelling's names, after its own readings, when it reads as no noun or adjective (κύρου, Ezr.5:17#21: Κῦρος; `lowerCaseSpelledName`); Ἀσάφ leads the king Ἀσά, whom TAGNT writes with its letters (`ownSpellingFirst`).
+//  37. a fold of .976 and .980 (story mw-u2w5klk.981): a capital mid-clause on a word Swete also writes in lower case is the name too where the word before introduces a name or a list of names follows it (Φόρος,
+//      Neh.7:8#2 and 10:14#4; Λοβόν, Ἐμάς, Γάλα; `nameAlsoInLowerCase`); and a word the listing gives a reading no longer says it has no candidate (Βάλα, Gen.46:21#4).
 import { cngOf, withCng } from './agreement';
 import { NOTE_NO_CANDIDATE, NOTE_NOT_IN_NT, type DerivedWord, type PendingWord, type WordCandidate } from './derive';
 import { morpheusKey, voicesOf, type MorpheusCache } from './morpheus';
@@ -1871,10 +1873,42 @@ export function completeReadings(
     // the name of a word in lower case (story mw-u2w5klk.960): after nameVersusCommon, so the word's own readings lead and no common word is added under the name
     const spelled = lowerCaseSpelledName(settled.candidates, form, word.notes, context, morpheus, parser.names ?? NO_NAMES);
     if (spelled.length) settled.candidates = [...settled.candidates, ...spelled];
+    // a name Swete writes in lower case elsewhere too, which the rules above leave alone for that (story mw-u2w5klk.981)
+    const introduced = nameAlsoInLowerCase(settled.candidates, form, word.ref, formOf, context);
+    if (introduced.length) settled.candidates = [...settled.candidates, ...introduced];
     // the order, last, so that no reading is added or dropped by it: a form the New Testament lacks has the readings a lexicon's analysis of the form itself gives lead the rules' that it does not (story mw-u2w5klk.848)
     const ordered = ownSpellingFirst(known && !isCapital(form) && word.notes.includes(NOTE_NOT_IN_NT) ? morpheusFirst(settled.candidates, known.analyses) : settled.candidates);
-    return settled.added || near.length || spelled.length ? { ...named, candidates: ordered, notes: named.notes.includes(NOTE_COMPLETED) ? named.notes : [...named.notes, NOTE_COMPLETED] } : { ...named, candidates: ordered };
+    // (a word the listing now gives a reading is no longer one for the model to guess: story mw-u2w5klk.981)
+    const notes = ordered.some((c) => !c.hidden) ? named.notes.filter((n) => n !== NOTE_NO_CANDIDATE) : named.notes;
+    const added = settled.added || near.length || spelled.length || introduced.length;
+    return { ...named, candidates: ordered, notes: added && !notes.includes(NOTE_COMPLETED) ? [...notes, NOTE_COMPLETED] : notes };
   });
+}
+
+export const VIA_NAME_ALSO_LOWER = 'a capital mid-clause on a word Swete also writes in lower case, where the words round it say a name (υἱοὶ Φόρος, Neh.7:8#2; καὶ Λοβόν, Deu.1:1#25): the form as the name\'s lemma, in every case of both genders, after the word\'s own readings';
+
+/** The words a name follows (bare letters): υἱός and θυγάτηρ, the article, καί and δέ, and the prepositions. */
+const INTRODUCES_A_NAME: ReadonlySet<string> = new Set(
+  'υιοι υιοσ υιου υιω υιον υιων υιοισ θυγατηρ θυγατερα και δε τον του τω την τησ τη ο η το των τοισ τουσ τα τασ οι αι εν εξ εκ εισ εωσ απο προσ'.split(' '),
+);
+
+/**
+ * A capital mid-clause on a word Swete also writes in lower case is a speech's first word far more often than a name (Τί, Τάδε, Ἀνάβηθι), so the name rules above leave it alone (`lowerCase`). Here it is a name too
+ * only where the words round it say so: the word before it introduces a name (`INTRODUCES_A_NAME`), or the two after it are capitals Swete writes in no lower case and Greek does not decline (a list: Φόρος, Φααδμωάβ,
+ * Ἠλάμ, Neh.10:14#4). Not where the listing has a name already, where a reading is a verb's or a particle's, for πᾶς, or for a form that is only a genitive or a dative of the common word (Σιαγόνος, Ὑψίστου).
+ */
+function nameAlsoInLowerCase(candidates: readonly WordCandidate[], form: string, ref: string, formOf: (ref: string) => string, context: CompleteContext): WordCandidate[] {
+  const nfc = form.normalize('NFC');
+  if (!context.capital?.(ref) || !context.lowerCase?.(form) || !isCapital(nfc) || !/^[\p{Script=Greek}]+$/u.test(nfc) || [...nfc].length < 2) return [];
+  const shown = candidates.filter((c) => !c.hidden);
+  if (shown.length === 0 || shown.some((c) => isCapital(c.lemma) || !/^[NAS]-/.test(c.morph) || bareOf(c.lemma) === 'πασ') || shown.every((c) => /^[GD]/.test(cngOf(c.morph) ?? ''))) return [];
+  const at = /^(.*#)(\d+)$/.exec(ref);
+  if (!at) return [];
+  const nearby = (offset: number): string => formOf(`${at[1]}${Number(at[2]) + offset}`) ?? '';
+  const indeclinable = (f: string): boolean => isCapital(f) && !context.lowerCase?.(f) && formNameLemma(f) !== undefined;
+  if (!(Number(at[2]) > 1 && INTRODUCES_A_NAME.has(bareOf(nearby(-1)))) && !(indeclinable(nearby(1)) && indeclinable(nearby(2)))) return [];
+  const lemma = nfc.normalize('NFD').replaceAll('\u0300', '\u0301').normalize('NFC');
+  return formNameCandidates(lemma).map((n) => ({ ...beside(n.lemma, n.morph, VIA_NAME_ALSO_LOWER), source: 'form' as const }));
 }
 
 export const VIA_NAME_SPELLED_WITH_CAPITAL = 'a word in lower case that Swete writes with a capital elsewhere: the name of that spelling (κύρου, the king Κῦρος), after the word\'s own readings';

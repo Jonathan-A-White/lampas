@@ -1,0 +1,125 @@
+ref	run	text	g	mark	confidence
+1ch.14:1	1	of	-		0.80
+1ch.14:1	2	timbers,	9		0.80
+1ch.14:1	3	carpenters,	14,15		0.80
+1ch.14:1	3	to	16		0.80
+1ch.14:1	4	a	-		0.80
+1ch.14:1	5	for	-		0.80
+1ch.14:2	1	David	2		0.80
+1ch.14:2	2	the	-		0.80
+1ch.14:2	3	had designed	4		0.80
+1ch.14:2	4	be king over	-		0.80
+1ch.14:2	5	was highly exalted,	10,11,12		0.80
+1ch.14:2	5	on account of	16		0.80
+1ch.14:3	1	David	2		0.80
+1ch.14:3	2	more	3		0.80
+1ch.14:3	2	wives	4		0.80
+1ch.14:3	3	there were	-		0.80
+1ch.14:3	4	to	-		0.80
+1ch.14:4	1	are	-		0.80
+1ch.14:4	2	of those that were	4,5		0.80
+1ch.14:4	3	born to	-		0.80
+1ch.14:4	4	and	-		0.80
+1ch.14:8	1	the Philistines	2		0.80
+1ch.14:8	2	David	5		0.80
+1ch.14:8	2	was	-		0.80
+1ch.14:8	3	up to	-		0.80
+1ch.14:8	4	David	20		0.80
+1ch.14:8	5	it,	-		0.80
+1ch.14:8	6	out	-		0.80
+1ch.14:9	1	the	-		0.80
+1ch.14:9	2	assembled together	4		0.80
+1ch.14:9	3	valley.	7		0.80
+1ch.14:10	1	of	3,4		0.80
+1ch.14:10	2	Shall I go	7		0.80
+1ch.14:10	3	will	-		0.80
+1ch.14:10	4	my	-		0.80
+1ch.14:10	5	the	-		0.80
+1ch.14:10	6	to	-		0.80
+1ch.14:10	7	Go	-		0.80
+1ch.14:10	8	will	-		0.80
+1ch.14:10	9	your	-		0.80
+1ch.14:11	1	he	-		0.80
+1ch.14:11	2	up	-		0.80
+1ch.14:11	3	Baal Pharasin,	3		0.80
+1ch.14:11	4	David	8		0.80
+1ch.14:11	5	David	11		0.80
+1ch.14:11	6	God	-		0.80
+1ch.14:11	6	has broken	-		0.80
+1ch.14:11	7	like a	19		0.80
+1ch.14:11	8	of	-		0.80
+1ch.14:11	9	therefore	22		0.80
+1ch.14:11	10	of	-		0.80
+1ch.14:11	11	the	-		0.80
+1ch.14:11	12	of	-		0.80
+1ch.14:12	1	the Philistines	-		0.80
+1ch.14:12	2	there;	-		0.80
+1ch.14:12	3	David	7		0.80
+1ch.14:12	3	gave orders	6		0.80
+1ch.14:12	3	to	-		0.80
+1ch.14:12	4	them	-		0.80
+1ch.14:13	1	the Philistines	3		0.80
+1ch.14:13	1	once more	1,2		0.80
+1ch.14:13	1	assembled themselves	4,5,6		0.80
+1ch.14:13	2	valley.	9		0.80
+1ch.14:14	1	David	2		0.80
+1ch.14:14	1	enquired of	1,4		0.80
+1ch.14:14	2	again;	3		0.80
+1ch.14:14	3	to	-		0.80
+1ch.14:14	4	You shall	-		0.80
+1ch.14:14	5	turn	-		0.80
+1ch.14:14	6	you shall	-		0.80
+1ch.14:14	7	upon	-		0.80
+1ch.14:14	8	pear	-		0.80
+1ch.14:15	1	shall	-		0.80
+1ch.14:15	2	when	-		0.80
+1ch.14:15	3	shall	-		0.80
+1ch.14:15	4	of	-		0.80
+1ch.14:15	4	their	-		0.80
+1ch.14:15	4	tumult	9		0.80
+1ch.14:15	5	tops of	11		0.80
+1ch.14:15	6	trees,	-		0.80
+1ch.14:15	7	you shall	-		0.80
+1ch.14:15	8	has	-		0.80
+1ch.14:15	9	out	-		0.80
+1ch.14:15	10	to	25		0.80
+1ch.14:15	11	of	-		0.80
+1ch.14:16	1	he	-		0.80
+1ch.14:16	2	commanded	3		0.80
+1ch.14:16	2	him:	-		0.80
+1ch.14:16	3	of	-		0.80
+1ch.14:17	1	the	-		0.80
+1ch.14:17	2	of David	3		0.80
+1ch.14:17	3	famous	-		0.80
+1ch.14:17	4	the	-		0.80
+1ch.14:17	5	of	-		0.80
+1ch.14:1	ok	masons,	12		0.80
+1ch.14:3	ok	more	10		0.80
+1ch.14:5	ok	Elisa,	3		0.80
+1ch.14:6	ok	Japhie,	5		0.80
+1ch.14:7	ok	Eliade,	3		0.80
+1ch.14:7	ok	Eliphala.	5		0.80
+1ch.14:8	ok	Philistines	14		0.80
+1ch.14:9	ok	Philistines	1		0.80
+1ch.14:10	ok	Philistines?	11		0.80
+1ch.14:15	ok	Philistines.	30		0.80
+1ch.14:16	ok	Philistines	12		0.80
+1ch.14:17	ok	put	10		0.80
+1ch.14:2	fix	his kingdom	14,15		0.80
+1ch.14:2	fix	his people	18,19		0.80
+1ch.14:10	fix	And David	0,2		0.80
+1ch.14:10	fix	enquired	1		0.80
+1ch.14:10	fix	you	-		0.80
+1ch.14:10	fix	your hands.	29,30		0.80
+1ch.14:10	fix	I will deliver	25		0.80
+1ch.14:10	fix	my hand?	17,18		0.80
+1ch.14:11	fix	has broken through	12		0.80
+1ch.14:11	fix	therefore he	22,23		0.80
+1ch.14:14	fix	turn away	15		0.80
+1ch.14:14	fix	pear trees.	23		0.80
+1ch.14:15	fix	when	2,3		0.80
+1ch.14:15	fix	in	-		0.80
+1ch.14:15	fix	it shall be,	1		0.80
+1ch.14:15	fix	their	10		0.80
+1ch.14:16	fix	he struck	8		0.80
+1ch.14:16	fix	him:	4		0.80

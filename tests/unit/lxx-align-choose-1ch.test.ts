@@ -2,7 +2,7 @@
 // A Builder's session cut every remainder of 1 Chronicles 1 to 8, the first 1,347 runs of the book's shipped chapters (data/lxx/align/1ch-01.tsv to 1ch-08.tsv), and paired each piece to the Swete Greek words no chunk had. The generic
 // checks of every book (a file for each chapter its sidecar names, no stale run, the leftovers each with why, the book's file under docs/lxx-align) are in tests/unit/lxx-align-choose.test.ts; here what the pass promised for 1 Chronicles:
 // it re-chose every remainder of its chapters, with Greek positions inside the verse; it dropped no word and no English word; and no English content word of those chapters sits where a tap opens the Verse view but those the sidecar names.
-// 1 Chronicles 9 on are not in the pass yet: their remainders are still the aligner's.
+// Story mw-u2w5klk.349.434 took the next batch, chapters 9 to 18 (16 ships since mw-u2w5klk.349.435). 1 Chronicles 19 on are not in the pass yet: their remainders are still the aligner's.
 // When the pinned sources are not on the disk (tests/support/lxx-real-data.ts) the real-data part is skipped and the gate's log says so.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,11 +17,12 @@ import { HOOK_TIMEOUT_MS } from '../support/timeouts';
 
 const real = lxxRealData();
 const MODELLED = alignFileChapters('1ch');
+const CHAPTERS = Array.from({ length: 18 }, (_, i) => i + 1);
 const joined = (verse: Verse): string => verse.e.map((c) => c.t).join(' ');
 
 describe('the model pass files of 1 Chronicles', () => {
-  it('has one file a chapter, the chapters of the pass (1 to 8), each with a row for a run and every row a model chunk', () => {
-    expect(MODELLED).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it('has one file a chapter, the chapters of the passes (1 to 18), each with a row for a run and every row a model chunk', () => {
+    expect(MODELLED).toEqual(CHAPTERS);
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('1ch', n)), 'utf8'));
       expect(rows.length, `1Ch ${n}`).toBeGreaterThan(0);
@@ -154,6 +155,15 @@ describe.skipIf(!real.run)('1 Chronicles with the model pass', () => {
   it('gives "David" of 6:31 its Δαυεὶδ and "set" its κατέστησεν (the aligner had crossed them)', () => {
     expect(greek(6, 31, /^David/)).toEqual(['Δαυεὶδ']);
     expect(greek(6, 31, /^set/)).toEqual(['κατέστησεν']);
+  });
+
+  it('gives "appointed ones" of 9:2 their δεδομένοι and "the Levites" their Λευεῖται', () => {
+    expect(greek(9, 2, /appointed/)).toContain('δεδομένοι.');
+    expect(greek(9, 2, /Levites/)).toContain('Λευεῖται,');
+  });
+
+  it('gives the "Amen" of 16:36, in the chapter that ships since mw-u2w5klk.349.435, its Ἀμήν', () => {
+    expect(greek(16, 36, /Amen/)).toEqual(['Ἀμήν.']);
   });
 
   it('gives "her suburbs," of 6:57 their περισπόρια', () => {

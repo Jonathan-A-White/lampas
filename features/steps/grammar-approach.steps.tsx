@@ -27,7 +27,7 @@ import { tutorTimings } from '../../src/services/tutor';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { seedHisWords } from '../../tests/support/his-words';
-import { openTutor } from './open-tutor';
+import { openTutor, talkSheet } from './open-tutor';
 import { closeDatabase } from './close-database';
 
 const user = userEvent.setup();
@@ -82,7 +82,8 @@ async function openTalkApp(changes: { key: string; value: unknown }[]): Promise<
   await waitFor(async () => expect(await db.words.count()).toBeGreaterThan(0));
 }
 
-const sheet = () => screen.getByRole('dialog', { name: /^Talk about / });
+/** The open Talk sheet, found beside its own markup: a role query for it on `screen` walks the Reader behind it, and on a slow host the wait for the change row outran 20 s (mw-fi2wq9i.41). */
+const sheet = () => talkSheet(/^Talk about /);
 const changeRows = () => Array.from(sheet().querySelectorAll<HTMLElement>('[data-talk-change]'));
 
 /** The idea titles listed under the lesson `lesson`. */
@@ -203,7 +204,7 @@ describeFeature(feature, ({ Scenario }) => {
     );
     And('he opens Talk', async () => {
       await openTutor();
-      await screen.findByRole('dialog', { name: /^Talk about / });
+      await waitFor(() => sheet());
     });
     When('he sends {string}', async (_, question: string) => {
       await user.type(within(sheet()).getByRole('textbox', { name: 'Your message' }), question);

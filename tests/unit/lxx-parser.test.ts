@@ -1991,6 +1991,12 @@ describe('a name read by its ending is offered more than one case (mw-u2w5klk.84
     expect(readings('Ὀχοζείου')).toContain(nfc('Ὀχοζείας N-GSM'));
   });
 
+  it('lists the name in -ίας or -είας before the -ιος or -εῖος of the same genitive or dative (story mw-u2w5klk.981: Ὀχοζείου, 2Ki.1:3#15; Ναθανίου, Ἀζαρίου)', () => {
+    for (const [form, first, second] of [['Ὀχοζείου', 'Ὀχοζείας N-GSM', 'Ὀχοζεῖος N-GSM'], ['Ναθανίου', 'Ναθανίας N-GSM', 'Ναθανίος N-GSM'], ['Ἀζαρίου', 'Ἀζαρίας N-GSM', 'Ἀζαρίος N-GSM'], ['Ἀζαρίῳ', 'Ἀζαρίας N-DSM', 'Ἀζαρίος N-DSM']]) {
+      expect(readings(form), form).toEqual([nfc(first), nfc(second)]);
+    }
+  });
+
   it('adds nothing to a lower-case word, to a verb in -ον, or to a Greek name that declines in -ης with its accent on the ending', () => {
     expect(readings('φόρος')).toEqual([]);
     expect(readings('Ἔλαβον')).not.toContain(nfc('Ἔλαβον N-NSN'));

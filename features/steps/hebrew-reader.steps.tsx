@@ -18,6 +18,7 @@ import { stopReading } from '../../src/speech/readAloud';
 import { stripCantillation } from '../../src/speech/schemes/hebrew-israeli';
 import { stayDownPastLongPress } from '../../tests/support/finger-down';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { ENGLISH_VOICE, GREEK_VOICE, HEBREW_VOICE, type FakeSynth, type FakeVoice, stubSpeech } from '../../tests/support/fake-speech';
 import { closeDatabase } from './close-database';
 
@@ -44,6 +45,7 @@ async function openOn(title: string, settings: Record<string, string> = {}, soli
   forgetTrail();
   localStorage.clear();
   vi.unstubAllGlobals();
+  holdCopiedTimers(); // the word-order toast would go by itself after 2.5 s on the host's clock
   document.documentElement.removeAttribute('data-theme');
   stubChapterFetch();
   copied = [];

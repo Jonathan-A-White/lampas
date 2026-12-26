@@ -29,7 +29,7 @@
     },
     "2": {
       "gaps": 0,
-      "model": 66,
+      "model": 64,
       "leftovers": [
         ["2:1:departed", "supplied-word"],
         ["2:1:spirit", "supplied-word"],
@@ -88,8 +88,6 @@
         ["2:38:dwell", "supplied-word"],
         ["2:38:place", "supplied-word"],
         ["2:39:dominion", "supplied-word"],
-        ["2:39:gold", "supplied-word"],
-        ["2:39:head", "supplied-word"],
         ["2:40:beat", "supplied-word"],
         ["2:40:powder", "supplied-word"],
         ["2:40:subdue", "supplied-word"],
@@ -101,11 +99,9 @@
     },
     "3": {
       "gaps": 0,
-      "model": 35,
+      "model": 33,
       "leftovers": [
         ["3:2:forth", "supplied-word"],
-        ["3:8:king", "Dan 3:8 'king': Brenton's English supplies this word; Swete's Greek of 3:8 has no βασιλεύς word (and no other Greek word) that renders it."],
-        ["3:8:saying", "supplied-word"],
         ["3:11:golden", "supplied-word"],
         ["3:11:image", "supplied-word"],
         ["3:12:king", "Dan 3:12 'king': Brenton's English supplies this word; Swete's Greek of 3:12 has no βασιλεύς word (and no other Greek word) that renders it."],
@@ -782,7 +778,7 @@
     },
     "7": {
       "gaps": 0,
-      "model": 47,
+      "model": 43,
       "leftovers": [
         ["7:2:daniel", "supplied-word"],
         ["7:6:beast", "supplied-word"],
@@ -826,11 +822,7 @@
         ["7:24:wickedness", "supplied-word"],
         ["7:25:most", "supplied-word"],
         ["7:25:most", "supplied-word"],
-        ["7:25:think", "supplied-word"],
-        ["7:27:kings", "Dan 7:27 'kings': Brenton's English supplies this word; Swete's Greek of 7:27 has no βασιλεύς word (and no other Greek word) that renders it."],
-        ["7:28:end", "supplied-word"],
-        ["7:28:hitherto", "supplied-word"],
-        ["7:28:matter", "supplied-word"]
+        ["7:25:think", "supplied-word"]
       ]
     },
     "8": {

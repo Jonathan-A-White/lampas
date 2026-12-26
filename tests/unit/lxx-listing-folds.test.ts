@@ -776,3 +776,58 @@ describe('a word in lower case whose capital spelling is a name is offered that 
     has(lowerNamed('σαλά', { capitalForm: (form) => form === nfc('Σαλά') }, names), 'Σαλά N-NSM', 'Σαλά N-GSM', 'Σαλά N-DSM');
   });
 });
+
+// Story mw-u2w5klk.981, a fold of .976 and .980. .976: a name Swete writes in lower case somewhere (φόρος) and with a capital here (υἱοὶ Φόρος, Neh.7:8#2) had the common word alone. .980: Βάλα (Gen.46:21#4),
+// which had no candidate and now has the names near it, still said 'no candidate: for the model to guess' beside them.
+describe('a name that Swete also writes in lower case, where the words round it say a name (mw-u2w5klk.976)', () => {
+  const verse = (forms: string[], candidates: WordCandidate[], at: number, lower: string[], context: CompleteContext = {}): string[] => {
+    const word: PendingWord = { ref: `x#${at}`, candidates, notes: [NOTE_NOT_IN_NT] };
+    const base: CompleteContext = { capital: () => true, lowerCase: (form) => lower.includes(form), ...context };
+    return completeReadings([word], (ref) => nfc(forms[Number(ref.split('#')[1]) - 1] ?? ''), undefined, parser, base)[0].candidates.filter((c) => !c.hidden).map((c) => `${c.lemma} ${c.morph}`);
+  };
+  const tribute = (): WordCandidate[] => ['N-NSM', 'N-GSM', 'N-VSM'].map((m) => cand('φόρος', m, 429, 'rule: φοροσ as φοροσ (429 lemmas)'));
+
+  it('lists Φόρος in the genitive too after υἱοὶ (Neh.7:8#2), after the common noun', () => {
+    const got = verse(['υἱοὶ', 'Φόρος'], tribute(), 2, [nfc('Φόρος')]);
+    expect(got[0]).toBe(nfc('φόρος N-NSM'));
+    has(got, 'Φόρος N-GSM', 'Φόρος N-NSM', 'Φόρος N-GSF');
+  });
+
+  it('lists it in a list of names, the two after it being names Greek does not decline (Neh.10:14#4)', () => {
+    has(verse(['τοῦ', 'λαοῦ', 'Φόρος', 'Φααδμωάβ', 'Ἠλάμ'], tribute(), 3, [nfc('Φόρος')]), 'Φόρος N-GSM');
+  });
+
+  it('lists Λοβόν after καὶ (Deu.1:1#25), and Ἐμάς after τὸν, whose reading is a pronoun (1Ch.2:39#10)', () => {
+    has(verse(['καὶ', 'Λοβὸν'], [cand('λοβός', 'N-ASM', 3, 'rule: x')], 2, [nfc('Λοβὸν')]), 'Λοβόν N-ASM', 'Λοβόν N-GSM');
+    has(verse(['τὸν', 'Ἐμάς'], [cand('ἐμός', 'S-1SAPF', 3, 'rule: x')], 2, [nfc('Ἐμάς')]), 'Ἐμάς N-ASM');
+  });
+
+  it('lists no name for a word after a verb of saying, a verb, πᾶς, a genitive alone, a word that opens a clause, or one with a name already', () => {
+    const lower = [nfc('Τάχος'), nfc('Ἄπελθε'), nfc('Πάντα'), nfc('Ὑψίστου'), nfc('Φόρος')];
+    const noName = (got: string[]): void => expect(got.filter((r) => /^\p{Lu}/u.test(r))).toEqual([]);
+    noName(verse(['εἶπεν', 'Τάχος', 'Μειχαίαν', 'υἱὸν'], [cand('τάχος', 'N-ASN', 3, 'rule: x')], 2, lower));
+    noName(verse(['καὶ', 'Ἄπελθε'], [cand('ἀπέρχομαι', 'V-2AAM-2S', 3, 'rule: x')], 2, lower));
+    noName(verse(['καὶ', 'Πάντα'], [cand('πᾶς', 'A-APN', 3, 'rule: x')], 2, lower));
+    noName(verse(['υἱὸς', 'Ὑψίστου'], [cand('ὕψιστος', 'A-GSM', 3, 'rule: x')], 2, lower));
+    noName(verse(['καὶ', 'Φόρος'], tribute(), 2, lower, { capital: () => false }));
+    expect(verse(['υἱοὶ', 'Φόρος'], [...tribute(), cand('Φορός', 'N-GSM', 1, 'x')], 2, lower)).not.toContain(nfc('Φόρος N-GSM'));
+  });
+});
+
+describe('a word with names near it says no longer that it has no candidate (mw-u2w5klk.980, Gen.46:21#4)', () => {
+  const names = { spelling: new Map([['σαλα', [{ lemma: nfc('Σαλά'), genders: ['M' as const] }]]]), lemma: new Map() };
+  const notesOf = (candidates: WordCandidate[]): string[] => {
+    const word: PendingWord = { ref: 'Gen.46:21#4', candidates, notes: [NOTE_NOT_IN_NT, NOTE_NO_CANDIDATE] };
+    return completeReadings([word], () => nfc('Βάλα'), undefined, { ...parser, names }, { capital: () => false, opening: () => true, lowerCase: () => false })[0].notes;
+  };
+
+  it('drops the note from a word the listing gives readings', () => {
+    expect(notesOf([])).not.toContain(NOTE_NO_CANDIDATE);
+    expect(notesOf([])).toContain(NOTE_NOT_IN_NT);
+  });
+
+  it('keeps it on a word whose readings are all hidden', () => {
+    const word: PendingWord = { ref: 'x#1', candidates: [cand('βάλλω', 'V-PAI-1S', 0, 'x', { hidden: true })], notes: [NOTE_NO_CANDIDATE] };
+    expect(completeReadings([word], () => nfc('βάλα'), undefined, parser, {})[0].notes).toContain(NOTE_NO_CANDIDATE);
+  });
+});

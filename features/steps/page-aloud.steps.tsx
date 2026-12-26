@@ -11,6 +11,7 @@ import { db } from '../../src/data/db';
 import { clearBus } from '../../src/events/bus';
 import { stopReading } from '../../src/speech/readAloud';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
+import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { ENGLISH_VOICE, GREEK_VOICE, type FakeSynth, stubSpeech } from '../../tests/support/fake-speech';
 import { HOOK_TIMEOUT_MS } from '../../tests/support/timeouts';
 import { closeDatabase } from './close-database';
@@ -31,6 +32,7 @@ async function open(page: string, canShare: boolean | null): Promise<void> {
   stopReading();
   clearBus();
   vi.unstubAllGlobals();
+  holdCopiedTimers(); // "Link copied" would go by itself after 2.5 s on the host's clock
   window.localStorage.clear();
   stubChapterFetch();
   synth = stubSpeech([ENGLISH_VOICE, GREEK_VOICE]);

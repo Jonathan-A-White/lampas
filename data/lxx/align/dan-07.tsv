@@ -243,7 +243,11 @@ Dan.7:27	5	the	-		0.80
 Dan.7:27	6	of the	-		0.80
 Dan.7:27	7	is an	-		0.80
 Dan.7:27	8	shall	-		0.80
-Dan.7:28	1	Hitherto is the end of the matter. As for	-		0.80
+Dan.7:27	9	Hitherto	-		0.80
+Dan.7:27	9	is the	-		0.80
+Dan.7:27	9	end	35		0.80
+Dan.7:27	9	of	-		0.80
+Dan.7:28	1	As for	-		0.80
 Dan.7:28	2	my	-		0.80
 Dan.7:28	3	me,	-		0.80
 Dan.7:28	4	countenance	6,7		0.80
@@ -308,13 +312,11 @@ Dan.7:25	ok	given	20		0.80
 Dan.7:25	ok	for	13		0.80
 Dan.7:26	ok	utterly.	14		0.80
 Dan.7:27	ok	greatness	8		0.80
-Dan.7:27	ok	to	34		0.80
 Dan.7:27	ok	saints	20		0.80
 Dan.7:27	ok	Most	21		0.80
 Dan.7:27	ok	and	10		0.80
 Dan.7:27	ok	his	29		0.80
-Dan.7:27	ok	everlasting	25		0.80
-Dan.7:27	ok	kingdom,	18		0.80
+Dan.7:27	ok	matter.	37		0.80
 Dan.7:27	ok	serve	30		0.80
 Dan.7:28	ok	thoughts	2		0.80
 Dan.7:28	ok	greatly	3		0.80
@@ -327,3 +329,8 @@ Dan.7:14	fix	nations,	10		0.80
 Dan.7:14	fix	tribes,	14		0.80
 Dan.7:14	fix	languages,	17		0.80
 Dan.7:14	fix	shall serve	19		0.80
+Dan.7:27	fix	kings	18		0.80
+Dan.7:27	fix	kingdom is an	23		0.80
+Dan.7:27	fix	everlasting	25		0.80
+Dan.7:27	fix	to	-		0.80
+Dan.7:27	fix	Hitherto	34		0.80

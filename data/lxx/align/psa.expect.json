@@ -1,7 +1,11 @@
 {
   "reasons": {
     "added-2-36": "Either Brenton adds it to make English of a Greek phrase ('away' of 'cast away', 'back', 'forth', 'aside', 'own', 'very', 'highly', 'round', 'because', 'cause', 'means', 'together', 'ever', 'thing') or the Greek word that renders it is a pair the aligner made to another English word, which the model pass does not move ('scorn' of 'laugh them to scorn', 'pieces' of 'dash them in pieces', 'afflict', 'chasten', 'enrich', 'tends', 'cheers', 'week' of 'the first day of the week', 'overlook', 'compassion', 'honored', 'fret' of 'fret not yourself'), each read against its verse (mw-u2w5klk.349.13).",
-    "no-greek-2-36": "Greek that Swete's verse does not have: 15:2's 'have no need of my goodness' has no Greek in the verse as Swete has it (mw-u2w5klk.349.13); the neighbour-verse English of 16:3, 16:8, 33:16 and 33:19 stands at its Greek verse since LXX2012_SPLITS (mw-u2w5klk.349.208)."
+    "no-greek-2-36": "Greek that Swete's verse does not have: 15:2's 'have no need of my goodness' has no Greek in the verse as Swete has it (mw-u2w5klk.349.13); the neighbour-verse English of 16:3, 16:8, 33:16 and 33:19 stands at its Greek verse since LXX2012_SPLITS (mw-u2w5klk.349.208).",
+    "added-37-59": "Brenton adds it to make English of the verse's Greek: a word the verb or noun beside it already carries in its one Greek word ('am', 'is', 'own', 'forth', 'long', 'men'), or a word of his idiom that has no Greek of its own, each read against its verse (mw-u2w5klk.349.445).",
+    "title-37-59": "The psalm's title: Brenton's English stands in this verse and the Greek it renders is in Swete's next verse, which has no English of its own (the ship draws the two as one row); a row cannot point out of its verse (mw-u2w5klk.349.445).",
+    "wordless-37-59": "Swete's verse is a number with no words under it, so Brenton's English here has no Greek in it (mw-u2w5klk.349.445).",
+    "edge-37-59": "It renders Greek that stands in the Swete verse before or after this one (Brenton's verse edge); a row cannot point out of its verse (mw-u2w5klk.349.445)."
   },
   "chapters": {
     "2": {
@@ -298,6 +302,230 @@
         ["36:27:aside", "added-2-36"],
         ["36:35:highly", "added-2-36"],
         ["36:35:very", "added-2-36"]
+      ]
+    },
+    "37": {
+      "gaps": 0,
+      "model": 1,
+      "leftovers": [
+        ["37:3:heavily", "added-37-59"]
+      ]
+    },
+    "38": {
+      "gaps": 0,
+      "model": 3,
+      "leftovers": [
+        ["38:8:pause", "added-37-59"],
+        ["38:12:make", "added-37-59"],
+        ["38:13:lord", "Swete's 38:13 (εἰσάκουσον τῆς προσευχῆς μου καὶ τῆς δεήσεώς μου) calls on no one: Brenton's 'O Lord' has no Κύριε in the Greek of this verse."]
+      ]
+    },
+    "39": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["39:7:sacrifice", "added-37-59"],
+        ["39:10:righteousness", "edge-37-59"],
+        ["39:12:far", "added-37-59"],
+        ["39:16:reward", "added-37-59"]
+      ]
+    },
+    "40": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["40:6:saying", "added-37-59"],
+        ["40:7:like", "added-37-59"],
+        ["40:7:manner", "added-37-59"],
+        ["40:9:saying", "added-37-59"]
+      ]
+    },
+    "42": {
+      "gaps": 0,
+      "model": 0,
+      "leftovers": []
+    },
+    "43": {
+      "gaps": 0,
+      "model": 13,
+      "leftovers": [
+        ["43:4:own", "added-37-59"],
+        ["43:4:own", "added-37-59"],
+        ["43:8:afflicted", "wordless-37-59"],
+        ["43:8:hated", "wordless-37-59"],
+        ["43:8:put", "wordless-37-59"],
+        ["43:8:saved", "wordless-37-59"],
+        ["43:8:shame", "wordless-37-59"],
+        ["43:21:god", "The 'God' of 'shall not God search these things out?' renders the θεὸς of Swete's 43:22 (οὐχὶ ὁ θεὸς ἐκζητήσει ταῦτα); this verse's own θεοῦ and θεὸν have their English."],
+        ["43:21:search", "edge-37-59"],
+        ["43:21:things", "edge-37-59"],
+        ["43:23:long", "added-37-59"],
+        ["43:25:turn", "added-37-59"],
+        ["43:27:sake", "added-37-59"]
+      ]
+    },
+    "45": {
+      "gaps": 0,
+      "model": 0,
+      "leftovers": []
+    },
+    "46": {
+      "gaps": 0,
+      "model": 0,
+      "leftovers": []
+    },
+    "47": {
+      "gaps": 0,
+      "model": 2,
+      "leftovers": [
+        ["47:5:earth", "added-37-59"],
+        ["47:15:guide", "added-37-59"]
+      ]
+    },
+    "48": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["48:2:words", "added-37-59"],
+        ["48:3:great", "added-37-59"],
+        ["48:3:man", "added-37-59"],
+        ["48:4:bring", "added-37-59"],
+        ["48:4:forth", "added-37-59"],
+        ["48:11:men", "added-37-59"],
+        ["48:11:one", "added-37-59"],
+        ["48:12:own", "added-37-59"],
+        ["48:14:men", "added-37-59"]
+      ]
+    },
+    "50": {
+      "gaps": 0,
+      "model": 6,
+      "leftovers": [
+        ["50:1:bersabee", "title-37-59"],
+        ["50:1:came", "title-37-59"],
+        ["50:1:gone", "title-37-59"],
+        ["50:1:nathan", "title-37-59"],
+        ["50:1:prophet", "title-37-59"],
+        ["50:15:men", "added-37-59"]
+      ]
+    },
+    "51": {
+      "gaps": 0,
+      "model": 11,
+      "leftovers": [
+        ["51:1:abimelech", "title-37-59"],
+        ["51:1:came", "title-37-59"],
+        ["51:1:david", "title-37-59"],
+        ["51:1:doec", "title-37-59"],
+        ["51:1:gone", "title-37-59"],
+        ["51:1:house", "title-37-59"],
+        ["51:1:idumean", "title-37-59"],
+        ["51:1:psalm", "title-37-59"],
+        ["51:1:said", "title-37-59"],
+        ["51:1:saul", "title-37-59"],
+        ["51:1:told", "title-37-59"]
+      ]
+    },
+    "52": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["52:1:psalm", "title-37-59"],
+        ["52:5:afraid", "edge-37-59"],
+        ["52:5:fear", "edge-37-59"],
+        ["52:5:greatly", "edge-37-59"]
+      ]
+    },
+    "53": {
+      "gaps": 0,
+      "model": 8,
+      "leftovers": [
+        ["53:1:came", "title-37-59"],
+        ["53:1:david", "title-37-59"],
+        ["53:1:hid", "title-37-59"],
+        ["53:1:said", "title-37-59"],
+        ["53:1:saul", "title-37-59"],
+        ["53:1:ziphites", "title-37-59"],
+        ["53:5:men", "added-37-59"],
+        ["53:8:lord", "Swete's 53:8 ends τῷ ὀνόματί σου, ὅτι ἀγαθόν, with no Κύριε in the Greek for Brenton's 'O Lord'."]
+      ]
+    },
+    "54": {
+      "gaps": 0,
+      "model": 9,
+      "leftovers": [
+        ["54:6:came", "wordless-37-59"],
+        ["54:6:covered", "wordless-37-59"],
+        ["54:6:darkness", "wordless-37-59"],
+        ["54:6:fear", "wordless-37-59"],
+        ["54:6:trembling", "wordless-37-59"],
+        ["54:11:unrighteousness", "edge-37-59"],
+        ["54:13:one", "added-37-59"],
+        ["54:18:wants", "added-37-59"],
+        ["54:20:therefore", "added-37-59"]
+      ]
+    },
+    "55": {
+      "gaps": 0,
+      "model": 4,
+      "leftovers": [
+        ["55:2:long", "added-37-59"],
+        ["55:6:long", "added-37-59"],
+        ["55:7:accordingly", "added-37-59"],
+        ["55:9:god", "The 'O God' that opens Brenton's verse renders the ὁ θεός that ends Swete's 55:8 in the Greek."]
+      ]
+    },
+    "56": {
+      "gaps": 0,
+      "model": 2,
+      "leftovers": [
+        ["56:3:most", "added-37-59"],
+        ["56:5:though", "added-37-59"]
+      ]
+    },
+    "57": {
+      "gaps": 0,
+      "model": 2,
+      "leftovers": [
+        ["57:4:go", "added-37-59"],
+        ["57:6:heed", "added-37-59"]
+      ]
+    },
+    "58": {
+      "gaps": 0,
+      "model": 10,
+      "leftovers": [
+        ["58:5:aright", "added-37-59"],
+        ["58:5:course", "added-37-59"],
+        ["58:8:say", "added-37-59"],
+        ["58:10:looking", "added-37-59"],
+        ["58:11:vengeance", "added-37-59"],
+        ["58:14:cursing", "edge-37-59"],
+        ["58:14:denounced", "edge-37-59"],
+        ["58:14:fall", "added-37-59"],
+        ["58:14:falsehood", "edge-37-59"],
+        ["58:16:hither", "added-37-59"]
+      ]
+    },
+    "59": {
+      "gaps": 0,
+      "model": 15,
+      "leftovers": [
+        ["59:1:burned", "title-37-59"],
+        ["59:1:joab", "title-37-59"],
+        ["59:1:mesopotamia", "title-37-59"],
+        ["59:1:returned", "title-37-59"],
+        ["59:1:salt", "title-37-59"],
+        ["59:1:sobal", "title-37-59"],
+        ["59:1:struck", "title-37-59"],
+        ["59:1:syria", "title-37-59"],
+        ["59:1:syria", "title-37-59"],
+        ["59:1:thousand", "title-37-59"],
+        ["59:1:twelve", "title-37-59"],
+        ["59:1:valley", "title-37-59"],
+        ["59:7:ones", "added-37-59"],
+        ["59:10:judas", "edge-37-59"],
+        ["59:10:king", "'Judas is my king' renders Ἰούδας βασιλεύς μου, the end of Swete's 59:9 in the Greek, though Brenton puts it at the head of 59:10."]
       ]
     }
   }
