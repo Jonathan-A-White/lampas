@@ -3,6 +3,7 @@
 // does not remember it either. His own words stay, and on his screen nothing is hidden. An answer that repeats such an answer is one too, and what either writes to be sent from elsewhere is listed
 // with the memory lines (mw-fi2wq9i.53). Pure.
 // The memory lines such an answer wrote are held back from every talk by src/data/learnerMemory.ts (mw-fi2wq9i.51).
+// An answer kept before he deleted something in Settings > Memory or About you (TalkTurn.forgotten, mw-fi2wq9i.52) is told the same way, with its own sentence, whatever the switch says.
 
 /** The store key of Settings > Tutor may see History (src/settings/definitions/historyTutor.ts takes it from here). */
 export const HISTORY_TUTOR_KEY = 'historyTutor';
@@ -10,15 +11,19 @@ export const HISTORY_TUTOR_KEY = 'historyTutor';
 /** What the tutor is told in place of an answer that was made from History. */
 export const HISTORY_OFF_ANSWER = 'He has turned History off, so this earlier answer is not repeated.';
 
+/** What the tutor is told in place of an answer kept before he deleted something in Settings > Memory or About you (mw-fi2wq9i.52). */
+export const FORGOTTEN_ANSWER = 'He has deleted something kept about him since, so this earlier answer is not repeated.';
+
 interface Marked {
   fromHistory?: { noted: string[] };
+  forgotten?: true;
 }
 
 /**
  * Whether an answer is from History (mw-fi2wq9i.53): it read History (`read`), or, with the switch On, the talk it answers holds an answer that was. The request holds that one, or the summary
  * that covers it, or the mill's session of the talk remembers it, so this answer may say it again. With the switch Off the request holds none of them.
  */
-export const answerFromHistory = (read: boolean, turns: readonly Marked[], off: boolean): boolean => read || (!off && turns.some((t) => t.fromHistory));
+export const answerFromHistory = (read: boolean, turns: readonly Marked[], off: boolean): boolean => read || (!off && turns.some((t) => t.fromHistory && !t.forgotten));
 
 /** The parts of a tutor answer that are kept outside its turn and sent by a later request. */
 export interface KeptOutside {
@@ -45,19 +50,23 @@ export function linesSentLater(answer: KeptOutside): string[] {
 export const notedLines = (updates: readonly { append?: string; replace?: string }[] | undefined): string[] =>
   (updates ?? []).flatMap((u) => (u.append ?? u.replace ?? '').split('\n')).map((line) => line.trim()).filter((line) => line !== '');
 
-/** A turn as the tutor may be told it: one made from History keeps his words, and of the answer only the fixed sentence (no links, fetched passages or offers in words of the tutor's). */
-function withoutHistory<T extends Marked & { a: string }>(turn: T): T {
-  if (!turn.fromHistory) return turn;
-  const rest: T = { ...turn, a: HISTORY_OFF_ANSWER };
+/** The sentence told in place of this answer, when it may not be repeated. */
+const inPlaceOf = (turn: Marked, off: boolean): string | undefined => (turn.forgotten ? FORGOTTEN_ANSWER : off && turn.fromHistory ? HISTORY_OFF_ANSWER : undefined);
+
+/** A turn as the tutor may be told it: one that may not be repeated keeps his words, and of the answer only the fixed sentence (no links, fetched passages or offers in words of the tutor's). */
+function asTold<T extends Marked & { a: string }>(turn: T, off: boolean): T {
+  const a = inPlaceOf(turn, off);
+  if (a === undefined) return turn;
+  const rest: T = { ...turn, a };
   for (const key of ['links', 'linksUndrawn', 'fetched', 'feedbackOffer', 'settingOffer', 'quizGoalOffer', 'greekOffer']) delete (rest as Record<string, unknown>)[key];
   return rest;
 }
 
-export const toldTurns = <T extends Marked & { a: string }>(turns: readonly T[], off: boolean): T[] => (off ? turns.map(withoutHistory) : [...turns]);
+export const toldTurns = <T extends Marked & { a: string }>(turns: readonly T[], off: boolean): T[] => turns.map((t) => asTold(t, off));
 
-/** The turns the mill's session may have been sent: with the switch Off, those after the last answer made from History (src/services/talk.ts talkNameOf names the talk by the first of them); else all. */
+/** The turns the mill's session may be sent on with: those after the last answer that may not be repeated (src/services/talk.ts talkNameOf names the talk by the first of them). */
 export function sessionTurns<T extends Marked>(turns: readonly T[], off: boolean): readonly T[] {
-  return off ? turns.slice(turns.findLastIndex((t) => t.fromHistory) + 1) : turns;
+  return turns.slice(turns.findLastIndex((t) => inPlaceOf(t, off) !== undefined) + 1);
 }
 
 /** The running summary the request may carry: with the switch Off, not one that an answer from History wrote or that covers one, unless it was itself written with the switch Off. */

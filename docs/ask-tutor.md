@@ -762,6 +762,11 @@ It is kept in the settings store (`src/data/repositories/memory.ts`), outside th
 tutor's only write is an append (`appendToNote`, `appendToIndex`). `selectNotes(reference, focusLemma, screen)` is what a request carries: the
 index with the book note of the reference, the word note of the focus word and the topic note named for the screen.
 
+A delete (mw-fi2wq9i.52) also stops every talk repeating what was kept before it: Yes, delete and a Replace my memory that drops a line here, and
+Remove and Clear in Settings > About you, call `forgetKeptAnswers` (`src/data/repositories/talks.ts`). It marks each turn `forgotten` and drops
+the talk summaries, so the next request holds one fixed sentence for each earlier answer and goes under a new talk name; an answer still on its way
+is marked when it arrives. His screen keeps every turn. Editing a note, the index or a field is not a delete, nor is a remove he asks the tutor for.
+
 ### The tutor reads and writes it (mw-yrmkdf.2)
 
 Every tutor grist (bible-talk, verse-read, tips) carries `memory` `{index, notes: [{name, text}]}` (`src/data/learnerMemory.ts`

@@ -249,6 +249,8 @@ export interface TalkTurn {
   linksUndrawn?: boolean;
   /** the answer was made from History (the fact `visited`, mw-fi2wq9i.50), with the lines its memory_update wrote: while Settings > Tutor may see History is Off the tutor is told neither (src/data/toldTurns.ts); on his own screen the turn stays whole */
   fromHistory?: { noted: string[] };
+  /** he has deleted something in Settings > Memory or About you since, so this answer may repeat it: the tutor is not told it again (mw-fi2wq9i.52, src/data/toldTurns.ts); on his own screen the turn stays whole */
+  forgotten?: true;
   /** the study way line the answer proposed (mw-5r3p30.76); the reader keeps it with Keep this, or not */
   studyWayLine?: string;
   /** the goal the answer offered to keep as his quiz goal (mw-5r3p30.185); `quizGoalChoice` says what he did with the offer, absent while he has not answered it */
