@@ -351,8 +351,14 @@ export function readShipped(dir: string): ShippedChapter[] {
   return chapters;
 }
 
-/** The parsing codes of the New Testament's chapters (public/data: each chapter's `parse` is keyed by its codes). */
-export function newTestamentCodes(dataDir = join('public', 'data')): Set<string> {
+/** Each data folder's codes, by its full path, once read: public/data is 120 MB and nothing in a process changes it (mw-u2w5klk.349.476). */
+const testamentCodes = new Map<string, ReadonlySet<string>>();
+
+/** The parsing codes of the New Testament's chapters (public/data: each chapter's `parse` is keyed by its codes), read once a process for each folder. */
+export function newTestamentCodes(dataDir = join('public', 'data')): ReadonlySet<string> {
+  const folder = resolve(dataDir);
+  const kept = testamentCodes.get(folder);
+  if (kept) return kept;
   const codes = new Set<string>();
   for (const entry of readdirSync(dataDir, { withFileTypes: true }).filter((e) => e.isDirectory()))
     for (const file of readdirSync(join(dataDir, entry.name)).filter((f) => /^\d+\.json$/.test(f))) {
@@ -360,6 +366,7 @@ export function newTestamentCodes(dataDir = join('public', 'data')): Set<string>
       if (chapter.lang === 'hbo') continue;
       for (const code of Object.keys(chapter.parse ?? {})) codes.add(code);
     }
+  testamentCodes.set(folder, codes);
   return codes;
 }
 
