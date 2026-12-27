@@ -46,6 +46,7 @@ test('Got it on The Hebrew alphabet starts the letter drill, its glyphs drawn ri
   await chooseHebrew(page);
   await row(page, 'he-alphabet').click();
   const sheet = page.getByRole('dialog', { name: 'Idea' });
+  await expect(sheet.getByRole('slider', { name: 'Your level' })).toBeEnabled();
   await sheet.getByRole('slider', { name: 'Your level' }).focus();
   await page.keyboard.press('ArrowRight');
   const drill = page.getByRole('dialog', { name: 'Letter drill' });
