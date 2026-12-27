@@ -122,7 +122,7 @@ function holdSectionHeadings(): () => void {
 /** As many frames as the recorder waits for, and more: its own clock, so no host is too slow for this wait. */
 async function frames(count: number): Promise<void> {
   // a real-time wait: the window in which nothing must be written, measured in the recorder's own frames
-  for (let i = 0; i < count; i += 1) await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  for (let i = 0; i < count; i += 1) await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0))); // clock: one frame as the recorder counts it
 }
 
 const dialog = () => findDialog('Choose a chapter');
