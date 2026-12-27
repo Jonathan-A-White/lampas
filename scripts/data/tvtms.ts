@@ -865,6 +865,8 @@ export type Lxx2012Split = { usfm: string; greek: string } & (
 );
 
 export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
+  // Jeremiah 27:20 ends ἐπὶ τῆς γῆς, λέγει Κύριος, which Brenton's 27:21 begins with (mw-u2w5klk.349.477)
+  { usfm: 'jer 27:21', head: 'on the land, says the Lord.', greek: 'jer 27:20' },
   { usfm: 'jon 2:7', head: 'to the clefts of the mountains;', greek: 'jon 2:6' },
   { usfm: 'hos 6:3', tail: 'and shall know him:', greek: 'hos 6:3' },
   { usfm: 'hos 6:10', tail: 'in the house of Israel.', greek: 'hos 6:10' },
