@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.743
+_2026-12-27_
+- Fixed: In the Greek Old Testament, Asaph the singer and the town Kir-heres no longer show as King Asa and Hades.
+
 ## 0.7.742
 _2026-12-27_
 - Fixed: a quick slide of an idea's level, just as it opens, now still asks about the idea it builds on.
