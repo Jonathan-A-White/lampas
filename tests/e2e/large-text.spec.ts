@@ -537,6 +537,38 @@ test('the IPA drill: every question of the round, asked and answered, fits at 20
   expect([...seen].sort()).toEqual(['hear', 'see']);
 });
 
+// mw-fnvjof.17.551: the three views at the foot of History (Journey | List | Shelf) each hold their own words, whole and apart, on a narrower phone and in the phone's split screen (a short window)
+// too. Lampas's own Split dock draws History with no such row.
+for (const [name, viewport] of [['320 px wide', { width: 320, height: 844 }], ['in a split screen', { width: 390, height: 420 }]] as const) {
+  test(`History at 200% text, ${name}: each view at the foot holds its words`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await openWith(page, '#/history?show=all', aDay());
+    const row = page.getByRole('navigation', { name: 'Places view' });
+    await expect(row.getByRole('button')).toHaveText(['Journey', 'List', 'Shelf']);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe(`${TEXT_PX}px`);
+    const faults = await row.getByRole('button').evaluateAll((all) => {
+      const boxes = all.map((el) => el.getBoundingClientRect());
+      return all.flatMap((el, i) => {
+        const text = document.createRange();
+        text.selectNodeContents(el);
+        const lines = text.getClientRects();
+        const words = text.getBoundingClientRect();
+        const box = boxes[i];
+        const met = boxes.some((o, j) => j !== i && o.left < box.right - 0.5 && box.left < o.right - 0.5 && o.top < box.bottom - 0.5 && box.top < o.bottom - 0.5);
+        return [
+          ...(words.left < box.left - 1 || words.right > box.right + 1 ? [`${el.textContent} spills out of itself`] : []),
+          ...(box.left < 0 || box.right > innerWidth || box.bottom > innerHeight ? [`${el.textContent} is off the screen`] : []),
+          ...(lines.length !== 1 ? [`${el.textContent} is broken over lines`] : []),
+          ...(getComputedStyle(el).fontSize !== getComputedStyle(document.documentElement).fontSize ? [`${el.textContent} is in smaller type`] : []),
+          ...(met ? [`${el.textContent} lies over another view`] : []),
+        ];
+      });
+    });
+    expect(faults).toEqual([]);
+    await shot(page, `large-text-history-${viewport.width}x${viewport.height}`);
+  });
+}
+
 // The canary: the check must see a label that is cut off, or it checks nothing.
 test('the check fails on a label that is cut off', async ({ page }) => {
   await SCREENS[3].open(page);

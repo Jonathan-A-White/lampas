@@ -136,7 +136,7 @@ function Places({ shown, midnight, today, onTalk, onPick }: { shown: Shown; midn
   return <Thread stops={stops} here={read.here} from={from} to={to} placeName={nameOf} onOpen={openStop} onPick={onPick} talkOf={talkOf} onTalk={onTalk} talkName={talkLabel} doorLeft={hand === 'left'} />;
 }
 
-/** Journey | List | Shelf, the three views of Places, at the foot. */
+/** Journey | List | Shelf, the three views of Places, at the foot. Each is as wide as its word at least: at large text what does not fit the row goes to the next (mw-fnvjof.17.551). */
 function PlaceViews({ open, shown }: { open: HistoryView; shown: Shown }) {
   const views = [
     ['Journey', !open.shelf && !open.list, { shelf: false }],
@@ -144,10 +144,10 @@ function PlaceViews({ open, shown }: { open: HistoryView; shown: Shown }) {
     ['Shelf', open.shelf, { shelf: true }],
   ] as const;
   return (
-    <nav aria-label="Places view" className="flex shrink-0 gap-2 border-t border-line px-3 pt-2 pb-[calc(0.5rem+var(--lp-bar-inset))]">
+    <nav aria-label="Places view" className="flex shrink-0 flex-wrap gap-2 border-t border-line px-3 pt-2 pb-[calc(0.5rem+var(--lp-bar-inset))]">
       {views.map(([label, on, view]) => (
         // the view he is on is not asked for again: in the Shelf that would shut the book he has open
-        <button key={label} type="button" aria-current={on ? 'page' : undefined} onClick={() => on || showHistory(shown, view)} className={`min-h-12 min-w-12 flex-1 rounded-xl px-2 text-base ${on ? 'bg-surface font-bold text-accent' : 'text-muted active:bg-line'}`}>
+        <button key={label} type="button" aria-current={on ? 'page' : undefined} onClick={() => on || showHistory(shown, view)} className={`min-h-12 min-w-fit flex-1 rounded-xl px-2 text-base ${on ? 'bg-surface font-bold text-accent' : 'text-muted active:bg-line'}`}>
           {label}
         </button>
       ))}
