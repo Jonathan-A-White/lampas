@@ -35,6 +35,24 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     And its heading is "The Beginning"
     And nothing was written about John 1 before it was drawn
 
+  Scenario: A stop waits for the verses, however late the Reader draws them
+    Given Lampas is opened on Romans 8
+    And the Reader is slow to read its section headings
+    When a talk link takes him to John 1 and the frames go by
+    Then nothing was written about John 1
+    When the section headings are read
+    Then History holds 1 stop
+    And its heading is "The Beginning"
+    And nothing was written about John 1 before it was drawn
+
+  Scenario: Leaving the Reader before its verses are drawn still writes the stop
+    Given Lampas is opened on Romans 8
+    And the Reader is slow to read its section headings
+    When a talk link takes him to John 1 and the frames go by
+    And he opens Settings
+    Then History holds 1 stop
+    And the section headings are read
+
   Scenario: A cross-reference records the verse it goes to and the verse he left from
     Given Lampas is opened on John 1 with cross-references on
     When he opens Hebrews 11:3 from the cross-references of verse 10
