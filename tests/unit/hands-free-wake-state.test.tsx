@@ -4,10 +4,11 @@
 //  1. The log always carries the wake's state at send time and its last three changes with their reasons and times (wakeLog.ts logWakeState), even with nothing heard and nothing
 //     else in the last two minutes.
 //  2. The wake is running again within 3 s (WITHIN_MS) after: (a) David reads a chapter and the reading ends, (b) a phone-voice reading ends, (c) the app comes back from the background.
+//     The 3 s are the app's own (mw-rl10piw.81): from Hands-free On the app's timers are on a held clock (tests/support/held-clock.ts), so a slow host adds nothing to them.
 // The phone is voice-kit's honest microphone with named inputs (tests/support/fake-mic.ts stubPhoneInputs), the wake the kit's fake fed by that stream (fake-wake.ts hearStreams),
 // the speech engine and the audio element tests/support's honest fakes.
 import 'fake-indexeddb/auto';
-import { act, cleanup, render, waitFor } from '@testing-library/react';
+import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { forgetTimings, loadBookTimings } from '../../src/data/audioTimings';
 import { forgetChapters, loadChapter, type Chapter } from '../../src/data/chapter';
@@ -30,6 +31,7 @@ import { stubPhoneInputs, type PhoneInput, type PhoneInputs } from '../support/f
 import { stubRecognizer } from '../support/fake-recognizer';
 import { ENGLISH_VOICE, HEBREW_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { hearStreams, serveWakeModel, stubWake, type WakeFake } from '../support/fake-wake';
+import { holdTheClock, withinOnTheHeldClock } from '../support/held-clock';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 const sent = vi.hoisted(() => ({ requests: [] as { kind: string; request: Record<string, unknown> }[] }));
@@ -45,6 +47,8 @@ vi.mock('../../src/services/tutor', async (importOriginal) => {
 });
 
 const timeout = ASYNC_WAIT_MS;
+/** The suite's wait; under the held clock vi.waitFor moves the app's time on as it polls (Testing Library's waitFor does not). */
+const until = (check: () => void) => vi.waitFor(check, { timeout });
 const CLIP_RATE = 16_000;
 const EACH = 10;
 /** How soon the wake must be running again once what held it shut has ended. */
@@ -133,6 +137,7 @@ afterEach(() => {
   setConnectionForTests(undefined);
   resetRecordedVoice();
   forgetTimings();
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -147,24 +152,25 @@ function pageIs(state: 'hidden' | 'visible'): void {
 /** Hands-free is On with these inputs and the wake has settled on `label`. */
 async function handsFreeOn(inputs: PhoneInput[], label: string): Promise<void> {
   phone = stubPhoneInputs(inputs);
+  // every timer the app sets from here on is on the held clock, so what it chooses to wait is what runningWithin3s counts
+  holdTheClock();
   render(<HandsFreeGate />);
   await act(async () => {
     await setHandsFree(true);
   });
   // the phone says 'Hands-free on' to its end (mw-rl10piw.80): no wait for the app to give up on it
   act(() => synth.finish());
-  await waitFor(() => expect(wake.listening).toBe(true));
-  await waitFor(() => expect(phone?.openLabels()).toEqual([label]));
+  await until(() => expect(wake.listening).toBe(true));
+  await until(() => expect(phone?.openLabels()).toEqual([label]));
 }
 
-/** The wake is running (listening, its microphone open on `label`) within WITHIN_MS, and the log's state says so. */
+/** The wake is running (listening, its microphone open on `label`) within WITHIN_MS of the app's own time, and the log's state says so. */
 async function runningWithin3s(label: string): Promise<void> {
-  const from = Date.now();
-  await waitFor(() => expect(wake.listening).toBe(true));
-  await waitFor(() => expect(phone?.openLabels()).toEqual([label]));
-  await waitFor(() => expect(wakeStateNow()?.state).toBe('running'));
-  // the wait is the suite's own (a slow host needs it); the claim is the time it took
-  expect(Date.now() - from).toBeLessThan(WITHIN_MS);
+  const running = (): boolean => wake.listening && phone?.openLabels().join() === label && wakeStateNow()?.state === 'running';
+  await withinOnTheHeldClock(WITHIN_MS, running);
+  expect(wake.listening).toBe(true);
+  expect(phone?.openLabels()).toEqual([label]);
+  expect(wakeStateNow()?.state).toBe('running');
 }
 
 /** David reads Nehemiah 7 from its first verse; the chapter is all of it. */
@@ -274,7 +280,7 @@ describe.each([
   it('(c) after the app comes back from the background', async () => {
     await handsFreeOn([...inputs], label);
     pageIs('hidden');
-    await waitFor(() => expect(wake.listening).toBe(false));
+    await until(() => expect(wake.listening).toBe(false));
     expect(wakeStateNow()?.state).toBe('stopped');
     pageIs('visible');
     await runningWithin3s(label);
@@ -287,7 +293,7 @@ describe.each([
     // the package pauses the phone's speech as the page goes to the background; the reading waits for his Resume
     pauseReading();
     pageIs('hidden');
-    await waitFor(() => expect(wake.listening).toBe(false));
+    await until(() => expect(wake.listening).toBe(false));
     pageIs('visible');
     expect(getReading().status).toBe('paused');
     await runningWithin3s(label);
@@ -298,7 +304,7 @@ describe.each([
     await davidReads();
     audio.advanceTo(5 + EACH);
     pageIs('hidden');
-    await waitFor(() => expect(wake.listening).toBe(false));
+    await until(() => expect(wake.listening).toBe(false));
     audio.advanceTo(5 + neh7.verses.length * EACH);
     await vi.waitFor(() => expect(getReading().status).toBe('idle'), { timeout });
     pageIs('visible');
@@ -363,19 +369,22 @@ describe("a reading he paused (the page's going to the background does it, and s
 describe('no input would open for a while (another app holds the microphone)', () => {
   it('the wake tries the inputs again by itself and is running within 3 s of the microphone being free', async () => {
     handsFreeSeam.retryMs = 500;
-    // the car's microphone carries sound for a moment, then goes quiet: the wake leaves it and looks for another input
-    await handsFreeOn([{ deviceId: 'car-hf', label: 'Car kit (hands-free)', groupId: 'car', soundMs: 400 }, { deviceId: 'default', label: 'Default', groupId: 'phone', silent: true }], 'Car kit (hands-free)');
+    // the car's microphone carries sound, then goes quiet: the wake leaves it and looks for another input
+    const car: PhoneInput = { deviceId: 'car-hf', label: 'Car kit (hands-free)', groupId: 'car' };
+    await handsFreeOn([car, { deviceId: 'default', label: 'Default', groupId: 'phone', silent: true }], 'Car kit (hands-free)');
     const devices = navigator.mediaDevices;
     const real = devices.getUserMedia.bind(devices);
     let busy = true;
     devices.getUserMedia = (constraints) => (busy ? Promise.reject(Object.assign(new Error('Could not start audio source'), { name: 'NotReadableError' })) : real(constraints));
-    await waitFor(() => expect(wakeStateNow()?.state).toBe('stopped'), { timeout });
+    // the other app takes the microphone: from here the car's gives no sound (told now, not after a set time, so it cannot go before `busy`)
+    car.soundMs = 0;
+    await until(() => expect(wakeStateNow()?.state).toBe('stopped'));
     expect(wakeStateNow()?.why).toMatch(/no input would open/);
     busy = false;
-    const from = Date.now();
-    await waitFor(() => expect(wake.listening).toBe(true));
-    await waitFor(() => expect(wakeStateNow()?.state).toBe('running'));
-    expect(Date.now() - from).toBeLessThan(WITHIN_MS);
+    const running = (): boolean => wake.listening && wakeStateNow()?.state === 'running';
+    await withinOnTheHeldClock(WITHIN_MS, running);
+    expect(wake.listening).toBe(true);
+    expect(wakeStateNow()?.state).toBe('running');
     delete handsFreeSeam.retryMs;
   });
 });

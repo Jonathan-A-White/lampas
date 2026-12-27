@@ -10,12 +10,13 @@ import { db } from '../../src/data/db';
 import { setReaderView } from '../../src/data/repositories';
 import { useViewSettings } from '../../src/reader/useViewSettings';
 import { stubChapterFetch } from '../support/chapter-fetch';
-import { ASYNC_WAIT_MS } from '../support/timeouts';
-import { chapterWait } from '../../src/data/chapterWait';
+import { holdTheClock, withinOnTheHeldClock } from '../support/held-clock';
 
-// The Reader's own wait for the settings database (chapterWait.settingMs, 2 s) and then what a loaded host is given to draw (ASYNC_WAIT_MS, the shared wait): the
-// old 'within 3 s' left the host 1 s, and a load over 15 outran it (mw-qtu3zvz.155). A Reader that waited for the database drew nothing, and the waitFor above it fails.
-const DRAWN_BY_MS = chapterWait.settingMs + ASYNC_WAIT_MS;
+// How long the app itself may choose to wait before it draws (mw-5r3p30.1042: its wait for the settings database, chapterWait.settingMs, is 2 s). Counted on the app's own
+// time (tests/support/held-clock.ts, mw-rl10piw.81), so a loaded host adds nothing to it; a Reader that waited for the database, or for 5 s, draws nothing within it.
+const DRAWN_BY_MS = 3000;
+
+const drawn = (): boolean => document.querySelectorAll('[data-verse]').length > 0;
 
 /** An older Lampas tab: the same database, an older version, holding its connection and ignoring the versionchange; the caller closes it. */
 async function holdDatabaseAsOlderTab(): Promise<IDBDatabase> {
@@ -37,6 +38,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   forgetChapters();
 });
@@ -46,10 +48,9 @@ describe('a chapter while the settings database has not opened', () => {
     window.location.hash = '#/?b=mat&c=7';
     const old = await holdDatabaseAsOlderTab();
     try {
-      const started = Date.now();
+      holdTheClock();
       render(<App />);
-      await waitFor(() => expect(document.querySelectorAll('[data-verse]').length).toBeGreaterThan(0));
-      expect(Date.now() - started).toBeLessThan(DRAWN_BY_MS);
+      expect(await withinOnTheHeldClock(DRAWN_BY_MS, drawn)).toBe(true);
       const main = document.querySelector('[data-reader]')!;
       expect(main).toHaveAttribute('data-view', 'english');
       expect(main).toHaveAttribute('data-layout', 'verse');
@@ -63,10 +64,9 @@ describe('a chapter while the settings database has not opened', () => {
     window.location.hash = '#/?b=gen&c=15';
     const old = await holdDatabaseAsOlderTab();
     try {
-      const started = Date.now();
+      holdTheClock();
       render(<App />);
-      await waitFor(() => expect(document.querySelectorAll('[data-verse]').length).toBeGreaterThan(0));
-      expect(Date.now() - started).toBeLessThan(DRAWN_BY_MS);
+      expect(await withinOnTheHeldClock(DRAWN_BY_MS, drawn)).toBe(true);
     } finally {
       old.close();
     }
@@ -107,11 +107,10 @@ describe('a verse on a card (ReferenceCard, the Review question) while the setti
   it('is drawn with the defaults without waiting on the database: the card does not stay on Loading', async () => {
     const old = await holdDatabaseAsOlderTab();
     try {
-      const started = Date.now();
+      holdTheClock();
       const { result } = renderHook(() => useViewSettings());
       expect(result.current).toBeUndefined();
-      await waitFor(() => expect(result.current).toBeDefined());
-      expect(Date.now() - started).toBeLessThan(DRAWN_BY_MS);
+      expect(await withinOnTheHeldClock(DRAWN_BY_MS, () => result.current !== undefined)).toBe(true);
       expect(result.current).toMatchObject({ view: 'english', weave: 'off' });
     } finally {
       old.close();
