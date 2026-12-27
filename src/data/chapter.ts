@@ -4,7 +4,7 @@
 
 import { CANON_INDEX, greekBooks } from './bookIndex';
 import { isHebrewBook } from './books';
-import { forgetLxxIndex, loadSeptuagintChapter, withHeadings, withSeptuagintLines } from './lxxChapter';
+import { forgetLxxIndex, loadLxxIndex, loadSeptuagintChapter, withHeadings, withSeptuagintLines } from './lxxChapter';
 import { chapterWait } from './chapterWait';
 import { hebrewLineStarts, withGreekLines } from './poetry';
 import { within } from './within';
@@ -418,19 +418,31 @@ export async function loadChapter(book: string, n: number, septuagintKnown?: boo
   // chapter that cannot be fetched gives no headings and the Greek is shown as before. The worker keeps it under its fingerprint, so a chapter read before is not fetched again.
   const msb = septuagint ? hebrew() : null;
   msb?.catch(() => undefined);
-  const request = septuagint
-    ? loadSeptuagintChapter(book, n).then(async (greek) => {
-        if (!greek) return msb!;
-        const own = await msb!.catch(() => null);
-        // the headings and the lines of the Hebrew verses beside it are laid on the Greek (mw-u2w5klk.302, mw-5r3p30.1166)
-        return fillChapter(withSeptuagintLines(withHeadings(greek, own, book, n), own, book, n));
-      })
+  // A failure is not kept: the next call asks again.
+  const forget = (): void => {
+    if (chapters.get(key) === request) chapters.delete(key);
+  };
+  // Nor is what a passing failure left: the Hebrew for want of the Septuagint's index, or the Greek without its headings and lines, is answered this once (mw-mr4xgrw.217).
+  const request: Promise<Chapter> = septuagint
+    ? loadLxxIndex().then(
+        async () => {
+          const greek = await loadSeptuagintChapter(book, n);
+          if (!greek) return msb!;
+          const own = await msb!.catch(() => {
+            forget();
+            return null;
+          });
+          // the headings and the lines of the Hebrew verses beside it are laid on the Greek (mw-u2w5klk.302, mw-5r3p30.1166)
+          return fillChapter(withSeptuagintLines(withHeadings(greek, own, book, n), own, book, n));
+        },
+        () => {
+          forget();
+          return msb!;
+        },
+      )
     : hebrew();
   chapters.set(key, request);
-  // A failure is not kept: the next call asks again.
-  request.catch(() => {
-    if (chapters.get(key) === request) chapters.delete(key);
-  });
+  request.catch(forget);
   return request;
 }
 

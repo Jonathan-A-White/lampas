@@ -7,6 +7,7 @@ import { loadChapter } from '../../src/data/chapter';
 import { greekChapterOf, notReadyName, type LxxIndex } from '../../src/data/lxxChapter';
 import { septuagintSetting } from '../../src/settings/definitions/septuagint';
 import { setSetting } from '../../src/settings/store';
+import { forgetSplitChapters, loadSplitChapter } from '../../src/reader/split/useDockedText';
 import { stubChapterFetch, type ChapterFetch } from '../support/chapter-fetch';
 import index from '../fixtures/data-lxx/index.json' with { type: 'json' };
 
@@ -127,6 +128,62 @@ describe('loadChapter with the Septuagint Off', () => {
     expect((await loadChapter('gen', 1)).lang).toBe('grc');
     await setSetting(septuagintSetting, 'off');
     expect((await loadChapter('gen', 1)).lang).toBe('hbo');
+  });
+});
+
+// mw-mr4xgrw.217: a passing failure was kept for the whole session, so the Hebrew stood for the Greek until the app was opened again.
+describe('a failure that passes is not kept under the Septuagint\'s key', () => {
+  beforeEach(async () => {
+    forgetSplitChapters();
+    await setSetting(septuagintSetting, 'on');
+  });
+
+  /** The next request whose address starts with `prefix` rejects, as a dropped connection does; every other one is answered as ever. */
+  function failOnce(prefix: string): void {
+    const base = globalThis.fetch;
+    let failed = false;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (!failed && url.startsWith(prefix)) {
+        failed = true;
+        fetched.requests.push(url);
+        throw new TypeError('Failed to fetch');
+      }
+      return base(input);
+    }));
+  }
+
+  it('gives the Hebrew when the index cannot be fetched, and the Greek the next time', async () => {
+    failOnce('/data-lxx/index.json');
+    expect((await loadChapter('gen', 1)).lang).toBe('hbo');
+    expect((await loadChapter('gen', 1)).lang).toBe('grc');
+  });
+
+  it('asks again for the index of a book it does not list after a failure, then keeps that answer', async () => {
+    failOnce('/data-lxx/index.json');
+    expect((await loadChapter('isa', 1)).lang).toBe('hbo');
+    expect((await loadChapter('isa', 1)).lang).toBe('hbo');
+    expect((await loadChapter('isa', 1)).lang).toBe('hbo');
+    expect(lxxRequests()).toEqual(['/data-lxx/index.json', '/data-lxx/index.json']);
+    expect(hebrewRequests()).toHaveLength(2);
+  });
+
+  it('asks again for the headings when the Lampas chapter\'s file could not be fetched', async () => {
+    failOnce('/data/psa/23.json');
+    expect((await loadChapter('psa', 23)).verses.some((v) => v.h)).toBe(false);
+    expect((await loadChapter('psa', 23)).verses.some((v) => v.h)).toBe(true);
+  });
+
+  it('asks again for the index for the dock\'s Septuagint', async () => {
+    failOnce('/data-lxx/index.json');
+    expect(await loadSplitChapter('lxx-greek', 'gen', 1)).toBeNull();
+    expect(await loadSplitChapter('lxx-greek', 'gen', 1)).toMatchObject({ lang: 'grc' });
+  });
+
+  it('asks again for the dock\'s headings when the Lampas chapter\'s file could not be fetched', async () => {
+    failOnce('/data/psa/23.json');
+    expect((await loadSplitChapter('lxx-greek', 'psa', 23))!.verses.some((v) => v.h)).toBe(false);
+    expect((await loadSplitChapter('lxx-greek', 'psa', 23))!.verses.some((v) => v.h)).toBe(true);
   });
 });
 

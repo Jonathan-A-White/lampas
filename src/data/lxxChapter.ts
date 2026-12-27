@@ -189,7 +189,7 @@ const lampasVerseIn = (verse: Verse, book: string, n: number): number | null => 
  * kept in `greek`; a Greek verse Lampas has no verse for has no place in such a chapter and is left out of it. The chapter's own number is the first Greek chapter's.
  */
 export async function loadSeptuagintChapter(book: string, n: number): Promise<Chapter | null> {
-  // an index that cannot be fetched (the folder is not there) means nothing is shipped
+  // an index that cannot be fetched is answered as a book not shipped; a caller that keeps the answer asks loadLxxIndex itself first, to tell the two apart (mw-mr4xgrw.217)
   const from = await loadLxxIndex().catch(() => null);
   const ats = from ? greekChaptersOf(from, book, n) : [];
   if (!from || ats.length === 0) return null;

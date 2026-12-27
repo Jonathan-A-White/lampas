@@ -16,23 +16,35 @@ export function loadSplitChapter(key: SplitTextKey, book: string, chapter: numbe
   const known = held.get(at);
   if (known) return known;
   const own = isHebrewBook(book);
+  const forget = (): void => {
+    if (held.get(at) === request) held.delete(at);
+  };
+  // What a passing failure left (no Septuagint for want of its index, or its Greek without the headings) is answered this once and not held (mw-mr4xgrw.217).
   const request: Promise<Chapter | null> =
     isSeptuagintText(key)
       ? own
-        ? loadSeptuagintChapter(book, chapter).then(async (greek) => {
-            if (!greek) return null;
-            // the MSB's headings go on the Septuagint's verses as the Reader lays them on its chapter, so a dock in another chapter than the passage has them too (mw-fnvjof.17.407)
-            const msb = await loadOwnChapter(book, chapter).catch(() => null);
-            return fillChapter(withHeadings(withSeptuagintLines(greek, msb, book, chapter), msb, book, chapter));
-          })
+        ? loadLxxIndex().then(
+            async () => {
+              const greek = await loadSeptuagintChapter(book, chapter);
+              if (!greek) return null;
+              // the MSB's headings go on the Septuagint's verses as the Reader lays them on its chapter, so a dock in another chapter than the passage has them too (mw-fnvjof.17.407)
+              const msb = await loadOwnChapter(book, chapter).catch(() => {
+                forget();
+                return null;
+              });
+              return fillChapter(withHeadings(withSeptuagintLines(greek, msb, book, chapter), msb, book, chapter));
+            },
+            () => {
+              forget();
+              return null;
+            },
+          )
         : Promise.resolve(null)
       : (key === 'hebrew' && !own) || (key === 'greek' && own)
         ? Promise.resolve(null)
         : loadOwnChapter(book, chapter);
   held.set(at, request);
-  request.catch(() => {
-    if (held.get(at) === request) held.delete(at);
-  });
+  request.catch(forget);
   return request;
 }
 
