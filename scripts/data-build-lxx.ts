@@ -134,7 +134,11 @@ export function buildLxx(input: LxxInput, align?: AlignSink): BuiltLxx {
     const usfmText = input.usfm[usfmCodeOf(code)];
     const english: UsfmBook | undefined = usfmText === undefined ? undefined : parseUsfm(usfmText);
     if (!english) notes.push(`${code}: no LXX2012 file, so no English`);
-    const book = buildLxxBook({ code, words, emptyVerses: empty.get(code), translit, annotations: parseAnnotations(annotationText, code), english }, maps, input.lampasVerses);
+    // Daniel 3:25-90 is in Brenton's own book, S3Y
+    const songText = code === 'dan' ? input.usfm.s3y : undefined;
+    if (code === 'dan' && english && songText === undefined) notes.push(`${code}: no LXX2012 S3Y file, so no English for the Prayer of Azariah and the Song of the Three`);
+    const song: UsfmBook | undefined = songText === undefined ? undefined : parseUsfm(songText);
+    const book = buildLxxBook({ code, words, emptyVerses: empty.get(code), translit, annotations: parseAnnotations(annotationText, code), english, song }, maps, input.lampasVerses);
     // the line lxx:release writes first (`# shipped chapters: 1-6 of 50`) must name the chapters the rows hold: a hand-edited file stops the build
     const line = shippedChaptersLine(annotationText);
     if (line) {
@@ -159,6 +163,7 @@ export function buildLxx(input: LxxInput, align?: AlignSink): BuiltLxx {
     }
     for (const lemma of book.lemmas) lemmas.add(lemma);
     if (book.unplaced.length) notes.push(`${code}: LXX2012 verses with no Greek verse to stand at: ${book.unplaced.join(', ')}`);
+    if (book.dropped.length) notes.push(`${code}: LXX2012 verses the maps give no Greek verse, so their English is not shipped: ${book.dropped.join(', ')}`);
     if (book.noEnglish.length) notes.push(withoutEnglishNote(code, book.noEnglish));
     if (book.alone.length) notes.push(aloneNote(code, book.alone));
     if (book.empty.length) notes.push(emptyVersesNote(code, book.empty));
@@ -216,6 +221,10 @@ export async function loadLxxInput(options: BuildLxxOptions = {}): Promise<LxxIn
   for (const code of Object.keys(annotations)) {
     const file = usfmFileOf(dir, usfmCodeOf(code));
     if (file) usfm[usfmCodeOf(code)] = readFileSync(file, 'utf8');
+  }
+  if ('dan' in annotations) {
+    const file = usfmFileOf(dir, 's3y');
+    if (file) usfm.s3y = readFileSync(file, 'utf8');
   }
   let lampasVerses: LampasVerses | undefined;
   if (existsSync(lampasIndex)) {

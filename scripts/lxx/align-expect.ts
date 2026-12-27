@@ -116,7 +116,7 @@ export function leftoversOf(chapter: Pick<Chapter, 'chapter' | 'verses'>, also: 
   const out: string[] = [];
   for (const verse of chapter.verses) {
     for (const chunk of verse.e) {
-      if (septuagintChunkLinked(chunk)) continue;
+      if (septuagintChunkLinked(chunk) || chunk.y === 'whole') continue;
       for (const w of chunk.t.split(/\s+/).map(lettersOf)) if (w.length > 0 && (!FUNCTION_WORDS.has(w) || also.includes(w))) out.push(`${chapter.chapter}:${verse.n}:${w}`);
     }
   }

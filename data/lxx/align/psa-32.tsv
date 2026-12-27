@@ -1,6 +1,7 @@
 ref	run	text	g	mark	confidence
-Psa.32:1	1	you⌃	3		0.80
-Psa.32:1	2	becomes the upright.	7,9		0.80
+Psa.32:1	1	A Psalm of David.	0,1		0.80
+Psa.32:1	2	you⌃	3		0.80
+Psa.32:1	3	becomes the upright.	7,9		0.80
 Psa.32:2	1	the	-		0.80
 Psa.32:2	2	platy to	-		0.80
 Psa.32:2	3	a lute of ten strings.	6,7		0.80

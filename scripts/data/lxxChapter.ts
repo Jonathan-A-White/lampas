@@ -124,18 +124,40 @@ const titleWords = (title: string): string => title.replace(/^\(\d+(?: in KJV)?\
 interface Segment {
   text: string;
   supplied: number[];
+  /** English of a verse the pairing pass has not had (the Song of the Three, from Brenton's book S3Y): it ships as one chunk, `y` 'whole', which the aligner leaves alone */
+  whole?: boolean;
 }
+
+/**
+ * The Brenton verses with words that stand at no Greek verse of Swete's, each with why (mw-u2w5klk.349.477): tests/unit/lxx-english.test.ts fails on any other. By USFM reference (a bridge by its first verse).
+ */
+export const LXX2012_NO_GREEK: Readonly<Record<string, string>> = {
+  'jos 9:30': "Brenton's 9:30-33 ('Then Joshua built an altar') repeat 8:30-35, an addition of the Alexandrian codex that Swete's text does not print",
+  'jos 9:31': "as jos 9:30",
+  'jos 9:33': "as jos 9:30",
+  '1sa 17:55': "Swete's 1 Samuel 17 ends at 17:54: the Septuagint omits David's presentation to Saul (17:55-18:5)",
+  '1sa 17:56': 'as 1sa 17:55',
+  '1sa 17:57': 'as 1sa 17:55',
+  '1sa 17:58': 'as 1sa 17:55',
+  '1sa 18:30': "Swete's 1 Samuel 18 ends at 18:29",
+};
 
 /**
  * The English of each Greek verse of a book, by the Greek reference ('psa 22:2'): LXX2012's verses (and a Psalm's title, which the Greek counts as verse 1) walked through
  * TVTMS from the USFM's numbers to the Greek's. A Brenton verse that answers several Greek verses stands at the first; one that answers a Greek verse of no
- * Swete book (its reference is not one of the Greek's verses) is in `unplaced`.
+ * Swete book (its reference is not one of the Greek's verses) is in `unplaced`, and one with words that the maps give no Greek verse at all is in `dropped`: the ship's log names both, none is left out in silence.
+ * `song` is Brenton's book S3Y (the Prayer of Azariah and the Song of the Three, which eBible takes out of Daniel 3): its verses stand at the Greek's Daniel 3:25-90 (LXX2012_ROWS).
  */
-export function englishByGreekVerse(book: UsfmBook, maps: TvtmsMaps): { byGreek: Map<string, Segment[]>; placedAt: Map<string, string> } {
+export function englishByGreekVerse(book: UsfmBook, maps: TvtmsMaps, song?: UsfmBook): { byGreek: Map<string, Segment[]>; placedAt: Map<string, string>; dropped: string[] } {
   const byGreek = new Map<string, Segment[]>();
   const placedAt = new Map<string, string>();
+  const dropped: string[] = [];
   const put = (usfm: string, greek: readonly string[], segment: Segment): void => {
-    if (greek.length === 0) return;
+    if (greek.length === 0) {
+      // a verse with no words (1 Kings 7:1-12, a title that is only its number) has nothing to lose
+      if (segment.text !== '') dropped.push(usfm);
+      return;
+    }
     placedAt.set(usfm, greek[0]);
     const list = byGreek.get(greek[0]);
     if (list) list.push(segment);
@@ -193,7 +215,13 @@ export function englishByGreekVerse(book: UsfmBook, maps: TvtmsMaps): { byGreek:
       put(usfm, greek, { text: words.join(' '), supplied });
     }
   }
-  return { byGreek, placedAt };
+  for (const chapter of song?.chapters ?? []) {
+    for (const verse of chapter.verses) {
+      const usfm = refOf(song!.code, verse.chapter, verse.verse);
+      put(usfm, maps.lxx2012ToGreek(usfm).refs, { text: verse.text, supplied: verse.supplied, whole: true });
+    }
+  }
+  return { byGreek, placedAt, dropped };
 }
 
 /** The Brenton verses (`placedAt`: USFM reference to Greek reference) whose Greek verse is not one of Swete's `swete` verses (`gen 31:51`, a number Swete's file has with no word under it, is not). */
@@ -256,6 +284,7 @@ function oneChunk(segments: readonly Segment[], wordCount: number): EnglishChunk
   }
   const chunk: EnglishChunk = { t: parts.map((s) => s.text).join(' '), g: Array.from({ length: wordCount }, (_, i) => i) };
   if (supplied.length) chunk.s = supplied;
+  if (parts.every((p) => p.whole)) chunk.y = 'whole';
   return chunk;
 }
 
@@ -316,6 +345,8 @@ export interface LxxBookSource {
   annotations: ReadonlyMap<string, AnnotationRow>;
   /** the LXX2012 book, when there is one */
   english?: UsfmBook;
+  /** Brenton's S3Y, the Prayer of Azariah and the Song of the Three, for Daniel */
+  song?: UsfmBook;
 }
 
 export interface BuiltLxxChapter {
@@ -339,8 +370,10 @@ export interface BuiltLxxBook {
   info: LxxBookInfo;
   /** every distinct lemma of the book, in order of first use */
   lemmas: string[];
-  /** the verses of LXX2012 with no Greek verse of the book to stand at */
+  /** the verses of LXX2012 with no Greek verse of the book to stand at, and the Greek references LXX2012_SPLITS sent words to that the book has no verse of */
   unplaced: string[];
+  /** the verses of LXX2012 whose words the maps give no Greek verse at all, so that they ship nowhere (LXX2012_NO_GREEK names the known ones) */
+  dropped: string[];
   /** the Greek verses of the shipped chapters that no Brenton verse stands at and that have a verse before them with English: the English view draws each as one row with that verse (mw-u2w5klk.286, .307) */
   noEnglish: string[];
   /** the Greek verses of the shipped chapters with no English and no verse before them with English: nothing to join in the English view */
@@ -360,7 +393,7 @@ export function buildLxxBook(src: LxxBookSource, maps: TvtmsMaps, counts?: Lampa
   for (const ref of src.annotations.keys()) if (!here.has(ref)) throw new Error(`${src.code}: the annotation file has a row for ${ref}, which Swete's text lacks`);
 
   const emptyVerses = src.emptyVerses ?? [];
-  const english = src.english ? englishByGreekVerse(src.english, maps) : undefined;
+  const english = src.english ? englishByGreekVerse(src.english, maps, src.song) : undefined;
   const usfm = usfmCodeOf(src.code);
   const lemmas = new Set<string>();
 
@@ -468,6 +501,9 @@ export function buildLxxBook(src: LxxBookSource, maps: TvtmsMaps, counts?: Lampa
   // unplaced is a Brenton verse whose Greek verse is in no chapter of Swete's book; one in a chapter not shipped (yet) is placed, and its English is woven in when the chapter ships (mw-u2w5klk.273)
   const swete = new Set([...src.words.map((w) => w.verse), ...emptyVerses].map((verse) => { const m = /^[^.]+\.(\d+):(\d+)$/.exec(verse)!; return refOf(usfm, Number(m[1]), Number(m[2])); }));
   const unplaced = english ? unplacedVerses(english.placedAt, swete) : [];
+  // words a split sent to a verse the book does not have would be shipped nowhere, so they are named too
+  const placed = new Set(english?.placedAt.values());
+  for (const ref of english?.byGreek.keys() ?? []) if (!swete.has(ref) && !placed.has(ref)) unplaced.push(`split words to ${ref}`);
   // a Greek verse of a chapter shipped that no Brenton verse stands at (mw-u2w5klk.286): the Greek verse has no English chunk, which the note names
   const shippedVerses = [...swete].filter((ref) => shipped.has(Number(/^[^ ]+ (\d+):/.exec(ref)![1])));
   const without = new Set(english ? versesWithoutEnglish(english.byGreek, shippedVerses) : []);
@@ -476,7 +512,7 @@ export function buildLxxBook(src: LxxBookSource, maps: TvtmsMaps, counts?: Lampa
   const noEnglish = split.joined.filter((ref) => without.has(ref));
   const alone = split.alone.filter((ref) => without.has(ref));
   const empty = split.empty.filter((ref) => without.has(ref));
-  return { chapters: built, info, lemmas: [...lemmas], unplaced, noEnglish, alone, empty };
+  return { chapters: built, info, lemmas: [...lemmas], unplaced, dropped: english?.dropped ?? [], noEnglish, alone, empty };
 }
 
 /** The verses Swete's versification numbers that have no word under them in the word file, by book code (lower case): `Gen.31:51`, in the form of a SweteWord's `verse` (mw-u2w5klk.282). */

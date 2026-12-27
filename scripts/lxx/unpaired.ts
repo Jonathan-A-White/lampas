@@ -57,6 +57,8 @@ export interface UnpairedCount {
 export function countVerse(verse: Verse): UnpairedCount {
   const count: UnpairedCount = { content: 0, gaps: 0, model: 0 };
   for (const chunk of verse.e) {
+    // a 'whole' chunk (the Song of the Three) has had no pairing pass yet: it is not counted
+    if (chunk.y === 'whole') continue;
     const words = contentWordsOf(chunk.t).length;
     count.content += words;
     if (septuagintChunkLinked(chunk)) continue;

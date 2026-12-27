@@ -1,14 +1,15 @@
 ref	run	text	g	mark	confidence
-Psa.42:1	1	O	-		0.80
-Psa.42:1	2	plead	-		0.80
-Psa.42:1	3	cause,	-		0.80
-Psa.42:1	3	against	12		0.80
-Psa.42:1	3	an	-		0.80
-Psa.42:1	3	ungodly	14,15		0.80
-Psa.42:1	3	nation:	13		0.80
-Psa.42:1	3	deliver	21		0.80
-Psa.42:1	4	the	-		0.80
-Psa.42:1	5	crafty	20		0.80
+Psa.42:1	1	A	-		0.80
+Psa.42:1	2	David.	1,2		0.80
+Psa.42:1	3	O	-		0.80
+Psa.42:1	4	cause,	-		0.80
+Psa.42:1	4	against	-		0.80
+Psa.42:1	4	an	-		0.80
+Psa.42:1	4	ungodly	14,15		0.80
+Psa.42:1	4	nation:	13		0.80
+Psa.42:1	4	deliver	21		0.80
+Psa.42:1	5	the	-		0.80
+Psa.42:1	6	crafty	20		0.80
 Psa.42:2	1	O	-		0.80
 Psa.42:2	2	strength:	5		0.80
 Psa.42:2	2	therefore	7,8		0.80
