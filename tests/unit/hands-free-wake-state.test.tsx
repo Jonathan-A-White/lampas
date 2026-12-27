@@ -32,6 +32,7 @@ import { stubRecognizer } from '../support/fake-recognizer';
 import { ENGLISH_VOICE, HEBREW_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { hearStreams, serveWakeModel, stubWake, type WakeFake } from '../support/fake-wake';
 import { holdTheClock, withinOnTheHeldClock } from '../support/held-clock';
+import { quietInfo } from '../support/quiet-info';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 const sent = vi.hoisted(() => ({ requests: [] as { kind: string; request: Record<string, unknown> }[] }));
@@ -114,7 +115,7 @@ beforeEach(async () => {
   neh8 = await loadChapter('neh', 8);
   stubDavidsNeh7();
   Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => ({ addEventListener: () => {}, release: async () => {} }) } });
-  vi.spyOn(console, 'info').mockImplementation(() => undefined);
+  quietInfo();
   await db.open();
   await db.settings.clear();
   // these tests are of the car's way: Microphone is Car (the phone's, the default, is tests/unit/wakeInput.test.ts and the last tests of hands-free-car-mic.test.tsx)
