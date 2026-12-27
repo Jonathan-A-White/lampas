@@ -12,11 +12,11 @@ import { absentText, fitsNoTable, forgetLemmaForms, headwordOf, loadLemmaForms, 
 import type { Paradigm } from '../../src/data/paradigms/types';
 
 // the New Testament's chapters: this file is the Greek index (the Hebrew one is tests/unit/lemma-forms-hbo.test.ts)
-const greekChapters = () => readChapters('public/data').filter((c) => c.lang !== 'hbo');
+let chapters: ReturnType<typeof readChapters>;
 let index: Map<string, LemmaFormEntry[]>;
 let texts: Set<string>;
 beforeAll(() => {
-  const chapters = greekChapters();
+  chapters = readChapters('public/data').filter((c) => c.lang !== 'hbo');
   index = lemmaForms(chapters);
   // every form the text has, as it is written in it (grave accents and capitals aside), to prove nothing is made up
   texts = new Set(chapters.flatMap((c) => c.verses.flatMap((v) => v.g.map((w) => ownFormOf(w.t, w.l)))));
@@ -57,7 +57,7 @@ describe('the index from a lemma to its forms', () => {
 
   it('the app’s ownFormOf is the build’s for every word of the text', () => {
     const differ: string[] = [];
-    for (const chapter of greekChapters())
+    for (const chapter of chapters)
       for (const verse of chapter.verses) for (const w of verse.g) if (appOwnFormOf(w.t, w.l) !== ownFormOf(w.t, w.l)) differ.push(`${chapter.code} ${chapter.chapter}:${verse.n} ${w.t}`);
     expect(differ).toEqual([]);
   });
