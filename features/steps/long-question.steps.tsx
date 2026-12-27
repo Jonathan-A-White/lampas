@@ -19,6 +19,7 @@ import { stubRecognizer } from '../../tests/support/fake-recognizer';
 import { makeFakePostern, POSTERN_ORIGIN, SYNERGEI_ANSWER, TALK_ANSWER, type FakePostern } from '../../tests/support/fake-postern';
 import { seedHisWords } from '../../tests/support/his-words';
 import { openTutor } from './open-tutor';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 import { afterTurns } from '../../tests/support/turns';
 
@@ -41,6 +42,7 @@ const prayer = (length: number): string => {
 
 async function open(): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();

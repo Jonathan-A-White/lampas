@@ -29,6 +29,7 @@ import '../../tests/support/grinds-in-graph';
 import { findButton } from '../../tests/support/find-button';
 import { openTutor } from './open-tutor';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -52,6 +53,7 @@ let fake: FakePostern;
 async function openAt(address: string, goal: string | undefined = '1 John 1:1', slowWriteMs = 0, slowReadMs = 0, slowSettings = false): Promise<void> {
   vi.restoreAllMocks();
   cleanup();
+  await talksStored();
   // the last scenario's open sheets step history back as they unmount (useSheetBack): that traversal must land before this one sets its address (mw-fnvjof.17.336)
   await sheetEntriesGone();
   stopReading();

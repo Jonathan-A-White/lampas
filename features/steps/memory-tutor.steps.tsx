@@ -21,6 +21,7 @@ import { openSettingsGroup } from '../../tests/support/settings-pages';
 import { sendAboutVerse } from './ask-verse';
 import { queryTalkSheet } from './open-tutor';
 import { openSettings } from '../../tests/unit/openSettings';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -39,6 +40,7 @@ let fake: FakePostern;
 /** Romans 8 on a phone that remembers `index` and `notes` (each note says 'About <name>.'), the tutor answering `answer` besides the usual. */
 async function openReader(index: string, notes: string[], answer: Record<string, unknown> = {}): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();

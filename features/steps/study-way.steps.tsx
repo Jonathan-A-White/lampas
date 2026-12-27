@@ -19,6 +19,7 @@ import { seedHisWords } from '../../tests/support/his-words';
 import { openSettingsGroup } from '../../tests/support/settings-pages';
 import { talkSheet } from './open-tutor';
 import { openSettingsFromReader } from '../../tests/unit/openSettings';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 import { startQuiz as startQuizOn } from './start-quiz';
 import { sendAboutVerse } from './ask-verse';
@@ -50,6 +51,7 @@ async function waitForReader(): Promise<void> {
 
 async function open(line: string): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();

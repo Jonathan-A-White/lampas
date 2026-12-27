@@ -21,6 +21,7 @@ import { makeFakePostern, POSTERN_ORIGIN, QUIZ_ANSWER, type FakePostern } from '
 import { findButton } from '../../tests/support/find-button';
 import { SOLID_WORDS_SENT } from '../../src/services/solidWords';
 import { seedHisWords } from '../../tests/support/his-words';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -51,6 +52,7 @@ const REQUEST_FIELDS = ['reference', 'greek', 'english', 'verses', 'greek_words'
 
 async function open(): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();

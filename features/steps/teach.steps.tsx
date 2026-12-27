@@ -23,6 +23,7 @@ import { GRAMMAR_TERM_ANSWER, makeFakePostern, POSTERN_ORIGIN, type FakePostern 
 import { seedHisWords } from '../../tests/support/his-words';
 import { openTool } from '../../tests/unit/openSettings';
 import { readerOf } from '../../tests/support/routes';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 const chapter8 = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
@@ -44,6 +45,7 @@ const CLOCK_SLACK = 3000;
 
 async function open(): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();

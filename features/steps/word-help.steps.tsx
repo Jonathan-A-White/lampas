@@ -24,6 +24,7 @@ import { ENGLISH_VOICE, GREEK_VOICE, HEBREW_VOICE, type FakeSynth, stubSpeech } 
 import { seedHisWords } from '../../tests/support/his-words';
 import { asSpoken } from '../../tests/support/lone-word';
 import { settingsAtLevels } from './levels';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 const chapter = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
@@ -51,6 +52,7 @@ let heard: EventOf<'word-help'>[] = [];
 /** `place` is the address to open on ('' for Romans 8), `settings` are saved before the app opens; `speaks` 'hebrew' is a phone with a Hebrew voice too. */
 async function open(configure: (f: FakePostern) => void, speaks: boolean | 'hebrew' = false, place = '', settings: Record<string, string> = {}): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();
