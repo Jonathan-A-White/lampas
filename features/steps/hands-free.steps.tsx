@@ -12,7 +12,9 @@ import { clearBus } from '../../src/events/bus';
 import { handsFreeSeam, resetHandsFree } from '../../src/handsFree/session';
 import { resetImmersive } from '../../src/immersive';
 import { forgetTrail } from '../../src/nav/lastRoute';
+import { stopSpeaking } from '../../src/speech/greek';
 import { stopReading } from '../../src/speech/readAloud';
+import { getSpeech } from 'voice-kit/speech';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { FakeRecognizer, result, stubRecognizer } from '../../tests/support/fake-recognizer';
 import { ENGLISH_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
@@ -85,6 +87,8 @@ describeFeature(feature, ({ Scenario, BeforeEachScenario, AfterEachScenario }) =
     cleanup();
     stopReading();
     resetHandsFree();
+    // the fake voice ends no sentence by itself: 'Hands-free on' or 'off' is stopped here, or the next scenario finds it still being said (openApp)
+    stopSpeaking();
     hears?.uninstall();
     hears = undefined;
     vi.unstubAllGlobals();
@@ -125,6 +129,9 @@ describeFeature(feature, ({ Scenario, BeforeEachScenario, AfterEachScenario }) =
   };
   const taken = (): boolean => FakeRecognizer.last().stopFn.mock.calls.length + FakeRecognizer.last().abortFn.mock.calls.length > 0;
   async function openApp(): Promise<void> {
+    // a reload says nothing: a sentence an earlier scenario left with the speech store (module state, and the fake voice never ends one by itself) would hold this
+    // app's session start for SAID_WAIT_MS, 5 s (src/speech/greek.ts whenSaid, mw-rl10piw.82)
+    expect(getSpeech().status).toBe('idle');
     cleanup();
     clearBus();
     forgetTrail();
