@@ -55,6 +55,8 @@ async function turnOn(): Promise<void> {
   await act(async () => {
     await setHandsFree(true);
   });
+  // the phone says 'Hands-free on' to its end (mw-rl10piw.80): no wait for the app to give up on it
+  act(() => synth.finish());
   await waitFor(() => expect(wake.listening).toBe(true));
   await waitFor(() => expect(markState()).toBe('waiting'));
 }
@@ -134,6 +136,7 @@ describe('the Hands-free session', () => {
     await act(async () => {
       await setHandsFree(true);
     });
+    act(() => synth.finish());
     await waitFor(async () => expect(await savedSetting()).toBe('off'));
     expect(MIC_REFUSED).toBe("Lampas may not use the microphone. Allow it in the browser's site settings, then turn Hands-free on again.");
     expect(await screen.findByRole('alert')).toHaveTextContent(MIC_REFUSED);
@@ -147,6 +150,7 @@ describe('the Hands-free session', () => {
     await act(async () => {
       await setHandsFree(true);
     });
+    act(() => synth.finish());
     await waitFor(() => expect(markState()).toBe('failed'));
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not start/i);
     await waitFor(() => expect(synth.spoken.map((s) => s.text).join(' ')).toMatch(/could not start/i));
@@ -168,6 +172,7 @@ describe('the Hands-free session', () => {
     await act(async () => {
       await setHandsFree(true);
     });
+    act(() => synth.finish());
     await waitFor(() => expect(markState()).toBe('failed'));
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not start/i);
     model = serveWakeModel();
