@@ -64,3 +64,15 @@ Feature: The Licence page explains what a licence unlocks and has Get a licence
     And the backend refuses to start with 503 "registration closed"
     And he taps Send codes
     Then the page shows "registration closed"
+
+  Scenario: A server that does not answer Confirm is not told as a failure
+    Given this phone has no licence and the Licence page is open
+    When he taps Get a licence
+    And he types the email "reader@example.com" and the phone "+1 415 555 0101"
+    And he taps Send codes
+    And he types the email code "123456" and the phone code "654321"
+    And the server does not answer Confirm
+    And he taps Confirm
+    Then the page shows "Lampas’s server didn’t answer, so we can’t tell whether this phone was licensed. Tap Check again below. If it finds no licence, tap Confirm again."
+    When he taps Check again
+    Then he can tap Confirm again

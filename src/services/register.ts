@@ -2,8 +2,10 @@
 // a code each, POST /api/register/confirm takes the two codes and has the site issuer license this phone's key. Open endpoints (no signed
 // proof: the person has no licence yet), so a plain fetch, not the licence-gated mill client. The backend answers a refusal as {error}, in
 // words meant for the person; they are shown as sent. Nothing here keeps the email or the phone: they go to the backend and no further.
+// Every call ends (mw-mr4xgrw.197): the send and the body are given up on after a limit, and no words say a thing failed when that is not known.
 import { door } from 'bsv-kit/bsv';
 import { POSTERN_DOOR } from '../config';
+import { within } from '../data/within';
 import { getDeviceKeyBytes } from './deviceKey';
 
 export interface RegisterDevice {
@@ -73,10 +75,12 @@ export const BACKEND_MESSAGES: readonly string[] = [
 
 const UNREACHABLE = 'Can’t reach Lampas’s server. Check the connection and try again.';
 const NOT_ANSWERING = 'Lampas’s server isn’t answering. Try again in a few minutes.';
+/** Confirm went unanswered: the backend may have taken the codes and licensed the phone. Check again finds that licence; a second confirm of codes it took is answered 'this registration has expired; start again'. */
+const CONFIRM_UNANSWERED = 'Lampas’s server didn’t answer, so we can’t tell whether this phone was licensed. Tap Check again below. If it finds no licence, tap Confirm again.';
 /** Rename is PATCH /api/register/device; a backend that has no such route answers 405 (not JSON), and there is nothing of the backend's own to show. */
 const CANNOT_RENAME = 'Lampas’s server can’t rename a device yet.';
 
-/** The JSON the backend answered, or null when it was not JSON (a proxy's page for a backend that is down). */
+/** The JSON the backend answered, or null when it was not JSON (a proxy's page for a backend that is down) or could not be read to its end. */
 async function bodyOf(response: Response): Promise<{ error?: unknown; triesLeft?: unknown } | null> {
   try {
     const body: unknown = await response.json();
@@ -86,19 +90,23 @@ async function bodyOf(response: Response): Promise<{ error?: unknown; triesLeft?
   }
 }
 
-async function post(path: string, body: object, options: Options): Promise<unknown> {
+/** Sends one open call, send and body in one limit. A body that cannot be read leaves the status to speak: the backend answers 200 only once it has done the thing. */
+async function post(path: string, body: object, options: Options, unanswered: string): Promise<unknown> {
   const send = options.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => globalThis.fetch(input, init));
-  let response: Response;
-  try {
-    response = await send(`${options.baseUrl ?? POSTERN_DOOR}/api/register/${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    });
-  } catch {
-    throw new RegisterError(UNREACHABLE, 0);
-  }
-  const parsed = await bodyOf(response);
+  const { response, parsed } = await within(async (signal) => {
+    let answered: Response;
+    try {
+      answered = await send(`${options.baseUrl ?? POSTERN_DOOR}/api/register/${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal,
+      });
+    } catch {
+      throw new RegisterError(signal.aborted ? unanswered : UNREACHABLE, 0);
+    }
+    return { response: answered, parsed: await bodyOf(answered) };
+  });
   if (response.ok) return parsed ?? {};
   const said = typeof parsed?.error === 'string' ? parsed.error.trim() : '';
   if (!said) throw new RegisterError(response.status >= 500 || response.status === 404 ? NOT_ANSWERING : `Something went wrong (${response.status}). Try again.`, response.status);
@@ -110,14 +118,14 @@ async function post(path: string, body: object, options: Options): Promise<unkno
 
 /** Has the backend send a code to the email and one to the phone; answers the registration id confirmRegistration takes. */
 export async function startRegistration(input: { email: string; phone: string; deviceKey: string }, options: Options = {}): Promise<string> {
-  const body = (await post('start', input, options)) as { registrationId?: unknown };
+  const body = (await post('start', input, options, NOT_ANSWERING)) as { registrationId?: unknown };
   if (typeof body.registrationId !== 'string' || !body.registrationId) throw new RegisterError(NOT_ANSWERING, 200);
   return body.registrationId;
 }
 
 /** Checks the two codes; on success the site issuer has licensed the key the registration began with. */
 export async function confirmRegistration(input: { registrationId: string; emailCode: string; phoneCode: string }, options: Options = {}): Promise<RegisterResult> {
-  const body = (await post('confirm', input, options)) as Partial<RegisterResult>;
+  const body = (await post('confirm', input, options, CONFIRM_UNANSWERED)) as Partial<RegisterResult>;
   return { personId: body.personId ?? '', devices: body.devices ?? [], issued: body.issued === true };
 }
 
@@ -132,7 +140,7 @@ function signedDoor(options: Options): InstanceType<typeof door.Door> {
   return new door.Door({ baseUrl: options.baseUrl ?? POSTERN_DOOR, key: getDeviceKeyBytes(), ...(options.fetch ? { fetch: options.fetch } : {}) });
 }
 
-/** Sends one signed call and reads its JSON; a refusal is the backend's own {error} words, as for the open calls above. */
+/** Sends one signed call and reads its JSON; a refusal is the backend's own {error} words, as for the open calls above. The door limits the send; the body is limited here, and one that cannot be read gives no fields. */
 async function signed(path: string, init: RequestInit, options: Options): Promise<Record<string, unknown>> {
   let response: Response;
   try {
@@ -143,7 +151,7 @@ async function signed(path: string, init: RequestInit, options: Options): Promis
     if (error instanceof door.BackendUnreachableError) throw new RegisterError(error.message, 0);
     throw new RegisterError(UNREACHABLE, 0);
   }
-  const parsed = await bodyOf(response);
+  const parsed = await door.withTimeout(bodyOf(response), false).catch(() => null);
   if (response.ok) return (parsed ?? {}) as Record<string, unknown>;
   const said = typeof parsed?.error === 'string' ? parsed.error.trim() : '';
   if (said) throw new RegisterError(said, response.status);
@@ -158,7 +166,9 @@ const isDevice = (value: unknown): value is RegisterDevice =>
 export async function listDevices(deviceKey: string, options: Options = {}): Promise<MyDevices> {
   const body = await signed(`/register/person?key=${encodeURIComponent(deviceKey)}`, {}, options);
   const personId = typeof body.personId === 'string' ? body.personId : '';
-  if (body.known === false || !personId) throw new RegisterError('This phone is not on a registered licence.', 404);
+  if (body.known === false) throw new RegisterError('This phone is not on a registered licence.', 404);
+  // the backend always says `known`: an answer that names no person is one that did not arrive whole, not a phone that is not registered
+  if (!personId) throw new RegisterError(NOT_ANSWERING, 200);
   const named = Array.isArray(body.devices) ? body.devices.filter(isDevice) : [];
   if (named.length > 0) return { personId, devices: named };
   const keys = Array.isArray(body.keys) ? body.keys.filter((key): key is string => typeof key === 'string') : [];

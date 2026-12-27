@@ -150,10 +150,10 @@ export async function loadLemmaForms(lemma: string, reading: OwnText = 'nt'): Pr
           const response = await fetch(lemmaFormsUrl(name, version), { signal });
           if (response.status === 404) return undefined;
           if (!response.ok) throw new Error(`Could not load the forms of ${name}: ${response.status}`);
-          // a server that answers a missing file with its index page (a 200 of HTML) has no file either; a body cut off by the give-up is a failure, not kept
+          // a server that answers a missing file with its index page (a 200 of HTML) has no file either; a body cut off (the give-up, a dropped connection) is a failure, not kept
           return (await response.json().catch((err: unknown) => {
-            if (signal.aborted) throw err;
-            return undefined;
+            if (err instanceof SyntaxError) return undefined;
+            throw err;
           })) as LemmaFile | undefined;
         });
       const own = await fetchFile(lemma);

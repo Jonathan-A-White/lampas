@@ -93,7 +93,7 @@ export function isTimingsIndex(value: unknown): value is TimingsIndex {
 export const timingsIndexUrl = (): string => `/data/audio/${TIMINGS_EDITION}/index.json`;
 export const bookTimingsUrl = (book: string): string => `/data/audio/${TIMINGS_EDITION}/${book}.json`;
 
-/** What a file is, or null: asked for once and read as JSON; a refusal, a body that is not JSON (an index.html answering for a missing file), a thrown fetch and one given up on (within.ts) all give null. `retry` is true only for a thrown fetch and a give-up. */
+/** What a file is, or null: asked for once and read as JSON; a refusal, a body that is not JSON (an index.html answering for a missing file), a thrown fetch, one given up on (within.ts) and a body cut off all give null. `retry` is true for all but the first two. */
 async function readJson(url: string): Promise<{ value: unknown; retry: boolean }> {
   try {
     return await within(async (signal) => {
@@ -101,9 +101,9 @@ async function readJson(url: string): Promise<{ value: unknown; retry: boolean }
       if (!response.ok) return { value: null, retry: false };
       try {
         return { value: (await response.json()) as unknown, retry: false };
-      } catch {
-        // a body cut off by the give-up is not a file that is not JSON
-        return { value: null, retry: signal.aborted };
+      } catch (err) {
+        // only a SyntaxError says the file is not JSON; a body cut off (the give-up, a dropped connection) is asked for again
+        return { value: null, retry: !(err instanceof SyntaxError) };
       }
     });
   } catch {
@@ -111,7 +111,7 @@ async function readJson(url: string): Promise<{ value: unknown; retry: boolean }
   }
 }
 
-// Each file is fetched once a session and remembered. The one answer not remembered is a fetch that threw or was given up on (the phone had no network just then): the next call asks again.
+// Each file is fetched once a session and remembered. The one answer not remembered is a fetch that threw, was given up on or was cut off (the phone's network failed just then): the next call asks again.
 let indexRequest: Promise<TimingsIndex | null> | undefined;
 const bookRequests = new Map<string, Promise<BookTimings | null>>();
 const loaded = new Map<string, BookTimings>();
