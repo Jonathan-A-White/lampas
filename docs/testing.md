@@ -195,6 +195,7 @@ CLAUDE.md's Tests keeps one short line for these two rules; the bullets were mov
 
 - Every jsdom `findBy*`/`waitFor` waits `ASYNC_WAIT_MS` (`tests/support/timeouts.ts`, 20 s: the preset's 10 s times `LOADED_HOST_SCALE` 2, mw-indx1x6.134; set in `tests/setup.ts`; a loaded host outruns the library's 1 s): never pass a shorter `timeout:` and give `vi.waitFor` one (`tests/unit/async-wait.test.ts` greps for both).
 - A step that checks what the bus heard waits for it (`tests/support/published.ts`: `expectPublished(() => list, expected)` for a list a step file fills, `expectLatest(kind, check)` for the newest event of a kind): a screen can write before it publishes (mw-5r3p30.389; `tests/unit/published-wait.test.ts` fails on an `expect(list)` or `expect(latest(...))` with no wait).
+- "Within N s" is counted on the app's time, never as a difference of `Date.now()` on the host's (a loaded host took 7.7 s of a 3 s claim, mw-rl10piw.81): `holdTheClock()` before what sets the app's timers, then `withinOnTheHeldClock(ms, done)` (`tests/support/held-clock.ts`); under it wait with `vi.waitFor`, not Testing Library's `waitFor`.
 
 A wait on the clock alone (a sleep) is the next section.
 
