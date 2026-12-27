@@ -101,6 +101,7 @@ import { useStillLoading } from './reader/useStillLoading';
 import { useDbBlocked } from './data/dbBlocked';
 import { db } from './data/db';
 import { useChapter } from './reader/useChapter';
+import { holdDrawn } from './reader/drawn';
 import { useReadFrom } from './reader/useReadFrom';
 import { useWoven } from './reader/useWoven';
 import { wovenReading } from './services/reading';
@@ -259,7 +260,10 @@ function ReaderBody({ open }: { open: OpenChapter }) {
   const [sourcesShown, setSourcesShown] = useState(false);
   // 'Loading …' that goes on 8 s (the chapter's fetch hangs, or the settings wait on a database an older tab blocks) offers Try again instead of a black screen (mw-5r3p30.846).
   const dbBlocked = useDbBlocked();
-  const stillLoading = useStillLoading(!failed && !(chapter && view && layout && headings));
+  const toDraw = !failed && !(chapter && view && layout && headings);
+  const stillLoading = useStillLoading(toDraw);
+  // History writes nothing until the verses, or the card that says the chapter cannot be fetched, are on screen (src/reader/drawn.ts)
+  useLayoutEffect(() => (toDraw ? holdDrawn() : undefined), [toDraw]);
   const retry = useCallback(() => {
     retryChapter();
     if (!db.isOpen()) db.open().catch(() => undefined);

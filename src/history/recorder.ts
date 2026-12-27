@@ -19,6 +19,7 @@ import { linkOf } from '../nav/links';
 import { previousAddress } from '../nav/lastRoute';
 import { bringBack } from '../nav/readerRequest';
 import { entryNumber, openReader, readerOf, replaceReader, routeOf, watchAddress } from '../nav/route';
+import { chapterDrawn } from '../reader/drawn';
 import { chapterHeard, subscribeReading } from '../speech/readAloud';
 import { afterSheetEntryGone } from '../ui/sheetBack';
 import { setVisibleInterval } from '../ui/visibleInterval';
@@ -52,6 +53,8 @@ export interface RecorderSeams {
   load: (book: string, chapter: number) => Promise<Chapter>;
   /** resolves once what is on screen now has been painted */
   painted: () => Promise<void>;
+  /** resolves once the Reader has drawn the verses of the chapter it shows */
+  drawn: () => Promise<void>;
   /** the chapter read aloud is sounding now, and the way to hear it change */
   heard: () => HistoryPlace | null;
   watchHeard: (listener: () => void) => () => void;
@@ -63,6 +66,7 @@ const SEAMS: RecorderSeams = {
   keep: keepStops,
   load: loadChapter,
   painted: () => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0))),
+  drawn: chapterDrawn,
   heard: chapterHeard,
   watchHeard: subscribeReading,
 };
@@ -187,7 +191,7 @@ export async function historyWritesSettled(): Promise<void> {
 
 /** Starts recording; the returned stop unsubscribes, counts the time up to now and resolves when every stop is written. */
 export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => Promise<void> {
-  const { now, list, keep, load, painted, heard: sounding, watchHeard } = { ...SEAMS, ...seams };
+  const { now, list, keep, load, painted, drawn, heard: sounding, watchHeard } = { ...SEAMS, ...seams };
   const started = window.location.hash;
   // the chapter on screen; on opening, the one the address names or the one the Reader had open
   let showing = chapterOf(placeOf(started) ?? getOpenChapter());
@@ -266,6 +270,8 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       change(headed(journey, stop, heading));
       writeLater();
     }
+    // the data is not the verses: the Reader may have yet to draw them
+    await drawn();
     await painted();
   };
 

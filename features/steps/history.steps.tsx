@@ -3,6 +3,7 @@
 import '@testing-library/react/dont-cleanup-after-each';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import Dexie from 'dexie';
 import { afterAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
@@ -20,6 +21,7 @@ import { openedByTutor } from '../../src/nav/readerRequest';
 import { readText } from '../../src/ui/readText';
 import { getReading, planOf, startReading, stopReading } from '../../src/speech/readAloud';
 import { loadChapter } from '../../src/data/chapter';
+import { chapterWait } from '../../src/data/chapterWait';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech, type FakeSynth } from '../../tests/support/fake-speech';
 import { navigate } from '../../tests/support/routes';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
@@ -94,6 +96,35 @@ async function onChapter(title: string): Promise<void> {
   await waitFor(() => expect(document.querySelectorAll('[data-verse]').length).toBeGreaterThan(0));
 }
 
+/** A write of John 1 was made, once the heading was there, and every one with its verses on screen. */
+async function writtenAfterTheVerses(): Promise<void> {
+  await historyWritesSettled();
+  expect(writes.length).toBeGreaterThan(0);
+  for (const written of writes) expect(written).toEqual({ title: expect.stringContaining('John 1'), verses: expect.any(Number) });
+  for (const written of writes) expect(written.verses).toBeGreaterThan(0);
+}
+
+/** The Reader's next reads of Section headings are not answered until the returned function is called, as on a loaded phone: its chapter's data is here and its verses are not drawn. */
+function holdSectionHeadings(): () => void {
+  let release = (): void => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  const get = db.settings.get.bind(db.settings) as (key: string) => PromiseLike<unknown>;
+  vi.spyOn(db.settings, 'get').mockImplementation(((key: string) => (key === 'sectionHeadings' ? Dexie.Promise.resolve(held.then(() => get(key))) : get(key))) as typeof db.settings.get);
+  // the default is not drawn in its place (src/reader/useReaderSettings.ts)
+  const late = chapterWait.settingMs;
+  chapterWait.settingMs = 10 * 60_000;
+  return () => {
+    chapterWait.settingMs = late;
+    release();
+  };
+}
+
+/** As many frames as the recorder waits for, and more: its own clock, so no host is too slow for this wait. */
+async function frames(count: number): Promise<void> {
+  // a real-time wait: the window in which nothing must be written, measured in the recorder's own frames
+  for (let i = 0; i < count; i += 1) await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0))); // clock: one frame as the recorder counts it
+}
+
 const dialog = () => findDialog('Choose a chapter');
 const openPicker = async (): Promise<HTMLElement> => {
   await user.click(getButton(/./, screen.getByRole('heading', { level: 1 })));
@@ -111,6 +142,14 @@ async function chooseGenesis(): Promise<void> {
 async function talkLink(): Promise<void> {
   act(() => openedByTutor('jhn', 1));
   await onChapter('John 1');
+}
+
+/** The same, with the verses held back: the title and the chapter's data are here, and every frame the recorder waits for has gone by. */
+async function talkLinkUndrawn(): Promise<void> {
+  act(() => openedByTutor('jhn', 1));
+  await screen.findByRole('heading', { level: 1, name: 'John 1' });
+  await loadChapter('jhn', 1);
+  await act(() => frames(10));
 }
 
 /** The phone's Back, and the page settling after it. */
@@ -481,11 +520,47 @@ describeFeature(feature, ({ Scenario }) => {
     And('its heading is "The Beginning"', async () => {
       await waitFor(async () => expect((await stops())[0].heading).toBe('The Beginning'));
     });
-    And('nothing was written about John 1 before it was drawn', () => {
-      expect(writes.length).toBeGreaterThan(0);
-      for (const written of writes) expect(written).toEqual({ title: expect.stringContaining('John 1'), verses: expect.any(Number) });
-      for (const written of writes) expect(written.verses).toBeGreaterThan(0);
+    And('nothing was written about John 1 before it was drawn', writtenAfterTheVerses);
+  });
+
+  Scenario('A stop waits for the verses, however late the Reader draws them', ({ Given, When, Then, And }) => {
+    let readHeadings = (): void => {};
+    Given('Lampas is opened on Romans 8', () => open());
+    And('the Reader is slow to read its section headings', () => {
+      readHeadings = holdSectionHeadings();
     });
+    When('a talk link takes him to John 1 and the frames go by', talkLinkUndrawn);
+    Then('nothing was written about John 1', () => {
+      expect(document.querySelectorAll('[data-verse]')).toHaveLength(0);
+      expect(writes).toEqual([]);
+    });
+    When('the section headings are read', async () => {
+      readHeadings();
+      await onChapter('John 1');
+    });
+    Then('History holds 1 stop', () => holds(1));
+    And('its heading is "The Beginning"', async () => {
+      await waitFor(async () => expect((await stops())[0].heading).toBe('The Beginning'));
+    });
+    And('nothing was written about John 1 before it was drawn', writtenAfterTheVerses);
+  });
+
+  Scenario('Leaving the Reader before its verses are drawn still writes the stop', ({ Given, When, Then, And }) => {
+    let readHeadings = (): void => {};
+    Given('Lampas is opened on Romans 8', () => open());
+    And('the Reader is slow to read its section headings', () => {
+      readHeadings = holdSectionHeadings();
+    });
+    When('a talk link takes him to John 1 and the frames go by', talkLinkUndrawn);
+    And('he opens Settings', async () => {
+      act(() => navigate('settings'));
+      await waitFor(() => expect(window.location.hash).toBe('#/settings'));
+    });
+    Then('History holds 1 stop', async () => {
+      await historyWritesSettled();
+      expect((await stops()).map(nameOf)).toEqual(['jhn 1']);
+    });
+    And('the section headings are read', () => readHeadings());
   });
 
   Scenario('A cross-reference records the verse it goes to and the verse he left from', ({ Given, When, Then, And }) => {
