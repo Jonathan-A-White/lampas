@@ -19,6 +19,8 @@ import { stopReading } from '../../src/speech/readAloud';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, TALK_ANSWER, type FakePostern } from '../../tests/support/fake-postern';
 import { expectLatest } from '../../tests/support/published';
+import { getButton, isHidden, queryButton } from '../../tests/support/find-button';
+import { findDialog, queryDialog } from '../../tests/support/find-dialog';
 import { openSettingsGroup } from '../../tests/support/settings-pages';
 import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
@@ -89,6 +91,11 @@ function openAt(hash: string): void {
   render(<App />);
 }
 
+/** The button of that name once it is drawn and not hidden, found from the markup: a role query over the whole App reads every button's style and outruns a loaded host (mw-fi2wq9i.69). */
+const shown = (name: string | RegExp, root: ParentNode = document): Promise<HTMLElement> => waitFor(() => getButton(name, root));
+/** Every button under `root` that is not hidden, in the order of the page. */
+const buttonsIn = (root: Element): HTMLElement[] => [...root.querySelectorAll<HTMLElement>('button, [role="button"]')].filter((b) => !isHidden(b));
+
 const cellAt = (place: string): HTMLElement => {
   const el = document.querySelector<HTMLElement>(`[data-cell="${place}"]`);
   if (!el) throw new Error(`no cell "${place}" on screen`);
@@ -130,19 +137,19 @@ const isBlank = async (place: string): Promise<void> => {
 const gradeRow = (): HTMLElement | null => document.querySelector<HTMLElement>('[data-testid="grade-row"]');
 const noGrade = (): void => {
   expect(gradeRow()).toBeNull();
-  expect(screen.queryByRole('button', { name: 'Had it' })).toBeNull();
-  expect(screen.queryByRole('button', { name: 'Missed' })).toBeNull();
+  expect(queryButton('Had it')).toBeNull();
+  expect(queryButton('Missed')).toBeNull();
 };
 /** Taps `place`, then Had it or Missed. */
 async function drill(place: string, had: boolean): Promise<void> {
   await user.click(cellAt(place));
   await waitFor(() => expect(cellAt(place)).toHaveAttribute('data-state', 'shown'));
-  await user.click(await screen.findByRole('button', { name: had ? 'Had it' : 'Missed' }));
+  await user.click(await shown(had ? 'Had it' : 'Missed'));
   await waitFor(() => expect(cellAt(place)).toHaveAttribute('data-grade', had ? 'had' : 'missed'));
 }
-const modeChip = (name: string): HTMLElement => within(screen.getByRole('group', { name: 'Mode' })).getByRole('button', { name, exact: true });
+const modeChip = (name: string): HTMLElement => getButton(name, screen.getByRole('group', { name: 'Mode' }));
 const extentGroup = (): HTMLElement => screen.getByRole('group', { name: 'How much of a table' });
-const extentChip = (name: string): HTMLElement => within(extentGroup()).getByRole('button', { name, exact: true });
+const extentChip = (name: string): HTMLElement => getButton(name, extentGroup());
 const setExtent = async (_: unknown, value: string): Promise<void> => {
   await db.settings.put({ key: 'paradigmExtent', value });
 };
@@ -181,7 +188,7 @@ const placesTile = async (_: unknown, form: string, place: string): Promise<void
 const reviewRow = async (id: string) => db.reviews.get({ kind: 'paradigm', id } as never);
 const fillSteps = {
   taps: async (_: unknown, name: string): Promise<void> => {
-    await user.click(await screen.findByRole('button', { name }));
+    await user.click(await shown(name));
   },
 };
 
@@ -230,13 +237,13 @@ describeFeature(feature, ({ Background, Scenario }) => {
 
   Scenario('Opening a table keeps that he opened it', ({ When, Then, And }) => {
     When('he opens the Paradigms screen', () => openAt('#/paradigms'));
-    And('he taps {string} in the list', async (_, name: string) => user.click(await screen.findByRole('button', { name: new RegExp(`^${name}`) })));
+    And('he taps {string} in the list', async (_, name: string) => user.click(await shown(new RegExp(`^${name}`))));
     Then('the tables he has opened are {string}', async (_, ids: string) => {
       await waitFor(async () => expect(JSON.parse((await db.settings.get('paradigmsOpened'))?.value ?? '[]')).toEqual([ids]));
     });
     When('he goes back to the list and opens {string}', async (_, name: string) => {
-      await user.click(await screen.findByRole('button', { name: '‹ Paradigms' }));
-      await user.click(await screen.findByRole('button', { name: new RegExp(`^${name}`) }));
+      await user.click(await shown('‹ Paradigms'));
+      await user.click(await shown(new RegExp(`^${name}`)));
     });
     Then('the tables he has opened are {string} and {string}', async (_, a: string, b: string) => {
       await waitFor(async () => expect(JSON.parse((await db.settings.get('paradigmsOpened'))?.value ?? '[]')).toEqual([a, b]));
@@ -344,7 +351,7 @@ describeFeature(feature, ({ Background, Scenario }) => {
   Scenario("Tools reaches the Paradigms screen and a table opens from the list", ({ Given, When, And, Then }) => {
     Given('Lampas is open on Tools', () => openAt('#/tools'));
     When('he taps Paradigms in Tools', async () => {
-      await user.click(await screen.findByRole('button', { name: /^Paradigms/ }));
+      await user.click(await shown(/^Paradigms/));
     });
     And('he taps {string} in the list', async (_, name: string) => {
       await waitFor(() => listRow(name));
@@ -386,8 +393,8 @@ describeFeature(feature, ({ Background, Scenario }) => {
         if (!found) throw new Error('no grade row');
         return found;
       });
-      expect(within(row).getByRole('button', { name: had })).toBeInTheDocument();
-      expect(within(row).getByRole('button', { name: missed })).toBeInTheDocument();
+      expect(getButton(had, row)).toBeInTheDocument();
+      expect(getButton(missed, row)).toBeInTheDocument();
       expect(row).toHaveTextContent(named);
       // under the open cell's row: the next table row after the one holding the cell
       const cellRow = cellAt('Genitive Singular Masculine').closest('tr') ?? cellAt('Dative Singular Masculine').closest('tr');
@@ -395,7 +402,7 @@ describeFeature(feature, ({ Background, Scenario }) => {
     });
     And('the cell {string} is still blank and shows no form', (_, place: string) => isBlank(place));
     And('the cell {string} is locked and shows no form', (_, place: string) => showsNothing(place, 'locked'));
-    When('he taps {string}', async (_, name: string) => user.click(await screen.findByRole('button', { name })));
+    When('he taps {string}', async (_, name: string) => user.click(await shown(name)));
     Then('the cell {string} stays shown, marked {string}', async (_, place: string, grade: string) => {
       await waitFor(() => expect(cellAt(place)).toHaveAttribute('data-grade', grade));
       expect(cellAt(place)).toHaveAttribute('data-state', 'shown');
@@ -416,7 +423,7 @@ describeFeature(feature, ({ Background, Scenario }) => {
       await waitFor(() => expect(cellAt(place)).toHaveAttribute('data-grade', grade));
       expect(cellAt(place)).toHaveAttribute('data-state', 'shown');
     });
-    When('he taps {string}', async (_, name: string) => user.click(await screen.findByRole('button', { name })));
+    When('he taps {string}', async (_, name: string) => user.click(await shown(name)));
     Then('the cell {string} is blank and shows no form', (_, place: string) => isBlank(place));
     And('the cell {string} stays shown, marked {string}', async (_, place: string, grade: string) => {
       await waitFor(() => expect(cellAt(place)).toHaveAttribute('data-grade', grade));
@@ -430,7 +437,7 @@ describeFeature(feature, ({ Background, Scenario }) => {
       await waitFor(() => expect(screen.getByTestId('drill-score')).toHaveTextContent(text));
     });
     And('there is no {string} button', (_, name: string) => {
-      expect(screen.queryByRole('button', { name })).toBeNull();
+      expect(queryButton(name)).toBeNull();
     });
   });
 
@@ -505,10 +512,10 @@ describeFeature(feature, ({ Background, Scenario }) => {
       await screen.findByTestId('paradigm-table');
       await drill(place, true);
     });
-    And('he taps {string}', async (_, name: string) => user.click(await screen.findByRole('button', { name })));
+    And('he taps {string}', async (_, name: string) => user.click(await shown(name)));
     Then('the cell {string} is blank and shows no form', (_, place: string) => isBlank(place));
     And('there is no {string} button', (_, name: string) => {
-      expect(screen.queryByRole('button', { name })).toBeNull();
+      expect(queryButton(name)).toBeNull();
     });
   });
 
@@ -595,8 +602,8 @@ describeFeature(feature, ({ Background, Scenario }) => {
         if (!found) throw new Error('no grade row');
         return found;
       });
-      expect(within(row).getByRole('button', { name: had })).toBeInTheDocument();
-      expect(within(row).getByRole('button', { name: missed })).toBeInTheDocument();
+      expect(getButton(had, row)).toBeInTheDocument();
+      expect(getButton(missed, row)).toBeInTheDocument();
       expect(row).toHaveTextContent(named);
     });
     And('the note under the table says {string}', needsSays);
@@ -640,8 +647,8 @@ describeFeature(feature, ({ Background, Scenario }) => {
     });
     Then('the row {string} offers {string}, {string} and {string}, and {string} is chosen', async (_, name: string, a: string, b: string, c: string, chosen: string) => {
       const group = await screen.findByRole('group', { name });
-      expect(within(group).getAllByRole('button').map((x) => x.textContent)).toEqual([a, b, c]);
-      await waitFor(() => expect(within(group).getByRole('button', { name: chosen })).toHaveAttribute('aria-pressed', 'true'));
+      expect(buttonsIn(group).map((x) => x.textContent)).toEqual([a, b, c]);
+      await waitFor(() => expect(getButton(chosen, group)).toHaveAttribute('aria-pressed', 'true'));
     });
     When('he taps {string} under How much of a table', async (_, chip: string) => user.click(extentChip(chip)));
     Then('{string} is chosen under How much of a table and is kept as {string}', async (_, chip: string, value: string) => {
@@ -652,7 +659,7 @@ describeFeature(feature, ({ Background, Scenario }) => {
     Then('the header switch {string} has {string} pressed', async (_, name: string, chip: string) => {
       const group = await screen.findByRole('group', { name });
       expect(group.closest('header')).not.toBeNull();
-      await waitFor(() => expect(within(group).getByRole('button', { name: chip })).toHaveAttribute('aria-pressed', 'true'));
+      await waitFor(() => expect(getButton(chip, group)).toHaveAttribute('aria-pressed', 'true'));
     });
     And('the table says {string}', tableSays);
     When('he taps {string} in the header switch', async (_, chip: string) => user.click(extentChip(chip)));
@@ -681,10 +688,10 @@ describeFeature(feature, ({ Background, Scenario }) => {
       await drill(b, true);
     });
     When('he taps Ask the tutor', async () => {
-      await user.click(await screen.findByRole('button', { name: 'Ask the tutor' }));
+      await user.click(await shown('Ask the tutor'));
     });
     Then('the table is still open and the Talk sheet is titled {string}', async (_, title: string) => {
-      const sheet = await screen.findByRole('dialog', { name: /^Ask the tutor: / });
+      const sheet = await findDialog(/^Ask the tutor: /);
       expect(sheet).toHaveAccessibleName(title);
       expect(window.location.hash).toMatch(/^#\/paradigms\?t=article/);
     });
@@ -719,15 +726,15 @@ describeFeature(feature, ({ Background, Scenario }) => {
       await waitFor(() => expect(screen.getByTestId('lock-needs')).toHaveTextContent(text));
     });
     And('the note offers {string} first and {string}', (_, first: string, other: string) => {
-      const buttons = within(screen.getByTestId('lock-needs')).getAllByRole('button');
+      const buttons = buttonsIn(screen.getByTestId('lock-needs'));
       expect(buttons[0]).toHaveTextContent(first);
       expect(buttons.map((b) => b.textContent)).toContain(other);
     });
     When('he taps the button {string}', async (_, name: string) => {
-      await user.click(within(screen.getByTestId('lock-needs')).getByRole('button', { name }));
+      await user.click(getButton(name, screen.getByTestId('lock-needs')));
     });
     Then('the idea sheet of {string} is open over the table', async (_, title: string) => {
-      const sheet = await screen.findByRole('dialog', { name: 'Idea' });
+      const sheet = await findDialog('Idea');
       expect(within(sheet).getByRole('heading', { name: title })).toBeInTheDocument();
       expect(document.querySelector('[data-testid="paradigm-table"]')).not.toBeNull();
     });
@@ -739,7 +746,7 @@ describeFeature(feature, ({ Background, Scenario }) => {
       });
     });
     Then('no idea sheet is open and the table {string} is on screen', async (_, name: string) => {
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Idea' })).toBeNull());
+      await waitFor(() => expect(queryDialog('Idea')).toBeNull());
       expect(screen.getByRole('heading', { name, level: 1 })).toBeInTheDocument();
       expect(document.querySelectorAll('[data-cell]').length).toBeGreaterThan(0);
     });

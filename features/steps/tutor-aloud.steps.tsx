@@ -2,7 +2,7 @@
 // tutor) read aloud by themselves, and the Settings switch that turns it off. speech synthesis is the honest fake of tests/support/fake-speech.ts,
 // the Postern is tests/support/fake-postern.ts and the recorder tests/support/fake-recorder.ts.
 import '@testing-library/react/dont-cleanup-after-each';
-import { act, render, screen, cleanup, waitFor, within } from '@testing-library/react';
+import { act, render, screen, cleanup, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
@@ -27,7 +27,8 @@ import { FakeRecorder, stubRecorder } from '../../tests/support/fake-recorder';
 import { makeFakePostern, POSTERN_ORIGIN, READING_ANSWER, SYNERGEI_ANSWER, type FakePostern } from '../../tests/support/fake-postern';
 import { expectLatest } from '../../tests/support/published';
 import { seedHisWords } from '../../tests/support/his-words';
-import { findButton } from '../../tests/support/find-button';
+import { findButton, getButton, isHidden, queryButton } from '../../tests/support/find-button';
+import { getDialog, queryDialog } from '../../tests/support/find-dialog';
 import { closeDatabase } from './close-database';
 
 const chapter = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
@@ -100,11 +101,23 @@ async function openVerse28(action: 'Read it aloud' | 'Ask the tutor'): Promise<v
 async function holdAndLetGo(): Promise<void> {
   FakeRecorder.durationMs = 2000;
   watchDecisions();
-  const bar = screen.getByRole('button', { name: 'Hold to read verse 28', exact: true });
+  const bar = getButton('Hold to read verse 28');
   await user.pointer([
     { keys: '[MouseLeft>]', target: bar, coords: AT },
     { keys: '[/MouseLeft]', target: bar, coords: AT },
   ]);
+}
+
+/** The button of that name once it is drawn and not hidden, found from the markup: a role query over the whole App reads every button's style and outruns a loaded host (mw-fi2wq9i.69). */
+const shown = (name: string | RegExp, root: ParentNode = document): Promise<HTMLElement> => waitFor(() => getButton(name, root));
+/** Every button under `root` that is not hidden, in the order of the page. */
+const buttonsIn = (root: Element): HTMLElement[] => [...root.querySelectorAll<HTMLElement>('button, [role="button"]')].filter((b) => !isHidden(b));
+/** The phone's Back, done when the browser's popstate has come and the app has taken it in: a second Back waits for the first one's landing, not only for what it closed to leave the page. */
+async function pressBack(): Promise<void> {
+  const popped = new Promise<void>((resolve) => window.addEventListener('popstate', () => resolve(), { once: true }));
+  act(() => window.history.back());
+  await popped;
+  await act(async () => {});
 }
 
 const viewEl = () => screen.getByRole('region', { name: 'Verse view' });
@@ -144,7 +157,7 @@ const speaking = async () => {
   await waitFor(() => expect(synth.speaking).toBe(true));
   expect(getReading().status).toBe('reading');
 };
-const groupSwitch = async () => within(await screen.findByRole('group', { name: SWITCH }));
+const groupSwitch = async () => screen.findByRole('group', { name: SWITCH });
 
 
 /** Stands in for the page being in front or in another app (document.visibilityState), and tells the page so. */
@@ -196,7 +209,7 @@ const setVisibility = (next: DocumentVisibilityState) => {
   });
 };
 const WAITING_BAR = 'The tutor answered: tap to play';
-const waitingBar = () => screen.queryByRole('button', { name: WAITING_BAR, exact: true });
+const waitingBar = () => queryButton(WAITING_BAR);
 
 const feature = await loadFeature('features/tutor-aloud.feature');
 
@@ -273,13 +286,7 @@ describeFeature(feature, ({ Scenario }) => {
     And(readOpen, () => openVerse28('Read it aloud'));
     And(holdRead, holdAndLetGo);
     And('the phone is speaking the verdict', speaking);
-    When("he presses the phone's Back", async () => {
-      // Back is done when the browser's popstate has come and the app has taken it in
-      const popped = new Promise<void>((resolve) => window.addEventListener('popstate', () => resolve(), { once: true }));
-      act(() => window.history.back());
-      await popped;
-      await act(async () => {});
-    });
+    When("he presses the phone's Back", pressBack);
     Then('the speech has stopped', stopped);
   });
 
@@ -311,7 +318,7 @@ describeFeature(feature, ({ Scenario }) => {
     And('the phone is speaking the verdict', speaking);
     When('he taps the speaker beside the flagged word {string}', async (_, word: string) => {
       const region = await screen.findByRole('region', { name: 'Reading check' });
-      await user.click(within(region).getByRole('button', { name: `Hear ${word}`, exact: true }));
+      await user.click(getButton(`Hear ${word}`, region));
     });
     Then("the verdict's reading is paused, not ended", async () => {
       await waitFor(() => expect(getReading().status).toBe('paused'));
@@ -327,8 +334,8 @@ describeFeature(feature, ({ Scenario }) => {
 
   Scenario('The tutor\'s answer read aloud shows the same bar as every reading', ({ Given, And, When, Then }) => {
     const speakingBar = () => screen.queryByRole('region', { name: 'Speaking' });
-    const buttons = () => within(speakingBar() as HTMLElement).getAllByRole('button').map((b) => b.textContent);
-    const onBar = (name: string) => user.click(within(speakingBar() as HTMLElement).getByRole('button', { name }));
+    const buttons = () => buttonsIn(speakingBar() as HTMLElement).map((b) => b.textContent);
+    const onBar = (name: string) => user.click(getButton(name, speakingBar() as HTMLElement));
     Given(readOn, () => open({ aloud: true, reply: 'answer' }));
     And(askFirst, askIt);
     And('the phone is speaking the answer', speaking);
@@ -359,7 +366,7 @@ describeFeature(feature, ({ Scenario }) => {
   };
   const barSays = async (_: unknown, text: string) => {
     expect(text).toBe(WAITING_BAR);
-    expect(await screen.findByRole('button', { name: text, exact: true })).toBeVisible();
+    expect(await shown(text)).toBeVisible();
   };
 
   Scenario('An answer that comes while he is in another app waits for him: a bar says so and a tap plays it', ({ Given, And, When, Then }) => {
@@ -374,7 +381,7 @@ describeFeature(feature, ({ Scenario }) => {
     Then('the bar at the top says {string}', barSays);
     And('nothing is spoken yet', () => expect(synth.spoken).toHaveLength(0));
     When('he taps the bar at the top', async () => {
-      await user.click(await screen.findByRole('button', { name: WAITING_BAR, exact: true }));
+      await user.click(await shown(WAITING_BAR));
     });
     Then("the phone says the answer's English in the English voice and {string} in the Greek voice", sayAnswer);
     And('the bar at the top is gone', barIsGone);
@@ -406,14 +413,14 @@ describeFeature(feature, ({ Scenario }) => {
     And('the bar at the top says {string}', barSays);
     When('he closes the Verse view', async () => {
       // the answer is the Talk sheet's (mw-5r3p30.842), open over the Verse view: Done closes it, then the view
-      await user.click(within(screen.getByRole('dialog', { name: /^Talk about / })).getByRole('button', { name: 'Done' }));
+      await user.click(getButton('Done', getDialog(/^Talk about /)));
       await user.click(await findButton('‹ Reader', viewEl));
       await waitFor(() => expect(screen.queryByRole('region', { name: 'Verse view' })).toBeNull());
     });
     Then('the bar at the top says {string}', barSays);
     And('nothing is spoken yet', () => expect(synth.spoken).toHaveLength(0));
     When('he taps the bar at the top', async () => {
-      await user.click(await screen.findByRole('button', { name: WAITING_BAR, exact: true }));
+      await user.click(await shown(WAITING_BAR));
     });
     Then("the phone says the answer's English in the English voice and {string} in the Greek voice", sayAnswer);
     And('the bar at the top is gone', barIsGone);
@@ -430,9 +437,9 @@ describeFeature(feature, ({ Scenario }) => {
     And('he comes back to Lampas', () => setVisibility('visible'));
     When("he presses the phone's Back", async () => {
       // the first Back closes the Talk sheet the answer is in (mw-5r3p30.842), the second the Verse view under it
-      act(() => window.history.back());
-      await waitFor(() => expect(screen.queryByRole('dialog', { name: /^Talk about / })).toBeNull());
-      act(() => window.history.back());
+      await pressBack();
+      await waitFor(() => expect(queryDialog(/^Talk about /)).toBeNull());
+      await pressBack();
       await waitFor(() => expect(screen.queryByRole('region', { name: 'Verse view' })).toBeNull());
     });
     Then('the bar at the top says {string}', barSays);
@@ -451,13 +458,13 @@ describeFeature(feature, ({ Scenario }) => {
     Given('Lampas is opened on its Settings screen', settings);
     Then('{string} is On', async (_, name: string) => {
       expect(name).toBe(SWITCH);
-      expect((await groupSwitch()).getByRole('button', { name: 'On' })).toHaveAttribute('aria-pressed', 'true');
+      expect(getButton('On', await groupSwitch())).toHaveAttribute('aria-pressed', 'true');
     });
     When('he turns {string} Off', async () => {
-      await user.click((await groupSwitch()).getByRole('button', { name: 'Off' }));
+      await user.click(getButton('Off', await groupSwitch()));
     });
     Then('{string} is Off', async () => {
-      await waitFor(async () => expect((await groupSwitch()).getByRole('button', { name: 'Off' })).toHaveAttribute('aria-pressed', 'true'));
+      await waitFor(async () => expect(getButton('Off', await groupSwitch())).toHaveAttribute('aria-pressed', 'true'));
     });
     And('the bus has heard the tutor is not read aloud', () => expectLatest('read-tutor-changed', (e) => expect(e?.readTutor).toBe('off')));
     When('he reopens Lampas on its Settings screen', async () => {
@@ -467,7 +474,7 @@ describeFeature(feature, ({ Scenario }) => {
       render(<App />);
     });
     Then('{string} is still Off', async () => {
-      await waitFor(async () => expect((await groupSwitch()).getByRole('button', { name: 'Off' })).toHaveAttribute('aria-pressed', 'true'));
+      await waitFor(async () => expect(getButton('Off', await groupSwitch())).toHaveAttribute('aria-pressed', 'true'));
     });
   });
 });
