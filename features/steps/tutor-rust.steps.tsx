@@ -19,6 +19,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { waitForGrists } from '../../tests/support/wait-progress';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern, type ReceivedGrist } from '../../tests/support/fake-postern';
 import { openTutor } from './open-tutor';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -59,6 +60,7 @@ const wordRow = (lemma: string, seen: number, answers: number[] = []) => ({
 async function openHebrew(): Promise<void> {
   await openWith(false, '#/?b=gen&c=1');
   cleanup();
+  await talksStored();
   const now = Date.now();
   await putAtLevels({ greek: 0, hebrew: 3 });
   await Promise.all([db.words.clear(), db.grammarLevels.clear(), db.reviews.clear()]);
@@ -71,6 +73,7 @@ async function openHebrew(): Promise<void> {
 
 async function openWith(rusty: boolean, hash = '#/?b=rom&c=8'): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   forgetTrail();

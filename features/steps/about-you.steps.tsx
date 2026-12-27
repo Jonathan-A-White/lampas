@@ -19,6 +19,7 @@ import { openSettingsGroup } from '../../tests/support/settings-pages';
 import { sendAboutVerse } from './ask-verse';
 import { queryTalkSheet } from './open-tutor';
 import { openSettings } from '../../tests/unit/openSettings';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -65,6 +66,7 @@ const nothingKept = async (): Promise<void> => {
 
 async function open(hash: string): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();

@@ -49,6 +49,7 @@ import { EVERY_BOOK_IDS, keepImport } from '../../tests/support/logos-import';
 import { sheetDepth } from '../../tests/support/sheet-history';
 import { oneTurn } from '../../tests/support/turns';
 import { LONG_STEP_TEST_MS } from '../../tests/support/timeouts';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 import { findButton, getButton, queryButton } from '../../tests/support/find-button';
 import { allDialogs, findDialog, getDialog, queryDialog } from '../../tests/support/find-dialog';
@@ -79,6 +80,7 @@ let asked: { prompt: string; right: string; options: string[] } | undefined;
 
 async function freshStore(): Promise<void> {
   cleanup();
+  await talksStored();
   clearBus();
   forgetTrail();
   releaseRound();

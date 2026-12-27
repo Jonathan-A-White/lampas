@@ -20,6 +20,7 @@ import { ENGLISH_VOICE, GREEK_VOICE, type FakeSynth, stubSpeech } from '../../te
 import { asSpoken } from '../../tests/support/lone-word';
 import '../../tests/support/grinds-in-graph';
 import { openTutor } from './open-tutor';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 const realSeam = { ...imageSeam };
@@ -70,6 +71,7 @@ async function openTalk(): Promise<void> {
 
 async function open(answer: { answer: string; words: unknown[] } = ANSWER): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   picture = 0;

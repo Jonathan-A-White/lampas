@@ -24,6 +24,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { ENGLISH_VOICE, GREEK_VOICE, stubSpeech } from '../../tests/support/fake-speech';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 // jsdom has no scrollIntoView
@@ -52,6 +53,7 @@ const onPhone = (licensed: boolean, children: ReactNode): ReactElement => {
 
 async function fresh(saved: Record<string, string> = {}): Promise<void> {
   cleanup();
+  await talksStored();
   await sheetEntriesGone();
   stopReading();
   clearBus();

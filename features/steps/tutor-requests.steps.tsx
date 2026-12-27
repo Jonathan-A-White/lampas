@@ -19,6 +19,7 @@ import { messageBox } from '../../tests/support/composer';
 import { stubRecognizer } from '../../tests/support/fake-recognizer';
 import { makeFakePostern, POSTERN_ORIGIN, TALK_ANSWER, type FakePostern } from '../../tests/support/fake-postern';
 import { openTutor } from './open-tutor';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -43,6 +44,7 @@ function detailOf(detail: string): { field?: 'version' | 'reason' | 'setting'; v
 
 async function resetApp(address: string): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   forgetTrail();

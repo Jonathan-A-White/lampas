@@ -35,6 +35,7 @@ import { asSpoken, isOneLetter } from '../../tests/support/lone-word';
 import '../../tests/support/grinds-in-graph';
 import { openTutor } from './open-tutor';
 import { sheetEntriesGone } from '../../tests/support/sheet-history';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 import { getButton, queryButton } from '../../tests/support/find-button';
 import { allDialogs, findDialog, getDialog, queryDialog } from '../../tests/support/find-dialog';
@@ -80,6 +81,7 @@ async function open(goal: string | undefined, chosen?: string, greekVoice = fals
   unregisterTestish = undefined;
   chooseAccent(DEFAULT_ACCENT);
   cleanup();
+  await talksStored();
   // the last scenario's open sheets step history back as they unmount (useSheetBack): that traversal must land before this one sets its address (mw-fnvjof.17.336)
   await sheetEntriesGone();
   stopReading();

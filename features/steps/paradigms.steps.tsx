@@ -20,6 +20,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, TALK_ANSWER, type FakePostern } from '../../tests/support/fake-postern';
 import { expectLatest } from '../../tests/support/published';
 import { openSettingsGroup } from '../../tests/support/settings-pages';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -51,6 +52,7 @@ const FIXTURE: Record<string, GrammarLevelName> = {
 
 async function freshStore(): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   forgetTrail();

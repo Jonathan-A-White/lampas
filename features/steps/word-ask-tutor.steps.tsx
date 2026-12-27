@@ -21,6 +21,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { GRAMMAR_HELP_ANSWER, makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { openTutor } from './open-tutor';
 import { settingsAtLevels } from './levels';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
@@ -36,6 +37,7 @@ let fake: FakePostern;
 
 async function open(hash: string, round?: unknown, settings: Record<string, string> = {}): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   forgetChapters();

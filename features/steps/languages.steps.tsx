@@ -26,6 +26,7 @@ import { LONG_STEP_TEST_MS } from '../../tests/support/timeouts';
 import { waitForGrists, waitWhileChanging } from '../../tests/support/wait-progress';
 import { openTutor } from './open-tutor';
 import { openSettings } from '../../tests/unit/openSettings';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 const user = userEvent.setup();
@@ -47,6 +48,7 @@ afterAll(async () => {
 
 async function openOnNewPhone(): Promise<void> {
   cleanup();
+  await talksStored();
   vi.restoreAllMocks();
   clearBus();
   forgetTrail();
@@ -79,6 +81,7 @@ let fake: FakePostern | undefined;
 /** The app opened on a chapter with the two dials saved at these steps and nothing else of a reader (the address names the chapter). A fake Postern answers the tutor when `postern` is true. */
 async function openChapter(title: string, greek: string, hebrew: string, postern = false): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   forgetTrail();
@@ -354,6 +357,7 @@ describeFeature(feature, ({ Scenario }) => {
 
   const cardPhone = async (_: unknown, greek: string, hebrew: string): Promise<void> => {
     cleanup();
+    await talksStored();
     clearBus();
     forgetTrail();
     localStorage.clear();

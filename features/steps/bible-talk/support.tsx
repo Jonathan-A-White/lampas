@@ -19,6 +19,7 @@ import { stubClipboard } from '../../../tests/support/exchange';
 import { type FakePostern, POSTERN_ORIGIN, TALK_ANSWER, makeFakePostern } from '../../../tests/support/fake-postern';
 import { ENGLISH_VOICE, type FakeSynth, type FakeVoice, GREEK_VOICE, stubSpeech } from '../../../tests/support/fake-speech';
 import { seedHisWords } from '../../../tests/support/his-words';
+import { talksStored } from '../../../tests/support/talk-stored';
 import { openTutor } from '../open-tutor';
 import { closeDatabase } from '../close-database';
 
@@ -48,6 +49,7 @@ export async function endScenario(): Promise<void> {
   const asking = screen.queryByRole('textbox', { name: 'Your message' });
   if (asking) await waitFor(() => expect(asking).toBeEnabled());
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   vi.unstubAllGlobals();

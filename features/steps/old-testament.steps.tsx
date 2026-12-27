@@ -31,6 +31,7 @@ import { stubRecognizer } from '../../tests/support/fake-recognizer';
 import { ENGLISH_VOICE, GREEK_VOICE, HEBREW_VOICE, type FakeSynth, stubSpeech } from '../../tests/support/fake-speech';
 import { openSettingsGroup } from '../../tests/support/settings-pages';
 import { openSettings } from '../../tests/unit/openSettings';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 import { EVERY_BOOK_IDS, keepImport } from '../../tests/support/logos-import';
 
@@ -98,6 +99,7 @@ const squash = (s: string | null | undefined): string => (s ?? '').replace(/\s+/
 async function openOn(title: string, settings: Record<string, string> = {}, speaks = false, phone: Phone = {}): Promise<void> {
   unhold?.();
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   forgetTrail();

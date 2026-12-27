@@ -20,6 +20,7 @@ import { tutorTimings } from '../../src/services/tutor';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { stubRecognizer } from '../../tests/support/fake-recognizer';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
+import { talksStored } from '../../tests/support/talk-stored';
 import { closeDatabase } from './close-database';
 
 const user = userEvent.setup();
@@ -56,6 +57,7 @@ async function openJonah(): Promise<void> {
 /** Opens the chapter at `hash` (headed `title`) with a licence and a fake Postern, after `seed` is written to the phone. */
 async function openChapter(hash: string, title: string, seed?: Seed): Promise<void> {
   cleanup();
+  await talksStored();
   stopReading();
   clearBus();
   forgetTrail();
