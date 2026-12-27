@@ -470,7 +470,8 @@ test('on Genesis 1 page 1 turns no further back, and on Revelation 22 the last p
   await tapAt(page, 0.85);
   await swipeText(page, 'left');
   await restsOn(page, of);
-  expect(await placeOf(page)).toEqual({ title: 'Revelation 22', at: of, of });
+  // the place line goes by the book's short name when the long one does not fit its room (src/PlaceLine.tsx): which of the two is not what is tested here
+  expect(await placeOf(page)).toEqual({ title: expect.stringMatching(/^(Revelation|Rev) 22$/), at: of, of });
   await expect(page.locator('[data-swipe-note]')).toHaveCount(0);
   await expect(controls.getByRole('button', { name: 'Next page', exact: true })).toHaveAttribute('aria-disabled', 'true');
 });
