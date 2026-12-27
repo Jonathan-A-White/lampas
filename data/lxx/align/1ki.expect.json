@@ -2,7 +2,6 @@
   "reasons": {
     "added-1ki": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English (a name or noun the Greek leaves understood, 'mother', 'king' before a name, 'the Lord' for 'God', 'one' after an adjective, 'men', 'trees'), each read against its verse and Swete's Greek (mw-u2w5klk.349.171).",
     "second-word-1ki": "It is the second or later word of an English phrase for one Greek word that the aligner already put on a neighbouring word ('means' of 'by no means', 'make' and 'greater' of 'make better' and 'make greater', 'soon' of 'as soon as', 'fine' of 'measures of fine', 'part' of 'innermost part'), a pair the model pass does not touch, so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.171).",
-    "edge-1ki-1-22": "Brenton's 1:22 ends 'And it was reported to the king,', the English of Swete's 1:23 (καὶ ἀνηγγέλη τῷ βασιλεῖ); Swete's 1:22 has no Greek word for it. A LXX2012_SPLITS row would stand it at 1:23 (mw-u2w5klk.349.171).",
     "edge-1ki-2-1": "Brenton's 2:1 ends 'I go the way of all the earth:', the English of the first words of Swete's 2:2 (Ἐγώ εἰμι πορεύομαι ἐν ὁδῷ πάσης τῆς γῆς); Swete's 2:1 ends at λέγων. A LXX2012_SPLITS row would stand it at 2:2 (mw-u2w5klk.349.171).",
     "edge-1ki-2-35": "Brenton's 2:35 holds, with the Greek 2:35a to 2:35o, the sentence 'And Solomon son of David reigned over Israel and Juda in Jerusalem', the English of Swete's 2:46 last words (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); no free Greek word of this verse renders it (mw-u2w5klk.349.171).",
     "edge-1ki-6-1": "Brenton's 6:1 carries, after the English of Swete's 6:1 (which ends at ἐπὶ Ἰσραήλ), a long block (the king's command about the stones, the foundation of the house in the fourth year and the month Ziu, the house completed in the eleventh year and the month Baal) that Swete's 6:1 has no Greek words for: Swete's chapter 6 ends at 6:34 and has no verse for the foundation and the completion, and 6:2 has its own English; no free Greek word of this verse renders it (mw-u2w5klk.349.171)."
@@ -10,13 +9,11 @@
   "chapters": {
     "1": {
       "gaps": 0,
-      "model": 12,
+      "model": 10,
       "leftovers": [
         ["1:6:mother", "added-1ki"],
         ["1:16:request", "added-1ki"],
         ["1:17:lord", "1:17 'swear by the Lord your God' renders Swete's ἐν τῷ θεῷ σου, whose one word θεῷ is 'God'; 'Lord' is the English Brenton adds before it."],
-        ["1:22:king", "1:22 (edge) 'it was reported to the king,' is the English of Swete's 1:23 (καὶ ἀνηγγέλη τῷ βασιλεῖ); Swete's 1:22 has one βασιλέως, in 'with the king', which 'with the king' holds, so this 'king' has no Greek in the verse."],
-        ["1:22:reported", "edge-1ki-1-22"],
         ["1:27:authority", "added-1ki"],
         ["1:28:king", "1:28 'And king David answered' renders Swete's καὶ ἀπεκρίθη Δαυείδ, which has no word for 'king'; it is the English Brenton adds before the name."],
         ["1:36:lord", "1:36 'may the Lord God of my lord the king confirm it' renders Swete's ὁ θεὸς τοῦ κυρίου μου τοῦ βασιλέως, whose θεὸς is 'God'; 'Lord' is the English Brenton adds before it."],

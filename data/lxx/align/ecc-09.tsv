@@ -9,13 +9,14 @@ Ecc.9:1	7	that knows either	-		0.80
 Ecc.9:1	8	or	-		0.80
 Ecc.9:1	9	though	-		0.80
 Ecc.9:1	10	are	-		0.80
-Ecc.9:2	1	Vanity is in all: there is	-		0.80
+Ecc.9:1	11	is	-		0.80
+Ecc.9:2	1	there is	-		0.80
 Ecc.9:2	2	to	-		0.80
 Ecc.9:2	3	to	-		0.80
 Ecc.9:2	4	to	-		0.80
 Ecc.9:2	5	to	-		0.80
 Ecc.9:2	6	bad;	11		0.80
-Ecc.9:2	6	both to	9		0.80
+Ecc.9:2	6	both to	12		0.80
 Ecc.9:2	7	to	-		0.80
 Ecc.9:2	8	impure; both to him that	-		0.80
 Ecc.9:2	9	to him that	-		0.80
@@ -169,7 +170,7 @@ Ecc.9:1	fix	I saw that	-		0.80
 Ecc.9:1	fix	that knows	21		0.80
 Ecc.9:1	fix	either love	15		0.80
 Ecc.9:2	fix	pure,	14		0.80
-Ecc.9:2	fix	impure; both to him that	15,17		0.80
+Ecc.9:2	fix	impure; both to him that	17,18		0.80
 Ecc.9:6	fix	their envy,	10,11		0.80
 Ecc.9:6	fix	have now perished;	12,13		0.80
 Ecc.9:6	fix	yes,	14,15		0.80

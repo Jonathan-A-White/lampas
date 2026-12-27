@@ -1,8 +1,12 @@
 ref	run	text	g	mark	confidence
-Psa.53:1	1	of instruction	5		0.80
-Psa.53:1	1	by David,	7		0.80
-Psa.53:1	1	when	-		0.80
-Psa.53:1	2	Ziphites came and said to Saul, Behold, is not David hid with us?	-		0.80
+Psa.53:1	1	of	-		0.80
+Psa.53:1	2	by	-		0.80
+Psa.53:2	1	when	0		0.80
+Psa.53:2	1	the	3		0.80
+Psa.53:2	1	Ziphites	4		0.80
+Psa.53:2	2	to	-		0.80
+Psa.53:2	3	is	-		0.80
+Psa.53:2	4	us?	14		0.80
 Psa.53:3	1	O	-		0.80
 Psa.53:3	2	might.	11		0.80
 Psa.53:4	1	O	-		0.80
@@ -31,6 +35,7 @@ Psa.53:9	3	affliction,	3		0.80
 Psa.53:9	4	my	-		0.80
 Psa.53:9	5	has seen	-		0.80
 Psa.53:9	6	desire	-		0.80
+Psa.53:1	ok	instruction	5		0.80
 Psa.53:5	fix	against	3		0.80
 Psa.53:5	fix	have risen up	2		0.80
 Psa.53:6	fix	assists	4		0.80

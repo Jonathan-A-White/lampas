@@ -530,17 +530,13 @@
     },
     "22": {
       "gaps": 0,
-      "model": 9,
+      "model": 5,
       "leftovers": [
         ["22:2:one", "paired-or-added-12-23"],
         ["22:9:feet", "paired-or-added-12-23"],
         ["22:9:together", "paired-or-added-12-23"],
         ["22:12:sake", "paired-or-added-12-23"],
-        ["22:18:earth", "paired-or-added-12-23"],
-        ["22:21:chazad", "paired-or-added-12-23"],
-        ["22:22:bathuel", "paired-or-added-12-23"],
-        ["22:22:begot", "paired-or-added-12-23"],
-        ["22:22:rebecca", "paired-or-added-12-23"]
+        ["22:18:earth", "paired-or-added-12-23"]
       ],
       "placePairs": [
         ["22:3 servants, @14", "read"],
@@ -555,7 +551,8 @@
         ["22:13 Sabec; @14", "read"],
         ["22:17 enemies. @34", "read"],
         ["22:19 servants, @5", "read"],
-        ["22:20 things, @4", "read"]
+        ["22:20 things, @4", "read"],
+        ["22:22 Azav @5", "read"]
       ]
     },
     "23": {

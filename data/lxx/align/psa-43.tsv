@@ -122,9 +122,11 @@ Psa.43:21	1	have	-		0.80
 Psa.43:21	2	of our	-		0.80
 Psa.43:21	3	have	-		0.80
 Psa.43:21	4	out our	-		0.80
-Psa.43:21	5	a strange god; shall not	-		0.80
-Psa.43:21	6	search these things out?	-		0.80
-Psa.43:22	1	of	-		0.80
+Psa.43:21	5	a strange	-		0.80
+Psa.43:22	1	shall	-		0.80
+Psa.43:22	2	search	-		0.80
+Psa.43:22	3	things	-		0.80
+Psa.43:22	4	of	-		0.80
 Psa.43:23	1	for	-		0.80
 Psa.43:23	2	sake we are	-		0.80
 Psa.43:23	3	long; we are	-		0.80
@@ -207,10 +209,9 @@ Psa.43:21	fix	our God,	4,5,6		0.80
 Psa.43:21	fix	we have spread	9		0.80
 Psa.43:21	fix	out our hands	10,11		0.80
 Psa.43:21	fix	strange god;	13,14		0.80
-Psa.43:21	fix	shall not God search these things out?	-		0.80
 Psa.43:23	fix	for your sake	1,2		0.80
+Psa.43:22	fix	search these things out?	3,4		0.80
 Psa.43:22	fix	he	5		0.80
-Psa.43:22	fix	the	4,8		0.80
 Psa.43:25	fix	you	-		0.80
 Psa.43:25	fix	your face	2,3,4		0.80
 Psa.43:26	fix	has been brought down	1		0.80

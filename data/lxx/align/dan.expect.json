@@ -29,7 +29,7 @@
     },
     "2": {
       "gaps": 0,
-      "model": 64,
+      "model": 63,
       "leftovers": [
         ["2:1:departed", "supplied-word"],
         ["2:1:spirit", "supplied-word"],
@@ -48,8 +48,7 @@
         ["2:13:went", "supplied-word"],
         ["2:14:captain", "supplied-word"],
         ["2:14:kill", "supplied-word"],
-        ["2:14:saying", "supplied-word"],
-        ["2:14:wise", "supplied-word"],
+        ["2:14:men", "supplied-word"],
         ["2:16:interpretation", "supplied-word"],
         ["2:18:wise", "supplied-word"],
         ["2:20:everlasting", "supplied-word"],

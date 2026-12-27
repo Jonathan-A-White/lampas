@@ -26,8 +26,7 @@ Jos.6:5	5	rushing	14		0.80
 Jos.6:5	5	direct	16,17		0.80
 Jos.6:6	1	son of	4		0.80
 Jos.6:6	2	in	-		0.80
-Jos.6:6	3	and spoke to them, saying,	-		0.80
-Jos.6:7	1	Charge	4		0.80
+Jos.6:7	1	to	-		0.80
 Jos.6:7	2	to	-		0.80
 Jos.6:7	3	round,	-		0.80
 Jos.6:7	4	let your men of war	13,14		0.80
@@ -191,6 +190,7 @@ Jos.6:27	2	in	10		0.80
 Jos.6:1	ok	besieged,	4		0.80
 Jos.6:1	ok	none	6		0.80
 Jos.6:7	ok	encompass	9		0.80
+Jos.6:7	ok	Charge	4		0.80
 Jos.6:8	ok	sound	13		0.80
 Jos.6:8	ok	loudly;	14		0.80
 Jos.6:10	ok	out,	7		0.80

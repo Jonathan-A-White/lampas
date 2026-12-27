@@ -189,10 +189,12 @@ ref	run	text	g	mark	confidence
 1ch.4:36	1	and	-		0.80
 1ch.4:36	2	and	-		0.80
 1ch.4:36	3	and Banaias;	-		0.80
-1ch.4:37	1	and Zuza the	-		0.80
+1ch.4:36	3	and Zuza the	-		0.80
+1ch.4:36	4	of	-		0.80
+1ch.4:37	1	the	-		0.80
 1ch.4:37	2	of	-		0.80
 1ch.4:37	3	the	-		0.80
-1ch.4:37	4	of Alon, the son of	-		0.80
+1ch.4:37	4	of	-		0.80
 1ch.4:37	5	the	-		0.80
 1ch.4:37	6	of	-		0.80
 1ch.4:37	7	the	-		0.80
@@ -282,6 +284,7 @@ ref	run	text	g	mark	confidence
 1ch.4:29	ok	Aesem,	2		0.80
 1ch.4:30	ok	Sikelag,	5		0.80
 1ch.4:36	ok	Jediel,	8		0.80
+1ch.4:36	ok	Saphai,	11		0.80
 1ch.4:38	ok	princes	5		0.80
 1ch.4:40	ok	abundant	3		0.80
 1ch.4:40	ok	children	19		0.80
@@ -296,7 +299,6 @@ ref	run	text	g	mark	confidence
 1ch.4:17	fix	Jesba	19		0.80
 1ch.4:22	fix	Joas,	5		0.80
 1ch.4:22	fix	Saraph,	7		0.80
-1ch.4:37	fix	son of Saphai,	-		0.80
 1ch.4:37	fix	son of Alon,	0,1		0.80
 1ch.4:37	fix	the son of Jedia,	2,3		0.80
 1ch.4:38	fix	families,	7,8		0.80

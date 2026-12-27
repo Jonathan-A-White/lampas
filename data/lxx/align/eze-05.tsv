@@ -84,7 +84,7 @@ Eze.5:7	2	the	-		0.80
 Eze.5:7	3	your	-		0.80
 Eze.5:7	3	occasion	7,8		0.80
 Eze.5:7	4	sin has been taken	-		0.80
-Eze.5:7	5	nations	12,13		0.80
+Eze.5:7	5	nations	12		0.80
 Eze.5:7	5	round about	14		0.80
 Eze.5:7	6	have	-		0.80
 Eze.5:7	7	walked	-		0.80
@@ -96,14 +96,16 @@ Eze.5:7	10	you⌃ have	40		0.80
 Eze.5:7	11	even	-		0.80
 Eze.5:7	12	to	-		0.80
 Eze.5:7	13	of	-		0.80
-Eze.5:7	14	nations	35,36		0.80
+Eze.5:7	14	nations	-		0.80
 Eze.5:7	14	round about	37		0.80
-Eze.5:7	15	therefore thus says the Lord;	-		0.80
-Eze.5:8	1	am	-		0.80
-Eze.5:8	2	I will	-		0.80
-Eze.5:8	3	the	-		0.80
-Eze.5:8	4	of	-		0.80
-Eze.5:8	5	in the sight of	15		0.80
+Eze.5:8	1	therefore	0,1		0.80
+Eze.5:8	1	thus	2		0.80
+Eze.5:8	2	the	-		0.80
+Eze.5:8	3	am	-		0.80
+Eze.5:8	4	I will	-		0.80
+Eze.5:8	5	the	-		0.80
+Eze.5:8	6	of	-		0.80
+Eze.5:8	7	in the sight of	15		0.80
 Eze.5:9	1	I will	-		0.80
 Eze.5:9	2	things	-		0.80
 Eze.5:9	3	I have	-		0.80
@@ -204,7 +206,6 @@ Eze.5:6	ok	walked	30		0.80
 Eze.5:6	ok	my	22		0.80
 Eze.5:7	ok	you⌃	9		0.80
 Eze.5:7	ok	nor	30		0.80
-Eze.5:7	ok	ordinances	33		0.80
 Eze.5:8	ok	execute	10		0.80
 Eze.5:9	ok	again,	13		0.80
 Eze.5:10	ok	execute	13		0.80
@@ -222,6 +223,8 @@ Eze.5:6	fix	they	-		0.80
 Eze.5:6	fix	statutes.	26,27,32		0.80
 Eze.5:7	fix	walked in my statutes,	17,18,19,20,22		0.80
 Eze.5:7	fix	kept my ordinances,	24,25,26		0.80
+Eze.5:7	fix	the ordinances	32,33		0.80
+Eze.5:7	fix	of the nations	34,35,36		0.80
 Eze.5:11	fix	holy things	10,11		0.80
 Eze.5:11	fix	have defiled	13		0.80
 Eze.5:12	fix	shall be cut off	5		0.80

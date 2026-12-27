@@ -106,6 +106,37 @@ describe.skipIf(!real.run)('Psalms with the model pass', () => {
     expect(withModel.get(16)!.verses.find((x) => x.n === 8)!.e.map((c) => c.t).join(' ')).not.toMatch(/resist/);
   });
 
+  // mw-u2w5klk.349.430: a Psalm's title stands in Brenton's verse 1 whole, though Swete counts its second sentence as the Greek verse 2; LXX2012_SPLITS stands it there
+  const verseOf = (chapter: number, n: number): Verse => withModel.get(chapter)!.verses.find((v) => v.n === n)!;
+  const greekOf = (verse: Verse, word: string): string[] => verse.e.find((c) => c.t.split(/\s+/).includes(word))?.g.map((g) => verse.g[g].t) ?? [];
+
+  it('stands the second sentence of the titles of Psalms 50, 51, 53 and 59 on the Greek verse 2, where its words are (mw-u2w5klk.349.430)', () => {
+    for (const [psalm, starts, word, greekWord] of [
+      [50, 'when Nathan', 'Nathan', 'Ναθὰν'],
+      [51, 'when Doec', 'Abimelech.', 'Ἀβιμέλεχ·'],
+      [53, 'when the Ziphites', 'Ziphites', 'Ζειφαίους·'],
+      [59, 'when he had burned', 'Joab', 'Ἰωὰβ'],
+    ] as const) {
+      const at = verseOf(psalm, 2);
+      expect(joined(at).startsWith(starts), `Psa ${psalm}:2 ${joined(at)}`).toBe(true);
+      expect(greekOf(at, word), `Psa ${psalm}:2 ${word}`).toContain(greekWord);
+      expect(joined(verseOf(psalm, 1))).not.toContain(starts);
+    }
+  });
+
+  it('stands the Psalm verse edges of 37 to 59 at the Greek verse that holds them (mw-u2w5klk.349.430)', () => {
+    for (const [psalm, verse, word, greekWord] of [
+      [39, 11, 'righteousness.', 'δικαιοσύνην'],
+      [43, 22, 'search', 'ἐκζητήσει'],
+      [52, 6, 'afraid,', 'φοβηθήσονται'],
+      [54, 12, 'unrighteousness', 'ἀδικία,'],
+      [55, 8, 'God,', 'θεός,'],
+      [58, 13, 'falsehood', 'ψεύδους'],
+      [58, 13, 'denounced:', 'διαγγελήσονται'],
+      [59, 9, 'Judas', 'Ἰούδας'],
+    ] as const) expect(greekOf(verseOf(psalm, verse), word), `Psa ${psalm}:${verse} ${word}`).toContain(greekWord);
+  });
+
   it('has no leftover of the verse-edge reason in the sidecar for 16:3, 16:8, 33:17 and 33:20', () => {
     const left = Object.values(readExpect('psa')!.chapters).flatMap((c) => (c.leftovers ?? []).map(([key]) => key));
     for (const word of ['16:3:amiss', '16:3:mouth', '16:3:speak', '16:8:hand', '16:8:resist', '16:8:right', '33:17:cried', '33:17:listened', '33:17:lord', '33:17:righteous', '33:18:delivered']) expect(left).not.toContain(word);
