@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.742
+_2026-12-27_
+- Fixed: a quick slide of an idea's level, just as it opens, now still asks about the idea it builds on.
+- Fixed: Getting a licence and My devices no longer wait for ever when the server stops answering, and a dropped connection no longer hides the recorded voice or a word's forms until the app is reopened.
+
 ## 0.7.741
 _2026-12-27_
 - Fixed: With "Tutor may see History" switched off, the tutor no longer asks to turn it back on.

@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.742",
+    "date": "2026-12-27",
+    "story": "mw-fi2wq9i.62",
+    "kind": "fixed",
+    "text": "a quick slide of an idea's level, just as it opens, now still asks about the idea it builds on."
+  },
+  {
+    "version": "0.7.742",
+    "date": "2026-12-27",
+    "story": "mw-mr4xgrw.197",
+    "kind": "fixed",
+    "text": "Getting a licence and My devices no longer wait for ever when the server stops answering, and a dropped connection no longer hides the recorded voice or a word's forms until the app is reopened."
+  },
+  {
     "version": "0.7.741",
     "date": "2026-12-27",
     "story": "mw-fi2wq9i.60",
