@@ -199,7 +199,9 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
     When('he opens {string} and marks it known without a drill', async (_, title: string) => {
       const dialog = await openHebrewIdea(title);
-      await user.click(await within(dialog).findByRole('button', { name: 'Mark known without a drill' }));
+      const markKnown = await within(dialog).findByRole('button', { name: 'Mark known without a drill' });
+      await waitFor(() => expect(markKnown).toBeEnabled()); // it waits for the levels (mw-fi2wq9i.62)
+      await user.click(markKnown);
     });
     Then('Learn next on the Goal has moved on to {string}', async (_, title: string) => {
       await waitFor(async () => expect(await learnNext()).toHaveTextContent(`Learn next: ${title}`));

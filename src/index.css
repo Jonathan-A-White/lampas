@@ -1491,6 +1491,13 @@ textarea,
 .level-slider:disabled {
   opacity: 0.5;
 }
+/* until the levels are read the thumb is not drawn: at the left it would say Not yet (mw-fi2wq9i.62) */
+.level-slider[data-unread]::-webkit-slider-thumb {
+  opacity: 0;
+}
+.level-slider[data-unread]::-moz-range-thumb {
+  opacity: 0;
+}
 
 /* Write it (mw-86e9r1.51, src/handwriting/GlyphStrokes.tsx): a letter's strokes are drawn one after another, each from its start to its end (each path
    has pathLength 1, so a dash of 1 is the whole stroke); under prefers-reduced-motion the rule above makes it all but instant. */

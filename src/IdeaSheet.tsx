@@ -170,6 +170,12 @@ function useWiderExamples(id: string, passage: IdeaPassage | undefined, scheme: 
 
 type Loaded = { passage: IdeaPassage } | 'failed' | null;
 
+/** A level read that failed reads as no level, so the slider does not stay dead. */
+const unread = (error: unknown): null => {
+  console.error('could not read the level', error);
+  return null;
+};
+
 /** The passage the examples come from: the saved goal's, else the open chapter. */
 function usePassage(): Loaded {
   const [loaded, setLoaded] = useState<Loaded>(null);
@@ -533,7 +539,8 @@ export function IdeaSheet({ idea, onClose, onDismiss, onWord, onAsk, covered = f
   const textBox = useRef<HTMLDivElement>(null);
   useRestoredScroll(textBox, restoreScroll);
   const loaded = usePassage();
-  const level = useLiveQuery(() => getLevel(idea.id), [idea.id]);
+  // undefined until it is read; null when he has none, and when the read failed (mw-fi2wq9i.62: the slider waits for it, and a failure lets him try)
+  const level = useLiveQuery(() => getLevel(idea.id).then((row) => row ?? null).catch(unread), [idea.id]);
   // what Switch kept on an idea it put back to Not yet (its schedule row); an idea that never had a row, or whose row was removed, shows nothing
   const kept = useLiveQuery(async () => (await reviewsOf([{ kind: IDEA_KIND, id: idea.id }]))[0] ?? null, [idea.id]);
   // the lesson of a sound is the chosen pronunciation's (mw-5r3p30.229); until the saved choice is read, the one the speaker already holds
@@ -580,7 +587,9 @@ export function IdeaSheet({ idea, onClose, onDismiss, onWord, onAsk, covered = f
     true,
   );
   // the goal's own examples at once; with none, the pericope, chapter and book are looked in (mw-5r3p30.350) and the sheet says which gave them
-  const levels = useLiveQuery(listLevels, []);
+  const levels = useLiveQuery(() => listLevels().catch(unread), []);
+  // until both are read, where the slider rests and whether a move is to be asked about are not known: it and Mark known wait (mw-fi2wq9i.62)
+  const read = level !== undefined && levels !== undefined;
   const ranking = useRanking();
   // a Hebrew idea has no examples yet: a Hebrew word carries no parsing until stories g and h, and the passage is Greek
   const own = passage && !hebrew && !isSoundIdea(idea.id) ? ideaExamples(idea.id, passage.chapters, passage.verse, undefined, scheme) : [];
@@ -808,12 +817,13 @@ export function IdeaSheet({ idea, onClose, onDismiss, onWord, onAsk, covered = f
               <input
                 type="range"
                 aria-label="Your level"
-                aria-valuetext={STOPS[shown].label}
+                aria-valuetext={read ? STOPS[shown].label : ''}
+                data-unread={read ? undefined : true}
                 min={0}
                 max={STOPS.length - 1}
                 step={1}
                 value={shown}
-                disabled={loaded === null && !hebrew}
+                disabled={!read || (loaded === null && !hebrew)}
                 onChange={(e) => {
                   // the browser jumps the thumb to a tap on the track; until the pointer has moved that is not chosen, and the controlled value puts the thumb back
                   if (justTapped(MARK_KNOWN)) return;
@@ -834,14 +844,14 @@ export function IdeaSheet({ idea, onClose, onDismiss, onWord, onAsk, covered = f
               />
               <div data-testid="level-stops" aria-hidden="true" className="flex justify-between text-sm text-muted">
                 {STOPS.map((stop, i) => (
-                  <span key={stop.label} className={i === shown ? 'font-medium text-accent' : undefined}>
+                  <span key={stop.label} className={read && i === shown ? 'font-medium text-accent' : undefined}>
                     {stop.label}
                   </span>
                 ))}
               </div>
             </div>
             {level?.level === 'solid' ? null : (
-              <button type="button" onClick={markKnown} className="mx-auto mt-1 block min-h-11 px-3 text-sm text-muted underline underline-offset-4">
+              <button type="button" disabled={!read} onClick={markKnown} className="mx-auto mt-1 block min-h-11 px-3 text-sm text-muted underline underline-offset-4 disabled:opacity-50">
                 Mark known without a drill
               </button>
             )}
