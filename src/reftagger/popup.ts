@@ -45,7 +45,8 @@ function isDark(from: Element): boolean {
 
 const chapters = new Map<string, Promise<unknown>>();
 
-/** The chapter's small file of English, once per page; null when it cannot be had (CORS refused, offline, a 404, too slow): never a throw. */
+/** The chapter's small file of English, once per page; null when it cannot be had (CORS refused, offline, a 404, a 5xx, too slow): never a throw. A 404 is kept; after any of the others that may pass (a fetch that
+ * failed or was given up on, a 5xx) the next hover or tap asks again (mw-mr4xgrw.217). */
 function fetchChapter(p: TaggedPassage): Promise<unknown> {
   const url = versesUrl(p, dataOrigin);
   let held = chapters.get(url);
@@ -53,8 +54,15 @@ function fetchChapter(p: TaggedPassage): Promise<unknown> {
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), FETCH_MS);
     held = fetch(url, { mode: 'cors', credentials: 'omit', signal: stop.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null)
+      .then((r) => {
+        if (r.ok) return r.json();
+        if (r.status >= 500) chapters.delete(url);
+        return null;
+      })
+      .catch(() => {
+        chapters.delete(url);
+        return null;
+      })
       .finally(() => clearTimeout(timer));
     chapters.set(url, held);
   }
