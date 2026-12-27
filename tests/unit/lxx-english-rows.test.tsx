@@ -13,6 +13,7 @@ import { unitId, unitName } from '../../src/data/passage';
 import { buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
 import { parseUsfm } from '../../scripts/data/lxx2012';
 import { englishByGreekVerse } from '../../scripts/data/lxxChapter';
+import { withJoinedPair } from '../support/lxx-joined-pair';
 
 afterAll(async () => {
   cleanup();
@@ -44,10 +45,7 @@ function chapterOf(book: ReturnType<typeof parseUsfm>, maps: TvtmsMaps, code: st
 const gen22 = chapterOf(genesis, genesisMaps, 'gen', 22, 24);
 const gen37 = chapterOf(genesis, genesisMaps, 'gen', 37, 36);
 // Psalm 149:8-9 is drawn as Brenton's verses joined it before LXX2012_SPLITS stood 149:9's words at their own verse (mw-u2w5klk.349.477): verse 8 holds both, as other joined pairs still do
-const psa149 = ((chapter) => ({
-  ...chapter,
-  verses: chapter.verses.map((v, i, all) => (v.n === 8 ? { ...v, e: [{ t: `${v.e[0].t} ${all[i + 1].e[0].t}`, g: v.e[0].g }] } : v.n === 9 ? { ...v, e: [] } : v)),
-}))(chapterOf(psalm149, psalmMaps, 'psa', 149, 9));
+const psa149 = withJoinedPair(chapterOf(psalm149, psalmMaps, 'psa', 149, 9), 8);
 
 describe('the English view of a Septuagint chapter draws a pair Brenton joins as one row', () => {
   it.each([
