@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.751
+_2026-12-27_
+- Fixed: in the Septuagint, many words that sat one verse away from their Greek (in 1 Chronicles, the Psalms, Daniel, Ezekiel and elsewhere) now open their Greek word when tapped.
+
 ## 0.7.750
 _2026-12-27_
 - Fixed: After you delete places from your History, take out a line of My study way or clear your quiz goal, the tutor no longer repeats earlier answers that held them.
