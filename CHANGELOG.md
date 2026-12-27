@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.746
+_2026-12-27_
+- Fixed: With the largest text and the phone sideways, the split panel's name and Close button are no longer squeezed out of reach.
+
 ## 0.7.744
 _2026-12-27_
 - Fixed: When you take words out of your notes, your Index or About you, or ask the tutor to, its earlier answers no longer pass them on.
