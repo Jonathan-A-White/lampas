@@ -59,14 +59,16 @@ const chapterFiles = (dir: string): { code: string; file: string }[] =>
         .sort((a, b) => (a.code === b.code ? 0 : a.code < b.code ? -1 : 1))
     : [];
 
-/** The figures of every chapter of a data folder, and how many chapters it had. */
-export function sweepDir(dir: string, language?: NumeralLanguage): { figures: PhraseFigure[]; chapters: number } {
+/** The figures of every chapter of a data folder, how many chapters it had and how many of them their file marks as Hebrew. Each file is read and parsed once. */
+export function sweepDir(dir: string, language?: NumeralLanguage): { figures: PhraseFigure[]; chapters: number; hebrewChapters: number } {
   const files = chapterFiles(dir);
+  let hebrewChapters = 0;
   const figures = files.flatMap(({ code, file }) => {
     const chapter = JSON.parse(readFileSync(file, 'utf8')) as Chapter;
+    if (chapter.lang === 'hbo') hebrewChapters += 1;
     return sweepChapter(code, language && !chapter.lang ? { ...chapter, lang: language } : chapter);
   });
-  return { figures, chapters: files.length };
+  return { figures, chapters: files.length, hebrewChapters };
 }
 
 export interface Sweep {
@@ -125,10 +127,9 @@ export function runSweep(argv: readonly string[], log: (line: string) => void = 
   const data = sweepDir(join('public', 'data'));
   const hebrew = data.figures.filter((f) => f.language === 'hbo');
   const greek = data.figures.filter((f) => f.language === 'grc');
-  const hebrewChapters = chapterFiles(join('public', 'data')).filter(({ file }) => (JSON.parse(readFileSync(file, 'utf8')) as Chapter).lang === 'hbo').length;
   const sources: Sweep['sources'] = [
-    { name: 'Hebrew Old Testament', chapters: hebrewChapters, figures: hebrew },
-    { name: 'Greek New Testament', chapters: data.chapters - hebrewChapters, figures: greek },
+    { name: 'Hebrew Old Testament', chapters: data.hebrewChapters, figures: hebrew },
+    { name: 'Greek New Testament', chapters: data.chapters - data.hebrewChapters, figures: greek },
   ];
   const lxxDir = lxxDirs.find((dir) => chapterFiles(dir).length > 0);
   if (lxxDir) {
