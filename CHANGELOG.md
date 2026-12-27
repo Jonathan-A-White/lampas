@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.747
+_2026-12-27_
+- Fixed: Verses of the Greek Old Testament that showed no English, including several Psalm titles, now show Brenton's words.
+
 ## 0.7.746
 _2026-12-27_
 - Fixed: With the largest text and the phone sideways, the split panel's name and Close button are no longer squeezed out of reach.
