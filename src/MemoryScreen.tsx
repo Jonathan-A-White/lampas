@@ -22,11 +22,13 @@ import {
   type MemoryFile,
   type MemoryNote,
 } from './data/repositories/memory';
+import { takesOut } from './data/takesOut';
 import { backTo } from './nav/route';
 import { HeaderButton, ScreenHeader } from './ScreenHeader';
 import { LimitedTextarea } from './ui/LimitedField';
 import { readText } from './ui/readText';
 import { oneTap } from './ui/settle';
+import { useWordsTakenOut } from './useWordsTakenOut';
 
 const BUTTON = 'min-h-12 min-w-12 rounded-lg px-3 text-base font-medium text-accent active:bg-line';
 const PRIMARY = 'min-h-12 min-w-12 rounded-xl bg-accent px-5 text-base font-medium text-accent-fg';
@@ -57,6 +59,8 @@ function Note({ note }: { note: MemoryNote }) {
   };
   const save = async (): Promise<void> => {
     const result = await putNote(note.name, text, 'me');
+    // words he took out may be repeated by an earlier answer, as deleted ones may (mw-fi2wq9i.65)
+    if (result === 'saved' && takesOut(note.text, text)) await forgetKeptAnswers();
     if (!alive()) return;
     if (result === 'saved') {
       setMode('view');
@@ -126,6 +130,7 @@ function Note({ note }: { note: MemoryNote }) {
 /** The index he writes, saved as he types, with the notes section the app keeps under it. */
 function Index({ body, notes, when, by }: { body: string; notes: string; when?: number; by?: MemoryBy }) {
   const [text, setText] = useState(body);
+  const words = useWordsTakenOut();
   return (
     <section className="py-3">
       <label htmlFor="memory-index" className="block pb-1 text-lg font-medium">
@@ -137,9 +142,11 @@ function Index({ body, notes, when, by }: { body: string; notes: string; when?: 
         maxLength={MEMORY_INDEX_BODY_MAX}
         value={text}
         onChange={(e) => {
+          words.typed(text, e.target.value);
           setText(e.target.value);
           void setIndex(e.target.value, 'me');
         }}
+        onBlur={words.left}
         className={FIELD}
       />
       <p className="pt-1 text-base text-muted">

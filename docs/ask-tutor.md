@@ -765,7 +765,12 @@ index with the book note of the reference, the word note of the focus word and t
 A delete (mw-fi2wq9i.52) also stops every talk repeating what was kept before it: Yes, delete and a Replace my memory that drops a line here, and
 Remove and Clear in Settings > About you, call `forgetKeptAnswers` (`src/data/repositories/talks.ts`). It marks each turn `forgotten` and drops
 the talk summaries, so the next request holds one fixed sentence for each earlier answer and goes under a new talk name; an answer still on its way
-is marked when it arrives. His screen keeps every turn. Editing a note, the index or a field is not a delete, nor is a remove he asks the tutor for.
+is marked when it arrives. His screen keeps every turn.
+
+Words taken out in any other way do the same (mw-fi2wq9i.65), when `takesOut(before, after)` (`src/data/takesOut.ts`) finds a word gone (words added,
+moved, respaced or re-punctuated take nothing out): Save on a note or a learned thing; the Index, Age, Background and Why, which save as he types and so
+are compared when he leaves the field or the screen, or puts the app away (`src/useWordsTakenOut.ts`); and a remove, or a replace that takes a word out, that he asks the tutor
+for (`src/talk/memoryUpdate.ts`; the answer that did it is marked too). The taps for how fast and how he learns best are choices, not words of his.
 
 ### The tutor reads and writes it (mw-yrmkdf.2)
 

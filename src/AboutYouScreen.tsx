@@ -32,14 +32,21 @@ import {
   type Way,
 } from './data/repositories/profile';
 import { forgetKeptAnswers } from './data/repositories/talks';
+import { takesOut } from './data/takesOut';
 import { backTo } from './nav/route';
 import { HeaderButton, ScreenHeader } from './ScreenHeader';
 import { LimitedInput, LimitedTextarea } from './ui/LimitedField';
+import { useWordsTakenOut } from './useWordsTakenOut';
 
 /** Removes something of him, after the talks have stopped repeating earlier answers, which may hold it (mw-fi2wq9i.52). */
 async function forgetting(remove: () => Promise<void>): Promise<void> {
   await forgetKeptAnswers();
   await remove();
+}
+
+/** After a Save: words he took out may be repeated by an earlier answer, as removed ones may (mw-fi2wq9i.65). */
+async function forgetTakenOut(before: string, after: string): Promise<void> {
+  if (takesOut(before, after)) await forgetKeptAnswers();
 }
 
 const BUTTON = 'min-h-12 min-w-12 rounded-lg px-3 text-base font-medium text-accent active:bg-line';
@@ -66,6 +73,7 @@ function Note({ note }: { note: ProfileNote }) {
   const save = async (): Promise<void> => {
     const result = await editProfileNote(note.text, text);
     if (result === 'saved') {
+      await forgetTakenOut(note.text, text);
       setEditing(false);
       setProblem(null);
     } else setProblem(SAYS[result]);
@@ -118,6 +126,7 @@ function LearnedRow({ item, suggestion }: { item: Learned; suggestion: boolean }
   const save = async (): Promise<void> => {
     const result = await changeLearned(item.field, value);
     if (result === 'saved') {
+      await forgetTakenOut(item.value, value);
       setEditing(false);
       setProblem(null);
     } else setProblem(LEARNED_SAYS[result]);
@@ -197,6 +206,10 @@ function Form({ profile }: { profile: Profile }) {
   const [background, setBackground] = useState(profile.background ?? '');
   const [why, setWhy] = useState(profile.why ?? '');
   const [cleared, setCleared] = useState(0);
+  // one each, so that leaving one field says nothing of another
+  const ageWords = useWordsTakenOut();
+  const backgroundWords = useWordsTakenOut();
+  const whyWords = useWordsTakenOut();
   const learned = profile.learned ?? [];
   const filled = learned.length > 0 || (profile.asked?.length ?? 0) > 0 || (profile.removed?.length ?? 0) > 0 || age.trim() !== '' || background.trim() !== '' || why.trim() !== '' || profile.pace !== undefined || profile.ways.length > 0 || profile.notes.length > 0;
   const clear = async (): Promise<void> => {
@@ -219,9 +232,11 @@ function Form({ profile }: { profile: Profile }) {
           maxLength={PROFILE_AGE_MAX}
           value={age}
           onChange={(e) => {
+            ageWords.typed(age, e.target.value);
             setAge(e.target.value);
             void saveProfile({ age: e.target.value });
           }}
+          onBlur={ageWords.left}
           className={FIELD}
         />
         <p className="pt-1 text-base text-muted">A number or a range, such as 34 or 60s.</p>
@@ -270,9 +285,11 @@ function Form({ profile }: { profile: Profile }) {
           maxLength={PROFILE_BACKGROUND_MAX}
           value={background}
           onChange={(e) => {
+            backgroundWords.typed(background, e.target.value);
             setBackground(e.target.value);
             void saveProfile({ background: e.target.value });
           }}
+          onBlur={backgroundWords.left}
           className={`${FIELD} resize-none`}
         />
         <p className="pt-1 text-base text-muted">Languages you know, and any Greek or Hebrew you have had before.</p>
@@ -287,9 +304,11 @@ function Form({ profile }: { profile: Profile }) {
           maxLength={PROFILE_WHY_MAX}
           value={why}
           onChange={(e) => {
+            whyWords.typed(why, e.target.value);
             setWhy(e.target.value);
             void saveProfile({ why: e.target.value });
           }}
+          onBlur={whyWords.left}
           className={`${FIELD} resize-none`}
         />
         <p className="pt-1 text-base text-muted">Why you are learning the Greek or the Hebrew.</p>
