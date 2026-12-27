@@ -22,6 +22,7 @@ import { stubPhoneInputs, type PhoneInput, type PhoneInputs } from '../support/f
 import { FakeRecognizer, stubRecognizer } from '../support/fake-recognizer';
 import { ENGLISH_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { hearStreams, serveWakeModel, stubWake, type HeardStreams, type WakeFake } from '../support/fake-wake';
+import { quietInfo } from '../support/quiet-info';
 
 /** The rate the honest microphone's clip is recorded at. */
 const CLIP_RATE = 16_000;
@@ -30,7 +31,7 @@ let wake: WakeFake;
 let heard: HeardStreams;
 let voice: FakeSynth;
 let phone: PhoneInputs | null = null;
-let info: ReturnType<typeof vi.spyOn>;
+let info: ReturnType<typeof quietInfo>;
 
 beforeEach(async () => {
   resetHandsFree();
@@ -48,7 +49,7 @@ beforeEach(async () => {
     configurable: true,
     value: { request: async () => ({ addEventListener: () => {}, release: async () => {} }) },
   });
-  info = vi.spyOn(console, 'info').mockImplementation(() => undefined);
+  info = quietInfo();
   await db.open();
   await db.settings.clear();
   // these tests are of the car's way: Microphone is Car (the phone's, the default, is tests/unit/wakeInput.test.ts and the last tests of hands-free-car-mic.test.tsx)

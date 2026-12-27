@@ -29,6 +29,7 @@ import { stubPhoneInputs, type PhoneInput, type PhoneInputs } from '../support/f
 import { stubRecognizer } from '../support/fake-recognizer';
 import { ENGLISH_VOICE, HEBREW_VOICE, stubSpeech, type FakeSynth } from '../support/fake-speech';
 import { hearStreams, serveWakeModel, stubWake, type WakeFake } from '../support/fake-wake';
+import { quietInfo } from '../support/quiet-info';
 import { ASYNC_WAIT_MS } from '../support/timeouts';
 
 const timeout = ASYNC_WAIT_MS;
@@ -103,7 +104,7 @@ beforeEach(async () => {
   neh7 = await loadChapter('neh', 7);
   stubDavidsNeh7();
   Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => ({ addEventListener: () => {}, release: async () => {} }) } });
-  vi.spyOn(console, 'info').mockImplementation(() => undefined);
+  quietInfo();
   atSpeak = [];
   const speak = synth.honest.synth.speak.bind(synth.honest.synth);
   synth.honest.synth.speak = (u) => {

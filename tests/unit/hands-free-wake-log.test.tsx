@@ -18,6 +18,7 @@ import { SEND_LOG_LABEL, SENT_ALOUD } from '../../src/handsFree/sendLog';
 import { setHandsFree } from '../../src/handsFree/switch';
 import { forgetWakeLog, shortHash, wakeLogLines, wakeLogSeam } from '../../src/handsFree/wakeLog';
 import { HandsFreeControl } from '../../src/settings/controls/voice';
+import { quietInfo } from '../support/quiet-info';
 import { rowOf } from '../support/settings';
 import { stopReading } from '../../src/speech/readAloud';
 import { stubPhoneInputs, type PhoneInput, type PhoneInputs } from '../support/fake-mic';
@@ -51,7 +52,7 @@ let wake: WakeFake;
 let heard: HeardStreams;
 let phone: PhoneInputs | null = null;
 let synth: FakeSynth;
-let info: ReturnType<typeof vi.spyOn>;
+let info: ReturnType<typeof quietInfo>;
 
 beforeEach(async () => {
   resetHandsFree();
@@ -70,7 +71,7 @@ beforeEach(async () => {
     configurable: true,
     value: { request: async () => ({ addEventListener: () => {}, release: async () => {} }) },
   });
-  info = vi.spyOn(console, 'info').mockImplementation(() => undefined);
+  info = quietInfo();
   await db.open();
   await db.settings.clear();
   // these tests are of the car's way: Microphone is Car (the phone's, the default, is tests/unit/wakeInput.test.ts and the last tests of hands-free-car-mic.test.tsx)
