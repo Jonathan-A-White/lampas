@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { afterAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
+import { chapterWait } from '../../src/data/chapterWait';
 import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { db } from '../../src/data/db';
 import { clearBus } from '../../src/events/bus';
@@ -15,10 +16,12 @@ import { fetchLicenceStatus } from '../../src/services/licenceCheck';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { LicenceProbe } from '../../tests/support/licence-probe';
 import { addMint, HOLDER, HOLDER_PUB, ISSUER_PUB, newChain, SITE_ISSUER, SITE_ISSUER_PUB } from '../../tests/support/licence-chain';
+import { stalledFetch } from '../../tests/support/stalled-fetch';
 import { statusLine } from '../../tests/support/status';
 import { closeDatabase } from './close-database';
 
 afterAll(async () => {
+  chapterWait.giveUpMs = GIVE_UP_MS;
   cleanup();
   clearBus();
   vi.unstubAllGlobals();
@@ -38,6 +41,8 @@ interface Refusal {
 /** What the stub backend does with the next start and confirm: a refusal, or (none) success. */
 let startRefusal: Refusal | null;
 let confirmRefusal: Refusal | null;
+let confirmSilent: boolean;
+const GIVE_UP_MS = chapterWait.giveUpMs;
 let started: { email: string; phone: string; deviceKey: string } | null;
 
 function stubBackend(): void {
@@ -53,6 +58,7 @@ function stubBackend(): void {
         return json(200, { registrationId: 'reg-1' });
       }
       if (url.endsWith('/api/register/confirm')) {
+        if (confirmSilent) return stalledFetch('the network never answers', init?.signal);
         if (confirmRefusal) return json(confirmRefusal.status, confirmRefusal.body);
         addMint(chain, SITE_ISSUER);
         return json(200, { personId: 'p1', devices: [{ key: HOLDER_PUB, name: 'This phone', addedAt: '2026-10-18T12:00:00Z' }], issued: true });
@@ -72,6 +78,8 @@ async function openLicencePage(licensed: boolean): Promise<void> {
   stubBackend();
   startRefusal = null;
   confirmRefusal = null;
+  confirmSilent = false;
+  chapterWait.giveUpMs = GIVE_UP_MS;
   started = null;
   await db.open();
   await Promise.all([db.words.clear(), db.meta.clear(), db.settings.clear(), db.reviews.clear(), db.grammarLevels.clear()]);
@@ -221,5 +229,31 @@ describeFeature(feature, ({ Scenario }) => {
     });
     And('he taps Send codes', () => tap('Send codes'));
     Then('the page shows {string}', (_, words: string) => shown(words));
+  });
+
+  Scenario('A server that does not answer Confirm is not told as a failure', ({ Given, When, And, Then }) => {
+    Given('this phone has no licence and the Licence page is open', () => openLicencePage(false));
+    When('he taps Get a licence', () => tap('Get a licence'));
+    And('he types the email {string} and the phone {string}', async (_, email: string, phone: string) => {
+      await user.type(screen.getByLabelText('Email'), email);
+      await user.type(screen.getByLabelText('Phone'), phone);
+    });
+    And('he taps Send codes', () => tap('Send codes'));
+    And('he types the email code {string} and the phone code {string}', async (_, emailCode: string, phoneCode: string) => {
+      await user.type(await screen.findByLabelText('Email code'), emailCode);
+      await user.type(screen.getByLabelText('Phone code'), phoneCode);
+    });
+    And('the server does not answer Confirm', () => {
+      confirmSilent = true;
+      chapterWait.giveUpMs = 50;
+    });
+    And('he taps Confirm', () => tap('Confirm'));
+    Then('the page shows {string}', (_, words: string) => shown(words));
+    When('he taps Check again', () => tap('Check again'));
+    // the words send him to Check again and then back to Confirm: the two codes are still there when it finds no licence
+    Then('he can tap Confirm again', async () => {
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Check again' })).toBeEnabled());
+      expect(screen.getByRole('button', { name: 'Confirm' })).toBeEnabled();
+    });
   });
 });

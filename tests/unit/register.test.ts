@@ -1,7 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { door } from 'bsv-kit/bsv';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BACKEND_MESSAGES, confirmRegistration, listDevices, RegisterError, removeDevice, renameDevice, startRegistration } from '../../src/services/register';
 import { DEVICE_KEY_STORAGE_KEY } from '../../src/config';
 import { helpPageById } from '../../src/help';
+import { chapterWait } from '../../src/data/chapterWait';
+import { cutResponse, stalledFetch, watch, type Stall } from '../support/stalled-fetch';
+import { ASYNC_WAIT_MS as timeout } from '../support/timeouts';
 
 const KEY = '0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798';
 
@@ -203,6 +207,98 @@ describe('the signed calls of My devices', () => {
     const error = (await listDevices(KEY, { fetch: offline }).catch((e: unknown) => e)) as RegisterError;
     expect(error).toBeInstanceOf(RegisterError);
     expect(error.message).toBe('The backend could not be reached. Try again in a moment.');
+  });
+});
+
+// mw-mr4xgrw.197: a server that never answers, or a body that stops half way, ends; and the words say no more than the phone knows.
+describe('a server that does not answer', () => {
+  const NOT_ANSWERING = 'Lampas’s server isn’t answering. Try again in a few minutes.';
+  const UNKNOWN = 'Lampas’s server didn’t answer, so we can’t tell whether this phone was licensed. Tap Check again below. If it finds no licence, tap Confirm again.';
+  const START = { email: 'a@b.co', phone: '+14155550101', deviceKey: KEY };
+  const CODES = { registrationId: 'abc', emailCode: '123456', phoneCode: '654321' };
+
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    window.localStorage.removeItem(DEVICE_KEY_STORAGE_KEY);
+  });
+
+  /** Stalls the first call (never the signed calls' challenge) and answers `body` after it; `sent` settles when the stalled one has gone out. */
+  function stallsOnce(stall: Stall, body: object) {
+    let gone: () => void = () => undefined;
+    const sent = new Promise<void>((resolve) => (gone = resolve));
+    let stalled = false;
+    const fetcher = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).endsWith('/api/challenge')) return new Response(JSON.stringify({ nonce: 'cd'.repeat(32) }), { status: 200 });
+      if (!stalled) {
+        stalled = true;
+        gone();
+        return stalledFetch(stall, init?.signal);
+      }
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as unknown as typeof fetch;
+    return { fetcher, sent };
+  }
+
+  /** Once the stalled call has gone out: it is still waited for just short of the limit, and is over at it. The signed calls sign before they send, so the clock may not move before then. */
+  async function passTheLimit(work: ReturnType<typeof watch>, ms: number, sent: Promise<void>) {
+    await sent;
+    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(ms - 1);
+    expect(work.state).toBe('pending');
+    await vi.advanceTimersByTimeAsync(1);
+    await vi.waitFor(() => expect(work.state).not.toBe('pending'), { timeout });
+  }
+
+  it.each(['the network never answers', 'the body never ends'] as const)('startRegistration gives up when %s, and a second try works', async (stall) => {
+    const { fetcher, sent } = stallsOnce(stall, { registrationId: 'abc' });
+    const first = watch(startRegistration(START, { fetch: fetcher }));
+    await passTheLimit(first, chapterWait.giveUpMs, sent);
+    expect(first.state).toBe('rejected');
+    expect(first.error).toBeInstanceOf(RegisterError);
+    expect(first.error).toMatchObject({ message: NOT_ANSWERING, startOver: false });
+    await expect(startRegistration(START, { fetch: fetcher })).resolves.toBe('abc');
+  });
+
+  it('confirmRegistration gives up without saying it failed, and a second try works', async () => {
+    const { fetcher, sent } = stallsOnce('the network never answers', { personId: 'p1', devices: [], issued: true });
+    const first = watch(confirmRegistration(CODES, { fetch: fetcher }));
+    await passTheLimit(first, chapterWait.giveUpMs, sent);
+    expect(first.error).toBeInstanceOf(RegisterError);
+    expect(first.error).toMatchObject({ message: UNKNOWN, startOver: false });
+    await expect(confirmRegistration(CODES, { fetch: fetcher })).resolves.toMatchObject({ personId: 'p1', issued: true });
+  });
+
+  it('confirmRegistration with a 200 whose body never ends is a licence: the backend answers 200 only when it has issued one', async () => {
+    const { fetcher, sent } = stallsOnce('the body never ends', {});
+    const first = watch(confirmRegistration(CODES, { fetch: fetcher }));
+    await passTheLimit(first, chapterWait.giveUpMs, sent);
+    expect(first.state).toBe('resolved');
+  });
+
+  it('listDevices gives up on a body that never ends, and a second try works', async () => {
+    const { fetcher, sent } = stallsOnce('the body never ends', { known: true, personId: 'p1', keys: [KEY] });
+    const first = watch(listDevices(KEY, { fetch: fetcher }));
+    await passTheLimit(first, door.API_TIMEOUT_MS, sent);
+    expect(first.error).toBeInstanceOf(RegisterError);
+    expect(first.error).toMatchObject({ message: NOT_ANSWERING });
+    await expect(listDevices(KEY, { fetch: fetcher })).resolves.toMatchObject({ personId: 'p1' });
+  });
+
+  it('listDevices does not call a phone unregistered when the answer was cut off', async () => {
+    vi.useRealTimers();
+    const fetcher = vi.fn(async (input: RequestInfo | URL) =>
+      String(input).endsWith('/api/challenge') ? new Response(JSON.stringify({ nonce: 'cd'.repeat(32) }), { status: 200 }) : cutResponse(),
+    ) as unknown as typeof fetch;
+    const error = await listDevices(KEY, { fetch: fetcher }).catch((e: unknown) => e);
+    expect(error).toMatchObject({ message: NOT_ANSWERING });
+  });
+
+  it('removeDevice ends on a 200 whose body never ends: the backend had done it', async () => {
+    const { fetcher, sent } = stallsOnce('the body never ends', {});
+    const first = watch(removeDevice('p1', KEY, { fetch: fetcher }));
+    await passTheLimit(first, door.API_TIMEOUT_MS, sent);
+    expect(first.state).toBe('resolved');
   });
 });
 
