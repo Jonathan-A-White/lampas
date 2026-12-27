@@ -785,6 +785,65 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
   ['1Es.1:53-58', '1Es.1:50-55'],
   ['1Es.6:8-9', '1Es.6:8'],
   ['1Es.6:10-34', '1Es.6:9-33'],
+  // mw-u2w5klk.349.477: verses the table gives no Greek verse, so their English was dropped. Jeremiah 27:21 (Πικρῶς ἐπίβηθι ἐπ᾽ αὐτὴν) and 34:1 (Οὕτως εἶπεν Κύριος Ποίησον δεσμοὺς)
+  ['Jer.27:21', 'Jer.27:21'],
+  ['Jer.34:1', 'Jer.34:1'],
+  // Brenton's Psalm titles that the table has no Greek verse for: Swete counts each as part of the Psalm's verse 1 (Ἁλληλουιά, Ψαλμὸς τῷ Δαυείδ); his Psalm 115 is the Greek 114 and 115, so its 'Alleluia' is 114:1's
+  ['Psa.32:Title', 'Psa.32:1'],
+  ['Psa.42:Title', 'Psa.42:1'],
+  ['Psa.70:Title', 'Psa.70:1'],
+  ['Psa.90:Title', 'Psa.90:1'],
+  ['Psa.92:Title', 'Psa.92:1'],
+  ['Psa.93:Title', 'Psa.93:1'],
+  ['Psa.94:Title', 'Psa.94:1'],
+  ['Psa.95:Title', 'Psa.95:1'],
+  ['Psa.96:Title', 'Psa.96:1'],
+  ['Psa.97:Title', 'Psa.97:1'],
+  ['Psa.98:Title', 'Psa.98:1'],
+  ['Psa.103:Title', 'Psa.103:1'],
+  ['Psa.104:Title', 'Psa.104:1'],
+  ['Psa.105:Title', 'Psa.105:1'],
+  ['Psa.106:Title', 'Psa.106:1'],
+  ['Psa.110:Title', 'Psa.110:1'],
+  ['Psa.111:Title', 'Psa.111:1'],
+  ['Psa.112:Title', 'Psa.112:1'],
+  ['Psa.113:Title', 'Psa.113:1'],
+  ['Psa.116:Title', 'Psa.116:1'],
+  ['Psa.117:Title', 'Psa.117:1'],
+  ['Psa.118:Title', 'Psa.118:1'],
+  ['Psa.124:Title', 'Psa.124:1'],
+  ['Psa.134:Title', 'Psa.134:1'],
+  ['Psa.135:Title', 'Psa.135:1'],
+  ['Psa.136:Title', 'Psa.136:1'],
+  ['Psa.145:Title', 'Psa.145:1'],
+  ['Psa.146:Title', 'Psa.146:1'],
+  ['Psa.147:Title', 'Psa.147:1'],
+  ['Psa.148:Title', 'Psa.148:1'],
+  ['Psa.149:Title', 'Psa.149:1'],
+  ['Psa.150:Title', 'Psa.150:1'],
+  ['Psa.151:Title', 'Psa.151:1'],
+  ['Psa.115:Title', 'Psa.114:1'],
+  // 1 Chronicles 1: Brenton's USFM range 1:18-24 ('and Arphaxad, Sala,') is the words of Swete's 1:24 (καὶ Ἀρφαξάδ, Σαλά), whose 1:18-23 have no word
+  ['1Ch.1:18-24', '1Ch.1:24'],
+  // Brenton's USFM range 1 Samuel 13:1-2 is Swete's 13:2 (Καὶ ἐκλέγεται Σαοὺλ ἑαυτῷ), whose 13:1 has no word
+  ['1Sa.13:1-2', '1Sa.13:2'],
+  // Brenton's Ezekiel 11:11 ('while I was prophesying, that Phaltias ... died') is Swete's 11:13 (καὶ ἐγένετο ἐν τῷ προφητεύειν με), whose 11:11-12 have no word
+  ['Ezk.11:11', 'Ezk.11:13'],
+  // Nehemiah 4: Brenton's USFM range 4:5-6 ('and do not cover their iniquity') is Swete's 4:6 (καὶ μὴ καλύψῃς ἐπὶ ἀνομίαν); his 4:4 ends with Swete's 4:5 (LXX2012_SPLITS)
+  ['Neh.4:5-6', 'Neh.4:6'],
+  // Brenton's book S3Y (the Prayer of Azariah and the Song of the Three) is Swete's Daniel 3:25-90, read verse by verse; the table's own S3Y rows number it one higher (its first verse is Brenton's 3:24, which eBible keeps at the end of 3:23)
+  ['S3Y.1:1-27', 'Dan.3:25-51'],
+  ['S3Y.1:28-29', 'Dan.3:52'],
+  ['S3Y.1:30', 'Dan.3:53'],
+  ['S3Y.1:31', 'Dan.3:55'],
+  ['S3Y.1:32', 'Dan.3:54'],
+  ['S3Y.1:33-34', 'Dan.3:56-57'],
+  ['S3Y.1:35', 'Dan.3:59'],
+  ['S3Y.1:36', 'Dan.3:58'],
+  ['S3Y.1:37-45', 'Dan.3:60-68'],
+  ['S3Y.1:46-47', 'Dan.3:71-72'],
+  ['S3Y.1:48-49', 'Dan.3:69-70'],
+  ['S3Y.1:50-67', 'Dan.3:73-90'],
 ].map(([lxx2012, greek]) => ({ section: 'LXX2012', type: 'OneToOne', cells: { 'Brenton (LXX2012)': lxx2012, Greek: greek } }));
 
 /**
@@ -806,6 +865,8 @@ export type Lxx2012Split = { usfm: string; greek: string } & (
 );
 
 export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
+  // Jeremiah 27:20 ends ἐπὶ τῆς γῆς, λέγει Κύριος, which Brenton's 27:21 begins with (mw-u2w5klk.349.477)
+  { usfm: 'jer 27:21', head: 'on the land, says the Lord.', greek: 'jer 27:20' },
   { usfm: 'jon 2:7', head: 'to the clefts of the mountains;', greek: 'jon 2:6' },
   { usfm: 'hos 6:3', tail: 'and shall know him:', greek: 'hos 6:3' },
   { usfm: 'hos 6:10', tail: 'in the house of Israel.', greek: 'hos 6:10' },
@@ -1069,6 +1130,46 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   // Psalm 73:6 opens with the end of Swete's 73:5 ('they cut down', ἐξέκοψαν) and holds its ὡς ἐν δρυμῷ ξύλων ἀξίναις ('with axes as in a wood of trees;').
   { usfm: 'psa 73:6', head: 'they cut down', greek: 'psa 73:5' },
   { usfm: 'psa 73:6', mid: 'with axes as in a wood of trees;', at: 'end', greek: 'psa 73:5' },
+  // mw-u2w5klk.349.477: Greek verses that shipped with no English while Brenton has its words at the verse beside, each read against Swete's verses
+  // 1 Kings 6: Brenton's 6:1 ends with his paragraph 18) and the sentences of the fourth and eleventh years (καὶ ἐπελέκησαν οἱ υἱοὶ Σαλωμών, the Greek 6:3; ἐν τῷ ἔτει τῷ τετάρτῳ, 6:4; ἐν ἑνδεκάτῳ ἐνιαυτῷ, 6:5)
+  { usfm: '1ki 6:1', tail: 'In the eleventh year, in the month Baal, this is the eighth month, the house was completed according to all its plan, and according to all its arrangement.', greek: '1ki 6:5' },
+  { usfm: '1ki 6:1', tail: 'In the fourth year he laid the foundation of the house of the Lord, in the month Ziu, even in the second month.', greek: '1ki 6:4' },
+  { usfm: '1ki 6:1', tail: 'And the men of Solomon, and the men of Chiram hewed the stones, and laid them for a foundation.', greek: '1ki 6:3' },
+  // 6:3 ends with the Greek 6:8 (καὶ ᾠκοδόμησεν τὸν οἶκον καὶ συνετέλεσεν αὐτόν), 6:20 with the Greek 6:20 (καὶ περιέσχεν αὐτὸν χρυσίῳ) and the range 6:31-33 with the Greek 6:31 (στοαὶ τετραπλῶς)
+  { usfm: '1ki 6:3', tail: 'and he built the house, and finished it.', greek: '1ki 6:8' },
+  { usfm: '1ki 6:20', tail: 'And he covered it with perfect gold, and he made an altar in front of the oracle, and covered it with gold.', greek: '1ki 6:20' },
+  { usfm: '1ki 6:31', tail: 'there were porches in a four-fold way.', greek: '1ki 6:31' },
+  // Καὶ ἀνέστη Δαυεὶδ καὶ ἀπῆλθεν (1 Samuel 20:43)
+  { usfm: '1sa 20:42', tail: 'And David arose and departed, and Jonathan went into the city.', greek: '1sa 20:43' },
+  // Καὶ ἐλάλησεν Μωυσῆς εἰς τὰ ὦτα πάσης ἐκκλησίας (Deuteronomy 31:30)
+  { usfm: 'deu 31:29', tail: 'And Moses spoke all the words of this song even to the end, in the ears of the whole assembly.', greek: 'deu 31:30' },
+  // καὶ ἐν τῇ λυχνίᾳ τέσσαρες κρατῆρες (Exodus 25:35) and καὶ ἁγιάσεις τὸ θυσιαστήριον (40:9)
+  { usfm: 'exo 25:35', tail: 'and in the candlestick four bowls fashioned like almonds.', greek: 'exo 25:35' },
+  { usfm: 'exo 40:10', tail: 'and you shall hallow the altar, and the altar shall be most holy.', greek: 'exo 40:9' },
+  // διὰ τοῦτο εἰπὸν αὐτοῖς (Ezekiel 33:25)
+  { usfm: 'ezk 33:27', head: 'Therefore say to them,', greek: 'ezk 33:25' },
+  // ἐξηράνθη ὁ χόρτος καὶ τὸ ἄνθος ἐξέπεσεν (Isaiah 40:7)
+  { usfm: 'isa 40:8', head: 'The grass withers, and the flower fades:', greek: 'isa 40:7' },
+  // ἀργύριον προσβλητὸν (Jeremiah 10:9, which Brenton has no more of: no Tharsis and no Mophaz)
+  { usfm: 'jer 10:5', mid: 'it is forged silver', at: 'start', greek: 'jer 10:9' },
+  // πῶς ἡσυχάσει; καὶ Κύριος ἐνετείλατο αὐτῇ (Jeremiah 29:7)
+  { usfm: 'jer 29:7', head: 'How shall it be quiet, whereas the Lord has given it a commission against Ascalon, and against the regions on the sea-coast, to awake against the remaining countries!', greek: 'jer 29:7' },
+  // διὰ τοῦτο ἐπ᾽ αὐτῷ ἐσπούδακα· νουθετούμενος δὲ ἐφρόντισα αὐτοῦ (Job 23:14)
+  { usfm: 'job 23:15', head: 'Therefore am I troubled at him; and when I was reproved, I thought of him.', greek: 'job 23:14' },
+  // καὶ τὴν Δεκμὼν ... πόλεις τέσσαρες (Joshua 21:37) and καὶ τὴν Ἑσβὼν ... αἱ πᾶσαι πόλεις τέσσαρες (21:39)
+  { usfm: 'jos 21:36', tail: 'and Decmon and its suburbs; and Mapha and its suburbs; four cities.', greek: 'jos 21:37' },
+  { usfm: 'jos 21:37', tail: 'and Esbon and its suburbs; and Jazer and its suburbs: the cities were four in all.', greek: 'jos 21:39' },
+  // ἀνέβη ἐμφυσῶν εἰς πρόσωπόν σου (Nahum 2:2)
+  { usfm: 'nam 2:1', tail: 'one who has been delivered from affliction has come up panting into your presence, watch the way, strengthen your loins, be very valiant in your strength.', greek: 'nam 2:2' },
+  // καὶ ἐπίστρεψον ὀνειδισμὸν αὐτῶν εἰς κεφαλὴν αὐτῶν (Nehemiah 4:5)
+  { usfm: 'neh 4:4', tail: 'and return you their reproach upon their head, and make them a scorn in a land of captivity,', greek: 'neh 4:5' },
+  // καὶ ἀπὸ Βαμὼθ εἰς Ἰανήν (Numbers 21:20) and μὴ ἐξαλειφθήτω τὸ ὄνομα τοῦ πατρὸς ἡμῶν (27:4)
+  { usfm: 'num 21:19', tail: 'and from Bamoth to Janen, which is in the plain of Moab as seen from the top of the quarried rock that looks toward the wilderness.', greek: 'num 21:20' },
+  { usfm: 'num 27:3', tail: "Let not the name of our father be blotted out of the midst of his people, because he has no son: give us an inheritance in the midst of our father's brethren.", greek: 'num 27:4' },
+  // τοῦ ποιῆσαι ἐν αὐτοῖς κρίμα ἔνγραπτον (Psalm 149:9)
+  { usfm: 'psa 149:8', tail: 'to execute on them the judgment written: this honor have all his saints.', greek: 'psa 149:9' },
+  // Daniel 3:23 ends with Brenton's own 3:24, the verse before the Prayer (ὕμνησαν τῷ κυρίῳ, the Greek 3:24)
+  { usfm: 'dan 3:23', tail: 'and walked in the midst of the flame, singing praise to God, and blessing the Lord.', greek: 'dan 3:24' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

@@ -7,12 +7,19 @@ import { carriedAsGreek, parseUsfm } from '../../scripts/data/lxx2012';
 import { LXX2012_SPLITS, TVTMS_RAW, buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
 import { usfmFileOf } from '../../scripts/data/lxx2012';
 import { lxxRawData } from '../support/lxx-real-data';
+import { SWETE, SWETE_VERSIFICATION, SWETE_WORDS, readPinned } from '../../scripts/lxx/sources';
+import { shippedBooks } from '../support/lxx-shipped-books';
 import { bookReport, formatLine, exists } from '../../scripts/lxx/english';
 import { sweteVerses, verseSetGaps, formatGap } from '../../scripts/lxx/versesets';
-import { lampasVerseNumbers, aloneNote, emptyVersesNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
+import { LXX2012_NO_GREEK, usfmCodeOf, sweteBooks, sweteEmptyVerses, lampasVerseNumbers, aloneNote, emptyVersesNote, englishByGreekVerse, noEnglishSplit, unplacedVerses, versesWithoutEnglish, withoutEnglishNote } from '../../scripts/data/lxxChapter';
 
 const fixture = (name: string): string => readFileSync(`tests/fixtures/lxx/${name}`, 'utf8');
 const gen = parseUsfm(fixture('lxx2012-gen-1.usfm'));
+const sweteOf = (rawDir: string) => {
+  const versification = readPinned(`${rawDir}/lxx`, SWETE, SWETE_VERSIFICATION);
+  const wordFile = readPinned(`${rawDir}/lxx`, SWETE, SWETE_WORDS);
+  return { words: sweteBooks(versification, wordFile), emptyVerses: sweteEmptyVerses(versification, wordFile) };
+};
 const psa = parseUsfm(fixture('lxx2012-psa-22.usfm'));
 const est = parseUsfm(fixture('lxx2012-est-1.usfm'));
 const dan = parseUsfm(fixture('lxx2012-dan-3.usfm'));
@@ -242,7 +249,7 @@ describe("LXX2012's Psalms 10, 114 and 115 stand at the Greek verses their text 
     expect(text('psa 10:7')).toMatch(/^For the Lord is righteous, and loves/);
     expect(text('psa 113:9')).toMatch(/^Not to us, O Lord, not to us/);
     expect(text('psa 113:26')).toMatch(/^But we, the living, will bless the Lord, from henceforth and for ever\.$/);
-    expect(text('psa 114:1')).toMatch(/^I am well pleased, because the Lord will listen/);
+    expect(text('psa 114:1')).toMatch(/^Alleluia\. \| I am well pleased, because the Lord will listen/);
     expect(text('psa 114:9')).toMatch(/^I shall be well-pleasing before the Lord in the land of the living\./);
     expect(text('psa 115:1')).toMatch(/^I believed, therefore I have spoken/);
     expect(text('psa 115:10')).toMatch(/^in the courts of the Lord's house/);
@@ -319,14 +326,15 @@ describe("LXX2012's Genesis 22, 31 and 37 and Psalm 149 stand at the Greek verse
     expect(inChapter(unplacedVerses(placedAt, swete), 37)).toEqual([]);
   });
 
-  it("names Psalm 149's Greek verse 9, which Brenton's 149 (eight verses) has inside his verse 8, as a verse with no English", () => {
+  it("stands the end of Brenton's Psalm 149:8 (his eight verses) at the Greek 149:9 (mw-u2w5klk.349.477)", () => {
     expect(psalmMaps.lxx2012ToGreek('psa 149:7')).toEqual({ state: 'same', refs: ['psa 149:7'] });
     expect(psalmMaps.lxx2012ToGreek('psa 149:8')).toEqual({ state: 'range', refs: ['psa 149:8', 'psa 149:9'] });
     expect(psalmMaps.lxx2012ToGreek('psa 149:9').refs).toEqual(['psa 149:9']);
     const { byGreek, placedAt } = englishByGreekVerse(psalm149, psalmMaps);
     const swete149 = refs('psa', 149, 1, 9);
-    expect(textAt(byGreek, 'psa 149:8')).toMatch(/^to bind their kings with fetters.*to execute on them the judgment written: this honor have all his saints\.$/);
-    expect(versesWithoutEnglish(byGreek, swete149)).toEqual(['psa 149:9']);
+    expect(textAt(byGreek, 'psa 149:8')).toMatch(/^to bind their kings with fetters.*manacles of iron;$/);
+    expect(textAt(byGreek, 'psa 149:9')).toBe('to execute on them the judgment written: this honor have all his saints.');
+    expect(versesWithoutEnglish(byGreek, swete149)).toEqual([]);
     expect(unplacedVerses(placedAt, swete149)).toEqual([]);
     expect(withoutEnglishNote('psa', ['psa 149:9'])).toBe('psa: Greek verses with no English (each is drawn in the English view as one row with the verse before it, whose English holds its text if Brenton has it): psa 149:9');
   });
@@ -664,15 +672,17 @@ describe("LXX2012's Joshua 20 and 21 stand at the Greek verses their text is", (
     for (const v of [38, 39, 40, 41, 42, 43]) expect(maps159.lxx2012ToGreek(`jos 21:${v}`)).toEqual({ state: 'one', refs: [`jos 21:${v + 2}`] });
   });
 
-  it('weaves the cities of refuge at the Greek 20:7-9 and the Lord giving rest at 21:44, nothing unplaced and no Greek verse with words left without English but the second of a pair', () => {
+  it('weaves the cities of refuge at the Greek 20:7-9 and the Lord giving rest at 21:44, nothing unplaced and no Greek verse with words left without English', () => {
     const { byGreek, placedAt } = woven();
     expect(text(byGreek, 'jos 20:3')).toMatch(/until he have stood before the congregation for judgment\.$/);
     expect(text(byGreek, 'jos 20:7')).toMatch(/^And Joshua separated Cades in Galilee/);
     expect(text(byGreek, 'jos 20:8')).toMatch(/^And beyond Jordan he appointed Bosor/);
     expect(text(byGreek, 'jos 20:9')).toMatch(/^These were the cities selected for the sons of Israel/);
     for (const v of [4, 5, 6]) expect(text(byGreek, `jos 20:${v}`)).toBe('');
-    expect(text(byGreek, 'jos 21:36')).toMatch(/^And beyond Jordan over against Jericho.* Mapha and its suburbs; four cities\.$/);
-    expect(text(byGreek, 'jos 21:38')).toMatch(/^And out of the tribe of Gad.* the cities were four in all\.$/);
+    expect(text(byGreek, 'jos 21:36')).toMatch(/^And beyond Jordan over against Jericho.* Jazer and its suburbs;$/);
+    expect(text(byGreek, 'jos 21:37')).toBe('and Decmon and its suburbs; and Mapha and its suburbs; four cities.');
+    expect(text(byGreek, 'jos 21:38')).toMatch(/^And out of the tribe of Gad.* Camin and its suburbs;$/);
+    expect(text(byGreek, 'jos 21:39')).toBe('and Esbon and its suburbs; and Jazer and its suburbs: the cities were four in all.');
     expect(text(byGreek, 'jos 21:40')).toMatch(/^All these cities were given to the sons of Merari/);
     expect(text(byGreek, 'jos 21:41')).toMatch(/^All the cities of the Levites in the midst of the possession.* forty-eight cities,$/);
     expect(text(byGreek, 'jos 21:42')).toMatch(/^and their suburbs round about these cities.* put them in Thamnasachar\.$/);
@@ -681,7 +691,7 @@ describe("LXX2012's Joshua 20 and 21 stand at the Greek verses their text is", (
     expect(text(byGreek, 'jos 21:45')).toMatch(/^There failed not one of the good things/);
     const swete20 = [1, 2, 3, 7, 8, 9].map((v) => `jos 20:${v}`);
     const swete21 = range(35, 45).map((v) => `jos 21:${v}`);
-    expect(versesWithoutEnglish(byGreek, [...swete20, ...swete21])).toEqual(['jos 21:37', 'jos 21:39']);
+    expect(versesWithoutEnglish(byGreek, [...swete20, ...swete21])).toEqual([]);
     expect(unplacedVerses(placedAt, new Set([...range(1, 9).map((v) => `jos 20:${v}`), ...range(1, 45).map((v) => `jos 21:${v}`)]))).toEqual([]);
   });
 });
@@ -935,4 +945,57 @@ describe('the problems of every map are kept (mw-u2w5klk.560)', () => {
     const odd = buildMaps(parseTvtms(table('OneToOne\tGen.1:1\tGen.9:Q\tGen.1:1')));
     expect(odd.problems.filter((p) => p.includes('Gen.9:Q'))).toHaveLength(1);
   });
+});
+
+// mw-u2w5klk.349.477: Brenton's words that answer no Greek verse were dropped in silence (Jeremiah 27:21 and 34:1 shipped with no English)
+describe('a Brenton verse that answers no Greek verse (mw-u2w5klk.349.477)', () => {
+  const usfm = (chapter: number, verse: number, text: string) => parseUsfm(`\\id JER\n\\c ${chapter}\n\\p\n\\v ${verse} ${text}\n`);
+
+  it('names it instead of dropping it', () => {
+    const empty: TvtmsMaps = { ...maps, lxx2012ToGreek: () => ({ state: 'none', refs: [] }) };
+    const built = englishByGreekVerse(usfm(34, 1, 'Thus said the Lord;'), empty);
+    expect(built.byGreek.size).toBe(0);
+    expect(built.dropped).toEqual(['jer 34:1']);
+  });
+
+});
+
+const realSources = lxxRawData();
+
+describe.skipIf(!realSources.run)('every Brenton verse of the shipped books (mw-u2w5klk.349.477)', () => {
+  let real: TvtmsMaps;
+  const bookOfCode = (code: string) => parseUsfm(readFileSync(usfmFileOf(`${realSources.rawDir}/lxx/eng-lxx2012`, code)!, 'utf8'));
+  const english = (code: string) => englishByGreekVerse(bookOfCode(code), real, code === 'dan' ? bookOfCode('s3y') : undefined);
+  const textAt = (code: string, ref: string): string => (english(code).byGreek.get(ref) ?? []).map((s) => s.text).join(' ');
+  beforeAll(() => {
+    real = buildMaps(parseTvtms(readFileSync(`${realSources.rawDir}/${TVTMS_RAW}`, 'utf8')));
+  });
+
+  it('stands Jeremiah 27:21 at the Greek 27:21 and 34:1 at the Greek 34:1', () => {
+    expect(textAt('jer', 'jer 27:21')).toContain('Go up against it roughly');
+    expect(textAt('jer', 'jer 34:1')).toContain('Make to yourself bonds and yokes');
+  });
+
+  it("stands a Psalm's title the table gave no Greek verse at its verse 1, and the Song of the Three at Daniel 3:25-90", () => {
+    expect(textAt('psa', 'psa 70:1')).toMatch(/^By David, a Psalm sung by the sons of Jonadab/);
+    expect(textAt('dan', 'dan 3:24')).toContain('singing praise to God');
+    expect(textAt('dan', 'dan 3:25')).toContain('Then Azarias stood up');
+    expect(textAt('dan', 'dan 3:58')).toContain('angels of the Lord');
+    expect(textAt('dan', 'dan 3:90')).toContain('that worship the Lord');
+  });
+
+  it('stands at a Greek verse or is on the list of known ones with its reason', () => {
+    const { words, emptyVerses } = sweteOf(realSources.rawDir);
+    const without: string[] = [];
+    for (const [code, list] of words) {
+      if (!shippedBooks().includes(code)) continue;
+      const usfm = usfmCodeOf(code);
+      const here = new Set([...list.map((w) => w.verse), ...(emptyVerses.get(code) ?? [])].map((v) => { const m = /\.(\d+):(\d+)$/.exec(v)!; return `${usfm} ${m[1]}:${m[2]}`; }));
+      const built = english(usfm);
+      without.push(...built.dropped, ...unplacedVerses(built.placedAt, here), ...[...built.byGreek.keys()].filter((ref) => !here.has(ref)).map((ref) => `split words to ${ref}`));
+    }
+    expect(without.filter((ref) => !(ref in LXX2012_NO_GREEK) && !ref.startsWith('split words to '))).toEqual([]);
+    expect(Object.keys(LXX2012_NO_GREEK).filter((ref) => !without.includes(ref))).toEqual([]);
+    for (const reason of Object.values(LXX2012_NO_GREEK)) expect(reason.trim()).not.toBe('');
+  }, 120_000);
 });

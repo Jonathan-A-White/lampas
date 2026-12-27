@@ -1,4 +1,4 @@
-// tests/unit/copy-septuagint-folded.test.ts — mw-u2w5klk.328: Copy of a row the English view folds (englishRows: Brenton holds Psalm 149:9 inside 149:8) names the WHOLE range:
+// tests/unit/copy-septuagint-folded.test.ts — mw-u2w5klk.328: Copy of a row the English view folds (englishRows: a verse Brenton holds inside the one before, drawn here as Psalm 149:9 inside 149:8) names the WHOLE range:
 // 'Psalm 149:8-9', its link Ps.149.8-9, not the first verse alone. The Greek is the real LXX2012 fixtures walked through TVTMS, one stand-in Greek word a verse.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -8,6 +8,7 @@ import { englishRows } from '../../src/reader/septuagint';
 import { buildMaps, parseTvtms, type TvtmsMaps } from '../../scripts/data/tvtms';
 import { parseUsfm } from '../../scripts/data/lxx2012';
 import { englishByGreekVerse } from '../../scripts/data/lxxChapter';
+import { withJoinedPair } from '../support/lxx-joined-pair';
 
 const fixture = (name: string): string => readFileSync(`tests/fixtures/lxx/${name}`, 'utf8');
 const genesis = parseUsfm(fixture('lxx2012-gen-22-31-37.usfm'));
@@ -34,8 +35,9 @@ const folded = (chapter: Chapter): Chapter => ({ ...chapter, verses: englishRows
 
 const gen22 = folded({ ...chapterOf(genesis, genesisMaps, 'gen', 22, 24), book: 'Genesis' });
 const gen37 = folded({ ...chapterOf(genesis, genesisMaps, 'gen', 37, 36), book: 'Genesis' });
-const psa149 = folded({ ...chapterOf(psalm149, psalmMaps, 'psa', 149, 9), book: 'Psalms' });
-// mw-u2w5klk.349.209 and .217: Genesis 22:16's and 37:33's words stand at their Greek verse since LXX2012_SPLITS, so 22:15-16 and 37:32-33 are no longer folded rows; Psalm 149:8-9 still is
+const psa149 = folded({ ...withJoinedPair(chapterOf(psalm149, psalmMaps, 'psa', 149, 9), 8), book: 'Psalms' });
+// mw-u2w5klk.349.209 and .217: Genesis 22:16's and 37:33's words stand at their Greek verse since LXX2012_SPLITS, so 22:15-16 and 37:32-33 are no longer folded rows. Nor is Psalm 149:8-9 since 149:9's words stand at their own verse
+// (mw-u2w5klk.349.477): it is joined by hand here, as other joined pairs still are
 
 describe('Copy of a folded Septuagint row names the whole range', () => {
   it.each([

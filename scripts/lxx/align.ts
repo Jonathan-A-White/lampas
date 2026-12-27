@@ -352,7 +352,8 @@ const articularInfinitive = (words: readonly GreekWord[], g: number): boolean =>
 export function alignVerse(verse: Verse, gloss: (lemma: string) => string): { verse: Verse; share: VerseShare } {
   const words = verse.g.length;
   const single = verse.e.length === 1 && verse.e[0].y === undefined ? verse.e[0] : undefined;
-  if (!single) return { verse, share: { tokens: 0, pairedTokens: 0, words, paired: verse.g.filter((w) => w.e !== undefined).length, sure: 0 } };
+  // a 'whole' chunk (the Song of the Three) waits for its pairing pass: its Greek words count as unpaired
+  if (!single) return { verse, share: { tokens: 0, pairedTokens: 0, words, paired: verse.e[0]?.y === 'whole' ? 0 : verse.g.filter((w) => w.e !== undefined).length, sure: 0 } };
   const tokens = tokensOf(single.t, Array.isArray(single.s) ? single.s : []);
   const n = verse.g.length;
   const m = tokens.length;
@@ -867,7 +868,7 @@ export function alignChapter(chapter: Chapter, gloss: (lemma: string) => string,
       verse.e.forEach((chunk, i) => {
         // a Greek word is counted once, at the chunk it points at (joinSupplied pairs the words that lead a verb to it as well)
         const own = chunk.g.filter((k) => verse.g[k]?.e === i);
-        if (chunk.g.length === 0) return;
+        if (chunk.g.length === 0 || chunk.y === 'whole') return;
         share.paired += own.length;
         if (round2(chunk.c ?? 0) >= SURE) share.sure += own.length;
         if (chunk.y === 'model') share.model += own.length;
