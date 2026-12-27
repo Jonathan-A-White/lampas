@@ -1,5 +1,6 @@
 // The bible-talk grind's links (mw-5r3p30.160): the app draws a link only in a study resource he switched on, so with `resources` empty a link is a link no
 // resource of his can open. The instructions are read by the mill, not by this app, so a grep proves the rule is stated, in every place that speaks of links.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { instructionsOf } from '../../scripts/grind-parts';
 import '../support/grinds-in-graph';
@@ -50,10 +51,21 @@ describe('the empty-`resources` rule leads the links section (mw-5r3p30.770)', (
 
 // mw-fi2wq9i.61: works-commentary-at-the-passage missed 1 of 3 with no link at all: its `resources` is empty, and the rule above excepted every link that needs none but `work`.
 describe('the empty-`resources` rule excepts every link kind that needs no resource (mw-fi2wq9i.61)', () => {
+  // mw-fi2wq9i.64: the kinds are read from the answer schema, so a new one is asked of the exceptions line without anyone listing it here.
+  const schema = JSON.parse(readFileSync('grinds/bible-talk.answer.schema.json', 'utf8')) as {
+    properties: { links: { items: { anyOf: { properties: { kind: { const: string } } }[] } } };
+  };
+  // The two kinds only a study resource can open: every other kind must be excepted.
+  const needResource = ['word', 'verse'];
+  const needNoResource = schema.properties.links.items.anyOf.map((link) => link.properties.kind.const).filter((kind) => !needResource.includes(kind));
   const lead = section('## Links to his study resources').split('- `kind` `word`')[0];
   const excepted = /With `resources` empty or missing, leave `links` out, except ([^:]*):/.exec(lead)?.[1] ?? '';
 
-  it.each(['setting', 'map', 'sermon', 'find-sermon', 'work', 'paradigm', 'copy', 'share'])('excepts a %s link', (kind) => {
+  it('reads the kinds from the schema: an empty or short read cannot pass', () => {
+    expect(needNoResource).toEqual(expect.arrayContaining(['setting', 'map', 'sermon', 'find-sermon', 'work', 'paradigm', 'copy', 'share']));
+  });
+
+  it.each(needNoResource)('excepts a %s link', (kind) => {
     expect(excepted).toMatch(new RegExp(`(^|[ ,])${kind}([ ,]|$)`));
   });
 
