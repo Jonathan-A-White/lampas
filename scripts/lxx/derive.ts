@@ -391,6 +391,11 @@ export const COMMON_LEMMA_NAMES: ReadonlyMap<string, string> = new Map(
     ['βαΐον', 'Βαΐον'], // Bohan, Jos.15:6
     ['κασία', 'Κασία'], // Keziah, Job's daughter
     ['μαζουρώθ', 'Μαζουρώθ'], // Mazuroth, the stars of Job 38:32 (the one lower-case μαζουρὼθ, 2Ki.23:5, stays: 'the twelve signs')
+    // story mw-u2w5klk.989, the books after the 39 among them; the lemma from the form where no lexicon is named
+    ['καρίς', 'Καρίς'], // Caria (1Ma.15:23, τὴν Καρίδα: the accusative of -ίς, -ίδος), not the shrimp
+    ['σχεδία', 'Σχεδία'], // Schedia, the town by Alexandria (Strabo 17.1.16; 3Ma.4:11), not a raft
+    ['γαζαρηνός', 'Γαζαρηνός'], // the people of Gazara (1Ma.15:28, 15:35)
+    ['πεντάπολις', 'Πεντάπολις'], // the five cities of the plain (Wis.10:6)
   ].map(([common, name]) => [common.normalize('NFC'), name.normalize('NFC')]),
 );
 
@@ -430,26 +435,31 @@ function withCommonNames<T extends DerivedWord | PendingWord>(out: T): T {
 }
 
 /**
- * Names the layers settled under a common noun that no table of lemmas may reach (story mw-u2w5klk.987, a fold of .983 and .984): Ἀμνών, a man, as ἀμνός (a lamb) N-GPM, and Ἀραί, a man's father, as ἀρά (a curse)
+ * Names under another word's lemma that no table of lemmas may reach (story mw-u2w5klk.987, a fold of .983 and .984): Ἀμνών, a man, as ἀμνός (a lamb) N-GPM, and Ἀραί, a man's father, as ἀρά (a curse)
  * N-NPF, whose letters differ from the noun's by an ending; and Ἔδναν, Raguel's wife, as ἔδνα (a bride's gifts), a lemma COMMON_LEMMA_NAMES would take out of every pending word's candidates. By the form (its grave an
- * acute): the common lemma it was settled under, the name's lemma and parsing, and `atOpening` when the form is no form of the common noun, so a capital that opens a clause is the name's too (ἀμνός has ἀμνῶν with a
- * circumflex, never Ἀμνών: 1Ch.3:14#1 opens its clause; ἀραί is the plural of ἀρά, so there only a capital mid-clause says a name). Only a settled word: a pending one's row of data/lxx/choices names it.
+ * acute): the other word's lemma it was read under, the name's lemma and parsing, and `atOpening` when the form is no form of that word, so a capital that opens a clause is the name's too (ἀμνός has ἀμνῶν with a
+ * circumflex, never Ἀμνών: 1Ch.3:14#1 opens its clause; ἀραί is the plural of ἀρά, so there only a capital mid-clause says a name). Asaph the singer, under the king Ἀσά, and Kir-heres's Ἅδας, under ᾍδης
+ * (Jer.31:31, the Hebrew's Heres: a transliteration no lexicon has, so the form is the lemma and its choices row stays unsure), are two such (story mw-u2w5klk.989). A settled word takes the name; a pending one
+ * with no reading of the name's lemma is offered it beside its own, for its row of data/lxx/choices to name.
  */
 export const NAME_FORMS: ReadonlyMap<string, { common: string; lemma: string; morph: string; atOpening: boolean }> = new Map(
-  ([['Ἀμνών', 'ἀμνός', 'Ἀμνών', 'N-NSM', true], ['Ἀραί', 'ἀρά', 'Ἀραί', 'N-GSM', false], ['Ἔδναν', 'ἔδνα', 'Ἔδνα', 'N-ASF', false]] as const).map(
+  ([['Ἀμνών', 'ἀμνός', 'Ἀμνών', 'N-NSM', true], ['Ἀραί', 'ἀρά', 'Ἀραί', 'N-GSM', false], ['Ἔδναν', 'ἔδνα', 'Ἔδνα', 'N-ASF', false], ['Ἀσάφ', 'Ἀσά', 'Ἀσάφ', 'N-ASM', false], ['Ἅδας', 'ᾍδης', 'Ἅδας', 'N-ASM', false]] as const).map(
     ([form, common, lemma, morph, atOpening]) => [form.normalize('NFC'), { common: common.normalize('NFC'), lemma: lemma.normalize('NFC'), morph, atOpening }],
   ),
 );
 const VIA_NAME_FORMS = 'a capital whose form is a name, not the common noun it looks like: the name Swete writes';
 
-/** A settled word of NAME_FORMS is the name, its reading first and the common noun's kept among its candidates. `form`: the word as Swete prints it; `mid`: its capital opens no clause. */
+/** A word of NAME_FORMS is offered the name, its reading first and the other word's kept among its candidates; a settled word is the name. `form`: the word as Swete prints it; `mid`: its capital opens no clause. */
 function withNameForms<T extends DerivedWord | PendingWord>(out: T, form: string, mid: boolean): T {
-  if (!isDerived(out) || !isCapital(form)) return out;
+  if (!isCapital(form)) return out;
   const name = NAME_FORMS.get(acuteForm(form));
-  if (!name || out.lemma.normalize('NFC') !== name.common || !(mid || name.atOpening)) return out;
-  const { lemma, morph } = name;
+  if (!name || !(mid || name.atOpening)) return out;
+  const { common, lemma, morph } = name;
+  const has = (other: string): boolean => out.candidates.some((c) => c.lemma.normalize('NFC') === other);
+  if (isDerived(out) ? out.lemma.normalize('NFC') !== common : !has(common) || has(lemma)) return out;
   const reading: WordCandidate = { lemma, morph, support: 0, share: 0, via: [VIA_NAME_FORMS], source: 'form' };
-  return { ...out, lemma, morph, candidates: [reading, ...out.candidates] };
+  const candidates = [reading, ...out.candidates];
+  return isDerived(out) ? { ...out, lemma, morph, candidates } : { ...out, candidates };
 }
 
 const VIA_CAPITAL_LEXICON = 'a capital mid-clause: a lexicon has a name spelled so, the parser reading the form in it';
@@ -569,7 +579,7 @@ export function deriveBook(
   const openingRefs = new Set(words.filter((w, i) => isCapital(w.form) && opensClause(words, i) && !isWholeClause(words, i)).map((w) => w.ref));
   const completed = completeReadings(checked.outs, (ref) => formOfRef.get(ref) ?? '', morpheus, parser, { capital: (ref) => capitalRefs.has(ref), opening: (ref) => openingRefs.has(ref), lowerCase: (form) => trained.lowerCase.has(keyOf(form)), capitalForm: (form) => trained.capital.has(keyOf(form)), parsed, known: (form) => { const counts = index.byKey.get(keyOf(form)); return counts ? analysesOf(counts) : []; } });
   // a Hebrew name Swete writes with a capital that opens no clause, under the lemma of a common noun with the same letters, is given the name's lemma once the readings are complete: complete.ts adds the name of the form beside a word with no capital candidate (story mw-u2w5klk.974)
-  // and a settled word whose form is a name's, not the common noun's it was settled as (NAME_FORMS, story mw-u2w5klk.987)
+  // and a word whose form is a name's, not the other word's it was read as (NAME_FORMS, story mw-u2w5klk.987)
   const settled = split(completed.map((w) => withNameForms(capitalRefs.has(w.ref) ? withCommonNames(w) : w, formOfRef.get(w.ref) ?? '', capitalRefs.has(w.ref))));
   // a capital word's reading that Morpheus gives and a host with no cache offers too is the rules' own (story mw-u2w5klk.934); the word as such a host derives it tells which
   const capitalWithCache = morpheus && settled.pending.some((w) => isCapital(formOfRef.get(w.ref) ?? '') && w.candidates.some((c) => c.source === 'morpheus'));

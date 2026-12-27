@@ -80,7 +80,7 @@ const BOOKS: Array<{ book: string; words: Want[] }> = [
 describe('the rule\'s table', () => {
   it('gives every common lemma a name that is the same letters with a capital', () => {
     const bare = (s: string): string => nfc(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    expect(COMMON_LEMMA_NAMES.size).toBe(15);
+    expect(COMMON_LEMMA_NAMES.size).toBe(19);
     for (const [common, name] of COMMON_LEMMA_NAMES) {
       expect(common).toBe(common.toLowerCase());
       expect(isCapital(name)).toBe(true);

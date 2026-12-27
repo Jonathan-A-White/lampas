@@ -94,3 +94,46 @@ describe.skipIf(!real.run)('a name is not shipped under the common noun its form
     expect(at('Deu.29:20#28')).toBe(nfc('ἀρά N-NPF'));
   });
 });
+
+// Story mw-u2w5klk.989 (a fold of .988): six names no row of the two tables had, each shipped (or derived, in the books not shipped yet) under another word's lemma: Kir-heres's Ἅδας (Jer.31:31#11) as ᾍδης, the Carian
+// Καρίδα (1Ma.15:23#22) as καρίς, a shrimp, Schedia (3Ma.4:11#6) as σχεδία, a raft, the Gazarenes (1Ma.15:28#18) and the Pentapolis (Wis.10:6#9) in lower case, and Asaph the singer (1Ch.16:37#10) as Ἀσά the king.
+describe.skipIf(!real.run)('the six names of mw-u2w5klk.989 ship under their own lemma', () => {
+  let rows: Map<string, { lemma: string; morph: string; confidence: number }>;
+  let listed: Map<string, string[]>;
+  beforeAll(async () => {
+    const input: DeriveInput = await loadInput(real.rawDir);
+    rows = new Map();
+    listed = new Map();
+    for (const book of ['jer', '1ma', '3ma', 'wis', '1ch', '2ch']) {
+      const result = deriveBook(input, book, undefined, undefined, undefined, readMorpheusCache(real.morpheusDir, book));
+      const joined = joinChoices(result, readChoiceDir(join('data', 'lxx', 'choices'), `${book}-`).choices);
+      for (const w of joined.rows) rows.set(w.ref, { lemma: nfc(w.lemma), morph: w.morph, confidence: w.confidence });
+      for (const w of result.pending) listed.set(w.ref, [...new Set(w.candidates.filter((c) => !c.hidden).map((c) => nfc(c.lemma)))]);
+    }
+  }, 60 * HOOK_TIMEOUT_MS);
+  const at = (ref: string): string => `${rows.get(ref)?.lemma} ${rows.get(ref)?.morph}`;
+
+  it('ships Kir-heres\'s Ἅδας under its own form, still marked not sure, and not as Hades (Jer.31:31#11)', () => {
+    expect(at('Jer.31:31#11')).toBe(nfc('Ἅδας N-ASM'));
+    expect(rows.get('Jer.31:31#11')?.confidence).toBeLessThan(0.8);
+  });
+
+  it('gives Καρίδα, Σχεδίαν, Γαζαρηνῶν and Πενταπόλεως a capital lemma, the parsing kept', () => {
+    expect(at('1Ma.15:23#22')).toBe(nfc('Καρίς N-ASF'));
+    expect(at('3Ma.4:11#6')).toBe(nfc('Σχεδία N-ASF'));
+    expect(at('1Ma.15:28#18')).toBe(nfc('Γαζαρηνός N-GPM'));
+    expect(at('1Ma.15:35#5')).toBe(nfc('Γαζαρηνός N-GPM'));
+    expect(at('Wis.10:6#9')).toBe(nfc('Πεντάπολις N-GSF'));
+  });
+
+  it('ships Ἀσὰφ the singer as Ἀσάφ, not the king Ἀσά (1Ch.16:37#10)', () => {
+    expect(at('1Ch.16:37#10')).toBe(nfc('Ἀσάφ N-ASM'));
+  });
+
+  it('leaves a raft σχεδία and Hades ᾍδης as they were (2Ch.2:16#16, Wis.14:6#12, Jer.41:5#19)', () => {
+    expect(at('2Ch.2:16#16')).toBe(nfc('σχεδία N-DPF'));
+    expect(listed.get('Wis.14:6#12')).toContain(nfc('σχεδία'));
+    expect(listed.get('Wis.14:6#12')).not.toContain(nfc('Σχεδία'));
+    expect(at('Jer.41:5#19')).toBe(nfc('ᾍδης N-GSM'));
+  });
+});
