@@ -98,7 +98,7 @@ export async function addTurn(ref: string, q: string, a: string, words: AnswerWo
   if (done?.done?.length) turn.done = done.done;
   if (done?.fromHistory) turn.fromHistory = done.fromHistory;
   return db.transaction('rw', db.talks, db.talkPictures, db.settings, async () => {
-    if (await forgottenSince(done?.askedAt)) turn.forgotten = true;
+    if (await forgottenSince(done?.askedAt, turn.fromHistory !== undefined)) turn.forgotten = true;
     const id = (await db.talks.add(turn)) as number;
     if (done?.pictures?.length) {
       await db.talkPictures.bulkAdd(done.pictures.map((p, place) => ({ turnId: id, place, bytes: bufferOf(p.bytes), mime: p.mime, name: p.name })));
@@ -220,10 +220,10 @@ export function getTalkSummary(ref: string): Promise<TalkSummaryRow | undefined>
 }
 
 /** Keeps the running summary of a conversation, replacing the one before: `covered` is how many of its oldest turns the summary holds, `historyFree` that it was written with History off, `fromHistory`
- * that an answer from History wrote it. One asked for (`askedAt`) before he deleted something is not kept (mw-fi2wq9i.52). */
+ * that an answer from History wrote it. One asked for (`askedAt`) before he deleted something is not kept (mw-fi2wq9i.52), nor, from History, before he deleted places (mw-fi2wq9i.76). */
 export async function keepTalkSummary(ref: string, summary: string, covered: number, when = Date.now(), historyFree = false, fromHistory = false, askedAt?: number): Promise<void> {
   await db.transaction('rw', db.talkSummaries, db.settings, async () => {
-    if (await forgottenSince(askedAt)) return;
+    if (await forgottenSince(askedAt, fromHistory)) return;
     await db.talkSummaries.put({ ref, summary, covered, when, ...(historyFree ? { historyFree: true as const } : {}), ...(fromHistory ? { fromHistory: true as const } : {}) });
   });
 }
@@ -251,8 +251,28 @@ export async function forgetKeptAnswers(when = Date.now()): Promise<void> {
   });
 }
 
-/** Whether he has deleted something since `askedAt`, so an answer asked for then may repeat it. */
-const forgottenSince = async (askedAt: number | undefined): Promise<boolean> => askedAt !== undefined && Number((await db.settings.get(FORGOTTEN_AT_KEY))?.value ?? 0) > askedAt;
+/** The store key of when he last deleted places from History (mw-fi2wq9i.76). */
+const HISTORY_FORGOTTEN_AT_KEY = 'historyAnswersForgottenAt';
+
+/** He deleted places from History (mw-fi2wq9i.76): an answer made from it may name them. Those turns alone are marked, and the summaries that may repeat them dropped: one that an answer from History wrote,
+ * or one, not written with History off, that covers such a turn not marked yet. Every other answer stays told. */
+export async function forgetHistoryAnswers(when = Date.now()): Promise<void> {
+  await db.transaction('rw', db.talks, db.talkSummaries, db.settings, async () => {
+    for (const row of await db.talkSummaries.toArray()) {
+      const covered = row.fromHistory || row.historyFree ? [] : (await listTurns(row.ref)).slice(0, row.covered);
+      if (row.fromHistory || covered.some((t) => t.fromHistory && !t.forgotten)) await db.talkSummaries.delete(row.ref);
+    }
+    await db.talks.filter((turn) => turn.fromHistory !== undefined).modify({ forgotten: true });
+    await db.settings.put({ key: HISTORY_FORGOTTEN_AT_KEY, value: String(when) });
+  });
+}
+
+/** Whether he has deleted something since `askedAt`, so an answer asked for then may repeat it; for an answer `fromHistory`, places from History too. One read, and not an async function: it runs
+ * inside a transaction. */
+const forgottenSince = (askedAt: number | undefined, fromHistory: boolean): PromiseLike<boolean> =>
+  db.settings
+    .bulkGet([FORGOTTEN_AT_KEY, HISTORY_FORGOTTEN_AT_KEY])
+    .then(([all, history]) => askedAt !== undefined && (Number(all?.value ?? 0) > askedAt || (fromHistory && Number(history?.value ?? 0) > askedAt)));
 
 /** A conversation as the lists show it (Share to Lampas > Choose a talk, and Conversations): its key, the first and the last thing he said in it and when the last turn came. */
 export interface Conversation {

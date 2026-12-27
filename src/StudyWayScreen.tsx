@@ -1,9 +1,12 @@
 // src/StudyWayScreen.tsx — My study way (mw-5r3p30.76, #/studyway, Settings > My study way; the page's name is PROVISIONAL, the Governor to confirm):
 // the lines the reader kept about how the tutor quizzes him. Each line can be edited or deleted; they go in every quiz request, and the tutor
-// lets them override its default method. They are added in a quiz Talk, by Keep this (src/Talk.tsx); the page only reads, edits and deletes.
+// lets them override its default method. They are added in a quiz Talk, by Keep this (src/Talk.tsx); the page only reads, edits and deletes. Words taken out here make the talks forget their
+// earlier answers, which may repeat them (mw-fi2wq9i.76).
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { deleteStudyWayLine, editStudyWayLine, listStudyWay, STUDY_WAY_LINE_MAX, STUDY_WAY_MAX } from './data/repositories';
+import { forgetKeptAnswers } from './data/repositories/talks';
+import { takesOut } from './data/takesOut';
 import { backTo } from './nav/route';
 import { usePageActions } from './PageActions';
 import { HeaderButton, ScreenHeader } from './ScreenHeader';
@@ -17,6 +20,11 @@ const SAYS = {
   missing: 'That line is gone.',
 } as const;
 
+const remove = async (line: string): Promise<void> => {
+  await deleteStudyWayLine(line);
+  await forgetKeptAnswers();
+};
+
 /** One kept line: its text with Edit and Delete, or, while it is being edited, a field with Save and Cancel. */
 function Line({ line }: { line: string }) {
   const [editing, setEditing] = useState(false);
@@ -25,6 +33,7 @@ function Line({ line }: { line: string }) {
   const save = async (): Promise<void> => {
     const result = await editStudyWayLine(line, text);
     if (result === 'saved') {
+      if (takesOut(line, text)) await forgetKeptAnswers();
       setEditing(false);
       setProblem(null);
     } else setProblem(SAYS[result]);
@@ -65,7 +74,7 @@ function Line({ line }: { line: string }) {
         <button type="button" aria-label={`Edit: ${line}`} onClick={() => setEditing(true)} className={BUTTON}>
           Edit
         </button>
-        <button type="button" aria-label={`Delete: ${line}`} onClick={() => void deleteStudyWayLine(line)} className={BUTTON}>
+        <button type="button" aria-label={`Delete: ${line}`} onClick={() => void remove(line)} className={BUTTON}>
           Delete
         </button>
       </div>

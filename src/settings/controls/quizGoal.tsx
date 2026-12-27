@@ -2,6 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useAlive } from 'pwa-kit/alive';
 import { useEffect, useId, useRef, useState } from 'react';
 import { getQuizGoal, QUIZ_GOAL_MAX } from '../../data/repositories';
+import { forgetKeptAnswers } from '../../data/repositories/talks';
+import { takesOut } from '../../data/takesOut';
 import { writeSetting } from '../registry';
 import { SettingRow } from './SettingRow';
 import { draws, type Control } from './types';
@@ -45,6 +47,13 @@ function QuizGoalField({ saved }: { saved: string }) {
     latest.current = undefined;
     writeDraft(undefined);
     if (alive()) setDraft(undefined);
+  };
+
+  /** Clear takes his words out, so the talks forget the answers that may repeat them (mw-fi2wq9i.76); a goal saved over another does not. */
+  const clear = async (): Promise<void> => {
+    await writeSetting('quizGoal', '');
+    if (takesOut(saved, '')) await forgetKeptAnswers();
+    dropDraft();
   };
 
   useEffect(() => {
@@ -97,7 +106,7 @@ function QuizGoalField({ saved }: { saved: string }) {
         <button
           type="button"
           disabled={saved === '' && text === ''}
-          onClick={() => void writeSetting('quizGoal', '').then(dropDraft)}
+          onClick={() => void clear()}
           className="min-h-12 min-w-16 rounded-lg border border-line px-4 text-base font-medium text-fg disabled:text-muted"
         >
           Clear

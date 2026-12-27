@@ -1,19 +1,20 @@
 // src/history/YourHistory.tsx — History is his (mw-fi2wq9i.12, the vault's plans/lampas-history-2026-12-23/design.md): the menu at the top of History (Download, Bring in a file, Pause, Delete a stop
 // or a day, Delete everything), the sheet that deletes a place he tapped or its day, and the two lines that say History is paused or a place is being picked. The file is src/history/file.ts's;
-// every change goes through live.ts editHistory, so the recorder never writes back what went.
+// every change goes through live.ts editHistory, so the recorder never writes back what went. A delete that takes a visit away makes the talks forget their answers from History (mw-fi2wq9i.76).
 import { useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { downloadSeam } from '../audio/clip';
 import { bookOf } from '../data/books';
 import type { HistoryPlace, HistoryStop } from '../data/db';
 import { listStops } from '../data/repositories/stops';
+import { forgetHistoryAnswers } from '../data/repositories/talks';
 import { useNoDoor } from '../tutor/door';
 import { readText } from '../ui/readText';
 import { useSheetBack } from '../ui/sheetBack';
 import { useEscapeToClose } from '../ui/sheetDrag';
 import { historyFileName, mergeStops, readHistoryFile, writeHistoryFile, type FileRead } from './file';
 import { withoutStops, withoutVisits } from './journey';
-import { editHistory } from './live';
+import { editHistory, type Edit } from './live';
 import { setHistoryPaused, useHistoryPaused } from './paused';
 import { stayed, titleOfVisits } from './threadLayout';
 import { placeName } from './useJourney';
@@ -27,6 +28,19 @@ const REFUSED: Record<Extract<FileRead, { ok: false }>['why'], string> = {
 const FAILED = 'The phone would not save that, so your history is as it was.';
 
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+const visitsIn = (stops: HistoryStop[]): number => stops.reduce((n, stop) => n + stop.visits.length, 0);
+
+/** A delete. One that takes a visit away also makes the talks forget the answers made from History, which may name the place (mw-fi2wq9i.76). */
+async function deleteFromHistory(edit: Edit): Promise<void> {
+  let took = false;
+  await editHistory((stops) => {
+    const kept = edit(stops);
+    took ||= visitsIn(kept) < visitsIn(stops);
+    return kept;
+  });
+  if (took) await forgetHistoryAnswers();
+}
 
 const ROW = 'flex min-h-14 w-full shrink-0 flex-col justify-center rounded-xl border border-line px-4 py-2 text-left active:bg-line';
 const BUTTON = 'min-h-12 min-w-12 rounded-xl border border-line px-4 font-medium text-accent active:bg-line';
@@ -120,7 +134,7 @@ function Menu({ onClose, onChoose }: { onClose: () => void; onChoose: () => void
     });
   const deleteAll = () =>
     run(async () => {
-      await editHistory(() => []);
+      await deleteFromHistory(() => []);
       setAsking(undefined);
       setSaid({ words: 'Your history is deleted.' });
     });
@@ -207,7 +221,7 @@ export function PickedSheet({ picked: { stop, at }, numbering, onClose }: { pick
   const title = titleOfVisits(stop.place, stop.visits, (place: HistoryPlace) => placeName(place, numbering));
   const time = stayed(stop.visits.reduce((ms, v) => ms + v.length, 0)).short;
   const change = (edit: (stops: HistoryStop[]) => HistoryStop[]): void => {
-    editHistory(edit).then(onClose, (error: unknown) => {
+    deleteFromHistory(edit).then(onClose, (error: unknown) => {
       console.error('History could not delete that', error);
       setFailed(true);
     });
