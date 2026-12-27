@@ -1,19 +1,26 @@
 // What he deletes in Settings > Memory or About you is not repeated by a talk (mw-fi2wq9i.52): the next request goes under a new talk name, so the mill's own session does not remember it, holds one
-// fixed sentence for each earlier answer and no summary of them. His screen keeps every turn. The same for words he takes out by an edit, or has the tutor take out (mw-fi2wq9i.65).
+// fixed sentence for each earlier answer and no summary of them. His screen keeps every turn. The same for words he takes out by an edit, or has the tutor take out (mw-fi2wq9i.65), for a line of
+// My study way or his quiz goal taken out, and, for the answers made from History alone, for places deleted from History (mw-fi2wq9i.76).
 import 'fake-indexeddb/auto';
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AboutYouScreen } from '../../src/AboutYouScreen';
 import type { Chapter } from '../../src/data/chapter';
-import { db } from '../../src/data/db';
+import { db, type HistoryStop } from '../../src/data/db';
 import { getIndex, getNote, listNotes, putNote, setIndex } from '../../src/data/repositories/memory';
 import { getProfile, keepProfileNote, learnFromTalk, saveProfile } from '../../src/data/repositories/profile';
+import { keepStops, listStops } from '../../src/data/repositories/stops';
+import { keepStudyWayLine, listStudyWay } from '../../src/data/repositories/studyWay';
 import { addTurn, getTalkSummary, keepTalkSummary, listTurns } from '../../src/data/repositories/talks';
+import { PickedSheet, YourHistory } from '../../src/history/YourHistory';
 import { MemoryScreen } from '../../src/MemoryScreen';
 import type { TalkAnswer, TalkRequest, TalkScope } from '../../src/services/talk';
 import type { AskOptions } from '../../src/services/tutor';
+import { StudyWayScreen } from '../../src/StudyWayScreen';
 import { useTalk } from '../../src/useTalk';
+import { DAY, go, made, MIN } from '../support/history-samples';
+import { QuizGoalControl, rowOf } from '../support/settings';
 
 const asked = vi.hoisted(() => vi.fn());
 vi.mock('../../src/services/talk', async (original) => ({ ...(await original<typeof import('../../src/services/talk')>()), askTalk: asked }));
@@ -30,7 +37,7 @@ beforeEach(async () => {
   localStorage.clear();
   window.location.hash = '';
   await db.open();
-  await Promise.all([db.settings.clear(), db.talks.clear(), db.talkSummaries.clear(), db.talkPictures.clear()]);
+  await Promise.all([db.settings.clear(), db.talks.clear(), db.talkSummaries.clear(), db.talkPictures.clear(), db.stops.clear()]);
 });
 afterEach(cleanup);
 afterAll(() => db.close());
@@ -354,6 +361,219 @@ describe('after the tutor takes words out because he asked', () => {
     const old = await talkedBefore();
     await says('Note that', changes([{ name: 'book:Romans', append: KEPT }]));
     expect((await getNote('book:Romans'))?.text).toBe(`${NOTE}\n${KEPT}`);
+    expect((await says('Tell me more')).talk).toBe(old);
+  });
+});
+
+const PLACE = 'Zarephath';
+const PLAIN = 'Hope waits.';
+const FROM_HISTORY = `Yesterday you read about ${PLACE}.`;
+const FORGOTTEN = 'He has deleted something kept about him since, so this earlier answer is not repeated.';
+const FROM = { changes: [], refused: [], fromHistory: { noted: [] } };
+
+/** Two places he has been, a stop each, two days apart. */
+async function beenToTwoPlaces(): Promise<HistoryStop[]> {
+  const journey = made(Date.now() - 3 * DAY, [go('gen 1', 5 * MIN)]);
+  const later = made(Date.now() - DAY, [go('psa 8', 5 * MIN)], journey);
+  await keepStops([...later.stops.values()] as HistoryStop[]);
+  return listStops();
+}
+
+/** A plain answer, then one made from History with its summary, an hour old. */
+async function talkedFromHistory(ref = REF): Promise<string> {
+  const when = Date.now() - HOUR;
+  await addTurn(ref, 'What is hope?', PLAIN, [], when);
+  await addTurn(ref, 'Where was I?', FROM_HISTORY, [], when + 1, FROM);
+  await keepTalkSummary(ref, `He asked about hope and ${PLACE}.`, 2, when + 1, false, true);
+  return `${ref}@${when}`;
+}
+
+async function deletesEverything(): Promise<void> {
+  render(<YourHistory onChoose={() => undefined} />);
+  await tap('Your history');
+  fireEvent.click(await screen.findByRole('button', { name: /^Delete everything/ }));
+  await tap('Delete everything');
+  await screen.findByText('Your history is deleted.');
+  cleanup();
+}
+
+/** He taps a place to delete, and then one of its two buttons; `at` is the time on it that he tapped. */
+async function deletesPicked(button: 'stop' | 'day', stop: HistoryStop, at = stop.visits[0].start): Promise<void> {
+  const closed = vi.fn();
+  render(<PickedSheet picked={{ stop, at }} onClose={closed} />);
+  fireEvent.click(await screen.findByRole('button', { name: new RegExp(`^Delete this ${button}`) }));
+  await waitFor(() => expect(closed).toHaveBeenCalled());
+  cleanup();
+}
+
+/** The next request after a delete from History: the plain answer is told, the one from History is not, nor its summary, and the talk has a new name. */
+async function forgetsTheHistoryAnswer(old: string): Promise<void> {
+  const next = await says('Tell me more');
+  expect(next.talk).not.toBe(old);
+  expect(next.talk).toMatch(/^rom\.8@\d+$/);
+  expect(JSON.stringify(next.request)).not.toContain(PLACE);
+  expect(next.request.history).toEqual([
+    { q: 'What is hope?', a: PLAIN },
+    { q: 'Where was I?', a: FORGOTTEN },
+  ]);
+  expect(next.request.summary).toBeUndefined();
+  expect((await says('And then?')).talk).toBe(next.talk);
+  // on his own screen nothing is hidden
+  expect((await listTurns(REF))[1].a).toBe(FROM_HISTORY);
+}
+
+describe('after he deletes places from History', () => {
+  it('Delete everything: no answer made from History is told again', async () => {
+    await beenToTwoPlaces();
+    const old = await talkedFromHistory();
+    await deletesEverything();
+    expect(await listStops()).toEqual([]);
+    await forgetsTheHistoryAnswer(old);
+  });
+
+  it('Delete this stop', async () => {
+    const [stop] = await beenToTwoPlaces();
+    const old = await talkedFromHistory();
+    await deletesPicked('stop', stop);
+    expect(await listStops()).toHaveLength(1);
+    await forgetsTheHistoryAnswer(old);
+  });
+
+  it('Delete this day', async () => {
+    const [stop] = await beenToTwoPlaces();
+    const old = await talkedFromHistory();
+    await deletesPicked('day', stop);
+    expect(await listStops()).toHaveLength(1);
+    await forgetsTheHistoryAnswer(old);
+  });
+
+  it('a summary not marked as from History that covers such an answer goes too', async () => {
+    await beenToTwoPlaces();
+    const old = await talkedFromHistory();
+    await keepTalkSummary(REF, `He asked about hope and ${PLACE}.`, 2, Date.now() - HOUR);
+    await deletesEverything();
+    await forgetsTheHistoryAnswer(old);
+  });
+
+  it('a talk with no answer from History keeps its name, its answers and its summary', async () => {
+    await beenToTwoPlaces();
+    const when = Date.now() - HOUR;
+    await addTurn(REF, 'What is hope?', PLAIN, [], when);
+    await keepTalkSummary(REF, 'He asked about hope.', 1, when);
+    await talkedFromHistory('rom.9');
+    await deletesEverything();
+    expect((await getTalkSummary(REF))?.summary).toBe('He asked about hope.');
+    expect(await getTalkSummary('rom.9')).toBeUndefined();
+    const next = await says('Tell me more');
+    expect(next.talk).toBe(`${REF}@${when}`);
+    expect(next.request.history).toEqual([{ q: 'What is hope?', a: PLAIN }]);
+  });
+
+  it('a delete that takes no visit away forgets nothing', async () => {
+    const [stop] = await beenToTwoPlaces();
+    const old = await talkedFromHistory();
+    await deletesPicked('day', stop, Date.now() - 10 * DAY);
+    expect(await listStops()).toHaveLength(2);
+    expect(await getTalkSummary(REF)).toBeDefined();
+    const next = await says('Tell me more');
+    expect(next.talk).toBe(old);
+    expect(next.request.history?.[1].a).toBe(FROM_HISTORY);
+  });
+});
+
+describe('an answer still on its way when he deletes from History', () => {
+  /** An answer that comes back after he deleted everything, a millisecond or more after he asked, with a summary of the talk. */
+  const afterDeleting = (answer: string) => async (): Promise<TalkAnswer> => {
+    const called = Date.now();
+    await waitFor(() => expect(Date.now()).toBeGreaterThan(called));
+    await deletesEverything();
+    return { answer, words: [], summary: `He was told: ${answer}` };
+  };
+  const elevenTurns = async (last: typeof FROM | undefined) => {
+    for (let i = 0; i < 10; i += 1) await addTurn(REF, `Question ${i}`, 'Yes.', [], Date.now() - HOUR + i);
+    await addTurn(REF, 'Question 10', 'Yes.', [], Date.now() - HOUR + 10, last);
+  };
+
+  it('one from History is not sent again, nor is the summary it writes kept', async () => {
+    await beenToTwoPlaces();
+    await elevenTurns(FROM);
+    await says('Where was I?', afterDeleting(FROM_HISTORY));
+    expect(await getTalkSummary(REF)).toBeUndefined();
+    const next = await says('Tell me more');
+    expect(JSON.stringify(next.request)).not.toContain(PLACE);
+    expect(next.request.history?.at(-1)).toEqual({ q: 'Where was I?', a: FORGOTTEN });
+  });
+
+  it('one not from History is sent, and its summary kept', async () => {
+    await beenToTwoPlaces();
+    await elevenTurns(undefined);
+    await says('What is hope?', afterDeleting(PLAIN));
+    expect((await getTalkSummary(REF))?.summary).toBe(`He was told: ${PLAIN}`);
+    const next = await says('Tell me more');
+    expect(next.request.history?.at(-1)).toEqual({ q: 'What is hope?', a: PLAIN });
+  });
+});
+
+describe('after he takes a line out of My study way', () => {
+  const onTheStudyWay = async () => {
+    await keepStudyWayLine(NOTE);
+    const old = await talkedBefore();
+    render(<StudyWayScreen />);
+    return old;
+  };
+
+  it('Delete', async () => {
+    const old = await onTheStudyWay();
+    await tap(`Delete: ${NOTE}`);
+    await waitFor(async () => expect(await listStudyWay()).toEqual([]));
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('Edit and Save that takes a word out', async () => {
+    const old = await onTheStudyWay();
+    await tap(`Edit: ${NOTE}`);
+    await type('Study way line', 'My brother is ill.');
+    await tap('Save');
+    await screen.findByRole('button', { name: 'Edit: My brother is ill.' });
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('Edit and Save that only adds forgets nothing', async () => {
+    const old = await onTheStudyWay();
+    await tap(`Edit: ${NOTE}`);
+    await type('Study way line', `${NOTE} Ask often.`);
+    await tap('Save');
+    await screen.findByRole('button', { name: `Edit: ${NOTE} Ask often.` });
+    cleanup();
+    expect((await says('Tell me more')).talk).toBe(old);
+  });
+});
+
+describe('after he clears his quiz goal', () => {
+  const withAGoal = async () => {
+    await db.settings.put({ key: 'quizGoal', value: NOTE });
+    const old = await talkedBefore();
+    render(<QuizGoalControl row={rowOf('quizGoal')!} />);
+    await screen.findByText(`Kept: ${NOTE}`);
+    return old;
+  };
+
+  it('Clear', async () => {
+    const old = await withAGoal();
+    await tap('Clear');
+    await screen.findByText('No goal kept');
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('a new goal saved over the old one forgets nothing', async () => {
+    const old = await withAGoal();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Quiz goal' }), { target: { value: 'to read John' } });
+    await tap('Save');
+    await screen.findByText('Kept: to read John');
+    cleanup();
     expect((await says('Tell me more')).talk).toBe(old);
   });
 });
