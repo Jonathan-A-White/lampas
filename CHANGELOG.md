@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.741
+_2026-12-27_
+- Fixed: With "Tutor may see History" switched off, the tutor no longer asks to turn it back on.
+
 ## 0.7.738
 _2026-12-26_
 - Fixed: Check for updates, the licence check and questions to the tutor no longer wait for ever when the other end goes silent.

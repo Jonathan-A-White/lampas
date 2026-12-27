@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.741",
+    "date": "2026-12-27",
+    "story": "mw-fi2wq9i.60",
+    "kind": "fixed",
+    "text": "With \"Tutor may see History\" switched off, the tutor no longer asks to turn it back on."
+  },
+  {
     "version": "0.7.738",
     "date": "2026-12-26",
     "story": "mw-f55d4hx",
