@@ -2,7 +2,7 @@
 // name ('Delta': espeak-ng el reads ὃς δ' ἂν as 'oz Delta an'), and no voice can say a consonant alone as a sound. So held or tapped, it plays its bundled
 // clip of the sound (Modern Greek: /ð/, the th of 'this'), on every phone, and the speech port is never handed δ' (mw-5r3p30.449). The sweep: every elided form
 // in the text and the lexicon is said by its clip or as the whole word, never as a bare letter.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Chapter, Verse } from '../../src/data/chapter';
@@ -14,11 +14,13 @@ import { planOf, runsOf, startReading, stopReading } from '../../src/speech/read
 import { MODERN, MODERN_LONE_CLIPS } from '../../src/speech/schemes/modern';
 import { stubAudio, type FakeAudio } from '../support/fake-audio';
 import { ENGLISH_VOICE, GREEK_VOICE, type FakeSynth, stubSpeech } from '../support/fake-speech';
-import { dataBooks } from '../support/dataBooks';
+import { dataChapters } from '../support/dataBooks';
 
 /** the marks that show a dropped vowel: the text's apostrophe, the typographic ones and the Greek koronis and psili */
 const ELISION = "'’ʼ᾽᾿";
 const DH_CLIP = '/sounds/modern/dh.mp3';
+/** every chapter of the text, shared by the three sweeps below */
+const chapters = dataChapters();
 
 let synth: FakeSynth;
 let audio: FakeAudio;
@@ -80,9 +82,8 @@ function elidedForms(): string[] {
     for (const m of text.matchAll(word)) forms.add(m[0].normalize('NFC'));
   };
   collect(readFileSync('public/data/lexicon.json', 'utf8'));
-  for (const book of dataBooks('public/data')) {
-    for (const file of readdirSync(`public/data/${book}`)) collect(readFileSync(`public/data/${book}/${file}`, 'utf8'));
-  }
+  // the chapter written out again holds every string of its file, the Greek and the apostrophes as they are
+  for (const { chapter } of chapters) collect(JSON.stringify(chapter));
   return [...forms].sort();
 }
 
@@ -142,12 +143,9 @@ describe('a verse read aloud never hands the voice a bare one-letter word (mw-5r
   /** every verse of the text that holds a word of one consonant and a mark of a dropped vowel (δ' δ᾽ τ' θ'), with its chapter */
   function verses(): { name: string; chapter: Chapter; verse: Verse }[] {
     const found: { name: string; chapter: Chapter; verse: Verse }[] = [];
-    for (const book of dataBooks('public/data')) {
-      for (const file of readdirSync(`public/data/${book}`)) {
-        const chapter = chapterOf(`public/data/${book}/${file}`);
-        for (const verse of chapter.verses) {
-          if (verse.g.some((w) => isElided(w.t) && bareLetter(w.t))) found.push({ name: `${book} ${file.replace('.json', '')}:${verse.n}`, chapter, verse });
-        }
+    for (const { book, file, chapter } of chapters) {
+      for (const verse of chapter.verses) {
+        if (verse.g.some((w) => isElided(w.t) && bareLetter(w.t))) found.push({ name: `${book} ${file.replace('.json', '')}:${verse.n}`, chapter, verse });
       }
     }
     return found;
@@ -173,7 +171,6 @@ describe('a verse read aloud never hands the voice a bare one-letter word (mw-5r
 // run only, so a woven chunk 'ὃς δ'' followed by an English chunk, or a stretch cut off by a one-vowel word (δ' ὁ), left δ' alone before a newline
 // ('Delta'). mw-5r3p30.657.
 describe('a δ\' that ends a run still never reaches the voice bare (mw-5r3p30.657)', () => {
-  const chapterOf = (file: string): Chapter => JSON.parse(readFileSync(file, 'utf8')) as Chapter;
   const wordsHanded = (text: string): string[] => text.split(/\s+/).filter(Boolean);
   const readPlan = (verse: Verse, view: 'greek' | 'english', woven: WovenVerse | null): string[] => {
     startReading({ chapter: 1, plan: planOf([verse], view, woven ? [woven] : null), from: verse.n, continuous: false });
@@ -230,11 +227,8 @@ describe('a δ\' that ends a run still never reaches the voice bare (mw-5r3p30.6
   const holdingBare = (v: Verse) => v.g.some((word) => isElided(word.t) && bareLetter(word.t));
   const chunkOfBare = (v: Verse): number => v.e.findIndex((chunk) => chunk.g.some((g) => isElided(v.g[g].t) && bareLetter(v.g[g].t)));
   const swept: { name: string; chapter: Chapter; verse: Verse }[] = [];
-  for (const book of dataBooks('public/data')) {
-    for (const file of readdirSync(`public/data/${book}`)) {
-      const chapter = chapterOf(`public/data/${book}/${file}`);
-      for (const v of chapter.verses) if (holdingBare(v)) swept.push({ name: `${book} ${file.replace('.json', '')}:${v.n}`, chapter, verse: v });
-    }
+  for (const { book, file, chapter } of chapters) {
+    for (const v of chapter.verses) if (holdingBare(v)) swept.push({ name: `${book} ${file.replace('.json', '')}:${v.n}`, chapter, verse: v });
   }
 
   it.each(swept.map((s) => [s.name, s.verse] as const))('%s: every plan kind hands the voice no bare one-letter word', (_name, v) => {

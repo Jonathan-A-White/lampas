@@ -1,10 +1,10 @@
 // The pattern ideas a word uses (mw-svw421.1, src/data/grammar/patterns.ts): read off the lemma and the RP code, pure.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Chapter, GreekWord } from '../../src/data/chapter';
 import { ideasOf, ideasOfWord } from '../../src/data/grammar/ladder';
 import { PATTERN_IDEAS, patternsOf } from '../../src/data/grammar/patterns';
-import { dataBooks, isGreekBook } from '../support/dataBooks';
+import { dataChapters, isGreekBook } from '../support/dataBooks';
 
 const bareOf = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const chapter = (book: string, n: number): Chapter => JSON.parse(readFileSync(`public/data/${book}/${n}.json`, 'utf8')) as Chapter;
@@ -183,21 +183,20 @@ describe('ideasOfWord', () => {
 });
 
 describe('a walk of every token of the 260 chapter files', () => {
+  const greek: Chapter[] = dataChapters().filter((c) => isGreekBook(c.book)).map((c) => c.chapter);
+
   it('gives no feminine adjective in a first-declension ending the third declension unless its lemma is a two-ending one', () => {
     const wrong = new Map<string, number>();
-    for (const book of dataBooks('public/data').filter((d) => isGreekBook(d))) {
-      for (const file of readdirSync(`public/data/${book}`)) {
-        const c = JSON.parse(readFileSync(`public/data/${book}/${file}`, 'utf8')) as Chapter;
-        for (const w of c.verses.flatMap((v) => v.g)) {
-          // a feminine form ending in -α, -η, -ᾶς or -ης (accents and case aside) of a three-ending adjective or a feminine-lemma adjective or noun
-          if (!/^[NA]-[NGDAV][SP]F/.test(w.p) || !/(α|η|ας|ης)$/.test(bareOf(w.t))) continue;
-          if (!patternsOf(w).includes('declension-3')) continue;
-          const lemma = bareOf(w.l.split(',')[0]);
-          const comparative = /-C$/.test(w.p);
-          // genuinely third: any noun whose lemma is not a first-declension one (σάρξ, χείρ, ἐλπίς, μήτηρ, -της), the two-ending adjectives and the comparatives
-          const genuine = w.p.startsWith('N-') ? !/(η|α|αι)$/.test(lemma) : comparative || /(ης|ων|ες|ον)$/.test(lemma);
-          if (!genuine) wrong.set(`${w.l} ${w.p} ${w.t}`, (wrong.get(`${w.l} ${w.p} ${w.t}`) ?? 0) + 1);
-        }
+    for (const c of greek) {
+      for (const w of c.verses.flatMap((v) => v.g)) {
+        // a feminine form ending in -α, -η, -ᾶς or -ης (accents and case aside) of a three-ending adjective or a feminine-lemma adjective or noun
+        if (!/^[NA]-[NGDAV][SP]F/.test(w.p) || !/(α|η|ας|ης)$/.test(bareOf(w.t))) continue;
+        if (!patternsOf(w).includes('declension-3')) continue;
+        const lemma = bareOf(w.l.split(',')[0]);
+        const comparative = /-C$/.test(w.p);
+        // genuinely third: any noun whose lemma is not a first-declension one (σάρξ, χείρ, ἐλπίς, μήτηρ, -της), the two-ending adjectives and the comparatives
+        const genuine = w.p.startsWith('N-') ? !/(η|α|αι)$/.test(lemma) : comparative || /(ης|ων|ες|ον)$/.test(lemma);
+        if (!genuine) wrong.set(`${w.l} ${w.p} ${w.t}`, (wrong.get(`${w.l} ${w.p} ${w.t}`) ?? 0) + 1);
       }
     }
     expect([...wrong.keys()]).toEqual([]);
@@ -206,14 +205,11 @@ describe('a walk of every token of the 260 chapter files', () => {
   it('names only ideas the ladder has, and throws nothing', () => {
     const seen = new Map<string, number>();
     let files = 0;
-    for (const book of dataBooks('public/data').filter((d) => isGreekBook(d))) {
-      for (const file of readdirSync(`public/data/${book}`)) {
-        files += 1;
-        const c = JSON.parse(readFileSync(`public/data/${book}/${file}`, 'utf8')) as Chapter;
-        for (const w of c.verses.flatMap((v) => v.g)) {
-          for (const id of patternsOf(w)) seen.set(id, (seen.get(id) ?? 0) + 1);
-          ideasOfWord(w);
-        }
+    for (const c of greek) {
+      files += 1;
+      for (const w of c.verses.flatMap((v) => v.g)) {
+        for (const id of patternsOf(w)) seen.set(id, (seen.get(id) ?? 0) + 1);
+        ideasOfWord(w);
       }
     }
     expect(files).toBe(260);

@@ -3,7 +3,7 @@
 // reading in the Greek view, its English in the English view, and in the weave the language the unit's words take by the weave rule.
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Chapter, GreekWord, Verse, VariantUnit, VariantCode } from '../../src/data/chapter';
 import { weaveVerse, withWordRule, wovenInOrder, type WeaveLemmas } from '../../src/data/weave';
@@ -14,9 +14,12 @@ import { chosenUnits } from '../../src/reader/chosenReading';
 import { NA } from '../../src/reader/readingSets';
 import { braceReadings, braceText, plainEnglish, readerVariants, shownUnits, type VariantFilter } from '../../src/reader/variants';
 import type { ReaderView } from '../../src/data/repositories';
-import { dataBooks } from '../support/dataBooks';
+import { dataChapters } from '../support/dataBooks';
 
 afterEach(cleanup);
+
+/** Every committed chapter, shared by the three sweeps below. */
+const chapters: Chapter[] = dataChapters().map((c) => c.chapter);
 
 const word = (t: string, l: string, e?: number): GreekWord => ({ t, tr: '', s: 'G1', l, p: 'X', ...(e === undefined ? {} : { e }) });
 
@@ -208,13 +211,6 @@ describe('an omission unit whose words the English gives no chunk of their own (
 });
 
 describe('every omission unit of the committed chapters has a word to dot (mw-9ji6ek0.30)', () => {
-  const chapters: Chapter[] = dataBooks('public/data')
-    .flatMap((d) =>
-      readdirSync(`public/data/${d}`)
-        .filter((f) => /^\d+\.json$/.test(f))
-        .map((f) => JSON.parse(readFileSync(`public/data/${d}/${f}`, 'utf8')) as Chapter),
-    );
-
   it('maps each unit that a reading leaves out to a marked word in the Greek view and a marked chunk in the English one, but for the ones at the start of a verse', () => {
     const noGreek: string[] = [];
     const noChunk: string[] = [];
@@ -276,13 +272,6 @@ describe('a unit whose reading changes the words and whose words the English giv
 });
 
 describe('every non-omission variant unit of the committed chapters has a word and a chunk to dot (mw-9ji6ek0.35)', () => {
-  const chapters: Chapter[] = dataBooks('public/data')
-    .flatMap((d) =>
-      readdirSync(`public/data/${d}`)
-        .filter((f) => /^\d+\.json$/.test(f))
-        .map((f) => JSON.parse(readFileSync(`public/data/${d}/${f}`, 'utf8')) as Chapter),
-    );
-
   it('maps each unit to a marked word in the Greek view and a marked chunk in the English one, but for the ones before a verse’s first English chunk', () => {
     const noGreek: string[] = [];
     const noChunk: string[] = [];
@@ -404,12 +393,6 @@ describe('the English filter compares the verse, not the unit’s own snippet (m
 });
 
 describe('the committed chapters', () => {
-  const chapters: Chapter[] = dataBooks('public/data')
-    .flatMap((d) =>
-      readdirSync(`public/data/${d}`)
-        .filter((f) => /^\d+\.json$/.test(f))
-        .map((f) => JSON.parse(readFileSync(`public/data/${d}/${f}`, 'utf8')) as Chapter),
-    );
   const units: VariantUnit[] = chapters.flatMap((c) => c.variants ?? []);
 
   it("the Reader's English filter agrees with the build's changesEnglish on every unit", () => {
