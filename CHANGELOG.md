@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.750
+_2026-12-27_
+- Fixed: After you delete places from your History, take out a line of My study way or clear your quiz goal, the tutor no longer repeats earlier answers that held them.
+
 ## 0.7.747
 _2026-12-27_
 - Fixed: Verses of the Greek Old Testament that showed no English, including several Psalm titles, now show Brenton's words.
