@@ -93,12 +93,13 @@ export function isTimingsIndex(value: unknown): value is TimingsIndex {
 export const timingsIndexUrl = (): string => `/data/audio/${TIMINGS_EDITION}/index.json`;
 export const bookTimingsUrl = (book: string): string => `/data/audio/${TIMINGS_EDITION}/${book}.json`;
 
-/** What a file is, or null: asked for once and read as JSON; a refusal, a body that is not JSON (an index.html answering for a missing file), a thrown fetch, one given up on (within.ts) and a body cut off all give null. `retry` is true for all but the first two. */
+/** What a file is, or null: asked for once and read as JSON; a refusal, a body that is not JSON (an index.html answering for a missing file), a thrown fetch, one given up on (within.ts) and a body cut off all give null.
+ * `retry` is true for all but the body that is not JSON and a refusal under 500 (a 404): a server's 5xx says only 'not now'. */
 async function readJson(url: string): Promise<{ value: unknown; retry: boolean }> {
   try {
     return await within(async (signal) => {
       const response = await fetch(url, { signal });
-      if (!response.ok) return { value: null, retry: false };
+      if (!response.ok) return { value: null, retry: response.status >= 500 };
       try {
         return { value: (await response.json()) as unknown, retry: false };
       } catch (err) {
@@ -111,11 +112,11 @@ async function readJson(url: string): Promise<{ value: unknown; retry: boolean }
   }
 }
 
-// Each file is fetched once a session and remembered. The one answer not remembered is a fetch that threw, was given up on or was cut off (the phone's network failed just then): the next call asks again.
+// Each file is fetched once a session and remembered. The one answer not remembered is a failure that passes (a fetch that threw, was given up on or was cut off, or a server's 5xx): the next call asks again.
 let indexRequest: Promise<TimingsIndex | null> | undefined;
 const bookRequests = new Map<string, Promise<BookTimings | null>>();
 const loaded = new Map<string, BookTimings>();
-/** The books whose file was answered for good (loaded, or not listed, missing or refused): what chapterTimingsNow says of them will not change this session. */
+/** The books whose file was answered for good (loaded, or not listed, missing or refused with less than a 500): what chapterTimingsNow says of them will not change this session. */
 const settled = new Set<string>();
 let loadedIndex: TimingsIndex | null = null;
 
@@ -144,7 +145,7 @@ export function loadTimingsIndex(): Promise<TimingsIndex | null> {
   return request;
 }
 
-/** One try at a book's file: its timings or null, and whether the null is worth asking for again (the index or the file was lost to a thrown fetch). */
+/** One try at a book's file: its timings or null, and whether the null is worth asking for again (the index or the file was lost to a failure that passes). */
 async function fetchBook(book: string): Promise<{ value: BookTimings | null; again: boolean }> {
   const index = await loadTimingsIndex();
   if (!index) return { value: null, again: true }; // the index is remembered, a lost one asks again by itself: this book asks the index again too

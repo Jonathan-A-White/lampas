@@ -2,7 +2,7 @@
 // nothing of the give-up is kept, and the next call asks the network again.
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetTimings, loadTimingsIndex } from '../../src/data/audioTimings';
+import { bookTimingsPending, forgetTimings, loadBookTimings, loadTimingsIndex } from '../../src/data/audioTimings';
 import { chapterWait } from '../../src/data/chapterWait';
 import { forgetFrequency, loadFrequency } from '../../src/data/frequency';
 import { forgetLexicon, loadLexicon } from '../../src/data/lexicon';
@@ -107,6 +107,45 @@ describe('what a give-up does not change', () => {
     await expect(loadTimingsIndex()).resolves.toBeNull();
     await expect(loadTimingsIndex()).resolves.toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+// mw-mr4xgrw.217: a server's 5xx says 'not now', so it is asked for again; a 404 is final.
+describe('a timings file the server refuses', () => {
+  const BOOK = { v: 1, edition: 'msb-david', book: 'jhn', chapters: { '1': { audio: 'https://example.org/jhn1.mp3', duration: 10, verses: [[1, 0, 10]] } } };
+  const refused = (status: number): Response => new Response('', { status });
+
+  it.each([500, 503])('the index answering %i and then 200 is asked for again and read', async (status) => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(refused(status)).mockImplementation(async () => json(JSON.stringify(TIMINGS)));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(loadTimingsIndex()).resolves.toBeNull();
+    await expect(loadTimingsIndex()).resolves.toEqual(TIMINGS);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("a book's file answering 503 and then 200 is asked for again and read", async () => {
+    let bookAsks = 0;
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      if (String(input).endsWith('/index.json')) return json(JSON.stringify(TIMINGS));
+      return ++bookAsks === 1 ? refused(503) : json(JSON.stringify(BOOK));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(loadBookTimings('jhn')).resolves.toBeNull();
+    expect(bookTimingsPending('jhn')).toBe(true);
+    await expect(loadBookTimings('jhn')).resolves.toEqual(BOOK);
+    expect(bookAsks).toBe(2);
+  });
+
+  it('a file answering 404 is asked for once, where one answering 503 is asked for again', async () => {
+    const asks = async (status: number): Promise<number> => {
+      forgetTimings();
+      const fetchMock = vi.fn(async () => refused(status));
+      vi.stubGlobal('fetch', fetchMock);
+      await loadTimingsIndex();
+      await loadTimingsIndex();
+      return fetchMock.mock.calls.length;
+    };
+    expect({ 404: await asks(404), 503: await asks(503) }).toEqual({ 404: 1, 503: 2 });
   });
 });
 
