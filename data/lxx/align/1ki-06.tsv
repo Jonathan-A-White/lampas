@@ -208,14 +208,7 @@ ref	run	text	g	mark	confidence
 1ki.6:34	10	that was in	23,24		0.80
 1ki.6:34	11	of	-		0.80
 1ki.6:1	ok	children	10		0.80
-1ki.6:1	ok	reign	22		0.80
-1ki.6:1	ok	Israel,	27		0.80
-1ki.6:1	ok	king	24		0.80
-1ki.6:1	ok	to	26		0.80
 1ki.6:6	ok	in	22		0.80
-1ki.6:7	ok	according	3		0.80
-1ki.6:7	ok	in	8		0.80
-1ki.6:7	ok	he	11		0.80
 1ki.6:9	ok	inclining	5		0.80
 1ki.6:9	ok	inward.	6		0.80
 1ki.6:10	ok	ark.	13		0.80
@@ -237,7 +230,6 @@ ref	run	text	g	mark	confidence
 1ki.6:17	ok	oracle	23		0.80
 1ki.6:17	ok	most	26		0.80
 1ki.6:18	ok	oracle	9		0.80
-1ki.6:19	ok	height	11		0.80
 1ki.6:22	ok	oracle	4		0.80
 1ki.6:26	ok	each	37		0.80
 1ki.6:26	ok	other.	38		0.80
