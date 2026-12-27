@@ -8,6 +8,7 @@ import {
   HANDLE_ROW,
   KEY_STEP,
   ROW_DOCK_MIN,
+  ROW_PADDING,
   ROW_PASSAGE_MIN,
   TEXT_LINE,
   boundsOf,
@@ -47,6 +48,13 @@ describe('the bounds', () => {
     expect(boundsOf({ box: 844, axis: 'row' })).toEqual({ min: ROW_DOCK_MIN, max: 844 - ROW_PASSAGE_MIN });
     expect(boundsOf({ box: 844, axis: 'row', body: 200, foot: 48 })).toEqual(boundsOf({ box: 844, axis: 'row' }));
     expect(boundsOf({ box: 300, axis: 'row' }).max).toBe(ROW_DOCK_MIN);
+  });
+
+  it('side by side hold the line of the row\'s buttons, which grows with the text, but never take the passage under its least for it (mw-fi2wq9i.68)', () => {
+    expect(boundsOf({ box: 844, axis: 'row', across: 332, buttons: 200 }).min).toBe(332);
+    expect(boundsOf({ box: 844, axis: 'row', across: 332, buttons: 330 }).min).toBe(330 + ROW_PADDING);
+    expect(boundsOf({ box: 600, axis: 'row', across: 272, buttons: 330 }).min).toBe(600 - ROW_PASSAGE_MIN);
+    expect(boundsOf({ box: 500, axis: 'row', across: 272, buttons: 330 }).min).toBe(272);
   });
 
   it('side by side keep a fraction across boxes, a drag past the smallest width by the close distance closes, and a drag short of it rests at the smallest', () => {

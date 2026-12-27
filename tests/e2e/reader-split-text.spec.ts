@@ -577,3 +577,30 @@ for (const kind of KINDS) {
     await shot(page, `reader-split-row-${kind.kind.split(' ')[1]}-160`);
   });
 }
+
+// Sideways at the largest text the row's words are wider than the least widths, which are px (mw-fi2wq9i.68): the name stands on a line of its own and the dock's least width holds the buttons' line.
+const SIDEWAYS_KINDS = [...KINDS, { kind: 'History', settings: { splitHistory: 'thread' }, title: 'History', button: 'Shelf' }];
+
+for (const [width, height] of [
+  [844, 390],
+  [667, 375],
+]) {
+  for (const kind of SIDEWAYS_KINDS) {
+    test(`sideways at ${width}x${height} and 160% text the narrowest row of ${kind.kind} keeps a fingertip's name and Close inside`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await dockKind(page, kind, { textSize: '160' });
+      await expect(dock(page)).toHaveAttribute('data-axis', 'row');
+      const pill = page.getByRole('separator', { name: 'Split size' });
+      await pill.press('Home');
+      await expect.poll(async () => Math.round((await dock(page).boundingBox())!.width) - Number(await pill.getAttribute('aria-valuemin'))).toBe(0);
+      const row = await handleRow(page);
+      expect(row.faults, JSON.stringify(row)).toEqual([]);
+      expect(row.name.width, JSON.stringify(row)).toBeGreaterThanOrEqual(44);
+      const handle = page.locator('[data-dock-handle]');
+      const [at, close] = [(await handle.boundingBox())!, (await handle.getByRole('button', { name: 'Close', exact: true }).boundingBox())!];
+      expect(close.x + close.width).toBeLessThanOrEqual(at.x + at.width + 0.5);
+      expect((await page.locator('[data-reader]').boundingBox())!.width).toBeGreaterThanOrEqual(ROW_PASSAGE_MIN - 0.5);
+      await shot(page, `reader-split-row-${kind.kind.split(' ').pop()}-${width}-160`);
+    });
+  }
+}

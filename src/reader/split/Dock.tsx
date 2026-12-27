@@ -2,7 +2,8 @@
 // 44 px, the sheets' own: the dock's name at the left (it takes the room the pill and Close leave, so "No map for Genesis 15" reads whole), the pill (the divider, a separator he can focus and move with the arrow keys, Home and End), Close at the right. The whole
 // row is the drag surface, so a finger or a mouse drags the dock to any height and it rests where he lets go (useSplit.ts); pulled down past the smallest size by 80 px the name says
 // 'Let go to close' and the body fades. The body is a slot: a map (mw-5r3p30.1129.2) or a second text (mw-5r3p30.1130) goes in it, and scrolls in its own box, so a scroll in it never moves the divider.
-// Upright the name is never cut: it wraps, and the buttons go to a line below it when they would leave it under 5rem (mw-fi2wq9i.40); side by side it is cut short and the dock's least width keeps it 44 px.
+// Upright the name is never cut: it wraps, and the buttons go to a line below it when they would leave it under 5rem (mw-fi2wq9i.40); side by side it is cut short, the buttons go below it when they would leave it under 44 px, and the
+// dock's least width holds their line (mw-fi2wq9i.68).
 // The name of every kind the dock holds (a text, the timeline, a map, and the muted 'No map for…' row) is a button that opens the chooser (`onTitle`, with a small arrow after it; mw-fnvjof.17.415, .519); a text's row has the Link (`link`) before Close, a map's has none. A drag may start on the name: the name only answers a tap.
 // History (mw-fi2wq9i.10) has Shelf where a text has Link, pressed while the dock shows the Shelf.
 // The timeline (mw-fnvjof.17.317.2) has the name as a text has, and Whole Bible where a text has Link: the same pressed button with its own words (`link.label`).
@@ -42,7 +43,7 @@ export function Dock({ split, footRef, handleRef, floor, bodyRef, title, onTitle
   const column = axis === 'column';
   // pulled to a width too narrow for the pill and Close beside the words, the row gives them up and says only what letting go does
   const bare = closing && !column;
-  const nameRoom = column ? `grow ${link ? 'basis-[5rem]' : 'basis-[11rem]'}` : 'flex-1';
+  const nameRoom = column ? `grow ${link ? 'basis-[5rem]' : 'basis-[11rem]'}` : 'grow basis-11';
   const nameWords = column ? 'min-w-0 break-words leading-tight' : 'min-w-0 truncate';
   return (
     <aside
@@ -54,8 +55,9 @@ export function Dock({ split, footRef, handleRef, floor, bodyRef, title, onTitle
       style={size === null ? { flex: '0 0 50%' } : { flex: `0 0 ${size}px` }}
       className={`flex min-h-0 min-w-0 flex-col overflow-hidden border-line bg-surface ${column ? 'border-t' : 'border-l'}`}
     >
-      {/* side by side the name is cut short and the dock has a least width that keeps it a button (splitSize.ts). Upright it is never cut: it wraps in its place, and when the buttons would
-          leave it less than 5rem (text at 160%, spacing being px and the 5rem not) they stand on a line below it, the row growing to hold both (mw-fi2wq9i.40) */}
+      {/* upright the name is never cut: it wraps in its place, and when the buttons would leave it less than 5rem (text at 160%, spacing being px and the 5rem not) they stand on a line below it,
+          the row growing to hold both (mw-fi2wq9i.40). Side by side it is cut short and keeps 44 px: the same wrap when the buttons would leave it less, and the dock's least width holds their line
+          (splitSize.ts `boundsOf`, mw-fi2wq9i.68) */}
       <div
         ref={handleRef}
         data-dock-handle
@@ -64,7 +66,7 @@ export function Dock({ split, footRef, handleRef, floor, bodyRef, title, onTitle
         onPointerMove={split.handle.onPointerMove}
         onPointerUp={split.handle.onPointerUp}
         onPointerCancel={split.handle.onPointerCancel}
-        className={`flex shrink-0 touch-none select-none ${column ? 'flex-wrap' : ''} items-center gap-x-2 px-3 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+        className={`flex shrink-0 touch-none select-none flex-wrap items-center gap-x-2 px-3 ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
         {onTitle && !closing ? (
           <button type="button" data-drag-through onClick={onTitle} aria-haspopup="dialog" className={`flex min-h-11 min-w-0 items-center gap-1 rounded-xl text-start text-base font-medium ${nameRoom} ${faint ? 'text-muted' : 'text-fg'} active:bg-line`}>
@@ -80,7 +82,7 @@ export function Dock({ split, footRef, handleRef, floor, bodyRef, title, onTitle
             {closing ? 'Let go to close' : title}
           </span>
         )}
-        <div className={`${bare ? 'hidden' : 'flex'} ms-auto shrink-0 items-center gap-2`}>
+        <div data-dock-buttons className={`${bare ? 'hidden' : 'flex'} ms-auto shrink-0 items-center gap-2`}>
           <div
             role="separator"
             tabIndex={0}
