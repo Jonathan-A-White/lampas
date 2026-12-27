@@ -59,8 +59,9 @@ export function useSplit({ body, across }: { body?: number; across?: number } = 
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
   const [foot, setFootPx] = useState(0);
   const [row, setRowPx] = useState(HANDLE_ROW);
-  // the drag: where the finger came down (its place along the axis, the size then and the handle row's height), and the size it asks for now
-  const [grip, setGrip] = useState<{ at: number; size: number; row: number } | null>(null);
+  const [buttons, setButtonsPx] = useState(0);
+  // the drag: where the finger came down (its place along the axis, the size then, the handle row's height and its buttons' width), and the size it asks for now
+  const [grip, setGrip] = useState<{ at: number; size: number; row: number; buttons: number } | null>(null);
   const [live, setLive] = useState<number | null>(null);
   // the box and the foot are elements held in state, so the effects below watch whichever the Reader has drawn now
   const [boxEl, setBox] = useState<HTMLElement | null>(null);
@@ -88,18 +89,24 @@ export function useSplit({ body, across }: { body?: number; across?: number } = 
   }, [footEl]);
   useLayoutEffect(() => {
     if (!handleEl) return;
+    // the row's buttons are watched too: their words grow with the text and change with what the dock holds, while the row may stay as it was
+    const group = handleEl.querySelector<HTMLElement>('[data-dock-buttons]');
     // a box with no layout measures 0: the row is never less than its 44 px
-    const measure = () => setRowPx(Math.max(HANDLE_ROW, handleEl.offsetHeight));
+    const measure = () => {
+      setRowPx(Math.max(HANDLE_ROW, handleEl.offsetHeight));
+      if (group) setButtonsPx(Math.ceil(group.getBoundingClientRect().width));
+    };
     measure();
     if (typeof ResizeObserver === 'undefined') return;
     const watch = new ResizeObserver(measure);
     watch.observe(handleEl);
+    if (group) watch.observe(group);
     return () => watch.disconnect();
   }, [handleEl]);
 
   const box = dims ? (axis === 'column' ? dims.height : dims.width) : 0;
-  const bounds = boundsOf({ box, body, foot: axis === 'column' ? foot : 0, row: grip?.row ?? row, axis, across });
-  // (the row is held for a drag: 'Let go to close' may be drawn lower than the name, and the smallest size would move under the finger)
+  const bounds = boundsOf({ box, body, foot: axis === 'column' ? foot : 0, row: grip?.row ?? row, axis, across, buttons: grip?.buttons ?? buttons });
+  // (the row and its buttons are held for a drag: 'Let go to close' may be drawn lower than the name, and side by side the buttons give way to it, so the smallest size would move under the finger)
   const resting = box > 0 ? sizeOf(fraction, box, bounds) : null;
   const size = live !== null ? clampSize(live, { min: bounds.min - CLOSE_DISTANCE, max: bounds.max }) : resting;
   const closing = live !== null && bounds.min - live >= CLOSE_DISTANCE;
@@ -129,7 +136,7 @@ export function useSplit({ body, across }: { body?: number; across?: number } = 
     onPointerDown: (e) => {
       // a button of the row answers a tap; the name of a text (data-drag-through) is also a place to start a drag
       if (resting === null || (e.target as HTMLElement).closest('button:not([data-drag-through])') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      setGrip({ at: along(e), size: resting, row });
+      setGrip({ at: along(e), size: resting, row, buttons });
     },
     onPointerMove: (e) => {
       if (!grip) return;
