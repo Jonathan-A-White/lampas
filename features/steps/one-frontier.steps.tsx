@@ -207,7 +207,9 @@ describeFeature(feature, ({ Scenario }) => {
     Given(GIVEN_LEARNING, learning);
     And(GIVEN_SHEET, opensSheetFromGoal);
     When('he taps Mark known without a drill on the idea sheet', async () => {
-      await user.click(within(ideaSheet()).getByRole('button', { name: 'Mark known without a drill' }));
+      const markKnown = within(ideaSheet()).getByRole('button', { name: 'Mark known without a drill' });
+      await waitFor(() => expect(markKnown).toBeEnabled()); // it waits for the levels (mw-fi2wq9i.62)
+      await user.click(markKnown);
     });
     Then('{string} is the only idea at the frontier', onlyFrontier);
     And('after he closes the idea sheet the Goal screen says {string} in one place', async (_, text: string) => {
@@ -220,7 +222,9 @@ describeFeature(feature, ({ Scenario }) => {
     Given(GIVEN_LEARNING, learning);
     And(GIVEN_SHEET, opensSheetFromGoal);
     When('he taps Mark known without a drill on the idea sheet', async () => {
-      await user.click(within(ideaSheet()).getByRole('button', { name: 'Mark known without a drill' }));
+      const markKnown = within(ideaSheet()).getByRole('button', { name: 'Mark known without a drill' });
+      await waitFor(() => expect(markKnown).toBeEnabled()); // it waits for the levels (mw-fi2wq9i.62)
+      await user.click(markKnown);
     });
     Then('exactly one idea is at the frontier and it is not {string}', async (_, id: string) => {
       await waitFor(async () => {

@@ -287,7 +287,9 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     Given(GIVEN_GOAL, opensWithGoal);
     And(GIVEN_OPEN, opensTheIdea);
     When('he taps Mark known without a drill on the idea sheet', async () => {
-      await user.click(getButton('Mark known without a drill', ideaSheet()));
+      const markKnown = getButton('Mark known without a drill', ideaSheet());
+      await waitFor(() => expect(markKnown).toBeEnabled()); // it waits for the levels (mw-fi2wq9i.62)
+      await user.click(markKnown);
     });
     Then('the idea {string} is solid, set by the sheet, and its review is due in 30 days at the 30-day step', async (_, id: string) => {
       await waitFor(async () => expect(await db.grammarLevels.get(id)).toBeDefined());

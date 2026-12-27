@@ -112,7 +112,9 @@ describeFeature(feature, ({ Scenario }) => {
     When('he opens {string} and marks it known without a drill', async (_, title: string) => {
       await user.click(within(await hebrewRow(title)).getByRole('button'));
       const dialog = await sheet();
-      await user.click(await within(dialog).findByRole('button', { name: 'Mark known without a drill' }));
+      const markKnown = await within(dialog).findByRole('button', { name: 'Mark known without a drill' });
+      await waitFor(() => expect(markKnown).toBeEnabled()); // it waits for the levels (mw-fi2wq9i.62)
+      await user.click(markKnown);
     });
     Then('the Goal lists {string} as Solid', async (_, title: string) => {
       await waitFor(async () => expect(await hebrewRow(title)).toHaveAttribute('data-level', 'solid'));
