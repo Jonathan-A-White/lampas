@@ -851,7 +851,7 @@ export const LXX2012_ROWS: readonly TvtmsRow[] = [
  * words stand at. A `head` is the first words of the verse, which end the Greek verse `greek` before the one the map puts the verse at: they stand at the end of that verse's English, after its own. A `tail` is the last
  * words of the verse, which begin the Greek verse `greek` after the one the map puts the verse at: they stand at the start of that verse's English, before its own. A `mid` is words from the MIDDLE of the verse
  * (the one place they occur in it) that render another Greek verse; `at` says where they stand there: the 'end' of the Greek verse's English when it is before the verse's own, its 'start' when after. A verse may have a head and a tail
- * (or several rows). englishByGreekVerse throws when the verse does not begin (a head) or end (a tail) with the words, or hold them once (a mid), as the USFM has them.
+ * (or several rows). A Psalm's title is a verse here too, `psa 50:T` (mw-u2w5klk.349.430). englishByGreekVerse throws when the verse does not begin (a head) or end (a tail) with the words, or hold them once (a mid), as the USFM has them.
  * This is the ONE verse-boundary table (mw-u2w5klk.349.208): the aligner (through englishByGreekVerse) and the sidecar check both read it, so a Brenton verse edge that holds the neighbouring Greek verse's English is a row here, not a leftover.
  * mw-u2w5klk.349.157 and .200, read against Swete's verses:
  * - Jonah 2:7: Brenton's 2:6 ends 'my head went down' and his 2:7 begins 'to the clefts of the mountains;', but Swete's 2:6 ends ἔδυ ἡ κεφαλή μου εἰς σχισμὰς ὀρέων, so the words belong at the Greek 2:6.
@@ -1170,6 +1170,53 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'psa 149:8', tail: 'to execute on them the judgment written: this honor have all his saints.', greek: 'psa 149:9' },
   // Daniel 3:23 ends with Brenton's own 3:24, the verse before the Prayer (ὕμνησαν τῷ κυρίῳ, the Greek 3:24)
   { usfm: 'dan 3:23', tail: 'and walked in the midst of the flame, singing praise to God, and blessing the Lord.', greek: 'dan 3:24' },
+  // mw-u2w5klk.349.430, the verse edges and Psalm titles of chapters already paired, each read against Swete's verses.
+  // 1 Chronicles 1: Swete tells 1:46-50 a second time under 1:51, so Brenton's Sebla and Saul (1:47-49) render its καὶ ἐβασίλευσεν ἀντ᾽ αὐτοῦ Σαμαὰ ἐκ Μασέκκας ... Σαοὺλ ἐκ Ῥοβὼθ τῆς παρὰ ποταμόν. καὶ ἀπέθανεν Σαούλ. All three
+  // are `mid` 'end' or `head` rows: each is appended to 1:51 in verse order, before 1:51's own words are (they are read after).
+  { usfm: '1ch 1:47', mid: 'Sebla of Masecca', at: 'end', greek: '1ch 1:51' },
+  { usfm: '1ch 1:48', head: 'And Sebla died, and Saul of Rhoboth by the river reigned in his stead.', greek: '1ch 1:51' },
+  { usfm: '1ch 1:49', head: 'And Saul died, and', greek: '1ch 1:51' },
+  // 1:54 opens ἡγεμὼν Μεδιήλ; the six sons of 2:1 end Swete's 2:1 (Ῥουβήν ... Ζαβουλών); 4:36 ends υἱοῦ Σαφάλ; 6:41 ends υἱοῦ Ἀζειά (Brenton's Adai) and 6:45 υἱοῦ Ἀμεσσειά; 8:2 opens Ἰωὰ τὸν τέταρτον; 8:20 ends καὶ Ἐλιηλεί;
+  // 11:5 opens εἶπαν τῷ Δαυείδ.
+  { usfm: '1ch 1:53', tail: 'prince Magediel,', greek: '1ch 1:54' },
+  { usfm: '1ch 2:2', head: 'Ruben, Symeon, Levi, Juda, Issachar, Zabulon,', greek: '1ch 2:1' },
+  { usfm: '1ch 4:37', head: 'and Zuza the son of Saphai,', greek: '1ch 4:36' },
+  { usfm: '1ch 6:42', head: 'the son of Adai,', greek: '1ch 6:41' },
+  { usfm: '1ch 6:46', head: 'the son of Amessias,', greek: '1ch 6:45' },
+  { usfm: '1ch 8:1', tail: 'Noa the fourth,', greek: '1ch 8:2' },
+  { usfm: '1ch 8:21', head: 'and Elieli,', greek: '1ch 8:20' },
+  { usfm: '1ch 11:4', tail: 'said to David,', greek: '1ch 11:5' },
+  // Psalm titles (the USFM's `\d`, refOf's verse 'T'): Swete counts the second sentence of each as the Greek verse 2 (ἐν τῷ ἐλθεῖν πρὸς αὐτὸν Ναθάν; ἐν τῷ ἐλθεῖν Δωήκ ... Ἀβιμέλεχ; τοὺς Ζειφαίους; ὁπότε ἐνεπύρισεν τὴν Μεσοποταμίαν).
+  { usfm: 'psa 50:T', tail: 'when Nathan the prophet came to him, when he had gone to Bersabee.', greek: 'psa 50:2' },
+  { usfm: 'psa 51:T', tail: 'when Doec the Idumean came and told Saul, and said to him, David is gone to the house of Abimelech.', greek: 'psa 51:2' },
+  { usfm: 'psa 53:T', tail: 'when the Ziphites came and said to Saul, Behold, is not David hid with us?', greek: 'psa 53:2' },
+  { usfm: 'psa 59:T', tail: 'when he had burned Mesopotamia of Syria, and Syria Sobal, and Joab had returned and struck in the valley of salt twelve thousand.', greek: 'psa 59:2' },
+  // Psalm verse edges, the usfm the USFM's verse (the title's verses are not in its count): 39:11 opens τὴν δικαιοσύνην μου; 43:22 is οὐχὶ ὁ θεὸς ἐκζητήσει ταῦτα; 44:14 ends πεποικιλμένη (the 'embroidered clothing' of 44:15);
+  // 52:6 is ἐκεῖ φοβηθήσονται φόβον; 54:12 opens καὶ ἀδικία; 55:8 ends ὁ θεός; 58:13 ends καὶ ἐξ ἀρᾶς καὶ ψεύδους διαγγελήσονται (συντέλειαι, the 'utter destruction', opens 58:14); 59:9 ends Ἰούδας βασιλεύς μου.
+  { usfm: 'psa 39:9', tail: 'my righteousness.', greek: 'psa 39:11' },
+  { usfm: 'psa 43:20', tail: 'shall not God search these things out?', greek: 'psa 43:22' },
+  { usfm: 'psa 44:14', head: 'in embroidered clothing:', greek: 'psa 44:14' },
+  { usfm: 'psa 52:4', tail: 'There were they greatly afraid, where there was no fear:', greek: 'psa 52:6' },
+  { usfm: 'psa 54:10', mid: 'and unrighteousness', at: 'start', greek: 'psa 54:12' },
+  { usfm: 'psa 55:8', head: 'O God,', greek: 'psa 55:8' },
+  { usfm: 'psa 58:13', head: 'And for their cursing and falsehood', greek: 'psa 58:13' },
+  { usfm: 'psa 58:13', mid: 'be denounced:', at: 'end', greek: 'psa 58:13' },
+  { usfm: 'psa 59:8', head: 'Judas is my king;', greek: 'psa 59:9' },
+  // Daniel 2:15 opens καὶ ἐπυνθάνετο αὐτοῦ λέγων: the 'saying,' that ends Brenton's 2:14 is that λέγων.
+  { usfm: 'dan 2:14', tail: 'saying,', greek: 'dan 2:15' },
+  // 1 Kings 1:23 opens καὶ ἀνηγγέλη τῷ βασιλεῖ; 2 Chronicles 10:16 opens καὶ παντὸς Ἰσραήλ; Ecclesiastes 9:1 ends ματαιότης ἐν τοῖς πᾶσιν.
+  { usfm: '1ki 1:22', tail: 'And it was reported to the king,', greek: '1ki 1:23' },
+  { usfm: '2ch 10:15', tail: 'and concerning all Israel;', greek: '2ch 10:16' },
+  { usfm: 'ecc 9:2', head: 'Vanity is in all:', greek: 'ecc 9:1' },
+  // Ezekiel 1:25 ends ὑπὲρ κεφαλῆς αὐτῶν; 3:17 opens Υἱὲ ἀνθρώπου; 5:8 opens διὰ τοῦτο τάδε λέγει Κύριος; 7:10 ends ἡ ὕβρις ἐξανέστηκεν.
+  { usfm: 'ezk 1:26', head: 'that was over their head,', greek: 'ezk 1:25' },
+  { usfm: 'ezk 3:16', tail: 'Son of man,', greek: 'ezk 3:17' },
+  { usfm: 'ezk 5:7', tail: 'therefore thus says the Lord;', greek: 'ezk 5:8' },
+  { usfm: 'ezk 7:11', head: 'pride has sprung up,', greek: 'ezk 7:10' },
+  // Genesis 22:22 opens καὶ τὸν Χάσζαδ and 22:23 Βαθουὴλ ἐγέννησεν τὴν Ῥεβέκκαν (Brenton's verses 20 and 21 are Swete's 21 and 22); Joshua 6:7 opens καὶ εἶπεν αὐτοῖς λέγων.
+  { usfm: 'gen 22:20', tail: 'and Chazad, and', greek: 'gen 22:22' },
+  { usfm: 'gen 22:21', tail: 'and Bathuel begot Rebecca;', greek: 'gen 22:23' },
+  { usfm: 'jos 6:6', tail: 'and spoke to them, saying,', greek: 'jos 6:7' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

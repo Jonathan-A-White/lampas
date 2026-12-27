@@ -142,11 +142,10 @@
     },
     "9": {
       "gaps": 0,
-      "model": 7,
+      "model": 6,
       "leftovers": [
         ["9:1:saw", "no-greek-word-left"],
         ["9:1:though", "no-greek-word-left"],
-        ["9:2:vanity", "no-greek-word-left"],
         ["9:3:during", "no-greek-word-left"],
         ["9:3:go", "no-greek-word-left"],
         ["9:9:wherein", "supplied-word"],

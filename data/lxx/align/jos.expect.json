@@ -84,11 +84,9 @@
     },
     "6": {
       "gaps": 0,
-      "model": 20,
+      "model": 18,
       "leftovers": [
         ["6:5:one", "added-jos"],
-        ["6:6:saying", "added-jos"],
-        ["6:6:spoke", "added-jos"],
         ["6:9:proceed", "added-jos"],
         ["6:9:rear", "added-jos"],
         ["6:10:cry", "added-jos"],

@@ -438,7 +438,7 @@ describe("LXX2012's Deuteronomy 14, Joshua 6, Exodus 25, 35 and 40, Leviticus 6 
     expect(one('jos 6:7')).toEqual(['jos 6:8']);
     expect(one('jos 6:8')).toEqual(['jos 6:7']);
     expect(one('jos 6:9')).toEqual(['jos 6:9']);
-    expect(textAt('jos', 'jos 6:7')).toMatch(/^Charge the people to go round/);
+    expect(textAt('jos', 'jos 6:7')).toMatch(/^and spoke to them, saying, \| Charge the people to go round/); // the tail of Brenton's 6:6 (mw-u2w5klk.349.430)
     expect(textAt('jos', 'jos 6:8')).toMatch(/^And let seven priests having seven sacred trumpets/);
   });
 

@@ -92,31 +92,29 @@ ref	run	text	g	mark	confidence
 1ch.1:46	8	of	-		0.80
 1ch.1:46	9	was	-		0.80
 1ch.1:47	1	Adad	2		0.80
-1ch.1:47	2	Sebla of Masecca	-		0.80
-1ch.1:47	3	in	-		0.80
-1ch.1:47	4	stead.	-		0.80
-1ch.1:48	1	And Sebla died, and Saul of Rhoboth by the river reigned in his stead.	-		0.80
-1ch.1:49	1	And Saul died, and	-		0.80
-1ch.1:49	2	of	-		0.80
-1ch.1:49	3	reigned in his stead.	-		0.80
+1ch.1:47	2	in	-		0.80
+1ch.1:47	3	stead.	-		0.80
+1ch.1:49	1	of	-		0.80
+1ch.1:49	2	reigned in his stead.	-		0.80
 1ch.1:50	1	of	-		0.80
 1ch.1:50	2	in	-		0.80
 1ch.1:50	3	stead;	-		0.80
 1ch.1:50	4	the	-		0.80
 1ch.1:50	5	of	-		0.80
 1ch.1:50	6	was	-		0.80
-1ch.1:51	1	The	-		0.80
-1ch.1:51	1	princes	28		0.80
-1ch.1:51	2	prince	32		0.80
-1ch.1:51	2	Golada,	33		0.80
-1ch.1:51	2	prince	34		0.80
-1ch.1:51	2	Jether,	35		0.80
-1ch.1:53	1	prince	4		0.80
-1ch.1:53	1	Babsar,	5		0.80
-1ch.1:53	1	prince Magediel,	-		0.80
-1ch.1:54	1	prince	2		0.80
-1ch.1:54	2	are the	-		0.80
-1ch.1:54	3	of	-		0.80
+1ch.1:51	1	Sebla	7		0.80
+1ch.1:51	2	Sebla	12		0.80
+1ch.1:51	3	in	-		0.80
+1ch.1:51	4	stead.	-		0.80
+1ch.1:51	5	The	-		0.80
+1ch.1:51	5	princes	28		0.80
+1ch.1:51	5	of	-		0.80
+1ch.1:51	6	prince	32		0.80
+1ch.1:51	6	Golada,	33		0.80
+1ch.1:51	6	prince	34		0.80
+1ch.1:51	6	Jether,	35		0.80
+1ch.1:54	1	are the	-		0.80
+1ch.1:54	2	of	-		0.80
 1ch.1:5	ok	Jovan,	5		0.80
 1ch.1:5	ok	Helisa,	6		0.80
 1ch.1:7	ok	Jovan,	2		0.80
@@ -143,6 +141,10 @@ ref	run	text	g	mark	confidence
 1ch.1:52	ok	prince	4		0.80
 1ch.1:53	ok	prince	0		0.80
 1ch.1:53	ok	prince	2		0.80
+1ch.1:53	ok	prince	4		0.80
+1ch.1:53	ok	Babsar,	5		0.80
+1ch.1:54	ok	prince	0		0.80
+1ch.1:54	ok	prince	2		0.80
 1ch.1:54	ok	princes	5		0.80
 1ch.1:44	fix	in his stead.	5,6		0.80
 1ch.1:45	fix	of the land of the	8,9,10		0.80
@@ -150,3 +152,4 @@ ref	run	text	g	mark	confidence
 1ch.1:46	fix	in his stead,	5,6		0.80
 1ch.1:47	fix	in his stead.	5,6		0.80
 1ch.1:50	fix	in his stead;	7,8		0.80
+1ch.1:51	fix	in his stead.	15,16		0.80

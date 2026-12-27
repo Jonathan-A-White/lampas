@@ -138,14 +138,15 @@ ref	run	text	g	mark	confidence
 1ki.1:21	6	shall	-		0.80
 1ki.1:22	1	was	-		0.80
 1ki.1:22	1	yet talking	4		0.80
-1ki.1:22	2	it was reported to the king,	-		0.80
-1ki.1:23	1	is here:	-		0.80
-1ki.1:23	2	in to	-		0.80
-1ki.1:23	3	presence,	10,11		0.80
-1ki.1:23	4	did	-		0.80
-1ki.1:23	5	to	-		0.80
-1ki.1:23	6	with	18		0.80
-1ki.1:23	6	his	-		0.80
+1ki.1:23	1	it was	-		0.80
+1ki.1:23	2	to	-		0.80
+1ki.1:23	3	is here:	-		0.80
+1ki.1:23	4	in to	-		0.80
+1ki.1:23	5	presence,	10,11		0.80
+1ki.1:23	6	did	-		0.80
+1ki.1:23	7	to	-		0.80
+1ki.1:23	8	with	18		0.80
+1ki.1:23	8	his	-		0.80
 1ki.1:24	1	O	-		0.80
 1ki.1:24	2	did	-		0.80
 1ki.1:24	3	shall	-		0.80

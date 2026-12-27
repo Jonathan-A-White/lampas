@@ -173,4 +173,33 @@ describe.skipIf(!real.run)('1 Chronicles with the model pass', () => {
   it('gives "his brethren" of 7:22 its ἀδελφοὶ and αὐτῶν, one chunk, as the pronoun alone does not agree with αὐτῶν', () => {
     expect(greek(7, 22, /^his brethren/)).toEqual(['ἀδελφοὶ', 'αὐτῶν']);
   });
+
+  // mw-u2w5klk.349.430: Swete tells 1:47-49 twice over and puts Brenton's Sebla and Saul under 1:51 (καὶ ἐβασίλευσεν ἀντ᾽ αὐτοῦ Σαμαὰ ἐκ Μασέκκας ... καὶ ἀπέθανεν Σαούλ); LXX2012_SPLITS stands the English there
+  const verseOf = (chapter: number, n: number): Verse => withModel.get(chapter)!.verses.find((v) => v.n === n)!;
+  const greekOf = (verse: Verse, word: string): string[] => verse.e.find((c) => c.t.split(/\s+/).includes(word))?.g.map((g) => verse.g[g].t) ?? [];
+
+  it("stands Brenton's Sebla and Saul of 1:47-49 on Swete's 1:51, where their Greek is (mw-u2w5klk.349.430)", () => {
+    const at = verseOf(1, 51);
+    expect(joined(at).startsWith('Sebla of Masecca And Sebla died, and Saul of Rhoboth by the river reigned in his stead. And Saul died, and The princes of Edom:'), joined(at)).toBe(true);
+    expect(greekOf(at, 'Masecca')).toContain('Μασέκκας·');
+    expect(greekOf(at, 'Rhoboth')).toContain('Ῥοβὼθ');
+    expect(greekOf(at, 'river')).toContain('ποταμόν.');
+    expect(greekOf(at, 'Saul')).toContain('Σαοὺλ');
+    expect(joined(verseOf(1, 47))).not.toContain('Sebla');
+    expect(joined(verseOf(1, 49)).startsWith('Balaennor'), joined(verseOf(1, 49))).toBe(true);
+  });
+
+  it('stands the names Brenton counts a verse late at the verse of their Greek (1:53, 2:2, 4:37, 6:42, 6:46, 8:1, 8:21, 11:4; mw-u2w5klk.349.430)', () => {
+    for (const [c, v, word, greekWord] of [
+      [1, 54, 'Magediel,', 'Μεδιήλ,'],
+      [2, 1, 'Ruben,', 'Ῥουβήν,'],
+      [2, 1, 'Zabulon,', 'Ζαβουλών,'],
+      [4, 36, 'Saphai,', 'Σαφὰλ'],
+      [6, 41, 'Adai,', 'Ἀζειὰ'],
+      [6, 45, 'Amessias,', 'Ἀμεσσειὰ'],
+      [8, 2, 'Noa', 'Ἰωὰ'],
+      [8, 20, 'Elieli,', 'Ἐλιηλεὶ'],
+      [11, 5, 'David,', 'Δαυεὶδ'],
+    ] as const) expect(greekOf(verseOf(c, v), word), `1Ch ${c}:${v} ${word}`).toContain(greekWord);
+  });
 });

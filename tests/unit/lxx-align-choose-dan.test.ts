@@ -140,6 +140,13 @@ describe.skipIf(!real.run)('Daniel with the model pass', () => {
     expect(joined(verseOf(7, 28)).startsWith('As for me Daniel,'), joined(verseOf(7, 28))).toBe(true);
   });
 
+  it("stands Brenton's 'saying,' of 2:14 on the λέγων of Swete's 2:15 (mw-u2w5klk.349.430)", () => {
+    const at = verseOf(2, 15);
+    expect(joined(at).startsWith('saying, Chief magistrate'), joined(at)).toBe(true);
+    expect(greekOf(at, 'saying,')).toContain('λέγων');
+    expect(joined(verseOf(2, 14))).not.toContain('saying');
+  });
+
   it('applies every fix row it has: none is stale, and each is a model chunk of its text with its Greek words', () => {
     for (const n of MODELLED) {
       const rows = readModelRows(readFileSync(join(ALIGN_CHOICES_DIR, alignChoicesName('dan', n)), 'utf8')).filter((r) => r.run === FIX_RUN && r.g.length > 0); // a row '@-' only lets a Greek word go; its English joins the verb after it ('it beat to pieces', 2:45), so no chunk reads as the row's text

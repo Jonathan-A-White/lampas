@@ -21,16 +21,15 @@ ref	run	text	g	mark	confidence
 1ch.11:4	1	went	1		0.80
 1ch.11:4	2	is	-		0.80
 1ch.11:4	3	of	-		0.80
-1ch.11:4	4	land	18		0.80
-1ch.11:4	4	said to David,	-		0.80
-1ch.11:5	1	You shall	-		0.80
-1ch.11:5	2	in	-		0.80
-1ch.11:5	3	But	6		0.80
-1ch.11:5	3	he	-		0.80
-1ch.11:5	4	strong hold	9		0.80
-1ch.11:5	4	of	-		0.80
-1ch.11:5	5	is	-		0.80
-1ch.11:5	6	of	-		0.80
+1ch.11:5	1	to	1		0.80
+1ch.11:5	2	You shall	-		0.80
+1ch.11:5	3	in	-		0.80
+1ch.11:5	4	But	6		0.80
+1ch.11:5	4	he	-		0.80
+1ch.11:5	5	strong hold	9		0.80
+1ch.11:5	5	of	-		0.80
+1ch.11:5	6	is	-		0.80
+1ch.11:5	7	of	-		0.80
 1ch.11:6	1	David	2		0.80
 1ch.11:6	2	Whoever	3		0.80
 1ch.11:6	3	smites	4		0.80
@@ -225,6 +224,7 @@ ref	run	text	g	mark	confidence
 1ch.11:47	1	of	5		0.80
 1ch.11:2	ok	feed	21		0.80
 1ch.11:4	ok	Jebusites	14		0.80
+1ch.11:4	ok	land	18		0.80
 1ch.11:8	ok	fortified	1		0.80
 1ch.11:10	ok	whom	6		0.80
 1ch.11:11	ok	list	3		0.80

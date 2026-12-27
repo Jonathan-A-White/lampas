@@ -107,14 +107,13 @@ Dan.2:13	4	the wise men;	2		0.80
 Dan.2:13	5	they	-		0.80
 Dan.2:13	6	fellows	9,10,11		0.80
 Dan.2:13	6	to kill them.	13,14,15		0.80
-Dan.2:14	1	answered	-		0.80
-Dan.2:14	1	with counsel	3		0.80
+Dan.2:14	1	with	-		0.80
 Dan.2:14	2	to	-		0.80
 Dan.2:14	3	the captain of	-		0.80
 Dan.2:14	4	royal	11,12		0.80
 Dan.2:14	5	to kill	-		0.80
-Dan.2:14	6	wise	-		0.80
-Dan.2:14	7	of	-		0.80
+Dan.2:14	6	men	-		0.80
+Dan.2:14	6	of Babylon;	18,19		0.80
 Dan.2:15	1	Chief magistrate	4		0.80
 Dan.2:15	2	therefore has the	8		0.80
 Dan.2:15	2	preemptory	10		0.80
@@ -427,7 +426,6 @@ Dan.2:11	ok	question	2		0.80
 Dan.2:11	ok	answer	14		0.80
 Dan.2:11	ok	any	27		0.80
 Dan.2:14	ok	prudence	5		0.80
-Dan.2:14	ok	Babylon;	19		0.80
 Dan.2:19	ok	mystery	10		0.80
 Dan.2:20	ok	everlasting:	10		0.80
 Dan.2:20	ok	understanding	16		0.80
@@ -498,7 +496,6 @@ Dan.2:11	fix	no one	11		0.80
 Dan.2:11	fix	is not	23,24,32		0.80
 Dan.2:11	fix	but the gods,	18,19,20,21		0.80
 Dan.2:14	fix	answered	2		0.80
-Dan.2:14	fix	saying,	-		0.80
 Dan.2:14	fix	gone forth	14,15		0.80
 Dan.2:16	fix	might thus declare	18,19		0.80
 Dan.2:21	fix	to them that have	15,16,18		0.80

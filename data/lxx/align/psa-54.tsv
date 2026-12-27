@@ -44,13 +44,12 @@ Psa.54:10	2	I have	-		0.80
 Psa.54:10	3	gain saying	11		0.80
 Psa.54:11	1	shall go round about	3		0.80
 Psa.54:11	2	its	-		0.80
-Psa.54:11	3	iniquity	9		0.80
-Psa.54:11	3	and sorrow	-		0.80
-Psa.54:11	4	are	-		0.80
-Psa.54:11	5	the	-		0.80
-Psa.54:11	6	of	-		0.80
-Psa.54:12	1	craft	11		0.80
-Psa.54:12	1	have	-		0.80
+Psa.54:11	3	are	-		0.80
+Psa.54:11	4	the	-		0.80
+Psa.54:11	5	of	-		0.80
+Psa.54:12	1	usury	9		0.80
+Psa.54:12	2	craft	11		0.80
+Psa.54:12	2	have	-		0.80
 Psa.54:13	1	an	-		0.80
 Psa.54:13	2	had	-		0.80
 Psa.54:13	3	me,	-		0.80
@@ -132,6 +131,7 @@ Psa.54:24	10	O	-		0.80
 Psa.54:1	ok	instruction	5		0.80
 Psa.54:8	ok	wilderness.	7		0.80
 Psa.54:9	ok	tempest.	7		0.80
+Psa.54:12	ok	and	10		0.80
 Psa.54:20	ok	existed	7		0.80
 Psa.54:23	ok	suffer	11		0.80
 Psa.54:24	ok	pit	7		0.80
@@ -144,9 +144,6 @@ Psa.54:7	fix	O that I had	2,3,4		0.80
 Psa.54:11	fix	he	-		0.80
 Psa.54:11	fix	its	8		0.80
 Psa.54:11	fix	sorrow	11		0.80
-Psa.54:11	fix	unrighteousness	-		0.80
-Psa.54:12	fix	and	0,1		0.80
-Psa.54:12	fix	usury	9		0.80
 Psa.54:13	fix	reproached me,	3,4		0.80
 Psa.54:13	fix	I would have endured	5,6		0.80
 Psa.54:13	fix	spoken vauntingly	13		0.80

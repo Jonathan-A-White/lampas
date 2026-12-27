@@ -1,8 +1,8 @@
 ref	run	text	g	mark	confidence
 Psa.50:1	1	a	-		0.80
-Psa.50:1	2	of David,	5		0.80
-Psa.50:1	2	when Nathan	-		0.80
-Psa.50:1	3	prophet came to him, when he had gone to Bersabee.	-		0.80
+Psa.50:1	2	of	-		0.80
+Psa.50:2	1	when	0		0.80
+Psa.50:2	2	he had	-		0.80
 Psa.50:3	1	mercy upon	-		0.80
 Psa.50:3	2	O	-		0.80
 Psa.50:3	3	to	-		0.80
@@ -101,6 +101,7 @@ Psa.50:21	7	shall they	-		0.80
 Psa.50:21	7	offer	8		0.80
 Psa.50:21	7	calves	13		0.80
 Psa.50:21	8	your	-		0.80
+Psa.50:1	ok	David,	5		0.80
 Psa.50:4	ok	me	14		0.80
 Psa.50:4	ok	my	12		0.80
 Psa.50:6	ok	sinned,	2		0.80

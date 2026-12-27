@@ -53,23 +53,24 @@ Psa.58:12	2	down, O	-		0.80
 Psa.58:13	1	For the	-		0.80
 Psa.58:13	2	of	-		0.80
 Psa.58:13	3	the	-		0.80
-Psa.58:13	4	let	-		0.80
-Psa.58:13	5	be even	-		0.80
-Psa.58:13	6	their	-		0.80
-Psa.58:14	1	And for their cursing	-		0.80
-Psa.58:14	2	falsehood shall	-		0.80
-Psa.58:14	2	utter destruction	0		0.80
-Psa.58:14	2	be denounced: they shall fall	-		0.80
-Psa.58:14	3	the	-		0.80
-Psa.58:14	4	of	-		0.80
-Psa.58:14	4	utter destruction,	3		0.80
-Psa.58:14	5	shall	-		0.80
-Psa.58:14	6	be;	7		0.80
-Psa.58:14	6	so shall they	-		0.80
-Psa.58:14	7	of	-		0.80
-Psa.58:14	8	is	-		0.80
+Psa.58:13	4	their	-		0.80
+Psa.58:13	5	let	-		0.80
+Psa.58:13	6	be even	-		0.80
+Psa.58:13	7	for their	-		0.80
+Psa.58:13	8	be	-		0.80
+Psa.58:14	1	shall	-		0.80
+Psa.58:14	1	utter destruction	0		0.80
+Psa.58:14	1	they shall fall	-		0.80
+Psa.58:14	2	the	-		0.80
+Psa.58:14	3	of	-		0.80
+Psa.58:14	3	utter destruction,	3		0.80
+Psa.58:14	4	shall	-		0.80
+Psa.58:14	5	be;	7		0.80
+Psa.58:14	5	so shall they	-		0.80
+Psa.58:14	6	of	-		0.80
+Psa.58:14	7	is	-		0.80
+Psa.58:14	8	of	-		0.80
 Psa.58:14	9	of	-		0.80
-Psa.58:14	10	of	-		0.80
 Psa.58:15	1	They shall	-		0.80
 Psa.58:15	2	at	1		0.80
 Psa.58:15	3	be	-		0.80
@@ -107,16 +108,17 @@ Psa.58:6	ok	hosts,	6		0.80
 Psa.58:9	ok	heathen.	8		0.80
 Psa.58:12	ok	Slay	1		0.80
 Psa.58:13	ok	and	6		0.80
+Psa.58:13	ok	denounced:	17		0.80
 Psa.58:2	fix	those that rise up	10,11		0.80
 Psa.58:2	fix	against	12		0.80
 Psa.58:9	fix	laugh them to scorn;	3,4		0.80
 Psa.58:11	fix	shall go before	6		0.80
 Psa.58:12	fix	not,	0		0.80
 Psa.58:12	fix	lest	3,4		0.80
-Psa.58:13	fix	their lips,	4,5		0.80
+Psa.58:13	fix	of their lips,	4,5		0.80
+Psa.58:13	fix	for	13		0.80
 Psa.58:13	fix	their pride.	9,10,11		0.80
 Psa.58:13	fix	them	-		0.80
-Psa.58:14	fix	And for their cursing and	-		0.80
 Psa.58:14	fix	so	8		0.80
 Psa.58:16	fix	hither	-		0.80
 Psa.58:16	fix	for meat;	2,3		0.80

@@ -67,13 +67,13 @@ Psa.39:10	4	will	-		0.80
 Psa.39:10	5	refrain	11		0.80
 Psa.39:10	5	my	-		0.80
 Psa.39:10	6	O	-		0.80
-Psa.39:10	7	my righteousness.	-		0.80
-Psa.39:11	1	have	-		0.80
-Psa.39:11	2	within	5		0.80
-Psa.39:11	2	my	-		0.80
-Psa.39:11	3	have	-		0.80
-Psa.39:11	4	salvation; I have	-		0.80
-Psa.39:11	5	your	-		0.80
+Psa.39:11	1	my	-		0.80
+Psa.39:11	2	have	-		0.80
+Psa.39:11	3	within	5		0.80
+Psa.39:11	3	my	-		0.80
+Psa.39:11	4	have	-		0.80
+Psa.39:11	5	salvation; I have	-		0.80
+Psa.39:11	6	your	-		0.80
 Psa.39:12	1	remove	4		0.80
 Psa.39:12	2	far	-		0.80
 Psa.39:12	3	have	-		0.80
@@ -151,7 +151,8 @@ Psa.39:9	fix	the	-		0.80
 Psa.39:9	fix	your law	10,11,12		0.80
 Psa.39:10	fix	I will	-		0.80
 Psa.39:10	fix	my lips;	6,7,8		0.80
-Psa.39:11	fix	I have not hid	1,2,3,4		0.80
+Psa.39:11	fix	my righteousness.	1,2		0.80
+Psa.39:11	fix	I have not hid	3,4		0.80
 Psa.39:11	fix	my heart,	6,7,8		0.80
 Psa.39:11	fix	I have declared	16		0.80
 Psa.39:11	fix	salvation;	13,14		0.80

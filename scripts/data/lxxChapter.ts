@@ -163,10 +163,50 @@ export function englishByGreekVerse(book: UsfmBook, maps: TvtmsMaps, song?: Usfm
     if (list) list.push(segment);
     else byGreek.set(greek[0], [segment]);
   };
+  // a verse, or a Psalm's title, stands where the map puts it, but for the words LXX2012_SPLITS names
+  const place = (usfm: string, greek: readonly string[], segment: Segment): void => {
+    const splits = LXX2012_SPLITS.filter((s) => s.usfm === usfm);
+    if (splits.length === 0) {
+      put(usfm, greek, segment);
+      return;
+    }
+    // the verse's edge or middle words that render another Greek verse stand there, the rest where the map puts the verse (LXX2012_SPLITS)
+    let words = segment.text.split(/\s+/).filter(Boolean);
+    let supplied = segment.supplied;
+    for (const split of splits) {
+      const cut = (split.head ?? split.tail ?? split.mid)!.split(/\s+/).filter(Boolean);
+      const kind = split.head !== undefined ? 'begin' : split.tail !== undefined ? 'end' : 'hold';
+      let from = -1;
+      if (kind === 'begin') from = cut.every((w, i) => words[i] === w) ? 0 : -1;
+      else if (kind === 'end') from = cut.every((w, i) => words[words.length - cut.length + i] === w) ? words.length - cut.length : -1;
+      else {
+        const at: number[] = [];
+        for (let i = 0; i + cut.length <= words.length; i++) if (cut.every((w, j) => words[i + j] === w)) at.push(i);
+        if (at.length > 1) throw new Error(`${usfm}: LXX2012_SPLITS names ${JSON.stringify(split.mid)} which the verse holds ${at.length} times`);
+        from = at.length === 1 ? at[0] : -1;
+      }
+      if (from < 0) {
+        const where = kind === 'begin' ? `begin ${JSON.stringify(split.head)}, it begins ${JSON.stringify(segment.text.slice(0, 60))}` : kind === 'end' ? `end ${JSON.stringify(split.tail)}, it ends ${JSON.stringify(segment.text.slice(-60))}` : `hold ${JSON.stringify(split.mid)}, it does not`;
+        throw new Error(`${usfm}: LXX2012_SPLITS expects the verse to ${where}`);
+      }
+      const piece: Segment = { text: cut.join(' '), supplied: supplied.filter((i) => i >= from && i < from + cut.length).map((i) => i - from) };
+      supplied = supplied.filter((i) => i < from || i >= from + cut.length).map((i) => (i >= from + cut.length ? i - cut.length : i));
+      words = [...words.slice(0, from), ...words.slice(from + cut.length)];
+      // the words stand at the end of the Greek verse's English when it is before the verse's own, at its start when it is after
+      const after = kind === 'end' || (kind === 'hold' && split.at === 'start');
+      const list = byGreek.get(split.greek);
+      if (after) {
+        if (list) list.unshift(piece);
+        else byGreek.set(split.greek, [piece]);
+      } else if (list) list.push(piece);
+      else byGreek.set(split.greek, [piece]);
+    }
+    put(usfm, greek, { text: words.join(' '), supplied });
+  };
   for (const chapter of book.chapters) {
     if (chapter.title !== undefined) {
       const ref = refOf(book.code, chapter.chapter, 'T');
-      put(ref, maps.lxx2012ToGreek(ref).refs, { text: titleWords(chapter.title), supplied: [] });
+      place(ref, maps.lxx2012ToGreek(ref).refs, { text: titleWords(chapter.title), supplied: [] });
     }
     for (const verse of chapter.verses) {
       const last = verse.through ?? verse.verse;
@@ -175,44 +215,7 @@ export function englishByGreekVerse(book: UsfmBook, maps: TvtmsMaps, song?: Usfm
         const g = carriedAsGreek(book.code, verse.chapter, v);
         for (const ref of maps.lxx2012ToGreek(refOf(book.code, g.chapter, g.verse)).refs) if (!greek.includes(ref)) greek.push(ref);
       }
-      const usfm = refOf(book.code, verse.chapter, verse.verse);
-      const splits = LXX2012_SPLITS.filter((s) => s.usfm === usfm);
-      if (splits.length === 0) {
-        put(usfm, greek, { text: verse.text, supplied: verse.supplied });
-        continue;
-      }
-      // the verse's edge or middle words that render another Greek verse stand there, the rest where the map puts the verse (LXX2012_SPLITS)
-      let words = verse.text.split(/\s+/).filter(Boolean);
-      let supplied = verse.supplied;
-      for (const split of splits) {
-        const cut = (split.head ?? split.tail ?? split.mid)!.split(/\s+/).filter(Boolean);
-        const kind = split.head !== undefined ? 'begin' : split.tail !== undefined ? 'end' : 'hold';
-        let from = -1;
-        if (kind === 'begin') from = cut.every((w, i) => words[i] === w) ? 0 : -1;
-        else if (kind === 'end') from = cut.every((w, i) => words[words.length - cut.length + i] === w) ? words.length - cut.length : -1;
-        else {
-          const at: number[] = [];
-          for (let i = 0; i + cut.length <= words.length; i++) if (cut.every((w, j) => words[i + j] === w)) at.push(i);
-          if (at.length > 1) throw new Error(`${usfm}: LXX2012_SPLITS names ${JSON.stringify(split.mid)} which the verse holds ${at.length} times`);
-          from = at.length === 1 ? at[0] : -1;
-        }
-        if (from < 0) {
-          const where = kind === 'begin' ? `begin ${JSON.stringify(split.head)}, it begins ${JSON.stringify(verse.text.slice(0, 60))}` : kind === 'end' ? `end ${JSON.stringify(split.tail)}, it ends ${JSON.stringify(verse.text.slice(-60))}` : `hold ${JSON.stringify(split.mid)}, it does not`;
-          throw new Error(`${usfm}: LXX2012_SPLITS expects the verse to ${where}`);
-        }
-        const piece: Segment = { text: cut.join(' '), supplied: supplied.filter((i) => i >= from && i < from + cut.length).map((i) => i - from) };
-        supplied = supplied.filter((i) => i < from || i >= from + cut.length).map((i) => (i >= from + cut.length ? i - cut.length : i));
-        words = [...words.slice(0, from), ...words.slice(from + cut.length)];
-        // the words stand at the end of the Greek verse's English when it is before the verse's own, at its start when it is after
-        const after = kind === 'end' || (kind === 'hold' && split.at === 'start');
-        const list = byGreek.get(split.greek);
-        if (after) {
-          if (list) list.unshift(piece);
-          else byGreek.set(split.greek, [piece]);
-        } else if (list) list.push(piece);
-        else byGreek.set(split.greek, [piece]);
-      }
-      put(usfm, greek, { text: words.join(' '), supplied });
+      place(refOf(book.code, verse.chapter, verse.verse), greek, { text: verse.text, supplied: verse.supplied });
     }
   }
   for (const chapter of song?.chapters ?? []) {

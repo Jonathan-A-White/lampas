@@ -123,7 +123,7 @@ describe.skipIf(!real.run)('Joshua with the model pass', () => {
     const chunk = verse.e.find((c) => c.t === text);
     expect(chunk, `Jos 6:${n} ${text}`).toBeDefined();
     expect(chunk!.g.map((g) => verse.g[g].t.replace(/[.,;·:]+$/, ''))).toContain(greek);
-    expect(verse.g.filter((w) => w.e === undefined).map((w) => w.t)).toEqual(n === 7 ? ['καὶ', 'εἶπεν', 'αὐτοῖς', 'λέγων'] : []);
+    expect(verse.g.filter((w) => w.e === undefined).map((w) => w.t)).toEqual([]); // 6:7's καὶ εἶπεν αὐτοῖς λέγων are Brenton's 'and spoke to them, saying,' (mw-u2w5klk.349.430)
   });
 
   it('leaves no English word of Joshua 6:7 or 6:8 in the sidecar as one whose Greek is in the other verse', () => {
