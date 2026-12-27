@@ -294,11 +294,82 @@ describe('a server that does not answer', () => {
     expect(error).toMatchObject({ message: NOT_ANSWERING });
   });
 
+  // mw-mr4xgrw.218: the time limit on a change that was sent ends it the same way a drop does
+  it('renameDevice unanswered at the time limit does not say the server cannot be reached', async () => {
+    const { fetcher, sent } = stallsOnce('the network never answers', {});
+    const first = watch(renameDevice(KEY, 'Kitchen tablet', { fetch: fetcher }));
+    await passTheLimit(first, door.API_TIMEOUT_MS, sent);
+    expect(first.error).toMatchObject({ message: 'Lampas’s server didn’t answer, so we can’t tell whether the device was renamed. Look at My devices again.' });
+  });
+
+  // a 401 is refused before the backend acts, so one whose body never arrives has changed nothing
+  it('removeDevice keeps the can’t-reach words when a 401’s reason never arrives', async () => {
+    let gone: () => void = () => undefined;
+    const sent = new Promise<void>((resolve) => (gone = resolve));
+    const fetcher = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).endsWith('/api/challenge')) return new Response(JSON.stringify({ nonce: 'cd'.repeat(32) }), { status: 200 });
+      gone();
+      return stalledFetch('the body never ends', init?.signal, 401);
+    }) as unknown as typeof fetch;
+    const first = watch(removeDevice('p1', KEY, { fetch: fetcher }));
+    await passTheLimit(first, door.API_TIMEOUT_MS, sent);
+    expect(first.error).toMatchObject({ message: 'Can’t reach Lampas’s server. Check the connection and try again.' });
+  });
+
   it('removeDevice ends on a 200 whose body never ends: the backend had done it', async () => {
     const { fetcher, sent } = stallsOnce('the body never ends', {});
     const first = watch(removeDevice('p1', KEY, { fetch: fetcher }));
     await passTheLimit(first, door.API_TIMEOUT_MS, sent);
     expect(first.state).toBe('resolved');
+  });
+});
+
+// mw-mr4xgrw.218: a connection that drops after a change was sent leaves it unknown whether it was done; the words say so.
+describe('a connection that drops', () => {
+  const CANT_REACH = 'Can’t reach Lampas’s server. Check the connection and try again.';
+  const UNKNOWN = 'Lampas’s server didn’t answer, so we can’t tell whether this phone was licensed. Tap Check again below. If it finds no licence, tap Confirm again.';
+  const CODES = { registrationId: 'abc', emailCode: '123456', phoneCode: '654321' };
+  const CHANGES = [
+    ['renameDevice', 'renamed', (options: { fetch: typeof fetch }) => renameDevice(KEY, 'Kitchen tablet', options)],
+    ['removeDevice', 'removed', (options: { fetch: typeof fetch }) => removeDevice('p1', KEY, options)],
+  ] as const;
+
+  const drops = () =>
+    vi.fn(async () => {
+      throw new TypeError('Failed to fetch');
+    }) as unknown as typeof fetch;
+  /** The sign-in code of a signed call is answered or dropped; the call itself always drops. */
+  const signedDrops = (challenge: 'answers' | 'drops') =>
+    vi.fn(async (input: RequestInfo | URL) => {
+      if (challenge === 'answers' && String(input).endsWith('/api/challenge')) return new Response(JSON.stringify({ nonce: 'cd'.repeat(32) }), { status: 200 });
+      throw new TypeError('Failed to fetch');
+    }) as unknown as typeof fetch;
+  const phoneIsOffline = () => vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false);
+  const failure = (work: Promise<unknown>) => work.then(() => undefined, (e: unknown) => e as RegisterError);
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    window.localStorage.removeItem(DEVICE_KEY_STORAGE_KEY);
+  });
+
+  it('confirmRegistration says it cannot tell when online, and that it cannot reach the server when the phone was offline', async () => {
+    expect(await failure(confirmRegistration(CODES, { fetch: drops() }))).toMatchObject({ message: UNKNOWN, status: 0, startOver: false });
+    phoneIsOffline();
+    expect(await failure(confirmRegistration(CODES, { fetch: drops() }))).toMatchObject({ message: CANT_REACH });
+  });
+
+  it('startRegistration keeps its words for the drop that makes Confirm say it cannot tell', async () => {
+    expect(await failure(startRegistration({ email: 'a@b.co', phone: '+1', deviceKey: KEY }, { fetch: drops() }))).toMatchObject({ message: CANT_REACH });
+    expect(await failure(confirmRegistration(CODES, { fetch: drops() }))).toMatchObject({ message: UNKNOWN });
+  });
+
+  it.each(CHANGES)('%s dropped after it was sent says it cannot tell whether the device was %s; before that it keeps its words', async (_name, done, change) => {
+    const error = await failure(change({ fetch: signedDrops('answers') }));
+    expect(error).toMatchObject({ message: `Lampas’s server didn’t answer, so we can’t tell whether the device was ${done}. Look at My devices again.`, status: 0 });
+    // the sign-in code never came, so the change was never sent
+    expect(await failure(change({ fetch: signedDrops('drops') }))).toMatchObject({ message: 'The backend could not be reached. Try again in a moment.' });
+    phoneIsOffline();
+    expect(await failure(change({ fetch: signedDrops('drops') }))).toMatchObject({ message: CANT_REACH });
   });
 });
 

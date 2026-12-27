@@ -77,6 +77,9 @@ const UNREACHABLE = 'Can’t reach Lampas’s server. Check the connection and t
 const NOT_ANSWERING = 'Lampas’s server isn’t answering. Try again in a few minutes.';
 /** Confirm went unanswered: the backend may have taken the codes and licensed the phone. Check again finds that licence; a second confirm of codes it took is answered 'this registration has expired; start again'. */
 const CONFIRM_UNANSWERED = 'Lampas’s server didn’t answer, so we can’t tell whether this phone was licensed. Tap Check again below. If it finds no licence, tap Confirm again.';
+/** A rename or a removal that was sent and not answered: the backend may have done it, and My devices says whether it did. */
+const RENAME_UNANSWERED = 'Lampas’s server didn’t answer, so we can’t tell whether the device was renamed. Look at My devices again.';
+const REMOVE_UNANSWERED = 'Lampas’s server didn’t answer, so we can’t tell whether the device was removed. Look at My devices again.';
 /** Rename is PATCH /api/register/device; a backend that has no such route answers 405 (not JSON), and there is nothing of the backend's own to show. */
 const CANNOT_RENAME = 'Lampas’s server can’t rename a device yet.';
 
@@ -90,9 +93,15 @@ async function bodyOf(response: Response): Promise<{ error?: unknown; triesLeft?
   }
 }
 
-/** Sends one open call, send and body in one limit. A body that cannot be read leaves the status to speak: the backend answers 200 only once it has done the thing. */
-async function post(path: string, body: object, options: Options, unanswered: string): Promise<unknown> {
-  const send = options.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => globalThis.fetch(input, init));
+const fetchOf = (options: Options): typeof fetch => options.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => globalThis.fetch(input, init));
+
+/**
+ * Sends one open call, send and body in one limit. A body that cannot be read leaves the status to speak: the backend answers 200 only once it has done the thing.
+ * `unanswered` is said when our limit ends the send, `dropped` when the connection fails it (mw-mr4xgrw.218). A phone that knew it was offline sent nothing.
+ */
+async function post(path: string, body: object, options: Options, unanswered: string, dropped = UNREACHABLE): Promise<unknown> {
+  const send = fetchOf(options);
+  const offline = !navigator.onLine;
   const { response, parsed } = await within(async (signal) => {
     let answered: Response;
     try {
@@ -103,7 +112,7 @@ async function post(path: string, body: object, options: Options, unanswered: st
         signal,
       });
     } catch {
-      throw new RegisterError(signal.aborted ? unanswered : UNREACHABLE, 0);
+      throw new RegisterError(offline ? UNREACHABLE : signal.aborted ? unanswered : dropped, 0);
     }
     return { response: answered, parsed: await bodyOf(answered) };
   });
@@ -125,7 +134,7 @@ export async function startRegistration(input: { email: string; phone: string; d
 
 /** Checks the two codes; on success the site issuer has licensed the key the registration began with. */
 export async function confirmRegistration(input: { registrationId: string; emailCode: string; phoneCode: string }, options: Options = {}): Promise<RegisterResult> {
-  const body = (await post('confirm', input, options, CONFIRM_UNANSWERED)) as Partial<RegisterResult>;
+  const body = (await post('confirm', input, options, CONFIRM_UNANSWERED, CONFIRM_UNANSWERED)) as Partial<RegisterResult>;
   return { personId: body.personId ?? '', devices: body.devices ?? [], issued: body.issued === true };
 }
 
@@ -140,14 +149,30 @@ function signedDoor(options: Options): InstanceType<typeof door.Door> {
   return new door.Door({ baseUrl: options.baseUrl ?? POSTERN_DOOR, key: getDeviceKeyBytes(), ...(options.fetch ? { fetch: options.fetch } : {}) });
 }
 
-/** Sends one signed call and reads its JSON; a refusal is the backend's own {error} words, as for the open calls above. The door limits the send; the body is limited here, and one that cannot be read gives no fields. */
-async function signed(path: string, init: RequestInit, options: Options): Promise<Record<string, unknown>> {
+/**
+ * Sends one signed call and reads its JSON; a refusal is the backend's own {error} words, as for the open calls above. The door limits the send; the body is limited here, and one that cannot be read gives no fields.
+ * A call that changes something passes `unanswered`, said when the call itself went out and nothing answered it (mw-mr4xgrw.218).
+ */
+async function signed(path: string, init: RequestInit, options: Options, unanswered?: string): Promise<Record<string, unknown>> {
+  const send = fetchOf(options);
+  const offline = !navigator.onLine;
+  // The door asks for a sign-in code before each send of the call: until the call follows it, nothing of his can have changed.
+  let sent = false;
+  const watched: typeof fetch = (input, sending) => {
+    sent = !String(input).endsWith('/api/challenge');
+    return send(input, sending);
+  };
   let response: Response;
   try {
-    response = await signedDoor(options).fetch(path, init);
+    response = await signedDoor({ ...options, fetch: watched }).fetch(path, init);
   } catch (error) {
     // The door's own refusals (a proof the backend did not accept, a backend that cannot be reached) already speak plainly.
     if (error instanceof door.RefusedError) throw new RegisterError(error.message, 401);
+    if (unanswered) {
+      if (offline) throw new RegisterError(UNREACHABLE, 0);
+      // An ApiTimeoutError that says nothing was sent is a 401 whose reason never arrived: refused before the backend acted.
+      if (sent && !(error instanceof door.ApiTimeoutError && !error.sent)) throw new RegisterError(unanswered, 0);
+    }
     if (error instanceof door.BackendUnreachableError) throw new RegisterError(error.message, 0);
     throw new RegisterError(UNREACHABLE, 0);
   }
@@ -177,10 +202,10 @@ export async function listDevices(deviceKey: string, options: Options = {}): Pro
 
 /** Names a device of the licence: PATCH /api/register/device {deviceKey, name}. */
 export async function renameDevice(deviceKey: string, name: string, options: Options = {}): Promise<void> {
-  await signed('/register/device', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceKey, name }) }, options);
+  await signed('/register/device', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceKey, name }) }, options, RENAME_UNANSWERED);
 }
 
 /** Removes a device from the licence: DELETE /api/register/device {deviceKey, personId}. The site issuer revokes that key's licence and the slot is free. */
 export async function removeDevice(personId: string, deviceKey: string, options: Options = {}): Promise<void> {
-  await signed('/register/device', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceKey, personId }) }, options);
+  await signed('/register/device', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ deviceKey, personId }) }, options, REMOVE_UNANSWERED);
 }
