@@ -17,6 +17,16 @@ export function stalledFetch(stall: Stall, signal?: AbortSignal | null, status =
   return Promise.resolve(new Response(body, { status, headers: { 'Content-Type': 'application/json' } }));
 }
 
+/** An answer whose body stops as a dropped connection stops it: the headers arrive, then reading the body rejects with a TypeError (mw-mr4xgrw.197). */
+export function cutResponse(status = 200): Response {
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.error(new TypeError('network error'));
+    },
+  });
+  return new Response(body, { status, headers: { 'Content-Type': 'application/json' } });
+}
+
 /** What has become of a promise, read without awaiting it (a test of one that must not hang). */
 export function watch<T>(work: Promise<T>): { state: 'pending' | 'resolved' | 'rejected'; value?: T; error?: unknown } {
   const seen: { state: 'pending' | 'resolved' | 'rejected'; value?: T; error?: unknown } = { state: 'pending' };

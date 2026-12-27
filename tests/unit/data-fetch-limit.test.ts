@@ -15,7 +15,7 @@ import { bundledSources as sermonSources, forgetSermonFiles } from '../../src/se
 import { bundledSources as themeSources, forgetThemeFiles } from '../../src/themes/sources/bundled';
 import { forgetXrefs, loadXrefBook } from '../../src/xrefs/load';
 import { WAKE_MODEL_FILE } from '../support/fake-wake';
-import { STALLS, stalledFetch, watch } from '../support/stalled-fetch';
+import { cutResponse, STALLS, stalledFetch, watch } from '../support/stalled-fetch';
 import { ASYNC_WAIT_MS as timeout } from '../support/timeouts';
 
 const json = (body: string): Response => new Response(body, { status: 200, headers: { 'Content-Type': 'application/json' } });
@@ -107,5 +107,23 @@ describe('what a give-up does not change', () => {
     await expect(loadTimingsIndex()).resolves.toBeNull();
     await expect(loadTimingsIndex()).resolves.toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+// mw-mr4xgrw.198: a connection that drops half way through a body is not a file that is not JSON.
+describe('a body cut off by a dropped connection', () => {
+  it.each(loaders.filter((l) => l.name === 'the audio timings' || l.name === 'loadLemmaForms'))('$name asks again the next time', async ({ load, file, gives, givenUp }) => {
+    let answers = false;
+    const fetchMock = vi.fn(async () => (answers ? json(file) : cutResponse()));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const first = watch(load());
+    await vi.waitFor(() => expect(first.state).not.toBe('pending'), { timeout });
+    if (givenUp === 'rejects') expect(first.state).toBe('rejected');
+    else expect(first).toMatchObject({ state: 'resolved', value: givenUp.value });
+
+    answers = true;
+    await expect(load()).resolves.toEqual(gives);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
