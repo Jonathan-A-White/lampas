@@ -9,8 +9,8 @@ Morpheus mapping: 12.
 | --- | --- | --- | --- | --- | --- | --- |
 | Nahum 1 | 15 | 272 | 197 | 72.4% | 44.9% | — |
 | Nahum 2 | 14 | 277 | 206 | 74.4% | 47.7% | — |
-| Nahum 3 | 19 | 382 | 274 | 71.7% | 45.0% | — |
+| Nahum 3 | 19 | 382 | 279 | 73.0% | 45.0% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nahum | 48 | 931 | 677 | 72.7% | 45.8% | — |
+| Nahum | 48 | 931 | 682 | 73.3% | 45.8% | — |

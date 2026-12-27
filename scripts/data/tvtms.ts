@@ -1217,6 +1217,80 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'gen 22:20', tail: 'and Chazad, and', greek: 'gen 22:22' },
   { usfm: 'gen 22:21', tail: 'and Bathuel begot Rebecca;', greek: 'gen 22:23' },
   { usfm: 'jos 6:6', tail: 'and spoke to them, saying,', greek: 'jos 6:7' },
+  // mw-u2w5klk.349.474, the verse edges of chapters with no pairing pass filed, each read against Swete's verses (the Greek named is the neighbour's).
+  // 1 Kings: 13:9 opens ὅτι οὕτως ἐνετείλατό μοι ἐν λόγῳ Κύριος λέγων; 13:30 ὁ προφήτης τοῦ θάψαι αὐτὸν ἐν τῷ τάφῳ ἑαυτοῦ; 16:11 ends καὶ ἐπάταξεν ὅλον τὸν οἶκον Βαασά; 22:26 ends καὶ τῷ Ἰωὰς υἱῷ τοῦ βασιλέως.
+  { usfm: '1ki 13:8', tail: 'for thus the Lord charged me by his word, saying,', greek: '1ki 13:9' },
+  { usfm: '1ki 13:29', tail: 'to bury him in his own tomb,', greek: '1ki 13:30' },
+  { usfm: '1ki 16:12', head: 'that he struck all the house of Baasa,', greek: '1ki 16:11' },
+  { usfm: '1ki 22:27', head: "and tell Joas the king's son", greek: '1ki 22:26' },
+  // 2 Chronicles 30:18 ends Κύριος ἀγαθὸς ἐξιλάσθω.
+  { usfm: '2ch 30:19', head: 'The good Lord be merciful', greek: '2ch 30:18' },
+  // 2 Samuel: Brenton's 23:31 is the end of Swete's 23:30 (Γαδαβιὴλ υἱὸς τοῦ Ἀραβωθαίου), and the end of his 23:29 is Swete's 23:31 (Ἀσβὼθ ὁ Βαρδιαμείτης) and the start of 23:32 (Ἐμασοὺ ὁ Σαλαβωνείτης); 23:37 opens Ἐλειὲ ὁ Ἀμμανείτης.
+  { usfm: '2sa 23:29', tail: 'Emasu the Salabonite:', greek: '2sa 23:32' },
+  { usfm: '2sa 23:29', tail: 'Asmoth the Bardiamite;', greek: '2sa 23:31' },
+  { usfm: '2sa 23:31', head: 'Gadabiel son of the Arabothaeite.', greek: '2sa 23:30' },
+  { usfm: '2sa 23:36', tail: 'Elie the Ammanite.', greek: '2sa 23:37' },
+  // Deuteronomy 18:10 ends φαρμακοῖς; 20:16 opens ὧν Κύριος ὁ θεός σου δίδωσίν σοι κληρονομεῖν τὴν γῆν αὐτῶν. Esther 9:11 opens ἐν αὐτῇ τῇ ἡμέρᾳ. Exodus 31:16 ends διαθήκη αἰώνιος.
+  { usfm: 'deu 18:11', head: 'a sorcerer', greek: 'deu 18:10' },
+  { usfm: 'deu 20:15', tail: 'which the Lord your God gives you to inherit their land.', greek: 'deu 20:16' },
+  { usfm: 'est 9:10', tail: 'on the same day:', greek: 'est 9:11' },
+  { usfm: 'exo 31:17', head: 'It is a perpetual covenant', greek: 'exo 31:16' },
+  // Ezekiel: 21:15 opens ὅπως μὴ θραυσθῇ ἡ καρδία; 21:26 τάδε λέγει Κύριος; 29:14 ends καὶ ἔσται ἀρχὴ ταπεινὴ; 39:12 is καὶ κατορύξουσιν ἐκεῖ τὸν Γὼγ ... τὸ πολυάνδριον τοῦ Γώγ and 39:13 opens καὶ κατορύξουσιν αὐτοὺς οἶκος Ἰσραὴλ (Brenton's whole 39:12).
+  { usfm: 'ezk 21:14', tail: 'lest the heart should faint', greek: 'ezk 21:15' },
+  { usfm: 'ezk 21:25', tail: 'thus says the Lord;', greek: 'ezk 21:26' },
+  { usfm: 'ezk 29:15', head: 'and it shall be a base kingdom', greek: 'ezk 29:14' },
+  { usfm: 'ezk 39:11', tail: 'and there they shall bury Gog and all his multitude: and the place shall then be called the burial-place of Gog.', greek: 'ezk 39:12' },
+  { usfm: 'ezk 39:12', head: 'And the house of Israel shall bury them, that the land may be cleansed in the space of seven months.', greek: 'ezk 39:13' },
+  // Ezra 8:34 ends ἐν τῷ καιρῷ ἐκείνῳ. Hosea 10:3 ends ὁ δὲ βασιλεὺς τί ποιήσει ἡμῖν.
+  { usfm: 'ezr 8:35', head: 'At that time', greek: 'ezr 8:34' },
+  { usfm: 'hos 10:4', head: 'and what should a king do for us,', greek: 'hos 10:3' },
+  // Isaiah: 27:4 ends κατακέκαυμαι; 34:10 καὶ εἰς χρόνον πολύν; 37:3 opens καὶ εἶπαν αὐτῷ Τάδε λέγει Ἑζεκίας; 46:2 ἐκλελυμένῳ καὶ πεινῶντι, οὐκ ἰσχύοντι ἅμα; 48:3 τὰ πρότερα ἔτι ἀνήγγειλα.
+  { usfm: 'isa 27:5', head: 'I am burnt up;', greek: 'isa 27:4' },
+  { usfm: 'isa 34:11', head: 'and for a long time', greek: 'isa 34:10' },
+  { usfm: 'isa 37:2', tail: 'And they said to him, Thus says Ezekias,', greek: 'isa 37:3' },
+  { usfm: 'isa 46:1', tail: 'exhausted, hungry, and at the same time helpless man;', greek: 'isa 46:2' },
+  { usfm: 'isa 48:2', tail: 'The former things I have already declared;', greek: 'isa 48:3' },
+  // Jeremiah (Swete's numbers): 27:42 opens τόξον καὶ ἐνχειρίδιον; 33:8 ends Θανάτῳ ἀποθανῇ; 38:15 opens Οὕτως εἶπεν Κύριος; 39:14 Οὕτως εἶπεν Κύριος Παντοκράτωρ; 49:15 ends Ἐὰν ὑμεῖς δῶτε τὸ πρόσωπον ὑμῶν εἰς Αἴγυπτον ... κατοικεῖν.
+  { usfm: 'jer 27:41', tail: 'holding bow and dagger:', greek: 'jer 27:42' },
+  { usfm: 'jer 33:9', head: 'You shall surely die,', greek: 'jer 33:8' },
+  { usfm: 'jer 38:14', tail: 'thus says the Lord.', greek: 'jer 38:15' },
+  { usfm: 'jer 39:13', tail: 'Thus says the Lord Almighty;', greek: 'jer 39:14' },
+  { usfm: 'jer 49:16', head: 'If you⌃ set your face toward Egypt, and go in there to dwell;', greek: 'jer 49:15' },
+  // Job: 33:9 opens διότι λέγεις Καθαρός εἰμι; 36:16 ends ἄβυσσος, κατάχυσις ὑποκάτω αὐτῆς, καὶ κατέβη τράπεζά σου; 38:27 opens τοῦ χορτάσαι ἄβατον καὶ ἀοίκητον. Joshua 21:20 ends ἀπὸ φυλῆς Ἐφράιμ.
+  { usfm: 'job 33:8', tail: 'because you say, I am pure, not having sinned;', greek: 'job 33:9' },
+  { usfm: 'job 36:17', head: 'there is a deep gulf and a rushing stream beneath it, and your table came down full of fatness.', greek: 'job 36:16' },
+  { usfm: 'job 38:26', tail: 'so as to feed the untrodden and uninhabited land,', greek: 'job 38:27' },
+  { usfm: 'jos 21:21', head: 'out of the tribe of Ephraim;', greek: 'jos 21:20' },
+  // Lamentations: 3:53 is ἐθανάτωσαν ἐν λάκκῳ ζωήν μου ('without cause,' is δωρεάν at the end of 3:52); 4:18 opens Τιαδή. Ἀπεσκοπεύσαμεν εἰς ἔθνος οὐ σῶζον and 4:19 Κώφ. Ἤγγικεν ὁ καιρὸς ἡμῶν.
+  { usfm: 'lam 3:52', mid: 'destroyed my life in a pit', at: 'start', greek: 'lam 3:53' },
+  { usfm: 'lam 4:17', tail: 'TSADE. We looked to a nation that could not save.', greek: 'lam 4:18' },
+  { usfm: 'lam 4:18', tail: 'KOPH. Our time has drawn near, our days are fulfilled, our time is come.', greek: 'lam 4:19' },
+  // Malachi 3:9 ends τὸ ἔτος συνετελέσθη. Nahum 3:3 ends ἀπὸ πλήθους πορνείας. Nehemiah 6:12 ends καὶ Τωβιὰ καὶ Σαναβαλλὰτ ἐμισθώσαντο; 10:14 ends υἱοὶ Βανί.
+  { usfm: 'mal 3:10', head: 'The year is completed,', greek: 'mal 3:9' },
+  { usfm: 'nam 3:4', head: 'because of the abundance of fornication:', greek: 'nam 3:3' },
+  { usfm: 'neh 6:13', head: 'and Tobias and Sanaballat had hired', greek: 'neh 6:12' },
+  { usfm: 'neh 10:15', head: 'the sons of Bani,', greek: 'neh 10:14' },
+  // Numbers 15:20 opens ἀπαρχὴν φυράματος ὑμῶν; 16:37 ends τῶν ἁμαρτωλῶν τούτων ἐν ταῖς ψυχαῖς αὐτῶν.
+  { usfm: 'num 15:19', tail: 'the first fruits of your dough.', greek: 'num 15:20' },
+  { usfm: 'num 16:38', head: 'of these sinners against their own souls,', greek: 'num 16:37' },
+  // Proverbs: 23:31 is μὴ μεθύσκεσθε ἐν οἴνοις; 24:72 opens μετὰ βουλῆς πάντα ποίει; 25:8 ends ἡνίκα ἄν σε ὀνειδίσῃ ὁ σὸς φίλος; Swete's 29:43 (στόμα αὐτῆς διήνοιξεν) and 29:44 (ἰσχὺν καὶ εὐπρέπειαν ἐνεδύσατο) are Brenton's 31:26 and 31:25.
+  { usfm: 'pro 23:30', tail: 'Be not drunk with wine; but converse with just men, and converse with them openly.', greek: 'pro 23:31' },
+  { usfm: 'pro 31:3', tail: 'Do all things with counsel: drink wine with counsel.', greek: 'pro 24:72' },
+  { usfm: 'pro 25:9', head: 'Whenever your friend shall reproach you,', greek: 'pro 25:8' },
+  { usfm: 'pro 31:25', head: 'She puts on strength and honor; and rejoices in the last days.', greek: 'pro 29:44' },
+  { usfm: 'pro 31:26', head: 'But she opens her mouth wisely, and according to law.', greek: 'pro 29:43' },
+  // Psalms (the USFM's verse, the title not counted): Swete's 89:14 ends εὐφράνθημεν ἐν πάσαις ταῖς ἡμέραις ἡμῶν; 100:3 ends οὐκ ἐκολλήθη μοι καρδία σκαμβή; 101:7 ends ὡσεὶ νυκτικόραξ ἐν οἰκοπέδῳ; 107:8 opens ὁ θεὸς ἐλάλησεν ἐν τῷ ἁγίῳ αὐτοῦ; 145:9 Κύριος φυλάσσει τοὺς προσηλύτους.
+  { usfm: 'psa 89:15', head: 'let us rejoice in all our days,', greek: 'psa 89:14' },
+  { usfm: 'psa 100:4', head: 'A perverse heart has not cleaved to me;', greek: 'psa 100:3' },
+  { usfm: 'psa 101:7', head: 'I have become like an owl in a ruined house.', greek: 'psa 101:7' },
+  { usfm: 'psa 107:6', tail: 'God has spoken in his sanctuary;', greek: 'psa 107:8' },
+  { usfm: 'psa 145:8', tail: 'the Lord preserves the strangers;', greek: 'psa 145:9' },
+  // Song of Solomon 7:1 opens Τί ὄψεσθε ἐν τῇ Σουμανείτιδι; ἡ ἐρχομένη ὡς χοροὶ τῶν παρεμβολῶν.
+  { usfm: 'sng 6:12', tail: 'What will you⌃ see in the Sunamite? She comes as bands of armies.', greek: 'sng 7:1' },
+  // The story's sweep of the same chapters: Judges 5:11 opens διηγεῖσθε; Ezekiel 21:21 ends ἐκ δεξιῶν αὐτοῦ; Numbers 16:13 ends κατάρχεις ἡμῶν ἄρχων.
+  { usfm: 'jdg 5:10', tail: 'declare', greek: 'jdg 5:11' },
+  { usfm: 'ezk 21:22', head: 'On his right', greek: 'ezk 21:21' },
+  { usfm: 'num 16:14', head: 'You are a prince,', greek: 'num 16:13' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

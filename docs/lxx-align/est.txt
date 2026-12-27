@@ -15,9 +15,9 @@ Morpheus mapping: 12.
 | Esther 6 | 14 | 362 | 283 | 78.2% | 42.0% | — |
 | Esther 7 | 10 | 237 | 185 | 78.1% | 44.3% | — |
 | Esther 8 | 17 | 872 | 592 | 67.9% | 40.9% | — |
-| Esther 9 | 31 | 598 | 430 | 71.9% | 45.2% | — |
+| Esther 9 | 31 | 598 | 433 | 72.4% | 45.5% | — |
 | Esther 10 | 3 | 295 | 226 | 76.6% | 52.2% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Esther | 166 | 5,830 | 4,281 | 73.4% | 45.8% | — |
+| Esther | 166 | 5,830 | 4,284 | 73.5% | 45.8% | — |

@@ -24,9 +24,9 @@ Morpheus mapping: 12.
 | Deuteronomy 15 | 23 | 580 | 432 | 74.5% | 52.2% | — |
 | Deuteronomy 16 | 22 | 558 | 446 | 79.9% | 51.3% | — |
 | Deuteronomy 17 | 20 | 524 | 403 | 76.9% | 47.7% | — |
-| Deuteronomy 18 | 22 | 465 | 340 | 73.1% | 44.3% | — |
+| Deuteronomy 18 | 22 | 465 | 342 | 73.5% | 44.3% | — |
 | Deuteronomy 19 | 21 | 531 | 396 | 74.6% | 48.4% | — |
-| Deuteronomy 20 | 20 | 495 | 377 | 76.2% | 47.1% | — |
+| Deuteronomy 20 | 20 | 495 | 383 | 77.4% | 48.1% | — |
 | Deuteronomy 21 | 23 | 547 | 439 | 80.3% | 49.9% | — |
 | Deuteronomy 22 | 30 | 664 | 505 | 76.1% | 43.8% | — |
 | Deuteronomy 23 | 25 | 462 | 354 | 76.6% | 47.2% | — |
@@ -44,4 +44,4 @@ Morpheus mapping: 12.
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Deuteronomy | 958 | 22,501 | 18,102 | 80.4% | 54.5% | 836 (3.7%) |
+| Deuteronomy | 958 | 22,501 | 18,110 | 80.5% | 54.5% | 836 (3.7%) |
