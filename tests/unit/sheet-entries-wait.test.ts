@@ -1,9 +1,9 @@
 // tests/unit/sheet-entries-wait.test.ts — a step file that opens the app again after cleanup() waits for the closed sheets' history traversals first (mw-fnvjof.17.336, from mw-fnvjof.17.326's finding).
 // Unmounting an open sheet steps history back (src/ui/sheetBack.ts) and jsdom lands that popstate a task later, on a loaded host later still. A scenario that ends with a sheet open and a next one
 // that sets its address before the traversal lands opens on the screen beneath (Today), as reading-plan did before mw-5r3p30.629. tests/support/sheet-history.ts sheetEntriesGone() is the wait: no sheet depth is left.
-// A step file that queries role 'dialog' or uses tests/support/find-dialog.ts (it opens a sheet) and, in one function, calls cleanup() and then render(<App ... must call `await sheetEntriesGone()` between them, or be on NOT_YET below.
+// A step file that queries role 'dialog', uses tests/support/find-dialog.ts or imports ./open-tutor (it opens a sheet) and, in one function, calls cleanup() and then render(<App ... must call `await sheetEntriesGone()` between them, or be on NOT_YET below.
 // NOT_YET is the files not yet swept (the sweep is mechanical: import sheetEntriesGone from tests/support/sheet-history and await it right after cleanup()): a story takes a file off the list when it adds the wait,
-// so the list only shrinks. A file that is not an offender, or is an offender with its wait added, fails its own entry here until it is removed.
+// so the list only shrinks (it grows only when the guard learns to see more files). A file that is not an offender, or is an offender with its wait added, fails its own entry here until it is removed.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -11,6 +11,7 @@ const DIR = 'features/steps';
 
 /** Step files that open a sheet and render the App after a cleanup() with no sheetEntriesGone() between: not yet swept, reason: the wait was never added (mw-fnvjof.17.326's finding). */
 const NOT_YET: string[] = [
+  'features/steps/about-you.steps.tsx',
   'features/steps/app-missing.steps.tsx',
   'features/steps/app-on-phone.steps.tsx',
   'features/steps/ask-for-book.steps.tsx',
@@ -50,6 +51,7 @@ const NOT_YET: string[] = [
   'features/steps/long-question.steps.tsx',
   'features/steps/maps.steps.tsx',
   'features/steps/memorize.steps.tsx',
+  'features/steps/memory-tutor.steps.tsx',
   'features/steps/number-sheet.steps.tsx',
   'features/steps/old-testament.steps.tsx',
   'features/steps/one-frontier.steps.tsx',
@@ -74,8 +76,10 @@ const NOT_YET: string[] = [
   'features/steps/sermons.steps.tsx',
   'features/steps/share-references.steps.tsx',
   'features/steps/share-target.steps.tsx',
+  'features/steps/sheet-back.steps.tsx',
   'features/steps/speaking-interruptions.steps.tsx',
   'features/steps/study-resources.steps.tsx',
+  'features/steps/study-way.steps.tsx',
   'features/steps/talk-bridge.steps.tsx',
   'features/steps/talk-pictures.steps.tsx',
   'features/steps/tap-guard.steps.tsx',
@@ -117,8 +121,8 @@ function unwaitedCleanups(text: string): number[] {
   return found;
 }
 
-/** Whether the file opens a sheet in a step: it asks for a role 'dialog', or reads one through tests/support/find-dialog.ts (mw-fi2wq9i.48). */
-const opensSheets = (text: string): boolean => /ByRole\(\s*['"]dialog['"]|support\/find-dialog['"]/.test(text);
+/** Whether the file opens a sheet in a step: it asks for a role 'dialog', or reads one through tests/support/find-dialog.ts (mw-fi2wq9i.48) or imports ./open-tutor, whose helpers open and read the Talk sheet (mw-fi2wq9i.71). */
+const opensSheets = (text: string): boolean => /ByRole\(\s*['"]dialog['"]|support\/find-dialog['"]|from\s+['"]\.\/open-tutor['"]/.test(text);
 
 const stepFiles = readdirSync(DIR)
   .filter((name) => /\.steps\.tsx?$/.test(name))
@@ -140,6 +144,12 @@ describe('a step file that opens the app again waits for the closed sheets first
 
   it.each(NOT_YET)('%s is still an offender (take it off the list when its wait is added)', (file) => {
     expect(offenders.has(file)).toBe(true);
+  });
+
+  it('counts a step file that reads its sheets only through ./open-tutor (mw-fi2wq9i.71)', () => {
+    expect(opensSheets("import { openTutor } from './open-tutor';")).toBe(true);
+    expect(opensSheets("import { queryTalkSheet } from './open-tutor';")).toBe(true);
+    expect(opensSheets("import { render } from '@testing-library/react';")).toBe(false);
   });
 
   it('flags a cleanup then a render with no wait, and passes one with the wait', () => {
