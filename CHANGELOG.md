@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.744
+_2026-12-27_
+- Fixed: When you take words out of your notes, your Index or About you, or ask the tutor to, its earlier answers no longer pass them on.
+
 ## 0.7.743
 _2026-12-27_
 - Fixed: In the Greek Old Testament, Asaph the singer and the town Kir-heres no longer show as King Asa and Hades.
