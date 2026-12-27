@@ -5,7 +5,9 @@
 // That rule, the four lines and the never-throws loop are voice-kit/talks' applyNoteUpdates (mw-o480n1.7); this file gives it Lampas's NoteStore.
 // `wished_notes` are names of notes the tutor would have used had they existed: they are counted and the last names kept (Settings > About), nothing else.
 import { applyNoteUpdates, type NoteStore, type NotesChange, type NoteUpdate } from 'voice-kit/talks';
-import { appendToIndex, appendToNote, clearOfferNo, keepWishedNotes, memoryName, putNote, removeNote, setIndex, type NoLang } from '../data/repositories/memory';
+import { appendToIndex, appendToNote, clearOfferNo, getIndex, getNote, keepWishedNotes, memoryName, putNote, removeNote, setIndex, type NoLang } from '../data/repositories/memory';
+import { forgetKeptAnswers } from '../data/repositories/talks';
+import { takesOut } from '../data/takesOut';
 
 /** One entry of `memory_update`: exactly one of append, replace or remove (the answer guard checks); the grind's flag for his own words only with the last two. The kit's NoteUpdate. */
 export type MemoryUpdate = NoteUpdate;
@@ -23,12 +25,22 @@ export type MemoryResult = NotesChange;
 
 const INDEX = 'index';
 
-/** Lampas's notes as the kit sees them: book:/word:/topic: names through memoryName, and 'index' for the index body. */
+/** What is kept under `name` now: the index body he or the tutor wrote, or the note; '' when there is none. */
+const keptUnder = async (name: string): Promise<string> => (name === INDEX ? (await getIndex()).body : ((await getNote(name))?.text ?? ''));
+
+/** Lampas's notes as the kit sees them: book:/word:/topic: names through memoryName, and 'index' for the index body. A remove, or a replace that takes words out, stops the talks repeating earlier
+ *  answers, which may hold them, as a delete on the Memory page does (mw-fi2wq9i.65); the answer that did it is one of them. */
 const notes: NoteStore = {
   nameOf: (raw) => (raw === INDEX ? INDEX : memoryName(raw)),
   append: (name, text, when) => (name === INDEX ? appendToIndex(text, 'tutor', when) : appendToNote(name, text, 'tutor', when)),
-  replace: (name, text, when) => (name === INDEX ? setIndex(text, 'tutor', when) : putNote(name, text, 'tutor', when)),
+  replace: async (name, text, when) => {
+    const before = await keptUnder(name);
+    const result = await (name === INDEX ? setIndex(text, 'tutor', when) : putNote(name, text, 'tutor', when));
+    if (result === 'saved' && takesOut(before, text)) await forgetKeptAnswers();
+    return result;
+  },
   remove: async (name, when) => {
+    if ((await keptUnder(name)) !== '') await forgetKeptAnswers();
     if (name === INDEX) await setIndex('', 'tutor', when);
     else await removeNote(name);
     return 'saved';

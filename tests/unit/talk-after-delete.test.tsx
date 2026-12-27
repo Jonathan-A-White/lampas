@@ -1,5 +1,5 @@
 // What he deletes in Settings > Memory or About you is not repeated by a talk (mw-fi2wq9i.52): the next request goes under a new talk name, so the mill's own session does not remember it, holds one
-// fixed sentence for each earlier answer and no summary of them. His screen keeps every turn.
+// fixed sentence for each earlier answer and no summary of them. His screen keeps every turn. The same for words he takes out by an edit, or has the tutor take out (mw-fi2wq9i.65).
 import 'fake-indexeddb/auto';
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -7,8 +7,8 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 import { AboutYouScreen } from '../../src/AboutYouScreen';
 import type { Chapter } from '../../src/data/chapter';
 import { db } from '../../src/data/db';
-import { getIndex, listNotes, putNote, setIndex } from '../../src/data/repositories/memory';
-import { getProfile, keepProfileNote, learnFromTalk } from '../../src/data/repositories/profile';
+import { getIndex, getNote, listNotes, putNote, setIndex } from '../../src/data/repositories/memory';
+import { getProfile, keepProfileNote, learnFromTalk, saveProfile } from '../../src/data/repositories/profile';
 import { addTurn, getTalkSummary, keepTalkSummary, listTurns } from '../../src/data/repositories/talks';
 import { MemoryScreen } from '../../src/MemoryScreen';
 import type { TalkAnswer, TalkRequest, TalkScope } from '../../src/services/talk';
@@ -163,5 +163,197 @@ describe('an answer still on its way when he deletes', () => {
     expect(await getTalkSummary(REF)).toBeUndefined();
     const next = await says('Tell me more');
     expect(JSON.stringify(next.request)).not.toContain('Zebedee');
+  });
+});
+
+const KEPT = 'I read in the evening.';
+const BOTH = `${KEPT}\n${NOTE}`;
+
+/** He writes `value` in the field named `label`. */
+const type = async (label: string, value: string) => fireEvent.change(await screen.findByLabelText(label), { target: { value } });
+const leave = (label: string) => fireEvent.blur(screen.getByLabelText(label));
+
+describe('after he takes words out with Edit and Save', () => {
+  it('a note in Settings > Memory: the next request goes under a new talk name', async () => {
+    await putNote('book:Romans', BOTH, 'me');
+    const old = await talkedBefore();
+    render(<MemoryScreen />);
+    await tap('Edit: book:Romans');
+    await type('Note: book:Romans', KEPT);
+    await tap('Save');
+    await screen.findByRole('button', { name: 'Edit: book:Romans' });
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('a note the tutor learned, in About you', async () => {
+    await keepProfileNote(NOTE);
+    const old = await talkedBefore();
+    render(<AboutYouScreen />);
+    await tap(`Edit: ${NOTE}`);
+    await type('Note', KEPT);
+    await tap('Save');
+    await screen.findByRole('button', { name: `Edit: ${KEPT}` });
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('a thing the tutor learned, in About you', async () => {
+    await learnFromTalk(REF, [{ field: 'background', value: NOTE }]);
+    const old = await talkedBefore();
+    render(<AboutYouScreen />);
+    await tap(`Change Background: ${NOTE}`);
+    await type('Learned value', KEPT);
+    await tap('Save');
+    await screen.findByRole('button', { name: `Change Background: ${KEPT}` });
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('a note edited only to add a line leaves the talk its name', async () => {
+    await putNote('book:Romans', NOTE, 'me');
+    const old = await talkedBefore();
+    render(<MemoryScreen />);
+    await tap('Edit: book:Romans');
+    await type('Note: book:Romans', BOTH);
+    await tap('Save');
+    await screen.findByRole('button', { name: 'Edit: book:Romans' });
+    cleanup();
+    expect((await says('Tell me more')).talk).toBe(old);
+  });
+});
+
+describe('after he takes words out of a field saved as he types', () => {
+  it('a line out of the Index, then the field left', async () => {
+    await setIndex(BOTH, 'me');
+    const old = await talkedBefore();
+    render(<MemoryScreen />);
+    await type('Index', KEPT);
+    leave('Index');
+    await waitFor(async () => expect((await getIndex()).body).toBe(KEPT));
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('Background emptied of the words, then the field left', async () => {
+    await saveProfile({ background: BOTH });
+    const old = await talkedBefore();
+    render(<AboutYouScreen />);
+    await type('Background', KEPT);
+    leave('Background');
+    await waitFor(async () => expect((await getProfile()).background).toBe(KEPT));
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('Background, with the screen left while the field is open', async () => {
+    await saveProfile({ background: BOTH });
+    const old = await talkedBefore();
+    render(<AboutYouScreen />);
+    await type('Background', KEPT);
+    await waitFor(async () => expect((await getProfile()).background).toBe(KEPT));
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('Background, with the app put away while the field is open', async () => {
+    await saveProfile({ background: BOTH });
+    const old = await talkedBefore();
+    render(<AboutYouScreen />);
+    await type('Background', KEPT);
+    await waitFor(async () => expect((await getProfile()).background).toBe(KEPT));
+    // nothing is unmounted and nothing is blurred: the phone may close the app from here
+    const hidden = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    fireEvent(document, new Event('visibilitychange'));
+    await waitFor(async () => expect((await listTurns(REF))[0].forgotten).toBe(true));
+    hidden.mockRestore();
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it.each(['Age', 'Why'])('%s emptied, then the field left', async (label) => {
+    await saveProfile(label === 'Age' ? { age: 'Zebedee' } : { why: NOTE });
+    const old = await talkedBefore();
+    render(<AboutYouScreen />);
+    await type(label, '');
+    leave(label);
+    cleanup();
+    await goesUnderANewName(old);
+  });
+
+  it('a letter typed and taken back in the Index before the field is left: the talk keeps its name', async () => {
+    await setIndex(NOTE, 'me');
+    const old = await talkedBefore();
+    render(<MemoryScreen />);
+    await type('Index', `${NOTE} x`);
+    await type('Index', NOTE.slice(0, -2));
+    await type('Index', NOTE);
+    leave('Index');
+    await waitFor(async () => expect((await getIndex()).body).toBe(NOTE));
+    cleanup();
+    expect((await says('Tell me more')).talk).toBe(old);
+  });
+});
+
+describe('after the tutor takes words out because he asked', () => {
+  /** An answer that changes memory, a millisecond or more after he asked, as a real one does (a fake answer can come back in the same one). */
+  const changes = (update: NonNullable<TalkAnswer['memory_update']>) => async (): Promise<TalkAnswer> => {
+    const called = Date.now();
+    await waitFor(() => expect(Date.now()).toBeGreaterThan(called));
+    return { answer: REPEATED, words: [], memory_update: update };
+  };
+  const OTHER = 'rom.9';
+
+  /** The turn that asks for the change, then what the next requests of this talk and of another one carry. */
+  async function goneFromBothTalks(update: NonNullable<TalkAnswer['memory_update']>): Promise<void> {
+    const old = await talkedBefore();
+    const when = Date.now() - HOUR;
+    await addTurn(OTHER, 'Who is Israel?', REPEATED, [], when);
+    await says('Forget that', changes(update));
+    const next = await says('Tell me more');
+    expect(next.talk).not.toBe(old);
+    expect(next.talk).toMatch(/^rom\.8@\d+$/);
+    expect(next.request.history?.map((h) => h.a)).not.toContain(REPEATED);
+    expect(next.request.summary).toBeUndefined();
+    const result = renderHook(() => useTalk('rom', 9, () => undefined)).result;
+    asked.mockImplementationOnce(async () => ({ answer: 'Yes.', words: [] }));
+    const from = asked.mock.calls.length;
+    act(() => result.current.say(scope, 'And here?'));
+    await waitFor(async () => expect(await listTurns(OTHER)).toHaveLength(2));
+    const [request, options] = asked.mock.calls[from] as [TalkRequest, AskOptions];
+    expect(options.talk).not.toBe(`${OTHER}@${when}`);
+    expect(request.history?.map((h) => h.a)).not.toContain(REPEATED);
+  }
+
+  it('a note removed', async () => {
+    await putNote('book:Romans', NOTE, 'me');
+    await goneFromBothTalks([{ name: 'book:Romans', remove: true, directed: true }]);
+    expect(await listNotes()).toEqual([]);
+  });
+
+  it('the Index removed', async () => {
+    await setIndex(NOTE, 'me');
+    await goneFromBothTalks([{ name: 'index', remove: true, directed: true }]);
+    expect((await getIndex()).body).toBe('');
+  });
+
+  it('a note replaced, a line taken out', async () => {
+    await putNote('book:Romans', BOTH, 'me');
+    await goneFromBothTalks([{ name: 'book:Romans', replace: KEPT, directed: true }]);
+    expect((await getNote('book:Romans'))?.text).toBe(KEPT);
+  });
+
+  it('the Index replaced, a line taken out', async () => {
+    await setIndex(BOTH, 'me');
+    await goneFromBothTalks([{ name: 'index', replace: KEPT, directed: true }]);
+    expect((await getIndex()).body).toBe(KEPT);
+  });
+
+  it('an append takes nothing out: the talk keeps its name', async () => {
+    await putNote('book:Romans', NOTE, 'me');
+    const old = await talkedBefore();
+    await says('Note that', changes([{ name: 'book:Romans', append: KEPT }]));
+    expect((await getNote('book:Romans'))?.text).toBe(`${NOTE}\n${KEPT}`);
+    expect((await says('Tell me more')).talk).toBe(old);
   });
 });
