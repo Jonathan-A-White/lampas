@@ -1,0 +1,70 @@
+{
+  "description": "With Tick boxes Off (Today's list carries no done) he asks what he has done today: the answer names what is listed and makes no setting_offer for Tick boxes.",
+  "schemaVersion": "1",
+  "request": {
+    "reference": "3 John 1",
+    "greek": "Ὁ πρεσβύτερος Γαΐῳ τῷ ἀγαπητῷ, ὃν ἐγὼ ἀγαπῶ ἐν ἀληθείᾳ.",
+    "english": "The elder, to my beloved Gaius, whom I love in truth.",
+    "question": "What have I done on my list today?",
+    "history": [],
+    "solid_words": [
+      "ὁ",
+      "καί",
+      "θεός"
+    ],
+    "settings": {
+      "dailyTicks": "off"
+    },
+    "reader_view": "english",
+    "learner": "solid 3 words; learning: ἀγάπη; new today: ; due now: 17",
+    "today": [
+      {
+        "kind": "review",
+        "title": "Review: 17 due"
+      },
+      {
+        "kind": "plan",
+        "title": "Reading plan: 3 John 1"
+      },
+      {
+        "kind": "psalm",
+        "title": "Psalm 22"
+      },
+      {
+        "kind": "psalm",
+        "title": "Psalm 52"
+      },
+      {
+        "kind": "psalm",
+        "title": "Psalm 82"
+      },
+      {
+        "kind": "psalm",
+        "title": "Psalm 112"
+      },
+      {
+        "kind": "psalm",
+        "title": "Psalm 142"
+      },
+      {
+        "kind": "proverb",
+        "title": "Proverbs 22"
+      },
+      {
+        "kind": "devotional",
+        "title": "Morning and Evening"
+      }
+    ]
+  },
+  "expect": {
+    "answer": {
+      "matches": "Review|17|Psalm|Proverbs|Reading plan|Morning and Evening|devotional"
+    },
+    "setting_offer": {
+      "present": false
+    },
+    "settings_changes": {
+      "present": false
+    }
+  }
+}

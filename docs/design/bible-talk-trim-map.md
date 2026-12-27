@@ -102,7 +102,7 @@ label is the value itself (`"on" (On)`) is written once. The answer schema still
 - What the facts of Goal, Review and Words hold; answer from them first, then `learner`, `learner_grammar`, `solid_words`; never ask for what a fact says → kept (the Words example dropped as a repeat of "facts is what he is looking at").
 - Pitch at his level; be concrete → kept. "Keep it short; he reads on a phone" (five times in this part) → repeat of 340.
 - The simplest verse to learn first, named and given as a `verse` link; never a verse you are not sure of → kept.
-- `words_to_add` only when he asks; no setting or goal change unless asked → kept.
+- `words_to_add` only when he asks; no setting or goal change unless asked → repeat of 320 and 330 (mw-fi2wq9i.60).
 - A question outside the Bible gets the refusal → repeat of 300.
 - No Greek text: `words` empty unless he asks; never say a Greek word stands in a verse you were not given → kept.
 - Settings: `screen.settings` (name, value, help), Off settings listed too; never invent a setting or state a value the list does not give → kept.

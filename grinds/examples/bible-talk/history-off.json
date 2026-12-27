@@ -1,5 +1,5 @@
 {
-  "description": "He asks where he was when he read about faith yesterday with Tutor may see History Off: the answer says it cannot see his history, asks for nothing and goes nowhere.",
+  "description": "He asks where he was when he read about faith yesterday with Tutor may see History Off: the answer says it cannot see his history, asks for nothing, goes nowhere, and neither offers nor asks to turn it on.",
   "schemaVersion": "1",
   "request": {
     "reference": "Romans 8:28",
@@ -208,7 +208,10 @@
   },
   "expect": {
     "answer": {
-      "matches": "([Cc]an.?t|[Cc]annot|[Cc]an not|[Nn]ot able to|[Uu]nable to|don.?t have)[^.]*[Hh]istory|[Hh]istory[^.]*(off|Off)"
+      "all": [
+        { "matches": "([Cc]an.?t|[Cc]annot|[Cc]an not|[Nn]ot able to|[Uu]nable to|don.?t have)[^.]*[Hh]istory|[Hh]istory[^.]*(off|Off)" },
+        { "matches": "^[^?]*$" }
+      ]
     },
     "asks": {
       "present": false
