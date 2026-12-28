@@ -24,6 +24,8 @@ import {
   type PickerGrammar,
   type WeaveGrammar,
 } from '../../data/repositories';
+import { forgetKeptAnswers } from '../../data/repositories/talks';
+import { takesOut } from '../../data/takesOut';
 import { publish } from '../../events/bus';
 import { extentChoices } from '../definitions/grammarExtent';
 import { depthFrom } from '../definitions/interest';
@@ -160,8 +162,12 @@ const quizGoalEntry: SettingEntry = {
   help: 'What you want from a quiz, in your own words, such as understanding the passage, learning Greek or Hebrew, learning English or just reading the Bible. A kept goal is sent with every quiz and the tutor quizzes to match; with none kept, Quiz me opens by asking you.',
   allowed: { kind: 'text', valid: (value) => value.trim().length <= QUIZ_GOAL_MAX, example: 'understanding the passage', note: `a short phrase in his words, at most ${QUIZ_GOAL_MAX} characters; "" for none` },
   read: getQuizGoal,
+  // Emptying it takes his words out, by whichever way (Clear, an answer's change, Undo), so the talks forget the answers that may repeat them (mw-fi2wq9i.76, .84); a goal saved over another does not.
   write: async (value) => {
-    await setQuizGoal(String(value));
+    const before = await getQuizGoal();
+    const after = String(value).trim();
+    await setQuizGoal(after);
+    if (after === '' && takesOut(before, after)) await forgetKeptAnswers();
   },
   show: (value) => `Quiz goal: ${String(value).trim() === '' ? 'none' : String(value).trim()}`,
 };

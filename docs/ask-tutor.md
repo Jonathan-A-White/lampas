@@ -771,7 +771,8 @@ Words taken out in any other way do the same (mw-fi2wq9i.65), when `takesOut(bef
 moved, respaced or re-punctuated take nothing out): Save on a note or a learned thing; the Index, Age, Background and Why, which save as he types and so
 are compared when he leaves the field or the screen, or puts the app away (`src/useWordsTakenOut.ts`); and a remove, or a replace that takes a word out, that he asks the tutor
 for (`src/talk/memoryUpdate.ts`; the answer that did it is marked too). The taps for how fast and how he learns best are choices, not words of his.
-In My study way, Delete and a Save that takes a word out do it too, as does Clear of the quiz goal in Settings; a new goal saved over the old one does
+In My study way, Delete and a Save that takes a word out do it too, as does emptying the quiz goal, whether by Clear in Settings, by an answer's
+`settings_changes` or by Undo on its line (the setting's `write`, `src/settings/entries/study.ts`, mw-fi2wq9i.84); a new goal saved over the old one does
 not (a goal moves on as he learns and is no fact about him, mw-fi2wq9i.76).
 
 Deleting places from History (Delete everything, Delete this stop, Delete this day) forgets less (mw-fi2wq9i.76): when a visit went, `forgetHistoryAnswers`

@@ -19,6 +19,7 @@ import { MemoryScreen } from '../../src/MemoryScreen';
 import type { TalkAnswer, TalkRequest, TalkScope } from '../../src/services/talk';
 import type { AskOptions } from '../../src/services/tutor';
 import { StudyWayScreen } from '../../src/StudyWayScreen';
+import { ChangeRow } from '../../src/Talk';
 import { useTalk } from '../../src/useTalk';
 import { DAY, go, made, MIN } from '../support/history-samples';
 import { QuizGoalControl, rowOf } from '../support/settings';
@@ -576,6 +577,65 @@ describe('after he clears his quiz goal', () => {
     await screen.findByText('Kept: to read John');
     cleanup();
     expect((await says('Tell me more')).talk).toBe(old);
+  });
+});
+
+// The goal is also emptied by the tutor (an answer's settings_changes) and by Undo on a goal it set (mw-fi2wq9i.84).
+describe('after his quiz goal is emptied by the tutor or by Undo', () => {
+  /** An answer that changes the goal, a millisecond or more after he asked, as a real one does. */
+  const setsGoal = (value: string, answer: string) => async (): Promise<TalkAnswer> => {
+    const called = Date.now();
+    await waitFor(() => expect(Date.now()).toBeGreaterThan(called));
+    return { answer, words: [], settings_changes: [{ key: 'quizGoal', value }] };
+  };
+
+  const goal = async () => (await db.settings.get('quizGoal'))?.value;
+
+  /** The next request: a new talk name, nothing of the goal in it, and both earlier answers in the fixed sentence; the one after it keeps the name. */
+  async function forgetsTheGoal(old: string): Promise<void> {
+    const next = await says('Tell me more');
+    expect(next.talk).not.toBe(old);
+    expect(next.talk).toMatch(/^rom\.8@\d+$/);
+    expect(JSON.stringify(next.request)).not.toContain('Zebedee');
+    expect(next.request.history?.map((h) => h.a)).toEqual([FORGOTTEN, FORGOTTEN]);
+    expect(next.request.summary).toBeUndefined();
+    expect((await says('And then?')).talk).toBe(next.talk);
+  }
+
+  it('an answer whose settings_changes empties it: still shown to him, not told again', async () => {
+    await db.settings.put({ key: 'quizGoal', value: NOTE });
+    const old = await talkedBefore();
+    await says('Clear my quiz goal', setsGoal('', `I cleared your goal: ${NOTE}`));
+    expect(await goal()).toBe('');
+    expect((await listTurns(REF))[1].a).toBe(`I cleared your goal: ${NOTE}`);
+    await forgetsTheGoal(old);
+  });
+
+  it('Undo on the line of a goal the tutor set', async () => {
+    const old = await talkedBefore();
+    await says('Make that my quiz goal', setsGoal(NOTE, REPEATED));
+    expect(await goal()).toBe(NOTE);
+    const turn = (await listTurns(REF))[1];
+    render(<ChangeRow turn={turn} change={turn.changes![0]} index={0} />);
+    await tap('Undo Quiz goal');
+    await waitFor(async () => expect((await listTurns(REF))[1].changes![0].undone).toBe(true));
+    cleanup();
+    expect(await goal()).toBe('');
+    await forgetsTheGoal(old);
+  });
+
+  it.each([
+    ['set where there was none', undefined],
+    ['set over another', 'to read John'],
+    ['set to what it was', NOTE],
+  ])('a goal the tutor SETS forgets nothing: %s', async (_case, before) => {
+    if (before !== undefined) await db.settings.put({ key: 'quizGoal', value: before });
+    const old = await talkedBefore();
+    await says('Make that my quiz goal', setsGoal(NOTE, 'Done.'));
+    expect(await goal()).toBe(NOTE);
+    const next = await says('Tell me more');
+    expect(next.talk).toBe(old);
+    expect(next.request.history?.[0].a).toBe(REPEATED);
   });
 });
 
