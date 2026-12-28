@@ -8,6 +8,7 @@ import { copyChip, hebrewLinkLemma, mapChip, placeOf, verseChips, wordChips } fr
 import type { MapCard } from '../../src/maps/types';
 import { TEST_CARDS } from '../support/test-maps';
 import type { StudyResources } from '../../src/data/repositories';
+import type { AnswerLink } from '../../src/data/db';
 import { validate, type Schema } from '../support/schema-validate';
 import { instructionsOf } from '../../scripts/grind-parts';
 import '../support/grinds-in-graph';
@@ -18,6 +19,23 @@ const base = { answer: 'Love, mostly.', question: 'What does it say?', words: []
 const word = { kind: 'word', lemma: 'ἀγάπη' };
 const verse = { kind: 'verse', reference: 'Romans 8:31' };
 const on = (...ids: string[]): StudyResources => ({ on: ids, options: {} });
+
+// mw-fi2wq9i.75: the app's guard (isAnswerLink, src/services/talk.ts) and the AnswerLink type list the link kinds by hand. These samples, every field of a
+// kind in at least one, hold both to the schema: the typecheck asks for one of each kind of the type, the cases below for one of each kind of the schema.
+const samples: { [K in AnswerLink['kind']]: Extract<AnswerLink, { kind: K }>[] } = {
+  word: [{ kind: 'word', lemma: 'ἀγάπη' }],
+  verse: [{ kind: 'verse', reference: 'Romans 8:31' }],
+  setting: [{ kind: 'setting', key: 'languages' }],
+  work: [{ kind: 'work', work: 'calvin-commentaries', reference: 'Romans 8:31', place: '3.11' }],
+  map: [{ kind: 'map', map: 'Ararat' }],
+  sermon: [{ kind: 'sermon', sermon: 'spurgeon-ccel:104' }],
+  'find-sermon': [{ kind: 'find-sermon', find: { source: 'Spurgeon', number: '783', title: 'Saintly Deathbeds' } }],
+  paradigm: [{ kind: 'paradigm', table: 'article' }],
+  copy: [{ kind: 'copy', reference: 'Heb.9.11-10.4' }],
+  share: [{ kind: 'share', reference: 'Hebrews 9:11-10:4' }],
+};
+const linkBranches = (schema.properties?.links?.items?.anyOf ?? []).map((branch) => ({ kind: String(branch.properties?.kind?.const), branch }));
+const namesOf = (values: object[]): string[] => [...new Set(values.flatMap((value) => Object.keys(value)))].sort();
 
 describe('links in the answer schema and the guard', () => {
   it('are optional, at most three, and a word (a lemma) or a verse (a reference)', () => {
@@ -48,6 +66,24 @@ describe('links in the answer schema and the guard', () => {
       expect(isTalkAnswer(value)).toBe(false);
     }
     expect(isTalkAnswer({ ...base, links: [{ kind: 'find-sermon', find: { number: '783' }, sermon: 'x:1' }] })).toBe(false);
+  });
+
+  it('name the same link kinds in the schema as the app has a sample of (mw-fi2wq9i.75)', () => {
+    expect(Object.keys(samples).sort()).toEqual(linkBranches.map(({ kind }) => kind).sort());
+  });
+
+  it.each(linkBranches)('take a $kind link, with every field the schema names, in the schema and in the guard (mw-fi2wq9i.75)', ({ kind, branch }) => {
+    const links: AnswerLink[] = samples[kind as AnswerLink['kind']] ?? [];
+    expect(links, `no sample of a ${kind} link`).not.toEqual([]);
+    expect(namesOf(links)).toEqual(Object.keys(branch.properties ?? {}).sort());
+    const find = branch.properties?.find;
+    if (find) expect(namesOf(links.map((link) => (link as { find?: object }).find ?? {}))).toEqual(Object.keys(find.properties ?? {}).sort());
+    for (const link of links) {
+      // the schema takes a setting link only beside what he asked
+      const value = { ...base, links: [link], ...(link.kind === 'setting' && { setting_link_ask: 'where-a-setting-is' }) };
+      expect(validate(value, schema), JSON.stringify(value)).toEqual([]);
+      expect(isTalkAnswer(value), JSON.stringify(value)).toBe(true);
+    }
   });
 
   const bad: [string, unknown][] = [
