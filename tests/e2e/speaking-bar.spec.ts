@@ -67,9 +67,9 @@ test('Pause, Resume from the same sentence, Restart and Stop on a verse of two s
   await openRomans8(page);
   await hearVerse3(page);
   await expect(bar(page)).toBeVisible();
-  // the page's clock is run on half a second at a time until the first sentence has ended, at most half a minute of it
+  // the page's clock is run on half a second at a time until the first sentence has ended, at most 15 s of it
   const ended = async () => (await spoken(page)).filter((e) => e.outcome === 'ended').length;
-  for (let step = 0; step < 60 && (await ended()) === 0; step++) await pageTime(page, 500);
+  for (let step = 0; step < 30 && (await ended()) === 0; step++) await pageTime(page, 500);
   expect(await ended()).toBeGreaterThanOrEqual(1);
   await bar(page).getByRole('button', { name: 'Pause', exact: true }).click();
   await expect(bar(page).getByRole('button')).toHaveText(['Resume', 'Restart', 'Stop']);
