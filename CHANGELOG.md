@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.753
+_2026-12-28_
+- Fixed: A moment without network no longer leaves the Hebrew in place of the Greek, or the recorded voice missing, until you reopen the app.
+
 ## 0.7.751
 _2026-12-27_
 - Fixed: in the Septuagint, many words that sat one verse away from their Greek (in 1 Chronicles, the Psalms, Daniel, Ezekiel and elsewhere) now open their Greek word when tapped.

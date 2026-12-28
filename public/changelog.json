@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.753",
+    "date": "2026-12-28",
+    "story": "mw-mr4xgrw.217",
+    "kind": "fixed",
+    "text": "A moment without network no longer leaves the Hebrew in place of the Greek, or the recorded voice missing, until you reopen the app."
+  },
+  {
     "version": "0.7.751",
     "date": "2026-12-27",
     "story": "mw-u2w5klk.349.430",
