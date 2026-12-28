@@ -615,12 +615,12 @@ Only the ideas that say which form a word is (a case, a gender, a number, a pers
 | Idea | Words | Codes | Tables | In a Reading lesson | In the New Testament |
 | --- | ---: | ---: | ---: | --- | --- |
 | number-singular | 251,760 | 568 | 19 | no | yes |
-| gender-masculine | 138,395 | 272 | 9 | no | yes |
+| gender-masculine | 138,394 | 272 | 9 | no | yes |
 | number-plural | 94,773 | 494 | 19 | no | yes |
-| case-genitive | 85,476 | 153 | 9 | no | yes |
-| case-accusative | 83,598 | 169 | 8 | no | yes |
+| case-genitive | 85,477 | 153 | 9 | no | yes |
+| case-accusative | 83,597 | 169 | 8 | no | yes |
 | case-nominative | 74,507 | 183 | 9 | no | yes |
-| gender-feminine | 72,879 | 193 | 9 | no | yes |
+| gender-feminine | 72,880 | 193 | 9 | no | yes |
 | voice-active | 53,975 | 219 | 11 | no | yes |
 | gender-neuter | 51,887 | 188 | 9 | no | yes |
 | mood-indicative | 51,243 | 198 | 9 | no | yes |

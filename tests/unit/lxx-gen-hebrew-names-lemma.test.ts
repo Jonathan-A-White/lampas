@@ -114,7 +114,7 @@ describe.skipIf(!real.run)('the six names of mw-u2w5klk.989 ship under their own
   const at = (ref: string): string => `${rows.get(ref)?.lemma} ${rows.get(ref)?.morph}`;
 
   it('ships Kir-heres\'s Ἅδας under its own form, still marked not sure, and not as Hades (Jer.31:31#11)', () => {
-    expect(at('Jer.31:31#11')).toBe(nfc('Ἅδας N-ASM'));
+    expect(at('Jer.31:31#11')).toBe(nfc('Ἅδας N-GSF'));
     expect(rows.get('Jer.31:31#11')?.confidence).toBeLessThan(0.8);
   });
 
