@@ -439,11 +439,11 @@ function withCommonNames<T extends DerivedWord | PendingWord>(out: T): T {
  * N-NPF, whose letters differ from the noun's by an ending; and Ἔδναν, Raguel's wife, as ἔδνα (a bride's gifts), a lemma COMMON_LEMMA_NAMES would take out of every pending word's candidates. By the form (its grave an
  * acute): the other word's lemma it was read under, the name's lemma and parsing, and `atOpening` when the form is no form of that word, so a capital that opens a clause is the name's too (ἀμνός has ἀμνῶν with a
  * circumflex, never Ἀμνών: 1Ch.3:14#1 opens its clause; ἀραί is the plural of ἀρά, so there only a capital mid-clause says a name). Asaph the singer, under the king Ἀσά, and Kir-heres's Ἅδας, under ᾍδης
- * (Jer.31:31, the Hebrew's Heres: a transliteration no lexicon has, so the form is the lemma and its choices row stays unsure), are two such (story mw-u2w5klk.989). A settled word takes the name; a pending one
+ * (Jer.31:31, the Hebrew's Heres: a transliteration no lexicon has, so the form is the lemma and its choices row stays unsure; it is N-GSF, one place name with the genitive Κεὶρ before it, story mw-u2w5klk.992), are two such (story mw-u2w5klk.989). A settled word takes the name; a pending one
  * with no reading of the name's lemma is offered it beside its own, for its row of data/lxx/choices to name.
  */
 export const NAME_FORMS: ReadonlyMap<string, { common: string; lemma: string; morph: string; atOpening: boolean }> = new Map(
-  ([['Ἀμνών', 'ἀμνός', 'Ἀμνών', 'N-NSM', true], ['Ἀραί', 'ἀρά', 'Ἀραί', 'N-GSM', false], ['Ἔδναν', 'ἔδνα', 'Ἔδνα', 'N-ASF', false], ['Ἀσάφ', 'Ἀσά', 'Ἀσάφ', 'N-ASM', false], ['Ἅδας', 'ᾍδης', 'Ἅδας', 'N-ASM', false]] as const).map(
+  ([['Ἀμνών', 'ἀμνός', 'Ἀμνών', 'N-NSM', true], ['Ἀραί', 'ἀρά', 'Ἀραί', 'N-GSM', false], ['Ἔδναν', 'ἔδνα', 'Ἔδνα', 'N-ASF', false], ['Ἀσάφ', 'Ἀσά', 'Ἀσάφ', 'N-ASM', false], ['Ἅδας', 'ᾍδης', 'Ἅδας', 'N-GSF', false]] as const).map(
     ([form, common, lemma, morph, atOpening]) => [form.normalize('NFC'), { common: common.normalize('NFC'), lemma: lemma.normalize('NFC'), morph, atOpening }],
   ),
 );
