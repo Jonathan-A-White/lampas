@@ -287,7 +287,7 @@ export function useTalk(
           // What an answer made from History writes there, and what else of it is sent later, is marked first, so it stays home with Tutor may see History Off (mw-fi2wq9i.51, .53); what cannot be marked
           // is not written to the memory. A line he keeps already, in his study way or as his quiz goal, is his.
           const written = [...notedLines(answer.memory_update?.filter((u) => u.append !== undefined || u.directed)), ...linesSentLater(answer).filter((line) => line !== keptGoal && !keptWay.includes(line))];
-          await markHistoryLines(written.filter(fromMarked)).then(() => applyMemoryFromAnswer(answer, Date.now(), chapterOfferLang(scope))).catch(() => undefined);
+          await markHistoryLines(written.filter(fromMarked), startedAt).then(() => applyMemoryFromAnswer(answer, Date.now(), chapterOfferLang(scope))).catch(() => undefined);
           // The welcome interview is over once the tutor says so with its line of thanks; the sheet stays open to be read (src/Welcome.tsx)
           if (scope.welcome && answer.welcome_done) await finishWelcome().catch(() => undefined);
           // The one offer of the original, kept only while this talk has made none and his no (of its language) is not in the index the request carried or in this very answer; it raises the dial of the chapter's language (src/talk/greekOffer.ts)

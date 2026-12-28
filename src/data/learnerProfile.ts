@@ -3,7 +3,7 @@
 // (the grinds' input schemas do not require it). It is bounded by the schemas: short fields, at most PROFILE_NOTES_SENT notes of the newest, as plain text.
 // Beside his own fields go what the tutor learned in talks (`learned`, a guess marked; mw-1vuvq6.3), what the phone sees of his pace and ways
 // (`observed_pace`, `observed_ways`, src/data/observedProfile.ts) and the fields the tutor must not ask about now (`do_not_ask`). While Settings > Tutor may see History is Off, no note or
-// learned value an answer from History taught goes (mw-fi2wq9i.53): every sender reads the profile through here.
+// learned value an answer from History taught goes (mw-fi2wq9i.53), and one held because its places were deleted never goes (mw-fi2wq9i.85): every sender reads the profile through here.
 import { observedNow } from './observedProfile';
 import { historyKeptFromTutor } from './repositories/memory';
 import { PROFILE_NOTES_SENT, doNotAsk, getProfile, isSuggestion, type Learnable, type Pace, type Profile, type Way } from './repositories/profile';
@@ -37,9 +37,9 @@ export interface Observed {
   ways?: Partial<Record<Way, number>>;
 }
 
-/** The field for `profile`, or undefined when nothing is filled in. With `withoutHistory`, no note or learned value marked as from History is in it. */
+/** The field for `profile`, or undefined when nothing is filled in. No note or learned value held for good is in it (mw-fi2wq9i.85), nor, with `withoutHistory`, one marked as from History. */
 export function learnerProfileOf(profile: Profile, observed: Observed = {}, now: number = Date.now(), withoutHistory = false): LearnerProfile | undefined {
-  const told = <T extends { fromHistory?: true }>(items: readonly T[]): T[] => items.filter((item) => !(withoutHistory && item.fromHistory));
+  const told = <T extends { fromHistory?: true; held?: true }>(items: readonly T[]): T[] => items.filter((item) => !item.held && !(withoutHistory && item.fromHistory));
   const field: LearnerProfile = {};
   if (profile.age) field.age = profile.age;
   if (profile.pace) field.pace = profile.pace;
