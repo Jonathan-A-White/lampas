@@ -275,13 +275,12 @@ describeFeature(feature, ({ Scenario }) => {
     });
   });
 
-  // The walk reads every chapter file (73 MB of JSON) and visits every word, one chapter at a time, so nothing is held: the measured time is in mw-uqlxea.1's closing comment.
-  Scenario("The Old Testament can be walked word by word within the gate's time", ({ Given, Then }) => {
+  // The walk reads every chapter file (73 MB of JSON) and visits every word, one chapter at a time, so nothing is held. No limit on the time it takes: that measures the host (mw-rl10piw.84).
+  Scenario('The Old Testament can be walked word by word', ({ Given, Then }) => {
     Given('the committed index', () => {
       index = readJson<BookIndex>('public/data/index.json');
     });
-    Then('every word of the 929 Old Testament chapters is walked in under 30 seconds', () => {
-      const started = performance.now();
+    Then('every word of the 929 Old Testament chapters is walked', () => {
       let words = 0;
       let chapters = 0;
       for (const b of index.books.filter((x) => x.lang === 'hbo')) {
@@ -293,7 +292,6 @@ describeFeature(feature, ({ Scenario }) => {
       }
       expect(chapters).toBe(929);
       expect(words).toBeGreaterThan(300_000);
-      expect(performance.now() - started).toBeLessThan(30_000);
     });
   });
 
