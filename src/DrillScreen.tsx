@@ -403,12 +403,10 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
   };
 
   const ask = () => {
-    dropDraw();
     keep(s, Date.now());
     askInReader(question.book ?? 'rom', question.chapter, question.verse, `Parse ${question.form} in ${question.reference}: why is it ${question.parsing}?`);
   };
   const talk = () => {
-    dropDraw();
     keep(s, Date.now());
     talkInReader(question.book ?? 'rom', question.chapter, question.verse);
   };
@@ -476,10 +474,10 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
         ) : null}
         {ai ? (
           <div className="mt-3 grid grid-cols-2 gap-3 pb-4">
-            <button type="button" onClick={() => settled() && ask()} className="min-h-12 rounded-xl border border-line text-base font-medium">
+            <button type="button" onClick={() => settled() && (dropDraw(), ask())} className="min-h-12 rounded-xl border border-line text-base font-medium">
               Ask the tutor
             </button>
-            <button type="button" onClick={() => settled() && talk()} className="min-h-12 rounded-xl border border-line text-base font-medium">
+            <button type="button" onClick={() => settled() && (dropDraw(), talk())} className="min-h-12 rounded-xl border border-line text-base font-medium">
               Talk about it
             </button>
           </div>

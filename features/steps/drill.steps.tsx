@@ -26,6 +26,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { getButton, queryButton } from '../../tests/support/find-button';
 import { findDialog, getDialog, queryDialog } from '../../tests/support/find-dialog';
 import { seedHisWords } from '../../tests/support/his-words';
+import { oneTurn } from '../../tests/support/turns';
 import { findMenuButton, openTool } from '../../tests/unit/openSettings';
 import { closeDatabase } from './close-database';
 
@@ -217,7 +218,7 @@ function holdChapterRead(): { reads: () => number; letGo: () => Promise<void> } 
       act(async () => {
         release();
         await loadChapter('rom', 8);
-        await new Promise((resolve) => setTimeout(resolve, 0));
+        await oneTurn();
       }),
   };
 }
