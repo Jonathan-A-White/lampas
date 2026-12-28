@@ -1,11 +1,12 @@
 // src/history/YourHistory.tsx — History is his (mw-fi2wq9i.12, the vault's plans/lampas-history-2026-12-23/design.md): the menu at the top of History (Download, Bring in a file, Pause, Delete a stop
 // or a day, Delete everything), the sheet that deletes a place he tapped or its day, and the two lines that say History is paused or a place is being picked. The file is src/history/file.ts's;
-// every change goes through live.ts editHistory, so the recorder never writes back what went. A delete that takes a visit away makes the talks forget their answers from History (mw-fi2wq9i.76).
+// every change goes through live.ts editHistory, so the recorder never writes back what went. A delete that takes a visit away makes the talks forget their answers from History (mw-fi2wq9i.76) and holds from the tutor the lines those answers wrote (mw-fi2wq9i.85).
 import { useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { downloadSeam } from '../audio/clip';
 import { bookOf } from '../data/books';
 import type { HistoryPlace, HistoryStop } from '../data/db';
+import { holdHistoryLines } from '../data/repositories/memory';
 import { listStops } from '../data/repositories/stops';
 import { forgetHistoryAnswers } from '../data/repositories/talks';
 import { useNoDoor } from '../tutor/door';
@@ -29,17 +30,27 @@ const FAILED = 'The phone would not save that, so your history is as it was.';
 
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-const visitsIn = (stops: HistoryStop[]): number => stops.reduce((n, stop) => n + stop.visits.length, 0);
+/** The books of the visits of `stops` that are not in `kept`, a stop's own book with them. */
+function booksGone(stops: HistoryStop[], kept: HistoryStop[]): string[] {
+  const stay = new Set(kept.flatMap((stop) => stop.visits.map((v) => `${stop.id} ${v.start}`)));
+  return stops.flatMap((stop) => {
+    const gone = stop.visits.filter((v) => !stay.has(`${stop.id} ${v.start}`));
+    return gone.length === 0 ? [] : [stop.place.book, ...gone.map((v) => v.chapter.book)];
+  });
+}
 
-/** A delete. One that takes a visit away also makes the talks forget the answers made from History, which may name the place (mw-fi2wq9i.76). */
-async function deleteFromHistory(edit: Edit): Promise<void> {
-  let took = false;
+/** A delete. One that takes a visit away also makes the talks forget the answers made from History, which may name the place (mw-fi2wq9i.76), and holds from the tutor the lines such answers wrote:
+ * with `everything` all of them, else those that name a book that went (mw-fi2wq9i.85). */
+async function deleteFromHistory(edit: Edit, everything = false): Promise<void> {
+  const books = new Set<string>();
   await editHistory((stops) => {
     const kept = edit(stops);
-    took ||= visitsIn(kept) < visitsIn(stops);
+    for (const book of booksGone(stops, kept)) books.add(book);
     return kept;
   });
-  if (took) await forgetHistoryAnswers();
+  if (books.size === 0) return;
+  await forgetHistoryAnswers();
+  await holdHistoryLines(everything ? undefined : [...books]);
 }
 
 const ROW = 'flex min-h-14 w-full shrink-0 flex-col justify-center rounded-xl border border-line px-4 py-2 text-left active:bg-line';
@@ -134,7 +145,7 @@ function Menu({ onClose, onChoose }: { onClose: () => void; onChoose: () => void
     });
   const deleteAll = () =>
     run(async () => {
-      await deleteFromHistory(() => []);
+      await deleteFromHistory(() => [], true);
       setAsking(undefined);
       setSaid({ words: 'Your history is deleted.' });
     });

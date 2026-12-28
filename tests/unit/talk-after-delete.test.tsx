@@ -8,8 +8,9 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vites
 import { AboutYouScreen } from '../../src/AboutYouScreen';
 import type { Chapter } from '../../src/data/chapter';
 import { db, type HistoryStop } from '../../src/data/db';
-import { getIndex, getNote, listNotes, putNote, setIndex } from '../../src/data/repositories/memory';
-import { getProfile, keepProfileNote, learnFromTalk, saveProfile } from '../../src/data/repositories/profile';
+import { learnerProfile } from '../../src/data/learnerProfile';
+import { appendToIndex, exportMemory, getIndex, getNote, importMemory, linesHeldFromTutor, listNotes, markHistoryLines, putNote, setIndex } from '../../src/data/repositories/memory';
+import { changeLearned, editProfileNote, getProfile, keepProfileNote, learnFromTalk, saveProfile } from '../../src/data/repositories/profile';
 import { keepStops, listStops } from '../../src/data/repositories/stops';
 import { keepStudyWayLine, listStudyWay } from '../../src/data/repositories/studyWay';
 import { addTurn, getTalkSummary, keepTalkSummary, listTurns } from '../../src/data/repositories/talks';
@@ -575,5 +576,127 @@ describe('after he clears his quiz goal', () => {
     await screen.findByText('Kept: to read John');
     cleanup();
     expect((await says('Tell me more')).talk).toBe(old);
+  });
+});
+
+// The lines an answer from History wrote to be sent later (mw-fi2wq9i.85): held from the tutor once their places are deleted, with Tutor may see History On, and never deleted.
+const IN_GENESIS = 'He stopped at Genesis 1.';
+const IN_PSALMS = 'Psalm 8 moved him.';
+const NO_PLACE = 'He reads before work.';
+const LINES = [IN_GENESIS, IN_PSALMS, NO_PLACE];
+
+/** Writes each of `lines` to the Index as an answer from History does: marked first. */
+async function writtenFromHistory(...lines: string[]): Promise<void> {
+  await markHistoryLines(lines);
+  for (const line of lines) await appendToIndex(line);
+}
+
+/** What the next request of the Romans 8 talk holds of the Index and of About you, as one text. */
+async function toldNext(): Promise<string> {
+  const { request } = await says('What do you know of me?');
+  return JSON.stringify([request.memory, request.learner_profile]);
+}
+
+const stopIn = (stops: HistoryStop[], book: string): HistoryStop => stops.find((stop) => stop.place.book === book)!;
+
+describe('the lines answers from History wrote, after he deletes places (Tutor may see History On)', () => {
+  it('Delete everything: every one is held for good', async () => {
+    await beenToTwoPlaces();
+    await writtenFromHistory(...LINES);
+    await learnFromTalk(REF, [{ field: 'note', value: 'He asks at night.' }, { field: 'background', value: 'Taught in Galatians class' }], undefined, Date.now(), true);
+    await markHistoryLines(['Ask about the flood.']);
+    expect(await toldNext()).toContain(IN_GENESIS);
+    await deletesEverything();
+    const told = await toldNext();
+    for (const line of [...LINES, 'He asks at night.', 'Taught in Galatians class']) expect(told).not.toContain(line);
+    expect([...(await linesHeldFromTutor())]).toEqual(expect.arrayContaining([...LINES, 'Ask about the flood.']));
+  });
+
+  it('a line an answer from History writes after that delete is told, one it writes again too', async () => {
+    await beenToTwoPlaces();
+    await writtenFromHistory(IN_GENESIS, NO_PLACE);
+    await deletesEverything();
+    const deleted = Date.now();
+    await waitFor(() => expect(Date.now()).toBeGreaterThan(deleted));
+    await writtenFromHistory('Now he is in Exodus.', NO_PLACE);
+    const told = await toldNext();
+    expect(told).toContain('Now he is in Exodus.');
+    expect(told).toContain(NO_PLACE);
+    expect(told).not.toContain(IN_GENESIS);
+  });
+
+  it('an answer asked before the delete does not lift the hold by writing a held line again', async () => {
+    await beenToTwoPlaces();
+    await writtenFromHistory(NO_PLACE);
+    const askedAt = Date.now() - HOUR;
+    await deletesEverything();
+    await markHistoryLines([NO_PLACE], askedAt);
+    expect(await toldNext()).not.toContain(NO_PLACE);
+  });
+
+  it.each([
+    ['stop', 'gen', IN_GENESIS, IN_PSALMS],
+    ['day', 'psa', IN_PSALMS, IN_GENESIS],
+  ] as const)('Delete this %s holds only the lines that name its book', async (button, book, gone, stays) => {
+    const stops = await beenToTwoPlaces();
+    await writtenFromHistory(...LINES);
+    await keepProfileNote(`${gone} Still his own note.`);
+    await learnFromTalk(REF, [{ field: 'note', value: gone }, { field: 'background', value: stays }], undefined, Date.now(), true);
+    await deletesPicked(button, stopIn(stops, book));
+    expect(await listStops()).toHaveLength(1);
+    expect((await learnerProfile())?.notes).toEqual([`${gone} Still his own note.`]);
+    const { request } = await says('What do you know of me?');
+    expect(request.memory?.index).toBe(`${stays}\n${NO_PLACE}`);
+    expect(request.learner_profile?.learned).toEqual([{ field: 'background', value: stays }]);
+  });
+
+  it('a deleted place in John does not hold a line about 1 John', async () => {
+    const journey = made(Date.now() - DAY, [go('jhn 3', 5 * MIN)]);
+    await keepStops([...journey.stops.values()] as HistoryStop[]);
+    await writtenFromHistory('He liked John 3.', 'He liked 1 John 3.');
+    await deletesPicked('stop', (await listStops())[0]);
+    expect([...(await linesHeldFromTutor())]).toEqual(['He liked John 3.']);
+  });
+
+  it('a held line he edits himself is his own and is told again', async () => {
+    await beenToTwoPlaces();
+    await putNote('book:Romans', 'He was in Genesis.', 'tutor');
+    await markHistoryLines([IN_GENESIS]);
+    await appendToIndex(IN_GENESIS);
+    await learnFromTalk(REF, [{ field: 'note', value: 'He asks at night.' }, { field: 'background', value: 'Taught in class' }], undefined, Date.now(), true);
+    await deletesEverything();
+    await setIndex('He stopped at Genesis 2.', 'me');
+    await editProfileNote('He asks at night.', 'He asks at dawn.');
+    await changeLearned('background', 'Taught at home');
+    const told = await toldNext();
+    for (const line of ['He stopped at Genesis 2.', 'He asks at dawn.', 'Taught at home']) expect(told).toContain(line);
+  });
+
+  it('no line is deleted: the memory and About you keep every one', async () => {
+    await beenToTwoPlaces();
+    await writtenFromHistory(...LINES);
+    await learnFromTalk(REF, [{ field: 'note', value: 'He asks at night.' }, { field: 'background', value: 'Taught in class' }], undefined, Date.now(), true);
+    await deletesEverything();
+    expect((await getIndex()).body).toBe(LINES.join('\n'));
+    const profile = await getProfile();
+    expect(profile.notes.map((n) => n.text)).toEqual(['He asks at night.']);
+    expect(profile.learned?.map((l) => l.value)).toEqual(['Taught in class']);
+  });
+
+  it('the export file carries the hold, and an older export still imports', async () => {
+    await beenToTwoPlaces();
+    await writtenFromHistory(IN_GENESIS);
+    await deletesEverything();
+    const file = await exportMemory();
+    await db.settings.clear();
+    expect((await importMemory(file)).status).toBe('imported');
+    expect([...(await linesHeldFromTutor())]).toEqual([IN_GENESIS]);
+    expect(await exportMemory()).toBe(file);
+
+    await db.settings.clear();
+    const older = JSON.stringify({ format: 'lampas-memory', version: 1, index: { body: IN_PSALMS, when: 1, by: 'me' }, notes: [], fromHistory: [IN_PSALMS] });
+    expect((await importMemory(older)).status).toBe('imported');
+    expect((await getIndex()).body).toBe(IN_PSALMS);
+    expect([...(await linesHeldFromTutor())]).toEqual([]);
   });
 });

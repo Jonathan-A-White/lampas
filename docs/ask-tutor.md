@@ -778,6 +778,14 @@ Deleting places from History (Delete everything, Delete this stop, Delete this d
 marks only the answers made from History (`TalkTurn.fromHistory`) and drops the summaries that may repeat one; every other answer stays told, and a talk
 with none keeps its name. An answer from History still on its way is marked when it arrives. Bring in a file, Download and Pause forget nothing.
 
+The lines those answers wrote to be sent later are held from the tutor too, for good and whatever Tutor may see History says, and none is deleted
+(mw-fi2wq9i.85): `holdHistoryLines` (`src/data/repositories/memory.ts`). Delete everything holds every line marked until then; Delete this stop and
+Delete this day hold only the marked lines that name a book that went, by the app's name for it ('Psalm' too; 'John' is not '1 John'). The memory's,
+study way, quiz goal, request summary and miss lines are kept under `memoryHeldForGood`, which `linesHeldFromTutor` and `selectNotes` leave out; a
+profile note or learned value is marked `held`, which `learnerProfile` leaves out. They stay on his own pages. A line he edits himself is told again,
+and so is one an answer asked after the delete writes anew. The memory export file carries its held lines as `heldFromTutor`; a file without it
+imports as before.
+
 ### The tutor reads and writes it (mw-yrmkdf.2)
 
 Every tutor grist (bible-talk, verse-read, tips) carries `memory` `{index, notes: [{name, text}]}` (`src/data/learnerMemory.ts`

@@ -42,7 +42,7 @@ export const HELP_PAGES: HelpPage[] = [
     line: 'Where you have been, and the way back.',
     body: [
       'At the foot of the Reader, Back returns to the place you came from. Forward goes again to where you went back from. Hold Back for where this sitting began, or Forward for as far as you had gone. The clock between them opens your last few places; with History beside the passage, it shows where you are there.',
-      'History, in Tools, has Places (Journey, a List you can search, Shelf) and your Talks with the tutor. Its three dots download it, bring a file in, pause or delete.',
+      'History, in Tools, has Places (Journey, a List you can search, Shelf) and your Talks with the tutor. Its three dots download it, bring a file in, pause or delete. The tutor drops it too.',
       'The Menu’s Split, then History, sets it beside the passage, as the thread or the Shelf.',
     ],
   },
