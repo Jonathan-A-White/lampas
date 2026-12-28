@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.755
+_2026-12-28_
+- Fixed: With large text, the Journey, List and Shelf buttons in History no longer run into each other.
+
 ## 0.7.754
 _2026-12-28_
 - Fixed: in about fifty more places of the Septuagint, words that sat one verse away from their Greek now stand with it, so tapping them opens the Greek word.

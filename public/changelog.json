@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.755",
+    "date": "2026-12-28",
+    "story": "mw-fnvjof.17.551",
+    "kind": "fixed",
+    "text": "With large text, the Journey, List and Shelf buttons in History no longer run into each other."
+  },
+  {
     "version": "0.7.754",
     "date": "2026-12-28",
     "story": "mw-u2w5klk.349.474",
