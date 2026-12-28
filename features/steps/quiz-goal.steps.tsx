@@ -22,6 +22,7 @@ import { seedHisWords } from '../../tests/support/his-words';
 import { openSettingsGroup, leaveSettings } from '../../tests/support/settings-pages';
 import { openSettingsFromReader } from '../../tests/unit/openSettings';
 import { talksStored } from '../../tests/support/talk-stored';
+import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import '../../tests/support/grinds-in-graph';
 import { closeDatabase } from './close-database';
 import { startQuiz as startQuizOn, quizSheet } from './start-quiz';
@@ -51,6 +52,7 @@ async function waitForReader(): Promise<void> {
 
 async function open(goal: string, answer: string = QUIZ_ANSWER.answer): Promise<void> {
   cleanup();
+  await sheetEntriesGone();
   await talksStored();
   stopReading();
   clearBus();
