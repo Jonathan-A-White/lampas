@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.757
+_2026-12-28_
+- Fixed: In the Greek of Jeremiah, both halves of the place name Kir Hadas now show the same case.
+
 ## 0.7.756
 _2026-12-28_
 - Fixed: The grammar path no longer counts all your ideas as Not yet for a moment before your levels have loaded.
