@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.759
+_2026-12-28_
+- Fixed: In the Parsing drill, a second tap on the Words or Grammar buttons is no longer ignored while a new round is being made.
+
 ## 0.7.757
 _2026-12-28_
 - Fixed: In the Greek of Jeremiah, both halves of the place name Kir Hadas now show the same case.

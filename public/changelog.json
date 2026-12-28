@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.759",
+    "date": "2026-12-28",
+    "story": "mw-fnvjof.17.555",
+    "kind": "fixed",
+    "text": "In the Parsing drill, a second tap on the Words or Grammar buttons is no longer ignored while a new round is being made."
+  },
+  {
     "version": "0.7.757",
     "date": "2026-12-28",
     "story": "mw-u2w5klk.992",
