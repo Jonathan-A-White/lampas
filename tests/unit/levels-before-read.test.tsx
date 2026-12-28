@@ -36,7 +36,7 @@ afterEach(() => {
 describe('the Hebrew Goal screen before his levels are read', () => {
   it('tells the tutor the Goal and nothing about his ideas until they are read', async () => {
     await repositories.setLanguages('hebrew');
-    await repositories.setLevel('he-alphabet', 'solid');
+    await repositories.setLevel('he-alphabet', 'solid', 'marked');
     const levels = holdLevels();
     render(<GoalScreen />);
     await waitFor(() => expect(fact('Goal')).toBe('Read the Old Testament in Hebrew'));
@@ -56,7 +56,7 @@ describe('the Hebrew Goal screen before his levels are read', () => {
 
 describe('the whole path before his levels are read', () => {
   it('gives no node a state and shows and tells no count until they are read', async () => {
-    await repositories.setLevel('alphabet', 'solid');
+    await repositories.setLevel('alphabet', 'solid', 'marked');
     const levels = holdLevels();
     const { container } = render(<LadderGraph />);
     await waitFor(() => expect(fact('Shows')).toBeDefined());
