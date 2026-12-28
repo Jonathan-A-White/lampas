@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.760
+_2026-12-28_
+- Fixed: after you delete places from History, the tutor is no longer told the notes it wrote about them.
+
 ## 0.7.759
 _2026-12-28_
 - Fixed: In the Parsing drill, a second tap on the Words or Grammar buttons is no longer ignored while a new round is being made.

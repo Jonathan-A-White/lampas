@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.760",
+    "date": "2026-12-28",
+    "story": "mw-fi2wq9i.85",
+    "kind": "fixed",
+    "text": "after you delete places from History, the tutor is no longer told the notes it wrote about them."
+  },
+  {
     "version": "0.7.759",
     "date": "2026-12-28",
     "story": "mw-fnvjof.17.555",
