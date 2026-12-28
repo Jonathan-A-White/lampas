@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.762
+_2026-12-28_
+- Fixed: In History, chapters you turned to now show their own heading, not the heading of the chapter you first opened.
+
 ## 0.7.761
 _2026-12-28_
 - Fixed: When you ask the tutor to clear your quiz goal, or undo one it set, its earlier answers no longer remind it of that goal.

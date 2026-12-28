@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.762",
+    "date": "2026-12-28",
+    "story": "mw-fi2wq9i.103",
+    "kind": "fixed",
+    "text": "In History, chapters you turned to now show their own heading, not the heading of the chapter you first opened."
+  },
+  {
     "version": "0.7.761",
     "date": "2026-12-28",
     "story": "mw-fi2wq9i.84",
