@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.763",
+    "date": "2026-12-28",
+    "story": "mw-u2w5klk.349.484",
+    "kind": "fixed",
+    "text": "In 1 Chronicles 4:36, tapping Zuza now opens a Greek word, and Jediel and Ismael no longer open the wrong ones."
+  },
+  {
+    "version": "0.7.763",
+    "date": "2026-12-28",
+    "story": "mw-u2w5klk.349.483",
+    "kind": "fixed",
+    "text": "In the Septuagint, three pieces of 1 Kings English now stand at the verse of their Greek, so tapping them can open the Greek words."
+  },
+  {
     "version": "0.7.762",
     "date": "2026-12-28",
     "story": "mw-fi2wq9i.103",

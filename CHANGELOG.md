@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.763
+_2026-12-28_
+- Fixed: In 1 Chronicles 4:36, tapping Zuza now opens a Greek word, and Jediel and Ismael no longer open the wrong ones.
+- Fixed: In the Septuagint, three pieces of 1 Kings English now stand at the verse of their Greek, so tapping them can open the Greek words.
+
 ## 0.7.762
 _2026-12-28_
 - Fixed: In History, chapters you turned to now show their own heading, not the heading of the chapter you first opened.
