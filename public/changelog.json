@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.756",
+    "date": "2026-12-28",
+    "story": "mw-fi2wq9i.72",
+    "kind": "fixed",
+    "text": "The grammar path no longer counts all your ideas as Not yet for a moment before your levels have loaded."
+  },
+  {
     "version": "0.7.755",
     "date": "2026-12-28",
     "story": "mw-fnvjof.17.551",

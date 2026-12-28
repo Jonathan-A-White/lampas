@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.756
+_2026-12-28_
+- Fixed: The grammar path no longer counts all your ideas as Not yet for a moment before your levels have loaded.
+
 ## 0.7.755
 _2026-12-28_
 - Fixed: With large text, the Journey, List and Shelf buttons in History no longer run into each other.
