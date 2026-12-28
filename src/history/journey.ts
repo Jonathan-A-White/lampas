@@ -15,6 +15,8 @@ export interface Visit<P> {
   listened: boolean;
   /** heard while he was elsewhere in the app: it is not the visit he is on */
   away?: true;
+  /** the first heading of its chapter, kept when that is not the chapter of the stop's place (which the stop's own heading is for) */
+  heading?: string;
 }
 
 /** Where he was in a stop when he left it: the chapter, the verse at the top of the text and how far below the top it began (px), with Turn pages the page, and the verse he left from when it was in view. */
@@ -154,6 +156,13 @@ export function headed<P>(j: Journey<P>, id: string, heading: string): Journey<P
   return stop ? { ...j, stops: new Map(j.stops).set(id, { ...stop, heading }) } : j;
 }
 
+/** The heading of the visits of the stop `id` that `which` picks, once their chapter has loaded. */
+export function headedVisits<P>(j: Journey<P>, id: string, which: (visit: Visit<P>) => boolean, heading: string): Journey<P> {
+  const stop = stopAt(j, id);
+  if (!stop?.visits.some(which)) return j;
+  return { ...j, stops: new Map(j.stops).set(id, { ...stop, visits: stop.visits.map((v) => (which(v) ? { ...v, heading } : v)) }) };
+}
+
 /** He left the stop `id` from this place in it. */
 export function leftAt<P>(j: Journey<P>, id: string, left: Left<P>): Journey<P> {
   const stop = stopAt(j, id);
@@ -203,7 +212,10 @@ export function tap<P>(j: Journey<P>, target: string, move: { id: string; means:
   const stop = stopAt(now, target);
   if (!stop || target === now.here) return now;
   if (isOnLine(now, target)) return land(now, target, move.at);
-  return jump(now, { ...move, place: stop.place, chapter: stop.visits[0].chapter, heading: stop.heading });
+  const [first] = stop.visits;
+  const jumped = jump(now, { ...move, place: stop.place, chapter: first.chapter, heading: stop.heading });
+  // its first visit may be of another chapter than the place (a day of it deleted): the heading of that chapter goes with it
+  return first.heading === undefined ? jumped : headedVisits(jumped, move.id, () => true, first.heading);
 }
 
 /** The sitting's first stop: where holding Back goes. With `at`, as it is then: after AWAY_MS away there is none yet. */

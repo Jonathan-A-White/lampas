@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Journey } from '../../src/history/journey';
+import type { Journey, Stop, Visit } from '../../src/history/journey';
 import { Thread } from '../../src/history/Thread';
 import { layoutThread, PULL, type Box, type ThreadLayout, type ThreadOptions } from '../../src/history/threadLayout';
 import { spanOf, stopsIn } from '../../src/history/window';
@@ -319,6 +319,40 @@ describe('Thread', () => {
   it('heads each day with its date when more than one is shown', () => {
     show(made(MORNING, [go('gen 1:1', MIN), away(DAY), go('jhn 1:1', MIN)]));
     expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual([expect.stringMatching(/Monday.*21/), expect.stringMatching(/Tuesday.*22/)]);
+  });
+
+  /** A visit of Matthew, with the heading kept of its chapter. */
+  const visitOf = (chapter: number, start: number, heading?: string): Visit<SamplePlace> => ({ chapter: { book: 'mat', chapter }, start, length: 5 * MIN, listened: false, ...(heading !== undefined && { heading }) });
+  const MAGI = 'The Pilgrimage of the Magi';
+  const BAPTIST = 'The Mission of John the Baptist';
+  const SERMON = 'The Sermon on the Mount';
+  const matthew = (visits: Visit<SamplePlace>[]): Stop<SamplePlace> => ({ id: 'mat', place: { book: 'mat', chapter: 2 }, heading: MAGI, means: 'picker', visits });
+  /** Matthew 2, then 3 to 5 hours later, then 5 again: one stop, three rows. */
+  const morning = () => matthew([
+    visitOf(2, MORNING), visitOf(3, MORNING + 2 * HOUR, BAPTIST), visitOf(4, MORNING + 2 * HOUR + 5 * MIN, 'The Temptation of Jesus'), visitOf(5, MORNING + 2 * HOUR + 10 * MIN, SERMON), visitOf(5, MORNING + 4 * HOUR, SERMON),
+  ]);
+  const drawnHeading = (button: HTMLElement, heading: string) => within(button).queryByText(heading);
+
+  it('heads each row with the chapter its name begins with, drawn and heard (mw-fi2wq9i.103)', () => {
+    render(<Thread stops={[morning()]} placeName={placeName} onOpen={vi.fn()} zone="UTC" />);
+    const [two, run, five] = buttons();
+    expect([two, run, five].map((b) => nameOf(b).split(', ').slice(0, 2))).toEqual([['Matthew 2', MAGI], ['Matthew 3–5', BAPTIST], ['Matthew 5', SERMON]]);
+    expect([drawnHeading(two, MAGI), drawnHeading(run, BAPTIST), drawnHeading(five, SERMON)].every(Boolean)).toBe(true);
+    expect([drawnHeading(run, MAGI), drawnHeading(five, MAGI)]).toEqual([null, null]);
+  });
+
+  it('shows no heading, never the stop’s, on a turned-to visit that kept none', () => {
+    render(<Thread stops={[matthew([visitOf(2, MORNING), visitOf(3, MORNING + 2 * HOUR)])]} placeName={placeName} onOpen={vi.fn()} zone="UTC" />);
+    const [, three] = buttons();
+    expect(nameOf(three).startsWith('Matthew 3, ')).toBe(true);
+    expect(nameOf(three)).not.toContain(MAGI);
+    expect(drawnHeading(three, MAGI)).toBeNull();
+  });
+
+  it('keeps the heading over the verse he opened at', () => {
+    const stop: Stop<SamplePlace> = { id: 'mat', place: { book: 'mat', chapter: 4, verse: 12 }, heading: 'Jesus Begins His Ministry', means: 'reference', visits: [visitOf(4, MORNING)] };
+    render(<Thread stops={[stop]} placeName={placeName} onOpen={vi.fn()} zone="UTC" />);
+    expect(nameOf(buttons()[0]).split(', ').slice(0, 2)).toEqual(['Matthew 4:12', 'Jesus Begins His Ministry']);
   });
 
   it('is heard as a list in order, with its branches named', () => {

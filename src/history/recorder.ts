@@ -5,7 +5,7 @@
 // stayed OPENING_MS. The time he stays is counted while the Reader is the screen shown and the app visible, or while read aloud sounds its chapter; a chapter heard while he is elsewhere is kept
 // as listened and 'here' does not move. It keeps where in the text he left each stop (src/history/spot.ts) and answers the two arrows at the foot (src/history/arrows.ts, mw-fi2wq9i.4): Back is the
 // browser's own step while the stop's entry is still behind him, so a list he left open there opens again, and is otherwise put in the place of the entry he is on; Forward is always a new entry, for
-// opening any sheet drops what the browser had ahead. An arrow held goes all the way, to the sitting's first stop or the end of the branch (mw-fi2wq9i.6). A stop's heading is read from its chapter, and every write waits for that chapter to be on screen, so the recorder never delays its paint.
+// opening any sheet drops what the browser had ahead. An arrow held goes all the way, to the sitting's first stop or the end of the branch (mw-fi2wq9i.6). A stop's heading is read from its chapter, as is that of each visit of another chapter (mw-fi2wq9i.103), and every write waits for that chapter to be on screen, so the recorder never delays its paint.
 // While History is paused (mw-fi2wq9i.12, src/history/paused.ts) it writes nothing and tells the screens only what is kept (`frozen`): the arrows still go back and forward through what he does
 // meanwhile, which going on drops. A delete or a file brought in comes through live.ts editHistory and is made to the store, to what it holds and to what it shows.
 import { loadChapter, type Chapter } from '../data/chapter';
@@ -24,7 +24,7 @@ import { chapterHeard, subscribeReading } from '../speech/readAloud';
 import { afterSheetEntryGone } from '../ui/sheetBack';
 import { setVisibleInterval } from '../ui/visibleInterval';
 import { clearArrows, setArrows, type ArrowPlace, type Way } from './arrows';
-import { behind, changedStops, current, edited, emptyJourney, endOfBranch, firstOfSitting, headed, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
+import { behind, changedStops, current, edited, emptyJourney, endOfBranch, firstOfSitting, headed, headedVisits, heard, isOnLine, jump, land, leftAt, onward, resume, stay, turn, type Journey, type Means } from './journey';
 import { tellEditor, tellJourney, type Edit } from './live';
 import { saidNow, watchJumpsInPlace, type Said } from './means';
 import { historyPaused, watchPaused } from './paused';
@@ -122,6 +122,16 @@ const sameCounting = (a: Counting, b: Counting): boolean =>
 function isBeside(from: HistoryPlace, to: HistoryPlace): boolean {
   const { previous, next } = neighbours(from.book, from.chapter);
   return [previous, next].some((n) => n !== null && same(n, to));
+}
+
+const visitKey = ({ start, chapter }: HistoryStop['visits'][number]): string => `${start} ${chapter.book} ${chapter.chapter}`;
+
+/** The visits the `changed` stops have gained since `before` of a chapter other than their stop's place: each has yet to be given that chapter's heading. */
+function madeElsewhere(before: Journey<HistoryPlace>, changed: readonly HistoryStop[]) {
+  return changed.flatMap((stop) => {
+    const had = new Set(before.stops.get(stop.id)?.visits.map(visitKey));
+    return stop.visits.filter((v) => v.heading === undefined && !same(stop.place, v.chapter) && !had.has(visitKey(v))).map((visit) => ({ stop: stop.id, visit }));
+  });
 }
 
 /** The stop the entry he is on carries, or undefined for an entry with none. */
@@ -251,10 +261,31 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
 
   const change = (next: Journey<HistoryPlace>): void => {
     if (!journey) return;
-    if (!frozen) for (const stop of changedStops(journey, next)) dirty.add(stop.id);
+    const changed = changedStops(journey, next);
+    if (!frozen) for (const stop of changed) dirty.add(stop.id);
+    const turned = madeElsewhere(journey, changed);
     journey = next;
     // the time counted as the recorder stops is for the store alone
     show();
+    for (const { stop, visit } of turned) hold(headVisit(stop, visit));
+  };
+
+  /** Holds the next write back until `work` is done. */
+  const hold = (work: Promise<void>): void => {
+    // nothing is kept of the work before, or the chain would hold every one of the sitting
+    onScreen = Promise.all([onScreen, work.catch(keepFailure)]).then(() => undefined);
+  };
+
+  /** Gives a visit of a chapter other than its stop's place that chapter's first heading. */
+  const headVisit = async (stop: string, visit: HistoryStop['visits'][number]): Promise<void> => {
+    // one frame first, as paintOf; a hidden page paints none, and the voice may run on there for hours
+    if (visible()) await painted();
+    const chapter = await load(visit.chapter.book, visit.chapter.chapter).catch(() => null);
+    const heading = chapter && headingOf(chapter, undefined);
+    if (journey && heading) {
+      change(headedVisits(journey, stop, (v) => visitKey(v) === visitKey(visit), heading));
+      writeLater();
+    }
   };
 
   const hereStop = () => (journey?.here === undefined ? undefined : journey.stops.get(journey.here));
@@ -276,10 +307,7 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
   };
 
   /** Holds the next write back until `place` is drawn. */
-  const paint = (place: HistoryPlace, stop: string | undefined): void => {
-    // nothing is kept of the paints before, or the chain would hold every one of the sitting
-    onScreen = Promise.all([onScreen, paintOf(place, stop).catch(keepFailure)]).then(() => undefined);
-  };
+  const paint = (place: HistoryPlace, stop: string | undefined): void => hold(paintOf(place, stop));
 
   /** What counts from this moment. */
   const taken = (): Counting => {

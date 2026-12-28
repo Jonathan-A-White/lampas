@@ -1157,6 +1157,35 @@ describeFeature(feature, ({ Scenario }) => {
     Then('History is no longer paused', () => expect(document.body).not.toHaveTextContent('History is paused'));
   });
 
+  Scenario('A chapter turned to is headed by its own heading, not that of the place he jumped to', ({ Given, When, Then, And }) => {
+    const hide = (state: 'visible' | 'hidden'): void => {
+      vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(state);
+      act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    };
+    Given('Lampas is opened on Romans 8', () => open());
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And('he turns to Genesis 2', async () => {
+      await user.click(await waitFor(() => getButton('Genesis 2 ›')));
+      await onChapter('Genesis 2');
+    });
+    When('he leaves Lampas for more than 30 minutes and comes back', () => {
+      hide('hidden');
+      skew += 31 * 60_000;
+      hide('visible');
+    });
+    And('he stays on Genesis 2 a minute', () => {
+      skew += 60_000;
+    });
+    And('he opens History from Tools', openHistory);
+    Then("the thread's Genesis 2 row is headed {string}", async (_, heading: string) => {
+      await waitFor(() => {
+        const row = Array.from(document.querySelectorAll('[data-stop]')).find((b) => b.getAttribute('aria-label')!.startsWith('Genesis 2, '));
+        expect(row?.getAttribute('aria-label')).toContain(`Genesis 2, ${heading}, `);
+        expect(within(row as HTMLElement).getByText(heading, { exact: false })).toBeInTheDocument();
+      });
+    });
+  });
+
   Scenario('With the switch off the tutor is told only that his history is off', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on Romans 8 with a stop on Hebrews 11 "By Faith" yesterday', openWithFaith);
     And('the switch {string} is turned Off in Settings', turnsTheSwitchOff as never);

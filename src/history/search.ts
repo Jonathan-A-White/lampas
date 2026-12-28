@@ -2,10 +2,10 @@
 // Every word typed must be found, each on its own, so a slip in one costs nothing to the others (src/ui/listFilter.ts measures from the start of a whole name, which is not what is wanted here). It
 // imports nothing: the calendar of his zone, the books' names and their short forms are handed to it. Which words are time, and how far a slip goes, are choices cheap to change.
 
-/** What the search reads of a stop: its heading, and each visit's chapter, start and length (ms). */
+/** What the search reads of a stop: its heading, and each visit's chapter, start, length (ms) and the heading of a chapter turned to. */
 export interface Searched {
   heading?: string;
-  visits: readonly { chapter: { book: string; chapter: number }; start: number; length: number }[];
+  visits: readonly { chapter: { book: string; chapter: number }; start: number; length: number; heading?: string }[];
 }
 
 /** His calendar: `today` is today's date as the ms of that date's midnight in UTC, and `opens` the first moment of a date written so, in his zone. */
@@ -178,6 +178,7 @@ export function readQuery(query: string, calendar: Calendar, bookNamed?: BookNam
 
 interface Entry<S> {
   stop: S;
+  /** the words of the stop's heading and of those of its visits */
   heading: readonly string[];
   /** the last moment he began a visit */
   latest: number;
@@ -198,7 +199,7 @@ export function indexStops<S extends Searched>(stops: Iterable<S>, bookName: (co
   const names = new Map<string, readonly string[]>();
   const entries: Entry<S>[] = [];
   for (const stop of stops) {
-    const heading = tokens(stop.heading ?? '');
+    const heading = tokens([stop.heading, ...stop.visits.map((v) => v.heading)].join(' '));
     for (const word of heading) headings.add(word);
     let latest = -Infinity;
     for (const { chapter, start } of stop.visits) {

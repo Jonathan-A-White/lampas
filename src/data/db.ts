@@ -621,6 +621,8 @@ export interface HistoryVisit {
   listened: boolean;
   /** heard while he was elsewhere in the app */
   away?: true;
+  /** the first heading of its chapter, kept when that is not the chapter of the stop's place */
+  heading?: string;
 }
 
 /** A stop of History: src/history/journey.ts's Stop<HistoryPlace>, the same shape (tests/unit/history-store.test.ts holds them together). */

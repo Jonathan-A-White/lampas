@@ -8,7 +8,7 @@
 // On opening it goes to 'You are here' and draws itself in down to it, once; a new `key` opens it again (another day). With less motion asked for, it is still.
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Stop, Visit } from './journey';
-import { CHIP_GAP, CHIP_PAD, layoutThread, PULL, stayed, titleOfVisits, TYPE, type Line, type Measure, type Row, type Stay, type ThreadOptions } from './threadLayout';
+import { CHIP_GAP, CHIP_PAD, headingOfVisits, layoutThread, PULL, stayed, titleOfVisits, TYPE, type Line, type Measure, type Row, type Stay, type ThreadOptions } from './threadLayout';
 
 /** A place as the thread names it. */
 export interface ThreadPlace {
@@ -138,7 +138,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   const cal = useMemo(() => calendar(stops, from, to, zone), [stops, from, to, zone]);
   const thread = useMemo(() => {
     if (!frame) return undefined;
-    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOfVisits(stop.place, visits, placeName), heading: stop.heading, time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}`, talk: talkOf?.(visits) });
+    const words = ({ stop, visits, start, length }: Stay<P>) => ({ title: titleOfVisits(stop.place, visits, placeName), heading: headingOfVisits(stop, visits), time: small ? small.when(start) : `${cal.drawn(start)} · ${stayed(length).short}`, talk: talkOf?.(visits) });
     return layoutThread(stops, { width: frame.width, em: frame.em, measure: measurerOf(frame.family), here, from, to, words, doorLeft, ...(small ? { small } : { section: cal.section }) });
   }, [frame, stops, here, from, to, placeName, cal, small, talkOf, doorLeft]);
 
@@ -170,7 +170,7 @@ export function Thread<P extends ThreadPlace>({ stops, here, from = -Infinity, t
   const nameOf = (row: Row<P>): string =>
     [
       titleOfVisits(row.stop.place, row.visits, placeName),
-      row.stop.heading,
+      headingOfVisits(row.stop, row.visits),
       row.here && 'you are here',
       cal.said(row.start),
       // what the small piece draws in the time's place is in the name too, when the clock's words do not already hold it

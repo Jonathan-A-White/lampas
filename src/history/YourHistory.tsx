@@ -17,7 +17,7 @@ import { historyFileName, mergeStops, readHistoryFile, writeHistoryFile, type Fi
 import { withoutStops, withoutVisits } from './journey';
 import { editHistory, type Edit } from './live';
 import { setHistoryPaused, useHistoryPaused } from './paused';
-import { stayed, titleOfVisits } from './threadLayout';
+import { headingOfVisits, stayed, titleOfVisits } from './threadLayout';
 import { placeName } from './useJourney';
 import { spanOf } from './window';
 
@@ -230,6 +230,7 @@ export function PickedSheet({ picked: { stop, at }, numbering, onClose }: { pick
   const date = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
   const day = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(at);
   const title = titleOfVisits(stop.place, stop.visits, (place: HistoryPlace) => placeName(place, numbering));
+  const heading = headingOfVisits(stop, stop.visits);
   const time = stayed(stop.visits.reduce((ms, v) => ms + v.length, 0)).short;
   const change = (edit: (stops: HistoryStop[]) => HistoryStop[]): void => {
     deleteFromHistory(edit).then(onClose, (error: unknown) => {
@@ -244,7 +245,7 @@ export function PickedSheet({ picked: { stop, at }, numbering, onClose }: { pick
   };
   return (
     <Sheet title={title} onClose={onClose}>
-      {stop.heading === undefined ? null : <p className="text-base text-muted">{stop.heading}</p>}
+      {heading === undefined ? null : <p className="text-base text-muted">{heading}</p>}
       <Row label="Delete this stop" hint={`${plural(stop.visits.length, 'visit')}, ${time}`} bad onClick={deleteStop} />
       <Row label="Delete this day" hint={`Every place opened on ${day}`} bad onClick={deleteDay} />
       <button type="button" onClick={onClose} className={`${BUTTON} self-end`}>
