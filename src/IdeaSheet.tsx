@@ -176,6 +176,11 @@ const unread = (error: unknown): null => {
   return null;
 };
 
+/** A read the sheet can live without, which failed, reads as not there: useLiveQuery throws a rejected query into render, which would take the lesson with it (mw-fi2wq9i.74). */
+const without = (what: string) => (error: unknown): undefined => {
+  console.error(`could not read ${what}`, error);
+};
+
 /** The passage the examples come from: the saved goal's, else the open chapter. */
 function usePassage(): Loaded {
   const [loaded, setLoaded] = useState<Loaded>(null);
@@ -425,7 +430,13 @@ const SHOWN_BOOKS = 3;
 function ReadMore({ ideaId, books }: { ideaId: string; books: readonly GrammarBook[] }) {
   const [all, setAll] = useState(false);
   const headingId = useId();
-  const kept = useLiveQuery(async () => ({ logos: (await getStudyResources()).on.includes('logos'), ticked: await getGrammarBooks(), rows: await offeredShelfOf('grammar') }), []);
+  const kept = useLiveQuery(async () => {
+    try {
+      return { logos: (await getStudyResources()).on.includes('logos'), ticked: await getGrammarBooks(), rows: await offeredShelfOf('grammar') };
+    } catch (error) {
+      return without('the grammar books')(error);
+    }
+  }, []);
   const level = useGreekInterest();
   const shelved = shelvedBooks(books, kept?.rows ?? []);
   const lines = kept?.logos && level !== undefined ? readMoreFor(ideaId, [...kept.ticked, ...shelved.ticked], books, level, shelved.pinned) : [];
@@ -469,7 +480,7 @@ function ReadMore({ ideaId, books }: { ideaId: string; books: readonly GrammarBo
 /** 'Ask for a grammar ›' (mw-rfjjzd.14): with Logos on, the way to ask the makers for a grammar of his that Read more does not hold: it opens Ask for a book with the kind set to a grammar. Not drawn without a licence. */
 function AskForGrammar() {
   const ai = useAiAllowed();
-  const logos = useLiveQuery(async () => (await getStudyResources()).on.includes('logos'), []);
+  const logos = useLiveQuery(() => getStudyResources().then((study) => study.on.includes('logos')).catch(without('the study resources')), []);
   const [asking, setAsking] = useState(false);
   if (!ai || !logos) return null;
   return (
@@ -542,9 +553,9 @@ export function IdeaSheet({ idea, onClose, onDismiss, onWord, onAsk, covered = f
   // undefined until it is read; null when he has none, and when the read failed (mw-fi2wq9i.62: the slider waits for it, and a failure lets him try)
   const level = useLiveQuery(() => getLevel(idea.id).then((row) => row ?? null).catch(unread), [idea.id]);
   // what Switch kept on an idea it put back to Not yet (its schedule row); an idea that never had a row, or whose row was removed, shows nothing
-  const kept = useLiveQuery(async () => (await reviewsOf([{ kind: IDEA_KIND, id: idea.id }]))[0] ?? null, [idea.id]);
+  const kept = useLiveQuery(() => reviewsOf([{ kind: IDEA_KIND, id: idea.id }]).then((rows) => rows[0]).catch(without('what was kept on the idea')), [idea.id]);
   // the lesson of a sound is the chosen pronunciation's (mw-5r3p30.229); until the saved choice is read, the one the speaker already holds
-  const chosen = useLiveQuery(getGreekPronunciation, []);
+  const chosen = useLiveQuery(() => getGreekPronunciation().catch(without('the pronunciation')), []);
   // the ladder of the idea's own language: its card, its script and what it can do (mw-gdcyf98.10); a Hebrew idea's sounds are the Hebrew scheme's
   const lang = ladderLangOf(idea.id);
   const hebrew = lang === 'hbo';
