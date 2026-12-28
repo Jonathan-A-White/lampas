@@ -1,6 +1,7 @@
 // src/history/YourHistory.tsx — History is his (mw-fi2wq9i.12, the vault's plans/lampas-history-2026-12-23/design.md): the menu at the top of History (Download, Bring in a file, Pause, Delete a stop
 // or a day, Delete everything), the sheet that deletes a place he tapped or its day, and the two lines that say History is paused or a place is being picked. The file is src/history/file.ts's;
 // every change goes through live.ts editHistory, so the recorder never writes back what went. A delete that takes a visit away makes the talks forget their answers from History (mw-fi2wq9i.76) and holds from the tutor the lines those answers wrote (mw-fi2wq9i.85).
+import { localDay } from 'pwa-kit/day';
 import { useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { downloadSeam } from '../audio/clip';
@@ -225,9 +226,7 @@ export interface Picked {
 
 export function PickedSheet({ picked: { stop, at }, numbering, onClose }: { picked: Picked; numbering?: Parameters<typeof placeName>[1]; onClose: () => void }) {
   const [failed, setFailed] = useState(false);
-  const d = new Date(at);
-  const two = (n: number): string => String(n).padStart(2, '0');
-  const date = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  const date = localDay(at);
   const day = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(at);
   const title = titleOfVisits(stop.place, stop.visits, (place: HistoryPlace) => placeName(place, numbering));
   const heading = headingOfVisits(stop, stop.visits);

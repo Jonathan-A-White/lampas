@@ -1,16 +1,13 @@
 // src/data/repositories/usage.ts — how often he used each part of the app (src/tips/ reads it): a row per local day and name, with a
 // count. Names are event kinds, 'screen:<route>' and 'chapter-changed', never text he typed or a verse. Also the counts of the
 // stores the tips summary needs, so the summary never reaches Dexie itself.
+import { localDay } from 'pwa-kit/day';
 import { db, type UsageRow } from '../db';
 
 export type { UsageRow };
 
 /** The local day of `ms` as 'YYYY-MM-DD'. */
-export function dayOf(ms: number): string {
-  const d = new Date(ms);
-  const two = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
-}
+export const dayOf = (ms: number): string => localDay(ms);
 
 /** Adds one to today's count for `name`. */
 export async function recordUsage(name: string, now = Date.now()): Promise<void> {

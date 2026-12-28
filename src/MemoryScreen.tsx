@@ -4,6 +4,7 @@
 // Nothing here is sent to the tutor yet.
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useAlive } from 'pwa-kit/alive';
+import { localDay } from 'pwa-kit/day';
 import { useRef, useState } from 'react';
 import { downloadSeam } from './audio/clip';
 import { forgetKeptAnswers } from './data/repositories/talks';
@@ -172,7 +173,7 @@ function describeFile(file: MemoryFile): string {
   return file.index ? `the index and ${notes}` : notes;
 }
 
-const fileName = (): string => `lampas-memory-${new Date().toISOString().slice(0, 10)}.json`;
+const fileName = (): string => `lampas-memory-${localDay()}.json`;
 
 type Picked = { kind: 'none' } | { kind: 'bad' } | { kind: 'file'; file: MemoryFile } | { kind: 'done'; what: string };
 
