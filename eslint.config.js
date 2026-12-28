@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
+import noUtcDay from 'pwa-kit/day/eslint';
 import noRawInterestWrite from './eslint-rules/no-raw-interest-write.js';
 import noRealTimeWait from './eslint-rules/no-real-time-wait.js';
 import noLayerInversion from './eslint-rules/no-layer-inversion.js';
@@ -43,6 +44,12 @@ export default defineConfig([
     files: ['src/**/*.{ts,tsx}'],
     plugins: { local },
     rules: { 'local/no-layer-inversion': 'error' },
+  },
+  {
+    // A day key is the phone's own day, never the UTC one (pwa-kit/day, rule pwa-kit-day/no-utc-day). Tests are left out: they make UTC days on purpose.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    ...noUtcDay,
   },
   {
     // The repositories barrel takes no new export: a new repository is imported from its own file (eslint-rules/no-new-repository-exports.js; what it exports today: eslint-rules/repository-exports.json, a list that may only get shorter).

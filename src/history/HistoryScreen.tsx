@@ -6,6 +6,7 @@
 // is up: each keeps its search and its scroll. The menu at the top of Places (YourHistory.tsx, mw-fi2wq9i.12) downloads, brings in, pauses and deletes.
 // Places has three views, chosen at the foot: the Journey (the thread), the List with its search (PlacesList.tsx, mw-fi2wq9i.8) and the Shelf (ShelfView.tsx, mw-fi2wq9i.7), which the address keeps too.
 import { useLiveQuery } from 'dexie-react-hooks';
+import { localDay } from 'pwa-kit/day';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { HistoryStop } from '../data/db';
 import { backTo, historyOf, historyViewOf, navigate, replaceHash, routeOf, showHistory, useAddress, type HistoryView } from '../nav/route';
@@ -34,13 +35,6 @@ import { spanOf, stopsIn, type Shown } from './window';
 import { ChoosingNote, PausedNote, PickedSheet, YourHistory, type Picked } from './YourHistory';
 
 const RANGES = [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['all', 'All']] as const;
-
-/** A moment's date as a date input writes it, '2026-12-21', in his zone. */
-function dateOf(at: number): string {
-  const d = new Date(at);
-  const two = (n: number): string => String(n).padStart(2, '0');
-  return `${String(d.getFullYear()).padStart(4, '0')}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
-}
 
 /** 'Monday, December 21', as his phone writes it, with the year when it is not this one. */
 function dayName(date: string, today: string, length: 'long' | 'short'): string {
@@ -108,7 +102,7 @@ function DayPicker({ day, today }: { day?: string; today: string }) {
 function Nothing({ shown, today, earlier, never }: { shown: Shown; today: string; earlier?: HistoryStop; never: boolean }) {
   if (never) return <p className="px-8 pt-10 text-center text-lg text-balance text-muted">As you read, every place you open is drawn here, with the way you went from one to the next.</p>;
   const visit = earlier?.visits.at(-1);
-  const last = visit && dateOf(visit.start);
+  const last = visit && localDay(visit.start);
   return (
     <div className="px-8 pt-10 text-center text-lg">
       <p className="text-balance text-muted">{nothingIn(shown, today)}</p>
@@ -214,7 +208,7 @@ export function HistoryScreen() {
   if (talks ? !seen.talks : !seen.places) setSeen({ places: true, talks: true });
   const [talk, setTalk] = useState<string | null>(null);
   const midnight = useToday();
-  const today = dateOf(midnight);
+  const today = localDay(midnight);
   const key = JSON.stringify(historyOf(places));
   const shown = useMemo(() => JSON.parse(key) as Shown, [key]);
   const view = historyViewOf(places);
