@@ -165,7 +165,7 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
   const ai = useAiAllowed();
   const [s, setS] = useState<Session>(opening);
   const [narrowed, setNarrowed] = useState(false);
-  // the settings the round on the screen was drawn by; a change before the first answer draws the round again
+  // the drawKey of the last round asked for; a change of it before the first answer draws the round again
   const drawnBy = useRef<string | null>(null);
   const drawing = useRef(0);
 
@@ -173,6 +173,17 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
     clearDrill();
     setS({ status: 'loading', ...FRESH });
     start();
+  };
+
+  // a setting changed: the screen and its settings row stay, so the next tap on them is taken, until the new round takes their place
+  const redraw = () => {
+    clearDrill();
+    start();
+  };
+
+  // what he does with the question on the screen stands: a round still being drawn is dropped
+  const dropDraw = () => {
+    drawing.current += 1;
   };
 
   const start = () => {
@@ -209,27 +220,17 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
   const levelsNow = useLiveQuery(listLevels, []);
   const learningIdea = levelsNow ? learningNow(levelsOf(levelsNow)) : undefined;
   const atStart = s.status === 'ready' && total > 0 && s.question === 0 && s.step === 0 && s.picked === null;
-  const settingsKey = weaveNow && grammarNow ? `${weaveNow}|${grammarNow}` : null;
-  // what the round is drawn by: Off and + Learning draw the same words (drawRound), so changing between them leaves a saved round as it was
+  // what the round is drawn by: Off and + Learning draw the same words (drawRound), so changing between them leaves the round as it was
   const drawKey = weaveNow && grammarNow ? `${weaveNow === 'solid' ? 'solid' : 'solid+learning'}|${grammarNow}` : null;
-  const offeredBy = useRef<string | null>(null);
   useEffect(() => {
-    if (settingsKey === null) return;
+    if (drawKey === null) return;
     const before = drawnBy.current;
-    drawnBy.current = settingsKey;
-    // a setting changed where a round begins, or under an empty round: the round is drawn again by the new setting
-    if (before !== null && before !== settingsKey && (atStart || (s.status === 'ready' && total === 0))) another();
+    drawnBy.current = drawKey;
+    // a setting changed where a round begins, under an empty round, or on the offer of a round left unfinished: that round was drawn by the
+    // settings of its day, so it is dropped and one is drawn by the new setting, and Resume never asks forms the row would not (mw-indx1x6.34)
+    if (before !== null && before !== drawKey && (s.status === 'offer' || atStart || (s.status === 'ready' && total === 0))) redraw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settingsKey]);
-  useEffect(() => {
-    // the round left unfinished was drawn by the settings of its day: a Words or Grammar change on the offer screen drops it and draws a new
-    // one by the new setting, so Resume never asks forms the row on the screen would not (mw-indx1x6.34)
-    if (drawKey === null || s.status !== 'offer') return;
-    const before = offeredBy.current;
-    offeredBy.current = drawKey;
-    if (before !== null && before !== drawKey) another();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drawKey, s.status]);
+  }, [drawKey]);
   const finished = s.status === 'ready' && total > 0 && s.question >= total;
   const question = s.questions[s.question];
   const step = question?.steps[s.step];
@@ -243,7 +244,8 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
   const room = useDoorRoom();
 
   const greek = (question ? (question.lang ?? 'grc') : (studying ?? 'grc')) === 'grc';
-  const settings = <RoundSettings greek={greek} learning={greek ? learningIdea?.title : undefined} />;
+  // the key keeps the row's own buttons as the screen around it changes (the offer, an empty round, the first question of a new one)
+  const settings = <RoundSettings key="settings" greek={greek} learning={greek ? learningIdea?.title : undefined} />;
 
   const header = (
     <ScreenHeader
@@ -378,6 +380,7 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
 
   const pick = (option: string) => {
     if (answered) return;
+    dropDraw();
     const right = option === step.right;
     const next: Session = {
       ...s,
@@ -400,10 +403,12 @@ function ParsingDrill({ newRandom = () => Math.random }: { newRandom?: () => Ran
   };
 
   const ask = () => {
+    dropDraw();
     keep(s, Date.now());
     askInReader(question.book ?? 'rom', question.chapter, question.verse, `Parse ${question.form} in ${question.reference}: why is it ${question.parsing}?`);
   };
   const talk = () => {
+    dropDraw();
     keep(s, Date.now());
     talkInReader(question.book ?? 'rom', question.chapter, question.verse);
   };

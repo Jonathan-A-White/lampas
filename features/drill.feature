@@ -125,3 +125,28 @@ Feature: A parsing drill on the chapter
     When he taps Solid on the drill's Grammar row
     Then the drill no longer offers Resume
     And no form asked in the whole round needs the participle
+
+  # mw-fnvjof.17.555: a second tap on the Words or Grammar row was lost while the round was drawn again
+  Scenario: A second tap on the settings row is taken while the round is being drawn again
+    Given Lampas is opened for the first time
+    When he opens the Parsing drill from the Test screen
+    And the chapter's read is held and he taps Solid on the drill's Words row
+    Then the settings row is still there with the same buttons
+    When he taps + Learning on the drill's Words row while the round is being drawn
+    And the chapter's read is let go
+    Then the Weave's Words setting is solid and learning
+    And the round on the screen is drawn by solid and learning words
+
+  Scenario: Off to + Learning and back at the start of a round draws nothing
+    Given Lampas is opened for the first time
+    When he opens the Parsing drill from the Test screen
+    And he taps + Learning and then Off on the drill's Words row
+    Then the same questions are on the screen and no round was drawn
+
+  Scenario: An answer given while a new round is being drawn stands
+    Given Lampas is opened for the first time
+    When he opens the Parsing drill from the Test screen
+    And the chapter's read is held and he taps Solid on the drill's Words row
+    And he answers the step on screen rightly
+    And the chapter's read is let go
+    Then his question and his answer are still on the screen
