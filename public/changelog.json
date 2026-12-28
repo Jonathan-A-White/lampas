@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.764",
+    "date": "2026-12-28",
+    "story": "mw-mr4xgrw.243",
+    "kind": "fixed",
+    "text": "The file that Export saves in Memory is now named with today's date on your phone, not tomorrow's date in the evening."
+  },
+  {
     "version": "0.7.763",
     "date": "2026-12-28",
     "story": "mw-u2w5klk.349.484",

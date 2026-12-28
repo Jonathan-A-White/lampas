@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.764
+_2026-12-28_
+- Fixed: The file that Export saves in Memory is now named with today's date on your phone, not tomorrow's date in the evening.
+
 ## 0.7.763
 _2026-12-28_
 - Fixed: In 1 Chronicles 4:36, tapping Zuza now opens a Greek word, and Jediel and Ismael no longer open the wrong ones.
