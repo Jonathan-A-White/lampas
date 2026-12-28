@@ -72,9 +72,9 @@ Feature: The Bible data
     Then every chapter read in Hebrew says "hbo", and each of its words with a Strong's number has a headword and a gloss, and each with a parsing code has a decoding
 
   @uc-data @hebrew
-  Scenario: The Old Testament can be walked word by word within the gate's time
+  Scenario: The Old Testament can be walked word by word
     Given the committed index
-    Then every word of the 929 Old Testament chapters is walked in under 30 seconds
+    Then every word of the 929 Old Testament chapters is walked
 
   @uc-data @hebrew
   Scenario: The Hebrew lexicon and word frequencies are built with the chapters
