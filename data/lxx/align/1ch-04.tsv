@@ -283,7 +283,6 @@ ref	run	text	g	mark	confidence
 1ch.4:28	ok	Esersual,	9		0.80
 1ch.4:29	ok	Aesem,	2		0.80
 1ch.4:30	ok	Sikelag,	5		0.80
-1ch.4:36	ok	Jediel,	8		0.80
 1ch.4:36	ok	Saphai,	11		0.80
 1ch.4:38	ok	princes	5		0.80
 1ch.4:40	ok	abundant	3		0.80
@@ -313,3 +312,7 @@ ref	run	text	g	mark	confidence
 1ch.4:22	fix	their names to	14		0.80
 1ch.4:41	fix	they struck	12		0.80
 1ch.4:41	fix	people's	15		0.80
+1ch.4:36	fix	Jediel,	-		0.80
+1ch.4:36	fix	Ismael,	-		0.80
+1ch.4:36	fix	Zuza	9		0.80
+1ch.4:36	fix	son	8,10		0.80

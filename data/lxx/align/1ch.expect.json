@@ -45,7 +45,7 @@
     },
     "4": {
       "gaps": 0,
-      "model": 12,
+      "model": 13,
       "leftovers": [
         ["4:21:belonging", "added-1ch"],
         ["4:26:amuel", "added-1ch"],
@@ -57,7 +57,8 @@
         ["4:31:time", "added-1ch"],
         ["4:32:en", "added-1ch"],
         ["4:36:banaias", "added-1ch"],
-        ["4:36:zuza", "'Zuza' of 4:36: its Ἀωσὰλ is held by the aligner on 'Ismael' (a pairing this story does not change), so no Greek word is free."],
+        ["4:36:ismael", "added-1ch"],
+        ["4:36:jediel", "added-1ch"],
         ["4:39:till", "second-word-1ch"]
       ]
     },
