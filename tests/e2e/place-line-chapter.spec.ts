@@ -75,8 +75,9 @@ async function settled(page: Page) {
 }
 
 /**
- * The line is a quiet row: 12 px type on a 16 px line in the row's 44 px (mw-fi2wq9i.4), so tapping it does not make it taller. With the dock's door at one end and History's arrows at the other
- * (`.place-line[data-door][data-nav]`, src/index.css) the line's own box stands clear of both, so no two boxes meet: 390 - 64 - 108 wide.
+ * The line is a quiet row: 12 px type on a 16 px line in the row's 44 px (mw-fi2wq9i.4), so tapping it does not make it taller. With the dock's door at one end and History's arrows, its clock between
+ * them (mw-fi2wq9i.6), at the other (`.place-line[data-door][data-nav]`, src/index.css) the line's own box stands clear of both, so no two boxes meet: 390 - 64 - 152 wide, the 390 px screen less 64 for
+ * the door's side and 152 for the arrows and the clock.
  */
 async function expectQuiet(page: Page) {
   const size = await place(page).evaluate((el) => {
@@ -89,7 +90,7 @@ async function expectQuiet(page: Page) {
   expect(size.words).toBeCloseTo(size.line, 0);
   // the lowest row also stands on the phone's bar floor (--lp-bar-inset)
   expect(size.height - size.floor).toBeCloseTo(44, 0);
-  expect(size.width).toBeCloseTo(390 - 64 - 108, 0);
+  expect(size.width).toBeCloseTo(390 - 64 - 152, 0);
 }
 
 /**
