@@ -83,3 +83,33 @@ describe.each([
     await waitFor(async () => expect((await db.grammarLevels.get(id))?.level).toBe('frontier'));
   });
 });
+
+// mw-fi2wq9i.74: useLiveQuery throws a rejected query into render, so a read the sheet can live without that failed took the whole sheet down, lesson and all
+describe('a read the idea sheet can live without fails', () => {
+  const ID = 'case-genitive';
+
+  beforeEach(async () => {
+    // an idea put back to Not yet with its schedule row kept, so the kept line has something to say
+    await db.grammarLevels.put({ id: ID, level: 'notYet', since: Date.now(), how: 'sheet' });
+    await db.reviews.put({ kind: 'idea', id: ID, step: 0, due: Date.now(), lastWhen: Date.now(), lapses: 1, rights: 0 });
+  });
+
+  it.each([
+    ['reviewsOf', ['Kept:']],
+    ['getGreekPronunciation', []],
+    ['getStudyResources', ['Read more', 'Ask for a grammar']],
+    ['getGrammarBooks', ['Read more']],
+    ['offeredShelfOf', ['Read more']],
+  ] as const)('keeps the sheet and its lesson when %s fails', async (name, leftOut) => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const read = vi.spyOn(repositories, name).mockRejectedValue(new Error('the store is closed'));
+    open(ID);
+    await waitFor(() => expect(read).toHaveBeenCalled());
+    await waitFor(() => expect(slider()).toBeEnabled());
+    // a real-time wait: the failed read has its time to reach render
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(within(sheet()).getByText('What it is')).toBeTruthy();
+    expect(within(sheet()).getByTestId('idea-level').textContent).toContain('Not yet');
+    for (const text of leftOut) expect(sheet().textContent).not.toContain(text);
+  });
+});
