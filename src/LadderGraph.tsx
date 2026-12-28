@@ -95,11 +95,15 @@ const curve = (from: LaidOutNode, to: LaidOutNode): string => {
 
 export function LadderGraph() {
   const rows = useLiveQuery(listLevels, []);
-  const levels = useMemo(() => levelsOf(rows ?? new Map()), [rows]);
   const layout = useMemo(() => layoutPath(LADDER_PATH), []);
   const byId = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
-  const states = useMemo(() => new Map(layout.nodes.map((n) => [n.id, ideaState(n.id, levels)])), [layout, levels]);
-  const counts = ORDER.map((state) => ({ state, n: layout.nodes.filter((n) => states.get(n.id) === state).length }));
+  // until his levels are read no idea has a state: none is drawn, counted or told to the tutor (mw-fi2wq9i.72)
+  const states = useMemo(() => {
+    if (!rows) return undefined;
+    const levels = levelsOf(rows);
+    return new Map(layout.nodes.map((n) => [n.id, ideaState(n.id, levels)]));
+  }, [layout, rows]);
+  const counts = ORDER.map((state) => ({ state, n: states && layout.nodes.filter((n) => states.get(n.id) === state).length }));
 
   const text = useTextScale();
   const frame = useRef<HTMLDivElement>(null);
@@ -111,7 +115,7 @@ export function LadderGraph() {
   useReportScreen({
     name: 'The whole path',
     facts: [
-      { label: 'Ideas', value: counts.map((c) => `${STATE_NAMES[c.state]} ${c.n}`).join(' · ') },
+      ...(states ? [{ label: 'Ideas', value: counts.map((c) => `${STATE_NAMES[c.state]} ${c.n}`).join(' · ') }] : []),
       { label: 'Shows', value: 'every grammar idea as a node, each linked to the ideas it needs' },
     ],
   });
@@ -124,7 +128,7 @@ export function LadderGraph() {
   };
   /** The idea he is on: the one he is learning, else the first one that is next, else the top. */
   const placeToLook = (): string => {
-    const pick = (state: IdeaState) => layout.nodes.find((n) => states.get(n.id) === state)?.id;
+    const pick = (state: IdeaState) => layout.nodes.find((n) => states?.get(n.id) === state)?.id;
     return pick('learning') ?? pick('next') ?? layout.nodes[0].id;
   };
 
@@ -256,7 +260,8 @@ export function LadderGraph() {
               <rect x="1.5" y="1.5" width="19" height="11" rx="3" style={style(state)} />
             </svg>
             <span>
-              {STATE_NAMES[state]} {n}
+              {/* the count's room is held before it is read, so nothing moves when it comes */}
+              {STATE_NAMES[state]} <span className="inline-block min-w-[3ch] tabular-nums">{n}</span>
             </span>
           </li>
         ))}
@@ -268,6 +273,7 @@ export function LadderGraph() {
         role="group"
         aria-label="The grammar ladder as a graph: each idea with the ideas it needs above it"
         aria-describedby="graph-keys"
+        aria-busy={states === undefined || undefined}
         tabIndex={0}
         onKeyDown={onFrameKey}
         onPointerDown={onDown}
@@ -279,7 +285,7 @@ export function LadderGraph() {
         <span id="graph-keys" className="sr-only">
           Arrow keys move the graph. Plus and minus zoom it.
         </span>
-        {view ? (
+        {view && states ? (
           <svg width="100%" height="100%" className="block">
             <g data-testid="graph-world" data-scale={view.k.toFixed(3)} transform={`translate(${view.x} ${view.y}) scale(${view.k * text}) translate(${MARGIN} ${MARGIN})`}>
               <g fill="none" stroke="var(--lp-muted)" strokeOpacity="0.45" strokeWidth="1.5">
@@ -330,7 +336,7 @@ export function LadderGraph() {
       </div>
       {/* one small control, below the picture and not over it, so it covers no idea; the round Ask button floats at the right of this row */}
       <div className="shrink-0 px-3 pt-2" style={{ paddingBottom: 'calc(var(--lp-bar-inset) + 0.5rem)' }}>
-        <button type="button" onClick={() => setView(centreOn(placeToLook(), 0.8))} className="chrome-text min-h-11 rounded-full border border-line bg-surface px-4 font-medium text-accent active:bg-line">
+        <button type="button" disabled={!states} onClick={() => setView(centreOn(placeToLook(), 0.8))} className="chrome-text min-h-11 rounded-full border border-line bg-surface px-4 font-medium text-accent active:bg-line">
           Where I am
         </button>
       </div>
