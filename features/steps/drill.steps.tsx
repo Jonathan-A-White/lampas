@@ -2,21 +2,22 @@
 // steps and choices, the two links to the tutor, and the results kept in Dexie. The chapter comes from disk; the right
 // choice of a step is found from the word's RP code with the same builder the app uses.
 import '@testing-library/react/dont-cleanup-after-each';
-import { render, screen, cleanup, waitFor, within } from '@testing-library/react';
+import { act, render, screen, cleanup, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
 import { afterAll, expect, vi } from 'vitest';
 import { loadFeature, describeFeature } from '@amiceli/vitest-cucumber';
 import { App } from '../../src/App';
-import type { Chapter } from '../../src/data/chapter';
+import { forgetChapters, loadChapter, type Chapter } from '../../src/data/chapter';
 import { db, type GrammarLevel } from '../../src/data/db';
+import { readDrill } from '../../src/data/drillKeep';
 import { buildSteps } from '../../src/data/drill';
 import { formPasses } from '../../src/data/grammar/formLevel';
 import { ideasOf } from '../../src/data/grammar/ladder';
 import { splitParse } from '../../src/data/parseCode';
 import { ideaOfAny, ladderFor } from '../../src/data/grammar/ladders';
 import { storedId } from '../../src/data/grammar/soundScope';
-import { getWeaveGrammar, setWeaveGrammar, getGreekPronunciation } from '../../src/data/repositories';
+import { getWeave, getWeaveGrammar, setWeaveGrammar, getGreekPronunciation } from '../../src/data/repositories';
 import { mulberry32 } from '../../src/data/quiz';
 import { listDrillResults } from '../../src/data/repositories';
 import { clearBus } from '../../src/events/bus';
@@ -25,6 +26,7 @@ import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { getButton, queryButton } from '../../tests/support/find-button';
 import { findDialog, getDialog, queryDialog } from '../../tests/support/find-dialog';
 import { seedHisWords } from '../../tests/support/his-words';
+import { oneTurn } from '../../tests/support/turns';
 import { findMenuButton, openTool } from '../../tests/unit/openSettings';
 import { closeDatabase } from './close-database';
 
@@ -50,6 +52,12 @@ let asked: Asked[] = [];
 let answeredSteps = 0;
 /** the code of the first word of the round, whose first step (its part of speech) the round misses */
 let firstCode = '';
+/** how many rounds have been drawn: each takes one random source */
+let draws = 0;
+const newRandom = () => {
+  draws += 1;
+  return mulberry32(7);
+};
 
 async function openLampasFresh(): Promise<void> {
   cleanup();
@@ -63,7 +71,7 @@ async function openLampasFresh(): Promise<void> {
   asked = [];
   answeredSteps = 0;
   await seedHisWords();
-  render(<App newRandom={() => mulberry32(7)} />);
+  render(<App newRandom={newRandom} />);
 }
 
 async function openDrill(): Promise<void> {
@@ -183,6 +191,37 @@ const posLesson = (word: string): string => {
   const pos = splitParse(word).pos;
   return `Lesson: ${ideaOfAny(ladderFor('grc').ideaOfTerm(pos) ?? (pos === 'pronoun' ? 'pronoun' : '')).title}`;
 };
+
+const rowOf = (name: 'Words' | 'Grammar'): HTMLElement => within(screen.getByTestId('drill-settings')).getByRole('group', { name });
+const findRow = async (name: 'Words' | 'Grammar'): Promise<HTMLElement> => within(await screen.findByTestId('drill-settings')).findByRole('group', { name });
+const pressed = (name: 'Words' | 'Grammar') => rowOf(name).querySelector('[aria-pressed="true"]');
+const settingsButtons = (): Element[] => [...screen.getByTestId('drill-settings').querySelectorAll('button')];
+
+/** Holds every read of Romans 8 from here on until `letGo`; `reads()` is how many are waiting on it. */
+function holdChapterRead(): { reads: () => number; letGo: () => Promise<void> } {
+  const answer = globalThis.fetch;
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  let reads = 0;
+  forgetChapters();
+  vi.stubGlobal('fetch', async (input: RequestInfo | URL) => {
+    if (String(input).startsWith('/data/rom/8.json')) {
+      reads += 1;
+      await held;
+    }
+    return answer(input);
+  });
+  return {
+    reads: () => reads,
+    // the draws that waited run on in the same act as the read that answers them
+    letGo: () =>
+      act(async () => {
+        release();
+        await loadChapter('rom', 8);
+        await oneTurn();
+      }),
+  };
+}
 
 const feature = await loadFeature('features/drill.feature');
 
@@ -407,6 +446,87 @@ describeFeature(feature, ({ Scenario }) => {
     });
     Then('the drill does not say Off and + Learning ask the same words here', async () => {
       await waitFor(() => expect(screen.getByTestId('drill-settings')).not.toHaveTextContent(SAME));
+    });
+  });
+
+  Scenario('A second tap on the settings row is taken while the round is being drawn again', ({ Given, When, And, Then }) => {
+    let chapter: ReturnType<typeof holdChapterRead>;
+    let before: Element[] = [];
+    Given('Lampas is opened for the first time', openLampasFresh);
+    When('he opens the Parsing drill from the Test screen', openDrill);
+    And('the chapter\'s read is held and he taps Solid on the drill\'s Words row', async () => {
+      await findRow('Words');
+      await findRow('Grammar');
+      before = settingsButtons();
+      chapter = holdChapterRead();
+      await user.click(getButton('Solid', rowOf('Words')));
+      await waitFor(() => expect(chapter.reads()).toBeGreaterThan(0));
+    });
+    Then('the settings row is still there with the same buttons', () => {
+      const now = settingsButtons();
+      expect(now).toHaveLength(before.length);
+      now.forEach((button, i) => expect(button).toBe(before[i]));
+    });
+    When('he taps + Learning on the drill\'s Words row while the round is being drawn', async () => {
+      await user.click(getButton('+ Learning', rowOf('Words')));
+      await waitFor(() => expect(pressed('Words')).toHaveTextContent('+ Learning'));
+    });
+    And('the chapter\'s read is let go', () => chapter.letGo());
+    Then('the Weave\'s Words setting is solid and learning', async () => {
+      expect(await getWeave()).toBe('solid+learning');
+    });
+    And('the round on the screen is drawn by solid and learning words', async () => {
+      // a round with the learning words asks them first; one of solid words only has none
+      await waitFor(async () => expect((await db.words.get(wordOnScreen().dataset.lemma ?? ''))?.state).toBe('learning'));
+      expect(pressed('Words')).toHaveTextContent('+ Learning');
+    });
+  });
+
+  Scenario('Off to + Learning and back at the start of a round draws nothing', ({ Given, When, And, Then }) => {
+    let word: HTMLElement;
+    let questions = '';
+    let drawn = 0;
+    Given('Lampas is opened for the first time', openLampasFresh);
+    When('he opens the Parsing drill from the Test screen', openDrill);
+    And('he taps + Learning and then Off on the drill\'s Words row', async () => {
+      await findRow('Words');
+      word = wordOnScreen();
+      questions = JSON.stringify(readDrill()?.questions);
+      drawn = draws;
+      for (const name of ['+ Learning', 'Off']) {
+        await user.click(getButton(name, rowOf('Words')));
+        await waitFor(() => expect(pressed('Words')).toHaveTextContent(name));
+      }
+    });
+    Then('the same questions are on the screen and no round was drawn', () => {
+      expect(draws).toBe(drawn);
+      expect(wordOnScreen()).toBe(word);
+      expect(JSON.stringify(readDrill()?.questions)).toBe(questions);
+    });
+  });
+
+  Scenario('An answer given while a new round is being drawn stands', ({ Given, When, And, Then }) => {
+    let chapter: ReturnType<typeof holdChapterRead>;
+    let word: HTMLElement;
+    let lemma = '';
+    Given('Lampas is opened for the first time', openLampasFresh);
+    When('he opens the Parsing drill from the Test screen', openDrill);
+    And('the chapter\'s read is held and he taps Solid on the drill\'s Words row', async () => {
+      await findRow('Words');
+      word = wordOnScreen();
+      lemma = word.dataset.lemma ?? '';
+      chapter = holdChapterRead();
+      await user.click(getButton('Solid', rowOf('Words')));
+      await waitFor(() => expect(chapter.reads()).toBeGreaterThan(0));
+    });
+    And('he answers the step on screen rightly', () => answer(true));
+    And('the chapter\'s read is let go', () => chapter.letGo());
+    Then('his question and his answer are still on the screen', () => {
+      expect(wordOnScreen()).toBe(word);
+      expect(wordOnScreen().dataset.lemma).toBe(lemma);
+      expect(screen.getByTestId('feedback')).toHaveTextContent('Right.');
+      expect(screen.getByTestId('next')).toBeInTheDocument();
+      expect(readDrill()?.picked).not.toBeNull();
     });
   });
 
