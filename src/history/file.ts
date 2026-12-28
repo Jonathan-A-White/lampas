@@ -59,9 +59,9 @@ function stopsOf(list: unknown, knownBook: (book: string) => boolean): Stop<File
     return { book: text(book), chapter: count(chapter), ...(verse !== undefined && { verse: count(verse) }) };
   };
   const visit = (value: unknown): Visit<FilePlace> => {
-    const { chapter, start, length, listened, away } = object(value);
+    const { chapter, start, length, listened, away, heading } = object(value);
     need(typeof listened === 'boolean');
-    return { chapter: place(chapter), start: amount(start), length: amount(length), listened: listened as boolean, ...(away === true && { away: true as const }) };
+    return { chapter: place(chapter), start: amount(start), length: amount(length), listened: listened as boolean, ...(away === true && { away: true as const }), ...(heading !== undefined && { heading: text(heading) }) };
   };
   const left = (value: unknown): Left<FilePlace> => {
     const { chapter, verse, offset, page, pages, named } = object(value);

@@ -29,7 +29,8 @@ let unkeep: () => void = () => undefined;
 const chapterWith = (first?: string, later?: string): Chapter =>
   ({ book: 'x', chapter: 1, verses: [{ n: 1, g: [], e: [], ...(first && { h: first }) }, { n: 14, g: [], e: [], ...(later && { h: later }) }] }) as unknown as Chapter;
 
-const HEADINGS: Record<string, [string?, string?]> = { 'jhn/1': ['The Beginning', 'The Word Became Flesh'], 'gen/1': ['The Creation'], 'heb/11': ['By Faith'], 'oba/1': [] };
+const HEADINGS: Record<string, [string?, string?]> = { 'jhn/1': ['The Beginning', 'The Word Became Flesh'], 'gen/1': ['The Creation'], 'heb/11': ['By Faith'], 'oba/1': [],
+  'mat/2': ['The Pilgrimage of the Magi'], 'mat/3': ['The Mission of John the Baptist'], 'mat/4': ['The Temptation of Jesus'], 'mat/5': ['The Sermon on the Mount'] };
 
 const load = (book: string, chapter: number): Promise<Chapter> => Promise.resolve(chapterWith(...(HEADINGS[`${book}/${chapter}`] ?? [])));
 
@@ -296,6 +297,65 @@ describe('writing', () => {
     // a recorder whose paint never comes cannot be waited for after the test
     running.splice(running.indexOf(stop), 1);
     await stop();
+  });
+});
+
+describe('the heading of a chapter he turned to (mw-fi2wq9i.103)', () => {
+  const headings = (stop: HistoryStop) => stop.visits.map((v) => v.heading);
+  const BAPTIST = 'The Mission of John the Baptist';
+
+  it('is that chapter’s own, kept on its visit, and the stop keeps the heading of the place he jumped to', async () => {
+    await start();
+    await after(SOON, read('mat', 2));
+    await after(1, read('mat', 3));
+    await after(1, read('mat', 4));
+    await after(1, read('mat', 5));
+    const [mat, ...more] = await stops();
+    expect(more).toEqual([]);
+    expect(mat.heading).toBe('The Pilgrimage of the Magi');
+    expect(headings(mat)).toEqual([undefined, BAPTIST, 'The Temptation of Jesus', 'The Sermon on the Mount']);
+  });
+
+  it('is kept for a chapter the voice runs on to', async () => {
+    await start();
+    await after(SOON, read('mat', 2));
+    await after(0, () => openReader({ book: 'mat', chapter: 3 }, { running: true }));
+    const [mat] = await stops();
+    expect(headings(mat)).toEqual([undefined, BAPTIST]);
+  });
+
+  it('is kept for a chapter heard while he is elsewhere', async () => {
+    const v = voice();
+    await start(v);
+    await after(SOON, read('mat', 2));
+    await after(1, () => navigate('settings'));
+    await v.hear({ book: 'mat', chapter: 5 });
+    listen(2);
+    await v.hear(null);
+    const [mat] = await stops();
+    expect(mat.visits.map((visit) => [visit.chapter.chapter, visit.away, visit.heading])).toEqual([[2, undefined, undefined], [5, true, 'The Sermon on the Mount']]);
+  });
+
+  it('is kept for a Back that lands on a turned-to chapter', async () => {
+    await start();
+    await after(SOON, read('mat', 2));
+    await after(1, read('mat', 3));
+    await after(1, read('gen', 1));
+    await phoneBack();
+    const [mat] = await stops();
+    expect(visitsOf(mat)).toEqual(['mat 2', 'mat 3', 'mat 3']);
+    expect(headings(mat)).toEqual([undefined, BAPTIST, BAPTIST]);
+  });
+
+  it('is kept for the new visit after thirty minutes away on a turned-to chapter', async () => {
+    await start();
+    await after(SOON, read('mat', 2));
+    await after(1, read('mat', 3));
+    await visibility('hidden', 1);
+    await visibility('visible', 40);
+    await visibility('hidden', 2);
+    const [mat] = await stops();
+    expect(headings(mat)).toEqual([undefined, BAPTIST, BAPTIST]);
   });
 });
 

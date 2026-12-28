@@ -85,6 +85,13 @@ describe('the places a search finds', () => {
     expect(placesOf([run], '', NOW).places).toEqual([{ place: 'John 1–2', when: 'Thu 2026-12-24 11:01', stayed: '2 min', listened: true }]);
   });
 
+  it('carry the heading of the chapter their name begins with, and are found by any chapter’s heading (mw-fi2wq9i.103)', () => {
+    const magi = stop('magi', 'mat', 2, NOW - DAY, { heading: 'The Pilgrimage of the Magi' }, 60_000);
+    magi.visits.push({ chapter: { book: 'mat', chapter: 5 }, start: NOW - HOUR, length: 60_000, listened: false, heading: 'The Sermon on the Mount' });
+    expect(placesOf([magi], 'sermon', NOW).places).toEqual([{ place: 'Matthew 2–5', heading: 'The Pilgrimage of the Magi', when: 'Thu 2026-12-24 11:00', stayed: '2 min' }]);
+    expect(placesOf([magi], 'today', NOW).places.map((p) => [p.place, p.heading])).toEqual([['Matthew 5', 'The Sermon on the Mount']]);
+  });
+
   it(`are at most ${PLACES_MAX}, with how many more there are`, () => {
     const many = Array.from({ length: PLACES_MAX + 7 }, (_, i) => stop(`s${i}`, 'psa', i + 1, NOW - (i + 1) * HOUR));
     const found = placesOf(many, '', NOW);

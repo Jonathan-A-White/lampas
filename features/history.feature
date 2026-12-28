@@ -413,3 +413,12 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     When he opens History a second time
     And he taps Go on
     Then History is no longer paused
+
+  Scenario: A chapter turned to is headed by its own heading, not that of the place he jumped to
+    Given Lampas is opened on Romans 8
+    And he chooses Genesis 1 in the chapter picker
+    And he turns to Genesis 2
+    When he leaves Lampas for more than 30 minutes and comes back
+    And he stays on Genesis 2 a minute
+    And he opens History from Tools
+    Then the thread's Genesis 2 row is headed "The Seventh Day"

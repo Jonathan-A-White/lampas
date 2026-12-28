@@ -42,6 +42,22 @@ const STOPS: Stop[] = [
 const index = indexStops(STOPS, bookName);
 const ids = (query: string): string[] => searchStops(index, query, calendar, bookNamed).map((f) => f.stop.id);
 
+describe('the headings of the chapters he turned to (mw-fi2wq9i.103)', () => {
+  const turned: Stop = {
+    id: 'magi', heading: 'The Pilgrimage of the Magi',
+    visits: [
+      { chapter: { book: 'mat', chapter: 2 }, start: Date.parse('2026-12-23T15:00:00Z'), length: MIN },
+      { chapter: { book: 'mat', chapter: 5 }, start: Date.parse('2026-12-23T16:00:00Z'), length: MIN, heading: 'The Sermon on the Mount' },
+    ],
+  };
+  const turnedIndex = indexStops([turned], bookName);
+
+  it('find the stop by a word of any of them', () => {
+    expect(searchStops(turnedIndex, 'sermon mount', calendar, bookNamed).map((f) => f.stop.id)).toEqual(['magi']);
+    expect(searchStops(turnedIndex, 'magi', calendar, bookNamed).map((f) => f.stop.id)).toEqual(['magi']);
+  });
+});
+
 describe('a slip is forgiven, word by word', () => {
   it("'faith asurance' finds Faith and Assurance", () => {
     expect(ids('faith asurance')).toEqual(['faith']);

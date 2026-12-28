@@ -53,6 +53,15 @@ describe('the file', () => {
     expect(merged).toMatchObject({ added: 4, updated: 0 });
   });
 
+  it('keeps the heading of a visit of another chapter, and reads a file without one (mw-fi2wq9i.103)', () => {
+    const stops = stopsOf(walk()).map((s) => (s.id === 'jhn' ? { ...s, visits: s.visits.map((v) => (v.chapter.chapter === 2 ? { ...v, heading: 'The Wedding at Cana' } : v)) } : s));
+    const read = readHistoryFile(writeHistoryFile(stops, AT));
+    expect(read).toEqual({ ok: true, stops });
+    // the walk's own file has no visit heading: it still comes in
+    const old = readHistoryFile(text);
+    expect(old).toEqual({ ok: true, stops: stopsOf(walk()) });
+  });
+
   it('brought in twice adds nothing', () => {
     const read = readHistoryFile(text);
     if (!read.ok) throw new Error('refused');

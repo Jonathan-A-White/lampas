@@ -11,7 +11,7 @@ import { useDoorRoom } from '../tutor/doorRoom';
 import { focusQuietly } from '../ui/focus';
 import { openStop } from './live';
 import { indexStops, searchStops, type Found } from './search';
-import { stayed, titleOfVisits } from './threadLayout';
+import { headingOfVisits, stayed, titleOfVisits } from './threadLayout';
 import { placeName } from './useJourney';
 import { useStops } from './useStops';
 import { calendarOf } from './window';
@@ -125,13 +125,14 @@ export function PlacesList({ midnight, onPick }: { midnight: number; onPick?: (s
 
 /** The button's name is what it shows, in the order it shows it. One column: with large text on a narrow phone a time beside the place would stand over it. */
 function Row({ place: { stop, visits, last, length }, today, nameOf, room, onPick }: { place: Found<HistoryStop>; today: number; nameOf: (place: HistoryPlace) => string; room: string; onPick?: (stop: HistoryStop, at: number) => void }) {
+  const heading = headingOfVisits(stop, visits);
   return (
     <li className="border-b border-line">
       <button type="button" data-place={stop.id} onClick={() => (onPick ? onPick(stop, last) : openStop(stop))} className={`block min-h-14 w-full py-2 pl-4 text-left wrap-break-word active:bg-line ${room}`}>
         <span data-title className="block font-bold">
           {titleOfVisits(stop.place, visits, nameOf)}{' '}
         </span>
-        {stop.heading === undefined ? null : <span className="block text-muted">{stop.heading} </span>}
+        {heading === undefined ? null : <span className="block text-muted">{heading} </span>}
         <span className="block text-sm text-muted">
           {when(last, today)} · {stayed(length).short}
         </span>

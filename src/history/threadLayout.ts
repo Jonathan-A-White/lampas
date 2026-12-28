@@ -25,9 +25,21 @@ export function stayed(ms: number): { short: string; said: string } {
 
 const chapterOf = (p: { book: string; chapter: number }): string => `${p.book} ${p.chapter}`;
 
+/** The chapters of these visits in the order their title names them: by number inside a book. */
+const readOf = <P extends { book: string; chapter: number }>(visits: readonly { chapter: P }[]): { book: string; chapter: number }[] =>
+  visits.map((v) => ({ book: v.chapter.book, chapter: v.chapter.chapter })).sort((a, b) => (a.book === b.book ? a.chapter - b.chapter : 0));
+
+/** The heading that goes with titleOfVisits: the one of the chapter the title begins with. That is the stop's own heading for the chapter of its place, else what a visit of that chapter kept (none for a visit
+ * kept before visits had headings), and never the stop's. */
+export function headingOfVisits<P extends { book: string; chapter: number }>(stop: { place: P; heading?: string }, visits: readonly { chapter: P; heading?: string }[]): string | undefined {
+  const [first] = readOf(visits);
+  if (chapterOf(first) === chapterOf(stop.place)) return stop.heading;
+  return visits.find((v) => v.heading !== undefined && chapterOf(v.chapter) === chapterOf(first))?.heading;
+}
+
 /** A stop by what was read of it, as the thread and the List name it: 'John 1:14', or the pages he turned: 'John 1–4', 'Matthew 28 – Mark 1'. */
 export function titleOfVisits<P extends { book: string; chapter: number; verse?: number }>(place: P, visits: readonly { chapter: P }[], placeName: (place: P | { book: string; chapter: number }) => string): string {
-  const read = visits.map((v) => ({ book: v.chapter.book, chapter: v.chapter.chapter })).sort((a, b) => (a.book === b.book ? a.chapter - b.chapter : 0));
+  const read = readOf(visits);
   const first = read[0];
   const last = read[read.length - 1];
   if (read.every((c) => chapterOf(c) === chapterOf(first))) return placeName(chapterOf(first) === chapterOf(place) ? place : first);

@@ -11,7 +11,7 @@ import { getSetting } from '../settings/store';
 import { journeyNow } from './live';
 import { historyPaused } from './paused';
 import { indexStops, searchStops } from './search';
-import { stayed, titleOfVisits } from './threadLayout';
+import { headingOfVisits, stayed, titleOfVisits } from './threadLayout';
 import { placeName } from './useJourney';
 import { calendarOf } from './window';
 
@@ -62,13 +62,16 @@ export function placesOf(stops: Iterable<HistoryStop>, query: string, now: numbe
   const nameOf = (place: HistoryPlace): string => placeName(place, numbering);
   return {
     now: written(now),
-    places: found.slice(0, PLACES_MAX).map(({ stop, visits, last, length }) => ({
-      place: titleOfVisits(stop.place, visits, nameOf),
-      ...(stop.heading !== undefined && { heading: stop.heading }),
-      when: written(last),
-      stayed: stayed(length).short,
-      ...(visits.some((v) => v.listened) && { listened: true as const }),
-    })),
+    places: found.slice(0, PLACES_MAX).map(({ stop, visits, last, length }) => {
+      const heading = headingOfVisits(stop, visits);
+      return {
+        place: titleOfVisits(stop.place, visits, nameOf),
+        ...(heading !== undefined && { heading }),
+        when: written(last),
+        stayed: stayed(length).short,
+        ...(visits.some((v) => v.listened) && { listened: true as const }),
+      };
+    }),
     more: Math.max(0, found.length - PLACES_MAX),
   };
 }
