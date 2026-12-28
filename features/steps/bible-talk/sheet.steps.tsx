@@ -11,6 +11,7 @@ import { db } from '../../../src/data/db';
 import { stopReading } from '../../../src/speech/readAloud';
 import { type FakePostern, TALK_ANSWER } from '../../../tests/support/fake-postern';
 import { seedHisWords } from '../../../tests/support/his-words';
+import { sheetEntriesGone } from '../../../tests/support/sheet-history';
 import { queryButton } from '../../../tests/support/find-button';
 import { QUESTION, answerShowsUnderQuestion, composerIsFree, endScenario, fake, field, open, openTalk, selectVerse28, send, sendButton, sendIsOff, sheet, taps, turns, turnsKept, user } from './support';
 import { messageBox } from '../../../tests/support/composer';
@@ -74,6 +75,7 @@ describeFeature(
       And('the answer number {int} has arrived', (_, n: number) => turnsKept(n));
       When('he reopens Lampas, selects verse 28 and opens Talk', async () => {
         cleanup();
+        await sheetEntriesGone();
         stopReading();
         fake.calls.length = 0;
         await seedHisWords();

@@ -25,7 +25,7 @@ describe('expectPublished', () => {
 });
 
 function stepFiles(): string[] {
-  return readdirSync('features/steps')
+  return readdirSync('features/steps', { recursive: true, encoding: 'utf8' })
     .filter((name) => /\.steps\.tsx?$/.test(name))
     .map((name) => join('features/steps', name));
 }

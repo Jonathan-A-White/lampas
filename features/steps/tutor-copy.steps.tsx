@@ -16,6 +16,7 @@ import { usageWritesSettled } from '../../src/tips/usageLog';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { seedHisWords } from '../../tests/support/his-words';
+import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { answeredTurn, askAboutVerse, verseTalk } from './ask-verse';
 import { holdCopiedTimers } from '../../tests/support/hold-timers';
 import { closeDatabase } from './close-database';
@@ -38,6 +39,7 @@ let failTen = false;
 
 async function open(_: unknown, kind: string, reference: string): Promise<void> {
   cleanup();
+  await sheetEntriesGone();
   await usageWritesSettled();
   stopReading();
   clearBus();

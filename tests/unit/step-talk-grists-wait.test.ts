@@ -9,7 +9,7 @@ const STEPS = join(__dirname, '../../features/steps');
 describe('the steps that wait for a talk request', () => {
   it('wait with waitForGrists, never a plain waitFor on talkGrists()', () => {
     const plain: string[] = [];
-    for (const name of readdirSync(STEPS).filter((n) => /\.steps\.tsx?$/.test(n))) {
+    for (const name of readdirSync(STEPS, { recursive: true, encoding: 'utf8' }).filter((n) => /\.steps\.tsx?$/.test(n))) {
       readFileSync(join(STEPS, name), 'utf8')
         .split('\n')
         .forEach((line, i) => {

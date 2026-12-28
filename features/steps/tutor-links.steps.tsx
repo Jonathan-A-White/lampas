@@ -19,6 +19,7 @@ import { usageWritesSettled } from '../../src/tips/usageLog';
 import { stubChapterFetch } from '../../tests/support/chapter-fetch';
 import { makeFakePostern, POSTERN_ORIGIN, type FakePostern } from '../../tests/support/fake-postern';
 import { seedHisWords } from '../../tests/support/his-words';
+import { sheetEntriesGone } from '../../tests/support/sheet-history';
 import { answeredTurn, askAboutVerse, verseTalkOpen } from './ask-verse';
 import { closeDatabase } from './close-database';
 import { EVERY_BOOK_IDS, keepImport } from '../../tests/support/logos-import';
@@ -40,6 +41,7 @@ type Link = { kind: 'word'; lemma: string } | { kind: 'verse'; reference: string
 
 async function open(links: Link[]): Promise<void> {
   cleanup();
+  await sheetEntriesGone();
   await usageWritesSettled();
   stopReading();
   clearBus();

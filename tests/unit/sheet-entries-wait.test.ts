@@ -1,7 +1,7 @@
 // tests/unit/sheet-entries-wait.test.ts — a step file that opens the app again after cleanup() waits for the closed sheets' history traversals first (mw-fnvjof.17.336, from mw-fnvjof.17.326's finding).
 // Unmounting an open sheet steps history back (src/ui/sheetBack.ts) and jsdom lands that popstate a task later, on a loaded host later still. A scenario that ends with a sheet open and a next one
 // that sets its address before the traversal lands opens on the screen beneath (Today), as reading-plan did before mw-5r3p30.629. tests/support/sheet-history.ts sheetEntriesGone() is the wait: no sheet depth is left.
-// A step file that queries role 'dialog', uses tests/support/find-dialog.ts or imports ./open-tutor (it opens a sheet) and, in one function, calls cleanup() and then render(<App ... must call `await sheetEntriesGone()` between them, or be on NOT_YET below.
+// A step file (or a .tsx support file, in a sub-folder too) that queries role 'dialog', uses tests/support/find-dialog.ts or imports ./open-tutor, ./ask-verse or ./start-quiz (they open a sheet) and, in one function, calls cleanup() and then render(<App ... must call `await sheetEntriesGone()` between them, or be on NOT_YET below.
 // NOT_YET is the files not yet swept (the sweep is mechanical: import sheetEntriesGone from tests/support/sheet-history and await it right after cleanup()): a story takes a file off the list when it adds the wait,
 // so the list only shrinks (it grows only when the guard learns to see more files). A file that is not an offender, or is an offender with its wait added, fails its own entry here until it is removed.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -121,11 +121,12 @@ function unwaitedCleanups(text: string): number[] {
   return found;
 }
 
-/** Whether the file opens a sheet in a step: it asks for a role 'dialog', or reads one through tests/support/find-dialog.ts (mw-fi2wq9i.48) or imports ./open-tutor, whose helpers open and read the Talk sheet (mw-fi2wq9i.71). */
-const opensSheets = (text: string): boolean => /ByRole\(\s*['"]dialog['"]|support\/find-dialog['"]|from\s+['"]\.\/open-tutor['"]/.test(text);
+/** Whether the file opens a sheet in a step: it asks for a role 'dialog', or reads one through tests/support/find-dialog.ts (mw-fi2wq9i.48), or imports a step helper that opens and reads one: ./open-tutor (mw-fi2wq9i.71), ./ask-verse or ./start-quiz, from a sub-folder too (mw-fi2wq9i.81). */
+const opensSheets = (text: string): boolean => /ByRole\(\s*['"]dialog['"]|support\/find-dialog['"]|from\s+['"]\.\.?\/(open-tutor|ask-verse|start-quiz)['"]/.test(text);
 
-const stepFiles = readdirSync(DIR)
-  .filter((name) => /\.steps\.tsx?$/.test(name))
+/** Every step file of features/steps and its sub-folders, and the .tsx support files the steps of one feature share (features/steps/bible-talk/support.tsx renders the App). */
+const stepFiles = readdirSync(DIR, { recursive: true, encoding: 'utf8' })
+  .filter((name) => /\.(steps\.ts|tsx)$/.test(name))
   .map((name) => `${DIR}/${name}`);
 
 const offenders = new Map<string, number[]>();
@@ -150,6 +151,17 @@ describe('a step file that opens the app again waits for the closed sheets first
     expect(opensSheets("import { openTutor } from './open-tutor';")).toBe(true);
     expect(opensSheets("import { queryTalkSheet } from './open-tutor';")).toBe(true);
     expect(opensSheets("import { render } from '@testing-library/react';")).toBe(false);
+  });
+
+  it('counts a step file that opens sheets through ./ask-verse or ./start-quiz (mw-fi2wq9i.81)', () => {
+    expect(opensSheets("import { askAboutVerse } from './ask-verse';")).toBe(true);
+    expect(opensSheets("import { startQuiz, quizSheet } from './start-quiz';")).toBe(true);
+  });
+
+  it('reads the sub-folders of features/steps, support files included, and counts ../open-tutor (mw-fi2wq9i.81)', () => {
+    expect(stepFiles).toContain('features/steps/bible-talk/sheet.steps.tsx');
+    expect(stepFiles).toContain('features/steps/bible-talk/support.tsx');
+    expect(opensSheets("import { openTutor } from '../open-tutor';")).toBe(true);
   });
 
   it('flags a cleanup then a render with no wait, and passes one with the wait', () => {
