@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { honestSpeech, spoken } from '../support/honest-fakes';
+import { pauseNow } from '../support/hold';
 import { noRecording } from './no-recording';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
@@ -135,12 +136,15 @@ for (const [name, open, play] of [
   ['a section from its heading', async (page: Page) => page.getByRole('button', { name: 'Beware of Deceivers', exact: true }).click(), 'Play verses 7-11'],
 ] as const) {
   test(`Listen to ${name}: Play becomes Stop where it was, one tap ends it, the bar goes and Play returns`, async ({ page }) => {
+    await page.clock.install();
     await start(page, {}, 400);
     await open(page);
     const view = page.getByRole('region', { name: 'Verse view' });
     const foot = view.locator('[data-verse-bar]');
     const playButton = foot.getByRole('button', { name: play, exact: true });
     const before = await playButton.boundingBox();
+    // the honest voice moves by the page's clock: paused, so a look that comes late on a loaded host does not find the verse read to its end (mw-fi2wq9i.80)
+    await pauseNow(page);
     await playButton.click();
     const bar = page.getByRole('region', { name: 'Speaking', exact: true });
     await expect(bar.getByRole('button')).toHaveText(['Pause', 'Restart', 'Stop']);

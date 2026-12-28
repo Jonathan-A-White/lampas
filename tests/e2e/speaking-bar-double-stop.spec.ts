@@ -4,6 +4,9 @@
 // from openUnlocked's 0), John 3 in English is read by the recording (the stub of tests/e2e/recorded-voice.spec.ts: the same WAV of silence and timings) and by the phone
 // voice (the package's honest speech fake), and the bar's Stop is tapped twice 100 ms and 300 ms apart (tapTwice, tests/support/gesture.ts, the page's clock). Right: the bar is
 // gone and nothing that lay under it acted: no dialog on the page, the address still without a verse or a passage.
+// A look for a one-verse reading's bar must not be outrun by the verse's end, however late a loaded host gets to it (mw-fi2wq9i.80, as play-double-tap.spec.ts): the
+// recording's element moves in real time whatever the page's clock does, so the verse the level 2 tests play (16) is a long one in the stub; the phone voice moves by the
+// page's clock, so that clock is paused before its Play and only the spec runs it on.
 // The sweep (the story's second criterion): the bar is drawn into each BarSlot level (src/speech/SpeakingBarSlot.tsx): the shell's foot (0), the Reader's foot (1), the Verse
 // view (2) and the Talk sheet (3); each one's Stop is tapped twice 100 ms apart, by the recording's bar (RecordedBar) and by voice-kit's SpeakingBar alike.
 import { expect, test, type Locator, type Page } from '@playwright/test';
@@ -11,6 +14,7 @@ import { honestSpeech } from '../support/honest-fakes';
 import { makeFakePostern } from '../support/fake-postern';
 import { routePostern } from '../support/playwright-postern';
 import { pageTime, tapTwice } from '../support/gesture';
+import { pauseNow } from '../support/hold';
 import { openTutor } from './open-tutor';
 import { openSettings, settingsHeading } from './openSettings';
 import { shot } from './shot';
@@ -27,10 +31,15 @@ test.beforeEach(async ({ page }) => {
 
 const VERSES = 36;
 const EACH = 0.5;
+/** The verse the level 2 tests play alone, LONG seconds of the recording. */
+const ALONE = 16;
+const LONG = 30;
 const TITLE = 0.5;
 const AUDIO = 'https://openbible.com/audio/test/jhn-3.wav';
+/** The second of the recording verse `n` starts at. */
+const startOf = (n: number): number => TITLE + (n - 1) * EACH + (n > ALONE ? LONG - EACH : 0);
 // long enough that the reading is still going when the taps come: the page's clock runs only as the spec runs it, the recording's by the element's own
-const DURATION = TITLE + VERSES * EACH + 0.5;
+const DURATION = startOf(VERSES + 1) + 0.5;
 
 /** A mono 8-bit WAV of `seconds` of silence at 8000 Hz. */
 function silence(seconds: number): Buffer {
@@ -61,19 +70,25 @@ const timings = {
     '3': {
       audio: AUDIO,
       duration: DURATION,
-      verses: Array.from({ length: VERSES }, (_, i) => [i + 1, TITLE + i * EACH, TITLE + (i + 1) * EACH]),
+      verses: Array.from({ length: VERSES }, (_, i) => [i + 1, startOf(i + 1), startOf(i + 2)]),
     },
   },
 };
 
-/** Serves the stub timings and the WAV of tests/e2e/recorded-voice.spec.ts; any other request to openbible.com is failed. */
+/** Serves the stub timings and the WAV of tests/e2e/recorded-voice.spec.ts, with a file server's byte ranges (the element seeks to a verse's second: with none it plays
+ * from second 0); any other request to openbible.com is failed. */
 async function stubRecording(page: Page): Promise<void> {
   await page.route('**/data/audio/msb-david/index.json', (route) => route.fulfill({ json: { v: 1, edition: 'msb-david', voice: 'David', books: { jhn: [3] } } }));
   await page.route('**/data/audio/msb-david/jhn.json', (route) => route.fulfill({ json: timings }));
   const wav = silence(DURATION);
-  await page.route(/^https?:\/\/([a-z0-9-]+\.)*openbible\.com\//, (route) =>
-    route.request().url() === AUDIO ? route.fulfill({ status: 200, contentType: 'audio/wav', body: wav }) : route.abort('failed'),
-  );
+  await page.route(/^https?:\/\/([a-z0-9-]+\.)*openbible\.com\//, (route) => {
+    if (route.request().url() !== AUDIO) return route.abort('failed');
+    const range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers()['range'] ?? '');
+    if (!range) return route.fulfill({ status: 200, contentType: 'audio/wav', headers: { 'accept-ranges': 'bytes' }, body: wav });
+    const from = Number(range[1]);
+    const to = range[2] ? Math.min(Number(range[2]), wav.length - 1) : wav.length - 1;
+    return route.fulfill({ status: 206, contentType: 'audio/wav', headers: { 'accept-ranges': 'bytes', 'content-range': `bytes ${from}-${to}/${wav.length}` }, body: wav.subarray(from, to + 1) });
+  });
 }
 
 /** Puts a setting in the app's store through raw IndexedDB, as the app wrote it (the page has been opened once, so the database exists). */
@@ -182,13 +197,14 @@ for (const [name, voice] of VOICES) {
     await expect(settingsHeading(page)).toBeVisible();
   });
 
-  test(`the Verse view (level 2), John 3:16 read by ${name}: Stop tapped twice 100 ms apart acts on nothing under the bar`, async ({ page }) => {
+  test(`the Verse view (level 2), John 3:${ALONE} read by ${name}: Stop tapped twice 100 ms apart acts on nothing under the bar`, async ({ page }) => {
     // one verse, and the phone voice must still be reading it once the moment after its Play has passed (afterPlay): 200 ms a word
     await openJohn3(page, voice, 200);
-    const view = await openVerseView(page, 16);
+    const view = await openVerseView(page, ALONE);
     await pageTime(page, 2000);
     await view.getByRole('button', { name: 'Listen', exact: true }).click();
-    await view.getByRole('button', { name: 'Play verse 16', exact: true }).click();
+    if (voice === 'phone') await pauseNow(page);
+    await view.getByRole('button', { name: `Play verse ${ALONE}`, exact: true }).click();
     await expect(page.locator('[data-speaking-slot="2"] [data-testid="speaking-bar"]')).toHaveCount(1);
     await afterPlay(page);
     await stopTwice(page, 100);
@@ -215,7 +231,11 @@ test('the Talk sheet (level 3), the tutor’s answer read aloud by the phone voi
   await field.fill('Can the Greek be slower?');
   await sheet.getByRole('button', { name: 'Send', exact: true }).click();
   await pageTime(page, 1000);
-  await sheet.getByRole('button', { name: 'Read aloud', exact: true }).click();
+  const read = sheet.getByRole('button', { name: 'Read aloud', exact: true });
+  await expect(read).toBeVisible();
+  // the answer is the phone voice's: the page's clock is paused before the Play (the top of this file)
+  await pauseNow(page);
+  await read.click();
   await expect(page.locator('[data-speaking-slot="3"] [data-testid="speaking-bar"]')).toHaveCount(1);
   await afterPlay(page);
   const before = await hashOf(page);
