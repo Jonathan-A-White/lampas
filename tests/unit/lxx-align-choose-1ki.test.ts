@@ -151,4 +151,35 @@ describe.skipIf(!real.run)('1 Kings with the model pass', () => {
     expect(greek(2, 35, /^lavers,/)).toEqual(['τοὺς', 'λουτῆρας']);
     expect(greek(2, 3, /^keep/)).toEqual(['φυλάξεις']);
   });
+
+  // the Greek words under the chunks that hold the words of `phrase`, so a tap on any of them opens one of these
+  const under = (chapter: number, n: number, phrase: string): string[] => {
+    const verse = withModel.get(chapter)!.verses.find((v) => v.n === n)!;
+    const from = joined(verse).indexOf(phrase);
+    expect(from, `${chapter}:${n} holds ${phrase}`).toBeGreaterThanOrEqual(0);
+    let at = 0;
+    return verse.e.flatMap((chunk) => {
+      const start = at;
+      at += chunk.t.length + 1;
+      return start < from + phrase.length && start + chunk.t.length > from ? chunk.g.map((g) => verse.g[g].t) : [];
+    });
+  };
+  const english = (chapter: number, n: number): string => joined(withModel.get(chapter)!.verses.find((v) => v.n === n)!);
+
+  it("stands 'I go the way of all the earth' in 2:2 on its Greek words, not at the end of 2:1 (mw-u2w5klk.349.483)", () => {
+    expect(english(2, 1)).not.toContain('I go the way of all the earth');
+    expect(under(2, 2, 'I go the way of all the earth')).toEqual(expect.arrayContaining(['Ἐγώ', 'πορεύομαι', 'ὁδῷ', 'πάσης', 'γῆς·']));
+  });
+
+  it("stands 'And Solomon son of David reigned over Israel and Juda in Jerusalem' in 2:46 on its Greek words, not inside 2:35 (mw-u2w5klk.349.483)", () => {
+    const sentence = 'And Solomon son of David reigned over Israel and Juda in Jerusalem';
+    expect(english(2, 35)).not.toContain(sentence);
+    expect(under(2, 46, sentence)).toEqual(expect.arrayContaining(['Σαλωμὼν', 'υἱὸς', 'Δαυεὶδ', 'ἐβασίλευσεν', 'Ἰσραὴλ', 'Ἰουδὰ', 'Ἰερουσαλήμ.']));
+  });
+
+  it("stands 'that the king commanded that they should take great and costly stones' in 6:2, not at 6:1 (mw-u2w5klk.349.483)", () => {
+    const sentence = 'that the king commanded that they should take great and costly stones';
+    expect(english(6, 1)).not.toContain(sentence);
+    expect(english(6, 2)).toContain(sentence);
+  });
 });

@@ -1139,6 +1139,11 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: '1ki 6:3', tail: 'and he built the house, and finished it.', greek: '1ki 6:8' },
   { usfm: '1ki 6:20', tail: 'And he covered it with perfect gold, and he made an altar in front of the oracle, and covered it with gold.', greek: '1ki 6:20' },
   { usfm: '1ki 6:31', tail: 'there were porches in a four-fold way.', greek: '1ki 6:31' },
+  // mw-u2w5klk.349.483, the last three edges of 1 Kings: 2:1 ends with the first words of the Greek 2:2 (Ἐγώ εἰμι πορεύομαι); 2:35 holds, as Brenton's second copy of it, the last sentence of the Greek 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν);
+  // and 6:1, after its own words, has the king's command of the stones, the Greek 6:2 (καὶ αἴρουσιν λίθους μεγάλους τιμίους), said already by his 5:17. The 6:1 row is the last of the 6:1 rows: the others cut the end of the verse first.
+  { usfm: '1ki 2:1', tail: 'I go the way of all the earth:', greek: '1ki 2:2' },
+  { usfm: '1ki 2:35', mid: 'And Solomon son of David reigned over Israel and Juda in Jerusalem:', at: 'end', greek: '1ki 2:46' },
+  { usfm: '1ki 6:1', tail: 'that the king commanded that they should take great and costly stones for the foundation of the house, and hewn stones.', greek: '1ki 6:2' },
   // Καὶ ἀνέστη Δαυεὶδ καὶ ἀπῆλθεν (1 Samuel 20:43)
   { usfm: '1sa 20:42', tail: 'And David arose and departed, and Jonathan went into the city.', greek: '1sa 20:43' },
   // Καὶ ἐλάλησεν Μωυσῆς εἰς τὰ ὦτα πάσης ἐκκλησίας (Deuteronomy 31:30)

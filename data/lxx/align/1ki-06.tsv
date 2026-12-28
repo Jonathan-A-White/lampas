@@ -10,11 +10,17 @@ ref	run	text	g	mark	confidence
 1ki.6:1	9	month	19		0.80
 1ki.6:1	9	of the	-		0.80
 1ki.6:1	10	of	-		0.80
-1ki.6:1	11	that the king commanded that they should take great and costly stones for the foundation of the house, and hewn stones.	-		0.80
-1ki.6:2	1	the king commanded and they	-		0.80
-1ki.6:2	1	brought	1		0.80
-1ki.6:2	2	stones	-		0.80
-1ki.6:2	3	of	-		0.80
+1ki.6:2	1	that the king commanded that they should	-		0.80
+1ki.6:2	2	great	-		0.80
+1ki.6:2	3	costly	-		0.80
+1ki.6:2	4	for the foundation of the house, and hewn stones. And the king commanded and they brought	-		0.80
+1ki.6:2	5	stones,	-		0.80
+1ki.6:2	6	stones	-		0.80
+1ki.6:2	7	of	-		0.80
+1ki.6:2	fix	great and costly	3,4		0.80
+1ki.6:2	fix	And the king commanded and they	0		0.80
+1ki.6:2	fix	brought great stones,	-		0.80
+1ki.6:2	fix	precious stones	-		0.80
 1ki.6:3	1	of	-		0.80
 1ki.6:3	2	of	-		0.80
 1ki.6:3	3	the stones,	-		0.80
