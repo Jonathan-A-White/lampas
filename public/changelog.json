@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.761",
+    "date": "2026-12-28",
+    "story": "mw-fi2wq9i.84",
+    "kind": "fixed",
+    "text": "When you ask the tutor to clear your quiz goal, or undo one it set, its earlier answers no longer remind it of that goal."
+  },
+  {
     "version": "0.7.760",
     "date": "2026-12-28",
     "story": "mw-fi2wq9i.85",

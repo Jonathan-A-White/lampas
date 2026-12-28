@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.761
+_2026-12-28_
+- Fixed: When you ask the tutor to clear your quiz goal, or undo one it set, its earlier answers no longer remind it of that goal.
+
 ## 0.7.760
 _2026-12-28_
 - Fixed: after you delete places from History, the tutor is no longer told the notes it wrote about them.
