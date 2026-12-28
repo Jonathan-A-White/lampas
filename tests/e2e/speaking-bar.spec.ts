@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { honestSpeech, isSpeaking, spoken } from '../support/honest-fakes';
+import { pageTime } from '../support/gesture';
+import { pauseNow } from '../support/hold';
 import { noRecording } from './no-recording';
 import { shot } from './shot';
 import { openUnlocked } from './unlocked';
@@ -12,6 +14,7 @@ test.use({ viewport: PHONE });
 // The speaking bar (voice-kit/speech, drawn by src/speech/SpeakingBarSlot.tsx) over a verse at phone width. The engine is voice-kit's honest fake: a slow
 // reader (300 ms a word) keeps a verse on the bar long enough to look at. The shots are written by the spec (shots/ is not committed).
 async function openRomans8(page: Page) {
+  await page.clock.install();
   await openUnlocked(page);
   await noRecording(page);
   await honestSpeech(page, { msPerWord: 300 });
@@ -21,9 +24,17 @@ async function openRomans8(page: Page) {
 
 const bar = (page: Page) => page.getByRole('region', { name: 'Speaking', exact: true });
 
+/** Taps verse 3's 'Hear the verse' with the page's clock paused: the honest voice moves by that clock, so the verse is still on the bar however late a loaded host looks, and
+ * only the spec runs it on (mw-fi2wq9i.80). */
+async function hearVerse3(page: Page): Promise<void> {
+  await expect(page.locator('[data-verse="3"]')).toBeVisible();
+  await pauseNow(page);
+  await page.locator('[data-verse="3"]').getByRole('button', { name: 'Hear the verse', exact: true }).click();
+}
+
 test('Listen on a verse shows the bar at the foot, 44 px buttons, over no text and clear of the floating ?', async ({ page }) => {
   await openRomans8(page);
-  await page.locator('[data-verse="3"]').getByRole('button', { name: 'Hear the verse', exact: true }).click();
+  await hearVerse3(page);
   await expect(bar(page)).toBeVisible();
   await expect(bar(page).getByRole('button')).toHaveText(['Pause', 'Restart', 'Stop']);
 
@@ -54,9 +65,17 @@ test('Listen on a verse shows the bar at the foot, 44 px buttons, over no text a
 
 test('Pause, Resume from the same sentence, Restart and Stop on a verse of two sentences; Listen stops at the verse end', async ({ page }) => {
   await openRomans8(page);
-  await page.locator('[data-verse="3"]').getByRole('button', { name: 'Hear the verse', exact: true }).click();
+  await hearVerse3(page);
   await expect(bar(page)).toBeVisible();
-  await expect.poll(async () => (await spoken(page)).filter((e) => e.outcome === 'ended').length, { timeout: 15_000 }).toBeGreaterThanOrEqual(1);
+  await expect
+    .poll(
+      async () => {
+        await pageTime(page, 500);
+        return (await spoken(page)).filter((e) => e.outcome === 'ended').length;
+      },
+      { timeout: 15_000 },
+    )
+    .toBeGreaterThanOrEqual(1);
   await bar(page).getByRole('button', { name: 'Pause', exact: true }).click();
   await expect(bar(page).getByRole('button')).toHaveText(['Resume', 'Restart', 'Stop']);
   expect(await isSpeaking(page)).toBe(false);
@@ -70,7 +89,8 @@ test('Pause, Resume from the same sentence, Restart and Stop on a verse of two s
   expect(resumed[0]).not.toBe(all[0].text);
   await bar(page).getByRole('button', { name: 'Restart', exact: true }).click();
   await expect(bar(page)).toBeVisible();
-  // played out to its end the verse stops there: no bar, and verse 4 was never spoken
+  // played out to its end (the page's clock running again) the verse stops there: no bar, and verse 4 was never spoken
+  await page.clock.resume();
   await expect(bar(page)).toHaveCount(0, { timeout: 30_000 });
   const texts = (await spoken(page)).map((e) => e.text).join(' ');
   expect(texts).not.toContain('so that the righteous standard of the law');
@@ -79,7 +99,7 @@ test('Pause, Resume from the same sentence, Restart and Stop on a verse of two s
 
 test('Leaving the reader pauses the reading; the bar offers Resume on Settings and back on the reader', async ({ page }) => {
   await openRomans8(page);
-  await page.locator('[data-verse="3"]').getByRole('button', { name: 'Hear the verse', exact: true }).click();
+  await hearVerse3(page);
   await expect(bar(page)).toBeVisible();
   await openSettings(page);
   await expect(settingsHeading(page)).toBeVisible();

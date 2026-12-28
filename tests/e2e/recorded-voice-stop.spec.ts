@@ -12,6 +12,8 @@
 // verses' stops came late before (John 9:1 +288 ms): its line gives the chapter's least and most ms past the end. Run it as
 // `LAMPAS_ALL_JOHN=1 npx playwright test tests/e2e/recorded-voice-stop.spec.ts --project=shots --fully-parallel --workers=3` (without --fully-parallel one worker runs it all).
 // A verse of the ten whose stop is outside the window is played again, up to TRIES times (settledLate): a loaded host's late timer (52 ms past at load 18, mw-fnvjof.17.115) is not repeated, a late player is.
+// What must happen while a verse is still sounding (the seek to near its end, Restart) is armed in the page before the tap and done by the page: the recording moves in real time,
+// so a loaded host that looked for it from here found the verse already over (mw-fi2wq9i.80).
 // mw-ar5k42b.46: the sweep also runs at his speeds 1x and 1.25x (SPEEDS). It found, at both, a stop 0.84 to 1.16 s past the end in about 1 verse of 450 (John 2:18, 6:11, 7:50,
 // 11:51, 5:31, 15:23...): the player stopped on time by the element's clock, and setting the volume to exactly 0 right before pause() snapped the element's second, which had run
 // 0.8 to 1.1 s behind for two seconds after the seek, to the wall clock (headless Chromium takes volume 0 or muted for silent). The fade now ends at SILENT_VOLUME (0.001).
@@ -170,6 +172,24 @@ async function lateOf(page: Page, c: number, v: number, whole: boolean, rate = 1
   const view = page.getByRole('region', { name: 'Verse view' });
   const before = (await pauses(page)).length;
   const played = await plays(page);
+  const seek = !whole && span[2] - span[1] > 2;
+  // armed before the tap: once the sound has started from the verse's start the page moves the element to 1.5 s before its end
+  if (seek) {
+    await page.evaluate(
+      ([from, to]) => {
+        const w = window as unknown as { lampasAudio?: HTMLMediaElement; lampasSought: boolean };
+        w.lampasSought = false;
+        const aim = setInterval(() => {
+          const a = w.lampasAudio;
+          if (!a || a.paused || a.currentTime <= from || a.currentTime >= to) return;
+          clearInterval(aim);
+          a.currentTime = to;
+          w.lampasSought = true;
+        }, 20);
+      },
+      [span[1], span[2] - 1.5] as const,
+    );
+  }
   // The Verse view drops a tap for its first 600 ms (src/ui/settle.ts useOpeningGuard): Play is tapped until the tap is TAKEN, which is the element's play() (called
   // straight from the tap, src/speech/recordedVoice.ts playRecording), never by a Stop seen: a short reading can come and go between two looks, and its Play is then
   // 'Play again', which this loop would never tap. A tap is tapped again only when no play() followed it.
@@ -181,22 +201,8 @@ async function lateOf(page: Page, c: number, v: number, whole: boolean, rate = 1
   }).toPass({ intervals: [250, 500, 1000], timeout: 30_000 });
   // the speed he keeps is the speed the element plays at (a stop judged at 1x would say nothing of 1.25x)
   expect(await page.evaluate(() => (window as unknown as { lampasAudio?: HTMLMediaElement }).lampasAudio?.playbackRate), `John ${c}:${v}: the element's playbackRate`).toBe(rate);
-  if (!whole && span[2] - span[1] > 2) {
-    // once the sound has started from the verse's start
-    await page.waitForFunction(
-      (from) => {
-        const a = (window as unknown as { lampasAudio?: HTMLMediaElement }).lampasAudio;
-        return !!a && !a.paused && a.currentTime > from;
-      },
-      span[1],
-      { polling: 20, timeout: 30_000 },
-    );
-    await page.evaluate((to) => {
-      const a = (window as unknown as { lampasAudio?: HTMLMediaElement }).lampasAudio;
-      if (a) a.currentTime = to;
-    }, span[2] - 1.5);
-  }
   await expect(view.getByRole('button', { name: 'Play again', exact: true })).toBeVisible({ timeout: 60_000 });
+  if (seek) expect(await page.evaluate(() => (window as unknown as { lampasSought: boolean }).lampasSought), `John ${c}:${v}: it sounded from the verse's start and was moved to its end`).toBe(true);
   // a recording that did not start in time goes to the phone's voice (and its Play again comes at once): say so here, by the verse, rather than as a stop short of its end
   expect(await spoken(page), `John ${c}:${v} was read by the recording, not the phone's voice`).toEqual([]);
   const at = (await pauses(page)).slice(before);
@@ -366,36 +372,37 @@ test('Restart on John 1:50 played alone by the Verse view’s Play reads verse 5
   await openVerse(page, 1, 50);
   const view = page.getByRole('region', { name: 'Verse view' });
   const played = await plays(page);
+  // his tap came about two seconds in (the element at 364.12 s): armed before the Play, the page taps Restart itself then, and from there logs every second the element can
+  // be heard at, 10 ms apart and at each 'timeupdate', 'seeked' and 'playing'
+  await page.evaluate(() => {
+    const w = window as unknown as { lampasAudio?: HTMLMediaElement; lampasPauses: number[]; lampasHeardAfter: number[]; lampasPausesBefore: number | null };
+    w.lampasHeardAfter = [];
+    w.lampasPausesBefore = null;
+    const restart = setInterval(() => {
+      const a = w.lampasAudio;
+      if (!a || a.paused || a.currentTime <= 364) return;
+      const button = [...document.querySelectorAll<HTMLButtonElement>('[data-testid="speaking-bar"] button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent?.trim()) === 'Restart');
+      if (!button) return;
+      clearInterval(restart);
+      const look = (): void => {
+        if (!a.paused && !a.muted && a.volume > 0 && a.readyState >= 3) w.lampasHeardAfter.push(a.currentTime);
+      };
+      setInterval(look, 10);
+      for (const type of ['timeupdate', 'seeked', 'playing']) a.addEventListener(type, look);
+      w.lampasPausesBefore = w.lampasPauses.length;
+      button.click();
+    }, 20);
+  });
   await expect(async () => {
     if ((await plays(page)) > played) return;
     const play = view.getByRole('button', { name: 'Play verse 50', exact: true });
     if (await play.isVisible()) await play.click();
     expect(await plays(page), 'the Play tap was taken').toBeGreaterThan(played);
   }).toPass({ intervals: [250, 500, 1000], timeout: 30_000 });
-  // his tap came about two seconds in (the element at 364.12 s)
-  await page.waitForFunction(
-    () => {
-      const a = (window as unknown as { lampasAudio?: HTMLMediaElement }).lampasAudio;
-      return !!a && !a.paused && a.currentTime > 364;
-    },
-    undefined,
-    { polling: 20, timeout: 30_000 },
-  );
-  // from here on, every second the element can be heard at, 10 ms apart and at each 'timeupdate', 'seeked' and 'playing'
-  await page.evaluate(() => {
-    const w = window as unknown as { lampasAudio: HTMLMediaElement; lampasHeardAfter: number[] };
-    w.lampasHeardAfter = [];
-    const look = (): void => {
-      const a = w.lampasAudio;
-      if (a && !a.paused && !a.muted && a.volume > 0 && a.readyState >= 3) w.lampasHeardAfter.push(a.currentTime);
-    };
-    setInterval(look, 10);
-    for (const type of ['timeupdate', 'seeked', 'playing']) w.lampasAudio.addEventListener(type, look);
-  });
-  const before = (await pauses(page)).length;
-  await page.getByTestId('speaking-bar').getByRole('button', { name: 'Restart', exact: true }).click();
   await expect(view.getByRole('button', { name: 'Play again', exact: true })).toBeVisible({ timeout: 60_000 });
   const heard = await page.evaluate(() => (window as unknown as { lampasHeardAfter: number[] }).lampasHeardAfter.slice());
+  const before = await page.evaluate(() => (window as unknown as { lampasPausesBefore: number | null }).lampasPausesBefore);
+  if (before === null) throw new Error('Restart was never tapped: the verse was not heard playing at 364 s');
   expect(heard.length, 'the verse was heard again after Restart').toBeGreaterThan(0);
   // verse 50 starts at 361.94 s; the player may start up to END_SLACK and a frame before it (src/speech/recordedVoice.ts)
   expect(Math.min(...heard), `the least second heard after Restart (verse 50 starts at ${span[1]} s, verse 1 at 6.86 s)`).toBeGreaterThanOrEqual(361.85);

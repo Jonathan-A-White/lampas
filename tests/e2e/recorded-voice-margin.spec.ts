@@ -528,6 +528,27 @@ async function tapPlay(page: Page, view: Locator): Promise<number> {
   return before.heard;
 }
 
+/** Arms the page to tap the bar's `name` itself once the element's second is past `second`. Armed before the Play: a one-verse reading moves in real time, and a tap sent
+ * from here on a loaded host found the verse already over and no bar (mw-fi2wq9i.80). lampasTapped says it was done. */
+async function tapBarAt(page: Page, second: number, name: string): Promise<void> {
+  await page.evaluate(
+    ([s, label]) => {
+      const w = window as unknown as { lampasEar: { element: HTMLMediaElement | null }; lampasTapped: boolean };
+      w.lampasTapped = false;
+      const tap = setInterval(() => {
+        const a = w.lampasEar.element;
+        if (!a || a.paused || a.currentTime <= s) return;
+        const button = [...document.querySelectorAll<HTMLButtonElement>('[data-testid="speaking-bar"] button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent?.trim()) === label);
+        if (!button) return;
+        clearInterval(tap);
+        button.click();
+        w.lampasTapped = true;
+      }, 20);
+    },
+    [second, name] as const,
+  );
+}
+
 const bar = (page: Page) => page.getByRole('region', { name: 'Speaking', exact: true });
 const onBar = (page: Page, name: string) => bar(page).getByRole('button', { name, exact: true });
 
@@ -596,9 +617,9 @@ test.describe('every way the player starts or stops a span is heard the same way
     const other = await start(page, 1);
     const [, from, to] = spanOf(5);
     const view = await openListen(page, 'v=5');
+    await tapBarAt(page, from + 1, 'Pause');
     const mark = await tapPlay(page, view);
-    await until(page, from + 1);
-    await onBar(page, 'Pause').click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { lampasTapped: boolean }).lampasTapped), 'Pause was tapped a second into the verse').toBe(true);
     await page.waitForTimeout(600); // a real-time wait: held paused for a moment, in which nothing must be heard
     await onBar(page, 'Resume').click();
     await expect(view.getByRole('button', { name: 'Play again', exact: true })).toBeVisible({ timeout: 60_000 });
