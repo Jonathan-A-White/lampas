@@ -67,15 +67,10 @@ test('Pause, Resume from the same sentence, Restart and Stop on a verse of two s
   await openRomans8(page);
   await hearVerse3(page);
   await expect(bar(page)).toBeVisible();
-  await expect
-    .poll(
-      async () => {
-        await pageTime(page, 500);
-        return (await spoken(page)).filter((e) => e.outcome === 'ended').length;
-      },
-      { timeout: 15_000 },
-    )
-    .toBeGreaterThanOrEqual(1);
+  // the page's clock is run on half a second at a time until the first sentence has ended, at most half a minute of it
+  const ended = async () => (await spoken(page)).filter((e) => e.outcome === 'ended').length;
+  for (let step = 0; step < 60 && (await ended()) === 0; step++) await pageTime(page, 500);
+  expect(await ended()).toBeGreaterThanOrEqual(1);
   await bar(page).getByRole('button', { name: 'Pause', exact: true }).click();
   await expect(bar(page).getByRole('button')).toHaveText(['Resume', 'Restart', 'Stop']);
   expect(await isSpeaking(page)).toBe(false);
@@ -105,6 +100,8 @@ test('Leaving the reader pauses the reading; the bar offers Resume on Settings a
   await expect(settingsHeading(page)).toBeVisible();
   await expect(bar(page).getByRole('button')).toHaveText(['Resume', 'Restart', 'Stop']);
   expect(await isSpeaking(page)).toBe(false);
+  // the reading is held, so nothing can be outrun while the clock runs for the screens to change
+  await page.clock.resume();
   const box = await bar(page).boundingBox();
   expect(box && box.x >= 0 && box.x + box.width <= PHONE.width && box.y + box.height <= PHONE.height).toBe(true);
   // the floating ? is on this screen too and covers none of the bar's buttons
@@ -118,6 +115,7 @@ test('Leaving the reader pauses the reading; the bar offers Resume on Settings a
   await page.getByRole('button', { name: '‹ Reader', exact: true }).click();
   await expect(page.locator('[data-verse="3"]')).toBeVisible();
   await expect(bar(page).getByRole('button')).toHaveText(['Resume', 'Restart', 'Stop']);
+  await pauseNow(page);
   await bar(page).getByRole('button', { name: 'Resume', exact: true }).click();
   await expect(bar(page).getByRole('button')).toHaveText(['Pause', 'Restart', 'Stop']);
   await expect.poll(() => isSpeaking(page)).toBe(true);
