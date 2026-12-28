@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.754",
+    "date": "2026-12-28",
+    "story": "mw-u2w5klk.349.474",
+    "kind": "fixed",
+    "text": "in about fifty more places of the Septuagint, words that sat one verse away from their Greek now stand with it, so tapping them opens the Greek word."
+  },
+  {
+    "version": "0.7.754",
+    "date": "2026-12-28",
+    "story": "mw-mr4xgrw.218",
+    "kind": "fixed",
+    "text": "If the connection drops after you tap Confirm, Rename or Remove, Lampas now says it can't tell whether it was done, not that it can't reach the server."
+  },
+  {
     "version": "0.7.753",
     "date": "2026-12-28",
     "story": "mw-mr4xgrw.217",

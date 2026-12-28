@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.754
+_2026-12-28_
+- Fixed: in about fifty more places of the Septuagint, words that sat one verse away from their Greek now stand with it, so tapping them opens the Greek word.
+- Fixed: If the connection drops after you tap Confirm, Rename or Remove, Lampas now says it can't tell whether it was done, not that it can't reach the server.
+
 ## 0.7.753
 _2026-12-28_
 - Fixed: A moment without network no longer leaves the Hebrew in place of the Greek, or the recorded voice missing, until you reopen the app.
