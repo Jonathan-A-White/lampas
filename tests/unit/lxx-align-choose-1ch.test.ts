@@ -189,6 +189,20 @@ describe.skipIf(!real.run)('1 Chronicles with the model pass', () => {
     expect(joined(verseOf(1, 49)).startsWith('Balaennor'), joined(verseOf(1, 49))).toBe(true);
   });
 
+  // mw-u2w5klk.349.484: Swete's 4:36 ends 'καὶ Ἀσιὰ υἱοὶ Ἀωσὰλ υἱοῦ Σαφάλ', shorter than Brenton's list: the aligner had put 'Jediel,' on υἱοὶ and 'Ismael,' on Ἀωσὰλ, which stands where Zuza does, before 'son of Saphal'
+  it("gives Zuza of 4:36 the Ἀωσὰλ before 'son of Saphal', and 'Jediel,' and 'Ismael,' no Greek word (mw-u2w5klk.349.484)", () => {
+    const at = verseOf(4, 36);
+    expect(greekOf(at, 'Zuza')).toEqual(['Ἀωσὰλ']);
+    for (const name of ['Jediel,', 'Ismael,', 'Banaias;']) {
+      expect(at.e.some((c) => c.t.split(/\s+/).includes(name)), name).toBe(true);
+      expect(greekOf(at, name), name).toEqual([]);
+    }
+    expect(greekOf(at, 'Asaia,')).toEqual(['Ἀσιὰ']);
+    expect(greekOf(at, 'Saphai,')).toEqual(['Σαφὰλ']);
+    // υἱοὶ is left with no English of its own: it shares 'son' with υἱοῦ
+    expect(greekOf(at, 'son')).toEqual(['υἱοὶ', 'υἱοῦ']);
+  });
+
   it('stands the names Brenton counts a verse late at the verse of their Greek (1:53, 2:2, 4:37, 6:42, 6:46, 8:1, 8:21, 11:4; mw-u2w5klk.349.430)', () => {
     for (const [c, v, word, greekWord] of [
       [1, 54, 'Magediel,', 'Μεδιήλ,'],
