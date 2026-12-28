@@ -289,17 +289,23 @@ function HebrewGoalBody() {
     notYet: ladder.ideas.filter((i) => (known.get(i.id) ?? 'notYet') === 'notYet').length,
     total: ladder.ideas.length,
   };
+  // until both are read every idea looks Not yet: nothing worked out from them is drawn, or told to the tutor (mw-fi2wq9i.72)
+  const read = levels !== undefined && passages !== undefined;
   useReportScreen({
     name: 'Goal',
     facts: [
       ...languageFact('hbo', true),
       { label: 'Goal', value: 'Read the Old Testament in Hebrew' },
-      { label: 'Grammar ideas', value: legendText(counts) },
-      { label: 'Learning now', value: learning ? learning.title : 'Nothing yet' },
-      { label: 'Learn next', value: next ? learnNextText(next) : 'Every Hebrew idea is on the frontier or solid.' },
+      ...(read
+        ? [
+            { label: 'Grammar ideas', value: legendText(counts) },
+            { label: 'Learning now', value: learning ? learning.title : 'Nothing yet' },
+            { label: 'Learn next', value: next ? learnNextText(next) : 'Every Hebrew idea is on the frontier or solid.' },
+          ]
+        : []),
     ],
   });
-  if (!levels || !passages) return <main className="screen min-h-0 flex-1" aria-busy="true" />;
+  if (!read) return <main className="screen min-h-0 flex-1" aria-busy="true" />;
   return (
     <>
       <main className="screen min-h-0 flex-1 px-4 pt-4">
