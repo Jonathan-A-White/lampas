@@ -1218,6 +1218,9 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'ezk 3:16', tail: 'Son of man,', greek: 'ezk 3:17' },
   { usfm: 'ezk 5:7', tail: 'therefore thus says the Lord;', greek: 'ezk 5:8' },
   { usfm: 'ezk 7:11', head: 'pride has sprung up,', greek: 'ezk 7:10' },
+  // mw-u2w5klk.349.482: Ezekiel 7:4 opens ἐπὶ σὲ τὸν κατοικοῦντα τὴν γῆν; 7:10 opens Ἰδοὺ τὸ πέρας ἥκει.
+  { usfm: 'ezk 7:3', tail: 'on you,', greek: 'ezk 7:4' },
+  { usfm: 'ezk 7:9', tail: 'Behold, the end is come.', greek: 'ezk 7:10' },
   // Genesis 22:22 opens καὶ τὸν Χάσζαδ and 22:23 Βαθουὴλ ἐγέννησεν τὴν Ῥεβέκκαν (Brenton's verses 20 and 21 are Swete's 21 and 22); Joshua 6:7 opens καὶ εἶπεν αὐτοῖς λέγων.
   { usfm: 'gen 22:20', tail: 'and Chazad, and', greek: 'gen 22:22' },
   { usfm: 'gen 22:21', tail: 'and Bathuel begot Rebecca;', greek: 'gen 22:23' },

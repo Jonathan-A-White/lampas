@@ -97,14 +97,12 @@
     },
     "7": {
       "gaps": 0,
-      "model": 14,
+      "model": 12,
       "leftovers": [
         ["7:1:man", "Brenton's 'saying, Also, you, son of man,' renders Greek that begins 7:2 (Καὶ σύ, υἱὲ ἀνθρώπου)."],
         ["7:1:saying", "Brenton's 'saying, Also, you, son of man,' renders Greek that begins 7:2 (Καὶ σύ, υἱὲ ἀνθρώπου)."],
         ["7:1:son", "Brenton's 'saying, Also, you, son of man,' renders Greek that begins 7:2 (Καὶ σύ, υἱὲ ἀνθρώπου)."],
         ["7:7:come", "'the end is come' renders no word of this verse (ἥκει is in the next)."],
-        ["7:9:come", "'Behold, the end is come.' renders the Greek of 7:10 (Ἰδοὺ τὸ πέρας ἥκει), not of 7:9."],
-        ["7:9:end", "'Behold, the end is come.' renders the Greek of 7:10 (Ἰδοὺ τὸ πέρας ἥκει), not of 7:9."],
         ["7:11:one", "'one' of 'each one', 'one another', 'one hundred' or 'the wicked one': a pronoun or numeral Brenton adds to a phrase whose Greek word sits on a neighbouring English word."],
         ["7:13:hope", "'the eye of hope to his life' renders ἐν ὀφθαλμῷ ζωῆς αὐτοῦ; 'hope' is Brenton's gloss."],
         ["7:16:rest", "'all the rest' renders πάντας; 'rest' is Brenton's gloss."],
