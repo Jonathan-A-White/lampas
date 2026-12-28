@@ -1,10 +1,7 @@
 {
   "reasons": {
     "added-1ki": "No free Greek word of its verse renders it: it is English Brenton adds to make the Greek English (a name or noun the Greek leaves understood, 'mother', 'king' before a name, 'the Lord' for 'God', 'one' after an adjective, 'men', 'trees'), each read against its verse and Swete's Greek (mw-u2w5klk.349.171).",
-    "second-word-1ki": "It is the second or later word of an English phrase for one Greek word that the aligner already put on a neighbouring word ('means' of 'by no means', 'make' and 'greater' of 'make better' and 'make greater', 'soon' of 'as soon as', 'fine' of 'measures of fine', 'part' of 'innermost part'), a pair the model pass does not touch, so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.171).",
-    "edge-1ki-2-1": "Brenton's 2:1 ends 'I go the way of all the earth:', the English of the first words of Swete's 2:2 (Ἐγώ εἰμι πορεύομαι ἐν ὁδῷ πάσης τῆς γῆς); Swete's 2:1 ends at λέγων. A LXX2012_SPLITS row would stand it at 2:2 (mw-u2w5klk.349.171).",
-    "edge-1ki-2-35": "Brenton's 2:35 holds, with the Greek 2:35a to 2:35o, the sentence 'And Solomon son of David reigned over Israel and Juda in Jerusalem', the English of Swete's 2:46 last words (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); no free Greek word of this verse renders it (mw-u2w5klk.349.171).",
-    "edge-1ki-6-1": "Brenton's 6:1 carries, after the English of Swete's 6:1 (which ends at ἐπὶ Ἰσραήλ), a long block (the king's command about the stones, the foundation of the house in the fourth year and the month Ziu, the house completed in the eleventh year and the month Baal) that Swete's 6:1 has no Greek words for: Swete's chapter 6 ends at 6:34 and has no verse for the foundation and the completion, and 6:2 has its own English; no free Greek word of this verse renders it (mw-u2w5klk.349.171)."
+    "second-word-1ki": "It is the second or later word of an English phrase for one Greek word that the aligner already put on a neighbouring word ('means' of 'by no means', 'make' and 'greater' of 'make better' and 'make greater', 'soon' of 'as soon as', 'fine' of 'measures of fine', 'part' of 'innermost part'), a pair the model pass does not touch, so the word has no Greek of its own; each was read against its verse (mw-u2w5klk.349.171)."
   },
   "chapters": {
     "1": {
@@ -25,11 +22,8 @@
     },
     "2": {
       "gaps": 0,
-      "model": 40,
+      "model": 37,
       "leftovers": [
-        ["2:1:earth", "edge-1ki-2-1"],
-        ["2:1:go", "edge-1ki-2-1"],
-        ["2:1:way", "edge-1ki-2-1"],
         ["2:3:lord", "2:3 'the charge of the Lord your God' renders Swete's φυλακὴν θεοῦ σου, whose θεοῦ is 'God'; 'Lord' is the English Brenton adds before it."],
         ["2:3:things", "added-1ki"],
         ["2:4:promise", "added-1ki"],
@@ -48,25 +42,25 @@
         ["2:34:banaeas", "added-1ki"],
         ["2:34:son", "2:34 'So Banaeas son of Jodae' renders Swete's Ἰωδᾶε, in which the Greek has only the father's name; 'Banaeas son of' is English Brenton adds, with no Greek word."],
         ["2:35:beyond", "second-word-1ki"],
-        ["2:35:david", "edge-1ki-2-35"],
         ["2:35:exceedingly", "second-word-1ki"],
         ["2:35:guiltless", "second-word-1ki"],
         ["2:35:high", "added-1ki"],
         ["2:35:house", "added-1ki"],
-        ["2:35:israel", "edge-1ki-2-35"],
-        ["2:35:jerusalem", "edge-1ki-2-35"],
-        ["2:35:juda", "edge-1ki-2-35"],
         ["2:35:own", "added-1ki"],
-        ["2:35:reigned", "edge-1ki-2-35"],
-        ["2:35:solomon", "edge-1ki-2-35"],
-        ["2:35:son", "2:35 (edge) holds, after the Greek blocks Swete numbers 2:35a to 2:35o, the English of Swete's 2:46 last words (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the υἱὸς of 2:46 is a Greek word of another verse, so this 'son' has none here."],
         ["2:35:wall", "added-1ki"],
         ["2:35:wisdom", "second-word-1ki"],
         ["2:36:go", "second-word-1ki"],
         ["2:44:own", "added-1ki"],
         ["2:46:country", "added-1ki"],
+        ["2:46:david", "2:46 'so Solomon the son of David reigned over Israel and Juda in Jerusalem' is one of two printings Brenton has of the last words of Swete's 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the Greek has them once, and the other printing ('And Solomon son of David reigned', from his 2:35) holds them."],
         ["2:46:forth", "second-word-1ki"],
-        ["2:46:one", "second-word-1ki"]
+        ["2:46:israel", "2:46 'so Solomon the son of David reigned over Israel and Juda in Jerusalem' is one of two printings Brenton has of the last words of Swete's 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the Greek has them once, and the other printing ('And Solomon son of David reigned', from his 2:35) holds them."],
+        ["2:46:jerusalem", "2:46 'so Solomon the son of David reigned over Israel and Juda in Jerusalem' is one of two printings Brenton has of the last words of Swete's 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the Greek has them once, and the other printing ('And Solomon son of David reigned', from his 2:35) holds them."],
+        ["2:46:juda", "2:46 'so Solomon the son of David reigned over Israel and Juda in Jerusalem' is one of two printings Brenton has of the last words of Swete's 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the Greek has them once, and the other printing ('And Solomon son of David reigned', from his 2:35) holds them."],
+        ["2:46:one", "second-word-1ki"],
+        ["2:46:reigned", "2:46 'so Solomon the son of David reigned over Israel and Juda in Jerusalem' is one of two printings Brenton has of the last words of Swete's 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the Greek has them once, and the other printing ('And Solomon son of David reigned', from his 2:35) holds them."],
+        ["2:46:solomon", "2:46 'so Solomon the son of David reigned over Israel and Juda in Jerusalem' is one of two printings Brenton has of the last words of Swete's 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the Greek has them once, and the other printing ('And Solomon son of David reigned', from his 2:35) holds them."],
+        ["2:46:son", "2:46 'so Solomon the son of David reigned over Israel and Juda in Jerusalem' is one of two printings Brenton has of the last words of Swete's 2:46 (Σαλωμὼν υἱὸς Δαυεὶδ ἐβασίλευσεν ἐπὶ Ἰσραὴλ καὶ Ἰουδὰ ἐν Ἱερουσαλήμ); the Greek has them once, and the other printing ('And Solomon son of David reigned', from his 2:35) holds them."]
       ]
     },
     "3": {
@@ -127,21 +121,19 @@
     },
     "6": {
       "gaps": 0,
-      "model": 38,
+      "model": 36,
       "leftovers": [
-        ["6:1:commanded", "edge-1ki-6-1"],
-        ["6:1:costly", "edge-1ki-6-1"],
-        ["6:1:foundation", "edge-1ki-6-1"],
-        ["6:1:great", "edge-1ki-6-1"],
-        ["6:1:hewn", "edge-1ki-6-1"],
-        ["6:1:house", "edge-1ki-6-1"],
-        ["6:1:king", "6:1 (edge) 'in the reign of king Solomon' renders Swete's βασιλεύοντος τοῦ βασιλέως Σαλωμών, whose βασιλέως the first 'king' holds; this 'king' is of the long English of Brenton's 6:1 that runs on past Swete's 6:1."],
-        ["6:1:stones", "edge-1ki-6-1"],
-        ["6:1:stones", "edge-1ki-6-1"],
-        ["6:1:take", "edge-1ki-6-1"],
+        ["6:2:brought", "6:2 'brought great stones, precious stones' (Brenton's 5:17) says again what the sentence from his 6:1 before it says ('take great and costly stones'), which holds Swete's αἴρουσιν λίθους μεγάλους τιμίους; the Greek has these words once."],
         ["6:2:commanded", "added-1ki"],
+        ["6:2:foundation", "6:2 'for the foundation of the house, and hewn stones' is the end of the sentence Brenton prints a second time at the end of his 6:1; Swete's 6:2 has these words once, and the printing from his 5:17 ('for the foundation of the house, and unhewn stones') holds them."],
+        ["6:2:great", "6:2 'brought great stones, precious stones' (Brenton's 5:17) says again what the sentence from his 6:1 before it says ('take great and costly stones'), which holds Swete's αἴρουσιν λίθους μεγάλους τιμίους; the Greek has these words once."],
+        ["6:2:hewn", "6:2 'for the foundation of the house, and hewn stones' is the end of the sentence Brenton prints a second time at the end of his 6:1; Swete's 6:2 has these words once, and the printing from his 5:17 ('for the foundation of the house, and unhewn stones') holds them."],
+        ["6:2:house", "6:2 'for the foundation of the house, and hewn stones' is the end of the sentence Brenton prints a second time at the end of his 6:1; Swete's 6:2 has these words once, and the printing from his 5:17 ('for the foundation of the house, and unhewn stones') holds them."],
         ["6:2:king", "6:2 'the king commanded' has no Swete Greek in 6:2 (καὶ αἴρουσιν λίθους μεγάλους); it is English Brenton adds before the stones."],
+        ["6:2:precious", "6:2 'brought great stones, precious stones' (Brenton's 5:17) says again what the sentence from his 6:1 before it says ('take great and costly stones'), which holds Swete's αἴρουσιν λίθους μεγάλους τιμίους; the Greek has these words once."],
         ["6:2:stones", "second-word-1ki"],
+        ["6:2:stones", "6:2 'for the foundation of the house, and hewn stones' is the end of the sentence Brenton prints a second time at the end of his 6:1; Swete's 6:2 has these words once, and the printing from his 5:17 ('for the foundation of the house, and unhewn stones') holds them."],
+        ["6:2:stones", "6:2 'brought great stones, precious stones' (Brenton's 5:17) says again what the sentence from his 6:1 before it says ('take great and costly stones'), which holds Swete's αἴρουσιν λίθους μεγάλους τιμίους; the Greek has these words once."],
         ["6:3:foundation", "added-1ki"],
         ["6:3:stones", "added-1ki"],
         ["6:4:foundation", "second-word-1ki"],

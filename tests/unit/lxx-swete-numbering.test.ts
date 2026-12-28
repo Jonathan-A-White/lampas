@@ -1271,7 +1271,8 @@ describe("Brenton's 1 Kings 2, 4, 7 and 10 stand at the Swete verses their words
       45: 'And king Solomon is blessed, and the throne of David shall be established before the Lord for ever.',
     };
     for (const [verse, sentence] of Object.entries(SENTENCES)) expect(text(`1ki 2:${verse}`), `Swete 2:${verse}`).toBe(sentence);
-    expect(text('1ki 2:46')).toMatch(/^And Solomon commanded Banaeas the son of Jodae, and he went forth and killed him\. And king Solomon was very prudent and wise.* And these were the princes of Solomon.* And Solomon had forty thousand brood mares.* so Solomon the son of David reigned over Israel and Juda in Jerusalem\.$/);
+    expect(text('1ki 2:46')).toMatch(/^And Solomon commanded Banaeas the son of Jodae, and he went forth and killed him\. And king Solomon was very prudent and wise.* And these were the princes of Solomon.* And Solomon had forty thousand brood mares.* so Solomon the son of David reigned over Israel and Juda in Jerusalem\. And Solomon son of David reigned over Israel and Juda in Jerusalem:$/);
+    // (the last sentence is Brenton's second printing of it, out of his 2:35: mw-u2w5klk.349.483)
     // Brenton's own 2:35 and the first paragraphs of 3:1 (the wisdom, the building, David's charge about Semei) are Swete's 2:35
     expect(text('1ki 2:35')).toMatch(/^And the king appointed Banaeas son of Jodae in his place.* as the sand by the sea-shore\. And the wisdom of Solomon abounded.* and you shall bring down his grey hairs with blood to the grave\.$/);
     expect(byGreek.has('1ki 3:1')).toBe(false);
