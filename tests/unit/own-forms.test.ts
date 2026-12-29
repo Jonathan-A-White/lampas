@@ -8,8 +8,9 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { fileText, foldSeptuagint, headwordOf as buildHeadwordOf, lemmaForms, writeLemmaForms, ownFormOf, readChapters, readSeptuagintChapters, septuagintCapitals, septuagintFormOf, septuagintForms, type LemmaFormEntry } from '../../scripts/build-lemma-forms.mjs';
 import { BOOK_INDEX } from '../../src/data/bookIndex';
 import { cellName, cellsOf, paradigmById, paradigmOfWord, tableFor } from '../../src/data/paradigms';
-import { absentText, fitsNoTable, forgetLemmaForms, headwordOf, loadLemmaForms, matchedWord, ownFormOf as appOwnFormOf, ownFormsOf, ownTable, referenceText, septuagintFormOf as appSeptuagintFormOf, type OwnForm } from '../../src/data/paradigms/ownForms';
+import { absentText, fitsNoTable, forgetLemmaForms, headwordOf, lemmaFormsUrl, loadLemmaForms, matchedWord, ownFormOf as appOwnFormOf, ownFormsOf, ownTable, referenceText, septuagintFormOf as appSeptuagintFormOf, type OwnForm } from '../../src/data/paradigms/ownForms';
 import type { Paradigm } from '../../src/data/paradigms/types';
+import { forgetLxxIndex } from '../../src/data/lxxChapter';
 
 // the New Testament's chapters: this file is the Greek index (the Hebrew one is tests/unit/lemma-forms-hbo.test.ts)
 let chapters: ReturnType<typeof readChapters>;
@@ -467,5 +468,26 @@ describe('the app asks for a Septuagint comma lemma’s forms in its headword’
     expect(files).toEqual(['/lemma-forms/ὕδωρ.json', '/lemma-forms/ὕδωρ.json']);
     const male = await loadLemmaForms('ἄρρην, ἄρσην', 'septuagint');
     expect(male.map((f) => f.form)).toEqual(['ἄρσεν']);
+  });
+
+  // mw-mr4xgrw.268: the forms asked for at the address made without the Septuagint's fingerprints were kept for the session.
+  it('the index that cannot be fetched once is asked for again, and the next ask of the lemma uses the address with its version', async () => {
+    forgetLxxIndex();
+    const asked: string[] = [];
+    let indexAsks = 0;
+    vi.stubGlobal('fetch', async (url: string) => {
+      if (url === '/data-lxx/index.json') {
+        indexAsks += 1;
+        if (indexAsks === 1) throw new TypeError('Failed to fetch');
+        return new Response(JSON.stringify({ sources: {}, books: [{ fingerprints: ['abc123abc123'] }] }), { status: 200 });
+      }
+      asked.push(url);
+      return new Response(JSON.stringify({ l: 'ὕδωρ', f: [], lxx: [['ὕδατος', 'N-GSN', 3, 'gen', 1, 2]] }), { status: 200 });
+    });
+    expect((await loadLemmaForms('ὕδωρ', 'septuagint')).map((f) => f.form)).toEqual(['ὕδατος']);
+    await loadLemmaForms('ὕδωρ', 'septuagint');
+    await loadLemmaForms('ὕδωρ', 'septuagint');
+    expect(asked).toEqual([lemmaFormsUrl('ὕδωρ'), lemmaFormsUrl('ὕδωρ', 'abc123abc123')]);
+    forgetLxxIndex();
   });
 });

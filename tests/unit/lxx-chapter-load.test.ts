@@ -185,6 +185,27 @@ describe('a failure that passes is not kept under the Septuagint\'s key', () => 
     expect((await loadSplitChapter('lxx-greek', 'psa', 23))!.verses.some((v) => v.h)).toBe(false);
     expect((await loadSplitChapter('lxx-greek', 'psa', 23))!.verses.some((v) => v.h)).toBe(true);
   });
+
+  // mw-mr4xgrw.267: the Greek was kept with an empty `lex`, so no word of it had a Meaning until the app was opened again.
+  it('gives the Greek with no word meanings when the lexicon cannot be fetched, and with them the next time', async () => {
+    failOnce('/data-lxx/lexicon-grc-lxx.json');
+    const first = await loadChapter('gen', 1);
+    expect(first).toMatchObject({ lang: 'grc', lex: {} });
+    expect(Object.keys((await loadChapter('gen', 1)).lex).length).toBeGreaterThan(0);
+  });
+
+  it('asks again for the dock\'s word meanings when the lexicon could not be fetched', async () => {
+    failOnce('/data-lxx/lexicon-grc-lxx.json');
+    expect(await loadSplitChapter('lxx-greek', 'gen', 1)).toMatchObject({ lang: 'grc', lex: {} });
+    expect(Object.keys((await loadSplitChapter('lxx-greek', 'gen', 1))!.lex).length).toBeGreaterThan(0);
+  });
+
+  it('keeps a chapter whose lexicon was answered: the next call fetches nothing', async () => {
+    const first = await loadChapter('gen', 1);
+    const asked = fetched.requests.length;
+    expect(await loadChapter('gen', 1)).toBe(first);
+    expect(fetched.requests).toHaveLength(asked);
+  });
 });
 
 // mw-u2w5klk.298: the notice named the whole book for Genesis 14 alone, which was held back when every other Genesis chapter shipped.

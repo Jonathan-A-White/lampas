@@ -290,6 +290,11 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
 
   const hereStop = () => (journey?.here === undefined ? undefined : journey.stops.get(journey.here));
   const hereChapter = () => current(hereStop())?.chapter;
+  /** A stop whose chapter could not be loaded when it was made has no heading (mw-mr4xgrw.269): 'here' when it is such a stop and its chapter is the one on screen, to be asked for again. */
+  const unheaded = (): HistoryStop | undefined => {
+    const here = hereStop();
+    return here && here.heading === undefined && same(here.place, showing) ? here : undefined;
+  };
 
   /** Waits for the chapter's paint, giving `stop` (one just made) its heading on the way. */
   const paintOf = async (place: HistoryPlace, stop: string | undefined): Promise<void> => {
@@ -546,7 +551,9 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
     if (inPlace && made !== undefined && sheetDepth() > 0 && before.here !== undefined) beneath = { stop: before.here, entry: trailPlace(), depth: sheetDepth() };
     stamp(hash);
     entries.note();
-    if (moved || made !== undefined) paint(place, made);
+    const bare = made === undefined ? unheaded() : undefined;
+    if (bare) paint(bare.place, bare.id);
+    else if (moved || made !== undefined) paint(place, made);
     retake();
     writeLater();
   };
@@ -680,6 +687,9 @@ export function startHistoryRecorder(seams: Partial<RecorderSeams> = {}): () => 
       stamp(window.location.hash);
       entries.note();
       for (const move of early.splice(0)) follow(move);
+      // opened again on a stop with no heading, there is no move to ask for it
+      const bare = routeOf(window.location.hash) === 'home' && !linkOf(window.location.hash) ? unheaded() : undefined;
+      if (bare) paint(bare.place, bare.id);
       retake();
     });
 

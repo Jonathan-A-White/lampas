@@ -74,15 +74,18 @@ function loadLxxLexiconFile(): Promise<LxxLexiconFile> {
 
 /**
  * Fetches /data-lxx/lexicon-grc-lxx.json once: every lemma of the shipped books -> TBESG's gloss and definition (and its Strong's number, which a word of this text does not show: it has none of its own).
- * A lexicon that cannot be fetched is `{}`, not a failure: the word's card then has no Meaning, and the next chapter asks again.
+ * A lexicon that cannot be fetched is `{}`, not a failure: the word's card then has no Meaning, and the next chapter asks again. `onFailure` is told of that, for a caller that would keep what it makes of the `{}`.
  */
-export function loadLxxLexicon(): Promise<Record<string, LexEntry>> {
+export function loadLxxLexicon(onFailure?: () => void): Promise<Record<string, LexEntry>> {
   lexicon ??= loadLxxLexiconFile().then((all) => Object.fromEntries(Object.entries(all).map(([lemma, { g, d }]) => [lemma, { g, d }])));
   const held = lexicon;
   held.catch(() => {
     if (lexicon === held) lexicon = null;
   });
-  return held.catch(() => ({}));
+  return held.catch(() => {
+    onFailure?.();
+    return {};
+  });
 }
 
 /**
@@ -187,8 +190,9 @@ const lampasVerseIn = (verse: Verse, book: string, n: number): number | null => 
  * A Greek file can hold the verses of two Lampas chapters (Psalms 9 and 10 are Greek 9): the chapter keeps only the verses that answer a verse of its own chapter, so no chapter is shown whole under two titles. And a Lampas
  * chapter can be in two Greek files (Psalm 116 is Greek 114 and 115): both are fetched and their verses joined, every verse numbered as Lampas numbers it (the Greek verse numbers would collide) with its Greek chapter and verse
  * kept in `greek`; a Greek verse Lampas has no verse for has no place in such a chapter and is left out of it. The chapter's own number is the first Greek chapter's.
+ * A lexicon that cannot be fetched leaves `lex` empty and calls `onShort`: a caller that keeps the chapter lets this one go (mw-mr4xgrw.267).
  */
-export async function loadSeptuagintChapter(book: string, n: number): Promise<Chapter | null> {
+export async function loadSeptuagintChapter(book: string, n: number, onShort?: () => void): Promise<Chapter | null> {
   // an index that cannot be fetched is answered as a book not shipped; a caller that keeps the answer asks loadLxxIndex itself first, to tell the two apart (mw-mr4xgrw.217)
   const from = await loadLxxIndex().catch(() => null);
   const ats = from ? greekChaptersOf(from, book, n) : [];
@@ -203,7 +207,7 @@ export async function loadSeptuagintChapter(book: string, n: number): Promise<Ch
         }),
       ),
     ),
-    loadLxxLexicon(),
+    loadLxxLexicon(onShort),
   ]);
   const shipped = from.books.find((b) => b.lampas === book);
   const joined = files.length > 1;

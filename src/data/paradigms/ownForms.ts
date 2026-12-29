@@ -123,8 +123,15 @@ function formsVersion(septuagint = ''): string {
 /** The address of a lemma's file: /lemma-forms/<lemma>.json?v=<version>. */
 export const lemmaFormsUrl = (lemma: string, septuagint = ''): string => `/lemma-forms/${encodeURIComponent(lemma)}.json?v=${formsVersion(septuagint)}`;
 
-/** The fingerprints of the shipped Septuagint chapters in one string; '' when the index cannot be had (the file is then asked for as the New Testament's reading asks). */
-const septuagintVersion = (): Promise<string> => loadLxxIndex().then((index) => index.books.flatMap((book) => book.fingerprints).join(''), () => '');
+/** The fingerprints of the shipped Septuagint chapters in one string; '' when the index cannot be had (the file is then asked for as the New Testament's reading asks), and `onFailure` is told. */
+const septuagintVersion = (onFailure: () => void): Promise<string> =>
+  loadLxxIndex().then(
+    (index) => index.books.flatMap((book) => book.fingerprints).join(''),
+    () => {
+      onFailure();
+      return '';
+    },
+  );
 
 /** A lemma's file: the New Testament's (or Hebrew) forms, and the Septuagint's when it has any. */
 interface LemmaFile {
@@ -137,14 +144,17 @@ export { headwordOf };
 const loaded = new Map<string, Promise<LemmaFile>>();
 
 /**
- * Fetches a lemma's forms once for a reading (later and concurrent callers share the request); a lemma with no file has none. A failure is not kept. The New Testament's reading
+ * Fetches a lemma's forms once for a reading (later and concurrent callers share the request); a lemma with no file has none. A failure is not kept, nor are forms asked for without the Septuagint's version (mw-mr4xgrw.268). The New Testament's reading
  * is the file's `f` alone; the Septuagint's is its `lxx` with the New Testament's beside (ownFormsOf).
  */
 export async function loadLemmaForms(lemma: string, reading: OwnText = 'nt'): Promise<OwnForm[]> {
   const key = `${reading}|${lemma}`;
   let request = loaded.get(key);
   if (!request) {
-    const fetched: Promise<LemmaFile> = (reading === 'septuagint' ? septuagintVersion() : Promise.resolve('')).then(async (version) => {
+    const forget = (): void => {
+      if (loaded.get(key) === fetched) loaded.delete(key);
+    };
+    const fetched: Promise<LemmaFile> = (reading === 'septuagint' ? septuagintVersion(forget) : Promise.resolve('')).then(async (version) => {
       const fetchFile = (name: string): Promise<LemmaFile | undefined> =>
         within(async (signal) => {
           const response = await fetch(lemmaFormsUrl(name, version), { signal });
@@ -164,9 +174,7 @@ export async function loadLemmaForms(lemma: string, reading: OwnText = 'nt'): Pr
     });
     request = fetched;
     loaded.set(key, fetched);
-    fetched.catch(() => {
-      if (loaded.get(key) === fetched) loaded.delete(key);
-    });
+    fetched.catch(forget);
   }
   const file = await request;
   return ownFormsOf(file.f, reading, file.lxx ?? []);

@@ -422,11 +422,11 @@ export async function loadChapter(book: string, n: number, septuagintKnown?: boo
   const forget = (): void => {
     if (chapters.get(key) === request) chapters.delete(key);
   };
-  // Nor is what a passing failure left: the Hebrew for want of the Septuagint's index, or the Greek without its headings and lines, is answered this once (mw-mr4xgrw.217).
+  // Nor is what a passing failure left: the Hebrew for want of the Septuagint's index, or the Greek without its word meanings, headings or lines, is answered this once (mw-mr4xgrw.217, mw-mr4xgrw.267).
   const request: Promise<Chapter> = septuagint
     ? loadLxxIndex().then(
         async () => {
-          const greek = await loadSeptuagintChapter(book, n);
+          const greek = await loadSeptuagintChapter(book, n, forget);
           if (!greek) return msb!;
           const own = await msb!.catch(() => {
             forget();
