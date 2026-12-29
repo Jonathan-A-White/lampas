@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.769
+_2026-12-29_
+- Fixed: Import no longer counts a word you already have as new while your word list is still loading, and the tutor is no longer told that Settings is empty while it loads.
+- Fixed: The tutor's answer is no longer thrown away just because it carried an empty note about you or an empty sermon link.
+
 ## 0.7.768
 _2026-12-29_
 - Fixed: at large text, a book's name over its chapters in the split History shelf is shown whole instead of being cut off.

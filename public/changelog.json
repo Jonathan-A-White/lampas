@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.769",
+    "date": "2026-12-29",
+    "story": "mw-fi2wq9i.92",
+    "kind": "fixed",
+    "text": "Import no longer counts a word you already have as new while your word list is still loading, and the tutor is no longer told that Settings is empty while it loads."
+  },
+  {
+    "version": "0.7.769",
+    "date": "2026-12-29",
+    "story": "mw-fi2wq9i.90",
+    "kind": "fixed",
+    "text": "The tutor's answer is no longer thrown away just because it carried an empty note about you or an empty sermon link."
+  },
+  {
     "version": "0.7.768",
     "date": "2026-12-29",
     "story": "mw-fnvjof.17.553",
