@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { languageOfLemma } from './data/lemma';
 import { addWordToLearn, wordIsListed } from './data/repositories';
+import { without } from './data/without';
 import type { TalkScope } from './services/talk';
 import { addWord } from './tutor/registry';
 
@@ -13,7 +14,8 @@ import { addWord } from './tutor/registry';
  * not put on his list, and the line under the button says why (mw-u2w5klk.16).
  */
 export function AddWord({ scope, lemma, gloss }: { scope: TalkScope; lemma: string; gloss: string }) {
-  const listed = useLiveQuery(() => wordIsListed(lemma), [lemma]);
+  // the word and its card stand without this button (mw-fi2wq9i.87): a list that cannot be read draws none
+  const listed = useLiveQuery(() => without('his words', () => wordIsListed(lemma)), [lemma]);
   const [busy, setBusy] = useState(false);
   const [guessed, setGuessed] = useState(false);
   if (listed === undefined) return null;

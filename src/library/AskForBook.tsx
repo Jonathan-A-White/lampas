@@ -11,6 +11,7 @@ import { createPortal } from 'react-dom';
 import { SENT_LINE } from '../AskApproachSheet';
 import { listWaitingBooks } from '../data/repositories/bookRequests';
 import { unmatchedRows, type ExportedRow } from '../data/repositories/library';
+import { without } from '../data/without';
 import { KINDS, type Kind } from '../resources/catalogue';
 import { argsOf } from '../formHelper/formHelper';
 import { FormHelper } from '../formHelper/FormHelper';
@@ -47,8 +48,9 @@ export function AskForBook({ kind, onClose }: { kind?: Kind; onClose: () => void
   useEscapeToClose(onClose);
   useSheetBack(onClose);
   const ids = { query: useId(), title: useId(), why: useId(), whyCount: useId(), kind: useId() };
-  const rows = useLiveQuery(unmatchedRows, []);
-  const waiting = useLiveQuery(listWaitingBooks, []);
+  // neither list is the sheet (mw-fi2wq9i.87): with no list of his books he types a title, and with no list of the books waiting to go it claims neither Sent nor Waiting
+  const rows = useLiveQuery(() => without('the list of his books', unmatchedRows), []);
+  const waiting = useLiveQuery(() => without('the books waiting to go', listWaitingBooks), []);
   const { sending, problem } = useSyncExternalStore(subscribeBookSending, bookSending);
   const online = useOnline();
   const [query, setQuery] = useState('');
@@ -118,7 +120,7 @@ export function AskForBook({ kind, onClose }: { kind?: Kind; onClose: () => void
       { label: 'Kind of book', value: wanted ? infoOf(wanted).singular : '' },
       { label: 'Book', value: asked ? asked.title : words },
       { label: 'Why it would help', value: why },
-      asked ? { label: 'Request', value: stillWaiting ? 'Waiting to send' : 'Sent' } : null,
+      asked && waiting ? { label: 'Request', value: stillWaiting ? 'Waiting to send' : 'Sent' } : null,
     ],
     suggestions: ['Which book should I ask the makers for?', 'What kind of book would help me most?'],
   });
@@ -156,6 +158,8 @@ export function AskForBook({ kind, onClose }: { kind?: Kind; onClose: () => void
                     <p className="text-sm text-muted">It goes when you are back online.</p>
                   ) : null}
                 </>
+              ) : waiting === undefined ? (
+                <p role="status" className="break-words text-base font-semibold">{`Asked for: ${asked.title}. Your requests shows where it stands.`}</p>
               ) : (
                 <>
                   <p role="status" className="text-lg font-semibold">

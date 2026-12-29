@@ -15,6 +15,7 @@ import { ideaOfAny as ideaOf, ladderLangOf } from './data/grammar/ladders';
 import type { Level } from './data/grammar/needs';
 import { DialogAskTutor } from './AskTutor';
 import { answerPlanItem, askedKeys, getDrillPlan, listUnseenFetched, takeAllFetched, takeFetchedItems, type DrillMode } from './data/repositories';
+import { without } from './data/without';
 import { FacetLabel } from './FacetLabel';
 import { GrammarCard } from './GrammarCard';
 import { OverRun } from './overRun';
@@ -76,7 +77,7 @@ function Facets({ title, testId, facets }: { title: string; testId: string; face
  */
 function DrillPlan({ result, passage }: { result: DrillResult; passage: readonly Chapter[] | undefined }) {
   const mine = planFrom(result, 0);
-  const kept = useLiveQuery(() => getDrillPlan(result.ideaId), [result.ideaId]);
+  const kept = useLiveQuery(() => without('the drill plan', () => getDrillPlan(result.ideaId)), [result.ideaId]);
   const [running, setRunning] = useState<PlanItem | null>(null);
   const [questions] = useState(() => (mine?.items[0]?.kind === 'facet' ? shortDrill(result.ideaId, mine.items[0], { passage, seed: drillSeed.next(ladderLangOf(result.ideaId)) }) : []));
   if (!mine || !kept || kept.items.map((i) => i.id).join() !== mine.items.map((i) => i.id).join()) return null;
