@@ -6,12 +6,12 @@
 // the term I know this, plain after. With many lexicons On the Logos group draws the pinned ones, Bible Word Study and a door, All N lexicons, to a sheet that lists every one with a search (src/library/AllLexiconsSheet.tsx). A Study link whose app did not open (src/resources/openApp.ts) opens the sheet that says the app is not on this phone: Get it, or Turn off its resource. A Study row holds the links of the study resources he switched on in Settings (src/resources/),
 // and is not drawn when none is on.
 import { Definition } from './Definition';
-import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { bareEnglish, type Chapter, type GreekWord, isGuess, sourceLanguage, type SourceLanguage, wordDefinition, wordGloss, wordLemma, wordParse } from './data/chapter';
 import { cardForm, isSeptuagint, readingOf, septuagintEnglish, type WordEnglish } from './reader/septuagint';
 import { parseSegments } from './data/parseCode';
-import { getStudyResources, setResourceOn, type StudyResources } from './data/repositories';
+import { setResourceOn, type StudyResources } from './data/repositories';
+import { useStudyResources } from './useStudyResources';
 import { publish, useLatest } from './events/bus';
 import { useAiAllowed } from './gate/licenceContext';
 import { useDoorTarget, useNoDoor } from './tutor/door';
@@ -405,7 +405,7 @@ function HebrewCard({ chapter, word, english, known, study, levels, offerLogos, 
       {onHelp && verse !== undefined ? (
         <HelpRow hebrew help={(kind) => onHelp({ kind, form: hebrewPointedForm(word.t), lemma: wordLemma(word), parse: wordParse(chapter, word), verse, language: 'he' })} />
       ) : null}
-      {offerLogos && logosOn === false ? <TurnOnLogos /> : null}
+      {offerLogos && study && logosOn === false ? <TurnOnLogos /> : null}
     </section>
   );
 }
@@ -680,7 +680,7 @@ function WordSheetBody({ chapter, lookup: opened, onClose, onHelp, onAskEnglish,
   };
   const pronunciation = useLatest('pronunciation-changed')?.pronunciation;
   const known = useKnownTerms();
-  const study = useLiveQuery(getStudyResources, []);
+  const study = useStudyResources();
   const levels = useInterestLevels();
   const tiles = lookup.words.reduce((n, w) => n + studyGroupsOf(sheetChapter, w, study, levels).reduce((m, g) => m + g.links.length + (g.door ? 1 : 0), 0), 0);
   const many = tiles > MANY_TILES;

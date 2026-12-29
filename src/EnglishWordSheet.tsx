@@ -2,9 +2,9 @@
 // dictionary, Webster's 1828: src/resources/logos.ts ENGLISH_DICTIONARY). No Greek on it: at that step the Greek word sheet is not drawn (WordSheet.tsx). With Logos off
 // it says so, with one tap to turn it on. At the Greek steps the Greek word sheet carries the same row (EnglishDictionaryRow, shown only while Logos is on).
 // Closes by a tap outside, a swipe down on its handle, Done, Escape or the phone's Back. The floating ? asks the tutor about the word (`onAsk`, WordSheet.tsx englishAsk).
-import { useLiveQuery } from 'dexie-react-hooks';
 import { bareEnglish } from './data/chapter';
-import { getStudyResources, setResourceOn } from './data/repositories';
+import { setResourceOn } from './data/repositories';
+import { useStudyResources } from './useStudyResources';
 import { englishDictionaryLink, englishHeadwords, ENGLISH_DICTIONARY } from './resources/logos';
 import { armFallback } from './resources/openApp';
 import { SpeakButton } from './speech/SpeakButton';
@@ -18,7 +18,7 @@ const ROW = 'flex min-h-12 items-center justify-center rounded-xl border border-
 /** One Look it up in Logos link for each word of `text` (one word: 'Look it up in Logos'; several, or `named`: 'Look it up in Logos: <word>'). `english` adds ' (English)' to the name, for the Greek word sheet.
  * `offer` draws the Turn on Logos line when Logos is off; without it, a Logos that is off draws nothing. Nothing while it is not known whether Logos is on. */
 export function EnglishDictionaryRow({ text, english = false, offer = false, named = false }: { text: string; english?: boolean; offer?: boolean; named?: boolean }) {
-  const study = useLiveQuery(getStudyResources, []);
+  const study = useStudyResources();
   const words = englishHeadwords(text);
   if (study === undefined || words.length === 0) return null;
   if (!study.on.includes('logos')) {

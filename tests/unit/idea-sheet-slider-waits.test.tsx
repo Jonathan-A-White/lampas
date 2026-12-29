@@ -1,11 +1,14 @@
 // mw-fi2wq9i.62: the level slider was enabled before the sheet had read the levels, so a slide in that moment set the level without asking
 // 'Go to <title> first?'. It waits for the idea's level and the levels it is built on, Greek and Hebrew alike; a read that fails lets him try.
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as repositories from '../../src/data/repositories';
 import { db } from '../../src/data/db';
 import { IdeaSheet } from '../../src/IdeaSheet';
 import { ideaOfAny } from '../../src/data/grammar/ladders';
+import { greekInterestSetting } from '../../src/settings/definitions/greekInterest';
+import { handwritingSetting } from '../../src/settings/definitions/handwriting';
+import { setSetting, useSetting } from '../../src/settings/store';
 import { getDialog } from '../support/find-dialog';
 
 vi.mock('../../src/data/repositories', async (importOriginal) => ({ ...(await importOriginal<typeof repositories>()) }));
@@ -111,5 +114,47 @@ describe('a read the idea sheet can live without fails', () => {
     expect(within(sheet()).getByText('What it is')).toBeTruthy();
     expect(within(sheet()).getByTestId('idea-level').textContent).toContain('Not yet');
     for (const text of leftOut) expect(sheet().textContent).not.toContain(text);
+  });
+});
+
+// mw-fi2wq9i.87: useSetting had no catch, so one failed read of a setting went into render of every component that reads one, and took the sheet with it
+describe('one failed read of a setting', () => {
+  it('keeps the Idea dialog and its lesson, and useSetting gives the default', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await setSetting(greekInterestSetting, '1');
+    const read = vi.spyOn(db.settings, 'get').mockRejectedValue(new Error('the store is closed'));
+    open('letter-alpha');
+    await waitFor(() => expect(read).toHaveBeenCalled());
+    const setting = renderHook(() => useSetting(greekInterestSetting));
+    await waitFor(() => expect(setting.result.current).toBe(greekInterestSetting.parse(undefined)));
+    // a real-time wait: the failed reads have their time to reach render
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(within(sheet()).getByText('What it is')).toBeTruthy();
+  });
+});
+
+// mw-fi2wq9i.86: the Write it part of a letter's lesson is something the sheet can live without
+describe('a read of the Write it part fails', () => {
+  beforeEach(async () => {
+    await setSetting(handwritingSetting, 'on');
+  });
+
+  it.each([
+    ['getWriteProgress', false],
+    ['getWhySeen', true],
+    ['handwritingOn', false],
+  ] as const)('keeps the Idea dialog and its lesson when %s fails', async (name, writeIt) => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const read = vi.spyOn(repositories, name).mockRejectedValue(new Error('the store is closed'));
+    open('letter-alpha');
+    await waitFor(() => expect(read).toHaveBeenCalled());
+    // a real-time wait: the failed read has its time to reach render
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(within(sheet()).getByText('What it is')).toBeTruthy();
+    if (writeIt) {
+      // only the Why line is left out: the part itself is drawn
+      const part = await within(sheet()).findByTestId('lesson-write-it');
+      expect(part.querySelectorAll('p')).toHaveLength(1);
+    } else expect(within(sheet()).queryByTestId('lesson-write-it')).toBeNull();
   });
 });

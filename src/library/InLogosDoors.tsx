@@ -3,7 +3,8 @@
 // book is On. Each door is also drawn alone (the tutor's verse chip row, Today, the reference card have the Bible door of their own already and take only the second).
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
-import { getLogosBibles, getStudyResources, ownedResources } from '../data/repositories';
+import { getLogosBibles, ownedResources } from '../data/repositories';
+import { useLogosOn } from '../useLogosOn';
 import { CATALOGUE, type CatalogueEntry } from '../resources/catalogue';
 import { verseLink } from '../resources/logosBible';
 import { armFallback } from '../resources/openApp';
@@ -26,7 +27,7 @@ interface DoorProps {
 
 /** 'In another book…': a button that opens the chooser; nothing while Logos is Off or no book other than his Bible opens at the place. `label` and `className` let a chip row set its own. */
 export function AnotherBookButton({ place, name, entries = CATALOGUE, label = 'In another book…', className = DOOR }: DoorProps & { label?: string; className?: string }) {
-  const logos = useLiveQuery(async () => (await getStudyResources()).on.includes('logos'), []);
+  const logos = useLogosOn();
   const rows = useInLogosRows(place, entries);
   const [open, setOpen] = useState(false);
   if (!logos || !rows || !hasAnotherBook(rows)) return null;
@@ -43,7 +44,7 @@ export function AnotherBookButton({ place, name, entries = CATALOGUE, label = 'I
 /** 'In Logos' (his Bible at the place) and, beside it, 'In another book…'; nothing at all while Logos is Off. Two equal cells, or with `quiet` (the Verse view's tools line) two
  * quiet words laid in the line they are drawn in (the group has no box of its own). */
 export function InLogosDoors({ place, name, entries, className = '', quiet = false }: DoorProps & { className?: string; quiet?: boolean }) {
-  const logos = useLiveQuery(async () => (await getStudyResources()).on.includes('logos'), []);
+  const logos = useLogosOn();
   const bibles = useLiveQuery(getLogosBibles, []);
   const owned = useLiveQuery(ownedResources, []);
   if (!logos || bibles === undefined || owned === undefined) return null;

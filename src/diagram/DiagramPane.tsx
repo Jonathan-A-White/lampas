@@ -6,11 +6,10 @@
 // unit and the mode (src/VerseView.tsx), so a switch of the Reader's view is a new pane that asks for the new mode; a Redraw keeps the picture beneath it until the new one comes.
 // BY SENTENCE (mw-5r3p30.897): Diagram on a verse draws the sentence the verse belongs to (src/diagram/sentence.ts): Ephesians 1:5 draws 1:3-14 as one, a verse of two sentences draws two, stacked, each
 // with its own kept diagram, Redraw and caption ('Ephesians 1:3-14, one sentence'). The pane is the stack; SentenceDiagram is one sentence's.
-import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { isOneVerse } from '../data/passage';
 import type { Chapter, Verse } from '../data/chapter';
-import { getStudyResources } from '../data/repositories';
+import { useLogosOn } from '../useLogosOn';
 import type { WovenVerse } from '../data/weave';
 import type { Lookup } from '../WordSheet';
 import { navigate } from '../nav/route';
@@ -72,7 +71,7 @@ const LOGOS_LINK = 'inline-flex min-h-12 items-center rounded-lg border border-l
 
 /** 'See it in Logos': the books of his library that show this verse's syntax (logosLinks.ts), for the unit's first verse; nothing while Logos is Off in Settings > Study resources. */
 function SeeItInLogos({ chapter, n }: { chapter: Chapter; n: number }) {
-  const logos = useLiveQuery(async () => (await getStudyResources()).on.includes('logos'), []);
+  const logos = useLogosOn();
   if (!logos) return null;
   const links = diagramLogosLinks({ book: chapter.code, chapter: chapter.chapter, verse: n }, chapter.lang === 'hbo' ? 'hbo' : isSeptuagint(chapter) ? 'lxx' : 'grc');
   return (

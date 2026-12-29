@@ -4,11 +4,12 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import type { tips } from 'pwa-kit/tips';
 import { useEffect, useState } from 'react';
 import { getTips } from '../data/repositories';
+import { without } from '../data/without';
 import { hints } from './hints';
 
 /** `once`: the tip is counted as seen as it is drawn, so it never comes back, with Got it or without (a tip about a state that is left, not a screen that opens again). */
 export function HintCard({ event, className, once = false }: { event: string; className?: string; once?: boolean }) {
-  const setting = useLiveQuery(getTips, []);
+  const setting = useLiveQuery(() => without('the Tips setting', getTips), []);
   const [tip, setTip] = useState<tips.Tip | null>(null);
   useEffect(() => {
     let current = true;
