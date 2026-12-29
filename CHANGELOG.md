@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.767
+_2026-12-29_
+- Fixed: If a file of the app came down wrong and could not be fetched again at once, Lampas now remembers it and can still get it later.
+
 ## 0.7.766
 _2026-12-29_
 - Fixed: after a brief loss of connection, Greek Old Testament word meanings, a word's forms and History headings come back instead of staying missing.
