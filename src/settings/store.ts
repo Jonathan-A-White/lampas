@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import type { SettingsStore } from 'pwa-kit/settings';
 import { db } from '../data/db';
 import { readTogether, settingRow, settingRows } from '../data/settingsCopy';
+import { without } from '../data/without';
 import { latestSetting, publish, subscribe } from '../events/bus';
 import type { SettingDef, SettingValue } from './define';
 
@@ -25,9 +26,12 @@ export async function setSetting<T extends SettingValue>(def: SettingDef<T>, val
   announceSetting(def, value);
 }
 
-/** The saved value, following every change (undefined until it has been read). */
+/**
+ * The saved value, following every change (undefined until it has been read). A read that fails gives the default, not a screen taken down (mw-fi2wq9i.87), and not
+ * undefined, which would keep a screen waiting for ever. getSetting itself goes on rejecting, for a caller that saves or acts on what it read.
+ */
 export function useSetting<T extends SettingValue>(def: SettingDef<T>): T | undefined {
-  return useLiveQuery(() => getSetting(def), [def]);
+  return useLiveQuery(async () => (await without(`the setting ${def.key}`, () => getSetting(def))) ?? def.parse(undefined), [def]);
 }
 
 /** Tells the bus what the setting holds without saving it: for whoever loads a saved value at start and hands it on. */

@@ -5,6 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import type { GrammarIdea } from '../data/grammar/ladder';
 import { getWhySeen, getWriteProgress } from '../data/repositories';
+import { without } from '../data/without';
 import { progressLine } from './progression';
 import { useHandwritingOn } from './useHandwriting';
 import { writeTargetOf } from './target';
@@ -15,8 +16,9 @@ export function LessonWriteIt({ idea }: { idea: GrammarIdea }) {
   const on = useHandwritingOn();
   const target = writeTargetOf(idea);
   const glyph = target?.glyph;
-  const progress = useLiveQuery(() => (glyph ? getWriteProgress(glyph) : Promise.resolve(undefined)), [glyph]);
-  const whySeen = useLiveQuery(getWhySeen, []);
+  // neither read is the lesson (mw-fi2wq9i.87): with no progress read there is no Write it part, and with no why-seen flag read no Why line
+  const progress = useLiveQuery(() => (glyph ? without('the writing progress', () => getWriteProgress(glyph)) : Promise.resolve(undefined)), [glyph]);
+  const whySeen = useLiveQuery(() => without('whether he has been told why he writes', getWhySeen), []);
   const [open, setOpen] = useState(false);
   if (!on || !glyph || !progress) return null;
   return (
