@@ -12,7 +12,8 @@ export function ImportScreen() {
   const known = useLiveQuery(listWords, []);
   const lines = useMemo(() => parseImport(text), [text]);
 
-  const knownLemmas = new Set((known ?? []).map((w) => w.lemma));
+  // until his list is read (undefined) no line is counted or marked and Add is off: it is not an empty list (mw-fi2wq9i.92)
+  const knownLemmas = new Set(known?.map((w) => w.lemma));
   const seen = new Set<string>();
   const rows = lines.map((l) => {
     if (!l.ok) return { line: l, fresh: false };
@@ -20,13 +21,15 @@ export function ImportScreen() {
     seen.add(l.headword);
     return { line: l, fresh };
   });
-  const toAdd = rows.flatMap((r) => (r.line.ok && r.fresh ? [r.line] : []));
-  const already = rows.filter((r) => r.line.ok && !r.fresh).length;
+  const toAdd = known ? rows.flatMap((r) => (r.line.ok && r.fresh ? [r.line] : [])) : [];
+  const already = known ? rows.filter((r) => r.line.ok && !r.fresh).length : 0;
 
   const summary =
     lines.length === 0
       ? 'Paste a list to see how it reads.'
-      : `${toAdd.length} ${toAdd.length === 1 ? 'word' : 'words'} to add${already ? `, ${already} already in your list` : ''}`;
+      : !known
+        ? '\u00a0' // holds the line, so nothing moves when the count comes
+        : `${toAdd.length} ${toAdd.length === 1 ? 'word' : 'words'} to add${already ? `, ${already} already in your list` : ''}`;
 
   const add = async () => {
     await addImportedWords(toAdd);
@@ -59,7 +62,7 @@ export function ImportScreen() {
                     <span {...GREEK_LANG} className="block break-words font-greek text-2xl">{line.headword}</span>
                     <span className="block break-words text-sm text-muted">
                       {line.gloss || 'no gloss'}
-                      {fresh ? '' : ' · already in your list'}
+                      {known && !fresh ? ' · already in your list' : ''}
                     </span>
                   </>
                 ) : (
