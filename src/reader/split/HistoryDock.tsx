@@ -104,11 +104,12 @@ function Chapters({ book, stops, onShelf }: { book: string; stops: readonly Hist
   useEffect(() => back.current?.focus({ preventScroll: true }), []);
   return (
     <section aria-label={`${name}, chapters read`} className="px-3 pb-3">
-      <div data-door-clear className="flex items-center gap-3">
+      {/* large text: the name goes to a line of its own when it does not fit beside the button, and is never cut (mw-fnvjof.17.553) */}
+      <div data-door-clear className="flex flex-wrap items-center gap-x-3">
         <button ref={back} type="button" onClick={onShelf} className="min-h-11 min-w-11 shrink-0 rounded-xl px-2 text-base font-medium text-accent active:bg-line">
           ‹ All books
         </button>
-        <h2 className="min-w-0 flex-1 truncate text-lg font-bold">
+        <h2 className="min-w-0 grow break-words text-lg font-bold">
           {name} {chapters.length === 0 ? null : <span className="pl-1 text-base font-normal text-muted">{stayed(time).short}</span>}
         </h2>
       </div>

@@ -31,8 +31,8 @@ const title = (page: Page, name: string) => page.getByRole('heading', { level: 1
 const axe = async (page: Page) => (await new AxeBuilder({ page }).include('[data-dock]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).disableRules([...EXCLUDED_RULES]).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0].target.join(' ')} ${v.nodes[0].failureSummary}`);
 
 /** Opens John 1 over a history, and docks History by the Split button at the foot. */
-async function dockHistory(page: Page, more: object[] = []): Promise<void> {
-  await openWith(page, '#/history', ...seeded(Date.now()));
+async function dockHistory(page: Page, more: object[] = [], older: ReturnType<typeof seeded> = []): Promise<void> {
+  await openWith(page, '#/history', ...older, ...seeded(Date.now()));
   await put(page, 'settings', [{ key: 'immersiveHint', value: 'off' }, ...more]);
   await page.goto('/#/?b=jhn&c=1');
   await page.reload();
@@ -184,4 +184,38 @@ test('upright at 160% text on a 360 px phone the name History reads whole and no
   expect(row.faults, JSON.stringify(row)).toEqual([]);
   expect(row.cut, JSON.stringify(row)).toBe(false);
   await shot(page, 'history-split-row-160');
+});
+
+test('upright at 200% text the name of a Shelf book reads whole over its chapters, and every chapter is reached', async ({ page }) => {
+  const chapters = (book: string, count: number) => Array.from({ length: count }, (_, i) => go(`${book} ${i + 1}`, 10 * MIN));
+  await dockHistory(page, [{ key: 'textSize', value: '200' }], [made(Date.now() - 3 * DAY, [...chapters('psa', 12), ...chapters('1th', 5)])]);
+  await shelfButton(page).tap();
+
+  for (const [code, name] of [['psa', /^Psalms?/], ['1th', /^1 Thessalonians/]] as const) {
+    await dock(page).locator(`button[data-book="${code}"]`).press('Enter');
+    const heading = dock(page).getByRole('heading', { level: 2 });
+    await expect(heading).toHaveText(name);
+    const look = await heading.evaluate((el) => {
+      const a = el.getBoundingClientRect();
+      const b = el.previousElementSibling!.getBoundingClientRect();
+      const box = el.closest('[data-dock]')!.getBoundingClientRect();
+      return {
+        cut: el.scrollWidth > el.clientWidth,
+        ellipsis: getComputedStyle(el).textOverflow === 'ellipsis',
+        inside: a.left >= box.left - 0.5 && a.right <= box.right + 0.5,
+        overButton: a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5,
+      };
+    });
+    expect(look, code).toEqual({ cut: false, ellipsis: false, inside: true, overButton: false });
+    await shot(page, `history-split-chapters-200-${code}`);
+
+    const last = dock(page).locator('section ul button').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    expect(await last.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }), code).toBe(true);
+    await dock(page).getByRole('button', { name: '‹ All books' }).tap();
+  }
 });
