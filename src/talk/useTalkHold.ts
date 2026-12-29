@@ -5,7 +5,7 @@
 // hidden) are not sent: they go to `onKept`, by default into the open Talk sheet's field (talk/keptWords.ts), so nothing he said is lost. The bar is the kit's TalkBar (talk/Bars.tsx draws it). What is added to the kit's hold is what the
 // screens ask of it: `abort` (the sheet closed while he held), `clearNotice`, `ready` (the microphone is open), `typing` (counts the holds a phone
 // with no recogniser sent to the typed field), `failureKind` (the kind of failure the last hold could not go on with; the kit's own `failure` is the whole error) and `pressBegan` / `endsAHold` (the click that ends a hold is not a tap).
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTalk, type ListenErrorKind, type Transcriber } from 'voice-kit/composer';
 import { askTranscriber } from '../speech/askTranscriber';
 import { holdBegan, holdEnded } from './holding';
@@ -65,6 +65,15 @@ export function useTalkHold(onWords: (text: string) => void, { onBegin, onKept =
     }),
     [failed],
   );
+  // The screen went away while he held: voice-kit hands the words on as a cancel (mw-jy62iub), and there is no field of this screen to keep them in, so they are
+  // dropped, not saved up for some talk's box (mw-tnt8taa). Declared before useTalk, so that this cleanup runs before the hold's.
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    return () => {
+      gone.current = true;
+    };
+  }, []);
   // a bar that is also tapped (holdDelayMs; no screen sets it since the Reader's Talk bar went) stays a hold whatever Talk says: Tap would begin listening at the first touch, and its tap already means something else
   const settings = useTalkSettings();
   const talk = useTalk(holdDelayMs === undefined ? settings : { ...settings, talk: 'hold' }, {
@@ -76,7 +85,7 @@ export function useTalkHold(onWords: (text: string) => void, { onBegin, onKept =
     onWords: (text, words) => {
       if (!text) return;
       if (words.status === 'heard') onWords(text);
-      else onKept(text, words.ended);
+      else if (!(gone.current && words.ended === 'cancel')) onKept(text, words.ended);
     },
     onHoldStart: () => {
       holdBegan();

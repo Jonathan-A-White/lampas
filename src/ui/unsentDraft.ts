@@ -28,3 +28,45 @@ export function writeDraft(key: string, text: string): void {
     // the phone refuses storage: nothing to keep it in
   }
 }
+
+/** `words` said after what `text` holds, one space between. */
+export const withWords = (text: string, words: string): string => (text.trim() ? `${text.trim()} ${words}` : words);
+
+// A hold cut off by the sheet going away hands its words on once the sheet is gone (mw-tnt8taa). A sheet open on the same talk by then says here how its field takes them.
+const fields = new Map<string, (words: string) => void>();
+
+/** The open sheet of the talk kept under `key` says how it adds words to its field. Returns what takes it back. */
+export function registerDraftField(key: string, add: (words: string) => void): () => void {
+  fields.set(key, add);
+  return () => {
+    if (fields.get(key) === add) fields.delete(key);
+  };
+}
+
+/** What a box changed from `before` to `next` gained at either end; '' where it only lost words (a send took them out). */
+function gained(before: string, next: string): string {
+  const had = before.trim();
+  if (!had) return next.trim();
+  if (next.startsWith(had)) return next.slice(had.length).trim();
+  if (next.endsWith(had)) return next.slice(0, -had.length).trim();
+  return '';
+}
+
+/**
+ * The box of a sheet that is gone changed from `before` to `next`; `left` is what the draft held as that sheet last saw it. A draft still as it was left, with
+ * the talk not open, takes the whole box. Else there are newer words, or a field open on them: only what was gained is added, after them, and never in their place.
+ * Returns the draft as this box now knows it, to give as `left` next time.
+ */
+export function keepFromGoneBox(key: string, before: string, next: string, left: string): string {
+  const field = fields.get(key);
+  const stored = readDraft(key);
+  if (!field && stored === left) {
+    writeDraft(key, next);
+    return next;
+  }
+  const words = gained(before, next);
+  if (!words) return left;
+  if (field) field(words);
+  else writeDraft(key, withWords(stored, words));
+  return left;
+}

@@ -54,7 +54,7 @@ import { SEND_A_SCREENSHOT } from './tutor/screen';
 import { ReadAloud } from './speech/ReadAloud';
 import { BarSlot } from './speech/SpeakingBarSlot';
 import { answerRuns } from './speech/answerRuns';
-import { readDraft, talkDraftKey, writeDraft } from './ui/unsentDraft';
+import { keepFromGoneBox, readDraft, registerDraftField, talkDraftKey, withWords, writeDraft } from './ui/unsentDraft';
 import { PendingQuestion } from './ui/PendingQuestion';
 import { CopyExchange } from './share/CopyExchange';
 import { CopyText } from './share/CopyText';
@@ -555,11 +555,19 @@ export function TalkSheet({ scope, talkRef: ref, state, suggestions, shared, onS
   const [text, setText] = useState(() => shared?.text ?? readDraft(draftKey));
   // the words that came in by Share are his to keep only once he has changed them: left as shared they go with the share (mw-y3qno5.2)
   const sharedText = useRef(shared?.text);
+  // the box, and the draft as this sheet last saw it: what words that come once the sheet is gone are measured against (keepFromGoneBox)
+  const box = useRef(text);
+  const leftDraft = useRef('');
   useEffect(() => {
-    if (text === sharedText.current) return;
-    sharedText.current = undefined;
-    writeDraft(draftKey, text);
+    box.current = text;
+    if (text !== sharedText.current) {
+      sharedText.current = undefined;
+      writeDraft(draftKey, text);
+    }
+    leftDraft.current = readDraft(draftKey);
   }, [draftKey, text]);
+  // words of a sheet of this talk that has gone, coming while this one is open, go in its field
+  useEffect(() => registerDraftField(draftKey, (words) => setText((now) => withWords(now, words))), [draftKey]);
   // What the message is doing is kept apart from this sheet (src/pending/pendingAsks.ts): opened on a message that was left waiting, the sheet waits for it again.
   const resumeRef = useRef(onResume);
   useEffect(() => {
@@ -730,16 +738,7 @@ export function TalkSheet({ scope, talkRef: ref, state, suggestions, shared, onS
   const composer = useRef<HTMLDivElement>(null);
   // a swipe that starts on Hold to talk is no hold (mw-5r3p30.930)
   useEffect(() => (composer.current ? holdBackSwipes(composer.current) : undefined), []);
-  useEffect(
-    () =>
-      registerKeeper((words) =>
-        setText((now) => {
-          const kept = now.trim() ? `${now.trim()} ${words}` : words;
-          return kept;
-        }),
-      ),
-    [],
-  );
+  useEffect(() => registerKeeper((words) => setText((now) => withWords(now, words))), []);
 
   // The pictures in flight, from Send until the answer, shown under his question. The ones waiting to go are the Composer's: it adds a picked, taken or pasted file to its
   // row; each is cut down on the phone as Send is pressed (src/talk/pictures.ts preparePictures), and a message that cannot go keeps them in the row.
@@ -757,6 +756,14 @@ export function TalkSheet({ scope, talkRef: ref, state, suggestions, shared, onS
       mounted.current = false;
     };
   }, []);
+  // The Composer's box changed. A hold cut off by the sheet going away (Back, Done, the key lock) comes here once the sheet is gone (voice-kit, mw-jy62iub), when
+  // there is no state to set and no effect to run, so its talk's draft is written at once (mw-tnt8taa).
+  const boxChanged = (next: string): void => {
+    const before = box.current;
+    box.current = next;
+    if (mounted.current) setText(next);
+    else leftDraft.current = keepFromGoneBox(draftKey, before, next, leftDraft.current);
+  };
   const sendMessage = async ({ text: said, files }: ComposerMessage): Promise<boolean> => {
     const message = said.trim();
     if ((!message && files.length === 0) || message.length > MAX_TALK_CHARS || busy) return false;
@@ -890,7 +897,7 @@ export function TalkSheet({ scope, talkRef: ref, state, suggestions, shared, onS
               appName="Lampas"
               labels={{ ...TALK_LABELS, hold: tapWord('Hold to talk', talkSettings.talk), tryAgain: tapWord('Hold to talk', talkSettings.talk) }}
               text={text}
-              onTextChange={setText}
+              onTextChange={boxChanged}
               incomingFiles={sharedFiles}
               refuseFile={refuseNonPicture}
               sendBlocked={tooLong}
