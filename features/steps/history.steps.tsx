@@ -1186,6 +1186,49 @@ describeFeature(feature, ({ Scenario }) => {
     });
   });
 
+  // mw-mr4xgrw.269
+  const headedJohn = async (_: unknown, heading: string): Promise<void> => {
+    await waitFor(async () => expect((await stops()).find((s) => nameOf(s) === 'jhn 1')?.heading).toBe(heading));
+  };
+
+  Scenario('A stop whose chapter could not be loaded has its heading once he comes back to it', ({ Given, When, Then, And }) => {
+    let offline = false;
+    Given('Lampas is opened on Romans 8', () => open());
+    And('John 1 cannot be fetched', () => {
+      offline = true;
+      const base = globalThis.fetch;
+      vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => (offline && String(input).startsWith('/data/jhn/1.json') ? Promise.reject(new TypeError('Failed to fetch')) : base(input, init)));
+    });
+    When('a talk link takes him to John 1 and it cannot be shown', async () => {
+      act(() => openedByTutor('jhn', 1));
+      await waitFor(() => getButton('Try again'));
+      await act(() => frames(10));
+      await historyWritesSettled();
+    });
+    Then('History holds 1 stop', () => holds(1));
+    And('the stop has no heading', async () => {
+      expect((await stops())[0].heading).toBeUndefined();
+    });
+    When('John 1 can be fetched again', () => {
+      offline = false;
+    });
+    And('he chooses Genesis 1 in the chapter picker', chooseGenesis);
+    And("he presses the phone's Back to John 1", async () => {
+      await sheetEntriesGone();
+      await back();
+      await onChapter('John 1');
+    });
+    Then("the John 1 stop's heading is {string}", headedJohn);
+  });
+
+  Scenario('A stop with no heading has one once Lampas is opened on it again', ({ Given, Then }) => {
+    Given('Lampas is opened on John 1 where a stop with no heading was kept', () => {
+      const stop: HistoryStop = { id: 'bare', place: { book: 'jhn', chapter: 1 }, means: 'other', visits: [{ chapter: { book: 'jhn', chapter: 1 }, start: Date.now() - 60_000, length: 30_000, listened: false }] };
+      return open('#/?b=jhn&c=1', 'John 1', false, [stop]);
+    });
+    Then("the John 1 stop's heading is {string}", headedJohn);
+  });
+
   Scenario('With the switch off the tutor is told only that his history is off', ({ Given, When, Then, And }) => {
     Given('Lampas is opened on Romans 8 with a stop on Hebrews 11 "By Faith" yesterday', openWithFaith);
     And('the switch {string} is turned Off in Settings', turnsTheSwitchOff as never);

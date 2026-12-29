@@ -422,3 +422,18 @@ Feature: Every place he opens is recorded, with its heading and how long he stay
     And he stays on Genesis 2 a minute
     And he opens History from Tools
     Then the thread's Genesis 2 row is headed "The Seventh Day"
+
+  Scenario: A stop whose chapter could not be loaded has its heading once he comes back to it
+    Given Lampas is opened on Romans 8
+    And John 1 cannot be fetched
+    When a talk link takes him to John 1 and it cannot be shown
+    Then History holds 1 stop
+    And the stop has no heading
+    When John 1 can be fetched again
+    And he chooses Genesis 1 in the chapter picker
+    And he presses the phone's Back to John 1
+    Then the John 1 stop's heading is "The Beginning"
+
+  Scenario: A stop with no heading has one once Lampas is opened on it again
+    Given Lampas is opened on John 1 where a stop with no heading was kept
+    Then the John 1 stop's heading is "The Beginning"
