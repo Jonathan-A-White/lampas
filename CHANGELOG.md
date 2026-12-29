@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.765
+_2026-12-29_
+- Fixed: In the Septuagint's Ezekiel 7, two pieces of the English now sit in the verses whose Greek they translate, so tapping them opens the right word.
+
 ## 0.7.764
 _2026-12-28_
 - Fixed: The file that Export saves in Memory is now named with today's date on your phone, not tomorrow's date in the evening.
