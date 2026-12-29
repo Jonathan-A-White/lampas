@@ -97,7 +97,7 @@ function SettingsPages({ query, setQuery }: { query: string; setQuery: (query: s
   const forTutor = useSettledQuery(settingsForTutor, [], 500);
   // the long lists the search answers as one row each, with how many of their members match (useListMatches, mw-qtu3zvz.281)
   const matches = useListMatches(query, values?.['resource.logos'] === 'on');
-  useReportScreen({ name: 'Settings', facts: [], settings: forTutor ?? [] });
+  useReportScreen({ name: 'Settings', facts: [], settings: forTutor }); // no settings field until they have settled (mw-fi2wq9i.92)
   const drawn = values !== undefined;
   useEffect(() => {
     if (!wanted || !drawn) return;
