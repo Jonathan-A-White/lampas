@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.768
+_2026-12-29_
+- Fixed: at large text, a book's name over its chapters in the split History shelf is shown whole instead of being cut off.
+- Fixed: In the Septuagint, some phrases in the Psalms, Song of Songs and Proverbs now sit in the verse whose Greek they translate.
+
 ## 0.7.767
 _2026-12-29_
 - Fixed: If a file of the app came down wrong and could not be fetched again at once, Lampas now remembers it and can still get it later.
