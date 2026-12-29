@@ -1,6 +1,8 @@
 // What the tutor learns about the student in a talk (mw-1vuvq6.3): the answer's profile_update is kept beside what he set himself, never over it.
+import { Utils } from '@bsv/sdk';
 import { readFileSync } from 'node:fs';
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Chapter } from '../../src/data/chapter';
 import { db } from '../../src/data/db';
 import { learnerProfile } from '../../src/data/learnerProfile';
 import {
@@ -13,8 +15,11 @@ import {
   removeLearned,
   saveProfile,
 } from '../../src/data/repositories/profile';
-import { isTalkAnswer } from '../../src/services/talk';
+import { setCurrentLicence } from '../../src/services/licenceNow';
+import { askTalk, buildTalkRequest, isTalkAnswer } from '../../src/services/talk';
 import { instructionsOf } from '../../scripts/grind-parts';
+import { makeFakePostern } from '../support/fake-postern';
+import { validate, type Schema } from '../support/schema-validate';
 import '../support/grinds-in-graph';
 
 afterAll(() => db.close());
@@ -129,6 +134,40 @@ describe('the answer check', () => {
     expect(isTalkAnswer({ ...base, profile_update: [{ field: 'age', value: '1' }, { field: 'why', value: '2' }, { field: 'note', value: '3' }, { field: 'pace', value: 'slow' }] })).toBe(false);
     expect(isTalkAnswer({ ...base, profile_update: [{ field: 'age', value: '1', extra: true }] })).toBe(false);
     expect(isTalkAnswer({ ...base, profile_question: 'shoe' })).toBe(false);
+  });
+});
+
+// mw-fi2wq9i.90: the schema takes an entry that holds only `field`; it says nothing, and the answer it rode on was refused whole
+describe('a profile_update entry with neither a value nor declined (mw-fi2wq9i.90)', () => {
+  const schema = JSON.parse(readFileSync('grinds/bible-talk.answer.schema.json', 'utf8')) as Schema;
+  const chapter = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
+  const key = Uint8Array.from(Utils.toArray('00'.repeat(31) + '0c', 'hex'));
+  const ways = { field: 'ways', value: 'hands-on' };
+
+  /** he asks, and the mill answers with `profile_update`, which the schema takes */
+  async function answered(profile_update: unknown[]) {
+    const answer = { answer: 'Love, mostly.', question: 'What is σάρξ?', words: [], profile_update };
+    expect(validate(answer, schema)).toEqual([]);
+    setCurrentLicence('licensed');
+    const postern = makeFakePostern();
+    postern.autoReply = { status: 'answered', answer };
+    vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => postern.fetch(input, init));
+    return askTalk(buildTalkRequest({ title: 'Romans 8', chapter, verse: null }, 'What is σάρξ?', [], []), { key });
+  }
+  afterAll(() => vi.unstubAllGlobals());
+
+  it('is left out and the answer kept: the good entry beside it is learned, the empty one is not', async () => {
+    const answer = await answered([{ field: 'age' }, ways]);
+    expect(answer.answer).toBe('Love, mostly.');
+    expect(answer.profile_update).toEqual([ways]);
+    expect(await learnFromTalk('rom.8', answer.profile_update ?? [], undefined, NOW)).toEqual(['applied']);
+    expect((await getProfile()).learned).toEqual([{ ...ways, when: NOW, guessed: false, talk: 'rom.8' }]);
+  });
+
+  it('leaves no profile_update at all when it was the only one, a guess with nothing guessed included', async () => {
+    const answer = await answered([{ field: 'age', guessed: true }]);
+    expect(answer.answer).toBe('Love, mostly.');
+    expect('profile_update' in answer).toBe(false);
   });
 });
 

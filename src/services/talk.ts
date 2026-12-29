@@ -522,6 +522,26 @@ const isRustyOffer = (value: unknown): value is RustyOfferAnswer =>
   value.items.length <= RUSTY_MAX &&
   value.items.every((i) => isObject(i) && Object.keys(i).length === 2 && (i.kind === 'word' || i.kind === 'idea') && isText(i.id, 80));
 
+/** An extra the answer schema takes and the app cannot use, as it holds nothing: a profile_update entry with neither a value nor declined, a find-sermon link that names nothing to find. */
+const isEmptyProfileUpdate = (value: unknown): boolean => isObject(value) && !('value' in value) && !('declined' in value);
+const isEmptyFindSermonLink = (value: unknown): boolean => isObject(value) && value.kind === 'find-sermon' && isObject(value.find) && Object.keys(value.find).length === 0;
+
+/** The answer as the app takes it in (mw-fi2wq9i.90): the empty extras are left out, and their list with them when nothing else was in it, so that isTalkAnswer does not refuse the whole answer over one.
+ * The schema cannot say "one of these" (the mill takes few keywords), so this is the app's to do. Nothing that would change his notes or settings is touched. */
+function withoutEmptyExtras(value: unknown): unknown {
+  if (!isObject(value)) return value;
+  const taken = { ...value };
+  const lists = [['profile_update', isEmptyProfileUpdate], ['links', isEmptyFindSermonLink]] as const;
+  for (const [name, isEmpty] of lists) {
+    const list = taken[name];
+    if (!Array.isArray(list) || !list.some(isEmpty)) continue;
+    const kept = list.filter((item) => !isEmpty(item));
+    if (kept.length > 0) taken[name] = kept;
+    else delete taken[name];
+  }
+  return taken;
+}
+
 /** The app's own check of an answer, run before anything is kept (the schema's limits). */
 export function isTalkAnswer(value: unknown): value is TalkAnswer {
   if (!isObject(value) || !isText(value.answer, 1500)) return false;
@@ -749,6 +769,7 @@ export function buildTalkRequest(
 }
 
 /** Sends what he said and waits for the companion's answer. Throws a TutorError (src/services/tutor.ts). */
-export function askTalk(request: TalkRequest, options: AskOptions): Promise<TalkAnswer> {
-  return askGrind(TALK_KIND, fitHistory(request, 0, options.talk), isTalkAnswer, options);
+export async function askTalk(request: TalkRequest, options: AskOptions): Promise<TalkAnswer> {
+  const readable = (value: unknown): value is object => isTalkAnswer(withoutEmptyExtras(value));
+  return withoutEmptyExtras(await askGrind(TALK_KIND, fitHistory(request, 0, options.talk), readable, options)) as TalkAnswer;
 }

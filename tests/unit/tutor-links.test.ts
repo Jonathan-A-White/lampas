@@ -1,8 +1,11 @@
 // The tutor's links (mw-5r3p30.75): the answer schema and the app's guard agree on `links`, the grind's instructions say when to add one, and the
 // chips a link becomes follow the study resources he switched on (src/resources/tutorLinks.ts).
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { MAX_LINKS, isTalkAnswer } from '../../src/services/talk';
+import { Utils } from '@bsv/sdk';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import type { Chapter } from '../../src/data/chapter';
+import { setCurrentLicence } from '../../src/services/licenceNow';
+import { MAX_LINKS, askTalk, buildTalkRequest, isTalkAnswer, type TalkAnswer } from '../../src/services/talk';
 import { verseLink } from '../../src/resources/logosBible';
 import { copyChip, hebrewLinkLemma, mapChip, placeOf, verseChips, wordChips } from '../../src/resources/tutorLinks';
 import type { MapCard } from '../../src/maps/types';
@@ -11,6 +14,7 @@ import type { StudyResources } from '../../src/data/repositories';
 import type { AnswerLink } from '../../src/data/db';
 import { validate, type Schema } from '../support/schema-validate';
 import { instructionsOf } from '../../scripts/grind-parts';
+import { makeFakePostern } from '../support/fake-postern';
 import '../support/grinds-in-graph';
 
 const schema = JSON.parse(readFileSync('grinds/bible-talk.answer.schema.json', 'utf8')) as Schema;
@@ -104,6 +108,87 @@ describe('links in the answer schema and the guard', () => {
     const four = { ...base, links: [word, word, word, word] };
     expect(validate(four, schema)).not.toEqual([]);
     expect(isTalkAnswer(four)).toBe(true);
+  });
+});
+
+// mw-fi2wq9i.90 (mw-fi2wq9i.89): the guard names the top-level fields by hand and refuses any other. These samples hold it to the schema: the typecheck asks for one of each
+// field of the answer's type, the cases below for one of each property of the schema.
+const fields: Required<TalkAnswer> = {
+  answer: 'Love, mostly.',
+  question: 'What does it say?',
+  words: [{ greek: 'ἀγάπη', lemma: 'ἀγάπη', note: 'love' }],
+  settings_changes: [{ key: 'languages', value: 'both' }],
+  words_to_add: ['σάρξ'],
+  syllables: ['ἀ', 'γά', 'πη'],
+  transliteration: ['a', 'ga', 'pi'],
+  summary: 'He asked about love.',
+  setting_link_ask: 'other',
+  links: [{ kind: 'word', lemma: 'ἀγάπη' }],
+  study_way_line: 'Ask me one word at a time.',
+  quiz_goal_state: 'none',
+  quiz_goal_offer: 'Only the verbs.',
+  profile_update: [{ field: 'ways', value: 'hands-on' }],
+  profile_question: 'background',
+  feedback_offer: { summary: 'A map of Paul' },
+  setting_offer: { key: 'languages', value: 'both' },
+  offer_reply: 'confirm',
+  bridge: { missing: ['alphabet'], next: 'alphabet', why: 'The letters come first.' },
+  greek_offer: { kind: 'view', text: 'See it in Greek' },
+  greek_asked: true,
+  rusty_offer: { items: [{ kind: 'word', id: 'σάρξ' }] },
+  today_offer: true,
+  welcome_done: true,
+  form_values: [{ field: 'title', value: 'A map of Paul' }],
+  form_ask: 'title',
+  go: { name: 'open-chapter', args: { book: 'rom', chapter: 8 } },
+  asks: ['settings'],
+  do: [{ name: 'start-review' }],
+  misses: [{ wanted: 'a map', why: 'there is none' }],
+  said: 'Opened it.',
+  memory_update: [{ name: 'book:Romans', append: 'He likes chapter 8.' }],
+  wished_notes: ['word:σάρξ'],
+  fetch: ['Romans 8:1'],
+};
+const answerFields = Object.keys(schema.properties ?? {});
+
+describe('the top-level fields of the answer schema and the guard (mw-fi2wq9i.89)', () => {
+  it.each(answerFields)('take %s, in the schema and in the guard', (name) => {
+    const sample: unknown = fields[name as keyof TalkAnswer];
+    expect(sample, `no sample of ${name}`).not.toBeUndefined();
+    // the schema takes a quiz goal offer only beside a state of none
+    const value = { ...base, [name]: sample, ...(name === 'quiz_goal_offer' && { quiz_goal_state: 'none' }) };
+    expect(validate(value, schema), JSON.stringify(value)).toEqual([]);
+    expect(isTalkAnswer(value), JSON.stringify(value)).toBe(true);
+  });
+});
+
+describe('a find-sermon link that names nothing (mw-fi2wq9i.90)', () => {
+  const chapter = JSON.parse(readFileSync('public/data/rom/8.json', 'utf8')) as Chapter;
+  const key = Uint8Array.from(Utils.toArray('00'.repeat(31) + '0c', 'hex'));
+  const empty = { kind: 'find-sermon', find: {} };
+
+  /** he asks, and the mill answers with `links`, which the schema takes */
+  async function answered(links: unknown[]) {
+    const answer = { ...base, links };
+    expect(validate(answer, schema)).toEqual([]);
+    setCurrentLicence('licensed');
+    const postern = makeFakePostern();
+    postern.autoReply = { status: 'answered', answer };
+    vi.stubGlobal('fetch', (input: RequestInfo | URL, init?: RequestInit) => postern.fetch(input, init));
+    return askTalk(buildTalkRequest({ title: 'Romans 8', chapter, verse: null }, 'What is σάρξ?', [], []), { key });
+  }
+  afterAll(() => vi.unstubAllGlobals());
+
+  it('is left out and the answer kept, with the links beside it', async () => {
+    const answer = await answered([empty, verse]);
+    expect(answer.answer).toBe(base.answer);
+    expect(answer.links).toEqual([verse]);
+  });
+
+  it('leaves no links at all when it was the only one', async () => {
+    const answer = await answered([empty]);
+    expect(answer.answer).toBe(base.answer);
+    expect('links' in answer).toBe(false);
   });
 });
 

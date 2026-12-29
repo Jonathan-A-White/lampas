@@ -876,7 +876,7 @@ The profile is filled mainly by what the phone and the tutor can tell, and a que
   uses. It rides as `learner_profile.observed_ways`. Hold to talk is not counted apart yet.
 - **Age and background, guessed in talks.** The bible-talk answer may carry `profile_update` (at most three: `field` age, pace, ways, background, why or
   note; a short `value`; `guessed: true` for a judgement of the tutor's, allowed only for age and background; `declined: true` for a no) and
-  `profile_question` (the field a question in the answer was about). `useTalk` keeps them with `learnFromTalk` (repositories/profile.ts), in the profile
+  `profile_question` (the field a question in the answer was about). An entry with neither a `value` nor `declined`, like a `find-sermon` link with an empty `find`, is one the schema takes and holds nothing: `askTalk` leaves it out and keeps the answer (mw-fi2wq9i.90). `useTalk` keeps them with `learnFromTalk` (repositories/profile.ts), in the profile
   row beside his own fields as `learned` (one item per field: value, when, talk, guessed, mine), `removed` and `asked`. It never writes over a field he
   set himself: a learned item for such a field is a suggestion (`isSuggestion`), shown but not sent; a guess never replaces something the tutor was
   told; what he removes is not added again from the same talk; what he changes becomes his words (`mine`).
