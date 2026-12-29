@@ -9,8 +9,8 @@ pairs a passage with the Septuagint beside it (`src/reader/split/splitPairing.ts
 
 | Book | Greek verses | Greek unpaired | Lampas verses | Lampas unpaired | Chapters (Lampas unpaired) |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Genesis | 1,531 | 0 | 1,533 | 2 | 2 (1), 5 (1) |
-| Exodus | 1,173 | 0 | 1,213 | 45 | 28 (6), 36 (25), 37 (10), 40 (4) |
+| Genesis | 1,531 | 0 | 1,533 | 1 | 5 (1) |
+| Exodus | 1,173 | 0 | 1,213 | 33 | 28 (3), 36 (25), 37 (1), 40 (4) |
 | Leviticus | 859 | 0 | 859 | 0 | — |
 | Numbers | 1,288 | 0 | 1,288 | 0 | — |
 | Deuteronomy | 958 | 0 | 959 | 0 | — |
@@ -18,25 +18,25 @@ pairs a passage with the Septuagint beside it (`src/reader/split/splitPairing.ts
 | Judges | 618 | 0 | 618 | 0 | — |
 | Ruth | 85 | 0 | 85 | 0 | — |
 | 1 Samuel | 806 | 0 | 810 | 5 | 17 (4), 18 (1) |
-| 2 Samuel | 695 | 0 | 695 | 1 | 19 (1) |
-| 1 Kings | 814 | 0 | 816 | 18 | 5 (11), 6 (4), 7 (2), 22 (1) |
-| 2 Kings | 719 | 0 | 719 | 1 | 12 (1) |
-| 1 Chronicles | 942 | 0 | 942 | 16 | 6 (15), 12 (1) |
-| 2 Chronicles | 822 | 0 | 822 | 2 | 2 (1), 14 (1) |
+| 2 Samuel | 695 | 0 | 695 | 0 | — |
+| 1 Kings | 814 | 0 | 816 | 12 | 4 (4), 6 (5), 7 (2), 22 (1) |
+| 2 Kings | 719 | 0 | 719 | 0 | — |
+| 1 Chronicles | 942 | 0 | 942 | 0 | — |
+| 2 Chronicles | 822 | 0 | 822 | 0 | — |
 | Ezra | 280 | 0 | 280 | 0 | — |
-| Nehemiah | 406 | 0 | 405 | 6 | 4 (6) |
+| Nehemiah | 406 | 0 | 405 | 1 | 4 (1) |
 | Esther | 166 | 0 | 167 | 1 | 9 (1) |
-| Job | 1,069 | 0 | 1,070 | 2 | 10 (1), 41 (1) |
+| Job | 1,069 | 0 | 1,070 | 1 | 41 (1) |
 | Psalms | 2,534 | 7 | 2,461 | 0 | — |
-| Proverbs | 902 | 65 | 915 | 78 | 15 (4), 18 (1), 19 (3), 20 (6), 30 (33), 31 (31) |
+| Proverbs | 902 | 1 | 915 | 18 | 15 (1), 16 (7), 18 (2), 19 (2), 20 (6) |
 | Ecclesiastes | 222 | 0 | 222 | 0 | — |
 | Song of Solomon | 117 | 0 | 117 | 0 | — |
 | Isaiah | 1,290 | 0 | 1,292 | 2 | 2 (1), 56 (1) |
-| Jeremiah | 1,341 | 0 | 1,364 | 39 | 2 (1), 9 (1), 25 (1), 27 (4), 33 (13), 39 (10), 48 (3), 49 (6) |
+| Jeremiah | 1,341 | 10 | 1,364 | 32 | 25 (1), 27 (4), 33 (13), 39 (10), 48 (3), 49 (1) |
 | Lamentations | 154 | 0 | 154 | 0 | — |
-| Ezekiel | 1,273 | 0 | 1,273 | 5 | 21 (5) |
+| Ezekiel | 1,273 | 0 | 1,273 | 0 | — |
 | Daniel | 424 | 67 | 357 | 0 | — |
-| Hosea | 197 | 0 | 197 | 1 | 12 (1) |
+| Hosea | 197 | 0 | 197 | 0 | — |
 | Joel | 73 | 0 | 73 | 0 | — |
 | Amos | 146 | 0 | 146 | 0 | — |
 | Obadiah | 21 | 0 | 21 | 0 | — |
@@ -45,7 +45,7 @@ pairs a passage with the Septuagint beside it (`src/reader/split/splitPairing.ts
 | Nahum | 48 | 0 | 47 | 0 | — |
 | Habakkuk | 56 | 0 | 56 | 0 | — |
 | Zephaniah | 52 | 0 | 53 | 0 | — |
-| Haggai | 37 | 0 | 38 | 1 | 1 (1) |
-| Zechariah | 211 | 0 | 211 | 4 | 2 (4) |
+| Haggai | 37 | 0 | 38 | 0 | — |
+| Zechariah | 211 | 0 | 211 | 0 | — |
 | Malachi | 55 | 0 | 55 | 0 | — |
-| **All 39 books** | 23,193 | 139 | 23,144 | 231 | |
+| **All 39 books** | 23,193 | 85 | 23,144 | 108 | |
