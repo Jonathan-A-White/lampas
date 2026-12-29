@@ -265,6 +265,24 @@ describe.skipIf(!real.run)('Ezekiel with the model pass', () => {
     expect(greek(10, 7, /\bwent out\b/)).toContain('ἐξέρχομαι');
   });
 
+  it("stands 'Behold, the end is come.' at the head of 7:10, whose Greek opens with it, and not at the end of 7:9 (mw-u2w5klk.349.482)", () => {
+    const at = (v: number) => withModel.get(7)!.verses.find((x) => x.n === v)!;
+    const ten = at(10);
+    expect(joined(ten)).toMatch(/^Behold, the end is come\. Behold, the day .* pride has sprung up,$/);
+    const end = ten.e.find((c) => /\bend\b/.test(c.t))!;
+    expect(end.g.map((g) => ten.g[g].t.replace(/[,.·]/g, ''))).toContain('πέρας');
+    expect(joined(at(9))).toBe('For thus says the Lord;');
+  });
+
+  it("stands 'on you,' at the head of 7:4, whose Greek opens ἐπὶ σὲ, and not at the end of 7:3 (mw-u2w5klk.349.482)", () => {
+    const at = (v: number) => withModel.get(7)!.verses.find((x) => x.n === v)!;
+    const four = at(4);
+    expect(joined(four)).toMatch(/^on you, the inhabitant of the land:/);
+    const you = four.e.find((c) => /\byou\b/.test(c.t))!;
+    expect(you.g.map((g) => four.g[g].l)).toContain('σύ');
+    expect(joined(at(3))).toBe('The end is come');
+  });
+
   it("pairs 'lifted up' of 1:19 and 'went round' of 3:15, the words a tap used to open the Verse view on", () => {
     const greekOf = (n: number, v: number, re: RegExp): string[] => {
       const verse = withModel.get(n)!.verses.find((x) => x.n === v)!;
