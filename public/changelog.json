@@ -1,5 +1,19 @@
 [
   {
+    "version": "0.7.774",
+    "date": "2026-12-29",
+    "story": "mw-mdjddoi",
+    "kind": "fixed",
+    "text": "an answer you were writing or saying to the tutor on a form is kept if you leave before Reply."
+  },
+  {
+    "version": "0.7.774",
+    "date": "2026-12-29",
+    "story": "mw-fi2wq9i.83",
+    "kind": "fixed",
+    "text": "Settings no longer slides sideways on your phone at larger text sizes."
+  },
+  {
     "version": "0.7.772",
     "date": "2026-12-29",
     "story": "mw-tnt8taa",

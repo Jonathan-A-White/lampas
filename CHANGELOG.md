@@ -1,5 +1,10 @@
 # What's new
 
+## 0.7.774
+_2026-12-29_
+- Fixed: an answer you were writing or saying to the tutor on a form is kept if you leave before Reply.
+- Fixed: Settings no longer slides sideways on your phone at larger text sizes.
+
 ## 0.7.772
 _2026-12-29_
 - Fixed: if you leave a talk while still holding to talk, the words heard so far are kept in its box.
