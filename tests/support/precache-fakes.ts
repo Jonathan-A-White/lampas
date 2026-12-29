@@ -1,4 +1,4 @@
-// A precache and a network for src/precacheGuard.ts: the cache is a Map by address, and the fakes of
+// A precache and a network for pwa-kit/worker-guard: the cache is a Map by address, and the fakes of
 // fetch behave as the real one does with a signal, or a test of a time limit could not fail.
 
 export const PRECACHE = 'workbox-precache-v2-https://lampas.allmymind.org/';
@@ -6,8 +6,13 @@ export const PRECACHE = 'workbox-precache-v2-https://lampas.allmymind.org/';
 export function fakePrecache(entries: Record<string, Response>) {
   const store = new Map(Object.entries(entries));
   const addressOf = (key: Request | string) => (typeof key === 'string' ? key : key.url);
+  const withoutSearch = (url: string) => url.split('?')[0];
   const cache = {
-    keys: async () => [...store.keys()].map((url) => new Request(url)),
+    // As the real one: every key, or only the request's own (ignoreSearch: whatever its query).
+    keys: async (request?: Request, options?: CacheQueryOptions) =>
+      [...store.keys()]
+        .filter((url) => !request || (options?.ignoreSearch ? withoutSearch(url) === withoutSearch(request.url) : url === request.url))
+        .map((url) => new Request(url)),
     match: async (key: Request | string) => store.get(addressOf(key))?.clone(),
     put: async (key: Request | string, response: Response) => void store.set(addressOf(key), response),
     delete: async (key: Request | string) => store.delete(addressOf(key)),

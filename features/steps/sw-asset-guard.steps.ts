@@ -1,7 +1,7 @@
 import { describeFeature, loadFeature } from '@amiceli/vitest-cucumber';
 import { expect, vi } from 'vitest';
 import { serveChapter } from '../../src/dataCache';
-import { healPrecache, serveAsset } from '../../src/precacheGuard';
+import { healPrecache, serveAsset } from 'pwa-kit/worker-guard';
 import { fakePrecache, silence } from '../../tests/support/precache-fakes';
 
 const CSS = 'https://lampas.allmymind.org/assets/a.css';

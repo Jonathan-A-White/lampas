@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { healPrecache, isGuardedAsset, serveAsset, typeFits } from '../../src/precacheGuard';
+import { healPrecache, isGuardedAsset, serveAsset, typeFits } from 'pwa-kit/worker-guard';
 import { fakePrecache, silence, slowBody } from '../support/precache-fakes';
 
 const reply = (type: string) => new Response('x', { headers: { 'Content-Type': type } });
@@ -55,8 +55,38 @@ describe('a network answer that does not begin (mw-mr4xgrw.121)', () => {
     expect(healed).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
     expect(healed).toBe(true);
-    expect(store.has(CSS)).toBe(false);
+    expect(store.get(CSS)?.headers.get('Content-Type')).toBe('text/html');
     expect(store.get(JS)?.headers.get('Content-Type')).toBe('text/javascript');
+  });
+
+  it('keeps its record of a wrong stylesheet until a good one is in hand, so a later request is answered offline (mw-mr4xgrw.274)', async () => {
+    const { store, storage } = fakePrecache({ [CSS]: reply('text/html') });
+    const offline = async () => {
+      throw new TypeError('Failed to fetch');
+    };
+    const network = vi.fn<() => Promise<Response>>(offline).mockImplementationOnce(offline).mockImplementationOnce(async () => new Response('body{}', { headers: { 'Content-Type': 'text/css' } }));
+    vi.stubGlobal('fetch', network);
+
+    await expect(serveAsset(new Request(CSS), storage)).rejects.toThrow('Failed to fetch');
+    expect(await (await serveAsset(new Request(CSS), storage)).text()).toBe('body{}');
+    expect(store.get(CSS)?.headers.get('Content-Type')).toBe('text/css');
+
+    expect(await (await serveAsset(new Request(CSS), storage)).text()).toBe('body{}');
+    expect(network).toHaveBeenCalledTimes(2);
+  });
+
+  it('ends the wait when the page itself gives up the request (mw-mr4xgrw.274)', async () => {
+    vi.stubGlobal('fetch', vi.fn((_: unknown, init?: RequestInit) => silence(init)));
+    const page = new AbortController();
+    let outcome = 'waiting';
+    void serveAsset(new Request(CSS, { signal: page.signal }), fakePrecache({}).storage).then(
+      () => (outcome = 'answered'),
+      () => (outcome = 'failed'),
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    page.abort();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(outcome).toBe('failed');
   });
 
   it('serves the whole file when the headers came in time, however slow the body is', async () => {

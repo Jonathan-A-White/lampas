@@ -4,11 +4,10 @@
 // wrong-typed script or stylesheet (docs/pwa-best-practices.md section 9), and takes over only when a
 // window posts {type:'SKIP_WAITING'} after his tap on the Update banner (section 10).
 import { addPlugins, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
+import { answerLimit, healPrecache, isGuardedAsset, serveAsset } from 'pwa-kit/worker-guard';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkFirst } from 'workbox-strategies';
-import { answerLimit } from './answerLimit';
 import { DATA_CACHE, dropOldDataCaches, isAudioTimingsFile, isLxxPlainFile, isVersionedChapter, isVersionedLadder, isVersionedLxxChapter, isVersionedList, isVersionedSermons, isVersionedXrefs, serveChapter } from './dataCache';
-import { healPrecache, isGuardedAsset, serveAsset } from './precacheGuard';
 import { isShareRequest, receiveShare } from './share/target';
 
 declare const self: ServiceWorkerGlobalScope;
@@ -22,7 +21,7 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-// On activate the entries already poisoned are deleted and fetched again, and the open windows are
+// On activate the entries already poisoned are fetched again (the wrong copy stays until a good one is in hand), and the open windows are
 // claimed, so the page's controllerchange tells it the new build is in control.
 self.addEventListener('activate', (event) => {
   event.waitUntil(Promise.all([healPrecache(self.caches), dropOldDataCaches(self.caches), self.clients.claim()]));
@@ -34,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (isShareRequest(event.request, self.location.origin)) event.respondWith(receiveShare(event.request));
 });
 
-// Every request the worker sends to the network is given up when no answer begins within 30 s (src/answerLimit.ts), so none holds a new
+// Every request the worker sends to the network is given up when no answer begins within 30 s (pwa-kit/worker-guard), so none holds a new
 // worker back: serveChapter and the precache guard set the limit themselves, and each workbox strategy, the precache's too, takes answerLimit.
 addPlugins([answerLimit]);
 
