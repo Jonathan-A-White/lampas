@@ -434,6 +434,12 @@ offers `No photo`, and a photo he attaches or takes in the Composer goes to the 
 (Ask for a book's Kind of book) is not drawn in the panel: the tutor answers with one of its options exactly and the form's own select is set and ringed;
 an answer that is not one of the options fills nothing.
 
+**His words are kept** (mw-mdjddoi). What he has typed or said into the panel's box and not yet replied is the helper's own, kept per form on the phone
+(`src/ui/useKeptBox.ts`, the Talk sheet's too; key `formDraftKey`): Stop helping, the form closed, Back, the key lock, the app closed and a form that becomes
+ready all leave it, a hold cut off by any of them leaves its words too, and **Let the tutor do it** shows them in the box again, not sent. A Reply that
+comes once the panel has gone (a hold let go of and still settling) is not sent: its words wait with the rest. Reply empties the box and the draft; neither
+Send touches them. Pictures waiting in the Composer are not kept, and the tutor's turns start anew at each opening.
+
 **The Send rule.** The tutor never sends: Send is his. A form without a command says, when every required field holds something and the tutor has nothing
 more to ask, `Everything required is filled in` (and scrolls to its top to be read); he taps the form's own Send. A form with a command (`command` prop:
 the voice-kit `Command` its own Send runs) shows instead the command's offer line (`Send: Lenski, Romans, Grammar?`) and a **Send** button in the panel

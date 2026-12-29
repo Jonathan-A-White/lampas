@@ -54,7 +54,8 @@ import { SEND_A_SCREENSHOT } from './tutor/screen';
 import { ReadAloud } from './speech/ReadAloud';
 import { BarSlot } from './speech/SpeakingBarSlot';
 import { answerRuns } from './speech/answerRuns';
-import { keepFromGoneBox, readDraft, registerDraftField, talkDraftKey, withWords, writeDraft } from './ui/unsentDraft';
+import { talkDraftKey, withWords } from './ui/unsentDraft';
+import { useKeptBox } from './ui/useKeptBox';
 import { PendingQuestion } from './ui/PendingQuestion';
 import { CopyExchange } from './share/CopyExchange';
 import { CopyText } from './share/CopyText';
@@ -550,24 +551,9 @@ export function TalkSheet({ scope, talkRef: ref, state, suggestions, shared, onS
   // the tutor is open: the tutor door asks nothing more of it (src/tutor/door.ts)
   useDoorBusy();
   const turns = useLiveQuery(() => listTurns(ref), [ref]);
-  // His unsent words are kept for this conversation, so Back or Done does not lose a long prayer (src/ui/unsentDraft.ts); a send, which empties the box, drops them
-  const draftKey = talkDraftKey(ref);
-  const [text, setText] = useState(() => shared?.text ?? readDraft(draftKey));
-  // the words that came in by Share are his to keep only once he has changed them: left as shared they go with the share (mw-y3qno5.2)
-  const sharedText = useRef(shared?.text);
-  // the box, and the draft as this sheet last saw it: what words that come once the sheet is gone are measured against (keepFromGoneBox)
-  const box = useRef(text);
-  const leftDraft = useRef('');
-  useEffect(() => {
-    box.current = text;
-    if (text !== sharedText.current) {
-      sharedText.current = undefined;
-      writeDraft(draftKey, text);
-    }
-    leftDraft.current = readDraft(draftKey);
-  }, [draftKey, text]);
-  // words of a sheet of this talk that has gone, coming while this one is open, go in its field
-  useEffect(() => registerDraftField(draftKey, (words) => setText((now) => withWords(now, words))), [draftKey]);
+  // His unsent words are kept for this conversation, so Back or Done does not lose a long prayer, nor a hold cut off by the sheet going away (src/ui/useKeptBox.ts);
+  // a send, which empties the box, drops them
+  const { text, setText, boxChanged, mounted } = useKeptBox(talkDraftKey(ref), shared?.text);
   // What the message is doing is kept apart from this sheet (src/pending/pendingAsks.ts): opened on a message that was left waiting, the sheet waits for it again.
   const resumeRef = useRef(onResume);
   useEffect(() => {
@@ -738,7 +724,7 @@ export function TalkSheet({ scope, talkRef: ref, state, suggestions, shared, onS
   const composer = useRef<HTMLDivElement>(null);
   // a swipe that starts on Hold to talk is no hold (mw-5r3p30.930)
   useEffect(() => (composer.current ? holdBackSwipes(composer.current) : undefined), []);
-  useEffect(() => registerKeeper((words) => setText((now) => withWords(now, words))), []);
+  useEffect(() => registerKeeper((words) => setText((now) => withWords(now, words))), [setText]);
 
   // The pictures in flight, from Send until the answer, shown under his question. The ones waiting to go are the Composer's: it adds a picked, taken or pasted file to its
   // row; each is cut down on the phone as Send is pressed (src/talk/pictures.ts preparePictures), and a message that cannot go keeps them in the row.
@@ -749,21 +735,6 @@ export function TalkSheet({ scope, talkRef: ref, state, suggestions, shared, onS
   const openPicker = (): void => composer.current?.querySelector<HTMLButtonElement>(`button[aria-label="${TALK_LABELS.attach}"]`)?.click();
   // a question past the cap stays in the box, never cut; Send is off and the count says why (src/services/requestBudget.ts MAX_QUESTION_CHARS)
   const tooLong = isTooLong(text, MAX_TALK_CHARS);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-  // The Composer's box changed. A hold cut off by the sheet going away (Back, Done, the key lock) comes here once the sheet is gone (voice-kit, mw-jy62iub), when
-  // there is no state to set and no effect to run, so its talk's draft is written at once (mw-tnt8taa).
-  const boxChanged = (next: string): void => {
-    const before = box.current;
-    box.current = next;
-    if (mounted.current) setText(next);
-    else leftDraft.current = keepFromGoneBox(draftKey, before, next, leftDraft.current);
-  };
   const sendMessage = async ({ text: said, files }: ComposerMessage): Promise<boolean> => {
     const message = said.trim();
     if ((!message && files.length === 0) || message.length > MAX_TALK_CHARS || busy) return false;
