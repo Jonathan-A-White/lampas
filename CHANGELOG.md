@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.766
+_2026-12-29_
+- Fixed: after a brief loss of connection, Greek Old Testament word meanings, a word's forms and History headings come back instead of staying missing.
+
 ## 0.7.765
 _2026-12-29_
 - Fixed: In the Septuagint's Ezekiel 7, two pieces of the English now sit in the verses whose Greek they translate, so tapping them opens the right word.
