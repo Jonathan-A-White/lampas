@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.771
+_2026-12-29_
+- Fixed: one thing the app cannot read no longer takes the whole sheet down with it.
+
 ## 0.7.769
 _2026-12-29_
 - Fixed: Import no longer counts a word you already have as new while your word list is still loading, and the tutor is no longer told that Settings is empty while it loads.
