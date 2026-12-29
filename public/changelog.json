@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.772",
+    "date": "2026-12-29",
+    "story": "mw-tnt8taa",
+    "kind": "fixed",
+    "text": "if you leave a talk while still holding to talk, the words heard so far are kept in its box."
+  },
+  {
     "version": "0.7.771",
     "date": "2026-12-29",
     "story": "mw-fi2wq9i.87",

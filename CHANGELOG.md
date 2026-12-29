@@ -1,5 +1,9 @@
 # What's new
 
+## 0.7.772
+_2026-12-29_
+- Fixed: if you leave a talk while still holding to talk, the words heard so far are kept in its box.
+
 ## 0.7.771
 _2026-12-29_
 - Fixed: one thing the app cannot read no longer takes the whole sheet down with it.
