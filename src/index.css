@@ -1194,7 +1194,8 @@ textarea,
 }
 
 /* pwa-kit's Settings home (the search box, a group's button, a found row: pwa-kit/settings, src/settings/SettingsHome.tsx) takes its colours from the palette in force. The bar is
- * the page's canvas and runs the screen's width over the 1rem gutters (the search box is the surface), as it did before the kit drew it; a found row's name is medium weight. */
+ * the page's canvas and runs the screen's width over the gutters (the search box is the surface), as it did before the kit drew it; a found row's name is medium weight.
+ * The bar's pull and padding are in --spacing (px), like the screen's px-4 gutter: in rem they grew with Text size and the page swiped sideways (mw-fi2wq9i.83). */
 :root {
   --bk-settings-surface: var(--lp-canvas);
   --bk-settings-fg: var(--lp-fg);
@@ -1204,8 +1205,8 @@ textarea,
   --bk-settings-target: 3rem;
 }
 .bk-settings__searchbar {
-  margin-inline: -1rem;
-  padding-inline: 1rem;
+  margin-inline: calc(var(--spacing) * -4);
+  padding-inline: calc(var(--spacing) * 4);
 }
 .bk-settings__search {
   background: var(--lp-surface);

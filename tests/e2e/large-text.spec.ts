@@ -37,6 +37,7 @@ import { aDay } from '../support/history-samples';
 import { openWith } from './history-store';
 import { talkField } from './talk-field';
 import { settingsHeading } from './openSettings';
+import { openGroup } from './settings-group';
 
 /** The browser's default font size at 200%: 2 x 16 px. */
 const TEXT_PX = 32;
@@ -568,6 +569,30 @@ for (const [name, viewport] of [['320 px wide', { width: 320, height: 844 }], ['
     await shot(page, `large-text-history-${viewport.width}x${viewport.height}`);
   });
 }
+
+// mw-fi2wq9i.83: Settings' search bar pulls itself out over the screen's gutters, which are px, so its pull must not grow with the app's Text size (at
+// Largest it swiped the page 10 px sideways). The app's own setting, not the phone's, so this takes a plain page; 360 px wide is the narrow phone.
+base('Settings on a 360 px phone: the search bar runs edge to edge and the page does not swipe sideways, at Normal and Largest text', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openUnlocked(page);
+  await page.goto('/#/settings');
+  const widths = () =>
+    page.locator('.bk-settings__searchbar').evaluate((bar) => {
+      const main = bar.closest('main')!;
+      const [outer, inner] = [main.getBoundingClientRect(), bar.getBoundingClientRect()];
+      return { swipes: main.scrollWidth - main.clientWidth, left: inner.left - outer.left, right: outer.right - inner.right };
+    });
+  const EDGE_TO_EDGE = { swipes: 0, left: 0, right: 0 };
+  await expect(settingsHeading(page)).toBeVisible();
+  expect(await widths()).toEqual(EDGE_TO_EDGE);
+  await openGroup(page, 'Reading');
+  await page.getByRole('group', { name: 'Text size' }).getByRole('button', { name: 'Largest', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))).toBeCloseTo(25.6);
+  await page.getByRole('button', { name: '‹ Settings', exact: true }).click();
+  await expect(settingsHeading(page)).toBeVisible();
+  expect(await widths()).toEqual(EDGE_TO_EDGE);
+  await shot(page, 'large-text-settings-360-largest');
+});
 
 // The canary: the check must see a label that is cut off, or it checks nothing.
 test('the check fails on a label that is cut off', async ({ page }) => {
