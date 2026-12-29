@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
-import { getApocryphaMovedFrom, getLogosBible, getStudyResources, moveApocryphaBible, ownedResources, setLogosBibleFor, setResourceOn, setResourceOption } from '../../data/repositories';
+import { getApocryphaMovedFrom, getLogosBible, moveApocryphaBible, ownedResources, setLogosBibleFor, setResourceOn, setResourceOption } from '../../data/repositories';
 import { openLibrary } from '../../nav/route';
 import { StartPlan } from '../../plan/StartPlan';
 import { resourceOf, type StudyResource } from '../../resources';
@@ -14,6 +14,7 @@ import { readingPlanSetting } from '../definitions/readingPlan';
 import { writeSetting } from '../registry';
 import type { SettingsRow } from '../rows';
 import { useSetting } from '../store';
+import { useStudyResourcesOrNull } from '../../useStudyResources';
 import { ON_COLOUR, OnOff, RowName, SettingRow } from './SettingRow';
 import { draws, type Control } from './types';
 
@@ -93,8 +94,18 @@ function ResourceRow({ row, resource, on, typed }: { row: SettingsRow; resource:
 }
 
 export const ResourceControl: Control = ({ row }) => {
-  const resources = useLiveQuery(getStudyResources, []);
+  const resources = useStudyResourcesOrNull();
   const resource = resourceOf(row.key.slice('resource.'.length));
+  // a read that failed is not 'Off': a tap on such a switch would save over what he chose (mw-fi2wq9i.87), so the row has none
+  if (resources === null && resource)
+    return (
+      <SettingRow row={row} className="border-b border-line py-2 last:border-b-0">
+        <RowName row={row} />
+        <p role="status" className="text-base text-muted">
+          Whether this is On could not be read. Close Settings and open it again to try.
+        </p>
+      </SettingRow>
+    );
   return resources && resource ? <ResourceRow row={row} resource={resource} on={resources.on.includes(resource.id)} typed={resources.options[resource.id] ?? ''} /> : null;
 };
 

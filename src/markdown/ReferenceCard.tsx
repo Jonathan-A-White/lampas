@@ -13,7 +13,8 @@ import { TRANSLATION_NAME } from '../reader/englishSource';
 import { apocryphaBookOf } from '../data/apocrypha';
 import { isHebrewBook, otBookOf, referenceName } from '../data/books';
 import { AnotherBookButton } from '../library/InLogosDoors';
-import { getLogosBibles, getStudyResources, ownedResources } from '../data/repositories';
+import { getLogosBibles, ownedResources } from '../data/repositories';
+import { useStudyResources } from '../useStudyResources';
 import { offeredBibleFor } from '../library/bibleParts';
 import { playAllIndexOf, movePlayAllTo } from '../lists/playAllHandle';
 import { openAtVerse } from '../nav/readerRequest';
@@ -94,7 +95,7 @@ export interface ElsewherePlace {
 
 /** 'Open in Logos' at `place`, in the Bible he chose in Settings; nothing while Logos is not linked or the place has no link there. `className` is its look. */
 function LogosDoor({ place, className }: { place: ElsewherePlace; className: string }) {
-  const resources = useLiveQuery(getStudyResources, []);
+  const resources = useStudyResources();
   const bibles = useLiveQuery(getLogosBibles, []);
   const owned = useLiveQuery(ownedResources, []);
   const bible = bibles !== undefined && owned !== undefined ? offeredBibleFor(place.book, bibles, owned) : undefined;
@@ -110,7 +111,7 @@ function LogosDoor({ place, className }: { place: ElsewherePlace; className: str
 /** What a card for a place Lampas holds no data for says under its heading: that Lampas lacks it and where to read it instead. `onSettings` opens Settings. `said` is false where the
  *  words 'Not in Lampas yet' are already said above it (the notice a link leaves under the header). */
 export function ElsewhereLine({ place, said = true, onSettings }: { place: ElsewherePlace | null; said?: boolean; onSettings?: () => void }) {
-  const resources = useLiveQuery(getStudyResources, []);
+  const resources = useStudyResources();
   const bibles = useLiveQuery(getLogosBibles, []);
   const owned = useLiveQuery(ownedResources, []);
   const not = said ? 'Not in Lampas yet' : null;

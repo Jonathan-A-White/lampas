@@ -2,7 +2,8 @@
 // (Settings > Bible in Logos > Septuagint, Swete's Greek to start) as 'Read it in Logos: LXX Swete', a link of the Logos app's own scheme with the ref.ly address armed as the fallback (openApp.ts), as a commentary's
 // door is. With Logos not linked the line stands and the door says where to link it, as the Apocrypha's card does (markdown/ReferenceCard.tsx).
 import { useLiveQuery } from 'dexie-react-hooks';
-import { getLogosBibles, getStudyResources, ownedResources } from '../data/repositories';
+import { getLogosBibles, ownedResources } from '../data/repositories';
+import { useStudyResources } from '../useStudyResources';
 import { bibleOffered } from '../library/bibleParts';
 import { entryOf } from '../resources/catalogue';
 import { septuagintLink } from '../resources/logosBible';
@@ -10,7 +11,7 @@ import { armFallback } from '../resources/openApp';
 import { openSettingsSection } from '../settings/link';
 
 export function SeptuagintDoor({ book, chapter }: { book: string; chapter: number }) {
-  const resources = useLiveQuery(getStudyResources, []);
+  const resources = useStudyResources();
   const bibles = useLiveQuery(getLogosBibles, []);
   const owned = useLiveQuery(ownedResources, []);
   if (resources === undefined || bibles === undefined || owned === undefined) return null;

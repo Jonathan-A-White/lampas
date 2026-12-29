@@ -6,7 +6,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useRef, useState } from 'react';
 import type { AnswerLink } from './data/db';
 import { lookupLemma, lookupSeptuagintLemma } from './data/lexicon';
-import { getLogosBibles, getStudyResources, getWorks, setResourceOn, offeredShelfOf, ownedResources } from './data/repositories';
+import { getLogosBibles, getWorks, type StudyResources, setResourceOn, offeredShelfOf, ownedResources } from './data/repositories';
+import { useStudyResourcesOrNull } from './useStudyResources';
 import { offeredBibleFor } from './library/bibleParts';
 import { openParadigm, openReader, paradigmHash } from './nav/route';
 import { useOffRun } from './overRun';
@@ -189,9 +190,13 @@ function Drawn({ count, onDrawn }: { count: number; onDrawn?: (count: number) =>
   return null;
 }
 
+const NONE_ON: StudyResources = { on: [], options: {} };
+
 /** The chips under an answer. `onDrawn` hears how many groups were drawn, once the lookups have answered (an answer whose words point at a link below is judged by what is drawn, not by what the answer carried, mw-fnvjof.17.298). `onLeave` closes the Talk sheet before the Reader opens a verse. `onWord` opens the word sheet of a Hebrew lemma over the Talk sheet (the Word chip is drawn only with it). `place` is the chapter the talk is about (none in a talk from a screen): a `map` link is drawn only for a map of it. `scope` is the talk the links are under: a `paradigm` link holds it, so the sheet comes back when Back returns from the table (src/talkReturn.ts); without it the table opens and Back finds the screen. */
 export function TutorLinks({ links, onLeave, onWord, place, verse, scope, onDrawn }: { links: AnswerLink[]; onLeave: () => void; onWord?: (lemma: string) => void; place?: MapRef; verse?: number; scope?: TalkScope; onDrawn?: (count: number) => void }) {
-  const chosen = useLiveQuery(getStudyResources, []);
+  // a failed read draws the chips with no study resource On, not no chips at all (mw-fi2wq9i.87)
+  const resources = useStudyResourcesOrNull();
+  const chosen = resources === null ? NONE_ON : resources;
   const bibles = useLiveQuery(getLogosBibles, []);
   const owned = useLiveQuery(ownedResources, []);
   const works = useLiveQuery(getWorks, []);
