@@ -4,7 +4,8 @@
 // sends: Send is his. A form with a `command` (the Command its own Send runs, voice-kit's formCommand) ends the panel with that command's offer line and a Send button
 // that runs it with the form's values; without one the panel says to tap the form's Send. He answers in voice-kit's Composer, the one the Talk sheet and the Verse
 // view's Ask use (Hold to answer, Type an answer, Attach a picture, Take a photo; mw-5r3p30.761): the pictures in a Reply go to the form as Files (`onPictures`, the same
-// call the form's own picker makes), and a form with no `onPictures` has no place for one, so the Composer refuses it. A form adds it with one element:
+// call the form's own picker makes), and a form with no `onPictures` has no place for one, so the Composer refuses it. Words typed or said and not yet replied are kept
+// per form (src/ui/useKeptBox.ts, mw-mdjddoi) and shown in the box again; pictures waiting there are not. A form adds it with one element:
 //   <FormHelper form={SPEC} values={{ field: 'what it holds now' }} onFill={(field, value) => ...} onPictures={(files) => add the pictures} command={COMMAND} />
 // The tutor is the bible-talk grind (src/services/talk.ts) in a talk from a screen named for the form, with `form` in the request.
 import { useEffect, useRef, useState } from 'react';
@@ -20,6 +21,8 @@ import { useWaitingPictureViewer } from '../talk/useWaitingPictureViewer';
 import { useSecondFingerScroll } from '../talk/secondFinger';
 import { refuseNonPicture } from '../talk/pictures';
 import { START_LABEL } from './startLabel';
+import { formDraftKey } from '../ui/unsentDraft';
+import { useKeptBox } from '../ui/useKeptBox';
 import { applyFormValues, argsOf, buildFormRequest, FORM_START, oneQuestion, requiredFilled, type FormSpec } from './formHelper';
 
 export { START_LABEL };
@@ -70,18 +73,25 @@ export function FormHelper({ form, values, onFill, onPictures, onReady, command 
   const [sendProblem, setSendProblem] = useState<string | null>(null);
   const talkSettings = useTalkSettings();
   const waitingPictures = useWaitingPictureViewer();
+  // the answer's box is the helper's own, not the Composer's: kept per form until Reply, though the Composer goes (Stop helping, the form closed or ready)
+  const { text, boxChanged } = useKeptBox(formDraftKey(form.name));
   useSecondFingerScroll(); // a second finger scrolls the form while the Composer's bar is held (src/talk/secondFinger.ts)
   const turns = useRef<TalkHistoryEntry[]>([]);
   const latest = useRef({ form, values, onFill, onReady, command });
   const live = useRef<AbortController>(new AbortController());
   const lastMessage = useRef('');
+  /** the panel is up: a Reply that comes once it is gone (a hold let go of, still settling when he left) is not sent, its words are kept */
+  const helping = useRef(false);
   useEffect(() => {
     latest.current = { form, values, onFill, onReady, command };
   });
   useEffect(() => {
     if (live.current.signal.aborted) live.current = new AbortController();
     const controller = live.current;
-    return () => controller.abort();
+    return () => {
+      helping.current = false;
+      controller.abort();
+    };
   }, []);
 
   async function send(message: string): Promise<void> {
@@ -146,11 +156,13 @@ export function FormHelper({ form, values, onFill, onPictures, onReady, command 
     setSendProblem(null);
     setSay('');
     setAsk(undefined);
+    helping.current = true;
     setOpen(true);
     void send(FORM_START);
   }
 
   function stop(): void {
+    helping.current = false;
     live.current.abort();
     live.current = new AbortController();
     setRunning(false);
@@ -160,7 +172,7 @@ export function FormHelper({ form, values, onFill, onPictures, onReady, command 
 
   /** The Composer's Reply: the pictures go to the form first (the form lists them, and a picture added while the tutor asks for one is told to the tutor at once), then the words go to the tutor. */
   function reply({ text, files }: ComposerMessage): boolean {
-    if (phase.name === 'sending') return false;
+    if (!helping.current || phase.name === 'sending') return false;
     const words = text.trim();
     if (files.length > 0) {
       if (!onPictures) throw new Error(NO_PLACE_FOR_PICTURE);
@@ -242,6 +254,8 @@ export function FormHelper({ form, values, onFill, onPictures, onReady, command 
           lang="en-US"
           appName="Lampas"
           labels={{ ...ANSWER_LABELS, hold: tapWord('Hold to answer', talkSettings.talk) }}
+          text={text}
+          onTextChange={boxChanged}
           disabled={sending}
           onSend={reply}
           onFileTap={waitingPictures.onFileTap}

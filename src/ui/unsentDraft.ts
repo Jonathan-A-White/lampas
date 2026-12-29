@@ -10,6 +10,9 @@ export const talkDraftKey = (talkRef: string): string => `${PREFIX}talk.${talkRe
 /** The key Ask the tutor's unsent words are kept under: one per verse or passage (`unit` is unitId, '28' or '1-11'). */
 export const askDraftKey = (book: string, chapter: number, unit: string): string => `${PREFIX}ask.${book}.${chapter}.${unit}`;
 
+/** The key the form helper's unsent answer is kept under ('Let the tutor do it', src/formHelper/): one per form, by the form's name. */
+export const formDraftKey = (form: string): string => `${PREFIX}form.${form}`;
+
 /** What was kept under `key`, or '' where nothing is kept or the phone refuses storage. */
 export function readDraft(key: string): string {
   try {
