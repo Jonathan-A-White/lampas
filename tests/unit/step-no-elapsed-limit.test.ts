@@ -11,6 +11,9 @@ function elapsedLimits(source: string): string[] {
   return source.match(new RegExp(`expect\\(\\s*(?:${elapsed})\\)\\s*\\.toBeLessThan(?:OrEqual)?\\([^;]*`, 'g')) ?? [];
 }
 
+/** Every step file under features/steps and its sub-folders. */
+const stepFiles = readdirSync('features/steps', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
+
 describe("a step's limit on elapsed time", () => {
   it('is seen when written directly or through a const', () => {
     expect(elapsedLimits('expect(performance.now() - started).toBeLessThan(30_000);')).toHaveLength(1);
@@ -18,9 +21,12 @@ describe("a step's limit on elapsed time", () => {
     expect(elapsedLimits('const at = Date.now() - DAY;\nexpect(row.due).toBeLessThanOrEqual(Date.now() + DAY);')).toEqual([]);
   });
 
+  it('is looked for in the sub-folders too', () => {
+    expect(stepFiles).toContain('bible-talk/answer.steps.tsx');
+  });
+
   it('is in no step file', () => {
-    const files = readdirSync('features/steps').filter((f) => /\.tsx?$/.test(f));
-    expect(files.length).toBeGreaterThan(100);
-    expect(files.flatMap((f) => elapsedLimits(readFileSync(`features/steps/${f}`, 'utf8')).map((found) => `${f}: ${found}`))).toEqual([]);
+    expect(stepFiles.length).toBeGreaterThan(100);
+    expect(stepFiles.flatMap((f) => elapsedLimits(readFileSync(`features/steps/${f}`, 'utf8')).map((found) => `${f}: ${found}`))).toEqual([]);
   });
 });
