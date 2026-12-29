@@ -2,7 +2,7 @@
   "name": "lampas",
   "private": true,
   "license": "MIT",
-  "version": "0.7.774",
+  "version": "0.7.775",
   "type": "module",
   "scripts": {
     "predev": "node scripts/audio-index.mjs",
