@@ -69,14 +69,15 @@ const dockTop = (page: Page) => topOf(page, '[data-dock-body]', '[data-dock-vers
 /**
  * Scrolls a box as a user's scroll does (the scroll event follows): `item` number `n` to the box's top. One scroll is not a place on a loaded host: the fonts and the text arrive late and the rows
  * above `n` change height, so the row is put on the top again at every look until two looks in a row find it there with nothing left to move (mw-fnvjof.17.345). A box that cannot take the row
- * higher (its end) counts as there once the row is in view.
+ * higher (its end) counts as there once the row is in view. A row not drawn yet (a chapter's heading is up before its verses) is waited for (mw-fnvjof.17.558).
  */
 async function scrollTo(page: Page, box: string, item: string, n: number): Promise<void> {
   const putOnTop = () =>
     page.evaluate(
       ([b, sel, verse]) => {
         const el = document.querySelector(b)!;
-        const row = el.querySelector(sel.replace('{n}', String(verse)))!;
+        const row = el.querySelector(sel.replace('{n}', String(verse)));
+        if (!row) return { gap: 'no row yet', held: false };
         const gap = row.getBoundingClientRect().top - el.getBoundingClientRect().top;
         const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
         if (Math.abs(gap) > 1) el.scrollTop += gap;

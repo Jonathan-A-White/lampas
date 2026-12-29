@@ -67,6 +67,11 @@ const stands = (page: Page): Promise<Stands> =>
   });
 /** How far `now` stands from `from`, in px of `from`'s zoom: later is positive. */
 const px = (now: { c: number }, from: { c: number; k: number }) => (now.c - from.c) * from.k;
+/**
+ * How far the change of zoom since `from` has moved an end of the strip (half of its 390 px), in px. A strip read after stripOf may have drawn one frame of its new flight, as a frame falls
+ * every 16 ms of the page's clock: 1 ms into the flight the zoom is 3.90006 for 3.9 (0.003 px), which is why the zoom is held in px, as the place is, and not to 6 decimals (mw-fnvjof.17.558).
+ */
+const zoomPx = (now: { k: number }, from: { k: number }) => (now.k / from.k - 1) * 195;
 
 /** The Reader on a chapter with the timeline already docked (the settings as the app keeps them), every book's file read. */
 async function openDocked(page: Page, { at = 'b=isa&c=1', settings = {} }: { at?: string; settings?: Record<string, string | number> } = {}) {
@@ -263,7 +268,7 @@ test("a life opens the person's card, a row of it opens the event, and a verse c
   await stripOf(page, '2 Kings 18');
   const start = await stands(page);
   expect(Math.abs(px(start, before))).toBeLessThan(1);
-  expect(start.k).toBeCloseTo(before.k, 6);
+  expect(Math.abs(zoomPx(start, before))).toBeLessThan(1);
   expect(start.home).not.toBeNull();
   expect(Math.abs(px(start, start.home!))).toBeGreaterThan(20);
   await page.clock.resume();
@@ -296,7 +301,7 @@ test("turning to the next chapter with the strip dragged away flies it to the ne
   // it begins where he left the last chapter's strip
   const start = await stands(page);
   expect(Math.abs(px(start, away))).toBeLessThan(1);
-  expect(start.k).toBeCloseTo(away.k, 6);
+  expect(Math.abs(zoomPx(start, away))).toBeLessThan(1);
   await page.clock.resume();
   await pageTime(page, 1000);
   const landed = await stands(page);

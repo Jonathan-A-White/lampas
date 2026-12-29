@@ -50,9 +50,13 @@ test('Revelation 3 with Variants and Cross-references On: the Refs chip stands a
   expect(rowBox.height).toBeGreaterThanOrEqual(39.5);
   expect(rowBox.height).toBeLessThanOrEqual(40.5);
 
-  // the chip stands after the variants chip, on the same line
-  const before = (await variants.boundingBox())!;
-  const after = (await refs.boundingBox())!;
+  // the chip stands after the variants chip, on the same line: both boxes read in one look, as the header grows 2 px when its language switch draws and moves the row between two (mw-fnvjof.17.558)
+  const [before, after] = await row.evaluate((el) =>
+    ['button[aria-label^="Variants,"]', 'button[aria-label="Cross-references"]'].map((selector) => {
+      const { x, y, width, height } = el.querySelector(selector)!.getBoundingClientRect();
+      return { x, y, width, height };
+    }),
+  );
   expect(after.x).toBeGreaterThanOrEqual(before.x + before.width - 0.5);
   expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(0.5);
   expect(after.height).toBeGreaterThanOrEqual(38.5);

@@ -272,11 +272,11 @@ test('Turn pages keeps its own anchor when Variants is turned on and off', async
         })
         .map((v) => Number(v.dataset.verse));
     });
-  const first = (await onPage())[0];
+  await expect.poll(async () => (await onPage())[0]).toBe(1); // not one look: 'Page 1 of 1' is met before a verse is laid on the page (mw-fnvjof.17.558)
   for (const on of ['true', 'false']) {
     await chip.click();
     await expect(chip).toHaveAttribute('aria-pressed', on);
-    await expect.poll(async () => (await onPage()).includes(first)).toBe(true);
+    await expect.poll(async () => (await onPage()).includes(1)).toBe(true);
     expect(await scrollTop()).toBe(0);
   }
 });
