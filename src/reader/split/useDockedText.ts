@@ -19,13 +19,13 @@ export function loadSplitChapter(key: SplitTextKey, book: string, chapter: numbe
   const forget = (): void => {
     if (held.get(at) === request) held.delete(at);
   };
-  // What a passing failure left (no Septuagint for want of its index, or its Greek without the headings) is answered this once and not held (mw-mr4xgrw.217).
+  // What a passing failure left (no Septuagint for want of its index, or its Greek without the word meanings or headings) is answered this once and not held (mw-mr4xgrw.217, mw-mr4xgrw.267).
   const request: Promise<Chapter | null> =
     isSeptuagintText(key)
       ? own
         ? loadLxxIndex().then(
             async () => {
-              const greek = await loadSeptuagintChapter(book, chapter);
+              const greek = await loadSeptuagintChapter(book, chapter, forget);
               if (!greek) return null;
               // the MSB's headings go on the Septuagint's verses as the Reader lays them on its chapter, so a dock in another chapter than the passage has them too (mw-fnvjof.17.407)
               const msb = await loadOwnChapter(book, chapter).catch(() => {
