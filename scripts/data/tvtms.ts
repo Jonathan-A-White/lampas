@@ -1281,12 +1281,12 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   // Numbers 15:20 opens ἀπαρχὴν φυράματος ὑμῶν; 16:37 ends τῶν ἁμαρτωλῶν τούτων ἐν ταῖς ψυχαῖς αὐτῶν.
   { usfm: 'num 15:19', tail: 'the first fruits of your dough.', greek: 'num 15:20' },
   { usfm: 'num 16:38', head: 'of these sinners against their own souls,', greek: 'num 16:37' },
-  // Proverbs: 23:31 is μὴ μεθύσκεσθε ἐν οἴνοις; 24:72 opens μετὰ βουλῆς πάντα ποίει; 25:8 ends ἡνίκα ἄν σε ὀνειδίσῃ ὁ σὸς φίλος; Swete's 29:43 (στόμα αὐτῆς διήνοιξεν) and 29:44 (ἰσχὺν καὶ εὐπρέπειαν ἐνεδύσατο) are Brenton's 31:26 and 31:25.
+  // Proverbs: 23:31 is μὴ μεθύσκεσθε ἐν οἴνοις; 24:72 opens μετὰ βουλῆς πάντα ποίει; 25:8 ends ἡνίκα ἄν σε ὀνειδίσῃ ὁ σὸς φίλος; Swete's 29:44 (ἰσχὺν καὶ εὐπρέπειαν ἐνεδύσατο) is Brenton's 31:25, and his 31:26 is 29:45's τὸ στόμα δὲ ἀνοίγει σοφοῖς νομοθέσμως (mw-u2w5klk.349.485).
   { usfm: 'pro 23:30', tail: 'Be not drunk with wine; but converse with just men, and converse with them openly.', greek: 'pro 23:31' },
   { usfm: 'pro 31:3', tail: 'Do all things with counsel: drink wine with counsel.', greek: 'pro 24:72' },
   { usfm: 'pro 25:9', head: 'Whenever your friend shall reproach you,', greek: 'pro 25:8' },
   { usfm: 'pro 31:25', head: 'She puts on strength and honor; and rejoices in the last days.', greek: 'pro 29:44' },
-  { usfm: 'pro 31:26', head: 'But she opens her mouth wisely, and according to law.', greek: 'pro 29:43' },
+  { usfm: 'pro 31:26', head: 'But she opens her mouth wisely, and according to law.', greek: 'pro 29:45' },
   // Psalms (the USFM's verse, the title not counted): Swete's 89:14 ends εὐφράνθημεν ἐν πάσαις ταῖς ἡμέραις ἡμῶν; 100:3 ends οὐκ ἐκολλήθη μοι καρδία σκαμβή; 101:7 ends ὡσεὶ νυκτικόραξ ἐν οἰκοπέδῳ; 107:8 opens ὁ θεὸς ἐλάλησεν ἐν τῷ ἁγίῳ αὐτοῦ; 145:9 Κύριος φυλάσσει τοὺς προσηλύτους.
   { usfm: 'psa 89:15', head: 'let us rejoice in all our days,', greek: 'psa 89:14' },
   { usfm: 'psa 100:4', head: 'A perverse heart has not cleaved to me;', greek: 'psa 100:3' },
@@ -1299,6 +1299,15 @@ export const LXX2012_SPLITS: ReadonlyArray<Lxx2012Split> = [
   { usfm: 'jdg 5:10', tail: 'declare', greek: 'jdg 5:11' },
   { usfm: 'ezk 21:22', head: 'On his right', greek: 'ezk 21:21' },
   { usfm: 'num 16:14', head: 'You are a prince,', greek: 'num 16:13' },
+  // mw-u2w5klk.349.485 (with .486 and .487), each read against Swete's verses: Psalm 89:11 ends ἀπὸ τοῦ φόβου τοῦ θυμοῦ σου ἐξαριθμήσασθαι; Song of Solomon 6:10 ends ἐκεῖ δώσω τοὺς μαστούς μου σοί; Proverbs 29:45 ends
+  // ἡ δὲ ἐλεημοσύνη αὐτῆς. Its sweep: Proverbs 29:43 is στόμα αὐτῆς διήνοιξεν προσεχόντως καὶ ἐννόμως, καὶ τάξιν ἐστείλατο τῇ γλώσσῃ αὐτῆς (the end of Brenton's 31:24); Psalm 93:18 ends τὸ ἔλεός σου, Κύριε, βοηθεῖ μοι
+  // and 125:2 ends Ἐμεγάλυνεν Κύριος τοῦ ποιῆσαι μετ᾽ αὐτῶν.
+  { usfm: 'psa 89:12', head: 'and who knows how to number his days because of the fear of your wrath?', greek: 'psa 89:11' },
+  { usfm: 'sng 6:11', head: 'There I will give you my breasts:', greek: 'sng 6:10' },
+  { usfm: 'pro 31:28', head: 'And her kindness to them', greek: 'pro 29:45' },
+  { usfm: 'pro 31:24', tail: 'she opens her mouth heedfully and with propriety, and controls her tongue.', greek: 'pro 29:43' },
+  { usfm: 'psa 93:19', head: 'your mercy, O Lord, helped me.', greek: 'psa 93:18' },
+  { usfm: 'psa 125:3', head: 'The Lord has done great things among them.', greek: 'psa 125:2' },
 ];
 
 /** The sections of the table whose Brenton column is not LXX2012's numbering, which LXX2012_ROWS replaces for `lxx2012ToGreek` (Psa.11:1-11:7 holds Ps 10's rows; Exo.35:8-35:27's rows leave LXX2012's 35:8-19 where the Greek has them; Jos.8:30--9:27's stand 8:30-35 at 9:2.1-6). */

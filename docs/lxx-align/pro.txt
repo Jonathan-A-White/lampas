@@ -35,8 +35,8 @@ Morpheus mapping: 12.
 | Proverbs 26 | 28 | 346 | 249 | 72.0% | 48.8% | — |
 | Proverbs 27 | 27 | 351 | 248 | 70.7% | 48.4% | — |
 | Proverbs 28 | 28 | 352 | 266 | 75.6% | 44.3% | — |
-| Proverbs 29 | 49 | 586 | 395 | 67.4% | 41.3% | — |
+| Proverbs 29 | 49 | 586 | 405 | 69.1% | 42.2% | — |
 
 | Book | Verses | Greek words | Aligned | Aligned share | At confidence 0.6 or more | By the model pass |
 | --- | --- | --- | --- | --- | --- | --- |
-| Proverbs | 902 | 11,091 | 8,826 | 79.6% | 54.9% | 1,106 (10.0%) |
+| Proverbs | 902 | 11,091 | 8,836 | 79.7% | 55.0% | 1,106 (10.0%) |

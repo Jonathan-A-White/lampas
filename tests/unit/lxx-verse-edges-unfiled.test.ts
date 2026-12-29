@@ -65,7 +65,6 @@ const EDGES: readonly Edge[] = [
   ['pro', '24:71', '24:72', "Do all things with counsel: drink wine with counsel.", 'start'],
   ['pro', '25:9', '25:8', "Whenever your friend shall reproach you,", 'end'],
   ['pro', '29:43', '29:44', "She puts on strength and honor; and rejoices in the last days.", 'start'],
-  ['pro', '29:44', '29:43', "But she opens her mouth wisely, and according to law.", 'start'],
   ['psa', '89:15', '89:14', "let us rejoice in all our days,", 'end'],
   ['psa', '100:4', '100:3', "A perverse heart has not cleaved to me;", 'end'],
   ['psa', '101:8', '101:7', "I have become like an owl in a ruined house.", 'end'],
@@ -76,6 +75,15 @@ const EDGES: readonly Edge[] = [
   ['jdg', '5:10', '5:11', "declare", 'start'],
   ['eze', '21:22', '21:21', "On his right", 'end'],
   ['num', '16:14', '16:13', "You are a prince,", 'end'],
+  // mw-u2w5klk.349.485 (with .486 and .487)
+  ['psa', '89:12', '89:11', "and who knows how to number his days because of the fear of your wrath?", 'end'],
+  ['sol', '6:11', '6:10', "There I will give you my breasts:", 'end'],
+  ['pro', '29:46', '29:45', "And her kindness to them", 'end'],
+  // its sweep. 'But she opens her mouth wisely' is 29:45's τὸ στόμα δὲ ἀνοίγει σοφοῖς νομοθέσμως, not 29:43 as mw-u2w5klk.349.474 had it; 29:43's own Greek is the 'heedfully ... tongue' clause
+  ['pro', '29:43', '29:45', "But she opens her mouth wisely, and according to law.", 'start'],
+  ['pro', '29:42', '29:43', "she opens her mouth heedfully and with propriety, and controls her tongue.", 'start'],
+  ['psa', '93:19', '93:18', "your mercy, O Lord, helped me.", 'end'],
+  ['psa', '125:3', '125:2', "The Lord has done great things among them.", 'end'],
 ];
 
 const BOOKS = [...new Set(EDGES.map((e) => e[0]))];
@@ -107,6 +115,12 @@ describe.skipIf(!real.run)("the verse edges of the chapters with no pairing pass
       expect(english(book, from)).not.toContain(words);
     });
   }
+
+  it('pro 29:45: "kindness" is paired to ἐλεημοσύνη (mw-u2w5klk.349.487)', () => {
+    const verse = chapter('pro', 29).verses.find((v) => v.n === 45)!;
+    const chunk = verse.e.find((c) => c.t.includes('kindness'));
+    expect((chunk?.g ?? []).map((i) => verse.g![i].t.normalize('NFC'))).toContain('ἐλεημοσύνη'.normalize('NFC'));
+  });
 
   it('drops no English word: each book holds the words Brenton has, and each changed chapter ships the words the maps place in it', () => {
     const maps = buildMaps(parseTvtms(readFileSync(join(real.rawDir, TVTMS_RAW), 'utf8')));
